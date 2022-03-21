@@ -1,0 +1,74 @@
+
+.container {
+    font-size: 26rpx;
+    color: #333;
+}
+.barcode {
+    width: 424rpx;
+    height: 70rpx;
+    margin-bottom: 16rpx;
+}
+.blod {
+    font-weight: bold;
+}
+.font32 {
+    font-size: 32rpx;
+}
+.font28 {
+    font-size: 28rpx;
+}
+.panel {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 30rpx 0 28rpx 0;
+    background-color: #fff;
+    flex-wrap: wrap;
+    word-break: break-all;
+    border-bottom: 2rpx solid #f5f5f5;
+}
+.flex-row {
+    display: flex;
+    align-items: center;
+    background-color: #fff;
+    border-bottom: 2rpx solid #f5f5f5;
+}
+.flex-align-start {
+    align-items: flex-start;
+}
+.padding-arround {
+    padding-left: 96rpx;
+    padding-right: 56rpx;
+}
+.send-logo {
+    width: 36rpx;
+    height: 36rpx;
+    border-radius: 50%;
+    background: #3b95fa;
+    color: #fff;
+    font-size: 22rpx;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 0 30rpx;
+}
+.rec-logo {
+    width: 36rpx;
+    height: 36rpx;
+    border-radius: 50%;
+    background: #ff8a00;
+    margin: 0 30rpx;
+    color: #fff;
+    font-size: 22rpx;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.text-gray {
+    color: #666;
+}
+.mb10 {
+    margin-bottom: 16rpx;
+}
+

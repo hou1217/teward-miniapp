@@ -1,0 +1,132 @@
+
+page::before {
+    content: '';
+    position: fixed;
+    left: 0;
+    top: 0;
+    display: block;
+    width: 100%;
+    background-size: 100% auto;
+}
+page > view {
+    position: relative;
+    /* top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;*/
+}
+.order_submit {
+    background: white;
+    box-shadow: 0px -1px 0px 0px rgba(230, 230, 230, 1);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 30rpx;
+    box-sizing: border-box;
+}
+.submitSuccessText {
+    font-size: 34rpx;
+    color: #333;
+    margin-bottom: 10rpx;
+}
+.submitSuccessPrompt {
+    font-size: 28rpx;
+    color: #999;
+}
+.order_submit_head2 image {
+    width: 240rpx;
+    height: 160rpx;
+}
+.order-record {
+    text-align: center;
+    margin-top: 20rpx;
+}
+.scroll-view-item {
+    display: flex;
+    background: white;
+    width: 100%;
+    padding: 30rpx;
+    justify-content: center;
+    align-items: flex-end;
+    border-bottom: 1px solid #e6e6e6;
+    box-sizing: border-box;
+}
+.left-view {
+    flex: 4;
+    margin-bottom: 60rpx;
+}
+.right-view {
+    flex: 1;
+}
+.scroll-view {
+    margin-top: 20rpx;
+}
+.arrow-icon {
+    width: 72rpx;
+    height: 16rpx;
+    margin-left: 9px;
+    margin-right: 9px;
+}
+.billno-img {
+    margin-left: 10rpx;
+    width: 25rpx;
+    height: 25rpx;
+}
+.billtxt {
+    height: 11.5px;
+    font-size: 12px;
+    font-weight: 400;
+    color: rgba(51, 51, 51, 1);
+}
+.left-view-down {
+    margin-top: 20rpx;
+}
+.billtxt-up {
+    height: 14px;
+    font-size: 15px;
+}
+.share-icon {
+    line-height: 1;
+    background-color: #ffffff;
+    width: 200rpx;
+    font-size: 28rpx;
+    border: 2rpx solid #999999;
+    padding: 10rpx 0;
+    color: #999999;
+}
+.share-icon::after {
+    border: none;
+}
+.btn_bottom_fixed {
+    position: fixed;
+    bottom: 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #fff;
+    border-top: 1px solid #d9d9d9;
+    width: 100%;
+    height: 100rpx;
+}
+.btn_bottom_fixed > button {
+    width: 336rpx;
+    height: 80rpx;
+    line-height: 80rpx;
+    border: 0;
+    background-color: none;
+    border-radius: 10rpx;
+    font-size: 32rpx;
+}
+.btn_bottom_fixed > button:after {
+    border: none;
+}
+.btn_bottom_fixed > button:nth-child(1) {
+    background: #fff;
+    color: #3b95fa;
+    border: 1px solid #3b95fa;
+}
+.btn_bottom_fixed > button:nth-child(2) {
+    background-color: #3b95fa;
+    color: #fff;
+}
+

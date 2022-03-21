@@ -1,0 +1,7 @@
+{
+  "enablePullDownRefresh": false,
+  "navigationBarTitleText": "绑定手机",
+  "usingComponents": {
+    "i-account": "/components/account/index"
+  }
+}

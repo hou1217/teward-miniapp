@@ -1,0 +1,10 @@
+{
+  "navigationBarBackgroundColor": "#3b95fa",
+  "navigationBarTextStyle": "white",
+  "enablePullDownRefresh": false,
+  "usingComponents": {
+    "region": "/components/region/region",
+    "van-popup": "/components/popup/index",
+    "i-icon": "/components/icon/index"
+  }
+}

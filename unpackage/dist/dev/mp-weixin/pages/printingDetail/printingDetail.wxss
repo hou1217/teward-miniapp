@@ -1,0 +1,41 @@
+
+.container {
+    width: 100%;
+    background-color: #fff;
+}
+.top {
+    text-align: center;
+    padding-top: 30rpx;
+}
+.num,
+.num1 {
+    color: #333;
+    font-weight: bold;
+    line-height: 70rpx;
+    border-bottom: 1px solid #e6e6e6;
+}
+.num {
+    font-size: 32rpx;
+}
+.top_item1,
+.top_item,
+.num1 {
+    font-size: 28rpx;
+}
+.top_item1,
+.top_item {
+    display: inline-block;
+    width: 50%;
+    line-height: 70rpx;
+    vertical-align: top;
+    box-sizing: border-box;
+}
+.top_item {
+    border-right: 1px solid #e6e6e6;
+}
+.barcode {
+    width: 424rpx;
+    height: 70rpx;
+    margin: 0 auto;
+}
+

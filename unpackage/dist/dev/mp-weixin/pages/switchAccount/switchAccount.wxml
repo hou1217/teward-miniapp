@@ -1,0 +1,1 @@
+<block><i-account vue-id="1ce31a8c-1" showList="{{true}}" confirmText="登录" data-event-opts="{{[['^getphonenumber',[['getPhoneNumber']]],['^confirm',[['bindMobile']]]]}}" bind:getphonenumber="__e" bind:confirm="__e" bind:__l="__l"></i-account></block>

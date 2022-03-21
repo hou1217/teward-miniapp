@@ -1,0 +1,8 @@
+{
+  "enablePullDownRefresh": false,
+  "usingComponents": {
+    "empty": "/pages/components/empty/empty",
+    "print": "/pages/components/print/print",
+    "more-operations": "/pages/components/moreOperations/moreOperations"
+  }
+}

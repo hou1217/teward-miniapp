@@ -1,0 +1,139 @@
+
+.logo {
+    display: block;
+    width: 132rpx;
+    height: 132rpx;
+    margin: 65rpx auto 20rpx;
+}
+.sitePicker {
+    width: 500rpx;
+    padding-left: 76rpx;
+    font-size: 32rpx;
+    box-sizing: border-box;
+    display: inline-block;
+    vertical-align: middle;
+}
+.title {
+    font-size: 28rpx;
+    color: #999999;
+    margin-bottom: 26rpx;
+    margin-top: 50rpx;
+    padding-left: 46rpx;
+}
+.content {
+    padding-left: 48rpx;
+    background-color: #ffffff;
+}
+.info {
+    position: relative;
+    height: 100rpx;
+    line-height: 100rpx;
+    border-top: 1px solid #d9d9d9;
+}
+.info:nth-child(1) {
+    border-top: none;
+}
+.input {
+    width: 500rpx;
+    height: 100%;
+    line-height: 100rpx;
+    padding-left: 28rpx;
+    font-size: 32rpx;
+    box-sizing: border-box;
+    display: inline-block;
+    vertical-align: middle;
+}
+.lable {
+    font-size: 30rpx;
+    vertical-align: middle;
+}
+.text {
+    height: 60rpx;
+    line-height: 60rpx;
+    padding-left: 48rpx;
+    font-size: 28rpx;
+    color: #ff9515;
+}
+.btnBox {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    background: #fff;
+    padding: 10rpx 0;
+}
+.btn {
+    width: 650rpx;
+    border: none;
+    margin: 0 auto;
+}
+.prompt {
+    font-size: 28rpx;
+    color: #999;
+    margin-top: 26rpx;
+    padding: 0 46rpx;
+}
+/* 蒙层 */
+.mask {
+    position: fixed;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.7);
+    z-index: 100;
+}
+.mask_model {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 50%;
+    margin: auto;
+    background: #fff;
+    z-index: 101;
+    box-sizing: border-box;
+}
+.mask_tit {
+    height: 60rpx;
+    display: flex;
+    padding: 10rpx 20rpx;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 2rpx solid rgba(0, 0, 0, 0.1);
+    font-size: 32rpx;
+}
+.mask_tit .cancelBtn {
+    color: #adafaf;
+    padding: 10rpx;
+}
+.mask_tit .confirmBtn {
+    color: #0ec365;
+    padding: 10rpx;
+}
+.mask_content {
+    color: #666;
+    line-height: 38rpx;
+    font-size: 26rpx;
+    text-align: center;
+    padding: 0 35rpx;
+}
+.mask_content input {
+    width: 580rpx;
+    height: 88rpx;
+    text-align: center;
+    border-radius: 10rpx;
+    border: 1rpx solid #d7d7d7;
+}
+.btn_save {
+    width: 220rpx;
+    height: 66rpx;
+    background: rgba(252, 192, 46, 1);
+    border-radius: 33rpx;
+    text-align: center;
+    line-height: 66rpx;
+    color: #fff;
+    margin: 28rpx auto 0;
+    font-size: 30rpx;
+}
+

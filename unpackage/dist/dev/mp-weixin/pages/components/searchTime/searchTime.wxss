@@ -1,0 +1,473 @@
+
+.container {
+    position: relative;
+    z-index: 30;
+    background-color: #fff;
+    box-sizing: border-box;
+    border-bottom: 1px solid #e6e6e6;
+    height: 90rpx;
+}
+.shopPaltformName {
+    color: #333333;
+}
+.curr .shopPaltformName {
+    color: #3b95fa;
+}
+.popup {
+    background: rgba(0, 0, 0, 0) !important;
+}
+.authPrinterTotol {
+    width: 100%;
+    /* margin: 0 auto 10px; */
+    background-color: #fff;
+    position: relative;
+    padding-top: 80rpx;
+    text-align: center;
+    overflow: hidden;
+}
+.closePopup {
+    position: absolute;
+    right: 20rpx;
+    top: 20rpx;
+    font-size: 60rpx;
+    padding: 0 25rpx;
+    color: #ccc;
+}
+.authText {
+    font-size: 36rpx;
+    color: #333333;
+    margin: 30rpx 0;
+}
+.authWxLogin {
+    width: 630rpx;
+    height: 88rpx;
+    line-height: 88rpx;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 32rpx;
+    background: #00bd64;
+    color: #fff;
+    margin: 50rpx auto 80rpx;
+}
+.wxIco {
+    width: 45rpx;
+    height: 45rpx;
+    margin-right: 20rpx;
+}
+.box {
+    border-radius: 10rpx;
+    position: relative;
+    background-color: #fff;
+}
+.box1 {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    z-index: 30;
+    height: 88rpx;
+    background-color: #fff;
+    padding: 20rpx 30rpx 20rpx 60rpx;
+    overflow: hidden;
+    box-sizing: border-box;
+}
+._box1 {
+    padding-left: 96rpx;
+}
+._box2 {
+    top: -96rpx;
+    padding: 14rpx 100rpx 14rpx 30rpx;
+}
+.input {
+    height: 64rpx;
+    line-height: 64rpx;
+    font-size: 28rpx;
+    padding: 0 0 0 80rpx;
+}
+._input {
+    padding: 0 80rpx;
+}
+.search_box {
+    position: absolute;
+}
+.search_box {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 96rpx;
+    height: 100%;
+    vertical-align: top;
+}
+.search {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    margin: -20rpx 0 0 -20rpx;
+    width: 40rpx;
+    height: 40rpx;
+}
+.dateBox {
+    height: 100%;
+    position: relative;
+    z-index: 99999;
+}
+.day1,
+.day {
+    display: inline-block;
+    text-align: center;
+    margin-right: 16rpx;
+    padding-left: 0;
+    padding-right: 0;
+    font-size: 28rpx;
+    color: #ccc;
+    border: 1px solid #ccc;
+    vertical-align: top;
+    background-color: #fff;
+}
+.day1::after {
+    border: none;
+}
+.day {
+    width: 124rpx;
+    height: 50rpx;
+    line-height: 48rpx;
+}
+.day1 {
+    width: 160rpx;
+    height: 60rpx;
+    line-height: 58rpx;
+}
+._day {
+    margin-right: 16rpx;
+}
+._day1 {
+    margin-right: 16rpx;
+}
+.time_range {
+    color: #333;
+    font-size: 32rpx;
+    text-align: center;
+    padding-right: 60rpx;
+    padding-top: 6rpx;
+}
+.curr {
+    color: #3b95fa;
+    border-color: #3b95fa;
+    background-color: #d8eafe;
+}
+.last {
+    margin-right: 0;
+}
+.image {
+    position: absolute;
+    width: 110rpx;
+    height: 100%;
+    right: 0;
+    top: 0;
+    background-color: #fff;
+    font-size: 26rpx;
+    padding: 0;
+    color: #000;
+}
+.day::after,
+.image::after {
+    border: none;
+}
+.image_text {
+    line-height: 87rpx;
+    margin-right: 10rpx;
+}
+.image_arrow {
+    width: 18rpx;
+    height: 11rpx;
+}
+.image_text,
+.image_arrow {
+    display: inline-block;
+    vertical-align: middle;
+}
+/* 查询 */
+.box3 {
+    height: 100rpx;
+    position: relative;
+    margin-bottom: 30rpx;
+    border-bottom: 1px solid #e6e6e6;
+    box-sizing: border-box;
+}
+.btn {
+    width: 100%;
+    height: 100rpx;
+    line-height: 100rpx;
+    border-top: 1px solid #e6e6e6;
+}
+.reset,
+.complete {
+    display: inline-block;
+    vertical-align: top;
+    width: 50%;
+    text-align: center;
+}
+.reset {
+    color: #666;
+    box-sizing: border-box;
+    border-right: 1px solid #e6e6e6;
+}
+.complete {
+    color: #3b95fa;
+}
+.picker_box {
+    text-align: center;
+    margin: 30rpx 0 50rpx 0;
+}
+.picker_time {
+    width: 260rpx;
+    font-size: 32rpx;
+    color: #999;
+    border-bottom: 1px solid #999;
+}
+.picker_line {
+    font-size: 28rpx;
+    color: #000;
+    font-weight: bold;
+    margin: 0 20rpx;
+}
+.picker_line,
+.picker_time {
+    display: inline-block;
+    vertical-align: middle;
+    line-height: 80rpx;
+}
+.content {
+    position: fixed;
+    left: 0;
+    right: 0;
+    top: 90rpx;
+    z-index: 30;
+    background-color: #fff;
+    -webkit-transform: translateY(-100%);
+            transform: translateY(-100%);
+    transition: all 0.3s;
+}
+.show_active {
+    -webkit-transform: translateY(0);
+            transform: translateY(0);
+}
+.item {
+    padding-left: 30rpx;
+    margin-bottom: 30rpx;
+    font-size: 28rpx;
+}
+.text {
+    margin: 30rpx 0;
+    font-size: 28rpx;
+    color: #000;
+    font-weight: bold;
+    vertical-align: middle;
+}
+.current {
+    color: #fff;
+    background-color: #0f92f4;
+    border: 1px solid #0f92f4;
+}
+.mask,
+.mask_calendar {
+    position: fixed;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.3);
+}
+.mask {
+    top: 90rpx;
+    z-index: 10;
+}
+.mask_calendar {
+    top: 0;
+    z-index: 20;
+}
+.calendar {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 50;
+    background-color: #fff;
+    transition: all 0.3s;
+    -webkit-transform: translateY(100%);
+            transform: translateY(100%);
+}
+.calendar_active {
+    -webkit-transform: translateY(0);
+            transform: translateY(0);
+}
+.ope {
+    line-height: 80rpx;
+    font-size: 28rpx;
+    border-bottom: 1px solid #e6e6e6;
+}
+.days,
+.week,
+.time_type,
+.ope_true,
+.ope_false {
+    display: inline-block;
+    vertical-align: middle;
+    text-align: center;
+}
+.shopBox {
+    max-height: 600rpx;
+    overflow: auto;
+}
+.shop {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    margin-bottom: 40rpx;
+    width: 200rpx;
+    height: 60rpx;
+    line-height: 58rpx;
+}
+.shopName {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    width: 200rpx;
+}
+.ope_true,
+.ope_false {
+    width: 110rpx;
+}
+.ope_true {
+    color: #3b95fa;
+}
+.ope_false {
+    color: #666;
+}
+.time_type {
+    color: #000;
+    width: calc(100% - 220rpx);
+}
+.days,
+.week {
+    width: calc(100% / 7);
+    color: #333;
+    font-size: 22rpx;
+    line-height: 60rpx;
+}
+.months_box {
+    height: 422rpx;
+}
+.month {
+    position: relative;
+    line-height: 60rpx;
+    width: calc(100% - 60rpx);
+    margin: 0 30rpx;
+    text-align: center;
+    border-radius: 8rpx;
+    color: #000;
+    font-size: 24rpx;
+    background-color: #f2f2f2;
+}
+.left,
+.right {
+    position: absolute;
+    top: 0;
+    width: 60rpx;
+    height: 60rpx;
+}
+.left {
+    left: 33%;
+}
+.right {
+    right: 33%;
+}
+.arrow_l,
+.arrow_r {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    margin: -15rpx 0 0 -12rpx;
+    width: 24rpx;
+    height: 30rpx;
+}
+.arrow_l {
+    -webkit-transform: rotate(180deg);
+            transform: rotate(180deg);
+}
+.blue,
+.curr_day {
+    color: #3b95fa;
+}
+.start,
+.end {
+    width: 60rpx;
+    height: 60rpx;
+    border-radius: 50%;
+    color: #fff;
+    margin: 0 auto;
+}
+.start {
+    background-color: #3b95fa;
+}
+.end {
+    background-color: #ff8a00;
+}
+.gray {
+    color: #ccc;
+}
+.img-box1,
+.img-box2 {
+    position: absolute;
+    top: 50%;
+    margin-top: -30rpx;
+    width: 80rpx;
+    height: 62rpx;
+    border-radius: 30rpx;
+    background-color: #fff;
+}
+.img-box1::after,
+.img-box2::after,
+.cancel::after {
+    border: none;
+}
+.img-box1 {
+    left: 0;
+}
+.img-box2 {
+    right: 0;
+}
+.img1,
+.img2 {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    margin: -18rpx 0 0 -18rpx;
+}
+.cancel {
+    position: absolute;
+    top: 50%;
+    right: 10rpx;
+    margin-top: -35rpx;
+    width: 80rpx;
+    height: 70rpx;
+    line-height: 70rpx;
+    text-align: center;
+    font-size: 28rpx;
+    color: #666;
+    padding: 0;
+    background-color: #f5f5f5;
+}
+.box2 {
+    position: relative;
+    background-color: #f5f5f5;
+    height: 92rpx;
+    box-sizing: border-box;
+    overflow: hidden;
+}
+.submintSupplier {
+    width: 220rpx;
+}
+

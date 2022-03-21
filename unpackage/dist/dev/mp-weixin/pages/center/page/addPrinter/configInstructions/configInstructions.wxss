@@ -1,0 +1,83 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* pages/center/page/addPrinter/configInstructions/configInstructions.wxss */
+.configInstructions {
+    padding: 20rpx 30rpx;
+}
+.list {
+    margin-bottom: 30rpx;
+    font-size: 32rpx;
+}
+.title {
+    color: #333;
+}
+.body {
+    color: #666;
+}
+.image {
+    padding: 20rpx;
+    text-align: center;
+}
+

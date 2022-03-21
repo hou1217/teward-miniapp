@@ -1,0 +1,7 @@
+{
+  "enablePullDownRefresh": false,
+  "navigationBarTitleText": "实名认证",
+  "usingComponents": {
+    "region": "/components/region/region"
+  }
+}

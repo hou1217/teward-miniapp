@@ -1,0 +1,1 @@
+<view class="{{['popover-item '+(hasline?'underline':'')]}}" style="{{('height:'+height+'px;line-height:'+height+'px;')}}" hover-class="popover-item-hover" data-event-opts="{{[['tap',[['onClick',['$event']]]]]}}" catchtap="__e"><slot></slot></view>

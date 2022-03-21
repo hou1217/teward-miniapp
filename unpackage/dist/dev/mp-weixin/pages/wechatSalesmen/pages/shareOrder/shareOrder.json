@@ -1,0 +1,6 @@
+{
+  "usingComponents": {
+    "filter": "/pages/components/filter/filter",
+    "empty": "/pages/components/empty/empty"
+  }
+}

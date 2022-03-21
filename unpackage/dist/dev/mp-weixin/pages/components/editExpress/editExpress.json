@@ -1,0 +1,10 @@
+{
+  "navigationBarTitleText": "编辑快递",
+  "backgroundColor": "#f5f5f5",
+  "enablePullDownRefresh": false,
+  "usingComponents": {
+    "region": "/components/region/region",
+    "i-icon": "/components/icon/index",
+    "i-popup": "/components/popup/index"
+  }
+}

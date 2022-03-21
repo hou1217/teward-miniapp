@@ -1,0 +1,324 @@
+<template>
+    <view class="container">
+        <view class="top" v-if="orderInfo.billCode !== null">
+            <block v-if="orderInfo.billCode">
+                <canvas canvas-id="barcode" class="barcode" />
+            </block>
+            <view class="num" :data-value="orderInfo.billCode" @tap.stop.prevent="copyValue">
+                {{ orderInfo.billCode }}
+                <view class="copy-img"></view>
+                <text style="font-size: 22rpx; color: #999">复制</text>
+            </view>
+            <view class="num1">{{ orderInfo.bigpen }}</view>
+            <view class="top_item">{{ orderInfo.bagPackage || '' }}</view>
+            <view class="top_item1">{{ orderInfo.modifyDate }}</view>
+        </view>
+        <printDetail
+            id="printDetail"
+            :print="print"
+            :list="list"
+            :order-info="orderInfo"
+            :goods-info="goodsInfo"
+            :print-date-time="printDateTime"
+            :sub-list="subList"
+            :from="from"
+            @submit="submitEvent"
+            @more="moreEvent"
+            @express="expressEvent"
+            @openEface="openEfaceEvent"
+            @printer="printerEvent"
+            @resend="onResend"
+        ></printDetail>
+        <!-- 更多操作 -->
+        <moreOperations id="moreOperations"></moreOperations>
+    </view>
+</template>
+
+<script>
+import moreOperations from '../components/moreOperations/moreOperations';
+import printDetail from '../components/printDetail/printDetail';
+import regeneratorRuntime from '../../libs/regenerator';
+import { selectOrderInfo, deleteOrder } from '../../utils/service';
+import wxbarcode from '../../components/barcode/index';
+export default {
+    components: {
+        moreOperations,
+        printDetail
+    },
+    data() {
+        return {
+            width: 424,
+            height: 70,
+            list: [],
+            print: false,
+            orderInfo: {
+                billCode: '',
+                bigpen: '',
+                bagPackage: '',
+                modifyDate: ''
+            },
+            goodsInfo: [],
+            printDateTime: [],
+            subList: {
+                shopName: '',
+                staffName: '',
+                printDateTime: []
+            },
+            from: '',
+            orderFromOptions: [
+                {
+                    value: 'TaoBao',
+                    label: '淘宝'
+                },
+                {
+                    value: 'Jd',
+                    label: '京东'
+                },
+                {
+                    value: 'Pdd',
+                    label: '拼多多'
+                },
+                {
+                    value: 'Vdian',
+                    label: '微店'
+                },
+                {
+                    value: 'YouZan',
+                    label: '有赞'
+                },
+                {
+                    value: 'JuanPi',
+                    label: '卷皮'
+                },
+                {
+                    value: 'BeiBei',
+                    label: '贝贝网'
+                },
+                {
+                    value: 'MoGuJie',
+                    label: '蘑菇街'
+                },
+                {
+                    value: 'MeiLiShuo',
+                    label: '美丽说'
+                },
+                {
+                    value: 'Zhe800',
+                    label: '折800'
+                },
+                {
+                    value: 'YouLiang',
+                    label: '有量'
+                },
+                {
+                    value: 'Yhd',
+                    label: '一号店'
+                },
+                {
+                    value: 'Gome',
+                    label: '国美在线'
+                },
+                {
+                    value: 'KuaiShou',
+                    label: '快手'
+                },
+                {
+                    value: 'DangDang',
+                    label: '当当网'
+                },
+                {
+                    value: 'LocalOffline',
+                    label: '线下'
+                }
+            ]
+        };
+    },
+    onReady: function () {
+        //获得searchTime组件
+        this.moreOperations = this.$mp.page.selectComponent('#moreOperations');
+        const searchTime = uni.getStorageSync('searchTime');
+
+        if (searchTime) {
+            this.searchTime.$vm.searchBlock(searchTime.curr);
+        }
+    },
+    onLoad: async function (options) {
+        console.log(JSON.parse(decodeURIComponent(options.list)));
+
+        if (options.list) {
+            const list = JSON.parse(decodeURIComponent(options.list));
+            this.setData({
+                list: [list],
+                from: options.from || ''
+            });
+
+            this._get_page_data();
+        }
+    },
+    methods: {
+        // 获取页面数据
+        _get_page_data: async function () {
+            const list = this.list;
+
+            try {
+                const res = await selectOrderInfo({
+                    tid: list[0].tid,
+                    shopId: list[0].shopId
+                });
+                console.log(res, 123456);
+
+                if (res.status) {
+                    let orderInfo = res.result.orderInfo;
+                    orderInfo.platformId = this.formatOrder(orderInfo.platformId);
+                    orderInfo.shopName = res.result.shopName;
+                    this.setData(
+                        {
+                            orderInfo: orderInfo,
+                            goodsInfo: res.result.goodsInfo,
+                            subList: {
+                                shopName: res.result.shopName,
+                                staffName: res.result.staffName,
+                                printDateTime: res.result.printDateTime
+                            }
+                        },
+                        () => {
+                            if (this.orderInfo.billCode) {
+                                wxbarcode.barcode('barcode', this.orderInfo.billCode, this.width, this.height);
+                            }
+                        }
+                    );
+                }
+            } catch (err) {
+                console.warn('订单详情', err);
+            }
+        },
+
+        // 更多
+        moreEvent: function () {
+            this.moreOperations.onMore({
+                ind: '',
+                submit: true,
+                eface: this.orderInfo.billCode ? true : false,
+                repeat: true,
+                list: this.list
+            });
+        },
+
+        // 查看物流
+        expressEvent: function (e) {
+            var billCode = this.list[0] && this.list[0].billCode; //运单号为空不可跳
+
+            if (billCode) {
+                uni.navigateTo({
+                    url: '/pages/orderWay/index?billCode=' + billCode
+                });
+            } // wx.navigateTo({
+            //   url: '../common/tracks/track?info=' + JSON.stringify(this.list[0]),
+            // })
+        },
+
+        // 提交给快递员
+        submitEvent: function () {
+            this.moreOperations.onSubmitToExpressor();
+        },
+
+        // 弹出电子面单账户
+        openEfaceEvent: function () {
+            this.moreOperations.onGetFaceList({
+                print_select_eface: true
+            });
+        },
+
+        // 订单来源
+        formatOrder: function (e) {
+            let orderFrom = '';
+
+            if (!e) {
+                return '';
+            }
+
+            this.orderFromOptions.forEach((item) => {
+                if (item.value === e) {
+                    orderFrom = item.label + '订单';
+                }
+            });
+            return orderFrom;
+        },
+
+        // 弹出打印机列表
+        printerEvent: function (e) {
+            if (e.detail.devices.length > 1) {
+                this.moreOperations.onPrinter(e);
+            } else {
+                this.moreOperations.onPrinterLink(e);
+            }
+        },
+
+        // 再寄一单
+        onResend: function () {
+            const info = this.list[0]; // 获取订单的唯一标识符和订单所在的店铺的唯一标识符
+
+            const param = {
+                tid: info.tid,
+                shopId: info.shopId
+            }; // 进入“寄快递”页面，并把订单信息传参
+
+            uni.navigateTo({
+                url: `/pages/newOrder/newOrder?info=${JSON.stringify(param)}`
+            });
+        },
+
+        copyValue() {
+            console.log('占位：函数 copyValue 未声明');
+        }
+    }
+};
+</script>
+<style>
+.container {
+    width: 100%;
+    background-color: #fff;
+}
+
+.top {
+    text-align: center;
+    padding-top: 30rpx;
+}
+
+.num,
+.num1 {
+    color: #333;
+    font-weight: bold;
+    line-height: 70rpx;
+    border-bottom: 1px solid #e6e6e6;
+}
+
+.num {
+    font-size: 32rpx;
+}
+
+.top_item1,
+.top_item,
+.num1 {
+    font-size: 28rpx;
+}
+
+.top_item1,
+.top_item {
+    display: inline-block;
+    width: 50%;
+    line-height: 70rpx;
+    vertical-align: top;
+    box-sizing: border-box;
+}
+
+.top_item1 {
+    border-left: 1px solid #e6e6e6;
+}
+
+.barcode {
+    width: 424rpx;
+    height: 70rpx;
+    margin: 0 auto;
+}
+</style>

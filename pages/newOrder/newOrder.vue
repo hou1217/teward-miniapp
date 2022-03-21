@@ -1,0 +1,2512 @@
+<template>
+    <block>
+        <view class="wrapper">
+            <!-- 寄 -->
+            <i-address-card class="send" :address="send" @info="toEditSendInfo" @book="toSendAddressBook" />
+
+            <!-- 已添加收件人数显示（大于1个才显示） -->
+            <view class="receive-bar" v-if="receive.length > 1">
+                <text class="receive-logo">收</text>
+                <text class="count-tip">
+                    已添加
+                    <text style="color: #ff8a00">{{ receive.length }}</text>
+                    个收件人
+                </text>
+                <view class="vertical-line-short"></view>
+                <view class="address-book" @tap="toReceiveAddressBook">
+                    <text>地址簿</text>
+                </view>
+            </view>
+
+            <!-- 收 -->
+            <i-address-card
+                class="receive"
+                :logoText="receive.length <= 1 ? '收' : index + 1"
+                :address="item"
+                :data-index="index"
+                @info="toEditReceiveInfo"
+                @book="toReceiveAddressBook"
+                @delete="deleteReceive"
+                @remark="editRemark"
+                @confirm="chooseGoodsInfo"
+                v-for="(item, index) in receive"
+                :key="index"
+            ></i-address-card>
+
+            <!-- 添加收件人按钮 -->
+            <view class="add-receive" @tap="toAddReceiveInfo" v-if="receive[receive.length - 1].name && receive.length < 10">
+                <text>添加收件人</text>
+            </view>
+            <!-- 添加收件人按钮 -->
+
+            <!-- 智能填写 -->
+            <view @tap="toAddressAnalysis" :class="'intelligent-fill  '+(!receive[receive.length - 1].name || receive.length ? 'intelligent-fill-top-space' : '')">
+                <view class="title">
+                    <view>
+                        批量粘贴解析地址信息
+                        <text>（最多10条）</text>
+                    </view>
+                    <i-icon type="enter" :size="40" color="#999" style="display: flex" />
+                </view>
+            </view>
+            <!-- 智能填写 -->
+
+            <!-- 智能填写说明 -->
+            <view class="intelligent-fill-explain" @tap="openExplain">
+                <i-icon type="feedback" :size="34" color="#999999" style="display: flex" />
+                <text>地址识别说明和示例</text>
+            </view>
+            <!-- 智能填写说明 -->
+
+            <!-- 底部固定提交栏 -->
+            <view class="submit-bar">
+                <view class="submit-bar-config" @tap="handlePrintConfig">
+                    <text>打印设置</text>
+                    <image class="image" src="/static/pages/images/arrow-top.png"></image>
+                </view>
+                <view class="submit-bar-btn">
+                    <view v-if="canSubmit" class="submit-btn" @tap="submitOrder">{{ hobbyText }}</view>
+                    <view v-else class="disable submit-btn">{{ hobbyText }}</view>
+                </view>
+            </view>
+            <!-- 底部固定提交栏 -->
+
+            <!-- 打印设置弹窗 -->
+            <van-popup
+                :show="printConfig"
+                custom-class="popup"
+                position="bottom"
+                @touchmove.native.stop.prevent="touchmove"
+                @close="closePrintConfig"
+                @click-overlay="closePrintConfig"
+            >
+                <view class="PrinterTotol">
+                    <text @tap="handleNowPrint" v-if="settingState.bindEorder">直接打印</text>
+                    <text data-str="submit" @tap="submitPrintConfig">提交</text>
+                    <text @tap="handleCourierShow" v-if="settingState.bindStaff">提交给快递员打印</text>
+                    <text data-str="supplier" v-if="settingState.bindSupplier" @tap="submitPrintConfig">提交给供货商</text>
+                </view>
+                <view class="PrinterTotol">
+                    <text @tap.stop.prevent="handlePrintConfig">取消</text>
+                </view>
+            </van-popup>
+
+            <!-- 直接打印弹框 -->
+            <i-popup :show="nowPrintShow" position="bottom" @close="closePrintShow" @touchmove.native.stop.prevent="catchtouchmove" custom-class="explain-popup-root">
+                <view class="printConfig">
+                    <!-- 标题 + 关闭按钮 -->
+                    <view class="title" style="display: inline-block; width: 100%">
+                        <view style="position: relative; text-align: center">打印设置</view>
+                        <i-icon type="close" color="#999" :size="46" @tap.native.stop.prevent="closePrintShow" style="position: absolute; right: 26rpx; top: 36rpx" />
+                    </view>
+                    <view class="configlist" @tap="printSelect">
+                        <view>
+                            <!-- 打印机信息 -->
+                            <text>
+                                {{
+                                    $state.userLastPrinter
+                                        ? ($state.userLastPrinter.flag == '0' ? '蓝--' : '云--') + ($state.userLastPrinter.deviceLabel || '暂无名称')
+                                        : '最近连接的打印机'
+                                }}
+                            </text>
+                            <!-- 模版名称 -->
+                            <view class="template-name">{{ printTemplate.templateName }}</view>
+                        </view>
+                        <!-- 打印机连接状态 + 右箭头图片 -->
+                        <view class="printValue">
+                            <text :class="$state.userLastPrinter ? 'courierColor' : ''">
+                                {{ $state.userLastPrinter ? ($state.connectedPrinter ? '已连接' : '未连接') : '点击连接可用打印机' }}
+                            </text>
+                            <i-icon type="enter" :size="40" color="#999" style="display: flex" />
+                        </view>
+                    </view>
+                    <view class="configlist" @tap="numberSelect">
+                        <text>单号源</text>
+                        <view class="printValue">
+                            <!-- 电子面单信息展示 -->
+                            <text :class="faceAccount.sheetCompany ? 'courierColor' : ''">
+                                {{ faceAccount.sheetCompany ? faceAccount.sheetCompany + '(' + faceAccount.sheetAccount + ')' : '请选择单号来源' }}
+                            </text>
+                            <!-- 右箭头图片 -->
+                            <i-icon type="enter" :size="40" color="#999" style="display: flex" />
+                        </view>
+                    </view>
+                    <view class="submit-btn" data-str="print" @tap="submitPrintConfig">确定</view>
+                </view>
+            </i-popup>
+
+            <!-- 提交给快递员打印弹窗 -->
+            <i-popup :show="courierShow" position="bottom" @close="closeCourierShow" @touchmove.native.stop.prevent="catchtouchmove" custom-class="explain-popup-root">
+                <view class="printConfig">
+                    <view class="title">
+                        <text>快递员设置</text>
+                        <i-icon type="close" color="#999" :size="46" class="close" @tap.native.stop.prevent="closeCourierShow" />
+                    </view>
+                    <view class="configlist" @tap="courierSelect">
+                        <text>快递员</text>
+                        <view class="printValue">
+                            <text :class="courierItem.staffName ? 'courierColor' : ''">
+                                {{ courierItem.staffName ? courierItem.staffName + '(' + courierItem.staffCode + ')' : '请选择快递员' }}
+                            </text>
+                            <i-icon type="enter" :size="40" color="#999" style="display: flex" />
+                        </view>
+                    </view>
+                    <view class="submit-btn" data-str="courier" @tap="submitPrintConfig">确定</view>
+                </view>
+            </i-popup>
+
+            <!-- 地址解析说明弹框 -->
+            <i-popup :show="explainVisible" @close="closeExplain" @touchmove.native.stop.prevent="catchtouchmove" custom-class="explain-popup-root">
+                <view class="explain-popup">
+                    <text class="title">地址识别说明和示例</text>
+                    <i-icon type="close" color="#999" :size="46" class="close" @tap.native.stop.prevent="closeExplain" />
+                    <view class="explain-info">
+                        <text class="label">1</text>
+                        <text class="text">复制地址信息到系统粘贴板中</text>
+                    </view>
+                    <image src="https://fscdn.zto.com/fs1/M01/F8/64/wKhBFV3TgvWAB66RAABInz_tfzA531.png" class="address-explain" />
+                    <view class="explain-info" style="margin-bottom: 55rpx">
+                        <text class="label">2</text>
+                        <text class="text">打开中通快递管家小程序，在寄快递和新建地址时，粘贴到输入框会自动识别地址，无需再手动输入。</text>
+                    </view>
+                    <view class="explain-info">
+                        <text class="label">3</text>
+                        <text class="text">输入多个地址需要使用分号“；”隔开。</text>
+                    </view>
+                </view>
+            </i-popup>
+            <!-- 地址解析说明弹框 -->
+
+            <!-- 粘贴板地址解析弹窗 -->
+            <i-popup :show="copyDialogVisible" @close="handleCopyDialog" @touchmove.native.stop.prevent="catchtouchmove" custom-class="explain-popup-root">
+                <view class="copy-dialog-popup">
+                    <view class="title">粘贴板的地址是否作为收件地址</view>
+                    <view class="copy-dialog-body" @tap="editCopyAddress">
+                        <view>
+                            <text>姓 名：</text>
+                            <text :class="copyData.handle.name ? '' : 'errorcolor'">{{ copyData.handle.name || '请输入姓名' }}</text>
+                        </view>
+                        <view>
+                            <text>电 话：</text>
+                            <text :class="errorCopyPhone ? 'errorcolor' : ''">{{ copyData.handle.phone || '请输入手机号' }}</text>
+                        </view>
+                        <view>
+                            <text>省市区：</text>
+                            <text :class="errorCopyAddress ? 'errorcolor' : ''">
+                                {{ copyData.handle.province ? copyData.handle.province + '-' + copyData.handle.city + '-' + copyData.handle.district : '请选择省市区' }}
+                            </text>
+                        </view>
+                        <view class="wordWarp">
+                            <text>详细地址：</text>
+                            <text :class="copyData.handle.address ? '' : 'errorcolor'">{{ copyData.handle.address || '请输入详细地址' }}</text>
+                        </view>
+                    </view>
+                    <view class="copy-dialog-foot">
+                        <view class="no-use" @tap="closeCopyDialog">暂不使用</view>
+                        <view class="use" @tap="handCopyData">{{ useText }}</view>
+                    </view>
+                </view>
+            </i-popup>
+            <!-- 粘贴板地址解析弹窗 -->
+        </view>
+
+        <!-- 提交给供货商 -->
+        <i-popup
+            :show="supplierVisible"
+            custom-class="popup"
+            position="bottom"
+            @touchmove.native.stop.prevent="touchmove"
+            @close="closeSupplierPopup"
+            @click-overlay="closeSupplierPopup"
+        >
+            <view class="printConfig">
+                <view class="title">
+                    <text>供货商设置</text>
+                    <i-icon type="close" color="#999" :size="46" class="close" @tap.native.stop.prevent="closeSupplierPopup" />
+                </view>
+                <view class="configlist" @tap="selectSupplier">
+                    <text>供货商</text>
+                    <view class="printValue">
+                        <text :class="supplierItem.userName || supplierItem.wxNickname ? 'courierColor' : ''">
+                            {{ !supplierItem ? '请选择供货商' : (supplierItem.userName || supplierItem.wxNickname) + ' ' + supplierItem.companyName }}
+                        </text>
+                        <i-icon type="enter" :size="40" color="#999" style="display: flex" />
+                    </view>
+                </view>
+                <view class="submit-btn" data-str="courier" @tap="submitOrderRequest">确定</view>
+            </view>
+        </i-popup>
+
+        <!-- 授权弹窗 -->
+        <van-popup :show="authVisible" custom-class="popup" position="bottom" @touchmove.native.stop.prevent="touchmove" @close="closeAuthPopup" @click-overlay="closeAuthPopup">
+            <view class="authPrinterTotol">
+                <view class="closePopup" @tap="closeAuthPopup">x</view>
+                <view class="authText">欢迎使用中通快递管家</view>
+                <button class="authWxLogin" open-type="getUserInfo" @getuserinfo="getUserInfo" lang="zh_CN">
+                    <image src="/static/images/wxIco.png" class="wxIco"></image>
+                    <view>微信授权</view>
+                </button>
+            </view>
+        </van-popup>
+
+        <!-- 打印设备列表 -->
+        <van-popup :show="printerListVisible" custom-class="popup" position="center" @touchmove.native.stop.prevent="touchmove" @click-overlay="onClosePrinterList">
+            <printerList v-if="printerListVisible" @close="onClosePrinterList" @linkPrinter="onLinkPrinter"></printerList>
+        </van-popup>
+    </block>
+</template>
+
+<script>
+import iPopup from '@/components/popup/index';
+import iIcon from '@/components/icon/index';
+import iAddressCard from '@/components/addressCard/index';
+import vanPopup from '../../components/popup/index';
+import printerList from '../components/printerList/printerList';
+import {
+    addOrder,
+    getDefaultSendAddress,
+    selectOrderInfo,
+    parseAddress,
+    setUserHobby,
+    getUserHobby,
+    zztOrderNumberBat,
+    printOrders,
+    doPrint,
+    wxGetUserInfo,
+    login,
+    setBuriedPoint,
+    miniappLogin,
+    wxLogin,
+    sumbitProxyOrder,
+    getStaffInfoByCode,
+    getCustomerUserInfo,
+    getEorderSetting,
+    cloudPrintScan
+} from '../../utils/service';
+import regeneratorRuntime from '../../libs/regenerator';
+import { isBlank, isMobile, isMobileOrTel, validateAddress } from '../../utils/util';
+import { BleUtil } from '../../service/blePrinter.js';
+import { userSettingTemplage } from '../../utils/data_manager';
+const app = getApp();
+
+const utils = require('../../utils/util');
+
+const bleUtil = new BleUtil();
+export default {
+    components: {
+        iPopup,
+        iIcon,
+        iAddressCard,
+        vanPopup,
+        printerList
+    },
+    data() {
+        return {
+            send: {},
+
+            // 寄件信息
+            receive: [
+                {
+                    goodsType: '生活用品',
+                    // 物品类型
+                    packageCount: 1,
+                    // 数量
+                    weight: 1,
+                    // 重量
+                    remark: '' // 备注
+                }
+            ],
+
+            // 收件信息容器（可以多个收件人）
+            explainVisible: false,
+
+            // 是否显示地址识别说明和示例弹窗
+            canSubmit: false,
+
+            // 底部提交按钮是否可用（收、寄件信息完整时可用）
+            copyDialogVisible: false,
+
+            // 是否显示粘贴板地址解析弹窗
+            useText: '完善信息',
+
+            // 粘贴板按钮文本提示（动态的）
+            errorCopyPhone: false,
+
+            // 拷贝的手机号是否出错
+            errorCopyAddress: false,
+
+            // 拷贝的地址号是否出错
+            copyData: {
+                original: '',
+                handle: {
+                    name: false,
+                    phone: '',
+                    province: false,
+                    city: '',
+                    district: '',
+                    address: false
+                }
+            },
+
+            // 拷贝的数据
+            printConfig: false,
+
+            // 是否显示打印设置弹框
+            nowPrintShow: false,
+
+            // 是否显示直接打印弹框
+            courierShow: false,
+
+            // 是否显示提交给快递员打印弹窗
+            hobbyText: '提交',
+
+            // 底部固定栏右边按钮文本（动态改变的）
+            courierItem: null,
+
+            // 上次打印时 协议快递员信息
+            faceAccount: null,
+
+            // 上次打印时 电子面单信息（用户如果重新选择了电子面单，则该值会变化）
+            printerItem: null,
+
+            // 打印机配置
+            submitResult: [],
+
+            // 提交后返回的数据
+            orderDataIsUse: false,
+
+            // 订单数据是否已经使用（就是是否下过单了）
+            authVisible: false,
+
+            // 是否弹出微信信息授权弹窗
+            supplierVisible: false,
+
+            // 供货商弹窗状态控制
+            supplierItem: null,
+
+            // 选择的供货商信息
+            settingState: {
+                bindEorder: true,
+                // 是否绑定电子面单
+                bindStaff: true,
+                // 是否绑定业务员
+                bindSupplier: true // 是否绑定供货商
+            },
+
+            // 用户设置状态，用来控制点击“打印设置”操作表的功能列表
+            printTemplate: null,
+
+            //打印模版
+            //打印机列表弹窗
+            printerListVisible: false,
+
+            clone$state: {
+                userLastPrinter: false,
+                connectedPrinter: false
+            }
+        };
+    },
+    /**
+     * 生命周期函数--监听页面加载
+     */
+    onLoad: function (options) {
+        if (!app.globalData.store.getters.mobile || !app.globalData.store.getters.userInfo) {
+            return;
+        }
+
+        if (options.info) {
+            // 打印详情页面点击再寄一单进入该页面
+            const info = JSON.parse(options.info); // 订单唯一标识符
+
+            const tid = info.tid; // 订单所在店铺的唯一标识符
+
+            const shopId = info.shopId;
+            this.getOrderInfo(tid, shopId);
+        } else {
+            // 上次用户使用的蓝牙打印机信息
+            app.globalData.store.dispatch('setState', {
+                userLastPrinter: uni.getStorageSync('userLastPrinter')
+            }); // 获取寄件模块用户设置
+
+            getEorderSetting({}).then((res) => {
+                if (res.status) {
+                    // 打印设置各个功能的状态动态改变之前的打印设置功能是否能继续使用
+                    const settingStateObj = {
+                        直接打印: res.result.bindEorder,
+                        提交给快递员打印: res.result.bindStaff,
+                        提交给供货商: res.result.bindSupplier
+                    };
+                    this.setData({
+                        hobbyText: settingStateObj[this.hobbyText] ? this.hobbyText : '提交',
+                        settingState: res.result
+                    });
+                }
+            }); // 获取用户上次打印偏好设置
+
+            getUserHobby({
+                mode: '1'
+            }).then((res) => {
+                if (res.status) {
+                    console.log(res);
+                    const hobbyObj = {
+                        0: '直接打印',
+                        1: '提交给快递员打印',
+                        2: '提交',
+                        3: '提交给供货商'
+                    };
+                    this.setData({
+                        faceAccount: {
+                            sheetAccount: res.result.sheetAccount,
+                            electronicType: res.result.electronicType === 0 ? 4 : res.result.electronicType,
+                            sheetCompany: res.result.sheetCompany,
+                            shareId: res.result.shareId || null
+                        },
+                        courierItem: {
+                            staffName: res.result.staffName,
+                            staffCode: res.result.staffCode,
+                            payType: res.result.payType
+                        },
+                        hobbyText: hobbyObj[res.result.preferenceValue]
+                    });
+                }
+            }); // 判断是否有未打单的数据，如果有则显示
+
+            const orderData = uni.getStorageSync('orderData');
+
+            if (orderData.send) {
+                this.setData(
+                    {
+                        send: orderData.send,
+                        receive: orderData.receive
+                    },
+                    () => {
+                        this.setData({
+                            canSubmit: this.validateOrderInfo()
+                        });
+                    }
+                );
+            } else {
+                // 获取默认寄件人
+                this.getDefaultSendAddress();
+            }
+        }
+    },
+    /**
+     * 生命周期函数--监听页面初次渲染完成
+     */
+    onReady: function () {},
+    /**
+     * 生命周期函数--监听页面显示
+     */
+    onShow: function () {
+        this.onShowClone3389();
+    },
+    /**
+     * 生命周期函数--监听页面卸载
+     */
+    onUnload: function () {
+        if (this.orderDataIsUse) {
+            uni.removeStorage({
+                key: 'orderData'
+            });
+            return;
+        }
+
+        if (this.receive[0].name) {
+            uni.setStorage({
+                key: 'orderData',
+                data: {
+                    send: this.send,
+                    receive: this.receive
+                }
+            });
+        } else {
+            uni.removeStorage({
+                key: 'orderData'
+            });
+        }
+    },
+    methods: {
+        /**
+         * 生命周期函数--监听页面显示
+         */
+        onShowClone3389: function () {
+            if (!app.globalData.store.getters.mobile || !app.globalData.store.getters.userInfo) {
+                return;
+            }
+
+            this.handleCopyShow();
+            const printTemplate = uni.getStorageSync('printTemplate');
+            this.setData({
+                canSubmit: this.validateOrderInfo(),
+                printTemplate: printTemplate
+            });
+        },
+
+        /**
+         * 跳转到编辑寄件人信息页面
+         */
+        toEditSendInfo: function () {
+            console.log(this.send);
+            uni.navigateTo({
+                url: `/pages/newAddress/newAddress?mode=1&address=${encodeURIComponent(JSON.stringify(this.send))}`
+            });
+        },
+
+        /**
+         * 跳转到寄件人地址簿页面
+         */
+        toSendAddressBook: function () {
+            if (!this.handleUserAuth()) {
+                return;
+            }
+
+            uni.navigateTo({
+                url: `/pages/sendAddressBook/sendAddressBook?mode=1&address=${encodeURIComponent(JSON.stringify(this.send))}`
+            });
+        },
+
+        // 选择供货商
+        selectSupplier: function () {
+            uni.navigateTo({
+                url: `/pages/agentModel/mySupplier/mySupplier`
+            });
+        },
+
+        // 确认提交给供货商
+        submitSupplierConfig: async function () {
+            this.closeSupplierPopup();
+            let submitResult = this.submitResult;
+            let successCount = 0;
+            let failCount = 0;
+            let that = this;
+            let errorMessage = '';
+            const bb = submitResult.map(async (item, index) => {
+                if (item) {
+                    await sumbitProxyOrder({
+                        submitOrderRequest: JSON.stringify({
+                            id: item.orderId,
+                            relationId: this.supplierItem.id
+                        })
+                    }).then((res) => {
+                        if (res.status) {
+                            console.log(res);
+                            successCount += 1;
+                        } else {
+                            failCount += 1;
+                            errorMessage = res.message;
+                        }
+                    });
+                }
+            });
+            await Promise.all(bb);
+
+            if (successCount === 0) {
+                uni.navigateTo({
+                    url: `/pages/submitResult/index?navigationTitle=提交给供货商&title=订单提交给供货商失败&errorMessage=${errorMessage}`
+                });
+            } else {
+                uni.navigateTo({
+                    url: `/pages/submitResult/index?navigationTitle=提交给供货商&title=订单已提交到供货商&successNum=${successCount}&failNum=${failCount}`
+                });
+            }
+        },
+
+        // 关闭供货商弹窗
+        closeSupplierPopup: function () {
+            this.setData({
+                supplierVisible: false
+            });
+        },
+
+        /**
+         * 打印设置提交
+         */
+        submitPrintConfig: function (e) {
+            // 事件触发时传入参数
+            const str = e.currentTarget.dataset.str;
+            console.log(str);
+            let params = {
+                mode: '1'
+            };
+            let obj = {
+                courier: '提交给快递员打印',
+                print: '直接打印',
+                submit: '提交',
+                supplier: '提交给供货商'
+            }; // 关闭“打印设置”点击出来的功能操作列表
+
+            this.closePrintConfig();
+
+            if (str === 'courier') {
+                // 提交给快递员打印 -> "确定"
+                this.closeCourierShow();
+                params.preferenceValue = '1';
+
+                if (this.courierItem) {
+                    if (!this.courierItem.staffName || !this.courierItem.staffCode) {
+                        uni.showToast({
+                            title: '请选择协议快递员',
+                            icon: 'none',
+                            mask: true
+                        });
+                        return;
+                    }
+                } else {
+                    uni.showToast({
+                        title: '请选择协议快递员',
+                        icon: 'none',
+                        mask: true
+                    });
+                    return;
+                }
+
+                params.staffName = this.courierItem.staffName;
+                params.staffCode = this.courierItem.staffCode;
+                params.shareId = null;
+            } else if (str === 'print') {
+                // 直接打印 -> 打印设置弹框 -> “确定”按钮点击触发
+                this.closePrintShow();
+                params.preferenceValue = '0';
+
+                if (this.faceAccount) {
+                    params.sheetAccount = this.faceAccount.sheetAccount;
+                } else {
+                    params.sheetAccount = '';
+                }
+
+                if (this.faceAccount) {
+                    params.sheetCompany = this.faceAccount.sheetCompany;
+                } else {
+                    params.sheetCompany = '';
+                }
+
+                if (this.faceAccount) {
+                    params.shareId = this.faceAccount.shareId;
+                } else {
+                    params.shareId = '';
+                }
+
+                if (this.faceAccount) {
+                    params.electronicType = this.faceAccount.electronicType;
+                } else {
+                    params.electronicType = null;
+                }
+            } else if (str === 'submit') {
+                // 提交
+                params.preferenceValue = '2';
+            } else if (str === 'supplier') {
+                // 提交给供货商
+                params.preferenceValue = '3';
+            } // 存储偏好设置
+
+            setUserHobby({
+                request: JSON.stringify(params)
+            }).then((res) => {
+                if (res.status) {
+                    uni.showToast({
+                        title: '打印设置提交成功',
+                        icon: 'none',
+                        mask: true
+                    });
+                    this.setData({
+                        hobbyText: obj[str]
+                    });
+                } else {
+                    uni.showToast({
+                        title: res.message,
+                        icon: 'none',
+                        mask: true
+                    });
+                }
+            });
+        },
+
+        // 快递员选择
+        courierSelect: function () {
+            uni.navigateTo({
+                url: `/pages/staffList/staffList?from=newOrder`
+            });
+        },
+
+        // 快递员弹窗开关
+        handleCourierShow: function () {
+            this.closePrintConfig();
+            this.setData({
+                courierShow: !this.courierShow
+            });
+        },
+
+        // 关闭快递员弹窗
+        closeCourierShow: function () {
+            this.setData({
+                courierShow: false
+            });
+        },
+
+        /**
+         * 打印机选择
+         */
+        printSelect: function () {
+            // 进入打印机管理页面
+            uni.navigateTo({
+                url: `/pages/center/page/printerManagement/printerManagement?from=newOrder`
+            });
+        },
+
+        /**
+         * 电子面单选择
+         */
+        numberSelect: function () {
+            // 进入电子面单账号管理页面
+            uni.navigateTo({
+                url: `/pages/center/page/eFaceAccount/eFaceAccount?from=newOrder`
+            });
+        },
+
+        // 打开直接打印弹窗
+        handleNowPrint: function () {
+            this.handlePrintConfig();
+            this.setData({
+                nowPrintShow: true
+            });
+        },
+
+        // 关闭直接打印弹窗
+        closePrintShow: function () {
+            this.setData({
+                nowPrintShow: false
+            });
+        },
+
+        // 关闭打印设置
+        closePrintConfig: function () {
+            this.setData({
+                printConfig: false
+            });
+        },
+
+        // 打印设置开关
+        handlePrintConfig: function () {
+            if (!this.handleUserAuth()) {
+                return;
+            }
+
+            this.setData({
+                printConfig: !this.printConfig
+            });
+        },
+
+        // 用户进入当前页的粘贴板提示
+        handleCopyShow: function () {
+            uni.getClipboardData({
+                success: (copyText) => {
+                    if ((copyText.data === uni.getStorageSync('copyData') && uni.getStorageSync('isUseCopyData')) || !copyText.data) {
+                        return;
+                    }
+
+                    parseAddress({
+                        address: copyText.data
+                    }).then((res) => {
+                        if (res.status) {
+                            const item = res.result[0];
+
+                            if (!(item.address.province && item.address.city && item.address.county)) {
+                                return;
+                            }
+
+                            let temp = {
+                                name: item.name,
+                                phone: item.phone,
+                                province: item.address.province,
+                                city: item.address.city,
+                                district: item.address.county,
+                                address: item.address.detail,
+                                goodsType: '生活用品',
+                                packageCount: 1,
+                                weight: 1,
+                                remark: ''
+                            };
+
+                            if (validateAddress(item.address.province, item.address.city, item.address.county) !== '') {
+                                temp.province = '';
+                                temp.city = '';
+                                temp.district = '';
+                                this.setData({
+                                    errorCopyAddress: true,
+                                    useText: '完善信息'
+                                });
+                            } else {
+                                this.setData({
+                                    errorCopyAddress: false
+                                });
+                            }
+
+                            if (!isMobile(temp.phone) && !isMobileOrTel(temp.phone)) {
+                                this.setData({
+                                    errorCopyPhone: true,
+                                    useText: '完善信息'
+                                });
+                            } else {
+                                this.setData({
+                                    errorCopyPhone: false
+                                });
+                            }
+
+                            if (isBlank(temp.name) || isBlank(temp.address)) {
+                                this.setData({
+                                    useText: '完善信息'
+                                });
+                            }
+
+                            if (
+                                validateAddress(item.address.province, item.address.city, item.address.county) === '' &&
+                                (isMobile(item.phone) || isMobileOrTel(item.phone)) &&
+                                !isBlank(temp.name) &&
+                                !isBlank(temp.address)
+                            ) {
+                                this.setData({
+                                    errorCopyAddress: false,
+                                    errorCopyPhone: false,
+                                    useText: '确认使用'
+                                });
+                            }
+
+                            this.handleCopyDialog();
+                            this.setData({
+                                copyData: {
+                                    original: copyText.data,
+                                    handle: temp
+                                }
+                            });
+                            return;
+                        }
+                    });
+                }
+            });
+        },
+
+        /***
+         * 粘贴板弹窗开关
+         *
+         * **/
+        handleCopyDialog: function () {
+            this.setData({
+                copyDialogVisible: !this.copyDialogVisible
+            });
+        },
+
+        // 关闭粘贴板弹窗
+        closeCopyDialog: function () {
+            uni.setStorage({
+                key: 'copyData',
+                data: this.copyData.original
+            });
+            uni.setStorage({
+                key: 'isUseCopyData',
+                data: true
+            });
+            this.handleCopyDialog();
+        },
+
+        // 编辑粘贴板信息
+        editCopyAddress: function () {
+            this.closeCopyDialog();
+            uni.navigateTo({
+                url: `/pages/newAddress/newAddress?mode=2&index=copy&address=${encodeURIComponent(JSON.stringify(this.copyData.handle))}`
+            });
+        },
+
+        /***
+         * 处理粘贴板数据
+         * **/
+        handCopyData: function () {
+            const data = this.data;
+
+            if (data.useText === '完善信息') {
+                this.editCopyAddress();
+            }
+
+            if (data.useText === '确认使用') {
+                let receive = this.receive;
+
+                if (receive[0].name) {
+                    receive.push(this.copyData.handle);
+                } else {
+                    receive = [this.copyData.handle];
+                }
+
+                this.setData({
+                    receive: receive,
+                    canSubmit: true
+                });
+                this.closeCopyDialog();
+            }
+        },
+
+        /**
+         * 删除当前收件人
+         */
+        deleteReceive: function (e) {
+            let receive = this.receive;
+            receive.splice(e.currentTarget.dataset.index, 1);
+            this.setData({
+                receive: receive
+            });
+        },
+
+        /**
+         * 绑定用户输入的备注
+         */
+        editRemark: function (e) {
+            const remark = `receive[${e.currentTarget.dataset.index}].remark`;
+            this.receive[e.currentTarget.dataset.index].remark = e.detail.value;
+        },
+
+        /**
+         * 选择物品信息
+         */
+        chooseGoodsInfo: function (e) {
+            const index = e.currentTarget.dataset.index;
+            const packageCount = `receive[${index}].packageCount`;
+            const goodsType = `receive[${index}].goodsType`;
+            const weight = `receive[${index}].weight`;
+            const cod = `receive[${index}].cod`;
+            this.receive[index].cod = e.detail.cod;
+            this.receive[index].weight = e.detail.weight;
+            this.receive[index].goodsType = e.detail.goodsType;
+            this.receive[index].packageCount = e.detail.packageCount;
+        },
+
+        /**
+         * 打开地址解析说明
+         */
+        openExplain: function () {
+            this.setData({
+                explainVisible: true
+            });
+        },
+
+        /**
+         * 关闭地址解析说明
+         */
+        closeExplain: function () {
+            this.setData({
+                explainVisible: false
+            });
+        },
+
+        /**
+         * 下单成功后。“直接打印”后续处理
+         */
+        submitPrint: async function () {
+            const orderIds = this.submitResult.map((item) => {
+                return item.orderId;
+            });
+            console.info(this.faceAccount);
+            console.log(this.data); // 获取面单模版
+
+            const printTemplate = await userSettingTemplage.getTemplate();
+            const that = this;
+            console.log('printTemplate: --- ', printTemplate); // 如果接口加载失败并且用户没有选择电子面单的情况下，电子面单类型是未知的
+            // ‘electronicType’是后端是新增的字段，如果是之前没有设置过，则服务端默认返回-1
+
+            const electronicType = this.faceAccount ? this.faceAccount.electronicType : -1; // 如果是星联面单模版并且电子面单账号是非普通电子面单，则提示用户
+
+            if (((printTemplate && printTemplate.templateName) || '').indexOf('星联') > 0 && electronicType === 0) {
+                uni.showToast({
+                    title: '非普通电子面单无法使用星联模板，请更换打印模板',
+                    icon: 'none',
+                    duration: 4000
+                });
+                return;
+            }
+
+            let param = {
+                orderIds: JSON.stringify(orderIds),
+                expressNo:
+                    app.globalData.store.getters.grayMap && app.globalData.store.getters.grayMap.miniElectronic
+                        ? 'ZTO'
+                        : this.faceAccount.sheetAccount
+                        ? this.faceAccount.sheetAccount.indexOf('.') > -1
+                            ? this.faceAccount.sheetAccount
+                            : 'ZTO'
+                        : '',
+                expressName: '中通快递',
+                deviceId: app.globalData.store.getters.userLastPrinter.flag == 0 ? null : app.globalData.store.getters.userLastPrinter.deviceId,
+                pFlag: app.globalData.store.getters.userLastPrinter.flag,
+                qrcodeId: app.globalData.store.getters.userLastPrinter.flag == 2 ? app.globalData.store.getters.userLastPrinter.qrcodeId : '',
+                repeat: false,
+                userNickName: app.globalData.store.getters.userName,
+                templateId: printTemplate.templateId || null,
+                printerName: app.globalData.store.getters.userLastPrinter.name || app.globalData.store.getters.userLastPrinter.deviceLabel || null,
+                shareId: this.faceAccount.shareId || null,
+                offLineSheetId: this.faceAccount.sheetAccount,
+                channel: this.faceAccount.electronicType === 0 ? 4 : this.faceAccount.electronicType,
+                version: app.globalData.store.getters.grayMap && app.globalData.store.getters.grayMap.miniElectronic ? '3' : '2'
+            }; // flag为‘0’标识蓝牙打印机，否则为云打印
+            // 如果是云打印，把数据提交给后端，后端返回结果，整个打印流程就结束了
+            // 如果是蓝牙打印，前端把打印数据发送给服务端，服务端生成相应的CPCL指令，前端根据指令调用打印机打印
+
+            const res = app.globalData.store.getters.userLastPrinter.flag == 0 ? await printOrders(param) : await doPrint(param);
+
+            try {
+                if (res.status) {
+                    const printResult = res.result; // 云打印结果处理
+
+                    if (app.globalData.store.getters.userLastPrinter.flag != 0 && res.result.realNameList.length > 0) {
+                        let realName = [];
+                        const list = res.result.realNameList;
+                        list.forEach((item, index) => {
+                            realName.push(item);
+                        });
+                        uni.showModal({
+                            title: '打印异常提示',
+                            content:
+                                realName.length === 1
+                                    ? '您提交的订单中寄件人手机号未实名,无法使用云打印打单。'
+                                    : '您提交的订单中有' + list.length + '个寄件人手机号未实名,无法使用云打印打单。',
+                            cancelText: '暂不打印',
+                            confirmText: '立即实名',
+                            cancelColor: '#333333',
+                            confirmColor: '#3B95FA',
+                            success: function (res) {
+                                uni.hideLoading();
+
+                                if (res.confirm) {
+                                    // 跳转到“实名认证”页面
+                                    uni.navigateTo({
+                                        url: '../realName/realName?from=newOrder&realList=' + JSON.stringify(realName)
+                                    });
+                                } else if (res.cancel) {
+                                    // 跳转到“待打印”页面
+                                    uni.switchTab({
+                                        url: '../printing/printing'
+                                    });
+                                }
+                            }
+                        });
+                        uni.hideLoading();
+                        return;
+                    } // 蓝牙打印
+
+                    let printSuccess = 0; //获取用户当前操作系统
+
+                    const userSystem = app.globalData.userSystem;
+                    let isIOS = false;
+
+                    if (userSystem.indexOf('IOS') >= 0) {
+                        isIOS = true;
+                    } //安卓打印列表数据
+
+                    var andriodList = [];
+
+                    if (printResult != undefined) {
+                        const printList = printResult.printEntityList;
+
+                        if (printList != undefined && printList.length > 0) {
+                            for (var i = 0; i < printList.length; i++) {
+                                const thisPrintParam = printList[i]; //打印区域内容
+
+                                const contents = thisPrintParam.contents;
+                                let current = new Date();
+                                var title = contents[0].data.shippingOption.title;
+
+                                if (title != '普通订单' && title != '优鲜送') {
+                                    title = title + '：' + contents[0].data.shippingOption.services.codAmount;
+                                }
+
+                                const sender = contents[0].data.sender;
+                                const rec = contents[0].data.recipient;
+                                const order = {
+                                    cpcl: printResult.printCPCL[i],
+                                    billCode: contents[0].data.waybillCode,
+                                    orderType: title,
+                                    showBillCode: contents[0].data.showBillCode,
+                                    goods: contents[1].data.order.goodsTitleAndNum,
+                                    buyerRemark: contents[1].data.order.buyerRemark ? contents[1].data.order.buyerRemark : '',
+                                    tid: contents[1].data.order.tid,
+                                    bigPen: contents[0].data.routingInfo.routeCode,
+                                    packgeName: contents[0].data.routingInfo.consolidation.name || '',
+                                    printDate: utils.formatDate(current, '-', 'date'),
+                                    recMan: rec.name,
+                                    recPhone: rec.mobile == null ? rec.phone.replace(/♥/g, '*') : rec.mobile.replace(/♥/g, '*'),
+                                    recAddress: rec.address.province + rec.address.city + rec.address.district + rec.address.detail,
+                                    sendMan: sender.name,
+                                    sendPhone: sender.mobile == null ? sender.phone : sender.mobile,
+                                    sendAddress: sender.address.province + sender.address.city + sender.address.district + sender.address.detail,
+                                    printTime: utils.formatDate(current, '-', 'time'),
+                                    weight: contents[0].data.order.weight ? contents[0].data.order.weight / 1000 : '',
+                                    collectionMoney: contents[0].data.order.collectionMoney || ''
+                                };
+
+                                if (isIOS) {
+                                    try {
+                                        await bleUtil.print(order, isIOS);
+                                        printSuccess++;
+                                    } catch (e) {
+                                        console.warn(e);
+                                    }
+                                } else {
+                                    andriodList.push(order);
+                                }
+                            }
+                        }
+                    } //打印安卓订单
+
+                    if (!isIOS && andriodList.length > 0) {
+                        printSuccess = andriodList.length;
+                        bleUtil.print(andriodList, isIOS);
+                    }
+
+                    let msg = '打印失败';
+                    var errList = printResult.errorList;
+                    const errorCount = errList.length;
+                    let errMsg = ''; //判断是否连接云打印
+
+                    if (printSuccess > 0 && app.globalData.store.getters.userLastPrinter.flag == 0) {
+                        msg = '打印成功' + printSuccess + '条，失败' + (orderIds.length - printSuccess) + '条';
+                    } else {
+                        if (errorCount > 0) {
+                            // 云打印设备离线 提醒
+                            errMsg = errList[0].message;
+
+                            if (errMsg.indexOf('离线') !== -1) {
+                                uni.showModal({
+                                    title: '打印失败',
+                                    content: `云打印机处于离线状态，请检查云打印机电脑软件是否正常登录，打印机是否正常工作`,
+                                    cancelText: '换打印机',
+                                    confirmText: '查看订单',
+                                    cancelColor: '#333333',
+                                    confirmColor: '#3B95FA',
+                                    success: function (res) {
+                                        uni.hideLoading();
+
+                                        if (res.confirm) {
+                                            uni.switchTab({
+                                                url: '../printing/printing'
+                                            });
+                                        } else if (res.cancel) {
+                                            uni.navigateTo({
+                                                url: '../center/page/printerManagement/printerManagement?from=newOrder'
+                                            });
+                                        }
+                                    }
+                                });
+                                uni.hideLoading();
+                                return;
+                            }
+                        }
+
+                        printSuccess = orderIds.length - errorCount;
+                        msg = '打印成功' + printSuccess + '条，失败' + errorCount + '条' + (errMsg.length > 0 ? '\n原因:' + errMsg : '');
+                    }
+
+                    if (errorCount > 0) {
+                        if (printSuccess === 0) {
+                            let params = {
+                                title: '提示',
+                                content: msg,
+                                confirmText: '失败订单',
+                                confirmColor: '#3B95FA',
+                                showCancel: false,
+                                success: (res) => {
+                                    uni.hideLoading();
+
+                                    if (res.confirm) {
+                                        uni.switchTab({
+                                            url: '../printing/printing'
+                                        });
+                                    } else if (res.cancel) {
+                                        //
+                                    }
+                                }
+                            };
+
+                            if (errMsg.indexOf('面单余额已用完') !== -1) {
+                                params.content = errMsg;
+                                params.showCancel = true;
+                                params.cancelText = '拨打电话';
+                                params.cancelColor = '#333333';
+
+                                params.success = (modalRes) => {
+                                    if (modalRes.confirm) {
+                                        uni.switchTab({
+                                            url: '../printing/printing'
+                                        });
+                                    } else if (modalRes.cancel) {
+                                        uni.makePhoneCall({
+                                            phoneNumber: errList[0].staffMobile
+                                        });
+                                    }
+                                };
+                            }
+
+                            uni.showModal(params);
+                        } else {
+                            uni.showModal({
+                                title: '提示',
+                                content: msg,
+                                cancelText: '失败订单',
+                                confirmText: '成功订单',
+                                cancelColor: '#333333',
+                                confirmColor: '#3B95FA',
+                                success: (res) => {
+                                    uni.hideLoading();
+
+                                    if (res.confirm) {
+                                        uni.navigateTo({
+                                            url: '../orderRecord/index?orderIds=' + JSON.stringify(orderIds)
+                                        });
+                                    } else if (res.cancel) {
+                                        uni.switchTab({
+                                            url: '../printing/printing'
+                                        });
+                                    }
+                                }
+                            });
+                        }
+                    } else {
+                        uni.hideLoading();
+                        uni.navigateTo({
+                            url: '../orderRecord/index?orderIds=' + JSON.stringify(orderIds)
+                        });
+                    } //判断打印机长连接设置是否开启，如果未开启状态 打印完成断开蓝牙连接
+
+                    if (!app.globalData.store.getters.keepAlived) {
+                        setTimeout(() => {
+                            console.log('断开打印机。。。。。。');
+                            bleUtil.closeBL();
+                        }, 6000 * printSuccess);
+                    } //事件监听蓝牙打印
+
+                    utils.event.on('changeRepeatTag', () => {
+                        uni.hideLoading();
+                        return;
+                    }); //如果云打印不要监听时间,初始化repeatTag,隐藏loading
+
+                    if (app.globalData.store.getters.userLastPrinter.flag != 0) {
+                        uni.hideLoading();
+                    }
+
+                    return;
+                } //返回false,根据message内容判断(目前两种情况:1.云打印设备离线 2.发件人手机号未实名),提示不同弹窗
+
+                if (res.message === '请设置默认寄件人地址') {
+                    uni.navigateTo({
+                        url: '../sendAddressBook/sendAddressBook'
+                    });
+                }
+
+                if (res.message.indexOf('未实名') > -1) {
+                    uni.hideLoading();
+                    uni.showModal({
+                        title: '温馨提示',
+                        content: `您的实名信息已失效，请重新
+填写实名信息`,
+                        cancelText: '取消',
+                        confirmText: '去实名',
+                        cancelColor: '#333333',
+                        confirmColor: '#3B95FA',
+                        success: function (res) {
+                            if (res.confirm) {
+                                app.globalData.putPreloadData(
+                                    'apply',
+                                    Promise.all([
+                                        getStaffInfoByCode({
+                                            request: JSON.stringify({
+                                                staffCode: this.faceAccount.sheetAccount
+                                            })
+                                        }),
+                                        getCustomerUserInfo()
+                                    ])
+                                );
+                                app.globalData.query = {};
+                                uni.navigateTo({
+                                    url: `/pages/applyAgreement/applyAgreement?staffCode=${this.faceAccount.sheetAccount}&from=realName`
+                                });
+                            } else if (res.cancel) {
+                            }
+                        }
+                    });
+                    return;
+                }
+
+                uni.showModal({
+                    title: '提示',
+                    content: res.message,
+                    showCancel: false,
+                    cancelColor: '#333333',
+                    confirmColor: '#3B95FA',
+                    success: function (res) {
+                        if (res.message === '存在无发件人订单，请先设置默认寄件人！') {
+                            if (res.confirm) {
+                                uni.navigateTo({
+                                    url: '../sendAddressBook/sendAddressBook'
+                                });
+                            }
+                        }
+
+                        uni.hideLoading();
+                    }
+                }); // 打印结束 释放按钮
+
+                app.globalData.isPrintOk = false;
+            } catch (e) {
+                console.warn('调用打印接口失败：', e);
+            }
+
+            uni.hideLoading();
+        },
+
+        /**
+         * 提交给快递员打印
+         */
+        submitToCourier: function () {
+            // 参数拼接（包含快递员信息、订单信息）
+            let arr = [];
+            this.submitResult.map((item) => {
+                arr.push({
+                    // 订单code
+                    orderNumber: item.orderCode,
+                    // 快递员信息
+                    payType: this.courierItem.payType.toString(),
+                    empCode: this.courierItem.staffCode,
+                    staffName: this.courierItem.staffName,
+                    // 运单状态
+                    status: '0'
+                });
+            }); // 生成掌中通运单
+
+            zztOrderNumberBat({
+                orders: JSON.stringify({
+                    orderNumbersVO: arr
+                })
+            }).then((res) => {
+                uni.hideLoading();
+
+                if (res.status) {
+                    let errMessage = '订单提交成功' + res.result.successCount + '条，失败' + res.result.failCount + '条';
+                    let params = {
+                        title: '提示',
+                        content: errMessage,
+                        cancelText: '继续寄件',
+                        confirmText: '查看订单',
+                        cancelColor: '#333333',
+                        confirmColor: '#3B95FA',
+                        success: (res) => {
+                            if (res.confirm) {
+                                uni.switchTab({
+                                    url: '/pages/printing/printing'
+                                });
+                            } else if (res.cancel) {
+                                this.setData({
+                                    canSubmit: false
+                                });
+                            }
+                        }
+                    };
+
+                    if (Number(res.result.successCount) === 0) {
+                        if (res.result.failList[0].message.indexOf('面单余额已用完') === -1) {
+                            errMessage += '\n原因:' + res.result.failList[0].message;
+                        } else {
+                            errMessage = res.result.failList[0].message;
+                            params.cancelText = '拨打电话';
+                            params.cancelColor = '#333333';
+                            params.confirmText = '查看订单';
+                            params.confirmColor = '#3B95FA';
+                            params.showCancel = true;
+
+                            params.success = (modalRes) => {
+                                if (modalRes.confirm) {
+                                    uni.switchTab({
+                                        url: '/pages/printing/printing'
+                                    });
+                                } else if (modalRes.cancel) {
+                                    uni.makePhoneCall({
+                                        phoneNumber: res.result.failList[0].staffMobile
+                                    });
+                                }
+                            };
+                        }
+
+                        params.content = errMessage;
+                        uni.showModal(params);
+                    } else {
+                        //提交成功落地页
+                        uni.navigateTo({
+                            url: `/pages/submitResult/index?navigationTitle=提交结果&title=订单已提交到快递员&successNum=${res.result.successCount}&failNum=${res.result.failCount}`
+                        });
+                    }
+                } else {
+                    if (res.message.indexOf('未实名') > -1) {
+                        uni.showModal({
+                            title: '温馨提示',
+                            content: `您的实名信息已失效，请重新
+填写实名信息`,
+                            cancelText: '取消',
+                            confirmText: '去实名',
+                            cancelColor: '#333333',
+                            confirmColor: '#3B95FA',
+                            success: function (res) {
+                                uni.hideLoading();
+
+                                if (res.confirm) {
+                                    // 跳转到“申请协议关系”页面
+                                    app.globalData.putPreloadData(
+                                        'apply',
+                                        Promise.all([
+                                            getStaffInfoByCode({
+                                                request: JSON.stringify({
+                                                    staffCode: arr[0].empCode
+                                                })
+                                            }),
+                                            getCustomerUserInfo()
+                                        ])
+                                    );
+                                    app.globalData.query = {};
+                                    uni.navigateTo({
+                                        url: `/pages/applyAgreement/applyAgreement?staffCode=${arr[0].empCode}&from=realName`
+                                    });
+                                } else if (res.cancel) {
+                                }
+                            }
+                        });
+                        return;
+                    }
+
+                    uni.showModal({
+                        title: '提示',
+                        content: res.message,
+                        showCancel: false,
+                        cancelColor: '#333333',
+                        confirmColor: '#3B95FA'
+                    });
+                }
+            });
+        },
+
+        /**
+         * 提交订单
+         * @param 触发改事件的信息对象
+         */
+        submitOrder: async function (e) {
+            if (!this.handleUserAuth()) {
+                return;
+            }
+
+            uni.showLoading({
+                title: '处理中',
+                mask: true
+            }); // 底部固定栏右边按钮文本，也是触发该事件的按钮文本
+
+            const title = this.hobbyText;
+
+            if (title === '直接打印') {
+                if (!app.globalData.store.getters.connectedPrinter) {
+                    //未连接 --> 自动连接 --> 打印
+                    try {
+                        // 判断蓝牙是否可用
+                        let res = await bleUtil.checkBluetoothAdapterAvailable();
+
+                        if (res.available) {
+                            if (app.globalData.store.getters.userLastPrinter) {
+                                //连接过自动连接
+                                await this.linkPrinter(app.globalData.store.getters.userLastPrinter);
+
+                                if (!app.globalData.store.getters.connectedPrinter) {
+                                    return;
+                                }
+
+                                f; //连接后打印
+
+                                this.submitOrderRequest();
+                            } else {
+                                //未连接过跳列表
+                                uni.hideLoading(); //搜索打印机
+
+                                this.setData({
+                                    printerListVisible: true
+                                });
+                            }
+                        } else {
+                            uni.hideLoading();
+                            uni.showModal({
+                                showCancel: false,
+                                title: '提示',
+                                content: '手机蓝牙未开启,请前往开启',
+                                confirmColor: '#3B95FA'
+                            });
+                        }
+                    } catch (err) {
+                        uni.hideLoading();
+                        uni.showModal({
+                            showCancel: false,
+                            title: '提示',
+                            content: '手机蓝牙未开启,请前往开启',
+                            confirmColor: '#3B95FA'
+                        });
+                    }
+
+                    return;
+                }
+            }
+
+            if (title === '提交给供货商') {
+                uni.hideLoading();
+                this.setData({
+                    supplierVisible: true
+                });
+                return;
+            }
+
+            this.submitOrderRequest();
+        },
+
+        /**
+         * 微信用户信息授权回调
+         */
+        getUserInfo: function (e) {
+            if (e.detail.errMsg == 'getUserInfo:fail auth deny') {
+                uni.hideLoading();
+                this.closeAuthPopup();
+                console.log('用户拒绝授权');
+                return;
+            }
+
+            login().then(() => {
+                wxGetUserInfo().then(() => {
+                    this.onShowClone3389({});
+                });
+                this.closeAuthPopup();
+                let params = {
+                    eventId: '00002'
+                };
+                setBuriedPoint(params);
+            });
+        },
+
+        /**
+         * 连接打印机
+         */
+        linkPrinter: async function (printer) {
+            uni.showLoading({
+                title: '正在连接打印机',
+                mask: true
+            });
+
+            if (!printer.flag || printer.flag == 0) {
+                // 生成连接蓝牙需要的参数
+                printer['characteristic'] = {
+                    indicate: null,
+                    notify: null,
+                    read: null,
+                    write: null
+                };
+                printer['serviceId'] = null;
+                printer['name'] = printer.name || printer.deviceLabel; // 连接蓝牙
+
+                await bleUtil.closeBL();
+                await bleUtil
+                    .createBLEConnection(printer)
+                    .then((res) => {
+                        this.saveDeviceDeploy(printer); // 监听蓝牙连接状态
+
+                        uni.onBLEConnectionStateChange((res) => {
+                            console.log('蓝牙连接状态变化', res);
+
+                            if (!res.connected) {
+                                app.globalData.store.dispatch('setState', {
+                                    connectedPrinter: null
+                                });
+                            }
+                        });
+                    })
+                    .catch((err) => {
+                        uni.showModal({
+                            showCancel: false,
+                            title: '连接失败',
+                            content: '请检查蓝牙打印设备 ‘是否开启’ 或 ‘是否在通信范围内’ 或 ‘是否有可用的服务’...',
+                            cancelColor: '#333333',
+                            confirmColor: '#3B95FA'
+                        });
+                        console.warn('连接蓝牙失败');
+                    });
+            } else {
+                if (app.globalData.store.getters.connectedPrinter && (app.globalData.store.getters.connectedPrinter.flag == 0 || !app.globalData.store.getters.connectedPrinter.flag)) {
+                    await bleUtil.closeBL();
+                }
+
+                app.globalData.store.dispatch('setState', {
+                    userLastPrinter: printer,
+                    connectedPrinter: printer
+                });
+                uni.setStorageSync('userLastPrinter', printer);
+            }
+
+            uni.hideLoading();
+        },
+
+        // 保存打印机信息
+        saveDeviceDeploy(printer) {
+            const params = {
+                deviceId: printer.deviceId,
+                deviceLabel: printer.deviceLabel || printer.name,
+                pFlag: 0
+            };
+            cloudPrintScan(params)
+                .then((res) => {})
+                .catch((e) => {});
+        },
+
+        // 关闭授权弹窗
+        closeAuthPopup: function () {
+            this.setData({
+                authVisible: false
+            });
+        },
+
+        //
+        onClosePrinterList: function () {
+            this.setData({
+                printerListVisible: false
+            });
+        },
+
+        /**
+         * 连接蓝牙设备
+         */
+        onLinkPrinter: async function (e) {
+            this.onClosePrinterList();
+
+            try {
+                let res = await bleUtil.checkBluetoothAdapterAvailable();
+
+                if (res.available) {
+                    await this.linkPrinter(e.detail);
+
+                    if (!app.globalData.store.getters.connectedPrinter) {
+                        uni.showModal({
+                            title: '连接失败',
+                            content: '请检查打印设备是否开启或是否在通信范围内或是否有可用的服务',
+                            cancelText: '换打印机',
+                            confirmText: '知道了',
+                            cancelColor: '#333333',
+                            confirmColor: '#3B95FA',
+                            success: (res) => {
+                                if (res.confirm) {
+                                    //
+                                } else if (res.cancel) {
+                                    uni.navigateTo({
+                                        url: '/pages/center/page/printerManagement/printerManagement?from=newOrder'
+                                    });
+                                }
+                            }
+                        });
+                        return;
+                    } //连接后打印
+
+                    this.submitOrderRequest();
+                } else {
+                    uni.showModal({
+                        showCancel: false,
+                        title: '提示',
+                        content: '手机蓝牙未开启,请前往开启',
+                        confirmColor: '#3B95FA'
+                    });
+                }
+            } catch (err) {
+                uni.showModal({
+                    showCancel: false,
+                    title: '提示',
+                    content: '手机蓝牙未开启,请前往开启',
+                    confirmColor: '#3B95FA'
+                });
+            }
+        },
+
+        /**
+         * 发起下单请求
+         */
+        submitOrderRequest: async function () {
+            if (this.hobbyText === '提交给供货商' && !this.supplierItem) {
+                uni.showToast({
+                    title: '请选择供货商',
+                    icon: 'none',
+                    mask: true
+                });
+                return;
+            } // 生成下单参数
+
+            let senderInfo = {
+                sendMan: this.send.name,
+                sendMobile: this.send.phone,
+                sendProvince: this.send.province,
+                sendCity: this.send.city,
+                sendCounty: this.send.district,
+                sendAddress: this.send.address
+            }; // 收件信息列表
+
+            let recInfoList = this.receive.map((item) => {
+                return {
+                    recMan: item.name,
+                    recMobile: item.phone,
+                    recProvince: item.province,
+                    recCity: item.city,
+                    recCounty: item.district,
+                    recAddress: item.address,
+                    goodsType: item.goodsType,
+                    packageTotal: item.packageCount,
+                    buyerMessage: item.remark,
+                    weight: item.weight,
+                    collectionMoney: item.cod
+                };
+            }); // 发起新增订单请求
+
+            const res = await addOrder({
+                senderInfo: JSON.stringify(senderInfo),
+                recInfoList: JSON.stringify(recInfoList)
+            }); // 标识已经收、寄件信息已经下过单了
+
+            this.setData({
+                orderDataIsUse: true
+            });
+
+            if (res.status) {
+                uni.setStorageSync('newOrder', 'true'); // 订单列表(订单id、code)
+
+                const orderList = res.result; // 存储订单信息列表
+
+                uni.setStorageSync('printOrderList', JSON.stringify(orderList));
+                uni.hideLoading();
+                this.setData(
+                    {
+                        submitResult: orderList,
+                        canSubmit: false,
+                        receive: [
+                            {
+                                goodsType: '生活用品',
+                                packageCount: 1,
+                                weight: 1,
+                                remark: ''
+                            }
+                        ]
+                    },
+                    () => {
+                        if (this.hobbyText === '提交') {
+                            // 跳转到“待打印”页面
+                            uni.switchTab({
+                                url: '/pages/printing/printing'
+                            });
+                            uni.hideLoading();
+                        } else if (this.hobbyText === '提交给快递员打印') {
+                            this.submitToCourier();
+                        } else if (this.hobbyText === '直接打印') {
+                            this.submitPrint();
+                        } else if (this.hobbyText === '提交给供货商') {
+                            this.submitSupplierConfig();
+                        }
+                    }
+                );
+            } else {
+                uni.showToast({
+                    title: res.message,
+                    icon: 'none',
+                    mask: true
+                });
+            }
+        },
+
+        /**
+         * 获取订单信息
+         */
+        getOrderInfo: async function (tid, shopId) {
+            try {
+                const res = await selectOrderInfo({
+                    tid: tid,
+                    shopId: shopId
+                });
+
+                if (res.status) {
+                    let orderInfo = res.result.orderInfo;
+                    orderInfo.shopName = res.result.shopName;
+                    const sendAddress = {
+                        name: orderInfo.sendMan,
+                        phone: orderInfo.sendPhone || orderInfo.sendMobile,
+                        province: orderInfo.sendProvince,
+                        city: orderInfo.sendCity,
+                        district: orderInfo.sendCounty,
+                        address: orderInfo.sendAddress,
+                        isDefault: false
+                    };
+                    const recAddress = {
+                        name: orderInfo.recMan,
+                        phone: orderInfo.recPhone || orderInfo.recMobile,
+                        province: orderInfo.recProvince,
+                        city: orderInfo.recCity,
+                        district: orderInfo.recCounty,
+                        address: orderInfo.recAddress,
+                        goodsType: res.result.goodsInfo[0].title,
+                        packageCount: res.result.goodsInfo[0].num,
+                        remark: orderInfo.buyerMessage || '',
+                        weight: orderInfo.weight ? orderInfo.weight / 1000 : 1,
+                        cod: orderInfo.collectionMoney || null
+                    };
+                    this.setData(
+                        {
+                            send: sendAddress,
+                            receive: [recAddress]
+                        },
+                        () => {
+                            this.setData({
+                                canSubmit: this.validateOrderInfo()
+                            });
+                        }
+                    );
+                }
+            } catch (err) {
+                console.warn('订单详情', err);
+            }
+        },
+
+        /**
+         * 获取默认寄件人地址
+         */
+        getDefaultSendAddress: async function () {
+            const res = await getDefaultSendAddress({});
+
+            if (res.status) {
+                this.setData({
+                    send: {
+                        id: res.result.id,
+                        name: res.result.senderName,
+                        phone: res.result.senderPhone || res.result.senderMobilePhone,
+                        province: res.result.senderProvince,
+                        city: res.result.senderCity,
+                        district: res.result.senderCountry,
+                        address: res.result.senderAddr,
+                        isDefault: res.result.isDefault === '1'
+                    }
+                });
+            }
+        },
+
+        /**
+         * 跳转到编辑收件人信息页面
+         */
+        toEditReceiveInfo: function (e) {
+            const index = e.currentTarget.dataset.index;
+            uni.navigateTo({
+                url: `/pages/newAddress/newAddress?mode=2&index=${index}&address=${encodeURIComponent(JSON.stringify(this.receive[index]))}`
+            });
+        },
+
+        /**
+         * 跳转到添加收件人页面
+         */
+        toAddReceiveInfo: function (e) {
+            uni.navigateTo({
+                url: '/pages/newAddress/newAddress?mode=3'
+            });
+        },
+
+        /**
+         * 跳转到地址解析页面
+         */
+        toAddressAnalysis: function () {
+            uni.navigateTo({
+                url: '/pages/addressAnalysis/addressAnalysis'
+            });
+        },
+
+        handleUserAuth: function () {
+            if (!app.globalData.store.getters.mobile || !app.globalData.store.getters.userInfo) {
+                wxGetUserInfo().then((res) => {
+                    if (!res) {
+                        this.setData({
+                            authVisible: true
+                        });
+                        return false;
+                    } else {
+                        wxLogin()
+                            .then((res) => miniappLogin(res))
+                            .then((res) => {
+                                if (!res) {
+                                    uni.showModal({
+                                        title: '温馨提示',
+                                        content: '登录后才可进行更多操作，请登录',
+                                        cancelText: '暂不登录',
+                                        confirmText: '立即登录',
+                                        cancelColor: '#333333',
+                                        confirmColor: '#3B95FA',
+                                        success: function (res) {
+                                            uni.hideLoading();
+
+                                            if (res.confirm) {
+                                                uni.navigateTo({
+                                                    url: '/pages/authorization/authorization'
+                                                });
+                                            } else if (res.cancel) {
+                                                //
+                                            }
+                                        }
+                                    });
+                                    return false;
+                                }
+
+                                return true;
+                            });
+                    }
+                });
+                return false;
+            }
+
+            return true;
+        },
+
+        /**
+         * 跳转到收件人地址簿页面
+         */
+        toReceiveAddressBook: function () {
+            if (!this.handleUserAuth()) {
+                return;
+            }
+
+            uni.navigateTo({
+                url: '/pages/receiveAddressBook/receiveAddressBook?mode=1'
+            });
+        },
+
+        /**
+         * 校验订单信息是否完整
+         */
+        validateOrderInfo: function () {
+            // 校验寄件人信息
+            const send = this.send;
+
+            if (isBlank(send.name) || isBlank(send.phone) || isBlank(send.province) || isBlank(send.city) || isBlank(send.district) || isBlank(send.address)) {
+                return false;
+            } // 校验收件人信息
+
+            const receive = this.receive;
+
+            for (let i = 0; i < receive.length; i++) {
+                if (
+                    isBlank(receive[i].name) ||
+                    isBlank(receive[i].phone) ||
+                    isBlank(receive[i].province) ||
+                    isBlank(receive[i].city) ||
+                    isBlank(receive[i].district) ||
+                    isBlank(receive[i].address) ||
+                    isBlank(receive[i].goodsType)
+                ) {
+                    return false;
+                }
+            }
+
+            return true;
+        },
+
+        touchmove: function () {
+            return;
+        },
+
+        catchtouchmove() {
+            console.log('占位：函数 catchtouchmove 未声明');
+        }
+    }
+};
+</script>
+<style>
+.wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.popup {
+    background: rgba(0, 0, 0, 0) !important;
+}
+
+.authPrinterTotol {
+    width: 100%;
+    /* margin: 0 auto 10px; */
+    background-color: #fff;
+    position: relative;
+    padding-top: 80rpx;
+    text-align: center;
+    overflow: hidden;
+}
+
+.closePopup {
+    position: absolute;
+    right: 20rpx;
+    top: 20rpx;
+    font-size: 60rpx;
+    padding: 0 25rpx;
+    color: #ccc;
+}
+
+.authText {
+    font-size: 36rpx;
+    color: #333333;
+    margin: 30rpx 0;
+}
+
+.authWxLogin {
+    width: 630rpx;
+    height: 88rpx;
+    line-height: 88rpx;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 32rpx;
+    background: #00bd64;
+    color: #fff;
+    margin: 50rpx auto 80rpx;
+}
+
+.wxIco {
+    width: 45rpx;
+    height: 45rpx;
+    margin-right: 20rpx;
+}
+
+.send {
+    margin: 20rpx 0;
+}
+
+.receive {
+    margin: 6rpx 0;
+}
+
+.receive-bar {
+    width: 710rpx;
+    height: 88rpx;
+    background: #fff;
+    border-radius: 10rpx;
+    margin: 6rpx auto;
+    display: flex;
+    align-items: center;
+    box-shadow: 0 2rpx 10px rgba(0, 0, 0, 0.1);
+}
+
+.receive-logo {
+    width: 36rpx;
+    height: 36rpx;
+    border-radius: 50%;
+    background: #ff8a00;
+    margin: 0 30rpx;
+    color: #fff;
+    font-size: 22rpx;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.count-tip {
+    color: #333;
+    font-size: 28rpx;
+    line-height: 32rpx;
+    flex-grow: 1;
+}
+
+.vertical-line-short {
+    width: 1px;
+    height: 60rpx;
+    background: #d9d9d9;
+}
+
+.horizontal-line {
+    width: 650rpx;
+    height: 1px;
+    background: #d9d9d9;
+}
+
+.address-book {
+    width: 130rpx;
+    color: #3b95fa;
+    font-size: 24rpx;
+    line-height: 32rpx;
+    display: flex;
+    justify-content: center;
+}
+
+.add-receive {
+    width: 240rpx;
+    height: 60rpx;
+    border-radius: 10rpx;
+    color: #3b95fa;
+    border: 1px solid #3b95fa;
+    margin: 20rpx 255rpx 31rpx 255rpx;
+    font-size: 26rpx;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.intelligent-fill {
+    background: #fff;
+    width: 710rpx;
+    /* height: 227rpx; */
+    margin: 0 20rpx;
+    border-radius: 10rpx;
+    /* box-shadow: 0 2rpx 10px rgba(0, 0, 0, 0.1); */
+    border: 1rpx solid rgba(0, 0, 0, 0.1);
+    display: flex;
+    flex-direction: column;
+}
+
+.intelligent-fill-top-space {
+    margin-top: 50rpx;
+}
+
+.intelligent-fill .title {
+    font-size: 26rpx;
+    line-height: 32rpx;
+    color: #666;
+    margin: 27rpx 29rpx 26rpx;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.intelligent-fill .title text {
+    color: #999;
+    font-size: 22rpx;
+}
+
+.intelligent-fill .address {
+    width: 628rpx;
+    height: 68rpx;
+    margin-left: 30rpx;
+    margin-top: 31rpx;
+    font-size: 28rpx;
+    line-height: 40rpx;
+    color: #ccc;
+    text-align: justify;
+}
+
+.intelligent-fill-explain {
+    font-size: 24rpx;
+    color: #999999;
+    margin-top: 30rpx;
+    margin-bottom: 300rpx;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.submit-bar {
+    width: 750rpx;
+    height: 100rpx;
+    background: #fff;
+    position: fixed;
+    left: 0;
+    bottom: 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 0 8rpx 0 #e6e6e6;
+    padding: 10rpx 30rpx;
+    z-index: 2;
+}
+
+.submit-bar-config {
+    font-size: 32rpx;
+    color: #666;
+    display: flex;
+    align-items: center;
+}
+
+.submit-bar-config image {
+    width: 66rpx;
+    height: 66rpx;
+}
+
+.submit-bar .submit-btn,
+.printConfig .submit-btn {
+    min-width: 200rpx;
+    height: 80rpx;
+    background: #3b95fa;
+    border-radius: 10rpx;
+    color: #fff;
+    font-size: 32rpx;
+    line-height: 36rpx;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 10rpx 30rpx;
+}
+
+.submit-bar .disable {
+    background: #ccc;
+}
+
+.popup {
+    background: rgba(0, 0, 0, 0) !important;
+}
+
+.PrinterTotol {
+    width: 90%;
+    margin: 10px auto;
+    background-color: #fff;
+    border-radius: 10px;
+}
+
+.PrinterTotol > text {
+    display: block;
+    border-bottom: 1px solid #d9d9d9;
+    padding: 15px 0;
+    text-align: center;
+    font-size: 15px;
+}
+
+.PrinterTotol > text:active {
+    opacity: 0.7;
+}
+
+.PrinterTotol > text:last-child {
+    border-bottom: 0px;
+}
+
+.explain-popup-root {
+    border-radius: 10rpx;
+}
+
+.explain-popup {
+    width: 540rpx;
+    height: 707.8rpx;
+    display: flex;
+    flex-direction: column;
+}
+
+.explain-popup .title {
+    font-size: 32rpx;
+    line-height: 32rpx;
+    color: #333;
+    margin-top: 39rpx;
+    margin-bottom: 63rpx;
+    margin-left: 127rpx;
+    margin-right: 127rpx;
+}
+
+.explain-popup .close {
+    position: absolute;
+    right: 26rpx;
+    top: 24rpx;
+}
+
+.explain-popup .explain-info {
+    font-size: 28rpx;
+    line-height: 32rpx;
+    color: #333;
+    display: flex;
+    flex-direction: row;
+}
+
+.explain-popup .explain-info .label {
+    width: 36rpx;
+    height: 36rpx;
+    border-radius: 50%;
+    background: #3b95fa;
+    margin-left: 40rpx;
+    margin-right: 20rpx;
+    color: #fff;
+    font-size: 22rpx;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.explain-popup .explain-info .text {
+    width: 389rpx;
+    text-align: justify;
+}
+
+.explain-popup .address-explain {
+    width: 448rpx;
+    height: 168rpx;
+    margin: 30rpx 40rpx;
+}
+
+.goods-type-popup {
+    width: 100%;
+    height: 619rpx;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.goods-type-popup .title {
+    margin-top: 39rpx;
+    margin-bottom: 59rpx;
+    color: #666;
+    font-size: 32rpx;
+    line-height: 40rpx;
+}
+
+.goods-type-popup .goods-type-list {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.goods-type-popup .goods-type-list .goods-type-item {
+    width: 210rpx;
+    height: 66rpx;
+    line-height: 66rpx;
+    text-align: center;
+    margin: 0 15rpx 28rpx 15rpx;
+    border: 1px solid #999;
+    border-radius: 10rpx;
+    font-size: 28rpx;
+    color: #999;
+}
+
+.goods-type-popup .goods-type-list .goods-type-item-selected {
+    width: 210rpx;
+    height: 66rpx;
+    line-height: 66rpx;
+    text-align: center;
+    border-radius: 10rpx;
+    font-size: 28rpx;
+    margin: 0 15rpx 28rpx 15rpx;
+    border: 1px solid #3b95fa;
+    background: #d8eafe;
+    color: #3b95fa;
+}
+
+.goods-type-popup .other-goods-type {
+    width: 690rpx;
+    height: 160rpx;
+    border: 1px solid #999;
+    border-radius: 10rpx;
+}
+
+.goods-type-popup .other-goods-type textarea {
+    width: 630rpx;
+    height: 100rpx;
+    margin-top: 30rpx;
+    margin-left: 30rpx;
+    font-size: 28rpx;
+    color: #333;
+}
+
+.goods-type-popup .other-goods-type .other-goods-type-place-holder {
+    color: #ccc;
+    font-size: 28rpx;
+}
+
+.goods-type-popup .confirm {
+    width: 690rpx;
+    height: 80rpx;
+    margin-top: 30rpx;
+    background: #3b95fa;
+    border-radius: 10rpx;
+    line-height: 80rpx;
+    text-align: center;
+    color: #fff;
+}
+
+.mb100 {
+    margin-bottom: 100rpx;
+}
+
+.copy-dialog-popup .title {
+    color: #fff;
+    background: #3b95fa;
+    padding: 20rpx;
+    font-size: 32rpx;
+    text-align: center;
+}
+
+.copy-dialog-popup {
+    width: 540rpx;
+}
+
+.copy-dialog-body {
+    font-size: 30rpx;
+    padding: 40rpx 40rpx 50rpx;
+}
+
+.copy-dialog-body view:not(:last-child) {
+    margin-bottom: 10rpx;
+}
+
+.copy-dialog-foot {
+    display: flex;
+    align-items: center;
+}
+
+.copy-dialog-foot view {
+    width: 50%;
+    text-align: center;
+    padding: 30rpx 0;
+    border-top: 2rpx solid #d2d3d5;
+}
+
+.copy-dialog-foot .no-use {
+    border-right: 2rpx solid #d2d3d5;
+    font-size: 34rpx;
+}
+
+.copy-dialog-foot .use {
+    font-size: 34rpx;
+    color: #3b95fa;
+}
+
+.errorcolor {
+    color: #ff8a00;
+}
+
+.printConfig {
+    padding: 10rpx 20rpx;
+    background: #fff;
+}
+
+.printConfig .title {
+    display: flex;
+    justify-content: space-between;
+    font-size: 32rpx;
+    color: #333;
+    border-bottom: 2rpx solid #d9d9d9;
+    padding: 30rpx 0;
+}
+
+.printConfig .configlist {
+    display: flex;
+    justify-content: space-between;
+    font-size: 28rpx;
+    color: #333;
+    border-bottom: 2rpx solid #d9d9d9;
+    padding: 30rpx 0;
+    margin-bottom: 100rpx;
+}
+
+.printConfig .configlist .printValue {
+    display: flex;
+    justify-content: space-between;
+    color: #b2b2b2;
+}
+
+.printConfig .submit-btn {
+    margin-top: 30rpx;
+}
+
+.printConfig .configlist .printValue .courierColor {
+    color: #3b95fa;
+}
+
+.wordWarp {
+    word-wrap: break-word;
+}
+
+.template-name {
+    font-size: 24rpx;
+    color: #999;
+    margin-top: 16rpx;
+}
+</style>

@@ -1,0 +1,783 @@
+
+.container {
+    padding: 0rpx 0 100rpx 0;
+}
+.listCount {
+    font-size: 28rpx;
+    color: #333;
+    padding: 10rpx 30rpx;
+}
+.info {
+    position: relative;
+    padding-left: 30rpx;
+    background-color: #fff;
+    box-sizing: border-box;
+    margin-top: 10rpx;
+    border-top: 1px solid #e6e6e6;
+    border-bottom: 1px solid #e6e6e6;
+}
+.send_box,
+.print_send_box {
+    position: relative;
+    width: 100%;
+    height: 80rpx;
+    line-height: 78rpx;
+    padding: 0 30rpx 0 60rpx;
+    box-sizing: border-box;
+    border-bottom: 1px solid #e6e6e6;
+}
+.print_send_box {
+    padding-left: 0;
+}
+.icon-box1 {
+    position: absolute;
+    left: -30rpx;
+    top: 0;
+    width: 90rpx;
+    height: 78rpx;
+}
+.icon {
+    position: absolute;
+    left: 30rpx;
+    top: 20%;
+}
+.order_time {
+    display: inline-block;
+    color: #666;
+    font-size: 26rpx;
+    vertical-align: top;
+}
+.plateFormID {
+    float: right;
+    color: #222;
+    font-size: 28rpx;
+    text-align: right;
+}
+.send_name {
+    float: right;
+    color: #222;
+    font-size: 28rpx;
+    text-align: right;
+    max-width: 240rpx;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    display: flex;
+    align-items: center;
+}
+.send_name image {
+    width: 44rpx;
+    height: 44rpx;
+    border-radius: 50%;
+}
+.nickNamePic {
+    margin-right: 10rpx;
+}
+.rec_img {
+    position: absolute;
+    top: 30%;
+    left: 0;
+    border-radius: 50%;
+    width: 36rpx;
+    height: 36rpx;
+}
+.shareButton {
+    width: 154rpx;
+    height: 50rpx;
+    background: #fff;
+    border: 2rpx solid #999;
+    border-radius: 12rpx;
+    color: #999;
+    font-size: 24rpx;
+    line-height: 54rpx;
+    display: inline-block;
+    margin-right: 10rpx;
+    line-height: 50rpx;
+}
+.shareButton::after {
+    border: none;
+}
+.express_billcode {
+    color: #333;
+    font-size: 26rpx;
+    line-height: 44rpx;
+    display: flex;
+    align-items: center;
+}
+.rec_name {
+    color: #333;
+    font-size: 28rpx;
+    line-height: 44rpx;
+    display: flex;
+    align-items: center;
+}
+.text {
+    margin-right: 20rpx;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    max-width: 310rpx;
+    display: inline-block;
+}
+.rec_addr {
+    color: #666;
+    font-size: 26rpx;
+    line-height: 44rpx;
+}
+.rec_more {
+    color: #666;
+    font-size: 24rpx;
+    width: 100rpx;
+    display: inline-block;
+    padding: 20rpx 0 20rpx 60rpx;
+}
+.rec_more image {
+    width: 44rpx;
+    height: 44rpx;
+}
+.orderItemBottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-top: 2rpx solid #e6e6e6;
+    margin-top: 20rpx;
+}
+.orderItemOperation {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    padding-right: 20rpx;
+}
+.orderOperationBtn {
+    height: 54rpx;
+    background: #fff;
+    border: 2rpx solid #999;
+    color: #666666;
+    font-size: 24rpx;
+    line-height: 54rpx;
+    display: inline-block;
+    margin-right: 10rpx;
+}
+.orderOperationBtn::after {
+    border: none;
+}
+.rec_expressor {
+    float: right;
+    color: #666;
+    font-size: 24rpx;
+    padding: 20rpx 30rpx 20rpx 0;
+}
+.tab {
+    position: relative;
+    width: 100%;
+    height: 88rpx;
+    background-color: #fff;
+}
+.tab-title {
+    display: inline-block;
+    width: 50%;
+    line-height: 88rpx;
+    color: #999;
+    font-size: 30rpx;
+    text-align: center;
+    box-sizing: border-box;
+}
+.tab-title-curr {
+    color: #3b95fa;
+    border-bottom: 4rpx solid #3b95fa;
+    font-size: 30rpx;
+    text-align: center;
+    box-sizing: border-box;
+}
+.loadOver {
+    width: 100%;
+    height: 70rpx;
+    line-height: 70rpx;
+    text-align: center;
+    color: #999;
+    font-size: 24rpx;
+    background-color: #f2f4f7;
+}
+.info-box,
+._info-box {
+    width: 100%;
+    margin-top: 20rpx;
+    box-sizing: border-box;
+    display: flex;
+    justify-content: space-between;
+    overflow: hidden;
+}
+.content-box {
+    position: relative;
+    width: 100%;
+    padding: 10rpx 0 0 60rpx;
+    line-height: 22px;
+    box-sizing: border-box;
+}
+.look_express {
+    width: 154rpx;
+    line-height: 46rpx;
+    font-size: 24rpx;
+    text-align: center;
+    color: #999;
+    border: 2rpx solid #999;
+    border-radius: 12rpx;
+}
+.delete,
+._delete {
+    width: 200rpx;
+    line-height: 210rpx;
+    text-align: center;
+    font-size: 32rpx;
+    color: #fff;
+    background-color: #f95252;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    -webkit-transform: translateX(200rpx);
+    transform: translateX(200rpx);
+    transition: all 0.4s;
+}
+.touch-move-active .info,
+.touch-move-active .delete,
+.touch-move-active ._delete {
+    -webkit-transform: translateX(0);
+    transform: translateX(0);
+}
+.status-box {
+    position: absolute;
+    top: 8rpx;
+    right: 30rpx;
+}
+.status,
+.status1,
+.status2 {
+    display: inline-block;
+    height: 50rpx;
+    line-height: 50rpx;
+    font-size: 28rpx;
+    text-align: center;
+}
+.status {
+    color: #fd5454;
+}
+.status1 {
+    color: #5fb8fa;
+}
+.status2 {
+    color: #bebebe;
+}
+.replay {
+    border-radius: 50rpx;
+    position: absolute;
+    bottom: 20rpx;
+    right: 30rpx;
+    width: 140rpx;
+    height: 50rpx;
+    line-height: 50rpx;
+    text-align: center;
+    border: 1px solid #e6e6e6;
+    color: #333;
+    font-size: 28rpx;
+}
+._delete {
+    height: 260rpx;
+    line-height: 260rpx;
+}
+.info1,
+.info2 {
+    display: inline-block;
+    font-size: 26rpx;
+    box-sizing: border-box;
+    vertical-align: middle;
+}
+.info1 {
+    width: 100%;
+    padding-left: 48rpx;
+}
+.info2 {
+    width: calc(100% - 120rpx);
+    padding-left: 52rpx;
+}
+.name {
+    line-height: 46rpx;
+    color: #333;
+    font-size: 30rpx;
+}
+.tid {
+    font-size: 28rpx;
+}
+.addr {
+    line-height: 45rpx;
+    color: #777;
+}
+.time {
+    line-height: 45rpx;
+    color: #777;
+}
+.icon,
+.icon_all {
+    position: absolute;
+    left: 30rpx;
+    top: 26%;
+}
+.icon_all {
+    top: 21%;
+}
+.img-box1 {
+    position: absolute;
+    right: 0;
+    top: 50%;
+    margin-top: -65rpx;
+    width: 100rpx;
+    height: 130rpx;
+}
+.icon-box2 {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 30rpx;
+    width: 150rpx;
+    height: 100rpx;
+    line-height: 98rpx;
+}
+.img-box2 {
+    position: absolute;
+    right: 0;
+    top: 0;
+    width: 100rpx;
+    height: 90rpx;
+}
+.btn120 {
+    position: absolute;
+    right: 30rpx;
+    bottom: 30rpx;
+    width: 120rpx;
+    height: 44rpx;
+    line-height: 44rpx;
+    text-align: center;
+    font-size: 24rpx;
+    padding: 0;
+}
+.btn-bottom {
+    position: fixed;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 20;
+    height: 100rpx;
+    background-color: #fff;
+    border-top: 1px solid #d9d9d9;
+    box-sizing: border-box;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+}
+.hobby {
+    font-size: 28rpx;
+    margin: 0 24rpx;
+    color: #333333;
+    padding: 10rpx 5rpx;
+    position: relative;
+    z-index: 20;
+}
+.hobbyGuide {
+    width: 100%;
+    height: 100%;
+    background: #fff;
+    position: absolute;
+    bottom: 0;
+    z-index: 999;
+    text-align: center;
+    border-radius: 6rpx;
+    line-height: 60rpx;
+}
+.hobbyBox {
+    display: flex;
+    align-items: center;
+}
+.image {
+    width: 66rpx;
+    height: 66rpx;
+}
+.hobbyGuideCon {
+    width: 450rpx;
+    height: 250rpx;
+    background: #fff;
+    position: absolute;
+    padding: 40rpx 50rpx 10rpx;
+    bottom: 100rpx;
+    left: -200rpx;
+    z-index: 999;
+    border-radius: 6rpx;
+    line-height: 60rpx;
+}
+.hobbyGuideCon image {
+    width: 238rpx;
+    height: 142rpx;
+    position: absolute;
+    top: -110rpx;
+    left: 20rpx;
+    z-index: 9;
+}
+.hobbyGuideCon .arrow {
+    width: 200rpx;
+    height: 100rpx;
+    background: #fff;
+    position: absolute;
+    -webkit-transform: rotate(45deg);
+            transform: rotate(45deg);
+    border-radius: 10rpx;
+    bottom: 36rpx;
+    z-index: -1;
+    left: 120rpx;
+}
+.hobbyGuideConPrompt {
+    color: #666666;
+}
+.iKnow {
+    text-align: right;
+}
+.bodyMask,
+.btnBottomMask {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 10;
+    left: 0;
+    top: 0;
+}
+.btnBottomMask {
+    top: -1px;
+}
+.print-express {
+    display: inline-block;
+    width: 240rpx;
+    height: 100rpx;
+    line-height: 90rpx;
+    padding: 0 20rpx;
+    border-top: 1px solid #d9d9d9;
+    border-left: 1px solid #d9d9d9;
+    background-color: #fff;
+    vertical-align: middle;
+    box-sizing: border-box;
+}
+.popup {
+    background: rgba(0, 0, 0, 0) !important;
+}
+.PrinterTotol {
+    width: 90%;
+    margin: 10px auto;
+    background-color: #fff;
+    border-radius: 10px;
+}
+.PrinterTotol > text {
+    display: block;
+    border-bottom: 1px solid #d9d9d9;
+    padding: 15px 0;
+    text-align: center;
+    font-size: 15px;
+}
+.PrinterTotol > text:active {
+    opacity: 0.7;
+}
+.PrinterTotol > text:last-child {
+    border-bottom: 0px;
+}
+.authPrinterTotol {
+    width: 100%;
+    /* margin: 0 auto 10px; */
+    background-color: #fff;
+    position: relative;
+    padding-top: 80rpx;
+    text-align: center;
+    overflow: hidden;
+}
+.closePopup {
+    position: absolute;
+    right: 20rpx;
+    top: 20rpx;
+    font-size: 60rpx;
+    padding: 0 25rpx;
+    color: #ccc;
+}
+.authText {
+    font-size: 36rpx;
+    color: #333333;
+    margin: 30rpx 0;
+}
+.authWxLogin {
+    width: 630rpx;
+    height: 88rpx;
+    line-height: 88rpx;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 32rpx;
+    background: #00bd64;
+    color: #fff;
+    margin: 50rpx auto 80rpx;
+}
+.wxIco {
+    width: 45rpx;
+    height: 45rpx;
+    margin-right: 20rpx;
+}
+.selectExpress {
+    position: relative;
+    width: 134rpx;
+    height: 72rpx;
+    display: inline-block;
+    vertical-align: middle;
+    padding-left: 12rpx;
+    border-left: 1px solid #d9d9d9;
+    box-sizing: border-box;
+}
+.express {
+    display: inline-block;
+    font-size: 28rpx;
+    line-height: 70rpx;
+    vertical-align: top;
+}
+.print-img {
+    display: inline-block;
+    width: 50rpx;
+    height: 50rpx;
+    margin-right: 12rpx;
+    vertical-align: middle;
+}
+.print-img1 {
+    position: absolute;
+    top: 50%;
+    right: -8rpx;
+    margin-top: -8rpx;
+    width: 30rpx;
+    height: 16rpx;
+}
+.all {
+    display: inline-block;
+    vertical-align: middle;
+}
+.all_box,
+._all {
+    display: inline-block;
+    height: 100%;
+    padding-left: 80rpx;
+    font-size: 28rpx;
+    background-color: #fff;
+    vertical-align: middle;
+    box-sizing: border-box;
+}
+._all {
+    width: calc(100% - 480rpx);
+}
+.btn240 {
+    display: inline-block;
+    min-width: 240rpx;
+    height: 80rpx;
+    line-height: 80rpx;
+    font-size: 32rpx;
+    margin-right: 16rpx;
+    vertical-align: middle;
+}
+.btn240::after {
+    border: none;
+    border-radius: 0;
+}
+.noAll {
+    display: inline-block;
+    vertical-align: middle;
+    height: 98rpx;
+    line-height: 98rpx;
+    margin-left: 30rpx;
+    color: #999;
+}
+.isAll {
+    color: #0f92f4;
+}
+.isChecked {
+    color: #fff;
+    border-color: #3b95fa;
+    background-color: #3b95fa;
+}
+.mask {
+    position: fixed;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 25;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+}
+.btn100 {
+    position: fixed;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 30;
+    width: 100%;
+    height: 100rpx;
+    line-height: 100rpx;
+    color: #fff;
+    border-radius: 0;
+}
+
+/* 取消订单 */
+.cancel_box {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    top: 0;
+    z-index: 30;
+}
+.cancel_content {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 35;
+    padding: 0 20rpx;
+    box-sizing: border-box;
+    transition: all 0.4s;
+    -webkit-transform: translateY(100%);
+            transform: translateY(100%);
+}
+.cancel_content_active {
+    -webkit-transform: translateY(0);
+            transform: translateY(0);
+}
+.cancel_cont {
+    width: 100%;
+    margin-bottom: 20rpx;
+    border-radius: 8rpx;
+    background-color: #fff;
+    overflow: hidden;
+}
+.cont_box {
+    max-height: 350rpx;
+}
+.white,
+.cont {
+    width: 100%;
+    height: 80rpx;
+    line-height: 78rpx;
+    color: #000;
+    font-size: 32rpx;
+    text-align: center;
+}
+.cont {
+    border-bottom: 1px solid #e6e6e6;
+}
+.cont_title {
+    color: #999;
+}
+.white {
+    margin-bottom: 20rpx;
+    border-radius: 8rpx;
+    background-color: #fff;
+}
+.copy-img {
+    display: inline-block;
+    position: relative;
+    box-sizing: border-box;
+    width: 22rpx;
+    height: 22rpx;
+    margin-left: 20rpx;
+    margin-right: 10rpx;
+}
+.copy-img::before {
+    position: absolute;
+    content: '';
+    top: 0;
+    left: 0;
+    width: 17rpx;
+    height: 17rpx;
+    border-top: 2rpx solid #ccc;
+    border-left: 2rpx solid #ccc;
+}
+.copy-img::after {
+    position: absolute;
+    content: '';
+    top: 6rpx;
+    left: 6rpx;
+    width: 16rpx;
+    height: 16rpx;
+    border: 2rpx solid #ccc;
+}
+.noLoginBox {
+    width: 100%;
+    height: 100%;
+    padding: 250rpx 30rpx 50rpx;
+    text-align: center;
+    box-sizing: border-box;
+}
+.loginText {
+    color: #999999;
+    font-size: 30rpx;
+    margin-bottom: 70rpx;
+}
+.loginBckIco {
+    width: 350rpx;
+    height: 350rpx;
+}
+.printConfig {
+    padding: 10rpx 20rpx;
+    background: #fff;
+}
+.printConfig .title {
+    display: flex;
+    justify-content: space-between;
+    font-size: 32rpx;
+    color: #333;
+    border-bottom: 2rpx solid #d9d9d9;
+    padding: 30rpx 0;
+}
+.printConfig .configlist {
+    display: flex;
+    justify-content: space-between;
+    font-size: 28rpx;
+    color: #333;
+    border-bottom: 2rpx solid #d9d9d9;
+    padding: 30rpx 0;
+    margin-bottom: 100rpx;
+}
+.printConfig .configlist .printValue {
+    display: flex;
+    justify-content: space-between;
+    color: #b2b2b2;
+}
+.printConfig .submit-btn {
+    margin-top: 30rpx;
+}
+.printConfig .configlist .printValue .courierColor {
+    color: #3b95fa;
+}
+.printConfig .submit-btn {
+    min-width: 200rpx;
+    height: 80rpx;
+    background: #3b95fa;
+    border-radius: 10rpx;
+    color: #fff;
+    font-size: 32rpx;
+    line-height: 36rpx;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 10rpx 30rpx;
+}
+
+/* 列表子项的蒙层，用于阻止功能事件 */
+.item-mask {
+    position: absolute;
+    top: 0;
+    right: 0;
+    left: 0;
+    bottom: 0;
+    background: rgba(255, 255, 255, 0.5);
+}
+

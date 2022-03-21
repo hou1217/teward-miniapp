@@ -1,0 +1,235 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* pages/center/page/eFaceUseList/eFaceUseList.wxss */
+.eFaceUseList .viewPrompt {
+    display: flex;
+    align-items: center;
+    padding: 30rpx;
+    justify-content: space-between;
+    background: #fef9e8;
+}
+.viewPrompt {
+    font-size: 30rpx;
+    color: #333333;
+}
+.viewPrompt image {
+    width: 44rpx;
+    height: 44rpx;
+}
+.searchBox {
+    padding: 30rpx;
+    background: #fff;
+    font-size: 32rpx;
+    color: #333;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 20rpx;
+}
+.searchBox .datePicker view {
+    color: #3b95fa;
+    display: flex;
+    align-items: center;
+}
+.datePicker image {
+    width: 34rpx;
+    height: 18rpx;
+    margin-left: 20rpx;
+}
+.useListBox {
+    background: #fff;
+    font-size: 32rpx;
+    color: #333;
+}
+.listTitle {
+    color: #999999;
+}
+.noData {
+    padding: 50rpx 30rpx;
+    text-align: center;
+    font-size: 30rpx;
+}
+.listTr {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 2rpx solid #e6e6e6;
+    padding: 30rpx;
+    position: relative;
+}
+.listTr view {
+    width: 30%;
+    text-align: center;
+}
+.listTr view image {
+    width: 26rpx;
+    height: 32rpx;
+    position: absolute;
+    right: 40rpx;
+    top: 48rpx;
+}
+

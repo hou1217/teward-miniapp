@@ -1,0 +1,895 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* pages/bill-management/bill-management.wxss */
+.tips {
+    background: #e5f1ff;
+    height: 88rpx;
+    color: #3b95fa;
+    font-size: 28rpx;
+    line-height: 88rpx;
+    padding: 0 30rpx;
+    display: flex;
+    justify-content: space-between;
+}
+.close {
+    font-size: 32rpx;
+    width: 20rpx;
+}
+.top {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 99;
+}
+.face-sheet-check {
+    display: flex;
+    align-items: center;
+    height: 88rpx;
+    background: #fff;
+    padding: 0 30rpx;
+    justify-content: space-between;
+}
+.face-sheet-check .image_arrow {
+    width: 16rpx;
+    height: 8rpx;
+    margin-left: 20rpx;
+}
+.bill-code-wap {
+    display: flex;
+    font-size: 28rpx;
+    align-items: center;
+}
+.price-list {
+    color: #3b95fa;
+    font-size: 28rpx;
+}
+.price-list .text {
+    -webkit-transform: scale(0.5, 1.5);
+            transform: scale(0.5, 1.5);
+    display: inline-block;
+}
+.bill-wrapper {
+    padding: 20px;
+}
+.bill-item {
+    text-align: center;
+    line-height: 90rpx;
+    border-bottom: 1px solid #eee;
+    font-size: 32rpx;
+    color: #333333;
+}
+.bottom-wrapper {
+    position: fixed;
+    /* height: 120rpx; */
+    padding: 20rpx;
+    bottom: 0;
+    width: 100%;
+    box-sizing: border-box;
+    background-color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    z-index: 1;
+}
+.bottom-wrapper > view {
+    /* float: right; */
+}
+.download-btn {
+    width: 280rpx;
+    height: 80rpx;
+    background: rgba(59, 149, 250, 1);
+    border-radius: 8rpx;
+    text-align: center;
+    line-height: 80rpx;
+    font-size: 32rpx;
+    color: #fff;
+}
+.total {
+    font-size: 30rpx;
+    margin-right: 20rpx;
+}
+.total .price {
+    color: #3b95fa;
+    font-size: 32rpx;
+    font-weight: 600;
+}
+.bill-list {
+    padding-top: 290rpx;
+    padding-bottom: 140rpx;
+}
+.mt202 {
+    padding-top: 202rpx;
+}
+.list-item {
+    height: 171rpx;
+    /* background:rgba(255,255,255,1); */
+    /* box-shadow:0px 1rpx 0px 0px rgba(230,230,230,1); */
+    background-color: #fff;
+    border-bottom: 1rpx solid #e6e6e6;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 30rpx;
+}
+.main-left {
+    display: flex;
+    align-items: center;
+}
+.show-font {
+}
+.show-font text {
+    width: 40rpx;
+    height: 40rpx;
+    border-radius: 20rpx;
+    background-color: orange;
+    text-align: center;
+    line-height: 40rpx;
+    display: block;
+    font-size: 28rpx;
+    color: #fff;
+}
+.bill-price {
+    font-weight: 600;
+}
+.remind {
+    font-size: 30rpx;
+    color: #3b95fa;
+}
+.bill-info {
+    margin-left: 30rpx;
+}
+.bill-info > view {
+    line-height: 40rpx;
+    text-align: left;
+}
+.bill-info > view:first-child {
+    font-size: 30rpx;
+    color: #333333;
+}
+.bill-info > view:nth-child(2) {
+    font-size: 30rpx;
+    color: #333333;
+    margin-top: 10rpx;
+}
+.bill-info > view:last-child {
+    font-size: 24rpx;
+    color: #999999;
+}
+.no-price {
+    text-align: center;
+    color: #999999;
+    font-size: 28rpx;
+    line-height: 44rpx;
+}
+.no-price image {
+    margin-top: 50rpx;
+    width: 280rpx;
+    height: 280rpx;
+    margin-bottom: 20rpx;
+}
+.remind-btn {
+    margin: 57rpx auto 0;
+    width: 360rpx;
+    height: 80rpx;
+    background: rgba(59, 149, 250, 1);
+    border-radius: 8rpx;
+    color: #fff;
+    line-height: 80rpx;
+}
+.no-courier {
+    margin-top: 50rpx;
+}
+.no-courier .des {
+    width: 80%;
+    margin: 0 auto;
+}
+.remind-btn-float {
+    width: 180rpx;
+    height: 50px;
+    right: 0;
+    padding-top: 20rpx;
+    padding-right: 26rpx;
+    padding-left: 26rpx;
+    box-sizing: border-box;
+    border-radius: 50px 0 0 50px;
+    position: fixed;
+    background: rgba(59, 149, 250, 1);
+    line-height: 30rpx;
+    font-size: 24rpx;
+    color: #fff;
+    z-index: 99999;
+    text-align: right;
+}
+.phone {
+    color: #3b95fa;
+}
+

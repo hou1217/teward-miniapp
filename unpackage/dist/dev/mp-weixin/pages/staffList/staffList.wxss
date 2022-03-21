@@ -1,0 +1,489 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* views/staffList/staffList.wxss */
+.empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+.popup {
+    background: rgba(0, 0, 0, 0) !important;
+}
+.authPrinterTotol {
+    width: 100%;
+    /* margin: 0 auto 10px; */
+    background-color: #fff;
+    position: relative;
+    padding-top: 80rpx;
+    text-align: center;
+    overflow: hidden;
+}
+.closePopup {
+    position: absolute;
+    right: 20rpx;
+    top: 20rpx;
+    font-size: 60rpx;
+    padding: 0 25rpx;
+    color: #ccc;
+}
+.authText {
+    font-size: 36rpx;
+    color: #333333;
+    margin: 30rpx 0;
+}
+.authWxLogin {
+    width: 630rpx;
+    height: 88rpx;
+    line-height: 88rpx;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 32rpx;
+    background: #00bd64;
+    color: #fff;
+    margin: 50rpx auto 80rpx;
+}
+.wxIco {
+    width: 45rpx;
+    height: 45rpx;
+    margin-right: 20rpx;
+}
+.staff-empty {
+    width: 371rpx;
+    height: 395rpx;
+    margin: 126rpx 0 27rpx 0;
+}
+.tip1 {
+    color: #666;
+    font-size: 34rpx;
+}
+.tip2 {
+    color: #666;
+    font-size: 28rpx;
+    line-height: 2;
+    margin-top: 87rpx;
+}
+.staff {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #fff;
+    margin-top: 10rpx;
+    box-shadow: 0 0 7rpx 1prx #e6e6e6 inset;
+    padding: 20rpx 30rpx;
+}
+.info {
+    display: flex;
+    align-items: center;
+}
+.avatar {
+    width: 72rpx;
+    height: 72rpx;
+    margin-right: 30rpx;
+}
+.base-info {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+.name {
+    color: #333;
+    font-size: 30rpx;
+}
+.time {
+    color: #666;
+    font-size: 26rpx;
+    margin-top: 10rpx;
+}
+.arrow {
+    width: 13.4rpx;
+    height: 22.6rpx;
+    margin-left: 18rpx;
+}
+.blue {
+    color: #3b95fa;
+}
+.red {
+    color: #f01d1d;
+}
+.orange {
+    color: #ff8a00;
+}
+.gray {
+    color: #999;
+}
+.click:active {
+    background-color: rgba(0, 0, 0, 0.1);
+    opacity: 0.7;
+}
+.btnBox {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    background: #fff;
+    padding: 10rpx 0;
+}
+.btn {
+    width: 650rpx;
+    border: none;
+    margin: 0 auto;
+    font-size: 32rpx;
+}
+

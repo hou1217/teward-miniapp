@@ -1,0 +1,10 @@
+{
+  "enablePullDownRefresh": false,
+  "navigationBarTitleText": "个人信息",
+  "usingComponents": {
+    "i-popup": "/components/popup/index",
+    "i-cell-group": "/components/cellGroup/index",
+    "i-cell": "/components/cell/index",
+    "i-icon": "/components/icon/index"
+  }
+}

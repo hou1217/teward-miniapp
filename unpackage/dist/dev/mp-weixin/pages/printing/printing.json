@@ -1,0 +1,9 @@
+{
+  "navigationBarTitleText": "待打印",
+  "usingComponents": {
+    "search-time": "/pages/components/searchTime/searchTime",
+    "empty": "/pages/components/empty/empty",
+    "print": "/pages/components/print/print",
+    "more-operations": "/pages/components/moreOperations/moreOperations"
+  }
+}

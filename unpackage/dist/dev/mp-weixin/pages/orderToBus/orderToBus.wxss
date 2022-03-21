@@ -1,0 +1,605 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/*.container{*/
+/*  display: flex;*/
+/*  justify-content: center;*/
+/*  align-items: center;*/
+/*}*/
+.orderToBusTitle {
+    box-sizing: border-box;
+    width: 750rpx;
+    margin: 30rpx 0 28rpx;
+    padding: 0 30rpx;
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+}
+.popup {
+    background: rgba(0, 0, 0, 0) !important;
+}
+.authPrinterTotol {
+    width: 100%;
+    /* margin: 0 auto 10px; */
+    background-color: #fff;
+    position: relative;
+    padding-top: 80rpx;
+    text-align: center;
+    overflow: hidden;
+}
+.closePopup {
+    position: absolute;
+    right: 20rpx;
+    top: 20rpx;
+    font-size: 60rpx;
+    padding: 0 25rpx;
+    color: #ccc;
+}
+.authText {
+    font-size: 36rpx;
+    color: #333333;
+    margin: 30rpx 0;
+}
+.authWxLogin {
+    width: 630rpx;
+    height: 88rpx;
+    line-height: 88rpx;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 32rpx;
+    background: #00bd64;
+    color: #fff;
+    margin: 50rpx auto 80rpx;
+}
+.wxIco {
+    width: 45rpx;
+    height: 45rpx;
+    margin-right: 20rpx;
+}
+.orderToBusTitle .grayCircle {
+    width: 72rpx;
+    height: 72rpx;
+    border-radius: 50%;
+    background-color: #cccccc;
+    margin-right: 19rpx;
+}
+.orderToBusTitle .title {
+    font-size: 32rpx;
+    color: #333333;
+}
+.addressBox {
+    width: 710rpx;
+    min-height: 200rpx;
+    border-radius: 10rpx;
+    background-color: #fff;
+    border: 1rpx solid #e6e6e6;
+    margin: 0 auto;
+    margin-bottom: 20rpx;
+}
+.sendAddress {
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+}
+.orderRow {
+    width: 710rpx;
+    min-height: 200rpx;
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+}
+.circleText {
+    width: 36rpx;
+    height: 36rpx;
+    border-radius: 50%;
+    color: #ffffff;
+    font-size: 24rpx;
+    text-align: center;
+    margin-left: 30rpx;
+}
+.addressMes {
+    width: 510rpx;
+    margin-left: 30rpx;
+    font-size: 30rpx;
+    color: #999999;
+}
+.y-line {
+    width: 1px;
+    height: 90rpx;
+    background-color: #d9d9d9;
+}
+.opt {
+    color: #3b95fa;
+    font-size: 24rpx;
+    width: 130rpx;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.nameAndPhone {
+    color: #333333;
+    font-size: 28rpx;
+}
+.ellipsis-1 {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 1;
+    overflow: hidden;
+}
+.name {
+    color: #333;
+    font-size: 28rpx;
+}
+.ellipsis-2 {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 1;
+    overflow: hidden;
+    word-break: break-all;
+    font-size: 24rpx;
+}
+.receiveAddress {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: center;
+}
+.leaveMess {
+    width: 710rpx;
+    height: 93rpx;
+    display: flex;
+    flex-direction: row;
+    justify-content: flex-start;
+    align-items: center;
+}
+.rowLine {
+    width: 650rpx;
+    border-bottom: 1px solid #d9d9d9;
+}
+.weui-input {
+    color: #b3b3b3;
+    font-size: 28rpx;
+    margin-left: 30rpx;
+    height: 48rpx;
+    line-height: 48rpx;
+    border: none;
+    outline: none;
+}
+.weui-input::-webkit-input-placeholder {
+    color: #d9d9d9;
+}
+.bottonView {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 750rpx;
+    background-color: #fff;
+}
+.imediateOrder {
+    width: 690rpx;
+    height: 80rpx;
+    line-height: 80rpx;
+    color: #ffffff;
+    margin: 10rpx auto;
+    background-color: #3b95fa;
+}
+
