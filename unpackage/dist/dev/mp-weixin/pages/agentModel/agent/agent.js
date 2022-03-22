@@ -590,7 +590,7 @@ var app = getApp();var _default =
 
                     {
                       type: 'image',
-                      url: that.$state.userInfo.avatarUrl,
+                      url: app.globalData.store.getters.userInfo.avatarUrl,
                       top: 20,
                       left: 20,
                       width: 44,
@@ -598,7 +598,7 @@ var app = getApp();var _default =
 
                     {
                       type: 'text',
-                      content: that.$state.userInfo.nickName + '(微信昵称)',
+                      content: app.globalData.store.getters.userInfo.nickName + '(微信昵称)',
                       fontSize: 14,
                       color: '#333',
                       textAlign: 'left',

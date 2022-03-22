@@ -3,7 +3,7 @@
     <view class="container">
         <view class="notice">中通快递管家知道您的身份，可以更好的为您服务</view>
         <view class="labelBox">
-            <view :class="item.isActive ? 'labelItem labelItemActive' : 'labelItem'" @tap="selectLabel" :data-index="index" v-for="(item, index) in identityLabel" :key="index">
+            <view :class="item.isActive ? 'labelItem labelItemActive' : 'labelItem'" @tap="selectLabel(index)" v-for="(item, index) in identityLabel" :key="index">
                 {{ item.label }}
             </view>
         </view>
@@ -13,6 +13,7 @@
 
 <script>
 import { getCustomerUserInfo, saveUserTags } from '../../../../utils/service';
+const app = getApp()
 const IDENTIFYlIST = {
     微商: 0,
     电商: 1,
@@ -105,15 +106,15 @@ export default {
          * 选中的额身份标签
          * @param index
          */
-        selectLabel(e) {
+        selectLabel(index) {
             const { identityLabel } = { ...this };
             identityLabel.forEach(function (item, index, arr) {
                 item.isActive = false;
             });
-            identityLabel[e.currentTarget.dataset.index].isActive = true;
+            identityLabel[index].isActive = true;
             this.setData({
                 identityLabel,
-                activeTag: identityLabel[e.currentTarget.dataset.index].id
+                activeTag: identityLabel[index].id
             });
         },
 

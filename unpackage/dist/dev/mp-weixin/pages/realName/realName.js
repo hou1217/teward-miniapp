@@ -25,7 +25,7 @@ createPage(_realName.default);
 
 "use strict";
 __webpack_require__.r(__webpack_exports__);
-/* harmony import */ var _realName_vue_vue_type_template_id_46c328a6_filter_modules_eyJmIjp7InR5cGUiOiJzY3JpcHQiLCJjb250ZW50IjoiIiwic3RhcnQiOjYxNzAsImF0dHJzIjp7Im1vZHVsZSI6ImYiLCJsYW5nIjoid3hzIiwic3JjIjoiLi4vLi4vdXRpbHMvZmlsdGVyLnd4cyJ9LCJlbmQiOjYxNzB9fQ_3D_3D___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./realName.vue?vue&type=template&id=46c328a6&filter-modules=eyJmIjp7InR5cGUiOiJzY3JpcHQiLCJjb250ZW50IjoiIiwic3RhcnQiOjYxNzAsImF0dHJzIjp7Im1vZHVsZSI6ImYiLCJsYW5nIjoid3hzIiwic3JjIjoiLi4vLi4vdXRpbHMvZmlsdGVyLnd4cyJ9LCJlbmQiOjYxNzB9fQ%3D%3D& */ 303);
+/* harmony import */ var _realName_vue_vue_type_template_id_46c328a6_filter_modules_eyJmIjp7InR5cGUiOiJzY3JpcHQiLCJjb250ZW50IjoiIiwic3RhcnQiOjU4OTAsImF0dHJzIjp7Im1vZHVsZSI6ImYiLCJsYW5nIjoid3hzIiwic3JjIjoiLi4vLi4vdXRpbHMvZmlsdGVyLnd4cyJ9LCJlbmQiOjU4OTB9fQ_3D_3D___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./realName.vue?vue&type=template&id=46c328a6&filter-modules=eyJmIjp7InR5cGUiOiJzY3JpcHQiLCJjb250ZW50IjoiIiwic3RhcnQiOjU4OTAsImF0dHJzIjp7Im1vZHVsZSI6ImYiLCJsYW5nIjoid3hzIiwic3JjIjoiLi4vLi4vdXRpbHMvZmlsdGVyLnd4cyJ9LCJlbmQiOjU4OTB9fQ%3D%3D& */ 303);
 /* harmony import */ var _realName_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./realName.vue?vue&type=script&lang=js& */ 305);
 /* harmony reexport (unknown) */ for(var __WEBPACK_IMPORT_KEY__ in _realName_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__) if(__WEBPACK_IMPORT_KEY__ !== 'default') (function(key) { __webpack_require__.d(__webpack_exports__, key, function() { return _realName_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__[key]; }) }(__WEBPACK_IMPORT_KEY__));
 /* harmony import */ var _realName_vue_vue_type_style_index_0_lang_css___WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./realName.vue?vue&type=style&index=0&lang=css& */ 307);
@@ -42,14 +42,14 @@ var renderjs
 
 var component = Object(_HBuilderX_2_7_9_20200527_full_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_3__["default"])(
   _realName_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__["default"],
-  _realName_vue_vue_type_template_id_46c328a6_filter_modules_eyJmIjp7InR5cGUiOiJzY3JpcHQiLCJjb250ZW50IjoiIiwic3RhcnQiOjYxNzAsImF0dHJzIjp7Im1vZHVsZSI6ImYiLCJsYW5nIjoid3hzIiwic3JjIjoiLi4vLi4vdXRpbHMvZmlsdGVyLnd4cyJ9LCJlbmQiOjYxNzB9fQ_3D_3D___WEBPACK_IMPORTED_MODULE_0__["render"],
-  _realName_vue_vue_type_template_id_46c328a6_filter_modules_eyJmIjp7InR5cGUiOiJzY3JpcHQiLCJjb250ZW50IjoiIiwic3RhcnQiOjYxNzAsImF0dHJzIjp7Im1vZHVsZSI6ImYiLCJsYW5nIjoid3hzIiwic3JjIjoiLi4vLi4vdXRpbHMvZmlsdGVyLnd4cyJ9LCJlbmQiOjYxNzB9fQ_3D_3D___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"],
+  _realName_vue_vue_type_template_id_46c328a6_filter_modules_eyJmIjp7InR5cGUiOiJzY3JpcHQiLCJjb250ZW50IjoiIiwic3RhcnQiOjU4OTAsImF0dHJzIjp7Im1vZHVsZSI6ImYiLCJsYW5nIjoid3hzIiwic3JjIjoiLi4vLi4vdXRpbHMvZmlsdGVyLnd4cyJ9LCJlbmQiOjU4OTB9fQ_3D_3D___WEBPACK_IMPORTED_MODULE_0__["render"],
+  _realName_vue_vue_type_template_id_46c328a6_filter_modules_eyJmIjp7InR5cGUiOiJzY3JpcHQiLCJjb250ZW50IjoiIiwic3RhcnQiOjU4OTAsImF0dHJzIjp7Im1vZHVsZSI6ImYiLCJsYW5nIjoid3hzIiwic3JjIjoiLi4vLi4vdXRpbHMvZmlsdGVyLnd4cyJ9LCJlbmQiOjU4OTB9fQ_3D_3D___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"],
   false,
   null,
   null,
   null,
   false,
-  _realName_vue_vue_type_template_id_46c328a6_filter_modules_eyJmIjp7InR5cGUiOiJzY3JpcHQiLCJjb250ZW50IjoiIiwic3RhcnQiOjYxNzAsImF0dHJzIjp7Im1vZHVsZSI6ImYiLCJsYW5nIjoid3hzIiwic3JjIjoiLi4vLi4vdXRpbHMvZmlsdGVyLnd4cyJ9LCJlbmQiOjYxNzB9fQ_3D_3D___WEBPACK_IMPORTED_MODULE_0__["components"],
+  _realName_vue_vue_type_template_id_46c328a6_filter_modules_eyJmIjp7InR5cGUiOiJzY3JpcHQiLCJjb250ZW50IjoiIiwic3RhcnQiOjU4OTAsImF0dHJzIjp7Im1vZHVsZSI6ImYiLCJsYW5nIjoid3hzIiwic3JjIjoiLi4vLi4vdXRpbHMvZmlsdGVyLnd4cyJ9LCJlbmQiOjU4OTB9fQ_3D_3D___WEBPACK_IMPORTED_MODULE_0__["components"],
   renderjs
 )
 
@@ -64,21 +64,21 @@ component.options.__file = "pages/realName/realName.vue"
 
 /***/ 303:
 /*!***********************************************************************************************************************************************************************************************************************************************************************************************!*\
-  !*** D:/产品三部/keeping-mini-uni_uni/pages/realName/realName.vue?vue&type=template&id=46c328a6&filter-modules=eyJmIjp7InR5cGUiOiJzY3JpcHQiLCJjb250ZW50IjoiIiwic3RhcnQiOjYxNzAsImF0dHJzIjp7Im1vZHVsZSI6ImYiLCJsYW5nIjoid3hzIiwic3JjIjoiLi4vLi4vdXRpbHMvZmlsdGVyLnd4cyJ9LCJlbmQiOjYxNzB9fQ%3D%3D& ***!
+  !*** D:/产品三部/keeping-mini-uni_uni/pages/realName/realName.vue?vue&type=template&id=46c328a6&filter-modules=eyJmIjp7InR5cGUiOiJzY3JpcHQiLCJjb250ZW50IjoiIiwic3RhcnQiOjU4OTAsImF0dHJzIjp7Im1vZHVsZSI6ImYiLCJsYW5nIjoid3hzIiwic3JjIjoiLi4vLi4vdXRpbHMvZmlsdGVyLnd4cyJ9LCJlbmQiOjU4OTB9fQ%3D%3D& ***!
   \***********************************************************************************************************************************************************************************************************************************************************************************************/
 /*! exports provided: render, staticRenderFns, recyclableRender, components */
 /***/ (function(module, __webpack_exports__, __webpack_require__) {
 
 "use strict";
 __webpack_require__.r(__webpack_exports__);
-/* harmony import */ var _HBuilderX_2_7_9_20200527_full_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_HBuilderX_2_7_9_20200527_full_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_webpack_preprocess_loader_index_js_ref_16_0_HBuilderX_2_7_9_20200527_full_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_webpack_uni_mp_loader_lib_template_js_HBuilderX_2_7_9_20200527_full_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_webpack_uni_app_loader_page_meta_js_HBuilderX_2_7_9_20200527_full_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_vue_loader_lib_index_js_vue_loader_options_HBuilderX_2_7_9_20200527_full_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_webpack_uni_mp_loader_lib_style_js_realName_vue_vue_type_template_id_46c328a6_filter_modules_eyJmIjp7InR5cGUiOiJzY3JpcHQiLCJjb250ZW50IjoiIiwic3RhcnQiOjYxNzAsImF0dHJzIjp7Im1vZHVsZSI6ImYiLCJsYW5nIjoid3hzIiwic3JjIjoiLi4vLi4vdXRpbHMvZmlsdGVyLnd4cyJ9LCJlbmQiOjYxNzB9fQ_3D_3D___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../HBuilderX.2.7.9.20200527.full/HBuilderX/plugins/uniapp-cli/node_modules/@dcloudio/vue-cli-plugin-uni/packages/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!../../../../HBuilderX.2.7.9.20200527.full/HBuilderX/plugins/uniapp-cli/node_modules/@dcloudio/vue-cli-plugin-uni/packages/webpack-preprocess-loader??ref--16-0!../../../../HBuilderX.2.7.9.20200527.full/HBuilderX/plugins/uniapp-cli/node_modules/@dcloudio/webpack-uni-mp-loader/lib/template.js!../../../../HBuilderX.2.7.9.20200527.full/HBuilderX/plugins/uniapp-cli/node_modules/@dcloudio/vue-cli-plugin-uni/packages/webpack-uni-app-loader/page-meta.js!../../../../HBuilderX.2.7.9.20200527.full/HBuilderX/plugins/uniapp-cli/node_modules/@dcloudio/vue-cli-plugin-uni/packages/vue-loader/lib??vue-loader-options!../../../../HBuilderX.2.7.9.20200527.full/HBuilderX/plugins/uniapp-cli/node_modules/@dcloudio/webpack-uni-mp-loader/lib/style.js!./realName.vue?vue&type=template&id=46c328a6&filter-modules=eyJmIjp7InR5cGUiOiJzY3JpcHQiLCJjb250ZW50IjoiIiwic3RhcnQiOjYxNzAsImF0dHJzIjp7Im1vZHVsZSI6ImYiLCJsYW5nIjoid3hzIiwic3JjIjoiLi4vLi4vdXRpbHMvZmlsdGVyLnd4cyJ9LCJlbmQiOjYxNzB9fQ%3D%3D& */ 304);
-/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "render", function() { return _HBuilderX_2_7_9_20200527_full_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_HBuilderX_2_7_9_20200527_full_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_webpack_preprocess_loader_index_js_ref_16_0_HBuilderX_2_7_9_20200527_full_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_webpack_uni_mp_loader_lib_template_js_HBuilderX_2_7_9_20200527_full_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_webpack_uni_app_loader_page_meta_js_HBuilderX_2_7_9_20200527_full_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_vue_loader_lib_index_js_vue_loader_options_HBuilderX_2_7_9_20200527_full_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_webpack_uni_mp_loader_lib_style_js_realName_vue_vue_type_template_id_46c328a6_filter_modules_eyJmIjp7InR5cGUiOiJzY3JpcHQiLCJjb250ZW50IjoiIiwic3RhcnQiOjYxNzAsImF0dHJzIjp7Im1vZHVsZSI6ImYiLCJsYW5nIjoid3hzIiwic3JjIjoiLi4vLi4vdXRpbHMvZmlsdGVyLnd4cyJ9LCJlbmQiOjYxNzB9fQ_3D_3D___WEBPACK_IMPORTED_MODULE_0__["render"]; });
+/* harmony import */ var _HBuilderX_2_7_9_20200527_full_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_HBuilderX_2_7_9_20200527_full_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_webpack_preprocess_loader_index_js_ref_16_0_HBuilderX_2_7_9_20200527_full_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_webpack_uni_mp_loader_lib_template_js_HBuilderX_2_7_9_20200527_full_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_webpack_uni_app_loader_page_meta_js_HBuilderX_2_7_9_20200527_full_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_vue_loader_lib_index_js_vue_loader_options_HBuilderX_2_7_9_20200527_full_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_webpack_uni_mp_loader_lib_style_js_realName_vue_vue_type_template_id_46c328a6_filter_modules_eyJmIjp7InR5cGUiOiJzY3JpcHQiLCJjb250ZW50IjoiIiwic3RhcnQiOjU4OTAsImF0dHJzIjp7Im1vZHVsZSI6ImYiLCJsYW5nIjoid3hzIiwic3JjIjoiLi4vLi4vdXRpbHMvZmlsdGVyLnd4cyJ9LCJlbmQiOjU4OTB9fQ_3D_3D___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../HBuilderX.2.7.9.20200527.full/HBuilderX/plugins/uniapp-cli/node_modules/@dcloudio/vue-cli-plugin-uni/packages/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!../../../../HBuilderX.2.7.9.20200527.full/HBuilderX/plugins/uniapp-cli/node_modules/@dcloudio/vue-cli-plugin-uni/packages/webpack-preprocess-loader??ref--16-0!../../../../HBuilderX.2.7.9.20200527.full/HBuilderX/plugins/uniapp-cli/node_modules/@dcloudio/webpack-uni-mp-loader/lib/template.js!../../../../HBuilderX.2.7.9.20200527.full/HBuilderX/plugins/uniapp-cli/node_modules/@dcloudio/vue-cli-plugin-uni/packages/webpack-uni-app-loader/page-meta.js!../../../../HBuilderX.2.7.9.20200527.full/HBuilderX/plugins/uniapp-cli/node_modules/@dcloudio/vue-cli-plugin-uni/packages/vue-loader/lib??vue-loader-options!../../../../HBuilderX.2.7.9.20200527.full/HBuilderX/plugins/uniapp-cli/node_modules/@dcloudio/webpack-uni-mp-loader/lib/style.js!./realName.vue?vue&type=template&id=46c328a6&filter-modules=eyJmIjp7InR5cGUiOiJzY3JpcHQiLCJjb250ZW50IjoiIiwic3RhcnQiOjU4OTAsImF0dHJzIjp7Im1vZHVsZSI6ImYiLCJsYW5nIjoid3hzIiwic3JjIjoiLi4vLi4vdXRpbHMvZmlsdGVyLnd4cyJ9LCJlbmQiOjU4OTB9fQ%3D%3D& */ 304);
+/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "render", function() { return _HBuilderX_2_7_9_20200527_full_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_HBuilderX_2_7_9_20200527_full_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_webpack_preprocess_loader_index_js_ref_16_0_HBuilderX_2_7_9_20200527_full_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_webpack_uni_mp_loader_lib_template_js_HBuilderX_2_7_9_20200527_full_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_webpack_uni_app_loader_page_meta_js_HBuilderX_2_7_9_20200527_full_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_vue_loader_lib_index_js_vue_loader_options_HBuilderX_2_7_9_20200527_full_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_webpack_uni_mp_loader_lib_style_js_realName_vue_vue_type_template_id_46c328a6_filter_modules_eyJmIjp7InR5cGUiOiJzY3JpcHQiLCJjb250ZW50IjoiIiwic3RhcnQiOjU4OTAsImF0dHJzIjp7Im1vZHVsZSI6ImYiLCJsYW5nIjoid3hzIiwic3JjIjoiLi4vLi4vdXRpbHMvZmlsdGVyLnd4cyJ9LCJlbmQiOjU4OTB9fQ_3D_3D___WEBPACK_IMPORTED_MODULE_0__["render"]; });
 
-/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "staticRenderFns", function() { return _HBuilderX_2_7_9_20200527_full_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_HBuilderX_2_7_9_20200527_full_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_webpack_preprocess_loader_index_js_ref_16_0_HBuilderX_2_7_9_20200527_full_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_webpack_uni_mp_loader_lib_template_js_HBuilderX_2_7_9_20200527_full_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_webpack_uni_app_loader_page_meta_js_HBuilderX_2_7_9_20200527_full_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_vue_loader_lib_index_js_vue_loader_options_HBuilderX_2_7_9_20200527_full_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_webpack_uni_mp_loader_lib_style_js_realName_vue_vue_type_template_id_46c328a6_filter_modules_eyJmIjp7InR5cGUiOiJzY3JpcHQiLCJjb250ZW50IjoiIiwic3RhcnQiOjYxNzAsImF0dHJzIjp7Im1vZHVsZSI6ImYiLCJsYW5nIjoid3hzIiwic3JjIjoiLi4vLi4vdXRpbHMvZmlsdGVyLnd4cyJ9LCJlbmQiOjYxNzB9fQ_3D_3D___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"]; });
+/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "staticRenderFns", function() { return _HBuilderX_2_7_9_20200527_full_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_HBuilderX_2_7_9_20200527_full_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_webpack_preprocess_loader_index_js_ref_16_0_HBuilderX_2_7_9_20200527_full_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_webpack_uni_mp_loader_lib_template_js_HBuilderX_2_7_9_20200527_full_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_webpack_uni_app_loader_page_meta_js_HBuilderX_2_7_9_20200527_full_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_vue_loader_lib_index_js_vue_loader_options_HBuilderX_2_7_9_20200527_full_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_webpack_uni_mp_loader_lib_style_js_realName_vue_vue_type_template_id_46c328a6_filter_modules_eyJmIjp7InR5cGUiOiJzY3JpcHQiLCJjb250ZW50IjoiIiwic3RhcnQiOjU4OTAsImF0dHJzIjp7Im1vZHVsZSI6ImYiLCJsYW5nIjoid3hzIiwic3JjIjoiLi4vLi4vdXRpbHMvZmlsdGVyLnd4cyJ9LCJlbmQiOjU4OTB9fQ_3D_3D___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"]; });
 
-/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "recyclableRender", function() { return _HBuilderX_2_7_9_20200527_full_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_HBuilderX_2_7_9_20200527_full_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_webpack_preprocess_loader_index_js_ref_16_0_HBuilderX_2_7_9_20200527_full_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_webpack_uni_mp_loader_lib_template_js_HBuilderX_2_7_9_20200527_full_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_webpack_uni_app_loader_page_meta_js_HBuilderX_2_7_9_20200527_full_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_vue_loader_lib_index_js_vue_loader_options_HBuilderX_2_7_9_20200527_full_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_webpack_uni_mp_loader_lib_style_js_realName_vue_vue_type_template_id_46c328a6_filter_modules_eyJmIjp7InR5cGUiOiJzY3JpcHQiLCJjb250ZW50IjoiIiwic3RhcnQiOjYxNzAsImF0dHJzIjp7Im1vZHVsZSI6ImYiLCJsYW5nIjoid3hzIiwic3JjIjoiLi4vLi4vdXRpbHMvZmlsdGVyLnd4cyJ9LCJlbmQiOjYxNzB9fQ_3D_3D___WEBPACK_IMPORTED_MODULE_0__["recyclableRender"]; });
+/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "recyclableRender", function() { return _HBuilderX_2_7_9_20200527_full_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_HBuilderX_2_7_9_20200527_full_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_webpack_preprocess_loader_index_js_ref_16_0_HBuilderX_2_7_9_20200527_full_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_webpack_uni_mp_loader_lib_template_js_HBuilderX_2_7_9_20200527_full_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_webpack_uni_app_loader_page_meta_js_HBuilderX_2_7_9_20200527_full_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_vue_loader_lib_index_js_vue_loader_options_HBuilderX_2_7_9_20200527_full_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_webpack_uni_mp_loader_lib_style_js_realName_vue_vue_type_template_id_46c328a6_filter_modules_eyJmIjp7InR5cGUiOiJzY3JpcHQiLCJjb250ZW50IjoiIiwic3RhcnQiOjU4OTAsImF0dHJzIjp7Im1vZHVsZSI6ImYiLCJsYW5nIjoid3hzIiwic3JjIjoiLi4vLi4vdXRpbHMvZmlsdGVyLnd4cyJ9LCJlbmQiOjU4OTB9fQ_3D_3D___WEBPACK_IMPORTED_MODULE_0__["recyclableRender"]; });
 
-/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "components", function() { return _HBuilderX_2_7_9_20200527_full_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_HBuilderX_2_7_9_20200527_full_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_webpack_preprocess_loader_index_js_ref_16_0_HBuilderX_2_7_9_20200527_full_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_webpack_uni_mp_loader_lib_template_js_HBuilderX_2_7_9_20200527_full_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_webpack_uni_app_loader_page_meta_js_HBuilderX_2_7_9_20200527_full_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_vue_loader_lib_index_js_vue_loader_options_HBuilderX_2_7_9_20200527_full_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_webpack_uni_mp_loader_lib_style_js_realName_vue_vue_type_template_id_46c328a6_filter_modules_eyJmIjp7InR5cGUiOiJzY3JpcHQiLCJjb250ZW50IjoiIiwic3RhcnQiOjYxNzAsImF0dHJzIjp7Im1vZHVsZSI6ImYiLCJsYW5nIjoid3hzIiwic3JjIjoiLi4vLi4vdXRpbHMvZmlsdGVyLnd4cyJ9LCJlbmQiOjYxNzB9fQ_3D_3D___WEBPACK_IMPORTED_MODULE_0__["components"]; });
+/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "components", function() { return _HBuilderX_2_7_9_20200527_full_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_HBuilderX_2_7_9_20200527_full_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_webpack_preprocess_loader_index_js_ref_16_0_HBuilderX_2_7_9_20200527_full_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_webpack_uni_mp_loader_lib_template_js_HBuilderX_2_7_9_20200527_full_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_webpack_uni_app_loader_page_meta_js_HBuilderX_2_7_9_20200527_full_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_vue_loader_lib_index_js_vue_loader_options_HBuilderX_2_7_9_20200527_full_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_webpack_uni_mp_loader_lib_style_js_realName_vue_vue_type_template_id_46c328a6_filter_modules_eyJmIjp7InR5cGUiOiJzY3JpcHQiLCJjb250ZW50IjoiIiwic3RhcnQiOjU4OTAsImF0dHJzIjp7Im1vZHVsZSI6ImYiLCJsYW5nIjoid3hzIiwic3JjIjoiLi4vLi4vdXRpbHMvZmlsdGVyLnd4cyJ9LCJlbmQiOjU4OTB9fQ_3D_3D___WEBPACK_IMPORTED_MODULE_0__["components"]; });
 
 
 
@@ -86,7 +86,7 @@ __webpack_require__.r(__webpack_exports__);
 
 /***/ 304:
 /*!***********************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************!*\
-  !*** ./node_modules/@dcloudio/vue-cli-plugin-uni/packages/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!./node_modules/@dcloudio/vue-cli-plugin-uni/packages/webpack-preprocess-loader??ref--16-0!./node_modules/@dcloudio/webpack-uni-mp-loader/lib/template.js!./node_modules/@dcloudio/vue-cli-plugin-uni/packages/webpack-uni-app-loader/page-meta.js!./node_modules/@dcloudio/vue-cli-plugin-uni/packages/vue-loader/lib??vue-loader-options!./node_modules/@dcloudio/webpack-uni-mp-loader/lib/style.js!D:/产品三部/keeping-mini-uni_uni/pages/realName/realName.vue?vue&type=template&id=46c328a6&filter-modules=eyJmIjp7InR5cGUiOiJzY3JpcHQiLCJjb250ZW50IjoiIiwic3RhcnQiOjYxNzAsImF0dHJzIjp7Im1vZHVsZSI6ImYiLCJsYW5nIjoid3hzIiwic3JjIjoiLi4vLi4vdXRpbHMvZmlsdGVyLnd4cyJ9LCJlbmQiOjYxNzB9fQ%3D%3D& ***!
+  !*** ./node_modules/@dcloudio/vue-cli-plugin-uni/packages/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!./node_modules/@dcloudio/vue-cli-plugin-uni/packages/webpack-preprocess-loader??ref--16-0!./node_modules/@dcloudio/webpack-uni-mp-loader/lib/template.js!./node_modules/@dcloudio/vue-cli-plugin-uni/packages/webpack-uni-app-loader/page-meta.js!./node_modules/@dcloudio/vue-cli-plugin-uni/packages/vue-loader/lib??vue-loader-options!./node_modules/@dcloudio/webpack-uni-mp-loader/lib/style.js!D:/产品三部/keeping-mini-uni_uni/pages/realName/realName.vue?vue&type=template&id=46c328a6&filter-modules=eyJmIjp7InR5cGUiOiJzY3JpcHQiLCJjb250ZW50IjoiIiwic3RhcnQiOjU4OTAsImF0dHJzIjp7Im1vZHVsZSI6ImYiLCJsYW5nIjoid3hzIiwic3JjIjoiLi4vLi4vdXRpbHMvZmlsdGVyLnd4cyJ9LCJlbmQiOjU4OTB9fQ%3D%3D& ***!
   \***********************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************/
 /*! exports provided: render, staticRenderFns, recyclableRender, components */
 /***/ (function(module, __webpack_exports__, __webpack_require__) {
@@ -159,9 +159,6 @@ __webpack_require__.r(__webpack_exports__);
 
 "use strict";
 /* WEBPACK VAR INJECTION */(function(uni) {Object.defineProperty(exports, "__esModule", { value: true });exports.default = void 0;
-
-
-
 
 
 
@@ -383,14 +380,14 @@ var app = getApp();var _default =
 
     if (options.from === 'newOrder') {
       this.setData({
-        realList: JSON.parse(options.realList) });
+        realList: JSON.parse(decodeURIComponent(options.realList)) });
 
     }
 
     (0, _service.getCustomerUserInfo)().
     then(function (res) {
       if (res.status) {
-        var isRealName = res.result.isRealName;
+        var isRealName = res.result.realName;
 
         if (options.from !== 'newOrder') {
           _this.setData({
@@ -410,6 +407,7 @@ var app = getApp();var _default =
 
 
 
+          console.log(_this.realList);
         }
       } else {
         uni.showToast({
@@ -447,10 +445,10 @@ var app = getApp();var _default =
     /**
         * 选择省市区
         */
-    selectRegion: function selectRegion(e) {
-      console.log(e);
+    selectRegion: function selectRegion(index) {
+      console.log(index);
       this.setData({
-        realListIndex: e.currentTarget.dataset.index });
+        realListIndex: index });
 
 
       if (!this.isAuditing) {
@@ -486,9 +484,9 @@ var app = getApp();var _default =
     /**
         * 定位
         */
-    location: function location(e) {var _this3 = this;
+    location: function location(index) {var _this3 = this;
       var realList = this.realList;
-      var index = e.currentTarget.dataset.index;
+      // const index = e.currentTarget.dataset.index;
       uni.chooseLocation({
         success: function success(res) {
           (0, _service.parseAddress)({
@@ -581,8 +579,8 @@ var app = getApp();var _default =
     /**
         * 实名认证
         */
-    realName: function realName(e) {var _this4 = this;
-      console.log(e.currentTarget.dataset.item);
+    realName: function realName(item, index) {var _this4 = this;
+      // console.log(e.currentTarget.dataset.item);
 
       if (!this.agree) {
         uni.showToast({
@@ -593,8 +591,8 @@ var app = getApp();var _default =
         return;
       }
 
-      var item = e.currentTarget.dataset.item;
-      var index = e.currentTarget.dataset.index;
+      // const item = e.currentTarget.dataset.item;
+      // const index = e.currentTarget.dataset.index;
       var realList = this.realList;
 
       if (item.papersIndex == null || item.papersIndex > 8 || item.papersIndex < 0) {

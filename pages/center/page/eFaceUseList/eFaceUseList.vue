@@ -20,7 +20,7 @@
                 <view>使用数量</view>
             </view>
             <view class="noData" v-if="shareDataList.length === 0">暂无使用记录</view>
-            <view class="listTr" :data-item="item" @tap="toShareUseListDetail" v-for="(item, index) in shareDataList" :key="index">
+            <view class="listTr" @tap="toShareUseListDetail(item)" v-for="(item, index) in shareDataList" :key="index">
                 <view>{{ item.gmtCreate }}</view>
 
                 <view>
@@ -107,8 +107,8 @@ export default {
         },
 
         // 面单使用记录详情
-        toShareUseListDetail: function (e) {
-            let item = e.currentTarget.dataset.item;
+        toShareUseListDetail: function (item) {
+            // let item = e.currentTarget.dataset.item;
             let params = {
                 time: item.gmtCreate,
                 sheetCode: item.sheetCode,

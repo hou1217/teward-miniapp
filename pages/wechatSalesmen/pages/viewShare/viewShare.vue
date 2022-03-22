@@ -14,7 +14,7 @@
                             mode="aspectFit"
                             class="img"
                             :id="index"
-                            :src="item.productImage === 'null' || !item.productImage ? '../../../images/noneImage.jpg' : item.productImage"
+                            :src="item.productImage === 'null' || !item.productImage ? '/static/pages/images/noneImage.jpg' : item.productImage"
                             :data-src="item.productImage"
                             @tap="showShopImage"
                         ></image>

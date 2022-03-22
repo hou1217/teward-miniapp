@@ -70,6 +70,7 @@ import iCell from '@/components/cell/index';
 import iIcon from '@/components/icon/index';
 import { getCustomerUserInfo, updateCustomerShopInfo } from '../../utils/service';
 import { isBlank } from '../../utils/util';
+const app = getApp()
 export default {
     components: {
         iPopup,
@@ -86,7 +87,7 @@ export default {
             inputShopName: null,
             identify: null,
 
-            clone$state: {
+            $state: {
                 userInfo: {
                     nickName: ''
                 }
@@ -105,6 +106,7 @@ export default {
      * 生命周期函数--监听页面显示
      */
     onShow: function () {
+		this.$state = app.globalData.store.getters
         if (!app.globalData.store.getters.mobile || !app.globalData.store.getters.userInfo) {
             return;
         }

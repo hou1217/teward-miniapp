@@ -236,7 +236,7 @@ var helpUrl =
       authVisible: false,
       shopItem: '',
 
-      clone$state: {
+      state: {
         bindShopSwitch: '' } };
 
 
@@ -253,6 +253,7 @@ var helpUrl =
       * 生命周期函数--监听页面显示
       */
   onShow: function onShow() {
+    this.state.bindShopSwitch = app.globalData.store.getters.bindShopSwitch;
     this.onShowClone3389();
   },
   /**

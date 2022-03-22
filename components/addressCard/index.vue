@@ -162,6 +162,10 @@ export default {
      * 组件的属性列表
      */
     props: {
+		dataIndex: {
+            type: Number,
+            default: 0
+        },
         logoText: {
             type: String,
             default: '寄'
@@ -197,11 +201,14 @@ export default {
         },
 
         onClickDelete() {
-            this.$emit('delete');
+            this.$emit('delete', {
+				index: this.dataIndex
+            });
         },
 
         onInputRemark(e) {
             this.$emit('remark', {
+				index: this.dataIndex,
                 detail: e.detail
             });
         },
@@ -426,6 +433,7 @@ export default {
 
             this.closeGoods();
             this.$emit('confirm', {
+				index: this.dataIndex,
                 detail: {
                     packageCount,
                     weight,

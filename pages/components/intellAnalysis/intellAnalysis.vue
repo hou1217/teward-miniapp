@@ -14,9 +14,8 @@
                     :value="addrValue"
                     :placeholder="'请粘贴文本，例：张三，15312345688，湖北省武汉市汉江区新区123号' + (!edit ? '（多个地址请用；隔开）' : '')"
                 >
-        <view v-if="addrValue" class="addr-empty1" @tap="onEmpty">清空内容</view>
-      </textarea
-                >
+              </textarea>
+				<view v-if="addrValue" class="addr-empty1" @tap="onEmpty">清空内容</view>
                 <view v-if="addrValue" class="addr" @tap="intellAnalysis">智能解析</view>
             </view>
         </view>

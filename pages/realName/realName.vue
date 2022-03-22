@@ -17,8 +17,7 @@
                                 maxlength="10"
                                 placeholder-class="place-holder"
                                 placeholder="请输入真实姓名"
-                                :value="item.name"
-                                @input="listenName"
+								v-model="item.name"
                             />
                         </view>
                     </view>
@@ -71,19 +70,18 @@
                                 maxlength="18"
                                 placeholder-class="place-holder"
                                 placeholder="请输入证件号码"
-                                :value="item.numberOfId"
-                                @input="listenIdNumber"
+								v-model="item.numberOfId"
                             />
                         </view>
                     </view>
                     <view class="x-line" />
 
                     <view class="cell click">
-                        <view class="field" @tap.stop.prevent="selectRegion" :data-index="index">
+                        <view class="field" @tap.stop.prevent="selectRegion(index)">
                             <text class="label">省-市-区</text>
                             <input class="input" disabled placeholder-class="place-holder" placeholder="请选择省-市-区" :value="item.region" />
                         </view>
-                        <image class="location" src="/static/pages/images/position.png" @tap.stop.prevent="location" :data-index="index" />
+                        <image class="location" src="/static/pages/images/position.png" @tap.stop.prevent="location(index)" />
                     </view>
                     <view class="x-line" />
 
@@ -98,8 +96,7 @@
                                 :data-index="index"
                                 maxlength="50"
                                 placeholder="请输入详细地址"
-                                :value="item.address"
-                                @input="listenAddress"
+								v-model="item.address"
                             />
                         </view>
                     </view>
@@ -115,7 +112,7 @@
                     <!-- 同意协议 -->
 
                     <!-- 提交 -->
-                    <view class="submit click" @tap.stop.prevent="realName" :data-index="index" :data-item="item" v-if="!isAuditing">
+                    <view class="submit click" @tap.stop.prevent="realName(item, index)" v-if="!isAuditing">
                         {{ from === 'newOrder' ? '确认实名' : '保存' }}
                     </view>
                 </view>
@@ -223,14 +220,14 @@ export default {
 
         if (options.from === 'newOrder') {
             this.setData({
-                realList: JSON.parse(options.realList)
+                realList: JSON.parse(decodeURIComponent(options.realList))
             });
         }
 
         getCustomerUserInfo()
             .then((res) => {
                 if (res.status) {
-                    const isRealName = res.result.isRealName;
+                    const isRealName = res.result.realName;
 
                     if (options.from !== 'newOrder') {
                         this.setData({
@@ -250,6 +247,7 @@ export default {
                                 }
                             ]
                         });
+						console.log(this.realList)
                     }
                 } else {
                     uni.showToast({
@@ -287,10 +285,10 @@ export default {
         /**
          * 选择省市区
          */
-        selectRegion: function (e) {
-            console.log(e);
+        selectRegion: function (index) {
+            console.log(index);
             this.setData({
-                realListIndex: e.currentTarget.dataset.index
+                realListIndex: index
             });
 
             if (!this.isAuditing) {
@@ -326,9 +324,9 @@ export default {
         /**
          * 定位
          */
-        location: function (e) {
+        location: function (index) {
             let realList = this.realList;
-            const index = e.currentTarget.dataset.index;
+            // const index = e.currentTarget.dataset.index;
             uni.chooseLocation({
                 success: (res) => {
                     parseAddress({
@@ -421,8 +419,8 @@ export default {
         /**
          * 实名认证
          */
-        realName: function (e) {
-            console.log(e.currentTarget.dataset.item);
+        realName: function (item, index) {
+            // console.log(e.currentTarget.dataset.item);
 
             if (!this.agree) {
                 uni.showToast({
@@ -433,8 +431,8 @@ export default {
                 return;
             }
 
-            const item = e.currentTarget.dataset.item;
-            const index = e.currentTarget.dataset.index;
+            // const item = e.currentTarget.dataset.item;
+            // const index = e.currentTarget.dataset.index;
             let realList = this.realList;
 
             if (item.papersIndex == null || item.papersIndex > 8 || item.papersIndex < 0) {

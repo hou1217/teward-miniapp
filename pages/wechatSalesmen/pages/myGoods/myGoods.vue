@@ -19,7 +19,7 @@
                         class="img"
                         mode="aspectFit"
                         :id="index"
-                        :src="item.image === 'null' || !item.image ? '../../../images/noneImage.jpg' : item.image"
+                        :src="item.image === 'null' || !item.image ? '/static/pages/images/noneImage.jpg' : item.image"
                         @tap.stop.prevent="selectFunc"
                     />
 
@@ -72,7 +72,7 @@ import { bbkQueryProductList, bbkAddOrUpdateProduct, bbkDeleteProduct, wxGetUser
 import regeneratorRuntime from '../../../../libs/regenerator';
 
 const utils = require('../../../../utils/util.js');
-
+const app = getApp()
 export default {
     components: {
         filter,

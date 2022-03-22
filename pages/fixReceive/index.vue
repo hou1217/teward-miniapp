@@ -137,14 +137,14 @@
                 </view>
 
                 <!-- 修改记录列表 -->
-                <view class="receiveFixListBox" wx:elsif>
+                <view class="receiveFixListBox" v-else>
                     <view class="receiveFixListItem" v-for="(item, index) in receiveInfoList" :key="index">
                         <view class="title">
                             <view class="billCode" :data-value="item.billCode" @tap.stop.prevent="copyValue">
                                 <text>{{ item.billCode }}</text>
                                 <image class="copy" src="/static/images/express/copy.png"></image>
                             </view>
-                            <view class="lookLogistics" @tap="lookLogistics" :data-item="item">
+                            <view class="lookLogistics" @tap="lookLogistics(item)" :data-item="item">
                                 <text>查看物流</text>
                                 <image src="/static/pages/images/left-arrow.png"></image>
                             </view>
@@ -417,8 +417,8 @@ export default {
         },
 
         // 查看物流
-        lookLogistics(e) {
-            const item = e.currentTarget.dataset.item;
+        lookLogistics(item) {
+            // const item = e.currentTarget.dataset.item;
 
             if (item.billCode) {
                 uni.navigateTo({

@@ -113,15 +113,11 @@ export default {
     },
     methods: {
         showSite: function () {
-            this.setData({
-                showTk: true
-            });
+            this.showTk = true
         },
 
         closeTk: function () {
-            this.setData({
-                showTk: false
-            });
+            this.showTk = false
         },
 
         bindChange(e) {
@@ -257,18 +253,20 @@ export default {
             const res = await queryElectronicSiteInfo({
                 companyId: this.list.companyId
             });
-
+			console.log(res)
             try {
                 if (res.status) {
-                    uni.nextTick(() => {
+                    this.$nextTick(() => {
                         this.setData({
                             siteList: res.result || [],
                             siteIndex: null,
                             siteName: '',
                             siteCode: '',
                             'list.siteCode': '',
-                            showTk: true
                         });
+						this.showTk = true
+						console.log(this.siteList)
+						console.log(this.showTk)
                     });
                     return;
                 }

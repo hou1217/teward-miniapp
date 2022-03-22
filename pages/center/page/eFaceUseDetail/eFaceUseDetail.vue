@@ -11,7 +11,7 @@
 
                 <view>
                     <text>{{ item.billCode }}</text>
-                    <text class="copy-img" :data-item="item" @tap="copyBillCode"></text>
+                    <text class="copy-img" @tap="copyBillCode(item)"></text>
                 </view>
             </view>
         </scroll-view>
@@ -72,8 +72,8 @@ export default {
     onShow: function () {},
     methods: {
         // 复制运单号
-        copyBillCode: function (e) {
-            let billCode = e.currentTarget.dataset.item.billCode;
+        copyBillCode: function (item) {
+            let billCode = item.billCode;
             uni.setClipboardData({
                 data: billCode
             });

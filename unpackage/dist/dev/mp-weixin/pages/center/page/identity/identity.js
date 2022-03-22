@@ -145,6 +145,7 @@ __webpack_require__.r(__webpack_exports__);
 
 
 var _service = __webpack_require__(/*! ../../../../utils/service */ 9);function ownKeys(object, enumerableOnly) {var keys = Object.keys(object);if (Object.getOwnPropertySymbols) {var symbols = Object.getOwnPropertySymbols(object);if (enumerableOnly) symbols = symbols.filter(function (sym) {return Object.getOwnPropertyDescriptor(object, sym).enumerable;});keys.push.apply(keys, symbols);}return keys;}function _objectSpread(target) {for (var i = 1; i < arguments.length; i++) {var source = arguments[i] != null ? arguments[i] : {};if (i % 2) {ownKeys(Object(source), true).forEach(function (key) {_defineProperty(target, key, source[key]);});} else if (Object.getOwnPropertyDescriptors) {Object.defineProperties(target, Object.getOwnPropertyDescriptors(source));} else {ownKeys(Object(source)).forEach(function (key) {Object.defineProperty(target, key, Object.getOwnPropertyDescriptor(source, key));});}}return target;}function _defineProperty(obj, key, value) {if (key in obj) {Object.defineProperty(obj, key, { value: value, enumerable: true, configurable: true, writable: true });} else {obj[key] = value;}return obj;}
+var app = getApp();
 var IDENTIFYlIST = {
   微商: 0,
   电商: 1,
@@ -237,15 +238,15 @@ var IDENTIFYlIST = {
               * 选中的额身份标签
               * @param index
               */
-    selectLabel: function selectLabel(e) {var _this3 = _objectSpread({},
+    selectLabel: function selectLabel(index) {var _this3 = _objectSpread({},
       this),identityLabel = _this3.identityLabel;
       identityLabel.forEach(function (item, index, arr) {
         item.isActive = false;
       });
-      identityLabel[e.currentTarget.dataset.index].isActive = true;
+      identityLabel[index].isActive = true;
       this.setData({
         identityLabel: identityLabel,
-        activeTag: identityLabel[e.currentTarget.dataset.index].id });
+        activeTag: identityLabel[index].id });
 
     },
 

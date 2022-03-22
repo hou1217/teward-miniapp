@@ -628,12 +628,12 @@ var app = getApp();var _default =
     /**
         * 编辑收件人地址
         */
-    editAddress: function editAddress(e) {
+    editAddress: function editAddress(item) {
       if (!this.handleUserAuth()) {
         return;
       }
 
-      var item = e.currentTarget.dataset.item;
+      // const item = e.currentTarget.dataset.item;
       uni.navigateTo({
         url: "../newAddress/newAddress?mode=7&address=".concat(encodeURIComponent(JSON.stringify(item))) });
 
@@ -642,19 +642,19 @@ var app = getApp();var _default =
     /**
         * 选中一个收件人地址
         */
-    checkAddress: function checkAddress(e) {
+    checkAddress: function checkAddress(item, e) {
       if (!this.handleUserAuth()) {
         return;
       }
 
       if (this.mode == 2) {
-        this.editAddress(e);
+        this.editAddress(item);
         return;
       }
 
       uni.setStorageSync('firstReceiveAddressBook', 'not');
       var checked = e.detail.checked;
-      var item = e.currentTarget.dataset.item;
+      // const item = e.currentTarget.dataset.item;
       var checkedAddressList = this.checkedAddressList;
 
       if (this.mode === 8) {
@@ -696,12 +696,12 @@ var app = getApp();var _default =
     /**
         * 删除收件人地址
         */
-    deleteAddress: function deleteAddress(e) {var _this7 = this;
+    deleteAddress: function deleteAddress(item) {var _this7 = this;
       if (!this.handleUserAuth()) {
         return;
       }
 
-      var item = e.currentTarget.dataset.item; // 删除
+      // const item = e.currentTarget.dataset.item; // 删除
 
       (0, _service.deleteReceiverAddess)({
         Id: item.id }).

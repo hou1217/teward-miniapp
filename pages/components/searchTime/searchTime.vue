@@ -20,7 +20,7 @@
                 <view v-if="curr === -1 && hidden_time" class="time_range" @tap.stop.prevent="onTime">{{ start_time }} — {{ end_time }}</view>
                 <button @tap.stop.prevent="onTime" class="image">
                     <view class="image_text">筛选</view>
-                    <image class="image_arrow" :src="hidden ? '../../images/arrow_top.png' : '../../images/arrow_down.png'"></image>
+                    <image class="image_arrow" :src="hidden ? '/static/pages/images/arrow_top.png' : '/static/pages/images/arrow_down.png'"></image>
                 </button>
             </view>
 

@@ -17,7 +17,7 @@
 				</view>
 
 				<view :class="index === 0 ? 'tamp' : '_tamp'" v-for="(tamp, _index) in item.commodityList" :key="tamp._index">
-					<image class="img" mode="aspectFit" :src="tamp.image === 'null' || !tamp.image ? '../images/noneImage.jpg' : tamp.image"></image>
+					<image class="img" mode="aspectFit" :src="tamp.image === 'null' || !tamp.image ? '/static/pages/images/noneImage.jpg' : tamp.image"></image>
 
 					<view class="info">{{ tamp.productName }}</view>
 

@@ -206,7 +206,8 @@ __webpack_require__.r(__webpack_exports__);
 
 
 var _service = __webpack_require__(/*! ../../utils/service */ 9);
-var _util = __webpack_require__(/*! ../../utils/util */ 36);var iPopup = function iPopup() {__webpack_require__.e(/*! require.ensure | components/popup/index */ "components/popup/index").then((function () {return resolve(__webpack_require__(/*! @/components/popup/index */ 837));}).bind(null, __webpack_require__)).catch(__webpack_require__.oe);};var iCellGroup = function iCellGroup() {__webpack_require__.e(/*! require.ensure | components/cellGroup/index */ "components/cellGroup/index").then((function () {return resolve(__webpack_require__(/*! @/components/cellGroup/index */ 909));}).bind(null, __webpack_require__)).catch(__webpack_require__.oe);};var iCell = function iCell() {__webpack_require__.e(/*! require.ensure | components/cell/index */ "components/cell/index").then((function () {return resolve(__webpack_require__(/*! @/components/cell/index */ 916));}).bind(null, __webpack_require__)).catch(__webpack_require__.oe);};var iIcon = function iIcon() {__webpack_require__.e(/*! require.ensure | components/icon/index */ "components/icon/index").then((function () {return resolve(__webpack_require__(/*! @/components/icon/index */ 923));}).bind(null, __webpack_require__)).catch(__webpack_require__.oe);};var _default =
+var _util = __webpack_require__(/*! ../../utils/util */ 36);var iPopup = function iPopup() {__webpack_require__.e(/*! require.ensure | components/popup/index */ "components/popup/index").then((function () {return resolve(__webpack_require__(/*! @/components/popup/index */ 837));}).bind(null, __webpack_require__)).catch(__webpack_require__.oe);};var iCellGroup = function iCellGroup() {__webpack_require__.e(/*! require.ensure | components/cellGroup/index */ "components/cellGroup/index").then((function () {return resolve(__webpack_require__(/*! @/components/cellGroup/index */ 909));}).bind(null, __webpack_require__)).catch(__webpack_require__.oe);};var iCell = function iCell() {__webpack_require__.e(/*! require.ensure | components/cell/index */ "components/cell/index").then((function () {return resolve(__webpack_require__(/*! @/components/cell/index */ 916));}).bind(null, __webpack_require__)).catch(__webpack_require__.oe);};var iIcon = function iIcon() {__webpack_require__.e(/*! require.ensure | components/icon/index */ "components/icon/index").then((function () {return resolve(__webpack_require__(/*! @/components/icon/index */ 923));}).bind(null, __webpack_require__)).catch(__webpack_require__.oe);};
+var app = getApp();var _default =
 {
   components: {
     iPopup: iPopup,
@@ -223,7 +224,7 @@ var _util = __webpack_require__(/*! ../../utils/util */ 36);var iPopup = functio
       inputShopName: null,
       identify: null,
 
-      clone$state: {
+      $state: {
         userInfo: {
           nickName: '' } } };
 
@@ -242,6 +243,7 @@ var _util = __webpack_require__(/*! ../../utils/util */ 36);var iPopup = functio
                                    * 生命周期函数--监听页面显示
                                    */
   onShow: function onShow() {var _this = this;
+    this.$state = app.globalData.store.getters;
     if (!app.globalData.store.getters.mobile || !app.globalData.store.getters.userInfo) {
       return;
     }

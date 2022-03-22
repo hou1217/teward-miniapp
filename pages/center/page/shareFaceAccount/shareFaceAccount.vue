@@ -18,7 +18,7 @@
                     </view>
 
                     <view class="itemRight">
-                        <image src="/static/pages/images/ellipsis.png" :data-item="item" @tap="closemoreOptions"></image>
+                        <image src="/static/pages/images/ellipsis.png" @tap="closemoreOptions(item)"></image>
                     </view>
                 </view>
             </view>
@@ -295,9 +295,9 @@ export default {
         },
 
         // 关闭更多操作弹窗
-        closemoreOptions: function (e) {
+        closemoreOptions: function (item) {
             if (!this.moreOptionsState) {
-                let item = e.currentTarget.dataset.item;
+                // let item = e.currentTarget.dataset.item;
                 this.setData({
                     listItem: item
                 });

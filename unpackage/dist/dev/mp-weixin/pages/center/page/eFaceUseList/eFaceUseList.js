@@ -239,8 +239,8 @@ var _default = { data: function data() {return { date: '', //筛选日期
     },
 
     // 面单使用记录详情
-    toShareUseListDetail: function toShareUseListDetail(e) {
-      var item = e.currentTarget.dataset.item;
+    toShareUseListDetail: function toShareUseListDetail(item) {
+      // let item = e.currentTarget.dataset.item;
       var params = {
         time: item.gmtCreate,
         sheetCode: item.sheetCode,

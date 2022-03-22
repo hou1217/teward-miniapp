@@ -572,8 +572,8 @@ var app = getApp();var _default =
     },
 
     // 查看物流
-    lookLogistics: function lookLogistics(e) {
-      var item = e.currentTarget.dataset.item;
+    lookLogistics: function lookLogistics(item) {
+      // const item = e.currentTarget.dataset.item;
 
       if (item.billCode) {
         uni.navigateTo({

@@ -430,7 +430,7 @@ export default {
     }
 };
 </script>
-<style>
+<style scoped>
 .top {
     padding: 20rpx 30rpx;
     background-color: #fff;

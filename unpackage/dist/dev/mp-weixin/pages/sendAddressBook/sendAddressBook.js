@@ -569,12 +569,14 @@ var app = getApp();var _default =
     /**
         * 编辑寄件人地址
         */
-    editAddress: function editAddress(e) {
+    editAddress: function editAddress(item) {
+      console.log(this.checkedAddress);
+      console.log(item);
       if (!this.handleUserAuth()) {
         return;
       }
 
-      var item = e.currentTarget.dataset.item;
+      // const item = e.currentTarget.dataset.item;
       uni.navigateTo({
         url: "../newAddress/newAddress?mode=6&address=".concat(encodeURIComponent(JSON.stringify(item))) });
 
@@ -583,17 +585,17 @@ var app = getApp();var _default =
     /**
         * 选中一个寄件人地址
         */
-    checkAddress: function checkAddress(e) {
+    checkAddress: function checkAddress(item) {
       if (!this.handleUserAuth()) {
         return;
       }
 
       if (this.mode == 2) {
-        this.editAddress(e);
+        this.editAddress(item);
         return;
       }
 
-      var item = e.currentTarget.dataset.item;
+      // const item = e.currentTarget.dataset.item;
       var lastPage = getCurrentPages()[getCurrentPages().length - 2];
 
       if (this.mode == 1) {
@@ -661,12 +663,12 @@ var app = getApp();var _default =
     /**
         * 删除寄件人地址
         */
-    deleteAddress: function deleteAddress(e) {var _this8 = this;
+    deleteAddress: function deleteAddress(item) {var _this8 = this;
       if (!this.handleUserAuth()) {
         return;
       }
 
-      var item = e.currentTarget.dataset.item;
+      // const item = e.currentTarget.dataset.item;
 
       if (item.isDefault) {
         uni.showToast({
@@ -706,12 +708,12 @@ var app = getApp();var _default =
     /**
         * 删除当前选中地址
         */
-    deleteCheckedAddress: function deleteCheckedAddress(e) {var _this9 = this;
+    deleteCheckedAddress: function deleteCheckedAddress(item) {var _this9 = this;
       if (!this.handleUserAuth()) {
         return;
       }
 
-      var item = e.currentTarget.dataset.item;
+      // const item = e.currentTarget.dataset.item;
 
       if (item.isDefault) {
         uni.showToast({

@@ -24,7 +24,7 @@
             </view>
 
             <view class="shopListBox" v-for="(item, index) in orderLines" :key="index">
-                <image :src="item.productImage ? item.productImage : '/pages/images/noneImage.jpg'" class="shopImage"></image>
+                <image :src="item.productImage ? item.productImage : '/static/pages/images/noneImage.jpg'" class="shopImage"></image>
 
                 <view class="shopConBox">
                     <view class="shopName">{{ item.productDescription }}</view>

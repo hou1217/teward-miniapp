@@ -25,7 +25,7 @@
                 <view>电商平台导入订单说明</view>
             </view>
 
-            <view class="addShop" v-if="$state.bindShopSwitch">
+            <view class="addShop" v-if="state.bindShopSwitch">
                 <button class="addBtn" type="primary" @tap="addShop">添加电商平台店铺</button>
             </view>
 
@@ -104,7 +104,7 @@ export default {
             authVisible: false,
             shopItem: '',
 
-            clone$state: {
+            state: {
                 bindShopSwitch: ''
             }
         };
@@ -121,6 +121,7 @@ export default {
      * 生命周期函数--监听页面显示
      */
     onShow: function () {
+		this.state.bindShopSwitch = app.globalData.store.getters.bindShopSwitch
         this.onShowClone3389();
     },
     /**

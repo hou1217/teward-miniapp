@@ -9,7 +9,7 @@
                 </view>
 
                 <view class="img-box">
-                    <image mode="aspectFit" class="img" :id="index" :src="item.image === 'null' || !item.image ? '../../../images/noneImage.jpg' : item.image"></image>
+                    <image mode="aspectFit" class="img" :id="index" :src="item.image === 'null' || !item.image ? '/static/pages/images/noneImage.jpg' : item.image"></image>
                 </view>
 
                 <view class="name-box">

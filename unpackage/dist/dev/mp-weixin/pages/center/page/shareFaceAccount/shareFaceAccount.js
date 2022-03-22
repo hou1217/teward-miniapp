@@ -427,9 +427,9 @@ var app = getApp();var _default =
     },
 
     // 关闭更多操作弹窗
-    closemoreOptions: function closemoreOptions(e) {
+    closemoreOptions: function closemoreOptions(item) {
       if (!this.moreOptionsState) {
-        var item = e.currentTarget.dataset.item;
+        // let item = e.currentTarget.dataset.item;
         this.setData({
           listItem: item });
 

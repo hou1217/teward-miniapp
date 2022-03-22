@@ -646,6 +646,8 @@
 
 
 
+
+
 /* views/sendAddressBook/sendAddressBook.wxss */
 #search-bar.data-v-aaac009c {
     position: fixed;

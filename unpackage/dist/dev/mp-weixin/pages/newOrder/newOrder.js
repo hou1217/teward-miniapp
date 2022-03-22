@@ -666,7 +666,7 @@ var bleUtil = new _blePrinter.BleUtil();var _default =
       if (!app.globalData.store.getters.mobile || !app.globalData.store.getters.userInfo) {
         return;
       }
-
+      this.send = uni.getStorageSync('invitationOrderSend');
       this.handleCopyShow();
       var printTemplate = uni.getStorageSync('printTemplate');
       this.setData({
@@ -1053,7 +1053,7 @@ var bleUtil = new _blePrinter.BleUtil();var _default =
         * 处理粘贴板数据
         * **/
     handCopyData: function handCopyData() {
-      var data = this.data;
+      var data = this;
 
       if (data.useText === '完善信息') {
         this.editCopyAddress();
@@ -1081,25 +1081,27 @@ var bleUtil = new _blePrinter.BleUtil();var _default =
         */
     deleteReceive: function deleteReceive(e) {
       var receive = this.receive;
-      receive.splice(e.currentTarget.dataset.index, 1);
+      receive.splice(e.index, 1);
+
       this.setData({
         receive: receive });
 
+      console.log(this.receive);
     },
 
     /**
         * 绑定用户输入的备注
         */
     editRemark: function editRemark(e) {
-      var remark = "receive[".concat(e.currentTarget.dataset.index, "].remark");
-      this.receive[e.currentTarget.dataset.index].remark = e.detail.value;
+      var remark = "receive[".concat(e.index, "].remark");
+      this.receive[e.index].remark = e.detail.value;
     },
 
     /**
         * 选择物品信息
         */
     chooseGoodsInfo: function chooseGoodsInfo(e) {
-      var index = e.currentTarget.dataset.index;
+      var index = e.index;
       var packageCount = "receive[".concat(index, "].packageCount");
       var goodsType = "receive[".concat(index, "].goodsType");
       var weight = "receive[".concat(index, "].weight");
@@ -1208,7 +1210,7 @@ var bleUtil = new _blePrinter.BleUtil();var _default =
                     if (res.confirm) {
                       // 跳转到“实名认证”页面
                       uni.navigateTo({
-                        url: '../realName/realName?from=newOrder&realList=' + JSON.stringify(realName) });
+                        url: '../realName/realName?from=newOrder&realList=' + JSON.stringify(encodeURIComponent(realName)) });
 
                     } else if (res.cancel) {
                       // 跳转到“待打印”页面

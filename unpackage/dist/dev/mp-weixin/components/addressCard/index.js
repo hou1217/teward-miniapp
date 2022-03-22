@@ -278,6 +278,10 @@ var _service = __webpack_require__(/*! ../../utils/service */ 9);function _toCon
       * 组件的属性列表
       */
   props: {
+    dataIndex: {
+      type: Number,
+      default: 0 },
+
     logoText: {
       type: String,
       default: '寄' },
@@ -313,11 +317,14 @@ var _service = __webpack_require__(/*! ../../utils/service */ 9);function _toCon
     },
 
     onClickDelete: function onClickDelete() {
-      this.$emit('delete');
+      this.$emit('delete', {
+        index: this.dataIndex });
+
     },
 
     onInputRemark: function onInputRemark(e) {
       this.$emit('remark', {
+        index: this.dataIndex,
         detail: e.detail });
 
     },
@@ -542,6 +549,7 @@ var _service = __webpack_require__(/*! ../../utils/service */ 9);function _toCon
 
       this.closeGoods();
       this.$emit('confirm', {
+        index: this.dataIndex,
         detail: {
           packageCount: packageCount,
           weight: weight,

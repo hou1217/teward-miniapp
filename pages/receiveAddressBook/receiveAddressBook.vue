@@ -22,9 +22,9 @@
                         :mode="mode === 1 ? 2 : 1"
                         :data="item"
                         :line="index < addressList.length - 1"
-                        @check="checkAddress"
-                        @delete="deleteAddress"
-                        @edit="editAddress"
+                        @check="checkAddress(item, $event)"
+                        @delete="deleteAddress(item)"
+                        @edit="editAddress(item)"
                         :data-item="item"
                     />
                 </view>
@@ -496,12 +496,12 @@ export default {
         /**
          * 编辑收件人地址
          */
-        editAddress: function (e) {
+        editAddress: function (item) {
             if (!this.handleUserAuth()) {
                 return;
             }
 
-            const item = e.currentTarget.dataset.item;
+            // const item = e.currentTarget.dataset.item;
             uni.navigateTo({
                 url: `../newAddress/newAddress?mode=7&address=${encodeURIComponent(JSON.stringify(item))}`
             });
@@ -510,19 +510,19 @@ export default {
         /**
          * 选中一个收件人地址
          */
-        checkAddress: function (e) {
+        checkAddress: function (item, e) {
             if (!this.handleUserAuth()) {
                 return;
             }
 
             if (this.mode == 2) {
-                this.editAddress(e);
+                this.editAddress(item);
                 return;
             }
 
             uni.setStorageSync('firstReceiveAddressBook', 'not');
             const checked = e.detail.checked;
-            const item = e.currentTarget.dataset.item;
+            // const item = e.currentTarget.dataset.item;
             let checkedAddressList = this.checkedAddressList;
 
             if (this.mode === 8) {
@@ -564,12 +564,12 @@ export default {
         /**
          * 删除收件人地址
          */
-        deleteAddress: function (e) {
+        deleteAddress: function (item) {
             if (!this.handleUserAuth()) {
                 return;
             }
 
-            const item = e.currentTarget.dataset.item; // 删除
+            // const item = e.currentTarget.dataset.item; // 删除
 
             deleteReceiverAddess({
                 Id: item.id

@@ -204,8 +204,8 @@ var _service = __webpack_require__(/*! ../../../../utils/service.js */ 9);functi
   onShow: function onShow() {},
   methods: {
     // 复制运单号
-    copyBillCode: function copyBillCode(e) {
-      var billCode = e.currentTarget.dataset.item.billCode;
+    copyBillCode: function copyBillCode(item) {
+      var billCode = item.billCode;
       uni.setClipboardData({
         data: billCode });
 

@@ -245,15 +245,11 @@ var app = getApp();var _default =
   },
   methods: {
     showSite: function showSite() {
-      this.setData({
-        showTk: true });
-
+      this.showTk = true;
     },
 
     closeTk: function closeTk() {
-      this.setData({
-        showTk: false });
-
+      this.showTk = false;
     },
 
     bindChange: function bindChange(e) {
@@ -387,21 +383,23 @@ var app = getApp();var _default =
 
 
                   (0, _service.queryElectronicSiteInfo)({
-                    companyId: this.list.companyId }));case 5:res = _context2.sent;_context2.prev = 6;if (!
+                    companyId: this.list.companyId }));case 5:res = _context2.sent;
 
+                console.log(res);_context2.prev = 7;if (!
 
-
-                res.status) {_context2.next = 10;break;}
-                uni.nextTick(function () {
+                res.status) {_context2.next = 11;break;}
+                this.$nextTick(function () {
                   _this.setData({
                     siteList: res.result || [],
                     siteIndex: null,
                     siteName: '',
                     siteCode: '',
-                    'list.siteCode': '',
-                    showTk: true });
+                    'list.siteCode': '' });
 
-                });return _context2.abrupt("return");case 10:
+                  _this.showTk = true;
+                  console.log(_this.siteList);
+                  console.log(_this.showTk);
+                });return _context2.abrupt("return");case 11:
 
 
 
@@ -410,10 +408,10 @@ var app = getApp();var _default =
                   content: res.message,
                   showCancel: false,
                   cancelColor: '#333333',
-                  confirmColor: '#3B95FA' });_context2.next = 16;break;case 13:_context2.prev = 13;_context2.t0 = _context2["catch"](6);
+                  confirmColor: '#3B95FA' });_context2.next = 17;break;case 14:_context2.prev = 14;_context2.t0 = _context2["catch"](7);
 
 
-                console.log('获取电子面单网点失败：', _context2.t0);case 16:case "end":return _context2.stop();}}}, _callee2, this, [[6, 13]]);}));function findSite(_x2) {return _findSite.apply(this, arguments);}return findSite;}(),
+                console.log('获取电子面单网点失败：', _context2.t0);case 17:case "end":return _context2.stop();}}}, _callee2, this, [[7, 14]]);}));function findSite(_x2) {return _findSite.apply(this, arguments);}return findSite;}(),
 
 
 

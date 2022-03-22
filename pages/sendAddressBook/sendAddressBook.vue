@@ -11,31 +11,31 @@
                     :checked="true"
                     v-if="checkedAddress.name && mode === 1"
                     :data="checkedAddress"
-                    @check="checkAddress"
+                    @check="checkAddress(checkedAddress)"
                     :line="!checkedAddress.isDefault"
-                    @delete="deleteCheckedAddress"
-                    @edit="editAddress"
+                    @delete="deleteCheckedAddress(checkedAddress)"
+                    @edit="editAddress(checkedAddress)"
                     :data-item="checkedAddress"
                 />
                 <!-- 当前选中的寄件人 -->
 
                 <!-- 地址列表 -->
-                <block v-for="(outerItem, outerIndex) in addressList" :key="outerItem.outerIndex">
+                <block v-for="(outerItem, outerIndex) in addressList" :key="outerIndex">
                     <view class="letter" v-if="outerItem.letter != 'default' && outerItem.list.length > 0">{{ outerItem.letter }}</view>
-
-                    <i-address
-                        :mode="1"
-                        :data="item"
-                        :line="outerItem.list.length - 1 != index"
-                        @check="checkAddress"
-                        @delete="deleteAddress"
-                        @edit="editAddress"
-                        :data-outerindex="outerIndex"
-                        :data-index="index"
-                        :data-item="item"
-                        v-for="(item, index) in outerItem.list"
-                        :key="index"
-                    ></i-address>
+					<view v-for="(item, index) in outerItem.list" :key="item.id">
+						<i-address
+						    :mode="1"
+						    :data="item"
+						    :line="outerItem.list.length - 1 != index"
+						    @check="checkAddress(item)"
+						    @delete="deleteAddress(item)"
+						    @edit="editAddress(item)"
+						    :data-outerindex="outerIndex"
+						    :data-index="index"
+						    :data-item="item"
+						></i-address>
+					</view>
+                    
                 </block>
                 <!-- 地址列表 -->
             </view>
@@ -437,12 +437,14 @@ export default {
         /**
          * 编辑寄件人地址
          */
-        editAddress: function (e) {
+        editAddress: function (item) {
+			console.log(this.checkedAddress)
+			console.log(item)
             if (!this.handleUserAuth()) {
                 return;
             }
 
-            const item = e.currentTarget.dataset.item;
+            // const item = e.currentTarget.dataset.item;
             uni.navigateTo({
                 url: `../newAddress/newAddress?mode=6&address=${encodeURIComponent(JSON.stringify(item))}`
             });
@@ -451,17 +453,17 @@ export default {
         /**
          * 选中一个寄件人地址
          */
-        checkAddress: function (e) {
+        checkAddress: function (item) {
             if (!this.handleUserAuth()) {
                 return;
             }
 
             if (this.mode == 2) {
-                this.editAddress(e);
+                this.editAddress(item);
                 return;
             }
 
-            const item = e.currentTarget.dataset.item;
+            // const item = e.currentTarget.dataset.item;
             let lastPage = getCurrentPages()[getCurrentPages().length - 2];
 
             if (this.mode == 1) {
@@ -529,12 +531,12 @@ export default {
         /**
          * 删除寄件人地址
          */
-        deleteAddress: function (e) {
+        deleteAddress: function (item) {
             if (!this.handleUserAuth()) {
                 return;
             }
 
-            const item = e.currentTarget.dataset.item;
+            // const item = e.currentTarget.dataset.item;
 
             if (item.isDefault) {
                 uni.showToast({
@@ -574,12 +576,12 @@ export default {
         /**
          * 删除当前选中地址
          */
-        deleteCheckedAddress: function (e) {
+        deleteCheckedAddress: function (item) {
             if (!this.handleUserAuth()) {
                 return;
             }
 
-            const item = e.currentTarget.dataset.item;
+            // const item = e.currentTarget.dataset.item;
 
             if (item.isDefault) {
                 uni.showToast({

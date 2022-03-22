@@ -23,7 +23,7 @@
                 class="receive"
                 :logoText="receive.length <= 1 ? '收' : index + 1"
                 :address="item"
-                :data-index="index"
+                :dataIndex="index"
                 @info="toEditReceiveInfo"
                 @book="toReceiveAddressBook"
                 @delete="deleteReceive"
@@ -534,7 +534,7 @@ export default {
             if (!app.globalData.store.getters.mobile || !app.globalData.store.getters.userInfo) {
                 return;
             }
-
+			this.send = uni.getStorageSync('invitationOrderSend');
             this.handleCopyShow();
             const printTemplate = uni.getStorageSync('printTemplate');
             this.setData({
@@ -921,7 +921,7 @@ export default {
          * 处理粘贴板数据
          * **/
         handCopyData: function () {
-            const data = this.data;
+            const data = this;
 
             if (data.useText === '完善信息') {
                 this.editCopyAddress();
@@ -949,25 +949,27 @@ export default {
          */
         deleteReceive: function (e) {
             let receive = this.receive;
-            receive.splice(e.currentTarget.dataset.index, 1);
+            receive.splice(e.index, 1);
+			
             this.setData({
                 receive: receive
             });
+			console.log(this.receive)
         },
 
         /**
          * 绑定用户输入的备注
          */
         editRemark: function (e) {
-            const remark = `receive[${e.currentTarget.dataset.index}].remark`;
-            this.receive[e.currentTarget.dataset.index].remark = e.detail.value;
+            const remark = `receive[${e.index}].remark`;
+            this.receive[e.index].remark = e.detail.value;
         },
 
         /**
          * 选择物品信息
          */
         chooseGoodsInfo: function (e) {
-            const index = e.currentTarget.dataset.index;
+            const index = e.index;
             const packageCount = `receive[${index}].packageCount`;
             const goodsType = `receive[${index}].goodsType`;
             const weight = `receive[${index}].weight`;
@@ -1076,7 +1078,7 @@ export default {
                                 if (res.confirm) {
                                     // 跳转到“实名认证”页面
                                     uni.navigateTo({
-                                        url: '../realName/realName?from=newOrder&realList=' + JSON.stringify(realName)
+                                        url: '../realName/realName?from=newOrder&realList=' + JSON.stringify(encodeURIComponent(realName))
                                     });
                                 } else if (res.cancel) {
                                     // 跳转到“待打印”页面

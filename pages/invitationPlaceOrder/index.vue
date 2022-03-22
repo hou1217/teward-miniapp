@@ -13,7 +13,7 @@
                 <!-- 商品列表 -->
                 <view class="shopBox" v-for="(item, index) in shopList" :key="index">
                     <view class="shopConBox">
-                        <image :src="item.image ? item.image : '/pages/images/noneImage.jpg'" class="shopImage"></image>
+                        <image :src="item.image ? item.image : '/static/pages/images/noneImage.jpg'" class="shopImage"></image>
                         <view class="shopName">
                             <view class="shopNameText">{{ item.description }}</view>
                             <view class="shopPrice">￥{{ item.price }}</view>
