@@ -121,7 +121,7 @@
         <!-- 提交 -->
 
         <!-- 省市区选择 -->
-        <region id="region" :region-txt="item.region" @confirmDate="confirmRegion" />
+        <region ref="regionRef" :region-txt="item.region" @confirmDate="confirmRegion" />
         <!-- 省市区选择 -->
     </block>
 </template>
@@ -179,7 +179,6 @@ export default {
             ],
 
             papersIndex: 0,
-            region: '',
             name: '',
             numberOfId: '',
             province: '',
@@ -197,9 +196,6 @@ export default {
      * 生命周期函数--监听页面加载
      */
     onLoad: function (options) {
-        // 获取 region 组件
-        this.region = this.$mp.page.selectComponent('#region');
-
         if (options.from === 'auditing') {
             this.setData({
                 isAuditing: true,
@@ -292,7 +288,7 @@ export default {
             });
 
             if (!this.isAuditing) {
-                this.region.showRegion();
+                this.$refs.regionRef && this.$refs.regionRef.showRegion();
             }
         },
 
@@ -300,8 +296,8 @@ export default {
          * 确定省市区选择
          */
         confirmRegion: function (e) {
-            console.log(this.region.data);
-            const region = this.region.data;
+            const region = this.$refs.regionRef ? this.$refs.regionRef.$data : undefined
+            if (!region) return
             const province = region.provinceList[region.regionIndex[0]]['text'];
             const city = region.cityList[region.regionIndex[1]]['text'];
             const district = region.districtList[region.regionIndex[2]] ? region.districtList[region.regionIndex[2]]['text'] : '';
@@ -316,7 +312,7 @@ export default {
                     realList: realList
                 },
                 () => {
-                    this.region.hideRegion();
+                    this.$refs.regionRef && this.$refs.regionRef.hideRegion();
                 }
             );
         },
