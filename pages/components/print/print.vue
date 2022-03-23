@@ -1,5 +1,5 @@
 <template>
-    <view :class="print && printAll >= 1 ? 'container' : ''" :style="lists.length > 0 ? 'padding-top: 90rpx;' : ''">
+    <view class="hasTotal" :class="[lists.length > 0 ? 'hasTotal' : '', print && printAll >= 1 ? 'container' : '']">
         <view class="noLoginBox" v-if="isLogin">
             <image src="/static/images/login_bck_ico.png" class="loginBckIco"></image>
             <view class="loginText">请登录后查看订单详情</view>
@@ -8,8 +8,8 @@
         <view class="listCount" v-if="total > 0">共{{ total }}单</view>
         <view class="info" v-for="(item, index) in lists" :key="index">
             <view :class="'send_box ' + (!print ? 'print_send_box' : '')">
-                <view class="icon-box1" v-if="print" :data-ind="index" @tap.stop.prevent="onSelect">
-                    <icon class="icon" type="circle" size="18" v-if="checked[index]"></icon>
+                <view class="icon-box1" v-if="print" :data-ind="index" @tap.stop.prevent="onSelect(item, index)">
+                    <icon class="icon" type="circle" size="18" v-if="!checked[index]"></icon>
                     <icon class="icon" type="success" size="18" color="#0f92f4" v-if="checked[index]"></icon>
                 </view>
 
@@ -30,7 +30,7 @@
             <view class="content-box" :data-ind="index" @tap.stop.prevent="onDetail">
                 <image class="rec_img" src="/static/pages/images/shou.png"></image>
                 <view>
-                    <view class="express_billcode" v-if="item.billCode" :data-value="item.billCode" @tap.stop.prevent="copyValue">
+                    <view class="express_billcode" v-if="item.billCode" :data-value="item.billCode" @tap.stop.prevent="copyValue(item.billCode)">
                         <text class="text">{{ item.expressName }}</text>
                         <text>{{ item.billCode }}</text>
                         <text class="copy-img"></text>
@@ -1110,7 +1110,8 @@ export default {
                 agentType: this.proxyStatus
             };
             console.log('查询参数param：', param);
-
+			console.log(this.print);
+			console.log(this.printAll);
             try {
                 const res = await selectPayOrderList(param);
 
@@ -1227,13 +1228,13 @@ export default {
         },
 
         //页面相关事件处理函数--监听用户下拉动作
-        onPullDownRefresh: function () {
+        onPullDownRefreshEvent: function () {
             this.dataInitialization();
             this.selectNoPrintOrderList();
         },
 
         // 页面上拉触底事件的处理函数
-        onReachBottom: function () {
+        onReachBottomEvent: function () {
             this.setData({
                 currentPage: this.currentPage + 1
             });
@@ -1250,11 +1251,11 @@ export default {
         },
 
         // 选择一项
-        onSelect: function (e) {
-            const index = parseInt(e.currentTarget.dataset.ind);
-            const _data = this.data;
+        onSelect: function (item, index) {
+            // const index = parseInt(e.currentTarget.dataset.ind);
+            const _data = this;
             const count = _data.checked[index] ? _data.printAll - 1 : _data.printAll + 1;
-            this.checked[index] = _data.checked[index] ? false : true;
+			this.checked[index] = _data.checked[index] ? false : true;
             this.setData({
                 printAll: count
             });
@@ -1272,7 +1273,7 @@ export default {
             this.setData({
                 isSelect: true
             });
-            const _data = this.data;
+            const _data = this;
             const array = _data.lists;
             let bool = 0;
 
@@ -1338,7 +1339,8 @@ export default {
             return;
         },
 
-        copyValue() {
+        copyValue(value) {
+			utils.copyValue(value)
             console.log('占位：函数 copyValue 未声明');
         },
 
@@ -1411,7 +1413,10 @@ export default {
     }
 };
 </script>
-<style>
+<style scoped>
+	.hasTotal {
+		padding-top: 90rpx !important;
+	}
 .container {
     padding: 0rpx 0 100rpx 0;
 }

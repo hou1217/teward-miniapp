@@ -11,7 +11,7 @@
         <view class="content">
             <view class="cell">
                 <text class="label">手机号</text>
-                <text class="value" style="color: #3b95fa" :data-value="staffMobile" @tap.stop.prevent="makePhoneCall">{{ staffMobile }}</text>
+                <text class="value" style="color: #3b95fa" :data-value="staffMobile" @tap.stop.prevent="makePhoneCallEvent(staffMobile)">{{ staffMobile }}</text>
             </view>
 
             <view class="cell">
@@ -28,6 +28,7 @@
 </template>
 
 <script>
+import { makePhoneCall } from '../../utils/util.js'
 export default {
     data() {
         return {
@@ -57,8 +58,8 @@ export default {
      */
     onShow: function () {},
     methods: {
-        makePhoneCall() {
-            console.log('占位：函数 makePhoneCall 未声明');
+        makePhoneCallEvent(value) {
+			makePhoneCall(value)
         }
     }
 };

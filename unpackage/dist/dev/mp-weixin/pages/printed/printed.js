@@ -164,6 +164,7 @@ __webpack_require__.r(__webpack_exports__);
 
 
 
+
 var _service = __webpack_require__(/*! ../../utils/service */ 9);
 
 
@@ -178,7 +179,7 @@ var _service = __webpack_require__(/*! ../../utils/service */ 9);
 
 
 var _blePrinter = __webpack_require__(/*! ../../service/blePrinter */ 37);
-var _regenerator = _interopRequireDefault(__webpack_require__(/*! ../../libs/regenerator */ 13));var _components$data$onRe;function _interopRequireDefault(obj) {return obj && obj.__esModule ? obj : { default: obj };}function _defineProperty(obj, key, value) {if (key in obj) {Object.defineProperty(obj, key, { value: value, enumerable: true, configurable: true, writable: true });} else {obj[key] = value;}return obj;}var searchTime = function searchTime() {Promise.all(/*! require.ensure | pages/components/searchTime/searchTime */[__webpack_require__.e("common/vendor"), __webpack_require__.e("pages/components/searchTime/searchTime")]).then((function () {return resolve(__webpack_require__(/*! ../components/searchTime/searchTime */ 844));}).bind(null, __webpack_require__)).catch(__webpack_require__.oe);};var empty = function empty() {__webpack_require__.e(/*! require.ensure | pages/components/empty/empty */ "pages/components/empty/empty").then((function () {return resolve(__webpack_require__(/*! ../components/empty/empty */ 852));}).bind(null, __webpack_require__)).catch(__webpack_require__.oe);};var print = function print() {Promise.all(/*! require.ensure | pages/components/print/print */[__webpack_require__.e("common/vendor"), __webpack_require__.e("pages/components/print/print")]).then((function () {return resolve(__webpack_require__(/*! ../components/print/print */ 859));}).bind(null, __webpack_require__)).catch(__webpack_require__.oe);};var moreOperations = function moreOperations() {Promise.all(/*! require.ensure | pages/components/moreOperations/moreOperations */[__webpack_require__.e("common/vendor"), __webpack_require__.e("pages/components/moreOperations/moreOperations")]).then((function () {return resolve(__webpack_require__(/*! ../components/moreOperations/moreOperations */ 867));}).bind(null, __webpack_require__)).catch(__webpack_require__.oe);};var utils = __webpack_require__(/*! ../../utils/util */ 36);
+var _regenerator = _interopRequireDefault(__webpack_require__(/*! ../../libs/regenerator */ 13));var _components$data$onRe;function _interopRequireDefault(obj) {return obj && obj.__esModule ? obj : { default: obj };}function _defineProperty(obj, key, value) {if (key in obj) {Object.defineProperty(obj, key, { value: value, enumerable: true, configurable: true, writable: true });} else {obj[key] = value;}return obj;}var searchTime = function searchTime() {Promise.all(/*! require.ensure | pages/components/searchTime/searchTime */[__webpack_require__.e("common/vendor"), __webpack_require__.e("pages/components/searchTime/searchTime")]).then((function () {return resolve(__webpack_require__(/*! ../components/searchTime/searchTime */ 845));}).bind(null, __webpack_require__)).catch(__webpack_require__.oe);};var empty = function empty() {__webpack_require__.e(/*! require.ensure | pages/components/empty/empty */ "pages/components/empty/empty").then((function () {return resolve(__webpack_require__(/*! ../components/empty/empty */ 853));}).bind(null, __webpack_require__)).catch(__webpack_require__.oe);};var print = function print() {Promise.all(/*! require.ensure | pages/components/print/print */[__webpack_require__.e("common/vendor"), __webpack_require__.e("pages/components/print/print")]).then((function () {return resolve(__webpack_require__(/*! ../components/print/print */ 860));}).bind(null, __webpack_require__)).catch(__webpack_require__.oe);};var moreOperations = function moreOperations() {Promise.all(/*! require.ensure | pages/components/moreOperations/moreOperations */[__webpack_require__.e("common/vendor"), __webpack_require__.e("pages/components/moreOperations/moreOperations")]).then((function () {return resolve(__webpack_require__(/*! ../components/moreOperations/moreOperations */ 868));}).bind(null, __webpack_require__)).catch(__webpack_require__.oe);};var utils = __webpack_require__(/*! ../../utils/util */ 36);
 var app = getApp();var _default = (_components$data$onRe = {
 
   components: {
@@ -192,7 +193,7 @@ var app = getApp();var _default = (_components$data$onRe = {
       isEmpty: true,
 
       //列表数据为空时显示提示信息
-      print: false,
+      printFlag: false,
 
       repeat: true,
       list: [],
@@ -206,12 +207,13 @@ var app = getApp();var _default = (_components$data$onRe = {
   },
   onReady: function onReady() {
     //获得组件
-    this.moreOperations = this.$mp.page.selectComponent('#moreOperations');
-    this.printing = this.$mp.page.selectComponent('#printing');
+    this.moreOperations = this.$refs.moreOperations;
+    this.printing = this.$refs.printing;
+    this.searchTime = this.$refs.searchTime;
     var searchTime = uni.getStorageSync('searchTime');
 
     if (searchTime) {
-      this.searchTime.$vm.searchBlock(searchTime.curr);
+      this.searchTime.searchBlock(searchTime.curr);
     }
 
     this.setData({
@@ -249,13 +251,13 @@ var app = getApp();var _default = (_components$data$onRe = {
       * 页面相关事件处理函数--监听用户下拉动作
       */
   onPullDownRefresh: function onPullDownRefresh() {
-    this.printing.$vm.onPullDownRefresh();
+    this.printing.onPullDownRefreshEvent();
   },
   /**
       * 页面上拉触底事件的处理函数
       */
   onReachBottom: function onReachBottom() {
-    this.printing.$vm.onReachBottom();
+    this.printing.onReachBottomEvent();
   },
   //分享物流
   onShareAppMessage: function onShareAppMessage(options) {
@@ -322,9 +324,9 @@ function onShareAppMessage(ops) {
 {
   //刷新列表
   refreshList: function refreshList() {
-    this.printing = this.$mp.page.selectComponent('#printing');
-    this.printing.$vm.dataInitialization();
-    this.printing.$vm.selectNoPrintOrderList();
+    this.printing = this.$refs.printing;
+    this.printing.dataInitialization();
+    this.printing.selectNoPrintOrderList();
   },
 
   // 订单详情
@@ -363,18 +365,18 @@ function onShareAppMessage(ops) {
   // 原单重打
   repeatEvent: function repeatEvent(e) {
     console.log('当前id', e.detail);
-    this.printing.$vm.printOrder();
+    this.printing.printOrder();
   },
 
   // 取消订单
   refreshEvent: function refreshEvent() {
-    this.printing.$vm.dataInitialization();
-    this.printing.$vm.selectNoPrintOrderList();
+    this.printing.dataInitialization();
+    this.printing.selectNoPrintOrderList();
   },
 
   // 时间范围查询
   timeRangeEvent: function timeRangeEvent(e) {
-    this.printing.$vm.timeRangeEvent(e);
+    this.printing.timeRangeEvent(e);
   },
 
   // 搜索框查询
@@ -388,8 +390,8 @@ function onShareAppMessage(ops) {
 
     }
 
-    this.printing.$vm.dataInitialization();
-    this.printing.$vm.selectNoPrintOrderList();
+    this.printing.dataInitialization();
+    this.printing.selectNoPrintOrderList();
   },
 
   // 判断列表是否为空
@@ -406,10 +408,6 @@ function onShareAppMessage(ops) {
     } else {
       this.moreOperations.onPrinterLink(e);
     }
-  },
-
-  onShow: function onShow() {
-    console.log('占位：函数 onShow 未声明');
   } }), _components$data$onRe);exports.default = _default;
 /* WEBPACK VAR INJECTION */}.call(this, __webpack_require__(/*! ./node_modules/@dcloudio/uni-mp-weixin/dist/index.js */ 1)["default"]))
 

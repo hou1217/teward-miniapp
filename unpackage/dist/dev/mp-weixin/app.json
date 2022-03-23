@@ -150,5 +150,6 @@
   "navigateToMiniProgramAppIdList": [
     "wx7ddec43d9d27276a"
   ],
-  "usingComponents": {}
+  "usingComponents": {},
+  "sitemapLocation": "sitemap.json"
 }

@@ -1,9 +1,10 @@
 <template>
     <view>
-        <searchTime id="searchTime" :searchJump="false" :search="true" :time="true" @timeRange="timeRangeEvent" @searchValue="searchEvent"></searchTime>
+        <searchTime ref="searchTime" id="searchTime" :searchJump="false" :search="true" :time="true" @timeRange="timeRangeEvent" @searchValue="searchEvent"></searchTime>
         <print
+		ref="printing"
             id="printing"
-            :print="print"
+            :print="printFlag"
             :list="list"
             :repeat="repeat"
             :before-date="beforeDate"
@@ -19,7 +20,7 @@
             @express="expressEvent"
         ></print>
         <!-- 更多操作 -->
-        <moreOperations id="moreOperations" @refresh="refreshEvent" @repeat="repeatEvent"></moreOperations>
+        <moreOperations ref="moreOperations" id="moreOperations" @refresh="refreshEvent" @repeat="repeatEvent"></moreOperations>
         <!-- 数据为空时 -->
         <empty v-if="!isLogin" :is-empty="isEmpty"></empty>
     </view>
@@ -60,7 +61,7 @@ export default {
             isEmpty: true,
 
             //列表数据为空时显示提示信息
-            print: false,
+            printFlag: false,
 
             repeat: true,
             list: [],
@@ -74,12 +75,13 @@ export default {
     },
     onReady: function () {
         //获得组件
-        this.moreOperations = this.$mp.page.selectComponent('#moreOperations');
-        this.printing = this.$mp.page.selectComponent('#printing');
+        this.moreOperations = this.$refs.moreOperations;
+        this.printing = this.$refs.printing;
+		this.searchTime = this.$refs.searchTime
         const searchTime = uni.getStorageSync('searchTime');
 
         if (searchTime) {
-            this.searchTime.$vm.searchBlock(searchTime.curr);
+            this.searchTime.searchBlock(searchTime.curr);
         }
 
         this.setData({
@@ -117,13 +119,13 @@ export default {
      * 页面相关事件处理函数--监听用户下拉动作
      */
     onPullDownRefresh: function () {
-        this.printing.$vm.onPullDownRefresh();
+        this.printing.onPullDownRefreshEvent();
     },
     /**
      * 页面上拉触底事件的处理函数
      */
     onReachBottom: function () {
-        this.printing.$vm.onReachBottom();
+        this.printing.onReachBottomEvent();
     },
     //分享物流
     onShareAppMessage: function (options) {
@@ -190,9 +192,9 @@ export default {
     methods: {
         //刷新列表
         refreshList: function () {
-            this.printing = this.$mp.page.selectComponent('#printing');
-            this.printing.$vm.dataInitialization();
-            this.printing.$vm.selectNoPrintOrderList();
+            this.printing = this.$refs.printing;
+            this.printing.dataInitialization();
+            this.printing.selectNoPrintOrderList();
         },
 
         // 订单详情
@@ -231,18 +233,18 @@ export default {
         // 原单重打
         repeatEvent: function (e) {
             console.log('当前id', e.detail);
-            this.printing.$vm.printOrder();
+            this.printing.printOrder();
         },
 
         // 取消订单
         refreshEvent: function () {
-            this.printing.$vm.dataInitialization();
-            this.printing.$vm.selectNoPrintOrderList();
+            this.printing.dataInitialization();
+            this.printing.selectNoPrintOrderList();
         },
 
         // 时间范围查询
         timeRangeEvent: function (e) {
-            this.printing.$vm.timeRangeEvent(e);
+            this.printing.timeRangeEvent(e);
         },
 
         // 搜索框查询
@@ -256,8 +258,8 @@ export default {
                 });
             }
 
-            this.printing.$vm.dataInitialization();
-            this.printing.$vm.selectNoPrintOrderList();
+            this.printing.dataInitialization();
+            this.printing.selectNoPrintOrderList();
         },
 
         // 判断列表是否为空
@@ -274,10 +276,6 @@ export default {
             } else {
                 this.moreOperations.onPrinterLink(e);
             }
-        },
-
-        onShow() {
-            console.log('占位：函数 onShow 未声明');
         }
     }
 };

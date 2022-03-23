@@ -175,6 +175,8 @@
 
 
 
+
+
 /* pages/bill-detail/bill-detail.wxss */
 .container {
     width: 100%;

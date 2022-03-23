@@ -1,23 +1,24 @@
 <template>
     <view>
-        <searchTime id="searchTime" :searchJump="false" :search="true" :time="true" @timeRange="timeRangeEvent" @searchValue="searchEvent"></searchTime>
+        <searchTime id="searchTime" ref="searchTime" :searchJump="false" :search="true" :time="true" @timeRange="timeRangeEvent" @searchValue="searchEvent"></searchTime>
         <print
+		ref="printing"
             id="printing"
             :supplierItem="supplierItem"
-            :print="print"
+            :print="printFlag"
             :hobbyMaskShow="hobbyMaskShow"
             :showSubmitCourier="showSubmitCourier"
             @more="moreEvent"
             @empty="emptyEvent"
             @printer="printerEvent"
-            @refreshLogin="onShow"
+            @refreshLogin="onShowLoad"
             :isLogin="isLogin"
             @detail="detailEvent"
             @face="faceEvent"
             @openEface="openEfaceEvent"
         ></print>
         <!-- 更多操作 -->
-        <moreOperations id="moreOperations" @refresh="refreshEvent" @setRefreshFlag="setRefreshFlag" :supplierItem="supplierItem"></moreOperations>
+        <moreOperations ref="moreOperations" id="moreOperations" @refresh="refreshEvent" @setRefreshFlag="setRefreshFlag" :supplierItem="supplierItem"></moreOperations>
         <!-- 数据为空时 -->
         <empty :is-empty="isEmpty"></empty>
     </view>
@@ -51,7 +52,7 @@ export default {
             isEmpty: true,
 
             //列表数据为空时显示提示信息
-            print: true,
+            printFlag: true,
 
             timeRange: {},
             showSubmitCourier: '1',
@@ -73,9 +74,9 @@ export default {
 
         console.log('printing-onLoad-------'); // 获取组件。组件间的通信是： 源组件event -> js -> 目标组件（函数）
 
-        this.moreOperations = this.$mp.page.selectComponent('#moreOperations');
-        this.printing = this.$mp.page.selectComponent('#printing');
-        this.searchTime = this.$mp.page.selectComponent('#searchTime');
+        this.moreOperations = this.$refs.moreOperations;
+        this.printing = this.$refs.printing;
+        this.searchTime = this.$refs.searchTime;
         console.log(app.globalData.store.getters.userInfo);
         this.setData({
 			isLogin: !app.globalData.store.getters.userInfo ? true : app.globalData.store.getters.mobile ? false : true,
@@ -87,51 +88,11 @@ export default {
         }
     },
     onShow: function () {
-        if (!this.refreshFlag) {
-            //每次点击进行数据刷新
-            if (uni.getStorageSync('newOrder')) {
-                this.searchTime.$vm.searchBlock({
-                    curr: 3
-                });
-                uni.removeStorageSync('newOrder');
-                return;
-            }
-
-            if (uni.getStorageSync('shopId')) {
-                this.searchTime.$vm.searchBlock({
-                    curr: 3
-                });
-            } else {
-                this.onPullDownRefresh();
-            }
-
-            this.printing.$vm.dataInitialization();
-        }
-
-        getUserHobby({
-            mode: '0'
-        }).then((res) => {
-            if (res.status) {
-                this.setData({
-                    // preferenceValue  1：提交给快递员，0：直接打印，3：提交给供货商
-                    showSubmitCourier: res.result.preferenceValue
-                });
-            }
-        });
-        this.setData({
-			isLogin: !app.globalData.store.getters.userInfo ? true : app.globalData.store.getters.mobile ? false : true,
-            refreshFlag: false
-        });
-
-        if (app.globalData.tabbarIndex != 1) {
-            app.mtj.trackEvent('tabbar_printing');
-        }
-
-        app.globalData.tabbarIndex = 1;
+        this.onShowLoad()
     },
     onReady: function () {
         this.refreshFlag = false;
-        this.searchTime.$vm.searchBlock({
+        this.searchTime.searchBlock({
             curr: 3
         });
         this.setData({
@@ -153,13 +114,13 @@ export default {
             return;
         }
 
-        this.printing.$vm.onPullDownRefresh();
+        this.printing.onPullDownRefreshEvent();
     },
     /**
      * 页面上拉触底事件的处理函数
      */
     onReachBottom: function () {
-        this.printing.$vm.onReachBottom();
+        this.printing.onReachBottomEvent();
     },
     /**
      * 用户点击右上角分享
@@ -218,13 +179,13 @@ export default {
 
         // 取消订单
         refreshEvent: function () {
-            this.printing.$vm.dataInitialization();
-            this.printing.$vm.selectNoPrintOrderList();
+            this.printing.dataInitialization();
+            this.printing.selectNoPrintOrderList();
         },
 
         // 时间范围查询
         timeRangeEvent: function (e) {
-            this.printing.$vm.timeRangeEvent(e);
+            this.printing.timeRangeEvent(e);
         },
 
         // 搜索框查询
@@ -241,8 +202,8 @@ export default {
                 });
             }
 
-            this.printing.$vm.dataInitialization();
-            this.printing.$vm.selectNoPrintOrderList();
+            this.printing.dataInitialization();
+            this.printing.selectNoPrintOrderList();
         },
 
         // 判断列表是否为空
@@ -268,8 +229,52 @@ export default {
             }
         },
 
-        onShow() {
-            console.log('占位：函数 onShow 未声明');
+        onShowLoad() {
+			if (!this.refreshFlag) {
+			    //每次点击进行数据刷新
+			    if (uni.getStorageSync('newOrder')) {
+			        this.searchTime.searchBlock({
+			            curr: 3
+			        });
+			        uni.removeStorageSync('newOrder');
+			        return;
+			    }
+			
+			    if (uni.getStorageSync('shopId')) {
+			        this.searchTime.searchBlock({
+			            curr: 3
+			        });
+			    } else {
+			        if (!app.globalData.store.getters.mobile || !app.globalData.store.getters.userInfo) {
+			            return;
+			        }
+			        
+			        this.printing.onPullDownRefreshEvent();
+			    }
+			
+			    this.printing.dataInitialization();
+			}
+			
+			getUserHobby({
+			    mode: '0'
+			}).then((res) => {
+			    if (res.status) {
+			        this.setData({
+			            // preferenceValue  1：提交给快递员，0：直接打印，3：提交给供货商
+			            showSubmitCourier: res.result.preferenceValue
+			        });
+			    }
+			});
+			this.setData({
+				isLogin: !app.globalData.store.getters.userInfo ? true : app.globalData.store.getters.mobile ? false : true,
+			    refreshFlag: false
+			});
+			
+			if (app.globalData.tabbarIndex != 1) {
+			    app.mtj.trackEvent('tabbar_printing');
+			}
+			
+			app.globalData.tabbarIndex = 1;
         },
 
         faceEvent() {

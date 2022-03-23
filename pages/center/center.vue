@@ -11,7 +11,7 @@
                 <view class="name-phone">
                     <!-- 昵称 -->
                     <view class="name">
-                        <open-data type="userNickName" :default-text="$state.userInfo.nickName"></open-data>
+                        <open-data type="userNickName" :default-text="state.userInfo.nickName"></open-data>
                         <text :class="isRealName ? 'realName hasRealName' : 'realName needRealName'" v-if="!needLogin" @tap.stop.prevent="toRealName">
                             {{ isRealName ? '已实名' : '未实名' }}
                         </text>
@@ -107,7 +107,7 @@ export default {
             // 完善信息tip 是否显示
             tipsShow: false,
 
-            clone$state: {
+            state: {
                 userInfo: {
                     nickName: ''
                 }
@@ -156,7 +156,7 @@ export default {
          * 生命周期函数--监听页面显示
          */
         onShowClone3389: function () {
-			console.log(this.$state)
+			console.log(this.state)
 			console.log(app.globalData.store.getters)
             this.setData({
                 needLogin: !app.globalData.store.getters.userInfo ? true : app.globalData.store.getters.mobile ? false : true

@@ -140,7 +140,7 @@
                 <view class="receiveFixListBox" v-else>
                     <view class="receiveFixListItem" v-for="(item, index) in receiveInfoList" :key="index">
                         <view class="title">
-                            <view class="billCode" :data-value="item.billCode" @tap.stop.prevent="copyValue">
+                            <view class="billCode" :data-value="item.billCode" @tap.stop.prevent="copyValue(item.billCode)">
                                 <text>{{ item.billCode }}</text>
                                 <image class="copy" src="/static/images/express/copy.png"></image>
                             </view>
@@ -219,6 +219,7 @@ import iIcon from '@/components/icon/index';
 import regeneratorRuntime from '../../libs/regenerator';
 import { parseAddress, addInterceptors, checkBillCode, queryUpdateAddressRecord } from '../../utils/service';
 import { isBlank, isMobileOrTel, isMobile, formatDate } from '../../utils/util';
+const utils = require('../../utils/util');
 const app = getApp();
 export default {
     components: {
@@ -944,7 +945,8 @@ export default {
             }
         },
 
-        copyValue() {
+        copyValue(value) {
+			utils.copyValue(value)
             console.log('占位：函数 copyValue 未声明');
         },
 

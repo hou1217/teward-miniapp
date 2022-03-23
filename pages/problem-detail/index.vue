@@ -45,7 +45,7 @@
                     <block v-if="orderInfo.billCode">
                         <canvas canvas-id="barcode" class="barcode" />
                     </block>
-                    <view class="num" :data-value="orderInfo.billCode" @tap.stop.prevent="copyValue">
+                    <view class="num" :data-value="orderInfo.billCode" @tap.stop.prevent="copyValue(orderInfo.billCode)">
                         {{ orderInfo.billCode }}
                         <view class="copy-img"></view>
                         <text style="font-size: 22rpx; color: #999">复制</text>
@@ -104,6 +104,7 @@ import vanPopup from '../../components/popup/index';
 import regeneratorRuntime from '../../libs/regenerator';
 import { selectOrderInfo, queryProblemByBillCode, deleteOrder, replyProblem } from '../../utils/service';
 import wxbarcode from '../../components/barcode/index';
+const utils = require('../../utils/util');
 export default {
     components: {
         printDetail,
@@ -315,7 +316,8 @@ export default {
             });
         },
 
-        copyValue() {
+        copyValue(value) {
+			utils.copyValue(value)
             console.log('占位：函数 copyValue 未声明');
         },
 

@@ -167,8 +167,9 @@ __webpack_require__.r(__webpack_exports__);
 
 
 
+
 var _service = __webpack_require__(/*! ../../utils/service */ 9);
-var _util = __webpack_require__(/*! ../../utils/util */ 36);var searchTime = function searchTime() {Promise.all(/*! require.ensure | pages/components/searchTime/searchTime */[__webpack_require__.e("common/vendor"), __webpack_require__.e("pages/components/searchTime/searchTime")]).then((function () {return resolve(__webpack_require__(/*! ../components/searchTime/searchTime */ 844));}).bind(null, __webpack_require__)).catch(__webpack_require__.oe);};var empty = function empty() {__webpack_require__.e(/*! require.ensure | pages/components/empty/empty */ "pages/components/empty/empty").then((function () {return resolve(__webpack_require__(/*! ../components/empty/empty */ 852));}).bind(null, __webpack_require__)).catch(__webpack_require__.oe);};var print = function print() {Promise.all(/*! require.ensure | pages/components/print/print */[__webpack_require__.e("common/vendor"), __webpack_require__.e("pages/components/print/print")]).then((function () {return resolve(__webpack_require__(/*! ../components/print/print */ 859));}).bind(null, __webpack_require__)).catch(__webpack_require__.oe);};var moreOperations = function moreOperations() {Promise.all(/*! require.ensure | pages/components/moreOperations/moreOperations */[__webpack_require__.e("common/vendor"), __webpack_require__.e("pages/components/moreOperations/moreOperations")]).then((function () {return resolve(__webpack_require__(/*! ../components/moreOperations/moreOperations */ 867));}).bind(null, __webpack_require__)).catch(__webpack_require__.oe);};
+var _util = __webpack_require__(/*! ../../utils/util */ 36);var searchTime = function searchTime() {Promise.all(/*! require.ensure | pages/components/searchTime/searchTime */[__webpack_require__.e("common/vendor"), __webpack_require__.e("pages/components/searchTime/searchTime")]).then((function () {return resolve(__webpack_require__(/*! ../components/searchTime/searchTime */ 845));}).bind(null, __webpack_require__)).catch(__webpack_require__.oe);};var empty = function empty() {__webpack_require__.e(/*! require.ensure | pages/components/empty/empty */ "pages/components/empty/empty").then((function () {return resolve(__webpack_require__(/*! ../components/empty/empty */ 853));}).bind(null, __webpack_require__)).catch(__webpack_require__.oe);};var print = function print() {Promise.all(/*! require.ensure | pages/components/print/print */[__webpack_require__.e("common/vendor"), __webpack_require__.e("pages/components/print/print")]).then((function () {return resolve(__webpack_require__(/*! ../components/print/print */ 860));}).bind(null, __webpack_require__)).catch(__webpack_require__.oe);};var moreOperations = function moreOperations() {Promise.all(/*! require.ensure | pages/components/moreOperations/moreOperations */[__webpack_require__.e("common/vendor"), __webpack_require__.e("pages/components/moreOperations/moreOperations")]).then((function () {return resolve(__webpack_require__(/*! ../components/moreOperations/moreOperations */ 868));}).bind(null, __webpack_require__)).catch(__webpack_require__.oe);};
 var app = getApp();var _default =
 {
   components: {
@@ -183,7 +184,7 @@ var app = getApp();var _default =
       isEmpty: true,
 
       //列表数据为空时显示提示信息
-      print: true,
+      printFlag: true,
 
       timeRange: {},
       showSubmitCourier: '1',
@@ -205,9 +206,9 @@ var app = getApp();var _default =
 
     console.log('printing-onLoad-------'); // 获取组件。组件间的通信是： 源组件event -> js -> 目标组件（函数）
 
-    this.moreOperations = this.$mp.page.selectComponent('#moreOperations');
-    this.printing = this.$mp.page.selectComponent('#printing');
-    this.searchTime = this.$mp.page.selectComponent('#searchTime');
+    this.moreOperations = this.$refs.moreOperations;
+    this.printing = this.$refs.printing;
+    this.searchTime = this.$refs.searchTime;
     console.log(app.globalData.store.getters.userInfo);
     this.setData({
       isLogin: !app.globalData.store.getters.userInfo ? true : app.globalData.store.getters.mobile ? false : true,
@@ -218,52 +219,12 @@ var app = getApp();var _default =
       return;
     }
   },
-  onShow: function onShow() {var _this = this;
-    if (!this.refreshFlag) {
-      //每次点击进行数据刷新
-      if (uni.getStorageSync('newOrder')) {
-        this.searchTime.$vm.searchBlock({
-          curr: 3 });
-
-        uni.removeStorageSync('newOrder');
-        return;
-      }
-
-      if (uni.getStorageSync('shopId')) {
-        this.searchTime.$vm.searchBlock({
-          curr: 3 });
-
-      } else {
-        this.onPullDownRefresh();
-      }
-
-      this.printing.$vm.dataInitialization();
-    }
-
-    (0, _service.getUserHobby)({
-      mode: '0' }).
-    then(function (res) {
-      if (res.status) {
-        _this.setData({
-          // preferenceValue  1：提交给快递员，0：直接打印，3：提交给供货商
-          showSubmitCourier: res.result.preferenceValue });
-
-      }
-    });
-    this.setData({
-      isLogin: !app.globalData.store.getters.userInfo ? true : app.globalData.store.getters.mobile ? false : true,
-      refreshFlag: false });
-
-
-    if (app.globalData.tabbarIndex != 1) {
-      app.mtj.trackEvent('tabbar_printing');
-    }
-
-    app.globalData.tabbarIndex = 1;
+  onShow: function onShow() {
+    this.onShowLoad();
   },
   onReady: function onReady() {
     this.refreshFlag = false;
-    this.searchTime.$vm.searchBlock({
+    this.searchTime.searchBlock({
       curr: 3 });
 
     this.setData({
@@ -285,13 +246,13 @@ var app = getApp();var _default =
       return;
     }
 
-    this.printing.$vm.onPullDownRefresh();
+    this.printing.onPullDownRefreshEvent();
   },
   /**
       * 页面上拉触底事件的处理函数
       */
   onReachBottom: function onReachBottom() {
-    this.printing.$vm.onReachBottom();
+    this.printing.onReachBottomEvent();
   },
   /**
       * 用户点击右上角分享
@@ -350,13 +311,13 @@ var app = getApp();var _default =
 
     // 取消订单
     refreshEvent: function refreshEvent() {
-      this.printing.$vm.dataInitialization();
-      this.printing.$vm.selectNoPrintOrderList();
+      this.printing.dataInitialization();
+      this.printing.selectNoPrintOrderList();
     },
 
     // 时间范围查询
     timeRangeEvent: function timeRangeEvent(e) {
-      this.printing.$vm.timeRangeEvent(e);
+      this.printing.timeRangeEvent(e);
     },
 
     // 搜索框查询
@@ -373,8 +334,8 @@ var app = getApp();var _default =
 
       }
 
-      this.printing.$vm.dataInitialization();
-      this.printing.$vm.selectNoPrintOrderList();
+      this.printing.dataInitialization();
+      this.printing.selectNoPrintOrderList();
     },
 
     // 判断列表是否为空
@@ -400,8 +361,52 @@ var app = getApp();var _default =
       }
     },
 
-    onShow: function onShow() {
-      console.log('占位：函数 onShow 未声明');
+    onShowLoad: function onShowLoad() {var _this = this;
+      if (!this.refreshFlag) {
+        //每次点击进行数据刷新
+        if (uni.getStorageSync('newOrder')) {
+          this.searchTime.searchBlock({
+            curr: 3 });
+
+          uni.removeStorageSync('newOrder');
+          return;
+        }
+
+        if (uni.getStorageSync('shopId')) {
+          this.searchTime.searchBlock({
+            curr: 3 });
+
+        } else {
+          if (!app.globalData.store.getters.mobile || !app.globalData.store.getters.userInfo) {
+            return;
+          }
+
+          this.printing.onPullDownRefreshEvent();
+        }
+
+        this.printing.dataInitialization();
+      }
+
+      (0, _service.getUserHobby)({
+        mode: '0' }).
+      then(function (res) {
+        if (res.status) {
+          _this.setData({
+            // preferenceValue  1：提交给快递员，0：直接打印，3：提交给供货商
+            showSubmitCourier: res.result.preferenceValue });
+
+        }
+      });
+      this.setData({
+        isLogin: !app.globalData.store.getters.userInfo ? true : app.globalData.store.getters.mobile ? false : true,
+        refreshFlag: false });
+
+
+      if (app.globalData.tabbarIndex != 1) {
+        app.mtj.trackEvent('tabbar_printing');
+      }
+
+      app.globalData.tabbarIndex = 1;
     },
 
     faceEvent: function faceEvent() {

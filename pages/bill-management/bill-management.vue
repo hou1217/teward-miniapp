@@ -15,6 +15,7 @@
                     <view class="close" @tap="closeTips">x</view>
                 </view>
                 <searchTime
+					ref="searchTime"
                     id="searchTime"
                     :search="true"
                     :time="true"
@@ -181,7 +182,7 @@ export default {
      * 生命周期函数--监听页面初次渲染完成
      */
     onReady: function () {
-        this.searchTime = this.$mp.page.selectComponent('#searchTime');
+        this.searchTime = this.$refs.searchTime;
         this.initPage();
     },
     /**

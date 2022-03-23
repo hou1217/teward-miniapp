@@ -955,6 +955,8 @@
 
 
 
+
+
 /* pages/fixReceive/index.wxss */
 .fixNav {
     display: flex;

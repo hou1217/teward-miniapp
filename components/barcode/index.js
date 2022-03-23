@@ -1,4 +1,4 @@
-var barcode = require('@/components/barcode');
+var barcode = require('./barcode.js');
 
 function convert_length(length) {
     return Math.round((uni.getSystemInfoSync().windowWidth * length) / 750);

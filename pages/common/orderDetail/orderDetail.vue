@@ -3,7 +3,7 @@
         <block v-if="list.billCode">
             <view class="panel">
                 <canvas class="barcode" canvas-id="barcode"></canvas>
-                <view style="display: flex; align-items: center" :data-value="list.billCode" @tap.stop.prevent="copyValue">
+                <view style="display: flex; align-items: center" :data-value="list.billCode" @tap.stop.prevent="copyValue(list.billCode)">
                     <view class="blod font32">{{ list.billCode ? list.billCode : '' }}</view>
                     <view class="copy-img"></view>
                     <text style="font-size: 22rpx; color: #999">复制</text>
@@ -445,9 +445,10 @@ export default {
             }
         },
 
-        copyValue() {
+        copyValue(value) {
+			utils.copyValue(value)
             console.log('占位：函数 copyValue 未声明');
-        }
+        },
     }
 };
 </script>

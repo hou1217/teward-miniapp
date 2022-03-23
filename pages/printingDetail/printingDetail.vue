@@ -4,7 +4,7 @@
             <block v-if="orderInfo.billCode">
                 <canvas canvas-id="barcode" class="barcode" />
             </block>
-            <view class="num" :data-value="orderInfo.billCode" @tap.stop.prevent="copyValue">
+            <view class="num" :data-value="orderInfo.billCode" @tap.stop.prevent="copyValue(orderInfo.billCode)">
                 {{ orderInfo.billCode }}
                 <view class="copy-img"></view>
                 <text style="font-size: 22rpx; color: #999">复制</text>
@@ -30,7 +30,7 @@
             @cancelProxyOrder="cancelProxyOrder"
         ></printDetail>
         <!-- 更多操作 -->
-        <moreOperations id="moreOperations" @refresh="refreshEvent" :supplierItem="supplierItem"></moreOperations>
+        <moreOperations refs="moreOperations" id="moreOperations" @refresh="refreshEvent" :supplierItem="supplierItem"></moreOperations>
     </view>
 </template>
 
@@ -41,6 +41,7 @@ import regeneratorRuntime from '../../libs/regenerator';
 import { selectOrderInfo, cancelProxyOrder } from '../../utils/service';
 import wxbarcode from '../../components/barcode/index';
 import { event } from '../../utils/util';
+const utils = require('../../utils/util');
 export default {
     components: {
         moreOperations,
@@ -137,12 +138,7 @@ export default {
     },
     onReady: function () {
         //获得searchTime组件
-        this.moreOperations = this.$mp.page.selectComponent('#moreOperations');
-        const searchTime = uni.getStorageSync('searchTime');
-
-        if (searchTime) {
-            this.searchTime.$vm.searchBlock(searchTime.curr);
-        }
+        this.moreOperations = this.$refs.moreOperations;
     },
     onLoad: function (options) {
         // 获取页面传递的订单数据
@@ -325,9 +321,10 @@ export default {
             }
         },
 
-        copyValue() {
+        copyValue(value) {
+			utils.copyValue(value)
             console.log('占位：函数 copyValue 未声明');
-        }
+        },
     }
 };
 </script>

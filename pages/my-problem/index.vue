@@ -75,7 +75,7 @@
                 v-if="(activeTab == 0 && toBeAnsweredList.length == 0 && emptyShow0) || (activeTab == 1 && answeredList.length == 0 && emptyShow1)"
                 :is-empty="false"
                 :text-top="activeTab == 0 ? '您的订单状态良好，暂无问题件～' : '没有已回复数据'"
-                text-bottom=""
+                text-bottom=" "
             ></empty>
         </view>
 

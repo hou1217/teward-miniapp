@@ -130,7 +130,17 @@ var _userDto = __webpack_require__(/*! utils/userDto */ 15);
 var _store = _interopRequireDefault(__webpack_require__(/*! ./store/store.js */ 17));var _globalData;function _interopRequireDefault(obj) {return obj && obj.__esModule ? obj : { default: obj };}function _defineProperty(obj, key, value) {if (key in obj) {Object.defineProperty(obj, key, { value: value, enumerable: true, configurable: true, writable: true });} else {obj[key] = value;}return obj;}
 console.log('store----', _store.default);
 
+
+
+
+
+
+
+
+
+
 var mtjwxsdk = __webpack_require__(/*! ./utils/mtj-wx-sdk.js */ 21);
+
 
 var monitor = __webpack_require__(/*! ./utils/tingyun-mp-agent.js */ 23);
 

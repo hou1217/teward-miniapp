@@ -68,7 +68,7 @@
                         <view class="receipt" v-if="navSelected === 2">收</view>
                     </view>
                     <view class="orderDetail">
-                        <view class="billCode flexBetween" :data-value="item.billCode" @tap.stop.prevent="copyValue">
+                        <view class="billCode flexBetween" :data-value="item.billCode" @tap.stop.prevent="copyValue(item.billCode)">
                             <image class="ztoLogo" v-if="item.expressNo === 'ZTO'" src="https://fscdn.zto.com/fs8/M01/E6/81/wKhBEF4YJu2Ad32XAAAEgL6FXCc794.png"></image>
                             <text v-if="item.expressNo != 'ZTO'" style="width: 150rpx">{{ item.expressName }}</text>
                             <text style="margin-left: 20rpx">{{ item.billCode }}</text>
@@ -131,6 +131,7 @@ import vanPopup from '../../components/popup/index';
 // pages/phoneSearch/index.js
 import { pageOrdersWithMobile, login, wxGetUserInfo, setBuriedPoint, wxLogin, miniappLogin } from '../../utils/service';
 import { formatDate, mGetDate } from '../../utils/util';
+const utils = require('../../utils/util');
 const app = getApp();
 export default {
     components: {
@@ -512,7 +513,8 @@ export default {
             });
         },
 
-        copyValue() {
+        copyValue(value) {
+			utils.copyValue(value)
             console.log('占位：函数 copyValue 未声明');
         },
 

@@ -64,18 +64,18 @@
                         </button>
 
                         <view class="picker_box">
-                            <view :class="'picker_time ' + (start_time ? 'blue' : '')" :data-time="true" @tap.stop.prevent="onStart_End">
+                            <view :class="'picker_time ' + (start_time ? 'blue' : '')" :data-time="true" @tap.stop.prevent="onStart_End('true')">
                                 {{ start_time ? start_time : '开始时间' }}
                             </view>
                             <text class="picker_line">—</text>
-                            <view :class="'picker_time ' + (end_time ? 'blue' : '')" :data-time="false" @tap.stop.prevent="onStart_End">
+                            <view :class="'picker_time ' + (end_time ? 'blue' : '')" :data-time="false" @tap.stop.prevent="onStart_End('false')">
                                 {{ end_time ? end_time : '结束时间' }}
                             </view>
                         </view>
-                        <view v-if="shopList.length <= 1 || !shopVisible">
+                        <view v-if="shopList.length > 1 && shopVisible">
                             <view class="text">店铺名称</view>
                             <button
-                                :class="'day1 _day1 ' + (curr_shop === index ? 'curr' : '') + ' ' + (index === timeBlock.length - 1 ? 'last' : '')"
+                                :class="'day1 _day1 shopListClass ' + (curr_shop === index ? 'curr' : '')"
                                 style="width: 200rpx; height: 100rpx; line-height: 40rpx"
                                 :id="index"
                                 @tap.stop.prevent="searchShop"
@@ -404,7 +404,7 @@ export default {
             if (!this.handleUserAuth()) {
                 return;
             }
-
+			console.log(this.shopVisible)
             if (this.shopList.length === 0) {
                 const list = await getShopsData('');
                 list.shopList.shift();
@@ -589,10 +589,10 @@ export default {
         },
 
         // 选择开始、结束时间
-        onStart_End: function (e) {
+        onStart_End: function (time) {
             this.setData({
                 hidden_calendar: false,
-                calendar_title: e.currentTarget.dataset.time === 'true' ? true : false
+                calendar_title: time === 'true' ? true : false
             });
             this.dataTime();
             this.judge_last_day_and_first_week(this.year, this.month);
@@ -990,7 +990,10 @@ export default {
     }
 };
 </script>
-<style>
+<style scoped>
+	.shopListClass {
+		margin-bottom: 10rpx;
+	}
 .container {
     position: relative;
     z-index: 30;
