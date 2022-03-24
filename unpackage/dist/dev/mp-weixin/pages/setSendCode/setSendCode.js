@@ -249,7 +249,7 @@ var timeCompute = 0;var _default =
 
           if (res.cancel) {
             // 选择暂不设置 生成一个不包含 寄件信息的二维码
-            var _that$$state$userInfo = _objectSpread({}, that.$state.userInfo),_avatarUrl = _that$$state$userInfo.avatarUrl,_nickName = _that$$state$userInfo.nickName;
+            var _that$$store$getters$ = _objectSpread({}, that.$store.getters.userInfo),_avatarUrl = _that$$store$getters$.avatarUrl,_nickName = _that$$store$getters$.nickName;
             uni.showLoading();
             that.generateSendingCode({
               request: JSON.stringify({
@@ -387,10 +387,10 @@ var timeCompute = 0;var _default =
                   district: null,
                   address: null,
                   name: null,
-                  phone: null } });var _self$$state$userInfo = _objectSpread({},
+                  phone: null } });var _self$$store$getters$ = _objectSpread({},
 
 
-              self.$state.userInfo),avatarUrl = _self$$state$userInfo.avatarUrl,nickName = _self$$state$userInfo.nickName;
+              self.$store.getters.userInfo),avatarUrl = _self$$store$getters$.avatarUrl,nickName = _self$$store$getters$.nickName;
               uni.showLoading();
               self.generateSendingCode({
                 request: JSON.stringify({

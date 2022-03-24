@@ -379,7 +379,7 @@ export default {
                     if (res.confirm) {
                         cancelProxyOrder({
                             cancelOrderRequest: JSON.stringify({
-                                id: this.list.id,
+                                id: that.list.id,
                                 reason: '买家取消订单了'
                             })
                         }).then((res) => {

@@ -274,8 +274,8 @@ var _service = __webpack_require__(/*! ../../utils/service */ 9);
 
 
 
-var _regenerator2 = _interopRequireDefault(__webpack_require__(/*! ../../libs/regenerator */ 13));function _interopRequireDefault(obj) {return obj && obj.__esModule ? obj : { default: obj };}function asyncGeneratorStep(gen, resolve, reject, _next, _throw, key, arg) {try {var info = gen[key](arg);var value = info.value;} catch (error) {reject(error);return;}if (info.done) {resolve(value);} else {Promise.resolve(value).then(_next, _throw);}}function _asyncToGenerator(fn) {return function () {var self = this,args = arguments;return new Promise(function (resolve, reject) {var gen = fn.apply(self, args);function _next(value) {asyncGeneratorStep(gen, resolve, reject, _next, _throw, "next", value);}function _throw(err) {asyncGeneratorStep(gen, resolve, reject, _next, _throw, "throw", err);}_next(undefined);});};}var iAddressCard = function iAddressCard() {__webpack_require__.e(/*! require.ensure | components/addressCard/index */ "components/addressCard/index").then((function () {return resolve(__webpack_require__(/*! @/components/addressCard/index */ 903));}).bind(null, __webpack_require__)).catch(__webpack_require__.oe);};var vanPopup = function vanPopup() {__webpack_require__.e(/*! require.ensure | components/popup/index */ "components/popup/index").then((function () {return resolve(__webpack_require__(/*! ../../components/popup/index */ 838));}).bind(null, __webpack_require__)).catch(__webpack_require__.oe);};var canvasdrawer = function canvasdrawer() {__webpack_require__.e(/*! require.ensure | components/canvasdrawer/canvasdrawer */ "components/canvasdrawer/canvasdrawer").then((function () {return resolve(__webpack_require__(/*! @/components/canvasdrawer/canvasdrawer */ 987));}).bind(null, __webpack_require__)).catch(__webpack_require__.oe);};
-
+var _regenerator2 = _interopRequireDefault(__webpack_require__(/*! ../../libs/regenerator */ 13));function _interopRequireDefault(obj) {return obj && obj.__esModule ? obj : { default: obj };}function _toConsumableArray(arr) {return _arrayWithoutHoles(arr) || _iterableToArray(arr) || _unsupportedIterableToArray(arr) || _nonIterableSpread();}function _nonIterableSpread() {throw new TypeError("Invalid attempt to spread non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method.");}function _unsupportedIterableToArray(o, minLen) {if (!o) return;if (typeof o === "string") return _arrayLikeToArray(o, minLen);var n = Object.prototype.toString.call(o).slice(8, -1);if (n === "Object" && o.constructor) n = o.constructor.name;if (n === "Map" || n === "Set") return Array.from(o);if (n === "Arguments" || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(n)) return _arrayLikeToArray(o, minLen);}function _iterableToArray(iter) {if (typeof Symbol !== "undefined" && Symbol.iterator in Object(iter)) return Array.from(iter);}function _arrayWithoutHoles(arr) {if (Array.isArray(arr)) return _arrayLikeToArray(arr);}function _arrayLikeToArray(arr, len) {if (len == null || len > arr.length) len = arr.length;for (var i = 0, arr2 = new Array(len); i < len; i++) {arr2[i] = arr[i];}return arr2;}function asyncGeneratorStep(gen, resolve, reject, _next, _throw, key, arg) {try {var info = gen[key](arg);var value = info.value;} catch (error) {reject(error);return;}if (info.done) {resolve(value);} else {Promise.resolve(value).then(_next, _throw);}}function _asyncToGenerator(fn) {return function () {var self = this,args = arguments;return new Promise(function (resolve, reject) {var gen = fn.apply(self, args);function _next(value) {asyncGeneratorStep(gen, resolve, reject, _next, _throw, "next", value);}function _throw(err) {asyncGeneratorStep(gen, resolve, reject, _next, _throw, "throw", err);}_next(undefined);});};}var iAddressCard = function iAddressCard() {__webpack_require__.e(/*! require.ensure | components/addressCard/index */ "components/addressCard/index").then((function () {return resolve(__webpack_require__(/*! @/components/addressCard/index */ 903));}).bind(null, __webpack_require__)).catch(__webpack_require__.oe);};var vanPopup = function vanPopup() {__webpack_require__.e(/*! require.ensure | components/popup/index */ "components/popup/index").then((function () {return resolve(__webpack_require__(/*! ../../components/popup/index */ 838));}).bind(null, __webpack_require__)).catch(__webpack_require__.oe);};var canvasdrawer = function canvasdrawer() {__webpack_require__.e(/*! require.ensure | components/canvasdrawer/canvasdrawer */ "components/canvasdrawer/canvasdrawer").then((function () {return resolve(__webpack_require__(/*! @/components/canvasdrawer/canvasdrawer */ 987));}).bind(null, __webpack_require__)).catch(__webpack_require__.oe);};
+var app = getApp();
 var utils = __webpack_require__(/*! ../../utils/util */ 36);var _default =
 
 {
@@ -350,8 +350,33 @@ var utils = __webpack_require__(/*! ../../utils/util */ 36);var _default =
   /**
       * 生命周期函数--监听页面显示
       */
-  onShow: function onShow() {
+  onShow: function onShow() {var _this = this;
     this.onShowClone3389();
+    var pages = getCurrentPages();
+    var currPage = pages[pages.length - 1];
+    if (currPage.data.shopList == undefined || currPage.data.shopList == '') {
+
+    } else {
+
+      // console.log(this.receive)
+      this.$nextTick(function () {
+        _this.setData({
+          shopList: currPage.data.shopList });
+
+        // this.receive = currPage.data.receive
+        console.log(_this.shopList);
+      });
+    }
+    var sendAddress = uni.getStorageSync('invitationOrderSend');
+    // this.shopList = uni.getStorageSync('invitationOrderSendGoods');
+    if (sendAddress) {
+      this.setData({
+        send: sendAddress });
+
+    } else {
+      // 获取默认寄件人
+      this.getDefaultSendAddress();
+    }
   },
   /**
       * 生命周期函数--监听页面隐藏
@@ -393,8 +418,8 @@ var utils = __webpack_require__(/*! ../../utils/util */ 36);var _default =
           (0, _service.addShevles)({
             shevlesCode: that.shevlesCode,
             productIds: '[' + idList + ']',
-            wechatSellerPhoto: that.$state.userInfo.avatarUrl,
-            wechatSellerNick: that.$state.userInfo.nickName,
+            wechatSellerPhoto: app.globalData.store.getters.userInfo.avatarUrl,
+            wechatSellerNick: app.globalData.store.getters.userInfo.nickName,
             senderName: that.send.name,
             senderMobile: that.send.phone,
             senderProv: that.send.province,
@@ -408,8 +433,8 @@ var utils = __webpack_require__(/*! ../../utils/util */ 36);var _default =
       (0, _service.addShevles)({
         shevlesCode: that.shevlesCode,
         productIds: '[' + idList + ']',
-        wechatSellerPhoto: that.$state.userInfo.avatarUrl,
-        wechatSellerNick: that.$state.userInfo.nickName,
+        wechatSellerPhoto: app.globalData.store.getters.userInfo.avatarUrl,
+        wechatSellerNick: app.globalData.store.getters.userInfo.nickName,
         senderName: that.send.name,
         senderMobile: that.send.phone,
         senderProv: that.send.province,
@@ -471,8 +496,8 @@ var utils = __webpack_require__(/*! ../../utils/util */ 36);var _default =
                 (0, _service.addShevles)({
                   shevlesCode: that.shevlesCode,
                   productIds: '[' + idList + ']',
-                  wechatSellerPhoto: that.$state.userInfo.avatarUrl,
-                  wechatSellerNick: that.$state.userInfo.nickName,
+                  wechatSellerPhoto: app.globalData.store.getters.userInfo.avatarUrl,
+                  wechatSellerNick: app.globalData.store.getters.userInfo.nickName,
                   senderName: that.send.name,
                   senderMobile: that.send.phone,
                   senderProv: that.send.province,
@@ -499,7 +524,7 @@ var utils = __webpack_require__(/*! ../../utils/util */ 36);var _default =
 
                         {
                           type: 'image',
-                          url: that.$state.userInfo.avatarUrl,
+                          url: app.globalData.store.getters.userInfo.avatarUrl,
                           top: 10,
                           left: 10,
                           width: 44,
@@ -507,7 +532,7 @@ var utils = __webpack_require__(/*! ../../utils/util */ 36);var _default =
 
                         {
                           type: 'text',
-                          content: that.$state.userInfo.nickName + '邀请您下单',
+                          content: app.globalData.store.getters.userInfo.nickName + '邀请您下单',
                           fontSize: 14,
                           color: '#333',
                           textAlign: 'left',
@@ -651,13 +676,13 @@ var utils = __webpack_require__(/*! ../../utils/util */ 36);var _default =
     },
 
     // 删除商品
-    handleDeleteShop: function handleDeleteShop(e) {
-      var index = e.currentTarget.dataset.index;
-      var shopList = this.shopList;
+    handleDeleteShop: function handleDeleteShop(index) {
+      var shopList = _toConsumableArray(this.shopList);
       shopList.splice(index, 1);
       this.setData({
         shopList: shopList });
 
+      // uni.setStorageSync('invitationOrderSendGoods', this.shopList)
     },
 
     /**
@@ -716,11 +741,11 @@ var utils = __webpack_require__(/*! ../../utils/util */ 36);var _default =
     },
 
     // 登录判断
-    handleUserAuth: function handleUserAuth() {var _this = this;
+    handleUserAuth: function handleUserAuth() {var _this2 = this;
       if (!app.globalData.store.getters || !app.globalData.store.getters.userInfo) {
         (0, _service.wxGetUserInfo)().then(function (res) {
           if (!res) {
-            _this.setData({
+            _this2.setData({
               authVisible: true });
 
             return false;
@@ -764,7 +789,7 @@ var utils = __webpack_require__(/*! ../../utils/util */ 36);var _default =
     /**
         * 微信用户信息授权处理
         */
-    getUserInfo: function getUserInfo(e) {var _this2 = this;
+    getUserInfo: function getUserInfo(e) {var _this3 = this;
       if (e.detail.errMsg == 'getUserInfo:fail auth deny') {
         uni.hideLoading();
         this.closeAuthPopup();
@@ -774,10 +799,10 @@ var utils = __webpack_require__(/*! ../../utils/util */ 36);var _default =
 
       (0, _service.login)().then(function () {
         (0, _service.wxGetUserInfo)().then(function () {
-          _this2.onShowClone3389({});
+          _this3.onShowClone3389({});
         });
-        _this2.getDefaultSendAddress();
-        _this2.closeAuthPopup();
+        _this3.getDefaultSendAddress();
+        _this3.closeAuthPopup();
         var params = {
           eventId: '00002' };
 

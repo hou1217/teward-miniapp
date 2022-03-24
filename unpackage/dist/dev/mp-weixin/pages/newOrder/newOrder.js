@@ -394,6 +394,7 @@ __webpack_require__.r(__webpack_exports__);
 
 
 
+
 var _service = __webpack_require__(/*! ../../utils/service */ 9);
 
 
@@ -418,7 +419,7 @@ var _service = __webpack_require__(/*! ../../utils/service */ 9);
 var _regenerator2 = _interopRequireDefault(__webpack_require__(/*! ../../libs/regenerator */ 13));
 var _util = __webpack_require__(/*! ../../utils/util */ 36);
 var _blePrinter = __webpack_require__(/*! ../../service/blePrinter.js */ 37);
-var _data_manager = __webpack_require__(/*! ../../utils/data_manager */ 406);function _interopRequireDefault(obj) {return obj && obj.__esModule ? obj : { default: obj };}function asyncGeneratorStep(gen, resolve, reject, _next, _throw, key, arg) {try {var info = gen[key](arg);var value = info.value;} catch (error) {reject(error);return;}if (info.done) {resolve(value);} else {Promise.resolve(value).then(_next, _throw);}}function _asyncToGenerator(fn) {return function () {var self = this,args = arguments;return new Promise(function (resolve, reject) {var gen = fn.apply(self, args);function _next(value) {asyncGeneratorStep(gen, resolve, reject, _next, _throw, "next", value);}function _throw(err) {asyncGeneratorStep(gen, resolve, reject, _next, _throw, "throw", err);}_next(undefined);});};}var iPopup = function iPopup() {__webpack_require__.e(/*! require.ensure | components/popup/index */ "components/popup/index").then((function () {return resolve(__webpack_require__(/*! @/components/popup/index */ 838));}).bind(null, __webpack_require__)).catch(__webpack_require__.oe);};var iIcon = function iIcon() {__webpack_require__.e(/*! require.ensure | components/icon/index */ "components/icon/index").then((function () {return resolve(__webpack_require__(/*! @/components/icon/index */ 924));}).bind(null, __webpack_require__)).catch(__webpack_require__.oe);};var iAddressCard = function iAddressCard() {__webpack_require__.e(/*! require.ensure | components/addressCard/index */ "components/addressCard/index").then((function () {return resolve(__webpack_require__(/*! @/components/addressCard/index */ 903));}).bind(null, __webpack_require__)).catch(__webpack_require__.oe);};var vanPopup = function vanPopup() {__webpack_require__.e(/*! require.ensure | components/popup/index */ "components/popup/index").then((function () {return resolve(__webpack_require__(/*! ../../components/popup/index */ 838));}).bind(null, __webpack_require__)).catch(__webpack_require__.oe);};var printerList = function printerList() {__webpack_require__.e(/*! require.ensure | pages/components/printerList/printerList */ "pages/components/printerList/printerList").then((function () {return resolve(__webpack_require__(/*! ../components/printerList/printerList */ 952));}).bind(null, __webpack_require__)).catch(__webpack_require__.oe);};
+var _data_manager = __webpack_require__(/*! ../../utils/data_manager */ 406);function _interopRequireDefault(obj) {return obj && obj.__esModule ? obj : { default: obj };}function _toConsumableArray(arr) {return _arrayWithoutHoles(arr) || _iterableToArray(arr) || _unsupportedIterableToArray(arr) || _nonIterableSpread();}function _nonIterableSpread() {throw new TypeError("Invalid attempt to spread non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method.");}function _unsupportedIterableToArray(o, minLen) {if (!o) return;if (typeof o === "string") return _arrayLikeToArray(o, minLen);var n = Object.prototype.toString.call(o).slice(8, -1);if (n === "Object" && o.constructor) n = o.constructor.name;if (n === "Map" || n === "Set") return Array.from(o);if (n === "Arguments" || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(n)) return _arrayLikeToArray(o, minLen);}function _iterableToArray(iter) {if (typeof Symbol !== "undefined" && Symbol.iterator in Object(iter)) return Array.from(iter);}function _arrayWithoutHoles(arr) {if (Array.isArray(arr)) return _arrayLikeToArray(arr);}function _arrayLikeToArray(arr, len) {if (len == null || len > arr.length) len = arr.length;for (var i = 0, arr2 = new Array(len); i < len; i++) {arr2[i] = arr[i];}return arr2;}function asyncGeneratorStep(gen, resolve, reject, _next, _throw, key, arg) {try {var info = gen[key](arg);var value = info.value;} catch (error) {reject(error);return;}if (info.done) {resolve(value);} else {Promise.resolve(value).then(_next, _throw);}}function _asyncToGenerator(fn) {return function () {var self = this,args = arguments;return new Promise(function (resolve, reject) {var gen = fn.apply(self, args);function _next(value) {asyncGeneratorStep(gen, resolve, reject, _next, _throw, "next", value);}function _throw(err) {asyncGeneratorStep(gen, resolve, reject, _next, _throw, "throw", err);}_next(undefined);});};}var iPopup = function iPopup() {__webpack_require__.e(/*! require.ensure | components/popup/index */ "components/popup/index").then((function () {return resolve(__webpack_require__(/*! @/components/popup/index */ 838));}).bind(null, __webpack_require__)).catch(__webpack_require__.oe);};var iIcon = function iIcon() {__webpack_require__.e(/*! require.ensure | components/icon/index */ "components/icon/index").then((function () {return resolve(__webpack_require__(/*! @/components/icon/index */ 924));}).bind(null, __webpack_require__)).catch(__webpack_require__.oe);};var iAddressCard = function iAddressCard() {__webpack_require__.e(/*! require.ensure | components/addressCard/index */ "components/addressCard/index").then((function () {return resolve(__webpack_require__(/*! @/components/addressCard/index */ 903));}).bind(null, __webpack_require__)).catch(__webpack_require__.oe);};var vanPopup = function vanPopup() {__webpack_require__.e(/*! require.ensure | components/popup/index */ "components/popup/index").then((function () {return resolve(__webpack_require__(/*! ../../components/popup/index */ 838));}).bind(null, __webpack_require__)).catch(__webpack_require__.oe);};var printerList = function printerList() {__webpack_require__.e(/*! require.ensure | pages/components/printerList/printerList */ "pages/components/printerList/printerList").then((function () {return resolve(__webpack_require__(/*! ../components/printerList/printerList */ 952));}).bind(null, __webpack_require__)).catch(__webpack_require__.oe);};
 var app = getApp();
 
 var utils = __webpack_require__(/*! ../../utils/util */ 36);
@@ -532,7 +533,7 @@ var bleUtil = new _blePrinter.BleUtil();var _default =
       //打印机列表弹窗
       printerListVisible: false,
 
-      clone$state: {
+      state: {
         userLastPrinter: false,
         connectedPrinter: false } };
 
@@ -630,7 +631,38 @@ var bleUtil = new _blePrinter.BleUtil();var _default =
   /**
                                    * 生命周期函数--监听页面显示
                                    */
-  onShow: function onShow() {
+  onShow: function onShow() {var _this2 = this;
+    var pages = getCurrentPages();
+    var currPage = pages[pages.length - 1];
+    if (currPage.data.receive == undefined || currPage.data.receive == '') {
+
+    } else {
+
+      // console.log(this.receive)
+      this.$nextTick(function () {
+        _this2.$set(_this2, 'receive', currPage.data.receive);
+        // this.receive = currPage.data.receive
+        console.log(_this2.receive);
+      });
+    }
+    if (currPage.data.faceAccount == undefined || currPage.data.faceAccount == '') {
+
+    } else {
+      this.faceAccount = currPage.data.faceAccount;
+    }
+    if (currPage.data.supplierItem == undefined || currPage.data.supplierItem == '') {
+
+    } else {
+      this.supplierItem = currPage.data.supplierItem;
+    }
+    if (currPage.data.courierItem == undefined || currPage.data.courierItem == '') {
+
+    } else {
+      this.courierItem = currPage.data.courierItem;
+    }
+    // this.faceAccount = uni.getStorageSync('selectedAccount')
+    // this.supplierItem =uni.getStorageSync('selectedSupplier')
+    // this.courierItem =uni.getStorageSync('selectedCourier')
     this.onShowClone3389();
   },
   /**
@@ -667,6 +699,11 @@ var bleUtil = new _blePrinter.BleUtil();var _default =
         return;
       }
       this.send = uni.getStorageSync('invitationOrderSend');
+      // this.$nextTick(function(){
+      // 	this.receive = uni.getStorageSync('newOrderRecieve') || this.receive;
+      // 	console.log(this.receive)
+      // })
+      this.state = this.$store.getters;
       this.handleCopyShow();
       var printTemplate = uni.getStorageSync('printTemplate');
       this.setData({
@@ -706,7 +743,7 @@ var bleUtil = new _blePrinter.BleUtil();var _default =
     },
 
     // 确认提交给供货商
-    submitSupplierConfig: function () {var _submitSupplierConfig = _asyncToGenerator( /*#__PURE__*/_regenerator.default.mark(function _callee2() {var _this2 = this;var submitResult, successCount, failCount, that, errorMessage, bb;return _regenerator.default.wrap(function _callee2$(_context2) {while (1) {switch (_context2.prev = _context2.next) {case 0:
+    submitSupplierConfig: function () {var _submitSupplierConfig = _asyncToGenerator( /*#__PURE__*/_regenerator.default.mark(function _callee2() {var _this3 = this;var submitResult, successCount, failCount, that, errorMessage, bb;return _regenerator.default.wrap(function _callee2$(_context2) {while (1) {switch (_context2.prev = _context2.next) {case 0:
                 this.closeSupplierPopup();
                 submitResult = this.submitResult;
                 successCount = 0;
@@ -718,7 +755,7 @@ var bleUtil = new _blePrinter.BleUtil();var _default =
                               (0, _service.sumbitProxyOrder)({
                                 submitOrderRequest: JSON.stringify({
                                   id: item.orderId,
-                                  relationId: _this2.supplierItem.id }) }).
+                                  relationId: _this3.supplierItem.id }) }).
 
                               then(function (res) {
                                 if (res.status) {
@@ -754,7 +791,7 @@ var bleUtil = new _blePrinter.BleUtil();var _default =
     /**
         * 打印设置提交
         */
-    submitPrintConfig: function submitPrintConfig(e) {var _this3 = this;
+    submitPrintConfig: function submitPrintConfig(e) {var _this4 = this;
       // 事件触发时传入参数
       var str = e.currentTarget.dataset.str;
       console.log(str);
@@ -841,7 +878,7 @@ var bleUtil = new _blePrinter.BleUtil();var _default =
             icon: 'none',
             mask: true });
 
-          _this3.setData({
+          _this4.setData({
             hobbyText: obj[str] });
 
         } else {
@@ -930,7 +967,7 @@ var bleUtil = new _blePrinter.BleUtil();var _default =
     },
 
     // 用户进入当前页的粘贴板提示
-    handleCopyShow: function handleCopyShow() {var _this4 = this;
+    handleCopyShow: function handleCopyShow() {var _this5 = this;
       uni.getClipboardData({
         success: function success(copyText) {
           if (copyText.data === uni.getStorageSync('copyData') && uni.getStorageSync('isUseCopyData') || !copyText.data) {
@@ -964,29 +1001,29 @@ var bleUtil = new _blePrinter.BleUtil();var _default =
                 temp.province = '';
                 temp.city = '';
                 temp.district = '';
-                _this4.setData({
+                _this5.setData({
                   errorCopyAddress: true,
                   useText: '完善信息' });
 
               } else {
-                _this4.setData({
+                _this5.setData({
                   errorCopyAddress: false });
 
               }
 
               if (!(0, _util.isMobile)(temp.phone) && !(0, _util.isMobileOrTel)(temp.phone)) {
-                _this4.setData({
+                _this5.setData({
                   errorCopyPhone: true,
                   useText: '完善信息' });
 
               } else {
-                _this4.setData({
+                _this5.setData({
                   errorCopyPhone: false });
 
               }
 
               if ((0, _util.isBlank)(temp.name) || (0, _util.isBlank)(temp.address)) {
-                _this4.setData({
+                _this5.setData({
                   useText: '完善信息' });
 
               }
@@ -997,15 +1034,15 @@ var bleUtil = new _blePrinter.BleUtil();var _default =
               !(0, _util.isBlank)(temp.name) &&
               !(0, _util.isBlank)(temp.address))
               {
-                _this4.setData({
+                _this5.setData({
                   errorCopyAddress: false,
                   errorCopyPhone: false,
                   useText: '确认使用' });
 
               }
 
-              _this4.handleCopyDialog();
-              _this4.setData({
+              _this5.handleCopyDialog();
+              _this5.setData({
                 copyData: {
                   original: copyText.data,
                   handle: temp } });
@@ -1080,9 +1117,8 @@ var bleUtil = new _blePrinter.BleUtil();var _default =
         * 删除当前收件人
         */
     deleteReceive: function deleteReceive(e) {
-      var receive = this.receive;
+      var receive = _toConsumableArray(this.receive);
       receive.splice(e.index, 1);
-
       this.setData({
         receive: receive });
 
@@ -1106,10 +1142,15 @@ var bleUtil = new _blePrinter.BleUtil();var _default =
       var goodsType = "receive[".concat(index, "].goodsType");
       var weight = "receive[".concat(index, "].weight");
       var cod = "receive[".concat(index, "].cod");
-      this.receive[index].cod = e.detail.cod;
-      this.receive[index].weight = e.detail.weight;
-      this.receive[index].goodsType = e.detail.goodsType;
-      this.receive[index].packageCount = e.detail.packageCount;
+      var rec = _toConsumableArray(this.receive);
+      rec[index].cod = e.detail.cod;
+      rec[index].weight = e.detail.weight;
+      rec[index].goodsType = e.detail.goodsType;
+      rec[index].packageCount = e.detail.packageCount;
+      this.setData({
+        receive: rec });
+
+      console.log(this.receive);
     },
 
     /**
@@ -1496,7 +1537,7 @@ var bleUtil = new _blePrinter.BleUtil();var _default =
     /**
                                                                                                                                                                                                                           * 提交给快递员打印
                                                                                                                                                                                                                           */
-    submitToCourier: function submitToCourier() {var _this5 = this;
+    submitToCourier: function submitToCourier() {var _this6 = this;
       // 参数拼接（包含快递员信息、订单信息）
       var arr = [];
       this.submitResult.map(function (item) {
@@ -1504,9 +1545,9 @@ var bleUtil = new _blePrinter.BleUtil();var _default =
           // 订单code
           orderNumber: item.orderCode,
           // 快递员信息
-          payType: _this5.courierItem.payType.toString(),
-          empCode: _this5.courierItem.staffCode,
-          staffName: _this5.courierItem.staffName,
+          payType: _this6.courierItem.payType.toString(),
+          empCode: _this6.courierItem.staffCode,
+          staffName: _this6.courierItem.staffName,
           // 运单状态
           status: '0' });
 
@@ -1534,7 +1575,7 @@ var bleUtil = new _blePrinter.BleUtil();var _default =
                   url: '/pages/printing/printing' });
 
               } else if (res.cancel) {
-                _this5.setData({
+                _this6.setData({
                   canSubmit: false });
 
               }
@@ -1701,7 +1742,7 @@ var bleUtil = new _blePrinter.BleUtil();var _default =
     /**
                                                                                                                                                                                                                          * 微信用户信息授权回调
                                                                                                                                                                                                                          */
-    getUserInfo: function getUserInfo(e) {var _this6 = this;
+    getUserInfo: function getUserInfo(e) {var _this7 = this;
       if (e.detail.errMsg == 'getUserInfo:fail auth deny') {
         uni.hideLoading();
         this.closeAuthPopup();
@@ -1711,9 +1752,9 @@ var bleUtil = new _blePrinter.BleUtil();var _default =
 
       (0, _service.login)().then(function () {
         (0, _service.wxGetUserInfo)().then(function () {
-          _this6.onShowClone3389({});
+          _this7.onShowClone3389({});
         });
-        _this6.closeAuthPopup();
+        _this7.closeAuthPopup();
         var params = {
           eventId: '00002' };
 
@@ -1724,7 +1765,7 @@ var bleUtil = new _blePrinter.BleUtil();var _default =
     /**
         * 连接打印机
         */
-    linkPrinter: function () {var _linkPrinter = _asyncToGenerator( /*#__PURE__*/_regenerator.default.mark(function _callee5(printer) {var _this7 = this;return _regenerator.default.wrap(function _callee5$(_context5) {while (1) {switch (_context5.prev = _context5.next) {case 0:
+    linkPrinter: function () {var _linkPrinter = _asyncToGenerator( /*#__PURE__*/_regenerator.default.mark(function _callee5(printer) {var _this8 = this;return _regenerator.default.wrap(function _callee5$(_context5) {while (1) {switch (_context5.prev = _context5.next) {case 0:
                 uni.showLoading({
                   title: '正在连接打印机',
                   mask: true });if (!(
@@ -1745,7 +1786,7 @@ var bleUtil = new _blePrinter.BleUtil();var _default =
                   bleUtil.
                   createBLEConnection(printer).
                   then(function (res) {
-                    _this7.saveDeviceDeploy(printer); // 监听蓝牙连接状态
+                    _this8.saveDeviceDeploy(printer); // 监听蓝牙连接状态
 
                     uni.onBLEConnectionStateChange(function (res) {
                       console.log('蓝牙连接状态变化', res);
@@ -1863,7 +1904,7 @@ var bleUtil = new _blePrinter.BleUtil();var _default =
     /**
                                                                                                                                                                                                                                   * 发起下单请求
                                                                                                                                                                                                                                   */
-    submitOrderRequest: function () {var _submitOrderRequest = _asyncToGenerator( /*#__PURE__*/_regenerator.default.mark(function _callee7() {var _this8 = this;var senderInfo, recInfoList, res, orderList;return _regenerator.default.wrap(function _callee7$(_context7) {while (1) {switch (_context7.prev = _context7.next) {case 0:if (!(
+    submitOrderRequest: function () {var _submitOrderRequest = _asyncToGenerator( /*#__PURE__*/_regenerator.default.mark(function _callee7() {var _this9 = this;var senderInfo, recInfoList, res, orderList;return _regenerator.default.wrap(function _callee7$(_context7) {while (1) {switch (_context7.prev = _context7.next) {case 0:if (!(
                 this.hobbyText === '提交给供货商' && !this.supplierItem)) {_context7.next = 3;break;}
                 uni.showToast({
                   title: '请选择供货商',
@@ -1914,6 +1955,14 @@ var bleUtil = new _blePrinter.BleUtil();var _default =
 
                   uni.setStorageSync('printOrderList', JSON.stringify(orderList));
                   uni.hideLoading();
+                  uni.setStorageSync('newOrderRecieve', [
+                  {
+                    goodsType: '生活用品',
+                    packageCount: 1,
+                    weight: 1,
+                    remark: '' }]);
+
+
                   this.setData(
                   {
                     submitResult: orderList,
@@ -1928,18 +1977,18 @@ var bleUtil = new _blePrinter.BleUtil();var _default =
 
 
                   function () {
-                    if (_this8.hobbyText === '提交') {
+                    if (_this9.hobbyText === '提交') {
                       // 跳转到“待打印”页面
                       uni.switchTab({
                         url: '/pages/printing/printing' });
 
                       uni.hideLoading();
-                    } else if (_this8.hobbyText === '提交给快递员打印') {
-                      _this8.submitToCourier();
-                    } else if (_this8.hobbyText === '直接打印') {
-                      _this8.submitPrint();
-                    } else if (_this8.hobbyText === '提交给供货商') {
-                      _this8.submitSupplierConfig();
+                    } else if (_this9.hobbyText === '提交给快递员打印') {
+                      _this9.submitToCourier();
+                    } else if (_this9.hobbyText === '直接打印') {
+                      _this9.submitPrint();
+                    } else if (_this9.hobbyText === '提交给供货商') {
+                      _this9.submitSupplierConfig();
                     }
                   });
 
@@ -1955,7 +2004,7 @@ var bleUtil = new _blePrinter.BleUtil();var _default =
     /**
                                                                                                                                                                                                        * 获取订单信息
                                                                                                                                                                                                        */
-    getOrderInfo: function () {var _getOrderInfo = _asyncToGenerator( /*#__PURE__*/_regenerator.default.mark(function _callee8(tid, shopId) {var _this9 = this;var res, orderInfo, sendAddress, recAddress;return _regenerator.default.wrap(function _callee8$(_context8) {while (1) {switch (_context8.prev = _context8.next) {case 0:_context8.prev = 0;_context8.next = 3;return (
+    getOrderInfo: function () {var _getOrderInfo = _asyncToGenerator( /*#__PURE__*/_regenerator.default.mark(function _callee8(tid, shopId) {var _this10 = this;var res, orderInfo, sendAddress, recAddress;return _regenerator.default.wrap(function _callee8$(_context8) {while (1) {switch (_context8.prev = _context8.next) {case 0:_context8.prev = 0;_context8.next = 3;return (
 
                   (0, _service.selectOrderInfo)({
                     tid: tid,
@@ -1993,8 +2042,8 @@ var bleUtil = new _blePrinter.BleUtil();var _default =
                     receive: [recAddress] },
 
                   function () {
-                    _this9.setData({
-                      canSubmit: _this9.validateOrderInfo() });
+                    _this10.setData({
+                      canSubmit: _this10.validateOrderInfo() });
 
                   });
 
@@ -2030,7 +2079,7 @@ var bleUtil = new _blePrinter.BleUtil();var _default =
                                                                                                                                                                                                                 * 跳转到编辑收件人信息页面
                                                                                                                                                                                                                 */
     toEditReceiveInfo: function toEditReceiveInfo(e) {
-      var index = e.currentTarget.dataset.index;
+      var index = e.index;
       uni.navigateTo({
         url: "/pages/newAddress/newAddress?mode=2&index=".concat(index, "&address=").concat(encodeURIComponent(JSON.stringify(this.receive[index]))) });
 
@@ -2054,11 +2103,11 @@ var bleUtil = new _blePrinter.BleUtil();var _default =
 
     },
 
-    handleUserAuth: function handleUserAuth() {var _this10 = this;
+    handleUserAuth: function handleUserAuth() {var _this11 = this;
       if (!app.globalData.store.getters.mobile || !app.globalData.store.getters.userInfo) {
         (0, _service.wxGetUserInfo)().then(function (res) {
           if (!res) {
-            _this10.setData({
+            _this11.setData({
               authVisible: true });
 
             return false;

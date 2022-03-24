@@ -377,6 +377,7 @@ var app = getApp();var _default =
         lastPage.setData({
           shopList: shopList.concat(this.shopList) });
 
+        // uni.setStorageSync('invitationOrderSendGoods', shopList.concat(this.shopList))
         uni.navigateBack({
           delta: 1 });
 

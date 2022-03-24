@@ -22,13 +22,13 @@
 
                     <!-- 删除按钮 -->
 
-                    <image src="/static/images/delete_btn.png" @tap="handleDeleteShop" :data-index="index" class="deleteBtn"></image>
+                    <image src="/static/images/delete_btn.png" @tap="handleDeleteShop(index)" class="deleteBtn"></image>
                 </view>
 
                 <view class="shopNameBox">
                     <image src="/static/images/shop_name.png" class="shopNameIco"></image>
                     <input placeholder="商品名称，不超过20个字" :value="shopName" @input="inputFunc" maxlength="20" class="shopNameInput" />
-                    <image :src="shopName ? '/pages/images/cancel.png' : ''" @tap="handleDeleteInput" class="shopNameIco"></image>
+                    <image :src="shopName ? '/static/pages/images/cancel.png' : ''" @tap="handleDeleteInput" class="shopNameIco"></image>
                 </view>
             </view>
 
@@ -120,7 +120,7 @@ import {
     bbkAddOrUpdateProduct
 } from '../../utils/service';
 import regeneratorRuntime from '../../libs/regenerator';
-
+const app = getApp()
 const utils = require('../../utils/util');
 
 export default {
@@ -197,6 +197,31 @@ export default {
      */
     onShow: function () {
         this.onShowClone3389();
+		let pages = getCurrentPages();
+		    let currPage = pages[pages.length-1];
+			if(currPage.data.shopList == undefined || currPage.data.shopList == ''){
+				
+			}else{
+		
+				// console.log(this.receive)
+				this.$nextTick(() => {
+					this.setData({
+						shopList: currPage.data.shopList
+					})
+					// this.receive = currPage.data.receive
+					console.log(this.shopList)
+				})
+			}
+		let sendAddress = uni.getStorageSync('invitationOrderSend');
+		// this.shopList = uni.getStorageSync('invitationOrderSendGoods');
+		if (sendAddress) {
+		    this.setData({
+		        send: sendAddress
+		    });
+		} else {
+		    // 获取默认寄件人
+		    this.getDefaultSendAddress();
+		}
     },
     /**
      * 生命周期函数--监听页面隐藏
@@ -238,8 +263,8 @@ export default {
                     addShevles({
                         shevlesCode: that.shevlesCode,
                         productIds: '[' + idList + ']',
-                        wechatSellerPhoto: that.$state.userInfo.avatarUrl,
-                        wechatSellerNick: that.$state.userInfo.nickName,
+                        wechatSellerPhoto: app.globalData.store.getters.userInfo.avatarUrl,
+                        wechatSellerNick: app.globalData.store.getters.userInfo.nickName,
                         senderName: that.send.name,
                         senderMobile: that.send.phone,
                         senderProv: that.send.province,
@@ -253,8 +278,8 @@ export default {
             addShevles({
                 shevlesCode: that.shevlesCode,
                 productIds: '[' + idList + ']',
-                wechatSellerPhoto: that.$state.userInfo.avatarUrl,
-                wechatSellerNick: that.$state.userInfo.nickName,
+                wechatSellerPhoto: app.globalData.store.getters.userInfo.avatarUrl,
+                wechatSellerNick: app.globalData.store.getters.userInfo.nickName,
                 senderName: that.send.name,
                 senderMobile: that.send.phone,
                 senderProv: that.send.province,
@@ -316,8 +341,8 @@ export default {
             addShevles({
                 shevlesCode: that.shevlesCode,
                 productIds: '[' + idList + ']',
-                wechatSellerPhoto: that.$state.userInfo.avatarUrl,
-                wechatSellerNick: that.$state.userInfo.nickName,
+                wechatSellerPhoto: app.globalData.store.getters.userInfo.avatarUrl,
+                wechatSellerNick: app.globalData.store.getters.userInfo.nickName,
                 senderName: that.send.name,
                 senderMobile: that.send.phone,
                 senderProv: that.send.province,
@@ -344,7 +369,7 @@ export default {
                                     },
                                     {
                                         type: 'image',
-                                        url: that.$state.userInfo.avatarUrl,
+                                        url: app.globalData.store.getters.userInfo.avatarUrl,
                                         top: 10,
                                         left: 10,
                                         width: 44,
@@ -352,7 +377,7 @@ export default {
                                     },
                                     {
                                         type: 'text',
-                                        content: that.$state.userInfo.nickName + '邀请您下单',
+                                        content: app.globalData.store.getters.userInfo.nickName + '邀请您下单',
                                         fontSize: 14,
                                         color: '#333',
                                         textAlign: 'left',
@@ -496,13 +521,13 @@ export default {
         },
 
         // 删除商品
-        handleDeleteShop: function (e) {
-            let index = e.currentTarget.dataset.index;
-            let shopList = this.shopList;
+        handleDeleteShop: function (index) {
+            let shopList = [...this.shopList];
             shopList.splice(index, 1);
             this.setData({
                 shopList
             });
+			// uni.setStorageSync('invitationOrderSendGoods', this.shopList)
         },
 
         /**

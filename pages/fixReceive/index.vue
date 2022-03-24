@@ -50,7 +50,7 @@
                     <view class="regionBox">
                         <view class="address" @tap="getRegionData">
                             <view v-if="receiveInfo.province && receiveInfo.city && receiveInfo.district" class="floatLabel">省-市-区</view>
-                            <view :class="receiveInfo.province && receiveInfo.city && receiveInfo.district ? '' : 'input-place-holder'">{{ region }}</view>
+                            <view :class="receiveInfo.province && receiveInfo.city && receiveInfo.district ? '' : 'input-place-holder'">{{ regionText }}</view>
                         </view>
                         <image class="gps" @tap="locationAddress" src="/static/pages/images/position.png" />
                     </view>
@@ -183,7 +183,7 @@
         </view>
 
         <!-- 省市区选择 -->
-        <region id="region" :region-txt="region" @confirmDate="confirmRegion"></region>
+        <region id="region" ref="regionRef" :region-txt="regionText" @confirmDate="confirmRegion"></region>
         <!-- 省市区选择 -->
 
         <!-- 地址解析说明弹框 -->
@@ -258,7 +258,7 @@ export default {
             // 收件人信息
             canConfirm: false,
             // 是否允许提交
-            region: '请选择省-市-区',
+            regionText: '请选择省-市-区',
             // 省市区选择器的值
             intellAddress: '',
             // 用户输入的智能填写
@@ -298,7 +298,7 @@ export default {
      */
     onLoad: function (options) {
         // 获取 region 组件
-        this.region = this.$mp.page.selectComponent('#region');
+        // this.regionRef = this.$refs.regionRef;
     },
     /**
      * 生命周期函数--监听页面初次渲染完成
@@ -485,7 +485,7 @@ export default {
                 // 收件人信息
                 canConfirm: false,
                 // 是否允许提交
-                region: '请选择省-市-区',
+                regionText: '请选择省-市-区',
                 // 省市区选择器的值
                 intellAddress: '',
                 // 用户输入的智能填写
@@ -635,7 +635,7 @@ export default {
                         this.setData(
                             {
                                 receiveInfo: address,
-                                region: address.province && address.city && address.district ? `${address.province}-${address.city}-${address.district}` : '请选择省-市-区'
+                                regionText: address.province && address.city && address.district ? `${address.province}-${address.city}-${address.district}` : '请选择省-市-区'
                             },
                             () => {
                                 this.validateCanConfirm();
@@ -705,7 +705,7 @@ export default {
                     that.setData(
                         {
                             receiveInfo: receiveInfo,
-                            region: data.provinceName + '-' + data.cityName + '-' + data.countyName
+                            regionText: data.provinceName + '-' + data.cityName + '-' + data.countyName
                         },
                         () => {
                             that.validateCanConfirm();
@@ -719,26 +719,26 @@ export default {
          * 选择省市区
          */
         getRegionData: function () {
-            this.region.showRegion();
+            this.$refs.regionRef.showRegion();
         },
 
         /**
          * 确定省市区选择
          */
         confirmRegion: function () {
-            const region = this.region.data;
+            const region = this.$refs.regionRef.$data;
             const province = region.provinceList[region.regionIndex[0]]['text'];
             const city = region.cityList[region.regionIndex[1]]['text'];
             const district = region.districtList[region.regionIndex[2]] ? region.districtList[region.regionIndex[2]]['text'] : '';
             this.setData(
                 {
-                    region: `${province}-${city}-${district}`,
+                    regionText: `${province}-${city}-${district}`,
                     ['receiveInfo.province']: province,
                     ['receiveInfo.city']: city,
                     ['receiveInfo.district']: district
                 },
                 () => {
-                    this.region.hideRegion();
+                    this.$refs.regionRef.hideRegion();
                     this.validateCanConfirm();
                 }
             );
@@ -758,7 +758,7 @@ export default {
                             const address = res.result[0].address;
                             this.setData(
                                 {
-                                    region: address.province && address.city && address.county ? `${address.province}-${address.city}-${address.county}` : '请选择省-市-区',
+                                    regionText: address.province && address.city && address.county ? `${address.province}-${address.city}-${address.county}` : '请选择省-市-区',
                                     ['receiveInfo.province']: address.province,
                                     ['receiveInfo.city']: address.city,
                                     ['receiveInfo.district']: address.county,

@@ -4,7 +4,7 @@
             <image class="bg" src="/static/pages/images/staff-bg.png" />
             <view class="info">
                 <open-data class="avatar" type="userAvatarUrl" default-avatar="/pages/images/icon_center_avatar@3x.png"></open-data>
-                <open-data class="name" type="userNickName" :default-text="$state.userInfo.nickName"></open-data>
+                <open-data class="name" type="userNickName" :default-text="$store.getters.userInfo.nickName"></open-data>
             </view>
         </view>
 

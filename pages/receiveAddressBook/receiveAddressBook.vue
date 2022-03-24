@@ -641,6 +641,7 @@ export default {
                                 lastPage.setData({
                                     receive: receives
                                 });
+								uni.setStorageSync('newOrderRecieve', receives)
                                 uni.navigateBack({
                                     delta: 1
                                 });
@@ -652,7 +653,7 @@ export default {
                     lastPage.setData({
                         receive: receives
                     }); // 返回到上一个页面
-
+					uni.setStorageSync('newOrderRecieve', receives)
                     uni.navigateBack({
                         delta: 1
                     });

@@ -309,7 +309,9 @@ var _service = __webpack_require__(/*! ../../utils/service */ 9);function _toCon
       */
   methods: {
     onClickAddress: function onClickAddress() {
-      this.$emit('info');
+      this.$emit('info', {
+        index: this.dataIndex });
+
     },
 
     onClickAddressBook: function onClickAddressBook() {
@@ -561,12 +563,13 @@ var _service = __webpack_require__(/*! ../../utils/service */ 9);function _toCon
 
     showGoods: function showGoods() {var _this2 = this;
       var currentGoodsType = '';
+      console.log(this.goodsTypeList);
       this.goodsTypeList.map(function (item, index) {
         if (_this2.address.goodsType === item.value) {
           currentGoodsType = index;
         }
       });
-
+      console.log(currentGoodsType);
       if (!currentGoodsType) {
         currentGoodsType = 0;
       }

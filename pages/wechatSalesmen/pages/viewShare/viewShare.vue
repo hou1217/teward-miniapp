@@ -395,8 +395,8 @@ export default {
                 buyerAddress: recList.address,
                 buyerMobile: recList.phone,
                 buyerMessage: recList.remark,
-                receiveNickName: that.$state.userInfo.nickName,
-                receiveHeadPic: that.$state.userInfo.avatarUrl
+                receiveNickName: that.$store.getters.userInfo.nickName,
+                receiveHeadPic: that.$store.getters.userInfo.avatarUrl
             };
 
             for (let i = 0; i < that.list.length; i++) {

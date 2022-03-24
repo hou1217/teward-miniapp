@@ -140,6 +140,7 @@ export default {
                     supplierItem: item,
                     refreshFlag: true
                 });
+				uni.setStorageSync('selectedSupplier', item)
                 uni.navigateBack({
                     delta: 1
                 });

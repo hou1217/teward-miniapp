@@ -495,7 +495,7 @@ var app = getApp();var _default =
           if (res.confirm) {
             (0, _service.cancelProxyOrder)({
               cancelOrderRequest: JSON.stringify({
-                id: this.list.id,
+                id: that.list.id,
                 reason: '买家取消订单了' }) }).
 
             then(function (res) {

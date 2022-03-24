@@ -413,7 +413,7 @@ var app = getApp();var _default =
       // 收件人信息
       canConfirm: false,
       // 是否允许提交
-      region: '请选择省-市-区',
+      regionText: '请选择省-市-区',
       // 省市区选择器的值
       intellAddress: '',
       // 用户输入的智能填写
@@ -453,7 +453,7 @@ var app = getApp();var _default =
       */
   onLoad: function onLoad(options) {
     // 获取 region 组件
-    this.region = this.$mp.page.selectComponent('#region');
+    // this.regionRef = this.$refs.regionRef;
   },
   /**
       * 生命周期函数--监听页面初次渲染完成
@@ -640,7 +640,7 @@ var app = getApp();var _default =
         // 收件人信息
         canConfirm: false,
         // 是否允许提交
-        region: '请选择省-市-区',
+        regionText: '请选择省-市-区',
         // 省市区选择器的值
         intellAddress: '',
         // 用户输入的智能填写
@@ -790,7 +790,7 @@ var app = getApp();var _default =
           _this7.setData(
           {
             receiveInfo: address,
-            region: address.province && address.city && address.district ? "".concat(address.province, "-").concat(address.city, "-").concat(address.district) : '请选择省-市-区' },
+            regionText: address.province && address.city && address.district ? "".concat(address.province, "-").concat(address.city, "-").concat(address.district) : '请选择省-市-区' },
 
           function () {
             _this7.validateCanConfirm();
@@ -860,7 +860,7 @@ var app = getApp();var _default =
           that.setData(
           {
             receiveInfo: receiveInfo,
-            region: data.provinceName + '-' + data.cityName + '-' + data.countyName },
+            regionText: data.provinceName + '-' + data.cityName + '-' + data.countyName },
 
           function () {
             that.validateCanConfirm();
@@ -874,26 +874,26 @@ var app = getApp();var _default =
         * 选择省市区
         */
     getRegionData: function getRegionData() {
-      this.region.showRegion();
+      this.$refs.regionRef.showRegion();
     },
 
     /**
         * 确定省市区选择
         */
     confirmRegion: function confirmRegion() {var _this$setData,_this9 = this;
-      var region = this.region.data;
+      var region = this.$refs.regionRef.$data;
       var province = region.provinceList[region.regionIndex[0]]['text'];
       var city = region.cityList[region.regionIndex[1]]['text'];
       var district = region.districtList[region.regionIndex[2]] ? region.districtList[region.regionIndex[2]]['text'] : '';
       this.setData((_this$setData = {
 
-        region: "".concat(province, "-").concat(city, "-").concat(district) }, _defineProperty(_this$setData,
+        regionText: "".concat(province, "-").concat(city, "-").concat(district) }, _defineProperty(_this$setData,
       'receiveInfo.province', province), _defineProperty(_this$setData,
       'receiveInfo.city', city), _defineProperty(_this$setData,
       'receiveInfo.district', district), _this$setData),
 
       function () {
-        _this9.region.hideRegion();
+        _this9.$refs.regionRef.hideRegion();
         _this9.validateCanConfirm();
       });
 
@@ -913,7 +913,7 @@ var app = getApp();var _default =
             var address = res.result[0].address;
             _this10.setData((_this10$setData = {
 
-              region: address.province && address.city && address.county ? "".concat(address.province, "-").concat(address.city, "-").concat(address.county) : '请选择省-市-区' }, _defineProperty(_this10$setData,
+              regionText: address.province && address.city && address.county ? "".concat(address.province, "-").concat(address.city, "-").concat(address.county) : '请选择省-市-区' }, _defineProperty(_this10$setData,
             'receiveInfo.province', address.province), _defineProperty(_this10$setData,
             'receiveInfo.city', address.city), _defineProperty(_this10$setData,
             'receiveInfo.district', address.county), _defineProperty(_this10$setData,

@@ -332,6 +332,7 @@ export default {
                 lastPage.setData({
                     courierItem: { ...this.staffList[index], payType: this.staffList[index].payWay.toString() }
                 });
+				uni.setStorageSync('selectedCourier', { ...this.staffList[index], payType: this.staffList[index].payWay.toString() })
                 uni.navigateBack({
                     delta: 1
                 });

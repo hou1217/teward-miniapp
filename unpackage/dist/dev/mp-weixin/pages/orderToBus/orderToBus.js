@@ -190,8 +190,6 @@ __webpack_require__.r(__webpack_exports__);
 
 
 
-
-
 var _service = __webpack_require__(/*! ../../utils/service */ 9);function ownKeys(object, enumerableOnly) {var keys = Object.keys(object);if (Object.getOwnPropertySymbols) {var symbols = Object.getOwnPropertySymbols(object);if (enumerableOnly) symbols = symbols.filter(function (sym) {return Object.getOwnPropertyDescriptor(object, sym).enumerable;});keys.push.apply(keys, symbols);}return keys;}function _objectSpread(target) {for (var i = 1; i < arguments.length; i++) {var source = arguments[i] != null ? arguments[i] : {};if (i % 2) {ownKeys(Object(source), true).forEach(function (key) {_defineProperty(target, key, source[key]);});} else if (Object.getOwnPropertyDescriptors) {Object.defineProperties(target, Object.getOwnPropertyDescriptors(source));} else {ownKeys(Object(source)).forEach(function (key) {Object.defineProperty(target, key, Object.getOwnPropertyDescriptor(source, key));});}}return target;}function _defineProperty(obj, key, value) {if (key in obj) {Object.defineProperty(obj, key, { value: value, enumerable: true, configurable: true, writable: true });} else {obj[key] = value;}return obj;}var vanPopup = function vanPopup() {__webpack_require__.e(/*! require.ensure | components/popup/index */ "components/popup/index").then((function () {return resolve(__webpack_require__(/*! ../../components/popup/index */ 838));}).bind(null, __webpack_require__)).catch(__webpack_require__.oe);};
 var app = getApp();var _default =
 {
@@ -240,7 +238,20 @@ var app = getApp();var _default =
   /**
       * 生命周期函数--监听页面显示
       */
-  onShow: function onShow() {},
+  onShow: function onShow() {
+    var pages = getCurrentPages();
+    var currPage = pages[pages.length - 1];
+    if (currPage.data.sendAddress == undefined || currPage.data.sendAddress == '') {
+    } else {
+      this.sendAddress = currPage.data.sendAddress;
+      this.hasSendAddress = currPage.data.hasSendAddress;
+    }
+    if (currPage.data.receiveAddress == undefined || currPage.data.receiveAddress == '') {
+    } else {
+      this.receiveAddress = currPage.data.receiveAddress;
+      this.hasReceiveAddress = currPage.data.hasReceiveAddress;
+    }
+  },
   methods: {
     // 判断用户授权
     getUserInfo: function getUserInfo(e) {

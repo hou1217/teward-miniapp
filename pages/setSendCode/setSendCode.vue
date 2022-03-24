@@ -94,7 +94,7 @@ export default {
 
                     if (res.cancel) {
                         // 选择暂不设置 生成一个不包含 寄件信息的二维码
-                        const { avatarUrl, nickName } = { ...that.$state.userInfo };
+                        const { avatarUrl, nickName } = { ...that.$store.getters.userInfo };
                         uni.showLoading();
                         that.generateSendingCode({
                             request: JSON.stringify({
@@ -235,7 +235,7 @@ export default {
                                     phone: null
                                 }
                             });
-                            const { avatarUrl, nickName } = { ...self.$state.userInfo };
+                            const { avatarUrl, nickName } = { ...self.$store.getters.userInfo };
                             uni.showLoading();
                             self.generateSendingCode({
                                 request: JSON.stringify({

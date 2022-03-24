@@ -9,7 +9,7 @@
                 <view class="item" v-for="(item, index) in list" :key="index">
                     <view class="icon-box" @tap.stop.prevent="selectFunc" :id="index" v-if="whereFrom === 'invitation'">
                         <!-- 勾选/非勾选图标 -->
-                        <icon type="circle" size="15" v-if="item.checked"></icon>
+                        <icon type="circle" size="15" v-if="!item.checked"></icon>
                         <icon type="success" size="15" color="#0f92f4" v-if="item.checked"></icon>
                     </view>
 
@@ -245,6 +245,7 @@ export default {
                 lastPage.setData({
                     shopList: shopList.concat(this.shopList)
                 });
+				// uni.setStorageSync('invitationOrderSendGoods', shopList.concat(this.shopList))
                 uni.navigateBack({
                     delta: 1
                 });

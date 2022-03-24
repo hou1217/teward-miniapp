@@ -558,7 +558,7 @@ var app = getApp();var _default =
           break;}
       // 获取 region 组件
 
-      _this.region = _this.$mp.page.selectComponent('#region'); // 初始化 regionText 的值
+      // this.region = this.$mp.page.selectComponent('#region'); // 初始化 regionText 的值
 
       _this.setData({
         region: address.province && address.city && address.district ? "".concat(address.province, "-").concat(address.city, "-").concat(address.district) : '请选择省-市-区' });
@@ -680,7 +680,7 @@ var app = getApp();var _default =
         * 选择省市区
         */
     getRegionData: function getRegionData() {
-      this.region.showRegion();
+      this.$refs.regionRef.showRegion();
       this.setData({
         regionVisible: true });
 
@@ -690,7 +690,7 @@ var app = getApp();var _default =
         * 确定省市区选择
         */
     confirmRegion: function confirmRegion() {var _this$setData4,_this4 = this;
-      var region = this.region.data;
+      var region = this.$refs.regionRef.$data;
       var province = region.provinceList[region.regionIndex[0]]['text'];
       var city = region.cityList[region.regionIndex[1]]['text'];
       var district = region.districtList[region.regionIndex[2]] ? region.districtList[region.regionIndex[2]]['text'] : '';
@@ -703,7 +703,7 @@ var app = getApp();var _default =
       null), _this$setData4),
 
       function () {
-        _this4.region.hideRegion();
+        _this4.$refs.regionRef.hideRegion();
         _this4.validateCanConfirm();
       });
 
@@ -1146,15 +1146,17 @@ var app = getApp();var _default =
                   lastPage.setData({
                     receive: receive });
 
+                  uni.setStorageSync('newOrderRecieve', receive);
                 } else {
-                  lastReceive = lastPage.data.receive[_this12.index] || {};
-                  lastPage.receive[_this12.index] = _objectSpread(_objectSpread({},
+                  lastReceive = lastPage.data.receive;
+                  lastReceive[_this12.index] = _objectSpread(_objectSpread({},
                   _this12.address), {}, {
                     goodsType: lastReceive.goodsType || '生活用品',
                     packageCount: lastReceive.packageCount || 1,
                     weight: lastReceive.weight || 1,
                     remark: lastReceive.remark || '' });
 
+                  uni.setStorageSync('newOrderRecieve', lastReceive);
                 }
 
                 uni.navigateBack({
@@ -1187,8 +1189,9 @@ var app = getApp();var _default =
                 lastPage.setData({
                   receive: receive });
 
+                uni.setStorageSync('newOrderRecieve', receive);
                 uni.navigateBack({
-                  delta: 1 });case 17:case "end":return _context4.stop();}}}, _callee4);}))();
+                  delta: 1 });case 18:case "end":return _context4.stop();}}}, _callee4);}))();
 
     },
 
@@ -1255,10 +1258,12 @@ var app = getApp();var _default =
     /**
         * 智能填写编辑
         */
-    mode8: function mode8() {
+    mode8: function mode8() {var _lastPage$setData2;
       var lastPage = getCurrentPages()[getCurrentPages().length - 2];
-      lastPage.after[this.index] = this.address;
-      lastPage.before[this.index] = this.intellAddress;
+      lastPage.setData((_lastPage$setData2 = {}, _defineProperty(_lastPage$setData2,
+      'before[' + this.index + ']', this.intellAddress), _defineProperty(_lastPage$setData2,
+      'after[' + this.index + ']', this.address), _lastPage$setData2));
+
       uni.navigateBack({
         delta: 1 });
 

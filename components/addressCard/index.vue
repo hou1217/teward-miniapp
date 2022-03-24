@@ -193,7 +193,9 @@ export default {
      */
     methods: {
         onClickAddress() {
-            this.$emit('info');
+            this.$emit('info', {
+				index: this.dataIndex
+            });
         },
 
         onClickAddressBook() {
@@ -445,12 +447,13 @@ export default {
 
         showGoods() {
             let currentGoodsType = '';
+			console.log(this.goodsTypeList)
             this.goodsTypeList.map((item, index) => {
                 if (this.address.goodsType === item.value) {
                     currentGoodsType = index;
                 }
             });
-
+			console.log(currentGoodsType)
             if (!currentGoodsType) {
                 currentGoodsType = 0;
             }

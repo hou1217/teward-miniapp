@@ -464,6 +464,7 @@ var app = getApp();var _default =
         lastPage.setData({
           courierItem: _objectSpread(_objectSpread({}, this.staffList[index]), {}, { payType: this.staffList[index].payWay.toString() }) });
 
+        uni.setStorageSync('selectedCourier', _objectSpread(_objectSpread({}, this.staffList[index]), {}, { payType: this.staffList[index].payWay.toString() }));
         uni.navigateBack({
           delta: 1 });
 

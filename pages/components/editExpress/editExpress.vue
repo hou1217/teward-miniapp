@@ -143,7 +143,7 @@
         </view>
 
         <!-- 省市区选择 -->
-        <region id="region" :region-txt="region" @confirmDate="confirmRegion" @cancel="cancelRegion"></region>
+        <region id="region" ref="regionRef" :region-txt="region" @confirmDate="confirmRegion" @cancel="cancelRegion"></region>
         <!-- 省市区选择 -->
 
         <i-popup :show="goodsVisible" position="bottom" @touchmove.native.stop.prevent="onTouchMove" @close="closeGoods">
@@ -314,7 +314,7 @@ export default {
     onLoad: function (options) {
         const address = JSON.parse(options.list); // 获取 region 组件
 
-        this.region = this.$mp.page.selectComponent('#region');
+        // this.region = this.$mp.page.selectComponent('#region');
         this.getOrderDetail(address);
     },
     methods: {
@@ -345,7 +345,7 @@ export default {
          * 选择省市区
          */
         getRegionData: function () {
-            this.region.showRegion();
+            this.$refs.regionRef.showRegion();
             this.setData({
                 regionVisible: true
             });
@@ -366,7 +366,7 @@ export default {
          * 确定省市区选择
          */
         confirmRegion: function () {
-            const region = this.region.data;
+            const region = this.$refs.regionRef.$data;
             const province = region.provinceList[region.regionIndex[0]]['text'];
             const city = region.cityList[region.regionIndex[1]]['text'];
             const district = region.districtList[region.regionIndex[2]] ? region.districtList[region.regionIndex[2]]['text'] : '';
@@ -379,7 +379,7 @@ export default {
                     regionErrorTip: null
                 },
                 () => {
-                    this.region.hideRegion();
+                    this.$refs.regionRef.hideRegion();
                     this.validateCanConfirm();
                 }
             );

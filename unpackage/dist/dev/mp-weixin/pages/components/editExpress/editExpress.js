@@ -469,7 +469,7 @@ var app = getApp();var _default =
   onLoad: function onLoad(options) {
     var address = JSON.parse(options.list); // 获取 region 组件
 
-    this.region = this.$mp.page.selectComponent('#region');
+    // this.region = this.$mp.page.selectComponent('#region');
     this.getOrderDetail(address);
   },
   methods: {
@@ -500,7 +500,7 @@ var app = getApp();var _default =
                                                                                                                                                                                                                                       * 选择省市区
                                                                                                                                                                                                                                       */
     getRegionData: function getRegionData() {
-      this.region.showRegion();
+      this.$refs.regionRef.showRegion();
       this.setData({
         regionVisible: true });
 
@@ -521,7 +521,7 @@ var app = getApp();var _default =
         * 确定省市区选择
         */
     confirmRegion: function confirmRegion() {var _this$setData,_this2 = this;
-      var region = this.region.data;
+      var region = this.$refs.regionRef.$data;
       var province = region.provinceList[region.regionIndex[0]]['text'];
       var city = region.cityList[region.regionIndex[1]]['text'];
       var district = region.districtList[region.regionIndex[2]] ? region.districtList[region.regionIndex[2]]['text'] : '';
@@ -534,7 +534,7 @@ var app = getApp();var _default =
       null), _this$setData),
 
       function () {
-        _this2.region.hideRegion();
+        _this2.$refs.regionRef.hideRegion();
         _this2.validateCanConfirm();
       });
 

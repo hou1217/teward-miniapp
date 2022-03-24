@@ -591,8 +591,8 @@ var app = getApp();var _default =
           companyCounty: pageData.companyDistrict,
           companyAddress: pageData.companyAddress,
           remark: pageData.companyRemarks,
-          wxAvatar: pageData.$state.userInfo.avatarUrl,
-          wxNickname: pageData.$state.userInfo.nickName }) }).
+          wxAvatar: pageData.$store.getters.userInfo.avatarUrl,
+          wxNickname: pageData.$store.getters.userInfo.nickName }) }).
 
       then(function (res) {
         if (res.status) {
@@ -630,8 +630,8 @@ var app = getApp();var _default =
           companyCounty: pageData.companyDistrict,
           companyAddress: pageData.companyAddress,
           remark: pageData.companyRemarks,
-          wxAvatar: pageData.$state.userInfo.avatarUrl,
-          wxNickname: pageData.$state.userInfo.nickName }) }).
+          wxAvatar: pageData.$store.getters.userInfo.avatarUrl,
+          wxNickname: pageData.$store.getters.userInfo.nickName }) }).
 
       then(function (res) {
         if (res.status) {

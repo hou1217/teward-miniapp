@@ -11,7 +11,7 @@
                 <view class="name-phone">
                     <!-- 昵称 -->
                     <view class="name">
-                        <open-data type="userNickName" :default-text="state.userInfo.nickName"></open-data>
+                        <open-data type="userNickName" :default-text="$store.getters.userInfo.nickName"></open-data>
                         <text :class="isRealName ? 'realName hasRealName' : 'realName needRealName'" v-if="!needLogin" @tap.stop.prevent="toRealName">
                             {{ isRealName ? '已实名' : '未实名' }}
                         </text>

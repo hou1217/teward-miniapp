@@ -80,9 +80,12 @@ export default {
             }
 
             const checked = !this.checked;
+			console.log(this.checked)
+			console.log(checked)
             this.setData({
                 checked: checked
             });
+			this.$forceUpdate()
             this.$emit('check', {
                 detail: {
                     checked: checked

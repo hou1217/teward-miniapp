@@ -19,19 +19,20 @@
             </view>
 
             <!-- 收 -->
-            <i-address-card
-                class="receive"
-                :logoText="receive.length <= 1 ? '收' : index + 1"
-                :address="item"
-                :dataIndex="index"
-                @info="toEditReceiveInfo"
-                @book="toReceiveAddressBook"
-                @delete="deleteReceive"
-                @remark="editRemark"
-                @confirm="chooseGoodsInfo"
-                v-for="(item, index) in receive"
-                :key="index"
-            ></i-address-card>
+				<i-address-card
+				    class="receive"
+				    :logoText="receive.length <= 1 ? '收' : index + 1"
+				    :address.sync="item"
+				    :dataIndex="index"
+				    @info="toEditReceiveInfo"
+				    @book="toReceiveAddressBook"
+				    @delete="deleteReceive"
+				    @remark="editRemark"
+				    @confirm="chooseGoodsInfo"
+					v-for="(item, index) in receive"
+					:key="index"
+				></i-address-card>
+
 
             <!-- 添加收件人按钮 -->
             <view class="add-receive" @tap="toAddReceiveInfo" v-if="receive[receive.length - 1].name && receive.length < 10">
@@ -104,8 +105,8 @@
                             <!-- 打印机信息 -->
                             <text>
                                 {{
-                                    $state.userLastPrinter
-                                        ? ($state.userLastPrinter.flag == '0' ? '蓝--' : '云--') + ($state.userLastPrinter.deviceLabel || '暂无名称')
+                                    state.userLastPrinter
+                                        ? (state.userLastPrinter.flag == '0' ? '蓝--' : '云--') + (state.userLastPrinter.deviceLabel || '暂无名称')
                                         : '最近连接的打印机'
                                 }}
                             </text>
@@ -114,8 +115,8 @@
                         </view>
                         <!-- 打印机连接状态 + 右箭头图片 -->
                         <view class="printValue">
-                            <text :class="$state.userLastPrinter ? 'courierColor' : ''">
-                                {{ $state.userLastPrinter ? ($state.connectedPrinter ? '已连接' : '未连接') : '点击连接可用打印机' }}
+                            <text :class="state.userLastPrinter ? 'courierColor' : ''">
+                                {{ state.userLastPrinter ? (state.connectedPrinter ? '已连接' : '未连接') : '点击连接可用打印机' }}
                             </text>
                             <i-icon type="enter" :size="40" color="#999" style="display: flex" />
                         </view>
@@ -400,7 +401,7 @@ export default {
             //打印机列表弹窗
             printerListVisible: false,
 
-            clone$state: {
+            state: {
                 userLastPrinter: false,
                 connectedPrinter: false
             }
@@ -499,6 +500,37 @@ export default {
      * 生命周期函数--监听页面显示
      */
     onShow: function () {
+		let pages = getCurrentPages();
+		    let currPage = pages[pages.length-1];
+			if(currPage.data.receive == undefined || currPage.data.receive == ''){
+				
+			}else{
+
+				// console.log(this.receive)
+				this.$nextTick(() => {
+					this.$set(this, 'receive', currPage.data.receive)
+					// this.receive = currPage.data.receive
+					console.log(this.receive)
+				})
+			}
+		    if(currPage.data.faceAccount == undefined || currPage.data.faceAccount == ''){
+				
+		    }else{
+		        this.faceAccount = currPage.data.faceAccount
+		    }
+			if(currPage.data.supplierItem == undefined || currPage.data.supplierItem == ''){
+				
+			}else{
+			    this.supplierItem = currPage.data.supplierItem
+			}
+			if(currPage.data.courierItem == undefined || currPage.data.courierItem == ''){
+				
+			}else{
+			    this.courierItem = currPage.data.courierItem
+			}
+			// this.faceAccount = uni.getStorageSync('selectedAccount')
+			// this.supplierItem =uni.getStorageSync('selectedSupplier')
+			// this.courierItem =uni.getStorageSync('selectedCourier')
         this.onShowClone3389();
     },
     /**
@@ -535,6 +567,11 @@ export default {
                 return;
             }
 			this.send = uni.getStorageSync('invitationOrderSend');
+			// this.$nextTick(function(){
+			// 	this.receive = uni.getStorageSync('newOrderRecieve') || this.receive;
+			// 	console.log(this.receive)
+			// })
+			this.state = this.$store.getters
             this.handleCopyShow();
             const printTemplate = uni.getStorageSync('printTemplate');
             this.setData({
@@ -948,9 +985,8 @@ export default {
          * 删除当前收件人
          */
         deleteReceive: function (e) {
-            let receive = this.receive;
+            let receive = [...this.receive];
             receive.splice(e.index, 1);
-			
             this.setData({
                 receive: receive
             });
@@ -974,10 +1010,15 @@ export default {
             const goodsType = `receive[${index}].goodsType`;
             const weight = `receive[${index}].weight`;
             const cod = `receive[${index}].cod`;
-            this.receive[index].cod = e.detail.cod;
-            this.receive[index].weight = e.detail.weight;
-            this.receive[index].goodsType = e.detail.goodsType;
-            this.receive[index].packageCount = e.detail.packageCount;
+			const rec = [...this.receive]
+			rec[index].cod = e.detail.cod;
+			rec[index].weight = e.detail.weight;
+			rec[index].goodsType = e.detail.goodsType;
+			rec[index].packageCount = e.detail.packageCount;
+			this.setData({
+				receive: rec
+			})
+			console.log(this.receive)
         },
 
         /**
@@ -1782,6 +1823,14 @@ export default {
 
                 uni.setStorageSync('printOrderList', JSON.stringify(orderList));
                 uni.hideLoading();
+				uni.setStorageSync('newOrderRecieve', [
+                            {
+                                goodsType: '生活用品',
+                                packageCount: 1,
+                                weight: 1,
+                                remark: ''
+                            }
+                        ])
                 this.setData(
                     {
                         submitResult: orderList,
@@ -1898,7 +1947,7 @@ export default {
          * 跳转到编辑收件人信息页面
          */
         toEditReceiveInfo: function (e) {
-            const index = e.currentTarget.dataset.index;
+            const index = e.index;
             uni.navigateTo({
                 url: `/pages/newAddress/newAddress?mode=2&index=${index}&address=${encodeURIComponent(JSON.stringify(this.receive[index]))}`
             });

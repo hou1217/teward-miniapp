@@ -801,11 +801,11 @@ var app = getApp();var _default2 =
       var that = this;
       this.protocolDetailsByUserValid().then(function (res) {
         if (res) {
-          if (this.courierlist.length === 1) {
+          if (that.courierlist.length === 1) {
             that.onSelectedCourierlist({
               currentTarget: {
                 dataset: {
-                  item: this.courierlist[0] } } });
+                  item: that.courierlist[0] } } });
 
 
 

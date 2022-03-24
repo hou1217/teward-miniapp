@@ -531,6 +531,12 @@ var app = getApp();var _default =
             electronicType: item.electronicType } });
 
 
+        uni.setStorageSync('selectedAccount', {
+          sheetAccount: item.electronicAccount || item.shareSheetAccount,
+          sheetCompany: item.electronicName,
+          shareId: item.id ? String(item.id) : '',
+          electronicType: item.electronicType });
+
         uni.navigateBack({
           delta: 1 });
 

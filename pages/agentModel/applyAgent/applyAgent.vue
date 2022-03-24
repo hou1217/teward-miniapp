@@ -436,8 +436,8 @@ export default {
                     companyCounty: pageData.companyDistrict,
                     companyAddress: pageData.companyAddress,
                     remark: pageData.companyRemarks,
-                    wxAvatar: pageData.$state.userInfo.avatarUrl,
-                    wxNickname: pageData.$state.userInfo.nickName
+                    wxAvatar: pageData.$store.getters.userInfo.avatarUrl,
+                    wxNickname: pageData.$store.getters.userInfo.nickName
                 })
             }).then((res) => {
                 if (res.status) {
@@ -475,8 +475,8 @@ export default {
                     companyCounty: pageData.companyDistrict,
                     companyAddress: pageData.companyAddress,
                     remark: pageData.companyRemarks,
-                    wxAvatar: pageData.$state.userInfo.avatarUrl,
-                    wxNickname: pageData.$state.userInfo.nickName
+                    wxAvatar: pageData.$store.getters.userInfo.avatarUrl,
+                    wxNickname: pageData.$store.getters.userInfo.nickName
                 })
             }).then((res) => {
                 if (res.status) {

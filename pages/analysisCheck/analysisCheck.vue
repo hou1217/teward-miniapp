@@ -78,6 +78,18 @@ export default {
      * 生命周期函数--监听页面显示
      */
     onShow: function () {
+		let pages = getCurrentPages();
+		    let currPage = pages[pages.length-1];
+		    if(currPage.data.after == undefined || currPage.data.after == ''){
+				
+		    }else{
+		        this.after = currPage.data.after
+		    }
+			if(currPage.data.before == undefined || currPage.data.before == ''){
+				
+			}else{
+			    this.before = currPage.data.before
+			}
         this.validateIntellResult();
     },
     methods: {

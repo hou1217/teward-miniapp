@@ -152,7 +152,7 @@
             <!-- 底部固定确认栏 -->
 
             <!-- 省-市-区选择弹框 -->
-            <region id="region" :region-txt="region" @confirmDate="confirmRegion" @cancel="cancelRegion"></region>
+            <region ref="regionRef" :region-txt="region" @confirmDate="confirmRegion" @cancel="cancelRegion"></region>
             <!-- 省市区选择 -->
 
             <!-- 地址解析说明弹框 -->
@@ -403,7 +403,7 @@ export default {
                         break;
                 } // 获取 region 组件
 
-                this.region = this.$mp.page.selectComponent('#region'); // 初始化 regionText 的值
+                // this.region = this.$mp.page.selectComponent('#region'); // 初始化 regionText 的值
 
                 this.setData({
                     region: address.province && address.city && address.district ? `${address.province}-${address.city}-${address.district}` : '请选择省-市-区'
@@ -525,7 +525,7 @@ export default {
          * 选择省市区
          */
         getRegionData: function () {
-            this.region.showRegion();
+            this.$refs.regionRef.showRegion();
             this.setData({
                 regionVisible: true
             });
@@ -535,7 +535,7 @@ export default {
          * 确定省市区选择
          */
         confirmRegion: function () {
-            const region = this.region.data;
+            const region = this.$refs.regionRef.$data;
             const province = region.provinceList[region.regionIndex[0]]['text'];
             const city = region.cityList[region.regionIndex[1]]['text'];
             const district = region.districtList[region.regionIndex[2]] ? region.districtList[region.regionIndex[2]]['text'] : '';
@@ -548,7 +548,7 @@ export default {
                     regionErrorTip: null
                 },
                 () => {
-                    this.region.hideRegion();
+                    this.$refs.regionRef.hideRegion();
                     this.validateCanConfirm();
                 }
             );
@@ -991,15 +991,17 @@ export default {
                 lastPage.setData({
                     receive: receive
                 });
+				uni.setStorageSync('newOrderRecieve', receive)
             } else {
-                let lastReceive = lastPage.data.receive[this.index] || {};
-                lastPage.receive[this.index] = {
+                let lastReceive = lastPage.data.receive;
+                lastReceive[this.index] = {
                     ...this.address,
                     goodsType: lastReceive.goodsType || '生活用品',
                     packageCount: lastReceive.packageCount || 1,
                     weight: lastReceive.weight || 1,
                     remark: lastReceive.remark || ''
                 };
+				uni.setStorageSync('newOrderRecieve', lastReceive)
             }
 
             uni.navigateBack({
@@ -1032,6 +1034,7 @@ export default {
             lastPage.setData({
                 receive: receive
             });
+			uni.setStorageSync('newOrderRecieve', receive)
             uni.navigateBack({
                 delta: 1
             });
@@ -1102,8 +1105,10 @@ export default {
          */
         mode8() {
             let lastPage = getCurrentPages()[getCurrentPages().length - 2];
-            lastPage.after[this.index] = this.address;
-            lastPage.before[this.index] = this.intellAddress;
+			lastPage.setData({
+			  ['before[' + this.index + ']']: this.intellAddress,
+			  ['after[' + this.index + ']']: this.address
+			})
             uni.navigateBack({
                 delta: 1
             });

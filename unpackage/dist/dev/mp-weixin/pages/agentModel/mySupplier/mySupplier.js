@@ -272,6 +272,7 @@ var _service = __webpack_require__(/*! ../../../utils/service */ 9);function _to
           supplierItem: item,
           refreshFlag: true });
 
+        uni.setStorageSync('selectedSupplier', item);
         uni.navigateBack({
           delta: 1 });
 
