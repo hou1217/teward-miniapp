@@ -446,8 +446,11 @@ export default {
         },
 
         showGoods() {
+			console.log(this.address)
+			console.log(this.currentPackageCount)
+			console.log(this.currentWeight)
+			console.log(this.currentCod)
             let currentGoodsType = '';
-			console.log(this.goodsTypeList)
             this.goodsTypeList.map((item, index) => {
                 if (this.address.goodsType === item.value) {
                     currentGoodsType = index;
@@ -476,7 +479,16 @@ export default {
 
         onTouchMove() {
             return;
-        }
+        },
+		refreshData(data) {
+			this.setData({
+			    address: data,
+			    currentPackageCount: data.packageCount || 1,
+			    currentWeight: data.weight || 1,
+			    currentCod: data.cod || null
+			});
+			console.log(this.address)
+		}
     },
     watch: {
         logoText: {
@@ -505,6 +517,7 @@ export default {
                     currentGoodsType: currentGoodsType || '',
                     otherGoodsType: currentGoodsType === 0 ? newVal.goodsType : ''
                 });
+				console.log(this.address)
             },
 
             immediate: true,

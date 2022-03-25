@@ -20,9 +20,10 @@
 
             <!-- 收 -->
 				<i-address-card
+				ref="receiveRef"
 				    class="receive"
 				    :logoText="receive.length <= 1 ? '收' : index + 1"
-				    :address.sync="item"
+				    :address="item"
 				    :dataIndex="index"
 				    @info="toEditReceiveInfo"
 				    @book="toReceiveAddressBook"
@@ -30,7 +31,6 @@
 				    @remark="editRemark"
 				    @confirm="chooseGoodsInfo"
 					v-for="(item, index) in receive"
-					:key="index"
 				></i-address-card>
 
 
@@ -1018,6 +1018,11 @@ export default {
 			this.setData({
 				receive: rec
 			})
+			// this.$set(this.receive[index], 'cod', e.detail.cod)
+			// this.$set(this.receive[index], 'weight', e.detail.weight)
+			// this.$set(this.receive[index], 'goodsType', e.detail.goodsType)
+			// this.$set(this.receive[index], 'packageCount', e.detail.packageCount)
+			this.$refs.receiveRef[index].refreshData(this.receive[index])
 			console.log(this.receive)
         },
 

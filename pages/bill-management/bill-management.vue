@@ -15,7 +15,7 @@
                     <view class="close" @tap="closeTips">x</view>
                 </view>
                 <searchTime
-					ref="searchTime"
+					ref="searchTimeRef"
                     id="searchTime"
                     :search="true"
                     :time="true"
@@ -176,14 +176,14 @@ export default {
      * 生命周期函数--监听页面加载
      */
     onLoad: function (options) {
-        // this.initPage()
+        this.initPage()
     },
     /**
      * 生命周期函数--监听页面初次渲染完成
      */
     onReady: function () {
-        this.searchTime = this.$refs.searchTime;
-        this.initPage();
+        // this.searchTime = this.$refs.searchTime;
+        // this.initPage();
     },
     /**
      * 生命周期函数--监听页面显示
@@ -529,10 +529,6 @@ export default {
             this.initDate();
             this.getWindowWtHt();
 
-            if (this.searchTimePara) {
-                this.searchTime.searchBlock(this.searchTimePara);
-            }
-
             if (uni.getStorageSync('showTips') === false) {
                 this.setData({
                     showTips: uni.getStorageSync('showTips')
@@ -542,6 +538,11 @@ export default {
                     showTips: true
                 });
             }
+			this.$nextTick(() => {
+				if (this.searchTimePara) {
+				    this.$refs.searchTimeRef.searchBlock(this.searchTimePara);
+				}
+			})
         },
 
         initDate() {
