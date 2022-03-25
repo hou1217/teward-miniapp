@@ -30,7 +30,7 @@
             @cancelProxyOrder="cancelProxyOrder"
         ></printDetail>
         <!-- 更多操作 -->
-        <moreOperations refs="moreOperations" id="moreOperations" @refresh="refreshEvent" :supplierItem="supplierItem"></moreOperations>
+        <moreOperations ref="moreOperationsRef" id="moreOperations" @refresh="refreshEvent" :supplierItem="supplierItem"></moreOperations>
     </view>
 </template>
 
@@ -137,13 +137,13 @@ export default {
         };
     },
     onReady: function () {
-        //获得searchTime组件
-        this.moreOperations = this.$refs.moreOperations;
+        
     },
     onLoad: function (options) {
         // 获取页面传递的订单数据
         console.log('订单信息' + JSON.parse(decodeURIComponent(options.list)));
-
+		//获得moreOperations组件
+        // this.moreOperations = this.$refs.moreOperations;
         if (options.list) {
             this.setData({
                 list: [JSON.parse(decodeURIComponent(options.list))],
@@ -256,7 +256,7 @@ export default {
         // 更多
         moreEvent: function () {
             const list = this.list[0];
-            this.moreOperations.onMore({
+            this.$refs.moreOperationsRef.onMore({
                 ind: '',
                 submit: true,
                 eface: this.orderInfo.billCode ? true : false,
@@ -298,14 +298,14 @@ export default {
         // 提交给快递员
         submitEvent: function () {
             getApp().mtj.trackEvent('detail_submitcourier');
-            this.moreOperations.onSubmitToExpressor({
+            this.$refs.moreOperationsRef.onSubmitToExpressor({
                 list: this.list[0]
             });
         },
 
         // 弹出电子面单账户
         openEfaceEvent: function () {
-            this.moreOperations.onGetFaceList({
+            this.$refs.moreOperationsRef.onGetFaceList({
                 print_select_eface: true
             });
         },
@@ -315,9 +315,9 @@ export default {
             getApp().mtj.trackEvent('detail_print');
 
             if (e.detail.devices.length > 1) {
-                this.moreOperations.onPrinter(e);
+                this.$refs.moreOperationsRef.onPrinter(e);
             } else {
-                this.moreOperations.onPrinterLink(e);
+                this.$refs.moreOperationsRef.onPrinterLink(e);
             }
         },
 

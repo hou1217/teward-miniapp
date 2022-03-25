@@ -19,11 +19,11 @@
             </view>
 
             <!-- 收 -->
-				<i-address-card
+			<i-address-card
 				ref="receiveRef"
 				    class="receive"
 				    :logoText="receive.length <= 1 ? '收' : index + 1"
-				    :address="item"
+				    :address.sync="item"
 				    :dataIndex="index"
 				    @info="toEditReceiveInfo"
 				    @book="toReceiveAddressBook"
@@ -990,6 +990,7 @@ export default {
             this.setData({
                 receive: receive
             });
+			this.$forceUpdate()
 			console.log(this.receive)
         },
 
@@ -1005,24 +1006,30 @@ export default {
          * 选择物品信息
          */
         chooseGoodsInfo: function (e) {
+			const rec = [...this.receive]
+			this.setData({
+				receive: []
+			})
             const index = e.index;
             const packageCount = `receive[${index}].packageCount`;
             const goodsType = `receive[${index}].goodsType`;
             const weight = `receive[${index}].weight`;
             const cod = `receive[${index}].cod`;
-			const rec = [...this.receive]
 			rec[index].cod = e.detail.cod;
 			rec[index].weight = e.detail.weight;
 			rec[index].goodsType = e.detail.goodsType;
 			rec[index].packageCount = e.detail.packageCount;
-			this.setData({
-				receive: rec
+			this.$nextTick(() => {
+				this.setData({
+					receive: rec
+				})
 			})
+			// this.$forceUpdate()
 			// this.$set(this.receive[index], 'cod', e.detail.cod)
 			// this.$set(this.receive[index], 'weight', e.detail.weight)
 			// this.$set(this.receive[index], 'goodsType', e.detail.goodsType)
 			// this.$set(this.receive[index], 'packageCount', e.detail.packageCount)
-			this.$refs.receiveRef[index].refreshData(this.receive[index])
+			// this.$refs.receiveRef[index].refreshData(this.receive[index])
 			console.log(this.receive)
         },
 

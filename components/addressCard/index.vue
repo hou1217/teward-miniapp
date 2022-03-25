@@ -479,16 +479,7 @@ export default {
 
         onTouchMove() {
             return;
-        },
-		refreshData(data) {
-			this.setData({
-			    address: data,
-			    currentPackageCount: data.packageCount || 1,
-			    currentWeight: data.weight || 1,
-			    currentCod: data.cod || null
-			});
-			console.log(this.address)
-		}
+        }
     },
     watch: {
         logoText: {

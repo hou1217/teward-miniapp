@@ -30,7 +30,7 @@
             @resend="onResend"
         ></printDetail>
         <!-- 更多操作 -->
-        <moreOperations ref="moreOperations" id="moreOperations"></moreOperations>
+        <moreOperations ref="moreOperationsRef" id="moreOperations"></moreOperations>
     </view>
 </template>
 
@@ -135,12 +135,12 @@ export default {
         };
     },
     onReady: function () {
-        //获得searchTime组件
-        this.moreOperations = this.$refs.moreOperations;
+        
     },
     onLoad: async function (options) {
         console.log(JSON.parse(decodeURIComponent(options.list)));
-
+		//获得moreOperations组件
+        // this.moreOperations = this.$refs.moreOperations;
         if (options.list) {
             const list = JSON.parse(decodeURIComponent(options.list));
             this.setData({
@@ -191,7 +191,7 @@ export default {
 
         // 更多
         moreEvent: function () {
-            this.moreOperations.onMore({
+            this.$refs.moreOperationsRef.onMore({
                 ind: '',
                 submit: true,
                 eface: this.orderInfo.billCode ? true : false,
@@ -215,12 +215,12 @@ export default {
 
         // 提交给快递员
         submitEvent: function () {
-            this.moreOperations.onSubmitToExpressor();
+            this.$refs.moreOperationsRef.onSubmitToExpressor();
         },
 
         // 弹出电子面单账户
         openEfaceEvent: function () {
-            this.moreOperations.onGetFaceList({
+            this.$refs.moreOperationsRef.onGetFaceList({
                 print_select_eface: true
             });
         },
@@ -244,9 +244,9 @@ export default {
         // 弹出打印机列表
         printerEvent: function (e) {
             if (e.detail.devices.length > 1) {
-                this.moreOperations.onPrinter(e);
+                this.$refs.moreOperationsRef.onPrinter(e);
             } else {
-                this.moreOperations.onPrinterLink(e);
+                this.$refs.moreOperationsRef.onPrinterLink(e);
             }
         },
 

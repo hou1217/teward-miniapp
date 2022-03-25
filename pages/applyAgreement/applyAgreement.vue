@@ -173,7 +173,7 @@
             <!-- 提交 -->
 
             <!-- 省市区选择 -->
-            <region id="region" :region-txt="region" @confirmDate="confirmRegion" />
+            <region id="region" ref="regionRef" :region-txt="region" @confirmDate="confirmRegion" />
             <!-- 省市区选择 -->
         </view>
 
@@ -326,7 +326,7 @@ export default {
             });
         }
 
-        this.region = this.$mp.page.selectComponent('#region');
+        // this.region = this.$mp.page.selectComponent('#region');
     },
     /**
      * 生命周期函数--监听页面显示
@@ -348,7 +348,7 @@ export default {
          */
         init(options) {
             // 获取 region 组件
-            this.region = this.$mp.page.selectComponent('#region');
+            // this.region = this.$mp.page.selectComponent('#region');
             const staffCode = options.staffCode;
             const again = options.again ? true : false;
             let params = {
@@ -573,14 +573,14 @@ export default {
          * 选择省市区
          */
         selectRegion: function () {
-            this.region.showRegion();
+            this.$refs.regionRef.showRegion();
         },
 
         /**
          * 确定省市区选择
          */
         confirmRegion: function () {
-            const region = this.region.data;
+            const region = this.$refs.regionRef.$data;
             const province = region.provinceList[region.regionIndex[0]]['text'];
             const city = region.cityList[region.regionIndex[1]]['text'];
             const district = region.districtList[region.regionIndex[2]] ? region.districtList[region.regionIndex[2]]['text'] : '';
@@ -592,7 +592,7 @@ export default {
                     district: district
                 },
                 () => {
-                    this.region.hideRegion();
+                    this.$refs.regionRef.hideRegion();
                 }
             );
         },
