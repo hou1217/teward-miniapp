@@ -4,25 +4,25 @@ export const menuList = [
         subMenu: [
             {
                 image: '/static/pages/images/icon_center_delegate@3x.png',
-                url: '/pages/agentModel/agent/agent',
+                url: '/pagesPackage/agentModel/agent/agent',
                 name: '我的代理',
                 eventId: 'tool_my_agent'
             },
             {
                 image: '/static/pages/images/icon_center_goods@3x.png',
-                url: '/pages/wechatSalesmen/pages/myGoods/myGoods',
+                url: '/pagesPackage/wechatSalesmen/pages/myGoods/myGoods',
                 name: '我的商品',
                 eventId: 'tools_my_goods'
             },
             {
                 image: '/static/pages/images/icon_center_eface@3x.png',
-                url: '/pages/center/page/eFaceAccount/eFaceAccount',
+                url: '/pagesPackage/center/page/eFaceAccount/eFaceAccount',
                 name: '电子面单',
                 eventId: 'tools_face_sheet'
             },
             {
                 image: '/static/pages/images/icon_center_printer@3x.png',
-                url: '/pages/center/page/printerManagement/printerManagement',
+                url: '/pagesPackage/center/page/printerManagement/printerManagement',
                 name: '打印机管理',
                 eventId: 'tools_printer'
             },
@@ -45,7 +45,7 @@ export const menuList = [
         subMenu: [
             {
                 image: '/static/pages/images/icon_center_EB@3x.png',
-                url: '/pages/center/page/shopMange/shopMange',
+                url: '/pagesPackage/center/page/shopMange/shopMange',
                 name: '绑定电商',
                 eventId: 'shop_mange'
             },

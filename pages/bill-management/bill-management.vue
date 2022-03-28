@@ -48,7 +48,7 @@
                                 <view class="bill-info">
                                     <view>{{ item.billCode }}</view>
                                     <view>
-                                        {{ item.receiverProv }}   
+                                        {{ item.receiverProv }}   
                                         <text v-if="item.weight">{{ item.weight }}kg</text>
                                     </view>
                                     <view>{{ filter.formatTimeHan(item.orderDate) }}</view>
@@ -65,7 +65,7 @@
                     <view class="bottom-wrapper">
                         <view class="total">
                             <view class="weight">{{ totalNum }}件，{{ totalWeight }}kg</view>
-                            <view class="price"> ¥ {{ totalPrice }}</view>
+                            <view class="price"> ¥ {{ totalPrice }}</view>
                         </view>
                         <view class="download-btn" @tap="downloadBill">下载</view>
                     </view>

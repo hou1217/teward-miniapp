@@ -227,7 +227,7 @@ export default {
 				if (res.result.order) {
 					if (item.printStatus === 1) {
 						uni.redirectTo({
-							url: `/pages/wechatSalesmen/pages/orderSuccess/orderSuccess?orderLines=${encodeURIComponent(
+							url: `/pagesPackage/wechatSalesmen/pages/orderSuccess/orderSuccess?orderLines=${encodeURIComponent(
 								JSON.stringify(res.result.orderLines)
 							)}&order=${encodeURIComponent(JSON.stringify(res.result.order))}&shevles=${encodeURIComponent(JSON.stringify(res.result.shevles))}&orderState=${
 								item.enabled

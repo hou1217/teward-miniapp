@@ -7,7 +7,7 @@
             <view class="user-info" @tap.stop.prevent="toUserInfo">
                 <!-- 头像 -->
 
-                <open-data class="avatar" type="userAvatarUrl" default-avatar="/pages/images/icon_center_avatar@3x.png"></open-data>
+                <open-data class="avatar" type="userAvatarUrl" default-avatar="/pagesPackage/pages/images/icon_center_avatar@3x.png"></open-data>
                 <view class="name-phone">
                     <!-- 昵称 -->
                     <view class="name">

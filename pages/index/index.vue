@@ -518,7 +518,7 @@ export default {
             app.mtj.trackEvent('printer_management'); // 进入打印机管理页面
 
             uni.navigateTo({
-                url: '../center/page/printerManagement/printerManagement'
+                url: '/pagesPackage/center/page/printerManagement/printerManagement'
             });
         },
 
@@ -1016,12 +1016,12 @@ export default {
                                     supplierInfoVo: res.result.supplierInfoVo
                                 });
                                 uni.navigateTo({
-                                    url: `/pages/agentModel/invitationAgent/invitationAgent?QRInfo=${QRInfo}`
+                                    url: `/pagesPackage/agentModel/invitationAgent/invitationAgent?QRInfo=${QRInfo}`
                                 });
                             } else {
                                 const supplierItem = JSON.stringify(res.result);
                                 uni.navigateTo({
-                                    url: `/pages/agentModel/supplierDetail/supplierDetail?supplierItem=${supplierItem}`
+                                    url: `/pagesPackage/agentModel/supplierDetail/supplierDetail?supplierItem=${supplierItem}`
                                 });
                             }
                         } else {
@@ -1066,7 +1066,7 @@ export default {
 
                 if (res.result.order) {
                     uni.navigateTo({
-                        url: `/pages/wechatSalesmen/pages/orderSuccess/orderSuccess?orderLines=${encodeURIComponent(
+                        url: `/pagesPackage/wechatSalesmen/pages/orderSuccess/orderSuccess?orderLines=${encodeURIComponent(
                             JSON.stringify(res.result.orderLines)
                         )}&order=${encodeURIComponent(JSON.stringify(res.result.order))}&shevles=${encodeURIComponent(JSON.stringify(res.result.shevles))}`
                     });
@@ -1076,7 +1076,7 @@ export default {
                 app.globalData.putPreloadData('share', Promise.resolve(res));
                 app.globalData.query = {};
                 uni.navigateTo({
-                    url: `/pages/wechatSalesmen/pages/viewShare/viewShare?shevlesCode=${shevlesCode}`
+                    url: `/pagesPackage/wechatSalesmen/pages/viewShare/viewShare?shevlesCode=${shevlesCode}`
                 });
             });
         },

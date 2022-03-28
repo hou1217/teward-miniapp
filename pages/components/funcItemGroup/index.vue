@@ -26,7 +26,7 @@ export default {
         /** 图片、标题对象数组
    * @example
    * [{
-    image: '/pages/images/custom/myProblem.png',
+    image: '/pagesPackage/pages/images/custom/myProblem.png',
     title: '我的问题件',
   }]
    */

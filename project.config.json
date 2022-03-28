@@ -64,21 +64,21 @@
         {
           "id": -1,
           "name": "电子面单账号管理",
-          "pathName": "pages/center/page/eFaceAccount/eFaceAccount",
+          "pathName": "pagesPackage/center/page/eFaceAccount/eFaceAccount",
           "query": "staffCode=02100.02366",
           "scene": null
         },
         {
           "id": -1,
           "name": "添加电子面单账号",
-          "pathName": "pages/center/page/eFace/eFace",
+          "pathName": "pagesPackage/center/page/eFace/eFace",
           "query": "staffCode=02100.02366",
           "scene": null
         },
         {
           "id": -1,
           "name": "配置说明",
-          "pathName": "pages/center/page/addPrinter/configInstructions/configInstructions",
+          "pathName": "pagesPackage/center/page/addPrinter/configInstructions/configInstructions",
           "query": "",
           "scene": null
         },
@@ -147,14 +147,14 @@
         {
           "id": -1,
           "name": "邀请下单客户进入",
-          "pathName": "pages/wechatSalesmen/pages/viewShare/viewShare",
+          "pathName": "pagesPackage/wechatSalesmen/pages/viewShare/viewShare",
           "query": "",
           "scene": null
         },
         {
           "id": -1,
           "name": "分享下单成功",
-          "pathName": "pages/wechatSalesmen/pages/orderSuccess/orderSuccess",
+          "pathName": "pagesPackage/wechatSalesmen/pages/orderSuccess/orderSuccess",
           "query": "",
           "scene": null
         },
@@ -182,7 +182,7 @@
         {
           "id": -1,
           "name": "申请代理",
-          "pathName": "pages/agentModel/applyAgent/applyAgent",
+          "pathName": "pagesPackage/agentModel/applyAgent/applyAgent",
           "query": "",
           "scene": null
         },

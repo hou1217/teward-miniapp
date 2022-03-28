@@ -666,7 +666,7 @@ export default {
         // 选择供货商
         selectSupplier: function () {
             uni.navigateTo({
-                url: `/pages/agentModel/mySupplier/mySupplier`
+                url: `/pagesPackage/agentModel/mySupplier/mySupplier`
             });
         },
 

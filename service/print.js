@@ -179,7 +179,7 @@ export default {
                 if (res.status) {
                     if (res.result.length == 0) {
                         uni.navigateTo({
-                            url: '/pages/center/page/printerManagement/printerManagement'
+                            url: '/pagesPackage/center/page/printerManagement/printerManagement'
                         });
                         return;
                     }

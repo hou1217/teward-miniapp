@@ -2,91 +2,11 @@
 <project version="4">
   <component name="ChangeListManager">
     <list default="true" id="11c973cb-249f-46e4-aba0-765e2e78f0a1" name="默认的" comment="">
-      <change beforePath="$PROJECT_DIR$/components/address/address.vue" beforeDir="false" afterPath="$PROJECT_DIR$/components/address/address.vue" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/components/addressCard/index.vue" beforeDir="false" afterPath="$PROJECT_DIR$/components/addressCard/index.vue" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/main.js" beforeDir="false" afterPath="$PROJECT_DIR$/main.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/pages/agentModel/applyAgent/applyAgent.vue" beforeDir="false" afterPath="$PROJECT_DIR$/pages/agentModel/applyAgent/applyAgent.vue" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/pages/agentModel/mySupplier/mySupplier.vue" beforeDir="false" afterPath="$PROJECT_DIR$/pages/agentModel/mySupplier/mySupplier.vue" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/pages/analysisCheck/analysisCheck.vue" beforeDir="false" afterPath="$PROJECT_DIR$/pages/analysisCheck/analysisCheck.vue" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/pages/center/center.vue" beforeDir="false" afterPath="$PROJECT_DIR$/pages/center/center.vue" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/pages/center/page/eFaceAccount/eFaceAccount.vue" beforeDir="false" afterPath="$PROJECT_DIR$/pages/center/page/eFaceAccount/eFaceAccount.vue" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/pages/components/editExpress/editExpress.vue" beforeDir="false" afterPath="$PROJECT_DIR$/pages/components/editExpress/editExpress.vue" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/pages/components/moreOperations/moreOperations.vue" beforeDir="false" afterPath="$PROJECT_DIR$/pages/components/moreOperations/moreOperations.vue" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/pages/components/print/print.vue" beforeDir="false" afterPath="$PROJECT_DIR$/pages/components/print/print.vue" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/pages/fixReceive/index.vue" beforeDir="false" afterPath="$PROJECT_DIR$/pages/fixReceive/index.vue" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/pages/invitationPlaceOrder/index.vue" beforeDir="false" afterPath="$PROJECT_DIR$/pages/invitationPlaceOrder/index.vue" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/pages/newAddress/newAddress.vue" beforeDir="false" afterPath="$PROJECT_DIR$/pages/newAddress/newAddress.vue" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/pages/applyAgreement/applyAgreement.vue" beforeDir="false" afterPath="$PROJECT_DIR$/pages/applyAgreement/applyAgreement.vue" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/pages/newOrder/newOrder.vue" beforeDir="false" afterPath="$PROJECT_DIR$/pages/newOrder/newOrder.vue" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/pages/orderToBus/orderToBus.vue" beforeDir="false" afterPath="$PROJECT_DIR$/pages/orderToBus/orderToBus.vue" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/pages/receiveAddressBook/receiveAddressBook.vue" beforeDir="false" afterPath="$PROJECT_DIR$/pages/receiveAddressBook/receiveAddressBook.vue" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/pages/setSendCode/setSendCode.vue" beforeDir="false" afterPath="$PROJECT_DIR$/pages/setSendCode/setSendCode.vue" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/pages/staffList/staffList.vue" beforeDir="false" afterPath="$PROJECT_DIR$/pages/staffList/staffList.vue" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/pages/userInfo/userInfo.vue" beforeDir="false" afterPath="$PROJECT_DIR$/pages/userInfo/userInfo.vue" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/pages/wechatSalesmen/pages/myGoods/myGoods.vue" beforeDir="false" afterPath="$PROJECT_DIR$/pages/wechatSalesmen/pages/myGoods/myGoods.vue" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/pages/wechatSalesmen/pages/viewShare/viewShare.vue" beforeDir="false" afterPath="$PROJECT_DIR$/pages/wechatSalesmen/pages/viewShare/viewShare.vue" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/unpackage/dist/dev/.sourcemap/mp-weixin/common/main.js.map" beforeDir="false" afterPath="$PROJECT_DIR$/unpackage/dist/dev/.sourcemap/mp-weixin/common/main.js.map" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/unpackage/dist/dev/.sourcemap/mp-weixin/components/address/address.js.map" beforeDir="false" afterPath="$PROJECT_DIR$/unpackage/dist/dev/.sourcemap/mp-weixin/components/address/address.js.map" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/unpackage/dist/dev/.sourcemap/mp-weixin/components/addressCard/index.js.map" beforeDir="false" afterPath="$PROJECT_DIR$/unpackage/dist/dev/.sourcemap/mp-weixin/components/addressCard/index.js.map" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/unpackage/dist/dev/.sourcemap/mp-weixin/pages/agentModel/applyAgent/applyAgent.js.map" beforeDir="false" afterPath="$PROJECT_DIR$/unpackage/dist/dev/.sourcemap/mp-weixin/pages/agentModel/applyAgent/applyAgent.js.map" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/unpackage/dist/dev/.sourcemap/mp-weixin/pages/agentModel/mySupplier/mySupplier.js.map" beforeDir="false" afterPath="$PROJECT_DIR$/unpackage/dist/dev/.sourcemap/mp-weixin/pages/agentModel/mySupplier/mySupplier.js.map" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/unpackage/dist/dev/.sourcemap/mp-weixin/pages/analysisCheck/analysisCheck.js.map" beforeDir="false" afterPath="$PROJECT_DIR$/unpackage/dist/dev/.sourcemap/mp-weixin/pages/analysisCheck/analysisCheck.js.map" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/unpackage/dist/dev/.sourcemap/mp-weixin/pages/center/center.js.map" beforeDir="false" afterPath="$PROJECT_DIR$/unpackage/dist/dev/.sourcemap/mp-weixin/pages/center/center.js.map" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/unpackage/dist/dev/.sourcemap/mp-weixin/pages/center/page/eFaceAccount/eFaceAccount.js.map" beforeDir="false" afterPath="$PROJECT_DIR$/unpackage/dist/dev/.sourcemap/mp-weixin/pages/center/page/eFaceAccount/eFaceAccount.js.map" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/unpackage/dist/dev/.sourcemap/mp-weixin/pages/components/editExpress/editExpress.js.map" beforeDir="false" afterPath="$PROJECT_DIR$/unpackage/dist/dev/.sourcemap/mp-weixin/pages/components/editExpress/editExpress.js.map" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/unpackage/dist/dev/.sourcemap/mp-weixin/pages/components/moreOperations/moreOperations.js.map" beforeDir="false" afterPath="$PROJECT_DIR$/unpackage/dist/dev/.sourcemap/mp-weixin/pages/components/moreOperations/moreOperations.js.map" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/unpackage/dist/dev/.sourcemap/mp-weixin/pages/components/print/print.js.map" beforeDir="false" afterPath="$PROJECT_DIR$/unpackage/dist/dev/.sourcemap/mp-weixin/pages/components/print/print.js.map" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/unpackage/dist/dev/.sourcemap/mp-weixin/pages/fixReceive/index.js.map" beforeDir="false" afterPath="$PROJECT_DIR$/unpackage/dist/dev/.sourcemap/mp-weixin/pages/fixReceive/index.js.map" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/unpackage/dist/dev/.sourcemap/mp-weixin/pages/index/index.js.map" beforeDir="false" afterPath="$PROJECT_DIR$/unpackage/dist/dev/.sourcemap/mp-weixin/pages/index/index.js.map" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/unpackage/dist/dev/.sourcemap/mp-weixin/pages/invitationPlaceOrder/index.js.map" beforeDir="false" afterPath="$PROJECT_DIR$/unpackage/dist/dev/.sourcemap/mp-weixin/pages/invitationPlaceOrder/index.js.map" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/unpackage/dist/dev/.sourcemap/mp-weixin/pages/newAddress/newAddress.js.map" beforeDir="false" afterPath="$PROJECT_DIR$/unpackage/dist/dev/.sourcemap/mp-weixin/pages/newAddress/newAddress.js.map" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/unpackage/dist/dev/.sourcemap/mp-weixin/pages/newOrder/newOrder.js.map" beforeDir="false" afterPath="$PROJECT_DIR$/unpackage/dist/dev/.sourcemap/mp-weixin/pages/newOrder/newOrder.js.map" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/unpackage/dist/dev/.sourcemap/mp-weixin/pages/orderToBus/orderToBus.js.map" beforeDir="false" afterPath="$PROJECT_DIR$/unpackage/dist/dev/.sourcemap/mp-weixin/pages/orderToBus/orderToBus.js.map" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/unpackage/dist/dev/.sourcemap/mp-weixin/pages/realName/realName.js.map" beforeDir="false" afterPath="$PROJECT_DIR$/unpackage/dist/dev/.sourcemap/mp-weixin/pages/realName/realName.js.map" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/unpackage/dist/dev/.sourcemap/mp-weixin/pages/receiveAddressBook/receiveAddressBook.js.map" beforeDir="false" afterPath="$PROJECT_DIR$/unpackage/dist/dev/.sourcemap/mp-weixin/pages/receiveAddressBook/receiveAddressBook.js.map" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/unpackage/dist/dev/.sourcemap/mp-weixin/pages/setSendCode/setSendCode.js.map" beforeDir="false" afterPath="$PROJECT_DIR$/unpackage/dist/dev/.sourcemap/mp-weixin/pages/setSendCode/setSendCode.js.map" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/unpackage/dist/dev/.sourcemap/mp-weixin/pages/staffList/staffList.js.map" beforeDir="false" afterPath="$PROJECT_DIR$/unpackage/dist/dev/.sourcemap/mp-weixin/pages/staffList/staffList.js.map" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/unpackage/dist/dev/.sourcemap/mp-weixin/pages/userInfo/userInfo.js.map" beforeDir="false" afterPath="$PROJECT_DIR$/unpackage/dist/dev/.sourcemap/mp-weixin/pages/userInfo/userInfo.js.map" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/unpackage/dist/dev/.sourcemap/mp-weixin/pages/wechatSalesmen/pages/myGoods/myGoods.js.map" beforeDir="false" afterPath="$PROJECT_DIR$/unpackage/dist/dev/.sourcemap/mp-weixin/pages/wechatSalesmen/pages/myGoods/myGoods.js.map" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/unpackage/dist/dev/.sourcemap/mp-weixin/pages/wechatSalesmen/pages/viewShare/viewShare.js.map" beforeDir="false" afterPath="$PROJECT_DIR$/unpackage/dist/dev/.sourcemap/mp-weixin/pages/wechatSalesmen/pages/viewShare/viewShare.js.map" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/unpackage/dist/dev/mp-weixin/common/main.js" beforeDir="false" afterPath="$PROJECT_DIR$/unpackage/dist/dev/mp-weixin/common/main.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/unpackage/dist/dev/mp-weixin/components/address/address.js" beforeDir="false" afterPath="$PROJECT_DIR$/unpackage/dist/dev/mp-weixin/components/address/address.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/unpackage/dist/dev/mp-weixin/components/address/address.wxss" beforeDir="false" afterPath="$PROJECT_DIR$/unpackage/dist/dev/mp-weixin/components/address/address.wxss" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/unpackage/dist/dev/mp-weixin/components/addressCard/index.js" beforeDir="false" afterPath="$PROJECT_DIR$/unpackage/dist/dev/mp-weixin/components/addressCard/index.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/unpackage/dist/dev/mp-weixin/pages/agentModel/applyAgent/applyAgent.js" beforeDir="false" afterPath="$PROJECT_DIR$/unpackage/dist/dev/mp-weixin/pages/agentModel/applyAgent/applyAgent.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/unpackage/dist/dev/mp-weixin/pages/agentModel/mySupplier/mySupplier.js" beforeDir="false" afterPath="$PROJECT_DIR$/unpackage/dist/dev/mp-weixin/pages/agentModel/mySupplier/mySupplier.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/unpackage/dist/dev/mp-weixin/pages/agentModel/mySupplier/mySupplier.wxss" beforeDir="false" afterPath="$PROJECT_DIR$/unpackage/dist/dev/mp-weixin/pages/agentModel/mySupplier/mySupplier.wxss" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/unpackage/dist/dev/mp-weixin/pages/analysisCheck/analysisCheck.js" beforeDir="false" afterPath="$PROJECT_DIR$/unpackage/dist/dev/mp-weixin/pages/analysisCheck/analysisCheck.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/unpackage/dist/dev/mp-weixin/pages/center/center.js" beforeDir="false" afterPath="$PROJECT_DIR$/unpackage/dist/dev/mp-weixin/pages/center/center.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/unpackage/dist/dev/mp-weixin/pages/center/center.wxml" beforeDir="false" afterPath="$PROJECT_DIR$/unpackage/dist/dev/mp-weixin/pages/center/center.wxml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/unpackage/dist/dev/mp-weixin/pages/center/page/eFaceAccount/eFaceAccount.js" beforeDir="false" afterPath="$PROJECT_DIR$/unpackage/dist/dev/mp-weixin/pages/center/page/eFaceAccount/eFaceAccount.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/unpackage/dist/dev/mp-weixin/pages/components/editExpress/editExpress.js" beforeDir="false" afterPath="$PROJECT_DIR$/unpackage/dist/dev/mp-weixin/pages/components/editExpress/editExpress.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/unpackage/dist/dev/mp-weixin/pages/components/editExpress/editExpress.wxml" beforeDir="false" afterPath="$PROJECT_DIR$/unpackage/dist/dev/mp-weixin/pages/components/editExpress/editExpress.wxml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/unpackage/dist/dev/mp-weixin/pages/components/moreOperations/moreOperations.js" beforeDir="false" afterPath="$PROJECT_DIR$/unpackage/dist/dev/mp-weixin/pages/components/moreOperations/moreOperations.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/unpackage/dist/dev/mp-weixin/pages/components/print/print.js" beforeDir="false" afterPath="$PROJECT_DIR$/unpackage/dist/dev/mp-weixin/pages/components/print/print.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/unpackage/dist/dev/mp-weixin/pages/fixReceive/index.js" beforeDir="false" afterPath="$PROJECT_DIR$/unpackage/dist/dev/mp-weixin/pages/fixReceive/index.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/unpackage/dist/dev/mp-weixin/pages/fixReceive/index.wxml" beforeDir="false" afterPath="$PROJECT_DIR$/unpackage/dist/dev/mp-weixin/pages/fixReceive/index.wxml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/unpackage/dist/dev/mp-weixin/pages/invitationPlaceOrder/index.js" beforeDir="false" afterPath="$PROJECT_DIR$/unpackage/dist/dev/mp-weixin/pages/invitationPlaceOrder/index.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/unpackage/dist/dev/mp-weixin/pages/invitationPlaceOrder/index.wxml" beforeDir="false" afterPath="$PROJECT_DIR$/unpackage/dist/dev/mp-weixin/pages/invitationPlaceOrder/index.wxml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/unpackage/dist/dev/mp-weixin/pages/my-problem/index.wxml" beforeDir="false" afterPath="$PROJECT_DIR$/unpackage/dist/dev/mp-weixin/pages/my-problem/index.wxml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/unpackage/dist/dev/mp-weixin/pages/newAddress/newAddress.js" beforeDir="false" afterPath="$PROJECT_DIR$/unpackage/dist/dev/mp-weixin/pages/newAddress/newAddress.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/unpackage/dist/dev/mp-weixin/pages/newAddress/newAddress.wxml" beforeDir="false" afterPath="$PROJECT_DIR$/unpackage/dist/dev/mp-weixin/pages/newAddress/newAddress.wxml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/unpackage/dist/dev/mp-weixin/pages/newOrder/newOrder.js" beforeDir="false" afterPath="$PROJECT_DIR$/unpackage/dist/dev/mp-weixin/pages/newOrder/newOrder.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/unpackage/dist/dev/mp-weixin/pages/newOrder/newOrder.wxml" beforeDir="false" afterPath="$PROJECT_DIR$/unpackage/dist/dev/mp-weixin/pages/newOrder/newOrder.wxml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/unpackage/dist/dev/mp-weixin/pages/orderToBus/orderToBus.js" beforeDir="false" afterPath="$PROJECT_DIR$/unpackage/dist/dev/mp-weixin/pages/orderToBus/orderToBus.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/unpackage/dist/dev/mp-weixin/pages/orderToBus/orderToBus.wxss" beforeDir="false" afterPath="$PROJECT_DIR$/unpackage/dist/dev/mp-weixin/pages/orderToBus/orderToBus.wxss" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/unpackage/dist/dev/mp-weixin/pages/realName/realName.js" beforeDir="false" afterPath="$PROJECT_DIR$/unpackage/dist/dev/mp-weixin/pages/realName/realName.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/unpackage/dist/dev/mp-weixin/pages/realName/realName.wxml" beforeDir="false" afterPath="$PROJECT_DIR$/unpackage/dist/dev/mp-weixin/pages/realName/realName.wxml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/unpackage/dist/dev/mp-weixin/pages/realName/realName.wxss" beforeDir="false" afterPath="$PROJECT_DIR$/unpackage/dist/dev/mp-weixin/pages/realName/realName.wxss" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/unpackage/dist/dev/mp-weixin/pages/receiveAddressBook/receiveAddressBook.js" beforeDir="false" afterPath="$PROJECT_DIR$/unpackage/dist/dev/mp-weixin/pages/receiveAddressBook/receiveAddressBook.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/unpackage/dist/dev/mp-weixin/pages/receiveAddressBook/receiveAddressBook.wxss" beforeDir="false" afterPath="$PROJECT_DIR$/unpackage/dist/dev/mp-weixin/pages/receiveAddressBook/receiveAddressBook.wxss" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/unpackage/dist/dev/mp-weixin/pages/setSendCode/setSendCode.js" beforeDir="false" afterPath="$PROJECT_DIR$/unpackage/dist/dev/mp-weixin/pages/setSendCode/setSendCode.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/unpackage/dist/dev/mp-weixin/pages/staffList/staffList.js" beforeDir="false" afterPath="$PROJECT_DIR$/unpackage/dist/dev/mp-weixin/pages/staffList/staffList.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/unpackage/dist/dev/mp-weixin/pages/staffList/staffList.wxss" beforeDir="false" afterPath="$PROJECT_DIR$/unpackage/dist/dev/mp-weixin/pages/staffList/staffList.wxss" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/unpackage/dist/dev/mp-weixin/pages/userInfo/userInfo.js" beforeDir="false" afterPath="$PROJECT_DIR$/unpackage/dist/dev/mp-weixin/pages/userInfo/userInfo.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/unpackage/dist/dev/mp-weixin/pages/userInfo/userInfo.wxml" beforeDir="false" afterPath="$PROJECT_DIR$/unpackage/dist/dev/mp-weixin/pages/userInfo/userInfo.wxml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/unpackage/dist/dev/mp-weixin/pages/wechatSalesmen/pages/myGoods/myGoods.js" beforeDir="false" afterPath="$PROJECT_DIR$/unpackage/dist/dev/mp-weixin/pages/wechatSalesmen/pages/myGoods/myGoods.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/unpackage/dist/dev/mp-weixin/pages/wechatSalesmen/pages/myGoods/myGoods.wxml" beforeDir="false" afterPath="$PROJECT_DIR$/unpackage/dist/dev/mp-weixin/pages/wechatSalesmen/pages/myGoods/myGoods.wxml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/unpackage/dist/dev/mp-weixin/pages/wechatSalesmen/pages/viewShare/viewShare.js" beforeDir="false" afterPath="$PROJECT_DIR$/unpackage/dist/dev/mp-weixin/pages/wechatSalesmen/pages/viewShare/viewShare.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/pages/printedDetail/printedDetail.vue" beforeDir="false" afterPath="$PROJECT_DIR$/pages/printedDetail/printedDetail.vue" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/pages/printingDetail/printingDetail.vue" beforeDir="false" afterPath="$PROJECT_DIR$/pages/printingDetail/printingDetail.vue" afterDir="false" />
     </list>
     <ignored path="$PROJECT_DIR$/.tmp/" />
     <ignored path="$PROJECT_DIR$/temp/" />
@@ -166,6 +86,7 @@
       <option name="presentableId" value="Default" />
       <updated>1647855594734</updated>
       <workItem from="1647855597800" duration="5243000" />
+      <workItem from="1648177551013" duration="1999000" />
     </task>
     <task id="LOCAL-00001" summary="feat: 初始化上传">
       <created>1647856522933</created>
@@ -188,22 +109,25 @@
       <option name="project" value="LOCAL" />
       <updated>1648026780632</updated>
     </task>
-    <option name="localTasksCounter" value="4" />
+    <task id="LOCAL-00004" summary="feat: 初始化上传">
+      <created>1648177762131</created>
+      <option name="number" value="00004" />
+      <option name="presentableId" value="LOCAL-00004" />
+      <option name="project" value="LOCAL" />
+      <updated>1648177762131</updated>
+    </task>
+    <option name="localTasksCounter" value="5" />
     <servers />
   </component>
   <component name="TimeTrackingManager">
-    <option name="totallyTimeSpent" value="5243000" />
+    <option name="totallyTimeSpent" value="7242000" />
   </component>
   <component name="ToolWindowManager">
     <frame x="-8" y="-8" width="1936" height="1056" extended-state="6" />
     <layout>
-      <window_info id="Favorites" side_tool="true" />
       <window_info active="true" content_ui="combo" id="Project" order="0" visible="true" weight="0.24973656" />
       <window_info id="Structure" order="1" side_tool="true" weight="0.25" />
-      <window_info anchor="bottom" id="Docker" show_stripe_button="false" />
-      <window_info anchor="bottom" id="Version Control" />
-      <window_info anchor="bottom" id="Terminal" />
-      <window_info anchor="bottom" id="Event Log" side_tool="true" />
+      <window_info id="Favorites" order="2" side_tool="true" />
       <window_info anchor="bottom" id="Message" order="0" />
       <window_info anchor="bottom" id="Find" order="1" />
       <window_info anchor="bottom" id="Run" order="2" />
@@ -211,6 +135,10 @@
       <window_info anchor="bottom" id="Cvs" order="4" weight="0.25" />
       <window_info anchor="bottom" id="Inspection" order="5" weight="0.4" />
       <window_info anchor="bottom" id="TODO" order="6" />
+      <window_info anchor="bottom" id="Docker" order="7" show_stripe_button="false" />
+      <window_info anchor="bottom" id="Version Control" order="8" />
+      <window_info anchor="bottom" id="Terminal" order="9" />
+      <window_info anchor="bottom" id="Event Log" order="10" side_tool="true" />
       <window_info anchor="right" id="Commander" internal_type="SLIDING" order="0" type="SLIDING" weight="0.4" />
       <window_info anchor="right" id="Ant Build" order="1" weight="0.25" />
       <window_info anchor="right" content_ui="combo" id="Hierarchy" order="2" weight="0.25" />

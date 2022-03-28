@@ -516,7 +516,7 @@ export default {
             }
 
             uni.navigateTo({
-                url: '/pages/wechatSalesmen/pages/myGoods/myGoods?whereFrom=invitation'
+                url: '/pagesPackage/wechatSalesmen/pages/myGoods/myGoods?whereFrom=invitation'
             });
         },
 

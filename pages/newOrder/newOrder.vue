@@ -606,7 +606,7 @@ export default {
         // 选择供货商
         selectSupplier: function () {
             uni.navigateTo({
-                url: `/pages/agentModel/mySupplier/mySupplier`
+                url: `/pagesPackage/agentModel/mySupplier/mySupplier`
             });
         },
 
@@ -787,7 +787,7 @@ export default {
         printSelect: function () {
             // 进入打印机管理页面
             uni.navigateTo({
-                url: `/pages/center/page/printerManagement/printerManagement?from=newOrder`
+                url: `/pagesPackage/center/page/printerManagement/printerManagement?from=newOrder`
             });
         },
 
@@ -797,7 +797,7 @@ export default {
         numberSelect: function () {
             // 进入电子面单账号管理页面
             uni.navigateTo({
-                url: `/pages/center/page/eFaceAccount/eFaceAccount?from=newOrder`
+                url: `/pagesPackage/center/page/eFaceAccount/eFaceAccount?from=newOrder`
             });
         },
 

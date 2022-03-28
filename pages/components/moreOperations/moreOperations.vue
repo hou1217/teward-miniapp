@@ -262,7 +262,7 @@ export default {
                 detail: true
             });
             uni.navigateTo({
-                url: `/pages/agentModel/mySupplier/mySupplier`
+                url: `/pagesPackage/agentModel/mySupplier/mySupplier`
             });
         },
 
@@ -670,7 +670,7 @@ export default {
                                 success: (res) => {
                                     if (res.confirm) {
                                         uni.navigateTo({
-                                            url: '/pages/center/page/eFaceAccount/eFaceAccount'
+                                            url: '/pagesPackage/center/page/eFaceAccount/eFaceAccount'
                                         });
                                     }
                                 }

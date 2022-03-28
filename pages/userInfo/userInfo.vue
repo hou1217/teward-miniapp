@@ -3,7 +3,7 @@
         <view class="header">
             <image class="bg" src="/static/pages/images/staff-bg.png" />
             <view class="info">
-                <open-data class="avatar" type="userAvatarUrl" default-avatar="/pages/images/icon_center_avatar@3x.png"></open-data>
+                <open-data class="avatar" type="userAvatarUrl" default-avatar="/static/pages/images/icon_center_avatar@3x.png"></open-data>
                 <open-data class="name" type="userNickName" :default-text="$store.getters.userInfo.nickName"></open-data>
             </view>
         </view>
@@ -214,7 +214,7 @@ export default {
          */
         showIdentify() {
             uni.navigateTo({
-                url: '/pages/center/page/identity/identity'
+                url: '/pagesPackage/center/page/identity/identity'
             });
         }
     }
