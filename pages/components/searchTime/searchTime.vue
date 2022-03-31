@@ -32,6 +32,7 @@
                             :adjust-position="false"
                             :placeholder="normal"
                             :focus="focus"
+							v-model.trim="searchValue"
                             confirm-type="search"
                             placeholder-class="placeholder24"
                             @input="onInput"
@@ -962,7 +963,6 @@ export default {
         // 输入搜索信息
         onInput: function (e) {
             this.setData({
-                searchValue: e.detail.value,
                 isSearch: e.detail.value ? true : false
             });
         },

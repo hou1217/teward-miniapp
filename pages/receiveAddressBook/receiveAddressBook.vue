@@ -1,7 +1,7 @@
 <template>
     <block>
         <!-- 顶部搜索栏 -->
-        <search-bar id="search-bar" @search="searchAddressBook" @cancel="searchAddressBook" :value="nameOrMobileOrAddress" />
+        <search-bar id="search-bar" class="search-bar" @search="searchAddressBook" @cancel="searchAddressBook" :value="nameOrMobileOrAddress" />
 
         <view class="container pb100">
             <!-- 空白展示视图 -->
@@ -57,22 +57,22 @@
         </view>
 
         <!-- 同步地址薄验证弹框 -->
-        <van-popup :show="syncAddressVisible" custom-class="sync-popup">
+        <van-popup :show="syncAddressVisible" customClass="sync-popup" custom-class="sync-popup">
             <view class="sync-popup-content">
                 <text class="title">同步地址簿</text>
                 <view class="cell">
                     <image src="/static/pages/images/mobile.png" />
-                    <input type="number" :value="mobile" placeholder="请输入手机号" placeholder-style="color: #999; font-size: 30rpx;" @input="onMobileInput" />
+                    <input type="number" v-model="mobile" placeholder="请输入手机号" placeholder-style="color: #999; font-size: 30rpx;"/>
                     <i-icon v-if="mobile" type="delete_fill" :size="46" color="#d9d9d9" @tap.native.stop.prevent="onClear" />
                 </view>
                 <view class="cell">
                     <image src="/static/pages/images/captcha.png" />
-                    <input :value="captchaCode" maxlength="6" placeholder="请输入图片验证码" placeholder-style="color: #999; font-size: 30rpx;" @input="onCaptchaCodeInput" />
+                    <input v-model="captchaCode" maxlength="6" placeholder="请输入图片验证码" placeholder-style="color: #999; font-size: 30rpx;"/>
                     <image :src="codeImage" class="codeImage" @tap="changeCodeImage"></image>
                 </view>
                 <view class="cell">
                     <image src="/static/pages/images/captcha.png" />
-                    <input type="number" :value="captcha" maxlength="6" placeholder="请输入验证码" placeholder-style="color: #999; font-size: 30rpx;" @input="onCaptchaInput" />
+                    <input type="number" v-model="captcha" maxlength="6" placeholder="请输入验证码" placeholder-style="color: #999; font-size: 30rpx;"/>
                     <view v-if="canGetCaptcha" class="captcha" @tap.stop.prevent="getCaptcha">获取验证码</view>
                     <view v-else class="captcha disable">{{ clock }}s</view>
                 </view>
@@ -985,10 +985,10 @@ export default {
     }
 };
 </script>
-<style scoped>
+<style>
 /* views/receiveAddressBook/receiveAddressBook.wxss */
 
-#search-bar {
+.search-bar {
     position: fixed;
     top: 0;
     left: 0;

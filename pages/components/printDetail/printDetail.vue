@@ -1,21 +1,21 @@
 <template>
-    <view class="container">
+    <view class="container" v-if="JSON.stringify(orderInfo) !== '{}'">
         <view class="content_box">
             <image class="img" src="/static/pages/images/ji.png"></image>
             <view class="content">
-                <text class="name">{{ orderInfo.sendMan }}</text>
-                <text class="mobile">{{ orderInfo.sendMobile ? orderInfo.sendMobile : orderInfo.sendPhone }}</text>
-                <view class="area">{{ orderInfo.sendProvince }}-{{ orderInfo.sendCity }}-{{ orderInfo.sendCounty }}</view>
-                <view class="addr">{{ orderInfo.sendAddress }}</view>
+                <text class="name" v-cloak>{{ orderInfo.sendMan }}</text>
+                <text class="mobile" v-cloak>{{ orderInfo.sendMobile ? orderInfo.sendMobile : orderInfo.sendPhone }}</text>
+                <view class="area" v-if="orderInfo.sendProvince" v-cloak>{{ orderInfo.sendProvince }}-{{ orderInfo.sendCity }}-{{ orderInfo.sendCounty }}</view>
+                <view class="addr" v-cloak>{{ orderInfo.sendAddress }}</view>
             </view>
         </view>
         <view class="content_box">
             <image class="img" src="/static/pages/images/shou.png"></image>
             <view class="content">
-                <text class="name">{{ orderInfo.recMan }}</text>
-                <text class="mobile">{{ orderInfo.recMobile ? orderInfo.recMobile : orderInfo.recPhone }}</text>
-                <view class="area">{{ orderInfo.recProvince }}-{{ orderInfo.recCity }}-{{ orderInfo.recCounty }}</view>
-                <view class="addr">{{ orderInfo.recAddress }}</view>
+                <text class="name" v-cloak>{{ orderInfo.recMan }}</text>
+                <text class="mobile" v-cloak>{{ orderInfo.recMobile ? orderInfo.recMobile : orderInfo.recPhone }}</text>
+                <view class="area" v-if="orderInfo.recProvince" v-cloak>{{ orderInfo.recProvince }}-{{ orderInfo.recCity }}-{{ orderInfo.recCounty }}</view>
+                <view class="addr" v-cloak>{{ orderInfo.recAddress }}</view>
             </view>
         </view>
         <view class="content_box1">

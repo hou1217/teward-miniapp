@@ -94,15 +94,21 @@ export default {
                 visible: false
             });
         },
+		onHidePopover: function () {
+		    this.setData({
+		        visible: false
+		    });
+		},
         // 获取所有子元素
         getItems: function () {
-            return this.getRelationNodes('./popover-item');
+            // return this.getRelationNodes('./popover-item');
+			return this.$parent.$refs.popoverItemRef
         },
 
         // 获取所有子元素的总高度
         getItemsHeight() {
             return this.getItems()
-                .map((item) => item.data.height)
+                .map((item) => item.height)
                 .reduce((a, b) => a + b, 0);
         }
     }

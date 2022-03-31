@@ -513,6 +513,17 @@ export default {
 					console.log(this.receive)
 				})
 			}
+			if(currPage.data.send == undefined || currPage.data.send == ''){
+				
+			}else{
+			
+				// console.log(this.send)
+				this.$nextTick(() => {
+					this.$set(this, 'send', currPage.data.send)
+					// this.send = currPage.data.send
+					console.log(this.send)
+				})
+			}
 		    if(currPage.data.faceAccount == undefined || currPage.data.faceAccount == ''){
 				
 		    }else{
@@ -566,7 +577,7 @@ export default {
             if (!app.globalData.store.getters.mobile || !app.globalData.store.getters.userInfo) {
                 return;
             }
-			this.send = uni.getStorageSync('invitationOrderSend');
+			// this.send = uni.getStorageSync('invitationOrderSend');
 			// this.$nextTick(function(){
 			// 	this.receive = uni.getStorageSync('newOrderRecieve') || this.receive;
 			// 	console.log(this.receive)
@@ -1243,7 +1254,7 @@ export default {
                                             });
                                         } else if (res.cancel) {
                                             uni.navigateTo({
-                                                url: '../center/page/printerManagement/printerManagement?from=newOrder'
+                                                url: '/pagesPackage/center/page/printerManagement/printerManagement?from=newOrder'
                                             });
                                         }
                                     }
@@ -1754,7 +1765,7 @@ export default {
                                     //
                                 } else if (res.cancel) {
                                     uni.navigateTo({
-                                        url: '/pages/center/page/printerManagement/printerManagement?from=newOrder'
+                                        url: '/pagesPackage/center/page/printerManagement/printerManagement?from=newOrder'
                                     });
                                 }
                             }

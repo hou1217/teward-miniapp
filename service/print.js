@@ -457,7 +457,7 @@ export default {
                                             //
                                         } else if (res.cancel) {
                                             uni.navigateTo({
-                                                url: '/pages/center/page/printerManagement/printerManagement'
+                                                url: '/pagesPackage/center/page/printerManagement/printerManagement'
                                             });
                                         }
                                     }

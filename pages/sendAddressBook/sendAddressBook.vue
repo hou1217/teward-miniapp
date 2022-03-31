@@ -497,6 +497,7 @@ export default {
                     ['address.sendCounty']: item.district,
                     ['address.sendAddress']: item.address
                 });
+				console.log(lastPage.data.address)
             } else if (this.mode === 5) {
                 lastPage.setData({
                     setStatus: true,

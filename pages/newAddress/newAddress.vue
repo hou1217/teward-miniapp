@@ -69,13 +69,14 @@
                 <view class="full-address">
                     <view>
                         <text v-if="address.address || addressLabel" class="float-label">详细地址</text>
-                        <input
+                        <textarea
                             placeholder="详细地址"
                             :value="address.address"
                             maxlength="50"
                             placeholder-class="input-place-holder"
                             @input="listenAddress"
                             type="text"
+							style="height: 120rpx !important;"
                             confirm-type="done"
                         />
                     </view>
@@ -994,13 +995,22 @@ export default {
 				uni.setStorageSync('newOrderRecieve', receive)
             } else {
                 let lastReceive = lastPage.data.receive;
-                lastReceive[this.index] = {
-                    ...this.address,
-                    goodsType: lastReceive.goodsType || '生活用品',
-                    packageCount: lastReceive.packageCount || 1,
-                    weight: lastReceive.weight || 1,
-                    remark: lastReceive.remark || ''
-                };
+				lastPage.setData({
+				  ['receive[' + this.index + ']']: {
+				    ...this.address,
+				    goodsType: lastReceive.goodsType || '生活用品',
+				    packageCount: lastReceive.packageCount || 1,
+				    weight: lastReceive.weight || 1,
+				    remark: lastReceive.remark || '',
+				  }
+				})
+                // lastReceive[this.index] = {
+                //     ...this.address,
+                //     goodsType: lastReceive.goodsType || '生活用品',
+                //     packageCount: lastReceive.packageCount || 1,
+                //     weight: lastReceive.weight || 1,
+                //     remark: lastReceive.remark || ''
+                // };
 				uni.setStorageSync('newOrderRecieve', lastReceive)
             }
 
@@ -1494,7 +1504,7 @@ export default {
 
 .full-address {
     width: 100%;
-    height: 110rpx;
+    height: 160rpx;
     background: #fff;
     box-sizing: border-box;
     display: flex;

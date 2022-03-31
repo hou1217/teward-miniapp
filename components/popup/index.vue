@@ -1,7 +1,7 @@
 <template>
     <block>
         <view v-if="overlay" :class="'overlay-class van-popup__overlay ' + (show ? 'van-popup--show' : '')" :style="overlayStyle" @tap="onClickOverlay" />
-        <view :class="'custom-class van-popup ' + (position ? 'van-popup--' + position : '') + ' ' + (show ? 'van-popup--show' : '')">
+        <view :class="'custom-class van-popup ' + (customClass ? customClass : '') + (position ? ' van-popup--' + position : '') + ' ' + (show ? 'van-popup--show' : '')">
             <slot />
         </view>
     </block>
@@ -13,8 +13,15 @@ export default {
         return {};
     },
     externalClasses: ['custom-class', 'overlay-class'],
+	/**
+	 * 生命周期函数，可以为函数，或一个在 methods 段中定义的方法名
+	 */
+	beforeMount: function () {
+	    console.log(this.customClass)
+	},
     props: {
         show: Boolean,
+		customClass: String,
         overlayStyle: String,
         overlay: {
             type: Boolean,
@@ -40,7 +47,7 @@ export default {
     }
 };
 </script>
-<style>
+<style scoped>
 .van-popup {
     top: 40%;
     left: 50%;

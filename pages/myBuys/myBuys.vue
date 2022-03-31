@@ -126,7 +126,7 @@ export default {
 			title: '我的购买'
 		});
 		this.setData({
-			isLogin: !app.globalData.store.getters.userInfo ? true : app.globalData.store.getters.mobile ? false : true
+			isLogin: !app.globalData.store.getters.userInfo ? true : !app.globalData.store.getters.mobile ? true : false
 		});
 	},
 	onShow: function() {
