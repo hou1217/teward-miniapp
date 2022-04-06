@@ -561,7 +561,7 @@ class BleUtil {
                                         console.log('连接蓝牙连接成功'); // 保存连接信息到全局变量中
 
                                         const userLastPrinter = { ...printer, deviceLabel: printer.deviceLabel || printer.name, deviceId: printer.deviceId, flag: 0 };
-                                        app.store.setState({
+                                        app.globalData.store.dispatch('setState', {
                                             connectedPrinter: printer,
                                             userLastPrinter: userLastPrinter
                                         });
@@ -641,7 +641,7 @@ class BleUtil {
 
                 if (connectedPrinter) {
                     app.globalData.foundPrinters.push(connectedPrinter);
-                    app.store.setState({
+                    app.globalData.store.dispatch('setState',{
                         connectedPrinter: null
                     });
                 }

@@ -283,9 +283,6 @@ export default {
      * 生命周期函数--监听页面显示
      */
     onShow: function () {
-		console.log(app.globalData.store.getters)
-		console.log(app.globalData.store.getters.connectedPrinter)
-		console.log(this.state)
         this.onShowClone3389();
     },
     /**
@@ -543,6 +540,10 @@ export default {
                     userLastPrinter: printer,
                     connectedPrinter: printer
                 });
+				this.state = {
+				    userLastPrinter: app.globalData.store.getters.userLastPrinter,
+				    connectedPrinter: app.globalData.store.getters.connectedPrinter
+				}
                 uni.setStorageSync('userLastPrinter', printer);
                 return;
             } // 当前连接设备

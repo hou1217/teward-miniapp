@@ -22,8 +22,7 @@
                         confirm-type="search"
                         placeholder="请输入运单号快速查找"
                         @blur="billCodeBlur"
-                        @input="bindBillCodeValue"
-                        :value="billCode"
+                        v-model.trim="billCode"
                     />
                 </view>
                 <view class="searchType" v-if="!isSearch">

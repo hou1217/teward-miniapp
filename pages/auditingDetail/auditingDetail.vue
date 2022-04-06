@@ -1,5 +1,5 @@
 <template>
-    <block>
+    <block v-if="statusCode !== null">
         <view v-if="statusCode === 1">
             <view class="staff-info">
                 <image class="staff-bg" src="/static/pages/images/staff-bg.png" />
@@ -122,7 +122,7 @@ export default {
             /**
              * 0-等待通过（申请中），1-申请成功（已合作），2-终止合作，3-申请失败
              */
-            statusCode: 0,
+            statusCode: null,
             reason: '',
             staffCode: '',
             staffName: '',

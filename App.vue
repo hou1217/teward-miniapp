@@ -488,4 +488,5 @@ button.open_type {
 	height: 16rpx;
 	border: 2rpx solid #ccc;
 }
+
 </style>

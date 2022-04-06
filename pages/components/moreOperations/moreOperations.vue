@@ -69,7 +69,7 @@
         </view>
 
         <!-- 快递员弹窗 -->
-        <van-popup :show="courierVisible" custom-class="popup" position="bottom" @touchmove.native.stop.prevent="touchmove" @close="closeCourier" @click-overlay="closeCourier">
+        <van-popup :show="courierVisible" customClass="popup" custom-class="popup" position="bottom" @touchmove.native.stop.prevent="touchmove" @close="closeCourier" @click-overlay="closeCourier">
             <view class="PrinterTotol">
                 <text :data-item="item" @tap.stop.prevent="onSelectedCourierlist" v-for="(item, index) in staff" :key="index">{{ item.staffName }}</text>
             </view>
@@ -1141,10 +1141,6 @@ export default {
     width: 100%;
     height: 100%;
     background-color: rgba(0, 0, 0, 0.5);
-}
-
-.popup {
-    background: rgba(0, 0, 0, 0) !important;
 }
 
 .PrinterTotol {

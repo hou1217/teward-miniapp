@@ -27,7 +27,7 @@
                     <i-icon type="enter" :size="30" color="#999" class="enter" />
                 </view>
             </i-cell>
-            <i-cell title="我的身份" url="/pages/center/page/identity/identity" isLink>
+            <i-cell title="我的身份" url="/pagesPackage/center/page/identity/identity" isLink>
                 <view slot="footer">
                     <text :class="'identify ' + (identify ? 'black-sub' : 'gray')">{{ identify ? identify : '未设置' }}</text>
                     <i-icon type="enter" :size="30" color="#999" class="enter" />

@@ -60,7 +60,9 @@ export default {
     -webkit-transform: translate3d(-50%, -50%, 0);
     transform: translate3d(-50%, -50%, 0);
 }
-
+.popup {
+    background: rgba(0, 0, 0, 0) !important;
+}
 .van-popup,
 .van-popup__overlay {
     display: none;
@@ -88,6 +90,11 @@ export default {
     transform: translate3d(-50%, 0, 0);
     -webkit-animation-name: van-popup-top;
     animation-name: van-popup-top;
+}
+.sync-popup {
+    width: 560rpx;
+    border-radius: 8px;
+    top: calc(50% - 220rpx) !important;
 }
 
 .van-popup--right {

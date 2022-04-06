@@ -985,7 +985,7 @@ export default {
     }
 };
 </script>
-<style>
+<style scoped>
 /* views/receiveAddressBook/receiveAddressBook.wxss */
 
 .search-bar {

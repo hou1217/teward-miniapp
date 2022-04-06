@@ -41,9 +41,9 @@ export const wayBillUrl = {
     mock: 'http://yapi.dev.ztosys.com/mock/2334'
 }[ENV];
 export const uploadUrl = {
-    dev: 'http://10.9.15.39:8082',
+    dev: 'https://keeper.zto.com',
     pro: 'https://keeper.zto.com',
-    test: 'http://10.9.15.39:8082',
+    test: 'https://keeper.zto.com',
     mock: 'http://yapi.dev.ztosys.com/mock/2334'
 }[ENV]; //广告中心接口域名
 

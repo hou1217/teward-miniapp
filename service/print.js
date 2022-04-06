@@ -279,7 +279,7 @@ export default {
                 let printer = connectedDevices.devices[0];
                 let userLastPrinter =app.globalData.store.getters.userLastPrinter;
                 userLastPrinter['name'] = printer && printer.name;
-                app.store.setState({
+                 app.globalData.store.dispatch('setState', {
                     userLastPrinter: userLastPrinter
                 });
                 uni.setStorageSync('userLastPrinter', userLastPrinter);

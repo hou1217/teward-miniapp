@@ -159,7 +159,7 @@
 						<view class="value">
 							<view class="stepper" v-if="!typelook">
 								<text :class="minWeightStatus" @tap="bindMinus" data-type="weight">-</text>
-								<input placeholder="请输入" placeholder-class="remark-placeholder" type="digit" maxlength="6" :value="address.weight / 1000" @blur="onBlurWeight" />
+								<input placeholder="请输入" placeholder-class="remark-placeholder" type="digit" maxlength="6" :value="changeAddress.weight / 1000" @blur="onBlurWeight" />
 								<text :class="maxWeightStatus" @tap="bindPlus" data-type="weight">+</text>
 							</view>
 							<text style="width: 30rpx">kg</text>
@@ -174,7 +174,7 @@
 							placeholder-class="remark-placeholder"
 							type="digit"
 							maxlength="7"
-							:value="address.collectionMoney || ''"
+							:value="changeAddress.collectionMoney || ''"
 							@blur="onBlurCod"
 							@input="onInputCod"
 						/>
@@ -299,7 +299,8 @@ export default {
 			maxWeightStatus: '',
 			nameLabel: '',
 			addressLabel: '',
-			typelook: ''
+			typelook: '',
+			changeAddress: {}
 		};
 	},
 	/**
@@ -320,6 +321,7 @@ export default {
 			this.$nextTick(() => {
 				// this.$set(this, 'address', currPage.data.address)
 				this.address = currPage.data.address;
+				this.changeAddress = currPage.data.address;
 				console.log(this.address);
 			});
 		}
@@ -340,7 +342,8 @@ export default {
 						region: address.recProvince && address.recCity && address.recCounty ? `${address.recProvince}-${address.recCity}-${address.recCounty}` : '请选择省-市-区'
 					});
 					this.setData({
-						'address.weight': this.address.weight > 0 ? this.address.weight : 1000
+						'address.weight': this.address.weight > 0 ? parseFloat(this.address.weight) : 1000,
+						'address.collectionMoney': this.address.collectionMoney ? this.address.collectionMoney : null
 					});
 				}
 			} catch (err) {
@@ -534,7 +537,7 @@ export default {
 			if (currentGoodsType === -1) {
 				currentGoodsType = 5;
 			}
-
+			this.changeAddress = {...this.address}
 			this.setData({
 				currentGoodsType: currentGoodsType,
 				goodsVisible: true
@@ -543,6 +546,8 @@ export default {
 
 		// 关闭物品信息弹窗
 		closeGoods() {
+			console.log(this.address)
+			console.log(this.changeAddress)
 			this.setData({
 				goodsVisible: false
 			});
@@ -551,7 +556,7 @@ export default {
 		// 包裹件数，重量减
 		bindMinus(e) {
 			var type = e.currentTarget.dataset.type;
-			var nums = this.address.weight / 1000;
+			var nums = this.changeAddress.weight / 1000;
 
 			if (nums > 1) {
 				nums--;
@@ -565,7 +570,7 @@ export default {
 		// 包裹件数,重量加
 		bindPlus(e) {
 			var type = e.currentTarget.dataset.type;
-			var nums = this.address.weight / 1000;
+			var nums = this.changeAddress.weight / 1000;
 
 			if (nums < 100) {
 				nums++;
@@ -591,12 +596,13 @@ export default {
 					nums = 100;
 					maxStatus = 'disabled';
 				}
-
-				this.setData({
-					['address.weight']: nums * 1000,
-					minWeightStatus: minStatus,
-					maxWeightStatus: maxStatus
-				});
+				this.$nextTick(() => {
+					this.setData({
+						['changeAddress.weight']: nums * 1000,
+						minWeightStatus: minStatus,
+						maxWeightStatus: maxStatus
+					});
+				})
 			}
 		},
 
@@ -621,7 +627,7 @@ export default {
 			}
 
 			this.setData({
-				['address.weight']: weight * 1000 || 1000
+				['changeAddress.weight']: weight * 1000 || 1000
 			});
 		},
 
@@ -662,13 +668,13 @@ export default {
 			}
 
 			this.setData({
-				['address.collectionMoney']: cod || null
+				['changeAddress.collectionMoney']: cod || null
 			});
 		},
 
 		onBlurOtherGoodsType(e) {
 			this.setData({
-				['address.title']: e.detail.value
+				['changeAddress.title']: e.detail.value
 			});
 		},
 
@@ -676,15 +682,15 @@ export default {
 			const index = e.currentTarget.dataset.index;
 			this.setData({
 				currentGoodsType: index,
-				['address.title']: index === 5 ? '' : this.goodsTypeList[index],
+				['changeAddress.title']: index === 5 ? '' : this.goodsTypeList[index],
 				otherGoodsTypeFocus: true
 			});
 		},
 
 		// 物品信息提交
 		onConfirm() {
-			const weight = this.address.weight / 1000;
-			const cod = this.address.collectionMoney;
+			const weight = this.changeAddress.weight / 1000;
+			const cod = this.changeAddress.collectionMoney;
 			const goodsType = this.currentGoodsType;
 
 			if (weight == null || weight <= 0 || weight > 100) {
@@ -705,7 +711,7 @@ export default {
 				return;
 			}
 
-			if (goodsType === 5 && isBlank(this.address.title)) {
+			if (goodsType === 5 && isBlank(this.changeAddress.title)) {
 				uni.showToast({
 					title: '物品类型不能为空',
 					icon: 'none',
@@ -713,7 +719,12 @@ export default {
 				});
 				return;
 			}
-
+			console.log(this.address)
+			console.log(this.changeAddress)
+			this.setData({
+				address: this.changeAddress
+			})
+			console.log(this.address)
 			this.closeGoods();
 		},
 

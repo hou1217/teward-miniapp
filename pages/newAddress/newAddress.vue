@@ -84,18 +84,18 @@
                 <!-- 详细地址 -->
 
                 <!-- 水平居右分割线 -->
-                <view class="horizontal-line" v-if="mode === 1 || mode === 2 || mode === 3 || mode === 4 || mode === 6"></view>
+                <view class="horizontal-line" v-if="mode == 1 || mode == 2 || mode == 3 || mode == 4 || mode == 6"></view>
                 <!-- 水平居右分割线 -->
 
                 <!-- 是否保存到地址簿 -->
                 <view
                     class="save-address"
                     :style="'justify-content: ' + (!isLogin ? 'flex-end' : 'space-between')"
-                    v-if="mode === 1 || mode === 2 || mode === 3 || mode === 4 || mode === 6"
+                    v-if="mode == 1 || mode == 2 || mode == 3 || mode == 4 || mode == 6"
                 >
                     <view @tap="changeSaveAddressStatus" v-if="isLogin">
                         <radio :checked="saveAddress" color="#3b95fa" style="transform: scale(0.6)"></radio>
-                        <text>{{ (mode === 1 && !isFirst) || mode === 2 || mode === 3 ? '保存到地址簿' : '设为默认寄件人' }}</text>
+                        <text>{{ (mode == 1 && !isFirst) || mode == 2 || mode == 3 ? '保存到地址簿' : '设为默认寄件人' }}</text>
                     </view>
                     <text class="clear-data" @tap="clearData">清空当前信息</text>
                 </view>
@@ -327,6 +327,7 @@ export default {
             },
             () => {
                 const mode = this.mode;
+				console.log(this.mode)
                 const address = this.address; // 设置标题
 
                 switch (mode) {
@@ -418,8 +419,9 @@ export default {
     onShow: function () {
         this.validateCanConfirm();
         this.setData({
-			isLogin: !app.globalData.store.getters.userInfo ? true : app.globalData.store.getters.mobile ? false : true
+			isLogin: !app.globalData.store.getters.userInfo ? false : app.globalData.store.getters.mobile ? true : false
         });
+		console.log(this.isLogin)
     },
     methods: {
         /**

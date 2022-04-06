@@ -32,7 +32,7 @@
                         <view>{{ currentBill.staffName }} ( {{ currentBill.staffCode }} )</view>
                         <image class="image_arrow" src="/static/pages/images/arrow_down.png"></image>
                     </view>
-                    <view v-if="priceSetted !== false" class="price-list" @tap="toPriceList">
+                    <view v-if="priceSetted === true" class="price-list" @tap="toPriceList">
                         价格表
                         <text class="text">></text>
                     </view>

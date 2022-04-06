@@ -507,6 +507,7 @@ export default {
 			}else{
 
 				// console.log(this.receive)
+				this.receive = currPage.data.receive
 				this.$nextTick(() => {
 					this.$set(this, 'receive', currPage.data.receive)
 					// this.receive = currPage.data.receive

@@ -242,15 +242,15 @@ var mtjwxsdk = (function (e) {
             O ||
             (O = new Promise(function (t) {
                 var e = N.system.system.match(/^iOS (\d+)/i);
-                if (e && 13 < +e[1]) return t('');
-                b.getClipboardData({
-                    success: function (e) {
-                        t(e.data);
-                    },
-                    fail: function () {
-                        t();
-                    }
-                });
+                // if (e && 13 < +e[1]) return t('');
+                // b.getClipboardData({
+                //     success: function (e) {
+                //         t(e.data);
+                //     },
+                //     fail: function () {
+                //         t();
+                //     }
+                // });
             }).then(function (e) {
                 if (!A.disableCircling && 36 === e.length) {
                     var t = e.match(/^mtj_(\w{8})(\w{4})(\w{4})(\w{4})(\w{12})$/);
