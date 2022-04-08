@@ -3,18 +3,18 @@
         <view class="main" @touchend="_cutTouchEnd" @touchstart="_cutTouchStart" @touchmove="_cutTouchMove" @tap="_click">
             <view class="content">
                 <view
-                    :class="'content_top bg_gray ' + (_flag_bright ? '' : 'bg_black')"
-                    :style="'height:' + cut_top + 'px;transition-property:' + (_cut_animation ? '' : 'background')"
+                    :class="'content_top bg_gray ' + (flag_bright ? '' : 'bg_black')"
+                    :style="'height:' + cut_top + 'px;transition-property:' + (cut_animation ? '' : 'background')"
                 ></view>
                 <view class="content_middle" :style="'height:' + height + 'px;'">
                     <view
-                        :class="'content_middle_left bg_gray ' + (_flag_bright ? '' : 'bg_black')"
-                        :style="'width:' + cut_left + 'px;transition-property:' + (_cut_animation ? '' : 'background')"
+                        :class="'content_middle_left bg_gray ' + (flag_bright ? '' : 'bg_black')"
+                        :style="'width:' + cut_left + 'px;transition-property:' + (cut_animation ? '' : 'background')"
                     ></view>
                     <view
                         @touchstart.stop.prevent="_cutStart"
                         class="content_middle_middle"
-                        :style="'width:' + width + 'px;height:' + height + 'px;transition-duration: .3s;transition-property:' + (_cut_animation ? '' : 'background') + ';'"
+                        :style="'width:' + width + 'px;height:' + height + 'px;transition-duration: .3s;transition-property:' + (cut_animation ? '' : 'background') + ';'"
                     >
                         <view class="border border-top-left"></view>
                         <view class="border border-top-right"></view>
@@ -25,9 +25,9 @@
                         <view class="border border-left-bottom"></view>
                         <view class="border border-left-top"></view>
                     </view>
-                    <view :class="'content_middle_right bg_gray ' + (_flag_bright ? '' : 'bg_black')" :style="'transition-property:' + (_cut_animation ? '' : 'background')"></view>
+                    <view :class="'content_middle_right bg_gray ' + (flag_bright ? '' : 'bg_black')" :style="'transition-property:' + (cut_animation ? '' : 'background')"></view>
                 </view>
-                <view :class="'content_bottom bg_gray ' + (_flag_bright ? '' : 'bg_black')" :style="'transition-property:' + (_cut_animation ? '' : 'background')"></view>
+                <view :class="'content_bottom bg_gray ' + (flag_bright ? '' : 'bg_black')" :style="'transition-property:' + (cut_animation ? '' : 'background')"></view>
             </view>
             <image
                 @load="imageLoad"
@@ -40,15 +40,15 @@
                     ';height:' +
                     (img_height ? img_height + 'px' : 'auto') +
                     ';transform:translate3d(' +
-                    (_img_left - img_width / 2) +
+                    (img_left - img_width / 2) +
                     'px,' +
-                    (_img_top - img_height / 2) +
+                    (img_top - img_height / 2) +
                     'px,0) scale(' +
                     scale +
                     ') rotate(' +
                     angle +
                     'deg);transition-duration:' +
-                    (_cut_animation ? 0.3 : 0) +
+                    (cut_animation ? 0.3 : 0) +
                     's;'
                 "
                 class="img"
@@ -58,7 +58,7 @@
         <canvas
             canvas-id="image-cropper"
             :disable-scroll="true"
-            :style="'width:' + _canvas_width + 'px;height:' + _canvas_height + 'px;left:' + canvas_left + 'px;top:' + canvas_top + 'px'"
+            :style="'width:' + canvas_width + 'px;height:' + canvas_height + 'px;left:' + canvas_left + 'px;top:' + canvas_top + 'px'"
             class="image-cropper-canvas"
         ></canvas>
     </view>
@@ -78,41 +78,42 @@ export default {
             TIME_BG: null,
             //背景变暗延时函数
             TIME_CUT_CENTER: null,
-            _touch_img_relative: [
+            touch_img_relative: [
                 {
                     x: 0,
                     y: 0
                 }
             ],
             //鼠标和图片中心的相对位置
-            _flag_cut_touch: false,
+            flag_cut_touch: false,
             //是否是拖动裁剪框
-            _hypotenuse_length: 0,
+            hypotenuse_length: 0,
             //双指触摸时斜边长度
-            _flag_img_endtouch: false,
+            flag_img_endtouch: false,
             //是否结束触摸
-            _flag_bright: true,
+            flag_bright: true,
             //背景是否亮
-            _canvas_overflow: true,
+            canvas_overflow: true,
             //canvas缩略图是否在屏幕外面
-            _canvas_width: 200,
-            _canvas_height: 200,
+            canvas_width: 200,
+            canvas_height: 200,
             origin_x: 0.5,
             //图片旋转中心
             origin_y: 0.5,
             //图片旋转中心
-            _cut_animation: false,
+            cut_animation: false,
+			cut_animation_time: null,
             //是否开启图片和裁剪框过渡
-            _img_top: uni.getSystemInfoSync().windowHeight / 2,
+            img_top: uni.getSystemInfoSync().windowHeight / 2,
             //图片上边距
-            _img_left: uni.getSystemInfoSync().windowWidth / 2,
+            img_left: uni.getSystemInfoSync().windowWidth / 2,
             //图片左边距
-            watch: {
+            watchImage: {
                 //监听截取框宽高变化
                 width(value, that) {
-                    if (value < this.min_width) {
+                    if (value < that.min_width) {
                         that.setData({
-                            width: this.min_width
+                            width: that.min_width
                         });
                     }
 
@@ -122,9 +123,9 @@ export default {
                 },
 
                 height(value, that) {
-                    if (value < this.min_height) {
+                    if (value < that.min_height) {
                         that.setData({
-                            height: this.min_height
+                            height: that.min_height
                         });
                     }
 
@@ -137,10 +138,10 @@ export default {
                     //停止居中裁剪框，继续修改图片位置
                     that._moveStop();
 
-                    if (this.limit_move) {
-                        if (this.angle % 90) {
+                    if (that.limit_move) {
+                        if (that.angle % 90) {
                             that.setData({
-                                angle: Math.round(this.angle / 90) * 90
+                                angle: Math.round(that.angle / 90) * 90
                             });
                             return;
                         }
@@ -148,19 +149,19 @@ export default {
 
                     that._imgMarginDetectionScale();
 
-                    if (!this._canvas_overflow) {
+                    if (!that.canvas_overflow) {
                         that._draw();
                     }
                 },
 
-                _cut_animation(value, that) {
+                cut_animation(value, that) {
                     //开启过渡300毫秒之后自动关闭
-                    clearTimeout(this._cut_animation_time);
+                    clearTimeout(that.cut_animation_time);
 
                     if (value) {
-                        this._cut_animation_time = setTimeout(() => {
+                        that.cut_animation_time = setTimeout(() => {
                             that.setData({
-                                _cut_animation: false
+                                cut_animation: false
                             });
                         }, 300);
                     }
@@ -168,14 +169,14 @@ export default {
 
                 limit_move(value, that) {
                     if (value) {
-                        if (this.angle % 90) {
+                        if (that.angle % 90) {
                             that.setData({
-                                angle: Math.round(this.angle / 90) * 90
+                                angle: Math.round(that.angle / 90) * 90
                             });
                         } else {
                             that._imgMarginDetectionScale();
 
-                            if (!this._canvas_overflow) {
+                            if (!that.canvas_overflow) {
                                 that._draw();
                             }
                         }
@@ -197,10 +198,10 @@ export default {
                 cut_top(value, that) {
                     that._cutDetectionPosition();
 
-                    if (this.limit_move) {
+                    if (that.limit_move) {
                         that._imgMarginDetectionScale();
 
-                        if (!this._canvas_overflow) {
+                        if (!that.canvas_overflow) {
                             that._draw();
                         }
                     }
@@ -209,10 +210,10 @@ export default {
                 cut_left(value, that) {
                     that._cutDetectionPosition();
 
-                    if (this.limit_move) {
+                    if (that.limit_move) {
                         that._imgMarginDetectionScale();
 
-                        if (!this._canvas_overflow) {
+                        if (!that.canvas_overflow) {
                             that._draw();
                         }
                     }
@@ -394,13 +395,13 @@ export default {
     },
     beforeMount() {
         //启用数据监听
-        this._watcher();
+        this._watcherChange();
 
         this.INIT_IMGWIDTH = this.img_width;
         this.INIT_IMGHEIGHT = this.img_height;
         this.setData({
-            _canvas_height: this.height,
-            _canvas_width: this.width
+            canvas_height: this.height,
+            canvas_width: this.width
         });
 
         this._initCanvas();
@@ -514,26 +515,26 @@ export default {
                 this.setData({
                     cut_left: cutX + transform.cutX
                 });
-                this.watch.cut_left(null, this);
+                this.watchImage.cut_left(null, this);
             }
 
             if (transform.cutY) {
                 this.setData({
                     cut_top: cutY + transform.cutY
                 });
-                this.watch.cut_top(null, this);
+                this.watchImage.cut_top(null, this);
             }
 
             if (transform.y) {
-                this._img_top = this._img_top + transform.y;
+                this.img_top = this.img_top + transform.y;
             } else {
-                this._img_top = this._img_top;
+                this.img_top = this.img_top;
             }
 
             if (transform.x) {
-                this._img_left = this._img_left + transform.x;
+                this.img_left = this.img_left + transform.x;
             } else {
-                this._img_left = this._img_left;
+                this.img_left = this.img_left;
             } //图像边缘检测,防止截取到空白
 
             this._imgMarginDetectionScale(); //停止居中裁剪框，继续修改图片位置
@@ -542,11 +543,11 @@ export default {
 
             this.setData({
                 scale: this.scale,
-                _img_top: this._img_top,
-                _img_left: this._img_left
+                img_top: this.img_top,
+                img_left: this.img_left
             });
 
-            if (!this._canvas_overflow) {
+            if (!this.canvas_overflow) {
                 this._draw();
             } //可以居中裁剪框了
 
@@ -583,10 +584,10 @@ export default {
             let cut_left = (this.info.windowWidth - this.width) * 0.5; //顺序不能变
 
             this.setData({
-                _img_top: this._img_top - this.cut_top + cut_top,
+                img_top: this.img_top - this.cut_top + cut_top,
                 cut_top: cut_top,
                 //截取的框上边距
-                _img_left: this._img_left - this.cut_left + cut_left,
+                img_left: this.img_left - this.cut_left + cut_left,
                 cut_left: cut_left //截取的框左边距
             });
         },
@@ -635,7 +636,7 @@ export default {
          */
         setLimitMove(value) {
             this.setData({
-                _cut_animation: true,
+                cut_animation: true,
                 limit_move: !!value
             });
         },
@@ -647,8 +648,8 @@ export default {
             this.setData({
                 scale: 1,
                 angle: 0,
-                _img_top: uni.getSystemInfoSync().windowHeight / 2 - 25,
-                _img_left: uni.getSystemInfoSync().windowWidth / 2
+                img_top: uni.getSystemInfoSync().windowHeight / 2 - 25,
+                img_left: uni.getSystemInfoSync().windowWidth / 2
             });
         },
 
@@ -716,7 +717,7 @@ export default {
                 scale: scale.toFixed(3)
             });
 
-            if (!this._canvas_overflow) {
+            if (!this.canvas_overflow) {
                 this._draw();
             }
         },
@@ -730,13 +731,13 @@ export default {
             }
 
             this.setData({
-                _cut_animation: true,
+                cut_animation: true,
                 angle: angle.toFixed(2)
             });
 
             this._imgMarginDetectionScale();
 
-            if (!this._canvas_overflow) {
+            if (!this.canvas_overflow) {
                 this._draw();
             }
         },
@@ -825,16 +826,16 @@ export default {
          */
         _canvasDetectionPosition() {
             if (this.canvas_top == null && this.canvas_left == null) {
-                this._canvas_overflow = false;
+                this.canvas_overflow = false;
                 this.setData({
                     canvas_top: -5000,
                     canvas_left: -5000
                 });
             } else if (this.canvas_top != null && this.canvas_left != null) {
                 if (this.canvas_top < -this.height || this.canvas_top > this.info.windowHeight) {
-                    this._canvas_overflow = true;
+                    this.canvas_overflow = true;
                 } else {
-                    this._canvas_overflow = false;
+                    this.canvas_overflow = false;
                 }
             } else if (this.canvas_top != null && this.canvas_left == null) {
                 this.setData({
@@ -846,9 +847,9 @@ export default {
                 });
 
                 if (this.canvas_left < -this.width || this.canvas_left > this.info.windowWidth) {
-                    this._canvas_overflow = true;
+                    this.canvas_overflow = true;
                 } else {
-                    this._canvas_overflow = false;
+                    this.canvas_overflow = false;
                 }
             }
         },
@@ -861,8 +862,8 @@ export default {
                 return;
             }
 
-            let left = this._img_left;
-            let top = this._img_top;
+            let left = this.img_left;
+            let top = this.img_top;
             let img_width = this.img_width;
             let img_height = this.img_height;
 
@@ -895,11 +896,11 @@ export default {
                 top = this.cut_top + this.height - (img_height * this.scale) / 2;
             }
 
-            this._img_left = left;
-            this._img_top = top;
+            this.img_left = left;
+            this.img_top = top;
             this.setData({
-                _img_left: this._img_left,
-                _img_top: this._img_top
+                img_left: this.img_left,
+                img_top: this.img_top
             });
         },
 
@@ -985,68 +986,68 @@ export default {
                 });
             }
 
-            if (!this._canvas_overflow) {
+            if (!this.canvas_overflow) {
                 this._draw();
             }
         },
 
         //开始触摸
         _start(event) {
-            this._flag_img_endtouch = false;
+            this.flag_img_endtouch = false;
 
             if (event.touches.length == 1) {
                 //单指拖动
-                this._touch_img_relative[0] = {
-                    x: event.touches[0].clientX - this._img_left,
-                    y: event.touches[0].clientY - this._img_top
+                this.touch_img_relative[0] = {
+                    x: event.touches[0].clientX - this.img_left,
+                    y: event.touches[0].clientY - this.img_top
                 };
             } else {
                 //双指放大
                 let width = Math.abs(event.touches[0].clientX - event.touches[1].clientX);
                 let height = Math.abs(event.touches[0].clientY - event.touches[1].clientY);
-                this._touch_img_relative = [
+                this.touch_img_relative = [
                     {
-                        x: event.touches[0].clientX - this._img_left,
-                        y: event.touches[0].clientY - this._img_top
+                        x: event.touches[0].clientX - this.img_left,
+                        y: event.touches[0].clientY - this.img_top
                     },
                     {
-                        x: event.touches[1].clientX - this._img_left,
-                        y: event.touches[1].clientY - this._img_top
+                        x: event.touches[1].clientX - this.img_left,
+                        y: event.touches[1].clientY - this.img_top
                     }
                 ];
-                this._hypotenuse_length = Math.sqrt(Math.pow(width, 2) + Math.pow(height, 2));
+                this.hypotenuse_length = Math.sqrt(Math.pow(width, 2) + Math.pow(height, 2));
             }
 
-            if (!this._canvas_overflow) {
+            if (!this.canvas_overflow) {
                 this._draw();
             }
         },
 
         _move(event) {
-            if (this._flag_img_endtouch) {
+            if (this.flag_img_endtouch) {
                 return;
             }
 
             this._moveDuring();
 
             if (event.touches.length == 1) {
-                let left = event.touches[0].clientX - this._touch_img_relative[0].x;
-                let top = event.touches[0].clientY - this._touch_img_relative[0].y; //图像边缘检测,防止截取到空白
+                let left = event.touches[0].clientX - this.touch_img_relative[0].x;
+                let top = event.touches[0].clientY - this.touch_img_relative[0].y; //图像边缘检测,防止截取到空白
                 //单指拖动
-                this._img_left = left;
-                this._img_top = top;
+                this.img_left = left;
+                this.img_top = top;
 
                 this._imgMarginDetectionPosition();
 
                 this.setData({
-                    _img_left: this._img_left,
-                    _img_top: this._img_top
+                    img_left: this.img_left,
+                    img_top: this.img_top
                 });
             } else {
                 let width = Math.abs(event.touches[0].clientX - event.touches[1].clientX);
                 let height = Math.abs(event.touches[0].clientY - event.touches[1].clientY);
                 let hypotenuse = Math.sqrt(Math.pow(width, 2) + Math.pow(height, 2));
-                let scale = this.scale * (hypotenuse / this._hypotenuse_length);
+                let scale = this.scale * (hypotenuse / this.hypotenuse_length);
                 let current_deg = 0;
                 //双指放大
                 if (scale <= this.min_scale) {
@@ -1065,26 +1066,26 @@ export default {
 
                 this._imgMarginDetectionScale(); //双指旋转(如果没禁用旋转)
 
-                let _touch_img_relative = [
+                let touch_img_relative = [
                     {
-                        x: event.touches[0].clientX - this._img_left,
-                        y: event.touches[0].clientY - this._img_top
+                        x: event.touches[0].clientX - this.img_left,
+                        y: event.touches[0].clientY - this.img_top
                     },
                     {
-                        x: event.touches[1].clientX - this._img_left,
-                        y: event.touches[1].clientY - this._img_top
+                        x: event.touches[1].clientX - this.img_left,
+                        y: event.touches[1].clientY - this.img_top
                     }
                 ];
 
                 if (!this.disable_rotate) {
-                    let first_atan = (180 / Math.PI) * Math.atan2(_touch_img_relative[0].y, _touch_img_relative[0].x);
-                    let first_atan_old = (180 / Math.PI) * Math.atan2(this._touch_img_relative[0].y, this._touch_img_relative[0].x);
-                    let second_atan = (180 / Math.PI) * Math.atan2(_touch_img_relative[1].y, _touch_img_relative[1].x);
+                    let first_atan = (180 / Math.PI) * Math.atan2(touch_img_relative[0].y, touch_img_relative[0].x);
+                    let first_atan_old = (180 / Math.PI) * Math.atan2(this.touch_img_relative[0].y, this.touch_img_relative[0].x);
+                    let second_atan = (180 / Math.PI) * Math.atan2(touch_img_relative[1].y, touch_img_relative[1].x);
                     let second_atan_old =
                         (180 / Math.PI) *
                         Math.atan2(
-                            this._touch_img_relative[1].y ? this._touch_img_relative[1].y : 0,
-                            this._touch_img_relative[1].x ? this._touch_img_relative[1].x : 0
+                            this.touch_img_relative[1].y ? this.touch_img_relative[1].y : 0,
+                            this.touch_img_relative[1].x ? this.touch_img_relative[1].x : 0
                         ); //当前旋转的角度
 
                     let first_deg = first_atan - first_atan_old;
@@ -1096,8 +1097,8 @@ export default {
                     }
                 }
 
-                this._touch_img_relative = _touch_img_relative;
-                this._hypotenuse_length = Math.sqrt(Math.pow(width, 2) + Math.pow(height, 2)); //更新视图
+                this.touch_img_relative = touch_img_relative;
+                this.hypotenuse_length = Math.sqrt(Math.pow(width, 2) + Math.pow(height, 2)); //更新视图
 
                 this.setData({
                     angle: this.angle + current_deg,
@@ -1105,14 +1106,14 @@ export default {
                 });
             }
 
-            if (!this._canvas_overflow) {
+            if (!this.canvas_overflow) {
                 this._draw();
             }
         },
 
         //结束操作
         _end(event) {
-            this._flag_img_endtouch = true;
+            this.flag_img_endtouch = true;
 
             this._moveStop();
         },
@@ -1165,8 +1166,8 @@ export default {
             if (this.ctx.width != this.width || this.ctx.height != this.height) {
                 //优化拖动裁剪框，所以必须把宽高设置放在离用户触发渲染最近的地方
                 this.setData({
-                    _canvas_height: this.height,
-                    _canvas_width: this.width
+                    canvas_height: this.height,
+                    canvas_width: this.width
                 });
             }
 
@@ -1175,8 +1176,8 @@ export default {
                 let img_width = this.img_width * this.scale;
                 let img_height = this.img_height * this.scale; //canvas和图片的相对距离
 
-                var xpos = this._img_left - this.cut_left;
-                var ypos = this._img_top - this.cut_top; //旋转画布
+                var xpos = this.img_left - this.cut_left;
+                var ypos = this.img_top - this.cut_top; //旋转画布
 
                 this.ctx.translate(xpos, ypos);
                 this.ctx.rotate((this.angle * Math.PI) / 180);
@@ -1191,7 +1192,7 @@ export default {
 
         //裁剪框处理
         _cutTouchMove(e) {
-            if (this._flag_cut_touch) {
+            if (this.flag_cut_touch) {
                 let width = this.width;
                 let height = this.height;
                 let cut_top = this.cut_top;
@@ -1297,8 +1298,8 @@ export default {
             if (currentX > cutbox_left4 && currentX < cutbox_right4 && currentY > cutbox_top4 && currentY < cutbox_bottom4) {
                 this._moveDuring();
 
-                this._flag_cut_touch = true;
-                this._flag_img_endtouch = true;
+                this.flag_cut_touch = true;
+                this.flag_img_endtouch = true;
                 this.CUT_START = {
                     width: this.width,
                     height: this.height,
@@ -1309,8 +1310,8 @@ export default {
             } else if (currentX > cutbox_left3 && currentX < cutbox_right3 && currentY > cutbox_top3 && currentY < cutbox_bottom3) {
                 this._moveDuring();
 
-                this._flag_cut_touch = true;
-                this._flag_img_endtouch = true;
+                this.flag_cut_touch = true;
+                this.flag_img_endtouch = true;
                 this.CUT_START = {
                     width: this.width,
                     height: this.height,
@@ -1323,8 +1324,8 @@ export default {
             } else if (currentX > cutbox_left2 && currentX < cutbox_right2 && currentY > cutbox_top2 && currentY < cutbox_bottom2) {
                 this._moveDuring();
 
-                this._flag_cut_touch = true;
-                this._flag_img_endtouch = true;
+                this.flag_cut_touch = true;
+                this.flag_img_endtouch = true;
                 this.CUT_START = {
                     width: this.width,
                     height: this.height,
@@ -1337,8 +1338,8 @@ export default {
             } else if (currentX > cutbox_left1 && currentX < cutbox_right1 && currentY > cutbox_top1 && currentY < cutbox_bottom1) {
                 this._moveDuring();
 
-                this._flag_cut_touch = true;
-                this._flag_img_endtouch = true;
+                this.flag_cut_touch = true;
+                this.flag_img_endtouch = true;
                 this.CUT_START = {
                     width: this.width,
                     height: this.height,
@@ -1354,7 +1355,7 @@ export default {
         _cutTouchEnd(e) {
             this._moveStop();
 
-            this._flag_cut_touch = false;
+            this.flag_cut_touch = false;
         },
 
         //停止移动时需要做的操作
@@ -1363,9 +1364,9 @@ export default {
             clearTimeout(this.TIME_CUT_CENTER);
             this.TIME_CUT_CENTER = setTimeout(() => {
                 //动画启动
-                if (!this._cut_animation) {
+                if (!this.cut_animation) {
                     this.setData({
-                        _cut_animation: true
+                        cut_animation: true
                     });
                 }
 
@@ -1374,9 +1375,9 @@ export default {
 
             clearTimeout(this.TIME_BG);
             this.TIME_BG = setTimeout(() => {
-                if (this._flag_bright) {
+                if (this.flag_bright) {
                     this.setData({
-                        _flag_bright: false
+                        flag_bright: false
                     });
                 }
             }, 2000);
@@ -1389,17 +1390,17 @@ export default {
 
             clearTimeout(this.TIME_BG); //高亮背景
 
-            if (!this._flag_bright) {
+            if (!this.flag_bright) {
                 this.setData({
-                    _flag_bright: true
+                    flag_bright: true
                 });
             }
         },
 
         //监听器
-        _watcher() {
-            Object.keys(this.watch).forEach((v) => {
-                this._observe(this.data, v, this.watch[v]);
+        _watcherChange() {
+            Object.keys(this.watchImage).forEach((v) => {
+                this._observe(this, v, this.watchImage[v]);
             });
         },
 

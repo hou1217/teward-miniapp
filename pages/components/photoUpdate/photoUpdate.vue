@@ -2,7 +2,7 @@
     <block>
         <!-- pages/components/photoUpdate/photoUpdate.wxml -->
         <image-cropper
-            id="image-cropper"
+			ref="imageCropperRef"
             :limit_move="false"
             :disable_rotate="false"
             :width="width"
@@ -50,10 +50,9 @@ export default {
         };
     },
     onLoad: function (options) {
-        this.cropper = this.$mp.page.selectComponent('#image-cropper');
-        this.setData({
-            src: options.src
-        });
+		this.setData({
+		    src: options.src
+		});
         uni.showLoading({
             title: '加载中'
         });
@@ -75,7 +74,7 @@ export default {
             console.log('图片加载完成', e.detail);
             uni.hideLoading(); //重置图片角度、缩放、位置
 
-            this.cropper.imgReset();
+            this.$refs.imageCropperRef.imgReset();
         },
 
         /**
@@ -86,14 +85,14 @@ export default {
             this.setData({
                 photoDeg: deg
             });
-            this.cropper.setAngle(deg);
+            this.$refs.imageCropperRef.setAngle(deg);
         },
 
         /**
          * 确定
          */
         submit: function () {
-            this.cropper.getImg((res) => {
+            this.$refs.imageCropperRef.getImg((res) => {
                 const base64 = uni.getFileSystemManager().readFileSync(res.url, 'base64');
                 uni.showLoading({
                     title: '加载中...'
