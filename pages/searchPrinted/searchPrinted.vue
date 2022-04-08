@@ -77,10 +77,10 @@ export default {
         }
     },
     onPullDownRefresh: function () {
-        this.printing.onPullDownRefresh();
+        this.printing.onPullDownRefreshEvent();
     },
     onReachBottom: function () {
-        this.printing.onReachBottom();
+        this.printing.onReachBottomEvent();
     },
     methods: {
         onInput: function (e) {

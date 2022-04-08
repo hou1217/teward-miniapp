@@ -835,7 +835,7 @@ export default {
                 }); // 刷新页面
                 // this.triggerEvent('refresh', '')
 
-                this.onPullDownRefresh();
+                this.onPullDownRefreshEvent();
             } else {
                 if (res.message.indexOf('未实名') > -1) {
                     uni.showModal({
