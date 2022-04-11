@@ -122,7 +122,7 @@ export default {
                                     : null,
                                 address: lastPage.data.address ? { ...lastPage.data.address, ...userInfo } : null,
                                 receiveInfo: lastPage.data.receiveInfo ? { ...lastPage.data.receiveInfo, ...userInfo } : null,
-                                region:
+                                regionText:
                                     res.result.province && res.result.city && res.result.district
                                         ? `${res.result.province}-${res.result.city}-${res.result.district}`
                                         : '请选择省-市-区',

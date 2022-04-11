@@ -52,7 +52,7 @@
                     <view class="address" @tap="getRegionData">
                         <text v-if="regionErrorTip" class="error-label">{{ regionErrorTip }}</text>
                         <text v-else-if="address.province && address.city && address.district" class="float-label">省-市-区</text>
-                        <text :class="address.province && address.city && address.district ? '' : 'input-place-holder'">{{ region }}</text>
+                        <text :class="address.province && address.city && address.district ? '' : 'input-place-holder'">{{ regionText }}</text>
                     </view>
                     <!-- 打开地图选择位置图标 -->
                     <view class="gps" @tap="locationAddress">
@@ -112,13 +112,12 @@
                     </view>
                     <textarea
                         :style="'width: ' + (intellAddress ? 650 : 500) + 'rpx;'"
-                        :value="intellAddress"
+                        v-model="intellAddress"
                         class="address"
                         placeholder="请粘贴文本，如：张三，15312345688，湖北省武汉市汉江区新区123号"
                         placeholder-class="address-place-holder"
                         cursor-spacing="130"
                         :show-confirm-bar="false"
-                        @input="listenIntellAddress"
                         maxlength="-1"
                         v-if="!(explainVisible || regionVisible)"
                         show-confirm-bar
@@ -153,7 +152,7 @@
             <!-- 底部固定确认栏 -->
 
             <!-- 省-市-区选择弹框 -->
-            <region ref="regionRef" :region-txt="region" @confirmDate="confirmRegion" @cancel="cancelRegion"></region>
+            <region ref="regionRef" :region-txt="regionText" @confirmDate="confirmRegion" @cancel="cancelRegion"></region>
             <!-- 省市区选择 -->
 
             <!-- 地址解析说明弹框 -->
@@ -244,7 +243,7 @@ export default {
             /**
              * 省市区选择器的值
              */
-            region: '请选择省-市-区',
+            regionText: '请选择省-市-区',
 
             /**
              * 用户输入的智能填写
@@ -408,7 +407,7 @@ export default {
                 // this.region = this.$mp.page.selectComponent('#region'); // 初始化 regionText 的值
 
                 this.setData({
-                    region: address.province && address.city && address.district ? `${address.province}-${address.city}-${address.district}` : '请选择省-市-区'
+                    regionText: address.province && address.city && address.district ? `${address.province}-${address.city}-${address.district}` : '请选择省-市-区'
                 });
             }
         );
@@ -417,6 +416,36 @@ export default {
      * 生命周期函数--监听页面显示
      */
     onShow: function () {
+		let pages = getCurrentPages();
+		let currPage = pages[pages.length-1];
+		if(currPage.data.receiveInfo == undefined || currPage.data.receiveInfo == ''){
+		}else{
+			this.receiveInfo = currPage.data.receiveInfo
+		}
+		if(currPage.data.regionText == undefined || currPage.data.regionText == ''){
+		}else{
+			this.regionText = currPage.data.regionText
+		}
+		if(currPage.data.intellAddress == undefined || currPage.data.intellAddress == ''){
+		}else{
+			this.intellAddress = currPage.data.intellAddress
+		}
+		if(currPage.data.address.name == undefined || currPage.data.address.name == ''){	
+		}else{
+			this.address = currPage.data.address
+		}
+		if(currPage.data.nameErrorTip == undefined || currPage.data.nameErrorTip == ''){
+		}else{
+			this.nameErrorTip = currPage.data.nameErrorTip
+		}
+		if(currPage.data.phoneErrorTip == undefined || currPage.data.phoneErrorTip == ''){
+		}else{
+			this.phoneErrorTip = currPage.data.phoneErrorTip
+		}
+		if(currPage.data.regionErrorTip == undefined || currPage.data.regionErrorTip == ''){
+		}else{
+			this.regionErrorTip = currPage.data.regionErrorTip
+		}
         this.validateCanConfirm();
         this.setData({
 			isLogin: !app.globalData.store.getters.userInfo ? false : app.globalData.store.getters.mobile ? true : false
@@ -472,7 +501,7 @@ export default {
 
                     that.setData({
                         address: addressInfo,
-                        region: data.provinceName + '-' + data.cityName + '-' + data.countyName
+                        regionText: data.provinceName + '-' + data.cityName + '-' + data.countyName
                     });
                 }
             });
@@ -544,7 +573,7 @@ export default {
             const district = region.districtList[region.regionIndex[2]] ? region.districtList[region.regionIndex[2]]['text'] : '';
             this.setData(
                 {
-                    region: `${province}-${city}-${district}`,
+                    regionText: `${province}-${city}-${district}`,
                     ['address.province']: province,
                     ['address.city']: city,
                     ['address.district']: district,
@@ -583,7 +612,7 @@ export default {
                             this.setData(
                                 {
                                     regionErrorTip: (regionErrorTip = validateAddress(address.province, address.city, address.county)) ? `请选择正确的${regionErrorTip}信息` : null,
-                                    region: address.province && address.city && address.county ? `${address.province}-${address.city}-${address.county}` : '请选择省-市-区',
+                                    regionText: address.province && address.city && address.county ? `${address.province}-${address.city}-${address.county}` : '请选择省-市-区',
                                     ['address.province']: address.province,
                                     ['address.city']: address.city,
                                     ['address.district']: address.county,
@@ -636,6 +665,8 @@ export default {
             this.setData({
                 intellAddress: ''
             });
+			this.$forceUpdate()
+			console.log(this.intellAddress)
         },
 
         /**
@@ -672,7 +703,7 @@ export default {
                                 phoneErrorTip: isBlank(address.phone) ? '请输入电话' : null,
                                 regionErrorTip: (regionErrorTip = validateAddress(address.province, address.city, address.district)) ? `请选择正确的${regionErrorTip}信息` : null,
                                 address: address,
-                                region: address.province && address.city && address.district ? `${address.province}-${address.city}-${address.district}` : '请选择省-市-区'
+                                regionText: address.province && address.city && address.district ? `${address.province}-${address.city}-${address.district}` : '请选择省-市-区'
                             },
                             () => {
                                 this.validateCanConfirm();

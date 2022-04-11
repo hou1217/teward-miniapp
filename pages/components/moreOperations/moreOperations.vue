@@ -871,7 +871,7 @@ export default {
                 expressNo: account.expressCode,
                 expressName: account.electronicName,
                 shareId: account.id || null,
-                offLineSheetId: account.electronicAccount,
+                offLineSheetId: account.electronicAccount || account.shareSheetAccount,
                 channel: account.electronicType === 0 ? 4 : account.electronicType
             });
         },
