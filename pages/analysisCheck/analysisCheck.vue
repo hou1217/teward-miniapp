@@ -102,7 +102,7 @@ export default {
                 currentIndex: currentIndex
             });
             uni.navigateTo({
-                url: `../newAddress/newAddress?mode=8&index=${currentIndex}&address=${encodeURIComponent(
+                url: `/pagesPackage/newAddress/newAddress?mode=8&index=${currentIndex}&address=${encodeURIComponent(
                     JSON.stringify(this.after[currentIndex])
                 )}&intellAddress=${encodeURIComponent(JSON.stringify(this.before[currentIndex]))}`
             });

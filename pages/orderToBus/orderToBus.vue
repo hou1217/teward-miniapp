@@ -373,7 +373,7 @@ export default {
 		 */
 		addSendAddress() {
 			uni.navigateTo({
-				url: '/pages/newAddress/newAddress?mode=1&addressType=1'
+				url: '/pagesPackage/newAddress/newAddress?mode=1&addressType=1'
 			});
 		},
 
@@ -391,7 +391,7 @@ export default {
 				phone: sendMobile
 			};
 			uni.navigateTo({
-				url: `/pages/newAddress/newAddress?mode=6&addressType=2&address=${encodeURIComponent(JSON.stringify(address))}`
+				url: `/pagesPackage/newAddress/newAddress?mode=6&addressType=2&address=${encodeURIComponent(JSON.stringify(address))}`
 			});
 		},
 
@@ -400,7 +400,7 @@ export default {
 		 */
 		addReceiveAddress() {
 			uni.navigateTo({
-				url: '/pages/newAddress/newAddress?mode=3&addressType=3'
+				url: '/pagesPackage/newAddress/newAddress?mode=3&addressType=3'
 			});
 		},
 
@@ -418,7 +418,7 @@ export default {
 				phone: receiveMobile
 			};
 			uni.navigateTo({
-				url: `/pages/newAddress/newAddress?mode=2&addressType=4&address=${encodeURIComponent(JSON.stringify(address))}`
+				url: `/pagesPackage/newAddress/newAddress?mode=2&addressType=4&address=${encodeURIComponent(JSON.stringify(address))}`
 			});
 		},
 

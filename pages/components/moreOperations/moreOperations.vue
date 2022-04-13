@@ -751,7 +751,7 @@ export default {
         // 再寄一单
         onResend: function (e) {
             uni.navigateTo({
-                url: '../newOrder/newOrder?info=' + JSON.stringify(this.list)
+                url: '/pagesPackage/newOrder/newOrder?info=' + JSON.stringify(this.list)
             });
             this.setData({
                 animation_cancel: false,

@@ -561,7 +561,7 @@ export default {
             }
 
             uni.navigateTo({
-                url: `/pages/newAddress/newAddress?mode=1&address=${encodeURIComponent(JSON.stringify(this.send))}`
+                url: `/pagesPackage/newAddress/newAddress?mode=1&address=${encodeURIComponent(JSON.stringify(this.send))}`
             });
         },
 

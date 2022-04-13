@@ -685,7 +685,7 @@ export default {
         onQuickSend: function () {
             app.mtj.trackEvent('home_quick_send');
             uni.navigateTo({
-                url: '/pages/newOrder/newOrder'
+                url: '/pagesPackage/newOrder/newOrder'
             });
         },
 
@@ -695,7 +695,7 @@ export default {
         onInvitePlaceOrder: function () {
             app.mtj.trackEvent('home_invite_orders');
             uni.navigateTo({
-                url: '/pages/invitationPlaceOrder/index'
+                url: '/pagesPackage/invitationPlaceOrder/index'
             });
         },
 
@@ -925,7 +925,7 @@ export default {
                     if (res.result.status == 1) {
                         app.globalData.query = {};
                         uni.navigateTo({
-                            url: '/pages/newOrder/newOrder'
+                            url: '/pagesPackage/newOrder/newOrder'
                         });
                     } else {
                         app.globalData.query = {};

@@ -266,7 +266,7 @@ export default {
         toEditReceiveInfo: function (e) {
             const index = 0;
             uni.navigateTo({
-                url: `/pages/newAddress/newAddress?mode=2&index=${index}&address=${encodeURIComponent(JSON.stringify(this.receive[index]))}`
+                url: `/pagesPackage/newAddress/newAddress?mode=2&index=${index}&address=${encodeURIComponent(JSON.stringify(this.receive[index]))}`
             });
         },
 

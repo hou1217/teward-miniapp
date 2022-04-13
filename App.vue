@@ -488,5 +488,16 @@ button.open_type {
 	height: 16rpx;
 	border: 2rpx solid #ccc;
 }
-
+/* 公共按钮样式 */
+.opt-btn{
+  display: inline-block;
+  width: 150rpx;
+  height: 60rpx; 
+  line-height: 60rpx;
+  text-align: center;
+  border-radius: 60rpx;
+  background: #fff;
+  color: #333;
+  border: 1px solid #E5E5E5;
+}
 </style>

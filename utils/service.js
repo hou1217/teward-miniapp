@@ -1931,3 +1931,70 @@ export const grayApi = (param) => {
     pargams.data = param;
     return invokeAsync(`${baseUrl}/kdgjxcx/decision`, pargams);
 }; // --------------------------------------------------- 广告中心 end ---------------------------------------------------
+// 获取面单列表
+
+export const getSheetListApi = (params) => {
+    // return invokeAuthenticate(`http://yapi.dev.ztosys.com/mock/2334/getSheetInfo`, {
+    return invokeAuthenticate(
+        `${baseUrl}/getSheetInfo`,
+        {
+            data: params
+        },
+        '1'
+    );
+}; // 小程序充值计价
+
+export const getPayPriceApi = (params) => {
+    // return invokeAuthenticate(`http://yapi.dev.ztosys.com/mock/2334/getPayPrice`, {
+    return invokeAuthenticate(
+        `${baseUrl}/getPayPrice`,
+        {
+            data: params
+        },
+        '1'
+    );
+}; // 小程序唤起支付
+
+export const createMiniOrderApi = (params) => {
+    // return invokeAuthenticate(`http://yapi.dev.ztosys.com/mock/2334/createMiniOrder`, {
+    return invokeAuthenticate(
+        `${baseUrl}/createMiniOrder`,
+        {
+            data: params
+        },
+        '1'
+    );
+}; // 小程序唤起支付
+
+export const toPayApi = (params) => {
+    // return invokeAuthenticate(`http://yapi.dev.ztosys.com/mock/2334/toPay`, {
+    return invokeAuthenticate(
+        `${baseUrl}/toPay`,
+        {
+            data: params
+        },
+        '1'
+    );
+}; // 小程序充值记录
+
+export const chargeHistoryApi = (params) => {
+    // return invokeAuthenticate(`http://yapi.dev.ztosys.com/mock/2334/list`, {
+    return invokeAuthenticate(
+        `${baseUrl}/list`,
+        {
+            data: params
+        },
+        '1'
+    );
+}; // 小程序取消订单
+
+export const cancelOrderApi = (params) => {
+    // return invokeAuthenticate(`http://yapi.dev.ztosys.com/mock/2334/cancelMiniOrder`, {
+    return invokeAuthenticate(
+        `${baseUrl}/cancelMiniOrder`,
+        {
+            data: params
+        },
+        '1'
+    );
+};

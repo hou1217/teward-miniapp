@@ -91,6 +91,9 @@ export default {
     -webkit-animation-name: van-popup-top;
     animation-name: van-popup-top;
 }
+.datePicker {
+	top: 216rpx;
+}
 .sync-popup {
     width: 560rpx;
     border-radius: 8px;

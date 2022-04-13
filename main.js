@@ -7,11 +7,21 @@ Polyfill.init();
 import store from './store/store.js';
 // 全局mixins，用于实现setData等功能，请勿删除！';
 import Mixin from './polyfill/mixins';
+import dayjs from 'dayjs'
 Vue.prototype.$store = store
 // #ifndef VUE3
 Vue.mixin(Mixin);
 Vue.config.productionTip = false;
-
+Vue.filter('dateFormatter', (date, format = 'YYYY-MM-DD') => {
+let result = ''
+// if (dayjs(date).format('YYYY-MM-DD') === dayjs(new Date()).format('YYYY-MM-DD')) {
+//  return '今天'
+// }
+if (date) {
+ result = dayjs(date).format(format)
+}
+return result
+})
 App.mpType = 'app';
 const app = new Vue({
     ...App

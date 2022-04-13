@@ -740,7 +740,7 @@ export default {
 				province: this.address.sendProvince
 			};
 			uni.navigateTo({
-				url: `/pages/newAddress/newAddress?mode=9&address=${encodeURIComponent(JSON.stringify(send))}`
+				url: `/pagesPackage/newAddress/newAddress?mode=9&address=${encodeURIComponent(JSON.stringify(send))}`
 			});
 		},
 

@@ -352,6 +352,26 @@ function makePhoneCall(value) {
 		});
 	}
 };
+function getClientTitleBarInfo() {
+try {
+ const info = uni.getSystemInfoSync()
+ const rpxRatio = 750 / info.windowWidth
+ const statusBarHeight = parseInt(info.statusBarHeight * rpxRatio)
+ const titleBarHeight = parseInt(44 * rpxRatio)
+ const totalBarHeight = titleBarHeight + statusBarHeight
+ return {
+  totalBarHeight,
+  statusBarHeight,
+  titleBarHeight
+ }
+} catch (err) {
+ return {
+  totalBarHeight: 128,
+  statusBarHeight: 40,
+  titleBarHeight: 88
+ }
+}
+}
 module.exports = {
 	formatTime,
 	formatDate,
@@ -376,5 +396,6 @@ module.exports = {
 	getMonthDays,
 	encryptMobile,
 	copyValue,
-	makePhoneCall
+	makePhoneCall,
+	getClientTitleBarInfo
 };

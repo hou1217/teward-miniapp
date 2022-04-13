@@ -291,7 +291,7 @@ export default {
                         console.log('11111111');
                         app.globalData.query = {};
                         uni.navigateTo({
-                            url: '../newOrder/newOrder'
+                            url: '/pagesPackage/newOrder/newOrder'
                         });
                     } else {
                         console.log(22222222);

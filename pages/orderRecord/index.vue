@@ -160,7 +160,7 @@ export default {
         // 再寄一单
         againSend() {
             uni.navigateTo({
-                url: '../newOrder/newOrder'
+                url: '/pagesPackage/newOrder/newOrder'
             });
         },
 

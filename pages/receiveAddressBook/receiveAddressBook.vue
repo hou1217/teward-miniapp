@@ -416,7 +416,7 @@ export default {
             }
 
             uni.navigateTo({
-                url: `../newAddress/newAddress?mode=5`
+                url: `/pagesPackage/newAddress/newAddress?mode=5`
             });
         },
 
@@ -503,7 +503,7 @@ export default {
 
             // const item = e.currentTarget.dataset.item;
             uni.navigateTo({
-                url: `../newAddress/newAddress?mode=7&address=${encodeURIComponent(JSON.stringify(item))}`
+                url: `/pagesPackage/newAddress/newAddress?mode=7&address=${encodeURIComponent(JSON.stringify(item))}`
             });
         },
 

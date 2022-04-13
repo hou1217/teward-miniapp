@@ -268,7 +268,7 @@ export default {
 
                         if (this.before.length === 1) {
                             uni.redirectTo({
-                                url: `../newAddress/newAddress?mode=3&address=${encodeURIComponent(JSON.stringify(this.after[0]))}&intellAddress=${encodeURIComponent(
+                                url: `/pagesPackage/newAddress/newAddress?mode=3&address=${encodeURIComponent(JSON.stringify(this.after[0]))}&intellAddress=${encodeURIComponent(
                                     JSON.stringify(this.before[0])
                                 )}`
                             });

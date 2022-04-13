@@ -78,7 +78,7 @@ export default {
         //继续寄件
         againSend() {
             uni.navigateTo({
-                url: '../newOrder/newOrder'
+                url: '/pagesPackage/newOrder/newOrder'
             });
         }
     }

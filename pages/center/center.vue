@@ -132,9 +132,18 @@ export default {
      * 生命周期函数--监听页面加载
      */
     onLoad: function (options) {
+		const list = menuList
+		if (app.globalData.store.getters.grayMap && app.globalData.store.getters.grayMap.miniRechargeIcon) {
+			list[0].subMenu.push({
+                image: '/static/pages/images/icon_center_receiver@3x.png',
+                url: '/pagesPackage/center/page/buySheet/buySheet',
+                name: '购买电子面单',
+                eventId: 'receive_address1'
+            })
+		}
         this.setData({
             needLogin: !app.globalData.store.getters.userInfo ? true : app.globalData.store.getters.mobile ? false : true,
-            menuList: menuList
+            menuList: list
         });
     },
     /**

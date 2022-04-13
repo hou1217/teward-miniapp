@@ -707,7 +707,7 @@ export default {
                     if (res.result.status == 1) {
                         app.globalData.query = {};
                         uni.navigateTo({
-                            url: '/pages/newOrder/newOrder'
+                            url: '/pagesPackage/newOrder/newOrder'
                         });
                     } else {
                         app.globalData.query = {};

@@ -186,13 +186,7 @@
 				"enablePullDownRefresh": false
 			}
 		},
-		{
-			"path": "pages/newOrder/newOrder",
-			"style": {
-				"navigationBarTitleText": "寄快递",
-				"enablePullDownRefresh": false
-			}
-		},
+	
 		{
 			"path": "pages/addressAnalysis/addressAnalysis",
 			"style": {
@@ -204,14 +198,7 @@
 				"disableScroll": true
 			}
 		},
-		{
-			"path": "pages/newAddress/newAddress",
-			"style": {
-				"navigationBarBackgroundColor": "#3b95fa",
-				"navigationBarTextStyle": "white",
-				"enablePullDownRefresh": false
-			}
-		},
+		
 		{
 			"path": "pages/sendAddressBook/sendAddressBook",
 			"style": {
@@ -280,10 +267,7 @@
 				"enablePullDownRefresh": false
 			}
 		},
-		{
-			"path": "pages/privacyPolicy/privacyPolicy",
-			"style": {}
-		},
+
 		{
 			"path": "pages/components/photoUpdate/photoUpdate",
 			"style": {}
@@ -514,7 +498,23 @@
 	},
 	"subPackages": [{
 		"root": "pagesPackage",
-		"pages": [{
+		"pages": [		{
+			"path": "privacyPolicy/privacyPolicy",
+			"style": {}
+		}, {
+			"path": "newAddress/newAddress",
+			"style": {
+				"navigationBarBackgroundColor": "#3b95fa",
+				"navigationBarTextStyle": "white",
+				"enablePullDownRefresh": false
+			}
+		}, {
+			"path": "newOrder/newOrder",
+			"style": {
+				"navigationBarTitleText": "寄快递",
+				"enablePullDownRefresh": false
+			}
+		}, {
 			"path": "wechatSalesmen/salesmen",
 			"style": {}
 		},
@@ -672,6 +672,23 @@
 			"style": {
 				"navigationBarTitleText": "打印机设置",
 				"enablePullDownRefresh": false
+			}
+		},
+		{
+			"path": "center/page/bugSheetHistory/bugSheetHistory",
+			"style": {
+				"navigationBarBackgroundColor": "#F2F4F7",
+				"navigationBarTextStyle": "black",
+				"navigationBarTitleText": "充值记录"
+			}
+		},
+		{
+			"path": "center/page/buySheet/buySheet",
+			"style": {
+				"enablePullDownRefresh": false,
+				"navigationBarBackgroundColor": "#F2F4F7",
+				"navigationBarTextStyle": "black",
+				"navigationBarTitleText": "充值面单"
 			}
 		},
 		{

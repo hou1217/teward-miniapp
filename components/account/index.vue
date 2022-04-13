@@ -297,7 +297,7 @@ export default {
          */
         openAgreement: function () {
             uni.navigateTo({
-                url: '../../pages/privacyPolicy/privacyPolicy'
+                url: '/pagesPackage/privacyPolicy/privacyPolicy'
             });
         },
 

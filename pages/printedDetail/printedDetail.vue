@@ -260,7 +260,7 @@ export default {
             }; // 进入“寄快递”页面，并把订单信息传参
 
             uni.navigateTo({
-                url: `/pages/newOrder/newOrder?info=${JSON.stringify(param)}`
+                url: `/pagesPackage/newOrder/newOrder?info=${JSON.stringify(param)}`
             });
         },
 
