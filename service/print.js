@@ -177,7 +177,7 @@ export default {
                 const res = await queryDeviceDeploy({});
 
                 if (res.status) {
-                    if (res.result.length == 0) {
+                    if (!res.result || res.result.length == 0) {
                         uni.navigateTo({
                             url: '/pagesPackage/center/page/printerManagement/printerManagement'
                         });

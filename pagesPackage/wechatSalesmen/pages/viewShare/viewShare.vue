@@ -165,9 +165,9 @@ export default {
     onShow: function () {
 		let pages = getCurrentPages();
 		let currPage = pages[pages.length - 1];
-		if (currPage.data.recList == undefined || currPage.data.recList == '') {
+		if (currPage.data.receive == undefined || currPage.data.receive == '') {
 		} else {
-			this.recList = currPage.data.recList;
+			this.receive = currPage.data.receive;
 			this.isEmpty = currPage.data.isEmpty;
 		}
         this.onShowClone3389();

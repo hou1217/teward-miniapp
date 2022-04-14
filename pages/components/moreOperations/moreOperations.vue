@@ -28,7 +28,7 @@
                 <view class="cancel_cont">
                     <view class="cont cont_title">请选择协议快递员</view>
                     <scroll-view scroll-y class="cont_box">
-                        <view class="cont" :data-item="item" @tap.stop.prevent="onSelected" v-for="(item, index) in staff" :key="index">{{ item.staffName }}</view>
+                        <view class="cont" :data-item="item" @tap.stop.prevent="onSelected(item)" v-for="(item, index) in staff" :key="index">{{ item.staffName }}</view>
                     </scroll-view>
                 </view>
                 <view class="white" @tap="onClose">取消</view>
@@ -43,7 +43,7 @@
                             class="cont"
                             v-if="item.electronicType == 0 || (item.electronicType == 1 && item.expressCode === 'ZTO') || item.id"
                             :data-item="item"
-                            @tap.stop.prevent="onGetFace"
+                            @tap.stop.prevent="onGetFace(item)"
                             v-for="(item, index) in face"
                             :key="index"
                         >
@@ -71,7 +71,7 @@
         <!-- 快递员弹窗 -->
         <van-popup :show="courierVisible" customClass="popup" custom-class="popup" position="bottom" @touchmove.native.stop.prevent="touchmove" @close="closeCourier" @click-overlay="closeCourier">
             <view class="PrinterTotol">
-                <text :data-item="item" @tap.stop.prevent="onSelectedCourierlist" v-for="(item, index) in staff" :key="index">{{ item.staffName }}</text>
+                <text :data-item="item" @tap.stop.prevent="onSelectedCourierlist(item)" v-for="(item, index) in staff" :key="index">{{ item.staffName }}</text>
             </view>
             <view class="PrinterTotol">
                 <text @tap.stop.prevent="closeCourier">取消</text>
@@ -412,12 +412,12 @@ export default {
         },
 
         // 选择快递员并提交
-        onSelectedCourierlist: async function (e) {
+        onSelectedCourierlist: async function (item) {
             this.closeCourier();
 
             try {
                 const list = this.list;
-                const courierConfig = e.currentTarget.dataset.item;
+                const courierConfig = item;
 
                 if (courierConfig.platStatus !== '0' && courierConfig.platStatus !== '1') {
                     let res = await ZZTOrderNumber({
@@ -596,13 +596,7 @@ export default {
                         });
 
                         if (courierlist.length === 1) {
-                            this.onSelectedCourierlist({
-                                currentTarget: {
-                                    dataset: {
-                                        item: courierlist[0]
-                                    }
-                                }
-                            });
+                            this.onSelectedCourierlist(courierlist[0]);
                         } else {
                             this.setData({
                                 cancel_show: false,
@@ -773,9 +767,8 @@ export default {
         },
 
         // 电子面单列表选择
-        onGetFace: function (e) {
+        onGetFace: function (item) {
             // 电子面单数据对象
-            const item = e.currentTarget.dataset.item;
             console.log('用户选中的电子面单： ', item); // 关闭弹窗
 
             this.onClose();
@@ -877,10 +870,9 @@ export default {
         },
 
         // 选择要提交给的快递员
-        onSelected: async function (e) {
+        onSelected: async function (item) {
             try {
                 const list = this.list;
-                const item = e.currentTarget.dataset.item;
                 const res = await ZZTOrderNumber({
                     orderNumber: list.tid,
                     payType: item.payWay,

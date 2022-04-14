@@ -156,7 +156,8 @@ export default {
             posterVisible: false,
 
             receive: '',
-            isSave: false
+            isSave: false,
+			userInfo: null
         };
     },
     /**
@@ -202,15 +203,16 @@ export default {
 			if(currPage.data.shopList == undefined || currPage.data.shopList == ''){
 				
 			}else{
-		
+				this.shopList = currPage.data.shopList
+				console.log(this.shopList)
 				// console.log(this.receive)
-				this.$nextTick(() => {
-					this.setData({
-						shopList: currPage.data.shopList
-					})
-					// this.receive = currPage.data.receive
-					console.log(this.shopList)
-				})
+				// this.$nextTick(() => {
+				// 	this.setData({
+				// 		this.shopList: currPage.data.shopList
+				// 	})
+				// 	// this.receive = currPage.data.receive
+				// 	console.log(this.shopList)
+				// })
 			}
 		let sendAddress = uni.getStorageSync('invitationOrderSend');
 		// this.shopList = uni.getStorageSync('invitationOrderSendGoods');
@@ -242,61 +244,62 @@ export default {
     /**
      * 分享 --- 用户点击右上角触发或者open-type="share"的button被点击触发
      */
-    onShareAppMessage: function () {
-        let idList = [];
-        let shopList = this.shopList;
-        let value = this.shopName;
-        let that = this;
-        for (let i = 0; i < shopList.length; i++) {
-            idList.push(shopList[i].id);
-        }
-
-        if (value) {
-            bbkAddOrUpdateProduct({
-                price: '0.00',
-                image: '',
-                description: value,
-                name: value.length >= 6 ? value.substring(0, 6) : value
-            }).then((res) => {
-                if (res.status) {
-                    idList.push(res.result);
-                    addShevles({
-                        shevlesCode: that.shevlesCode,
-                        productIds: '[' + idList + ']',
-                        wechatSellerPhoto: app.globalData.store.getters.userInfo.avatarUrl,
-                        wechatSellerNick: app.globalData.store.getters.userInfo.nickName,
-                        senderName: that.send.name,
-                        senderMobile: that.send.phone,
-                        senderProv: that.send.province,
-                        senderCity: that.send.city,
-                        senderCountry: that.send.district,
-                        senderAddress: that.send.address
-                    });
-                }
-            });
-        } else {
-            addShevles({
-                shevlesCode: that.shevlesCode,
-                productIds: '[' + idList + ']',
-                wechatSellerPhoto: app.globalData.store.getters.userInfo.avatarUrl,
-                wechatSellerNick: app.globalData.store.getters.userInfo.nickName,
-                senderName: that.send.name,
-                senderMobile: that.send.phone,
-                senderProv: that.send.province,
-                senderCity: that.send.city,
-                senderCountry: that.send.district,
-                senderAddress: that.send.address
-            });
-        }
-
-        this.setData({
-            invitationVisible: false
-        });
-        return {
-            title: `来自 ${app.globalData.store.getters.userInfo.nickName} 的分享下单`,
-            imageUrl: '/static/images/share_img.png',
-            path: `/pages/index/index?shevlesCode=${this.shevlesCode}`
-        };
+    onShareAppMessage: function (e) {
+		console.log(e)
+		let idList = [];
+		let shopList = this.shopList;
+		let value = this.shopName;
+		let that = this;
+		for (let i = 0; i < shopList.length; i++) {
+		    idList.push(shopList[i].id);
+		}
+		if (value) {
+		    bbkAddOrUpdateProduct({
+		        price: '0.00',
+		        image: '',
+		        description: value,
+		        name: value.length >= 6 ? value.substring(0, 6) : value
+		    }).then((res) => {
+		        if (res.status) {
+		            idList.push(res.result);
+		            addShevles({
+		                shevlesCode: that.shevlesCode,
+		                productIds: '[' + idList + ']',
+		                wechatSellerPhoto: that.userInfo.avatarUrl,
+		                wechatSellerNick: that.userInfo.nickName,
+		                senderName: that.send.name,
+		                senderMobile: that.send.phone,
+		                senderProv: that.send.province,
+		                senderCity: that.send.city,
+		                senderCountry: that.send.district,
+		                senderAddress: that.send.address
+		            });
+		        }
+		    });
+		} else {
+		    addShevles({
+		        shevlesCode: that.shevlesCode,
+		        productIds: '[' + idList + ']',
+		        wechatSellerPhoto: that.userInfo.avatarUrl,
+		        wechatSellerNick: that.userInfo.nickName,
+		        senderName: that.send.name,
+		        senderMobile: that.send.phone,
+		        senderProv: that.send.province,
+		        senderCity: that.send.city,
+		        senderCountry: that.send.district,
+		        senderAddress: that.send.address
+		    });
+		}
+		
+		this.setData({
+		    invitationVisible: false
+		});
+		return {
+		    title: `来自 ${this.userInfo.nickName} 的分享下单`,
+		    imageUrl: '/static/images/share_img.png',
+		    path: `/pages/index/index?shevlesCode=${this.shevlesCode}`
+		};
+        
     },
     methods: {
         /**
@@ -304,6 +307,7 @@ export default {
          */
         onShowClone3389: function () {
             this.getShareCode();
+			this.userInfo = uni.getStorageSync('shareUserInfo')
         },
 
         // 分享海报邀请
@@ -487,18 +491,33 @@ export default {
             if (!this.handleUserAuth()) {
                 return;
             }
-
-            if (!this.send.name) {
-                uni.showToast({
-                    title: '请填写寄件地址',
-                    icon: 'none'
-                });
-                return;
-            }
-
-            this.setData({
-                invitationVisible: true
-            });
+			if (!this.send.name) {
+			    uni.showToast({
+			        title: '请填写寄件地址',
+			        icon: 'none'
+			    });
+			    return;
+			}
+			if (!this.userInfo) {
+				uni.getUserProfile({
+					desc: '获取用户昵称和头像', // 声明获取用户个人信息后的用途，后续会展示在弹窗中，请谨慎填写
+					success: (res) => {
+						console.log(res)
+						this.setData({
+							userInfo: res.userInfo,
+						    invitationVisible: true
+						});
+						uni.setStorageSync('shareUserInfo', res.userInfo)
+					},
+					fail: (res) => {
+						console.log(res)
+					}
+				})
+			} else {
+				this.setData({
+				    invitationVisible: true
+				});
+			}
         },
 
         // 商品名修改

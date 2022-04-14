@@ -136,6 +136,21 @@ export default {
             ]
         };
     },
+	/**
+	 * 用户点击右上角分享
+	 */
+	onShareAppMessage: function (ops) {
+	    let url = '';
+	    url = '/pages/index/index?billCode=' + this.orderInfo.billCode;
+	    return {
+	        title: '您好，您有一个新快递～',
+	        path: url,
+	        imageUrl: '/static/images/icon_shareWaybill.png',
+	        success: function (res) {
+	            console.log('res', res);
+	        }
+	    };
+	},
     onReady: function () {
         
     },

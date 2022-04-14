@@ -133,13 +133,16 @@ export default {
      */
     onLoad: function (options) {
 		const list = menuList
+		const list1 = list.map(item => item.name === '购买电子面单')
 		if (app.globalData.store.getters.grayMap && app.globalData.store.getters.grayMap.miniRechargeIcon) {
-			list[0].subMenu.push({
-                image: '/static/pages/images/icon_center_receiver@3x.png',
-                url: '/pagesPackage/center/page/buySheet/buySheet',
-                name: '购买电子面单',
-                eventId: 'receive_address1'
-            })
+			if (list1.length > 0) {
+				list[0].subMenu.push({
+				    image: '/static/pages/images/icon_chongzhi@2x.png',
+				    url: '/pagesPackage/center/page/buySheet/buySheet',
+				    name: '购买电子面单',
+				    eventId: 'center_chongzhi'
+				})
+			}
 		}
         this.setData({
             needLogin: !app.globalData.store.getters.userInfo ? true : app.globalData.store.getters.mobile ? false : true,

@@ -85,7 +85,7 @@
         {
           "id": -1,
           "name": "寄件",
-          "pathName": "pages/newOrder/newOrder",
+          "pathName": "pagesPackage/newOrder/newOrder",
           "query": "",
           "scene": null
         },

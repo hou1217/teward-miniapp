@@ -695,7 +695,7 @@ export default {
         onInvitePlaceOrder: function () {
             app.mtj.trackEvent('home_invite_orders');
             uni.navigateTo({
-                url: '/pagesPackage/invitationPlaceOrder/index'
+                url: '/pages/invitationPlaceOrder/index'
             });
         },
 
