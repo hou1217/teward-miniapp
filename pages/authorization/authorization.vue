@@ -120,16 +120,7 @@ export default {
                 title: '处理中...',
                 mask: true
             });
-			uni.getUserProfile({
-				desc: '获取用户昵称和头像', // 声明获取用户个人信息后的用途，后续会展示在弹窗中，请谨慎填写
-				success: (res) => {
-					console.log(res)
-					uni.setStorageSync('shareUserInfo', res.userInfo)
-				},
-				fail: (res) => {
-					console.log(res)
-				}
-			})
+
             if (e.detail.errMsg === 'getPhoneNumber:ok') {
                 wechatAuthBind({
                     sessionKey: '',
@@ -183,7 +174,17 @@ export default {
         },
 
         onBlurMobileDelay() {
-            console.log('占位：函数 onBlurMobileDelay 未声明');
+            uni.getUserProfile({
+            	desc: '获取用户昵称和头像', // 声明获取用户个人信息后的用途，后续会展示在弹窗中，请谨慎填写
+            	success: (res) => {
+            		console.log(res)
+            		uni.setStorageSync('shareUserInfo', res.userInfo)
+            	},
+            	fail: (res) => {
+					uni.setStorageSync('shareUserInfo', null)
+            		console.log(res)
+            	}
+            })
         }
     }
 };

@@ -1,6 +1,6 @@
 <template>
     <block>
-        <button class="cell" open-type="getPhoneNumber" @getphonenumber="getPhoneNumber" @tap.stop.prevent="onBlurMobileDelay">
+        <button class="cell" open-type="getPhoneNumber" @getphonenumber="getPhoneNumber" @tap.stop.prevent="getUser">
             <text class="left fc-333 fs-30">使用微信绑定手机号</text>
             <view class="right fs-30 fc-blue">
                 <text style="margin-right: 20rpx">去授权</text>
@@ -129,6 +129,24 @@ export default {
      * 组件的方法列表
      */
     methods: {
+		getUser() {
+			setTimeout(() => {
+			    this.setData({
+			        mobileFocus: false
+			    });
+			}, 500);
+			uni.getUserProfile({
+				desc: '获取用户昵称和头像', // 声明获取用户个人信息后的用途，后续会展示在弹窗中，请谨慎填写
+				success: (res) => {
+					console.log(res)
+					uni.setStorageSync('shareUserInfo', res.userInfo)
+				},
+				fail: (res) => {
+					uni.setStorageSync('shareUserInfo', null)
+					console.log(res)
+				}
+			})
+		},
         getPhoneNumber(e) {
             this.$emit('getphonenumber', {
                 detail: e.detail

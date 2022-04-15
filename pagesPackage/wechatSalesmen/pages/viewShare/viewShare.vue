@@ -136,7 +136,7 @@ export default {
             //新老用户标识
             // 授权弹框
             authVisible: false,
-
+			wxUser: null,
             boxs: '',
             binding: ''
         };
@@ -163,6 +163,7 @@ export default {
      * 生命周期函数--监听页面显示
      */
     onShow: function () {
+		this.wxUser = uni.getStorageSync('shareUserInfo')
 		let pages = getCurrentPages();
 		let currPage = pages[pages.length - 1];
 		if (currPage.data.receive == undefined || currPage.data.receive == '') {
@@ -368,101 +369,120 @@ export default {
                 url: '/pages/sendAddressBook/sendAddressBook?mode=3'
             });
         },
-
+		orderFuncSure: async function () {
+			const that = this;
+			const recList = that.receive[0];
+			const list = that.list;
+			const addList = that.addList;
+			let array = [];
+			let orderLines = [];
+			
+			if (!recList.name || !recList.province || !recList.city || !recList.address || !recList.district || !recList.phone) {
+			    uni.showModal({
+			        title: '提示',
+			        content: '请完善收件人信息',
+			        showCancel: false,
+			        cancelColor: '#333333',
+			        confirmColor: '#3B95FA'
+			    });
+			    return;
+			}
+			
+			let order = {
+			    shevlesCode: that.shevlesCode,
+			    buyerOpenId: dto.getUserDto.openid,
+			    buyerName: recList.name,
+			    buyerProvince: recList.province,
+			    buyerCity: recList.city,
+			    buyerCountry: recList.district.length === 0 ? ' ' : recList.district,
+			    buyerAddress: recList.address,
+			    buyerMobile: recList.phone,
+			    buyerMessage: recList.remark,
+			    receiveNickName: that.wxUser.nickName,
+			    receiveHeadPic: that.wxUser.avatarUrl
+			};
+			
+			for (let i = 0; i < that.list.length; i++) {
+			    const temp = that.list[i];
+			
+			    if (temp.num !== 0) {
+			        array.push({
+			            productId: temp.productId,
+			            productName: temp.productName,
+			            status: 1,
+			            productDescription: temp.productDescription,
+			            price: temp.productPrice,
+			            quantity: temp.num,
+			            productImage: temp.productImage
+			        });
+			    }
+			}
+			
+			for (let i = 0; i < that.addList.length; i++) {
+			    const temp = that.addList[i];
+			
+			    if (!temp.name) {
+			        uni.showModal({
+			            title: '提示',
+			            content: '添加的商品名称不能为空',
+			            showCancel: false,
+			            cancelColor: '#333333',
+			            confirmColor: '#3B95FA'
+			        });
+			        return;
+			    }
+			
+			    array.push({
+			        productName: temp.name,
+			        status: 2,
+			        productDescription: temp.name,
+			        price: 0,
+			        quantity: temp.num
+			    });
+			}
+			
+			const param = {
+			    order: JSON.stringify(order),
+			    orderLines: JSON.stringify(array)
+			};
+			const res = await bbk_addOrder(param);
+			console.log('12313', res);
+			
+			try {
+			    if (res.status) {
+			        uni.redirectTo({
+			            url: `/pagesPackage/wechatSalesmen/pages/orderSuccess/orderSuccess?orderLines=${encodeURIComponent(
+			                JSON.stringify(res.result.orderLines)
+			            )}&order=${encodeURIComponent(JSON.stringify(res.result.order))}&shevles=${encodeURIComponent(JSON.stringify(res.result.shevles))}`
+			        });
+			    }
+			} catch (e) {
+			    console.warn('下单catch：', e);
+			}
+		},
         /**
          * 下单
          */
-        orderFunc: async function () {
+        orderFunc: function () {
             this.handleUserAuth();
-            const that = this;
-            const recList = that.receive[0];
-            const list = that.list;
-            const addList = that.addList;
-            let array = [];
-            let orderLines = [];
-
-            if (!recList.name || !recList.province || !recList.city || !recList.address || !recList.district || !recList.phone) {
-                uni.showModal({
-                    title: '提示',
-                    content: '请完善收件人信息',
-                    showCancel: false,
-                    cancelColor: '#333333',
-                    confirmColor: '#3B95FA'
-                });
-                return;
-            }
-
-            let order = {
-                shevlesCode: that.shevlesCode,
-                buyerOpenId: dto.getUserDto.openid,
-                buyerName: recList.name,
-                buyerProvince: recList.province,
-                buyerCity: recList.city,
-                buyerCountry: recList.district.length === 0 ? ' ' : recList.district,
-                buyerAddress: recList.address,
-                buyerMobile: recList.phone,
-                buyerMessage: recList.remark,
-                receiveNickName: that.$store.getters.userInfo.nickName,
-                receiveHeadPic: that.$store.getters.userInfo.avatarUrl
-            };
-
-            for (let i = 0; i < that.list.length; i++) {
-                const temp = that.list[i];
-
-                if (temp.num !== 0) {
-                    array.push({
-                        productId: temp.productId,
-                        productName: temp.productName,
-                        status: 1,
-                        productDescription: temp.productDescription,
-                        price: temp.productPrice,
-                        quantity: temp.num,
-                        productImage: temp.productImage
-                    });
-                }
-            }
-
-            for (let i = 0; i < that.addList.length; i++) {
-                const temp = that.addList[i];
-
-                if (!temp.name) {
-                    uni.showModal({
-                        title: '提示',
-                        content: '添加的商品名称不能为空',
-                        showCancel: false,
-                        cancelColor: '#333333',
-                        confirmColor: '#3B95FA'
-                    });
-                    return;
-                }
-
-                array.push({
-                    productName: temp.name,
-                    status: 2,
-                    productDescription: temp.name,
-                    price: 0,
-                    quantity: temp.num
-                });
-            }
-
-            const param = {
-                order: JSON.stringify(order),
-                orderLines: JSON.stringify(array)
-            };
-            const res = await bbk_addOrder(param);
-            console.log('12313', res);
-
-            try {
-                if (res.status) {
-                    uni.redirectTo({
-                        url: `/pagesPackage/wechatSalesmen/pages/orderSuccess/orderSuccess?orderLines=${encodeURIComponent(
-                            JSON.stringify(res.result.orderLines)
-                        )}&order=${encodeURIComponent(JSON.stringify(res.result.order))}&shevles=${encodeURIComponent(JSON.stringify(res.result.shevles))}`
-                    });
-                }
-            } catch (e) {
-                console.warn('下单catch：', e);
-            }
+			if (this.wxUser) {
+				this.orderFuncSure()
+			} else {
+				uni.getUserProfile({
+					desc: '获取用户昵称和头像', // 声明获取用户个人信息后的用途，后续会展示在弹窗中，请谨慎填写
+					success: (res) => {
+						console.log(res)
+						this.wxUser = res.userInfo
+						uni.setStorageSync('shareUserInfo', res.userInfo)
+						this.orderFuncSure()
+					},
+					fail: (res) => {
+						uni.setStorageSync('shareUserInfo', null)
+						console.log(res)
+					}
+				})
+			}
+            
         },
 
         /**

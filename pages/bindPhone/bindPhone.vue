@@ -62,6 +62,7 @@ export default {
 						uni.setStorageSync('shareUserInfo', res.userInfo)
 					},
 					fail: (res) => {
+						uni.setStorageSync('shareUserInfo', null)
 						console.log(res)
 					}
 			})

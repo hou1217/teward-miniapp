@@ -132,10 +132,10 @@ export default {
      * 生命周期函数--监听页面加载
      */
     onLoad: function (options) {
-		const list = menuList
-		const list1 = list.map(item => item.name === '购买电子面单')
+		const list = [...menuList]
+		const list1 = list[0].subMenu.filter(item => item.name === '购买电子面单')
 		if (app.globalData.store.getters.grayMap && app.globalData.store.getters.grayMap.miniRechargeIcon) {
-			if (list1.length > 0) {
+			if (list1.length === 0) {
 				list[0].subMenu.push({
 				    image: '/static/pages/images/icon_chongzhi@2x.png',
 				    url: '/pagesPackage/center/page/buySheet/buySheet',
@@ -168,8 +168,6 @@ export default {
          * 生命周期函数--监听页面显示
          */
         onShowClone3389: function () {
-			console.log(this.state)
-			console.log(app.globalData.store.getters)
             this.setData({
                 needLogin: !app.globalData.store.getters.userInfo ? true : app.globalData.store.getters.mobile ? false : true
             });
