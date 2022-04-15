@@ -957,7 +957,7 @@ export default {
 
         // 选择打印机连接
         onPrinterLink: async function (e) {
-            const ds = e.currentTarget.dataset.item ? e.currentTarget.dataset.item : e.detail.devices[0];
+            const ds = (e.currentTarget && e.currentTarget.dataset.item) ? e.currentTarget.dataset.item : e.detail.devices[0];
             const deviceId = ds.deviceId;
             console.log(ds, deviceId, 123213123);
 

@@ -55,7 +55,16 @@ export default {
                 console.log('用户拒绝授权');
                 return;
             }
-
+			uni.getUserProfile({
+					desc: '获取用户昵称和头像', // 声明获取用户个人信息后的用途，后续会展示在弹窗中，请谨慎填写
+					success: (res) => {
+						console.log(res)
+						uni.setStorageSync('shareUserInfo', res.userInfo)
+					},
+					fail: (res) => {
+						console.log(res)
+					}
+			})
             wechatAuthBind({
                 sessionKey: '',
                 encryptedData: e.detail.encryptedData,
@@ -95,39 +104,50 @@ export default {
         bindPhone: function (e) {
             const mobile = e.detail.mobile;
             const captcha = e.detail.captcha;
-            uni.showLoading({
-                title: '处理中...',
-                mask: true
-            });
-            saveUserMiniApp({
-                mobile: mobile,
-                veriCode: captcha
-            })
-                .then((res) => {
-                    if (res.status) {
-                        uni.reportAnalytics('register_uv_new_source', {
-                            scene: app.globalData.scene
-                        });
-                        uni.hideLoading();
-                        this.flag = true;
-                        let params = {
-                            eventId: '00004'
-                        };
-                        setBuriedPoint(params);
-                        uni.reLaunch({
-                            url: '/pages/index/index'
-                        });
-                    } else {
-                        uni.showToast({
-                            title: '手机号或者验证码不正确',
-                            icon: 'none',
-                            mask: true
-                        });
-                    }
-                })
-                .catch((err) => {
-                    console.warn('绑定手机号出错', err);
-                });
+			uni.getUserProfile({
+				desc: '获取用户昵称和头像', // 声明获取用户个人信息后的用途，后续会展示在弹窗中，请谨慎填写
+				success: (res) => {
+					console.log(res)
+					uni.setStorageSync('shareUserInfo', res.userInfo)
+					uni.showLoading({
+					    title: '处理中...',
+					    mask: true
+					});
+					saveUserMiniApp({
+					    mobile: mobile,
+					    veriCode: captcha
+					})
+					    .then((res) => {
+					        if (res.status) {
+					            uni.reportAnalytics('register_uv_new_source', {
+					                scene: app.globalData.scene
+					            });
+					            uni.hideLoading();
+					            this.flag = true;
+					            let params = {
+					                eventId: '00004'
+					            };
+					            setBuriedPoint(params);
+					            uni.reLaunch({
+					                url: '/pages/index/index'
+					            });
+					        } else {
+					            uni.showToast({
+					                title: '手机号或者验证码不正确',
+					                icon: 'none',
+					                mask: true
+					            });
+					        }
+					    })
+					    .catch((err) => {
+					        console.warn('绑定手机号出错', err);
+					    });
+				},
+				fail: (res) => {
+					console.log(res)
+				}
+			})
+            
         }
     }
 };

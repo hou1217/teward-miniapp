@@ -387,7 +387,7 @@ export default {
                                 const sender = contents[0].data.sender;
                                 const rec = contents[0].data.recipient;
                                 const order = {
-                                    cpcl: printResult.printCPCL[i],
+                                    cpcl: printResult.printCPCL && printResult.printCPCL.length > 0 ? printResult.printCPCL[i] : null,
                                     billCode: contents[0].data.waybillCode,
                                     orderType: title,
                                     showBillCode: contents[0].data.showBillCode,

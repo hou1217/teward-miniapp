@@ -15,7 +15,9 @@
             </view>
             <view class="btnBox">
                 <button class="btn saveImage" @tap="saveImage">保存图片</button>
-                <button class="btn shareDimensionCode" open-type="share">分享寄件码</button>
+				
+                <button class="btn shareDimensionCode" v-if="wxUer" open-type="share">分享寄件码</button>
+				<button class="btn shareDimensionCode" v-else @click="getShareUserInfo">分享寄件码</button>
             </view>
             <view class="useHelp" @tap="toUseHelp">
                 <view class="ico">?</view>
@@ -55,7 +57,8 @@ export default {
                 address: null,
                 name: null,
                 phone: null
-            }
+            },
+			wxUer: null
         };
     },
     /**
@@ -72,9 +75,10 @@ export default {
      * 生命周期函数--监听页面显示
      */
     onShow: function () {
+		this.wxUer = uni.getStorageSync('shareUserInfo')
         const firstSetSendCode = uni.getStorageSync('firstSetSendCode');
         const that = this;
-        const { avatarUrl, nickName } = { ...app.globalData.store.getters.userInfo };
+        const { avatarUrl, nickName } = { ...this.wxUer.userInfo };
 		let pages = getCurrentPages();
 		let currPage = pages[pages.length - 1];
 		if (currPage.data.sendAddressMes == undefined || currPage.data.sendAddressMes == '') {
@@ -103,7 +107,7 @@ export default {
 
                     if (res.cancel) {
                         // 选择暂不设置 生成一个不包含 寄件信息的二维码
-                        const { avatarUrl, nickName } = { ...that.$store.getters.userInfo };
+                        const { avatarUrl, nickName } = { ...that.wxUer.userInfo };
                         uni.showLoading();
                         that.generateSendingCode({
                             request: JSON.stringify({
@@ -129,12 +133,25 @@ export default {
      */
     onShareAppMessage() {
         return {
-            title: `来自 ${app.globalData.store.getters.userInfo.nickName} 的分享下单`,
+            title: `来自 ${this.wxUer.nickName} 的分享下单`,
             imageUrl: this.cardImageUrl,
             path: `/pages/index/index?scene=id:${this.sendCodeId};type:${this.sendCodeType}`
         };
     },
     methods: {
+		getShareUserInfo() {
+			uni.getUserProfile({
+				desc: '获取用户昵称和头像', // 声明获取用户个人信息后的用途，后续会展示在弹窗中，请谨慎填写
+				success: (res) => {
+					console.log(res)
+					this.wxUer = res.userInfo
+					uni.setStorageSync('shareUserInfo', res.userInfo)
+				},
+				fail: (res) => {
+					console.log(res)
+				}
+			})
+		},
         /**
          * 进入页面 获取 寄件码
          */
@@ -142,7 +159,7 @@ export default {
             if (this.setStatus) {
                 uni.showLoading();
                 const { province, city, district, address, name, phone } = { ...this.sendAddressMes };
-                const { avatarUrl, nickName } = { ...app.globalData.store.getters.userInfo };
+                const { avatarUrl, nickName } = { ...this.wxUer.userInfo };
                 let params = {
                     creatorNickName: nickName,
                     creatorHeadAddress: avatarUrl,
@@ -244,7 +261,7 @@ export default {
                                     phone: null
                                 }
                             });
-                            const { avatarUrl, nickName } = { ...self.$store.getters.userInfo };
+                            const { avatarUrl, nickName } = { ...self.wxUer.userInfo };
                             uni.showLoading();
                             self.generateSendingCode({
                                 request: JSON.stringify({
@@ -272,7 +289,7 @@ export default {
 
                     if (res.status) {
                         if (!res.result) {
-                            const { avatarUrl, nickName } = { ...app.globalData.store.getters.userInfo };
+                            const { avatarUrl, nickName } = { ...this.wxUer.userInfo };
                             this.generateSendingCode({
                                 request: JSON.stringify({
                                     creatorHeadAddress: avatarUrl,

@@ -236,6 +236,14 @@ export default {
         },
 
         onShowLoad() {
+			const isLogin = !app.globalData.store.getters.userInfo ? true : app.globalData.store.getters.mobile ? false : true;
+			
+			if (this.isLogin != isLogin) {
+			    this.refreshEvent();
+			    this.setData({
+			        isLogin: isLogin
+			    });
+			}
 			if (!this.refreshFlag) {
 			    //每次点击进行数据刷新
 			    if (uni.getStorageSync('newOrder')) {
@@ -257,8 +265,6 @@ export default {
 			        
 			        this.printing.onPullDownRefreshEvent();
 			    }
-			
-			    this.printing.dataInitialization();
 			}
 			
 			getUserHobby({

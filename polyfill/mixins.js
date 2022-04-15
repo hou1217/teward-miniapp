@@ -10,6 +10,9 @@
  * 如有疑问，请直接联系: 375890534@qq.com
  */
 export default {
+	onShareAppMessage(e) {
+		
+	},
     methods: {
         /**
          * 转义符换成普通字符
