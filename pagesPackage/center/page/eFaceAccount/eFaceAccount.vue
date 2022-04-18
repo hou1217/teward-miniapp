@@ -463,17 +463,19 @@ export default {
                         const agreementCourierList = [];
                         const branchAccountList = [];
                         let branchAccountCount = 0;
-                        data.result.map(function (item) {
-                            if (item.electronicType === 0) {
-                                agreementCourierCount += 1;
-                                agreementCourierList.push(item);
-                            }
-
-                            if (item.electronicType === 1) {
-                                branchAccountCount += 1;
-                                branchAccountList.push(item);
-                            }
-                        });
+						if (data.result && data.result.length > 0) {
+							data.result.map(function (item) {
+							    if (item.electronicType === 0) {
+							        agreementCourierCount += 1;
+							        agreementCourierList.push(item);
+							    }
+							
+							    if (item.electronicType === 1) {
+							        branchAccountCount += 1;
+							        branchAccountList.push(item);
+							    }
+							});
+						}
                         that.setData({
                             list: data.result,
                             branchAccountCount: branchAccountCount,
@@ -492,17 +494,19 @@ export default {
                         const agreementCourierList = [];
                         const branchAccountList = [];
                         let branchAccountCount = 0;
-                        data.result.map(function (item) {
-                            if (item.electronicType === 0) {
-                                agreementCourierCount += 1;
-                                agreementCourierList.push(item);
-                            }
-
-                            if (item.electronicType === 1) {
-                                branchAccountCount += 1;
-                                branchAccountList.push(item);
-                            }
-                        });
+                        if (data.result && data.result.length > 0) {
+                        	data.result.map(function (item) {
+                        	    if (item.electronicType === 0) {
+                        	        agreementCourierCount += 1;
+                        	        agreementCourierList.push(item);
+                        	    }
+                        	
+                        	    if (item.electronicType === 1) {
+                        	        branchAccountCount += 1;
+                        	        branchAccountList.push(item);
+                        	    }
+                        	});
+                        }
                         that.setData({
                             list: data.result,
                             branchAccountCount: branchAccountCount,

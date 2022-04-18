@@ -71,10 +71,9 @@
                         <text v-if="address.address || addressLabel" class="float-label">详细地址</text>
                         <textarea
                             placeholder="详细地址"
-                            :value="address.address"
+                            v-model="address.address"
                             maxlength="50"
                             placeholder-class="input-place-holder"
-                            @input="listenAddress"
                             type="text"
 							style="height: 120rpx !important;"
                             confirm-type="done"
@@ -432,7 +431,7 @@ export default {
 		}
 		if(currPage.data.address.name == undefined || currPage.data.address.name == ''){	
 		}else{
-			this.address = currPage.data.address
+			this.address = {...currPage.data.address}
 		}
 		if(currPage.data.nameErrorTip == undefined || currPage.data.nameErrorTip == ''){
 		}else{
@@ -608,7 +607,18 @@ export default {
                     })
                         .then((res) => {
                             const address = res.result[0].address;
-                            let regionErrorTip;
+							// this.$nextTick(() => {
+							// 	let regionErrorTip;
+							// 		this.regionErrorTip = (regionErrorTip = validateAddress(address.province, address.city, address.county)) ? `请选择正确的${regionErrorTip}信息` : null;
+							// 		this.regionText = address.province && address.city && address.county ? `${address.province}-${address.city}-${address.county}` : '请选择省-市-区'
+							// 		this.address.province = address.province
+							// 		this.address.city = address.city
+							// 		this.address.district = address.county
+							// 		this.address.address = address.detail
+							// 		this.validateCanConfirm();
+							// 		this.$forceUpdate()
+							// })
+							let regionErrorTip;
                             this.setData(
                                 {
                                     regionErrorTip: (regionErrorTip = validateAddress(address.province, address.city, address.county)) ? `请选择正确的${regionErrorTip}信息` : null,
@@ -620,6 +630,7 @@ export default {
                                 },
                                 () => {
                                     this.validateCanConfirm();
+
                                 }
                             );
                         })
@@ -692,12 +703,12 @@ export default {
                         let address = this.address;
                         address.name = temp.name || address.name;
                         address.phone = temp.phone || address.phone;
-                        address.province = temp.address.province || address.province;
-                        address.city = temp.address.city || address.city;
-                        address.district = temp.address.county || address.district;
-                        address.address = temp.address.detail.slice(0, 50) || address.address;
+                        address.province = temp.address && temp.address.province ? temp.address.province : address.province;
+                        address.city = temp.address && temp.address.city ? temp.address.city : address.city;
+                        address.district = temp.address && temp.address.county ? temp.address.county : address.district;
+                        address.address = temp.address && temp.address.detail ? temp.address.detail.slice(0, 50) : address.address;
                         let regionErrorTip;
-                        this.setData(
+						this.setData(
                             {
                                 nameErrorTip: isBlank(address.name) ? '请输入姓名' : null,
                                 phoneErrorTip: isBlank(address.phone) ? '请输入电话' : null,
@@ -1352,6 +1363,7 @@ export default {
          * 校验是否可以确认
          */
         validateCanConfirm: function () {
+			this.$forceUpdate()
             if (this.validateAddress(this.address)) {
                 this.setData({
                     canConfirm: true

@@ -860,7 +860,7 @@ export default {
                         if (res.status) {
                             const item = res.result[0];
 
-                            if (!(item.address.province && item.address.city && item.address.county)) {
+                            if (!(item.address && item.address.province && item.address.city && item.address.county)) {
                                 return;
                             }
 

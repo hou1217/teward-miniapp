@@ -4,7 +4,7 @@
     <text>所属店铺</text>
     <view class='shopName'>{{'' === shopName ? '全部' : shopName}}</view>
   </view> -->
-        <searchTime id="searchTime" :circle="circle" @timeRange="timeRangeEvent"></searchTime>
+        <searchTime id="searchTime" ref="searchTimeRef" :circle="circle" @timeRange="timeRangeEvent"></searchTime>
         <view class="middle">
             <view class="track" @tap="gotoMyOrder">我的快递</view>
             <view class="track_cont">
@@ -168,7 +168,7 @@ export default {
      */
     onReady: function () {
         //获得searchTime组件
-        this.searchTime = this.$mp.page.selectComponent('#searchTime');
+        // this.searchTime = this.$mp.page.selectComponent('#searchTime');
     },
     /**
      * 生命周期函数--监听页面显示
@@ -270,7 +270,7 @@ export default {
         onTrack: function (e) {
             const eventId = ['waiting_collection', 'in_transit', 'logistics_signed'];
             app.mtj.trackEvent(eventId[parseInt(e.currentTarget.id)]);
-            const temp = this.searchTime.data;
+            const temp = this.$refs.searchTimeRef.$data;
             uni.setStorageSync('searchTime', {
                 curr: temp.curr,
                 before: temp.date.before,
@@ -287,7 +287,7 @@ export default {
         onAbnormal: function (e) {
             const eventId = ['overdue_delivery', 'overdue_collection', 'overdue_no_signed'];
             app.mtj.trackEvent(eventId[parseInt(e.currentTarget.id)]);
-            const temp = this.searchTime.data;
+            const temp = this.$refs.searchTimeRef.$data;
             uni.setStorageSync('searchTime', {
                 curr: temp.curr,
                 before: temp.date.before,
@@ -302,7 +302,7 @@ export default {
 
         // 问题件
         onProblem: function (e) {
-            const temp = this.searchTime.data;
+            const temp = this.$refs.searchTimeRef.$data;
             uni.setStorageSync('searchTime', {
                 curr: temp.curr,
                 before: temp.date.before,
@@ -327,7 +327,7 @@ export default {
         // 时间范围查询
         timeRangeEvent: function () {
             app.mtj.trackEvent('logistics_screening');
-            const temp = this.searchTime.data;
+            const temp = this.$refs.searchTimeRef.$data;
             this.setData({
                 beforeDate: temp.date.before,
                 afterDate: temp.date.after,

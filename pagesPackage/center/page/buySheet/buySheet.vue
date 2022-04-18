@@ -559,10 +559,10 @@ export default {
             params.companyId = this.sheetActiveItem.companyId;
             params.expressNo = this.sheetActiveItem.expressNo || 'ZTO';
             params.siteCode = this.sheetActiveItem.siteCode;
-            params.price = this.sheetActiveItem.sheetPrice * 100;
-            params.payFee = this.calculateMoney.sheetPrice * 100;
-            params.serviceAmount = this.calculateMoney.servicePrice * 100;
-            params.totalFee = this.calculateMoney.totalPrice * 100;
+            params.price = Math.round(this.sheetActiveItem.sheetPrice * 100);
+            params.payFee = Math.round(this.calculateMoney.sheetPrice * 100);
+            params.serviceAmount = Math.round(this.calculateMoney.servicePrice * 100);
+            params.totalFee = Math.round(this.calculateMoney.totalPrice * 100);
             params.transFeePayerType = this.sheetActiveItem.transFeePayerType;
             uni.showLoading({
                 title: '下单中...',

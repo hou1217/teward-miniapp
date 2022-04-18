@@ -345,8 +345,8 @@ export default {
             addShevles({
                 shevlesCode: that.shevlesCode,
                 productIds: '[' + idList + ']',
-                wechatSellerPhoto: app.globalData.store.getters.userInfo.avatarUrl,
-                wechatSellerNick: app.globalData.store.getters.userInfo.nickName,
+                wechatSellerPhoto: that.userInfo.avatarUrl,
+                wechatSellerNick: that.userInfo.nickName,
                 senderName: that.send.name,
                 senderMobile: that.send.phone,
                 senderProv: that.send.province,
@@ -373,7 +373,7 @@ export default {
                                     },
                                     {
                                         type: 'image',
-                                        url: app.globalData.store.getters.userInfo.avatarUrl,
+                                        url: that.userInfo.avatarUrl,
                                         top: 10,
                                         left: 10,
                                         width: 44,
@@ -381,7 +381,7 @@ export default {
                                     },
                                     {
                                         type: 'text',
-                                        content: app.globalData.store.getters.userInfo.nickName + '邀请您下单',
+                                        content: that.userInfo.nickName + '邀请您下单',
                                         fontSize: 14,
                                         color: '#333',
                                         textAlign: 'left',

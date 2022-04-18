@@ -24,7 +24,7 @@
                     </view>
                 </view>
 
-                <view class="right-view" @tap.stop.prevent="toShare(e)" v-if="orderItem.billCode">
+                <view class="right-view" v-if="orderItem.billCode">
                     <button open-type="share" class="share-icon" plain="" role="button" aria-label="" :aria-disabled="false" :data-text="orderItem.billCode">
                         分享物流
                         <!-- <image src="../../images/express/share.png" style="border:none;width: 56rpx;height: 56rpx;background-size: 100%;background-color: #fff;"  /> -->
