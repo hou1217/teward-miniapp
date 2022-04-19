@@ -133,7 +133,7 @@ export default {
      */
     onShareAppMessage() {
         return {
-            title: `来自 ${this.wxUer.nickName} 的分享下单`,
+            title: `${this.wxUer.nickName} 邀请您下单`,
             imageUrl: this.cardImageUrl,
             path: `/pages/index/index?scene=id:${this.sendCodeId};type:${this.sendCodeType}`
         };

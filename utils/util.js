@@ -74,7 +74,55 @@ const formatNumber = (n) => {
 	n = n.toString();
 	return n[1] ? n : '0' + n;
 };
-
+const checkAddress = (address) => {
+	const list = uni.getStorageSync('region')
+	const proviceIndex = list.findIndex(item => item.text === address.province)
+	if (proviceIndex === -1) {
+		let proviceJson = {
+			text: address.province,
+			value: address.provinceId,
+			children: [
+				{
+					text: address.city,
+					value: address.cityId,
+					children: [
+						{
+							text: address.county,
+							value: address.countyId,
+						}
+					]
+				}
+			]
+		}
+		list.push(proviceJson)
+	} else {
+		const cityIndex = list[proviceIndex].children.findIndex(item => item.text === address.city)
+		if (cityIndex === -1) {
+			let cityJson = {
+				text: address.city,
+				value: address.cityId,
+				children: [
+					{
+						text: address.county,
+						value: address.countyId,
+					}
+				]
+			}
+			list[proviceIndex].children.push(cityJson)
+		} else {
+			const countyIndex = list[proviceIndex].children[cityIndex].children.findIndex(item => item.text === address.county)
+			if (countyIndex === -1) {
+				let countyJson = {
+					text: address.county,
+					value: address.countyId
+				}
+				list[proviceIndex].children[cityIndex].children.push(countyJson)
+			}
+		}
+	}
+	uni.setStorageSync('region', list)
+	return list
+};
 const showModal = (content) => {
 	uni.showModal({
 		title: '提示',

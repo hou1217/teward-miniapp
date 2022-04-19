@@ -514,16 +514,16 @@ export default {
 					console.log(this.receive)
 				})
 			}
-			if(currPage.data.send == undefined || currPage.data.send == ''){
+			if(currPage.data.send == undefined || currPage.data.send == '' || currPage.data.send.name == undefined){
 				
 			}else{
-			
+				this.send = {...currPage.data.send}
 				// console.log(this.send)
-				this.$nextTick(() => {
-					this.$set(this, 'send', currPage.data.send)
-					// this.send = currPage.data.send
-					console.log(this.send)
-				})
+				// this.$nextTick(() => {
+				// 	this.$set(this, 'send', currPage.data.send)
+				// 	// this.send = currPage.data.send
+				// 	console.log(this.send)
+				// })
 			}
 		    if(currPage.data.faceAccount == undefined || currPage.data.faceAccount == ''){
 				

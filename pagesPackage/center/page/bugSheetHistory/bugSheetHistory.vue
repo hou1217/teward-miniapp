@@ -3,7 +3,7 @@
         <view class="search-area">
             <view class="search-zone">
                 <view class="search-inner">
-                    <input placeholder="请输入面单账号/店铺名称查询" @confirm="onQuery" confirm-type="search" @input="searchInput" />
+                    <input placeholder="请输入面单账号" @confirm="onQuery" confirm-type="search" @input="searchInput" />
                     <icon class="icon" type="search" size="18"></icon>
                 </view>
             </view>
@@ -80,7 +80,7 @@ export default {
                 timeType: 1,
                 dateFrom: formatDate(new Date(), '-', 'date') + ' 00:00:00',
                 dateTo: formatDate(new Date(), '-', 'date') + ' 23:59:59',
-                orderNo: '',
+                companyId: '',
                 pageSize: 20,
                 current: 1
             },
@@ -295,7 +295,7 @@ export default {
         searchInput(e) {
             const value = e.detail.value;
             this.setData({
-                'formData.orderNo': value
+                'formData.companyId': value
             });
         },
 

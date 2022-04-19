@@ -295,7 +295,7 @@ export default {
 		    invitationVisible: false
 		});
 		return {
-		    title: `来自 ${this.userInfo.nickName} 的分享下单`,
+		    title: `${this.userInfo.nickName} 邀请您下单`,
 		    imageUrl: '/static/images/share_img.png',
 		    path: `/pages/index/index?shevlesCode=${this.shevlesCode}`
 		};

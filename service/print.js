@@ -583,7 +583,7 @@ export default {
 
                 if (res.message === '请设置默认寄件人地址') {
                     uni.navigateTo({
-                        url: '/../pages/sendAddressBook/sendAddressBook'
+                        url: '/pages/sendAddressBook/sendAddressBook'
                     });
                 }
 
@@ -632,7 +632,7 @@ export default {
                         if (res.message === '存在无发件人订单，请先设置默认寄件人！') {
                             if (res.confirm) {
                                 uni.navigateTo({
-                                    url: '/../pages/sendAddressBook/sendAddressBook'
+                                    url: '/pages/sendAddressBook/sendAddressBook'
                                 });
                             }
                         }
