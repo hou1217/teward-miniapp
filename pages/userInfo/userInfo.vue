@@ -3,8 +3,10 @@
         <view class="header">
             <image class="bg" src="/static/pages/images/staff-bg.png" />
             <view class="info">
-                <open-data class="avatar" type="userAvatarUrl" default-avatar="/static/pages/images/icon_center_avatar@3x.png"></open-data>
-                <open-data class="name" type="userNickName" :default-text="$store.getters.userInfo.nickName"></open-data>
+				<image mode="scaleToFill" class="avatar" :src="wxUser.avatarUrl"></image>
+				<text class="name">{{wxUser.nickName}}</text>
+<!--                <open-data class="avatar" type="userAvatarUrl" default-avatar="/static/pages/images/icon_center_avatar@3x.png"></open-data>
+                <open-data class="name" type="userNickName" :default-text="$store.getters.userInfo.nickName"></open-data> -->
             </view>
         </view>
 
@@ -91,7 +93,11 @@ export default {
                 userInfo: {
                     nickName: ''
                 }
-            }
+            },
+			wxUser: {
+				avatarUrl: '/static/pages/images/icon_center_avatar@3x.png',
+				nickName: '微信用户'
+			}
         };
     },
     /**
@@ -106,6 +112,7 @@ export default {
      * 生命周期函数--监听页面显示
      */
     onShow: function () {
+		this.wxUser = uni.getStorageSync('shareUserInfo')
 		this.$state = app.globalData.store.getters
         if (!app.globalData.store.getters.mobile || !app.globalData.store.getters.userInfo) {
             return;

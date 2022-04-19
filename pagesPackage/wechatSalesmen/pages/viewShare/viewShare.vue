@@ -168,7 +168,7 @@ export default {
 		let currPage = pages[pages.length - 1];
 		if (currPage.data.receive == undefined || currPage.data.receive == '') {
 		} else {
-			this.receive = currPage.data.receive;
+			this.receive = [...currPage.data.receive];
 			this.isEmpty = currPage.data.isEmpty;
 		}
         this.onShowClone3389();

@@ -116,7 +116,7 @@ export default {
                         lastPage.setData(
                             {
                                 nameErrorTip: isBlank(res.result.name) ? '请输入姓名' : null,
-                                phoneErrorTip: isBlank(res.result.phone) ? '请输入电话' : null,
+                                phoneErrorTip: isBlank(res.result.phone) ? '请输入联系方式' : null,
                                 regionErrorTip: (regionErrorTip = validateAddress(res.result.province, res.result.city, res.result.district))
                                     ? `请选择正确的${regionErrorTip}信息`
                                     : null,

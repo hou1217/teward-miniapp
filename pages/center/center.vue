@@ -6,12 +6,13 @@
 
             <view class="user-info" @tap.stop.prevent="toUserInfo">
                 <!-- 头像 -->
-
-                <open-data class="avatar" type="userAvatarUrl" default-avatar="/pagesPackage/pages/images/icon_center_avatar@3x.png"></open-data>
+				<image mode="scaleToFill" class="avatar" :src="wxUser.avatarUrl"></image>
+                <!-- <open-data class="avatar" type="userAvatarUrl" default-avatar="/pagesPackage/pages/images/icon_center_avatar@3x.png"></open-data> -->
                 <view class="name-phone">
                     <!-- 昵称 -->
                     <view class="name">
-                        <open-data type="userNickName" :default-text="$store.getters.userInfo.nickName"></open-data>
+						<text>{{wxUser.nickName}}</text>
+<!--                        <open-data type="userNickName" :default-text="$store.getters.userInfo.nickName"></open-data> -->
                         <text :class="isRealName ? 'realName hasRealName' : 'realName needRealName'" v-if="!needLogin" @tap.stop.prevent="toRealName">
                             {{ isRealName ? '已实名' : '未实名' }}
                         </text>
@@ -125,7 +126,11 @@ export default {
                 innerIndex: '',
                 image: '',
                 name: ''
-            }
+            },
+			wxUser: {
+				avatarUrl: '/static/pages/images/icon_center_avatar@3x.png',
+				nickName: '微信用户'
+			}
         };
     },
     /**
@@ -161,6 +166,7 @@ export default {
      * 生命周期函数--监听页面显示
      */
     onShow: function () {
+		this.wxUser = uni.getStorageSync('shareUserInfo')
         this.onShowClone3389();
     },
     methods: {
@@ -227,7 +233,9 @@ export default {
                         icon: 'none',
                         mask: true
                     });
-                    app.globalData.store.dispatch('setState', { ...app.globalData.store.getters, mobile: '' });
+					app.globalData.store.dispatch('clearState');
+					uni.clearStorageSync()
+                    // app.globalData.store.dispatch('setState', { ...app.globalData.store.getters, mobile: '' });
                     setTimeout(() => {
                         uni.switchTab({
                             url: '/pages/index/index'
@@ -279,10 +287,28 @@ export default {
             if (!this.handleUserAuth()) {
                 return;
             }
-
-            uni.navigateTo({
-                url: '../userInfo/userInfo'
-            });
+			if (!uni.getStorageSync('shareUserInfo')) {
+				uni.getUserProfile({
+					desc: '获取用户昵称和头像', // 声明获取用户个人信息后的用途，后续会展示在弹窗中，请谨慎填写
+					success: (res) => {
+						console.log(res)
+						this.setData({
+							wxUser: res.userInfo
+						});
+						uni.setStorageSync('shareUserInfo', res.userInfo)
+						uni.navigateTo({
+						    url: '../userInfo/userInfo'
+						});
+					},
+					fail: (res) => {
+						console.log(res)
+					}
+				})
+			} else {
+				uni.navigateTo({
+				    url: '../userInfo/userInfo'
+				});
+			}
         },
 
         /**
@@ -414,7 +440,10 @@ export default {
 </script>
 <style>
 /* pages/center/sheetTemplate.wxss */
-
+.avatar {
+	width: 70rpx;
+	height: 70rpx;
+}
 .header {
     margin-bottom: 20rpx;
     position: relative;

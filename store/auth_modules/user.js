@@ -52,8 +52,23 @@ const actions = {
 		  console.log(params[item])
 		  commit(item, params[item])
 	  })
-    
-  }
+  },
+  // 清除用户信息
+  async clearState({ commit, state }, params) {
+  	commit(Types.SET_X_TOKEN, null)
+	commit(Types.SET_USER_INFO, null)
+	commit(Types.SET_GRAY_MAP, null)
+	commit(Types.SET_MOBILE, null)
+	commit(Types.SET_SESSION_KEY, null)
+	commit(Types.SET_OPEN_ID, null)
+	commit(Types.SET_UNION_ID, null)
+	commit(Types.SET_USER_LAST_PRINTER, null)
+	commit(Types.SET_CONNECTED_PRINTER, null)
+	commit(Types.SET_USER_NAME, null)
+	commit(Types.SET_USER_ID, null)
+	commit(Types.SET_BIND_SHOP_SWITCH, null)
+	commit(Types.SET_KEEP_ALIVED, null)
+  },
 }
 const mutations = {
 	[Types.SET_X_TOKEN]: (state, params) => {

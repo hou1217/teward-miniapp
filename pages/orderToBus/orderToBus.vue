@@ -89,7 +89,8 @@ export default {
 			},
 			remark: '',
 			sendingCodeId: '',
-			authVisible: false
+			authVisible: false,
+			wxUser: null
 		};
 	},
 	/**
@@ -98,7 +99,7 @@ export default {
 	onLoad: function(options) {
 		const { sendingCodeId } = { ...options };
 		console.log(options);
-
+		this.sendingCodeId = sendingCodeId
 		if (sendingCodeId) {
 			this.getSendingCodeInfo(sendingCodeId);
 		}
@@ -119,6 +120,7 @@ export default {
 			this.receiveAddress = currPage.data.receiveAddress;
 			this.hasReceiveAddress = currPage.data.hasReceiveAddress;
 		}
+		this.wxUser = uni.getStorageSync('shareUserInfo')
 	},
 	methods: {
 		// 判断用户授权
@@ -233,9 +235,28 @@ export default {
 			if (!this.handleUserAuth()) {
 				return;
 			}
-
+			if (this.wxUser) {
+				this.sureOrder()
+			} else {
+				uni.getUserProfile({
+					desc: '获取用户昵称和头像', // 声明获取用户个人信息后的用途，后续会展示在弹窗中，请谨慎填写
+					success: (res) => {
+						console.log(res)
+						this.wxUser = res.userInfo
+						uni.setStorageSync('shareUserInfo', res.userInfo)
+						this.sureOrder()
+					},
+					fail: (res) => {
+						uni.setStorageSync('shareUserInfo', null)
+						console.log(res)
+					}
+				})
+			}
+			
+		},
+		sureOrder() {
 			const params = this.hasAddressMes();
-
+			
 			if (!params) {
 				uni.showToast({
 					title: '请输入完整的收寄信息',
@@ -243,7 +264,7 @@ export default {
 					mask: true
 				});
 			} else {
-				const { avatarUrl, nickName } = { ...app.globalData.store.getters.userInfo };
+				const { avatarUrl, nickName } = { ...this.wxUser };
 				params.headAddress = avatarUrl;
 				params.nickName = nickName;
 				addSendingCodeOrder({
@@ -251,7 +272,7 @@ export default {
 				})
 					.then(res => {
 						console.log(res);
-
+			
 						if (res.status) {
 							uni.showToast({
 								title: '订单创建成功',
@@ -277,7 +298,6 @@ export default {
 					});
 			}
 		},
-
 		hasAddressMes() {
 			const { receiveProv, receiveCity, receiveCountry, receiveAddress, receiveName, receiveMobile } = { ...this.receiveAddress };
 			const { sendProv, sendCity, sendCountry, sendAddress, sendName, sendMobile } = { ...this.sendAddress };

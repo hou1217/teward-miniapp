@@ -11,7 +11,21 @@
  */
 export default {
 	onShareAppMessage(e) {
-		
+		const pages = getCurrentPages()
+		const currentPage = pages[pages.length-1]
+		const url = currentPage.route
+		const options = currentPage.options
+		//拼接url的参数
+		let urlWithArgs = url + '?'
+		for(let key in options){
+		    let value = options[key]
+		    urlWithArgs += key + '=' + value + '&'
+		}
+		urlWithArgs = urlWithArgs.substring(0, urlWithArgs.length-1)
+		console.log(urlWithArgs)
+		return {
+		    path: urlWithArgs
+		};
 	},
     methods: {
         /**

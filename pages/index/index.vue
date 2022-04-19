@@ -801,9 +801,9 @@ export default {
                 options = this.options;
             }
 
-            if (!this.handleUserAuth()) {
-                return;
-            } // 初始化页面，尝试唤起年度账单
+            // if (!this.handleUserAuth()) {
+            //     return;
+            // } // 初始化页面，尝试唤起年度账单
 
             tryGoToNewBill();
             getApp().globalData.isScan = false;

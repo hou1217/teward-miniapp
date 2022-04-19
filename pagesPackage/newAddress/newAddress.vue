@@ -711,7 +711,7 @@ export default {
 						this.setData(
                             {
                                 nameErrorTip: isBlank(address.name) ? '请输入姓名' : null,
-                                phoneErrorTip: isBlank(address.phone) ? '请输入电话' : null,
+                                phoneErrorTip: isBlank(address.phone) ? '请输入联系方式' : null,
                                 regionErrorTip: (regionErrorTip = validateAddress(address.province, address.city, address.district)) ? `请选择正确的${regionErrorTip}信息` : null,
                                 address: address,
                                 regionText: address.province && address.city && address.district ? `${address.province}-${address.city}-${address.district}` : '请选择省-市-区'
