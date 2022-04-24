@@ -73,6 +73,7 @@
                             placeholder="详细地址"
                             v-model="address.address"
                             maxlength="50"
+							@input="listenAddress"
                             placeholder-class="input-place-holder"
                             type="text"
 							style="height: 120rpx !important;"

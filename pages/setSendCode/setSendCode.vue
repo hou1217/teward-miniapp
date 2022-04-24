@@ -78,7 +78,7 @@ export default {
 		this.wxUer = uni.getStorageSync('shareUserInfo')
         const firstSetSendCode = uni.getStorageSync('firstSetSendCode');
         const that = this;
-        const { avatarUrl, nickName } = { ...this.wxUer.userInfo };
+        const { avatarUrl, nickName } = { ...this.wxUer };
 		let pages = getCurrentPages();
 		let currPage = pages[pages.length - 1];
 		if (currPage.data.sendAddressMes == undefined || currPage.data.sendAddressMes == '') {
@@ -107,7 +107,7 @@ export default {
 
                     if (res.cancel) {
                         // 选择暂不设置 生成一个不包含 寄件信息的二维码
-                        const { avatarUrl, nickName } = { ...that.wxUer.userInfo };
+                        const { avatarUrl, nickName } = { ...that.wxUer };
                         uni.showLoading();
                         that.generateSendingCode({
                             request: JSON.stringify({
@@ -159,7 +159,7 @@ export default {
             if (this.setStatus) {
                 uni.showLoading();
                 const { province, city, district, address, name, phone } = { ...this.sendAddressMes };
-                const { avatarUrl, nickName } = { ...this.wxUer.userInfo };
+                const { avatarUrl, nickName } = { ...this.wxUer };
                 let params = {
                     creatorNickName: nickName,
                     creatorHeadAddress: avatarUrl,
@@ -261,7 +261,7 @@ export default {
                                     phone: null
                                 }
                             });
-                            const { avatarUrl, nickName } = { ...self.wxUer.userInfo };
+                            const { avatarUrl, nickName } = { ...self.wxUer };
                             uni.showLoading();
                             self.generateSendingCode({
                                 request: JSON.stringify({
@@ -289,7 +289,7 @@ export default {
 
                     if (res.status) {
                         if (!res.result) {
-                            const { avatarUrl, nickName } = { ...this.wxUer.userInfo };
+                            const { avatarUrl, nickName } = { ...this.wxUer };
                             this.generateSendingCode({
                                 request: JSON.stringify({
                                     creatorHeadAddress: avatarUrl,

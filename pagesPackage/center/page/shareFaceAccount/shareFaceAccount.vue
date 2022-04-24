@@ -101,6 +101,7 @@ export default {
             useRemarkVisible: false,
             // 备注弹窗状态控制
             expireDate: '',
+			wxUser: null,
             // 过期时间
             count: 0 // 分享人数
         };
@@ -110,6 +111,7 @@ export default {
      */
     onLoad: function (options) {
         console.log(options);
+		this.wxUser = uni.getStorageSync('shareUserInfo')
         let accountItem = JSON.parse(options.accountItem);
         let count = accountItem.countShartUser;
         let params = {
@@ -154,7 +156,9 @@ export default {
     /**
      * 生命周期函数--监听页面显示
      */
-    onShow: function () {},
+    onShow: function () {
+		this.wxUser = uni.getStorageSync('shareUserInfo')
+	},
     methods: {
         // 查询分享面单信息列表
         queryShareAccount: function () {
@@ -318,8 +322,8 @@ export default {
             generateSheetshareCode({
                 request: JSON.stringify({
                     shareUserID: app.globalData.store.getters.userId.toString(),
-                    shareNickName: app.globalData.store.getters.userInfo.nickName,
-                    sharePhotoUrl: app.globalData.store.getters.userInfo.avatarUrl,
+                    shareNickName: this.wxUser.nickName,
+                    sharePhotoUrl: this.wxUser.avatarUrl,
                     sheetType: accountItem.electronicType.toString(),
                     sheetCode: accountItem.sheetId || accountItem.electronicAccount
                 })

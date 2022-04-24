@@ -20,7 +20,7 @@
         <!-- 更多操作 -->
         <moreOperations ref="moreOperations" id="moreOperations" @refresh="refreshEvent" @setRefreshFlag="setRefreshFlag" :supplierItem="supplierItem"></moreOperations>
         <!-- 数据为空时 -->
-        <empty :is-empty="isEmpty"></empty>
+        <empty v-if="!isLogin" :is-empty="isEmpty"></empty>
     </view>
 
     <!-- 
