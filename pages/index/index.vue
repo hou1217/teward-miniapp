@@ -270,19 +270,22 @@ export default {
                 },
 
                 connectedPrinter: false
-            }
+            },
+			wxUser: null
         };
     },
     /**
      * 生命周期函数--监听页面加载
      */
     onLoad: function (options) {
+		this.wxUser = uni.getStorageSync('shareUserInfo')
         this.onLoadClone3389(options);
     },
     /**
      * 生命周期函数--监听页面显示
      */
     onShow: function () {
+		this.wxUser = uni.getStorageSync('shareUserInfo')
         this.onShowClone3389();
     },
 	onShareAppMessage:function(){
@@ -962,6 +965,7 @@ export default {
         handleOptionsScene: function (scene) {
             let newScene = decodeURIComponent(scene).split(';');
             let obj = {};
+			let that = this
             let handleType = {
                 // 扫（寄件码）的二维码
                 sendcode: () => {
@@ -975,29 +979,81 @@ export default {
                     if (!this.handleUserAuth()) {
                         return;
                     } // 添加共享电子面单账号
-
-                    addShareAccount({
-                        shareSheetUseDto: JSON.stringify({
-                            sheetCode: obj.id,
-                            useUserId: app.globalData.store.getters.userId.toString(),
-                            useNickName: app.globalData.store.getters.userInfo.nickName,
-                            usePhotoUrl: app.globalData.store.getters.userInfo.avatarUrl
-                        })
-                    }).then((res) => {
-                        if (res.status) {
-                            uni.showToast({
-                                title: '分享面单绑定成功！',
-                                icon: 'none',
-                                mask: true
-                            });
-                        } else {
-                            uni.showToast({
-                                title: res.message,
-                                icon: 'none',
-                                mask: true
-                            });
-                        }
-                    });
+					if (!this.wxUser) {
+							uni.showModal({
+							    title: '温馨提示',
+							    content: `您还没有授权获取微信名称和头像`,
+								showCancel: false,
+							    confirmText: '去授权',
+							    confirmColor: '#3B95FA',
+							    success: (res) => {
+							        if (res.confirm) {
+							            uni.getUserProfile({
+							            	desc: '获取用户昵称和头像', // 声明获取用户个人信息后的用途，后续会展示在弹窗中，请谨慎填写
+							            	success: (resUser) => {
+							            		console.log(resUser)
+							            		that.wxUser = resUser.userInfo
+							            		uni.setStorageSync('shareUserInfo', resUser.userInfo)
+												addShareAccount({
+												    shareSheetUseDto: JSON.stringify({
+												        sheetCode: obj.id,
+												        useUserId: app.globalData.store.getters.userId.toString(),
+												        useNickName: that.wxUser.nickName,
+												        usePhotoUrl: that.wxUser.avatarUrl
+												    })
+												}).then((resStatus) => {
+												    if (resStatus.status) {
+												        uni.showToast({
+												            title: '分享面单绑定成功！',
+												            icon: 'none',
+												            mask: true
+												        });
+												    } else {
+												        uni.showToast({
+												            title: resStatus.message,
+												            icon: 'none',
+												            mask: true
+												        });
+												    }
+												});
+							            	},
+							            	fail: (resUser) => {
+												uni.showToast({
+												    title: '分享面单绑定失败！',
+												    icon: 'none',
+												    mask: true
+												});
+							            		console.log(resUser)
+							            	}
+							            })
+							        }
+							    }
+							});
+					} else {
+						addShareAccount({
+						    shareSheetUseDto: JSON.stringify({
+						        sheetCode: obj.id,
+						        useUserId: app.globalData.store.getters.userId.toString(),
+						        useNickName: that.wxUser.nickName,
+						        usePhotoUrl: that.wxUser.avatarUrl
+						    })
+						}).then((res) => {
+						    if (res.status) {
+						        uni.showToast({
+						            title: '分享面单绑定成功！',
+						            icon: 'none',
+						            mask: true
+						        });
+						    } else {
+						        uni.showToast({
+						            title: res.message,
+						            icon: 'none',
+						            mask: true
+						        });
+						    }
+						});
+					}
+                    
                 },
                 // 代理管理分享处理
                 2: () => {
