@@ -59,6 +59,7 @@
             <view v-else>
                 <view class="record-item" v-for="(item, index) in recordList" :key="index">
                     <backInfo
+						:item="item"
                         :code="item.billCode"
                         :backTypeDesc="item.interceptorsType == 1 ? '退回寄件网点' : '退回寄件人'"
                         :mark="item.remark"
@@ -492,15 +493,16 @@ export default {
         // 查看物流
         onCheckExpressInfo(e) {
             console.log(e);
-            const code = e.detail.code;
+            const item = e.detail.item;
 
-            if (!code || code.length == 0) {
+            if (!item.code || item.code.length == 0) {
                 console.log('运单号不存在');
                 return;
             } // 进入订单轨迹页面
 
             uni.navigateTo({
-                url: '/pages/orderWay/index?billCode=' + code
+				url: '/pagesPackage/orderWay/index?billCode=' + item.billCode + '&expressNo=' + item.expressNo + '&phone=' + (item.sendMobile || item.recMobile)
+                // url: '/pages/orderWay/index?billCode=' + code
             });
         },
 

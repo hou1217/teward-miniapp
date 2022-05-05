@@ -13,7 +13,7 @@
           <text class='sendName'>{{item.sendMan}}</text>
         </view> -->
                     </view>
-                    <view class="content" :id="index" @tap="detailFunc">
+                    <view class="content" @tap="detailFunc(item)">
                         <view class="info">
                             <label class="recLabel">收</label>
                             <text class="text">{{ item.recMan }}</text>
@@ -255,17 +255,17 @@ export default {
             }
         },
 
-        detailFunc: function (e) {
-            const index = parseInt(e.currentTarget.id);
-            const list = this.list[index];
-            var info = {
-                tid: list.orderCode || list.tid,
-                shopId: list.shopId,
-                billCode: list.billCode,
-                expressNo: list.expressNo,
-                expressName: list.expressName
-            };
-            info = JSON.stringify(info); // wx.navigateTo({
+        detailFunc: function (item) {
+            // const index = parseInt(e.currentTarget.id);
+            // const list = this.list[index];
+            // var info = {
+            //     tid: list.orderCode || list.tid,
+            //     shopId: list.shopId,
+            //     billCode: list.billCode,
+            //     expressNo: list.expressNo,
+            //     expressName: list.expressName
+            // };
+            // info = JSON.stringify(info); // wx.navigateTo({
             //   url: '../common/tracks/track?info=' + info,
             // })
             // wx.navigateTo({
@@ -274,7 +274,7 @@ export default {
             //问题件到订单详情
 
             uni.navigateTo({
-                url: '/pages/orderWay/index?billCode=' + list.billCode
+                url: '/pagesPackage/orderWay/index?billCode=' + item.billCode + '&expressNo=' + item.expressNo + '&phone=' + (item.sendMobile || item.recMobile)
             });
         },
 

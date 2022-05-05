@@ -142,7 +142,8 @@ export default {
 	 */
 	onShareAppMessage: function (ops) {
 	    let url = '';
-	    url = '/pages/index/index?billCode=' + this.orderInfo.billCode;
+		url = '/pagesPackage/orderWay/index?billCode=' + this.orderInfo.billCode + '&expressNo=' + this.orderInfo.expressNo + '&phone=' + (this.orderInfo.sendMobile || this.orderInfo.recMobile)
+	    // url = '/pagesPackage/orderWay/index?billCode=' + this.orderInfo.billCode;
 	    return {
 	        title: '您好，您有一个新快递～',
 	        path: url,
@@ -221,7 +222,7 @@ export default {
 
             if (billCode) {
                 uni.navigateTo({
-                    url: '/pages/orderWay/index?billCode=' + billCode
+                    url: '/pagesPackage/orderWay/index?billCode=' + billCode + '&expressNo=' + this.list[0].expressNo + '&phone=' + (this.list[0].sendMobile || this.list[0].recMobile)
                 });
             } // wx.navigateTo({
             //   url: '../common/tracks/track?info=' + JSON.stringify(this.list[0]),

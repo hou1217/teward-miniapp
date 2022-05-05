@@ -285,7 +285,7 @@ import {
     cloudPrintScan
 } from '../../utils/service';
 import regeneratorRuntime from '../../libs/regenerator';
-import { isBlank, isMobile, isMobileOrTel, validateAddress } from '../../utils/util';
+import { isBlank, isMobile, isMobileOrTel, validateAddress, parseAddAddress } from '../../utils/util';
 import { BleUtil } from '../../service/blePrinter.js';
 import { userSettingTemplage } from '../../utils/data_manager';
 const app = getApp();
@@ -859,6 +859,7 @@ export default {
                     }).then((res) => {
                         if (res.status) {
                             const item = res.result[0];
+							parseAddAddress(item.address)
 
                             if (!(item.address && item.address.province && item.address.city && item.address.county)) {
                                 return;

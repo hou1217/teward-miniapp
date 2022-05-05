@@ -321,13 +321,7 @@
 				"enablePullDownRefresh": false
 			}
 		},
-		{
-			"path": "pages/queryCode/queryCode",
-			"style": {
-				"navigationBarTitleText": "查件码",
-				"enablePullDownRefresh": false
-			}
-		},
+
 		{
 			"path": "pages/index/page/serverStatus/serverStatus",
 			"style": {
@@ -336,24 +330,12 @@
 				"onReachBottomDistance": 20
 			}
 		},
-		{
-			"path": "pages/queryOrderNum/queryOrderNum",
-			"style": {
-				"navigationBarTitleText": "快递单号查询",
-				"enablePullDownRefresh": false
-			}
-		},
+		
 		{
 			"path": "pages/sheetTemplate/sheetTemplate",
 			"style": {
 				"enablePullDownRefresh": false,
 				"navigationBarTitleText": "面单模板"
-			}
-		},
-		{
-			"path": "pages/phoneSearch/index",
-			"style": {
-				"navigationBarTitleText": "我的快递"
 			}
 		},
 		
@@ -498,7 +480,34 @@
 	},
 	"subPackages": [{
 		"root": "pagesPackage",
-		"pages": [		{
+		"pages": [{
+			"path": "queryCode/queryCode",
+			"style": {
+				"navigationBarTitleText": "查件码",
+				"enablePullDownRefresh": false
+			}
+		},
+		{
+			"path": "orderWay/index",
+			"style": {
+				"enablePullDownRefresh": false,
+				"navigationBarTitleText": "订单轨迹"
+			}
+		},
+		{
+			"path": "phoneSearch/index",
+			"style": {
+				"navigationBarTitleText": "我的快递"
+			}
+		},
+		{
+			"path": "queryOrderNum/queryOrderNum",
+			"style": {
+				"navigationBarTitleText": "快递单号查询",
+				"enablePullDownRefresh": false
+			}
+		},
+		{
 			"path": "privacyPolicy/privacyPolicy",
 			"style": {}
 		}, {
@@ -697,6 +706,7 @@
 				"navigationBarTitleText": "连接帮助",
 				"enablePullDownRefresh": false
 			}
-		}]
+		}
+        ]
 	}]
 }

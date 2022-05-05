@@ -74,7 +74,7 @@ const formatNumber = (n) => {
 	n = n.toString();
 	return n[1] ? n : '0' + n;
 };
-const checkAddress = (address) => {
+const parseAddAddress = (address) => {
 	const list = uni.getStorageSync('region')
 	const proviceIndex = list.findIndex(item => item.text === address.province)
 	if (proviceIndex === -1) {
@@ -121,6 +121,7 @@ const checkAddress = (address) => {
 		}
 	}
 	uni.setStorageSync('region', list)
+	console.log(list)
 	return list
 };
 const showModal = (content) => {
@@ -445,5 +446,6 @@ module.exports = {
 	encryptMobile,
 	copyValue,
 	makePhoneCall,
-	getClientTitleBarInfo
+	getClientTitleBarInfo,
+	parseAddAddress
 };

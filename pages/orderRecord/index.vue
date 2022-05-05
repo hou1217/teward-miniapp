@@ -10,7 +10,7 @@
             </view>
         </view>
         <scroll-view class="scroll-view" scroll-y @scrolltoupper="upper" @scrolltolower="lower" @scroll="scroll" :scroll-into-view="toView" :scroll-top="scrollTop">
-            <view @tap="toBillWay" class="scroll-view-item bc_white" :data-text="orderIndex" v-for="(orderItem, orderIndex) in orderList" :key="orderItem.orderIndex">
+            <view @tap="toBillWay(orderItem)" class="scroll-view-item bc_white" :data-text="orderIndex" v-for="(orderItem, orderIndex) in orderList" :key="orderItem.orderIndex">
                 <view class="left-view">
                     <view class="left-view-up">
                         <text class="billtxt-up">{{ orderItem.sendCity }}-{{ orderItem.sendMan }}</text>
@@ -25,7 +25,7 @@
                 </view>
 
                 <view class="right-view" v-if="orderItem.billCode">
-                    <button open-type="share" class="share-icon" plain="" role="button" aria-label="" :aria-disabled="false" :data-text="orderItem.billCode">
+                    <button open-type="share" class="share-icon" plain="" role="button" aria-label="" :aria-disabled="false" :data-text="orderItem">
                         分享物流
                         <!-- <image src="../../images/express/share.png" style="border:none;width: 56rpx;height: 56rpx;background-size: 100%;background-color: #fff;"  /> -->
                     </button>
@@ -100,13 +100,14 @@ export default {
         let url = '';
 
         if (ops.from === 'button') {
-            let billCode = ops.target.dataset.text; // 来自页面内转发按钮
+            let item = ops.target.dataset.text; // 来自页面内转发按钮
 
             console.log('ops.target', ops.target);
             this.setData({
                 isShareAgain: true
             });
-            url = '/pages/index/index?billCode=' + billCode + '&isShareAgain=true' + '&token=' + getToken();
+			
+            url = '/pagesPackage/index/index?billCode=' + item.billCode + '&expressNo=' + item.expressNo + '&phone=' + (item.sendMobile || item.recMobile)
         }
 
         return {
@@ -140,12 +141,13 @@ export default {
         },
 
         //物流轨迹页
-        toBillWay(e) {
-            let index = e.currentTarget.dataset.text; //运单号为空不可跳
+        toBillWay(item) {
+            // let index = e.currentTarget.dataset.text; //运单号为空不可跳
 
-            if (this.orderList[index].billCode) {
+            if (item.billCode) {
                 uni.navigateTo({
-                    url: '/pages/orderWay/index?billCode=' + this.orderList[index].billCode
+					url: '/pagesPackage/orderWay/index?billCode=' + item.billCode + '&expressNo=' + item.expressNo + '&phone=' + (item.sendMobile || item.recMobile)
+                    // url: '/pages/orderWay/index?billCode=' + this.orderList[index].billCode
                 });
             }
         },

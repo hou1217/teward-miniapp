@@ -1998,3 +1998,25 @@ export const cancelOrderApi = (params) => {
         '1'
     );
 };
+// 查收寄模块 订单查询
+
+export const getBills = (params) => {
+    return invokeAuthenticate(
+        `${baseUrl}/getBills`,
+        {
+            data: params
+        },
+        '1'
+    );
+};
+// 小程序运单轨迹查询
+
+export const getTraceInfo = (params) => {
+    return invokeAuthenticate(
+        `${baseUrl}/getTraceInfo`,
+        {
+            data: params
+        },
+        '1'
+    );
+};

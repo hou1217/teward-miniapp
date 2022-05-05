@@ -44,6 +44,10 @@ export default {
      * 组件的属性列表
      */
     props: {
+		item: {
+			type: Object,
+			default: {}
+		},
         // 订单号
         code: {
             type: String,
@@ -92,12 +96,12 @@ export default {
 
         // 查看物流信息
         onCheckExpressInfo(e) {
-            console.log(this.code); // 参数为运单号
+            console.log(this.item); // 参数为运单号
 
-            const code = this.code;
+            const item = this.item;
             this.$emit('checkExpressInfo', {
                 detail: {
-                    code: code
+                    item: item
                 }
             });
         },

@@ -34,7 +34,7 @@
                                     <text>{{ item.recAddress }}</text>
                                 </view>
                             </view>
-                            <view class="express" v-if="isShowTrack" :data-index="index" @tap.stop.prevent="onTrack">查看物流</view>
+                            <view class="express" v-if="isShowTrack" :data-index="index" @tap.stop.prevent="onTrack(item)">查看物流</view>
                         </view>
                     </view>
                 </view>
@@ -117,16 +117,16 @@ export default {
             });
         },
         // 查看物流
-        onTrack: function (e) {
-            let info = this.createInfo(e);
+        onTrack: function (item) {
+            // let info = this.createInfo(e);
 
-            if (typeof info !== 'object') {
-                info = JSON.parse(info);
-            } //运单号为空不可跳
+            // if (typeof info !== 'object') {
+            //     info = JSON.parse(info);
+            // } //运单号为空不可跳
 
-            if (info.billCode) {
+            if (item.billCode) {
                 uni.navigateTo({
-                    url: '/pages/orderWay/index?billCode=' + info.billCode
+                    url: '/pagesPackage/orderWay/index?billCode=' + item.billCode + '&expressNo=' + item.expressNo + '&phone=' + (item.sendcMobile || item.recMobile)
                 });
             }
         },

@@ -59,7 +59,7 @@
                     </view>
 
                     <view class="action-btn">
-                        <button @tap="toExpress" :data-id="item.billCode">查看物流</button>
+                        <button @tap="toExpress(item)">查看物流</button>
                         <button @tap="problemInfo" :data-item="item">问题信息</button>
                         <button @tap="reply" class="blue" :data-item="item">再次回复</button>
                     </view>
@@ -399,13 +399,13 @@ export default {
             this.getProblemList('refresh'); // }
         },
 
-        toExpress(event) {
-            console.log(event);
-            const billCode = event.currentTarget.dataset.id; //运单号为空不可跳
+        toExpress(item) {
+            // console.log(event);
+            // const billCode = event.currentTarget.dataset.id; //运单号为空不可跳
             // if (info.billCode) {
 
             uni.navigateTo({
-                url: '/pages/orderWay/index?billCode=' + billCode
+                url: '/pagesPackage/orderWay/index?billCode=' + item.billCode + '&expressNo=' + item.expressNo + '&phone=' + (item.sendMobile || item.recMobile)
             }); // }
             // wx.navigateTo({
             //   url: '/pages/problem-detail/index?type=2&order=' + order

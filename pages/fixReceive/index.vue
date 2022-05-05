@@ -423,7 +423,7 @@ export default {
 
             if (item.billCode) {
                 uni.navigateTo({
-                    url: '/pages/orderWay/index?billCode=' + item.billCode
+                    url: '/pagesPackage/orderWay/index?billCode=' + item.billCode + '&expressNo=' + item.expressNo + '&phone=' + (item.sendMobile || item.recMobile)
                 });
             }
         },

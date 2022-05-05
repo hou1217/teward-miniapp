@@ -83,11 +83,9 @@ export default {
 		let currPage = pages[pages.length - 1];
 		if (currPage.data.sendAddressMes == undefined || currPage.data.sendAddressMes == '') {
 		} else {
-			this.$nextTick(() => {
 				this.sendAddressMes = currPage.data.sendAddressMes;
 				this.setStatus = currPage.data.setStatus;
 				console.log(this.sendAddressMes);
-			});
 		}
         if (!firstSetSendCode) {
             uni.showModal({

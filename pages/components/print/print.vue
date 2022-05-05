@@ -88,7 +88,7 @@
                     >
                         直接打印
                     </button>
-                    <button v-if="!print && item.billCode" class="shareButton" open-type="share" :data-text="item.billCode">分享</button>
+                    <button v-if="!print && item.billCode" class="shareButton" open-type="share" :data-text="item">分享</button>
                     <view class="look_express" v-if="!print" :data-ind="index" @tap.stop.prevent="onExpress">查看物流</view>
                 </view>
             </view>
@@ -1316,7 +1316,7 @@ export default {
             };
             this.$emit('express', {
                 detail: {
-                    info: info
+                    info: list
                 }
             });
         },

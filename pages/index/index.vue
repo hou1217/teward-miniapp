@@ -216,7 +216,7 @@ export default {
                 {
                     image: '/static/pages/images/protocolCourier_b.png',
                     url: '/pages/shopOrder/shopOrder',
-                    title: '物流总览',
+                    title: '快件跟踪',
                     eventId: 'home_logistic_view'
                 },
                 {
@@ -227,7 +227,7 @@ export default {
                 },
                 {
                     image: '/static/pages/images/custom/checkOrder.png',
-                    url: '/pages/phoneSearch/index',
+                    url: '/pagesPackage/phoneSearch/index',
                     title: '查快递',
                     eventId: 'home_inquiry_express'
                 },
@@ -392,7 +392,7 @@ export default {
             app.mtj.trackEvent('home_logistics_query'); // 进入快递单号查询页面
 
             uni.navigateTo({
-                url: '/pages/queryOrderNum/queryOrderNum'
+                url: '/pagesPackage/queryOrderNum/queryOrderNum'
             });
         },
 
@@ -833,9 +833,12 @@ export default {
                 });
             } else if (options.billCode) {
                 // 分享的运单跳转
-                uni.navigateTo({
-                    url: '/pages/orderWay/index?billCode=' + options.billCode + '&token=' + getToken()
-                });
+				uni.navigateTo({
+				    url: '/pages/queryOrderNum/queryOrderNum?billCode=' + options.billCode
+				});
+                // uni.navigateTo({
+                //     url: '/pages/orderWay/index?billCode=' + options.billCode + '&token=' + getToken()
+                // });
             } // 获取公告消息
 
             this.getNotice();

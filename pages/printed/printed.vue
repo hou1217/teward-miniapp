@@ -157,38 +157,40 @@ export default {
         }; // 来自页面内的按钮的转发
 
         if (options.from == 'button') {
-            var dataid = options.target.dataset; //上方data-id=shareBtn设置的值
+            var data = options.target.dataset; //上方data-id=shareBtn设置的值
             // 此处可以修改 shareObj 中的内容
 
-            shareObj.path = '/pages/orderWay/index?billCode=' + dataid.id + '&isShareAgain=true' + '&token=' + getToken();
-        }
+            shareObj.path = '/pagesPackage/orderWay/index?billCode=' + data.billCode + '&expressNo=' + data.expressNo + '&phone=' + (data.sendMobile || data.recMobile);
+        } else {
+			shareObj.path = '/pages/printed/printed'
+		}
 
         console.log('shareObj.path', shareObj.path); // 返回shareObj
 
         return shareObj;
     },
-    /**
-     * 用户点击右上角分享
-     */
-    onShareAppMessage: function (ops) {
-        let url = '';
+    // /**
+    //  * 用户点击右上角分享
+    //  */
+    // onShareAppMessage: function (ops) {
+    //     let url = '';
 
-        if (ops.from === 'button') {
-            let billCode = ops.target.dataset.text; // 来自页面内转发按钮
+    //     if (ops.from === 'button') {
+    //         let billCode = ops.target.dataset.text; // 来自页面内转发按钮
 
-            console.log('ops.target', ops.target);
-            url = '/pages/index/index?billCode=' + billCode;
-        }
+    //         console.log('ops.target', ops.target);
+    //         url = '/pages/index/index?billCode=' + billCode;
+    //     }
 
-        return {
-            title: '您好，您有一个新快递～',
-            path: url,
-            imageUrl: '/static/images/icon_shareWaybill.png',
-            success: function (res) {
-                console.log('res', res);
-            }
-        };
-    },
+    //     return {
+    //         title: '您好，您有一个新快递～',
+    //         path: url,
+    //         imageUrl: '/static/images/icon_shareWaybill.png',
+    //         success: function (res) {
+    //             console.log('res', res);
+    //         }
+    //     };
+    // },
     methods: {
         //刷新列表
         refreshList: function () {
@@ -211,7 +213,7 @@ export default {
 
             if (expressInfo.billCode) {
                 uni.navigateTo({
-                    url: '/pages/orderWay/index?billCode=' + expressInfo.billCode
+                    url: '/pagesPackage/orderWay/index?billCode=' + expressInfo.billCode + '&expressNo=' + expressInfo.expressNo + '&phone=' + (expressInfo.sendMobile || expressInfo.recMobile)
                 });
             }
         },

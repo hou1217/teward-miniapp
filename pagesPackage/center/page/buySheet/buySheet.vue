@@ -445,7 +445,7 @@ export default {
             var siteList = this.sheetList;
             var index = this.changeSite[0];
             this.setData({
-                'formData.sheetLabel': siteList.length > 0 ? siteList[index].companyId + ' ' + siteList[index].siteName + '(' + siteList[index].siteCode + ')' : '',
+                'formData.sheetLabel': siteList.length > 0 ? siteList[index].siteName + '(' + siteList[index].siteCode + ')' : '',
                 'formData.maxBuyNum': siteList.length > 0 ? siteList[index].remainCount : '',
 				'formData.count': siteList.length > 0 ? siteList[index].count : '',
 				'formData.buyNum': '',
@@ -718,7 +718,7 @@ export default {
 					if (list.length === 1) {
 						this.$nextTick(() => {
 							this.sheetList = list
-							this.formData.sheetLabel = list[0].companyId + ' ' + list[0].siteName + '(' + list[0].siteCode + ')'
+							this.formData.sheetLabel = list[0].siteName + '(' + list[0].siteCode + ')'
 							this.formData.maxBuyNum = list[0].remainCount
 							this.formData.count = list[0].count
 							this.sheetActiveItem = list[0]

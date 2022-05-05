@@ -198,7 +198,7 @@ import region from '../../components/region/region';
 import iIcon from '@/components/icon/index';
 import regeneratorRuntime from '../../libs/regenerator';
 import { getGPSAddress, parseAddress, addOrUpdateSenderAddess, addOrUpdateReceiverAddess, setBuriedPoint, login, miniappLogin, wxGetUserInfo } from '../../utils/service';
-import { isBlank, isMobileOrTel, validateAddress } from '../../utils/util';
+import { isBlank, isMobileOrTel, validateAddress, parseAddAddress } from '../../utils/util';
 const app = getApp()
 export default {
     components: {
@@ -608,6 +608,8 @@ export default {
                     })
                         .then((res) => {
                             const address = res.result[0].address;
+							parseAddAddress(address)
+							this.$refs.regionRef.updateRegion()
 							// this.$nextTick(() => {
 							// 	let regionErrorTip;
 							// 		this.regionErrorTip = (regionErrorTip = validateAddress(address.province, address.city, address.county)) ? `请选择正确的${regionErrorTip}信息` : null;
@@ -701,6 +703,8 @@ export default {
                 .then((res) => {
                     if (res.status) {
                         const temp = res.result[0];
+						parseAddAddress(temp.address)
+						this.$refs.regionRef.updateRegion()
                         let address = this.address;
                         address.name = temp.name || address.name;
                         address.phone = temp.phone || address.phone;
@@ -708,6 +712,7 @@ export default {
                         address.city = temp.address && temp.address.city ? temp.address.city : address.city;
                         address.district = temp.address && temp.address.county ? temp.address.county : address.district;
                         address.address = temp.address && temp.address.detail ? temp.address.detail.slice(0, 50) : address.address;
+						
                         let regionErrorTip;
 						this.setData(
                             {

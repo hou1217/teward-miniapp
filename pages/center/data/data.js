@@ -57,7 +57,7 @@ export const menuList = [
             },
             {
                 image: '/static/pages/images/icon_center_search_code@3x.png',
-                url: '/pages/queryCode/queryCode',
+                url: '/pagesPackage/queryCode/queryCode',
                 name: '查件码',
                 eventId: 'query_ode'
             },
