@@ -57,15 +57,35 @@
 				</view>
 			</scroll-view>
 		</view>
-		
+		<!-- 授权弹窗 -->
+		<van-popup :show="authVisible" custom-class="popup" position="bottom" @touchmove.native.stop.prevent="touchmove" @close="closeAuthPopup" @click-overlay="closeAuthPopup">
+		    <view class="authPrinterTotol">
+		        <view class="closePopup" @tap="closeAuthPopup">x</view>
+		        <view class="authText">欢迎使用中通快递管家</view>
+		        <button class="authWxLogin" open-type="getUserInfo" @getuserinfo="getUserInfo" lang="zh_CN">
+		            <image src="/static/images/wxIco.png" class="wxIco"></image>
+		            <view>微信授权</view>
+		        </button>
+		    </view>
+		</van-popup>
 		
 	</view>
 </template>
 
 <script>
-import { getTraceInfo } from '../../utils/service';
+import vanPopup from '../../components/popup/index';
+import {
+	getTraceInfo,
+	wxGetUserInfo,
+    setBuriedPoint,
+    miniappLogin,
+    login,
+    wxLogin
+	} from '../../utils/service';
 const utils = require('../../utils/util');
 const QQMapWX = require('../../utils/qqmap-wx-jssdk.min.js');
+
+const app = getApp()
 //地图自动缩放
 const autoScale = (mapData) => {
   var retScale = 10
@@ -104,6 +124,7 @@ const autoScale = (mapData) => {
 export default {
     data() {
         return {
+			authVisible: false,
 			expressList:{
 				ZTO: '/pagesPackage/static/image/zto@2x.png',
 				YD: '/pagesPackage/static/image/yd@2x.png',
@@ -142,10 +163,13 @@ export default {
 			latitude: '',
 			longitude: '',
         };
-    }
+    },
+	components: {
+	    vanPopup
+	},
     /**
      * 生命周期函数--监听页面加载
-     */,
+     */
     onLoad: function (options) {
 		this.options = options
         console.log('------orderWay options------', options);
@@ -176,9 +200,10 @@ export default {
 		// 	],
 		// 	billCode: ""
 		// })
-		this.getTrace()
-		
     },
+	onShow: function(){
+		this.handleUserAuth()
+	},
     onShareAppMessage(ops) {
 
         let url = '/pagesPackage/orderWay/index?billCode=' + this.options.billCode + '&expressNo=' + this.options.expressNo + '&phone=' + this.options.phone;
@@ -200,6 +225,100 @@ export default {
      */
     onUnload: function () {},
     methods: {
+		/**
+		 * 判断登录授权
+		 */
+		handleUserAuth: function () {
+			let that = this
+		    if (!app.globalData.store.getters.mobile || !app.globalData.store.getters.userInfo) {
+		        wxGetUserInfo().then((res) => {
+		            if (!res) {
+		                this.setData({
+		                    authVisible: true
+		                });
+		                return false;
+		            } else {
+		                if (!app.globalData.store.getters.mobile || !app.globalData.store.getters.userInfo) {
+		                    wxLogin()
+		                        .then((res) => miniappLogin(res))
+		                        .then((res) => {
+		                            console.log(res);
+		
+		                            if (!res) {
+		                                uni.showModal({
+		                                    title: '温馨提示',
+		                                    content: '登录后才可进行更多操作，请登录',
+		                                    cancelText: '暂不登录',
+		                                    confirmText: '立即登录',
+		                                    cancelColor: '#333333',
+		                                    confirmColor: '#3B95FA',
+		                                    success: function (res) {
+		                                        uni.hideLoading();
+		
+		                                        if (res.confirm) {
+		                                            uni.navigateTo({
+		                                                url: '/pages/authorization/authorization'
+		                                            });
+		                                        } else if (res.cancel) {
+		                                            //
+		                                        }
+		                                    }
+		                                });
+		                                return false;
+		                            } else {
+		                                // this.setData({
+		                                //   needLogin: true
+		                                // })
+		                                console.log(app.globalData.store.getters);
+										that.getTrace()
+		                                return true;
+		                            }
+		                        });
+		                } else {
+							that.getTrace()
+		                    return true;
+		                }
+		            }
+		        });
+		        return false;
+		    }
+			that.getTrace()
+		    return true;
+		},
+		
+		/**
+		 * 获取用户信息
+		 */
+		getUserInfo: function (e) {
+		    if (e.detail.errMsg == 'getUserInfo:fail auth deny') {
+		        uni.hideLoading();
+		        this.closeAuthPopup();
+		        console.log('用户拒绝授权');
+		        return;
+		    } //登录
+		
+		    login().then(() => {
+		        this.onShowClone3389({});
+		        wxGetUserInfo().then(() => {
+		            this.onShowClone3389({});
+		        });
+		        this.closeAuthPopup(); // 数据埋点
+		
+		        let params = {
+		            eventId: '00002'
+		        };
+		        setBuriedPoint(params);
+		    });
+		},
+		
+		/**
+		 * 关闭授权弹窗
+		 */
+		closeAuthPopup: function () {
+		    this.setData({
+		        authVisible: false
+		    });
+		},
 		getExpressImage(item, index) {
 			if (item.scanType === '待揽收') {
 				if (index === this.expressInfo.traces.length - 1) {
@@ -284,8 +403,8 @@ export default {
 			console.log('占位：函数 copyValue 未声明');
 		},
         buildMakerAndLine(mapData) {
+			if (!mapData.senderAddress) return
             var senderAddress = mapData.senderAddress.prov + mapData.senderAddress.city + mapData.senderAddress.area + mapData.senderAddress.address
-            var receiverAddress = mapData.receiverAddress.prov + mapData.receiverAddress.city + mapData.receiverAddress.area + mapData.receiverAddress.address
         
             var markers = []
         
@@ -329,6 +448,14 @@ export default {
                     display: 'ALWAYS'
                   }
                 })
+				if (!mapData.receiverAddress) {
+					that.setData({
+					  markers: markers
+					})
+					return
+				}
+				var receiverAddress = mapData.receiverAddress.prov + mapData.receiverAddress.city + mapData.receiverAddress.area + mapData.receiverAddress.address
+				
                 //调用地址解析接口
                 qqmapsdk.geocoder({
                   //获取表单传入地址
@@ -421,13 +548,14 @@ export default {
 <style lang="scss" scoped>
 	.express-info {
 		position: fixed;
-		top: 50%;
+		top: 40%;
 		left: 20rpx;
 		width: 710rpx;
 		height: 100vh;
 		background-color: #FFFFFF;
 		box-shadow: 0px 4rpx 14rpx 0px rgba(0, 0, 0, 0.04);
 		border: 2rpx solid #E6E6E6;
+		border-radius: 16rpx;
 		transition: top 500ms ease-in-out;
 		&.all {
 			top: 0;

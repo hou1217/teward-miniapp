@@ -157,7 +157,7 @@ export default {
         }; // 来自页面内的按钮的转发
 
         if (options.from == 'button') {
-            var data = options.target.dataset; //上方data-id=shareBtn设置的值
+            var data = options.target.dataset.text; //上方data-id=shareBtn设置的值
             // 此处可以修改 shareObj 中的内容
 
             shareObj.path = '/pagesPackage/orderWay/index?billCode=' + data.billCode + '&expressNo=' + data.expressNo + '&phone=' + (data.sendMobile || data.recMobile);
