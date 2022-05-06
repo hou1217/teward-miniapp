@@ -14,10 +14,10 @@
             </view> -->
 			<view class="search-area">
 				<view class="search-zone">
-					<view class="search-inner">	
+					<view class="search-inner" @tap="goQueryOrder">	
 						<image class="searchImage" src="/static/pages/images/searchImage@3x.png"></image>	
-						<input type="text" class="searchInput" @confirm="inputSearchEvent" confirm-type="search" v-model="billCode" placeholder="请输入或扫描运单号" />	
-						<image mode="widthFix" class="scanImage" src="/static/pages/images/boldScan.png" @tap.stop="getOrderNumByCode"></image>
+						<input type="text" disabled="true" class="searchInput" @confirm="inputSearchEvent" confirm-type="search" v-model="billCode" placeholder="请输入或扫描运单号" />	
+						<image mode="widthFix" class="scanImage" src="/static/pages/images/boldScan.png"></image>
 					</view>
 				</view>
 				<view class="tab-zone">
@@ -324,6 +324,11 @@ export default {
 			this.timeRange = [formatDate(new Date(), '-', 'date'), formatDate(new Date(), '-', 'date')]
 			this.dateFrom = formatDate(new Date(), '-', 'date') + ' 00:00:00'
 		    this.dateTo = formatDate(new Date(), '-', 'date') + ' 23:59:59'
+		},
+		goQueryOrder() {
+			uni.navigateTo({
+			    url: '/pagesPackage/queryOrderNum/queryOrderNum'
+			});
 		},
 		/**
 		 * 通过扫一扫获取运单号

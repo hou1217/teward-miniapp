@@ -362,13 +362,17 @@ export default {
 				phone: this.options.phone
 			})
 			if (res.status) {
-				this.expressInfo = res.result
+				const express = {...res.result}
 				this.buildMakerAndLine(res.result)
 				if (!res.result.traces || (res.result.traces && res.result.traces.length === 0)) {
 					this.expressNull = true
 				} else {
 					this.expressNull = false
+					if (express.expressNo === 'SF') {
+						express.traces = express.traces.reverse()
+					}
 				}
+				this.expressInfo = express
 			} else {
 				uni.showToast({
 					title: res.message,
