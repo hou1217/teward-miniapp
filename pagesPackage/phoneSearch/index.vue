@@ -219,35 +219,7 @@ export default {
 			// 查询日期类型 1：按天；2：按月
 			isSearch: false,
 			// 是否搜索
-			orderList: [{
-				sendDate: '2011-12-12 12:12:12',
-				expressNo: 'SF',
-				statusName: '已揽收',
-				status: 2,
-				billCode: '12313131',
-				address: {
-					area: '宝山区',
-					address: '祁连山路1333号',
-					city: '上海市',
-					telnumber: '13344445555',
-					prov: '上海',
-					linkman: 'sss'
-				}
-			}, {
-				sendDate: '2011-12-12 12:12:12',
-				expressNo: 'SF',
-				statusName: '已揽收',
-				status: 2,
-				billCode: '12313131',
-				address: {
-					area: '宝山区',
-					address: '祁连山路1333号',
-					city: '上海市',
-					telnumber: '13344445555',
-					prov: '上海',
-					linkman: 'sss'
-				}
-			}],
+			orderList: [],
 			// 订单列表
 			current: 1,
 			// 当前页数

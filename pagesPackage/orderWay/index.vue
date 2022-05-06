@@ -39,20 +39,18 @@
 						<image class="null-image" src="/pagesPackage/static/image/kong_wcp@2x.png"></image>
 						<view class="null-text">暂无物流详情</view>
 					</view>
-					<view class="express-info-detail-column active" v-else>
-						<view v-for="(item, index) in expressInfo.traces" :key="index">
+					<view class="express-info-detail-column" :class="index===0 ? 'active' : ''" v-else v-for="(item, index) in expressInfo.traces" :key="index">
 							<view class="express-info-detail-time">{{item.scanDate}}</view>
 							<view class="express-info-detail-content">
 								<view class="express-info-detail-icon">
 									<image v-if="getExpressImage(item, index)" class="express-info-detail-image" :src="getExpressImage(item, index)"></image>
-									<view v-else class="point" :class="index===expressInfo.traces.length - 1 ? 'active' : ''"></view>
+									<view v-else class="point" :class="index===0 ? 'active' : ''"></view>
 								</view>
 								<view class="express-info-detail-content">
 									<view class="express-info-detail-status">{{item.scanType}}</view>
 									<view class="express-info-detail-desc">{{item.desc}}</view>
 								</view>
 							</view>
-						</view>
 					</view>
 				</view>
 			</scroll-view>
@@ -321,35 +319,35 @@ export default {
 		},
 		getExpressImage(item, index) {
 			if (item.scanType === '待揽收') {
-				if (index === this.expressInfo.traces.length - 1) {
+				if (index === 0) {
 					return '/pagesPackage/static/image/icon_yilanshou@2x.png'
 				} else {
 					return '/pagesPackage/static/image/yilanjian@2x.png'
 				}
 			}
 			if (item.scanType === '运输中') {
-				if (index === this.expressInfo.traces.length - 1) {
+				if (index === 0) {
 					return '/pagesPackage/static/image/icon_yunshuz@2x.png'
 				} else {
 					return '/pagesPackage/static/image/icon_qs_28@2x.png'
 				}
 			}
 			if (item.scanType === '派件中') {
-				if (index === this.expressInfo.traces.length - 1) {
+				if (index === 0) {
 					return '/pagesPackage/static/image/paisongz@2x.png'
 				} else {
 					return '/pagesPackage/static/image/icon_ps@2x.png'
 				}
 			}
 			if (item.scanType === '待取件') {
-				if (index === this.expressInfo.traces.length - 1) {
+				if (index === 0) {
 					return '/pagesPackage/static/image/daiqujian@2x.png'
 				} else {
 					return '/pagesPackage/static/image/daiqujian_gry@2x.png'
 				}
 			}
 			if (item.scanType === '已签收') {
-				if (index === this.expressInfo.traces.length - 1) {
+				if (index === 0) {
 					return '/pagesPackage/static/image/yiqianshou@2x.png'
 				} else {
 					return '/pagesPackage/static/image/yiqianshou_gry@2x.png'
@@ -448,11 +446,13 @@ export default {
                     display: 'ALWAYS'
                   }
                 })
-				if (!mapData.receiverAddress) {
+				if (!mapData.receiverAddress || !mapData.traces || mapData.traces[0].scanType !== '已签收') {
 					that.setData({
-					  markers: markers
+						latitude: latitude,
+						longitude: longitude,
+						markers: markers
 					})
-					return
+					return false
 				}
 				var receiverAddress = mapData.receiverAddress.prov + mapData.receiverAddress.city + mapData.receiverAddress.area + mapData.receiverAddress.address
 				
@@ -561,6 +561,12 @@ export default {
 			top: 0;
 			left: 0;
 			width: 100%;
+			.express-info-detail-time {
+				width: 140rpx;
+			}
+			.express-info-detail-content {
+				width: 570rpx !important;
+			}
 		}
 		.scroll-detail {
 			height: 100vh;
@@ -589,7 +595,7 @@ export default {
 						color: #333333;
 					}
 					.express-info-detail-content {
-						width: 625rpx;
+						width: 530rpx;
 						position: relative;
 						.express-info-detail-content {
 							
@@ -603,13 +609,13 @@ export default {
 					}
 				}
 				.express-info-detail-time {
-					width: 100rpx;
+					width: 140rpx;
 					font-size: 22rpx;
 					color: #999999;
 					padding: 0 20rpx;
 				}
 				.express-info-detail-content {
-					width: 610rpx;
+					width: 530rpx;
 					position: relative;
 					
 					.express-info-detail-icon {
@@ -635,7 +641,6 @@ export default {
 					.express-info-detail-content {
 						
 						.express-info-detail-status {
-							width: 545rpx;
 							padding-left: 40rpx;
 							padding-bottom: 7rpx;
 							font-size: 28rpx;
@@ -644,7 +649,6 @@ export default {
 						}
 						.express-info-detail-desc {
 							padding: 0 40rpx 20rpx 40rpx;
-							width: 545rpx;
 							margin-top: 10rpx;
 							margin-bottom: 10rpx;
 							border-left: 2rpx dashed #CECECE;

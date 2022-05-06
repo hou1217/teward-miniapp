@@ -435,7 +435,7 @@ export default {
                     } else if (res.result && isNumber(res.result)) {
                         // 扫描运单条形码，跳转到物流详情页面
                         uni.navigateTo({
-                            url: '/pages/queryOrderNum/queryOrderNum?billCode=' + res.result
+                            url: '/pagesPackage/queryOrderNum/queryOrderNum?billCode=' + res.result
                         });
                     } else {
                         uni.showModal({
