@@ -28,7 +28,7 @@
 					<image class="copy" src="/static/images/express/copy.png"></image>
 				</view>
 			</view>
-			<view class="express-address" v-if="!showMore">
+			<view class="express-address" v-if="!showMore && expressInfo.receiverAddress && expressInfo.senderAddress">
 				<text class="express-address-text">{{expressInfo.senderAddress.city}}</text>
 				<image class="express-address-image" src="/static/images/express/arrow.png"></image>
 				<text class="express-address-text">{{expressInfo.receiverAddress.city}}</text>

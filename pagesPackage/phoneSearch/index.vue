@@ -16,7 +16,7 @@
 				<view class="search-zone">
 					<view class="search-inner">	
 						<image class="searchImage" src="/static/pages/images/searchImage@3x.png"></image>	
-						<input type="text" class="searchInput" confirm-type="search" v-model="billCode" placeholder="请输入或扫描运单号" />	
+						<input type="text" class="searchInput" @confirm="inputSearchEvent" confirm-type="search" v-model="billCode" placeholder="请输入或扫描运单号" />	
 						<image mode="widthFix" class="scanImage" src="/static/pages/images/boldScan.png" @tap.stop="getOrderNumByCode"></image>
 					</view>
 				</view>
@@ -168,7 +168,7 @@ import vanPopup from '../../components/popup/index';
 import timePicker from '../../components/time-picker/index'
 // pages/phoneSearch/index.js
 import { getBills, login, wxGetUserInfo, setBuriedPoint, wxLogin, miniappLogin } from '../../utils/service';
-import { formatDate, mGetDate } from '../../utils/util';
+import { formatDate, mGetDate, isNumber } from '../../utils/util';
 const utils = require('../../utils/util');
 const app = getApp();
 export default {
@@ -333,7 +333,17 @@ export default {
 		    uni.scanCode({
 		        success(res) {
 		            console.log(res);
-		
+					this.setData({
+						// 是否搜索
+						orderList: [],
+						// 订单列表
+						current: 1,
+						otherCurrent: 1,
+						// 当前页数
+						total: 0,
+						// 数据总条数
+						loadOver: false
+					});
 		            if (isNumber(res.result)) {
 		                self.billCode = res.result
 						self.searchOrderList()
@@ -366,6 +376,15 @@ export default {
 		            dateTo: formatDate(new Date(), '-', 'date') + ' 23:59:59'
 		        };
 		    }
+		},
+		// 输入运单号查询
+		inputSearchEvent() {
+			this.setData({
+			    orderList: [],
+			    current: 1,
+				otherCurrent: 1,
+			}); 
+			this.searchOrderList()
 		},
 		// 日期选择事件
 		onDateChange(type) {
@@ -489,7 +508,7 @@ export default {
 			});
 			this.searchOrderList();
 		},
-
+		
 		// 是否搜索
 		handleSearchBtn() {
 			this.setData({
@@ -562,7 +581,7 @@ export default {
 						}).then(resOther => {
 							if (resOther.status) {
 								if (resOther.list && resOther.list.length > 0) {
-									const arrOther = [...this.orderList, ...resOther.list, ...res.list];
+									const arrOther = [...this.orderList, ...res.list, ...resOther.list];
 									if (resOther.list.length < 10) {
 										this.setData({
 											orderList: arrOther,
