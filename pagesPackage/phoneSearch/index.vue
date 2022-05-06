@@ -76,7 +76,7 @@
 				<scroll-view class="scroll-view" :scroll-y="true">
 					<view class="orderItem" v-for="(item, index) in orderList" :key="index">
 						<view class="orderTitle flexBetween">
-							<view>发货：{{ item.sendDate }}</view>
+							<view>打印时间：{{ item.orderDate }}</view>
 <!-- 							<view class="fromText ellipsis" v-if="item.createUsername">来自：{{ item.createUsername }}</view> -->
 						</view>
 					
@@ -274,7 +274,7 @@ export default {
 	 * 页面上拉触底事件的处理函数
 	 */
 	onReachBottom: function() {
-		if (!this.loadOver) return false
+		if (this.loadOver) return false
 		this.current ++
 		this.searchOrderList();
 	},
@@ -370,7 +370,7 @@ export default {
 		onDateChange(type) {
 		    this.setData({
 		        dateType: type,
-		        listData: [],
+		        orderList: [],
 		        current: 1
 		    }); // 生成时间区间
 		
@@ -533,6 +533,7 @@ export default {
 			getBills(params).then(res => {
 				if (res.status) {
 					if (res.list && res.list.length > 0) {
+						uni.hideLoading();
 						const arr = [...this.orderList, ...res.list];
 						this.setData({
 							orderList: arr,

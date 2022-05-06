@@ -655,6 +655,7 @@ export default {
 							font-size: 24rpx;
 							font-weight: 400;
 							color: #999999;
+							word-break: break-all;
 						}
 					}
 				}
