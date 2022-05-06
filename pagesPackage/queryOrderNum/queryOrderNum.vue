@@ -156,18 +156,18 @@ export default {
 			// 将当前搜索记录存入缓存
 			const self = this; // 校验运单号是否符合规则
 
-			const inputValid = this.validBillCode({
-				code: this.inputValue
-			}); // 不符合规则
+			// const inputValid = this.validBillCode({
+			// 	code: this.inputValue
+			// }); // 不符合规则
 
-			if (!inputValid) {
-				uni.showToast({
-					title: '请输入正确的运单号',
-					icon: 'none',
-					duration: 1500
-				});
-				return;
-			} // 跳转到‘订单轨迹’页面
+			// if (!inputValid) {
+			// 	uni.showToast({
+			// 		title: '请输入正确的运单号',
+			// 		icon: 'none',
+			// 		duration: 1500
+			// 	});
+			// 	return;
+			// } // 跳转到‘订单轨迹’页面
 			const historyList = [...this.historyList];
 			console.log(historyList.indexOf(this.inputValue)); // 如果列表中已经存在，删除旧值，重新插入容器顶部
 			const historyIndex = historyList.findIndex((item) => item.text === this.inputValue)
