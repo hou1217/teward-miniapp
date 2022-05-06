@@ -9,7 +9,7 @@
 					<image :src="expressList[options.expressNo]" class="express-company-image"></image>
 					<view class="express-status-info">
 						<view class="express-status hasExpress" v-if="!expressNull">{{expressInfo.traces[0].scanType}}</view>
-						<view class="express-status" v-else>暂无物流详情</view>
+						<view class="express-status" v-else><text style="color: #3B95FA;padding-right: 20rpx;">待揽收</text>暂无物流详情</view>
 						<view class="express-name">快递公司：{{expressNameList[options.expressNo]}}</view>
 					</view>
 				</view>

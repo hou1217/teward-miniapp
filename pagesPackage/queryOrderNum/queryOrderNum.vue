@@ -33,7 +33,7 @@
 		<van-popup :show="phoneVisible" custom-class="popup" position="center" @touchmove.native.stop.prevent="touchmove" @click-overlay="onClosePhone">
 			<view class="phone-box">
 				<view class="phone-header">身份验证</view>
-				<view class="phone-input-volumn"><input class="phone-input" type="number" maxlength="11" v-model="phone" placeholder="请输入寄件人或收件人的手机号再次确认" /></view>
+				<view class="phone-input-volumn"><input class="phone-input" type="number" maxlength="11" v-model.trim="phone" placeholder="请输入寄件人或收件人的手机号再次确认" /></view>
 				<view class="bottom-btn">
 					<view class="cancel-btn" @tap="onClosePhone">取消</view>
 					<view class="confirm-btn" @tap="phoneSearch">确认</view>

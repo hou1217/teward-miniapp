@@ -332,21 +332,11 @@ export default {
 		    const self = this;
 		    uni.scanCode({
 		        success(res) {
-		            console.log(res);
-					this.setData({
-						// 是否搜索
-						orderList: [],
-						// 订单列表
-						current: 1,
-						otherCurrent: 1,
-						// 当前页数
-						total: 0,
-						// 数据总条数
-						loadOver: false
-					});
 		            if (isNumber(res.result)) {
 		                self.billCode = res.result
-						self.searchOrderList()
+						uni.navigateTo({
+						    url: '/pagesPackage/queryOrderNum/queryOrderNum?billCode=' + self.billCode
+						});
 		            } else {
 		                uni.showToast({
 		                    title: '未识别到运单号',
@@ -379,12 +369,9 @@ export default {
 		},
 		// 输入运单号查询
 		inputSearchEvent() {
-			this.setData({
-			    orderList: [],
-			    current: 1,
-				otherCurrent: 1,
-			}); 
-			this.searchOrderList()
+			uni.navigateTo({
+			    url: '/pagesPackage/queryOrderNum/queryOrderNum?billCode=' + this.billCode
+			});
 		},
 		// 日期选择事件
 		onDateChange(type) {
@@ -553,7 +540,6 @@ export default {
 				pageNum: this.current,
 				pageSize: 10,
 				type: this.navSelected,
-				billCode: this.billCode,
 				expressNo: 'ZTO'
 			};
 			getBills(params).then(res => {
@@ -576,7 +562,6 @@ export default {
 							pageNum: this.otherCurrent,
 							pageSize: 10,
 							type: this.navSelected,
-							billCode: this.billCode,
 							expressNo: 'other'
 						}).then(resOther => {
 							if (resOther.status) {
