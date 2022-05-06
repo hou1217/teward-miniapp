@@ -222,6 +222,7 @@ export default {
 			orderList: [],
 			// 订单列表
 			current: 1,
+			otherCurrent: 1,
 			// 当前页数
 			total: 0,
 			// 数据总条数
@@ -262,6 +263,7 @@ export default {
 			orderList: [],
 			// 订单列表
 			current: 1,
+			otherCurrent: 1,
 			// 当前页数
 			total: 0,
 			// 数据总条数
@@ -275,7 +277,6 @@ export default {
 	 */
 	onReachBottom: function() {
 		if (this.loadOver) return false
-		this.current ++
 		this.searchOrderList();
 	},
 	/**
@@ -371,7 +372,8 @@ export default {
 		    this.setData({
 		        dateType: type,
 		        orderList: [],
-		        current: 1
+		        current: 1,
+				otherCurrent: 1,
 		    }); // 生成时间区间
 		
 		    if (type === 1 || type === 2 || type === 3) {
@@ -392,6 +394,7 @@ export default {
 		    this.navSelected = index
 			this.timeRange = [formatDate(new Date(), '-', 'date'), formatDate(new Date(), '-', 'date')]
 			this.current = 1
+			this.otherCurrent = 1
 			if (index === 1) {
 				this.dateType = 1
 				this.onDateChange(1)
@@ -431,6 +434,7 @@ export default {
 		billCodeBlur() {
 			this.setData({
 				current: 1,
+				otherCurrent: 1,
 				orderList: [],
 				loadOver: false
 			});
@@ -441,6 +445,7 @@ export default {
 		bindDateChange(e) {
 			this.setData({
 				current: 1,
+				otherCurrent: 1,
 				date: e.detail.value,
 				isSelectedDate: '',
 				orderList: [],
@@ -476,6 +481,7 @@ export default {
 			};
 			this.setData({
 				current: 1,
+				otherCurrent: 1,
 				isSelectedDate: type,
 				date: obj[type](),
 				orderList: [],
@@ -506,6 +512,7 @@ export default {
 			};
 			this.setData({
 				current: 1,
+				otherCurrent: 1,
 				queryDateType: e.currentTarget.dataset.type,
 				date: obj[e.currentTarget.dataset.type](),
 				orderList: [],
@@ -532,18 +539,22 @@ export default {
 			};
 			getBills(params).then(res => {
 				if (res.status) {
-					if (res.list && res.list.length > 0) {
+					if (res.list && res.list.length >= 10) {
 						uni.hideLoading();
 						const arr = [...this.orderList, ...res.list];
+						this.current ++
 						this.setData({
 							orderList: arr,
 							loadOver: false
 						});
 					} else {
+						if (res.list && res.list.length >= 0) {
+							this.current ++
+						}
 						getBills({
 							dateFrom: this.dateFrom,
 							dateTo: this.dateTo,
-							pageNum: this.current,
+							pageNum: this.otherCurrent,
 							pageSize: 10,
 							type: this.navSelected,
 							billCode: this.billCode,
@@ -551,16 +562,24 @@ export default {
 						}).then(resOther => {
 							if (resOther.status) {
 								if (resOther.list && resOther.list.length > 0) {
-									const arrOther = [...this.orderList, ...resOther.list];
-									this.setData({
-										orderList: arrOther,
-										loadOver: false
-									});
+									const arrOther = [...this.orderList, ...resOther.list, ...res.list];
+									if (resOther.list.length < 10) {
+										this.setData({
+											orderList: arrOther,
+											loadOver: true
+										});
+									} else {
+										this.setData({
+											orderList: arrOther,
+											loadOver: false
+										});
+									}
+									
+									this.otherCurrent ++
 								} else {
 									this.loadOver = true
 								}
 							} else {
-								this.current --
 								uni.showToast({
 									title: resOther.message,
 									icon: 'none'
@@ -571,7 +590,6 @@ export default {
 					}
 					
 				} else {
-					this.current --
 					uni.hideLoading();
 					uni.showToast({
 						title: res.message,
@@ -611,6 +629,7 @@ export default {
 				isSearch: false,
 				// 是否搜索
 				orderList: [],
+				otherCurrent: 1,
 				// 订单列表
 				current: 1,
 				// 当前页数
