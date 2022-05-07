@@ -71,7 +71,7 @@ export default {
 	 * 生命周期函数--监听页面加载
 	 */ onLoad: function(options) {
 		// 如果是从其它页面进入页面，获取传入的单号参数
-		let billCode = options.billCode;
+		let billCode = options.billCode || '';
 
 		if (billCode) {
 			this.setData({
@@ -83,28 +83,39 @@ export default {
 		let params = {
 			eventId: '45005'
 		};
-		setBuriedPoint(params);
+		try{
+			setBuriedPoint(params).catch(err => {
+				console.log('埋点异常：' + err)
+			});
+		}catch(e){
+			console.log('埋点异常：' + e)
+			//TODO handle the exception
+		}
+		
 	},
 	/**
 	 * 生命周期函数--监听页面显示
 	 */
 	onShow: function() {
 		const that = this;
-		this.phone = ''
+		that.phone = ''
 		try {
 			// 加载磁盘中存储的单号查询历史列表
-			uni.getStorage({
-				key: 'historyList',
-
-				success(res) {
-					const historyList = res.data;
-					that.setData({
-						historyList
-					});
-				}
+			that.setData({
+				historyList: uni.getStorageSync('historyList')
 			});
+			// uni.getStorage({
+			// 	key: 'historyList',
+
+			// 	success(res) {
+			// 		const historyList = res.data;
+			// 		that.setData({
+			// 			historyList
+			// 		});
+			// 	}
+			// });
 		} catch (e) {
-			this.setData({
+			that.setData({
 				historyList: []
 			});
 		}
@@ -156,76 +167,70 @@ export default {
 			// 将当前搜索记录存入缓存
 			const self = this; // 校验运单号是否符合规则
 
-			// const inputValid = this.validBillCode({
-			// 	code: this.inputValue
-			// }); // 不符合规则
-
-			// if (!inputValid) {
-			// 	uni.showToast({
-			// 		title: '请输入正确的运单号',
-			// 		icon: 'none',
-			// 		duration: 1500
-			// 	});
-			// 	return;
-			// } // 跳转到‘订单轨迹’页面
+			// 跳转到‘订单轨迹’页面
 			const historyList = [...this.historyList];
-			console.log(historyList.indexOf(this.inputValue)); // 如果列表中已经存在，删除旧值，重新插入容器顶部
+			// 如果列表中已经存在，删除旧值，重新插入容器顶部
 			const historyIndex = historyList.findIndex((item) => item.text === this.inputValue)
-			const res = await getTraceInfo({
-				billCode: this.inputValue,
-				phone: this.phone
-			});
-			if (res.status) {
-				this.phoneVisible = false;
-				if (res.result) {
-					if (historyIndex === -1) {
-						historyList.unshift({
-							text: this.inputValue,
-							phone: this.phone
+			try {
+				const res = await getTraceInfo({
+					billCode: this.inputValue,
+					phone: this.phone
+				});
+				if (res.status) {
+					this.phoneVisible = false;
+					if (res.result) {
+						if (historyIndex === -1) {
+							historyList.unshift({
+								text: this.inputValue,
+								phone: this.phone
+							});
+						} else {
+							if (historyList[historyIndex].phone === this.phone) {
+								historyList.splice(historyIndex, 1);
+							}
+							historyList.unshift({
+								text: this.inputValue,
+								phone: this.phone
+							});
+						}
+						// if (historyList.indexOf(this.inputValue) !== -1) {
+						// 	historyList.splice(historyList.indexOf(this.inputValue), 1);
+						// }
+						
+						// historyList.unshift(this.inputValue); // 最多保存4条检索记录
+						
+						if (historyList.length > 10) {
+							historyList.splice(historyList.length - 1, 1);
+						} // 保存到磁盘
+						this.historyList = historyList;
+						uni.setStorage({
+							key: 'historyList',
+							data: historyList
+						});
+						uni.navigateTo({
+							url: `/pagesPackage/orderWay/index?billCode=${res.result.billCode}&expressNo=${res.result.expressNo}&phone=${this.phone}`
 						});
 					} else {
-						if (historyList[historyIndex].phone === this.phone) {
-							historyList.splice(historyIndex, 1);
-						}
-						historyList.unshift({
-							text: this.inputValue,
-							phone: this.phone
+						this.phone = ''
+						this.showHistory = false
+					}
+					
+				} else {
+					if (res.statusCode === '110' || res.statusCode === 110) {
+						this.phone = ''
+						this.phoneVisible = true;
+					} else {
+						uni.showToast({
+							title: res.message,
+							icon: 'none',
+							mask: true
 						});
 					}
-					// if (historyList.indexOf(this.inputValue) !== -1) {
-					// 	historyList.splice(historyList.indexOf(this.inputValue), 1);
-					// }
-					
-					// historyList.unshift(this.inputValue); // 最多保存4条检索记录
-					
-					if (historyList.length > 10) {
-						historyList.splice(historyList.length - 1, 1);
-					} // 保存到磁盘
-					this.historyList = historyList;
-					uni.setStorage({
-						key: 'historyList',
-						data: historyList
-					});
-					uni.navigateTo({
-						url: `/pagesPackage/orderWay/index?billCode=${res.result.billCode}&expressNo=${res.result.expressNo}&phone=${this.phone}`
-					});
-				} else {
-					this.phone = ''
-					this.showHistory = false
 				}
-				
-			} else {
-				if (res.statusCode === '110' || res.statusCode === 110) {
-					this.phone = ''
-					this.phoneVisible = true;
-				} else {
-					uni.showToast({
-						title: res.message,
-						icon: 'none',
-						mask: true
-					});
-				}
-			}
+			} catch (err) {
+                console.warn('查询运单', err);
+            }
+			
 			// 埋点
 
 			// let params = {
@@ -241,15 +246,6 @@ export default {
 		 */
 		validBillCode({ code = '' }) {
 			return code && code.length > 4 && code.length <= 14;
-		},
-
-		/**
-		 * 当前历史记录查询 点击 跳转到轨迹页面
-		 */
-		currentNumQuery(e) {
-			uni.navigateTo({
-				url: `/pages/orderWay/index?billCode=${e.currentTarget.dataset.number}`
-			});
 		},
 
 		/**

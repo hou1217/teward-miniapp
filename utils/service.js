@@ -1516,8 +1516,8 @@ export const setBuriedPoint = (params) => {
                 params['buriedId'] = '1';
                 params['mainId'] = res.code;
 
-                if (getApp().globalData.store.$state.userId) {
-                    params['userId'] = getApp().globalData.store.$state.userId.toString();
+                if (getApp().globalData.store.getters.userId) {
+                    params['userId'] = getApp().globalData.store.getters.userId.toString();
                 }
 
                 params['channelId'] = getChannelId();

@@ -325,7 +325,7 @@ export default {
 					return '/pagesPackage/static/image/yilanjian@2x.png'
 				}
 			}
-			if (item.scanType === '运输中') {
+			if (item.scanType === '运输中' || item.scanType === '退件-运输中') {
 				if (index === 0) {
 					return '/pagesPackage/static/image/icon_yunshuz@2x.png'
 				} else {
@@ -346,7 +346,7 @@ export default {
 					return '/pagesPackage/static/image/daiqujian_gry@2x.png'
 				}
 			}
-			if (item.scanType === '已签收') {
+			if (item.scanType === '已签收' || item.scanType === '退件-已签收') {
 				if (index === 0) {
 					return '/pagesPackage/static/image/yiqianshou@2x.png'
 				} else {
