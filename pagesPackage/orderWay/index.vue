@@ -10,7 +10,7 @@
 					<view class="express-status-info">
 						<view class="express-status hasExpress" v-if="!expressNull">{{expressInfo.traces[0].scanType}}</view>
 						<view class="express-status" v-else><text style="color: #3B95FA;padding-right: 20rpx;">待揽收</text>暂无物流详情</view>
-						<view class="express-name">快递公司：{{expressNameList[options.expressNo]}}</view>
+						<view class="express-name">快递公司：{{expressNameList[options.expressNo] || ''}}</view>
 					</view>
 				</view>
 				<view class="express-company-column-right">
@@ -24,7 +24,7 @@
 		<view v-if="expressInfo" class="express-info" :class="showMore ? 'all' : ''" @touchmove.stop.prevent="showMoreDetail">
 			<view class="express-info-header" v-if="!showMore">
 				<view class="express-info-expressNo" @tap.stop="copyValue(options.billCode)">
-					<text class="expressNo">运单号：{{options.billCode}}</text>
+					<text class="expressNo">运单号：{{options.billCode || ''}}</text>
 					<image class="copy" src="/static/images/express/copy.png"></image>
 				</view>
 			</view>
@@ -127,21 +127,25 @@ export default {
 				ZTO: '/pagesPackage/static/image/zto@2x.png',
 				YD: '/pagesPackage/static/image/yd@2x.png',
 				ST: '/pagesPackage/static/image/st@2x.png',
+				STO: '/pagesPackage/static/image/st@2x.png',
 				SF: '/pagesPackage/static/image/sf@2x.png',
 				ZJS: '/pagesPackage/static/image/zjs@2x.png',
 				BEST: '/pagesPackage/static/image/bs.png',
 				EMS: '/pagesPackage/static/image/ems.png',
-				YT: '/pagesPackage/static/image/yt@2x.png'
+				YT: '/pagesPackage/static/image/yt@2x.png',
+				YTO: '/pagesPackage/static/image/yt@2x.png',
 			},
 			expressNameList:{
 				ZTO: '中通快递',
 				YD: '韵达快递',
 				ST: '申通快递',
+				STO: '申通快递',
 				SF: '顺丰快递',
 				ZJS: '宅急送',
 				BEST: '百世快递',
 				EMS: '中国邮政',
-				YT: '圆通快递'
+				YT: '圆通快递',
+				YTO: '圆通快递'
 			},
             //本机环境
             uniqueId: '',
@@ -356,11 +360,13 @@ export default {
 			return false
 		},
 		async getTrace() {
+			uni.showLoading();
 			const res = await getTraceInfo({
 				billCode: this.options.billCode,
 				expressNo: this.options.expressNo,
 				phone: this.options.phone
 			})
+			uni.hideLoading();
 			if (res.status) {
 				const express = {...res.result}
 				this.buildMakerAndLine(res.result)
@@ -450,7 +456,7 @@ export default {
                     display: 'ALWAYS'
                   }
                 })
-				if (!mapData.receiverAddress || !mapData.traces || mapData.traces[0].scanType !== '已签收') {
+				if (!mapData.receiverAddress) {
 					that.setData({
 						latitude: latitude,
 						longitude: longitude,
@@ -527,7 +533,7 @@ export default {
                           longitude: pl[0].longitude,
                           polyline: [{
                             points: pl,
-                            color: '#027AFF',
+                            color: mapData.traces && mapData.traces[0].scanType === '已签收' ? '#027AFF' : '#BDBDBD',
                             width: 4
                           }],
                           startPoint: that.startPoint,

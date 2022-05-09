@@ -3,7 +3,7 @@
 		<view class="queryOrderNum">
 			<view class="radiusContainer">
 				<image class="searchImage" src="/static/pages/images/searchImage@3x.png"></image>
-				<input type="text" class="searchInput" @focus="searchInput" v-model="inputValue" placeholder="请输入或扫描运单号" />
+				<input type="text" class="searchInput" :focus="focusInput" @focus="searchInput" v-model="inputValue" placeholder="请输入或扫描运单号" />
 				<image mode="widthFix" class="scanImage" src="/static/pages/images/boldScan.png" @tap.stop="getOrderNumByCode"></image>
 			</view>
 			<text class="searchBtn" @tap="imediateOrder">搜索</text>
@@ -59,7 +59,7 @@ export default {
 			// 单号查询历史
 			// 输入框中的当前值
 			inputValue: '',
-
+			focusInput: false,
 			toView: '',
 			scrollTop: 0,
 			showHistory: false,
@@ -99,6 +99,7 @@ export default {
 	onShow: function() {
 		const that = this;
 		that.phone = ''
+		this.focusInput = true
 		try {
 			// 加载磁盘中存储的单号查询历史列表
 			that.setData({
@@ -149,6 +150,7 @@ export default {
 		 */
 		searchInput() {
 			this.showHistory = true;
+			this.focusInput = true
 		},
 
 		/**
@@ -166,16 +168,25 @@ export default {
 		async imediateOrder() {
 			// 将当前搜索记录存入缓存
 			const self = this; // 校验运单号是否符合规则
-
+			if (!this.inputValue) {
+				uni.showToast({
+					title: '请输入运单号',
+					icon: 'none',
+					mask: true
+				});
+				return false
+			}
 			// 跳转到‘订单轨迹’页面
 			const historyList = [...this.historyList];
 			// 如果列表中已经存在，删除旧值，重新插入容器顶部
 			const historyIndex = historyList.findIndex((item) => item.text === this.inputValue)
 			try {
+				uni.showLoading();
 				const res = await getTraceInfo({
 					billCode: this.inputValue,
 					phone: this.phone
 				});
+				uni.hideLoading();
 				if (res.status) {
 					this.phoneVisible = false;
 					if (res.result) {

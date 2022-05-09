@@ -244,7 +244,9 @@ export default {
 			isShowPrompt: isShowPrompt ? false : true
 		});
 		this.navSelected = options.navSelected ? JSON.parse(options.navSelected) : 2
-		this.searchOrderList();
+		setTimeout(() => {
+			this.searchOrderList();
+		}, 500)
 	},
 	/**
 	 * 生命周期函数--监听页面显示
@@ -586,7 +588,11 @@ export default {
 									
 									this.otherCurrent ++
 								} else {
-									this.loadOver = true
+									const arrOther = [...this.orderList, ...res.list];
+									this.setData({
+										orderList: arrOther,
+										loadOver: true
+									});
 								}
 							} else {
 								uni.showToast({
