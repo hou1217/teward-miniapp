@@ -13,7 +13,7 @@
 
 		<!-- 查询历史 -->
 		<view v-if="showHistory" class="queryHistory">
-			<view class="history-header">
+			<view class="history-header" v-if="historyList.length > 0">
 				<view class="historyTitle">查询历史</view>
 				<uni-icons type="trash-filled" @tap="clearHistory" size="22"></uni-icons>
 			</view>
@@ -56,7 +56,7 @@ export default {
 	data() {
 		return {
 			historyList: [],
-
+			allHistoryList: {},
 			// 单号查询历史
 			// 输入框中的当前值
 			inputValue: '',
@@ -65,7 +65,8 @@ export default {
 			scrollTop: 0,
 			showHistory: false,
 			phoneVisible: false,
-			phone: ''
+			phone: '',
+			openId: ''
 		};
 	},
 	/**
@@ -101,10 +102,14 @@ export default {
 		const that = this;
 		that.phone = ''
 		this.focusInput = true
+		this.openId = getApp().globalData.store.getters ? getApp().globalData.store.getters.mobile : null
+		console.log(getApp().globalData.store.getters)
 		try {
 			// 加载磁盘中存储的单号查询历史列表
+			this.allHistoryList = uni.getStorageSync('historyList') || {}
+			
 			that.setData({
-				historyList: uni.getStorageSync('historyList')
+				historyList : this.allHistoryList[this.openId] || []
 			});
 			// uni.getStorage({
 			// 	key: 'historyList',
@@ -215,9 +220,10 @@ export default {
 							historyList.splice(historyList.length - 1, 1);
 						} // 保存到磁盘
 						this.historyList = historyList;
+						this.allHistoryList[this.openId] = historyList
 						uni.setStorage({
 							key: 'historyList',
-							data: historyList
+							data: this.allHistoryList
 						});
 						uni.navigateTo({
 							url: `/pagesPackage/orderWay/index?billCode=${res.result.billCode}&expressNo=${res.result.expressNo}&phone=${this.phone}`

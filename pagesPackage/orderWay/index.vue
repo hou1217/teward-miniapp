@@ -89,33 +89,33 @@ const autoScale = (mapData) => {
   var retScale = 10
   var distance = mapData.result.routes[0].distance
   if (distance > 200 * 1000) {
-    retScale = 5
+    retScale = 4
   } else if (distance > 100 * 1000 && distance <= 200 * 1000) {
-    retScale = 6
+    retScale = 5
   } else if (distance > 50 * 1000 && distance <= 100 * 1000) {
-    retScale = 7
+    retScale = 6
   } else if (distance > 30 * 1000 && distance <= 50 * 1000) {
-    retScale = 8
+    retScale = 7
   } else if (distance > 20 * 1000 && distance <= 30 * 1000) {
-    retScale = 9
+    retScale = 8
   } else if (distance > 10 * 1000 && distance <= 20 * 1000) {
-    retScale = 10
+    retScale = 9
   } else if (distance > 5 * 1000 && distance <= 10 * 1000) {
-    retScale = 11
+    retScale = 10
   } else if (distance > 2 * 1000 && distance <= 5 * 1000) {
-    retScale = 12
+    retScale = 11
   } else if (distance > 1000 && distance <= 2 * 1000) {
-    retScale = 13
+    retScale = 12
   } else if (distance > 500 && distance <= 1000) {
-    retScale = 14
+    retScale = 13
   } else if (distance > 200 && distance <= 500) {
-    retScale = 15
+    retScale = 14
   } else if (distance > 100 && distance <= 200) {
-    retScale = 16
+    retScale = 15
   } else if (distance > 50 && distance <= 100) {
-    retScale = 17
+    retScale = 16
   } else if (distance > 25 && distance <= 50) {
-    retScale = 18
+    retScale = 17
   }
   return retScale
 }
@@ -210,7 +210,8 @@ export default {
 		// })
     },
 	onShow: function(){
-		this.handleUserAuth()
+		this.getTrace()
+		// this.handleUserAuth()
 	},
     onShareAppMessage(ops) {
 
@@ -892,7 +893,7 @@ export default {
 <style lang="scss" scoped>
 	.express-info {
 		position: fixed;
-		top: 40%;
+		top: 60%;
 		left: 20rpx;
 		width: 710rpx;
 		height: 100vh;

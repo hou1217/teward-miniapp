@@ -234,8 +234,10 @@ export default {
                         mask: true
                     });
 					app.globalData.store.dispatch('clearState');
+					let history = uni.getStorageSync('historyList')
 					uni.clearStorageSync()
-					console.log(uni.getStorageSync('shareUserInfo'))
+					uni.setStorageSync('historyList', history)
+					console.log(uni.getStorageSync('historyList'))
                     // app.globalData.store.dispatch('setState', { ...app.globalData.store.getters, mobile: '' });
                     setTimeout(() => {
                         uni.switchTab({

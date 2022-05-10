@@ -38,6 +38,13 @@
 				</view>
 				<view class="tips">根据当前登录手机号查询您寄出或收到的快递</view>
 			</view>
+			<uni-calendar 
+				ref="calendar"
+				:range="true"
+				:startDate="minDate"
+				:endDate="maxDate"
+				:insert="false"
+				@confirm="confirmDate"></uni-calendar>
 <!-- 			<view class="searchBox flexBetween">
 				<view class="billCodeBox flexBetween" v-if="isSearch">
 					<image class="searchIco" src="/static/pages/images/search.png"></image>
@@ -188,8 +195,9 @@ export default {
 				EMS: '/pagesPackage/static/image/ems.png',
 				YT: '/pagesPackage/static/image/yt@2x.png'
 			},
+			minDate: this.getMinDate(),
 			maxDate: formatDate(new Date(), '-', 'date'),
-			timeRange: [],
+			timeRange: [formatDate(new Date(), '-', 'date'), formatDate(new Date(), '-', 'date')],
 			showDatePicker: false,
 			dateType: 1,
 			isShowPrompt: true,
@@ -304,6 +312,39 @@ export default {
 		}
 	},
 	methods: {
+		confirmDate(e) {
+			console.log(e);
+			// this.timeRange = [e.range.before, e.range.after]
+			
+			let time = new Date().getTime() - 24 * 60 * 60 * 1000 * 180;
+			if (e.range.before && e.range.after) {
+				const start = new Date(e.range.before).getTime()
+				const end = new Date(e.range.after).getTime()
+				if (start > end) {
+					if (start - end > 24 * 60 * 60 * 1000 * 31) {
+						uni.showToast({
+							title: '最大时间间隔1个月',
+							icon: 'none'
+						});
+						return
+					}
+					this.dateTo = e.range.before + ' 00:00:00'
+					this.dateFrom = e.range.after + ' 23:59:59'
+				} else {
+					if (end - start > 24 * 60 * 60 * 1000 * 31) {
+						uni.showToast({
+							title: '最大时间间隔1个月',
+							icon: 'none'
+						});
+						return
+					}
+					this.dateFrom = e.range.before + ' 00:00:00'
+					this.dateTo = e.range.after + ' 23:59:59'
+				}
+				
+				this.searchOrderList()
+			}
+		},
 		getExpressImage(expressNo) {
 			return this.expressList[expressNo]
 		},
@@ -329,7 +370,7 @@ export default {
 			this.showDatePicker = false
 		},
 		clearDateRange(start,end) {
-			this.timeRange = [formatDate(new Date(), '-', 'date'), formatDate(new Date(), '-', 'date')]
+			this.timeRange = []
 			this.dateFrom = formatDate(new Date(), '-', 'date') + ' 00:00:00'
 		    this.dateTo = formatDate(new Date(), '-', 'date') + ' 23:59:59'
 		},
@@ -357,6 +398,10 @@ export default {
 		            }
 		        }
 		    });
+		},
+		getMinDate() {
+			let time = new Date().getTime() - 24 * 60 * 60 * 1000 * 180;
+			return formatDate(new Date(time), '-', 'date')
 		},
 		// 根据类型生成时间区间
 		getDateSection(type) {
@@ -405,7 +450,8 @@ export default {
 		        this.searchOrderList();
 		    } else {
 		        // 自定义时间逻辑
-				this.showDatePicker = true
+				// this.showDatePicker = true
+				this.$refs.calendar.open()
 				// this.$refs.timePickerRef.getSixDateList()
 		    }
 		},
@@ -837,7 +883,7 @@ export default {
 	width: 100%;
 	top: 0;
 	left: 0;
-	z-index: 100;
+	z-index: 10;
 	.tips {
 		padding: 9rpx 20rpx;
 		font-size: 26rpx;
