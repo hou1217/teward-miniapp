@@ -17,7 +17,7 @@
 					<view class="search-inner" @tap="goQueryOrder">	
 						<image class="searchImage" src="/static/pages/images/searchImage@3x.png"></image>	
 						<input type="text" disabled="true" class="searchInput" @confirm="inputSearchEvent" confirm-type="search" v-model="billCode" placeholder="请输入或扫描运单号" />	
-						<image mode="widthFix" class="scanImage" src="/static/pages/images/boldScan.png"></image>
+						<image mode="widthFix" class="scanImage" @tap.stop="getOrderNumByCode" src="/static/pages/images/boldScan.png"></image>
 					</view>
 				</view>
 				<view class="tab-zone">
@@ -33,7 +33,7 @@
 				<view class="date-zone">
 					<view @tap="onDateChange(1)" :class="dateType === 1 ? 'active' : ''">今天</view>
 					<view @tap="onDateChange(2)" :class="dateType === 2 ? 'active' : ''">近7天</view>
-					<view @tap="onDateChange(3)" :class="dateType === 3 ? 'active' : ''">近一个月</view>
+					<view @tap="onDateChange(3)" :class="dateType === 3 ? 'active' : ''">近1个月</view>
 					<view @tap="onDateChange(4)" :class="dateType === 4 ? 'active' : ''">自定义</view>
 				</view>
 				<view class="tips">根据当前登录手机号查询您寄出或收到的快递</view>
@@ -157,7 +157,7 @@
 		</van-popup>
 		<van-popup :show="showDatePicker" custom-class="datePicker" position="top" @touchmove.native.stop.prevent="touchmove" @close="closeDatePicker" @click-overlay="closeDatePicker">
 		    <view>
-				<time-picker checkType='dateRange' :maxDate="maxDate" v-model="timeRange" @search='searchTimePicker' @clear="clearDateRange"></time-picker>
+				<time-picker ref="timePickerRef" checkType='dateRange' :maxDate="maxDate" v-model="timeRange" @search='searchTimePicker' @clear="clearDateRange"></time-picker>
 			</view>
 		</van-popup>
 	</block>
@@ -189,7 +189,7 @@ export default {
 				YT: '/pagesPackage/static/image/yt@2x.png'
 			},
 			maxDate: formatDate(new Date(), '-', 'date'),
-			timeRange: [formatDate(new Date(), '-', 'date'), formatDate(new Date(), '-', 'date')],
+			timeRange: [],
 			showDatePicker: false,
 			dateType: 1,
 			isShowPrompt: true,
@@ -243,9 +243,15 @@ export default {
 			date: formatDate(new Date(), '-', 'month'),
 			isShowPrompt: isShowPrompt ? false : true
 		});
-		this.navSelected = options.navSelected ? JSON.parse(options.navSelected) : 2
+		this.navSelected = options.navSelected ? JSON.parse(options.navSelected) : 1
 		setTimeout(() => {
-			this.searchOrderList();
+			if (this.navSelected === 1) {
+				this.dateType = 1
+				this.onDateChange(1)
+			} else {
+				this.dateType = 3
+				this.onDateChange(3)
+			}
 		}, 500)
 	},
 	/**
@@ -340,9 +346,8 @@ export default {
 		    uni.scanCode({
 		        success(res) {
 		            if (isNumber(res.result)) {
-		                self.billCode = res.result
 						uni.navigateTo({
-						    url: '/pagesPackage/queryOrderNum/queryOrderNum?billCode=' + self.billCode
+						    url: '/pagesPackage/queryOrderNum/queryOrderNum?billCode=' + res.result
 						});
 		            } else {
 		                uni.showToast({
@@ -401,6 +406,7 @@ export default {
 		    } else {
 		        // 自定义时间逻辑
 				this.showDatePicker = true
+				// this.$refs.timePickerRef.getSixDateList()
 		    }
 		},
 		onTab(index) {
@@ -536,9 +542,12 @@ export default {
 
 		// 查询订单
 		searchOrderList() {
-			if (!this.handleUserAuth()) {
-				return;
+			if (!app.globalData.store.getters.mobile || !app.globalData.store.getters.userInfo) {
+			    return;
 			}
+			// if (!this.handleUserAuth()) {
+			// 	return;
+			// }
 
 			uni.showLoading();
 			let params = {

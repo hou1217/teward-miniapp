@@ -33,6 +33,7 @@
 		<van-popup :show="phoneVisible" custom-class="popup" position="center" @touchmove.native.stop.prevent="touchmove" @click-overlay="onClosePhone">
 			<view class="phone-box">
 				<view class="phone-header">身份验证</view>
+				<image class="close-btn" @tap.stop="onClosePhone" src="/pagesPackage/static/image/shanchu@2x.png"></image>
 				<view class="phone-input-volumn"><input class="phone-input" type="number" maxlength="11" v-model.trim="phone" placeholder="请输入寄件人或收件人的手机号再次确认" /></view>
 				<view class="bottom-btn">
 					<view class="cancel-btn" @tap="onClosePhone">取消</view>
@@ -337,6 +338,14 @@ export default {
 	background: #ffffff;
 	border-radius: 16rpx;
 	width: 640rpx;
+	position: relative;
+	.close-btn {
+		position: absolute;
+		right: 20rpx;
+		top: 37rpx;
+		width: 34rpx;
+		height: 34rpx;
+	}
 	.phone-header {
 		padding-top: 30rpx;
 		font-size: 34rpx;
@@ -351,8 +360,9 @@ export default {
 			font-size: 30rpx;
 			font-weight: 400;
 			height: 80rpx;
-			border-radius: 4rpx;
+			border-radius: 8rpx;
 			border: 2rpx solid #979797;
+			text-align: center;
 		}
 	}
 	.bottom-btn {

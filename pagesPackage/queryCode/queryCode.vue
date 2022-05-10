@@ -53,7 +53,7 @@ export default {
 		return {
 		    title: `${this.wxUser.nickName} 邀请您查快件`,
 		    imageUrl: '/static/images/share_img.png',
-		    path: `/pagesPackage/phoneSearch/index?navSelected=1`
+		    path: `/pagesPackage/phoneSearch/index?navSelected=2`
 		};
 	},
     /**

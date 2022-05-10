@@ -279,12 +279,6 @@
 				"enablePullDownRefresh": false
 			}
 		},
-		{
-			"path": "pages/orderWay/index",
-			"style": {
-				"navigationBarTitleText": "订单轨迹"
-			}
-		},
 
 		{
 			"path": "pages/invitationPlaceOrder/index",
@@ -491,13 +485,13 @@
 			"path": "orderWay/index",
 			"style": {
 				"enablePullDownRefresh": false,
-				"navigationBarTitleText": "订单轨迹"
+				"navigationBarTitleText": "物流详情"
 			}
 		},
 		{
 			"path": "phoneSearch/index",
 			"style": {
-				"navigationBarTitleText": "我的快递"
+				"navigationBarTitleText": "查快递"
 			}
 		},
 		{
