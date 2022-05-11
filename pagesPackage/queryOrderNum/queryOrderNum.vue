@@ -3,7 +3,7 @@
 		<view class="queryOrderNum">
 			<view class="radiusContainer">
 				<image class="searchImage" src="/static/pages/images/searchImage@3x.png"></image>
-				<input type="text" class="searchInput" :focus="focusInput" @focus="searchInput" v-model="inputValue" placeholder="请输入或扫描运单号" />
+				<input type="text" class="searchInput" :focus="focusInput" @focus="searchInput" v-model.trim="inputValue" placeholder="请输入或扫描运单号" />
 				<image mode="widthFix" class="scanImage" src="/static/pages/images/boldScan.png" @tap.stop="getOrderNumByCode"></image>
 			</view>
 			<text class="searchBtn" @tap="imediateOrder">搜索</text>
@@ -106,6 +106,7 @@ export default {
 		console.log(getApp().globalData.store.getters)
 		try {
 			// 加载磁盘中存储的单号查询历史列表
+			console.log(uni.getStorageSync('historyList'))
 			this.allHistoryList = uni.getStorageSync('historyList') || {}
 			
 			that.setData({
@@ -148,7 +149,8 @@ export default {
 		},
 		deleteHistory(index) {
 			this.historyList.splice(index, 1);
-			uni.setStorageSync('historyList', this.historyList);
+			this.allHistoryList[this.openId] = this.historyList
+			uni.setStorageSync('historyList', this.allHistoryList);
 		},
 		/**
 		 * 点击输入的input值
@@ -225,6 +227,7 @@ export default {
 							key: 'historyList',
 							data: this.allHistoryList
 						});
+						console.log(uni.getStorageSync('historyList'))
 						uni.navigateTo({
 							url: `/pagesPackage/orderWay/index?billCode=${res.result.billCode}&expressNo=${res.result.expressNo}&phone=${this.phone}`
 						});
@@ -283,7 +286,12 @@ export default {
 							that.setData({
 								historyList: []
 							});
-							uni.removeStorageSync('historyList');
+							that.allHistoryList[that.openId] = []
+							uni.setStorage({
+								key: 'historyList',
+								data: that.allHistoryList
+							});
+							// uni.removeStorageSync('historyList');
 						} else if (res.cancel) {
 							console.log('用户点击取消');
 						}

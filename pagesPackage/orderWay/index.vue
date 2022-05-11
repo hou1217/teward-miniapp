@@ -1,7 +1,7 @@
 <template>
 	
 	<view class="express-detail">
-		<map style="width: 750rpx; height: 100vh;" :latitude="latitude" :longitude="longitude" :scale="scale" :markers="markers" :include-points="points" :polyline="polyline" :rotate="0">
+		<map style="width: 750rpx; height: 80vh;" :latitude="latitude" :longitude="longitude" :scale="scale" :markers="markers" :include-points="points" :polyline="polyline" :rotate="0">
 		</map>
 		<view class="express-company" v-if="expressInfo">
 			<view class="express-company-column">
@@ -30,7 +30,7 @@
 			</view>
 			<view class="express-address" v-if="!showMore && expressInfo.receiverAddress && expressInfo.senderAddress">
 				<text class="express-address-text">{{expressInfo.senderAddress.city}}</text>
-				<image class="express-address-image" src="/static/images/express/arrow.png"></image>
+				<image class="express-address-image" src="/pagesPackage/static/image/arrow@2x.png"></image>
 				<text class="express-address-text">{{expressInfo.receiverAddress.city}}</text>
 			</view>
 			<scroll-view class="scroll-detail" :scroll-y="true" :upper-threshold="0" @scrolltolower.stop="detailLower" @scrolltoupper.stop="hiddenMoreDetail">
@@ -89,33 +89,33 @@ const autoScale = (mapData) => {
   var retScale = 10
   var distance = mapData.result.routes[0].distance
   if (distance > 200 * 1000) {
-    retScale = 4
-  } else if (distance > 100 * 1000 && distance <= 200 * 1000) {
     retScale = 5
-  } else if (distance > 50 * 1000 && distance <= 100 * 1000) {
+  } else if (distance > 100 * 1000 && distance <= 200 * 1000) {
     retScale = 6
-  } else if (distance > 30 * 1000 && distance <= 50 * 1000) {
+  } else if (distance > 50 * 1000 && distance <= 100 * 1000) {
     retScale = 7
-  } else if (distance > 20 * 1000 && distance <= 30 * 1000) {
+  } else if (distance > 30 * 1000 && distance <= 50 * 1000) {
     retScale = 8
-  } else if (distance > 10 * 1000 && distance <= 20 * 1000) {
+  } else if (distance > 20 * 1000 && distance <= 30 * 1000) {
     retScale = 9
-  } else if (distance > 5 * 1000 && distance <= 10 * 1000) {
+  } else if (distance > 10 * 1000 && distance <= 20 * 1000) {
     retScale = 10
-  } else if (distance > 2 * 1000 && distance <= 5 * 1000) {
+  } else if (distance > 5 * 1000 && distance <= 10 * 1000) {
     retScale = 11
-  } else if (distance > 1000 && distance <= 2 * 1000) {
+  } else if (distance > 2 * 1000 && distance <= 5 * 1000) {
     retScale = 12
-  } else if (distance > 500 && distance <= 1000) {
+  } else if (distance > 1000 && distance <= 2 * 1000) {
     retScale = 13
-  } else if (distance > 200 && distance <= 500) {
+  } else if (distance > 500 && distance <= 1000) {
     retScale = 14
-  } else if (distance > 100 && distance <= 200) {
+  } else if (distance > 200 && distance <= 500) {
     retScale = 15
-  } else if (distance > 50 && distance <= 100) {
+  } else if (distance > 100 && distance <= 200) {
     retScale = 16
-  } else if (distance > 25 && distance <= 50) {
+  } else if (distance > 50 && distance <= 100) {
     retScale = 17
+  } else if (distance > 25 && distance <= 50) {
+    retScale = 18
   }
   return retScale
 }
@@ -893,7 +893,7 @@ export default {
 <style lang="scss" scoped>
 	.express-info {
 		position: fixed;
-		top: 60%;
+		top: 50%;
 		left: 20rpx;
 		width: 710rpx;
 		height: 100vh;
@@ -920,7 +920,7 @@ export default {
 			padding: 38rpx 0;
 			.express-info-detail-null {
 				text-align: center;
-				padding-top: 80rpx;
+				padding-top: 60rpx;
 				.null-image {
 					width: 280rpx;
 					height: 185rpx;

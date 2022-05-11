@@ -61,6 +61,7 @@
                     <image :src="innerItem.image" />
 
                     <view>{{ innerItem.name }}</view>
+					<image v-if="innerItem.name === '面单充值'" class="new-image" src="/static/images/tip@2x.png"></image>
                 </view>
             </view>
         </view>
@@ -138,13 +139,13 @@ export default {
      */
     onLoad: function (options) {
 		const list = [...menuList]
-		const list1 = list[0].subMenu.filter(item => item.name === '购买电子面单')
+		const list1 = list[0].subMenu.filter(item => item.name === '面单充值')
 		if (app.globalData.store.getters.grayMap && app.globalData.store.getters.grayMap.miniRechargeIcon) {
 			if (list1.length === 0) {
 				list[0].subMenu.push({
 				    image: '/static/pages/images/icon_chongzhi@2x.png',
 				    url: '/pagesPackage/center/page/buySheet/buySheet',
-				    name: '购买电子面单',
+				    name: '面单充值',
 				    eventId: 'center_chongzhi'
 				})
 			}
@@ -459,8 +460,15 @@ export default {
     }
 };
 </script>
-<style>
+<style lang="scss">
 /* pages/center/sheetTemplate.wxss */
+.new-image {
+	position: absolute;
+	width: 52rpx !important;
+	height: 24rpx !important;
+	top: 10rpx;
+	right: 20rpx;
+}
 .avatar {
 	width: 70rpx;
 	height: 70rpx;
@@ -652,6 +660,7 @@ export default {
 }
 
 .sub-menu-item {
+	position: relative;
     text-align: center;
     width: 25%;
     padding: 12rpx 0 16rpx;

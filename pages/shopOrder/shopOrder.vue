@@ -160,7 +160,7 @@ export default {
      */
     onLoad: function (options) {
         uni.setNavigationBarTitle({
-            title: '快递跟踪'
+            title: '快件跟踪'
         });
     },
     /**
