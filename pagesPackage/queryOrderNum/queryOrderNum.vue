@@ -176,9 +176,19 @@ export default {
 		async imediateOrder() {
 			// 将当前搜索记录存入缓存
 			const self = this; // 校验运单号是否符合规则
+			const reg= /^[A-Za-z0-9]+$/
+			this.inputValue = this.inputValue.replace(/\s*/g,"")
 			if (!this.inputValue) {
 				uni.showToast({
 					title: '请输入运单号',
+					icon: 'none',
+					mask: true
+				});
+				return false
+			}
+			if (!reg.test(this.inputValue)) {
+				uni.showToast({
+					title: '请输入正确的运单号',
 					icon: 'none',
 					mask: true
 				});

@@ -1,7 +1,7 @@
 <template>
 	
 	<view class="express-detail">
-		<map style="width: 750rpx; height: 80vh;" :latitude="latitude" :longitude="longitude" :scale="scale" :markers="markers" :include-points="points" :polyline="polyline" :rotate="0">
+		<map style="width: 750rpx; height: 50vh;" :latitude="latitude" :longitude="longitude" :scale="scale" :markers="markers" :include-points="points" :polyline="polyline" :rotate="0">
 		</map>
 		<view class="express-company" v-if="expressInfo">
 			<view class="express-company-column">
@@ -21,7 +21,7 @@
 				</view>
 			</view>
 		</view>
-		<view v-if="expressInfo" class="express-info" :class="showMore ? 'all' : ''" @touchmove.stop.prevent="showMoreDetail">
+		<view v-if="expressInfo" class="express-info" :class="showMore ? 'all' : ''"  @touchend="moveEnd" @touchstart="moveStart">
 			<view class="express-info-header" v-if="!showMore">
 				<view class="express-info-expressNo" @tap.stop="copyValue(options.billCode)">
 					<text class="expressNo">运单号：{{options.billCode || ''}}</text>
@@ -33,8 +33,8 @@
 				<image class="express-address-image" src="/pagesPackage/static/image/arrow@2x.png"></image>
 				<text class="express-address-text">{{expressInfo.receiverAddress.city}}</text>
 			</view>
-			<scroll-view class="scroll-detail" :scroll-y="true" :upper-threshold="0" @scrolltolower.stop="detailLower" @scrolltoupper.stop="hiddenMoreDetail">
-				<view class="express-info-detail" >
+			<scroll-view class="scroll-detail" :scroll-y="true" :upper-threshold="0" @scroll.stop="detailScroll" @scrolltolower.stop="detailLower" @scrolltoupper.stop="hiddenMoreDetail">
+				<view class="express-info-detail" ref="expressInfoDetail">
 					<view class="express-info-detail-null" v-if="expressNull">
 						<image class="null-image" src="/pagesPackage/static/image/kong_wcp@2x.png"></image>
 						<view class="null-text">暂无物流详情</view>
@@ -86,9 +86,14 @@ const QQMapWX = require('../../utils/qqmap-wx-jssdk.min.js');
 const app = getApp()
 //地图自动缩放
 const autoScale = (mapData) => {
+	console.log(mapData)
   var retScale = 10
   var distance = mapData.result.routes[0].distance
-  if (distance > 200 * 1000) {
+  if ( distance > 2400 * 1000) {
+    retScale = 3
+  } else if (distance > 1000 * 1000 && distance <= 2400 * 1000) {
+    retScale = 4
+  } else if (distance > 200 * 1000 && distance <= 1000 * 1000) {
     retScale = 5
   } else if (distance > 100 * 1000 && distance <= 200 * 1000) {
     retScale = 6
@@ -170,6 +175,7 @@ export default {
 			scale: 4,
 			latitude: '',
 			longitude: '',
+			startY: ''
         };
     },
 	components: {
@@ -234,6 +240,26 @@ export default {
      */
     onUnload: function () {},
     methods: {
+		detailScroll(e) {
+		},
+		moveStart(e) {
+			this.startY = e.changedTouches[0].clientY
+		},
+		moveEnd(e) {
+			if (this.expressNull) return
+			if (this.startY - e.changedTouches[0].clientY > 20) {
+				this.showMore = true
+			} else if (e.changedTouches[0].clientY - this.startY > 20) {
+				uni.createSelectorQuery().in(this).select('.express-info-detail').boundingClientRect(data => {
+					console.log("得到布局位置信息" + JSON.stringify(data));
+					console.log("节点离页面顶部的距离为" + data.top);
+					if (data.top === 1) {
+						this.showMore = false
+						return
+					}
+				}).exec();
+			}
+		},
 		/**
 		 * 判断登录授权
 		 */
@@ -408,6 +434,7 @@ export default {
 		hiddenMoreDetail(e) {
 			console.log('hidden')
 			console.log(e)
+			this.showMore = false
 		},
 		showMoreDetail(e) {
 			console.log('show')
@@ -528,6 +555,7 @@ export default {
 					      },
 					      success: function (response) {
 					        var ret = response;
+							console.log(ret.result.routes[0].polyline)
 					        var coors = ret.result.routes[0].polyline,
 					          pl = [];
 					        //坐标解压（返回的点串坐标，通过前向差分进行压缩）

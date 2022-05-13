@@ -600,13 +600,13 @@ export default {
 				dateFrom: this.dateFrom,
 				dateTo: this.dateTo,
 				pageNum: this.current,
-				pageSize: 10,
+				pageSize: 5,
 				type: this.navSelected,
 				expressNo: 'ZTO'
 			};
 			getBills(params).then(res => {
 				if (res.status) {
-					if (res.list && res.list.length >= 10) {
+					if (res.list && res.list.length >= 5) {
 						uni.hideLoading();
 						const arr = [...this.orderList, ...res.list];
 						this.current ++
@@ -622,14 +622,14 @@ export default {
 							dateFrom: this.dateFrom,
 							dateTo: this.dateTo,
 							pageNum: this.otherCurrent,
-							pageSize: 10,
+							pageSize: 5,
 							type: this.navSelected,
 							expressNo: 'other'
 						}).then(resOther => {
 							if (resOther.status) {
 								if (resOther.list && resOther.list.length > 0) {
 									const arrOther = [...this.orderList, ...res.list, ...resOther.list];
-									if (resOther.list.length < 10) {
+									if (resOther.list.length < 5) {
 										this.setData({
 											orderList: arrOther,
 											loadOver: true
