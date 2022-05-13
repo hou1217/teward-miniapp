@@ -100,7 +100,7 @@
 				"enablePullDownRefresh": false
 			}
 		},
-		
+
 		{
 			"path": "pages/userInfo/userInfo",
 			"style": {
@@ -186,7 +186,7 @@
 				"enablePullDownRefresh": false
 			}
 		},
-	
+
 		{
 			"path": "pages/addressAnalysis/addressAnalysis",
 			"style": {
@@ -198,7 +198,7 @@
 				"disableScroll": true
 			}
 		},
-		
+
 		{
 			"path": "pages/sendAddressBook/sendAddressBook",
 			"style": {
@@ -247,7 +247,7 @@
 				"navigationBarTitleText": "切换账号"
 			}
 		},
-		
+
 		{
 			"path": "pages/applyResult/applyResult",
 			"style": {
@@ -324,15 +324,7 @@
 				"onReachBottomDistance": 20
 			}
 		},
-		
-		{
-			"path": "pages/sheetTemplate/sheetTemplate",
-			"style": {
-				"enablePullDownRefresh": false,
-				"navigationBarTitleText": "面单模板"
-			}
-		},
-		
+
 		{
 			"path": "pages/index/page/scanPrompt/scanPrompt",
 			"style": {
@@ -474,7 +466,22 @@
 	},
 	"subPackages": [{
 		"root": "pagesPackage",
-		"pages": [{
+		"pages": [
+			{
+			"path": "editTemplate/editTemplate",
+			"style": {
+				"enablePullDownRefresh": false,
+				"navigationBarTitleText": "编辑模版"
+			}
+		},
+			{
+				"path": "sheetTemplate/sheetTemplate",
+				"style": {
+					"enablePullDownRefresh": false,
+					"navigationBarTitleText": "面单模板"
+				}
+			},
+			{
 			"path": "queryCode/queryCode",
 			"style": {
 				"navigationBarTitleText": "查件码",

@@ -13,9 +13,9 @@
             <view class="how-add-face-account" v-if="agreementCourierCount === 0 && branchAccountCount === 0 && shareAccountCount === 0">
                 <view class="title">如何添加面单账号？</view>
                 <view class="add-account-text">
-                    中通协议快递员：点击下方的【新增面单账号】，选择【中通协议快递员】，扫描中通快递员的专属二维码，提交合作申请，快递员审核通过之后，即可使用。
+                    中通协议快递员：点击下方的【添加协议快递员】，扫描中通快递员的专属二维码，提交合作申请，快递员审核通过之后，即可使用。
                 </view>
-                <view class="add-account-text">快递网点账号：点击下方的【新增面单账号】，选择【快递网点账号】，输入面单账号和密码即可。</view>
+                <view class="add-account-text">快递网点账号：点击下方的【新增网点面单】，输入面单账号和密码即可。</view>
             </view>
 
             <view class="agreement-courier-list" v-if="shareAccountCount">
@@ -23,9 +23,9 @@
                     <text>共享账号</text>
                     <text>（{{ shareAccountCount }}）</text>
                 </view>
-                <view class="shareAccountListBox">
-                    <view class="list" @tap="selectFaceAccount" :data-item="item" v-for="(item, index) in shareAccountList" :key="index">
-                        <image
+                <view class="listBox" v-for="(item, index) in shareAccountList" :key="index">
+                    <view class="list" @tap="selectFaceAccount" :data-item="item">
+                        <!-- <image
                             src="/static/pages/images/delete1.png"
                             class="deleteImage"
                             v-if="from !== 'newOrder'"
@@ -51,7 +51,28 @@
 
                         <view class="operationBtn">
                             <text>共享自“{{ item.shareNickName }}”的电子面单</text>
-                        </view>
+                        </view> -->
+						<view class="account-header">
+							<image class="account-type-icon" :src="item.sheetType === 1 ? '/pagesPackage/static/image/eface/pu.png' : '/pagesPackage/static/image/eface/xie.png'"></image>
+							<view class="account-type-text">{{item.sheetType === 1 ? '普通电子面单' : '协议快递员'}}</view>
+						</view>
+						<view class="account-content-info">
+							<image class="account-icon" src="/pagesPackage/static/image/ems.png"></image>
+							<view class="account-content">
+								<view class="account-company" v-if="item.sheetType === 0">{{item.expressName}}·{{item.electronicName}}</view>
+								<view class="account-company" v-if="item.sheetType === 1">{{item.expressName}}·{{item.siteName}}</view>
+								<view class="account-detail">
+									<view class="account-companyId">账号：{{item.shareSheetAccount || '无'}}</view>
+									<view class="account-count">余额：{{item.sheetCount || 0}}</view>
+								</view>
+							</view>
+						</view>
+						<view class="account-bottom">
+							<view class="account-bottom-left">共享自“{{ item.shareNickName }}”的电子面单</view>
+							<view class="account-bottom-right">
+								<button v-if="item.sheetType === 1" class="account-btn" type="default" plain="true" @tap.stop.prevent="deleteAccount(item, true)">删除</button>
+							</view>
+						</view>
                     </view>
                 </view>
             </view>
@@ -61,78 +82,94 @@
                     <text>我的账号</text>
                     <text>（{{ branchAccountCount + agreementCourierCount }}）</text>
                 </view>
-                <view class="list" @tap.stop.prevent="selectFaceAccount" data-type="agreementCourier" :data-item="item" v-for="(item, index) in agreementCourierList" :key="index">
-                    <view class="companyName">
-                        <image
-                            src="https://fscdn.zto.com/fs8/M01/E6/81/wKhBEF4YJu2Ad32XAAAEgL6FXCc794.png"
-                            v-if="item.expressCode === 'ZTO' || item.companyName === '中通' || item.expressName === '中通快递'"
-                        ></image>
-                        <text v-else>快递公司：</text>
-                        <text>{{ item.companyName || '无' }}</text>
-                    </view>
-
-                    <view>
-                        <text>协议快递员：</text>
-                        <text>{{ item.electronicName || '无' }}</text>
-                    </view>
-
-                    <view>
-                        <text>每日面单额度：</text>
-                        <text>{{ item.dayLimitCount === -1 ? '不限' : (item.dayLimitCount || 0) + ' (剩余 ' + (item.dayAvailableCount || 0) + ')' }}</text>
-                    </view>
-
-                    <view class="operationBtn" :data-item="item" @tap.stop.prevent="toAccountManagement">
-                        <text>共享账号管理</text>
-                        <view>
-                            <text>{{ item.countShartUser }}</text>
-                            <image src="/static/pages/images/right-arrow.png"></image>
-                        </view>
-                    </view>
-                </view>
+				<view class="listBox" v-for="(item, index) in agreementCourierList" :key="index">
+					<view class="list" @tap.stop.prevent="selectFaceAccount" data-type="agreementCourier" :data-item="item">
+							<view class="account-header">
+					        	<image class="account-type-icon" src="/pagesPackage/static/image/eface/xie.png"></image>
+					        	<view class="account-type-text">协议快递员</view>
+					        </view>
+					        <view class="account-content-info">
+					        	<image class="account-icon" src="/pagesPackage/static/image/ems.png"></image>
+					        	<view class="account-content">
+					        		<view class="account-company">{{item.companyName}}·{{item.electronicName}}</view>
+									<view class="account-detail">
+										<view class="account-companyId">账号：{{item.electronicAccount}}</view>
+										<view class="account-count">余额：{{item.sheetCount || 0}}</view>
+									</view>
+					        	</view>
+					        </view>
+					        <view class="account-bottom">
+								<view class="account-bottom-left"></view>
+								<view class="account-bottom-right">
+									<button class="account-btn" type="default" plain="true" @tap.stop.prevent="toAccountManagement(item)">共享管理({{item.countShartUser}})</button>
+								</view>
+					        </view>
+					</view>
+				</view>
+                
                 <view class="listBox" v-for="(item, index) in branchAccountList" :key="index">
                     <view class="list" @tap.stop.prevent="selectFaceAccount" data-type="branchAccount" :data-item="item">
-                        <image
-                            src="/static/pages/images/delete1.png"
-                            class="deleteImage"
-                            v-if="from !== 'newOrder'"
-                            :data-item="item"
-                            :data-share="false"
-                            @tap.stop.prevent="deleteAccount"
-                        ></image>
-                        <view class="companyName">
-                            <image
-                                src="https://fscdn.zto.com/fs8/M01/E6/81/wKhBEF4YJu2Ad32XAAAEgL6FXCc794.png"
-                                v-if="item.expressCode === 'ZTO' || item.companyName === '中通' || item.expressName === '中通快递'"
-                            ></image>
-                            <text v-else>快递公司：</text>
-                            <text>{{ item.electronicName || '无' }}</text>
+                        <view class="account-header">
+                        	<image class="account-type-icon" src="/pagesPackage/static/image/eface/pu.png"></image>
+                        	<view class="account-type-text">普通电子面单</view>
                         </view>
-                        <view>
-                            <text>账户名称：</text>
-                            <text>{{ item.electronicAccount || '无' }}</text>
+                        <view class="account-content-info">
+                        	<image class="account-icon" :src="expressList[item.expressCode]"></image>
+                        	<view class="account-content">
+                        		<view class="account-company">{{item.companyName}}·{{item.siteName}}</view>
+								<view class="account-detail">
+									<view class="account-companyId">账号：{{item.electronicAccount}}</view>
+									<view class="account-count">余额：{{item.sheetCount}}</view>
+								</view>
+                        	</view>
                         </view>
-                        <view>
-                            <text class="space-right-10">普通余额：{{ item.sheetCount }}</text>
-                            <text>星联余额：{{ item.starCount ? item.starCount : 0 }}</text>
-                        </view>
-                        <view class="operationBtn" :data-item="item" @tap.stop.prevent="toAccountManagement">
-                            <text>共享账号管理</text>
-                            <view>
-                                <text>{{ item.countShartUser }}</text>
-                                <image src="/static/pages/images/right-arrow.png"></image>
-                            </view>
+                        <view class="account-bottom">
+							<view class="account-bottom-left"></view>
+							<view class="account-bottom-right">
+								<button class="account-btn" type="default" plain="true" @tap.stop.prevent="deleteAccount(item, false)">删除</button>
+								<button class="account-btn" type="default" plain="true" @tap.stop.prevent="toAccountManagement(item)">共享管理({{item.countShartUser}})</button>
+							</view>
                         </view>
                     </view>
                 </view>
+				<view class="listBox" v-for="(item, index) in platformElectronicList" :key="index">
+				    <view class="list" @tap.stop.prevent="selectFaceAccount" data-type="branchAccount" :data-item="item">
+				        <view class="account-header">
+				        	<image class="account-type-icon" src="/pagesPackage/static/image/cainiao.png"></image>
+				        	<view class="account-type-text">菜鸟电子面单 · {{item.shopName}}</view>
+				        </view>
+				        <view class="account-content-info" v-for="(item2, index2) in item.electronicList" :key="index2">
+				        	<image class="account-icon" :src="expressList[item2.expressCode]"></image>
+				        	<view class="account-content">
+				        		<view class="account-company">{{item2.companyName}}·{{item2.siteName}}</view>
+								<view class="account-detail">
+									<view class="account-companyId">账号：{{item2.electronicAccount}}</view>
+									<view class="account-count">余额：{{item2.sheetCount}}</view>
+								</view>
+				        	</view>
+				        </view>
+<!-- 				        <view class="account-bottom">
+							<view class="account-bottom-left"></view>
+							<view class="account-bottom-right">
+								<button class="account-btn" type="default" plain="true" @tap.stop.prevent="deleteAccount(item, false)">删除</button>
+								<button class="account-btn" type="default" plain="true" @tap.stop.prevent="toAccountManagement(item)">共享管理({{item.countShartUser}})</button>
+							</view>
+				        </view> -->
+				    </view>
+				</view>
             </view>
         </view>
 
         <view class="btnBox">
-            <button class="btn" type="primary" @tap="handleAccountPopup">新增面单账号</button>
+			<view class="btn-list">
+				<button class="courier-btn" type="default" plain="true" @tap="bindingAgreementCourier">添加协议快递员</button>
+				<button class="eface-btn" type="primary" @tap="efaceFunc">新增网点面单</button>
+			</view>
+
         </view>
-        <view class="face-account-list-foot">
+<!--        <view class="face-account-list-foot">
             <button @tap="handleAccountPopup"></button>
-        </view>
+        </view> -->
 
         <!-- 新增面单弹窗 -->
         <van-popup :show="accountVisible" custom-class="popup" position="bottom" @touchmove.native.stop.prevent="touchmove" @click-overlay="handleAccountPopup">
@@ -188,6 +225,20 @@ export default {
     },
     data() {
         return {
+			expressList:{
+				ZTO: '/pagesPackage/static/image/zto@2x.png',
+				YD: '/pagesPackage/static/image/yd@2x.png',
+				YUNDA: '/pagesPackage/static/image/yd@2x.png',
+				ST: '/pagesPackage/static/image/st@2x.png',
+				STO: '/pagesPackage/static/image/st@2x.png',
+				SF: '/pagesPackage/static/image/sf@2x.png',
+				ZJS: '/pagesPackage/static/image/zjs@2x.png',
+				BEST: '/pagesPackage/static/image/bs.png',
+				HTKY: '/pagesPackage/static/image/bs.png',
+				EMS: '/pagesPackage/static/image/ems.png',
+				YT: '/pagesPackage/static/image/yt@2x.png',
+				YTO: '/pagesPackage/static/image/yt@2x.png',
+			},
             list: [],
             agreementCourierList: [],
 
@@ -211,7 +262,8 @@ export default {
             shareAccountCount: 0,
 
             faceAccount: {},
-            authVisible: false
+            authVisible: false,
+			platformElectronicList: []
         };
     },
     /**
@@ -287,10 +339,10 @@ export default {
         },
 
         // 删除电子面单账号
-        deleteAccount: function (e) {
+        deleteAccount: function (item, isShare) {
             const that = this;
-            const item = e.currentTarget.dataset.item;
-            const isShare = e.currentTarget.dataset.share;
+            // const item = e.currentTarget.dataset.item;
+            // const isShare = e.currentTarget.dataset.share;
             let str = '确定删除电子面单账号信息吗？';
 
             if (isShare) {
@@ -437,23 +489,22 @@ export default {
         },
 
         // 跳转至共享面单管理页面
-        toAccountManagement: function (e) {
-            let accountItem = e.currentTarget.dataset.item;
+        toAccountManagement: function (item) {
+            // let accountItem = e.currentTarget.dataset.item;
 
             if (this.from === 'newOrder') {
                 return;
             }
 
-            console.log(e);
+            console.log(item);
             uni.navigateTo({
-                url: '../shareFaceAccount/shareFaceAccount?accountItem=' + JSON.stringify(accountItem)
+                url: '../shareFaceAccount/shareFaceAccount?accountItem=' + JSON.stringify(item)
             });
         },
 
         // 获取面单账号信息
         getProtocolSatffElectronicInfo: function () {
             let that = this;
-
             if (app.globalData.store.getters.grayMap && app.globalData.store.getters.grayMap.miniElectronic) {
                 getProtocolSatffElectronicInfoNew({
                     onlyOffline: false
@@ -463,8 +514,8 @@ export default {
                         const agreementCourierList = [];
                         const branchAccountList = [];
                         let branchAccountCount = 0;
-						if (data.result && data.result.length > 0) {
-							data.result.map(function (item) {
+						if (data.result.sheetInfoResponseList && data.result.sheetInfoResponseList.length > 0) {
+							data.result.sheetInfoResponseList.map(function (item) {
 							    if (item.electronicType === 0) {
 							        agreementCourierCount += 1;
 							        agreementCourierList.push(item);
@@ -477,7 +528,8 @@ export default {
 							});
 						}
                         that.setData({
-                            list: data.result,
+                            list: data.result.sheetInfoResponseList,
+							platformElectronicList: data.result.platformElectronic || [],
                             branchAccountCount: branchAccountCount,
                             agreementCourierCount: agreementCourierCount,
                             agreementCourierList: agreementCourierList,
@@ -567,7 +619,7 @@ export default {
         // 快递网点账号绑定
         efaceFunc: function () {
             let efaceList = '';
-            this.handleAccountPopup();
+            // this.handleAccountPopup();
             uni.navigateTo({
                 url: '../eFace/eFace?eList=' + efaceList
             });
@@ -588,7 +640,7 @@ export default {
 
         // 绑定协议快递员
         bindingAgreementCourier: function () {
-            this.handleAccountPopup();
+            // this.handleAccountPopup();
             uni.showModal({
                 title: '温馨提示',
                 content: '请扫描中通快递员的专属二维码，提交合作申请',
@@ -745,7 +797,7 @@ export default {
     }
 };
 </script>
-<style>
+<style lang="scss" scoped>
 .container {
     position: relative;
     padding-bottom: 114rpx;
@@ -776,7 +828,37 @@ export default {
     left: 0;
     width: 100%;
     background: #fff;
-    padding: 10rpx 0;
+    padding: 24rpx 0;
+	.btn-list {
+		padding: 0 30rpx;
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		.courier-btn {
+			width: 335rpx;
+			height: 80rpx;
+			font-size: 34rpx;
+			font-weight: 400;
+			color: #3B95FA;
+			padding: 0;
+			margin: 0;
+			line-height: 74rpx;
+			border-radius: 8rpx;
+			border: 2rpx solid #3B95FA;
+		}
+		.eface-btn {
+			width: 335rpx;
+			font-size: 34rpx;
+			height: 80rpx;
+			font-weight: 400;
+			color: #FFFFFF;
+			padding: 0;
+			margin: 0;
+			line-height: 74rpx;
+			border-radius: 8rpx;
+		}
+	}
+	
 }
 
 .btn {
@@ -809,26 +891,96 @@ export default {
 
 .listBox {
     margin-bottom: 30rpx;
-    /* background: #fff; */
     position: relative;
+	padding: 0 20rpx;
+	.list {
+		border-radius: 16rpx;
+		position: relative;
+		background: #fff;
+		.account-bottom {
+			display: flex;
+			align-items: center;
+			padding: 20rpx 30rpx;
+			justify-content: space-between;
+			.account-bottom-left {
+				font-size: 26rpx;
+				font-weight: 400;
+				color: #333333;
+			}
+			.account-bottom-right {
+				display: flex;
+				align-items: center;
+				justify-content: flex-end;
+				.account-btn {
+					min-width: 160rpx;
+					font-size: 24rpx;
+					font-weight: 400;
+					color: #333333;
+					margin-left: 20rpx;
+					border-radius: 30rpx;
+					border: 2rpx solid #E5E5E5;
+				}
+			}
+		}
+		.account-header {
+			display: flex;
+			align-items: center;
+			padding: 20rpx 30rpx;
+			border-bottom: 2rpx solid rgba(0, 0, 0, 0.1);
+			.account-type-icon {
+				width: 34rpx;
+				height: 34rpx;
+			}
+			.account-type-text {
+				font-size: 26rpx;
+				font-weight: 400;
+				color: #333333;
+				padding-left: 8rpx;
+			}
+		}
+		.account-content-info {
+			display: flex;
+			align-items: center;
+			padding: 20rpx 30rpx;
+			border-bottom: 2rpx solid rgba(0, 0, 0, 0.1);
+			.account-icon {
+				width: 60rpx;
+				height: 60rpx;
+			}
+			.account-content {
+				padding-left: 20rpx;
+				width: 100%;
+				.account-company {
+					font-size: 28rpx;
+					font-weight: 500;
+					color: #333333;
+				}
+				.account-detail {
+					padding-top: 16rpx;
+					display: flex;
+					align-items: center;
+					justify-content: space-between;
+					.account-companyId {
+						font-size: 26rpx;
+						font-weight: 400;
+						color: #999999;
+					}
+					.account-count {
+						font-size: 26rpx;
+						font-weight: 400;
+						color: #333333;
+					}
+				}
+				
+			}
+			
+		}
+	}
 }
 
 .shareAccountListBox {
     margin-bottom: 30rpx;
     position: relative;
-}
-
-.list {
-    padding: 20rpx 30rpx 0;
-    position: relative;
-    background: #fff;
-    margin-bottom: 20rpx;
-}
-
-.list view {
-    font-size: 30rpx;
-    line-height: 50rpx;
-    color: #333;
 }
 
 .list text {

@@ -1,7 +1,7 @@
 <template>
     <block>
-        <view v-if="overlay" :class="'overlay-class van-popup__overlay ' + (show ? 'van-popup--show' : '')" :style="overlayStyle" @tap="onClickOverlay" />
-        <view :class="'custom-class van-popup ' + (customClass ? customClass : '') + (position ? ' van-popup--' + position : '') + ' ' + (show ? 'van-popup--show' : '')">
+        <view v-if="overlay" :class="'overlay-class van-popup__overlay ' + (customClass==='pop-important' ? customClass : '') + (show ? ' van-popup--show' : '')" :style="overlayStyle" @tap="onClickOverlay" />
+        <view :class="'custom-class van-popup ' + (borderClass ? borderClass : '') + ' ' + (customClass ? customClass : '') + (position ? ' van-popup--' + position : '') + ' ' + (show ? 'van-popup--show' : '')">
             <slot />
         </view>
     </block>
@@ -21,6 +21,7 @@ export default {
 	},
     props: {
         show: Boolean,
+		borderClass: String,
 		customClass: String,
         overlayStyle: String,
         overlay: {
@@ -48,6 +49,12 @@ export default {
 };
 </script>
 <style scoped>
+	.pop-border-radius {
+		border-radius: 16rpx;
+	}
+	.pop-important {
+		z-index: 1000 !important;
+	}
 .van-popup {
     top: 40%;
     left: 50%;

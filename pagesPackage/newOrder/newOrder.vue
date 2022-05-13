@@ -1,5 +1,8 @@
 <template>
     <block>
+		<view class="back-image">
+			<image class="header-image" src="/pagesPackage/static/image/newOrder/bg@2x.png"></image>
+		</view>
         <view class="wrapper">
             <!-- 寄 -->
             <i-address-card class="send" :address="send" @info="toEditSendInfo" @book="toSendAddressBook" />
@@ -33,15 +36,24 @@
 					v-for="(item, index) in receive"
 				></i-address-card>
 
-
+			<view class="add-receive-list">
+				<view class="add-receive-single" @tap="toAddReceiveInfo">
+					<image class="add-receive-single-image" src="/pagesPackage/static/image/newOrder/tianjia@2x.png"></image>
+					<text class="add-receive-single-text">添加收件人</text>
+				</view>
+				<view class="add-receive-mul" @tap="toAddressAnalysis">
+					<image class="add-receive-mul-image" src="/pagesPackage/static/image/newOrder/pil@2x.png"></image>
+					<text class="add-receive-mul-text">批量识别地址</text>
+				</view>
+			</view>
             <!-- 添加收件人按钮 -->
-            <view class="add-receive" @tap="toAddReceiveInfo" v-if="receive[receive.length - 1].name && receive.length < 10">
+<!--            <view class="add-receive" @tap="toAddReceiveInfo" v-if="receive[receive.length - 1].name && receive.length < 10">
                 <text>添加收件人</text>
-            </view>
+            </view> -->
             <!-- 添加收件人按钮 -->
 
             <!-- 智能填写 -->
-            <view @tap="toAddressAnalysis" :class="'intelligent-fill  '+(!receive[receive.length - 1].name || receive.length ? 'intelligent-fill-top-space' : '')">
+<!--            <view @tap="toAddressAnalysis" :class="'intelligent-fill  '+(!receive[receive.length - 1].name || receive.length ? 'intelligent-fill-top-space' : '')">
                 <view class="title">
                     <view>
                         批量粘贴解析地址信息
@@ -49,7 +61,7 @@
                     </view>
                     <i-icon type="enter" :size="40" color="#999" style="display: flex" />
                 </view>
-            </view>
+            </view> -->
             <!-- 智能填写 -->
 
             <!-- 智能填写说明 -->
@@ -62,12 +74,14 @@
             <!-- 底部固定提交栏 -->
             <view class="submit-bar">
                 <view class="submit-bar-config" @tap="handlePrintConfig">
-                    <text>打印设置</text>
+                    <text>更多操作</text>
                     <image class="image" src="/static/pages/images/arrow-top.png"></image>
                 </view>
                 <view class="submit-bar-btn">
-                    <view v-if="canSubmit" class="submit-btn" @tap="submitOrder">{{ hobbyText }}</view>
-                    <view v-else class="disable submit-btn">{{ hobbyText }}</view>
+                    <view v-if="canSubmit" class="hobby-btn" @tap="submitOrder">{{ hobbyText }}</view>
+                    <view v-else class="disable hobby-btn">{{ hobbyText }}</view>
+					<view v-if="canSubmit" class="submit-btn" @tap="saveOrder">保存订单</view>
+					<view v-else class="disable submit-btn">保存订单</view>
                 </view>
             </view>
             <!-- 底部固定提交栏 -->
@@ -82,10 +96,10 @@
                 @click-overlay="closePrintConfig"
             >
                 <view class="PrinterTotol">
-                    <text @tap="handleNowPrint" v-if="settingState.bindEorder">直接打印</text>
-                    <text data-str="submit" @tap="submitPrintConfig">提交</text>
-                    <text @tap="handleCourierShow" v-if="settingState.bindStaff">提交给快递员打印</text>
-                    <text data-str="supplier" v-if="settingState.bindSupplier" @tap="submitPrintConfig">提交给供货商</text>
+                    <text @tap="handleNowPrint" v-if="hobbyText!== '直接打印'">直接打印</text>
+<!--                    <text data-str="submit" @tap="submitPrintConfig">提交</text> -->
+                    <text @tap="handleCourierShow" v-if="hobbyText!== '提交给快递员打印'">提交给快递员打印</text>
+                    <text data-str="supplier" v-if="hobbyText!== '提交给供货商'" @tap="submitPrintConfig">提交给供货商</text>
                 </view>
                 <view class="PrinterTotol">
                     <text @tap.stop.prevent="handlePrintConfig">取消</text>
@@ -93,66 +107,160 @@
             </van-popup>
 
             <!-- 直接打印弹框 -->
-            <i-popup :show="nowPrintShow" position="bottom" @close="closePrintShow" @touchmove.native.stop.prevent="catchtouchmove" custom-class="explain-popup-root">
-                <view class="printConfig">
-                    <!-- 标题 + 关闭按钮 -->
-                    <view class="title" style="display: inline-block; width: 100%">
-                        <view style="position: relative; text-align: center">打印设置</view>
-                        <i-icon type="close" color="#999" :size="46" @tap.native.stop.prevent="closePrintShow" style="position: absolute; right: 26rpx; top: 36rpx" />
+            <i-popup :show="efaceShow" position="bottom" @close="closeEfaceShow" @touchmove.native.stop.prevent="catchtouchmove" custom-class="explain-popup-root">
+                <view class="courierConfig">
+                    <view class="title">
+                        <text>获取面单</text>
+						
+                        <i-icon type="close" color="#999" :size="46" class="close" @tap.native.stop.prevent="closeEfaceShow" />
                     </view>
-                    <view class="configlist" @tap="printSelect">
-                        <view>
-                            <!-- 打印机信息 -->
-                            <text>
-                                {{
-                                    state.userLastPrinter
-                                        ? (state.userLastPrinter.flag == '0' ? '蓝--' : '云--') + (state.userLastPrinter.deviceLabel || '暂无名称')
-                                        : '最近连接的打印机'
-                                }}
-                            </text>
-                            <!-- 模版名称 -->
-                            <view class="template-name">{{ printTemplate.templateName }}</view>
-                        </view>
-                        <!-- 打印机连接状态 + 右箭头图片 -->
-                        <view class="printValue">
-                            <text :class="state.userLastPrinter ? 'courierColor' : ''">
-                                {{ state.userLastPrinter ? (state.connectedPrinter ? '已连接' : '未连接') : '点击连接可用打印机' }}
-                            </text>
-                            <i-icon type="enter" :size="40" color="#999" style="display: flex" />
-                        </view>
-                    </view>
-                    <view class="configlist" @tap="numberSelect">
-                        <text>单号源</text>
-                        <view class="printValue">
-                            <!-- 电子面单信息展示 -->
-                            <text :class="faceAccount.sheetCompany ? 'courierColor' : ''">
-                                {{ faceAccount.sheetCompany ? faceAccount.sheetCompany + '(' + faceAccount.sheetAccount + ')' : '请选择单号来源' }}
-                            </text>
-                            <!-- 右箭头图片 -->
-                            <i-icon type="enter" :size="40" color="#999" style="display: flex" />
-                        </view>
-                    </view>
-                    <view class="submit-btn" data-str="print" @tap="submitPrintConfig">确定</view>
+                	<view class="courier-text">
+                		<text>单号源</text>
+						<uni-icons type="help" size="15"></uni-icons>
+                	</view>
+                	<view class="courier-box">
+                		<view class="courier-list">
+                			<radio-group>
+                				<view v-for="(item, index) in efaceList" :key="index">
+                					<view class="courier-column">
+                						<view class="courier-column-left">
+											<image v-if="item.type==='cainiao'" class="courier-iamge" src="/pagesPackage/static/image/cainiao@2x.png"></image>
+											<image v-else-if="item.type==='xie'" class="courier-iamge" src="/pagesPackage/static/image/eface/xie@2x.png"></image>
+                							<image v-else-if="item.type==='pu'" class="courier-iamge" src="/pagesPackage/static/image/eface/pu@2x.png"></image>
+                							<view class="courier-info">
+                								<view class="courier-name">
+													<text class="eface-name" v-if="item.type==='pu' || item.type==='cainiao'" >{{item.expressName}}-{{item.siteName}}</text>
+													<text class="eface-name" v-else-if="item.type==='xie'" >{{item.staffName}}-{{item.staffSitename}}</text>
+													<image class="share-image" v-if="item.shareFlag" src="/pagesPackage/static/image/newOrder/xiang@2x.png"></image>
+												</view>
+												<view class="courier-id" v-if="item.type==='pu'">{{item.companyId}}</view>
+												<view class="courier-id" v-else-if="item.type==='xie'">{{item.staffCode}}</view>
+                								<view class="courier-id" v-else-if="item.type==='cainiao'">{{item.id}}</view>
+												<view class="eface-money" v-if="item.segmentInfo.sheetAmount">余额：{{item.segmentInfo.sheetAmount}}</view>
+                							</view>
+                						</view>
+                						<view class="courier-column-right">
+                							<radio color="#3B95FA" :value="index" :checked="index === selectEface" @tap="radioChange(index)"/>
+                						</view>
+                					</view>
+                					<view class="increment-info" v-if="index === selectEface">
+                						<view class="increment-info-title">增值服务</view>
+                						<view class="increment-info-column" v-for="item2 in item.segmentInfo.serviceInfos">
+                							<view class="increment-info-column-left">{{item2.serviceName}}</view>
+                							<switch :disabled="!item2.power" style="transform:scale(0.6)" color="#3B95FA" @change="event => incrementChange(event, item2)" />
+                						</view>
+<!--                						<view class="increment-info-column">
+                							<view class="increment-info-column-left">尊享</view>
+                							<switch style="transform:scale(0.6)" color="#3B95FA" disabled @change="event => incrementChange(event, item)" />
+                						</view>
+                						<view class="increment-info-column">
+                							<view class="increment-info-column-left">签单返还</view>
+                							<switch style="transform:scale(0.6)" color="#3B95FA" @change="event => incrementChange(event, item)" />
+                						</view> -->
+                					</view>
+                				</view>
+                				<view class="bottom-btn-box">
+                					<button class="next-button" type="primary" @tap="goNext">下一步</button>
+                				</view>
+                			</radio-group>
+                		</view>
+                	</view>
                 </view>
             </i-popup>
-
+			<!-- 打印确认弹框 -->
+            <i-popup :show="nowPrintShow" position="bottom" @close="closePrintShow" @touchmove.native.stop.prevent="catchtouchmove" custom-class="explain-popup-root">
+                <view class="courierConfig">
+                    <view class="title">
+                        <text>打印确认</text>
+						
+                        <i-icon type="close" color="#999" :size="46" class="close" @tap.native.stop.prevent="closePrintShow" />
+                    </view>
+                	<view class="courier-text">
+                		<text>打印机设置</text>
+                	</view>
+                	<view class="print-box">
+                		<view class="print-column">
+							<view class="print-column-left">
+								<image class="print-image" src="/pagesPackage/static/image/newOrder/print.png"></image>
+								<view class="print-name">{{!state.userLastPrinter ? '快去设置您的打印设备吧' : state.userLastPrinter.deviceLabel}}</view>
+							</view>
+							<view class="print-column-right" @tap="printSelect">
+								<view>{{state.connectedPrinter ? '已连接' : '去连接'}}</view>
+								<uni-icons type="right" color="#999999" size="15"></uni-icons>
+							</view>
+						</view>
+						<view class="print-column" @tap="goTemplate">
+							<view class="print-column-left">
+								<view class="print-name">选择打印模版</view>
+							</view>
+							<view class="print-column-right">
+								<view>76*130一联单</view>
+								<uni-icons type="right" color="#999999" size="15"></uni-icons>
+							</view>
+						</view>
+						<view class="private-info">
+						    <view class="private-info-title">隐私服务</view>
+						    <view class="private-info-column" v-for="(item, index) in privateList" :key="index">
+						        <view class="private-info-column-left">{{item.label}}</view>
+						        <switch style="transform:scale(0.6)" color="#3B95FA" :checked="item.checked" @change="event => incrementChange(event, item)" />
+						    </view>
+						</view>
+                	</view>
+					<view class="bottom-print-btn-box">
+						<button class="print-pre-button" type="default" plain="true" @tap="goPreview">上一步</button>
+						<button class="print-button" type="primary" @tap="submitPrint">立即打印</button>
+					</view>
+                </view>
+            </i-popup>
             <!-- 提交给快递员打印弹窗 -->
             <i-popup :show="courierShow" position="bottom" @close="closeCourierShow" @touchmove.native.stop.prevent="catchtouchmove" custom-class="explain-popup-root">
-                <view class="printConfig">
+                <view class="courierConfig">
                     <view class="title">
-                        <text>快递员设置</text>
+                        <text>提交给快递员</text>
                         <i-icon type="close" color="#999" :size="46" class="close" @tap.native.stop.prevent="closeCourierShow" />
                     </view>
-                    <view class="configlist" @tap="courierSelect">
-                        <text>快递员</text>
-                        <view class="printValue">
-                            <text :class="courierItem.staffName ? 'courierColor' : ''">
-                                {{ courierItem.staffName ? courierItem.staffName + '(' + courierItem.staffCode + ')' : '请选择快递员' }}
-                            </text>
-                            <i-icon type="enter" :size="40" color="#999" style="display: flex" />
-                        </view>
-                    </view>
-                    <view class="submit-btn" data-str="courier" @tap="submitPrintConfig">确定</view>
+					<view class="courier-text">
+						业务员
+					</view>
+					<view class="courier-box">
+						<view class="courier-list">
+							<radio-group>
+								<view v-for="(item, index) in courierList" :key="item.staffCode">
+									<view class="courier-column">
+										<view class="courier-column-left">
+											<image class="courier-iamge" src="/pagesPackage/static/image/tx@2x.png"></image>
+											<view class="courier-info">
+												<view class="courier-name">{{item.staffName}}</view>
+												<view class="courier-id">{{item.staffCode}}</view>
+											</view>
+										</view>
+										<view class="courier-column-right">
+											<radio color="#3B95FA" :value="index" :checked="index===selectCourier" @tap="radioCourierChange(index)"/>
+										</view>
+									</view>
+									<view class="increment-info" v-if="index===selectCourier">
+										<view class="increment-info-title">增值服务</view>
+										<view class="increment-info-column" v-for="(item2, index2) in item.segmentInfo.serviceInfos" :key="index2">
+											<view class="increment-info-column-left">{{item2.serviceName}}</view>
+											<switch :disabled="!item2.power" style="transform:scale(0.6)" color="#3B95FA" @change="event => incrementChange(event, item2)" />
+										</view>
+<!-- 										<view class="increment-info-column">
+											<view class="increment-info-column-left">尊享</view>
+											<switch style="transform:scale(0.6)" color="#3B95FA" disabled @change="event => incrementChange(event, item)" />
+										</view>
+										<view class="increment-info-column">
+											<view class="increment-info-column-left">签单返还</view>
+											<switch style="transform:scale(0.6)" color="#3B95FA" @change="event => incrementChange(event, item)" />
+										</view> -->
+									</view>
+								</view>
+								
+							</radio-group>
+						</view>
+					</view>
+					<view class="bottom-btn-box">
+						<button class="bottom-button" type="primary">确认</button>
+					</view>
                 </view>
             </i-popup>
 
@@ -282,7 +390,8 @@ import {
     getStaffInfoByCode,
     getCustomerUserInfo,
     getEorderSetting,
-    cloudPrintScan
+    cloudPrintScan,
+	getUserElectrialInfoMini
 } from '../../utils/service';
 import regeneratorRuntime from '../../libs/regenerator';
 import { isBlank, isMobile, isMobileOrTel, validateAddress, parseAddAddress } from '../../utils/util';
@@ -353,13 +462,13 @@ export default {
             printConfig: false,
 
             // 是否显示打印设置弹框
-            nowPrintShow: false,
+            nowPrintShow: true,
 
             // 是否显示直接打印弹框
             courierShow: false,
 
             // 是否显示提交给快递员打印弹窗
-            hobbyText: '提交',
+            hobbyText: '直接打印',
 
             // 底部固定栏右边按钮文本（动态改变的）
             courierItem: null,
@@ -404,7 +513,50 @@ export default {
             state: {
                 userLastPrinter: false,
                 connectedPrinter: false
-            }
+            },
+			selectCourier: '',
+			courierList: [{
+				staffName: 'sf',
+				staffCode: '12312',
+				segmentInfo: {
+					serviceInfos: [{
+						serviceName: '尊享',
+						serviceCode: '123',
+						serviceType: 0,
+						power: true
+					}, {
+						serviceName: '优鲜送',
+						serviceCode: '123',
+						serviceType: 1,
+						power: true
+					}, {
+						serviceName: '标快',
+						serviceCode: '123',
+						serviceType: 10,
+						power: false
+					}]
+				}
+			}],
+			efaceList: [],
+			selectEface: '',
+			efaceShow: false,
+			privateList: [{
+				label: '寄件人电话加密',
+				value: 1,
+				checked: false
+			},{
+				label: '收件人电话加密',
+				value: 2,
+				checked: false
+			},{
+				label: '寄件人姓名加密',
+				value: 3,
+				checked: false
+			},{
+				label: '收件人姓名加密',
+				value: 4,
+				checked: false
+			}]
         };
     },
     /**
@@ -438,7 +590,7 @@ export default {
                         提交给供货商: res.result.bindSupplier
                     };
                     this.setData({
-                        hobbyText: settingStateObj[this.hobbyText] ? this.hobbyText : '提交',
+                        hobbyText: settingStateObj[this.hobbyText] ? this.hobbyText : '直接打印',
                         settingState: res.result
                     });
                 }
@@ -452,7 +604,6 @@ export default {
                     const hobbyObj = {
                         0: '直接打印',
                         1: '提交给快递员打印',
-                        2: '提交',
                         3: '提交给供货商'
                     };
                     this.setData({
@@ -571,6 +722,82 @@ export default {
         }
     },
     methods: {
+		goTemplate() {
+			// 进入模板管理页面
+			uni.navigateTo({
+			    url: '/pagesPackage/sheetTemplate/sheetTemplate?from=print'
+			});
+		},
+		closeEfaceShow() {
+			this.efaceShow = false
+		},
+		goPreview() {
+			this.efaceShow = true
+			this.nowPrintShow = false
+		},
+		goNext() {
+			this.efaceShow = false
+			this.nowPrintShow = true
+		},
+		/**
+		 * 查询协议列表
+		 */
+		getEfaceList: function () {
+			if (!this.handleUserAuth()) {
+			    return;
+			}
+		    uni.showLoading({
+		        title: '加载中',
+		        mask: true
+		    });
+		    getUserElectrialInfoMini({}).then((res) => {
+					uni.hideLoading();
+		            if (res.status) {
+						const offlineSheetInfoList = res.result.offlineSheetInfoList.map(item => {
+							return {...item, type: 'pu'}
+						})
+						const customerProtocolInfos = res.result.customerProtocolInfos.map(item => {
+							return {...item, type: 'xie'}
+						})
+						const taoBaoSheetInfoResponse = res.result.taoBaoSheetInfoResponse.map(item => {
+							return {...item, type: 'cainiao'}
+						})
+		                this.efaceList = [...offlineSheetInfoList, ...customerProtocolInfos, ...taoBaoSheetInfoResponse]
+						this.courierList = [...res.result.customerProtocolInfos]
+		            } else {
+		                uni.showToast({
+		                    title: res.message,
+		                    icon: 'none',
+		                    mask: true
+		                });
+		            }
+		        })
+		        .catch((err) => {
+					uni.hideLoading();
+		            console.warn('查询电子面单列表出错', err);
+		        });
+		},
+		radioCourierChange(index) {
+			if (this.selectCourier === index) {
+				this.selectCourier = null
+			} else {
+				this.selectCourier = index
+			}
+		},
+		radioChange(index) {
+			if (this.selectEface === index) {
+				this.selectEface = null
+			} else {
+				this.selectEface = index
+			}
+		},
+		incrementChange(e, item) {
+			this.$nextTick(() => {
+				this.$set(item, 'isSelected', e.detail.value)
+				console.log(item)
+			})
+			console.log('switch1 发生 change 事件，携带值为', e.detail.value)
+		},
         /**
          * 生命周期函数--监听页面显示
          */
@@ -584,6 +811,7 @@ export default {
 			// 	console.log(this.receive)
 			// })
 			this.state = this.$store.getters
+			this.getEfaceList()
             this.handleCopyShow();
             const printTemplate = uni.getStorageSync('printTemplate');
             this.setData({
@@ -1032,6 +1260,9 @@ export default {
 			rec[index].weight = e.detail.weight;
 			rec[index].goodsType = e.detail.goodsType;
 			rec[index].packageCount = e.detail.packageCount;
+			rec[index].daishouMoney = e.detail.daishouMoney;
+			rec[index].baojiaMoney = e.detail.baojiaMoney;
+			rec[index].daofuMoney = e.detail.daofuMoney;
 			this.$nextTick(() => {
 				this.setData({
 					receive: rec
@@ -1071,8 +1302,10 @@ export default {
             const orderIds = this.submitResult.map((item) => {
                 return item.orderId;
             });
-            console.info(this.faceAccount);
-            console.log(this.data); // 获取面单模版
+			const privacyList = this.privateList.filter(item => { return item.checked }).map(item => item.value)
+            const eface = this.efaceList[this.selectEface]
+			const appreciationList = this.efaceList[this.selectEface].segmentInfo.serviceInfos.filter(item => { return item.checked })
+			// 获取面单模版
 
             const printTemplate = await userSettingTemplage.getTemplate();
             const that = this;
@@ -1091,27 +1324,21 @@ export default {
             }
 
             let param = {
-                orderIds: JSON.stringify(orderIds),
-                expressNo:
-                    app.globalData.store.getters.grayMap && app.globalData.store.getters.grayMap.miniElectronic
-                        ? 'ZTO'
-                        : this.faceAccount.sheetAccount
-                        ? this.faceAccount.sheetAccount.indexOf('.') > -1
-                            ? this.faceAccount.sheetAccount
-                            : 'ZTO'
-                        : '',
-                expressName: '中通快递',
+                orderIds: orderIds,
+                expressNo: eface.expressNo || 'ZTO',
+				sheetMode: 'PRINT_SHEET',
+				privacyList: privacyList,
+				appreciationParmInfos: app.globalData.store.getters.userLastPrinter.flag == 2 ? appreciationList : '',
+				tbSheetInfo: app.globalData.store.getters.userLastPrinter.flag == 0 ? eface : '',
+				staffCode: eface.type === "xie" ? eface.staffCode : '',
+				offLineSheetId: eface.type === "pu" ? eface.companyId : eface.type === "cainiao" ? eface.id : '',
+				eOrderType: eface.type === "pu" ? 1 : eface.type === "cainiao" ? 2 : eface.type === "xie" ? 4 : '',
                 deviceId: app.globalData.store.getters.userLastPrinter.flag == 0 ? null : app.globalData.store.getters.userLastPrinter.deviceId,
-                pFlag: app.globalData.store.getters.userLastPrinter.flag,
+                pFlag: app.globalData.store.getters.userLastPrinter.flag === 2 ? 2 : 1,
                 qrcodeId: app.globalData.store.getters.userLastPrinter.flag == 2 ? app.globalData.store.getters.userLastPrinter.qrcodeId : '',
-                repeat: false,
                 userNickName: app.globalData.store.getters.userName,
-                templateId: printTemplate.templateId || null,
                 printerName: app.globalData.store.getters.userLastPrinter.name || app.globalData.store.getters.userLastPrinter.deviceLabel || null,
-                shareId: this.faceAccount.shareId || null,
-                offLineSheetId: this.faceAccount.sheetAccount,
-                channel: this.faceAccount.electronicType === 0 ? 4 : this.faceAccount.electronicType,
-                version: app.globalData.store.getters.grayMap && app.globalData.store.getters.grayMap.miniElectronic ? '3' : '2'
+                shareId: eface.shareId || null
             }; // flag为‘0’标识蓝牙打印机，否则为云打印
             // 如果是云打印，把数据提交给后端，后端返回结果，整个打印流程就结束了
             // 如果是蓝牙打印，前端把打印数据发送给服务端，服务端生成相应的CPCL指令，前端根据指令调用打印机打印
@@ -1554,7 +1781,96 @@ export default {
                 }
             });
         },
-
+		saveOrder: async function () {
+			let senderInfo = {
+			    sendMan: this.send.name,
+			    sendMobile: this.send.phone,
+			    sendProvince: this.send.province,
+			    sendCity: this.send.city,
+			    sendCounty: this.send.district,
+			    sendAddress: this.send.address
+			}; // 收件信息列表
+			
+			let recInfoList = this.receive.map((item) => {
+			    return {
+			        recMan: item.name,
+			        recMobile: item.phone,
+			        recProvince: item.province,
+			        recCity: item.city,
+			        recCounty: item.district,
+			        recAddress: item.address,
+			        goodsType: item.goodsType,
+			        packageTotal: item.packageCount,
+			        buyerMessage: item.remark,
+			        weight: item.weight,
+			        collectionMoney: item.cod
+			    };
+			}); // 发起新增订单请求
+			const res = await addOrder({
+			    senderInfo: JSON.stringify(senderInfo),
+			    recInfoList: JSON.stringify(recInfoList)
+			}); // 标识已经收、寄件信息已经下过单了
+			
+			this.setData({
+			    orderDataIsUse: true
+			});
+			
+			if (res.status) {
+			    uni.setStorageSync('newOrder', 'true'); // 订单列表(订单id、code)
+			
+			    const orderList = res.result; // 存储订单信息列表
+			
+			    uni.setStorageSync('printOrderList', JSON.stringify(orderList));
+			    uni.hideLoading();
+				uni.setStorageSync('newOrderRecieve', [
+			                {
+			                    goodsType: '生活用品',
+			                    packageCount: 1,
+			                    weight: 1,
+			                    remark: ''
+			                }
+			            ])
+			    this.setData(
+			        {
+			            submitResult: orderList,
+			            canSubmit: false,
+			            receive: [
+			                {
+			                    goodsType: '生活用品',
+			                    packageCount: 1,
+			                    weight: 1,
+			                    remark: ''
+			                }
+			            ]
+			        },
+			        () => {
+			            uni.showModal({
+			                title: '',
+			                content: res.message,
+			                cancelText: '立即查看',
+			                confirmText: '继续下单',
+			                cancelColor: '#333333',
+			                confirmColor: '#3B95FA',
+			                success: (res) => {
+			                    if (res.confirm) {
+			                        //
+			                    } else if (res.cancel) {
+			                        uni.navigateTo({
+			                            url: '/pages/printing/printing'
+			                        });
+			                    }
+			                }
+			            });
+			        }
+			    );
+			} else {
+			    uni.showToast({
+			        title: res.message,
+			        icon: 'none',
+			        mask: true
+			    });
+			}
+		},
         /**
          * 提交订单
          * @param 触发改事件的信息对象
@@ -1564,61 +1880,16 @@ export default {
                 return;
             }
 
-            uni.showLoading({
-                title: '处理中',
-                mask: true
-            }); // 底部固定栏右边按钮文本，也是触发该事件的按钮文本
+            // uni.showLoading({
+            //     title: '处理中',
+            //     mask: true
+            // });
+			// 底部固定栏右边按钮文本，也是触发该事件的按钮文本
 
             const title = this.hobbyText;
 
             if (title === '直接打印') {
-                if (!app.globalData.store.getters.connectedPrinter) {
-                    //未连接 --> 自动连接 --> 打印
-                    try {
-                        // 判断蓝牙是否可用
-                        let res = await bleUtil.checkBluetoothAdapterAvailable();
-
-                        if (res.available) {
-                            if (app.globalData.store.getters.userLastPrinter) {
-                                //连接过自动连接
-                                await this.linkPrinter(app.globalData.store.getters.userLastPrinter);
-
-                                if (!app.globalData.store.getters.connectedPrinter) {
-                                    return;
-                                }
-
-                                f; //连接后打印
-
-                                this.submitOrderRequest();
-                            } else {
-                                //未连接过跳列表
-                                uni.hideLoading(); //搜索打印机
-
-                                this.setData({
-                                    printerListVisible: true
-                                });
-                            }
-                        } else {
-                            uni.hideLoading();
-                            uni.showModal({
-                                showCancel: false,
-                                title: '提示',
-                                content: '手机蓝牙未开启,请前往开启',
-                                confirmColor: '#3B95FA'
-                            });
-                        }
-                    } catch (err) {
-                        uni.hideLoading();
-                        uni.showModal({
-                            showCancel: false,
-                            title: '提示',
-                            content: '手机蓝牙未开启,请前往开启',
-                            confirmColor: '#3B95FA'
-                        });
-                    }
-
-                    return;
-                }
+				this.efaceShow = true
             }
 
             if (title === '提交给供货商') {
@@ -1629,7 +1900,7 @@ export default {
                 return;
             }
 
-            this.submitOrderRequest();
+            // this.submitOrderRequest();
         },
 
         /**
@@ -1869,7 +2140,7 @@ export default {
                             }
                         ]
                     },
-                    () => {
+                    async () => {
                         if (this.hobbyText === '提交') {
                             // 跳转到“待打印”页面
                             uni.switchTab({
@@ -1879,7 +2150,53 @@ export default {
                         } else if (this.hobbyText === '提交给快递员打印') {
                             this.submitToCourier();
                         } else if (this.hobbyText === '直接打印') {
-                            this.submitPrint();
+							if (!app.globalData.store.getters.connectedPrinter) {
+							    //未连接 --> 自动连接 --> 打印
+							    try {
+							        // 判断蓝牙是否可用
+							        let res = await bleUtil.checkBluetoothAdapterAvailable();
+							
+							        if (res.available) {
+							            if (app.globalData.store.getters.userLastPrinter) {
+							                //连接过自动连接
+							                await this.linkPrinter(app.globalData.store.getters.userLastPrinter);
+							
+							                if (!app.globalData.store.getters.connectedPrinter) {
+							                    return;
+							                }
+							
+							                f;//连接后打印
+							
+							                this.submitPrint();
+							            } else {
+							                //未连接过跳列表
+							                uni.hideLoading(); //搜索打印机
+							
+							                this.setData({
+							                    printerListVisible: true
+							                });
+							            }
+							        } else {
+							            uni.hideLoading();
+							            uni.showModal({
+							                showCancel: false,
+							                title: '提示',
+							                content: '手机蓝牙未开启,请前往开启',
+							                confirmColor: '#3B95FA'
+							            });
+							        }
+							    } catch (err) {
+							        uni.hideLoading();
+							        uni.showModal({
+							            showCancel: false,
+							            title: '提示',
+							            content: '手机蓝牙未开启,请前往开启',
+							            confirmColor: '#3B95FA'
+							        });
+							    }
+							} else {
+								this.submitPrint();
+							}
                         } else if (this.hobbyText === '提交给供货商') {
                             this.submitSupplierConfig();
                         }
@@ -2094,11 +2411,66 @@ export default {
     }
 };
 </script>
-<style>
+<style lang="scss">
+	.submit-bar-btn {
+		display: flex;
+		align-items: center;
+	}
+	.back-image {
+		position: absolute;
+		top: -160rpx;
+		left: 0;
+		width: 100%;
+		z-index: 1;
+		.header-image {
+			width: 100%;
+			display: block;
+		}
+	}
+	.add-receive-list {
+		margin: 20rpx;
+		background-color: #FFFFFF;
+		border-radius: 16rpx;
+		display: flex;
+		align-items: center;
+		.add-receive-single {
+			width: 353rpx;
+			margin: 30rpx 0;
+			text-align: center;
+			border-right: 2rpx solid #E6E6E6;
+			.add-receive-single-image {
+				width: 34rpx;
+				height: 34rpx;
+			}
+			.add-receive-single-text {
+				padding-left: 12rpx;
+				font-size: 28rpx;
+				font-weight: 500;
+				color: #999999;
+			}
+		}
+		.add-receive-mul {
+			width: 355rpx;
+			margin: 30rpx 0;
+			text-align: center;
+			.add-receive-mul-image {
+				width: 34rpx;
+				height: 34rpx;
+			}
+			.add-receive-mul-text {
+				padding-left: 12rpx;
+				font-size: 28rpx;
+				font-weight: 500;
+				color: #3B95FA;
+			}
+		}
+	}
 .wrapper {
     display: flex;
     flex-direction: column;
     align-items: center;
+	position: relative;
+	z-index: 10;
 }
 
 .popup {
@@ -2275,7 +2647,7 @@ export default {
 }
 
 .submit-bar {
-    width: 750rpx;
+    width: 690rpx;
     height: 100rpx;
     background: #fff;
     position: fixed;
@@ -2290,8 +2662,8 @@ export default {
 }
 
 .submit-bar-config {
-    font-size: 32rpx;
-    color: #666;
+    font-size: 28rpx;
+    color: #333333;
     display: flex;
     align-items: center;
 }
@@ -2300,20 +2672,37 @@ export default {
     width: 66rpx;
     height: 66rpx;
 }
-
+.hobby-btn {
+	min-width: 210rpx;
+	height: 80rpx;
+	background: #FFFFFF;
+	border-radius: 10rpx;
+	border: 2rpx solid #3B95FA;
+	color: #3B95FA;
+	font-size: 34rpx;
+	line-height: 36rpx;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	margin-right: 20rpx;
+	padding: 0 20rpx;
+	&.disable {
+		opacity: .5;
+		background-color: #ffffff !important;
+	}
+}
 .submit-bar .submit-btn,
 .printConfig .submit-btn {
-    min-width: 200rpx;
+    min-width: 210rpx;
     height: 80rpx;
     background: #3b95fa;
     border-radius: 10rpx;
     color: #fff;
-    font-size: 32rpx;
+    font-size: 34rpx;
     line-height: 36rpx;
     display: flex;
     justify-content: center;
     align-items: center;
-    padding: 10rpx 30rpx;
 }
 
 .submit-bar .disable {
@@ -2537,19 +2926,182 @@ export default {
 .errorcolor {
     color: #ff8a00;
 }
-
+.courierConfig {
+	background: #F3F3F3;
+	position: relative;
+	.bottom-print-btn-box {
+		padding: 24rpx 30rpx;
+		background-color: #FFFFFF;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		.print-pre-button {
+			height: 80rpx;
+			width: 330rpx;
+			font-size: 34rpx;
+			border-radius: 8rpx;
+			color: #3B95FA;
+			border: 2rpx solid #3B95FA;
+		}
+		.print-button {
+			height: 80rpx;
+			width: 330rpx;
+			border-radius: 8rpx;
+			font-size: 34rpx;
+		}
+	}
+	.print-box {
+		padding-bottom: 20rpx;
+		
+		.private-info {
+			.private-info-column {
+				display: flex;
+				align-items: center;
+				justify-content: space-between;
+				background-color: #F8F8F8;
+				padding: 20rpx 30rpx;
+				border-bottom: 1px solid #E6E6E6;
+				.private-info-column-left {
+					font-size: 28rpx;
+					font-weight: 400;
+					color: #333333;
+				}
+			}
+			.private-info-title {
+				padding: 30rpx 30rpx 20rpx 30rpx;
+				background-color: #FFFFFF;
+				font-size: 28rpx;
+				font-weight: 500;
+				color: #333333;
+			}
+		}
+		.print-column {
+			display: flex;
+			align-items: center;
+			justify-content: space-between;
+			padding: 20rpx 30rpx;
+			background-color: #FFFFFF;
+			border-bottom: 1px solid #E6E6E6;
+			.print-column-left {
+				display: flex;
+				align-items: center;
+				.print-image {
+					width: 70rpx;
+					height: 70rpx;
+				}
+				.print-name {
+					padding-left: 20rpx;
+					font-size: 28rpx;
+					font-weight: 500;
+					color: #333333;
+				}
+			}
+			.print-column-right {
+				display: flex;
+				align-items: center;
+				font-size: 28rpx;
+				font-weight: 500;
+				color: #333333;
+			}
+		}
+	}
+	.bottom-btn-box {
+		padding: 24rpx 30rpx;
+		background-color: #FFFFFF;
+		.bottom-button {
+			border-radius: 8rpx;
+			height: 80rpx;
+			font-size: 34rpx;
+		}
+	}
+	.courier-box {
+		padding-bottom: 20rpx;
+		.courier-list {
+			.increment-info {
+				.increment-info-column {
+					display: flex;
+					align-items: center;
+					justify-content: space-between;
+					background-color: #F8F8F8;
+					padding: 20rpx 30rpx;
+					border-bottom: 1px solid #E6E6E6;
+					.increment-info-column-left {
+						font-size: 28rpx;
+						font-weight: 400;
+						color: #333333;
+					}
+				}
+				.increment-info-title {
+					padding: 10rpx 30rpx 20rpx 30rpx;
+					background-color: #FFFFFF;
+					font-size: 28rpx;
+					font-weight: 500;
+					color: #333333;
+				}
+			}
+			.courier-column {
+				display: flex;
+				align-items: center;
+				justify-content: space-between;
+				padding: 20rpx 30rpx;
+				background-color: #FFFFFF;
+				.courier-column-left {
+					display: flex;
+					align-items: center;
+					.courier-iamge {
+						width: 80rpx;
+						height: 80rpx;
+					}
+					.courier-info {
+						padding-left: 20rpx;
+						.courier-name {
+							font-size: 28rpx;
+							font-weight: 500;
+							color: #333333;
+						}
+						.courier-id {
+							font-size: 26rpx;
+							padding-top: 8rpx;
+							font-weight: 400;
+							color: #999999;
+						}
+					}
+				}
+			}
+		}
+	}
+	.courier-text {
+		font-size: 28rpx;
+		font-weight: 500;
+		color: #333333;
+		padding: 30rpx 30rpx 0 30rpx;
+		background-color: #FFFFFF;
+	}
+	.title {
+		font-size: 32rpx;
+		color: #333;
+		padding: 37rpx 30rpx;
+		text-align: center;
+		position: relative;
+		background-color: #FFFFFF;
+		.close {
+			position: absolute;
+			top: 30rpx;
+			left: 30rpx;
+		}
+	}
+}
 .printConfig {
-    padding: 10rpx 20rpx;
-    background: #fff;
+    background: #F3F3F3;
+	position: relative;
 }
 
 .printConfig .title {
-    display: flex;
-    justify-content: space-between;
     font-size: 32rpx;
     color: #333;
-    border-bottom: 2rpx solid #d9d9d9;
-    padding: 30rpx 0;
+    padding: 37rpx 30rpx;
+	text-align: center;
+	position: relative;
 }
 
 .printConfig .configlist {

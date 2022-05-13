@@ -45,11 +45,7 @@ const getters = {
 const actions = {
   // 获取用户信息
   async setState({ commit, state }, params) {
-	  console.log(Object.keys(params))
-	  console.log(params)
 	  Object.keys(params).forEach(item => {
-		  console.log(item)
-		  console.log(params[item])
 		  commit(item, params[item])
 	  })
   },

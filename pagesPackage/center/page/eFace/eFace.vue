@@ -1,51 +1,82 @@
 <template>
     <view class="container">
         <view class="title">请填写您在快递网点开通的账号信息</view>
-
         <view class="content">
             <view class="info">
                 <text class="lable">快递公司</text>
-                <input class="input" placeholder="请输入快递公司" placeholder-class="placeholder32" :value="list.expressName" disabled />
-            </view>
-            <view class="info">
+				<view class="info-right">
+					<picker @change="bindPickerChange" :disabled="oldList && oldList.electronicAccount ? true : false" class="companyPicker" range-key="expressName" :value="companyIndex" :range="companyList">
+					  <view class="right-content">
+						  <view class="picker" :class="form.expressName ? '' : 'placeholder32'">{{form.expressName ? form.expressName : '请选择快递公司'}}</view>
+						  <image class="right-icon" src="/pagesPackage/static/image/icn_dropdown.png"></image>
+					  </view>
+
+					</picker>
+				</view>
+
+<!--                <input class="input" placeholder="请输入快递公司" placeholder-class="placeholder32" :value="list.expressName" disabled />
+ -->            </view>
+			<view class="info" v-if="form.expressNo==='SF'">
+				<text class="lable">月结号</text>
+				<view class="info-right">
+					<input
+						class="input"
+						:password="true"
+						:disabled="oldList && oldList.electronicAccount ? true : false"
+						placeholder="请输入顺丰月结号"
+						v-model="form.companyId"
+						placeholder-class="placeholder32"
+					/>
+				</view>
+			</view>
+            <view class="info" v-else>
                 <text class="lable">账号名称</text>
-                <input
-                    class="input"
-                    :disabled="oldList && oldList.electronicAccount ? true : false"
-                    placeholder="请输入合作网点提供的面单账号"
-                    placeholder-class="placeholder32"
-                    :value="list.companyId"
-                    @input="inputcompanyId"
-                    @confirm="findSite"
-                    confirm-type="done"
-                />
+				<view class="info-right">
+					<input
+					    class="input"
+					    :disabled="oldList && oldList.electronicAccount ? true : false"
+					    :placeholder="placeholderText"
+					    placeholder-class="placeholder32"
+					    v-model="form.companyId"
+					    @confirm="findSite"
+					    confirm-type="done"
+					/>
+				</view>
+                
             </view>
-            <view class="info">
+            <view class="info" v-if="form.expressNo==='ZTO' || form.expressNo==='ST'">
                 <text class="lable">网 点</text>
-                <view @tap="findSite" :disabled="oldList && oldList.electronicAccount ? true : false" :class="'sitePicker ' + (siteName ? '' : 'placeholder32')">
-                    {{ siteName ? siteName + '(' + siteCode + ')' : '请选择网点' }}
-                </view>
+				<view class="info-right flex-end">
+					<view @tap="findSite" :disabled="oldList && oldList.electronicAccount ? true : false" :class="'sitePicker ' + (siteName ? '' : 'placeholder32')">
+					    {{ siteName ? siteName + '(' + siteCode + ')' : '请选择网点' }}
+					</view>
+					<image class="right-icon" src="/pagesPackage/static/image/icn_dropdown.png"></image>
+				</view>
+
                 <!-- <picker bindchange="bindPickerChange" class="sitePicker" range-key="siteName" value="{{siteIndex}}" range="{{siteList}}">
         <view class="picker {{siteIndex!==null ? '' : 'placeholder32'}}">{{siteIndex!==null ? siteList[siteIndex].siteName + '(' + siteList[siteIndex].siteCode + ')' : '请选择网点'}}</view>
       </picker> -->
             </view>
-            <view class="info">
+
+            <view class="info" v-if="form.expressNo!=='EMS' && form.expressNo!=='SF'">
                 <text class="lable">账号密码</text>
-                <input
-                    class="input"
-                    :password="true"
-                    :disabled="oldList && oldList.electronicAccount ? true : false"
-                    placeholder="请输入面单账号密码"
-                    :value="list.interSecrest"
-                    @input="inputinterSecret"
-                    placeholder-class="placeholder32"
-                />
+				<view class="info-right">
+					<input
+					    class="input"
+					    :password="true"
+					    :disabled="oldList && oldList.electronicAccount ? true : false"
+					    placeholder="请输入面单账号密码"
+					    v-model="form.interSecrest"
+					    placeholder-class="placeholder32"
+					/>
+				</view>
             </view>
         </view>
         <view class="prompt">
             <view>温馨提示：</view>
-            <view>1.账号和密码是快递网点给您开通来获取电子面单的账号和密钥，具体咨询合作快递网点即可。</view>
-            <view>2.中通快递管家无法验证除中通外其他物流公司账户密码的正确性，建议保存后，使用该账号打印一个快递进行验证。</view>
+            <view>1.如果您是普通散户，就不需要维护账号可直接打单。</view>
+            <view>2.如果您是大客户，需要维护电子面单账号，账号名称就是大客户号。</view>
+			<view>3.快递管家无法验证除中通外其他物流公司账号密码的正确性，建议保存后，使用该账号打印一个快递单进行验证。</view>
         </view>
         <view class="btnBox">
             <button class="btn" type="primary" @tap="saveData">保存</button>
@@ -76,7 +107,16 @@ const app = getApp();
 export default {
     data() {
         return {
-            list: list[0],
+			companyList: list,
+			placeholderText: '请输入合作网点提供的面单账号',
+            form: {
+				expressNo: '',
+				expressName: '',
+				interSecrest: '',
+				companyId: '',
+				siteCode: '',
+				orderType: 1
+			},
 
             oldList: {
                 electronicAccount: ''
@@ -90,7 +130,8 @@ export default {
             changeSite: [0],
             siteName: '',
             siteCode: '',
-            value: ''
+            value: '',
+			companyIndex: null
         };
     }
     /**
@@ -104,11 +145,22 @@ export default {
 
         if (options.eList) {
             var eList = JSON.parse(options.eList);
-            let listData = { ...list[0], companyId: eList.electronicAccount, interSecrest: '********' };
-            this.setData({
+			const index = this.companyList.findIndex(item => item.expressNo === eList.expressCode)
+			if (index !== -1) {
+				this.companyIndex = index
+			}
+            let listData = { expressName: eList.companyName,expressNo: eList.expressCode, companyId: eList.electronicAccount, interSecrest: '********' };
+            if (eList.expressCode === 'ZTO' || eList.expressCode === 'ST') {
+            	listData.siteCode = eList.siteCode
+				this.siteCode = eList.siteCode
+				this.siteName = eList.siteName
+            }
+			this.setData({
                 oldList: eList,
-                list: listData
+                form: listData
             });
+			
+			console.log(this.form)
         }
     },
     methods: {
@@ -133,12 +185,12 @@ export default {
             var siteList = this.siteList;
             var index = this.changeSite[0];
             this.setData({
-                'list.siteCode': siteList.length > 0 ? this.siteList[index].siteCode : '',
+                'form.siteCode': siteList.length > 0 ? this.siteList[index].siteCode : '',
                 siteName: siteList.length > 0 ? this.siteList[index].siteName : '',
                 siteCode: siteList.length > 0 ? this.siteList[index].siteCode : '',
                 showTk: false
             });
-            console.log(this.list);
+            console.log(this.form);
         },
 
         saveData: function () {
@@ -149,39 +201,58 @@ export default {
                 return;
             }
 
-            var list = this.list;
+            var list = this.form;
+			if (!list.companyId) {
+				if (list.expressNo === 'SF') {
+					showToast('请输入顺丰月结号', this.circle);
+					return;
+				} else if (list.expressNo === 'ZMS') {
+					showToast('请输入EMS大客户号', this.circle);
+					return;
+				} else {
+					showToast('请输入电子面单账号', this.circle);
+					return;
+				}
+			}
+			if ((list.expressNo === 'ZTO' || list.expressNo === 'ST') && !list.siteCode) {
+			    showToast('请选择合作网点', this.circle);
+			    return;
+			}
+			if ((list.expressNo !== 'SF' && list.expressNo !== 'ZMS') && !list.interSecrest) {
+			    showToast('请输入账号密码', this.circle);
+			    return;
+			}
+            // if (list.expressName !== '顺丰' && !list.companyId) {
+            //     showToast('请输入电子面单账号', this.circle);
+            //     return;
+            // }
 
-            if (list.expressName !== '顺丰' && !list.companyId) {
-                showToast('请输入电子面单账号', this.circle);
-                return;
-            }
+            // if (list.expressName !== '顺丰' && !list.siteCode) {
+            //     showToast('请选择合作网点', this.circle);
+            //     return;
+            // }
 
-            if (list.expressName !== '顺丰' && !list.siteCode) {
-                showToast('请选择合作网点', this.circle);
-                return;
-            }
+            // if (list.expressName !== '顺丰' && !list.interSecrest) {
+            //     showToast('请输入账号密码', this.circle);
+            //     return;
+            // }
 
-            if (list.expressName !== '顺丰' && !list.interSecrest) {
-                showToast('请输入账号密码', this.circle);
-                return;
-            }
+            // if (list.expressName === '顺丰' && !list.interSecrest) {
+            //     showToast('请输入账号密码', this.circle);
+            //     return;
+            // }
 
-            if (list.expressName === '顺丰' && !list.interSecrest) {
-                showToast('请输入账号密码', this.circle);
-                return;
-            }
+            // let param = list;
+            // list;
+            // param.expressName === '宅急送' || list;
 
-            let param = list;
-            list;
-            param.expressName === '宅急送' || list;
+            // if (param.expressName === 'EMS') {
+            //     list;
+            //     param.expressName += '快递';
+            // }
 
-            if (param.expressName === 'EMS') {
-                list;
-                param.expressName += '快递';
-            }
-
-            param.id = this.oldList.sheetId || list.id;
-            this.addFace(param); // if (this.oldList.expressCode) {
+            // param.id = this.oldList.sheetId || list.id;
+            this.addFace(this.form); // if (this.oldList.expressCode) {
             //   if (list.interSecrest === '********') {
             //     wx.navigateBack({
             //       delta: 1,
@@ -251,7 +322,7 @@ export default {
             }
 
             const res = await queryElectronicSiteInfo({
-                companyId: this.list.companyId
+                companyId: this.form.companyId
             });
 			console.log(res)
             try {
@@ -262,7 +333,7 @@ export default {
                             siteIndex: null,
                             siteName: '',
                             siteCode: '',
-                            'list.siteCode': '',
+                            'form.siteCode': '',
                         });
 						this.showTk = true
 						console.log(this.siteList)
@@ -283,13 +354,22 @@ export default {
             }
         },
 
-        // 选择网点
+        // 选择快递公司
         bindPickerChange: function (e) {
             console.log('picker发送选择改变，携带值为', e.detail.value);
             this.setData({
-                siteIndex: e.detail.value,
-                'list.siteCode': this.siteList[e.detail.value].siteCode
+                companyIndex: e.detail.value,
+                'form.expressNo': this.companyList[e.detail.value].expressNo,
+				'form.expressName': this.companyList[e.detail.value].expressName
             });
+			if (this.companyList[e.detail.value].expressNo !== 'EMS') {
+				this.placeholderText = '请输入合作网点提供的面单账号'
+			} else {
+				this.placeholderText = '请输入EMS大客户号'
+			}
+			this.form.interSecrest = ''
+			this.form.companyId = ''
+			this.form.siteCode = ''
         },
 
         /**
@@ -312,7 +392,7 @@ export default {
     }
 };
 </script>
-<style>
+<style lang="scss">
 .logo {
     display: block;
     width: 132rpx;
@@ -320,47 +400,72 @@ export default {
     margin: 65rpx auto 20rpx;
 }
 .sitePicker {
-    width: 500rpx;
-    padding-left: 76rpx;
-    font-size: 32rpx;
+    font-size: 28rpx;
+    font-weight: 500;
+    color: #333333;
     box-sizing: border-box;
     display: inline-block;
     vertical-align: middle;
 }
 .title {
-    font-size: 28rpx;
-    color: #999999;
-    margin-bottom: 26rpx;
-    margin-top: 50rpx;
-    padding-left: 46rpx;
+    font-size: 24rpx;
+    color: #333333;
+    padding: 20rpx;
 }
 .content {
-    padding-left: 48rpx;
+    margin: 0 20rpx;
     background-color: #ffffff;
+	border-radius: 16rpx;
 }
 .info {
     position: relative;
-    height: 100rpx;
-    line-height: 100rpx;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+    padding: 37rpx 30rpx;
     border-top: 1px solid #d9d9d9;
 }
 .info:nth-child(1) {
     border-top: none;
 }
+.placeholder32 {
+	font-size: 26rpx !important;
+	font-weight: 400 !important;
+	color: #999999 !important;
+}
+.info-right {
+	display: flex;
+	align-items: center;
+	.right-content {
+		display: flex;
+		align-items: center;
+	}
 
+	.picker {
+		font-size: 28rpx;
+		font-weight: 500;
+		color: #333333;
+		
+	}
+	.right-icon {
+		width: 36rpx;
+		height: 36rpx;
+	}
+}
 .input {
     width: 500rpx;
     height: 100%;
-    line-height: 100rpx;
-    padding-left: 28rpx;
-    font-size: 32rpx;
+    font-size: 28rpx;
     box-sizing: border-box;
     display: inline-block;
     vertical-align: middle;
+	text-align: right;
 }
 
 .lable {
-    font-size: 30rpx;
+    font-size: 28rpx;
+	font-weight: 400;
+	color: #333333;
     vertical-align: middle;
 }
 .text {
@@ -387,10 +492,11 @@ export default {
 }
 
 .prompt {
-    font-size: 28rpx;
+    font-size: 24rpx;
     color: #999;
     margin-top: 26rpx;
-    padding: 0 46rpx;
+    padding: 0 20rpx;
+	line-height: 32rpx;
 }
 /* 蒙层 */
 .mask {

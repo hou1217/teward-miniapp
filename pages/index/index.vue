@@ -26,16 +26,16 @@
                         <text :class="!state.connectedPrinter ? 'statusUnConnected' : ''">{{ state.connectedPrinter ? '已连接' : '去连接' }}</text>
                     </view>
                     <!-- 设备信息 -->
-                    <view class="bluetoothInfoName">
+                    <view class="bluetoothInfoName" @tap="bindPrinter">
                         <!-- 无连接设备记录 -->
                         <text v-if="!state.userLastPrinter">快去设置您的打印设备吧</text>
                         <!-- 有连接设备记录 -->
                         <text v-else>{{ state.userLastPrinter.flag == '0' ? '蓝' : '云' }}{{ ' ' }}{{ state.userLastPrinter.deviceLabel }}{{ printerMac }}</text>
                     </view>
                 </view>
-                <!-- 打印机管理 + 右箭头 -->
-                <view class="rowEndAlignCenter deviceManager" @tap="bindPrinter">
-                    <text>打印机管理</text>
+                <!-- 打印模板管理 + 右箭头 -->
+                <view class="rowEndAlignCenter deviceManager" @tap="bindTemplate">
+                    <text>打印模板管理</text>
                     <image class="arrowIcon" src="/static/pages/images/custom/whiteLeftArrow.png"></image>
                 </view>
             </view>
@@ -233,7 +233,7 @@ export default {
                 },
                 {
                     image: '/static/pages/images/custom/orderTemplate.png',
-                    url: '/pages/sheetTemplate/sheetTemplate',
+                    url: '/pagesPackage/sheetTemplate/sheetTemplate',
                     title: '面单模板',
                     eventId: 'home_template'
                 }
@@ -300,6 +300,11 @@ export default {
         });
     },
     methods: {
+		bindTemplate() {
+			uni.navigateTo({
+			    url: '/pagesPackage/sheetTemplate/sheetTemplate'
+			});
+		},
         /**
          * 生命周期函数--监听页面加载
          */

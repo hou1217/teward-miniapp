@@ -611,7 +611,10 @@ export default {
                         weight: receives[0].weight,
                         packageCount: receives[0].packageCount,
                         cod: receives[0].cod,
-                        remark: receives[0].remark
+                        remark: receives[0].remark,
+						daishouMoney: receives[0].daishouMoney,
+						baojiaMoney: receives[0].baojiaMoney,
+						daofuMoney: receives[0].daofuMoney
                     };
                     checkedAddressList.splice(0, 1);
                     receives[0] = temp;

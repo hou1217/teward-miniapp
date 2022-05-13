@@ -2020,3 +2020,14 @@ export const getTraceInfo = (params) => {
         '1'
     );
 };
+// 小程序打印时电子面单查询
+
+export const getUserElectrialInfoMini = (params) => {
+    return invokeAuthenticate(
+        `${baseUrl}/getUserElectrialInfoMini`,
+        {
+            data: params
+        },
+        '1'
+    );
+};

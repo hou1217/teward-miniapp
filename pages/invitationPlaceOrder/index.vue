@@ -2,7 +2,7 @@
     <block>
         <view class="wrapper">
             <!-- 寄件信息编辑 -->
-            <i-address-card class="send" :address="send" @info="toEditSendInfo" @book="toSendAddressBook" />
+            <i-address-card class="send" :address="send" @info="toEditSendInfo" @book="toSendAddressBook"></i-address-card>
 
             <view class="shopList">
                 <view class="shopListTitle">
@@ -71,7 +71,7 @@
             </view>
         </van-popup>
 
-        <canvasdrawer :painting="painting" @getImage="eventGetImage" />
+        <canvasdrawer :painting="painting" @getImage="eventGetImage"></canvasdrawer>
 
         <canvas class="canvas-code" canvas-id="myQrcode" style="background: #fff; width: 200px; height: 200px" />
 
@@ -103,9 +103,9 @@
 </template>
 
 <script>
-import iAddressCard from '@/components/addressCard/index';
+import iAddressCard from '../../components/addressCard/index';
 import vanPopup from '../../components/popup/index';
-import canvasdrawer from '@/components/canvasdrawer/canvasdrawer';
+import canvasdrawer from '../../components/canvasdrawer/canvasdrawer';
 // pages/invitationPlaceOrder/index.js
 import {
     getDefaultSendAddress,
