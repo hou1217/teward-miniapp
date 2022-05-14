@@ -1162,6 +1162,9 @@ export default {
 	box-sizing: border-box;
 	margin-left: 20rpx;
 	margin-right: 0;
+	&::after {
+		border: none;
+	}
 }
 .seeLogistics {
 	padding: 14rpx 30rpx;
