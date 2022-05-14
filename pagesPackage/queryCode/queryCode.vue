@@ -2,19 +2,15 @@
     <block>
         <!-- pages/deployFunctions/queryOrderNum.wxml -->
         <view class="container">
-            <view class="imgBox">
-                <text class="codeTitle">他人扫码此二维码，绑定收件手机号即 可自动获取订单的物流信息</text>
-                <image :src="codeImg" class="dimensionCode"></image>
-                <!-- <view class="setPersionMes" bindtap="setSendPersonMes">{{detailAddress ? '寄件信息: ' + detailAddress : '设置寄件人信息生成二维码'}}</view> -->
-            </view>
+			<image mode="widthFix" src="/pagesPackage/static/image/queryCode.png" class="dimensionCode"></image>
             <view class="btnBox">
                 <button class="btn saveImage" @tap="saveImage">保存图片</button>
                 <button class="btn shareDimensionCode" open-type="share">分享查件码</button>
             </view>
-            <view class="useHelp" @tap="toUseHelp">
+<!--            <view class="useHelp" @tap="toUseHelp">
                 <view class="ico">?</view>
                 <text class="helpText">查件码使用帮助</text>
-            </view>
+            </view> -->
         </view>
 
         <canvasdrawer :painting="painting" @getImage="eventGetImage" />
@@ -34,7 +30,7 @@ export default {
     },
     data() {
         return {
-            codeImg: '/static/pages/images/custom/queryCodeImg.jpg',
+            codeImg: '/pagesPackage/static/image/queryCode.png',
             painting: '',
             cardImageUrl: '',
             detailAddress: '',
@@ -78,24 +74,16 @@ export default {
         saveImage() {
             uni.showLoading();
             let obj = {
-                width: 630,
+                width: 560,
                 height: 800,
                 views: [
                     {
                         type: 'image',
-                        url: 'https://fscdn.zto.com/fs1/M01/00/8D/wKhBFV3TqiOAAf9VAAHKXxZ-E2w191.png',
+                        url: this.codeImg,
                         top: 0,
                         left: 0,
-                        width: 630,
+                        width: 560,
                         height: 800
-                    },
-                    {
-                        type: 'image',
-                        url: this.codeImg,
-                        top: 250,
-                        left: 75,
-                        width: 480,
-                        height: 480
                     }
                 ]
             };
@@ -150,8 +138,8 @@ export default {
 
 .container {
     color: black;
-    width: 630rpx;
-    margin: 0 auto;
+    width: 100%;
+	background-color: #DCECFF;
 }
 .imgBox {
     width: 100%;
@@ -173,9 +161,7 @@ export default {
     color: #999999;
 }
 .dimensionCode {
-    width: 480rpx;
-    height: 480rpx;
-    background-color: #ffffff;
+    width: 100%;
 }
 .setPersionMes {
     width: 630rpx;
@@ -197,11 +183,12 @@ export default {
     display: flex;
     justify-content: space-evenly;
     align-items: center;
-    margin-top: 60rpx;
+    padding-bottom: 30rpx;
 }
 .btn {
     width: 260rpx;
     border-radius: 12rpx;
+	margin: 0;
 }
 .saveImage {
     border: 2rpx solid #0187F8;

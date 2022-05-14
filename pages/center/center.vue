@@ -138,22 +138,7 @@ export default {
      * 生命周期函数--监听页面加载
      */
     onLoad: function (options) {
-		const list = [...menuList]
-		const list1 = list[0].subMenu.filter(item => item.name === '面单充值')
-		if (app.globalData.store.getters.grayMap && app.globalData.store.getters.grayMap.miniRechargeIcon) {
-			if (list1.length === 0) {
-				list[0].subMenu.push({
-				    image: '/static/pages/images/icon_chongzhi@2x.png',
-				    url: '/pagesPackage/center/page/buySheet/buySheet',
-				    name: '面单充值',
-				    eventId: 'center_chongzhi'
-				})
-			}
-		}
-        this.setData({
-            needLogin: !app.globalData.store.getters.userInfo ? true : app.globalData.store.getters.mobile ? false : true,
-            menuList: list
-        });
+		
     },
     /**
      * 生命周期函数--监听页面初次渲染完成
@@ -167,6 +152,26 @@ export default {
      * 生命周期函数--监听页面显示
      */
     onShow: function () {
+		const list = [...menuList]
+		const list1 = list[0].subMenu.filter(item => item.name === '面单充值')
+		const index = list[0].subMenu.findIndex(item => item.name === '面单充值')
+		console.log(list1)
+		console.log(index)
+		if (app.globalData.store.getters.grayMap && app.globalData.store.getters.grayMap.miniRechargeIcon) {
+			if (list1.length === 0) {
+				list[0].subMenu.push({
+				    image: '/static/pages/images/icon_chongzhi@2x.png',
+				    url: '/pagesPackage/center/page/buySheet/buySheet',
+				    name: '面单充值',
+				    eventId: 'center_chongzhi'
+				})
+			}
+		} else {
+			if (index !== -1) {
+				list[0].subMenu.splice(index, 1)
+			}
+		}
+		this.menuList = list
 		this.wxUser = uni.getStorageSync('shareUserInfo')
         this.onShowClone3389();
     },
