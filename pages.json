@@ -83,18 +83,6 @@
 			}
 		},
 		{
-			"path": "pages/searchPrinting/searchPrinting",
-			"style": {
-				"enablePullDownRefresh": false
-			}
-		},
-		{
-			"path": "pages/searchPrinted/searchPrinted",
-			"style": {
-				"enablePullDownRefresh": false
-			}
-		},
-		{
 			"path": "pages/printSend/page/realName/realName",
 			"style": {
 				"enablePullDownRefresh": false

@@ -114,7 +114,7 @@
 				<view class="info" @tap.stop.prevent="showGoods">
 					<text class="label">物品信息及增值服务</text>
 					<text class="service name ellipsis-1">
-						{{ '1件' }} {{ address.weight / 1000 + 'kg' }} {{ address.title }} {{ address.collectionMoney ? '代收' + address.collectionMoney + '元' : '' }}
+						{{ '1件' }} {{ address.weight / 1000 + 'kg' }} {{ address.title }} {{ address.daishouMoney ? '代收' + address.daishouMoney + '元' : '' }} {{ address.baojiaMoney ? '保价' + address.baojiaMoney + '元' : '' }} {{ address.daofuMoney ? '到付' + address.daofuMoney + '元' : '' }}
 					</text>
 					<i-icon type="enter" :size="40" color="#999" style="display: flex" />
 				</view>
@@ -123,10 +123,10 @@
 					<text class="label">备注</text>
 					<input
 						class="remark"
-						placeholder="留言给买家"
+						placeholder="留言给卖家"
 						placeholder-class="remark-placeholder"
 						maxlength="200"
-						:value="address.buyerMessage"
+						:value="address.sellerMessage"
 						@input="onInputRemark"
 						type="text"
 						confirm-type="done"
@@ -141,8 +141,136 @@
 		<!-- 省市区选择 -->
 		<region id="region" ref="regionRef" :region-txt="region" @confirmDate="confirmRegion" @cancel="cancelRegion"></region>
 		<!-- 省市区选择 -->
+		<i-popup :show="incrementVisible" borderClass="pop-border-radius" customClass="pop-important" position="center" @touchmove.native.stop.prevent="onTouchMove" @close="closeIncrementPop">
+			<view class="increment-money-pop">
+				<view class="increment-money-header">{{type==='daishou' ? '代收' : type==='baojia' ? '保价' : type==='daofu' ? '到付' : ''}}</view>
+<!-- 				<image class="close-btn" @tap.stop="onClosePhone" src="/pagesPackage/static/image/shanchu@2x.png"></image> -->
+				<view class="increment-money-input-volumn">
+					<view class="increment-money-box">
+						<input class="increment-money-input" type="digit" v-model.trim="money" :placeholder="incrementPlaceholder" />
+						<view class="increment-money-unit">元</view>
+					</view>
+					<view class="increment-tips">{{type==='daishou' ? '代收金额最多支持一万元': type==='baojia' ? '保价金额最多支持三万元' : type==='daofu' ? '到付金额最多支持200元' : ''}}</view>
+				</view>
+				
+				<view class="bottom-btn">
+					<view class="cancel-btn" v-if="(type==='daishou' && daishouMoney) || (type==='baojia' && baojiaMoney) || (type==='daofu' && daofuMoney)" @tap="clearIncrementPop">{{type==='daishou' ? '取消代收' : type==='baojia' ? '取消保价' : type==='daofu' ? '取消到付' : ''}}</view>
+					<view class="cancel-btn" v-else @tap="closeIncrementPop">取消</view>
+					<view class="confirm-btn" @tap="sureIncrementPop">确认</view>
+				</view>
+			</view>
+		</i-popup>
+        <i-popup :show="goodsVisible" position="bottom" @touchmove.native.stop.prevent="onTouchMove" @close="closeGoods">
+            <view class="goods-popup">
+                <view class="title">
+                    <text>物品信息及增值服务</text>
+                    <i-icon class="close-btn" type="close" color="#333" :size="40" @tap.native.stop.prevent="closeGoods" />
+                </view>
+				<view class="goods-type">
+				    <view class="label">物品信息</view>
+					<view class="goods-type-list">
+						<view
+							:class="currentGoodsType === index ? 'goods-type-item-selected' : 'goods-type-item'"
+							:data-index="index"
+							@tap.stop.prevent="onChangeGoodsType"
+							v-for="(item, index) in goodsTypeList"
+							:key="index"
+						>
+							{{ item }}
+						</view>
+					</view>
+					<input
+						v-if="currentGoodsType === 5"
+						class="goods-type-input"
+						maxlength="25"
+						placeholder="请输入物品类型"
+						placeholder-class="tip1"
+						:focus="otherGoodsTypeFocus"
+						:value="address.title"
+						@blur="onBlurOtherGoodsType"
+						type="text"
+						confirm-type="done"
+					/>
+				   
+				</view>
+                <view style="background-color: #fff">
+                    <view class="input">
+                        <text class="label">包裹（订单数量）</text>
+                        <view><text style="width: 30rpx">1件</text></view>
+                    </view>
+                    
+                    <view class="input">
+                        <text class="label">重量</text>
+                        <view class="value">
+                            <view class="stepper" v-if="!typelook">
+                                <text :class="minWeightStatus" @tap="bindMinus" data-type="weight">-</text>
+                                <input placeholder="请输入" placeholder-class="remark-placeholder" type="digit" maxlength="6" :value="changeAddress.weight / 1000" @blur="onBlurWeight" />
+                                <!-- <input type="number" bindchange="bindManual" value="{{nums}}"/> -->
+                                <text :class="maxWeightStatus" @tap="bindPlus" data-type="weight">+</text>
+                            </view>
+                            <text style="width: 30rpx">kg</text>
+                        </view>
+                    </view>
+					<view class="x-line"></view>
+                </view>
+				<view class="increment-info">
+					<view class="label">增值服务</view>
+					<view class="increment-list">
+						<view class="increment-column" v-if="daishouMoney" @tap.stop="showPop('daishou')">
+							<view class="increment-column-info">
+								<view class="increment-column-left">代收货款</view>
+								<view class="increment-column-right">
+									<text :class="daofuMoney ? 'placeholder' : daishouMoney ? '' : 'placeholder'">{{daofuMoney ? '不可选' : daishouMoney ? daishouMoney : '代收货款金额'}}</text>
+									<uni-icons type="right" color="#999999" size="15"></uni-icons>
+								</view>
+							</view>
+							<view class="increment-column-tips" v-if="daishouMoney">代收货款与到付不能同时存在</view>
+						</view>
+						<view class="increment-column" v-if="daishouMoney" @tap.stop="showPop('daofu')">
+							<view class="increment-column-info">
+								<view class="increment-column-left">到付</view>
+								<view class="increment-column-right">
+									<text :class="(daishouMoney || baojiaMoney) ? 'placeholder' : daofuMoney ? '' : 'placeholder'">{{(daishouMoney || baojiaMoney) ? '不可选' : daofuMoney ? daofuMoney : '到付金额'}}</text>
+									<!-- <text>{{daofuMoney ? daofuMoney : '到付金额'}}</text> -->
+									<uni-icons type="right" color="#999999" size="15"></uni-icons>
+								</view>
+							</view>
+							<view class="increment-column-tips" v-if="daishouMoney || baojiaMoney">到付与代收货款、保价不能同时存在</view>
+						</view>
+						<view class="increment-column" v-if="baojiaMoney" @tap.stop="showPop('baojia')">
+							<view class="increment-column-info">
+								<view class="increment-column-left">保价</view>
+								<view class="increment-column-right">
+									<text :class="daofuMoney ? 'placeholder' : baojiaMoney ? '' : 'placeholder'">{{daofuMoney ? '不可选' : baojiaMoney ? baojiaMoney : '代收货款金额'}}</text>
+									<!-- <text>保价金额</text> -->
+									<uni-icons type="right" color="#999999" size="15"></uni-icons>
+								</view>
+							</view>
+							<view class="increment-column-tips" v-if="daofuMoney">保价与到付不能同时存在</view>
+						</view>
+					</view>
+				</view>
+<!--                <view class="input cod">
+                    <text class="label">代收金额</text>
+                    <view class="value">
+                        <input placeholder="请输入" placeholder-class="remark-placeholder" type="digit" maxlength="7" :value="currentCod" @blur="onBlurCod" @input="onInputCod" />
+                        <text style="width: 30rpx">元</text>
+                    </view>
+                </view>
+                <view class="cod-tip">
+                    <view class="tip-message">代收货款服务（最高支持1万）</view>
+                    <view class="tip-message" v-if="showCodHelpTips" style="color: #3b95fa">
+                        <image class="icon" src="/static/images/cod_question.png" @tap.stop.prevent="codHelp" />
+                        请确保已在网点开通此服务
+                    </view>
+                </view> -->
+				<view class="confirm-btn">
+					<view class="confirm" @tap.stop.prevent="onConfirm">确认</view>
+				</view>
 
-		<i-popup :show="goodsVisible" position="bottom" @touchmove.native.stop.prevent="onTouchMove" @close="closeGoods">
+            </view>
+        </i-popup>
+		<!-- <i-popup :show="goodsVisible" position="bottom" @touchmove.native.stop.prevent="onTouchMove" @close="closeGoods">
 			<view class="goods-popup">
 				<view class="title">
 					<text>物品信息及增值服务</text>
@@ -216,7 +344,7 @@
 					<view class="confirm" @tap.stop.prevent="onConfirm">确认</view>
 				</view>
 			</view>
-		</i-popup>
+		</i-popup> -->
 	</block>
 </template>
 
@@ -226,7 +354,7 @@ import iPopup from '@/components/popup/index';
 import region from '@/components/region/region';
 import regeneratorRuntime from '../../../libs/regenerator';
 import { isBlank, isMobileOrTel, validateAddress } from '../../../utils/util';
-import { selectOrderInfo, editOrder, parseAddress } from '../../../utils/service';
+import { selectOrderInfoV2, editOrder, parseAddress } from '../../../utils/service';
 const app = getApp();
 export default {
 	components: {
@@ -256,7 +384,7 @@ export default {
 				recMobile: '',
 				collectionMoney: '',
 				title: '',
-				buyerMessage: '',
+				sellerMessage: '',
 				sendMan: '',
 				sendMobile: '',
 				sendPhone: '',
@@ -300,7 +428,11 @@ export default {
 			nameLabel: '',
 			addressLabel: '',
 			typelook: '',
-			changeAddress: {}
+			changeAddress: {},
+			daishouMoney: '',
+			baojiaMoney: '',
+			daofuMoney: '',
+			money: ''
 		};
 	},
 	/**
@@ -327,11 +459,76 @@ export default {
 		}
 	},
 	methods: {
+		clearIncrementPop() {
+			if (this.type === 'daishou') {
+				this.daishouMoney = ''
+			} else if (this.type === 'daofu') {
+				this.daofuMoney = ''
+			} else if (this.type === 'baojia') {
+				this.baojiaMoney = ''
+			}
+			this.closeIncrementPop()
+		},
+		sureIncrementPop() {
+			if (this.type === 'daishou') {
+				if (parseFloat(this.money) < 1 || parseFloat(this.money) > 10000) {
+					uni.showToast({
+					    title: '代收金额需为1~10000元',
+					    icon: 'none',
+					    mask: true
+					});
+					return
+				}
+				this.daishouMoney = this.money
+			} else if (this.type === 'daofu') {
+				if (parseFloat(this.money) < 1 || parseFloat(this.money) > 200) {
+					uni.showToast({
+					    title: '到付金额需为1~200元',
+					    icon: 'none',
+					    mask: true
+					});
+					return
+				}
+				this.daofuMoney = this.money
+			} else if (this.type === 'baojia') {
+				if (parseFloat(this.money) < 1 || parseFloat(this.money) > 30000) {
+					uni.showToast({
+					    title: '保价金额需为1~30000元',
+					    icon: 'none',
+					    mask: true
+					});
+					return
+				}
+				this.baojiaMoney = this.money
+			}
+			this.closeIncrementPop()
+		},
+		showPop(type) {
+			this.type = type
+			if (((type === 'daishou' || type === 'baojia') && this.daofuMoney) || (type === 'daofu') && (this.daishouMoney || this.baojiaMoney)) {
+				return
+			}
+			this.incrementVisible = true
+			if (type === 'daishou') {
+				this.money = this.daishouMoney
+				this.incrementPlaceholder = '请输入1-10000（仅保留2位小数）'
+			} else if (type === 'daofu') {
+				this.money = this.daofuMoney
+				this.incrementPlaceholder = '请输入1-200（仅保留2位小数）'
+			} else if (type === 'baojia') {
+				this.money = this.baojiaMoney
+				this.incrementPlaceholder = '请输入1-30000之间的整数'
+			}
+		},
+		closeIncrementPop() {
+			this.money = ''
+			this.incrementVisible = false
+		},
 		// 获取订单详情
 		getOrderDetail: async function(list) {
 			try {
-				const res = await selectOrderInfo({
-					tid: list.tid,
+				const res = await selectOrderInfoV2({
+					id: list.tid,
 					shopId: list.shopId
 				});
 
@@ -343,7 +540,9 @@ export default {
 					});
 					this.setData({
 						'address.weight': this.address.weight > 0 ? parseFloat(this.address.weight) : 1000,
-						'address.collectionMoney': this.address.collectionMoney ? this.address.collectionMoney : null
+						'address.collectionMoney': this.address.collectionMoney ? this.address.collectionMoney : null,
+						'address.freightMoney': this.address.freightMoney ? this.address.freightMoney : null,
+						'address.topayMoney': this.address.topayMoney ? this.address.topayMoney : null
 					});
 				}
 			} catch (err) {
@@ -539,6 +738,12 @@ export default {
 			}
 			this.changeAddress = {...this.address}
 			this.setData({
+				// collectionMoney: item.daishouMoney,
+				// freightMoney: item.baojiaMoney,
+				// topayMoney: item.daofuMoney
+				daishouMoney: this.changeAddress.collectionMoney || '',
+				baojiaMoney: this.changeAddress.freightMoney || '',
+				daofuMoney: this.changeAddress.topayMoney || '',
 				currentGoodsType: currentGoodsType,
 				goodsVisible: true
 			});
@@ -692,7 +897,9 @@ export default {
 			const weight = this.changeAddress.weight / 1000;
 			const cod = this.changeAddress.collectionMoney;
 			const goodsType = this.currentGoodsType;
-
+			this.changeAddress.collectionMoney = this.daishouMoney
+			this.changeAddress.freightMoney = this.baojiaMoney
+			this.changeAddress.topayMoney = this.daofuMoney
 			if (weight == null || weight <= 0 || weight > 100) {
 				uni.showToast({
 					title: '重量需为1~100kg',
@@ -702,9 +909,9 @@ export default {
 				return;
 			}
 
-			if (cod != null && (cod <= 0 || cod > 10000)) {
+			if ((this.address.collectionMoney && !this.daishouMoney) || (this.address.freightMoney && !this.baojiaMoney) || (this.address.topayMoney && !this.daofuMoney)) {
 				uni.showToast({
-					title: '代收金额需为1~10000元',
+					title: '编辑订单不能消除增值服务',
 					icon: 'none',
 					mask: true
 				});
@@ -842,9 +1049,124 @@ export default {
 	}
 };
 </script>
-<style>
+<style lang="scss" scoped>
+	.increment-money-pop {
+		background: #ffffff;
+		border-radius: 16rpx;
+		width: 640rpx;
+		position: relative;
+		.close-btn {
+			position: absolute;
+			right: 20rpx;
+			top: 37rpx;
+			width: 34rpx;
+			height: 34rpx;
+		}
+		.increment-money-header {
+			padding-top: 30rpx;
+			font-size: 34rpx;
+			text-align: center;
+			font-weight: 500;
+			color: #333333;
+		}
+		.increment-money-input-volumn {
+			padding: 60rpx 48rpx;
+			border-bottom: 2rpx solid rgba(0, 0, 0, 0.1);
+			.increment-tips {
+				font-size: 26rpx;
+				font-weight: 400;
+				color: #B3B3B3;
+			}
+			.increment-money-box {
+				position: relative;
+				.increment-money-input {
+					font-size: 34rpx;
+					font-weight: 400;
+					height: 80rpx;
+					border-radius: 0;
+					border-bottom: 2rpx solid #979797;
+					text-align: left;
+				}
+				.increment-money-unit {
+					position: absolute;
+					top: 20rpx;
+					right: 0;
+					font-size: 34rpx;
+					font-weight: 400;
+					color: #333333;
+				}
+			}
+			
+		}
+		
+		.bottom-btn {
+			display: flex;
+			width: 100%;
+			.cancel-btn {
+				width: calc(50% - 2rpx);
+				font-size: 34rpx;
+				font-weight: 500;
+				color: #999999;
+				text-align: center;
+				padding: 30rpx 0;
+				border-right: 2rpx solid rgba(0, 0, 0, 0.1);
+			}
+			.confirm-btn {
+				width: 50%;
+				font-size: 34rpx;
+				font-weight: 500;
+				color: #3b95fa;
+				text-align: center;
+				padding: 30rpx 0;
+			}
+		}
+	}
+	.increment-info {
+		margin-bottom: 20rpx;
+		.label {
+			font-size: 28rpx;
+			font-weight: 500;
+			color: #333333;
+			background-color: #ffffff;
+			padding: 30rpx;
+		}
+		.increment-list {
+			background: #F8F8F8;
+			.increment-column {
+				padding: 30rpx;
+				border-bottom: 2rpx solid #E6E6E6;
+				.increment-column-info {
+					display: flex;
+					align-items: center;
+					justify-content: space-between;
+					
+					.increment-column-left {
+						font-size: 28rpx;
+						font-weight: 400;
+						color: #333333;
+					}
+					.increment-column-right {
+						font-size: 28rpx;
+						font-weight: 400;
+						.placeholder {
+							color: #B3B3B3;
+						}
+					}
+				}
+				.increment-column-tips {
+					font-size: 24rpx;
+					font-weight: 400;
+					color: #F5242D;
+				}
+			}
+		}
+	}
 /* pages/components/editExpress/editExpress.wxss */
-
+.confirm-btn {
+	width: 100%;
+	padding: 24rpx 30rpx;
+	background-color: #ffffff;
+}
 .send {
 	margin-bottom: 20rpx;
 }

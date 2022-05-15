@@ -2031,3 +2031,94 @@ export const getUserElectrialInfoMini = (params) => {
         '1'
     );
 };
+
+// 小程序提交给快递员
+export const zztOrderNumberBatWithIncrements = (params) => {
+    return invokeAuthenticate(
+        `${baseUrl}/zztOrderNumberBatWithIncrements`,
+        {
+            data: params
+        },
+        '1'
+    );
+};
+// 小程序新增订单接口
+export const addOrderMiniNew = (params) => {
+    return invokeAuthenticate(
+        `${baseUrl}/addOrderMiniNew`,
+        {
+            data: params
+        },
+        '1'
+    );
+};
+// 获取小程序打印模版自定义配置
+export const getMiniTemplateFields = (params) => {
+    return invokeAuthenticate(
+        `${baseUrl}/getMiniTemplateFields`,
+        {
+            data: params
+        },
+        '1'
+    );
+};
+// 小程序获取模板列表
+export const queryMiniTemplatesNew = (params) => {
+    return invokeAuthenticate(
+        `${baseUrl}/queryMiniTemplatesNew`,
+        {
+            data: params
+        },
+        '1'
+    );
+};
+// 保存模板
+export const savaOrUpdateMiniTemplateFields = (params) => {
+    return invokeAuthenticate(
+        `${baseUrl}/savaOrUpdateMiniTemplateFields`,
+        {
+            data: params
+        },
+        '1'
+    );
+};
+// 小程序取号接口
+export const getBillCodeAhead = (params) => {
+    return invokeAuthenticate(
+        `${baseUrl}/getBillCodeAhead`,
+        {
+            data: params
+        },
+        '1'
+    );
+};
+// 小程序电子面单
+export const queryElectronicMini = (params) => {
+    return invokeAuthenticate(
+        `${baseUrl}/queryElectronicMini`,
+        {
+            data: params
+        },
+        '1'
+    );
+};
+// 小程序原单重打接口
+export const rePrintMiniAppOrder = (params) => {
+    return invokeAuthenticate(
+        `${baseUrl}/rePrintMiniAppOrder`,
+        {
+            data: params
+        },
+        '1'
+    );
+};
+// 订单详情V2
+export const selectOrderInfoV2 = (params) => {
+    return invokeAuthenticate(
+        `${baseUrl}/selectOrderInfoV2`,
+        {
+            data: params
+        },
+        '1'
+    );
+};

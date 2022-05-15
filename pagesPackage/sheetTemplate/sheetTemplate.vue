@@ -3,27 +3,27 @@
         <view class="title">选择默认尺寸</view>
 		<view class="tips">根据选择的尺寸，打印不同快递公司模板。如果快递公司没有该尺寸的模板，则选择其他尺寸模板</view>
 		<view class="tab-list">
-			<view class="tab-column" :class="active===item.text ? 'active' : ''" v-for="item in templateArray" :key="item.text" @tap.stop="choiceTab(item)">
-				<view class="tab-text">{{item.text}}</view>
+			<view class="tab-column" :class="active===index ? 'active' : ''" v-for="(item, index) in templateArray" :key="item.sheetMode" @tap.stop="choiceTab(item, index)">
+				<view class="tab-text">{{item.sheetModeChinese}}</view>
 			</view>
 		</view>
 		<view class="title">快递模版</view>
 		<view class="templateBox">
 			<view class="template-list">
-				<view class="template-list-column">
-					<view class="template-list-column-left" @tap.stop="previewImage">
+				<view class="template-list-column" v-for="(item2,index2) in templateList" :key="item2.templateId">
+					<view class="template-list-column-left" @tap.stop="previewImage(item2.urlImage)">
 						<image class="template-image" src="/pagesPackage/static/image/cainiao.png"></image>
 						<view class="template-content">
-							<view class="template-name">中通100*180两联（菜鸟）</view>
-							<view class="template-num">尺寸（宽*高）：100*180</view>
-							<view class="template-company">物流公司：中通快递</view>
+							<view class="template-name">{{item2.templateName}}</view>
+							<view class="template-num">尺寸（宽*高）：{{item2.sheetMode}}</view>
+							<view class="template-company">物流公司：{{item2.expressName}}</view>
 						</view>
 					</view>
-					<view class="template-list-column-right" @tap.stop="goEdit">
+					<view class="template-list-column-right" @tap.stop="goEdit(item2)">
 						<image class="template-image" src="/pagesPackage/static/image/bianji.png"></image>
 					</view>
 				</view>
-				<view class="template-list-column">
+				<!-- <view class="template-list-column">
 					<view class="template-list-column-left">
 						<image class="template-image" src="/pagesPackage/static/image/cainiao.png"></image>
 						<view class="template-content">
@@ -35,33 +35,36 @@
 					<view class="template-list-column-right">
 						<image class="template-image" src="/pagesPackage/static/image/bianji.png"></image>
 					</view>
-				</view>
+				</view> -->
 			</view>
 		</view>
     </view>
 </template>
 
 <script>
-import { queryMiniTemplates, getCustomerUserInfo, wxGetUserInfo, setBuriedPoint, miniappLogin, login, wxLogin } from '../../utils/service';
+import { queryMiniTemplatesNew, getCustomerUserInfo, wxGetUserInfo, setBuriedPoint, miniappLogin, login, wxLogin } from '../../utils/service';
 const app = getApp();
 export default {
     data() {
         return {
             templateArray: [{
-				text: '76*130 一联单',
+				sheetModeChinese: '76*130 一联单',
 				list: []
 			}, {
-				text: '100*180 二联单',
+				sheetModeChinese: '100*180 二联单',
 				list: []
 			}, {
-				text: '76*180 三联单',
+				sheetModeChinese: '76*180 三联单',
 				list: []
 			}, {
-				text: '100*180三联单',
+				sheetModeChinese: '100*180三联单',
 				list: []
 			}],
             index: 0,
-			active: '76*130 一联单'
+			active: 0,
+			templateList: [],
+			imageList: [],
+			from: ''
         };
     }
     /**
@@ -69,6 +72,7 @@ export default {
      */,
     onLoad: function (options) {
         // this.getTemplate();
+		this.from = options.from
         let params = {
             eventId: '45001'
         };
@@ -81,22 +85,36 @@ export default {
     /**
      * 生命周期函数--监听页面显示
      */
-    onShow: function () {},
+    onShow: function () {
+		this.getTemplate()
+	},
     methods: {
-		goEdit() {
+		goEdit(item) {
 			uni.navigateTo({
-				url: `/pagesPackage/editTemplate/editTemplate?edit=`
+				url: `/pagesPackage/editTemplate/editTemplate?templateId={$item.templateId}&platformId=MiniApp`
 			});
 		},
 		previewImage(image) {
 			uni.previewImage({
-				current: 'https://fscdn.zto.com/fs1/M03/F8/85/wKhBFl3TgvWAXG6FAAA8Ej02f7Q381.png',
+				current: image,
 				indicator: 'default',
-				urls: ['https://fscdn.zto.com/fs1/M03/F8/85/wKhBFl3TgvWAXG6FAAA8Ej02f7Q381.png', 'https://fscdn.zto.com/fs1/M03/F8/85/wKhBFl3TgvWAXG6FAAA8Ej02f7Q381.png']
+				urls: this.imageList
 			})
 		},
-		choiceTab(item) {
-			this.active = item.text
+		choiceTab(item, index) {
+			if (this.from === 'print') {
+				uni.setStorageSync('printTemplate', this.templateArray[index])
+				uni.navigateBack({
+				    delta: 1
+				});
+			} else {
+				this.active = index
+				this.imageList = this.templateArray[index].miniAppTemplateResponseList ? this.templateArray[index].miniAppTemplateResponseList.map(i => i.urlImage) : []
+			}
+		},
+		getImageList(data) {
+			const list = data.map(item => item.urlImage)
+			return list
 		},
         /**
          * 跳转到个人信息
@@ -123,36 +141,40 @@ export default {
             });
         },
 
-        // getTemplate() {
-        //     queryMiniTemplates({})
-        //         .then((res) => {
-        //             if (res.status) {
-        //                 this.setData({
-        //                     templateArray: res.result
-        //                 });
-        //                 const printTemplate = uni.getStorageSync('printTemplate');
+        getTemplate() {
+            queryMiniTemplatesNew({})
+                .then((res) => {
+                    if (res.status) {
+                        this.setData({
+                            templateArray: res.result
+                        });
+                        const printTemplate = uni.getStorageSync('printTemplate');
+						if (!printTemplate) {
+							this.active = 0
+							this.templateList = res.result[0].miniAppTemplateResponseList
+							this.imageList = res.result[0].miniAppTemplateResponseList ? res.result[0].miniAppTemplateResponseList.map(i => i.urlImage) : []
+						}
+                        for (let i = 0; i < res.result.length; i++) {
+                            if ((printTemplate && res.result[i].sheetMode === printTemplate.sheetMode)) {
+								this.active = i
+								this.templateList = res.result[i].miniAppTemplateResponseList
+								this.imageList = res.result[i].miniAppTemplateResponseList ? res.result[i].miniAppTemplateResponseList.map(i => i.urlImage) : []
+                            }
+                        }
+                    } else {
+                        uni.showToast({
+                            title: res.message,
+							icon: 'none',
+                            duration: 1500
+                        });
+                    }
 
-        //                 for (let i = 0; i < res.result.length; i++) {
-        //                     if ((printTemplate && res.result[i].templateId === printTemplate.templateId) || (!printTemplate && res.result[i].systemDefault)) {
-        //                         this.setData({
-        //                             index: i
-        //                         });
-        //                     }
-        //                 }
-        //             } else {
-        //                 uni.showToast({
-        //                     title: res.message,
-        //                     icon: 'error',
-        //                     duration: 1500
-        //                 });
-        //             }
-
-        //             console.log(res);
-        //         })
-        //         .catch((err) => {
-        //             console.log(err);
-        //         });
-        // }
+                    console.log(res);
+                })
+                .catch((err) => {
+                    console.log(err);
+                });
+        }
     }
 };
 </script>

@@ -35,7 +35,7 @@
                 </view>
                 <!-- 打印模板管理 + 右箭头 -->
                 <view class="rowEndAlignCenter deviceManager" @tap="bindTemplate">
-                    <text>打印模板管理</text>
+                    <text>{{template ? template.sheetModeChinese : '76*130 一联单'}}</text>
                     <image class="arrowIcon" src="/static/pages/images/custom/whiteLeftArrow.png"></image>
                 </view>
             </view>
@@ -271,7 +271,8 @@ export default {
 
                 connectedPrinter: false
             },
-			wxUser: null
+			wxUser: null,
+			template: ''
         };
     },
     /**
@@ -286,6 +287,8 @@ export default {
      */
     onShow: function () {
 		this.wxUser = uni.getStorageSync('shareUserInfo')
+		this.template = uni.getStorageSync('printTemplate')
+		console.log(this.template)
         this.onShowClone3389();
     },
 	onShareAppMessage:function(){
@@ -302,7 +305,7 @@ export default {
     methods: {
 		bindTemplate() {
 			uni.navigateTo({
-			    url: '/pagesPackage/sheetTemplate/sheetTemplate'
+			    url: '/pagesPackage/sheetTemplate/sheetTemplate?from=print'
 			});
 		},
         /**
@@ -1387,13 +1390,13 @@ export default {
 
 .bluetoothInfoContainer {
     position: relative;
-    width: 521rpx;
+    width: 490rpx;
     height: 56rpx;
 }
 
 .bluetoothInfoName {
     z-index: 1;
-    width: 323rpx;
+    width: 290rpx;
     overflow: hidden; /* 隐藏 */
     white-space: nowrap; /* 不换行 */
     text-overflow: ellipsis; /* 最后以...结尾 */

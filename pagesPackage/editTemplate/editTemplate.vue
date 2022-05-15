@@ -27,13 +27,13 @@
 			</view>
 			<view class="tips">友情提示：当一个订单有多个商品时，会分别打印多行商品信息，请注意检查打印内容是否超出纸张范围</view>
 			<view class="edit-select-box">
-				<view class="edit-select-column" :class="selectList.includes('商品名称') ? 'selected' : ''" @tap.stop="selectColumn('商品名称')">商品名称</view>
-				<view class="edit-select-column" :class="selectList.includes('数量') ? 'selected' : ''" @tap.stop="selectColumn('数量')">数量</view>
+				<view v-for="item in templateList" class="edit-select-column" :class="item.status ? 'selected' : ''" @tap.stop="selectColumn(item)">{{item.chineseName}}</view>
+<!-- 				<view class="edit-select-column" :class="selectList.includes('数量') ? 'selected' : ''" @tap.stop="selectColumn('数量')">数量</view>
 				<view class="edit-select-column" :class="selectList.includes('SKU编码') ? 'selected' : ''" @tap.stop="selectColumn('SKU编码')">SKU编码</view>
 				<view class="edit-select-column" :class="selectList.includes('买家备注') ? 'selected' : ''" @tap.stop="selectColumn('买家备注')">买家备注</view>
 				<view class="edit-select-column" :class="selectList.includes('卖家备注') ? 'selected' : ''" @tap.stop="selectColumn('卖家备注')">卖家备注</view>
 				<view class="edit-select-column" :class="selectList.includes('店铺名称') ? 'selected' : ''" @tap.stop="selectColumn('店铺名称')">店铺名称</view>
-				<view class="edit-select-column" @tap.stop="selectColumn('自定义')">自定义</view>
+				<view class="edit-select-column" @tap.stop="selectColumn('自定义')">自定义</view> -->
 
 			</view>
 			<view v-if="selectList.includes('自定义')" class="self-input">
@@ -41,7 +41,7 @@
 				<view class="sure-btn" @tap.stop="sureSelfInput">确定</view>
 			</view>
 			<view class="bottom-box">
-				<view class="bottom-list"><button class="bottom-btn">保存</button></view>
+				<view class="bottom-list"><button class="bottom-btn" @tap="saveTemplate">保存</button></view>
 				
 			</view>
 		</view>
@@ -49,21 +49,62 @@
 </template>
 
 <script>
-import { queryMiniTemplates, getCustomerUserInfo, wxGetUserInfo, setBuriedPoint, miniappLogin, login, wxLogin } from '../../utils/service';
+import { getMiniTemplateFields, savaOrUpdateMiniTemplateFields, getCustomerUserInfo, wxGetUserInfo, setBuriedPoint, miniappLogin, login, wxLogin } from '../../utils/service';
 const app = getApp();
 export default {
     data() {
         return {
             selectList: [],
 			selfInput: '',
-			selfText: ''
+			selfText: '',
+			platformId: '',
+			templateId: '',
+			templateList: [{
+				name: '',
+				chineseName: '商品名称',
+				status: true,
+				defaultValue: ''
+			},
+			{
+				name: '',
+				chineseName: 'SKU编码',
+				status: true,
+				defaultValue: ''
+			},{
+				name: '',
+				chineseName: '数量',
+				status: true,
+				defaultValue: ''
+			},{
+				name: '',
+				chineseName: '买家备注',
+				status: true,
+				defaultValue: ''
+			},{
+				name: '',
+				chineseName: '卖家备注',
+				status: true,
+				defaultValue: ''
+			},{
+				name: '',
+				chineseName: '店铺名称',
+				status: true,
+				defaultValue: ''
+			},{
+				name: '',
+				chineseName: '自定义',
+				status: true,
+				defaultValue: '113123'
+			}]
         };
     }
     /**
      * 生命周期函数--监听页面加载
      */,
     onLoad: function (options) {
-        // this.getTemplate();
+		this.platformId = options.platformId
+		this.templateId = options.templateId
+        // this.getTemplateInfo();
     },
     /**
      * 生命周期函数--监听页面初次渲染完成
@@ -72,24 +113,111 @@ export default {
     /**
      * 生命周期函数--监听页面显示
      */
-    onShow: function () {},
+    onShow: function () {
+		this.selectList = this.templateList.filter(item => {return item.status}).map(i => i.chineseName)
+		const self = this.templateList.filter(item => {return item.chineseName === '自定义'})
+		if (self[0].status) {
+			this.selfText = self[0].defaultValue
+			this.selfInput = self[0].defaultValue
+		} else {
+			this.selfText = ''
+			this.selfInput = ''
+		}
+		console.log(this.selectList)
+	},
     methods: {
+		saveTemplate() {
+			uni.showLoading()
+			savaOrUpdateMiniTemplateFields({
+				platformId: this.platformId,
+				templateId: this.templateId,
+				fieldList: this.templateList
+			}).then((res) => {
+					uni.hideLoading()
+                    if (res.status) {
+                        this.templateList = res.result
+						this.selectList = res.result.filter(item => {return item.status}).map(i => i.chineseName)
+						const self = res.result.filter(item => {return item.chineseName === '自定义'})
+						if (self.status) {
+							this.selfText = self.defaultValue
+							this.selfInput = self.defaultValue
+						} else {
+							this.selfText = ''
+							this.selfInput = ''
+						}
+						console.log(this.selectList)
+                    } else {
+                        uni.showToast({
+                            title: res.message,
+							icon: 'none',
+                            duration: 1500
+                        });
+                    }
+
+                    console.log(res);
+                })
+                .catch((err) => {
+					uni.hideLoading()
+                    console.log(err);
+                });
+		},
+		getTemplateInfo() {
+			uni.showLoading()
+			getMiniTemplateFields({
+				platformId: this.platformId,
+				templateId: this.templateId
+			}).then((res) => {
+					uni.hideLoading()
+                    if (res.status) {
+                        this.templateList = res.result
+						this.selectList = res.result.filter(item => {return item.status}).map(i => i.chineseName)
+						const self = res.result.filter(item => {return item.chineseName === '自定义'})
+						if (self.status) {
+							this.selfText = self.defaultValue
+							this.selfInput = self.defaultValue
+						} else {
+							this.selfText = ''
+							this.selfInput = ''
+						}
+						console.log(this.selectList)
+                    } else {
+                        uni.showToast({
+                            title: res.message,
+							icon: 'none',
+                            duration: 1500
+                        });
+                    }
+
+                    console.log(res);
+                })
+                .catch((err) => {
+					uni.hideLoading()
+                    console.log(err);
+                });
+		},
 		sureSelfInput() {
 			this.selfText = this.selfInput
 		},
-		selectColumn(text) {
-			const index = this.selectList.findIndex(item => item === text)
-			console.log(index)
-			if (index === -1) {
-				this.selectList.push(text)
-			} else {
-				this.selectList.splice(index, 1)
-				if (text === '自定义') {
-					this.selfText = ''
-					this.selfInput = ''
-				}
+		selectColumn(data) {
+			this.$set(data, 'status', !data.status)
+			this.selectList = this.templateList.filter(item => {return item.status}).map(i => i.chineseName)
+			if (!this.selectList.includes('自定义')) {
+				this.selfText = ''
+				this.selfInput = ''
 			}
+			// const index = this.selectList.findIndex(item => item === data.chineseName)
+			// console.log(index)
+			// if (index === -1) {
+			// 	this.selectList.push(data.chineseName)
+			// } else {
+			// 	this.selectList.splice(data.chineseName, 1)
+			// 	if (data.chineseName === '自定义') {
+			// 		this.selfText = ''
+			// 		this.selfInput = ''
+			// 	}
+			// }
 			console.log(this.selectList)
+			console.log(this.templateList)
 		}
     }
 };

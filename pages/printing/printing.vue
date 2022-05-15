@@ -36,7 +36,7 @@ import searchTime from '../components/searchTime/searchTime';
 import empty from '../components/empty/empty';
 import print from '../components/print/print';
 import moreOperations from '../components/moreOperations/moreOperations';
-import { getUserHobby, getToken } from '../../utils/service';
+import { getUserHobby, getToken, getEorderSetting } from '../../utils/service';
 import { event } from '../../utils/util';
 const app = getApp();
 export default {

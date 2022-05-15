@@ -1,6 +1,6 @@
 const utils = require('../utils/util');
 
-import { queryDeviceDeploy, getStaffInfoByCode, printOrders, doPrint, reprintOrder, getCustomerUserInfo } from '../utils/service';
+import { queryDeviceDeploy, getStaffInfoByCode, printOrders, doPrint, reprintOrder, getCustomerUserInfo, rePrintMiniAppOrder } from '../utils/service';
 import regeneratorRuntime from '../libs/regenerator';
 import { BleUtil } from '@/service/blePrinter.js';
 import { userSettingTemplage } from '../utils/data_manager';
@@ -108,11 +108,7 @@ export default {
         },
         // 打印机判断逻辑
         judgeInstallation: function (isDirectPrint, directIndex) {
-            // 判断是否有正在连接的设备
-            if (!app.globalData.store.getters.connectedPrinter) {
-                console.log('弹出设备列表');
-                this.showDeviceList(this.canShow(isDirectPrint, directIndex));
-            } else if (!this.repeat) {
+			if (!this.repeat) {
                 // 如果非原单重打
                 if (this.canShow(isDirectPrint, directIndex)) {
                     this.showEfaceList();
@@ -270,7 +266,10 @@ export default {
                 return;
             } // 获取用户设置的面单模版
 
-            const printTemplate = await userSettingTemplage.getTemplate(); //目的是获取打印机名称，用于获取cpcl指令
+           const privacyList = this.privateList.filter(item => { return item.checked }).map(item => item.value)
+
+           // 获取面单模版
+           const printTemplate = uni.getStorageSync('printTemplate');
 
             if (app.globalData.store.getters.userLastPrinter.flag == 0) {
                 const connectedDevices = await new BleUtil().getConnectedBluetoothDevices({
@@ -284,32 +283,64 @@ export default {
                 });
                 uni.setStorageSync('userLastPrinter', userLastPrinter);
             } //调用打印接口
-
-            let param = {
-                orderIds: JSON.stringify(orderIds),
-                expressNo: that.express.expressNo,
-                expressName: that.express.expressName,
-                deviceId:app.globalData.store.getters.userLastPrinter.flag == 0 ? null :app.globalData.store.getters.userLastPrinter.deviceId,
-                pFlag:app.globalData.store.getters.userLastPrinter.flag,
-                qrcodeId:app.globalData.store.getters.userLastPrinter.flag == 2 ?app.globalData.store.getters.userLastPrinter.qrcodeId : '',
-                repeat: this.repeat,
-                userNickName:app.globalData.store.getters.userName,
-                templateId: printTemplate.templateId || null,
-                printerName:app.globalData.store.getters.userLastPrinter.name ||app.globalData.store.getters.userLastPrinter.deviceLabel || null,
-                shareId: that.express.shareId,
-                offLineSheetId: that.express.offLineSheetId,
-                channel: that.express.channel,
-                version:app.globalData.store.getters.grayMap &&app.globalData.store.getters.grayMap.miniElectronic ? '3' : '2'
-            };
+			 let param = {}
+			if (this.repeat) {
+				param = {
+					orderIds: JSON.stringify(orderIds),
+					sheetMode: printTemplate ? printTemplate.sheetMode : 'PRINT_SHEET',
+					privacyList: privacyList,
+					deviceId: app.globalData.store.getters.userLastPrinter.flag == 0 ? null : app.globalData.store.getters.userLastPrinter.deviceId,
+					pFlag: app.globalData.store.getters.userLastPrinter.flag === 2 ? 2 : 1,
+					qrcodeId: app.globalData.store.getters.userLastPrinter.flag == 2 ? app.globalData.store.getters.userLastPrinter.qrcodeId : '',
+					userNickName: app.globalData.store.getters.userName,
+					printerName: app.globalData.store.getters.userLastPrinter.name || app.globalData.store.getters.userLastPrinter.deviceLabel || null
+				}
+			} else {
+				const eface = this.efaceList[this.selectEface]
+				const appreciationList = this.efaceList[this.selectEface].segmentInfo.serviceInfos.filter(item => { return item.isSelected })
+				param = {
+					orderIds: JSON.stringify(orderIds),
+					expressNo: eface.expressNo || 'ZTO',
+					sheetMode: printTemplate ? printTemplate.sheetMode : 'PRINT_SHEET',
+					privacyList: privacyList,
+					appreciationParmInfos: app.globalData.store.getters.userLastPrinter.flag == 2 ? appreciationList : '',
+					tbSheetInfo: eface.type === "cainiao" ? eface : '',
+					staffCode: eface.type === "xie" ? eface.staffCode : '',
+					offLineSheetId: eface.type === "pu" ? eface.companyId : eface.type === "cainiao" ? eface.id : '',
+					eOrderType: eface.type === "pu" ? 1 : eface.type === "cainiao" ? 2 : eface.type === "xie" ? 4 : '',
+					deviceId: app.globalData.store.getters.userLastPrinter.flag == 0 ? null : app.globalData.store.getters.userLastPrinter.deviceId,
+					pFlag: app.globalData.store.getters.userLastPrinter.flag === 2 ? 2 : 1,
+					qrcodeId: app.globalData.store.getters.userLastPrinter.flag == 2 ? app.globalData.store.getters.userLastPrinter.qrcodeId : '',
+					userNickName: app.globalData.store.getters.userName,
+					printerName: app.globalData.store.getters.userLastPrinter.name || app.globalData.store.getters.userLastPrinter.deviceLabel || null,
+					shareId: eface.shareId || null
+				}
+			}
+            // let param = {
+            //     orderIds: JSON.stringify(orderIds),
+            //     expressNo: that.express.expressNo,
+            //     expressName: that.express.expressName,
+            //     deviceId:app.globalData.store.getters.userLastPrinter.flag == 0 ? null :app.globalData.store.getters.userLastPrinter.deviceId,
+            //     pFlag:app.globalData.store.getters.userLastPrinter.flag,
+            //     qrcodeId:app.globalData.store.getters.userLastPrinter.flag == 2 ?app.globalData.store.getters.userLastPrinter.qrcodeId : '',
+            //     repeat: this.repeat,
+            //     userNickName:app.globalData.store.getters.userName,
+            //     templateId: printTemplate.templateId || null,
+            //     printerName:app.globalData.store.getters.userLastPrinter.name ||app.globalData.store.getters.userLastPrinter.deviceLabel || null,
+            //     shareId: that.express.shareId,
+            //     offLineSheetId: that.express.offLineSheetId,
+            //     channel: that.express.channel,
+            //     version:app.globalData.store.getters.grayMap &&app.globalData.store.getters.grayMap.miniElectronic ? '3' : '2'
+            // };
             console.log('param', param);
             const res =
                app.globalData.store.getters.userLastPrinter.flag == 0
                     ? this.repeat
-                        ? await reprintOrder(param)
+                        ? await rePrintMiniAppOrder(param)
                         : await printOrders(param)
                     : !this.repeat
                     ? await doPrint(param)
-                    : await reprintOrder(param);
+                    : await rePrintMiniAppOrder(param);
 
             if (this.repeat) {
                 // 原单重打

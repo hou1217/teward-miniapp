@@ -202,6 +202,7 @@ import {
     getElectronicInfo,
     getProtocolSatffElectronicInfo,
     getProtocolSatffElectronicInfoNew,
+	queryElectronicMini,
     queryProtocolInfo,
     getStaffInfoByCode,
     getCustomerUserInfo,
@@ -505,10 +506,7 @@ export default {
         // 获取面单账号信息
         getProtocolSatffElectronicInfo: function () {
             let that = this;
-            if (app.globalData.store.getters.grayMap && app.globalData.store.getters.grayMap.miniElectronic) {
-                getProtocolSatffElectronicInfoNew({
-                    onlyOffline: false
-                }).then(function (data) {
+                queryElectronicMini({}).then(function (data) {
                     if (data.status) {
                         let agreementCourierCount = 0;
                         const agreementCourierList = [];
@@ -537,38 +535,6 @@ export default {
                         });
                     }
                 });
-            } else {
-                getProtocolSatffElectronicInfo({
-                    onlyOffline: false
-                }).then(function (data) {
-                    if (data.status) {
-                        let agreementCourierCount = 0;
-                        const agreementCourierList = [];
-                        const branchAccountList = [];
-                        let branchAccountCount = 0;
-                        if (data.result && data.result.length > 0) {
-                        	data.result.map(function (item) {
-                        	    if (item.electronicType === 0) {
-                        	        agreementCourierCount += 1;
-                        	        agreementCourierList.push(item);
-                        	    }
-                        	
-                        	    if (item.electronicType === 1) {
-                        	        branchAccountCount += 1;
-                        	        branchAccountList.push(item);
-                        	    }
-                        	});
-                        }
-                        that.setData({
-                            list: data.result,
-                            branchAccountCount: branchAccountCount,
-                            agreementCourierCount: agreementCourierCount,
-                            agreementCourierList: agreementCourierList,
-                            branchAccountList: branchAccountList
-                        });
-                    }
-                });
-            }
         },
 
         searchData: async function (eFaceTamp) {
