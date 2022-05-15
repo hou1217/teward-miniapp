@@ -12,7 +12,8 @@ const Types = {
   SET_USER_ID: 'userId',
   SET_BIND_SHOP_SWITCH: 'bindShopSwitch',
   SET_KEEP_ALIVED: 'keepAlived',
-  SET_X_TOKEN: 'xToken'
+  SET_X_TOKEN: 'xToken',
+  SET_PRINT_TEMPLATE: 'printTemplate'
 }
 const state = {
   grayMap: null,
@@ -26,6 +27,7 @@ const state = {
   userName: null,
   userId: null,
   bindShopSwitch: true,
+  printTemplate: null,
   keepAlived: uni.getStorageSync('keepAlived') ? uni.getStorageSync('keepAlived').keepAlived : true
 }
 const getters = {
@@ -40,7 +42,8 @@ const getters = {
   userName: state => state.userName,
   userId: state => state.userId,
   bindShopSwitch: state => state.bindShopSwitch,
-  keepAlived: state => state.keepAlived
+  keepAlived: state => state.keepAlived,
+  printTemplate: state => state.printTemplate
 }
 const actions = {
   // 获取用户信息
@@ -67,6 +70,9 @@ const actions = {
   },
 }
 const mutations = {
+	[Types.SET_PRINT_TEMPLATE]: (state, params) => {
+	  state.printTemplate = params
+	},
 	[Types.SET_X_TOKEN]: (state, params) => {
 	  state.xToken = params
 	},

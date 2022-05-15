@@ -2122,3 +2122,13 @@ export const selectOrderInfoV2 = (params) => {
         '1'
     );
 };
+// 小程序打印效验
+export const checkPrintOrderMini = (params) => {
+    return invokeAuthenticate(
+        `${baseUrl}/checkPrintOrderMini`,
+        {
+            data: params
+        },
+        '1'
+    );
+};

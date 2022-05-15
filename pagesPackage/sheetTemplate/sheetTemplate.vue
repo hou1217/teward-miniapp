@@ -103,7 +103,12 @@ export default {
 		},
 		choiceTab(item, index) {
 			if (this.from === 'print') {
-				uni.setStorageSync('printTemplate', this.templateArray[index])
+				app.globalData.store.dispatch('setState', {
+				    printTemplate: {
+						sheetMode: this.templateArray[index].sheetMode,
+						sheetModeChinese: this.templateArray[index].sheetModeChinese,
+					}
+				});
 				uni.navigateBack({
 				    delta: 1
 				});
@@ -148,7 +153,7 @@ export default {
                         this.setData({
                             templateArray: res.result
                         });
-                        const printTemplate = uni.getStorageSync('printTemplate');
+                        const printTemplate = app.globalData.store.getters.printTemplate;
 						if (!printTemplate) {
 							this.active = 0
 							this.templateList = res.result[0].miniAppTemplateResponseList

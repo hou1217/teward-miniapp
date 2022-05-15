@@ -41,9 +41,9 @@
 							<view v-for="(item, index) in efaceList" :key="index">
 								<view class="courier-column">
 									<view class="courier-column-left">
-										<image v-if="item.type === 'cainiao'" class="courier-iamge" src="/static/images/cainiao@2x.png"></image>
-										<image v-else-if="item.type === 'xie'" class="courier-iamge" src="/static/images/xie@2x.png"></image>
-										<image v-else-if="item.type === 'pu'" class="courier-iamge" src="/static/images/pu@2x.png"></image>
+										<image v-if="item.type === 'cainiao'" class="courier-iamge" src="/static/images/cainiao.png"></image>
+										<image v-else-if="item.type === 'xie'" class="courier-iamge" src="/static/images/xie.png"></image>
+										<image v-else-if="item.type === 'pu'" class="courier-iamge" src="/static/images/pu.png"></image>
 										<view class="courier-info">
 											<view class="courier-name">
 												<text class="eface-name" v-if="item.type === 'pu' || item.type === 'cainiao'">{{ item.expressName }}-{{ item.siteName }}</text>
@@ -60,47 +60,49 @@
 								</view>
 								<view class="increment-info" v-if="index === selectEface">
 									<view class="increment-info-title">增值服务</view>
-									<view class="increment-list">
-										<view class="increment-column" @tap.stop="showPop('daishou')">
-											<view class="increment-column-info">
-												<view class="increment-column-left">代收货款</view>
-												<view class="increment-column-right">
-													<text :class="daofuMoney ? 'placeholder' : daishouMoney ? '' : 'placeholder'">
-														{{ daofuMoney ? '不可选' : daishouMoney ? daishouMoney : '代收货款金额' }}
-													</text>
-													<uni-icons type="right" color="#999999" size="15"></uni-icons>
+									<view class="increment-list" v-if="list.plateFormID !== '线下订单'">
+										<view  v-for="(item3, index3) in item.segmentInfo.serviceInfos" :key="index3">
+											<view class="increment-column" v-if="item3.serviceType === 12" @tap.stop="showPop('daishou')">
+												<view class="increment-column-info" >
+													<view class="increment-column-left">代收货款</view>
+													<view class="increment-column-right">
+														<text :class="daofuMoney ? 'placeholder' : daishouMoney ? '' : 'placeholder'">
+															{{ daofuMoney ? '不可选' : daishouMoney ? daishouMoney : '代收货款金额' }}
+														</text>
+														<uni-icons type="right" color="#999999" size="15"></uni-icons>
+													</view>
 												</view>
+												<view class="increment-column-tips" v-if="daofuMoney">代收货款与到付不能同时存在</view>
 											</view>
-											<view class="increment-column-tips" v-if="daofuMoney">代收货款与到付不能同时存在</view>
-										</view>
-										<view class="increment-column" @tap.stop="showPop('daofu')">
-											<view class="increment-column-info">
-												<view class="increment-column-left">到付</view>
-												<view class="increment-column-right">
-													<text :class="daishouMoney || baojiaMoney ? 'placeholder' : daofuMoney ? '' : 'placeholder'">
-														{{ daishouMoney || baojiaMoney ? '不可选' : daofuMoney ? daofuMoney : '到付金额' }}
-													</text>
-													<!-- <text>{{daofuMoney ? daofuMoney : '到付金额'}}</text> -->
-													<uni-icons type="right" color="#999999" size="15"></uni-icons>
+											<view class="increment-column" v-if="item3.serviceType === 13" @tap.stop="showPop('daofu')">
+												<view class="increment-column-info">
+													<view class="increment-column-left">到付</view>
+													<view class="increment-column-right">
+														<text :class="daishouMoney || baojiaMoney ? 'placeholder' : daofuMoney ? '' : 'placeholder'">
+															{{ daishouMoney || baojiaMoney ? '不可选' : daofuMoney ? daofuMoney : '到付金额' }}
+														</text>
+														<!-- <text>{{daofuMoney ? daofuMoney : '到付金额'}}</text> -->
+														<uni-icons type="right" color="#999999" size="15"></uni-icons>
+													</view>
 												</view>
+												<view class="increment-column-tips" v-if="daishouMoney || baojiaMoney">到付与代收货款、保价不能同时存在</view>
 											</view>
-											<view class="increment-column-tips" v-if="daishouMoney || baojiaMoney">到付与代收货款、保价不能同时存在</view>
-										</view>
-										<view class="increment-column" @tap.stop="showPop('baojia')">
-											<view class="increment-column-info">
-												<view class="increment-column-left">保价</view>
-												<view class="increment-column-right">
-													<text :class="daofuMoney ? 'placeholder' : baojiaMoney ? '' : 'placeholder'">
-														{{ daofuMoney ? '不可选' : baojiaMoney ? baojiaMoney : '代收货款金额' }}
-													</text>
-													<!-- <text>保价金额</text> -->
-													<uni-icons type="right" color="#999999" size="15"></uni-icons>
+											<view class="increment-column"  v-if="item3.serviceType === 14" @tap.stop="showPop('baojia')">
+												<view class="increment-column-info">
+													<view class="increment-column-left">保价</view>
+													<view class="increment-column-right">
+														<text :class="daofuMoney ? 'placeholder' : baojiaMoney ? '' : 'placeholder'">
+															{{ daofuMoney ? '不可选' : baojiaMoney ? baojiaMoney : '代收货款金额' }}
+														</text>
+														<!-- <text>保价金额</text> -->
+														<uni-icons type="right" color="#999999" size="15"></uni-icons>
+													</view>
 												</view>
+												<view class="increment-column-tips" v-if="daofuMoney">保价与到付不能同时存在</view>
 											</view>
-											<view class="increment-column-tips" v-if="daofuMoney">保价与到付不能同时存在</view>
 										</view>
 									</view>
-									<view class="increment-info-column" v-for="item2 in item.segmentInfo.serviceInfos">
+									<view class="increment-info-column" v-if="item2.serviceType === 10 ||item2.serviceType === 11 ||item2.serviceType === 0 ||item2.serviceType === 15" v-for="(item2, index2) in item.segmentInfo.serviceInfos" :key="index2">
 										<view class="increment-info-column-left">{{ item2.serviceName }}</view>
 										<switch
 											:disabled="!item2.power"
@@ -112,12 +114,13 @@
 									</view>
 								</view>
 							</view>
-							<view class="bottom-btn-box">
-								<button v-if="!print_select_eface" class="next-button" type="primary" @tap="submitGetEface">确认</button>
-								<button v-else class="next-button" type="primary" @tap="goNext">下一步</button>
-							</view>
+
 						</radio-group>
 					</view>
+				</view>
+				<view class="bottom-btn-box">
+					<button v-if="!print_select_eface" class="next-button" type="primary" @tap="submitGetEface">确认</button>
+					<button v-else class="next-button" type="primary" @tap="goNext">下一步</button>
 				</view>
 			</view>
 		</van-popup>
@@ -178,11 +181,11 @@
 					<view class="print-column" @tap="goTemplate">
 						<view class="print-column-left"><view class="print-name">选择打印模版</view></view>
 						<view class="print-column-right">
-							<view>{{ template ? template.sheetModeChinese : '76*130 一联单' }}</view>
+							<view>{{ state.printTemplate ? state.printTemplate.sheetModeChinese : '76*130 一联单' }}</view>
 							<uni-icons type="right" color="#999999" size="15"></uni-icons>
 						</view>
 					</view>
-					<view class="private-info">
+					<view class="private-info" v-if="efaceList[selectEface].type !== 'cainiao'">
 						<view class="private-info-title">隐私服务</view>
 						<view class="private-info-column" v-for="(item, index) in privateList" :key="index">
 							<view class="private-info-column-left">{{ item.label }}</view>
@@ -192,7 +195,8 @@
 				</view>
 				<view class="bottom-print-btn-box">
 					<button v-if="!repeat_print" class="print-pre-button" type="default" plain="true" @tap="goPreview">上一步</button>
-					<button class="print-button" type="primary" @tap="handlePrintOrder">立即打印</button>
+					<button v-if="!repeat_print" class="print-button" type="primary" @tap="handlePrintOrder">立即打印</button>
+					<button v-if="repeat_print" style="width: 100%;" class="print-button" type="primary" @tap="handlePrintOrder">立即打印</button>
 				</view>
 			</view>
 		</van-popup>
@@ -222,47 +226,49 @@
 								</view>
 								<view class="increment-info" v-if="index === selectCourier">
 									<view class="increment-info-title">增值服务</view>
-									<view class="increment-list">
-										<view class="increment-column" @tap.stop="showPop('daishou')">
-											<view class="increment-column-info">
-												<view class="increment-column-left">代收货款</view>
-												<view class="increment-column-right">
-													<text :class="daofuMoney ? 'placeholder' : daishouMoney ? '' : 'placeholder'">
-														{{ daofuMoney ? '不可选' : daishouMoney ? daishouMoney : '代收货款金额' }}
-													</text>
-													<uni-icons type="right" color="#999999" size="15"></uni-icons>
+									<view class="increment-list" v-if="list.plateFormID !== '线下订单'">
+										<view  v-for="(item3, index3) in item.segmentInfo.serviceInfos" :key="index3">
+											<view class="increment-column" v-if="item3.serviceType === 12" @tap.stop="showPop('daishou')">
+												<view class="increment-column-info" >
+													<view class="increment-column-left">代收货款</view>
+													<view class="increment-column-right">
+														<text :class="daofuMoney ? 'placeholder' : daishouMoney ? '' : 'placeholder'">
+															{{ daofuMoney ? '不可选' : daishouMoney ? daishouMoney : '代收货款金额' }}
+														</text>
+														<uni-icons type="right" color="#999999" size="15"></uni-icons>
+													</view>
 												</view>
+												<view class="increment-column-tips" v-if="daofuMoney">代收货款与到付不能同时存在</view>
 											</view>
-											<view class="increment-column-tips" v-if="daofuMoney">代收货款与到付不能同时存在</view>
-										</view>
-										<view class="increment-column" @tap.stop="showPop('daofu')">
-											<view class="increment-column-info">
-												<view class="increment-column-left">到付</view>
-												<view class="increment-column-right">
-													<text :class="daishouMoney || baojiaMoney ? 'placeholder' : daofuMoney ? '' : 'placeholder'">
-														{{ daishouMoney || baojiaMoney ? '不可选' : daofuMoney ? daofuMoney : '到付金额' }}
-													</text>
-													<!-- <text>{{daofuMoney ? daofuMoney : '到付金额'}}</text> -->
-													<uni-icons type="right" color="#999999" size="15"></uni-icons>
+											<view class="increment-column" v-if="item3.serviceType === 13" @tap.stop="showPop('daofu')">
+												<view class="increment-column-info">
+													<view class="increment-column-left">到付</view>
+													<view class="increment-column-right">
+														<text :class="daishouMoney || baojiaMoney ? 'placeholder' : daofuMoney ? '' : 'placeholder'">
+															{{ daishouMoney || baojiaMoney ? '不可选' : daofuMoney ? daofuMoney : '到付金额' }}
+														</text>
+														<!-- <text>{{daofuMoney ? daofuMoney : '到付金额'}}</text> -->
+														<uni-icons type="right" color="#999999" size="15"></uni-icons>
+													</view>
 												</view>
+												<view class="increment-column-tips" v-if="daishouMoney || baojiaMoney">到付与代收货款、保价不能同时存在</view>
 											</view>
-											<view class="increment-column-tips" v-if="daishouMoney || baojiaMoney">到付与代收货款、保价不能同时存在</view>
-										</view>
-										<view class="increment-column" @tap.stop="showPop('baojia')">
-											<view class="increment-column-info">
-												<view class="increment-column-left">保价</view>
-												<view class="increment-column-right">
-													<text :class="daofuMoney ? 'placeholder' : baojiaMoney ? '' : 'placeholder'">
-														{{ daofuMoney ? '不可选' : baojiaMoney ? baojiaMoney : '代收货款金额' }}
-													</text>
-													<!-- <text>保价金额</text> -->
-													<uni-icons type="right" color="#999999" size="15"></uni-icons>
+											<view class="increment-column"  v-if="item3.serviceType === 14" @tap.stop="showPop('baojia')">
+												<view class="increment-column-info">
+													<view class="increment-column-left">保价</view>
+													<view class="increment-column-right">
+														<text :class="daofuMoney ? 'placeholder' : baojiaMoney ? '' : 'placeholder'">
+															{{ daofuMoney ? '不可选' : baojiaMoney ? baojiaMoney : '代收货款金额' }}
+														</text>
+														<!-- <text>保价金额</text> -->
+														<uni-icons type="right" color="#999999" size="15"></uni-icons>
+													</view>
 												</view>
+												<view class="increment-column-tips" v-if="daofuMoney">保价与到付不能同时存在</view>
 											</view>
-											<view class="increment-column-tips" v-if="daofuMoney">保价与到付不能同时存在</view>
 										</view>
 									</view>
-									<view class="increment-info-column" v-for="(item2, index2) in item.segmentInfo.serviceInfos" :key="index2">
+									<view class="increment-info-column" v-if="item2.serviceType === 10 ||item2.serviceType === 11 ||item2.serviceType === 0 ||item2.serviceType === 15" v-for="(item2, index2) in item.segmentInfo.serviceInfos" :key="index2">
 										<view class="increment-info-column-left">{{ item2.serviceName }}</view>
 										<switch
 											:disabled="!item2.power"
@@ -435,7 +441,8 @@ export default {
 			type: '',
 			daishouMoney: '',
 			baojiaMoney: '',
-			daofuMoney: ''
+			daofuMoney: '',
+			state: {}
 		};
 	},
 	props: {
@@ -444,9 +451,8 @@ export default {
 			default: null
 		}
 	},
-	onShow:function(){
+	mounted(){
 		this.state = app.globalData.store.getters
-		this.template = uni.getStorageInfoSync('printTemplate')
 	},
 	methods: {
 		/**
@@ -484,23 +490,9 @@ export default {
 			this.efaceShow = false;
 			this.nowPrintShow = true;
 		},
-		showGetEface(item, type) {
-			this.getEface = true;
-			this.efaceShow = true;
-			if (item.plateFormID !== 'LocalOffline') {
-				this.isPlateForm = true;
-			} else {
-				this.isPlateForm = false;
-			}
-		},
-		async submitGetEface(item) {
+		async submitGetEface() {
 			uni.showLoading();
-			const orderIds = [item.orderId];
-			const privacyList = this.privateList
-				.filter(item => {
-					return item.checked;
-				})
-				.map(item => item.value);
+			const orderIds = [this.list.id];
 			const eface = this.efaceList[this.selectEface];
 			const appreciationList = this.efaceList[this.selectEface].segmentInfo.serviceInfos.filter(item => {
 				return item.isSelected;
@@ -523,16 +515,18 @@ export default {
 
 			let param = {
 				orderIds: orderIds,
+				payType: eface.payType ? eface.payType.toString() : '3',
 				expressNo: eface.expressNo || 'ZTO',
-				privacyList: privacyList,
-				appreciationParmInfos: app.globalData.store.getters.userLastPrinter.flag == 2 ? appreciationList : '',
-				tbSheetInfo: eface.type === 'cainiao' ? eface : '',
+				appreciationParmInfos: app.globalData.store.getters.userLastPrinter.flag == 2 ? JSON.stringify(appreciationList) : '',
+				tbSheetInfo: eface.type === 'cainiao' ? JSON.stringify(eface) : '',
 				staffCode: eface.type === 'xie' ? eface.staffCode : '',
 				offLineSheetId: eface.type === 'pu' ? eface.companyId : eface.type === 'cainiao' ? eface.id : '',
 				eOrderType: eface.type === 'pu' ? 1 : eface.type === 'cainiao' ? 2 : eface.type === 'xie' ? 4 : '',
 				shareId: eface.shareId || null
 			};
 			const res = await getBillCodeAhead(param);
+			uni.hideLoading()
+			this.efaceShow = false;
 			if (res.status) {
 				this.$emit('refresh', {
 					detail: ''
@@ -576,7 +570,6 @@ export default {
 					showCancel: false
 				});
 			}
-			this.getEface = false;
 		},
 		clearIncrementPop() {
 			if (this.type === 'daishou') {
@@ -694,6 +687,7 @@ export default {
 		incrementPrivatyChange(e, item, index) {
 			this.$nextTick(() => {
 				this.$set(item, 'checked', e.detail.value);
+				this.privateList[index] = item
 				console.log(this.privateList);
 			});
 		},
@@ -917,11 +911,6 @@ export default {
 				const appreciationList = this.courierList[this.selectCourier].segmentInfo.serviceInfos.filter(item => {
 					return item.isSelected;
 				});
-				if (list.plateFormID !== '线下订单') {
-					this.isPlateForm = true;
-				} else {
-					this.isPlateForm = false;
-				}
 				if (courierConfig.platStatus !== '0' && courierConfig.platStatus !== '1') {
 					let res = await zztOrderNumberBatWithIncrements([
 						{
@@ -929,7 +918,7 @@ export default {
 							payType: courierConfig.payType ? courierConfig.payType.toString() : '3',
 							empCode: courierConfig.staffCode,
 							staffName: courierConfig.staffName,
-							appreciationParmInfos: appreciationList,
+							appreciationParmInfos: JSON.stringify(appreciationList),
 							status: '0'
 						}
 					]);
@@ -1120,7 +1109,11 @@ export default {
 		// 获取电子面单
 		onGetFaceList: async function(e) {
 			console.log('执行获取面单逻辑', e);
-
+			if (e.data) {
+				this.setData({
+					list: e.data[0]
+				});
+			}
 			try {
 				const res = await getUserElectrialInfoMini({});
 
@@ -1131,10 +1124,10 @@ export default {
 					const customerProtocolInfos = res.result.customerProtocolInfos.map(item => {
 						return { ...item, type: 'xie' };
 					});
-					const taoBaoSheetInfoResponse = res.result.taoBaoSheetInfoResponse.map(item => {
+					const taoBaoSheetInfoResponse = res.result.taoBaoSheetInfoResponse.taoBaoSheetInfo4PrintVOS.map(item => {
 						return { ...item, type: 'cainiao' };
 					});
-					efaceList = [...offlineSheetInfoList, ...customerProtocolInfos, ...taoBaoSheetInfoResponse];
+					const efaceList = [...offlineSheetInfoList, ...customerProtocolInfos, ...taoBaoSheetInfoResponse];
 					this.courierList = [...res.result.customerProtocolInfos];
 					if (efaceList.length === 0) {
 						uni.showModal({
@@ -1153,6 +1146,7 @@ export default {
 					}
 					this.print_select_eface = e.print_select_eface ? e.print_select_eface : false;
 					this.efaceList = efaceList;
+					this.efaceShow = true
 				} else {
 					uni.showToast({
 						title: res.message,
@@ -1192,32 +1186,14 @@ export default {
 			});
 		},
 		handlePrintOrder() {
-			const list = this.list;
-			this.privateList = [
-				{
-					label: '寄件人电话加密',
-					value: 1,
-					checked: false
-				},
-				{
-					label: '收件人电话加密',
-					value: 2,
-					checked: false
-				},
-				{
-					label: '寄件人姓名加密',
-					value: 3,
-					checked: false
-				},
-				{
-					label: '收件人姓名加密',
-					value: 4,
-					checked: false
-				}
-			];
-			this.$emit('repeat', {
+			console.log(this.efaceList)
+			console.log(this.selectEface)
+			console.log(this.privateList)
+			this.$emit('print', {
 				detail: {
-					currentId: this.current_id
+					efaceList: this.efaceList,
+					selectEface: this.selectEface,
+					privateList: this.privateList
 				}
 			});
 		},
@@ -1740,6 +1716,8 @@ export default {
 	}
 	.courier-box {
 		padding-bottom: 20rpx;
+		height: 500rpx;
+		overflow-y: auto;
 		.courier-list {
 			.increment-info {
 				.increment-info-column {

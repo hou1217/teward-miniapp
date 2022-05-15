@@ -35,7 +35,7 @@
                 </view>
                 <!-- 打印模板管理 + 右箭头 -->
                 <view class="rowEndAlignCenter deviceManager" @tap="bindTemplate">
-                    <text>{{template ? template.sheetModeChinese : '76*130 一联单'}}</text>
+                    <text>{{state.printTemplate ? state.printTemplate.sheetModeChinese : '76*130 一联单'}}</text>
                     <image class="arrowIcon" src="/static/pages/images/custom/whiteLeftArrow.png"></image>
                 </view>
             </view>
@@ -271,8 +271,7 @@ export default {
 
                 connectedPrinter: false
             },
-			wxUser: null,
-			template: ''
+			wxUser: null
         };
     },
     /**
@@ -287,8 +286,6 @@ export default {
      */
     onShow: function () {
 		this.wxUser = uni.getStorageSync('shareUserInfo')
-		this.template = uni.getStorageSync('printTemplate')
-		console.log(this.template)
         this.onShowClone3389();
     },
 	onShareAppMessage:function(){
@@ -368,6 +365,7 @@ export default {
          */
         onShowClone3389: function () {
 			this.state = {
+				printTemplate: app.globalData.store.getters.printTemplate,
 			    userLastPrinter: app.globalData.store.getters.userLastPrinter,
 			    connectedPrinter: app.globalData.store.getters.connectedPrinter || false
 			}

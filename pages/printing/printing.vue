@@ -18,7 +18,7 @@
             @openEface="openEfaceEvent"
         ></print>
         <!-- 更多操作 -->
-        <moreOperations ref="moreOperations" id="moreOperations" @refresh="refreshEvent" @setRefreshFlag="setRefreshFlag" :supplierItem="supplierItem"></moreOperations>
+        <moreOperations ref="moreOperations" id="moreOperations" @refresh="refreshEvent" @setRefreshFlag="setRefreshFlag" @print="sendPrint" :supplierItem="supplierItem"></moreOperations>
         <!-- 数据为空时 -->
         <empty v-if="!isLogin" :is-empty="isEmpty"></empty>
     </view>
@@ -151,6 +151,9 @@ export default {
         };
     },
     methods: {
+		sendPrint(e) {
+			this.printing.handleSurePrintOrder(e)
+		},
         // 进入页面刷新控制
         setRefreshFlag: function (e) {
             let refreshFlag = e && e.detail ? e.detail : false;
@@ -220,9 +223,10 @@ export default {
         },
 
         // 弹出电子面单账户
-        openEfaceEvent: function () {
+        openEfaceEvent: function (e) {
             this.moreOperations.onGetFaceList({
-                print_select_eface: true
+                print_select_eface: true,
+				data: e
             });
         },
 

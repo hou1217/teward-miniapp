@@ -15,6 +15,7 @@
         </view>
         <printDetail
             id="printDetail"
+			ref="printDetail"
             :print="print"
             :list="list"
             :order-info="orderInfo"
@@ -28,9 +29,10 @@
             @openEface="openEfaceEvent"
             @printer="printerEvent"
             @resend="onResend"
+			@rePrinter="rePrinterEvent"
         ></printDetail>
         <!-- 更多操作 -->
-        <moreOperations ref="moreOperationsRef" id="moreOperations"></moreOperations>
+        <moreOperations ref="moreOperationsRef" id="moreOperations" @print="detailRepeatEvent"></moreOperations>
     </view>
 </template>
 
@@ -48,6 +50,7 @@ export default {
     },
     data() {
         return {
+			repeat: true,
             width: 424,
             height: 70,
             list: [],
@@ -233,7 +236,14 @@ export default {
         submitEvent: function () {
             this.$refs.moreOperationsRef.onSubmitToExpressor();
         },
-
+		// 原单重打
+		rePrinterEvent: function () {
+            this.$refs.moreOperationsRef.onRepeat();
+        },
+		// 原单重打
+		detailRepeatEvent: function (e) {
+            this.$refs.printDetail.handleSureReprint(e);
+        },
         // 弹出电子面单账户
         openEfaceEvent: function () {
             this.$refs.moreOperationsRef.onGetFaceList({
@@ -259,11 +269,14 @@ export default {
 
         // 弹出打印机列表
         printerEvent: function (e) {
-            if (e.detail.devices.length > 1) {
-                this.$refs.moreOperationsRef.onPrinter(e);
-            } else {
-                this.$refs.moreOperationsRef.onPrinterLink(e);
-            }
+			this.$refs.moreOperationsRef.onGetFaceList({
+				print_select_eface: true
+			});
+            // if (e.detail.devices.length > 1) {
+            //     this.$refs.moreOperationsRef.onPrinter(e);
+            // } else {
+            //     this.$refs.moreOperationsRef.onPrinterLink(e);
+            // }
         },
 
         // 再寄一单

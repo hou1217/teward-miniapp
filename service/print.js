@@ -165,7 +165,7 @@ export default {
             return orders.length > 0;
         },
         showEfaceList: async function () {
-            this.$emit('openEface');
+            this.$emit('openEface', this.lists);
         },
         // 打印机连接记录
         showDeviceList: async function (canShow) {
@@ -288,7 +288,7 @@ export default {
 				param = {
 					orderIds: JSON.stringify(orderIds),
 					sheetMode: printTemplate ? printTemplate.sheetMode : 'PRINT_SHEET',
-					privacyList: privacyList,
+					privacyList: JSON.stringify(privacyList),
 					deviceId: app.globalData.store.getters.userLastPrinter.flag == 0 ? null : app.globalData.store.getters.userLastPrinter.deviceId,
 					pFlag: app.globalData.store.getters.userLastPrinter.flag === 2 ? 2 : 1,
 					qrcodeId: app.globalData.store.getters.userLastPrinter.flag == 2 ? app.globalData.store.getters.userLastPrinter.qrcodeId : '',
@@ -302,9 +302,9 @@ export default {
 					orderIds: JSON.stringify(orderIds),
 					expressNo: eface.expressNo || 'ZTO',
 					sheetMode: printTemplate ? printTemplate.sheetMode : 'PRINT_SHEET',
-					privacyList: privacyList,
-					appreciationParmInfos: app.globalData.store.getters.userLastPrinter.flag == 2 ? appreciationList : '',
-					tbSheetInfo: eface.type === "cainiao" ? eface : '',
+					privacyList: JSON.stringify(privacyList),
+					appreciationParmInfos: app.globalData.store.getters.userLastPrinter.flag == 2 ? JSON.stringify(appreciationList) : '',
+					tbSheetInfo: eface.type === "cainiao" ? JSON.stringify(eface) : '',
 					staffCode: eface.type === "xie" ? eface.staffCode : '',
 					offLineSheetId: eface.type === "pu" ? eface.companyId : eface.type === "cainiao" ? eface.id : '',
 					eOrderType: eface.type === "pu" ? 1 : eface.type === "cainiao" ? 2 : eface.type === "xie" ? 4 : '',

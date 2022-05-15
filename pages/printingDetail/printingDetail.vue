@@ -15,6 +15,7 @@
         </view>
 
         <printDetail
+			ref="printDetail"
             id="printDetail"
             :print="print"
             :list="list"
@@ -30,7 +31,7 @@
             @cancelProxyOrder="cancelProxyOrder"
         ></printDetail>
         <!-- 更多操作 -->
-        <moreOperations ref="moreOperationsRef" id="moreOperations" @refresh="refreshEvent" :supplierItem="supplierItem"></moreOperations>
+        <moreOperations ref="moreOperationsRef" id="moreOperations" @refresh="refreshEvent" @print="printDetail" :supplierItem="supplierItem"></moreOperations>
     </view>
 </template>
 
@@ -173,6 +174,9 @@ export default {
         this.get_page_data();
     },
     methods: {
+		printDetail(e) {
+			this.$refs.printDetail.handleSurePrint(e)
+		},
         // 撤回订单
         cancelProxyOrder: function () {
             let that = this;
@@ -320,9 +324,10 @@ export default {
         },
 
         // 弹出电子面单账户
-        openEfaceEvent: function () {
+        openEfaceEvent: function (list) {
             this.$refs.moreOperationsRef.onGetFaceList({
-                print_select_eface: true
+                print_select_eface: true,
+				data: list
             });
         },
 

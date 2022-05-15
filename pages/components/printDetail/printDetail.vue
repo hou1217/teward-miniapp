@@ -178,7 +178,7 @@
             <!-- 已打印订单详情 -->
             <view v-if="!print" class="bottom">
                 <view class="white" @tap.stop.prevent="onResend">再寄一单</view>
-                <view class="white" @tap.stop.prevent="handlePrintOrder">原单重打</view>
+                <view class="white" @tap.stop.prevent="handleReprintOrder">原单重打</view>
                 <view class="primary" @tap.stop.prevent="onExpress">查看物流</view>
             </view>
         </view>
@@ -228,6 +228,9 @@ export default {
 				13: '到付',
 				14: '保价'
 			},
+			efaceList: [],
+			selectEface: '',
+			privateList: []
         };
     },
     mixins: [printOrder],
@@ -262,6 +265,20 @@ export default {
         }
     },
     methods: {
+		handleSureReprint(e) {
+			console.log(e)
+			this.efaceList = e.detail.efaceList
+			this.selectEface = e.detail.selectEface
+			this.privateList = e.detail.privateList
+			this.executePrint(false);
+		},
+		handleSurePrint(e) {
+			console.log(e)
+			this.efaceList = e.detail.efaceList
+			this.selectEface = e.detail.selectEface
+			this.privateList = e.detail.privateList
+			this.executePrint(false);
+		},
 		getIncrement(item) {
 			if (item.increType === 12 || item.increType === 13 || item.increType === 14) {
 				return this.incrementList[item.increType] + '(金额：' + item.money + '）';
@@ -281,6 +298,11 @@ export default {
         },
         handlePrintOrder: function () {
             this.printOrder(false);
+        },
+		handleReprintOrder: function () {
+            this.$emit('rePrinter', {
+                detail: ''
+            });
         },
         // 查看物流
         onExpress: function () {

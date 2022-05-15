@@ -145,18 +145,19 @@
                 					</view>
                 					<view class="increment-info" v-if="index === selectEface">
                 						<view class="increment-info-title">增值服务</view>
-                						<view class="increment-info-column" v-for="item2 in item.segmentInfo.serviceInfos">
+                						<view class="increment-info-column" v-if="item2.serviceType === 10 ||item2.serviceType === 11 ||item2.serviceType === 0 ||item2.serviceType === 15" v-for="(item2, index2) in item.segmentInfo.serviceInfos" :key="index2">
                 							<view class="increment-info-column-left">{{item2.serviceName}}</view>
                 							<switch :disabled="!item2.power" :checked="item.isSelected" style="transform:scale(0.6)" color="#3B95FA" @change="event => incrementChange(event, item2, index2)" />
                 						</view>
                 					</view>
                 				</view>
-                				<view class="bottom-btn-box">
-                					<button class="next-button" type="primary" @tap="goNext">下一步</button>
-                				</view>
+                				
                 			</radio-group>
                 		</view>
                 	</view>
+					<view class="bottom-btn-box">
+						<button class="next-button" type="primary" @tap="goNext">下一步</button>
+					</view>
                 </view>
             </i-popup>
 			<!-- 打印确认弹框 -->
@@ -186,11 +187,11 @@
 								<view class="print-name">选择打印模版</view>
 							</view>
 							<view class="print-column-right">
-								<view>{{printTemplate.sheetModeChinese}}</view>
+								<view>{{state.printTemplate ? state.printTemplate.sheetModeChinese : '76*130 一联单'}}</view>
 								<uni-icons type="right" color="#999999" size="15"></uni-icons>
 							</view>
 						</view>
-						<view class="private-info">
+						<view class="private-info" v-if="efaceList[selectEface].type !== 'cainiao'">
 						    <view class="private-info-title">隐私服务</view>
 						    <view class="private-info-column" v-for="(item, index) in privateList" :key="index">
 						        <view class="private-info-column-left">{{item.label}}</view>
@@ -809,6 +810,7 @@ export default {
 		incrementPrivatyChange(e, item, index) {
 			this.$nextTick(() => {
 				this.$set(item, 'checked', e.detail.value)
+				this.privateList[index] = item
 				console.log(this.privateList)
 			})
 		},
@@ -842,7 +844,7 @@ export default {
             const printTemplate = uni.getStorageSync('printTemplate');
             this.setData({
                 canSubmit: this.validateOrderInfo(),
-                printTemplate: printTemplate ? printTemplate.sheetMode : {sheetMode : '76*130 一联单'}
+                printTemplate: printTemplate ? printTemplate : {sheetModeChinese : '76*130 一联单'}
             });
         },
 
@@ -1090,8 +1092,27 @@ export default {
         // 打开直接打印弹窗
         handleNowPrint: function () {
             this.handlePrintConfig();
+			if (this.efaceList.length === 0) {
+				uni.showModal({
+					title: '提示',
+					content: '你还没有绑定电子面单',
+					confirmText: '去绑定',
+					cancelColor: '#333333',
+					confirmColor: '#3B95FA',
+				
+					success(res) {
+						if (res.confirm) {
+							uni.navigateTo({
+								url: `/pagesPackage/center/page/eFaceAccount/eFaceAccount`
+							});
+						} else if (res.cancel) {
+						}
+					}
+				});
+				return false;
+			}
             this.setData({
-                nowPrintShow: true
+                efaceShow: true
             });
         },
 
@@ -1370,12 +1391,12 @@ export default {
             // }
 
             let param = {
-                orderIds: orderIds,
+                orderIds: JSON.stringify(orderIds),
                 expressNo: eface.expressNo || 'ZTO',
 				sheetMode: printTemplate ? printTemplate.sheetMode : 'PRINT_SHEET',
-				privacyList: privacyList,
-				appreciationParmInfos: app.globalData.store.getters.userLastPrinter.flag == 2 ? appreciationList : '',
-				tbSheetInfo: eface.type === "cainiao" ? eface : '',
+				privacyList: JSON.stringify(privacyList),
+				appreciationParmInfos: app.globalData.store.getters.userLastPrinter.flag == 2 ? JSON.stringify(appreciationList) : '',
+				tbSheetInfo: eface.type === "cainiao" ? JSON.stringify(eface) : '',
 				staffCode: eface.type === "xie" ? eface.staffCode : '',
 				offLineSheetId: eface.type === "pu" ? eface.companyId : eface.type === "cainiao" ? eface.id : '',
 				eOrderType: eface.type === "pu" ? 1 : eface.type === "cainiao" ? 2 : eface.type === "xie" ? 4 : '',
@@ -1718,7 +1739,7 @@ export default {
                     payType: this.courierList[this.selectCourier].payType ? this.courierList[this.selectCourier].payType.toString() : '3',
                     empCode: this.courierList[this.selectCourier].staffCode,
                     staffName: this.courierList[this.selectCourier].staffName,
-					appreciationParmInfos: appreciationList,
+					appreciationParmInfos: JSON.stringify(appreciationList),
                     // 运单状态
                     status: '0'
                 });
@@ -3107,6 +3128,8 @@ export default {
 		}
 	}
 	.courier-box {
+		height: 500rpx;
+		overflow-y: auto;
 		padding-bottom: 20rpx;
 		.courier-list {
 			.increment-info {

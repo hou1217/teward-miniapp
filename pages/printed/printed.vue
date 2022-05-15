@@ -20,7 +20,7 @@
             @express="expressEvent"
         ></print>
         <!-- 更多操作 -->
-        <moreOperations ref="moreOperations" id="moreOperations" @refresh="refreshEvent" @repeat="repeatEvent"></moreOperations>
+        <moreOperations ref="moreOperations" id="moreOperations" @refresh="refreshEvent" @print="repeatEvent"></moreOperations>
         <!-- 数据为空时 -->
         <empty v-if="!isLogin" :is-empty="isEmpty"></empty>
     </view>
@@ -235,7 +235,7 @@ export default {
         // 原单重打
         repeatEvent: function (e) {
             console.log('当前id', e.detail);
-            this.printing.printOrder();
+            this.printing.handleSureReprintOrder(e);
         },
 
         // 取消订单
