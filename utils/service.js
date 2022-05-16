@@ -1293,14 +1293,14 @@ export const zztOrderNumberBat = (params) => {
 }; // 拉取运单号
 
 export const getMailNo = (params) => {
-    let request = JSON.parse(params.request);
-    console.log(request);
+    // let request = JSON.parse(params.request);
+    // console.log(request);
     return invokeAuthenticate(
         `${baseUrl}/getMailNo`,
         {
             data: params
         },
-        request.version
+        params.version
     );
 }; // 打印记录新增接口
 

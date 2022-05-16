@@ -1437,21 +1437,21 @@ export default {
 				return;
 			}
 			uni.showLoading()
-			// const res = await checkPrintOrderMini({
-			// 	orderList: JSON.stringify(ids)
-			// })
-			// if (res.status) {
+			const res = await checkPrintOrderMini({
+				orderList: JSON.stringify(ids)
+			})
+			if (res.status) {
 				
-			// } else {
-			// 	uni.showModal({
-			// 		title: '提示',
-			// 		content: res.message,
-			// 		showCancel: false,
-			// 		cancelColor: '#333333',
-			// 		confirmColor: '#3B95FA'
-			// 	});
-			// 	return;
-			// }
+			} else {
+				uni.showModal({
+					title: '提示',
+					content: res.message,
+					showCancel: false,
+					cancelColor: '#333333',
+					confirmColor: '#3B95FA'
+				});
+				return;
+			}
 			try {
 				const res = await getUserElectrialInfoMini({});
 				uni.hideLoading()

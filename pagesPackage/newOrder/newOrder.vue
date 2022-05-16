@@ -1917,7 +1917,7 @@ export default {
 			        () => {
 			            uni.showModal({
 			                title: '',
-			                content: res.result,
+			                content: res.message,
 			                cancelText: '立即查看',
 			                confirmText: '继续下单',
 			                cancelColor: '#333333',

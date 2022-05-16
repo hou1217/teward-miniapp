@@ -512,32 +512,31 @@ export default {
 			//     });
 			//     return;
 			// }
-			const request = JSON.stringify({
-				orderIds: orderIds,
+			// const request = JSON.stringify({
+			// 	orderIds: orderIds,
+			// 	payType: eface.payType ? eface.payType.toString() : '3',
+			// 	expressNo: eface.expressNo || 'ZTO',
+			// 	appreciationParmInfos: app.globalData.store.getters.userLastPrinter.flag == 2 ? appreciationList : '',
+			// 	tbSheetInfo: eface.type === 'cainiao' ? eface : '',
+			// 	staffCode: eface.type === 'xie' ? eface.staffCode : '',
+			// 	offLineSheetId: eface.type === 'pu' ? eface.companyId : eface.type === 'cainiao' ? eface.id : '',
+			// 	eOrderType: eface.type === 'pu' ? 1 : eface.type === 'cainiao' ? 2 : eface.type === 'xie' ? 4 : '',
+			// 	shareId: eface.shareId || null,
+			// 	version: '4'
+			// });
+			let param = {
+				orderIds: JSON.stringify(orderIds),
 				payType: eface.payType ? eface.payType.toString() : '3',
 				expressNo: eface.expressNo || 'ZTO',
-				appreciationParmInfos: app.globalData.store.getters.userLastPrinter.flag == 2 ? appreciationList : '',
-				tbSheetInfo: eface.type === 'cainiao' ? eface : '',
+				appreciationParmInfos: app.globalData.store.getters.userLastPrinter.flag == 2 ? JSON.stringify(appreciationList) : '',
+				tbSheetInfo: eface.type === 'cainiao' ? JSON.stringify(eface) : '',
 				staffCode: eface.type === 'xie' ? eface.staffCode : '',
 				offLineSheetId: eface.type === 'pu' ? eface.companyId : eface.type === 'cainiao' ? eface.id : '',
 				eOrderType: eface.type === 'pu' ? 1 : eface.type === 'cainiao' ? 2 : eface.type === 'xie' ? 4 : '',
 				shareId: eface.shareId || null,
 				version: '4'
-			});
-			// let param = {
-			// 	orderIds: JSON.stringify(orderIds),
-			// 	payType: eface.payType ? eface.payType.toString() : '3',
-			// 	expressNo: eface.expressNo || 'ZTO',
-			// 	appreciationParmInfos: app.globalData.store.getters.userLastPrinter.flag == 2 ? JSON.stringify(appreciationList) : '',
-			// 	tbSheetInfo: eface.type === 'cainiao' ? JSON.stringify(eface) : '',
-			// 	staffCode: eface.type === 'xie' ? eface.staffCode : '',
-			// 	offLineSheetId: eface.type === 'pu' ? eface.companyId : eface.type === 'cainiao' ? eface.id : '',
-			// 	eOrderType: eface.type === 'pu' ? 1 : eface.type === 'cainiao' ? 2 : eface.type === 'xie' ? 4 : '',
-			// 	shareId: eface.shareId || null
-			// };
-			const res = await getMailNo({
-				request: request
-			});
+			};
+			const res = await getMailNo(param);
 			uni.hideLoading()
 			this.efaceShow = false;
 			if (res.status) {
@@ -1160,6 +1159,7 @@ export default {
 					this.print_select_eface = e.print_select_eface ? e.print_select_eface : false;
 					this.efaceList = efaceList;
 					this.efaceShow = true
+					this.cancel_show = true
 				} else {
 					uni.showToast({
 						title: res.message,

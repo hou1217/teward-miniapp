@@ -5,10 +5,10 @@
 			<view class="edit-content">
 				<view class="edit-text">
 					<text v-if="selectList.includes('商品名称')">商品名称</text>
-					<text v-if="selectList.includes('商品名称') && selectList.includes('SKU编码')"> * </text>
-					<text v-if="selectList.includes('SKU编码')">SKU</text>
+					<text v-if="selectList.includes('商品名称') && selectList.includes('sku编码')"> * </text>
+					<text v-if="selectList.includes('sku编码')">sku编码</text>
 					<text v-if="selectList.includes('商品名称') && selectList.includes('数量')"> * </text>
-					<text v-else-if="selectList.includes('SKU编码') && selectList.includes('数量')"> * </text>
+					<text v-else-if="selectList.includes('sku编码') && selectList.includes('数量')"> * </text>
 					<!-- <text v-if="((selectList.includes('商品名称') || selectList.includes('SKU编码')) && selectList.includes('数量'))"> * </text> -->
 					<text v-if="selectList.includes('数量')">数量</text>
 				</view>
@@ -42,7 +42,6 @@
 			</view>
 			<view class="bottom-box">
 				<view class="bottom-list"><button class="bottom-btn" @tap="saveTemplate">保存</button></view>
-				
 			</view>
 		</view>
     </view>
@@ -59,43 +58,8 @@ export default {
 			selfText: '',
 			platformId: '',
 			templateId: '',
-			templateList: [{
-				name: '',
-				chineseName: '商品名称',
-				status: true,
-				defaultValue: ''
-			},
-			{
-				name: '',
-				chineseName: 'SKU编码',
-				status: true,
-				defaultValue: ''
-			},{
-				name: '',
-				chineseName: '数量',
-				status: true,
-				defaultValue: ''
-			},{
-				name: '',
-				chineseName: '买家备注',
-				status: true,
-				defaultValue: ''
-			},{
-				name: '',
-				chineseName: '卖家备注',
-				status: true,
-				defaultValue: ''
-			},{
-				name: '',
-				chineseName: '店铺名称',
-				status: true,
-				defaultValue: ''
-			},{
-				name: '',
-				chineseName: '自定义',
-				status: true,
-				defaultValue: '113123'
-			}]
+			templateList: [],
+			selfJson: {}
         };
     }
     /**
@@ -104,7 +68,7 @@ export default {
     onLoad: function (options) {
 		this.platformId = options.platformId
 		this.templateId = options.templateId
-        // this.getTemplateInfo();
+        this.getTemplateInfo();
     },
     /**
      * 生命周期函数--监听页面初次渲染完成
@@ -114,38 +78,41 @@ export default {
      * 生命周期函数--监听页面显示
      */
     onShow: function () {
-		this.selectList = this.templateList.filter(item => {return item.status}).map(i => i.chineseName)
-		const self = this.templateList.filter(item => {return item.chineseName === '自定义'})
-		if (self[0].status) {
-			this.selfText = self[0].defaultValue
-			this.selfInput = self[0].defaultValue
-		} else {
-			this.selfText = ''
-			this.selfInput = ''
-		}
-		console.log(this.selectList)
+
 	},
     methods: {
 		saveTemplate() {
 			uni.showLoading()
+			
+			if (this.selfText) {
+				this.selfJson.defaultValue = this.selfText
+				this.selfJson.status = true
+			} else {
+				this.selfJson.defaultValue = ''
+				this.selfJson.status = false
+			}
+			console.log(this.selfJson)
+			const index = this.templateList.findIndex(item => item.chineseName === '自定义')
+			this.templateList[index] = this.selfJson
+			console.log(this.templateList)
 			savaOrUpdateMiniTemplateFields({
 				platformId: this.platformId,
 				templateId: this.templateId,
-				fieldList: this.templateList
+				fieldList: JSON.stringify(this.templateList)
 			}).then((res) => {
 					uni.hideLoading()
                     if (res.status) {
-                        this.templateList = res.result
-						this.selectList = res.result.filter(item => {return item.status}).map(i => i.chineseName)
-						const self = res.result.filter(item => {return item.chineseName === '自定义'})
-						if (self.status) {
-							this.selfText = self.defaultValue
-							this.selfInput = self.defaultValue
-						} else {
-							this.selfText = ''
-							this.selfInput = ''
-						}
-						console.log(this.selectList)
+                        uni.showToast({
+                            title: '自定义模板成功',
+                        	icon: 'none',
+                            duration: 1000
+                        });
+						setTimeout(() => {
+							uni.navigateBack({
+							    delta: 1
+							});
+						}, 1000)
+						
                     } else {
                         uni.showToast({
                             title: res.message,
@@ -172,9 +139,12 @@ export default {
                         this.templateList = res.result
 						this.selectList = res.result.filter(item => {return item.status}).map(i => i.chineseName)
 						const self = res.result.filter(item => {return item.chineseName === '自定义'})
-						if (self.status) {
-							this.selfText = self.defaultValue
-							this.selfInput = self.defaultValue
+						
+						this.selfJson = self[0]
+						console.log(this.selfJson)
+						if (self[0].status) {
+							this.selfText = self[0].defaultValue
+							this.selfInput = self[0].defaultValue
 						} else {
 							this.selfText = ''
 							this.selfInput = ''

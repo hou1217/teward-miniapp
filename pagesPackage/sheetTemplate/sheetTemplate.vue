@@ -15,7 +15,7 @@
 						<image class="template-image" src="/pagesPackage/static/image/cainiao.png"></image>
 						<view class="template-content">
 							<view class="template-name">{{item2.templateName}}</view>
-							<view class="template-num">尺寸（宽*高）：{{item2.sheetMode}}</view>
+							<view class="template-num">尺寸（宽*高）：{{item2.width}}*{{item2.length}}</view>
 							<view class="template-company">物流公司：{{item2.expressName}}</view>
 						</view>
 					</view>
@@ -91,7 +91,7 @@ export default {
     methods: {
 		goEdit(item) {
 			uni.navigateTo({
-				url: `/pagesPackage/editTemplate/editTemplate?templateId={$item.templateId}&platformId=MiniApp`
+				url: '/pagesPackage/editTemplate/editTemplate?templateId='+ item.templateId + '&platformId=MiniApp'
 			});
 		},
 		previewImage(image) {
@@ -118,6 +118,7 @@ export default {
 				});
 			} else {
 				this.active = index
+				this.templateList = this.templateArray[index].miniAppTemplateResponseList
 				this.imageList = this.templateArray[index].miniAppTemplateResponseList ? this.templateArray[index].miniAppTemplateResponseList.map(i => i.urlImage) : []
 			}
 		},
