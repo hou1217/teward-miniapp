@@ -109,6 +109,10 @@ export default {
 						sheetModeChinese: this.templateArray[index].sheetModeChinese,
 					}
 				});
+				let lastPage = getCurrentPages()[getCurrentPages().length - 2];
+				lastPage.setData({
+				    refreshFlag: true
+				});
 				uni.navigateBack({
 				    delta: 1
 				});

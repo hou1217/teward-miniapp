@@ -3,14 +3,14 @@
         <!-- pages/deployFunctions/queryOrderNum.wxml -->
         <view class="container">
 			<image mode="widthFix" src="/pagesPackage/static/image/queryCode.png" class="dimensionCode"></image>
+			<view class="useHelp" @tap="toUseHelp">
+			     <view class="ico">?</view>
+			     <text class="helpText">查件码使用帮助</text>
+			 </view>
             <view class="btnBox">
                 <button class="btn saveImage" @tap="saveImage">保存图片</button>
                 <button class="btn shareDimensionCode" open-type="share">分享查件码</button>
             </view>
-<!--            <view class="useHelp" @tap="toUseHelp">
-                <view class="ico">?</view>
-                <text class="helpText">查件码使用帮助</text>
-            </view> -->
         </view>
 
         <canvasdrawer :painting="painting" @getImage="eventGetImage" />
@@ -22,7 +22,7 @@ import canvasdrawer from '@/components/canvasdrawer/canvasdrawer';
 import { getSendingCodeByUser, generateSendingCode, base64src, getSendingCodeInfo, setBuriedPoint } from '../../utils/service';
 const app = getApp();
 const helpUrl =
-    'https://mp.weixin.qq.com/s?__biz=MzI4NTkzODEzMQ==&mid=2247484056&idx=3&sn=ff819d6277b3b352a39f4f275a3a4727&chksm=ebe5da24dc925332c8cf1e8e70214cb68bf957d33da5cc773ce40f002be84e58014b5956bb76&token=274227264&lang=zh_CN#rd';
+    'https://mp.weixin.qq.com/s/7GVz3Aes_GGkGiw8-HE8-g';
 let timeCompute = 0;
 export default {
     components: {
@@ -205,7 +205,7 @@ export default {
 }
 
 .useHelp {
-    margin: 60rpx 0 61rpx;
+    padding: 0 0 61rpx;
     display: flex;
     justify-content: center;
     align-items: center;

@@ -154,6 +154,13 @@ export default {
             authVisible: false
         };
     },
+	onBackPress(event){
+		let lastPage = getCurrentPages()[getCurrentPages().length - 2];
+		lastPage.setData({
+		    refreshFlag: true
+		});
+		console.log(event)
+	},
     /**
      * 生命周期函数--监听页面加载
      */
@@ -188,6 +195,10 @@ export default {
      * 生命周期函数--监听页面卸载
      */
     onUnload: function () {
+		let lastPage = getCurrentPages()[getCurrentPages().length - 2];
+		lastPage.setData({
+		    refreshFlag: true
+		});
         this.stopBluetoothDevicesDiscovery();
     },
     /**

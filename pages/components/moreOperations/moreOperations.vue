@@ -62,24 +62,24 @@
 									<view class="increment-info-title">增值服务</view>
 									<view class="increment-list" v-if="list.plateFormID !== '线下订单'">
 										<view  v-for="(item3, index3) in item.segmentInfo.serviceInfos" :key="index3">
-											<view class="increment-column" v-if="item3.serviceType === 12" @tap.stop="showPop('daishou')">
+											<view class="increment-column" v-if="item3.serviceType === 12" @tap.stop="showPop('daishou', item3)">
 												<view class="increment-column-info" >
 													<view class="increment-column-left">代收货款</view>
 													<view class="increment-column-right">
-														<text :class="daofuMoney ? 'placeholder' : daishouMoney ? '' : 'placeholder'">
-															{{ daofuMoney ? '不可选' : daishouMoney ? daishouMoney : '代收货款金额' }}
+														<text :class="daofuMoney || !item3.power ? 'placeholder' : daishouMoney ? '' : 'placeholder'">
+															{{ daofuMoney || !item3.power ? '不可选' : daishouMoney ? daishouMoney : '代收货款金额' }}
 														</text>
 														<uni-icons type="right" color="#999999" size="15"></uni-icons>
 													</view>
 												</view>
 												<view class="increment-column-tips" v-if="daofuMoney">代收货款与到付不能同时存在</view>
 											</view>
-											<view class="increment-column" v-if="item3.serviceType === 13" @tap.stop="showPop('daofu')">
+											<view class="increment-column" v-if="item3.serviceType === 13" @tap.stop="showPop('daofu', item3)">
 												<view class="increment-column-info">
 													<view class="increment-column-left">到付</view>
 													<view class="increment-column-right">
-														<text :class="daishouMoney || baojiaMoney ? 'placeholder' : daofuMoney ? '' : 'placeholder'">
-															{{ daishouMoney || baojiaMoney ? '不可选' : daofuMoney ? daofuMoney : '到付金额' }}
+														<text :class="daishouMoney || baojiaMoney || !item3.power ? 'placeholder' : daofuMoney ? '' : 'placeholder'">
+															{{ daishouMoney || baojiaMoney || !item3.power ? '不可选' : daofuMoney ? daofuMoney : '到付金额' }}
 														</text>
 														<!-- <text>{{daofuMoney ? daofuMoney : '到付金额'}}</text> -->
 														<uni-icons type="right" color="#999999" size="15"></uni-icons>
@@ -87,12 +87,12 @@
 												</view>
 												<view class="increment-column-tips" v-if="daishouMoney || baojiaMoney">到付与代收货款、保价不能同时存在</view>
 											</view>
-											<view class="increment-column"  v-if="item3.serviceType === 14" @tap.stop="showPop('baojia')">
+											<view class="increment-column"  v-if="item3.serviceType === 14" @tap.stop="showPop('baojia', item3)">
 												<view class="increment-column-info">
 													<view class="increment-column-left">保价</view>
 													<view class="increment-column-right">
-														<text :class="daofuMoney ? 'placeholder' : baojiaMoney ? '' : 'placeholder'">
-															{{ daofuMoney ? '不可选' : baojiaMoney ? baojiaMoney : '代收货款金额' }}
+														<text :class="daofuMoney || !item3.power ? 'placeholder' : baojiaMoney ? '' : 'placeholder'">
+															{{ daofuMoney || !item3.power ? '不可选' : baojiaMoney ? baojiaMoney : '代收货款金额' }}
 														</text>
 														<!-- <text>保价金额</text> -->
 														<uni-icons type="right" color="#999999" size="15"></uni-icons>
@@ -228,24 +228,24 @@
 									<view class="increment-info-title">增值服务</view>
 									<view class="increment-list" v-if="list.plateFormID !== '线下订单'">
 										<view  v-for="(item3, index3) in item.segmentInfo.serviceInfos" :key="index3">
-											<view class="increment-column" v-if="item3.serviceType === 12" @tap.stop="showPop('daishou')">
+											<view class="increment-column" v-if="item3.serviceType === 12" @tap.stop="showPop('daishou', item3)">
 												<view class="increment-column-info" >
 													<view class="increment-column-left">代收货款</view>
 													<view class="increment-column-right">
-														<text :class="daofuMoney ? 'placeholder' : daishouMoney ? '' : 'placeholder'">
-															{{ daofuMoney ? '不可选' : daishouMoney ? daishouMoney : '代收货款金额' }}
+														<text :class="daofuMoney || !item3.power ? 'placeholder' : daishouMoney ? '' : 'placeholder'">
+															{{ daofuMoney || !item3.power ? '不可选' : daishouMoney ? daishouMoney : '代收货款金额' }}
 														</text>
 														<uni-icons type="right" color="#999999" size="15"></uni-icons>
 													</view>
 												</view>
 												<view class="increment-column-tips" v-if="daofuMoney">代收货款与到付不能同时存在</view>
 											</view>
-											<view class="increment-column" v-if="item3.serviceType === 13" @tap.stop="showPop('daofu')">
+											<view class="increment-column" v-if="item3.serviceType === 13" @tap.stop="showPop('daofu', item3)">
 												<view class="increment-column-info">
 													<view class="increment-column-left">到付</view>
 													<view class="increment-column-right">
-														<text :class="daishouMoney || baojiaMoney ? 'placeholder' : daofuMoney ? '' : 'placeholder'">
-															{{ daishouMoney || baojiaMoney ? '不可选' : daofuMoney ? daofuMoney : '到付金额' }}
+														<text :class="daishouMoney || baojiaMoney || !item3.power ? 'placeholder' : daofuMoney ? '' : 'placeholder'">
+															{{ daishouMoney || baojiaMoney || !item3.power ? '不可选' : daofuMoney ? daofuMoney : '到付金额' }}
 														</text>
 														<!-- <text>{{daofuMoney ? daofuMoney : '到付金额'}}</text> -->
 														<uni-icons type="right" color="#999999" size="15"></uni-icons>
@@ -253,12 +253,12 @@
 												</view>
 												<view class="increment-column-tips" v-if="daishouMoney || baojiaMoney">到付与代收货款、保价不能同时存在</view>
 											</view>
-											<view class="increment-column"  v-if="item3.serviceType === 14" @tap.stop="showPop('baojia')">
+											<view class="increment-column"  v-if="item3.serviceType === 14" @tap.stop="showPop('baojia', item3)">
 												<view class="increment-column-info">
 													<view class="increment-column-left">保价</view>
 													<view class="increment-column-right">
-														<text :class="daofuMoney ? 'placeholder' : baojiaMoney ? '' : 'placeholder'">
-															{{ daofuMoney ? '不可选' : baojiaMoney ? baojiaMoney : '代收货款金额' }}
+														<text :class="daofuMoney || !item3.power ? 'placeholder' : baojiaMoney ? '' : 'placeholder'">
+															{{ daofuMoney || !item3.power ? '不可选' : baojiaMoney ? baojiaMoney : '代收货款金额' }}
 														</text>
 														<!-- <text>保价金额</text> -->
 														<uni-icons type="right" color="#999999" size="15"></uni-icons>
@@ -620,9 +620,9 @@ export default {
 			}
 			this.closeIncrementPop();
 		},
-		showPop(type) {
+		showPop(type, item) {
 			this.type = type;
-			if (((type === 'daishou' || type === 'baojia') && this.daofuMoney) || (type === 'daofu' && (this.daishouMoney || this.baojiaMoney))) {
+			if (!item.power || ((type === 'daishou' || type === 'baojia') && this.daofuMoney) || (type === 'daofu' && (this.daishouMoney || this.baojiaMoney))) {
 				return;
 			}
 			this.incrementVisible = true;

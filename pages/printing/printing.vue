@@ -88,13 +88,17 @@ export default {
         }
     },
     onShow: function () {
-        this.onShowLoad()
 		let pages = getCurrentPages();
 		let currPage = pages[pages.length-1];
 		if(currPage.data.supplierItem == undefined || currPage.data.supplierItem == ''){	
 		}else{
 			this.supplierItem = currPage.data.supplierItem
 		}
+		if(currPage.data.refreshFlag == undefined || currPage.data.refreshFlag == ''){
+		}else{
+			this.refreshFlag = currPage.data.refreshFlag
+		}
+        this.onShowLoad()
     },
     onReady: function () {
         this.refreshFlag = false;

@@ -2132,3 +2132,13 @@ export const checkPrintOrderMini = (params) => {
         '1'
     );
 };
+// 小程序订单编辑
+export const editMiniOrder = (params) => {
+    return invokeAuthenticate(
+        `${baseUrl}/editMiniOrder`,
+        {
+            data: params
+        },
+        '1'
+    );
+};

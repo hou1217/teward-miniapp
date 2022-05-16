@@ -354,7 +354,7 @@ import iPopup from '@/components/popup/index';
 import region from '@/components/region/region';
 import regeneratorRuntime from '../../../libs/regenerator';
 import { isBlank, isMobileOrTel, validateAddress } from '../../../utils/util';
-import { selectOrderInfoV2, editOrder, parseAddress } from '../../../utils/service';
+import { selectOrderInfoV2, editMiniOrder, parseAddress } from '../../../utils/service';
 const app = getApp();
 export default {
 	components: {
@@ -368,7 +368,6 @@ export default {
 			currentGoodsType: 2,
 			otherGoodsType: '',
 			otherGoodsTypeFocus: false,
-			goodsVisible: false,
 			regionErrorTip: false,
 
 			/**
@@ -1008,7 +1007,7 @@ export default {
 				return false;
 			}
 
-			editOrder({
+			editMiniOrder({
 				request: JSON.stringify({
 					id: address.id,
 					sendMan: address.sendMan,
@@ -1024,9 +1023,11 @@ export default {
 					recCounty: address.recCounty,
 					recAddress: address.recAddress,
 					goodsType: address.title,
-					remark: address.buyerMessage,
+					remark: address.sellerMessage,
 					weight: address.weight,
-					collectionMoney: address.collectionMoney
+					collectionMoney: address.collectionMoney,
+					freightMoney: address.freightMoney,
+					topayMoney: address.topayMoney
 				})
 			}).then(res => {
 				if (res.status) {
