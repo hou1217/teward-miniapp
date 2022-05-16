@@ -64,7 +64,8 @@ export default {
 			active: 0,
 			templateList: [],
 			imageList: [],
-			from: ''
+			from: '',
+			show: true,
         };
     }
     /**
@@ -86,7 +87,13 @@ export default {
      * 生命周期函数--监听页面显示
      */
     onShow: function () {
-		this.getTemplate()
+		console.log(this.show)
+		if (this.show) {
+			this.getTemplate()
+		} else {
+			this.show = true
+		}
+		
 	},
     methods: {
 		goEdit(item) {
@@ -95,20 +102,30 @@ export default {
 			});
 		},
 		previewImage(image) {
+			let that = this
 			uni.previewImage({
 				current: image,
 				indicator: 'default',
-				urls: this.imageList
+				urls: this.imageList,
+				success: function(data) {
+					that.show = false
+				},
+				fail: function(err) {
+					console.log(err.errMsg);
+				},
+				complete: function(e) {
+					console.log(e);
+				}
 			})
 		},
 		choiceTab(item, index) {
+			app.globalData.store.dispatch('setState', {
+			    printTemplate: {
+					sheetMode: this.templateArray[index].sheetMode,
+					sheetModeChinese: this.templateArray[index].sheetModeChinese,
+				}
+			});
 			if (this.from === 'print') {
-				app.globalData.store.dispatch('setState', {
-				    printTemplate: {
-						sheetMode: this.templateArray[index].sheetMode,
-						sheetModeChinese: this.templateArray[index].sheetModeChinese,
-					}
-				});
 				let lastPage = getCurrentPages()[getCurrentPages().length - 2];
 				lastPage.setData({
 				    refreshFlag: true

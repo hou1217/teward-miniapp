@@ -509,7 +509,7 @@ import vanPopup from '../../../components/popup/index';
 const utils = require('../../../utils/util');
 
 import {
-	selectPayOrderList,
+	selectOrderList,
 	GetProtocolDetailsByUser,
 	zztOrderNumberBatWithIncrements,
 	getUserElectrialInfoMini,
@@ -1956,7 +1956,7 @@ export default {
 			console.log(this.print);
 			console.log(this.printAll);
 			try {
-				const res = await selectPayOrderList(param);
+				const res = await selectOrderList(param);
 
 				if (res.status) {
 					let array = res.result.billMiniDtoList;

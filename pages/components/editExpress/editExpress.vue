@@ -97,10 +97,9 @@
 						<text v-if="address.recAddress || addressLabel" class="float-label">详细地址</text>
 						<input
 							placeholder="详细地址"
-							:value="address.recAddress"
+							v-model.trim="address.recAddress"
 							maxlength="50"
 							placeholder-class="input-place-holder"
-							@input="listenAddress"
 							type="text"
 							confirm-type="done"
 						/>
@@ -113,8 +112,8 @@
 			<view class="remark-box">
 				<view class="info" @tap.stop.prevent="showGoods">
 					<text class="label">物品信息及增值服务</text>
-					<text class="service name ellipsis-1">
-						{{ '1件' }} {{ address.weight / 1000 + 'kg' }} {{ address.title }} {{ address.daishouMoney ? '代收' + address.daishouMoney + '元' : '' }} {{ address.baojiaMoney ? '保价' + address.baojiaMoney + '元' : '' }} {{ address.daofuMoney ? '到付' + address.daofuMoney + '元' : '' }}
+					<text class="service name">
+						{{ '1件' }} {{ address.weight / 1000 + 'kg' }} {{ address.title }} {{ address.collectionMoney ? '代收' + address.collectionMoney + '元' : '' }} {{ address.freightMoney ? '保价' + address.freightMoney + '元' : '' }} {{ address.topayMoney ? '到付' + address.topayMoney + '元' : '' }}
 					</text>
 					<i-icon type="enter" :size="40" color="#999" style="display: flex" />
 				</view>
@@ -224,9 +223,9 @@
 									<uni-icons type="right" color="#999999" size="15"></uni-icons>
 								</view>
 							</view>
-							<view class="increment-column-tips" v-if="daishouMoney">代收货款与到付不能同时存在</view>
+							<view class="increment-column-tips" v-if="daofuMoney">代收货款与到付不能同时存在</view>
 						</view>
-						<view class="increment-column" v-if="daishouMoney" @tap.stop="showPop('daofu')">
+						<view class="increment-column" v-if="daofuMoney" @tap.stop="showPop('daofu')">
 							<view class="increment-column-info">
 								<view class="increment-column-left">到付</view>
 								<view class="increment-column-right">
@@ -431,7 +430,8 @@ export default {
 			daishouMoney: '',
 			baojiaMoney: '',
 			daofuMoney: '',
-			money: ''
+			money: '',
+			incrementVisible: false
 		};
 	},
 	/**
@@ -448,13 +448,9 @@ export default {
 		let currPage = pages[pages.length - 1];
 		if (currPage.data.address == undefined || currPage.data.address == '') {
 		} else {
-			// console.log(this.address)
-			this.$nextTick(() => {
-				// this.$set(this, 'address', currPage.data.address)
-				this.address = currPage.data.address;
-				this.changeAddress = currPage.data.address;
-				console.log(this.address);
-			});
+			this.address = currPage.data.address;
+			this.changeAddress = currPage.data.address;
+			console.log(this.address);
 		}
 	},
 	methods: {
@@ -746,6 +742,9 @@ export default {
 				currentGoodsType: currentGoodsType,
 				goodsVisible: true
 			});
+			console.log(this.daishouMoney)
+			console.log(this.baojiaMoney)
+			console.log(this.daofuMoney)
 		},
 
 		// 关闭物品信息弹窗

@@ -2142,3 +2142,13 @@ export const editMiniOrder = (params) => {
         '1'
     );
 };
+// 小程序订单列表
+export const selectOrderList = (params) => {
+    return invokeAuthenticate(
+        `${baseUrl}/selectOrderList`,
+        {
+            data: params
+        },
+        '1'
+    );
+};

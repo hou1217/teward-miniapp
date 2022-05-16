@@ -556,10 +556,10 @@ export default {
             // 打印详情页面点击再寄一单进入该页面
             const info = JSON.parse(options.info); // 订单唯一标识符
 
-            const tid = info.tid; // 订单所在店铺的唯一标识符
+            const id = info.id; // 订单所在店铺的唯一标识符
 
             const shopId = info.shopId;
-            this.getOrderInfo(tid, shopId);
+            this.getOrderInfo(id, shopId);
         } else {
             // 上次用户使用的蓝牙打印机信息
             app.globalData.store.dispatch('setState', {
