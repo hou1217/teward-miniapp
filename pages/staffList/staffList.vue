@@ -315,7 +315,7 @@ export default {
                     );
                     app.globalData.query = {};
                     uni.navigateTo({
-                        url: `../applyAgreement/applyAgreement?staffCode=${staffCode}`
+                        url: `/pagesPackage/applyAgreement/applyAgreement?staffCode=${staffCode}`
                     });
                 }
             });
@@ -341,7 +341,7 @@ export default {
 
             if (this.staffList[index].status == 4) {
                 uni.navigateTo({
-                    url: `../applyAgreement/applyAgreement?staffCode=${this.staffList[index].staffCode}`
+                    url: `/pagesPackage/applyAgreement/applyAgreement?staffCode=${this.staffList[index].staffCode}`
                 });
             } else {
                 uni.navigateTo({

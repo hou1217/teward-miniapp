@@ -964,7 +964,7 @@ export default {
                     app.globalData.query = {}; // 跳转到“申请协议关系”页面
 
                     uni.navigateTo({
-                        url: `/pages/applyAgreement/applyAgreement?staffCode=${staffCode}`
+                        url: `/pagesPackage/applyAgreement/applyAgreement?staffCode=${staffCode}`
                     });
                 }
             });

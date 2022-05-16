@@ -751,7 +751,7 @@ export default {
                     );
                     app.globalData.query = {};
                     uni.navigateTo({
-                        url: `/pages/applyAgreement/applyAgreement?staffCode=${staffCode}`
+                        url: `/pagesPackage/applyAgreement/applyAgreement?staffCode=${staffCode}`
                     });
                 }
             });

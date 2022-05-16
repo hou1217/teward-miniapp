@@ -124,20 +124,6 @@
 			}
 		},
 		{
-			"path": "pages/applyAgreement/applyAgreement",
-			"style": {
-				"navigationBarTitleText": "申请协议关系",
-				"enablePullDownRefresh": false
-			}
-		},
-		{
-			"path": "pages/applyAgreement/doc/doc",
-			"style": {
-				"navigationBarTitleText": "《中通电子面单服务协议》",
-				"enablePullDownRefresh": false
-			}
-		},
-		{
 			"path": "pages/staffList/staffList",
 			"style": {
 				"navigationBarTitleText": "协议快递员"
@@ -455,6 +441,20 @@
 	"subPackages": [{
 		"root": "pagesPackage",
 		"pages": [
+			{
+				"path": "applyAgreement/doc/doc",
+				"style": {
+					"navigationBarTitleText": "《中通电子面单服务协议》",
+					"enablePullDownRefresh": false
+				}
+			},
+			{
+				"path": "applyAgreement/applyAgreement",
+				"style": {
+					"navigationBarTitleText": "申请协议关系",
+					"enablePullDownRefresh": false
+				}
+			},
 			{
 			"path": "editTemplate/editTemplate",
 			"style": {

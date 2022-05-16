@@ -943,7 +943,7 @@ export default {
 								);
 								app.globalData.query = {};
 								uni.navigateTo({
-									url: `/pages/applyAgreement/applyAgreement?staffCode=${item.expressCode}&from=realName`
+									url: `/pagesPackage/applyAgreement/applyAgreement?staffCode=${item.expressCode}&from=realName`
 								});
 							} else if (res.cancel) {
 							}
@@ -1672,7 +1672,7 @@ export default {
 								);
 								app.globalData.query = {};
 								uni.navigateTo({
-									url: `/pages/applyAgreement/applyAgreement?staffCode=${arr[0].empCode}&from=realName`
+									url: `/pagesPackage/applyAgreement/applyAgreement?staffCode=${arr[0].empCode}&from=realName`
 								});
 							} else if (res.cancel) {
 							}
@@ -2652,7 +2652,7 @@ export default {
 	display: flex;
 	align-items: center;
 	justify-content: space-between;
-	margin: 20rpx 30rpx;
+	margin: 20rpx 30rpx 0 30rpx;
 	.express_billcode-left {
 		display: flex;
 		align-items: center;

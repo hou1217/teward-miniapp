@@ -554,7 +554,7 @@ export default {
             }
 
             uni.navigateTo({
-                url: `../staffDetail/staffDetail?staffCode=${encodeURIComponent(this.staffCode)}&staffName=${encodeURIComponent(this.staffName)}&staffMobile=${encodeURIComponent(
+                url: `/pages/staffDetail/staffDetail?staffCode=${encodeURIComponent(this.staffCode)}&staffName=${encodeURIComponent(this.staffName)}&staffMobile=${encodeURIComponent(
                     this.staffMobile
                 )}&staffSiteName=${encodeURIComponent(this.staffSiteName)}`
             });

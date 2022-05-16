@@ -512,19 +512,32 @@ export default {
 			//     });
 			//     return;
 			// }
-
-			let param = {
-				orderIds: JSON.stringify(orderIds),
+			const request = JSON.stringify({
+				orderIds: orderIds,
 				payType: eface.payType ? eface.payType.toString() : '3',
 				expressNo: eface.expressNo || 'ZTO',
-				appreciationParmInfos: app.globalData.store.getters.userLastPrinter.flag == 2 ? JSON.stringify(appreciationList) : '',
-				tbSheetInfo: eface.type === 'cainiao' ? JSON.stringify(eface) : '',
+				appreciationParmInfos: app.globalData.store.getters.userLastPrinter.flag == 2 ? appreciationList : '',
+				tbSheetInfo: eface.type === 'cainiao' ? eface : '',
 				staffCode: eface.type === 'xie' ? eface.staffCode : '',
 				offLineSheetId: eface.type === 'pu' ? eface.companyId : eface.type === 'cainiao' ? eface.id : '',
 				eOrderType: eface.type === 'pu' ? 1 : eface.type === 'cainiao' ? 2 : eface.type === 'xie' ? 4 : '',
-				shareId: eface.shareId || null
-			};
-			const res = await getBillCodeAhead(param);
+				shareId: eface.shareId || null,
+				version: '4'
+			});
+			// let param = {
+			// 	orderIds: JSON.stringify(orderIds),
+			// 	payType: eface.payType ? eface.payType.toString() : '3',
+			// 	expressNo: eface.expressNo || 'ZTO',
+			// 	appreciationParmInfos: app.globalData.store.getters.userLastPrinter.flag == 2 ? JSON.stringify(appreciationList) : '',
+			// 	tbSheetInfo: eface.type === 'cainiao' ? JSON.stringify(eface) : '',
+			// 	staffCode: eface.type === 'xie' ? eface.staffCode : '',
+			// 	offLineSheetId: eface.type === 'pu' ? eface.companyId : eface.type === 'cainiao' ? eface.id : '',
+			// 	eOrderType: eface.type === 'pu' ? 1 : eface.type === 'cainiao' ? 2 : eface.type === 'xie' ? 4 : '',
+			// 	shareId: eface.shareId || null
+			// };
+			const res = await getMailNo({
+				request: request
+			});
 			uni.hideLoading()
 			this.efaceShow = false;
 			if (res.status) {
@@ -555,7 +568,7 @@ export default {
 								);
 								app.globalData.query = {};
 								uni.navigateTo({
-									url: `/pages/applyAgreement/applyAgreement?staffCode=${item.expressCode}&from=realName`
+									url: `/pagesPackage/applyAgreement/applyAgreement?staffCode=${item.expressCode}&from=realName`
 								});
 							} else if (res.cancel) {
 							}
@@ -961,7 +974,7 @@ export default {
 										);
 										app.globalData.query = {};
 										uni.navigateTo({
-											url: `/pages/applyAgreement/applyAgreement?staffCode=${courierConfig.staffCode}&from=realName`
+											url: `/pagesPackage/applyAgreement/applyAgreement?staffCode=${courierConfig.staffCode}&from=realName`
 										});
 									} else if (res.cancel) {
 									}
@@ -1285,7 +1298,7 @@ export default {
 									);
 									app.globalData.query = {};
 									uni.navigateTo({
-										url: `/pages/applyAgreement/applyAgreement?staffCode=${item.expressCode}&from=realName`
+										url: `/pagesPackage/applyAgreement/applyAgreement?staffCode=${item.expressCode}&from=realName`
 									});
 								} else if (res.cancel) {
 								}
@@ -1358,7 +1371,7 @@ export default {
 									);
 									app.globalData.query = {};
 									uni.navigateTo({
-										url: `/pages/applyAgreement/applyAgreement?staffCode=${item.staffCode}&from=realName`
+										url: `/pagesPackage/applyAgreement/applyAgreement?staffCode=${item.staffCode}&from=realName`
 									});
 								} else if (res.cancel) {
 								}

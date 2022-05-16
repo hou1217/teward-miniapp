@@ -307,7 +307,7 @@ export default {
                 ])
             );
             uni.redirectTo({
-                url: `../applyAgreement/applyAgreement?staffCode=${this.staffCode}&again=true`
+                url: `pagesPackage/applyAgreement/applyAgreement?staffCode=${this.staffCode}&again=true`
             });
         },
 
