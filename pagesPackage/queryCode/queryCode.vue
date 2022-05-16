@@ -2,7 +2,7 @@
     <block>
         <!-- pages/deployFunctions/queryOrderNum.wxml -->
         <view class="container">
-			<image mode="widthFix" src="/pagesPackage/static/image/queryCode.png" class="dimensionCode"></image>
+			<image src="/pagesPackage/static/image/queryCode.png" class="dimensionCode"></image>
 			<view class="useHelp" @tap="toUseHelp">
 			     <view class="ico">?</view>
 			     <text class="helpText">查件码使用帮助</text>
@@ -137,6 +137,7 @@ export default {
 /*@import "../../style/guide.css";*/
 
 .container {
+	min-height: 100vh;
     color: black;
     width: 100%;
 	background-color: #DCECFF;
@@ -162,6 +163,7 @@ export default {
 }
 .dimensionCode {
     width: 100%;
+	height: 1050rpx;
 }
 .setPersionMes {
     width: 630rpx;
@@ -189,6 +191,8 @@ export default {
     width: 260rpx;
     border-radius: 12rpx;
 	margin: 0;
+	height: 80rpx;
+	line-height: 80rpx;
 }
 .saveImage {
     border: 2rpx solid #0187F8;
@@ -205,7 +209,7 @@ export default {
 }
 
 .useHelp {
-    padding: 0 0 61rpx;
+    padding: 0 0 20rpx;
     display: flex;
     justify-content: center;
     align-items: center;

@@ -224,7 +224,7 @@
 								</view>
 								<view class="increment-info" v-if="index === selectEface">
 									<view class="increment-info-title">增值服务</view>
-									<view class="increment-list" >
+									<view class="increment-list" v-if="isPlateForm">
 										<view v-for="(item3, index3) in item.segmentInfo.serviceInfos" :key="index3">
 											<view class="increment-column" v-if="item3.serviceType === 12" @tap.stop="showPop('daishou', item3)">
 												<view class="increment-column-info" >
@@ -279,12 +279,13 @@
 									</view>
 								</view>
 							</view>
-							<view class="bottom-btn-box">
-								<button v-if="getEface" class="next-button" type="primary" @tap="submitGetEface">确认</button>
-								<button v-else class="next-button" type="primary" @tap="goNext">下一步</button>
-							</view>
+
 						</radio-group>
 					</view>
+				</view>
+				<view class="bottom-btn-box">
+					<button v-if="getEface" class="next-button" type="primary" @tap="submitGetEface">确认</button>
+					<button v-else class="next-button" type="primary" @tap="goNext">下一步</button>
 				</view>
 			</view>
 		</van-popup>
@@ -359,7 +360,7 @@
 				</view>
 				<view class="bottom-print-btn-box">
 					<button class="print-pre-button" type="default" plain="true" @tap="goPreview">上一步</button>
-					<button class="print-button" type="primary" @tap="handleSurePrintOrder">立即打印</button>
+					<button class="print-button" type="primary" @tap="handleBatchPrintOrder">立即打印</button>
 				</view>
 			</view>
 		</van-popup>
@@ -783,6 +784,12 @@ export default {
 		this.state = app.globalData.store.getters
 	},
 	methods: {
+		closePrintShow() {
+			this.nowPrintShow = false
+		},
+		handleBatchPrintOrder() {
+			this.executePrint(false);
+		},
 		handleSureReprintOrder(e) {
 			this.efaceList = e.detail.efaceList
 			this.selectEface = e.detail.selectEface
@@ -816,8 +823,8 @@ export default {
 		        url: `/pagesPackage/center/page/printerManagement/printerManagement?from=newOrder`
 		    });
 		},
-		async showGetEface(item, type) {
-			
+		async showGetEface(item, index) {
+			this.selectIndex = index
 			uni.showLoading()
 			const res = await getUserElectrialInfoMini({})
 			uni.hideLoading();
@@ -854,7 +861,7 @@ export default {
 				}
 				this.getEface = true;
 				this.efaceShow = true;
-				if (this.lists[this.selectIndex].plateFormID !== 'LocalOffline') {
+				if (this.lists[index].plateFormID !== '线下订单') {
 					this.isPlateForm = true;
 				} else {
 					this.isPlateForm = false;
@@ -897,11 +904,11 @@ export default {
 			// }
 
 			let param = {
-				orderIds: orderIds,
+				orderIds: JSON.stringify(orderIds),
 				expressNo: eface.expressNo || 'ZTO',
-				privacyList: privacyList,
-				appreciationParmInfos: app.globalData.store.getters.userLastPrinter.flag == 2 ? appreciationList : '',
-				tbSheetInfo: eface.type === 'cainiao' ? eface : '',
+				privacyList: JSON.stringify(privacyList),
+				appreciationParmInfos: app.globalData.store.getters.userLastPrinter.flag == 2 ? JSON.stringify(appreciationList) : '',
+				tbSheetInfo: eface.type === 'cainiao' ? JSON.stringify(eface) : '',
 				staffCode: eface.type === 'xie' ? eface.staffCode : '',
 				offLineSheetId: eface.type === 'pu' ? eface.companyId : eface.type === 'cainiao' ? eface.id : '',
 				eOrderType: eface.type === 'pu' ? 1 : eface.type === 'cainiao' ? 2 : eface.type === 'xie' ? 4 : '',
@@ -1064,6 +1071,7 @@ export default {
 		incrementPrivatyChange(e, item, index) {
 			this.$nextTick(() => {
 				this.$set(item, 'checked', e.detail.value);
+				this.privateList[index] = item;
 				console.log(this.privateList);
 			});
 		},
@@ -1428,31 +1436,75 @@ export default {
 				});
 				return;
 			}
-			const res = await checkPrintOrderMini({
-				orderList: ids
-			})
-			if (res.status) {
+			uni.showLoading()
+			// const res = await checkPrintOrderMini({
+			// 	orderList: JSON.stringify(ids)
+			// })
+			// if (res.status) {
 				
-			} else {
-				uni.showModal({
-					title: '提示',
-					content: res.message,
-					showCancel: false,
-					cancelColor: '#333333',
-					confirmColor: '#3B95FA'
-				});
-				return;
-			}
-			if (plate.length === 1) {
-				if (plate[0] === '线下订单') {
-					this.isPlateForm = false;
+			// } else {
+			// 	uni.showModal({
+			// 		title: '提示',
+			// 		content: res.message,
+			// 		showCancel: false,
+			// 		cancelColor: '#333333',
+			// 		confirmColor: '#3B95FA'
+			// 	});
+			// 	return;
+			// }
+			try {
+				const res = await getUserElectrialInfoMini({});
+				uni.hideLoading()
+				if (res.status) {
+					const offlineSheetInfoList = res.result.offlineSheetInfoList.map(item => {
+						return { ...item, type: 'pu' };
+					});
+					const customerProtocolInfos = res.result.customerProtocolInfos.map(item => {
+						return { ...item, type: 'xie' };
+					});
+					const taoBaoSheetInfoResponse = res.result.taoBaoSheetInfoResponse.taoBaoSheetInfo4PrintVOS.map(item => {
+						return { ...item, type: 'cainiao' };
+					});
+					const efaceList = [...offlineSheetInfoList, ...customerProtocolInfos, ...taoBaoSheetInfoResponse];
+					this.courierList = [...res.result.customerProtocolInfos];
+					if (efaceList.length === 0) {
+						uni.showModal({
+							title: '提示',
+							content: '您还没有添加电子面单',
+							confirmText: '去添加',
+							success: res => {
+								if (res.confirm) {
+									uni.navigateTo({
+										url: '/pagesPackage/center/page/eFaceAccount/eFaceAccount'
+									});
+								}
+							}
+						});
+						return;
+					}
+					this.efaceList = efaceList;
+					if (plate.length === 1) {
+						if (plate[0] === '线下订单') {
+							this.isPlateForm = false;
+						} else {
+							this.isPlateForm = true;
+						}
+					} else if (plate.lenth > 1) {
+						this.isPlateForm = true;
+					}
+					this.efaceShow = true
 				} else {
-					this.isPlateForm = true;
+					uni.showToast({
+						title: res.message,
+						icon: 'none',
+						mask: true
+					});
 				}
-			} else if (plate.lenth > 1) {
-				this.isPlateForm = true;
+			} catch (e) {
+				uni.hideLoading()
+				console.warn('获取面单', e);
 			}
-			this.efaceShow = true
+			
 			// app.mtj.trackEvent('print_directly');
 			// const index = parseInt(e.currentTarget.dataset.ind);
 			// // const item = this.lists[index];
@@ -1542,9 +1594,9 @@ export default {
 			}
 
 			const res = await zztOrderNumberBatWithIncrements({
-				orders: {
+				orders: JSON.stringify({
 					orderNumbersVO: arr
-				}
+				})
 			});
 
 			if (res.status) {
@@ -1662,7 +1714,7 @@ export default {
 						payType: courierConfig.payType ? courierConfig.payType.toString() : '3',
 						empCode: courierConfig.staffCode,
 						staffName: courierConfig.staffName,
-						appreciationParmInfos: appreciationList,
+						appreciationParmInfos: JSON.stringify(appreciationList),
 						status: '0'
 					});
 				} else {
@@ -2405,6 +2457,8 @@ export default {
 	}
 	.courier-box {
 		padding-bottom: 20rpx;
+		height: 500rpx;
+		overflow-y: auto;
 		.courier-list {
 			.increment-info {
 				.increment-info-column {

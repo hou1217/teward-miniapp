@@ -514,7 +514,7 @@ export default {
 			// }
 
 			let param = {
-				orderIds: orderIds,
+				orderIds: JSON.stringify(orderIds),
 				payType: eface.payType ? eface.payType.toString() : '3',
 				expressNo: eface.expressNo || 'ZTO',
 				appreciationParmInfos: app.globalData.store.getters.userLastPrinter.flag == 2 ? JSON.stringify(appreciationList) : '',

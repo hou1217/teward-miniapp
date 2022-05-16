@@ -267,10 +267,6 @@ export default {
             } // 获取用户设置的面单模版
 
            const privacyList = this.privateList.filter(item => { return item.checked }).map(item => item.value)
-
-           // 获取面单模版
-           const printTemplate = uni.getStorageSync('printTemplate');
-
             if (app.globalData.store.getters.userLastPrinter.flag == 0) {
                 const connectedDevices = await new BleUtil().getConnectedBluetoothDevices({
                     services: [app.globalData.store.getters.userLastPrinter.serviceId]
@@ -287,10 +283,10 @@ export default {
 			if (this.repeat) {
 				param = {
 					orderIds: JSON.stringify(orderIds),
-					sheetMode: printTemplate ? printTemplate.sheetMode : 'PRINT_SHEET',
+					sheetMode: app.globalData.store.getters.printTemplate ? app.globalData.store.getters.printTemplate.sheetMode : 'PRINT_SHEET',
 					privacyList: JSON.stringify(privacyList),
 					deviceId: app.globalData.store.getters.userLastPrinter.flag == 0 ? null : app.globalData.store.getters.userLastPrinter.deviceId,
-					pFlag: app.globalData.store.getters.userLastPrinter.flag === 2 ? 2 : 1,
+					pFlag: app.globalData.store.getters.userLastPrinter.flag === 2 ? 3 : app.globalData.store.getters.userLastPrinter.flag === 1 ? 2 : 0,
 					qrcodeId: app.globalData.store.getters.userLastPrinter.flag == 2 ? app.globalData.store.getters.userLastPrinter.qrcodeId : '',
 					userNickName: app.globalData.store.getters.userName,
 					printerName: app.globalData.store.getters.userLastPrinter.name || app.globalData.store.getters.userLastPrinter.deviceLabel || null
@@ -301,7 +297,7 @@ export default {
 				param = {
 					orderIds: JSON.stringify(orderIds),
 					expressNo: eface.expressNo || 'ZTO',
-					sheetMode: printTemplate ? printTemplate.sheetMode : 'PRINT_SHEET',
+					sheetMode: app.globalData.store.getters.printTemplate ? app.globalData.store.getters.printTemplate.sheetMode : 'PRINT_SHEET',
 					privacyList: JSON.stringify(privacyList),
 					appreciationParmInfos: app.globalData.store.getters.userLastPrinter.flag == 2 ? JSON.stringify(appreciationList) : '',
 					tbSheetInfo: eface.type === "cainiao" ? JSON.stringify(eface) : '',
@@ -309,11 +305,12 @@ export default {
 					offLineSheetId: eface.type === "pu" ? eface.companyId : eface.type === "cainiao" ? eface.id : '',
 					eOrderType: eface.type === "pu" ? 1 : eface.type === "cainiao" ? 2 : eface.type === "xie" ? 4 : '',
 					deviceId: app.globalData.store.getters.userLastPrinter.flag == 0 ? null : app.globalData.store.getters.userLastPrinter.deviceId,
-					pFlag: app.globalData.store.getters.userLastPrinter.flag === 2 ? 2 : 1,
+					pFlag: app.globalData.store.getters.userLastPrinter.flag === 2 ? 3 : app.globalData.store.getters.userLastPrinter.flag === 1 ? 2 : 0,
 					qrcodeId: app.globalData.store.getters.userLastPrinter.flag == 2 ? app.globalData.store.getters.userLastPrinter.qrcodeId : '',
 					userNickName: app.globalData.store.getters.userName,
 					printerName: app.globalData.store.getters.userLastPrinter.name || app.globalData.store.getters.userLastPrinter.deviceLabel || null,
-					shareId: eface.shareId || null
+					shareId: eface.shareId || null,
+					version: '4'
 				}
 			}
             // let param = {

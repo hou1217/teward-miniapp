@@ -527,7 +527,7 @@ export default {
 		getOrderDetail: async function(list) {
 			try {
 				const res = await selectOrderInfoV2({
-					id: list.tid,
+					id: list.id,
 					shopId: list.shopId
 				});
 

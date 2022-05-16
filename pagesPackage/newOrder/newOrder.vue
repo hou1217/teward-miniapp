@@ -841,10 +841,8 @@ export default {
 			this.state = this.$store.getters
 			this.getEfaceList()
             this.handleCopyShow();
-            const printTemplate = uni.getStorageSync('printTemplate');
             this.setData({
-                canSubmit: this.validateOrderInfo(),
-                printTemplate: printTemplate ? printTemplate : {sheetModeChinese : '76*130 一联单'}
+                canSubmit: this.validateOrderInfo()
             });
         },
 
@@ -1372,8 +1370,6 @@ export default {
 			const privacyList = this.privateList.filter(item => { return item.checked }).map(item => item.value)
             const eface = this.efaceList[this.selectEface]
 			const appreciationList = this.efaceList[this.selectEface].segmentInfo.serviceInfos.filter(item => { return item.isSelected })
-			// 获取面单模版
-			const printTemplate = uni.getStorageSync('printTemplate');
             // const printTemplate = await userSettingTemplage.getTemplate();
             // const that = this;
             // console.log('printTemplate: --- ', printTemplate); // 如果接口加载失败并且用户没有选择电子面单的情况下，电子面单类型是未知的
@@ -1393,7 +1389,7 @@ export default {
             let param = {
                 orderIds: JSON.stringify(orderIds),
                 expressNo: eface.expressNo || 'ZTO',
-				sheetMode: printTemplate ? printTemplate.sheetMode : 'PRINT_SHEET',
+				sheetMode: app.globalData.store.getters.printTemplate ? app.globalData.store.getters.printTemplate.sheetMode : 'PRINT_SHEET',
 				privacyList: JSON.stringify(privacyList),
 				appreciationParmInfos: app.globalData.store.getters.userLastPrinter.flag == 2 ? JSON.stringify(appreciationList) : '',
 				tbSheetInfo: eface.type === "cainiao" ? JSON.stringify(eface) : '',
@@ -1401,11 +1397,12 @@ export default {
 				offLineSheetId: eface.type === "pu" ? eface.companyId : eface.type === "cainiao" ? eface.id : '',
 				eOrderType: eface.type === "pu" ? 1 : eface.type === "cainiao" ? 2 : eface.type === "xie" ? 4 : '',
                 deviceId: app.globalData.store.getters.userLastPrinter.flag == 0 ? null : app.globalData.store.getters.userLastPrinter.deviceId,
-                pFlag: app.globalData.store.getters.userLastPrinter.flag === 2 ? 2 : 1,
+                pFlag: app.globalData.store.getters.userLastPrinter.flag === 2 ? 3 : app.globalData.store.getters.userLastPrinter.flag === 1 ? 2 : 0,
                 qrcodeId: app.globalData.store.getters.userLastPrinter.flag == 2 ? app.globalData.store.getters.userLastPrinter.qrcodeId : '',
                 userNickName: app.globalData.store.getters.userName,
                 printerName: app.globalData.store.getters.userLastPrinter.name || app.globalData.store.getters.userLastPrinter.deviceLabel || null,
-                shareId: eface.shareId || null
+                shareId: eface.shareId || null,
+				version: '4'
             }; // flag为‘0’标识蓝牙打印机，否则为云打印
             // 如果是云打印，把数据提交给后端，后端返回结果，整个打印流程就结束了
             // 如果是蓝牙打印，前端把打印数据发送给服务端，服务端生成相应的CPCL指令，前端根据指令调用打印机打印
@@ -2328,7 +2325,7 @@ export default {
         getOrderInfo: async function (tid, shopId) {
             try {
                 const res = await selectOrderInfoV2({
-                    id: tid,
+                    id: id,
                     shopId: shopId
                 });
                 if (res.status) {
