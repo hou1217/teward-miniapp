@@ -377,7 +377,7 @@ export default {
 					offLineSheetId: eface.type === "pu" ? eface.companyId : eface.type === "cainiao" ? eface.id : '',
 					eOrderType: eface.type === "pu" ? 1 : eface.type === "cainiao" ? 2 : eface.type === "xie" ? 4 : '',
 					deviceId: app.globalData.store.getters.userLastPrinter.flag == 0 ? null : app.globalData.store.getters.userLastPrinter.deviceId,
-					pFlag: app.globalData.store.getters.userLastPrinter.flag === 2 ? 2 : 1,
+					pFlag: app.globalData.store.getters.userLastPrinter.flag,
 					qrcodeId: app.globalData.store.getters.userLastPrinter.flag == 2 ? app.globalData.store.getters.userLastPrinter.qrcodeId : '',
 					userNickName: app.globalData.store.getters.userName,
 					printerName: app.globalData.store.getters.userLastPrinter.name || app.globalData.store.getters.userLastPrinter.deviceLabel || null,
