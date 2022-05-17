@@ -92,7 +92,7 @@
 								item.agentStatus !== 3 &&
 								item.agentStatus !== 10
 						"
-						@tap="showGetEface(item, true)"
+						@tap="showGetEface(item, index)"
 					>
 						获取面单
 					</button>
@@ -383,7 +383,7 @@
 								<view v-for="(item, index) in courierList" :key="item.staffCode">
 									<view class="courier-column">
 										<view class="courier-column-left">
-											<image class="courier-iamge" src="/pages/static/image/tx@2x.png"></image>
+											<image class="courier-iamge" src="/static/images/tx@2x.png"></image>
 											<view class="courier-info">
 												<view class="courier-name">{{ item.staffName }}</view>
 												<view class="courier-id">{{ item.staffCode }}</view>
@@ -395,7 +395,7 @@
 									</view>
 									<view class="increment-info" v-if="index === selectCourier">
 										<view class="increment-info-title">增值服务</view>
-										<view class="increment-list" >
+										<view class="increment-list" v-if="isPlateForm">
 											<view v-for="(item3, index3) in item.segmentInfo.serviceInfos" :key="index3">
 												<view class="increment-column" v-if="item3.serviceType === 12" @tap.stop="showPop('daishou', item3)">
 													<view class="increment-column-info" >
@@ -454,7 +454,7 @@
 						</view>
 					</scroll-view>
 				</view>
-				<view class="bottom-btn-box"><button class="bottom-button" type="primary" @tap="onSelectedCourierlist">确认</button></view>
+				<view class="bottom-btn-box"><button class="bottom-button" type="primary" @tap="isSelectSubmitCourier">确认</button></view>
 			</view>
 		</van-popup>
 
@@ -1380,6 +1380,11 @@ export default {
 			const index = parseInt(e.currentTarget.dataset.ind);
 
 			if (index || index === 0) {
+				if (this.lists[index].plateFormID !== '线下订单') {
+					this.isPlateForm = true;
+				} else {
+					this.isPlateForm = false;
+				}
 				this.setData({
 					isDirectSubmitCourier: true,
 					courierIndex: index
@@ -1405,6 +1410,7 @@ export default {
 		},
 		singlePrint(e) {
 			const index = parseInt(e.currentTarget.dataset.ind);
+			this.selectIndex = index
 			this.printOrder(true, index)
 		},
 		// item直接打印
@@ -1601,14 +1607,14 @@ export default {
 					confirmColor: '#3B95FA'
 				});
 			}
-
+			uni.showLoading()
 			const res = await zztOrderNumberBat({
 				orders: JSON.stringify({
 					orderNumbersVO: arr
 				}),
 				version: '3'
 			});
-
+			uni.hideLoading()
 			if (res.status) {
 				let errMessage = '订单提交成功' + res.result.successCount + '条，失败' + res.result.failCount + '条';
 				let params = {
@@ -1702,7 +1708,7 @@ export default {
 		},
 
 		// 选择快递员
-		onSelectedCourierlist: function(e) {
+		isSelectSubmitCourier: function(e) {
 			this.closeCourier();
 
 			try {
@@ -1885,14 +1891,14 @@ export default {
 						return false;
 					}
 
-					const courierlist = [];
-					res.result.customerProtocolInfos.map((item, index) => {
-						if (item.status === 1) {
-							courierlist.push(item);
-						}
-					});
+					// const courierlist = [];
+					// res.result.customerProtocolInfos.map((item, index) => {
+					// 	if (item.status === 1) {
+					// 		courierlist.push(item);
+					// 	}
+					// });
 					this.setData({
-						courierlist: courierlist
+						courierList: res.result.customerProtocolInfos
 					});
 					return true;
 				}
@@ -2582,7 +2588,7 @@ export default {
 }
 
 .print_send_box {
-	padding-left: 0;
+	padding-left: 30rpx;
 }
 
 .icon-box1 {

@@ -431,7 +431,8 @@ export default {
 			baojiaMoney: '',
 			daofuMoney: '',
 			money: '',
-			incrementVisible: false
+			incrementVisible: false,
+			type: ''
 		};
 	},
 	/**

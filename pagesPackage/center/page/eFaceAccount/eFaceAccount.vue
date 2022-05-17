@@ -59,8 +59,9 @@
 						<view class="account-content-info">
 							<image class="account-icon" :src="expressList[item.expressCode]"></image>
 							<view class="account-content">
-								<view class="account-company" v-if="item.sheetType === 0">{{item.expressName}}·{{item.electronicName}}</view>
-								<view class="account-company" v-if="item.sheetType === 1">{{item.expressName}}·{{item.siteName}}</view>
+								<view class="account-company">{{item.expressName}}</view>
+<!-- 								<view class="account-company" v-if="item.sheetType === 0">{{item.expressName}}·{{item.electronicName}}</view>
+								<view class="account-company" v-if="item.sheetType === 1">{{item.expressName}}·{{item.siteName}}</view> -->
 								<view class="account-detail">
 									<view class="account-companyId">账号：{{item.shareSheetAccount || '无'}}</view>
 									<view class="account-count">余额：{{item.sheetCount || 0}}</view>

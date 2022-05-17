@@ -44,10 +44,10 @@
                 <text class="label">重量：</text>
                 <text class="addr">{{ orderInfo.weight ? orderInfo.weight / 1000 + 'kg' : '' }}</text>
             </view>
-            <view v-if="orderInfo.collectionMoney">
+<!--            <view v-if="orderInfo.collectionMoney">
                 <text class="label">代收金额：</text>
                 <text class="addr">{{ orderInfo.collectionMoney ? orderInfo.collectionMoney + '元' : '' }}</text>
-            </view>
+            </view> -->
             <view>
                 <text class="label">卖家备注：</text>
                 <text class="addr">{{ orderInfo.sellerMessage ? orderInfo.sellerMessage : '' }}</text>
@@ -94,15 +94,16 @@
             </view>
             <view>
                 <text class="label">下单时间：</text>
-                <text class="addr">{{ orderInfo.orderdate }}</text>
+                <text class="addr">{{ formatDateChange(orderInfo.orderdate) }}</text>
             </view>
 
             <!-- 已打印订单详情 -->
             <view v-if="!print">
                 <text class="label">打印时间：</text>
-                <view class="print_time">
+				<text class="addr">{{ formatDateChange(orderInfo.printdate) }}</text>
+<!--                <view class="print_time">
                     <view class="addr" v-for="(item, index) in subList.printDateTime" :key="index">{{ item }}</view>
-                </view>
+                </view> -->
             </view>
 
             <view>
@@ -189,6 +190,7 @@
 import regeneratorRuntime from '../../../libs/regenerator';
 import { selectOrderInfo, deleteOrder } from '../../../utils/service';
 import printOrder from '../../../service/print';
+import { formatTime } from '../../../utils/util';
 const app = getApp();
 export default {
     data() {
@@ -265,6 +267,9 @@ export default {
         }
     },
     methods: {
+		formatDateChange(date) {
+			return formatTime(new Date(date))
+		},
 		handleSureReprint(e) {
 			console.log(e)
 			this.efaceList = e.detail.efaceList

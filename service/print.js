@@ -85,26 +85,26 @@ export default {
                 });
                 return;
             } // 存在到付订单，不允许打印
-
-            if (toPayOrder.length > 0) {
-                let that = this;
-                uni.showModal({
-                    title: '提示',
-                    content: '小程序不支持打印到付订单',
-                    showCancel: false,
-                    cancelColor: '#333333',
-                    confirmColor: '#3B95FA',
-                    success: function (res) {
-                        if (res.confirm) {
-                            if (toPayOrder.length !== checkedOrder.length) {
-                                that.judgeInstallation(isDirectPrint, directIndex);
-                            }
-                        }
-                    }
-                });
-            } else {
-                this.judgeInstallation(isDirectPrint, directIndex);
-            }
+			this.judgeInstallation(isDirectPrint, directIndex);
+            // if (toPayOrder.length > 0) {
+            //     let that = this;
+            //     uni.showModal({
+            //         title: '提示',
+            //         content: '小程序不支持打印到付订单',
+            //         showCancel: false,
+            //         cancelColor: '#333333',
+            //         confirmColor: '#3B95FA',
+            //         success: function (res) {
+            //             if (res.confirm) {
+            //                 if (toPayOrder.length !== checkedOrder.length) {
+            //                     that.judgeInstallation(isDirectPrint, directIndex);
+            //                 }
+            //             }
+            //         }
+            //     });
+            // } else {
+            //     this.judgeInstallation(isDirectPrint, directIndex);
+            // }
         },
         // 打印机判断逻辑
         judgeInstallation: function (isDirectPrint, directIndex) {
@@ -293,14 +293,86 @@ export default {
 				}
 			} else {
 				const eface = this.efaceList[this.selectEface]
-				const appreciationList = this.efaceList[this.selectEface].segmentInfo.serviceInfos.filter(item => { return item.isSelected })
+				// const appreciationList = this.efaceList[this.selectEface].segmentInfo.serviceInfos.filter(item => { return item.isSelected })
+				const appreciationList = []
+				let tbSheetInfo = {
+					expressCode: '',
+					sendProv: '',
+					sendCity: '',
+					sendCountry: '',
+					sendAddress: '',
+					siteCode: '',
+					shopId: '',
+					sheetType: '',
+					taobaoAppreciationCode: '',
+					taobaoAppreciationName: '',
+					taoBaoAppreciationParmInfos: []
+				}
+				if (eface.type === 'cainiao') {
+					const increment = this.efaceList[this.selectEface].segmentInfo.serviceInfos.filter(item => {
+						return item.isSelected;
+					});
+					// const incrementList = increment.map(item => {
+					// 	return {
+							
+					// 	}
+					// })
+					tbSheetInfo = {
+						expressCode: eface.expressCode,
+						sendProv: eface.shipInfos[0].sendProv,
+						sendCity: eface.shipInfos[0].sendCity,
+						sendCountry: eface.shipInfos[0].sendCountry,
+						sendAddress: eface.shipInfos[0].sendAddress,
+						siteCode: eface.siteCode,
+						shopId: eface.shopId,
+						sheetType: eface.segmentInfo.sheetType,
+						taobaoAppreciationCode: '',
+						taobaoAppreciationName: '',
+						taoBaoAppreciationParmInfos: []
+					}
+				}
+				this.efaceList[this.selectEface].segmentInfo.serviceInfos.forEach(item => {
+					if (item.serviceType === 12 && this.daishouMoney) {
+						appreciationList.push({
+							serviceCode: item.serviceCode,
+							serviceName: item.serviceName,
+							serviceType: item.serviceType,
+							apperciationParmValue: this.daishouMoney,
+							apperciationParmType: null,
+						})
+					} else if (item.serviceType === 13 && this.daofuMoney) {
+						appreciationList.push({
+							serviceCode: item.serviceCode,
+							serviceName: item.serviceName,
+							serviceType: item.serviceType,
+							apperciationParmValue: this.daofuMoney,
+							apperciationParmType: null,
+						})
+					} else if (item.serviceType === 14 && this.baojiaMoney) {
+						appreciationList.push({
+							serviceCode: item.serviceCode,
+							serviceName: item.serviceName,
+							serviceType: item.serviceType,
+							apperciationParmValue: this.baojiaMoney,
+							apperciationParmType: null,
+						})
+					} else if(item.isSelected) {
+						appreciationList.push({
+							serviceCode: item.serviceCode,
+							serviceName: item.serviceName,
+							serviceType: item.serviceType,
+							apperciationParmValue: null,
+							apperciationParmType: null,
+						})
+					}
+				})
 				param = {
 					orderIds: JSON.stringify(orderIds),
 					expressNo: eface.expressNo || 'ZTO',
 					sheetMode: app.globalData.store.getters.printTemplate ? app.globalData.store.getters.printTemplate.sheetMode : 'PRINT_SHEET',
 					privacyList: JSON.stringify(privacyList),
 					appreciationParmInfos: app.globalData.store.getters.userLastPrinter.flag == 2 ? JSON.stringify(appreciationList) : '',
-					tbSheetInfo: eface.type === "cainiao" ? JSON.stringify(eface) : '',
+					tbSheetInfo: JSON.stringify(tbSheetInfo),
 					staffCode: eface.type === "xie" ? eface.staffCode : '',
 					offLineSheetId: eface.type === "pu" ? eface.companyId : eface.type === "cainiao" ? eface.id : '',
 					eOrderType: eface.type === "pu" ? 1 : eface.type === "cainiao" ? 2 : eface.type === "xie" ? 4 : '',
@@ -406,34 +478,53 @@ export default {
 
                                 const contents = thisPrintParam.contents;
                                 let current = new Date();
-                                var title = contents[0].data.shippingOption.title;
+								const titleArr = []
+								var titles = contents[0].data.shippingOptions;
+								titles.forEach(item => {
+									let title = ''
+									if (item.title === '到付') {
+										title = item.title + '：' + item.toPayMoney
+										titleArr.push(title)
+									}
+									if (item.title === '代收') {
+										title = item.title + '：' + item.collectionMoney
+										titleArr.push(title)
+									}
+									if (item.title === '保价') {
+										title = item.title + '：' + item.freightMoney
+										titleArr.push(title)
+									}
+								})
+                                // var title = contents[0].data.shippingOption.title;
 
-                                if (title != '普通订单' && title != '优鲜送') {
-                                    title = title + '：' + contents[0].data.shippingOption.services.codAmount;
-                                }
+                                // if (title != '普通订单' && title != '优鲜送') {
+                                //     title = title + '：' + contents[0].data.shippingOption.services.codAmount;
+                                // }
 
                                 const sender = contents[0].data.sender;
                                 const rec = contents[0].data.recipient;
                                 const order = {
-                                    cpcl: printResult.printCPCL && printResult.printCPCL.length > 0 ? printResult.printCPCL[i] : null,
-                                    billCode: contents[0].data.waybillCode,
-                                    orderType: title,
-                                    showBillCode: contents[0].data.showBillCode,
-                                    goods: contents[1].data.order.goodsTitleAndNum,
-                                    buyerRemark: contents[1].data.order.buyerRemark ? contents[1].data.order.buyerRemark : '',
-                                    tid: contents[1].data.order.tid,
-                                    bigPen: contents[0].data.routingInfo.routeCode,
-                                    packgeName: contents[0].data.routingInfo.consolidation.name || '',
-                                    printDate: utils.formatDate(current, '-', 'date'),
-                                    recMan: rec.name,
-                                    recPhone: rec.mobile == null ? rec.phone.replace(/♥/g, '*') : rec.mobile.replace(/♥/g, '*'),
-                                    recAddress: rec.address.province + rec.address.city + rec.address.district + rec.address.detail,
-                                    sendMan: sender.name,
-                                    sendPhone: sender.mobile == null ? sender.phone : sender.mobile,
-                                    sendAddress: sender.address.province + sender.address.city + sender.address.district + sender.address.detail,
-                                    printTime: utils.formatDate(current, '-', 'time'),
-                                    weight: contents[0].data.order.weight ? contents[0].data.order.weight / 1000 : '',
-                                    collectionMoney: contents[0].data.order.collectionMoney || ''
+									cpcl: printResult.printCPCL && printResult.printCPCL.length > 0 ? printResult.printCPCL[i] : null,
+									billCode: contents[0].data.waybillCode,
+									orderType: JSON.stringify(titleArr),
+									showBillCode: contents[0].data.showBillCode,
+									goods: contents[1].data.order ? contents[1].data.order.goodsTitleAndNum : null,
+									sellerRemark: contents[1].data.order && contents[1].data.order.sellerRemark ? contents[1].data.order.sellerRemark : '',
+									tid: contents[1].data.order ? contents[1].data.order.tid : null,
+									bigPen: contents[0].data.routingInfo.routeCode,
+									packgeName: contents[0].data.routingInfo.consolidation.name || '',
+									printDate: utils.formatDate(current, '-', 'date'),
+									recMan: rec.name,
+									recPhone: rec.mobile == null ? rec.phone.replace(/♥/g, '*') : rec.mobile.replace(/♥/g, '*'),
+									recAddress: rec.address.province + rec.address.city + rec.address.district + rec.address.detail,
+									sendMan: sender.name,
+									sendPhone: sender.mobile == null ? sender.phone : sender.mobile,
+									sendAddress: sender.address.province + sender.address.city + sender.address.district + sender.address.detail,
+									printTime: utils.formatDate(current, '-', 'time'),
+									weight: contents[0].data.order && contents[0].data.order.weight ? contents[0].data.order.weight / 1000 : '',
+									collectionMoney: contents[0].data.order ? contents[0].data.order.collectionMoney : '',
+									freightMoney: contents[0].data.order ? contents[0].data.order.freightMoney : '',
+									topayMoney: contents[0].data.order ? contents[0].data.order.topayMoney : ''
                                 };
 
                                 if (isIOS) {

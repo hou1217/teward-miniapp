@@ -40,7 +40,7 @@
 import moreOperations from '../components/moreOperations/moreOperations';
 import printDetail from '../components/printDetail/printDetail';
 import regeneratorRuntime from '../../libs/regenerator';
-import { selectOrderInfo, deleteOrder } from '../../utils/service';
+import { selectOrderInfoV2, deleteOrder } from '../../utils/service';
 import wxbarcode from '../../components/barcode/index';
 const utils = require('../../utils/util');
 export default {
@@ -176,8 +176,8 @@ export default {
             const list = this.list;
 
             try {
-                const res = await selectOrderInfo({
-                    tid: list[0].tid,
+                const res = await selectOrderInfoV2({
+                    id: list[0].id,
                     shopId: list[0].shopId
                 });
                 console.log(res, 123456);

@@ -1375,8 +1375,56 @@ export default {
             });
 			const privacyList = this.privateList.filter(item => { return item.checked }).map(item => item.value)
             const eface = this.efaceList[this.selectEface]
-			const appreciationList = this.efaceList[this.selectEface].segmentInfo.serviceInfos.filter(item => { return item.isSelected })
-            // const printTemplate = await userSettingTemplage.getTemplate();
+			const appreciationList = []
+			let tbSheetInfo = {
+				expressCode: '',
+				sendProv: '',
+				sendCity: '',
+				sendCountry: '',
+				sendAddress: '',
+				siteCode: '',
+				shopId: '',
+				sheetType: '',
+				taobaoAppreciationCode: '',
+				taobaoAppreciationName: '',
+				taoBaoAppreciationParmInfos: []
+			}
+			if (eface.type === 'cainiao') {
+				const increment = this.efaceList[this.selectEface].segmentInfo.serviceInfos.filter(item => {
+					return item.isSelected;
+				});
+				// const incrementList = increment.map(item => {
+				// 	return {
+						
+				// 	}
+				// })
+				tbSheetInfo = {
+					expressCode: eface.expressCode,
+					sendProv: eface.shipInfos[0].sendProv,
+					sendCity: eface.shipInfos[0].sendCity,
+					sendCountry: eface.shipInfos[0].sendCountry,
+					sendAddress: eface.shipInfos[0].sendAddress,
+					siteCode: eface.siteCode,
+					shopId: eface.shopId,
+					sheetType: eface.segmentInfo.sheetType,
+					taobaoAppreciationCode: '',
+					taobaoAppreciationName: '',
+					taoBaoAppreciationParmInfos: []
+				}
+			}
+			this.efaceList[this.selectEface].segmentInfo.serviceInfos.forEach(item => {
+					if(item.isSelected) {
+						appreciationList.push({
+							serviceCode: item.serviceCode,
+							serviceName: item.serviceName,
+							serviceType: item.serviceType,
+							apperciationParmValue: null,
+							apperciationParmType: null,
+						})
+					}
+				})
+			// const appreciationList = this.efaceList[this.selectEface].segmentInfo.serviceInfos.filter(item => { return item.isSelected })
+   //          // const printTemplate = await userSettingTemplage.getTemplate();
             // const that = this;
             // console.log('printTemplate: --- ', printTemplate); // 如果接口加载失败并且用户没有选择电子面单的情况下，电子面单类型是未知的
             // // ‘electronicType’是后端是新增的字段，如果是之前没有设置过，则服务端默认返回-1
@@ -1398,7 +1446,7 @@ export default {
 				sheetMode: app.globalData.store.getters.printTemplate ? app.globalData.store.getters.printTemplate.sheetMode : 'PRINT_SHEET',
 				privacyList: JSON.stringify(privacyList),
 				appreciationParmInfos: JSON.stringify(appreciationList),
-				tbSheetInfo: eface.type === "cainiao" ? JSON.stringify(eface) : null,
+				tbSheetInfo: JSON.stringify(tbSheetInfo),
 				staffCode: eface.type === "xie" ? eface.staffCode : '',
 				offLineSheetId: eface.type === "pu" ? eface.companyId : eface.type === "cainiao" ? eface.id : '',
 				eOrderType: eface.type === "pu" ? 1 : eface.type === "cainiao" ? 2 : eface.type === "xie" ? 4 : '',
@@ -1504,9 +1552,9 @@ export default {
                                     billCode: contents[0].data.waybillCode,
                                     orderType: JSON.stringify(titleArr),
                                     showBillCode: contents[0].data.showBillCode,
-                                    goods: contents[1].data.order.goodsTitleAndNum,
-                                    sellerRemark: contents[1].data.order.sellerRemark ? contents[1].data.order.sellerRemark : '',
-                                    tid: contents[1].data.order.tid,
+                                    goods: contents[1].data.order ? contents[1].data.order.goodsTitleAndNum : null,
+                                    sellerRemark: contents[1].data.order && contents[1].data.order.sellerRemark ? contents[1].data.order.sellerRemark : '',
+                                    tid: contents[1].data.order ? contents[1].data.order.tid : null,
                                     bigPen: contents[0].data.routingInfo.routeCode,
                                     packgeName: contents[0].data.routingInfo.consolidation.name || '',
                                     printDate: utils.formatDate(current, '-', 'date'),
@@ -1517,10 +1565,10 @@ export default {
                                     sendPhone: sender.mobile == null ? sender.phone : sender.mobile,
                                     sendAddress: sender.address.province + sender.address.city + sender.address.district + sender.address.detail,
                                     printTime: utils.formatDate(current, '-', 'time'),
-                                    weight: contents[0].data.order.weight ? contents[0].data.order.weight / 1000 : '',
-                                    collectionMoney: contents[0].data.order.collectionMoney || '',
-									freightMoney: contents[0].data.order.freightMoney || '',
-									topayMoney: contents[0].data.order.topayMoney || ''
+                                    weight: contents[0].data.order && contents[0].data.order.weight ? contents[0].data.order.weight / 1000 : '',
+                                    collectionMoney: contents[0].data.order ? contents[0].data.order.collectionMoney : '',
+									freightMoney: contents[0].data.order ? contents[0].data.order.freightMoney : '',
+									topayMoney: contents[0].data.order ? contents[0].data.order.topayMoney : ''
                                 };
 
                                 if (isIOS) {
@@ -1598,7 +1646,7 @@ export default {
 
                                     if (res.confirm) {
                                         uni.switchTab({
-                                            url: '../printing/printing'
+                                            url: '/pages/printing/printing'
                                         });
                                     } else if (res.cancel) {
                                         //
@@ -1615,7 +1663,7 @@ export default {
                                 params.success = (modalRes) => {
                                     if (modalRes.confirm) {
                                         uni.switchTab({
-                                            url: '../printing/printing'
+                                            url: '/pages/printing/printing'
                                         });
                                     } else if (modalRes.cancel) {
                                         uni.makePhoneCall({
@@ -2345,7 +2393,7 @@ export default {
         /**
          * 获取订单信息
          */
-        getOrderInfo: async function (tid, shopId) {
+        getOrderInfo: async function (id, shopId) {
             try {
                 const res = await selectOrderInfoV2({
                     id: id,

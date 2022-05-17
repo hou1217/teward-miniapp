@@ -39,7 +39,7 @@
 import moreOperations from '../components/moreOperations/moreOperations';
 import printDetail from '../components/printDetail/printDetail';
 import regeneratorRuntime from '../../libs/regenerator';
-import { selectOrderInfo, cancelProxyOrder } from '../../utils/service';
+import { selectOrderInfoV2, cancelProxyOrder } from '../../utils/service';
 import wxbarcode from '../../components/barcode/index';
 import { event } from '../../utils/util';
 const utils = require('../../utils/util');
@@ -240,8 +240,8 @@ export default {
             const list = this.list[0];
 
             try {
-                const res = await selectOrderInfo({
-                    tid: list.tid || list.tId,
+                const res = await selectOrderInfoV2({
+                    id: list.id || list.id,
                     shopId: list.shopId
                 });
 
@@ -256,7 +256,7 @@ export default {
                             subList: {
                                 shopName: res.result.shopName,
                                 staffName: res.result.staffName,
-                                printDateTime: res.result.printDateTime.join(',').split('\n')
+                                printDateTime: res.result.printDateTime ? res.result.printDateTime.join(',').split('\n') : null
                             },
                             'list[0].billCode': orderInfo.billCode,
                             'list[0].isDetail': true
