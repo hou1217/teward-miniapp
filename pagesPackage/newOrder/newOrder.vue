@@ -557,7 +557,7 @@ export default {
         if (!app.globalData.store.getters.mobile || !app.globalData.store.getters.userInfo) {
             return;
         }
-
+		this.getEfaceList()
         if (options.info) {
             // 打印详情页面点击再寄一单进入该页面
             const info = JSON.parse(options.info); // 订单唯一标识符
@@ -830,6 +830,7 @@ export default {
 			this.$nextTick(() => {
 				this.$set(item, 'isSelected', e.detail.value)
 				this.efaceList[this.selectEface].segmentInfo.serviceInfos[index] = item
+				console.log(this.efaceList[this.selectEface])
 			})
 		},
         /**
@@ -845,7 +846,7 @@ export default {
 			// 	console.log(this.receive)
 			// })
 			this.state = this.$store.getters
-			this.getEfaceList()
+
             this.handleCopyShow();
             this.setData({
                 canSubmit: this.validateOrderInfo()

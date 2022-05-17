@@ -1348,6 +1348,7 @@ export default {
 			console.log(this.efaceList);
 			console.log(this.selectEface);
 			console.log(this.privateList);
+			this.nowPrintShow = false
 			this.$emit('print', {
 				detail: {
 					efaceList: this.efaceList,

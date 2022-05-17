@@ -445,11 +445,11 @@ export default {
 
                                 if (res.confirm) {
                                     uni.navigateTo({
-                                        url: '../realName/realName?from=newOrder&realList=' + JSON.stringify(realName)
+                                        url: '/pages/realName/realName?from=newOrder&realList=' + JSON.stringify(realName)
                                     });
                                 } else if (res.cancel) {
                                     uni.switchTab({
-                                        url: '../printing/printing'
+                                        url: '/pages/printing/printing'
                                     });
                                 }
                             }
@@ -603,7 +603,7 @@ export default {
 
                                     if (res.confirm) {
                                         uni.switchTab({
-                                            url: '../printing/printing'
+                                            url: '/pages/printing/printing'
                                         });
                                     } else if (res.cancel) {
                                         //
@@ -621,7 +621,7 @@ export default {
                                 params.success = (modalRes) => {
                                     if (modalRes.confirm) {
                                         uni.switchTab({
-                                            url: '../printing/printing'
+                                            url: '/pages/printing/printing'
                                         });
                                     } else if (modalRes.cancel) {
                                         uni.makePhoneCall({
