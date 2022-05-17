@@ -286,7 +286,7 @@ export default {
 					sheetMode: app.globalData.store.getters.printTemplate ? app.globalData.store.getters.printTemplate.sheetMode : 'PRINT_SHEET',
 					privacyList: JSON.stringify(privacyList),
 					deviceId: app.globalData.store.getters.userLastPrinter.flag == 0 ? null : app.globalData.store.getters.userLastPrinter.deviceId,
-					pFlag: app.globalData.store.getters.userLastPrinter.flag === 2 ? 2 : 1,
+					pFlag: app.globalData.store.getters.userLastPrinter.flag,
 					qrcodeId: app.globalData.store.getters.userLastPrinter.flag == 2 ? app.globalData.store.getters.userLastPrinter.qrcodeId : '',
 					userNickName: app.globalData.store.getters.userName,
 					printerName: app.globalData.store.getters.userLastPrinter.name || app.globalData.store.getters.userLastPrinter.deviceLabel || null

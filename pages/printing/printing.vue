@@ -11,9 +11,11 @@
             @more="moreEvent"
             @empty="emptyEvent"
             @printer="printerEvent"
+			@hasBillPrint="hasBillPrintEvent"
             @refreshLogin="onShowLoad"
             :isLogin="isLogin"
             @detail="detailEvent"
+			@refresh="refreshEvent"
             @face="faceEvent"
             @openEface="openEfaceEvent"
         ></print>
@@ -155,6 +157,11 @@ export default {
         };
     },
     methods: {
+		hasBillPrintEvent() {
+			this.moreOperations.onRepeat({
+				repeat: true
+			})
+		},
 		sendPrint(e) {
 			this.printing.handleSurePrintOrder(e)
 		},

@@ -1375,7 +1375,7 @@ export default {
             });
 			const privacyList = this.privateList.filter(item => { return item.checked }).map(item => item.value)
             const eface = this.efaceList[this.selectEface]
-			const appreciationList = []
+			let appreciationList = []
 			let tbSheetInfo = {
 				expressCode: '',
 				sendProv: '',
@@ -1423,6 +1423,7 @@ export default {
 						})
 					}
 				})
+			console.log(appreciationList)
 			// const appreciationList = this.efaceList[this.selectEface].segmentInfo.serviceInfos.filter(item => { return item.isSelected })
    //          // const printTemplate = await userSettingTemplage.getTemplate();
             // const that = this;

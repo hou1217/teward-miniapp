@@ -59,7 +59,7 @@
 			<view>
 			    <text class="label">快递服务：</text>
 			    <text class="addr">
-					<text style="padding-right: 20rpx;" v-for="item in orderInfo.orderIncrementList">{{getIncrement(item)}}</text>
+					<text style="padding-right: 20rpx;" v-for="item in orderIncrementList">{{getIncrement(item)}}</text>
 				</text>
 			</view>
         </view>
@@ -237,6 +237,10 @@ export default {
     },
     mixins: [printOrder],
     props: {
+		orderIncrementList: {
+            type: Array,
+            default: () => []
+        },
         print: {
             type: Boolean,
             default: true

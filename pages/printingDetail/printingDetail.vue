@@ -19,6 +19,7 @@
             id="printDetail"
             :print="print"
             :list="list"
+			:orderIncrementList = "orderIncrementList"
             :order-info="orderInfo"
             :from="from"
             @edit="editOrder"
@@ -50,6 +51,7 @@ export default {
     },
     data() {
         return {
+			orderIncrementList: [],
             width: 424,
             height: 70,
             list: [],
@@ -253,6 +255,7 @@ export default {
                         {
                             orderInfo: orderInfo,
                             goodsInfo: res.result.goodsInfo,
+							orderIncrementList: res.result.orderIncrementList,
                             subList: {
                                 shopName: res.result.shopName,
                                 staffName: res.result.staffName,

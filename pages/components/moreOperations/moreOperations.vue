@@ -10,6 +10,9 @@
 					<view v-if="!get_face && list.agentStatus !== 1 && list.agentStatus !== 3 && list.agentStatus !== 10" class="cont" @tap.stop.prevent="onGetBillCode">
 						获取面单
 					</view>
+					<view v-if="!get_face && list.platStatus !== '0' && list.platStatus != '1' && list.agentStatus !== 1 && list.agentStatus !== 3 && list.agentStatus !== 10" class="cont" @tap.stop.prevent="onGetBillCode">
+						提交给快递员
+					</view>
 					<view v-if="!repeat_print && list.agentStatus !== 1 && list.agentStatus !== 3" class="cont" @tap="onDelete">删除订单</view>
 					<view v-if="(list.agentStatus === 0 || list.agentStatus === 2) && !get_face" class="cont" @tap="submitSupplier">提交给供货商</view>
 					<view v-if="list.printStatus != 3 && (list.agentStatus === 1 || list.agentStatus === 3)" class="cont" @tap="cancelProxyOrder">撤回订单</view>
@@ -1355,6 +1358,10 @@ export default {
 		},
 		// 原单重打
 		onRepeat: function(e) {
+			console.log(e)
+			if (e && e.repeat) {
+				this.repeat_print = e.repeat
+			}
 			this.animation_cancel = false;
 			this.cancel_show = true;
 			this.nowPrintShow = true;

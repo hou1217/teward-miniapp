@@ -113,7 +113,7 @@
 						v-if="print && item.platStatus !== '0' && item.agentStatus !== 1 && item.agentStatus !== 3 && item.agentStatus !== 10"
 						class="orderOperationBtn"
 						:data-ind="index"
-						@tap="singlePrint"
+						@tap="singlePrint(item, index)"
 					>
 						直接打印
 					</button>
@@ -519,7 +519,7 @@ import {
 	GetProtocolDetailsByUser,
 	zztOrderNumberBat,
 	getUserElectrialInfoMini,
-	getBillCodeAhead,
+	getMailNo,
 	checkPrintOrderMini,
 	deleteOrder,
 	setUserHobby,
@@ -883,16 +883,16 @@ export default {
 		},
 		async submitGetEface() {
 			uni.showLoading();
-			const orderIds = [this.lists[this.selectIndex].orderId];
+			const orderIds = [this.lists[this.selectIndex].id];
 			const privacyList = this.privateList
 				.filter(item => {
 					return item.checked;
 				})
 				.map(item => item.value);
 			const eface = this.efaceList[this.selectEface];
-			const appreciationList = this.efaceList[this.selectEface].segmentInfo.serviceInfos.filter(item => {
-				return item.isSelected;
-			});
+			// const appreciationList = this.efaceList[this.selectEface].segmentInfo.serviceInfos.filter(item => {
+			// 	return item.isSelected;
+			// });
 			// const printTemplate = await userSettingTemplage.getTemplate();
 			// const that = this;
 			// console.log('printTemplate: --- ', printTemplate); // 如果接口加载失败并且用户没有选择电子面单的情况下，电子面单类型是未知的
@@ -908,20 +908,133 @@ export default {
 			//     });
 			//     return;
 			// }
-
+			const appreciationList = []
+			let tbSheetInfo = {
+				expressCode: '',
+				sendProv: '',
+				sendCity: '',
+				sendCountry: '',
+				sendAddress: '',
+				siteCode: '',
+				shopId: '',
+				sheetType: '',
+				taobaoAppreciationCode: '',
+				taobaoAppreciationName: '',
+				taoBaoAppreciationParmInfos: []
+			}
+			if (eface.type === 'cainiao') {
+				const increment = this.efaceList[this.selectEface].segmentInfo.serviceInfos.filter(item => {
+					return item.isSelected;
+				});
+				// const incrementList = increment.map(item => {
+				// 	return {
+						
+				// 	}
+				// })
+				tbSheetInfo = {
+					expressCode: eface.expressCode,
+					sendProv: eface.shipInfos[0].sendProv,
+					sendCity: eface.shipInfos[0].sendCity,
+					sendCountry: eface.shipInfos[0].sendCountry,
+					sendAddress: eface.shipInfos[0].sendAddress,
+					siteCode: eface.siteCode,
+					shopId: eface.shopId,
+					sheetType: eface.segmentInfo.sheetType,
+					taobaoAppreciationCode: '',
+					taobaoAppreciationName: '',
+					taoBaoAppreciationParmInfos: []
+				}
+			}
+			this.efaceList[this.selectEface].segmentInfo.serviceInfos.forEach(item => {
+					if (item.serviceType === 12 && this.daishouMoney) {
+						appreciationList.push({
+							serviceCode: item.serviceCode,
+							serviceName: item.serviceName,
+							serviceType: item.serviceType,
+							apperciationParmValue: this.daishouMoney,
+							apperciationParmType: null,
+						})
+					} else if (item.serviceType === 13 && this.daofuMoney) {
+						appreciationList.push({
+							serviceCode: item.serviceCode,
+							serviceName: item.serviceName,
+							serviceType: item.serviceType,
+							apperciationParmValue: this.daofuMoney,
+							apperciationParmType: null
+						})
+					} else if (item.serviceType === 14 && this.baojiaMoney) {
+						appreciationList.push({
+							serviceCode: item.serviceCode,
+							serviceName: item.serviceName,
+							serviceType: item.serviceType,
+							apperciationParmValue: this.baojiaMoney,
+							apperciationParmType: null
+						})
+					} else if(item.isSelected) {
+						appreciationList.push({
+							serviceCode: item.serviceCode,
+							serviceName: item.serviceName,
+							serviceType: item.serviceType,
+							apperciationParmValue: null,
+							apperciationParmType: null
+						})
+					}
+				})
 			let param = {
 				orderIds: JSON.stringify(orderIds),
+				payType: eface.payType ? eface.payType.toString() : '3',
 				expressNo: eface.expressNo || 'ZTO',
-				privacyList: JSON.stringify(privacyList),
-				appreciationParmInfos: app.globalData.store.getters.userLastPrinter.flag == 2 ? JSON.stringify(appreciationList) : '',
-				tbSheetInfo: eface.type === 'cainiao' ? JSON.stringify(eface) : null,
+				appreciationParmInfos: JSON.stringify(appreciationList),
+				tbSheetInfo: JSON.stringify(tbSheetInfo),
 				staffCode: eface.type === 'xie' ? eface.staffCode : '',
 				offLineSheetId: eface.type === 'pu' ? eface.companyId : eface.type === 'cainiao' ? eface.id : '',
 				eOrderType: eface.type === 'pu' ? 1 : eface.type === 'cainiao' ? 2 : eface.type === 'xie' ? 4 : '',
-				shareId: eface.shareId || null
+				shareId: eface.shareId || null,
+				version: '4'
 			};
-			const res = await getBillCodeAhead(param);
+			const res = await getMailNo(param);
+			uni.hideLoading()
 			if (res.status) {
+				this.efaceShow = false
+				if (res.result.errorList.length > 0) {
+					if (res.result.errorList[0].indexOf('未实名') > -1) {
+						uni.showModal({
+							title: '温馨提示',
+							content: `您的实名信息已失效，请重新填写实名信息`,
+							cancelText: '取消',
+							confirmText: '去实名',
+							cancelColor: '#333333',
+							confirmColor: '#3B95FA',
+							success: function(res) {
+								if (res.confirm) {
+									app.globalData.putPreloadData(
+										'apply',
+										Promise.all([
+											getStaffInfoByCode({
+												request: JSON.stringify({
+													staffCode: item.expressCode
+												})
+											}),
+											getCustomerUserInfo()
+										])
+									);
+									app.globalData.query = {};
+									uni.navigateTo({
+										url: `/pagesPackage/applyAgreement/applyAgreement?staffCode=${item.expressCode}&from=realName`
+									});
+								} else if (res.cancel) {
+								}
+							}
+						});
+						return;
+					}
+				
+					uni.showModal({
+						title: '提示',
+						content: res.message,
+						showCancel: false
+					});
+				}
 				this.$emit('refresh', {
 					detail: ''
 				});
@@ -964,7 +1077,7 @@ export default {
 					showCancel: false
 				});
 			}
-			this.getEface = false;
+			// this.getEface = false;
 		},
 		clearIncrementPop() {
 			if (this.type === 'daishou') {
@@ -1128,11 +1241,22 @@ export default {
 		/**
 		 * 查询协议列表
 		 */
-		getEfaceList: function() {
-			if (!this.handleUserAuth()) {
-				return;
+		getEfaceList: async function() {
+			const res = await getUserElectrialInfoMini({})
+			uni.hideLoading();
+			if (res.status) {
+				const offlineSheetInfoList = res.result.offlineSheetInfoList.map(item => {
+					return { ...item, type: 'pu' };
+				});
+				const customerProtocolInfos = res.result.customerProtocolInfos.map(item => {
+					return { ...item, type: 'xie' };
+				});
+				const taoBaoSheetInfoResponse = res.result.taoBaoSheetInfoResponse.taoBaoSheetInfo4PrintVOS.map(item => {
+					return { ...item, type: 'cainiao' };
+				});
+				this.efaceList = [...offlineSheetInfoList, ...customerProtocolInfos, ...taoBaoSheetInfoResponse];
+				this.courierList = [...res.result.customerProtocolInfos];
 			}
-			
 		},
 		onItemMaskTap() {
 			uni.showModal({
@@ -1408,10 +1532,14 @@ export default {
 				}
 			});
 		},
-		singlePrint(e) {
-			const index = parseInt(e.currentTarget.dataset.ind);
+		singlePrint(item, index) {
 			this.selectIndex = index
-			this.printOrder(true, index)
+			if (item.billCode) {
+				this.$emit('hasBillPrint')
+			} else {
+				this.printOrder(true, index)
+			}
+			
 		},
 		// item直接打印
 		handlePrintOrder: async function(e) {
