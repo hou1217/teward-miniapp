@@ -119,41 +119,45 @@
 						<uni-icons type="help" size="15"></uni-icons>
                 	</view>
                 	<view class="courier-box">
-                		<view class="courier-list">
-                			<radio-group>
-                				<view v-for="(item, index) in efaceList" :key="index">
-                					<view class="courier-column">
-                						<view class="courier-column-left">
-											<image v-if="item.type==='cainiao'" class="courier-iamge" src="/pagesPackage/static/image/cainiao.png"></image>
-											<image v-else-if="item.type==='xie'" class="courier-iamge" src="/pagesPackage/static/image/eface/xie.png"></image>
-                							<image v-else-if="item.type==='pu'" class="courier-iamge" src="/pagesPackage/static/image/eface/pu.png"></image>
-                							<view class="courier-info">
-                								<view class="courier-name">
-													<text class="eface-name" v-if="item.type==='pu' || item.type==='cainiao'" >{{item.expressName}}-{{item.siteName}}</text>
-													<text class="eface-name" v-else-if="item.type==='xie'" >{{item.staffName}}-{{item.staffSitename}}</text>
-													<image class="share-image" v-if="item.shareFlag" src="/pagesPackage/static/image/newOrder/xiang@2x.png"></image>
+						<scroll-view scroll-y="true" style="height: 500rpx;">
+							<view class="courier-list">
+								<radio-group>
+									<view v-for="(item, index) in efaceList" :key="index">
+										<view class="courier-column">
+											<view class="courier-column-left">
+												<image v-if="item.type==='cainiao'" class="courier-iamge" src="/pagesPackage/static/image/cainiao.png"></image>
+												<image v-else-if="item.type==='xie'" class="courier-iamge" src="/pagesPackage/static/image/eface/xie.png"></image>
+												<image v-else-if="item.type==='pu'" class="courier-iamge" src="/pagesPackage/static/image/eface/pu.png"></image>
+												<view class="courier-info">
+													<view class="courier-name">
+														<text class="eface-name" v-if="item.type==='pu' || item.type==='cainiao'" >{{item.expressName}}-{{item.siteName}}</text>
+														<text class="eface-name" v-else-if="item.type==='xie'" >{{item.staffName}}-{{item.staffSitename}}</text>
+														<image class="share-image" v-if="item.shareFlag" src="/pagesPackage/static/image/newOrder/xiang@2x.png"></image>
+													</view>
+													<view class="courier-id" v-if="item.type==='pu'">{{item.companyId}}</view>
+													<view class="courier-id" v-else-if="item.type==='xie'">{{item.staffCode}}</view>
+													<view class="courier-id" v-else-if="item.type==='cainiao'">{{item.id}}</view>
+													<view class="eface-money" v-if="item.type==='cainiao'">余额：{{item.segmentInfo.sheetAmount}}</view>
+													<view class="eface-money" v-else>余额：{{item.electronicCount}}</view>
 												</view>
-												<view class="courier-id" v-if="item.type==='pu'">{{item.companyId}}</view>
-												<view class="courier-id" v-else-if="item.type==='xie'">{{item.staffCode}}</view>
-                								<view class="courier-id" v-else-if="item.type==='cainiao'">{{item.id}}</view>
-												<view class="eface-money" v-if="item.segmentInfo.sheetAmount !== null">余额：{{item.segmentInfo.sheetAmount}}</view>
-                							</view>
-                						</view>
-                						<view class="courier-column-right">
-                							<radio color="#3B95FA" :value="index" :checked="index === selectEface" @tap="radioChange(index)"/>
-                						</view>
-                					</view>
-                					<view class="increment-info" v-if="index === selectEface">
-                						<view class="increment-info-title">增值服务</view>
-                						<view class="increment-info-column" v-if="item2.serviceType === 10 ||item2.serviceType === 11 ||item2.serviceType === 0 ||item2.serviceType === 15" v-for="(item2, index2) in item.segmentInfo.serviceInfos" :key="index2">
-                							<view class="increment-info-column-left">{{item2.serviceName}}</view>
-                							<switch :disabled="!item2.power" :checked="item.isSelected" style="transform:scale(0.6)" color="#3B95FA" @change="event => incrementChange(event, item2, index2)" />
-                						</view>
-                					</view>
-                				</view>
-                				
-                			</radio-group>
-                		</view>
+											</view>
+											<view class="courier-column-right">
+												<radio color="#3B95FA" :value="index" :checked="index === selectEface" @tap="radioChange(index)"/>
+											</view>
+										</view>
+										<view class="increment-info" v-if="index === selectEface">
+											<view class="increment-info-title">增值服务</view>
+											<view class="increment-info-column" v-if="item2.serviceType === 10 ||item2.serviceType === 11 ||item2.serviceType === 0 ||item2.serviceType === 15" v-for="(item2, index2) in item.segmentInfo.serviceInfos" :key="index2">
+												<view class="increment-info-column-left">{{item2.serviceName}}</view>
+												<switch :disabled="!item2.power" :checked="item.isSelected" style="transform:scale(0.6)" color="#3B95FA" @change="event => incrementChange(event, item2, index2)" />
+											</view>
+										</view>
+									</view>
+									
+								</radio-group>
+							</view>
+						</scroll-view>
+                		
                 	</view>
 					<view class="bottom-btn-box">
 						<button class="next-button" type="primary" @tap="goNext">下一步</button>
@@ -216,32 +220,34 @@
 						业务员
 					</view>
 					<view class="courier-box">
-						<view class="courier-list">
-							<radio-group>
-								<view v-for="(item, index) in courierList" :key="item.staffCode">
-									<view class="courier-column">
-										<view class="courier-column-left">
-											<image class="courier-iamge" src="/pagesPackage/static/image/tx@2x.png"></image>
-											<view class="courier-info">
-												<view class="courier-name">{{item.staffName}}</view>
-												<view class="courier-id">{{item.staffCode}}</view>
+						<scroll-view scroll-y="true" style="height: 500rpx;">
+							<view class="courier-list">
+								<radio-group>
+									<view v-for="(item, index) in courierList" :key="item.staffCode">
+										<view class="courier-column">
+											<view class="courier-column-left">
+												<image class="courier-iamge" src="/pagesPackage/static/image/tx@2x.png"></image>
+												<view class="courier-info">
+													<view class="courier-name">{{item.staffName}}</view>
+													<view class="courier-id">{{item.staffCode}}</view>
+												</view>
+											</view>
+											<view class="courier-column-right">
+												<radio color="#3B95FA" :value="index" :checked="index===selectCourier" @tap="radioCourierChange(index)"/>
 											</view>
 										</view>
-										<view class="courier-column-right">
-											<radio color="#3B95FA" :value="index" :checked="index===selectCourier" @tap="radioCourierChange(index)"/>
+										<view class="increment-info" v-if="index===selectCourier">
+											<view class="increment-info-title">增值服务</view>
+											<view class="increment-info-column" v-if="item2.serviceType === 10 ||item2.serviceType === 11 ||item2.serviceType === 0 ||item2.serviceType === 15" v-for="(item2, index2) in item.segmentInfo.serviceInfos" :key="index2">
+												<view class="increment-info-column-left">{{item2.serviceName}}</view>
+												<switch :disabled="!item2.power" :checked="item.isSelected" style="transform:scale(0.6)" color="#3B95FA" @change="event => incrementCourierChange(event, item2, index2)" />
+											</view>
 										</view>
 									</view>
-									<view class="increment-info" v-if="index===selectCourier">
-										<view class="increment-info-title">增值服务</view>
-										<view class="increment-info-column" v-if="item2.serviceType === 10 ||item2.serviceType === 11 ||item2.serviceType === 0 ||item2.serviceType === 15" v-for="(item2, index2) in item.segmentInfo.serviceInfos" :key="index2">
-											<view class="increment-info-column-left">{{item2.serviceName}}</view>
-											<switch :disabled="!item2.power" :checked="item.isSelected" style="transform:scale(0.6)" color="#3B95FA" @change="event => incrementCourierChange(event, item2, index2)" />
-										</view>
-									</view>
-								</view>
-								
-							</radio-group>
-						</view>
+									
+								</radio-group>
+							</view>
+						</scroll-view>
 					</view>
 					<view class="bottom-btn-box">
 						<button class="bottom-button" type="primary" @tap="submitOrderRequest('courier')">确认</button>
@@ -1391,8 +1397,8 @@ export default {
                 expressNo: eface.expressNo || 'ZTO',
 				sheetMode: app.globalData.store.getters.printTemplate ? app.globalData.store.getters.printTemplate.sheetMode : 'PRINT_SHEET',
 				privacyList: JSON.stringify(privacyList),
-				appreciationParmInfos: app.globalData.store.getters.userLastPrinter.flag == 2 ? JSON.stringify(appreciationList) : '',
-				tbSheetInfo: eface.type === "cainiao" ? JSON.stringify(eface) : '',
+				appreciationParmInfos: JSON.stringify(appreciationList),
+				tbSheetInfo: eface.type === "cainiao" ? JSON.stringify(eface) : null,
 				staffCode: eface.type === "xie" ? eface.staffCode : '',
 				offLineSheetId: eface.type === "pu" ? eface.companyId : eface.type === "cainiao" ? eface.id : '',
 				eOrderType: eface.type === "pu" ? 1 : eface.type === "cainiao" ? 2 : eface.type === "xie" ? 4 : '',
@@ -1470,18 +1476,33 @@ export default {
 
                                 const contents = thisPrintParam.contents;
                                 let current = new Date();
-                                var title = contents[0].data.shippingOption.title;
-
-                                if (title != '普通订单' && title != '优鲜送') {
-                                    title = title + '：' + contents[0].data.shippingOption.services.codAmount;
-                                }
+								const titleArr = []
+                                var titles = contents[0].data.shippingOptions;
+								titles.forEach(item => {
+									let title = ''
+									if (item.title === '到付') {
+										title = item.title + '：' + item.toPayMoney
+										titleArr.push(title)
+									}
+									if (item.title === '代收') {
+										title = item.title + '：' + item.collectionMoney
+										titleArr.push(title)
+									}
+									if (item.title === '保价') {
+										title = item.title + '：' + item.freightMoney
+										titleArr.push(title)
+									}
+								})
+                                // if (title === '到付' || title === '代收' || title === '保价') {
+                                //     title = title + '：' + contents[0].data.shippingOption.services.codAmount;
+                                // }
 
                                 const sender = contents[0].data.sender;
                                 const rec = contents[0].data.recipient;
                                 const order = {
-                                    cpcl: printResult.printCPCL[i],
+                                    cpcl: printResult.printCPCL ? printResult.printCPCL[i] : null,
                                     billCode: contents[0].data.waybillCode,
-                                    orderType: title,
+                                    orderType: JSON.stringify(titleArr),
                                     showBillCode: contents[0].data.showBillCode,
                                     goods: contents[1].data.order.goodsTitleAndNum,
                                     sellerRemark: contents[1].data.order.sellerRemark ? contents[1].data.order.sellerRemark : '',
