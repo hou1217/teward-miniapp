@@ -1289,7 +1289,8 @@ export const ZZTOrderNumber = (params) => {
 export const zztOrderNumberBat = (params) => {
     return invokeAuthenticate(`${baseUrl}/zztOrderNumberBat`, {
         data: params
-    });
+    },
+	params.version);
 }; // 拉取运单号
 
 export const getMailNo = (params) => {

@@ -233,7 +233,7 @@
 									</view>
 									<view class="increment-info" v-if="index===selectCourier">
 										<view class="increment-info-title">增值服务</view>
-										<view class="increment-info-column" v-for="(item2, index2) in item.segmentInfo.serviceInfos" :key="index2">
+										<view class="increment-info-column" v-if="item2.serviceType === 10 ||item2.serviceType === 11 ||item2.serviceType === 0 ||item2.serviceType === 15" v-for="(item2, index2) in item.segmentInfo.serviceInfos" :key="index2">
 											<view class="increment-info-column-left">{{item2.serviceName}}</view>
 											<switch :disabled="!item2.power" :checked="item.isSelected" style="transform:scale(0.6)" color="#3B95FA" @change="event => incrementCourierChange(event, item2, index2)" />
 										</view>
@@ -363,7 +363,7 @@ import {
     parseAddress,
     setUserHobby,
     getUserHobby,
-    zztOrderNumberBatWithIncrements,
+    zztOrderNumberBat,
     printOrders,
     doPrint,
     wxGetUserInfo,
@@ -1410,6 +1410,7 @@ export default {
             const res = app.globalData.store.getters.userLastPrinter.flag == 0 ? await printOrders(param) : await doPrint(param);
 
             try {
+				this.nowPrintShow = false
                 if (res.status) {
                     const printResult = res.result; // 云打印结果处理
 
@@ -1736,19 +1737,20 @@ export default {
                     payType: this.courierList[this.selectCourier].payType ? this.courierList[this.selectCourier].payType.toString() : '3',
                     empCode: this.courierList[this.selectCourier].staffCode,
                     staffName: this.courierList[this.selectCourier].staffName,
-					appreciationParmInfos: JSON.stringify(appreciationList),
+					appreciationParmInfos: appreciationList,
                     // 运单状态
                     status: '0'
                 });
             }); // 生成掌中通运单
 
-            zztOrderNumberBatWithIncrements({
+            zztOrderNumberBat({
                 orders: JSON.stringify({
                     orderNumbersVO: arr
-                })
+                }),
+				version: '3'
             }).then((res) => {
                 uni.hideLoading();
-
+				this.courierShow = false
                 if (res.status) {
                     let errMessage = '订单提交成功' + res.result.successCount + '条，失败' + res.result.failCount + '条';
                     let params = {

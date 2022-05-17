@@ -57,7 +57,7 @@
 							<view class="account-type-text">{{item.sheetType === 1 ? '普通电子面单' : '协议快递员'}}</view>
 						</view>
 						<view class="account-content-info">
-							<image class="account-icon" src="/pagesPackage/static/image/ems.png"></image>
+							<image class="account-icon" :src="expressList[item.expressCode]"></image>
 							<view class="account-content">
 								<view class="account-company" v-if="item.sheetType === 0">{{item.expressName}}·{{item.electronicName}}</view>
 								<view class="account-company" v-if="item.sheetType === 1">{{item.expressName}}·{{item.siteName}}</view>
@@ -89,9 +89,9 @@
 					        	<view class="account-type-text">协议快递员</view>
 					        </view>
 					        <view class="account-content-info">
-					        	<image class="account-icon" src="/pagesPackage/static/image/ems.png"></image>
+					        	<image class="account-icon" :src="expressList[item.expressCode]"></image>
 					        	<view class="account-content">
-					        		<view class="account-company">{{item.companyName}}·{{item.electronicName}}</view>
+					        		<view class="account-company">{{expressNameList[item.expressCode]}}·{{item.electronicName}}</view>
 									<view class="account-detail">
 										<view class="account-companyId">账号：{{item.electronicAccount}}</view>
 										<view class="account-count">余额：{{item.sheetCount || 0}}</view>
@@ -226,6 +226,20 @@ export default {
     },
     data() {
         return {
+			expressNameList:{
+				ZTO: '中通快递',
+				YD: '韵达快递',
+				YUNDA: '韵达快递',
+				ST: '申通快递',
+				STO: '申通快递',
+				SF: '顺丰快递',
+				ZJS: '宅急送',
+				BEST: '百世快递',
+				HTKY: '百世快递',
+				EMS: '中国邮政',
+				YT: '圆通快递',
+				YTO: '圆通快递'
+			},
 			expressList:{
 				ZTO: '/pagesPackage/static/image/zto@2x.png',
 				YD: '/pagesPackage/static/image/yd@2x.png',

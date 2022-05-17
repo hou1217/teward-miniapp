@@ -335,7 +335,7 @@ import {
 	GetProtocolDetailsByUser,
 	getProtocolSatffElectronicInfo,
 	getProtocolSatffElectronicInfoNew,
-	zztOrderNumberBatWithIncrements,
+	zztOrderNumberBat,
 	getUserElectrialInfoMini,
 	getBillCodeAhead,
 	ZZTOrderNumber,
@@ -923,17 +923,21 @@ export default {
 				const appreciationList = this.courierList[this.selectCourier].segmentInfo.serviceInfos.filter(item => {
 					return item.isSelected;
 				});
-				if (courierConfig.platStatus !== '0' && courierConfig.platStatus !== '1') {
-					let res = await zztOrderNumberBatWithIncrements([
-						{
+				const arr = [{
 							orderNumber: list.tid,
 							payType: courierConfig.payType ? courierConfig.payType.toString() : '3',
 							empCode: courierConfig.staffCode,
 							staffName: courierConfig.staffName,
-							appreciationParmInfos: JSON.stringify(appreciationList),
+							appreciationParmInfos: appreciationList,
 							status: '0'
-						}
-					]);
+						}]
+				if (courierConfig.platStatus !== '0' && courierConfig.platStatus !== '1') {
+					let res = await zztOrderNumberBat({
+						orders: JSON.stringify({
+						    orderNumbersVO: arr
+						}),
+						version: '3'
+					});
 
 					if (res.status) {
 						this.onClose(); // 刷新页面

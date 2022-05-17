@@ -511,7 +511,7 @@ const utils = require('../../../utils/util');
 import {
 	selectOrderList,
 	GetProtocolDetailsByUser,
-	zztOrderNumberBatWithIncrements,
+	zztOrderNumberBat,
 	getUserElectrialInfoMini,
 	getBillCodeAhead,
 	checkPrintOrderMini,
@@ -1593,10 +1593,11 @@ export default {
 				});
 			}
 
-			const res = await zztOrderNumberBatWithIncrements({
+			const res = await zztOrderNumberBat({
 				orders: JSON.stringify({
 					orderNumbersVO: arr
-				})
+				}),
+				version: '3'
 			});
 
 			if (res.status) {
@@ -1714,7 +1715,7 @@ export default {
 						payType: courierConfig.payType ? courierConfig.payType.toString() : '3',
 						empCode: courierConfig.staffCode,
 						staffName: courierConfig.staffName,
-						appreciationParmInfos: JSON.stringify(appreciationList),
+						appreciationParmInfos: appreciationList,
 						status: '0'
 					});
 				} else {
