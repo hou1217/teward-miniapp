@@ -113,9 +113,9 @@
 </template>
 <script module="filter" lang="wxs" src="../../utils/filter.wxs"></script>
 <script>
-import searchTime from '../components/searchTime/searchTime';
+import searchTime from '../../pages/components/searchTime/searchTime';
 import vanPopup from '../../components/popup/index';
-import iPopup from '@/components/popup/index';
+import iPopup from '../../components/popup/index';
 // pages/bill-management/bill-management.js
 import { GetProtocolDetailsByUser, pageProtocolStatment, exportStatment, pollingExportStatus, setPriceRemind } from '../../utils/service';
 import { yearMonthDay, countDown } from '../../utils/util.js';

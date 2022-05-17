@@ -281,7 +281,7 @@ export default {
 							});
 							setTimeout(() => {
 								uni.navigateTo({
-									url: `/pages/orderToBus/page/submitSuccess/submitSuccess?orderMes=${encodeURIComponent(JSON.stringify(res.result))}&inviter=${
+									url: `/pagesPackage/orderToBus/page/submitSuccess/submitSuccess?orderMes=${encodeURIComponent(JSON.stringify(res.result))}&inviter=${
 										this.inviter
 									}&avatarUrl=${encodeURIComponent(this.avatarUrl)}&sendCodeAddress=${this.sendCodeAddress ? 1 : 0}`
 								});

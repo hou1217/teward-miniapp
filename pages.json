@@ -49,27 +49,12 @@
 			"path": "pages/order/order",
 			"style": {}
 		},
-		{
-			"path": "pages/abnormal/abnormal",
-			"style": {}
-		},
+
 		{
 			"path": "pages/problem/problem",
 			"style": {}
 		},
-		{
-			"path": "pages/my-problem/index",
-			"style": {
-				"navigationBarTitleText": "我的问题件"
-			}
-		},
-		{
-			"path": "pages/problem-detail/index",
-			"style": {
-				"enablePullDownRefresh": false,
-				"navigationBarTitleText": "问题件详情"
-			}
-		},
+
 		{
 			"path": "pages/printingDetail/printingDetail",
 			"style": {
@@ -255,13 +240,6 @@
 		},
 
 		{
-			"path": "pages/invitationPlaceOrder/index",
-			"style": {
-				"navigationBarTitleText": "邀请下单",
-				"enablePullDownRefresh": false
-			}
-		},
-		{
 			"path": "pages/setSendCode/setSendCode",
 			"style": {
 				"navigationBarTitleText": "寄件码",
@@ -272,20 +250,6 @@
 			"path": "pages/setSendCode/page/setSendCodeHelp/setSendCodeHelp",
 			"style": {
 				"navigationBarTitleText": "寄件码帮助",
-				"enablePullDownRefresh": false
-			}
-		},
-		{
-			"path": "pages/orderToBus/page/submitSuccess/submitSuccess",
-			"style": {
-				"navigationBarTitleText": "订单详情",
-				"enablePullDownRefresh": false
-			}
-		},
-		{
-			"path": "pages/orderToBus/orderToBus",
-			"style": {
-				"navigationBarTitleText": "下单给他",
 				"enablePullDownRefresh": false
 			}
 		},
@@ -317,13 +281,7 @@
 			"path": "pages/submitResult/index",
 			"style": {}
 		},
-		{
-			"path": "pages/fixReceive/index",
-			"style": {
-				"navigationBarTitleText": "改收件信息",
-				"enablePullDownRefresh": true
-			}
-		},
+
 		{
 			"path": "pages/sendBack/index",
 			"style": {
@@ -332,12 +290,7 @@
 				"onReachBottomDistance": 10
 			}
 		},
-		{
-			"path": "pages/bill-management/bill-management",
-			"style": {
-				"navigationBarTitleText": "账单管理"
-			}
-		},
+		
 		{
 			"path": "pages/agreement-price/index",
 			"style": {
@@ -441,6 +394,58 @@
 	"subPackages": [{
 		"root": "pagesPackage",
 		"pages": [
+			{
+				"path": "problem-detail/index",
+				"style": {
+					"enablePullDownRefresh": false,
+					"navigationBarTitleText": "问题件详情"
+				}
+			},
+			{
+				"path": "my-problem/index",
+				"style": {
+					"navigationBarTitleText": "我的问题件"
+				}
+			},
+			{
+				"path": "abnormal/abnormal",
+				"style": {}
+			},
+			{
+				"path": "bill-management/bill-management",
+				"style": {
+					"navigationBarTitleText": "账单管理"
+				}
+			},
+			{
+				"path": "invitationPlaceOrder/index",
+				"style": {
+					"navigationBarTitleText": "邀请下单",
+					"enablePullDownRefresh": false
+				}
+			},
+			{
+				"path": "orderToBus/page/submitSuccess/submitSuccess",
+				"style": {
+					"navigationBarTitleText": "订单详情",
+					"enablePullDownRefresh": false
+				}
+			},
+			{
+				"path": "orderToBus/orderToBus",
+				"style": {
+					"navigationBarTitleText": "下单给他",
+					"enablePullDownRefresh": false
+				}
+			},
+			
+			{
+				"path": "fixReceive/index",
+				"style": {
+					"navigationBarTitleText": "改收件信息",
+					"enablePullDownRefresh": true
+				}
+			},
 			{
 				"path": "applyAgreement/doc/doc",
 				"style": {

@@ -101,8 +101,8 @@
 <script module="filter" lang="wxs" src="../../utils/filter.wxs"></script>
 <script>
 import vanPopup from '../../components/popup/index';
-import empty from '../components/empty/empty';
-import searchTime from '../components/searchTime/searchTime';
+import empty from '../../pages/components/empty/empty';
+import searchTime from '../../pages/components/searchTime/searchTime';
 import { getProblemOrders, selectOrderInfos, replyProblem, countMiniProblemInfo } from '../../utils/service.js';
 import { formatDate } from '../../utils/util';
 import regeneratorRuntime from '../../libs/regenerator';
@@ -416,7 +416,7 @@ export default {
             console.log(event);
             const item = event.currentTarget.dataset.item;
             uni.navigateTo({
-                url: '/pages/problem-detail/index?type=0&tid=' + item.tid + '&shopId=' + item.shopId + '&billCode=' + item.billCode + '&id=' + item.id
+                url: '/pagesPackage/problem-detail/index?type=0&tid=' + item.tid + '&shopId=' + item.shopId + '&billCode=' + item.billCode + '&id=' + item.id
             });
         },
 
@@ -444,7 +444,7 @@ export default {
             // })
 
             uni.navigateTo({
-                url: '/pages/problem-detail/index?type=1&tid=' + item.tid + '&shopId=' + item.shopId + '&billCode=' + item.billCode + '&id=' + item.id
+                url: '/pagesPackage/problem-detail/index?type=1&tid=' + item.tid + '&shopId=' + item.shopId + '&billCode=' + item.billCode + '&id=' + item.id
             });
         },
 

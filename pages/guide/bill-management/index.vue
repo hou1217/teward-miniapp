@@ -36,7 +36,7 @@ export default {
     methods: {
         navagiteTo() {
             uni.redirectTo({
-                url: '/pages/bill-management/bill-management'
+                url: '/pagesPackage/bill-management/bill-management'
             });
             uni.setStorageSync('olduser-bill', 1);
         }

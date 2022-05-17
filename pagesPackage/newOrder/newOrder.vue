@@ -136,7 +136,7 @@
 												<view class="courier-id" v-if="item.type==='pu'">{{item.companyId}}</view>
 												<view class="courier-id" v-else-if="item.type==='xie'">{{item.staffCode}}</view>
                 								<view class="courier-id" v-else-if="item.type==='cainiao'">{{item.id}}</view>
-												<view class="eface-money" v-if="item.segmentInfo.sheetAmount">余额：{{item.segmentInfo.sheetAmount}}</view>
+												<view class="eface-money" v-if="item.segmentInfo.sheetAmount !== null">余额：{{item.segmentInfo.sheetAmount}}</view>
                 							</view>
                 						</view>
                 						<view class="courier-column-right">
@@ -3176,6 +3176,11 @@ export default {
 						.courier-id {
 							font-size: 26rpx;
 							padding-top: 8rpx;
+							font-weight: 400;
+							color: #999999;
+						}
+						.eface-money {
+							font-size: 26rpx;
 							font-weight: 400;
 							color: #999999;
 						}

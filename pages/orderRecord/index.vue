@@ -143,7 +143,7 @@ export default {
         //物流轨迹页
         toBillWay(item) {
             // let index = e.currentTarget.dataset.text; //运单号为空不可跳
-
+			console.log(item)
             if (item.billCode) {
                 uni.navigateTo({
 					url: '/pagesPackage/orderWay/index?billCode=' + item.billCode + '&expressNo=' + item.expressNo + '&phone=' + (item.sendMobile || item.recMobile)

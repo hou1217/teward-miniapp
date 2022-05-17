@@ -210,11 +210,11 @@
 </template>
 
 <script>
-import searchTime from '../components/searchTime/searchTime';
+import searchTime from '../../pages/components/searchTime/searchTime';
 import vanPopup from '../../components/popup/index';
 import region from '../../components/region/region';
-import orderBill from '@/pages/components/billCode/index';
-import iIcon from '@/components/icon/index';
+import orderBill from '../../pages/components/billCode/index';
+import iIcon from '../../components/icon/index';
 // pages/fixReceive/index.js
 import regeneratorRuntime from '../../libs/regenerator';
 import { parseAddress, addInterceptors, checkBillCode, queryUpdateAddressRecord } from '../../utils/service';

@@ -179,7 +179,7 @@ export default {
             advancedToolsList: [
                 {
                     image: '/static/pages/images/custom/myProblem.png',
-                    url: '/pages/my-problem/index',
+                    url: '/pagesPackage/my-problem/index',
                     guideUrl: '/pages/guide/my-promble/index',
                     title: '我的问题件',
                     oldKey: 'olduser-problem',
@@ -195,7 +195,7 @@ export default {
                 },
                 {
                     image: '/static/pages/images/custom/fixReceive.png',
-                    url: '/pages/fixReceive/index',
+                    url: '/pagesPackage/fixReceive/index',
                     guideUrl: '/pages/guide/change-info/index',
                     title: '改收件信息',
                     oldKey: 'olduser-info',
@@ -203,7 +203,7 @@ export default {
                 },
                 {
                     image: '/static/pages/images/custom/billManagement.png',
-                    url: '/pages/bill-management/bill-management',
+                    url: '/pagesPackage/bill-management/bill-management',
                     guideUrl: '/pages/guide/bill-management/index',
                     title: '账单管理',
                     oldKey: 'olduser-bill',
@@ -707,7 +707,7 @@ export default {
         onInvitePlaceOrder: function () {
             app.mtj.trackEvent('home_invite_orders');
             uni.navigateTo({
-                url: '/pages/invitationPlaceOrder/index'
+                url: '/pagesPackage/invitationPlaceOrder/index'
             });
         },
 
@@ -980,7 +980,7 @@ export default {
                 sendcode: () => {
                     // 跳转到下单页面 扫描到的url中的id对应的值作为参数
                     uni.navigateTo({
-                        url: `/pages/orderToBus/orderToBus?sendingCodeId=${obj.id}`
+                        url: `/pagesPackage/orderToBus/orderToBus?sendingCodeId=${obj.id}`
                     });
                 },
                 // 扫共享面单账号处理

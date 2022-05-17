@@ -37,7 +37,7 @@ export default {
     methods: {
         navagiteTo() {
             uni.redirectTo({
-                url: '/pages/my-problem/index'
+                url: '/pagesPackage/my-problem/index'
             });
             uni.setStorageSync('olduser-problem', 1);
         }

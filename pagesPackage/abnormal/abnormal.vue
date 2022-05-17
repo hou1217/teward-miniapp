@@ -45,9 +45,9 @@
 </template>
 
 <script>
-import searchTime from '../components/searchTime/searchTime';
-import order from '../components/orderList/orderList';
-import empty from '../components/empty/empty';
+import searchTime from '../../pages/components/searchTime/searchTime';
+import order from '../../pages/components/orderList/orderList';
+import empty from '../../pages/components/empty/empty';
 import vanPopup from '../../components/popup/index';
 import { selectBillList, exceptionList, sendOrders, setBuriedPoint, wxGetUserInfo, login, miniappLogin, wxLogin } from '../../utils/service';
 import regeneratorRuntime from '../../libs/regenerator';

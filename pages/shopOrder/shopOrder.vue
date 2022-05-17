@@ -296,7 +296,7 @@ export default {
                 shopName: temp.shopName
             });
             uni.navigateTo({
-                url: `../abnormal/abnormal?current=${parseInt(e.currentTarget.id)}`
+                url: `/pagesPackage/abnormal/abnormal?current=${parseInt(e.currentTarget.id)}`
             });
         },
 
@@ -320,7 +320,7 @@ export default {
             });
             const type = e.target.dataset.type;
             uni.navigateTo({
-                url: '/pages/my-problem/index?param=' + param + '&type=' + type
+                url: '/pagesPackage/my-problem/index?param=' + param + '&type=' + type
             });
         },
 

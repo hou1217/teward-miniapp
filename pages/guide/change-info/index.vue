@@ -37,7 +37,7 @@ export default {
     methods: {
         navagiteTo() {
             uni.redirectTo({
-                url: '/pages/fixReceive/index'
+                url: '/pagesPackage/fixReceive/index'
             });
             uni.setStorageSync('olduser-info', 1);
         }

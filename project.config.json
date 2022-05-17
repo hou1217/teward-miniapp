@@ -140,7 +140,7 @@
         {
           "id": -1,
           "name": "邀请下单",
-          "pathName": "pages/invitationPlaceOrder/index",
+          "pathName": "pagesPackage/invitationPlaceOrder/index",
           "query": "",
           "scene": null
         },
