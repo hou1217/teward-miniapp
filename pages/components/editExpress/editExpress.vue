@@ -962,7 +962,7 @@ export default {
 		 */
 		onInputRemark: function(e) {
 			this.setData({
-				['address.buyerMessage']: e.detail.value
+				['address.sellerMessage']: e.detail.value
 			});
 		},
 
@@ -1024,9 +1024,9 @@ export default {
 					goodsType: address.title,
 					remark: address.sellerMessage,
 					weight: address.weight,
-			        collectionMoney: address.daishouMoney ? parseFloat(address.daishouMoney) : 0,
-					freightMoney: address.baojiaMoney ? parseFloat(address.baojiaMoney) : 0,
-					topayMoney: address.daofuMoney ? parseFloat(address.daofuMoney) : 0
+			        collectionMoney: address.collectionMoney ? parseFloat(address.collectionMoney) : 0,
+					freightMoney: address.freightMoney ? parseFloat(address.freightMoney) : 0,
+					topayMoney: address.topayMoney ? parseFloat(address.topayMoney) : 0
 			}).then(res => {
 				if (res.status) {
 					uni.navigateBack({
