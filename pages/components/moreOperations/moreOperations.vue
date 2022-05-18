@@ -218,11 +218,11 @@
 			</view>
 		</van-popup>
 		<!-- 提交给快递员打印弹窗 -->
-		<van-popup :show="courierVisible" position="bottom" @close="closeCourierShow" @touchmove.native.stop.prevent="catchtouchmove" custom-class="explain-popup-root">
+		<van-popup :show="courierVisible" position="bottom" @close="closeCourier" @touchmove.native.stop.prevent="catchtouchmove" custom-class="explain-popup-root">
 			<view class="courierConfig">
 				<view class="title">
 					<text>提交给快递员</text>
-					<i-icon type="close" color="#999" :size="46" class="close" @tap.native.stop.prevent="closeCourierShow" />
+					<i-icon type="close" color="#999" :size="46" class="close" @tap.native.stop.prevent="closeCourier" />
 				</view>
 				<view class="courier-text">业务员</view>
 				<view class="courier-box">
@@ -990,6 +990,9 @@ export default {
 
 		// 打开快递员选择
 		openCourier: function() {
+			this.daofuMoney = ''
+			this.baojiaMoney = ''
+			this.daishouMoney = ''
 			this.setData({
 				courierVisible: true
 			});
@@ -1057,9 +1060,45 @@ export default {
 			try {
 				const list = this.list;
 				const courierConfig = this.courierList[this.selectCourier];
-				const appreciationList = this.courierList[this.selectCourier].segmentInfo.serviceInfos.filter(item => {
-					return item.isSelected;
-				});
+				// const appreciationList = this.courierList[this.selectCourier].segmentInfo.serviceInfos.filter(item => {
+				// 	return item.isSelected;
+				// });
+				const appreciationList = []
+				this.courierList[this.selectCourier].segmentInfo.serviceInfos.forEach(item => {
+					if (item.serviceType === 12 && this.daishouMoney) {
+						appreciationList.push({
+							serviceCode: item.serviceCode,
+							serviceName: item.serviceName,
+							serviceType: item.serviceType,
+							apperciationParmValue: this.daishouMoney,
+							apperciationParmType: null,
+						})
+					} else if (item.serviceType === 13 && this.daofuMoney) {
+						appreciationList.push({
+							serviceCode: item.serviceCode,
+							serviceName: item.serviceName,
+							serviceType: item.serviceType,
+							apperciationParmValue: this.daofuMoney,
+							apperciationParmType: null,
+						})
+					} else if (item.serviceType === 14 && this.baojiaMoney) {
+						appreciationList.push({
+							serviceCode: item.serviceCode,
+							serviceName: item.serviceName,
+							serviceType: item.serviceType,
+							apperciationParmValue: this.baojiaMoney,
+							apperciationParmType: null,
+						})
+					} else if(item.isSelected) {
+						appreciationList.push({
+							serviceCode: item.serviceCode,
+							serviceName: item.serviceName,
+							serviceType: item.serviceType,
+							apperciationParmValue: null,
+							apperciationParmType: null,
+						})
+					}
+				})
 				const arr = [
 					{
 						orderNumber: list.tid,

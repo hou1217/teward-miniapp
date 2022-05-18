@@ -85,7 +85,7 @@
 						v-if="
 							print &&
 								!item.billCode &&
-								efaceList.length > 0 &&
+								canShowFaceBtn &&
 								item.platStatus !== '0' &&
 								item.platStatus != '1' &&
 								item.agentStatus !== 1 &&
@@ -747,7 +747,8 @@ export default {
 			baojiaMoney: '',
 			daofuMoney: '',
 			state: {},
-			selectIndex: ''
+			selectIndex: '',
+			canShowFaceBtn: true
 		};
 	},
 	mixins: [printOrder],
@@ -1254,8 +1255,15 @@ export default {
 				const taoBaoSheetInfoResponse = res.result.taoBaoSheetInfoResponse.taoBaoSheetInfo4PrintVOS.map(item => {
 					return { ...item, type: 'cainiao' };
 				});
-				this.efaceList = [...offlineSheetInfoList, ...customerProtocolInfos, ...taoBaoSheetInfoResponse];
-				this.courierList = [...res.result.customerProtocolInfos];
+				const eface = [...offlineSheetInfoList, ...customerProtocolInfos, ...taoBaoSheetInfoResponse]
+				if (eface.length > 0) {
+					this.canShowFaceBtn = true
+				} else {
+					this.canShowFaceBtn = false
+				}
+				
+				// this.efaceList = [...offlineSheetInfoList, ...customerProtocolInfos, ...taoBaoSheetInfoResponse];
+				// this.courierList = [...res.result.customerProtocolInfos];
 			}
 		},
 		onItemMaskTap() {
