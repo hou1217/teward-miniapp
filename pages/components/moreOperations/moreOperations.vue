@@ -39,7 +39,7 @@
 					<uni-icons type="help" size="15"></uni-icons>
 				</view>
 				<view class="courier-box">
-					<scroll-view scroll-y="true" style="height: 500rpx;">
+					<scroll-view scroll-y="true" style="height: 700rpx;">
 						<view class="courier-list">
 							<radio-group>
 								<view v-for="(item, index) in efaceList" :key="index">
@@ -226,7 +226,7 @@
 				</view>
 				<view class="courier-text">业务员</view>
 				<view class="courier-box">
-					<scroll-view scroll-y="true" style="height: 500rpx;">
+					<scroll-view scroll-y="true" style="height: 700rpx;">
 						<view class="courier-list">
 							<radio-group>
 								<view v-for="(item, index) in courierList" :key="item.staffCode">
@@ -1959,7 +1959,7 @@ export default {
 	}
 	.courier-box {
 		padding-bottom: 20rpx;
-		height: 500rpx;
+		height: 700rpx;
 		overflow-y: auto;
 		.courier-list {
 			.increment-info {
