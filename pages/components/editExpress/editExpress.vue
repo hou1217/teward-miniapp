@@ -1024,9 +1024,9 @@ export default {
 					goodsType: address.title,
 					remark: address.sellerMessage,
 					weight: address.weight,
-			        collectionMoney: address.daishouMoney ? parseFloat(address.daishouMoney) : null,
-					freightMoney: address.baojiaMoney ? parseFloat(address.baojiaMoney) : null,
-					topayMoney: address.daofuMoney ? parseFloat(address.daofuMoney) : null
+			        collectionMoney: address.daishouMoney ? parseFloat(address.daishouMoney) : 0,
+					freightMoney: address.baojiaMoney ? parseFloat(address.baojiaMoney) : 0,
+					topayMoney: address.daofuMoney ? parseFloat(address.daofuMoney) : 0
 			}).then(res => {
 				if (res.status) {
 					uni.navigateBack({

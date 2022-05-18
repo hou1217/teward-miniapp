@@ -32,7 +32,12 @@
 					<text>运单号：{{ item.billCode }}</text>
 					<text class="copy-img"></text>
 				</view>
-				<view class="express_billcode-right">已取号</view>
+				<view class="express_billcode-right" v-if="print">已取号</view>
+				<view class="express_billcode-right" v-if="!print && item.blProb === 1">问题件</view>
+				<view class="express_billcode-right" v-if="!print && item.billStatus === 1 && item.orderStatus === 2">待发货</view>
+				<view class="express_billcode-right" v-if="!print && item.billStatus === 1 && item.orderStatus === 3">待揽收</view>
+				<view class="express_billcode-right" v-if="!print && item.billStatus === 2">运输中</view>
+				<view class="express_billcode-right" v-if="!print && item.billStatus === 3">已签收</view>
 			</view>
 			<view class="content-box" :data-ind="index" @tap.stop.prevent="onDetail">
 				<image class="rec_img" src="/static/pages/images/shou.png"></image>
@@ -58,7 +63,7 @@
 					</view>
 				</view>
 				<!-- 已打印 -->
-				<block v-if="!print">
+<!-- 				<block v-if="!print">
 					<view class="status-box">
 						<view class="status" v-if="item.blProb === 1">问题件</view>
 						<view class="status1" v-if="item.billStatus === 1 && item.orderStatus === 2">待发货</view>
@@ -66,7 +71,7 @@
 						<view class="status2" v-if="item.billStatus === 2">运输中</view>
 						<view class="status2" v-if="item.billStatus === 3">已签收</view>
 					</view>
-				</block>
+				</block> -->
 			</view>
 
 			<view class="orderItemBottom">
@@ -832,6 +837,9 @@ export default {
 		},
 		async showGetEface(item, index) {
 			this.selectIndex = index
+			this.baojiaMoney = ''
+			this.daishouMoney = ''
+			this.daofuMoney = ''
 			uni.showLoading()
 			const res = await getUserElectrialInfoMini({})
 			uni.hideLoading();
@@ -1030,6 +1038,12 @@ export default {
 						return;
 					}
 				
+					uni.showToast({
+						title: '获取面单成功',
+						icon: 'none',
+						mask: true
+					})
+				} else {
 					uni.showModal({
 						title: '提示',
 						content: res.message,
@@ -1510,7 +1524,7 @@ export default {
 		submitCourierPrint: function(e) {
 			app.mtj.trackEvent('submit_to_courier');
 			const index = parseInt(e.currentTarget.dataset.ind);
-
+			const plate = []
 			if (index || index === 0) {
 				if (this.lists[index].plateFormID !== '线下订单') {
 					this.isPlateForm = true;
@@ -1521,6 +1535,27 @@ export default {
 					isDirectSubmitCourier: true,
 					courierIndex: index
 				});
+			} else {
+				this.checked.map((item, index) => {
+					if (item) {
+						plate.push(this.lists[index].plateFormID);
+					}
+				});
+				const plateList = Array.form(new Set(plate))
+				if (plateList.length === 1) {
+					if (plateList[0]!== '线下订单') {
+						this.isPlateForm = true;
+					} else {
+						this.isPlateForm = false;
+					}
+				} else {
+					this.isPlateForm = false;
+				}
+				// if (this.lists[index].plateFormID !== '线下订单') {
+				// 	this.isPlateForm = true;
+				// } else {
+				// 	this.isPlateForm = false;
+				// }
 			}
 			var that = this;
 			this.protocolDetailsByUserValid().then(function(res) {
@@ -1557,12 +1592,8 @@ export default {
 			this.checked.map((item, index) => {
 				if (item) {
 					ids.push(this.lists[index].id)
-					if (this.lists[index].agentStatus === 1 || this.lists[index].agentStatus === 3) {
-						agentOrderCount++;
-					} else if (this.lists[index].platStatus !== '0' && this.lists[index].platStatus !== '1') {
-						express.push(this.lists[index].expressNo);
-						plate.push(this.lists[index].plateFormID);
-					}
+					express.push(this.lists[index].expressNo);
+					plate.push(this.lists[index].plateFormID);
 				}
 			});
 			express = Array.from(new Set(express));
@@ -1640,7 +1671,7 @@ export default {
 						} else {
 							this.isPlateForm = true;
 						}
-					} else if (plate.lenth > 1) {
+					} else if (plate.length > 1) {
 						this.isPlateForm = true;
 					}
 					this.efaceShow = true
@@ -1852,15 +1883,46 @@ export default {
 				var agentOrderCount = 0; // 已提交给供货商的订单数量
 
 				const courierConfig = this.courierList[this.selectCourier];
-				const appreciationList = this.courierList[this.selectCourier].segmentInfo.serviceInfos.filter(item => {
-					return item.isSelected;
-				});
-				if (this.isDirectSubmitCourier) {
-					if (this.lists[this.courierIndex].plateFormID !== '线下订单') {
-						this.isPlateForm = true;
-					} else {
-						this.isPlateForm = false;
+				// const appreciationList = this.courierList[this.selectCourier].segmentInfo.serviceInfos.filter(item => {
+				// 	return item.isSelected;
+				// });
+				const appreciationList = []
+				this.courierList[this.selectCourier].segmentInfo.serviceInfos.forEach(item => {
+					if (item.serviceType === 12 && this.daishouMoney) {
+						appreciationList.push({
+							serviceCode: item.serviceCode,
+							serviceName: item.serviceName,
+							serviceType: item.serviceType,
+							apperciationParmValue: this.daishouMoney,
+							apperciationParmType: null,
+						})
+					} else if (item.serviceType === 13 && this.daofuMoney) {
+						appreciationList.push({
+							serviceCode: item.serviceCode,
+							serviceName: item.serviceName,
+							serviceType: item.serviceType,
+							apperciationParmValue: this.daofuMoney,
+							apperciationParmType: null,
+						})
+					} else if (item.serviceType === 14 && this.baojiaMoney) {
+						appreciationList.push({
+							serviceCode: item.serviceCode,
+							serviceName: item.serviceName,
+							serviceType: item.serviceType,
+							apperciationParmValue: this.baojiaMoney,
+							apperciationParmType: null,
+						})
+					} else if(item.isSelected) {
+						appreciationList.push({
+							serviceCode: item.serviceCode,
+							serviceName: item.serviceName,
+							serviceType: item.serviceType,
+							apperciationParmValue: null,
+							apperciationParmType: null,
+						})
 					}
+				})
+				if (this.isDirectSubmitCourier) {
 					arr.push({
 						orderNumber: this.lists[this.courierIndex].tid,
 						payType: courierConfig.payType ? courierConfig.payType.toString() : '3',
@@ -1902,25 +1964,15 @@ export default {
 						});
 						return;
 					}
-					if (express.length > 1) {
-						uni.showModal({
-							title: '提示',
-							content: '请选择相同物流公司的订单进行批量操作',
-							showCancel: false,
-							cancelColor: '#333333',
-							confirmColor: '#3B95FA'
-						});
-						return;
-					}
-					if (plate.lenth === 1) {
-						if (plate[0] === '线下订单') {
-							this.isPlateForm = false;
-						} else {
-							this.isPlateForm = true;
-						}
-					} else if (plate.lenth > 1) {
-						this.isPlateForm = true;
-					}
+					// if (plate.lenth === 1) {
+					// 	if (plate[0] === '线下订单') {
+					// 		this.isPlateForm = false;
+					// 	} else {
+					// 		this.isPlateForm = true;
+					// 	}
+					// } else if (plate.length > 1) {
+					// 	this.isPlateForm = true;
+					// }
 				}
 
 				if (this.printAll === arr.length || this.isDirectSubmitCourier) {

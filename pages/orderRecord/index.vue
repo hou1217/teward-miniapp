@@ -107,7 +107,7 @@ export default {
                 isShareAgain: true
             });
 			
-            url = '/pagesPackage/index/index?billCode=' + item.billCode + '&expressNo=' + item.expressNo + '&phone=' + (item.sendMobile || item.recMobile)
+            url = '/pagesPackage/orderWay/index?billCode=' + item.billCode + '&expressNo=' + item.expressNo + '&phone=' + (item.sendMobile || item.recMobile)
         }
 
         return {
@@ -155,7 +155,7 @@ export default {
         // 已打印列表
         alreadyPrint() {
             uni.switchTab({
-                url: '../printed/printed'
+                url: '/pages/printed/printed'
             });
         },
 
