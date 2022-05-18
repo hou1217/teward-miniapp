@@ -836,6 +836,7 @@ export default {
 		    });
 		},
 		async showGetEface(item, index) {
+			this.efaceList = []
 			this.selectIndex = index
 			this.baojiaMoney = ''
 			this.daishouMoney = ''
@@ -854,7 +855,6 @@ export default {
 					return { ...item, type: 'cainiao' };
 				});
 				this.efaceList = [...offlineSheetInfoList, ...customerProtocolInfos, ...taoBaoSheetInfoResponse];
-				this.courierList = [...res.result.customerProtocolInfos];
 				if (this.efaceList.length === 0) {
 					uni.showModal({
 						title: '提示',
@@ -1635,6 +1635,7 @@ export default {
 				return;
 			}
 			try {
+				this.efaceList = []
 				const res = await getUserElectrialInfoMini({});
 				uni.hideLoading()
 				if (res.status) {
@@ -1648,7 +1649,6 @@ export default {
 						return { ...item, type: 'cainiao' };
 					});
 					const efaceList = [...offlineSheetInfoList, ...customerProtocolInfos, ...taoBaoSheetInfoResponse];
-					this.courierList = [...res.result.customerProtocolInfos];
 					if (efaceList.length === 0) {
 						uni.showModal({
 							title: '提示',
@@ -2011,8 +2011,9 @@ export default {
 		// 协议快递员的状态判断
 		protocolDetailsByUserValid: async function() {
 			var that = this;
+			this.courierList = []
 			const res = await getUserElectrialInfoMini({});
-
+			
 			if (res.status) {
 				if (res.result.customerProtocolInfos.length === 0) {
 					uni.showModal({

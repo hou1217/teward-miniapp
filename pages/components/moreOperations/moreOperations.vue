@@ -850,6 +850,7 @@ export default {
 			this.$nextTick(() => {
 				this.$set(item, 'isSelected', e.detail.value);
 				this.efaceList[this.selectEface].segmentInfo.serviceInfos[index] = item;
+				console.log(this.efaceList[this.selectEface].segmentInfo.serviceInfos)
 			});
 		},
 		// 确认提交给供货商
@@ -1204,7 +1205,7 @@ export default {
 			}
 
 			var that = this;
-
+			this.courierList = []
 			try {
 				const res = await getUserElectrialInfoMini({});
 
@@ -1306,6 +1307,7 @@ export default {
 			this.daishouMoney = ''
 			this.baojiaMoney = ''
 			this.daofuMoney = ''
+			this.efaceList = []
 			if (e.data) {
 				this.setData({
 					list: e.data[0]
@@ -1325,7 +1327,7 @@ export default {
 						return { ...item, type: 'cainiao' };
 					});
 					const efaceList = [...offlineSheetInfoList, ...customerProtocolInfos, ...taoBaoSheetInfoResponse];
-					this.courierList = [...res.result.customerProtocolInfos];
+					// this.courierList = [...res.result.customerProtocolInfos];
 					if (efaceList.length === 0) {
 						uni.showModal({
 							title: '提示',
