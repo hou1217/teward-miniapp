@@ -238,7 +238,9 @@ export default {
         },
 		// 原单重打
 		rePrinterEvent: function () {
-            this.$refs.moreOperationsRef.onRepeat();
+            this.$refs.moreOperationsRef.onRepeat({
+				repeat: !this.print
+			});
         },
 		// 原单重打
 		detailRepeatEvent: function (e) {

@@ -130,15 +130,15 @@
 												<image v-else-if="item.type==='pu'" class="courier-iamge" src="/pagesPackage/static/image/eface/pu.png"></image>
 												<view class="courier-info">
 													<view class="courier-name">
-														<text class="eface-name" v-if="item.type==='pu' || item.type==='cainiao'" >{{item.expressName}}-{{item.siteName}}</text>
-														<text class="eface-name" v-else-if="item.type==='xie'" >{{item.staffName}}-{{item.staffSitename}}</text>
+														<text class="eface-name" v-if="item.type==='pu' || item.type==='cainiao'" >{{item.expressName}}<text v-if="item.siteName">-{{item.siteName}}</text></text>
+														<text class="eface-name" v-else-if="item.type==='xie'" >{{item.staffName}}<text v-if="item.staffSitename">-{{item.staffSitename}}</text></text>
 														<image class="share-image" v-if="item.shareFlag" src="/pagesPackage/static/image/newOrder/xiang@2x.png"></image>
 													</view>
 													<view class="courier-id" v-if="item.type==='pu'">{{item.companyId}}</view>
 													<view class="courier-id" v-else-if="item.type==='xie'">{{item.staffCode}}</view>
 													<view class="courier-id" v-else-if="item.type==='cainiao'">{{item.id}}</view>
 													<view class="eface-money" v-if="item.type==='cainiao'">余额：{{item.segmentInfo.sheetAmount}}</view>
-													<view class="eface-money" v-else>余额：{{item.electronicCount}}</view>
+													<view class="eface-money" v-if="item.type==='pu'">余额：{{item.electronicCount}}</view>
 												</view>
 											</view>
 											<view class="courier-column-right">

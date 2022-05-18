@@ -10,7 +10,7 @@
 					<view v-if="!get_face && list.agentStatus !== 1 && list.agentStatus !== 3 && list.agentStatus !== 10" class="cont" @tap.stop.prevent="onGetBillCode">
 						获取面单
 					</view>
-					<view v-if="!get_face && list.platStatus !== '0' && list.platStatus != '1' && list.agentStatus !== 1 && list.agentStatus !== 3 && list.agentStatus !== 10" class="cont" @tap.stop.prevent="onGetBillCode">
+					<view v-if="!get_face && list.platStatus !== '0' && list.platStatus != '1' && list.agentStatus !== 1 && list.agentStatus !== 3 && list.agentStatus !== 10" class="cont" @tap.stop.prevent="onSubmitToExpressor">
 						提交给快递员
 					</view>
 					<view v-if="!repeat_print && list.agentStatus !== 1 && list.agentStatus !== 3" class="cont" @tap="onDelete">删除订单</view>
@@ -50,15 +50,15 @@
 											<image v-else-if="item.type === 'pu'" class="courier-iamge" src="/static/images/pu.png"></image>
 											<view class="courier-info">
 												<view class="courier-name">
-													<text class="eface-name" v-if="item.type === 'pu' || item.type === 'cainiao'">{{ item.expressName }}-{{ item.siteName }}</text>
-													<text class="eface-name" v-else-if="item.type === 'xie'">{{ item.staffName }}-{{ item.staffSitename }}</text>
+													<text class="eface-name" v-if="item.type==='pu' || item.type==='cainiao'" >{{item.expressName}}<text v-if="item.siteName">-{{item.siteName}}</text></text>
+														<text class="eface-name" v-else-if="item.type==='xie'" >{{item.staffName}}<text v-if="item.staffSitename">-{{item.staffSitename}}</text></text>
 													<image class="share-image" v-if="item.shareFlag" src="/static/images/xiang@2x.png"></image>
 												</view>
 												<view class="courier-id" v-if="item.type === 'pu'">{{ item.companyId }}</view>
 												<view class="courier-id" v-else-if="item.type === 'xie'">{{ item.staffCode }}</view>
 												<view class="courier-id" v-else-if="item.type === 'cainiao'">{{ item.id }}</view>
 												<view class="eface-money" v-if="item.type === 'cainiao'">余额：{{ item.segmentInfo.sheetAmount }}</view>
-												<view class="eface-money" v-else>余额：{{ item.electronicCount }}</view>
+												<view class="eface-money" v-if="item.type==='pu'">余额：{{ item.electronicCount }}</view>
 											</view>
 										</view>
 										<view class="courier-column-right">

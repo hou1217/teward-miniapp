@@ -235,9 +235,10 @@ export default {
             let orderIds = [];
 
             if (this.repeat) {
-                if (this.lists[0].ordertype !== 3) {
-                    orderIds.push(this.list[0].id);
-                }
+				orderIds.push(this.list[0].id);
+                // if (this.lists[0].ordertype !== 3) {
+                //     orderIds.push(this.list[0].id);
+                // }
             } else {
                 if (this.lists === undefined || !(this.lists && this.lists.length > 0)) {
                     return;
@@ -281,7 +282,7 @@ export default {
             } //调用打印接口
 			 let param = {}
 			 console.log(this.repeat || (isDirectPrint && this.lists[directIndex].billInfo))
-			if (this.repeat || (isDirectPrint && this.lists[directIndex].billInfo)) {
+			if (this.repeat) {
 				param = {
 					orderIds: JSON.stringify(orderIds),
 					sheetMode: app.globalData.store.getters.printTemplate ? app.globalData.store.getters.printTemplate.sheetMode : 'PRINT_SHEET',
@@ -293,98 +294,133 @@ export default {
 					printerName: app.globalData.store.getters.userLastPrinter.name || app.globalData.store.getters.userLastPrinter.deviceLabel || null
 				}
 			} else {
-				const eface = this.efaceList[this.selectEface]
-				// const appreciationList = this.efaceList[this.selectEface].segmentInfo.serviceInfos.filter(item => { return item.isSelected })
-				const appreciationList = []
-				let tbSheetInfo = {
-					expressCode: '',
-					sendProv: '',
-					sendCity: '',
-					sendCountry: '',
-					sendAddress: '',
-					siteCode: '',
-					shopId: '',
-					sheetType: '',
-					taobaoAppreciationCode: '',
-					taobaoAppreciationName: '',
-					taoBaoAppreciationParmInfos: []
-				}
-				if (eface.type === 'cainiao') {
-					const increment = this.efaceList[this.selectEface].segmentInfo.serviceInfos.filter(item => {
-						return item.isSelected;
-					});
-					// const incrementList = increment.map(item => {
-					// 	return {
-							
-					// 	}
-					// })
-					tbSheetInfo = {
-						expressCode: eface.expressCode,
-						sendProv: eface.shipInfos[0].sendProv,
-						sendCity: eface.shipInfos[0].sendCity,
-						sendCountry: eface.shipInfos[0].sendCountry,
-						sendAddress: eface.shipInfos[0].sendAddress,
-						siteCode: eface.siteCode,
-						shopId: eface.shopId,
-						sheetType: eface.segmentInfo.sheetType,
-						taobaoAppreciationCode: '',
-						taobaoAppreciationName: '',
-						taoBaoAppreciationParmInfos: []
+				if (isDirectPrint && this.lists[directIndex].billInfo) {
+					param = {
+						orderIds: JSON.stringify(orderIds),
+						expressNo: this.lists[directIndex].billInfo.expressNo || 'ZTO',
+						offLineSheetId: this.lists[directIndex].billInfo.companyId,
+						eOrderType: this.lists[directIndex].billInfo.eorderType,
+						sheetMode: app.globalData.store.getters.printTemplate ? app.globalData.store.getters.printTemplate.sheetMode : 'PRINT_SHEET',
+						privacyList: JSON.stringify(privacyList),
+						deviceId: app.globalData.store.getters.userLastPrinter.flag == 0 ? null : app.globalData.store.getters.userLastPrinter.deviceId,
+						pFlag: app.globalData.store.getters.userLastPrinter.flag,
+						qrcodeId: app.globalData.store.getters.userLastPrinter.flag == 2 ? app.globalData.store.getters.userLastPrinter.qrcodeId : '',
+						userNickName: app.globalData.store.getters.userName,
+						printerName: app.globalData.store.getters.userLastPrinter.name || app.globalData.store.getters.userLastPrinter.deviceLabel || null,
+						version: '4'
+					}
+				} else {
+					if (this.list.length === 1 && this.list[0].billInfo) {
+						param = {
+							orderIds: JSON.stringify(orderIds),
+							expressNo: this.list[0].billInfo.expressNo || 'ZTO',
+							offLineSheetId: this.list[0].billInfo.companyId,
+							eOrderType: this.list[0].billInfo.eorderType,
+							sheetMode: app.globalData.store.getters.printTemplate ? app.globalData.store.getters.printTemplate.sheetMode : 'PRINT_SHEET',
+							privacyList: JSON.stringify(privacyList),
+							deviceId: app.globalData.store.getters.userLastPrinter.flag == 0 ? null : app.globalData.store.getters.userLastPrinter.deviceId,
+							pFlag: app.globalData.store.getters.userLastPrinter.flag,
+							qrcodeId: app.globalData.store.getters.userLastPrinter.flag == 2 ? app.globalData.store.getters.userLastPrinter.qrcodeId : '',
+							userNickName: app.globalData.store.getters.userName,
+							printerName: app.globalData.store.getters.userLastPrinter.name || app.globalData.store.getters.userLastPrinter.deviceLabel || null,
+							version: '4'
+						}
+					} else {
+						const eface = this.efaceList[this.selectEface]
+						// const appreciationList = this.efaceList[this.selectEface].segmentInfo.serviceInfos.filter(item => { return item.isSelected })
+						const appreciationList = []
+						let tbSheetInfo = {
+							expressCode: '',
+							sendProv: '',
+							sendCity: '',
+							sendCountry: '',
+							sendAddress: '',
+							siteCode: '',
+							shopId: '',
+							sheetType: '',
+							taobaoAppreciationCode: '',
+							taobaoAppreciationName: '',
+							taoBaoAppreciationParmInfos: []
+						}
+						if (eface.type === 'cainiao') {
+							const increment = this.efaceList[this.selectEface].segmentInfo.serviceInfos.filter(item => {
+								return item.isSelected;
+							});
+							// const incrementList = increment.map(item => {
+							// 	return {
+									
+							// 	}
+							// })
+							tbSheetInfo = {
+								expressCode: eface.expressCode,
+								sendProv: eface.shipInfos[0].sendProv,
+								sendCity: eface.shipInfos[0].sendCity,
+								sendCountry: eface.shipInfos[0].sendCountry,
+								sendAddress: eface.shipInfos[0].sendAddress,
+								siteCode: eface.siteCode,
+								shopId: eface.shopId,
+								sheetType: eface.segmentInfo.sheetType,
+								taobaoAppreciationCode: '',
+								taobaoAppreciationName: '',
+								taoBaoAppreciationParmInfos: []
+							}
+						}
+						this.efaceList[this.selectEface].segmentInfo.serviceInfos.forEach(item => {
+							if (item.serviceType === 12 && this.daishouMoney) {
+								appreciationList.push({
+									serviceCode: item.serviceCode,
+									serviceName: item.serviceName,
+									serviceType: item.serviceType,
+									apperciationParmValue: this.daishouMoney,
+									apperciationParmType: null,
+								})
+							} else if (item.serviceType === 13 && this.daofuMoney) {
+								appreciationList.push({
+									serviceCode: item.serviceCode,
+									serviceName: item.serviceName,
+									serviceType: item.serviceType,
+									apperciationParmValue: this.daofuMoney,
+									apperciationParmType: null,
+								})
+							} else if (item.serviceType === 14 && this.baojiaMoney) {
+								appreciationList.push({
+									serviceCode: item.serviceCode,
+									serviceName: item.serviceName,
+									serviceType: item.serviceType,
+									apperciationParmValue: this.baojiaMoney,
+									apperciationParmType: null,
+								})
+							} else if(item.isSelected) {
+								appreciationList.push({
+									serviceCode: item.serviceCode,
+									serviceName: item.serviceName,
+									serviceType: item.serviceType,
+									apperciationParmValue: null,
+									apperciationParmType: null,
+								})
+							}
+						})
+						param = {
+							orderIds: JSON.stringify(orderIds),
+							expressNo: eface.expressNo || 'ZTO',
+							sheetMode: app.globalData.store.getters.printTemplate ? app.globalData.store.getters.printTemplate.sheetMode : 'PRINT_SHEET',
+							privacyList: JSON.stringify(privacyList),
+							appreciationParmInfos: app.globalData.store.getters.userLastPrinter.flag == 2 ? JSON.stringify(appreciationList) : '',
+							tbSheetInfo: JSON.stringify(tbSheetInfo),
+							staffCode: eface.type === "xie" ? eface.staffCode : '',
+							offLineSheetId: eface.type === "pu" ? eface.companyId : eface.type === "cainiao" ? eface.id : '',
+							eOrderType: eface.type === "pu" ? 1 : eface.type === "cainiao" ? 2 : eface.type === "xie" ? 4 : '',
+							deviceId: app.globalData.store.getters.userLastPrinter.flag == 0 ? null : app.globalData.store.getters.userLastPrinter.deviceId,
+							pFlag: app.globalData.store.getters.userLastPrinter.flag,
+							qrcodeId: app.globalData.store.getters.userLastPrinter.flag == 2 ? app.globalData.store.getters.userLastPrinter.qrcodeId : '',
+							userNickName: app.globalData.store.getters.userName,
+							printerName: app.globalData.store.getters.userLastPrinter.name || app.globalData.store.getters.userLastPrinter.deviceLabel || null,
+							shareId: eface.shareId || null,
+							version: '4'
+						}
 					}
 				}
-				this.efaceList[this.selectEface].segmentInfo.serviceInfos.forEach(item => {
-					if (item.serviceType === 12 && this.daishouMoney) {
-						appreciationList.push({
-							serviceCode: item.serviceCode,
-							serviceName: item.serviceName,
-							serviceType: item.serviceType,
-							apperciationParmValue: this.daishouMoney,
-							apperciationParmType: null,
-						})
-					} else if (item.serviceType === 13 && this.daofuMoney) {
-						appreciationList.push({
-							serviceCode: item.serviceCode,
-							serviceName: item.serviceName,
-							serviceType: item.serviceType,
-							apperciationParmValue: this.daofuMoney,
-							apperciationParmType: null,
-						})
-					} else if (item.serviceType === 14 && this.baojiaMoney) {
-						appreciationList.push({
-							serviceCode: item.serviceCode,
-							serviceName: item.serviceName,
-							serviceType: item.serviceType,
-							apperciationParmValue: this.baojiaMoney,
-							apperciationParmType: null,
-						})
-					} else if(item.isSelected) {
-						appreciationList.push({
-							serviceCode: item.serviceCode,
-							serviceName: item.serviceName,
-							serviceType: item.serviceType,
-							apperciationParmValue: null,
-							apperciationParmType: null,
-						})
-					}
-				})
-				param = {
-					orderIds: JSON.stringify(orderIds),
-					expressNo: eface.expressNo || 'ZTO',
-					sheetMode: app.globalData.store.getters.printTemplate ? app.globalData.store.getters.printTemplate.sheetMode : 'PRINT_SHEET',
-					privacyList: JSON.stringify(privacyList),
-					appreciationParmInfos: app.globalData.store.getters.userLastPrinter.flag == 2 ? JSON.stringify(appreciationList) : '',
-					tbSheetInfo: JSON.stringify(tbSheetInfo),
-					staffCode: eface.type === "xie" ? eface.staffCode : '',
-					offLineSheetId: eface.type === "pu" ? eface.companyId : eface.type === "cainiao" ? eface.id : '',
-					eOrderType: eface.type === "pu" ? 1 : eface.type === "cainiao" ? 2 : eface.type === "xie" ? 4 : '',
-					deviceId: app.globalData.store.getters.userLastPrinter.flag == 0 ? null : app.globalData.store.getters.userLastPrinter.deviceId,
-					pFlag: app.globalData.store.getters.userLastPrinter.flag,
-					qrcodeId: app.globalData.store.getters.userLastPrinter.flag == 2 ? app.globalData.store.getters.userLastPrinter.qrcodeId : '',
-					userNickName: app.globalData.store.getters.userName,
-					printerName: app.globalData.store.getters.userLastPrinter.name || app.globalData.store.getters.userLastPrinter.deviceLabel || null,
-					shareId: eface.shareId || null,
-					version: '4'
-				}
+				
 			}
             // let param = {
             //     orderIds: JSON.stringify(orderIds),
