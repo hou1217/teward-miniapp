@@ -1008,7 +1008,6 @@ export default {
 			}
 
 			editMiniOrder({
-				request: JSON.stringify({
 					id: address.id,
 					sendMan: address.sendMan,
 					sendPhone: address.sendMobile || address.sendPhone,
@@ -1025,10 +1024,9 @@ export default {
 					goodsType: address.title,
 					remark: address.sellerMessage,
 					weight: address.weight,
-					collectionMoney: address.collectionMoney,
-					freightMoney: address.freightMoney,
-					topayMoney: address.topayMoney
-				})
+			        collectionMoney: address.daishouMoney ? parseFloat(address.daishouMoney) : null,
+					freightMoney: address.baojiaMoney ? parseFloat(address.baojiaMoney) : null,
+					topayMoney: address.daofuMoney ? parseFloat(address.daofuMoney) : null
 			}).then(res => {
 				if (res.status) {
 					uni.navigateBack({

@@ -280,7 +280,8 @@ export default {
                 uni.setStorageSync('userLastPrinter', userLastPrinter);
             } //调用打印接口
 			 let param = {}
-			if (this.repeat) {
+			 console.log(this.repeat || (isDirectPrint && this.lists[directIndex].billInfo))
+			if (this.repeat || (isDirectPrint && this.lists[directIndex].billInfo)) {
 				param = {
 					orderIds: JSON.stringify(orderIds),
 					sheetMode: app.globalData.store.getters.printTemplate ? app.globalData.store.getters.printTemplate.sheetMode : 'PRINT_SHEET',
