@@ -222,7 +222,7 @@
 												</view>
 												<view class="courier-id" v-if="item.type === 'pu'">{{ item.companyId }}</view>
 												<view class="courier-id" v-else-if="item.type === 'xie'">{{ item.staffCode }}</view>
-												<view class="courier-id" v-else-if="item.type === 'cainiao'">{{ item.id }}</view>
+												<view class="courier-id" v-else-if="item.type === 'cainiao'">{{ item.shopName }}</view>
 												<view class="eface-money" v-if="item.type==='cainiao'">余额：{{item.segmentInfo.sheetAmount}}</view>
 												<view class="eface-money" v-if="item.type==='pu'">余额：{{item.electronicCount}}</view>
 											</view>
