@@ -1550,7 +1550,7 @@ export default {
                                 const sender = contents[0].data.sender;
                                 const rec = contents[0].data.recipient;
                                 const order = {
-                                    cpcl: printResult.printCPCL ? printResult.printCPCL[i] : null,
+                                    cpcl: thisPrintParam.printCPCL || null,
                                     billCode: contents[0].data.waybillCode,
                                     orderType: JSON.stringify(titleArr),
                                     showBillCode: contents[0].data.showBillCode,

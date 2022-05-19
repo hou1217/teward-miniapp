@@ -449,8 +449,8 @@ export default {
 		let currPage = pages[pages.length - 1];
 		if (currPage.data.address == undefined || currPage.data.address == '') {
 		} else {
-			this.address = currPage.data.address;
-			this.changeAddress = currPage.data.address;
+			this.address = {...currPage.data.address};
+			this.changeAddress = {...currPage.data.address};
 			console.log(this.address);
 		}
 	},

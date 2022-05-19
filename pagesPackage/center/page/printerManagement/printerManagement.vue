@@ -308,6 +308,7 @@ export default {
             bleUtil
                 .checkBluetoothAdapterAvailable()
                 .then((res) => {
+					console.log(res)
                     if (res.available) {
                         scanTimeout = setTimeout(function () {
                             that.stopBluetoothDevicesDiscovery();
@@ -337,6 +338,7 @@ export default {
                     }
                 })
                 .catch((err) => {
+					console.log(err)
                     that.showModal('手机蓝牙未开启,请前往开启');
                     that.endSearch();
                 });

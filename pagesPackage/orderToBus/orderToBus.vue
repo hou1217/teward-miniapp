@@ -121,6 +121,7 @@ export default {
 			this.hasReceiveAddress = currPage.data.hasReceiveAddress;
 		}
 		this.wxUser = uni.getStorageSync('shareUserInfo')
+		uni.hideLoading();
 	},
 	methods: {
 		// 判断用户授权
