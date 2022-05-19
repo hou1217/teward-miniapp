@@ -668,7 +668,7 @@ class BleUtil {
             cpclList.forEach(async function (instructSet) {
                 console.log('instructSet', instructSet);
                 const buffer = uni.base64ToArrayBuffer(instructSet);
-                await me.bleWrapper.writeBLECharacteristicValue(target.deviceId, target.serviceId, target.characteristic.write, buffer);
+                await me.bleWrapper.writeBLECharacteristicValue(target.deviceId, target.serviceId, target.characteristic ? target.characteristic.write: null, buffer);
             });
             utils.event.trigger('changeRepeatTag');
         } else {
@@ -676,7 +676,7 @@ class BleUtil {
             let cpclList = await me.buildCPCLListForAndroid(order);
             cpclList.forEach(async (item) => {
                 const buffer = uni.base64ToArrayBuffer(item);
-                await this.bleWrapper.writeBLECharacteristicValue(target.deviceId, target.serviceId, target.characteristic.write, buffer);
+                await this.bleWrapper.writeBLECharacteristicValue(target.deviceId, target.serviceId, target.characteristic ? target.characteristic.write : null, buffer);
             });
             utils.event.trigger('changeRepeatTag');
         }

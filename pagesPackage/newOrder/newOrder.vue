@@ -1470,7 +1470,8 @@ export default {
                 if (res.status) {
                     const printResult = res.result; // 云打印结果处理
 
-                    if (app.globalData.store.getters.userLastPrinter.flag != 0 && res.result.realNameList.length > 0) {
+                    if (app.globalData.store.getters.userLastPrinter.flag != 0 && res.result.realNameList && res.result.realNameList.length > 0) {
+						console.log('进入realNameList')
                         let realName = [];
                         const list = res.result.realNameList;
                         list.forEach((item, index) => {
@@ -1572,7 +1573,7 @@ export default {
 									freightMoney: contents[0].data.order ? contents[0].data.order.freightMoney : '',
 									topayMoney: contents[0].data.order ? contents[0].data.order.topayMoney : ''
                                 };
-
+								console.log('发送给打印机的参数：', order)
                                 if (isIOS) {
                                     try {
                                         await bleUtil.print(order, isIOS);

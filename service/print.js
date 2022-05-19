@@ -461,8 +461,9 @@ export default {
                         isPrint: false //  关闭物流公司选择
                     });
 
-                    if (app.globalData.store.getters.userLastPrinter.flag != 0 && res.result.realNameList.length > 0) {
-                        let realName = [];
+                    if (app.globalData.store.getters.userLastPrinter.flag != 0 && res.result.realNameList && res.result.realNameList.length > 0) {
+                        console.log('进入realNameList')
+						let realName = [];
                         const list = res.result.realNameList;
                         list.forEach((item, index) => {
                             realName.push(item);
@@ -563,7 +564,7 @@ export default {
 									freightMoney: contents[0].data.order ? contents[0].data.order.freightMoney : '',
 									topayMoney: contents[0].data.order ? contents[0].data.order.topayMoney : ''
                                 };
-
+								console.log('发送给打印机的参数：', order)
                                 if (isIOS) {
                                     const ble = new BleUtil();
 
