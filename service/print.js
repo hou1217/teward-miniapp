@@ -233,7 +233,7 @@ export default {
             console.log('原单重打列表', this.list);
             console.log('选中打印列表', this.lists);
             let orderIds = [];
-
+			
             if (this.repeat) {
 				orderIds.push(this.list[0].id);
                 // if (this.lists[0].ordertype !== 3) {
@@ -452,7 +452,7 @@ export default {
                 // 原单重打
                 console.log(res);
             }
-
+			console.log('打印返回:' + res)
             try {
                 if (res.status) {
                     const printResult = res.result;

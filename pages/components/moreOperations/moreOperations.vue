@@ -1389,6 +1389,14 @@ export default {
 			console.log(this.efaceList);
 			console.log(this.selectEface);
 			console.log(this.privateList);
+			if (!app.globalData.store.getters.userLastPrinter || !app.globalData.store.getters.connectedPrinter) {
+				uni.showModal({
+					title: '提示',
+					content: '请连接打印机后再打印',
+					showCancel: false
+				});
+				return false
+			}
 			this.nowPrintShow = false
 			this.$emit('print', {
 				detail: {

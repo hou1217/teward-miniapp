@@ -499,7 +499,7 @@ export default {
 		        })
 				var nowAddress = mapData.traces[0].address.prov + mapData.traces[0].address.city + mapData.traces[0].address.area + mapData.traces[0].address.address
 				var receiverAddress = mapData.receiverAddress ? mapData.receiverAddress.prov + mapData.receiverAddress.city + mapData.receiverAddress.area + mapData.receiverAddress.address : ''
-		        if (nowAddress === senderAddress || nowAddress === receiverAddress) {
+		        if (!mapData.traces[0].address.prov || !mapData.traces[0].address.city || nowAddress === senderAddress || nowAddress === receiverAddress) {
 					if (!mapData.receiverAddress) {
 						that.setData({
 							latitude: latitude,
@@ -576,7 +576,7 @@ export default {
 					          longitude: pl[0].longitude,
 					          polyline: [{
 					            points: pl,
-					            color: nowAddress === senderAddress ? '#BDBDBD' : '#027AFF',
+					            color: !mapData.traces[0].address.prov || !mapData.traces[0].address.city || nowAddress === senderAddress ? '#BDBDBD' : '#027AFF',
 					            width: 4
 					          }],
 					          startPoint: that.startPoint,
