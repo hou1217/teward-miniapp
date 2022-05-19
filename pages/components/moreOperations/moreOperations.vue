@@ -521,7 +521,7 @@ export default {
 			// const appreciationList = this.efaceList[this.selectEface].segmentInfo.serviceInfos.filter(item => {
 			// 	return item.isSelected;
 			// });
-			const appreciationList = []
+			let appreciationList = []
 			let tbSheetInfo = {
 				expressCode: '',
 				sendProv: '',
@@ -1072,7 +1072,7 @@ export default {
 				// const appreciationList = this.courierList[this.selectCourier].segmentInfo.serviceInfos.filter(item => {
 				// 	return item.isSelected;
 				// });
-				const appreciationList = []
+				let appreciationList = []
 				this.courierList[this.selectCourier].segmentInfo.serviceInfos.forEach(item => {
 					if (item.serviceType === 12 && this.daishouMoney) {
 						appreciationList.push({

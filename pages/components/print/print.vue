@@ -1668,7 +1668,7 @@ export default {
 			} else {
 				uni.showModal({
 					title: '提示',
-					content: res.message,
+					content: res.result,
 					showCancel: false,
 					cancelColor: '#333333',
 					confirmColor: '#3B95FA'

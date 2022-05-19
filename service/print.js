@@ -329,7 +329,7 @@ export default {
 					} else {
 						const eface = this.efaceList[this.selectEface]
 						// const appreciationList = this.efaceList[this.selectEface].segmentInfo.serviceInfos.filter(item => { return item.isSelected })
-						const appreciationList = []
+						let appreciationList = []
 						let tbSheetInfo = {
 							expressCode: '',
 							sendProv: '',

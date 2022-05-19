@@ -58,7 +58,7 @@
 			</view>
 			<view>
 			    <text class="label">快递服务：</text>
-			    <text class="addr" v-if="billInfo.billCode">
+			    <text class="addr" v-if="billInfo && billInfo.billCode">
 					<text style="padding-right: 20rpx;" v-for="item in billInfo.billIncrementDtoList" :key="item.increType">{{getIncrement2(item)}}</text>
 				</text>
 				<text class="addr" v-else>
