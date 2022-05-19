@@ -58,8 +58,11 @@
 			</view>
 			<view>
 			    <text class="label">快递服务：</text>
-			    <text class="addr">
-					<text style="padding-right: 20rpx;" v-for="item in orderIncrementList">{{getIncrement(item)}}</text>
+			    <text class="addr" v-if="billInfo.billCode">
+					<text style="padding-right: 20rpx;" v-for="item in billInfo.billIncrementDtoList" :key="item.increType">{{getIncrement2(item)}}</text>
+				</text>
+				<text class="addr" v-else>
+					<text style="padding-right: 20rpx;" v-for="item in orderIncrementList" :key="item.increType">{{getIncrement(item)}}</text>
 				</text>
 			</view>
         </view>
@@ -220,22 +223,22 @@ export default {
 				3: '到付',
 				6: '保价'
 			},
-			// incrementList: {
-			// 	0: '尊享',
-			// 	1: '优鲜送',
-			// 	2: '星联',
-			// 	3: '当日达',
-			// 	4: '星联同城',
-			// 	5: '星联文件',
-			// 	7: '冷链尊享',
-			// 	8: '冷链优鲜送',
-			// 	9: 'VIP尊享',
-			// 	10: '标快',
-			// 	11: '特快',
-			// 	12: '代收',
-			// 	13: '到付',
-			// 	14: '保价'
-			// },
+			incrementList2: {
+				0: '尊享',
+				1: '优鲜送',
+				2: '星联',
+				3: '当日达',
+				4: '星联同城',
+				5: '星联文件',
+				7: '冷链尊享',
+				8: '冷链优鲜送',
+				9: 'VIP尊享',
+				10: '标快',
+				11: '特快',
+				12: '代收',
+				13: '到付',
+				14: '保价'
+			},
 			efaceList: [],
 			selectEface: '',
 			privateList: []
@@ -255,6 +258,10 @@ export default {
             type: Array,
             default: () => []
         },
+		billInfo: {
+		    type: Object,
+		    default: () => ({})
+		},
         orderInfo: {
             type: Object,
             default: () => ({})
@@ -304,6 +311,13 @@ export default {
 				return this.incrementList[item.increType];
 			}
 		},
+		getIncrement2(item) {
+			if (item.increType === 12 || item.increType === 13 || item.increType === 14) {
+				return this.incrementList2[item.increType] + '(金额：' + item.increValue + '）';
+			} else {
+				return this.incrementList2[item.increType];
+			}
+		},
         // 更多操作
         onMore: function (e) {
             console.log(this.from);
@@ -315,7 +329,7 @@ export default {
             this.$emit('edit');
         },
         handlePrintOrder: function () {
-			if (item.billCode) {
+			if (this.billInfo.billCode) {
 				this.$emit('hasBillPrint')
 			} else {
 				this.printOrder(false);

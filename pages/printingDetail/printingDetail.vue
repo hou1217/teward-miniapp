@@ -20,6 +20,7 @@
             :print="print"
             :list="list"
 			:orderIncrementList = "orderIncrementList"
+			:billInfo="billInfo"
             :order-info="orderInfo"
             :from="from"
             @edit="editOrder"
@@ -69,6 +70,7 @@ export default {
                 staffName: '',
                 printDateTime: []
             },
+			billInfo: {},
             from: '',
             supplierItem: null,
             // 选择的供货商信息
@@ -259,6 +261,7 @@ export default {
                     orderInfo.shopName = res.result.shopName;
                     this.setData(
                         {
+							billInfo: res.result.billInfo || {},
                             orderInfo: orderInfo,
                             goodsInfo: res.result.goodsInfo,
 							orderIncrementList: res.result.orderIncrementList,

@@ -49,17 +49,11 @@
 					<view class="rec_addr">
 						<view>{{ item.recProvince }}-{{ item.receivCity }}-{{ item.receivCounty }}{{ item.receivAddress }}</view>
 					</view>
-					<view class="increment-list">
+					<view class="increment-list" v-if="item.billInfo && item.billInfo.billCode">
+						<view class="increment-column" v-for="item2 in item.billInfo.billIncrementDtoList" :key="item2.id">{{getIncrement2(item2)}}</view>
+					</view>
+					<view class="increment-list" v-else>
 						<view class="increment-column" v-for="item2 in item.orderIncrementList" :key="item2.id">{{getIncrement(item2)}}</view>
-						<!-- 						<view class="increment-column">
-							保价¥30
-						</view>
-						<view class="increment-column">
-							保价¥30
-						</view>
-						<view class="increment-column">
-							保价¥30
-						</view> -->
 					</view>
 				</view>
 				<!-- 已打印 -->
@@ -732,22 +726,22 @@ export default {
 				3: '到付',
 				6: '保价'
 			},
-			// incrementList: {
-			// 	0: '尊享',
-			// 	1: '优鲜送',
-			// 	2: '星联',
-			// 	3: '当日达',
-			// 	4: '星联同城',
-			// 	5: '星联文件',
-			// 	7: '冷链尊享',
-			// 	8: '冷链优鲜送',
-			// 	9: 'VIP尊享',
-			// 	10: '标快',
-			// 	11: '特快',
-			// 	12: '代收',
-			// 	13: '到付',
-			// 	14: '保价'
-			// },
+			incrementList2: {
+				0: '尊享',
+				1: '优鲜送',
+				2: '星联',
+				3: '当日达',
+				4: '星联同城',
+				5: '星联文件',
+				7: '冷链尊享',
+				8: '冷链优鲜送',
+				9: 'VIP尊享',
+				10: '标快',
+				11: '特快',
+				12: '代收',
+				13: '到付',
+				14: '保价'
+			},
 			getEface: false,
 			isPlateForm: false,
 			incrementVisible: false,
@@ -1180,6 +1174,13 @@ export default {
 				return this.incrementList[item.increType] + '¥' + item.money;
 			} else {
 				return this.incrementList[item.increType];
+			}
+		},
+		getIncrement2(item) {
+			if (item.increType === 12 || item.increType === 13 || item.increType === 14) {
+				return this.incrementList2[item.increType] + '¥' + item.increValue;
+			} else {
+				return this.incrementList2[item.increType];
 			}
 		},
 		radioCourierChange(index) {
@@ -3057,6 +3058,7 @@ export default {
 	.increment-list {
 		display: flex;
 		align-items: center;
+		flex-wrap: wrap;
 		.increment-column {
 			background-color: #fefaf3;
 			border-radius: 8rpx;

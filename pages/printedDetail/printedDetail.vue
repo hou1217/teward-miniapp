@@ -18,6 +18,7 @@
 			ref="printDetail"
             :print="print"
             :list="list"
+			:billInfo="billInfo"
             :order-info="orderInfo"
             :goods-info="goodsInfo"
             :print-date-time="printDateTime"
@@ -188,6 +189,7 @@ export default {
                     orderInfo.shopName = res.result.shopName;
                     this.setData(
                         {
+							billInfo: res.result.billInfo,
                             orderInfo: orderInfo,
                             goodsInfo: res.result.goodsInfo,
                             subList: {
