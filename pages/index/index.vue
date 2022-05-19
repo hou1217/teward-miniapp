@@ -423,25 +423,25 @@ export default {
 
                     let url = res.path || res.result;
                     let scene = getQueryVariable(url, 'scene');
-                    if (res.result.indexOf('staffCode') != -1) {
+                    if (url.indexOf('staffCode') != -1) {
                         getApp().globalData.isScan = true;
-                        this.jumpByStaffCode(getQueryVariable(res.result, 'staffCode'));
-                    } else if (res.result.indexOf('expressmanCode') != -1) {
+                        this.jumpByStaffCode(getQueryVariable(url, 'staffCode'));
+                    } else if (url.indexOf('expressmanCode') != -1) {
                         // 扫描协议快递员
                         getApp().globalData.isScan = true; // 通过快递员账号获取该快递员的账号状态
 
-                        this.jumpByStaffCode(getQueryVariable(res.result, 'expressmanCode'));
+                        this.jumpByStaffCode(getQueryVariable(url, 'expressmanCode'));
                     } else if (scene) {
                         // 扫（寄件码）的二维码
                         // 扫描共享面单账号和协议快递员的二维码
                         this.handleOptionsScene(scene);
-                    } else if (this.validateCloudPrinterUrl(res.result)) {
+                    } else if (this.validateCloudPrinterUrl(url)) {
                         // 扫描云打印机的二维码
                         this.addCloudPrint(res);
-                    } else if (res.result && isNumber(res.result)) {
+                    } else if (url && isNumber(url)) {
                         // 扫描运单条形码，跳转到物流详情页面
                         uni.navigateTo({
-                            url: '/pagesPackage/queryOrderNum/queryOrderNum?billCode=' + res.result
+                            url: '/pagesPackage/queryOrderNum/queryOrderNum?billCode=' + url
                         });
                     } else {
                         uni.showModal({

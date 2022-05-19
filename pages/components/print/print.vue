@@ -78,11 +78,12 @@
 				<view
 					v-if="print || (!print && !(item.plateFormID === 'miniapp' && item.platStatus === '0'))"
 					class="rec_more"
+
+				>
+					<image v-if="item.platStatus !== '0'"
 					:data-ind="index"
 					:data-submit="item.platStatus === '0' || item.platStatus === '1' || item.platStatus === '88'"
-					@tap.stop.prevent="onMore"
-				>
-					<image src="/static/images/more_point.png"></image>
+					@tap.stop.prevent="onMore" src="/static/images/more_point.png"></image>
 				</view>
 				<view class="orderItemOperation">
 					<button
@@ -1219,6 +1220,7 @@ export default {
 			this.$nextTick(() => {
 				this.$set(item, 'isSelected', e.detail.value);
 				this.efaceList[this.selectEface].segmentInfo.serviceInfos[index] = item;
+				console.log(this.efaceList[this.selectEface].segmentInfo.serviceInfos)
 			});
 		},
 		handleSupplierShow() {
