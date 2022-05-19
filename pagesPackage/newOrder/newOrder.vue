@@ -1528,7 +1528,7 @@ export default {
                                 const contents = thisPrintParam.contents;
                                 let current = new Date();
 								const titleArr = []
-                                var titles = contents[0].data.shippingOptions;
+                                var titles = contents[0].data.shippingOptions || [];
 								titles.forEach(item => {
 									let title = ''
 									if (item.title === '到付') {
@@ -1548,30 +1548,75 @@ export default {
                                 //     title = title + '：' + contents[0].data.shippingOption.services.codAmount;
                                 // }
 
-                                const sender = contents[0].data.sender;
-                                const rec = contents[0].data.recipient;
+								const sender = contents[0].data.sender || {
+									address: {
+										city: null,
+										detail: null,
+										district: null,
+										province: null,
+										town: null
+									},
+									company: null,
+									mobile: null,
+									name: null,
+									phone: null
+								};
+                                const rec = contents[0].data.recipient || {
+									address: {
+										city: null,
+										detail: null,
+										district: null,
+										province: null,
+										town: null
+									},
+									company: null,
+									mobile: null,
+									name: null,
+									phone: null
+								};
                                 const order = {
-                                    cpcl: thisPrintParam.printCPCL || null,
-                                    billCode: contents[0].data.waybillCode,
-                                    orderType: JSON.stringify(titleArr),
-                                    showBillCode: contents[0].data.showBillCode,
-                                    goods: contents[1].data.order ? contents[1].data.order.goodsTitleAndNum : null,
-                                    sellerRemark: contents[1].data.order && contents[1].data.order.sellerRemark ? contents[1].data.order.sellerRemark : '',
-                                    tid: contents[1].data.order ? contents[1].data.order.tid : null,
-                                    bigPen: contents[0].data.routingInfo.routeCode,
-                                    packgeName: contents[0].data.routingInfo.consolidation.name || '',
-                                    printDate: utils.formatDate(current, '-', 'date'),
-                                    recMan: rec.name,
-                                    recPhone: rec.mobile == null ? rec.phone.replace(/♥/g, '*') : rec.mobile.replace(/♥/g, '*'),
-                                    recAddress: rec.address.province + rec.address.city + rec.address.district + rec.address.detail,
-                                    sendMan: sender.name,
-                                    sendPhone: sender.mobile == null ? sender.phone : sender.mobile,
-                                    sendAddress: sender.address.province + sender.address.city + sender.address.district + sender.address.detail,
-                                    printTime: utils.formatDate(current, '-', 'time'),
-                                    weight: contents[0].data.order && contents[0].data.order.weight ? contents[0].data.order.weight / 1000 : '',
-                                    collectionMoney: contents[0].data.order ? contents[0].data.order.collectionMoney : '',
+									cpcl: thisPrintParam.printCPCL || null,
+									billCode: contents[0].data.waybillCode,
+									orderType: JSON.stringify(titleArr),
+									showBillCode: contents[0].data.showBillCode,
+									goods: contents[1].data.order ? contents[1].data.order.goodsTitleAndNum : null,
+									sellerRemark: contents[1].data.order && contents[1].data.order.sellerRemark ? contents[1].data.order.sellerRemark : '',
+									tid: contents[1].data.order ? contents[1].data.order.tid : null,
+									bigPen: contents[0].data.routingInfo ? contents[0].data.routingInfo.routeCode : null,
+									packgeName: contents[0].data.routingInfo &&contents[0].data.routingInfo.consolidation ? contents[0].data.routingInfo.consolidation.name : '',
+									printDate: utils.formatDate(current, '-', 'date'),
+									recMan:  rec.name || '',
+									recPhone: rec.mobile == null ? rec.phone.replace(/♥/g, '*') : rec.mobile.replace(/♥/g, '*'),
+									recAddress: rec.address.province + rec.address.city + rec.address.district + rec.address.detail,
+									sendMan: sender.name || '',
+									sendPhone: sender.mobile == null ? sender.phone : sender.mobile,
+									sendAddress: sender.address.province + sender.address.city + sender.address.district + sender.address.detail,
+									printTime: utils.formatDate(current, '-', 'time'),
+									weight: contents[0].data.order && contents[0].data.order.weight ? contents[0].data.order.weight / 1000 : '',
+									collectionMoney: contents[0].data.order ? contents[0].data.order.collectionMoney : '',
 									freightMoney: contents[0].data.order ? contents[0].data.order.freightMoney : '',
 									topayMoney: contents[0].data.order ? contents[0].data.order.topayMoney : ''
+         //                            cpcl: thisPrintParam.printCPCL || null,
+         //                            billCode: contents[0].data.waybillCode,
+         //                            orderType: JSON.stringify(titleArr),
+         //                            showBillCode: contents[0].data.showBillCode,
+         //                            goods: contents[1].data.order ? contents[1].data.order.goodsTitleAndNum : null,
+         //                            sellerRemark: contents[1].data.order && contents[1].data.order.sellerRemark ? contents[1].data.order.sellerRemark : '',
+         //                            tid: contents[1].data.order ? contents[1].data.order.tid : null,
+         //                            bigPen: contents[0].data.routingInfo.routeCode,
+         //                            packgeName: contents[0].data.routingInfo.consolidation.name || '',
+         //                            printDate: utils.formatDate(current, '-', 'date'),
+         //                            recMan: rec.name,
+         //                            recPhone: rec.mobile == null ? rec.phone.replace(/♥/g, '*') : rec.mobile.replace(/♥/g, '*'),
+         //                            recAddress: rec.address.province + rec.address.city + rec.address.district + rec.address.detail,
+         //                            sendMan: sender.name,
+         //                            sendPhone: sender.mobile == null ? sender.phone : sender.mobile,
+         //                            sendAddress: sender.address.province + sender.address.city + sender.address.district + sender.address.detail,
+         //                            printTime: utils.formatDate(current, '-', 'time'),
+         //                            weight: contents[0].data.order && contents[0].data.order.weight ? contents[0].data.order.weight / 1000 : '',
+         //                            collectionMoney: contents[0].data.order ? contents[0].data.order.collectionMoney : '',
+									// freightMoney: contents[0].data.order ? contents[0].data.order.freightMoney : '',
+									// topayMoney: contents[0].data.order ? contents[0].data.order.topayMoney : ''
                                 };
 								console.log('发送给打印机的参数：', order)
                                 if (isIOS) {
