@@ -452,7 +452,7 @@ export default {
                 // 原单重打
                 console.log(res);
             }
-			console.log('打印返回:' + res)
+			console.log('打印返回:', res)
             try {
                 if (res.status) {
                     const printResult = res.result;

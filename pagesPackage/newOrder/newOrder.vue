@@ -1464,7 +1464,7 @@ export default {
             // 如果是蓝牙打印，前端把打印数据发送给服务端，服务端生成相应的CPCL指令，前端根据指令调用打印机打印
 
             const res = app.globalData.store.getters.userLastPrinter.flag == 0 ? await printOrders(param) : await doPrint(param);
-			console.log('打印返回:' + res)
+			console.log('打印返回:', res)
             try {
 				this.nowPrintShow = false
                 if (res.status) {
