@@ -370,8 +370,10 @@ export default {
 						console.log(this.selectEface)
 						console.log(this.efaceList[this.selectEface].segmentInfo.serviceInfos)
 						const serviceInfos = this.efaceList[this.selectEface].segmentInfo.serviceInfos || []
+						console.log('serviceInfos:', serviceInfos)
 						serviceInfos.forEach(item => {
 							if (item.serviceType === 12 && this.daishouMoney) {
+								console.log('serviceType: 12', item)
 								appreciationList.push({
 									serviceCode: item.serviceCode,
 									serviceName: item.serviceName,
@@ -380,6 +382,7 @@ export default {
 									apperciationParmType: null,
 								})
 							} else if (item.serviceType === 13 && this.daofuMoney) {
+								console.log('serviceType: 13', item)
 								appreciationList.push({
 									serviceCode: item.serviceCode,
 									serviceName: item.serviceName,
@@ -388,6 +391,7 @@ export default {
 									apperciationParmType: null,
 								})
 							} else if (item.serviceType === 14 && this.baojiaMoney) {
+								console.log('serviceType: 14', item)
 								appreciationList.push({
 									serviceCode: item.serviceCode,
 									serviceName: item.serviceName,
@@ -396,6 +400,7 @@ export default {
 									apperciationParmType: null,
 								})
 							} else if(item.isSelected) {
+								console.log('serviceType: else', item)
 								appreciationList.push({
 									serviceCode: item.serviceCode,
 									serviceName: item.serviceName,
@@ -403,14 +408,16 @@ export default {
 									apperciationParmValue: null,
 									apperciationParmType: null,
 								})
+								console.log('serviceType: else', appreciationList)
 							}
 						})
+						console.log('appreciationList:', appreciationList)
 						param = {
 							orderIds: JSON.stringify(orderIds),
 							expressNo: eface.expressNo || 'ZTO',
 							sheetMode: app.globalData.store.getters.printTemplate ? app.globalData.store.getters.printTemplate.sheetMode : 'PRINT_SHEET',
 							privacyList: JSON.stringify(privacyList),
-							appreciationParmInfos: app.globalData.store.getters.userLastPrinter.flag == 2 ? JSON.stringify(appreciationList) : '',
+							appreciationParmInfos: JSON.stringify(appreciationList),
 							tbSheetInfo: JSON.stringify(tbSheetInfo),
 							staffCode: eface.type === "xie" ? eface.staffCode : '',
 							offLineSheetId: eface.type === "pu" ? eface.companyId : eface.type === "cainiao" ? eface.id : '',
