@@ -29,6 +29,7 @@
             @more="moreEvent"
             @openEface="openEfaceEvent"
             @printer="printerEvent"
+			@hasBillPrint="hasBillPrintEvent"
             @cancelProxyOrder="cancelProxyOrder"
         ></printDetail>
         <!-- 更多操作 -->
@@ -176,6 +177,11 @@ export default {
         this.get_page_data();
     },
     methods: {
+		hasBillPrintEvent() {
+			this.$refs.moreOperationsRef.onRepeat({
+				repeat: true
+			})
+		},
 		printDetail(e) {
 			this.$refs.printDetail.handleSurePrint(e)
 		},

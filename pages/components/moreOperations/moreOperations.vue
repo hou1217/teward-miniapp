@@ -558,7 +558,8 @@ export default {
 					taoBaoAppreciationParmInfos: []
 				}
 			}
-			this.efaceList[this.selectEface].segmentInfo.serviceInfos.forEach(item => {
+			const serviceInfos = this.efaceList[this.selectEface].segmentInfo.serviceInfos || []
+			serviceInfos.forEach(item => {
 					if (item.serviceType === 12 && this.daishouMoney) {
 						appreciationList.push({
 							serviceCode: item.serviceCode,
@@ -639,7 +640,7 @@ export default {
 			this.efaceShow = false;
 			if (res.status) {
 				if (res.result.errorList.length > 0) {
-					if (res.result.errorList[0].indexOf('未实名') > -1) {
+					if (res.result.errorList[0].message.indexOf('未实名') > -1) {
 						uni.showModal({
 							title: '温馨提示',
 							content: `您的实名信息已失效，请重新填写实名信息`,
@@ -673,7 +674,14 @@ export default {
 
 					uni.showModal({
 						title: '提示',
-						content: res.message,
+						content: res.result.errorList[0].message,
+						showCancel: false
+					});
+				} else {
+					
+					uni.showModal({
+						title: '提示',
+						content: '获取面单成功',
 						showCancel: false
 					});
 				}

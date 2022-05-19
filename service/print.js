@@ -366,7 +366,11 @@ export default {
 								taoBaoAppreciationParmInfos: []
 							}
 						}
-						this.efaceList[this.selectEface].segmentInfo.serviceInfos.forEach(item => {
+						console.log(this.efaceList)
+						console.log(this.selectEface)
+						console.log(this.efaceList[this.selectEface].segmentInfo.serviceInfos)
+						const serviceInfos = this.efaceList[this.selectEface].segmentInfo.serviceInfos || []
+						serviceInfos.forEach(item => {
 							if (item.serviceType === 12 && this.daishouMoney) {
 								appreciationList.push({
 									serviceCode: item.serviceCode,
