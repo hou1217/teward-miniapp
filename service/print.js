@@ -248,7 +248,7 @@ export default {
                     orderIds.push(this.lists[directIndex].id);
                 } else {
                     _checked.map((item, i) => {
-                        if (item && this.lists[i].ordertype !== 3) {
+                        if (item) {
                             orderIds.push(this.lists[i].id);
                         }
                     });
@@ -266,8 +266,9 @@ export default {
                 });
                 return;
             } // 获取用户设置的面单模版
-
+			console.log('privateList:', this.privateList)
            const privacyList = this.privateList.filter(item => { return item.checked }).map(item => item.value)
+		   console.log('privacyList:', privacyList)
             if (app.globalData.store.getters.userLastPrinter.flag == 0) {
                 const connectedDevices = await new BleUtil().getConnectedBluetoothDevices({
                     services: [app.globalData.store.getters.userLastPrinter.serviceId]
@@ -343,9 +344,9 @@ export default {
 							taoBaoAppreciationParmInfos: []
 						}
 						if (eface.type === 'cainiao') {
-							const increment = this.efaceList[this.selectEface].segmentInfo.serviceInfos.filter(item => {
-								return item.isSelected;
-							});
+							// const increment = this.efaceList[this.selectEface].segmentInfo.serviceInfos.filter(item => {
+							// 	return item.isSelected;
+							// });
 							// const incrementList = increment.map(item => {
 							// 	return {
 									

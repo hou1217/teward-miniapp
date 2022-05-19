@@ -1605,13 +1605,36 @@ export default {
 			let plate = [];
 			let express = [];
 			const ids = []
+			let agentOrder = []; // 直接打印
+			if (this.printAll > 10) {
+			    uni.showModal({
+			        title: '提示',
+			        content: '一次最多可批量打印10单',
+			        cancelColor: '#333333',
+			        confirmColor: '#3B95FA'
+			    });
+			    return;
+			} // 到付订单数组
 			this.checked.map((item, index) => {
 				if (item) {
 					ids.push(this.lists[index].id)
 					express.push(this.lists[index].expressNo);
 					plate.push(this.lists[index].plateFormID);
+					if (item.agentStatus === 1 || item.agentStatus === 3) {
+					    agentOrder.push(orderItem);
+					}
 				}
 			});
+			if (agentOrder.length > 0) {
+			    uni.showModal({
+			        title: '提示',
+			        content: '您的订单已提交给供货商，请联系供货商打印',
+			        showCancel: false,
+			        cancelColor: '#333333',
+			        confirmColor: '#3B95FA'
+			    });
+			    return;
+			}
 			express = Array.from(new Set(express));
 			plate = Array.from(new Set(plate));
 			if (express.length > 1) {

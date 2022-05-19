@@ -315,7 +315,11 @@ export default {
             this.$emit('edit');
         },
         handlePrintOrder: function () {
-            this.printOrder(false);
+			if (item.billCode) {
+				this.$emit('hasBillPrint')
+			} else {
+				this.printOrder(false);
+			}
         },
 		handleReprintOrder: function () {
             this.$emit('rePrinter', {

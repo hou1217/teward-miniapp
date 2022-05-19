@@ -1663,7 +1663,7 @@ export default {
 
                                         if (res.confirm) {
                                             uni.switchTab({
-                                                url: '../printing/printing'
+                                                url: '/pages/printing/printing'
                                             });
                                         } else if (res.cancel) {
                                             uni.navigateTo({
@@ -1802,7 +1802,7 @@ export default {
                                 );
                                 app.globalData.query = {};
                                 uni.navigateTo({
-                                    url: `/pages/applyAgreement/applyAgreement?staffCode=${this.faceAccount.sheetAccount}&from=realName`
+                                    url: `/pagesPackage/applyAgreement/applyAgreement?staffCode=${this.faceAccount.sheetAccount}&from=realName`
                                 });
                             } else if (res.cancel) {
                             }
@@ -1950,7 +1950,7 @@ export default {
                                     );
                                     app.globalData.query = {};
                                     uni.navigateTo({
-                                        url: `/pages/applyAgreement/applyAgreement?staffCode=${arr[0].empCode}&from=realName`
+                                        url: `/pagesPackage/applyAgreement/applyAgreement?staffCode=${arr[0].empCode}&from=realName`
                                     });
                                 } else if (res.cancel) {
                                 }
@@ -2045,7 +2045,7 @@ export default {
 			                    if (res.confirm) {
 			                        //
 			                    } else if (res.cancel) {
-			                        uni.navigateTo({
+			                        uni.switchTab({
 			                            url: '/pages/printing/printing'
 			                        });
 			                    }
