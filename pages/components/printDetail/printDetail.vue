@@ -66,7 +66,7 @@
         <view class="content_box1">
             <view>
                 <text class="label">订单号：</text>
-                <text class="addr">{{ orderInfo.tid ? orderInfo.tid : '' }}</text>
+                <text class="addr" @tap="copyOrderId(orderInfo.tid)">{{ orderInfo.tid ? orderInfo.tid : '' }}<text class="copy-img"></text></text>
             </view>
             <view v-if="orderInfo.expressName">
                 <text class="label">物流公司：</text>
@@ -191,6 +191,7 @@ import regeneratorRuntime from '../../../libs/regenerator';
 import { selectOrderInfo, deleteOrder } from '../../../utils/service';
 import printOrder from '../../../service/print';
 import { formatTime } from '../../../utils/util';
+const utils = require('../../../utils/util');
 const app = getApp();
 export default {
     data() {
@@ -215,21 +216,26 @@ export default {
                 onError() {}
             },
 			incrementList: {
-				0: '尊享',
-				1: '优鲜送',
-				2: '星联',
-				3: '当日达',
-				4: '星联同城',
-				5: '星联文件',
-				7: '冷链尊享',
-				8: '冷链优鲜送',
-				9: 'VIP尊享',
-				10: '标快',
-				11: '特快',
-				12: '代收',
-				13: '到付',
-				14: '保价'
+				1: '代收',
+				3: '到付',
+				6: '保价'
 			},
+			// incrementList: {
+			// 	0: '尊享',
+			// 	1: '优鲜送',
+			// 	2: '星联',
+			// 	3: '当日达',
+			// 	4: '星联同城',
+			// 	5: '星联文件',
+			// 	7: '冷链尊享',
+			// 	8: '冷链优鲜送',
+			// 	9: 'VIP尊享',
+			// 	10: '标快',
+			// 	11: '特快',
+			// 	12: '代收',
+			// 	13: '到付',
+			// 	14: '保价'
+			// },
 			efaceList: [],
 			selectEface: '',
 			privateList: []
@@ -271,6 +277,9 @@ export default {
         }
     },
     methods: {
+		copyOrderId(value) {
+			utils.copyValue(value)
+		},
 		formatDateChange(date) {
 			return formatTime(new Date(date))
 		},
@@ -289,7 +298,7 @@ export default {
 			this.executePrint(false);
 		},
 		getIncrement(item) {
-			if (item.increType === 12 || item.increType === 13 || item.increType === 14) {
+			if (item.increType === 1 || item.increType === 3 || item.increType === 6) {
 				return this.incrementList[item.increType] + '(金额：' + item.money + '）';
 			} else {
 				return this.incrementList[item.increType];
@@ -567,5 +576,35 @@ export default {
 }
 .cont_title {
     color: #999;
+}
+.copy-img {
+	display: inline-block;
+	position: relative;
+	box-sizing: border-box;
+	width: 22rpx;
+	height: 22rpx;
+	margin-left: 20rpx;
+	margin-right: 10rpx;
+}
+
+.copy-img::before {
+	position: absolute;
+	content: '';
+	top: 0;
+	left: 0;
+	width: 17rpx;
+	height: 17rpx;
+	border-top: 2rpx solid #ccc;
+	border-left: 2rpx solid #ccc;
+}
+
+.copy-img::after {
+	position: absolute;
+	content: '';
+	top: 6rpx;
+	left: 6rpx;
+	width: 16rpx;
+	height: 16rpx;
+	border: 2rpx solid #ccc;
 }
 </style>

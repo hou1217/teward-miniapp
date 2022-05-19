@@ -728,21 +728,26 @@ export default {
 			selectCourier: '',
 			selectEface: '',
 			incrementList: {
-				0: '尊享',
-				1: '优鲜送',
-				2: '星联',
-				3: '当日达',
-				4: '星联同城',
-				5: '星联文件',
-				7: '冷链尊享',
-				8: '冷链优鲜送',
-				9: 'VIP尊享',
-				10: '标快',
-				11: '特快',
-				12: '代收',
-				13: '到付',
-				14: '保价'
+				1: '代收',
+				3: '到付',
+				6: '保价'
 			},
+			// incrementList: {
+			// 	0: '尊享',
+			// 	1: '优鲜送',
+			// 	2: '星联',
+			// 	3: '当日达',
+			// 	4: '星联同城',
+			// 	5: '星联文件',
+			// 	7: '冷链尊享',
+			// 	8: '冷链优鲜送',
+			// 	9: 'VIP尊享',
+			// 	10: '标快',
+			// 	11: '特快',
+			// 	12: '代收',
+			// 	13: '到付',
+			// 	14: '保价'
+			// },
 			getEface: false,
 			isPlateForm: false,
 			incrementVisible: false,
@@ -1161,7 +1166,7 @@ export default {
 			this.incrementVisible = false;
 		},
 		getIncrement(item) {
-			if (item.increType === 12 || item.increType === 13 || item.increType === 14) {
+			if (item.increType === 1 || item.increType === 3 || item.increType === 6) {
 				return this.incrementList[item.increType] + '¥' + item.money;
 			} else {
 				return this.incrementList[item.increType];
