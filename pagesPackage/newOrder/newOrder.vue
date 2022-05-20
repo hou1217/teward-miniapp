@@ -435,7 +435,7 @@ export default {
     },
     data() {
         return {
-			efaceTipsVisible: true,
+			efaceTipsVisible: false,
             send: {},
 
             // 寄件信息

@@ -463,6 +463,16 @@ export default {
             if (this.repeat) {
                 // 原单重打
                 console.log(res);
+				if (!res.status) {
+					uni.showModal({
+						title: '提示',
+						content: res.result,
+						showCancel: false,
+						cancelColor: '#333333',
+						confirmColor: '#3B95FA'
+					});
+					return;
+				}
             }
 			console.log('打印返回:', res)
             try {
