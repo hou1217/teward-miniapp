@@ -92,9 +92,9 @@
 					        <view class="account-content-info">
 					        	<image class="account-icon" :src="expressList[item.expressCode]"></image>
 					        	<view class="account-content">
-					        		<view class="account-company">{{expressNameList[item.expressCode]}}·{{item.electronicName}}</view>
+					        		<view class="account-company">{{expressNameList[item.expressCode]}}<text v-if="item.electronicName">·{{item.electronicName}}</text></view>
 									<view class="account-detail">
-										<view class="account-companyId">账号：{{item.electronicAccount}}</view>
+										<view class="account-companyId">账号：{{item.electronicAccount || '无'}}</view>
 										<view class="account-count">余额：{{item.sheetCount || 0}}</view>
 									</view>
 					        	</view>
@@ -117,9 +117,9 @@
                         <view class="account-content-info">
                         	<image class="account-icon" :src="expressList[item.expressCode]"></image>
                         	<view class="account-content">
-                        		<view class="account-company">{{item.companyName}}·{{item.siteName}}</view>
+                        		<view class="account-company">{{item.companyName}}<text v-if="item.siteName">·{{item.siteName}}</text></view>
 								<view class="account-detail">
-									<view class="account-companyId">账号：{{item.electronicAccount}}</view>
+									<view class="account-companyId">账号：{{item.electronicAccount || '无'}}</view>
 									<view class="account-count">余额：{{item.sheetCount}}</view>
 								</view>
                         	</view>
@@ -144,7 +144,7 @@
 				        	<view class="account-content">
 				        		<view class="account-company">{{item2.companyName}}·{{item2.siteName}}</view>
 								<view class="account-detail">
-									<view class="account-companyId">账号：{{item2.electronicAccount}}</view>
+									<view class="account-companyId">账号：{{item2.electronicAccount || '无'}}</view>
 									<view class="account-count">余额：{{item2.sheetCount}}</view>
 								</view>
 				        	</view>
@@ -964,9 +964,6 @@ export default {
     position: relative;
 }
 
-.list text {
-    color: #999999;
-}
 
 .operationBtn {
     padding: 20rpx 0;

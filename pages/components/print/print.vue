@@ -774,7 +774,8 @@ export default {
 				11: '特快',
 				12: '代收',
 				13: '到付',
-				14: '保价'
+				14: '保价',
+				15: '签单返还'
 			},
 			getEface: false,
 			isPlateForm: false,
@@ -982,9 +983,9 @@ export default {
 				taoBaoAppreciationParmInfos: []
 			}
 			if (eface.type === 'cainiao') {
-				const increment = this.efaceList[this.selectEface].segmentInfo.serviceInfos.filter(item => {
-					return item.isSelected;
-				});
+				// const increment = this.efaceList[this.selectEface].segmentInfo.serviceInfos.filter(item => {
+				// 	return item.isSelected;
+				// });
 				// const incrementList = increment.map(item => {
 				// 	return {
 						
@@ -1271,6 +1272,22 @@ export default {
 			this.$nextTick(() => {
 				this.$set(item, 'isSelected', e.detail.value);
 				this.courierList[this.selectCourier].segmentInfo.serviceInfos[index] = item;
+				const selectedService = this.courierList[this.selectCourier].segmentInfo.serviceInfos.filter(i => { return i.isSelected }).map(j => j.serviceType)
+				console.log(selectedService)
+				if (selectedService.includes(10) && selectedService.includes(11)) {
+					uni.showModal({
+						title: '提示',
+						content: '标快和特快互斥，只能选择一种增值进行打印',
+						confirmText: '我知道了',
+						showCancel: false,
+						confirmColor: '#3B95FA',
+						success(res) {
+							if (res.confirm) {
+							} else if (res.cancel) {
+							}
+						}
+					});
+				}
 			});
 		},
 		incrementChange(e, item, index) {
@@ -1278,6 +1295,22 @@ export default {
 				this.$set(item, 'isSelected', e.detail.value);
 				this.efaceList[this.selectEface].segmentInfo.serviceInfos[index] = item;
 				console.log(this.efaceList[this.selectEface].segmentInfo.serviceInfos)
+				const selectedService = this.efaceList[this.selectEface].segmentInfo.serviceInfos.filter(i => { return i.isSelected }).map(j => j.serviceType)
+				console.log(selectedService)
+				if (selectedService.includes(10) && selectedService.includes(11)) {
+					uni.showModal({
+						title: '提示',
+						content: '标快和特快互斥，只能选择一种增值进行打印',
+						confirmText: '我知道了',
+						showCancel: false,
+						confirmColor: '#3B95FA',
+						success(res) {
+							if (res.confirm) {
+							} else if (res.cancel) {
+							}
+						}
+					});
+				}
 			});
 		},
 		handleSupplierShow() {

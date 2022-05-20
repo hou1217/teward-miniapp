@@ -34,7 +34,7 @@
             @cancelProxyOrder="cancelProxyOrder"
         ></printDetail>
         <!-- 更多操作 -->
-        <moreOperations ref="moreOperationsRef" id="moreOperations" @refresh="refreshEvent" @print="printDetail" :supplierItem="supplierItem"></moreOperations>
+        <moreOperations ref="moreOperationsRef" @refresh="refreshEvent" @print="printDetail" :supplierItem="supplierItem"></moreOperations>
     </view>
 </template>
 

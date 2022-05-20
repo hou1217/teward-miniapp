@@ -145,7 +145,7 @@
 												<radio color="#3B95FA" :value="index" :checked="index === selectEface" @tap="radioChange(index)"/>
 											</view>
 										</view>
-										<view class="increment-info" v-if="index === selectEface">
+										<view class="increment-info" v-if="index === selectEface && item.segmentInfo.serviceInfos && item.segmentInfo.serviceInfos.length > 0">
 											<view class="increment-info-title">增值服务</view>
 											<view class="increment-info-column" v-if="item2.serviceType === 10 ||item2.serviceType === 11 ||item2.serviceType === 0 ||item2.serviceType === 15" v-for="(item2, index2) in item.segmentInfo.serviceInfos" :key="index2">
 												<view class="increment-info-column-left">{{item2.serviceName}}</view>
@@ -236,7 +236,7 @@
 												<radio color="#3B95FA" :value="index" :checked="index===selectCourier" @tap="radioCourierChange(index)"/>
 											</view>
 										</view>
-										<view class="increment-info" v-if="index===selectCourier">
+										<view class="increment-info" v-if="index===selectCourier && item.segmentInfo.serviceInfos && item.segmentInfo.serviceInfos.length > 0">
 											<view class="increment-info-title">增值服务</view>
 											<view class="increment-info-column" v-if="item2.serviceType === 10 ||item2.serviceType === 11 ||item2.serviceType === 0 ||item2.serviceType === 15" v-for="(item2, index2) in item.segmentInfo.serviceInfos" :key="index2">
 												<view class="increment-info-column-left">{{item2.serviceName}}</view>
@@ -863,6 +863,22 @@ export default {
 			this.$nextTick(() => {
 				this.$set(item, 'isSelected', e.detail.value)
 				this.courierList[this.selectCourier].segmentInfo.serviceInfos[index] = item
+				const selectedService = this.courierList[this.selectCourier].segmentInfo.serviceInfos.filter(i => { return i.isSelected }).map(j => j.serviceType)
+				console.log(selectedService)
+				if (selectedService.includes(10) && selectedService.includes(11)) {
+					uni.showModal({
+						title: '提示',
+						content: '标快和特快互斥，只能选择一种增值进行打印',
+						confirmText: '我知道了',
+						showCancel: false,
+						confirmColor: '#3B95FA',
+						success(res) {
+							if (res.confirm) {
+							} else if (res.cancel) {
+							}
+						}
+					});
+				}
 			})
 		},
 		incrementChange(e, item, index) {
@@ -870,6 +886,22 @@ export default {
 				this.$set(item, 'isSelected', e.detail.value)
 				this.efaceList[this.selectEface].segmentInfo.serviceInfos[index] = item
 				console.log(this.efaceList[this.selectEface])
+				const selectedService = this.efaceList[this.selectEface].segmentInfo.serviceInfos.filter(i => { return i.isSelected }).map(j => j.serviceType)
+				console.log(selectedService)
+				if (selectedService.includes(10) && selectedService.includes(11)) {
+					uni.showModal({
+						title: '提示',
+						content: '标快和特快互斥，只能选择一种增值进行打印',
+						confirmText: '我知道了',
+						showCancel: false,
+						confirmColor: '#3B95FA',
+						success(res) {
+							if (res.confirm) {
+							} else if (res.cancel) {
+							}
+						}
+					});
+				}
 			})
 		},
         /**
@@ -1430,9 +1462,9 @@ export default {
 				taoBaoAppreciationParmInfos: []
 			}
 			if (eface.type === 'cainiao') {
-				const increment = this.efaceList[this.selectEface].segmentInfo.serviceInfos.filter(item => {
-					return item.isSelected;
-				});
+				// const increment = this.efaceList[this.selectEface].segmentInfo.serviceInfos.filter(item => {
+				// 	return item.isSelected;
+				// });
 				// const incrementList = increment.map(item => {
 				// 	return {
 						
@@ -1452,7 +1484,8 @@ export default {
 					taoBaoAppreciationParmInfos: []
 				}
 			}
-			this.efaceList[this.selectEface].segmentInfo.serviceInfos.forEach(item => {
+			const serviceInfos = this.efaceList[this.selectEface].segmentInfo.serviceInfos || []
+			serviceInfos.forEach(item => {
 					if(item.isSelected) {
 						appreciationList.push({
 							serviceCode: item.serviceCode,

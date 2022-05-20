@@ -65,7 +65,7 @@
 											<radio color="#3B95FA" :value="index" :checked="index === selectEface" @tap="radioChange(index)" />
 										</view>
 									</view>
-									<view class="increment-info" v-if="index === selectEface">
+									<view class="increment-info" v-if="index === selectEface && item.segmentInfo.serviceInfos && item.segmentInfo.serviceInfos.length > 0">
 										<view class="increment-info-title">增值服务</view>
 										<view class="increment-list" v-if="list.plateFormID !== '线下订单'">
 											<view v-for="(item3, index3) in item.segmentInfo.serviceInfos" :key="index3">
@@ -242,7 +242,7 @@
 											<radio color="#3B95FA" :value="index" :checked="index === selectCourier" @tap="radioCourierChange(index)" />
 										</view>
 									</view>
-									<view class="increment-info" v-if="index === selectCourier">
+									<view class="increment-info" v-if="index === selectCourier && item.segmentInfo.serviceInfos && item.segmentInfo.serviceInfos.length > 0">
 										<view class="increment-info-title">增值服务</view>
 										<view class="increment-list" v-if="list.plateFormID !== '线下订单'">
 											<view v-for="(item3, index3) in item.segmentInfo.serviceInfos" :key="index3">
@@ -893,6 +893,22 @@ export default {
 			this.$nextTick(() => {
 				this.$set(item, 'isSelected', e.detail.value);
 				this.courierList[this.selectCourier].segmentInfo.serviceInfos[index] = item;
+				const selectedService = this.courierList[this.selectCourier].segmentInfo.serviceInfos.filter(i => { return i.isSelected }).map(j => j.serviceType)
+				console.log(selectedService)
+				if (selectedService.includes(10) && selectedService.includes(11)) {
+					uni.showModal({
+						title: '提示',
+						content: '标快和特快互斥，只能选择一种增值进行打印',
+						confirmText: '我知道了',
+						showCancel: false,
+						confirmColor: '#3B95FA',
+						success(res) {
+							if (res.confirm) {
+							} else if (res.cancel) {
+							}
+						}
+					});
+				}
 			});
 		},
 		incrementChange(e, item, index) {
@@ -900,6 +916,22 @@ export default {
 				this.$set(item, 'isSelected', e.detail.value);
 				this.efaceList[this.selectEface].segmentInfo.serviceInfos[index] = item;
 				console.log(this.efaceList[this.selectEface].segmentInfo.serviceInfos)
+				const selectedService = this.efaceList[this.selectEface].segmentInfo.serviceInfos.filter(i => { return i.isSelected }).map(j => j.serviceType)
+				console.log(selectedService)
+				if (selectedService.includes(10) && selectedService.includes(11)) {
+					uni.showModal({
+						title: '提示',
+						content: '标快和特快互斥，只能选择一种增值进行打印',
+						confirmText: '我知道了',
+						showCancel: false,
+						confirmColor: '#3B95FA',
+						success(res) {
+							if (res.confirm) {
+							} else if (res.cancel) {
+							}
+						}
+					});
+				}
 			});
 		},
 		// 确认提交给供货商
@@ -1106,7 +1138,7 @@ export default {
 		// 选择快递员并提交
 		onSelectedCourierlist: async function(item) {
 			this.closeCourier();
-
+			const that = this
 			try {
 				const list = this.list;
 				const courierConfig = this.courierList[this.selectCourier];
@@ -1169,17 +1201,65 @@ export default {
 
 					if (res.status) {
 						this.onClose(); // 刷新页面
+						let errMessage = '订单提交成功' + res.result.successCount + '条，失败' + res.result.failCount + '条';
+						let params = {
+						    title: '提示',
+						    content: errMessage,
+							showCancel: false,
+						    confirmColor: '#3B95FA',
+						    success: (res) => {
+						        if (res.confirm) {
 
-						this.$emit('refresh', {
-							detail: {
-								refresh_current_page: true,
-								submitted: true
-							}
-						}); //提交成功落地页
+						        } else if (res.cancel) {
+						            
+						        }
+						    }
+						};
+						
+						if (Number(res.result.successCount) === 0) {
+						    if (res.result.failList[0].message.indexOf('面单余额已用完') === -1) {
+						        errMessage += '\n原因:' + res.result.failList[0].message;
+						    } else {
+						        errMessage = res.result.failList[0].message;
+						        params.cancelText = '拨打电话';
+						        params.cancelColor = '#333333';
+						        params.confirmText = '查看订单';
+						        params.confirmColor = '#3B95FA';
+						        params.showCancel = true;
+						        params.success = (modalRes) => {
+						            if (modalRes.confirm) {
+						                this.$emit('refresh', {
+						                	detail: {
+						                		refresh_current_page: true,
+						                		submitted: true
+						                	}
+						                });
+						            } else if (modalRes.cancel) {
+						                uni.makePhoneCall({
+						                    phoneNumber: res.result.failList[0].staffMobile
+						                });
+						            }
+						        };
+						    }
+						
+						    params.content = errMessage;
+						    uni.showModal(params);
+						} else {
+						    //提交成功落地页
+						    uni.navigateTo({
+						        url: `/pages/submitResult/index?navigationTitle=提交结果&title=订单已提交到快递员&successNum=${res.result.successCount}&failNum=${res.result.failCount}`
+						    });
+						}
+						// this.$emit('refresh', {
+						// 	detail: {
+						// 		refresh_current_page: true,
+						// 		submitted: true
+						// 	}
+						// }); //提交成功落地页
 
-						uni.navigateTo({
-							url: `/pages/submitResult/index?navigationTitle=提交结果&title=订单已提交到快递员&successNum=1&failNum=0`
-						});
+						// uni.navigateTo({
+						// 	url: `/pages/submitResult/index?navigationTitle=提交结果&title=订单已提交到快递员&successNum=1&failNum=0`
+						// });
 					} else {
 						if (res.message.indexOf('未实名') > -1) {
 							uni.showModal({

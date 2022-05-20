@@ -33,7 +33,7 @@
 			@rePrinter="rePrinterEvent"
         ></printDetail>
         <!-- 更多操作 -->
-        <moreOperations ref="moreOperationsRef" id="moreOperations" @print="detailRepeatEvent"></moreOperations>
+        <moreOperations ref="moreOperationsRef"  @print="detailRepeatEvent"></moreOperations>
     </view>
 </template>
 
