@@ -114,7 +114,7 @@
 						
                         <i-icon type="close" color="#999" :size="46" class="close" @tap.native.stop.prevent="closeEfaceShow" />
                     </view>
-                	<view class="courier-text">
+                	<view class="courier-text" @tap="openEfaceTips">
                 		<text>单号源</text>
 						<uni-icons type="help" size="15"></uni-icons>
                 	</view>
@@ -348,7 +348,39 @@
                 </button>
             </view>
         </van-popup>
-
+        <!-- 单号源说明弹窗 -->
+        <van-popup :show="efaceTipsVisible" borderClass="pop-bottom-border-radius" customClass="pop-important" custom-class="popup" position="bottom" @touchmove.native.stop.prevent="touchmove" @close="closeEfaceTips" @click-overlay="closeEfaceTips">
+            <view class="eface-tips">
+                <view class="title">					<text>单号源</text>
+					<i-icon type="close" color="#999" :size="46" class="close" @tap.native.stop.prevent="closeEfaceTips" />
+				</view>
+				<view class="eface-content">
+					<scroll-view scroll-y="true" class="eface-scroll">
+						<view class="eface-content-text">
+							一、单号源是什么？有哪些类型？
+						</view>
+						<view class="eface-content-text">
+							单号源是商家和物流公司合作的电子面单账号，向商家提供的打单发货所需要的面单服务。目前快递管家小程序支持单号源包括普通电子面单、协议快递员、菜鸟电子面单。您也可以登录快递管家网点端https://yundadan.zto.com，享受更多如抖音、京东、快手等电子面单服务
+						</view>
+						<view class="eface-content-text">
+							二、支持哪些物流公司的电子面单？
+						</view>
+						<view class="eface-content-text">
+							快递管家支持多家物流公司打单发货，如中通快递、顺丰快递、申通快递、圆通快递、韵达快递、EMS、宅急送、百世快递等等。
+						</view>
+						<view class="eface-content-text">三、中通电子面单支持哪些服务</view>
+						<view class="eface-content-text">1、标快：适合时效和服务要求较高的客户，我们对运输时效有承诺、派前联系客户确定派送方式、若需理赔可急速解决</view>
+						<view class="eface-content-text">2、特快：适合对时效要求极高的客户，包裹走航空线路，最快可实现当日达</view>
+						<view class="eface-content-text">3、代收：适合买卖双方需要担保方的情况，中通代您向客户收取货款，可选择1天或3天自动回款到您的账户，回款状态和账目实时可查，打消买卖双方的交易顾虑</view>
+						<view class="eface-content-text">4、保价：适合价格较高，对安全性要求较高的客户，我们承诺保丢报损</view>
+						<view class="eface-content-text">5、到付：适合买家承担物流费费用的场景</view>
+						<view class="eface-content-text">6、尊享：适合服务要求较高的客户，派前联系客户确定派送方式、售后服务优先保障</view>
+						<view class="eface-content-text">7、签单返还：适合文件等资料签收并返回的场景，保障往返运输的时效以及包裹的安全</view>
+						<view class="eface-content-text">更多服务介绍，可以在登录快递管家网点端https://yundadan.zto.com ，在基础设置-电子面单-增值服务申请 中可以看到详情的服务介绍，并支持在线申请权限。后面小程序也将支持增值权限申请，敬请关注。</view>
+					</scroll-view>
+				</view>
+            </view>
+        </van-popup>
         <!-- 打印设备列表 -->
         <van-popup :show="printerListVisible" custom-class="popup" position="center" @touchmove.native.stop.prevent="touchmove" @click-overlay="onClosePrinterList">
             <printerList v-if="printerListVisible" @close="onClosePrinterList" @linkPrinter="onLinkPrinter"></printerList>
@@ -403,6 +435,7 @@ export default {
     },
     data() {
         return {
+			efaceTipsVisible: true,
             send: {},
 
             // 寄件信息
@@ -713,6 +746,12 @@ export default {
         }
     },
     methods: {
+		openEfaceTips() {
+			this.efaceTipsVisible = true
+		},
+		closeEfaceTips() {
+			this.efaceTipsVisible = false
+		},
 		handleSupplierShow() {
 			this.closePrintConfig();
 			this.setData({
@@ -2640,7 +2679,36 @@ export default {
     }
 };
 </script>
-<style lang="scss">
+<style lang="scss" scoped>
+	.eface-tips {
+		.title {
+			padding: 37rpx;
+			text-align: center;
+			position: relative;
+			font-size: 32rpx;
+			font-weight: 500;
+			color: #333333;
+			.close {
+				position: absolute;
+				top: 37rpx;
+				left: 37rpx;
+			}
+		}
+		.eface-content {
+			padding: 30rpx;
+			height: 800rpx;
+			overflow-y: auto;
+			.eface-scroll {
+				height: 800rpx;
+			}
+			.eface-content-text {
+				font-size: 28rpx;
+				font-weight: 400;
+				color: #333333;
+				padding-bottom: 20rpx;
+			}
+		}
+	}
 	.submit-bar-btn {
 		display: flex;
 		align-items: center;

@@ -49,6 +49,9 @@ export default {
 };
 </script>
 <style scoped>
+	.pop-bottom-border-radius {
+		border-radius: 16rpx 16rpx 0 0;
+	}
 	.pop-border-radius {
 		border-radius: 16rpx;
 	}
