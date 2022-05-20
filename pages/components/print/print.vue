@@ -1600,7 +1600,7 @@ export default {
 						plate.push(this.lists[index].plateFormID);
 					}
 				});
-				const plateList = Array.form(new Set(plate))
+				const plateList = Array.from(new Set(plate))
 				if (plateList.length === 1) {
 					if (plateList[0]!== '线下订单') {
 						this.isPlateForm = true;
