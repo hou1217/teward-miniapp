@@ -1226,6 +1226,9 @@ export default {
 			}
 		},
 		radioCourierChange(index) {
+			this.daishouMoney = ''
+			this.daofuMoney = ''
+			this.baojiaMoney = ''
 			if (this.selectCourier === index) {
 				this.selectCourier = null;
 			} else {
@@ -1233,6 +1236,9 @@ export default {
 			}
 		},
 		radioChange(index) {
+			this.daishouMoney = ''
+			this.daofuMoney = ''
+			this.baojiaMoney = ''
 			if (this.selectEface === index) {
 				this.selectEface = null;
 			} else {
@@ -1669,6 +1675,7 @@ export default {
 		},
 		singlePrint(item, index) {
 			this.selectIndex = index
+			console.log(item)
 			if (item.billCode) {
 				this.$emit('hasBillPrint')
 			} else {
@@ -2239,7 +2246,8 @@ export default {
 					submit: val.submit,
 					eface: list.billCode ? true : false,
 					repeat: this.repeat,
-					list: list
+					list: list,
+					canShowFaceBtn: this.canShowFaceBtn
 				}
 			});
 		},

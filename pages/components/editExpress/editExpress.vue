@@ -153,8 +153,8 @@
 				</view>
 				
 				<view class="bottom-btn">
-					<view class="cancel-btn" v-if="(type==='daishou' && daishouMoney) || (type==='baojia' && baojiaMoney) || (type==='daofu' && daofuMoney)" @tap="clearIncrementPop">{{type==='daishou' ? '取消代收' : type==='baojia' ? '取消保价' : type==='daofu' ? '取消到付' : ''}}</view>
-					<view class="cancel-btn" v-else @tap="closeIncrementPop">取消</view>
+<!-- 					<view class="cancel-btn" v-if="(type==='daishou' && daishouMoney) || (type==='baojia' && baojiaMoney) || (type==='daofu' && daofuMoney)" @tap="clearIncrementPop">{{type==='daishou' ? '取消代收' : type==='baojia' ? '取消保价' : type==='daofu' ? '取消到付' : ''}}</view> -->
+					<view class="cancel-btn" @tap="closeIncrementPop">取消</view>
 					<view class="confirm-btn" @tap="sureIncrementPop">确认</view>
 				</view>
 			</view>
@@ -212,7 +212,7 @@
                     </view>
 					<view class="x-line"></view>
                 </view>
-				<view class="increment-info">
+				<view class="increment-info" v-if="daishouMoney || baojiaMoney || daofuMoney">
 					<view class="label">增值服务</view>
 					<view class="increment-list">
 						<view class="increment-column" v-if="daishouMoney" @tap.stop="showPop('daishou')">
@@ -1413,12 +1413,19 @@ export default {
 }
 
 .title {
-	color: #333;
-	font-size: 34rpx;
-	font-weight: bold;
-	display: flex;
-	justify-content: space-between;
-	padding: 30rpx 30rpx 60rpx 30rpx;
+    color: #333;
+    font-size: 32rpx;
+    font-weight: 500;
+	text-align: center;
+    padding: 37rpx 0;
+	background-color: #fff;
+	position: relative;
+	border-radius: 16rpx 16rpx 0px 0px;
+	.close-btn {
+		position: absolute;
+		top: 30rpx;
+		left: 30rpx;
+	}
 }
 
 .input {
@@ -1509,7 +1516,7 @@ export default {
 }
 
 .goods-type {
-	padding: 30rpx;
+	padding: 30rpx 30rpx 0 30rpx;
 	background-color: #fff;
 }
 
@@ -1546,11 +1553,10 @@ export default {
 }
 
 .goods-type-input {
-	padding-bottom: 30rpx;
+	padding-bottom: 10rpx;
 	border-bottom: 2rpx solid #d9d9d9;
 	color: #333;
 	font-size: 28rpx;
-	margin-bottom: 46rpx;
 }
 
 .confirm {

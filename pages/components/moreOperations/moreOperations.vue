@@ -7,10 +7,10 @@
 			<view :class="'cancel_content ' + (animation_cancel ? 'cancel_content_active' : '')">
 				<view class="cancel_cont">
 					<view v-if="!list.billCode && list.agentStatus !== 10" class="cont" @tap.stop.prevent="handleEditExpress">编辑快递</view>
-					<view v-if="!get_face && list.agentStatus !== 1 && list.agentStatus !== 3 && list.agentStatus !== 10" class="cont" @tap.stop.prevent="onGetBillCode">
+					<view v-if="!get_face && !canShowFaceBtn && list.agentStatus !== 1 && list.agentStatus !== 3 && list.agentStatus !== 10" class="cont" @tap.stop.prevent="onGetBillCode">
 						获取面单
 					</view>
-					<view v-if="!get_face && list.platStatus !== '0' && list.platStatus != '1' && list.agentStatus !== 1 && list.agentStatus !== 3 && list.agentStatus !== 10" class="cont" @tap.stop.prevent="onSubmitToExpressor">
+					<view v-if="!get_face && canShowFaceBtn && list.platStatus !== '0' && list.platStatus != '1' && list.agentStatus !== 1 && list.agentStatus !== 3 && list.agentStatus !== 10" class="cont" @tap.stop.prevent="onSubmitToExpressor">
 						提交给快递员
 					</view>
 					<view v-if="!repeat_print && list.agentStatus !== 1 && list.agentStatus !== 3" class="cont" @tap="onDelete">删除订单</view>
@@ -501,7 +501,8 @@ export default {
 			baojiaMoney: '',
 			daofuMoney: '',
 			state: {},
-			efaceTipsVisible: false
+			efaceTipsVisible: false,
+			canShowFaceBtn: true
 		};
 	},
 	props: {
@@ -847,6 +848,9 @@ export default {
 			}
 		},
 		radioCourierChange(index) {
+			this.daishouMoney = ''
+			this.daofuMoney = ''
+			this.baojiaMoney = ''
 			if (this.selectCourier === index) {
 				this.selectCourier = null;
 			} else {
@@ -854,6 +858,9 @@ export default {
 			}
 		},
 		radioChange(index) {
+			this.daishouMoney = ''
+			this.daofuMoney = ''
+			this.baojiaMoney = ''
 			if (this.selectEface === index) {
 				this.selectEface = null;
 			} else {
@@ -1006,7 +1013,8 @@ export default {
 				current_id: e.ind,
 				submit_express: e.submit,
 				get_face: e.eface,
-				repeat_print: e.repeat
+				repeat_print: e.repeat,
+				canShowFaceBtn: e.canShowFaceBtn
 			});
 			setTimeout(() => {
 				this.setData({

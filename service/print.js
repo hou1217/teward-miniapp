@@ -111,7 +111,7 @@ export default {
 			if (!this.repeat) {
                 // 如果非原单重打
                 if (this.canShow(isDirectPrint, directIndex)) {
-                    this.showEfaceList();
+                    this.showEfaceList(isDirectPrint, directIndex);
                     console.log('弹出面单列表');
                 } else {
                     app.globalData.startPrinting = true;
@@ -164,8 +164,14 @@ export default {
 
             return orders.length > 0;
         },
-        showEfaceList: async function () {
-            this.$emit('openEface', this.lists);
+        showEfaceList: async function (isDirectPrint, directIndex) {
+			console.log('this.list:', this.list)
+			if (isDirectPrint) {
+				this.$emit('openEface', this.lists[directIndex]);
+			} else {
+				this.$emit('openEface', this.list);
+			}
+            
         },
         // 打印机连接记录
         showDeviceList: async function (canShow) {

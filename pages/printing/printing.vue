@@ -193,7 +193,8 @@ export default {
                 submit: e.detail.submit,
                 eface: e.detail.eface,
                 repeat: false,
-                list: e.detail.list
+                list: e.detail.list,
+				canShowFaceBtn: e.detail.canShowFaceBtn
             });
         },
 
