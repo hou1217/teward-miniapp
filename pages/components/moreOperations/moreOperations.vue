@@ -403,7 +403,8 @@ import {
 	sumbitProxyOrder,
 	queryShareAccount,
 	cancelProxyOrder,
-	getCustomerUserInfo
+	getCustomerUserInfo,
+	checkPrintOrderMini
 } from '../../../utils/service';
 import regeneratorRuntime from '../../../libs/regenerator';
 import { BleUtil } from '../../../service/blePrinter';
@@ -1474,8 +1475,27 @@ export default {
 				// 	list: e.data[0]
 				// });
 			}
+			const ids = [this.list.id]
+			const resCheck = await checkPrintOrderMini({
+				orderList: JSON.stringify(ids)
+			})
+			if (resCheck.status) {
+				
+			} else {
+				uni.showModal({
+					title: '提示',
+					content: resCheck.message,
+					showCancel: false,
+					cancelColor: '#333333',
+					confirmColor: '#3B95FA'
+				});
+				return;
+			}
 			try {
-				const res = await getUserElectrialInfoMini({});
+				const res = await getUserElectrialInfoMini({
+					eorderType: resCheck.result.eorderType || null,
+					expressNo: resCheck.result.expressNo || null
+				});
 
 				if (res.status) {
 					const offlineSheetInfoList = res.result.offlineSheetInfoList.map(item => {

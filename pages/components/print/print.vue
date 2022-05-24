@@ -258,7 +258,7 @@
 										</view>
 										<view class="courier-column-right"><radio color="#3B95FA" :value="index" :checked="index === selectEface" @tap="radioChange(index)" /></view>
 									</view>
-									<view class="increment-info" v-if="index === selectEface">
+									<view class="increment-info" v-if="index === selectEface && item.segmentInfo.serviceInfos && item.segmentInfo.serviceInfos.length > 0">
 										<view class="increment-info-title">增值服务</view>
 										<view class="increment-list" v-if="isPlateForm">
 											<view v-for="(item3, index3) in item.segmentInfo.serviceInfos" :key="index3">
@@ -428,7 +428,7 @@
 											<radio color="#3B95FA" :value="index" :checked="index === selectCourier" @tap="radioCourierChange(index)" />
 										</view>
 									</view>
-									<view class="increment-info" v-if="index === selectCourier">
+									<view class="increment-info" v-if="index === selectCourier && item.segmentInfo.serviceInfos && item.segmentInfo.serviceInfos.length > 0">
 										<view class="increment-info-title">增值服务</view>
 										<view class="increment-list" v-if="isPlateForm">
 											<view v-for="(item3, index3) in item.segmentInfo.serviceInfos" :key="index3">
@@ -917,8 +917,27 @@ export default {
 			this.baojiaMoney = ''
 			this.daishouMoney = ''
 			this.daofuMoney = ''
+			const ids = [item.id]
 			uni.showLoading()
-			const res = await getUserElectrialInfoMini({})
+			const resCheck = await checkPrintOrderMini({
+				orderList: JSON.stringify(ids)
+			})
+			if (resCheck.status) {
+				
+			} else {
+				uni.showModal({
+					title: '提示',
+					content: resCheck.message,
+					showCancel: false,
+					cancelColor: '#333333',
+					confirmColor: '#3B95FA'
+				});
+				return;
+			}
+			const res = await getUserElectrialInfoMini({
+				eorderType: resCheck.result.eorderType || null,
+				expressNo: resCheck.result.expressNo || null
+			})
 			uni.hideLoading();
 			if (res.status) {
 				const offlineSheetInfoList = res.result.offlineSheetInfoList.map(item => {
@@ -1751,38 +1770,38 @@ export default {
 			    });
 			    return;
 			}
-			express = Array.from(new Set(express));
-			plate = Array.from(new Set(plate));
-			if (express.length > 1) {
-				uni.showModal({
-					title: '提示',
-					content: '请选择相同物流公司的订单进行批量操作',
-					showCancel: false,
-					cancelColor: '#333333',
-					confirmColor: '#3B95FA'
-				});
-				return;
-			}
-			if (plate.includes('拼多多订单') || plate.includes('快手订单')) {
-				uni.showModal({
-					title: '提示',
-					content: '拼多多、快手单号请在网页端进行打印',
-					showCancel: false,
-					cancelColor: '#333333',
-					confirmColor: '#3B95FA'
-				});
-				return;
-			}
+			// express = Array.from(new Set(express));
+			// plate = Array.from(new Set(plate));
+			// if (express.length > 1) {
+			// 	uni.showModal({
+			// 		title: '提示',
+			// 		content: '请选择相同物流公司的订单进行批量操作',
+			// 		showCancel: false,
+			// 		cancelColor: '#333333',
+			// 		confirmColor: '#3B95FA'
+			// 	});
+			// 	return;
+			// }
+			// if (plate.includes('拼多多订单') || plate.includes('快手订单')) {
+			// 	uni.showModal({
+			// 		title: '提示',
+			// 		content: '拼多多、快手单号请在网页端进行打印',
+			// 		showCancel: false,
+			// 		cancelColor: '#333333',
+			// 		confirmColor: '#3B95FA'
+			// 	});
+			// 	return;
+			// }
 			uni.showLoading()
-			const res = await checkPrintOrderMini({
+			const resCheck = await checkPrintOrderMini({
 				orderList: JSON.stringify(ids)
 			})
-			if (res.status) {
+			if (resCheck.status) {
 				
 			} else {
 				uni.showModal({
 					title: '提示',
-					content: res.message,
+					content: resCheck.message,
 					showCancel: false,
 					cancelColor: '#333333',
 					confirmColor: '#3B95FA'
@@ -1791,7 +1810,10 @@ export default {
 			}
 			try {
 				this.efaceList = []
-				const res = await getUserElectrialInfoMini({});
+				const res = await getUserElectrialInfoMini({
+					eorderType: resCheck.result.eorderType || null,
+					expressNo: resCheck.result.expressNo || null,
+				});
 				uni.hideLoading()
 				if (res.status) {
 					const offlineSheetInfoList = res.result.offlineSheetInfoList.map(item => {
