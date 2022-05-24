@@ -317,7 +317,7 @@ export default {
         // 查询网点
         findSite: async function (e) {
             console.log(e);
-
+			if (this.form.expressNo !== 'ZTO') return
             if (this.oldList && this.oldList.electronicAccount) {
                 return;
             }
