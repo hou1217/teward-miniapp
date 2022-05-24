@@ -221,6 +221,9 @@ export default {
 page {
 	background: #f5f5f5;
 }
+switch:disabled{
+	border-color: #d1d1d1!important;
+}
 
 .loadOver {
 	width: 100%;

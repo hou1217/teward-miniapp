@@ -297,7 +297,7 @@ export default {
                         console.log(22222222);
                         app.globalData.query = {};
                         uni.navigateTo({
-                            url: '/pages/staffList/staffList'
+                            url: '/pagesPackage/staffList/staffList'
                         });
                     }
                 } else {

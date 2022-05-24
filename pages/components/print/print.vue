@@ -28,7 +28,7 @@
 			</view>
 			<view class="express_billcode" v-if="item.billCode" :data-value="item.billCode" @tap.stop.prevent="copyValue(item.billCode)">
 				<view class="express_billcode-left">
-					<image src="/static/images/cainiao.png" class="express-image"></image>
+					<image :src="expressList[item.expressNo || 'ZTO']" class="express-image"></image>
 					<text>运单号：{{ item.billCode }}</text>
 					<text class="copy-img"></text>
 				</view>
@@ -306,6 +306,7 @@
 										<view class="increment-info-column" v-if="item2.serviceType === 10 ||item2.serviceType === 11 ||item2.serviceType === 0 ||item2.serviceType === 15" v-for="(item2, index2) in item.segmentInfo.serviceInfos" :key="index2">
 											<view class="increment-info-column-left">{{ item2.serviceName }}</view>
 											<switch
+												:style="!item2.power ? 'opacity: .4' : ''"
 												:disabled="!item2.power"
 												:checked="item.isSelected"
 												style="transform:scale(0.6)"
@@ -475,6 +476,7 @@
 										<view class="increment-info-column" v-if="item2.serviceType === 10 ||item2.serviceType === 11 ||item2.serviceType === 0 ||item2.serviceType === 15" v-for="(item2, index2) in item.segmentInfo.serviceInfos" :key="index2">
 											<view class="increment-info-column-left">{{ item2.serviceName }}</view>
 											<switch
+												:style="!item2.power ? 'opacity: .4' : ''"
 												:disabled="!item2.power"
 												:checked="item.isSelected"
 												style="transform:scale(0.6)"
@@ -789,7 +791,22 @@ export default {
 			state: {},
 			selectIndex: '',
 			canShowFaceBtn: true,
-			efaceTipsVisible: false
+			efaceTipsVisible: false,
+			noClick: true,
+			expressList:{
+				ZTO: '/static/images/zto@2x.png',
+				YD: '/static/images/yd@2x.png',
+				YUNDA: '/static/images/yd@2x.png',
+				ST: '/static/images/st@2x.png',
+				STO: '/static/images/st@2x.png',
+				SF: '/static/images/sf@2x.png',
+				ZJS: '/static/images/zjs@2x.png',
+				BEST: '/static/images/bs.png',
+				HTKY: '/static/images/bs.png',
+				EMS: '/static/images/ems.png',
+				YT: '/static/images/yt@2x.png',
+				YTO: '/static/images/yt@2x.png',
+			},
 		};
 	},
 	mixins: [printOrder],
@@ -842,6 +859,14 @@ export default {
 			this.nowPrintShow = false
 		},
 		handleBatchPrintOrder() {
+			if (this.noClick) {
+				this.noClick = false
+				setTimeout(() => {
+					this.noClick = true
+				}, 2000)
+			} else {
+				return false
+			}
 			if (!app.globalData.store.getters.userLastPrinter || !app.globalData.store.getters.connectedPrinter) {
 				uni.showModal({
 					title: '提示',
@@ -942,6 +967,14 @@ export default {
 
 		},
 		async submitGetEface() {
+			if (this.noClick) {
+				this.noClick = false
+				setTimeout(() => {
+					this.noClick = true
+				}, 2000)
+			} else {
+				return false
+			}
 			uni.showLoading();
 			const orderIds = [this.lists[this.selectIndex].id];
 			const privacyList = this.privateList
@@ -2172,7 +2205,7 @@ export default {
 								if (res.confirm) {
 									that.closeHobby();
 									uni.navigateTo({
-										url: '/pages/staffList/staffList'
+										url: '/pagesPackage/staffList/staffList'
 									});
 								} else if (res.cancel) {
 									that.closeHobby();
@@ -2192,7 +2225,7 @@ export default {
 								if (res.confirm) {
 									that.closeHobby();
 									uni.navigateTo({
-										url: '/pages/staffList/staffList'
+										url: '/pagesPackage/staffList/staffList'
 									});
 								} else if (res.cancel) {
 									that.closeHobby();

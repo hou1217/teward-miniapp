@@ -88,7 +88,7 @@
 </template>
 
 <script>
-import searchTime from '../components/searchTime/searchTime';
+import searchTime from '../../pages/components/searchTime/searchTime';
 import vanPopup from '../../components/popup/index';
 import { queryOrderStatusTotal, wxGetUserInfo, wxLogin, miniappLogin, getWeChatUserInfo, countMiniProblemInfo } from '../../utils/service';
 import regeneratorRuntime from '../../libs/regenerator';
@@ -279,7 +279,7 @@ export default {
                 shopName: temp.shopName
             });
             uni.navigateTo({
-                url: `../order/order?current=${parseInt(e.currentTarget.id)}`
+                url: `/pages/order/order?current=${parseInt(e.currentTarget.id)}`
             });
         },
 
@@ -420,7 +420,7 @@ export default {
          */
         goSetting() {
             uni.navigateTo({
-                url: `../reminder-settings/reminder-settings`
+                url: `/pages/reminder-settings/reminder-settings`
             });
         },
 

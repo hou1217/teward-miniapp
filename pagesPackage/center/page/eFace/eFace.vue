@@ -279,13 +279,14 @@ export default {
 
         // 新增面单账号
         addFace: async function (param) {
-            let res = {};
-
-            if (app.globalData.store.getters.grayMap && app.globalData.store.getters.grayMap.miniElectronic) {
-                res = await saveorUpdatelectronicInfoNew(param);
-            } else {
-                res = await saveorUpdatelectronicInfo(param);
-            }
+			uni.showLoading()
+			const res = await saveorUpdatelectronicInfoNew(param);
+			uni.hideLoading()
+            // if (app.globalData.store.getters.grayMap && app.globalData.store.getters.grayMap.miniElectronic) {
+            //     res = await saveorUpdatelectronicInfoNew(param);
+            // } else {
+            //     res = await saveorUpdatelectronicInfo(param);
+            // }
 
             try {
                 if (res.status) {

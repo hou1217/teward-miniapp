@@ -116,7 +116,7 @@
 											:key="index2"
 										>
 											<view class="increment-info-column-left">{{ item2.serviceName }}</view>
-											<switch
+											<switch :style="!item2.power ? 'opacity: .4' : ''"
 												:disabled="!item2.power"
 												:checked="item.isSelected"
 												style="transform:scale(0.6)"
@@ -294,6 +294,7 @@
 										>
 											<view class="increment-info-column-left">{{ item2.serviceName }}</view>
 											<switch
+												:style="!item2.power ? 'opacity: .4' : ''"
 												:disabled="!item2.power"
 												:checked="item.isSelected"
 												style="transform:scale(0.6)"
@@ -502,7 +503,8 @@ export default {
 			daofuMoney: '',
 			state: {},
 			efaceTipsVisible: false,
-			canShowFaceBtn: true
+			canShowFaceBtn: true,
+			noClick: true
 		};
 	},
 	props: {
@@ -557,6 +559,14 @@ export default {
 			this.nowPrintShow = true;
 		},
 		async submitGetEface() {
+			if (this.noClick) {
+				this.noClick = false
+				setTimeout(() => {
+					this.noClick = true
+				}, 2000)
+			} else {
+				return false
+			}
 			uni.showLoading();
 			const orderIds = [this.list.id];
 			const eface = this.efaceList[this.selectEface];
@@ -578,9 +588,9 @@ export default {
 				taoBaoAppreciationParmInfos: []
 			}
 			if (eface.type === 'cainiao') {
-				const increment = this.efaceList[this.selectEface].segmentInfo.serviceInfos.filter(item => {
-					return item.isSelected;
-				});
+				// const increment = this.efaceList[this.selectEface].segmentInfo.serviceInfos.filter(item => {
+				// 	return item.isSelected;
+				// });
 				// const incrementList = increment.map(item => {
 				// 	return {
 						
@@ -951,13 +961,14 @@ export default {
 				});
 				return;
 			}
-
+			uni.showLoading()
 			sumbitProxyOrder({
 				submitOrderRequest: JSON.stringify({
 					id: this.list.id,
 					relationId: this.supplierItem.id
 				})
 			}).then(res => {
+				uni.hideLoading()
 				if (res.status) {
 					this.closeSupplierPopup();
 					this.$emit('refresh', {
@@ -1145,6 +1156,14 @@ export default {
 
 		// 选择快递员并提交
 		onSelectedCourierlist: async function(item) {
+			if (this.noClick) {
+				this.noClick = false
+				setTimeout(() => {
+					this.noClick = true
+				}, 2000)
+			} else {
+				return false
+			}
 			this.closeCourier();
 			const that = this
 			try {
@@ -1200,13 +1219,14 @@ export default {
 					}
 				];
 				if (courierConfig.platStatus !== '0' && courierConfig.platStatus !== '1') {
+					uni.showLoading()
 					let res = await zztOrderNumberBat({
 						orders: JSON.stringify({
 							orderNumbersVO: arr
 						}),
 						version: '3'
 					});
-
+					uni.hideLoading()
 					if (res.status) {
 						this.onClose(); // 刷新页面
 						let errMessage = '订单提交成功' + res.result.successCount + '条，失败' + res.result.failCount + '条';
@@ -1380,7 +1400,7 @@ export default {
 									if (res.confirm) {
 										that.onClose();
 										uni.navigateTo({
-											url: '../staffList/staffList'
+											url: '/pagesPackage/staffList/staffList'
 										});
 									} else if (res.cancel) {
 										that.onClose();
@@ -1399,7 +1419,7 @@ export default {
 									if (res.confirm) {
 										that.onClose();
 										uni.navigateTo({
-											url: '../staffList/staffList'
+											url: '/pagesPackage/staffList/staffList'
 										});
 									} else if (res.cancel) {
 										that.onClose();
@@ -1446,9 +1466,13 @@ export default {
 			this.daofuMoney = ''
 			this.efaceList = []
 			if (e.data) {
-				this.setData({
-					list: e.data[0]
-				});
+					this.list = { ...e.data[0] }
+					console.log(this.list)
+					this.$forceUpdate()
+					console.log(this.list.plateFormID)
+				// this.setData({
+				// 	list: e.data[0]
+				// });
 			}
 			try {
 				const res = await getUserElectrialInfoMini({});
@@ -1526,6 +1550,14 @@ export default {
 			console.log(this.efaceList);
 			console.log(this.selectEface);
 			console.log(this.privateList);
+			if (this.noClick) {
+				this.noClick = false
+				setTimeout(() => {
+					this.noClick = true
+				}, 2000)
+			} else {
+				return false
+			}
 			if (!app.globalData.store.getters.userLastPrinter || !app.globalData.store.getters.connectedPrinter) {
 				uni.showModal({
 					title: '提示',

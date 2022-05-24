@@ -141,7 +141,7 @@
         </view>
         <view v-if="buttonShow">
             <view v-if="print" :class="from !== 'myBuys' ? 'bottom' : ''">
-                <view class="more" @tap.stop.prevent="onMore" v-if="from !== 'myBuys' && orderInfo.agentStatus !== 1 && orderInfo.agentStatus !== 3">
+                <view class="more" @tap.stop.prevent="onMore" v-if=" !(lists[0].platStatus === '0' || lists[0].platStatus === '1' || lists[0].platStatus === '88') && from !== 'myBuys' && orderInfo.agentStatus !== 1 && orderInfo.agentStatus !== 3">
                     <image src="/static/images/more_point.png"></image>
                 </view>
                 <view class="bottomRight">
@@ -168,7 +168,7 @@
                     <!-- <view wx:if="{{lists[0].plateFormID === 'miniapp' && lists[0].platStatus === '0'}}" class='default'>打印</view> -->
                     <view
                         class="primary"
-                        v-if="from !== 'myBuys' && orderInfo.agentStatus !== 1 && orderInfo.agentStatus !== 3 && orderInfo.agentStatus !== 10"
+                        v-if="!(lists[0].platStatus === '0' || lists[0].platStatus === '1' || lists[0].platStatus === '88') && from !== 'myBuys' && orderInfo.agentStatus !== 1 && orderInfo.agentStatus !== 3 && orderInfo.agentStatus !== 10"
                         @tap.stop.prevent="handlePrintOrder"
                     >
                         打印
@@ -323,7 +323,9 @@ export default {
         onMore: function (e) {
             console.log(this.from);
             this.$emit('more', {
-                detail: ''
+                detail: {
+					canShowFaceBtn: false
+				}
             });
         },
         editOrder: function () {

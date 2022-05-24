@@ -350,7 +350,7 @@ export default {
 		},
 		goShopOrder() {
 			uni.navigateTo({
-				url: '/pages/shopOrder/shopOrder'
+				url: '/pagesPackage/shopOrder/shopOrder'
 			})
 		},
 		handleToLogin() {

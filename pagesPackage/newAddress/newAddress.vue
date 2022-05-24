@@ -896,7 +896,9 @@ export default {
                     case 9:
                         this.mode9();
                         break;
-
+					case 10:
+                        this.mode10();
+                        break;
                     default:
                         break;
                 }
@@ -975,6 +977,36 @@ export default {
         /**
          * 编辑订单中的编辑寄件人
          */
+        async mode10() {
+            let lastPage = getCurrentPages()[getCurrentPages().length - 2];
+
+            if (this.address.id) {
+                delete this.address.id;
+            }
+
+            if (this.saveAddress) {
+                const res = await this.saveReceiveAddress();
+
+                if (!res) {
+                    return;
+                }
+            }
+
+            lastPage.setData({
+                ['address.recAddress']: this.address.address,
+                ['address.recCity']: this.address.city,
+                ['address.recCounty']: this.address.district,
+                ['address.recMan']: this.address.name,
+                ['address.recMobile']: this.address.phone,
+                ['address.recProvince']: this.address.province
+            });
+            uni.navigateBack({
+                delta: 1
+            });
+        },
+/**
+         * 编辑订单中的编辑寄件人
+         */
         async mode9() {
             let lastPage = getCurrentPages()[getCurrentPages().length - 2];
 
@@ -1003,7 +1035,6 @@ export default {
                 delta: 1
             });
         },
-
         // 清空当前信息
         clearData() {
             this.setData({

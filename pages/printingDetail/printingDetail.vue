@@ -293,7 +293,8 @@ export default {
                 submit: true,
                 eface: this.orderInfo.billCode ? true : false,
                 repeat: false,
-                list: list
+                list: list,
+				canShowFaceBtn: false
             });
         },
 

@@ -149,7 +149,7 @@
 											<view class="increment-info-title">增值服务</view>
 											<view class="increment-info-column" v-if="item2.serviceType === 10 ||item2.serviceType === 11 ||item2.serviceType === 0 ||item2.serviceType === 15" v-for="(item2, index2) in item.segmentInfo.serviceInfos" :key="index2">
 												<view class="increment-info-column-left">{{item2.serviceName}}</view>
-												<switch :disabled="!item2.power" :checked="item.isSelected" style="transform:scale(0.6)" color="#3B95FA" @change="event => incrementChange(event, item2, index2)" />
+												<switch :style="!item2.power ? 'opacity: .4' : ''" :disabled="!item2.power" :checked="item.isSelected" style="transform:scale(0.6)" color="#3B95FA" @change="event => incrementChange(event, item2, index2)" />
 											</view>
 										</view>
 									</view>
@@ -240,7 +240,7 @@
 											<view class="increment-info-title">增值服务</view>
 											<view class="increment-info-column" v-if="item2.serviceType === 10 ||item2.serviceType === 11 ||item2.serviceType === 0 ||item2.serviceType === 15" v-for="(item2, index2) in item.segmentInfo.serviceInfos" :key="index2">
 												<view class="increment-info-column-left">{{item2.serviceName}}</view>
-												<switch :disabled="!item2.power" :checked="item.isSelected" style="transform:scale(0.6)" color="#3B95FA" @change="event => incrementCourierChange(event, item2, index2)" />
+												<switch :style="!item2.power ? 'opacity: .4' : ''" :disabled="!item2.power" :checked="item.isSelected" style="transform:scale(0.6)" color="#3B95FA" @change="event => incrementCourierChange(event, item2, index2)" />
 											</view>
 										</view>
 									</view>
@@ -539,28 +539,7 @@ export default {
                 connectedPrinter: false
             },
 			selectCourier: '',
-			courierList: [{
-				staffName: 'sf',
-				staffCode: '12312',
-				segmentInfo: {
-					serviceInfos: [{
-						serviceName: '尊享',
-						serviceCode: '123',
-						serviceType: 0,
-						power: true
-					}, {
-						serviceName: '优鲜送',
-						serviceCode: '123',
-						serviceType: 1,
-						power: true
-					}, {
-						serviceName: '标快',
-						serviceCode: '123',
-						serviceType: 10,
-						power: false
-					}]
-				}
-			}],
+			courierList: [],
 			efaceList: [],
 			selectEface: '',
 			efaceShow: false,
@@ -580,7 +559,8 @@ export default {
 				label: '收件人姓名加密',
 				value: 4,
 				checked: false
-			}]
+			}],
+			noClick: true
         };
     },
     /**
@@ -1106,7 +1086,7 @@ export default {
         // 快递员选择
         courierSelect: function () {
             uni.navigateTo({
-                url: `/pages/staffList/staffList?from=newOrder`
+                url: `/pagesPackage/staffList/staffList?from=newOrder`
             });
         },
 
@@ -1534,7 +1514,6 @@ export default {
             }; // flag为‘0’标识蓝牙打印机，否则为云打印
             // 如果是云打印，把数据提交给后端，后端返回结果，整个打印流程就结束了
             // 如果是蓝牙打印，前端把打印数据发送给服务端，服务端生成相应的CPCL指令，前端根据指令调用打印机打印
-
             const res = app.globalData.store.getters.userLastPrinter.flag == 0 ? await printOrders(param) : await doPrint(param);
 			console.log('打印返回:', res)
             try {
@@ -1938,7 +1917,6 @@ export default {
                 }),
 				version: '3'
             }).then((res) => {
-                uni.hideLoading();
 				this.courierShow = false
                 if (res.status) {
                     let errMessage = '订单提交成功' + res.result.successCount + '条，失败' + res.result.failCount + '条';
@@ -1989,12 +1967,15 @@ export default {
                         params.content = errMessage;
                         uni.showModal(params);
                     } else {
+						uni.hideLoading()
                         //提交成功落地页
                         uni.navigateTo({
                             url: `/pages/submitResult/index?navigationTitle=提交结果&title=订单已提交到快递员&successNum=${res.result.successCount}&failNum=${res.result.failCount}`
                         });
                     }
+					uni.hideLoading()
                 } else {
+					uni.hideLoading()
                     if (res.message.indexOf('未实名') > -1) {
                         uni.showModal({
                             title: '温馨提示',
@@ -2039,7 +2020,7 @@ export default {
                         confirmColor: '#3B95FA'
                     });
                 }
-            });
+            })
         },
 		saveOrder: async function () {
 			let senderInfo = {
@@ -2354,7 +2335,14 @@ export default {
          * 发起下单请求
          */
         submitOrderRequest: async function (type) {
-			
+			if (this.noClick) {
+				this.noClick = false
+				setTimeout(() => {
+					this.noClick = true
+				}, 2000)
+			} else {
+				return false
+			}
             if (type === 'supplier' && !this.supplierItem) {
                 uni.showToast({
                     title: '请选择供货商',
@@ -2469,7 +2457,7 @@ export default {
                 const orderList = res.result; // 存储订单信息列表
 
                 uni.setStorageSync('printOrderList', JSON.stringify(orderList));
-                uni.hideLoading();
+                // uni.hideLoading();
 				uni.setStorageSync('newOrderRecieve', [
                             {
                                 goodsType: '生活用品',

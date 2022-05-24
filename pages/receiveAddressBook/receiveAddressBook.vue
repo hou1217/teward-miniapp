@@ -49,7 +49,7 @@
         <view class="spring spring-tip" v-if="checkedAddressList.length > 0 && isFirst">可添加多个收件人</view>
 
         <!-- 底部功能按钮 -->
-        <view class="new" v-if="mode != 8">
+        <view class="new" v-if="mode != 8 && mode != 9">
             <!-- 如果没有勾选的收件人地址，则显示“新建收件人地址”按钮 -->
             <view class="btn new-btn" @tap="newAddress" v-if="checkedAddressList.length <= 0">新建收件人地址</view>
             <!-- 如果有勾选的收件人地址。则显示“确定”按钮 -->
@@ -544,6 +544,21 @@ export default {
                 });
                 return;
             }
+			if (this.mode === 9) {
+			    let lastPage = getCurrentPages()[getCurrentPages().length - 2];
+			    lastPage.setData({
+			        ['address.recMan']: item.name,
+			        ['address.recMobile']: item.phone,
+			        ['address.recProvince']: item.province,
+			        ['address.recCity']: item.city,
+			        ['address.recCounty']: item.district,
+			        ['address.recAddress']: item.address
+			    });
+			    uni.navigateBack({
+			        delta: 1
+			    });
+			    return;
+			}
 
             if (checked) {
                 checkedAddressList.push(item);

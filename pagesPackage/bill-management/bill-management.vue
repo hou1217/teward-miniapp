@@ -465,7 +465,7 @@ export default {
                             noCourier: {
                                 tips: '你发起与快递员协议申请正处于审核状态，暂无对账单，可以去提醒快递员审核',
                                 butcontaint: '去提醒',
-                                url: '/pages/staffList/staffList'
+                                url: '/pagesPackage/staffList/staffList'
                             }
                         });
                         return false;
@@ -475,7 +475,7 @@ export default {
                             noCourier: {
                                 tips: '你发起与快递员协议申请审核未通过，暂无对账单，可以去查看申请详情',
                                 butcontaint: '去查看',
-                                url: '/pages/staffList/staffList'
+                                url: '/pagesPackage/staffList/staffList'
                             }
                         });
                         return false;

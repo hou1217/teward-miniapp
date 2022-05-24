@@ -167,7 +167,7 @@ export default {
         showEfaceList: async function (isDirectPrint, directIndex) {
 			console.log('this.list:', this.list)
 			if (isDirectPrint) {
-				this.$emit('openEface', this.lists[directIndex]);
+				this.$emit('openEface', [this.lists[directIndex]]);
 			} else {
 				this.$emit('openEface', this.list);
 			}
@@ -457,6 +457,7 @@ export default {
             //     version:app.globalData.store.getters.grayMap &&app.globalData.store.getters.grayMap.miniElectronic ? '3' : '2'
             // };
             console.log('param', param);
+			uni.showLoading()
             const res =
                app.globalData.store.getters.userLastPrinter.flag == 0
                     ? this.repeat
@@ -465,7 +466,7 @@ export default {
                     : !this.repeat
                     ? await doPrint(param)
                     : await rePrintMiniAppOrder(param);
-
+			uni.hideLoading()
             if (this.repeat) {
                 // 原单重打
                 console.log(res);
@@ -640,7 +641,7 @@ export default {
                     }
 
                     let msg = '打印失败';
-                    var errList = printResult.errorList;
+                    var errList = printResult.errorList || [];
                     const errorCount = errList.length;
                     let errMsg = ''; //判断是否连接云打印
 

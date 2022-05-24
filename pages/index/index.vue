@@ -215,13 +215,13 @@ export default {
             otherToolsList: [
                 {
                     image: '/static/pages/images/protocolCourier_b.png',
-                    url: '/pages/shopOrder/shopOrder',
+                    url: '/pagesPackage/shopOrder/shopOrder',
                     title: '快件跟踪',
                     eventId: 'home_logistic_view'
                 },
                 {
                     image: '/static/pages/images/protocolStaff.png',
-                    url: '/pages/staffList/staffList',
+                    url: '/pagesPackage/staffList/staffList',
                     title: '协议快递员',
                     eventId: 'home_protocolcourier'
                 },
@@ -945,7 +945,7 @@ export default {
                     } else {
                         app.globalData.query = {};
                         uni.navigateTo({
-                            url: '/pages/staffList/staffList'
+                            url: '/pagesPackage/staffList/staffList'
                         });
                     }
                 } else {

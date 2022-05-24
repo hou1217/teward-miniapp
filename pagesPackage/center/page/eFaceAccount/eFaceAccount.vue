@@ -749,7 +749,7 @@ export default {
                     } else {
                         app.globalData.query = {};
                         uni.navigateTo({
-                            url: '/pages/staffList/staffList'
+                            url: '/pagesPackage/staffList/staffList'
                         });
                     }
                 } else {
