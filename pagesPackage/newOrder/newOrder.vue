@@ -1896,8 +1896,22 @@ export default {
             // 参数拼接（包含快递员信息、订单信息）
             let arr = [];
 			console.log(this.courierList[this.selectCourier])
-			const appreciationList = this.courierList[this.selectCourier].segmentInfo.serviceInfos.filter(item => { return item.isSelected })
-            this.submitResult.map((item) => {
+			// const appreciationList = this.courierList[this.selectCourier].segmentInfo.serviceInfos.filter(item => { return item.isSelected })
+            let appreciationList = []
+			const serviceInfos = this.courierList[this.selectCourier].segmentInfo.serviceInfos || []
+            serviceInfos.forEach(item => {
+            		if(item.isSelected) {
+            			appreciationList.push({
+            				serviceCode: item.serviceCode,
+            				serviceName: item.serviceName,
+            				serviceType: item.serviceType,
+            				apperciationParmValue: null,
+            				apperciationParmType: null,
+            			})
+            		}
+            	})
+            console.log(appreciationList)
+			this.submitResult.map((item) => {
                 arr.push({
                     // 订单code
                     orderNumber: item.orderCode,
