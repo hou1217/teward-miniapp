@@ -242,7 +242,10 @@ export default {
 			},
 			efaceList: [],
 			selectEface: '',
-			privateList: []
+			privateList: [],
+			daishouMoney: '',
+			baojiaMoney: '',
+			daofuMoney: ''
         };
     },
     mixins: [printOrder],
@@ -303,6 +306,9 @@ export default {
 			this.efaceList = e.detail.efaceList
 			this.selectEface = e.detail.selectEface
 			this.privateList = e.detail.privateList
+			this.daishouMoney  = e.detail.daishouMoney
+			this.baojiaMoney  = e.detail.baojiaMoney
+			this.daofuMoney  = e.detail.daofuMoney
 			this.executePrint(false);
 		},
 		getIncrement(item) {

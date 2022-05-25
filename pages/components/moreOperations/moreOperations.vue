@@ -1122,6 +1122,7 @@ export default {
 				success: function(res) {
 					if (res.confirm) {
 						cancelProxyOrder({
+							// orderNo: that.list.id
 							cancelOrderRequest: JSON.stringify({
 								id: that.list.id,
 								reason: '买家取消订单了'
@@ -1591,7 +1592,10 @@ export default {
 				detail: {
 					efaceList: this.efaceList,
 					selectEface: this.selectEface,
-					privateList: this.privateList
+					privateList: this.privateList,
+					daishouMoney: this.daishouMoney,
+					baojiaMoney: this.baojiaMoney,
+					daofuMoney: this.daofuMoney
 				}
 			});
 		},

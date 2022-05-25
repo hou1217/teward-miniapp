@@ -894,6 +894,9 @@ export default {
 			this.efaceList = e.detail.efaceList
 			this.selectEface = e.detail.selectEface
 			this.privateList = e.detail.privateList
+			this.daishouMoney  = e.detail.daishouMoney
+			this.baojiaMoney  = e.detail.baojiaMoney
+			this.daofuMoney  = e.detail.daofuMoney
 			if (this.selectIndex || this.selectIndex === 0) {
 				// 打印
 				this.executePrint(true, this.selectIndex);
@@ -1241,6 +1244,9 @@ export default {
 				this.baojiaMoney = this.money;
 			}
 			this.closeIncrementPop();
+			console.log('baojiaMoney:', this.baojiaMoney)
+			console.log('daofuMoney:', this.daofuMoney)
+			console.log('daishouMoney:', this.daishouMoney)
 		},
 		showPop(type, item) {
 			this.type = type;
@@ -1810,6 +1816,9 @@ export default {
 			}
 			try {
 				this.efaceList = []
+				this.daishouMoney = ''
+				this.baojiaMoney = ''
+				this.daofuMoney = ''
 				const res = await getUserElectrialInfoMini({
 					eorderType: resCheck.result.eorderType || null,
 					expressNo: resCheck.result.expressNo || null,
@@ -2053,8 +2062,7 @@ export default {
 
 		// 选择快递员
 		isSelectSubmitCourier: function(e) {
-			this.closeCourier();
-
+			this.courierVisible = false
 			try {
 				const arr = [];
 				var agentOrderCount = 0; // 已提交给供货商的订单数量
