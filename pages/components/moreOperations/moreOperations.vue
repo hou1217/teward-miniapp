@@ -679,7 +679,7 @@ export default {
 			let param = {
 				orderIds: JSON.stringify(orderIds),
 				payType: eface.payType ? eface.payType.toString() : '3',
-				expressNo: eface.expressNo || 'ZTO',
+				expressNo: eface.expressCode || eface.expressNo,
 				appreciationParmInfos: JSON.stringify(appreciationList),
 				tbSheetInfo: JSON.stringify(tbSheetInfo),
 				staffCode: eface.type === 'xie' ? eface.staffCode : '',

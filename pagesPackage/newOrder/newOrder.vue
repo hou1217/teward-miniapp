@@ -1496,7 +1496,7 @@ export default {
 
             let param = {
                 orderIds: JSON.stringify(orderIds),
-                expressNo: eface.expressNo || 'ZTO',
+                expressNo: eface.expressCode || eface.expressNo,
 				sheetMode: app.globalData.store.getters.printTemplate ? app.globalData.store.getters.printTemplate.sheetMode : 'PRINT_SHEET',
 				privacyList: JSON.stringify(privacyList),
 				appreciationParmInfos: JSON.stringify(appreciationList),
