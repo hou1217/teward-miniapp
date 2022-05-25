@@ -6,7 +6,7 @@
 			<!-- 没有提交给快递员 -->
 			<view :class="'cancel_content ' + (animation_cancel ? 'cancel_content_active' : '')">
 				<view class="cancel_cont">
-					<view v-if="!list.billCode && list.agentStatus !== 10" class="cont" @tap.stop.prevent="handleEditExpress">编辑快递</view>
+					<view v-if="!list.billCode && list.agentStatus !== 10 && list.plateFormID === '线下订单'" class="cont" @tap.stop.prevent="handleEditExpress">编辑快递</view>
 					<view v-if="!get_face && !canShowFaceBtn && list.agentStatus !== 1 && list.agentStatus !== 3 && list.agentStatus !== 10" class="cont" @tap.stop.prevent="onGetBillCode">
 						获取面单
 					</view>

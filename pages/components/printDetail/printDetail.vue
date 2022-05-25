@@ -147,7 +147,7 @@
                 <view class="bottomRight">
                     <view
                         class="white"
-                        v-if="orderInfo.printStatus !== '3' && from !== 'myBuys' && orderInfo.status != '1' && orderInfo.status !== '0' && orderInfo.agentStatus !== 10"
+                        v-if="orderInfo.platformId === '线下订单' && orderInfo.printStatus !== '3' && from !== 'myBuys' && orderInfo.status != '1' && orderInfo.status !== '0' && orderInfo.agentStatus !== 10"
                         @tap="editOrder"
                     >
                         编辑快递
