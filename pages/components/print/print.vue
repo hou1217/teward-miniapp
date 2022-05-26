@@ -26,10 +26,10 @@
 				<view class="plateFormID">{{ item.plateFormID }}</view>
 				<!-- <view class='send_name' wx:else>寄：{{item.sendMan}}</view> -->
 			</view>
-			<view class="express_billcode" v-if="item.billCode" :data-value="item.billCode" @tap.stop.prevent="copyValue(item.billCode)">
+			<view class="express_billcode" v-if="item.billInfo" :data-value="item.billInfo.billCode" @tap.stop.prevent="copyValue(item.billInfo.billCode)">
 				<view class="express_billcode-left">
-					<image :src="expressList[item.expressNo || 'ZTO']" class="express-image"></image>
-					<text>运单号：{{ item.billCode }}</text>
+					<image :src="expressList[item.billInfo.expressNo || 'ZTO']" class="express-image"></image>
+					<text>运单号：{{ item.billInfo.billCode }}</text>
 					<text class="copy-img"></text>
 				</view>
 				<view class="express_billcode-right" v-if="print">已取号</view>
