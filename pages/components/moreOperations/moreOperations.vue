@@ -1494,8 +1494,8 @@ export default {
 			}
 			try {
 				const res = await getUserElectrialInfoMini({
-					eorderType: resCheck.result.eorderType || null,
-					expressNo: resCheck.result.expressNo || null
+					eorderType: resCheck.result ? resCheck.result.eorderType ? resCheck.result.eorderType : null : null,
+					expressNo: resCheck.result ? resCheck.result.expressNo ? resCheck.result.expressNo : null : null
 				});
 
 				if (res.status) {
