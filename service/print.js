@@ -646,7 +646,7 @@ export default {
                     let errMsg = ''; //判断是否连接云打印
 
                     if (printSuccess > 0 &&app.globalData.store.getters.userLastPrinter.flag == 0) {
-                        msg = '打印成功' + printSuccess + '条，失败' + (orderIds.length - printSuccess) + '条';
+                        msg = '打印成功' + printResult.successOrdersNum + '条，失败' + printResult.failOrdersNum + '条';
                     } else {
                         if (errorCount > 0) {
                             // 云打印设备离线 提醒
@@ -678,11 +678,11 @@ export default {
                         }
 
                         printSuccess = orderIds.length - errorCount;
-                        msg = '打印成功' + printSuccess + '条，失败' + errorCount + '条' + (errMsg.length > 0 ? '\n原因:' + errMsg : '');
+                        msg = '打印成功' + printResult.successOrdersNum + '条，失败' + printResult.failOrdersNum + '条' + (errMsg.length > 0 ? '\n原因:' + errMsg : '');
                     }
 
                     if (errorCount > 0) {
-                        if (printSuccess === 0) {
+                        if (printResult.successOrdersNum === 0) {
                             let params = {
                                 title: '提示',
                                 content: msg,
@@ -734,7 +734,7 @@ export default {
                                 cancelColor: '#333333',
                                 confirmColor: '#3B95FA',
                                 success: function (res) {
-                                    if (printSuccess > 0) {
+                                    if (printResult.successOrdersNum > 0) {
                                         if (that.orderList) {
                                             that.dataInitialization();
                                             that.selectNoPrintOrderList();
@@ -776,7 +776,7 @@ export default {
                     if (!app.globalData.store.getters.keepAlived) {
                         setTimeout(() => {
                             new BleUtil().closeBL();
-                        }, 6000 * printSuccess);
+                        }, 6000 * printResult.successOrdersNum);
                     } //事件监听蓝牙打印
 
                     utils.event.on('changeRepeatTag', () => {

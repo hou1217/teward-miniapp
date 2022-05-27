@@ -318,7 +318,7 @@ export default {
 
                 this.setData({
                     list: temp,
-                    totalNum: 0
+                    totalNum: list.length
                 });
                 uni.getStorage({
                     key: 'totalNum',
@@ -397,7 +397,7 @@ export default {
 			    buyerCountry: recList.district.length === 0 ? ' ' : recList.district,
 			    buyerAddress: recList.address,
 			    buyerMobile: recList.phone,
-			    buyerMessage: recList.remark,
+			    sellerMessage: recList.remark,
 			    receiveNickName: that.wxUser.nickName,
 			    receiveHeadPic: that.wxUser.avatarUrl
 			};

@@ -851,7 +851,7 @@ export default {
 }
 
 .invitationPrinterTotol {
-    width: 100%;
+/*    width: 100%; */
     /* margin: 0 auto 10px; */
     background-color: #fff;
     position: relative;

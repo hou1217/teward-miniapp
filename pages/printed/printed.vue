@@ -90,9 +90,6 @@ export default {
     },
     // 生命周期函数--监听页面加载
     onLoad: function (options) {
-        uni.setNavigationBarTitle({
-            title: '已打印'
-        });
         this.setData({
 			isLogin: !app.globalData.store.getters.userInfo ? true : app.globalData.store.getters.mobile ? false : true,
         });

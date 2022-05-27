@@ -737,10 +737,11 @@ export default {
 						content: '获取面单成功',
 						showCancel: false
 					});
+					this.$emit('refresh', {
+						detail: ''
+					});
 				}
-				this.$emit('refresh', {
-					detail: ''
-				});
+
 			} else {
 				if (res.message.indexOf('未实名') > -1) {
 					uni.showModal({
@@ -1494,8 +1495,8 @@ export default {
 			}
 			try {
 				const res = await getUserElectrialInfoMini({
-					eorderType: resCheck.result ? resCheck.result.eorderType ? resCheck.result.eorderType : null : null,
-					expressNo: resCheck.result ? resCheck.result.expressNo ? resCheck.result.expressNo : null : null
+					eorderType: resCheck.result ? resCheck.result.eorderType ? resCheck.result.eorderType : '' : '',
+					expressNo: resCheck.result ? resCheck.result.expressNo ? resCheck.result.expressNo : '' : ''
 				});
 
 				if (res.status) {

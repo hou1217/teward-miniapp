@@ -938,8 +938,8 @@ export default {
 				return;
 			}
 			const res = await getUserElectrialInfoMini({
-				eorderType: resCheck.result ? resCheck.result.eorderType ? resCheck.result.eorderType : null : null,
-				expressNo: resCheck.result ? resCheck.result.expressNo ? resCheck.result.expressNo : null : null
+				eorderType: resCheck.result ? resCheck.result.eorderType ? resCheck.result.eorderType : '' : '',
+				expressNo: resCheck.result ? resCheck.result.expressNo ? resCheck.result.expressNo : '' : ''
 			})
 			uni.hideLoading();
 			if (res.status) {
@@ -1156,10 +1156,11 @@ export default {
 						content: '获取面单成功',
 						showCancel: false
 					});
+					this.$emit('refresh', {
+						detail: ''
+					});
 				}
-				this.$emit('refresh', {
-					detail: ''
-				});
+				
 			} else {
 				if (res.message.indexOf('未实名') > -1) {
 					uni.showModal({
@@ -1747,6 +1748,7 @@ export default {
 			let express = [];
 			const ids = []
 			let agentOrder = []; // 直接打印
+			let courierOrder = []
 			if (this.printAll > 10) {
 			    uni.showModal({
 			        title: '提示',
@@ -1761,11 +1763,24 @@ export default {
 					ids.push(this.lists[index].id)
 					express.push(this.lists[index].expressNo);
 					plate.push(this.lists[index].plateFormID);
-					if (item.agentStatus === 1 || item.agentStatus === 3) {
-					    agentOrder.push(orderItem);
+					if (this.lists[index].agentStatus === 1 || this.lists[index].agentStatus === 3) {
+					    agentOrder.push(this.lists[index]);
+					}
+					if (this.lists[index].platStatus === '0') {
+						courierOrder.push(this.lists[index])
 					}
 				}
 			});
+			if (courierOrder.length > 0) {
+			    uni.showModal({
+			        title: '提示',
+			        content: '您的订单已提交给快递员，请联系快递员打印',
+			        showCancel: false,
+			        cancelColor: '#333333',
+			        confirmColor: '#3B95FA'
+			    });
+			    return;
+			}
 			if (agentOrder.length > 0) {
 			    uni.showModal({
 			        title: '提示',
@@ -1805,6 +1820,7 @@ export default {
 			if (resCheck.status) {
 				
 			} else {
+				uni.hideLoading()
 				uni.showModal({
 					title: '提示',
 					content: resCheck.message,
@@ -1820,8 +1836,8 @@ export default {
 				this.baojiaMoney = ''
 				this.daofuMoney = ''
 				const res = await getUserElectrialInfoMini({
-					eorderType: resCheck.result ? resCheck.result.eorderType ? resCheck.result.eorderType : null : null,
-					expressNo: resCheck.result ? resCheck.result.expressNo ? resCheck.result.expressNo : null : null
+					eorderType: resCheck.result ? resCheck.result.eorderType ? resCheck.result.eorderType : '' : '',
+					expressNo: resCheck.result ? resCheck.result.expressNo ? resCheck.result.expressNo : '' : ''
 				});
 				uni.hideLoading()
 				if (res.status) {

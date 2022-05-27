@@ -78,6 +78,9 @@ export default {
         });
     },
     methods: {
+		updateRegion: function (e) {
+			this.regionList = uni.getStorageSync('region');
+		},
         changeRegion: function (e) {
             const regionList = this.regionList;
             const val = e.detail.value;

@@ -42,7 +42,7 @@
 					<view class="info" @tap.stop.prevent="showGoods">
 						<text class="label">物品信息及增值服务</text>
 						<text class="service name">
-							{{ '1件' }} {{ address.weight / 1000 + 'kg' }} {{ address.title }} {{ address.collectionMoney ? '代收' + address.collectionMoney + '元' : '' }}
+							{{ '1件' }} {{ address.weight / 1000 + 'kg' }} {{ address.title || '' }} {{ address.collectionMoney ? '代收' + address.collectionMoney + '元' : '' }}
 							{{ address.freightMoney ? '保价' + address.freightMoney + '元' : '' }} {{ address.topayMoney ? '到付' + address.topayMoney + '元' : '' }}
 						</text>
 						<i-icon type="enter" :size="40" color="#999" style="display: flex" />

@@ -29,7 +29,7 @@
                 <view class="shopConBox">
                     <view class="shopName">{{ item.productDescription }}</view>
                     <view class="shopCon">
-                        <view class="shopCount">数量： {{ item.quantity }}</view>
+                        <view class="shopCount">数量： {{ item.quantity || 1 }}</view>
                         <view class="shopPrice">价格： ￥{{ item.price || 0 }}</view>
                     </view>
                 </view>

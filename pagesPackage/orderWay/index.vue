@@ -216,8 +216,10 @@ export default {
 		// })
     },
 	onShow: function(){
-		this.getTrace()
-		// this.handleUserAuth()
+		this.handleUserAuth()
+		// if (this.handleUserAuth()) {
+		// 	this.getTrace()
+		// }
 	},
     onShareAppMessage(ops) {
 
