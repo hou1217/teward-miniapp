@@ -12,7 +12,7 @@
 			<view class="template-list">
 				<view class="template-list-column" v-for="(item2,index2) in templateList" :key="item2.templateId">
 					<view class="template-list-column-left" @tap.stop="previewImage(item2.urlImage)">
-						<image class="template-image" src="/pagesPackage/static/image/cainiao.png"></image>
+						<image class="template-image" :src="item2.templateType === 3 ? '/pagesPackage/static/image/cainiao.png' : expressList[item2.expressCd]"></image>
 						<view class="template-content">
 							<view class="template-name">{{item2.templateName}}</view>
 							<view class="template-num">尺寸（宽*高）：{{item2.width}}*{{item2.length}}</view>
@@ -66,6 +66,20 @@ export default {
 			imageList: [],
 			from: '',
 			show: true,
+			expressList:{
+				ZTO: '/pagesPackage/static/image/zto@2x.png',
+				YD: '/pagesPackage/static/image/yd@2x.png',
+				YUNDA: '/pagesPackage/static/image/yd@2x.png',
+				ST: '/pagesPackage/static/image/st@2x.png',
+				STO: '/pagesPackage/static/image/st@2x.png',
+				SF: '/pagesPackage/static/image/sf@2x.png',
+				ZJS: '/pagesPackage/static/image/zjs@2x.png',
+				BEST: '/pagesPackage/static/image/bs.png',
+				HTKY: '/pagesPackage/static/image/bs.png',
+				EMS: '/pagesPackage/static/image/ems.png',
+				YT: '/pagesPackage/static/image/yt@2x.png',
+				YTO: '/pagesPackage/static/image/yt@2x.png',
+			},
         };
     }
     /**

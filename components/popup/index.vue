@@ -1,7 +1,7 @@
 <template>
     <block>
         <view v-if="overlay" :class="'overlay-class van-popup__overlay ' + (customClass==='pop-important' ? customClass : '') + (show ? ' van-popup--show' : '')" :style="overlayStyle" @tap="onClickOverlay" />
-        <view :class="'custom-class van-popup ' + (borderClass ? borderClass : '') + ' ' + (customClass ? customClass : '') + (position ? ' van-popup--' + position : '') + ' ' + (show ? 'van-popup--show' : '')">
+        <view :style="borderStyle" :class="'custom-class van-popup ' + (borderClass ? borderClass : '') + ' ' + (customClass ? customClass : '') + (position ? ' van-popup--' + position : '') + ' ' + (show ? 'van-popup--show' : '')">
             <slot />
         </view>
     </block>
@@ -20,6 +20,7 @@ export default {
 	    console.log(this.customClass)
 	},
     props: {
+		borderStyle: String,
         show: Boolean,
 		borderClass: String,
 		customClass: String,

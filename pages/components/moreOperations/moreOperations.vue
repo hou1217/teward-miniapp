@@ -27,16 +27,16 @@
 			</view>
 		</view>
 		<!-- 电子面单弹框 -->
-		<van-popup :show="efaceShow" position="bottom" @close="closeEfaceShow" @touchmove.native.stop.prevent="catchtouchmove" custom-class="explain-popup-root">
+		<van-popup borderStyle='border-radius: 22rpx 22rpx 0 0' :show="efaceShow" position="bottom" @close="closeEfaceShow" @touchmove.native.stop.prevent="catchtouchmove" custom-class="explain-popup-root">
 			<view class="courierConfig">
 				<view class="title">
 					<text>获取面单</text>
 
-					<i-icon type="close" color="#999" :size="46" class="close" @tap.native.stop.prevent="closeEfaceShow" />
+					<i-icon type="close" color="#333" :size="40" class="close" @tap.native.stop.prevent="closeEfaceShow" />
 				</view>
 				<view class="courier-text" @tap="openEfaceTips">
 					<text>单号源</text>
-					<uni-icons type="help" size="15"></uni-icons>
+					<image src="/static/images/wenhao@2x.png" class="help-image"></image>
 				</view>
 				<view class="courier-box">
 					<scroll-view scroll-y="true" style="height: 700rpx;">
@@ -62,7 +62,7 @@
 											</view>
 										</view>
 										<view class="courier-column-right">
-											<radio color="#3B95FA" :value="index" :checked="index === selectEface" @tap="radioChange(index)" />
+											<radio color="#3B95FA"  style="transform:scale(0.7)" :value="index" :checked="index === selectEface" @tap="radioChange(index)" />
 										</view>
 									</view>
 									<view class="increment-info" v-if="index === selectEface && item.segmentInfo.serviceInfos && item.segmentInfo.serviceInfos.length > 0">
@@ -116,8 +116,8 @@
 											:key="index2"
 										>
 											<view class="increment-info-column-left">{{ item2.serviceName }}</view>
-											<switch :style="!item2.power ? 'opacity: .4' : ''"
-												:disabled="!item2.power"
+											<view class="no-permission-text" v-if="!item2.power">无权限</view>
+											<switch v-else
 												:checked="item.isSelected"
 												style="transform:scale(0.6)"
 												color="#3B95FA"
@@ -149,7 +149,7 @@
 				<!-- 				<image class="close-btn" @tap.stop="onClosePhone" src="/pagesPackage/static/image/shanchu@2x.png"></image> -->
 				<view class="increment-money-input-volumn">
 					<view class="increment-money-box">
-						<input class="increment-money-input" type="digit" v-model.trim="money" :placeholder="incrementPlaceholder" />
+						<input class="increment-money-input" :style="money ? 'font-weight: bold;' : ''" type="digit" v-model.trim="money" :placeholder="incrementPlaceholder" />
 						<view class="increment-money-unit">元</view>
 					</view>
 					<view class="increment-tips">
@@ -171,12 +171,12 @@
 			</view>
 		</van-popup>
 		<!-- 打印确认弹框 -->
-		<van-popup :show="nowPrintShow" position="bottom" @close="closePrintShow" @touchmove.native.stop.prevent="catchtouchmove" custom-class="explain-popup-root">
+		<van-popup borderStyle='border-radius: 22rpx 22rpx 0 0' :show="nowPrintShow" position="bottom" @close="closePrintShow" @touchmove.native.stop.prevent="catchtouchmove" custom-class="explain-popup-root">
 			<view class="courierConfig">
 				<view class="title">
 					<text>打印确认</text>
 
-					<i-icon type="close" color="#999" :size="46" class="close" @tap.native.stop.prevent="closePrintShow" />
+					<i-icon type="close" color="#333" :size="40" class="close" @tap.native.stop.prevent="closePrintShow" />
 				</view>
 				<view class="courier-text"><text>打印机设置</text></view>
 				<view class="print-box">
@@ -218,11 +218,11 @@
 			</view>
 		</van-popup>
 		<!-- 提交给快递员打印弹窗 -->
-		<van-popup :show="courierVisible" position="bottom" @close="closeCourier" @touchmove.native.stop.prevent="catchtouchmove" custom-class="explain-popup-root">
+		<van-popup borderStyle='border-radius: 22rpx 22rpx 0 0' :show="courierVisible" position="bottom" @close="closeCourier" @touchmove.native.stop.prevent="catchtouchmove" custom-class="explain-popup-root">
 			<view class="courierConfig">
 				<view class="title">
 					<text>提交给快递员</text>
-					<i-icon type="close" color="#999" :size="46" class="close" @tap.native.stop.prevent="closeCourier" />
+					<i-icon type="close" color="#333" :size="40" class="close" @tap.native.stop.prevent="closeCourier" />
 				</view>
 				<view class="courier-text">业务员</view>
 				<view class="courier-box">
@@ -239,7 +239,7 @@
 											</view>
 										</view>
 										<view class="courier-column-right">
-											<radio color="#3B95FA" :value="index" :checked="index === selectCourier" @tap="radioCourierChange(index)" />
+											<radio  style="transform:scale(0.7)" color="#3B95FA" :value="index" :checked="index === selectCourier" @tap="radioCourierChange(index)" />
 										</view>
 									</view>
 									<view class="increment-info" v-if="index === selectCourier && item.segmentInfo.serviceInfos && item.segmentInfo.serviceInfos.length > 0">
@@ -293,9 +293,9 @@
 											:key="index2"
 										>
 											<view class="increment-info-column-left">{{ item2.serviceName }}</view>
+											<view class="no-permission-text" v-if="!item2.power">无权限</view>
 											<switch
-												:style="!item2.power ? 'opacity: .4' : ''"
-												:disabled="!item2.power"
+												v-else
 												:checked="item.isSelected"
 												style="transform:scale(0.6)"
 												color="#3B95FA"
@@ -333,7 +333,7 @@
 			<view class="printConfig">
 				<view class="title">
 					<text>供货商设置</text>
-					<i-icon type="close" color="#999" :size="46" class="close" @tap.native.stop.prevent="closeSupplierPopup" />
+					<i-icon type="close" color="#333" :size="40" class="close" @tap.native.stop.prevent="closeSupplierPopup" />
 				</view>
 				<view class="configlist" @tap="selectSupplier">
 					<text>供货商</text>
@@ -352,7 +352,7 @@
 		    <view class="eface-tips">
 		        <view class="title">
 					<text>单号源</text>
-					<i-icon type="close" color="#999" :size="46" class="close" @tap.native.stop.prevent="closeEfaceTips" />
+					<i-icon type="close" color="#333" :size="40" class="close" @tap.native.stop.prevent="closeEfaceTips" />
 				</view>
 				<view class="eface-content">
 					<scroll-view scroll-y="true" class="eface-scroll">
@@ -360,7 +360,7 @@
 							一、单号源是什么？有哪些类型？
 						</view>
 						<view class="eface-content-text">
-							单号源是商家和物流公司合作的电子面单账号，向商家提供的打单发货所需要的面单服务。目前快递管家小程序支持单号源包括普通电子面单、协议快递员、菜鸟电子面单。您也可以登录快递管家网点端https://yundadan.zto.com，享受更多如抖音、京东、快手等电子面单服务
+							单号源是商家和物流公司合作的电子面单账号，向商家提供的打单发货所需要的面单服务。目前快递管家小程序支持单号源包括普通电子面单、协议快递员、菜鸟电子面单。您也可以登录快递管家网页端https://yundadan.zto.com，享受更多如抖音、京东、快手等电子面单服务
 						</view>
 						<view class="eface-content-text">
 							二、支持哪些物流公司的电子面单？
@@ -556,6 +556,23 @@ export default {
 				});
 				return;
 			}
+			const selectedService = this.efaceList[this.selectEface].segmentInfo.serviceInfos.filter(i => { return i.isSelected }).map(j => j.serviceType)
+			console.log(selectedService)
+			if (selectedService.includes(10) && selectedService.includes(11)) {
+				uni.showModal({
+					title: '提示',
+					content: '标快和特快互斥，只能选择一种增值进行打印',
+					confirmText: '我知道了',
+					showCancel: false,
+					confirmColor: '#3B95FA',
+					success(res) {
+						if (res.confirm) {
+						} else if (res.cancel) {
+						}
+					}
+				});
+				return false
+			}
 			this.efaceShow = false;
 			this.nowPrintShow = true;
 		},
@@ -566,6 +583,23 @@ export default {
 					this.noClick = true
 				}, 2000)
 			} else {
+				return false
+			}
+			const selectedService = this.efaceList[this.selectEface].segmentInfo.serviceInfos.filter(i => { return i.isSelected }).map(j => j.serviceType)
+			console.log(selectedService)
+			if (selectedService.includes(10) && selectedService.includes(11)) {
+				uni.showModal({
+					title: '提示',
+					content: '标快和特快互斥，只能选择一种增值进行打印',
+					confirmText: '我知道了',
+					showCancel: false,
+					confirmColor: '#3B95FA',
+					success(res) {
+						if (res.confirm) {
+						} else if (res.cancel) {
+						}
+					}
+				});
 				return false
 			}
 			uni.showLoading();
@@ -2013,11 +2047,12 @@ export default {
 	}
 	.increment-money-input-volumn {
 		padding: 60rpx 48rpx;
-		border-bottom: 2rpx solid rgba(0, 0, 0, 0.1);
+		border-bottom: 1rpx solid rgba(0, 0, 0, 0.1);
 		.increment-tips {
 			font-size: 26rpx;
 			font-weight: 400;
 			color: #b3b3b3;
+			padding-top: 10rpx;
 		}
 		.increment-money-box {
 			position: relative;
@@ -2026,7 +2061,7 @@ export default {
 				font-weight: 400;
 				height: 80rpx;
 				border-radius: 0;
-				border-bottom: 2rpx solid #979797;
+				border-bottom: 1rpx solid #979797;
 				text-align: left;
 			}
 			.increment-money-unit {
@@ -2135,8 +2170,8 @@ export default {
 				align-items: center;
 				justify-content: space-between;
 				background-color: #f8f8f8;
-				padding: 20rpx 30rpx;
-				border-bottom: 1px solid #e6e6e6;
+				padding: 20rpx 10rpx 20rpx 30rpx;
+				border-bottom: 1rpx solid #e6e6e6;
 				.private-info-column-left {
 					font-size: 28rpx;
 					font-weight: 400;
@@ -2157,18 +2192,18 @@ export default {
 			justify-content: space-between;
 			padding: 20rpx 30rpx;
 			background-color: #ffffff;
-			border-bottom: 1px solid #e6e6e6;
+			border-bottom: 1rpx solid #e6e6e6;
+			min-height: 60rpx;
 			.print-column-left {
 				display: flex;
 				align-items: center;
 				.print-image {
 					width: 70rpx;
 					height: 70rpx;
+					padding-right: 20rpx;
 				}
 				.print-name {
-					padding-left: 20rpx;
 					font-size: 28rpx;
-					font-weight: 500;
 					color: #333333;
 				}
 			}
@@ -2182,7 +2217,7 @@ export default {
 		}
 	}
 	.bottom-btn-box {
-		padding: 24rpx 30rpx;
+		padding: 24rpx 30rpx 50rpx 30rpx;
 		background-color: #ffffff;
 		.bottom-button {
 			border-radius: 8rpx;
@@ -2202,7 +2237,8 @@ export default {
 					justify-content: space-between;
 					background-color: #f8f8f8;
 					padding: 20rpx 30rpx;
-					border-bottom: 1px solid #e6e6e6;
+					border-bottom: 1rpx solid #e6e6e6;
+					height: 70rpx;
 					.increment-info-column-left {
 						font-size: 28rpx;
 						font-weight: 400;
@@ -2227,8 +2263,8 @@ export default {
 					display: flex;
 					align-items: center;
 					.courier-iamge {
-						width: 80rpx;
-						height: 80rpx;
+						width: 64rpx;
+						height: 64rpx;
 					}
 					.courier-info {
 						padding-left: 20rpx;
@@ -2257,8 +2293,15 @@ export default {
 		font-size: 28rpx;
 		font-weight: 500;
 		color: #333333;
-		padding: 30rpx 30rpx 0 30rpx;
-		background-color: #ffffff;
+		padding: 0 30rpx 10rpx 30rpx;
+		background-color: #FFFFFF;
+		display: flex;
+		align-items: center;
+		.help-image {
+			width: 28rpx;
+			height: 28rpx;
+			padding-left: 10rpx;
+		}
 	}
 	.title {
 		font-size: 32rpx;

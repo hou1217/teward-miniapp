@@ -107,7 +107,7 @@ export default {
                 isShareAgain: true
             });
 			
-            url = '/pagesPackage/orderWay/index?billCode=' + item.billCode + '&expressNo=' + item.expressNo + '&phone=' + (item.sendMobile || item.recMobile)
+            url = '/pagesPackage/orderWay/index?billCode=' + item.billCode + '&expressNo=' + (item.expressNo || '') + '&phone=' + (item.sendMobile || item.recMobile || '')
         }
 
         return {

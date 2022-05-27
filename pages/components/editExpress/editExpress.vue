@@ -84,7 +84,7 @@
 				<!-- 				<image class="close-btn" @tap.stop="onClosePhone" src="/pagesPackage/static/image/shanchu@2x.png"></image> -->
 				<view class="increment-money-input-volumn">
 					<view class="increment-money-box">
-						<input class="increment-money-input" type="digit" v-model.trim="money" :placeholder="incrementPlaceholder" />
+						<input class="increment-money-input" :style="money ? 'font-weight: bold;' : ''" type="digit" v-model.trim="money" :placeholder="incrementPlaceholder" />
 						<view class="increment-money-unit">元</view>
 					</view>
 					<view class="increment-tips">
@@ -99,7 +99,7 @@
 				</view>
 			</view>
 		</i-popup>
-		<i-popup :show="goodsVisible" position="bottom" @touchmove.native.stop.prevent="onTouchMove" @close="closeGoods">
+		<i-popup borderStyle='border-radius: 16rpx 16rpx 0 0' :show="goodsVisible" position="bottom" @touchmove.native.stop.prevent="onTouchMove" @close="closeGoods">
 			<view class="goods-popup">
 				<view class="title">
 					<text>物品信息及增值服务</text>
@@ -1053,12 +1053,12 @@ export default {
 
 .x-line {
 	width: 710rpx;
-	height: 1px;
+	height: 1rpx;
 	background-color: #d9d9d9;
 }
 
 .y-line {
-	width: 1px;
+	width: 1rpx;
 	height: 45rpx;
 	background-color: #d9d9d9;
 }
@@ -1131,11 +1131,12 @@ export default {
 	}
 	.increment-money-input-volumn {
 		padding: 60rpx 48rpx;
-		border-bottom: 2rpx solid rgba(0, 0, 0, 0.1);
+		border-bottom: 1rpx solid rgba(0, 0, 0, 0.1);
 		.increment-tips {
 			font-size: 26rpx;
 			font-weight: 400;
 			color: #b3b3b3;
+			padding-top: 10rpx;
 		}
 		.increment-money-box {
 			position: relative;
@@ -1144,7 +1145,7 @@ export default {
 				font-weight: 400;
 				height: 80rpx;
 				border-radius: 0;
-				border-bottom: 2rpx solid #979797;
+				border-bottom: 1rpx solid #979797;
 				text-align: left;
 			}
 			.increment-money-unit {
@@ -1487,8 +1488,8 @@ export default {
 }
 
 .input {
-	height: 88rpx;
-	padding: 0 30rpx;
+	height: 112rpx;
+	padding: 10rpx 30rpx;
 	display: flex;
 	align-items: center;
 	justify-content: space-between;
@@ -1503,7 +1504,7 @@ export default {
 }
 
 .stepper {
-	border: 2rpx solid #ccc;
+	border: 1rpx solid #ccc;
 	border-radius: 10rpx;
 	margin: 0 auto;
 	display: inline-block;
@@ -1634,7 +1635,7 @@ export default {
 
 .submit-bar {
 	width: 750rpx;
-	height: 100rpx;
+	height: 130rpx;
 	background: #fff;
 	position: fixed;
 	left: 0;

@@ -25,7 +25,7 @@
                 <view class="x-line" v-if="from !== 'viewShare'"></view>
                 <view class="info" @tap.stop.prevent="showGoods" v-if="from !== 'viewShare'">
                     <text class="label">物品信息及增值服务</text>
-                    <text class="service name">
+                    <text class="service serviceAndIncrement">
                         {{ address.packageCount + '单' }} {{ address.weight + 'kg' }} {{ address.goodsType }} {{ address.daishouMoney ? '代收' + address.daishouMoney + '元' : '' }} {{ address.baojiaMoney ? '保价' + address.baojiaMoney + '元' : '' }} {{ address.daofuMoney ? '到付' + address.daofuMoney + '元' : '' }}
                     </text>
                     <i-icon type="enter" :size="40" color="#999" style="display: flex" />
@@ -52,7 +52,7 @@
 <!-- 				<image class="close-btn" @tap.stop="onClosePhone" src="/pagesPackage/static/image/shanchu@2x.png"></image> -->
 				<view class="increment-money-input-volumn">
 					<view class="increment-money-box">
-						<input class="increment-money-input" type="digit" v-model.trim="money" :placeholder="incrementPlaceholder" />
+						<input class="increment-money-input" :style="money ? 'font-weight: bold;' : ''" type="digit" v-model.trim="money" :placeholder="incrementPlaceholder" />
 						<view class="increment-money-unit">元</view>
 					</view>
 					<view class="increment-tips">{{type==='daishou' ? '代收金额最多支持一万元': type==='baojia' ? '保价金额最多支持三万元' : type==='daofu' ? '到付金额最多支持200元' : ''}}</view>
@@ -65,7 +65,7 @@
 				</view>
 			</view>
 		</i-popup>
-        <i-popup :show="goodsVisible" position="bottom" @touchmove.native.stop.prevent="onTouchMove" @close="closeGoods">
+        <i-popup borderStyle='border-radius: 16rpx 16rpx 0 0' :show="goodsVisible" position="bottom" @touchmove.native.stop.prevent="onTouchMove" @close="closeGoods">
             <view class="goods-popup">
                 <view class="title">
                     <text>物品信息及增值服务</text>
@@ -684,11 +684,12 @@ view {
 	}
 	.increment-money-input-volumn {
 		padding: 60rpx 48rpx;
-		border-bottom: 2rpx solid rgba(0, 0, 0, 0.1);
+		border-bottom: 1rpx solid rgba(0, 0, 0, 0.1);
 		.increment-tips {
 			font-size: 26rpx;
 			font-weight: 400;
 			color: #B3B3B3;
+			padding-top: 10rpx;
 		}
 		.increment-money-box {
 			position: relative;
@@ -697,7 +698,7 @@ view {
 				font-weight: 400;
 				height: 80rpx;
 				border-radius: 0;
-				border-bottom: 2rpx solid #979797;
+				border-bottom: 1rpx solid #979797;
 				text-align: left;
 			}
 			.increment-money-unit {
@@ -746,8 +747,8 @@ view {
 	.increment-list {
 		background: #F8F8F8;
 		.increment-column {
-			padding: 30rpx;
-			border-bottom: 2rpx solid #E6E6E6;
+			padding: 36rpx 30rpx;
+			border-bottom: 1rpx solid #E6E6E6;
 			.increment-column-info {
 				display: flex;
 				align-items: center;
@@ -776,7 +777,7 @@ view {
 }
 .content {
     width: 710rpx;
-    border-radius: 10rpx;
+    border-radius: 16rpx;
     background: #fff;
     /* box-shadow: 0 2rpx 10px rgba(0, 0, 0, 0.1); */
     border: 1rpx solid rgba(0, 0, 0, 0.1);
@@ -784,6 +785,7 @@ view {
 
 .address {
     height: 150rpx;
+	border-radius: 16rpx 16rpx 0 0;
     display: flex;
     align-items: center;
 }
@@ -809,35 +811,35 @@ view {
 
 .x-line {
     width: 710rpx;
-    height: 1px;
+    height: 1rpx;
     background-color: #d9d9d9;
 }
 
 .y-line {
-    width: 1px;
+    width: 1rpx;
     height: 45rpx;
     background-color: #d9d9d9;
 }
 
 .tip1 {
     color: #999;
-    font-size: 28rpx;
+    font-size: 30rpx;
 }
 
 .tip2 {
     color: #ccc;
-    font-size: 24rpx;
+    font-size: 26rpx;
 }
 
 .name {
     color: #333;
 	font-weight: 500;
-    font-size: 28rpx;
+    font-size: 32rpx;
 }
 
 .province {
     color: #999;
-    font-size: 24rpx;
+    font-size: 26rpx;
     margin-top: 14rpx;
 }
 
@@ -851,9 +853,10 @@ view {
 .ellipsis-2 {
     display: -webkit-box;
     -webkit-box-orient: vertical;
-    -webkit-line-clamp: 1;
+    -webkit-line-clamp: 2;
     overflow: hidden;
     word-break: break-all;
+	font-size: 26rpx;
 }
 
 .opt {
@@ -881,8 +884,13 @@ view {
 
 .service {
     flex: 1;
-    margin: 0 30rpx;
+    margin: 0 10rpx;
     text-align: right;
+	&.serviceAndIncrement {
+		font-size: 28rpx;
+		font-weight: 500;
+		color: #333333;
+	}
 }
 
 .enter {
@@ -899,7 +907,7 @@ view {
 .remark {
     color: #333;
     font-size: 28rpx;
-    margin-left: 30rpx;
+    text-align: right;
     flex: 1;
 }
 
@@ -930,8 +938,8 @@ view {
 }
 
 .input {
-    height: 88rpx;
-    padding: 0 30rpx;
+    height: 112rpx;
+    padding: 10rpx 30rpx;
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -1022,7 +1030,7 @@ view {
 }
 
 .goods-type-list {
-    padding: 40rpx 0 22rpx 0;
+    padding: 24rpx 0 22rpx 0;
     display: flex;
     justify-content: flex-start;
     flex-wrap: wrap;

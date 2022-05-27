@@ -825,7 +825,7 @@ export default {
 			margin: 0;
 			line-height: 74rpx;
 			border-radius: 8rpx;
-			border: 2rpx solid #3B95FA;
+			border: 1rpx solid #3B95FA;
 		}
 		.eface-btn {
 			width: 335rpx;
@@ -865,7 +865,7 @@ export default {
 
 .agreement-courier-list .title,
 .branch-account-list .title {
-    color: #999999;
+    color: #333333;
     font-size: 28rpx;
     padding: 20rpx 30rpx;
 }
@@ -899,7 +899,7 @@ export default {
 					color: #333333;
 					margin-left: 20rpx;
 					border-radius: 30rpx;
-					border: 2rpx solid #E5E5E5;
+					border: 1rpx solid #E5E5E5;
 				}
 			}
 		}
@@ -907,7 +907,7 @@ export default {
 			display: flex;
 			align-items: center;
 			padding: 20rpx 30rpx;
-			border-bottom: 2rpx solid rgba(0, 0, 0, 0.1);
+			border-bottom: 1rpx solid rgba(0, 0, 0, 0.1);
 			.account-type-icon {
 				width: 34rpx;
 				height: 34rpx;
@@ -923,7 +923,7 @@ export default {
 			display: flex;
 			align-items: center;
 			padding: 20rpx 30rpx;
-			border-bottom: 2rpx solid rgba(0, 0, 0, 0.1);
+			border-bottom: 1rpx solid rgba(0, 0, 0, 0.1);
 			.account-icon {
 				width: 60rpx;
 				height: 60rpx;
@@ -969,7 +969,7 @@ export default {
     padding: 20rpx 0;
     font-size: 32rpx;
     margin-top: 20rpx;
-    border-top: 2rpx solid #e6e6e6;
+    border-top: 1rpx solid #e6e6e6;
     display: flex;
     align-items: center;
     justify-content: space-between;

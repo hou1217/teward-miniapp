@@ -444,7 +444,7 @@ export default {
 
 	.picker {
 		font-size: 28rpx;
-		font-weight: 500;
+		font-weight: bold;
 		color: #333333;
 		
 	}
@@ -461,6 +461,7 @@ export default {
     display: inline-block;
     vertical-align: middle;
 	text-align: right;
+	font-weight: bold
 }
 
 .lable {
@@ -483,13 +484,15 @@ export default {
     left: 0;
     width: 100%;
     background: #fff;
-    padding: 10rpx 0;
+    padding: 20rpx 0;
 }
 
 .btn {
     width: 650rpx;
     border: none;
     margin: 0 auto;
+	height: 80rpx;
+	line-height: 80rpx;
 }
 
 .prompt {
