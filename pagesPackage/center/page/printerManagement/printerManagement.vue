@@ -155,11 +155,13 @@ export default {
         };
     },
 	onBackPress(event){
+		// #ifndef MP-WEIXIN
 		let lastPage = getCurrentPages()[getCurrentPages().length - 2];
 		lastPage.setData({
 			refreshFlag: true
 		});
 		console.log(event)
+		// #endif
 	},
 
     /**
@@ -492,9 +494,8 @@ export default {
                     connectedPrinter: printer
                 });
                 uni.setStorageSync('userLastPrinter', printer);
+				this.refreshPrinter(this.isFromNewOrder);
             }
-
-            this.refreshPrinter(this.isFromNewOrder);
         },
 
         isFromNewOrder: function () {

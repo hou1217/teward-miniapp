@@ -25,7 +25,7 @@
                 <view class="x-line" v-if="from !== 'viewShare'"></view>
                 <view class="info" @tap.stop.prevent="showGoods" v-if="from !== 'viewShare'">
                     <text class="label">物品信息及增值服务</text>
-                    <text class="service serviceAndIncrement">
+                    <text class="service serviceAndIncrement ellipsis-1">
                         {{ address.packageCount + '单' }} {{ address.weight + 'kg' }} {{ address.goodsType }} {{ address.daishouMoney ? '代收' + address.daishouMoney + '元' : '' }} {{ address.baojiaMoney ? '保价' + address.baojiaMoney + '元' : '' }} {{ address.daofuMoney ? '到付' + address.daofuMoney + '元' : '' }}
                     </text>
                     <i-icon type="enter" :size="40" color="#999" style="display: flex" />
@@ -698,7 +698,7 @@ view {
 				font-weight: 400;
 				height: 80rpx;
 				border-radius: 0;
-				border-bottom: 1rpx solid #979797;
+				border-bottom: 1rpx solid rgba(0, 0, 0, 0.1);
 				text-align: left;
 			}
 			.increment-money-unit {
@@ -812,13 +812,13 @@ view {
 .x-line {
     width: 710rpx;
     height: 1rpx;
-    background-color: #d9d9d9;
+    background-color: #e6e6e6;
 }
 
 .y-line {
     width: 1rpx;
     height: 45rpx;
-    background-color: #d9d9d9;
+    background-color: #e6e6e6;
 }
 
 .tip1 {
@@ -884,7 +884,6 @@ view {
 
 .service {
     flex: 1;
-    margin: 0 10rpx;
     text-align: right;
 	&.serviceAndIncrement {
 		font-size: 28rpx;
@@ -1025,7 +1024,7 @@ view {
 }
 
 .goods-type {
-    padding: 30rpx 30rpx 0 30rpx;
+    padding: 0 30rpx 0 30rpx;
     background-color: #fff;
 }
 
@@ -1073,7 +1072,7 @@ view {
 }
 .confirm-btn {
 	width: 100%;
-	padding: 24rpx 30rpx;
+	padding: 24rpx 30rpx 50rpx;
 	background-color: #ffffff;
 }
 .confirm {

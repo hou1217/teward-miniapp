@@ -41,7 +41,7 @@
 					<view class="x-line"></view>
 					<view class="info" @tap.stop.prevent="showGoods">
 						<text class="label">物品信息及增值服务</text>
-						<text class="service name">
+						<text class="service name ellipsis-1">
 							{{ '1件' }} {{ address.weight / 1000 + 'kg' }} {{ address.title || '' }} {{ address.collectionMoney ? '代收' + address.collectionMoney + '元' : '' }}
 							{{ address.freightMoney ? '保价' + address.freightMoney + '元' : '' }} {{ address.topayMoney ? '到付' + address.topayMoney + '元' : '' }}
 						</text>
@@ -437,7 +437,7 @@ export default {
 		},
 		sureIncrementPop() {
 			if (this.type === 'daishou') {
-				if (parseFloat(this.money) < 1 || parseFloat(this.money) > 10000) {
+				if (!this.money || parseFloat(this.money) < 1 || parseFloat(this.money) > 10000) {
 					uni.showToast({
 						title: '代收金额需为1~10000元',
 						icon: 'none',
@@ -447,7 +447,7 @@ export default {
 				}
 				this.daishouMoney = this.money;
 			} else if (this.type === 'daofu') {
-				if (parseFloat(this.money) < 1 || parseFloat(this.money) > 200) {
+				if (!this.money || parseFloat(this.money) < 1 || parseFloat(this.money) > 200) {
 					uni.showToast({
 						title: '到付金额需为1~200元',
 						icon: 'none',
@@ -457,7 +457,7 @@ export default {
 				}
 				this.daofuMoney = this.money;
 			} else if (this.type === 'baojia') {
-				if (parseFloat(this.money) < 1 || parseFloat(this.money) > 30000) {
+				if (!this.money || parseFloat(this.money) < 1 || parseFloat(this.money) > 30000) {
 					uni.showToast({
 						title: '保价金额需为1~30000元',
 						icon: 'none',
@@ -474,7 +474,6 @@ export default {
 			if (((type === 'daishou' || type === 'baojia') && this.daofuMoney) || (type === 'daofu' && (this.daishouMoney || this.baojiaMoney))) {
 				return;
 			}
-			this.incrementVisible = true;
 			if (type === 'daishou') {
 				this.money = this.daishouMoney;
 				this.incrementPlaceholder = '请输入1-10000（仅保留2位小数）';
@@ -485,6 +484,7 @@ export default {
 				this.money = this.baojiaMoney;
 				this.incrementPlaceholder = '请输入1-30000之间的整数';
 			}
+			this.incrementVisible = true;
 		},
 		closeIncrementPop() {
 			this.money = '';
@@ -1054,13 +1054,13 @@ export default {
 .x-line {
 	width: 710rpx;
 	height: 1rpx;
-	background-color: #d9d9d9;
+	background-color: #e6e6e6;
 }
 
 .y-line {
 	width: 1rpx;
 	height: 45rpx;
-	background-color: #d9d9d9;
+	background-color: #e6e6e6;
 }
 
 .tip1 {
@@ -1145,7 +1145,7 @@ export default {
 				font-weight: 400;
 				height: 80rpx;
 				border-radius: 0;
-				border-bottom: 1rpx solid #979797;
+				border-bottom: 1rpx solid rgba(0, 0, 0, 0.1);
 				text-align: left;
 			}
 			.increment-money-unit {
@@ -1224,7 +1224,7 @@ export default {
 /* pages/components/editExpress/editExpress.wxss */
 .confirm-btn {
 	width: 100%;
-	padding: 24rpx 30rpx;
+	padding: 24rpx 30rpx 50rpx;
 	background-color: #ffffff;
 }
 .send {
@@ -1575,7 +1575,7 @@ export default {
 }
 
 .goods-type {
-	padding: 30rpx 30rpx 0 30rpx;
+	padding: 0 30rpx 0 30rpx;
 	background-color: #fff;
 }
 

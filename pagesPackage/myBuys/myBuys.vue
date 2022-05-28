@@ -58,8 +58,8 @@
 </template>
 
 <script>
-import searchTime from '../components/searchTime/searchTime';
-import empty from '../components/empty/empty';
+import searchTime from '../../pages/components/searchTime/searchTime';
+import empty from '../../pages/components/empty/empty';
 import vanPopup from '../../components/popup/index';
 import { myGoods, wxGetUserInfo, login, miniappLogin, setBuriedPoint, wxLogin, searchShevles } from '../../utils/service';
 import regeneratorRuntime from '../../libs/regenerator';
@@ -237,7 +237,7 @@ export default {
 
 					if (item.printStatus === 3) {
 						uni.navigateTo({
-							url: '../printingDetail/printingDetail?from=myBuys&list=' + encodeURIComponent(JSON.stringify(item))
+							url: '/pages/printingDetail/printingDetail?from=myBuys&list=' + encodeURIComponent(JSON.stringify(item))
 						});
 					}
 				}
@@ -332,7 +332,7 @@ export default {
 				expressName: list.expressName
 			};
 			info = JSON.stringify(info);
-			val = '../common/tracks/track?info=' + info;
+			val = '/pages/common/tracks/track?info=' + info;
 		},
 
 		// 查看物流
@@ -348,7 +348,7 @@ export default {
 			console.log(info);
 			info = JSON.stringify(info);
 			uni.navigateTo({
-				url: '../common/tracks/track?info=' + info
+				url: '/pages/common/tracks/track?info=' + info
 			});
 		},
 

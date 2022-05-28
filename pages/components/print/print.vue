@@ -41,7 +41,7 @@
 			</view>
 			<view class="content-box" :data-ind="index" @tap.stop.prevent="onDetail">
 				<image class="rec_img" src="/static/pages/images/shou.png"></image>
-				<view style="padding-left: 20rpx;width: 100%;">
+				<view style="padding-left: 20rpx;width: calc(100% - 60rpx);">
 					<view class="rec_name">
 						<text class="text">{{ !item.recMan ? '' : item.recMan }}</text>
 						<text>{{ !item.recMobile ? (!item.recPhone ? '' : item.recPhone) : item.recMobile }}</text>
@@ -240,9 +240,9 @@
 								<view v-for="(item, index) in efaceList" :key="index">
 									<view class="courier-column">
 										<view class="courier-column-left">
-											<image v-if="item.type === 'cainiao'" class="courier-iamge" src="/static/images/cainiao.png"></image>
-											<image v-else-if="item.type === 'xie'" class="courier-iamge" src="/static/images/xie.png"></image>
-											<image v-else-if="item.type === 'pu'" class="courier-iamge" src="/static/images/pu.png"></image>
+											<image v-if="item.type === 'cainiao'" class="courier-iamge" src="/static/images/cainiao@2x.png"></image>
+											<image v-else-if="item.type === 'xie'" class="courier-iamge" src="/static/images/xie@2x.png"></image>
+											<image v-else-if="item.type === 'pu'" class="courier-iamge" src="/static/images/pu@2x.png"></image>
 											<view class="courier-info">
 												<view class="courier-name">
 													<text class="eface-name" v-if="item.type==='pu' || item.type==='cainiao'" >{{item.expressName}}<text v-if="item.siteName">-{{item.siteName}}</text></text>
@@ -256,7 +256,7 @@
 												<view class="eface-money" v-if="item.type==='pu'">余额：{{item.electronicCount}}</view>
 											</view>
 										</view>
-										<view class="courier-column-right"><radio style="transform:scale(0.7)" color="#3B95FA" :value="index" :checked="index === selectEface" @tap="radioChange(index)" /></view>
+										<view class="courier-column-right"><radio style="transform:scale(0.8)" color="#3B95FA" :value="index" :checked="index === selectEface" @tap="radioChange(index)" /></view>
 									</view>
 									<view class="increment-info" v-if="index === selectEface && item.segmentInfo.serviceInfos && item.segmentInfo.serviceInfos.length > 0">
 										<view class="increment-info-title">增值服务</view>
@@ -309,7 +309,7 @@
 											<switch
 												v-else
 												:checked="item.isSelected"
-												style="transform:scale(0.6)"
+												style="transform:scale(0.8)"
 												color="#3B95FA"
 												@change="event => incrementChange(event, item2, index2)"
 											/>
@@ -393,7 +393,7 @@
 						<view class="private-info-title">隐私服务</view>
 						<view class="private-info-column" v-for="(item, index) in privateList" :key="index">
 							<view class="private-info-column-left">{{ item.label }}</view>
-							<switch style="transform:scale(0.6)" color="#3B95FA" :checked="item.checked" @change="event => incrementPrivatyChange(event, item, index)" />
+							<switch style="transform:scale(0.8)" color="#3B95FA" :checked="item.checked" @change="event => incrementPrivatyChange(event, item, index)" />
 						</view>
 					</view>
 				</view>
@@ -425,7 +425,7 @@
 											</view>
 										</view>
 										<view class="courier-column-right">
-											<radio  style="transform:scale(0.7)" color="#3B95FA" :value="index" :checked="index === selectCourier" @tap="radioCourierChange(index)" />
+											<radio style="transform:scale(0.8)" color="#3B95FA" :value="index" :checked="index === selectCourier" @tap="radioCourierChange(index)" />
 										</view>
 									</view>
 									<view class="increment-info" v-if="index === selectCourier && item.segmentInfo.serviceInfos && item.segmentInfo.serviceInfos.length > 0">
@@ -479,7 +479,7 @@
 											<switch
 												v-else
 												:checked="item.isSelected"
-												style="transform:scale(0.6)"
+												style="transform:scale(0.8)"
 												color="#3B95FA"
 												@change="event => incrementCourierChange(event, item2, index2)"
 											/>
@@ -1004,7 +1004,8 @@ export default {
 					return item.checked;
 				})
 				.map(item => item.value);
-			const selectedService = this.efaceList[this.selectEface].segmentInfo.serviceInfos.filter(i => { return i.isSelected }).map(j => j.serviceType)
+			const serviceInfos = this.efaceList[this.selectEface].segmentInfo.serviceInfos || []
+			const selectedService = serviceInfos.filter(i => { return i.isSelected }).map(j => j.serviceType)
 			console.log(selectedService)
 			if (selectedService.includes(10) && selectedService.includes(11)) {
 				uni.showModal({
@@ -1078,7 +1079,6 @@ export default {
 					taoBaoAppreciationParmInfos: []
 				}
 			}
-			const serviceInfos = this.efaceList[this.selectEface].segmentInfo.serviceInfos || []
 			serviceInfos.forEach(item => {
 					if (item.serviceType === 12 && this.daishouMoney) {
 						appreciationList.push({
@@ -1425,7 +1425,8 @@ export default {
 				});
 				return;
 			}
-			const selectedService = this.efaceList[this.selectEface].segmentInfo.serviceInfos.filter(i => { return i.isSelected }).map(j => j.serviceType)
+			const serviceInfos = this.efaceList[this.selectEface].segmentInfo.serviceInfos || []
+			const selectedService = serviceInfos.filter(i => { return i.isSelected }).map(j => j.serviceType)
 			console.log(selectedService)
 			if (selectedService.includes(10) && selectedService.includes(11)) {
 				uni.showModal({
@@ -2123,7 +2124,8 @@ export default {
 				// 	return item.isSelected;
 				// });
 				const appreciationList = []
-				this.courierList[this.selectCourier].segmentInfo.serviceInfos.forEach(item => {
+				const serviceInfos = this.courierList[this.selectCourier].segmentInfo.serviceInfos || []
+				serviceInfos.forEach(item => {
 					if (item.serviceType === 12 && this.daishouMoney) {
 						appreciationList.push({
 							serviceCode: item.serviceCode,
@@ -2763,7 +2765,7 @@ export default {
 				font-weight: 400;
 				height: 80rpx;
 				border-radius: 0;
-				border-bottom: 1rpx solid #979797;
+				border-bottom: 1rpx solid rgba(0, 0, 0, 0.1);
 				text-align: left;
 			}
 			.increment-money-unit {
@@ -3106,9 +3108,8 @@ export default {
 }
 
 .rec_img {
-	border-radius: 50%;
-	width: 36rpx;
-	height: 36rpx;
+	width: 40rpx;
+	height: 40rpx;
 }
 
 .shareButton {

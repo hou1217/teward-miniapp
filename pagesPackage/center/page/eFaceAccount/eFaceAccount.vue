@@ -95,7 +95,7 @@
 					        		<view class="account-company">{{expressNameList[item.expressCode]}}<text v-if="item.electronicName">·{{item.electronicName}}</text></view>
 									<view class="account-detail">
 										<view class="account-companyId">账号：{{item.electronicAccount || '无'}}</view>
-										<view class="account-count">余额：{{item.sheetCount || 0}}</view>
+										<view class="account-count">每日面单额度：{{ item.dayLimitCount === -1 ? '不限' : (item.dayLimitCount || 0) + ' (剩余 ' + (item.dayAvailableCount || 0) + ')' }}</view>
 									</view>
 					        	</view>
 					        </view>
@@ -242,18 +242,18 @@ export default {
 				YTO: '圆通快递'
 			},
 			expressList:{
-				ZTO: '/pagesPackage/static/image/zto@2x.png',
-				YD: '/pagesPackage/static/image/yd@2x.png',
-				YUNDA: '/pagesPackage/static/image/yd@2x.png',
-				ST: '/pagesPackage/static/image/st@2x.png',
-				STO: '/pagesPackage/static/image/st@2x.png',
-				SF: '/pagesPackage/static/image/sf@2x.png',
-				ZJS: '/pagesPackage/static/image/zjs@2x.png',
-				BEST: '/pagesPackage/static/image/bs.png',
-				HTKY: '/pagesPackage/static/image/bs.png',
-				EMS: '/pagesPackage/static/image/ems.png',
-				YT: '/pagesPackage/static/image/yt@2x.png',
-				YTO: '/pagesPackage/static/image/yt@2x.png',
+				ZTO: '/pagesPackage/static/image/eface/icon_zt@2x.png',
+				YD: '/pagesPackage/static/image/eface/icon_yd@2x.png',
+				YUNDA: '/pagesPackage/static/image/eface/icon_yd@2x.png',
+				ST: '/pagesPackage/static/image/eface/icon_st@2x.png',
+				STO: '/pagesPackage/static/image/eface/icon_st@2x.png',
+				SF: '/pagesPackage/static/image/eface/icon_sf@2x.png',
+				ZJS: '/pagesPackage/static/image/eface/icon_zjs@2x.png',
+				BEST: '/pagesPackage/static/image/eface/icon_bsht@2x.png',
+				HTKY: '/pagesPackage/static/image/eface/icon_bsht@2x.png',
+				EMS: '/pagesPackage/static/image/eface/icon_ems@2x.png',
+				YT: '/pagesPackage/static/image/eface/icon_yt@2x.png',
+				YTO: '/pagesPackage/static/image/eface/icon_yt@2x.png',
 			},
             list: [],
             agreementCourierList: [],
@@ -781,7 +781,7 @@ export default {
 <style lang="scss" scoped>
 .container {
     position: relative;
-    padding-bottom: 114rpx;
+    padding-bottom: 140rpx;
 }
 
 .no-face-account {
@@ -809,7 +809,7 @@ export default {
     left: 0;
     width: 100%;
     background: #fff;
-    padding: 24rpx 0;
+    padding: 24rpx 0 50rpx;
 	.btn-list {
 		padding: 0 30rpx;
 		display: flex;

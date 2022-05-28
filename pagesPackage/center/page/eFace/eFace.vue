@@ -317,6 +317,14 @@ export default {
         // 查询网点
         findSite: async function (e) {
             console.log(e);
+			if (!this.form.companyId) {
+				uni.showToast({
+				    title: '请先填写电子面单',
+				    icon: 'none',
+				    mask: true
+				});
+				return
+			}
 			if (this.form.expressNo !== 'ZTO') return
             if (this.oldList && this.oldList.electronicAccount) {
                 return;

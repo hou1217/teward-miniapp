@@ -39,10 +39,6 @@
 				"navigationBarTitleText": "我的"
 			}
 		},
-		{
-			"path": "pages/myBuys/myBuys",
-			"style": {}
-		},
 
 		{
 			"path": "pages/order/order",
@@ -234,21 +230,6 @@
 		},
 
 		{
-			"path": "pages/setSendCode/setSendCode",
-			"style": {
-				"navigationBarTitleText": "寄件码",
-				"enablePullDownRefresh": false
-			}
-		},
-		{
-			"path": "pages/setSendCode/page/setSendCodeHelp/setSendCodeHelp",
-			"style": {
-				"navigationBarTitleText": "寄件码帮助",
-				"enablePullDownRefresh": false
-			}
-		},
-
-		{
 			"path": "pages/index/page/serverStatus/serverStatus",
 			"style": {
 				"navigationBarTitleText": "服务动态",
@@ -388,6 +369,24 @@
 	"subPackages": [{
 		"root": "pagesPackage",
 		"pages": [
+			{
+				"path": "setSendCode/setSendCode",
+				"style": {
+					"navigationBarTitleText": "寄件码",
+					"enablePullDownRefresh": false
+				}
+			},
+			{
+				"path": "setSendCode/page/setSendCodeHelp/setSendCodeHelp",
+				"style": {
+					"navigationBarTitleText": "寄件码帮助",
+					"enablePullDownRefresh": false
+				}
+			},
+			{
+				"path": "myBuys/myBuys",
+				"style": {}
+			},
 			{
 				"path": "staffList/staffList",
 				"style": {

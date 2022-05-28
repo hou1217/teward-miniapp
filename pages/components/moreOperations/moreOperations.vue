@@ -45,9 +45,9 @@
 								<view v-for="(item, index) in efaceList" :key="index">
 									<view class="courier-column">
 										<view class="courier-column-left">
-											<image v-if="item.type === 'cainiao'" class="courier-iamge" src="/static/images/cainiao.png"></image>
-											<image v-else-if="item.type === 'xie'" class="courier-iamge" src="/static/images/xie.png"></image>
-											<image v-else-if="item.type === 'pu'" class="courier-iamge" src="/static/images/pu.png"></image>
+											<image v-if="item.type === 'cainiao'" class="courier-iamge" src="/static/images/cainiao@2x.png"></image>
+											<image v-else-if="item.type === 'xie'" class="courier-iamge" src="/static/images/xie@2x.png"></image>
+											<image v-else-if="item.type === 'pu'" class="courier-iamge" src="/static/images/pu@2x.png"></image>
 											<view class="courier-info">
 												<view class="courier-name">
 													<text class="eface-name" v-if="item.type==='pu' || item.type==='cainiao'" >{{item.expressName}}<text v-if="item.siteName">-{{item.siteName}}</text></text>
@@ -62,7 +62,7 @@
 											</view>
 										</view>
 										<view class="courier-column-right">
-											<radio color="#3B95FA"  style="transform:scale(0.7)" :value="index" :checked="index === selectEface" @tap="radioChange(index)" />
+											<radio color="#3B95FA"  style="transform:scale(0.8)" :value="index" :checked="index === selectEface" @tap="radioChange(index)" />
 										</view>
 									</view>
 									<view class="increment-info" v-if="index === selectEface && item.segmentInfo.serviceInfos && item.segmentInfo.serviceInfos.length > 0">
@@ -119,7 +119,7 @@
 											<view class="no-permission-text" v-if="!item2.power">无权限</view>
 											<switch v-else
 												:checked="item.isSelected"
-												style="transform:scale(0.6)"
+												style="transform:scale(0.8)"
 												color="#3B95FA"
 												@change="event => incrementChange(event, item2, index2)"
 											/>
@@ -206,7 +206,7 @@
 						<view class="private-info-title">隐私服务</view>
 						<view class="private-info-column" v-for="(item, index) in privateList" :key="index">
 							<view class="private-info-column-left">{{ item.label }}</view>
-							<switch style="transform:scale(0.6)" color="#3B95FA" :checked="item.checked" @change="event => incrementPrivatyChange(event, item, index)" />
+							<switch style="transform:scale(0.8)" color="#3B95FA" :checked="item.checked" @change="event => incrementPrivatyChange(event, item, index)" />
 						</view>
 					</view>
 				</view>
@@ -239,7 +239,7 @@
 											</view>
 										</view>
 										<view class="courier-column-right">
-											<radio  style="transform:scale(0.7)" color="#3B95FA" :value="index" :checked="index === selectCourier" @tap="radioCourierChange(index)" />
+											<radio  style="transform:scale(0.8)" color="#3B95FA" :value="index" :checked="index === selectCourier" @tap="radioCourierChange(index)" />
 										</view>
 									</view>
 									<view class="increment-info" v-if="index === selectCourier && item.segmentInfo.serviceInfos && item.segmentInfo.serviceInfos.length > 0">
@@ -297,7 +297,7 @@
 											<switch
 												v-else
 												:checked="item.isSelected"
-												style="transform:scale(0.6)"
+												style="transform:scale(0.8)"
 												color="#3B95FA"
 												@change="event => incrementCourierChange(event, item2, index2)"
 											/>
@@ -556,7 +556,8 @@ export default {
 				});
 				return;
 			}
-			const selectedService = this.efaceList[this.selectEface].segmentInfo.serviceInfos.filter(i => { return i.isSelected }).map(j => j.serviceType)
+			const serviceInfos = this.efaceList[this.selectEface].segmentInfo.serviceInfos || []
+			const selectedService = serviceInfos.filter(i => { return i.isSelected }).map(j => j.serviceType)
 			console.log(selectedService)
 			if (selectedService.includes(10) && selectedService.includes(11)) {
 				uni.showModal({
@@ -585,7 +586,8 @@ export default {
 			} else {
 				return false
 			}
-			const selectedService = this.efaceList[this.selectEface].segmentInfo.serviceInfos.filter(i => { return i.isSelected }).map(j => j.serviceType)
+			const serviceInfos = this.efaceList[this.selectEface].segmentInfo.serviceInfos || []
+			const selectedService = serviceInfos.filter(i => { return i.isSelected }).map(j => j.serviceType)
 			console.log(selectedService)
 			if (selectedService.includes(10) && selectedService.includes(11)) {
 				uni.showModal({
@@ -645,7 +647,6 @@ export default {
 					taoBaoAppreciationParmInfos: []
 				}
 			}
-			const serviceInfos = this.efaceList[this.selectEface].segmentInfo.serviceInfos || []
 			serviceInfos.forEach(item => {
 					if (item.serviceType === 12 && this.daishouMoney) {
 						appreciationList.push({
@@ -1210,7 +1211,8 @@ export default {
 				// 	return item.isSelected;
 				// });
 				let appreciationList = []
-				this.courierList[this.selectCourier].segmentInfo.serviceInfos.forEach(item => {
+				const serviceInfos = this.courierList[this.selectCourier].segmentInfo.serviceInfos || []
+				serviceInfos.forEach(item => {
 					if (item.serviceType === 12 && this.daishouMoney) {
 						appreciationList.push({
 							serviceCode: item.serviceCode,
@@ -2061,7 +2063,7 @@ export default {
 				font-weight: 400;
 				height: 80rpx;
 				border-radius: 0;
-				border-bottom: 1rpx solid #979797;
+				border-bottom: 1rpx solid rgba(0, 0, 0, 0.1);
 				text-align: left;
 			}
 			.increment-money-unit {
@@ -2327,12 +2329,12 @@ export default {
 	z-index: 30;
 }
 .cancel_content {
+	background-color: #f3f3f3;
 	position: fixed;
 	bottom: 0;
 	left: 0;
 	right: 0;
 	z-index: 35;
-	padding: 0 20rpx;
 	box-sizing: border-box;
 	transition: all 0.4s;
 	transform: translateY(100%);
@@ -2344,7 +2346,6 @@ export default {
 .cancel_cont {
 	width: 100%;
 	margin-bottom: 20rpx;
-	border-radius: 8rpx;
 	background-color: #fff;
 	overflow: hidden;
 }
@@ -2354,21 +2355,19 @@ export default {
 .white,
 .cont {
 	width: 100%;
-	height: 80rpx;
-	line-height: 78rpx;
+	height: 110rpx;
+	line-height: 110rpx;
 	color: #000;
 	font-size: 32rpx;
 	text-align: center;
 }
 .cont {
-	border-bottom: 1px solid #e6e6e6;
+	border-bottom: 1rpx solid #e6e6e6;
 }
 .cont_title {
 	color: #999;
 }
 .white {
-	margin-bottom: 20rpx;
-	border-radius: 8rpx;
 	background-color: #fff;
 }
 .mask {

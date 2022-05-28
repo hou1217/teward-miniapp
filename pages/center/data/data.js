@@ -51,7 +51,7 @@ export const menuList = [
             },
             {
                 image: '/static/pages/images/icon_center_mailing_code@3x.png',
-                url: '/pages/setSendCode/setSendCode',
+                url: '/pagesPackage/setSendCode/setSendCode',
                 name: '寄件码',
                 eventId: 'send_code'
             },
