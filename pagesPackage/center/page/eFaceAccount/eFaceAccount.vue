@@ -64,7 +64,7 @@
 								<view class="account-company" v-if="item.sheetType === 1">{{item.expressName}}·{{item.siteName}}</view> -->
 								<view class="account-detail">
 									<view class="account-companyId">账号：{{item.shareSheetAccount || '无'}}</view>
-									<view class="account-count">余额：{{item.sheetCount || 0}}</view>
+									<view class="account-count">余额：{{item.sheetCount===null ? '--' : item.sheetCount}}</view>
 								</view>
 							</view>
 						</view>
@@ -120,7 +120,7 @@
                         		<view class="account-company">{{item.companyName}}<text v-if="item.siteName">·{{item.siteName}}</text></view>
 								<view class="account-detail">
 									<view class="account-companyId">账号：{{item.electronicAccount || '无'}}</view>
-									<view class="account-count">余额：{{item.sheetCount}}</view>
+									<view class="account-count">余额：{{item.sheetCount===null ? '--' : item.sheetCount}}</view>
 								</view>
                         	</view>
                         </view>
@@ -145,7 +145,7 @@
 				        		<view class="account-company">{{item2.companyName}}·{{item2.siteName}}</view>
 								<view class="account-detail">
 									<view class="account-companyId">账号：{{item2.electronicAccount || '无'}}</view>
-									<view class="account-count">余额：{{item2.sheetCount}}</view>
+									<view class="account-count">余额：{{item.sheetCount===null ? '--' : item.sheetCount}}</view>
 								</view>
 				        	</view>
 				        </view>
@@ -930,7 +930,7 @@ export default {
 			}
 			.account-content {
 				padding-left: 20rpx;
-				width: 100%;
+				width: calc(100% - 80rpx);
 				.account-company {
 					font-size: 28rpx;
 					font-weight: 500;

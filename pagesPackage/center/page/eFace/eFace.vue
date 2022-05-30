@@ -401,7 +401,7 @@ export default {
     }
 };
 </script>
-<style lang="scss">
+<style lang="scss" scoped>
 .logo {
     display: block;
     width: 132rpx;
@@ -432,14 +432,14 @@ export default {
 	align-items: center;
 	justify-content: space-between;
     padding: 37rpx 30rpx;
-    border-top: 1px solid #d9d9d9;
+    border-top: 1rpx solid #d9d9d9;
 }
 .info:nth-child(1) {
     border-top: none;
 }
-.placeholder32 {
+/deep/.placeholder32 {
 	font-size: 26rpx !important;
-	font-weight: 400 !important;
+	font-weight: normal !important;
 	color: #999999 !important;
 }
 .info-right {
@@ -492,7 +492,7 @@ export default {
     left: 0;
     width: 100%;
     background: #fff;
-    padding: 20rpx 0;
+    padding: 20rpx 0 45rpx;
 }
 
 .btn {
@@ -539,7 +539,7 @@ export default {
     padding: 10rpx 20rpx;
     align-items: center;
     justify-content: space-between;
-    border-bottom: 2rpx solid rgba(0, 0, 0, 0.1);
+    border-bottom: 1rpx solid rgba(0, 0, 0, 0.1);
     font-size: 32rpx;
 }
 

@@ -149,7 +149,7 @@
 											</view>
 										</view>
 										<view class="increment-info" v-if="index === selectEface && item.segmentInfo.serviceInfos && item.segmentInfo.serviceInfos.length > 0">
-											<view class="increment-info-title">增值服务</view>
+											<view class="increment-info-title">增值服务<view class="trangle"></view></view>
 											<view class="increment-info-column" v-if="item2.serviceType === 10 ||item2.serviceType === 11 ||item2.serviceType === 0 ||item2.serviceType === 15" v-for="(item2, index2) in item.segmentInfo.serviceInfos" :key="index2">
 												<view class="increment-info-column-left">{{item2.serviceName}}</view>
 												<view class="no-permission-text" v-if="!item2.power">无权限</view>
@@ -183,7 +183,8 @@
                 		<view class="print-column">
 							<view class="print-column-left">
 								<image class="print-image" src="/pagesPackage/static/image/newOrder/print.png"></image>
-								<view class="print-name">{{!state.userLastPrinter ? '快去设置您的打印设备吧' : state.userLastPrinter.deviceLabel}}</view>
+								<view class="print-name" v-if="!state.userLastPrinter">快去设置您的打印设备吧</view>
+								<view class="print-name" v-else>{{ state.userLastPrinter.flag == '0' ? '蓝' : '云' }}{{ ' ' }}{{ state.userLastPrinter.deviceLabel }}</view>
 							</view>
 							<view class="print-column-right" @tap="printSelect">
 								<view>{{state.connectedPrinter ? '已连接' : '去连接'}}</view>
@@ -200,7 +201,7 @@
 							</view>
 						</view>
 						<view class="private-info" v-if="efaceList[selectEface].type !== 'cainiao'">
-						    <view class="private-info-title">隐私服务</view>
+						    <view class="private-info-title">隐私服务<view class="trangle"></view></view>
 						    <view class="private-info-column" v-for="(item, index) in privateList" :key="index">
 						        <view class="private-info-column-left">{{item.label}}</view>
 						        <switch style="transform:scale(0.8)" color="#3B95FA" :checked="item.checked" @change="event => incrementPrivatyChange(event, item, index)" />
@@ -241,7 +242,7 @@
 											</view>
 										</view>
 										<view class="increment-info" v-if="index===selectCourier && item.segmentInfo.serviceInfos && item.segmentInfo.serviceInfos.length > 0">
-											<view class="increment-info-title">增值服务</view>
+											<view class="increment-info-title">增值服务<view class="trangle"></view></view>
 											<view class="increment-info-column" v-if="item2.serviceType === 10 ||item2.serviceType === 11 ||item2.serviceType === 0 ||item2.serviceType === 15" v-for="(item2, index2) in item.segmentInfo.serviceInfos" :key="index2">
 												<view class="increment-info-column-left">{{item2.serviceName}}</view>
 												<view class="no-permission-text" v-if="!item2.power">无权限</view>
@@ -1171,11 +1172,12 @@ export default {
         // 打开直接打印弹窗
         handleNowPrint: function () {
             this.handlePrintConfig();
-			if (this.efaceList.length === 0) {
+			if (!this.efaceList || this.efaceList.length === 0) {
 				uni.showModal({
 					title: '提示',
-					content: '你还没有绑定电子面单',
-					confirmText: '去绑定',
+					content: '您还没有可以使用的中通快递电子面单账号，请先设置电子面单账号',
+					confirmText: '新增网点',
+					cancelText: '添快递员',
 					cancelColor: '#333333',
 					confirmColor: '#3B95FA',
 				
@@ -1185,6 +1187,9 @@ export default {
 								url: `/pagesPackage/center/page/eFaceAccount/eFaceAccount`
 							});
 						} else if (res.cancel) {
+							uni.navigateTo({
+								url: `/pagesPackage/staffList/staffList`
+							});
 						}
 					}
 				});
@@ -2170,7 +2175,31 @@ export default {
             const title = this.hobbyText;
 
             if (title === '直接打印') {
-				this.efaceShow = true
+				if (!this.efaceList || this.efaceList.length === 0) {
+					uni.showModal({
+						title: '提示',
+						content: '您还没有可以使用的中通快递电子面单账号，请先设置电子面单账号',
+						confirmText: '新增网点',
+						cancelText: '添快递员',
+						cancelColor: '#333333',
+						confirmColor: '#3B95FA',
+					
+						success(res) {
+							if (res.confirm) {
+								uni.navigateTo({
+									url: `/pagesPackage/center/page/eFaceAccount/eFaceAccount`
+								});
+							} else if (res.cancel) {
+								uni.navigateTo({
+									url: `/pagesPackage/staffList/staffList`
+								});
+							}
+						}
+					});
+				} else {
+					this.efaceShow = true
+				}
+				
             }
 			if (title === '提交给快递员打印') {
 				if (this.courierList.length === 0) {
@@ -2739,6 +2768,16 @@ export default {
 };
 </script>
 <style lang="scss" scoped>
+.trangle{
+	width: 0px;
+	height: 0px;
+    border-bottom: 24rpx solid #F7FBFF;
+    border-left: 22rpx solid transparent;
+    border-right: 22rpx solid transparent;
+    position: absolute;
+    bottom: 0;
+    left: 56rpx;
+}
 	.eface-tips {
 		.title {
 			padding: 37rpx;
@@ -3017,7 +3056,7 @@ export default {
     justify-content: space-between;
     align-items: center;
     box-shadow: 0 0 8rpx 0 #e6e6e6;
-    padding: 10rpx 30rpx;
+    padding: 10rpx 30rpx 30rpx 30rpx;
     z-index: 2;
 }
 
@@ -3297,7 +3336,7 @@ export default {
 	background: #F3F3F3;
 	position: relative;
 	.bottom-print-btn-box {
-		padding: 24rpx 30rpx;
+		padding: 24rpx 30rpx 50rpx;
 		background-color: #FFFFFF;
 		display: flex;
 		align-items: center;
@@ -3325,7 +3364,7 @@ export default {
 				display: flex;
 				align-items: center;
 				justify-content: space-between;
-				background-color: #F8F8F8;
+				background-color: #F7FBFF;
 				padding: 20rpx 10rpx 20rpx 30rpx;
 				border-bottom: 1rpx solid #E6E6E6;
 				.private-info-column-left {
@@ -3335,11 +3374,12 @@ export default {
 				}
 			}
 			.private-info-title {
-				padding: 30rpx 30rpx 20rpx 30rpx;
+				padding: 30rpx 30rpx 30rpx 30rpx;
 				background-color: #FFFFFF;
 				font-size: 28rpx;
 				font-weight: 500;
 				color: #333333;
+				position: relative;
 			}
 		}
 		.print-column {
@@ -3391,7 +3431,7 @@ export default {
 					display: flex;
 					align-items: center;
 					justify-content: space-between;
-					background-color: #F8F8F8;
+					background-color: #F7FBFF;
 					padding: 20rpx 30rpx;
 					border-bottom: 1px solid #E6E6E6;
 					height: 70rpx;
@@ -3402,11 +3442,12 @@ export default {
 					}
 				}
 				.increment-info-title {
-					padding: 10rpx 30rpx 20rpx 30rpx;
+					padding: 10rpx 30rpx 30rpx 30rpx;
 					background-color: #FFFFFF;
 					font-size: 28rpx;
 					font-weight: 500;
 					color: #333333;
+					position: relative;
 				}
 			}
 			.courier-column {

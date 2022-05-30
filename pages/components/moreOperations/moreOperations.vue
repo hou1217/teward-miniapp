@@ -6,7 +6,7 @@
 			<!-- 没有提交给快递员 -->
 			<view :class="'cancel_content ' + (animation_cancel ? 'cancel_content_active' : '')">
 				<view class="cancel_cont">
-					<view v-if="!list.billCode && list.agentStatus !== 10 && list.plateFormID === '线下订单'" class="cont" @tap.stop.prevent="handleEditExpress">编辑快递</view>
+					<view v-if="!list.billCode && list.agentStatus !== 10 && list.agentStatus !== 1 && list.agentStatus !== 3 && list.plateFormID === '线下订单'" class="cont" @tap.stop.prevent="handleEditExpress">编辑快递</view>
 					<view v-if="!get_face && !canShowFaceBtn && list.agentStatus !== 1 && list.agentStatus !== 3 && list.agentStatus !== 10" class="cont" @tap.stop.prevent="onGetBillCode">
 						获取面单
 					</view>
@@ -66,7 +66,7 @@
 										</view>
 									</view>
 									<view class="increment-info" v-if="index === selectEface && item.segmentInfo.serviceInfos && item.segmentInfo.serviceInfos.length > 0">
-										<view class="increment-info-title">增值服务</view>
+										<view class="increment-info-title">增值服务<view class="trangle"></view></view>
 										<view class="increment-list" v-if="list.plateFormID !== '线下订单'">
 											<view v-for="(item3, index3) in item.segmentInfo.serviceInfos" :key="index3">
 												<view class="increment-column" v-if="item3.serviceType === 12" @tap.stop="showPop('daishou', item3)">
@@ -149,7 +149,7 @@
 				<!-- 				<image class="close-btn" @tap.stop="onClosePhone" src="/pagesPackage/static/image/shanchu@2x.png"></image> -->
 				<view class="increment-money-input-volumn">
 					<view class="increment-money-box">
-						<input class="increment-money-input" :style="money ? 'font-weight: bold;' : ''" type="digit" v-model.trim="money" :placeholder="incrementPlaceholder" />
+						<input class="increment-money-input" placeholder-class="placeholder32" type="digit" v-model.trim="money" :placeholder="incrementPlaceholder" />
 						<view class="increment-money-unit">元</view>
 					</view>
 					<view class="increment-tips">
@@ -183,7 +183,8 @@
 					<view class="print-column">
 						<view class="print-column-left">
 							<image class="print-image" src="/static/images/print.png"></image>
-							<view class="print-name">{{ !state.userLastPrinter ? '快去设置您的打印设备吧' : state.userLastPrinter.deviceLabel }}</view>
+							<view class="print-name" v-if="!state.userLastPrinter">快去设置您的打印设备吧</view>
+							<view class="print-name" v-else>{{ state.userLastPrinter.flag == '0' ? '蓝' : '云' }}{{ ' ' }}{{ state.userLastPrinter.deviceLabel }}</view>
 						</view>
 						<view class="print-column-right" @tap="printSelect">
 							<view>{{ state.connectedPrinter ? '已连接' : '去连接' }}</view>
@@ -203,7 +204,7 @@
 							(!list.billInfo && efaceList[selectEface].type !== 'cainiao') || (list.billInfo && (list.billInfo.eorderType === 1 || list.billInfo.eorderType === 4))
 						"
 					>
-						<view class="private-info-title">隐私服务</view>
+						<view class="private-info-title">隐私服务<view class="trangle"></view></view>
 						<view class="private-info-column" v-for="(item, index) in privateList" :key="index">
 							<view class="private-info-column-left">{{ item.label }}</view>
 							<switch style="transform:scale(0.8)" color="#3B95FA" :checked="item.checked" @change="event => incrementPrivatyChange(event, item, index)" />
@@ -243,7 +244,7 @@
 										</view>
 									</view>
 									<view class="increment-info" v-if="index === selectCourier && item.segmentInfo.serviceInfos && item.segmentInfo.serviceInfos.length > 0">
-										<view class="increment-info-title">增值服务</view>
+										<view class="increment-info-title">增值服务<view class="trangle"></view></view>
 										<view class="increment-list" v-if="list.plateFormID !== '线下订单'">
 											<view v-for="(item3, index3) in item.segmentInfo.serviceInfos" :key="index3">
 												<view class="increment-column" v-if="item3.serviceType === 12" @tap.stop="showPop('daishou', item3)">
@@ -1550,17 +1551,25 @@ export default {
 					if (efaceList.length === 0) {
 						uni.showModal({
 							title: '提示',
-							content: '您还没有添加电子面单',
-							confirmText: '去添加',
-							success: res => {
+							content: '您还没有可以使用的中通快递电子面单账号，请先设置电子面单账号',
+							confirmText: '新增网点',
+							cancelText: '添快递员',
+							cancelColor: '#333333',
+							confirmColor: '#3B95FA',
+						
+							success(res) {
 								if (res.confirm) {
 									uni.navigateTo({
-										url: '/pagesPackage/center/page/eFaceAccount/eFaceAccount'
+										url: `/pagesPackage/center/page/eFaceAccount/eFaceAccount`
+									});
+								} else if (res.cancel) {
+									uni.navigateTo({
+										url: `/pagesPackage/staffList/staffList`
 									});
 								}
 							}
 						});
-						return;
+						return false;
 					}
 					this.print_select_eface = e.print_select_eface ? e.print_select_eface : false;
 					this.efaceList = efaceList;
@@ -1999,6 +2008,16 @@ export default {
 };
 </script>
 <style lang="scss" scoped>
+.trangle{
+	width: 0px;
+	height: 0px;
+    border-bottom: 24rpx solid #F7FBFF;
+    border-left: 22rpx solid transparent;
+    border-right: 22rpx solid transparent;
+    position: absolute;
+    bottom: 0;
+    left: 56rpx;
+}
 	.eface-tips {
 		.title {
 			padding: 37rpx;
@@ -2060,7 +2079,7 @@ export default {
 			position: relative;
 			.increment-money-input {
 				font-size: 34rpx;
-				font-weight: 400;
+				font-weight: bold;
 				height: 80rpx;
 				border-radius: 0;
 				border-bottom: 1rpx solid rgba(0, 0, 0, 0.1);
@@ -2109,10 +2128,10 @@ export default {
 		padding: 30rpx;
 	}
 	.increment-list {
-		background: #f8f8f8;
+		background: #F7FBFF;
 		.increment-column {
 			padding: 30rpx;
-			border-bottom: 2rpx solid #e6e6e6;
+			border-bottom: 1rpx solid #e6e6e6;
 			.increment-column-info {
 				display: flex;
 				align-items: center;
@@ -2139,11 +2158,16 @@ export default {
 		}
 	}
 }
+/deep/.placeholder32 {
+	font-size: 28rpx !important;
+	font-weight: normal !important;
+	color: #999999 !important;
+}
 .courierConfig {
 	background: #f3f3f3;
 	position: relative;
 	.bottom-print-btn-box {
-		padding: 24rpx 30rpx;
+		padding: 24rpx 30rpx 50rpx;
 		background-color: #ffffff;
 		display: flex;
 		align-items: center;
@@ -2171,7 +2195,7 @@ export default {
 				display: flex;
 				align-items: center;
 				justify-content: space-between;
-				background-color: #f8f8f8;
+				background-color: #F7FBFF;
 				padding: 20rpx 10rpx 20rpx 30rpx;
 				border-bottom: 1rpx solid #e6e6e6;
 				.private-info-column-left {
@@ -2181,11 +2205,12 @@ export default {
 				}
 			}
 			.private-info-title {
-				padding: 30rpx 30rpx 20rpx 30rpx;
+				padding: 30rpx 30rpx 30rpx 30rpx;
 				background-color: #ffffff;
 				font-size: 28rpx;
 				font-weight: 500;
 				color: #333333;
+				position: relative;
 			}
 		}
 		.print-column {
@@ -2237,7 +2262,7 @@ export default {
 					display: flex;
 					align-items: center;
 					justify-content: space-between;
-					background-color: #f8f8f8;
+					background-color: #F7FBFF;
 					padding: 20rpx 30rpx;
 					border-bottom: 1rpx solid #e6e6e6;
 					height: 70rpx;
@@ -2248,11 +2273,12 @@ export default {
 					}
 				}
 				.increment-info-title {
-					padding: 10rpx 30rpx 20rpx 30rpx;
+					padding: 10rpx 30rpx 30rpx 30rpx;
 					background-color: #ffffff;
 					font-size: 28rpx;
 					font-weight: 500;
 					color: #333333;
+					position: relative;
 				}
 			}
 			.courier-column {

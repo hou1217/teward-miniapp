@@ -1,15 +1,28 @@
 <template>
     <block>
         <view class="container">
-            <view v-if="!focus" :class="'box1 ' + (search ? '_box1' : '')">
-                <view class="search_box" v-if="search" @tap="onSearch">
+			<view class="search-zone">
+				<view class="search-inner" :class="searchValue ? 'hasInput' : ''">	
+					<image class="searchImage" src="/static/pages/images/searchImage@3x.png"></image>	
+					<input type="text" class="searchInput"
+							confirm-type="search"
+                            placeholder-class="placeholder24"
+                            @input="onInput"
+                            @confirm="startSearch"
+							v-model="searchValue" placeholder="请输入单号" />
+<!-- 					<image mode="widthFix" class="scanImage" @tap.stop="getOrderNumByCode" src="/static/pages/images/boldScan.png"></image> -->
+				</view>
+				<text class="search-cancel" v-if="searchValue"  @tap="onClearSearch">取消</text>
+			</view>
+            <view v-if="!focus" class="box1">
+<!--                <view class="search_box" v-if="search" @tap="onSearch">
                     <image class="search" src="/static/pages/images/search2.png"></image>
-                </view>
-                <view v-if="curr !== -1 && hidden_time">
+                </view> -->
+                <view class="select-btn-list search-header" v-if="curr !== -1 && hidden_time">
                     <!-- <button catchtap="searchBlock" class="day _day {{curr === index ? 'curr' : ''}} {{index === timeBlock.length -1 ? 'last' : ''}}" wx:for="{{timeBlock}}" wx:key="{{index}}" data-ind="{{index}}">{{item}}</button> -->
                     <button
                         @tap.stop.prevent="searchBlock"
-                        :class="'day _day ' + (curr === index ? 'curr' : '') + ' ' + (index === timeBlock.length - 1 ? 'last' : '')"
+                        :class="'searchBtn ' + (curr === index ? 'curr' : '') + ' ' + (index === timeBlock.length - 1 ? 'last' : '')"
                         :data-ind="index"
                         v-for="(item, index) in isBill ? timeBlockForBill : timeBlock"
                         :key="index"
@@ -54,7 +67,19 @@
                 <view :class="'content ' + (show_time ? 'show_active' : '')">
                     <view class="item shopBox">
                         <view class="text">下单时间</view>
-                        <button
+						<view class="select-btn-list">
+						    <!-- <button catchtap="searchBlock" class="day _day {{curr === index ? 'curr' : ''}} {{index === timeBlock.length -1 ? 'last' : ''}}" wx:for="{{timeBlock}}" wx:key="{{index}}" data-ind="{{index}}">{{item}}</button> -->
+						    <button
+						        @tap.stop.prevent="searchInlineBlock"
+						        :class="'searchBtn ' + (curr === index ? 'curr' : '') + ' ' + (index === timeBlock.length - 1 ? 'last' : '')"
+						        :data-id="index"
+						        v-for="(item, index) in isBill ? timeBlockForBill : timeBlock"
+						        :key="index"
+						    >
+						        {{ item }}
+						    </button>
+						</view>
+<!--                        <button
                             @tap.stop.prevent="searchInlineBlock"
                             :class="'day1 _day1 ' + (curr === index ? 'curr' : '') + ' ' + (index === timeBlock.length - 1 ? 'last' : '')"
                             :data-id="index"
@@ -62,7 +87,7 @@
                             :key="index"
                         >
                             {{ item }}
-                        </button>
+                        </button> -->
 
                         <view class="picker_box">
                             <view :class="'picker_time ' + (start_time ? 'blue' : '')" :data-time="true" @tap.stop.prevent="onStart_End('true')">
@@ -969,11 +994,18 @@ export default {
 
         // 点击右下角搜索或者失去焦点时开始查询
         startSearch: function (e) {
+			this.onClose();
             this.$emit('searchValue', {
                 detail: this.searchValue
             });
         },
-
+		onClearSearch: function (e) {
+			this.searchValue = ''
+			this.onClose();
+            this.$emit('searchValue', {
+                detail: this.searchValue
+            });
+        },
         // 动画
         onAnimationTime: function (top) {
             let animation = uni.createAnimation({
@@ -990,7 +1022,70 @@ export default {
     }
 };
 </script>
-<style scoped>
+<style scoped lang="scss">
+	.select-btn-list {
+		display: flex;
+		align-items: center;
+		width: calc(100% - 100rpx);
+		.searchBtn {
+			width: 130rpx;
+			height: 60rpx;
+			line-height: 58rpx;
+			text-align: center;
+			font-size: 24rpx;
+			font-weight: 500;
+			color: #333;
+			padding: 0;
+			border-radius: 30rpx;
+			&::after {
+				border: none;
+			}
+			&.curr {
+				color: #3B95FA;
+				background-color: #EAF4FF;
+			}
+		}
+	}
+	
+	.search-zone {
+		background-color: #3B95FA;
+		padding: 15rpx 20rpx;
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		.search-cancel {
+			color: white;
+		}
+		.search-inner {
+			position: relative;
+			width: 100%;
+			&.hasInput {
+				width: 87%;
+			}
+			.searchImage {
+				position: absolute;
+				top: 20rpx;
+				left: 30rpx;
+				width: 30rpx;
+				height: 30rpx;
+			}
+			.searchInput {
+				border-radius: 36rpx;
+				border: 2rpx solid #3b95fa;
+				height: 68rpx;
+				padding-left: 70rpx;
+				font-size: 28rpx;
+				background-color: #F7F7F7;
+			}
+			.scanImage {
+				position: absolute;
+				top: 6rpx;
+				right: 20rpx;
+				width: 60rpx;
+				z-index: 1000;
+			}
+		}
+	}
 	.shopListClass {
 		margin-bottom: 10rpx;
 	}
@@ -1063,14 +1158,10 @@ export default {
 }
 
 .box1 {
-    position: absolute;
-    left: 0;
-    top: 0;
-    right: 0;
     z-index: 30;
     height: 88rpx;
     background-color: #fff;
-    padding: 20rpx 30rpx 20rpx 60rpx;
+    padding: 12rpx 30rpx 12rpx 30rpx;
     overflow: hidden;
     box-sizing: border-box;
 }
@@ -1184,7 +1275,7 @@ export default {
     width: 110rpx;
     height: 100%;
     right: 0;
-    top: 0;
+    top: 100rpx;
     background-color: #fff;
     font-size: 26rpx;
     padding: 0;
@@ -1277,7 +1368,7 @@ export default {
     position: fixed;
     left: 0;
     right: 0;
-    top: 90rpx;
+    top: 190rpx;
     z-index: 30;
     background-color: #fff;
     transform: translateY(-100%);

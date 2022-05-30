@@ -141,20 +141,20 @@
         </view>
         <view v-if="buttonShow">
             <view v-if="print" :class="from !== 'myBuys' ? 'bottom' : ''">
-                <view class="more" @tap.stop.prevent="onMore" v-if=" !(lists[0].platStatus === '0' || lists[0].platStatus === '1' || lists[0].platStatus === '88') && from !== 'myBuys' && orderInfo.agentStatus !== 1 && orderInfo.agentStatus !== 3">
+                <view class="more" @tap.stop.prevent="onMore" v-if="lists[0].platStatus !== '0' && from !== 'myBuys' && orderInfo.agentStatus !== 1 && orderInfo.agentStatus !== 3">
                     <image src="/static/images/more_point.png"></image>
                 </view>
                 <view class="bottomRight">
                     <view
                         class="white"
-                        v-if="orderInfo.platformId === '线下订单' && orderInfo.printStatus !== '3' && from !== 'myBuys' && orderInfo.status != '1' && orderInfo.status !== '0' && orderInfo.agentStatus !== 10"
+                        v-if="orderInfo.platformId === '线下订单' && lists[0].agentStatus !== 1 && lists[0].agentStatus !== 3 && orderInfo.printStatus !== '3' && from !== 'myBuys' && orderInfo.status != '1' && orderInfo.status !== '0' && orderInfo.agentStatus !== 10"
                         @tap="editOrder"
                     >
                         编辑快递
                     </view>
                     <view
                         v-if="
-                            !(lists[0].platStatus === '0' || lists[0].platStatus === '1' || lists[0].platStatus === '88') &&
+                            !(lists[0].platStatus === '0' || lists[0].platStatus === '1') &&
                             from !== 'myBuys' &&
                             lists[0].agentStatus !== 1 &&
                             lists[0].agentStatus !== 3 &&
@@ -168,7 +168,7 @@
                     <!-- <view wx:if="{{lists[0].plateFormID === 'miniapp' && lists[0].platStatus === '0'}}" class='default'>打印</view> -->
                     <view
                         class="primary"
-                        v-if="!(lists[0].platStatus === '0' || lists[0].platStatus === '1' || lists[0].platStatus === '88') && from !== 'myBuys' && orderInfo.agentStatus !== 1 && orderInfo.agentStatus !== 3 && orderInfo.agentStatus !== 10"
+                        v-if="lists[0].platStatus !== '0' && from !== 'myBuys' && orderInfo.agentStatus !== 1 && orderInfo.agentStatus !== 3 && orderInfo.agentStatus !== 10"
                         @tap.stop.prevent="handlePrintOrder"
                     >
                         打印

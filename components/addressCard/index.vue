@@ -35,7 +35,7 @@
                     <text class="label">备注</text>
                     <input
                         class="remark"
-                        placeholder="留言给卖家"
+                        placeholder="请输入卖家备注"
                         placeholder-class="remark-placeholder"
                         maxlength="200"
                         :value="address.remark"
@@ -52,7 +52,7 @@
 <!-- 				<image class="close-btn" @tap.stop="onClosePhone" src="/pagesPackage/static/image/shanchu@2x.png"></image> -->
 				<view class="increment-money-input-volumn">
 					<view class="increment-money-box">
-						<input class="increment-money-input" :style="money ? 'font-weight: bold;' : ''" type="digit" v-model.trim="money" :placeholder="incrementPlaceholder" />
+						<input class="increment-money-input" placeholder-class="placeholder32" type="digit" v-model.trim="money" :placeholder="incrementPlaceholder" />
 						<view class="increment-money-unit">元</view>
 					</view>
 					<view class="increment-tips">{{type==='daishou' ? '代收金额最多支持一万元': type==='baojia' ? '保价金额最多支持三万元' : type==='daofu' ? '到付金额最多支持200元' : ''}}</view>
@@ -127,7 +127,7 @@
 					<view class="x-line"></view>
                 </view>
 				<view class="increment-info">
-					<view class="label">增值服务</view>
+					<view class="label">增值服务<view class="trangle"></view></view>
 					<view class="increment-list">
 						<view class="increment-column" @tap.stop="showPop('daishou')">
 							<view class="increment-column-info">
@@ -660,8 +660,23 @@ export default {
 };
 </script>
 <style lang="scss" scoped>
+.trangle{
+	width: 0px;
+	height: 0px;
+    border-bottom: 24rpx solid #F7FBFF;
+    border-left: 22rpx solid transparent;
+    border-right: 22rpx solid transparent;
+    position: absolute;
+    bottom: 0;
+    left: 56rpx;
+}
 view {
     box-sizing: border-box;
+}
+/deep/.placeholder32 {
+	font-size: 28rpx !important;
+	font-weight: normal !important;
+	color: #999999 !important;
 }
 .increment-money-pop {
 	background: #ffffff;
@@ -695,7 +710,7 @@ view {
 			position: relative;
 			.increment-money-input {
 				font-size: 34rpx;
-				font-weight: 400;
+				font-weight: bold;
 				height: 80rpx;
 				border-radius: 0;
 				border-bottom: 1rpx solid rgba(0, 0, 0, 0.1);
@@ -743,9 +758,10 @@ view {
 		color: #333333;
 		background-color: #ffffff;
 		padding: 30rpx;
+		position: relative;
 	}
 	.increment-list {
-		background: #F8F8F8;
+		background: #F7FBFF;
 		.increment-column {
 			padding: 36rpx 30rpx;
 			border-bottom: 1rpx solid #E6E6E6;
@@ -953,8 +969,6 @@ view {
 }
 
 .stepper {
-    border: 2rpx solid #ccc;
-    border-radius: 10rpx;
     margin: 0 auto;
     display: inline-block;
     margin-right: 10rpx;
@@ -962,31 +976,33 @@ view {
 }
 
 .stepper text {
-    width: 48rpx;
-    line-height: 52rpx;
+    width: 46rpx;
+	height: 46rpx;
+    line-height: 43rpx;
     text-align: center;
     float: left;
-    color: #3b95fa;
-    font-size: 35rpx;
+    color: #333333;
+    font-size: 40rpx;
+	background-color: #F6F6F6;
+	border-radius: 8rpx;
 }
 
 .stepper input {
     width: 120rpx;
     height: 52rpx;
     float: left;
+	font-weight: 600;
     margin: 0 auto;
     text-align: center;
-    font-size: 24rpx;
-    border-left: 2rpx solid #ccc;
-    border-right: 2rpx solid #ccc;
+    font-size: 28rpx;
 }
 
 .stepper .normal {
-    color: #3b95fa;
+    color: #333333;
 }
 
 .stepper .disabled {
-    color: #ccc;
+    color: #B3B3B3;
 }
 
 .goods-popup .x-line {

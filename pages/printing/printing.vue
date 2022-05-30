@@ -1,6 +1,6 @@
 <template>
     <view>
-        <searchTime id="searchTime" ref="searchTime" :searchJump="false" :search="true" :time="true" @timeRange="timeRangeEvent" @searchValue="searchEvent"></searchTime>
+        <searchTime id="searchTime" ref="searchTime" :searchJump="false" :search="true" :time="true" @timeRange="timeRangeEvent" @cancelSearch="searchEvent" @searchValue="searchEvent"></searchTime>
         <print
 		ref="printing"
             id="printing"

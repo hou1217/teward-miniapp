@@ -42,8 +42,7 @@
 					<view class="info" @tap.stop.prevent="showGoods">
 						<text class="label">物品信息及增值服务</text>
 						<text class="service name ellipsis-1">
-							{{ '1件' }} {{ address.weight / 1000 + 'kg' }} {{ address.title || '' }} {{ address.collectionMoney ? '代收' + address.collectionMoney + '元' : '' }}
-							{{ address.freightMoney ? '保价' + address.freightMoney + '元' : '' }} {{ address.topayMoney ? '到付' + address.topayMoney + '元' : '' }}
+							{{ '1件' }} {{ address.weight / 1000 + 'kg' }} {{ address.title || '' }} {{ address.collectionMoney ? '代收' + address.collectionMoney + '元' : '' }} {{ address.freightMoney ? '保价' + address.freightMoney + '元' : '' }} {{ address.topayMoney ? '到付' + address.topayMoney + '元' : '' }}
 						</text>
 						<i-icon type="enter" :size="40" color="#999" style="display: flex" />
 					</view>
@@ -52,7 +51,7 @@
 						<text class="label">备注</text>
 						<input
 							class="remark"
-							placeholder="留言给卖家"
+							placeholder="请输入卖家备注"
 							placeholder-class="remark-placeholder"
 							maxlength="200"
 							:value="address.sellerMessage"
@@ -84,7 +83,7 @@
 				<!-- 				<image class="close-btn" @tap.stop="onClosePhone" src="/pagesPackage/static/image/shanchu@2x.png"></image> -->
 				<view class="increment-money-input-volumn">
 					<view class="increment-money-box">
-						<input class="increment-money-input" :style="money ? 'font-weight: bold;' : ''" type="digit" v-model.trim="money" :placeholder="incrementPlaceholder" />
+						<input class="increment-money-input" placeholder-class="placeholder32" type="digit" v-model.trim="money" :placeholder="incrementPlaceholder" />
 						<view class="increment-money-unit">元</view>
 					</view>
 					<view class="increment-tips">
@@ -159,7 +158,7 @@
 					<view class="x-line"></view>
 				</view>
 				<view class="increment-info" v-if="daishouMoney || baojiaMoney || daofuMoney">
-					<view class="label">增值服务</view>
+					<view class="label">增值服务<view class="trangle"></view></view>
 					<view class="increment-list">
 						<view class="increment-column" v-if="daishouMoney" @tap.stop="showPop('daishou')">
 							<view class="increment-column-info">
@@ -381,7 +380,8 @@ export default {
 			daofuMoney: '',
 			money: '',
 			incrementVisible: false,
-			type: ''
+			type: '',
+			incrementPlaceholder: ''
 		};
 	},
 	/**
@@ -1019,6 +1019,21 @@ export default {
 };
 </script>
 <style lang="scss" scoped>
+.trangle{
+	width: 0px;
+	height: 0px;
+    border-bottom: 24rpx solid #F7FBFF;
+    border-left: 22rpx solid transparent;
+    border-right: 22rpx solid transparent;
+    position: absolute;
+    bottom: 0;
+    left: 56rpx;
+}
+	/deep/.placeholder32 {
+		font-size: 28rpx !important;
+		font-weight: normal !important;
+		color: #999999 !important;
+	}
 .content {
 	width: 710rpx;
 	border-radius: 16rpx;
@@ -1142,7 +1157,7 @@ export default {
 			position: relative;
 			.increment-money-input {
 				font-size: 34rpx;
-				font-weight: 400;
+				font-weight: bold;
 				height: 80rpx;
 				border-radius: 0;
 				border-bottom: 1rpx solid rgba(0, 0, 0, 0.1);
@@ -1189,12 +1204,13 @@ export default {
 		color: #333333;
 		background-color: #ffffff;
 		padding: 30rpx;
+		position: relative;
 	}
 	.increment-list {
-		background: #f8f8f8;
+		background: #F7FBFF;
 		.increment-column {
 			padding: 30rpx;
-			border-bottom: 2rpx solid #e6e6e6;
+			border-bottom: 1rpx solid #e6e6e6;
 			.increment-column-info {
 				display: flex;
 				align-items: center;
@@ -1419,6 +1435,7 @@ export default {
 
 .remark-box {
 	background: #fff;
+	text-align: right;
 }
 .info {
 	height: 88rpx;
@@ -1504,8 +1521,6 @@ export default {
 }
 
 .stepper {
-	border: 1rpx solid #ccc;
-	border-radius: 10rpx;
 	margin: 0 auto;
 	display: inline-block;
 	margin-right: 10rpx;
@@ -1513,31 +1528,33 @@ export default {
 }
 
 .stepper text {
-	width: 48rpx;
-	line-height: 52rpx;
-	text-align: center;
-	float: left;
-	color: #3b95fa;
-	font-size: 35rpx;
+    width: 46rpx;
+	height: 46rpx;
+    line-height: 43rpx;
+    text-align: center;
+    float: left;
+    color: #333333;
+    font-size: 40rpx;
+	background-color: #F6F6F6;
+	border-radius: 8rpx;
 }
 
 .stepper input {
 	width: 120rpx;
 	height: 52rpx;
 	float: left;
+	font-weight: 600;
 	margin: 0 auto;
 	text-align: center;
-	font-size: 24rpx;
-	border-left: 2rpx solid #ccc;
-	border-right: 2rpx solid #ccc;
+	font-size: 28rpx;
 }
 
 .stepper .normal {
-	color: #3b95fa;
+	color: #333333;
 }
 
 .stepper .disabled {
-	color: #ccc;
+	color: #B3B3B3;
 }
 
 .goods-popup .x-line {
