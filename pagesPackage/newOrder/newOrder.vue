@@ -427,7 +427,8 @@ import { isBlank, isMobile, isMobileOrTel, validateAddress, parseAddAddress } fr
 import { BleUtil } from '../../service/blePrinter.js';
 import { userSettingTemplage } from '../../utils/data_manager';
 const app = getApp();
-
+const helpUrl =
+	'https://mp.weixin.qq.com/s?__biz=MzI4NTkzODEzMQ==&mid=2247484000&idx=1&sn=4c72132a8c72c65d10f180b0ed4f74a0&chksm=ebe5dadcdc9253ca8a9ebe00901aceb95000bca051a1ceda2262f77c4af1eb5e6dd5c17e0bdf&token=607191495&lang=zh_CN#rd';
 const utils = require('../../utils/util');
 
 const bleUtil = new BleUtil();

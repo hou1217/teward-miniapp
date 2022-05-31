@@ -3,7 +3,6 @@
         <view :class="tipsShow ? 'headerBottom header' : 'header'">
             <!-- 头部背景 -->
             <image class="my-bg" src="/static/pages/images/icon_center_bg@3x.png" />
-
             <view class="user-info" @tap.stop.prevent="toUserInfo">
                 <!-- 头像 -->
 				<image mode="scaleToFill" class="avatar" :src="wxUser.avatarUrl"></image>
@@ -85,6 +84,7 @@ import vanPopup from '../../components/popup/index';
 import { getCustomerUserInfo, wxGetUserInfo, setBuriedPoint, miniappLogin, login, wxLogin, cancelUserBind } from '../../utils/service';
 import { menuList } from './data/data.js';
 const app = getApp();
+
 export default {
     components: {
         vanPopup
@@ -131,14 +131,13 @@ export default {
 			wxUser: {
 				avatarUrl: '/static/pages/images/icon_center_avatar@3x.png',
 				nickName: '微信用户'
-			}
+			},
         };
     },
     /**
      * 生命周期函数--监听页面加载
      */
     onLoad: function (options) {
-		
     },
     /**
      * 生命周期函数--监听页面初次渲染完成

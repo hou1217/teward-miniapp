@@ -64,7 +64,8 @@
 								<view class="account-company" v-if="item.sheetType === 1">{{item.expressName}}·{{item.siteName}}</view> -->
 								<view class="account-detail">
 									<view class="account-companyId">账号：{{item.shareSheetAccount || '无'}}</view>
-									<view class="account-count">余额：{{item.sheetCount===null ? '--' : item.sheetCount}}</view>
+									<view class="account-count" v-if="item.sheetType === 1">余额：{{item.sheetAmount===null || item.sheetAmount===undefined ? '--' : item.sheetAmount}}</view>
+									<view class="account-count" v-else>余额：{{item.DayAvailableCount===null || item.DayAvailableCount===undefined ? '--' : item.DayAvailableCount}}</view>
 								</view>
 							</view>
 						</view>
@@ -145,7 +146,7 @@
 				        		<view class="account-company">{{item2.companyName}}·{{item2.siteName}}</view>
 								<view class="account-detail">
 									<view class="account-companyId">账号：{{item2.electronicAccount || '无'}}</view>
-									<view class="account-count">余额：{{item.sheetCount===null ? '--' : item.sheetCount}}</view>
+									<view class="account-count">余额：{{item2.sheetCount===null ? '--' : item2.sheetCount}}</view>
 								</view>
 				        	</view>
 				        </view>
