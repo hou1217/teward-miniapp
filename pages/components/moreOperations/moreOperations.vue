@@ -46,19 +46,22 @@
 									<view class="courier-column">
 										<view class="courier-column-left">
 											<image v-if="item.type === 'cainiao'" class="courier-iamge" src="/static/images/cainiao@2x.png"></image>
-											<image v-else-if="item.type === 'xie'" class="courier-iamge" src="/static/images/xie@2x.png"></image>
-											<image v-else-if="item.type === 'pu'" class="courier-iamge" src="/static/images/pu@2x.png"></image>
+											<image v-else-if="item.type === 'xie' || item.type==='xieShare'" class="courier-iamge" src="/static/images/xie@2x.png"></image>
+											<image v-else-if="item.type === 'pu' || item.type==='puShare'" class="courier-iamge" src="/static/images/pu@2x.png"></image>
 											<view class="courier-info">
 												<view class="courier-name">
 													<text class="eface-name" v-if="item.type==='pu' || item.type==='cainiao'" >{{item.expressName}}<text v-if="item.siteName">-{{item.siteName}}</text></text>
-														<text class="eface-name" v-else-if="item.type==='xie'" >{{item.staffName}}<text v-if="item.staffSitename">-{{item.staffSitename}}</text></text>
-													<image class="share-image" v-if="item.shareFlag" src="/static/images/xiang@2x.png"></image>
+													<text class="eface-name" v-else-if="item.type==='xie'" >{{item.staffName}}<text v-if="item.staffSitename">-{{item.staffSitename}}</text></text>
+													<text class="eface-name" v-else-if="item.type==='xieShare' || item.type==='puShare'" >{{item.expressName}}</text>
+													<image class="share-image" v-if="item.shareFlag || item.type==='xieShare' || item.type==='puShare'" src="/static/images/xiang@2x.png"></image>
 												</view>
 												<view class="courier-id" v-if="item.type === 'pu'">{{ item.companyId }}</view>
 												<view class="courier-id" v-else-if="item.type === 'xie'">{{ item.staffCode }}</view>
+												<view class="courier-id" v-else-if="item.type==='xieShare' || item.type==='puShare'">{{item.shareSheetAccount}}</view>
 												<view class="courier-id" v-else-if="item.type === 'cainiao'">{{ item.shopName }}</view>
 												<view class="eface-money" v-if="item.type === 'cainiao'">余额：{{ item.segmentInfo.sheetAmount }}</view>
 												<view class="eface-money" v-if="item.type==='pu'">余额：{{ item.electronicCount }}</view>
+												<view class="eface-money" v-if="item.type==='puShare'">余额：{{item.sheetAmount===null || item.sheetAmount===undefined ? '--' : item.sheetAmount}}</view>
 											</view>
 										</view>
 										<view class="courier-column-right">
@@ -557,7 +560,7 @@ export default {
 				});
 				return;
 			}
-			const serviceInfos = this.efaceList[this.selectEface].segmentInfo.serviceInfos || []
+			const serviceInfos = this.efaceList[this.selectEface].segmentInfo ? this.efaceList[this.selectEface].segmentInfo.serviceInfos || [] : []
 			const selectedService = serviceInfos.filter(i => { return i.isSelected }).map(j => j.serviceType)
 			console.log(selectedService)
 			if (selectedService.includes(10) && selectedService.includes(11)) {
@@ -587,7 +590,7 @@ export default {
 			} else {
 				return false
 			}
-			const serviceInfos = this.efaceList[this.selectEface].segmentInfo.serviceInfos || []
+			const serviceInfos = this.efaceList[this.selectEface].segmentInfo ? this.efaceList[this.selectEface].segmentInfo.serviceInfos || [] : []
 			const selectedService = serviceInfos.filter(i => { return i.isSelected }).map(j => j.serviceType)
 			console.log(selectedService)
 			if (selectedService.includes(10) && selectedService.includes(11)) {
@@ -718,10 +721,10 @@ export default {
 				expressNo: eface.expressCode || eface.expressNo || 'ZTO',
 				appreciationParmInfos: JSON.stringify(appreciationList),
 				tbSheetInfo: JSON.stringify(tbSheetInfo),
-				staffCode: eface.type === 'xie' ? eface.staffCode : '',
-				offLineSheetId: eface.type === 'pu' ? eface.companyId : eface.type === 'cainiao' ? eface.id : '',
-				eOrderType: eface.type === 'pu' ? 1 : eface.type === 'cainiao' ? 2 : eface.type === 'xie' ? 4 : '',
-				shareId: eface.shareId || null,
+				staffCode: (eface.type === 'xie' || eface.type === 'xieShare') ? eface.staffCode || eface.shareSheetAccount : '',
+				offLineSheetId: (eface.type === 'pu' || eface.type === 'puShare') ? eface.companyId : eface.type === 'cainiao' ? eface.id : '',
+				eOrderType: (eface.type === 'pu' || eface.type === 'puShare') ? 1 : eface.type === 'cainiao' ? 2 : (eface.type === 'xie' || eface.type === 'xieShare') ? 4 : '',
+				shareId: (eface.type === "xieShare" || eface.type === "puShare") ? eface.id : null,
 				version: '4'
 			};
 			const res = await getMailNo(param);
@@ -1212,7 +1215,7 @@ export default {
 				// 	return item.isSelected;
 				// });
 				let appreciationList = []
-				const serviceInfos = this.courierList[this.selectCourier].segmentInfo.serviceInfos || []
+				const serviceInfos = this.courierList[this.selectCourier].segmentInfo ? this.courierList[this.selectCourier].segmentInfo.serviceInfos || [] : []
 				serviceInfos.forEach(item => {
 					if (item.serviceType === 12 && this.daishouMoney) {
 						appreciationList.push({
@@ -1531,12 +1534,28 @@ export default {
 				return;
 			}
 			try {
+				const shareAccount = await queryShareAccount({
+				    shareSheetUseDto: JSON.stringify({
+						useUserId: app.globalData.store.getters.userId
+					})
+				});
+				let shareFaceList = [];
+				if (shareAccount.status) {
+				    shareFaceList = shareAccount.result || [];
+				}
+				
 				const res = await getUserElectrialInfoMini({
 					eorderType: resCheck.result ? resCheck.result.eorderType ? resCheck.result.eorderType : '' : '',
 					expressNo: resCheck.result ? resCheck.result.expressNo ? resCheck.result.expressNo : '' : ''
 				});
 
 				if (res.status) {
+					const shareFace =  shareFaceList.filter(item => { return item.sheetType === 1}).map(i => {
+						return {...i, type: 'puShare'}
+					})
+					const courierShare =  shareFaceList.filter(item => { return item.sheetType !== 1}).map(i => {
+						return {...i, type: 'xieShare'}
+					})
 					const offlineSheetInfoList = res.result.offlineSheetInfoList.map(item => {
 						return { ...item, type: 'pu' };
 					});
@@ -1546,7 +1565,7 @@ export default {
 					const taoBaoSheetInfoResponse = res.result.taoBaoSheetInfoResponse.taoBaoSheetInfo4PrintVOS.map(item => {
 						return { ...item, type: 'cainiao' };
 					});
-					const efaceList = [...offlineSheetInfoList, ...customerProtocolInfos, ...taoBaoSheetInfoResponse];
+					const efaceList = [...offlineSheetInfoList, ...shareFace, ...customerProtocolInfos, ...courierShare, ...taoBaoSheetInfoResponse];
 					// this.courierList = [...res.result.customerProtocolInfos];
 					if (efaceList.length === 0) {
 						uni.showModal({
@@ -2297,9 +2316,15 @@ export default {
 					.courier-info {
 						padding-left: 20rpx;
 						.courier-name {
+							display: flex;
+							align-items: center;
 							font-size: 28rpx;
 							font-weight: 500;
 							color: #333333;
+							.share-image {
+								width: 30rpx;
+								height: 30rpx;
+							}
 						}
 						.courier-id {
 							font-size: 26rpx;

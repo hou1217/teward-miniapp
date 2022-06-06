@@ -14,7 +14,7 @@
             </view>
 
             <!-- 设置模版 -->
-            <view class="containerTitle">使用模版</view>
+<!--            <view class="containerTitle">使用模版</view>
 
             <view class="container-view" v-for="(item, index) in templateArray" :key="index">
                 <view class="item" @tap="setTemplate" :data-item="item" :data-index="index">
@@ -29,7 +29,7 @@
                     <image class="icon" v-if="selectedIndex == index" src="/static/pages/images/icon_list_radio@3x.png"></image>
                     <image class="icon" v-else src="/static/pages/images/icon_list_nochoice@3x.png"></image>
                 </view>
-            </view>
+            </view> -->
         </view>
 
         <view class="button-wap">

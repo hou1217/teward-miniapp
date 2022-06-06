@@ -10,8 +10,8 @@
             </view>
         </view>
         <scroll-view class="scroll-view" scroll-y @scrolltoupper="upper" @scrolltolower="lower" @scroll="scroll" :scroll-into-view="toView" :scroll-top="scrollTop">
-            <view @tap="toBillWay(orderItem)" class="scroll-view-item bc_white" :data-text="orderIndex" v-for="(orderItem, orderIndex) in orderList" :key="orderItem.orderIndex">
-                <view class="left-view">
+            <view class="scroll-view-item bc_white" :data-text="orderIndex" v-for="(orderItem, orderIndex) in orderList" :key="orderIndex">
+                <view class="left-view" @tap="toBillWay(orderItem)">
                     <view class="left-view-up">
                         <text class="billtxt-up">{{ orderItem.sendCity }}-{{ orderItem.sendMan }}</text>
                         <image class="arrow-icon" src="/static/images/express/arrow.png" />
@@ -146,7 +146,7 @@ export default {
 			console.log(item)
             if (item.billCode) {
                 uni.navigateTo({
-					url: '/pagesPackage/orderWay/index?billCode=' + item.billCode + '&expressNo=' + item.expressNo + '&phone=' + (item.sendMobile || item.recMobile)
+					url: '/pagesPackage/orderWay/index?billCode=' + item.billCode + '&expressNo=' + (item.expressNo || '') + '&phone=' + (item.sendMobile || item.recMobile || '')
                     // url: '/pages/orderWay/index?billCode=' + this.orderList[index].billCode
                 });
             }
