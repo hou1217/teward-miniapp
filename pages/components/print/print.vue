@@ -1449,7 +1449,7 @@ export default {
 				});
 				return;
 			}
-			const serviceInfos = this.efaceList[this.selectEface].segmentInfo.serviceInfos || []
+			const serviceInfos = this.efaceList[this.selectEface].segmentInfo ? this.efaceList[this.selectEface].segmentInfo.serviceInfos || [] : []
 			const selectedService = serviceInfos.filter(i => { return i.isSelected }).map(j => j.serviceType)
 			console.log(selectedService)
 			if (selectedService.includes(10) && selectedService.includes(11)) {
