@@ -60,7 +60,7 @@
             <view class="PrinterTotol">
                 <text @tap="toUseList">面单使用记录</text>
                 <text @tap="handleUseRemarVisible">设置备注名</text>
-                <text @tap="deleteShareAccount">移除该账号</text>
+                <text class="delete" @tap="deleteShareAccount">移除该账号</text>
             </view>
             <view class="PrinterTotol">
                 <text @tap.stop.prevent="closemoreOptions">取消</text>
@@ -239,7 +239,7 @@ export default {
             let that = this;
             uni.showModal({
                 title: '温馨提示',
-                content: '确定删除共享账号信息吗？',
+                content: '确认停止分享账号信息吗？',
                 confirmText: '删除',
                 cancelColor: '#333333',
                 confirmColor: '#3B95FA',
@@ -253,7 +253,7 @@ export default {
                         }).then((res) => {
                             if (res.status) {
                                 uni.showToast({
-                                    title: '删除成功！',
+                                    title: '停止分享成功！',
                                     icon: 'none',
                                     mask: true
                                 });

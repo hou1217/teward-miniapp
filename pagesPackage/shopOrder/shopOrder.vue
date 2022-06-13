@@ -4,7 +4,8 @@
     <text>所属店铺</text>
     <view class='shopName'>{{'' === shopName ? '全部' : shopName}}</view>
   </view> -->
-        <searchTime id="searchTime" ref="searchTimeRef" :circle="circle" @timeRange="timeRangeEvent"></searchTime>
+        <searchTime id="searchTime" :showRelated="false" ref="searchTimeRef" :circle="circle" @timeRange="timeRangeEvent"></searchTime>
+		<view class="tips">数据统计范围：已打单取号的订单数据</view>
         <view class="middle">
             <view class="track" @tap="gotoMyOrder">我的快递</view>
             <view class="track_cont">
@@ -29,27 +30,29 @@
             </view>
         </view>
         <view class="middle">
-            <view class="track">异常快递</view>
+            <view class="track">异常快递
+				<view class="selfSettings" @tap="goAbnormalSetting">自定义异常配置</view>
+			</view>
             <view class="track_cont">
                 <view class="item">
                     <button @tap.stop.prevent="onAbnormal" class="abnormal_box open_type" id="0">
                         <view class="til">超时未发货</view>
-                        <view class="sub_til">打印已超过1天</view>
+                        <view class="sub_til">打印已超过{{noSendSet}}天</view>
                         <view class="num">{{ overTimeNoSendCount }}</view>
                     </button>
                 </view>
                 <view class="item">
                     <button @tap.stop.prevent="onAbnormal" class="abnormal_box open_type" id="1">
-                        <view class="til">超时未揽收</view>
-                        <view class="sub_til">发货已超过1天</view>
-                        <view class="num">{{ overTimeNoRecCount }}</view>
+                        <view class="til">超时未签收</view>
+                        <view class="sub_til">发货已超过{{noSignSet}}天</view>
+                        <view class="num">{{ overTimeNoSignCount }}</view>
                     </button>
                 </view>
                 <view class="item">
                     <button @tap.stop.prevent="onAbnormal" class="abnormal_box open_type" id="2">
-                        <view class="til">超时未签收</view>
-                        <view class="sub_til">发货已超过4天</view>
-                        <view class="num">{{ overTimeNoSignCount }}</view>
+                        <view class="til">拒收(退件)</view>
+                        <view class="sub_til">--</view>
+                        <view class="num">{{ rebackCount }}</view>
                     </button>
                 </view>
             </view>
@@ -90,7 +93,7 @@
 <script>
 import searchTime from '../../pages/components/searchTime/searchTime';
 import vanPopup from '../../components/popup/index';
-import { queryOrderStatusTotal, wxGetUserInfo, wxLogin, miniappLogin, getWeChatUserInfo, countMiniProblemInfo } from '../../utils/service';
+import { findWithCountParamsMini, wxGetUserInfo, wxLogin, miniappLogin, getWeChatUserInfo, queryWayBillCountMini, getAbnormalDeploysMini } from '../../utils/service';
 import regeneratorRuntime from '../../libs/regenerator';
 import { showToast } from '../../utils/util';
 const app = getApp();
@@ -152,7 +155,10 @@ export default {
             yesReplyNum: 0,
 
             authVisible: false,
-            searchValue: ''
+            searchValue: '',
+			noSendSet: 1,
+			noSignSet: 1,
+			rebackCount: 0
         };
     },
     /**
@@ -174,6 +180,7 @@ export default {
      * 生命周期函数--监听页面显示
      */
     onShow: function (e) {
+		this.getAbnormalDays()
         this.queryVariousIndices();
         this.countMiniProblemInfo();
     },
@@ -182,10 +189,40 @@ export default {
      */
     onPullDownRefresh: function () {
         uni.stopPullDownRefresh();
+		this.getAbnormalDays()
         this.queryVariousIndices();
         this.countMiniProblemInfo();
     },
     methods: {
+		goAbnormalSetting() {
+		    uni.navigateTo({
+		        url: `/pagesPackage/abnormal/abnormalSettings`
+		    });
+		},
+		// 小程序端异常配置查询
+		getAbnormalDays() {
+			getAbnormalDeploysMini({
+				deployTypes: [1, 2]
+			}).then(res => {
+				if (!res.status) {
+					uni.showToast({
+					    title: '查询异常配置失败',
+					    icon: 'none',
+					    duration: 2000
+					});
+				    return;
+				}
+				const abnormalList = res.result || []
+				abnormalList.forEach(item => {
+					if (item.deployType === 1) {
+						this.noSendSet = item.deployValue
+					}
+					if (item.deployType === 2) {
+						this.noSignSet = item.deployValue
+					}
+				})
+			})
+		},
         // checkAccount(){
         //   wxLogin().then(res =>
         //     getWeChatUserInfo({code:res.code})).then((data) => {
@@ -340,28 +377,21 @@ export default {
 
         //统计问题件数量
         countMiniProblemInfo: function () {
-            var day2 = new Date();
-            var s2 = day2.getFullYear() + '-' + (day2.getMonth() + 1) + '-' + day2.getDate();
 
-            if (this.beforeDate === '') {
-                this.setData({
-                    beforeDate: s2,
-                    afterDate: s2
-                });
-            }
-
-            var params = {
-                problemDto: JSON.stringify({
-                    shopId: this.shopId,
-                    recordStartTime: this.beforeDate + ' 00:00:00',
-                    recordEndTime: this.afterDate + ' 23:59:59'
-                })
+			let param = {
+                shopIds: this.shopId,
+				querydate: [new Date(this.beforeDate), new Date(this.afterDate)]
+                // startTime: this.beforeDate,
+                // endTime: this.afterDate,
             };
-            countMiniProblemInfo(params).then((data) => {
+
+            queryWayBillCountMini(param).then((data) => {
                 if (data.status) {
                     this.setData({
-                        noReplyNum: data.result.noReplyNum,
-                        yesReplyNum: data.result.yesReplyNum
+                        rebackCount: data.result.backCount,
+                        recNoTotal: data.result.noRecCount,
+						transTotal: data.result.transportCount,
+						signTotal: data.result.signCount
                     });
                 }
             });
@@ -378,30 +408,42 @@ export default {
                 mask: true
             });
             let param = {
-                shopvalue: this.shopId,
-                startTime: this.beforeDate,
-                endTime: this.afterDate,
-                shopName: this.shopName
+                shopIds: this.shopId,
+				querydate: [new Date(this.beforeDate), new Date(this.afterDate)]
+                // startTime: this.beforeDate,
+                // endTime: this.afterDate,
             };
 
             try {
-                const res = await queryOrderStatusTotal(param);
+                const res = await findWithCountParamsMini(param);
                 uni.hideLoading();
 
                 if (!res.status) {
-                    showToast('查询失败', this.circle);
+					uni.showToast({
+					    title: '查询失败',
+					    icon: 'none',
+					    duration: 2000
+					});
                     return;
                 }
 
-                const total = res.result;
-                this.setData({
-                    recNoTotal: total.recNoTotal,
-                    transTotal: total.transTotal,
-                    signTotal: total.signTotal,
-                    overTimeNoRecCount: total.overTimeNoRecCount,
-                    overTimeNoSignCount: total.overTimeNoSignCount,
-                    overTimeNoSendCount: total.overTimeNoSendCount
-                });
+                const total = res.result || [];
+				total.forEach(item => {
+					if (item.deployType === 1) {
+						this.overTimeNoSendCount = item.deployCount
+					}
+					if (item.deployType === 2) {
+						this.overTimeNoSignCount = item.deployCount
+					}
+				})
+                // this.setData({
+                //     recNoTotal: total.recNoTotal,
+                //     transTotal: total.transTotal,
+                //     signTotal: total.signTotal,
+                //     overTimeNoRecCount: total.overTimeNoRecCount,
+                //     overTimeNoSignCount: total.overTimeNoSignCount,
+                //     overTimeNoSendCount: total.overTimeNoSendCount
+                // });
             } catch (e) {
                 console.log('系统异常', e);
             }
@@ -430,7 +472,17 @@ export default {
     }
 };
 </script>
-<style scoped>
+<style scoped lang="scss">
+	.tips {
+		padding: 14rpx 20rpx;
+		color: #FF9700;
+		background-color: #FEFAF3;
+		font-size: 24rpx;
+	}
+	.selfSettings {
+		color: #3B95FA;
+		font-size: 26rpx;
+	}
 .top {
     padding: 20rpx 30rpx;
     background-color: #fff;
@@ -479,6 +531,9 @@ export default {
 }
 .track {
     padding: 20rpx 30rpx;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
 }
 .track_cont {
     padding: 20rpx 0;

@@ -17,7 +17,7 @@
                 <searchTime
 					ref="searchTimeRef"
                     id="searchTime"
-                    :search="true"
+                    :search="false"
                     :time="true"
                     :isBill="true"
                     from="billManagement"
@@ -48,7 +48,7 @@
                                 <view class="bill-info">
                                     <view>{{ item.billCode }}</view>
                                     <view>
-                                        {{ item.receiverProv }}   
+										<text v-if="item.receiverProv">{{ item.receiverProv }}</text>
                                         <text v-if="item.weight">{{ item.weight }}kg</text>
                                     </view>
                                     <view>{{ filter.formatTimeHan(item.orderDate) }}</view>
@@ -64,8 +64,8 @@
                     </view>
                     <view class="bottom-wrapper">
                         <view class="total">
-                            <view class="weight">{{ totalNum }}件，{{ totalWeight }}kg</view>
-                            <view class="price"> ¥ {{ totalPrice }}</view>
+                            <view class="weight"><text v-if="totalNum">{{ totalNum }}件</text><text v-if="totalWeight">,{{totalWeight}}kg</text></view>
+                           <view class="price" v-if="totalPrice"> ¥ {{ totalPrice }}</view>
                         </view>
                         <view class="download-btn" @tap="downloadBill">下载</view>
                     </view>
@@ -250,7 +250,7 @@ export default {
             // console.log(event)
             const item = event.currentTarget.dataset.item;
             uni.navigateTo({
-                url: '/pages/bill-detail/bill-detail?tid=' + item.orderCode + '&shopId=' + item.shopId + '&billCode=' + item.billCode
+                url: '/pages/bill-detail/bill-detail?id=' + item.id + '&shopId=' + item.shopId + '&billCode=' + item.billCode
             });
         },
 

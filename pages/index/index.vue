@@ -236,7 +236,13 @@ export default {
                     url: '/pagesPackage/sheetTemplate/sheetTemplate',
                     title: '面单模板',
                     eventId: 'home_template'
-                }
+                },
+				{
+				    image: '/static/images/stopAddress.png',
+				    url: '/pagesPackage/stopAddress/stopAddress',
+				    title: '停发地址',
+				    eventId: 'stop_Address'
+				}
             ],
 
             // 其他功能
@@ -813,14 +819,18 @@ export default {
             // if (!this.handleUserAuth()) {
             //     return;
             // } // 初始化页面，尝试唤起年度账单
-
+			console.log('options:', options)
             tryGoToNewBill();
             getApp().globalData.isScan = false;
-
+			console.log('options.q:', options.q)
+			console.log('app.globalData.query.q:', app.globalData.query.q)
             if (options.q || app.globalData.query.q) {
                 // 普通二维码
                 const staffCode = getQueryVariable(decodeURIComponent(options.q || app.globalData.query.q), 'staffCode');
-                this.jumpByStaffCode(staffCode);
+				console.log('staffCode:', staffCode)
+				if (staffCode) {
+					this.jumpByStaffCode(staffCode);
+				}
             } else if (options.staffCode || app.globalData.query.staffCode) {
                 // 中通助手跳转
                 this.jumpByStaffCode(options.staffCode || app.globalData.query.staffCode);

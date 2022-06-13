@@ -58,7 +58,7 @@
       </picker> -->
             </view>
 
-            <view class="info" v-if="form.expressNo!=='EMS' && form.expressNo!=='SF'">
+            <view class="info" v-if="form.expressNo!=='ZJS' && form.expressNo!=='EMS' && form.expressNo!=='SF'">
                 <text class="lable">账号密码</text>
 				<view class="info-right">
 					<input
@@ -325,7 +325,7 @@ export default {
 				});
 				return
 			}
-			if (this.form.expressNo !== 'ZTO') return
+			if (this.form.expressNo !== 'ZTO' && this.form.expressNo !== 'ST') return
             if (this.oldList && this.oldList.electronicAccount) {
                 return;
             }
@@ -371,10 +371,14 @@ export default {
                 'form.expressNo': this.companyList[e.detail.value].expressNo,
 				'form.expressName': this.companyList[e.detail.value].expressName
             });
-			if (this.companyList[e.detail.value].expressNo !== 'EMS') {
-				this.placeholderText = '请输入合作网点提供的面单账号'
-			} else {
+			if (this.companyList[e.detail.value].expressNo === 'EMS') {
 				this.placeholderText = '请输入EMS大客户号'
+				
+			} else if (this.companyList[e.detail.value].expressNo === 'ZJS') {
+				this.placeholderText = '请输入合作网点提供的大客户号'
+				
+			} else {
+				this.placeholderText = '请输入合作网点提供的面单账号'
 			}
 			this.form.interSecrest = ''
 			this.form.companyId = ''

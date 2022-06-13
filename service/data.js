@@ -12,29 +12,29 @@ export const list = [
         id: '',
         expressNo: 'YD'
     },
-	// {
- //        expressName: '顺丰快递',
- //        id: '',
- //        expressNo: 'SF'
- //    },{
- //        expressName: '宅急送',
- //        id: '',
- //        expressNo: 'ZJS'
- //    },
+	{
+        expressName: '顺丰快递',
+        id: '',
+        expressNo: 'SF'
+    },{
+        expressName: '宅急送',
+        id: '',
+        expressNo: 'ZJS'
+    },
 	{
         expressName: '百世快递',
         id: '',
         expressNo: 'BEST'
     },
-	// {
- //        expressName: 'EMS',
- //        id: '',
- //        expressNo: 'EMS'
- //    },{
- //        expressName: '申通快递',
- //        id: '',
- //        expressNo: 'ST'
- //    },
+	{
+        expressName: 'EMS',
+        id: '',
+        expressNo: 'EMS'
+    },{
+        expressName: '申通快递',
+        id: '',
+        expressNo: 'ST'
+    },
 	// { ztoExpressName: "圆通快递", id: '', ztoExpressNo: "YT", companyId: "", interSecrest: "", count: "", isBind: "未绑定" },
     // { ztoExpressName: "韵达快递", id: '', ztoExpressNo: "YD", companyId: "", interSecrest: "", count: "", isBind: "未绑定" },
     // { ztoExpressName: "顺丰快递", id: '', ztoExpressNo: "SF", companyId: "", interSecrest: "", count: "", isBind: "未绑定" },

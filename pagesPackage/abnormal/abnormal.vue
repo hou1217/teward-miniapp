@@ -1,7 +1,7 @@
 <template>
     <block>
         <view class="top">
-            <searchTime id="searchTime" :search="true" :time="true" :circle="circle" :normal="normal" @timeRange="timeRangeEvent" @searchValue="searchEvent"></searchTime>
+            <searchTime id="searchTimeRef" ref="searchTimeRef" :search="true" :time="true" :circle="circle" :normal="normal" @timeRange="timeRangeEvent" @searchValue="searchEvent"></searchTime>
             <view class="tab">
                 <block v-for="(item, index) in tabList" :key="index">
                     <view :class="'tab-title ' + (current === index ? 'tab-title-curr' : '')" :id="index" @tap.stop.prevent="titleFunc">
@@ -49,7 +49,7 @@ import searchTime from '../../pages/components/searchTime/searchTime';
 import order from '../../pages/components/orderList/orderList';
 import empty from '../../pages/components/empty/empty';
 import vanPopup from '../../components/popup/index';
-import { selectBillList, exceptionList, sendOrders, setBuriedPoint, wxGetUserInfo, login, miniappLogin, wxLogin } from '../../utils/service';
+import { findWithParamsMini, sendOrders, setBuriedPoint, wxGetUserInfo, login, miniappLogin, wxLogin } from '../../utils/service';
 import regeneratorRuntime from '../../libs/regenerator';
 import utils from '../../utils/util';
 import { dto } from '../../utils/userDto';
@@ -75,15 +75,15 @@ export default {
 
             tabList: [
                 {
-                    name: '超时未发货',
-                    count: 0
-                },
-                {
                     name: '超时未揽收',
                     count: 0
                 },
                 {
                     name: '超时未签收',
+                    count: 0
+                },
+                {
+                    name: '拒收(退件)',
                     count: 0
                 }
             ],
@@ -112,10 +112,10 @@ export default {
             afterDate: '',
 
             //查询结束时间
-            shopName: '',
+            shopName: [],
 
             //选择查询的店铺
-            shopId: '',
+            shopId: [],
 
             //选择查询的店铺ID
             loadOver: [false, false, false],
@@ -163,9 +163,9 @@ export default {
      */
     onReady: function () {
         //获得searchTime组件
-        this.searchTime = this.$mp.page.selectComponent('#searchTime');
+        // this.searchTime = this.$refs.searchTimeRef;
         if (this.searchTimePara) {
-            this.searchTime.$vm.searchBlock(this.searchTimePara);
+            this.$refs.searchTimeRef.searchBlock(this.searchTimePara);
         } else {
             this.searchDataMerge(this.current);
         }
@@ -287,29 +287,32 @@ export default {
             });
             const index = parseInt(this.current);
 
-            if (param.deployType == 0) {
-                param.deployType = 4;
-            }
+            // if (param.deployType == 0) {
+            //     param.deployType = 4;
+            // }
 
             try {
-                const res = await exceptionList(param);
+                const res = await findWithParamsMini(param);
 
                 if (res.status) {
-                    const total = res.result.deployTypeEntity;
+                    const total = res.result.deployTypeEntity
                     let array = res.list;
                     this.currentTotal[index] = this.currentTotal[index] === -1 ? 0 : this.currentTotal[index];
-                    this.list[index] = this.list[index].concat(res.list);
+                    // this.list[index] = this.list[index].concat(res.list);
                     this.currentTotal[index] = this.currentTotal[index] + res.list.length;
                     this.currentPage[index] = res.current;
                     this.setData({
-                        'tabList[0].count': total.notDeliveryCount,
-                        'tabList[1].count': total.notCollect,
-                        'tabList[2].count': total.notSignin
+                        'tabList[0].count': total.notCollect,
+                        'tabList[1].count': total.notSignin,
+                        'tabList[2].count': total.notDeliveryCount
                     });
                     this.loadOver[index] = this.currentTotal[index] >= this.tabList[index].count ? true : false;
                     this.setData({
                         isEmpty: this.tabList[index].count === 0 ? false : true
                     });
+					this.$set(this.list, index, [...this.list[index], ...res.list])
+					// this.list[index] = [...this.list[index], ...res.result.billMiniDtoList];
+					console.log(this.list[index])
                     uni.hideLoading();
                     uni.stopPullDownRefresh();
                 } else {
@@ -331,7 +334,7 @@ export default {
             const index = parseInt(this.current); //当前tabList项
 
             const param = uni.getStorageSync('searchTime');
-            const temp = this.searchTime.data;
+            const temp = this.$refs.searchTimeRef.$data;
             this.setData({
                 beforeDate: param ? param.before : temp.date.before,
                 afterDate: param ? param.after : temp.date.after,
@@ -382,19 +385,19 @@ export default {
             var index = parseInt(this.current); //当前tabList项
 
             let currentPage_ = this.currentPage[index];
-            let deployIndex = index;
+            let deployIndex = index + 1;
             let param = {
                 userId: 1,
-                queryParam: this.searchValue,
-                startTime: this.beforeDate,
-                endTime: this.afterDate,
+                // queryParam: this.searchValue,
+                // startTime: this.beforeDate,
+                // endTime: this.afterDate,
                 pageNumber: currentPage_,
                 pageSize: 10,
                 deployType: deployIndex,
                 createDateFromString: this.beforeDate,
                 createDateToString: this.afterDate,
                 billCodeAndManAndMobile: this.searchValue,
-                shopvalue: this.shopId
+                shopIds: this.shopId
             };
             this.selectBillList(param);
         },
@@ -545,7 +548,7 @@ export default {
     }
 };
 </script>
-<style>
+<style scoped lang="scss">
 .top {
     position: fixed;
     top: 0;
@@ -603,7 +606,7 @@ export default {
 }
 
 .container {
-    padding-top: 178rpx;
+    padding-top: 280rpx;
 }
 
 .tab {

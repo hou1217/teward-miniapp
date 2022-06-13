@@ -52,11 +52,11 @@
             />
         </view>
         <!-- 智能解析 -->
-        <intell id="intell" @list="listEvent"></intell>
+        <intell ref="intellRef" id="intell" @list="listEvent"></intell>
 
         <button class="btn" type="primary" @tap="onSave">保存</button>
 
-        <region id="region" :region-txt="region" @confirmDate="confirmDateEvent"></region>
+        <region ref="regionRef" id="region" :region-txt="region" @confirmDate="confirmDateEvent"></region>
     </view>
 </template>
 
@@ -190,9 +190,9 @@ export default {
     },
     onReady: function () {
         //获得region组件
-        this.region = this.$mp.page.selectComponent('#region'); //获得intellAnalysis组件
+        // this.region = this.$refs.regionRef; //获得intellAnalysis组件
 
-        this.intell = this.$mp.page.selectComponent('#intell');
+        // this.intell = this.$refs.intellRef;
     },
     onUnload: function () {
         this.setData({
@@ -314,7 +314,7 @@ export default {
 
         // 智能解析
         listEvent: function () {
-            const arr = this.intell.data.list;
+            const arr = this.$refs.intellRef.$data.list;
             this.setData({
                 list: {
                     name: arr.name,
@@ -429,7 +429,7 @@ export default {
 
         // 选择省市区
         getRegionData: function () {
-            this.region.showRegion();
+            this.$refs.regionRef.showRegion();
         },
 
         // 定位
@@ -459,7 +459,7 @@ export default {
         },
 
         confirmDateEvent: function () {
-            const region = this.region.data;
+            const region = this.$refs.regionRef.$data;
             const country = region.districtList[region.regionIndex[2]] ? region.districtList[region.regionIndex[2]]['text'] : [];
             this.setData({
                 hasAddress: true,
@@ -468,7 +468,7 @@ export default {
                 'list.city': region.cityList[region.regionIndex[1]]['text'],
                 'list.country': country
             });
-            this.region.hideRegion();
+            this.$refs.regionRef.hideRegion();
         },
 
         onDefault: function () {

@@ -3365,13 +3365,17 @@ export default {
 		display: flex;
 		align-items: center;
 		justify-content: center;
+		position: absolute;
+		bottom: 0;
+		left: 0;
+		width: calc(100% - 60rpx);
 		.print-pre-button {
 			height: 80rpx;
 			width: 330rpx;
 			font-size: 34rpx;
 			border-radius: 8rpx;
 			color: #3B95FA;
-			border: 2rpx solid #3B95FA;
+			border: 1rpx solid #3B95FA;
 		}
 		.print-button {
 			height: 80rpx;
@@ -3381,7 +3385,7 @@ export default {
 		}
 	}
 	.print-box {
-		padding-bottom: 20rpx;
+		padding-bottom: 176rpx;
 		
 		.private-info {
 			.private-info-column {
@@ -3438,7 +3442,15 @@ export default {
 	}
 	.bottom-btn-box {
 		padding: 24rpx 30rpx 50rpx 30rpx;
+		position: absolute;
+		bottom: 0;
+		left: 0;
+		width: calc(100% - 60rpx);
 		background-color: #FFFFFF;
+		.next-button {
+			height: 80rpx;
+			line-height: 75rpx;
+		}
 		.bottom-button {
 			border-radius: 8rpx;
 			height: 80rpx;
@@ -3446,9 +3458,7 @@ export default {
 		}
 	}
 	.courier-box {
-		height: 700rpx;
-		overflow-y: auto;
-		padding-bottom: 20rpx;
+		padding-bottom: 176rpx;
 		.courier-list {
 			.increment-info {
 				.increment-info-column {

@@ -616,10 +616,10 @@ export default {
 			afterDate: '',
 
 			//查询结束时间
-			shopName: '',
+			shopName: [],
 
 			//选择查询的店铺
-			shopId: 0,
+			shopId: [],
 
 			//选择查询的店铺ID
 			shopList: [],
@@ -2927,6 +2927,10 @@ export default {
 		display: flex;
 		align-items: center;
 		justify-content: center;
+		position: absolute;
+		bottom: 0;
+		left: 0;
+		width: calc(100% - 60rpx);
 		.print-pre-button {
 			height: 80rpx;
 			width: 330rpx;
@@ -2943,7 +2947,7 @@ export default {
 		}
 	}
 	.print-box {
-		padding-bottom: 20rpx;
+		padding-bottom: 176rpx;
 
 		.private-info {
 			.private-info-column {
@@ -3002,6 +3006,14 @@ export default {
 	.bottom-btn-box {
 		padding: 24rpx 30rpx 50rpx 30rpx;
 		background-color: #ffffff;
+		position: absolute;
+		bottom: 0;
+		left: 0;
+		width: calc(100% - 60rpx);
+		.next-button {
+			height: 80rpx;
+			line-height: 75rpx;
+		}
 		.bottom-button {
 			border-radius: 8rpx;
 			height: 80rpx;
@@ -3009,9 +3021,7 @@ export default {
 		}
 	}
 	.courier-box {
-		padding-bottom: 20rpx;
-		height: 700rpx;
-		overflow-y: auto;
+		padding-bottom: 176rpx;
 		.courier-list {
 			.increment-info {
 				.increment-info-column {

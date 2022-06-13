@@ -11,7 +11,7 @@
             </view>
 
             <view class="panel">
-                <view class="blod font28">{{ list.bigpen ? list.bigpen : '' }}</view>
+                <view class="blod font28">{{ list.bigpen === null ? '密文数据不影响打印' : list.bigpen }}</view>
             </view>
 
             <view class="flex-row">
@@ -25,9 +25,22 @@
                 <view class="send-logo">寄</view>
             </view>
             <view class="panel flex-align-start" style="border-bottom: none">
-                <view class="blod font28 mb10">{{ list.sendMan ? list.sendMan : '' }} {{ list.sendMobile ? list.sendMobile : list.sendPhone ? list.sendPhone : '' }}</view>
+				<view class="eyes">
+					<view class="blod font28 mb10">{{ list.sendMan ? list.sendMan : '' }} {{ list.sendMobile ? list.sendMobile : list.sendPhone ? list.sendPhone : '' }}</view>
+					<view>
+						<image v-if="!decrypt.send" src="/static/images/icon_bi@2x.png" class="eyes-image" @tap="showInfo('send')"></image>
+						<image v-else src="/static/images/icon_kai@2x.png" class="eyes-image" @tap="hiddenInfo('send')"></image>
+					</view>
+				</view>
                 <view class="mb10">{{ list.sendProvince ? list.sendProvince : '' }} - {{ list.sendCity ? list.sendCity : '' }} - {{ list.sendCounty ? list.sendCounty : '' }}</view>
-                <view>{{ list.sendAddress ? list.sendAddress : '' }}</view>
+                <view class="eyes">
+                	<view>{{ list.sendAddress ? list.sendAddress : '' }}</view>
+                	<view>
+                		<image v-if="!decrypt.sendAddress" src="/static/images/icon_bi@2x.png" class="eyes-image" @tap="showInfo('sendAddress')"></image>
+                		<image v-else src="/static/images/icon_kai@2x.png" class="eyes-image" @tap="hiddenInfo('sendAddress')"></image>
+                	</view>
+                </view>
+				
             </view>
         </view>
 
@@ -36,39 +49,72 @@
                 <view class="rec-logo">收</view>
             </view>
             <view class="panel flex-align-start" style="border-bottom: none">
-                <view class="blod font28 mb10">{{ list.recMan ? list.recMan : '' }} {{ list.recMobile ? list.recMobile : list.recPhone ? list.recPhone : '' }}</view>
+                <view class="eyes">
+					<view class="blod font28 mb10">{{ list.recMan ? list.recMan : '' }} {{ list.recMobile ? list.recMobile : list.recPhone ? list.recPhone : '' }}</view>
+                	<view>
+                		<image v-if="!decrypt.rec" src="/static/images/icon_bi@2x.png" class="eyes-image" @tap="showInfo('rec')"></image>
+                		<image v-else src="/static/images/icon_kai@2x.png" class="eyes-image" @tap="hiddenInfo('rec')"></image>
+                	</view>
+                </view>
                 <view class="mb10">{{ list.recProvince ? list.recProvince : '' }} - {{ list.recCity ? list.recCity : '' }} - {{ list.recCounty ? list.recCounty : '' }}</view>
-                <view>{{ list.recAddress ? list.recAddress : '' }}</view>
+                <view class="eyes">
+					<view>{{ list.recAddress ? list.recAddress : '' }}</view>
+					<view>
+                		<image v-if="!decrypt.recAddress" src="/static/images/icon_bi@2x.png" class="eyes-image" @tap="showInfo('recAddress')"></image>
+                		<image v-else src="/static/images/icon_kai@2x.png" class="eyes-image" @tap="hiddenInfo('recAddress')"></image>
+                	</view>
+                </view>
+
             </view>
         </view>
 
         <view class="panel flex-align-start padding-arround">
             <block v-for="(item, index) in goods" :key="index">
-                <view class="mb10">
-                    <text class="text-gray">内容品名：</text>
-                    <text space="ensp">{{ item.title ? item.title : '' }}</text>
-                    <text class="text-gray">数量：</text>
-                    <text>{{ item.num ? item.num : '' }}</text>
+                <view class="mb10" style="display: flex;align-items: flex-start;width: 100%;">
+					<view style="width: 50%;display: flex;align-items: center;">
+						<view class="text-gray" style="width: 120rpx;">内容品名：</view>
+						<view space="ensp" style="flex: 1;word-break: break-all;">{{ item.title ? item.title : '' }}</view>
+					</view>
+                    <view style="width: 50%;display: flex;align-items: center;">
+						<view class="text-gray" style="width: 80rpx;">SKU：</view>
+						<view style="flex: 1;word-break: break-all;">{{ item.skuPropertiesName ? item.skuPropertiesName : '' }}</view>
+					</view>
+					
                 </view>
+				<view class="mb10">
+				    <text class="text-gray">数量：</text>
+				    <text>{{ item.num ? item.num : '' }}</text>
+				</view>
             </block>
             <view class="mb10">
                 <text class="text-gray">重量：</text>
                 {{ list.weight ? list.weight / 1000 + 'kg' : '' }}
             </view>
-            <view v-if="list.collectionMoney" class="mb10">
+			<view class="mb10">
+			    <text class="text-gray">卖家备注：</text>
+			    {{ list.sellerMessage ? list.sellerMessage : '' }}
+			</view>
+<!--            <view v-if="list.collectionMoney" class="mb10">
                 <text class="text-gray">代收金额：</text>
                 {{ list.collectionMoney ? list.collectionMoney + '元' : '' }}
-            </view>
-            <view>
-                <text class="text-gray">备注：</text>
+            </view> -->
+            <view class="mb10">
+                <text class="text-gray">买家备注：</text>
                 {{ list.buyerMessage ? list.buyerMessage : '' }}
             </view>
+			<view>
+			    <text class="text-gray">快递服务：</text>
+			    <text class="addr" v-if="billInfo && billInfo.billCode">
+					<text style="padding-right: 20rpx;" v-for="item in billInfo.billIncrementDtoList" :key="item.increType">{{getIncrement2(item)}}</text>
+				</text>
+			</view>
         </view>
 
         <view class="panel flex-align-start padding-arround">
-            <view class="mb10">
+            <view class="mb10" @>
                 <text class="text-gray">订单号：</text>
                 <text>{{ list.tid ? list.tid : '' }}</text>
+				<view class="copy-img"></view>
             </view>
             <view class="mb10" v-if="list.expressName">
                 <text class="text-gray">物流公司：</text>
@@ -106,12 +152,12 @@
             <view class="mb10">
                 <text class="text-gray">订单来源：</text>
                 <text v-if="list.orderChannel == 3">微商订单</text>
-                <text v-else>{{ list.ordersource == 0 ? '线下' : '线上' }}</text>
+                <text v-else>{{ formatOrder(list.platformId) }}</text>
             </view>
-            <view class="mb10" v-if="list.ordertype == 1">
+<!--            <view class="mb10" v-if="list.ordertype == 1">
                 <text class="text-gray">代收货款：</text>
                 <text v-if="list.collectionMoney > 0">{{ list.collectionMoney ? list.collectionMoney : '' }}元</text>
-            </view>
+            </view> -->
         </view>
     </view>
 </template>
@@ -119,7 +165,7 @@
 <script>
 import { BleUtil } from '../../../service/blePrinter';
 import regeneratorRuntime from '../../../libs/regenerator';
-import { selectOrderInfo, printOrders, selectExceptionBillInfo } from '../../../utils/service';
+import { selectOrderInfoV2, printOrders, selectExceptionBillInfo } from '../../../utils/service';
 import wxbarcode from '../../../components/barcode/index';
 
 const utils = require('../../../utils/util');
@@ -134,6 +180,8 @@ export default {
             isPrint: false,
             isStay: false,
             isProblem: false,
+			decryptList: {},
+			noDecryptList: {},
             list: {
                 paydate: '',
                 shopName: '',
@@ -170,7 +218,102 @@ export default {
             goods: [],
             // 商品信息
             width: 424,
-            height: 70
+            height: 70,
+			incrementList: {
+				1: '代收',
+				3: '到付',
+				6: '保价'
+			},
+			incrementList2: {
+				0: '尊享',
+				1: '优鲜送',
+				2: '星联',
+				3: '当日达',
+				4: '星联同城',
+				5: '星联文件',
+				7: '冷链尊享',
+				8: '冷链优鲜送',
+				9: 'VIP尊享',
+				10: '标快',
+				11: '特快',
+				12: '代收',
+				13: '到付',
+				14: '保价',
+				15: '签单返还'
+			},
+			orderFromOptions: [
+			    {
+			        value: 'TaoBao',
+			        label: '淘宝'
+			    },
+			    {
+			        value: 'Jd',
+			        label: '京东'
+			    },
+			    {
+			        value: 'Pdd',
+			        label: '拼多多'
+			    },
+			    {
+			        value: 'Vdian',
+			        label: '微店'
+			    },
+			    {
+			        value: 'YouZan',
+			        label: '有赞'
+			    },
+			    {
+			        value: 'JuanPi',
+			        label: '卷皮'
+			    },
+			    {
+			        value: 'BeiBei',
+			        label: '贝贝网'
+			    },
+			    {
+			        value: 'MoGuJie',
+			        label: '蘑菇街'
+			    },
+			    {
+			        value: 'MeiLiShuo',
+			        label: '美丽说'
+			    },
+			    {
+			        value: 'Zhe800',
+			        label: '折800'
+			    },
+			    {
+			        value: 'YouLiang',
+			        label: '有量'
+			    },
+			    {
+			        value: 'Yhd',
+			        label: '一号店'
+			    },
+			    {
+			        value: 'Gome',
+			        label: '国美在线'
+			    },
+			    {
+			        value: 'KuaiShou',
+			        label: '快手'
+			    },
+			    {
+			        value: 'DangDang',
+			        label: '当当网'
+			    },
+			    {
+			        value: 'LocalOffline',
+			        label: '线下'
+			    }
+			],
+			billInfo: {},
+			decrypt: {
+				rec: false,
+				recAddress: false,
+				send: false,
+				sendAddress: false
+			}
         };
     }
     /**
@@ -209,7 +352,7 @@ export default {
         if (this.info) {
             let param = {
                 shopId: this.info.shopId,
-                tid: this.info.tid
+                id: this.info.id
             };
             await this.orderDetail(param);
         }
@@ -240,13 +383,104 @@ export default {
         app.globalData.detailInfo = '';
     },
     methods: {
+		showInfo(type) {
+			if (this.info) {
+				if ( JSON.stringify(this.noDecryptList) !== '{}') {
+					if (type === 'send') {
+						this.list.sendMan = this.noDecryptList.sendMan
+						this.list.sendMobile = this.noDecryptList.sendMobile
+						this.list.sendPhone = this.noDecryptList.sendPhone
+						// this.$nextTick(() => {
+						// 	this.$set(this.decrypt, type , true)
+						// })
+					} else if  (type === 'rec') {
+						this.list.recMan = this.noDecryptList.recMan
+						this.list.recMobile = this.noDecryptList.recMobile
+						this.list.recPhone = this.noDecryptList.recPhone
+						
+						// this.$nextTick(() => {
+						// 	this.$set(this.decrypt, type , true)
+						// })
+					} else {
+						this.list[type] = this.noDecryptList[type]
+					}
+					this.decrypt[type] = true
+				} else {
+					this.noDecryptList.sendMan = 'wangji'
+					this.noDecryptList.sendMobile = '111222'
+					this.noDecryptList.sendPhone = '333444'
+					this.noDecryptList.recMan = 'wangjirec'
+					this.noDecryptList.recMobile = '111222rec'
+					this.noDecryptList.recPhone = '333444rec'
+					this.noDecryptList.recAddress = 'asdasdasREC'
+					this.noDecryptList.sendAddress = 'asdasdasSEND'
+					if (type === 'send') {
+						this.list.sendMan = this.noDecryptList.sendMan
+						this.list.sendMobile = this.noDecryptList.sendMobile
+						this.list.sendPhone = this.noDecryptList.sendPhone
+					} else if (type === 'rec') {
+						
+						this.list.recMan = this.noDecryptList.recMan
+						this.list.recMobile = this.noDecryptList.recMobile
+						this.list.recPhone = this.noDecryptList.recPhone
+					} else {
+						this.list[type] = this.noDecryptList[type]
+					}
+					this.decrypt[type] = true
+				}
+			}
+		},
+		hiddenInfo(type) {
+			if (type === 'send') {
+				this.list.sendMan = this.decryptList.sendMan
+				this.list.sendMobile = this.decryptList.sendMobile
+				this.list.sendPhone = this.decryptList.sendPhone
+			} else if (type === 'rec') {
+				this.list.recMan = this.decryptList.recMan
+				this.list.recMobile = this.decryptList.recMobile
+				this.list.recPhone = this.decryptList.recPhone
+			} else {
+				this.list[type] = this.decryptList[type]
+			}
+			this.decrypt[type] = false
+		},
+		// 订单来源
+		formatOrder: function (e) {
+		    let orderFrom = '';
+		
+		    if (!e) {
+		        return '';
+		    }
+		
+		    this.orderFromOptions.forEach((item) => {
+		        if (item.value === e) {
+		            orderFrom = item.label + '订单';
+		        }
+		    });
+		    return orderFrom;
+		},
+		getIncrement(item) {
+			if (item.increType === 1 || item.increType === 3 || item.increType === 6) {
+				return this.incrementList[item.increType] + '(金额：' + item.money + '）';
+			} else {
+				return this.incrementList[item.increType];
+			}
+		},
+		getIncrement2(item) {
+			if (item.increType === 12 || item.increType === 13 || item.increType === 14) {
+				return this.incrementList2[item.increType] + '(金额：' + item.increValue + '）';
+			} else {
+				return this.incrementList2[item.increType];
+			}
+		},
         // 调用问题件详情接口
         problemDetail: async function (param) {
             const res = await selectExceptionBillInfo(param);
 
             if (res.status) {
                 this.setData({
-                    list: res.result.waybillInfo
+                    list: res.result.waybillInfo,
+					decryptList: res.result.waybillInfo,
                 });
             }
         },
@@ -261,7 +495,7 @@ export default {
             });
 
             try {
-                const res = await selectOrderInfo(param);
+                const res = await selectOrderInfoV2(param);
 
                 if (res.status) {
                     uni.hideLoading();
@@ -271,6 +505,8 @@ export default {
                     const time = utils.formatTime(new Date(DATE));
                     this.setData(
                         {
+							decryptList: {...order},
+							billInfo: res.result.billInfo || {},
                             list: order,
                             goods: goods,
                             'list.paydate': time,
@@ -452,7 +688,16 @@ export default {
     }
 };
 </script>
-<style>
+<style scoped lang="scss">
+	.eyes {
+		display: flex;
+		align-items: center;
+		.eyes-image {
+			width: 30rpx;
+			height: 30rpx;
+			margin-left: 20rpx;
+		}
+	}
 .container {
     font-size: 26rpx;
     color: #333;

@@ -73,7 +73,51 @@ function invokeAsync(url, params) {
             url: url,
             ...params,
             success: function (res) {
-                resolve(res.data);
+				if (res.data.statusCode === 'S208') {
+					uni.hideLoading();
+					wxLogin()
+					    .then((resWxLogin) => miniappLogin(resWxLogin))
+					    .then(async (resMiniLogin) => {
+					        // debugger
+					        if (!resMiniLogin) {
+					            uni.showModal({
+					                title: '温馨提示',
+					                content: '登录后才可进行更多操作，请登录',
+					                cancelText: '暂不登录',
+					                confirmText: '立即登录',
+					                cancelColor: '#333333',
+					                confirmColor: '#3B95FA',
+					                success: function (res) {
+					                    if (res.confirm) {
+					                        uni.navigateTo({
+					                            url: '/pages/authorization/authorization'
+					                        });
+					                    }
+					                }
+					            });
+					            return false;
+					        } // debugger
+					        // 初始化页面，尝试唤起年度账单
+							resolve(res.data);
+					    });
+					// uni.showModal({
+					//     title: '温馨提示',
+					//     content: '登录后才可进行更多操作，请登录',
+					//     cancelText: '暂不登录',
+					//     confirmText: '立即登录',
+					//     cancelColor: '#333333',
+					//     confirmColor: '#3B95FA',
+					//     success: function (res) {
+					//         if (res.confirm) {
+					//             uni.navigateTo({
+					//                 url: '/pages/authorization/authorization'
+					//             });
+					//         }
+					//     }
+					// });
+				} else {
+					resolve(res.data);
+				}
             },
             fail: function (err) {
                 reject(err);
@@ -2013,7 +2057,8 @@ export const getBills = (params) => {
 // 小程序运单轨迹查询
 
 export const getTraceInfo = (params) => {
-    return invokeAuthenticate(
+	// return invokeAuthenticate(`https://zsmp.dev.ztosys.com/fat/mock/kdgjxcx/getTraceInfo`,
+	return invokeAuthenticate(
         `${baseUrl}/getTraceInfo`,
         {
             data: params
@@ -2147,6 +2192,66 @@ export const editMiniOrder = (params) => {
 export const selectOrderList = (params) => {
     return invokeAuthenticate(
         `${baseUrl}/selectOrderList`,
+        {
+            data: params
+        },
+        '1'
+    );
+};
+// 小程序端异常配置查询
+export const getAbnormalDeploysMini = (params) => {
+    return invokeAuthenticate(
+        `${baseUrl}/getAbnormalDeploysMini`,
+        {
+            data: params
+        },
+        '1'
+    );
+};
+// 小程序端异常配置
+export const addOrUpdateAbnormalDeployMini = (params) => {
+    return invokeAuthenticate(
+        `${baseUrl}/addOrUpdateAbnormalDeployMini`,
+        {
+            data: params
+        },
+        '1'
+    );
+};
+// 查询异常统计：未揽收、未签收数量
+export const findWithCountParamsMini = (params) => {
+    return invokeAuthenticate(
+        `${baseUrl}/findWithCountParamsMini`,
+        {
+            data: params
+        },
+        '1'
+    );
+};
+// 小程序运单跟踪获取：未揽收、运输中、已签收、退件数量
+export const queryWayBillCountMini = (params) => {
+    return invokeAuthenticate(
+        `${baseUrl}/queryWayBillCountMini`,
+        {
+            data: params
+        },
+        '1'
+    );
+};
+// 小程序异常报表查询
+export const findWithParamsMini = (params) => {
+    return invokeAuthenticate(
+        `${baseUrl}/findWithParamsMini`,
+        {
+            data: params
+        },
+        '1'
+    );
+};
+// 小程序快件跟踪-我的快递-待揽收、运输中、已签收运单列表查询
+export const searchMini = (params) => {
+    return invokeAuthenticate(
+        `${baseUrl}/searchMini`,
         {
             data: params
         },

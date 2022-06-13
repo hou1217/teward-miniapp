@@ -74,16 +74,17 @@ export default {
 }
 
 .vContainer {
-    height: 172rpx;
+    
     background: #fff;
     color: #4a4a4a;
     font-size: 24rpx;
     display: flex;
+	flex-wrap: wrap;
 }
 
 .vItemContainer {
-    height: 100%;
-    flex: 1;
+    height: 172rpx;
+    width: 25%;
     display: flex;
     flex-direction: column;
     /* justify-content: center; */

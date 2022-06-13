@@ -1,7 +1,7 @@
 <template>
     <block>
         <view class="container">
-			<view class="search-zone">
+			<view class="search-zone" v-if="search">
 				<view class="search-inner" :class="searchValue ? 'hasInput' : ''">	
 					<image class="searchImage" src="/static/pages/images/searchImage@3x.png"></image>	
 					<input type="text" class="searchInput"
@@ -9,7 +9,7 @@
                             placeholder-class="placeholder24"
                             @input="onInput"
                             @confirm="startSearch"
-							v-model="searchValue" placeholder="请输入单号" />
+							v-model="searchValue" :placeholder="normal" />
 <!-- 					<image mode="widthFix" class="scanImage" @tap.stop="getOrderNumByCode" src="/static/pages/images/boldScan.png"></image> -->
 				</view>
 				<text class="search-cancel" v-if="searchValue"  @tap="onClearSearch">取消</text>
@@ -63,8 +63,14 @@
             </form>
 
             <view v-if="!hidden_time">
-                <view class="mask" @touchmove.stop.prevent="catchtouchmove" @tap="onClose"></view>
-                <view :class="'content ' + (show_time ? 'show_active' : '')">
+                <view :class="search ? 'mask' : 'mask2'" @touchmove.stop.prevent="catchtouchmove" @tap="onClose"></view>
+                <view :class="'content ' + (show_time ? 'show_active' : '') + (search ? '' : ' no_search')">
+					<view class="shaixuan">
+						<button @tap.stop.prevent="onClose" class="shaixuan-image">
+						    <view class="image_text">筛选</view>
+						    <image class="image_arrow" src="/static/pages/images/arrow_top.png"></image>
+						</button>
+					</view>
                     <view class="item shopBox">
                         <view class="text">下单时间</view>
 						<view class="select-btn-list">
@@ -101,7 +107,7 @@
                         <view v-if="shopList.length > 1 && shopVisible">
                             <view class="text">店铺名称</view>
                             <button
-                                :class="'day1 _day1 shopListClass ' + (curr_shop === index ? 'curr' : '')"
+                                :class="'day1 _day1 shopListClass ' + (curr_shop.includes(index) ? 'curr' : '')"
                                 style="width: 200rpx; height: 100rpx; line-height: 40rpx"
                                 :id="index"
                                 @tap.stop.prevent="searchShop"
@@ -205,7 +211,7 @@ export default {
         return {
             focus: false,
             curr: 1,
-            curr_shop: -1,
+            curr_shop: [],
             timeBlock: ['昨天', '今天', '近7天', '近1个月'],
             timeBlockForBill: ['昨天', '上周', '上月'],
 
@@ -217,10 +223,10 @@ export default {
             endTime: '',
             afterStart: '2015-09-01',
             index: 0,
-            shopName: '',
+            shopName: [],
 
             //  被选择的店铺
-            shopId: '0',
+            shopId: [],
 
             //  被选择的店铺ID
             shopIdList: [],
@@ -268,6 +274,10 @@ export default {
         };
     },
     props: {
+		inputSearchVisible: {
+            type: Boolean,
+            default: true
+        },
         searchJump: {
             type: Boolean,
             default: false
@@ -466,21 +476,31 @@ export default {
 
         // 选中店铺
         handleShop: function (shopId) {
-            if (shopId) {
-                for (let i = 0; i < this.shopIdList.length; i++) {
-                    if (this.shopIdList[i] === shopId) {
-                        this.setData({
-                            curr_shop: i,
-                            shopName: this.shopList[i],
-                            shopId: this.shopIdList[i]
-                        });
-                        break;
-                    } else {
-                        this.setData({
-                            curr_shop: null
-                        });
-                    }
-                }
+            if (shopId && shopId.length > 0) {
+				this.curr_shop = []
+				this.shopName = []
+				this.shopId = []
+				for (let j = 0; j < shopId.length;j ++) {
+					for (let i = 0; i < this.shopIdList.length; i++) {
+					    if (this.shopIdList[i] === shopId[j]) {
+							this.curr_shop.push(i)
+							this.shopName.push(this.shopList[i].shopName)
+							this.shopId.push(this.shopIdList[i])
+					        // this.setData({
+					        //     curr_shop: i,
+					        //     shopName: this.shopList[i],
+					        //     shopId: this.shopIdList[i]
+					        // });
+					        break;
+					    } else {
+					        this.setData({
+					            curr_shop: [],
+								shopName: [],
+								shopId: []
+					        });
+					    }
+					}
+				}
             }
         },
 
@@ -507,21 +527,28 @@ export default {
         searchShop: function (e) {
             const index = parseInt(e.currentTarget.id);
 
-            if (this.curr_shop === index) {
+            if (this.curr_shop.includes(index)) {
                 //如果已经选中，点击取消选中
-                this.setData({
-                    curr_shop: -1,
-                    shopName: '',
-                    shopId: 0
-                });
+				const i = this.curr_shop.findIndex(j => j = index)
+				console.log('i', i)
+				this.curr_shop.splice(i, 1)
+				this.shopId.splice(i, 1)
+				this.shopName.splice(i, 1)
+                // this.setData({
+                //     curr_shop: -1,
+                //     shopName: '',
+                //     shopId: 0
+                // });
             } else {
                 console.log(e); //选中
-
-                this.setData({
-                    curr_shop: index,
-                    shopName: this.shopList[index].shopName,
-                    shopId: this.shopIdList[index]
-                });
+				this.curr_shop.push(index)
+				this.shopName.push(this.shopList[index].shopName)
+				this.shopId.push(this.shopIdList[index])
+                // this.setData({
+                //     curr_shop: index,
+                //     shopName: this.shopList[index].shopName,
+                //     shopId: this.shopIdList[index]
+                // });
             }
         },
 
@@ -954,9 +981,9 @@ export default {
                 end: 0,
                 end_year: 0,
                 end_month: 0,
-                curr_shop: -1,
-                shopName: '',
-                shopId: '0',
+                curr_shop: [],
+                shopName: [],
+                shopId: [],
                 curr: 1,
                 proxyStatus: ''
             });
@@ -1023,6 +1050,26 @@ export default {
 };
 </script>
 <style scoped lang="scss">
+	.shaixuan {
+		text-align: right;
+		background-color: #fff;
+		height: 88rpx;
+		position: relative;
+		.shaixuan-image {
+			position: absolute;
+			width: 110rpx;
+			height: 88rpx;
+			right: 0;
+			top: 0;
+			background-color: #fff;
+			font-size: 26rpx;
+			padding: 0;
+			color: #000;
+			&::after {
+				border: none;
+			}
+		}
+	}
 	.select-btn-list {
 		display: flex;
 		align-items: center;
@@ -1095,7 +1142,6 @@ export default {
     background-color: #fff;
     box-sizing: border-box;
     border-bottom: 1px solid #e6e6e6;
-    height: 90rpx;
 }
 .shopPaltformName {
     color: #333333;
@@ -1164,6 +1210,7 @@ export default {
     padding: 12rpx 30rpx 12rpx 30rpx;
     overflow: hidden;
     box-sizing: border-box;
+	position: relative;
 }
 
 ._box1 {
@@ -1273,9 +1320,9 @@ export default {
 .image {
     position: absolute;
     width: 110rpx;
-    height: 100%;
+    height: 88rpx;
     right: 0;
-    top: 100rpx;
+    top: 0;
     background-color: #fff;
     font-size: 26rpx;
     padding: 0;
@@ -1368,13 +1415,15 @@ export default {
     position: fixed;
     left: 0;
     right: 0;
-    top: 190rpx;
+    top: 100rpx;
     z-index: 30;
     background-color: #fff;
     transform: translateY(-100%);
     transition: all 0.3s;
 }
-
+.no_search {
+	top: 0;
+}
 .show_active {
     transform: translateY(0);
 }
@@ -1386,7 +1435,7 @@ export default {
 }
 
 .text {
-    margin: 30rpx 0;
+    margin: 0 0 30rpx 0;
     font-size: 28rpx;
     color: #000;
     font-weight: bold;
@@ -1409,7 +1458,15 @@ export default {
     height: 100%;
     background-color: rgba(0, 0, 0, 0.3);
 }
-
+.mask2 {
+	position: fixed;
+	right: 0;
+	bottom: 0;
+	left: 0;
+	width: 100%;
+	height: 100%;
+	background-color: rgba(0, 0, 0, 0.3);
+}
 .mask {
     top: 90rpx;
     z-index: 10;

@@ -358,6 +358,7 @@
 	],
 	"sitemapLocation": "sitemap.json",
 	"globalStyle": {
+		"rpxCalcMaxDeviceWidth": 2000,
 		"backgroundTextStyle": "dark",
 		"navigationBarBackgroundColor": "#3b95fa",
 		"navigationBarTitleText": "中通快递管家",
@@ -369,6 +370,34 @@
 	"subPackages": [{
 		"root": "pagesPackage",
 		"pages": [
+			{
+				"path": "abnormal/abnormalSettings",
+				"style": {
+					"navigationBarTitleText": "自定义异常配置",
+					"enablePullDownRefresh": false
+				}
+			},
+			{
+				"path": "stopAddress/ztoStopAddress",
+				"style": {
+					"navigationBarTitleText": "中通停发信息",
+					"enablePullDownRefresh": false
+				}
+			},
+			{
+				"path": "stopAddress/stopAddress",
+				"style": {
+					"navigationBarTitleText": "停发地址",
+					"enablePullDownRefresh": false
+				}
+			},
+			{
+				"path": "setSendCode/page/setSendCodeManage/setSendCodeManage",
+				"style": {
+					"navigationBarTitleText": "寄件码管理",
+					"enablePullDownRefresh": false
+				}
+			},
 			{
 				"path": "setSendCode/setSendCode",
 				"style": {

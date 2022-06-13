@@ -19,6 +19,7 @@
             :print="print"
             :list="list"
             :order-info="orderInfo"
+			:billInfo="billInfo"
             :from="from"
             :buttonShow="buttonShow"
             @edit="editOrder"
@@ -39,7 +40,7 @@ import printDetail from '../components/printDetail/printDetail';
 // pages/bill-detail/bill-detail.js
 import regeneratorRuntime from '../../libs/regenerator';
 import wxbarcode from '../../components/barcode/index';
-import { selectOrderInfo } from '../../utils/service';
+import { selectOrderInfoV2 } from '../../utils/service';
 const utils = require('../../utils/util');
 export default {
     components: {
@@ -47,7 +48,8 @@ export default {
     },
     data() {
         return {
-            tid: '',
+			billInfo: {},
+            id: '',
             shopId: '',
             billCode: '',
             print: false,
@@ -68,7 +70,73 @@ export default {
             textareaValue: '',
             width: 424,
             height: 70,
-            subList: {}
+            subList: {},
+			orderFromOptions: [
+			    {
+			        value: 'TaoBao',
+			        label: '淘宝'
+			    },
+			    {
+			        value: 'Jd',
+			        label: '京东'
+			    },
+			    {
+			        value: 'Pdd',
+			        label: '拼多多'
+			    },
+			    {
+			        value: 'Vdian',
+			        label: '微店'
+			    },
+			    {
+			        value: 'YouZan',
+			        label: '有赞'
+			    },
+			    {
+			        value: 'JuanPi',
+			        label: '卷皮'
+			    },
+			    {
+			        value: 'BeiBei',
+			        label: '贝贝网'
+			    },
+			    {
+			        value: 'MoGuJie',
+			        label: '蘑菇街'
+			    },
+			    {
+			        value: 'MeiLiShuo',
+			        label: '美丽说'
+			    },
+			    {
+			        value: 'Zhe800',
+			        label: '折800'
+			    },
+			    {
+			        value: 'YouLiang',
+			        label: '有量'
+			    },
+			    {
+			        value: 'Yhd',
+			        label: '一号店'
+			    },
+			    {
+			        value: 'Gome',
+			        label: '国美在线'
+			    },
+			    {
+			        value: 'KuaiShou',
+			        label: '快手'
+			    },
+			    {
+			        value: 'DangDang',
+			        label: '当当网'
+			    },
+			    {
+			        value: 'LocalOffline',
+			        label: '线下'
+			    }
+			]
         };
     },
     /**
@@ -76,7 +144,7 @@ export default {
      */
     onLoad: function (options) {
         this.setData({
-            tid: options.tid,
+            id: options.id,
             shopId: options.shopId,
             billCode: options.billCode
         });
@@ -112,19 +180,36 @@ export default {
      */
     onShareAppMessage: function () {},
     methods: {
+		// 订单来源
+		formatOrder: function (e) {
+		    let orderFrom = '';
+		
+		    if (!e) {
+		        return '';
+		    }
+		
+		    this.orderFromOptions.forEach((item) => {
+		        if (item.value === e) {
+		            orderFrom = item.label + '订单';
+		        }
+		    });
+		    return orderFrom;
+		},
         // 获取页面数据
         _get_page_data: async function () {
             try {
-                const res = await selectOrderInfo({
-                    tid: this.tid,
+                const res = await selectOrderInfoV2({
+                    id: this.id,
                     shopId: this.shopId
                 });
 
                 if (res.status) {
                     let orderInfo = res.result.orderInfo;
+					orderInfo.platformId = this.formatOrder(orderInfo.platformId);
                     orderInfo.shopName = res.result.shopName;
                     this.setData(
                         {
+							billInfo: res.result.billInfo,
                             orderInfo: orderInfo,
                             goodsInfo: res.result.goodsInfo,
                             subList: {

@@ -2,12 +2,12 @@
     <block>
         <!-- order.wxml -->
         <view class="top">
-            <searchTime id="searchTime" :search="true" :time="true" :circle="circle" :normal="normal" @timeRange="timeRangeEvent" @searchValue="searchEvent"></searchTime>
+            <searchTime id="searchTime" ref="searchTimeRef" :search="true" :time="true" :circle="circle" :normal="normal" @timeRange="timeRangeEvent" @searchValue="searchEvent"></searchTime>
             <view class="tab">
                 <block v-for="(item, index) in tabList" :key="index">
                     <view :class="'tab-title ' + (current === index ? 'tab-title-curr' : '')" v-if="index !== 3" :id="index" @tap.stop.prevent="titleFunc">
                         {{ item.name }}
-                        <text v-if="item.count !== 0">({{ item.count }})</text>
+<!--                        <text v-if="item.count !== 0">({{ item.count }})</text> -->
                     </view>
                 </block>
             </view>
@@ -48,7 +48,7 @@ import searchTime from '../components/searchTime/searchTime';
 import order from '../components/orderList/orderList';
 import vanPopup from '../../components/popup/index';
 import empty from '../components/empty/empty';
-import { selectBillList, wxGetUserInfo, login, miniappLogin, setBuriedPoint, wxLogin } from '../../utils/service';
+import { searchMini, wxGetUserInfo, login, miniappLogin, setBuriedPoint, wxLogin } from '../../utils/service';
 import regeneratorRuntime from '../../libs/regenerator';
 const app = getApp();
 export default {
@@ -131,10 +131,10 @@ export default {
      */
     onReady: function () {
         //获得searchTime组件
-        this.searchTime = this.$mp.page.selectComponent('#searchTime');
+        // this.searchTime = this.$mp.page.selectComponent('#searchTime');
 
         if (this.searchTimePara) {
-            this.searchTime.$vm.searchBlock(this.searchTimePara);
+            this.$refs.searchTimeRef.searchBlock(this.searchTimePara);
         } else {
             this.searchDataMerge(this.current);
         }
@@ -249,22 +249,30 @@ export default {
                 mask: true
             });
             const index = parseInt(this.current);
-            const res = await selectBillList(param);
+            const res = await searchMini(param);
 
             if (res.status) {
-                var List = 'list[' + index + ']'; //存储当前列表
+                // var List = 'list[' + index + ']'; //存储当前列表
 
                 const total = res.result.miniTotal;
                 this.currentTotal[index] = this.currentTotal[index] === -1 ? 0 : this.currentTotal[index];
-                this.list[index] = this.list[index].concat(res.result.billMiniDtoList);
+                
                 this.currentTotal[index] = this.currentTotal[index] + res.result.billMiniDtoList.length;
                 this.currentPage[index] = res.current;
-                this.setData({
-                    'tabList[0].count': total.recNoTotal,
-                    'tabList[1].count': total.transTotal,
-                    'tabList[3].count': total.dispTotal,
-                    'tabList[2].count': total.signTotal
-                });
+				this.tabList[index].count = res.total
+				// this.tabList[1].count = total.transTotal
+				// this.tabList[2].count = total.signTotal
+                // this.setData({
+                //     'tabList[0].count': total.recNoTotal,
+                //     'tabList[1].count': total.transTotal,
+                //     'tabList[3].count': total.dispTotal,
+                //     'tabList[2].count': total.signTotal
+                // });
+				this.$nextTick(() => {
+					this.$set(this.list, index, [...this.list[index], ...res.result.billMiniDtoList])
+					// this.list[index] = [...this.list[index], ...res.result.billMiniDtoList];
+					console.log(this.list[index])
+				})
                 this.setData({
                     isEmpty: this.tabList[index].count === 0 ? false : true
                 });
@@ -295,7 +303,7 @@ export default {
 
             const param = uni.getStorageSync('searchTime');
             console.log(param);
-            const temp = this.searchTime.data;
+            const temp = this.$refs.searchTimeRef.$data;
             this.setData({
                 beforeDate: param ? param.before : temp.date.before,
                 afterDate: param ? param.after : temp.date.after,
@@ -348,7 +356,7 @@ export default {
             let currentPage_ = this.currentPage[index];
             let param = {
                 userId: 1,
-                shopvalue: this.shopId,
+                shopIds: this.shopId,
                 queryParam: this.searchValue,
                 startTime: this.beforeDate,
                 endTime: this.afterDate,
@@ -434,7 +442,7 @@ export default {
 }
 
 .container {
-    padding-top: 178rpx;
+    padding-top: 280rpx;
 }
 
 .tab {
