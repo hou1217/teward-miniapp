@@ -2303,6 +2303,26 @@ export const signPddMethodMini = (params) => {
         '1'
     );
 };
+// 小程序端：京东平台订单解密查找子订单
+export const selectOrderByMasterIdForMiniApp = (params) => {
+    return invokeAuthenticate(
+        `${baseUrl}/selectOrderByMasterIdForMiniApp`,
+        {
+            data: params
+        },
+        '1'
+    );
+};
+// 小程序端：京东平台订单解密签名
+export const getJdSignForMiniApp = (params) => {
+    return invokeAuthenticate(
+        `${baseUrl}/getJdSignForMiniApp`,
+        {
+            data: params
+        },
+        '1'
+    );
+};
 // 小程序端：拼多多平台订单收件人姓名解密
 export const pddReceiverName = (param) => {
     var pargams = {};
@@ -2323,4 +2343,17 @@ export const pddReceiverAddress = (param) => {
     pargams.method = 'POST';
     pargams.data = param;
     return invokeAsync(`${pddUrlDecrypt}/pdd/control/decrypt/v1/address`, pargams);
+};
+// 小程序端：京东平台订单解密
+export const getJdOrderData = (param) => {
+    var pargams = {};
+    pargams.method = 'POST';
+	pargams.header = {
+	    'content-type': 'application/json',
+	    'x-jdcloud-date': param.date,
+		'x-jdcloud-nonce': param.nonce,
+		'Authorization': param.Authorization
+	};
+    pargams.data = param.zBody;
+    return invokeAsync(`${param.url}`, pargams);
 };
