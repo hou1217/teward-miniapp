@@ -27,18 +27,18 @@
             <view class="panel flex-align-start" style="border-bottom: none">
 				<view class="eyes">
 					<view class="blod font28 mb10">{{ list.sendMan ? list.sendMan : '' }} {{ list.sendMobile ? list.sendMobile : list.sendPhone ? list.sendPhone : '' }}</view>
-					<view>
+<!-- 					<view v-if="['Jd', 'Pdd', 'LuBan', 'TaoBao', 'YouZan'].includes(list.platformId)">
 						<image v-if="!decrypt.send" src="/static/images/icon_bi@2x.png" class="eyes-image" @tap="showInfo('send')"></image>
 						<image v-else src="/static/images/icon_kai@2x.png" class="eyes-image" @tap="hiddenInfo('send')"></image>
-					</view>
+					</view> -->
 				</view>
                 <view class="mb10">{{ list.sendProvince ? list.sendProvince : '' }} - {{ list.sendCity ? list.sendCity : '' }} - {{ list.sendCounty ? list.sendCounty : '' }}</view>
                 <view class="eyes">
                 	<view>{{ list.sendAddress ? list.sendAddress : '' }}</view>
-                	<view>
+<!--                	<view v-if="['Jd', 'Pdd', 'LuBan', 'TaoBao', 'YouZan'].includes(list.platformId)">
                 		<image v-if="!decrypt.sendAddress" src="/static/images/icon_bi@2x.png" class="eyes-image" @tap="showInfo('sendAddress')"></image>
                 		<image v-else src="/static/images/icon_kai@2x.png" class="eyes-image" @tap="hiddenInfo('sendAddress')"></image>
-                	</view>
+                	</view> -->
                 </view>
 				
             </view>
@@ -51,7 +51,7 @@
             <view class="panel flex-align-start" style="border-bottom: none">
                 <view class="eyes">
 					<view class="blod font28 mb10">{{ list.recMan ? list.recMan : '' }} {{ list.recMobile ? list.recMobile : list.recPhone ? list.recPhone : '' }}</view>
-                	<view>
+                	<view v-if="['Jd', 'Pdd', 'LuBan', 'TaoBao', 'YouZan'].includes(list.platformId)">
                 		<image v-if="!decrypt.rec" src="/static/images/icon_bi@2x.png" class="eyes-image" @tap="showInfo('rec')"></image>
                 		<image v-else src="/static/images/icon_kai@2x.png" class="eyes-image" @tap="hiddenInfo('rec')"></image>
                 	</view>
@@ -59,7 +59,7 @@
                 <view class="mb10">{{ list.recProvince ? list.recProvince : '' }} - {{ list.recCity ? list.recCity : '' }} - {{ list.recCounty ? list.recCounty : '' }}</view>
                 <view class="eyes">
 					<view>{{ list.recAddress ? list.recAddress : '' }}</view>
-					<view>
+					<view v-if="['Jd', 'Pdd', 'LuBan', 'TaoBao', 'YouZan'].includes(list.platformId)">
                 		<image v-if="!decrypt.recAddress" src="/static/images/icon_bi@2x.png" class="eyes-image" @tap="showInfo('recAddress')"></image>
                 		<image v-else src="/static/images/icon_kai@2x.png" class="eyes-image" @tap="hiddenInfo('recAddress')"></image>
                 	</view>
@@ -111,7 +111,7 @@
         </view>
 
         <view class="panel flex-align-start padding-arround">
-            <view class="mb10" @>
+            <view class="mb10" @tap="copyValue(list.tid)">
                 <text class="text-gray">订单号：</text>
                 <text>{{ list.tid ? list.tid : '' }}</text>
 				<view class="copy-img"></view>
@@ -165,7 +165,7 @@
 <script>
 import { BleUtil } from '../../../service/blePrinter';
 import regeneratorRuntime from '../../../libs/regenerator';
-import { selectOrderInfoV2, printOrders, selectExceptionBillInfo } from '../../../utils/service';
+import { selectOrderInfoV2, printOrders, selectExceptionBillInfo, decryptByOldIdMini, signPddMethodMini, pddReceiverAddress, pddReceiverPhone, pddReceiverName  } from '../../../utils/service';
 import wxbarcode from '../../../components/barcode/index';
 
 const utils = require('../../../utils/util');
@@ -383,59 +383,141 @@ export default {
         app.globalData.detailInfo = '';
     },
     methods: {
-		showInfo(type) {
-			if (this.info) {
-				if ( JSON.stringify(this.noDecryptList) !== '{}') {
-					if (type === 'send') {
-						this.list.sendMan = this.noDecryptList.sendMan
-						this.list.sendMobile = this.noDecryptList.sendMobile
-						this.list.sendPhone = this.noDecryptList.sendPhone
-						// this.$nextTick(() => {
-						// 	this.$set(this.decrypt, type , true)
-						// })
-					} else if  (type === 'rec') {
-						this.list.recMan = this.noDecryptList.recMan
-						this.list.recMobile = this.noDecryptList.recMobile
-						this.list.recPhone = this.noDecryptList.recPhone
-						
-						// this.$nextTick(() => {
-						// 	this.$set(this.decrypt, type , true)
-						// })
-					} else {
-						this.list[type] = this.noDecryptList[type]
-					}
+		async showOther() {
+			if ( JSON.stringify(this.noDecryptList) !== '{}') {
+				if (type === 'rec') {
+					this.list.recMan = this.noDecryptList.recMan
+					this.list.recMobile = this.noDecryptList.recMobile
+					this.list.recPhone = this.noDecryptList.recPhone
+				} else {
+					this.list[type] = this.noDecryptList[type]
+				}
+				this.decrypt[type] = true
+			} else {
+				uni.showLoading({
+				    title: '加载中...',
+				    mask: true
+				});
+				const res = await decryptByOldIdMini({
+					shopId: this.list.shopId,
+					orderId: this.list.id,
+					platformId: this.list.platformId
+				})
+				uni.hideLoading();
+				if (!res.status) {
+					uni.showToast({
+					    title: res.message,
+					    mask: true,
+					    duration: 1000
+					});
+					return
+				}
+				this.noDecryptList.recMan = res.result.recMan
+				this.noDecryptList.recMobile = res.result.recMobile
+				this.noDecryptList.recPhone = res.result.recPhone
+				this.noDecryptList.recAddress = res.result.recAddress
+				if (type === 'rec') {
+					this.list.recMan = this.noDecryptList.recMan
+					this.list.recMobile = this.noDecryptList.recMobile
+					this.list.recPhone = this.noDecryptList.recPhone
+				} else {
+					this.list[type] = this.noDecryptList[type]
+				}
+				this.decrypt[type] = true
+			}
+		},
+		async showPdd(type) {
+			if (type === 'rec') {
+				if (this.noDecryptList.recMan) {
+					this.list.recMan = this.noDecryptList.recMan
+					this.list.recMobile = this.noDecryptList.recMobile
+					this.list.recPhone = this.noDecryptList.recPhone
 					this.decrypt[type] = true
 				} else {
-					this.noDecryptList.sendMan = 'wangji'
-					this.noDecryptList.sendMobile = '111222'
-					this.noDecryptList.sendPhone = '333444'
-					this.noDecryptList.recMan = 'wangjirec'
-					this.noDecryptList.recMobile = '111222rec'
-					this.noDecryptList.recPhone = '333444rec'
-					this.noDecryptList.recAddress = 'asdasdasREC'
-					this.noDecryptList.sendAddress = 'asdasdasSEND'
-					if (type === 'send') {
-						this.list.sendMan = this.noDecryptList.sendMan
-						this.list.sendMobile = this.noDecryptList.sendMobile
-						this.list.sendPhone = this.noDecryptList.sendPhone
-					} else if (type === 'rec') {
-						
-						this.list.recMan = this.noDecryptList.recMan
-						this.list.recMobile = this.noDecryptList.recMobile
-						this.list.recPhone = this.noDecryptList.recPhone
-					} else {
-						this.list[type] = this.noDecryptList[type]
+					let tid = this.list.tid
+					if (
+					    this.list.enabled === 3 &&
+					    (this.list.orderStatus !== 7 || this.list.orderStatus !== 6 || this.list.orderStatus !== 1)
+					    ) {
+					    tid = this.list.childTid
 					}
+					const pddSign = await signPddMethodMini({
+						zBody: this.list.shopId.slice(4) + tid
+					})
+					if (pddSign.status) {
+					    request_id = pddSign.result
+					}
+					const res = await pddReceiverName({
+						order_sn: tid,
+						request_id,
+						page_table_id: this.list.shopId.slice(4),
+						decrypt_report_type: true
+					})
+					if (res.error_msg) {
+						uni.showToast({
+						    title: res.error_msg,
+						    mask: true,
+						    duration: 1000
+						});
+					    return
+					}
+					this.noDecryptList.recMan = res.order_info.receiver_name
+					const phoneRes = await pddReceiverPhone({
+						order_sn: tid,
+						request_id,
+						page_table_id: this.list.shopId.slice(4),
+						decrypt_report_type: true
+					})
+					this.noDecryptList.recMobile = res.result.receiver_phone
+					this.decrypt[type] = true
+				}
+			} else {
+				if (this.noDecryptList.recAddress) {
+					this.list.recAddress = this.noDecryptList.recAddress
+					this.decrypt[type] = true
+				} else {
+					let tid = this.list.tid
+					if (
+					    this.list.enabled === 3 &&
+					    (this.list.orderStatus !== 7 || this.list.orderStatus !== 6 || this.list.orderStatus !== 1)
+					    ) {
+					    tid = this.list.childTid
+					}
+					const pddSign = await signPddMethodMini({
+						zBody: this.list.shopId.slice(4) + tid
+					})
+					if (pddSign.status) {
+					    request_id = pddSign.result
+					}
+					const res = await pddReceiverAddress({
+						order_sn: tid,
+						request_id,
+						page_table_id: this.list.shopId.slice(4)
+					})
+					if (res.error_msg) {
+						uni.showToast({
+						    title: res.error_msg,
+						    mask: true,
+						    duration: 1000
+						});
+					    return
+					}
+					this.noDecryptList.recAddress = res.order_info.address
 					this.decrypt[type] = true
 				}
 			}
 		},
+		showInfo(type) {
+			if (this.list.platformId === 'Pdd') {
+				this.showPdd(type)
+			} else if (this.list.platformId === 'Jd') {
+				
+			} else {
+				this.showOther()
+			}
+		},
 		hiddenInfo(type) {
-			if (type === 'send') {
-				this.list.sendMan = this.decryptList.sendMan
-				this.list.sendMobile = this.decryptList.sendMobile
-				this.list.sendPhone = this.decryptList.sendPhone
-			} else if (type === 'rec') {
+			if (type === 'rec') {
 				this.list.recMan = this.decryptList.recMan
 				this.list.recMobile = this.decryptList.recMobile
 				this.list.recPhone = this.decryptList.recPhone

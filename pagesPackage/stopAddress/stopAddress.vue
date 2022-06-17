@@ -30,21 +30,30 @@
 					<image class="func-image" src="/pagesPackage/static/image/stopAddress/tupian.png"></image>
 					<view class="func-text">图片识别</view>
 				</view>
-				<view class="func-column" @touchstart="touchVoiceStart" @touchend="touchVoiceEnd">
+				<view class="func-column" @tap="showVideo">
 					<image class="func-image" src="/pagesPackage/static/image/stopAddress/yuyin.png"></image>
 					<view class="func-text">语音识别</view>
 				</view>
 			</view>
 		</view>
 		<view class="search-btn-area">
-			<button type="primary" class="search-btn">查询</button>
+			<button type="primary" class="search-btn" @tap="searchSop">查询</button>
 		</view>
-		<view class="search-result">
+		<view class="search-result" v-if="showResult">
 			<view class="search-result-title">
 				查询结果
 			</view>
 			<view class="search-result-list">
-				<view class="search-result-list-column">
+				<view class="search-result-list-column" v-for="(item, index) in resultList" :key="index">
+					<view class="search-result-list-column-header">
+						<view class="search-result-status">{{item.arriveFlag === 0 ? '查询失败' : item.arriveFlag === 1 ? '可达' : item.arriveFlag === 2 ? '不可达' : ''}}</view>
+						<view class="search-result-pro">{{ item.province }}{{ item.city }}{{ item.county }}</view>
+						<image class="copy-image" @tap="copyPro(item)" src="/pagesPackage/static/image/stopAddress/copy.png"></image>
+					</view>
+					<view class="search-result-address">{{item.detailAddress}}</view>
+					<view class="search-result-reason">原因：<text>{{item.reason}}</text></view>
+				</view>
+<!-- 				<view class="search-result-list-column">
 					<view class="search-result-list-column-header">
 						<view class="search-result-status">不可达</view>
 						<view class="search-result-pro">上海上海市青浦区</view>
@@ -52,16 +61,7 @@
 					</view>
 					<view class="search-result-address">牛华镇中通快递666号</view>
 					<view class="search-result-reason">原因：<text>疫情管控</text></view>
-				</view>
-				<view class="search-result-list-column">
-					<view class="search-result-list-column-header">
-						<view class="search-result-status">不可达</view>
-						<view class="search-result-pro">上海上海市青浦区</view>
-						<image class="copy-image" src="/pagesPackage/static/image/stopAddress/copy.png"></image>
-					</view>
-					<view class="search-result-address">牛华镇中通快递666号</view>
-					<view class="search-result-reason">原因：<text>疫情管控</text></view>
-				</view>
+				</view> -->
 			</view>
 		</view>
 		<view class="all-stop-address-info">
@@ -73,6 +73,65 @@
 		</view>
 		<!-- 省-市-区选择弹框 -->
 		<region ref="regionRef" :region-txt="regionText" @confirmDate="confirmRegion" @cancel="cancelRegion"></region>
+		<!-- 打印确认弹框 -->
+		<van-popup borderStyle='border-radius: 22rpx 22rpx 0 0' :show="videoShow" position="bottom" @close="closeVideoShow" @touchmove.native.stop.prevent="catchtouchmove" custom-class="explain-popup-root">
+			<view class="video-pop">
+				<view class="title">语音识别</view>
+				<view class="content-wrap">
+				  <view v-if="step === 1" class="say-wrap">
+				    <view class="icon-wrap">
+				      <view class="progress-wrap">
+				        <view class="icon-address-lines"></view>
+				      </view>
+				    </view>
+				    <view class="text">请依次说出姓名、手机号、省市区详细地址信息</view>
+				    <view class="text text2">单条语音最长支持60s</view>
+				  </view>
+				  <view v-if="step === 2" class="say-wrap">
+				    <view class="icon-wrap">
+				      <view class="progress-wrap">
+				        <view class="progress"></view>
+				        <view class="icon-address-lines"></view>
+				      </view>
+				    </view>
+				    <view class="text">请依次说出姓名、手机号、省市区详细地址信息</view>
+				    <view class="text text2">单条语音最长支持60s</view>
+				  </view>
+				  <view v-if="step === 3" class="analysising-wrap">
+				    <view class="icon-wrap">
+				      <view class="progress-wrap">
+				        <view class="progress"></view>
+				        <view class="icon-address-cloud"></view>
+				      </view>
+				    </view>
+				    <view class="text">正在解析中</view>
+				  </view>
+				  <view v-if="step === 4" class="success-wrap">
+				    <view class="icon-wrap">
+				      <view class="icon-success"></view>
+				    </view>
+				    <view class="text">解析成功</view>
+				  </view>
+				  <view v-if="step === 5" class="error-wrap">
+				    <view class="icon-wrap">
+				      <view class="icon-error"></view>
+				    </view>
+				    <view class="text">声音过于神秘，解析失败了</view>
+				  </view>
+				</view>
+<!-- 				<view class="circle">
+					<circle-progress ref="circleRef"></circle-progress>
+				</view>
+				<view class="tips1">请依此说出省、市、区和详细地址信息</view>
+				<view class="tips2">单条语音最长支持60s</view> -->
+				<view class="bottom">
+					<button type="primary" class="bottom-btn" v-if="step === 1" @tap="touchVoiceStart">开始说</button>
+					<button type="primary" class="bottom-btn" v-if="step === 2" @tap="touchVoiceEnd">说完了</button>
+					<button type="primary" class="bottom-btn" v-if="step === 5" @tap="touchVoiceStart">重新说</button>
+				</view>
+			</view>
+		</van-popup>
+		
 	</view>
 </template>
 
@@ -80,9 +139,11 @@
 import vanPopup from '../../components/popup/index';
 import region from '../../components/region/region';
 import { list } from '../../service/data.js';
+import { canArriveMini } from '../../utils/service';
 const app = getApp();
 const plugin = requirePlugin('WechatSI');
 const manager = plugin.getRecordRecognitionManager();
+const utils = require('../../utils/util');
 export default {
 	components: {
 		vanPopup,
@@ -90,6 +151,7 @@ export default {
 	},
 	data() {
 		return {
+			step: 1,
 			companyList: list,
 			placeholderText: '请输入合作网点提供的面单账号',
 			form: {
@@ -98,7 +160,12 @@ export default {
 				address: ''
 			},
 			regionText: '',
-			companyIndex: null
+			companyIndex: null,
+			showResult: false,
+			resultList: [],
+			videoShow: true,
+			timer: null,
+			time: 0,
 		};
 	},
 	/**
@@ -108,6 +175,69 @@ export default {
 		this.initRecord()
 	},
 	methods: {
+		showVideo() {
+			this.videoShow = true
+			clearInterval(this.timer)
+			this.step = 1
+			this.time = 0
+		},
+		closeVideoShow() {
+			this.videoShow = false
+		},
+		// 阻止滑动
+		catchtouchmove: function() {
+			return;
+		},
+		copyPro(item) {
+			const value = `${item.province}${item.city}${item.county}`
+			utils.copyValue(value)
+		    console.log('占位：函数 copyValue 未声明');
+		},
+		dealWidthBiilCodes(billCodes) {
+		    if (!billCodes.trim().length) return []
+		    const reg = /[;；\n]/g
+		    return billCodes.split(reg).filter(item => item !== '')
+		},
+		async searchSop() {
+			if (!this.form.expressNo) {
+				uni.showToast({
+				    title: '请选择快递公司',
+				    icon: 'none',
+				    duration: 2000
+				});
+				return;
+			}
+			if (!this.form.address) {
+				uni.showToast({
+				    title: '请输入地址信息',
+				    icon: 'none',
+				    duration: 2000
+				});
+				return;
+			}
+			const params = {
+			    expressNo: this.form.expressNo,
+				expressName: this.form.expressName,
+				multiLineAddress: this.dealWidthBiilCodes(this.form.address)
+			}
+			uni.showLoading({
+			    title: '加载中...',
+			    mask: true
+			});
+			const res = await canArriveMini(params)
+			uni.hideLoading()
+			console.log(res)
+			      if (res.status) {
+					this.showResult = true
+					this.resultList = res.result
+			      } else {
+			        uni.showToast({
+			            title: res.message,
+			            mask: true,
+			            duration: 1000
+			        });
+			      }
+		},
 		goZtoStop(){
 			uni.navigateTo({
 				url: `/pagesPackage/stopAddress/ztoStopAddress`
@@ -121,9 +251,21 @@ export default {
 				duration: 60000,
 				lang: 'zh_CN'
 			});
+			this.timer = setInterval(() => {
+				this.time ++
+				if (this.time === 60) {
+					clearInterval(this.timer)
+					this.time = 0
+					this.step = 3
+					manager.stop();
+				}
+			}, 1000)
+			
+			this.step = 2
 		},
 		touchVoiceEnd: function() {
-			uni.showToast();
+			clearInterval(this.timer)
+			this.step = 3
 			manager.stop();
 		},
 		/**
@@ -143,7 +285,17 @@ export default {
 			// 识别结束事件
 			manager.onStop = res => {
 				console.log('onStop', res);
-				this.form.address = res.result;
+				if (res.result) {
+					setTimeout(() => {
+						this.step = 4
+						this.form.address = res.result;
+					}, 1000)
+					
+				} else {
+					setTimeout(() => {
+						this.step = 5
+					}, 1000)
+				}
 			};
 
 			// 识别错误事件
@@ -194,14 +346,12 @@ export default {
 			const province = region.provinceList[region.regionIndex[0]]['text'];
 			const city = region.cityList[region.regionIndex[1]]['text'];
 			const district = region.districtList[region.regionIndex[2]] ? region.districtList[region.regionIndex[2]]['text'] : '';
-			this.setData(
-				{
-					["form.address"]: `${province}${city}${district}`
-				},
-				() => {
-					this.$refs.regionRef.hideRegion();
-				}
-			);
+			if (!this.form.address) {
+				this.form.address = `${province}${city}${district}`
+			} else {
+				this.form.address = `${this.form.address};${province}${city}${district}`
+			}
+			this.$refs.regionRef.hideRegion();
 		},
 
 		/**
@@ -219,6 +369,171 @@ export default {
 </script>
 
 <style scoped lang="scss">
+	@keyframes spinning {
+	  0% {
+	    transform: rotate(0);
+	  }
+	
+	  100% {
+	    transform: rotate(360deg);
+	  }
+	}
+	.video-pop {
+		.content-wrap {
+		  height: 380rpx;
+		  display: flex;
+		  justify-content: center;
+		  align-items: flex-start;
+		
+		  .icon-wrap {
+		    display: flex;
+		    justify-content: center;
+		    align-items: center;
+		  }
+		
+		  .text {
+		    font-size: 34rpx;
+		    color: #333;
+		    text-align: center;
+		    height: 50rpx;
+		    line-height: 50rpx;
+		  }
+		
+		  .say-wrap {
+		    .progress-wrap {
+		      margin-top: 38rpx;
+			  .icon-address-lines {
+				  width: 60rpx;
+				  height: 60rpx;
+				  background: url('/pagesPackage/static/image/stopAddress/lines.png') center center no-repeat;
+				  background-size: 100% 100%;
+			  }
+		    }
+		
+		    .text {
+		      margin-top: 55rpx;
+		      height: 38rpx;
+		      line-height: 38rpx;
+		      color: #666;
+		      font-size: 24rpx;
+		      text-align: center;
+		
+		      &.text2 {
+		        margin-top: 0;
+		        color: #999;
+		      }
+		    }
+		  }
+		
+		  .analysising-wrap {
+		    .progress-wrap {
+		      margin-top: 38rpx;
+			  .icon-address-cloud {
+				  width: 60rpx;
+				  height: 60rpx;
+				  background: url('/pagesPackage/static/image/stopAddress/cloud.png') center center no-repeat;
+				  background-size: 100% 100%;
+			  }
+		    }
+		
+		    .text {
+		      margin-top: 55rpx;
+		    }
+		  }
+		
+		  .error-wrap {
+		    display: flex;
+		    flex-direction: column;
+		    justify-content: flex-start;
+		    align-items: center;
+		
+		    .icon-error {
+		      width: 200rpx;
+		      height: 140rpx;
+		      background: url(https://fscdn.zto.com/fs21/M00/89/28/CgRRhWHT2-CALVHfAAAhWxzRxOA134.png) center center no-repeat;
+		      background-size: 100% 100%;
+		      margin-top: 60rpx;
+		    }
+		
+		    .text {
+		      margin-top: 70rpx;
+		    }
+		  }
+		
+		  .success-wrap {
+		    display: flex;
+		    flex-direction: column;
+		    justify-content: flex-start;
+		    align-items: center;
+		
+		    .icon-success {
+		      width: 150rpx;
+		      height: 150rpx;
+		      background: url(https://fscdn.zto.com/fs21/M03/B3/11/CgRRhGHT3ACAFwWnAAAPlMB96dk560.png) center center no-repeat;
+		      background-size: 100% 100%;
+		      margin-top: 50rpx;
+		    }
+		
+		    .text {
+		      margin-top: 65rpx;
+		      color: #0279ff;
+		    }
+		  }
+		
+		  .progress-wrap {
+		    background: #f8f8f8;
+		    width: 180rpx;
+		    height: 180rpx;
+		    display: flex;
+		    justify-content: center;
+		    align-items: center;
+		    border-radius: 50%;
+		    position: relative;
+		
+		    .progress {
+		      width: 180rpx;
+		      height: 180rpx;
+		      background: url(https://fscdn.zto.com/fs21/M00/93/33/CgRRhWHT8HuAb7joAAAb0ItUnU0625.png) center center no-repeat;
+		      background-size: 180rpx 180rpx;
+		      position: absolute;
+		      left: 0;
+		      top: 0;
+		      z-index: 100;
+		      transform-origin: center center;
+		      animation: spinning 1s linear infinite;
+		    }
+		  }
+		}
+		.title {
+			font-size: 30rpx;
+			color: #000000;
+			padding: 24rpx;
+			text-align: center;
+		}
+		.circle {
+			padding: 24rpx;
+			text-align: center;
+		}
+		.tips1 {
+			font-size: 24rpx;
+			font-weight: 600;
+			color: #000000;
+			text-align: center;
+		}
+		.tips2 {
+			font-size: 24rpx;
+			color: #999999;
+			padding-top: 20rpx;
+			text-align: center;
+		}
+		.bottom {
+			padding: 50rpx 46rpx;
+			.bottom-btn {
+				font-size: 34rpx;
+				border-radius: 8rpx;
+			}
+		}
+	}
 .stop-address {
 	.search-result {
 		.search-result-title {

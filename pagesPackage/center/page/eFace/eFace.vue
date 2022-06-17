@@ -20,8 +20,8 @@
 				<text class="lable">月结号</text>
 				<view class="info-right">
 					<input
-						class="input"
 						:password="true"
+						class="input"
 						:disabled="oldList && oldList.electronicAccount ? true : false"
 						placeholder="请输入顺丰月结号"
 						v-model="form.companyId"
@@ -44,9 +44,9 @@
 				</view>
                 
             </view>
-            <view class="info" v-if="form.expressNo==='ZTO' || form.expressNo==='ST'">
+            <view class="info" v-if="form.expressNo==='ZTO'">
                 <text class="lable">网 点</text>
-				<view class="info-right flex-end">
+				<view class="info-right" flex-end>
 					<view @tap="findSite" :disabled="oldList && oldList.electronicAccount ? true : false" :class="'sitePicker ' + (siteName ? '' : 'placeholder32')">
 					    {{ siteName ? siteName + '(' + siteCode + ')' : '请选择网点' }}
 					</view>
@@ -57,7 +57,18 @@
         <view class="picker {{siteIndex!==null ? '' : 'placeholder32'}}">{{siteIndex!==null ? siteList[siteIndex].siteName + '(' + siteList[siteIndex].siteCode + ')' : '请选择网点'}}</view>
       </picker> -->
             </view>
-
+			<view class="info" v-if="form.expressNo==='ST'">
+                <text class="lable">网 点</text>
+				<view class="info-right flex-end">
+					<input
+					    class="input"
+					    :disabled="oldList && oldList.electronicAccount ? true : false"
+					    placeholder="请输入网点"
+					    placeholder-class="placeholder32"
+					    v-model="form.siteName"
+					/>
+				</view>
+            </view>
             <view class="info" v-if="form.expressNo!=='ZJS' && form.expressNo!=='EMS' && form.expressNo!=='SF'">
                 <text class="lable">账号密码</text>
 				<view class="info-right">
@@ -214,13 +225,20 @@ export default {
 					return;
 				}
 			}
-			if ((list.expressNo === 'ZTO' || list.expressNo === 'ST') && !list.siteCode) {
+			if ((list.expressNo === 'ZTO') && !list.siteCode) {
 			    showToast('请选择合作网点', this.circle);
 			    return;
 			}
-			if ((list.expressNo !== 'SF' && list.expressNo !== 'ZMS') && !list.interSecrest) {
+			if ((list.expressNo === 'ST') && !list.siteName) {
+			    showToast('请输入合作网点', this.circle);
+			    return;
+			}
+			if ((list.expressNo !== 'SF' && list.expressNo !== 'ZMS' && list.expressNo !== 'EMS') && !list.interSecrest) {
 			    showToast('请输入账号密码', this.circle);
 			    return;
+			}
+			if (list.expressNo === 'SF') {
+				this.form.interSecrest = list.companyId
 			}
             // if (list.expressName !== '顺丰' && !list.companyId) {
             //     showToast('请输入电子面单账号', this.circle);

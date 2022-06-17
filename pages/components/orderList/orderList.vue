@@ -59,7 +59,7 @@
 			                    </view>
 							</view>
 							<view class="shopName">店铺名称：{{item.shopName}}</view>
-							<view class="plateFrom">订单来源：线上订单</view>
+							<view class="plateFrom">订单来源：{{formatOrder(item.platformId)}}</view>
 							<view class="x-line"></view>
 							<view class="orderState">
 								<view class="operationBtn">
@@ -95,6 +95,72 @@
 export default {
 	data() {
 		return {
+			orderFromOptions: [
+			    {
+			        value: 'TaoBao',
+			        label: '淘宝'
+			    },
+			    {
+			        value: 'Jd',
+			        label: '京东'
+			    },
+			    {
+			        value: 'Pdd',
+			        label: '拼多多'
+			    },
+			    {
+			        value: 'Vdian',
+			        label: '微店'
+			    },
+			    {
+			        value: 'YouZan',
+			        label: '有赞'
+			    },
+			    {
+			        value: 'JuanPi',
+			        label: '卷皮'
+			    },
+			    {
+			        value: 'BeiBei',
+			        label: '贝贝网'
+			    },
+			    {
+			        value: 'MoGuJie',
+			        label: '蘑菇街'
+			    },
+			    {
+			        value: 'MeiLiShuo',
+			        label: '美丽说'
+			    },
+			    {
+			        value: 'Zhe800',
+			        label: '折800'
+			    },
+			    {
+			        value: 'YouLiang',
+			        label: '有量'
+			    },
+			    {
+			        value: 'Yhd',
+			        label: '一号店'
+			    },
+			    {
+			        value: 'Gome',
+			        label: '国美在线'
+			    },
+			    {
+			        value: 'KuaiShou',
+			        label: '快手'
+			    },
+			    {
+			        value: 'DangDang',
+			        label: '当当网'
+			    },
+			    {
+			        value: 'LocalOffline',
+			        label: '线下'
+			    }
+			],
 			expressList: {
 				ZTO: '/static/images/zto@2x.png',
 				YD: '/static/images/yd@2x.png',
@@ -151,15 +217,36 @@ export default {
 	moved: function() {},
 	destroyed: function() {},
 	methods: {
+		// 订单来源
+		formatOrder: function (e) {
+		    let orderFrom = '';
+		    if (!e) {
+		        return '';
+		    }
+		    this.orderFromOptions.forEach((item) => {
+		        if (item.value === e) {
+		            orderFrom = item.label + '订单';
+		        }
+		    });
+		    return orderFrom;
+		},
 		getExpressImage(expressNo) {
 			return this.expressList[expressNo];
 		},
 		// 订单详情
 		onDetail: function(e) {
-			const info = this.createInfo(e);
-			uni.navigateTo({
-				url: '../common/orderDetail/orderDetail?isOrder=true&info=' + info
-			});
+			if (e.platformId === 'TaoBao') {
+				uni.showToast({
+				    title: '因平台信息安全要求，请前往电脑端查看',
+				    mask: true,
+				    duration: 1000
+				});
+			} else {
+				const info = this.createInfo(e);
+				uni.navigateTo({
+					url: '../common/orderDetail/orderDetail?isOrder=true&info=' + info
+				});
+			}
 		},
 		// 查看物流
 		onTrack: function(item) {

@@ -61,7 +61,12 @@ export const newBillOrigin = {
     dev: 'https://steward-new-bill.kf.ztosys.com',
     mock: 'http://yapi.dev.ztosys.com/mock/2334'
 }[ENV]; // 获取店铺的对接链接
-
+export const pddUrlDecrypt = {
+    pro: 'https://kdgjpdd.zt-express.com',
+    test: 'https://kdgjpddstg.zt-express.com',
+    dev: 'https://kdgjpddstg.zt-express.com',
+    mock: 'https://kdgjpddstg.zt-express.com'
+}[ENV]; // 年度账单H5域名
 export const getShopLink = (platform, userid) => {
     const link = `${bsUrl}/authForMini?platform=` + platform + '&user=' + userid + '&token=' + dto.getUserDto.xToken;
     return link;
@@ -2257,4 +2262,65 @@ export const searchMini = (params) => {
         },
         '1'
     );
+};
+// 小程序端：地址可达性查询
+export const canArriveMini = (params) => {
+    return invokeAuthenticate(
+        `${baseUrl}/canArriveMini`,
+        {
+            data: params
+        },
+        '1'
+    );
+};
+// 小程序端：中通停发地址列表查询
+export const cannotArriveListMini = (params) => {
+    return invokeAuthenticate(
+        `${baseUrl}/cannotArriveListMini`,
+        {
+            data: params
+        },
+        '1'
+    );
+};
+// 小程序端：平台订单解密
+export const decryptByOldIdMini = (params) => {
+    return invokeAuthenticate(
+        `${baseUrl}/decryptByOldIdMini`,
+        {
+            data: params
+        },
+        '1'
+    );
+};
+// 小程序端：拼多多平台订单解密签名
+export const signPddMethodMini = (params) => {
+    return invokeAuthenticate(
+        `${baseUrl}/signPddMethodMini`,
+        {
+            data: params
+        },
+        '1'
+    );
+};
+// 小程序端：拼多多平台订单收件人姓名解密
+export const pddReceiverName = (param) => {
+    var pargams = {};
+    pargams.method = 'POST';
+    pargams.data = param;
+    return invokeAsync(`${pddUrlDecrypt}/pdd/control/decrypt/v1/receiverName`, pargams);
+};
+// 小程序端：拼多多平台订单收件人手机号解密
+export const pddReceiverPhone = (param) => {
+    var pargams = {};
+    pargams.method = 'POST';
+    pargams.data = param;
+    return invokeAsync(`${pddUrlDecrypt}/pdd/control/decrypt/v1/receiverPhone`, pargams);
+};
+// 小程序端：拼多多平台订单收件人地址解密
+export const pddReceiverAddress = (param) => {
+    var pargams = {};
+    pargams.method = 'POST';
+    pargams.data = param;
+    return invokeAsync(`${pddUrlDecrypt}/pdd/control/decrypt/v1/address`, pargams);
 };

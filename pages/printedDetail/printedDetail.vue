@@ -70,6 +70,7 @@ export default {
                 printDateTime: []
             },
             from: '',
+			billInfo: {},
             orderFromOptions: [
                 {
                     value: 'TaoBao',

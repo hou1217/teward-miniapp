@@ -380,7 +380,7 @@ export default {
 
 			let param = {
                 shopIds: this.shopId,
-				querydate: [new Date(this.beforeDate), new Date(this.afterDate)]
+				querydate: [this.beforeDate, this.afterDate]
                 // startTime: this.beforeDate,
                 // endTime: this.afterDate,
             };
@@ -409,7 +409,7 @@ export default {
             });
             let param = {
                 shopIds: this.shopId,
-				querydate: [new Date(this.beforeDate), new Date(this.afterDate)]
+				querydate: [this.beforeDate, this.afterDate]
                 // startTime: this.beforeDate,
                 // endTime: this.afterDate,
             };
@@ -455,6 +455,7 @@ export default {
                 searchValue: e.detail
             });
             this.queryVariousIndices();
+			this.countMiniProblemInfo()
         },
 
         /**
