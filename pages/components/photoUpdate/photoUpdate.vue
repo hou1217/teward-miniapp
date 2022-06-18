@@ -126,7 +126,8 @@ export default {
                                     res.result.province && res.result.city && res.result.district
                                         ? `${res.result.province}-${res.result.city}-${res.result.district}`
                                         : '请选择省-市-区',
-                                intellAddress: res.result.ocrResult
+                                intellAddress: res.result.ocrResult,
+								['stopForm.address']: lastPage.data.stopForm.address ? `${lastPage.data.stopForm.address};${res.result.ocrResult}` : `${res.result.ocrResult}`
                             },
                             () => {
                                 // lastPage.validateCanConfirm()

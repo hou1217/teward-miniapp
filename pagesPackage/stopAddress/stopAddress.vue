@@ -5,7 +5,7 @@
 			<view class="info-right">
 				<picker @change="bindPickerChange" class="companyPicker" range-key="expressName" :value="companyIndex" :range="companyList">
 					<view class="right-content">
-						<view class="picker" :class="form.expressName ? '' : 'placeholder32'">{{ form.expressName ? form.expressName : '请选择快递公司' }}</view>
+						<view class="picker" :class="stopForm.expressName ? '' : 'placeholder32'">{{ stopForm.expressName ? stopForm.expressName : '请选择快递公司' }}</view>
 						<image class="right-icon" src="/pagesPackage/static/image/icn_dropdown.png"></image>
 					</view>
 				</picker>
@@ -15,7 +15,7 @@
 			<textarea
 				class="address-input"
 				placeholder="请输入或粘贴地址信息，必须包含省市区和详细地址，多个地址用；或换行隔开（单次最多查询20条）"
-				v-model="form.address"
+				v-model="stopForm.address"
 				maxlength="-1"
 				placeholder-class="placeholder32"
 				type="text"
@@ -154,7 +154,7 @@ export default {
 			step: 1,
 			companyList: list,
 			placeholderText: '请输入合作网点提供的面单账号',
-			form: {
+			stopForm: {
 				expressNo: '',
 				expressName: '',
 				address: ''
@@ -163,7 +163,7 @@ export default {
 			companyIndex: null,
 			showResult: false,
 			resultList: [],
-			videoShow: true,
+			videoShow: false,
 			timer: null,
 			time: 0,
 		};
@@ -173,6 +173,14 @@ export default {
 	 */ 
 	onLoad: function(options) {
 		this.initRecord()
+	},
+	onShow:function(){
+		let pages = getCurrentPages();
+		let currPage = pages[pages.length-1];
+		if(currPage.data.stopForm.address == undefined || currPage.data.stopForm.address == ''){
+		}else{
+			this.stopForm.address = { ...currPage.data.stopForm.address }
+		}
 	},
 	methods: {
 		showVideo() {
@@ -199,7 +207,7 @@ export default {
 		    return billCodes.split(reg).filter(item => item !== '')
 		},
 		async searchSop() {
-			if (!this.form.expressNo) {
+			if (!this.stopForm.expressNo) {
 				uni.showToast({
 				    title: '请选择快递公司',
 				    icon: 'none',
@@ -207,7 +215,7 @@ export default {
 				});
 				return;
 			}
-			if (!this.form.address) {
+			if (!this.stopForm.address) {
 				uni.showToast({
 				    title: '请输入地址信息',
 				    icon: 'none',
@@ -216,9 +224,9 @@ export default {
 				return;
 			}
 			const params = {
-			    expressNo: this.form.expressNo,
-				expressName: this.form.expressName,
-				multiLineAddress: this.dealWidthBiilCodes(this.form.address)
+			    expressNo: this.stopForm.expressNo,
+				expressName: this.stopForm.expressName,
+				multiLineAddress: this.dealWidthBiilCodes(this.stopForm.address)
 			}
 			uni.showLoading({
 			    title: '加载中...',
@@ -288,7 +296,12 @@ export default {
 				if (res.result) {
 					setTimeout(() => {
 						this.step = 4
-						this.form.address = res.result;
+						if (!this.stopForm.address) {
+							this.stopForm.address = `${res.result}`
+						} else {
+							this.stopForm.address = `${this.stopForm.address};${res.result}`
+						}
+						// this.form.address = res.result;
 					}, 1000)
 					
 				} else {
@@ -328,8 +341,8 @@ export default {
 			console.log('picker发送选择改变，携带值为', e.detail.value);
 			this.setData({
 				companyIndex: e.detail.value,
-				'form.expressNo': this.companyList[e.detail.value].expressNo,
-				'form.expressName': this.companyList[e.detail.value].expressName
+				'stopForm.expressNo': this.companyList[e.detail.value].expressNo,
+				'stopForm.expressName': this.companyList[e.detail.value].expressName
 			});
 		},
 		/**
@@ -346,10 +359,10 @@ export default {
 			const province = region.provinceList[region.regionIndex[0]]['text'];
 			const city = region.cityList[region.regionIndex[1]]['text'];
 			const district = region.districtList[region.regionIndex[2]] ? region.districtList[region.regionIndex[2]]['text'] : '';
-			if (!this.form.address) {
-				this.form.address = `${province}${city}${district}`
+			if (!this.stopForm.address) {
+				this.stopForm.address = `${province}${city}${district}`
 			} else {
-				this.form.address = `${this.form.address};${province}${city}${district}`
+				this.stopForm.address = `${this.stopForm.address};${province}${city}${district}`
 			}
 			this.$refs.regionRef.hideRegion();
 		},
