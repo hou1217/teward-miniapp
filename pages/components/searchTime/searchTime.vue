@@ -492,12 +492,6 @@ export default {
 					        //     shopId: this.shopIdList[i]
 					        // });
 					        break;
-					    } else {
-					        this.setData({
-					            curr_shop: [],
-								shopName: [],
-								shopId: []
-					        });
 					    }
 					}
 				}
@@ -529,7 +523,9 @@ export default {
 
             if (this.curr_shop.includes(index)) {
                 //如果已经选中，点击取消选中
-				const i = this.curr_shop.findIndex(j => j = index)
+				const i = this.curr_shop.findIndex(j => {
+					return j === index
+					})
 				console.log('i', i)
 				this.curr_shop.splice(i, 1)
 				this.shopId.splice(i, 1)
@@ -544,12 +540,14 @@ export default {
 				this.curr_shop.push(index)
 				this.shopName.push(this.shopList[index].shopName)
 				this.shopId.push(this.shopIdList[index])
+				
                 // this.setData({
                 //     curr_shop: index,
                 //     shopName: this.shopList[index].shopName,
                 //     shopId: this.shopIdList[index]
                 // });
             }
+			console.log('curr_shop:', this.curr_shop)
         },
 
         // 选择时间按钮
