@@ -161,7 +161,7 @@ export default {
 				this.companyIndex = index
 			}
             let listData = { expressName: eList.companyName,expressNo: eList.expressCode, companyId: eList.electronicAccount, interSecrest: '********' };
-            if (eList.expressCode === 'ZTO' || eList.expressCode === 'ST') {
+            if (eList.expressCode === 'ZTO') {
             	listData.siteCode = eList.siteCode
 				this.siteCode = eList.siteCode
 				this.siteName = eList.siteName
@@ -170,7 +170,9 @@ export default {
                 oldList: eList,
                 form: listData
             });
-			
+			if (eList.expressCode === 'ST') {
+				this.form.siteName = eList.siteName
+			}
 			console.log(this.form)
         }
     },
