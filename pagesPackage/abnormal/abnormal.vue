@@ -397,7 +397,7 @@ export default {
                 createDateFromString: this.beforeDate,
                 createDateToString: this.afterDate,
                 billCodeAndManAndMobile: this.searchValue,
-                shopIds: this.shopId
+                shopIds: JSON.stringify(this.shopId)
             };
             this.selectBillList(param);
         },

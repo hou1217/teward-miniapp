@@ -2448,7 +2448,7 @@ export default {
 			});
 			const param = {
 				userId: 1,
-				shopId: this.shopId,
+				shopIds: JSON.stringify(this.shopId),
 				queryParam: this.value,
 				startTime: this.beforeDate,
 				endTime: this.afterDate,

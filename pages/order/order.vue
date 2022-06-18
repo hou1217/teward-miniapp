@@ -356,7 +356,7 @@ export default {
             let currentPage_ = this.currentPage[index];
             let param = {
                 userId: 1,
-                shopIds: this.shopId,
+                shopIds: JSON.stringify(this.shopId),
                 queryParam: this.searchValue,
                 startTime: this.beforeDate,
                 endTime: this.afterDate,
