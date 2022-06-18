@@ -433,7 +433,8 @@ export default {
 							userNickName: app.globalData.store.getters.userName,
 							printerName: app.globalData.store.getters.userLastPrinter.name || app.globalData.store.getters.userLastPrinter.deviceLabel || null,
 							shareId: (eface.type === "xieShare" || eface.type === "puShare") ? eface.id : null,
-							version: '4'
+							version: '4',
+							shareSheetType: (eface.shareFrom === 1 || eface.type === "puShare") ? 1 : ''
 						}
 					}
 				}

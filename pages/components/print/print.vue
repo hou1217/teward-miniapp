@@ -1148,7 +1148,8 @@ export default {
 				offLineSheetId: (eface.type === 'pu' || eface.type === 'puShare') ? eface.companyId : eface.type === 'cainiao' ? eface.id : '',
 				eOrderType: (eface.type === 'pu' || eface.type === 'puShare') ? 1 : eface.type === 'cainiao' ? 2 : (eface.type === 'xie' || eface.type === 'xieShare') ? 4 : '',
 				shareId: (eface.type === "xieShare" || eface.type === "puShare") ? eface.id : null,
-				version: '4'
+				version: '4',
+				shareSheetType: (eface.shareFrom === 1 || eface.type === "puShare") ? 1 : ''
 			};
 			const res = await getMailNo(param);
 			uni.hideLoading()
