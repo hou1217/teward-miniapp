@@ -147,25 +147,6 @@
 				"disableScroll": true
 			}
 		},
-
-		{
-			"path": "pages/sendAddressBook/sendAddressBook",
-			"style": {
-				"navigationBarBackgroundColor": "#3b95fa",
-				"navigationBarTextStyle": "white",
-				"navigationBarTitleText": "寄件人地址簿",
-				"enablePullDownRefresh": true
-			}
-		},
-		{
-			"path": "pages/receiveAddressBook/receiveAddressBook",
-			"style": {
-				"navigationBarBackgroundColor": "#3b95fa",
-				"navigationBarTextStyle": "white",
-				"navigationBarTitleText": "收件人地址簿",
-				"enablePullDownRefresh": true
-			}
-		},
 		{
 			"path": "pages/analysisCheck/analysisCheck",
 			"style": {
@@ -309,11 +290,6 @@
 			"style": {
 				"navigationBarTitleText": "账单管理"
 			}
-		},
-
-		{
-			"path": "pages/bill-detail/bill-detail",
-			"style": {}
 		}
 	],
 	"tabBar": {
@@ -370,6 +346,28 @@
 	"subPackages": [{
 		"root": "pagesPackage",
 		"pages": [
+			{
+				"path": "sendAddressBook/sendAddressBook",
+				"style": {
+					"navigationBarBackgroundColor": "#3b95fa",
+					"navigationBarTextStyle": "white",
+					"navigationBarTitleText": "寄件人地址簿",
+					"enablePullDownRefresh": true
+				}
+			},
+			{
+				"path": "receiveAddressBook/receiveAddressBook",
+				"style": {
+					"navigationBarBackgroundColor": "#3b95fa",
+					"navigationBarTextStyle": "white",
+					"navigationBarTitleText": "收件人地址簿",
+					"enablePullDownRefresh": true
+				}
+			},
+			{
+				"path": "bill-detail/bill-detail",
+				"style": {}
+			},
 			{
 				"path": "abnormal/abnormalSettings",
 				"style": {

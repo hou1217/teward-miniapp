@@ -36,7 +36,7 @@
 </template>
 
 <script>
-import printDetail from '../components/printDetail/printDetail';
+import printDetail from '../../pages/components/printDetail/printDetail';
 // pages/bill-detail/bill-detail.js
 import regeneratorRuntime from '../../libs/regenerator';
 import wxbarcode from '../../components/barcode/index';

@@ -28,13 +28,13 @@ export const menuList = [
             },
             {
                 image: '/static/pages/images/icon_center_sender@3x.png',
-                url: '/pages/sendAddressBook/sendAddressBook',
+                url: '/pagesPackage/sendAddressBook/sendAddressBook',
                 name: '寄件人地址',
                 eventId: 'send_address'
             },
             {
                 image: '/static/pages/images/icon_center_receiver@3x.png',
-                url: '/pages/receiveAddressBook/receiveAddressBook',
+                url: '/pagesPackage/receiveAddressBook/receiveAddressBook',
                 name: '收件人地址',
                 eventId: 'receive_address'
             }

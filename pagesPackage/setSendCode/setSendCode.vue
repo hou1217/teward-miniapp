@@ -403,7 +403,7 @@ export default {
          */
         setSendMes() {
             uni.navigateTo({
-                url: `/pages/sendAddressBook/sendAddressBook?mode=5&address=${encodeURIComponent(JSON.stringify(this.sendAddressMes))}`
+                url: `/pagesPackage/sendAddressBook/sendAddressBook?mode=5&address=${encodeURIComponent(JSON.stringify(this.sendAddressMes))}`
             });
         },
 

@@ -250,7 +250,7 @@ export default {
             // console.log(event)
             const item = event.currentTarget.dataset.item;
             uni.navigateTo({
-                url: '/pages/bill-detail/bill-detail?id=' + item.id + '&shopId=' + item.shopId + '&billCode=' + item.billCode
+                url: '/pagesPackage/bill-detail/bill-detail?id=' + item.id + '&shopId=' + item.shopId + '&billCode=' + item.billCode
             });
         },
 

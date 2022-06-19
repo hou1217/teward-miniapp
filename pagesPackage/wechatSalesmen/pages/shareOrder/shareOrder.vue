@@ -248,7 +248,7 @@ export default {
                     success: (res) => {
                         if (res.confirm) {
                             uni.navigateTo({
-                                url: '/pages/sendAddressBook/sendAddressBook'
+                                url: '/pagesPackage/sendAddressBook/sendAddressBook'
                             });
                         }
                     }

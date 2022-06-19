@@ -422,7 +422,7 @@ export default {
 		 */
 		toReceiveAddressBook: function () {
 		    uni.navigateTo({
-		        url: '/pages/receiveAddressBook/receiveAddressBook?mode=9'
+		        url: '/pagesPackage/receiveAddressBook/receiveAddressBook?mode=9'
 		    });
 		},
 		clearIncrementPop() {
@@ -923,7 +923,7 @@ export default {
 		// 跳转到寄件人地址簿
 		toAddressBook: function() {
 			uni.navigateTo({
-				url: `/pages/sendAddressBook/sendAddressBook?mode=4`
+				url: `/pagesPackage/sendAddressBook/sendAddressBook?mode=4`
 			});
 		},
 

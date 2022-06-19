@@ -121,7 +121,7 @@ export default {
 		    }
 		
 		    uni.navigateTo({
-		        url: `/pages/sendAddressBook/sendAddressBook?mode=1&address=${encodeURIComponent(JSON.stringify(this.send))}`
+		        url: `/pagesPackage/sendAddressBook/sendAddressBook?mode=1&address=${encodeURIComponent(JSON.stringify(this.send))}`
 		    });
 		},
 		handleUserAuth: function () {

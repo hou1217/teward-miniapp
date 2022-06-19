@@ -202,7 +202,7 @@ export default {
 			}
 
 			uni.navigateTo({
-				url: '/pages/sendAddressBook/sendAddressBook?mode=8'
+				url: '/pagesPackage/sendAddressBook/sendAddressBook?mode=8'
 			});
 		},
 
@@ -215,7 +215,7 @@ export default {
 			}
 
 			uni.navigateTo({
-				url: '/pages/receiveAddressBook/receiveAddressBook?mode=8'
+				url: '/pagesPackage/receiveAddressBook/receiveAddressBook?mode=8'
 			});
 		},
 

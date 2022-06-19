@@ -277,7 +277,7 @@ export default {
         toReceiveAddressBook: function () {
             // if (!this.handleUserAuth()) return
             uni.navigateTo({
-                url: '/pages/receiveAddressBook/receiveAddressBook?mode=1'
+                url: '/pagesPackage/receiveAddressBook/receiveAddressBook?mode=1'
             });
         },
 
@@ -366,7 +366,7 @@ export default {
         onEditRec: function () {
             uni.setStorageSync('totalNum', this.totalNum);
             uni.navigateTo({
-                url: '/pages/sendAddressBook/sendAddressBook?mode=3'
+                url: '/pagesPackage/sendAddressBook/sendAddressBook?mode=3'
             });
         },
 		orderFuncSure: async function () {

@@ -2514,7 +2514,7 @@ export default {
 						if (res.message === '存在无发件人订单，请先设置默认寄件人！') {
 							if (r.confirm) {
 								uni.navigateTo({
-									url: '../../pages/sendAddressBook/sendAddressBook'
+									url: '/pagesPackage/sendAddressBook/sendAddressBook'
 								});
 							}
 						}

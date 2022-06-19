@@ -158,7 +158,8 @@ export default {
             searchValue: '',
 			noSendSet: 1,
 			noSignSet: 1,
-			rebackCount: 0
+			rebackCount: 0,
+			firstLoading: true
         };
     },
     /**
@@ -175,14 +176,20 @@ export default {
     onReady: function () {
         //获得searchTime组件
         // this.searchTime = this.$mp.page.selectComponent('#searchTime');
+		this.$refs.searchTimeRef.searchBlock({
+		    curr: 1
+		});
+		this.firstLoading = false
     },
     /**
      * 生命周期函数--监听页面显示
      */
     onShow: function (e) {
 		this.getAbnormalDays()
-        this.queryVariousIndices();
-        this.countMiniProblemInfo();
+		if (!this.firstLoading) {
+			this.queryVariousIndices();
+			this.countMiniProblemInfo();
+		}
     },
     /**
      * 页面相关事件处理函数--监听用户下拉动作
@@ -202,7 +209,7 @@ export default {
 		// 小程序端异常配置查询
 		getAbnormalDays() {
 			getAbnormalDeploysMini({
-				deployTypes: [1, 2]
+				deployTypes: JSON.stringify([1, 2])
 			}).then(res => {
 				if (!res.status) {
 					uni.showToast({
@@ -379,8 +386,8 @@ export default {
         countMiniProblemInfo: function () {
 
 			let param = {
-                shopIds: this.shopId,
-				querydate: [this.beforeDate, this.afterDate]
+                shopIds: JSON.stringify(this.shopId),
+				querydate: JSON.stringify([this.beforeDate, this.afterDate])
                 // startTime: this.beforeDate,
                 // endTime: this.afterDate,
             };
@@ -408,8 +415,8 @@ export default {
                 mask: true
             });
             let param = {
-                shopIds: this.shopId,
-				querydate: [this.beforeDate, this.afterDate]
+                shopIds: JSON.stringify(this.shopId),
+				querydate: JSON.stringify([this.beforeDate, this.afterDate])
                 // startTime: this.beforeDate,
                 // endTime: this.afterDate,
             };

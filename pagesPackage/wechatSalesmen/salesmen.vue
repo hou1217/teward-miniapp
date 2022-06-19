@@ -714,7 +714,7 @@ export default {
                     if (_res.confirm) {
                         setTimeout(() => {
                             uni.navigateTo({
-                                url: '/pages/sendAddressBook/sendAddressBook'
+                                url: '/pagesPackage/sendAddressBook/sendAddressBook'
                             });
                         }, 400);
                     }

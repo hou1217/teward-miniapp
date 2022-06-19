@@ -184,10 +184,43 @@ export default {
 	},
 	methods: {
 		showVideo() {
-			this.videoShow = true
-			clearInterval(this.timer)
-			this.step = 1
-			this.time = 0
+			const that = this
+			uni.getSetting({
+				success(res) {
+					if (!res.authSetting['scope.record']) {
+						uni.authorize({
+						    scope: 'scope.record',
+						    success() {
+						        that.videoShow = true
+						        clearInterval(that.timer)
+						        that.step = 1
+						        that.time = 0
+						    },
+							fail(err) {
+								setTimeout(() => {
+									uni.openSetting({
+									  success(res) {
+									    console.log(res.authSetting)
+										 res.authSetting['scope.record'] = true
+										 that.videoShow = true
+										 clearInterval(that.timer)
+										 that.step = 1
+										 that.time = 0
+									  }
+									});
+								}, 1000)
+								
+							}
+						})
+					} else {
+						that.videoShow = true
+						clearInterval(that.timer)
+						that.step = 1
+						that.time = 0
+					}
+				}
+			})
+			
 		},
 		closeVideoShow() {
 			this.videoShow = false
@@ -201,7 +234,7 @@ export default {
 			utils.copyValue(value)
 		    console.log('占位：函数 copyValue 未声明');
 		},
-		dealWidthBiilCodes(billCodes) {
+		dealWidthBillCodes(billCodes) {
 		    if (!billCodes.trim().length) return []
 		    const reg = /[;；\n]/g
 		    return billCodes.split(reg).filter(item => item !== '')
@@ -226,7 +259,7 @@ export default {
 			const params = {
 			    expressNo: this.stopForm.expressNo,
 				expressName: this.stopForm.expressName,
-				multiLineAddress: this.dealWidthBiilCodes(this.stopForm.address)
+				multiLineAddress: this.dealWidthBillCodes(this.stopForm.address)
 			}
 			uni.showLoading({
 			    title: '加载中...',
