@@ -140,8 +140,7 @@
 													<view class="courier-id" v-if="item.type==='pu'">{{item.companyId}}</view>
 													<view class="courier-id" v-else-if="item.type==='xie'">{{item.staffCode}}</view>
 													<view class="courier-id" v-else-if="item.type==='cainiao'">{{item.shopName}}</view>
-													<view class="eface-money" v-if="item.shareFrom">余额：{{item.electronicCount===null || item.electronicCount===undefined ? '--' : item.electronicCount}}</view>
-													<view class="eface-money" v-else-if="item.type==='cainiao'">余额：{{item.segmentInfo.sheetAmount}}</view>
+													<view class="eface-money" v-if="item.type==='cainiao'">余额：{{item.segmentInfo.sheetAmount}}</view>
 													<view class="eface-money" v-else-if="item.type==='pu'">余额：{{item.electronicCount}}</view>
 												</view>
 											</view>
@@ -1559,7 +1558,7 @@ export default {
                 qrcodeId: app.globalData.store.getters.userLastPrinter.flag == 2 ? app.globalData.store.getters.userLastPrinter.qrcodeId : '',
                 userNickName: app.globalData.store.getters.userName,
                 printerName: app.globalData.store.getters.userLastPrinter.name || app.globalData.store.getters.userLastPrinter.deviceLabel || null,
-                shareId: (eface.shareFrom) ? eface.id : null,
+                shareId: (eface.shareFrom) ? eface.type === "pu" ? eface.electronicId : eface.id : null,
 				version: '4',
 				shareSheetType: eface.shareFrom || ''
             }; // flag为‘0’标识蓝牙打印机，否则为云打印

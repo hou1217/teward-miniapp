@@ -53,8 +53,8 @@
                             <text>共享自“{{ item.shareNickName }}”的电子面单</text>
                         </view> -->
 						<view class="account-header">
-							<image class="account-type-icon" :src="item.sheetType === 1 ? '/pagesPackage/static/image/eface/pu.png' : '/pagesPackage/static/image/eface/xie.png'"></image>
-							<view class="account-type-text">{{item.sheetType === 1 ? '普通电子面单' : '协议快递员'}}</view>
+							<image class="account-type-icon" :src="item.electronicType === 1 ? '/pagesPackage/static/image/eface/pu.png' : '/pagesPackage/static/image/eface/xie.png'"></image>
+							<view class="account-type-text">{{item.electronicType === 1 ? '普通电子面单' : '协议快递员'}}</view>
 						</view>
 						<view class="account-content-info">
 							<image class="account-icon" :src="expressList[item.expressCode]"></image>
@@ -63,9 +63,9 @@
 <!-- 								<view class="account-company" v-if="item.sheetType === 0">{{item.expressName}}·{{item.electronicName}}</view>
 								<view class="account-company" v-if="item.sheetType === 1">{{item.expressName}}·{{item.siteName}}</view> -->
 								<view class="account-detail">
-									<view class="account-companyId">账号：{{item.shareSheetAccount || '无'}}</view>
-									<view class="account-count" v-if="item.sheetType === 1">余额：{{item.sheetAmount===null || item.sheetAmount===undefined ? '--' : item.sheetAmount}}</view>
-									<view class="account-count" v-else>余额：{{item.DayAvailableCount===null || item.DayAvailableCount===undefined ? '--' : item.DayAvailableCount}}</view>
+									<view class="account-companyId">账号：{{item.electronicAccount || '无'}}</view>
+									<view class="account-count" v-if="item.electronicType === 1">余额：{{item.sheetCount===null || item.sheetCount===undefined ? '--' : item.sheetCount}}</view>
+									<view class="account-count" v-else>每日面单额度：{{ item.dayLimitCount === -1 ? '不限' : (item.dayLimitCount || 0) + ' (剩余 ' + (item.dayAvailableCount || 0) + ')' }}</view>
 								</view>
 							</view>
 						</view>

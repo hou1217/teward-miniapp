@@ -588,7 +588,7 @@ export default {
 			color: #333333;
 		}
 		.search-result-list {
-			padding: 0 20rpx;
+			padding: 0 20rpx 140rpx 20rpx;
 			.search-result-list-column {
 				padding: 32rpx;
 				background-color: #ffffff;

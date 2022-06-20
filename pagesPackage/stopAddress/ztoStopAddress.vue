@@ -289,21 +289,21 @@ export default {
 				
 							// 为图片添加水印
 							ctx.translate(width / 2, height / 2);
-							ctx.rotate((-45 * Math.PI) / 180);
+							ctx.rotate((-25 * Math.PI) / 180);
 				
 							//这部分是水印的大小位置和数量
-							let horizontal = width / 4;
-							let vertical = height / 3;
+							let horizontal = 200;
+							let vertical = 200;
 							let fonstsize = width / 30;
-							for (let i = 0; i <= 2; i++) {
-								for (let j = 0; j <= 2; j++) {
+							for (let i = 0; i < 2; i++) {
+								for (let j = 0; j <= (height/200); j++) {
 									ctx.beginPath();
 									ctx.setFontSize(fonstsize);
-									ctx.setFillStyle('rgba(255,255,255,0.3)');
+									ctx.setFillStyle('red');
 						   // ctx.fillText("-仅供保险投保使用-", i * horizontal - res.width / 2, j * vertical - res.height / 2);
 									ctx.fillText(
 										`停发信息来自快递管家, 更新时间${this.time}`,
-										(i * horizontal - width / 2) * 2,
+										(i * horizontal - width / 2),
 										j * vertical - height / 2,
 										fonstsize * 15 * 2
 									);
