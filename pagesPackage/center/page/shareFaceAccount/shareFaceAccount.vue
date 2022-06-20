@@ -73,7 +73,7 @@
 import iPopup from '@/components/popup/index';
 import vanPopup from '../../../../components/popup/index';
 // pages/center/page/shareFaceAccount/shareFaceAccount.js
-import { generateSheetshareCode, queryShareAccount, base64src, deleteShareAccount, updateShareUseUserRemark, setBuriedPoint } from '../../../../utils/service.js';
+import { generateSheetshareCode, queryShareAccount, base64src, deleteShareAccount, updateShareUseUserRemark, setBuriedPoint, deleteFaceShare } from '../../../../utils/service.js';
 const app = getApp()
 export default {
     components: {
@@ -247,28 +247,52 @@ export default {
 
                 success(res) {
                     if (res.confirm) {
-                        deleteShareAccount({
-                            shareSheetUseDto: JSON.stringify({
-                                id: that.listItem.id.toString()
-                            })
-                        }).then((res) => {
-                            if (res.status) {
-                                uni.showToast({
-                                    title: '停止分享成功！',
-                                    icon: 'none',
-                                    mask: true
-                                });
-                                that.closemoreOptions();
-                            } else {
-                                uni.showToast({
-                                    title: res.message,
-                                    icon: 'none',
-                                    mask: true
-                                });
-                            }
-
-                            that.queryShareAccount();
-                        });
+						if (that.listItem.shareFrom === 2) {
+							deleteShareAccount({
+							    shareSheetUseDto: JSON.stringify({
+							        id: that.listItem.id.toString()
+							    })
+							}).then((res) => {
+							    if (res.status) {
+							        uni.showToast({
+							            title: '停止分享成功！',
+							            icon: 'none',
+							            mask: true
+							        });
+							        that.closemoreOptions();
+							    } else {
+							        uni.showToast({
+							            title: res.message,
+							            icon: 'none',
+							            mask: true
+							        });
+							    }
+							
+							    that.queryShareAccount();
+							});
+						} else {
+							deleteFaceShare({
+							    id: that.listItem.id
+							}).then((res) => {
+							    if (res.status) {
+							        uni.showToast({
+							            title: '停止分享成功！',
+							            icon: 'none',
+							            mask: true
+							        });
+							        that.closemoreOptions();
+							    } else {
+							        uni.showToast({
+							            title: res.message,
+							            icon: 'none',
+							            mask: true
+							        });
+							    }
+							
+							    that.queryShareAccount();
+							});
+						}
+                        
                     } else if (res.cancel) {
                         // console.log('用户点击取消')
                     }
