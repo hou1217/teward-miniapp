@@ -304,7 +304,7 @@ export default {
         }
 
         this.getProtocolSatffElectronicInfo();
-        this.queryShareAccount();
+        // this.queryShareAccount();
     },
     /**
      * 页面相关事件处理函数--监听用户下拉动作
@@ -315,7 +315,7 @@ export default {
         }
 
         this.getProtocolSatffElectronicInfo();
-        this.queryShareAccount();
+        // this.queryShareAccount();
         uni.stopPullDownRefresh();
     },
     /**
@@ -335,7 +335,7 @@ export default {
             }
 
             this.getProtocolSatffElectronicInfo();
-            this.queryShareAccount();
+            // this.queryShareAccount();
         },
 
         // 根据分享人id或者使用人id查询共享账号
@@ -397,7 +397,7 @@ export default {
                                     });
                                 }
 
-                                that.queryShareAccount();
+                                that.getProtocolSatffElectronicInfo();
                             });
                         } else {
                             if (app.globalData.store.getters.grayMap && app.globalData.store.getters.grayMap.miniElectronic) {
@@ -522,23 +522,31 @@ export default {
         // 获取面单账号信息
         getProtocolSatffElectronicInfo: function () {
             let that = this;
+			
                 queryElectronicMini({}).then(function (data) {
                     if (data.status) {
                         let agreementCourierCount = 0;
                         const agreementCourierList = [];
                         const branchAccountList = [];
+						const shareAccountList = []
+						let shareAccountCount = 0
                         let branchAccountCount = 0;
 						if (data.result.sheetInfoResponseList && data.result.sheetInfoResponseList.length > 0) {
 							data.result.sheetInfoResponseList.map(function (item) {
-							    if (item.electronicType === 0) {
-							        agreementCourierCount += 1;
-							        agreementCourierList.push(item);
-							    }
-							
-							    if (item.electronicType === 1) {
-							        branchAccountCount += 1;
-							        branchAccountList.push(item);
-							    }
+								if (item.shareFrom) {
+									shareAccountCount += 1;
+									shareAccountList.push(item)
+								} else {
+									if (item.electronicType === 0) {
+									    agreementCourierCount += 1;
+									    agreementCourierList.push(item);
+									}
+																
+									if (item.electronicType === 1) {
+									    branchAccountCount += 1;
+									    branchAccountList.push(item);
+									}
+								}
 							});
 						}
                         that.setData({
@@ -547,7 +555,9 @@ export default {
                             branchAccountCount: branchAccountCount,
                             agreementCourierCount: agreementCourierCount,
                             agreementCourierList: agreementCourierList,
-                            branchAccountList: branchAccountList
+                            branchAccountList: branchAccountList,
+							shareAccountList: shareAccountList,
+							shareAccountCount: shareAccountCount
                         });
                     }
                 });

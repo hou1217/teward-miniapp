@@ -244,7 +244,7 @@ export default {
 			} else {
 				const info = this.createInfo(e);
 				uni.navigateTo({
-					url: '../common/orderDetail/orderDetail?isOrder=true&info=' + info
+					url: '/pages/common/orderDetail/orderDetail?isOrder=true&info=' + info
 				});
 			}
 		},
@@ -267,7 +267,7 @@ export default {
 			// const index = parseInt(e.currentTarget.dataset.index);
 			// const list = this.list[index];
 			let info = {
-				id: list.id,
+				id: list.orderId,
 				shopId: list.shopId,
 				billCode: list.billCode,
 				expressNo: list.expressNo,
