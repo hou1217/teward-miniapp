@@ -123,10 +123,10 @@ export default {
 			});
 			this.abnormalList.forEach(item => {
 				if (item.deployType === 1) {
-					item.deployValue = this.recSelectDay
+					item.deployValue = this.recSelectDay.toString()
 				}
 				if (item.deployType === 2) {
-					item.deployValue = this.signSelectDay
+					item.deployValue = this.signSelectDay.toString()
 				}
 			})
 			const res = await addOrUpdateAbnormalDeployMini({

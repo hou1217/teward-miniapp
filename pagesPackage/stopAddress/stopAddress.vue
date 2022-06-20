@@ -259,7 +259,7 @@ export default {
 			const params = {
 			    expressCode: this.stopForm.expressNo,
 				expressName: this.stopForm.expressName,
-				multiLineAddress: this.dealWidthBillCodes(this.stopForm.address)
+				multiLineAddress: JSON.stringify(this.dealWidthBillCodes(this.stopForm.address))
 			}
 			uni.showLoading({
 			    title: '加载中...',

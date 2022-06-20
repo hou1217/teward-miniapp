@@ -164,7 +164,8 @@ export default {
         queryShareAccount: function () {
             let params = {
                 shareUserId: app.globalData.store.getters.userId,
-                sheetType: this.accountItem.electronicType
+                sheetCode: this.accountItem.electronicAccount,
+				
             };
             queryShareAccount({
                 shareSheetUseDto: JSON.stringify(params)

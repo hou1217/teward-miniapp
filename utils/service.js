@@ -2357,3 +2357,13 @@ export const getJdOrderData = (param) => {
     pargams.data = param.zBody;
     return invokeAsync(`${param.url}`, pargams);
 };
+// 小程序pc分享面单解绑
+export const deleteFaceShare = (params) => {
+    return invokeAuthenticate(
+        `${baseUrl}/deleteFaceShare`,
+        {
+            data: params
+        },
+        '1'
+    );
+};
