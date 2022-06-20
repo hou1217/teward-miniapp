@@ -129,22 +129,20 @@
 										<view class="courier-column">
 											<view class="courier-column-left">
 												<image v-if="item.type==='cainiao'" class="courier-iamge" src="/pagesPackage/static/image/eface/cainiao@2x.png"></image>
-												<image v-else-if="item.type==='xie' || item.type==='xieShare'" class="courier-iamge" src="/pagesPackage/static/image/eface/xie@2x.png"></image>
-												<image v-else-if="item.type==='pu' || item.type==='puShare'" class="courier-iamge" src="/pagesPackage/static/image/eface/pu@2x.png"></image>
+												<image v-else-if="item.type==='xie'" class="courier-iamge" src="/pagesPackage/static/image/eface/xie@2x.png"></image>
+												<image v-else-if="item.type==='pu'" class="courier-iamge" src="/pagesPackage/static/image/eface/pu@2x.png"></image>
 												<view class="courier-info">
 													<view class="courier-name">
 														<text class="eface-name" v-if="item.type==='pu' || item.type==='cainiao'" >{{item.expressName}}<text v-if="item.siteName">-{{item.siteName}}</text></text>
-														<text class="eface-name" v-else-if="item.type==='xie'" >{{item.staffName}}<text v-if="item.staffSitename">-{{item.staffSitename}}</text></text>
-														<text class="eface-name" v-else-if="item.type==='xieShare' || item.type==='puShare'" >{{item.expressName}}</text>
-														<image class="share-image" v-if="item.shareFlag || item.type==='xieShare' || item.type==='puShare'" src="/pagesPackage/static/image/newOrder/xiang@2x.png"></image>
+														<text class="eface-name" v-if="item.type==='xie'" >{{item.staffName}}<text v-if="item.staffSitename">-{{item.staffSitename}}</text></text>
+														<image class="share-image" v-if="item.shareFrom" src="/pagesPackage/static/image/newOrder/xiang@2x.png"></image>
 													</view>
 													<view class="courier-id" v-if="item.type==='pu'">{{item.companyId}}</view>
-													<view class="courier-id" v-else-if="item.type==='xieShare' || item.type==='puShare'">{{item.shareSheetAccount}}</view>
 													<view class="courier-id" v-else-if="item.type==='xie'">{{item.staffCode}}</view>
 													<view class="courier-id" v-else-if="item.type==='cainiao'">{{item.shopName}}</view>
-													<view class="eface-money" v-if="item.type==='cainiao'">余额：{{item.segmentInfo.sheetAmount}}</view>
-													<view class="eface-money" v-if="item.type==='pu'">余额：{{item.electronicCount}}</view>
-													<view class="eface-money" v-if="item.type==='puShare'">余额：{{item.sheetAmount===null || item.sheetAmount===undefined ? '--' : item.sheetAmount}}</view>
+													<view class="eface-money" v-if="item.shareFrom">余额：{{item.electronicCount===null || item.electronicCount===undefined ? '--' : item.electronicCount}}</view>
+													<view class="eface-money" v-else-if="item.type==='cainiao'">余额：{{item.segmentInfo.sheetAmount}}</view>
+													<view class="eface-money" v-else-if="item.type==='pu'">余额：{{item.electronicCount}}</view>
 												</view>
 											</view>
 											<view class="courier-column-right">
@@ -806,25 +804,25 @@ export default {
 		        title: '加载中',
 		        mask: true
 		    });
-			const shareAccount = await queryShareAccount({
-			    shareSheetUseDto: JSON.stringify({
-					useUserId: app.globalData.store.getters.userId
-				})
-			});
-			let shareFaceList = [];
-            if (shareAccount.status) {
-                shareFaceList = shareAccount.result || [];
-            }
+			// const shareAccount = await queryShareAccount({
+			//     shareSheetUseDto: JSON.stringify({
+			// 		useUserId: app.globalData.store.getters.userId
+			// 	})
+			// });
+			// let shareFaceList = [];
+   //          if (shareAccount.status) {
+   //              shareFaceList = shareAccount.result || [];
+   //          }
 
 		    getUserElectrialInfoMini({}).then((res) => {
 					uni.hideLoading();
 		            if (res.status) {
-						const shareFace =  shareFaceList.filter(item => { return item.sheetType === 1}).map(i => {
-							return {...i, type: 'puShare'}
-						})
-						const courierShare =  shareFaceList.filter(item => { return item.sheetType !== 1}).map(i => {
-							return {...i, type: 'xieShare'}
-						})
+						// const shareFace =  shareFaceList.filter(item => { return item.sheetType === 1}).map(i => {
+						// 	return {...i, type: 'puShare'}
+						// })
+						// const courierShare =  shareFaceList.filter(item => { return item.sheetType !== 1}).map(i => {
+						// 	return {...i, type: 'xieShare'}
+						// })
 						const offlineSheetInfoList = res.result.offlineSheetInfoList.map(item => {
 							return {...item, type: 'pu'}
 						})
@@ -834,8 +832,8 @@ export default {
 						const taoBaoSheetInfoResponse = res.result.taoBaoSheetInfoResponse.taoBaoSheetInfo4PrintVOS.map(item => {
 							return {...item, type: 'cainiao'}
 						})
-		                this.efaceList = [...offlineSheetInfoList, ...shareFace, ...customerProtocolInfos, ...courierShare, ...taoBaoSheetInfoResponse]
-						this.courierList = [...res.result.customerProtocolInfos]
+		                this.efaceList = [...offlineSheetInfoList, ...customerProtocolInfos, ...taoBaoSheetInfoResponse]
+						this.courierList = res.result.customerProtocolInfos.filter(i => { return !i.shareFrom })
 		            } else {
 		                uni.showToast({
 		                    title: res.message,
@@ -1553,15 +1551,15 @@ export default {
 				privacyList: JSON.stringify(privacyList),
 				appreciationParmInfos: JSON.stringify(appreciationList),
 				tbSheetInfo: JSON.stringify(tbSheetInfo),
-				staffCode: eface.type === "xie" ? eface.staffCode : eface.type === "xieShare" ? eface.shareSheetAccount : '',
-				offLineSheetId: eface.type === "pu" ? eface.companyId : eface.type === "cainiao" ? eface.id : eface.type === "puShare" ? eface.shareSheetAccount :'',
-				eOrderType: (eface.type === "pu" || eface.type === "puShare") ? 1 : eface.type === "cainiao" ? 2 : (eface.type === "xie" || eface.type === "xieShare") ? 4 : '',
+				staffCode: eface.type === "xie" ? eface.staffCode : '',
+				offLineSheetId: eface.type === "pu" ? eface.companyId : eface.type === "cainiao" ? eface.id :'',
+				eOrderType: (eface.type === "pu") ? 1 : eface.type === "cainiao" ? 2 : (eface.type === "xie") ? 4 : '',
                 deviceId: app.globalData.store.getters.userLastPrinter.flag == 0 ? null : app.globalData.store.getters.userLastPrinter.deviceId,
                 pFlag: app.globalData.store.getters.userLastPrinter.flag,
                 qrcodeId: app.globalData.store.getters.userLastPrinter.flag == 2 ? app.globalData.store.getters.userLastPrinter.qrcodeId : '',
                 userNickName: app.globalData.store.getters.userName,
                 printerName: app.globalData.store.getters.userLastPrinter.name || app.globalData.store.getters.userLastPrinter.deviceLabel || null,
-                shareId: (eface.type === "xieShare" || eface.type === "puShare") ? eface.id : null,
+                shareId: (eface.shareFrom) ? eface.id : null,
 				version: '4',
 				shareSheetType: eface.shareFrom || ''
             }; // flag为‘0’标识蓝牙打印机，否则为云打印
