@@ -295,17 +295,18 @@ export default {
                 const res = await findWithParamsMini(param);
 
                 if (res.status) {
-                    const total = res.result.deployTypeEntity
+                    // const total = res.result.deployTypeEntity
                     let array = res.list;
                     this.currentTotal[index] = this.currentTotal[index] === -1 ? 0 : this.currentTotal[index];
                     // this.list[index] = this.list[index].concat(res.list);
                     this.currentTotal[index] = this.currentTotal[index] + res.list.length;
                     this.currentPage[index] = res.current;
-                    this.setData({
-                        'tabList[0].count': total.notCollect,
-                        'tabList[1].count': total.notSignin,
-                        'tabList[2].count': total.notDeliveryCount
-                    });
+					this.tabList[index].count = res.total
+                    // this.setData({
+                    //     'tabList[0].count': total.notCollect,
+                    //     'tabList[1].count': total.notSignin,
+                    //     'tabList[2].count': total.notDeliveryCount
+                    // });
                     this.loadOver[index] = this.currentTotal[index] >= this.tabList[index].count ? true : false;
                     this.setData({
                         isEmpty: this.tabList[index].count === 0 ? false : true

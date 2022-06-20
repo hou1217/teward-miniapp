@@ -254,10 +254,10 @@ export default {
             if (res.status) {
                 // var List = 'list[' + index + ']'; //存储当前列表
 
-                const total = res.result.miniTotal;
+                // const total = res.result.miniTotal;
                 this.currentTotal[index] = this.currentTotal[index] === -1 ? 0 : this.currentTotal[index];
                 
-                this.currentTotal[index] = this.currentTotal[index] + res.result.billMiniDtoList.length;
+                this.currentTotal[index] = this.currentTotal[index] + res.list.length;
                 this.currentPage[index] = res.current;
 				this.tabList[index].count = res.total
 				// this.tabList[1].count = total.transTotal
@@ -269,7 +269,7 @@ export default {
                 //     'tabList[2].count': total.signTotal
                 // });
 				this.$nextTick(() => {
-					this.$set(this.list, index, [...this.list[index], ...res.result.billMiniDtoList])
+					this.$set(this.list, index, [...this.list[index], ...res.list])
 					// this.list[index] = [...this.list[index], ...res.result.billMiniDtoList];
 					console.log(this.list[index])
 				})

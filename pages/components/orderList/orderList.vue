@@ -6,11 +6,11 @@
 							<view class="title" v-if="isAllowSelect" :data-index="index" @tap.stop.prevent="selectFunc">
 								<icon class="icon" type="circle" size="15" v-if="!checkedList[index]"></icon>
 								<icon class="icon" type="success" size="15" color="#0f92f4" v-else></icon>
-								<text class="header-left">下单时间：{{ item.orderdate}}</text>
+								<text class="header-left">下单时间：{{ item.orderDate}}</text>
 			<!-- 					<text class="header-right">{{ item.sendMan ? '寄：' + item.sendMan : '' }}</text> -->
 							</view>
 							<view class="title" v-else>
-								<text class="header-left">下单时间：{{ item.orderdate}}</text>
+								<text class="header-left">下单时间：{{ item.orderDate}}</text>
 			<!-- 					<text class="header-right">{{ item.sendMan ? '寄：' + item.sendMan : '' }}</text> -->
 							</view>
 							<view class="x-line"></view>
@@ -59,7 +59,7 @@
 			                    </view>
 							</view>
 							<view class="shopName">店铺名称：{{item.shopName}}</view>
-							<view class="plateFrom">订单来源：{{formatOrder(item.platformId)}}</view>
+							<view class="plateFrom">订单来源：{{item.ordersource === 1 ? '线上订单' : '线下订单'}}</view>
 							<view class="x-line"></view>
 							<view class="orderState">
 								<view class="operationBtn">

@@ -51,7 +51,7 @@
 						<image class="copy-image" @tap="copyPro(item)" src="/pagesPackage/static/image/stopAddress/copy.png"></image>
 					</view>
 					<view class="search-result-address">{{item.detailAddress}}</view>
-					<view class="search-result-reason">原因：<text>{{item.reason}}</text></view>
+					<view class="search-result-reason">原因：<text v-if="item.reason">{{item.reason}}</text></view>
 				</view>
 <!-- 				<view class="search-result-list-column">
 					<view class="search-result-list-column-header">
@@ -257,7 +257,7 @@ export default {
 				return;
 			}
 			const params = {
-			    expressNo: this.stopForm.expressNo,
+			    expressCode: this.stopForm.expressNo,
 				expressName: this.stopForm.expressName,
 				multiLineAddress: this.dealWidthBillCodes(this.stopForm.address)
 			}

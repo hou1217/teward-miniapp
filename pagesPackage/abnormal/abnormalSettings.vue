@@ -94,7 +94,7 @@ export default {
 		// 小程序端异常配置查询
 		getAbnormalDays() {
 			getAbnormalDeploysMini({
-				deployTypes: [1, 2]
+				deployTypes: JSON.stringify([1, 2])
 			}).then(res => {
 				if (!res.status) {
 					uni.showToast({
