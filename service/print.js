@@ -435,7 +435,8 @@ export default {
 							shareId: (eface.shareFrom) ? eface.type === "pu" ? eface.electronicId : eface.id : null,
 							version: '4',
 							shareSheetType: eface.shareFrom || '',
-							takeSiteName: eface.siteName
+							takeSiteName: eface.siteName,
+							takeSiteCode: eface.siteCode
 						}
 					}
 				}

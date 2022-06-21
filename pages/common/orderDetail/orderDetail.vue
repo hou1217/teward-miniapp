@@ -46,7 +46,7 @@
 			<view class="panel flex-align-start" style="border-bottom: none">
 				<view class="eyes">
 					<view class="blod font28 mb10">{{ list.recMan ? list.recMan : '' }} {{ list.recMobile ? list.recMobile : list.recPhone ? list.recPhone : '' }}</view>
-					<view v-if="['Jd', 'Pdd', 'LuBan', 'TaoBao', 'YouZan'].includes(list.platformId)">
+					<view v-if="['Jd', 'Pdd', 'LuBan', 'TaoBao', 'YouZan', 'KuaiShou'].includes(list.platformId)">
 						<image v-if="!decrypt.rec" src="/static/images/icon_bi@2x.png" class="eyes-image" @tap="showInfo('rec')"></image>
 						<image v-else src="/static/images/icon_kai@2x.png" class="eyes-image" @tap="hiddenInfo('rec')"></image>
 					</view>
@@ -54,7 +54,7 @@
 				<view class="mb10">{{ list.recProvince ? list.recProvince : '' }} - {{ list.recCity ? list.recCity : '' }} - {{ list.recCounty ? list.recCounty : '' }}</view>
 				<view class="eyes">
 					<view>{{ list.recAddress ? list.recAddress : '' }}</view>
-					<view v-if="['Jd', 'Pdd', 'LuBan', 'TaoBao', 'YouZan'].includes(list.platformId)">
+					<view v-if="['Jd', 'Pdd', 'LuBan', 'TaoBao', 'YouZan', 'KuaiShou'].includes(list.platformId)">
 						<image v-if="!decrypt.recAddress" src="/static/images/icon_bi@2x.png" class="eyes-image" @tap="showInfo('recAddress')"></image>
 						<image v-else src="/static/images/icon_kai@2x.png" class="eyes-image" @tap="hiddenInfo('recAddress')"></image>
 					</view>
@@ -413,10 +413,10 @@ export default {
 					});
 					return;
 				}
-				this.noDecryptList.recMan = res.result.recMan;
-				this.noDecryptList.recMobile = res.result.recMobile;
-				this.noDecryptList.recPhone = res.result.recPhone;
-				this.noDecryptList.recAddress = res.result.recAddress;
+				this.noDecryptList.recMan = res.result.name;
+				this.noDecryptList.recMobile = res.result.mobile;
+				this.noDecryptList.recPhone = res.result.phone;
+				this.noDecryptList.recAddress = res.result.address;
 				if (type === 'rec') {
 					this.list.recMan = this.noDecryptList.recMan;
 					this.list.recMobile = this.noDecryptList.recMobile;
