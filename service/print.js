@@ -436,7 +436,8 @@ export default {
 							version: '4',
 							shareSheetType: eface.shareFrom || '',
 							takeSiteName: eface.siteName,
-							takeSiteCode: eface.siteCode
+							takeSiteCode: eface.siteCode,
+							payType: (eface.expressNo === 'SF' || eface.expressNo === 'EMS' || eface.expressNo === 'ZJS') ? eface.selectType ? 3 : 1 : 3
 						}
 					}
 				}

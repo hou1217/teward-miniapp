@@ -148,6 +148,12 @@
 												<radio style="transform:scale(0.8)" color="#3B95FA" :value="index" :checked="index === selectEface" @tap="radioChange(index)"/>
 											</view>
 										</view>
+										<view class="increment-info" v-if="index === selectEface && (item.expressNo === 'SF' || item.expressNo === 'EMS' || item.expressNo === 'ZJS')">
+											<view class="increment-info-column">
+												<view class="increment-info-column-left">月结（未勾选时默认其它支付方式，可直接打单）</view>
+												<switch :checked="item.selectType" style="transform:scale(0.8)" color="#3B95FA" @change="event => selectTypeChange(event, item, index)" />
+											</view>
+										</view>
 										<view class="increment-info" v-if="index === selectEface && item.segmentInfo.serviceInfos && item.segmentInfo.serviceInfos.length > 0">
 											<view class="increment-info-title">增值服务<view class="trangle"></view></view>
 											<view class="increment-info-column" v-if="item2.serviceType === 10 ||item2.serviceType === 11 ||item2.serviceType === 0 ||item2.serviceType === 15" v-for="(item2, index2) in item.segmentInfo.serviceInfos" :key="index2">
@@ -906,6 +912,13 @@ export default {
 				}
 			})
 		},
+		selectTypeChange(e, item, index) {
+			this.$nextTick(() => {
+				this.$set(item, 'selectType', e.detail.value)
+				this.efaceList[this.selectEface] = item
+				console.log(this.efaceList[this.selectEface])
+			})
+		},
 		incrementChange(e, item, index) {
 			this.$nextTick(() => {
 				this.$set(item, 'isSelected', e.detail.value)
@@ -1562,7 +1575,8 @@ export default {
 				version: '4',
 				shareSheetType: eface.shareFrom || '',
 				takeSiteName: eface.siteName,
-				takeSiteCode: eface.siteCode
+				takeSiteCode: eface.siteCode,
+				payType: (eface.expressNo === 'SF' || eface.expressNo === 'EMS' || eface.expressNo === 'ZJS') ? eface.selectType ? 3 : 1 : 3
             }; // flag为‘0’标识蓝牙打印机，否则为云打印
             // 如果是云打印，把数据提交给后端，后端返回结果，整个打印流程就结束了
             // 如果是蓝牙打印，前端把打印数据发送给服务端，服务端生成相应的CPCL指令，前端根据指令调用打印机打印

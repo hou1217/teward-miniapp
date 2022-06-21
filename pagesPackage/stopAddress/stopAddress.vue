@@ -334,6 +334,7 @@ export default {
 						} else {
 							this.stopForm.address = `${this.stopForm.address};${res.result}`
 						}
+						this.videoShow = false
 						// this.form.address = res.result;
 					}, 1000)
 					

@@ -65,6 +65,12 @@
 											<radio color="#3B95FA"  style="transform:scale(0.8)" :value="index" :checked="index === selectEface" @tap="radioChange(index)" />
 										</view>
 									</view>
+									<view class="increment-info" v-if="index === selectEface && (item.expressNo === 'SF' || item.expressNo === 'EMS' || item.expressNo === 'ZJS')">
+										<view class="increment-info-column">
+											<view class="increment-info-column-left">月结（未勾选时默认其它支付方式，可直接打单）</view>
+											<switch :checked="item.selectType" style="transform:scale(0.8)" color="#3B95FA" @change="event => selectTypeChange(event, item, index)" />
+										</view>
+									</view>
 									<view class="increment-info" v-if="index === selectEface && item.segmentInfo.serviceInfos && item.segmentInfo.serviceInfos.length > 0">
 										<view class="increment-info-title">增值服务<view class="trangle"></view></view>
 										<view class="increment-list" v-if="list.plateFormID !== '线下订单'">
@@ -725,7 +731,8 @@ export default {
 				version: '4',
 				shareSheetType: eface.shareFrom || '',
 				takeSiteName: eface.siteName,
-				takeSiteCode: eface.siteCode
+				takeSiteCode: eface.siteCode,
+				payType: (eface.expressNo === 'SF' || eface.expressNo === 'EMS' || eface.expressNo === 'ZJS') ? eface.selectType ? 3 : 1 : 3
 			};
 			const res = await getMailNo(param);
 			uni.hideLoading();
@@ -968,6 +975,13 @@ export default {
 					});
 				}
 			});
+		},
+		selectTypeChange(e, item, index) {
+			this.$nextTick(() => {
+				this.$set(item, 'selectType', e.detail.value)
+				this.efaceList[this.selectEface] = item
+				console.log(this.efaceList[this.selectEface])
+			})
 		},
 		incrementChange(e, item, index) {
 			this.$nextTick(() => {

@@ -163,6 +163,9 @@ import {
 	printOrders,
 	selectExceptionBillInfo,
 	decryptByOldIdMini,
+	selectOrderByMasterIdForMiniApp,
+	getJdSignForMiniApp,
+	getJdOrderData,
 	signPddMethodMini,
 	pddReceiverAddress,
 	pddReceiverPhone,
@@ -408,6 +411,7 @@ export default {
 				if (!res.status) {
 					uni.showToast({
 						title: res.message,
+						icon: 'none',
 						mask: true,
 						duration: 1000
 					});
@@ -443,18 +447,19 @@ export default {
 					mask: true
 				});
 				const zbodyContent = {
-					orderId: this.list.id,
+					orderId: this.info.id,
 					shopId: this.list.shopId
 				};
-				if (this.list.id.indexOf('MG')) {
-					const childTidsInfo = await queryChildIds({
-						masterId: this.list.id,
+				if (this.info.id.indexOf('MG')) {
+					const childTidsInfo = await selectOrderByMasterIdForMiniApp({
+						masterId: this.info.id,
 						platformId: 'Jd'
 					});
 					if (!childTidsInfo.status) {
 						uni.hideLoading();
 						uni.showToast({
 							title: childTidsInfo.message,
+							icon: 'none',
 							mask: true,
 							duration: 1000
 						});
@@ -468,13 +473,14 @@ export default {
 				const zBody = [zbodyContent];
 				const getJdSignRes = await getJdSignForMiniApp({
 					method: '/order/getSensitiveData',
-					zBody
+					zBody: JSON.stringify(zBody)
 				});
 
 				if (!getJdSignRes.status) {
 					uni.hideLoading();
 					uni.showToast({
 						title: getJdSignRes.message,
+						icon: 'none',
 						mask: true,
 						duration: 1000
 					});
@@ -484,6 +490,7 @@ export default {
 					uni.hideLoading();
 					uni.showToast({
 						title: '解密失败，请稍后重试',
+						icon: 'none',
 						mask: true,
 						duration: 1000
 					});
@@ -494,21 +501,22 @@ export default {
 					date: getJdSignRes.result.date,
 					nonce: getJdSignRes.result.nonce,
 					Authorization: getJdSignRes.result.authorization,
-					zBody
+					zBody: JSON.stringify(zBody)
 				});
 				uni.hideLoading();
-				if (!(dataRes && dataRes.data && dataRes.data.status)) {
+				if (!(dataRes.status)) {
 					uni.showToast({
 						title: '解密失败，请稍后重试',
+						icon: 'none',
 						mask: true,
 						duration: 1000
 					});
 					return;
 				}
-				this.noDecryptList.recMan = dataRes.data[0].recMan;
-				this.noDecryptList.recMobile = dataRes.data[0].recMobile;
-				this.noDecryptList.recPhone = dataRes.data[0].recPhone;
-				this.noDecryptList.recAddress = dataRes.data[0].recAddress;
+				this.noDecryptList.recMan = dataRes.result[0].recMan;
+				this.noDecryptList.recMobile = dataRes.result[0].recMobile;
+				this.noDecryptList.recPhone = dataRes.result[0].recPhone;
+				this.noDecryptList.recAddress = dataRes.result[0].recAddress;
 				if (type === 'rec') {
 					this.list.recMan = this.noDecryptList.recMan;
 					this.list.recMobile = this.noDecryptList.recMobile;
@@ -546,6 +554,7 @@ export default {
 					if (res.error_msg) {
 						uni.showToast({
 							title: res.error_msg,
+							icon: 'none',
 							mask: true,
 							duration: 1000
 						});
@@ -584,6 +593,7 @@ export default {
 					if (res.error_msg) {
 						uni.showToast({
 							title: res.error_msg,
+							icon: 'none',
 							mask: true,
 							duration: 1000
 						});
