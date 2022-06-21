@@ -2367,3 +2367,13 @@ export const deleteFaceShare = (params) => {
         '1'
     );
 };
+// 小程序pc分享面单备注
+export const updateRemark = (params) => {
+    return invokeAuthenticate(
+        `${baseUrl}/updateRemark`,
+        {
+            data: params
+        },
+        '1'
+    );
+};

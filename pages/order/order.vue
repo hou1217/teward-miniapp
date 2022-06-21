@@ -2,7 +2,7 @@
     <block>
         <!-- order.wxml -->
         <view class="top">
-            <searchTime id="searchTime" ref="searchTimeRef" :search="true" :time="true" :circle="circle" :normal="normal" @timeRange="timeRangeEvent" @searchValue="searchEvent"></searchTime>
+            <searchTime id="searchTime" ref="searchTimeRef" :normal="normal" :search="true" :time="true" :circle="circle" :normal="normal" @timeRange="timeRangeEvent" @searchValue="searchEvent"></searchTime>
             <view class="tab">
                 <block v-for="(item, index) in tabList" :key="index">
                     <view :class="'tab-title ' + (current === index ? 'tab-title-curr' : '')" v-if="index !== 3" :id="index" @tap.stop.prevent="titleFunc">
@@ -64,7 +64,7 @@ export default {
             arrow: '/static/pages/images/arrow-b.png',
             print: '/static/pages/images/print.png',
             circle: '/static/pages/images/info_circle.png',
-            normal: '输入运单号/订单号/收件人/手机号查询',
+            normal: '请输入单号',
             isTime: false,
             isPrint: false,
             current: 0,

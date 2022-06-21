@@ -73,7 +73,7 @@
 import iPopup from '@/components/popup/index';
 import vanPopup from '../../../../components/popup/index';
 // pages/center/page/shareFaceAccount/shareFaceAccount.js
-import { generateSheetshareCode, queryShareAccount, base64src, deleteShareAccount, updateShareUseUserRemark, setBuriedPoint, deleteFaceShare } from '../../../../utils/service.js';
+import { generateSheetshareCode, queryShareAccount, base64src, deleteShareAccount, updateShareUseUserRemark, setBuriedPoint, deleteFaceShare, updateRemark } from '../../../../utils/service.js';
 const app = getApp()
 export default {
     components: {
@@ -210,29 +210,52 @@ export default {
                 });
                 return;
             }
-
-            updateShareUseUserRemark({
-                shareSheetUseDto: JSON.stringify({
-                    id: this.listItem.id,
-                    useRemark: this.useRemark
-                })
-            }).then((res) => {
-                if (res.status) {
-                    uni.showToast({
-                        title: '修改备注成功',
-                        icon: 'none',
-                        mask: true
-                    });
-                    this.handleUseRemarVisible();
-                    this.queryShareAccount();
-                } else {
-                    uni.showToast({
-                        title: res.message,
-                        icon: 'none',
-                        mask: true
-                    });
-                }
-            });
+			if (this.listItem.shareFrom === 2) {
+				updateShareUseUserRemark({
+				    shareSheetUseDto: JSON.stringify({
+				        id: this.listItem.id,
+				        useRemark: this.useRemark
+				    })
+				}).then((res) => {
+				    if (res.status) {
+				        uni.showToast({
+				            title: '修改备注成功',
+				            icon: 'none',
+				            mask: true
+				        });
+				        this.handleUseRemarVisible();
+				        this.queryShareAccount();
+				    } else {
+				        uni.showToast({
+				            title: res.message,
+				            icon: 'none',
+				            mask: true
+				        });
+				    }
+				});
+			} else {
+				updateRemark({
+				    id: this.listItem.id,
+				    remark: this.useRemark
+				}).then((res) => {
+				    if (res.status) {
+				        uni.showToast({
+				            title: '修改备注成功',
+				            icon: 'none',
+				            mask: true
+				        });
+				        this.handleUseRemarVisible();
+				        this.queryShareAccount();
+				    } else {
+				        uni.showToast({
+				            title: res.message,
+				            icon: 'none',
+				            mask: true
+				        });
+				    }
+				});
+			}
+            
         },
 
         // 移除共享账号

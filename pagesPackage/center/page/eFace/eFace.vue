@@ -219,7 +219,7 @@ export default {
 				if (list.expressNo === 'SF') {
 					showToast('请输入顺丰月结号', this.circle);
 					return;
-				} else if (list.expressNo === 'ZMS') {
+				} else if (list.expressNo === 'ZJS') {
 					showToast('请输入EMS大客户号', this.circle);
 					return;
 				} else {
@@ -235,7 +235,7 @@ export default {
 			    showToast('请输入合作网点', this.circle);
 			    return;
 			}
-			if ((list.expressNo !== 'SF' && list.expressNo !== 'ZMS' && list.expressNo !== 'EMS') && !list.interSecrest) {
+			if ((list.expressNo !== 'SF' && list.expressNo !== 'ZJS' && list.expressNo !== 'EMS') && !list.interSecrest) {
 			    showToast('请输入账号密码', this.circle);
 			    return;
 			}

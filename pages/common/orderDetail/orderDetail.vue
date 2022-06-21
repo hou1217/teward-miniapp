@@ -66,7 +66,7 @@
 			<block v-for="(item, index) in goods" :key="index">
 				<view class="mb10" style="display: flex;align-items: flex-start;width: 100%;">
 					<view style="width: 50%;display: flex;align-items: center;">
-						<view class="text-gray" style="width: 120rpx;">内容品名：</view>
+						<view class="text-gray" style="width: 140rpx;">内容品名：</view>
 						<view space="ensp" style="flex: 1;word-break: break-all;">{{ item.title ? item.title : '' }}</view>
 					</view>
 					<view style="width: 50%;display: flex;align-items: center;">
