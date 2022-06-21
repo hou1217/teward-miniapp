@@ -1560,7 +1560,8 @@ export default {
                 printerName: app.globalData.store.getters.userLastPrinter.name || app.globalData.store.getters.userLastPrinter.deviceLabel || null,
                 shareId: (eface.shareFrom) ? eface.type === "pu" ? eface.electronicId : eface.id : null,
 				version: '4',
-				shareSheetType: eface.shareFrom || ''
+				shareSheetType: eface.shareFrom || '',
+				takeSiteName: eface.siteName
             }; // flag为‘0’标识蓝牙打印机，否则为云打印
             // 如果是云打印，把数据提交给后端，后端返回结果，整个打印流程就结束了
             // 如果是蓝牙打印，前端把打印数据发送给服务端，服务端生成相应的CPCL指令，前端根据指令调用打印机打印

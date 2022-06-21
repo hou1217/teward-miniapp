@@ -434,7 +434,8 @@ export default {
 							printerName: app.globalData.store.getters.userLastPrinter.name || app.globalData.store.getters.userLastPrinter.deviceLabel || null,
 							shareId: (eface.shareFrom) ? eface.type === "pu" ? eface.electronicId : eface.id : null,
 							version: '4',
-							shareSheetType: eface.shareFrom || ''
+							shareSheetType: eface.shareFrom || '',
+							takeSiteName: eface.siteName
 						}
 					}
 				}

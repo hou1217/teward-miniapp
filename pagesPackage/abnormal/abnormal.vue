@@ -1,7 +1,7 @@
 <template>
     <block>
         <view class="top">
-            <searchTime id="searchTimeRef" ref="searchTimeRef" :normal="normal" :search="true" :time="true" :circle="circle" :normal="normal" @timeRange="timeRangeEvent" @searchValue="searchEvent"></searchTime>
+            <searchTime id="searchTimeRef" ref="searchTimeRef" :search="true" :time="true" :circle="circle" :normal="normal" @timeRange="timeRangeEvent" @searchValue="searchEvent"></searchTime>
             <view class="tab">
                 <block v-for="(item, index) in tabList" :key="index">
                     <view :class="'tab-title ' + (current === index ? 'tab-title-curr' : '')" :id="index" @tap.stop.prevent="titleFunc">
