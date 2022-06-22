@@ -6,7 +6,7 @@
 				<view class="search-address-text">{{ address ? address : '按省市区筛选' }}</view>
 				<image src="/pagesPackage/static/image/stopAddress/dropdown.png" class="dropdown-image"></image>
 			</view>
-			<view class="download" @tap="download" v-if="address">
+			<view class="download" @tap="download" v-if="address && resultList && resultList.length > 0">
 				<image src="/pagesPackage/static/image/stopAddress/download.png" class="download-image"></image>
 				<view class="dowload-text">导出</view>
 			</view>
@@ -181,44 +181,7 @@ export default {
 			address: '',
 			regionText: '',
 			companyIndex: null,
-			allList: [
-				{
-					province: '北京',
-					city: '北京市',
-					county: '东城区',
-					street: '北新桥街道',
-					expressName: '中通快递',
-					arriveFlagStr: '不可达',
-					reason: '政府管制暂停服务'
-				},
-				{
-					province: '北京',
-					city: '北京市',
-					county: '东城区',
-					street: '北新桥街道',
-					expressName: '中通快递',
-					arriveFlagStr: '不可达',
-					reason: '政府管制暂停服务'
-				},
-				{
-					province: '北京',
-					city: '北京市',
-					county: '东城区',
-					street: '北新桥街道',
-					expressName: '中通快递',
-					arriveFlagStr: '不可达',
-					reason: '政府管制暂停服务12312312312'
-				},
-				{
-					province: '上海',
-					city: '上海市',
-					county: '普陀区',
-					street: '北新桥街道',
-					expressName: '中通快递',
-					arriveFlagStr: '不可达',
-					reason: '政府管制暂停服务'
-				}
-			],
+			allList: [],
 			resultList: []
 		};
 	},
@@ -233,7 +196,12 @@ export default {
 	},
 	methods: {
 		getList() {
+			uni.showLoading({
+			    title: '加载中...',
+			    mask: true
+			});
 			cannotArriveListMini({}).then(res => {
+				uni.hideLoading()
 				if (res.status) {
 					this.allList = res.result.stopList
 					this.resultList = res.result.stopList
@@ -292,7 +260,7 @@ export default {
 							ctx.rotate((-25 * Math.PI) / 180);
 				
 							//这部分是水印的大小位置和数量
-							let horizontal = 200;
+							let horizontal = 350;
 							let vertical = 200;
 							let fonstsize = width / 30;
 							for (let i = 0; i < 2; i++) {

@@ -21,6 +21,7 @@
 				type="text"
 				style="height: 320rpx !important;"
 			/>
+			<image v-if="stopForm.address" src="/pagesPackage/static/image/stopAddress/clear.png" class="clear-address" @tap="clearAddress"></image>
 			<view class="func-list">
 				<view class="func-column" @tap="getRegionData">
 					<image class="func-image" src="/pagesPackage/static/image/stopAddress/address.png"></image>
@@ -179,10 +180,13 @@ export default {
 		let currPage = pages[pages.length-1];
 		if(currPage.data.stopForm.address == undefined || currPage.data.stopForm.address == ''){
 		}else{
-			this.stopForm.address = { ...currPage.data.stopForm.address }
+			this.stopForm.address = currPage.data.stopForm.address
 		}
 	},
 	methods: {
+		clearAddress() {
+			this.stopForm.address = ''
+		},
 		showVideo() {
 			const that = this
 			uni.getSetting({
@@ -269,12 +273,19 @@ export default {
 			uni.hideLoading()
 			console.log(res)
 			      if (res.status) {
+					  uni.showToast({
+					      title: res.message,
+					      mask: true,
+						  icon: 'none',
+					      duration: 1000
+					  });
 					this.showResult = true
 					this.resultList = res.result
 			      } else {
 			        uni.showToast({
 			            title: res.message,
 			            mask: true,
+						icon: 'none',
 			            duration: 1000
 			        });
 			      }
@@ -676,11 +687,19 @@ export default {
 	.address-detail {
 		padding: 0 20rpx;
 		position: relative;
+		.clear-address {
+			position: absolute;
+			z-index: 99;
+			top: 20rpx;
+			right: 40rpx;
+			width: 40rpx;
+			height: 40rpx;
+		}
 		.address-input {
 			width: 646rpx;
 			border-radius: 8rpx;
 			background-color: #fff;
-			padding: 24rpx 32rpx 80rpx 32rpx;
+			padding: 24rpx 60rpx 80rpx 32rpx;
 		}
 		.func-list {
 			position: absolute;
