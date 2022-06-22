@@ -6,7 +6,7 @@
 				<view class="search-address-text">{{ address ? address : '按省市区筛选' }}</view>
 				<image src="/pagesPackage/static/image/stopAddress/dropdown.png" class="dropdown-image"></image>
 			</view>
-			<view class="download" @tap="download">
+			<view class="download" @tap="download" v-if="address">
 				<image src="/pagesPackage/static/image/stopAddress/download.png" class="download-image"></image>
 				<view class="dowload-text">导出</view>
 			</view>

@@ -756,8 +756,7 @@ export default {
             const index = e.detail.index;
             const todo = this.advancedToolsList[index];
             const { url, guideUrl, oldKey, eventId } = todo;
-            app.mtj.trackEvent(eventId);
-
+			app.mtj.trackEvent(eventId);
             if (!url) {
                 return;
             } // 如果没有显示过功能指引需要先显示功能指引
@@ -783,7 +782,9 @@ export default {
             const index = e.detail.index;
             const todo = this.otherToolsList[index];
             const { url, eventId } = todo;
-            app.mtj.trackEvent(eventId);
+            if (eventId !== "stop_Address") {
+            	app.mtj.trackEvent(eventId);
+            }
             uni.navigateTo({
                 url: url
             });
