@@ -581,7 +581,7 @@ export default {
 }
 .num {
     font-size: 56rpx;
-    color: #666;
+    color: #3B95FA;
     margin-top: 15rpx;
 }
 .set-tips {

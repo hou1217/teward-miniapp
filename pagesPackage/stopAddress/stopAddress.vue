@@ -156,12 +156,12 @@ export default {
 			companyList: list,
 			placeholderText: '请输入合作网点提供的面单账号',
 			stopForm: {
-				expressNo: '',
-				expressName: '',
+				expressNo: 'ZTO',
+				expressName: '中通快递',
 				address: ''
 			},
 			regionText: '',
-			companyIndex: null,
+			companyIndex: 0,
 			showResult: false,
 			resultList: [],
 			videoShow: false,

@@ -566,10 +566,10 @@ export default {
 			const serviceInfos = this.efaceList[this.selectEface].segmentInfo ? this.efaceList[this.selectEface].segmentInfo.serviceInfos || [] : []
 			const selectedService = serviceInfos.filter(i => { return i.isSelected }).map(j => j.serviceType)
 			console.log(selectedService)
-			if (selectedService.includes(10) && selectedService.includes(11)) {
+			if ((selectedService.includes(10) && selectedService.includes(11)) || (selectedService.includes(0) && selectedService.includes(11)) || (selectedService.includes(10) && selectedService.includes(0))) {
 				uni.showModal({
 					title: '提示',
-					content: '标快和特快互斥，只能选择一种增值进行打印',
+					content: '尊享，标快和特快互斥，只能选择一种增值进行打印',
 					confirmText: '我知道了',
 					showCancel: false,
 					confirmColor: '#3B95FA',
@@ -596,10 +596,10 @@ export default {
 			const serviceInfos = this.efaceList[this.selectEface].segmentInfo ? this.efaceList[this.selectEface].segmentInfo.serviceInfos || [] : []
 			const selectedService = serviceInfos.filter(i => { return i.isSelected }).map(j => j.serviceType)
 			console.log(selectedService)
-			if (selectedService.includes(10) && selectedService.includes(11)) {
+			if ((selectedService.includes(10) && selectedService.includes(11)) || (selectedService.includes(0) && selectedService.includes(11)) || (selectedService.includes(10) && selectedService.includes(0))) {
 				uni.showModal({
 					title: '提示',
-					content: '标快和特快互斥，只能选择一种增值进行打印',
+					content: '尊享，标快和特快互斥，只能选择一种增值进行打印',
 					confirmText: '我知道了',
 					showCancel: false,
 					confirmColor: '#3B95FA',
@@ -960,10 +960,10 @@ export default {
 				this.courierList[this.selectCourier].segmentInfo.serviceInfos[index] = item;
 				const selectedService = this.courierList[this.selectCourier].segmentInfo.serviceInfos.filter(i => { return i.isSelected }).map(j => j.serviceType)
 				console.log(selectedService)
-				if (selectedService.includes(10) && selectedService.includes(11)) {
+				if ((selectedService.includes(10) && selectedService.includes(11)) || (selectedService.includes(0) && selectedService.includes(11)) || (selectedService.includes(10) && selectedService.includes(0))) {
 					uni.showModal({
 						title: '提示',
-						content: '标快和特快互斥，只能选择一种增值进行打印',
+						content: '尊享，标快和特快互斥，只能选择一种增值进行打印',
 						confirmText: '我知道了',
 						showCancel: false,
 						confirmColor: '#3B95FA',
@@ -990,10 +990,10 @@ export default {
 				console.log(this.efaceList[this.selectEface].segmentInfo.serviceInfos)
 				const selectedService = this.efaceList[this.selectEface].segmentInfo.serviceInfos.filter(i => { return i.isSelected }).map(j => j.serviceType)
 				console.log(selectedService)
-				if (selectedService.includes(10) && selectedService.includes(11)) {
+				if ((selectedService.includes(10) && selectedService.includes(11)) || (selectedService.includes(0) && selectedService.includes(11)) || (selectedService.includes(10) && selectedService.includes(0))) {
 					uni.showModal({
 						title: '提示',
-						content: '标快和特快互斥，只能选择一种增值进行打印',
+						content: '尊享，标快和特快互斥，只能选择一种增值进行打印',
 						confirmText: '我知道了',
 						showCancel: false,
 						confirmColor: '#3B95FA',
