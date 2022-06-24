@@ -148,7 +148,7 @@
 												<radio style="transform:scale(0.8)" color="#3B95FA" :value="index" :checked="index === selectEface" @tap="radioChange(index)"/>
 											</view>
 										</view>
-										<view class="increment-info" v-if="index === selectEface && (item.expressNo === 'SF' || item.expressNo === 'EMS' || item.expressNo === 'ZJS')">
+										<view class="increment-info" v-if="index === selectEface && (item.expressNo === 'SF')">
 											<view class="increment-info-column">
 												<view class="increment-info-column-left">月结（未勾选时默认其它支付方式，可直接打单）</view>
 												<switch :checked="item.selectType" style="transform:scale(0.8)" color="#3B95FA" @change="event => selectTypeChange(event, item, index)" />
