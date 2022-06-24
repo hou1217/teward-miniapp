@@ -288,7 +288,13 @@ export default {
 										// 注意此时的地址是加了水印的图片地址（直接url输入浏览器也可以查看包含水印）
 										console.log('123:', res.tempFilePath);
 										this.imgSrc = res.tempFilePath;
+										
 										this.$refs.xWxmlToCanvas.saveImageToPhotosAlbum(res.tempFilePath)
+										uni.showToast({
+											title: '导出成功',
+											icon: 'success',
+											duration: 2000
+										});
 									}
 								}, this);
 								}, 500)
@@ -517,12 +523,13 @@ export default {
 			.dowload-text {
 				color: #666666;
 				font-size: 28rpx;
+				padding-left: 10rpx;
 			}
 		}
 		.search-address {
 			display: flex;
 			align-items: center;
-			padding: 12rpx 20rpx;
+			padding: 12rpx 10rpx 12rpx 20rpx;
 			border-radius: 8rpx;
 			border: 1rpx solid #dbdcdd;
 			.search-address-text {

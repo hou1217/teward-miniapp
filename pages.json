@@ -710,7 +710,7 @@
 		{
 			"path": "center/page/bugSheetHistory/bugSheetHistory",
 			"style": {
-				"navigationBarBackgroundColor": "#F2F4F7",
+				"navigationBarBackgroundColor": "#3b95fa",
 				"navigationBarTextStyle": "black",
 				"navigationBarTitleText": "充值记录"
 			}
@@ -719,7 +719,7 @@
 			"path": "center/page/buySheet/buySheet",
 			"style": {
 				"enablePullDownRefresh": false,
-				"navigationBarBackgroundColor": "#F2F4F7",
+				"navigationBarBackgroundColor": "#3b95fa",
 				"navigationBarTextStyle": "black",
 				"navigationBarTitleText": "购买面单"
 			}

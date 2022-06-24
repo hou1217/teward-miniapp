@@ -25,7 +25,7 @@
                         />
                         <!-- <picker bindchange="sheetListChange" bindtap="findSite" range="{{sheetList}}" range-key="label"> -->
                         <view class="sheet-select" @tap="getSheetList">
-                            <input class="input-cell sheet-input" :value="formData.sheetLabel" disabled :placeholder="formConfig.sheetValuePlaceholder" />
+                            <input class="input-cell" :value="formData.sheetLabel" disabled :placeholder="formConfig.sheetValuePlaceholder" />
                            <image class="nomal-right-arrow" src="/static/pages/images/right-arrow.png" />
                         </view>
                         <!-- </picker> -->
@@ -1039,7 +1039,7 @@ export default {
     color: #333;
 }
 .input-cell {
-    padding: 0.4rem;
+    padding: 34rpx 0;
     border-bottom: 2rpx solid rgba(0, 0, 0, 0.1);
     font-size: 28rpx;
 }
@@ -1151,7 +1151,7 @@ export default {
     justify-content: space-between;
 }
 .sheetSelectList text {
-    width: 4rem;
+    width: 140rpx;
     padding: 0.4rem 0;
     font-size: 28rpx;
     color: #333333;
@@ -1164,8 +1164,8 @@ export default {
     color: #fff;
 }
 .sheetSelectList text.disabled {
-    background: #ccc;
-    color: #fff;
+    // background: #ccc;
+    // color: #fff;
 }
 .buy-zone {
     position: relative;

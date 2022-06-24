@@ -37,24 +37,25 @@
 				</view>
 			</view>
 		</view>
-		<view class="search-btn-area">
-			<button type="primary" class="search-btn" @tap="searchSop">查询</button>
-		</view>
+		<view class="search-btn-area"><button type="primary" class="search-btn" @tap="searchSop">查询</button></view>
 		<view class="search-result" v-if="showResult">
-			<view class="search-result-title">
-				查询结果
-			</view>
+			<view class="search-result-title">查询结果</view>
 			<view class="search-result-list">
 				<view class="search-result-list-column" v-for="(item, index) in resultList" :key="index">
 					<view class="search-result-list-column-header">
-						<view class="search-result-status">{{item.arriveFlag === 0 ? '查询失败' : item.arriveFlag === 1 ? '可达' : item.arriveFlag === 2 ? '不可达' : ''}}</view>
-						<view class="search-result-pro">{{ item.province }}{{ item.city }}{{ item.county }}</view>
+						<view class="search-result-status" :class="item.arriveFlag === 1 ? 'arrive' : ''">
+							{{ item.arriveFlag === 0 ? '查询失败' : item.arriveFlag === 1 ? '可达' : item.arriveFlag === 2 ? '不可达' : '' }}
+						</view>
+						<view class="search-result-pro">详细地址：{{ item.province }}{{ item.city }}{{ item.county }}</view>
 						<image class="copy-image" @tap="copyPro(item)" src="/pagesPackage/static/image/stopAddress/copy.png"></image>
 					</view>
-					<view class="search-result-address">{{item.detailAddress}}</view>
-					<view class="search-result-reason">原因：<text v-if="item.reason">{{item.reason}}</text></view>
+					<view class="search-result-address">{{ item.detailAddress }}</view>
+					<view class="search-result-reason">
+						原因：
+						<text v-if="item.reason">{{ item.reason }}</text>
+					</view>
 				</view>
-<!-- 				<view class="search-result-list-column">
+				<!-- 				<view class="search-result-list-column">
 					<view class="search-result-list-column-header">
 						<view class="search-result-status">不可达</view>
 						<view class="search-result-pro">上海上海市青浦区</view>
@@ -75,52 +76,53 @@
 		<!-- 省-市-区选择弹框 -->
 		<region ref="regionRef" :region-txt="regionText" @confirmDate="confirmRegion" @cancel="cancelRegion"></region>
 		<!-- 打印确认弹框 -->
-		<van-popup borderStyle='border-radius: 22rpx 22rpx 0 0' :show="videoShow" position="bottom" @close="closeVideoShow" @touchmove.native.stop.prevent="catchtouchmove" custom-class="explain-popup-root">
+		<van-popup
+			borderStyle="border-radius: 22rpx 22rpx 0 0"
+			:show="videoShow"
+			position="bottom"
+			@close="closeVideoShow"
+			@touchmove.native.stop.prevent="catchtouchmove"
+			custom-class="explain-popup-root"
+		>
 			<view class="video-pop">
 				<view class="title">语音识别</view>
 				<view class="content-wrap">
-				  <view v-if="step === 1" class="say-wrap">
-				    <view class="icon-wrap">
-				      <view class="progress-wrap">
-				        <view class="icon-address-lines"></view>
-				      </view>
-				    </view>
-				    <view class="text">请依次说出姓名、手机号、省市区详细地址信息</view>
-				    <view class="text text2">单条语音最长支持60s</view>
-				  </view>
-				  <view v-if="step === 2" class="say-wrap">
-				    <view class="icon-wrap">
-				      <view class="progress-wrap">
-				        <view class="progress"></view>
-				        <view class="icon-address-lines"></view>
-				      </view>
-				    </view>
-				    <view class="text">请依次说出姓名、手机号、省市区详细地址信息</view>
-				    <view class="text text2">单条语音最长支持60s</view>
-				  </view>
-				  <view v-if="step === 3" class="analysising-wrap">
-				    <view class="icon-wrap">
-				      <view class="progress-wrap">
-				        <view class="progress"></view>
-				        <view class="icon-address-cloud"></view>
-				      </view>
-				    </view>
-				    <view class="text">正在解析中</view>
-				  </view>
-				  <view v-if="step === 4" class="success-wrap">
-				    <view class="icon-wrap">
-				      <view class="icon-success"></view>
-				    </view>
-				    <view class="text">解析成功</view>
-				  </view>
-				  <view v-if="step === 5" class="error-wrap">
-				    <view class="icon-wrap">
-				      <view class="icon-error"></view>
-				    </view>
-				    <view class="text">声音过于神秘，解析失败了</view>
-				  </view>
+					<view v-if="step === 1" class="say-wrap">
+						<view class="icon-wrap">
+							<view class="progress-wrap"><view class="icon-address-lines"></view></view>
+						</view>
+						<view class="text">请依次说出姓名、手机号、省市区详细地址信息</view>
+						<view class="text text2">单条语音最长支持60s</view>
+					</view>
+					<view v-if="step === 2" class="say-wrap">
+						<view class="icon-wrap">
+				 		<view class="progress-wrap">
+								<view class="progress"></view>
+								<view class="icon-address-lines"></view>
+							</view>
+						</view>
+						<view class="text">请依次说出姓名、手机号、省市区详细地址信息</view>
+						<view class="text text2">单条语音最长支持60s</view>
+					</view>
+					<view v-if="step === 3" class="analysising-wrap">
+						<view class="icon-wrap">
+							<view class="progress-wrap">
+								<view class="progress"></view>
+								<view class="icon-address-cloud"></view>
+							</view>
+						</view>
+						<view class="text">正在解析中</view>
+					</view>
+					<view v-if="step === 4" class="success-wrap">
+						<view class="icon-wrap"><view class="icon-success"></view></view>
+						<view class="text">解析成功</view>
+					</view>
+					<view v-if="step === 5" class="error-wrap">
+						<view class="icon-wrap"><view class="icon-error"></view></view>
+				 	<view class="text">声音过于神秘，解析失败了</view>
+					</view>
 				</view>
-<!-- 				<view class="circle">
+				<!-- 				<view class="circle">
 					<circle-progress ref="circleRef"></circle-progress>
 				</view>
 				<view class="tips1">请依此说出省、市、区和详细地址信息</view>
@@ -132,7 +134,6 @@
 				</view>
 			</view>
 		</van-popup>
-		
 	</view>
 </template>
 
@@ -166,134 +167,138 @@ export default {
 			resultList: [],
 			videoShow: false,
 			timer: null,
-			time: 0,
+			time: 0
 		};
 	},
 	/**
 	 * 生命周期函数--监听页面加载
-	 */ 
+	 */
+
 	onLoad: function(options) {
-		this.initRecord()
+		this.initRecord();
 	},
-	onShow:function(){
+	onShow: function() {
 		let pages = getCurrentPages();
-		let currPage = pages[pages.length-1];
-		if(currPage.data.stopForm.address == undefined || currPage.data.stopForm.address == ''){
-		}else{
-			this.stopForm.address = currPage.data.stopForm.address
+		let currPage = pages[pages.length - 1];
+		if (currPage.data.stopForm.address == undefined || currPage.data.stopForm.address == '') {
+		} else {
+			this.stopForm.address = currPage.data.stopForm.address;
 		}
 	},
 	methods: {
 		clearAddress() {
-			this.stopForm.address = ''
+			this.stopForm.address = '';
 		},
 		showVideo() {
-			const that = this
+			const that = this;
 			uni.getSetting({
 				success(res) {
 					if (!res.authSetting['scope.record']) {
 						uni.authorize({
-						    scope: 'scope.record',
-						    success() {
-						        that.videoShow = true
-						        clearInterval(that.timer)
-						        that.step = 1
-						        that.time = 0
-						    },
+							scope: 'scope.record',
+							success() {
+								that.videoShow = true;
+								clearInterval(that.timer);
+								that.step = 1;
+								that.time = 0;
+							},
 							fail(err) {
 								setTimeout(() => {
 									uni.openSetting({
-									  success(res) {
-									    console.log(res.authSetting)
-										 res.authSetting['scope.record'] = true
-										 that.videoShow = true
-										 clearInterval(that.timer)
-										 that.step = 1
-										 that.time = 0
-									  }
+										success(res) {
+											console.log(res.authSetting);
+											res.authSetting['scope.record'] = true;
+											that.videoShow = true;
+											clearInterval(that.timer);
+										 that.step = 1;
+											that.time = 0;
+										}
 									});
-								}, 1000)
-								
+								}, 1000);
 							}
-						})
+						});
 					} else {
-						that.videoShow = true
-						clearInterval(that.timer)
-						that.step = 1
-						that.time = 0
+						that.videoShow = true;
+						clearInterval(that.timer);
+						that.step = 1;
+						that.time = 0;
 					}
 				}
-			})
-			
+			});
 		},
 		closeVideoShow() {
-			this.videoShow = false
+			this.videoShow = false;
 		},
 		// 阻止滑动
 		catchtouchmove: function() {
 			return;
 		},
 		copyPro(item) {
-			const value = `${item.province}${item.city}${item.county}`
-			utils.copyValue(value)
-		    console.log('占位：函数 copyValue 未声明');
+			const value = `快递公司：${item.expressName}\n省市区：${item.province}${item.city}${item.county}\n详细地址：${item.detailAddress}\n可达情况：${
+				item.arriveFlag === 0 ? '查询失败' : item.arriveFlag === 1 ? '可达' : item.arriveFlag === 2 ? '不可达' : ''
+			}\n原因：${item.reason ? item.reason : ''}`;
+			utils.copyValue(value);
+			console.log('占位：函数 copyValue 未声明');
 		},
 		dealWidthBillCodes(billCodes) {
-		    if (!billCodes.trim().length) return []
-		    const reg = /[;；\n]/g
-		    return billCodes.split(reg).filter(item => item !== '')
+			if (!billCodes.trim().length) return [];
+			const reg = /[;；\n]/g;
+			return billCodes.split(reg).filter(item => item !== '');
 		},
 		async searchSop() {
 			if (!this.stopForm.expressNo) {
 				uni.showToast({
-				    title: '请选择快递公司',
-				    icon: 'none',
-				    duration: 2000
+					title: '请选择快递公司',
+					icon: 'none',
+					duration: 2000
 				});
 				return;
 			}
 			if (!this.stopForm.address) {
 				uni.showToast({
-				    title: '请输入地址信息',
-				    icon: 'none',
-				    duration: 2000
+					title: '请输入地址信息',
+					icon: 'none',
+					duration: 2000
 				});
 				return;
 			}
 			const params = {
-			    expressCode: this.stopForm.expressNo,
+				expressCode: this.stopForm.expressNo,
 				expressName: this.stopForm.expressName,
 				multiLineAddress: JSON.stringify(this.dealWidthBillCodes(this.stopForm.address))
-			}
+			};
 			uni.showLoading({
-			    title: '加载中...',
-			    mask: true
+				title: '加载中...',
+				mask: true
 			});
-			const res = await canArriveMini(params)
-			uni.hideLoading()
-			console.log(res)
-			      if (res.status) {
-					  uni.showToast({
-					      title: res.message,
-					      mask: true,
-						  icon: 'none',
-					      duration: 1000
-					  });
-					this.showResult = true
-					this.resultList = res.result
-			      } else {
-			        uni.showToast({
-			            title: res.message,
-			            mask: true,
+			const res = await canArriveMini(params);
+			uni.hideLoading();
+			console.log(res);
+			if (res.status) {
+				if (res.message) {
+					uni.showToast({
+						title: res.message,
+						mask: true,
 						icon: 'none',
-			            duration: 1000
-			        });
-			      }
+						duration: 1000
+					});
+				}
+
+				this.showResult = true;
+				this.resultList = res.result;
+			} else {
+				uni.showToast({
+					title: res.message,
+					mask: true,
+					icon: 'none',
+					duration: 1000
+				});
+			}
 		},
-		goZtoStop(){
+		goZtoStop() {
 			uni.navigateTo({
 				url: `/pagesPackage/stopAddress/ztoStopAddress`
-			})
+			});
 		},
 		/**
 		 * 语音解析
@@ -304,20 +309,20 @@ export default {
 				lang: 'zh_CN'
 			});
 			this.timer = setInterval(() => {
-				this.time ++
+				this.time++;
 				if (this.time === 60) {
-					clearInterval(this.timer)
-					this.time = 0
-					this.step = 3
+					clearInterval(this.timer);
+					this.time = 0;
+					this.step = 3;
 					manager.stop();
 				}
-			}, 1000)
-			
-			this.step = 2
+			}, 1000);
+
+			this.step = 2;
 		},
 		touchVoiceEnd: function() {
-			clearInterval(this.timer)
-			this.step = 3
+			clearInterval(this.timer);
+			this.step = 3;
 			manager.stop();
 		},
 		/**
@@ -339,20 +344,19 @@ export default {
 				console.log('onStop', res);
 				if (res.result) {
 					setTimeout(() => {
-						this.step = 4
+						this.step = 4;
 						if (!this.stopForm.address) {
-							this.stopForm.address = `${res.result}`
+							this.stopForm.address = `${res.result}`;
 						} else {
-							this.stopForm.address = `${this.stopForm.address};${res.result}`
+							this.stopForm.address = `${this.stopForm.address};${res.result}`;
 						}
-						this.videoShow = false
+						this.videoShow = false;
 						// this.form.address = res.result;
-					}, 1000)
-					
+					}, 1000);
 				} else {
 					setTimeout(() => {
-						this.step = 5
-					}, 1000)
+						this.step = 5;
+					}, 1000);
 				}
 			};
 
@@ -393,8 +397,8 @@ export default {
 		/**
 		 * 选择省市区
 		 */
-		getRegionData: function () {
-		    this.$refs.regionRef.showRegion();
+		getRegionData: function() {
+			this.$refs.regionRef.showRegion();
 		},
 		/**
 		 * 确定省市区选择
@@ -405,9 +409,9 @@ export default {
 			const city = region.cityList[region.regionIndex[1]]['text'];
 			const district = region.districtList[region.regionIndex[2]] ? region.districtList[region.regionIndex[2]]['text'] : '';
 			if (!this.stopForm.address) {
-				this.stopForm.address = `${province}${city}${district}`
+				this.stopForm.address = `${province}${city}${district}`;
 			} else {
-				this.stopForm.address = `${this.stopForm.address};${province}${city}${district}`
+				this.stopForm.address = `${this.stopForm.address};${province}${city}${district}`;
 			}
 			this.$refs.regionRef.hideRegion();
 		},
@@ -427,171 +431,171 @@ export default {
 </script>
 
 <style scoped lang="scss">
-	@keyframes spinning {
-	  0% {
-	    transform: rotate(0);
-	  }
-	
-	  100% {
-	    transform: rotate(360deg);
-	  }
+@keyframes spinning {
+	0% {
+		transform: rotate(0);
 	}
-	.video-pop {
-		.content-wrap {
-		  height: 380rpx;
-		  display: flex;
-		  justify-content: center;
-		  align-items: flex-start;
-		
-		  .icon-wrap {
-		    display: flex;
-		    justify-content: center;
-		    align-items: center;
-		  }
-		
-		  .text {
-		    font-size: 34rpx;
-		    color: #333;
-		    text-align: center;
-		    height: 50rpx;
-		    line-height: 50rpx;
-		  }
-		
-		  .say-wrap {
-		    .progress-wrap {
-		      margin-top: 38rpx;
-			  .icon-address-lines {
-				  width: 60rpx;
-				  height: 60rpx;
-				  background: url('/pagesPackage/static/image/stopAddress/lines.png') center center no-repeat;
-				  background-size: 100% 100%;
-			  }
-		    }
-		
-		    .text {
-		      margin-top: 55rpx;
-		      height: 38rpx;
-		      line-height: 38rpx;
-		      color: #666;
-		      font-size: 24rpx;
-		      text-align: center;
-		
-		      &.text2 {
-		        margin-top: 0;
-		        color: #999;
-		      }
-		    }
-		  }
-		
-		  .analysising-wrap {
-		    .progress-wrap {
-		      margin-top: 38rpx;
-			  .icon-address-cloud {
-				  width: 60rpx;
-				  height: 60rpx;
-				  background: url('/pagesPackage/static/image/stopAddress/cloud.png') center center no-repeat;
-				  background-size: 100% 100%;
-			  }
-		    }
-		
-		    .text {
-		      margin-top: 55rpx;
-		    }
-		  }
-		
-		  .error-wrap {
-		    display: flex;
-		    flex-direction: column;
-		    justify-content: flex-start;
-		    align-items: center;
-		
-		    .icon-error {
-		      width: 200rpx;
-		      height: 140rpx;
-		      background: url(https://fscdn.zto.com/fs21/M00/89/28/CgRRhWHT2-CALVHfAAAhWxzRxOA134.png) center center no-repeat;
-		      background-size: 100% 100%;
-		      margin-top: 60rpx;
-		    }
-		
-		    .text {
-		      margin-top: 70rpx;
-		    }
-		  }
-		
-		  .success-wrap {
-		    display: flex;
-		    flex-direction: column;
-		    justify-content: flex-start;
-		    align-items: center;
-		
-		    .icon-success {
-		      width: 150rpx;
-		      height: 150rpx;
-		      background: url(https://fscdn.zto.com/fs21/M03/B3/11/CgRRhGHT3ACAFwWnAAAPlMB96dk560.png) center center no-repeat;
-		      background-size: 100% 100%;
-		      margin-top: 50rpx;
-		    }
-		
-		    .text {
-		      margin-top: 65rpx;
-		      color: #0279ff;
-		    }
-		  }
-		
-		  .progress-wrap {
-		    background: #f8f8f8;
-		    width: 180rpx;
-		    height: 180rpx;
-		    display: flex;
-		    justify-content: center;
-		    align-items: center;
-		    border-radius: 50%;
-		    position: relative;
-		
-		    .progress {
-		      width: 180rpx;
-		      height: 180rpx;
-		      background: url(https://fscdn.zto.com/fs21/M00/93/33/CgRRhWHT8HuAb7joAAAb0ItUnU0625.png) center center no-repeat;
-		      background-size: 180rpx 180rpx;
-		      position: absolute;
-		      left: 0;
-		      top: 0;
-		      z-index: 100;
-		      transform-origin: center center;
-		      animation: spinning 1s linear infinite;
-		    }
-		  }
+
+	100% {
+		transform: rotate(360deg);
+	}
+}
+.video-pop {
+	.content-wrap {
+		height: 380rpx;
+		display: flex;
+		justify-content: center;
+		align-items: flex-start;
+
+		.icon-wrap {
+			display: flex;
+			justify-content: center;
+			align-items: center;
 		}
-		.title {
-			font-size: 30rpx;
-			color: #000000;
-			padding: 24rpx;
+
+		.text {
+			font-size: 34rpx;
+			color: #333;
 			text-align: center;
+			height: 50rpx;
+			line-height: 50rpx;
 		}
-		.circle {
-			padding: 24rpx;
-			text-align: center;
+
+		.say-wrap {
+			.progress-wrap {
+				margin-top: 38rpx;
+				.icon-address-lines {
+				 width: 60rpx;
+					height: 60rpx;
+					background: url('/pagesPackage/static/image/stopAddress/lines.png') center center no-repeat;
+					background-size: 100% 100%;
+				}
+			}
+
+			.text {
+				margin-top: 55rpx;
+				height: 38rpx;
+				line-height: 38rpx;
+				color: #666;
+				font-size: 24rpx;
+				text-align: center;
+
+				&.text2 {
+					margin-top: 0;
+					color: #999;
+				}
+			}
 		}
-		.tips1 {
-			font-size: 24rpx;
-			font-weight: 600;
-			color: #000000;
-			text-align: center;
+
+		.analysising-wrap {
+			.progress-wrap {
+				margin-top: 38rpx;
+				.icon-address-cloud {
+					width: 60rpx;
+					height: 60rpx;
+					background: url('/pagesPackage/static/image/stopAddress/cloud.png') center center no-repeat;
+					background-size: 100% 100%;
+				}
+			}
+
+			.text {
+				margin-top: 55rpx;
+			}
 		}
-		.tips2 {
-			font-size: 24rpx;
-			color: #999999;
-			padding-top: 20rpx;
-			text-align: center;
+
+		.error-wrap {
+			display: flex;
+			flex-direction: column;
+			justify-content: flex-start;
+			align-items: center;
+
+			.icon-error {
+				width: 200rpx;
+				height: 140rpx;
+				background: url(https://fscdn.zto.com/fs21/M00/89/28/CgRRhWHT2-CALVHfAAAhWxzRxOA134.png) center center no-repeat;
+				background-size: 100% 100%;
+				margin-top: 60rpx;
+			}
+
+			.text {
+				margin-top: 70rpx;
+			}
 		}
-		.bottom {
-			padding: 50rpx 46rpx;
-			.bottom-btn {
-				font-size: 34rpx;
-				border-radius: 8rpx;
+
+		.success-wrap {
+			display: flex;
+			flex-direction: column;
+			justify-content: flex-start;
+			align-items: center;
+
+			.icon-success {
+				width: 150rpx;
+				height: 150rpx;
+				background: url(https://fscdn.zto.com/fs21/M03/B3/11/CgRRhGHT3ACAFwWnAAAPlMB96dk560.png) center center no-repeat;
+				background-size: 100% 100%;
+				margin-top: 50rpx;
+			}
+
+			.text {
+				margin-top: 65rpx;
+				color: #0279ff;
+			}
+		}
+
+		.progress-wrap {
+			background: #f8f8f8;
+			width: 180rpx;
+		 height: 180rpx;
+			display: flex;
+			justify-content: center;
+			align-items: center;
+			border-radius: 50%;
+			position: relative;
+
+			.progress {
+				width: 180rpx;
+				height: 180rpx;
+				background: url(https://fscdn.zto.com/fs21/M00/93/33/CgRRhWHT8HuAb7joAAAb0ItUnU0625.png) center center no-repeat;
+				background-size: 180rpx 180rpx;
+				position: absolute;
+				left: 0;
+				top: 0;
+		 	z-index: 100;
+				transform-origin: center center;
+				animation: spinning 1s linear infinite;
 			}
 		}
 	}
+	.title {
+		font-size: 30rpx;
+		color: #000000;
+		padding: 24rpx;
+		text-align: center;
+	}
+	.circle {
+		padding: 24rpx;
+		text-align: center;
+	}
+	.tips1 {
+		font-size: 24rpx;
+		font-weight: 600;
+		color: #000000;
+		text-align: center;
+	}
+	.tips2 {
+		font-size: 24rpx;
+		color: #999999;
+		padding-top: 20rpx;
+		text-align: center;
+	}
+	.bottom {
+		padding: 50rpx 46rpx;
+		.bottom-btn {
+			font-size: 34rpx;
+			border-radius: 8rpx;
+		}
+	}
+}
 .stop-address {
 	.search-result {
 		.search-result-title {
@@ -627,9 +631,12 @@ export default {
 						padding: 10rpx 0;
 						width: 152rpx;
 						text-align: center;
-						background-color: rgba(250, 81, 81, .1);
+						background-color: rgba(250, 81, 81, 0.1);
 						border-radius: 8rpx;
-						color: #FA5151;
+						color: #fa5151;
+						&.arrive {
+							color: #07c160;
+						}
 					}
 					.search-result-pro {
 						padding: 0 16rpx 0 24rpx;
@@ -651,14 +658,14 @@ export default {
 		bottom: 60rpx;
 		width: 642rpx;
 		padding: 30rpx 34rpx;
-		background-color: rgba(255, 235, 235, .8);
+		background-color: rgba(255, 235, 235, 0.8);
 		border-radius: 100rpx;
 		box-shadow: 0px 4rpx 20rpx 0px rgba(0, 0, 0, 0.14);
 		display: flex;
 		align-items: center;
 		justify-content: space-between;
 		.all-info-right {
-			color: #0792F3;
+			color: #0792f3;
 			font-size: 28rpx;
 		}
 		.all-info-left {
@@ -678,7 +685,7 @@ export default {
 	.search-btn-area {
 		padding: 40rpx 20rpx;
 		.search-btn {
-			background-color: #0792F3;
+			background-color: #0792f3;
 			border-radius: 8rpx;
 			font-size: 34rpx;
 			color: #ffffff;
