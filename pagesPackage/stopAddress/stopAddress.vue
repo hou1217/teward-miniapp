@@ -46,10 +46,10 @@
 						<view class="search-result-status" :class="item.arriveFlag === 1 ? 'arrive' : ''">
 							{{ item.arriveFlag === 0 ? '查询失败' : item.arriveFlag === 1 ? '可达' : item.arriveFlag === 2 ? '不可达' : '' }}
 						</view>
-						<view class="search-result-pro">详细地址：{{ item.province }}{{ item.city }}{{ item.county }}</view>
+						<view class="search-result-pro">{{ item.province }}{{ item.city }}{{ item.county }}</view>
 						<image class="copy-image" @tap="copyPro(item)" src="/pagesPackage/static/image/stopAddress/copy.png"></image>
 					</view>
-					<view class="search-result-address">{{ item.detailAddress }}</view>
+					<view class="search-result-address">详细地址：{{ item.detailAddress }}</view>
 					<view class="search-result-reason">
 						原因：
 						<text v-if="item.reason">{{ item.reason }}</text>
