@@ -36,7 +36,7 @@
             <view class="track_cont">
                 <view class="item">
                     <button @tap.stop.prevent="onAbnormal" class="abnormal_box open_type" id="0">
-                        <view class="til">超时未发货</view>
+                        <view class="til">超时未揽收</view>
                         <view class="sub_til">打印已超过{{noSendSet}}天</view>
                         <view class="num">{{ overTimeNoSendCount }}</view>
                     </button>
@@ -51,7 +51,7 @@
                 <view class="item">
                     <button @tap.stop.prevent="onAbnormal" class="abnormal_box open_type" id="2">
                         <view class="til">拒收(退件)</view>
-                        <view class="sub_til">--</view>
+                        <view class="sub_til"></view>
                         <view class="num">{{ rebackCount }}</view>
                     </button>
                 </view>
@@ -576,6 +576,7 @@ export default {
 }
 .sub_til {
     font-size: 22rpx;
+	min-height: 22rpx;
     color: #999;
     margin-top: 8rpx;
 }

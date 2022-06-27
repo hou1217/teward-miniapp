@@ -838,7 +838,7 @@ export default {
 							return {...item, type: 'cainiao'}
 						})
 		                this.efaceList = [...offlineSheetInfoList, ...customerProtocolInfos, ...taoBaoSheetInfoResponse]
-						this.courierList = res.result.customerProtocolInfos.filter(i => { return !i.shareFrom })
+						this.courierList = [...res.result.customerProtocolInfos.filter(i => { return !i.shareFrom })]
 		            } else {
 		                uni.showToast({
 		                    title: res.message,
@@ -892,8 +892,8 @@ export default {
 		},
 		incrementCourierChange(e, item, index) {
 			this.$nextTick(() => {
-				this.$set(item, 'isSelected', e.detail.value)
-				this.courierList[this.selectCourier].segmentInfo.serviceInfos[index] = item
+				// this.$set(item, 'isSelected', e.detail.value)
+				this.courierList[this.selectCourier].segmentInfo.serviceInfos[index].isSelected = e.detail.value
 				const selectedService = this.courierList[this.selectCourier].segmentInfo.serviceInfos.filter(i => { return i.isSelected }).map(j => j.serviceType)
 				console.log(selectedService)
 				if ((selectedService.includes(10) && selectedService.includes(11)) || (selectedService.includes(0) && selectedService.includes(11)) || (selectedService.includes(10) && selectedService.includes(0))) {
@@ -921,9 +921,10 @@ export default {
 		},
 		incrementChange(e, item, index) {
 			this.$nextTick(() => {
-				this.$set(item, 'isSelected', e.detail.value)
-				this.efaceList[this.selectEface].segmentInfo.serviceInfos[index] = item
+				// this.$set(item, 'isSelected', e.detail.value)
+				this.efaceList[this.selectEface].segmentInfo.serviceInfos[index].isSelected = e.detail.value
 				console.log(this.efaceList[this.selectEface])
+				console.log(this.courierList)
 				const selectedService = this.efaceList[this.selectEface].segmentInfo.serviceInfos.filter(i => { return i.isSelected }).map(j => j.serviceType)
 				console.log(selectedService)
 				if ((selectedService.includes(10) && selectedService.includes(11)) || (selectedService.includes(0) && selectedService.includes(11)) || (selectedService.includes(10) && selectedService.includes(0))) {
@@ -1151,29 +1152,51 @@ export default {
         // 快递员弹窗开关
         handleCourierShow: function () {
             this.closePrintConfig();
-			if (this.courierList.length === 0) {
-				uni.showModal({
-					title: '提示',
-					content: '你还没有与快递员建立协议关系，无法进行【提交给快递员】设置。如何与快递员建立协议关系？',
-					confirmText: '操作指南',
-					cancelColor: '#333333',
-					confirmColor: '#3B95FA',
-				
-					success(res) {
-						if (res.confirm) {
-							uni.navigateTo({
-								url: `/pages/index/page/h5view/h5view?url=${encodeURIComponent(helpUrl)}`
+			uni.showLoading({
+				title: '加载中',
+				mask: true
+			})
+			this.courierList = []
+			getUserElectrialInfoMini({}).then((res) => {
+					uni.hideLoading();
+			        if (res.status) {
+						this.courierList = [...res.result.customerProtocolInfos.filter(i => { return !i.shareFrom })]
+						if (this.courierList.length === 0) {
+							uni.showModal({
+								title: '提示',
+								content: '你还没有与快递员建立协议关系，无法进行【提交给快递员】设置。如何与快递员建立协议关系？',
+								confirmText: '操作指南',
+								cancelColor: '#333333',
+								confirmColor: '#3B95FA',
+							
+								success(res) {
+									if (res.confirm) {
+										uni.navigateTo({
+											url: `/pages/index/page/h5view/h5view?url=${encodeURIComponent(helpUrl)}`
+										});
+									} else if (res.cancel) {
+									}
+								}
 							});
-						} else if (res.cancel) {
+							return false;
+						} else {
+							this.setData({
+							    courierShow: !this.courierShow
+							});
 						}
-					}
-				});
-				return false;
-			} else {
-				this.setData({
-				    courierShow: !this.courierShow
-				});
-			}
+			        } else {
+			            uni.showToast({
+			                title: res.message,
+			                icon: 'none',
+			                mask: true
+			            });
+			        }
+			    })
+			    .catch((err) => {
+					uni.hideLoading();
+			        console.warn('查询协议快递员列表出错', err);
+			    });
+			
         },
 
         // 关闭快递员弹窗
@@ -2240,27 +2263,69 @@ export default {
 				
             }
 			if (title === '提交给快递员打印') {
-				if (this.courierList.length === 0) {
-					uni.showModal({
-						title: '提示',
-						content: '你还没有与快递员建立协议关系，无法进行【提交给快递员】设置。如何与快递员建立协议关系？',
-						confirmText: '操作指南',
-						cancelColor: '#333333',
-						confirmColor: '#3B95FA',
-					
-						success(res) {
-							if (res.confirm) {
-								uni.navigateTo({
-									url: `/pages/index/page/h5view/h5view?url=${encodeURIComponent(helpUrl)}`
+				uni.showLoading({
+					title: '加载中',
+					mask: true
+				})
+				this.courierList = []
+				getUserElectrialInfoMini({}).then((res) => {
+						uni.hideLoading();
+				        if (res.status) {
+							this.courierList = [...res.result.customerProtocolInfos.filter(i => { return !i.shareFrom })]
+							if (this.courierList.length === 0) {
+								uni.showModal({
+									title: '提示',
+									content: '你还没有与快递员建立协议关系，无法进行【提交给快递员】设置。如何与快递员建立协议关系？',
+									confirmText: '操作指南',
+									cancelColor: '#333333',
+									confirmColor: '#3B95FA',
+								
+									success(res) {
+										if (res.confirm) {
+											uni.navigateTo({
+												url: `/pages/index/page/h5view/h5view?url=${encodeURIComponent(helpUrl)}`
+											});
+										} else if (res.cancel) {
+										}
+									}
 								});
-							} else if (res.cancel) {
+								return false;
+							} else {
+								this.courierShow = true
 							}
-						}
-					});
-					return false;
-				} else {
-					this.courierShow = true
-				}
+				        } else {
+				            uni.showToast({
+				                title: res.message,
+				                icon: 'none',
+				                mask: true
+				            });
+				        }
+				    })
+				    .catch((err) => {
+						uni.hideLoading();
+				        console.warn('查询协议快递员列表出错', err);
+				    });
+				// if (this.courierList.length === 0) {
+				// 	uni.showModal({
+				// 		title: '提示',
+				// 		content: '你还没有与快递员建立协议关系，无法进行【提交给快递员】设置。如何与快递员建立协议关系？',
+				// 		confirmText: '操作指南',
+				// 		cancelColor: '#333333',
+				// 		confirmColor: '#3B95FA',
+					
+				// 		success(res) {
+				// 			if (res.confirm) {
+				// 				uni.navigateTo({
+				// 					url: `/pages/index/page/h5view/h5view?url=${encodeURIComponent(helpUrl)}`
+				// 				});
+				// 			} else if (res.cancel) {
+				// 			}
+				// 		}
+				// 	});
+				// 	return false;
+				// } else {
+				// 	this.courierShow = true
+				// }
 			    
 			}
             if (title === '提交给供货商') {

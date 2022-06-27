@@ -636,6 +636,7 @@ export default {
 						color: #fa5151;
 						&.arrive {
 							color: #07c160;
+							background-color: rgba(7, 193, 96, 1);
 						}
 					}
 					.search-result-pro {

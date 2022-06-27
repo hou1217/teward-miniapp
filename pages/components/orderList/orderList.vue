@@ -53,7 +53,7 @@
 			                            <view class="copy-img"></view>
 			                        </view>
 			                        <view class="status-box">
-			                            {{item.status === 1 ? '未揽收' : item.status === 2 ? '运输中' :item.status === 1 ? '已签收' : ''}}
+			                            {{item.status === 1 ? '待揽收' : item.status === 2 ? '运输中' :item.status === 1 ? '已签收' : ''}}
 			                        </view>
 									
 			                    </view>

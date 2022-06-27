@@ -2,10 +2,14 @@
 	<view class="zto-stop-address">
 		<view class="tips">以下地区将暂时无法为您提供快递服务，最终以当地网点信息为准</view>
 		<view class="search">
-			<view class="search-address" @tap="getRegionData">
-				<view class="search-address-text">{{ address ? address : '按省市区筛选' }}</view>
-				<image src="/pagesPackage/static/image/stopAddress/dropdown.png" class="dropdown-image"></image>
+			<view class="search-area">
+				<view class="search-address" @tap="getRegionData">
+					<view class="search-address-text">{{ address ? address : '按省市区筛选' }}</view>
+					<image src="/pagesPackage/static/image/stopAddress/dropdown.png" class="dropdown-image"></image>
+				</view>
+				<view class="reset-text" v-if="address" @tap="resetAddress">重置</view>
 			</view>
+			
 			<view class="download" @tap="download" v-if="address && resultList && resultList.length > 0">
 				<image src="/pagesPackage/static/image/stopAddress/download.png" class="download-image"></image>
 				<view class="dowload-text">导出</view>
@@ -195,6 +199,10 @@ export default {
 		// this.resultList = [...this.allList];
 	},
 	methods: {
+		resetAddress() {
+			this.address = ''
+			this.resultList = [...this.allList]
+		},
 		getList() {
 			uni.showLoading({
 			    title: '加载中...',
@@ -487,6 +495,7 @@ export default {
 	}
 	.search-result {
 		background-color: #ffffff;
+
 		.search-result-column {
 			&:last-child {
 				border-bottom: none;
@@ -513,6 +522,15 @@ export default {
 		display: flex;
 		align-items: center;
 		justify-content: space-between;
+		.search-area {
+			display: flex;
+			align-items: center;
+			.reset-text {
+				color: #3F98F9;
+				font-size: 28rpx;
+				padding-left: 30rpx;
+			}
+		}
 		.download {
 			display: flex;
 			align-items: center;
@@ -535,6 +553,11 @@ export default {
 			.search-address-text {
 				color: #333333;
 				font-size: 28rpx;
+				max-width: 380rpx;
+				overflow: hidden;
+				display: -webkit-box;
+				-webkit-box-orient: vertical;
+				-webkit-line-clamp: 1;
 			}
 			.dropdown-image {
 				width: 48rpx;

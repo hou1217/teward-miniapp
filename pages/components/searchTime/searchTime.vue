@@ -9,7 +9,7 @@
                             placeholder-class="placeholder24"
                             @input="onInput"
                             @confirm="startSearch"
-							v-model="searchValue" :placeholder="normal" />
+							v-model.trim="searchValue" :placeholder="normal" />
 <!-- 					<image mode="widthFix" class="scanImage" @tap.stop="getOrderNumByCode" src="/static/pages/images/boldScan.png"></image> -->
 				</view>
 				<text class="search-cancel" v-if="searchValue"  @tap="onClearSearch">取消</text>
