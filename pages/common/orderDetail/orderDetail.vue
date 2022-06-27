@@ -542,14 +542,14 @@ export default {
 					const pddSign = await signPddMethodMini({
 						zBody: this.list.shopId.slice(4) + tid
 					});
+					let request_id = ''
 					if (pddSign.status) {
 						request_id = pddSign.result;
 					}
 					const res = await pddReceiverName({
 						order_sn: tid,
 						request_id,
-						page_table_id: this.list.shopId.slice(4),
-						decrypt_report_type: true
+						page_table_id: this.list.shopId.slice(4)
 					});
 					if (res.error_msg) {
 						uni.showToast({
@@ -561,13 +561,15 @@ export default {
 						return;
 					}
 					this.noDecryptList.recMan = res.order_info.receiver_name;
-					const phoneRes = await pddReceiverPhone({
-						order_sn: tid,
-						request_id,
-						page_table_id: this.list.shopId.slice(4),
-						decrypt_report_type: true
-					});
-					this.noDecryptList.recMobile = res.result.receiver_phone;
+					// const phoneRes = await pddReceiverPhone({
+					// 	order_sn: tid,
+					// 	request_id,
+					// 	page_table_id: this.list.shopId.slice(4)
+					// });
+					this.noDecryptList.recMobile = res.order_info.receiver_phone;
+					this.noDecryptList.recAddress = res.order_info.address;
+					this.list.recMan = this.noDecryptList.recMan;
+					this.list.recMobile = this.noDecryptList.recMobile;
 					this.decrypt[type] = true;
 				}
 			} else {
@@ -576,6 +578,7 @@ export default {
 					this.decrypt[type] = true;
 				} else {
 					let tid = this.list.tid;
+					let request_id = ''
 					if (this.list.enabled === 3 && (this.list.orderStatus !== 7 || this.list.orderStatus !== 6 || this.list.orderStatus !== 1)) {
 						tid = this.list.childTid;
 					}
@@ -599,7 +602,10 @@ export default {
 						});
 						return;
 					}
+					this.noDecryptList.recMan = res.order_info.receiver_name;
+					this.noDecryptList.recMobile = res.order_info.receiver_phone;
 					this.noDecryptList.recAddress = res.order_info.address;
+					this.list.recAddress = this.noDecryptList.recAddress;
 					this.decrypt[type] = true;
 				}
 			}

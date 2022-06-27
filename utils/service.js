@@ -63,9 +63,9 @@ export const newBillOrigin = {
 }[ENV]; // 获取店铺的对接链接
 export const pddUrlDecrypt = {
     pro: 'https://kdgjpdd.zt-express.com',
-    test: 'https://kdgjpddstg.zt-express.com',
+    test: 'https://ksgj.test.ztosys.com',
     dev: 'https://kdgjpddstg.zt-express.com',
-    mock: 'https://kdgjpddstg.zt-express.com'
+    mock: 'https://ksgj.test.ztosys.com'
 }[ENV]; // 年度账单H5域名
 export const getShopLink = (platform, userid) => {
     const link = `${bsUrl}/authForMini?platform=` + platform + '&user=' + userid + '&token=' + dto.getUserDto.xToken;
