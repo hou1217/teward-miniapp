@@ -6,7 +6,7 @@
 				<view class="abnormal-header-text">超时未揽收异常</view>
 			</view>
 			<view class="abnormal-choice">
-				<view class="abnormal-choice-label">发货后超过</view>
+				<view class="abnormal-choice-label">取号后超过</view>
 				<view class="select-area" @tap="showSelectDay('rec')">
 					<view class="day">{{recSelectDay}}天</view>
 					<image class="select-area-image" src="/pagesPackage/static/image/abnormal/xiala@2x.png"></image>

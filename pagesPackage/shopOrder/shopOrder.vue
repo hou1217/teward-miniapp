@@ -5,7 +5,7 @@
     <view class='shopName'>{{'' === shopName ? '全部' : shopName}}</view>
   </view> -->
         <searchTime id="searchTime" :showRelated="false" ref="searchTimeRef" :circle="circle" @timeRange="timeRangeEvent"></searchTime>
-		<view class="tips">数据统计范围：已打单取号的订单数据</view>
+		<view class="tips">数据统计范围：已打单取号的订单数据（每隔30分钟更新一次）</view>
         <view class="middle">
             <view class="track" @tap="gotoMyOrder">我的快递</view>
             <view class="track_cont">
@@ -37,7 +37,7 @@
                 <view class="item">
                     <button @tap.stop.prevent="onAbnormal" class="abnormal_box open_type" id="0">
                         <view class="til">超时未揽收</view>
-                        <view class="sub_til">打印已超过{{noSendSet}}天</view>
+                        <view class="sub_til">取号已超过{{noSendSet}}天</view>
                         <view class="num">{{ overTimeNoSendCount }}</view>
                     </button>
                 </view>

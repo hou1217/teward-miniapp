@@ -51,7 +51,7 @@ export default {
 
         onApplyStatus: function () {
             uni.redirectTo({
-                url: `../auditingDetail/auditingDetail?staffCode=${encodeURIComponent(this.staffCode)}&status=0`
+                url: `/pagesPackage/auditingDetail/auditingDetail?staffCode=${encodeURIComponent(this.staffCode)}&status=0`
             });
         }
     }

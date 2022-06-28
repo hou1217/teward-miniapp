@@ -103,13 +103,6 @@
 				"navigationBarTitleText": "绑定手机"
 			}
 		},
-
-		{
-			"path": "pages/auditingDetail/auditingDetail",
-			"style": {
-				"navigationBarTitleText": "审核详情"
-			}
-		},
 		{
 			"path": "pages/staffDetail/staffDetail",
 			"style": {
@@ -237,15 +230,6 @@
 			"path": "pages/submitResult/index",
 			"style": {}
 		},
-
-		{
-			"path": "pages/sendBack/index",
-			"style": {
-				"navigationBarTitleText": "一键退回",
-				"enablePullDownRefresh": true,
-				"onReachBottomDistance": 10
-			}
-		},
 		
 		{
 			"path": "pages/agreement-price/index",
@@ -346,6 +330,20 @@
 	"subPackages": [{
 		"root": "pagesPackage",
 		"pages": [
+			{
+				"path": "sendBack/index",
+				"style": {
+					"navigationBarTitleText": "一键退回",
+					"enablePullDownRefresh": true,
+					"onReachBottomDistance": 10
+				}
+			},
+			{
+				"path": "auditingDetail/auditingDetail",
+				"style": {
+					"navigationBarTitleText": "审核详情"
+				}
+			},
 			{
 				"path": "sendAddressBook/sendAddressBook",
 				"style": {

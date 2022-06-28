@@ -37,7 +37,7 @@ export default {
     methods: {
         navagiteTo() {
             uni.redirectTo({
-                url: '/pages/sendBack/index'
+                url: '/pagesPackage/sendBack/index'
             });
             uni.setStorageSync('olduser-back', 1);
         }

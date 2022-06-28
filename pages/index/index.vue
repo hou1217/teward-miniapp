@@ -248,7 +248,7 @@ export default {
                     eventId: 'home_template'
                 },
 				{
-				    image: '/static/images/stopAddress.png',
+				    image: '/static/pages/images/custom/stopAddress.png',
 				    url: '/pagesPackage/stopAddress/stopAddress',
 				    title: '停发地址',
 				    eventId: 'stop_Address'

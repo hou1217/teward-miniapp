@@ -345,7 +345,7 @@ export default {
                 });
             } else {
                 uni.navigateTo({
-                    url: `/pages/auditingDetail/auditingDetail?staffCode=${encodeURIComponent(this.staffList[index].staffCode)}&status=${this.staffList[index].status}`
+                    url: `/pagesPackage/auditingDetail/auditingDetail?staffCode=${encodeURIComponent(this.staffList[index].staffCode)}&status=${this.staffList[index].status}`
                 });
             }
         },

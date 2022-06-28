@@ -493,7 +493,7 @@ export default {
         // 协议快递员详情
         toAgreementCourier(electronicAccount) {
             uni.navigateTo({
-                url: `../../../../pages/auditingDetail/auditingDetail?staffCode=${electronicAccount}&status=1`
+                url: `/pagesPackage/auditingDetail/auditingDetail?staffCode=${electronicAccount}&status=1`
             });
         },
 
