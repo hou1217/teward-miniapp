@@ -124,6 +124,15 @@
                 </view>
             </view>
         </van-popup>
+		<van-popup :show="guideStopVisible" custom-class="popup" position="center">
+		    <view class="guideVisible">
+		        <image src="/static/images/stop-step.png" class="stop-image"></image>
+		        <view class="prompt">停发查询功能全新上线</view>
+		        <view>
+		            <button class="submitBtn" @tap="onHideStopGuide">我知道了</button>
+		        </view>
+		    </view>
+		</van-popup>
     </block>
 </template>
 
@@ -163,6 +172,7 @@ export default {
     },
     data() {
         return {
+			guideStopVisible: false,
             printer: {
                 flag: '',
                 mac: '',
@@ -329,13 +339,19 @@ export default {
 			    connectedPrinter: app.globalData.store.getters.connectedPrinter || false
 			}
             const hiddenGuideIndex = uni.getStorageSync('hiddenGuideIndex'); // 如果没值，说明是第一次弹出，需要显示
-
+			const hiddenStopGuideIndex = uni.getStorageSync('hiddenStopGuideIndex'); // 如果没值，说明是第一次弹出，需要显示
             if (!hiddenGuideIndex || hiddenGuideIndex === false) {
                 this.setData({
                     guideVisible: true
                 });
-            } // 从其它页面传递来的参数
-
+            } else {
+				if (!hiddenStopGuideIndex || hiddenStopGuideIndex === false) {
+				    this.setData({
+				        guideStopVisible: true
+				    });
+				}
+			}
+			// 从其它页面传递来的参数
             if (JSON.stringify(options) !== '{}') {
                 this.setData({
                     options: options
@@ -789,7 +805,12 @@ export default {
                 url: url
             });
         },
-
+		onHideStopGuide() {
+            uni.setStorageSync('hiddenStopGuideIndex', true);
+            this.setData({
+                guideStopVisible: false
+            });
+        },
         /**
          * 隐藏新功能指导弹层
          */
@@ -798,6 +819,12 @@ export default {
             this.setData({
                 guideVisible: false
             });
+			const hiddenStopGuideIndex = uni.getStorageSync('hiddenStopGuideIndex'); // 如果没值，说明是第一次弹出，需要显示
+			if (!hiddenStopGuideIndex || hiddenStopGuideIndex === false) {
+				this.setData({
+				    guideStopVisible: true
+				});
+			}
         },
 
         /**
@@ -1547,7 +1574,9 @@ export default {
     text-align: center;
     overflow: hidden;
 }
-
+.stop-image {
+	height: 400rpx !important;
+}
 .guideVisible image {
     width: 710rpx;
     height: 262rpx;
