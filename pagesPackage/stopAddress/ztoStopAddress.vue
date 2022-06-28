@@ -24,7 +24,7 @@
 		<xWxmlToCanvas ref="xWxmlToCanvas" :hide="true" :width="375" :height="1000" :xStyle="style" :xWxml="wxml"></xWxmlToCanvas>
 <!-- 		<image  class="topImg" :src="imgSrc" mode="widthFix"></image> -->
 		
-		<canvas canvas-id="myCanvas" style="position: absolute;left: -750rpx;" :style="{width:canvasWidth,height:canvasHeight}"></canvas>
+		<canvas canvas-id="myCanvas" style="position: fixed;left: -800rpx;" :style="{width:canvasWidth,height:canvasHeight}"></canvas>
 	</view>
 </template>
 
@@ -175,8 +175,8 @@ export default {
 	},
 	data() {
 		return {
-			canvasWidth: '',
-			canvasHeight: '',
+			canvasWidth: '750rpx',
+			canvasHeight: '600rpx',
 			time: '2022-06-02 16:08:08',
 			imgSrc: '',
 			wxml: '',
@@ -209,12 +209,16 @@ export default {
 			    mask: true
 			});
 			cannotArriveListMini({}).then(res => {
-				uni.hideLoading()
+				
 				if (res.status) {
 					this.allList = res.result.stopList
 					this.resultList = res.result.stopList
 					this.time = res.result.dateStr
+					setTimeout(() => {
+						uni.hideLoading()
+					}, 2000)
 				} else {
+					uni.hideLoading()
 					uni.showToast({
 					    title: res.message,
 					    mask: true,

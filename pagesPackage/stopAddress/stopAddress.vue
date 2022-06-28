@@ -275,12 +275,12 @@ export default {
 			uni.hideLoading();
 			console.log(res);
 			if (res.status) {
-				if (res.message) {
+				if (res.message !== '成功' && res.message !== '请求成功') {
 					uni.showToast({
 						title: res.message,
 						mask: true,
 						icon: 'none',
-						duration: 1000
+						duration: 2000
 					});
 				}
 
@@ -636,7 +636,7 @@ export default {
 						color: #fa5151;
 						&.arrive {
 							color: #07c160;
-							background-color: rgba(7, 193, 96, 1);
+							background-color: rgba(7, 193, 96, 0.1);
 						}
 					}
 					.search-result-pro {
