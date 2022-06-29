@@ -135,7 +135,11 @@ export default {
                 {
                     value: 'LocalOffline',
                     label: '线下'
-                }
+                },
+				{
+				    value: 'OpenKDGJ',
+				    label: '自主对接'
+				}
             ]
         };
     },

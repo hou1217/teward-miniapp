@@ -50,9 +50,9 @@
 						<image class="copy-image" @tap="copyPro(item)" src="/pagesPackage/static/image/stopAddress/copy.png"></image>
 					</view>
 					<view class="search-result-address">详细地址：{{ item.detailAddress }}</view>
-					<view class="search-result-reason">
+					<view class="search-result-reason" v-if="item.reason">
 						原因：
-						<text v-if="item.reason">{{ item.reason }}</text>
+						<text>{{ item.reason }}</text>
 					</view>
 				</view>
 				<!-- 				<view class="search-result-list-column">
@@ -278,6 +278,13 @@ export default {
 				if (res.message !== '成功' && res.message !== '请求成功') {
 					uni.showToast({
 						title: res.message,
+						mask: true,
+						icon: 'none',
+						duration: 2000
+					});
+				} else {
+					uni.showToast({
+						title: '查询成功',
 						mask: true,
 						icon: 'none',
 						duration: 2000

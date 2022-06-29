@@ -24,7 +24,7 @@
 		<xWxmlToCanvas ref="xWxmlToCanvas" :hide="true" :width="375" :height="1000" :xStyle="style" :xWxml="wxml"></xWxmlToCanvas>
 <!-- 		<image  class="topImg" :src="imgSrc" mode="widthFix"></image> -->
 		
-		<canvas canvas-id="myCanvas" style="position: fixed;left: -800rpx;" :style="{width:canvasWidth,height:canvasHeight}"></canvas>
+		<canvas canvas-id="myCanvas" style="position: fixed;" :style="{left:leftCanvas,width:canvasWidth,height:canvasHeight}"></canvas>
 	</view>
 </template>
 
@@ -175,6 +175,7 @@ export default {
 	},
 	data() {
 		return {
+			leftCanvas: '-750rpx',
 			canvasWidth: '750rpx',
 			canvasHeight: '600rpx',
 			time: '2022-06-02 16:08:08',
@@ -258,6 +259,7 @@ export default {
 							console.log(resImage);
 							this.canvasWidth = `${resImage.width}rpx`;
 							this.canvasHeight = `${resImage.height}rpx`;
+							this.leftCanvas = '-' + `${resImage.width}rpx`;
 							const width = uni.upx2px(resImage.width)
 							const height = uni.upx2px(resImage.height)
 							var ctx = uni.createCanvasContext('myCanvas');
@@ -272,20 +274,19 @@ export default {
 							ctx.rotate((-25 * Math.PI) / 180);
 				
 							//这部分是水印的大小位置和数量
-							let horizontal = 350;
-							let vertical = 200;
-							let fonstsize = width / 30;
+							let horizontal = uni.upx2px(700);
+							let vertical = uni.upx2px(400);
+							let fonstsize = uni.upx2px(24);
 							for (let i = 0; i < 2; i++) {
-								for (let j = 0; j <= (height/200); j++) {
+								for (let j = 0; j <= (height/vertical); j++) {
 									ctx.beginPath();
 									ctx.setFontSize(fonstsize);
-									ctx.setFillStyle('red');
+									ctx.setFillStyle('#999999');
 						   // ctx.fillText("-仅供保险投保使用-", i * horizontal - res.width / 2, j * vertical - res.height / 2);
 									ctx.fillText(
 										`停发信息来自快递管家, 更新时间${this.time}`,
 										(i * horizontal - width / 2),
-										j * vertical - height / 2,
-										fonstsize * 15 * 2
+										j * vertical - height / 2
 									);
 								}
 							}
@@ -303,8 +304,8 @@ export default {
 										
 										this.$refs.xWxmlToCanvas.saveImageToPhotosAlbum(res.tempFilePath)
 										uni.showToast({
-											title: '导出成功',
-											icon: 'success',
+											title: '导出成功,请去相册查看',
+											icon: 'none',
 											duration: 2000
 										});
 									}
@@ -539,8 +540,8 @@ export default {
 			display: flex;
 			align-items: center;
 			.download-image {
-				width: 40rpx;
-				height: 40rpx;
+				width: 30rpx;
+				height: 30rpx;
 			}
 			.dowload-text {
 				color: #666666;
