@@ -44,8 +44,8 @@
 		<view class="flex-row">
 			<view class="panel" style="border-bottom: none"><view class="rec-logo">收</view></view>
 			<view class="panel flex-align-start" style="border-bottom: none">
-				<view class="eyes">
-					<view class="blod font28 mb10">{{ list.recMan ? list.recMan : '' }} {{ list.recMobile ? list.recMobile : list.recPhone ? list.recPhone : '' }}</view>
+				<view class="eyes mb10">
+					<view class="blod font28">{{ list.recMan ? list.recMan : '' }} {{ list.recMobile ? list.recMobile : list.recPhone ? list.recPhone : '' }}</view>
 					<view v-if="['Jd', 'Pdd', 'LuBan', 'TaoBao', 'YouZan', 'KuaiShou'].includes(list.platformId)">
 						<image v-if="!decrypt.rec" src="/static/images/icon_bi@2x.png" class="eyes-image" @tap="showInfo('rec')"></image>
 						<image v-else src="/static/images/icon_kai@2x.png" class="eyes-image" @tap="hiddenInfo('rec')"></image>
@@ -884,10 +884,12 @@ export default {
 .eyes {
 	display: flex;
 	align-items: center;
+	padding-right: 20rpx;
 	.eyes-image {
 		width: 30rpx;
 		height: 30rpx;
 		margin-left: 20rpx;
+		display: block;
 	}
 }
 .container {

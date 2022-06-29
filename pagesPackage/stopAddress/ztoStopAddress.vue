@@ -42,17 +42,17 @@ const style = resultList => {
 	return {
 		exportBox: {
 			width: 375,
-			height: (resultList.length + 1) * 50 + 187 + 75,
+			height: (resultList.length) * 40 + 30 + 187 + 75,
 			position: 'relative'
 		},
 		exportWrap: {
 			position: 'relative',
 			width: 375,
-			height: (resultList.length + 1) * 50
+			height: (resultList.length) * 40 + 30
 		},
 		table: {
 			width: 375,
-			height: (resultList.length + 1) * 50,
+			height: (resultList.length) * 40 + 30,
 			backgroundColor: '#FFFFFF'
 		},
 		tableTr: {
@@ -60,7 +60,7 @@ const style = resultList => {
 			alignItems: 'center',
 			flexDirection: 'row',
 			width: 375,
-			height: 50
+			height: 40
 		},
 		topImg: {
 			width: 375,
@@ -85,60 +85,49 @@ const style = resultList => {
 		},
 		tableTh: {
 			width: 375,
-			height: 50,
+			height: 30,
 			backgroundColor: '#eceff4',
 			display: 'flex',
 			flexDirection: 'row',
 			alignItems: 'center',
 		},
+		th: {
+			height: 15,
+		},
 		province: {
 			fontSize: 10,
 			color: '#333333',
-			width: 75,
-			height: 35,
+			width: 85,
+			height: 30,
 			textAlign: 'center'
 		},
 		city: {
 			fontSize: 10,
 			color: '#333333',
-			width: 40,
-			height: 35,
+			width: 50,
+			height: 30,
 			textAlign: 'center'
 		},
 		county: {
 			fontSize: 10,
 			color: '#333333',
-			width: 40,
-			height: 35,
+			width: 50,
+			height: 30,
 			textAlign: 'center'
 		},
 		street: {
 			fontSize: 10,
 			color: '#333333',
-			width: 75,
-			height: 35,
-			textAlign: 'center'
-		},
-		expressName: {
-			fontSize: 10,
-			color: '#333333',
-			width: 40,
-			height: 35,
-			textAlign: 'center'
-		},
-		arriveFlagStr: {
-			fontSize: 10,
-			color: '#333333',
-			width: 40,
-			height: 35,
+			width: 95,
+			height: 30,
 			textAlign: 'center'
 		},
 		reason: {
 			fontSize: 10,
 			color: '#333333',
 			textAlign: 'center',
-			width: 65,
-			height: 35
+			width: 95,
+			height: 30
 		}
 	};
 };
@@ -147,13 +136,11 @@ const wxml = (resultList, time) => {
 						<image class="topImg" mode="widthFix" src="/pagesPackage/static/image/stopAddress/top.png" />
 						<text class="topTime">（数据来自快递管家：${time}）</text>
 						<view class="table"><view class="tableTh">
-						<text class="province">省/自治区/直辖市</text>
-						<text class="city">地级市</text>
-						<text class="county">区/县</text>
-						<text class="street">街道</text>
-						<text class="expressName">快递公司</text>
-						<text class="arriveFlagStr">可达情况</text>
-						<text class="reason">原因</text>
+						<text class="province th">省/自治区/直辖市</text>
+						<text class="city th">地级市</text>
+						<text class="county th">区/县</text>
+						<text class="street th">街道</text>
+						<text class="reason th">原因</text>
 					</view>`;
 	resultList.forEach(item => {
 		html += `<view class="tableTr">
@@ -161,8 +148,6 @@ const wxml = (resultList, time) => {
 										<text class="city">${item.city}</text>
 										<text class="county">${item.county}</text>
 										<text class="street">${item.street}</text>
-										<text class="expressName">${item.expressName}</text>
-										<text class="arriveFlagStr">${item.arriveFlagStr}</text>
 										<text class="reason">${item.reason}</text>
 									</view>`;
 	});
@@ -228,7 +213,7 @@ export default {
 					uni.showToast({
 					    title: res.message,
 					    mask: true,
-					    duration: 1000
+					    duration: 2000
 					});
 				}
 			})

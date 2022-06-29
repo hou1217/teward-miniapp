@@ -429,7 +429,7 @@ export default {
 					uni.showToast({
 					    title: res.message,
 					    icon: 'none',
-					    duration: 2000
+					    duration: 2500
 					});
                     return;
                 }

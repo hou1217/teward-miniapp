@@ -298,7 +298,7 @@ export default {
 					title: res.message,
 					mask: true,
 					icon: 'none',
-					duration: 1000
+					duration: 2500
 				});
 			}
 		},

@@ -285,7 +285,7 @@ export default {
                     title: res.message,
                     mask: true,
                     icon: 'none',
-                    duration: 1500
+                    duration: 2500
                 });
             }
 

@@ -503,7 +503,16 @@ export default {
             if (!app.globalData.store.getters.mobile || !app.globalData.store.getters.userInfo) {
                 return;
             }
-
+			if ((this.date.before && (!this.date.after || this.date.after === '0-00-00')) || ((this.date.before === '0-00-00' || !this.date.before) && this.date.after)) {
+				uni.showModal({
+				    title: '提示',
+				    content: '请补全开始时间和结束时间',
+				    showCancel: false,
+				    cancelColor: '#333333',
+				    confirmColor: '#3B95FA'
+				});
+				return;
+			}
             this.$emit('timeRange', {
                 detail: {
                     beforeDate: this.date.before,
