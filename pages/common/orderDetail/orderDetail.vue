@@ -119,11 +119,11 @@
 			</view>
 			<view class="mb10">
 				<text class="text-gray">下单时间：</text>
-				<text>{{ list.orderdate ? list.orderdate : '' }}</text>
+				<text>{{ list.orderdate ? timeFormat(list.orderdate) : '' }}</text>
 			</view>
 			<view class="mb10">
 				<text class="text-gray">打印时间：</text>
-				<text>{{ list.printdate ? list.printdate : '' }}</text>
+				<text>{{ list.printdate ? timeFormat(list.printdate) : '' }}</text>
 			</view>
 		</view>
 
@@ -391,6 +391,9 @@ export default {
 		app.globalData.detailInfo = '';
 	},
 	methods: {
+		timeFormat(date) {
+			return utils.formatTime(new Date(date))
+		},
 		async showOther(type) {
 			if (JSON.stringify(this.noDecryptList) !== '{}') {
 				if (type === 'rec') {

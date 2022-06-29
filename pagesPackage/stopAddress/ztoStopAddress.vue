@@ -16,9 +16,10 @@
 			</view>
 		</view>
 		<view class="updateTime">更新时间：{{ time }}</view>
-		<view class="search-result">
+		<view class="search-result" v-if="resultList.length > 0">
 			<view class="search-result-column" v-for="(item, index) in resultList" :key="index">{{ item.province }}{{ item.city }}{{ item.county }}{{ item.street }}</view>
 		</view>
+		<empty :is-empty="isEmpty" textTop="亲，未查询到停发地址"></empty>
 		<!-- 省-市-区选择弹框 -->
 		<region ref="regionRef" :region-txt="regionText" @confirmDate="confirmRegion" @cancel="cancelRegion"></region>
 		<xWxmlToCanvas ref="xWxmlToCanvas" :hide="true" :width="375" :height="1000" :xStyle="style" :xWxml="wxml"></xWxmlToCanvas>
@@ -32,6 +33,7 @@
 import vanPopup from '../../components/popup/index';
 import region from '../../components/region/region';
 import xWxmlToCanvas from '@/components/x-wxml-to-canvas/x-wxml-to-canvas';
+import empty from '../../pages/components/empty/empty';
 import { cannotArriveListMini } from '../../utils/service';
 const app = getApp();
 const plugin = requirePlugin('WechatSI');
@@ -171,10 +173,12 @@ export default {
 	components: {
 		vanPopup,
 		region,
-		xWxmlToCanvas
+		xWxmlToCanvas,
+		empty
 	},
 	data() {
 		return {
+			isEmpty: true,
 			leftCanvas: '-750rpx',
 			canvasWidth: '750rpx',
 			canvasHeight: '600rpx',
@@ -215,6 +219,7 @@ export default {
 					this.allList = res.result.stopList
 					this.resultList = res.result.stopList
 					this.time = res.result.dateStr
+					this.isEmpty = res.result.stopList && res.result.stopList.length > 0 ? true : false
 					setTimeout(() => {
 						uni.hideLoading()
 					}, 2000)
@@ -352,6 +357,7 @@ export default {
 
 			this.address = `${province}${city}${district}`;
 			this.resultList = this.allList.filter(item => item.province === province && item.city === city && item.county === district);
+			this.isEmpty = this.resultList && this.resultList.length > 0 ? true : false
 			this.$refs.regionRef.hideRegion();
 		},
 

@@ -2,7 +2,7 @@
     <block>
         <!-- order.wxml -->
         <view class="top">
-            <searchTime id="searchTime" ref="searchTimeRef" :search="true" :time="true" :circle="circle" :normal="normal" @timeRange="timeRangeEvent" @searchValue="searchEvent"></searchTime>
+            <searchTime id="searchTime" ref="searchTimeRef" :showRelated="false" :search="true" :time="true" :circle="circle" :normal="normal" @timeRange="timeRangeEvent" @searchValue="searchEvent"></searchTime>
             <view class="tab">
                 <block v-for="(item, index) in tabList" :key="index">
                     <view :class="'tab-title ' + (current === index ? 'tab-title-curr' : '')" v-if="index !== 3" :id="index" @tap.stop.prevent="titleFunc">
@@ -284,8 +284,8 @@ export default {
                 uni.showToast({
                     title: res.message,
                     mask: true,
-                    image: this.circle,
-                    duration: 1000
+                    icon: 'none',
+                    duration: 1500
                 });
             }
 

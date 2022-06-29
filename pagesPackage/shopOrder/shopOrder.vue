@@ -427,7 +427,7 @@ export default {
 
                 if (!res.status) {
 					uni.showToast({
-					    title: '查询失败',
+					    title: res.message,
 					    icon: 'none',
 					    duration: 2000
 					});
