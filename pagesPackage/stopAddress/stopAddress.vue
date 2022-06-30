@@ -193,28 +193,45 @@ export default {
 			const that = this;
 			uni.getSetting({
 				success(res) {
+					console.log('getSetting', res)
 					if (!res.authSetting['scope.record']) {
 						uni.authorize({
 							scope: 'scope.record',
 							success() {
+								console.log('authorize,success')
 								that.videoShow = true;
 								clearInterval(that.timer);
 								that.step = 1;
 								that.time = 0;
 							},
 							fail(err) {
-								setTimeout(() => {
-									uni.openSetting({
-										success(res) {
-											console.log(res.authSetting);
-											res.authSetting['scope.record'] = true;
-											that.videoShow = true;
-											clearInterval(that.timer);
-										 that.step = 1;
-											that.time = 0;
-										}
-									});
-								}, 1000);
+								console.log('fail,openSetting', err)
+								uni.showModal({
+								    title: '温馨提示',
+								    content: '授权使用你的麦克风',
+								    cancelText: '拒绝',
+								    confirmText: '允许',
+								    cancelColor: '#333333',
+								    confirmColor: '#3B95FA',
+								    success: function (res) {
+								        if (res.confirm) {
+								            uni.openSetting({
+								            	success(res) {
+													console.log(res.authSetting);
+													if (res.authSetting['scope.record']) {
+														res.authSetting['scope.record'] = true;
+														that.videoShow = true;
+														clearInterval(that.timer);
+														that.step = 1;
+														that.time = 0;
+													}
+								            	}
+								            });
+								        } else if (res.cancel) {
+								            //
+								        }
+								    }
+								});
 							}
 						});
 					} else {
