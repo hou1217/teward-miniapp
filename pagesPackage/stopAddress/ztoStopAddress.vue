@@ -34,7 +34,7 @@ import vanPopup from '../../components/popup/index';
 import region from '../../components/region/region';
 import xWxmlToCanvas from '@/components/x-wxml-to-canvas/x-wxml-to-canvas';
 import empty from '../../pages/components/empty/empty';
-import { cannotArriveListMini } from '../../utils/service';
+import { cannotArriveListMini, cannotArriveLimitMini } from '../../utils/service';
 const app = getApp();
 const plugin = requirePlugin('WechatSI');
 const manager = plugin.getRecordRecognitionManager();
@@ -235,7 +235,16 @@ export default {
 		    }
 		  })
 		},
-		download() {
+		async download() {
+			const result = await cannotArriveLimitMini({})
+			if (!result.status) {
+				uni.showToast({
+				    title: result.message,
+				    mask: true,
+				    duration: 2000
+				});
+				return
+			}
 			this.wxml = wxml(this.resultList, this.time);
 			this.style = style(this.resultList);
 			setTimeout(() => {

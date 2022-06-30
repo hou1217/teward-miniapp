@@ -2378,3 +2378,13 @@ export const updateRemark = (params) => {
         '1'
     );
 };
+// 小程序中通停发导出效验
+export const cannotArriveLimitMini = (params) => {
+    return invokeAuthenticate(
+        `${baseUrl}/cannotArriveLimitMini`,
+        {
+            data: params
+        },
+        '1'
+    );
+};
