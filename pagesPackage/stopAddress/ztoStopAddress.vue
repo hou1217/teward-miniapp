@@ -212,6 +212,7 @@ export default {
 					uni.hideLoading()
 					uni.showToast({
 					    title: res.message,
+						icon: 'none',
 					    mask: true,
 					    duration: 2000
 					});
@@ -240,6 +241,7 @@ export default {
 			if (!result.status) {
 				uni.showToast({
 				    title: result.message,
+					icon: 'none',
 				    mask: true,
 				    duration: 2000
 				});
