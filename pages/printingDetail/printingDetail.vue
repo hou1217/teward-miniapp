@@ -11,7 +11,7 @@
             </view>
             <view class="num1">{{ orderInfo.bigpen === null ? '密文数据不影响打印' : orderInfo.bigpen }}</view>
             <view class="top_item">{{ orderInfo.bagPackage }}</view>
-            <view class="top_item1">{{ orderInfo.modifyDate }}</view>
+            <view class="top_item1">{{ orderInfo.modifyDate ? formatDateChange(orderInfo.modifyDate) : '' }}</view>
         </view>
 
         <printDetail
@@ -140,6 +140,10 @@ export default {
                     label: '线下'
                 },
 				{
+				    value: 'LuBan',
+				    label: '抖音'
+				},
+				{
 				    value: 'OpenKDGJ',
 				    label: '自主对接'
 				}
@@ -183,6 +187,9 @@ export default {
         this.get_page_data();
     },
     methods: {
+		formatDateChange(date) {
+			return utils.formatTime(new Date(date))
+		},
 		hasBillPrintEvent() {
 			this.$refs.moreOperationsRef.onRepeat({
 				repeat: true

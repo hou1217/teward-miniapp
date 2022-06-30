@@ -16,7 +16,7 @@
 
 			<view class="flex-row">
 				<view class="panel font28" style="flex: 45%; border-right: 2rpx solid #f5f5f5; border-bottom: none">{{ list.bagPackage ? list.bagPackage : '' }}</view>
-				<view class="panel font28" style="flex: 55%; border-bottom: none">{{ list.modifyDate ? list.modifyDate : '' }}</view>
+				<view class="panel font28" style="flex: 55%; border-bottom: none">{{ list.modifyDate ? timeFormat(list.modifyDate) : '' }}</view>
 			</view>
 		</block>
 
@@ -308,8 +308,12 @@ export default {
 					label: '当当网'
 				},
 				{
-			 	value: 'LocalOffline',
+					value: 'LocalOffline',
 					label: '线下'
+				},
+				{
+				    value: 'LuBan',
+				    label: '抖音'
 				},
 				{
 				    value: 'OpenKDGJ',

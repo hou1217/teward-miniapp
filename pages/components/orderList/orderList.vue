@@ -239,7 +239,8 @@ export default {
 				uni.showToast({
 				    title: '因平台信息安全要求，请前往电脑端查看',
 				    mask: true,
-				    duration: 1000
+					icon: 'none',
+				    duration: 2000
 				});
 			} else {
 				const info = this.createInfo(e);

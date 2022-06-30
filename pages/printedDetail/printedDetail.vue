@@ -11,7 +11,7 @@
             </view>
             <view class="num1">{{ orderInfo.bigpen === null ? '密文数据不影响打印' : orderInfo.bigpen }}</view>
             <view class="top_item">{{ orderInfo.bagPackage || '' }}</view>
-            <view class="top_item1">{{ orderInfo.modifyDate }}</view>
+            <view class="top_item1">{{ orderInfo.modifyDate ? formatDateChange(orderInfo.modifyDate) : '' }}</view>
         </view>
         <printDetail
             id="printDetail"
@@ -100,6 +100,10 @@ export default {
                     value: 'BeiBei',
                     label: '贝贝网'
                 },
+				{
+				    value: 'LuBan',
+				    label: '抖音'
+				},
                 {
                     value: 'MoGuJie',
                     label: '蘑菇街'
@@ -177,6 +181,9 @@ export default {
         }
     },
     methods: {
+		formatDateChange(date) {
+			return utils.formatTime(new Date(date))
+		},
         // 获取页面数据
         _get_page_data: async function () {
             const list = this.list;

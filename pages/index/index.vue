@@ -718,6 +718,9 @@ export default {
          */
         onQuickSend: function () {
             app.mtj.trackEvent('home_quick_send');
+			wx.reportEvent("index_go_send", {
+			
+			})
             uni.navigateTo({
                 url: '/pagesPackage/newOrder/newOrder'
             });
