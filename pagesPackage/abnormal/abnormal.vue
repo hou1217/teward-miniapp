@@ -15,7 +15,7 @@
         <view class="container">
             <!-- 超时未发货 -->
             <block v-if="tabList[0].count !== 0 && current === 0">
-                <order id="order" :list="list[0]" :load-over="loadOver[0]" :isAllowSelect="true" bottonValue="发货" @bottonEvent="onDeliver"></order>
+                <order id="order" :list="list[0]" :load-over="loadOver[0]" ></order>
             </block>
             <!-- 超时未揽收 -->
             <block v-if="tabList[1].count !== 0 && current === 1">
