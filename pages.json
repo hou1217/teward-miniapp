@@ -318,14 +318,14 @@
 	],
 	"sitemapLocation": "sitemap.json",
 	"globalStyle": {
-		"rpxCalcMaxDeviceWidth": 2000,
 		"backgroundTextStyle": "dark",
 		"navigationBarBackgroundColor": "#3b95fa",
 		"navigationBarTitleText": "中通快递管家",
 		"navigationBarTextStyle": "white",
 		"backgroundColor": "#f5f5f5",
 		"enablePullDownRefresh": true,
-		"onReachBottomDistance": 10
+		"onReachBottomDistance": 10,
+		"rpxCalcMaxDeviceWidth": 2000
 	},
 	"subPackages": [{
 		"root": "pagesPackage",

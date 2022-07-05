@@ -37,7 +37,8 @@ export default {
             half_H: '',
             regionList: [],
             flag: false,
-            animation: ''
+            animation: '',
+			isIpad: false
         };
     },
     props: {
@@ -62,8 +63,9 @@ export default {
         uni.getSystemInfo({
             success: (res) => {
                 const sys = res.system;
-
-                if (res.model.indexOf('Plus') >= 0 || (sys.indexOf('Android') >= 0 && parseInt(sys.split(' ')[1]) < 7)) {
+				if (res.model.indexOf('iPad') >= 0) {
+					this.half_H = '400rpx'
+				} else if (res.model.indexOf('Plus') >= 0 || (sys.indexOf('Android') >= 0 && parseInt(sys.split(' ')[1]) < 7)) {
                     this.setData({
                         H: res.windowHeight * 2 + 'rpx',
                         half_H: res.windowHeight * 2 - 652 + 'rpx'
@@ -183,7 +185,8 @@ export default {
                 duration: 100,
                 timingFunction: 'ease-in-out'
             });
-            animation.top(top).step();
+			animation.top(top).step();
+            
             return animation.export();
         }
     }

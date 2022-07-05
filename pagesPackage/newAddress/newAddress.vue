@@ -1428,7 +1428,7 @@ export default {
     }
 };
 </script>
-<style>
+<style scoped lang="scss">
 .wrapper {
     font-family: PingFang-SC-Medium;
     color: #333;

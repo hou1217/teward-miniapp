@@ -27,10 +27,12 @@
 					<image class="func-image" src="/pagesPackage/static/image/stopAddress/address.png"></image>
 					<view class="func-text">选地址</view>
 				</view>
+				<view class="lineY"></view>
 				<view class="func-column" @tap="photoUpload">
 					<image class="func-image" src="/pagesPackage/static/image/stopAddress/tupian.png"></image>
 					<view class="func-text">图片识别</view>
 				</view>
+				<view class="lineY"></view>
 				<view class="func-column" @tap="showVideo">
 					<image class="func-image" src="/pagesPackage/static/image/stopAddress/yuyin.png"></image>
 					<view class="func-text">语音识别</view>
@@ -728,10 +730,10 @@ export default {
 			height: 40rpx;
 		}
 		.address-input {
-			width: 646rpx;
+			width: 608rpx;
 			border-radius: 8rpx;
 			background-color: #fff;
-			padding: 24rpx 60rpx 80rpx 32rpx;
+			padding: 24rpx 70rpx 100rpx 32rpx;
 		}
 		.func-list {
 			position: absolute;
@@ -740,13 +742,18 @@ export default {
 			bottom: 0;
 			display: flex;
 			align-items: center;
-			padding-bottom: 34rpx;
+			.lineY {
+				width: 2rpx;
+				height: 40rpx;
+				background-color: #dcdcdc;
+			}
 			.func-column {
 				flex: 1;
 				display: flex;
 				align-items: center;
 				justify-content: center;
-				border-right: 1rpx solid #dcdcdc;
+				padding-bottom: 34rpx;
+				padding-top: 34rpx;
 				&:last-child {
 					border: none;
 				}

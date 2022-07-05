@@ -122,7 +122,7 @@
 <!-- 						<uni-icons type="help" size="15"></uni-icons> -->
                 	</view>
                 	<view class="courier-box">
-						<scroll-view scroll-y="true" style="height: 700rpx;">
+						<scroll-view class="scroll-class" scroll-y="true">
 							<view class="courier-list">
 								<radio-group>
 									<view v-for="(item, index) in efaceList" :key="index">
@@ -177,47 +177,49 @@
 			<!-- 打印确认弹框 -->
             <i-popup borderStyle='border-radius: 22rpx 22rpx 0 0' :show="nowPrintShow" position="bottom" @close="closePrintShow" @touchmove.native.stop.prevent="catchtouchmove" custom-class="explain-popup-root">
                 <view class="courierConfig">
-                    <view class="title">
-                        <text>打印确认</text>
-						
-                        <i-icon type="close" color="#333" :size="40" class="close" @tap.native.stop.prevent="closePrintShow" />
-                    </view>
-                	<view class="courier-text">
-                		<text>打印机设置</text>
-                	</view>
-                	<view class="print-box">
-                		<view class="print-column">
-							<view class="print-column-left">
-								<image class="print-image" src="/pagesPackage/static/image/newOrder/print.png"></image>
-								<view class="print-name" v-if="!state.userLastPrinter">快去设置您的打印设备吧</view>
-								<view class="print-name" v-else>{{ state.userLastPrinter.flag == '0' ? '蓝' : '云' }}{{ ' ' }}{{ state.userLastPrinter.deviceLabel }}</view>
+					<scroll-view scroll-y="true" style="max-height: 100vh">
+						<view class="title">
+						    <text>打印确认</text>
+							
+						    <i-icon type="close" color="#333" :size="40" class="close" @tap.native.stop.prevent="closePrintShow" />
+						</view>
+						<view class="courier-text">
+							<text>打印机设置</text>
+						</view>
+						<view class="print-box">
+							<view class="print-column">
+								<view class="print-column-left">
+									<image class="print-image" src="/pagesPackage/static/image/newOrder/print.png"></image>
+									<view class="print-name" v-if="!state.userLastPrinter">快去设置您的打印设备吧</view>
+									<view class="print-name" v-else>{{ state.userLastPrinter.flag == '0' ? '蓝' : '云' }}{{ ' ' }}{{ state.userLastPrinter.deviceLabel }}</view>
+								</view>
+								<view class="print-column-right" @tap="printSelect">
+									<view>{{state.connectedPrinter ? '已连接' : '去连接'}}</view>
+									<uni-icons type="right" color="#999999" size="15"></uni-icons>
+								</view>
 							</view>
-							<view class="print-column-right" @tap="printSelect">
-								<view>{{state.connectedPrinter ? '已连接' : '去连接'}}</view>
-								<uni-icons type="right" color="#999999" size="15"></uni-icons>
+							<view class="print-column" @tap="goTemplate">
+								<view class="print-column-left">
+									<view class="print-name">选择打印模版</view>
+								</view>
+								<view class="print-column-right">
+									<view>{{state.printTemplate ? state.printTemplate.sheetModeChinese : '76*130 一联单'}}</view>
+									<uni-icons type="right" color="#999999" size="15"></uni-icons>
+								</view>
+							</view>
+							<view class="private-info" v-if="efaceList[selectEface].type !== 'cainiao'">
+							    <view class="private-info-title">隐私服务<view class="trangle"></view></view>
+							    <view class="private-info-column" v-for="(item, index) in privateList" :key="index">
+							        <view class="private-info-column-left">{{item.label}}</view>
+							        <switch style="transform:scale(0.8)" color="#3B95FA" :checked="item.checked" @change="event => incrementPrivatyChange(event, item, index)" />
+							    </view>
 							</view>
 						</view>
-						<view class="print-column" @tap="goTemplate">
-							<view class="print-column-left">
-								<view class="print-name">选择打印模版</view>
-							</view>
-							<view class="print-column-right">
-								<view>{{state.printTemplate ? state.printTemplate.sheetModeChinese : '76*130 一联单'}}</view>
-								<uni-icons type="right" color="#999999" size="15"></uni-icons>
-							</view>
+						<view class="bottom-print-btn-box">
+							<button class="print-pre-button" type="default" plain="true" @tap="goPreview">上一步</button>
+							<button class="print-button" type="primary" @tap="submitOrderRequest('print')">立即打印</button>
 						</view>
-						<view class="private-info" v-if="efaceList[selectEface].type !== 'cainiao'">
-						    <view class="private-info-title">隐私服务<view class="trangle"></view></view>
-						    <view class="private-info-column" v-for="(item, index) in privateList" :key="index">
-						        <view class="private-info-column-left">{{item.label}}</view>
-						        <switch style="transform:scale(0.8)" color="#3B95FA" :checked="item.checked" @change="event => incrementPrivatyChange(event, item, index)" />
-						    </view>
-						</view>
-                	</view>
-					<view class="bottom-print-btn-box">
-						<button class="print-pre-button" type="default" plain="true" @tap="goPreview">上一步</button>
-						<button class="print-button" type="primary" @tap="submitOrderRequest('print')">立即打印</button>
-					</view>
+					</scroll-view>
                 </view>
             </i-popup>
             <!-- 提交给快递员打印弹窗 -->
@@ -231,7 +233,7 @@
 						业务员
 					</view>
 					<view class="courier-box">
-						<scroll-view scroll-y="true" style="height: 700rpx;">
+						<scroll-view class="scroll-class" scroll-y="true">
 							<view class="courier-list">
 								<radio-group>
 									<view v-for="(item, index) in courierList" :key="item.staffCode">
@@ -2871,6 +2873,19 @@ export default {
 };
 </script>
 <style lang="scss" scoped>
+	.scroll-class {
+		height: 700rpx;
+	}
+	@media only screen and (min-width: 700px) {
+		.scroll-class {
+			height: 400px;
+		}
+	}
+	@media only screen and (min-width: 700px) {
+		.scroll-class {
+			height: 550px;
+		}
+	}
 .trangle{
 	width: 0px;
 	height: 0px;
@@ -3444,10 +3459,6 @@ export default {
 		display: flex;
 		align-items: center;
 		justify-content: center;
-		position: absolute;
-		bottom: 0;
-		left: 0;
-		width: calc(100% - 60rpx);
 		.print-pre-button {
 			height: 80rpx;
 			width: 330rpx;
@@ -3464,7 +3475,7 @@ export default {
 		}
 	}
 	.print-box {
-		padding-bottom: 176rpx;
+		padding-bottom: 20rpx;
 		
 		.private-info {
 			.private-info-column {

@@ -974,6 +974,7 @@ export default {
     width: 500rpx;
     font-size: 30rpx;
     margin-left: 10rpx;
+	height: 80rpx;
 }
 
 .invitationBtn {

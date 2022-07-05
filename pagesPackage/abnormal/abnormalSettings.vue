@@ -199,7 +199,7 @@ export default {
 	margin-bottom: 20rpx;
 }
 .item {
-	line-height: 110rpx !important;
+	line-height: 55px !important;
 	align-items: center;
 	justify-content: center;
 	text-align: center;
