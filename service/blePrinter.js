@@ -457,6 +457,7 @@ class BleUtil {
             success: function (res) {
                 let printers = [];
                 const devices = res.devices;
+				console.log('devices', devices)
                 devices.forEach(function (device) {
                     const name = device.name;
 
@@ -473,7 +474,7 @@ class BleUtil {
                         }
                     }
                 });
-
+				console.log('printers', printers)
                 if (deviceFoundCallback) {
                     deviceFoundCallback(printers);
                 }

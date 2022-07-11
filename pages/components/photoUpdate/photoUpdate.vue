@@ -135,7 +135,7 @@ export default {
 						if (lastPage.data.stopForm) {
 							lastPage.setData({
 								['stopForm.address']: lastPage.data.stopForm.address ? `${lastPage.data.stopForm.address};${res.result.ocrResult}` : `${res.result.ocrResult}`
-							}}
+							})
 						}
                         uni.navigateBack({
                             delta: 1
