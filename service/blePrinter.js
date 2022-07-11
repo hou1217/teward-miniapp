@@ -364,9 +364,9 @@ class BleUtil {
         const deviceFoundCallback = (res) => {
             let printers = [];
             const devices = res.devices;
+			console.log('devices', devices)
             devices.forEach(async function (device) {
                 const name = device.name;
-
                 if (name != undefined && name.length > 0) {
                     let supportFlag = false;
                     app.globalData.supportPrinters.forEach(function (e) {
@@ -396,7 +396,7 @@ class BleUtil {
                     }
                 }
             });
-
+			console.log('printers', printers)
             if (printers.length > 0) {
                 app.globalData.foundPrinters.push(...printers);
                 const foundPrinters = app.globalData.foundPrinters;

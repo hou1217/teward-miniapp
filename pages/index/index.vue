@@ -250,7 +250,7 @@ export default {
 				{
 				    image: '/static/pages/images/custom/stopAddress.png',
 				    url: '/pagesPackage/stopAddress/stopAddress',
-				    title: '停发地址',
+				    title: '停发查询',
 				    eventId: 'stop_Address'
 				}
             ],
