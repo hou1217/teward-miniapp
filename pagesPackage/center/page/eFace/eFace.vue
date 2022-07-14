@@ -199,6 +199,7 @@ export default {
             var index = this.changeSite[0];
             this.setData({
                 'form.siteCode': siteList.length > 0 ? this.siteList[index].siteCode : '',
+				'form.siteName': siteList.length > 0 ? this.siteList[index].siteName : '',
                 siteName: siteList.length > 0 ? this.siteList[index].siteName : '',
                 siteCode: siteList.length > 0 ? this.siteList[index].siteCode : '',
                 showTk: false
@@ -363,6 +364,7 @@ export default {
                             siteName: '',
                             siteCode: '',
                             'form.siteCode': '',
+							'form.siteName': '',
                         });
 						this.showTk = true
 						console.log(this.siteList)
@@ -403,6 +405,7 @@ export default {
 			this.form.interSecrest = ''
 			this.form.companyId = ''
 			this.form.siteCode = ''
+			this.form.siteName = ''
         },
 
         /**

@@ -956,10 +956,18 @@ export default {
 			// if (shareAccount.status) {
 			//     shareFaceList = shareAccount.result || [];
 			// }
-			const res = await getUserElectrialInfoMini({
-				eorderType: resCheck.result ? resCheck.result.eorderType ? resCheck.result.eorderType : '' : '',
-				expressNo: resCheck.result ? resCheck.result.expressNo ? resCheck.result.expressNo : '' : ''
-			})
+			let params = {}
+			if (resCheck.result && resCheck.result.eorderType) {
+				params.eorderType = resCheck.result.eorderType
+			}
+			if (resCheck.result && resCheck.result.expressNo) {
+				params.expressNo = resCheck.result.expressNo
+			}
+			const res = await getUserElectrialInfoMini(params);
+			// const res = await getUserElectrialInfoMini({
+			// 	eorderType: resCheck.result ? resCheck.result.eorderType ? resCheck.result.eorderType : '' : '',
+			// 	expressNo: resCheck.result ? resCheck.result.expressNo ? resCheck.result.expressNo : '' : ''
+			// })
 			uni.hideLoading();
 			if (res.status) {
 				// const shareFace =  shareFaceList.filter(item => { return item.sheetType === 1}).map(i => {
@@ -1936,10 +1944,18 @@ export default {
 				// if (shareAccount.status) {
 				//     shareFaceList = shareAccount.result || [];
 				// }
-				const res = await getUserElectrialInfoMini({
-					eorderType: resCheck.result ? resCheck.result.eorderType ? resCheck.result.eorderType : '' : '',
-					expressNo: resCheck.result ? resCheck.result.expressNo ? resCheck.result.expressNo : '' : ''
-				});
+				let params = {}
+				if (resCheck.result && resCheck.result.eorderType) {
+					params.eorderType = resCheck.result.eorderType
+				}
+				if (resCheck.result && resCheck.result.expressNo) {
+					params.expressNo = resCheck.result.expressNo
+				}
+				const res = await getUserElectrialInfoMini(params);
+				// const res = await getUserElectrialInfoMini({
+				// 	eorderType: resCheck.result ? resCheck.result.eorderType ? resCheck.result.eorderType : '' : '',
+				// 	expressNo: resCheck.result ? resCheck.result.expressNo ? resCheck.result.expressNo : '' : ''
+				// });
 				uni.hideLoading()
 				if (res.status) {
 					// const shareFace =  shareFaceList.filter(item => { return item.sheetType === 1}).map(i => {

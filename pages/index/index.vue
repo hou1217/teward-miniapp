@@ -197,7 +197,7 @@ export default {
                 },
                 {
                     image: '/static/pages/images/custom/sendBack.png',
-                    url: '/pages/sendBack/index',
+                    url: '/pagesPackage/sendBack/index',
                     guideUrl: '/pages/guide/express-return/index',
                     title: '一键退回',
                     oldKey: 'olduser-back',
