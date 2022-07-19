@@ -72,7 +72,7 @@ import searchBar from '../../components/search/search';
 import iAddress from '../../components/address/address';
 import vanPopup from '../../components/popup/index';
 import { getSenderAddess, addOrUpdateSenderAddess, wxGetUserInfo, setBuriedPoint, miniappLogin, login, wxLogin } from '../../utils/service';
-import { formatName } from '../../utils/util';
+import { formatName, changeTel } from '../../utils/util';
 const app = getApp();
 export default {
     components: {
@@ -478,7 +478,7 @@ export default {
                     recList: {
                         name: formatName(item.name),
                         buyerName: item.name,
-                        mobile: item.phone,
+                        mobile: app.globalData.store.getters.grayMap && app.globalData.store.getters.grayMap.grayForPhoneSplit ? changeTel(item.phone) : item.phone,
                         province: item.province,
                         city: item.city,
                         district: item.district,
@@ -491,7 +491,7 @@ export default {
                 // const lastPage = getCurrentPages()[getCurrentPages().length - 2]
                 lastPage.setData({
                     ['address.sendMan']: item.name,
-                    ['address.sendMobile']: item.phone,
+                    ['address.sendMobile']: app.globalData.store.getters.grayMap && app.globalData.store.getters.grayMap.grayForPhoneSplit ? changeTel(item.phone) : item.phone,
                     ['address.sendProvince']: item.province,
                     ['address.sendCity']: item.city,
                     ['address.sendCounty']: item.district,
@@ -507,7 +507,7 @@ export default {
                         district: item.district,
                         address: item.address,
                         name: item.name,
-                        phone: item.phone
+                        phone: app.globalData.store.getters.grayMap && app.globalData.store.getters.grayMap.grayForPhoneSplit ? changeTel(item.phone) : item.phone
                     }
                 });
             } else if (this.mode === 8) {
@@ -519,7 +519,7 @@ export default {
                         sendCountry: item.district,
                         sendAddress: item.address,
                         sendName: item.name,
-                        sendMobile: item.phone
+                        sendMobile: app.globalData.store.getters.grayMap && app.globalData.store.getters.grayMap.grayForPhoneSplit ? changeTel(item.phone) : item.phone
                     }
                 });
             }

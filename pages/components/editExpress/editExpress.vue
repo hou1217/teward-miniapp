@@ -300,7 +300,7 @@ import iIcon from '@/components/icon/index';
 import iPopup from '@/components/popup/index';
 import region from '@/components/region/region';
 import regeneratorRuntime from '../../../libs/regenerator';
-import { isBlank, isMobileOrTel, validateAddress } from '../../../utils/util';
+import { isBlank, isMobileOrTel, validateAddress, changeTel } from '../../../utils/util';
 import { selectOrderInfoV2, editMiniOrder, parseAddress } from '../../../utils/service';
 const app = getApp();
 export default {
@@ -672,7 +672,7 @@ export default {
 			var tmp = e.detail.value.replace(/[^0-9-\*]/g, '');
 			this.setData(
 				{
-					['address.recMobile']: tmp,
+					['address.recMobile']: app.globalData.store.getters.grayMap && app.globalData.store.getters.grayMap.grayForPhoneSplit ? changeTel(tmp) : tmp,
 					phoneErrorTip: !isBlank(tmp) ? null : '请输入手机号'
 				},
 				() => {

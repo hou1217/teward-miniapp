@@ -2219,7 +2219,7 @@ export default {
 				// 	return item.isSelected;
 				// });
 				const appreciationList = []
-				const serviceInfos = this.courierList[this.selectCourier].segmentInfo.serviceInfos || []
+				const serviceInfos = this.courierList[this.selectCourier].segmentInfo ? this.courierList[this.selectCourier].segmentInfo.serviceInfos || [] : []
 				serviceInfos.forEach(item => {
 					if (item.serviceType === 12 && this.daishouMoney) {
 						appreciationList.push({

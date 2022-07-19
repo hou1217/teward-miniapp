@@ -119,7 +119,7 @@ import {
     login,
     wxLogin
 } from '../../utils/service.js';
-import { isBlank, isMobile, isMobileOrTel } from '../../utils/util';
+import { isBlank, isMobile, isMobileOrTel, changeTel } from '../../utils/util';
 const app = getApp();
 export default {
     components: {
@@ -533,7 +533,7 @@ export default {
                     receiveCountry: item.district,
                     receiveAddress: item.address,
                     receiveName: item.name,
-                    receiveMobile: item.phone
+                    receiveMobile: app.globalData.store.getters.grayMap && app.globalData.store.getters.grayMap.grayForPhoneSplit ? changeTel(item.phone) : item.phone
                 };
                 lastPage.setData({
                     receiveAddress,
@@ -548,7 +548,7 @@ export default {
 			    let lastPage = getCurrentPages()[getCurrentPages().length - 2];
 			    lastPage.setData({
 			        ['address.recMan']: item.name,
-			        ['address.recMobile']: item.phone,
+			        ['address.recMobile']: app.globalData.store.getters.grayMap && app.globalData.store.getters.grayMap.grayForPhoneSplit ? changeTel(item.phone) : item.phone,
 			        ['address.recProvince']: item.province,
 			        ['address.recCity']: item.city,
 			        ['address.recCounty']: item.district,

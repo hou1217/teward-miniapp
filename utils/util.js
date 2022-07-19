@@ -202,7 +202,28 @@ const isMobileOrTel = (str) => {
 	var reg = new RegExp(tmp, 'g');
 	return reg.exec(str);
 };
-
+const changeTel = (str) => {
+	if (str.length < 10) return str
+	if (str[0] === '0') {
+		if (str[1] === '1' || str[1] === '2') {
+			if (str[3] === '-') {
+				return str
+			} else {
+				return str.substring(0,3) + '-' + str.substring(3, str.length)
+			}
+			
+		} else {
+			if (str[4] === '-') {
+				return str
+			} else {
+				return str.substring(0,4) + '-' + str.substring(4, str.length)
+			}
+			
+		}
+	} else {
+		return str
+	}
+};
 const isDecimal2 = (str) => {
 	var tmp = /^([0-9]{1,})(.[0-9]{1,2})?$/;
 	var reg = new RegExp(tmp, 'g');
@@ -447,5 +468,6 @@ module.exports = {
 	copyValue,
 	makePhoneCall,
 	getClientTitleBarInfo,
-	parseAddAddress
+	parseAddAddress,
+	changeTel
 };

@@ -79,7 +79,7 @@ function invokeAsync(url, params) {
             url: url,
             ...params,
             success: function (res) {
-				if (res.data.statusCode === 'S208') {
+				if (res.data && res.data.statusCode === 'S208') {
 					uni.hideLoading();
 					wxLogin()
 					    .then((resWxLogin) => miniappLogin(resWxLogin))

@@ -435,7 +435,7 @@ import {
 	getUserElectrialInfoMini
 } from '../../utils/service';
 import regeneratorRuntime from '../../libs/regenerator';
-import { isBlank, isMobile, isMobileOrTel, validateAddress, parseAddAddress } from '../../utils/util';
+import { isBlank, isMobile, isMobileOrTel, validateAddress, parseAddAddress, changeTel } from '../../utils/util';
 import { BleUtil } from '../../service/blePrinter.js';
 import { userSettingTemplage } from '../../utils/data_manager';
 const app = getApp();
@@ -1305,7 +1305,7 @@ export default {
 
                             let temp = {
                                 name: item.name,
-                                phone: item.phone,
+                                phone: app.globalData.store.getters.grayMap && app.globalData.store.getters.grayMap.grayForPhoneSplit ? changeTel(item.phone) : item.phone,
                                 province: item.address.province,
                                 city: item.address.city,
                                 district: item.address.county,
@@ -2131,7 +2131,7 @@ export default {
 		saveOrder: async function () {
 			let senderInfo = {
 			    sendMan: this.send.name,
-			    sendMobile: this.send.phone,
+			    sendMobile: app.globalData.store.getters.grayMap && app.globalData.store.getters.grayMap.grayForPhoneSplit ? changeTel(this.send.phone) : this.send.phone,
 			    sendProvince: this.send.province,
 			    sendCity: this.send.city,
 			    sendCounty: this.send.district,
@@ -2141,7 +2141,7 @@ export default {
 			let recInfoList = this.receive.map((item) => {
 			    return {
 			        recMan: item.name,
-			        recMobile: item.phone,
+			        recMobile: app.globalData.store.getters.grayMap && app.globalData.store.getters.grayMap.grayForPhoneSplit ? changeTel(item.phone) : item.phone,
 			        recProvince: item.province,
 			        recCity: item.city,
 			        recCounty: item.district,
@@ -2589,7 +2589,7 @@ export default {
 
             let senderInfo = {
                 sendMan: this.send.name,
-                sendMobile: this.send.phone,
+                sendMobile: app.globalData.store.getters.grayMap && app.globalData.store.getters.grayMap.grayForPhoneSplit ? changeTel(this.send.phone) : this.send.phone,
                 sendProvince: this.send.province,
                 sendCity: this.send.city,
                 sendCounty: this.send.district,
@@ -2599,7 +2599,7 @@ export default {
             let recInfoList = this.receive.map((item) => {
                 return {
                     recMan: item.name,
-                    recMobile: item.phone,
+                    recMobile: app.globalData.store.getters.grayMap && app.globalData.store.getters.grayMap.grayForPhoneSplit ? changeTel(item.phone) : item.phone,
                     recProvince: item.province,
                     recCity: item.city,
                     recCounty: item.district,

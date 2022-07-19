@@ -198,7 +198,7 @@ import region from '../../components/region/region';
 import iIcon from '@/components/icon/index';
 import regeneratorRuntime from '../../libs/regenerator';
 import { getGPSAddress, parseAddress, addOrUpdateSenderAddess, addOrUpdateReceiverAddess, setBuriedPoint, login, miniappLogin, wxGetUserInfo } from '../../utils/service';
-import { isBlank, isMobileOrTel, validateAddress, parseAddAddress } from '../../utils/util';
+import { isBlank, isMobileOrTel, validateAddress, parseAddAddress, changeTel } from '../../utils/util';
 const app = getApp()
 export default {
     components: {
@@ -534,6 +534,10 @@ export default {
                 },
                 () => {
                     this.validateCanConfirm();
+					this.setData({
+						['address.phone']: app.globalData.store.getters.grayMap && app.globalData.store.getters.grayMap.grayForPhoneSplit ? changeTel(tmp) : tmp,
+					})
+					
                 }
             );
         },
@@ -997,7 +1001,7 @@ export default {
                 ['address.recCity']: this.address.city,
                 ['address.recCounty']: this.address.district,
                 ['address.recMan']: this.address.name,
-                ['address.recMobile']: this.address.phone,
+                ['address.recMobile']: app.globalData.store.getters.grayMap && app.globalData.store.getters.grayMap.grayForPhoneSplit ? changeTel(this.address.phone) : this.address.phone,
                 ['address.recProvince']: this.address.province
             });
             uni.navigateBack({
@@ -1027,7 +1031,7 @@ export default {
                 ['address.sendCity']: this.address.city,
                 ['address.sendCounty']: this.address.district,
                 ['address.sendMan']: this.address.name,
-                ['address.sendMobile']: this.address.phone,
+                ['address.sendMobile']: app.globalData.store.getters.grayMap && app.globalData.store.getters.grayMap.grayForPhoneSplit ? changeTel(this.address.phone) : this.address.phone,
                 ['address.sendProvince']: this.address.province
             });
             uni.setStorageSync('firstNewAddress', 'not');
@@ -1211,7 +1215,7 @@ export default {
         saveSendAddress: async function (isDefault) {
             const res = await addOrUpdateSenderAddess({
                 senderName: this.address.name,
-                senderMobilePhone: this.address.phone,
+                senderMobilePhone: app.globalData.store.getters.grayMap && app.globalData.store.getters.grayMap.grayForPhoneSplit ? changeTel(this.address.phone) : this.address.phone,
                 senderProvince: this.address.province,
                 senderCity: this.address.city,
                 senderCountry: this.address.district,
@@ -1238,7 +1242,7 @@ export default {
         saveReceiveAddress: async function () {
             const res = await addOrUpdateReceiverAddess({
                 receiveName: this.address.name,
-                receiveMobilePhone: this.address.phone,
+                receiveMobilePhone: app.globalData.store.getters.grayMap && app.globalData.store.getters.grayMap.grayForPhoneSplit ? changeTel(this.address.phone) : this.address.phone,
                 receiveProvince: this.address.province,
                 receivesenderCity: this.address.city,
                 receivsenderCountry: this.address.district,
@@ -1264,7 +1268,7 @@ export default {
             const res = await addOrUpdateSenderAddess({
                 Id: this.address.id,
                 senderName: this.address.name,
-                senderMobilePhone: this.address.phone,
+                senderMobilePhone: app.globalData.store.getters.grayMap && app.globalData.store.getters.grayMap.grayForPhoneSplit ? changeTel(this.address.phone) : this.address.phone,
                 senderProvince: this.address.province,
                 senderCity: this.address.city,
                 senderCountry: this.address.district,
@@ -1292,7 +1296,7 @@ export default {
             const res = await addOrUpdateReceiverAddess({
                 Id: this.address.id,
                 receiveName: this.address.name,
-                receiveMobilePhone: this.address.phone,
+                receiveMobilePhone: app.globalData.store.getters.grayMap && app.globalData.store.getters.grayMap.grayForPhoneSplit ? changeTel(this.address.phone) : this.address.phone,
                 receiveProvince: this.address.province,
                 receivesenderCity: this.address.city,
                 receivsenderCountry: this.address.district,
