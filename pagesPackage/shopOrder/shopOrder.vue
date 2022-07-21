@@ -76,8 +76,19 @@
       </view>
     </view>
   </view> -->
+  <!-- 授权弹窗 -->
+  <van-popup :show="authVisible" custom-class="popup" position="bottom" @touchmove.native.stop.prevent="touchmove" @close="closeAuthPopup" @click-overlay="closeAuthPopup">
+  	<view class="authPrinterTotol">
+  		<view class="closePopup" @tap="closeAuthPopup">x</view>
+  		<view class="authText">欢迎使用中通快递管家</view>
+  		<button class="authWxLogin" open-type="getUserInfo" @getuserinfo="getUserInfo" lang="zh_CN">
+  			<image src="/static/images/wxIco.png" class="wxIco"></image>
+  			<view>微信授权</view>
+  		</button>
+  	</view>
+  </van-popup>
     </view>
-
+		
     <!-- <van-popup show="{{showModal}}" bind:close="closePopup">
   <view class="modal-content">
     <view class="title">提示</view>
@@ -176,38 +187,46 @@ export default {
     onReady: function () {
         //获得searchTime组件
         // this.searchTime = this.$mp.page.selectComponent('#searchTime');
-		this.$refs.searchTimeRef.searchBlock({
-		    curr: 1
-		});
-		this.firstLoading = false
+		
     },
     /**
      * 生命周期函数--监听页面显示
      */
     onShow: function (e) {
+		if (!this.handleUserAuth()) return false
 		this.getAbnormalDays()
+		this.$refs.searchTimeRef.searchBlock({
+		    curr: 1
+		});
+		this.firstLoading = false
 		if (!this.firstLoading) {
 			this.queryVariousIndices();
 			this.countMiniProblemInfo();
 		}
+		
     },
     /**
      * 页面相关事件处理函数--监听用户下拉动作
      */
     onPullDownRefresh: function () {
         uni.stopPullDownRefresh();
+		if (!this.handleUserAuth()) return false
 		this.getAbnormalDays()
         this.queryVariousIndices();
         this.countMiniProblemInfo();
     },
     methods: {
 		goAbnormalSetting() {
+			if (!this.handleUserAuth()) return false
 		    uni.navigateTo({
 		        url: `/pagesPackage/abnormal/abnormalSettings`
 		    });
 		},
 		// 小程序端异常配置查询
 		getAbnormalDays() {
+			if (!this.handleUserAuth()) {
+			    return;
+			}
 			getAbnormalDeploysMini({
 				deployTypes: JSON.stringify([1, 2])
 			}).then(res => {
@@ -262,7 +281,7 @@ export default {
         // },
         // 判断登录授权
         handleUserAuth: function () {
-            if (!app.globalData.store.getters || !app.globalData.store.getters.userInfo) {
+            if (!app.globalData.store.getters || !app.globalData.store.getters.mobile) {
                 wxGetUserInfo().then((res) => {
                     if (!res) {
                         this.setData({
@@ -270,7 +289,7 @@ export default {
                         });
                         return false;
                     } else {
-                        if (!app.globalData.store.getters || !app.globalData.store.getters.userInfo) {
+                        if (!app.globalData.store.getters || !app.globalData.store.getters.mobile) {
                             wxLogin()
                                 .then((res) => miniappLogin(res))
                                 .then((res) => {
@@ -309,7 +328,37 @@ export default {
 
             return true;
         },
-
+getUserInfo: function(e) {
+			if (e.detail.errMsg == 'getUserInfo:fail auth deny') {
+				uni.hideLoading();
+				this.closeAuthPopup();
+				console.log('用户拒绝授权');
+				return;
+			}
+		
+			login().then(() => {
+				wxGetUserInfo().then(() => {
+					this.searchOrderList();
+					this.setData({
+						isLogin: false
+					});
+				});
+				this.closeAuthPopup();
+				let params = {
+					eventId: '00002'
+				};
+				setBuriedPoint(params);
+			});
+		},
+		// 关闭授权弹窗
+		closeAuthPopup: function() {
+			this.setData({
+				authVisible: false
+			});
+		},
+		touchmove() {
+			console.log('占位：函数 touchmove 未声明');
+		},
         // 快件跟踪
         onTrack: function (e) {
             const eventId = ['waiting_collection', 'in_transit', 'logistics_signed'];
@@ -322,6 +371,7 @@ export default {
                 shopId: temp.shopId,
                 shopName: temp.shopName
             });
+			if (!this.handleUserAuth()) return false
             uni.navigateTo({
                 url: `/pages/order/order?current=${parseInt(e.currentTarget.id)}`
             });
@@ -339,6 +389,7 @@ export default {
                 shopId: temp.shopId,
                 shopName: temp.shopName
             });
+			if (!this.handleUserAuth()) return false
             uni.navigateTo({
                 url: `/pagesPackage/abnormal/abnormal?current=${parseInt(e.currentTarget.id)}`
             });
@@ -378,13 +429,18 @@ export default {
                 shopId: temp.shopId,
                 shopName: temp.shopName
             });
+			if (!this.handleUserAuth()) {
+			    return;
+			}
             this.queryVariousIndices();
             this.countMiniProblemInfo();
         },
 
         //统计问题件数量
         countMiniProblemInfo: function () {
-
+			if (!this.handleUserAuth()) {
+                return;
+            }
 			let param = {
                 shopIds: JSON.stringify(this.shopId),
 				querydate: JSON.stringify([this.beforeDate, this.afterDate])
@@ -461,6 +517,9 @@ export default {
             this.setData({
                 searchValue: e.detail
             });
+			if (!this.handleUserAuth()) {
+			    return;
+			}
             this.queryVariousIndices();
 			this.countMiniProblemInfo()
         },

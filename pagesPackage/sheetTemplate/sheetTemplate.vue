@@ -38,15 +38,31 @@
 				</view> -->
 			</view>
 		</view>
+		<!-- 授权弹窗 -->
+		<van-popup :show="authVisible" custom-class="popup" position="bottom" @touchmove.native.stop.prevent="touchmove" @close="closeAuthPopup" @click-overlay="closeAuthPopup">
+			<view class="authPrinterTotol">
+				<view class="closePopup" @tap="closeAuthPopup">x</view>
+				<view class="authText">欢迎使用中通快递管家</view>
+				<button class="authWxLogin" open-type="getUserInfo" @getuserinfo="getUserInfo" lang="zh_CN">
+					<image src="/static/images/wxIco.png" class="wxIco"></image>
+					<view>微信授权</view>
+				</button>
+			</view>
+		</van-popup>
     </view>
 </template>
 
 <script>
+import vanPopup from '../../components/popup/index';
 import { queryMiniTemplatesNew, getCustomerUserInfo, wxGetUserInfo, setBuriedPoint, miniappLogin, login, wxLogin } from '../../utils/service';
 const app = getApp();
 export default {
+	components: {
+		vanPopup
+	},
     data() {
         return {
+			authVisible: false,
             templateArray: [{
 				sheetModeChinese: '76*130 一联单',
 				list: []
@@ -110,7 +126,90 @@ export default {
 		
 	},
     methods: {
+		// 判断登录授权
+		handleUserAuth: function() {
+			if (!app.globalData.store.getters || !app.globalData.store.getters.mobile) {
+				wxGetUserInfo().then(res => {
+					if (!res) {
+						this.setData({
+							authVisible: true
+						});
+						return false;
+					} else {
+						if (!app.globalData.store.getters.mobile) {
+							wxLogin()
+								.then(res => miniappLogin(res))
+								.then(res => {
+									if (!res) {
+										uni.showModal({
+											title: '温馨提示',
+											content: '登录后才可进行更多操作，请登录',
+											cancelText: '暂不登录',
+											confirmText: '立即登录',
+											cancelColor: '#333333',
+											confirmColor: '#3B95FA',
+											success: function(res) {
+												uni.hideLoading();
+		
+												if (res.confirm) {
+													uni.navigateTo({
+														url: '/pages/authorization/authorization'
+													});
+												} else if (res.cancel) {
+													//
+												}
+											}
+										});
+										return false;
+									} else {
+										
+										return true;
+									}
+								});
+						} else {
+							return true;
+						}
+					}
+				});
+				return false;
+			}
+		
+			return true;
+		},
+		
+		getUserInfo: function(e) {
+			if (e.detail.errMsg == 'getUserInfo:fail auth deny') {
+				uni.hideLoading();
+				this.closeAuthPopup();
+				console.log('用户拒绝授权');
+				return;
+			}
+		
+			login().then(() => {
+				wxGetUserInfo().then(() => {
+					this.searchOrderList();
+					this.setData({
+						isLogin: false
+					});
+				});
+				this.closeAuthPopup();
+				let params = {
+					eventId: '00002'
+				};
+				setBuriedPoint(params);
+			});
+		},
+		// 关闭授权弹窗
+		closeAuthPopup: function() {
+			this.setData({
+				authVisible: false
+			});
+		},
+		touchmove() {
+			console.log('占位：函数 touchmove 未声明');
+		},
 		goEdit(item) {
+			if (!this.handleUserAuth()) return false
 			uni.navigateTo({
 				url: '/pagesPackage/editTemplate/editTemplate?templateId='+ item.templateId + '&platformId=MiniApp'
 			});
