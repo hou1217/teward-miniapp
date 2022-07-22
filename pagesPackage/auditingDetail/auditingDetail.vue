@@ -298,7 +298,7 @@ export default {
 		 */
 		toUserInfo: function() {
 			uni.navigateTo({
-				url: '../realName/realName?from=auditing'
+				url: '/pages/realName/realName?from=auditing'
 			});
 		},
 
