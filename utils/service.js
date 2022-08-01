@@ -5,7 +5,8 @@ const CONTENT_TYPE = 'application/x-www-form-urlencoded; charset=UTF-8';
 const ENV = 'test';
 const baseUrl = {
     dev: 'https://kdgjxcx.gw-dev.ztosys.com',
-    test: 'https://kdgjxcx.gw-test.ztosys.com',
+    // test: 'https://kdgj2.test.ztosys.com',
+	test: 'https://kdgjxcx.gw-test.ztosys.com',
     pro: 'https://yddapp.zto.com',
     mock: 'http://yapi.dev.ztosys.com/mock/2334'
 }[ENV];

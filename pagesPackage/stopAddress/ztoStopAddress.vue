@@ -326,8 +326,13 @@ export default {
 		},
 		resetAddress() {
 			this.address = ''
-			this.resultList = [...this.allList]
-			this.changeListMethod()
+			this.addressForm = {
+				provinceCode: '',
+				cityCode: '',
+				districtCode: '',
+				streetCode: ''
+			}
+			this.getList()
 		},
 		getList() {
 			uni.showLoading({
@@ -342,7 +347,7 @@ export default {
 			}).then(res => {
 				
 				if (res.status) {
-					this.allList = res.result.stopList
+					// this.allList = res.result.stopList
 					this.resultList = res.result.stopList
 					this.time = res.result.dateStr
 					this.isEmpty = res.result.stopList && res.result.stopList.length > 0 ? true : false
