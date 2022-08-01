@@ -1,0 +1,765 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* pages/agentModel/applyAgent/applyAgent.wxss */
+
+/* 换行 */
+.wordWrap {
+    word-wrap: break-word;
+    word-break: break-all;
+    overflow: hidden;
+}
+.pagePrompt {
+    padding: 20rpx 30rpx;
+    font-size: 24rpx;
+    color: #666;
+}
+.redColor {
+    color: #ff0000;
+}
+.mustFillBox {
+    background: #fff;
+    font-size: 30rpx;
+    margin-bottom: 20rpx;
+}
+.formItem {
+    padding: 16rpx 30rpx;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    box-sizing: border-box;
+    border-bottom: 2rpx solid #d9d9d9;
+}
+.lable .redColor {
+    margin-right: 10rpx;
+}
+.formCon {
+    width: 400rpx;
+    text-align: right;
+}
+.selectiveFilling {
+    background: #fff;
+    font-size: 30rpx;
+    margin-bottom: 100rpx;
+}
+.submitBtnBox {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    padding: 20rpx;
+    box-sizing: border-box;
+    background: #fff;
+}
+.submitBtn {
+    background: #3b95fa;
+    color: #fff;
+    font-size: 32rpx;
+    height: 88rpx;
+    line-height: 88rpx;
+}
+
+/* 申请成功 */
+.applySuccess {
+    background: #fff;
+    padding: 60rpx 30rpx 50rpx;
+    text-align: center;
+    margin-bottom: 50rpx;
+}
+.applySuccess image {
+    width: 200rpx;
+    height: 200rpx;
+    margin-bottom: 20rpx;
+}
+.successText {
+    color: #333;
+    font-weight: 600;
+    font-size: 36rpx;
+    margin-bottom: 20rpx;
+}
+.successPrompt {
+    font-size: 28rpx;
+    color: #666;
+    width: 600rpx;
+    margin: auto;
+}
+.blurColor {
+    color: #3b95fa;
+}
+.successBtn {
+    width: 335rpx;
+    height: 80rpx;
+    text-align: center;
+    font-size: 32rpx;
+    color: #3b95fa;
+    border: 2rpx solid #3b95fa;
+    border-radius: 10rpx;
+    margin: 0 auto;
+    line-height: 80rpx;
+}
+.arrow {
+    width: 14rpx;
+    height: 24rpx;
+}
+.cell {
+    display: flex;
+    align-items: center;
+}
+.field {
+    display: flex;
+    align-items: center;
+    flex: 1;
+}
+.label {
+    width: 130rpx;
+    color: #666;
+    font-size: 30rpx;
+    margin-right: 60rpx;
+    text-align-last: justify;
+}
+.location {
+    width: 28rpx;
+    height: 36rpx;
+    padding: 10rpx 0 10rpx 30rpx;
+}
+

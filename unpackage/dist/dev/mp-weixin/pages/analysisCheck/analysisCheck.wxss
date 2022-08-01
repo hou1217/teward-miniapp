@@ -1,0 +1,140 @@
+
+.title {
+    width: 100%;
+    height: 80rpx;
+    line-height: 80rpx;
+    text-align: center;
+    font-size: 26rpx;
+    color: #666;
+    background-color: #fff;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 10;
+}
+.title text {
+    color: #ff8a00;
+}
+.cont {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 100rpx 0 110rpx 0;
+    position: absolute;
+    overflow: auto;
+}
+.box {
+    width: 710rpx;
+    margin: 20rpx;
+    border-radius: 10rpx;
+    background-color: #fff;
+    box-sizing: border-box;
+}
+.after {
+    display: flex;
+    align-items: center;
+    font-size: 28rpx;
+    color: #333;
+    line-height: 40rpx;
+    padding: 40rpx 0 30rpx 0;
+}
+.label {
+    width: 36rpx;
+    height: 36rpx;
+    line-height: 36rpx;
+    text-align: center;
+    font-size: 26rpx;
+    color: #fff;
+    border-radius: 50%;
+    background-color: #ff8a00;
+    margin: 29rpx;
+}
+.address {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+.line {
+    margin: 4rpx 0;
+}
+.arrow {
+    width: 20rpx;
+    height: 26rpx;
+    padding: 30rpx;
+}
+.mobile {
+    margin-left: 20rpx;
+}
+.x-line {
+    width: 541rpx;
+    height: 1px;
+    background: #d9d9d9;
+    margin: 0 75rpx 0 94rpx;
+}
+.before {
+    margin: 30rpx 75rpx 36rpx 94rpx;
+    font-size: 28rpx;
+    line-height: 40rpx;
+    color: #999;
+    text-align: justify;
+}
+.copy {
+    font-size: 24rpx;
+    line-height: 36rpx;
+    margin-bottom: 20rpx;
+}
+.opt {
+    display: flex;
+    align-items: center;
+    height: 80rpx;
+}
+.save {
+    flex: 1;
+    margin-left: 94rpx;
+    font-size: 26rpx;
+    color: #999;
+}
+.save icon {
+    margin-right: 10rpx;
+    margin-bottom: 4rpx;
+}
+.delete {
+    width: 26rpx;
+    height: 28rpx;
+    padding: 24rpx;
+}
+.submit-bar {
+    width: 100%;
+    height: 100rpx;
+    background: #fff;
+    position: fixed;
+    left: 0;
+    bottom: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 0 8rpx 0 #e6e6e6;
+}
+.btn {
+    width: 690rpx;
+    height: 80rpx;
+    border-radius: 10rpx;
+    color: #fff;
+    font-size: 32rpx;
+    line-height: 36rpx;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.submit-btn {
+    background: #3b95fa;
+}
+.disable {
+    background: #ccc;
+}
+.selected {
+    border: 1px solid #3b95fa;
+}
+.error {
+    box-shadow: 0 2rpx 10px rgba(245, 108, 108, 1);
+}
+

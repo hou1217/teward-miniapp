@@ -1,0 +1,9 @@
+{
+  "enablePullDownRefresh": false,
+  "navigationBarBackgroundColor": "#F2F4F7",
+  "navigationBarTextStyle": "black",
+  "navigationBarTitleText": "我的",
+  "usingComponents": {
+    "van-popup": "/components/popup/index"
+  }
+}

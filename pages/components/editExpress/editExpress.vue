@@ -1,0 +1,1678 @@
+<template>
+	<block>
+		<view class="edit-express">
+			<!-- 寄件人模块 -->
+			<view class="content">
+				<view class="address">
+					<view class="logo"><image class="logo-image" src="/static/images/ji@2x.png"></image></view>
+					<view class="address-info" @tap.stop.prevent="toEditSend">
+						<view class="name ellipsis-1">
+							<view v-if="address.sendMan">{{ address.sendMan + ' ' + (address.sendMobile || address.sendPhone) }}</view>
+							<view v-else class="tip1">填写寄件地址</view>
+						</view>
+						<view class="province ellipsis-2">
+							<view class="ellipsis-2" v-if="address.sendProvince">{{ address.sendProvince + address.sendCity + address.sendCounty + address.sendAddress }}</view>
+							<view v-else class="tip2">点击输入您的寄件地址</view>
+						</view>
+					</view>
+					<view class="y-line"></view>
+					<text class="opt" @tap.stop.prevent="toAddressBook">地址簿</text>
+				</view>
+			</view>
+
+			<view class="content">
+				<view class="address" style="background-color: #FEFAF3;">
+					<view class="logo"><image class="logo-image" src="/static/images/shou@2x.png"></image></view>
+					<view class="address-info" @tap.stop.prevent="onEditRecAddress">
+						<view class="name ellipsis-1">
+							<view v-if="address.recMan">{{ address.recMan + ' ' + (address.recMobile || address.recPhone) }}</view>
+							<view v-else class="tip1">填写收件地址</view>
+						</view>
+						<view class="province ellipsis-2">
+							<view class="ellipsis-2" v-if="address.recProvince">{{ address.recProvince + address.recCity + address.recCounty + address.recAddress }}</view>
+							<view v-else class="tip2">点击输入/粘贴至智能填写，自动识别</view>
+						</view>
+					</view>
+					<view class="y-line"></view>
+					<text class="opt" @tap.stop.prevent="toReceiveAddressBook">地址簿</text>
+				</view>
+				<!-- 物品信息及备注 -->
+				<view class="remark-box">
+					<view class="x-line"></view>
+					<view class="info" @tap.stop.prevent="showGoods">
+						<text class="label">物品信息及增值服务</text>
+						<text class="service name ellipsis-1">
+							{{ '1件' }} {{ address.weight / 1000 + 'kg' }} {{ address.title || '' }} {{ address.collectionMoney ? '代收' + address.collectionMoney + '元' : '' }} {{ address.freightMoney ? '保价' + address.freightMoney + '元' : '' }} {{ address.topayMoney ? '到付' + address.topayMoney + '元' : '' }}
+						</text>
+						<i-icon type="enter" :size="40" color="#999" style="display: flex" />
+					</view>
+					<view class="x-line"></view>
+					<view class="info">
+						<text class="label">备注</text>
+						<input
+							class="remark"
+							placeholder="请输入卖家备注"
+							placeholder-class="remark-placeholder"
+							maxlength="200"
+							:value="address.sellerMessage"
+							@input="onInputRemark"
+							type="text"
+							confirm-type="done"
+						/>
+					</view>
+				</view>
+			</view>
+			
+			<!-- 底部固定确认栏 -->
+			<view class="submit-bar"><view class="submit-btn" @tap="submitOrder">确认</view></view>
+		</view>
+
+		<!-- 省市区选择 -->
+		<region id="region" ref="regionRef" :region-txt="region" @confirmDate="confirmRegion" @cancel="cancelRegion"></region>
+		<!-- 省市区选择 -->
+		<i-popup
+			:show="incrementVisible"
+			borderClass="pop-border-radius"
+			customClass="pop-important"
+			position="center"
+			@touchmove.native.stop.prevent="onTouchMove"
+			@close="closeIncrementPop"
+		>
+			<view class="increment-money-pop">
+				<view class="increment-money-header">{{ type === 'daishou' ? '代收' : type === 'baojia' ? '保价' : type === 'daofu' ? '到付' : '' }}</view>
+				<!-- 				<image class="close-btn" @tap.stop="onClosePhone" src="/pagesPackage/static/image/shanchu@2x.png"></image> -->
+				<view class="increment-money-input-volumn">
+					<view class="increment-money-box">
+						<input class="increment-money-input" placeholder-class="placeholder32" type="digit" v-model.trim="money" :placeholder="incrementPlaceholder" />
+						<view class="increment-money-unit">元</view>
+					</view>
+					<view class="increment-tips">
+						{{ type === 'daishou' ? '代收金额最多支持一万元' : type === 'baojia' ? '保价金额最多支持三万元' : type === 'daofu' ? '到付金额最多支持200元' : '' }}
+					</view>
+				</view>
+
+				<view class="bottom-btn">
+					<!-- 					<view class="cancel-btn" v-if="(type==='daishou' && daishouMoney) || (type==='baojia' && baojiaMoney) || (type==='daofu' && daofuMoney)" @tap="clearIncrementPop">{{type==='daishou' ? '取消代收' : type==='baojia' ? '取消保价' : type==='daofu' ? '取消到付' : ''}}</view> -->
+					<view class="cancel-btn" @tap="closeIncrementPop">取消</view>
+					<view class="confirm-btn" @tap="sureIncrementPop">确认</view>
+				</view>
+			</view>
+		</i-popup>
+		<i-popup borderStyle='border-radius: 16rpx 16rpx 0 0' :show="goodsVisible" position="bottom" @touchmove.native.stop.prevent="onTouchMove" @close="closeGoods">
+			<view class="goods-popup">
+				<view class="title">
+					<text>物品信息及增值服务</text>
+					<i-icon class="close-btn" type="close" color="#333" :size="40" @tap.native.stop.prevent="closeGoods" />
+				</view>
+				<view class="goods-type">
+					<view class="label">物品信息</view>
+					<view class="goods-type-list">
+						<view
+							:class="currentGoodsType === index ? 'goods-type-item-selected' : 'goods-type-item'"
+							:data-index="index"
+							@tap.stop.prevent="onChangeGoodsType"
+							v-for="(item, index) in goodsTypeList"
+							:key="index"
+						>
+							{{ item }}
+						</view>
+					</view>
+					<input
+						v-if="currentGoodsType === 5"
+						class="goods-type-input"
+						maxlength="25"
+						placeholder="请输入物品类型"
+						placeholder-class="tip1"
+						:focus="otherGoodsTypeFocus"
+						:value="address.title"
+						@blur="onBlurOtherGoodsType"
+						type="text"
+						confirm-type="done"
+					/>
+				</view>
+				<view style="background-color: #fff">
+					<view class="input">
+						<text class="label">包裹（订单数量）</text>
+						<view><text style="width: 30rpx">1件</text></view>
+					</view>
+
+					<view class="input">
+						<text class="label">重量</text>
+						<view class="value">
+							<view class="stepper" v-if="!typelook">
+								<text :class="minWeightStatus" @tap="bindMinus" data-type="weight">-</text>
+								<input
+									placeholder="请输入"
+									placeholder-class="remark-placeholder"
+									type="digit"
+									maxlength="6"
+									:value="changeAddress.weight / 1000"
+									@blur="onBlurWeight"
+								/>
+								<!-- <input type="number" bindchange="bindManual" value="{{nums}}"/> -->
+								<text :class="maxWeightStatus" @tap="bindPlus" data-type="weight">+</text>
+							</view>
+							<text style="width: 30rpx">kg</text>
+						</view>
+					</view>
+					<view class="x-line"></view>
+				</view>
+				<view class="increment-info" v-if="daishouMoney || baojiaMoney || daofuMoney">
+					<view class="label">增值服务<view class="trangle"></view></view>
+					<view class="increment-list">
+						<view class="increment-column" v-if="daishouMoney" @tap.stop="showPop('daishou')">
+							<view class="increment-column-info">
+								<view class="increment-column-left">代收货款</view>
+								<view class="increment-column-right">
+									<text :class="daofuMoney ? 'placeholder' : daishouMoney ? '' : 'placeholder'">
+										{{ daofuMoney ? '不可选' : daishouMoney ? daishouMoney : '代收货款金额' }}
+									</text>
+									<uni-icons type="right" color="#999999" size="15"></uni-icons>
+								</view>
+							</view>
+							<view class="increment-column-tips" v-if="daofuMoney">代收货款与到付不能同时存在</view>
+						</view>
+						<view class="increment-column" v-if="daofuMoney" @tap.stop="showPop('daofu')">
+							<view class="increment-column-info">
+								<view class="increment-column-left">到付</view>
+								<view class="increment-column-right">
+									<text :class="daishouMoney || baojiaMoney ? 'placeholder' : daofuMoney ? '' : 'placeholder'">
+										{{ daishouMoney || baojiaMoney ? '不可选' : daofuMoney ? daofuMoney : '到付金额' }}
+									</text>
+									<!-- <text>{{daofuMoney ? daofuMoney : '到付金额'}}</text> -->
+									<uni-icons type="right" color="#999999" size="15"></uni-icons>
+								</view>
+							</view>
+							<view class="increment-column-tips" v-if="daishouMoney || baojiaMoney">到付与代收货款、保价不能同时存在</view>
+						</view>
+						<view class="increment-column" v-if="baojiaMoney" @tap.stop="showPop('baojia')">
+							<view class="increment-column-info">
+								<view class="increment-column-left">保价</view>
+								<view class="increment-column-right">
+									<text :class="daofuMoney ? 'placeholder' : baojiaMoney ? '' : 'placeholder'">
+										{{ daofuMoney ? '不可选' : baojiaMoney ? baojiaMoney : '代收货款金额' }}
+									</text>
+									<!-- <text>保价金额</text> -->
+									<uni-icons type="right" color="#999999" size="15"></uni-icons>
+								</view>
+							</view>
+							<view class="increment-column-tips" v-if="daofuMoney">保价与到付不能同时存在</view>
+						</view>
+					</view>
+				</view>
+				<!--                <view class="input cod">
+                    <text class="label">代收金额</text>
+                    <view class="value">
+                        <input placeholder="请输入" placeholder-class="remark-placeholder" type="digit" maxlength="7" :value="currentCod" @blur="onBlurCod" @input="onInputCod" />
+                        <text style="width: 30rpx">元</text>
+                    </view>
+                </view>
+                <view class="cod-tip">
+                    <view class="tip-message">代收货款服务（最高支持1万）</view>
+                    <view class="tip-message" v-if="showCodHelpTips" style="color: #3b95fa">
+                        <image class="icon" src="/static/images/cod_question.png" @tap.stop.prevent="codHelp" />
+                        请确保已在网点开通此服务
+                    </view>
+                </view> -->
+				<view class="confirm-btn"><view class="confirm" @tap.stop.prevent="onConfirm">确认</view></view>
+			</view>
+		</i-popup>
+		<!-- <i-popup :show="goodsVisible" position="bottom" @touchmove.native.stop.prevent="onTouchMove" @close="closeGoods">
+			<view class="goods-popup">
+				<view class="title">
+					<text>物品信息及增值服务</text>
+					<i-icon type="close" color="#999" :size="46" @tap.native.stop.prevent="closeGoods" />
+				</view>
+				<view style="background-color: #fff">
+					<view class="input">
+						<text class="label">包裹件数</text>
+						<view><text style="width: 30rpx">1件</text></view>
+					</view>
+					<view class="x-line"></view>
+					<view class="input">
+						<text class="label">重量</text>
+						<view class="value">
+							<view class="stepper" v-if="!typelook">
+								<text :class="minWeightStatus" @tap="bindMinus" data-type="weight">-</text>
+								<input placeholder="请输入" placeholder-class="remark-placeholder" type="digit" maxlength="6" :value="changeAddress.weight / 1000" @blur="onBlurWeight" />
+								<text :class="maxWeightStatus" @tap="bindPlus" data-type="weight">+</text>
+							</view>
+							<text style="width: 30rpx">kg</text>
+						</view>
+					</view>
+				</view>
+				<view class="input cod">
+					<text class="label">代收金额</text>
+					<view class="value">
+						<input
+							placeholder="请输入"
+							placeholder-class="remark-placeholder"
+							type="digit"
+							maxlength="7"
+							:value="changeAddress.collectionMoney || ''"
+							@blur="onBlurCod"
+							@input="onInputCod"
+						/>
+						<text style="width: 30rpx">元</text>
+					</view>
+				</view>
+				<view class="cod-tip">
+					<view class="tip-message">代收货款服务（最高支持1万）</view>
+					<view class="tip-message" v-if="showCodHelpTips" style="color: #3b95fa">
+						<image class="icon" src="/static/images/cod_question.png" @tap.stop.prevent="codHelp" />
+						请确保已在网点开通此服务
+					</view>
+				</view>
+				<view class="goods-type">
+					<view class="label">物品类型</view>
+					<view class="goods-type-list">
+						<view
+							:class="currentGoodsType === index ? 'goods-type-item-selected' : 'goods-type-item'"
+							:data-index="index"
+							@tap.stop.prevent="onChangeGoodsType"
+							v-for="(item, index) in goodsTypeList"
+							:key="index"
+						>
+							{{ item }}
+						</view>
+					</view>
+					<input
+						v-if="currentGoodsType === 5"
+						class="goods-type-input"
+						maxlength="25"
+						placeholder="请输入物品类型"
+						placeholder-class="tip1"
+						:focus="otherGoodsTypeFocus"
+						:value="address.title"
+						@blur="onBlurOtherGoodsType"
+						type="text"
+						confirm-type="done"
+					/>
+					<view class="confirm" @tap.stop.prevent="onConfirm">确认</view>
+				</view>
+			</view>
+		</i-popup> -->
+	</block>
+</template>
+
+<script>
+import iIcon from '@/components/icon/index';
+import iPopup from '@/components/popup/index';
+import region from '@/components/region/region';
+import regeneratorRuntime from '../../../libs/regenerator';
+import { isBlank, isMobileOrTel, validateAddress, changeTel } from '../../../utils/util';
+import { selectOrderInfoV2, editMiniOrder, parseAddress } from '../../../utils/service';
+const app = getApp();
+export default {
+	components: {
+		iIcon,
+		iPopup,
+		region
+	},
+	data() {
+		return {
+			goodsTypeList: ['文件', '数码产品', '生活用品', '服饰', '食品', '其他'],
+			currentGoodsType: 2,
+			otherGoodsType: '',
+			otherGoodsTypeFocus: false,
+			regionErrorTip: false,
+
+			/**
+			 * 传递过来的地址信息
+			 */
+			address: {
+				weight: '',
+				recProvince: '',
+				recCity: '',
+				recCounty: '',
+				recAddress: '',
+				recMan: '',
+				recMobile: '',
+				collectionMoney: '',
+				title: '',
+				sellerMessage: '',
+				sendMan: '',
+				sendMobile: '',
+				sendPhone: '',
+				sendProvince: '',
+				sendCity: '',
+				sendCounty: '',
+				sendAddress: '',
+				recPhone: ''
+			},
+
+			/**
+              /**
+               * 省市区选择器的值
+               */
+			region: '请选择省-市-区',
+
+			/**
+			 * 省市区选择是否可见
+			 */
+			regionVisible: false,
+
+			/**
+			 * 是否可以确认
+			 */
+			canConfirm: false,
+
+			/**
+			 * 是否打开物品信息弹窗
+			 * **/
+			goodsVisible: false,
+
+			/**
+			 * 是否展示文案‘请确保已在网点开通此服务’
+			 * **/
+			showCodHelpTips: false,
+
+			nameErrorTip: '',
+			phoneErrorTip: '',
+			minWeightStatus: '',
+			maxWeightStatus: '',
+			nameLabel: '',
+			addressLabel: '',
+			typelook: '',
+			changeAddress: {},
+			daishouMoney: '',
+			baojiaMoney: '',
+			daofuMoney: '',
+			money: '',
+			incrementVisible: false,
+			type: '',
+			incrementPlaceholder: ''
+		};
+	},
+	/**
+	 * 生命周期函数--监听页面加载
+	 */
+	onLoad: function(options) {
+		const address = JSON.parse(options.list); // 获取 region 组件
+
+		// this.region = this.$mp.page.selectComponent('#region');
+		this.getOrderDetail(address);
+	},
+	onShow: function() {
+		let pages = getCurrentPages();
+		let currPage = pages[pages.length - 1];
+		if (currPage.data.address == undefined || currPage.data.address == '') {
+		} else {
+			this.address = { ...currPage.data.address };
+			this.changeAddress = { ...currPage.data.address };
+			console.log(this.address);
+		}
+	},
+	methods: {
+		onEditRecAddress: function () {
+			const rec = {
+				address: this.address.recAddress,
+				city: this.address.recCity,
+				district: this.address.recCounty,
+				name: this.address.recMan,
+				phone: this.address.recMobile || this.address.recPhone,
+				province: this.address.recProvince
+			};
+			uni.navigateTo({
+			    url: `/pagesPackage/newAddress/newAddress?mode=10&address=${encodeURIComponent(JSON.stringify(rec))}`
+			});
+		},
+		/**
+		 * 跳转到收件人地址簿页面
+		 */
+		toReceiveAddressBook: function () {
+		    uni.navigateTo({
+		        url: '/pagesPackage/receiveAddressBook/receiveAddressBook?mode=9'
+		    });
+		},
+		clearIncrementPop() {
+			if (this.type === 'daishou') {
+				this.daishouMoney = '';
+			} else if (this.type === 'daofu') {
+				this.daofuMoney = '';
+			} else if (this.type === 'baojia') {
+				this.baojiaMoney = '';
+			}
+			this.closeIncrementPop();
+		},
+		sureIncrementPop() {
+			if (this.type === 'daishou') {
+				if (!this.money || parseFloat(this.money) < 1 || parseFloat(this.money) > 10000) {
+					uni.showToast({
+						title: '代收金额需为1~10000元',
+						icon: 'none',
+						mask: true
+					});
+					return;
+				}
+				this.daishouMoney = this.money;
+			} else if (this.type === 'daofu') {
+				if (!this.money || parseFloat(this.money) < 1 || parseFloat(this.money) > 200) {
+					uni.showToast({
+						title: '到付金额需为1~200元',
+						icon: 'none',
+						mask: true
+					});
+					return;
+				}
+				this.daofuMoney = this.money;
+			} else if (this.type === 'baojia') {
+				if (!this.money || parseFloat(this.money) < 1 || parseFloat(this.money) > 30000) {
+					uni.showToast({
+						title: '保价金额需为1~30000元',
+						icon: 'none',
+						mask: true
+					});
+					return;
+				}
+				this.baojiaMoney = this.money;
+			}
+			this.closeIncrementPop();
+		},
+		showPop(type) {
+			this.type = type;
+			if (((type === 'daishou' || type === 'baojia') && this.daofuMoney) || (type === 'daofu' && (this.daishouMoney || this.baojiaMoney))) {
+				return;
+			}
+			if (type === 'daishou') {
+				this.money = this.daishouMoney;
+				this.incrementPlaceholder = '请输入1-10000（仅保留2位小数）';
+			} else if (type === 'daofu') {
+				this.money = this.daofuMoney;
+				this.incrementPlaceholder = '请输入1-200（仅保留2位小数）';
+			} else if (type === 'baojia') {
+				this.money = this.baojiaMoney;
+				this.incrementPlaceholder = '请输入1-30000之间的整数';
+			}
+			this.incrementVisible = true;
+		},
+		closeIncrementPop() {
+			this.money = '';
+			this.incrementVisible = false;
+		},
+		// 获取订单详情
+		getOrderDetail: async function(list) {
+			try {
+				const res = await selectOrderInfoV2({
+					id: list.id,
+					shopId: list.shopId
+				});
+
+				if (res.status) {
+					const address = res.result.orderInfo;
+					this.setData({
+						address: { ...res.result.goodsInfo[0], ...res.result.orderInfo },
+						region: address.recProvince && address.recCity && address.recCounty ? `${address.recProvince}-${address.recCity}-${address.recCounty}` : '请选择省-市-区'
+					});
+					this.setData({
+						'address.weight': this.address.weight > 0 ? parseFloat(this.address.weight) : 1000,
+						'address.collectionMoney': this.address.collectionMoney ? this.address.collectionMoney : null,
+						'address.freightMoney': this.address.freightMoney ? this.address.freightMoney : null,
+						'address.topayMoney': this.address.topayMoney ? this.address.topayMoney : null
+					});
+				}
+			} catch (err) {
+				console.warn('订单详情', err);
+			}
+		},
+
+		/**
+		 * 选择省市区
+		 */
+		getRegionData: function() {
+			this.$refs.regionRef.showRegion();
+			this.setData({
+				regionVisible: true
+			});
+		},
+
+		/**
+		 * 取消省市区选择
+		 */
+		cancelRegion: function() {
+			setTimeout(() => {
+				this.setData({
+					regionVisible: false
+				});
+			}, 100);
+		},
+
+		/**
+		 * 确定省市区选择
+		 */
+		confirmRegion: function() {
+			const region = this.$refs.regionRef.$data;
+			const province = region.provinceList[region.regionIndex[0]]['text'];
+			const city = region.cityList[region.regionIndex[1]]['text'];
+			const district = region.districtList[region.regionIndex[2]] ? region.districtList[region.regionIndex[2]]['text'] : '';
+			this.setData(
+				{
+					region: `${province}-${city}-${district}`,
+					['address.recProvince']: province,
+					['address.recCity']: city,
+					['address.recCounty']: district,
+					regionErrorTip: null
+				},
+				() => {
+					this.$refs.regionRef.hideRegion();
+					this.validateCanConfirm();
+				}
+			);
+		},
+
+		/**
+		 * 定位
+		 */
+		locationAddress: function() {
+			uni.chooseLocation({
+				success: res => {
+					parseAddress({
+						address: res.address
+					})
+						.then(res => {
+							const address = res.result[0].address;
+							let regionErrorTip;
+							this.setData(
+								{
+									regionErrorTip: (regionErrorTip = validateAddress(address.province, address.city, address.county)) ? `请选择正确的${regionErrorTip}信息` : null,
+									region: address.province && address.city && address.county ? `${address.province}-${address.city}-${address.county}` : '请选择省-市-区',
+									['address.recProvince']: address.province,
+									['address.recCity']: address.city,
+									['address.recCounty']: address.county,
+									['address.recAddress']: address.detail
+								},
+								() => {
+									this.validateCanConfirm();
+								}
+							);
+						})
+						.catch(err => {
+							uni.showToast({
+								title: '定位失败，请重试',
+								icon: 'none',
+								mask: true
+							});
+							console.warn('智能解析失败', err);
+						});
+				}
+			});
+		},
+
+		/**
+		 * 校验是否可以确认
+		 */
+		validateCanConfirm: function() {
+			if (this.validateAddress(this.address)) {
+				this.setData({
+					canConfirm: true
+				});
+			} else {
+				this.setData({
+					canConfirm: false
+				});
+			}
+		},
+
+		/**
+		 * 输入时动态校验
+		 */
+		validateAddress: function(address) {
+			if (isBlank(address.recMan)) {
+				return false;
+			}
+
+			if (isBlank(address.recMobile)) {
+				return false;
+			}
+
+			if (isBlank(address.recProvince) || isBlank(address.recCity) || isBlank(address.recCounty)) {
+				return false;
+			}
+
+			if (isBlank(address.recAddress)) {
+				return false;
+			}
+
+			return true;
+		},
+
+		/**
+		 * 监听详细地址输入
+		 */
+		listenAddress: function(e) {
+			this.setData(
+				{
+					['address.recAddress']: e.detail.value
+				},
+				() => {
+					this.validateCanConfirm();
+				}
+			);
+		},
+
+		/**
+		 * 监听姓名输入
+		 */
+		listenName: function(e) {
+			this.setData(
+				{
+					['address.recMan']: e.detail.value,
+					nameErrorTip: !isBlank(e.detail.value) ? null : '请输入姓名'
+				},
+				() => {
+					this.validateCanConfirm();
+				}
+			);
+		},
+
+		/**
+		 * 监听电话输入
+		 */
+		listenPhone: function(e) {
+			var tmp = e.detail.value.replace(/[^0-9-\*]/g, '');
+			this.setData(
+				{
+					['address.recMobile']: app.globalData.store.getters.grayMap && app.globalData.store.getters.grayMap.grayForPhoneSplit ? changeTel(tmp) : tmp,
+					phoneErrorTip: !isBlank(tmp) ? null : '请输入手机号'
+				},
+				() => {
+					this.validateCanConfirm();
+				}
+			);
+		},
+
+		onBlurPhone: function(e) {
+			var phone = e.detail.value.replace(/\D/g, '');
+			var tmp = /^[1][3-9]\d{9}$/;
+			var reg = new RegExp(tmp, 'g');
+
+			if (reg.exec(phone)) {
+				this.setData({
+					['address.recMobile']: phone,
+					phoneErrorTip: null
+				});
+			}
+		},
+
+		// 打开物品信息弹窗
+		showGoods() {
+			console.log(this.address);
+			let currentGoodsType = this.goodsTypeList.indexOf(this.address.title);
+
+			if (currentGoodsType === -1) {
+				currentGoodsType = 5;
+			}
+			this.changeAddress = { ...this.address };
+			this.setData({
+				// collectionMoney: item.daishouMoney,
+				// freightMoney: item.baojiaMoney,
+				// topayMoney: item.daofuMoney
+				daishouMoney: this.changeAddress.collectionMoney || '',
+				baojiaMoney: this.changeAddress.freightMoney || '',
+				daofuMoney: this.changeAddress.topayMoney || '',
+				currentGoodsType: currentGoodsType,
+				goodsVisible: true
+			});
+			console.log(this.daishouMoney);
+			console.log(this.baojiaMoney);
+			console.log(this.daofuMoney);
+		},
+
+		// 关闭物品信息弹窗
+		closeGoods() {
+			console.log(this.address);
+			console.log(this.changeAddress);
+			this.setData({
+				goodsVisible: false
+			});
+		},
+
+		// 包裹件数，重量减
+		bindMinus(e) {
+			var type = e.currentTarget.dataset.type;
+			var nums = this.changeAddress.weight / 1000;
+
+			if (nums > 1) {
+				nums--;
+			} else {
+				return;
+			}
+
+			this.setNumsData(nums, type);
+		},
+
+		// 包裹件数,重量加
+		bindPlus(e) {
+			var type = e.currentTarget.dataset.type;
+			var nums = this.changeAddress.weight / 1000;
+
+			if (nums < 100) {
+				nums++;
+			} else {
+				return;
+			}
+
+			this.setNumsData(nums, type);
+		},
+
+		//数量改变设置
+		setNumsData: function(nums, text) {
+			var minStatus = 'normal';
+			var maxStatus = 'normal';
+
+			if (nums <= 1) {
+				nums = 1;
+				minStatus = 'disabled';
+			}
+
+			if (text === 'weight') {
+				if (nums >= 100) {
+					nums = 100;
+					maxStatus = 'disabled';
+				}
+				this.$nextTick(() => {
+					this.setData({
+						['changeAddress.weight']: nums * 1000,
+						minWeightStatus: minStatus,
+						maxWeightStatus: maxStatus
+					});
+				});
+			}
+		},
+
+		onBlurWeight(e) {
+			console.log(e);
+			let weight;
+
+			if (/^[0-9]{0,}(.[0-9]{1})$/g.test(e.detail.value)) {
+				weight = +parseFloat(e.detail.value).toFixed(1);
+			} else if (/^[0-9]{0,}(.[0-9]{2,})$/g.test(e.detail.value)) {
+				weight = +parseFloat(e.detail.value).toFixed(2);
+			} else {
+				weight = parseInt(e.detail.value);
+			}
+
+			if (weight == null || weight <= 0 || weight > 100) {
+				uni.showToast({
+					title: '重量需为1~100kg',
+					icon: 'none',
+					mask: true
+				});
+			}
+
+			this.setData({
+				['changeAddress.weight']: weight * 1000 || 1000
+			});
+		},
+
+		codHelp(e) {
+			uni.showToast({
+				title: '此服务需先由网点为您开通，具体请咨询对应网点',
+				icon: 'none',
+				mask: true
+			});
+		},
+
+		// 代收金额输入时触发,如果有值就展示代收货款提示文案
+		onInputCod(e) {
+			let showCodHelpTips = e.detail.value.length > 0;
+
+			if (showCodHelpTips != this.showCodHelpTips) {
+				this.setData({
+					showCodHelpTips: showCodHelpTips
+				});
+			}
+		},
+
+		onBlurCod(e) {
+			let cod;
+
+			if (/^[0-9]{0,}(.[0-9]{1,})$/g.test(e.detail.value)) {
+				cod = +parseFloat(e.detail.value).toFixed(1);
+			} else {
+				cod = parseInt(e.detail.value);
+			}
+
+			if (cod != null && (cod <= 0 || cod > 10000)) {
+				uni.showToast({
+					title: '代收金额需为1~10000元',
+					icon: 'none',
+					mask: true
+				});
+			}
+
+			this.setData({
+				['changeAddress.collectionMoney']: cod || null
+			});
+		},
+
+		onBlurOtherGoodsType(e) {
+			this.setData({
+				['changeAddress.title']: e.detail.value
+			});
+		},
+
+		onChangeGoodsType(e) {
+			const index = e.currentTarget.dataset.index;
+			this.setData({
+				currentGoodsType: index,
+				['changeAddress.title']: index === 5 ? '' : this.goodsTypeList[index],
+				otherGoodsTypeFocus: true
+			});
+		},
+
+		// 物品信息提交
+		onConfirm() {
+			const weight = this.changeAddress.weight / 1000;
+			const cod = this.changeAddress.collectionMoney;
+			const goodsType = this.currentGoodsType;
+			this.changeAddress.collectionMoney = this.daishouMoney;
+			this.changeAddress.freightMoney = this.baojiaMoney;
+			this.changeAddress.topayMoney = this.daofuMoney;
+			if (weight == null || weight <= 0 || weight > 100) {
+				uni.showToast({
+					title: '重量需为1~100kg',
+					icon: 'none',
+					mask: true
+				});
+				return;
+			}
+
+			if ((this.address.collectionMoney && !this.daishouMoney) || (this.address.freightMoney && !this.baojiaMoney) || (this.address.topayMoney && !this.daofuMoney)) {
+				uni.showToast({
+					title: '编辑订单不能消除增值服务',
+					icon: 'none',
+					mask: true
+				});
+				return;
+			}
+
+			if (goodsType === 5 && isBlank(this.changeAddress.title)) {
+				uni.showToast({
+					title: '物品类型不能为空',
+					icon: 'none',
+					mask: true
+				});
+				return;
+			}
+			console.log(this.address);
+			console.log(this.changeAddress);
+			this.setData({
+				address: this.changeAddress
+			});
+			console.log(this.address);
+			this.closeGoods();
+		},
+
+		// 填写寄件人
+		toEditSend: function() {
+			const send = {
+				address: this.address.sendAddress,
+				city: this.address.sendCity,
+				district: this.address.sendCounty,
+				isDefault: false,
+				name: this.address.sendMan,
+				phone: this.address.sendMobile || this.address.sendPhone,
+				province: this.address.sendProvince
+			};
+			uni.navigateTo({
+				url: `/pagesPackage/newAddress/newAddress?mode=9&address=${encodeURIComponent(JSON.stringify(send))}`
+			});
+		},
+
+		// 跳转到寄件人地址簿
+		toAddressBook: function() {
+			uni.navigateTo({
+				url: `/pagesPackage/sendAddressBook/sendAddressBook?mode=4`
+			});
+		},
+
+		/**
+		 * 绑定用户输入的备注
+		 */
+		onInputRemark: function(e) {
+			this.setData({
+				['address.sellerMessage']: e.detail.value
+			});
+		},
+
+		// 编辑订单提交
+		submitOrder: function() {
+			const address = this.address;
+			console.log(address);
+
+			if (this.nameErrorTip) {
+				uni.showToast({
+					title: '请核对收件人姓名',
+					icon: 'none',
+					mask: true
+				});
+				return;
+			}
+
+			if (this.phoneErrorTip || !isMobileOrTel(address.recMobile || address.recPhone)) {
+				uni.showToast({
+					title: '请核对收件人手机号',
+					icon: 'none',
+					mask: true
+				});
+				return;
+			}
+
+			if (!address.recAddress) {
+				uni.showToast({
+					title: '请输入收件人的详细地址',
+					icon: 'none',
+					mask: true
+				});
+				return;
+			}
+
+			if (address.recAddress.length < 4) {
+				uni.showToast({
+					title: '详细地址必须在4-50个汉字之间',
+					icon: 'none',
+					mask: true
+				});
+				return false;
+			}
+
+			editMiniOrder({
+				id: address.id,
+				sendMan: address.sendMan,
+				sendPhone: address.sendMobile || address.sendPhone,
+				sendProvince: address.sendProvince,
+				sendCity: address.sendCity,
+				sendCounty: address.sendCounty,
+				sendAddress: address.sendAddress,
+				recMan: address.recMan,
+				recPhone: address.recMobile || address.recPhone,
+				recProvince: address.recProvince,
+				recCity: address.recCity,
+				recCounty: address.recCounty,
+				recAddress: address.recAddress,
+				goodsType: address.title,
+				remark: address.sellerMessage,
+				weight: address.weight,
+			 collectionMoney: address.collectionMoney ? parseFloat(address.collectionMoney) : 0,
+				freightMoney: address.freightMoney ? parseFloat(address.freightMoney) : 0,
+				topayMoney: address.topayMoney ? parseFloat(address.topayMoney) : 0
+			}).then(res => {
+				if (res.status) {
+					uni.navigateBack({
+						delta: 1
+					});
+				} else {
+					uni.showToast({
+						title: res.message,
+						icon: 'none',
+						mask: true
+					});
+				}
+			});
+		},
+
+		onTouchMove() {
+			return;
+		}
+	}
+};
+</script>
+<style lang="scss" scoped>
+.trangle{
+	width: 0px;
+	height: 0px;
+    border-bottom: 24rpx solid #F7FBFF;
+    border-left: 22rpx solid transparent;
+    border-right: 22rpx solid transparent;
+    position: absolute;
+    bottom: 0;
+    left: 56rpx;
+}
+	/deep/.placeholder32 {
+		font-size: 28rpx !important;
+		font-weight: normal !important;
+		color: #999999 !important;
+	}
+.content {
+	width: 710rpx;
+	border-radius: 16rpx;
+	background: #fff;
+	margin: 20rpx;
+}
+
+.address {
+	height: 150rpx;
+	display: flex;
+	align-items: center;
+}
+
+.logo {
+	border-radius: 50%;
+	margin: 0 30rpx;
+	color: #fff;
+	font-size: 22rpx;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	.logo-image {
+		width: 46rpx;
+		height: 46rpx;
+	}
+}
+
+.address .address-info {
+	flex: 1;
+	padding: 30rpx 0;
+}
+
+.x-line {
+	width: 710rpx;
+	height: 1rpx;
+	background-color: #e6e6e6;
+}
+
+.y-line {
+	width: 1rpx;
+	height: 45rpx;
+	background-color: #e6e6e6;
+}
+
+.tip1 {
+	color: #999;
+	font-size: 28rpx;
+}
+
+.tip2 {
+	color: #ccc;
+	font-size: 24rpx;
+}
+
+.name {
+	color: #333;
+	font-weight: 500;
+	font-size: 28rpx;
+}
+
+.province {
+	color: #999;
+	font-size: 24rpx;
+	margin-top: 14rpx;
+}
+
+.ellipsis-1 {
+	display: -webkit-box;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 1;
+	overflow: hidden;
+}
+
+.ellipsis-2 {
+	display: -webkit-box;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 2;
+	overflow: hidden;
+	word-break: break-all;
+}
+
+.opt {
+	color: #3b95fa;
+	font-size: 24rpx;
+	width: 130rpx;
+	height: 100%;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+}
+
+.increment-money-pop {
+	background: #ffffff;
+	border-radius: 16rpx;
+	width: 640rpx;
+	position: relative;
+	.close-btn {
+		position: absolute;
+		right: 20rpx;
+		top: 37rpx;
+		width: 34rpx;
+		height: 34rpx;
+	}
+	.increment-money-header {
+		padding-top: 30rpx;
+		font-size: 34rpx;
+		text-align: center;
+		font-weight: 500;
+		color: #333333;
+	}
+	.increment-money-input-volumn {
+		padding: 60rpx 48rpx;
+		border-bottom: 1rpx solid rgba(0, 0, 0, 0.1);
+		.increment-tips {
+			font-size: 26rpx;
+			font-weight: 400;
+			color: #b3b3b3;
+			padding-top: 10rpx;
+		}
+		.increment-money-box {
+			position: relative;
+			.increment-money-input {
+				font-size: 34rpx;
+				font-weight: bold;
+				height: 80rpx;
+				border-radius: 0;
+				border-bottom: 1rpx solid rgba(0, 0, 0, 0.1);
+				text-align: left;
+			}
+			.increment-money-unit {
+				position: absolute;
+				top: 20rpx;
+				right: 0;
+				font-size: 34rpx;
+				font-weight: 400;
+				color: #333333;
+			}
+		}
+	}
+
+	.bottom-btn {
+		display: flex;
+		width: 100%;
+		.cancel-btn {
+			width: calc(50% - 2rpx);
+			font-size: 34rpx;
+			font-weight: 500;
+			color: #999999;
+			text-align: center;
+			padding: 30rpx 0;
+			border-right: 2rpx solid rgba(0, 0, 0, 0.1);
+		}
+		.confirm-btn {
+			width: 50%;
+			font-size: 34rpx;
+			font-weight: 500;
+			color: #3b95fa;
+			text-align: center;
+			padding: 30rpx 0;
+		}
+	}
+}
+.increment-info {
+	margin-bottom: 20rpx;
+	.label {
+		font-size: 28rpx;
+		font-weight: 500;
+		color: #333333;
+		background-color: #ffffff;
+		padding: 30rpx;
+		position: relative;
+	}
+	.increment-list {
+		background: #F7FBFF;
+		.increment-column {
+			padding: 30rpx;
+			border-bottom: 1rpx solid #e6e6e6;
+			.increment-column-info {
+				display: flex;
+				align-items: center;
+				justify-content: space-between;
+
+				.increment-column-left {
+					font-size: 28rpx;
+					font-weight: 400;
+					color: #333333;
+				}
+				.increment-column-right {
+					font-size: 28rpx;
+					font-weight: 400;
+					.placeholder {
+						color: #b3b3b3;
+					}
+				}
+			}
+			.increment-column-tips {
+				font-size: 24rpx;
+				font-weight: 400;
+				color: #f5242d;
+			}
+		}
+	}
+}
+/* pages/components/editExpress/editExpress.wxss */
+.confirm-btn {
+	width: 100%;
+	padding: 24rpx 30rpx 50rpx;
+	background-color: #ffffff;
+}
+.send {
+	margin-bottom: 20rpx;
+}
+
+.send-header,
+.receive-header {
+	height: 76rpx;
+	border-bottom: 1rpx solid #e6e6e6;
+	padding: 0 30rpx;
+	display: flex;
+	justify-content: space-between;
+	line-height: 76rpx;
+	font-size: 28rpx;
+	background: #fff;
+	align-items: center;
+}
+
+.send-ico {
+	display: inline-block;
+	width: 42rpx;
+	height: 42rpx;
+	border-radius: 50%;
+	text-align: center;
+	margin-right: 20rpx;
+	background: #3b95fa;
+	color: #fff;
+	line-height: 42rpx;
+}
+
+.send-con {
+	height: 162rpx;
+	padding: 20rpx 30rpx 0;
+	background: #fff;
+	position: relative;
+}
+
+.rec_name {
+	color: #333;
+	font-size: 28rpx;
+	font-weight: bold;
+	line-height: 44rpx;
+	display: flex;
+	align-items: center;
+}
+
+.text {
+	margin-right: 20rpx;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+	max-width: 310rpx;
+	display: inline-block;
+}
+
+.rec_addr {
+	color: #444;
+	font-size: 26rpx;
+	line-height: 44rpx;
+}
+
+.arrow-ico {
+	position: absolute;
+	top: 50rpx;
+	right: 32rpx;
+	font-size: 40rpx;
+	color: #999999;
+}
+
+.receive {
+	margin-bottom: 20rpx;
+}
+
+.receive-ico {
+	display: inline-block;
+	width: 42rpx;
+	height: 42rpx;
+	border-radius: 50%;
+	text-align: center;
+	margin-right: 20rpx;
+	background: #ff8a00;
+	color: #fff;
+	line-height: 42rpx;
+}
+
+.sendAddress {
+	width: 500rpx;
+	display: -webkit-box;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 1;
+	overflow: hidden;
+	word-break: break-all;
+}
+
+.name-phone {
+	width: 100%;
+	height: 110rpx;
+	background: #fff;
+	box-sizing: border-box;
+	display: flex;
+	flex-direction: row;
+	align-items: center;
+}
+
+.name-phone .name {
+	width: 45%;
+	margin-left: 30rpx;
+}
+
+.name-phone .vertical-line {
+	width: 1px;
+	height: 70rpx;
+	background: #e6e6e6;
+}
+
+.name-phone .phone {
+	width: 45%;
+	margin-left: 30rpx;
+	font-size: 28rpx;
+}
+
+.error-label {
+	font-size: 22rpx;
+	color: #ff8a00;
+}
+
+.float-label {
+	font-size: 22rpx;
+	color: #ccc;
+}
+
+.input-place-holder {
+	font-size: 28rpx;
+	color: #ccc;
+	line-height: 40rpx;
+}
+
+.horizontal-line {
+	width: 720rpx;
+	height: 1px;
+	background: #e6e6e6;
+	align-self: flex-end;
+}
+
+.location {
+	width: 100%;
+	height: 110rpx;
+	background: #fff;
+	box-sizing: border-box;
+	display: flex;
+	flex-direction: row;
+}
+
+.location .address {
+	height: 100%;
+	width: 85%;
+	margin-left: 30rpx;
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	font-size: 28rpx;
+}
+
+.location .gps {
+	width: 15%;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+}
+
+.location .gps image {
+	width: 28rpx;
+	height: 36rpx;
+}
+
+.full-address {
+	width: 100%;
+	height: 110rpx;
+	background: #fff;
+	box-sizing: border-box;
+	display: flex;
+	flex-direction: row;
+	align-items: center;
+	font-size: 28rpx;
+}
+
+.full-address view {
+	margin-left: 30rpx;
+	width: 100%;
+}
+
+.remark-box {
+	background: #fff;
+	text-align: right;
+}
+.info {
+	height: 88rpx;
+	display: flex;
+	align-items: center;
+	padding: 0 30rpx;
+}
+.label {
+	color: #666;
+	font-size: 28rpx;
+}
+
+.service {
+	flex: 1;
+	margin: 0 30rpx;
+	text-align: right;
+}
+
+.name {
+	color: #333;
+	font-size: 28rpx;
+}
+
+.ellipsis-1 {
+	display: -webkit-box;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 1;
+	overflow: hidden;
+}
+
+.x-line {
+	width: 100%;
+	height: 1px;
+	background-color: #d9d9d9;
+}
+
+.remark {
+	color: #333;
+	font-size: 28rpx;
+	margin-left: 30rpx;
+	flex: 1;
+}
+
+.remark-placeholder {
+	color: #ccc;
+	font-size: 28rpx;
+}
+
+.goods-popup {
+	background-color: #f2f2f2;
+}
+
+.title {
+	color: #333;
+	font-size: 32rpx;
+	font-weight: 500;
+	text-align: center;
+	padding: 37rpx 0;
+	background-color: #fff;
+	position: relative;
+	border-radius: 16rpx 16rpx 0px 0px;
+	.close-btn {
+		position: absolute;
+		top: 30rpx;
+		left: 30rpx;
+	}
+}
+
+.input {
+	height: 112rpx;
+	padding: 10rpx 30rpx;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	color: #333;
+	font-size: 28rpx;
+	background-color: #fff;
+}
+
+.value {
+	display: flex;
+	align-items: center;
+}
+
+.stepper {
+	margin: 0 auto;
+	display: inline-block;
+	margin-right: 10rpx;
+	vertical-align: middle;
+}
+
+.stepper text {
+    width: 46rpx;
+	height: 46rpx;
+    line-height: 43rpx;
+    text-align: center;
+    float: left;
+    color: #333333;
+    font-size: 40rpx;
+	background-color: #F6F6F6;
+	border-radius: 8rpx;
+}
+
+.stepper input {
+	width: 120rpx;
+	height: 52rpx;
+	float: left;
+	font-weight: 600;
+	margin: 0 auto;
+	text-align: center;
+	font-size: 28rpx;
+}
+
+.stepper .normal {
+	color: #333333;
+}
+
+.stepper .disabled {
+	color: #B3B3B3;
+}
+
+.goods-popup .x-line {
+	width: 720rpx;
+	height: 1px;
+	background-color: #d9d9d9;
+	margin-left: 30rpx;
+}
+
+.cod {
+	margin-top: 50rpx;
+}
+
+.cod-tip {
+	padding: 12rpx 30rpx 32rpx 30rpx;
+	color: #666;
+	font-size: 24rpx;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+}
+
+.tip-message {
+	height: 38rpx;
+	display: flex;
+	align-items: center;
+	line-height: 1;
+}
+
+.icon {
+	width: 22rpx;
+	height: 22rpx;
+	padding: 8rpx;
+	vertical-align: middle;
+}
+
+.goods-type {
+	padding: 0 30rpx 0 30rpx;
+	background-color: #fff;
+}
+
+.goods-type-list {
+	padding: 40rpx 0 22rpx 0;
+	display: flex;
+	justify-content: space-between;
+	flex-wrap: wrap;
+}
+
+.goods-type-item {
+	width: 210rpx;
+	height: 66rpx;
+	line-height: 66rpx;
+	text-align: center;
+	border: 2rpx solid #999;
+	border-radius: 10rpx;
+	color: #999;
+	font-size: 28rpx;
+	margin-bottom: 28rpx;
+}
+
+.goods-type-item-selected {
+	width: 210rpx;
+	height: 66rpx;
+	line-height: 66rpx;
+	text-align: center;
+	border: 2rpx solid #3b95fa;
+	background-color: #d8eafe;
+	border-radius: 10rpx;
+	color: #3b95fa;
+	font-size: 28rpx;
+	margin-bottom: 28rpx;
+}
+
+.goods-type-input {
+	padding-bottom: 10rpx;
+	border-bottom: 2rpx solid #d9d9d9;
+	color: #333;
+	font-size: 28rpx;
+}
+
+.confirm {
+	width: 690rpx;
+	height: 80rpx;
+	line-height: 80rpx;
+	background-color: #3b95fa;
+	border-radius: 10rpx;
+	color: #fff;
+	font-size: 32rpx;
+	text-align: center;
+}
+
+.confirm:active {
+	opacity: 0.7;
+}
+
+.submit-bar {
+	width: 750rpx;
+	height: 130rpx;
+	background: #fff;
+	position: fixed;
+	left: 0;
+	bottom: 0;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	box-shadow: 1px 1px 7rpx #e6e6e6 inset;
+}
+
+.submit-bar .submit-btn {
+	width: 690rpx;
+	height: 80rpx;
+	background: #3b95fa;
+	border-radius: 10rpx;
+	color: #fff;
+	font-size: 32rpx;
+	line-height: 36rpx;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+}
+</style>

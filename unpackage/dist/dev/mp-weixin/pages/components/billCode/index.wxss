@@ -1,0 +1,77 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* pages/components/orderBill/index.wxss */
+.orderBillComponent {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #fff;
+    padding: 20rpx 30rpx;
+    font-size: 30rpx;
+    color: #333;
+}
+.billCodeInput {
+    width: 70%;
+}
+.orderBillScanImg {
+    width: 40rpx;
+    height: 41rpx;
+}
+

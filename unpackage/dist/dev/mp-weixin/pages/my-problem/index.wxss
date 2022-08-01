@@ -1,0 +1,124 @@
+
+.tabs {
+    display: flex;
+    height: 80rpx;
+    line-height: 80rpx;
+    background-color: #fff;
+}
+.tab-item {
+    flex: 1;
+    height: 100%;
+    text-align: center;
+    font-size: 28rpx;
+    box-sizing: border-box;
+}
+.active {
+    color: #3b95fa;
+    border-bottom: 2px solid #3b95fa;
+}
+.problem-wrapper {
+    margin-top: 20rpx;
+    padding: 20rpx;
+    background-color: #fff;
+}
+.title {
+    color: #333333;
+    font-size: 32rpx;
+    margin-bottom: 16rpx;
+    font-weight: bold;
+}
+.copyimg {
+    /* display: inline-block; */
+    /* position: relative; */
+    box-sizing: border-box;
+    width: 30rpx;
+    height: 30rpx;
+    margin-left: 0rpx;
+    /* margin-right: 10rpx; */
+}
+.time {
+    float: right;
+    color: #999999;
+    font-weight: normal;
+    font-size: 28rpx;
+}
+.problem-text {
+    line-height: 34rpx;
+    font-size: 28rpx;
+    color: #333333;
+    margin-bottom: 10rpx;
+}
+.report-time {
+    line-height: 34rpx;
+    font-size: 28rpx;
+    color: #999999;
+}
+.action-btn {
+    overflow: hidden;
+    padding-top: 20rpx;
+    margin-top: 20rpx;
+    border-top: 1px solid #e6e6e6;
+}
+.action-btn button {
+    width: 160rpx;
+    height: 60rpx;
+    line-height: 60rpx;
+    padding: 0;
+    margin: 0 15rpx;
+    font-size: 28rpx;
+    border: 1rpx solid #e6e6e6;
+    border-radius: 8rpx;
+    color: #666666;
+    float: right;
+    background-color: #fff;
+}
+.action-btn button::after {
+    content: '';
+    display: none;
+}
+.action-btn button.blue {
+    color: #3b95fa;
+    border-color: #3b95fa;
+}
+.header {
+    position: relative;
+    height: 96rpx;
+    line-height: 96rpx;
+    background-color: #f2f2f2;
+    color: #333333;
+    font-size: 34rpx;
+    font-weight: 600;
+    padding-left: 30rpx;
+}
+.reply-input {
+    height: 260rpx;
+    padding: 10px;
+    font-size: 30rpx;
+    width: 100%;
+    box-sizing: border-box;
+}
+.scroll__view {
+    /* height: 100%; */
+    position: relative;
+    box-sizing: border-box;
+    /* height: calc(100vh - 180rpx); */
+}
+.content-count {
+    position: absolute;
+    right: 29rpx;
+    top: 280rpx;
+    font-size: 24rpx;
+    height: 22rpx;
+    color: #cccccc;
+}
+.top {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 2;
+}
+.containt {
+    padding-top: 178rpx;
+}
+

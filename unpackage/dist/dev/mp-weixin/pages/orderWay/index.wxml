@@ -1,0 +1,1 @@
+<block><web-view src="{{url}}" data-event-opts="{{[['message',[['bindmessage',['$event']]]]]}}" bindmessage="__e"></web-view></block>

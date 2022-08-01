@@ -1,0 +1,1 @@
+<view class="configInstructions"><block wx:for="{{configList}}" wx:for-item="item" wx:for-index="index" wx:key="index"><view class="list"><view class="titel">{{item.machine}}</view><view class="body">{{item.manual}}</view><view class="image"><image src="{{item.picPath}}"></image></view></view></block></view>

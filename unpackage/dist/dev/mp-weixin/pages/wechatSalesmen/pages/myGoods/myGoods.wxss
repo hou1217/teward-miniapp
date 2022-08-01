@@ -1,0 +1,126 @@
+
+filter {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+}
+.popup {
+    background: rgba(0, 0, 0, 0) !important;
+}
+.authPrinterTotol {
+    width: 100%;
+    /* margin: 0 auto 10px; */
+    background-color: #fff;
+    position: relative;
+    padding-top: 80rpx;
+    text-align: center;
+    overflow: hidden;
+}
+.closePopup {
+    position: absolute;
+    right: 20rpx;
+    top: 20rpx;
+    font-size: 60rpx;
+    padding: 0 25rpx;
+    color: #ccc;
+}
+.authText {
+    font-size: 36rpx;
+    color: #333333;
+    margin: 30rpx 0;
+}
+.authWxLogin {
+    width: 630rpx;
+    height: 88rpx;
+    line-height: 88rpx;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 32rpx;
+    background: #00bd64;
+    color: #fff;
+    margin: 50rpx auto 80rpx;
+}
+.wxIco {
+    width: 45rpx;
+    height: 45rpx;
+    margin-right: 20rpx;
+}
+.content {
+    padding-top: 88rpx;
+    padding-bottom: 100rpx;
+}
+.item {
+    padding: 20rpx 0 20rpx 30rpx;
+    box-sizing: border-box;
+    background-color: #fff;
+    margin-bottom: 2rpx;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+.img {
+    display: inline-block;
+    width: 120rpx;
+    height: 120rpx;
+}
+.item-box {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    padding: 0 30rpx;
+    color: #333;
+    font-size: 28rpx;
+}
+.money {
+    padding-top: 20rpx;
+}
+.operation {
+    display: flex;
+    align-items: center;
+}
+.y-line {
+    width: 2rpx;
+    height: 90rpx;
+    background-color: #d9d9d9;
+}
+.icon {
+    width: 28rpx;
+    height: 28rpx;
+    padding: 30rpx;
+}
+.new {
+    height: 100rpx;
+    background: #fff;
+    position: fixed;
+    left: 0;
+    bottom: 0;
+    right: 0;
+    display: flex;
+    align-items: center;
+    padding: 10rpx 40rpx;
+    box-shadow: 1rpx 1rpx 1rpx 1rpx #e6e6e6 inset;
+}
+.new-btn {
+    min-width: 300rpx;
+    height: 80rpx;
+    line-height: 80rpx;
+    background: #3b95fa;
+    border-radius: 10rpx;
+    color: #fff;
+    font-size: 32rpx;
+    text-align: center;
+}
+.add_new_btn {
+    background: #fff;
+    color: #ccc;
+    border: 2rpx solid #ccc;
+}
+.icon-box {
+    display: inline-block;
+    width: 80rpx;
+    height: 60rpx;
+    text-align: center;
+}
+

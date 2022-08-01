@@ -1,0 +1,92 @@
+<wxs src="../../utils/filter.wxs" module="filter"></wxs>
+<block>
+  <view class="top">
+    <search-time vue-id="71a9a568-1" id="searchTime" search="{{true}}" time="{{true}}" normal="输入运单号查询"
+      shopVisible="{{false}}" showRelated="{{false}}"
+      data-event-opts="{{[['^timeRange',[['timeRangeEvent']]],['^searchValue',[['searchValue']]]]}}"
+      bind:timeRange="__e" bind:searchValue="__e" bind:__l="__l"></search-time>
+    <view data-event-opts="{{[['tap',[['handleActive',['$event']]]]]}}" class="tabs" bindtap="__e">
+      <view class="{{['tab-item '+(activeTab==0?'active':'')]}}" data-tab="0">{{"待回复("+total1+")"}}</view>
+      <view class="{{['tab-item '+(activeTab==1?'active':'')]}}" data-tab="1">{{"已回复("+total2+")"}}</view>
+    </view>
+  </view>
+  <view class="containt">
+    <block wx:if="{{activeTab==0}}">
+      <view>
+        <block wx:for="{{toBeAnsweredList}}" wx:for-item="item" wx:for-index="index" wx:key="index">
+          <view class="problem-wrapper">
+            <view data-item="{{item}}" data-event-opts="{{[['tap',[['toOrderDetail',['$event']]]]]}}" bindtap="__e">
+              <view class="title">{{''+item.billCode+''}}<image class="copyimg" src="/static/images/express/copy.png"
+                  data-content="{{item.billCode}}" data-event-opts="{{[['tap',[['copyBillCode',['$event']]]]]}}"
+                  catchtap="__e"></image>
+                <view class="time">{{filter.formatTime(item.recordTime,'MM-dd HH:mm:ss')}}</view>
+              </view>
+              <view class="problem-text">{{"问题类型："+item.problemTypeName}}</view>
+              <view class="problem-text">{{"问题原因："+item.problemReason}}</view>
+            </view>
+            <view class="action-btn"><button data-id="{{item.billCode}}"
+                data-event-opts="{{[['tap',[['toExpress',['$event']]]]]}}" bindtap="__e">查看物流</button><button
+                data-item="{{item}}" data-event-opts="{{[['tap',[['problemInfo',['$event']]]]]}}"
+                bindtap="__e">问题信息</button><button class="blue" data-item="{{item}}"
+                data-event-opts="{{[['tap',[['reply',['$event']]]]]}}" bindtap="__e">回复</button></view>
+          </view>
+        </block>
+        <block wx:if="{{toBeAnsweredList.length>0}}">
+          <view>
+            <block wx:if="{{!loadOver0}}">
+              <view class="loadOver">上拉加载更多...</view>
+            </block>
+            <block wx:if="{{loadOver0}}">
+              <view class="loadOver">数据已加载完全</view>
+            </block>
+          </view>
+        </block>
+      </view>
+    </block>
+    <block wx:else>
+      <view>
+        <block wx:for="{{answeredList}}" wx:for-item="item" wx:for-index="index" wx:key="index">
+          <view class="problem-wrapper">
+            <view data-item="{{item}}" data-event-opts="{{[['tap',[['toOrderDetail',['$event']]]]]}}" bindtap="__e">
+              <view class="title">{{''+item.billCode+''}}<image class="copyimg" data-content="{{item.billCode}}"
+                  src="/static/images/express/copy.png" data-event-opts="{{[['tap',[['copyBillCode',['$event']]]]]}}"
+                  catchtap="__e"></image>
+                <view class="time">{{filter.formatTime(item.recordTime,'MM-dd HH:mm:ss')}}</view>
+              </view>
+              <view class="problem-text">{{"问题类型："+item.problemTypeName}}</view>
+              <view class="problem-text">{{"问题原因："+item.problemReason}}</view>
+            </view>
+            <view class="action-btn"><button data-id="{{item.billCode}}"
+                data-event-opts="{{[['tap',[['toExpress',['$event']]]]]}}" bindtap="__e">查看物流</button><button
+                data-item="{{item}}" data-event-opts="{{[['tap',[['problemInfo',['$event']]]]]}}"
+                bindtap="__e">问题信息</button><button class="blue" data-item="{{item}}"
+                data-event-opts="{{[['tap',[['reply',['$event']]]]]}}" bindtap="__e">再次回复</button></view>
+          </view>
+        </block>
+        <block wx:if="{{answeredList.length>0}}">
+          <view>
+            <block wx:if="{{!loadOver1}}">
+              <view class="loadOver">上拉加载更多...</view>
+            </block>
+            <block wx:if="{{loadOver1}}">
+              <view class="loadOver">数据已加载完全</view>
+            </block>
+          </view>
+        </block>
+      </view>
+    </block>
+    <block
+      wx:if="{{activeTab==0&&toBeAnsweredList.length==0&&emptyShow0||activeTab==1&&answeredList.length==0&&emptyShow1}}">
+      <empty vue-id="71a9a568-2" is-empty="{{false}}" text-top="{{activeTab==0?'您的订单状态良好，暂无问题件～':'没有已回复数据'}}"
+        text-bottom=" " bind:__l="__l"></empty>
+    </block>
+  </view>
+  <van-popup vue-id="71a9a568-3" show="{{showPopup}}" position="bottom"
+    data-event-opts="{{[['^close',[['closePopup']]]]}}" bind:close="__e" bind:__l="__l" vue-slots="{{['default']}}">
+    <view class="header">{{'回复：'+(currentOrder&&currentOrder.problemTypeName)+''}}<text
+        class="content-count">{{textareaValue.length+"/500"}}</text></view><textarea class="reply-input" maxlength="500"
+      cursor-spacing="260rpx" placeholder="请输入内容" focus="{{showPopup}}"
+      data-event-opts="{{[['input',[['input',['$event']]]],['confirm',[['complete',['$event']]]]]}}"
+      value="{{textareaValue}}" bindinput="__e" bindconfirm="__e"></textarea>
+  </van-popup>
+</block>

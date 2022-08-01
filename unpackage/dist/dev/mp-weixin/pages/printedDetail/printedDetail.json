@@ -1,0 +1,7 @@
+{
+  "enablePullDownRefresh": false,
+  "usingComponents": {
+    "more-operations": "/pages/components/moreOperations/moreOperations",
+    "print-detail": "/pages/components/printDetail/printDetail"
+  }
+}

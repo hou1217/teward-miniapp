@@ -1,0 +1,8 @@
+{
+  "navigationBarTitleText": "账单管理",
+  "usingComponents": {
+    "search-time": "/pages/components/searchTime/searchTime",
+    "van-popup": "/components/popup/index",
+    "i-popup": "/components/popup/index"
+  }
+}

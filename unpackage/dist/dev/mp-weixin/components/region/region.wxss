@@ -1,0 +1,52 @@
+
+.custom-picker {
+    width: 100%;
+    position: fixed;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    z-index: 99;
+}
+.custom-picker .gray {
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+}
+.custom-picker .box {
+    width: 100%;
+    position: absolute;
+    left: 0;
+    top: 100%;
+    right: 0;
+    bottom: 0;
+    background: #fff;
+}
+.custom-picker .box .title {
+    padding: 0 30rpx;
+    line-height: 100rpx;
+    font-size: 36rpx;
+    box-sizing: border-box;
+    border-bottom: 1px solid #e6e6e6;
+}
+.close {
+    color: #696969;
+}
+.ok {
+    float: right;
+    color: #0aba07;
+}
+.custom-picker .box picker-view {
+    width: 100%;
+    height: 450rpx;
+    margin-bottom: 20rpx;
+}
+.custom-picker .box picker-view view {
+    text-align: center;
+}
+.custom-picker .box .btn {
+    line-height: 90rpx;
+    text-align: center;
+    color: #fff;
+    background: #3b95fa;
+}
+

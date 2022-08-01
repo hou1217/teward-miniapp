@@ -1,0 +1,11 @@
+
+.content {
+    color: #333;
+    font-size: 30rpx;
+}
+.footer-tip {
+    font-size: 24rpx;
+    color: #999;
+    margin-right: 28rpx;
+}
+

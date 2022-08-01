@@ -1,0 +1,1 @@
+<view class="container"><view class="title">如何使用寄件码?</view><view class="content">1.首次使用寄件码需要设置寄件信息，寄件地址可以设置为商家的地址，也可以让客户自己填写;</view><image class="helpImg" src></image><view class="content">2.商户可向客户展示该二维码，客户扫码给商户下单;</view><image class="helpImg" src></image><view class="content">3.更该寄件地址设置，寄件二维码也会更新，同时商户下单给你的寄件地址也会修改。</view><image class="helpImg"></image></view>

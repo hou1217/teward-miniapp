@@ -1,0 +1,11 @@
+{
+  "navigationBarTitleText": "改收件信息",
+  "enablePullDownRefresh": true,
+  "usingComponents": {
+    "region": "/components/region/region",
+    "search-time": "/pages/components/searchTime/searchTime",
+    "van-popup": "/components/popup/index",
+    "order-bill": "/pages/components/billCode/index",
+    "i-icon": "/components/icon/index"
+  }
+}

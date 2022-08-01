@@ -1,0 +1,5 @@
+{
+  "usingComponents": {
+    "image-cropper": "/components/imageCropper/image-cropper"
+  }
+}

@@ -1,0 +1,85 @@
+
+.content {
+    width: 100%;
+    box-sizing: border-box;
+    padding-bottom: 100rpx;
+}
+.cell {
+    display: flex;
+    align-items: center;
+    padding: 20rpx 30rpx;
+    box-sizing: border-box;
+    margin-bottom: 2rpx;
+    background-color: #fff;
+    color: #333;
+    font-size: 28rpx;
+}
+.label {
+    width: 200rpx;
+    color: #666;
+    font-size: 30rpx;
+}
+.must {
+    color: #d90000;
+    margin-left: 10rpx;
+    font-weight: 500;
+    font-size: 26rpx;
+}
+.tip {
+    color: #999;
+    font-size: 22rpx;
+}
+.value {
+    flex: 1;
+    position: relative;
+}
+.closeImg {
+    width: 44rpx;
+    height: 44rpx;
+    position: absolute;
+    top: -18rpx;
+    left: 90rpx;
+    z-index: 99;
+}
+.img {
+    width: 120rpx;
+    height: 120rpx;
+}
+.goods-text {
+    text-align: center;
+    font-size: 28rpx;
+    color: #333;
+}
+.add {
+    display: block;
+    width: 32rpx;
+    height: 32rpx;
+    margin: 0 auto 10rpx;
+}
+.text {
+    font-size: 28rpx;
+    color: #888;
+}
+.save {
+    height: 100rpx;
+    background: #fff;
+    position: fixed;
+    left: 0;
+    bottom: 0;
+    right: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 1rpx 1rpx 1rpx 1rpx #e6e6e6 inset;
+}
+.save-btn {
+    width: 690rpx;
+    height: 80rpx;
+    line-height: 80rpx;
+    background: #3b95fa;
+    border-radius: 10rpx;
+    color: #fff;
+    font-size: 32rpx;
+    text-align: center;
+}
+

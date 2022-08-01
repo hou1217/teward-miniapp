@@ -1,0 +1,134 @@
+
+.container {
+    margin: 50rpx 30rpx 0 30rpx;
+}
+._container {
+    margin-top: 20rpx;
+}
+.order {
+    position: relative;
+    padding: 20rpx 30rpx 0 30rpx;
+    background-color: #fff;
+}
+.title {
+    padding-bottom: 20rpx;
+    font-size: 28rpx;
+    color: #333333;
+    border-bottom: 1px solid #e6e6e6;
+}
+.addr-textarea {
+    position: relative;
+    padding: 30rpx 30rpx 0 30rpx;
+    border-radius: 12rpx;
+    z-index: 1 !important;
+}
+.textarea {
+    position: relative;
+    width: 100%;
+    height: 116rpx;
+    padding-bottom: 40rpx;
+    font-size: 26rpx;
+    color: #333333;
+    z-index: 1 !important;
+}
+.addr {
+    padding: 26rpx 0;
+    font-size: 28rpx;
+    color: #0f92f4;
+    text-align: center;
+    border-top: 1px solid #e6e6e6;
+}
+.addr-empty1 {
+    position: absolute;
+    bottom: 5rpx;
+    right: 0;
+    color: #0f92f4;
+}
+.explain {
+    width: 260rpx;
+    height: 40rpx;
+    line-height: 40rpx;
+    margin: 30rpx auto;
+    text-align: center;
+    color: #ff9515;
+    font-size: 24rpx;
+}
+.dot {
+    display: inline-block;
+    width: 26rpx;
+    height: 26rpx;
+    line-height: 24rpx;
+    text-align: center;
+    border: 1px solid #ff9515;
+    border-radius: 50%;
+    margin-right: 10rpx;
+}
+.explain_cont {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    z-index: 30;
+    width: 554rpx;
+    height: 690rpx;
+    margin: -345rpx 0 0 -277rpx;
+    background-color: #fff;
+    border-radius: 10rpx;
+    padding: 30rpx 50rpx;
+    box-sizing: border-box;
+}
+.explain_cont .title {
+    position: relative;
+    font-size: 32rpx;
+    color: #333;
+    text-align: center;
+    margin-bottom: 40rpx;
+}
+.explain_cont .close {
+    position: absolute;
+    right: 0;
+    top: 0;
+    width: 21rpx;
+    height: 23rpx;
+}
+.explain_cont .temp {
+    width: 100%;
+    font-size: 28rpx;
+}
+.explain_cont ._dot {
+    width: 36rpx;
+    height: 36rpx;
+    line-height: 36rpx;
+    text-align: center;
+    margin-right: 20rpx;
+    border-radius: 50%;
+    background-color: #3b95fa;
+    color: #fff;
+}
+.explain_cont .cont {
+    width: calc(100% - 56rpx);
+    line-height: 40rpx;
+}
+.explain_cont ._dot,
+.explain_cont .cont {
+    display: inline-block;
+    vertical-align: top;
+}
+.explain_cont .img {
+    display: block;
+    width: 380rpx;
+    height: 220rpx;
+    margin: 30rpx auto 50rpx;
+}
+.mask {
+    position: fixed;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 10;
+    width: 100%;
+    height: 100%;
+    background-color: #000;
+    opacity: 0.5;
+}
+

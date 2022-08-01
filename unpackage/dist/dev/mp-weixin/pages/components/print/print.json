@@ -1,0 +1,7 @@
+{
+  "component": true,
+  "usingComponents": {
+    "i-icon": "/components/icon/index",
+    "van-popup": "/components/popup/index"
+  }
+}

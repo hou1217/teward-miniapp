@@ -1,0 +1,8 @@
+{
+  "navigationBarTitleText": "申请协议关系",
+  "enablePullDownRefresh": false,
+  "usingComponents": {
+    "region": "/components/region/region",
+    "van-popup": "/components/popup/index"
+  }
+}

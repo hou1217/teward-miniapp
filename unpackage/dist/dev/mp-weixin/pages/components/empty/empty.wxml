@@ -1,0 +1,1 @@
+<block wx:if="{{!isEmpty}}"><view class="container"><image class="img" src="https://fscdn.zto.com/fs1/M02/F8/85/wKhBFl3TgvSABIiTAAB9MrlGVJw975.png"></image><view class="text">{{textTop}}</view><view class="text">{{textBottom}}</view></view></block>

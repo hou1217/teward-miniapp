@@ -1,0 +1,14 @@
+
+.img {
+    display: block;
+    width: 392rpx;
+    height: 368rpx;
+    margin: 160rpx auto 30rpx;
+}
+.text {
+    margin: 0 auto;
+    text-align: center;
+    font-size: 32rpx;
+    color: #666;
+}
+

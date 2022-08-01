@@ -1,0 +1,7 @@
+{
+  "enablePullDownRefresh": false,
+  "navigationBarTitleText": "切换账号",
+  "usingComponents": {
+    "i-account": "/components/account/index"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "enablePullDownRefresh": false,
+  "usingComponents": {
+    "i-address-card": "/components/addressCard/index",
+    "van-popup": "/components/popup/index"
+  }
+}

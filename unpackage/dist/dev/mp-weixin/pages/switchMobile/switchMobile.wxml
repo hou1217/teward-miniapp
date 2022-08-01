@@ -1,0 +1,1 @@
+<block><i-account vue-id="73bb6200-1" confirmText="保存更改" data-event-opts="{{[['^getphonenumber',[['getPhoneNumber']]],['^confirm',[['onConfirm']]]]}}" bind:getphonenumber="__e" bind:confirm="__e" bind:__l="__l"></i-account></block>

@@ -1,0 +1,6 @@
+{
+  "usingComponents": {
+    "search-time": "/pages/components/searchTime/searchTime",
+    "van-popup": "/components/popup/index"
+  }
+}

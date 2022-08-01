@@ -1,0 +1,162 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* pages/center/page/eFaceUseDetail/eFaceUseDetail.wxss */
+.useDetailTitle {
+    font-size: 32rpx;
+    padding: 40rpx 30rpx;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    color: #333;
+}
+.useDetailList {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #fff;
+    padding: 30rpx;
+    font-size: 32rpx;
+    color: #333;
+}
+.useDetailList text {
+    vertical-align: middle;
+}
+.noMoreData {
+    text-align: center;
+    font-size: 30rpx;
+    color: #333;
+    padding: 30rpx;
+}
+.copy-img {
+    display: inline-block;
+    position: relative;
+    box-sizing: border-box;
+    width: 44rpx;
+    height: 44rpx;
+    margin-left: 20rpx;
+    vertical-align: middle;
+}
+.copy-img::before {
+    position: absolute;
+    content: '';
+    top: 0;
+    left: 0;
+    width: 30rpx;
+    height: 30rpx;
+    border-top: 2rpx solid #ccc;
+    border-left: 2rpx solid #ccc;
+}
+.copy-img::after {
+    position: absolute;
+    content: '';
+    top: 6rpx;
+    left: 6rpx;
+    width: 28rpx;
+    height: 28rpx;
+    border: 2rpx solid #ccc;
+}
+
