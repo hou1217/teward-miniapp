@@ -732,8 +732,8 @@ export default {
 				shareId: (eface.shareFrom) ? eface.type === "pu" ? eface.electronicId : eface.id : null,
 				version: '4',
 				shareSheetType: eface.shareFrom || '',
-				takeSiteName: eface.siteName,
-				takeSiteCode: eface.siteCode,
+				takeSiteName: eface.siteName || '',
+				takeSiteCode: eface.siteCode || '',
 				payType: (eface.expressNo === 'SF' || eface.expressNo === 'EMS' || eface.expressNo === 'ZJS') ? eface.selectType ? 3 : 1 : 3
 			};
 			const res = await getMailNo(param);
