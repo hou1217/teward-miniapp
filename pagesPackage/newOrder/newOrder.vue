@@ -1599,8 +1599,8 @@ export default {
                 shareId: (eface.shareFrom) ? eface.type === "pu" ? eface.electronicId : eface.id : null,
 				version: '4',
 				shareSheetType: eface.shareFrom || '',
-				takeSiteName: eface.siteName,
-				takeSiteCode: eface.siteCode,
+				takeSiteName: eface.siteName || '',
+				takeSiteCode: eface.siteCode || '',
 				payType: (eface.expressNo === 'SF' || eface.expressNo === 'EMS' || eface.expressNo === 'ZJS') ? eface.selectType ? 3 : 1 : 3
             }; // flag为‘0’标识蓝牙打印机，否则为云打印
             // 如果是云打印，把数据提交给后端，后端返回结果，整个打印流程就结束了
