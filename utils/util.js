@@ -242,6 +242,13 @@ const isIdCard = (str) => {
 	var reg = new RegExp(tmp, 'g');
 	return reg.exec(str);
 };
+const reportEvent = (name, data) => {
+	// #ifdef MP-WEIXIN
+	if (uni.canIUse('reportEvent')) {
+		wx.reportEvent(name, data)
+	}
+	// #endif
+};
 /** 解析url中的参数值
  *
  * @example
@@ -469,5 +476,6 @@ module.exports = {
 	makePhoneCall,
 	getClientTitleBarInfo,
 	parseAddAddress,
-	changeTel
+	changeTel,
+	reportEvent
 };

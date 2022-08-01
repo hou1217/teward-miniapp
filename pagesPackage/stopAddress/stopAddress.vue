@@ -1,142 +1,159 @@
 <template>
-	<view class="stop-address">
-		<view class="info">
-			<text class="lable">快递公司</text>
-			<view class="info-right">
-				<picker @change="bindPickerChange" class="companyPicker" range-key="expressName" :value="companyIndex" :range="companyList">
-					<view class="right-content">
-						<view class="picker" :class="stopForm.expressName ? '' : 'placeholder32'">{{ stopForm.expressName ? stopForm.expressName : '请选择快递公司' }}</view>
-						<image class="right-icon" src="/pagesPackage/static/image/icn_dropdown.png"></image>
-					</view>
-				</picker>
-			</view>
+	<view class="stop-page">
+		<view class="tab-zone">
+		    <view class="tab" @tap.native.stop="onTab(1)">
+		        <text :class="navSelected === 1 ? 'active' : ''">停发区域列表</text>
+		        <view :class="navSelected === 1 ? 'line active' : 'line'"></view>
+		    </view>
+		    <view class="tab" @tap.native.stop="onTab(2)">
+		        <text  :class="navSelected === 2 ? 'active' : ''">地址可达性查询</text>
+		        <view class="line" :class="navSelected === 2 ? 'line active' : 'line'"></view>
+		    </view>
 		</view>
-		<view class="address-detail">
-			<textarea
-				class="address-input"
-				placeholder="请输入或粘贴地址信息，必须包含省市区和详细地址，多个地址用；或换行隔开（单次最多查询20条）"
-				v-model="stopForm.address"
-				maxlength="-1"
-				placeholder-class="placeholder32"
-				type="text"
-				style="height: 320rpx !important;"
-			/>
-			<image v-if="stopForm.address" src="/pagesPackage/static/image/stopAddress/clear.png" class="clear-address" @tap="clearAddress"></image>
-			<view class="func-list">
-				<view class="func-column" @tap="getRegionData">
-					<image class="func-image" src="/pagesPackage/static/image/stopAddress/address.png"></image>
-					<view class="func-text">选地址</view>
-				</view>
-				<view class="lineY"></view>
-				<view class="func-column" @tap="photoUpload">
-					<image class="func-image" src="/pagesPackage/static/image/stopAddress/tupian.png"></image>
-					<view class="func-text">图片识别</view>
-				</view>
-				<view class="lineY"></view>
-				<view class="func-column" @tap="showVideo">
-					<image class="func-image" src="/pagesPackage/static/image/stopAddress/yuyin.png"></image>
-					<view class="func-text">语音识别</view>
-				</view>
-			</view>
+		<view class="zto-stop-address" v-if="navSelected === 1">
+			<zto-stop-address></zto-stop-address>
 		</view>
-		<view class="search-btn-area"><button type="primary" class="search-btn" @tap="searchSop">查询</button></view>
-		<view class="search-result" v-if="showResult">
-			<view class="search-result-title">查询结果</view>
-			<view class="search-result-list">
-				<view class="search-result-list-column" v-for="(item, index) in resultList" :key="index">
-					<view class="search-result-list-column-header">
-						<view class="search-result-status" :class="item.arriveFlag === 1 ? 'arrive' : ''">
-							{{ item.arriveFlag === 0 ? '查询失败' : item.arriveFlag === 1 ? '可达' : item.arriveFlag === 2 ? '不可达' : '' }}
+		<view class="stop-address" v-if="navSelected === 2">
+			
+			<view class="info">
+				<text class="lable">快递公司</text>
+				<view class="info-right">
+					<picker @change="bindPickerChange" class="companyPicker" range-key="expressName" :value="companyIndex" :range="companyList">
+						<view class="right-content">
+							<view class="picker" :class="stopForm.expressName ? '' : 'placeholder32'">{{ stopForm.expressName ? stopForm.expressName : '请选择快递公司' }}</view>
+							<image class="right-icon" src="/pagesPackage/static/image/icn_dropdown.png"></image>
 						</view>
-						<view class="search-result-pro">{{ item.province }}{{ item.city }}{{ item.county }}</view>
-						<image class="copy-image" @tap="copyPro(item)" src="/pagesPackage/static/image/stopAddress/copy.png"></image>
+					</picker>
+				</view>
+			</view>
+			<view class="address-detail">
+				<textarea
+					class="address-input"
+					placeholder="请输入或粘贴地址信息，必须包含省市区和详细地址，多个地址用；或换行隔开（单次最多查询20条）"
+					v-model="stopForm.address"
+					maxlength="-1"
+					placeholder-class="placeholder32"
+					type="text"
+					style="height: 320rpx !important;"
+				/>
+				<image v-if="stopForm.address" src="/pagesPackage/static/image/stopAddress/clear.png" class="clear-address" @tap="clearAddress"></image>
+				<view class="func-list">
+					<view class="func-column" @tap="getRegionData">
+						<image class="func-image" src="/pagesPackage/static/image/stopAddress/address.png"></image>
+						<view class="func-text">选地址</view>
 					</view>
-					<view class="search-result-address">详细地址：{{ item.detailAddress }}</view>
-					<view class="search-result-reason" v-if="item.reason">
-						原因：
-						<text>{{ item.reason }}</text>
+					<view class="lineY"></view>
+					<view class="func-column" @tap="photoUpload">
+						<image class="func-image" src="/pagesPackage/static/image/stopAddress/tupian.png"></image>
+						<view class="func-text">图片识别</view>
+					</view>
+					<view class="lineY"></view>
+					<view class="func-column" @tap="showVideo">
+						<image class="func-image" src="/pagesPackage/static/image/stopAddress/yuyin.png"></image>
+						<view class="func-text">语音识别</view>
 					</view>
 				</view>
-				<!-- 				<view class="search-result-list-column">
-					<view class="search-result-list-column-header">
-						<view class="search-result-status">不可达</view>
-						<view class="search-result-pro">上海上海市青浦区</view>
-						<image class="copy-image" src="/pagesPackage/static/image/stopAddress/copy.png"></image>
-					</view>
-					<view class="search-result-address">牛华镇中通快递666号</view>
-					<view class="search-result-reason">原因：<text>疫情管控</text></view>
-				</view> -->
 			</view>
-		</view>
-		<view class="all-stop-address-info">
-			<view class="all-info-left">
-				<image class="location-image" src="/pagesPackage/static/image/stopAddress/location.png"></image>
-				<view class="all-info-left-text">中通停发地址信息</view>
-			</view>
-			<view class="all-info-right" @tap="goZtoStop">立即查看</view>
-		</view>
-		<!-- 省-市-区选择弹框 -->
-		<region ref="regionRef" :region-txt="regionText" @confirmDate="confirmRegion" @cancel="cancelRegion"></region>
-		<!-- 打印确认弹框 -->
-		<van-popup
-			borderStyle="border-radius: 22rpx 22rpx 0 0"
-			:show="videoShow"
-			position="bottom"
-			@close="closeVideoShow"
-			@touchmove.native.stop.prevent="catchtouchmove"
-			custom-class="explain-popup-root"
-		>
-			<view class="video-pop">
-				<view class="title">语音识别</view>
-				<view class="content-wrap">
-					<view v-if="step === 1" class="say-wrap">
-						<view class="icon-wrap">
-							<view class="progress-wrap"><view class="icon-address-lines"></view></view>
-						</view>
-						<view class="text">请依次说出姓名、手机号、省市区详细地址信息</view>
-						<view class="text text2">单条语音最长支持60s</view>
-					</view>
-					<view v-if="step === 2" class="say-wrap">
-						<view class="icon-wrap">
-				 		<view class="progress-wrap">
-								<view class="progress"></view>
-								<view class="icon-address-lines"></view>
+			<view class="search-btn-area"><button type="primary" class="search-btn" @tap="searchSop">查询</button></view>
+			<view class="search-result" v-if="showResult">
+				<view class="search-result-title">查询结果</view>
+				<view class="search-result-list">
+					<view class="search-result-list-column" v-for="(item, index) in resultList" :key="index">
+						<view class="search-result-list-column-header">
+							<view class="search-result-status" :class="item.arriveFlag === 1 ? 'arrive' : ''">
+								{{ item.arriveFlag === 0 ? '查询失败' : item.arriveFlag === 1 ? '可达' : item.arriveFlag === 2 ? '不可达' : '' }}
 							</view>
+							<view class="search-result-pro">{{ item.province }}{{ item.city }}{{ item.county }}</view>
+							<image class="copy-image" @tap="copyPro(item)" src="/pagesPackage/static/image/stopAddress/copy.png"></image>
 						</view>
-						<view class="text">请依次说出姓名、手机号、省市区详细地址信息</view>
-						<view class="text text2">单条语音最长支持60s</view>
-					</view>
-					<view v-if="step === 3" class="analysising-wrap">
-						<view class="icon-wrap">
-							<view class="progress-wrap">
-								<view class="progress"></view>
-								<view class="icon-address-cloud"></view>
-							</view>
+						<view class="search-result-address">详细地址：{{ item.detailAddress }}</view>
+						<view class="search-result-reason" v-if="item.reason">
+							原因：
+							<text>{{ item.reason }}</text>
 						</view>
-						<view class="text">正在解析中</view>
 					</view>
-					<view v-if="step === 4" class="success-wrap">
-						<view class="icon-wrap"><view class="icon-success"></view></view>
-						<view class="text">解析成功</view>
-					</view>
-					<view v-if="step === 5" class="error-wrap">
-						<view class="icon-wrap"><view class="icon-error"></view></view>
-				 	<view class="text">声音过于神秘，解析失败了</view>
-					</view>
-				</view>
-				<!-- 				<view class="circle">
-					<circle-progress ref="circleRef"></circle-progress>
-				</view>
-				<view class="tips1">请依此说出省、市、区和详细地址信息</view>
-				<view class="tips2">单条语音最长支持60s</view> -->
-				<view class="bottom">
-					<button type="primary" class="bottom-btn" v-if="step === 1" @tap="touchVoiceStart">开始说</button>
-					<button type="primary" class="bottom-btn" v-if="step === 2" @tap="touchVoiceEnd">说完了</button>
-					<button type="primary" class="bottom-btn" v-if="step === 5" @tap="touchVoiceStart">重新说</button>
+					<!-- 				<view class="search-result-list-column">
+						<view class="search-result-list-column-header">
+							<view class="search-result-status">不可达</view>
+							<view class="search-result-pro">上海上海市青浦区</view>
+							<image class="copy-image" src="/pagesPackage/static/image/stopAddress/copy.png"></image>
+						</view>
+						<view class="search-result-address">牛华镇中通快递666号</view>
+						<view class="search-result-reason">原因：<text>疫情管控</text></view>
+					</view> -->
 				</view>
 			</view>
-		</van-popup>
+<!-- 			<view class="all-stop-address-info">
+				<view class="all-info-left">
+					<image class="location-image" src="/pagesPackage/static/image/stopAddress/location.png"></image>
+					<view class="all-info-left-text">中通停发地址信息</view>
+				</view>
+				<view class="all-info-right" @tap="goZtoStop">立即查看</view>
+			</view> -->
+			<!-- 省-市-区选择弹框 -->
+			<region ref="regionRef" :region-txt="regionText" @confirmDate="confirmRegion" @cancel="cancelRegion"></region>
+			<!-- 打印确认弹框 -->
+			<van-popup
+				borderStyle="border-radius: 22rpx 22rpx 0 0"
+				:show="videoShow"
+				position="bottom"
+				@close="closeVideoShow"
+				@touchmove.native.stop.prevent="catchtouchmove"
+				custom-class="explain-popup-root"
+			>
+				<view class="video-pop">
+					<view class="title">语音识别</view>
+					<view class="content-wrap">
+						<view v-if="step === 1" class="say-wrap">
+							<view class="icon-wrap">
+								<view class="progress-wrap"><view class="icon-address-lines"></view></view>
+							</view>
+							<view class="text">请依次说出姓名、手机号、省市区详细地址信息</view>
+							<view class="text text2">单条语音最长支持60s</view>
+						</view>
+						<view v-if="step === 2" class="say-wrap">
+							<view class="icon-wrap">
+					 		<view class="progress-wrap">
+									<view class="progress"></view>
+									<view class="icon-address-lines"></view>
+								</view>
+							</view>
+							<view class="text">请依次说出姓名、手机号、省市区详细地址信息</view>
+							<view class="text text2">单条语音最长支持60s</view>
+						</view>
+						<view v-if="step === 3" class="analysising-wrap">
+							<view class="icon-wrap">
+								<view class="progress-wrap">
+									<view class="progress"></view>
+									<view class="icon-address-cloud"></view>
+								</view>
+							</view>
+							<view class="text">正在解析中</view>
+						</view>
+						<view v-if="step === 4" class="success-wrap">
+							<view class="icon-wrap"><view class="icon-success"></view></view>
+							<view class="text">解析成功</view>
+						</view>
+						<view v-if="step === 5" class="error-wrap">
+							<view class="icon-wrap"><view class="icon-error"></view></view>
+					 	<view class="text">声音过于神秘，解析失败了</view>
+						</view>
+					</view>
+					<!-- 				<view class="circle">
+						<circle-progress ref="circleRef"></circle-progress>
+					</view>
+					<view class="tips1">请依此说出省、市、区和详细地址信息</view>
+					<view class="tips2">单条语音最长支持60s</view> -->
+					<view class="bottom">
+						<button type="primary" class="bottom-btn" v-if="step === 1" @tap="touchVoiceStart">开始说</button>
+						<button type="primary" class="bottom-btn" v-if="step === 2" @tap="touchVoiceEnd">说完了</button>
+						<button type="primary" class="bottom-btn" v-if="step === 5" @tap="touchVoiceStart">重新说</button>
+					</view>
+				</view>
+			</van-popup>
+		</view>
 	</view>
+	
 </template>
 
 <script>
@@ -144,6 +161,7 @@ import vanPopup from '../../components/popup/index';
 import region from '../../components/region/region';
 import { list } from '../../service/data.js';
 import { canArriveMini } from '../../utils/service';
+import ztoStopAddress from './ztoStopAddress'
 const app = getApp();
 const plugin = requirePlugin('WechatSI');
 const manager = plugin.getRecordRecognitionManager();
@@ -151,10 +169,12 @@ const utils = require('../../utils/util');
 export default {
 	components: {
 		vanPopup,
-		region
+		region,
+		ztoStopAddress
 	},
 	data() {
 		return {
+			navSelected: 1,
 			step: 1,
 			companyList: list,
 			placeholderText: '请输入合作网点提供的面单账号',
@@ -188,10 +208,23 @@ export default {
 		}
 	},
 	methods: {
+		onTab(active) {
+			this.navSelected = active
+			if (active === 1) {
+				utils.reportEvent('address_change_tab', {
+					name: '停发区域列表'
+				})
+			} else if (active === 2) {
+				utils.reportEvent('address_change_tab', {
+					name: '地址可达性查询'
+				})
+			}
+		},
 		clearAddress() {
 			this.stopForm.address = '';
 		},
 		showVideo() {
+			utils.reportEvent('address_can_receive_select_video', {})
 			const that = this;
 			uni.getSetting({
 				success(res) {
@@ -281,6 +314,7 @@ export default {
 				});
 				return;
 			}
+			utils.reportEvent('address_can_receive_search', {})
 			const params = {
 				expressCode: this.stopForm.expressNo,
 				expressName: this.stopForm.expressName,
@@ -395,6 +429,7 @@ export default {
 		 * 图片解析
 		 */
 		photoUpload: function() {
+			utils.reportEvent('address_can_receive_select_photo', {})
 			uni.chooseImage({
 				count: 1,
 				// 默认9
@@ -414,6 +449,9 @@ export default {
 		// 选择快递公司
 		bindPickerChange: function(e) {
 			console.log('picker发送选择改变，携带值为', e.detail.value);
+			if (e.detail.value !== 0) {
+				utils.reportEvent('address_can_receive_company_change', {})
+			}
 			this.setData({
 				companyIndex: e.detail.value,
 				'stopForm.expressNo': this.companyList[e.detail.value].expressNo,
@@ -424,6 +462,7 @@ export default {
 		 * 选择省市区
 		 */
 		getRegionData: function() {
+			utils.reportEvent('address_can_receive_select_address', {})
 			this.$refs.regionRef.showRegion();
 		},
 		/**
@@ -457,6 +496,36 @@ export default {
 </script>
 
 <style scoped lang="scss">
+	.tab-zone {
+	    display: flex;
+	    background: #3B95FA;
+	}
+	.tab {
+	    width: 50%;
+	    display: flex;
+	    flex-direction: column;
+	    align-items: center;
+	}
+	.tab text {
+	    display: block;
+	    padding: 0.6rem 0;
+		font-size: 32rpx;
+		font-weight: 400;
+		color: rgba(255, 255, 255, 0.8);
+	}
+	.tab text.active {
+		font-weight: 600;
+		color: #FFFFFF;
+	}
+	.tab .line {
+	    width: 30%;
+	    height: 0.2rem;
+	    background: transparent;
+	    border-radius: 0.2rem;
+	}
+	.tab .line.active {
+	    background: #FFFFFF;
+	}
 @keyframes spinning {
 	0% {
 		transform: rotate(0);

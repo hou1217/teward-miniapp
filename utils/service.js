@@ -2388,3 +2388,13 @@ export const cannotArriveLimitMini = (params) => {
         '1'
     );
 };
+// 小程序中通停发导出图片
+export const exportMiniStopArea = (params) => {
+    return invokeAuthenticate(
+        `${baseUrl}/exportMiniStopArea`,
+        {
+            data: params
+        },
+        '1'
+    );
+};
