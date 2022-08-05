@@ -2399,3 +2399,13 @@ export const exportMiniStopArea = (params) => {
         '1'
     );
 };
+// 小程序停发地址图片url获取
+export const getMiniFileUrl = (params) => {
+    return invokeAuthenticate(
+        `${baseUrl}/getMiniFileUrl`,
+        {
+            data: params
+        },
+        '1'
+    );
+};

@@ -55,7 +55,6 @@
 		
 		<!-- 省-市-区选择弹框 -->
 		<region ref="regionRef" :region-txt="regionText" @confirmDate="confirmRegion" @cancel="cancelRegion"></region>
-		<xWxmlToCanvas ref="xWxmlToCanvas" :hide="true" :width="375" :height="1000" :xStyle="style" :xWxml="wxml"></xWxmlToCanvas>
 <!-- 		<image  class="topImg" :src="imgSrc" mode="widthFix"></image> -->
 		
 		<canvas canvas-id="myCanvas" style="position: fixed;" :style="{left:leftCanvas,width:canvasWidth,height:canvasHeight}"></canvas>
@@ -65,134 +64,16 @@
 <script>
 import vanPopup from '../../components/popup/index';
 import region from '../../components/region/region';
-import xWxmlToCanvas from '@/components/x-wxml-to-canvas/x-wxml-to-canvas';
 import empty from '../../pages/components/empty/empty';
-import { cannotArriveListMini, cannotArriveLimitMini, exportMiniStopArea } from '../../utils/service';
+import { cannotArriveListMini, cannotArriveLimitMini, exportMiniStopArea, getMiniFileUrl } from '../../utils/service';
 const app = getApp();
 const plugin = requirePlugin('WechatSI');
 const manager = plugin.getRecordRecognitionManager();
 const utils = require('../../utils/util');
-const style = resultList => {
-	return {
-		exportBox: {
-			width: 375,
-			height: (resultList.length) * 40 + 30 + 187 + 75,
-			position: 'relative'
-		},
-		exportWrap: {
-			position: 'relative',
-			width: 375,
-			height: (resultList.length) * 40 + 30
-		},
-		table: {
-			width: 375,
-			height: (resultList.length) * 40 + 30,
-			backgroundColor: '#FFFFFF'
-		},
-		tableTr: {
-			display: 'flex',
-			alignItems: 'center',
-			flexDirection: 'row',
-			width: 375,
-			height: 40
-		},
-		topImg: {
-			width: 375,
-			height: 187,
-			display: 'block',
-		},
-		topTime: {
-			position: 'absolute',
-			width: 375,
-			height: 18,
-			top: 75,
-			left: 0,
-			right: 0,
-			color: '#fff',
-			fontSize: 10,
-			textAlign: 'center',
-		},
-		bottomImg: {
-			width: 375,
-			height: 75,
-			display: 'block',
-		},
-		tableTh: {
-			width: 375,
-			height: 30,
-			backgroundColor: '#eceff4',
-			display: 'flex',
-			flexDirection: 'row',
-			alignItems: 'center',
-		},
-		th: {
-			height: 15,
-		},
-		province: {
-			fontSize: 10,
-			color: '#333333',
-			width: 85,
-			height: 30,
-			textAlign: 'center'
-		},
-		city: {
-			fontSize: 10,
-			color: '#333333',
-			width: 50,
-			height: 30,
-			textAlign: 'center'
-		},
-		county: {
-			fontSize: 10,
-			color: '#333333',
-			width: 50,
-			height: 30,
-			textAlign: 'center'
-		},
-		street: {
-			fontSize: 10,
-			color: '#333333',
-			width: 95,
-			height: 30,
-			textAlign: 'center'
-		},
-		reason: {
-			fontSize: 10,
-			color: '#333333',
-			textAlign: 'center',
-			width: 95,
-			height: 30
-		}
-	};
-};
-const wxml = (resultList, time) => {
-	let html = `<view class="exportBox">
-						<image class="topImg" mode="widthFix" src="/pagesPackage/static/image/stopAddress/top.png" />
-						<text class="topTime">（数据来自快递管家：${time}）</text>
-						<view class="table"><view class="tableTh">
-						<text class="province th">省/自治区/直辖市</text>
-						<text class="city th">地级市</text>
-						<text class="county th">区/县</text>
-						<text class="street th">街道</text>
-						<text class="reason th">原因</text>
-					</view>`;
-	resultList.forEach(item => {
-		html += `<view class="tableTr">
-										<text class="province">${item.province}</text>
-										<text class="city">${item.city}</text>
-										<text class="county">${item.county}</text>
-										<text class="street">${item.street}</text>
-										<text class="reason">${item.reason}</text>
-									</view>`;
-	});
-	html += `</view><image class="bottomImg" mode="widthFix" src="/pagesPackage/static/image/stopAddress/bottom.png" /></view>`;
-	return html;
-};
 export default {
 	components: {
 		vanPopup,
 		region,
-		xWxmlToCanvas,
 		empty
 	},
 	data() {
@@ -205,7 +86,6 @@ export default {
 			canvasHeight: '600rpx',
 			time: '2022-06-02 16:08:08',
 			imgSrc: '',
-			wxml: '',
 			style: '',
 			placeholderText: '请输入合作网点提供的面单账号',
 			address: '',
@@ -231,8 +111,6 @@ export default {
 
 	onLoad: function(options) {
 		this.getList()
-		// this.$refs.xWxmlToCanvas.initCanvasBaseInfo();
-		// this.resultList = [...this.allList];
 	},
 	methods: {
 		downloadNew() {
@@ -247,16 +125,37 @@ export default {
 				districtCode: this.addressForm.districtCode,
 				streetCode: this.addressForm.streetCode
 			}).then(res => {
-				uni.hideLoading()
 				if (res.status) {
 					//获取图片
+					this.getPhotoUrl(res.result)
+					
+				} else {
+					uni.hideLoading()
+					uni.showToast({
+					    title: res.message,
+						icon: 'none',
+					    mask: true,
+					    duration: 2000
+					});
+				}
+			})
+		},
+		getPhotoUrl(data) {
+			//获取图片
+			getMiniFileUrl({
+				fileKey: data
+			}).then(resUrl => {
+				if (resUrl.status) {
+					uni.hideLoading()
 					uni.downloadFile({
-						url: res.result,
+						url: resUrl.result,
 						success: downloadRes => {
 							const url = downloadRes.tempFilePath;
-							uni.saveFile({
-								tempFilePath: url,
+							console.log('url', url)
+							uni.saveImageToPhotosAlbum({
+								filePath: url,
 								success: function(saveRes) {
+									console.log('saveRes', saveRes)
 									uni.showToast({
 										title: '导出成功,请去相册查看',
 										icon: 'none',
@@ -267,13 +166,11 @@ export default {
 						}
 					});
 				} else {
-					uni.showToast({
-					    title: res.message,
-						icon: 'none',
-					    mask: true,
-					    duration: 2000
-					});
+					setTimeout(() => {
+						this.getPhotoUrl(data)
+					}, 500)
 				}
+				
 			})
 		},
 		copyAddress() {
@@ -342,7 +239,7 @@ export default {
 			cannotArriveListMini({
 				provinceCode: this.addressForm.provinceCode,
 				cityCode: this.addressForm.cityCode,
-				districtCode: this.addressForm.districtCode,
+				countyCode: this.addressForm.districtCode,
 				streetCode: this.addressForm.streetCode
 			}).then(res => {
 				
@@ -365,123 +262,6 @@ export default {
 					});
 				}
 			})
-		},
-		// 添加图片事件
-		btnAddPhoto() {
-		  this.photoIndex = 0;
-		  let ctx = uni.createCanvasContext('myCanvas');
-		  uni.chooseImage({
-		    count: 6,
-		    sourceType: ['album', 'camera'],
-		    success: res => {
-				console.log(this.photoArray)
-		      this.photoArray = res.tempFilePaths;
-			  console.log(this.photoArray)
-		      uni.showLoading({
-		        title: "图片加载中..."
-		      })
-		    }
-		  })
-		},
-		async download() {
-			const result = await cannotArriveLimitMini({})
-			if (!result.status) {
-				uni.showToast({
-				    title: result.message,
-					icon: 'none',
-				    mask: true,
-				    duration: 2000
-				});
-				return
-			}
-			this.wxml = wxml(this.resultList, this.time);
-			this.style = style(this.resultList);
-			setTimeout(() => {
-				this.$refs.xWxmlToCanvas.getCanvasImage().then(res => {
-					console.log(res);
-					this.imgSrc = res.tempFilePath;
-					uni.getImageInfo({
-						// 注意此时的地址是正常的图片地址 以下是给图片添加水印返回新的url地址
-						src: res,
-						success: resImage => {
-							console.log(resImage);
-							this.canvasWidth = `${resImage.width}rpx`;
-							this.canvasHeight = `${resImage.height}rpx`;
-							this.leftCanvas = '-' + `${resImage.width}rpx`;
-							const width = uni.upx2px(resImage.width)
-							const height = uni.upx2px(resImage.height)
-							var ctx = uni.createCanvasContext('myCanvas');
-							// 在自定义组件内 需要传递第二参数 this canvas才生效
-							// var ctx = uni.createCanvasContext('myCanvas', this);
-							ctx.clearRect(0, 0, width, height);
-							ctx.beginPath();
-							ctx.drawImage(res, 0, 0, width, height); // 第一个参数是图片 第二、三是图片在画布位置 第四、五是将图片绘制成多大宽高（不写四五就是原图宽高）
-				
-							// 为图片添加水印
-							ctx.translate(width / 2, height / 2);
-							ctx.rotate((-25 * Math.PI) / 180);
-				
-							//这部分是水印的大小位置和数量
-							let horizontal = uni.upx2px(700);
-							let vertical = uni.upx2px(400);
-							let fonstsize = uni.upx2px(24);
-							for (let i = 0; i < 2; i++) {
-								for (let j = 0; j <= (height/vertical); j++) {
-									ctx.beginPath();
-									ctx.setFontSize(fonstsize);
-									ctx.setFillStyle('#999999');
-						   // ctx.fillText("-仅供保险投保使用-", i * horizontal - res.width / 2, j * vertical - res.height / 2);
-									ctx.fillText(
-										`停发信息来自快递管家, 更新时间${this.time}`,
-										(i * horizontal - width / 2),
-										j * vertical - height / 2
-									);
-								}
-							}
-				
-							// 开始绘制添加水印的图片并显示在页面中
-							ctx.draw(false, (() => {
-								setTimeout(() => {
-								console.log('asdf');
-								uni.canvasToTempFilePath({
-									canvasId: 'myCanvas',
-									success: res => {
-										// 注意此时的地址是加了水印的图片地址（直接url输入浏览器也可以查看包含水印）
-										console.log('123:', res.tempFilePath);
-										this.imgSrc = res.tempFilePath;
-										
-										this.$refs.xWxmlToCanvas.saveImageToPhotosAlbum(res.tempFilePath)
-										uni.showToast({
-											title: '导出成功,请去相册查看',
-											icon: 'none',
-											duration: 2000
-										});
-									}
-								}, this);
-								}, 500)
-							})());
-						}
-					});
-				
-					// this.$refs.xWxmlToCanvas.saveImageToPhotosAlbum(res, fileName)
-				});
-			}, 1000)
-			
-			// console.log(this.$refs.xWxmlToCanvas.getCanvasImage())
-			//获取图片
-			// uni.downloadFile({
-			// 	url: '',
-			// 	success: res => {
-			// 		const url = res.tempFilePath;
-			// 		uni.saveFile({
-			// 			tempFilePath: url,
-			// 			success: function(saveRes) {
-			// 				const saveFilePath = saveRes.savedFilePath;
-			// 				console.log(saveFilePath);
-			// 			}
-			// 		});
-			// 	}
-			// });
 		},
 		/**
 		 * 选择省市区

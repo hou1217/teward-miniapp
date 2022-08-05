@@ -1761,24 +1761,46 @@ export default {
 									// topayMoney: contents[0].data.order ? contents[0].data.order.topayMoney : ''
                                 };
 								console.log('发送给打印机的参数：', order)
-                                if (isIOS) {
-                                    try {
-                                        await bleUtil.print(order, isIOS);
-                                        printSuccess++;
-                                    } catch (e) {
-                                        console.warn(e);
-                                    }
-                                } else {
-                                    andriodList.push(order);
-                                }
+								let time = 0
+								if (app.globalData.store.getters.grayMap && app.globalData.store.getters.grayMap.bluePrintFrontFrequenceTime) {
+									time = app.globalData.store.getters.grayMap.bluePrintFrontFrequenceTime * 1000
+									console.log('打印间隔：', time)
+									setTimeout(async () => {
+										const ble = new BleUtil();
+										try {
+										    await ble.print(order, isIOS);
+										    printSuccess++;
+										} catch (e) {
+										    console.warn(e);
+										}
+									}, time)
+								} else {
+									const ble = new BleUtil();
+									try {
+									    await ble.print(order, isIOS);
+									    printSuccess++;
+									} catch (e) {
+									    console.warn(e);
+									}
+								}
+                                // if (isIOS) {
+                                //     try {
+                                //         await bleUtil.print(order, isIOS);
+                                //         printSuccess++;
+                                //     } catch (e) {
+                                //         console.warn(e);
+                                //     }
+                                // } else {
+                                //     andriodList.push(order);
+                                // }
                             }
                         }
                     } //打印安卓订单
 
-                    if (!isIOS && andriodList.length > 0) {
-                        printSuccess = andriodList.length;
-                        bleUtil.print(andriodList, isIOS);
-                    }
+                    // if (!isIOS && andriodList.length > 0) {
+                    //     printSuccess = andriodList.length;
+                    //     bleUtil.print(andriodList, isIOS);
+                    // }
 
                     let msg = '打印失败';
                     var errList = printResult.errorList;
