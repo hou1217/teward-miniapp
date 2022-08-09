@@ -54,18 +54,30 @@
 		</view>
 		
 		<!-- 省-市-区选择弹框 -->
-		<region ref="regionRef" :region-txt="regionText" @confirmDate="confirmRegion" @cancel="cancelRegion"></region>
+		<region-with-hot ref="regionRef" :region-txt="regionText" @confirmDate="confirmRegion" @cancel="cancelRegion"></region-with-hot>
 <!-- 		<image  class="topImg" :src="imgSrc" mode="widthFix"></image> -->
 		
-		<canvas canvas-id="myCanvas" style="position: fixed;" :style="{left:leftCanvas,width:canvasWidth,height:canvasHeight}"></canvas>
+		<!-- 授权弹窗 -->
+		<van-popup :show="authVisible" custom-class="popup" position="bottom" @touchmove.native.stop.prevent="touchmove" @close="closeAuthPopup" @click-overlay="closeAuthPopup">
+		    <view class="authPrinterTotol">
+		        <view class="closePopup" @tap="closeAuthPopup">x</view>
+		        <view class="authText">欢迎使用中通快递管家</view>
+		        <button class="authWxLogin" open-type="getUserInfo" @getuserinfo="getUserInfo" lang="zh_CN">
+		            <image src="/static/images/wxIco.png" class="wxIco"></image>
+		            <view>微信授权</view>
+		        </button>
+		    </view>
+		</van-popup>
 	</view>
 </template>
 
 <script>
 import vanPopup from '../../components/popup/index';
-import region from '../../components/region/region';
+import regionWithHot from '../../components/region/regionWithHot.vue';
 import empty from '../../pages/components/empty/empty';
-import { cannotArriveListMini, cannotArriveLimitMini, exportMiniStopArea, getMiniFileUrl } from '../../utils/service';
+import { cannotArriveListMini, cannotArriveLimitMini, exportMiniStopArea, getMiniFileUrl, wxGetUserInfo, login, setBuriedPoint,
+    miniappLogin,
+    wxLogin, limitAddressExportMaxCount} from '../../utils/service';
 const app = getApp();
 const plugin = requirePlugin('WechatSI');
 const manager = plugin.getRecordRecognitionManager();
@@ -73,7 +85,7 @@ const utils = require('../../utils/util');
 export default {
 	components: {
 		vanPopup,
-		region,
+		regionWithHot,
 		empty
 	},
 	data() {
@@ -99,7 +111,8 @@ export default {
 				cityCode: '',
 				districtCode: '',
 				streetCode: ''
-			}
+			},
+			authVisible: false
 		};
 	},
 	mounted() {
@@ -113,10 +126,98 @@ export default {
 		this.getList()
 	},
 	methods: {
-		downloadNew() {
+		handleUserAuth: function () {
+		    if (!app.globalData.store.getters.mobile || !app.globalData.store.getters.userInfo) {
+		        wxGetUserInfo().then((res) => {
+		            if (!res) {
+		                this.setData({
+		                    authVisible: true
+		                });
+		                return false;
+		            } else {
+		                wxLogin()
+		                    .then((res) => miniappLogin(res))
+		                    .then((res) => {
+		                        if (!res) {
+		                            uni.showModal({
+		                                title: '温馨提示',
+		                                content: '登录后才可进行更多操作，请登录',
+		                                cancelText: '暂不登录',
+		                                confirmText: '立即登录',
+		                                cancelColor: '#333333',
+		                                confirmColor: '#3B95FA',
+		                                success: function (res) {
+		                                    uni.hideLoading();
+		
+		                                    if (res.confirm) {
+		                                        uni.navigateTo({
+		                                            url: '/pages/authorization/authorization'
+		                                        });
+		                                    } else if (res.cancel) {
+		                                        //
+		                                    }
+		                                }
+		                            });
+		                            return false;
+		                        }
+		
+		                        return true;
+		                    });
+		            }
+		        });
+		        return false;
+		    }
+		
+		    return true;
+		},
+		// 关闭授权弹窗
+		closeAuthPopup: function () {
+		    this.authVisible = false
+		},
+		/**
+		 * 微信用户信息授权回调
+		 */
+		getUserInfo: function (e) {
+		    if (e.detail.errMsg == 'getUserInfo:fail auth deny') {
+		        uni.hideLoading();
+		        this.closeAuthPopup();
+		        console.log('用户拒绝授权');
+		        return;
+		    }
+		
+		    login().then(() => {
+		        wxGetUserInfo().then(() => {
+		            this.onShowClone3389({});
+		        });
+		        this.closeAuthPopup();
+		        let params = {
+		            eventId: '00002'
+		        };
+		        setBuriedPoint(params);
+		    });
+		},
+		async downloadNew() {
 			utils.reportEvent('stop_address_download', {})
+			if (!this.handleUserAuth()) return false
+			const result = await limitAddressExportMaxCount({})
+			if (!result.status) {
+				uni.showToast({
+					title: result.message,
+					icon: 'none',
+					duration: 2000
+				});
+				return false
+			}
+			if (this.resultList.length > parseInt(result.result)) {
+				uni.showToast({
+					title: '数据量过大，建议您使用“一键复制”',
+					icon: 'none',
+					duration: 2000
+				});
+				return false
+			}
 			uni.showLoading({
-			    title: '生成中...',
+			    title: '数据较多请等待...',
 			    mask: true
 			});
 			exportMiniStopArea({
@@ -212,11 +313,12 @@ export default {
 			console.log('list', list)
 			this.changeList = list
 			this.canCopy = this.changeList && this.changeList.length > 0 ? false : true
-			this.collapseValue = this.changeList.map((item, index) => {
-				return index.toString()
-			})
 			this.$nextTick(() => {
 				if (this.changeList && this.changeList.length > 0) {
+					this.collapseValue = this.changeList.map((item, index) => {
+						return index.toString()
+					})
+					console.log(this.collapseValue)
 					this.$refs.collapse.resize()
 				}
 			})
@@ -276,17 +378,30 @@ export default {
 			utils.reportEvent('stop_address_list_change', {})
 			const region = this.$refs.regionRef.$data;
 			console.log(region)
-			const province = region.provinceList[region.regionIndex[0]]['text'];
-			const city = region.cityList[region.regionIndex[1]]['text'];
-			const district = region.districtList[region.regionIndex[2]] ? region.districtList[region.regionIndex[2]]['text'] : '';
-
-			this.address = `${province}${city}${district}`;
-			this.$refs.regionRef.hideRegion();
-			this.addressForm = {
-				provinceCode: region.provinceList[region.regionIndex[0]]['value'],
-				cityCode: region.cityList[region.regionIndex[1]]['value'],
-				districtCode: region.districtList[region.regionIndex[2]]['value'],
-				streetCode: ''
+			console.log(region.ishot, region.hotIndex)
+			if (region.ishot) {
+				this.address = region.hotList[region.hotIndex]['label'];
+				this.$refs.regionRef.hideRegion();
+				this.addressForm = {
+					provinceCode: region.hotList[region.hotIndex].provinceCode,
+					cityCode: region.hotList[region.hotIndex].cityCode,
+					districtCode: region.hotList[region.hotIndex].districtCode,
+					streetCode: region.hotList[region.hotIndex].streetCode
+				}
+			} else {
+				const province = region.provinceList[region.regionIndex[0]]['text'];
+				const city = region.cityList[region.regionIndex[1]]['text'];
+				const district = region.districtList && region.districtList[region.regionIndex[2]] ? region.districtList[region.regionIndex[2]]['text'] : '';
+				
+				this.address = `${province}${city}${district}`;
+				this.$refs.regionRef.hideRegion();
+				this.addressForm = {
+					provinceCode: region.provinceList[region.regionIndex[0]]['value'],
+					cityCode: region.cityList[region.regionIndex[1]]['value'],
+					districtCode: region.districtList && region.districtList[region.regionIndex[2]] ? region.districtList[region.regionIndex[2]]['value'] : '',
+					streetCode: ''
+				}
+				
 			}
 			this.getList()
 			// this.resultList = this.allList.filter(item => item.province === province && item.city === city && item.county === district);
@@ -310,6 +425,49 @@ export default {
 </script>
 
 <style scoped lang="scss">
+	.authPrinterTotol {
+	    width: 100%;
+	    /* margin: 0 auto 10px; */
+	    background-color: #fff;
+	    position: relative;
+	    padding-top: 80rpx;
+	    text-align: center;
+	    overflow: hidden;
+	}
+	
+	.closePopup {
+	    position: absolute;
+	    right: 20rpx;
+	    top: 20rpx;
+	    font-size: 60rpx;
+	    padding: 0 25rpx;
+	    color: #ccc;
+	}
+	
+	.authText {
+	    font-size: 36rpx;
+	    color: #333333;
+	    margin: 30rpx 0;
+	}
+	
+	.authWxLogin {
+	    width: 630rpx;
+	    height: 88rpx;
+	    line-height: 88rpx;
+	    display: flex;
+	    justify-content: center;
+	    align-items: center;
+	    font-size: 32rpx;
+	    background: #00bd64;
+	    color: #fff;
+	    margin: 50rpx auto 80rpx;
+	}
+	
+	.wxIco {
+	    width: 45rpx;
+	    height: 45rpx;
+	    margin-right: 20rpx;
+	}
 .zto-stop-address {
 	.fixed-foot {
 		position: fixed;
@@ -319,7 +477,7 @@ export default {
 		background: #FFFFFF;
 		box-shadow: 0px -4px 10px 0px rgba(0, 0, 0, 0.08);
 		.bottom-button {
-			padding: 20rpx 100rpx;
+			padding: 20rpx 100rpx 40rpx 100rpx;
 			display: flex;
 			align-items: center;
 			.copy-btn {

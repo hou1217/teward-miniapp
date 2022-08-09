@@ -2409,3 +2409,13 @@ export const getMiniFileUrl = (params) => {
         '1'
     );
 };
+// 小程序停发地址最大导出数量
+export const limitAddressExportMaxCount = (params) => {
+    return invokeAuthenticate(
+        `${baseUrl}/limitAddressExportMaxCount`,
+        {
+            data: params
+        },
+        '1'
+    );
+};
