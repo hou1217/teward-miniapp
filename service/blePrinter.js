@@ -675,7 +675,7 @@ class BleUtil {
             utils.event.trigger('changeRepeatTag');
         } else {
             console.log('调用了打印Andriod系统订单');
-            let cpclList = await me.createCPCLList(order);
+            let cpclList = await me.buildCPCLListForAndroid(order);
             cpclList.forEach(async (item) => {
                 const buffer = uni.base64ToArrayBuffer(item);
                 await this.bleWrapper.writeBLECharacteristicValue(target.deviceId, target.serviceId, target.characteristic ? target.characteristic.write : null, buffer);
@@ -941,41 +941,33 @@ class BleUtil {
         });
     }
 
-    async buildCPCLListForAndroid(order) {
-        console.log('order', order);
-        const me = this;
-        var instructOrders = [];
-		let instructs = order.cpcl;
-        let instructStr = await strUnicode2Ansi(instructs);
-        console.log('instructStr', instructStr.length);
-        while (instructStr.length > 20) {
-            instructOrders.push(instructStr.substr(0, 20));
-            instructStr = instructStr.substring(20, instructStr.length);
+    async buildCPCLListForAndroid(orderList) {
+            console.log('orderList', orderList);
+            const me = this;
+            var instructOrders = [];
+    
+            for (var i = 0; i < orderList.length; i++) {
+                let order = orderList[i]; // let instructs = this.createCPCLString(order)
+    
+                let instructs = order.cpcl;
+                let instructStr = await strUnicode2Ansi(instructs);
+                console.log('instructStr', instructStr.length);
+    
+                while (instructStr.length > 20) {
+                    instructOrders.push(instructStr.substr(0, 20));
+                    instructStr = instructStr.substring(20, instructStr.length);
+                }
+    
+                instructOrders.push(instructStr);
+            }
+    
+            console.log('instructOrders', instructOrders.length);
+            return instructOrders.map((instructSet, index) => {
+                const result = encode64(instructSet);
+                return result;
+            });
         }
-		instructOrders.push(encode64(instructStr));
-		console.log('instructOrders:', instructOrders)
-		return instructOrders
-        // for (var i = 0; i < orderList.length; i++) {
-        //     let order = orderList[i]; // let instructs = this.createCPCLString(order)
 
-        //     let instructs = order.cpcl;
-        //     let instructStr = await strUnicode2Ansi(instructs);
-        //     console.log('instructStr', instructStr.length);
-
-        //     while (instructStr.length > 20) {
-        //         instructOrders.push(instructStr.substr(0, 20));
-        //         instructStr = instructStr.substring(20, instructStr.length);
-        //     }
-
-        //     instructOrders.push(instructStr);
-        // }
-
-        // console.log('instructOrders', instructOrders.length);
-        // return instructOrders.map((instructSet, index) => {
-        //     const result = encode64(instructSet);
-        //     return result;
-        // });
-    }
 
     async createCPCLList(order) {
         let lstResult = [];

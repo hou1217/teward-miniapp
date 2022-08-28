@@ -284,8 +284,11 @@ export default {
         bindData: async function (that) {
             // 获取分享的内容
             try {
+				console.log('app.globalData,', app.globalData)
                 const res = await app.globalData.getPreloadData('share');
+				console.log('app.globalData res,', res)
                 const array = res.result.shevlesLineDTOList;
+				console.log(array)
                 var temp = [];
                 this.setData({
                     shevlesCode: this.shevlesCode,

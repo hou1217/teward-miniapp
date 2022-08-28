@@ -217,7 +217,7 @@ export default {
 				return false
 			}
 			uni.showLoading({
-			    title: '数据较多请等待...',
+			    title: '生成中...',
 			    mask: true
 			});
 			exportMiniStopArea({
@@ -278,12 +278,14 @@ export default {
 			utils.reportEvent('stop_address_copy', {})
 			let value = '';
 			this.resultList.forEach(item => {
-				value += `${item.province} - ${item.city} - ${item.county}${item.street}\n`
+				value += `${item.province}\t${item.city}\t${item.county}\t${item.street}\r\n`
 			})
 			utils.copyValue(value);
 		},
 		changeListMethod() {
 			console.log(this.resultList)
+			this.collapseValue = []
+			this.changeList = []
 			let prolist = {}
 			// if (!this.resultList || this.resultList.length === 0) {
 			// 	this.changeList = []
@@ -313,12 +315,14 @@ export default {
 			console.log('list', list)
 			this.changeList = list
 			this.canCopy = this.changeList && this.changeList.length > 0 ? false : true
+			setTimeout(() => {
+				this.collapseValue = this.changeList.map((item, index) => {
+					return index.toString()
+				})
+			}, 500)
 			this.$nextTick(() => {
+				
 				if (this.changeList && this.changeList.length > 0) {
-					this.collapseValue = this.changeList.map((item, index) => {
-						return index.toString()
-					})
-					console.log(this.collapseValue)
 					this.$refs.collapse.resize()
 				}
 			})

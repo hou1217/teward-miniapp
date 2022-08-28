@@ -276,6 +276,32 @@ export default {
            const privacyList = this.privateList.filter(item => { return item.checked }).map(item => item.value)
 		   console.log('privacyList:', privacyList)
             if (app.globalData.store.getters.userLastPrinter.flag == 0) {
+				let supportFlag = false
+				let name = app.globalData.store.getters.userLastPrinter.name || app.globalData.store.getters.userLastPrinter.deviceLabel
+				app.globalData.supportPrinters.forEach(function (e) {
+				    if (name.indexOf(e) >= 0) {
+				        supportFlag = true;
+				    }
+				});
+				if (!supportFlag) {
+					uni.showModal({
+					    title: '温馨提示',
+					    content: '该打印机不兼容，请连接适配打印机进行打印',
+					    cancelText: '我知道了',
+					    confirmText: '链接帮助',
+					    cancelColor: '#666666',
+					    confirmColor: '#3B95FA',
+					    success: function (res) {
+					        if (res.confirm) {
+					            uni.navigateTo({
+					                url: '/pagesPackage/center/page/connectedHelp/connectedHelp'
+					            });
+					        } else if (res.cancel) {
+					        }
+					    }
+					});
+					return false
+				}
                 const connectedDevices = await new BleUtil().getConnectedBluetoothDevices({
                     services: [app.globalData.store.getters.userLastPrinter.serviceId]
                 });
@@ -622,41 +648,68 @@ export default {
                                 };
 								console.log('发送给打印机的参数：', order)
 								let time = 0
+								// if (app.globalData.store.getters.grayMap && app.globalData.store.getters.grayMap.bluePrintFrontFrequenceTime) {
+								// 	time = app.globalData.store.getters.grayMap.bluePrintFrontFrequenceTime
+								// 	console.log('打印间隔：', time)
+								// 	setTimeout(async () => {
+								// 		const ble = new BleUtil();
+								// 		try {
+								// 		    await ble.print(order, isIOS);
+								// 		    printSuccess++;
+								// 		} catch (e) {
+								// 		    console.warn(e);
+								// 		}
+								// 	}, time)
+								// } else {
+								// 	const ble = new BleUtil();
+								// 	try {
+								// 	    await ble.print(order, isIOS);
+								// 	    printSuccess++;
+								// 	} catch (e) {
+								// 	    console.warn(e);
+								// 	}
+								// }
 								if (app.globalData.store.getters.grayMap && app.globalData.store.getters.grayMap.bluePrintFrontFrequenceTime) {
-									time = app.globalData.store.getters.grayMap.bluePrintFrontFrequenceTime * 1000
-									console.log('打印间隔：', time)
-									setTimeout(async () => {
-										const ble = new BleUtil();
-										try {
-										    await ble.print(order, isIOS);
-										    printSuccess++;
-										} catch (e) {
-										    console.warn(e);
+									time = app.globalData.store.getters.grayMap.bluePrintFrontFrequenceTime
+								}
+								console.log('打印间隔：', time)
+                                if (isIOS) {
+                                    const ble = new BleUtil();
+
+                                    try {
+										if (time) {
+											await ble.print(order, isIOS);
+											printSuccess++;
+										} else {
+											setTimeout(async () => {
+												await ble.print(order, isIOS);
+												printSuccess++;
+											}, time)
 										}
-									}, time)
-								} else {
-									const ble = new BleUtil();
+                                        
+                                    } catch (e) {
+                                        console.warn(e);
+                                    }
+                                } else {
+									
 									try {
-									    await ble.print(order, isIOS);
-									    printSuccess++;
+										if (time) {
+											const ble = new BleUtil();
+											// andriodList.push(order);
+											await ble.print([order], isIOS);
+											printSuccess++;
+										} else {
+											setTimeout(async () => {
+												const ble = new BleUtil();
+												// andriodList.push(order);
+												await ble.print([order], isIOS);
+												printSuccess++;
+											}, time)
+										}
 									} catch (e) {
 									    console.warn(e);
 									}
-								}
-								
-								
-                                // if (isIOS) {
-                                //     const ble = new BleUtil();
-
-                                //     try {
-                                //         await ble.print(order, isIOS);
-                                //         printSuccess++;
-                                //     } catch (e) {
-                                //         console.warn(e);
-                                //     }
-                                // } else {
-                                //     andriodList.push(order);
-                                // }
+                                }
                             }
                         }
                     } //打印安卓订单

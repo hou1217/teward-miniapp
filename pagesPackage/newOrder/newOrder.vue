@@ -315,7 +315,7 @@
                         </view>
                         <view class="wordWarp">
                             <text>详细地址：</text>
-                            <text :class="copyData.handle.address ? '' : 'errorcolor'">{{ copyData.handle.address || '请输入详细地址' }}</text>
+                            <text :class="!copyData.handle.address || copyData.handle.address.length < 4 || copyData.handle.address.length > 50 ?  'errorcolor' : ''">{{ !copyData.handle.address ? '请输入详细地址' : copyData.handle.address.length < 4 || copyData.handle.address.length > 50 ? '详细地址必须在4-50个汉字之间' : copyData.handle.address }}</text>
                         </view>
                     </view>
                     <view class="copy-dialog-foot">
@@ -440,7 +440,7 @@ import { BleUtil } from '../../service/blePrinter.js';
 import { userSettingTemplage } from '../../utils/data_manager';
 const app = getApp();
 const helpUrl =
-	'https://mp.weixin.qq.com/s?__biz=MzI4NTkzODEzMQ==&mid=2247484000&idx=1&sn=4c72132a8c72c65d10f180b0ed4f74a0&chksm=ebe5dadcdc9253ca8a9ebe00901aceb95000bca051a1ceda2262f77c4af1eb5e6dd5c17e0bdf&token=607191495&lang=zh_CN#rd';
+	'https://mp.weixin.qq.com/s?__biz=MzI4NTkzODEzMQ==&mid=2247485002&idx=1&sn=2bd10ed6bdda6f28a490b09bfa374281&chksm=ebe5def6dc9257e0f626008c2df7050e6f1c98b0659b63daeb7d3e679d76d8cfecc83a8ed7d5&token=1185554619&lang=zh_CN#rd';
 const utils = require('../../utils/util');
 
 const bleUtil = new BleUtil();
@@ -1351,7 +1351,7 @@ export default {
                                 validateAddress(item.address.province, item.address.city, item.address.county) === '' &&
                                 (isMobile(item.phone) || isMobileOrTel(item.phone)) &&
                                 !isBlank(temp.name) &&
-                                !isBlank(temp.address)
+                                !isBlank(temp.address) && temp.address.length > 4 && temp.address.length < 50
                             ) {
                                 this.setData({
                                     errorCopyAddress: false,
@@ -1580,7 +1580,35 @@ export default {
             //     });
             //     return;
             // }
-
+			console.log('app.globalData:', app.globalData)
+			let supportFlag = false
+			let name = app.globalData.store.getters.userLastPrinter.name || app.globalData.store.getters.userLastPrinter.deviceLabel
+			if (app.globalData.store.getters.userLastPrinter.flag === 0) {
+				app.globalData.supportPrinters.forEach(function (e) {
+				    if (name.indexOf(e) >= 0) {
+				        supportFlag = true;
+				    }
+				});
+			}
+			if (!supportFlag) {
+				uni.showModal({
+				    title: '温馨提示',
+				    content: '该打印机不兼容，请连接适配打印机进行打印',
+				    cancelText: '我知道了',
+				    confirmText: '链接帮助',
+				    cancelColor: '#666666',
+				    confirmColor: '#3B95FA',
+				    success: function (res) {
+				        if (res.confirm) {
+				            uni.navigateTo({
+				                url: '/pagesPackage/center/page/connectedHelp/connectedHelp'
+				            });
+				        } else if (res.cancel) {
+				        }
+				    }
+				});
+				return false
+			}
             let param = {
                 orderIds: JSON.stringify(orderIds),
                 expressNo: eface.expressCode || eface.expressNo || 'ZTO',
@@ -1763,22 +1791,42 @@ export default {
 								console.log('发送给打印机的参数：', order)
 								let time = 0
 								if (app.globalData.store.getters.grayMap && app.globalData.store.getters.grayMap.bluePrintFrontFrequenceTime) {
-									time = app.globalData.store.getters.grayMap.bluePrintFrontFrequenceTime * 1000
-									console.log('打印间隔：', time)
-									setTimeout(async () => {
-										const ble = new BleUtil();
-										try {
-										    await ble.print(order, isIOS);
-										    printSuccess++;
-										} catch (e) {
-										    console.warn(e);
+									time = app.globalData.store.getters.grayMap.bluePrintFrontFrequenceTime
+								}
+								console.log('打印间隔：', time)
+								if (isIOS) {
+								    const ble = new BleUtil();
+								
+								    try {
+										if (time) {
+											await ble.print(order, isIOS);
+											printSuccess++;
+										} else {
+											setTimeout(async () => {
+												await ble.print(order, isIOS);
+												printSuccess++;
+											}, time)
 										}
-									}, time)
+								        
+								    } catch (e) {
+								        console.warn(e);
+								    }
 								} else {
-									const ble = new BleUtil();
+									
 									try {
-									    await ble.print(order, isIOS);
-									    printSuccess++;
+										if (time) {
+											const ble = new BleUtil();
+											// andriodList.push(order);
+											await ble.print([order], isIOS);
+											printSuccess++;
+										} else {
+											setTimeout(async () => {
+												const ble = new BleUtil();
+												// andriodList.push(order);
+												await ble.print([order], isIOS);
+												printSuccess++;
+											}, time)
+										}
 									} catch (e) {
 									    console.warn(e);
 									}

@@ -120,7 +120,7 @@ import iPopup from '../../components/popup/index';
 import { GetProtocolDetailsByUser, pageProtocolStatment, exportStatment, pollingExportStatus, setPriceRemind } from '../../utils/service';
 import { yearMonthDay, countDown } from '../../utils/util.js';
 import { dto } from '../../utils/userDto';
-const helpUrl = 'https://mp.weixin.qq.com/s/c9z-alO_mwKb0x3qkGVyrQ';
+const helpUrl = 'https://mp.weixin.qq.com/s/sh_LZkLbV4UvHR3Ch9xzqQ';
 import regeneratorRuntime from '../../libs/regenerator';
 var startPoint;
 export default {

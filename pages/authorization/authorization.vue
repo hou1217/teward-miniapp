@@ -23,7 +23,7 @@
 
         <view class="bottomPrompt">
             <view>登录即代表同意</view>
-            <view class="blueColor">《隐私政策协议》</view>
+            <view class="blueColor" @tap="openAgreement">《隐私政策协议》</view>
         </view>
     </block>
 </template>
@@ -81,6 +81,14 @@ export default {
         // }
     },
     methods: {
+		/**
+		 * 打开协议
+		 */
+		openAgreement: function () {
+		    uni.navigateTo({
+		        url: '/pagesPackage/privacyPolicy/privacyPolicy'
+		    });
+		},
         /**
          * 生命周期函数--监听页面加载
          */

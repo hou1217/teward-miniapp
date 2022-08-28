@@ -240,8 +240,10 @@ export default {
                     });
 					app.globalData.store.dispatch('clearState');
 					let history = uni.getStorageSync('historyList')
+					let region = uni.getStorageSync('region')
 					uni.clearStorageSync()
 					uni.setStorageSync('historyList', history)
+					uni.setStorageSync('region', region)
 					console.log(uni.getStorageSync('historyList'))
                     // app.globalData.store.dispatch('setState', { ...app.globalData.store.getters, mobile: '' });
                     setTimeout(() => {

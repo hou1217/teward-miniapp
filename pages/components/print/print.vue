@@ -582,7 +582,7 @@ import { BleUtil } from '../../../service/blePrinter';
 import regeneratorRuntime from '../../../libs/regenerator';
 import printOrder from '../../../service/print';
 const helpUrl =
-	'https://mp.weixin.qq.com/s?__biz=MzI4NTkzODEzMQ==&mid=2247484000&idx=1&sn=4c72132a8c72c65d10f180b0ed4f74a0&chksm=ebe5dadcdc9253ca8a9ebe00901aceb95000bca051a1ceda2262f77c4af1eb5e6dd5c17e0bdf&token=607191495&lang=zh_CN#rd';
+	'https://mp.weixin.qq.com/s?__biz=MzI4NTkzODEzMQ==&mid=2247485002&idx=1&sn=2bd10ed6bdda6f28a490b09bfa374281&chksm=ebe5def6dc9257e0f626008c2df7050e6f1c98b0659b63daeb7d3e679d76d8cfecc83a8ed7d5&token=1185554619&lang=zh_CN#rd';
 const app = getApp();
 export default {
 	components: {
