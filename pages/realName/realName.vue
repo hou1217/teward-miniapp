@@ -76,13 +76,19 @@
                     </view>
                     <view class="x-line" />
 
-                    <view class="cell click">
+                    <view class="cell click" v-if="!isAuditing">
                         <view class="field" @tap.stop.prevent="selectRegion(index)">
                             <text class="label">省-市-区</text>
                             <input class="input" disabled placeholder-class="place-holder" placeholder="请选择省-市-区" :value="item.region" />
                         </view>
                         <image class="location" src="/static/pages/images/position.png" @tap.stop.prevent="location(index)" />
                     </view>
+					<view class="cell click" v-else>
+						<view class="field">
+						    <text class="label">省-市-区</text>
+						    <input class="input" disabled placeholder-class="place-holder" placeholder="请选择省-市-区" :value="item.region" />
+						</view>
+					</view>
                     <view class="x-line" />
 
                     <view class="cell">

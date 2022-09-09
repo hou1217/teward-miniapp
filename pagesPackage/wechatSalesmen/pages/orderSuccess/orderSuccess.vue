@@ -12,7 +12,16 @@
             </view>
         </view>
         <!-- 头部结束 -->
-
+		<view class="wxcode">
+			<view class="wxcode-left">
+				<view class="wxcode-left-text1">长按二维码关注管家公众号</view>
+				<view class="wxcode-left-text2">实时物流跟踪及一键拦截</view>
+				<view class="wxcode-left-text3">www.yundadan.com</view>
+			</view>
+			<view class="wxcode-right">
+				<image :show-menu-by-longpress="true" class="qrcode-image" src="https://fscdn.zto.com/fs8/M01/B0/FF/CgRfYWMbFpaABYzFAAK9ZfTI3mE696.png"></image>
+			</view>
+		</view>
         <view class="collectConBox">
             <view class="collectCon">
                 <view class="collectIco">收</view>
@@ -108,7 +117,36 @@ export default {
     }
 };
 </script>
-<style>
+<style scoped lang="scss">
+	.wxcode {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		padding: 40rpx 20rpx;
+		background-color: #ffffff;
+		margin: 20rpx 0;
+		.wxcode-left {
+			.wxcode-left-text1 {
+				font-size: 30rpx;
+				font-weight: 500;
+				color: #3B95FA;
+			}
+			.wxcode-left-text2 {
+				padding-top: 10rpx;
+				color: #999999;
+			}
+			.wxcode-left-text3 {
+				padding-top: 20rpx;
+				color: #999999;
+			}
+		}
+		.wxcode-right {
+			.qrcode-image {
+				width: 160rpx;
+				height: 160rpx;
+			}
+		}
+	}
 .order_submit {
     background: white;
     box-shadow: 0px -1px 0px 0px rgba(230, 230, 230, 1);
@@ -139,7 +177,6 @@ export default {
     padding: 20rpx 0;
     width: 100%;
     background: #fff;
-    margin-top: 50rpx;
 }
 
 .collectCon {

@@ -455,7 +455,7 @@ export default {
 		},
 		buildMakerAndLine2(mapData) {
 			if (!mapData.senderAddress) return
-		    var senderAddress = mapData.senderAddress.prov + mapData.senderAddress.city + mapData.senderAddress.area + mapData.senderAddress.address
+		    var senderAddress = mapData.senderAddress.prov + mapData.senderAddress.city + mapData.senderAddress.area
 		
 		    var markers = []
 		
@@ -499,8 +499,8 @@ export default {
 		            display: 'ALWAYS'
 		          }
 		        })
-				var nowAddress = mapData.traces[0].address.prov + mapData.traces[0].address.city + mapData.traces[0].address.area + mapData.traces[0].address.address
-				var receiverAddress = mapData.receiverAddress ? mapData.receiverAddress.prov + mapData.receiverAddress.city + mapData.receiverAddress.area + mapData.receiverAddress.address : ''
+				var nowAddress = mapData.traces[0].address.prov + mapData.traces[0].address.city + mapData.traces[0].address.area
+				var receiverAddress = mapData.receiverAddress ? mapData.receiverAddress.prov + mapData.receiverAddress.city + mapData.receiverAddress.area : ''
 		        if (!mapData.traces[0].address.prov || !mapData.traces[0].address.city || nowAddress === senderAddress || nowAddress === receiverAddress) {
 					if (!mapData.receiverAddress) {
 						that.setData({
@@ -777,7 +777,7 @@ export default {
 		  },
         buildMakerAndLine(mapData) {
 			if (!mapData.senderAddress) return
-            var senderAddress = mapData.senderAddress.prov + mapData.senderAddress.city + mapData.senderAddress.area + mapData.senderAddress.address
+            var senderAddress = mapData.senderAddress.prov + mapData.senderAddress.city + mapData.senderAddress.area
         
             var markers = []
         
@@ -829,7 +829,7 @@ export default {
 					})
 					return false
 				}
-				var receiverAddress = mapData.receiverAddress.prov + mapData.receiverAddress.city + mapData.receiverAddress.area + mapData.receiverAddress.address
+				var receiverAddress = mapData.receiverAddress.prov + mapData.receiverAddress.city + mapData.receiverAddress.area
 				
                 //调用地址解析接口
                 qqmapsdk.geocoder({

@@ -38,8 +38,12 @@
                 <text style="font-size: 24rpx; color: #4a4a4a; font-weight: 400; margin: 0 24rpx">完善个人信息，中通快递管家知道您的身份，可以更好的为您服务</text>
                 <button class="consumBtn" @tap="immediateConsum">立即完善</button>
             </view>
-        </view>
 
+        </view>
+			<view class="qrcode-tips" v-if="focusVisiable">
+				<view class="qrcode-tips-text">关注管家公众号，获取微信通知，重要消息不错过 <text class="focus" @tap="goFocus">去关注</text></view>
+				<image style="width: 26rpx; height: 26rpx" src="/static/pages/images/delet@2x.png" @tap="closeFocus"></image>
+			</view>
         <!-- 工具栏 -->
         <view class="advancedTools" v-for="(outerItem, outerIndex) in menuList" :key="outerItem.outerIndex">
             <!-- 工具栏标题：常用工具&更多服务 -->
@@ -76,6 +80,18 @@
                 </button>
             </view>
         </van-popup>
+		<!-- 二维码弹窗 -->
+		<van-popup :show="qrcodeVisible" custom-class="popup" position="center" @touchmove.native.stop.prevent="touchmove" @close="closeQrcodeAuthPopup" @click-overlay="closeQrcodeAuthPopup">
+		    <view class="qrcodePop">
+		        <view class="qrcodeClosePopup" @tap="closeQrcodeAuthPopup">
+					<image style="width: 46rpx; height: 46rpx" src="/static/pages/images/shanchu@2x.png"></image>
+				</view>
+				<view class="qrcode-area">
+					<view class="qrcodeText">长按识别并关注<br>中通快递管家公众号</view>
+					<image :show-menu-by-longpress="true" class="qrcode-image" src="https://fscdn.zto.com/fs8/M01/B0/FF/CgRfYWMbFpaABYzFAAK9ZfTI3mE696.png"></image>
+				</view>
+		    </view>
+		</van-popup>
     </block>
 </template>
 <script module="f" lang="wxs" src="../../utils/filter.wxs"></script>
@@ -91,6 +107,8 @@ export default {
     },
     data() {
         return {
+			focusVisiable: true,
+			qrcodeVisible: false,
             menuList: [],
 
             //菜单列表数据模型
@@ -175,6 +193,15 @@ export default {
         this.onShowClone3389();
     },
     methods: {
+		closeFocus() {
+			this.focusVisiable = false	
+		},
+		closeQrcodeAuthPopup() {
+			this.qrcodeVisible = false
+		},
+		goFocus() {
+			this.qrcodeVisible = true
+		},
         /**
          * 生命周期函数--监听页面显示
          */
@@ -467,6 +494,50 @@ export default {
 };
 </script>
 <style lang="scss">
+	.qrcodePop {
+		position: relative;
+		padding-top: 60rpx;
+		padding-left: 30rpx;
+		padding-right: 30rpx;
+		border-radius: 20rpx;
+		text-align: center;
+		.qrcode-area {
+			padding: 50rpx 134rpx;
+			background: linear-gradient(180deg, #FFFFFF 0%, #D2F0FE 100%);
+			border-radius: 16rpx;
+		}
+		.qrcodeText {
+			font-size: 32rpx;
+			padding-bottom: 24rpx;
+			font-weight: 500;
+		}
+		.qrcodeClosePopup {
+			position: absolute;
+			right: 30rpx;
+			top: -10rpx;
+			font-size: 50rpx;
+			color: #ccc;
+		}
+		.qrcode-image {
+			width: 400rpx;
+			height: 400rpx;
+		}
+	}
+	.qrcode-tips {
+		padding: 0 20rpx;
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		.qrcode-tips-text {
+			font-size: 26rpx;
+			.focus {
+				padding-left: 5rpx;
+				color: #397DFF;
+				text-decoration: underline;
+			}
+		}
+	}
+	
 /* pages/center/sheetTemplate.wxss */
 .new-image {
 	position: absolute;

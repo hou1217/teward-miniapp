@@ -13,7 +13,6 @@
                         <image
                             mode="aspectFit"
                             class="img"
-                            :id="index"
                             :src="item.productImage === 'null' || !item.productImage ? '/static/pages/images/noneImage.jpg' : item.productImage"
                             :data-src="item.productImage"
                             @tap="showShopImage"
@@ -321,7 +320,7 @@ export default {
 
                 this.setData({
                     list: temp,
-                    totalNum: list.length
+                    totalNum: temp.length
                 });
                 uni.getStorage({
                     key: 'totalNum',

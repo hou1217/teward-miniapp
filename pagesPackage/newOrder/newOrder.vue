@@ -821,7 +821,9 @@ export default {
    //              shareFaceList = shareAccount.result || [];
    //          }
 
-		    getUserElectrialInfoMini({}).then((res) => {
+		    getUserElectrialInfoMini({
+				callChannel: 'miniApp'
+			}).then((res) => {
 					uni.hideLoading();
 		            if (res.status) {
 						// const shareFace =  shareFaceList.filter(item => { return item.sheetType === 1}).map(i => {
@@ -1159,7 +1161,9 @@ export default {
 				mask: true
 			})
 			this.courierList = []
-			getUserElectrialInfoMini({}).then((res) => {
+			getUserElectrialInfoMini({
+				callChannel: 'miniApp'
+			}).then((res) => {
 					uni.hideLoading();
 			        if (res.status) {
 						this.courierList = [...res.result.customerProtocolInfos.filter(i => { return !i.shareFrom })]
@@ -1585,29 +1589,32 @@ export default {
 			let name = app.globalData.store.getters.userLastPrinter.name || app.globalData.store.getters.userLastPrinter.deviceLabel
 			if (app.globalData.store.getters.userLastPrinter.flag === 0) {
 				app.globalData.supportPrinters.forEach(function (e) {
+					console.log('printName:', name)
+					console.log('e:', e)
+					console.log('name.indexOf(printName):', name.indexOf(e))
 				    if (name.indexOf(e) >= 0) {
 				        supportFlag = true;
 				    }
 				});
-			}
-			if (!supportFlag) {
-				uni.showModal({
-				    title: '温馨提示',
-				    content: '该打印机不兼容，请连接适配打印机进行打印',
-				    cancelText: '我知道了',
-				    confirmText: '链接帮助',
-				    cancelColor: '#666666',
-				    confirmColor: '#3B95FA',
-				    success: function (res) {
-				        if (res.confirm) {
-				            uni.navigateTo({
-				                url: '/pagesPackage/center/page/connectedHelp/connectedHelp'
-				            });
-				        } else if (res.cancel) {
-				        }
-				    }
-				});
-				return false
+				if (!supportFlag) {
+					uni.showModal({
+					    title: '温馨提示',
+					    content: '该打印机不兼容，请连接适配打印机进行打印',
+					    cancelText: '我知道了',
+					    confirmText: '链接帮助',
+					    cancelColor: '#666666',
+					    confirmColor: '#3B95FA',
+					    success: function (res) {
+					        if (res.confirm) {
+					            uni.navigateTo({
+					                url: '/pagesPackage/center/page/connectedHelp/connectedHelp'
+					            });
+					        } else if (res.cancel) {
+					        }
+					    }
+					});
+					return false
+				}
 			}
             let param = {
                 orderIds: JSON.stringify(orderIds),
@@ -2340,7 +2347,9 @@ export default {
 					mask: true
 				})
 				this.courierList = []
-				getUserElectrialInfoMini({}).then((res) => {
+				getUserElectrialInfoMini({
+					callChannel: 'miniApp'
+				}).then((res) => {
 						uni.hideLoading();
 				        if (res.status) {
 							this.courierList = [...res.result.customerProtocolInfos.filter(i => { return !i.shareFrom })]

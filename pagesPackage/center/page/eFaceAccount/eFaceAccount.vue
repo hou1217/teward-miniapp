@@ -523,7 +523,9 @@ export default {
         getProtocolSatffElectronicInfo: function () {
             let that = this;
 			
-                queryElectronicMini({}).then(function (data) {
+                queryElectronicMini({
+					callChannel: 'miniApp'
+				}).then(function (data) {
                     if (data.status) {
                         let agreementCourierCount = 0;
                         const agreementCourierList = [];

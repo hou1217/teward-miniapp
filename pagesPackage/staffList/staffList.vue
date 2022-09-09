@@ -128,7 +128,7 @@ export default {
 
         // 判断登录授权
         handleUserAuth: function () {
-            if (!app.globalData.store.getters || !app.globalData.store.getters.userInfo) {
+            if (!app.globalData.store.getters || !app.globalData.store.getters.mobile) {
                 wxGetUserInfo().then((res) => {
                     if (!res) {
                         this.setData({
@@ -235,8 +235,9 @@ export default {
 
         addAgreementCourier: function () {
             app.mtj.trackEvent('add_courier');
-
+			
             if (!this.handleUserAuth()) {
+				console.log('handleUserAuth')
                 return;
             }
 

@@ -963,7 +963,10 @@ export default {
 			if (resCheck.result && resCheck.result.expressNo) {
 				params.expressNo = resCheck.result.expressNo
 			}
-			const res = await getUserElectrialInfoMini(params);
+			const res = await getUserElectrialInfoMini({
+				callChannel: 'miniApp',
+				...params
+				});
 			// const res = await getUserElectrialInfoMini({
 			// 	eorderType: resCheck.result ? resCheck.result.eorderType ? resCheck.result.eorderType : '' : '',
 			// 	expressNo: resCheck.result ? resCheck.result.expressNo ? resCheck.result.expressNo : '' : ''
@@ -1508,7 +1511,9 @@ export default {
 			// if (shareAccount.status) {
 			//     shareFaceList = shareAccount.result || [];
 			// }
-			const res = await getUserElectrialInfoMini({})
+			const res = await getUserElectrialInfoMini({
+				callChannel: 'miniApp'
+			})
 			uni.hideLoading();
 			if (res.status) {
 				// const shareFace =  shareFaceList.filter(item => { return item.sheetType === 1}).map(i => {
@@ -1951,7 +1956,10 @@ export default {
 				if (resCheck.result && resCheck.result.expressNo) {
 					params.expressNo = resCheck.result.expressNo
 				}
-				const res = await getUserElectrialInfoMini(params);
+				const res = await getUserElectrialInfoMini({
+					callChannel: 'miniApp',
+					...params
+					});
 				// const res = await getUserElectrialInfoMini({
 				// 	eorderType: resCheck.result ? resCheck.result.eorderType ? resCheck.result.eorderType : '' : '',
 				// 	expressNo: resCheck.result ? resCheck.result.expressNo ? resCheck.result.expressNo : '' : ''
@@ -2345,7 +2353,9 @@ export default {
 		protocolDetailsByUserValid: async function() {
 			var that = this;
 			this.courierList = []
-			const res = await getUserElectrialInfoMini({});
+			const res = await getUserElectrialInfoMini({
+				callChannel: 'miniApp'
+			});
 			
 			if (res.status) {
 				if (res.result.customerProtocolInfos.length === 0) {

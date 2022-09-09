@@ -1423,7 +1423,9 @@ export default {
 			var that = this;
 			this.courierList = []
 			try {
-				const res = await getUserElectrialInfoMini({});
+				const res = await getUserElectrialInfoMini({
+					callChannel: 'miniApp'
+				});
 
 				if (res.status) {
 					if (res.result.customerProtocolInfos.length === 0) {
@@ -1566,7 +1568,10 @@ export default {
 				if (resCheck.result && resCheck.result.expressNo) {
 					params.expressNo = resCheck.result.expressNo
 				}
-				const res = await getUserElectrialInfoMini(params);
+				const res = await getUserElectrialInfoMini({
+					callChannel: 'miniApp',
+					...params
+				});
 
 				if (res.status) {
 					// const shareFace =  shareFaceList.filter(item => { return item.sheetType === 1}).map(i => {

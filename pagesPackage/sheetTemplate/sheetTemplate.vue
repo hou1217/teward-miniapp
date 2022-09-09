@@ -282,7 +282,9 @@ export default {
         },
 
         getTemplate() {
-            queryMiniTemplatesNew({})
+            queryMiniTemplatesNew({
+				callChannel: 'miniApp'
+			})
                 .then((res) => {
                     if (res.status) {
                         this.setData({
