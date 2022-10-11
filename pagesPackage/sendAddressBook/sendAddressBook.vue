@@ -71,7 +71,7 @@ import emptyAddress from '../../components/emptyAddressBook/emptyAddressBook';
 import searchBar from '../../components/search/search';
 import iAddress from '../../components/address/address';
 import vanPopup from '../../components/popup/index';
-import { getSenderAddess, addOrUpdateSenderAddess, wxGetUserInfo, setBuriedPoint, miniappLogin, login, wxLogin } from '../../utils/service';
+import { deleteAddressList, pageAddress, getSenderAddess, addOrUpdateSenderAddess, wxGetUserInfo, setBuriedPoint, miniappLogin, login, wxLogin } from '../../utils/service';
 import { formatName, changeTel } from '../../utils/util';
 const app = getApp();
 export default {
@@ -547,16 +547,9 @@ export default {
                 return;
             } // 删除
 
-            addOrUpdateSenderAddess({
-                Id: item.id,
-                senderName: item.name,
-                senderMobilePhone: item.phone,
-                senderProvince: item.province,
-                senderCity: item.city,
-                senderCountry: item.district,
-                senderAddr: item.address,
-                isDefault: item.isDefault ? 1 : 0,
-                isEffective: 0
+            deleteAddressList({
+                type: 1,
+                list: [item.id]
             })
                 .then((res) => {
                     if (res.status) {

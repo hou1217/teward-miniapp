@@ -197,8 +197,8 @@ import vanPopup from '../../components/popup/index';
 import region from '../../components/region/region';
 import iIcon from '@/components/icon/index';
 import regeneratorRuntime from '../../libs/regenerator';
-import { getGPSAddress, parseAddress, addOrUpdateSenderAddess, addOrUpdateReceiverAddess, setBuriedPoint, login, miniappLogin, wxGetUserInfo } from '../../utils/service';
-import { isBlank, isMobileOrTel, validateAddress, parseAddAddress, changeTel } from '../../utils/util';
+import { addOrUpdateAddress, getGPSAddress, parseAddress, addOrUpdateSenderAddess, addOrUpdateReceiverAddess, setBuriedPoint, login, miniappLogin, wxGetUserInfo } from '../../utils/service';
+import { isBlank, isMobileOrTel, isMobile, validateAddress, parseAddAddress, changeTel } from '../../utils/util';
 const app = getApp()
 export default {
     components: {
@@ -768,11 +768,12 @@ export default {
             // 如果是第一次填写寄件人地址，强制设置为默认寄件地址
             if (this.mode == 1 && this.isFirst) {
                 return;
-            } // 如果已经是默认寄件人，则不能取消默认状态，只能由另一个寄件人地址覆盖
-
-            if (this.mode == 6 && this.address.isDefault) {
-                return;
             }
+			// 如果已经是默认寄件人，则不能取消默认状态，只能由另一个寄件人地址覆盖
+
+            // if (this.mode == 6 && this.address.isDefault) {
+            //     return;
+            // }
 
             this.setData({
                 saveAddress: !this.saveAddress
@@ -1213,14 +1214,16 @@ export default {
          * 保存地址到寄件人地址簿
          */
         saveSendAddress: async function (isDefault) {
-            const res = await addOrUpdateSenderAddess({
-                senderName: this.address.name,
-                senderMobilePhone: app.globalData.store.getters.grayMap && app.globalData.store.getters.grayMap.grayForPhoneSplit ? changeTel(this.address.phone) : this.address.phone,
-                senderProvince: this.address.province,
-                senderCity: this.address.city,
-                senderCountry: this.address.district,
-                senderAddr: this.address.address,
-                isDefault: isDefault ? 1 : 0,
+            const res = await addOrUpdateAddress({
+				type: 1,
+                name: this.address.name,
+				phone: isMobile(this.address.phone) ? '' : changeTel(this.address.phone),
+                mobile: isMobile(this.address.phone) ? this.address.phone : '',
+                province: this.address.province,
+                city: this.address.city,
+                country: this.address.district,
+                detail: this.address.address,
+                isdefault: isDefault ? 1 : 0,
                 isEffective: 1
             });
 
@@ -1240,13 +1243,23 @@ export default {
          * 保存地址到收件人地址簿
          */
         saveReceiveAddress: async function () {
-            const res = await addOrUpdateReceiverAddess({
-                receiveName: this.address.name,
-                receiveMobilePhone: app.globalData.store.getters.grayMap && app.globalData.store.getters.grayMap.grayForPhoneSplit ? changeTel(this.address.phone) : this.address.phone,
-                receiveProvince: this.address.province,
-                receivesenderCity: this.address.city,
-                receivsenderCountry: this.address.district,
-                receivesenderAddr: this.address.address
+            const res = await addOrUpdateAddress({
+				type: 2,
+				name: this.address.name,
+				phone: isMobile(this.address.phone) ? '' : changeTel(this.address.phone),
+				mobile: isMobile(this.address.phone) ? this.address.phone : '',
+				province: this.address.province,
+				city: this.address.city,
+				country: this.address.district,
+				detail: this.address.address,
+				isdefault: 0,
+				// isdefault: isDefault ? 1 : 0,
+                // receiveName: this.address.name,
+                // receiveMobilePhone: app.globalData.store.getters.grayMap && app.globalData.store.getters.grayMap.grayForPhoneSplit ? changeTel(this.address.phone) : this.address.phone,
+                // receiveProvince: this.address.province,
+                // receivesenderCity: this.address.city,
+                // receivsenderCountry: this.address.district,
+                // receivesenderAddr: this.address.address
             });
 
             if (!res.status) {
@@ -1265,16 +1278,25 @@ export default {
          * 更新寄件人地址簿
          */
         updateSendAddress: async function () {
-            const res = await addOrUpdateSenderAddess({
-                Id: this.address.id,
-                senderName: this.address.name,
-                senderMobilePhone: app.globalData.store.getters.grayMap && app.globalData.store.getters.grayMap.grayForPhoneSplit ? changeTel(this.address.phone) : this.address.phone,
-                senderProvince: this.address.province,
-                senderCity: this.address.city,
-                senderCountry: this.address.district,
-                senderAddr: this.address.address,
-                isDefault: this.saveAddress ? 1 : 0,
-                isEffective: 1
+            const res = await addOrUpdateAddress({
+                id: this.address.id,
+				type: 1,
+				name: this.address.name,
+				phone: isMobile(this.address.phone) ? '' : changeTel(this.address.phone),
+				mobile: isMobile(this.address.phone) ? this.address.phone : '',
+				province: this.address.province,
+				city: this.address.city,
+				country: this.address.district,
+				detail: this.address.address,
+				isdefault: this.saveAddress ? 1 : 0
+                // senderName: this.address.name,
+                // senderMobilePhone: app.globalData.store.getters.grayMap && app.globalData.store.getters.grayMap.grayForPhoneSplit ? changeTel(this.address.phone) : this.address.phone,
+                // senderProvince: this.address.province,
+                // senderCity: this.address.city,
+                // senderCountry: this.address.district,
+                // senderAddr: this.address.address,
+                // isDefault: this.saveAddress ? 1 : 0,
+                // isEffective: 1
             });
 
             if (!res.status) {
@@ -1293,14 +1315,23 @@ export default {
          * 更新收件人地址簿
          */
         updateReceiveAddress: async function () {
-            const res = await addOrUpdateReceiverAddess({
-                Id: this.address.id,
-                receiveName: this.address.name,
-                receiveMobilePhone: app.globalData.store.getters.grayMap && app.globalData.store.getters.grayMap.grayForPhoneSplit ? changeTel(this.address.phone) : this.address.phone,
-                receiveProvince: this.address.province,
-                receivesenderCity: this.address.city,
-                receivsenderCountry: this.address.district,
-                receivesenderAddr: this.address.address
+            const res = await addOrUpdateAddress({
+                id: this.address.id,
+				type: 2,
+				name: this.address.name,
+				phone: isMobile(this.address.phone) ? '' : changeTel(this.address.phone),
+				mobile: isMobile(this.address.phone) ? this.address.phone : '',
+				province: this.address.province,
+				city: this.address.city,
+				country: this.address.district,
+				detail: this.address.address,
+				isdefault: 0,
+                // receiveName: this.address.name,
+                // receiveMobilePhone: app.globalData.store.getters.grayMap && app.globalData.store.getters.grayMap.grayForPhoneSplit ? changeTel(this.address.phone) : this.address.phone,
+                // receiveProvince: this.address.province,
+                // receivesenderCity: this.address.city,
+                // receivsenderCountry: this.address.district,
+                // receivesenderAddr: this.address.address
             });
 
             if (!res.status) {

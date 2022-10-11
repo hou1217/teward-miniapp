@@ -317,7 +317,7 @@ export default {
 						setBuriedPoint(params);
 						uni.showModal({
 							title: '',
-							content: '已通过短信提醒快递员，请耐心等待~',
+							content: '已短信提醒快递员，请耐心等待~',
 							showCancel: false,
 							cancelColor: '#333333',
 							confirmColor: '#3B95FA'

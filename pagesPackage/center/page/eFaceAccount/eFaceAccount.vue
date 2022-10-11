@@ -72,7 +72,7 @@
 						<view class="account-bottom">
 							<view class="account-bottom-left">共享自“{{ item.shareNickName }}”的电子面单</view>
 							<view class="account-bottom-right">
-								<button v-if="item.sheetType === 1" class="account-btn" type="default" plain="true" @tap.stop.prevent="deleteAccount(item, true)">删除</button>
+								<button v-if="item.sheetType === 1" class="account-btn" type="default" plain="true" @tap.stop.prevent="deleteAccount(item, true)">解绑</button>
 							</view>
 						</view>
                     </view>
@@ -128,7 +128,7 @@
                         <view class="account-bottom">
 							<view class="account-bottom-left"></view>
 							<view class="account-bottom-right">
-								<button class="account-btn" type="default" plain="true" @tap.stop.prevent="deleteAccount(item, false)">删除</button>
+								<button class="account-btn" type="default" plain="true" @tap.stop.prevent="deleteAccount(item, false)">解绑</button>
 								<button class="account-btn" type="default" plain="true" @tap.stop.prevent="toAccountManagement(item)">共享管理({{item.countShartUser}})</button>
 							</view>
                         </view>
@@ -355,23 +355,23 @@ export default {
             });
         },
 
-        // 删除电子面单账号
+        // 解绑电子面单账号
         deleteAccount: function (item, isShare) {
             const that = this;
             // const item = e.currentTarget.dataset.item;
             // const isShare = e.currentTarget.dataset.share;
-            let str = '确定删除电子面单账号信息吗？';
+            let str = '确定解绑电子面单账号信息吗？';
 
             if (isShare) {
-                str = `确认删除该共享账号？删除后，\r\n您将无法使用共享账号`;
+                str = `确认解绑该共享账号？解绑后，\r\n您将无法使用共享账号`;
             } else {
-                str = `确认删除账号网点账号信息？删除\r\n后，他人将无法使用共享账号`;
+                str = `确认解绑账号网点账号信息？解绑\r\n后，他人将无法使用共享账号`;
             }
 
             uni.showModal({
                 title: '温馨提示',
                 content: str,
-                confirmText: '删除',
+                confirmText: '解绑',
                 cancelColor: '#333333',
                 confirmColor: '#3B95FA',
 
@@ -385,7 +385,7 @@ export default {
                             }).then((res) => {
                                 if (res.status) {
                                     uni.showToast({
-                                        title: '删除成功！',
+                                        title: '解绑成功！',
                                         icon: 'none',
                                         mask: true
                                     });
@@ -407,7 +407,7 @@ export default {
                                 }).then((res) => {
                                     if (res.status) {
                                         uni.showToast({
-                                            title: '删除成功！',
+                                            title: '解绑成功！',
                                             icon: 'none',
                                             mask: true
                                         });
@@ -428,7 +428,7 @@ export default {
                                 }).then((res) => {
                                     if (res.status) {
                                         uni.showToast({
-                                            title: '删除成功！',
+                                            title: '解绑成功！',
                                             icon: 'none',
                                             mask: true
                                         });

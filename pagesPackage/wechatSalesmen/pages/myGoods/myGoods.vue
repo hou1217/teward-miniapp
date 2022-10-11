@@ -2,7 +2,7 @@
     <block>
         <view class="container">
             <!-- 搜索框 -->
-            <filter :only-search="true" :normal="normal" bind:searchValue="searchEvent" />
+            <filter :only-search="true" :normal="normal" @searchValue="searchEvent" />
 
             <!-- 商品列表 -->
             <view class="content">
@@ -335,7 +335,6 @@ export default {
             if (!this.handleUserAuth()) {
                 return;
             }
-
             this.setData({
                 extention: e.detail
             });

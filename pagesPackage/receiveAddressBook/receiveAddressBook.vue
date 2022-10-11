@@ -107,6 +107,8 @@ import iAddress from '../../components/address/address';
 import iIcon from '../../components/icon/index';
 import vanPopup from '../../components/popup/index';
 import {
+	deleteAddressList,
+	pageAddress,
     getReceiverAddess,
     deleteReceiverAddess,
     sendLoginOrRegisterSmsVerifyCode,
@@ -309,10 +311,11 @@ export default {
                 title: '加载中',
                 mask: true
             });
-            getReceiverAddess({
-                nameOrMobile: this.nameOrMobileOrAddress,
+            pageAddress({
+				type: 2,
+                keyword: this.nameOrMobileOrAddress,
                 pageSize: this.pageSize,
-                pageNumber: this.pageNumber
+                current: this.pageNumber
             })
                 .then((res) => {
                     if (res.status) {
@@ -322,12 +325,12 @@ export default {
                                     res.list.map((item) => {
                                         return {
                                             id: item.id,
-                                            name: item.realname,
-                                            phone: item.mobile || item.telephone,
+                                            name: item.name,
+                                            phone: item.mobile || item.phone,
                                             province: item.province,
                                             city: item.city,
-                                            district: item.county,
-                                            address: item.address
+                                            district: item.country,
+                                            address: item.detail
                                         };
                                     })
                                 ),
@@ -586,8 +589,9 @@ export default {
 
             // const item = e.currentTarget.dataset.item; // 删除
 
-            deleteReceiverAddess({
-                Id: item.id
+            deleteAddressList({
+				type: 2,
+                list: [item.id]
             })
                 .then((res) => {
                     if (res.status) {
