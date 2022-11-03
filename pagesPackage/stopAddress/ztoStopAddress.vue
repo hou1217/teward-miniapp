@@ -116,6 +116,9 @@ export default {
 		};
 	},
 	mounted() {
+		console.log('mounted')
+		if (!this.handleUserAuth()) return false
+		// console.log('this.handleUserAuth()', this.handleUserAuth())
 		this.getList()
 	},
 	/**
@@ -123,11 +126,13 @@ export default {
 	 */
 
 	onLoad: function(options) {
+		console.log('onLoad')
 		this.getList()
 	},
 	methods: {
 		handleUserAuth: function () {
-		    if (!app.globalData.store.getters.mobile || !app.globalData.store.getters.userInfo) {
+			console.log('app.globalData.store.getters', app.globalData.store.getters)
+		    if (!app.globalData.store.getters.mobile) {
 		        wxGetUserInfo().then((res) => {
 		            if (!res) {
 		                this.setData({
@@ -138,6 +143,7 @@ export default {
 		                wxLogin()
 		                    .then((res) => miniappLogin(res))
 		                    .then((res) => {
+								console.log('miniappLogin', res)
 		                        if (!res) {
 		                            uni.showModal({
 		                                title: '温馨提示',
@@ -160,7 +166,7 @@ export default {
 		                            });
 		                            return false;
 		                        }
-		
+								this.getList()
 		                        return true;
 		                    });
 		            }
@@ -342,6 +348,7 @@ export default {
 			    title: '加载中...',
 			    mask: true
 			});
+			console.log('getList')
 			cannotArriveListMini({
 				provinceCode: this.addressForm.provinceCode,
 				cityCode: this.addressForm.cityCode,

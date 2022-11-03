@@ -44,7 +44,7 @@ export default {
             phoneErrorTip: '',
             regionErrorTip: '',
             address: '',
-            receiveInfo: '',
+            receiveInfo: {},
             region: '',
             intellAddress: ''
         };

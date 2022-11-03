@@ -718,6 +718,8 @@ export default {
          */
         onQuickSend: function () {
             app.mtj.trackEvent('home_quick_send');
+			app.globalData.zcatTrack('快速寄件')
+			// this.$zcat.trackEvent('点击', '首页', '快速寄件')
 			// #ifdef MP-WEIXIN
 			if (uni.canIUse('reportEvent')) {
 				console.log('index_go_send')
@@ -736,6 +738,7 @@ export default {
          * 邀请下单
          */
         onInvitePlaceOrder: function () {
+			app.globalData.zcatTrack('邀请下单')
             app.mtj.trackEvent('home_invite_orders');
             uni.navigateTo({
                 url: '/pagesPackage/invitationPlaceOrder/index'

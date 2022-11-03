@@ -8,7 +8,47 @@ import store from './store/store.js';
 // 全局mixins，用于实现setData等功能，请勿删除！';
 import Mixin from './polyfill/mixins';
 import dayjs from 'dayjs'
+import {ENV} from './utils/service'
+import { formatName } from './utils/menu'
 Vue.prototype.$store = store
+const { ZCatUni, zcat } = require("./utils/zcat.uni.min.js")
+const REPORT_TO_TEST = true // 汇报到zcat测试环境, 只有在zcat生产环境没有的新功能时才是true
+/** 初始化zcat */
+console.log(ENV)
+Vue.use(ZCatUni, {
+  appKey: REPORT_TO_TEST || ENV === 'pro' ? 'exsteward' : 'exsteward-test',
+  vue: Vue,
+  isProd: !REPORT_TO_TEST || ENV === 'pro' ? true : false,
+  beforeReport(task, next) {
+      const { url, reportType, appKey, api, uid, extra } = task;
+      if (reportType === 'pv') {
+		  console.log('beforeReport===============', task)
+		  console.log('formatName', formatName(url))
+          // 用户可以自行通过url判断该页面属于哪个菜单
+        next({
+          ...task,
+          extra: zcat.merge(extra, {
+            menuId: url, // 非必填
+            menuFullName: formatName(url),
+            map: {
+              /**
+               * 如果还有其他信息的话可以依次以KV形式填入，例如
+               * a: '1',
+               * b: '2
+               * 不支持多层级形式的填入，例如
+               * a: { b: '2'}
+               * 多层级的数据或者值为非string类型恐无法使用metabase进行查询！
+               * */
+            },
+          })
+        });
+      } else {
+        next(task);
+      }
+    }
+})
+Vue.prototype.$zcat = zcat
+
 // #ifndef VUE3
 Vue.mixin(Mixin);
 Vue.config.productionTip = false;

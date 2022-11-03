@@ -579,7 +579,7 @@ export default {
 
             if (e.shopId || uni.getStorageSync('shopId')) {
                 this.setData({
-                    shopId: e.shopId || uni.getStorageSync('shopId')
+                    shopId: e.shopId || [uni.getStorageSync('shopId')]
                 });
                 uni.removeStorageSync('shopId');
             }

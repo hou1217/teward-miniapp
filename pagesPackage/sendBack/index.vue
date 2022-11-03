@@ -495,13 +495,13 @@ export default {
             console.log(e);
             const item = e.detail.item;
 
-            if (!item.code || item.code.length == 0) {
+            if (!item.billCode || item.billCode.length == 0) {
                 console.log('运单号不存在');
                 return;
             } // 进入订单轨迹页面
 
             uni.navigateTo({
-				url: '/pagesPackage/orderWay/index?billCode=' + item.billCode + '&expressNo=' + item.expressNo + '&phone=' + (item.sendMobile || item.recMobile)
+				url: '/pagesPackage/orderWay/index?billCode=' + item.billCode + '&expressNo=ZTO&phone=' + (item.sendMobile || item.recMobile)
                 // url: '/pages/orderWay/index?billCode=' + code
             });
         },

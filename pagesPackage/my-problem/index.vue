@@ -34,7 +34,7 @@
                     </view>
 
                     <view class="action-btn">
-                        <button @tap="toExpress" :data-id="item.billCode">查看物流</button>
+                        <button @tap="toExpress(item)" :data-id="item.billCode">查看物流</button>
                         <button @tap="problemInfo" :data-item="item">问题信息</button>
                         <button @tap="reply" class="blue" :data-item="item">回复</button>
                     </view>
@@ -405,7 +405,7 @@ export default {
             // if (info.billCode) {
 
             uni.navigateTo({
-                url: '/pagesPackage/orderWay/index?billCode=' + item.billCode + '&expressNo=' + item.expressNo + '&phone=' + (item.sendMobile || item.recMobile)
+                url: '/pagesPackage/orderWay/index?billCode=' + item.billCode + '&expressNo=ZTO&phone=' + (item.sendMobile || item.recMobile)
             }); // }
             // wx.navigateTo({
             //   url: '/pages/problem-detail/index?type=2&order=' + order
@@ -698,6 +698,6 @@ export default {
     z-index: 2;
 }
 .containt {
-    padding-top: 178rpx;
+    padding-top: 280rpx;
 }
 </style>

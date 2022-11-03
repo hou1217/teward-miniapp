@@ -2,6 +2,8 @@
 import { loadUnicodeChr, loadAnsicodeChr, loadRegionData, loadSystemInfo } from 'utils/service';
 import { dto } from 'utils/userDto';
 import store from './store/store.js';
+import { formatName } from './utils/menu'
+const { zcat } = require("./utils/zcat.uni.min.js")
 console.log('store----', store);
 // #ifdef h5
 const mtjwxsdk = mtjwxsdk || [];
@@ -28,11 +30,14 @@ export default {
 	data() {
 		return {};
 	},
+	onShow: function() {
+		console.log('============================onLaunch onShow')
+	},
 	onLaunch: function(obj) {
 		this.globalData.update();
 		this.globalData.query = obj.query;
 		this.globalData.scene = obj.scene; // 订单信息转指令所需要code
-
+		console.log('onLaunch')
 		loadUnicodeChr(1);
 		loadAnsicodeChr(1); // 加载省-市-区基础数据
 
@@ -213,6 +218,13 @@ export default {
 			let temp = this.pagePreLoad.get(key);
 			this.pagePreLoad.delete(key);
 			return temp;
+		},
+		zcatTrack(tag1,tag2,tag3) {
+			let pages=getCurrentPages()
+			let currentPage = pages[pages.length - 1]
+			let fullName = formatName(currentPage.route)
+			console.log('currentPage:fullName', fullName)
+			zcat.trackEvent(fullName, tag1, tag2, tag3)
 		}
 	}
 };

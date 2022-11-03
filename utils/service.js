@@ -1,8 +1,9 @@
 import regeneratorRuntime from '../libs/regenerator';
 import { dto } from '@/utils/userDto.js';
 import { systemExpresses } from '../service/data';
+const { zcat } = require("./zcat.uni.min.js")
 const CONTENT_TYPE = 'application/x-www-form-urlencoded; charset=UTF-8';
-const ENV = 'test';
+export const ENV = 'test';
 const baseUrl = {
     dev: 'https://kdgjxcx.gw-dev.ztosys.com',
     // test: 'https://kdgj2.test.ztosys.com',
@@ -1134,6 +1135,23 @@ export const miniappLogin = (params) => {
         )
             .then(async (res) => {
                 if (res.status) {
+					console.log('zcat.setUserInfo================',res.result.userId,res.result.username)
+					zcat.setUserInfo({
+					  userId: res.result.userId, // 用户唯一标识
+					  userName: res.result.username, // 用户名
+					  map: {
+					    /**
+					     * 如果还有关于用户的其他信息可以依次以KV形式填入，例如
+					     * a: '1',
+					     * b: '2'
+					     * 不支持多层级形式的填入，例如
+					     * a: { b: '1'}
+					     * 多层级的数据或者值为非string类型恐无法使用metabase进行查询！
+					     * 此处的内容将与extra属性中的map合并，具体可以在控制台-网络-其他 查看具体的上报信息格式
+					     * */
+					  }
+					})
+					console.log('miniappLogin======================', zcat)
                     if (!res.result.mobile) {
                         console.log('用户未绑定手机号，跳转到绑定手机号页面', res);
                         dto.setUserDto = {
@@ -2413,6 +2431,36 @@ export const getMiniFileUrl = (params) => {
 export const limitAddressExportMaxCount = (params) => {
     return invokeAuthenticate(
         `${baseUrl}/limitAddressExportMaxCount`,
+        {
+            data: params
+        },
+        '1'
+    );
+};
+// 地址簿翻页
+export const pageAddress = (params) => {
+    return invokeAuthenticate(
+        `${baseUrl}/pageAddress`,
+        {
+            data: params
+        },
+        '1'
+    );
+};
+// 地址簿批量删除
+export const deleteAddressList = (params) => {
+    return invokeAuthenticate(
+        `${baseUrl}/deleteAddressList`,
+        {
+            data: params
+        },
+        '1'
+    );
+};
+// 地址簿添加/修改
+export const addOrUpdateAddress = (params) => {
+    return invokeAuthenticate(
+        `${baseUrl}/addOrUpdateAddress`,
         {
             data: params
         },

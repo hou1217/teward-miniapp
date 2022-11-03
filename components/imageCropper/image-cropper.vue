@@ -417,7 +417,9 @@ export default {
         this._cutDetectionPosition(); //检查canvas是否在范围内
 
         this._canvasDetectionPosition(); //初始化完成
-
+			if (!this.imgSrc) {
+			    return false
+			}
         this.$emit('load', {
             detail: {
                 cropper: this
