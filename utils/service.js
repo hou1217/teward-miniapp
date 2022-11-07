@@ -145,7 +145,8 @@ function invokeAuthenticate(url, params, version) {
         params.data['openid'] = userDto.openid;
         params.header = {
             'content-type': CONTENT_TYPE,
-            'X-Token': userDto.xToken
+            'X-Token': userDto.xToken,
+			'clientsource': 'miniApp'
         };
         console.log('version:' + version);
 
@@ -167,7 +168,8 @@ function invokePermit(url, params, version) {
         params.data['unionid'] = userDto.unionid;
         params.method = 'POST';
         params.header = {
-            'content-type': CONTENT_TYPE
+            'content-type': CONTENT_TYPE,
+			'clientsource': 'miniApp'
         };
 
         if (version) {
@@ -181,7 +183,8 @@ function invokePermit(url, params, version) {
 function invokePermitNoOpenid(url, params, _rm, version) {
     params.method = _rm ? 'GET' : 'POST';
     params.header = {
-        'content-type': CONTENT_TYPE
+        'content-type': CONTENT_TYPE,
+		'clientsource': 'miniApp'
     };
 
     if (version) {
