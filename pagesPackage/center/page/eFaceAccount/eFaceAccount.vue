@@ -129,7 +129,7 @@
 							<view class="account-bottom-left"></view>
 							<view class="account-bottom-right">
 								<button class="account-btn" type="default" plain="true" @tap.stop.prevent="deleteAccount(item, false)">解绑</button>
-								<button class="account-btn" type="default" plain="true" @tap.stop.prevent="toAccountManagement(item)">共享管理({{item.countShartUser}})</button>
+								<button class="account-btn" v-if="item.expressCode==='ZTO' || (item.countShartUser > 0 && item.expressCode!=='ZTO')" type="default" plain="true" @tap.stop.prevent="toAccountManagement(item)">共享管理({{item.countShartUser}})</button>
 							</view>
                         </view>
                     </view>
@@ -539,7 +539,7 @@ export default {
 									shareAccountCount += 1;
 									shareAccountList.push(item)
 								} else {
-									if (item.electronicType === 0) {
+									if (item.electronicType === 0 || item.electronicType === 4) {
 									    agreementCourierCount += 1;
 									    agreementCourierList.push(item);
 									}

@@ -24,7 +24,7 @@
             </view>
 
             <view class="btnBox" v-if="!isShowQRCode">
-                <button class="btn" type="primary" @tap="handleShareAccountPopup">共享面单账号</button>
+                <button class="btn" type="primary" v-if="accountItem.expressCode==='ZTO'" @tap="handleShareAccountPopup">共享面单账号</button>
             </view>
         </view>
 
@@ -117,7 +117,7 @@ export default {
         let params = {
             eventId: '45008'
         };
-        if (!count) {
+        if (!count && accountItem.expressCode==='ZTO') {
             this.generateSheetshareCode(accountItem);
             this.setData({
                 isShowQRCode: true,
@@ -162,11 +162,20 @@ export default {
     methods: {
         // 查询分享面单信息列表
         queryShareAccount: function () {
-            let params = {
-                shareUserId: app.globalData.store.getters.userId,
-                sheetCode: this.accountItem.electronicAccount,
-				
-            };
+			let params = {}
+			if (this.accountItem.electronicType === 0 || this.accountItem.electronicType === 4) {
+				params = {
+				    shareUserId: app.globalData.store.getters.userId,
+				    sheetCode: this.accountItem.electronicAccount,
+					sheetType: this.accountItem.electronicType
+				}
+			} else {
+				params = {
+				    shareUserId: app.globalData.store.getters.userId,
+				    sheetId: this.accountItem.sheetId,
+					sheetType: this.accountItem.electronicType
+				}
+			}
             queryShareAccount({
                 shareSheetUseDto: JSON.stringify(params)
             }).then((res) => {

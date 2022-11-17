@@ -8,30 +8,35 @@ const baseUrl = {
     dev: 'https://kdgjxcx.gw-dev.ztosys.com',
     // test: 'https://kdgj2.test.ztosys.com',
 	test: 'https://kdgjxcx.gw-test.ztosys.com',
+	test2: 'https://kdgjxcx.gw-test.ztosys.com',
     pro: 'https://yddapp.zto.com',
     mock: 'http://yapi.dev.ztosys.com/mock/2334'
 }[ENV];
 const userCenterCaptchaImageUrl = {
     dev: 'https://mapi-test.zto.cn',
     test: 'https://mapi-test.zto.cn',
+	test2: 'https://mapi-test.zto.cn',
     pro: 'https://mapi.zto.com',
     mock: 'http://yapi.dev.ztosys.com/mock/2334'
 }[ENV];
 const userCenterUrl = {
     dev: 'http://10.9.35.55:8080',
     test: 'http://10.9.35.55:8080',
+	test2: 'http://10.9.35.55:8080',
     pro: 'https://hdgateway.zto.com',
     mock: 'http://yapi.dev.ztosys.com/mock/2334'
 }[ENV];
 const bsUrl = {
     dev: 'http://10.9.35.91',
     test: 'http://10.9.35.91',
+	test2: 'http://10.9.35.91',
     pro: 'https://yundadan.zto.com',
     mock: 'http://yapi.dev.ztosys.com/mock/2334'
 }[ENV];
 const buriedPointUrl = {
     dev: 'http://10.9.44.74:8080',
     test: 'http://10.9.44.74:8080',
+	test2: 'http://10.9.44.74:8080',
     pro: 'https://bpgateway.zto.com',
     mock: 'http://yapi.dev.ztosys.com/mock/2334'
 }[ENV];
@@ -40,18 +45,21 @@ export const wayBillUrl = {
     dev: 'https://eprint.zto.com/billTrack/index.html',
     pro: 'https://eprint.zto.com/billTrack/index.html',
     test: 'https://eprint.zto.com/billTrack/index.html',
+	test2: 'https://eprint.zto.com/billTrack/index.html',
     mock: 'http://yapi.dev.ztosys.com/mock/2334'
 }[ENV];
 export const uploadUrl = {
     dev: 'https://keeper.zto.com',
     pro: 'https://keeper.zto.com',
     test: 'https://keeper.zto.com',
+	test2: 'https://keeper.zto.com',
     mock: 'http://yapi.dev.ztosys.com/mock/2334'
 }[ENV]; //广告中心接口域名
 
 export const adBaseUrl = {
     pro: 'https://ad-putting.gw.zt-express.com',
     test: 'https://ad-putting.gw-test.ztosys.com',
+	test2: 'https://ad-putting.gw-test.ztosys.com',
     dev: 'https://ad-putting.gw-test.ztosys.com',
     mock: 'http://yapi.dev.ztosys.com/mock/2334'
 }[ENV]; // 年度账单H5域名
@@ -59,6 +67,7 @@ export const adBaseUrl = {
 export const newBillOrigin = {
     pro: 'https://steward-new-bill.zto.com',
     test: 'https://steward-new-bill.test.ztosys.com',
+	test2: 'https://steward-new-bill.test.ztosys.com',
     // test: 'http://10.10.137.83:8080',
     dev: 'https://steward-new-bill.kf.ztosys.com',
     mock: 'http://yapi.dev.ztosys.com/mock/2334'
@@ -67,6 +76,7 @@ export const pddUrlDecrypt = {
     pro: 'https://kdgjpdd.zt-express.com',
     // test: 'https://ksgj.test.ztosys.com',
 	test: 'https://kdgjpdd.zt-express.com',
+	test2: 'https://kdgjpdd.zt-express.com',
     dev: 'https://kdgjpdd.zt-express.com',
     mock: 'https://kdgjpdd.zt-express.com'
 }[ENV]; // 年度账单H5域名
@@ -148,6 +158,9 @@ function invokeAuthenticate(url, params, version) {
             'X-Token': userDto.xToken,
 			'clientsource': 'miniApp'
         };
+		if (ENV === 'test2') {
+			params.header['x-dubbo-tag'] = 'fat2'
+		}
         console.log('version:' + version);
 
         if (!version) {
@@ -171,7 +184,9 @@ function invokePermit(url, params, version) {
             'content-type': CONTENT_TYPE,
 			'clientsource': 'miniApp'
         };
-
+		if (ENV === 'test2') {
+			params.header['x-dubbo-tag'] = 'fat2'
+		}
         if (version) {
             params.header['X-Ca-Version'] = version;
         }
@@ -186,7 +201,9 @@ function invokePermitNoOpenid(url, params, _rm, version) {
         'content-type': CONTENT_TYPE,
 		'clientsource': 'miniApp'
     };
-
+	if (ENV === 'test2') {
+		params.header['x-dubbo-tag'] = 'fat2'
+	}
     if (version) {
         params.header['X-Ca-Version'] = version;
     }
