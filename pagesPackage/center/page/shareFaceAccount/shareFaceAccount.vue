@@ -382,7 +382,8 @@ export default {
                     shareNickName: this.wxUser.nickName,
                     sharePhotoUrl: this.wxUser.avatarUrl,
                     sheetType: accountItem.electronicType.toString(),
-                    sheetCode: accountItem.sheetId || accountItem.electronicAccount
+                    sheetCode: accountItem.electronicAccount,
+					sheetId: accountItem.sheetId
                 })
             }).then((res) => {
                 if (res.status) {

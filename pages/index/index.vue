@@ -1091,7 +1091,7 @@ export default {
 					} else {
 						addShareAccount({
 						    shareSheetUseDto: JSON.stringify({
-						        sheetCode: obj.id,
+						        qrCodeId: obj.id,
 						        useUserId: app.globalData.store.getters.userId.toString(),
 						        useNickName: that.wxUser.nickName,
 						        usePhotoUrl: that.wxUser.avatarUrl
