@@ -162,20 +162,25 @@ export default {
     methods: {
         // 查询分享面单信息列表
         queryShareAccount: function () {
-			let params = {}
-			if (this.accountItem.electronicType === 0 || this.accountItem.electronicType === 4) {
-				params = {
-				    shareUserId: app.globalData.store.getters.userId,
-				    sheetCode: this.accountItem.electronicAccount,
-					sheetType: this.accountItem.electronicType
-				}
-			} else {
-				params = {
-				    shareUserId: app.globalData.store.getters.userId,
-				    sheetId: this.accountItem.sheetId,
-					sheetType: this.accountItem.electronicType
-				}
+			let params = {
+				shareUserId: app.globalData.store.getters.userId,
+				sheetCode: this.accountItem.electronicAccount,
+				sheetType: this.accountItem.electronicType,
+				sheetId: this.accountItem.sheetId,
 			}
+			// if (this.accountItem.electronicType === 0 || this.accountItem.electronicType === 4) {
+			// 	params = {
+			// 	    shareUserId: app.globalData.store.getters.userId,
+			// 	    sheetCode: this.accountItem.electronicAccount,
+			// 		sheetType: this.accountItem.electronicType
+			// 	}
+			// } else {
+			// 	params = {
+			// 	    shareUserId: app.globalData.store.getters.userId,
+			// 	    sheetId: this.accountItem.sheetId,
+			// 		sheetType: this.accountItem.electronicType
+			// 	}
+			// }
             queryShareAccount({
                 shareSheetUseDto: JSON.stringify(params)
             }).then((res) => {
