@@ -388,7 +388,8 @@ export default {
                     sharePhotoUrl: this.wxUser.avatarUrl,
                     sheetType: accountItem.electronicType.toString(),
                     sheetCode: accountItem.electronicAccount,
-					sheetId: accountItem.sheetId
+					sheetId: accountItem.sheetId,
+					siteCode: accountItem.siteCode
                 })
             }).then((res) => {
                 if (res.status) {
