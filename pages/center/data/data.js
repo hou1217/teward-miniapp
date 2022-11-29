@@ -37,7 +37,13 @@ export const menuList = [
                 url: '/pagesPackage/receiveAddressBook/receiveAddressBook',
                 name: '收件人地址',
                 eventId: 'receive_address'
-            }
+            },
+			{
+				image: '/static/pages/images/icon_chongzhi@2x.png',
+				url: '/pagesPackage/center/page/buySheet/buySheet',
+				name: '面单充值',
+				eventId: 'center_chongzhi'
+			}
         ]
     },
     {
@@ -72,18 +78,6 @@ export const menuList = [
                 url: '/pages/reminder-settings/reminder-settings',
                 name: '提醒设置',
                 eventId: 'reminder_settings'
-            },
-            {
-                image: '/static/pages/images/icon_center_change_account@3x.png',
-                url: '/pages/switchAccount/switchAccount',
-                name: '切换账号',
-                eventId: 'switch_account'
-            },
-            {
-                image: '/static/pages/images/icon_center_logout@3x.png',
-                url: 'logout',
-                name: '退出登录',
-                eventId: 'log_out'
             }
         ]
     }

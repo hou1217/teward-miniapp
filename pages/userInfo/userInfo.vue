@@ -1,43 +1,97 @@
 <template>
     <block>
-        <view class="header">
+<!--        <view class="header">
             <image class="bg" src="/static/pages/images/staff-bg.png" />
             <view class="info">
 				<image mode="scaleToFill" class="avatar" :src="wxUser.avatarUrl"></image>
 				<text class="name">{{wxUser.nickName}}</text>
-<!--                <open-data class="avatar" type="userAvatarUrl" default-avatar="/static/pages/images/icon_center_avatar@3x.png"></open-data>
-                <open-data class="name" type="userNickName" :default-text="$store.getters.userInfo.nickName"></open-data> -->
-            </view>
-        </view>
-
-        <i-cell-group wux-class="content">
-            <i-cell title="手机号码" url="/pages/switchMobile/switchMobile" isLink>
-                <view slot="footer">
+			</view>
+        </view> -->
+		<view class="content">
+			<view class="user-info-cell">
+				<view class="cell-left">
+					昵称
+				</view>
+				<view class="right-info">
+					{{wxUser.nickName}}
+				</view>
+			</view>
+			<view class="user-info-cell" @click="goLink('/pages/switchMobile/switchMobile')">
+				<view class="cell-left">
+					手机号
+				</view>
+				<view class="right-info">
+					<text class="black-sub">{{ f.encryptMobile($state.mobile) }}</text>
+					<i-icon type="enter" :size="30" color="#999" class="enter" />
+				</view>
+			</view>
+			<view class="user-info-cell" @click="goLink('/pages/realName/realName')">
+				<view class="cell-left">
+					实名认证
+				</view>
+				<view class="right-info">
+					<text :class="isRealName ? 'black-sub' : 'gray'">{{ isRealName ? '已实名' : '未实名' }}</text>
+					<i-icon type="enter" :size="30" color="#999" class="enter" />
+				</view>
+			</view>
+			<view class="user-info-cell" @click="showShopName">
+				<view class="cell-left">
+					店铺/公司名称
+				</view>
+				<view class="right-info">
+					<text :class="'shopName ' + (shopName ? 'black-sub' : 'gray')">{{ shopName ? shopName : '未设置' }}</text>
+					<i-icon type="enter" :size="30" color="#999" class="enter" />
+				</view>
+			</view>
+			<view class="user-info-cell" @click="goLink('/pagesPackage/center/page/identity/identity')">
+				<view class="cell-left">
+					我的身份
+				</view>
+				<view class="right-info">
+					<text :class="'identify ' + (identify ? 'black-sub' : 'gray')">{{ identify ? identify : '未设置' }}</text>
+					<i-icon type="enter" :size="30" color="#999" class="enter" />
+				</view>
+			</view>
+		</view>
+		<view class="bottom-btn change-account" @tap="switchAccount">
+			切换账号
+		</view>
+		<view class="bottom-btn login-out" @tap="cancelUserBindHandle">
+			切换账号
+		</view>
+        <!-- <i-cell-group wux-class="content">
+			<i-cell title="昵称">
+			    <view class="right-info" slot="footer">
+			        <text class="black-sub">{{wxUser.nickName}}</text>
+			    </view>
+			</i-cell>
+            <i-cell title="手机号" url="/pages/switchMobile/switchMobile" isLink>
+                <view class="right-info" slot="footer">
                     <text class="black-sub">{{ f.encryptMobile($state.mobile) }}</text>
                     <i-icon type="enter" :size="30" color="#999" class="enter" />
                 </view>
             </i-cell>
             <i-cell title="实名认证" url="/pages/realName/realName" isLink>
-                <view slot="footer">
+                <view class="right-info" slot="footer">
                     <text :class="isRealName ? 'black-sub' : 'gray'">{{ isRealName ? '已实名' : '未实名' }}</text>
                     <i-icon type="enter" :size="30" color="#999" class="enter" />
                 </view>
             </i-cell>
             <i-cell title="店铺/公司名称" @click="showShopName">
-                <view slot="footer">
+                <view class="right-info" slot="footer">
                     <text :class="'shopName ' + (shopName ? 'black-sub' : 'gray')">{{ shopName ? shopName : '未设置' }}</text>
                     <i-icon type="enter" :size="30" color="#999" class="enter" />
                 </view>
             </i-cell>
             <i-cell title="我的身份" url="/pagesPackage/center/page/identity/identity" isLink>
-                <view slot="footer">
+                <view class="right-info" slot="footer">
                     <text :class="'identify ' + (identify ? 'black-sub' : 'gray')">{{ identify ? identify : '未设置' }}</text>
                     <i-icon type="enter" :size="30" color="#999" class="enter" />
                 </view>
             </i-cell>
-        </i-cell-group>
+        </i-cell-group> -->
 
-        <i-popup :show="shopNameVisible" @close="closeShopName" :custom-class="'shop-popup ' + (inputShopName.length >= 16 ? 'shop-popup-prompt' : '')">
+        <i-popup :show="shopNameVisible" @close="closeShopName" :custom-class="'shop-popup shop-pop-radius' + (inputShopName.length >= 16 ? 'shop-popup-prompt' : '')">
             <view class="shop-popup-content">
                 <text class="title black-main">设置店铺/公司名称</text>
                 <view class="inputPrompt" v-if="inputShopName.length >= 16">
@@ -70,7 +124,7 @@ import iPopup from '@/components/popup/index';
 import iCellGroup from '@/components/cellGroup/index';
 import iCell from '@/components/cell/index';
 import iIcon from '@/components/icon/index';
-import { getCustomerUserInfo, updateCustomerShopInfo } from '../../utils/service';
+import { getCustomerUserInfo, updateCustomerShopInfo, cancelUserBind } from '../../utils/service';
 import { isBlank } from '../../utils/util';
 const app = getApp()
 export default {
@@ -144,6 +198,64 @@ export default {
             });
     },
     methods: {
+		switchAccount() {
+			uni.navigateTo({
+				url: '/pages/switchAccount/switchAccount'
+			});
+		},
+		/**
+		 * 退出登录
+		 */
+		cancelUserBindHandle: function() {
+			if (!app.globalData.store.getters.mobile) {
+				uni.showToast({
+					title: '您还没有登录',
+					icon: 'none',
+					mask: true
+				});
+				return;
+			}
+		
+			cancelUserBind({}).then((res) => {
+				if (res.status) {
+					uni.showToast({
+						title: '退出成功',
+						icon: 'none',
+						mask: true
+					});
+					app.globalData.store.dispatch('clearState');
+					let history = uni.getStorageSync('historyList')
+					let region = uni.getStorageSync('region')
+					uni.clearStorageSync()
+					uni.setStorageSync('historyList', history)
+					uni.setStorageSync('region', region)
+					console.log(uni.getStorageSync('historyList'))
+					// app.globalData.store.dispatch('setState', { ...app.globalData.store.getters, mobile: '' });
+					setTimeout(() => {
+						uni.switchTab({
+							url: '/pages/index/index'
+						});
+					}, 500);
+					this.setData({
+						needLogin: true,
+						tipsShow: false,
+						hasMobile: false
+					});
+				} else {
+					uni.showToast({
+						title: res.message,
+						icon: 'none',
+						mask: true
+					});
+				}
+			});
+		},
+		
+		goLink(url) {
+			uni.navigateTo({
+				url: url
+			});
+		},
         /**
          * 展示修改店铺名称弹框
          */
@@ -227,7 +339,20 @@ export default {
     }
 };
 </script>
-<style>
+<style lang="scss">
+	.bottom-btn {
+		margin: 20rpx 20rpx 0 20rpx;
+		border-radius: 24rpx;
+		background-color: #ffffff;
+		font-size: 28rpx;
+		font-weight: 500;
+		color: #333333;
+		padding: 36rpx 0;
+		text-align: center;
+		&.login-out {
+			color: #F5242D;
+		}
+	}
 .header {
     height: 276rpx;
     position: relative;
@@ -235,7 +360,10 @@ export default {
     justify-content: center;
     align-items: center;
 }
-
+.right-info {
+	display: flex;
+	align-items: center;
+}
 .bg {
     top: 0;
     left: 0;
@@ -272,8 +400,31 @@ export default {
 .content {
     font-size: 30rpx;
     color: #333;
+	padding: 20rpx;
+	font-weight: 500;
+	border-radius: 24rpx;
+	
 }
-
+.user-info-cell {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	background-color: #ffffff;
+	padding: 28rpx 36rpx;
+	border-bottom: 1rpx solid #E6E6E6;
+	&:first-child {
+		border-radius: 24rpx 24rpx 0 0;
+	}
+	&:last-child {
+		border: none;
+		border-radius: 0 0 24rpx 24rpx;
+	}
+	.cell-left {
+		font-size: 28rpx;
+		font-weight: 500;
+		color: #333333;
+	}
+}
 .black-main {
     color: #333;
 }
@@ -301,7 +452,7 @@ export default {
 .shop-popup {
     width: 560rpx;
     height: 335rpx;
-    border-radius: 8rpx;
+    border-radius: 16rpx;
     top: calc(50% - 200rpx) !important;
 }
 .shop-popup-prompt {
@@ -316,6 +467,7 @@ export default {
     flex-direction: column;
     align-items: center;
     position: relative;
+	border-radius: 24rpx;
 }
 
 .title {
