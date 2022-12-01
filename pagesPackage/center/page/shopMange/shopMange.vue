@@ -8,15 +8,20 @@
 
             <view class="center2-content" :data-item="item" @tap="handleShop" v-for="(item, index) in list" :key="index">
                 <view class="shopInfo">
-                    <image class="shopLogo" :src="shopLogo[item.paltformId]"></image>
-                    <view class="shopName">{{ item.shopName }}</view>
+                    <image class="shopLogo" :src="item.shopLogo"></image>
+					<view>
+						<view class="shopName">{{ item.shopName }}</view>
+						<!-- <view :class="'status ' + (item.isEffective === '过期' ? 'yellowColor' : '') + ' ' + (item.isEffective === '已停用' ? 'grayColor' : '')">
+						    {{ item.isEffective }}
+						</view> -->
+					</view>
+                    
                 </view>
 
-                <view>
-                    <view :class="'status ' + (item.isEffective === '过期' ? 'yellowColor' : '') + ' ' + (item.isEffective === '已停用' ? 'grayColor' : '')">
-                        {{ item.isEffective }}
-                    </view>
-                    <view class="arrow" v-if="item.isEffective !== '已停用'">></view>
+                <view @tap="goLookOrder(item)">
+                    <view class="status" v-if="item.paltformId === 'Pdd' || item.paltformId === 'LuBan' || item.paltformId === 'Jd' || item.paltformId === 'KuaiShou' || item.paltformId === 'YouZan'">电脑端查看</view>
+                    <view class="status" v-else>查看订单</view>
+					<view class="arrow">></view>
                 </view>
             </view>
 
@@ -252,10 +257,12 @@ export default {
                         const overDate = Date.parse(item.overDate ? new Date(item.overDate.replace(/-/g, '/')) : null);
 
                         if (nowDate > overDate) {
-                            item.isEffective = '过期';
+                            // item.isEffective = '过期';
+							item.isOver = true
                         } else {
+							item.isOver = false
                             if (item.isEffective == '1') {
-                                if (item.paltformId == 'TaoBao' || item.paltformId == 'Tmall') {
+                                if (item.paltformId == 'Pdd' || item.paltformId == 'LuBan' || item.paltformId == 'JD' || item.paltformId == 'KuaiShou' || item.paltformId == 'YouZan') {
                                     item.isEffective = '电脑端处理';
                                 } else {
                                     item.isEffective = '查看订单';
@@ -498,7 +505,8 @@ export default {
 
 .center2-content {
     padding: 18rpx 30rpx;
-    margin-bottom: 20rpx;
+    margin: 0 20rpx 20rpx 20rpx;
+	border-radius: 24rpx;
     background-color: #fff;
     display: flex;
     justify-content: space-between;
@@ -521,7 +529,6 @@ export default {
     line-height: 46rpx;
     font-size: 28rpx;
     color: #666;
-    display: inline-block;
     margin-left: 20rpx;
 }
 
@@ -534,7 +541,7 @@ export default {
 .arrow {
     color: #999999;
     display: inline-block;
-    margin-left: 20rpx;
+    margin-left: 10rpx;
 }
 
 .instructions {
@@ -559,7 +566,7 @@ export default {
 }
 
 .yellowColor {
-    color: #ff9515;
+    color: #FAAD14;
 }
 
 .grayColor {
@@ -571,12 +578,13 @@ export default {
     bottom: 0;
     left: 0;
     width: 100%;
-    height: 110rpx;
     background: #fff;
 }
 
 .addBtn {
-    margin: 10rpx 30rpx;
+    margin: 30rpx 75rpx 50rpx 75rpx;
+	background: #0659EE;
+	border-radius: 41rpx;
 }
 
 .info {

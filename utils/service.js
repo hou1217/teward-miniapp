@@ -2487,3 +2487,23 @@ export const addOrUpdateAddress = (params) => {
         '1'
     );
 };
+// 默认店铺信息
+export const getDefaultShopInfo = (params) => {
+    return invokeAuthenticate(
+        `${baseUrl}/invite-order/shop-info`,
+        {
+            data: params
+        },
+        '1'
+    );
+};
+// 获取apollo配置
+export const getPropertiesFromApollo = (params) => {
+    return invokeAuthenticate(
+        `${baseUrl}/getPropertiesFromApollo`,
+        {
+            data: params
+        },
+        '1'
+    );
+};

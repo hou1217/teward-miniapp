@@ -1,5 +1,6 @@
 <template>
     <view class="container">
+		<view class="remark">{{getRemark()}}</view>
         <view class="step">
             <view class="stepBox">
                 <view class="dot"></view>
@@ -58,6 +59,7 @@
 <script>
 // pagesPackage/center/page/shopInstruction/selfAddShop.js
 import { getShopLink, setJuanPiKey, miniPlatformAuthor } from '../../../../utils/service';
+const app = getApp()
 export default {
     data() {
         return {
@@ -66,7 +68,8 @@ export default {
             shopKey: '',
             APPsecret: null,
             lubanShopKey: null,
-            lubanShopName: null
+            lubanShopName: null,
+			remark: ''
         };
     }
     /**
@@ -75,10 +78,18 @@ export default {
     onLoad: function (options) {
         this.setData({
             shopId: options.paltformId,
-            shopName: options.shopName
+            shopName: options.shopName,
+			remark: options.remark,
         });
     },
     methods: {
+		getRemark() {
+			if (this.remark === '免费') {
+				return `关联${this.shopName}店铺，可一直免费使用`
+			} else {
+				return `首次关联${this.shopName}店铺，可${this.remark}，到期后可续费使用`
+			}
+		},
         // 复制链接
         copyLink: function () {
             let link = '';
@@ -165,7 +176,13 @@ export default {
     }
 };
 </script>
-<style>
+<style scoped>
+	.remark {
+		padding: 20rpx;
+		font-size: 24rpx;
+		font-weight: 400;
+		color: #666666;
+	}
 .step {
     background: #fff;
     padding: 50rpx 50rpx 50rpx 50rpx;

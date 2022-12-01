@@ -4,21 +4,21 @@
             <view>中通快递管家小程序当前支持导入以下电商平台订单。</view>
             <view>
                 <text>注：</text>
-                <text class="yellowColor">淘宝、天猫、拼多多、京东</text>
+                <text class="yellowColor">拼多多、抖音、京东、快手</text>
                 <text>电商平台订单获取与打印，请访问中通快递管家网页版(</text>
-                <text class="blueColor" @tap="copyLink">https://yundadan.zto.com</text>
+                <text class="blueColor" @tap="copyLink">https://vip.zto.com</text>
                 <text>)</text>
             </view>
         </view>
-        <view class="center2-content" :data-shopName="item.name" :data-paltformId="item.paltformId" @tap="shopInstruction" v-for="(item, index) in shopList" :key="index">
+        <view class="center2-content" v-for="(item, index) in shopList" :key="index">
             <view class="shopInfo">
                 <image class="shopLogo" :src="item.src"></image>
                 <view class="shopName">{{ item.name }}</view>
             </view>
 
-            <view>
-                <view class="status">如何对接</view>
-                <view class="arrow">></view>
+            <view class="shopInfo-right" @tap="shopInstruction(item)" >
+                <view class="status">{{item.remark}}</view>
+                <image class="arrow" src="https://fscdn.zto.com/fs21/M01/AC/8C/CgRRhWOGx0WAKcgwAAACZt_HDYE216.png"></image>
             </view>
         </view>
     </view>
@@ -30,85 +30,88 @@ export default {
     data() {
         return {
             shopList: [
-                // {
-                //   name: '拼多多',
-                //   paltformId: "Pdd",
-                //   src: '../../../images/pinduoduo-shop.png'
-                // },
-                // {
-                //   name: '京东',
-                //   paltformId: "Jd",
-                //   src: '../../../images/jingdong-shop.png'
-                // },
+				{
+				  name: '淘宝/天猫',
+				  paltformId: "TaoBao",
+				  src: 'https://fscdn.zto.com/fs8/M01/A2/70/CgRUnWOGx0aAbk4rAAAVRG6OXTk053.png',
+				  remark: '免费试用15天'
+				}, 
                 {
-                    name: '头条',
-                    paltformId: 'LuBan',
-                    src: '/static/pages/images/custom/luban.png'
+                  name: '拼多多',
+                  paltformId: "Pdd",
+                  src: 'https://fscdn.zto.com/fs8/M03/DC/43/CgRfYWMr0DGAMW0lAAATNhYyHTY978.png',
+				  remark: '免费试用15天'
                 },
+				{
+				  name: '抖音',
+				  paltformId: "LuBan",
+				  src: 'https://fscdn.zto.com/fs21/M00/0E/20/CgRRhWMr0DGAduieAAANt8VlYo8109.png',
+				  remark: '免费试用7天'
+				},
                 {
-                    name: '快手',
-                    paltformId: 'KuaiShou',
-                    src: '/static/pages/images/kuaishou.png'
+                  name: '京东',
+                  paltformId: "Jd",
+                  src: 'https://fscdn.zto.com/fs21/M01/0E/20/CgRRhWMr0DGAU_BxAAAKsPaHXgM403.png',
+				  remark: '免费试用15天'
                 },
-                {
-                    name: '有赞',
-                    paltformId: 'YouZan',
-                    src: '/static/pages/images/youzan-shop.png'
-                }, //  {
-                //   name: '淘宝',
-                //   paltformId: "TaoBao",
-                //   src: '../../../images/taobao-shop.png'
-                // }, {
-                //   name: '天猫',
-                //   paltformId: "Tmall",
-                //   src: '../../../images/tianmao-shop.png'
-                // },
-                {
-                    name: '微店',
-                    paltformId: 'Vdian',
-                    src: '/static/pages/images/weidian-shop.png'
-                },
+				{
+				  name: '快手',
+				  paltformId: "KuaiShou",
+				  src: 'https://fscdn.zto.com/fs8/M05/46/AB/CgRRcWMr0DCASbstAAAM5ny-e7M204.png',
+				  remark: '免费试用7天'
+				},
+				{
+				    name: '有赞',
+				    paltformId: 'YouZan',
+				    src: 'https://fscdn.zto.com/fs8/M02/1F/3C/CgRfYWOGx0aAE3NmAAAR5PGqkKE207.png',
+					remark: '免费试用7天'
+				},
+				{
+				    name: '微店',
+				    paltformId: 'Vdian',
+				    src: 'https://fscdn.zto.com/fs8/M01/1F/3C/CgRfYWOGx0aAYVCkAAAUK-8hw2c757.png',
+					remark: '免费'
+				},
+				{
+				    name: '国美在线',
+				    paltformId: 'Gome',
+				    src: 'https://fscdn.zto.com/fs21/M01/AC/8C/CgRRhWOGx0aAV0WzAAAvhjMF1wo303.png',
+					remark: '免费'
+				},
+				{
+				    name: '卷皮',
+				    paltformId: 'JuanPi',
+				    src: 'https://fscdn.zto.com/fs8/M04/1F/3C/CgRfYWOGx0WAOQ15AAAszEFt-6I059.png',
+					remark: '免费'
+				},
+				{
+				    name: '蘑菇街',
+				    paltformId: 'MoGuJie',
+				    src: '/static/pages/images/mogujie-shop.png',
+					remark: '免费'
+				},
+				{
+				  name: '美丽说',
+				  paltformId: "MeiLiShuo",
+				  src: '../../../images/meilishuo-shop.png',
+				  remark: '免费'
+				},
+               {
+                   name: '有量',
+                   paltformId: 'YouLiang',
+                   src: '/static/pages/images/youliang-shop.png',
+				   remark: '免费'
+               },
                 {
                     name: '贝贝网',
                     paltformId: 'BeiBei',
-                    src: '/static/pages/images/beibei-shop.png'
+                    src: 'https://fscdn.zto.com/fs21/M00/AC/8C/CgRRhWOGx0WASNEgAAA0VtrR5Z8381.png',
+					remark: '免费'
                 },
-                {
-                    name: '有量',
-                    paltformId: 'YouLiang',
-                    src: '/static/pages/images/youliang-shop.png'
-                },
-                {
-                    name: '国美在线',
-                    paltformId: 'Gome',
-                    src: '/static/pages/images/guomei-shop.png'
-                }, // {
-                //   name: '一号店',
-                //   paltformId: "Yhd",
-                //   src: '../../../images/yihaodian-shop.png'
-                // },
-                {
-                    name: '蘑菇街',
-                    paltformId: 'MoGuJie',
-                    src: '/static/pages/images/mogujie-shop.png'
-                }, // {
-                //   name: '美丽说',
-                //   paltformId: "MeiLiShuo",
-                //   src: '../../../images/meilishuo-shop.png'
-                // },
-                {
-                    name: '折800',
-                    paltformId: 'Zhe800',
-                    src: '/static/pages/images/zhe800-shop.png'
-                },
-                {
-                    name: '卷皮',
-                    paltformId: 'JuanPi',
-                    src: '/static/pages/images/juanpi-shop.png'
-                } //  {
-                //   name: '当当网',
-                //   paltformId: "DangDang",
-                //   src: '../../../images/dangdang-shop.png'
+                // {
+                //     name: '折800',
+                //     paltformId: 'Zhe800',
+                //     src: '/static/pages/images/zhe800-shop.png'
                 // }
             ]
         };
@@ -121,13 +124,13 @@ export default {
         // 复制链接
         copyLink: function () {
             uni.setClipboardData({
-                data: 'https://yundadan.zto.com'
+                data: 'https://vip.zto.com'
             });
         },
 
         // 如何对接
-        shopInstruction: function (e) {
-            const url = '/pagesPackage/center/page/shopInstruction/shopInstruction?paltformId=' + e.currentTarget.dataset.paltformid + '&shopName=' + e.currentTarget.dataset.shopname;
+        shopInstruction(item) {
+            const url = '/pagesPackage/center/page/shopInstruction/shopInstruction?paltformId=' + item.paltformid + '&shopName=' + item.name + '&remark=' + item.remark;
             console.log('url: ', url);
             uni.navigateTo({
                 url: url
@@ -136,7 +139,11 @@ export default {
     }
 };
 </script>
-<style>
+<style scoped lang="scss">
+	.shopInfo-right {
+		display: flex;
+		align-items: center;
+	}
 .container {
     padding-bottom: 100rpx;
 }
@@ -146,8 +153,9 @@ export default {
 }
 
 .center2-content {
-    padding: 18rpx 30rpx;
-    margin-bottom: 20rpx;
+    padding: 30rpx 28rpx;
+    margin: 0 20rpx 20rpx;
+	border-radius: 24rpx;
     background-color: #fff;
     display: flex;
     justify-content: space-between;
@@ -155,8 +163,8 @@ export default {
 }
 
 .shopLogo {
-    width: 88rpx;
-    height: 88rpx;
+    width: 52rpx;
+    height: 52rpx;
     display: inline-block;
 }
 
@@ -166,24 +174,20 @@ export default {
 }
 
 .shopName {
-    width: 300rpx;
-    line-height: 46rpx;
     font-size: 28rpx;
-    color: #666;
-    display: inline-block;
+    color: #333;
     margin-left: 20rpx;
+	font-weight: 500;
 }
 
 .status {
     font-size: 28rpx;
-    color: #666666;
-    display: inline-block;
+    color: #333;
 }
 
 .arrow {
-    color: #999999;
-    display: inline-block;
-    margin-left: 20rpx;
+    width: 36rpx;
+	height: 36rpx;
 }
 
 .yellowColor {

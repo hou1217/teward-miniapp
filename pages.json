@@ -657,7 +657,9 @@
 		{
 			"path": "center/page/shopInstruction/shopInstruction",
 			"style": {
-				"navigationBarTitleText": "添加电商店铺"
+				"navigationBarTitleText": "添加电商店铺",
+				"navigationBarBackgroundColor": "#FFF",
+				"navigationBarTextStyle": "black"
 			}
 		},
 		{

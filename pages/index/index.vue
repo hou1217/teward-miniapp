@@ -1,6 +1,6 @@
 <template>
     <block>
-        <view class="wrapper">
+        <view class="wrapper" :class="skinFlag==='gray' ? 'fliter-gray' : ''">
             <!-- 快递单号查询 + 扫描 -->
             <view class="queryOrderNum">
                 <view class="radiusContainer rowBetweenAlignCenter">
@@ -159,7 +159,8 @@ import {
     getToken,
     queryListAdInfo,
     reportAdEvent,
-    grayApi
+    grayApi,
+	getPropertiesFromApollo
 } from '../../utils/service';
 import { BleUtil } from '../../service/blePrinter';
 import { tryGoToNewBill } from '../../utils/newBill';
@@ -287,7 +288,8 @@ export default {
 
                 connectedPrinter: false
             },
-			wxUser: null
+			wxUser: null,
+			skinFlag: ''
         };
     },
     /**
@@ -303,6 +305,7 @@ export default {
     onShow: function () {
 		this.wxUser = uni.getStorageSync('shareUserInfo')
         this.onShowClone3389();
+		this.getProperties()
     },
 	onShareAppMessage:function(){
 		
@@ -316,6 +319,15 @@ export default {
         });
     },
     methods: {
+		getProperties() {
+			getPropertiesFromApollo({
+				apolloKey: 'xcxgateway.skinFlag'
+			}).then(res => {
+				if (res.status) {
+					this.skinFlag = res.result
+				}
+			})
+		},
 		bindTemplate() {
 			uni.navigateTo({
 			    url: '/pagesPackage/sheetTemplate/sheetTemplate?from=print'
@@ -1358,7 +1370,10 @@ export default {
 .wrapper {
     width: 100%;
 }
-
+.fliter-gray {
+filter: grayscale(100%);
+filter: gray;
+}
 .flexCenter {
     display: flex;
     justify-content: center;
