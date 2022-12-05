@@ -7,22 +7,23 @@
                 <view class="stepTitle">第一步：</view>
                 <view class="stepCon">
                     <button class="btn" @tap="copyLink">点击复制链接，在浏览器中打开</button>
+					<image class="point-image" src="https://fscdn.zto.com/fs8/M03/D3/71/CgRUnWOJVs6AdsHtAAARMRuqKFE605.png" mode="aspectFill"></image>
                 </view>
             </view>
 
-            <view class="stepBox">
+            <view :class="'stepBox ' + (shopInfo.jumpPageDesc ? 'stepBoxLast' : '')" >
                 <view class="dot"></view>
                 <view class="stepTitle">第二步：</view>
-                <view class="stepCon">用{{ shopName }}账号登录对接</view>
+                <view class="stepCon">登录{{ shopName }}账号授权快递管家</view>
             </view>
 
-            <view :class="'stepBox ' + (shopId !== 'JuanPi' ? 'stepBoxLast' : '')" v-if="shopId !== 'JuanPi'">
+            <view :class="'stepBox ' + (!shopInfo.jumpPageDesc ? 'stepBoxLast' : '')" v-if="!shopInfo.jumpPageDesc">
                 <view class="dot"></view>
                 <view class="stepTitle">第三步：</view>
-                <view class="stepCon">返回小程序，进入“待处理”，刷新后同步{{ shopName }}订单</view>
+                <view class="stepCon">进入“打单-待打印”列表，同步订单进行打印</view>
             </view>
 
-            <view class="stepBox" v-if="shopId === 'JuanPi'">
+           <!-- <view class="stepBox" v-if="shopId === 'JuanPi'">
                 <view class="dot"></view>
                 <view class="stepTitle">第三步：</view>
                 <view class="stepCon">
@@ -35,10 +36,13 @@
                 <view class="dot"></view>
                 <view class="stepTitle">第四步：</view>
                 <view class="stepCon">返回小程序，输入商家key，点击确定</view>
-            </view>
+            </view> -->
         </view>
-
-        <view class="shopKey" v-if="shopId === 'JuanPi'">
+		<view class="tips" v-if="shopInfo.jumpPageDesc">
+			温馨提示：
+			{{shopInfo.jumpPageDesc}}
+		</view>
+        <!-- <view class="shopKey" v-if="shopId === 'JuanPi'">
             <text style="color: #666; font-size: 30rpx">商家key</text>
             <input
                 placeholder="请输入"
@@ -52,17 +56,18 @@
 
         <view class="addShop" v-if="shopId === 'JuanPi'">
             <button class="addBtn" type="primary" @tap="submitShopKey">确认</button>
-        </view>
+        </view> -->
     </view>
 </template>
 
 <script>
 // pagesPackage/center/page/shopInstruction/selfAddShop.js
-import { getShopLink, setJuanPiKey, miniPlatformAuthor } from '../../../../utils/service';
+import { getShopLink, setJuanPiKey, miniPlatformAuthor, getShopsBaseInfoApi } from '../../../../utils/service';
 const app = getApp()
 export default {
     data() {
         return {
+			shopInfo: {},
             shopId: null,
             shopName: null,
             shopKey: '',
@@ -76,34 +81,57 @@ export default {
      * 生命周期函数--监听页面加载
      */,
     onLoad: function (options) {
-        this.setData({
-            shopId: options.paltformId,
-            shopName: options.shopName,
-			remark: options.remark,
-        });
+		this.setData({
+		    shopId: options.paltformId
+		});
+		uni.setNavigationBarTitle({
+		    title: '如何关联' + options.paltformName
+		});
+		this.getShopList()
+        
     },
     methods: {
+		getShopList() {
+			getShopsBaseInfoApi({}).then(res => {
+				if (res.status) {
+					const shopInfo = res.result.filter(item =>  item.paltformId === this.shopId )
+					this.shopInfo = shopInfo[0]
+				} else {
+					uni.showToast({
+						title: res.message,
+						icon: 'none',
+						duration: 2000
+					});
+					return;
+				}
+			})
+		},
 		getRemark() {
-			if (this.remark === '免费') {
-				return `关联${this.shopName}店铺，可一直免费使用`
+			if (this.shopInfo.freeDesc === '免费') {
+				return `关联${this.shopInfo.paltformName}店铺，可一直免费使用`
 			} else {
-				return `首次关联${this.shopName}店铺，可${this.remark}，到期后可续费使用`
+				return `首次关联${this.shopInfo.paltformName}店铺，可${this.shopInfo.freeDesc}，到期后可续费使用`
 			}
 		},
         // 复制链接
         copyLink: function () {
-            let link = '';
-
-            if (this.shopId === 'JuanPi') {
-                link = 'https://user.juanpi.com/login?returnurl=https://seller.juanpi.com/index/sendmanage';
-            } else {
-                link = getShopLink(this.shopId, app.globalData.store.getters.userName);
-            }
-
-            console.log('link: ', link);
+            
+            console.log('link: ', this.shopInfo.authorizationUrl);
             uni.setClipboardData({
-                data: link
+                data: this.shopInfo.authorizationUrl
             });
+			uni.setClipboardData({
+				data: this.shopInfo.authorizationUrl,
+				success: () => {
+					uni.showModal({
+						title: '温馨提示',
+						content: '复制成功，请将链接粘贴到浏览器打开',
+						showCancel: false,
+						confirmColor: '#0659EE',
+						confirmText: '确定'
+					});
+				}
+			})
         },
 
         // 设置key以及验证
@@ -177,6 +205,12 @@ export default {
 };
 </script>
 <style scoped>
+	.tips {
+		font-size: 24rpx;
+		font-weight: 400;
+		color: #666666;
+		padding: 20rpx;
+	}
 	.remark {
 		padding: 20rpx;
 		font-size: 24rpx;
@@ -222,23 +256,30 @@ export default {
 }
 
 .stepTitle {
-    font-size: 36rpx;
+    font-size: 30rpx;
     color: #333333;
     font-weight: 500;
-    margin-top: -20rpx;
+    margin-top: -5rpx;
 }
 
 .stepCon {
-    padding: 30rpx 0 80rpx;
-    font-size: 30rpx;
+    padding: 36rpx 0 60rpx;
+    font-size: 26rpx;
     color: #666666;
+	position: relative;
 }
-
+.point-image {
+	position: absolute;
+	bottom: 0;
+	right: 60rpx;
+	width: 64rpx;
+	height: 74rpx;
+}
 .stepCon .btn {
     font-size: 32rpx;
-    color: #3b95fa;
-    border: 2rpx solid #3b95fa;
-    background: #fff;
+    color: #0659EE;
+    border: 2rpx solid #CEDFFF;
+    background: rgba(6,89,238,0.1);
 }
 
 .blueColor {

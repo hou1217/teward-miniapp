@@ -2507,3 +2507,50 @@ export const getPropertiesFromApollo = (params) => {
         '1'
     );
 };
+// 查询店铺授权信息
+export const getShopsBaseInfoApi = (params) => {
+    return invokeAuthenticate(
+        `${baseUrl}/getShopsBaseInfo`,
+        {
+            data: params
+        },
+        '1'
+    );
+};
+// 判断线上店铺是否在有效期内
+export const onlineAuthShopApi = (params) => {
+    return invokeAuthenticate(
+        `${baseUrl}/onlineAuthShop`,
+        {
+            data: params
+        },
+        '1'
+    );
+};
+// 获取淘宝签名
+export const taobaoSignApi = (params) => {
+    return invokeAuthenticate(
+        `${baseUrl}/taobaoSign`,
+        {
+            data: params
+        },
+        '1'
+    );
+};
+// 获取淘宝topToken
+export const taoBaoToptokenApi = (params) => {
+    return invokeAuthenticate(
+        `${baseUrl}/taoBaoToptoken`,
+        {
+            data: params
+        },
+        '1'
+    );
+};
+// 小程序端：拼多多平台订单收件人姓名解密
+export const getSecTokenByBX = (param) => {
+    var pargams = {};
+    pargams.method = 'POST';
+    pargams.data = param;
+    return invokeAsync('https://eco-gw.alibaba.com/verify/getSecTokenByBX', pargams);
+};
