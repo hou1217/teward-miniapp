@@ -78,8 +78,11 @@
 					<image :src="cardImageUrl" class="posterImage"></image>
 				</view>
 				<view class="buttonBox">
-					<view class="cancelPoster" @tap="cancelPoster">取消</view>
-					<view class="savePoster" @tap="savePoster">保存</view>
+					<view class="buttonBoxList">
+						<view class="cancelPoster" @tap="cancelPoster">取消</view>
+						<view class="savePoster" @tap="savePoster">保存</view>
+					</view>
+					
 				</view>
 			</view>
 		</van-popup>
@@ -221,14 +224,6 @@
 			} else {
 				this.shopList = currPage.data.shopList
 				console.log(this.shopList)
-				// console.log(this.receive)
-				// this.$nextTick(() => {
-				// 	this.setData({
-				// 		this.shopList: currPage.data.shopList
-				// 	})
-				// 	// this.receive = currPage.data.receive
-				// 	console.log(this.shopList)
-				// })
 			}
 			let sendAddress = uni.getStorageSync('invitationOrderSend');
 			// this.shopList = uni.getStorageSync('invitationOrderSendGoods');
@@ -396,72 +391,73 @@
 							base64src(base64Data, (filePath) => {
 								console.log(shopList);
 								let obj = {
-									width: 300,
-									height: 420,
+									width: 345,
+									height: 550,
 									views: [{
 											type: 'image',
-											url: '/static/images/poster_bck.png',
+											url: 'https://fscdn.zto.com/fs8/M01/BC/23/CgRfYWOOl5iAPqEtAAR3WIJM548090.png',
 											top: 0,
 											left: 0,
-											width: 300,
-											height: 420
+											width: 345,
+											height: 550
 										},
 										{
 											type: 'image',
 											url: that.userInfo.avatarUrl,
-											top: 10,
-											left: 10,
-											width: 44,
-											height: 44
+											borderRadius: '50%',
+											top: 35,
+											left: 30,
+											width: 32,
+											height: 32
 										},
+			
+										
 										{
 											type: 'text',
 											content: that.userInfo.nickName + '邀请您下单',
 											fontSize: 14,
-											color: '#333',
+											color: '#2F5EB0',
 											textAlign: 'left',
-											top: 20,
+											top: 42,
 											left: 65
 										},
 										{
 											type: 'image',
-											url: shopList.length > 0 ? (shopList[0].image ?
-													shopList[0].image :
-													'/static/images/share_img.png') :
-												'/static/images/share_img.png',
-											top: 65,
-											left: 10,
-											width: 280,
-											height: 223
+											url:'https://fscdn.zto.com/fs8/M05/BD/30/CgRfYWOOoKCAO2dbAAjCyEyuoio487.png',
+											top: 80,
+											left: 30,
+											width: 288,
+											height: 305
 										},
-										{
-											type: 'text',
-											content: shopList.length > 0 ? shopList[0].name :
-												value ? (value.length >= 6 ? value.substring(0,
-													6) : value) : '暂无商品名称',
-											fontSize: 14,
-											color: '#333',
-											textAlign: 'left',
-											top: 300,
-											left: 10
-										},
+										// {
+										// 	type: 'image',
+										// 	url: shopList.length > 0 ? (shopList[0].image ?
+										// 			shopList[0].image :
+										// 			'/static/images/share_img.png') :
+										// 		'/static/images/share_img.png',
+										// 	top: 65,
+										// 	left: 10,
+										// 	width: 280,
+										// 	height: 223
+										// },
 										{
 											type: 'image',
 											url: filePath,
-											top: 300,
-											left: 170,
-											width: 105,
-											height: 100
+											top: 110,
+											left: 50,
+											width: 245,
+											height: 245
 										},
 										{
 											type: 'text',
-											content: shopList.length > 0 ? (shopList[0].price ?
-												shopList[0].price : '') : '',
+											content: shopList.length > 0 ? '商品信息：' + shopList[0].name :
+												value ? (value.length >= 6 ? '商品信息：' + value.substring(0,
+													6) : '商品信息：' + value) : '商品信息：暂无商品名称',
 											fontSize: 14,
 											color: '#333',
 											textAlign: 'left',
-											top: 380,
-											left: 10
+											top: 415,
+											left: 30
 										}
 									]
 								};
@@ -853,8 +849,8 @@
 	}
 
 	.posterPrinterTotol {
-		width: 300px;
-		height: 465px;
+		width: 345px;
+		height: 550px;
 		border-radius: 20rpx;
 		overflow: hidden;
 		background: #fff;
@@ -862,36 +858,48 @@
 	}
 
 	.posterImageBox {
-		padding: 10px 0 0 10px;
 	}
 
 	.posterImage {
-		width: 280px;
-		height: 410px;
+		width: 345px;
+		height: 550px;
 	}
 
 	.buttonBox {
-		display: flex;
-		border: 2rpx solid #ccc;
-		align-items: center;
-		justify-content: space-between;
+		position: absolute;
+		bottom: 0;
+		left: 0;
+		width: 100%;
+		.buttonBoxList {
+			padding: 20rpx 30rpx;
+			display: flex;
+			align-items: center;
+			justify-content: space-between;
+		}
+		
 	}
 
 	.cancelPoster {
-		width: 49%;
-		padding: 20rpx 30rpx;
+		border-radius: 44rpx;
 		text-align: center;
-		font-size: 30rpx;
-		color: #ccc;
-		border-right: 2rpx solid #ccc;
+		padding: 20rpx 100rpx;
+		text-align: center;
+		font-weight: 500;
+		font-size: 32rpx;
+		color: #0659EE;
+		border: 4rpx solid #ffffff;
+		background-color: rgba(255,255,255,0.5);
 	}
 
 	.savePoster {
-		width: 49%;
-		padding: 20rpx 30rpx;
+		border-radius: 44rpx;
 		text-align: center;
-		font-size: 30rpx;
-		color: #3b95fa;
+		padding: 20rpx 100rpx;
+		text-align: center;
+		font-weight: 500;
+		font-size: 32rpx;
+		color: #0659EE;
+		background-color: #ffffff;
 	}
 
 	.canvas-code {

@@ -96,13 +96,15 @@
                         </button> -->
 
                         <view class="picker_box">
-                            <view :class="'picker_time ' + (start_time ? 'blue' : '')" :data-time="true" @tap.stop.prevent="onStart_End('true')">
+							<uni-calendar ref="calendar" :clearDate="false" class="uni-calendar--hook" :range="true" :startDate="minDate"
+				:endDate="maxDate" @change="dateChange" />
+                            <!-- <view :class="'picker_time ' + (start_time ? 'blue' : '')" :data-time="true" @tap.stop.prevent="onStart_End('true')">
                                 {{ start_time ? start_time : '开始时间' }}
                             </view>
                             <text class="picker_line">—</text>
                             <view :class="'picker_time ' + (end_time ? 'blue' : '')" :data-time="false" @tap.stop.prevent="onStart_End('false')">
                                 {{ end_time ? end_time : '结束时间' }}
-                            </view>
+                            </view> -->
                         </view>
                         <view v-if="shopList.length > 1 && shopVisible">
 							<view class="shop-header">
@@ -143,9 +145,12 @@
                         </view>
                     </view>
 
-                    <view class="btn">
-                        <view class="reset" @tap="onReset">重置</view>
-                        <view class="complete" @tap="onTrue_Filter">完成</view>
+                    <view class="bottom">
+						<view class="select-date">已选：{{start_time}} ～ {{end_time}}</view>
+						<view class="btn">
+							<view class="reset" @tap="onReset">重置</view>
+							<view class="complete" @tap="onTrue_Filter">完成</view>
+						</view>
                     </view>
                 </view>
             </view>
@@ -214,7 +219,7 @@ import vanPopup from '../../../components/popup/index';
 import regeneratorRuntime from '../../../libs/regenerator';
 import { getShopsData } from '../../../service/interface';
 import { wxGetUserInfo, setBuriedPoint, miniappLogin, login, wxLogin, onlineAuthShopApi } from '../../../utils/service';
-import { yearMonthDay, getMonthDays } from '../../../utils/util';
+import { yearMonthDay, getMonthDays, formatDate } from '../../../utils/util';
 const app = getApp();
 export default {
     components: {
@@ -283,7 +288,9 @@ export default {
             marLet: '',
             isSearch: false,
             searchValue: '',
-            hidden: false
+            hidden: false,
+			maxDate: formatDate(new Date(), '-', 'date'),
+			minDate: ''
         };
     },
     props: {
@@ -344,6 +351,25 @@ export default {
     moved: function () {},
     destroyed: function () {},
     methods: {
+		getMinDate() {
+			let time = new Date().getTime() - 24 * 60 * 60 * 1000 * 180;
+			return formatDate(new Date(time), '-', 'date')
+		},
+		dateChange(e) {
+			this.start_time = e.range.before || e.fulldate
+			let time = new Date(this.start_time).getTime() - 24 * 60 * 60 * 1000 * 30;
+			let maxtime = new Date(this.start_time).getTime() + 24 * 60 * 60 * 1000 * 30;
+			if (maxtime > new Date().getTime()) {
+				this.maxDate = formatDate(new Date(), '-', 'date')
+			} else {
+				this.maxDate = formatDate(new Date(maxtime), '-', 'date')
+			}
+			this.minDate = formatDate(new Date(time), '-', 'date')
+			
+			this.end_time = e.range.after
+			this.date.before = e.range.before || e.fulldate
+			this.date.after = e.range.after
+		},
         onSearch: function () {
             if (!app.globalData.store.getters.mobile || !app.globalData.store.getters.userInfo) {
                 return;
@@ -1068,9 +1094,12 @@ export default {
                 shopName: [],
                 shopId: [],
                 curr: 1,
-                proxyStatus: ''
+                proxyStatus: '',
+				maxDate: formatDate(new Date(), '-', 'date'),
+				minDate: ''
             });
             this.timeRange(new Date(), 0, 1);
+			this.$refs.calendar.cale.cleanMultipleStatus()
             uni.removeStorageSync('shopId');
         },
 
@@ -1479,29 +1508,34 @@ export default {
     box-sizing: border-box;
 }
 
-.btn {
+.bottom {
     width: 100%;
-    height: 100rpx;
-    line-height: 100rpx;
     border-top: 1px solid #e6e6e6;
-}
-
-.reset,
-.complete {
-    display: inline-block;
-    vertical-align: top;
-    width: 50%;
-    text-align: center;
-}
-
-.reset {
-    color: #666;
-    box-sizing: border-box;
-    border-right: 1px solid #e6e6e6;
-}
-
-.complete {
-    color: #3b95fa;
+	.select-date {
+		text-align: center;
+		color: #0659EE;
+		font-size: 28rpx;
+		padding: 24rpx 0;
+	}
+	.btn {
+		padding: 0 58rpx 24rpx 58rpx;
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		.reset {
+			color: #0659EE;
+			background: #FFFFFF;
+			border-radius: 43rpx;
+			border: 2rpx solid #0659EE;
+			padding: 20rpx 118rpx;
+		}
+		.complete {
+			color: #FFFFFF;
+			background: #0659EE;
+			border-radius: 43rpx;
+			padding: 20rpx 118rpx;
+		}
+	}
 }
 
 .picker_box {

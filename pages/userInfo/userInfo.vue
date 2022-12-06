@@ -57,7 +57,7 @@
 			切换账号
 		</view>
 		<view class="bottom-btn login-out" @tap="cancelUserBindHandle">
-			切换账号
+			退出登录
 		</view>
         <!-- <i-cell-group wux-class="content">
 			<i-cell title="昵称">
