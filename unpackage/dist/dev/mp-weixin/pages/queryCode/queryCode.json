@@ -1,7 +1,0 @@
-{
-  "navigationBarTitleText": "查件码",
-  "enablePullDownRefresh": false,
-  "usingComponents": {
-    "canvasdrawer": "/components/canvasdrawer/canvasdrawer"
-  }
-}

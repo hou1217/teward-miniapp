@@ -43,7 +43,7 @@ export default {
   },
   methods: {
     goJump(e) {
-      this.$emit('goJump', e)
+      this.$emit('jump', e)
     },
     closeTip() {
       this.$emit('closeTip')

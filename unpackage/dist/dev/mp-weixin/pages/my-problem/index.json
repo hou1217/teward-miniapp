@@ -1,8 +1,0 @@
-{
-  "navigationBarTitleText": "我的问题件",
-  "usingComponents": {
-    "van-popup": "/components/popup/index",
-    "empty": "/pages/components/empty/empty",
-    "search-time": "/pages/components/searchTime/searchTime"
-  }
-}

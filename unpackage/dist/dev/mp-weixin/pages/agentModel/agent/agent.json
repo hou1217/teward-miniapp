@@ -1,7 +1,0 @@
-{
-  "navigationBarTitleText": "代理管理",
-  "usingComponents": {
-    "canvasdrawer": "/components/canvasdrawer/canvasdrawer",
-    "van-popup": "/components/popup/index"
-  }
-}

@@ -1,4 +1,5 @@
 {
+  "navigationBarTitleText": "已打印",
   "usingComponents": {
     "search-time": "/pages/components/searchTime/searchTime",
     "empty": "/pages/components/empty/empty",

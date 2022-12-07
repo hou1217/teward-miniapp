@@ -4,6 +4,7 @@
   "enablePullDownRefresh": false,
   "usingComponents": {
     "region": "/components/region/region",
+    "uni-icons": "/uni_modules/uni-icons/components/uni-icons/uni-icons",
     "i-icon": "/components/icon/index",
     "i-popup": "/components/popup/index"
   }

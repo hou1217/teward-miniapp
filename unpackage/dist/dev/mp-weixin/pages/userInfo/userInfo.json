@@ -1,6 +1,8 @@
 {
   "enablePullDownRefresh": false,
   "navigationBarTitleText": "个人信息",
+  "navigationBarTextStyle": "black",
+  "navigationBarBackgroundColor": "#FFF",
   "usingComponents": {
     "i-popup": "/components/popup/index",
     "i-cell-group": "/components/cellGroup/index",
