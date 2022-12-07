@@ -1,7 +1,0 @@
-{
-  "navigationBarTitleText": "共享账号管理",
-  "usingComponents": {
-    "i-popup": "/components/popup/index",
-    "van-popup": "/components/popup/index"
-  }
-}

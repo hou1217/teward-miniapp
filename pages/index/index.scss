@@ -16,7 +16,7 @@ filter: gray;
     height: 417rpx;
     background-size: 100% auto;
     background-repeat: no-repeat;
-  
+
     &.animation {
       animation: fade-in 1s linear;
     }
@@ -26,7 +26,7 @@ filter: gray;
     width: 750rpx;
     height: 417rpx;
     margin: 0 auto;
-    
+
     .rowBetweenAlignCenter {
       display: flex;
       justify-content: space-between;
@@ -52,7 +52,7 @@ filter: gray;
         margin: 0 auto;
         padding: 0rpx 26rpx 0 24rpx;
       }
-      
+
       .rowStartAlignCenter text {
         font-size: 28rpx;
       }
@@ -78,9 +78,9 @@ filter: gray;
         width: 32rpx;
         height: 32rpx;
       }
-      
+
     }
-    
+
     .bluetoothContainer {
       color: #0659EE;
       font-size: 26rpx;
@@ -139,7 +139,7 @@ filter: gray;
     }
     .deviceManager {
     }
-    
+
     .deviceManager text {
       font-size: 28rpx;
       color: #4a4a4a;
@@ -217,7 +217,7 @@ filter: gray;
           line-height: 33rpx;
         }
       }
-      
+
     }
   }
   .empty{

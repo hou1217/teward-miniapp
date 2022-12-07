@@ -1,1 +1,0 @@
-<view class="wux-class wux-cell-group"><block wx:if="{{title}}"><view class="wux-cell-group__hd">{{title}}</view></block><view class="wux-cell-group__bd"><slot></slot></view><block wx:if="{{label}}"><view class="wux-cell-group__ft">{{label}}</view></block></view>

@@ -1,8 +1,0 @@
-{
-  "usingComponents": {
-    "search-time": "/pages/components/searchTime/searchTime",
-    "order": "/pages/components/orderList/orderList",
-    "van-popup": "/components/popup/index",
-    "empty": "/pages/components/empty/empty"
-  }
-}
