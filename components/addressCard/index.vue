@@ -5,7 +5,7 @@
             :style="logoText === '收' ? '	background-color: #FEFAF3;' : ''">
         <view class="logo">
           <image class="logo-image"
-                 :src="logoText === '寄' ? '/pagesPackage/static/image/newOrder/ji@2x.png' : '/pagesPackage/static/image/newOrder/shou@2x.png'"></image>
+                 :src="logoText === '寄' ? 'https://fscdn.zto.com/fs21/M03/A8/99/CgRRhGL58Y-AeyZ9AAAH96hsSzQ333.png' : '/pagesPackage/static/image/newOrder/shou@2x.png'"></image>
         </view>
         <view class="info"
               @tap.stop.prevent="onClickAddress">
@@ -22,218 +22,85 @@
                   class="tip2">{{ logoText == '寄' ? '点击输入您的寄件地址' : '点击输入/粘贴至智能填写，自动识别' }}</view>
           </view>
         </view>
-        <view class="y-line"></view>
-        <text v-if="logoText === '寄' || logoText === '收'"
-              class="opt"
-              @tap.stop.prevent="onClickAddressBook">地址簿</text>
-        <i-icon type="trash"
-                :size="46"
-                color="#999"
-                v-else
-                class="opt"
-                @tap.native.stop.prevent="onClickDelete" />
+        <text style="width: 30rpx">单</text>
       </view>
+    </view>
 
-      <view class="goods"
-            v-if="logoText !== '寄'">
-        <view class="x-line"
-              v-if="from !== 'viewShare'"></view>
-        <view class="info"
-              @tap.stop.prevent="showGoods"
-              v-if="from !== 'viewShare'">
-          <text class="label">物品信息及增值服务</text>
-          <text class="service serviceAndIncrement ellipsis-1">
-            {{ address.packageCount + '单' }} {{ address.weight + 'kg' }} {{ address.goodsType }} {{ address.daishouMoney ? '代收' + address.daishouMoney + '元' : '' }} {{ address.baojiaMoney ? '保价' + address.baojiaMoney + '元' : '' }} {{ address.daofuMoney ? '到付' + address.daofuMoney + '元' : '' }}
-          </text>
-          <i-icon type="enter"
-                  :size="40"
-                  color="#999"
-                  style="display: flex" />
-        </view>
-        <view class="x-line"></view>
-        <view class="info">
-          <text class="label">备注</text>
-          <input class="remark"
-                 placeholder="请输入卖家备注"
+    <view class="input">
+      <text class="label">重量</text>
+      <view class="value">
+        <view class="stepper"
+              v-if="!typelook">
+          <text :class="minWeightStatus"
+                @tap="bindMinus"
+                data-type="weight">-</text>
+          <input placeholder="请输入"
                  placeholder-class="remark-placeholder"
-                 maxlength="200"
-                 :value="address.remark"
-                 @input="onInputRemark"
-                 type="text"
-                 confirm-type="done" />
+                 type="digit"
+                 maxlength="6"
+                 :value="currentWeight"
+                 @blur="onBlurWeight" />
+          <!-- <input type="number" bindchange="bindManual" value="{{nums}}"/> -->
+          <text :class="maxWeightStatus"
+                @tap="bindPlus"
+                data-type="weight">+</text>
+        </view>
+        <text style="width: 30rpx">kg</text>
+      </view>
+    </view>
+    <view class="x-line"></view>
+    </view>
+    <view class="increment-info">
+      <view class="label">增值服务<view class="trangle"></view>
+      </view>
+      <view class="increment-list">
+        <view class="increment-column"
+              @tap.stop="showPop('daishou')">
+          <view class="increment-column-info">
+            <view class="increment-column-left">代收货款</view>
+            <view class="increment-column-right">
+              <text :class="daofuMoney ? 'placeholder' : daishouMoney ? '' : 'placeholder'">{{daofuMoney ? '不可选' : daishouMoney ? daishouMoney : '代收货款金额'}}</text>
+              <uni-icons type="right"
+                         color="#999999"
+                         size="15"></uni-icons>
+            </view>
+          </view>
+          <view class="increment-column-tips"
+                v-if="daofuMoney">代收货款与到付不能同时存在</view>
+        </view>
+        <view class="increment-column"
+              @tap.stop="showPop('daofu')">
+          <view class="increment-column-info">
+            <view class="increment-column-left">到付</view>
+            <view class="increment-column-right">
+              <text :class="(daishouMoney || baojiaMoney) ? 'placeholder' : daofuMoney ? '' : 'placeholder'">{{(daishouMoney || baojiaMoney) ? '不可选' : daofuMoney ? daofuMoney : '到付金额'}}</text>
+              <!-- <text>{{daofuMoney ? daofuMoney : '到付金额'}}</text> -->
+              <uni-icons type="right"
+                         color="#999999"
+                         size="15"></uni-icons>
+            </view>
+          </view>
+          <view class="increment-column-tips"
+                v-if="daishouMoney || baojiaMoney">到付与代收货款、保价不能同时存在</view>
+        </view>
+        <view class="increment-column"
+              @tap.stop="showPop('baojia')">
+          <view class="increment-column-info">
+            <view class="increment-column-left">保价</view>
+            <view class="increment-column-right">
+              <text :class="daofuMoney ? 'placeholder' : baojiaMoney ? '' : 'placeholder'">{{daofuMoney ? '不可选' : baojiaMoney ? baojiaMoney : '保价金额'}}</text>
+              <!-- <text>保价金额</text> -->
+              <uni-icons type="right"
+                         color="#999999"
+                         size="15"></uni-icons>
+            </view>
+          </view>
+          <view class="increment-column-tips"
+                v-if="daofuMoney">保价与到付不能同时存在</view>
         </view>
       </view>
     </view>
-    <i-popup :show="incrementVisible"
-             borderClass="pop-border-radius"
-             customClass="pop-important"
-             position="center"
-             @touchmove.native.stop.prevent="onTouchMove"
-             @close="closeIncrementPop">
-      <view class="increment-money-pop">
-        <view class="increment-money-header">{{type==='daishou' ? '代收' : type==='baojia' ? '保价' : type==='daofu' ? '到付' : ''}}</view>
-        <!-- 				<image class="close-btn" @tap.stop="onClosePhone" src="/pagesPackage/static/image/shanchu@2x.png"></image> -->
-        <view class="increment-money-input-volumn">
-          <view class="increment-money-box">
-            <input class="increment-money-input"
-                   placeholder-class="placeholder32"
-                   type="digit"
-                   v-model.trim="money"
-                   :placeholder="incrementPlaceholder" />
-            <view class="increment-money-unit">元</view>
-          </view>
-          <view class="increment-tips">{{type==='daishou' ? '代收金额最多支持一万元': type==='baojia' ? '保价金额最多支持三万元' : type==='daofu' ? '到付金额最多支持200元' : ''}}</view>
-        </view>
-
-        <view class="bottom-btn">
-          <view class="cancel-btn"
-                v-if="(type==='daishou' && daishouMoney) || (type==='baojia' && baojiaMoney) || (type==='daofu' && daofuMoney)"
-                @tap="clearIncrementPop">{{type==='daishou' ? '取消代收' : type==='baojia' ? '取消保价' : type==='daofu' ? '取消到付' : ''}}</view>
-          <view class="cancel-btn"
-                v-else
-                @tap="closeIncrementPop">取消</view>
-          <view class="confirm-btn"
-                @tap="sureIncrementPop">确认</view>
-        </view>
-      </view>
-    </i-popup>
-    <i-popup borderStyle='border-radius: 16rpx 16rpx 0 0'
-             :show="goodsVisible"
-             position="bottom"
-             @touchmove.native.stop.prevent="onTouchMove"
-             @close="closeGoods">
-      <view class="goods-popup">
-        <scroll-view scroll-y="true"
-                     style="max-height: 100vh;">
-          <view class="title">
-            <text>物品信息及增值服务</text>
-            <i-icon class="close-btn"
-                    type="close"
-                    color="#333"
-                    :size="40"
-                    @tap.native.stop.prevent="closeGoods" />
-          </view>
-          <view class="goods-type">
-            <view class="label">物品信息</view>
-            <view class="goods-type-list">
-              <view :class="currentGoodsType === index ? 'goods-type-item-selected' : 'goods-type-item'"
-                    :data-index="index"
-                    @tap.stop.prevent="onChangeGoodsType"
-                    v-for="(item, index) in goodsTypeList"
-                    :key="index">
-                {{ item.value }}
-              </view>
-            </view>
-            <input v-if="currentGoodsType === 0"
-                   class="goods-type-input"
-                   maxlength="25"
-                   placeholder="请填写物品信息"
-                   placeholder-class="tip1"
-                   :focus="otherGoodsTypeFocus"
-                   :value="otherGoodsType"
-                   @blur="onBlurOtherGoodsType"
-                   type="text"
-                   confirm-type="done" />
-
-          </view>
-          <view style="background-color: #fff">
-            <view class="input">
-              <text class="label">包裹（订单数量）</text>
-              <view class="value">
-                <view class="stepper"
-                      v-if="!typelook">
-                  <text :class="minCountStatus"
-                        @tap="bindMinus"
-                        data-type="count">-</text>
-                  <input placeholder-class="remark-placeholder"
-                         type="number"
-                         maxlength="2"
-                         :value="currentPackageCount"
-                         @blur="onBlurPackageCount" />
-                  <!-- <input type="number" bindchange="bindManual" value="{{nums}}"/> -->
-                  <text :class="maxCountStatus"
-                        @tap="bindPlus"
-                        data-type="count">+</text>
-                </view>
-                <text style="width: 30rpx">单</text>
-              </view>
-            </view>
-
-            <view class="input">
-              <text class="label">重量</text>
-              <view class="value">
-                <view class="stepper"
-                      v-if="!typelook">
-                  <text :class="minWeightStatus"
-                        @tap="bindMinus"
-                        data-type="weight">-</text>
-                  <input placeholder="请输入"
-                         placeholder-class="remark-placeholder"
-                         type="digit"
-                         maxlength="6"
-                         :value="currentWeight"
-                         @blur="onBlurWeight" />
-                  <!-- <input type="number" bindchange="bindManual" value="{{nums}}"/> -->
-                  <text :class="maxWeightStatus"
-                        @tap="bindPlus"
-                        data-type="weight">+</text>
-                </view>
-                <text style="width: 30rpx">kg</text>
-              </view>
-            </view>
-            <view class="x-line"></view>
-          </view>
-          <view class="increment-info">
-            <view class="label">增值服务<view class="trangle"></view>
-            </view>
-            <view class="increment-list">
-              <view class="increment-column"
-                    @tap.stop="showPop('daishou')">
-                <view class="increment-column-info">
-                  <view class="increment-column-left">代收货款</view>
-                  <view class="increment-column-right">
-                    <text :class="daofuMoney ? 'placeholder' : daishouMoney ? '' : 'placeholder'">{{daofuMoney ? '不可选' : daishouMoney ? daishouMoney : '代收货款金额'}}</text>
-                    <uni-icons type="right"
-                               color="#999999"
-                               size="15"></uni-icons>
-                  </view>
-                </view>
-                <view class="increment-column-tips"
-                      v-if="daofuMoney">代收货款与到付不能同时存在</view>
-              </view>
-              <view class="increment-column"
-                    @tap.stop="showPop('daofu')">
-                <view class="increment-column-info">
-                  <view class="increment-column-left">到付</view>
-                  <view class="increment-column-right">
-                    <text :class="(daishouMoney || baojiaMoney) ? 'placeholder' : daofuMoney ? '' : 'placeholder'">{{(daishouMoney || baojiaMoney) ? '不可选' : daofuMoney ? daofuMoney : '到付金额'}}</text>
-                    <!-- <text>{{daofuMoney ? daofuMoney : '到付金额'}}</text> -->
-                    <uni-icons type="right"
-                               color="#999999"
-                               size="15"></uni-icons>
-                  </view>
-                </view>
-                <view class="increment-column-tips"
-                      v-if="daishouMoney || baojiaMoney">到付与代收货款、保价不能同时存在</view>
-              </view>
-              <view class="increment-column"
-                    @tap.stop="showPop('baojia')">
-                <view class="increment-column-info">
-                  <view class="increment-column-left">保价</view>
-                  <view class="increment-column-right">
-                    <text :class="daofuMoney ? 'placeholder' : baojiaMoney ? '' : 'placeholder'">{{daofuMoney ? '不可选' : baojiaMoney ? baojiaMoney : '保价金额'}}</text>
-                    <!-- <text>保价金额</text> -->
-                    <uni-icons type="right"
-                               color="#999999"
-                               size="15"></uni-icons>
-                  </view>
-                </view>
-                <view class="increment-column-tips"
-                      v-if="daofuMoney">保价与到付不能同时存在</view>
-              </view>
-            </view>
-          </view>
-          <!--                <view class="input cod">
+    <!--                <view class="input cod">
 					                    <text class="label">代收金额</text>
 					                    <view class="value">
 					                        <input placeholder="请输入" placeholder-class="remark-placeholder" type="digit" maxlength="7" :value="currentCod" @blur="onBlurCod" @input="onInputCod" />
@@ -247,12 +114,12 @@
 					                        请确保已在网点开通此服务
 					                    </view>
 					                </view> -->
-          <view class="confirm-btn">
-            <view class="confirm"
-                  @tap.stop.prevent="onConfirm">确认</view>
-          </view>
-        </scroll-view>
-      </view>
+    <view class="confirm-btn">
+      <view class="confirm"
+            @tap.stop.prevent="onConfirm">确认</view>
+    </view>
+    </scroll-view>
+    </view>
     </i-popup>
   </block>
 </template>

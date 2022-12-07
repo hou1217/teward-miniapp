@@ -6,7 +6,7 @@
                 <view class="qrCodePrompt">他人扫码即可加入共享账号</view>
                 <view class="qrCodePrompt">二维码有效时间（{{ expireDate }}前）</view>
             </view>
-            <view v-if="!isShowQRCode">
+            <view v-if="!isShowQRCode" style="padding-bottom: 60px">
                 <view class="shareFaceAccountTitle">已共享账号（{{ shareAccountList.length }}）</view>
                 <view class="faceAccountItem" v-for="(item, index) in shareAccountList" :key="index">
                     <view class="itemLeft">

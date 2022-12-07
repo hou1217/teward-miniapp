@@ -96,27 +96,42 @@
                         </button> -->
 
                         <view class="picker_box">
-                            <view :class="'picker_time ' + (start_time ? 'blue' : '')" :data-time="true" @tap.stop.prevent="onStart_End('true')">
+							<uni-calendar ref="calendar" :clearDate="false" class="uni-calendar--hook" :range="true" :startDate="minDate"
+				:endDate="maxDate" @change="dateChange" />
+                            <!-- <view :class="'picker_time ' + (start_time ? 'blue' : '')" :data-time="true" @tap.stop.prevent="onStart_End('true')">
                                 {{ start_time ? start_time : '开始时间' }}
                             </view>
                             <text class="picker_line">—</text>
                             <view :class="'picker_time ' + (end_time ? 'blue' : '')" :data-time="false" @tap.stop.prevent="onStart_End('false')">
                                 {{ end_time ? end_time : '结束时间' }}
-                            </view>
+                            </view> -->
                         </view>
                         <view v-if="shopList.length > 1 && shopVisible">
-                            <view class="text">店铺名称</view>
+							<view class="shop-header">
+								<view class="text">店铺名称</view>
+								<view class="add-shop">
+									<image mode="aspectFit" class="add-icon" src="https://fscdn.zto.com/fs8/M05/C5/10/CgRUnWOIReeACa4-AAAEhqnyEF8305.png"></image>
+									<text>添加店铺</text>
+								</view>
+							</view>
+                            
                             <button
                                 :class="'day1 _day1 shopListClass ' + (curr_shop.includes(index) ? 'curr' : '')"
-                                style="width: 200rpx; height: 100rpx; line-height: 40rpx"
+                                style="width: 220rpx; height: 110rpx; line-height: 40rpx"
                                 :id="index"
+								:disabled="item.disabled"
                                 @tap.stop.prevent="searchShop"
                                 v-for="(item, index) in shopList"
                                 :key="index"
                             >
-                                <view class="shopPaltformName">{{ item.paltformName }}</view>
-
-                                <view class="shopName">{{ item.shopName }}</view>
+							<view class="shop-info">
+								<image mode="aspectFit" :src="item.shopLogoForApp" class="shop-icon"></image>
+								<view class="shop-detail">
+									<view class="shopPaltformName">{{ item.paltformName }}</view>
+									<view class="shopName">{{ item.shopName }}</view>
+								</view>
+							</view>
+                                
                             </button>
                         </view>
 
@@ -130,9 +145,12 @@
                         </view>
                     </view>
 
-                    <view class="btn">
-                        <view class="reset" @tap="onReset">重置</view>
-                        <view class="complete" @tap="onTrue_Filter">完成</view>
+                    <view class="bottom">
+						<view class="select-date">已选：{{start_time}} ～ {{end_time}}</view>
+						<view class="btn">
+							<view class="reset" @tap="onReset">重置</view>
+							<view class="complete" @tap="onTrue_Filter">完成</view>
+						</view>
                     </view>
                 </view>
             </view>
@@ -200,8 +218,8 @@
 import vanPopup from '../../../components/popup/index';
 import regeneratorRuntime from '../../../libs/regenerator';
 import { getShopsData } from '../../../service/interface';
-import { wxGetUserInfo, setBuriedPoint, miniappLogin, login, wxLogin } from '../../../utils/service';
-import { yearMonthDay, getMonthDays } from '../../../utils/util';
+import { wxGetUserInfo, setBuriedPoint, miniappLogin, login, wxLogin, onlineAuthShopApi } from '../../../utils/service';
+import { yearMonthDay, getMonthDays, formatDate } from '../../../utils/util';
 const app = getApp();
 export default {
     components: {
@@ -270,7 +288,9 @@ export default {
             marLet: '',
             isSearch: false,
             searchValue: '',
-            hidden: false
+            hidden: false,
+			maxDate: formatDate(new Date(), '-', 'date'),
+			minDate: ''
         };
     },
     props: {
@@ -331,6 +351,25 @@ export default {
     moved: function () {},
     destroyed: function () {},
     methods: {
+		getMinDate() {
+			let time = new Date().getTime() - 24 * 60 * 60 * 1000 * 180;
+			return formatDate(new Date(time), '-', 'date')
+		},
+		dateChange(e) {
+			this.start_time = e.range.before || e.fulldate
+			let time = new Date(this.start_time).getTime() - 24 * 60 * 60 * 1000 * 30;
+			let maxtime = new Date(this.start_time).getTime() + 24 * 60 * 60 * 1000 * 30;
+			if (maxtime > new Date().getTime()) {
+				this.maxDate = formatDate(new Date(), '-', 'date')
+			} else {
+				this.maxDate = formatDate(new Date(maxtime), '-', 'date')
+			}
+			this.minDate = formatDate(new Date(time), '-', 'date')
+			
+			this.end_time = e.range.after
+			this.date.before = e.range.before || e.fulldate
+			this.date.after = e.range.after
+		},
         onSearch: function () {
             if (!app.globalData.store.getters.mobile || !app.globalData.store.getters.userInfo) {
                 return;
@@ -535,6 +574,14 @@ export default {
 				const i = this.curr_shop.findIndex(j => {
 					return j === index
 					})
+					if (this.shopList[index].paltformId === 'TaoBao') {
+						this.$nextTick(() => {
+							this.shopList.forEach(item => {
+								this.$set(item, 'disabled', false)
+							})
+						})
+						
+					}
 				console.log('i', i)
 				this.curr_shop.splice(i, 1)
 				this.shopId.splice(i, 1)
@@ -547,8 +594,63 @@ export default {
             } else {
                 console.log(e); //选中
 				this.curr_shop.push(index)
-				this.shopName.push(this.shopList[index].shopName)
-				this.shopId.push(this.shopIdList[index])
+				if (this.shopList[index].paltformId === 'TaoBao') {
+					if (this.shopList[index].subscriptionExpireFlag) {
+						uni.showModal({
+							title: '温馨提示',
+							content: `您的店铺【${this.shopList[index].shopName}】订购已过期，为了不影响订单同步等正常操作，请及时在淘宝服务市场续订（复制链接，在浏览器打开）`,
+							showCancel: false,
+							cancelColor: '#333333',
+							cancelText: '我知道了',
+							confirmColor: '#0659EE',
+							confirmText: '复制授权链接',
+							success: async (res) => {
+								if (res.confirm) {
+									uni.setClipboardData({
+										data: this.shopList[index].subscriptionUrl
+									});
+								} else if (res.cancel) {
+									// console.log('用户点击取消')
+								}
+							}
+						});
+					} else if (this.shopList[index].authorizationExpireFlag) {
+						uni.showModal({
+							title: '温馨提示',
+							content: `您的店铺【${this.shopList[index].shopName}】授权已过期，为了不影响订单同步等正常操作，请及时授权（复制链接，在浏览器打开）`,
+							showCancel: false,
+							cancelColor: '#333333',
+							cancelText: '我知道了',
+							confirmColor: '#0659EE',
+							confirmText: '复制授权链接',
+							success: async (res) => {
+								if (res.confirm) {
+									uni.setClipboardData({
+										data: this.shopList[index].authorizationUrl
+									});
+								} else if (res.cancel) {
+									// console.log('用户点击取消')
+								}
+							}
+						});
+					}
+					this.shopName = []
+					this.shopId = []
+					this.shopName.push(this.shopList[index].shopName)
+					this.shopId.push(this.shopIdList[index])
+					this.$nextTick(() => {
+						this.shopList.forEach((item, i) => {
+							console.log(item, i)
+							if (index !== i) {
+								this.$set(item, 'disabled', true)
+							}
+						})
+					})
+				} else {
+					this.shopName.push(this.shopList[index].shopName)
+					this.shopId.push(this.shopIdList[index])
+				}
+				
 				
                 // this.setData({
                 //     curr_shop: index,
@@ -992,9 +1094,12 @@ export default {
                 shopName: [],
                 shopId: [],
                 curr: 1,
-                proxyStatus: ''
+                proxyStatus: '',
+				maxDate: formatDate(new Date(), '-', 'date'),
+				minDate: ''
             });
             this.timeRange(new Date(), 0, 1);
+			this.$refs.calendar.cale.cleanMultipleStatus()
             uni.removeStorageSync('shopId');
         },
 
@@ -1057,6 +1162,39 @@ export default {
 };
 </script>
 <style scoped lang="scss">
+	.shop-info {
+		display: flex;
+		align-items: flex-start;
+		padding: 8rpx;
+		.shop-icon {
+			width: 32rpx;
+			height: 32rpx;
+			margin-top: 4rpx;
+		}
+		.shop-detail {
+			padding-left: 8rpx;
+		}
+	}
+	.shop-header {
+		display: flex;
+		align-items: center;
+		padding-bottom: 30rpx;
+		.text {
+			margin: 0;
+		}
+		.add-shop {
+			padding-left: 16rpx;
+			font-size: 24rpx;
+			color: #0659EE;
+			display: flex;
+			align-items: center;
+			.add-icon {
+				width: 24rpx;
+				height: 24rpx;
+				margin-right: 8rpx;
+			}
+		}
+	}
 	.shaixuan {
 		text-align: right;
 		background-color: #fff;
@@ -1152,6 +1290,9 @@ export default {
 }
 .shopPaltformName {
     color: #333333;
+	font-size: 26rpx;
+	font-weight: 500;
+	text-align: left;
 }
 .curr .shopPaltformName {
     color: #3b95fa;
@@ -1367,29 +1508,34 @@ export default {
     box-sizing: border-box;
 }
 
-.btn {
+.bottom {
     width: 100%;
-    height: 100rpx;
-    line-height: 100rpx;
     border-top: 1px solid #e6e6e6;
-}
-
-.reset,
-.complete {
-    display: inline-block;
-    vertical-align: top;
-    width: 50%;
-    text-align: center;
-}
-
-.reset {
-    color: #666;
-    box-sizing: border-box;
-    border-right: 1px solid #e6e6e6;
-}
-
-.complete {
-    color: #3b95fa;
+	.select-date {
+		text-align: center;
+		color: #0659EE;
+		font-size: 28rpx;
+		padding: 24rpx 0;
+	}
+	.btn {
+		padding: 0 58rpx 24rpx 58rpx;
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		.reset {
+			color: #0659EE;
+			background: #FFFFFF;
+			border-radius: 43rpx;
+			border: 2rpx solid #0659EE;
+			padding: 20rpx 118rpx;
+		}
+		.complete {
+			color: #FFFFFF;
+			background: #0659EE;
+			border-radius: 43rpx;
+			padding: 20rpx 118rpx;
+		}
+	}
 }
 
 .picker_box {
@@ -1444,7 +1590,7 @@ export default {
 .text {
     margin: 0 0 30rpx 0;
     font-size: 28rpx;
-    color: #000;
+    color: #333333;
     font-weight: bold;
     vertical-align: middle;
 }
@@ -1533,7 +1679,8 @@ export default {
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
-    width: 200rpx;
+    width: 166rpx;
+	padding-top: 8rpx;
 }
 
 .ope_true,
