@@ -1,6 +1,0 @@
-{
-  "usingComponents": {
-    "van-popup": "/components/popup/index",
-    "empty": "/pages/components/empty/empty"
-  }
-}

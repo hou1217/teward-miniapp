@@ -1,1 +1,0 @@
-<view class="main-wap"><view><image src="/static/images/notice.png"></image><view>已提醒，可联系快递员<text class="phone" data-phone="18767736788" data-event-opts="{{[['tap',[['callUp',['$event']]]]]}}" bindtap="__e">18767736788</text></view><view>2小时12分后，可再次提醒</view></view></view>

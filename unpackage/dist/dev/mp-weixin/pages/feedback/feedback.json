@@ -1,9 +1,0 @@
-{
-  "enablePullDownRefresh": false,
-  "navigationBarTitleText": "求助反馈",
-  "usingComponents": {
-    "i-cell-group": "/components/cellGroup/index",
-    "i-cell": "/components/cell/index",
-    "i-icon": "/components/icon/index"
-  }
-}

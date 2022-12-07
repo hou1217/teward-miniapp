@@ -1,6 +1,0 @@
-
-.board {
-    position: fixed;
-    top: 2000rpx;
-}
-
