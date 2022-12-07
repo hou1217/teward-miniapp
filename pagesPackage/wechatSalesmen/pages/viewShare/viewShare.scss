@@ -1,0 +1,348 @@
+.container {
+  width: 100%;
+  min-height: 100%;
+  position: relative;
+  .salesmen {
+    width: 710rpx;
+    margin: 0 auto;
+    box-sizing: border-box;
+    padding: 0 17rpx;
+    display: flex;
+    align-items: center;
+    .avatar {
+      display: block;
+      width: 46rpx;
+      height: 46rpx;
+      border-radius: 50%;
+    }
+    .nickName {
+      font-size: 28rpx;
+      color: #333333;
+      margin-left: 8rpx;
+    }
+    .nameprompt {
+      font-size: 28rpx;
+      color: #333333;
+    }
+  }
+  
+  
+}
+
+.noShopData {
+  font-size: 28rpx;
+  color: #ccc;
+  text-align: center;
+}
+
+.popup {
+  background: rgba(0, 0, 0, 0) !important;
+}
+
+.authPrinterTotol {
+  width: 100%;
+  /* margin: 0 auto 10px; */
+  background-color: #fff;
+  position: relative;
+  padding-top: 80rpx;
+  text-align: center;
+  overflow: hidden;
+}
+
+.closePopup {
+  position: absolute;
+  right: 20rpx;
+  top: 20rpx;
+  font-size: 60rpx;
+  padding: 0 25rpx;
+  color: #ccc;
+}
+
+.authText {
+  font-size: 36rpx;
+  color: #333333;
+  margin: 30rpx 0;
+}
+
+.authWxLogin {
+  width: 630rpx;
+  height: 88rpx;
+  line-height: 88rpx;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 32rpx;
+  background: #00bd64;
+  color: #fff;
+  margin: 50rpx auto 80rpx;
+}
+
+.wxIco {
+  width: 45rpx;
+  height: 45rpx;
+  margin-right: 20rpx;
+}
+
+.content {
+  position: relative;
+  padding: 20rpx 20rpx 0 20rpx;
+  margin: 0rpx auto 20rpx;
+  padding-top: 20rpx;
+  min-height: 80rpx;
+}
+.content,
+.addbtn,
+.rec-box {
+  width: calc(100% - 60rpx);
+  border: 1px solid #e9e9e9;
+  border-radius: 10rpx;
+  box-sizing: border-box;
+  background-color: #fff;
+}
+.propty {
+  width: calc(100% - 60rpx);
+  font-size: 22rpx;
+  color: #666;
+  margin: 0 auto;
+}
+
+
+.temp {
+  position: relative;
+  width: 100%;
+  padding: 30rpx 200rpx 30rpx 0;
+  box-sizing: border-box;
+  border-bottom: 1px solid #e6e6e6;
+}
+.temp:last-child {
+  border: none;
+}
+.goods {
+  display: inline-block;
+  width: 50rpx;
+  height: 50rpx;
+  margin-right: 10rpx;
+  vertical-align: middle;
+}
+.add-goods {
+  display: inline-block;
+  width: calc(100% - 60rpx);
+  font-size: 26rpx;
+  color: #666666;
+  vertical-align: middle;
+}
+.add-num1,
+.add-num2 {
+  position: absolute;
+  right: 0;
+  bottom: 10rpx;
+  z-index: 20;
+  width: 188rpx;
+  height: 70rpx;
+  padding: 0 70rpx;
+  box-sizing: border-box;
+  font-size: 28rpx;
+  color: #666666;
+  text-align: right;
+}
+.add-num2 {
+  bottom: 50%;
+  margin-bottom: -35rpx;
+}
+.circle-box1,
+.circle-box2 {
+  display: inline-block;
+  position: absolute;
+  top: 0;
+  right: 0;
+  z-index: 20;
+  width: 70rpx;
+  height: 70rpx;
+  vertical-align: top;
+}
+.circle1,
+.circle2 {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  margin: -27rpx 0 0 -27rpx;
+  width: 54rpx;
+  height: 54rpx;
+  border-radius: 50%;
+  overflow: visible;
+}
+.circle-box1 {
+  z-index: 10;
+  right: 118rpx;
+}
+.num {
+  display: inline-block;
+  width: 50rpx;
+  height: 70rpx;
+  line-height: 70rpx;
+  text-align: center;
+  vertical-align: top;
+}
+.addbtn {
+  line-height: 74rpx;
+  text-align: center;
+  font-size: 28rpx;
+  color: #3b95fa;
+  margin: 0 auto 40rpx;
+}
+.add1,
+.add2 {
+  display: inline-block;
+  vertical-align: middle;
+}
+.add1 {
+  width: 28rpx;
+  height: 28rpx;
+  margin-right: 10rpx;
+}
+.rec-box {
+  width: 710rpx;
+  margin: 0 auto;
+  box-sizing: border-box;
+}
+.rec-addr {
+  position: relative;
+  width: 100%;
+  padding: 30rpx;
+  box-sizing: border-box;
+  border-bottom: 1px solid #e6e6e6;
+}
+.shou {
+  display: inline-block;
+  width: 55rpx;
+  height: 55rpx;
+  margin-right: 18rpx;
+  vertical-align: middle;
+}
+.addr,
+.addr-info {
+  display: inline-block;
+  width: calc(100% - 100rpx);
+  font-size: 28rpx;
+  vertical-align: middle;
+}
+.addr {
+  color: #999999;
+}
+.name {
+  color: #333333;
+  margin-right: 18rpx;
+  display: inline-block;
+  vertical-align: middle;
+}
+.mobile {
+  color: #555555;
+  display: inline-block;
+  vertical-align: middle;
+}
+.address {
+  color: #666666;
+  margin-top: 10rpx;
+}
+.arrow {
+  display: inline-block;
+  width: 24rpx;
+  height: 30rpx;
+  vertical-align: middle;
+}
+.remark {
+  width: 100%;
+  padding: 30rpx;
+  box-sizing: border-box;
+  font-size: 26rpx;
+  color: #333;
+  display: flex;
+  align-items: center;
+}
+.remark textarea {
+  margin-left: 10rpx;
+  margin-top: 4rpx;
+  flex: 1;
+}
+.android1,
+.android2,
+.text,
+.textarea {
+  display: inline-block;
+  font-size: 26rpx;
+  box-sizing: border-box;
+}
+.text,
+.android2 {
+  position: absolute;
+  top: 16rpx;
+  left: 0;
+  width: 80rpx;
+}
+.textarea,
+.android1 {
+  position: relative;
+  width: 100%;
+  margin-top: 4rpx;
+  line-height: 30rpx;
+  padding-left: 80rpx;
+}
+.android1 {
+  margin-top: 12rpx;
+}
+.android2 {
+  top: 0;
+}
+.btn-box {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  width: 100%;
+  height: 100rpx;
+  background-color: #fff;
+  z-index: 1;
+}
+.count,
+.bind {
+  display: inline-block;
+  height: 100rpx;
+  line-height: 100rpx;
+  font-size: 28rpx;
+}
+.count {
+  width: calc(100% - 250rpx);
+  padding-left: 30rpx;
+  box-sizing: border-box;
+  color: #333;
+  vertical-align: top;
+}
+.bind {
+  float: right;
+  width: 164rpx;
+  text-align: center;
+  color: #3b95fa;
+}
+.totalNum {
+  color: #ff8a00;
+  font-size: 32rpx;
+}
+._totalNum {
+  color: #333;
+  font-size: 32rpx;
+}
+.btn {
+  display: inline-block;
+  width: 250rpx;
+  height: 100%;
+  line-height: 100rpx;
+  text-align: center;
+  vertical-align: top;
+  border-radius: 0;
+  font-size: 32rpx;
+}
+button.btn::after {
+  border: none;
+  border-radius: 0;
+}
+

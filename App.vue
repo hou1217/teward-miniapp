@@ -7,11 +7,11 @@ const { zcat } = require("./utils/zcat.uni.min.js")
 console.log('store----', store);
 // #ifdef h5
 const mtjwxsdk = mtjwxsdk || [];
-(function() {
-	var hm = document.createElement('script');
-	hm.src = 'https://hm.baidu.com/hm.js?60027f1bfc';
-	var s = document.getElementsByTagName('script')[0];
-	s.parentNode.insertBefore(hm, s);
+(function () {
+  var hm = document.createElement('script');
+  hm.src = 'https://hm.baidu.com/hm.js?60027f1bfc';
+  var s = document.getElementsByTagName('script')[0];
+  s.parentNode.insertBefore(hm, s);
 })();
 // #endif
 // #ifdef MP
@@ -21,498 +21,499 @@ const mtjwxsdk = require('./utils/mtj-wx-sdk.js');
 const monitor = require('./utils/tingyun-mp-agent.js');
 
 monitor.config({
-	beacon: 'https://beacon-mp.tingyun.com',
-	key: 'OFOtOIrS9Vc',
-	id: 'f17vMnSb540',
-	sampleRate: 1
+  beacon: 'https://beacon-mp.tingyun.com',
+  key: 'OFOtOIrS9Vc',
+  id: 'f17vMnSb540',
+  sampleRate: 1
 });
 export default {
-	data() {
-		return {};
-	},
-	onShow: function() {
-		console.log('============================onLaunch onShow')
-	},
-	onLaunch: function(obj) {
-		this.globalData.update();
-		this.globalData.query = obj.query;
-		this.globalData.scene = obj.scene; // 订单信息转指令所需要code
-		console.log('onLaunch')
-		loadUnicodeChr(1);
-		loadAnsicodeChr(1); // 加载省-市-区基础数据
+  data() {
+    return {};
+  },
+  onShow: function () {
+    console.log('============================onLaunch onShow')
+  },
+  onLaunch: function (obj) {
+    this.globalData.update();
+    this.globalData.query = obj.query;
+    this.globalData.scene = obj.scene; // 订单信息转指令所需要code
+    console.log('onLaunch')
+    loadUnicodeChr(1);
+    loadAnsicodeChr(1); // 加载省-市-区基础数据
 
-		loadRegionData(); // 判断是否支持蓝牙
+    loadRegionData(); // 判断是否支持蓝牙
 
-		loadSystemInfo(this);
-	},
-	globalData: {
-		/**
-		 * 进入小程序时携带的参数，分享下单和申请协议快递员时需要用到
-		 */
-		query: null,
+    loadSystemInfo(this);
+  },
+  globalData: {
+    /**
+     * 进入小程序时携带的参数，分享下单和申请协议快递员时需要用到
+     */
+    query: null,
 
-		/**
-		 * 进入小程序的场景值
-		 */
-		scene: null,
+    /**
+     * 进入小程序的场景值
+     */
+    scene: null,
 
-		/**
-		 * 是否利用扫一扫
-		 */
-		isScan: false,
+    /**
+     * 是否利用扫一扫
+     */
+    isScan: false,
 
-		/**
-		 * 当前微信版本是否支持蓝牙 API
-		 */
-		supportBlue: false,
+    /**
+     * 当前微信版本是否支持蓝牙 API
+     */
+    supportBlue: false,
 
-		/**
-		 * 保存用户所使用的系统，ANDROID 或者 IOS
-		 */
-		userSystem: null,
+    /**
+     * 保存用户所使用的系统，ANDROID 或者 IOS
+     */
+    userSystem: null,
 
-		/**
-		 * 当前支持的打印机类型
-		 */
-		supportPrinters: [],
+    /**
+     * 当前支持的打印机类型
+     */
+    supportPrinters: [],
 
-		/**
-		 * 保存打开蓝牙搜索到的蓝牙打印机列表
-		 */
-		foundPrinters: [],
+    /**
+     * 保存打开蓝牙搜索到的蓝牙打印机列表
+     */
+    foundPrinters: [],
 
-		/**
-		 * 保存用户已绑定的电子面单账号
-		 */
-		electronicInfoGetDTOList: [],
+    /**
+     * 保存用户已绑定的电子面单账号
+     */
+    electronicInfoGetDTOList: [],
 
-		/**
-		 * 首页我的订单选项跳转到tab页我的订单
-		 */
-		order_id: 0,
+    /**
+     * 首页我的订单选项跳转到tab页我的订单
+     */
+    order_id: 0,
 
-		/**
-		 * 搜索框内的值，用于编辑保存后显示原来搜索的内容
-		 */
-		searchValue: '',
+    /**
+     * 搜索框内的值，用于编辑保存后显示原来搜索的内容
+     */
+    searchValue: '',
 
-		/**
-		 * 新增订单，已选寄件人地址（协议客户之前的版本使用）
-		 */
-		sendInfo: '',
+    /**
+     * 新增订单，已选寄件人地址（协议客户之前的版本使用）
+     */
+    sendInfo: '',
 
-		/**
-		 * 新增订单，已选收件人地址（协议客户之前的版本使用）
-		 */
-		recInfo: [],
+    /**
+     * 新增订单，已选收件人地址（协议客户之前的版本使用）
+     */
+    recInfo: [],
 
-		/**
-		 * 待发货、问题件订单详情数据存储
-		 */
-		detailInfo: '',
+    /**
+     * 待发货、问题件订单详情数据存储
+     */
+    detailInfo: '',
 
-		/**
-		 * 店铺 Id
-		 */
-		shopId: '',
+    /**
+     * 店铺 Id
+     */
+    shopId: '',
 
-		/**
-		 * 店铺名称
-		 */
-		shopName: '',
+    /**
+     * 店铺名称
+     */
+    shopName: '',
 
-		/**
-		 * 未打印订单详情收件人信息
-		 */
-		unPrintRecDetailInfo: null,
+    /**
+     * 未打印订单详情收件人信息
+     */
+    unPrintRecDetailInfo: null,
 
-		/**
-		 * 确定打印按钮是否锁定
-		 */
-		isPrintOk: false,
+    /**
+     * 确定打印按钮是否锁定
+     */
+    isPrintOk: false,
 
-		/**
-		 * 是否已经在index页面连接过搜索连接过打印机
-		 */
-		printerIsSearch: false,
+    /**
+     * 是否已经在index页面连接过搜索连接过打印机
+     */
+    printerIsSearch: false,
 
-		/**
-		 * 买家查看分享页面收件人地址信息
-		 */
-		shareRecList: {},
+    /**
+     * 买家查看分享页面收件人地址信息
+     */
+    shareRecList: {},
 
-		/**
-		 * 分享页面商品各数量
-		 */
-		goodsNum: [],
+    /**
+     * 分享页面商品各数量
+     */
+    goodsNum: [],
 
-		/**
-		 * 每次新增或修改电子面单，状态改为 true，调用查询接口
-		 */
-		eFaceTamp: false,
+    /**
+     * 每次新增或修改电子面单，状态改为 true，调用查询接口
+     */
+    eFaceTamp: false,
 
-		/**
-		 * 授权跳转页面标识（协议客户之前的版本使用）
-		 */
-		bindTag: false,
+    /**
+     * 授权跳转页面标识（协议客户之前的版本使用）
+     */
+    bindTag: false,
 
-		unicodeChrData: '',
-		ansicodeChrData: '',
-		eFaceTamp: false,
+    unicodeChrData: '',
+    ansicodeChrData: '',
+    eFaceTamp: false,
 
-		//每次新增或修改电子面单,状态改为true,调用查询接口
-		bindTag: false,
+    //每次新增或修改电子面单,状态改为true,调用查询接口
+    bindTag: false,
 
-		//授权跳转页面标识
-		startPrinting: false,
+    //授权跳转页面标识
+    startPrinting: false,
 
-		//触发打印
-		lastInterval: 0,
+    //触发打印
+    lastInterval: 0,
 
-		tabbarIndex: 0,
+    tabbarIndex: 0,
 
-		//打印列表
-		orderList: [],
+    //打印列表
+    orderList: [],
 
-		store,
-		pagePreLoad: new Map(),
+    store,
+    pagePreLoad: new Map(),
 
-		// 检查是否有新版本
-		update() {
-			const updateManager = uni.getUpdateManager();
-			updateManager.onUpdateReady(function() {
-				uni.showModal({
-					title: '更新提示',
-					content: '新版本已经准备好，是否重启应用？',
-					cancelColor: '#333333',
-					confirmColor: '#3B95FA',
-					success: function(res) {
-						if (res.confirm) {
-							// 新的版本已经下载好，调用 applyUpdate 应用新版本并重启
-							updateManager.applyUpdate();
-						}
-					}
-				});
-			});
-		},
+    // 检查是否有新版本
+    update() {
+      const updateManager = uni.getUpdateManager();
+      updateManager.onUpdateReady(function () {
+        uni.showModal({
+          title: '更新提示',
+          content: '新版本已经准备好，是否重启应用？',
+          cancelColor: '#333333',
+          confirmColor: '#3B95FA',
+          success: function (res) {
+            if (res.confirm) {
+              // 新的版本已经下载好，调用 applyUpdate 应用新版本并重启
+              updateManager.applyUpdate();
+            }
+          }
+        });
+      });
+    },
 
-		/**
-		 * 用于存储页面跳转时，预请求的Promise实例
-		 * 该接口应该用于在页面切换时调用，充分利用页面加载过程
-		 * 这里，只做成单条数据缓存
-		 *
-		 * @param {String} key
-		 * @param {Promise} promise
-		 */
-		putPreloadData(key, promise) {
-			this.pagePreLoad.set(key, promise);
-		},
+    /**
+     * 用于存储页面跳转时，预请求的Promise实例
+     * 该接口应该用于在页面切换时调用，充分利用页面加载过程
+     * 这里，只做成单条数据缓存
+     *
+     * @param {String} key
+     * @param {Promise} promise
+     */
+    putPreloadData(key, promise) {
+      this.pagePreLoad.set(key, promise);
+    },
 
-		/**
-		 * 获取页面预请求的Promise实例，用于后续的接口数据处理，
-		 * 取出后，立即清空
-		 *
-		 * @param {String} key
-		 */
-		getPreloadData(key) {
-			let temp = this.pagePreLoad.get(key);
-			this.pagePreLoad.delete(key);
-			return temp;
-		},
-		zcatTrack(tag1,tag2,tag3) {
-			let pages=getCurrentPages()
-			let currentPage = pages[pages.length - 1]
-			let fullName = formatName(currentPage.route)
-			console.log('currentPage:fullName', fullName)
-			zcat.trackEvent(fullName, tag1, tag2, tag3)
-		}
-	}
+    /**
+     * 获取页面预请求的Promise实例，用于后续的接口数据处理，
+     * 取出后，立即清空
+     *
+     * @param {String} key
+     */
+    getPreloadData(key) {
+      let temp = this.pagePreLoad.get(key);
+      this.pagePreLoad.delete(key);
+      return temp;
+    },
+    zcatTrack(tag1, tag2, tag3) {
+      let pages = getCurrentPages()
+      let currentPage = pages[pages.length - 1]
+      let fullName = formatName(currentPage.route)
+      console.log('currentPage:fullName', fullName)
+      zcat.trackEvent(fullName, tag1, tag2, tag3)
+    }
+  }
 };
 </script>
-<style>
+<style lang="scss">
+@import "scss/send.scss";
 page {
-	background: #f5f5f5;
+  background: #f5f5f5;
 }
-switch:disabled{
-	border-color: #d1d1d1!important;
+switch:disabled {
+  border-color: #d1d1d1 !important;
 }
 
 .loadOver {
-	width: 100%;
-	height: 70rpx;
-	line-height: 70rpx;
-	text-align: center;
-	color: #999;
-	font-size: 24rpx;
+  width: 100%;
+  height: 70rpx;
+  line-height: 70rpx;
+  text-align: center;
+  color: #999;
+  font-size: 24rpx;
 }
 
 .absolute-right30 {
-	position: absolute;
-	right: 30rpx;
-	top: 50%;
-	margin-top: -18rpx;
+  position: absolute;
+  right: 30rpx;
+  top: 50%;
+  margin-top: -18rpx;
 }
 
 .absolute-left30 {
-	position: absolute;
-	left: 30rpx;
-	top: 50%;
-	margin-top: -18rpx;
+  position: absolute;
+  left: 30rpx;
+  top: 50%;
+  margin-top: -18rpx;
 }
 
 .absolute-right20 {
-	position: absolute;
-	right: 20rpx;
-	top: 50%;
+  position: absolute;
+  right: 20rpx;
+  top: 50%;
 }
 
 .absolute-left20 {
-	position: absolute;
-	left: 20rpx;
-	top: 50%;
+  position: absolute;
+  left: 20rpx;
+  top: 50%;
 }
 
 .navigator-hover {
-	background-color: #fff;
+  background-color: #fff;
 }
 
 .font-size-16 {
-	font-size: 32rpx;
+  font-size: 32rpx;
 }
 
 .mask {
-	position: fixed;
-	top: 0;
-	right: 0;
-	bottom: 0;
-	left: 0;
-	z-index: 10;
-	width: 100%;
-	height: 100%;
-	background-color: #000;
-	opacity: 0.5;
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 10;
+  width: 100%;
+  height: 100%;
+  background-color: #000;
+  opacity: 0.5;
 }
 
 .btn100 {
-	position: fixed;
-	right: 0;
-	bottom: 0;
-	left: 0;
-	z-index: 30;
-	width: 100%;
-	height: 100rpx;
-	line-height: 100rpx;
-	color: #fff;
-	border-radius: 0;
+  position: fixed;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 30;
+  width: 100%;
+  height: 100rpx;
+  line-height: 100rpx;
+  color: #fff;
+  border-radius: 0;
 }
 
 .btn50-box {
-	position: fixed;
-	right: 0;
-	bottom: 0;
-	left: 0;
-	z-index: 20;
-	height: 100rpx;
+  position: fixed;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 20;
+  height: 100rpx;
 }
 
 .btn50 {
-	display: inline-block;
-	width: 50%;
-	height: 100rpx;
-	line-height: 100rpx;
-	color: #fff;
-	border-radius: 0;
-	font-size: 32rpx;
+  display: inline-block;
+  width: 50%;
+  height: 100rpx;
+  line-height: 100rpx;
+  color: #fff;
+  border-radius: 0;
+  font-size: 32rpx;
 }
 
 .btn50::after,
 .btn100::after {
-	border: none;
+  border: none;
 }
 
-button[type='primary'] {
-	color: #fff;
-	background-color: #0f92f4;
+button[type="primary"] {
+  color: #fff;
+  background-color: #0f92f4;
 }
 
-button[type='_primary'] {
-	color: #fff;
-	background-color: #ff9515;
+button[type="_primary"] {
+  color: #fff;
+  background-color: #ff9515;
 }
 
-button[type='__primary'] {
-	color: #0f92f4;
-	border: 1px solid #0f92f4;
-	background-color: #fff;
+button[type="__primary"] {
+  color: #0f92f4;
+  border: 1px solid #0f92f4;
+  background-color: #fff;
 }
 
-button[type='primary']::after,
-button[type='_primary']::after,
-button[type='__primary']::after {
-	border: none;
+button[type="primary"]::after,
+button[type="_primary"]::after,
+button[type="__primary"]::after {
+  border: none;
 }
 
-button[type='default'] {
-	color: #fff;
-	background-color: #ccc;
+button[type="default"] {
+  color: #fff;
+  background-color: #ccc;
 }
 
-button[type='_default'] {
-	color: #fff;
-	background-color: #bfbfbf;
+button[type="_default"] {
+  color: #fff;
+  background-color: #bfbfbf;
 }
 
-button[type='__default'] {
-	color: #999;
-	background-color: #fff;
+button[type="__default"] {
+  color: #999;
+  background-color: #fff;
 }
 
-.button-hover[type='__default'] {
-	color: rgba(153, 153, 153, 0.88);
-	background-color: rgba(255, 255, 255, 0.99);
+.button-hover[type="__default"] {
+  color: rgba(153, 153, 153, 0.88);
+  background-color: rgba(255, 255, 255, 0.99);
 }
 
-.button-hover[type='primary'] {
-	color: rgba(255, 255, 255, 0.88);
-	background-color: rgba(15, 146, 244, 0.99);
+.button-hover[type="primary"] {
+  color: rgba(255, 255, 255, 0.88);
+  background-color: rgba(15, 146, 244, 0.99);
 }
 
-.button-hover[type='_primary'] {
-	color: rgba(255, 255, 255, 0.88);
-	background-color: rgba(255, 149, 21, 0.99);
+.button-hover[type="_primary"] {
+  color: rgba(255, 255, 255, 0.88);
+  background-color: rgba(255, 149, 21, 0.99);
 }
 
-.button-hover[type='__primary'] {
-	color: rgba(15, 146, 244, 0.88);
-	border: 1px solid rgba(15, 146, 244, 0.88);
-	background-color: rgba(255, 255, 255, 0.99);
+.button-hover[type="__primary"] {
+  color: rgba(15, 146, 244, 0.88);
+  border: 1px solid rgba(15, 146, 244, 0.88);
+  background-color: rgba(255, 255, 255, 0.99);
 }
 
-.button-hover[type='default'] {
-	color: rgba(255, 255, 255, 0.88);
-	background-color: rgba(204, 204, 204, 0.99);
+.button-hover[type="default"] {
+  color: rgba(255, 255, 255, 0.88);
+  background-color: rgba(204, 204, 204, 0.99);
 }
 
-.button-hover[type='_default'] {
-	color: rgba(255, 255, 255, 0.88);
-	background-color: rgba(191, 191, 191, 0.99);
+.button-hover[type="_default"] {
+  color: rgba(255, 255, 255, 0.88);
+  background-color: rgba(191, 191, 191, 0.99);
 }
 
 .placeholder24 {
-	font-size: 24rpx;
-	color: #999;
+  font-size: 24rpx;
+  color: #999;
 }
 
 .placeholder26 {
-	font-size: 26rpx;
-	color: #999;
+  font-size: 26rpx;
+  color: #999;
 }
 
 .placeholder28 {
-	font-size: 28rpx;
-	color: #999;
+  font-size: 28rpx;
+  color: #999;
 }
 
 .placeholder32 {
-	font-size: 32rpx;
-	color: #999;
+  font-size: 32rpx;
+  color: #999;
 }
 
 icon {
-	vertical-align: middle;
+  vertical-align: middle;
 }
 
 button.open_type {
-	position: relative;
-	display: inline-block;
-	margin-left: 0;
-	margin-right: 0;
-	padding-left: 0;
-	padding-right: 0;
-	box-sizing: border-box;
-	font-size: 28rpx;
-	text-align: left;
-	text-decoration: none;
-	line-height: 1;
-	border-radius: 0;
-	-webkit-tap-highlight-color: transparent;
-	overflow: hidden;
-	color: #000;
-	background-color: #fff;
+  position: relative;
+  display: inline-block;
+  margin-left: 0;
+  margin-right: 0;
+  padding-left: 0;
+  padding-right: 0;
+  box-sizing: border-box;
+  font-size: 28rpx;
+  text-align: left;
+  text-decoration: none;
+  line-height: 1;
+  border-radius: 0;
+  -webkit-tap-highlight-color: transparent;
+  overflow: hidden;
+  color: #000;
+  background-color: #fff;
 }
 
 .open_type::after {
-	border: none;
+  border: none;
 }
 
 .open_type.button-hover {
-	background-color: #fff;
+  background-color: #fff;
 }
 
 .right-arrow {
-	display: inline-block;
-	content: '';
-	height: 16rpx;
-	width: 16rpx;
-	border-width: 1px 1px 0 0;
-	border-color: #999;
-	border-style: solid;
-	transform: rotate(45deg);
+  display: inline-block;
+  content: "";
+  height: 16rpx;
+  width: 16rpx;
+  border-width: 1px 1px 0 0;
+  border-color: #999;
+  border-style: solid;
+  transform: rotate(45deg);
 }
 
 .ellipsis {
-	overflow: hidden;
-	text-overflow: ellipsis;
-	white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .text-ellipsis {
-	display: -webkit-box;
-	-webkit-box-orient: vertical;
-	-webkit-line-clamp: 1;
-	overflow: hidden;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 1;
+  overflow: hidden;
 }
 
 .copy-img {
-	display: inline-block;
-	position: relative;
-	box-sizing: border-box;
-	width: 22rpx;
-	height: 22rpx;
-	margin-left: 20rpx;
-	margin-right: 10rpx;
+  display: inline-block;
+  position: relative;
+  box-sizing: border-box;
+  width: 22rpx;
+  height: 22rpx;
+  margin-left: 20rpx;
+  margin-right: 10rpx;
 }
 
 .copy-img::before {
-	position: absolute;
-	content: '';
-	top: 0;
-	left: 0;
-	width: 17rpx;
-	height: 17rpx;
-	border-top: 2rpx solid #ccc;
-	border-left: 2rpx solid #ccc;
+  position: absolute;
+  content: "";
+  top: 0;
+  left: 0;
+  width: 17rpx;
+  height: 17rpx;
+  border-top: 2rpx solid #ccc;
+  border-left: 2rpx solid #ccc;
 }
 
 .copy-img::after {
-	position: absolute;
-	content: '';
-	top: 6rpx;
-	left: 6rpx;
-	width: 16rpx;
-	height: 16rpx;
-	border: 2rpx solid #ccc;
+  position: absolute;
+  content: "";
+  top: 6rpx;
+  left: 6rpx;
+  width: 16rpx;
+  height: 16rpx;
+  border: 2rpx solid #ccc;
 }
 /* 公共按钮样式 */
-.opt-btn{
+.opt-btn {
   display: inline-block;
   width: 150rpx;
-  height: 60rpx; 
+  height: 60rpx;
   line-height: 60rpx;
   text-align: center;
   border-radius: 60rpx;
   background: #fff;
   color: #333;
-  border: 1px solid #E5E5E5;
+  border: 1px solid #e5e5e5;
 }
 </style>
