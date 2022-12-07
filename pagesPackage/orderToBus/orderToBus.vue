@@ -8,7 +8,7 @@
 			</view>
 			<view class="sendAddress addressBox" v-if="!sendCodeAddress">
 				<view class="circleText" style="background: #3b95fa">寄</view>
-				<view class="addressMes noMes" v-if="!sendAddress.sendAddress" @tap="addSendAddress">填写寄件地址</view>
+				<view class="addressMes noMes" v-if="!sendAddress.sendAddress" @tap="addSendAddress">点击输入/粘贴地址填写</view>
 				<view class="addressMes hasMes" v-else @tap="editSendAddress">
 					<view class="name ellipsis-1">{{ sendAddress.sendName + ' ' + sendAddress.sendMobile }}</view>
 					<view class="ellipsis-2" style="margin-top: 14rpx">{{ sendAddress.sendProv + '-' + sendAddress.sendCity + '-' + sendAddress.sendCountry }}</view>
@@ -17,30 +17,72 @@
 				<view class="y-line"></view>
 				<text class="opt" @tap="toSendAddressBook">地址簿</text>
 			</view>
-
-			<view class="receiveAddress addressBox">
+			
+			<view v-if="receive.length <= 0" class="receiveAddress addressBox">
 				<view class="orderRow">
 					<view class="circleText" style="background: #ff8a00">收</view>
-					<view class="addressMes" @tap="addReceiveAddress" v-if="!hasReceiveAddress">填写收件地址</view>
-					<view class="addressMes hasMes" v-else @tap="editReceiveAddress">
-						<view class="name ellipsis-1">{{ receiveAddress.receiveName + ' ' + receiveAddress.receiveMobile }}</view>
-						<view class="ellipsis-2" style="margin-top: 14rpx">
-							{{ receiveAddress.receiveProv + '-' + receiveAddress.receiveProv + '-' + receiveAddress.receiveCountry }}
-						</view>
-						<view class="ellipsis-2">{{ receiveAddress.receiveAddress }}</view>
-					</view>
+					<view class="addressMes" @tap="addReceiveAddress">点击输入/粘贴地址填写</view>
 					<view class="y-line"></view>
 					<text class="opt" @tap="toReceviceAddressBook">地址簿</text>
 				</view>
-				<view class="rowLine"></view>
 				<view class="leaveMess">
 					<text style="height: 44rpx; line-height: 44rpx; color: #666666; font-size: 28rpx; margin-left: 30rpx">备注</text>
 					<input class="weui-input" type="text" placeholder-style="color: #d9d9d9" @input="bindKeyInput" placeholder="留言给对方" />
 				</view>
 			</view>
+			<view class="hasreceivewrap" v-if="receive.length>0">
+				<view class="totalnum">
+					<text class="totalnums">共{{receive.length}}个收件人</text>
+					<view class="goadress">
+						<view class="y-line"></view>
+						<text class="adressbook" @tap="toReceviceAddressBook">地址簿</text>
+					</view>
+					
+				</view>
+				<view class="addresslist">
+					<view class="receiveAddress addressBox" v-for="(item,index) in receive" :key="index">
+							<view class="orderRow">
+								<view class="circleText" style="background: #ff8a00">收</view>
+								<view class="addressMes hasMes" @tap="editReceiveAddress(index)">
+									<view class="name ellipsis-1"><text class="usernamed">{{item.name}}</text>{{item.phone }}</view>
+									<view class="ellipsis-2" style="margin-top: 14rpx">
+										{{ item.province + '-' + item.city + '-' + item.district }}
+									</view>
+									<view class="ellipsis-2">{{ item.address }}</view>
+								</view>
+								<view class="editwrap">
+									<view class="editicon"></view>
+									<image src="/static/pages/images/delete1.png" class="icon" @tap="onDeleteAdress(index)" />
+								</view>
+							</view>
+							<view class="leaveMess">
+								<text style="height: 44rpx; line-height: 44rpx; color: #666666; font-size: 28rpx; margin-left: 30rpx">备注</text>
+								<input class="weui-input" v-model="item.remark" type="text" placeholder-style="color: #d9d9d9" placeholder="留言给对方" />
+							</view>
+					</view>
+				</view>
+			</view>
+			
+			<view class="add-receive-list">
+				<view class="add-receive-single" @tap="toAddReceiveInfo">
+					<image class="add-receive-single-image" src="/pagesPackage/static/image/newOrder/tianjia@2x.png"></image>
+					<text class="add-receive-single-text">添加收件人</text>
+				</view>
+				<view class="add-receive-mul" @tap="toAddressAnalysis">
+					<image class="add-receive-mul-image" src="/pagesPackage/static/image/newOrder/pil@2x.png"></image>
+					<text class="add-receive-mul-text">批量识别地址</text>
+				</view>
+			</view>
 
 			<view class="bottonView"><button class="imediateOrder" @tap="addSendingCodeOrder">立即下单</button></view>
 		</view>
+		
+		<!-- 没有开通接单s -->
+		<view class="emptyResult" v-if="false">
+			<image class="emptyImage" style="width: 200px; height: 200px;" src="https://fscdn.zto.com/fs21/M00/C7/3F/CgRRhWOIHDyAXSpAAADmxb6kfI8193.png"></image>
+			<view class="emptyText">商家已暂停接单，请联系商家开通</view>
+		</view>
+		<!-- 没有开通接单e -->
 
 		<!-- 授权弹窗 -->
 		<van-popup :show="authVisible" custom-class="popup" position="bottom" @touchmove.native.stop.prevent="touchmove" @close="closeAuthPopup" @click-overlay="closeAuthPopup">
@@ -90,7 +132,8 @@ export default {
 			remark: '',
 			sendingCodeId: '',
 			authVisible: false,
-			wxUser: null
+			wxUser: null,
+			receive:[]
 		};
 	},
 	/**
@@ -115,15 +158,40 @@ export default {
 			this.sendAddress = currPage.data.sendAddress;
 			this.hasSendAddress = currPage.data.hasSendAddress;
 		}
-		if (currPage.data.receiveAddress == undefined || currPage.data.receiveAddress == '') {
-		} else {
+	  if(currPage.data.receiveAddress?.receiveName) {
 			this.receiveAddress = currPage.data.receiveAddress;
 			this.hasReceiveAddress = currPage.data.hasReceiveAddress;
+			const {receiveAddress,receiveCity,receiveCountry,receiveMobile,receiveName,receiveProv} = currPage.data.receiveAddress
+			let receives = [{
+				name: receiveName,
+				phone: receiveMobile,
+				province: receiveProv,
+				city: receiveCity,
+				district: receiveCountry,
+				address: receiveAddress
+			}]
+			if (this.receive?.length>0){
+				receives = [...this.receive,...receives]
+			}
+			this.$nextTick(() =>{
+				this.receive = receives
+				this.receiveAddress.receiveName = ''
+			})
 		}
+		if(currPage.data.receive?.length>0){
+			this.receive = currPage.data.receive
+		}
+		
 		this.wxUser = uni.getStorageSync('shareUserInfo')
 		uni.hideLoading();
 	},
 	methods: {
+		//删除收件人地址
+		onDeleteAdress: function(index){
+			let receives = [...this.receive]
+			receives.splice(index,1)
+			this.receive = receives
+		},
 		// 判断用户授权
 		getUserInfo: function(e) {
 			let that = this;
@@ -215,7 +283,7 @@ export default {
 			}
 
 			uni.navigateTo({
-				url: '/pagesPackage/receiveAddressBook/receiveAddressBook?mode=8'
+				url: '/pagesPackage/receiveAddressBook/receiveAddressBook?mode=1'
 			});
 		},
 
@@ -257,7 +325,6 @@ export default {
 		},
 		sureOrder() {
 			const params = this.hasAddressMes();
-			
 			if (!params) {
 				uni.showToast({
 					title: '请输入完整的收寄信息',
@@ -300,44 +367,12 @@ export default {
 			}
 		},
 		hasAddressMes() {
-			const { receiveProv, receiveCity, receiveCountry, receiveAddress, receiveName, receiveMobile } = { ...this.receiveAddress };
-			const { sendProv, sendCity, sendCountry, sendAddress, sendName, sendMobile } = { ...this.sendAddress };
-			const { sendingCodeId, remark } = { ...this };
+			const receives = this.receive
 
-			if (
-				!receiveProv ||
-				!receiveCity ||
-				!receiveCountry ||
-				!receiveAddress ||
-				!receiveName ||
-				!receiveMobile ||
-				!sendProv ||
-				!sendCity ||
-				!sendCountry ||
-				!sendAddress ||
-				!sendName ||
-				!sendMobile
-			) {
+			if (receives.length <=0 ) {
 				return false;
 			}
-
-			const params = {
-				sendingCodeId,
-				receiveProv,
-				receiveCity,
-				receiveCountry,
-				receiveAddress,
-				receiveName,
-				receiveMobile,
-				sendProv,
-				sendCity,
-				sendCountry,
-				sendAddress,
-				sendName,
-				sendMobile,
-				remark
-			};
-			return params;
+			return receives;
 		},
 
 		/**
@@ -415,6 +450,23 @@ export default {
 				url: `/pagesPackage/newAddress/newAddress?mode=6&addressType=2&address=${encodeURIComponent(JSON.stringify(address))}`
 			});
 		},
+		/**
+		 * 跳转到添加收件人页面
+		 */
+		toAddReceiveInfo: function (e) {
+		    uni.navigateTo({
+		        url: '/pagesPackage/newAddress/newAddress?mode=3'
+		    });
+		},
+		
+		/**
+		 * 跳转到地址解析页面
+		 */
+		toAddressAnalysis: function () {
+		    uni.navigateTo({
+		        url: '/pages/addressAnalysis/addressAnalysis'
+		    });
+		},
 
 		/**
 		 * 添加收件地址
@@ -428,19 +480,20 @@ export default {
 		/**
 		 * 编辑收件地址
 		 */
-		editReceiveAddress() {
-			const { receiveProv, receiveCity, receiveCountry, receiveAddress, receiveName, receiveMobile } = { ...this.receiveAddress };
-			const address = {
-				province: receiveProv,
-				city: receiveCity,
-				district: receiveCountry,
-				address: receiveAddress,
-				name: receiveName,
-				phone: receiveMobile
-			};
+		editReceiveAddress(index) {
+			const { province, city, district, address, name, phone} = this.receive[index]
+			const addresser = {
+				province: province,
+				city: city,
+				district: district,
+				address: address,
+				name: name,
+				phone: phone,
+				index: index
+			}
 			uni.navigateTo({
-				url: `/pagesPackage/newAddress/newAddress?mode=2&addressType=4&address=${encodeURIComponent(JSON.stringify(address))}`
-			});
+				url: `/pagesPackage/newAddress/newAddress?mode=2&addressType=5&address=${encodeURIComponent(JSON.stringify(addresser))}`
+			})
 		},
 
 		touchmove() {
@@ -449,7 +502,7 @@ export default {
 	}
 };
 </script>
-<style>
+<style lang="scss">
 /*.container{*/
 /*  display: flex;*/
 /*  justify-content: center;*/
@@ -528,12 +581,14 @@ export default {
 
 .addressBox {
 	width: 710rpx;
-	min-height: 200rpx;
+	min-height: 156rpx;
 	border-radius: 10rpx;
 	background-color: #fff;
 	border: 1rpx solid #e6e6e6;
 	margin: 0 auto;
+	padding-bottom: 20rpx;
 	margin-bottom: 20rpx;
+	border-radius: 24rpx;
 }
 
 .sendAddress {
@@ -551,13 +606,14 @@ export default {
 }
 
 .circleText {
-	width: 36rpx;
-	height: 36rpx;
-	border-radius: 50%;
+	width: 46rpx;
+	height: 46rpx;
+	border-radius: 8rpx;
 	color: #ffffff;
 	font-size: 24rpx;
 	text-align: center;
 	margin-left: 30rpx;
+	line-height: 46rpx;
 }
 .addressMes {
 	width: 510rpx;
@@ -567,17 +623,35 @@ export default {
 }
 .y-line {
 	width: 1px;
-	height: 90rpx;
+	height: 28rpx;
 	background-color: #d9d9d9;
 }
 .opt {
-	color: #3b95fa;
+	color: #333333;
 	font-size: 24rpx;
 	width: 130rpx;
 	height: 100%;
 	display: flex;
 	justify-content: center;
 	align-items: center;
+}
+.editwrap{
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	width: 130rpx;
+}
+
+.editicon{
+	width: 36rpx;
+	height: 36rpx;
+	background: url('https://fscdn.zto.com/fs8/M02/25/C4/CgRUnWONUB2AeevgAAAB6kj8HL0390.png') no-repeat;
+	background-size: 100% 100%;
+}
+.editwrap .icon{
+	width: 36rpx;
+	height: 36rpx;
+	margin-right: 30rpx;
 }
 .nameAndPhone {
 	color: #333333;
@@ -590,8 +664,12 @@ export default {
 	overflow: hidden;
 }
 .name {
-	color: #333;
+	color: #999999;
 	font-size: 28rpx;
+}
+.usernamed{
+	font-weight: bold;
+	color: #000000;
 }
 .ellipsis-2 {
 	display: -webkit-box;
@@ -610,12 +688,17 @@ export default {
 }
 
 .leaveMess {
-	width: 710rpx;
-	height: 93rpx;
+	width: 654rpx;
+	height: 68rpx;
 	display: flex;
 	flex-direction: row;
 	justify-content: flex-start;
 	align-items: center;
+	background: #F3F3F3;
+	border-radius: 34rpx;
+	padding: 0 30rpx;
+	margin: 0 auto;
+	box-sizing: border-box;
 }
 
 .rowLine {
@@ -652,4 +735,105 @@ export default {
 	margin: 10rpx auto;
 	background-color: #3b95fa;
 }
+.emptyResult{
+	width: 100%;
+	padding-top: 360rpx;
+}
+.emptyImage{
+	display: block;
+	width: 260rpx;
+	height: 260rpx;
+	margin: 0 auto;
+}
+.emptyText {
+	width: 100%;
+	font-size: 28rpx;
+	color: #666666;
+	line-height: 40rpx;
+	margin-top: 32rpx;
+	text-align: center;
+}
+.totalnum {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	width: 710rpx;
+	height: 88rpx;
+	font-size: 28rpx;
+	color: #333333;
+	margin: 0 auto;
+	border-bottom: 1rpx dashed #cccccc;
+	border-radius: 24rpx;
+	background: #ffffff;
+	padding: 0 20rpx;
+	box-sizing: border-box;
+}
+.totalnum text {
+	display: inline-block;
+	line-height: 88rpx;
+}
+.totalnums{
+	width: 510rpx;
+}
+.goadress{
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+}
+.adressbook{
+	display: inline-block;
+	padding-left: 28rpx;
+}
+.addresslist {
+	width: 710rpx;
+	border-radius: 24rpx;
+	background: #ffffff;
+	border-radius: 24rpx;
+	margin: 0 auto;
+}
+.addresslist .addressBox{
+	border: 0;
+}
+.add-receive-list {
+		margin: 20rpx;
+		background-color: #FFFFFF;
+		border-radius: 16rpx;
+		display: flex;
+		align-items: center;
+		.add-receive-single {
+			width: 353rpx;
+			margin: 30rpx 0;
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			border-right: 2rpx solid #E6E6E6;
+			.add-receive-single-image {
+				width: 34rpx;
+				height: 34rpx;
+			}
+			.add-receive-single-text {
+				padding-left: 12rpx;
+				font-size: 28rpx;
+				font-weight: 500;
+				color: #999999;
+			}
+		}
+		.add-receive-mul {
+			width: 355rpx;
+			margin: 30rpx 0;
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			.add-receive-mul-image {
+				width: 34rpx;
+				height: 34rpx;
+			}
+			.add-receive-mul-text {
+				padding-left: 12rpx;
+				font-size: 28rpx;
+				font-weight: 500;
+				color: #3B95FA;
+			}
+		}
+	}
 </style>

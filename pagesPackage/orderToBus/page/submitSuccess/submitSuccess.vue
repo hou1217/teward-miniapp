@@ -1,118 +1,41 @@
 <template>
     <view class="container">
         <view class="orderStatus">
-            <view class="orderStatusText">
-                <view style="font-size: 34rpx; color: #333333; font-weight: 500">提交成功</view>
-                <view style="font-size: 28rpx; font-weight: 400; color: #999999; margin-top: 10rpx">等待邀请人确认发货</view>
-            </view>
-            <image class="trendsImg" src="/static/pages/images/custom/submit_success.png"></image>
+					<image class="trendsImg" :src="successimage"></image>
+					<view class="orderStatusText">
+							<view class="successSubmit">提交成功 2 条</view>
+							<view class="waitsend">等待邀请人确认发货</view>
+					</view>
+					<view class="btnwraps">
+						<view class="btnd">再下一单</view>
+						<view class="btndagain">查看订单</view>
+					</view>
+            
         </view>
-        <view class="orderMes">
-            <view class="orderRow" v-if="!sendCodeAddress">
-                <view class="circleText" style="background: #3b95fa">寄</view>
-                <view class="addressMes">
-                    <view class="name ellipsis-1">{{ sendAddress.sendName + ' ' + sendAddress.sendMobile }}</view>
-                    <view class="ellipsis-2" style="margin-top: 14rpx">{{ sendAddress.sendProv + '-' + sendAddress.sendCity + '-' + sendAddress.sendCountry }}</view>
-                    <view class="ellipsis-2">{{ sendAddress.sendAddress }}</view>
-                </view>
-            </view>
-            <view class="orderRow">
-                <view class="circleText" style="background: #ff8a00">收</view>
-                <view class="addressMes">
-                    <view class="name ellipsis-1">{{ receiveAddress.receiveName + ' ' + receiveAddress.receiveMobile }}</view>
-                    <view class="ellipsis-2" style="margin-top: 14rpx">
-                        {{ receiveAddress.receiveProv + '-' + receiveAddress.receiveCity + '-' + receiveAddress.receiveCountry }}
-                    </view>
-                    <view class="ellipsis-2">{{ receiveAddress.receiveAddress }}</view>
-                </view>
-            </view>
-            <view class="remark">备注：{{ remark ? remark : '' }}</view>
-            <view class="inviteMes">
-                <view class="inviteName">
-                    <view>邀请人：</view>
-                    <!-- <view class="grayCircle"></view> -->
-                    <image class="grayCircle" :src="inviteMes.avatarUrl" />
-                    <view>{{ inviteMes.name }}</view>
-                </view>
-                <view>提交时间：{{ inviteMes.time }}</view>
-            </view>
-        </view>
+				<view class="wxcode">
+					<view class="wxcode-left">
+						<view class="wxcode-left-text1">长按二维码关注管家公众号</view>
+						<view class="wxcode-left-text2">实时物流跟踪及一键拦截</view>
+						<view class="wxcode-left-text3">www.yundadan.com</view>
+					</view>
+					<view class="wxcode-right">
+						<image :show-menu-by-longpress="true" class="qrcode-image" src="https://fscdn.zto.com/fs8/M01/B0/FF/CgRfYWMbFpaABYzFAAK9ZfTI3mE696.png"></image>
+					</view>
+				</view>
     </view>
 </template>
 
 <script>
-// pages/deployFunctions/queryOrderNum.js
-import { formatTime } from '../../../../utils/util';
-const app = getApp();
 export default {
     data() {
         return {
-            sendAddress: {
-                sendProv: '',
-                sendCity: '',
-                sendCountry: '',
-                sendAddress: '',
-                sendName: '',
-                sendMobile: ''
-            },
-
-            receiveAddress: {
-                receiveProv: '',
-                receiveCity: '',
-                receiveCountry: '',
-                receiveAddress: '',
-                receiveName: '',
-                receiveMobile: ''
-            },
-
-            remark: '',
-
-            inviteMes: {
-                name: '',
-                avatarUrl: '',
-                time: ''
-            },
-
-            sendCodeAddress: ''
-        };
+					successimage: 'https://fscdn.zto.com/fs8/M00/AE/4E/CgRfYWONpFuAN1hYAAEzpw0p7hk313.png'
+				}
     }
     /**
      * 生命周期函数--监听页面加载
      */,
-    onLoad: function (options) {
-        const orderMes = JSON.parse(decodeURIComponent(options.orderMes));
-        const inviter = options.inviter;
-        const avatarUrl = decodeURIComponent(options.avatarUrl);
-        const sendCodeAddress = parseInt(options.sendCodeAddress);
-        const { sendProvince, sendCity, sendCounty, sendAddress, sendMan, sendMobile, recProvince, recCity, recCounty, recAddress, recMan, recMobile, orderdate, remark } = {
-            ...orderMes
-        };
-        this.setData({
-            sendAddress: {
-                sendProv: sendProvince,
-                sendCity,
-                sendCountry: sendCounty,
-                sendAddress,
-                sendName: sendMan,
-                sendMobile
-            },
-            receiveAddress: {
-                receiveProv: recProvince,
-                receiveCity: recCity,
-                receiveCountry: recCounty,
-                receiveAddress: recAddress,
-                receiveName: recMan,
-                receiveMobile: recMobile
-            },
-            remark,
-            sendCodeAddress,
-            inviteMes: {
-                name: inviter,
-                avatarUrl,
-                time: formatTime(new Date(orderdate))
-            }
-        });
-    },
+    onLoad: function (options) {},
     /**
      * 生命周期函数--监听页面初次渲染完成
      */
@@ -124,119 +47,99 @@ export default {
     methods: {}
 };
 </script>
-<style>
+<style lang="scss">
+.container{
+	width: 100%;
+	padding: 20rpx;
+	box-sizing: border-box;
+}
 .orderStatus {
-    box-sizing: border-box;
-    width: 750rpx;
-    height: 215rpx;
+    width: 100%;
     background-color: #ffffff;
-    font-size: 30rpx;
-    color: #333333;
-    display: flex;
-    justify-content: space-around;
-    align-items: center;
-    padding: 36rpx;
+    padding: 16rpx 60rpx 32rpx;
+		border-radius: 24rpx;
+		box-sizing: border-box;
 }
 
 .orderStatusText {
-    width: 510rpx;
-    display: flex;
-    flex-direction: column;
-    justify-content: flex-start;
-    align-items: flex-start;
-    text-align: left;
+    width: 100%;
+		text-align: center;
+}
+.successSubmit{
+		height: 48rpx;
+		line-height: 48rpx;
+		font-size: 32rpx;
+		font-weight: bold;
+		color: #333333;
+}
+.waitsend{
+	width: 100%;
+	height: 38rpx;
+	font-size: 28rpx;
+	color: #666666;
+	line-height: 38rpx;
+	margin-top: 6rpx;
 }
 .trendsImg {
-    width: 240rpx;
-    height: 160rpx;
+	display: block;
+	width: 218rpx;
+	height: 210rpx;
+	margin: 0 auto;
 }
-
-.orderRow {
-    width: 750rpx;
-    min-height: 200rpx;
-    box-sizing: border-box;
-    border-bottom: 1rpx solid rgba(230, 230, 230, 1);
-    display: flex;
-    justify-content: flex-start;
-    align-items: center;
-    padding: 0 30rpx;
+.btnwraps {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	margin-top: 32rpx;
 }
-
-.circleText {
-    width: 36rpx;
-    height: 36rpx;
-    border-radius: 50%;
-    color: #ffffff;
-    font-size: 24rpx;
-    text-align: center;
+.btnd {
+	width: 280rpx;
+	height: 88prx;
+	border-radius: 44rpx;
+	line-height: 84rpx;
+	font-size: 32rpx;
+	color: #0659EE;
+	border: 2rpx solid #0659EE;
+	text-align: center;
 }
-.orderMes {
-    background-color: #ffffff;
-    margin-top: 40rpx;
-    border-top: 1rpx solid rgba(230, 230, 230, 1);
+.btndagain{
+	width: 280rpx;
+	height: 88prx;
+	background: #0659EE;
+	border-radius: 44rpx;
+	line-height: 88rpx;
+	font-size: 32rpx;
+	color: #ffffff;
+	text-align: center;
 }
-
-.remark {
-    box-sizing: border-box;
-    width: 750rpx;
-    height: 96rpx;
-    line-height: 95rpx;
-    font-size: 30rpx;
-    color: #333333;
-    padding: 0 30rpx;
-    border-left: 1px solid rgba(230, 230, 230, 1);
-    border-right: 1px solid rgba(230, 230, 230, 1);
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-}
-
-.inviteMes {
-    border: 1px solid rgba(230, 230, 230, 1);
-    box-sizing: border-box;
-    padding: 30rpx 30rpx;
-    height: 168rpx;
-    font-size: 30rpx;
-    color: #333333;
-}
-
-.inviteName {
-    display: flex;
-    justify-content: flex-start;
-    align-items: center;
-    margin-bottom: 14rpx;
-}
-
-.grayCircle {
-    width: 36rpx;
-    height: 36rpx;
-    border-radius: 50%;
-    background-color: #cccccc;
-    margin-right: 19rpx;
-}
-.addressMes {
-    width: 510rpx;
-    margin-left: 30rpx;
-    font-size: 30rpx;
-    color: #999999;
-}
-
-.ellipsis-1 {
-    display: -webkit-box;
-    -webkit-box-orient: vertical;
-    -webkit-line-clamp: 1;
-    overflow: hidden;
-}
-.name {
-    color: #333;
-    font-size: 28rpx;
-}
-.ellipsis-2 {
-    display: -webkit-box;
-    -webkit-box-orient: vertical;
-    -webkit-line-clamp: 1;
-    overflow: hidden;
-    word-break: break-all;
-    font-size: 24rpx;
-}
+.wxcode {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		padding: 40rpx 20rpx;
+		background-color: #ffffff;
+		margin: 20rpx 0;
+		border-radius: 24rpx;
+		.wxcode-left {
+			.wxcode-left-text1 {
+				font-size: 30rpx;
+				font-weight: 500;
+				color: #3B95FA;
+			}
+			.wxcode-left-text2 {
+				padding-top: 10rpx;
+				color: #999999;
+			}
+			.wxcode-left-text3 {
+				padding-top: 20rpx;
+				color: #999999;
+			}
+		}
+		.wxcode-right {
+			.qrcode-image {
+				width: 160rpx;
+				height: 160rpx;
+			}
+		}
+	}
 </style>

@@ -158,7 +158,7 @@ export default {
 		url = '/pagesPackage/orderWay/index?billCode=' + this.orderInfo.billCode + '&expressNo=' + this.orderInfo.expressNo + '&phone=' + (this.orderInfo.sendMobile || this.orderInfo.recMobile)
 	    // url = '/pages/index/index?billCode=' + this.orderInfo.billCode;
 	    return {
-	        title: '您好，您有一个新快递～',
+	        title: `运单号：${this.orderInfo.billCode}的物流信息`,
 	        path: url,
 	        imageUrl: '/static/images/icon_shareWaybill.png',
 	        success: function (res) {

@@ -1,0 +1,14 @@
+{
+  "enablePullDownRefresh": false,
+  "navigationBarBackgroundColor": "#FFF",
+  "navigationBarTextStyle": "black",
+  "navigationStyle": "custom",
+  "usingComponents": {
+    "zto-custom-top": "/components/zto-custom-top/zto-custom-top",
+    "excusive": "/components/excusive/excusive",
+    "func-item-group": "/pages/components/funcItemGroup/index",
+    "van-popup": "/components/popup/index",
+    "official-account": "/components/official-accounts/official-accounts",
+    "banner-list": "/pages/index/components/bannerList/bannerList"
+  }
+}

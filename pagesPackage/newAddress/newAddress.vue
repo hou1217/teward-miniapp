@@ -450,18 +450,1026 @@ export default {
         this.setData({
           regionText: address.province && address.city && address.district ? `${address.province}-${address.city}-${address.district}` : '请选择省-市-区'
         });
-      }
-    );
-  },
-  /**
-   * 生命周期函数--监听页面显示
-   */
-  onShow: function () {
-    let pages = getCurrentPages();
-    let currPage = pages[pages.length - 1];
-    if (currPage.data.receiveInfo == undefined || currPage.data.receiveInfo == '') {
-    } else {
-      this.receiveInfo = currPage.data.receiveInfo
+		console.log(this.isLogin)
+    },
+    methods: {
+        /**
+         * 图片解析
+         */
+        photoUpload: function () {
+            uni.chooseImage({
+                count: 1,
+                // 默认9
+                sizeType: ['compressed'],
+                // 可以指定是原图还是压缩图，默认二者都有
+                sourceType: ['album', 'camera'],
+
+                // 可以指定来源是相册还是相机，默认二者都有
+                success(res) {
+                    const src = res.tempFilePaths[0];
+                    uni.navigateTo({
+                        url: '/pages/components/photoUpdate/photoUpdate?src=' + src
+                    });
+                }
+            });
+        },
+
+        /**
+         * 获取微信用户收获地址
+         */
+        getWxAddress: function () {
+            var that = this; //小程序自带收货地址
+
+            uni.chooseAddress({
+                success: function (res) {
+                    let data = res;
+
+                    if (data.provinceName === '上海市' || data.provinceName === '北京市' || data.provinceName === '天津市' || data.provinceName === '重庆市') {
+                        data.provinceName = data.provinceName.substring(0, 2);
+                    }
+
+                    console.log(data); //定义地址信息
+
+                    var addressInfo = {
+                        name: data.userName,
+                        phone: data.telNumber,
+                        province: data.provinceName,
+                        city: data.cityName,
+                        district: data.countyName,
+                        address: data.detailInfo
+                    }; //setData一下地址
+
+                    that.setData({
+                        address: addressInfo,
+                        regionText: data.provinceName + '-' + data.cityName + '-' + data.countyName
+                    });
+                }
+            });
+        },
+
+        /**
+         * 监听姓名输入
+         */
+        listenName: function (e) {
+            this.setData(
+                {
+                    ['address.name']: e.detail.value,
+                    nameErrorTip: !isBlank(e.detail.value) ? null : this.nameErrorTip
+                },
+                () => {
+                    this.validateCanConfirm();
+                }
+            );
+        },
+
+        /**
+         * 监听电话输入
+         */
+        listenPhone: function (e) {
+            var tmp = e.detail.value.replace(/[^0-9-\*]/g, '');
+            this.setData(
+                {
+                    ['address.phone']: tmp,
+                    phoneErrorTip: !isBlank(tmp) ? null : this.phoneErrorTip
+                },
+                () => {
+                    this.validateCanConfirm();
+					this.setData({
+						['address.phone']: app.globalData.store.getters.grayMap && app.globalData.store.getters.grayMap.grayForPhoneSplit ? changeTel(tmp) : tmp,
+					})
+					
+                }
+            );
+        },
+
+        /**
+         * 手机/电话输入完成框失去焦点后的回调
+         */
+        onBlurPhone: function (e) {
+            var phone = e.detail.value.replace(/\D/g, '');
+            var tmp = /^[1][3-9]\d{9}$/;
+            var reg = new RegExp(tmp, 'g');
+
+            if (reg.exec(phone)) {
+                this.setData({
+                    ['address.phone']: phone
+                });
+            }
+        },
+
+        /**
+         * 选择省市区
+         */
+        getRegionData: function () {
+            this.$refs.regionRef.showRegion();
+            this.setData({
+                regionVisible: true
+            });
+        },
+
+        /**
+         * 确定省市区选择
+         */
+        confirmRegion: function () {
+            const region = this.$refs.regionRef.$data;
+            const province = region.provinceList[region.regionIndex[0]]['text'];
+            const city = region.cityList[region.regionIndex[1]]['text'];
+            const district = region.districtList[region.regionIndex[2]] ? region.districtList[region.regionIndex[2]]['text'] : '';
+            this.setData(
+                {
+                    regionText: `${province}-${city}-${district}`,
+                    ['address.province']: province,
+                    ['address.city']: city,
+                    ['address.district']: district,
+                    regionErrorTip: null
+                },
+                () => {
+                    this.$refs.regionRef.hideRegion();
+                    this.validateCanConfirm();
+                }
+            );
+        },
+
+        /**
+         * 取消省市区选择
+         */
+        cancelRegion: function () {
+            setTimeout(() => {
+                this.setData({
+                    regionVisible: false
+                });
+            }, 100);
+        },
+
+        /**
+         * 打开地图选择位置x
+         */
+        locationAddress: function () {
+            uni.chooseLocation({
+                success: (res) => {
+                    parseAddress({
+                        address: res.address
+                    })
+                        .then((res) => {
+                            const address = res.result[0].address;
+							parseAddAddress(address)
+							this.$refs.regionRef.updateRegion()
+							// this.$nextTick(() => {
+							// 	let regionErrorTip;
+							// 		this.regionErrorTip = (regionErrorTip = validateAddress(address.province, address.city, address.county)) ? `请选择正确的${regionErrorTip}信息` : null;
+							// 		this.regionText = address.province && address.city && address.county ? `${address.province}-${address.city}-${address.county}` : '请选择省-市-区'
+							// 		this.address.province = address.province
+							// 		this.address.city = address.city
+							// 		this.address.district = address.county
+							// 		this.address.address = address.detail
+							// 		this.validateCanConfirm();
+							// 		this.$forceUpdate()
+							// })
+							let regionErrorTip;
+                            this.setData(
+                                {
+                                    regionErrorTip: (regionErrorTip = validateAddress(address.province, address.city, address.county)) ? `请选择正确的${regionErrorTip}信息` : null,
+                                    regionText: address.province && address.city && address.county ? `${address.province}-${address.city}-${address.county}` : '请选择省-市-区',
+                                    ['address.province']: address.province,
+                                    ['address.city']: address.city,
+                                    ['address.district']: address.county,
+                                    ['address.address']: address.detail
+                                },
+                                () => {
+                                    this.validateCanConfirm();
+
+                                }
+                            );
+                        })
+                        .catch((err) => {
+                            uni.showToast({
+                                title: '定位失败，请重试',
+                                icon: 'none',
+                                mask: true
+                            });
+                            console.warn('智能解析失败', err);
+                        });
+                }
+            });
+        },
+
+        /**
+         * 监听详细地址输入
+         */
+        listenAddress: function (e) {
+            this.setData(
+                {
+                    ['address.address']: e.detail.value
+                },
+                () => {
+                    this.validateCanConfirm();
+                }
+            );
+        },
+
+        /**
+         * 监听智能解析输入
+         */
+        listenIntellAddress: function (e) {
+            this.setData({
+                intellAddress: e.detail.value
+            });
+        },
+
+        /**
+         * 清空智能填写
+         */
+        clearIntellAddress: function () {
+            this.setData({
+                intellAddress: ''
+            });
+			this.$forceUpdate()
+			console.log(this.intellAddress)
+        },
+
+        /**
+         * 智能解析
+         */
+        intellAnalysis: function () {
+            const reg = /[\;\；]/g;
+            let before = this.intellAddress.split(reg);
+
+            for (let i = 0; i < before.length; i++) {
+                if (isBlank(before[i])) {
+                    before.splice(i--, 1);
+                }
+            }
+
+            const param = {
+                address: before.join(';')
+            };
+            parseAddress(param)
+                .then((res) => {
+                    if (res.status) {
+                        const temp = res.result[0];
+						parseAddAddress(temp.address)
+						this.$refs.regionRef.updateRegion()
+                        let address = this.address;
+                        address.name = temp.name || address.name;
+                        address.phone = temp.phone || address.phone;
+                        address.province = temp.address && temp.address.province ? temp.address.province : address.province;
+                        address.city = temp.address && temp.address.city ? temp.address.city : address.city;
+                        address.district = temp.address && temp.address.county ? temp.address.county : address.district;
+                        address.address = temp.address && temp.address.detail ? temp.address.detail.slice(0, 50) : address.address;
+						
+                        let regionErrorTip;
+						this.setData(
+                            {
+                                nameErrorTip: isBlank(address.name) ? '请输入姓名' : null,
+                                phoneErrorTip: isBlank(address.phone) ? '请输入联系方式' : null,
+                                regionErrorTip: (regionErrorTip = validateAddress(address.province, address.city, address.district)) ? `请选择正确的${regionErrorTip}信息` : null,
+                                address: address,
+                                regionText: address.province && address.city && address.district ? `${address.province}-${address.city}-${address.district}` : '请选择省-市-区'
+                            },
+                            () => {
+                                this.validateCanConfirm();
+                            }
+                        );
+                    } else {
+                        uni.showToast({
+                            title: '智能解析失败，请重试',
+                            icon: 'none',
+                            mask: true
+                        });
+                    }
+                })
+                .catch((e) => {
+                    console.warn(`智能解析失败：${e}`);
+                });
+        },
+
+        /**
+         * 打开地址解析说明
+         */
+        openExplain: function () {
+            this.setData({
+                explainVisible: true
+            });
+        },
+
+        /**
+         * 关闭地址解析说明
+         */
+        closeExplain: function () {
+            this.setData({
+                explainVisible: false
+            });
+        },
+
+        /**
+         * 切换是否保存地址簿
+         */
+        changeSaveAddressStatus: function () {
+            // 如果是第一次填写寄件人地址，强制设置为默认寄件地址
+            if (this.mode == 1 && this.isFirst) {
+                return;
+            }
+			// 如果已经是默认寄件人，则不能取消默认状态，只能由另一个寄件人地址覆盖
+
+            // if (this.mode == 6 && this.address.isDefault) {
+            //     return;
+            // }
+
+            this.setData({
+                saveAddress: !this.saveAddress
+            });
+        },
+
+        /**
+         * 获取微信用户授权后的回调
+         */
+        getUserInfo: function (e) {
+            if (e.detail.errMsg == 'getUserInfo:fail auth deny') {
+                uni.hideLoading();
+                this.closeAuthPopup();
+                console.log('用户拒绝授权');
+                return;
+            }
+
+            let params = {
+                eventId: '00002'
+            };
+            setBuriedPoint(params);
+            login();
+            this.closeAuthPopup();
+        },
+
+        // 关闭授权弹窗
+        closeAuthPopup: function () {
+            this.setData({
+                authVisible: false
+            });
+        },
+
+        /**
+         * 确认地址信息
+         */
+        confirmAddress: function () {
+            if (!app.globalData.store.getters || !app.globalData.store.getters.userInfo) {
+                wxGetUserInfo().then((res) => {
+                    if (!res) {
+                        this.setData({
+                            authVisible: true
+                        });
+                        return;
+                    } else {
+                        miniappLogin().then((res) => {
+                            if (!res) {
+                                uni.showModal({
+                                    title: '温馨提示',
+                                    content: '登录后才可进行更多操作，请登录',
+                                    cancelText: '暂不登录',
+                                    confirmText: '立即登录',
+                                    cancelColor: '#333333',
+                                    confirmColor: '#3B95FA',
+                                    success: function (res) {
+                                        uni.hideLoading();
+
+                                        if (res.confirm) {
+                                            uni.navigateTo({
+                                                url: '/pages/authorization/authorization'
+                                            });
+                                        } else if (res.cancel) {
+                                            //
+                                        }
+                                    }
+                                });
+                                return;
+                            }
+                        });
+                    }
+                });
+            }
+
+            if (!this.validateAddressConfirm(this.address)) {
+                return;
+            }
+
+            const validateRes = validateAddress(this.address.province, this.address.city, this.address.district);
+
+            if (validateRes !== '') {
+                uni.showToast({
+                    title: `请选择正确的${validateRes}信息`,
+                    icon: 'none'
+                });
+                return;
+            }
+
+            uni.showLoading();
+
+            if (this.addressType) {
+                this.sendCodeAddress(this.addressType);
+            } else {
+                switch (this.mode) {
+                    case 1:
+                        this.mode1();
+                        break;
+
+                    case 2:
+                        this.mode2();
+                        break;
+
+                    case 3:
+                        this.mode3();
+                        break;
+
+                    case 4:
+                        this.mode4();
+                        break;
+
+                    case 5:
+                        this.mode5();
+                        break;
+
+                    case 6:
+                        this.mode6();
+                        break;
+
+                    case 7:
+                        this.mode7();
+                        break;
+
+                    case 8:
+                        this.mode8();
+                        break;
+
+                    case 9:
+                        this.mode9();
+                        break;
+					case 10:
+                        this.mode10();
+                        break;
+                    default:
+                        break;
+                }
+            }
+        },
+
+        /**
+         * 寄件码地址处理
+         */
+        sendCodeAddress(addressType) {
+            let lastPage = getCurrentPages()[getCurrentPages().length - 2];
+            console.log(this.address);
+            const { province, city, district, address, name, phone } = { ...this.address };
+
+            if (addressType === 1 || addressType === 2) {
+                lastPage.setData({
+                    hasSendAddress: true,
+                    sendAddress: {
+                        sendProv: province,
+                        sendCity: city,
+                        sendCountry: district,
+                        sendAddress: address,
+                        sendName: name,
+                        sendMobile: phone
+                    }
+                });
+            }
+
+            if (addressType === 3 || addressType === 4) {
+                lastPage.setData({
+                    hasReceiveAddress: true,
+                    receiveAddress: {
+                        receiveProv: province,
+                        receiveCity: city,
+                        receiveCountry: district,
+                        receiveAddress: address,
+                        receiveName: name,
+                        receiveMobile: phone
+                    }
+                });
+            }
+						
+						// 寄件地址多选
+						if (addressType === 5) {
+							let receive = lastPage.data.receive
+							const {index,...adressRest} = this.address
+							receive[index] = adressRest
+						    lastPage.setData({
+						        receive: receive
+						    })
+						}
+
+            uni.navigateBack({
+                delta: 1
+            });
+        },
+
+        /**
+         * 编辑寄件人
+         */
+        async mode1() {
+            let lastPage = getCurrentPages()[getCurrentPages().length - 2];
+
+            if (this.address.id) {
+                delete this.address.id;
+            }
+
+            if (this.saveAddress) {
+                const res = await this.saveSendAddress(this.isFirst ? this.saveAddress : false);
+
+                if (!res) {
+                    return;
+                }
+            }
+
+            lastPage.setData({
+                send: this.address
+            });
+            uni.setStorageSync('invitationOrderSend', this.address);
+            uni.setStorageSync('firstNewAddress', 'not');
+            uni.navigateBack({
+                delta: 1
+            });
+        },
+
+        /**
+         * 编辑订单中的编辑寄件人
+         */
+        async mode10() {
+            let lastPage = getCurrentPages()[getCurrentPages().length - 2];
+
+            if (this.address.id) {
+                delete this.address.id;
+            }
+
+            if (this.saveAddress) {
+                const res = await this.saveReceiveAddress();
+
+                if (!res) {
+                    return;
+                }
+            }
+
+            lastPage.setData({
+                ['address.recAddress']: this.address.address,
+                ['address.recCity']: this.address.city,
+                ['address.recCounty']: this.address.district,
+                ['address.recMan']: this.address.name,
+                ['address.recMobile']: app.globalData.store.getters.grayMap && app.globalData.store.getters.grayMap.grayForPhoneSplit ? changeTel(this.address.phone) : this.address.phone,
+                ['address.recProvince']: this.address.province
+            });
+            uni.navigateBack({
+                delta: 1
+            });
+        },
+/**
+         * 编辑订单中的编辑寄件人
+         */
+        async mode9() {
+            let lastPage = getCurrentPages()[getCurrentPages().length - 2];
+
+            if (this.address.id) {
+                delete this.address.id;
+            }
+
+            if (this.saveAddress) {
+                const res = await this.saveSendAddress(this.isFirst ? this.saveAddress : false);
+
+                if (!res) {
+                    return;
+                }
+            }
+
+            lastPage.setData({
+                ['address.sendAddress']: this.address.address,
+                ['address.sendCity']: this.address.city,
+                ['address.sendCounty']: this.address.district,
+                ['address.sendMan']: this.address.name,
+                ['address.sendMobile']: app.globalData.store.getters.grayMap && app.globalData.store.getters.grayMap.grayForPhoneSplit ? changeTel(this.address.phone) : this.address.phone,
+                ['address.sendProvince']: this.address.province
+            });
+            uni.setStorageSync('firstNewAddress', 'not');
+            uni.navigateBack({
+                delta: 1
+            });
+        },
+        // 清空当前信息
+        clearData() {
+            this.setData({
+                address: {}
+            });
+        },
+
+        /**
+         * 编辑收件人
+         */
+        async mode2() {
+            let lastPage = getCurrentPages()[getCurrentPages().length - 2];
+
+            if (this.address.id) {
+                delete this.address.id;
+            }
+
+            if (this.saveAddress) {
+                const res = await this.saveReceiveAddress();
+
+                if (!res) {
+                    return;
+                }
+            }
+
+            if (this.index === 'copy') {
+                let receive = lastPage.data.receive;
+                const data = { ...this.address, goodsType: '生活用品', packageCount: 1, weight: 1, remark: '' };
+
+                if (receive[0].name) {
+                    receive.push(data);
+                } else {
+                    receive = [data];
+                }
+
+                lastPage.setData({
+                    receive: receive
+                });
+				uni.setStorageSync('newOrderRecieve', receive)
+            } else {
+                let lastReceive = lastPage.data.receive;
+				lastPage.setData({
+				  ['receive[' + this.index + ']']: {
+				    ...this.address,
+				    goodsType: lastReceive.goodsType || '生活用品',
+				    packageCount: lastReceive.packageCount || 1,
+				    weight: lastReceive.weight || 1,
+				    remark: lastReceive.remark || '',
+				  }
+				})
+                // lastReceive[this.index] = {
+                //     ...this.address,
+                //     goodsType: lastReceive.goodsType || '生活用品',
+                //     packageCount: lastReceive.packageCount || 1,
+                //     weight: lastReceive.weight || 1,
+                //     remark: lastReceive.remark || ''
+                // };
+				uni.setStorageSync('newOrderRecieve', lastReceive)
+            }
+
+            uni.navigateBack({
+                delta: 1
+            });
+        },
+
+        /**
+         * 添加收件人
+         */
+        async mode3() {
+            let lastPage = getCurrentPages()[getCurrentPages().length - 2];
+            let address = this.address;
+            address.goodsType = '生活用品';
+            address.weight = 1;
+            address.packageCount = 1;
+            address.remark = ''; // 保存到收件人地址簿
+
+            if (this.saveAddress) {
+                const res = await this.saveReceiveAddress();
+
+                if (!res) {
+                    return;
+                }
+            }
+
+            let receive = lastPage.data.receive;
+            receive = this.validateNull(receive);
+            receive.push(address);
+            lastPage.setData({
+                receive: receive
+            });
+			uni.setStorageSync('newOrderRecieve', receive)
+            uni.navigateBack({
+                delta: 1
+            });
+        },
+
+        /**
+         * 新建寄件人地址簿
+         */
+        async mode4() {
+            const res = await this.saveSendAddress(this.saveAddress);
+
+            if (!res) {
+                return;
+            }
+
+            uni.navigateBack({
+                delta: 1
+            });
+        },
+
+        /**
+         * 新建收件人地址簿
+         */
+        async mode5() {
+            const res = await this.saveReceiveAddress();
+
+            if (!res) {
+                return;
+            }
+
+            uni.navigateBack({
+                delta: 1
+            });
+        },
+
+        /**
+         * 编辑寄件人地址簿
+         */
+        async mode6() {
+            const res = await this.updateSendAddress();
+
+            if (!res) {
+                return;
+            }
+
+            uni.navigateBack({
+                delta: 1
+            });
+        },
+
+        /**
+         * 编辑收件人地址簿
+         */
+        async mode7() {
+            const res = await this.updateReceiveAddress();
+
+            if (!res) {
+                return;
+            }
+
+            uni.navigateBack({
+                delta: 1
+            });
+        },
+
+        /**
+         * 智能填写编辑
+         */
+        mode8() {
+            let lastPage = getCurrentPages()[getCurrentPages().length - 2];
+			lastPage.setData({
+			  ['before[' + this.index + ']']: this.intellAddress,
+			  ['after[' + this.index + ']']: this.address
+			})
+            uni.navigateBack({
+                delta: 1
+            });
+        },
+
+        /**
+         * 保存地址到寄件人地址簿
+         */
+        saveSendAddress: async function (isDefault) {
+            const res = await addOrUpdateAddress({
+				type: 1,
+                name: this.address.name,
+				phone: isMobile(this.address.phone) ? '' : changeTel(this.address.phone),
+                mobile: isMobile(this.address.phone) ? this.address.phone : '',
+                province: this.address.province,
+                city: this.address.city,
+                country: this.address.district,
+                detail: this.address.address,
+                isdefault: isDefault ? 1 : 0,
+                isEffective: 1
+            });
+
+            if (!res.status) {
+                uni.showToast({
+                    title: res.message,
+                    icon: 'none',
+                    mask: true
+                });
+                return false;
+            }
+
+            return true;
+        },
+
+        /**
+         * 保存地址到收件人地址簿
+         */
+        saveReceiveAddress: async function () {
+            const res = await addOrUpdateAddress({
+				type: 2,
+				name: this.address.name,
+				phone: isMobile(this.address.phone) ? '' : changeTel(this.address.phone),
+				mobile: isMobile(this.address.phone) ? this.address.phone : '',
+				province: this.address.province,
+				city: this.address.city,
+				country: this.address.district,
+				detail: this.address.address,
+				isdefault: 0,
+				// isdefault: isDefault ? 1 : 0,
+                // receiveName: this.address.name,
+                // receiveMobilePhone: app.globalData.store.getters.grayMap && app.globalData.store.getters.grayMap.grayForPhoneSplit ? changeTel(this.address.phone) : this.address.phone,
+                // receiveProvince: this.address.province,
+                // receivesenderCity: this.address.city,
+                // receivsenderCountry: this.address.district,
+                // receivesenderAddr: this.address.address
+            });
+
+            if (!res.status) {
+                uni.showToast({
+                    title: res.message,
+                    icon: 'none',
+                    mask: true
+                });
+                return false;
+            }
+
+            return true;
+        },
+
+        /**
+         * 更新寄件人地址簿
+         */
+        updateSendAddress: async function () {
+            const res = await addOrUpdateAddress({
+                id: this.address.id,
+				type: 1,
+				name: this.address.name,
+				phone: isMobile(this.address.phone) ? '' : changeTel(this.address.phone),
+				mobile: isMobile(this.address.phone) ? this.address.phone : '',
+				province: this.address.province,
+				city: this.address.city,
+				country: this.address.district,
+				detail: this.address.address,
+				isdefault: this.saveAddress ? 1 : 0
+                // senderName: this.address.name,
+                // senderMobilePhone: app.globalData.store.getters.grayMap && app.globalData.store.getters.grayMap.grayForPhoneSplit ? changeTel(this.address.phone) : this.address.phone,
+                // senderProvince: this.address.province,
+                // senderCity: this.address.city,
+                // senderCountry: this.address.district,
+                // senderAddr: this.address.address,
+                // isDefault: this.saveAddress ? 1 : 0,
+                // isEffective: 1
+            });
+
+            if (!res.status) {
+                uni.showToast({
+                    title: res.message,
+                    icon: 'none',
+                    mask: true
+                });
+                return false;
+            }
+
+            return true;
+        },
+
+        /**
+         * 更新收件人地址簿
+         */
+        updateReceiveAddress: async function () {
+            const res = await addOrUpdateAddress({
+                id: this.address.id,
+				type: 2,
+				name: this.address.name,
+				phone: isMobile(this.address.phone) ? '' : changeTel(this.address.phone),
+				mobile: isMobile(this.address.phone) ? this.address.phone : '',
+				province: this.address.province,
+				city: this.address.city,
+				country: this.address.district,
+				detail: this.address.address,
+				isdefault: 0,
+                // receiveName: this.address.name,
+                // receiveMobilePhone: app.globalData.store.getters.grayMap && app.globalData.store.getters.grayMap.grayForPhoneSplit ? changeTel(this.address.phone) : this.address.phone,
+                // receiveProvince: this.address.province,
+                // receivesenderCity: this.address.city,
+                // receivsenderCountry: this.address.district,
+                // receivesenderAddr: this.address.address
+            });
+
+            if (!res.status) {
+                uni.showToast({
+                    title: res.message,
+                    icon: 'none',
+                    mask: true
+                });
+                return false;
+            }
+
+            return true;
+        },
+
+        /**
+         * 提交时校验地址信息
+         */
+        validateAddressConfirm: function (address) {
+            if (isBlank(address.name)) {
+                uni.showToast({
+                    title: '姓名不能为空',
+                    icon: 'none',
+                    mask: true
+                });
+                return false;
+            }
+
+            if (isBlank(address.phone)) {
+                uni.showToast({
+                    title: '联系电话不能为空',
+                    icon: 'none',
+                    mask: true
+                });
+                return false;
+            }
+
+            if (isBlank(address.province) || isBlank(address.city) || isBlank(address.district)) {
+                uni.showToast({
+                    title: '省市区信息不完整',
+                    icon: 'none',
+                    mask: true
+                });
+                return false;
+            }
+
+            if (isBlank(address.address)) {
+                uni.showToast({
+                    title: '详细地址不能为空',
+                    icon: 'none',
+                    mask: true
+                });
+                return false;
+            }
+
+            if (!isMobileOrTel(address.phone)) {
+                uni.showToast({
+                    title: '联系电话格式有误',
+                    icon: 'none',
+                    mask: true
+                });
+                return false;
+            }
+
+            if (address.address.length < 4 || address.address.length > 50) {
+                console.log(address.address.length);
+                uni.showToast({
+                    title: '详细地址必须在4-50个汉字之间',
+                    icon: 'none',
+                    mask: true
+                });
+                return false;
+            }
+
+            return true;
+        },
+
+        /**
+         * 输入时动态校验
+         */
+        validateAddress: function (address) {
+            if (isBlank(address.name)) {
+                return false;
+            }
+
+            if (isBlank(address.phone)) {
+                return false;
+            }
+
+            if (isBlank(address.province) || isBlank(address.city) || isBlank(address.district)) {
+                return false;
+            }
+
+            if (isBlank(address.address)) {
+                return false;
+            }
+
+            return true;
+        },
+
+        /**
+         * 校验是否可以确认
+         */
+        validateCanConfirm: function () {
+			this.$forceUpdate()
+            if (this.validateAddress(this.address)) {
+                this.setData({
+                    canConfirm: true
+                });
+            } else {
+                this.setData({
+                    canConfirm: false
+                });
+            }
+        },
+
+        validateNull: function (receive) {
+            for (let i = 0; i < receive.length; i++) {
+                const flag = this.validateAddress(receive[i]);
+
+                if (!flag) {
+                    receive.splice(i--, 1);
+                }
+            }
+
+            return receive;
+        },
+
+        touchmove: function () {}
     }
     if (currPage.data.regionText == undefined || currPage.data.regionText == '') {
     } else {

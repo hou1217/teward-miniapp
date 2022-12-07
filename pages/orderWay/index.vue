@@ -45,7 +45,7 @@ export default {
 
         let url = '/pages/index/index?billCode=' + this.billCode + '&isShareAgain=true' + '&token=' + getToken();
         return {
-            title: '您好，您有一个新快递～',
+            title: `运单号：${this.billCode}的物流信息`,
             path: url,
             imageUrl: '/static/images/icon_shareWaybill.png',
             success: function (res) {
