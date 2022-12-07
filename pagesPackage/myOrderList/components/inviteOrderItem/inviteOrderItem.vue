@@ -1,6 +1,7 @@
 <template>
   <view class="record-item">
-    <view class="name">
+    <view class="name"
+          @tap.stop="orderDetail(item)">
       <view class="topView">
         <view class="createTime">提交时间：<span v-if="item.createTime">{{ item.createTime | dateFormatter('MM-DD HH:mm:ss') }}</span></view>
         <view class="head">
@@ -29,7 +30,7 @@
                      src="https://fscdn.zto.com/fs21/M02/19/E5/CgRRhGOOkdqAFIbPAAADrI_xIj0842.png"></image>
             </view>
           </view>
-          <view class="status">运输中</view>
+          <view class="status">{{item.statusRemark}}</view>
         </view>
         <view class="address">
           <view class="send">
@@ -82,24 +83,8 @@ export default {
         uni.setStorageSync('clipboardSuccess', true)
       })
     },
-    clearData(item) {
-      this.$report2('in_re_inv_del')
-      this.$emit('clearData', item)
-    },
-    goOrder(item) {
-      this.$report2('in_re_inv_order')
-      this.$emit('goOrder', item)
-    },
-    skanDetailOrder(item) {
-      let bills = 'in_re_inv_bill'
-      if (Number(this.index) === 1) {
-        bills = 'in_re_inved_bill'
-      }
-      this.$report2(bills)
-      const orderCode = item.orderCode || ''
-      uni.navigateTo({
-        url: `${this.$urls.LOGISTIC_DETAIL}?id=&orderCode=${orderCode}`
-      })
+    orderDetail(item) {
+      this.$emit('orderDetail', item)
     }
   }
 }

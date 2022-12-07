@@ -10,7 +10,7 @@
           <view class="submitSuccessText"
                 v-if="orderState === '1'">订单已被取消</view>
           <view class="submitSuccessText"
-                v-if="orderState === '0' || !orderState">提交成功
+                v-if="orderState === '0' || !orderState">提交成功<span v-if="order.length">&nbsp;{{''}}{{order.length}}&nbsp;{{''}}</span>条
           </view>
           <view class="submitSuccessPrompt"
                 v-if="orderState === '0' || !orderState">请等待邀请人确认发货</view>
@@ -41,66 +41,6 @@
         </view>
       </view>
     </view>
-    <!-- <view class="order_submit">
-      <view class="order_submit_head1">
-        <view class="submitSuccessText"
-              v-if="orderState === '1'">订单已被取消</view>
-        <view class="submitSuccessText"
-              v-if="orderState === '0' || !orderState">提交成功</view>
-        <view class="submitSuccessPrompt"
-              v-if="orderState === '0' || !orderState">请等待邀请人确认发货</view>
-      </view>
-      <view class="order_submit_head2">
-        <image src="/static/images/print_success.png"></image>
-      </view>
-    </view>
-    <view class="wxcode">
-      <view class="wxcode-left">
-        <view class="wxcode-left-text1">长按二维码关注管家公众号</view>
-        <view class="wxcode-left-text2">实时物流跟踪及一键拦截</view>
-        <view class="wxcode-left-text3">www.yundadan.com</view>
-      </view>
-      <view class="wxcode-right">
-        <image :show-menu-by-longpress="true"
-               class="qrcode-image"
-               src="https://fscdn.zto.com/fs8/M01/B0/FF/CgRfYWMbFpaABYzFAAK9ZfTI3mE696.png"></image>
-      </view>
-    </view>
-    <view class="collectConBox">
-      <view class="collectCon">
-        <view class="collectIco">收</view>
-        <view class="collectText">
-          <view class="collectName">{{ order.buyerName }} {{ order.buyerMobile || order.buyerPhone || '无' }}</view>
-          <view class="collectProvince">{{ order.buyerProvince }} {{ order.buyerCity }} {{ order.buyerCountry }}</view>
-          <view class="collectProvince">{{ order.buyerAddress }}</view>
-        </view>
-      </view>
-      <view class="shopListBox"
-            v-for="(item, index) in orderLines"
-            :key="index">
-        <image :src="item.productImage ? item.productImage : '/static/pages/images/noneImage.jpg'"
-               class="shopImage"></image>
-
-        <view class="shopConBox">
-          <view class="shopName">{{ item.productDescription }}</view>
-          <view class="shopCon">
-            <view class="shopCount">数量： {{ item.quantity || 1 }}</view>
-            <view class="shopPrice">价格： ￥{{ item.price || 0 }}</view>
-          </view>
-        </view>
-      </view>
-
-      <view class="remark">备注： {{ order.buyerMessage || '无' }}</view>
-
-      <view class="invitationPerson">
-        <view>邀请人：</view>
-        <image :src="shevles.wechatSellerPhoto"
-               class="personIco"></image>
-        <view class="personName">{{ shevles.wechatSellerNick }}</view>
-      </view>
-
-      <view class="createTime">提交时间： {{ createDate }}</view>
-    </view> -->
   </view>
 </template>
 
@@ -110,16 +50,7 @@ export default {
   data() {
     return {
       orderLines: [],
-      order: {
-        buyerName: '',
-        buyerMobile: '',
-        buyerPhone: '',
-        buyerProvince: '',
-        buyerCity: '',
-        buyerCountry: '',
-        buyerAddress: '',
-        buyerMessage: ''
-      },
+      order: [],
       shevles: {
         wechatSellerPhoto: '',
         wechatSellerNick: ''

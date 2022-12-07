@@ -36,14 +36,13 @@
             <invite-order-item ref="inviteOrderItem"
                                :index="currentIndex"
                                :item="item"
-                               @clearData="clearData"
-                               @goOrder="goOrder"></invite-order-item>
+                               @orderDetail="orderDetail"></invite-order-item>
           </block>
         </view>
       </view>
       <view class="tab_list"
             v-else>
-        <list-empty emptyText="暂无邀请记录"></list-empty>
+        <zto-list-empty emptyText="暂无记录"></zto-list-empty>
       </view>
     </mescroll-uni>
     <!-- <view class="page-empty-loading"
@@ -60,7 +59,7 @@
 import dayjs from 'dayjs'
 import inviteOrderItem from './components/inviteOrderItem/inviteOrderItem'
 import { debounce } from '@/utils/util'
-// import { selectOrderList } from '@/utils/service';
+import { bbkOrderList, sendCodeOrderList } from '@/utils/service';
 export default {
   components: {
     inviteOrderItem
@@ -85,6 +84,9 @@ export default {
           // 回到顶部按钮,需配置src才显示
           bottom: 200, // 到底部的距离
           safearea: false
+        },
+        empty: {
+          use: false, // 是否启用
         }
       },
       downOptions: {
@@ -195,342 +197,99 @@ export default {
     },
     // 待发货的接口
     listMySendOrderInterFace() {
+      const params = { pageNumber: this.pageNum, pageSize: this.pageSize, sendFlag: false }
+      if (this.options.from === 'invite') {
+        bbkOrderList(params)
+          .then(res => {
+            this.inviteList(res, 'unDeliver')
+          }).catch(err => {
+            this.isLoading = false
+            this.mescroll.endByPage(0, 0)
+          })
+      } else if (this.options.from === 'setcode') {
+        sendCodeOrderList(params)
+          .then(res => {
+            this.inviteList(res, 'unDeliver')
+          }).catch(err => {
+            this.isLoading = false
+            this.mescroll.endByPage(0, 0)
+          })
+      }
+    },
+    // 已发货接口
+    listMyReceiveOrder() {
+      const params = { pageNumber: this.pageNum, pageSize: this.pageSize, sendFlag: true }
+      if (this.options.from === 'invite') {
+        bbkOrderList(params)
+          .then(res => {
+            this.inviteList(res, 'deliver')
+          }).catch(err => {
+            this.isLoading = false
+            this.mescroll.endByPage(0, 0)
+          })
+      } else if (this.options.from === 'setcode') {
+        sendCodeOrderList(params)
+          .then(res => {
+            this.inviteList(res, 'deliver')
+          }).catch(err => {
+            this.isLoading = false
+            this.mescroll.endByPage(0, 0)
+          })
+      }
+    },
+    inviteList(res, type) {
       let content = this.listData.myInviteList
       if (this.pageNum === 1) {
         content = []
       }
-      const items = [{
-        createTime: '2022-12-05 15:49:59',
-        senderCity: '长沙市',
-        senderName: '张三三似懂非懂短发短发短发',
-        receiverCity: '上海市',
-        receiverName: '张思锐说到底是的复古风格让他',
-        invitePerson: '张希哈收到大大方方的复古风格复古风格',
-        type: 'unDeliver'
-      }, {
-        createTime: '2022-12-05 15:49:59',
-        senderCity: '长沙市1',
-        senderName: '张三三',
-        receiverCity: '上海市',
-        receiverName: '张思锐',
-        invitePerson: '张希哈',
-        type: 'unDeliver'
-      }, {
-        createTime: '2022-12-05 15:49:59',
-        senderCity: '长沙市2',
-        senderName: '张三三',
-        receiverCity: '上海市',
-        receiverName: '张思锐',
-        invitePerson: '张希哈',
-        type: 'unDeliver'
-      }, {
-        createTime: '2022-12-05 15:49:59',
-        senderCity: '长沙市3',
-        senderName: '张三三',
-        receiverCity: '上海市',
-        receiverName: '张思锐',
-        invitePerson: '张希哈',
-        type: 'unDeliver'
-      }, {
-        createTime: '2022-12-05 15:49:59',
-        senderCity: '长沙市4',
-        senderName: '张三三',
-        receiverCity: '上海市',
-        receiverName: '张思锐',
-        invitePerson: '张希哈',
-        type: 'unDeliver'
-      }]
-      setTimeout(() => {
-        const myInviteList = content.concat(items)
-        this.listData = {
-          ...this.listData,
-          myInviteList
+      let inviteOrders = res.inviteOrders && Array.isArray(res.inviteOrders) ? res.inviteOrders : []
+      inviteOrders = inviteOrders.map(item => {
+        if (item.orderDate) {
+          item.createTime = dayjs(item.orderDate).format(
+            'MM-DD HH:mm:ss'
+          )
         }
-        // console.log('---myInviteList:', this.listData.myInviteList)
-        this.totalCount = 100
-        this.totalPage = 20
+        // let status = ''
+        // switch (item.status) {
+        //   case 0:
+        //     break
+        //   case 10:
+        //     status = '待下单'
+        //     break
+        //   case 20:
+        //     status = '已下单'
+        //     break
+        //   case 40:
+        //     status = '已删除'
+        //     break
+        // }
+        const senderCity = item.sendCity
+        const senderName = item.sendMan
+        const receiverCity = item.recCity
+        const receiverName = item.recMan
+        const invitePerson = item.buyerNickName
+        const wChatPhoto = item.wChatPhoto
+        return { ...item, senderCity, senderName, receiverCity, receiverName, invitePerson, wChatPhoto, type }
+      })
+      setTimeout(() => {
+        this.listData.myInviteList = content.concat(inviteOrders)
+        this.totalCount = res.totalCount
+        this.totalPage = res.totalPage
         if (this.currentIndex === 0) {
-          this.mescroll.endByPage(items.length, 20)
+          this.mescroll.endByPage(inviteOrders.length, res.totalPage)
           this.isLoading = false
         }
       }, 500)
-
-      // api
-      //   .listMySendOrder({
-      //     data: { pageIndex: this.pageNum, pageSize: this.pageSize }
-      //   })
-      //   .then(res => {
-      // let content = this.listData.myInviteList
-      // if (this.pageNum === 1) {
-      //   content = []
-      // }
-      // let items = res.items
-      // items = items.map(item => {
-      //   if (item.createDate) {
-      //     item.createDate = dayjs(item.createDate).format(
-      //       'YYYY/MM/DD HH:mm'
-      //     )
-      //   }
-      //   if (item.updateDate) {
-      //     item.updateDate = dayjs(item.updateDate).format(
-      //       'YYYY/MM/DD HH:mm'
-      //     )
-      //   }
-      //   let statusStr = ''
-      //   switch (item.status) {
-      //     case 0:
-      //       break
-      //     case 10:
-      //       statusStr = '待下单'
-      //       break
-      //     case 20:
-      //       statusStr = '已下单'
-      //       break
-      //     case 40:
-      //       statusStr = '已删除'
-      //       break
-      //   }
-      //   const receiveMobile = item.receivePhone ? desTel(item.receivePhone) : ''
-      //   const receiveConnectName = item.receiveName ? desHideName(item.receiveName) : ''
-      //   return { ...item, receiveMobile, receiveConnectName, statusStr }
-      // })
-      // setTimeout(() => {
-      // this.listData.myInviteList = content.concat(items)
-      // this.totalCount = res.totalCount
-      // this.totalPage = res.totalPage
-      // if (this.currentIndex === 0) {
-      //   this.mescroll.endByPage(res.items.length, res.totalPage)
-      //   this.isLoading = false
-      // }
-      // }, 500)
-      // eslint-disable-next-line handle-callback-err
-      // }).catch(err => {
-      //   this.isLoading = false
-      //   this.mescroll.endByPage(0, 0)
-      // })
     },
-    // 已发货接口
-    listMyReceiveOrder() {
-      let content = this.listData.listInviteMy
-      if (this.pageNum === 1) {
-        content = []
-      }
-      const items = [{
-        createTime: '2022-12-05 15:49:59',
-        senderCity: '长沙市',
-        senderName: '张三三',
-        billCode: '1234444555',
-        receiverCity: '上海市',
-        receiverName: '张思锐',
-        invitePerson: '张希哈',
-        type: 'deliver'
-      }, {
-        createTime: '2022-12-05 15:49:59',
-        senderCity: '长沙市1',
-        senderName: '张三三',
-        billCode: '1234444555',
-        receiverCity: '上海市',
-        receiverName: '张思锐',
-        invitePerson: '张希哈',
-        type: 'deliver'
-      }, {
-        createTime: '2022-12-05 15:49:59',
-        senderCity: '长沙市2',
-        senderName: '张三三',
-        receiverCity: '上海市',
-        billCode: '1234444555',
-        receiverName: '张思锐',
-        invitePerson: '张希哈',
-        type: 'deliver'
-      }, {
-        createTime: '2022-12-05 15:49:59',
-        senderCity: '长沙市3',
-        senderName: '张三三',
-        receiverCity: '上海市',
-        billCode: '1234444555',
-        receiverName: '张思锐',
-        invitePerson: '张希哈',
-        type: 'deliver'
-      }, {
-        createTime: '2022-12-05 15:49:59',
-        senderCity: '长沙市4',
-        senderName: '张三三',
-        receiverCity: '上海市',
-        billCode: '1234444555',
-        receiverName: '张思锐',
-        invitePerson: '张希哈',
-        type: 'deliver'
-      }]
-      setTimeout(() => {
-        const listInviteMy = content.concat(items)
-        this.listData = {
-          ...this.listData,
-          listInviteMy
-        }
-        // console.log('---listInviteMy:', this.listData.listInviteMy)
-        // console.log('---currentIndex:', this.currentIndex)
-        this.totalPage = 20
-        if (this.currentIndex === 1) {
-          this.mescroll.endByPage(items.length, 20)
-          this.isLoading = false
-        }
-      }, 500)
-
-
-      // api
-      //   .listMyReceiveOrder({
-      //     data: { pageIndex: this.pageNum, pageSize: this.pageSize }
-      //   })
-      //   .then(res => {
-      // let content = this.listData.listInviteMy
-      // if (this.pageNum === 1) {
-      //   content = []
-      // }
-      // let items = res.items
-      // items = items.map(item => {
-      //   if (item.createDate) {
-      //     item.createDate = dayjs(item.createDate).format(
-      //       'YYYY/MM/DD HH:mm:ss'
-      //     )
-      //   }
-      //   if (item.updateDate) {
-      //     item.updateDate = dayjs(item.updateDate).format(
-      //       'YYYY/MM/DD HH:mm:ss'
-      //     )
-      //   }
-      //   let statusStr = ''
-      //   switch (item.status) {
-      //     case 0:
-      //       break
-      //     case 10:
-      //       statusStr = '待下单'
-      //       break
-      //     case 20:
-      //       statusStr = '已下单'
-      //       break
-      //     case 40:
-      //       statusStr = '已删除'
-      //       break
-      //   }
-      //   const sendMobile = item.sendPhone
-      //   const sendConnectName = item.sendName
-
-      //   const pathUrl = `${this.$urls.SEND_INVITE_TOME}?inviteId=${item.inviteId}&sendName=${item.sendName}&storeId=${item.storeId}`
-      //   return { ...item, sendMobile, sendConnectName, pathUrl, statusStr }
-      // })
-      // setTimeout(() => {
-      // this.listData.listInviteMy = content.concat(items)
-      // this.receiveTotalCount = res.totalCount
-      // if (this.currentIndex === 1) {
-      //   this.mescroll.endByPage(res.items.length, res.totalPage)
-      //   this.isLoading = false
-      // }
-      // }, 500)
-      // eslint-disable-next-line handle-callback-err
-      // }).catch(err => {
-      //   this.isLoading = false
-      //   this.mescroll.endByPage(0, 0)
-      // })
-    },
-    // clearData(item) {
-    //   if (!item.storeId) {
-    //     return
-    //   }
-    //   this.deleteItem = item
-    //   this.$refs.deleteItemOut.open()
-    // },
-    // concel() {
-    //   this.deleteItem = {}
-    //   this.$refs.deleteItemOut.close()
-    // },
-    // async confirm() {
-    //   const storeId = this.deleteItem.storeId
-    //   const storeStatus = await this.removeStore(storeId)
-    //   if (storeStatus) {
-    //     this.handleDelete(storeId)
-    //   }
-    // },
-    // removeStore(storeId) {
-    //   this.$showLoading({
-    //     title: '加载中',
-    //     mask: true
-    //   })
-    //   return new Promise((resolve) => {
-    //     api.removeStoreOrder({ data: { storeId } }).then(res => {
-    //       this.$hideLoading()
-    //       showTip('删除成功')
-    //       resolve(true)
-    //     }).catch(() => {
-    //       this.$hideLoading()
-    //       showTip('删除失败')
-    //       resolve(false)
-    //     })
-    //   })
-    // },
-    // handleDelete(storeId) {
-    //   const myInviteList = this.listData.myInviteList
-    //   const index = myInviteList.findIndex((item) => item.storeId === storeId)
-    //   if (index !== -1) {
-    //     myInviteList.splice(index, 1)
-    //     this.totalCount = this.totalCount - 1
-    //   }
-    //   // 当前列表数量 < 每页加载数量 && 列表总页数 > 1,下拉刷新,加载列表,避免删完一页刷新出第二页
-    //   if (myInviteList.length < this.pageSize && this.totalPage > 1) {
-    //     this.mescroll.triggerDownScroll()
-    //   }
-    // },
-    // goOrder(item) {
-    //   this.placeTheOrder(item)
-    // },
-    // 去下单
-    // placeTheOrder(item) {
-    //   Object.assign(this, {
-    //     newReceiver: {
-    //       contactName: item.receiveName,
-    //       phoneNumber: item.receivePhone,
-    //       mobile: item.receivePhone,
-    //       phone: item.receivePhone,
-    //       province: item.receiveProvince,
-    //       city: item.receiveCity,
-    //       district: item.receiveDistrict,
-    //       address: item.receiveAddress,
-    //       objectInfo: getInitialObjectInfo()
-    //     },
-    //     newSender: {
-    //       contactName: item.sendName,
-    //       phoneNumber: item.sendPhone,
-    //       province: item.sendProvince,
-    //       city: item.sendCity,
-    //       district: item.sendDistrict,
-    //       address: item.sendAddress,
-    //       mobile: item.sendPhone,
-    //       phone: item.sendPhone
-    //     }
-    //   })
-
-    //   const sAObj = {
-    //     sender: this.newSender,
-    //     receiver: [this.newReceiver]
-    //   }
-
-    //   this.SET_SAOBJ(sAObj)
-    //   this.SET_INVITE_STPREID(item.storeId)
-    //   uni.navigateTo({
-    //     url: this.$urls.SEND_APPOINT
-    //   })
-    // },
     // 无数据时 展现 邀请下单按钮 点击 跳转邀请下单
     emptyclick() {
-      // uni.navigateTo({
-      //   url: this.$urls.SEND_INVITE
-      // })
+
+    },
+    orderDetail(item) {
+      uni.navigateTo({
+        url: `${this.$urls.INVITE_ORDER_DEATIL}?from=${options.from ? options.from : ''}&&orderCode=${item.tid ? item.tid : ''}&billCode=${item.billCode ? item.billCode : ''}`
+      })
     }
-    // addBlackList() {
-    //   this.$report2('in_re_inv_btn')
-    //   uni.navigateTo({
-    //     url: this.$urls.SEND_INVITE
-    //   })
-    // }
   }
 }
 </script>

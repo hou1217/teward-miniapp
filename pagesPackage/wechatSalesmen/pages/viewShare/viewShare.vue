@@ -80,7 +80,7 @@ import vanPopup from '../../../../components/popup/index';
 import shopList from '../../../components/shopList/shopList';
 import receiverInfo from '../../../components/receiverInfo/receiverInfo';
 import sendFooterSubmit from '../../../components/sendFooterSubmit/sendFooterSubmit';
-import { bbk_addOrder, wxGetUserInfo, wxLogin, miniappLogin, login, setBuriedPoint } from '../../../../utils/service.js';
+import { bbkAddOrder, wxGetUserInfo, wxLogin, miniappLogin, login, setBuriedPoint } from '../../../../utils/service.js';
 import regeneratorRuntime from '../../../../libs/regenerator';
 import { dto } from '../../../../utils/userDto';
 import { isAllFull } from '@/utils/validateInfo';
@@ -400,7 +400,7 @@ export default {
      */
     myOrders() {
       uni.navigateTo({
-        url: this.$urls.MY_ORDER_LIST
+        url: `${this.$urls.MY_ORDER_LIST}?from=invite`
       })
     },
 
@@ -411,7 +411,8 @@ export default {
       // 校验收件人信息
       const receive = this.receive;
       for (let i = 0; i < receive.length; i++) {
-        if (!isAllFull(receive)) {
+        const obj = receive[i]
+        if (!isAllFull(obj)) {
           return false;
         }
       }
@@ -423,12 +424,13 @@ export default {
      */
     async orderFuncSure() {
       const that = this;
-      const recList = that.receive[0];
-      const list = that.list;
-      const addList = that.addList;
+      // const recList = that.receive;
+      // const list = that.list;
+      // const addList = that.addList;
       let array = [];
-      let orderLines = [];
+      // let orderLines = [];
       const isFull = this.validateOrderInfo()
+      console.log('---isFull:', isFull)
       if (!isFull) {
         uni.showModal({
           title: '提示',
@@ -439,34 +441,16 @@ export default {
         });
         return;
       }
-
-      // let order = {
-      //   shevlesCode: that.shevlesCode,
-      //   buyerOpenId: dto.getUserDto.openid,
-      //   buyerName: recList.name,
-      //   buyerProvince: recList.province,
-      //   buyerCity: recList.city,
-      //   buyerCountry: recList.district.length === 0 ? ' ' : recList.district,
-      //   buyerAddress: recList.address,
-      //   buyerMobile: recList.phone,
-      //   sellerMessage: recList.remark,
-      //   receiveNickName: that.wxUser.nickName,
-      //   receiveHeadPic: that.wxUser.avatarUrl
-      // };
-
       let orders = this.receive.map((item) => {
         return {
-          shevlesCode: that.shevlesCode,
-          buyerOpenId: dto.getUserDto.openid,
           buyerName: item.name,
           buyerProvince: item.province,
           buyerCity: item.city,
           buyerCountry: item.district.length === 0 ? ' ' : item.district,
           buyerAddress: item.address,
           buyerMobile: item.phone,
-          sellerMessage: item.remark,
-          receiveNickName: that.wxUser.nickName,
-          receiveHeadPic: that.wxUser.avatarUrl
+          buyerPhone: item.phone,
+          buyerMessage: item.remark,
         }
       })
 
@@ -486,42 +470,21 @@ export default {
         }
       }
 
-      // for (let i = 0; i < that.addList.length; i++) {
-      //   const temp = that.addList[i];
-
-      //   if (!temp.name) {
-      //     uni.showModal({
-      //       title: '提示',
-      //       content: '添加的商品名称不能为空',
-      //       showCancel: false,
-      //       cancelColor: '#333333',
-      //       confirmColor: '#3B95FA'
-      //     });
-      //     return;
-      //   }
-
-      //   array.push({
-      //     productName: temp.name,
-      //     status: 2,
-      //     productDescription: temp.name,
-      //     price: 0,
-      //     quantity: temp.num
-      //   });
-      // }
-
       const param = {
-        order: JSON.stringify(orders),
-        orderLines: JSON.stringify(array)
+        recieveInfosList: JSON.stringify(orders),
+        goodsList: JSON.stringify(array),
+        receiveNickName: that.wxUser.nickName,
+        receiveHeadPic: that.wxUser.avatarUrl,
+        buyerOpenId: dto.getUserDto.openid,
+        shevlesCode: that.shevlesCode,
       };
-      const res = await bbk_addOrder(param);
+      const res = await bbkAddOrder(param);
       console.log('12313', res);
 
       try {
         if (res.status) {
           uni.redirectTo({
-            url: `/pagesPackage/wechatSalesmen/pages/orderSuccess/orderSuccess?from=${this.pageName}&orderLines=${encodeURIComponent(
-              JSON.stringify(res.result.orderLines)
-            )}&order=${encodeURIComponent(JSON.stringify(res.result.order))}&shevles=${encodeURIComponent(JSON.stringify(res.result.shevles))}`
+            url: `/pagesPackage/wechatSalesmen/pages/orderSuccess/orderSuccess?from=${this.pageName}&order=${encodeURIComponent(JSON.stringify(res.result.inviteOrders))}&shevles=${encodeURIComponent(JSON.stringify(that.shevlesCode))}`
           });
         }
       } catch (e) {
