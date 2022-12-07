@@ -98,7 +98,11 @@ var components
 try {
   components = {
     region: function() {
+<<<<<<< HEAD
       return Promise.all(/*! import() | components/region/region */[__webpack_require__.e("common/vendor"), __webpack_require__.e("components/region/region")]).then(__webpack_require__.bind(null, /*! @/components/region/region.vue */ 1004))
+=======
+      return __webpack_require__.e(/*! import() | components/region/region */ "components/region/region").then(__webpack_require__.bind(null, /*! @/components/region/region.vue */ 969))
+>>>>>>> 55c1e08 (fix: 寄件码修海)
     }
   }
 } catch (e) {
@@ -221,7 +225,11 @@ __webpack_require__.r(__webpack_exports__);
 
 
 var _service = __webpack_require__(/*! ../../../utils/service */ 9);
+<<<<<<< HEAD
 var _regenerator2 = _interopRequireDefault(__webpack_require__(/*! ../../../libs/regenerator */ 13));function _interopRequireDefault(obj) {return obj && obj.__esModule ? obj : { default: obj };}function asyncGeneratorStep(gen, resolve, reject, _next, _throw, key, arg) {try {var info = gen[key](arg);var value = info.value;} catch (error) {reject(error);return;}if (info.done) {resolve(value);} else {Promise.resolve(value).then(_next, _throw);}}function _asyncToGenerator(fn) {return function () {var self = this,args = arguments;return new Promise(function (resolve, reject) {var gen = fn.apply(self, args);function _next(value) {asyncGeneratorStep(gen, resolve, reject, _next, _throw, "next", value);}function _throw(err) {asyncGeneratorStep(gen, resolve, reject, _next, _throw, "throw", err);}_next(undefined);});};}var region = function region() {Promise.all(/*! require.ensure | components/region/region */[__webpack_require__.e("common/vendor"), __webpack_require__.e("components/region/region")]).then((function () {return resolve(__webpack_require__(/*! ../../../components/region/region */ 1004));}).bind(null, __webpack_require__)).catch(__webpack_require__.oe);};var intell = function intell() {__webpack_require__.e(/*! require.ensure | pages/components/intellAnalysis/intellAnalysis */ "pages/components/intellAnalysis/intellAnalysis").then((function () {return resolve(__webpack_require__(/*! ../../components/intellAnalysis/intellAnalysis */ 1018));}).bind(null, __webpack_require__)).catch(__webpack_require__.oe);};
+=======
+var _regenerator2 = _interopRequireDefault(__webpack_require__(/*! ../../../libs/regenerator */ 13));function _interopRequireDefault(obj) {return obj && obj.__esModule ? obj : { default: obj };}function asyncGeneratorStep(gen, resolve, reject, _next, _throw, key, arg) {try {var info = gen[key](arg);var value = info.value;} catch (error) {reject(error);return;}if (info.done) {resolve(value);} else {Promise.resolve(value).then(_next, _throw);}}function _asyncToGenerator(fn) {return function () {var self = this,args = arguments;return new Promise(function (resolve, reject) {var gen = fn.apply(self, args);function _next(value) {asyncGeneratorStep(gen, resolve, reject, _next, _throw, "next", value);}function _throw(err) {asyncGeneratorStep(gen, resolve, reject, _next, _throw, "throw", err);}_next(undefined);});};}var region = function region() {__webpack_require__.e(/*! require.ensure | components/region/region */ "components/region/region").then((function () {return resolve(__webpack_require__(/*! ../../../components/region/region */ 969));}).bind(null, __webpack_require__)).catch(__webpack_require__.oe);};var intell = function intell() {__webpack_require__.e(/*! require.ensure | pages/components/intellAnalysis/intellAnalysis */ "pages/components/intellAnalysis/intellAnalysis").then((function () {return resolve(__webpack_require__(/*! ../../components/intellAnalysis/intellAnalysis */ 983));}).bind(null, __webpack_require__)).catch(__webpack_require__.oe);};
+>>>>>>> 55c1e08 (fix: 寄件码修海)
 
 var utils = __webpack_require__(/*! ../../../utils/util */ 42);
 

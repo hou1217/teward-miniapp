@@ -98,7 +98,7 @@ var components
 try {
   components = {
     regionPicker: function() {
-      return Promise.all(/*! import() | components/region-picker/region-picker */[__webpack_require__.e("common/vendor"), __webpack_require__.e("components/region-picker/region-picker")]).then(__webpack_require__.bind(null, /*! @/components/region-picker/region-picker.vue */ 934))
+      return Promise.all(/*! import() | components/region-picker/region-picker */[__webpack_require__.e("common/vendor"), __webpack_require__.e("components/region-picker/region-picker")]).then(__webpack_require__.bind(null, /*! @/components/region-picker/region-picker.vue */ 942))
     }
   }
 } catch (e) {

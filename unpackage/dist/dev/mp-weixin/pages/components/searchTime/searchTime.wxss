@@ -24,6 +24,39 @@
 /* 垂直间距 */
 /* 透明度 */
 /* 文章场景相关 */
+.shop-info.data-v-7958e38f {
+  display: flex;
+  align-items: flex-start;
+  padding: 8rpx;
+}
+.shop-info .shop-icon.data-v-7958e38f {
+  width: 32rpx;
+  height: 32rpx;
+  margin-top: 4rpx;
+}
+.shop-info .shop-detail.data-v-7958e38f {
+  padding-left: 8rpx;
+}
+.shop-header.data-v-7958e38f {
+  display: flex;
+  align-items: center;
+  padding-bottom: 30rpx;
+}
+.shop-header .text.data-v-7958e38f {
+  margin: 0;
+}
+.shop-header .add-shop.data-v-7958e38f {
+  padding-left: 16rpx;
+  font-size: 24rpx;
+  color: #0659EE;
+  display: flex;
+  align-items: center;
+}
+.shop-header .add-shop .add-icon.data-v-7958e38f {
+  width: 24rpx;
+  height: 24rpx;
+  margin-right: 8rpx;
+}
 .shaixuan.data-v-7958e38f {
   text-align: right;
   background-color: #fff;
@@ -118,6 +151,9 @@
 }
 .shopPaltformName.data-v-7958e38f {
   color: #333333;
+  font-size: 26rpx;
+  font-weight: 500;
+  text-align: left;
 }
 .curr .shopPaltformName.data-v-7958e38f {
   color: #3b95fa;
@@ -301,26 +337,34 @@
   border-bottom: 1px solid #e6e6e6;
   box-sizing: border-box;
 }
-.btn.data-v-7958e38f {
+.bottom.data-v-7958e38f {
   width: 100%;
-  height: 100rpx;
-  line-height: 100rpx;
   border-top: 1px solid #e6e6e6;
 }
-.reset.data-v-7958e38f,
-.complete.data-v-7958e38f {
-  display: inline-block;
-  vertical-align: top;
-  width: 50%;
+.bottom .select-date.data-v-7958e38f {
   text-align: center;
+  color: #0659EE;
+  font-size: 28rpx;
+  padding: 24rpx 0;
 }
-.reset.data-v-7958e38f {
-  color: #666;
-  box-sizing: border-box;
-  border-right: 1px solid #e6e6e6;
+.bottom .btn.data-v-7958e38f {
+  padding: 0 58rpx 24rpx 58rpx;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
 }
-.complete.data-v-7958e38f {
-  color: #3b95fa;
+.bottom .btn .reset.data-v-7958e38f {
+  color: #0659EE;
+  background: #FFFFFF;
+  border-radius: 43rpx;
+  border: 2rpx solid #0659EE;
+  padding: 20rpx 118rpx;
+}
+.bottom .btn .complete.data-v-7958e38f {
+  color: #FFFFFF;
+  background: #0659EE;
+  border-radius: 43rpx;
+  padding: 20rpx 118rpx;
 }
 .picker_box.data-v-7958e38f {
   text-align: center;
@@ -370,7 +414,7 @@
 .text.data-v-7958e38f {
   margin: 0 0 30rpx 0;
   font-size: 28rpx;
-  color: #000;
+  color: #333333;
   font-weight: bold;
   vertical-align: middle;
 }
@@ -452,7 +496,8 @@
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-  width: 200rpx;
+  width: 166rpx;
+  padding-top: 8rpx;
 }
 .ope_true.data-v-7958e38f,
 .ope_false.data-v-7958e38f {

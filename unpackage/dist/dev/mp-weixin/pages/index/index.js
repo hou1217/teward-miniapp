@@ -335,12 +335,17 @@ var _service = __webpack_require__(/*! ../../utils/service */ 9);
 
 
 
+<<<<<<< HEAD
 var _blePrinter = __webpack_require__(/*! ../../service/blePrinter */ 44);
 
 
 var _newBill = __webpack_require__(/*! ../../utils/newBill */ 45);var _methods;function _interopRequireDefault(obj) {return obj && obj.__esModule ? obj : { default: obj };}function _defineProperty(obj, key, value) {if (key in obj) {Object.defineProperty(obj, key, { value: value, enumerable: true, configurable: true, writable: true });} else {obj[key] = value;}return obj;}function asyncGeneratorStep(gen, resolve, reject, _next, _throw, key, arg) {try {var info = gen[key](arg);var value = info.value;} catch (error) {reject(error);return;}if (info.done) {resolve(value);} else {Promise.resolve(value).then(_next, _throw);}}function _asyncToGenerator(fn) {return function () {var self = this,args = arguments;return new Promise(function (resolve, reject) {var gen = fn.apply(self, args);function _next(value) {asyncGeneratorStep(gen, resolve, reject, _next, _throw, "next", value);}function _throw(err) {asyncGeneratorStep(gen, resolve, reject, _next, _throw, "throw", err);}_next(undefined);});};}var funcItemGroup = function funcItemGroup() {__webpack_require__.e(/*! require.ensure | pages/components/funcItemGroup/index */ "pages/components/funcItemGroup/index").then((function () {return resolve(__webpack_require__(/*! ../components/funcItemGroup/index */ 904));}).bind(null, __webpack_require__)).catch(__webpack_require__.oe);};var vanPopup = function vanPopup() {__webpack_require__.e(/*! require.ensure | components/popup/index */ "components/popup/index").then((function () {return resolve(__webpack_require__(/*! ../../components/popup/index */ 911));}).bind(null, __webpack_require__)).catch(__webpack_require__.oe);};var excusive = function excusive() {__webpack_require__.e(/*! require.ensure | components/excusive/excusive */ "components/excusive/excusive").then((function () {return resolve(__webpack_require__(/*! ../../components/excusive/excusive */ 897));}).bind(null, __webpack_require__)).catch(__webpack_require__.oe);};var bannerList = function bannerList() {__webpack_require__.e(/*! require.ensure | pages/index/components/bannerList/bannerList */ "pages/index/components/bannerList/bannerList").then((function () {return resolve(__webpack_require__(/*! ./components/bannerList/bannerList */ 918));}).bind(null, __webpack_require__)).catch(__webpack_require__.oe);};var officialAccount = function officialAccount() {__webpack_require__.e(/*! require.ensure | components/official-accounts/official-accounts */ "components/official-accounts/official-accounts").then((function () {return resolve(__webpack_require__(/*! ../../components/official-accounts/official-accounts */ 925));}).bind(null, __webpack_require__)).catch(__webpack_require__.oe);};
 
 
+=======
+var _blePrinter = __webpack_require__(/*! ../../service/blePrinter */ 40);
+var _newBill = __webpack_require__(/*! ../../utils/newBill */ 41);function _interopRequireDefault(obj) {return obj && obj.__esModule ? obj : { default: obj };}function asyncGeneratorStep(gen, resolve, reject, _next, _throw, key, arg) {try {var info = gen[key](arg);var value = info.value;} catch (error) {reject(error);return;}if (info.done) {resolve(value);} else {Promise.resolve(value).then(_next, _throw);}}function _asyncToGenerator(fn) {return function () {var self = this,args = arguments;return new Promise(function (resolve, reject) {var gen = fn.apply(self, args);function _next(value) {asyncGeneratorStep(gen, resolve, reject, _next, _throw, "next", value);}function _throw(err) {asyncGeneratorStep(gen, resolve, reject, _next, _throw, "throw", err);}_next(undefined);});};}var funcItemGroup = function funcItemGroup() {__webpack_require__.e(/*! require.ensure | pages/components/funcItemGroup/index */ "pages/components/funcItemGroup/index").then((function () {return resolve(__webpack_require__(/*! ../components/funcItemGroup/index */ 883));}).bind(null, __webpack_require__)).catch(__webpack_require__.oe);};var vanPopup = function vanPopup() {__webpack_require__.e(/*! require.ensure | components/popup/index */ "components/popup/index").then((function () {return resolve(__webpack_require__(/*! ../../components/popup/index */ 890));}).bind(null, __webpack_require__)).catch(__webpack_require__.oe);};
+>>>>>>> 55c1e08 (fix: 寄件码修海)
 var app = getApp();
 var bleUtil = new _blePrinter.BleUtil();var _default =
 {
@@ -470,6 +475,7 @@ var bleUtil = new _blePrinter.BleUtil();var _default =
         connectedPrinter: false },
 
       wxUser: null,
+<<<<<<< HEAD
       titleBarInfo: {},
       homeBgUrl: 'https://fscdn.zto.com/fs21/M01/C3/1F/CgRRhWOH_QiANSEAAALI0d4l_SM092.png',
       titleIcon: 'https://fscdn.zto.com/fs8/M04/BE/85/CgRUnWOICvmAd1RDAAAWbmpArtU349.png',
@@ -478,6 +484,8 @@ var bleUtil = new _blePrinter.BleUtil();var _default =
       focusVisiable: true,
       qrcodeVisible: false,
       quickList: _common.quickList,
+=======
+>>>>>>> 55c1e08 (fix: 寄件码修海)
       skinFlag: '' };
 
   },
@@ -552,6 +560,7 @@ var bleUtil = new _blePrinter.BleUtil();var _default =
       autoplay: false });
 
   },
+<<<<<<< HEAD
   methods: (_methods = {
     jump: function jump(e) {var
 
@@ -577,6 +586,17 @@ var bleUtil = new _blePrinter.BleUtil();var _default =
     },
     goFocus: function goFocus() {
       this.qrcodeVisible = true;
+=======
+  methods: {
+    getProperties: function getProperties() {var _this = this;
+      (0, _service.getPropertiesFromApollo)({
+        apolloKey: 'xcxgateway.skinFlag' }).
+      then(function (res) {
+        if (res.status) {
+          _this.skinFlag = res.result;
+        }
+      });
+>>>>>>> 55c1e08 (fix: 寄件码修海)
     },
     bindTemplate: function bindTemplate() {
       uni.navigateTo({
@@ -586,7 +606,7 @@ var bleUtil = new _blePrinter.BleUtil();var _default =
     /**
         * 生命周期函数--监听页面加载
         */
-    onLoadClone3389: function onLoadClone3389(options) {var _this = this;
+    onLoadClone3389: function onLoadClone3389(options) {var _this2 = this;
       // 状态共享。 加载上次使用的打印机信息
       var userLastPrinter = uni.getStorageSync('userLastPrinter');
       console.log('userLastPrinter: ', userLastPrinter);
@@ -625,7 +645,7 @@ var bleUtil = new _blePrinter.BleUtil();var _default =
         (0, _service.wxLogin)().
         then(function (res) {return (0, _service.miniappLogin)(res);}).
         then(function (res) {
-          _this.init(options);
+          _this2.init(options);
         }).
         catch(function (error) {
           uni.showModal({
@@ -685,9 +705,111 @@ var bleUtil = new _blePrinter.BleUtil();var _default =
         url: '/pagesPackage/queryOrderNum/queryOrderNum' });
 
     },
+<<<<<<< HEAD
     getProperties: function getProperties() {var _this2 = this;
       (0, _service.getPropertiesFromApollo)({
         apolloKey: 'xcxgateway.skinFlag' }).
+=======
+
+    /**
+        * 扫一扫
+        */
+    onCodeScan: function onCodeScan() {var _this3 = this;
+      app.mtj.trackEvent('home_scan');
+
+      if (!this.handleUserAuth()) {
+        return;
+      }
+
+      uni.scanCode({
+        fail: function fail(err) {
+          console.log('err: ', err);
+        },
+        success: function success(res) {
+          if (res.errMsg != 'scanCode:ok') {
+            return;
+          }
+
+          var url = res.path || res.result;
+          var scene = (0, _util.getQueryVariable)(url, 'scene');
+          if (url.indexOf('staffCode') != -1) {
+            getApp().globalData.isScan = true;
+            _this3.jumpByStaffCode((0, _util.getQueryVariable)(url, 'staffCode'));
+          } else if (url.indexOf('expressmanCode') != -1) {
+            // 扫描协议快递员
+            getApp().globalData.isScan = true; // 通过快递员账号获取该快递员的账号状态
+
+            _this3.jumpByStaffCode((0, _util.getQueryVariable)(url, 'expressmanCode'));
+          } else if (scene) {
+            // 扫（寄件码）的二维码
+            // 扫描共享面单账号和协议快递员的二维码
+            _this3.handleOptionsScene(scene);
+          } else if (_this3.validateCloudPrinterUrl(url)) {
+            // 扫描云打印机的二维码
+            _this3.addCloudPrint(res);
+          } else if (url && (0, _util.isNumber)(url)) {
+            // 扫描运单条形码，跳转到物流详情页面
+            uni.navigateTo({
+              url: '/pagesPackage/queryOrderNum/queryOrderNum?billCode=' + url });
+
+          } else {
+            uni.showModal({
+              title: '提示',
+              content: "\u65E0\u6CD5\u8BC6\u522B\u626B\u63CF\u5185\u5BB9",
+              cancelText: '取消',
+              confirmText: '查看介绍',
+              cancelColor: '#333333',
+              confirmColor: '#3B95FA',
+              success: function success(res) {
+                if (res.confirm) {
+                  uni.navigateTo({
+                    url: '/pages/index/page/scanPrompt/scanPrompt' });
+
+                } else if (res.cancel) {
+                }
+              } });
+
+          }
+        } });
+
+    },
+
+    // 判断二维码是否是云打印机
+    validateCloudPrinterUrl: function validateCloudPrinterUrl(url) {
+      if (url.indexOf('tag') == -1) {
+        return false;
+      }
+
+      if (url.indexOf('ID') == -1) {
+        if (url.indexOf('pid') == -1 || url.indexOf('qrcode') == -1) {
+          return false;
+        }
+      }
+
+      return true;
+    },
+
+    /**
+        * 添加云打印机
+        *
+        * @param {String} res
+        * 扫描到的云打印机信息字符串
+        * eg: 'http://eprint.test.zto.cn/qrcode.html?ID=BD861438042192138&tag=vivo'
+        */
+    addCloudPrint: function addCloudPrint(res) {
+      var qrcodeId = (0, _util.getQueryVariable)(res.result, 'qrcode') || null;
+      var deviceLabel = (0, _util.getQueryVariable)(res.result, 'tag');
+      var flag = qrcodeId ? 2 : 1;
+      var deviceId = qrcodeId ? (0, _util.getQueryVariable)(res.result, 'pid') : (0, _util.getQueryVariable)(res.result, 'ID');
+      var that = this; // 添加打印设备
+      // 获取云打印机唯一标识符、别称等信息
+      (0, _service.cloudPrintScan)({
+        deviceLabel: deviceLabel,
+        deviceId: deviceId,
+        pFlag: flag,
+        qrcodeId: qrcodeId }).
+
+>>>>>>> 55c1e08 (fix: 寄件码修海)
       then(function (res) {
         if (res.status) {
           _this2.skinFlag = res.result;
@@ -702,19 +824,171 @@ var bleUtil = new _blePrinter.BleUtil();var _default =
 
 
 
+<<<<<<< HEAD
   {var _this3 = this;
     app.mtj.trackEvent('home_scan');
+=======
+    /**
+        * 蓝牙打印机设备连接
+        */
+    onConnectDevice: function onConnectDevice() {var _this4 = this;
+      app.mtj.trackEvent('home_to_connect');
+>>>>>>> 55c1e08 (fix: 寄件码修海)
 
     if (!this.handleUserAuth()) {
       return;
     }
 
+<<<<<<< HEAD
     uni.scanCode({
       fail: function fail(err) {
         console.log('err: ', err);
       },
       success: function success(res) {
         if (res.errMsg != 'scanCode:ok') {
+=======
+      var printer = app.globalData.store.getters.userLastPrinter; // 没有待连接设备
+
+      if (!printer) {
+        return;
+      } // 如果是云打印机，只是进行当前连接打印机与上次使用打印机进行同步，这样打印机状态就变成已连接的云打印机了
+
+      if (printer.flag !== 0) {
+        app.globalData.store.dispatch('setState', {
+          userLastPrinter: printer,
+          connectedPrinter: printer });
+
+        this.state = {
+          userLastPrinter: app.globalData.store.getters.userLastPrinter,
+          connectedPrinter: app.globalData.store.getters.connectedPrinter };
+
+        uni.setStorageSync('userLastPrinter', printer);
+        return;
+      } // 当前连接设备
+
+      var currentPrinter = app.globalData.store.getters.connectedPrinter; // 已连接，不需要连接
+
+      if (printer && currentPrinter && printer.deviceId == currentPrinter.deviceId) {
+        return;
+      } // 生成连接蓝牙需要的参数
+
+      printer['characteristic'] = {
+        indicate: null,
+        notify: null,
+        read: null,
+        write: null };
+
+      printer['serviceId'] = null;
+      bleUtil.
+      checkBluetoothAdapterAvailable().
+      then(function (res) {return bleUtil.createBLEConnection(printer);}).
+      then(function (res) {
+        // 发送连接上的打印机信息到服务端
+        _this4.saveDeviceDeploy(printer); // 取消对蓝牙连接状态的监听
+
+        uni.offBLEConnectionStateChange(); // 监听蓝牙连接状态
+
+        uni.onBLEConnectionStateChange(function (res) {
+          console.log('蓝牙连接状态变化', res);
+
+          if (!res.connected) {
+            app.globalData.store.dispatch('setState', {
+              connectedPrinter: null });
+
+          }
+        });
+      }).
+      catch(function (err) {
+        var errMsg = err && err.errMsg || '';
+        var errCode = err && err.errCode || '';
+
+        if (errCode === 10001 || errMsg && errMsg.indexOf('10001') >= 0) {
+          uni.showModal({
+            showCancel: false,
+            title: '连接失败',
+            content: '手机蓝牙未开启,请前往开启',
+            confirmColor: '#3B95FA' });
+
+        } else {
+          uni.showModal({
+            showCancel: false,
+            title: '连接失败',
+            content: '请检查蓝牙打印设备 ‘是否开启’ 或 ‘是否在通信范围内’ 或 ‘是否有可用的服务’...',
+            cancelColor: '#333333',
+            confirmColor: '#3B95FA' });
+
+        }
+
+        console.warn('连接蓝牙失败');
+      });
+    },
+
+    /** 保存打印机信息
+        *
+        * @param {Object} printer 待保存的打印机信息
+        */
+    saveDeviceDeploy: function saveDeviceDeploy(printer) {var _this5 = this;
+      var params = {
+        deviceId: printer.deviceId,
+        deviceLabel: printer.deviceLabel || printer.name,
+        pFlag: 0 };
+
+      (0, _service.cloudPrintScan)(params).
+      then(function (res) {
+        console.log(res);
+
+        if (res.status) {
+          _this5.getPrinterList();
+        } else {
+          uni.showToast({
+            title: res.message,
+            icon: 'none',
+            mask: true });
+
+        }
+      }).
+      catch(function (e) {
+        console.warn(e);
+      });
+    },
+
+    /**
+        * Banner图改变
+        */
+    bannerChanged: function bannerChanged(e) {
+      var item = this.swiper[e.detail.current];
+      this.reportAdEvent(item, 'exposure');
+    },
+
+    /**
+        * Banner图被点击
+        */
+    jumpToAdDetail: function jumpToAdDetail(e) {
+      console.log(e);
+      app.mtj.trackEvent('home_banner_click');
+      var item = e.currentTarget.dataset.item;
+
+      if (item.actionType === 1) {
+        //跳转网页
+        var url = item.adInfo[0].url;
+        uni.navigateTo({
+          url: "/pages/index/page/h5view/h5view?url=".concat(encodeURIComponent(url)) });
+
+      } else if (item.actionType === 2) {
+        //跳转小程序
+        uni.navigateToMiniProgram({
+          appId: item.adInfo[0].appId || '',
+          path: item.adInfo[0].url || '',
+          extraData: item.adInfo[0].extraData || null,
+
+          success: function success(res) {
+            // 打开成功
+          } });
+
+      } else if (item.adInfo[0].title === '快递管家年度账单') {
+        // 如果未登录，提示登录
+        if (!this.handleUserAuth()) {
+>>>>>>> 55c1e08 (fix: 寄件码修海)
           return;
         }
 
@@ -1208,8 +1482,119 @@ var bleUtil = new _blePrinter.BleUtil();var _default =
                       // debugger
                       // 初始化页面，尝试唤起年度账单
 
+<<<<<<< HEAD
                       (0, _newBill.tryGoToNewBill)();return _context.abrupt("return",
                       true);case 5:case "end":return _context.stop();}}}, _callee);}));return function (_x) {return _ref.apply(this, arguments);};}());
+=======
+      if (e.detail.errMsg == 'getUserInfo:fail auth deny') {
+        console.log('用户拒绝授权');
+        return;
+      }
+
+      (0, _service.login)().then(function () {
+        that.onShowClone3389({});
+        that.onLoadClone3389({}, {}); // 事件埋点
+
+        var params = {
+          eventId: '00002' };
+
+        (0, _service.setBuriedPoint)(params);
+      });
+      this.onCloseAuthPopup();
+    },
+
+    /**
+        * 判断用户授权
+        */
+    handleUserAuth: function handleUserAuth() {var _this6 = this;
+      if (!app.globalData.store.getters.mobile || !app.globalData.store.getters.userInfo) {
+        (0, _service.wxGetUserInfo)().then(function (res) {
+          if (!res) {
+            _this6.setData({
+              authVisible: true });
+
+            return false;
+          } else {
+            (0, _service.wxLogin)().
+            then(function (res) {return (0, _service.miniappLogin)(res);}).
+            then( /*#__PURE__*/function () {var _ref = _asyncToGenerator( /*#__PURE__*/_regenerator.default.mark(function _callee(res) {return _regenerator.default.wrap(function _callee$(_context) {while (1) {switch (_context.prev = _context.next) {case 0:if (
+
+                        res) {_context.next = 3;break;}
+                        uni.showModal({
+                          title: '温馨提示',
+                          content: '登录后才可进行更多操作，请登录',
+                          cancelText: '暂不登录',
+                          confirmText: '立即登录',
+                          cancelColor: '#333333',
+                          confirmColor: '#3B95FA',
+                          success: function success(res) {
+                            uni.hideLoading();
+
+                            if (res.confirm) {
+                              uni.navigateTo({
+                                url: '/pages/authorization/authorization' });
+
+                            }
+                          } });return _context.abrupt("return",
+
+                        false);case 3:
+                        // debugger
+                        // 初始化页面，尝试唤起年度账单
+
+                        (0, _newBill.tryGoToNewBill)();return _context.abrupt("return",
+                        true);case 5:case "end":return _context.stop();}}}, _callee);}));return function (_x) {return _ref.apply(this, arguments);};}());
+
+          }
+        });
+        console.log('fase-----');
+        return false;
+      }
+
+      return true;
+    },
+
+    jumpByStaffCode: function jumpByStaffCode(staffCode) {
+      (0, _service.queryProtocolInfo)({
+        staffCode: staffCode }).
+      then(function (res) {
+        if (!res.status) {
+          uni.showToast({
+            title: res.message,
+            icon: 'none',
+            mask: true });
+
+        } else if (res.result) {
+          // 协议已存在，判断协议的状态，然后跳转页面
+          // 0-等待通过（申请中），1-申请成功（已合作），2-终止合作，3-申请失败
+          if (res.result.status == 1) {
+            app.globalData.query = {};
+            uni.navigateTo({
+              url: '/pagesPackage/newOrder/newOrder' });
+
+          } else {
+            app.globalData.query = {};
+            uni.navigateTo({
+              url: '/pagesPackage/staffList/staffList' });
+
+          }
+        } else {
+          // 预处理任务
+          app.globalData.putPreloadData(
+          'apply',
+          Promise.all([
+          (0, _service.getStaffInfoByCode)({
+            request: JSON.stringify({
+              staffCode: staffCode }) }),
+
+
+          (0, _service.getCustomerUserInfo)()]));
+
+
+          app.globalData.query = {}; // 跳转到“申请协议关系”页面
+
+          uni.navigateTo({
+            url: "/pagesPackage/applyAgreement/applyAgreement?staffCode=".concat(staffCode) });
+>>>>>>> 55c1e08 (fix: 寄件码修海)
 
         }
       });
@@ -1217,6 +1602,7 @@ var bleUtil = new _blePrinter.BleUtil();var _default =
       return false;
     }
 
+<<<<<<< HEAD
     return true;
   }), _defineProperty(_methods, "jumpByStaffCode", function jumpByStaffCode(
 
@@ -1235,13 +1621,54 @@ var bleUtil = new _blePrinter.BleUtil();var _default =
         // 0-等待通过（申请中），1-申请成功（已合作），2-终止合作，3-申请失败
         if (res.result.status == 1) {
           app.globalData.query = {};
+=======
+    // 处理options数据中的scene
+    handleOptionsScene: function handleOptionsScene(scene) {var _this7 = this;
+      var newScene = decodeURIComponent(scene).split(';');
+      var obj = {};
+      var that = this;
+      var handleType = {
+        // 扫（寄件码）的二维码
+        sendcode: function sendcode() {
+          // 跳转到下单页面 扫描到的url中的id对应的值作为参数
+>>>>>>> 55c1e08 (fix: 寄件码修海)
           uni.navigateTo({
             url: '/pagesPackage/newOrder/newOrder' });
 
+<<<<<<< HEAD
         } else {
           app.globalData.query = {};
           uni.navigateTo({
             url: '/pagesPackage/staffList/staffList' });
+=======
+        },
+        // 扫共享面单账号处理
+        sheetsharecode: function sheetsharecode() {
+          if (!_this7.handleUserAuth()) {
+            return;
+          } // 添加共享电子面单账号
+          if (!_this7.wxUser) {
+            uni.showModal({
+              title: '温馨提示',
+              content: "\u60A8\u8FD8\u6CA1\u6709\u6388\u6743\u83B7\u53D6\u5FAE\u4FE1\u540D\u79F0\u548C\u5934\u50CF",
+              showCancel: false,
+              confirmText: '去授权',
+              confirmColor: '#3B95FA',
+              success: function success(res) {
+                if (res.confirm) {
+                  uni.getUserProfile({
+                    desc: '获取用户昵称和头像', // 声明获取用户个人信息后的用途，后续会展示在弹窗中，请谨慎填写
+                    success: function success(resUser) {
+                      console.log(resUser);
+                      that.wxUser = resUser.userInfo;
+                      uni.setStorageSync('shareUserInfo', resUser.userInfo);
+                      (0, _service.addShareAccount)({
+                        shareSheetUseDto: JSON.stringify({
+                          sheetCode: obj.id,
+                          useUserId: app.globalData.store.getters.userId.toString(),
+                          useNickName: that.wxUser.nickName,
+                          usePhotoUrl: that.wxUser.avatarUrl }) }).
+>>>>>>> 55c1e08 (fix: 寄件码修海)
 
         }
       } else {
@@ -1345,6 +1772,7 @@ var bleUtil = new _blePrinter.BleUtil();var _default =
               }
             } });
 
+<<<<<<< HEAD
         } else {
           (0, _service.addShareAccount)({
             shareSheetUseDto: JSON.stringify({
@@ -1352,6 +1780,19 @@ var bleUtil = new _blePrinter.BleUtil();var _default =
               useUserId: app.globalData.store.getters.userId.toString(),
               useNickName: that.wxUser.nickName,
               usePhotoUrl: that.wxUser.avatarUrl }) }).
+=======
+        },
+        // 代理管理分享处理
+        2: function _() {
+          if (!_this7.handleUserAuth()) {
+            return;
+          }
+
+          (0, _service.miniVerifyAgentIsExist)({
+            agentRequest: JSON.stringify({
+              code: obj.code,
+              type: 2 }) }).
+>>>>>>> 55c1e08 (fix: 寄件码修海)
 
           then(function (res) {
             if (res.status) {
@@ -1446,7 +1887,40 @@ var bleUtil = new _blePrinter.BleUtil();var _default =
           JSON.stringify(res.result.orderLines)), "&order=").concat(
           encodeURIComponent(JSON.stringify(res.result.order)), "&shevles=").concat(encodeURIComponent(JSON.stringify(res.result.shevles))) });
 
+<<<<<<< HEAD
         return;
+=======
+      });
+    },
+
+    /**
+        * 获取公告信息
+        */
+    getNotice: function getNotice() {var _this8 = this;
+      (0, _service.queryNotice)({
+        isValid: 1,
+        isEffective: 1,
+        type: 2 }).
+
+      then(function (res) {
+        console.log('获取公告信息成功', res);
+
+        if (res.status) {
+          _this8.setData({
+            noticeMes: res.list,
+            showNoticeMes: res.list.length > 0 ? true : false });
+
+        }
+      }).
+      catch(function (err) {
+        console.error(err);
+      });
+    },
+
+    getMobile: function getMobile() {
+      if (app.globalData.store) {
+        return app.globalData.store.getters.mobile || '';
+>>>>>>> 55c1e08 (fix: 寄件码修海)
       }
 
       app.globalData.putPreloadData('share', Promise.resolve(res));
@@ -1454,8 +1928,29 @@ var bleUtil = new _blePrinter.BleUtil();var _default =
       uni.navigateTo({
         url: "/pagesPackage/wechatSalesmen/pages/viewShare/viewShare?shevlesCode=".concat(shevlesCode) });
 
+<<<<<<< HEAD
     });
   }), _defineProperty(_methods, "getNotice", function getNotice()
+=======
+    /**
+        * 广告批量获取接口
+        */
+    queryBanners: function queryBanners() {var _this9 = this;
+      console.log('getApp()----', getApp(), app);
+      (0, _service.queryListAdInfo)({
+        adInfoKeyList: [
+        {
+          mediaCode: 'zto_kdgjmini',
+          adSpaceCode: 'kdgjmini_index_banner_1' },
+
+        {
+          mediaCode: 'zto_kdgjmini',
+          adSpaceCode: 'kdgjmini_index_banner_2' },
+
+        {
+          mediaCode: 'zto_kdgjmini',
+          adSpaceCode: 'kdgjmini_index_banner_3' }],
+>>>>>>> 55c1e08 (fix: 寄件码修海)
 
 
 
@@ -1466,6 +1961,7 @@ var bleUtil = new _blePrinter.BleUtil();var _default =
       isEffective: 1,
       type: 2 }).
 
+<<<<<<< HEAD
     then(function (res) {
       console.log('获取公告信息成功', res);
 
@@ -1490,6 +1986,33 @@ var bleUtil = new _blePrinter.BleUtil();var _default =
   }), _defineProperty(_methods, "queryBanners", function queryBanners()
 
 
+=======
+        _this9.setData({
+          swiper: res.result });
+
+
+        if (res.result && res.result.length > 0) {
+          var item = res.result[0];
+          _this9.reportAdEvent(item, 'exposure');
+        }
+      }).
+      catch(function (err) {
+        console.log('广告banner列表', err);
+      });
+    },
+
+    /**
+        * 广告行为事件上报
+        */
+    reportAdEvent: function reportAdEvent(item, eventType) {
+      (0, _service.reportAdEvent)({
+        mediaCode: item.mediaCode || '',
+        adSpaceCode: item.adSpaceCode || '',
+        adId: item.adId || '',
+        eventType: eventType || '',
+        context: {
+          mobile: getApp().globalData.store.getters.mobile || '' } }).
+>>>>>>> 55c1e08 (fix: 寄件码修海)
 
 
   {var _this9 = this;

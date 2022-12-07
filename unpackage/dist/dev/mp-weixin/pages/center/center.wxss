@@ -82,7 +82,7 @@
 }
 .tools-view.data-v-2fc1a426 {
   position: relative;
-  top: -120rpx;
+  top: -150rpx;
 }
 .header.data-v-2fc1a426 {
   height: 551rpx;
@@ -93,7 +93,7 @@
 .header .go-real-name.data-v-2fc1a426 {
   padding: 20rpx;
   position: relative;
-  top: 316rpx;
+  top: 286rpx;
 }
 .header .go-real-name .go-real-name-bkg.data-v-2fc1a426 {
   height: 82rpx;
@@ -171,7 +171,7 @@
   align-items: flex-start;
   justify-content: space-between;
   color: #fff;
-  top: 190rpx;
+  top: 170rpx;
   width: 100%;
   padding-bottom: 16rpx;
 }
@@ -292,8 +292,8 @@
   padding: 12rpx 0 16rpx;
 }
 .sub-menu-item image.data-v-2fc1a426 {
-  width: 68rpx;
-  height: 68rpx;
-  margin-bottom: 12rpx;
+  width: 64rpx;
+  height: 64rpx;
+  margin-bottom: 6rpx;
 }
 

@@ -48,7 +48,7 @@
 
 <script>
 import canvasdrawer from '@/components/canvasdrawer/canvasdrawer';
-import { getSendingCodeByUser, generateSendingCode, base64src, getSendingCodeInfo, setBuriedPoint } from '../../utils/service';
+import { getSendingCodeByUser, generateSendingCode, base64src, getSendingCodeInfo, setBuriedPoint, sendCodeStatus } from '../../utils/service';
 const app = getApp();
 const helpUrl =
     'https://mp.weixin.qq.com/s?__biz=MzI4NTkzODEzMQ==&mid=2247484056&idx=2&sn=1b170ca2b9e7298ea0a9dcaf7b88398b&chksm=ebe5da24dc9253325ab774f0fd26f240c33ea030da107b928da5e3b4536f72a9fe7c2f8bc0f4&token=274227264&lang=zh_CN#rd';
@@ -166,6 +166,20 @@ export default {
 					}
 				})
 			},
+		// 修改寄件码的状态
+		async updateCodeStatus(){
+			const state = this.codeSendState ? '0' : '1'
+			const encryptId = this.sendCodeId
+			const { status } = await sendCodeStatus({status:state,encryptId})
+			if(status){
+				uni.showToast({
+				    title: status === '1' ? '已打开' : '已关闭',
+				    icon: 'none',
+				    mask: true
+				})
+				this.codeSendState = !this.codeSendState
+			}
+		},
 		getShareUserInfo() {
 			uni.getUserProfile({
 				desc: '获取用户昵称和头像', // 声明获取用户个人信息后的用途，后续会展示在弹窗中，请谨慎填写

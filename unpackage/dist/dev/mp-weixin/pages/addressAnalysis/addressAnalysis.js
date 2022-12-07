@@ -194,7 +194,7 @@ __webpack_require__.r(__webpack_exports__);
 
 
 var _service = __webpack_require__(/*! ../../utils/service */ 9);
-var _util = __webpack_require__(/*! ../../utils/util */ 39);var _methods;function _defineProperty(obj, key, value) {if (key in obj) {Object.defineProperty(obj, key, { value: value, enumerable: true, configurable: true, writable: true });} else {obj[key] = value;}return obj;}var vanPopup = function vanPopup() {__webpack_require__.e(/*! require.ensure | components/popup/index */ "components/popup/index").then((function () {return resolve(__webpack_require__(/*! ../../components/popup/index */ 882));}).bind(null, __webpack_require__)).catch(__webpack_require__.oe);};
+var _util = __webpack_require__(/*! ../../utils/util */ 39);var _methods;function _defineProperty(obj, key, value) {if (key in obj) {Object.defineProperty(obj, key, { value: value, enumerable: true, configurable: true, writable: true });} else {obj[key] = value;}return obj;}var vanPopup = function vanPopup() {__webpack_require__.e(/*! require.ensure | components/popup/index */ "components/popup/index").then((function () {return resolve(__webpack_require__(/*! ../../components/popup/index */ 890));}).bind(null, __webpack_require__)).catch(__webpack_require__.oe);};
 var app = getApp();var _default =
 {
   components: {

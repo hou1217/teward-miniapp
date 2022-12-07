@@ -139,7 +139,7 @@ __webpack_require__.r(__webpack_exports__);
 
 
 var _service = __webpack_require__(/*! ../../utils/service */ 9);
-var _util = __webpack_require__(/*! ../../utils/util */ 39);var iAccount = function iAccount() {Promise.all(/*! require.ensure | components/account/index */[__webpack_require__.e("common/vendor"), __webpack_require__.e("components/account/index")]).then((function () {return resolve(__webpack_require__(/*! @/components/account/index */ 968));}).bind(null, __webpack_require__)).catch(__webpack_require__.oe);};
+var _util = __webpack_require__(/*! ../../utils/util */ 39);var iAccount = function iAccount() {Promise.all(/*! require.ensure | components/account/index */[__webpack_require__.e("common/vendor"), __webpack_require__.e("components/account/index")]).then((function () {return resolve(__webpack_require__(/*! @/components/account/index */ 976));}).bind(null, __webpack_require__)).catch(__webpack_require__.oe);};
 var app = getApp();var _default =
 {
   components: {

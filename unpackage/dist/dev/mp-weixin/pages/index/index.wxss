@@ -2,6 +2,12 @@
 .wrapper {
     width: 100%;
 }
+.fliter-gray {
+-webkit-filter: grayscale(100%);
+        filter: grayscale(100%);
+-webkit-filter: gray;
+        filter: gray;
+}
 .flexCenter {
     display: flex;
     justify-content: center;

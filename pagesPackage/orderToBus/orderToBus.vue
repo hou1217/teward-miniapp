@@ -100,7 +100,7 @@
 
 <script>
 import vanPopup from '../../components/popup/index';
-import { addSendingCodeOrder, getSendingCodeInfo, wxGetUserInfo, login, miniappLogin, wxLogin, setBuriedPoint } from '../../utils/service';
+import { addSendingCodeOrder, getSendingCodeInfo, wxGetUserInfo, login, miniappLogin, wxLogin, setBuriedPoint} from '../../utils/service';
 const app = getApp();
 export default {
 	components: {
@@ -367,12 +367,35 @@ export default {
 			}
 		},
 		hasAddressMes() {
-			const receives = this.receive
-
-			if (receives.length <=0 ) {
-				return false;
+			const { sendProv, sendCity, sendCountry, sendAddress, sendName, sendMobile } = { ...this.sendAddress }
+			const { sendingCodeId } = { ...this }
+			const recieveAddresses = this.receive
+			if (recieveAddresses.length <=0 ) {
+				return false
 			}
-			return receives;
+			if (
+				!sendProv ||
+				!sendCity ||
+				!sendCountry ||
+				!sendAddress ||
+				!sendName ||
+				!sendMobile
+			) {
+				return false
+			}
+			
+			const params = {
+				recieveAddresses,
+				sendingCodeId,
+				sendProv,
+				sendCity,
+				sendCountry,
+				sendAddress,
+				sendName,
+				sendMobile
+			}
+			
+			return params
 		},
 
 		/**

@@ -1,208 +1,208 @@
 
 .container {
-    width: 100%;
-    background-color: #fff;
-    padding-bottom: 110rpx;
+	width: 100%;
+	background-color: #fff;
+	padding-bottom: 110rpx;
 }
 .top {
-    text-align: center;
-    padding-top: 30rpx;
+	text-align: center;
+	padding-top: 30rpx;
 }
 .code {
-    width: 424rpx;
-    height: 70rpx;
-    margin: 0 auto;
+	width: 424rpx;
+	height: 70rpx;
+	margin: 0 auto;
 }
 .num,
 .num1 {
-    color: #333;
-    font-weight: bold;
-    line-height: 70rpx;
-    border-bottom: 1px solid #e6e6e6;
+	color: #333;
+	font-weight: bold;
+	line-height: 70rpx;
+	border-bottom: 1px solid #e6e6e6;
 }
 .num {
-    font-size: 32rpx;
+	font-size: 32rpx;
 }
 .top_item1,
 .top_item,
 .num1 {
-    font-size: 28rpx;
+	font-size: 28rpx;
 }
 .top_item1,
 .top_item {
-    display: inline-block;
-    width: 50%;
-    line-height: 70rpx;
-    vertical-align: top;
-    box-sizing: border-box;
+	display: inline-block;
+	width: 50%;
+	line-height: 70rpx;
+	vertical-align: top;
+	box-sizing: border-box;
 }
 .top_item {
-    border-right: 1px solid #e6e6e6;
+	border-right: 1px solid #e6e6e6;
 }
 .content_box1,
 .content_box {
-    width: 100%;
-    padding: 10rpx 30rpx 20rpx 30rpx;
-    border-top: 1px solid #e6e6e6;
-    box-sizing: border-box;
+	width: 100%;
+	padding: 10rpx 30rpx 20rpx 30rpx;
+	border-top: 1px solid #e6e6e6;
+	box-sizing: border-box;
 }
 .content_box1 {
-    padding-left: 100rpx;
+	padding-left: 100rpx;
 }
 .img,
 .content {
-    display: inline-block;
-    vertical-align: middle;
+	display: inline-block;
+	vertical-align: middle;
 }
 .content {
-    width: calc(100% - 66rpx);
+	width: calc(100% - 66rpx);
 }
 .img {
-    width: 36rpx;
-    height: 36rpx;
-    border-radius: 50%;
-    margin-right: 30rpx;
+	width: 36rpx;
+	height: 36rpx;
+	border-radius: 50%;
+	margin-right: 30rpx;
 }
 .name,
 .mobile {
-    font-size: 28rpx;
-    color: #333;
+	font-size: 28rpx;
+	color: #333;
 }
 .name {
-    display: inline-block;
-    font-weight: bold;
-    margin-right: 10rpx;
+	display: inline-block;
+	font-weight: bold;
+	margin-right: 10rpx;
 }
 .print_time {
-    display: inline-block;
-    vertical-align: top;
-    padding-top: 12rpx;
+	display: inline-block;
+	vertical-align: top;
+	padding-top: 12rpx;
 }
 ._label,
 .label,
 .area,
 .addr,
 .item_addr {
-    font-size: 26rpx;
+	font-size: 26rpx;
 }
 ._label,
 .item_addr {
-    display: inline-block;
-    vertical-align: top;
+	display: inline-block;
+	vertical-align: top;
 }
 .addr {
-    width: 100%;
-    word-break: break-all;
+	width: 100%;
+	word-break: break-all;
 }
 .item_addr {
-    width: 50%;
-    word-break: break-all;
+	width: 50%;
+	word-break: break-all;
 }
 ._label,
 .label {
-    color: #666;
+	color: #666;
 }
 .area {
-    margin: 6rpx 0;
+	margin: 6rpx 0;
 }
 .item {
-    display: inline-block;
-    width: 48%;
-    vertical-align: top;
+	display: inline-block;
+	width: 48%;
+	vertical-align: top;
 }
 .bottom {
-    position: fixed;
-    bottom: 0;
-    left: 0;
-    right: 0;
-    line-height: 90rpx;
-    background-color: #fff;
-    padding-right: 30rpx;
-    box-sizing: border-box;
-    border-top: 1px solid #e6e6e6;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 10rpx 30rpx;
-    font-size: 28rpx;
+	position: fixed;
+	bottom: 0;
+	left: 0;
+	right: 0;
+	line-height: 90rpx;
+	background-color: #fff;
+	padding-right: 30rpx;
+	box-sizing: border-box;
+	border-top: 1px solid #e6e6e6;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	padding: 10rpx 30rpx;
+	font-size: 28rpx;
 }
 .bottomRight {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
 }
 .white {
-    color: #0f92f4;
-    background-color: #fff;
-    margin-right: 20rpx;
+	color: #0f92f4;
+	background-color: #fff;
+	margin-right: 20rpx;
 }
 .primary {
-    color: #fff;
-    background-color: #0f92f4;
+	color: #fff;
+	background-color: #0f92f4;
 }
 .white,
 .primary {
-    display: inline-block;
-    vertical-align: middle;
-    font-size: 26rpx;
-    line-height: 60rpx;
-    height: 60rpx;
-    min-width: 200rpx;
-    text-align: center;
-    padding: 0 20rpx;
-    border-radius: 8rpx;
-    border: 1px solid #0f92f4;
-    box-sizing: border-box;
+	display: inline-block;
+	vertical-align: middle;
+	font-size: 26rpx;
+	line-height: 60rpx;
+	height: 60rpx;
+	min-width: 200rpx;
+	text-align: center;
+	padding: 0 20rpx;
+	border-radius: 8rpx;
+	border: 1px solid #0f92f4;
+	box-sizing: border-box;
 }
 .more {
-    margin-right: 20rpx;
-    display: inline-block;
+	margin-right: 20rpx;
+	display: inline-block;
 }
 .more image {
-    width: 44rpx;
-    height: 44rpx;
+	width: 44rpx;
+	height: 44rpx;
 }
 .cancel_box {
-    position: fixed;
-    bottom: 0;
-    left: 0;
-    right: 0;
-    top: 0;
-    z-index: 30;
+	position: fixed;
+	bottom: 0;
+	left: 0;
+	right: 0;
+	top: 0;
+	z-index: 30;
 }
 .cancel_content {
-    position: fixed;
-    bottom: 0;
-    left: 0;
-    right: 0;
-    top: 100%;
-    transition: all 0.4s;
-    z-index: 35;
+	position: fixed;
+	bottom: 0;
+	left: 0;
+	right: 0;
+	top: 100%;
+	transition: all 0.4s;
+	z-index: 35;
 }
 .cancel_content_active {
-    top: calc(100% - 380rpx);
+	top: calc(100% - 380rpx);
 }
 .cancel_cont {
-    width: calc(100% - 60rpx);
-    margin: 0 30rpx 20rpx 30rpx;
-    border-radius: 8rpx;
-    background-color: #fff;
-    overflow: hidden;
+	width: calc(100% - 60rpx);
+	margin: 0 30rpx 20rpx 30rpx;
+	border-radius: 8rpx;
+	background-color: #fff;
+	overflow: hidden;
 }
 .cont_box {
-    height: 168rpx;
+	height: 168rpx;
 }
 .cont {
-    width: 100%;
-    height: 80rpx;
-    line-height: 78rpx;
-    color: #000;
-    font-size: 32rpx;
-    text-align: center;
-    border-bottom: 1px solid #e6e6e6;
+	width: 100%;
+	height: 80rpx;
+	line-height: 78rpx;
+	color: #000;
+	font-size: 32rpx;
+	text-align: center;
+	border-bottom: 1px solid #e6e6e6;
 }
 .cont_title {
-    color: #999;
+	color: #999;
 }
 .copy-img {
 	display: inline-block;
