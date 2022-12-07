@@ -311,6 +311,14 @@
     "wx7ddec43d9d27276a"
   ],
   "sitemapLocation": "sitemap.json",
+  "easycom": {
+    "autoscan": true,
+    "custom": {
+      "mescroll-uni": "@/uni_modules/mescroll-uni/components/mescroll-uni/mescroll-uni.vue",
+      "mescroll-body": "@/uni_modules/mescroll-uni/components/mescroll-uni/mescroll-body.vue",
+      "zto-(.*)": "@/components/zto-$1/zto-$1.vue"
+    }
+  },
   "globalStyle": {
     "backgroundTextStyle": "dark",
     "navigationBarBackgroundColor": "#3b95fa",
