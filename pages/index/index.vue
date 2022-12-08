@@ -129,6 +129,14 @@
       </view>
     </van-popup>
     <!--#endif-->
+    <!--#ifdef MP-WEIXIN -->
+    <!-- 引导：加入“我的小程序” -->
+    <zto-doubble :from="pageName"
+                 :titleBarInfo="titleBarInfo"
+                 :isWitch="isWitch"
+                 @close="joinMyHintClose"></zto-doubble>
+    <!-- #endif -->
+
   </view>
 </template>
 
@@ -233,7 +241,8 @@ export default {
       focusVisiable: true,
       qrcodeVisible: false,
       quickList,
-      skinFlag: ''
+      skinFlag: '',
+      isWitch: true
     }
   },
   computed: {
@@ -1367,6 +1376,9 @@ export default {
     },
     handleActivityClick() {
       // 跳活动/广告
+    },
+    joinMyHintClose() {
+      this.isWitch = false
     }
   }
 };
