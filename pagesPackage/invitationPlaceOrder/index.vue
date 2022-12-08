@@ -354,7 +354,7 @@ export default {
     });
     return {
       title: `${this.userInfo.nickName} 邀请您下单`,
-      imageUrl: '/static/images/share_img.png',
+      imageUrl: 'https://fscdn.zto.com/fs21/M02/86/0D/CgRRhGORtteAEsXDAAAkZUoF-8A804.png',
       path: `/pages/index/index?shevlesCode=${this.shevlesCode}`
     };
 
@@ -480,8 +480,8 @@ export default {
                 // 	type: 'image',
                 // 	url: shopList.length > 0 ? (shopList[0].image ?
                 // 			shopList[0].image :
-                // 			'/static/images/share_img.png') :
-                // 		'/static/images/share_img.png',
+                // 			'https://fscdn.zto.com/fs21/M02/86/0D/CgRRhGORtteAEsXDAAAkZUoF-8A804.png') :
+                // 		'https://fscdn.zto.com/fs21/M02/86/0D/CgRRhGORtteAEsXDAAAkZUoF-8A804.png',
                 // 	top: 65,
                 // 	left: 10,
                 // 	width: 280,

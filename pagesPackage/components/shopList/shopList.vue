@@ -9,7 +9,7 @@
         <view class="img-box">
           <image mode="aspectFit"
                  class="img"
-                 :src="item.productImage === 'null' || !item.productImage ? '/static/images/default_pic.png' : item.productImage"
+                 :src="item.productImage === 'null' || !item.productImage ? 'https://fscdn.zto.com/fs21/M02/86/68/CgRRhGORuIaAbUJ3AAAj7Stq35g286.png' : item.productImage"
                  :data-src="item.productImage"
                  @tap="showShopImage"></image>
         </view>

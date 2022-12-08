@@ -139,6 +139,7 @@ import excusive from '../../components/excusive/excusive';
 import bannerList from './components/bannerList/bannerList';
 // import ztoCustomTop from '../../components/zto-custom-top/zto-custom-top';
 import officialAccount from '../../components/official-accounts/official-accounts';
+import { defaultSkinData } from '@/config/defaultSkin'
 import {
   isNumber,
   getQueryVariable
@@ -196,119 +197,38 @@ export default {
         mac: '',
         linked: false
       },
-
       // 打印机信息
       printerMac: String,
-
       // 打印机Mac地址
       swiper: [],
-
-      // 广告信息容器
-      // advancedToolsList: [
-      //   {
-      //     image: '/static/pages/images/custom/myProblem.png',
-      //     url: '/pagesPackage/my-problem/index',
-      //     guideUrl: '/pages/guide/my-promble/index',
-      //     title: '我的问题件',
-      //     oldKey: 'olduser-problem',
-      //     eventId: 'home_my_promble'
-      //   },
-      //   {
-      //     image: '/static/pages/images/custom/sendBack.png',
-      //     url: '/pagesPackage/sendBack/index',
-      //     guideUrl: '/pages/guide/express-return/index',
-      //     title: '一键退回',
-      //     oldKey: 'olduser-back',
-      //     eventId: 'home_express_return'
-      //   },
-      //   {
-      //     image: '/static/pages/images/custom/fixReceive.png',
-      //     url: '/pagesPackage/fixReceive/index',
-      //     guideUrl: '/pages/guide/change-info/index',
-      //     title: '改收件信息',
-      //     oldKey: 'olduser-info',
-      //     eventId: 'home_change_info'
-      //   },
-      //   {
-      //     image: '/static/pages/images/custom/billManagement.png',
-      //     url: '/pagesPackage/bill-management/bill-management',
-      //     guideUrl: '/pages/guide/bill-management/index',
-      //     title: '账单管理',
-      //     oldKey: 'olduser-bill',
-      //     eventId: 'home_bill_management'
-      //   }
-      // ],
-
-      // 进阶工具
-      otherToolsList: [{
-        image: '/static/pages/images/protocolCourier_b.png',
-        url: '/pagesPackage/shopOrder/shopOrder',
-        title: '快件跟踪',
-        eventId: 'home_logistic_view'
-      },
-      {
-        image: '/static/pages/images/protocolStaff.png',
-        url: '/pagesPackage/staffList/staffList',
-        title: '协议快递员',
-        eventId: 'home_protocolcourier'
-      },
-      {
-        image: '/static/pages/images/custom/checkOrder.png',
-        url: '/pagesPackage/phoneSearch/index',
-        title: '查快递',
-        eventId: 'home_inquiry_express'
-      },
-      {
-        image: '/static/pages/images/custom/orderTemplate.png',
-        url: '/pagesPackage/sheetTemplate/sheetTemplate',
-        title: '面单模板',
-        eventId: 'home_template'
-      },
-      {
-        image: '/static/pages/images/custom/stopAddress.png',
-        url: '/pagesPackage/stopAddress/stopAddress',
-        title: '停发查询',
-        eventId: 'stop_Address'
-      }
-      ],
-
       // 其他功能
       noticeMes: [],
-
       // 公告信息
       showNoticeMes: false,
-
       // 是否显示公告信息（与noticeMes同时决定是否渲染，控制用户点击关闭）
       guideVisible: false,
-
       // 新功能指导页面是否显示
       authVisible: false,
-
       // 是否显示微信授权弹框
       autoplay: true,
-
       //banner 是否自动切换
       newBillDate: {
         startDate: '2021-12-10',
         // 活动开始时间，需要前一天
         endDate: '2021-12-21' // 活动结束时间，需要后一天
       },
-
       options: '',
-
       state: {
         userLastPrinter: {
           flag: 0,
           deviceLabel: ''
         },
-
         connectedPrinter: false
       },
       wxUser: null,
       titleBarInfo: {},
       homeBgUrl: 'https://fscdn.zto.com/fs21/M01/C3/1F/CgRRhWOH_QiANSEAAALI0d4l_SM092.png',
       titleIcon: 'https://fscdn.zto.com/fs8/M04/BE/85/CgRUnWOICvmAd1RDAAAWbmpArtU349.png',
-
       isShowAccount: true, // 展示关注公共号
       focusVisiable: true,
       qrcodeVisible: false,
@@ -366,12 +286,15 @@ export default {
   onLoad(options) {
     this.wxUser = uni.getStorageSync('shareUserInfo')
     this.onLoadClone3389(options);
-    this.titleBarInfo = app.globalData.store.getters.set_skin_data.titleBarInfo
+    const titleBarInfo = app.globalData.store && app.globalData.store.getters && app.globalData.store.getters.set_skin_data && app.globalData.store.getters.set_skin_data.titleBarInfo
+    this.titleBarInfo = titleBarInfo && titleBarInfo.totalBarHeight >= 44 ? titleBarInfo : defaultSkinData()
   },
   /**
    * 生命周期函数--监听页面显示
    */
   onShow() {
+    const titleBarInfo = app.globalData.store && app.globalData.store.getters && app.globalData.store.getters.set_skin_data && app.globalData.store.getters.set_skin_data.titleBarInfo
+    this.titleBarInfo = titleBarInfo && titleBarInfo.totalBarHeight >= 44 ? titleBarInfo : defaultSkinData()
     this.wxUser = uni.getStorageSync('shareUserInfo')
     this.onShowClone3389();
     this.getProperties()
@@ -389,6 +312,9 @@ export default {
   },
   methods: {
     jump(e) {
+      if (e.mustLogin && !this.handleUserAuth()) {
+        return
+      }
       const {
         url,
         eventId,
@@ -488,6 +414,7 @@ export default {
         userLastPrinter: app.globalData.store.getters.userLastPrinter,
         connectedPrinter: app.globalData.store.getters.connectedPrinter || false
       }
+      console.log('----printTemplate:', this.state.printTemplate)
       this.setData({
         autoplay: true,
         printerMac: app.globalData.store.getters.userLastPrinter ?
@@ -854,8 +781,8 @@ export default {
      * @param {int} index 功能按钮所在顺序
      */
     onAdvanceItemTap(e) {
-      if (!this.handleUserAuth()) {
-        return;
+      if (e.mustLogin && !this.handleUserAuth()) {
+        return
       }
       const {
         url,
@@ -886,6 +813,9 @@ export default {
      * @param {int} index 功能按钮所在顺序
      */
     onOtherFuncItemTap(e) {
+      if (e.mustLogin && !this.handleUserAuth()) {
+        return
+      }
       const {
         url,
         eventId

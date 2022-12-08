@@ -144,14 +144,14 @@
                borderClass="pop-border-radius"
                customClass="pop-important"
                position="center"
-               @touchmove.native.stop.prevent="onTouchMove"
+               @touchmove.prevent="onTouchMove"
                @close="closeStopPop">
       <view class="stop-pop">
         <view class="stop-header">不合作原因</view>
-        <!-- 				<image class="close-btn" @tap.stop="onClosePhone" src="/pagesPackage/static/image/shanchu@2x.png"></image> -->
+        <!-- 	<image class="close-btn" @tap.stop="onClosePhone" src="/pagesPackage/static/image/shanchu@2x.png"></image> -->
         <view class="stop-input-volumn">
           <view class="stop-box">
-            <!-- 						<input class="stop-input" placeholder-class="placeholder32" type="digit" v-model.trim="money" :placeholder="incrementPlaceholder" />
+            <!-- 	<input class="stop-input" placeholder-class="placeholder32" type="digit" v-model.trim="money" :placeholder="incrementPlaceholder" />
 						<view class="stop-unit">元</view> -->
             <textarea class="stop-input"
                       placeholder="请输入不合作原因，不超过30字"
@@ -167,7 +167,7 @@
           <view class="cancel-btn"
                 @tap="closeStopPop">取消</view>
           <view class="confirm-btn"
-                @tap="sureStopPop">确认</view>
+                @tap="sureStopPop">完成</view>
         </view>
       </view>
     </van-popup>
@@ -266,10 +266,25 @@ export default {
         empCode: this.staffCode
       })
         .then(res => {
+          console.log('----res:', res)
+          if (res.status) {
+            this.stopVisible = false
+            this.queryProtocolInfo()
+          } else {
+            uni.showToast({
+              title: res.message || '网络错误，请稍后重试',
+              icon: 'none',
+              mask: true
+            });
+          }
 
         })
         .catch(err => {
-
+          uni.showToast({
+            title: err.message || '网络错误，请稍后重试',
+            icon: 'none',
+            mask: true
+          });
         });
     },
     closeStopPop() {
@@ -410,6 +425,9 @@ export default {
     makePhoneCallEvent(value) {
       makePhoneCall(value);
       console.log('占位：函数 makePhoneCall 未声明');
+    },
+    onTouchMove(e) {
+
     }
   }
 };

@@ -2,7 +2,7 @@ export const menu = {
   wentijian: {
     key: 'wentijian',
     mtjkey: 'wentijian',
-    mustLogin: false,
+    mustLogin: true,
     checkNetwork: false,
     icon: '/static/pages/images/wentijian.png',
     title: '问题件',
@@ -16,7 +16,7 @@ export const menu = {
   tuihui: {
     key: 'tuihui',
     mtjkey: 'tuihui',
-    mustLogin: false,
+    mustLogin: true,
     checkNetwork: false,
     icon: '/static/pages/images/tuihui.png',
     title: '一键退回',
@@ -29,7 +29,7 @@ export const menu = {
   xinxi: {
     key: 'xinxi',
     mtjkey: 'xinxi',
-    mustLogin: false,
+    mustLogin: true,
     checkNetwork: false,
     icon: '/static/pages/images/xinxi.png',
     title: '改收件信息',
@@ -81,7 +81,7 @@ export const normal = {
   kuaidiyuan: {
     key: 'kuaidiyuan',
     mtjkey: 'kuaidiyuan',
-    mustLogin: false,
+    mustLogin: true,
     checkNetwork: false,
     icon: '/static/pages/images/kuaidiyuan.png',
     title: '协议快递员',
@@ -92,7 +92,7 @@ export const normal = {
   genzong: {
     key: 'genzong',
     mtjkey: 'genzong',
-    mustLogin: false,
+    mustLogin: true,
     checkNetwork: false,
     icon: '/static/pages/images/genzong.png',
     title: '快件跟踪',
@@ -103,7 +103,7 @@ export const normal = {
   zhangdan: {
     key: 'zhangdan',
     mtjkey: 'zhangdan',
-    mustLogin: false,
+    mustLogin: true,
     checkNetwork: false,
     icon: '/static/pages/images/zhangdan.png',
     title: '账单管理',
@@ -116,7 +116,7 @@ export const normal = {
   chakuaidi: {
     key: 'chakuaidi',
     mtjkey: 'chakuaidi',
-    mustLogin: false,
+    mustLogin: true,
     checkNetwork: false,
     icon: '/static/pages/images/chakuaidi.png',
     title: '查快递',
@@ -127,7 +127,7 @@ export const normal = {
   moban: {
     key: 'moban',
     mtjkey: 'moban',
-    mustLogin: false,
+    mustLogin: true,
     checkNetwork: false,
     icon: '/static/pages/images/moban.png',
     title: '面单模版',
@@ -138,7 +138,7 @@ export const normal = {
   tifa: {
     key: 'tifa',
     mtjkey: 'tifa',
-    mustLogin: false,
+    mustLogin: true,
     checkNetwork: false,
     icon: '/static/pages/images/tifa.png',
     title: '停发查询',
@@ -152,6 +152,7 @@ export const quickList = {
   quickSend: {
     key: 'quickSend',
     title: '快速寄件',
+    mustLogin: true,
     detail: '',
     url: '/pagesPackage/newOrder/newOrder',
     imageUrl: '/static/pages/images/jijian.png',
@@ -161,6 +162,7 @@ export const quickList = {
   },
   inviteOrders: {
     key: 'inviteOrders',
+    mustLogin: true,
     title: '邀请下单',
     detail: '',
     url: '/pagesPackage/invitationPlaceOrder/index',
@@ -169,6 +171,7 @@ export const quickList = {
   },
   sendCode: {
     key: 'sendCode',
+    mustLogin: true,
     title: '寄件码',
     detail: '',
     imageUrl: '/static/pages/images/jijianma.png',
@@ -178,6 +181,7 @@ export const quickList = {
   queryOde: {
     key: 'queryOde',
     title: '查件码',
+    mustLogin: true,
     detail: '',
     imageUrl: '/static/pages/images/chajianma.png',
     url: '/pagesPackage/queryCode/queryCode',
