@@ -1300,9 +1300,9 @@ export const getCustomerUserInfo = () => {
   });
 };
 // 终止合作
-export const terminateRelation = () => {
+export const terminateRelation = (params) => {
   return invokeAuthenticate(`${baseUrl}/terminateRelation`, {
-    data: {}
+    data: params
   });
 };
 // 更新用户基本信息
