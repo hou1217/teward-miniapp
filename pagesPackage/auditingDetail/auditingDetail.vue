@@ -167,7 +167,7 @@
           <view class="cancel-btn"
                 @tap="closeStopPop">取消</view>
           <view class="confirm-btn"
-                @tap="sureStopPop">确认</view>
+                @tap="sureStopPop">完成</view>
         </view>
       </view>
     </van-popup>
