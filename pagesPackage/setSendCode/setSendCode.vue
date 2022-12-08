@@ -161,7 +161,7 @@ export default {
 					content: that.codeSendState ? '暂停接单后您将无法收到用户下单，确认要暂停吗？' : '确定要打开吗',
 					success: (res) => {
 						if (res.confirm) {
-							that.codeSendState = !that.codeSendState
+							that.updateCodeStatus()
 						}
 					}
 				})
@@ -482,7 +482,8 @@ export default {
 
 page{
 	width: 100%;
-	background: linear-gradient(180deg, #00A2FE 10%, #29DEDF 100%);
+	background: linear-gradient(#00A2FE 10%, #29DEDF 100%) no-repeat;
+	background-size: 100% 100%;
 }
 /*@import "../../style/guide.css";*/
 .container {

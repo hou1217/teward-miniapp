@@ -178,7 +178,7 @@ export default {
 				this.receiveAddress.receiveName = ''
 			})
 		}
-		if(currPage.data.receive?.length>0){
+		if(currPage.data.receive?.length>=0){
 			this.receive = currPage.data.receive
 		}
 		
@@ -349,9 +349,7 @@ export default {
 							});
 							setTimeout(() => {
 								uni.navigateTo({
-									url: `/pagesPackage/orderToBus/page/submitSuccess/submitSuccess?orderMes=${encodeURIComponent(JSON.stringify(res.result))}&inviter=${
-										this.inviter
-									}&avatarUrl=${encodeURIComponent(this.avatarUrl)}&sendCodeAddress=${this.sendCodeAddress ? 1 : 0}`
+									url: `/pagesPackage/orderToBus/page/submitSuccess/submitSuccess?submitNum=${this.receive.length}`
 								});
 							}, 1500);
 						} else {

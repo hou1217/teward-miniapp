@@ -6630,6 +6630,30 @@ typeof global === "object" ? global : typeof window === "object" ? window : type
 
 /***/ }),
 
+/***/ 1361:
+/*!************************************************************************!*\
+  !*** D:/courierHouse/管家小程序/keeping-mini-uniapp/constants/constants.js ***!
+  \************************************************************************/
+/*! no static exports found */
+/***/ (function(module, exports, __webpack_require__) {
+
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });exports.expressList = void 0;var expressList = {
+  ZTO: '/pagesPackage/static/image/eface/icon_zt@2x.png',
+  YD: '/pagesPackage/static/image/eface/icon_yd@2x.png',
+  YUNDA: '/pagesPackage/static/image/eface/icon_yd@2x.png',
+  ST: '/pagesPackage/static/image/eface/icon_st@2x.png',
+  STO: '/pagesPackage/static/image/eface/icon_st@2x.png',
+  SF: '/pagesPackage/static/image/eface/icon_sf@2x.png',
+  ZJS: '/pagesPackage/static/image/eface/icon_zjs@2x.png',
+  BEST: '/pagesPackage/static/image/eface/icon_bsht@2x.png',
+  HTKY: '/pagesPackage/static/image/eface/icon_bsht@2x.png',
+  EMS: '/pagesPackage/static/image/eface/icon_ems@2x.png',
+  YT: '/pagesPackage/static/image/eface/icon_yt@2x.png',
+  YTO: '/pagesPackage/static/image/eface/icon_yt@2x.png' };exports.expressList = expressList;
+
+/***/ }),
+
 /***/ 14:
 /*!*****************************************************************!*\
   !*** D:/courierHouse/管家小程序/keeping-mini-uniapp/libs/promise.js ***!
@@ -15886,7 +15910,11 @@ function normalizeComponent (
 /***/ (function(module, exports, __webpack_require__) {
 
 "use strict";
+<<<<<<< HEAD
 Object.defineProperty(exports, "__esModule", { value: true });exports.INVITE_ORDER_DEATIL = exports.MY_ORDER_LIST = exports.HOME_INDEX = void 0;var BASE_URL = '/pages';
+=======
+Object.defineProperty(exports, "__esModule", { value: true });exports.MY_ORDER_LIST = exports.HOME_INDEX = void 0;var BASE_URL = '/pages';
+>>>>>>> 4cd69b4 (fix: 订单详情-寄件码和邀请下单)
 var PAGE_PACK = '/pagesPackage';
 
 // ==============> page 模块 <==============//
@@ -15897,8 +15925,12 @@ var HOME_INDEX = "".concat(BASE_URL, "/index/index"); // 首页
 
 // ==============> pagesPackage 模块 <==============//
 exports.HOME_INDEX = HOME_INDEX;var MY_ORDER_LIST = "".concat(PAGE_PACK, "/myOrderList/index"); // 我的订单列表
+<<<<<<< HEAD
 exports.MY_ORDER_LIST = MY_ORDER_LIST;var INVITE_ORDER_DEATIL = "".concat(PAGE_PACK, "/orderDetail/orderDetail"); // 我的订单详情 邀请下单、寄件码
 exports.INVITE_ORDER_DEATIL = INVITE_ORDER_DEATIL;
+=======
+exports.MY_ORDER_LIST = MY_ORDER_LIST;
+>>>>>>> 4cd69b4 (fix: 订单详情-寄件码和邀请下单)
 
 /***/ }),
 
@@ -28668,7 +28700,2201 @@ function getPlatform() {
 /*! no static exports found */
 /***/ (function(module, exports) {
 
+<<<<<<< HEAD
 throw new Error("Module build failed (from ./node_modules/babel-loader/lib/index.js):\nSyntaxError: D:\\courierHouse\\管家小程序\\keeping-mini-uniapp\\utils\\service.js: Unexpected token (8:0)\n\n   6 | export const ENV = 'test'\n   7 | const baseUrl = {\n>  8 | <<<<<<< HEAD\n     | ^\n   9 |   dev: 'https://kdgjxcx.gw-dev.ztosys.com',\n  10 |   // test: 'https://kdgj2.test.ztosys.com',\n  11 |   test: 'https://kdgjxcx.gw-test.ztosys.com',\n    at Object._raise (D:\\soft\\HBuilderX.3.5.3.20220729\\HBuilderX\\plugins\\uniapp-cli\\node_modules\\@babel\\parser\\lib\\index.js:746:17)\n    at Object.raiseWithData (D:\\soft\\HBuilderX.3.5.3.20220729\\HBuilderX\\plugins\\uniapp-cli\\node_modules\\@babel\\parser\\lib\\index.js:739:17)\n    at Object.raise (D:\\soft\\HBuilderX.3.5.3.20220729\\HBuilderX\\plugins\\uniapp-cli\\node_modules\\@babel\\parser\\lib\\index.js:733:17)\n    at Object.unexpected (D:\\soft\\HBuilderX.3.5.3.20220729\\HBuilderX\\plugins\\uniapp-cli\\node_modules\\@babel\\parser\\lib\\index.js:8807:16)\n    at Object.parseIdentifierName (D:\\soft\\HBuilderX.3.5.3.20220729\\HBuilderX\\plugins\\uniapp-cli\\node_modules\\@babel\\parser\\lib\\index.js:10823:18)\n    at Object.parseIdentifier (D:\\soft\\HBuilderX.3.5.3.20220729\\HBuilderX\\plugins\\uniapp-cli\\node_modules\\@babel\\parser\\lib\\index.js:10800:23)\n    at Object.parseMaybePrivateName (D:\\soft\\HBuilderX.3.5.3.20220729\\HBuilderX\\plugins\\uniapp-cli\\node_modules\\@babel\\parser\\lib\\index.js:10157:19)\n    at Object.parsePropertyName (D:\\soft\\HBuilderX.3.5.3.20220729\\HBuilderX\\plugins\\uniapp-cli\\node_modules\\@babel\\parser\\lib\\index.js:10624:126)\n    at Object.parseObjectMember (D:\\soft\\HBuilderX.3.5.3.20220729\\HBuilderX\\plugins\\uniapp-cli\\node_modules\\@babel\\parser\\lib\\index.js:10525:10)\n    at Object.parseObj (D:\\soft\\HBuilderX.3.5.3.20220729\\HBuilderX\\plugins\\uniapp-cli\\node_modules\\@babel\\parser\\lib\\index.js:10448:25)\n    at Object.parseExprAtom (D:\\soft\\HBuilderX.3.5.3.20220729\\HBuilderX\\plugins\\uniapp-cli\\node_modules\\@babel\\parser\\lib\\index.js:10055:28)\n    at Object.parseExprAtom (D:\\soft\\HBuilderX.3.5.3.20220729\\HBuilderX\\plugins\\uniapp-cli\\node_modules\\@babel\\parser\\lib\\index.js:4638:20)\n    at Object.parseExprSubscripts (D:\\soft\\HBuilderX.3.5.3.20220729\\HBuilderX\\plugins\\uniapp-cli\\node_modules\\@babel\\parser\\lib\\index.js:9656:23)\n    at Object.parseMaybeUnary (D:\\soft\\HBuilderX.3.5.3.20220729\\HBuilderX\\plugins\\uniapp-cli\\node_modules\\@babel\\parser\\lib\\index.js:9636:21)\n    at Object.parseExprOps (D:\\soft\\HBuilderX.3.5.3.20220729\\HBuilderX\\plugins\\uniapp-cli\\node_modules\\@babel\\parser\\lib\\index.js:9506:23)\n    at Object.parseMaybeConditional (D:\\soft\\HBuilderX.3.5.3.20220729\\HBuilderX\\plugins\\uniapp-cli\\node_modules\\@babel\\parser\\lib\\index.js:9479:23)");
+=======
+"use strict";
+/* WEBPACK VAR INJECTION */(function(uni) {Object.defineProperty(exports, "__esModule", { value: true });exports.login = exports.miniappLogin = exports.wxLogin = exports.wxGetUserInfo = exports.parseAddressByImage = exports.editOrder = exports.syncWeChatAddress = exports.loginOrRegisterBySmsVerifyCode = exports.getCaptchaImage = exports.sendLoginOrRegisterSmsVerifyCode = exports.getEorderSetting = exports.getDefaultSendAddress = exports.deleteReceiverAddess = exports.addOrUpdateReceiverAddess = exports.getReceiverAddess = exports.addOrUpdateSenderAddess = exports.getSenderAddess = exports.parseAddress = exports.addOrder = exports.getFavoriteGood = exports.setUserHobby = exports.getUserHobby = exports.wechatAuthBind = exports.personalRealName = exports.userRealName = exports.queryDeviceDeploy = exports.cloudPrintScan = exports.getSalesMan = exports.addOrUpdateSalesMan = exports.batchCancelOrder = exports.batchOrderToZto = exports.cancelUserBind = exports.bbk_addOrder = exports.getGPSAddress = exports.searchShevles = exports.addShevles = exports.generateShevlesNo = exports.bbkDeleteProduct = exports.bbkAddOrUpdateProduct = exports.bbkQueryProductList = exports.myGoods = exports.bbk_updateOrder = exports.searchOrders = exports.getOpenIdTokenInfo = exports.saveUserMiniApp = exports.generateGraphicVerificationCode = exports.queryMiniTemplates = exports.sendvericode = exports.selectSendToMe = exports.reprintOrder = exports.deleteUserLastDevice = exports.doPrint = exports.queryUserLastPrinter = exports.saveUserLastPrinter = exports.orderBillCodeTrack = exports.deleteElectronicInfoNew = exports.deleteElectronicInfo = exports.queryElectronicSiteInfo = exports.saveorUpdatelectronicInfoNew = exports.saveorUpdatelectronicInfo = exports.getElectronicInfo = exports.addOrUpdateAbnormalDeploy = exports.getMiniAppUserDeploy = exports.deleteOrder = exports.sendOrders = exports.profileGetMiniAppShops = exports.updateOrder = exports.selectPayOrderList = exports.printOrders = exports.replyProblem = exports.countMiniProblemInfo = exports.getProblemSwitchStatus = exports.setProblemSwitchStatus = exports.saveStatus = exports.getStatus = exports.getWeChatUserInfo = exports.getProblemOrders = exports.queryProblemByBillCode = exports.selectExceptionBillInfo = exports.selectOrderInfo = exports.getProblemOrderInfo = exports.exceptionList = exports.selectBillList = exports.queryOrderStatusTotal = exports.loadSystemInfo = exports.queryUnicodeUrl = exports.queryAnsicodeUrl = exports.loadAnsicodeChr = exports.loadUnicodeChr = exports.handleRegionData = exports.base64src = exports.getToken = exports.loadRegionData = exports.getShopLink = exports.pddUrlDecrypt = exports.newBillOrigin = exports.adBaseUrl = exports.uploadUrl = exports.wayBillUrl = exports.ENV = void 0;exports.getJdSignForMiniApp = exports.selectOrderByMasterIdForMiniApp = exports.signPddMethodMini = exports.decryptByOldIdMini = exports.cannotArriveListMini = exports.canArriveMini = exports.searchMini = exports.findWithParamsMini = exports.queryWayBillCountMini = exports.findWithCountParamsMini = exports.addOrUpdateAbnormalDeployMini = exports.getAbnormalDeploysMini = exports.selectOrderList = exports.editMiniOrder = exports.checkPrintOrderMini = exports.selectOrderInfoV2 = exports.rePrintMiniAppOrder = exports.queryElectronicMini = exports.getBillCodeAhead = exports.savaOrUpdateMiniTemplateFields = exports.queryMiniTemplatesNew = exports.getMiniTemplateFields = exports.addOrderMiniNew = exports.zztOrderNumberBatWithIncrements = exports.getUserElectrialInfoMini = exports.getTraceInfo = exports.getBills = exports.cancelOrderApi = exports.chargeHistoryApi = exports.toPayApi = exports.createMiniOrderApi = exports.getPayPriceApi = exports.getSheetListApi = exports.grayApi = exports.reportAdEvent = exports.queryListAdInfo = exports.setPriceRemind = exports.getPriceSetting = exports.pollingExportStatus = exports.exportStatment = exports.pageProtocolStatment = exports.queryUpdateAddressRecord = exports.miniUpdateAgentInfo = exports.miniVerifyAgentIsExist = exports.cancelProxyOrder = exports.sumbitProxyOrder = exports.addSupplierAgentRelationship = exports.updateSupplierAgentRelationship = exports.querySupplierInfo = exports.getMyAgentList = exports.pageOrdersWithMobile = exports.queryBanners = exports.sendCodeOrderDetail = exports.bbkOrderDetail = exports.sendCodeStatus = exports.addSendingCodeOrder = exports.getSendingCodeInfo = exports.generateSendingCode = exports.getSendingCodeByUser = exports.saveUserTags = exports.recordNotice = exports.queryNotice = exports.miniPlatformAuthor = exports.selectOrderInfos = exports.setBuriedPoint = exports.setJuanPiKey = exports.queryInterceptors = exports.cancelInterceptors = exports.addInterceptors = exports.checkBillCode = exports.approveRemind = exports.getStaffInfoByCode = exports.queryProtocolInfoList = exports.queryProtocolInfo = exports.miniRealName = exports.applyProtocol = exports.getAllBrands = exports.getByBrand = exports.getPrinterConfig = exports.deleteDeviceDeploy = exports.updateDeviceLabel = exports.AddOrderPrintRecord = exports.getMailNo = exports.zztOrderNumberBat = exports.ZZTOrderNumber = exports.GetProtocolDetailsByUser = exports.addShareAccount = exports.generateSheetshareCode = exports.queryShareAccount = exports.queryShareSheetRecord = exports.updateShareUseUserRemark = exports.deleteShareAccount = exports.queryShareSheetNum = exports.getProtocolSatffElectronicInfoNew = exports.getProtocolSatffElectronicInfo = exports.updateCustomerShopInfo = exports.updateCustomerUserInfo = exports.getCustomerUserInfo = exports.wechatSwitchMobile = exports.switchMobile = void 0;exports.getSecTokenByBX = exports.taoBaoToptokenApi = exports.taobaoSignApi = exports.onlineAuthShopApi = exports.getShopsBaseInfoApi = exports.getPropertiesFromApollo = exports.getDefaultShopInfo = exports.addOrUpdateAddress = exports.deleteAddressList = exports.pageAddress = exports.limitAddressExportMaxCount = exports.getMiniFileUrl = exports.exportMiniStopArea = exports.cannotArriveLimitMini = exports.updateRemark = exports.deleteFaceShare = exports.getJdOrderData = exports.pddReceiverAddress = exports.pddReceiverPhone = exports.pddReceiverName = void 0;var _regenerator = _interopRequireDefault(__webpack_require__(/*! ./node_modules/@babel/runtime/regenerator */ 10));var _regenerator2 = _interopRequireDefault(__webpack_require__(/*! ../libs/regenerator */ 13));
+var _userDto = __webpack_require__(/*! @/utils/userDto.js */ 15);
+var _data = __webpack_require__(/*! ../service/data */ 16);function _interopRequireDefault(obj) {return obj && obj.__esModule ? obj : { default: obj };}function _slicedToArray(arr, i) {return _arrayWithHoles(arr) || _iterableToArrayLimit(arr, i) || _unsupportedIterableToArray(arr, i) || _nonIterableRest();}function _nonIterableRest() {throw new TypeError("Invalid attempt to destructure non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method.");}function _unsupportedIterableToArray(o, minLen) {if (!o) return;if (typeof o === "string") return _arrayLikeToArray(o, minLen);var n = Object.prototype.toString.call(o).slice(8, -1);if (n === "Object" && o.constructor) n = o.constructor.name;if (n === "Map" || n === "Set") return Array.from(o);if (n === "Arguments" || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(n)) return _arrayLikeToArray(o, minLen);}function _arrayLikeToArray(arr, len) {if (len == null || len > arr.length) len = arr.length;for (var i = 0, arr2 = new Array(len); i < len; i++) {arr2[i] = arr[i];}return arr2;}function _iterableToArrayLimit(arr, i) {if (typeof Symbol === "undefined" || !(Symbol.iterator in Object(arr))) return;var _arr = [];var _n = true;var _d = false;var _e = undefined;try {for (var _i = arr[Symbol.iterator](), _s; !(_n = (_s = _i.next()).done); _n = true) {_arr.push(_s.value);if (i && _arr.length === i) break;}} catch (err) {_d = true;_e = err;} finally {try {if (!_n && _i["return"] != null) _i["return"]();} finally {if (_d) throw _e;}}return _arr;}function _arrayWithHoles(arr) {if (Array.isArray(arr)) return arr;}function asyncGeneratorStep(gen, resolve, reject, _next, _throw, key, arg) {try {var info = gen[key](arg);var value = info.value;} catch (error) {reject(error);return;}if (info.done) {resolve(value);} else {Promise.resolve(value).then(_next, _throw);}}function _asyncToGenerator(fn) {return function () {var self = this,args = arguments;return new Promise(function (resolve, reject) {var gen = fn.apply(self, args);function _next(value) {asyncGeneratorStep(gen, resolve, reject, _next, _throw, "next", value);}function _throw(err) {asyncGeneratorStep(gen, resolve, reject, _next, _throw, "throw", err);}_next(undefined);});};}function ownKeys(object, enumerableOnly) {var keys = Object.keys(object);if (Object.getOwnPropertySymbols) {var symbols = Object.getOwnPropertySymbols(object);if (enumerableOnly) symbols = symbols.filter(function (sym) {return Object.getOwnPropertyDescriptor(object, sym).enumerable;});keys.push.apply(keys, symbols);}return keys;}function _objectSpread(target) {for (var i = 1; i < arguments.length; i++) {var source = arguments[i] != null ? arguments[i] : {};if (i % 2) {ownKeys(Object(source), true).forEach(function (key) {_defineProperty(target, key, source[key]);});} else if (Object.getOwnPropertyDescriptors) {Object.defineProperties(target, Object.getOwnPropertyDescriptors(source));} else {ownKeys(Object(source)).forEach(function (key) {Object.defineProperty(target, key, Object.getOwnPropertyDescriptor(source, key));});}}return target;}function _defineProperty(obj, key, value) {if (key in obj) {Object.defineProperty(obj, key, { value: value, enumerable: true, configurable: true, writable: true });} else {obj[key] = value;}return obj;}var _require =
+__webpack_require__(/*! ./zcat.uni.min.js */ 17),zcat = _require.zcat;
+var CONTENT_TYPE = 'application/x-www-form-urlencoded; charset=UTF-8';
+var ENV = 'test';exports.ENV = ENV;
+var baseUrl = {
+  dev: 'https://kdgjxcx.gw-dev.ztosys.com',
+  // test: 'https://kdgj2.test.ztosys.com',
+  test: 'https://kdgjxcx.gw-test.ztosys.com',
+  test2: 'https://kdgjxcx.gw-test.ztosys.com',
+  pro: 'https://yddapp.zto.com',
+  mock: 'http://yapi.dev.ztosys.com/mock/2334' }[
+ENV];
+var userCenterCaptchaImageUrl = {
+  dev: 'https://mapi-test.zto.cn',
+  test: 'https://mapi-test.zto.cn',
+  test2: 'https://mapi-test.zto.cn',
+  pro: 'https://mapi.zto.com',
+  mock: 'http://yapi.dev.ztosys.com/mock/2334' }[
+ENV];
+var userCenterUrl = {
+  dev: 'http://10.9.35.55:8080',
+  test: 'http://10.9.35.55:8080',
+  test2: 'http://10.9.35.55:8080',
+  pro: 'https://hdgateway.zto.com',
+  mock: 'http://yapi.dev.ztosys.com/mock/2334' }[
+ENV];
+var bsUrl = {
+  dev: 'http://10.9.35.91',
+  test: 'http://10.9.35.91',
+  test2: 'http://10.9.35.91',
+  pro: 'https://yundadan.zto.com',
+  mock: 'http://yapi.dev.ztosys.com/mock/2334' }[
+ENV];
+var buriedPointUrl = {
+  dev: 'http://10.9.44.74:8080',
+  test: 'http://10.9.44.74:8080',
+  test2: 'http://10.9.44.74:8080',
+  pro: 'https://bpgateway.zto.com',
+  mock: 'http://yapi.dev.ztosys.com/mock/2334' }[
+ENV];
+var wayBillUrl = {
+  // dev: 'http://10.10.129.116:8080/index.html',//本地测试
+  dev: 'https://eprint.zto.com/billTrack/index.html',
+  pro: 'https://eprint.zto.com/billTrack/index.html',
+  test: 'https://eprint.zto.com/billTrack/index.html',
+  test2: 'https://eprint.zto.com/billTrack/index.html',
+  mock: 'http://yapi.dev.ztosys.com/mock/2334' }[
+ENV];exports.wayBillUrl = wayBillUrl;
+var uploadUrl = {
+  dev: 'https://keeper.zto.com',
+  pro: 'https://keeper.zto.com',
+  test: 'https://keeper.zto.com',
+  test2: 'https://keeper.zto.com',
+  mock: 'http://yapi.dev.ztosys.com/mock/2334' }[
+ENV]; //广告中心接口域名
+exports.uploadUrl = uploadUrl;
+var adBaseUrl = {
+  pro: 'https://ad-putting.gw.zt-express.com',
+  test: 'https://ad-putting.gw-test.ztosys.com',
+  test2: 'https://ad-putting.gw-test.ztosys.com',
+  dev: 'https://ad-putting.gw-test.ztosys.com',
+  mock: 'http://yapi.dev.ztosys.com/mock/2334' }[
+ENV]; // 年度账单H5域名
+exports.adBaseUrl = adBaseUrl;
+var newBillOrigin = {
+  pro: 'https://steward-new-bill.zto.com',
+  test: 'https://steward-new-bill.test.ztosys.com',
+  test2: 'https://steward-new-bill.test.ztosys.com',
+  // test: 'http://10.10.137.83:8080',
+  dev: 'https://steward-new-bill.kf.ztosys.com',
+  mock: 'http://yapi.dev.ztosys.com/mock/2334' }[
+ENV]; // 获取店铺的对接链接
+exports.newBillOrigin = newBillOrigin;var pddUrlDecrypt = {
+  pro: 'https://kdgjpdd.zt-express.com',
+  // test: 'https://ksgj.test.ztosys.com',
+  test: 'https://kdgjpdd.zt-express.com',
+  test2: 'https://kdgjpdd.zt-express.com',
+  dev: 'https://kdgjpdd.zt-express.com',
+  mock: 'https://kdgjpdd.zt-express.com' }[
+ENV]; // 年度账单H5域名
+exports.pddUrlDecrypt = pddUrlDecrypt;var getShopLink = function getShopLink(platform, userid) {
+  var link = "".concat(bsUrl, "/authForMini?platform=") + platform + '&user=' + userid + '&token=' + _userDto.dto.getUserDto.xToken;
+  return link;
+};exports.getShopLink = getShopLink;
+
+function invokeAsync(url, params) {
+  return new Promise(function (resolve, reject) {
+    var context = _objectSpread(_objectSpread({
+      url: url },
+    params), {}, {
+      success: function success(res) {
+        if (res.data && res.data.statusCode === 'S208') {
+          uni.hideLoading();
+          wxLogin().
+          then(function (resWxLogin) {return miniappLogin(resWxLogin);}).
+          then( /*#__PURE__*/function () {var _ref = _asyncToGenerator( /*#__PURE__*/_regenerator.default.mark(function _callee(resMiniLogin) {return _regenerator.default.wrap(function _callee$(_context) {while (1) {switch (_context.prev = _context.next) {case 0:if (
+
+                      resMiniLogin) {_context.next = 3;break;}
+                      uni.showModal({
+                        title: '温馨提示',
+                        content: '登录后才可进行更多操作，请登录',
+                        cancelText: '暂不登录',
+                        confirmText: '立即登录',
+                        cancelColor: '#333333',
+                        confirmColor: '#3B95FA',
+                        success: function success(res) {
+                          if (res.confirm) {
+                            uni.navigateTo({ url: '/pages/authorization/authorization' });
+                          }
+                        } });return _context.abrupt("return",
+
+                      false);case 3:
+                      // debugger
+                      // 初始化页面，尝试唤起年度账单
+                      resolve(res.data);case 4:case "end":return _context.stop();}}}, _callee);}));return function (_x) {return _ref.apply(this, arguments);};}());
+
+          // uni.showModal({
+          //     title: '温馨提示',
+          //     content: '登录后才可进行更多操作，请登录',
+          //     cancelText: '暂不登录',
+          //     confirmText: '立即登录',
+          //     cancelColor: '#333333',
+          //     confirmColor: '#3B95FA',
+          //     success: function (res) {
+          //         if (res.confirm) {
+          //             uni.navigateTo({
+          //                 url: '/pages/authorization/authorization'
+          //             });
+          //         }
+          //     }
+          // });
+        } else {
+          resolve(res.data);
+        }
+      },
+      fail: function fail(err) {
+        reject(err);
+      } });
+
+    console.log('[wx.request] ', url, params);
+    uni.request(context);
+  });
+}
+
+function invokeAuthenticate(url, params, version) {
+  var userDto = _userDto.dto.getUserDto;
+  params.data['unionid'] = userDto.unionid;
+  params.method = 'POST';
+
+  if (userDto && userDto.openid && userDto.openid != undefined && userDto.openid != 'undefined') {
+    params.data['openid'] = userDto.openid;
+    params.header = {
+      'content-type': CONTENT_TYPE,
+      'X-Token': userDto.xToken,
+      'clientsource': 'miniApp' };
+
+    if (ENV === 'test2') {
+      params.header['x-dubbo-tag'] = 'fat2';
+    }
+    console.log('version:' + version);
+
+    if (!version) {
+      params.header['X-Ca-Version'] = '2';
+    } else {
+      params.header['X-Ca-Version'] = version;
+    }
+  }
+
+  return invokeAsync(url, params);
+}
+
+function invokePermit(url, params, version) {
+  var userDto = _userDto.dto.getUserDto;
+
+  if (userDto && userDto.openid && userDto.openid != undefined && userDto.openid != 'undefined') {
+    params.data['openid'] = userDto.openid;
+    params.data['unionid'] = userDto.unionid;
+    params.method = 'POST';
+    params.header = {
+      'content-type': CONTENT_TYPE,
+      'clientsource': 'miniApp' };
+
+    if (ENV === 'test2') {
+      params.header['x-dubbo-tag'] = 'fat2';
+    }
+    if (version) {
+      params.header['X-Ca-Version'] = version;
+    }
+  }
+
+  return invokeAsync(url, params);
+}
+
+function invokePermitNoOpenid(url, params, _rm, version) {
+  params.method = _rm ? 'GET' : 'POST';
+  params.header = {
+    'content-type': CONTENT_TYPE,
+    'clientsource': 'miniApp' };
+
+  if (ENV === 'test2') {
+    params.header['x-dubbo-tag'] = 'fat2';
+  }
+  if (version) {
+    params.header['X-Ca-Version'] = version;
+  }
+
+  return invokeAsync(url, params);
+} // 获取级联数据
+
+var loadRegionData = function loadRegionData() {
+  invokePermitNoOpenid(
+  'https://platformapi.zto.com/get/basearea',
+  { data: {} },
+  'get').
+
+  then(function (res) {
+    handleRegionData(res.result);
+  }).
+  catch(function (err) {
+    invokePermitNoOpenid(
+    'https://platform.zto.com/get/basearea',
+    { data: {} },
+    'get').
+    then(function (res) {
+      handleRegionData(res.result);
+    });
+  });
+};exports.loadRegionData = loadRegionData;
+var getToken = function getToken(url, params) {
+  var userDto = _userDto.dto.getUserDto;
+
+  if (userDto && userDto.openid && userDto.openid != undefined && userDto.openid != 'undefined') {
+    return userDto.xToken;
+  }
+
+  return null;
+};exports.getToken = getToken;
+
+var fsm = uni.getFileSystemManager();
+
+var FILE_BASE_NAME = 'tmp_base64src'; //自定义文件名
+
+/** base64字符串图片数据处理
+ *
+ * @param {String} base64data
+ * @param {Function} cb
+ */
+
+var base64src = function base64src(base64data, cb) {
+  // 变量的解构赋值。正则表达式获取数据、格式
+  var _ref2 = /data:image\/(\w+);base64,(.*)/.exec(base64data) || [],_ref3 = _slicedToArray(_ref2, 3),format = _ref3[1],bodyData = _ref3[2];
+
+  if (!format) {
+    return new Error('ERROR_BASE64SRC_PARSE');
+  } // 文件存储路径
+
+  var filePath = "".concat(wx.env.USER_DATA_PATH, "/").concat(FILE_BASE_NAME, ".").concat(format); // 字符串转字节流
+
+  var buffer = uni.base64ToArrayBuffer(bodyData); // 写入磁盘
+
+  fsm.writeFile({
+    filePath: filePath,
+    data: buffer,
+    encoding: 'binary',
+
+    success: function success() {
+      cb(filePath);
+    },
+
+    fail: function fail() {
+      return new Error('ERROR_BASE64SRC_WRITE');
+    } });
+
+};exports.base64src = base64src;
+var handleRegionData = function handleRegionData(data) {
+  data.forEach(function (item, i) {
+    if (item.text == '海外') {
+      data.splice(i, 1);
+    }
+
+    if (item.text == '澳门特别行政区') {
+      data[i] = {
+        largeArea: '港澳台',
+        children: [
+        {
+          text: '澳门半岛',
+          value: 820100,
+          children: [
+          {
+            text: '澳门半岛',
+            value: 820100,
+            children: [] }] },
+
+
+
+        {
+          text: '离岛',
+          value: 820200,
+          children: [
+          {
+            text: '离岛',
+            value: 820200,
+            children: [] }] }],
+
+
+
+
+        text: '澳门特别行政区',
+        value: 820000 };
+
+    }
+  });
+  uni.setStorageSync('region', data);
+}; // 加载远端 Unicode
+exports.handleRegionData = handleRegionData;
+var loadUnicodeChr = function loadUnicodeChr(index) {
+  if (index > 10) {
+    return;
+  }
+
+  queryUnicodeUrl().
+  then(function (res) {
+    uni.request({
+      url: res || '',
+      success: function success(res) {
+        console.log('加载远端UnicodeChr成功:', res);
+        getApp().globalData.unicodeChrData = res.data;
+      },
+      fail: function fail(res) {
+        setTimeout(function () {
+          loadUnicodeChr(++index);
+        }, 300);
+      } });
+
+  }).
+  catch(function (err) {
+    setTimeout(function () {
+      loadUnicodeChr(++index);
+    }, 300);
+  });
+}; // 加载远端 Ascii
+exports.loadUnicodeChr = loadUnicodeChr;
+var loadAnsicodeChr = function loadAnsicodeChr(index) {
+  if (index > 10) {
+    return;
+  }
+
+  queryAnsicodeUrl().
+  then(function (res) {
+    uni.request({
+      url: res || '',
+      success: function success(res) {
+        console.log('加载远端AnsicodeChr成功:', res);
+        getApp().globalData.ansicodeChrData = res.data;
+      },
+      fail: function fail(res) {
+        setTimeout(function () {
+          loadAnsicodeChr(++index);
+        }, 300);
+      } });
+
+  }).
+  catch(function (err) {
+    setTimeout(function () {
+      loadAnsicodeChr(++index);
+    }, 300);
+  });
+}; // 获取Ansicode 文件 url
+exports.loadAnsicodeChr = loadAnsicodeChr;
+var queryAnsicodeUrl = function queryAnsicodeUrl(params) {
+  return invokeAsync("".concat(baseUrl, "/queryAnsicodeUrl"), { data: params });
+}; // 获取Unicode 文件 url
+exports.queryAnsicodeUrl = queryAnsicodeUrl;
+var queryUnicodeUrl = function queryUnicodeUrl(params) {
+  return invokeAsync("".concat(baseUrl, "/queryUnicodeUrl"), { data: params });
+}; // 获取系统信息，判断是否支持蓝牙
+exports.queryUnicodeUrl = queryUnicodeUrl;
+var loadSystemInfo = function loadSystemInfo(app) {
+  uni.getSystemInfo({
+    success: function success(res) {
+      console.log('获取系统信息成功', res);
+      var system = res.system.toUpperCase();
+      app.globalData.userSystem = system;
+      app.globalData.supportBlue = uni.canIUse('openBluetoothAdapter');
+    } });
+
+}; // 获取各订单状态总数
+exports.loadSystemInfo = loadSystemInfo;
+var queryOrderStatusTotal = function queryOrderStatusTotal(params) {
+  return invokeAuthenticate("".concat(baseUrl, "/order_queryOrderStatusTotal"), { data: params });
+}; // 获取我的订单列表
+exports.queryOrderStatusTotal = queryOrderStatusTotal;
+var selectBillList = function selectBillList(params) {
+  return invokeAuthenticate("".concat(baseUrl, "/orderSelectBillList"), { data: params });
+}; // 获取异常订单列表
+exports.selectBillList = selectBillList;
+var exceptionList = function exceptionList(params) {
+  return invokeAuthenticate("".concat(baseUrl, "/pageReportAbnormal"), { data: params });
+}; // 获取异常订单订单详情
+exports.exceptionList = exceptionList;
+var getProblemOrderInfo = function getProblemOrderInfo(params) {
+  return invokeAuthenticate("".concat(
+  baseUrl, "/queryMiniProblemByProblemId"),
+  { data: params },
+  '1');
+
+}; // 获取订单详情
+exports.getProblemOrderInfo = getProblemOrderInfo;
+var selectOrderInfo = function selectOrderInfo(params) {
+  return invokeAuthenticate("".concat(baseUrl, "/orderSelectOrderInfo"), { data: params });
+}; // 问题件详情接口
+exports.selectOrderInfo = selectOrderInfo;
+var selectExceptionBillInfo = function selectExceptionBillInfo(params) {
+  return invokeAuthenticate("".concat(baseUrl, "/orderSelectExceptionBillInfo"), { data: params });
+}; //根据运单号查询问题件
+exports.selectExceptionBillInfo = selectExceptionBillInfo;
+var queryProblemByBillCode = function queryProblemByBillCode(params) {
+  return invokeAuthenticate("".concat(
+  baseUrl, "/queryProblemByBillCode"),
+  { data: params },
+  '1');
+
+}; // 问题件列表接口
+exports.queryProblemByBillCode = queryProblemByBillCode;
+var getProblemOrders = function getProblemOrders(params) {
+  return invokeAuthenticate("".concat(
+  baseUrl, "/queryMiniProblemInfo"),
+  { data: params },
+  '1');
+
+}; //查询公众号关注状态
+exports.getProblemOrders = getProblemOrders;
+var getWeChatUserInfo = function getWeChatUserInfo(params) {
+  return invokeAuthenticate("".concat(
+  baseUrl, "/getWeChatUserInfo"),
+  { data: params },
+  '1');
+
+}; // 查看开关状态
+exports.getWeChatUserInfo = getWeChatUserInfo;
+var getStatus = function getStatus(params) {
+  return invokeAuthenticate("".concat(
+  baseUrl, "/getStatus"),
+  { data: params },
+  '1');
+
+}; // 保存用户提醒设置的开关状态
+exports.getStatus = getStatus;
+var saveStatus = function saveStatus(params) {
+  return invokeAuthenticate("".concat(
+  baseUrl, "/saveStatus"),
+  { data: params },
+  '1');
+
+}; //设置问题件提醒开关状态
+exports.saveStatus = saveStatus;
+var setProblemSwitchStatus = function setProblemSwitchStatus(params) {
+  return invokeAuthenticate("".concat(
+  baseUrl, "/setProblemSwitchStatus"),
+  { data: params },
+  '1');
+
+}; //查询问题件提醒开关状态
+exports.setProblemSwitchStatus = setProblemSwitchStatus;
+var getProblemSwitchStatus = function getProblemSwitchStatus(params) {
+  return invokeAuthenticate("".concat(
+  baseUrl, "/getProblemSwitchStatus"),
+  { data: params },
+  '1');
+
+}; //统计问题件数量
+exports.getProblemSwitchStatus = getProblemSwitchStatus;
+var countMiniProblemInfo = function countMiniProblemInfo(params) {
+  return invokeAuthenticate("".concat(
+  baseUrl, "/countMiniProblemInfo"),
+  { data: params },
+  '1');
+
+}; // 回复
+exports.countMiniProblemInfo = countMiniProblemInfo;
+var replyProblem = function replyProblem(params) {
+  return invokeAuthenticate("".concat(
+  baseUrl, "/miniAnwerProblem"),
+  { data: params },
+  '1');
+
+}; // 订单打印
+exports.replyProblem = replyProblem;
+var printOrders = function printOrders(params) {
+  return invokeAuthenticate("".concat(
+  baseUrl, "/printMiniOrders"),
+  { data: params },
+  params.version);
+
+}; // 获取待发货订单列表;兼容我寄的查询列表
+exports.printOrders = printOrders;
+var selectPayOrderList = function selectPayOrderList(params) {
+  return invokeAuthenticate("".concat(baseUrl, "/orderSelectPayOrderList"), { data: params });
+}; // 修改订单详情
+exports.selectPayOrderList = selectPayOrderList;
+var updateOrder = function updateOrder(params) {
+  return invokeAuthenticate("".concat(baseUrl, "/updateOrder"), { data: params });
+}; // 获取店铺信息
+exports.updateOrder = updateOrder;
+var profileGetMiniAppShops = function profileGetMiniAppShops(params) {
+  return invokeAuthenticate("".concat(baseUrl, "/profileGetMiniAppShops"), { data: params });
+}; // 订单发货
+exports.profileGetMiniAppShops = profileGetMiniAppShops;
+var sendOrders = function sendOrders(params) {
+  return invokeAuthenticate("".concat(baseUrl, "/sendOrders"), { data: params });
+}; // 订单删除
+exports.sendOrders = sendOrders;
+var deleteOrder = function deleteOrder(params) {
+  return invokeAuthenticate("".concat(baseUrl, "/deleteOrder"), { data: params });
+}; // 打印发货配置方法
+exports.deleteOrder = deleteOrder;
+var getMiniAppUserDeploy = function getMiniAppUserDeploy(params) {
+  return invokeAuthenticate("".concat(baseUrl, "/profileGetMiniAppUserDeploy"), { data: params });
+}; // 打印发货配置方法
+exports.getMiniAppUserDeploy = getMiniAppUserDeploy;
+var addOrUpdateAbnormalDeploy = function addOrUpdateAbnormalDeploy(params) {
+  return invokeAuthenticate("".concat(baseUrl, "/profileAddOrUpdateAbnormalDeploy"), { data: params });
+}; // 获取电子面单方法
+exports.addOrUpdateAbnormalDeploy = addOrUpdateAbnormalDeploy;
+var getElectronicInfo = function getElectronicInfo(params) {
+  return invokeAuthenticate("".concat(baseUrl, "/profileGetElectronicInfo"), { data: params });
+}; // 保存电子面单方法
+exports.getElectronicInfo = getElectronicInfo;
+var saveorUpdatelectronicInfo = function saveorUpdatelectronicInfo(params) {
+  return invokeAuthenticate("".concat(baseUrl, "/profileElectronicInfoMaintain"), { data: params });
+}; // 保存电子面单方法
+exports.saveorUpdatelectronicInfo = saveorUpdatelectronicInfo;
+var saveorUpdatelectronicInfoNew = function saveorUpdatelectronicInfoNew(params) {
+  return invokeAuthenticate("".concat(
+  baseUrl, "/addOrUpdateElectronic"),
+  { data: params },
+  '1');
+
+}; // 电子面单查网点
+exports.saveorUpdatelectronicInfoNew = saveorUpdatelectronicInfoNew;
+var queryElectronicSiteInfo = function queryElectronicSiteInfo(params) {
+  return invokeAuthenticate("".concat(
+  baseUrl, "/queryElectronicSite"),
+  { data: params },
+  '1');
+
+}; // 删除电子面单
+exports.queryElectronicSiteInfo = queryElectronicSiteInfo;
+var deleteElectronicInfo = function deleteElectronicInfo(params) {
+  return invokeAuthenticate("".concat(baseUrl, "/deleteElectronicInfo"), { data: params });
+}; // 删除电子面单
+exports.deleteElectronicInfo = deleteElectronicInfo;
+var deleteElectronicInfoNew = function deleteElectronicInfoNew(params) {
+  return invokeAuthenticate("".concat(
+  baseUrl, "/delElectronic"),
+  { data: params },
+  '1');
+
+}; // 运单跟踪接口
+exports.deleteElectronicInfoNew = deleteElectronicInfoNew;
+var orderBillCodeTrack = function orderBillCodeTrack(params) {
+  return invokeAuthenticate("".concat(
+  baseUrl, "/orderBillCodeTrack"),
+  { data: params },
+  '3');
+
+}; // 保存用户打印机信息
+exports.orderBillCodeTrack = orderBillCodeTrack;
+var saveUserLastPrinter = function saveUserLastPrinter(params) {
+  return invokeAuthenticate("".concat(baseUrl, "/saveUserLastPrinter"), { data: params });
+}; // 查询用户最后一次连接配置
+exports.saveUserLastPrinter = saveUserLastPrinter;
+var queryUserLastPrinter = function queryUserLastPrinter(params) {
+  return invokeAuthenticate("".concat(baseUrl, "/queryUserLastPrinter"), { data: params });
+};
+/** 云打印接口
+    *
+    * @example
+    *
+    * const result = await doPrint({
+    * orderIds: ["0_LocalOffline_20200608110131427_GJ20072017583249764000010035"],
+    * expressNo: 00006.670,
+    * expressName: 中通快递,
+    * deviceId: ZC86971503379811,
+    * pFlag: 1,
+    * qrcodeId:'',
+    *  repeat: false,
+    * userNickName: GJ13122718991_5558,
+    * templateId: 221,
+    * printerName: ceshi
+    * shareId: null })
+    *
+    * @param {Object} params 待打印信息
+    *
+    */exports.queryUserLastPrinter = queryUserLastPrinter;
+
+var doPrint = function doPrint(params) {
+  return invokeAuthenticate("".concat(
+  baseUrl, "/doPrint"),
+  { data: params },
+  params.version);
+
+}; // 删除用户最后一次连接设备
+exports.doPrint = doPrint;
+var deleteUserLastDevice = function deleteUserLastDevice(params) {
+  return invokeAuthenticate("".concat(baseUrl, "/deleteUserLastDevice"), { data: params });
+}; // 重新打印
+exports.deleteUserLastDevice = deleteUserLastDevice;
+var reprintOrder = function reprintOrder(params) {
+  return invokeAuthenticate("".concat(baseUrl, "/reprintOrder"), { data: params });
+}; // 查询我收的订单列表
+exports.reprintOrder = reprintOrder;
+var selectSendToMe = function selectSendToMe(params) {
+  return invokeAuthenticate("".concat(baseUrl, "/selectSendToMe"), { data: params });
+}; //------------------------------------------------用户相关 begin---------------------------------------------------------------
+// 发短信
+exports.selectSendToMe = selectSendToMe;
+var sendvericode = function sendvericode(params) {
+  return invokeAuthenticate("".concat(
+  baseUrl, "/userSendvericode"),
+  { data: params },
+  '3');
+
+};
+/**
+    * 获取面单模版列表
+    *
+    * @example
+    * const result = await queryMiniTemplates()
+    * console.debug(result)
+    * {
+      result: [{
+       systemDefault: false
+       expressName: "中通快递"
+       templateName: "76*180三联（蓝牙版）"
+       expressCd: "ZTO"
+       urlTemplate: "http://cloudprint.cainiao.com/template/standard/278404/3"
+       templateId: 277
+       urlImage: "https://fscdn.zto.com/fs1/M03/EC/DE/wKhBFl3KR12AXZyBAAJFzZQIhH8907.jpg"
+      }]
+    }
+    *
+    * @param {{}} params 空对象
+    */exports.sendvericode = sendvericode;
+
+var queryMiniTemplates = function queryMiniTemplates(params) {
+  return invokeAsync("".concat(baseUrl, "/queryMiniTemplates"), { data: params });
+}; // 获取图形验证图片
+exports.queryMiniTemplates = queryMiniTemplates;
+var generateGraphicVerificationCode = function generateGraphicVerificationCode(params) {
+  return invokeAuthenticate("".concat(baseUrl, "/generateGraphicVerificationCode"), { data: params });
+}; // 保存用户信息
+exports.generateGraphicVerificationCode = generateGraphicVerificationCode;
+var saveUserMiniApp = function saveUserMiniApp(params) {
+  return invokePermit("".concat(
+  baseUrl, "/userSaveUserMiniApp"),
+  { data: params },
+  '2');
+
+}; // 根据openid获取微信用户信息
+exports.saveUserMiniApp = saveUserMiniApp;
+var getOpenIdTokenInfo = function getOpenIdTokenInfo(params) {
+  return invokePermit("".concat(
+  baseUrl, "/userGetOpenIdTokenInfo"),
+  { data: params },
+  '2');
+
+}; // 待确认订单列表查询
+exports.getOpenIdTokenInfo = getOpenIdTokenInfo;
+var searchOrders = function searchOrders(params) {
+  return invokeAuthenticate("".concat(baseUrl, "/searchOrders"), { data: params });
+}; // 取消、确认订单
+exports.searchOrders = searchOrders;
+var bbk_updateOrder = function bbk_updateOrder(params) {
+  return invokeAuthenticate("".concat(baseUrl, "/bbk_updateOrder"), { data: params });
+}; // 我买的商品
+exports.bbk_updateOrder = bbk_updateOrder;
+var myGoods = function myGoods(params) {
+  return invokeAuthenticate("".concat(baseUrl, "/myBuyList"), { data: params });
+}; // 我的商品-(条件)查询
+exports.myGoods = myGoods;
+var bbkQueryProductList = function bbkQueryProductList(params) {
+  return invokeAuthenticate("".concat(baseUrl, "/bbkQueryProductList"), { data: params });
+}; // 我的商品-新增/编辑
+exports.bbkQueryProductList = bbkQueryProductList;
+var bbkAddOrUpdateProduct = function bbkAddOrUpdateProduct(params) {
+  return invokeAuthenticate("".concat(baseUrl, "/bbkAddOrUpdateProduct"), { data: params });
+}; // 我的商品-逻辑删除
+exports.bbkAddOrUpdateProduct = bbkAddOrUpdateProduct;
+var bbkDeleteProduct = function bbkDeleteProduct(params) {
+  return invokeAuthenticate("".concat(baseUrl, "/bbkDeleteProduct"), { data: params });
+};
+/** 生成分享编号接口
+    *
+    * @example
+    *
+    * const res = await generateShevlesNo({})
+    * const num = res.result // 编号
+    * console.log(num)
+    *
+    * @param {Object} params 空对象
+    */exports.bbkDeleteProduct = bbkDeleteProduct;
+
+var generateShevlesNo = function generateShevlesNo(params) {
+  return invokeAuthenticate("".concat(baseUrl, "/generateShevlesNo"), { data: params });
+}; // 用户创建分享记录接口
+exports.generateShevlesNo = generateShevlesNo;
+var addShevles = function addShevles(params) {
+  return invokeAuthenticate("".concat(baseUrl, "/addShevles"), { data: params });
+}; // 分享页信息查询接口
+exports.addShevles = addShevles;
+var searchShevles = function searchShevles(params) {
+  return invokeAuthenticate("".concat(baseUrl, "/searchShevles"), { data: params });
+}; // 经纬度获取省市区信息
+exports.searchShevles = searchShevles;
+var getGPSAddress = function getGPSAddress(params) {
+  return invokeAuthenticate("".concat(baseUrl, "/userGetGPSAddress"), { data: params });
+}; // 用户在分享页新增订单接口
+exports.getGPSAddress = getGPSAddress;
+var bbk_addOrder = function bbk_addOrder(params) {
+  return invokeAuthenticate("".concat(baseUrl, "/bbk_addOrder"), { data: params });
+}; // 退出帐号
+exports.bbk_addOrder = bbk_addOrder;
+var cancelUserBind = function cancelUserBind(params) {
+  return invokeAuthenticate("".concat(baseUrl, "/cancelUserBind"), { data: params });
+}; // 批量下单到中通
+exports.cancelUserBind = cancelUserBind;
+var batchOrderToZto = function batchOrderToZto(params) {
+  return invokeAuthenticate("".concat(baseUrl, "/batchOrderToZto"), { data: params });
+}; // 已取消
+exports.batchOrderToZto = batchOrderToZto;
+var batchCancelOrder = function batchCancelOrder(params) {
+  return invokeAuthenticate("".concat(baseUrl, "/batchCancelOrder"), { data: params });
+}; // 扫码绑定快递员
+exports.batchCancelOrder = batchCancelOrder;
+var addOrUpdateSalesMan = function addOrUpdateSalesMan(params) {
+  return invokeAuthenticate("".concat(baseUrl, "/addOrUpdateSalesMan"), { data: params });
+}; // 获取绑定快递员
+exports.addOrUpdateSalesMan = addOrUpdateSalesMan;
+var getSalesMan = function getSalesMan(params) {
+  return invokeAuthenticate("".concat(baseUrl, "/getSalesMan"), { data: params });
+}; // 设备配置的保存更新方法
+exports.getSalesMan = getSalesMan;
+var cloudPrintScan = function cloudPrintScan(params) {
+  return invokeAuthenticate("".concat(baseUrl, "/saveAndUpdateDeviceDeploy"), { data: params });
+}; // 查询用户对应的设备信息
+exports.cloudPrintScan = cloudPrintScan;
+var queryDeviceDeploy = function queryDeviceDeploy(params) {
+  return invokeAuthenticate("".concat(baseUrl, "/queryDeviceDeploy"), { data: params });
+}; // 对接实名认证接口
+exports.queryDeviceDeploy = queryDeviceDeploy;
+var userRealName = function userRealName(params) {
+  return invokeAuthenticate("".concat(baseUrl, "/userRealName"), { data: params });
+}; // 实名认证
+exports.userRealName = userRealName;
+var personalRealName = function personalRealName(params) {
+  return invokeAuthenticate("".concat(baseUrl, "/personalRealName"), { data: params });
+}; // 授权绑定用户接口
+exports.personalRealName = personalRealName;
+var wechatAuthBind = function wechatAuthBind(params) {
+  return invokeAuthenticate("".concat(baseUrl, "/wechatAuthBind"), { data: params });
+}; // 查询用户偏好设置
+exports.wechatAuthBind = wechatAuthBind;
+var getUserHobby = function getUserHobby(params) {
+  return invokeAuthenticate("".concat(
+  baseUrl, "/getCustomerPreference"),
+  { data: params || {} },
+  '3');
+
+}; // 设置用户偏好设置
+exports.getUserHobby = getUserHobby;
+var setUserHobby = function setUserHobby(params) {
+  var mode = JSON.parse(params.request).mode;
+  var version = '3';
+
+  if (mode === '0') {
+    version = '4';
+    params = { preferenceValue: JSON.parse(params.request).preferenceValue };
+  }
+
+  return invokeAuthenticate("".concat(
+  baseUrl, "/setCustomerPreference"),
+  { data: params },
+  version);
+
+}; //------------------------------------------------用户相关 end---------------------------------------------------------------
+// ---------------------------------------------------- 新建订单模块 start -----------------------------------------------------
+// 获取物品信息列表
+exports.setUserHobby = setUserHobby;
+var getFavoriteGood = function getFavoriteGood(params) {
+  return invokeAuthenticate("".concat(
+  baseUrl, "/getFavoriteGood"),
+  { data: params },
+  '1');
+
+};
+/** 保存新增订单
+    *
+    * @example
+    * const result = await addOrder({senderInfo: {"sendMan":"","sendMobile":"","sendProvince":"","sendCity":"","sendCounty":"","sendAddress":""}, recInfoList: [{"recMan":"Lu","recMobile":"13122718991","recProvince":"北京","recCity":"北京市","recCounty":"东城区","recAddress":"华南路1685号","goodsType":"生活用品","packageTotal":1,"buyerMessage":"","weight":1}]})
+    * console.log(result) // {"result":[{"orderId":"0_LocalOffline_20200703142417326_GJ2007201339469839236891272","orderCode":"GJ2007201339469839236891272"}],"success":true,"message":"成功","status":true,"statusCode":200}
+    *
+    * @param {Object} params
+    * 收、寄件人参数
+    */exports.getFavoriteGood = getFavoriteGood;
+
+var addOrder = function addOrder(params) {
+  return invokeAuthenticate("".concat(baseUrl, "/addOrder"), { data: params });
+}; // 智能解析
+exports.addOrder = addOrder;
+var parseAddress = function parseAddress(params) {
+  return invokeAuthenticate("".concat(baseUrl, "/parseAddress"), { data: params });
+}; // 获取寄件人地址簿
+exports.parseAddress = parseAddress;
+var getSenderAddess = function getSenderAddess(params) {
+  return invokeAuthenticate("".concat(baseUrl, "/getSenderAddess"), { data: params });
+}; // 新增或更新寄件人地址
+exports.getSenderAddess = getSenderAddess;
+var addOrUpdateSenderAddess = function addOrUpdateSenderAddess(params) {
+  return invokeAuthenticate("".concat(baseUrl, "/addOrUpdateSenderAddess"), { data: params });
+}; // 获取收件人地址簿
+exports.addOrUpdateSenderAddess = addOrUpdateSenderAddess;
+var getReceiverAddess = function getReceiverAddess(params) {
+  return invokeAuthenticate("".concat(baseUrl, "/getReceiverAddess"), { data: params });
+}; // 新增或更新收件人地址
+exports.getReceiverAddess = getReceiverAddess;
+var addOrUpdateReceiverAddess = function addOrUpdateReceiverAddess(params) {
+  return invokeAuthenticate("".concat(baseUrl, "/addOrUpdateReceiverAddess"), { data: params });
+}; // 删除收件人
+exports.addOrUpdateReceiverAddess = addOrUpdateReceiverAddess;
+var deleteReceiverAddess = function deleteReceiverAddess(params) {
+  return invokeAuthenticate("".concat(baseUrl, "/deleteReceiverAddess"), { data: params });
+}; // 获取默认寄件人
+exports.deleteReceiverAddess = deleteReceiverAddess;
+var getDefaultSendAddress = function getDefaultSendAddress(params) {
+  return invokeAuthenticate("".concat(baseUrl, "/getDefaultSerderAddress"), { data: params });
+}; // 寄件模块获取用户的配置信息
+exports.getDefaultSendAddress = getDefaultSendAddress;
+var getEorderSetting = function getEorderSetting(params) {
+  return invokeAuthenticate("".concat(
+  baseUrl, "/getEorderSetting"),
+  { data: params },
+  '1');
+
+}; // 获取 C 端验证码
+exports.getEorderSetting = getEorderSetting;
+var sendLoginOrRegisterSmsVerifyCode = function sendLoginOrRegisterSmsVerifyCode(mobile, captchaCodeId, captchaCode) {
+  return new Promise(function (resolve, reject) {
+    uni.request({
+      url: "".concat(userCenterUrl, "/auth_account_sendLoginOrRegisterSmsVerifyCode"),
+      header: {
+        'x-captcha-id': captchaCodeId,
+        'x-captcha-code': captchaCode },
+
+      data: { mobile: mobile },
+      method: 'POST',
+      success: function success(res) {
+        resolve(res.data);
+      },
+      fail: function fail(err) {
+        reject(err);
+      } });
+
+  });
+}; // 获取 C 端 图片验证码的图片
+exports.sendLoginOrRegisterSmsVerifyCode = sendLoginOrRegisterSmsVerifyCode;
+var getCaptchaImage = function getCaptchaImage() {
+  return new Promise(function (resolve, reject) {
+    uni.request({
+      url: "".concat(userCenterCaptchaImageUrl, "/captcha/image"),
+      data: {},
+      method: 'POST',
+      success: function success(res) {
+        resolve(res.data);
+      },
+      fail: function fail(err) {
+        reject(err);
+      } });
+
+  });
+}; // 获取 C 端 Token
+exports.getCaptchaImage = getCaptchaImage;
+var loginOrRegisterBySmsVerifyCode = function loginOrRegisterBySmsVerifyCode(mobile, captcha) {
+  return new Promise(function (resolve, reject) {
+    uni.request({
+      url: "".concat(userCenterUrl, "/auth_account_loginOrRegisterBySmsVerifyCode"),
+      data: {
+        mobile: mobile,
+        verifyCode: captcha,
+        isAgainBind: false },
+
+      method: 'POST',
+      success: function success(res) {
+        resolve(res.data);
+      },
+      fail: function fail(err) {
+        reject(err);
+      } });
+
+  });
+}; // 同步微信地址簿
+exports.loginOrRegisterBySmsVerifyCode = loginOrRegisterBySmsVerifyCode;
+var syncWeChatAddress = function syncWeChatAddress(params) {
+  return invokeAuthenticate("".concat(baseUrl, "/syncWeChatAddress"), { data: params });
+}; // 编辑订单
+exports.syncWeChatAddress = syncWeChatAddress;
+var editOrder = function editOrder(params) {
+  return invokeAuthenticate("".concat(baseUrl, "/editOrder"), { data: params });
+}; // 图片智能解析
+exports.editOrder = editOrder;
+var parseAddressByImage = function parseAddressByImage(params) {
+  return invokeAuthenticate("".concat(baseUrl, "/parseAddressByImage"), { data: params });
+}; // -------------------------------------------------- 新建订单模块 end ---------------------------------------------------
+// --------------------------------------------------- 登录模块 start ---------------------------------------------------
+// 获取微信用户信息
+exports.parseAddressByImage = parseAddressByImage;
+var wxGetUserInfo = function wxGetUserInfo() {
+  return new Promise(function (resolve, reject) {
+    // 获取用户授权列表
+    uni.getSetting({
+      success: function success(res) {
+        // 判断是否已经授权获取用户信息
+        if (res.authSetting['scope.userInfo']) {
+          // 获取用户信息
+          uni.getUserInfo({
+            withCredentials: false,
+            lang: 'zh_CN',
+            success: function success(res) {
+              console.log('获取用户信息成功', res);
+
+              if (getApp().globalData.store) {
+                getApp().globalData.store.dispatch('setState', { userInfo: res.userInfo });
+              }
+
+              resolve(true);
+            },
+            fail: function fail(err) {
+              console.log('获取用户信息失败，跳转到授权页面', err);
+              resolve(false);
+            } });
+
+        } else {
+          console.log('无权获取用户信息，跳转到授权页面', res);
+          resolve(false);
+        }
+      },
+      fail: function fail(err) {
+        console.log('获取用户权限失败，跳转到授权页面', err);
+        resolve(false);
+      } });
+
+  });
+}; // 获取微信登录凭证
+exports.wxGetUserInfo = wxGetUserInfo;
+var wxLogin = function wxLogin() {
+  return new Promise(function (resolve, reject) {
+    uni.login({
+      success: function success(res) {
+        console.log('获取微信登录凭证成功', res);
+        resolve(res);
+      },
+      fail: function fail(err) {
+        console.log('获取微信登录凭证失败', err);
+        reject(false);
+      } });
+
+  });
+};
+/** 登录获取用户信息
+    *
+    * @param {Object} params {code: ''}
+    */exports.wxLogin = wxLogin;
+
+var miniappLogin = function miniappLogin(params) {
+  return new Promise(function (resolve, reject) {
+    invokePermitNoOpenid("".concat(
+    baseUrl, "/miniappLogin"),
+    { data: params },
+    '',
+    '3').
+
+    then( /*#__PURE__*/function () {var _ref4 = _asyncToGenerator( /*#__PURE__*/_regenerator.default.mark(function _callee2(res) {var resGrayMap, grayMap, accountList;return _regenerator.default.wrap(function _callee2$(_context2) {while (1) {switch (_context2.prev = _context2.next) {case 0:if (!
+                res.status) {_context2.next = 28;break;}
+                console.log('zcat.setUserInfo================', res.result.userId, res.result.username);
+                zcat.setUserInfo({
+                  userId: res.result.userId, // 用户唯一标识
+                  userName: res.result.username, // 用户名
+                  map: {
+                    /**
+                         * 如果还有关于用户的其他信息可以依次以KV形式填入，例如
+                         * a: '1',
+                         * b: '2'
+                         * 不支持多层级形式的填入，例如
+                         * a: { b: '1'}
+                         * 多层级的数据或者值为非string类型恐无法使用metabase进行查询！
+                         * 此处的内容将与extra属性中的map合并，具体可以在控制台-网络-其他 查看具体的上报信息格式
+                         * */} });
+
+
+                console.log('miniappLogin======================', zcat);if (
+                res.result.mobile) {_context2.next = 12;break;}
+                console.log('用户未绑定手机号，跳转到绑定手机号页面', res);
+                _userDto.dto.setUserDto = {
+                  openid: res.result.openid,
+                  unionid: res.result.unionid,
+                  xToken: res.result.token };
+
+                console.log(getApp().globalData.store);
+                getApp().globalData.store.dispatch('setState', {
+                  sessionKey: '',
+                  openID: res.result.openid,
+                  unionID: res.result.unionid,
+                  bindShopSwitch: res.result.bindShopSwitch });
+
+
+                resolve(false);_context2.next = 26;break;case 12:
+
+                console.log('获取后台用户信息成功', res);
+                _userDto.dto.setUserDto = {
+                  openid: res.result.openid,
+                  unionid: res.result.unionid,
+                  xToken: res.result.token };
+
+                console.log('getApp()', getApp()); // 灰度接口依赖用户信息，所以在接口成功逻辑里调用
+                _context2.next = 17;return (
+                  grayApi({
+                    FuncNames: ['all'],
+                    userId: res.result.userId,
+                    userName: res.result.username }));case 17:resGrayMap = _context2.sent;
+                //  获取灰度值
+
+                grayMap = {};
+
+                if (resGrayMap.status) {
+                  if (resGrayMap.result && resGrayMap.result.grayMap) {
+                    grayMap = resGrayMap.result.grayMap;
+                  }
+                }
+                getApp().globalData.store.dispatch('setState', {
+                  grayMap: grayMap,
+                  sessionKey: '',
+                  openID: res.result.openid,
+                  unionID: res.result.unionid,
+                  mobile: res.result.mobile,
+                  userName: res.result.username,
+                  userId: res.result.userId,
+                  bindShopSwitch: res.result.bindShopSwitch,
+                  xToken: res.result.token });
+
+
+                if (getApp().globalData) {
+                  getApp().globalData.supportPrinters = res.result.supportPrinterList;
+                } // 保存手机号到缓存
+
+                accountList = uni.getStorageSync('accountList');
+
+                if (!accountList) {
+                  accountList = [res.result.mobile];
+                } else if (accountList && accountList.indexOf(res.result.mobile) === -1) {
+                  accountList.push(res.result.mobile);
+                }
+
+                uni.setStorageSync('accountList', accountList);
+                resolve(true);case 26:_context2.next = 30;break;case 28:
+
+
+                console.log('获取后台用户信息失败', res);
+                reject(false);case 30:case "end":return _context2.stop();}}}, _callee2);}));return function (_x2) {return _ref4.apply(this, arguments);};}()).
+
+
+    catch(function (err) {
+      console.log('获取后台用户信息出错', err);
+      reject(false);
+    });
+  });
+}; // 登录
+exports.miniappLogin = miniappLogin;
+var login = function login() {
+  return new Promise(function (resolve, reject) {
+    // wx.showLoading({
+    //   title: '加载中...',
+    //   mask: true
+    // })
+    wxLogin().
+    then(function (res) {return miniappLogin(res);}).
+    then(function (res) {
+      // wx.hideLoading()
+      if (!res) {
+        resolve(); // wx.navigateTo({
+        //   url: '/pages/authorization/authorization'
+        // })
+      }
+
+      resolve(res);
+    });
+  });
+}; // 更换手机号
+exports.login = login;
+var switchMobile = function switchMobile(params) {
+  return invokeAuthenticate("".concat(baseUrl, "/exchangeUserPhoneNumber"), { data: params });
+}; // 使用微信授权手机号更换手机号
+exports.switchMobile = switchMobile;
+var wechatSwitchMobile = function wechatSwitchMobile(params) {
+  return invokeAuthenticate("".concat(baseUrl, "/wechatAuthChange"), { data: params });
+}; // 获取用户基本信息
+exports.wechatSwitchMobile = wechatSwitchMobile;
+var getCustomerUserInfo = function getCustomerUserInfo() {
+  return invokeAuthenticate("".concat(baseUrl, "/GetCustomerUserInfo"), { data: {} });
+}; // 更新用户基本信息
+exports.getCustomerUserInfo = getCustomerUserInfo;
+var updateCustomerUserInfo = function updateCustomerUserInfo(params) {
+  return invokeAuthenticate("".concat(baseUrl, "/UpdateCustomerUserInfo"), { data: params });
+}; // 更新店铺名称
+exports.updateCustomerUserInfo = updateCustomerUserInfo;
+var updateCustomerShopInfo = function updateCustomerShopInfo(params) {
+  return invokeAuthenticate("".concat(baseUrl, "/UpdateCustomerShopInfo"), { data: params });
+}; // ---------------------------------------------------- 登录模块 end -----------------------------------------------------------
+// 绑定的电子面单和协议快递员列表查询接口
+exports.updateCustomerShopInfo = updateCustomerShopInfo;
+var getProtocolSatffElectronicInfo = function getProtocolSatffElectronicInfo(params) {
+  return invokeAuthenticate("".concat(baseUrl, "/getProtocolSatffElectronicInfo"), { data: params });
+}; // 绑定的电子面单和协议快递员列表查询接口
+exports.getProtocolSatffElectronicInfo = getProtocolSatffElectronicInfo;
+var getProtocolSatffElectronicInfoNew = function getProtocolSatffElectronicInfoNew(params) {
+  return invokeAuthenticate("".concat(
+  baseUrl, "/queryElectronic"),
+  { data: params },
+  '1');
+
+}; // 统计共享电子面单使用次数
+exports.getProtocolSatffElectronicInfoNew = getProtocolSatffElectronicInfoNew;
+var queryShareSheetNum = function queryShareSheetNum(params) {
+  return invokeAuthenticate("".concat(baseUrl, "/queryShareSheetNum"), { data: params });
+}; // 移除共享账号
+exports.queryShareSheetNum = queryShareSheetNum;
+var deleteShareAccount = function deleteShareAccount(params) {
+  return invokeAuthenticate("".concat(baseUrl, "/deleteShareAccount"), { data: params });
+}; // 修改分享人的备注
+exports.deleteShareAccount = deleteShareAccount;
+var updateShareUseUserRemark = function updateShareUseUserRemark(params) {
+  return invokeAuthenticate("".concat(baseUrl, "/updateShareUseUserRemark"), { data: params });
+}; // 查询共享面单使用记录
+exports.updateShareUseUserRemark = updateShareUseUserRemark;
+var queryShareSheetRecord = function queryShareSheetRecord(params) {
+  return invokeAuthenticate("".concat(baseUrl, "/queryShareSheetRecord"), { data: params });
+}; // 根据分享人id或者使用人id查询共享账号
+exports.queryShareSheetRecord = queryShareSheetRecord;
+var queryShareAccount = function queryShareAccount(params) {
+  return invokeAuthenticate("".concat(baseUrl, "/queryShareAccount"), { data: params });
+}; // 生成分享面单小程序码
+exports.queryShareAccount = queryShareAccount;
+var generateSheetshareCode = function generateSheetshareCode(params) {
+  return invokeAuthenticate("".concat(
+  baseUrl, "/generateSheetshareCode"),
+  { data: params },
+  '1');
+
+}; // 绑定分享面单的关系 addShareAccount
+exports.generateSheetshareCode = generateSheetshareCode;
+var addShareAccount = function addShareAccount(params) {
+  return invokeAuthenticate("".concat(baseUrl, "/addShareAccount"), { data: params });
+}; // 根据用户ID查询对应的协议详细信息
+exports.addShareAccount = addShareAccount;
+var GetProtocolDetailsByUser = function GetProtocolDetailsByUser(params) {
+  return invokeAuthenticate("".concat(baseUrl, "/GetProtocolDetailsByUser"), { data: params });
+}; // 获取掌中通运单号
+exports.GetProtocolDetailsByUser = GetProtocolDetailsByUser;
+var ZZTOrderNumber = function ZZTOrderNumber(params) {
+  return invokeAuthenticate("".concat(baseUrl, "/ZZTOrderNumber"), { data: params });
+}; // 获取掌中通运单号
+exports.ZZTOrderNumber = ZZTOrderNumber;
+var zztOrderNumberBat = function zztOrderNumberBat(params) {
+  return invokeAuthenticate("".concat(baseUrl, "/zztOrderNumberBat"), { data: params },
+  params.version);
+}; // 拉取运单号
+exports.zztOrderNumberBat = zztOrderNumberBat;
+var getMailNo = function getMailNo(params) {
+  // let request = JSON.parse(params.request);
+  // console.log(request);
+  return invokeAuthenticate("".concat(
+  baseUrl, "/getMailNo"),
+  { data: params },
+  params.version);
+
+}; // 打印记录新增接口
+exports.getMailNo = getMailNo;
+var AddOrderPrintRecord = function AddOrderPrintRecord(params) {
+  return invokeAuthenticate("".concat(baseUrl, "/AddOrderPrintRecord"), { data: params });
+}; // ------------------------打印机管理 start ---------------------------
+// 更新设备名称
+exports.AddOrderPrintRecord = AddOrderPrintRecord;
+var updateDeviceLabel = function updateDeviceLabel(params) {
+  return invokeAuthenticate("".concat(baseUrl, "/updateDeviceLabel"), { data: params });
+}; // 删除设备
+exports.updateDeviceLabel = updateDeviceLabel;
+var deleteDeviceDeploy = function deleteDeviceDeploy(params) {
+  return invokeAuthenticate("".concat(baseUrl, "/deleteDeviceDeploy"), { data: params });
+}; // 打印机配置信息
+exports.deleteDeviceDeploy = deleteDeviceDeploy;
+var getPrinterConfig = function getPrinterConfig(params) {
+  return invokeAuthenticate("".concat(baseUrl, "/getPrinterConfig"), { data: params });
+}; // 查询支持的打印机
+exports.getPrinterConfig = getPrinterConfig;
+var getByBrand = function getByBrand(params) {
+  return invokeAuthenticate("".concat(
+  baseUrl, "/getByBrand"),
+  { data: params },
+  '1');
+
+}; // 获取支持打印机的品牌
+exports.getByBrand = getByBrand;
+var getAllBrands = function getAllBrands(params) {
+  return invokeAuthenticate("".concat(
+  baseUrl, "/getAllBrands"),
+  { data: params },
+  '1');
+
+}; // -------------------------打印机 end --------------------------------
+// ------------------------------------------------- 协议客户 start -----------------------------------------------------------
+// 申请协议
+exports.getAllBrands = getAllBrands;
+var applyProtocol = function applyProtocol(params) {
+  return invokeAuthenticate("".concat(baseUrl, "/applyProtocol"), { data: params });
+}; // 申请协议关系实名认证 /miniRealName
+exports.applyProtocol = applyProtocol;
+var miniRealName = function miniRealName(params) {
+  return invokeAuthenticate("".concat(
+  baseUrl, "/miniRealName"),
+  { data: params },
+  '1');
+
+}; // 根据用户 Id 和业务员 Code 查询对应的协议详细信息
+exports.miniRealName = miniRealName;
+var queryProtocolInfo = function queryProtocolInfo(params) {
+  return invokeAuthenticate("".concat(baseUrl, "/GetProtocolDetailsByUserAndStaff"), { data: params });
+}; // 根据用户 Id 和业务员 Code 查询对应的协议详细信息
+exports.queryProtocolInfo = queryProtocolInfo;
+var queryProtocolInfoList = function queryProtocolInfoList(params) {
+  return invokeAuthenticate("".concat(baseUrl, "/GetProtocolDetailsByUser"), { data: params });
+}; // 根据业务员 Id 查询业务员信息
+exports.queryProtocolInfoList = queryProtocolInfoList;
+var getStaffInfoByCode = function getStaffInfoByCode(params) {
+  return invokeAuthenticate("".concat(baseUrl, "/getSalesManBasicInfo"), { data: params });
+}; // 提醒快递员审核
+exports.getStaffInfoByCode = getStaffInfoByCode;
+var approveRemind = function approveRemind(params) {
+  return invokeAuthenticate("".concat(baseUrl, "/approveRemind"), { data: params });
+}; // ------------------------------------------------- 协议客户 end -----------------------------------------------------------
+// ------------------------------------------------- 一键退回 begin  -----------------------------------------------------------
+
+/** 订单号校验
+ *
+ * @param {*} params
+ 格式如下：
+ {
+   billCode:string // 订单号
+ }
+ */exports.approveRemind = approveRemind;
+
+var checkBillCode = function checkBillCode(params) {
+  // 该接口又多加了一层
+  var realParam = { interceptorsRecordDto: JSON.stringify(params) };
+  return invokeAuthenticate("".concat(
+  baseUrl, "/checkBillCode"),
+  { data: realParam },
+  '1');
+
+};
+/** 发起拦截件
+    *
+    * @param {*} params
+    格式如下：
+    {
+      billCode:string, // 订单号
+      interceptorsType: int, // 退回类型:1.返回收件网点 2.返回寄件人地址
+      remark: string // 备注
+    }
+    */exports.checkBillCode = checkBillCode;
+
+var addInterceptors = function addInterceptors(params) {
+  // 该接口又多加了一层
+  var realParam = { interceptorsRecordDto: JSON.stringify(params) };
+  return invokeAuthenticate("".concat(
+  baseUrl, "/addInterceptors"),
+  { data: realParam },
+  '1');
+
+};
+/** 取消拦截
+    *
+    * @param {*} params
+    格式如下：
+    {
+      billCode:string, // 订单号
+    }
+    */exports.addInterceptors = addInterceptors;
+
+var cancelInterceptors = function cancelInterceptors(params) {
+  // 该接口又多加了一层
+  var realParam = { interceptorsRecordDto: JSON.stringify(params) };
+  return invokeAuthenticate("".concat(
+  baseUrl, "/cancelInterceptors"),
+  { data: realParam },
+  '1');
+
+};
+/** 查询拦截件记录
+    *
+    * @param {*} params
+    格式如下：
+    {
+      startTime: string, // * 开始时间（格式：2020-06-15 00:00:00）
+      endTime: string, // * 结束时间（格式：2020-06-15 23:59:59）
+      pageNum: int, // * 页码
+      pageSize: int, // * 每页大小
+      billCode: string // 运单号
+    }
+    */exports.cancelInterceptors = cancelInterceptors;
+
+var queryInterceptors = function queryInterceptors(params) {
+  // 该接口又多加了一层
+  var realParam = { interceptorsRecordDto: JSON.stringify(params) };
+  return invokeAuthenticate("".concat(
+  baseUrl, "/queryInterceptors"),
+  { data: realParam },
+  '1');
+
+}; // ------------------------------------------------- 一键退回 end  -----------------------------------------------------------
+// ------------------------------------------------- 绑定店铺 start -----------------------------------------------------------
+// 提交卷皮店铺的key
+exports.queryInterceptors = queryInterceptors;
+var setJuanPiKey = function setJuanPiKey(params) {
+  return invokeAuthenticate("".concat(baseUrl, "/juanPiAuthorization"), { data: params });
+}; // ------------------------------------------------- 绑定店铺 end -----------------------------------------------------------
+// ------------------------------------------------- 数据埋点 start -----------------------------------------------------------
+// 数据埋点
+
+/**
+ * eventId数据说明  例如：45001  45分支版本4.5.~  001第1个埋点
+ * 45001 面单模板入口访问次数
+ * 45002 选择一联单模板的次数
+ * 45003 寄件码页面访问次数
+ * 45004 查件码页面访问次数
+ * 45005 快递查询页面访问次数
+ * 45006 快递查询页面点击查询按钮正常查询的次数
+ * 45007 共享电子面单使用记录页面的访问次数
+ * 45008 共享电子面单管理页面的访问次数
+ * */exports.setJuanPiKey = setJuanPiKey;
+
+var setBuriedPoint = function setBuriedPoint(params) {
+  return new Promise(function (resolve, reject) {
+    wxLogin().
+    then(function (res) {
+      params['buriedId'] = '1';
+      params['mainId'] = res.code;
+
+      if (getApp().globalData.store.getters.userId) {
+        params['userId'] = getApp().globalData.store.getters.userId.toString();
+      }
+
+      params['channelId'] = getChannelId();
+      var data = { request: JSON.stringify(params) }; // console.log("======>", data)
+
+      invokePermitNoOpenid("".concat(buriedPointUrl, "/setBuriedPoint"), { data: data });
+      resolve();
+    }).
+    catch(function (err) {
+      reject();
+    });
+  });
+}; // 获取订单详情
+exports.setBuriedPoint = setBuriedPoint;
+var selectOrderInfos = function selectOrderInfos(params) {
+  return invokeAuthenticate("".concat(baseUrl, "/selectOrderInfos"), { data: params });
+}; // 获取埋点渠道
+exports.selectOrderInfos = selectOrderInfos;
+var getChannelId = function getChannelId() {
+  // 场景值
+  var scene = getApp().globalData.scene;
+  var isScan = getApp().globalData.isScan; // console.log("======>", scene)
+  // 搜索栏
+
+  var regSearch = new RegExp(/^(1005|1027|1042|1053|1054|1068)$/, 'g'); // 发现栏
+
+  var regFound = new RegExp(/^(1001|1006|1023|1026|1090|1103)$/, 'g'); // 分享
+
+  var regShare = new RegExp(/^(1007|1008|1022|1024|1036|1044|1045|1046|1073|1081|1084|1089|1096|1104)$/, 'g'); // 公众号
+
+  var regWPA = new RegExp(/^(1020|1035|1043|1074|1082|1102)$/, 'g'); // 公众号文章
+
+  var regWPAA = new RegExp(/^(1058|1067|1091)$/, 'g'); // 二维码
+
+  var regQR = new RegExp(/^(1011|1012|1013|1072)$/, 'g'); // 小程序码
+
+  var regWSPC = new RegExp(/^(1047|1048|1049)$/, 'g'); // 小程序
+
+  var regWSP = new RegExp(/^(1037|1038)$/, 'g');
+
+  if (regSearch.exec(scene)) {
+    return '010';
+  }
+
+  if (regFound.exec(scene)) {
+    return '020';
+  }
+
+  if (regShare.exec(scene)) {
+    return '030';
+  }
+
+  if (regWPA.exec(scene)) {
+    return '040';
+  }
+
+  if (regWPAA.exec(scene)) {
+    return '050';
+  }
+
+  if (regQR.exec(scene)) {
+    if (isScan) {
+      return '070';
+    }
+
+    return '080';
+  }
+
+  if (regWSPC.exec(scene)) {
+    return '080';
+  }
+
+  if (regWSP.exec(scene)) {
+    return '090';
+  } // 未归类
+
+  return '999';
+}; // ------------------------------------------------- 数据埋点 end -----------------------------------------------------------
+// 2.17.0版本
+
+function invokeNoAuth(url, params, version) {
+  params.method = 'POST';
+  params.header = { 'content-type': CONTENT_TYPE };
+
+  if (!version) {
+    params.header['X-Ca-Version'] = '2';
+  } else {
+    params.header['X-Ca-Version'] = version;
+  }
+
+  return invokeAsync(url, params);
+}
+/**
+   * 添加头条店铺
+   * @param params
+   * @returns {*|Promise<unknown>|Promise|null}
+   */
+
+var miniPlatformAuthor = function miniPlatformAuthor(params) {
+  return invokeAuthenticate("".concat(baseUrl, "/miniPlatformAuthor"), { data: params });
+};
+/**
+    * 获取公告信息
+    * @param params
+    * @returns {*|Promise<unknown>|Promise|null}
+    */exports.miniPlatformAuthor = miniPlatformAuthor;
+
+var queryNotice = function queryNotice(params) {
+  return invokeAuthenticate("".concat(
+  baseUrl, "/queryNoticeWithoutRead"),
+  { data: params },
+  '1');
+
+};
+/**
+    * 关闭公告（把公告标记已读）
+    * @param params
+    * @returns {*|Promise<unknown>|Promise|null}
+    */exports.queryNotice = queryNotice;
+
+var recordNotice = function recordNotice(params) {
+  return invokeAuthenticate("".concat(
+  baseUrl, "/recordNotice"),
+  { data: params },
+  '1');
+
+};
+/**
+    * 用户身份信息保存
+    * @param params
+    * @returns {*|Promise<unknown>|Promise|null}
+    */exports.recordNotice = recordNotice;
+
+var saveUserTags = function saveUserTags(params) {
+  return invokeAuthenticate("".concat(
+  baseUrl, "/saveUserTags"),
+  { data: params },
+  '1');
+
+};
+/**
+    * 根据用户信息获取寄件码
+    * @param params
+    * @returns {*|Promise<unknown>|Promise|null}
+    */exports.saveUserTags = saveUserTags;
+
+var getSendingCodeByUser = function getSendingCodeByUser(params) {
+  return invokeAuthenticate("".concat(
+  baseUrl, "/getSendingCodeByUser"),
+  { data: params },
+  '1');
+
+};
+/**
+    * 如果没有寄件信息，需要调用该方法生成一个
+    * @param params
+    * @returns {*|Promise<unknown>|Promise|null}
+    */exports.getSendingCodeByUser = getSendingCodeByUser;
+
+var generateSendingCode = function generateSendingCode(params) {
+  return invokeAuthenticate("".concat(
+  baseUrl, "/generateSendingCode"),
+  { data: params },
+  '1');
+
+};
+/**
+    * 根据寄件码id查询寄件详细寄件信息
+    * @param params
+    * @returns {*|Promise<unknown>|Promise|null}
+    */exports.generateSendingCode = generateSendingCode;
+
+var getSendingCodeInfo = function getSendingCodeInfo(params) {
+  return invokeAuthenticate("".concat(
+  baseUrl, "/getSendingCodeInfo"),
+  { data: params },
+  '1');
+
+};
+/**
+    * 寄件码寄件下单
+    * @param params
+    */exports.getSendingCodeInfo = getSendingCodeInfo;
+
+var addSendingCodeOrder = function addSendingCodeOrder(params) {
+  return invokeAuthenticate("".concat(
+  baseUrl, "/sendCodeOrderAdd"),
+  { data: params },
+  '1');
+
+};
+/**
+    * 寄件码寄件下单-开启/关闭
+    * @param params
+    */exports.addSendingCodeOrder = addSendingCodeOrder;
+
+var sendCodeStatus = function sendCodeStatus(params) {
+  return invokeAuthenticate("".concat(
+  baseUrl, "/sendCodeStatus"),
+  { data: params },
+  '1');
+
+};
+/**
+    * 订单详情-邀请码订单
+    * @param params
+    */exports.sendCodeStatus = sendCodeStatus;
+
+var bbkOrderDetail = function bbkOrderDetail(params) {
+  return invokeAuthenticate("".concat(
+  baseUrl, "/sendCodeStatus"),
+  { data: params },
+  '1');
+
+};
+/**
+    * 订单详情-寄件码订单
+    * @param params
+    */exports.bbkOrderDetail = bbkOrderDetail;
+
+var sendCodeOrderDetail = function sendCodeOrderDetail(params) {
+  return invokeAuthenticate("".concat(
+  baseUrl, "/sendCodeOrderDetail"),
+  { data: params },
+  '1');
+
+};exports.sendCodeOrderDetail = sendCodeOrderDetail;
+
+var queryBanners = function queryBanners(params) {
+  return invokeNoAuth("".concat(
+  baseUrl, "/queryBanners"),
+  { data: params },
+  '2');
+
+}; // 查收寄模块 订单查询
+exports.queryBanners = queryBanners;
+var pageOrdersWithMobile = function pageOrdersWithMobile(params) {
+  return invokeAuthenticate("".concat(
+  baseUrl, "/pageOrdersWithMobile"),
+  { data: params },
+  '1');
+
+}; // ------------------------------------------------- 代理管理 start -----------------------------------------------------------
+// 查询我的代理列表
+exports.pageOrdersWithMobile = pageOrdersWithMobile;
+var getMyAgentList = function getMyAgentList(params) {
+  return invokeAuthenticate("".concat(
+  baseUrl, "/miniQueryAgentInfo"),
+  { data: params },
+  '1');
+
+}; // 查询供货商列表
+exports.getMyAgentList = getMyAgentList;
+var querySupplierInfo = function querySupplierInfo(params) {
+  return invokeAuthenticate("".concat(
+  baseUrl, "/miniQuerySupplierInfo"),
+  { data: params },
+  '1');
+
+}; // 终止合作  供货商id不传
+exports.querySupplierInfo = querySupplierInfo;
+var updateSupplierAgentRelationship = function updateSupplierAgentRelationship(params) {
+  return invokeAuthenticate("".concat(
+  baseUrl, "/miniUpdateSupplierAgentRelationship"),
+  { data: params },
+  '1');
+
+}; // 新增代理关系接口
+exports.updateSupplierAgentRelationship = updateSupplierAgentRelationship;
+var addSupplierAgentRelationship = function addSupplierAgentRelationship(params) {
+  return invokeAuthenticate("".concat(
+  baseUrl, "/supplierAgentRelationship/addSupplierAgentRelationship"),
+  { data: params },
+  '1');
+
+}; // 提交代理订单
+exports.addSupplierAgentRelationship = addSupplierAgentRelationship;
+var sumbitProxyOrder = function sumbitProxyOrder(params) {
+  return invokeAuthenticate("".concat(
+  baseUrl, "/submitOrder"),
+  { data: params },
+  '1');
+
+}; // 撤回代理订单
+exports.sumbitProxyOrder = sumbitProxyOrder;
+var cancelProxyOrder = function cancelProxyOrder(params) {
+  return invokeAuthenticate("".concat(
+  baseUrl, "/cancelOrder"),
+  { data: params },
+  '1');
+
+}; // 小程序扫码查询是否已存在代理关系
+exports.cancelProxyOrder = cancelProxyOrder;
+var miniVerifyAgentIsExist = function miniVerifyAgentIsExist(params) {
+  return invokeAuthenticate("".concat(
+  baseUrl, "/miniVerifyAgentIsExist"),
+  { data: params },
+  '1');
+
+}; // 修改代理申请信息
+exports.miniVerifyAgentIsExist = miniVerifyAgentIsExist;
+var miniUpdateAgentInfo = function miniUpdateAgentInfo(params) {
+  return invokeAuthenticate("".concat(
+  baseUrl, "/miniUpdateAgentInfo"),
+  { data: params },
+  '1');
+
+}; // ------------------------------------------------- 代理管理 end-----------------------------------------------------------
+// --------------------------------------------------- 拦截件模块 start ---------------------------------------------------
+// 查询修改收件人信息的记录列表
+exports.miniUpdateAgentInfo = miniUpdateAgentInfo;
+var queryUpdateAddressRecord = function queryUpdateAddressRecord(params) {
+  return invokeAuthenticate("".concat(
+  baseUrl, "/queryUpdateAddressRecord"),
+  { data: params },
+  '1');
+
+}; // --------------------------------------------------- 拦截件模块 end ---------------------------------------------------
+// ------------------------------------------------- 对账单 start -----------------------------------------------------------
+//查询协议账单
+exports.queryUpdateAddressRecord = queryUpdateAddressRecord;
+var pageProtocolStatment = function pageProtocolStatment(params) {
+  return invokeAuthenticate("".concat(
+  baseUrl, "/pageProtocolStatment"),
+  { data: params },
+  '1');
+
+}; //协议账单导出
+exports.pageProtocolStatment = pageProtocolStatment;
+var exportStatment = function exportStatment(params) {
+  return invokeAuthenticate("".concat(
+  baseUrl, "/exportStatment"),
+  { data: params },
+  '1');
+
+}; //协议账单导出前端轮询接口
+exports.exportStatment = exportStatment;
+var pollingExportStatus = function pollingExportStatus(params) {
+  return invokeAuthenticate("".concat(
+  baseUrl, "/pollingExportStatus"),
+  { data: params },
+  '1');
+
+}; //查询业务员报价信息接口
+exports.pollingExportStatus = pollingExportStatus;
+var getPriceSetting = function getPriceSetting(params) {
+  return invokeAuthenticate("".concat(
+  baseUrl, "/getPriceSetting"),
+  { data: params },
+  '1');
+
+}; //提醒业务员设置报价接口
+exports.getPriceSetting = getPriceSetting;
+var setPriceRemind = function setPriceRemind(params) {
+  return invokeAuthenticate("".concat(
+  baseUrl, "/setPriceRemind"),
+  { data: params },
+  '1');
+
+}; // ------------------------------------------------- 对账单 end -----------------------------------------------------------
+// --------------------------------------------------- 广告中心 start ---------------------------------------------------
+// 广告批量获取接口
+exports.setPriceRemind = setPriceRemind;
+var queryListAdInfo = function queryListAdInfo(param) {
+  var pargams = {};
+  pargams.method = 'POST';
+  pargams.header = {
+    'content-type': 'application/json',
+    'x-zop-ns': 'ad-putting' };
+
+  pargams.data = param;
+  return invokeAsync("".concat(adBaseUrl, "/listAdInfo"), pargams);
+}; // 行为事件上报接口
+exports.queryListAdInfo = queryListAdInfo;
+var reportAdEvent = function reportAdEvent(param) {
+  var pargams = {};
+  pargams.method = 'POST';
+  pargams.header = {
+    'content-type': 'application/json',
+    'x-zop-ns': 'ad-putting' };
+
+  pargams.data = param;
+  return invokeAsync("".concat(adBaseUrl, "/reportEvent"), pargams);
+}; // 灰度接口
+exports.reportAdEvent = reportAdEvent;
+var grayApi = function grayApi(param) {
+  var pargams = {};
+  pargams.method = 'POST';
+  pargams.header = { 'x-zop-ns': 'ad-putting' };
+  pargams.data = param;
+  return invokeAsync("".concat(baseUrl, "/kdgjxcx/decision"), pargams);
+}; // --------------------------------------------------- 广告中心 end ---------------------------------------------------
+// 获取面单列表
+exports.grayApi = grayApi;
+var getSheetListApi = function getSheetListApi(params) {
+  // return invokeAuthenticate(`http://yapi.dev.ztosys.com/mock/2334/getSheetInfo`, {
+  return invokeAuthenticate("".concat(
+  baseUrl, "/getSheetInfo"),
+  { data: params },
+  '1');
+
+}; // 小程序充值计价
+exports.getSheetListApi = getSheetListApi;
+var getPayPriceApi = function getPayPriceApi(params) {
+  // return invokeAuthenticate(`http://yapi.dev.ztosys.com/mock/2334/getPayPrice`, {
+  return invokeAuthenticate("".concat(
+  baseUrl, "/getPayPrice"),
+  { data: params },
+  '1');
+
+}; // 小程序唤起支付
+exports.getPayPriceApi = getPayPriceApi;
+var createMiniOrderApi = function createMiniOrderApi(params) {
+  // return invokeAuthenticate(`http://yapi.dev.ztosys.com/mock/2334/createMiniOrder`, {
+  return invokeAuthenticate("".concat(
+  baseUrl, "/createMiniOrder"),
+  { data: params },
+  '1');
+
+}; // 小程序唤起支付
+exports.createMiniOrderApi = createMiniOrderApi;
+var toPayApi = function toPayApi(params) {
+  // return invokeAuthenticate(`http://yapi.dev.ztosys.com/mock/2334/toPay`, {
+  return invokeAuthenticate("".concat(
+  baseUrl, "/toPay"),
+  { data: params },
+  '1');
+
+}; // 小程序充值记录
+exports.toPayApi = toPayApi;
+var chargeHistoryApi = function chargeHistoryApi(params) {
+  // return invokeAuthenticate(`http://yapi.dev.ztosys.com/mock/2334/list`, {
+  return invokeAuthenticate("".concat(
+  baseUrl, "/list"),
+  { data: params },
+  '1');
+
+}; // 小程序取消订单
+exports.chargeHistoryApi = chargeHistoryApi;
+var cancelOrderApi = function cancelOrderApi(params) {
+  // return invokeAuthenticate(`http://yapi.dev.ztosys.com/mock/2334/cancelMiniOrder`, {
+  return invokeAuthenticate("".concat(
+  baseUrl, "/cancelMiniOrder"),
+  { data: params },
+  '1');
+
+};
+// 查收寄模块 订单查询
+exports.cancelOrderApi = cancelOrderApi;
+var getBills = function getBills(params) {
+  return invokeAuthenticate("".concat(
+  baseUrl, "/getBills"),
+  { data: params },
+  '1');
+
+};
+// 小程序运单轨迹查询
+exports.getBills = getBills;
+var getTraceInfo = function getTraceInfo(params) {
+  // return invokeAuthenticate(`https://zsmp.dev.ztosys.com/fat/mock/kdgjxcx/getTraceInfo`,
+  return invokeAuthenticate("".concat(
+  baseUrl, "/getTraceInfo"),
+  { data: params },
+  '1');
+
+};
+// 小程序打印时电子面单查询
+exports.getTraceInfo = getTraceInfo;
+var getUserElectrialInfoMini = function getUserElectrialInfoMini(params) {
+  return invokeAuthenticate("".concat(
+  baseUrl, "/getUserElectrialInfoMini"),
+  { data: params },
+  '1');
+
+};
+
+// 小程序提交给快递员
+exports.getUserElectrialInfoMini = getUserElectrialInfoMini;var zztOrderNumberBatWithIncrements = function zztOrderNumberBatWithIncrements(params) {
+  return invokeAuthenticate("".concat(
+  baseUrl, "/zztOrderNumberBatWithIncrements"),
+  { data: params },
+  '1');
+
+};
+// 小程序新增订单接口
+exports.zztOrderNumberBatWithIncrements = zztOrderNumberBatWithIncrements;var addOrderMiniNew = function addOrderMiniNew(params) {
+  return invokeAuthenticate("".concat(
+  baseUrl, "/addOrderMiniNew"),
+  { data: params },
+  '1');
+
+};
+// 获取小程序打印模版自定义配置
+exports.addOrderMiniNew = addOrderMiniNew;var getMiniTemplateFields = function getMiniTemplateFields(params) {
+  return invokeAuthenticate("".concat(
+  baseUrl, "/getMiniTemplateFields"),
+  { data: params },
+  '1');
+
+};
+// 小程序获取模板列表
+exports.getMiniTemplateFields = getMiniTemplateFields;var queryMiniTemplatesNew = function queryMiniTemplatesNew(params) {
+  return invokeAuthenticate("".concat(
+  baseUrl, "/queryMiniTemplatesNew"),
+  { data: params },
+  '1');
+
+};
+// 保存模板
+exports.queryMiniTemplatesNew = queryMiniTemplatesNew;var savaOrUpdateMiniTemplateFields = function savaOrUpdateMiniTemplateFields(params) {
+  return invokeAuthenticate("".concat(
+  baseUrl, "/savaOrUpdateMiniTemplateFields"),
+  { data: params },
+  '1');
+
+};
+// 小程序取号接口
+exports.savaOrUpdateMiniTemplateFields = savaOrUpdateMiniTemplateFields;var getBillCodeAhead = function getBillCodeAhead(params) {
+  return invokeAuthenticate("".concat(
+  baseUrl, "/getBillCodeAhead"),
+  { data: params },
+  '1');
+
+};
+// 小程序电子面单
+exports.getBillCodeAhead = getBillCodeAhead;var queryElectronicMini = function queryElectronicMini(params) {
+  return invokeAuthenticate("".concat(
+  baseUrl, "/queryElectronicMini"),
+  { data: params },
+  '1');
+
+};
+// 小程序原单重打接口
+exports.queryElectronicMini = queryElectronicMini;var rePrintMiniAppOrder = function rePrintMiniAppOrder(params) {
+  return invokeAuthenticate("".concat(
+  baseUrl, "/rePrintMiniAppOrder"),
+  { data: params },
+  '1');
+
+};
+// 订单详情V2
+exports.rePrintMiniAppOrder = rePrintMiniAppOrder;var selectOrderInfoV2 = function selectOrderInfoV2(params) {
+  return invokeAuthenticate("".concat(
+  baseUrl, "/selectOrderInfoV2"),
+  { data: params },
+  '1');
+
+};
+// 小程序打印效验
+exports.selectOrderInfoV2 = selectOrderInfoV2;var checkPrintOrderMini = function checkPrintOrderMini(params) {
+  return invokeAuthenticate("".concat(
+  baseUrl, "/checkPrintOrderMini"),
+  { data: params },
+  '1');
+
+};
+// 小程序订单编辑
+exports.checkPrintOrderMini = checkPrintOrderMini;var editMiniOrder = function editMiniOrder(params) {
+  return invokeAuthenticate("".concat(
+  baseUrl, "/editMiniOrder"),
+  { data: params },
+  '1');
+
+};
+// 小程序订单列表
+exports.editMiniOrder = editMiniOrder;var selectOrderList = function selectOrderList(params) {
+  return invokeAuthenticate("".concat(
+  baseUrl, "/selectOrderList"),
+  { data: params },
+  '1');
+
+};
+// 小程序端异常配置查询
+exports.selectOrderList = selectOrderList;var getAbnormalDeploysMini = function getAbnormalDeploysMini(params) {
+  return invokeAuthenticate("".concat(
+  baseUrl, "/getAbnormalDeploysMini"),
+  { data: params },
+  '1');
+
+};
+// 小程序端异常配置
+exports.getAbnormalDeploysMini = getAbnormalDeploysMini;var addOrUpdateAbnormalDeployMini = function addOrUpdateAbnormalDeployMini(params) {
+  return invokeAuthenticate("".concat(
+  baseUrl, "/addOrUpdateAbnormalDeployMini"),
+  { data: params },
+  '1');
+
+};
+// 查询异常统计：未揽收、未签收数量
+exports.addOrUpdateAbnormalDeployMini = addOrUpdateAbnormalDeployMini;var findWithCountParamsMini = function findWithCountParamsMini(params) {
+  return invokeAuthenticate("".concat(
+  baseUrl, "/findWithCountParamsMini"),
+  { data: params },
+  '1');
+
+};
+// 小程序运单跟踪获取：未揽收、运输中、已签收、退件数量
+exports.findWithCountParamsMini = findWithCountParamsMini;var queryWayBillCountMini = function queryWayBillCountMini(params) {
+  return invokeAuthenticate("".concat(
+  baseUrl, "/queryWayBillCountMini"),
+  { data: params },
+  '1');
+
+};
+// 小程序异常报表查询
+exports.queryWayBillCountMini = queryWayBillCountMini;var findWithParamsMini = function findWithParamsMini(params) {
+  return invokeAuthenticate("".concat(
+  baseUrl, "/findWithParamsMini"),
+  { data: params },
+  '1');
+
+};
+// 小程序快件跟踪-我的快递-待揽收、运输中、已签收运单列表查询
+exports.findWithParamsMini = findWithParamsMini;var searchMini = function searchMini(params) {
+  return invokeAuthenticate("".concat(
+  baseUrl, "/searchMini"),
+  { data: params },
+  '1');
+
+};
+// 小程序端：地址可达性查询
+exports.searchMini = searchMini;var canArriveMini = function canArriveMini(params) {
+  return invokeAuthenticate("".concat(
+  baseUrl, "/canArriveMini"),
+  { data: params },
+  '1');
+
+};
+// 小程序端：中通停发地址列表查询
+exports.canArriveMini = canArriveMini;var cannotArriveListMini = function cannotArriveListMini(params) {
+  return invokeAuthenticate("".concat(
+  baseUrl, "/cannotArriveListMini"),
+  { data: params },
+  '1');
+
+};
+// 小程序端：平台订单解密
+exports.cannotArriveListMini = cannotArriveListMini;var decryptByOldIdMini = function decryptByOldIdMini(params) {
+  return invokeAuthenticate("".concat(
+  baseUrl, "/decryptByOldIdMini"),
+  { data: params },
+  '1');
+
+};
+// 小程序端：拼多多平台订单解密签名
+exports.decryptByOldIdMini = decryptByOldIdMini;var signPddMethodMini = function signPddMethodMini(params) {
+  return invokeAuthenticate("".concat(
+  baseUrl, "/signPddMethodMini"),
+  { data: params },
+  '1');
+
+};
+// 小程序端：京东平台订单解密查找子订单
+exports.signPddMethodMini = signPddMethodMini;var selectOrderByMasterIdForMiniApp = function selectOrderByMasterIdForMiniApp(params) {
+  return invokeAuthenticate("".concat(
+  baseUrl, "/selectOrderByMasterIdForMiniApp"),
+  { data: params },
+  '1');
+
+};
+// 小程序端：京东平台订单解密签名
+exports.selectOrderByMasterIdForMiniApp = selectOrderByMasterIdForMiniApp;var getJdSignForMiniApp = function getJdSignForMiniApp(params) {
+  return invokeAuthenticate("".concat(
+  baseUrl, "/getJdSignForMiniApp"),
+  { data: params },
+  '1');
+
+};
+// 小程序端：拼多多平台订单收件人姓名解密
+exports.getJdSignForMiniApp = getJdSignForMiniApp;var pddReceiverName = function pddReceiverName(param) {
+  var pargams = {};
+  pargams.method = 'POST';
+  pargams.data = param;
+  return invokeAsync("".concat(pddUrlDecrypt, "/pdd/control/decrypt/v1/receiverName"), pargams);
+};
+// 小程序端：拼多多平台订单收件人手机号解密
+exports.pddReceiverName = pddReceiverName;var pddReceiverPhone = function pddReceiverPhone(param) {
+  var pargams = {};
+  pargams.method = 'POST';
+  pargams.data = param;
+  return invokeAsync("".concat(pddUrlDecrypt, "/pdd/control/decrypt/v1/receiverPhone"), pargams);
+};
+// 小程序端：拼多多平台订单收件人地址解密
+exports.pddReceiverPhone = pddReceiverPhone;var pddReceiverAddress = function pddReceiverAddress(param) {
+  var pargams = {};
+  pargams.method = 'POST';
+  pargams.data = param;
+  return invokeAsync("".concat(pddUrlDecrypt, "/pdd/control/decrypt/v1/address"), pargams);
+};
+// 小程序端：京东平台订单解密
+exports.pddReceiverAddress = pddReceiverAddress;var getJdOrderData = function getJdOrderData(param) {
+  var pargams = {};
+  pargams.method = 'POST';
+  pargams.header = {
+    'content-type': 'application/json',
+    'x-jdcloud-date': param.date,
+    'x-jdcloud-nonce': param.nonce,
+    'Authorization': param.Authorization };
+
+  pargams.data = param.zBody;
+  return invokeAsync("".concat(param.url), pargams);
+};
+// 小程序pc分享面单解绑
+exports.getJdOrderData = getJdOrderData;var deleteFaceShare = function deleteFaceShare(params) {
+  return invokeAuthenticate("".concat(
+  baseUrl, "/deleteFaceShare"),
+  { data: params },
+  '1');
+
+};
+// 小程序pc分享面单备注
+exports.deleteFaceShare = deleteFaceShare;var updateRemark = function updateRemark(params) {
+  return invokeAuthenticate("".concat(
+  baseUrl, "/updateRemark"),
+  { data: params },
+  '1');
+
+};
+// 小程序中通停发导出效验
+exports.updateRemark = updateRemark;var cannotArriveLimitMini = function cannotArriveLimitMini(params) {
+  return invokeAuthenticate("".concat(
+  baseUrl, "/cannotArriveLimitMini"),
+  { data: params },
+  '1');
+
+};
+// 小程序中通停发导出图片
+exports.cannotArriveLimitMini = cannotArriveLimitMini;var exportMiniStopArea = function exportMiniStopArea(params) {
+  return invokeAuthenticate("".concat(
+  baseUrl, "/exportMiniStopArea"),
+  { data: params },
+  '1');
+
+};
+// 小程序停发地址图片url获取
+exports.exportMiniStopArea = exportMiniStopArea;var getMiniFileUrl = function getMiniFileUrl(params) {
+  return invokeAuthenticate("".concat(
+  baseUrl, "/getMiniFileUrl"),
+  { data: params },
+  '1');
+
+};
+// 小程序停发地址最大导出数量
+exports.getMiniFileUrl = getMiniFileUrl;var limitAddressExportMaxCount = function limitAddressExportMaxCount(params) {
+  return invokeAuthenticate("".concat(
+  baseUrl, "/limitAddressExportMaxCount"),
+  { data: params },
+  '1');
+
+};
+// 地址簿翻页
+exports.limitAddressExportMaxCount = limitAddressExportMaxCount;var pageAddress = function pageAddress(params) {
+  return invokeAuthenticate("".concat(
+  baseUrl, "/pageAddress"),
+  { data: params },
+  '1');
+
+};
+// 地址簿批量删除
+exports.pageAddress = pageAddress;var deleteAddressList = function deleteAddressList(params) {
+  return invokeAuthenticate("".concat(
+  baseUrl, "/deleteAddressList"),
+  { data: params },
+  '1');
+
+};
+// 地址簿添加/修改
+exports.deleteAddressList = deleteAddressList;var addOrUpdateAddress = function addOrUpdateAddress(params) {
+  return invokeAuthenticate("".concat(
+  baseUrl, "/addOrUpdateAddress"),
+  { data: params },
+  '1');
+
+};
+// 默认店铺信息
+exports.addOrUpdateAddress = addOrUpdateAddress;var getDefaultShopInfo = function getDefaultShopInfo(params) {
+  return invokeAuthenticate("".concat(
+  baseUrl, "/invite-order/shop-info"),
+  { data: params },
+  '1');
+
+};
+// 获取apollo配置
+exports.getDefaultShopInfo = getDefaultShopInfo;var getPropertiesFromApollo = function getPropertiesFromApollo(params) {
+  return invokeAuthenticate("".concat(
+  baseUrl, "/getPropertiesFromApollo"),
+  { data: params },
+  '1');
+
+};
+// 查询店铺授权信息
+exports.getPropertiesFromApollo = getPropertiesFromApollo;var getShopsBaseInfoApi = function getShopsBaseInfoApi(params) {
+  return invokeAuthenticate("".concat(
+  baseUrl, "/getShopsBaseInfo"),
+  { data: params },
+  '1');
+
+};
+// 判断线上店铺是否在有效期内
+exports.getShopsBaseInfoApi = getShopsBaseInfoApi;var onlineAuthShopApi = function onlineAuthShopApi(params) {
+  return invokeAuthenticate("".concat(
+  baseUrl, "/onlineAuthShop"),
+  { data: params },
+  '1');
+
+};
+// 获取淘宝签名
+exports.onlineAuthShopApi = onlineAuthShopApi;var taobaoSignApi = function taobaoSignApi(params) {
+  return invokeAuthenticate("".concat(
+  baseUrl, "/taobaoSign"),
+  { data: params },
+  '1');
+
+};
+// 获取淘宝topToken
+exports.taobaoSignApi = taobaoSignApi;var taoBaoToptokenApi = function taoBaoToptokenApi(params) {
+  return invokeAuthenticate("".concat(
+  baseUrl, "/taoBaoToptoken"),
+  { data: params },
+  '1');
+
+};
+// 小程序端：拼多多平台订单收件人姓名解密
+exports.taoBaoToptokenApi = taoBaoToptokenApi;var getSecTokenByBX = function getSecTokenByBX(param) {
+  var pargams = {};
+  pargams.method = 'POST';
+  pargams.data = param;
+  return invokeAsync('https://eco-gw.alibaba.com/verify/getSecTokenByBX', pargams);
+};exports.getSecTokenByBX = getSecTokenByBX;
+/* WEBPACK VAR INJECTION */}.call(this, __webpack_require__(/*! ./node_modules/@dcloudio/uni-mp-weixin/dist/index.js */ 1)["default"]))
+>>>>>>> 4cd69b4 (fix: 订单详情-寄件码和邀请下单)
 
 /***/ }),
 

@@ -3999,6 +3999,31 @@ export const sendCodeStatus = params => {
         '1'
     )
 }
+/**
+ * 订单详情-邀请码订单
+ * @param params
+ */
+
+export const bbkOrderDetail = params => {
+    return invokeAuthenticate(
+        `${baseUrl}/sendCodeStatus`,
+        { data: params },
+        '1'
+    )
+}
+/**
+ * 订单详情-寄件码订单
+ * @param params
+ */
+
+export const sendCodeOrderDetail = params => {
+    return invokeAuthenticate(
+        `${baseUrl}/sendCodeOrderDetail`,
+        { data: params },
+        '1'
+    )
+}
+
 export const queryBanners = params => {
     return invokeNoAuth(
         `${baseUrl}/queryBanners`,

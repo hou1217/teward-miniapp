@@ -3,12 +3,12 @@
         <view class="orderStatus">
 					<image class="trendsImg" :src="successimage"></image>
 					<view class="orderStatusText">
-							<view class="successSubmit">提交成功 2 条</view>
+							<view class="successSubmit">提交成功 {{submitNum}} 条</view>
 							<view class="waitsend">等待邀请人确认发货</view>
 					</view>
 					<view class="btnwraps">
-						<view class="btnd">再下一单</view>
-						<view class="btndagain">查看订单</view>
+						<view class="btnd" @click="onAddAgain">再下一单</view>
+						<view class="btndagain" @click="onViewOrder">查看订单</view>
 					</view>
             
         </view>
@@ -29,13 +29,16 @@
 export default {
     data() {
         return {
-					successimage: 'https://fscdn.zto.com/fs8/M00/AE/4E/CgRfYWONpFuAN1hYAAEzpw0p7hk313.png'
+					successimage: 'https://fscdn.zto.com/fs8/M00/AE/4E/CgRfYWONpFuAN1hYAAEzpw0p7hk313.png',
+					submitNum: 0
 				}
     }
     /**
      * 生命周期函数--监听页面加载
      */,
-    onLoad: function (options) {},
+    onLoad: function (options) {
+			this.submitNum = options.submitNum
+		},
     /**
      * 生命周期函数--监听页面初次渲染完成
      */
@@ -44,7 +47,22 @@ export default {
      * 生命周期函数--监听页面显示
      */
     onShow: function () {},
-    methods: {}
+    methods: {
+			onAddAgain(){
+				let lastPage = getCurrentPages()[getCurrentPages().length - 2]
+				lastPage.setData({
+					receive: []
+				})
+				uni.navigateBack({
+				    delta: 1
+				});
+			},
+			onViewOrder(){
+				uni.navigateTo({
+					url: `/pagesPackage/myOrderList/index?from=invite`
+				})
+			}
+		}
 };
 </script>
 <style lang="scss">

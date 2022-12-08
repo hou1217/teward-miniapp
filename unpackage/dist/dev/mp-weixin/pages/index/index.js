@@ -268,10 +268,16 @@ __webpack_require__.r(__webpack_exports__);
 
 
 
+var _util = __webpack_require__(/*! ../../utils/util */ 42);
+
+
+
+var _common = __webpack_require__(/*! ./common/common */ 43);
 
 
 
 
+<<<<<<< HEAD
 
 
 
@@ -313,6 +319,8 @@ var _common = __webpack_require__(/*! ./common/common */ 43);
 
 
 
+=======
+>>>>>>> 4cd69b4 (fix: 订单详情-寄件码和邀请下单)
 var _service = __webpack_require__(/*! ../../utils/service */ 9);
 
 
@@ -336,6 +344,7 @@ var _service = __webpack_require__(/*! ../../utils/service */ 9);
 
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 var _blePrinter = __webpack_require__(/*! ../../service/blePrinter */ 44);
 
 
@@ -346,13 +355,25 @@ var _newBill = __webpack_require__(/*! ../../utils/newBill */ 45);var _methods;f
 var _blePrinter = __webpack_require__(/*! ../../service/blePrinter */ 40);
 var _newBill = __webpack_require__(/*! ../../utils/newBill */ 41);function _interopRequireDefault(obj) {return obj && obj.__esModule ? obj : { default: obj };}function asyncGeneratorStep(gen, resolve, reject, _next, _throw, key, arg) {try {var info = gen[key](arg);var value = info.value;} catch (error) {reject(error);return;}if (info.done) {resolve(value);} else {Promise.resolve(value).then(_next, _throw);}}function _asyncToGenerator(fn) {return function () {var self = this,args = arguments;return new Promise(function (resolve, reject) {var gen = fn.apply(self, args);function _next(value) {asyncGeneratorStep(gen, resolve, reject, _next, _throw, "next", value);}function _throw(err) {asyncGeneratorStep(gen, resolve, reject, _next, _throw, "throw", err);}_next(undefined);});};}var funcItemGroup = function funcItemGroup() {__webpack_require__.e(/*! require.ensure | pages/components/funcItemGroup/index */ "pages/components/funcItemGroup/index").then((function () {return resolve(__webpack_require__(/*! ../components/funcItemGroup/index */ 883));}).bind(null, __webpack_require__)).catch(__webpack_require__.oe);};var vanPopup = function vanPopup() {__webpack_require__.e(/*! require.ensure | components/popup/index */ "components/popup/index").then((function () {return resolve(__webpack_require__(/*! ../../components/popup/index */ 890));}).bind(null, __webpack_require__)).catch(__webpack_require__.oe);};
 >>>>>>> 55c1e08 (fix: 寄件码修海)
+=======
+var _blePrinter = __webpack_require__(/*! ../../service/blePrinter */ 44);
+
+
+var _newBill = __webpack_require__(/*! ../../utils/newBill */ 45);var _methods;function _interopRequireDefault(obj) {return obj && obj.__esModule ? obj : { default: obj };}function _defineProperty(obj, key, value) {if (key in obj) {Object.defineProperty(obj, key, { value: value, enumerable: true, configurable: true, writable: true });} else {obj[key] = value;}return obj;}function asyncGeneratorStep(gen, resolve, reject, _next, _throw, key, arg) {try {var info = gen[key](arg);var value = info.value;} catch (error) {reject(error);return;}if (info.done) {resolve(value);} else {Promise.resolve(value).then(_next, _throw);}}function _asyncToGenerator(fn) {return function () {var self = this,args = arguments;return new Promise(function (resolve, reject) {var gen = fn.apply(self, args);function _next(value) {asyncGeneratorStep(gen, resolve, reject, _next, _throw, "next", value);}function _throw(err) {asyncGeneratorStep(gen, resolve, reject, _next, _throw, "throw", err);}_next(undefined);});};}var funcItemGroup = function funcItemGroup() {__webpack_require__.e(/*! require.ensure | pages/components/funcItemGroup/index */ "pages/components/funcItemGroup/index").then((function () {return resolve(__webpack_require__(/*! ../components/funcItemGroup/index */ 904));}).bind(null, __webpack_require__)).catch(__webpack_require__.oe);};var vanPopup = function vanPopup() {__webpack_require__.e(/*! require.ensure | components/popup/index */ "components/popup/index").then((function () {return resolve(__webpack_require__(/*! ../../components/popup/index */ 911));}).bind(null, __webpack_require__)).catch(__webpack_require__.oe);};var excusive = function excusive() {__webpack_require__.e(/*! require.ensure | components/excusive/excusive */ "components/excusive/excusive").then((function () {return resolve(__webpack_require__(/*! ../../components/excusive/excusive */ 897));}).bind(null, __webpack_require__)).catch(__webpack_require__.oe);};var bannerList = function bannerList() {__webpack_require__.e(/*! require.ensure | pages/index/components/bannerList/bannerList */ "pages/index/components/bannerList/bannerList").then((function () {return resolve(__webpack_require__(/*! ./components/bannerList/bannerList */ 918));}).bind(null, __webpack_require__)).catch(__webpack_require__.oe);};var ztoCustomTop = function ztoCustomTop() {Promise.all(/*! require.ensure | components/zto-custom-top/zto-custom-top */[__webpack_require__.e("common/vendor"), __webpack_require__.e("components/zto-custom-top/zto-custom-top")]).then((function () {return resolve(__webpack_require__(/*! ../../components/zto-custom-top/zto-custom-top */ 889));}).bind(null, __webpack_require__)).catch(__webpack_require__.oe);};var officialAccount = function officialAccount() {__webpack_require__.e(/*! require.ensure | components/official-accounts/official-accounts */ "components/official-accounts/official-accounts").then((function () {return resolve(__webpack_require__(/*! ../../components/official-accounts/official-accounts */ 925));}).bind(null, __webpack_require__)).catch(__webpack_require__.oe);};
+
+
+>>>>>>> 4cd69b4 (fix: 订单详情-寄件码和邀请下单)
 var app = getApp();
 var bleUtil = new _blePrinter.BleUtil();var _default =
 {
   components: {
     funcItemGroup: funcItemGroup,
     vanPopup: vanPopup,
+<<<<<<< HEAD
     // ztoCustomTop,
+=======
+    ztoCustomTop: ztoCustomTop,
+>>>>>>> 4cd69b4 (fix: 订单详情-寄件码和邀请下单)
     officialAccount: officialAccount,
     excusive: excusive,
     bannerList: bannerList },
@@ -476,6 +497,9 @@ var bleUtil = new _blePrinter.BleUtil();var _default =
 
       wxUser: null,
 <<<<<<< HEAD
+<<<<<<< HEAD
+=======
+>>>>>>> 4cd69b4 (fix: 订单详情-寄件码和邀请下单)
       titleBarInfo: {},
       homeBgUrl: 'https://fscdn.zto.com/fs21/M01/C3/1F/CgRRhWOH_QiANSEAAALI0d4l_SM092.png',
       titleIcon: 'https://fscdn.zto.com/fs8/M04/BE/85/CgRUnWOICvmAd1RDAAAWbmpArtU349.png',
@@ -484,8 +508,11 @@ var bleUtil = new _blePrinter.BleUtil();var _default =
       focusVisiable: true,
       qrcodeVisible: false,
       quickList: _common.quickList,
+<<<<<<< HEAD
 =======
 >>>>>>> 55c1e08 (fix: 寄件码修海)
+=======
+>>>>>>> 4cd69b4 (fix: 订单详情-寄件码和邀请下单)
       skinFlag: '' };
 
   },
@@ -561,6 +588,9 @@ var bleUtil = new _blePrinter.BleUtil();var _default =
 
   },
 <<<<<<< HEAD
+<<<<<<< HEAD
+=======
+>>>>>>> 4cd69b4 (fix: 订单详情-寄件码和邀请下单)
   methods: (_methods = {
     jump: function jump(e) {var
 
@@ -586,6 +616,7 @@ var bleUtil = new _blePrinter.BleUtil();var _default =
     },
     goFocus: function goFocus() {
       this.qrcodeVisible = true;
+<<<<<<< HEAD
 =======
   methods: {
     getProperties: function getProperties() {var _this = this;
@@ -597,6 +628,8 @@ var bleUtil = new _blePrinter.BleUtil();var _default =
         }
       });
 >>>>>>> 55c1e08 (fix: 寄件码修海)
+=======
+>>>>>>> 4cd69b4 (fix: 订单详情-寄件码和邀请下单)
     },
     bindTemplate: function bindTemplate() {
       uni.navigateTo({
@@ -606,7 +639,7 @@ var bleUtil = new _blePrinter.BleUtil();var _default =
     /**
         * 生命周期函数--监听页面加载
         */
-    onLoadClone3389: function onLoadClone3389(options) {var _this2 = this;
+    onLoadClone3389: function onLoadClone3389(options) {var _this = this;
       // 状态共享。 加载上次使用的打印机信息
       var userLastPrinter = uni.getStorageSync('userLastPrinter');
       console.log('userLastPrinter: ', userLastPrinter);
@@ -645,7 +678,7 @@ var bleUtil = new _blePrinter.BleUtil();var _default =
         (0, _service.wxLogin)().
         then(function (res) {return (0, _service.miniappLogin)(res);}).
         then(function (res) {
-          _this2.init(options);
+          _this.init(options);
         }).
         catch(function (error) {
           uni.showModal({
@@ -705,6 +738,7 @@ var bleUtil = new _blePrinter.BleUtil();var _default =
         url: '/pagesPackage/queryOrderNum/queryOrderNum' });
 
     },
+<<<<<<< HEAD
 <<<<<<< HEAD
     getProperties: function getProperties() {var _this2 = this;
       (0, _service.getPropertiesFromApollo)({
@@ -810,6 +844,11 @@ var bleUtil = new _blePrinter.BleUtil();var _default =
         qrcodeId: qrcodeId }).
 
 >>>>>>> 55c1e08 (fix: 寄件码修海)
+=======
+    getProperties: function getProperties() {var _this2 = this;
+      (0, _service.getPropertiesFromApollo)({
+        apolloKey: 'xcxgateway.skinFlag' }).
+>>>>>>> 4cd69b4 (fix: 订单详情-寄件码和邀请下单)
       then(function (res) {
         if (res.status) {
           _this2.skinFlag = res.result;
@@ -825,6 +864,7 @@ var bleUtil = new _blePrinter.BleUtil();var _default =
 
 
 <<<<<<< HEAD
+<<<<<<< HEAD
   {var _this3 = this;
     app.mtj.trackEvent('home_scan');
 =======
@@ -834,18 +874,26 @@ var bleUtil = new _blePrinter.BleUtil();var _default =
     onConnectDevice: function onConnectDevice() {var _this4 = this;
       app.mtj.trackEvent('home_to_connect');
 >>>>>>> 55c1e08 (fix: 寄件码修海)
+=======
+  {var _this3 = this;
+    app.mtj.trackEvent('home_scan');
+>>>>>>> 4cd69b4 (fix: 订单详情-寄件码和邀请下单)
 
     if (!this.handleUserAuth()) {
       return;
     }
 
 <<<<<<< HEAD
+<<<<<<< HEAD
+=======
+>>>>>>> 4cd69b4 (fix: 订单详情-寄件码和邀请下单)
     uni.scanCode({
       fail: function fail(err) {
         console.log('err: ', err);
       },
       success: function success(res) {
         if (res.errMsg != 'scanCode:ok') {
+<<<<<<< HEAD
 =======
       var printer = app.globalData.store.getters.userLastPrinter; // 没有待连接设备
 
@@ -989,6 +1037,8 @@ var bleUtil = new _blePrinter.BleUtil();var _default =
         // 如果未登录，提示登录
         if (!this.handleUserAuth()) {
 >>>>>>> 55c1e08 (fix: 寄件码修海)
+=======
+>>>>>>> 4cd69b4 (fix: 订单详情-寄件码和邀请下单)
           return;
         }
 
@@ -1483,6 +1533,7 @@ var bleUtil = new _blePrinter.BleUtil();var _default =
                       // 初始化页面，尝试唤起年度账单
 
 <<<<<<< HEAD
+<<<<<<< HEAD
                       (0, _newBill.tryGoToNewBill)();return _context.abrupt("return",
                       true);case 5:case "end":return _context.stop();}}}, _callee);}));return function (_x) {return _ref.apply(this, arguments);};}());
 =======
@@ -1595,6 +1646,10 @@ var bleUtil = new _blePrinter.BleUtil();var _default =
           uni.navigateTo({
             url: "/pagesPackage/applyAgreement/applyAgreement?staffCode=".concat(staffCode) });
 >>>>>>> 55c1e08 (fix: 寄件码修海)
+=======
+                      (0, _newBill.tryGoToNewBill)();return _context.abrupt("return",
+                      true);case 5:case "end":return _context.stop();}}}, _callee);}));return function (_x) {return _ref.apply(this, arguments);};}());
+>>>>>>> 4cd69b4 (fix: 订单详情-寄件码和邀请下单)
 
         }
       });
@@ -1603,6 +1658,9 @@ var bleUtil = new _blePrinter.BleUtil();var _default =
     }
 
 <<<<<<< HEAD
+<<<<<<< HEAD
+=======
+>>>>>>> 4cd69b4 (fix: 订单详情-寄件码和邀请下单)
     return true;
   }), _defineProperty(_methods, "jumpByStaffCode", function jumpByStaffCode(
 
@@ -1621,6 +1679,7 @@ var bleUtil = new _blePrinter.BleUtil();var _default =
         // 0-等待通过（申请中），1-申请成功（已合作），2-终止合作，3-申请失败
         if (res.result.status == 1) {
           app.globalData.query = {};
+<<<<<<< HEAD
 =======
     // 处理options数据中的scene
     handleOptionsScene: function handleOptionsScene(scene) {var _this7 = this;
@@ -1636,10 +1695,16 @@ var bleUtil = new _blePrinter.BleUtil();var _default =
             url: '/pagesPackage/newOrder/newOrder' });
 
 <<<<<<< HEAD
+=======
+          uni.navigateTo({
+            url: '/pagesPackage/newOrder/newOrder' });
+
+>>>>>>> 4cd69b4 (fix: 订单详情-寄件码和邀请下单)
         } else {
           app.globalData.query = {};
           uni.navigateTo({
             url: '/pagesPackage/staffList/staffList' });
+<<<<<<< HEAD
 =======
         },
         // 扫共享面单账号处理
@@ -1669,6 +1734,8 @@ var bleUtil = new _blePrinter.BleUtil();var _default =
                           useNickName: that.wxUser.nickName,
                           usePhotoUrl: that.wxUser.avatarUrl }) }).
 >>>>>>> 55c1e08 (fix: 寄件码修海)
+=======
+>>>>>>> 4cd69b4 (fix: 订单详情-寄件码和邀请下单)
 
         }
       } else {
@@ -1773,6 +1840,9 @@ var bleUtil = new _blePrinter.BleUtil();var _default =
             } });
 
 <<<<<<< HEAD
+<<<<<<< HEAD
+=======
+>>>>>>> 4cd69b4 (fix: 订单详情-寄件码和邀请下单)
         } else {
           (0, _service.addShareAccount)({
             shareSheetUseDto: JSON.stringify({
@@ -1780,6 +1850,7 @@ var bleUtil = new _blePrinter.BleUtil();var _default =
               useUserId: app.globalData.store.getters.userId.toString(),
               useNickName: that.wxUser.nickName,
               usePhotoUrl: that.wxUser.avatarUrl }) }).
+<<<<<<< HEAD
 =======
         },
         // 代理管理分享处理
@@ -1793,6 +1864,8 @@ var bleUtil = new _blePrinter.BleUtil();var _default =
               code: obj.code,
               type: 2 }) }).
 >>>>>>> 55c1e08 (fix: 寄件码修海)
+=======
+>>>>>>> 4cd69b4 (fix: 订单详情-寄件码和邀请下单)
 
           then(function (res) {
             if (res.status) {
@@ -1888,6 +1961,7 @@ var bleUtil = new _blePrinter.BleUtil();var _default =
           encodeURIComponent(JSON.stringify(res.result.order)), "&shevles=").concat(encodeURIComponent(JSON.stringify(res.result.shevles))) });
 
 <<<<<<< HEAD
+<<<<<<< HEAD
         return;
 =======
       });
@@ -1921,6 +1995,9 @@ var bleUtil = new _blePrinter.BleUtil();var _default =
       if (app.globalData.store) {
         return app.globalData.store.getters.mobile || '';
 >>>>>>> 55c1e08 (fix: 寄件码修海)
+=======
+        return;
+>>>>>>> 4cd69b4 (fix: 订单详情-寄件码和邀请下单)
       }
 
       app.globalData.putPreloadData('share', Promise.resolve(res));
@@ -1928,6 +2005,7 @@ var bleUtil = new _blePrinter.BleUtil();var _default =
       uni.navigateTo({
         url: "/pagesPackage/wechatSalesmen/pages/viewShare/viewShare?shevlesCode=".concat(shevlesCode) });
 
+<<<<<<< HEAD
 <<<<<<< HEAD
     });
   }), _defineProperty(_methods, "getNotice", function getNotice()
@@ -1942,19 +2020,127 @@ var bleUtil = new _blePrinter.BleUtil();var _default =
         {
           mediaCode: 'zto_kdgjmini',
           adSpaceCode: 'kdgjmini_index_banner_1' },
+=======
+    });
+  }), _defineProperty(_methods, "getNotice", function getNotice()
+
+
+
+
+  {var _this8 = this;
+    (0, _service.queryNotice)({
+      isValid: 1,
+      isEffective: 1,
+      type: 2 }).
+
+    then(function (res) {
+      console.log('获取公告信息成功', res);
+
+      if (res.status) {
+        _this8.setData({
+          noticeMes: res.list,
+          showNoticeMes: res.list.length > 0 ? true : false });
+
+      }
+    }).
+    catch(function (err) {
+      console.error(err);
+    });
+  }), _defineProperty(_methods, "getMobile", function getMobile()
+
+  {
+    if (app.globalData.store) {
+      return app.globalData.store.getters.mobile || '';
+    }
+
+    return '';
+  }), _defineProperty(_methods, "queryBanners", function queryBanners()
+
+
+
+
+  {var _this9 = this;
+    console.log('getApp()----', getApp(), app);
+    (0, _service.queryListAdInfo)({
+      adInfoKeyList: [{
+        mediaCode: 'zto_kdgjmini',
+        adSpaceCode: 'kdgjmini_index_banner_1' },
+
+      {
+        mediaCode: 'zto_kdgjmini',
+        adSpaceCode: 'kdgjmini_index_banner_2' },
+
+      {
+        mediaCode: 'zto_kdgjmini',
+        adSpaceCode: 'kdgjmini_index_banner_3' }],
+
+
+      context: {
+        mobile: this.getMobile() } }).
+
+
+    then(function (res) {
+      console.log('广告列表-------', res); // 模拟数据
+      res = {
+        result: [{
+          "actionType": 0,
+          "adType": 1,
+          "adId": "160276",
+          "adSpaceCode": "kdgj_index_banner_1",
+          "adSize": "433x123",
+          "adInfo": [{
+            "envVersion": null,
+            "extraData": null,
+            "imageUrl": "https://fscdn.zto.com/fs21/M02/63/B9/CgRRhWGe5lmAPYjPAAD4ALn7Uqc329.jpg",
+            "appId": null,
+            "title": "快递管家年度账单",
+            "url": null }],
+
+          "mediaCode": "zto_kdgj" },
+>>>>>>> 4cd69b4 (fix: 订单详情-寄件码和邀请下单)
 
         {
-          mediaCode: 'zto_kdgjmini',
-          adSpaceCode: 'kdgjmini_index_banner_2' },
+          "actionType": 1,
+          "adType": 1,
+          "adId": "160275",
+          "adSpaceCode": "kdgj_index_banner_2",
+          "adSize": "433x123",
+          "adInfo": [{
+            "envVersion": null,
+            "extraData": null,
+            "imageUrl": "https://fscdn.zto.com/fs21/M00/63/A3/CgRRhWGe5hSAbx_rAADjKZNHqHQ834.jpg",
+            "appId": null,
+            "title": "商家开具发票",
+            "url": "https://yundadan.zto.com/settings/invoiceManager" }],
+
+          "mediaCode": "zto_kdgj" },
 
         {
+<<<<<<< HEAD
           mediaCode: 'zto_kdgjmini',
           adSpaceCode: 'kdgjmini_index_banner_3' }],
 >>>>>>> 55c1e08 (fix: 寄件码修海)
+=======
+          "actionType": 1,
+          "adType": 1,
+          "adId": "160128",
+          "adSpaceCode": "kdgj_index_banner_3",
+          "adSize": "433x123",
+          "adInfo": [{
+            "envVersion": null,
+            "extraData": null,
+            "imageUrl": "https://fscdn.zto.com/fs8/M02/C2/40/wKhBEGDukwCAf6mDAAE8ILjhafQ748.jpg",
+            "appId": null,
+            "title": "商家免单充值",
+            "url": "https://yundadan.zto.com/settings/sheet" }],
+
+          "mediaCode": "zto_kdgj" }] };
+>>>>>>> 4cd69b4 (fix: 订单详情-寄件码和邀请下单)
 
 
 
 
+<<<<<<< HEAD
   {var _this8 = this;
     (0, _service.queryNotice)({
       isValid: 1,
@@ -2105,6 +2291,24 @@ var bleUtil = new _blePrinter.BleUtil();var _default =
 
 
 
+=======
+      _this9.setData({
+        swiper: res.result });
+
+
+      if (res.result && res.result.length > 0) {
+        var item = res.result[0];
+        _this9.reportAdEvent(item, 'exposure');
+      }
+    }).
+    catch(function (err) {
+      console.log('广告banner列表', err);
+    });
+  }), _defineProperty(_methods, "reportAdEvent", function reportAdEvent(
+
+
+
+>>>>>>> 4cd69b4 (fix: 订单详情-寄件码和邀请下单)
 
   item, eventType) {
     (0, _service.reportAdEvent)({

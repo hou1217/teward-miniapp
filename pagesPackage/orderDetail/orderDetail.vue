@@ -1,80 +1,73 @@
 <template>
-	<view class="orderdetailwrap">
-		<view class="orderstatus">
-			<view class="orderstatusname">
-				待发货
-			</view>
-			<view class="statuscontent" v-if="false">
-				您的订单正在处理中…
-			</view>
-			<view class="ordernum">
-				<image class="expresslogo" src="../../static/images/bs.png" mode="widthFix"></image>
-				<text class="expressnum">12345676789890</text>
-				<image class="expresscopy" @tap.stop.prevent="copyValue('12345676789890')" src="https://fscdn.zto.com/fs8/M04/00/38/CgRRcWOOrfGACElgAAADtjpMwGQ610.png" mode="widthFix"></image>
-			</view>
-			<view class="lookview">
-				<text>查看</text>
-				<view class="editicon"></view>
-			</view>
-		</view>
-		<view class="orderlist">
-			<view class="orderone">
-				<view class="ordersend">
-					<view class="ordersendtext">寄</view>
-					<view class="orderinfo">
-						<view class="ordername">
-							<text class="receivename">张三三</text>
-							<text class="receivephone">120****0089</text>
-							<image class="eyeicon" src="https://fscdn.zto.com/fs8/M00/5F/EE/CgRRcWOGxHSAAFmiAAAGvo-gYvs067.png" mode="widthFix"></image>
-							<image class="expresscopy" @tap.stop.prevent="copyValue('12345676789890')" src="https://fscdn.zto.com/fs8/M04/00/38/CgRRcWOOrfGACElgAAADtjpMwGQ610.png" mode="widthFix"></image>
-						</view>
-						<view class="recieveadress">
-							上海市青浦区华新镇华南路555号B栋
-						</view>
-					</view>
-				</view>
-				<view class="ordersend receiveorder">
-					<view class="ordersendtext">收</view>
-					<view class="orderinfo">
-						<view class="ordername">
-							<text class="receivename">张三三</text>
-							<text class="receivephone">120****0089</text>
-							<image class="eyeicon" src="https://fscdn.zto.com/fs8/M00/5F/EE/CgRRcWOGxHSAAFmiAAAGvo-gYvs067.png" mode="widthFix"></image>
-							<image class="expresscopy"  @tap.stop.prevent="copyValue('12345676789890')" src="https://fscdn.zto.com/fs8/M04/00/38/CgRRcWOOrfGACElgAAADtjpMwGQ610.png" mode="widthFix"></image>
-						</view>
-						<view class="recieveadress">
-							上海市青浦区华新镇华南路555号B栋
-						</view>
-					</view>
-				</view>
-			</view>
-		</view>
-		
-		<view class="applyname">
-			<view class="goodsinfo">
-				<view class="goodswrap">
-					<image class="goodsimg" src="../../static/images/auth_ico.png" mode="widthFix"></image>
-					<view class="goodstitle">
-						<view class="titlesf">生活他用品</view>
-						<view class="goodsnum">X1</view>
-					</view>
-				</view>
-				<view class="goodsporice">￥28</view>
-			</view>
-			<view class="applytext">邀请人：张嘻</view>
-			<view class="applytext">备注：备注信息备注信息备注信息</view>
-			<view class="applytext">提交时间：2022-02-02 10:00:00</view>
-		</view>
+	<view class="orderDetailinner">
+		<ApplyOrderDetail v-if="isShowinvite" :orderDetail="orderDetail"/>
+		<SendCodeOrderDetail v-if="isShowsetcode" :orderDetail="orderDetail"/>
 	</view>
 </template>
 
 <script>
-	import { copyValue } from'../../utils/util';
+	import { copyValue } from'../../utils/util'
+	import { bbkOrderDetail, sendCodeOrderDetail } from '../../utils/service'
+	import ApplyOrderDetail from './applyOrderDetail'
+	import SendCodeOrderDetail from './sendCodeOrderDetail'
+	
+	const INVITE = 'invite'
+	const SETCODE = 'setcode'
 	export default {
+		components:{
+			ApplyOrderDetail,
+			SendCodeOrderDetail
+		},
 		data() {
-			return {}
+			return {
+				orderDetail: undefined,
+				from: INVITE,
+				orderCode: undefined
+			}
+		},
+		computed:{
+			isShowinvite() {
+				return this.from === INVITE
+			},
+			isShowsetcode(){
+				return this.from === SETCODE
+			}
+		},
+		onLoad: function (options) {
+			 const { from, orderCode } = options
+			 this.from = from
+			 this.orderCode = orderCode
+			 if(from === INVITE) {
+				 this.getApplyOrderDetail()
+			 } else if(from === SETCODE) {
+				 this.getSendCodeOrderDetail()
+			 }
 		},
 		methods:{
+			// 邀请下单订单详情
+			async getApplyOrderDetail(){
+				const { status,result, message } = await bbkOrderDetail({tid: this.orderCode})
+				if(status) {
+					this.orderDetail = result || {}
+				} else {
+					uni.showToast({
+						title: message,
+						icon: 'none',
+					})
+				}
+			},
+			// 寄件码下单订单详情
+			async getSendCodeOrderDetail(){
+				const { status, result, message } = await sendCodeOrderDetail({tid: this.orderCode})
+				if(status) {
+					this.orderDetail = result
+				} else {
+					uni.showToast({
+						title: message,
+						icon: 'none',
+					})
+				}
+			},
 			copyValue(value) {
 				copyValue(value);
 				console.log('占位：函数 copyValue 未声明');
