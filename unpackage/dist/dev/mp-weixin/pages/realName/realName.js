@@ -103,15 +103,7 @@ var components
 try {
   components = {
     region: function() {
-<<<<<<< HEAD
-<<<<<<< HEAD
-      return Promise.all(/*! import() | components/region/region */[__webpack_require__.e("common/vendor"), __webpack_require__.e("components/region/region")]).then(__webpack_require__.bind(null, /*! @/components/region/region.vue */ 1004))
-=======
-      return __webpack_require__.e(/*! import() | components/region/region */ "components/region/region").then(__webpack_require__.bind(null, /*! @/components/region/region.vue */ 969))
->>>>>>> 55c1e08 (fix: 寄件码修海)
-=======
       return __webpack_require__.e(/*! import() | components/region/region */ "components/region/region").then(__webpack_require__.bind(null, /*! @/components/region/region.vue */ 1004))
->>>>>>> 4cd69b4 (fix: 订单详情-寄件码和邀请下单)
     }
   }
 } catch (e) {
@@ -305,15 +297,7 @@ __webpack_require__.r(__webpack_exports__);
 
 
 var _service = __webpack_require__(/*! ../../utils/service */ 9);
-<<<<<<< HEAD
-<<<<<<< HEAD
-var _util = __webpack_require__(/*! ../../utils/util.js */ 42);var region = function region() {Promise.all(/*! require.ensure | components/region/region */[__webpack_require__.e("common/vendor"), __webpack_require__.e("components/region/region")]).then((function () {return resolve(__webpack_require__(/*! ../../components/region/region */ 1004));}).bind(null, __webpack_require__)).catch(__webpack_require__.oe);};
-=======
-var _util = __webpack_require__(/*! ../../utils/util.js */ 39);var region = function region() {__webpack_require__.e(/*! require.ensure | components/region/region */ "components/region/region").then((function () {return resolve(__webpack_require__(/*! ../../components/region/region */ 969));}).bind(null, __webpack_require__)).catch(__webpack_require__.oe);};
->>>>>>> 55c1e08 (fix: 寄件码修海)
-=======
 var _util = __webpack_require__(/*! ../../utils/util.js */ 42);var region = function region() {__webpack_require__.e(/*! require.ensure | components/region/region */ "components/region/region").then((function () {return resolve(__webpack_require__(/*! ../../components/region/region */ 1004));}).bind(null, __webpack_require__)).catch(__webpack_require__.oe);};
->>>>>>> 4cd69b4 (fix: 订单详情-寄件码和邀请下单)
 var app = getApp();var _default =
 {
   components: {
