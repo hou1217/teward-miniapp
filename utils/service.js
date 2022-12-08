@@ -1599,6 +1599,42 @@ export const sendCodeOrderDetail = params => {
   )
 }
 
+/**
+ * 被邀请人-下单
+ * @param params
+ */
+export const bbkAddOrder = params => {
+  return invokeAuthenticate(
+    `${baseUrl}/bbkAddOrder`,
+    { data: params },
+    '1'
+  )
+}
+
+/**
+ * 从被邀请页-我的订单列表
+ * @param params
+ */
+export const bbkOrderList = params => {
+  return invokeAuthenticate(
+    `${baseUrl}/bbkOrderList`,
+    { data: params },
+    '1'
+  )
+}
+
+/**
+ * 从寄件码-我的订单列表
+ * @param params
+ */
+export const sendCodeOrderList = params => {
+  return invokeAuthenticate(
+    `${baseUrl}/sendCodeOrderList`,
+    { data: params },
+    '1'
+  )
+}
+
 export const queryBanners = params => {
   return invokeNoAuth(
     `${baseUrl}/queryBanners`,
