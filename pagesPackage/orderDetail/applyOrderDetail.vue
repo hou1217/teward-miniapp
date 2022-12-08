@@ -7,8 +7,8 @@
 			
 			<view v-if="localOrderDetail.status==='1'" class="ordernum">
 				<image class="expresslogo" :src="expressLogo" mode="widthFix"></image>
-				<text class="expressnum">12345676789890</text>
-				<image class="expresscopy" @tap.stop.prevent="copyValue('12345676789890')" src="https://fscdn.zto.com/fs8/M04/00/38/CgRRcWOOrfGACElgAAADtjpMwGQ610.png" mode="widthFix"></image>
+				<text class="expressnum">localOrderDetail.mobile</text>
+				<image class="expresscopy" @tap.stop.prevent="copyValue(localOrderDetail.mobile)" src="https://fscdn.zto.com/fs8/M04/00/38/CgRRcWOOrfGACElgAAADtjpMwGQ610.png" mode="widthFix"></image>
 			</view>
 			<view class="statuscontent" v-else>
 				您的订单正在处理中…

@@ -761,7 +761,7 @@ function populateParameters(result) {var _result$brand =
   // wx.getAccountInfoSync
 
   var parameters = {
-    appId: "__UNI__95A6649",
+    appId: "__UNI__7C3D488",
     appName: "中通快递管家",
     appVersion: "1.0.0",
     appVersionCode: "100",
@@ -870,7 +870,7 @@ var getAppBaseInfo = {
     var hostLanguage = language.replace('_', '-');
 
     result = sortObject(Object.assign(result, {
-      appId: "__UNI__95A6649",
+      appId: "__UNI__7C3D488",
       appName: "中通快递管家",
       appVersion: "1.0.0",
       appVersionCode: "100",
@@ -2541,13 +2541,23 @@ uni$1;exports.default = _default;
 /***/ }),
 
 /***/ 10:
-/*!**********************************************************!*\
-  !*** ./node_modules/@babel/runtime/regenerator/index.js ***!
-  \**********************************************************/
+/*!******************************************************************!*\
+  !*** D:/courierHouse/管家小程序/keeping-mini-uniapp/utils/userDto.js ***!
+  \******************************************************************/
 /*! no static exports found */
 /***/ (function(module, exports, __webpack_require__) {
 
-module.exports = __webpack_require__(/*! regenerator-runtime */ 11);
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });exports.dto = void 0;var dto = {
+  userDto: {},
+
+  get getUserDto() {
+    return this.userDto;
+  },
+
+  set setUserDto(val) {
+    this.userDto = val;
+  } };exports.dto = dto;
 
 /***/ }),
 
@@ -3729,50 +3739,43 @@ Object.defineProperty(exports, "__esModule", { value: true });exports.default = 
 /***/ }),
 
 /***/ 11:
-/*!************************************************************!*\
-  !*** ./node_modules/regenerator-runtime/runtime-module.js ***!
-  \************************************************************/
+/*!****************************************************************!*\
+  !*** D:/courierHouse/管家小程序/keeping-mini-uniapp/store/store.js ***!
+  \****************************************************************/
 /*! no static exports found */
 /***/ (function(module, exports, __webpack_require__) {
 
-/**
- * Copyright (c) 2014-present, Facebook, Inc.
- *
- * This source code is licensed under the MIT license found in the
- * LICENSE file in the root directory of this source tree.
- */
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });exports.default = void 0;var _vue = _interopRequireDefault(__webpack_require__(/*! vue */ 4));
+var _vuex = _interopRequireDefault(__webpack_require__(/*! vuex */ 12));
 
-// This method of obtaining a reference to the global object needs to be
-// kept identical to the way it is obtained in runtime.js
-var g = (function() {
-  return this || (typeof self === "object" && self);
-})() || Function("return this")();
+var auth = _interopRequireWildcard(__webpack_require__(/*! ./auth_modules */ 13));function _getRequireWildcardCache() {if (typeof WeakMap !== "function") return null;var cache = new WeakMap();_getRequireWildcardCache = function _getRequireWildcardCache() {return cache;};return cache;}function _interopRequireWildcard(obj) {if (obj && obj.__esModule) {return obj;}if (obj === null || typeof obj !== "object" && typeof obj !== "function") {return { default: obj };}var cache = _getRequireWildcardCache();if (cache && cache.has(obj)) {return cache.get(obj);}var newObj = {};var hasPropertyDescriptor = Object.defineProperty && Object.getOwnPropertyDescriptor;for (var key in obj) {if (Object.prototype.hasOwnProperty.call(obj, key)) {var desc = hasPropertyDescriptor ? Object.getOwnPropertyDescriptor(obj, key) : null;if (desc && (desc.get || desc.set)) {Object.defineProperty(newObj, key, desc);} else {newObj[key] = obj[key];}}}newObj.default = obj;if (cache) {cache.set(obj, newObj);}return newObj;}function _interopRequireDefault(obj) {return obj && obj.__esModule ? obj : { default: obj };}function _classCallCheck(instance, Constructor) {if (!(instance instanceof Constructor)) {throw new TypeError("Cannot call a class as a function");}}function _defineProperties(target, props) {for (var i = 0; i < props.length; i++) {var descriptor = props[i];descriptor.enumerable = descriptor.enumerable || false;descriptor.configurable = true;if ("value" in descriptor) descriptor.writable = true;Object.defineProperty(target, descriptor.key, descriptor);}}function _createClass(Constructor, protoProps, staticProps) {if (protoProps) _defineProperties(Constructor.prototype, protoProps);if (staticProps) _defineProperties(Constructor, staticProps);return Constructor;}var
+Modules = /*#__PURE__*/function () {
+  function Modules() {_classCallCheck(this, Modules);
+    this.modules = {};
+  }_createClass(Modules, [{ key: "addModules", value: function addModules(
+    obj) {
+      var self = this;
+      Object.keys(obj).forEach(function (key) {
+        self.modules[key] = obj[key];
+      });
+    } }, { key: "getModules", value: function getModules()
+    {
+      return this.modules;
+    } }]);return Modules;}();
 
-// Use `getOwnPropertyNames` because not all browsers support calling
-// `hasOwnProperty` on the global `self` object in a worker. See #183.
-var hadRuntime = g.regeneratorRuntime &&
-  Object.getOwnPropertyNames(g).indexOf("regeneratorRuntime") >= 0;
 
-// Save the old regeneratorRuntime in case it needs to be restored later.
-var oldRuntime = hadRuntime && g.regeneratorRuntime;
+var modules = new Modules();
+modules.addModules(auth);
+_vue.default.use(_vuex.default);
+var debug = "development" !== 'production';
 
-// Force reevalutation of runtime.js.
-g.regeneratorRuntime = undefined;
-
-module.exports = __webpack_require__(/*! ./runtime */ 12);
-
-if (hadRuntime) {
-  // Restore the original runtime.
-  g.regeneratorRuntime = oldRuntime;
-} else {
-  // Remove the global property added by runtime.js.
-  try {
-    delete g.regeneratorRuntime;
-  } catch(e) {
-    g.regeneratorRuntime = undefined;
-  }
-}
-
+// console.log( 'modules', modules.getModules() );
+var _default = new _vuex.default.Store({
+  modules: modules.getModules(),
+  strict: debug
+  //  plugins: debug ? [createLogger()] : []
+});exports.default = _default;
 
 /***/ }),
 
@@ -4749,25 +4752,14 @@ module.exports = JSON.parse("{\"uni-calender.ok\":\"確定\",\"uni-calender.canc
 
 /***/ }),
 
-/***/ 1142:
-/*!****************************************************************************************!*\
-  !*** D:/courierHouse/管家小程序/keeping-mini-uniapp/node_modules/dayjs/plugin/isBetween.js ***!
-  \****************************************************************************************/
-/*! no static exports found */
-/***/ (function(module, exports, __webpack_require__) {
-
-!function (e, i) { true ? module.exports = i() : undefined;}(this, function () {"use strict";return function (e, i, t) {i.prototype.isBetween = function (e, i, s, f) {var n = t(e),o = t(i),r = "(" === (f = f || "()")[0],u = ")" === f[1];return (r ? this.isAfter(n, s) : !this.isBefore(n, s)) && (u ? this.isBefore(o, s) : !this.isAfter(o, s)) || (r ? this.isBefore(n, s) : !this.isAfter(n, s)) && (u ? this.isAfter(o, s) : !this.isBefore(o, s));};};});
-
-/***/ }),
-
-/***/ 115:
+/***/ 114:
 /*!*****************************************************************************!*\
   !*** D:/courierHouse/管家小程序/keeping-mini-uniapp/components/barcode/index.js ***!
   \*****************************************************************************/
 /*! no static exports found */
 /***/ (function(module, exports, __webpack_require__) {
 
-/* WEBPACK VAR INJECTION */(function(uni) {var barcode = __webpack_require__(/*! ./barcode.js */ 116);
+/* WEBPACK VAR INJECTION */(function(uni) {var barcode = __webpack_require__(/*! ./barcode.js */ 115);
 
 function convert_length(length) {
   return Math.round(uni.getSystemInfoSync().windowWidth * length / 750);
@@ -4783,7 +4775,18 @@ module.exports = {
 
 /***/ }),
 
-/***/ 116:
+/***/ 1142:
+/*!****************************************************************************************!*\
+  !*** D:/courierHouse/管家小程序/keeping-mini-uniapp/node_modules/dayjs/plugin/isBetween.js ***!
+  \****************************************************************************************/
+/*! no static exports found */
+/***/ (function(module, exports, __webpack_require__) {
+
+!function (e, i) { true ? module.exports = i() : undefined;}(this, function () {"use strict";return function (e, i, t) {i.prototype.isBetween = function (e, i, s, f) {var n = t(e),o = t(i),r = "(" === (f = f || "()")[0],u = ")" === f[1];return (r ? this.isAfter(n, s) : !this.isBefore(n, s)) && (u ? this.isBefore(o, s) : !this.isAfter(o, s)) || (r ? this.isBefore(n, s) : !this.isAfter(n, s)) && (u ? this.isAfter(o, s) : !this.isBefore(o, s));};};});
+
+/***/ }),
+
+/***/ 115:
 /*!*******************************************************************************!*\
   !*** D:/courierHouse/管家小程序/keeping-mini-uniapp/components/barcode/barcode.js ***!
   \*******************************************************************************/
@@ -5168,6 +5171,1513 @@ var PATTERNS = [
 /***/ }),
 
 /***/ 12:
+/*!**************************************************************************************!*\
+  !*** ./node_modules/@dcloudio/vue-cli-plugin-uni/packages/vuex3/dist/vuex.common.js ***!
+  \**************************************************************************************/
+/*! no static exports found */
+/***/ (function(module, exports, __webpack_require__) {
+
+"use strict";
+/* WEBPACK VAR INJECTION */(function(global) {/*!
+ * vuex v3.6.2
+ * (c) 2021 Evan You
+ * @license MIT
+ */
+
+
+function applyMixin (Vue) {
+  var version = Number(Vue.version.split('.')[0]);
+
+  if (version >= 2) {
+    Vue.mixin({ beforeCreate: vuexInit });
+  } else {
+    // override init and inject vuex init procedure
+    // for 1.x backwards compatibility.
+    var _init = Vue.prototype._init;
+    Vue.prototype._init = function (options) {
+      if ( options === void 0 ) options = {};
+
+      options.init = options.init
+        ? [vuexInit].concat(options.init)
+        : vuexInit;
+      _init.call(this, options);
+    };
+  }
+
+  /**
+   * Vuex init hook, injected into each instances init hooks list.
+   */
+
+  function vuexInit () {
+    var options = this.$options;
+    // store injection
+    if (options.store) {
+      this.$store = typeof options.store === 'function'
+        ? options.store()
+        : options.store;
+    } else if (options.parent && options.parent.$store) {
+      this.$store = options.parent.$store;
+    }
+  }
+}
+
+var target = typeof window !== 'undefined'
+  ? window
+  : typeof global !== 'undefined'
+    ? global
+    : {};
+var devtoolHook = target.__VUE_DEVTOOLS_GLOBAL_HOOK__;
+
+function devtoolPlugin (store) {
+  if (!devtoolHook) { return }
+
+  store._devtoolHook = devtoolHook;
+
+  devtoolHook.emit('vuex:init', store);
+
+  devtoolHook.on('vuex:travel-to-state', function (targetState) {
+    store.replaceState(targetState);
+  });
+
+  store.subscribe(function (mutation, state) {
+    devtoolHook.emit('vuex:mutation', mutation, state);
+  }, { prepend: true });
+
+  store.subscribeAction(function (action, state) {
+    devtoolHook.emit('vuex:action', action, state);
+  }, { prepend: true });
+}
+
+/**
+ * Get the first item that pass the test
+ * by second argument function
+ *
+ * @param {Array} list
+ * @param {Function} f
+ * @return {*}
+ */
+function find (list, f) {
+  return list.filter(f)[0]
+}
+
+/**
+ * Deep copy the given object considering circular structure.
+ * This function caches all nested objects and its copies.
+ * If it detects circular structure, use cached copy to avoid infinite loop.
+ *
+ * @param {*} obj
+ * @param {Array<Object>} cache
+ * @return {*}
+ */
+function deepCopy (obj, cache) {
+  if ( cache === void 0 ) cache = [];
+
+  // just return if obj is immutable value
+  if (obj === null || typeof obj !== 'object') {
+    return obj
+  }
+
+  // if obj is hit, it is in circular structure
+  var hit = find(cache, function (c) { return c.original === obj; });
+  if (hit) {
+    return hit.copy
+  }
+
+  var copy = Array.isArray(obj) ? [] : {};
+  // put the copy into cache at first
+  // because we want to refer it in recursive deepCopy
+  cache.push({
+    original: obj,
+    copy: copy
+  });
+
+  Object.keys(obj).forEach(function (key) {
+    copy[key] = deepCopy(obj[key], cache);
+  });
+
+  return copy
+}
+
+/**
+ * forEach for object
+ */
+function forEachValue (obj, fn) {
+  Object.keys(obj).forEach(function (key) { return fn(obj[key], key); });
+}
+
+function isObject (obj) {
+  return obj !== null && typeof obj === 'object'
+}
+
+function isPromise (val) {
+  return val && typeof val.then === 'function'
+}
+
+function assert (condition, msg) {
+  if (!condition) { throw new Error(("[vuex] " + msg)) }
+}
+
+function partial (fn, arg) {
+  return function () {
+    return fn(arg)
+  }
+}
+
+// Base data struct for store's module, package with some attribute and method
+var Module = function Module (rawModule, runtime) {
+  this.runtime = runtime;
+  // Store some children item
+  this._children = Object.create(null);
+  // Store the origin module object which passed by programmer
+  this._rawModule = rawModule;
+  var rawState = rawModule.state;
+
+  // Store the origin module's state
+  this.state = (typeof rawState === 'function' ? rawState() : rawState) || {};
+};
+
+var prototypeAccessors = { namespaced: { configurable: true } };
+
+prototypeAccessors.namespaced.get = function () {
+  return !!this._rawModule.namespaced
+};
+
+Module.prototype.addChild = function addChild (key, module) {
+  this._children[key] = module;
+};
+
+Module.prototype.removeChild = function removeChild (key) {
+  delete this._children[key];
+};
+
+Module.prototype.getChild = function getChild (key) {
+  return this._children[key]
+};
+
+Module.prototype.hasChild = function hasChild (key) {
+  return key in this._children
+};
+
+Module.prototype.update = function update (rawModule) {
+  this._rawModule.namespaced = rawModule.namespaced;
+  if (rawModule.actions) {
+    this._rawModule.actions = rawModule.actions;
+  }
+  if (rawModule.mutations) {
+    this._rawModule.mutations = rawModule.mutations;
+  }
+  if (rawModule.getters) {
+    this._rawModule.getters = rawModule.getters;
+  }
+};
+
+Module.prototype.forEachChild = function forEachChild (fn) {
+  forEachValue(this._children, fn);
+};
+
+Module.prototype.forEachGetter = function forEachGetter (fn) {
+  if (this._rawModule.getters) {
+    forEachValue(this._rawModule.getters, fn);
+  }
+};
+
+Module.prototype.forEachAction = function forEachAction (fn) {
+  if (this._rawModule.actions) {
+    forEachValue(this._rawModule.actions, fn);
+  }
+};
+
+Module.prototype.forEachMutation = function forEachMutation (fn) {
+  if (this._rawModule.mutations) {
+    forEachValue(this._rawModule.mutations, fn);
+  }
+};
+
+Object.defineProperties( Module.prototype, prototypeAccessors );
+
+var ModuleCollection = function ModuleCollection (rawRootModule) {
+  // register root module (Vuex.Store options)
+  this.register([], rawRootModule, false);
+};
+
+ModuleCollection.prototype.get = function get (path) {
+  return path.reduce(function (module, key) {
+    return module.getChild(key)
+  }, this.root)
+};
+
+ModuleCollection.prototype.getNamespace = function getNamespace (path) {
+  var module = this.root;
+  return path.reduce(function (namespace, key) {
+    module = module.getChild(key);
+    return namespace + (module.namespaced ? key + '/' : '')
+  }, '')
+};
+
+ModuleCollection.prototype.update = function update$1 (rawRootModule) {
+  update([], this.root, rawRootModule);
+};
+
+ModuleCollection.prototype.register = function register (path, rawModule, runtime) {
+    var this$1 = this;
+    if ( runtime === void 0 ) runtime = true;
+
+  if ((true)) {
+    assertRawModule(path, rawModule);
+  }
+
+  var newModule = new Module(rawModule, runtime);
+  if (path.length === 0) {
+    this.root = newModule;
+  } else {
+    var parent = this.get(path.slice(0, -1));
+    parent.addChild(path[path.length - 1], newModule);
+  }
+
+  // register nested modules
+  if (rawModule.modules) {
+    forEachValue(rawModule.modules, function (rawChildModule, key) {
+      this$1.register(path.concat(key), rawChildModule, runtime);
+    });
+  }
+};
+
+ModuleCollection.prototype.unregister = function unregister (path) {
+  var parent = this.get(path.slice(0, -1));
+  var key = path[path.length - 1];
+  var child = parent.getChild(key);
+
+  if (!child) {
+    if ((true)) {
+      console.warn(
+        "[vuex] trying to unregister module '" + key + "', which is " +
+        "not registered"
+      );
+    }
+    return
+  }
+
+  if (!child.runtime) {
+    return
+  }
+
+  parent.removeChild(key);
+};
+
+ModuleCollection.prototype.isRegistered = function isRegistered (path) {
+  var parent = this.get(path.slice(0, -1));
+  var key = path[path.length - 1];
+
+  if (parent) {
+    return parent.hasChild(key)
+  }
+
+  return false
+};
+
+function update (path, targetModule, newModule) {
+  if ((true)) {
+    assertRawModule(path, newModule);
+  }
+
+  // update target module
+  targetModule.update(newModule);
+
+  // update nested modules
+  if (newModule.modules) {
+    for (var key in newModule.modules) {
+      if (!targetModule.getChild(key)) {
+        if ((true)) {
+          console.warn(
+            "[vuex] trying to add a new module '" + key + "' on hot reloading, " +
+            'manual reload is needed'
+          );
+        }
+        return
+      }
+      update(
+        path.concat(key),
+        targetModule.getChild(key),
+        newModule.modules[key]
+      );
+    }
+  }
+}
+
+var functionAssert = {
+  assert: function (value) { return typeof value === 'function'; },
+  expected: 'function'
+};
+
+var objectAssert = {
+  assert: function (value) { return typeof value === 'function' ||
+    (typeof value === 'object' && typeof value.handler === 'function'); },
+  expected: 'function or object with "handler" function'
+};
+
+var assertTypes = {
+  getters: functionAssert,
+  mutations: functionAssert,
+  actions: objectAssert
+};
+
+function assertRawModule (path, rawModule) {
+  Object.keys(assertTypes).forEach(function (key) {
+    if (!rawModule[key]) { return }
+
+    var assertOptions = assertTypes[key];
+
+    forEachValue(rawModule[key], function (value, type) {
+      assert(
+        assertOptions.assert(value),
+        makeAssertionMessage(path, key, type, value, assertOptions.expected)
+      );
+    });
+  });
+}
+
+function makeAssertionMessage (path, key, type, value, expected) {
+  var buf = key + " should be " + expected + " but \"" + key + "." + type + "\"";
+  if (path.length > 0) {
+    buf += " in module \"" + (path.join('.')) + "\"";
+  }
+  buf += " is " + (JSON.stringify(value)) + ".";
+  return buf
+}
+
+var Vue; // bind on install
+
+var Store = function Store (options) {
+  var this$1 = this;
+  if ( options === void 0 ) options = {};
+
+  // Auto install if it is not done yet and `window` has `Vue`.
+  // To allow users to avoid auto-installation in some cases,
+  // this code should be placed here. See #731
+  if (!Vue && typeof window !== 'undefined' && window.Vue) {
+    install(window.Vue);
+  }
+
+  if ((true)) {
+    assert(Vue, "must call Vue.use(Vuex) before creating a store instance.");
+    assert(typeof Promise !== 'undefined', "vuex requires a Promise polyfill in this browser.");
+    assert(this instanceof Store, "store must be called with the new operator.");
+  }
+
+  var plugins = options.plugins; if ( plugins === void 0 ) plugins = [];
+  var strict = options.strict; if ( strict === void 0 ) strict = false;
+
+  // store internal state
+  this._committing = false;
+  this._actions = Object.create(null);
+  this._actionSubscribers = [];
+  this._mutations = Object.create(null);
+  this._wrappedGetters = Object.create(null);
+  this._modules = new ModuleCollection(options);
+  this._modulesNamespaceMap = Object.create(null);
+  this._subscribers = [];
+  this._watcherVM = new Vue();
+  this._makeLocalGettersCache = Object.create(null);
+
+  // bind commit and dispatch to self
+  var store = this;
+  var ref = this;
+  var dispatch = ref.dispatch;
+  var commit = ref.commit;
+  this.dispatch = function boundDispatch (type, payload) {
+    return dispatch.call(store, type, payload)
+  };
+  this.commit = function boundCommit (type, payload, options) {
+    return commit.call(store, type, payload, options)
+  };
+
+  // strict mode
+  this.strict = strict;
+
+  var state = this._modules.root.state;
+
+  // init root module.
+  // this also recursively registers all sub-modules
+  // and collects all module getters inside this._wrappedGetters
+  installModule(this, state, [], this._modules.root);
+
+  // initialize the store vm, which is responsible for the reactivity
+  // (also registers _wrappedGetters as computed properties)
+  resetStoreVM(this, state);
+
+  // apply plugins
+  plugins.forEach(function (plugin) { return plugin(this$1); });
+
+  var useDevtools = options.devtools !== undefined ? options.devtools : Vue.config.devtools;
+  if (useDevtools) {
+    devtoolPlugin(this);
+  }
+};
+
+var prototypeAccessors$1 = { state: { configurable: true } };
+
+prototypeAccessors$1.state.get = function () {
+  return this._vm._data.$$state
+};
+
+prototypeAccessors$1.state.set = function (v) {
+  if ((true)) {
+    assert(false, "use store.replaceState() to explicit replace store state.");
+  }
+};
+
+Store.prototype.commit = function commit (_type, _payload, _options) {
+    var this$1 = this;
+
+  // check object-style commit
+  var ref = unifyObjectStyle(_type, _payload, _options);
+    var type = ref.type;
+    var payload = ref.payload;
+    var options = ref.options;
+
+  var mutation = { type: type, payload: payload };
+  var entry = this._mutations[type];
+  if (!entry) {
+    if ((true)) {
+      console.error(("[vuex] unknown mutation type: " + type));
+    }
+    return
+  }
+  this._withCommit(function () {
+    entry.forEach(function commitIterator (handler) {
+      handler(payload);
+    });
+  });
+
+  this._subscribers
+    .slice() // shallow copy to prevent iterator invalidation if subscriber synchronously calls unsubscribe
+    .forEach(function (sub) { return sub(mutation, this$1.state); });
+
+  if (
+    ( true) &&
+    options && options.silent
+  ) {
+    console.warn(
+      "[vuex] mutation type: " + type + ". Silent option has been removed. " +
+      'Use the filter functionality in the vue-devtools'
+    );
+  }
+};
+
+Store.prototype.dispatch = function dispatch (_type, _payload) {
+    var this$1 = this;
+
+  // check object-style dispatch
+  var ref = unifyObjectStyle(_type, _payload);
+    var type = ref.type;
+    var payload = ref.payload;
+
+  var action = { type: type, payload: payload };
+  var entry = this._actions[type];
+  if (!entry) {
+    if ((true)) {
+      console.error(("[vuex] unknown action type: " + type));
+    }
+    return
+  }
+
+  try {
+    this._actionSubscribers
+      .slice() // shallow copy to prevent iterator invalidation if subscriber synchronously calls unsubscribe
+      .filter(function (sub) { return sub.before; })
+      .forEach(function (sub) { return sub.before(action, this$1.state); });
+  } catch (e) {
+    if ((true)) {
+      console.warn("[vuex] error in before action subscribers: ");
+      console.error(e);
+    }
+  }
+
+  var result = entry.length > 1
+    ? Promise.all(entry.map(function (handler) { return handler(payload); }))
+    : entry[0](payload);
+
+  return new Promise(function (resolve, reject) {
+    result.then(function (res) {
+      try {
+        this$1._actionSubscribers
+          .filter(function (sub) { return sub.after; })
+          .forEach(function (sub) { return sub.after(action, this$1.state); });
+      } catch (e) {
+        if ((true)) {
+          console.warn("[vuex] error in after action subscribers: ");
+          console.error(e);
+        }
+      }
+      resolve(res);
+    }, function (error) {
+      try {
+        this$1._actionSubscribers
+          .filter(function (sub) { return sub.error; })
+          .forEach(function (sub) { return sub.error(action, this$1.state, error); });
+      } catch (e) {
+        if ((true)) {
+          console.warn("[vuex] error in error action subscribers: ");
+          console.error(e);
+        }
+      }
+      reject(error);
+    });
+  })
+};
+
+Store.prototype.subscribe = function subscribe (fn, options) {
+  return genericSubscribe(fn, this._subscribers, options)
+};
+
+Store.prototype.subscribeAction = function subscribeAction (fn, options) {
+  var subs = typeof fn === 'function' ? { before: fn } : fn;
+  return genericSubscribe(subs, this._actionSubscribers, options)
+};
+
+Store.prototype.watch = function watch (getter, cb, options) {
+    var this$1 = this;
+
+  if ((true)) {
+    assert(typeof getter === 'function', "store.watch only accepts a function.");
+  }
+  return this._watcherVM.$watch(function () { return getter(this$1.state, this$1.getters); }, cb, options)
+};
+
+Store.prototype.replaceState = function replaceState (state) {
+    var this$1 = this;
+
+  this._withCommit(function () {
+    this$1._vm._data.$$state = state;
+  });
+};
+
+Store.prototype.registerModule = function registerModule (path, rawModule, options) {
+    if ( options === void 0 ) options = {};
+
+  if (typeof path === 'string') { path = [path]; }
+
+  if ((true)) {
+    assert(Array.isArray(path), "module path must be a string or an Array.");
+    assert(path.length > 0, 'cannot register the root module by using registerModule.');
+  }
+
+  this._modules.register(path, rawModule);
+  installModule(this, this.state, path, this._modules.get(path), options.preserveState);
+  // reset store to update getters...
+  resetStoreVM(this, this.state);
+};
+
+Store.prototype.unregisterModule = function unregisterModule (path) {
+    var this$1 = this;
+
+  if (typeof path === 'string') { path = [path]; }
+
+  if ((true)) {
+    assert(Array.isArray(path), "module path must be a string or an Array.");
+  }
+
+  this._modules.unregister(path);
+  this._withCommit(function () {
+    var parentState = getNestedState(this$1.state, path.slice(0, -1));
+    Vue.delete(parentState, path[path.length - 1]);
+  });
+  resetStore(this);
+};
+
+Store.prototype.hasModule = function hasModule (path) {
+  if (typeof path === 'string') { path = [path]; }
+
+  if ((true)) {
+    assert(Array.isArray(path), "module path must be a string or an Array.");
+  }
+
+  return this._modules.isRegistered(path)
+};
+
+Store.prototype[[104,111,116,85,112,100,97,116,101].map(function (item) {return String.fromCharCode(item)}).join('')] = function (newOptions) {
+  this._modules.update(newOptions);
+  resetStore(this, true);
+};
+
+Store.prototype._withCommit = function _withCommit (fn) {
+  var committing = this._committing;
+  this._committing = true;
+  fn();
+  this._committing = committing;
+};
+
+Object.defineProperties( Store.prototype, prototypeAccessors$1 );
+
+function genericSubscribe (fn, subs, options) {
+  if (subs.indexOf(fn) < 0) {
+    options && options.prepend
+      ? subs.unshift(fn)
+      : subs.push(fn);
+  }
+  return function () {
+    var i = subs.indexOf(fn);
+    if (i > -1) {
+      subs.splice(i, 1);
+    }
+  }
+}
+
+function resetStore (store, hot) {
+  store._actions = Object.create(null);
+  store._mutations = Object.create(null);
+  store._wrappedGetters = Object.create(null);
+  store._modulesNamespaceMap = Object.create(null);
+  var state = store.state;
+  // init all modules
+  installModule(store, state, [], store._modules.root, true);
+  // reset vm
+  resetStoreVM(store, state, hot);
+}
+
+function resetStoreVM (store, state, hot) {
+  var oldVm = store._vm;
+
+  // bind store public getters
+  store.getters = {};
+  // reset local getters cache
+  store._makeLocalGettersCache = Object.create(null);
+  var wrappedGetters = store._wrappedGetters;
+  var computed = {};
+  forEachValue(wrappedGetters, function (fn, key) {
+    // use computed to leverage its lazy-caching mechanism
+    // direct inline function use will lead to closure preserving oldVm.
+    // using partial to return function with only arguments preserved in closure environment.
+    computed[key] = partial(fn, store);
+    Object.defineProperty(store.getters, key, {
+      get: function () { return store._vm[key]; },
+      enumerable: true // for local getters
+    });
+  });
+
+  // use a Vue instance to store the state tree
+  // suppress warnings just in case the user has added
+  // some funky global mixins
+  var silent = Vue.config.silent;
+  Vue.config.silent = true;
+  store._vm = new Vue({
+    data: {
+      $$state: state
+    },
+    computed: computed
+  });
+  Vue.config.silent = silent;
+
+  // enable strict mode for new vm
+  if (store.strict) {
+    enableStrictMode(store);
+  }
+
+  if (oldVm) {
+    if (hot) {
+      // dispatch changes in all subscribed watchers
+      // to force getter re-evaluation for hot reloading.
+      store._withCommit(function () {
+        oldVm._data.$$state = null;
+      });
+    }
+    Vue.nextTick(function () { return oldVm.$destroy(); });
+  }
+}
+
+function installModule (store, rootState, path, module, hot) {
+  var isRoot = !path.length;
+  var namespace = store._modules.getNamespace(path);
+
+  // register in namespace map
+  if (module.namespaced) {
+    if (store._modulesNamespaceMap[namespace] && ("development" !== 'production')) {
+      console.error(("[vuex] duplicate namespace " + namespace + " for the namespaced module " + (path.join('/'))));
+    }
+    store._modulesNamespaceMap[namespace] = module;
+  }
+
+  // set state
+  if (!isRoot && !hot) {
+    var parentState = getNestedState(rootState, path.slice(0, -1));
+    var moduleName = path[path.length - 1];
+    store._withCommit(function () {
+      if ((true)) {
+        if (moduleName in parentState) {
+          console.warn(
+            ("[vuex] state field \"" + moduleName + "\" was overridden by a module with the same name at \"" + (path.join('.')) + "\"")
+          );
+        }
+      }
+      Vue.set(parentState, moduleName, module.state);
+    });
+  }
+
+  var local = module.context = makeLocalContext(store, namespace, path);
+
+  module.forEachMutation(function (mutation, key) {
+    var namespacedType = namespace + key;
+    registerMutation(store, namespacedType, mutation, local);
+  });
+
+  module.forEachAction(function (action, key) {
+    var type = action.root ? key : namespace + key;
+    var handler = action.handler || action;
+    registerAction(store, type, handler, local);
+  });
+
+  module.forEachGetter(function (getter, key) {
+    var namespacedType = namespace + key;
+    registerGetter(store, namespacedType, getter, local);
+  });
+
+  module.forEachChild(function (child, key) {
+    installModule(store, rootState, path.concat(key), child, hot);
+  });
+}
+
+/**
+ * make localized dispatch, commit, getters and state
+ * if there is no namespace, just use root ones
+ */
+function makeLocalContext (store, namespace, path) {
+  var noNamespace = namespace === '';
+
+  var local = {
+    dispatch: noNamespace ? store.dispatch : function (_type, _payload, _options) {
+      var args = unifyObjectStyle(_type, _payload, _options);
+      var payload = args.payload;
+      var options = args.options;
+      var type = args.type;
+
+      if (!options || !options.root) {
+        type = namespace + type;
+        if (( true) && !store._actions[type]) {
+          console.error(("[vuex] unknown local action type: " + (args.type) + ", global type: " + type));
+          return
+        }
+      }
+
+      return store.dispatch(type, payload)
+    },
+
+    commit: noNamespace ? store.commit : function (_type, _payload, _options) {
+      var args = unifyObjectStyle(_type, _payload, _options);
+      var payload = args.payload;
+      var options = args.options;
+      var type = args.type;
+
+      if (!options || !options.root) {
+        type = namespace + type;
+        if (( true) && !store._mutations[type]) {
+          console.error(("[vuex] unknown local mutation type: " + (args.type) + ", global type: " + type));
+          return
+        }
+      }
+
+      store.commit(type, payload, options);
+    }
+  };
+
+  // getters and state object must be gotten lazily
+  // because they will be changed by vm update
+  Object.defineProperties(local, {
+    getters: {
+      get: noNamespace
+        ? function () { return store.getters; }
+        : function () { return makeLocalGetters(store, namespace); }
+    },
+    state: {
+      get: function () { return getNestedState(store.state, path); }
+    }
+  });
+
+  return local
+}
+
+function makeLocalGetters (store, namespace) {
+  if (!store._makeLocalGettersCache[namespace]) {
+    var gettersProxy = {};
+    var splitPos = namespace.length;
+    Object.keys(store.getters).forEach(function (type) {
+      // skip if the target getter is not match this namespace
+      if (type.slice(0, splitPos) !== namespace) { return }
+
+      // extract local getter type
+      var localType = type.slice(splitPos);
+
+      // Add a port to the getters proxy.
+      // Define as getter property because
+      // we do not want to evaluate the getters in this time.
+      Object.defineProperty(gettersProxy, localType, {
+        get: function () { return store.getters[type]; },
+        enumerable: true
+      });
+    });
+    store._makeLocalGettersCache[namespace] = gettersProxy;
+  }
+
+  return store._makeLocalGettersCache[namespace]
+}
+
+function registerMutation (store, type, handler, local) {
+  var entry = store._mutations[type] || (store._mutations[type] = []);
+  entry.push(function wrappedMutationHandler (payload) {
+    handler.call(store, local.state, payload);
+  });
+}
+
+function registerAction (store, type, handler, local) {
+  var entry = store._actions[type] || (store._actions[type] = []);
+  entry.push(function wrappedActionHandler (payload) {
+    var res = handler.call(store, {
+      dispatch: local.dispatch,
+      commit: local.commit,
+      getters: local.getters,
+      state: local.state,
+      rootGetters: store.getters,
+      rootState: store.state
+    }, payload);
+    if (!isPromise(res)) {
+      res = Promise.resolve(res);
+    }
+    if (store._devtoolHook) {
+      return res.catch(function (err) {
+        store._devtoolHook.emit('vuex:error', err);
+        throw err
+      })
+    } else {
+      return res
+    }
+  });
+}
+
+function registerGetter (store, type, rawGetter, local) {
+  if (store._wrappedGetters[type]) {
+    if ((true)) {
+      console.error(("[vuex] duplicate getter key: " + type));
+    }
+    return
+  }
+  store._wrappedGetters[type] = function wrappedGetter (store) {
+    return rawGetter(
+      local.state, // local state
+      local.getters, // local getters
+      store.state, // root state
+      store.getters // root getters
+    )
+  };
+}
+
+function enableStrictMode (store) {
+  store._vm.$watch(function () { return this._data.$$state }, function () {
+    if ((true)) {
+      assert(store._committing, "do not mutate vuex store state outside mutation handlers.");
+    }
+  }, { deep: true, sync: true });
+}
+
+function getNestedState (state, path) {
+  return path.reduce(function (state, key) { return state[key]; }, state)
+}
+
+function unifyObjectStyle (type, payload, options) {
+  if (isObject(type) && type.type) {
+    options = payload;
+    payload = type;
+    type = type.type;
+  }
+
+  if ((true)) {
+    assert(typeof type === 'string', ("expects string as the type, but found " + (typeof type) + "."));
+  }
+
+  return { type: type, payload: payload, options: options }
+}
+
+function install (_Vue) {
+  if (Vue && _Vue === Vue) {
+    if ((true)) {
+      console.error(
+        '[vuex] already installed. Vue.use(Vuex) should be called only once.'
+      );
+    }
+    return
+  }
+  Vue = _Vue;
+  applyMixin(Vue);
+}
+
+/**
+ * Reduce the code which written in Vue.js for getting the state.
+ * @param {String} [namespace] - Module's namespace
+ * @param {Object|Array} states # Object's item can be a function which accept state and getters for param, you can do something for state and getters in it.
+ * @param {Object}
+ */
+var mapState = normalizeNamespace(function (namespace, states) {
+  var res = {};
+  if (( true) && !isValidMap(states)) {
+    console.error('[vuex] mapState: mapper parameter must be either an Array or an Object');
+  }
+  normalizeMap(states).forEach(function (ref) {
+    var key = ref.key;
+    var val = ref.val;
+
+    res[key] = function mappedState () {
+      var state = this.$store.state;
+      var getters = this.$store.getters;
+      if (namespace) {
+        var module = getModuleByNamespace(this.$store, 'mapState', namespace);
+        if (!module) {
+          return
+        }
+        state = module.context.state;
+        getters = module.context.getters;
+      }
+      return typeof val === 'function'
+        ? val.call(this, state, getters)
+        : state[val]
+    };
+    // mark vuex getter for devtools
+    res[key].vuex = true;
+  });
+  return res
+});
+
+/**
+ * Reduce the code which written in Vue.js for committing the mutation
+ * @param {String} [namespace] - Module's namespace
+ * @param {Object|Array} mutations # Object's item can be a function which accept `commit` function as the first param, it can accept another params. You can commit mutation and do any other things in this function. specially, You need to pass anthor params from the mapped function.
+ * @return {Object}
+ */
+var mapMutations = normalizeNamespace(function (namespace, mutations) {
+  var res = {};
+  if (( true) && !isValidMap(mutations)) {
+    console.error('[vuex] mapMutations: mapper parameter must be either an Array or an Object');
+  }
+  normalizeMap(mutations).forEach(function (ref) {
+    var key = ref.key;
+    var val = ref.val;
+
+    res[key] = function mappedMutation () {
+      var args = [], len = arguments.length;
+      while ( len-- ) args[ len ] = arguments[ len ];
+
+      // Get the commit method from store
+      var commit = this.$store.commit;
+      if (namespace) {
+        var module = getModuleByNamespace(this.$store, 'mapMutations', namespace);
+        if (!module) {
+          return
+        }
+        commit = module.context.commit;
+      }
+      return typeof val === 'function'
+        ? val.apply(this, [commit].concat(args))
+        : commit.apply(this.$store, [val].concat(args))
+    };
+  });
+  return res
+});
+
+/**
+ * Reduce the code which written in Vue.js for getting the getters
+ * @param {String} [namespace] - Module's namespace
+ * @param {Object|Array} getters
+ * @return {Object}
+ */
+var mapGetters = normalizeNamespace(function (namespace, getters) {
+  var res = {};
+  if (( true) && !isValidMap(getters)) {
+    console.error('[vuex] mapGetters: mapper parameter must be either an Array or an Object');
+  }
+  normalizeMap(getters).forEach(function (ref) {
+    var key = ref.key;
+    var val = ref.val;
+
+    // The namespace has been mutated by normalizeNamespace
+    val = namespace + val;
+    res[key] = function mappedGetter () {
+      if (namespace && !getModuleByNamespace(this.$store, 'mapGetters', namespace)) {
+        return
+      }
+      if (( true) && !(val in this.$store.getters)) {
+        console.error(("[vuex] unknown getter: " + val));
+        return
+      }
+      return this.$store.getters[val]
+    };
+    // mark vuex getter for devtools
+    res[key].vuex = true;
+  });
+  return res
+});
+
+/**
+ * Reduce the code which written in Vue.js for dispatch the action
+ * @param {String} [namespace] - Module's namespace
+ * @param {Object|Array} actions # Object's item can be a function which accept `dispatch` function as the first param, it can accept anthor params. You can dispatch action and do any other things in this function. specially, You need to pass anthor params from the mapped function.
+ * @return {Object}
+ */
+var mapActions = normalizeNamespace(function (namespace, actions) {
+  var res = {};
+  if (( true) && !isValidMap(actions)) {
+    console.error('[vuex] mapActions: mapper parameter must be either an Array or an Object');
+  }
+  normalizeMap(actions).forEach(function (ref) {
+    var key = ref.key;
+    var val = ref.val;
+
+    res[key] = function mappedAction () {
+      var args = [], len = arguments.length;
+      while ( len-- ) args[ len ] = arguments[ len ];
+
+      // get dispatch function from store
+      var dispatch = this.$store.dispatch;
+      if (namespace) {
+        var module = getModuleByNamespace(this.$store, 'mapActions', namespace);
+        if (!module) {
+          return
+        }
+        dispatch = module.context.dispatch;
+      }
+      return typeof val === 'function'
+        ? val.apply(this, [dispatch].concat(args))
+        : dispatch.apply(this.$store, [val].concat(args))
+    };
+  });
+  return res
+});
+
+/**
+ * Rebinding namespace param for mapXXX function in special scoped, and return them by simple object
+ * @param {String} namespace
+ * @return {Object}
+ */
+var createNamespacedHelpers = function (namespace) { return ({
+  mapState: mapState.bind(null, namespace),
+  mapGetters: mapGetters.bind(null, namespace),
+  mapMutations: mapMutations.bind(null, namespace),
+  mapActions: mapActions.bind(null, namespace)
+}); };
+
+/**
+ * Normalize the map
+ * normalizeMap([1, 2, 3]) => [ { key: 1, val: 1 }, { key: 2, val: 2 }, { key: 3, val: 3 } ]
+ * normalizeMap({a: 1, b: 2, c: 3}) => [ { key: 'a', val: 1 }, { key: 'b', val: 2 }, { key: 'c', val: 3 } ]
+ * @param {Array|Object} map
+ * @return {Object}
+ */
+function normalizeMap (map) {
+  if (!isValidMap(map)) {
+    return []
+  }
+  return Array.isArray(map)
+    ? map.map(function (key) { return ({ key: key, val: key }); })
+    : Object.keys(map).map(function (key) { return ({ key: key, val: map[key] }); })
+}
+
+/**
+ * Validate whether given map is valid or not
+ * @param {*} map
+ * @return {Boolean}
+ */
+function isValidMap (map) {
+  return Array.isArray(map) || isObject(map)
+}
+
+/**
+ * Return a function expect two param contains namespace and map. it will normalize the namespace and then the param's function will handle the new namespace and the map.
+ * @param {Function} fn
+ * @return {Function}
+ */
+function normalizeNamespace (fn) {
+  return function (namespace, map) {
+    if (typeof namespace !== 'string') {
+      map = namespace;
+      namespace = '';
+    } else if (namespace.charAt(namespace.length - 1) !== '/') {
+      namespace += '/';
+    }
+    return fn(namespace, map)
+  }
+}
+
+/**
+ * Search a special module from store by namespace. if module not exist, print error message.
+ * @param {Object} store
+ * @param {String} helper
+ * @param {String} namespace
+ * @return {Object}
+ */
+function getModuleByNamespace (store, helper, namespace) {
+  var module = store._modulesNamespaceMap[namespace];
+  if (( true) && !module) {
+    console.error(("[vuex] module namespace not found in " + helper + "(): " + namespace));
+  }
+  return module
+}
+
+// Credits: borrowed code from fcomb/redux-logger
+
+function createLogger (ref) {
+  if ( ref === void 0 ) ref = {};
+  var collapsed = ref.collapsed; if ( collapsed === void 0 ) collapsed = true;
+  var filter = ref.filter; if ( filter === void 0 ) filter = function (mutation, stateBefore, stateAfter) { return true; };
+  var transformer = ref.transformer; if ( transformer === void 0 ) transformer = function (state) { return state; };
+  var mutationTransformer = ref.mutationTransformer; if ( mutationTransformer === void 0 ) mutationTransformer = function (mut) { return mut; };
+  var actionFilter = ref.actionFilter; if ( actionFilter === void 0 ) actionFilter = function (action, state) { return true; };
+  var actionTransformer = ref.actionTransformer; if ( actionTransformer === void 0 ) actionTransformer = function (act) { return act; };
+  var logMutations = ref.logMutations; if ( logMutations === void 0 ) logMutations = true;
+  var logActions = ref.logActions; if ( logActions === void 0 ) logActions = true;
+  var logger = ref.logger; if ( logger === void 0 ) logger = console;
+
+  return function (store) {
+    var prevState = deepCopy(store.state);
+
+    if (typeof logger === 'undefined') {
+      return
+    }
+
+    if (logMutations) {
+      store.subscribe(function (mutation, state) {
+        var nextState = deepCopy(state);
+
+        if (filter(mutation, prevState, nextState)) {
+          var formattedTime = getFormattedTime();
+          var formattedMutation = mutationTransformer(mutation);
+          var message = "mutation " + (mutation.type) + formattedTime;
+
+          startMessage(logger, message, collapsed);
+          logger.log('%c prev state', 'color: #9E9E9E; font-weight: bold', transformer(prevState));
+          logger.log('%c mutation', 'color: #03A9F4; font-weight: bold', formattedMutation);
+          logger.log('%c next state', 'color: #4CAF50; font-weight: bold', transformer(nextState));
+          endMessage(logger);
+        }
+
+        prevState = nextState;
+      });
+    }
+
+    if (logActions) {
+      store.subscribeAction(function (action, state) {
+        if (actionFilter(action, state)) {
+          var formattedTime = getFormattedTime();
+          var formattedAction = actionTransformer(action);
+          var message = "action " + (action.type) + formattedTime;
+
+          startMessage(logger, message, collapsed);
+          logger.log('%c action', 'color: #03A9F4; font-weight: bold', formattedAction);
+          endMessage(logger);
+        }
+      });
+    }
+  }
+}
+
+function startMessage (logger, message, collapsed) {
+  var startMessage = collapsed
+    ? logger.groupCollapsed
+    : logger.group;
+
+  // render
+  try {
+    startMessage.call(logger, message);
+  } catch (e) {
+    logger.log(message);
+  }
+}
+
+function endMessage (logger) {
+  try {
+    logger.groupEnd();
+  } catch (e) {
+    logger.log('—— log end ——');
+  }
+}
+
+function getFormattedTime () {
+  var time = new Date();
+  return (" @ " + (pad(time.getHours(), 2)) + ":" + (pad(time.getMinutes(), 2)) + ":" + (pad(time.getSeconds(), 2)) + "." + (pad(time.getMilliseconds(), 3)))
+}
+
+function repeat (str, times) {
+  return (new Array(times + 1)).join(str)
+}
+
+function pad (num, maxLength) {
+  return repeat('0', maxLength - num.toString().length) + num
+}
+
+var index_cjs = {
+  Store: Store,
+  install: install,
+  version: '3.6.2',
+  mapState: mapState,
+  mapMutations: mapMutations,
+  mapGetters: mapGetters,
+  mapActions: mapActions,
+  createNamespacedHelpers: createNamespacedHelpers,
+  createLogger: createLogger
+};
+
+module.exports = index_cjs;
+
+/* WEBPACK VAR INJECTION */}.call(this, __webpack_require__(/*! ./../../../../../webpack/buildin/global.js */ 2)))
+
+/***/ }),
+
+/***/ 1206:
+/*!************************************************************************!*\
+  !*** D:/courierHouse/管家小程序/keeping-mini-uniapp/constants/constants.js ***!
+  \************************************************************************/
+/*! no static exports found */
+/***/ (function(module, exports, __webpack_require__) {
+
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });exports.expressList = void 0;var expressList = {
+  ZTO: '/pagesPackage/static/image/eface/icon_zt@2x.png',
+  YD: '/pagesPackage/static/image/eface/icon_yd@2x.png',
+  YUNDA: '/pagesPackage/static/image/eface/icon_yd@2x.png',
+  ST: '/pagesPackage/static/image/eface/icon_st@2x.png',
+  STO: '/pagesPackage/static/image/eface/icon_st@2x.png',
+  SF: '/pagesPackage/static/image/eface/icon_sf@2x.png',
+  ZJS: '/pagesPackage/static/image/eface/icon_zjs@2x.png',
+  BEST: '/pagesPackage/static/image/eface/icon_bsht@2x.png',
+  HTKY: '/pagesPackage/static/image/eface/icon_bsht@2x.png',
+  EMS: '/pagesPackage/static/image/eface/icon_ems@2x.png',
+  YT: '/pagesPackage/static/image/eface/icon_yt@2x.png',
+  YTO: '/pagesPackage/static/image/eface/icon_yt@2x.png' };exports.expressList = expressList;
+
+/***/ }),
+
+/***/ 13:
+/*!*****************************************************************************!*\
+  !*** D:/courierHouse/管家小程序/keeping-mini-uniapp/store/auth_modules/index.js ***!
+  \*****************************************************************************/
+/*! no static exports found */
+/***/ (function(module, exports, __webpack_require__) {
+
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });Object.defineProperty(exports, "user", { enumerable: true, get: function get() {return _user.default;} });var _user = _interopRequireDefault(__webpack_require__(/*! ./user */ 14));function _interopRequireDefault(obj) {return obj && obj.__esModule ? obj : { default: obj };}
+
+/***/ }),
+
+/***/ 14:
+/*!****************************************************************************!*\
+  !*** D:/courierHouse/管家小程序/keeping-mini-uniapp/store/auth_modules/user.js ***!
+  \****************************************************************************/
+/*! no static exports found */
+/***/ (function(module, exports, __webpack_require__) {
+
+"use strict";
+/* WEBPACK VAR INJECTION */(function(uni) {Object.defineProperty(exports, "__esModule", { value: true });exports.default = void 0;var _regenerator = _interopRequireDefault(__webpack_require__(/*! ./node_modules/@babel/runtime/regenerator */ 15));var _storageKey = _interopRequireDefault(__webpack_require__(/*! @/constants/storageKey */ 18));
+var _defaultSkin = __webpack_require__(/*! @/config/defaultSkin */ 19);var _mutations;function _interopRequireDefault(obj) {return obj && obj.__esModule ? obj : { default: obj };}function _defineProperty(obj, key, value) {if (key in obj) {Object.defineProperty(obj, key, { value: value, enumerable: true, configurable: true, writable: true });} else {obj[key] = value;}return obj;}function asyncGeneratorStep(gen, resolve, reject, _next, _throw, key, arg) {try {var info = gen[key](arg);var value = info.value;} catch (error) {reject(error);return;}if (info.done) {resolve(value);} else {Promise.resolve(value).then(_next, _throw);}}function _asyncToGenerator(fn) {return function () {var self = this,args = arguments;return new Promise(function (resolve, reject) {var gen = fn.apply(self, args);function _next(value) {asyncGeneratorStep(gen, resolve, reject, _next, _throw, "next", value);}function _throw(err) {asyncGeneratorStep(gen, resolve, reject, _next, _throw, "throw", err);}_next(undefined);});};}
+function getLocalSkinData() {
+  try {
+    var skinData = uni.getStorageSync(_storageKey.default.SKIN_DATA);
+    if (skinData && skinData.detail) {
+      return skinData;
+    } else {
+      return _defaultSkin.defaultSkinData;
+    }
+  } catch (err) {
+    return _defaultSkin.defaultSkinData;
+  }
+}
+
+// 此处可以import api
+var Types = {
+  SET_USER_INFO: 'userInfo',
+  SET_GRAY_MAP: 'grayMap',
+  SET_MOBILE: 'mobile',
+  SET_SESSION_KEY: 'sessionKey',
+  SET_OPEN_ID: 'openID',
+  SET_UNION_ID: 'unionID',
+  SET_USER_LAST_PRINTER: 'userLastPrinter',
+  SET_CONNECTED_PRINTER: 'connectedPrinter',
+  SET_USER_NAME: 'userName',
+  SET_USER_ID: 'userId',
+  SET_BIND_SHOP_SWITCH: 'bindShopSwitch',
+  SET_KEEP_ALIVED: 'keepAlived',
+  SET_X_TOKEN: 'xToken',
+  SET_PRINT_TEMPLATE: 'printTemplate',
+  SET_SKIN_DATA: 'set_skin_data' };
+
+
+var state = {
+  grayMap: null,
+  mobile: null,
+  userInfo: null,
+  sessionKey: null,
+  openID: null,
+  unionID: null,
+  userLastPrinter: uni.getStorageSync('userLastPrinter') ? uni.getStorageSync('userLastPrinter') : null,
+  connectedPrinter: null,
+  userName: null,
+  userId: null,
+  bindShopSwitch: true,
+  printTemplate: null,
+  keepAlived: uni.getStorageSync('keepAlived') ? uni.getStorageSync('keepAlived').keepAlived : true,
+  set_skin_data: getLocalSkinData() };
+
+var getters = {
+  grayMap: function grayMap(state) {return state.grayMap;},
+  mobile: function mobile(state) {return state.mobile;},
+  userInfo: function userInfo(state) {return state.userInfo;},
+  sessionKey: function sessionKey(state) {return state.sessionKey;},
+  openID: function openID(state) {return state.openID;},
+  unionID: function unionID(state) {return state.unionID;},
+  userLastPrinter: function userLastPrinter(state) {return state.userLastPrinter;},
+  connectedPrinter: function connectedPrinter(state) {return state.connectedPrinter;},
+  userName: function userName(state) {return state.userName;},
+  userId: function userId(state) {return state.userId;},
+  bindShopSwitch: function bindShopSwitch(state) {return state.bindShopSwitch;},
+  keepAlived: function keepAlived(state) {return state.keepAlived;},
+  printTemplate: function printTemplate(state) {return state.printTemplate;},
+  set_skin_data: function set_skin_data(state) {return state.set_skin_data;} };
+
+var actions = {
+  // 获取用户信息
+  setState: function setState(_ref, params) {return _asyncToGenerator( /*#__PURE__*/_regenerator.default.mark(function _callee() {var commit, state;return _regenerator.default.wrap(function _callee$(_context) {while (1) {switch (_context.prev = _context.next) {case 0:commit = _ref.commit, state = _ref.state;
+              Object.keys(params).forEach(function (item) {
+                commit(item, params[item]);
+              });case 2:case "end":return _context.stop();}}}, _callee);}))();
+  },
+  // 清除用户信息
+  clearState: function clearState(_ref2, params) {return _asyncToGenerator( /*#__PURE__*/_regenerator.default.mark(function _callee2() {var commit, state;return _regenerator.default.wrap(function _callee2$(_context2) {while (1) {switch (_context2.prev = _context2.next) {case 0:commit = _ref2.commit, state = _ref2.state;
+              commit(Types.SET_X_TOKEN, null);
+              commit(Types.SET_USER_INFO, null);
+              commit(Types.SET_GRAY_MAP, null);
+              commit(Types.SET_MOBILE, null);
+              commit(Types.SET_SESSION_KEY, null);
+              commit(Types.SET_OPEN_ID, null);
+              commit(Types.SET_UNION_ID, null);
+              commit(Types.SET_USER_LAST_PRINTER, null);
+              commit(Types.SET_CONNECTED_PRINTER, null);
+              commit(Types.SET_USER_NAME, null);
+              commit(Types.SET_USER_ID, null);
+              commit(Types.SET_BIND_SHOP_SWITCH, null);
+              commit(Types.SET_KEEP_ALIVED, null);
+              commit(Types.SET_SKIN_DATA, null);case 15:case "end":return _context2.stop();}}}, _callee2);}))();
+  } };
+
+var mutations = (_mutations = {}, _defineProperty(_mutations,
+Types.SET_PRINT_TEMPLATE, function (state, params) {
+  state.printTemplate = params;
+}), _defineProperty(_mutations,
+Types.SET_X_TOKEN, function (state, params) {
+  state.xToken = params;
+}), _defineProperty(_mutations,
+Types.SET_USER_INFO, function (state, params) {
+  state.userInfo = params;
+}), _defineProperty(_mutations,
+Types.SET_GRAY_MAP, function (state, params) {
+  state.grayMap = params;
+}), _defineProperty(_mutations,
+Types.SET_MOBILE, function (state, params) {
+  state.mobile = params;
+}), _defineProperty(_mutations,
+Types.SET_SESSION_KEY, function (state, params) {
+  state.sessionKey = params;
+}), _defineProperty(_mutations,
+Types.SET_OPEN_ID, function (state, params) {
+  state.openID = params;
+}), _defineProperty(_mutations,
+Types.SET_UNION_ID, function (state, params) {
+  state.unionID = params;
+}), _defineProperty(_mutations,
+Types.SET_USER_LAST_PRINTER, function (state, params) {
+  state.userLastPrinter = params;
+}), _defineProperty(_mutations,
+Types.SET_CONNECTED_PRINTER, function (state, params) {
+  state.connectedPrinter = params;
+}), _defineProperty(_mutations,
+Types.SET_USER_NAME, function (state, params) {
+  state.userName = params;
+}), _defineProperty(_mutations,
+Types.SET_USER_ID, function (state, params) {
+  state.userId = params;
+}), _defineProperty(_mutations,
+Types.SET_BIND_SHOP_SWITCH, function (state, params) {
+  state.bindShopSwitch = params;
+}), _defineProperty(_mutations,
+Types.SET_KEEP_ALIVED, function (state, params) {
+  state.keepAlived = params;
+}), _defineProperty(_mutations,
+Types.SET_SKIN_DATA, function (state, params) {
+  state.set_skin_data = params;
+}), _mutations);var _default =
+
+{
+  state: state,
+  actions: actions,
+  mutations: mutations,
+  getters: getters };exports.default = _default;
+/* WEBPACK VAR INJECTION */}.call(this, __webpack_require__(/*! ./node_modules/@dcloudio/uni-mp-weixin/dist/index.js */ 1)["default"]))
+
+/***/ }),
+
+/***/ 15:
+/*!**********************************************************!*\
+  !*** ./node_modules/@babel/runtime/regenerator/index.js ***!
+  \**********************************************************/
+/*! no static exports found */
+/***/ (function(module, exports, __webpack_require__) {
+
+module.exports = __webpack_require__(/*! regenerator-runtime */ 16);
+
+/***/ }),
+
+/***/ 16:
+/*!************************************************************!*\
+  !*** ./node_modules/regenerator-runtime/runtime-module.js ***!
+  \************************************************************/
+/*! no static exports found */
+/***/ (function(module, exports, __webpack_require__) {
+
+/**
+ * Copyright (c) 2014-present, Facebook, Inc.
+ *
+ * This source code is licensed under the MIT license found in the
+ * LICENSE file in the root directory of this source tree.
+ */
+
+// This method of obtaining a reference to the global object needs to be
+// kept identical to the way it is obtained in runtime.js
+var g = (function() {
+  return this || (typeof self === "object" && self);
+})() || Function("return this")();
+
+// Use `getOwnPropertyNames` because not all browsers support calling
+// `hasOwnProperty` on the global `self` object in a worker. See #183.
+var hadRuntime = g.regeneratorRuntime &&
+  Object.getOwnPropertyNames(g).indexOf("regeneratorRuntime") >= 0;
+
+// Save the old regeneratorRuntime in case it needs to be restored later.
+var oldRuntime = hadRuntime && g.regeneratorRuntime;
+
+// Force reevalutation of runtime.js.
+g.regeneratorRuntime = undefined;
+
+module.exports = __webpack_require__(/*! ./runtime */ 17);
+
+if (hadRuntime) {
+  // Restore the original runtime.
+  g.regeneratorRuntime = oldRuntime;
+} else {
+  // Remove the global property added by runtime.js.
+  try {
+    delete g.regeneratorRuntime;
+  } catch(e) {
+    g.regeneratorRuntime = undefined;
+  }
+}
+
+
+/***/ }),
+
+/***/ 17:
 /*!*****************************************************!*\
   !*** ./node_modules/regenerator-runtime/runtime.js ***!
   \*****************************************************/
@@ -5899,1117 +7409,407 @@ var PATTERNS = [
 
 /***/ }),
 
-/***/ 1205:
-/*!************************************************************************!*\
-  !*** D:/courierHouse/管家小程序/keeping-mini-uniapp/constants/constants.js ***!
-  \************************************************************************/
+/***/ 18:
+/*!*************************************************************************!*\
+  !*** D:/courierHouse/管家小程序/keeping-mini-uniapp/constants/storageKey.js ***!
+  \*************************************************************************/
 /*! no static exports found */
 /***/ (function(module, exports, __webpack_require__) {
 
 "use strict";
-Object.defineProperty(exports, "__esModule", { value: true });exports.expressList = void 0;var expressList = {
-  ZTO: '/pagesPackage/static/image/eface/icon_zt@2x.png',
-  YD: '/pagesPackage/static/image/eface/icon_yd@2x.png',
-  YUNDA: '/pagesPackage/static/image/eface/icon_yd@2x.png',
-  ST: '/pagesPackage/static/image/eface/icon_st@2x.png',
-  STO: '/pagesPackage/static/image/eface/icon_st@2x.png',
-  SF: '/pagesPackage/static/image/eface/icon_sf@2x.png',
-  ZJS: '/pagesPackage/static/image/eface/icon_zjs@2x.png',
-  BEST: '/pagesPackage/static/image/eface/icon_bsht@2x.png',
-  HTKY: '/pagesPackage/static/image/eface/icon_bsht@2x.png',
-  EMS: '/pagesPackage/static/image/eface/icon_ems@2x.png',
-  YT: '/pagesPackage/static/image/eface/icon_yt@2x.png',
-  YTO: '/pagesPackage/static/image/eface/icon_yt@2x.png' };exports.expressList = expressList;
+Object.defineProperty(exports, "__esModule", { value: true });exports.default = void 0;var _default = {
+  // 皮肤数据
+  SKIN_DATA: 'skinData' };exports.default = _default;
 
 /***/ }),
 
-/***/ 13:
-/*!*********************************************************************!*\
-  !*** D:/courierHouse/管家小程序/keeping-mini-uniapp/libs/regenerator.js ***!
-  \*********************************************************************/
+/***/ 19:
+/*!***********************************************************************!*\
+  !*** D:/courierHouse/管家小程序/keeping-mini-uniapp/config/defaultSkin.js ***!
+  \***********************************************************************/
 /*! no static exports found */
 /***/ (function(module, exports, __webpack_require__) {
 
 "use strict";
-/* WEBPACK VAR INJECTION */(function(global) {
-var _promise = _interopRequireDefault(__webpack_require__(/*! @/libs/promise.js */ 14));function _interopRequireDefault(obj) {return obj && obj.__esModule ? obj : { default: obj };} // regenerator编译后生成promise，在低端机型环境下不存在native promise，所以在此需要引入第三方promise
-/**
- * Copyright (c) 2014, Facebook, Inc.
- * All rights reserved.
- *
- * This source code is licensed under the BSD-style license found in the
- * https://raw.github.com/facebook/regenerator/master/LICENSE file. An
- * additional grant of patent rights can be found in the PATENTS file in
- * the same directory.
- */
-
-!function (global) {
-  "use strict";
-
-  var Op = Object.prototype;
-  var hasOwn = Op.hasOwnProperty;
-  var undefined; // More compressible than void 0.
-
-  var $Symbol = typeof Symbol === "function" ? Symbol : {};
-  var iteratorSymbol = $Symbol.iterator || "@@iterator";
-  var asyncIteratorSymbol = $Symbol.asyncIterator || "@@asyncIterator";
-  var toStringTagSymbol = $Symbol.toStringTag || "@@toStringTag";
-  var inModule = typeof module === "object";
-  var runtime = global.regeneratorRuntime;
-
-  if (runtime) {
-    if (inModule) {
-      // If regeneratorRuntime is defined globally and we're in a module,
-      // make the exports object identical to regeneratorRuntime.
-      module.exports = runtime;
-    } // Don't bother evaluating the rest of this file if the runtime was
-    // already defined globally.
-
-
-    return;
-  } // Define the runtime globally (as expected by generated code) as either
-  // module.exports (if we're in a module) or a new, empty object.
-
-
-  runtime = global.regeneratorRuntime = inModule ? module.exports : {};
-
-  function wrap(innerFn, outerFn, self, tryLocsList) {
-    // If outerFn provided and outerFn.prototype is a Generator, then outerFn.prototype instanceof Generator.
-    var protoGenerator = outerFn && outerFn.prototype instanceof Generator ? outerFn : Generator;
-    var generator = Object.create(protoGenerator.prototype);
-    var context = new Context(tryLocsList || []); // The ._invoke method unifies the implementations of the .next,
-    // .throw, and .return methods.
-
-    generator._invoke = makeInvokeMethod(innerFn, self, context);
-    return generator;
-  }
-
-  runtime.wrap = wrap; // Try/catch helper to minimize deoptimizations. Returns a completion
-  // record like context.tryEntries[i].completion. This interface could
-  // have been (and was previously) designed to take a closure to be
-  // invoked without arguments, but in all the cases we care about we
-  // already have an existing method we want to call, so there's no need
-  // to create a new function object. We can even get away with assuming
-  // the method takes exactly one argument, since that happens to be true
-  // in every case, so we don't have to touch the arguments object. The
-  // only additional allocation required is the completion record, which
-  // has a stable shape and so hopefully should be cheap to allocate.
-
-  function tryCatch(fn, obj, arg) {
-    try {
-      return {
-        type: "normal",
-        arg: fn.call(obj, arg) };
-
-    } catch (err) {
-      return {
-        type: "throw",
-        arg: err };
-
-    }
-  }
-
-  var GenStateSuspendedStart = "suspendedStart";
-  var GenStateSuspendedYield = "suspendedYield";
-  var GenStateExecuting = "executing";
-  var GenStateCompleted = "completed"; // Returning this object from the innerFn has the same effect as
-  // breaking out of the dispatch switch statement.
-
-  var ContinueSentinel = {}; // Dummy constructor functions that we use as the .constructor and
-  // .constructor.prototype properties for functions that return Generator
-  // objects. For full spec compliance, you may wish to configure your
-  // minifier not to mangle the names of these two functions.
-
-  function Generator() {}
-
-  function GeneratorFunction() {}
-
-  function GeneratorFunctionPrototype() {} // This is a polyfill for %IteratorPrototype% for environments that
-  // don't natively support it.
-
-
-  var IteratorPrototype = {};
-
-  IteratorPrototype[iteratorSymbol] = function () {
-    return this;
-  };
-
-  var getProto = Object.getPrototypeOf;
-  var NativeIteratorPrototype = getProto && getProto(getProto(values([])));
-
-  if (NativeIteratorPrototype && NativeIteratorPrototype !== Op && hasOwn.call(NativeIteratorPrototype, iteratorSymbol)) {
-    // This environment has a native %IteratorPrototype%; use it instead
-    // of the polyfill.
-    IteratorPrototype = NativeIteratorPrototype;
-  }
-
-  var Gp = GeneratorFunctionPrototype.prototype = Generator.prototype = Object.create(IteratorPrototype);
-  GeneratorFunction.prototype = Gp.constructor = GeneratorFunctionPrototype;
-  GeneratorFunctionPrototype.constructor = GeneratorFunction;
-  GeneratorFunctionPrototype[toStringTagSymbol] = GeneratorFunction.displayName = "GeneratorFunction"; // Helper for defining the .next, .throw, and .return methods of the
-  // Iterator interface in terms of a single ._invoke method.
-
-  function defineIteratorMethods(prototype) {
-    ["next", "throw", "return"].forEach(function (method) {
-      prototype[method] = function (arg) {
-        return this._invoke(method, arg);
-      };
-    });
-  }
-
-  runtime.isGeneratorFunction = function (genFun) {
-    var ctor = typeof genFun === "function" && genFun.constructor;
-    return ctor ? ctor === GeneratorFunction || // For the native GeneratorFunction constructor, the best we can
-    // do is to check its .name property.
-    (ctor.displayName || ctor.name) === "GeneratorFunction" : false;
-  };
-
-  runtime.mark = function (genFun) {
-    if (Object.setPrototypeOf) {
-      Object.setPrototypeOf(genFun, GeneratorFunctionPrototype);
-    } else {
-      genFun.__proto__ = GeneratorFunctionPrototype;
-
-      if (!(toStringTagSymbol in genFun)) {
-        genFun[toStringTagSymbol] = "GeneratorFunction";
-      }
-    }
-
-    genFun.prototype = Object.create(Gp);
-    return genFun;
-  }; // Within the body of any async function, `await x` is transformed to
-  // `yield regeneratorRuntime.awrap(x)`, so that the runtime can test
-  // `hasOwn.call(value, "__await")` to determine if the yielded value is
-  // meant to be awaited.
-
-
-  runtime.awrap = function (arg) {
+/* WEBPACK VAR INJECTION */(function(uni) {Object.defineProperty(exports, "__esModule", { value: true });exports.getClientTitleBarInfo = getClientTitleBarInfo;exports.defaultSkinData = exports.clientTitleBarInfo = void 0;function getClientTitleBarInfo() {
+  try {
+    var info = uni.getSystemInfoSync();
+    var rpxRatio = 750 / info.windowWidth;
+    var statusBarHeight = parseInt(info.statusBarHeight * rpxRatio);
+    var titleBarHeight = parseInt(44 * rpxRatio);
+    var totalBarHeight = titleBarHeight + statusBarHeight;
     return {
-      __await: arg };
-
-  };
-
-  function AsyncIterator(generator) {
-    function invoke(method, arg, resolve, reject) {
-      var record = tryCatch(generator[method], generator, arg);
-
-      if (record.type === "throw") {
-        reject(record.arg);
-      } else {
-        var result = record.arg;
-        var value = result.value;
-
-        if (value && typeof value === "object" && hasOwn.call(value, "__await")) {
-          return _promise.default.resolve(value.__await).then(function (value) {
-            invoke("next", value, resolve, reject);
-          }, function (err) {
-            invoke("throw", err, resolve, reject);
-          });
-        }
-
-        return _promise.default.resolve(value).then(function (unwrapped) {
-          // When a yielded Promise is resolved, its final value becomes
-          // the .value of the Promise<{value,done}> result for the
-          // current iteration. If the Promise is rejected, however, the
-          // result for this iteration will be rejected with the same
-          // reason. Note that rejections of yielded Promises are not
-          // thrown back into the generator function, as is the case
-          // when an awaited Promise is rejected. This difference in
-          // behavior between yield and await is important, because it
-          // allows the consumer to decide what to do with the yielded
-          // rejection (swallow it and continue, manually .throw it back
-          // into the generator, abandon iteration, whatever). With
-          // await, by contrast, there is no opportunity to examine the
-          // rejection reason outside the generator function, so the
-          // only option is to throw it from the await expression, and
-          // let the generator function handle the exception.
-          result.value = unwrapped;
-          resolve(result);
-        }, reject);
-      }
-    }
-
-    if (typeof global.process === "object" && global.process.domain) {
-      invoke = global.process.domain.bind(invoke);
-    }
-
-    var previousPromise;
-
-    function enqueue(method, arg) {
-      function callInvokeWithMethodAndArg() {
-        return new _promise.default(function (resolve, reject) {
-          invoke(method, arg, resolve, reject);
-        });
-      }
-
-      return previousPromise = // If enqueue has been called before, then we want to wait until
-      // all previous Promises have been resolved before calling invoke,
-      // so that results are always delivered in the correct order. If
-      // enqueue has not been called before, then it is important to
-      // call invoke immediately, without waiting on a callback to fire,
-      // so that the async generator function has the opportunity to do
-      // any necessary setup in a predictable way. This predictability
-      // is why the Promise constructor synchronously invokes its
-      // executor callback, and why async functions synchronously
-      // execute code before the first await. Since we implement simple
-      // async functions in terms of async generators, it is especially
-      // important to get this right, even though it requires care.
-      previousPromise ? previousPromise.then(callInvokeWithMethodAndArg, // Avoid propagating failures to Promises returned by later
-      // invocations of the iterator.
-      callInvokeWithMethodAndArg) : callInvokeWithMethodAndArg();
-    } // Define the unified helper method that is used to implement .next,
-    // .throw, and .return (see defineIteratorMethods).
-
-
-    this._invoke = enqueue;
-  }
-
-  defineIteratorMethods(AsyncIterator.prototype);
-
-  AsyncIterator.prototype[asyncIteratorSymbol] = function () {
-    return this;
-  };
-
-  runtime.AsyncIterator = AsyncIterator; // Note that simple async functions are implemented on top of
-  // AsyncIterator objects; they just return a Promise for the value of
-  // the final result produced by the iterator.
-
-  runtime.async = function (innerFn, outerFn, self, tryLocsList) {
-    var iter = new AsyncIterator(wrap(innerFn, outerFn, self, tryLocsList));
-    return runtime.isGeneratorFunction(outerFn) ? iter // If outerFn is a generator, return the full iterator.
-    : iter.next().then(function (result) {
-      return result.done ? result.value : iter.next();
-    });
-  };
-
-  function makeInvokeMethod(innerFn, self, context) {
-    var state = GenStateSuspendedStart;
-    return function invoke(method, arg) {
-      if (state === GenStateExecuting) {
-        throw new Error("Generator is already running");
-      }
-
-      if (state === GenStateCompleted) {
-        if (method === "throw") {
-          throw arg;
-        } // Be forgiving, per 25.3.3.3.3 of the spec:
-        // https://people.mozilla.org/~jorendorff/es6-draft.html#sec-generatorresume
-
-
-        return doneResult();
-      }
-
-      context.method = method;
-      context.arg = arg;
-
-      while (true) {
-        var delegate = context.delegate;
-
-        if (delegate) {
-          var delegateResult = maybeInvokeDelegate(delegate, context);
-
-          if (delegateResult) {
-            if (delegateResult === ContinueSentinel) continue;
-            return delegateResult;
-          }
-        }
-
-        if (context.method === "next") {
-          // Setting context._sent for legacy support of Babel's
-          // function.sent implementation.
-          context.sent = context._sent = context.arg;
-        } else if (context.method === "throw") {
-          if (state === GenStateSuspendedStart) {
-            state = GenStateCompleted;
-            throw context.arg;
-          }
-
-          context.dispatchException(context.arg);
-        } else if (context.method === "return") {
-          context.abrupt("return", context.arg);
-        }
-
-        state = GenStateExecuting;
-        var record = tryCatch(innerFn, self, context);
-
-        if (record.type === "normal") {
-          // If an exception is thrown from innerFn, we leave state ===
-          // GenStateExecuting and loop back for another invocation.
-          state = context.done ? GenStateCompleted : GenStateSuspendedYield;
-
-          if (record.arg === ContinueSentinel) {
-            continue;
-          }
-
-          return {
-            value: record.arg,
-            done: context.done };
-
-        } else if (record.type === "throw") {
-          state = GenStateCompleted; // Dispatch the exception by looping back around to the
-          // context.dispatchException(context.arg) call above.
-
-          context.method = "throw";
-          context.arg = record.arg;
-        }
-      }
-    };
-  } // Call delegate.iterator[context.method](context.arg) and handle the
-  // result, either by returning a { value, done } result from the
-  // delegate iterator, or by modifying context.method and context.arg,
-  // setting context.delegate to null, and returning the ContinueSentinel.
-
-
-  function maybeInvokeDelegate(delegate, context) {
-    var method = delegate.iterator[context.method];
-
-    if (method === undefined) {
-      // A .throw or .return when the delegate iterator has no .throw
-      // method always terminates the yield* loop.
-      context.delegate = null;
-
-      if (context.method === "throw") {
-        if (delegate.iterator.return) {
-          // If the delegate iterator has a return method, give it a
-          // chance to clean up.
-          context.method = "return";
-          context.arg = undefined;
-          maybeInvokeDelegate(delegate, context);
-
-          if (context.method === "throw") {
-            // If maybeInvokeDelegate(context) changed context.method from
-            // "return" to "throw", let that override the TypeError below.
-            return ContinueSentinel;
-          }
-        }
-
-        context.method = "throw";
-        context.arg = new TypeError("The iterator does not provide a 'throw' method");
-      }
-
-      return ContinueSentinel;
-    }
-
-    var record = tryCatch(method, delegate.iterator, context.arg);
-
-    if (record.type === "throw") {
-      context.method = "throw";
-      context.arg = record.arg;
-      context.delegate = null;
-      return ContinueSentinel;
-    }
-
-    var info = record.arg;
-
-    if (!info) {
-      context.method = "throw";
-      context.arg = new TypeError("iterator result is not an object");
-      context.delegate = null;
-      return ContinueSentinel;
-    }
-
-    if (info.done) {
-      // Assign the result of the finished delegate to the temporary
-      // variable specified by delegate.resultName (see delegateYield).
-      context[delegate.resultName] = info.value; // Resume execution at the desired location (see delegateYield).
-
-      context.next = delegate.nextLoc; // If context.method was "throw" but the delegate handled the
-      // exception, let the outer generator proceed normally. If
-      // context.method was "next", forget context.arg since it has been
-      // "consumed" by the delegate iterator. If context.method was
-      // "return", allow the original .return call to continue in the
-      // outer generator.
-
-      if (context.method !== "return") {
-        context.method = "next";
-        context.arg = undefined;
-      }
-    } else {
-      // Re-yield the result returned by the delegate method.
-      return info;
-    } // The delegate iterator is finished, so forget it and continue with
-    // the outer generator.
-
-
-    context.delegate = null;
-    return ContinueSentinel;
-  } // Define Generator.prototype.{next,throw,return} in terms of the
-  // unified ._invoke helper method.
-
-
-  defineIteratorMethods(Gp);
-  Gp[toStringTagSymbol] = "Generator"; // A Generator should always return itself as the iterator object when the
-  // @@iterator function is called on it. Some browsers' implementations of the
-  // iterator prototype chain incorrectly implement this, causing the Generator
-  // object to not be returned from this call. This ensures that doesn't happen.
-  // See https://github.com/facebook/regenerator/issues/274 for more details.
-
-  Gp[iteratorSymbol] = function () {
-    return this;
-  };
-
-  Gp.toString = function () {
-    return "[object Generator]";
-  };
-
-  function pushTryEntry(locs) {
-    var entry = {
-      tryLoc: locs[0] };
-
-
-    if (1 in locs) {
-      entry.catchLoc = locs[1];
-    }
-
-    if (2 in locs) {
-      entry.finallyLoc = locs[2];
-      entry.afterLoc = locs[3];
-    }
-
-    this.tryEntries.push(entry);
-  }
-
-  function resetTryEntry(entry) {
-    var record = entry.completion || {};
-    record.type = "normal";
-    delete record.arg;
-    entry.completion = record;
-  }
-
-  function Context(tryLocsList) {
-    // The root entry object (effectively a try statement without a catch
-    // or a finally block) gives us a place to store values thrown from
-    // locations where there is no enclosing try statement.
-    this.tryEntries = [{
-      tryLoc: "root" }];
-
-    tryLocsList.forEach(pushTryEntry, this);
-    this.reset(true);
-  }
-
-  runtime.keys = function (object) {
-    var keys = [];
-
-    for (var key in object) {
-      keys.push(key);
-    }
-
-    keys.reverse(); // Rather than returning an object with a next method, we keep
-    // things simple and return the next function itself.
-
-    return function next() {
-      while (keys.length) {
-        var key = keys.pop();
-
-        if (key in object) {
-          next.value = key;
-          next.done = false;
-          return next;
-        }
-      } // To avoid creating an additional object, we just hang the .value
-      // and .done properties off the next function object itself. This
-      // also ensures that the minifier will not anonymize the function.
-
-
-      next.done = true;
-      return next;
-    };
-  };
-
-  function values(iterable) {
-    if (iterable) {
-      var iteratorMethod = iterable[iteratorSymbol];
-
-      if (iteratorMethod) {
-        return iteratorMethod.call(iterable);
-      }
-
-      if (typeof iterable.next === "function") {
-        return iterable;
-      }
-
-      if (!isNaN(iterable.length)) {
-        var i = -1,
-        next = function next() {
-          while (++i < iterable.length) {
-            if (hasOwn.call(iterable, i)) {
-              next.value = iterable[i];
-              next.done = false;
-              return next;
-            }
-          }
-
-          next.value = undefined;
-          next.done = true;
-          return next;
-        };
-
-        return next.next = next;
-      }
-    } // Return an iterator with no values.
-
-
+      totalBarHeight: totalBarHeight,
+      statusBarHeight: statusBarHeight,
+      titleBarHeight: titleBarHeight };
+
+  } catch (err) {
     return {
-      next: doneResult };
+      totalBarHeight: 128,
+      statusBarHeight: 40,
+      titleBarHeight: 88 };
 
   }
+}
 
-  runtime.values = values;
+var clientTitleBarInfo = getClientTitleBarInfo();exports.clientTitleBarInfo = clientTitleBarInfo;
 
-  function doneResult() {
-    return {
-      value: undefined,
-      done: true };
-
-  }
-
-  Context.prototype = {
-    constructor: Context,
-    reset: function reset(skipTempReset) {
-      this.prev = 0;
-      this.next = 0; // Resetting context._sent for legacy support of Babel's
-      // function.sent implementation.
-
-      this.sent = this._sent = undefined;
-      this.done = false;
-      this.delegate = null;
-      this.method = "next";
-      this.arg = undefined;
-      this.tryEntries.forEach(resetTryEntry);
-
-      if (!skipTempReset) {
-        for (var name in this) {
-          // Not sure about the optimal order of these conditions:
-          if (name.charAt(0) === "t" && hasOwn.call(this, name) && !isNaN(+name.slice(1))) {
-            this[name] = undefined;
-          }
-        }
-      }
-    },
-    stop: function stop() {
-      this.done = true;
-      var rootEntry = this.tryEntries[0];
-      var rootRecord = rootEntry.completion;
-
-      if (rootRecord.type === "throw") {
-        throw rootRecord.arg;
-      }
-
-      return this.rval;
-    },
-    dispatchException: function dispatchException(exception) {
-      if (this.done) {
-        throw exception;
-      }
-
-      var context = this;
-
-      function handle(loc, caught) {
-        record.type = "throw";
-        record.arg = exception;
-        context.next = loc;
-
-        if (caught) {
-          // If the dispatched exception was caught by a catch block,
-          // then let that catch block handle the exception normally.
-          context.method = "next";
-          context.arg = undefined;
-        }
-
-        return !!caught;
-      }
-
-      for (var i = this.tryEntries.length - 1; i >= 0; --i) {
-        var entry = this.tryEntries[i];
-        var record = entry.completion;
-
-        if (entry.tryLoc === "root") {
-          // Exception thrown outside of any try block that could handle
-          // it, so set the completion value of the entire function to
-          // throw the exception.
-          return handle("end");
-        }
-
-        if (entry.tryLoc <= this.prev) {
-          var hasCatch = hasOwn.call(entry, "catchLoc");
-          var hasFinally = hasOwn.call(entry, "finallyLoc");
-
-          if (hasCatch && hasFinally) {
-            if (this.prev < entry.catchLoc) {
-              return handle(entry.catchLoc, true);
-            } else if (this.prev < entry.finallyLoc) {
-              return handle(entry.finallyLoc);
-            }
-          } else if (hasCatch) {
-            if (this.prev < entry.catchLoc) {
-              return handle(entry.catchLoc, true);
-            }
-          } else if (hasFinally) {
-            if (this.prev < entry.finallyLoc) {
-              return handle(entry.finallyLoc);
-            }
-          } else {
-            throw new Error("try statement without catch or finally");
-          }
-        }
-      }
-    },
-    abrupt: function abrupt(type, arg) {
-      for (var i = this.tryEntries.length - 1; i >= 0; --i) {
-        var entry = this.tryEntries[i];
-
-        if (entry.tryLoc <= this.prev && hasOwn.call(entry, "finallyLoc") && this.prev < entry.finallyLoc) {
-          var finallyEntry = entry;
-          break;
-        }
-      }
-
-      if (finallyEntry && (type === "break" || type === "continue") && finallyEntry.tryLoc <= arg && arg <= finallyEntry.finallyLoc) {
-        // Ignore the finally entry if control is not jumping to a
-        // location outside the try/catch block.
-        finallyEntry = null;
-      }
-
-      var record = finallyEntry ? finallyEntry.completion : {};
-      record.type = type;
-      record.arg = arg;
-
-      if (finallyEntry) {
-        this.method = "next";
-        this.next = finallyEntry.finallyLoc;
-        return ContinueSentinel;
-      }
-
-      return this.complete(record);
-    },
-    complete: function complete(record, afterLoc) {
-      if (record.type === "throw") {
-        throw record.arg;
-      }
-
-      if (record.type === "break" || record.type === "continue") {
-        this.next = record.arg;
-      } else if (record.type === "return") {
-        this.rval = this.arg = record.arg;
-        this.method = "return";
-        this.next = "end";
-      } else if (record.type === "normal" && afterLoc) {
-        this.next = afterLoc;
-      }
-
-      return ContinueSentinel;
-    },
-    finish: function finish(finallyLoc) {
-      for (var i = this.tryEntries.length - 1; i >= 0; --i) {
-        var entry = this.tryEntries[i];
-
-        if (entry.finallyLoc === finallyLoc) {
-          this.complete(entry.completion, entry.afterLoc);
-          resetTryEntry(entry);
-          return ContinueSentinel;
-        }
-      }
-    },
-    "catch": function _catch(tryLoc) {
-      for (var i = this.tryEntries.length - 1; i >= 0; --i) {
-        var entry = this.tryEntries[i];
-
-        if (entry.tryLoc === tryLoc) {
-          var record = entry.completion;
-
-          if (record.type === "throw") {
-            var thrown = record.arg;
-            resetTryEntry(entry);
-          }
-
-          return thrown;
-        }
-      } // The context.catch method must only be called with a location
-      // argument that corresponds to a known catch block.
-
-
-      throw new Error("illegal catch attempt");
-    },
-    delegateYield: function delegateYield(iterable, resultName, nextLoc) {
-      this.delegate = {
-        iterator: values(iterable),
-        resultName: resultName,
-        nextLoc: nextLoc };
-
-
-      if (this.method === "next") {
-        // Deliberately forget the last sent value so that we don't
-        // accidentally pass it on to the delegate.
-        this.arg = undefined;
-      }
-
-      return ContinueSentinel;
-    } };
-
-}( // Among the various tricks for obtaining a reference to the global
-// object, this seems to be the most reliable technique that does not
-// use indirect eval (which violates Content Security Policy).
-typeof global === "object" ? global : typeof window === "object" ? window : typeof self === "object" ? self : void 0);
-/* WEBPACK VAR INJECTION */}.call(this, __webpack_require__(/*! ./../../../../soft/HBuilderX.3.5.3.20220729/HBuilderX/plugins/uniapp-cli/node_modules/webpack/buildin/global.js */ 2)))
+var defaultSkinData = {
+  name: '',
+  channel: '101,102',
+  startTime: '',
+  endTime: '',
+  whiteList: '', // 白名单
+  titleBarInfo: clientTitleBarInfo
+  // detail: {}
+};exports.defaultSkinData = defaultSkinData;
+/* WEBPACK VAR INJECTION */}.call(this, __webpack_require__(/*! ./node_modules/@dcloudio/uni-mp-weixin/dist/index.js */ 1)["default"]))
 
 /***/ }),
 
-/***/ 14:
-/*!*****************************************************************!*\
-  !*** D:/courierHouse/管家小程序/keeping-mini-uniapp/libs/promise.js ***!
-  \*****************************************************************/
+/***/ 2:
+/*!***********************************!*\
+  !*** (webpack)/buildin/global.js ***!
+  \***********************************/
 /*! no static exports found */
-/***/ (function(module, exports, __webpack_require__) {
+/***/ (function(module, exports) {
 
-/* WEBPACK VAR INJECTION */(function(global) {(function (root) {
-  // Store setTimeout reference so promise-polyfill will be unaffected by
-  // other code modifying setTimeout (like sinon.useFakeTimers())
-  var setTimeoutFunc = setTimeout;
+var g;
 
-  function noop() {} // Polyfill for Function.prototype.bind
+// This works in non-strict mode
+g = (function() {
+	return this;
+})();
 
-  function bind(fn, thisArg) {
-    return function () {
-      fn.apply(thisArg, arguments);
-    };
-  }
+try {
+	// This works if eval is allowed (see CSP)
+	g = g || new Function("return this")();
+} catch (e) {
+	// This works if the window reference is available
+	if (typeof window === "object") g = window;
+}
 
-  function Promise(fn) {
-    if (typeof this !== 'object') throw new TypeError('Promises must be constructed via new');
-    if (typeof fn !== 'function') throw new TypeError('not a function');
-    this._state = 0;
-    this._handled = false;
-    this._value = undefined;
-    this._deferreds = [];
-    doResolve(fn, this);
-  }
+// g can still be undefined, but nothing to do about it...
+// We return undefined, instead of nothing here, so it's
+// easier to handle this case. if(!global) { ...}
 
-  function handle(self, deferred) {
-    while (self._state === 3) {
-      self = self._value;
-    }
+module.exports = g;
 
-    if (self._state === 0) {
-      self._deferreds.push(deferred);
-
-      return;
-    }
-
-    self._handled = true;
-
-    Promise._immediateFn(function () {
-      var cb = self._state === 1 ? deferred.onFulfilled : deferred.onRejected;
-
-      if (cb === null) {
-        (self._state === 1 ? resolve : reject)(deferred.promise, self._value);
-        return;
-      }
-
-      var ret;
-
-      try {
-        ret = cb(self._value);
-      } catch (e) {
-        reject(deferred.promise, e);
-        return;
-      }
-
-      resolve(deferred.promise, ret);
-    });
-  }
-
-  function resolve(self, newValue) {
-    try {
-      // Promise Resolution Procedure: https://github.com/promises-aplus/promises-spec#the-promise-resolution-procedure
-      if (newValue === self) throw new TypeError('A promise cannot be resolved with itself.');
-
-      if (newValue && (typeof newValue === 'object' || typeof newValue === 'function')) {
-        var then = newValue.then;
-
-        if (newValue instanceof Promise) {
-          self._state = 3;
-          self._value = newValue;
-          finale(self);
-          return;
-        } else if (typeof then === 'function') {
-          doResolve(bind(then, newValue), self);
-          return;
-        }
-      }
-
-      self._state = 1;
-      self._value = newValue;
-      finale(self);
-    } catch (e) {
-      reject(self, e);
-    }
-  }
-
-  function reject(self, newValue) {
-    self._state = 2;
-    self._value = newValue;
-    finale(self);
-  }
-
-  function finale(self) {
-    if (self._state === 2 && self._deferreds.length === 0) {
-      Promise._immediateFn(function () {
-        if (!self._handled) {
-          Promise._unhandledRejectionFn(self._value);
-        }
-      });
-    }
-
-    for (var i = 0, len = self._deferreds.length; i < len; i++) {
-      handle(self, self._deferreds[i]);
-    }
-
-    self._deferreds = null;
-  }
-
-  function Handler(onFulfilled, onRejected, promise) {
-    this.onFulfilled = typeof onFulfilled === 'function' ? onFulfilled : null;
-    this.onRejected = typeof onRejected === 'function' ? onRejected : null;
-    this.promise = promise;
-  }
-  /**
-     * Take a potentially misbehaving resolver function and make sure
-     * onFulfilled and onRejected are only called once.
-     *
-     * Makes no guarantees about asynchrony.
-     */
-
-  function doResolve(fn, self) {
-    var done = false;
-
-    try {
-      fn(
-      function (value) {
-        if (done) return;
-        done = true;
-        resolve(self, value);
-      },
-      function (reason) {
-        if (done) return;
-        done = true;
-        reject(self, reason);
-      });
-
-    } catch (ex) {
-      if (done) return;
-      done = true;
-      reject(self, ex);
-    }
-  }
-
-  Promise.prototype['catch'] = function (onRejected) {
-    return this.then(null, onRejected);
-  };
-
-  Promise.prototype.then = function (onFulfilled, onRejected) {
-    var prom = new this.constructor(noop);
-    handle(this, new Handler(onFulfilled, onRejected, prom));
-    return prom;
-  };
-
-  Promise.all = function (arr) {
-    var args = Array.prototype.slice.call(arr);
-    return new Promise(function (resolve, reject) {
-      if (args.length === 0) return resolve([]);
-      var remaining = args.length;
-
-      function res(i, val) {
-        try {
-          if (val && (typeof val === 'object' || typeof val === 'function')) {
-            var then = val.then;
-
-            if (typeof then === 'function') {
-              then.call(
-              val,
-              function (val) {
-                res(i, val);
-              },
-              reject);
-
-              return;
-            }
-          }
-
-          args[i] = val;
-
-          if (--remaining === 0) {
-            resolve(args);
-          }
-        } catch (ex) {
-          reject(ex);
-        }
-      }
-
-      for (var i = 0; i < args.length; i++) {
-        res(i, args[i]);
-      }
-    });
-  };
-
-  Promise.resolve = function (value) {
-    if (value && typeof value === 'object' && value.constructor === Promise) {
-      return value;
-    }
-
-    return new Promise(function (resolve) {
-      resolve(value);
-    });
-  };
-
-  Promise.reject = function (value) {
-    return new Promise(function (resolve, reject) {
-      reject(value);
-    });
-  };
-
-  Promise.race = function (values) {
-    return new Promise(function (resolve, reject) {
-      for (var i = 0, len = values.length; i < len; i++) {
-        values[i].then(resolve, reject);
-      }
-    });
-  }; // Use polyfill for setImmediate for performance gains
-
-  Promise._immediateFn =
-  typeof setImmediate === 'function' &&
-  function (fn) {
-    setImmediate(fn);
-  } ||
-  function (fn) {
-    setTimeoutFunc(fn, 0);
-  };
-
-  Promise._unhandledRejectionFn = function _unhandledRejectionFn(err) {
-    if (typeof console !== 'undefined' && console) {
-      console.warn('Possible Unhandled Promise Rejection:', err); // eslint-disable-line no-console
-    }
-  };
-  /**
-      * Set the immediate function to execute callbacks
-      * @param fn {function} Function to execute
-      * @deprecated
-      */
-
-  Promise._setImmediateFn = function _setImmediateFn(fn) {
-    Promise._immediateFn = fn;
-  };
-  /**
-      * Change the function to execute on unhandled rejection
-      * @param {function} fn Function to execute on unhandled rejection
-      * @deprecated
-      */
-
-  Promise._setUnhandledRejectionFn = function _setUnhandledRejectionFn(fn) {
-    Promise._unhandledRejectionFn = fn;
-  };
-
-  if ( true && module.exports) {
-    module.exports = Promise;
-  } else if (!root.Promise) {
-    root.Promise = Promise;
-  }
-
-  root.Promise = Promise;
-})(global);
-/* WEBPACK VAR INJECTION */}.call(this, __webpack_require__(/*! ./../../../../soft/HBuilderX.3.5.3.20220729/HBuilderX/plugins/uniapp-cli/node_modules/webpack/buildin/global.js */ 2)))
 
 /***/ }),
 
-/***/ 15:
-/*!******************************************************************!*\
-  !*** D:/courierHouse/管家小程序/keeping-mini-uniapp/utils/userDto.js ***!
-  \******************************************************************/
+/***/ 20:
+/*!***************************************************************!*\
+  !*** D:/courierHouse/管家小程序/keeping-mini-uniapp/utils/menu.js ***!
+  \***************************************************************/
 /*! no static exports found */
 /***/ (function(module, exports, __webpack_require__) {
 
 "use strict";
-Object.defineProperty(exports, "__esModule", { value: true });exports.dto = void 0;var dto = {
-  userDto: {},
+Object.defineProperty(exports, "__esModule", { value: true });exports.formatName = formatName;exports.menuList = void 0;var menuList = [{
+  url: 'pages/index/index',
+  name: '首页' },
+{
+  url: 'pages/index/page/banner/banner',
+  name: '协议寄件操作指南' },
+{
+  url: 'pages/printing/printing',
+  name: '待打印' },
+{
+  url: 'pages/index/page/h5view/h5view',
+  name: 'h5页面' },
+{
+  url: 'pages/printed/printed',
+  name: '已打印' },
+{
+  url: 'pages/center/center',
+  name: '我的' },
+{
+  url: 'pages/order/order',
+  name: '首页/快件跟踪/我的快递' },
+{
+  url: 'pages/printingDetail/printingDetail',
+  name: '待打印/订单详情' },
+{
+  url: 'pages/printedDetail/printedDetail',
+  name: '已打印/订单详情' },
+{
+  url: 'pages/userInfo/userInfo',
+  name: '我的/个人信息' },
+{
+  url: 'pages/realName/realName',
+  name: '我的/实名认证' },
+{
+  url: 'pages/realName/doc/doc',
+  name: '《隐私政策协议》' },
+{
+  url: 'pages/authorization/authorization',
+  name: '登录' },
+{
+  url: 'pages/bindPhone/bindPhone',
+  name: '手机号登录' },
+{
+  url: 'pages/staffDetail/staffDetail',
+  name: '首页/协议快递员/协议快递员详情' },
+{
+  url: 'pages/common/edit/edit',
+  name: '首页/快件跟踪/订单编辑' },
+{
+  url: 'pages/common/orderDetail/orderDetail',
+  name: '首页/快件跟踪/订单详情' },
+{
+  url: 'pages/common/tracks/track',
+  name: '物流详情' },
+{
+  url: 'pages/addressAnalysis/addressAnalysis',
+  name: '新增-编辑地址/批量识别地址' },
+{
+  url: 'pages/analysisCheck/analysisCheck',
+  name: '核对地址' },
+{
+  url: 'pages/feedback/feedback',
+  name: '我的/求助反馈' },
+{
+  url: 'pages/switchMobile/switchMobile',
+  name: '我的/个人信息/更换手机号' },
+{
+  url: 'pages/switchAccount/switchAccount',
+  name: '我的/切换账号' },
+{
+  url: 'pages/applyResult/applyResult',
+  name: '申请协议关系' },
+{
+  url: 'pages/components/editExpress/editExpress',
+  name: '待打印/编辑快递' },
+{
+  url: 'pages/components/photoUpdate/photoUpdate',
+  name: '图片解析' },
+{
+  url: 'pages/orderRecord/index',
+  name: '打印/打印结果' },
+{
+  url: 'pages/index/page/serverStatus/serverStatus',
+  name: '服务动态' },
+{
+  url: 'pages/index/page/scanPrompt/scanPrompt',
+  name: '扫一扫介绍' },
+{
+  url: 'pages/reminder-settings/reminder-settings',
+  name: '我的/提醒设置' },
+{
+  url: 'pages/submitResult/index',
+  name: '订单提交成功落地页' },
+{
+  url: 'pages/agreement-price/index',
+  name: '首页/账单管理/账单管理协议价格表' },
+{
+  url: 'pages/guide/bill-management/index',
+  name: '首页/账单管理' },
+{
+  url: 'pages/guide/change-info/index',
+  name: '首页/改收件信息' },
+{
+  url: 'pages/guide/express-return/index',
+  name: '首页/快递退回' },
+{
+  url: 'pages/guide/my-promble/index',
+  name: '首页/我的问题件' },
+{
+  url: 'pages/remind-courier/remind-courier',
+  name: '首页/账单管理' },
+{
+  url: 'pagesPackage/sendBack/index',
+  name: '首页/一键退回' },
+{
+  url: 'pagesPackage/auditingDetail/auditingDetail',
+  name: '首页/协议快递员/审核详情' },
+{
+  url: 'pagesPackage/sendAddressBook/sendAddressBook',
+  name: '我的（下单）/寄件人地址簿' },
+{
+  url: 'pagesPackage/receiveAddressBook/receiveAddressBook',
+  name: '我的（下单）/收件人地址簿' },
+{
+  url: 'pagesPackage/bill-detail/bill-detail',
+  name: '首页/账单详情' },
+{
+  url: 'pagesPackage/abnormal/abnormalSettings',
+  name: '首页/快件跟踪/自定义异常配置' },
+{
+  url: 'pagesPackage/stopAddress/ztoStopAddress',
+  name: '首页/停发查询/中通停发信息' },
+{
+  url: 'pagesPackage/stopAddress/stopAddress',
+  name: '首页/停发查询/停发地址' },
+{
+  url: 'pagesPackage/setSendCode/page/setSendCodeManage/setSendCodeManage',
+  name: '我的/寄件码管理' },
+{
+  url: 'pagesPackage/setSendCode/setSendCode',
+  name: '我的/寄件码' },
+{
+  url: 'pagesPackage/setSendCode/page/setSendCodeHelp/setSendCodeHelp',
+  name: '我的/寄件码/寄件码帮助' },
+{
+  url: 'pagesPackage/staffList/staffList',
+  name: '首页/协议快递员' },
+{
+  url: 'pagesPackage/shopOrder/shopOrder',
+  name: '首页/快件跟踪' },
+{
+  url: 'pagesPackage/problem-detail/index',
+  name: '首页/我的问题件/问题件详情' },
+{
+  url: 'pagesPackage/my-problem/index',
+  name: '首页/我的问题件' },
+{
+  url: 'pagesPackage/abnormal/abnormal',
+  name: '首页/快件跟踪/异常快递' },
+{
+  url: 'pagesPackage/bill-management/bill-management',
+  name: '首页/账单管理' },
+{
+  url: 'pagesPackage/invitationPlaceOrder/index',
+  name: '首页/邀请下单' },
+{
+  url: 'pagesPackage/orderToBus/page/submitSuccess/submitSuccess',
+  name: '我的/扫寄件码/下单结果页' },
+{
+  url: 'pagesPackage/orderToBus/orderToBus',
+  name: '我的/扫寄件码/下单给他' },
+{
+  url: 'pagesPackage/fixReceive/index',
+  name: '首页/改收件信息' },
+{
+  url: 'pagesPackage/applyAgreement/doc/doc',
+  name: '《中通电子面单服务协议》' },
+{
+  url: 'pagesPackage/applyAgreement/applyAgreement',
+  name: '申请协议关系' },
+{
+  url: 'pagesPackage/editTemplate/editTemplate',
+  name: '首页/面单模板/编辑模版' },
+{
+  url: 'pagesPackage/sheetTemplate/sheetTemplate',
+  name: '首页/面单模板' },
+{
+  url: 'pagesPackage/queryCode/queryCode',
+  name: '我的/查件码' },
+{
+  url: 'pagesPackage/orderWay/index',
+  name: '物流详情' },
+{
+  url: 'pagesPackage/phoneSearch/index',
+  name: '首页/查快递' },
+{
+  url: 'pagesPackage/queryOrderNum/queryOrderNum',
+  name: '首页/快递单号查询' },
+{
+  url: 'pagesPackage/privacyPolicy/privacyPolicy',
+  name: '《隐私政策协议》' },
+{
+  url: 'pagesPackage/newAddress/newAddress',
+  name: '新增/编辑地址' },
+{
+  url: 'pagesPackage/newOrder/newOrder',
+  name: '首页/寄快递' },
+{
+  url: 'pagesPackage/wechatSalesmen/pages/myGoods/myGoods',
+  name: '我的/我的商品' },
+{
+  url: 'pagesPackage/wechatSalesmen/pages/editOrAddGoods/editOrAddGoods',
+  name: '新增/编辑商品' },
+{
+  url: 'pagesPackage/wechatSalesmen/pages/shareOrder/shareOrder',
+  name: '我的小店/分享下单' },
+{
+  url: 'pagesPackage/wechatSalesmen/pages/orderSuccess/orderSuccess',
+  name: '首页/邀请下单结果页' },
+{
+  url: 'pagesPackage/wechatSalesmen/pages/viewShare/viewShare',
+  name: '首页/邀请下单/下单' },
+{
+  url: 'pagesPackage/agentModel/agent/agent',
+  name: '我的/我的代理/代理管理' },
+{
+  url: 'pagesPackage/agentModel/agentDetail/agentDetail',
+  name: '我的/我的代理/代理详情' },
+{
+  url: 'pagesPackage/agentModel/supplierDetail/supplierDetail',
+  name: '我的/我的代理/供货商管理/供货商详情' },
+{
+  url: 'pagesPackage/agentModel/userInfo/userInfo',
+  name: '我的/申请人详情' },
+{
+  url: 'pagesPackage/agentModel/mySupplier/mySupplier',
+  name: '我的/我的代理/供货商管理' },
+{
+  url: 'pagesPackage/agentModel/invitationAgent/invitationAgent',
+  name: '我的/我的代理/代理邀请' },
+{
+  url: 'pagesPackage/agentModel/applyAgent/applyAgent',
+  name: '申请代理' },
+{
+  url: 'pagesPackage/center/page/shareFaceAccount/shareFaceAccount',
+  name: '我的/电子面单/共享账号管理' },
+{
+  url: 'pagesPackage/center/page/eFaceUseList/eFaceUseList',
+  name: '我的/电子面单/共享账号管理/面单使用记录' },
+{
+  url: 'pagesPackage/center/page/eFaceUseDetail/eFaceUseDetail',
+  name: '我的/电子面单/共享账号管理/面单使用详情' },
+{
+  url: 'pagesPackage/center/page/addPrinter/configInstructions/configInstructions',
+  name: '我的/打印机管理/连接帮助/配置说明' },
+{
+  url: 'pagesPackage/center/page/addShop/addShop',
+  name: '我的/绑定电商/添加电商店铺' },
+{
+  url: 'pagesPackage/center/page/printerManagement/printerManagement',
+  name: '我的/打印机管理' },
+{
+  url: 'pagesPackage/center/page/cloud/cloudPrinterInstructions',
+  name: '我的/打印机管理/中通快递管家说明' },
+{
+  url: 'pagesPackage/center/page/addPrinter/addPrinter',
+  name: '我的/打印机管理/添加蓝牙打印机' },
+{
+  url: 'pagesPackage/center/page/shopMange/shopMange',
+  name: '我的/绑定电商' },
+{
+  url: 'pagesPackage/center/page/eFaceAccount/eFaceAccount',
+  name: '我的/电子面单' },
+{
+  url: 'pagesPackage/center/page/identity/identity',
+  name: '我的/个人信息/我的身份' },
+{
+  url: 'pagesPackage/center/page/eFace/eFace',
+  name: '我的/电子面单/绑定电子面单' },
+{
+  url: 'pagesPackage/center/page/printerSetting/printerSetting',
+  name: '我的/打印机管理/打印机设置' },
+{
+  url: 'pagesPackage/center/page/bugSheetHistory/bugSheetHistory',
+  name: '我的/面单充值/购买面单/充值记录' },
+{
+  url: 'pagesPackage/center/page/buySheet/buySheet',
+  name: '我的/面单充值/购买面单' },
+{
+  url: 'pagesPackage/center/page/connectedHelp/connectedHelp',
+  name: '我的/打印机管理/连接帮助' }];exports.menuList = menuList;
 
-  get getUserDto() {
-    return this.userDto;
-  },
-
-  set setUserDto(val) {
-    this.userDto = val;
-  } };exports.dto = dto;
+function formatName(url) {
+  if (!url) return '';
+  var menu = menuList.filter(function (item) {return item.url === url;});
+  if (menu.length > 0) {
+    return menu[0].name;
+  }
+  return '';
+}
 
 /***/ }),
 
-/***/ 16:
-/*!*****************************************************************!*\
-  !*** D:/courierHouse/管家小程序/keeping-mini-uniapp/service/data.js ***!
-  \*****************************************************************/
-/*! no static exports found */
-/***/ (function(module, exports, __webpack_require__) {
-
-"use strict";
-Object.defineProperty(exports, "__esModule", { value: true });exports.systemExpresses = exports.list = void 0;var list = [
-{
-  expressName: '中通快递',
-  id: '',
-  expressNo: 'ZTO' },
-{
-  expressName: '圆通快递',
-  id: '',
-  expressNo: 'YT' },
-{
-  expressName: '韵达快递',
-  id: '',
-  expressNo: 'YD' },
-
-{
-  expressName: '顺丰快递',
-  id: '',
-  expressNo: 'SF' },
-{
-  expressName: '宅急送',
-  id: '',
-  expressNo: 'ZJS' },
-
-{
-  expressName: '百世快递',
-  id: '',
-  expressNo: 'BEST' },
-
-{
-  expressName: 'EMS',
-  id: '',
-  expressNo: 'EMS' },
-{
-  expressName: '申通快递',
-  id: '',
-  expressNo: 'ST' }
-
-// { ztoExpressName: "圆通快递", id: '', ztoExpressNo: "YT", companyId: "", interSecrest: "", count: "", isBind: "未绑定" },
-// { ztoExpressName: "韵达快递", id: '', ztoExpressNo: "YD", companyId: "", interSecrest: "", count: "", isBind: "未绑定" },
-// { ztoExpressName: "顺丰快递", id: '', ztoExpressNo: "SF", companyId: "", interSecrest: "", count: "", isBind: "未绑定" },
-// { ztoExpressName: "宅急送", id: '', ztoExpressNo: "ZJS", companyId: "", interSecrest: "", count: "", isBind: "未绑定" },
-// { ztoExpressName: "百世快递", id: '', ztoExpressNo: "BEST", companyId: "", interSecrest: "", count: "", isBind: "未绑定" },
-// { ztoExpressName: "EMS", id: '', ztoExpressNo: "EMS", companyId: "", interSecrest: "", count: "", isBind: "未绑定" },
-// { ztoExpressName: "申通快递", id: '', ztoExpressNo: "ST", companyId: "", interSecrest: "", count: "", isBind: "未绑定" },
-];exports.list = list;
-var systemExpresses = [
-{
-  expressNo: 'ZTO',
-  expressName: '中通快递' }
-// { expressNo: 'SF', expressName: '顺丰快递' },
-// { expressNo: 'YT', expressName: '圆通快递' },
-// { expressNo: 'ST', expressName: '申通快递' },
-// { expressNo: 'YD', expressName: '韵达快递' },
-// { expressNo: 'BEST', expressName: '百世快递' },
-// { expressNo: 'ZJS', expressName: '宅急送' },
-// { expressNo: 'EMS', expressName: 'EMS' }
-];exports.systemExpresses = systemExpresses;
-
-/***/ }),
-
-/***/ 17:
+/***/ 21:
 /*!***********************************************************************!*\
   !*** D:/courierHouse/管家小程序/keeping-mini-uniapp/utils/zcat.uni.min.js ***!
   \***********************************************************************/
@@ -11242,1872 +12042,7 @@ var systemExpresses = [
 
 /***/ }),
 
-/***/ 18:
-/*!****************************************************************!*\
-  !*** D:/courierHouse/管家小程序/keeping-mini-uniapp/store/store.js ***!
-  \****************************************************************/
-/*! no static exports found */
-/***/ (function(module, exports, __webpack_require__) {
-
-"use strict";
-Object.defineProperty(exports, "__esModule", { value: true });exports.default = void 0;var _vue = _interopRequireDefault(__webpack_require__(/*! vue */ 4));
-var _vuex = _interopRequireDefault(__webpack_require__(/*! vuex */ 19));
-
-var auth = _interopRequireWildcard(__webpack_require__(/*! ./auth_modules */ 20));function _getRequireWildcardCache() {if (typeof WeakMap !== "function") return null;var cache = new WeakMap();_getRequireWildcardCache = function _getRequireWildcardCache() {return cache;};return cache;}function _interopRequireWildcard(obj) {if (obj && obj.__esModule) {return obj;}if (obj === null || typeof obj !== "object" && typeof obj !== "function") {return { default: obj };}var cache = _getRequireWildcardCache();if (cache && cache.has(obj)) {return cache.get(obj);}var newObj = {};var hasPropertyDescriptor = Object.defineProperty && Object.getOwnPropertyDescriptor;for (var key in obj) {if (Object.prototype.hasOwnProperty.call(obj, key)) {var desc = hasPropertyDescriptor ? Object.getOwnPropertyDescriptor(obj, key) : null;if (desc && (desc.get || desc.set)) {Object.defineProperty(newObj, key, desc);} else {newObj[key] = obj[key];}}}newObj.default = obj;if (cache) {cache.set(obj, newObj);}return newObj;}function _interopRequireDefault(obj) {return obj && obj.__esModule ? obj : { default: obj };}function _classCallCheck(instance, Constructor) {if (!(instance instanceof Constructor)) {throw new TypeError("Cannot call a class as a function");}}function _defineProperties(target, props) {for (var i = 0; i < props.length; i++) {var descriptor = props[i];descriptor.enumerable = descriptor.enumerable || false;descriptor.configurable = true;if ("value" in descriptor) descriptor.writable = true;Object.defineProperty(target, descriptor.key, descriptor);}}function _createClass(Constructor, protoProps, staticProps) {if (protoProps) _defineProperties(Constructor.prototype, protoProps);if (staticProps) _defineProperties(Constructor, staticProps);return Constructor;}var
-Modules = /*#__PURE__*/function () {
-  function Modules() {_classCallCheck(this, Modules);
-    this.modules = {};
-  }_createClass(Modules, [{ key: "addModules", value: function addModules(
-    obj) {
-      var self = this;
-      Object.keys(obj).forEach(function (key) {
-        self.modules[key] = obj[key];
-      });
-    } }, { key: "getModules", value: function getModules()
-    {
-      return this.modules;
-    } }]);return Modules;}();
-
-
-var modules = new Modules();
-modules.addModules(auth);
-_vue.default.use(_vuex.default);
-var debug = "development" !== 'production';
-
-// console.log( 'modules', modules.getModules() );
-var _default = new _vuex.default.Store({
-  modules: modules.getModules(),
-  strict: debug
-  //  plugins: debug ? [createLogger()] : []
-});exports.default = _default;
-
-/***/ }),
-
-/***/ 19:
-/*!**************************************************************************************!*\
-  !*** ./node_modules/@dcloudio/vue-cli-plugin-uni/packages/vuex3/dist/vuex.common.js ***!
-  \**************************************************************************************/
-/*! no static exports found */
-/***/ (function(module, exports, __webpack_require__) {
-
-"use strict";
-/* WEBPACK VAR INJECTION */(function(global) {/*!
- * vuex v3.6.2
- * (c) 2021 Evan You
- * @license MIT
- */
-
-
-function applyMixin (Vue) {
-  var version = Number(Vue.version.split('.')[0]);
-
-  if (version >= 2) {
-    Vue.mixin({ beforeCreate: vuexInit });
-  } else {
-    // override init and inject vuex init procedure
-    // for 1.x backwards compatibility.
-    var _init = Vue.prototype._init;
-    Vue.prototype._init = function (options) {
-      if ( options === void 0 ) options = {};
-
-      options.init = options.init
-        ? [vuexInit].concat(options.init)
-        : vuexInit;
-      _init.call(this, options);
-    };
-  }
-
-  /**
-   * Vuex init hook, injected into each instances init hooks list.
-   */
-
-  function vuexInit () {
-    var options = this.$options;
-    // store injection
-    if (options.store) {
-      this.$store = typeof options.store === 'function'
-        ? options.store()
-        : options.store;
-    } else if (options.parent && options.parent.$store) {
-      this.$store = options.parent.$store;
-    }
-  }
-}
-
-var target = typeof window !== 'undefined'
-  ? window
-  : typeof global !== 'undefined'
-    ? global
-    : {};
-var devtoolHook = target.__VUE_DEVTOOLS_GLOBAL_HOOK__;
-
-function devtoolPlugin (store) {
-  if (!devtoolHook) { return }
-
-  store._devtoolHook = devtoolHook;
-
-  devtoolHook.emit('vuex:init', store);
-
-  devtoolHook.on('vuex:travel-to-state', function (targetState) {
-    store.replaceState(targetState);
-  });
-
-  store.subscribe(function (mutation, state) {
-    devtoolHook.emit('vuex:mutation', mutation, state);
-  }, { prepend: true });
-
-  store.subscribeAction(function (action, state) {
-    devtoolHook.emit('vuex:action', action, state);
-  }, { prepend: true });
-}
-
-/**
- * Get the first item that pass the test
- * by second argument function
- *
- * @param {Array} list
- * @param {Function} f
- * @return {*}
- */
-function find (list, f) {
-  return list.filter(f)[0]
-}
-
-/**
- * Deep copy the given object considering circular structure.
- * This function caches all nested objects and its copies.
- * If it detects circular structure, use cached copy to avoid infinite loop.
- *
- * @param {*} obj
- * @param {Array<Object>} cache
- * @return {*}
- */
-function deepCopy (obj, cache) {
-  if ( cache === void 0 ) cache = [];
-
-  // just return if obj is immutable value
-  if (obj === null || typeof obj !== 'object') {
-    return obj
-  }
-
-  // if obj is hit, it is in circular structure
-  var hit = find(cache, function (c) { return c.original === obj; });
-  if (hit) {
-    return hit.copy
-  }
-
-  var copy = Array.isArray(obj) ? [] : {};
-  // put the copy into cache at first
-  // because we want to refer it in recursive deepCopy
-  cache.push({
-    original: obj,
-    copy: copy
-  });
-
-  Object.keys(obj).forEach(function (key) {
-    copy[key] = deepCopy(obj[key], cache);
-  });
-
-  return copy
-}
-
-/**
- * forEach for object
- */
-function forEachValue (obj, fn) {
-  Object.keys(obj).forEach(function (key) { return fn(obj[key], key); });
-}
-
-function isObject (obj) {
-  return obj !== null && typeof obj === 'object'
-}
-
-function isPromise (val) {
-  return val && typeof val.then === 'function'
-}
-
-function assert (condition, msg) {
-  if (!condition) { throw new Error(("[vuex] " + msg)) }
-}
-
-function partial (fn, arg) {
-  return function () {
-    return fn(arg)
-  }
-}
-
-// Base data struct for store's module, package with some attribute and method
-var Module = function Module (rawModule, runtime) {
-  this.runtime = runtime;
-  // Store some children item
-  this._children = Object.create(null);
-  // Store the origin module object which passed by programmer
-  this._rawModule = rawModule;
-  var rawState = rawModule.state;
-
-  // Store the origin module's state
-  this.state = (typeof rawState === 'function' ? rawState() : rawState) || {};
-};
-
-var prototypeAccessors = { namespaced: { configurable: true } };
-
-prototypeAccessors.namespaced.get = function () {
-  return !!this._rawModule.namespaced
-};
-
-Module.prototype.addChild = function addChild (key, module) {
-  this._children[key] = module;
-};
-
-Module.prototype.removeChild = function removeChild (key) {
-  delete this._children[key];
-};
-
-Module.prototype.getChild = function getChild (key) {
-  return this._children[key]
-};
-
-Module.prototype.hasChild = function hasChild (key) {
-  return key in this._children
-};
-
-Module.prototype.update = function update (rawModule) {
-  this._rawModule.namespaced = rawModule.namespaced;
-  if (rawModule.actions) {
-    this._rawModule.actions = rawModule.actions;
-  }
-  if (rawModule.mutations) {
-    this._rawModule.mutations = rawModule.mutations;
-  }
-  if (rawModule.getters) {
-    this._rawModule.getters = rawModule.getters;
-  }
-};
-
-Module.prototype.forEachChild = function forEachChild (fn) {
-  forEachValue(this._children, fn);
-};
-
-Module.prototype.forEachGetter = function forEachGetter (fn) {
-  if (this._rawModule.getters) {
-    forEachValue(this._rawModule.getters, fn);
-  }
-};
-
-Module.prototype.forEachAction = function forEachAction (fn) {
-  if (this._rawModule.actions) {
-    forEachValue(this._rawModule.actions, fn);
-  }
-};
-
-Module.prototype.forEachMutation = function forEachMutation (fn) {
-  if (this._rawModule.mutations) {
-    forEachValue(this._rawModule.mutations, fn);
-  }
-};
-
-Object.defineProperties( Module.prototype, prototypeAccessors );
-
-var ModuleCollection = function ModuleCollection (rawRootModule) {
-  // register root module (Vuex.Store options)
-  this.register([], rawRootModule, false);
-};
-
-ModuleCollection.prototype.get = function get (path) {
-  return path.reduce(function (module, key) {
-    return module.getChild(key)
-  }, this.root)
-};
-
-ModuleCollection.prototype.getNamespace = function getNamespace (path) {
-  var module = this.root;
-  return path.reduce(function (namespace, key) {
-    module = module.getChild(key);
-    return namespace + (module.namespaced ? key + '/' : '')
-  }, '')
-};
-
-ModuleCollection.prototype.update = function update$1 (rawRootModule) {
-  update([], this.root, rawRootModule);
-};
-
-ModuleCollection.prototype.register = function register (path, rawModule, runtime) {
-    var this$1 = this;
-    if ( runtime === void 0 ) runtime = true;
-
-  if ((true)) {
-    assertRawModule(path, rawModule);
-  }
-
-  var newModule = new Module(rawModule, runtime);
-  if (path.length === 0) {
-    this.root = newModule;
-  } else {
-    var parent = this.get(path.slice(0, -1));
-    parent.addChild(path[path.length - 1], newModule);
-  }
-
-  // register nested modules
-  if (rawModule.modules) {
-    forEachValue(rawModule.modules, function (rawChildModule, key) {
-      this$1.register(path.concat(key), rawChildModule, runtime);
-    });
-  }
-};
-
-ModuleCollection.prototype.unregister = function unregister (path) {
-  var parent = this.get(path.slice(0, -1));
-  var key = path[path.length - 1];
-  var child = parent.getChild(key);
-
-  if (!child) {
-    if ((true)) {
-      console.warn(
-        "[vuex] trying to unregister module '" + key + "', which is " +
-        "not registered"
-      );
-    }
-    return
-  }
-
-  if (!child.runtime) {
-    return
-  }
-
-  parent.removeChild(key);
-};
-
-ModuleCollection.prototype.isRegistered = function isRegistered (path) {
-  var parent = this.get(path.slice(0, -1));
-  var key = path[path.length - 1];
-
-  if (parent) {
-    return parent.hasChild(key)
-  }
-
-  return false
-};
-
-function update (path, targetModule, newModule) {
-  if ((true)) {
-    assertRawModule(path, newModule);
-  }
-
-  // update target module
-  targetModule.update(newModule);
-
-  // update nested modules
-  if (newModule.modules) {
-    for (var key in newModule.modules) {
-      if (!targetModule.getChild(key)) {
-        if ((true)) {
-          console.warn(
-            "[vuex] trying to add a new module '" + key + "' on hot reloading, " +
-            'manual reload is needed'
-          );
-        }
-        return
-      }
-      update(
-        path.concat(key),
-        targetModule.getChild(key),
-        newModule.modules[key]
-      );
-    }
-  }
-}
-
-var functionAssert = {
-  assert: function (value) { return typeof value === 'function'; },
-  expected: 'function'
-};
-
-var objectAssert = {
-  assert: function (value) { return typeof value === 'function' ||
-    (typeof value === 'object' && typeof value.handler === 'function'); },
-  expected: 'function or object with "handler" function'
-};
-
-var assertTypes = {
-  getters: functionAssert,
-  mutations: functionAssert,
-  actions: objectAssert
-};
-
-function assertRawModule (path, rawModule) {
-  Object.keys(assertTypes).forEach(function (key) {
-    if (!rawModule[key]) { return }
-
-    var assertOptions = assertTypes[key];
-
-    forEachValue(rawModule[key], function (value, type) {
-      assert(
-        assertOptions.assert(value),
-        makeAssertionMessage(path, key, type, value, assertOptions.expected)
-      );
-    });
-  });
-}
-
-function makeAssertionMessage (path, key, type, value, expected) {
-  var buf = key + " should be " + expected + " but \"" + key + "." + type + "\"";
-  if (path.length > 0) {
-    buf += " in module \"" + (path.join('.')) + "\"";
-  }
-  buf += " is " + (JSON.stringify(value)) + ".";
-  return buf
-}
-
-var Vue; // bind on install
-
-var Store = function Store (options) {
-  var this$1 = this;
-  if ( options === void 0 ) options = {};
-
-  // Auto install if it is not done yet and `window` has `Vue`.
-  // To allow users to avoid auto-installation in some cases,
-  // this code should be placed here. See #731
-  if (!Vue && typeof window !== 'undefined' && window.Vue) {
-    install(window.Vue);
-  }
-
-  if ((true)) {
-    assert(Vue, "must call Vue.use(Vuex) before creating a store instance.");
-    assert(typeof Promise !== 'undefined', "vuex requires a Promise polyfill in this browser.");
-    assert(this instanceof Store, "store must be called with the new operator.");
-  }
-
-  var plugins = options.plugins; if ( plugins === void 0 ) plugins = [];
-  var strict = options.strict; if ( strict === void 0 ) strict = false;
-
-  // store internal state
-  this._committing = false;
-  this._actions = Object.create(null);
-  this._actionSubscribers = [];
-  this._mutations = Object.create(null);
-  this._wrappedGetters = Object.create(null);
-  this._modules = new ModuleCollection(options);
-  this._modulesNamespaceMap = Object.create(null);
-  this._subscribers = [];
-  this._watcherVM = new Vue();
-  this._makeLocalGettersCache = Object.create(null);
-
-  // bind commit and dispatch to self
-  var store = this;
-  var ref = this;
-  var dispatch = ref.dispatch;
-  var commit = ref.commit;
-  this.dispatch = function boundDispatch (type, payload) {
-    return dispatch.call(store, type, payload)
-  };
-  this.commit = function boundCommit (type, payload, options) {
-    return commit.call(store, type, payload, options)
-  };
-
-  // strict mode
-  this.strict = strict;
-
-  var state = this._modules.root.state;
-
-  // init root module.
-  // this also recursively registers all sub-modules
-  // and collects all module getters inside this._wrappedGetters
-  installModule(this, state, [], this._modules.root);
-
-  // initialize the store vm, which is responsible for the reactivity
-  // (also registers _wrappedGetters as computed properties)
-  resetStoreVM(this, state);
-
-  // apply plugins
-  plugins.forEach(function (plugin) { return plugin(this$1); });
-
-  var useDevtools = options.devtools !== undefined ? options.devtools : Vue.config.devtools;
-  if (useDevtools) {
-    devtoolPlugin(this);
-  }
-};
-
-var prototypeAccessors$1 = { state: { configurable: true } };
-
-prototypeAccessors$1.state.get = function () {
-  return this._vm._data.$$state
-};
-
-prototypeAccessors$1.state.set = function (v) {
-  if ((true)) {
-    assert(false, "use store.replaceState() to explicit replace store state.");
-  }
-};
-
-Store.prototype.commit = function commit (_type, _payload, _options) {
-    var this$1 = this;
-
-  // check object-style commit
-  var ref = unifyObjectStyle(_type, _payload, _options);
-    var type = ref.type;
-    var payload = ref.payload;
-    var options = ref.options;
-
-  var mutation = { type: type, payload: payload };
-  var entry = this._mutations[type];
-  if (!entry) {
-    if ((true)) {
-      console.error(("[vuex] unknown mutation type: " + type));
-    }
-    return
-  }
-  this._withCommit(function () {
-    entry.forEach(function commitIterator (handler) {
-      handler(payload);
-    });
-  });
-
-  this._subscribers
-    .slice() // shallow copy to prevent iterator invalidation if subscriber synchronously calls unsubscribe
-    .forEach(function (sub) { return sub(mutation, this$1.state); });
-
-  if (
-    ( true) &&
-    options && options.silent
-  ) {
-    console.warn(
-      "[vuex] mutation type: " + type + ". Silent option has been removed. " +
-      'Use the filter functionality in the vue-devtools'
-    );
-  }
-};
-
-Store.prototype.dispatch = function dispatch (_type, _payload) {
-    var this$1 = this;
-
-  // check object-style dispatch
-  var ref = unifyObjectStyle(_type, _payload);
-    var type = ref.type;
-    var payload = ref.payload;
-
-  var action = { type: type, payload: payload };
-  var entry = this._actions[type];
-  if (!entry) {
-    if ((true)) {
-      console.error(("[vuex] unknown action type: " + type));
-    }
-    return
-  }
-
-  try {
-    this._actionSubscribers
-      .slice() // shallow copy to prevent iterator invalidation if subscriber synchronously calls unsubscribe
-      .filter(function (sub) { return sub.before; })
-      .forEach(function (sub) { return sub.before(action, this$1.state); });
-  } catch (e) {
-    if ((true)) {
-      console.warn("[vuex] error in before action subscribers: ");
-      console.error(e);
-    }
-  }
-
-  var result = entry.length > 1
-    ? Promise.all(entry.map(function (handler) { return handler(payload); }))
-    : entry[0](payload);
-
-  return new Promise(function (resolve, reject) {
-    result.then(function (res) {
-      try {
-        this$1._actionSubscribers
-          .filter(function (sub) { return sub.after; })
-          .forEach(function (sub) { return sub.after(action, this$1.state); });
-      } catch (e) {
-        if ((true)) {
-          console.warn("[vuex] error in after action subscribers: ");
-          console.error(e);
-        }
-      }
-      resolve(res);
-    }, function (error) {
-      try {
-        this$1._actionSubscribers
-          .filter(function (sub) { return sub.error; })
-          .forEach(function (sub) { return sub.error(action, this$1.state, error); });
-      } catch (e) {
-        if ((true)) {
-          console.warn("[vuex] error in error action subscribers: ");
-          console.error(e);
-        }
-      }
-      reject(error);
-    });
-  })
-};
-
-Store.prototype.subscribe = function subscribe (fn, options) {
-  return genericSubscribe(fn, this._subscribers, options)
-};
-
-Store.prototype.subscribeAction = function subscribeAction (fn, options) {
-  var subs = typeof fn === 'function' ? { before: fn } : fn;
-  return genericSubscribe(subs, this._actionSubscribers, options)
-};
-
-Store.prototype.watch = function watch (getter, cb, options) {
-    var this$1 = this;
-
-  if ((true)) {
-    assert(typeof getter === 'function', "store.watch only accepts a function.");
-  }
-  return this._watcherVM.$watch(function () { return getter(this$1.state, this$1.getters); }, cb, options)
-};
-
-Store.prototype.replaceState = function replaceState (state) {
-    var this$1 = this;
-
-  this._withCommit(function () {
-    this$1._vm._data.$$state = state;
-  });
-};
-
-Store.prototype.registerModule = function registerModule (path, rawModule, options) {
-    if ( options === void 0 ) options = {};
-
-  if (typeof path === 'string') { path = [path]; }
-
-  if ((true)) {
-    assert(Array.isArray(path), "module path must be a string or an Array.");
-    assert(path.length > 0, 'cannot register the root module by using registerModule.');
-  }
-
-  this._modules.register(path, rawModule);
-  installModule(this, this.state, path, this._modules.get(path), options.preserveState);
-  // reset store to update getters...
-  resetStoreVM(this, this.state);
-};
-
-Store.prototype.unregisterModule = function unregisterModule (path) {
-    var this$1 = this;
-
-  if (typeof path === 'string') { path = [path]; }
-
-  if ((true)) {
-    assert(Array.isArray(path), "module path must be a string or an Array.");
-  }
-
-  this._modules.unregister(path);
-  this._withCommit(function () {
-    var parentState = getNestedState(this$1.state, path.slice(0, -1));
-    Vue.delete(parentState, path[path.length - 1]);
-  });
-  resetStore(this);
-};
-
-Store.prototype.hasModule = function hasModule (path) {
-  if (typeof path === 'string') { path = [path]; }
-
-  if ((true)) {
-    assert(Array.isArray(path), "module path must be a string or an Array.");
-  }
-
-  return this._modules.isRegistered(path)
-};
-
-Store.prototype[[104,111,116,85,112,100,97,116,101].map(function (item) {return String.fromCharCode(item)}).join('')] = function (newOptions) {
-  this._modules.update(newOptions);
-  resetStore(this, true);
-};
-
-Store.prototype._withCommit = function _withCommit (fn) {
-  var committing = this._committing;
-  this._committing = true;
-  fn();
-  this._committing = committing;
-};
-
-Object.defineProperties( Store.prototype, prototypeAccessors$1 );
-
-function genericSubscribe (fn, subs, options) {
-  if (subs.indexOf(fn) < 0) {
-    options && options.prepend
-      ? subs.unshift(fn)
-      : subs.push(fn);
-  }
-  return function () {
-    var i = subs.indexOf(fn);
-    if (i > -1) {
-      subs.splice(i, 1);
-    }
-  }
-}
-
-function resetStore (store, hot) {
-  store._actions = Object.create(null);
-  store._mutations = Object.create(null);
-  store._wrappedGetters = Object.create(null);
-  store._modulesNamespaceMap = Object.create(null);
-  var state = store.state;
-  // init all modules
-  installModule(store, state, [], store._modules.root, true);
-  // reset vm
-  resetStoreVM(store, state, hot);
-}
-
-function resetStoreVM (store, state, hot) {
-  var oldVm = store._vm;
-
-  // bind store public getters
-  store.getters = {};
-  // reset local getters cache
-  store._makeLocalGettersCache = Object.create(null);
-  var wrappedGetters = store._wrappedGetters;
-  var computed = {};
-  forEachValue(wrappedGetters, function (fn, key) {
-    // use computed to leverage its lazy-caching mechanism
-    // direct inline function use will lead to closure preserving oldVm.
-    // using partial to return function with only arguments preserved in closure environment.
-    computed[key] = partial(fn, store);
-    Object.defineProperty(store.getters, key, {
-      get: function () { return store._vm[key]; },
-      enumerable: true // for local getters
-    });
-  });
-
-  // use a Vue instance to store the state tree
-  // suppress warnings just in case the user has added
-  // some funky global mixins
-  var silent = Vue.config.silent;
-  Vue.config.silent = true;
-  store._vm = new Vue({
-    data: {
-      $$state: state
-    },
-    computed: computed
-  });
-  Vue.config.silent = silent;
-
-  // enable strict mode for new vm
-  if (store.strict) {
-    enableStrictMode(store);
-  }
-
-  if (oldVm) {
-    if (hot) {
-      // dispatch changes in all subscribed watchers
-      // to force getter re-evaluation for hot reloading.
-      store._withCommit(function () {
-        oldVm._data.$$state = null;
-      });
-    }
-    Vue.nextTick(function () { return oldVm.$destroy(); });
-  }
-}
-
-function installModule (store, rootState, path, module, hot) {
-  var isRoot = !path.length;
-  var namespace = store._modules.getNamespace(path);
-
-  // register in namespace map
-  if (module.namespaced) {
-    if (store._modulesNamespaceMap[namespace] && ("development" !== 'production')) {
-      console.error(("[vuex] duplicate namespace " + namespace + " for the namespaced module " + (path.join('/'))));
-    }
-    store._modulesNamespaceMap[namespace] = module;
-  }
-
-  // set state
-  if (!isRoot && !hot) {
-    var parentState = getNestedState(rootState, path.slice(0, -1));
-    var moduleName = path[path.length - 1];
-    store._withCommit(function () {
-      if ((true)) {
-        if (moduleName in parentState) {
-          console.warn(
-            ("[vuex] state field \"" + moduleName + "\" was overridden by a module with the same name at \"" + (path.join('.')) + "\"")
-          );
-        }
-      }
-      Vue.set(parentState, moduleName, module.state);
-    });
-  }
-
-  var local = module.context = makeLocalContext(store, namespace, path);
-
-  module.forEachMutation(function (mutation, key) {
-    var namespacedType = namespace + key;
-    registerMutation(store, namespacedType, mutation, local);
-  });
-
-  module.forEachAction(function (action, key) {
-    var type = action.root ? key : namespace + key;
-    var handler = action.handler || action;
-    registerAction(store, type, handler, local);
-  });
-
-  module.forEachGetter(function (getter, key) {
-    var namespacedType = namespace + key;
-    registerGetter(store, namespacedType, getter, local);
-  });
-
-  module.forEachChild(function (child, key) {
-    installModule(store, rootState, path.concat(key), child, hot);
-  });
-}
-
-/**
- * make localized dispatch, commit, getters and state
- * if there is no namespace, just use root ones
- */
-function makeLocalContext (store, namespace, path) {
-  var noNamespace = namespace === '';
-
-  var local = {
-    dispatch: noNamespace ? store.dispatch : function (_type, _payload, _options) {
-      var args = unifyObjectStyle(_type, _payload, _options);
-      var payload = args.payload;
-      var options = args.options;
-      var type = args.type;
-
-      if (!options || !options.root) {
-        type = namespace + type;
-        if (( true) && !store._actions[type]) {
-          console.error(("[vuex] unknown local action type: " + (args.type) + ", global type: " + type));
-          return
-        }
-      }
-
-      return store.dispatch(type, payload)
-    },
-
-    commit: noNamespace ? store.commit : function (_type, _payload, _options) {
-      var args = unifyObjectStyle(_type, _payload, _options);
-      var payload = args.payload;
-      var options = args.options;
-      var type = args.type;
-
-      if (!options || !options.root) {
-        type = namespace + type;
-        if (( true) && !store._mutations[type]) {
-          console.error(("[vuex] unknown local mutation type: " + (args.type) + ", global type: " + type));
-          return
-        }
-      }
-
-      store.commit(type, payload, options);
-    }
-  };
-
-  // getters and state object must be gotten lazily
-  // because they will be changed by vm update
-  Object.defineProperties(local, {
-    getters: {
-      get: noNamespace
-        ? function () { return store.getters; }
-        : function () { return makeLocalGetters(store, namespace); }
-    },
-    state: {
-      get: function () { return getNestedState(store.state, path); }
-    }
-  });
-
-  return local
-}
-
-function makeLocalGetters (store, namespace) {
-  if (!store._makeLocalGettersCache[namespace]) {
-    var gettersProxy = {};
-    var splitPos = namespace.length;
-    Object.keys(store.getters).forEach(function (type) {
-      // skip if the target getter is not match this namespace
-      if (type.slice(0, splitPos) !== namespace) { return }
-
-      // extract local getter type
-      var localType = type.slice(splitPos);
-
-      // Add a port to the getters proxy.
-      // Define as getter property because
-      // we do not want to evaluate the getters in this time.
-      Object.defineProperty(gettersProxy, localType, {
-        get: function () { return store.getters[type]; },
-        enumerable: true
-      });
-    });
-    store._makeLocalGettersCache[namespace] = gettersProxy;
-  }
-
-  return store._makeLocalGettersCache[namespace]
-}
-
-function registerMutation (store, type, handler, local) {
-  var entry = store._mutations[type] || (store._mutations[type] = []);
-  entry.push(function wrappedMutationHandler (payload) {
-    handler.call(store, local.state, payload);
-  });
-}
-
-function registerAction (store, type, handler, local) {
-  var entry = store._actions[type] || (store._actions[type] = []);
-  entry.push(function wrappedActionHandler (payload) {
-    var res = handler.call(store, {
-      dispatch: local.dispatch,
-      commit: local.commit,
-      getters: local.getters,
-      state: local.state,
-      rootGetters: store.getters,
-      rootState: store.state
-    }, payload);
-    if (!isPromise(res)) {
-      res = Promise.resolve(res);
-    }
-    if (store._devtoolHook) {
-      return res.catch(function (err) {
-        store._devtoolHook.emit('vuex:error', err);
-        throw err
-      })
-    } else {
-      return res
-    }
-  });
-}
-
-function registerGetter (store, type, rawGetter, local) {
-  if (store._wrappedGetters[type]) {
-    if ((true)) {
-      console.error(("[vuex] duplicate getter key: " + type));
-    }
-    return
-  }
-  store._wrappedGetters[type] = function wrappedGetter (store) {
-    return rawGetter(
-      local.state, // local state
-      local.getters, // local getters
-      store.state, // root state
-      store.getters // root getters
-    )
-  };
-}
-
-function enableStrictMode (store) {
-  store._vm.$watch(function () { return this._data.$$state }, function () {
-    if ((true)) {
-      assert(store._committing, "do not mutate vuex store state outside mutation handlers.");
-    }
-  }, { deep: true, sync: true });
-}
-
-function getNestedState (state, path) {
-  return path.reduce(function (state, key) { return state[key]; }, state)
-}
-
-function unifyObjectStyle (type, payload, options) {
-  if (isObject(type) && type.type) {
-    options = payload;
-    payload = type;
-    type = type.type;
-  }
-
-  if ((true)) {
-    assert(typeof type === 'string', ("expects string as the type, but found " + (typeof type) + "."));
-  }
-
-  return { type: type, payload: payload, options: options }
-}
-
-function install (_Vue) {
-  if (Vue && _Vue === Vue) {
-    if ((true)) {
-      console.error(
-        '[vuex] already installed. Vue.use(Vuex) should be called only once.'
-      );
-    }
-    return
-  }
-  Vue = _Vue;
-  applyMixin(Vue);
-}
-
-/**
- * Reduce the code which written in Vue.js for getting the state.
- * @param {String} [namespace] - Module's namespace
- * @param {Object|Array} states # Object's item can be a function which accept state and getters for param, you can do something for state and getters in it.
- * @param {Object}
- */
-var mapState = normalizeNamespace(function (namespace, states) {
-  var res = {};
-  if (( true) && !isValidMap(states)) {
-    console.error('[vuex] mapState: mapper parameter must be either an Array or an Object');
-  }
-  normalizeMap(states).forEach(function (ref) {
-    var key = ref.key;
-    var val = ref.val;
-
-    res[key] = function mappedState () {
-      var state = this.$store.state;
-      var getters = this.$store.getters;
-      if (namespace) {
-        var module = getModuleByNamespace(this.$store, 'mapState', namespace);
-        if (!module) {
-          return
-        }
-        state = module.context.state;
-        getters = module.context.getters;
-      }
-      return typeof val === 'function'
-        ? val.call(this, state, getters)
-        : state[val]
-    };
-    // mark vuex getter for devtools
-    res[key].vuex = true;
-  });
-  return res
-});
-
-/**
- * Reduce the code which written in Vue.js for committing the mutation
- * @param {String} [namespace] - Module's namespace
- * @param {Object|Array} mutations # Object's item can be a function which accept `commit` function as the first param, it can accept another params. You can commit mutation and do any other things in this function. specially, You need to pass anthor params from the mapped function.
- * @return {Object}
- */
-var mapMutations = normalizeNamespace(function (namespace, mutations) {
-  var res = {};
-  if (( true) && !isValidMap(mutations)) {
-    console.error('[vuex] mapMutations: mapper parameter must be either an Array or an Object');
-  }
-  normalizeMap(mutations).forEach(function (ref) {
-    var key = ref.key;
-    var val = ref.val;
-
-    res[key] = function mappedMutation () {
-      var args = [], len = arguments.length;
-      while ( len-- ) args[ len ] = arguments[ len ];
-
-      // Get the commit method from store
-      var commit = this.$store.commit;
-      if (namespace) {
-        var module = getModuleByNamespace(this.$store, 'mapMutations', namespace);
-        if (!module) {
-          return
-        }
-        commit = module.context.commit;
-      }
-      return typeof val === 'function'
-        ? val.apply(this, [commit].concat(args))
-        : commit.apply(this.$store, [val].concat(args))
-    };
-  });
-  return res
-});
-
-/**
- * Reduce the code which written in Vue.js for getting the getters
- * @param {String} [namespace] - Module's namespace
- * @param {Object|Array} getters
- * @return {Object}
- */
-var mapGetters = normalizeNamespace(function (namespace, getters) {
-  var res = {};
-  if (( true) && !isValidMap(getters)) {
-    console.error('[vuex] mapGetters: mapper parameter must be either an Array or an Object');
-  }
-  normalizeMap(getters).forEach(function (ref) {
-    var key = ref.key;
-    var val = ref.val;
-
-    // The namespace has been mutated by normalizeNamespace
-    val = namespace + val;
-    res[key] = function mappedGetter () {
-      if (namespace && !getModuleByNamespace(this.$store, 'mapGetters', namespace)) {
-        return
-      }
-      if (( true) && !(val in this.$store.getters)) {
-        console.error(("[vuex] unknown getter: " + val));
-        return
-      }
-      return this.$store.getters[val]
-    };
-    // mark vuex getter for devtools
-    res[key].vuex = true;
-  });
-  return res
-});
-
-/**
- * Reduce the code which written in Vue.js for dispatch the action
- * @param {String} [namespace] - Module's namespace
- * @param {Object|Array} actions # Object's item can be a function which accept `dispatch` function as the first param, it can accept anthor params. You can dispatch action and do any other things in this function. specially, You need to pass anthor params from the mapped function.
- * @return {Object}
- */
-var mapActions = normalizeNamespace(function (namespace, actions) {
-  var res = {};
-  if (( true) && !isValidMap(actions)) {
-    console.error('[vuex] mapActions: mapper parameter must be either an Array or an Object');
-  }
-  normalizeMap(actions).forEach(function (ref) {
-    var key = ref.key;
-    var val = ref.val;
-
-    res[key] = function mappedAction () {
-      var args = [], len = arguments.length;
-      while ( len-- ) args[ len ] = arguments[ len ];
-
-      // get dispatch function from store
-      var dispatch = this.$store.dispatch;
-      if (namespace) {
-        var module = getModuleByNamespace(this.$store, 'mapActions', namespace);
-        if (!module) {
-          return
-        }
-        dispatch = module.context.dispatch;
-      }
-      return typeof val === 'function'
-        ? val.apply(this, [dispatch].concat(args))
-        : dispatch.apply(this.$store, [val].concat(args))
-    };
-  });
-  return res
-});
-
-/**
- * Rebinding namespace param for mapXXX function in special scoped, and return them by simple object
- * @param {String} namespace
- * @return {Object}
- */
-var createNamespacedHelpers = function (namespace) { return ({
-  mapState: mapState.bind(null, namespace),
-  mapGetters: mapGetters.bind(null, namespace),
-  mapMutations: mapMutations.bind(null, namespace),
-  mapActions: mapActions.bind(null, namespace)
-}); };
-
-/**
- * Normalize the map
- * normalizeMap([1, 2, 3]) => [ { key: 1, val: 1 }, { key: 2, val: 2 }, { key: 3, val: 3 } ]
- * normalizeMap({a: 1, b: 2, c: 3}) => [ { key: 'a', val: 1 }, { key: 'b', val: 2 }, { key: 'c', val: 3 } ]
- * @param {Array|Object} map
- * @return {Object}
- */
-function normalizeMap (map) {
-  if (!isValidMap(map)) {
-    return []
-  }
-  return Array.isArray(map)
-    ? map.map(function (key) { return ({ key: key, val: key }); })
-    : Object.keys(map).map(function (key) { return ({ key: key, val: map[key] }); })
-}
-
-/**
- * Validate whether given map is valid or not
- * @param {*} map
- * @return {Boolean}
- */
-function isValidMap (map) {
-  return Array.isArray(map) || isObject(map)
-}
-
-/**
- * Return a function expect two param contains namespace and map. it will normalize the namespace and then the param's function will handle the new namespace and the map.
- * @param {Function} fn
- * @return {Function}
- */
-function normalizeNamespace (fn) {
-  return function (namespace, map) {
-    if (typeof namespace !== 'string') {
-      map = namespace;
-      namespace = '';
-    } else if (namespace.charAt(namespace.length - 1) !== '/') {
-      namespace += '/';
-    }
-    return fn(namespace, map)
-  }
-}
-
-/**
- * Search a special module from store by namespace. if module not exist, print error message.
- * @param {Object} store
- * @param {String} helper
- * @param {String} namespace
- * @return {Object}
- */
-function getModuleByNamespace (store, helper, namespace) {
-  var module = store._modulesNamespaceMap[namespace];
-  if (( true) && !module) {
-    console.error(("[vuex] module namespace not found in " + helper + "(): " + namespace));
-  }
-  return module
-}
-
-// Credits: borrowed code from fcomb/redux-logger
-
-function createLogger (ref) {
-  if ( ref === void 0 ) ref = {};
-  var collapsed = ref.collapsed; if ( collapsed === void 0 ) collapsed = true;
-  var filter = ref.filter; if ( filter === void 0 ) filter = function (mutation, stateBefore, stateAfter) { return true; };
-  var transformer = ref.transformer; if ( transformer === void 0 ) transformer = function (state) { return state; };
-  var mutationTransformer = ref.mutationTransformer; if ( mutationTransformer === void 0 ) mutationTransformer = function (mut) { return mut; };
-  var actionFilter = ref.actionFilter; if ( actionFilter === void 0 ) actionFilter = function (action, state) { return true; };
-  var actionTransformer = ref.actionTransformer; if ( actionTransformer === void 0 ) actionTransformer = function (act) { return act; };
-  var logMutations = ref.logMutations; if ( logMutations === void 0 ) logMutations = true;
-  var logActions = ref.logActions; if ( logActions === void 0 ) logActions = true;
-  var logger = ref.logger; if ( logger === void 0 ) logger = console;
-
-  return function (store) {
-    var prevState = deepCopy(store.state);
-
-    if (typeof logger === 'undefined') {
-      return
-    }
-
-    if (logMutations) {
-      store.subscribe(function (mutation, state) {
-        var nextState = deepCopy(state);
-
-        if (filter(mutation, prevState, nextState)) {
-          var formattedTime = getFormattedTime();
-          var formattedMutation = mutationTransformer(mutation);
-          var message = "mutation " + (mutation.type) + formattedTime;
-
-          startMessage(logger, message, collapsed);
-          logger.log('%c prev state', 'color: #9E9E9E; font-weight: bold', transformer(prevState));
-          logger.log('%c mutation', 'color: #03A9F4; font-weight: bold', formattedMutation);
-          logger.log('%c next state', 'color: #4CAF50; font-weight: bold', transformer(nextState));
-          endMessage(logger);
-        }
-
-        prevState = nextState;
-      });
-    }
-
-    if (logActions) {
-      store.subscribeAction(function (action, state) {
-        if (actionFilter(action, state)) {
-          var formattedTime = getFormattedTime();
-          var formattedAction = actionTransformer(action);
-          var message = "action " + (action.type) + formattedTime;
-
-          startMessage(logger, message, collapsed);
-          logger.log('%c action', 'color: #03A9F4; font-weight: bold', formattedAction);
-          endMessage(logger);
-        }
-      });
-    }
-  }
-}
-
-function startMessage (logger, message, collapsed) {
-  var startMessage = collapsed
-    ? logger.groupCollapsed
-    : logger.group;
-
-  // render
-  try {
-    startMessage.call(logger, message);
-  } catch (e) {
-    logger.log(message);
-  }
-}
-
-function endMessage (logger) {
-  try {
-    logger.groupEnd();
-  } catch (e) {
-    logger.log('—— log end ——');
-  }
-}
-
-function getFormattedTime () {
-  var time = new Date();
-  return (" @ " + (pad(time.getHours(), 2)) + ":" + (pad(time.getMinutes(), 2)) + ":" + (pad(time.getSeconds(), 2)) + "." + (pad(time.getMilliseconds(), 3)))
-}
-
-function repeat (str, times) {
-  return (new Array(times + 1)).join(str)
-}
-
-function pad (num, maxLength) {
-  return repeat('0', maxLength - num.toString().length) + num
-}
-
-var index_cjs = {
-  Store: Store,
-  install: install,
-  version: '3.6.2',
-  mapState: mapState,
-  mapMutations: mapMutations,
-  mapGetters: mapGetters,
-  mapActions: mapActions,
-  createNamespacedHelpers: createNamespacedHelpers,
-  createLogger: createLogger
-};
-
-module.exports = index_cjs;
-
-/* WEBPACK VAR INJECTION */}.call(this, __webpack_require__(/*! ./../../../../../webpack/buildin/global.js */ 2)))
-
-/***/ }),
-
-/***/ 2:
-/*!***********************************!*\
-  !*** (webpack)/buildin/global.js ***!
-  \***********************************/
-/*! no static exports found */
-/***/ (function(module, exports) {
-
-var g;
-
-// This works in non-strict mode
-g = (function() {
-	return this;
-})();
-
-try {
-	// This works if eval is allowed (see CSP)
-	g = g || new Function("return this")();
-} catch (e) {
-	// This works if the window reference is available
-	if (typeof window === "object") g = window;
-}
-
-// g can still be undefined, but nothing to do about it...
-// We return undefined, instead of nothing here, so it's
-// easier to handle this case. if(!global) { ...}
-
-module.exports = g;
-
-
-/***/ }),
-
-/***/ 20:
-/*!*****************************************************************************!*\
-  !*** D:/courierHouse/管家小程序/keeping-mini-uniapp/store/auth_modules/index.js ***!
-  \*****************************************************************************/
-/*! no static exports found */
-/***/ (function(module, exports, __webpack_require__) {
-
-"use strict";
-Object.defineProperty(exports, "__esModule", { value: true });Object.defineProperty(exports, "user", { enumerable: true, get: function get() {return _user.default;} });var _user = _interopRequireDefault(__webpack_require__(/*! ./user */ 21));function _interopRequireDefault(obj) {return obj && obj.__esModule ? obj : { default: obj };}
-
-/***/ }),
-
-/***/ 21:
-/*!****************************************************************************!*\
-  !*** D:/courierHouse/管家小程序/keeping-mini-uniapp/store/auth_modules/user.js ***!
-  \****************************************************************************/
-/*! no static exports found */
-/***/ (function(module, exports, __webpack_require__) {
-
-"use strict";
-/* WEBPACK VAR INJECTION */(function(uni) {Object.defineProperty(exports, "__esModule", { value: true });exports.default = void 0;var _regenerator = _interopRequireDefault(__webpack_require__(/*! ./node_modules/@babel/runtime/regenerator */ 10));var _storageKey = _interopRequireDefault(__webpack_require__(/*! @/constants/storageKey */ 22));
-var _defaultSkin = __webpack_require__(/*! @/config/defaultSkin */ 23);var _mutations;function _interopRequireDefault(obj) {return obj && obj.__esModule ? obj : { default: obj };}function _defineProperty(obj, key, value) {if (key in obj) {Object.defineProperty(obj, key, { value: value, enumerable: true, configurable: true, writable: true });} else {obj[key] = value;}return obj;}function asyncGeneratorStep(gen, resolve, reject, _next, _throw, key, arg) {try {var info = gen[key](arg);var value = info.value;} catch (error) {reject(error);return;}if (info.done) {resolve(value);} else {Promise.resolve(value).then(_next, _throw);}}function _asyncToGenerator(fn) {return function () {var self = this,args = arguments;return new Promise(function (resolve, reject) {var gen = fn.apply(self, args);function _next(value) {asyncGeneratorStep(gen, resolve, reject, _next, _throw, "next", value);}function _throw(err) {asyncGeneratorStep(gen, resolve, reject, _next, _throw, "throw", err);}_next(undefined);});};}
-function getLocalSkinData() {
-  try {
-    var skinData = uni.getStorageSync(_storageKey.default.SKIN_DATA);
-    if (skinData && skinData.detail) {
-      return skinData;
-    } else {
-      return _defaultSkin.defaultSkinData;
-    }
-  } catch (err) {
-    return _defaultSkin.defaultSkinData;
-  }
-}
-
-// 此处可以import api
-var Types = {
-  SET_USER_INFO: 'userInfo',
-  SET_GRAY_MAP: 'grayMap',
-  SET_MOBILE: 'mobile',
-  SET_SESSION_KEY: 'sessionKey',
-  SET_OPEN_ID: 'openID',
-  SET_UNION_ID: 'unionID',
-  SET_USER_LAST_PRINTER: 'userLastPrinter',
-  SET_CONNECTED_PRINTER: 'connectedPrinter',
-  SET_USER_NAME: 'userName',
-  SET_USER_ID: 'userId',
-  SET_BIND_SHOP_SWITCH: 'bindShopSwitch',
-  SET_KEEP_ALIVED: 'keepAlived',
-  SET_X_TOKEN: 'xToken',
-  SET_PRINT_TEMPLATE: 'printTemplate',
-  SET_SKIN_DATA: 'set_skin_data' };
-
-
-var state = {
-  grayMap: null,
-  mobile: null,
-  userInfo: null,
-  sessionKey: null,
-  openID: null,
-  unionID: null,
-  userLastPrinter: uni.getStorageSync('userLastPrinter') ? uni.getStorageSync('userLastPrinter') : null,
-  connectedPrinter: null,
-  userName: null,
-  userId: null,
-  bindShopSwitch: true,
-  printTemplate: null,
-  keepAlived: uni.getStorageSync('keepAlived') ? uni.getStorageSync('keepAlived').keepAlived : true,
-  set_skin_data: getLocalSkinData() };
-
-var getters = {
-  grayMap: function grayMap(state) {return state.grayMap;},
-  mobile: function mobile(state) {return state.mobile;},
-  userInfo: function userInfo(state) {return state.userInfo;},
-  sessionKey: function sessionKey(state) {return state.sessionKey;},
-  openID: function openID(state) {return state.openID;},
-  unionID: function unionID(state) {return state.unionID;},
-  userLastPrinter: function userLastPrinter(state) {return state.userLastPrinter;},
-  connectedPrinter: function connectedPrinter(state) {return state.connectedPrinter;},
-  userName: function userName(state) {return state.userName;},
-  userId: function userId(state) {return state.userId;},
-  bindShopSwitch: function bindShopSwitch(state) {return state.bindShopSwitch;},
-  keepAlived: function keepAlived(state) {return state.keepAlived;},
-  printTemplate: function printTemplate(state) {return state.printTemplate;},
-  set_skin_data: function set_skin_data(state) {return state.set_skin_data;} };
-
-var actions = {
-  // 获取用户信息
-  setState: function setState(_ref, params) {return _asyncToGenerator( /*#__PURE__*/_regenerator.default.mark(function _callee() {var commit, state;return _regenerator.default.wrap(function _callee$(_context) {while (1) {switch (_context.prev = _context.next) {case 0:commit = _ref.commit, state = _ref.state;
-              Object.keys(params).forEach(function (item) {
-                commit(item, params[item]);
-              });case 2:case "end":return _context.stop();}}}, _callee);}))();
-  },
-  // 清除用户信息
-  clearState: function clearState(_ref2, params) {return _asyncToGenerator( /*#__PURE__*/_regenerator.default.mark(function _callee2() {var commit, state;return _regenerator.default.wrap(function _callee2$(_context2) {while (1) {switch (_context2.prev = _context2.next) {case 0:commit = _ref2.commit, state = _ref2.state;
-              commit(Types.SET_X_TOKEN, null);
-              commit(Types.SET_USER_INFO, null);
-              commit(Types.SET_GRAY_MAP, null);
-              commit(Types.SET_MOBILE, null);
-              commit(Types.SET_SESSION_KEY, null);
-              commit(Types.SET_OPEN_ID, null);
-              commit(Types.SET_UNION_ID, null);
-              commit(Types.SET_USER_LAST_PRINTER, null);
-              commit(Types.SET_CONNECTED_PRINTER, null);
-              commit(Types.SET_USER_NAME, null);
-              commit(Types.SET_USER_ID, null);
-              commit(Types.SET_BIND_SHOP_SWITCH, null);
-              commit(Types.SET_KEEP_ALIVED, null);
-              commit(Types.SET_SKIN_DATA, null);case 15:case "end":return _context2.stop();}}}, _callee2);}))();
-  } };
-
-var mutations = (_mutations = {}, _defineProperty(_mutations,
-Types.SET_PRINT_TEMPLATE, function (state, params) {
-  state.printTemplate = params;
-}), _defineProperty(_mutations,
-Types.SET_X_TOKEN, function (state, params) {
-  state.xToken = params;
-}), _defineProperty(_mutations,
-Types.SET_USER_INFO, function (state, params) {
-  state.userInfo = params;
-}), _defineProperty(_mutations,
-Types.SET_GRAY_MAP, function (state, params) {
-  state.grayMap = params;
-}), _defineProperty(_mutations,
-Types.SET_MOBILE, function (state, params) {
-  state.mobile = params;
-}), _defineProperty(_mutations,
-Types.SET_SESSION_KEY, function (state, params) {
-  state.sessionKey = params;
-}), _defineProperty(_mutations,
-Types.SET_OPEN_ID, function (state, params) {
-  state.openID = params;
-}), _defineProperty(_mutations,
-Types.SET_UNION_ID, function (state, params) {
-  state.unionID = params;
-}), _defineProperty(_mutations,
-Types.SET_USER_LAST_PRINTER, function (state, params) {
-  state.userLastPrinter = params;
-}), _defineProperty(_mutations,
-Types.SET_CONNECTED_PRINTER, function (state, params) {
-  state.connectedPrinter = params;
-}), _defineProperty(_mutations,
-Types.SET_USER_NAME, function (state, params) {
-  state.userName = params;
-}), _defineProperty(_mutations,
-Types.SET_USER_ID, function (state, params) {
-  state.userId = params;
-}), _defineProperty(_mutations,
-Types.SET_BIND_SHOP_SWITCH, function (state, params) {
-  state.bindShopSwitch = params;
-}), _defineProperty(_mutations,
-Types.SET_KEEP_ALIVED, function (state, params) {
-  state.keepAlived = params;
-}), _defineProperty(_mutations,
-Types.SET_SKIN_DATA, function (state, params) {
-  state.set_skin_data = params;
-}), _mutations);var _default =
-
-{
-  state: state,
-  actions: actions,
-  mutations: mutations,
-  getters: getters };exports.default = _default;
-/* WEBPACK VAR INJECTION */}.call(this, __webpack_require__(/*! ./node_modules/@dcloudio/uni-mp-weixin/dist/index.js */ 1)["default"]))
-
-/***/ }),
-
 /***/ 22:
-/*!*************************************************************************!*\
-  !*** D:/courierHouse/管家小程序/keeping-mini-uniapp/constants/storageKey.js ***!
-  \*************************************************************************/
-/*! no static exports found */
-/***/ (function(module, exports, __webpack_require__) {
-
-"use strict";
-Object.defineProperty(exports, "__esModule", { value: true });exports.default = void 0;var _default = {
-  // 皮肤数据
-  SKIN_DATA: 'skinData' };exports.default = _default;
-
-/***/ }),
-
-/***/ 23:
-/*!***********************************************************************!*\
-  !*** D:/courierHouse/管家小程序/keeping-mini-uniapp/config/defaultSkin.js ***!
-  \***********************************************************************/
-/*! no static exports found */
-/***/ (function(module, exports, __webpack_require__) {
-
-"use strict";
-/* WEBPACK VAR INJECTION */(function(uni) {Object.defineProperty(exports, "__esModule", { value: true });exports.getClientTitleBarInfo = getClientTitleBarInfo;exports.defaultSkinData = exports.clientTitleBarInfo = void 0;function getClientTitleBarInfo() {
-  try {
-    var info = uni.getSystemInfoSync();
-    var rpxRatio = 750 / info.windowWidth;
-    var statusBarHeight = parseInt(info.statusBarHeight * rpxRatio);
-    var titleBarHeight = parseInt(44 * rpxRatio);
-    var totalBarHeight = titleBarHeight + statusBarHeight;
-    return {
-      totalBarHeight: totalBarHeight,
-      statusBarHeight: statusBarHeight,
-      titleBarHeight: titleBarHeight };
-
-  } catch (err) {
-    return {
-      totalBarHeight: 128,
-      statusBarHeight: 40,
-      titleBarHeight: 88 };
-
-  }
-}
-
-var clientTitleBarInfo = getClientTitleBarInfo();exports.clientTitleBarInfo = clientTitleBarInfo;
-
-var defaultSkinData = {
-  name: '',
-  channel: '101,102',
-  startTime: '',
-  endTime: '',
-  whiteList: '', // 白名单
-  titleBarInfo: clientTitleBarInfo
-  // detail: {}
-};exports.defaultSkinData = defaultSkinData;
-/* WEBPACK VAR INJECTION */}.call(this, __webpack_require__(/*! ./node_modules/@dcloudio/uni-mp-weixin/dist/index.js */ 1)["default"]))
-
-/***/ }),
-
-/***/ 24:
-/*!***************************************************************!*\
-  !*** D:/courierHouse/管家小程序/keeping-mini-uniapp/utils/menu.js ***!
-  \***************************************************************/
-/*! no static exports found */
-/***/ (function(module, exports, __webpack_require__) {
-
-"use strict";
-Object.defineProperty(exports, "__esModule", { value: true });exports.formatName = formatName;exports.menuList = void 0;var menuList = [{
-  url: 'pages/index/index',
-  name: '首页' },
-{
-  url: 'pages/index/page/banner/banner',
-  name: '协议寄件操作指南' },
-{
-  url: 'pages/printing/printing',
-  name: '待打印' },
-{
-  url: 'pages/index/page/h5view/h5view',
-  name: 'h5页面' },
-{
-  url: 'pages/printed/printed',
-  name: '已打印' },
-{
-  url: 'pages/center/center',
-  name: '我的' },
-{
-  url: 'pages/order/order',
-  name: '首页/快件跟踪/我的快递' },
-{
-  url: 'pages/printingDetail/printingDetail',
-  name: '待打印/订单详情' },
-{
-  url: 'pages/printedDetail/printedDetail',
-  name: '已打印/订单详情' },
-{
-  url: 'pages/userInfo/userInfo',
-  name: '我的/个人信息' },
-{
-  url: 'pages/realName/realName',
-  name: '我的/实名认证' },
-{
-  url: 'pages/realName/doc/doc',
-  name: '《隐私政策协议》' },
-{
-  url: 'pages/authorization/authorization',
-  name: '登录' },
-{
-  url: 'pages/bindPhone/bindPhone',
-  name: '手机号登录' },
-{
-  url: 'pages/staffDetail/staffDetail',
-  name: '首页/协议快递员/协议快递员详情' },
-{
-  url: 'pages/common/edit/edit',
-  name: '首页/快件跟踪/订单编辑' },
-{
-  url: 'pages/common/orderDetail/orderDetail',
-  name: '首页/快件跟踪/订单详情' },
-{
-  url: 'pages/common/tracks/track',
-  name: '物流详情' },
-{
-  url: 'pages/addressAnalysis/addressAnalysis',
-  name: '新增-编辑地址/批量识别地址' },
-{
-  url: 'pages/analysisCheck/analysisCheck',
-  name: '核对地址' },
-{
-  url: 'pages/feedback/feedback',
-  name: '我的/求助反馈' },
-{
-  url: 'pages/switchMobile/switchMobile',
-  name: '我的/个人信息/更换手机号' },
-{
-  url: 'pages/switchAccount/switchAccount',
-  name: '我的/切换账号' },
-{
-  url: 'pages/applyResult/applyResult',
-  name: '申请协议关系' },
-{
-  url: 'pages/components/editExpress/editExpress',
-  name: '待打印/编辑快递' },
-{
-  url: 'pages/components/photoUpdate/photoUpdate',
-  name: '图片解析' },
-{
-  url: 'pages/orderRecord/index',
-  name: '打印/打印结果' },
-{
-  url: 'pages/index/page/serverStatus/serverStatus',
-  name: '服务动态' },
-{
-  url: 'pages/index/page/scanPrompt/scanPrompt',
-  name: '扫一扫介绍' },
-{
-  url: 'pages/reminder-settings/reminder-settings',
-  name: '我的/提醒设置' },
-{
-  url: 'pages/submitResult/index',
-  name: '订单提交成功落地页' },
-{
-  url: 'pages/agreement-price/index',
-  name: '首页/账单管理/账单管理协议价格表' },
-{
-  url: 'pages/guide/bill-management/index',
-  name: '首页/账单管理' },
-{
-  url: 'pages/guide/change-info/index',
-  name: '首页/改收件信息' },
-{
-  url: 'pages/guide/express-return/index',
-  name: '首页/快递退回' },
-{
-  url: 'pages/guide/my-promble/index',
-  name: '首页/我的问题件' },
-{
-  url: 'pages/remind-courier/remind-courier',
-  name: '首页/账单管理' },
-{
-  url: 'pagesPackage/sendBack/index',
-  name: '首页/一键退回' },
-{
-  url: 'pagesPackage/auditingDetail/auditingDetail',
-  name: '首页/协议快递员/审核详情' },
-{
-  url: 'pagesPackage/sendAddressBook/sendAddressBook',
-  name: '我的（下单）/寄件人地址簿' },
-{
-  url: 'pagesPackage/receiveAddressBook/receiveAddressBook',
-  name: '我的（下单）/收件人地址簿' },
-{
-  url: 'pagesPackage/bill-detail/bill-detail',
-  name: '首页/账单详情' },
-{
-  url: 'pagesPackage/abnormal/abnormalSettings',
-  name: '首页/快件跟踪/自定义异常配置' },
-{
-  url: 'pagesPackage/stopAddress/ztoStopAddress',
-  name: '首页/停发查询/中通停发信息' },
-{
-  url: 'pagesPackage/stopAddress/stopAddress',
-  name: '首页/停发查询/停发地址' },
-{
-  url: 'pagesPackage/setSendCode/page/setSendCodeManage/setSendCodeManage',
-  name: '我的/寄件码管理' },
-{
-  url: 'pagesPackage/setSendCode/setSendCode',
-  name: '我的/寄件码' },
-{
-  url: 'pagesPackage/setSendCode/page/setSendCodeHelp/setSendCodeHelp',
-  name: '我的/寄件码/寄件码帮助' },
-{
-  url: 'pagesPackage/staffList/staffList',
-  name: '首页/协议快递员' },
-{
-  url: 'pagesPackage/shopOrder/shopOrder',
-  name: '首页/快件跟踪' },
-{
-  url: 'pagesPackage/problem-detail/index',
-  name: '首页/我的问题件/问题件详情' },
-{
-  url: 'pagesPackage/my-problem/index',
-  name: '首页/我的问题件' },
-{
-  url: 'pagesPackage/abnormal/abnormal',
-  name: '首页/快件跟踪/异常快递' },
-{
-  url: 'pagesPackage/bill-management/bill-management',
-  name: '首页/账单管理' },
-{
-  url: 'pagesPackage/invitationPlaceOrder/index',
-  name: '首页/邀请下单' },
-{
-  url: 'pagesPackage/orderToBus/page/submitSuccess/submitSuccess',
-  name: '我的/扫寄件码/下单结果页' },
-{
-  url: 'pagesPackage/orderToBus/orderToBus',
-  name: '我的/扫寄件码/下单给他' },
-{
-  url: 'pagesPackage/fixReceive/index',
-  name: '首页/改收件信息' },
-{
-  url: 'pagesPackage/applyAgreement/doc/doc',
-  name: '《中通电子面单服务协议》' },
-{
-  url: 'pagesPackage/applyAgreement/applyAgreement',
-  name: '申请协议关系' },
-{
-  url: 'pagesPackage/editTemplate/editTemplate',
-  name: '首页/面单模板/编辑模版' },
-{
-  url: 'pagesPackage/sheetTemplate/sheetTemplate',
-  name: '首页/面单模板' },
-{
-  url: 'pagesPackage/queryCode/queryCode',
-  name: '我的/查件码' },
-{
-  url: 'pagesPackage/orderWay/index',
-  name: '物流详情' },
-{
-  url: 'pagesPackage/phoneSearch/index',
-  name: '首页/查快递' },
-{
-  url: 'pagesPackage/queryOrderNum/queryOrderNum',
-  name: '首页/快递单号查询' },
-{
-  url: 'pagesPackage/privacyPolicy/privacyPolicy',
-  name: '《隐私政策协议》' },
-{
-  url: 'pagesPackage/newAddress/newAddress',
-  name: '新增/编辑地址' },
-{
-  url: 'pagesPackage/newOrder/newOrder',
-  name: '首页/寄快递' },
-{
-  url: 'pagesPackage/wechatSalesmen/pages/myGoods/myGoods',
-  name: '我的/我的商品' },
-{
-  url: 'pagesPackage/wechatSalesmen/pages/editOrAddGoods/editOrAddGoods',
-  name: '新增/编辑商品' },
-{
-  url: 'pagesPackage/wechatSalesmen/pages/shareOrder/shareOrder',
-  name: '我的小店/分享下单' },
-{
-  url: 'pagesPackage/wechatSalesmen/pages/orderSuccess/orderSuccess',
-  name: '首页/邀请下单结果页' },
-{
-  url: 'pagesPackage/wechatSalesmen/pages/viewShare/viewShare',
-  name: '首页/邀请下单/下单' },
-{
-  url: 'pagesPackage/agentModel/agent/agent',
-  name: '我的/我的代理/代理管理' },
-{
-  url: 'pagesPackage/agentModel/agentDetail/agentDetail',
-  name: '我的/我的代理/代理详情' },
-{
-  url: 'pagesPackage/agentModel/supplierDetail/supplierDetail',
-  name: '我的/我的代理/供货商管理/供货商详情' },
-{
-  url: 'pagesPackage/agentModel/userInfo/userInfo',
-  name: '我的/申请人详情' },
-{
-  url: 'pagesPackage/agentModel/mySupplier/mySupplier',
-  name: '我的/我的代理/供货商管理' },
-{
-  url: 'pagesPackage/agentModel/invitationAgent/invitationAgent',
-  name: '我的/我的代理/代理邀请' },
-{
-  url: 'pagesPackage/agentModel/applyAgent/applyAgent',
-  name: '申请代理' },
-{
-  url: 'pagesPackage/center/page/shareFaceAccount/shareFaceAccount',
-  name: '我的/电子面单/共享账号管理' },
-{
-  url: 'pagesPackage/center/page/eFaceUseList/eFaceUseList',
-  name: '我的/电子面单/共享账号管理/面单使用记录' },
-{
-  url: 'pagesPackage/center/page/eFaceUseDetail/eFaceUseDetail',
-  name: '我的/电子面单/共享账号管理/面单使用详情' },
-{
-  url: 'pagesPackage/center/page/addPrinter/configInstructions/configInstructions',
-  name: '我的/打印机管理/连接帮助/配置说明' },
-{
-  url: 'pagesPackage/center/page/addShop/addShop',
-  name: '我的/绑定电商/添加电商店铺' },
-{
-  url: 'pagesPackage/center/page/printerManagement/printerManagement',
-  name: '我的/打印机管理' },
-{
-  url: 'pagesPackage/center/page/cloud/cloudPrinterInstructions',
-  name: '我的/打印机管理/中通快递管家说明' },
-{
-  url: 'pagesPackage/center/page/addPrinter/addPrinter',
-  name: '我的/打印机管理/添加蓝牙打印机' },
-{
-  url: 'pagesPackage/center/page/shopMange/shopMange',
-  name: '我的/绑定电商' },
-{
-  url: 'pagesPackage/center/page/eFaceAccount/eFaceAccount',
-  name: '我的/电子面单' },
-{
-  url: 'pagesPackage/center/page/identity/identity',
-  name: '我的/个人信息/我的身份' },
-{
-  url: 'pagesPackage/center/page/eFace/eFace',
-  name: '我的/电子面单/绑定电子面单' },
-{
-  url: 'pagesPackage/center/page/printerSetting/printerSetting',
-  name: '我的/打印机管理/打印机设置' },
-{
-  url: 'pagesPackage/center/page/bugSheetHistory/bugSheetHistory',
-  name: '我的/面单充值/购买面单/充值记录' },
-{
-  url: 'pagesPackage/center/page/buySheet/buySheet',
-  name: '我的/面单充值/购买面单' },
-{
-  url: 'pagesPackage/center/page/connectedHelp/connectedHelp',
-  name: '我的/打印机管理/连接帮助' }];exports.menuList = menuList;
-
-function formatName(url) {
-  if (!url) return '';
-  var menu = menuList.filter(function (item) {return item.url === url;});
-  if (menu.length > 0) {
-    return menu[0].name;
-  }
-  return '';
-}
-
-/***/ }),
-
-/***/ 25:
 /*!*********************************************************************!*\
   !*** D:/courierHouse/管家小程序/keeping-mini-uniapp/utils/mtj-wx-sdk.js ***!
   \*********************************************************************/
@@ -13449,7 +12384,7 @@ var mtjwxsdk = function (e) {
     }(wx);
 
     try {
-      e = __webpack_require__(/*! ./mtj-wx-sdk.config */ 26);
+      e = __webpack_require__(/*! ./mtj-wx-sdk.config */ 23);
     } catch (e) {
       return void console.error('请把mtj-wx-sdk.config.js文件拷贝到utils目录中');
     }
@@ -13895,7 +12830,7 @@ var mtjwxsdk = function (e) {
 
 /***/ }),
 
-/***/ 26:
+/***/ 23:
 /*!****************************************************************************!*\
   !*** D:/courierHouse/管家小程序/keeping-mini-uniapp/utils/mtj-wx-sdk.config.js ***!
   \****************************************************************************/
@@ -13926,7 +12861,7 @@ module.exports = {
 
 /***/ }),
 
-/***/ 27:
+/***/ 24:
 /*!***************************************************************************!*\
   !*** D:/courierHouse/管家小程序/keeping-mini-uniapp/utils/tingyun-mp-agent.js ***!
   \***************************************************************************/
@@ -15309,471 +14244,7 @@ module.exports = Qe;
 
 /***/ }),
 
-/***/ 3:
-/*!*************************************************************!*\
-  !*** ./node_modules/@dcloudio/uni-i18n/dist/uni-i18n.es.js ***!
-  \*************************************************************/
-/*! no static exports found */
-/***/ (function(module, exports, __webpack_require__) {
-
-"use strict";
-/* WEBPACK VAR INJECTION */(function(uni, global) {Object.defineProperty(exports, "__esModule", { value: true });exports.compileI18nJsonStr = compileI18nJsonStr;exports.hasI18nJson = hasI18nJson;exports.initVueI18n = initVueI18n;exports.isI18nStr = isI18nStr;exports.normalizeLocale = normalizeLocale;exports.parseI18nJson = parseI18nJson;exports.resolveLocale = resolveLocale;exports.isString = exports.LOCALE_ZH_HANT = exports.LOCALE_ZH_HANS = exports.LOCALE_FR = exports.LOCALE_ES = exports.LOCALE_EN = exports.I18n = exports.Formatter = void 0;function _slicedToArray(arr, i) {return _arrayWithHoles(arr) || _iterableToArrayLimit(arr, i) || _unsupportedIterableToArray(arr, i) || _nonIterableRest();}function _nonIterableRest() {throw new TypeError("Invalid attempt to destructure non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method.");}function _unsupportedIterableToArray(o, minLen) {if (!o) return;if (typeof o === "string") return _arrayLikeToArray(o, minLen);var n = Object.prototype.toString.call(o).slice(8, -1);if (n === "Object" && o.constructor) n = o.constructor.name;if (n === "Map" || n === "Set") return Array.from(o);if (n === "Arguments" || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(n)) return _arrayLikeToArray(o, minLen);}function _arrayLikeToArray(arr, len) {if (len == null || len > arr.length) len = arr.length;for (var i = 0, arr2 = new Array(len); i < len; i++) {arr2[i] = arr[i];}return arr2;}function _iterableToArrayLimit(arr, i) {if (typeof Symbol === "undefined" || !(Symbol.iterator in Object(arr))) return;var _arr = [];var _n = true;var _d = false;var _e = undefined;try {for (var _i = arr[Symbol.iterator](), _s; !(_n = (_s = _i.next()).done); _n = true) {_arr.push(_s.value);if (i && _arr.length === i) break;}} catch (err) {_d = true;_e = err;} finally {try {if (!_n && _i["return"] != null) _i["return"]();} finally {if (_d) throw _e;}}return _arr;}function _arrayWithHoles(arr) {if (Array.isArray(arr)) return arr;}function _classCallCheck(instance, Constructor) {if (!(instance instanceof Constructor)) {throw new TypeError("Cannot call a class as a function");}}function _defineProperties(target, props) {for (var i = 0; i < props.length; i++) {var descriptor = props[i];descriptor.enumerable = descriptor.enumerable || false;descriptor.configurable = true;if ("value" in descriptor) descriptor.writable = true;Object.defineProperty(target, descriptor.key, descriptor);}}function _createClass(Constructor, protoProps, staticProps) {if (protoProps) _defineProperties(Constructor.prototype, protoProps);if (staticProps) _defineProperties(Constructor, staticProps);return Constructor;}var isArray = Array.isArray;
-var isObject = function isObject(val) {return val !== null && typeof val === 'object';};
-var defaultDelimiters = ['{', '}'];var
-BaseFormatter = /*#__PURE__*/function () {
-  function BaseFormatter() {_classCallCheck(this, BaseFormatter);
-    this._caches = Object.create(null);
-  }_createClass(BaseFormatter, [{ key: "interpolate", value: function interpolate(
-    message, values) {var delimiters = arguments.length > 2 && arguments[2] !== undefined ? arguments[2] : defaultDelimiters;
-      if (!values) {
-        return [message];
-      }
-      var tokens = this._caches[message];
-      if (!tokens) {
-        tokens = parse(message, delimiters);
-        this._caches[message] = tokens;
-      }
-      return compile(tokens, values);
-    } }]);return BaseFormatter;}();exports.Formatter = BaseFormatter;
-
-var RE_TOKEN_LIST_VALUE = /^(?:\d)+/;
-var RE_TOKEN_NAMED_VALUE = /^(?:\w)+/;
-function parse(format, _ref) {var _ref2 = _slicedToArray(_ref, 2),startDelimiter = _ref2[0],endDelimiter = _ref2[1];
-  var tokens = [];
-  var position = 0;
-  var text = '';
-  while (position < format.length) {
-    var char = format[position++];
-    if (char === startDelimiter) {
-      if (text) {
-        tokens.push({ type: 'text', value: text });
-      }
-      text = '';
-      var sub = '';
-      char = format[position++];
-      while (char !== undefined && char !== endDelimiter) {
-        sub += char;
-        char = format[position++];
-      }
-      var isClosed = char === endDelimiter;
-      var type = RE_TOKEN_LIST_VALUE.test(sub) ?
-      'list' :
-      isClosed && RE_TOKEN_NAMED_VALUE.test(sub) ?
-      'named' :
-      'unknown';
-      tokens.push({ value: sub, type: type });
-    }
-    //  else if (char === '%') {
-    //   // when found rails i18n syntax, skip text capture
-    //   if (format[position] !== '{') {
-    //     text += char
-    //   }
-    // }
-    else {
-        text += char;
-      }
-  }
-  text && tokens.push({ type: 'text', value: text });
-  return tokens;
-}
-function compile(tokens, values) {
-  var compiled = [];
-  var index = 0;
-  var mode = isArray(values) ?
-  'list' :
-  isObject(values) ?
-  'named' :
-  'unknown';
-  if (mode === 'unknown') {
-    return compiled;
-  }
-  while (index < tokens.length) {
-    var token = tokens[index];
-    switch (token.type) {
-      case 'text':
-        compiled.push(token.value);
-        break;
-      case 'list':
-        compiled.push(values[parseInt(token.value, 10)]);
-        break;
-      case 'named':
-        if (mode === 'named') {
-          compiled.push(values[token.value]);
-        } else
-        {
-          if (true) {
-            console.warn("Type of token '".concat(token.type, "' and format of value '").concat(mode, "' don't match!"));
-          }
-        }
-        break;
-      case 'unknown':
-        if (true) {
-          console.warn("Detect 'unknown' type of token!");
-        }
-        break;}
-
-    index++;
-  }
-  return compiled;
-}
-
-var LOCALE_ZH_HANS = 'zh-Hans';exports.LOCALE_ZH_HANS = LOCALE_ZH_HANS;
-var LOCALE_ZH_HANT = 'zh-Hant';exports.LOCALE_ZH_HANT = LOCALE_ZH_HANT;
-var LOCALE_EN = 'en';exports.LOCALE_EN = LOCALE_EN;
-var LOCALE_FR = 'fr';exports.LOCALE_FR = LOCALE_FR;
-var LOCALE_ES = 'es';exports.LOCALE_ES = LOCALE_ES;
-var hasOwnProperty = Object.prototype.hasOwnProperty;
-var hasOwn = function hasOwn(val, key) {return hasOwnProperty.call(val, key);};
-var defaultFormatter = new BaseFormatter();
-function include(str, parts) {
-  return !!parts.find(function (part) {return str.indexOf(part) !== -1;});
-}
-function startsWith(str, parts) {
-  return parts.find(function (part) {return str.indexOf(part) === 0;});
-}
-function normalizeLocale(locale, messages) {
-  if (!locale) {
-    return;
-  }
-  locale = locale.trim().replace(/_/g, '-');
-  if (messages && messages[locale]) {
-    return locale;
-  }
-  locale = locale.toLowerCase();
-  if (locale.indexOf('zh') === 0) {
-    if (locale.indexOf('-hans') > -1) {
-      return LOCALE_ZH_HANS;
-    }
-    if (locale.indexOf('-hant') > -1) {
-      return LOCALE_ZH_HANT;
-    }
-    if (include(locale, ['-tw', '-hk', '-mo', '-cht'])) {
-      return LOCALE_ZH_HANT;
-    }
-    return LOCALE_ZH_HANS;
-  }
-  var lang = startsWith(locale, [LOCALE_EN, LOCALE_FR, LOCALE_ES]);
-  if (lang) {
-    return lang;
-  }
-}var
-I18n = /*#__PURE__*/function () {
-  function I18n(_ref3) {var locale = _ref3.locale,fallbackLocale = _ref3.fallbackLocale,messages = _ref3.messages,watcher = _ref3.watcher,formater = _ref3.formater;_classCallCheck(this, I18n);
-    this.locale = LOCALE_EN;
-    this.fallbackLocale = LOCALE_EN;
-    this.message = {};
-    this.messages = {};
-    this.watchers = [];
-    if (fallbackLocale) {
-      this.fallbackLocale = fallbackLocale;
-    }
-    this.formater = formater || defaultFormatter;
-    this.messages = messages || {};
-    this.setLocale(locale || LOCALE_EN);
-    if (watcher) {
-      this.watchLocale(watcher);
-    }
-  }_createClass(I18n, [{ key: "setLocale", value: function setLocale(
-    locale) {var _this = this;
-      var oldLocale = this.locale;
-      this.locale = normalizeLocale(locale, this.messages) || this.fallbackLocale;
-      if (!this.messages[this.locale]) {
-        // 可能初始化时不存在
-        this.messages[this.locale] = {};
-      }
-      this.message = this.messages[this.locale];
-      // 仅发生变化时，通知
-      if (oldLocale !== this.locale) {
-        this.watchers.forEach(function (watcher) {
-          watcher(_this.locale, oldLocale);
-        });
-      }
-    } }, { key: "getLocale", value: function getLocale()
-    {
-      return this.locale;
-    } }, { key: "watchLocale", value: function watchLocale(
-    fn) {var _this2 = this;
-      var index = this.watchers.push(fn) - 1;
-      return function () {
-        _this2.watchers.splice(index, 1);
-      };
-    } }, { key: "add", value: function add(
-    locale, message) {var override = arguments.length > 2 && arguments[2] !== undefined ? arguments[2] : true;
-      var curMessages = this.messages[locale];
-      if (curMessages) {
-        if (override) {
-          Object.assign(curMessages, message);
-        } else
-        {
-          Object.keys(message).forEach(function (key) {
-            if (!hasOwn(curMessages, key)) {
-              curMessages[key] = message[key];
-            }
-          });
-        }
-      } else
-      {
-        this.messages[locale] = message;
-      }
-    } }, { key: "f", value: function f(
-    message, values, delimiters) {
-      return this.formater.interpolate(message, values, delimiters).join('');
-    } }, { key: "t", value: function t(
-    key, locale, values) {
-      var message = this.message;
-      if (typeof locale === 'string') {
-        locale = normalizeLocale(locale, this.messages);
-        locale && (message = this.messages[locale]);
-      } else
-      {
-        values = locale;
-      }
-      if (!hasOwn(message, key)) {
-        console.warn("Cannot translate the value of keypath ".concat(key, ". Use the value of keypath as default."));
-        return key;
-      }
-      return this.formater.interpolate(message[key], values).join('');
-    } }]);return I18n;}();exports.I18n = I18n;
-
-
-function watchAppLocale(appVm, i18n) {
-  // 需要保证 watch 的触发在组件渲染之前
-  if (appVm.$watchLocale) {
-    // vue2
-    appVm.$watchLocale(function (newLocale) {
-      i18n.setLocale(newLocale);
-    });
-  } else
-  {
-    appVm.$watch(function () {return appVm.$locale;}, function (newLocale) {
-      i18n.setLocale(newLocale);
-    });
-  }
-}
-function getDefaultLocale() {
-  if (typeof uni !== 'undefined' && uni.getLocale) {
-    return uni.getLocale();
-  }
-  // 小程序平台，uni 和 uni-i18n 互相引用，导致访问不到 uni，故在 global 上挂了 getLocale
-  if (typeof global !== 'undefined' && global.getLocale) {
-    return global.getLocale();
-  }
-  return LOCALE_EN;
-}
-function initVueI18n(locale) {var messages = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : {};var fallbackLocale = arguments.length > 2 ? arguments[2] : undefined;var watcher = arguments.length > 3 ? arguments[3] : undefined;
-  // 兼容旧版本入参
-  if (typeof locale !== 'string') {var _ref4 =
-    [
-    messages,
-    locale];locale = _ref4[0];messages = _ref4[1];
-
-  }
-  if (typeof locale !== 'string') {
-    // 因为小程序平台，uni-i18n 和 uni 互相引用，导致此时访问 uni 时，为 undefined
-    locale = getDefaultLocale();
-  }
-  if (typeof fallbackLocale !== 'string') {
-    fallbackLocale =
-    typeof __uniConfig !== 'undefined' && __uniConfig.fallbackLocale ||
-    LOCALE_EN;
-  }
-  var i18n = new I18n({
-    locale: locale,
-    fallbackLocale: fallbackLocale,
-    messages: messages,
-    watcher: watcher });
-
-  var _t = function t(key, values) {
-    if (typeof getApp !== 'function') {
-      // app view
-      /* eslint-disable no-func-assign */
-      _t = function t(key, values) {
-        return i18n.t(key, values);
-      };
-    } else
-    {
-      var isWatchedAppLocale = false;
-      _t = function t(key, values) {
-        var appVm = getApp().$vm;
-        // 可能$vm还不存在，比如在支付宝小程序中，组件定义较早，在props的default里使用了t()函数（如uni-goods-nav），此时app还未初始化
-        // options: {
-        // 	type: Array,
-        // 	default () {
-        // 		return [{
-        // 			icon: 'shop',
-        // 			text: t("uni-goods-nav.options.shop"),
-        // 		}, {
-        // 			icon: 'cart',
-        // 			text: t("uni-goods-nav.options.cart")
-        // 		}]
-        // 	}
-        // },
-        if (appVm) {
-          // 触发响应式
-          appVm.$locale;
-          if (!isWatchedAppLocale) {
-            isWatchedAppLocale = true;
-            watchAppLocale(appVm, i18n);
-          }
-        }
-        return i18n.t(key, values);
-      };
-    }
-    return _t(key, values);
-  };
-  return {
-    i18n: i18n,
-    f: function f(message, values, delimiters) {
-      return i18n.f(message, values, delimiters);
-    },
-    t: function t(key, values) {
-      return _t(key, values);
-    },
-    add: function add(locale, message) {var override = arguments.length > 2 && arguments[2] !== undefined ? arguments[2] : true;
-      return i18n.add(locale, message, override);
-    },
-    watch: function watch(fn) {
-      return i18n.watchLocale(fn);
-    },
-    getLocale: function getLocale() {
-      return i18n.getLocale();
-    },
-    setLocale: function setLocale(newLocale) {
-      return i18n.setLocale(newLocale);
-    } };
-
-}
-
-var isString = function isString(val) {return typeof val === 'string';};exports.isString = isString;
-var formater;
-function hasI18nJson(jsonObj, delimiters) {
-  if (!formater) {
-    formater = new BaseFormatter();
-  }
-  return walkJsonObj(jsonObj, function (jsonObj, key) {
-    var value = jsonObj[key];
-    if (isString(value)) {
-      if (isI18nStr(value, delimiters)) {
-        return true;
-      }
-    } else
-    {
-      return hasI18nJson(value, delimiters);
-    }
-  });
-}
-function parseI18nJson(jsonObj, values, delimiters) {
-  if (!formater) {
-    formater = new BaseFormatter();
-  }
-  walkJsonObj(jsonObj, function (jsonObj, key) {
-    var value = jsonObj[key];
-    if (isString(value)) {
-      if (isI18nStr(value, delimiters)) {
-        jsonObj[key] = compileStr(value, values, delimiters);
-      }
-    } else
-    {
-      parseI18nJson(value, values, delimiters);
-    }
-  });
-  return jsonObj;
-}
-function compileI18nJsonStr(jsonStr, _ref5) {var locale = _ref5.locale,locales = _ref5.locales,delimiters = _ref5.delimiters;
-  if (!isI18nStr(jsonStr, delimiters)) {
-    return jsonStr;
-  }
-  if (!formater) {
-    formater = new BaseFormatter();
-  }
-  var localeValues = [];
-  Object.keys(locales).forEach(function (name) {
-    if (name !== locale) {
-      localeValues.push({
-        locale: name,
-        values: locales[name] });
-
-    }
-  });
-  localeValues.unshift({ locale: locale, values: locales[locale] });
-  try {
-    return JSON.stringify(compileJsonObj(JSON.parse(jsonStr), localeValues, delimiters), null, 2);
-  }
-  catch (e) {}
-  return jsonStr;
-}
-function isI18nStr(value, delimiters) {
-  return value.indexOf(delimiters[0]) > -1;
-}
-function compileStr(value, values, delimiters) {
-  return formater.interpolate(value, values, delimiters).join('');
-}
-function compileValue(jsonObj, key, localeValues, delimiters) {
-  var value = jsonObj[key];
-  if (isString(value)) {
-    // 存在国际化
-    if (isI18nStr(value, delimiters)) {
-      jsonObj[key] = compileStr(value, localeValues[0].values, delimiters);
-      if (localeValues.length > 1) {
-        // 格式化国际化语言
-        var valueLocales = jsonObj[key + 'Locales'] = {};
-        localeValues.forEach(function (localValue) {
-          valueLocales[localValue.locale] = compileStr(value, localValue.values, delimiters);
-        });
-      }
-    }
-  } else
-  {
-    compileJsonObj(value, localeValues, delimiters);
-  }
-}
-function compileJsonObj(jsonObj, localeValues, delimiters) {
-  walkJsonObj(jsonObj, function (jsonObj, key) {
-    compileValue(jsonObj, key, localeValues, delimiters);
-  });
-  return jsonObj;
-}
-function walkJsonObj(jsonObj, walk) {
-  if (isArray(jsonObj)) {
-    for (var i = 0; i < jsonObj.length; i++) {
-      if (walk(jsonObj, i)) {
-        return true;
-      }
-    }
-  } else
-  if (isObject(jsonObj)) {
-    for (var key in jsonObj) {
-      if (walk(jsonObj, key)) {
-        return true;
-      }
-    }
-  }
-  return false;
-}
-
-function resolveLocale(locales) {
-  return function (locale) {
-    if (!locale) {
-      return locale;
-    }
-    locale = normalizeLocale(locale) || locale;
-    return resolveLocaleChain(locale).find(function (locale) {return locales.indexOf(locale) > -1;});
-  };
-}
-function resolveLocaleChain(locale) {
-  var chain = [];
-  var tokens = locale.split('-');
-  while (tokens.length) {
-    chain.push(tokens.join('-'));
-    tokens.pop();
-  }
-  return chain;
-}
-/* WEBPACK VAR INJECTION */}.call(this, __webpack_require__(/*! ./node_modules/@dcloudio/uni-mp-weixin/dist/index.js */ 1)["default"], __webpack_require__(/*! ./../../../webpack/buildin/global.js */ 2)))
-
-/***/ }),
-
-/***/ 30:
+/***/ 27:
 /*!**********************************************************************************************************!*\
   !*** ./node_modules/@dcloudio/vue-cli-plugin-uni/packages/vue-loader/lib/runtime/componentNormalizer.js ***!
   \**********************************************************************************************************/
@@ -15902,7 +14373,7 @@ function normalizeComponent (
 
 /***/ }),
 
-/***/ 31:
+/***/ 28:
 /*!**********************************************************************!*\
   !*** D:/courierHouse/管家小程序/keeping-mini-uniapp/config/routerPath.js ***!
   \**********************************************************************/
@@ -15926,7 +14397,7 @@ exports.INVITE_ORDER_DEATIL = INVITE_ORDER_DEATIL;
 
 /***/ }),
 
-/***/ 32:
+/***/ 29:
 /*!**********************************************************************!*\
   !*** D:/courierHouse/管家小程序/keeping-mini-uniapp/polyfill/polyfill.js ***!
   \**********************************************************************/
@@ -15949,7 +14420,7 @@ exports.INVITE_ORDER_DEATIL = INVITE_ORDER_DEATIL;
  *
  * Author: 375890534@qq.com
  */
-var base64Binary = __webpack_require__(/*! ./base64Binary */ 33);
+var base64Binary = __webpack_require__(/*! ./base64Binary */ 30);
 
 /**
                                                * 获取guid
@@ -17009,7 +15480,471 @@ module.exports = {
 
 /***/ }),
 
-/***/ 33:
+/***/ 3:
+/*!*************************************************************!*\
+  !*** ./node_modules/@dcloudio/uni-i18n/dist/uni-i18n.es.js ***!
+  \*************************************************************/
+/*! no static exports found */
+/***/ (function(module, exports, __webpack_require__) {
+
+"use strict";
+/* WEBPACK VAR INJECTION */(function(uni, global) {Object.defineProperty(exports, "__esModule", { value: true });exports.compileI18nJsonStr = compileI18nJsonStr;exports.hasI18nJson = hasI18nJson;exports.initVueI18n = initVueI18n;exports.isI18nStr = isI18nStr;exports.normalizeLocale = normalizeLocale;exports.parseI18nJson = parseI18nJson;exports.resolveLocale = resolveLocale;exports.isString = exports.LOCALE_ZH_HANT = exports.LOCALE_ZH_HANS = exports.LOCALE_FR = exports.LOCALE_ES = exports.LOCALE_EN = exports.I18n = exports.Formatter = void 0;function _slicedToArray(arr, i) {return _arrayWithHoles(arr) || _iterableToArrayLimit(arr, i) || _unsupportedIterableToArray(arr, i) || _nonIterableRest();}function _nonIterableRest() {throw new TypeError("Invalid attempt to destructure non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method.");}function _unsupportedIterableToArray(o, minLen) {if (!o) return;if (typeof o === "string") return _arrayLikeToArray(o, minLen);var n = Object.prototype.toString.call(o).slice(8, -1);if (n === "Object" && o.constructor) n = o.constructor.name;if (n === "Map" || n === "Set") return Array.from(o);if (n === "Arguments" || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(n)) return _arrayLikeToArray(o, minLen);}function _arrayLikeToArray(arr, len) {if (len == null || len > arr.length) len = arr.length;for (var i = 0, arr2 = new Array(len); i < len; i++) {arr2[i] = arr[i];}return arr2;}function _iterableToArrayLimit(arr, i) {if (typeof Symbol === "undefined" || !(Symbol.iterator in Object(arr))) return;var _arr = [];var _n = true;var _d = false;var _e = undefined;try {for (var _i = arr[Symbol.iterator](), _s; !(_n = (_s = _i.next()).done); _n = true) {_arr.push(_s.value);if (i && _arr.length === i) break;}} catch (err) {_d = true;_e = err;} finally {try {if (!_n && _i["return"] != null) _i["return"]();} finally {if (_d) throw _e;}}return _arr;}function _arrayWithHoles(arr) {if (Array.isArray(arr)) return arr;}function _classCallCheck(instance, Constructor) {if (!(instance instanceof Constructor)) {throw new TypeError("Cannot call a class as a function");}}function _defineProperties(target, props) {for (var i = 0; i < props.length; i++) {var descriptor = props[i];descriptor.enumerable = descriptor.enumerable || false;descriptor.configurable = true;if ("value" in descriptor) descriptor.writable = true;Object.defineProperty(target, descriptor.key, descriptor);}}function _createClass(Constructor, protoProps, staticProps) {if (protoProps) _defineProperties(Constructor.prototype, protoProps);if (staticProps) _defineProperties(Constructor, staticProps);return Constructor;}var isArray = Array.isArray;
+var isObject = function isObject(val) {return val !== null && typeof val === 'object';};
+var defaultDelimiters = ['{', '}'];var
+BaseFormatter = /*#__PURE__*/function () {
+  function BaseFormatter() {_classCallCheck(this, BaseFormatter);
+    this._caches = Object.create(null);
+  }_createClass(BaseFormatter, [{ key: "interpolate", value: function interpolate(
+    message, values) {var delimiters = arguments.length > 2 && arguments[2] !== undefined ? arguments[2] : defaultDelimiters;
+      if (!values) {
+        return [message];
+      }
+      var tokens = this._caches[message];
+      if (!tokens) {
+        tokens = parse(message, delimiters);
+        this._caches[message] = tokens;
+      }
+      return compile(tokens, values);
+    } }]);return BaseFormatter;}();exports.Formatter = BaseFormatter;
+
+var RE_TOKEN_LIST_VALUE = /^(?:\d)+/;
+var RE_TOKEN_NAMED_VALUE = /^(?:\w)+/;
+function parse(format, _ref) {var _ref2 = _slicedToArray(_ref, 2),startDelimiter = _ref2[0],endDelimiter = _ref2[1];
+  var tokens = [];
+  var position = 0;
+  var text = '';
+  while (position < format.length) {
+    var char = format[position++];
+    if (char === startDelimiter) {
+      if (text) {
+        tokens.push({ type: 'text', value: text });
+      }
+      text = '';
+      var sub = '';
+      char = format[position++];
+      while (char !== undefined && char !== endDelimiter) {
+        sub += char;
+        char = format[position++];
+      }
+      var isClosed = char === endDelimiter;
+      var type = RE_TOKEN_LIST_VALUE.test(sub) ?
+      'list' :
+      isClosed && RE_TOKEN_NAMED_VALUE.test(sub) ?
+      'named' :
+      'unknown';
+      tokens.push({ value: sub, type: type });
+    }
+    //  else if (char === '%') {
+    //   // when found rails i18n syntax, skip text capture
+    //   if (format[position] !== '{') {
+    //     text += char
+    //   }
+    // }
+    else {
+        text += char;
+      }
+  }
+  text && tokens.push({ type: 'text', value: text });
+  return tokens;
+}
+function compile(tokens, values) {
+  var compiled = [];
+  var index = 0;
+  var mode = isArray(values) ?
+  'list' :
+  isObject(values) ?
+  'named' :
+  'unknown';
+  if (mode === 'unknown') {
+    return compiled;
+  }
+  while (index < tokens.length) {
+    var token = tokens[index];
+    switch (token.type) {
+      case 'text':
+        compiled.push(token.value);
+        break;
+      case 'list':
+        compiled.push(values[parseInt(token.value, 10)]);
+        break;
+      case 'named':
+        if (mode === 'named') {
+          compiled.push(values[token.value]);
+        } else
+        {
+          if (true) {
+            console.warn("Type of token '".concat(token.type, "' and format of value '").concat(mode, "' don't match!"));
+          }
+        }
+        break;
+      case 'unknown':
+        if (true) {
+          console.warn("Detect 'unknown' type of token!");
+        }
+        break;}
+
+    index++;
+  }
+  return compiled;
+}
+
+var LOCALE_ZH_HANS = 'zh-Hans';exports.LOCALE_ZH_HANS = LOCALE_ZH_HANS;
+var LOCALE_ZH_HANT = 'zh-Hant';exports.LOCALE_ZH_HANT = LOCALE_ZH_HANT;
+var LOCALE_EN = 'en';exports.LOCALE_EN = LOCALE_EN;
+var LOCALE_FR = 'fr';exports.LOCALE_FR = LOCALE_FR;
+var LOCALE_ES = 'es';exports.LOCALE_ES = LOCALE_ES;
+var hasOwnProperty = Object.prototype.hasOwnProperty;
+var hasOwn = function hasOwn(val, key) {return hasOwnProperty.call(val, key);};
+var defaultFormatter = new BaseFormatter();
+function include(str, parts) {
+  return !!parts.find(function (part) {return str.indexOf(part) !== -1;});
+}
+function startsWith(str, parts) {
+  return parts.find(function (part) {return str.indexOf(part) === 0;});
+}
+function normalizeLocale(locale, messages) {
+  if (!locale) {
+    return;
+  }
+  locale = locale.trim().replace(/_/g, '-');
+  if (messages && messages[locale]) {
+    return locale;
+  }
+  locale = locale.toLowerCase();
+  if (locale.indexOf('zh') === 0) {
+    if (locale.indexOf('-hans') > -1) {
+      return LOCALE_ZH_HANS;
+    }
+    if (locale.indexOf('-hant') > -1) {
+      return LOCALE_ZH_HANT;
+    }
+    if (include(locale, ['-tw', '-hk', '-mo', '-cht'])) {
+      return LOCALE_ZH_HANT;
+    }
+    return LOCALE_ZH_HANS;
+  }
+  var lang = startsWith(locale, [LOCALE_EN, LOCALE_FR, LOCALE_ES]);
+  if (lang) {
+    return lang;
+  }
+}var
+I18n = /*#__PURE__*/function () {
+  function I18n(_ref3) {var locale = _ref3.locale,fallbackLocale = _ref3.fallbackLocale,messages = _ref3.messages,watcher = _ref3.watcher,formater = _ref3.formater;_classCallCheck(this, I18n);
+    this.locale = LOCALE_EN;
+    this.fallbackLocale = LOCALE_EN;
+    this.message = {};
+    this.messages = {};
+    this.watchers = [];
+    if (fallbackLocale) {
+      this.fallbackLocale = fallbackLocale;
+    }
+    this.formater = formater || defaultFormatter;
+    this.messages = messages || {};
+    this.setLocale(locale || LOCALE_EN);
+    if (watcher) {
+      this.watchLocale(watcher);
+    }
+  }_createClass(I18n, [{ key: "setLocale", value: function setLocale(
+    locale) {var _this = this;
+      var oldLocale = this.locale;
+      this.locale = normalizeLocale(locale, this.messages) || this.fallbackLocale;
+      if (!this.messages[this.locale]) {
+        // 可能初始化时不存在
+        this.messages[this.locale] = {};
+      }
+      this.message = this.messages[this.locale];
+      // 仅发生变化时，通知
+      if (oldLocale !== this.locale) {
+        this.watchers.forEach(function (watcher) {
+          watcher(_this.locale, oldLocale);
+        });
+      }
+    } }, { key: "getLocale", value: function getLocale()
+    {
+      return this.locale;
+    } }, { key: "watchLocale", value: function watchLocale(
+    fn) {var _this2 = this;
+      var index = this.watchers.push(fn) - 1;
+      return function () {
+        _this2.watchers.splice(index, 1);
+      };
+    } }, { key: "add", value: function add(
+    locale, message) {var override = arguments.length > 2 && arguments[2] !== undefined ? arguments[2] : true;
+      var curMessages = this.messages[locale];
+      if (curMessages) {
+        if (override) {
+          Object.assign(curMessages, message);
+        } else
+        {
+          Object.keys(message).forEach(function (key) {
+            if (!hasOwn(curMessages, key)) {
+              curMessages[key] = message[key];
+            }
+          });
+        }
+      } else
+      {
+        this.messages[locale] = message;
+      }
+    } }, { key: "f", value: function f(
+    message, values, delimiters) {
+      return this.formater.interpolate(message, values, delimiters).join('');
+    } }, { key: "t", value: function t(
+    key, locale, values) {
+      var message = this.message;
+      if (typeof locale === 'string') {
+        locale = normalizeLocale(locale, this.messages);
+        locale && (message = this.messages[locale]);
+      } else
+      {
+        values = locale;
+      }
+      if (!hasOwn(message, key)) {
+        console.warn("Cannot translate the value of keypath ".concat(key, ". Use the value of keypath as default."));
+        return key;
+      }
+      return this.formater.interpolate(message[key], values).join('');
+    } }]);return I18n;}();exports.I18n = I18n;
+
+
+function watchAppLocale(appVm, i18n) {
+  // 需要保证 watch 的触发在组件渲染之前
+  if (appVm.$watchLocale) {
+    // vue2
+    appVm.$watchLocale(function (newLocale) {
+      i18n.setLocale(newLocale);
+    });
+  } else
+  {
+    appVm.$watch(function () {return appVm.$locale;}, function (newLocale) {
+      i18n.setLocale(newLocale);
+    });
+  }
+}
+function getDefaultLocale() {
+  if (typeof uni !== 'undefined' && uni.getLocale) {
+    return uni.getLocale();
+  }
+  // 小程序平台，uni 和 uni-i18n 互相引用，导致访问不到 uni，故在 global 上挂了 getLocale
+  if (typeof global !== 'undefined' && global.getLocale) {
+    return global.getLocale();
+  }
+  return LOCALE_EN;
+}
+function initVueI18n(locale) {var messages = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : {};var fallbackLocale = arguments.length > 2 ? arguments[2] : undefined;var watcher = arguments.length > 3 ? arguments[3] : undefined;
+  // 兼容旧版本入参
+  if (typeof locale !== 'string') {var _ref4 =
+    [
+    messages,
+    locale];locale = _ref4[0];messages = _ref4[1];
+
+  }
+  if (typeof locale !== 'string') {
+    // 因为小程序平台，uni-i18n 和 uni 互相引用，导致此时访问 uni 时，为 undefined
+    locale = getDefaultLocale();
+  }
+  if (typeof fallbackLocale !== 'string') {
+    fallbackLocale =
+    typeof __uniConfig !== 'undefined' && __uniConfig.fallbackLocale ||
+    LOCALE_EN;
+  }
+  var i18n = new I18n({
+    locale: locale,
+    fallbackLocale: fallbackLocale,
+    messages: messages,
+    watcher: watcher });
+
+  var _t = function t(key, values) {
+    if (typeof getApp !== 'function') {
+      // app view
+      /* eslint-disable no-func-assign */
+      _t = function t(key, values) {
+        return i18n.t(key, values);
+      };
+    } else
+    {
+      var isWatchedAppLocale = false;
+      _t = function t(key, values) {
+        var appVm = getApp().$vm;
+        // 可能$vm还不存在，比如在支付宝小程序中，组件定义较早，在props的default里使用了t()函数（如uni-goods-nav），此时app还未初始化
+        // options: {
+        // 	type: Array,
+        // 	default () {
+        // 		return [{
+        // 			icon: 'shop',
+        // 			text: t("uni-goods-nav.options.shop"),
+        // 		}, {
+        // 			icon: 'cart',
+        // 			text: t("uni-goods-nav.options.cart")
+        // 		}]
+        // 	}
+        // },
+        if (appVm) {
+          // 触发响应式
+          appVm.$locale;
+          if (!isWatchedAppLocale) {
+            isWatchedAppLocale = true;
+            watchAppLocale(appVm, i18n);
+          }
+        }
+        return i18n.t(key, values);
+      };
+    }
+    return _t(key, values);
+  };
+  return {
+    i18n: i18n,
+    f: function f(message, values, delimiters) {
+      return i18n.f(message, values, delimiters);
+    },
+    t: function t(key, values) {
+      return _t(key, values);
+    },
+    add: function add(locale, message) {var override = arguments.length > 2 && arguments[2] !== undefined ? arguments[2] : true;
+      return i18n.add(locale, message, override);
+    },
+    watch: function watch(fn) {
+      return i18n.watchLocale(fn);
+    },
+    getLocale: function getLocale() {
+      return i18n.getLocale();
+    },
+    setLocale: function setLocale(newLocale) {
+      return i18n.setLocale(newLocale);
+    } };
+
+}
+
+var isString = function isString(val) {return typeof val === 'string';};exports.isString = isString;
+var formater;
+function hasI18nJson(jsonObj, delimiters) {
+  if (!formater) {
+    formater = new BaseFormatter();
+  }
+  return walkJsonObj(jsonObj, function (jsonObj, key) {
+    var value = jsonObj[key];
+    if (isString(value)) {
+      if (isI18nStr(value, delimiters)) {
+        return true;
+      }
+    } else
+    {
+      return hasI18nJson(value, delimiters);
+    }
+  });
+}
+function parseI18nJson(jsonObj, values, delimiters) {
+  if (!formater) {
+    formater = new BaseFormatter();
+  }
+  walkJsonObj(jsonObj, function (jsonObj, key) {
+    var value = jsonObj[key];
+    if (isString(value)) {
+      if (isI18nStr(value, delimiters)) {
+        jsonObj[key] = compileStr(value, values, delimiters);
+      }
+    } else
+    {
+      parseI18nJson(value, values, delimiters);
+    }
+  });
+  return jsonObj;
+}
+function compileI18nJsonStr(jsonStr, _ref5) {var locale = _ref5.locale,locales = _ref5.locales,delimiters = _ref5.delimiters;
+  if (!isI18nStr(jsonStr, delimiters)) {
+    return jsonStr;
+  }
+  if (!formater) {
+    formater = new BaseFormatter();
+  }
+  var localeValues = [];
+  Object.keys(locales).forEach(function (name) {
+    if (name !== locale) {
+      localeValues.push({
+        locale: name,
+        values: locales[name] });
+
+    }
+  });
+  localeValues.unshift({ locale: locale, values: locales[locale] });
+  try {
+    return JSON.stringify(compileJsonObj(JSON.parse(jsonStr), localeValues, delimiters), null, 2);
+  }
+  catch (e) {}
+  return jsonStr;
+}
+function isI18nStr(value, delimiters) {
+  return value.indexOf(delimiters[0]) > -1;
+}
+function compileStr(value, values, delimiters) {
+  return formater.interpolate(value, values, delimiters).join('');
+}
+function compileValue(jsonObj, key, localeValues, delimiters) {
+  var value = jsonObj[key];
+  if (isString(value)) {
+    // 存在国际化
+    if (isI18nStr(value, delimiters)) {
+      jsonObj[key] = compileStr(value, localeValues[0].values, delimiters);
+      if (localeValues.length > 1) {
+        // 格式化国际化语言
+        var valueLocales = jsonObj[key + 'Locales'] = {};
+        localeValues.forEach(function (localValue) {
+          valueLocales[localValue.locale] = compileStr(value, localValue.values, delimiters);
+        });
+      }
+    }
+  } else
+  {
+    compileJsonObj(value, localeValues, delimiters);
+  }
+}
+function compileJsonObj(jsonObj, localeValues, delimiters) {
+  walkJsonObj(jsonObj, function (jsonObj, key) {
+    compileValue(jsonObj, key, localeValues, delimiters);
+  });
+  return jsonObj;
+}
+function walkJsonObj(jsonObj, walk) {
+  if (isArray(jsonObj)) {
+    for (var i = 0; i < jsonObj.length; i++) {
+      if (walk(jsonObj, i)) {
+        return true;
+      }
+    }
+  } else
+  if (isObject(jsonObj)) {
+    for (var key in jsonObj) {
+      if (walk(jsonObj, key)) {
+        return true;
+      }
+    }
+  }
+  return false;
+}
+
+function resolveLocale(locales) {
+  return function (locale) {
+    if (!locale) {
+      return locale;
+    }
+    locale = normalizeLocale(locale) || locale;
+    return resolveLocaleChain(locale).find(function (locale) {return locales.indexOf(locale) > -1;});
+  };
+}
+function resolveLocaleChain(locale) {
+  var chain = [];
+  var tokens = locale.split('-');
+  while (tokens.length) {
+    chain.push(tokens.join('-'));
+    tokens.pop();
+  }
+  return chain;
+}
+/* WEBPACK VAR INJECTION */}.call(this, __webpack_require__(/*! ./node_modules/@dcloudio/uni-mp-weixin/dist/index.js */ 1)["default"], __webpack_require__(/*! ./../../../webpack/buildin/global.js */ 2)))
+
+/***/ }),
+
+/***/ 30:
 /*!**************************************************************************!*\
   !*** D:/courierHouse/管家小程序/keeping-mini-uniapp/polyfill/base64Binary.js ***!
   \**************************************************************************/
@@ -17113,7 +16048,7 @@ module.exports = {
 
 /***/ }),
 
-/***/ 34:
+/***/ 31:
 /*!********************************************************************!*\
   !*** D:/courierHouse/管家小程序/keeping-mini-uniapp/polyfill/mixins.js ***!
   \********************************************************************/
@@ -17284,7 +16219,7 @@ Object.defineProperty(exports, "__esModule", { value: true });exports.default = 
 
 /***/ }),
 
-/***/ 35:
+/***/ 32:
 /*!*********************************************************************************!*\
   !*** D:/courierHouse/管家小程序/keeping-mini-uniapp/node_modules/dayjs/dayjs.min.js ***!
   \*********************************************************************************/
@@ -17292,6 +16227,609 @@ Object.defineProperty(exports, "__esModule", { value: true });exports.default = 
 /***/ (function(module, exports, __webpack_require__) {
 
 !function (t, e) { true ? module.exports = e() : undefined;}(this, function () {"use strict";var t = 1e3,e = 6e4,n = 36e5,r = "millisecond",i = "second",s = "minute",u = "hour",a = "day",o = "week",f = "month",h = "quarter",c = "year",d = "date",$ = "Invalid Date",l = /^(\d{4})[-/]?(\d{1,2})?[-/]?(\d{0,2})[Tt\s]*(\d{1,2})?:?(\d{1,2})?:?(\d{1,2})?[.:]?(\d+)?$/,y = /\[([^\]]+)]|Y{1,4}|M{1,4}|D{1,2}|d{1,4}|H{1,2}|h{1,2}|a|A|m{1,2}|s{1,2}|Z{1,2}|SSS/g,M = { name: "en", weekdays: "Sunday_Monday_Tuesday_Wednesday_Thursday_Friday_Saturday".split("_"), months: "January_February_March_April_May_June_July_August_September_October_November_December".split("_") },m = function m(t, e, n) {var r = String(t);return !r || r.length >= e ? t : "" + Array(e + 1 - r.length).join(n) + t;},g = { s: m, z: function z(t) {var e = -t.utcOffset(),n = Math.abs(e),r = Math.floor(n / 60),i = n % 60;return (e <= 0 ? "+" : "-") + m(r, 2, "0") + ":" + m(i, 2, "0");}, m: function t(e, n) {if (e.date() < n.date()) return -t(n, e);var r = 12 * (n.year() - e.year()) + (n.month() - e.month()),i = e.clone().add(r, f),s = n - i < 0,u = e.clone().add(r + (s ? -1 : 1), f);return +(-(r + (n - i) / (s ? i - u : u - i)) || 0);}, a: function a(t) {return t < 0 ? Math.ceil(t) || 0 : Math.floor(t);}, p: function p(t) {return { M: f, y: c, w: o, d: a, D: d, h: u, m: s, s: i, ms: r, Q: h }[t] || String(t || "").toLowerCase().replace(/s$/, "");}, u: function u(t) {return void 0 === t;} },v = "en",D = {};D[v] = M;var p = function p(t) {return t instanceof _;},S = function t(e, n, r) {var i;if (!e) return v;if ("string" == typeof e) {var s = e.toLowerCase();D[s] && (i = s), n && (D[s] = n, i = s);var u = e.split("-");if (!i && u.length > 1) return t(u[0]);} else {var a = e.name;D[a] = e, i = a;}return !r && i && (v = i), i || !r && v;},w = function w(t, e) {if (p(t)) return t.clone();var n = "object" == typeof e ? e : {};return n.date = t, n.args = arguments, new _(n);},O = g;O.l = S, O.i = p, O.w = function (t, e) {return w(t, { locale: e.$L, utc: e.$u, x: e.$x, $offset: e.$offset });};var _ = function () {function M(t) {this.$L = S(t.locale, null, !0), this.parse(t);}var m = M.prototype;return m.parse = function (t) {this.$d = function (t) {var e = t.date,n = t.utc;if (null === e) return new Date(NaN);if (O.u(e)) return new Date();if (e instanceof Date) return new Date(e);if ("string" == typeof e && !/Z$/i.test(e)) {var r = e.match(l);if (r) {var i = r[2] - 1 || 0,s = (r[7] || "0").substring(0, 3);return n ? new Date(Date.UTC(r[1], i, r[3] || 1, r[4] || 0, r[5] || 0, r[6] || 0, s)) : new Date(r[1], i, r[3] || 1, r[4] || 0, r[5] || 0, r[6] || 0, s);}}return new Date(e);}(t), this.$x = t.x || {}, this.init();}, m.init = function () {var t = this.$d;this.$y = t.getFullYear(), this.$M = t.getMonth(), this.$D = t.getDate(), this.$W = t.getDay(), this.$H = t.getHours(), this.$m = t.getMinutes(), this.$s = t.getSeconds(), this.$ms = t.getMilliseconds();}, m.$utils = function () {return O;}, m.isValid = function () {return !(this.$d.toString() === $);}, m.isSame = function (t, e) {var n = w(t);return this.startOf(e) <= n && n <= this.endOf(e);}, m.isAfter = function (t, e) {return w(t) < this.startOf(e);}, m.isBefore = function (t, e) {return this.endOf(e) < w(t);}, m.$g = function (t, e, n) {return O.u(t) ? this[e] : this.set(n, t);}, m.unix = function () {return Math.floor(this.valueOf() / 1e3);}, m.valueOf = function () {return this.$d.getTime();}, m.startOf = function (t, e) {var n = this,r = !!O.u(e) || e,h = O.p(t),$ = function $(t, e) {var i = O.w(n.$u ? Date.UTC(n.$y, e, t) : new Date(n.$y, e, t), n);return r ? i : i.endOf(a);},l = function l(t, e) {return O.w(n.toDate()[t].apply(n.toDate("s"), (r ? [0, 0, 0, 0] : [23, 59, 59, 999]).slice(e)), n);},y = this.$W,M = this.$M,m = this.$D,g = "set" + (this.$u ? "UTC" : "");switch (h) {case c:return r ? $(1, 0) : $(31, 11);case f:return r ? $(1, M) : $(0, M + 1);case o:var v = this.$locale().weekStart || 0,D = (y < v ? y + 7 : y) - v;return $(r ? m - D : m + (6 - D), M);case a:case d:return l(g + "Hours", 0);case u:return l(g + "Minutes", 1);case s:return l(g + "Seconds", 2);case i:return l(g + "Milliseconds", 3);default:return this.clone();}}, m.endOf = function (t) {return this.startOf(t, !1);}, m.$set = function (t, e) {var n,o = O.p(t),h = "set" + (this.$u ? "UTC" : ""),$ = (n = {}, n[a] = h + "Date", n[d] = h + "Date", n[f] = h + "Month", n[c] = h + "FullYear", n[u] = h + "Hours", n[s] = h + "Minutes", n[i] = h + "Seconds", n[r] = h + "Milliseconds", n)[o],l = o === a ? this.$D + (e - this.$W) : e;if (o === f || o === c) {var y = this.clone().set(d, 1);y.$d[$](l), y.init(), this.$d = y.set(d, Math.min(this.$D, y.daysInMonth())).$d;} else $ && this.$d[$](l);return this.init(), this;}, m.set = function (t, e) {return this.clone().$set(t, e);}, m.get = function (t) {return this[O.p(t)]();}, m.add = function (r, h) {var d,$ = this;r = Number(r);var l = O.p(h),y = function y(t) {var e = w($);return O.w(e.date(e.date() + Math.round(t * r)), $);};if (l === f) return this.set(f, this.$M + r);if (l === c) return this.set(c, this.$y + r);if (l === a) return y(1);if (l === o) return y(7);var M = (d = {}, d[s] = e, d[u] = n, d[i] = t, d)[l] || 1,m = this.$d.getTime() + r * M;return O.w(m, this);}, m.subtract = function (t, e) {return this.add(-1 * t, e);}, m.format = function (t) {var e = this,n = this.$locale();if (!this.isValid()) return n.invalidDate || $;var r = t || "YYYY-MM-DDTHH:mm:ssZ",i = O.z(this),s = this.$H,u = this.$m,a = this.$M,o = n.weekdays,f = n.months,h = function h(t, n, i, s) {return t && (t[n] || t(e, r)) || i[n].substr(0, s);},c = function c(t) {return O.s(s % 12 || 12, t, "0");},d = n.meridiem || function (t, e, n) {var r = t < 12 ? "AM" : "PM";return n ? r.toLowerCase() : r;},l = { YY: String(this.$y).slice(-2), YYYY: this.$y, M: a + 1, MM: O.s(a + 1, 2, "0"), MMM: h(n.monthsShort, a, f, 3), MMMM: h(f, a), D: this.$D, DD: O.s(this.$D, 2, "0"), d: String(this.$W), dd: h(n.weekdaysMin, this.$W, o, 2), ddd: h(n.weekdaysShort, this.$W, o, 3), dddd: o[this.$W], H: String(s), HH: O.s(s, 2, "0"), h: c(1), hh: c(2), a: d(s, u, !0), A: d(s, u, !1), m: String(u), mm: O.s(u, 2, "0"), s: String(this.$s), ss: O.s(this.$s, 2, "0"), SSS: O.s(this.$ms, 3, "0"), Z: i };return r.replace(y, function (t, e) {return e || l[t] || i.replace(":", "");});}, m.utcOffset = function () {return 15 * -Math.round(this.$d.getTimezoneOffset() / 15);}, m.diff = function (r, d, $) {var l,y = O.p(d),M = w(r),m = (M.utcOffset() - this.utcOffset()) * e,g = this - M,v = O.m(this, M);return v = (l = {}, l[c] = v / 12, l[f] = v, l[h] = v / 3, l[o] = (g - m) / 6048e5, l[a] = (g - m) / 864e5, l[u] = g / n, l[s] = g / e, l[i] = g / t, l)[y] || g, $ ? v : O.a(v);}, m.daysInMonth = function () {return this.endOf(f).$D;}, m.$locale = function () {return D[this.$L];}, m.locale = function (t, e) {if (!t) return this.$L;var n = this.clone(),r = S(t, e, !0);return r && (n.$L = r), n;}, m.clone = function () {return O.w(this.$d, this);}, m.toDate = function () {return new Date(this.valueOf());}, m.toJSON = function () {return this.isValid() ? this.toISOString() : null;}, m.toISOString = function () {return this.$d.toISOString();}, m.toString = function () {return this.$d.toUTCString();}, M;}(),b = _.prototype;return w.prototype = b, [["$ms", r], ["$s", i], ["$m", s], ["$H", u], ["$W", a], ["$M", f], ["$y", c], ["$D", d]].forEach(function (t) {b[t[1]] = function (e) {return this.$g(e, t[0], t[1]);};}), w.extend = function (t, e) {return t.$i || (t(e, _, w), t.$i = !0), w;}, w.locale = S, w.isDayjs = p, w.unix = function (t) {return w(1e3 * t);}, w.en = D[v], w.Ls = D, w.p = {}, w;});
+
+/***/ }),
+
+/***/ 39:
+/*!***************************************************************!*\
+  !*** D:/courierHouse/管家小程序/keeping-mini-uniapp/utils/util.js ***!
+  \***************************************************************/
+/*! no static exports found */
+/***/ (function(module, exports, __webpack_require__) {
+
+/* WEBPACK VAR INJECTION */(function(uni) {function _classCallCheck(instance, Constructor) {if (!(instance instanceof Constructor)) {throw new TypeError("Cannot call a class as a function");}}function _defineProperties(target, props) {for (var i = 0; i < props.length; i++) {var descriptor = props[i];descriptor.enumerable = descriptor.enumerable || false;descriptor.configurable = true;if ("value" in descriptor) descriptor.writable = true;Object.defineProperty(target, descriptor.key, descriptor);}}function _createClass(Constructor, protoProps, staticProps) {if (protoProps) _defineProperties(Constructor.prototype, protoProps);if (staticProps) _defineProperties(Constructor, staticProps);return Constructor;}var formatTime = function formatTime(date) {
+  var year = date.getFullYear();
+  var month = date.getMonth() + 1;
+  var day = date.getDate();
+  var hour = date.getHours();
+  var minute = date.getMinutes();
+  var second = date.getSeconds();
+  return [year, month, day].map(formatNumber).join('-') + ' ' + [hour, minute, second].map(formatNumber).join(
+  ':');
+};
+
+var formatDate = function formatDate(date, fomart, d) {
+  var year = date.getFullYear();
+  var month = date.getMonth() + 1;
+  var day = date.getDate();
+  var hour = date.getHours();
+  var minute = date.getMinutes();
+  var second = date.getSeconds();
+
+  if (d === 'date') {
+    return [year, month, day].map(formatNumber).join(fomart);
+  }
+
+  if (d === 'month') {
+    return [year, month].map(formatNumber).join(fomart);
+  }
+
+  return [year, month, day].map(formatNumber).join('-') + ' ' + [hour, minute, second].map(formatNumber).join(
+  ':');
+}; // 获取每月的天数
+
+function mGetDate(date) {
+  var year = date.getFullYear();
+  var month = date.getMonth() + 1;
+  var d = new Date(year, month, 0);
+  return d.getDate();
+} //获得某月的天数
+
+function getMonthDays(nowYear, myMonth) {
+  var monthStartDate = new Date(nowYear, myMonth, 1);
+  var monthEndDate = new Date(nowYear, myMonth + 1, 1);
+  var days = (monthEndDate - monthStartDate) / (1000 * 60 * 60 * 24);
+  return days;
+} //商品价格格式
+
+var price = function price(value) {
+  var n = value.indexOf('.');
+
+  if (n > 0) {
+    if (value.slice(0, n).length > 1 && value.slice(0, 1) === 0) {
+      n = n - 1;
+      value = value.slice(1, value.length);
+    }
+
+    if (value.slice(n + 1, value.length).length > 2) {
+      value = value.slice(0, n + 1) + value.slice(n + 1, n + 3);
+    }
+
+    if (value.slice(n + 1, value.length).length === 1) {
+      value = value + '0';
+    }
+  } else if (value) {
+    value = value + '.00';
+  }
+
+  return value;
+}; // 姓名省略
+
+var formatName = function formatName(name) {
+  return name.length > 4 ? name.split('').splice(0, 2).join('') + '···' : name;
+}; // 日期为个位数时在其前加‘0’
+
+var formatNumber = function formatNumber(n) {
+  n = n.toString();
+  return n[1] ? n : '0' + n;
+};
+var parseAddAddress = function parseAddAddress(address) {
+  var list = uni.getStorageSync('region');
+  var proviceIndex = list.findIndex(function (item) {return item.text === address.province;});
+  if (proviceIndex === -1) {
+    var proviceJson = {
+      text: address.province,
+      value: address.provinceId,
+      children: [
+      {
+        text: address.city,
+        value: address.cityId,
+        children: [
+        {
+          text: address.county,
+          value: address.countyId }] }] };
+
+
+
+
+
+    list.push(proviceJson);
+  } else {
+    var cityIndex = list[proviceIndex].children.findIndex(function (item) {return item.text === address.city;});
+    if (cityIndex === -1) {
+      var cityJson = {
+        text: address.city,
+        value: address.cityId,
+        children: [
+        {
+          text: address.county,
+          value: address.countyId }] };
+
+
+
+      list[proviceIndex].children.push(cityJson);
+    } else {
+      var countyIndex = list[proviceIndex].children[cityIndex].children.findIndex(function (item) {return item.text === address.county;});
+      if (countyIndex === -1) {
+        var countyJson = {
+          text: address.county,
+          value: address.countyId };
+
+        list[proviceIndex].children[cityIndex].children.push(countyJson);
+      }
+    }
+  }
+  uni.setStorageSync('region', list);
+  console.log(list);
+  return list;
+};
+var showModal = function showModal(content) {
+  uni.showModal({
+    title: '提示',
+    content: content,
+    showCancel: false,
+    confirmText: '确定',
+    cancelColor: '#333333',
+    confirmColor: '#3B95FA' });
+
+};
+
+var showToast = function showToast(content, image) {
+  uni.showToast({
+    title: content,
+    mask: true,
+    image: image,
+    duration: 1000 });
+
+}; //计算滑动角度  start 起点坐标  end 终点坐标
+
+var angle = function angle(start, end) {
+  var _X = end.X - start.X;
+
+  var _Y = end.Y - start.Y;
+
+  return 360 * Math.atan(_Y / _X) / (2 * Math.PI); //返回正切值
+}; // 处理年月日
+
+var yearMonthDay = function yearMonthDay(date) {
+  var year = date.getFullYear();
+  var month = date.getMonth() + 1;
+  var day = date.getDate();
+
+  if (month < 10) {
+    month = '0' + month;
+  }
+
+  if (day < 10) {
+    day = '0' + day;
+  }
+
+  return year + '-' + month + '-' + day;
+};
+
+var countDown = function countDown(date) {
+  var newdate = date.replace(/-/g, '/');
+  var nowtime = new Date();
+  var endtime = new Date(newdate);
+  var lefttime = parseInt((endtime.getTime() - nowtime.getTime()) / 1000);
+  var h = parseInt(lefttime / (60 * 60) % 24);
+  var m = parseInt(lefttime / 60 % 60);
+  return h + '小时' + m + '分';
+};
+
+var isBlank = function isBlank(str) {
+  if (str == null || typeof str == 'undefined' || str == '' || str.replace(/(^\s*)|(\s*$)/g, '') == '') {
+    return true;
+  }
+
+  return false;
+};
+
+var isNotBlank = function isNotBlank(str) {
+  return !isBlank(str);
+};
+
+var isMobile = function isMobile(str) {
+  var tmp = /^[1][3-9]\d{9}$|^([6|9])\d{7}$|^[0][9]\d{8}$|^[6]([8|6])\d{5}$/;
+  var reg = new RegExp(tmp, 'g');
+  return reg.exec(str);
+};
+
+var isMobileOrTel = function isMobileOrTel(str) {
+  var tmp =
+  /^[1][3-9]\d{9}$|^([6|9])\d{7}$|^[0][9]\d{8}$|^[6]([8|6])\d{5}$|^((\d{7,8})|([0]\d{2,3})(-|\*?)(\d{7,8})|([0]\d{2,3})(-|\*?)(\d{7,8})(-|\*)(\d{1,4})|(\d{7,8})(-|\*)(\d{1,4}))$|^(0\d{2,3})?(-?)400\d{7}$|^(0\d{2,3})?(-?)800\d{7}$/;
+  var reg = new RegExp(tmp, 'g');
+  return reg.exec(str);
+};
+var changeTel = function changeTel(str) {
+  if (str.length < 10) return str;
+  if (str[0] === '0') {
+    if (str[1] === '1' || str[1] === '2') {
+      if (str[3] === '-') {
+        return str;
+      } else {
+        return str.substring(0, 3) + '-' + str.substring(3, str.length);
+      }
+
+    } else {
+      if (str[4] === '-') {
+        return str;
+      } else {
+        return str.substring(0, 4) + '-' + str.substring(4, str.length);
+      }
+
+    }
+  } else {
+    return str;
+  }
+};
+var isDecimal2 = function isDecimal2(str) {
+  var tmp = /^([0-9]{1,})(.[0-9]{1,2})?$/;
+  var reg = new RegExp(tmp, 'g');
+  return reg.exec(str);
+};
+
+var isNumber = function isNumber(str) {
+  var tmp = /^[0-9]*$/;
+  var reg = new RegExp(tmp, 'g');
+  return reg.test(str);
+};
+
+var isIdCard = function isIdCard(str) {
+  var tmp =
+  /(^[1-9]\d{5}(18|19|([23]\d))\d{2}((0[1-9])|(10|11|12))(([0-2][1-9])|10|20|30|31)\d{3}[0-9Xx]$)|(^[1-9]\d{5}\d{2}((0[1-9])|(10|11|12))(([0-2][1-9])|10|20|30|31)\d{2}$)/;
+  var reg = new RegExp(tmp, 'g');
+  return reg.exec(str);
+};
+var reportEvent = function reportEvent(name, data) {
+
+  if (uni.canIUse('reportEvent')) {
+    wx.reportEvent(name, data);
+  }
+
+};
+/** 解析url中的参数值
+    *
+    * @example
+    * const scene = getQueryVariable('"pages/index/index?scene=id%3AIKXUJa25287%3Btype%3Asendcode', 'scene')
+    * console.log(secne) // id%3AIKXUJa25287%3Btype%3Asendcode
+    *
+    * @param {String} url
+    * @param {String} variable
+    *
+    * @returns url中的参数值
+    */
+
+var getQueryVariable = function getQueryVariable(url, variable) {
+  var i = url.indexOf('?');
+
+  if (i >= 0) {
+    var parts = url.substr(i + 1).split('&');
+    var parameters = new Object();
+
+    for (var j = 0; j < parts.length; j++) {
+      var part = parts[j];
+
+      if (part.length > 0) {
+        var x = part.indexOf('=');
+
+        if (x >= 0) {
+          parameters[part.substr(0, x)] = part.substr(x + 1);
+        }
+      }
+    }
+
+    console.log(parameters);
+    return parameters[variable];
+  }
+};
+/**
+    * 根据中通省市区信息校验智能解析的省市区是否正确
+    *
+    * @param province 省
+    * @param city     市
+    * @param district 区
+    * @return 返回空字符串表示校验通过
+    */
+
+var validateAddress = function validateAddress(province, city, district) {
+  var region = uni.getStorageSync('region');
+  var provinceRes = region.find(function (item) {return item.text === province;});
+
+  if (!provinceRes) {
+    return '省';
+  }
+
+  var cityRes = provinceRes.children.find(function (item) {return item.text === city;});
+
+  if (!cityRes) {
+    return '市';
+  }
+
+  var districtRes = cityRes.children.find(function (item) {return item.text === district;});
+
+  if (!districtRes) {
+    return '区';
+  }
+
+  return '';
+};var
+
+Event = /*#__PURE__*/function () {"use strict";
+  function Event() {_classCallCheck(this, Event);
+    this._callbacks = {};
+  }_createClass(Event, [{ key: "on",
+
+
+
+
+
+
+
+
+    /**
+                                      * 监听事件
+                                      */value: function on(
+
+    eventName, callback) {
+      var _self = this;
+
+      if (!_self._callbacks[eventName]) {
+        _self._callbacks[eventName] = [];
+      }
+
+      _self._callbacks[eventName].push(callback);
+    }
+    /**
+       * 取消监听
+       */ }, { key: "off", value: function off(
+
+    eventName, callback) {
+      var _self = this;
+
+      var callbacks = _self._callbacks[eventName];
+
+      if (!callbacks) {
+        return;
+      }
+
+      var index = -1;
+
+      for (var i = 0; i < callbacks.length; i++) {
+        if (callbacks[i] === callback) {
+          index = i;
+          break;
+        }
+      }
+
+      if (index < 0) {
+        return;
+      }
+
+      _self._callbacks[eventName].splice(index, 1);
+    }
+    /**
+       * 触发事件
+       */ }, { key: "trigger", value: function trigger(
+
+    eventName) {
+      var _self = this;
+
+      console.log('触发事件:' + eventName);
+      var callbacks = _self._callbacks[eventName];
+
+      if (!callbacks || !callbacks.length) {
+        return;
+      }
+
+      var args = Array.prototype.slice.call(arguments, 1);
+
+      for (var i = 0; i < callbacks.length; i++) {
+        callbacks[i].apply(this, args);
+      }
+    } }], [{ key: "getInstance", value: function getInstance() {if (!this.instance) {this.instance = new Event();}return this.instance;} }]);return Event;}();
+
+
+var encryptMobile = function encryptMobile(mobile) {
+  if (mobile) {
+    return mobile.substring(0, 3) + '****' + mobile.substring(mobile.length - 4);
+  } else {
+    return '';
+  }
+};
+
+function copyValue(value) {
+  uni.setClipboardData({
+    data: value });
+
+};
+
+function makePhoneCall(value) {
+  console.log(getApp().globalData.userSystem);
+
+  if (getApp().globalData.userSystem.indexOf('IOS') != -1) {
+    uni.makePhoneCall({
+      phoneNumber: value });
+
+  } else {
+    uni.showModal({
+      title: '',
+      content: value,
+      confirmText: '拨打',
+      cancelColor: '#333333',
+      confirmColor: '#3B95FA',
+      success: function success(res) {
+        if (res.confirm) {
+          uni.makePhoneCall({
+            phoneNumber: value });
+
+        }
+      } });
+
+  }
+};
+function getClientTitleBarInfo() {
+  try {
+    var info = uni.getSystemInfoSync();
+    var rpxRatio = 750 / info.windowWidth;
+    var statusBarHeight = parseInt(info.statusBarHeight * rpxRatio);
+    var titleBarHeight = parseInt(44 * rpxRatio);
+    var totalBarHeight = titleBarHeight + statusBarHeight;
+    return {
+      totalBarHeight: totalBarHeight,
+      statusBarHeight: statusBarHeight,
+      titleBarHeight: titleBarHeight };
+
+  } catch (err) {
+    return {
+      totalBarHeight: 128,
+      statusBarHeight: 40,
+      titleBarHeight: 88 };
+
+  }
+}
+
+var systemInfo = {
+  mobileType: undefined,
+  system: undefined,
+  version: undefined };
+
+
+function getMobileType() {
+  if (systemInfo.mobileType) {
+    return systemInfo;
+  } else {
+    var res = uni.getSystemInfoSync();
+    var system = res.system.toLowerCase();
+    var mobileType = system.indexOf('ios') > -1 ? 'ios' : 'android';
+    systemInfo = {
+      mobileType: mobileType,
+      system: system,
+      version: res.version };
+
+    return systemInfo;
+  }
+}
+
+// 防抖
+var debounce = function debounce(fn, delay) {
+  var timer = null;
+  // eslint-disable-next-line space-before-function-paren
+  return function () {
+    var context = this;
+    var args = arguments;
+    clearTimeout(timer);
+    // eslint-disable-next-line space-before-function-paren
+    timer = setTimeout(function () {
+      fn.apply(context, args);
+    }, delay);
+  };
+};
+
+// 节流
+var throttle = function throttle(fn, threshhold) {
+  var last;
+  var timer;
+  threshhold || (threshhold = 250);
+
+  // eslint-disable-next-line space-before-function-paren
+  return function () {
+    var context = this;
+    var args = arguments;
+
+    var now = +new Date();
+
+    if (last && now < last + threshhold) {
+      clearTimeout(timer);
+
+      // eslint-disable-next-line space-before-function-paren
+      timer = setTimeout(function () {
+        last = now;
+        fn.apply(context, args);
+      }, threshhold);
+    } else {
+      last = now;
+      fn.apply(context, args);
+    }
+  };
+};
+var showTip = function showTip(str, icon, duration) {
+  uni.showToast({
+    title: str,
+    icon: icon || 'none',
+    duration: duration || 1500 });
+
+};
+// 复制 信息
+var copyInfo = function copyInfo(str, message) {
+  return new Promise(function (resolve, reject) {
+    if (str) {
+      uni.setClipboardData({
+        data: str,
+        success: function success(res) {
+          if (message) {
+            showTip(message);
+          } else {
+            showTip('复制成功');
+          }
+          resolve(res);
+        },
+        fail: function fail() {
+          showTip('复制失败，请重新尝试！');
+        } });
+
+    }
+  });
+};
+
+/**
+    * 获取地址文本
+    */
+var concatAddress = function concatAddress(data) {
+  if (!data) {
+    return '';
+  }
+  return "".concat(data.province || '').concat(data.city || '').concat(data.district || '').concat(data.address || '');
+};
+
+
+
+module.exports = {
+  formatTime: formatTime,
+  formatDate: formatDate,
+  price: price,
+  countDown: countDown,
+  formatName: formatName,
+  showModal: showModal,
+  showToast: showToast,
+  angle: angle,
+  yearMonthDay: yearMonthDay,
+  isBlank: isBlank,
+  isNotBlank: isNotBlank,
+  isMobile: isMobile,
+  isMobileOrTel: isMobileOrTel,
+  isDecimal2: isDecimal2,
+  isIdCard: isIdCard,
+  getQueryVariable: getQueryVariable,
+  validateAddress: validateAddress,
+  event: Event.getInstance(),
+  isNumber: isNumber,
+  mGetDate: mGetDate,
+  getMonthDays: getMonthDays,
+  encryptMobile: encryptMobile,
+  copyValue: copyValue,
+  makePhoneCall: makePhoneCall,
+  getClientTitleBarInfo: getClientTitleBarInfo,
+  parseAddAddress: parseAddAddress,
+  changeTel: changeTel,
+  reportEvent: reportEvent,
+  getMobileType: getMobileType, // 获取手机系统（ios, android）
+  debounce: debounce,
+  throttle: throttle,
+  showTip: showTip,
+  copyInfo: copyInfo,
+  concatAddress: concatAddress };
+/* WEBPACK VAR INJECTION */}.call(this, __webpack_require__(/*! ./node_modules/@dcloudio/uni-mp-weixin/dist/index.js */ 1)["default"]))
 
 /***/ }),
 
@@ -23349,610 +22887,7 @@ internalMixin(Vue);
 
 /***/ }),
 
-/***/ 42:
-/*!***************************************************************!*\
-  !*** D:/courierHouse/管家小程序/keeping-mini-uniapp/utils/util.js ***!
-  \***************************************************************/
-/*! no static exports found */
-/***/ (function(module, exports, __webpack_require__) {
-
-/* WEBPACK VAR INJECTION */(function(uni) {function _classCallCheck(instance, Constructor) {if (!(instance instanceof Constructor)) {throw new TypeError("Cannot call a class as a function");}}function _defineProperties(target, props) {for (var i = 0; i < props.length; i++) {var descriptor = props[i];descriptor.enumerable = descriptor.enumerable || false;descriptor.configurable = true;if ("value" in descriptor) descriptor.writable = true;Object.defineProperty(target, descriptor.key, descriptor);}}function _createClass(Constructor, protoProps, staticProps) {if (protoProps) _defineProperties(Constructor.prototype, protoProps);if (staticProps) _defineProperties(Constructor, staticProps);return Constructor;}var formatTime = function formatTime(date) {
-  var year = date.getFullYear();
-  var month = date.getMonth() + 1;
-  var day = date.getDate();
-  var hour = date.getHours();
-  var minute = date.getMinutes();
-  var second = date.getSeconds();
-  return [year, month, day].map(formatNumber).join('-') + ' ' + [hour, minute, second].map(formatNumber).join(
-  ':');
-};
-
-var formatDate = function formatDate(date, fomart, d) {
-  var year = date.getFullYear();
-  var month = date.getMonth() + 1;
-  var day = date.getDate();
-  var hour = date.getHours();
-  var minute = date.getMinutes();
-  var second = date.getSeconds();
-
-  if (d === 'date') {
-    return [year, month, day].map(formatNumber).join(fomart);
-  }
-
-  if (d === 'month') {
-    return [year, month].map(formatNumber).join(fomart);
-  }
-
-  return [year, month, day].map(formatNumber).join('-') + ' ' + [hour, minute, second].map(formatNumber).join(
-  ':');
-}; // 获取每月的天数
-
-function mGetDate(date) {
-  var year = date.getFullYear();
-  var month = date.getMonth() + 1;
-  var d = new Date(year, month, 0);
-  return d.getDate();
-} //获得某月的天数
-
-function getMonthDays(nowYear, myMonth) {
-  var monthStartDate = new Date(nowYear, myMonth, 1);
-  var monthEndDate = new Date(nowYear, myMonth + 1, 1);
-  var days = (monthEndDate - monthStartDate) / (1000 * 60 * 60 * 24);
-  return days;
-} //商品价格格式
-
-var price = function price(value) {
-  var n = value.indexOf('.');
-
-  if (n > 0) {
-    if (value.slice(0, n).length > 1 && value.slice(0, 1) === 0) {
-      n = n - 1;
-      value = value.slice(1, value.length);
-    }
-
-    if (value.slice(n + 1, value.length).length > 2) {
-      value = value.slice(0, n + 1) + value.slice(n + 1, n + 3);
-    }
-
-    if (value.slice(n + 1, value.length).length === 1) {
-      value = value + '0';
-    }
-  } else if (value) {
-    value = value + '.00';
-  }
-
-  return value;
-}; // 姓名省略
-
-var formatName = function formatName(name) {
-  return name.length > 4 ? name.split('').splice(0, 2).join('') + '···' : name;
-}; // 日期为个位数时在其前加‘0’
-
-var formatNumber = function formatNumber(n) {
-  n = n.toString();
-  return n[1] ? n : '0' + n;
-};
-var parseAddAddress = function parseAddAddress(address) {
-  var list = uni.getStorageSync('region');
-  var proviceIndex = list.findIndex(function (item) {return item.text === address.province;});
-  if (proviceIndex === -1) {
-    var proviceJson = {
-      text: address.province,
-      value: address.provinceId,
-      children: [
-      {
-        text: address.city,
-        value: address.cityId,
-        children: [
-        {
-          text: address.county,
-          value: address.countyId }] }] };
-
-
-
-
-
-    list.push(proviceJson);
-  } else {
-    var cityIndex = list[proviceIndex].children.findIndex(function (item) {return item.text === address.city;});
-    if (cityIndex === -1) {
-      var cityJson = {
-        text: address.city,
-        value: address.cityId,
-        children: [
-        {
-          text: address.county,
-          value: address.countyId }] };
-
-
-
-      list[proviceIndex].children.push(cityJson);
-    } else {
-      var countyIndex = list[proviceIndex].children[cityIndex].children.findIndex(function (item) {return item.text === address.county;});
-      if (countyIndex === -1) {
-        var countyJson = {
-          text: address.county,
-          value: address.countyId };
-
-        list[proviceIndex].children[cityIndex].children.push(countyJson);
-      }
-    }
-  }
-  uni.setStorageSync('region', list);
-  console.log(list);
-  return list;
-};
-var showModal = function showModal(content) {
-  uni.showModal({
-    title: '提示',
-    content: content,
-    showCancel: false,
-    confirmText: '确定',
-    cancelColor: '#333333',
-    confirmColor: '#3B95FA' });
-
-};
-
-var showToast = function showToast(content, image) {
-  uni.showToast({
-    title: content,
-    mask: true,
-    image: image,
-    duration: 1000 });
-
-}; //计算滑动角度  start 起点坐标  end 终点坐标
-
-var angle = function angle(start, end) {
-  var _X = end.X - start.X;
-
-  var _Y = end.Y - start.Y;
-
-  return 360 * Math.atan(_Y / _X) / (2 * Math.PI); //返回正切值
-}; // 处理年月日
-
-var yearMonthDay = function yearMonthDay(date) {
-  var year = date.getFullYear();
-  var month = date.getMonth() + 1;
-  var day = date.getDate();
-
-  if (month < 10) {
-    month = '0' + month;
-  }
-
-  if (day < 10) {
-    day = '0' + day;
-  }
-
-  return year + '-' + month + '-' + day;
-};
-
-var countDown = function countDown(date) {
-  var newdate = date.replace(/-/g, '/');
-  var nowtime = new Date();
-  var endtime = new Date(newdate);
-  var lefttime = parseInt((endtime.getTime() - nowtime.getTime()) / 1000);
-  var h = parseInt(lefttime / (60 * 60) % 24);
-  var m = parseInt(lefttime / 60 % 60);
-  return h + '小时' + m + '分';
-};
-
-var isBlank = function isBlank(str) {
-  if (str == null || typeof str == 'undefined' || str == '' || str.replace(/(^\s*)|(\s*$)/g, '') == '') {
-    return true;
-  }
-
-  return false;
-};
-
-var isNotBlank = function isNotBlank(str) {
-  return !isBlank(str);
-};
-
-var isMobile = function isMobile(str) {
-  var tmp = /^[1][3-9]\d{9}$|^([6|9])\d{7}$|^[0][9]\d{8}$|^[6]([8|6])\d{5}$/;
-  var reg = new RegExp(tmp, 'g');
-  return reg.exec(str);
-};
-
-var isMobileOrTel = function isMobileOrTel(str) {
-  var tmp =
-  /^[1][3-9]\d{9}$|^([6|9])\d{7}$|^[0][9]\d{8}$|^[6]([8|6])\d{5}$|^((\d{7,8})|([0]\d{2,3})(-|\*?)(\d{7,8})|([0]\d{2,3})(-|\*?)(\d{7,8})(-|\*)(\d{1,4})|(\d{7,8})(-|\*)(\d{1,4}))$|^(0\d{2,3})?(-?)400\d{7}$|^(0\d{2,3})?(-?)800\d{7}$/;
-  var reg = new RegExp(tmp, 'g');
-  return reg.exec(str);
-};
-var changeTel = function changeTel(str) {
-  if (str.length < 10) return str;
-  if (str[0] === '0') {
-    if (str[1] === '1' || str[1] === '2') {
-      if (str[3] === '-') {
-        return str;
-      } else {
-        return str.substring(0, 3) + '-' + str.substring(3, str.length);
-      }
-
-    } else {
-      if (str[4] === '-') {
-        return str;
-      } else {
-        return str.substring(0, 4) + '-' + str.substring(4, str.length);
-      }
-
-    }
-  } else {
-    return str;
-  }
-};
-var isDecimal2 = function isDecimal2(str) {
-  var tmp = /^([0-9]{1,})(.[0-9]{1,2})?$/;
-  var reg = new RegExp(tmp, 'g');
-  return reg.exec(str);
-};
-
-var isNumber = function isNumber(str) {
-  var tmp = /^[0-9]*$/;
-  var reg = new RegExp(tmp, 'g');
-  return reg.test(str);
-};
-
-var isIdCard = function isIdCard(str) {
-  var tmp =
-  /(^[1-9]\d{5}(18|19|([23]\d))\d{2}((0[1-9])|(10|11|12))(([0-2][1-9])|10|20|30|31)\d{3}[0-9Xx]$)|(^[1-9]\d{5}\d{2}((0[1-9])|(10|11|12))(([0-2][1-9])|10|20|30|31)\d{2}$)/;
-  var reg = new RegExp(tmp, 'g');
-  return reg.exec(str);
-};
-var reportEvent = function reportEvent(name, data) {
-
-  if (uni.canIUse('reportEvent')) {
-    wx.reportEvent(name, data);
-  }
-
-};
-/** 解析url中的参数值
-    *
-    * @example
-    * const scene = getQueryVariable('"pages/index/index?scene=id%3AIKXUJa25287%3Btype%3Asendcode', 'scene')
-    * console.log(secne) // id%3AIKXUJa25287%3Btype%3Asendcode
-    *
-    * @param {String} url
-    * @param {String} variable
-    *
-    * @returns url中的参数值
-    */
-
-var getQueryVariable = function getQueryVariable(url, variable) {
-  var i = url.indexOf('?');
-
-  if (i >= 0) {
-    var parts = url.substr(i + 1).split('&');
-    var parameters = new Object();
-
-    for (var j = 0; j < parts.length; j++) {
-      var part = parts[j];
-
-      if (part.length > 0) {
-        var x = part.indexOf('=');
-
-        if (x >= 0) {
-          parameters[part.substr(0, x)] = part.substr(x + 1);
-        }
-      }
-    }
-
-    console.log(parameters);
-    return parameters[variable];
-  }
-};
-/**
-    * 根据中通省市区信息校验智能解析的省市区是否正确
-    *
-    * @param province 省
-    * @param city     市
-    * @param district 区
-    * @return 返回空字符串表示校验通过
-    */
-
-var validateAddress = function validateAddress(province, city, district) {
-  var region = uni.getStorageSync('region');
-  var provinceRes = region.find(function (item) {return item.text === province;});
-
-  if (!provinceRes) {
-    return '省';
-  }
-
-  var cityRes = provinceRes.children.find(function (item) {return item.text === city;});
-
-  if (!cityRes) {
-    return '市';
-  }
-
-  var districtRes = cityRes.children.find(function (item) {return item.text === district;});
-
-  if (!districtRes) {
-    return '区';
-  }
-
-  return '';
-};var
-
-Event = /*#__PURE__*/function () {"use strict";
-  function Event() {_classCallCheck(this, Event);
-    this._callbacks = {};
-  }_createClass(Event, [{ key: "on",
-
-
-
-
-
-
-
-
-    /**
-                                      * 监听事件
-                                      */value: function on(
-
-    eventName, callback) {
-      var _self = this;
-
-      if (!_self._callbacks[eventName]) {
-        _self._callbacks[eventName] = [];
-      }
-
-      _self._callbacks[eventName].push(callback);
-    }
-    /**
-       * 取消监听
-       */ }, { key: "off", value: function off(
-
-    eventName, callback) {
-      var _self = this;
-
-      var callbacks = _self._callbacks[eventName];
-
-      if (!callbacks) {
-        return;
-      }
-
-      var index = -1;
-
-      for (var i = 0; i < callbacks.length; i++) {
-        if (callbacks[i] === callback) {
-          index = i;
-          break;
-        }
-      }
-
-      if (index < 0) {
-        return;
-      }
-
-      _self._callbacks[eventName].splice(index, 1);
-    }
-    /**
-       * 触发事件
-       */ }, { key: "trigger", value: function trigger(
-
-    eventName) {
-      var _self = this;
-
-      console.log('触发事件:' + eventName);
-      var callbacks = _self._callbacks[eventName];
-
-      if (!callbacks || !callbacks.length) {
-        return;
-      }
-
-      var args = Array.prototype.slice.call(arguments, 1);
-
-      for (var i = 0; i < callbacks.length; i++) {
-        callbacks[i].apply(this, args);
-      }
-    } }], [{ key: "getInstance", value: function getInstance() {if (!this.instance) {this.instance = new Event();}return this.instance;} }]);return Event;}();
-
-
-var encryptMobile = function encryptMobile(mobile) {
-  if (mobile) {
-    return mobile.substring(0, 3) + '****' + mobile.substring(mobile.length - 4);
-  } else {
-    return '';
-  }
-};
-
-function copyValue(value) {
-  uni.setClipboardData({
-    data: value });
-
-};
-
-function makePhoneCall(value) {
-  console.log(getApp().globalData.userSystem);
-
-  if (getApp().globalData.userSystem.indexOf('IOS') != -1) {
-    uni.makePhoneCall({
-      phoneNumber: value });
-
-  } else {
-    uni.showModal({
-      title: '',
-      content: value,
-      confirmText: '拨打',
-      cancelColor: '#333333',
-      confirmColor: '#3B95FA',
-      success: function success(res) {
-        if (res.confirm) {
-          uni.makePhoneCall({
-            phoneNumber: value });
-
-        }
-      } });
-
-  }
-};
-function getClientTitleBarInfo() {
-  try {
-    var info = uni.getSystemInfoSync();
-    var rpxRatio = 750 / info.windowWidth;
-    var statusBarHeight = parseInt(info.statusBarHeight * rpxRatio);
-    var titleBarHeight = parseInt(44 * rpxRatio);
-    var totalBarHeight = titleBarHeight + statusBarHeight;
-    return {
-      totalBarHeight: totalBarHeight,
-      statusBarHeight: statusBarHeight,
-      titleBarHeight: titleBarHeight };
-
-  } catch (err) {
-    return {
-      totalBarHeight: 128,
-      statusBarHeight: 40,
-      titleBarHeight: 88 };
-
-  }
-}
-
-var systemInfo = {
-  mobileType: undefined,
-  system: undefined,
-  version: undefined };
-
-
-function getMobileType() {
-  if (systemInfo.mobileType) {
-    return systemInfo;
-  } else {
-    var res = uni.getSystemInfoSync();
-    var system = res.system.toLowerCase();
-    var mobileType = system.indexOf('ios') > -1 ? 'ios' : 'android';
-    systemInfo = {
-      mobileType: mobileType,
-      system: system,
-      version: res.version };
-
-    return systemInfo;
-  }
-}
-
-// 防抖
-var debounce = function debounce(fn, delay) {
-  var timer = null;
-  // eslint-disable-next-line space-before-function-paren
-  return function () {
-    var context = this;
-    var args = arguments;
-    clearTimeout(timer);
-    // eslint-disable-next-line space-before-function-paren
-    timer = setTimeout(function () {
-      fn.apply(context, args);
-    }, delay);
-  };
-};
-
-// 节流
-var throttle = function throttle(fn, threshhold) {
-  var last;
-  var timer;
-  threshhold || (threshhold = 250);
-
-  // eslint-disable-next-line space-before-function-paren
-  return function () {
-    var context = this;
-    var args = arguments;
-
-    var now = +new Date();
-
-    if (last && now < last + threshhold) {
-      clearTimeout(timer);
-
-      // eslint-disable-next-line space-before-function-paren
-      timer = setTimeout(function () {
-        last = now;
-        fn.apply(context, args);
-      }, threshhold);
-    } else {
-      last = now;
-      fn.apply(context, args);
-    }
-  };
-};
-var showTip = function showTip(str, icon, duration) {
-  uni.showToast({
-    title: str,
-    icon: icon || 'none',
-    duration: duration || 1500 });
-
-};
-// 复制 信息
-var copyInfo = function copyInfo(str, message) {
-  return new Promise(function (resolve, reject) {
-    if (str) {
-      uni.setClipboardData({
-        data: str,
-        success: function success(res) {
-          if (message) {
-            showTip(message);
-          } else {
-            showTip('复制成功');
-          }
-          resolve(res);
-        },
-        fail: function fail() {
-          showTip('复制失败，请重新尝试！');
-        } });
-
-    }
-  });
-};
-
-/**
-    * 获取地址文本
-    */
-var concatAddress = function concatAddress(data) {
-  if (!data) {
-    return '';
-  }
-  return "".concat(data.province || '').concat(data.city || '').concat(data.district || '').concat(data.address || '');
-};
-
-
-
-module.exports = {
-  formatTime: formatTime,
-  formatDate: formatDate,
-  price: price,
-  countDown: countDown,
-  formatName: formatName,
-  showModal: showModal,
-  showToast: showToast,
-  angle: angle,
-  yearMonthDay: yearMonthDay,
-  isBlank: isBlank,
-  isNotBlank: isNotBlank,
-  isMobile: isMobile,
-  isMobileOrTel: isMobileOrTel,
-  isDecimal2: isDecimal2,
-  isIdCard: isIdCard,
-  getQueryVariable: getQueryVariable,
-  validateAddress: validateAddress,
-  event: Event.getInstance(),
-  isNumber: isNumber,
-  mGetDate: mGetDate,
-  getMonthDays: getMonthDays,
-  encryptMobile: encryptMobile,
-  copyValue: copyValue,
-  makePhoneCall: makePhoneCall,
-  getClientTitleBarInfo: getClientTitleBarInfo,
-  parseAddAddress: parseAddAddress,
-  changeTel: changeTel,
-  reportEvent: reportEvent,
-  getMobileType: getMobileType, // 获取手机系统（ios, android）
-  debounce: debounce,
-  throttle: throttle,
-  showTip: showTip,
-  copyInfo: copyInfo,
-  concatAddress: concatAddress };
-/* WEBPACK VAR INJECTION */}.call(this, __webpack_require__(/*! ./node_modules/@dcloudio/uni-mp-weixin/dist/index.js */ 1)["default"]))
-
-/***/ }),
-
-/***/ 43:
+/***/ 40:
 /*!******************************************************************************!*\
   !*** D:/courierHouse/管家小程序/keeping-mini-uniapp/pages/index/common/common.js ***!
   \******************************************************************************/
@@ -24147,7 +23082,7 @@ var quickList = {
 
 /***/ }),
 
-/***/ 44:
+/***/ 41:
 /*!***********************************************************************!*\
   !*** D:/courierHouse/管家小程序/keeping-mini-uniapp/service/blePrinter.js ***!
   \***********************************************************************/
@@ -24155,10 +23090,10 @@ var quickList = {
 /***/ (function(module, exports, __webpack_require__) {
 
 "use strict";
-/* WEBPACK VAR INJECTION */(function(uni) {Object.defineProperty(exports, "__esModule", { value: true });exports.BleUtil = exports.BleWrapper = exports.Printer = void 0;var _regenerator = _interopRequireDefault(__webpack_require__(/*! ./node_modules/@babel/runtime/regenerator */ 10));var _regenerator2 = _interopRequireDefault(__webpack_require__(/*! ../libs/regenerator */ 13));
+/* WEBPACK VAR INJECTION */(function(uni) {Object.defineProperty(exports, "__esModule", { value: true });exports.BleUtil = exports.BleWrapper = exports.Printer = void 0;var _regenerator = _interopRequireDefault(__webpack_require__(/*! ./node_modules/@babel/runtime/regenerator */ 15));var _regenerator2 = _interopRequireDefault(__webpack_require__(/*! ../libs/regenerator */ 42));
 var _service = __webpack_require__(/*! ../utils/service.js */ 9);function _interopRequireDefault(obj) {return obj && obj.__esModule ? obj : { default: obj };}function ownKeys(object, enumerableOnly) {var keys = Object.keys(object);if (Object.getOwnPropertySymbols) {var symbols = Object.getOwnPropertySymbols(object);if (enumerableOnly) symbols = symbols.filter(function (sym) {return Object.getOwnPropertyDescriptor(object, sym).enumerable;});keys.push.apply(keys, symbols);}return keys;}function _objectSpread(target) {for (var i = 1; i < arguments.length; i++) {var source = arguments[i] != null ? arguments[i] : {};if (i % 2) {ownKeys(Object(source), true).forEach(function (key) {_defineProperty(target, key, source[key]);});} else if (Object.getOwnPropertyDescriptors) {Object.defineProperties(target, Object.getOwnPropertyDescriptors(source));} else {ownKeys(Object(source)).forEach(function (key) {Object.defineProperty(target, key, Object.getOwnPropertyDescriptor(source, key));});}}return target;}function _defineProperties(target, props) {for (var i = 0; i < props.length; i++) {var descriptor = props[i];descriptor.enumerable = descriptor.enumerable || false;descriptor.configurable = true;if ("value" in descriptor) descriptor.writable = true;Object.defineProperty(target, descriptor.key, descriptor);}}function _createClass(Constructor, protoProps, staticProps) {if (protoProps) _defineProperties(Constructor.prototype, protoProps);if (staticProps) _defineProperties(Constructor, staticProps);return Constructor;}function _classCallCheck(instance, Constructor) {if (!(instance instanceof Constructor)) {throw new TypeError("Cannot call a class as a function");}}function _defineProperty(obj, key, value) {if (key in obj) {Object.defineProperty(obj, key, { value: value, enumerable: true, configurable: true, writable: true });} else {obj[key] = value;}return obj;}function asyncGeneratorStep(gen, resolve, reject, _next, _throw, key, arg) {try {var info = gen[key](arg);var value = info.value;} catch (error) {reject(error);return;}if (info.done) {resolve(value);} else {Promise.resolve(value).then(_next, _throw);}}function _asyncToGenerator(fn) {return function () {var self = this,args = arguments;return new Promise(function (resolve, reject) {var gen = fn.apply(self, args);function _next(value) {asyncGeneratorStep(gen, resolve, reject, _next, _throw, "next", value);}function _throw(err) {asyncGeneratorStep(gen, resolve, reject, _next, _throw, "throw", err);}_next(undefined);});};}
 
-var utils = __webpack_require__(/*! @/utils/util.js */ 42);
+var utils = __webpack_require__(/*! @/utils/util.js */ 39);
 
 var app = getApp(); // UnicodeAnsi.js文件
 // 把Unicode转成Ansi和把Ansi转换成Unicode
@@ -25487,7 +24422,1072 @@ BleUtil = /*#__PURE__*/function () {function BleUtil() {_classCallCheck(this, Bl
 
 /***/ }),
 
-/***/ 45:
+/***/ 42:
+/*!*********************************************************************!*\
+  !*** D:/courierHouse/管家小程序/keeping-mini-uniapp/libs/regenerator.js ***!
+  \*********************************************************************/
+/*! no static exports found */
+/***/ (function(module, exports, __webpack_require__) {
+
+"use strict";
+/* WEBPACK VAR INJECTION */(function(global) {
+var _promise = _interopRequireDefault(__webpack_require__(/*! @/libs/promise.js */ 43));function _interopRequireDefault(obj) {return obj && obj.__esModule ? obj : { default: obj };} // regenerator编译后生成promise，在低端机型环境下不存在native promise，所以在此需要引入第三方promise
+/**
+ * Copyright (c) 2014, Facebook, Inc.
+ * All rights reserved.
+ *
+ * This source code is licensed under the BSD-style license found in the
+ * https://raw.github.com/facebook/regenerator/master/LICENSE file. An
+ * additional grant of patent rights can be found in the PATENTS file in
+ * the same directory.
+ */
+
+!function (global) {
+  "use strict";
+
+  var Op = Object.prototype;
+  var hasOwn = Op.hasOwnProperty;
+  var undefined; // More compressible than void 0.
+
+  var $Symbol = typeof Symbol === "function" ? Symbol : {};
+  var iteratorSymbol = $Symbol.iterator || "@@iterator";
+  var asyncIteratorSymbol = $Symbol.asyncIterator || "@@asyncIterator";
+  var toStringTagSymbol = $Symbol.toStringTag || "@@toStringTag";
+  var inModule = typeof module === "object";
+  var runtime = global.regeneratorRuntime;
+
+  if (runtime) {
+    if (inModule) {
+      // If regeneratorRuntime is defined globally and we're in a module,
+      // make the exports object identical to regeneratorRuntime.
+      module.exports = runtime;
+    } // Don't bother evaluating the rest of this file if the runtime was
+    // already defined globally.
+
+
+    return;
+  } // Define the runtime globally (as expected by generated code) as either
+  // module.exports (if we're in a module) or a new, empty object.
+
+
+  runtime = global.regeneratorRuntime = inModule ? module.exports : {};
+
+  function wrap(innerFn, outerFn, self, tryLocsList) {
+    // If outerFn provided and outerFn.prototype is a Generator, then outerFn.prototype instanceof Generator.
+    var protoGenerator = outerFn && outerFn.prototype instanceof Generator ? outerFn : Generator;
+    var generator = Object.create(protoGenerator.prototype);
+    var context = new Context(tryLocsList || []); // The ._invoke method unifies the implementations of the .next,
+    // .throw, and .return methods.
+
+    generator._invoke = makeInvokeMethod(innerFn, self, context);
+    return generator;
+  }
+
+  runtime.wrap = wrap; // Try/catch helper to minimize deoptimizations. Returns a completion
+  // record like context.tryEntries[i].completion. This interface could
+  // have been (and was previously) designed to take a closure to be
+  // invoked without arguments, but in all the cases we care about we
+  // already have an existing method we want to call, so there's no need
+  // to create a new function object. We can even get away with assuming
+  // the method takes exactly one argument, since that happens to be true
+  // in every case, so we don't have to touch the arguments object. The
+  // only additional allocation required is the completion record, which
+  // has a stable shape and so hopefully should be cheap to allocate.
+
+  function tryCatch(fn, obj, arg) {
+    try {
+      return {
+        type: "normal",
+        arg: fn.call(obj, arg) };
+
+    } catch (err) {
+      return {
+        type: "throw",
+        arg: err };
+
+    }
+  }
+
+  var GenStateSuspendedStart = "suspendedStart";
+  var GenStateSuspendedYield = "suspendedYield";
+  var GenStateExecuting = "executing";
+  var GenStateCompleted = "completed"; // Returning this object from the innerFn has the same effect as
+  // breaking out of the dispatch switch statement.
+
+  var ContinueSentinel = {}; // Dummy constructor functions that we use as the .constructor and
+  // .constructor.prototype properties for functions that return Generator
+  // objects. For full spec compliance, you may wish to configure your
+  // minifier not to mangle the names of these two functions.
+
+  function Generator() {}
+
+  function GeneratorFunction() {}
+
+  function GeneratorFunctionPrototype() {} // This is a polyfill for %IteratorPrototype% for environments that
+  // don't natively support it.
+
+
+  var IteratorPrototype = {};
+
+  IteratorPrototype[iteratorSymbol] = function () {
+    return this;
+  };
+
+  var getProto = Object.getPrototypeOf;
+  var NativeIteratorPrototype = getProto && getProto(getProto(values([])));
+
+  if (NativeIteratorPrototype && NativeIteratorPrototype !== Op && hasOwn.call(NativeIteratorPrototype, iteratorSymbol)) {
+    // This environment has a native %IteratorPrototype%; use it instead
+    // of the polyfill.
+    IteratorPrototype = NativeIteratorPrototype;
+  }
+
+  var Gp = GeneratorFunctionPrototype.prototype = Generator.prototype = Object.create(IteratorPrototype);
+  GeneratorFunction.prototype = Gp.constructor = GeneratorFunctionPrototype;
+  GeneratorFunctionPrototype.constructor = GeneratorFunction;
+  GeneratorFunctionPrototype[toStringTagSymbol] = GeneratorFunction.displayName = "GeneratorFunction"; // Helper for defining the .next, .throw, and .return methods of the
+  // Iterator interface in terms of a single ._invoke method.
+
+  function defineIteratorMethods(prototype) {
+    ["next", "throw", "return"].forEach(function (method) {
+      prototype[method] = function (arg) {
+        return this._invoke(method, arg);
+      };
+    });
+  }
+
+  runtime.isGeneratorFunction = function (genFun) {
+    var ctor = typeof genFun === "function" && genFun.constructor;
+    return ctor ? ctor === GeneratorFunction || // For the native GeneratorFunction constructor, the best we can
+    // do is to check its .name property.
+    (ctor.displayName || ctor.name) === "GeneratorFunction" : false;
+  };
+
+  runtime.mark = function (genFun) {
+    if (Object.setPrototypeOf) {
+      Object.setPrototypeOf(genFun, GeneratorFunctionPrototype);
+    } else {
+      genFun.__proto__ = GeneratorFunctionPrototype;
+
+      if (!(toStringTagSymbol in genFun)) {
+        genFun[toStringTagSymbol] = "GeneratorFunction";
+      }
+    }
+
+    genFun.prototype = Object.create(Gp);
+    return genFun;
+  }; // Within the body of any async function, `await x` is transformed to
+  // `yield regeneratorRuntime.awrap(x)`, so that the runtime can test
+  // `hasOwn.call(value, "__await")` to determine if the yielded value is
+  // meant to be awaited.
+
+
+  runtime.awrap = function (arg) {
+    return {
+      __await: arg };
+
+  };
+
+  function AsyncIterator(generator) {
+    function invoke(method, arg, resolve, reject) {
+      var record = tryCatch(generator[method], generator, arg);
+
+      if (record.type === "throw") {
+        reject(record.arg);
+      } else {
+        var result = record.arg;
+        var value = result.value;
+
+        if (value && typeof value === "object" && hasOwn.call(value, "__await")) {
+          return _promise.default.resolve(value.__await).then(function (value) {
+            invoke("next", value, resolve, reject);
+          }, function (err) {
+            invoke("throw", err, resolve, reject);
+          });
+        }
+
+        return _promise.default.resolve(value).then(function (unwrapped) {
+          // When a yielded Promise is resolved, its final value becomes
+          // the .value of the Promise<{value,done}> result for the
+          // current iteration. If the Promise is rejected, however, the
+          // result for this iteration will be rejected with the same
+          // reason. Note that rejections of yielded Promises are not
+          // thrown back into the generator function, as is the case
+          // when an awaited Promise is rejected. This difference in
+          // behavior between yield and await is important, because it
+          // allows the consumer to decide what to do with the yielded
+          // rejection (swallow it and continue, manually .throw it back
+          // into the generator, abandon iteration, whatever). With
+          // await, by contrast, there is no opportunity to examine the
+          // rejection reason outside the generator function, so the
+          // only option is to throw it from the await expression, and
+          // let the generator function handle the exception.
+          result.value = unwrapped;
+          resolve(result);
+        }, reject);
+      }
+    }
+
+    if (typeof global.process === "object" && global.process.domain) {
+      invoke = global.process.domain.bind(invoke);
+    }
+
+    var previousPromise;
+
+    function enqueue(method, arg) {
+      function callInvokeWithMethodAndArg() {
+        return new _promise.default(function (resolve, reject) {
+          invoke(method, arg, resolve, reject);
+        });
+      }
+
+      return previousPromise = // If enqueue has been called before, then we want to wait until
+      // all previous Promises have been resolved before calling invoke,
+      // so that results are always delivered in the correct order. If
+      // enqueue has not been called before, then it is important to
+      // call invoke immediately, without waiting on a callback to fire,
+      // so that the async generator function has the opportunity to do
+      // any necessary setup in a predictable way. This predictability
+      // is why the Promise constructor synchronously invokes its
+      // executor callback, and why async functions synchronously
+      // execute code before the first await. Since we implement simple
+      // async functions in terms of async generators, it is especially
+      // important to get this right, even though it requires care.
+      previousPromise ? previousPromise.then(callInvokeWithMethodAndArg, // Avoid propagating failures to Promises returned by later
+      // invocations of the iterator.
+      callInvokeWithMethodAndArg) : callInvokeWithMethodAndArg();
+    } // Define the unified helper method that is used to implement .next,
+    // .throw, and .return (see defineIteratorMethods).
+
+
+    this._invoke = enqueue;
+  }
+
+  defineIteratorMethods(AsyncIterator.prototype);
+
+  AsyncIterator.prototype[asyncIteratorSymbol] = function () {
+    return this;
+  };
+
+  runtime.AsyncIterator = AsyncIterator; // Note that simple async functions are implemented on top of
+  // AsyncIterator objects; they just return a Promise for the value of
+  // the final result produced by the iterator.
+
+  runtime.async = function (innerFn, outerFn, self, tryLocsList) {
+    var iter = new AsyncIterator(wrap(innerFn, outerFn, self, tryLocsList));
+    return runtime.isGeneratorFunction(outerFn) ? iter // If outerFn is a generator, return the full iterator.
+    : iter.next().then(function (result) {
+      return result.done ? result.value : iter.next();
+    });
+  };
+
+  function makeInvokeMethod(innerFn, self, context) {
+    var state = GenStateSuspendedStart;
+    return function invoke(method, arg) {
+      if (state === GenStateExecuting) {
+        throw new Error("Generator is already running");
+      }
+
+      if (state === GenStateCompleted) {
+        if (method === "throw") {
+          throw arg;
+        } // Be forgiving, per 25.3.3.3.3 of the spec:
+        // https://people.mozilla.org/~jorendorff/es6-draft.html#sec-generatorresume
+
+
+        return doneResult();
+      }
+
+      context.method = method;
+      context.arg = arg;
+
+      while (true) {
+        var delegate = context.delegate;
+
+        if (delegate) {
+          var delegateResult = maybeInvokeDelegate(delegate, context);
+
+          if (delegateResult) {
+            if (delegateResult === ContinueSentinel) continue;
+            return delegateResult;
+          }
+        }
+
+        if (context.method === "next") {
+          // Setting context._sent for legacy support of Babel's
+          // function.sent implementation.
+          context.sent = context._sent = context.arg;
+        } else if (context.method === "throw") {
+          if (state === GenStateSuspendedStart) {
+            state = GenStateCompleted;
+            throw context.arg;
+          }
+
+          context.dispatchException(context.arg);
+        } else if (context.method === "return") {
+          context.abrupt("return", context.arg);
+        }
+
+        state = GenStateExecuting;
+        var record = tryCatch(innerFn, self, context);
+
+        if (record.type === "normal") {
+          // If an exception is thrown from innerFn, we leave state ===
+          // GenStateExecuting and loop back for another invocation.
+          state = context.done ? GenStateCompleted : GenStateSuspendedYield;
+
+          if (record.arg === ContinueSentinel) {
+            continue;
+          }
+
+          return {
+            value: record.arg,
+            done: context.done };
+
+        } else if (record.type === "throw") {
+          state = GenStateCompleted; // Dispatch the exception by looping back around to the
+          // context.dispatchException(context.arg) call above.
+
+          context.method = "throw";
+          context.arg = record.arg;
+        }
+      }
+    };
+  } // Call delegate.iterator[context.method](context.arg) and handle the
+  // result, either by returning a { value, done } result from the
+  // delegate iterator, or by modifying context.method and context.arg,
+  // setting context.delegate to null, and returning the ContinueSentinel.
+
+
+  function maybeInvokeDelegate(delegate, context) {
+    var method = delegate.iterator[context.method];
+
+    if (method === undefined) {
+      // A .throw or .return when the delegate iterator has no .throw
+      // method always terminates the yield* loop.
+      context.delegate = null;
+
+      if (context.method === "throw") {
+        if (delegate.iterator.return) {
+          // If the delegate iterator has a return method, give it a
+          // chance to clean up.
+          context.method = "return";
+          context.arg = undefined;
+          maybeInvokeDelegate(delegate, context);
+
+          if (context.method === "throw") {
+            // If maybeInvokeDelegate(context) changed context.method from
+            // "return" to "throw", let that override the TypeError below.
+            return ContinueSentinel;
+          }
+        }
+
+        context.method = "throw";
+        context.arg = new TypeError("The iterator does not provide a 'throw' method");
+      }
+
+      return ContinueSentinel;
+    }
+
+    var record = tryCatch(method, delegate.iterator, context.arg);
+
+    if (record.type === "throw") {
+      context.method = "throw";
+      context.arg = record.arg;
+      context.delegate = null;
+      return ContinueSentinel;
+    }
+
+    var info = record.arg;
+
+    if (!info) {
+      context.method = "throw";
+      context.arg = new TypeError("iterator result is not an object");
+      context.delegate = null;
+      return ContinueSentinel;
+    }
+
+    if (info.done) {
+      // Assign the result of the finished delegate to the temporary
+      // variable specified by delegate.resultName (see delegateYield).
+      context[delegate.resultName] = info.value; // Resume execution at the desired location (see delegateYield).
+
+      context.next = delegate.nextLoc; // If context.method was "throw" but the delegate handled the
+      // exception, let the outer generator proceed normally. If
+      // context.method was "next", forget context.arg since it has been
+      // "consumed" by the delegate iterator. If context.method was
+      // "return", allow the original .return call to continue in the
+      // outer generator.
+
+      if (context.method !== "return") {
+        context.method = "next";
+        context.arg = undefined;
+      }
+    } else {
+      // Re-yield the result returned by the delegate method.
+      return info;
+    } // The delegate iterator is finished, so forget it and continue with
+    // the outer generator.
+
+
+    context.delegate = null;
+    return ContinueSentinel;
+  } // Define Generator.prototype.{next,throw,return} in terms of the
+  // unified ._invoke helper method.
+
+
+  defineIteratorMethods(Gp);
+  Gp[toStringTagSymbol] = "Generator"; // A Generator should always return itself as the iterator object when the
+  // @@iterator function is called on it. Some browsers' implementations of the
+  // iterator prototype chain incorrectly implement this, causing the Generator
+  // object to not be returned from this call. This ensures that doesn't happen.
+  // See https://github.com/facebook/regenerator/issues/274 for more details.
+
+  Gp[iteratorSymbol] = function () {
+    return this;
+  };
+
+  Gp.toString = function () {
+    return "[object Generator]";
+  };
+
+  function pushTryEntry(locs) {
+    var entry = {
+      tryLoc: locs[0] };
+
+
+    if (1 in locs) {
+      entry.catchLoc = locs[1];
+    }
+
+    if (2 in locs) {
+      entry.finallyLoc = locs[2];
+      entry.afterLoc = locs[3];
+    }
+
+    this.tryEntries.push(entry);
+  }
+
+  function resetTryEntry(entry) {
+    var record = entry.completion || {};
+    record.type = "normal";
+    delete record.arg;
+    entry.completion = record;
+  }
+
+  function Context(tryLocsList) {
+    // The root entry object (effectively a try statement without a catch
+    // or a finally block) gives us a place to store values thrown from
+    // locations where there is no enclosing try statement.
+    this.tryEntries = [{
+      tryLoc: "root" }];
+
+    tryLocsList.forEach(pushTryEntry, this);
+    this.reset(true);
+  }
+
+  runtime.keys = function (object) {
+    var keys = [];
+
+    for (var key in object) {
+      keys.push(key);
+    }
+
+    keys.reverse(); // Rather than returning an object with a next method, we keep
+    // things simple and return the next function itself.
+
+    return function next() {
+      while (keys.length) {
+        var key = keys.pop();
+
+        if (key in object) {
+          next.value = key;
+          next.done = false;
+          return next;
+        }
+      } // To avoid creating an additional object, we just hang the .value
+      // and .done properties off the next function object itself. This
+      // also ensures that the minifier will not anonymize the function.
+
+
+      next.done = true;
+      return next;
+    };
+  };
+
+  function values(iterable) {
+    if (iterable) {
+      var iteratorMethod = iterable[iteratorSymbol];
+
+      if (iteratorMethod) {
+        return iteratorMethod.call(iterable);
+      }
+
+      if (typeof iterable.next === "function") {
+        return iterable;
+      }
+
+      if (!isNaN(iterable.length)) {
+        var i = -1,
+        next = function next() {
+          while (++i < iterable.length) {
+            if (hasOwn.call(iterable, i)) {
+              next.value = iterable[i];
+              next.done = false;
+              return next;
+            }
+          }
+
+          next.value = undefined;
+          next.done = true;
+          return next;
+        };
+
+        return next.next = next;
+      }
+    } // Return an iterator with no values.
+
+
+    return {
+      next: doneResult };
+
+  }
+
+  runtime.values = values;
+
+  function doneResult() {
+    return {
+      value: undefined,
+      done: true };
+
+  }
+
+  Context.prototype = {
+    constructor: Context,
+    reset: function reset(skipTempReset) {
+      this.prev = 0;
+      this.next = 0; // Resetting context._sent for legacy support of Babel's
+      // function.sent implementation.
+
+      this.sent = this._sent = undefined;
+      this.done = false;
+      this.delegate = null;
+      this.method = "next";
+      this.arg = undefined;
+      this.tryEntries.forEach(resetTryEntry);
+
+      if (!skipTempReset) {
+        for (var name in this) {
+          // Not sure about the optimal order of these conditions:
+          if (name.charAt(0) === "t" && hasOwn.call(this, name) && !isNaN(+name.slice(1))) {
+            this[name] = undefined;
+          }
+        }
+      }
+    },
+    stop: function stop() {
+      this.done = true;
+      var rootEntry = this.tryEntries[0];
+      var rootRecord = rootEntry.completion;
+
+      if (rootRecord.type === "throw") {
+        throw rootRecord.arg;
+      }
+
+      return this.rval;
+    },
+    dispatchException: function dispatchException(exception) {
+      if (this.done) {
+        throw exception;
+      }
+
+      var context = this;
+
+      function handle(loc, caught) {
+        record.type = "throw";
+        record.arg = exception;
+        context.next = loc;
+
+        if (caught) {
+          // If the dispatched exception was caught by a catch block,
+          // then let that catch block handle the exception normally.
+          context.method = "next";
+          context.arg = undefined;
+        }
+
+        return !!caught;
+      }
+
+      for (var i = this.tryEntries.length - 1; i >= 0; --i) {
+        var entry = this.tryEntries[i];
+        var record = entry.completion;
+
+        if (entry.tryLoc === "root") {
+          // Exception thrown outside of any try block that could handle
+          // it, so set the completion value of the entire function to
+          // throw the exception.
+          return handle("end");
+        }
+
+        if (entry.tryLoc <= this.prev) {
+          var hasCatch = hasOwn.call(entry, "catchLoc");
+          var hasFinally = hasOwn.call(entry, "finallyLoc");
+
+          if (hasCatch && hasFinally) {
+            if (this.prev < entry.catchLoc) {
+              return handle(entry.catchLoc, true);
+            } else if (this.prev < entry.finallyLoc) {
+              return handle(entry.finallyLoc);
+            }
+          } else if (hasCatch) {
+            if (this.prev < entry.catchLoc) {
+              return handle(entry.catchLoc, true);
+            }
+          } else if (hasFinally) {
+            if (this.prev < entry.finallyLoc) {
+              return handle(entry.finallyLoc);
+            }
+          } else {
+            throw new Error("try statement without catch or finally");
+          }
+        }
+      }
+    },
+    abrupt: function abrupt(type, arg) {
+      for (var i = this.tryEntries.length - 1; i >= 0; --i) {
+        var entry = this.tryEntries[i];
+
+        if (entry.tryLoc <= this.prev && hasOwn.call(entry, "finallyLoc") && this.prev < entry.finallyLoc) {
+          var finallyEntry = entry;
+          break;
+        }
+      }
+
+      if (finallyEntry && (type === "break" || type === "continue") && finallyEntry.tryLoc <= arg && arg <= finallyEntry.finallyLoc) {
+        // Ignore the finally entry if control is not jumping to a
+        // location outside the try/catch block.
+        finallyEntry = null;
+      }
+
+      var record = finallyEntry ? finallyEntry.completion : {};
+      record.type = type;
+      record.arg = arg;
+
+      if (finallyEntry) {
+        this.method = "next";
+        this.next = finallyEntry.finallyLoc;
+        return ContinueSentinel;
+      }
+
+      return this.complete(record);
+    },
+    complete: function complete(record, afterLoc) {
+      if (record.type === "throw") {
+        throw record.arg;
+      }
+
+      if (record.type === "break" || record.type === "continue") {
+        this.next = record.arg;
+      } else if (record.type === "return") {
+        this.rval = this.arg = record.arg;
+        this.method = "return";
+        this.next = "end";
+      } else if (record.type === "normal" && afterLoc) {
+        this.next = afterLoc;
+      }
+
+      return ContinueSentinel;
+    },
+    finish: function finish(finallyLoc) {
+      for (var i = this.tryEntries.length - 1; i >= 0; --i) {
+        var entry = this.tryEntries[i];
+
+        if (entry.finallyLoc === finallyLoc) {
+          this.complete(entry.completion, entry.afterLoc);
+          resetTryEntry(entry);
+          return ContinueSentinel;
+        }
+      }
+    },
+    "catch": function _catch(tryLoc) {
+      for (var i = this.tryEntries.length - 1; i >= 0; --i) {
+        var entry = this.tryEntries[i];
+
+        if (entry.tryLoc === tryLoc) {
+          var record = entry.completion;
+
+          if (record.type === "throw") {
+            var thrown = record.arg;
+            resetTryEntry(entry);
+          }
+
+          return thrown;
+        }
+      } // The context.catch method must only be called with a location
+      // argument that corresponds to a known catch block.
+
+
+      throw new Error("illegal catch attempt");
+    },
+    delegateYield: function delegateYield(iterable, resultName, nextLoc) {
+      this.delegate = {
+        iterator: values(iterable),
+        resultName: resultName,
+        nextLoc: nextLoc };
+
+
+      if (this.method === "next") {
+        // Deliberately forget the last sent value so that we don't
+        // accidentally pass it on to the delegate.
+        this.arg = undefined;
+      }
+
+      return ContinueSentinel;
+    } };
+
+}( // Among the various tricks for obtaining a reference to the global
+// object, this seems to be the most reliable technique that does not
+// use indirect eval (which violates Content Security Policy).
+typeof global === "object" ? global : typeof window === "object" ? window : typeof self === "object" ? self : void 0);
+/* WEBPACK VAR INJECTION */}.call(this, __webpack_require__(/*! ./../../../../soft/HBuilderX.3.5.3.20220729/HBuilderX/plugins/uniapp-cli/node_modules/webpack/buildin/global.js */ 2)))
+
+/***/ }),
+
+/***/ 426:
+/*!*****************************************************************!*\
+  !*** D:/courierHouse/管家小程序/keeping-mini-uniapp/service/data.js ***!
+  \*****************************************************************/
+/*! no static exports found */
+/***/ (function(module, exports, __webpack_require__) {
+
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });exports.systemExpresses = exports.list = void 0;var list = [
+{
+  expressName: '中通快递',
+  id: '',
+  expressNo: 'ZTO' },
+{
+  expressName: '圆通快递',
+  id: '',
+  expressNo: 'YT' },
+{
+  expressName: '韵达快递',
+  id: '',
+  expressNo: 'YD' },
+
+{
+  expressName: '顺丰快递',
+  id: '',
+  expressNo: 'SF' },
+{
+  expressName: '宅急送',
+  id: '',
+  expressNo: 'ZJS' },
+
+{
+  expressName: '百世快递',
+  id: '',
+  expressNo: 'BEST' },
+
+{
+  expressName: 'EMS',
+  id: '',
+  expressNo: 'EMS' },
+{
+  expressName: '申通快递',
+  id: '',
+  expressNo: 'ST' }
+
+// { ztoExpressName: "圆通快递", id: '', ztoExpressNo: "YT", companyId: "", interSecrest: "", count: "", isBind: "未绑定" },
+// { ztoExpressName: "韵达快递", id: '', ztoExpressNo: "YD", companyId: "", interSecrest: "", count: "", isBind: "未绑定" },
+// { ztoExpressName: "顺丰快递", id: '', ztoExpressNo: "SF", companyId: "", interSecrest: "", count: "", isBind: "未绑定" },
+// { ztoExpressName: "宅急送", id: '', ztoExpressNo: "ZJS", companyId: "", interSecrest: "", count: "", isBind: "未绑定" },
+// { ztoExpressName: "百世快递", id: '', ztoExpressNo: "BEST", companyId: "", interSecrest: "", count: "", isBind: "未绑定" },
+// { ztoExpressName: "EMS", id: '', ztoExpressNo: "EMS", companyId: "", interSecrest: "", count: "", isBind: "未绑定" },
+// { ztoExpressName: "申通快递", id: '', ztoExpressNo: "ST", companyId: "", interSecrest: "", count: "", isBind: "未绑定" },
+];exports.list = list;
+var systemExpresses = [
+{
+  expressNo: 'ZTO',
+  expressName: '中通快递' }
+// { expressNo: 'SF', expressName: '顺丰快递' },
+// { expressNo: 'YT', expressName: '圆通快递' },
+// { expressNo: 'ST', expressName: '申通快递' },
+// { expressNo: 'YD', expressName: '韵达快递' },
+// { expressNo: 'BEST', expressName: '百世快递' },
+// { expressNo: 'ZJS', expressName: '宅急送' },
+// { expressNo: 'EMS', expressName: 'EMS' }
+];exports.systemExpresses = systemExpresses;
+
+/***/ }),
+
+/***/ 43:
+/*!*****************************************************************!*\
+  !*** D:/courierHouse/管家小程序/keeping-mini-uniapp/libs/promise.js ***!
+  \*****************************************************************/
+/*! no static exports found */
+/***/ (function(module, exports, __webpack_require__) {
+
+/* WEBPACK VAR INJECTION */(function(global) {(function (root) {
+  // Store setTimeout reference so promise-polyfill will be unaffected by
+  // other code modifying setTimeout (like sinon.useFakeTimers())
+  var setTimeoutFunc = setTimeout;
+
+  function noop() {} // Polyfill for Function.prototype.bind
+
+  function bind(fn, thisArg) {
+    return function () {
+      fn.apply(thisArg, arguments);
+    };
+  }
+
+  function Promise(fn) {
+    if (typeof this !== 'object') throw new TypeError('Promises must be constructed via new');
+    if (typeof fn !== 'function') throw new TypeError('not a function');
+    this._state = 0;
+    this._handled = false;
+    this._value = undefined;
+    this._deferreds = [];
+    doResolve(fn, this);
+  }
+
+  function handle(self, deferred) {
+    while (self._state === 3) {
+      self = self._value;
+    }
+
+    if (self._state === 0) {
+      self._deferreds.push(deferred);
+
+      return;
+    }
+
+    self._handled = true;
+
+    Promise._immediateFn(function () {
+      var cb = self._state === 1 ? deferred.onFulfilled : deferred.onRejected;
+
+      if (cb === null) {
+        (self._state === 1 ? resolve : reject)(deferred.promise, self._value);
+        return;
+      }
+
+      var ret;
+
+      try {
+        ret = cb(self._value);
+      } catch (e) {
+        reject(deferred.promise, e);
+        return;
+      }
+
+      resolve(deferred.promise, ret);
+    });
+  }
+
+  function resolve(self, newValue) {
+    try {
+      // Promise Resolution Procedure: https://github.com/promises-aplus/promises-spec#the-promise-resolution-procedure
+      if (newValue === self) throw new TypeError('A promise cannot be resolved with itself.');
+
+      if (newValue && (typeof newValue === 'object' || typeof newValue === 'function')) {
+        var then = newValue.then;
+
+        if (newValue instanceof Promise) {
+          self._state = 3;
+          self._value = newValue;
+          finale(self);
+          return;
+        } else if (typeof then === 'function') {
+          doResolve(bind(then, newValue), self);
+          return;
+        }
+      }
+
+      self._state = 1;
+      self._value = newValue;
+      finale(self);
+    } catch (e) {
+      reject(self, e);
+    }
+  }
+
+  function reject(self, newValue) {
+    self._state = 2;
+    self._value = newValue;
+    finale(self);
+  }
+
+  function finale(self) {
+    if (self._state === 2 && self._deferreds.length === 0) {
+      Promise._immediateFn(function () {
+        if (!self._handled) {
+          Promise._unhandledRejectionFn(self._value);
+        }
+      });
+    }
+
+    for (var i = 0, len = self._deferreds.length; i < len; i++) {
+      handle(self, self._deferreds[i]);
+    }
+
+    self._deferreds = null;
+  }
+
+  function Handler(onFulfilled, onRejected, promise) {
+    this.onFulfilled = typeof onFulfilled === 'function' ? onFulfilled : null;
+    this.onRejected = typeof onRejected === 'function' ? onRejected : null;
+    this.promise = promise;
+  }
+  /**
+     * Take a potentially misbehaving resolver function and make sure
+     * onFulfilled and onRejected are only called once.
+     *
+     * Makes no guarantees about asynchrony.
+     */
+
+  function doResolve(fn, self) {
+    var done = false;
+
+    try {
+      fn(
+      function (value) {
+        if (done) return;
+        done = true;
+        resolve(self, value);
+      },
+      function (reason) {
+        if (done) return;
+        done = true;
+        reject(self, reason);
+      });
+
+    } catch (ex) {
+      if (done) return;
+      done = true;
+      reject(self, ex);
+    }
+  }
+
+  Promise.prototype['catch'] = function (onRejected) {
+    return this.then(null, onRejected);
+  };
+
+  Promise.prototype.then = function (onFulfilled, onRejected) {
+    var prom = new this.constructor(noop);
+    handle(this, new Handler(onFulfilled, onRejected, prom));
+    return prom;
+  };
+
+  Promise.all = function (arr) {
+    var args = Array.prototype.slice.call(arr);
+    return new Promise(function (resolve, reject) {
+      if (args.length === 0) return resolve([]);
+      var remaining = args.length;
+
+      function res(i, val) {
+        try {
+          if (val && (typeof val === 'object' || typeof val === 'function')) {
+            var then = val.then;
+
+            if (typeof then === 'function') {
+              then.call(
+              val,
+              function (val) {
+                res(i, val);
+              },
+              reject);
+
+              return;
+            }
+          }
+
+          args[i] = val;
+
+          if (--remaining === 0) {
+            resolve(args);
+          }
+        } catch (ex) {
+          reject(ex);
+        }
+      }
+
+      for (var i = 0; i < args.length; i++) {
+        res(i, args[i]);
+      }
+    });
+  };
+
+  Promise.resolve = function (value) {
+    if (value && typeof value === 'object' && value.constructor === Promise) {
+      return value;
+    }
+
+    return new Promise(function (resolve) {
+      resolve(value);
+    });
+  };
+
+  Promise.reject = function (value) {
+    return new Promise(function (resolve, reject) {
+      reject(value);
+    });
+  };
+
+  Promise.race = function (values) {
+    return new Promise(function (resolve, reject) {
+      for (var i = 0, len = values.length; i < len; i++) {
+        values[i].then(resolve, reject);
+      }
+    });
+  }; // Use polyfill for setImmediate for performance gains
+
+  Promise._immediateFn =
+  typeof setImmediate === 'function' &&
+  function (fn) {
+    setImmediate(fn);
+  } ||
+  function (fn) {
+    setTimeoutFunc(fn, 0);
+  };
+
+  Promise._unhandledRejectionFn = function _unhandledRejectionFn(err) {
+    if (typeof console !== 'undefined' && console) {
+      console.warn('Possible Unhandled Promise Rejection:', err); // eslint-disable-line no-console
+    }
+  };
+  /**
+      * Set the immediate function to execute callbacks
+      * @param fn {function} Function to execute
+      * @deprecated
+      */
+
+  Promise._setImmediateFn = function _setImmediateFn(fn) {
+    Promise._immediateFn = fn;
+  };
+  /**
+      * Change the function to execute on unhandled rejection
+      * @param {function} fn Function to execute on unhandled rejection
+      * @deprecated
+      */
+
+  Promise._setUnhandledRejectionFn = function _setUnhandledRejectionFn(fn) {
+    Promise._unhandledRejectionFn = fn;
+  };
+
+  if ( true && module.exports) {
+    module.exports = Promise;
+  } else if (!root.Promise) {
+    root.Promise = Promise;
+  }
+
+  root.Promise = Promise;
+})(global);
+/* WEBPACK VAR INJECTION */}.call(this, __webpack_require__(/*! ./../../../../soft/HBuilderX.3.5.3.20220729/HBuilderX/plugins/uniapp-cli/node_modules/webpack/buildin/global.js */ 2)))
+
+/***/ }),
+
+/***/ 44:
 /*!******************************************************************!*\
   !*** D:/courierHouse/管家小程序/keeping-mini-uniapp/utils/newBill.js ***!
   \******************************************************************/
@@ -25497,7 +25497,7 @@ BleUtil = /*#__PURE__*/function () {function BleUtil() {_classCallCheck(this, Bl
 "use strict";
 /* WEBPACK VAR INJECTION */(function(uni) {Object.defineProperty(exports, "__esModule", { value: true });exports.tryGoToNewBill = void 0;var _service = __webpack_require__(/*! ./service.js */ 9);
 
-var moment = __webpack_require__(/*! @/libs/moment.js */ 46);
+var moment = __webpack_require__(/*! @/libs/moment.js */ 45);
 
 var app = getApp();
 
@@ -25578,7 +25578,7 @@ var tryGoToNewBill = function tryGoToNewBill(absoluteShow) {
 
 /***/ }),
 
-/***/ 46:
+/***/ 45:
 /*!****************************************************************!*\
   !*** D:/courierHouse/管家小程序/keeping-mini-uniapp/libs/moment.js ***!
   \****************************************************************/
@@ -28353,11 +28353,11 @@ var tryGoToNewBill = function tryGoToNewBill(absoluteShow) {
     c);
 
 });
-/* WEBPACK VAR INJECTION */}.call(this, __webpack_require__(/*! ./../../../../soft/HBuilderX.3.5.3.20220729/HBuilderX/plugins/uniapp-cli/node_modules/webpack/buildin/module.js */ 47)(module)))
+/* WEBPACK VAR INJECTION */}.call(this, __webpack_require__(/*! ./../../../../soft/HBuilderX.3.5.3.20220729/HBuilderX/plugins/uniapp-cli/node_modules/webpack/buildin/module.js */ 46)(module)))
 
 /***/ }),
 
-/***/ 47:
+/***/ 46:
 /*!***********************************!*\
   !*** (webpack)/buildin/module.js ***!
   \***********************************/
@@ -28420,8 +28420,8 @@ function _classCallCheck(instance, Constructor) {if (!(instance instanceof Const
 /***/ (function(module, exports, __webpack_require__) {
 
 "use strict";
-/* WEBPACK VAR INJECTION */(function(uni) {var _regenerator = _interopRequireDefault(__webpack_require__(/*! ./node_modules/@babel/runtime/regenerator */ 10));var _service = __webpack_require__(/*! ../utils/service */ 9);
-var _regenerator2 = _interopRequireDefault(__webpack_require__(/*! ../libs/regenerator */ 13));function _interopRequireDefault(obj) {return obj && obj.__esModule ? obj : { default: obj };}function asyncGeneratorStep(gen, resolve, reject, _next, _throw, key, arg) {try {var info = gen[key](arg);var value = info.value;} catch (error) {reject(error);return;}if (info.done) {resolve(value);} else {Promise.resolve(value).then(_next, _throw);}}function _asyncToGenerator(fn) {return function () {var self = this,args = arguments;return new Promise(function (resolve, reject) {var gen = fn.apply(self, args);function _next(value) {asyncGeneratorStep(gen, resolve, reject, _next, _throw, "next", value);}function _throw(err) {asyncGeneratorStep(gen, resolve, reject, _next, _throw, "throw", err);}_next(undefined);});};} // 用户选择的打印模版key
+/* WEBPACK VAR INJECTION */(function(uni) {var _regenerator = _interopRequireDefault(__webpack_require__(/*! ./node_modules/@babel/runtime/regenerator */ 15));var _service = __webpack_require__(/*! ../utils/service */ 9);
+var _regenerator2 = _interopRequireDefault(__webpack_require__(/*! ../libs/regenerator */ 42));function _interopRequireDefault(obj) {return obj && obj.__esModule ? obj : { default: obj };}function asyncGeneratorStep(gen, resolve, reject, _next, _throw, key, arg) {try {var info = gen[key](arg);var value = info.value;} catch (error) {reject(error);return;}if (info.done) {resolve(value);} else {Promise.resolve(value).then(_next, _throw);}}function _asyncToGenerator(fn) {return function () {var self = this,args = arguments;return new Promise(function (resolve, reject) {var gen = fn.apply(self, args);function _next(value) {asyncGeneratorStep(gen, resolve, reject, _next, _throw, "next", value);}function _throw(err) {asyncGeneratorStep(gen, resolve, reject, _next, _throw, "throw", err);}_next(undefined);});};} // 用户选择的打印模版key
 
 var printTemplateKey = 'printTemplate'; // 面单模版存、取
 
@@ -28487,7 +28487,7 @@ module.exports = {
 
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });exports.isAllFull = exports.isAllEmpty = void 0;var _lang = __webpack_require__(/*! @/utils/lang */ 686);
-var _util = __webpack_require__(/*! @/utils/util */ 42);
+var _util = __webpack_require__(/*! @/utils/util */ 39);
 // 信息是否全空
 var isAllEmpty = function isAllEmpty(val) {
   var res = true;
@@ -28555,7 +28555,7 @@ function isEmpty(value) {
 
 /***/ }),
 
-/***/ 88:
+/***/ 87:
 /*!***************************************************************************!*\
   !*** D:/courierHouse/管家小程序/keeping-mini-uniapp/pages/center/data/data.js ***!
   \***************************************************************************/
@@ -28690,9 +28690,2199 @@ function getPlatform() {
   !*** D:/courierHouse/管家小程序/keeping-mini-uniapp/utils/service.js ***!
   \******************************************************************/
 /*! no static exports found */
-/***/ (function(module, exports) {
+/***/ (function(module, exports, __webpack_require__) {
 
-throw new Error("Module build failed (from ./node_modules/babel-loader/lib/index.js):\nSyntaxError: D:\\courierHouse\\管家小程序\\keeping-mini-uniapp\\utils\\service.js: Unexpected token (8:0)\n\n   6 | export const ENV = 'test'\n   7 | const baseUrl = {\n>  8 | <<<<<<< HEAD\n     | ^\n   9 |   dev: 'https://kdgjxcx.gw-dev.ztosys.com',\n  10 |   // test: 'https://kdgj2.test.ztosys.com',\n  11 |   test: 'https://kdgjxcx.gw-test.ztosys.com',\n    at Object._raise (D:\\soft\\HBuilderX.3.5.3.20220729\\HBuilderX\\plugins\\uniapp-cli\\node_modules\\@babel\\parser\\lib\\index.js:746:17)\n    at Object.raiseWithData (D:\\soft\\HBuilderX.3.5.3.20220729\\HBuilderX\\plugins\\uniapp-cli\\node_modules\\@babel\\parser\\lib\\index.js:739:17)\n    at Object.raise (D:\\soft\\HBuilderX.3.5.3.20220729\\HBuilderX\\plugins\\uniapp-cli\\node_modules\\@babel\\parser\\lib\\index.js:733:17)\n    at Object.unexpected (D:\\soft\\HBuilderX.3.5.3.20220729\\HBuilderX\\plugins\\uniapp-cli\\node_modules\\@babel\\parser\\lib\\index.js:8807:16)\n    at Object.parseIdentifierName (D:\\soft\\HBuilderX.3.5.3.20220729\\HBuilderX\\plugins\\uniapp-cli\\node_modules\\@babel\\parser\\lib\\index.js:10823:18)\n    at Object.parseIdentifier (D:\\soft\\HBuilderX.3.5.3.20220729\\HBuilderX\\plugins\\uniapp-cli\\node_modules\\@babel\\parser\\lib\\index.js:10800:23)\n    at Object.parseMaybePrivateName (D:\\soft\\HBuilderX.3.5.3.20220729\\HBuilderX\\plugins\\uniapp-cli\\node_modules\\@babel\\parser\\lib\\index.js:10157:19)\n    at Object.parsePropertyName (D:\\soft\\HBuilderX.3.5.3.20220729\\HBuilderX\\plugins\\uniapp-cli\\node_modules\\@babel\\parser\\lib\\index.js:10624:126)\n    at Object.parseObjectMember (D:\\soft\\HBuilderX.3.5.3.20220729\\HBuilderX\\plugins\\uniapp-cli\\node_modules\\@babel\\parser\\lib\\index.js:10525:10)\n    at Object.parseObj (D:\\soft\\HBuilderX.3.5.3.20220729\\HBuilderX\\plugins\\uniapp-cli\\node_modules\\@babel\\parser\\lib\\index.js:10448:25)\n    at Object.parseExprAtom (D:\\soft\\HBuilderX.3.5.3.20220729\\HBuilderX\\plugins\\uniapp-cli\\node_modules\\@babel\\parser\\lib\\index.js:10055:28)\n    at Object.parseExprAtom (D:\\soft\\HBuilderX.3.5.3.20220729\\HBuilderX\\plugins\\uniapp-cli\\node_modules\\@babel\\parser\\lib\\index.js:4638:20)\n    at Object.parseExprSubscripts (D:\\soft\\HBuilderX.3.5.3.20220729\\HBuilderX\\plugins\\uniapp-cli\\node_modules\\@babel\\parser\\lib\\index.js:9656:23)\n    at Object.parseMaybeUnary (D:\\soft\\HBuilderX.3.5.3.20220729\\HBuilderX\\plugins\\uniapp-cli\\node_modules\\@babel\\parser\\lib\\index.js:9636:21)\n    at Object.parseExprOps (D:\\soft\\HBuilderX.3.5.3.20220729\\HBuilderX\\plugins\\uniapp-cli\\node_modules\\@babel\\parser\\lib\\index.js:9506:23)\n    at Object.parseMaybeConditional (D:\\soft\\HBuilderX.3.5.3.20220729\\HBuilderX\\plugins\\uniapp-cli\\node_modules\\@babel\\parser\\lib\\index.js:9479:23)");
+"use strict";
+/* WEBPACK VAR INJECTION */(function(uni) {Object.defineProperty(exports, "__esModule", { value: true });exports.login = exports.miniappLogin = exports.wxLogin = exports.wxGetUserInfo = exports.parseAddressByImage = exports.editOrder = exports.syncWeChatAddress = exports.loginOrRegisterBySmsVerifyCode = exports.getCaptchaImage = exports.sendLoginOrRegisterSmsVerifyCode = exports.getEorderSetting = exports.getDefaultSendAddress = exports.deleteReceiverAddess = exports.addOrUpdateReceiverAddess = exports.getReceiverAddess = exports.addOrUpdateSenderAddess = exports.getSenderAddess = exports.parseAddress = exports.addOrder = exports.getFavoriteGood = exports.setUserHobby = exports.getUserHobby = exports.wechatAuthBind = exports.personalRealName = exports.userRealName = exports.queryDeviceDeploy = exports.cloudPrintScan = exports.getSalesMan = exports.addOrUpdateSalesMan = exports.batchCancelOrder = exports.batchOrderToZto = exports.cancelUserBind = exports.bbk_addOrder = exports.getGPSAddress = exports.searchShevles = exports.addShevles = exports.generateShevlesNo = exports.bbkDeleteProduct = exports.bbkAddOrUpdateProduct = exports.bbkQueryProductList = exports.myGoods = exports.bbk_updateOrder = exports.searchOrders = exports.getOpenIdTokenInfo = exports.saveUserMiniApp = exports.generateGraphicVerificationCode = exports.queryMiniTemplates = exports.sendvericode = exports.selectSendToMe = exports.reprintOrder = exports.deleteUserLastDevice = exports.doPrint = exports.queryUserLastPrinter = exports.saveUserLastPrinter = exports.orderBillCodeTrack = exports.deleteElectronicInfoNew = exports.deleteElectronicInfo = exports.queryElectronicSiteInfo = exports.saveorUpdatelectronicInfoNew = exports.saveorUpdatelectronicInfo = exports.getElectronicInfo = exports.addOrUpdateAbnormalDeploy = exports.getMiniAppUserDeploy = exports.deleteOrder = exports.sendOrders = exports.profileGetMiniAppShops = exports.updateOrder = exports.selectPayOrderList = exports.printOrders = exports.replyProblem = exports.countMiniProblemInfo = exports.getProblemSwitchStatus = exports.setProblemSwitchStatus = exports.saveStatus = exports.getStatus = exports.getWeChatUserInfo = exports.getProblemOrders = exports.queryProblemByBillCode = exports.selectExceptionBillInfo = exports.selectOrderInfo = exports.getProblemOrderInfo = exports.exceptionList = exports.selectBillList = exports.queryOrderStatusTotal = exports.loadSystemInfo = exports.queryUnicodeUrl = exports.queryAnsicodeUrl = exports.loadAnsicodeChr = exports.loadUnicodeChr = exports.handleRegionData = exports.base64src = exports.getToken = exports.loadRegionData = exports.getShopLink = exports.pddUrlDecrypt = exports.newBillOrigin = exports.adBaseUrl = exports.uploadUrl = exports.wayBillUrl = exports.ENV = void 0;exports.getJdSignForMiniApp = exports.selectOrderByMasterIdForMiniApp = exports.signPddMethodMini = exports.decryptByOldIdMini = exports.cannotArriveListMini = exports.canArriveMini = exports.searchMini = exports.findWithParamsMini = exports.queryWayBillCountMini = exports.findWithCountParamsMini = exports.addOrUpdateAbnormalDeployMini = exports.getAbnormalDeploysMini = exports.selectOrderList = exports.editMiniOrder = exports.checkPrintOrderMini = exports.selectOrderInfoV2 = exports.rePrintMiniAppOrder = exports.queryElectronicMini = exports.getBillCodeAhead = exports.savaOrUpdateMiniTemplateFields = exports.queryMiniTemplatesNew = exports.getMiniTemplateFields = exports.addOrderMiniNew = exports.zztOrderNumberBatWithIncrements = exports.getUserElectrialInfoMini = exports.getTraceInfo = exports.getBills = exports.cancelOrderApi = exports.chargeHistoryApi = exports.toPayApi = exports.createMiniOrderApi = exports.getPayPriceApi = exports.getSheetListApi = exports.grayApi = exports.reportAdEvent = exports.queryListAdInfo = exports.setPriceRemind = exports.getPriceSetting = exports.pollingExportStatus = exports.exportStatment = exports.pageProtocolStatment = exports.queryUpdateAddressRecord = exports.miniUpdateAgentInfo = exports.miniVerifyAgentIsExist = exports.cancelProxyOrder = exports.sumbitProxyOrder = exports.addSupplierAgentRelationship = exports.updateSupplierAgentRelationship = exports.querySupplierInfo = exports.getMyAgentList = exports.pageOrdersWithMobile = exports.queryBanners = exports.sendCodeOrderDetail = exports.bbkOrderDetail = exports.sendCodeStatus = exports.addSendingCodeOrder = exports.getSendingCodeInfo = exports.generateSendingCode = exports.getSendingCodeByUser = exports.saveUserTags = exports.recordNotice = exports.queryNotice = exports.miniPlatformAuthor = exports.selectOrderInfos = exports.setBuriedPoint = exports.setJuanPiKey = exports.queryInterceptors = exports.cancelInterceptors = exports.addInterceptors = exports.checkBillCode = exports.approveRemind = exports.getStaffInfoByCode = exports.queryProtocolInfoList = exports.queryProtocolInfo = exports.miniRealName = exports.applyProtocol = exports.getAllBrands = exports.getByBrand = exports.getPrinterConfig = exports.deleteDeviceDeploy = exports.updateDeviceLabel = exports.AddOrderPrintRecord = exports.getMailNo = exports.zztOrderNumberBat = exports.ZZTOrderNumber = exports.GetProtocolDetailsByUser = exports.addShareAccount = exports.generateSheetshareCode = exports.queryShareAccount = exports.queryShareSheetRecord = exports.updateShareUseUserRemark = exports.deleteShareAccount = exports.queryShareSheetNum = exports.getProtocolSatffElectronicInfoNew = exports.getProtocolSatffElectronicInfo = exports.updateCustomerShopInfo = exports.updateCustomerUserInfo = exports.getCustomerUserInfo = exports.wechatSwitchMobile = exports.switchMobile = void 0;exports.getSecTokenByBX = exports.taoBaoToptokenApi = exports.taobaoSignApi = exports.onlineAuthShopApi = exports.getShopsBaseInfoApi = exports.getPropertiesFromApollo = exports.getDefaultShopInfo = exports.addOrUpdateAddress = exports.deleteAddressList = exports.pageAddress = exports.limitAddressExportMaxCount = exports.getMiniFileUrl = exports.exportMiniStopArea = exports.cannotArriveLimitMini = exports.updateRemark = exports.deleteFaceShare = exports.getJdOrderData = exports.pddReceiverAddress = exports.pddReceiverPhone = exports.pddReceiverName = void 0;var _regenerator = _interopRequireDefault(__webpack_require__(/*! ./node_modules/@babel/runtime/regenerator */ 15));var _regenerator2 = _interopRequireDefault(__webpack_require__(/*! ../libs/regenerator */ 42));
+var _userDto = __webpack_require__(/*! @/utils/userDto.js */ 10);
+var _data = __webpack_require__(/*! ../service/data */ 426);function _interopRequireDefault(obj) {return obj && obj.__esModule ? obj : { default: obj };}function _slicedToArray(arr, i) {return _arrayWithHoles(arr) || _iterableToArrayLimit(arr, i) || _unsupportedIterableToArray(arr, i) || _nonIterableRest();}function _nonIterableRest() {throw new TypeError("Invalid attempt to destructure non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method.");}function _unsupportedIterableToArray(o, minLen) {if (!o) return;if (typeof o === "string") return _arrayLikeToArray(o, minLen);var n = Object.prototype.toString.call(o).slice(8, -1);if (n === "Object" && o.constructor) n = o.constructor.name;if (n === "Map" || n === "Set") return Array.from(o);if (n === "Arguments" || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(n)) return _arrayLikeToArray(o, minLen);}function _arrayLikeToArray(arr, len) {if (len == null || len > arr.length) len = arr.length;for (var i = 0, arr2 = new Array(len); i < len; i++) {arr2[i] = arr[i];}return arr2;}function _iterableToArrayLimit(arr, i) {if (typeof Symbol === "undefined" || !(Symbol.iterator in Object(arr))) return;var _arr = [];var _n = true;var _d = false;var _e = undefined;try {for (var _i = arr[Symbol.iterator](), _s; !(_n = (_s = _i.next()).done); _n = true) {_arr.push(_s.value);if (i && _arr.length === i) break;}} catch (err) {_d = true;_e = err;} finally {try {if (!_n && _i["return"] != null) _i["return"]();} finally {if (_d) throw _e;}}return _arr;}function _arrayWithHoles(arr) {if (Array.isArray(arr)) return arr;}function asyncGeneratorStep(gen, resolve, reject, _next, _throw, key, arg) {try {var info = gen[key](arg);var value = info.value;} catch (error) {reject(error);return;}if (info.done) {resolve(value);} else {Promise.resolve(value).then(_next, _throw);}}function _asyncToGenerator(fn) {return function () {var self = this,args = arguments;return new Promise(function (resolve, reject) {var gen = fn.apply(self, args);function _next(value) {asyncGeneratorStep(gen, resolve, reject, _next, _throw, "next", value);}function _throw(err) {asyncGeneratorStep(gen, resolve, reject, _next, _throw, "throw", err);}_next(undefined);});};}function ownKeys(object, enumerableOnly) {var keys = Object.keys(object);if (Object.getOwnPropertySymbols) {var symbols = Object.getOwnPropertySymbols(object);if (enumerableOnly) symbols = symbols.filter(function (sym) {return Object.getOwnPropertyDescriptor(object, sym).enumerable;});keys.push.apply(keys, symbols);}return keys;}function _objectSpread(target) {for (var i = 1; i < arguments.length; i++) {var source = arguments[i] != null ? arguments[i] : {};if (i % 2) {ownKeys(Object(source), true).forEach(function (key) {_defineProperty(target, key, source[key]);});} else if (Object.getOwnPropertyDescriptors) {Object.defineProperties(target, Object.getOwnPropertyDescriptors(source));} else {ownKeys(Object(source)).forEach(function (key) {Object.defineProperty(target, key, Object.getOwnPropertyDescriptor(source, key));});}}return target;}function _defineProperty(obj, key, value) {if (key in obj) {Object.defineProperty(obj, key, { value: value, enumerable: true, configurable: true, writable: true });} else {obj[key] = value;}return obj;}var _require =
+__webpack_require__(/*! ./zcat.uni.min.js */ 21),zcat = _require.zcat;
+var CONTENT_TYPE = 'application/x-www-form-urlencoded; charset=UTF-8';
+var ENV = 'test';exports.ENV = ENV;
+var baseUrl = {
+  dev: 'https://kdgjxcx.gw-dev.ztosys.com',
+  // test: 'https://kdgj2.test.ztosys.com',
+  test: 'https://kdgjxcx.gw-test.ztosys.com',
+  test2: 'https://kdgjxcx.gw-test.ztosys.com',
+  pro: 'https://yddapp.zto.com',
+  mock: 'http://yapi.dev.ztosys.com/mock/2334' }[
+ENV];
+var userCenterCaptchaImageUrl = {
+  dev: 'https://mapi-test.zto.cn',
+  test: 'https://mapi-test.zto.cn',
+  test2: 'https://mapi-test.zto.cn',
+  pro: 'https://mapi.zto.com',
+  mock: 'http://yapi.dev.ztosys.com/mock/2334' }[
+ENV];
+var userCenterUrl = {
+  dev: 'http://10.9.35.55:8080',
+  test: 'http://10.9.35.55:8080',
+  test2: 'http://10.9.35.55:8080',
+  pro: 'https://hdgateway.zto.com',
+  mock: 'http://yapi.dev.ztosys.com/mock/2334' }[
+ENV];
+var bsUrl = {
+  dev: 'http://10.9.35.91',
+  test: 'http://10.9.35.91',
+  test2: 'http://10.9.35.91',
+  pro: 'https://yundadan.zto.com',
+  mock: 'http://yapi.dev.ztosys.com/mock/2334' }[
+ENV];
+var buriedPointUrl = {
+  dev: 'http://10.9.44.74:8080',
+  test: 'http://10.9.44.74:8080',
+  test2: 'http://10.9.44.74:8080',
+  pro: 'https://bpgateway.zto.com',
+  mock: 'http://yapi.dev.ztosys.com/mock/2334' }[
+ENV];
+var wayBillUrl = {
+  // dev: 'http://10.10.129.116:8080/index.html',//本地测试
+  dev: 'https://eprint.zto.com/billTrack/index.html',
+  pro: 'https://eprint.zto.com/billTrack/index.html',
+  test: 'https://eprint.zto.com/billTrack/index.html',
+  test2: 'https://eprint.zto.com/billTrack/index.html',
+  mock: 'http://yapi.dev.ztosys.com/mock/2334' }[
+ENV];exports.wayBillUrl = wayBillUrl;
+var uploadUrl = {
+  dev: 'https://keeper.zto.com',
+  pro: 'https://keeper.zto.com',
+  test: 'https://keeper.zto.com',
+  test2: 'https://keeper.zto.com',
+  mock: 'http://yapi.dev.ztosys.com/mock/2334' }[
+ENV]; //广告中心接口域名
+exports.uploadUrl = uploadUrl;
+var adBaseUrl = {
+  pro: 'https://ad-putting.gw.zt-express.com',
+  test: 'https://ad-putting.gw-test.ztosys.com',
+  test2: 'https://ad-putting.gw-test.ztosys.com',
+  dev: 'https://ad-putting.gw-test.ztosys.com',
+  mock: 'http://yapi.dev.ztosys.com/mock/2334' }[
+ENV]; // 年度账单H5域名
+exports.adBaseUrl = adBaseUrl;
+var newBillOrigin = {
+  pro: 'https://steward-new-bill.zto.com',
+  test: 'https://steward-new-bill.test.ztosys.com',
+  test2: 'https://steward-new-bill.test.ztosys.com',
+  // test: 'http://10.10.137.83:8080',
+  dev: 'https://steward-new-bill.kf.ztosys.com',
+  mock: 'http://yapi.dev.ztosys.com/mock/2334' }[
+ENV]; // 获取店铺的对接链接
+exports.newBillOrigin = newBillOrigin;var pddUrlDecrypt = {
+  pro: 'https://kdgjpdd.zt-express.com',
+  // test: 'https://ksgj.test.ztosys.com',
+  test: 'https://kdgjpdd.zt-express.com',
+  test2: 'https://kdgjpdd.zt-express.com',
+  dev: 'https://kdgjpdd.zt-express.com',
+  mock: 'https://kdgjpdd.zt-express.com' }[
+ENV]; // 年度账单H5域名
+exports.pddUrlDecrypt = pddUrlDecrypt;var getShopLink = function getShopLink(platform, userid) {
+  var link = "".concat(bsUrl, "/authForMini?platform=") + platform + '&user=' + userid + '&token=' + _userDto.dto.getUserDto.xToken;
+  return link;
+};exports.getShopLink = getShopLink;
+
+function invokeAsync(url, params) {
+  return new Promise(function (resolve, reject) {
+    var context = _objectSpread(_objectSpread({
+      url: url },
+    params), {}, {
+      success: function success(res) {
+        if (res.data && res.data.statusCode === 'S208') {
+          uni.hideLoading();
+          wxLogin().
+          then(function (resWxLogin) {return miniappLogin(resWxLogin);}).
+          then( /*#__PURE__*/function () {var _ref = _asyncToGenerator( /*#__PURE__*/_regenerator.default.mark(function _callee(resMiniLogin) {return _regenerator.default.wrap(function _callee$(_context) {while (1) {switch (_context.prev = _context.next) {case 0:if (
+
+                      resMiniLogin) {_context.next = 3;break;}
+                      uni.showModal({
+                        title: '温馨提示',
+                        content: '登录后才可进行更多操作，请登录',
+                        cancelText: '暂不登录',
+                        confirmText: '立即登录',
+                        cancelColor: '#333333',
+                        confirmColor: '#3B95FA',
+                        success: function success(res) {
+                          if (res.confirm) {
+                            uni.navigateTo({ url: '/pages/authorization/authorization' });
+                          }
+                        } });return _context.abrupt("return",
+
+                      false);case 3:
+                      // debugger
+                      // 初始化页面，尝试唤起年度账单
+                      resolve(res.data);case 4:case "end":return _context.stop();}}}, _callee);}));return function (_x) {return _ref.apply(this, arguments);};}());
+
+          // uni.showModal({
+          //     title: '温馨提示',
+          //     content: '登录后才可进行更多操作，请登录',
+          //     cancelText: '暂不登录',
+          //     confirmText: '立即登录',
+          //     cancelColor: '#333333',
+          //     confirmColor: '#3B95FA',
+          //     success: function (res) {
+          //         if (res.confirm) {
+          //             uni.navigateTo({
+          //                 url: '/pages/authorization/authorization'
+          //             });
+          //         }
+          //     }
+          // });
+        } else {
+          resolve(res.data);
+        }
+      },
+      fail: function fail(err) {
+        reject(err);
+      } });
+
+    console.log('[wx.request] ', url, params);
+    uni.request(context);
+  });
+}
+
+function invokeAuthenticate(url, params, version) {
+  var userDto = _userDto.dto.getUserDto;
+  params.data['unionid'] = userDto.unionid;
+  params.method = 'POST';
+
+  if (userDto && userDto.openid && userDto.openid != undefined && userDto.openid != 'undefined') {
+    params.data['openid'] = userDto.openid;
+    params.header = {
+      'content-type': CONTENT_TYPE,
+      'X-Token': userDto.xToken,
+      'clientsource': 'miniApp' };
+
+    if (ENV === 'test2') {
+      params.header['x-dubbo-tag'] = 'fat2';
+    }
+    console.log('version:' + version);
+
+    if (!version) {
+      params.header['X-Ca-Version'] = '2';
+    } else {
+      params.header['X-Ca-Version'] = version;
+    }
+  }
+
+  return invokeAsync(url, params);
+}
+
+function invokePermit(url, params, version) {
+  var userDto = _userDto.dto.getUserDto;
+
+  if (userDto && userDto.openid && userDto.openid != undefined && userDto.openid != 'undefined') {
+    params.data['openid'] = userDto.openid;
+    params.data['unionid'] = userDto.unionid;
+    params.method = 'POST';
+    params.header = {
+      'content-type': CONTENT_TYPE,
+      'clientsource': 'miniApp' };
+
+    if (ENV === 'test2') {
+      params.header['x-dubbo-tag'] = 'fat2';
+    }
+    if (version) {
+      params.header['X-Ca-Version'] = version;
+    }
+  }
+
+  return invokeAsync(url, params);
+}
+
+function invokePermitNoOpenid(url, params, _rm, version) {
+  params.method = _rm ? 'GET' : 'POST';
+  params.header = {
+    'content-type': CONTENT_TYPE,
+    'clientsource': 'miniApp' };
+
+  if (ENV === 'test2') {
+    params.header['x-dubbo-tag'] = 'fat2';
+  }
+  if (version) {
+    params.header['X-Ca-Version'] = version;
+  }
+
+  return invokeAsync(url, params);
+} // 获取级联数据
+
+var loadRegionData = function loadRegionData() {
+  invokePermitNoOpenid(
+  'https://platformapi.zto.com/get/basearea',
+  { data: {} },
+  'get').
+
+  then(function (res) {
+    handleRegionData(res.result);
+  }).
+  catch(function (err) {
+    invokePermitNoOpenid(
+    'https://platform.zto.com/get/basearea',
+    { data: {} },
+    'get').
+    then(function (res) {
+      handleRegionData(res.result);
+    });
+  });
+};exports.loadRegionData = loadRegionData;
+var getToken = function getToken(url, params) {
+  var userDto = _userDto.dto.getUserDto;
+
+  if (userDto && userDto.openid && userDto.openid != undefined && userDto.openid != 'undefined') {
+    return userDto.xToken;
+  }
+
+  return null;
+};exports.getToken = getToken;
+
+var fsm = uni.getFileSystemManager();
+
+var FILE_BASE_NAME = 'tmp_base64src'; //自定义文件名
+
+/** base64字符串图片数据处理
+ *
+ * @param {String} base64data
+ * @param {Function} cb
+ */
+
+var base64src = function base64src(base64data, cb) {
+  // 变量的解构赋值。正则表达式获取数据、格式
+  var _ref2 = /data:image\/(\w+);base64,(.*)/.exec(base64data) || [],_ref3 = _slicedToArray(_ref2, 3),format = _ref3[1],bodyData = _ref3[2];
+
+  if (!format) {
+    return new Error('ERROR_BASE64SRC_PARSE');
+  } // 文件存储路径
+
+  var filePath = "".concat(wx.env.USER_DATA_PATH, "/").concat(FILE_BASE_NAME, ".").concat(format); // 字符串转字节流
+
+  var buffer = uni.base64ToArrayBuffer(bodyData); // 写入磁盘
+
+  fsm.writeFile({
+    filePath: filePath,
+    data: buffer,
+    encoding: 'binary',
+
+    success: function success() {
+      cb(filePath);
+    },
+
+    fail: function fail() {
+      return new Error('ERROR_BASE64SRC_WRITE');
+    } });
+
+};exports.base64src = base64src;
+var handleRegionData = function handleRegionData(data) {
+  data.forEach(function (item, i) {
+    if (item.text == '海外') {
+      data.splice(i, 1);
+    }
+
+    if (item.text == '澳门特别行政区') {
+      data[i] = {
+        largeArea: '港澳台',
+        children: [
+        {
+          text: '澳门半岛',
+          value: 820100,
+          children: [
+          {
+            text: '澳门半岛',
+            value: 820100,
+            children: [] }] },
+
+
+
+        {
+          text: '离岛',
+          value: 820200,
+          children: [
+          {
+            text: '离岛',
+            value: 820200,
+            children: [] }] }],
+
+
+
+
+        text: '澳门特别行政区',
+        value: 820000 };
+
+    }
+  });
+  uni.setStorageSync('region', data);
+}; // 加载远端 Unicode
+exports.handleRegionData = handleRegionData;
+var loadUnicodeChr = function loadUnicodeChr(index) {
+  if (index > 10) {
+    return;
+  }
+
+  queryUnicodeUrl().
+  then(function (res) {
+    uni.request({
+      url: res || '',
+      success: function success(res) {
+        console.log('加载远端UnicodeChr成功:', res);
+        getApp().globalData.unicodeChrData = res.data;
+      },
+      fail: function fail(res) {
+        setTimeout(function () {
+          loadUnicodeChr(++index);
+        }, 300);
+      } });
+
+  }).
+  catch(function (err) {
+    setTimeout(function () {
+      loadUnicodeChr(++index);
+    }, 300);
+  });
+}; // 加载远端 Ascii
+exports.loadUnicodeChr = loadUnicodeChr;
+var loadAnsicodeChr = function loadAnsicodeChr(index) {
+  if (index > 10) {
+    return;
+  }
+
+  queryAnsicodeUrl().
+  then(function (res) {
+    uni.request({
+      url: res || '',
+      success: function success(res) {
+        console.log('加载远端AnsicodeChr成功:', res);
+        getApp().globalData.ansicodeChrData = res.data;
+      },
+      fail: function fail(res) {
+        setTimeout(function () {
+          loadAnsicodeChr(++index);
+        }, 300);
+      } });
+
+  }).
+  catch(function (err) {
+    setTimeout(function () {
+      loadAnsicodeChr(++index);
+    }, 300);
+  });
+}; // 获取Ansicode 文件 url
+exports.loadAnsicodeChr = loadAnsicodeChr;
+var queryAnsicodeUrl = function queryAnsicodeUrl(params) {
+  return invokeAsync("".concat(baseUrl, "/queryAnsicodeUrl"), { data: params });
+}; // 获取Unicode 文件 url
+exports.queryAnsicodeUrl = queryAnsicodeUrl;
+var queryUnicodeUrl = function queryUnicodeUrl(params) {
+  return invokeAsync("".concat(baseUrl, "/queryUnicodeUrl"), { data: params });
+}; // 获取系统信息，判断是否支持蓝牙
+exports.queryUnicodeUrl = queryUnicodeUrl;
+var loadSystemInfo = function loadSystemInfo(app) {
+  uni.getSystemInfo({
+    success: function success(res) {
+      console.log('获取系统信息成功', res);
+      var system = res.system.toUpperCase();
+      app.globalData.userSystem = system;
+      app.globalData.supportBlue = uni.canIUse('openBluetoothAdapter');
+    } });
+
+}; // 获取各订单状态总数
+exports.loadSystemInfo = loadSystemInfo;
+var queryOrderStatusTotal = function queryOrderStatusTotal(params) {
+  return invokeAuthenticate("".concat(baseUrl, "/order_queryOrderStatusTotal"), { data: params });
+}; // 获取我的订单列表
+exports.queryOrderStatusTotal = queryOrderStatusTotal;
+var selectBillList = function selectBillList(params) {
+  return invokeAuthenticate("".concat(baseUrl, "/orderSelectBillList"), { data: params });
+}; // 获取异常订单列表
+exports.selectBillList = selectBillList;
+var exceptionList = function exceptionList(params) {
+  return invokeAuthenticate("".concat(baseUrl, "/pageReportAbnormal"), { data: params });
+}; // 获取异常订单订单详情
+exports.exceptionList = exceptionList;
+var getProblemOrderInfo = function getProblemOrderInfo(params) {
+  return invokeAuthenticate("".concat(
+  baseUrl, "/queryMiniProblemByProblemId"),
+  { data: params },
+  '1');
+
+}; // 获取订单详情
+exports.getProblemOrderInfo = getProblemOrderInfo;
+var selectOrderInfo = function selectOrderInfo(params) {
+  return invokeAuthenticate("".concat(baseUrl, "/orderSelectOrderInfo"), { data: params });
+}; // 问题件详情接口
+exports.selectOrderInfo = selectOrderInfo;
+var selectExceptionBillInfo = function selectExceptionBillInfo(params) {
+  return invokeAuthenticate("".concat(baseUrl, "/orderSelectExceptionBillInfo"), { data: params });
+}; //根据运单号查询问题件
+exports.selectExceptionBillInfo = selectExceptionBillInfo;
+var queryProblemByBillCode = function queryProblemByBillCode(params) {
+  return invokeAuthenticate("".concat(
+  baseUrl, "/queryProblemByBillCode"),
+  { data: params },
+  '1');
+
+}; // 问题件列表接口
+exports.queryProblemByBillCode = queryProblemByBillCode;
+var getProblemOrders = function getProblemOrders(params) {
+  return invokeAuthenticate("".concat(
+  baseUrl, "/queryMiniProblemInfo"),
+  { data: params },
+  '1');
+
+}; //查询公众号关注状态
+exports.getProblemOrders = getProblemOrders;
+var getWeChatUserInfo = function getWeChatUserInfo(params) {
+  return invokeAuthenticate("".concat(
+  baseUrl, "/getWeChatUserInfo"),
+  { data: params },
+  '1');
+
+}; // 查看开关状态
+exports.getWeChatUserInfo = getWeChatUserInfo;
+var getStatus = function getStatus(params) {
+  return invokeAuthenticate("".concat(
+  baseUrl, "/getStatus"),
+  { data: params },
+  '1');
+
+}; // 保存用户提醒设置的开关状态
+exports.getStatus = getStatus;
+var saveStatus = function saveStatus(params) {
+  return invokeAuthenticate("".concat(
+  baseUrl, "/saveStatus"),
+  { data: params },
+  '1');
+
+}; //设置问题件提醒开关状态
+exports.saveStatus = saveStatus;
+var setProblemSwitchStatus = function setProblemSwitchStatus(params) {
+  return invokeAuthenticate("".concat(
+  baseUrl, "/setProblemSwitchStatus"),
+  { data: params },
+  '1');
+
+}; //查询问题件提醒开关状态
+exports.setProblemSwitchStatus = setProblemSwitchStatus;
+var getProblemSwitchStatus = function getProblemSwitchStatus(params) {
+  return invokeAuthenticate("".concat(
+  baseUrl, "/getProblemSwitchStatus"),
+  { data: params },
+  '1');
+
+}; //统计问题件数量
+exports.getProblemSwitchStatus = getProblemSwitchStatus;
+var countMiniProblemInfo = function countMiniProblemInfo(params) {
+  return invokeAuthenticate("".concat(
+  baseUrl, "/countMiniProblemInfo"),
+  { data: params },
+  '1');
+
+}; // 回复
+exports.countMiniProblemInfo = countMiniProblemInfo;
+var replyProblem = function replyProblem(params) {
+  return invokeAuthenticate("".concat(
+  baseUrl, "/miniAnwerProblem"),
+  { data: params },
+  '1');
+
+}; // 订单打印
+exports.replyProblem = replyProblem;
+var printOrders = function printOrders(params) {
+  return invokeAuthenticate("".concat(
+  baseUrl, "/printMiniOrders"),
+  { data: params },
+  params.version);
+
+}; // 获取待发货订单列表;兼容我寄的查询列表
+exports.printOrders = printOrders;
+var selectPayOrderList = function selectPayOrderList(params) {
+  return invokeAuthenticate("".concat(baseUrl, "/orderSelectPayOrderList"), { data: params });
+}; // 修改订单详情
+exports.selectPayOrderList = selectPayOrderList;
+var updateOrder = function updateOrder(params) {
+  return invokeAuthenticate("".concat(baseUrl, "/updateOrder"), { data: params });
+}; // 获取店铺信息
+exports.updateOrder = updateOrder;
+var profileGetMiniAppShops = function profileGetMiniAppShops(params) {
+  return invokeAuthenticate("".concat(baseUrl, "/profileGetMiniAppShops"), { data: params });
+}; // 订单发货
+exports.profileGetMiniAppShops = profileGetMiniAppShops;
+var sendOrders = function sendOrders(params) {
+  return invokeAuthenticate("".concat(baseUrl, "/sendOrders"), { data: params });
+}; // 订单删除
+exports.sendOrders = sendOrders;
+var deleteOrder = function deleteOrder(params) {
+  return invokeAuthenticate("".concat(baseUrl, "/deleteOrder"), { data: params });
+}; // 打印发货配置方法
+exports.deleteOrder = deleteOrder;
+var getMiniAppUserDeploy = function getMiniAppUserDeploy(params) {
+  return invokeAuthenticate("".concat(baseUrl, "/profileGetMiniAppUserDeploy"), { data: params });
+}; // 打印发货配置方法
+exports.getMiniAppUserDeploy = getMiniAppUserDeploy;
+var addOrUpdateAbnormalDeploy = function addOrUpdateAbnormalDeploy(params) {
+  return invokeAuthenticate("".concat(baseUrl, "/profileAddOrUpdateAbnormalDeploy"), { data: params });
+}; // 获取电子面单方法
+exports.addOrUpdateAbnormalDeploy = addOrUpdateAbnormalDeploy;
+var getElectronicInfo = function getElectronicInfo(params) {
+  return invokeAuthenticate("".concat(baseUrl, "/profileGetElectronicInfo"), { data: params });
+}; // 保存电子面单方法
+exports.getElectronicInfo = getElectronicInfo;
+var saveorUpdatelectronicInfo = function saveorUpdatelectronicInfo(params) {
+  return invokeAuthenticate("".concat(baseUrl, "/profileElectronicInfoMaintain"), { data: params });
+}; // 保存电子面单方法
+exports.saveorUpdatelectronicInfo = saveorUpdatelectronicInfo;
+var saveorUpdatelectronicInfoNew = function saveorUpdatelectronicInfoNew(params) {
+  return invokeAuthenticate("".concat(
+  baseUrl, "/addOrUpdateElectronic"),
+  { data: params },
+  '1');
+
+}; // 电子面单查网点
+exports.saveorUpdatelectronicInfoNew = saveorUpdatelectronicInfoNew;
+var queryElectronicSiteInfo = function queryElectronicSiteInfo(params) {
+  return invokeAuthenticate("".concat(
+  baseUrl, "/queryElectronicSite"),
+  { data: params },
+  '1');
+
+}; // 删除电子面单
+exports.queryElectronicSiteInfo = queryElectronicSiteInfo;
+var deleteElectronicInfo = function deleteElectronicInfo(params) {
+  return invokeAuthenticate("".concat(baseUrl, "/deleteElectronicInfo"), { data: params });
+}; // 删除电子面单
+exports.deleteElectronicInfo = deleteElectronicInfo;
+var deleteElectronicInfoNew = function deleteElectronicInfoNew(params) {
+  return invokeAuthenticate("".concat(
+  baseUrl, "/delElectronic"),
+  { data: params },
+  '1');
+
+}; // 运单跟踪接口
+exports.deleteElectronicInfoNew = deleteElectronicInfoNew;
+var orderBillCodeTrack = function orderBillCodeTrack(params) {
+  return invokeAuthenticate("".concat(
+  baseUrl, "/orderBillCodeTrack"),
+  { data: params },
+  '3');
+
+}; // 保存用户打印机信息
+exports.orderBillCodeTrack = orderBillCodeTrack;
+var saveUserLastPrinter = function saveUserLastPrinter(params) {
+  return invokeAuthenticate("".concat(baseUrl, "/saveUserLastPrinter"), { data: params });
+}; // 查询用户最后一次连接配置
+exports.saveUserLastPrinter = saveUserLastPrinter;
+var queryUserLastPrinter = function queryUserLastPrinter(params) {
+  return invokeAuthenticate("".concat(baseUrl, "/queryUserLastPrinter"), { data: params });
+};
+/** 云打印接口
+    *
+    * @example
+    *
+    * const result = await doPrint({
+    * orderIds: ["0_LocalOffline_20200608110131427_GJ20072017583249764000010035"],
+    * expressNo: 00006.670,
+    * expressName: 中通快递,
+    * deviceId: ZC86971503379811,
+    * pFlag: 1,
+    * qrcodeId:'',
+    *  repeat: false,
+    * userNickName: GJ13122718991_5558,
+    * templateId: 221,
+    * printerName: ceshi
+    * shareId: null })
+    *
+    * @param {Object} params 待打印信息
+    *
+    */exports.queryUserLastPrinter = queryUserLastPrinter;
+
+var doPrint = function doPrint(params) {
+  return invokeAuthenticate("".concat(
+  baseUrl, "/doPrint"),
+  { data: params },
+  params.version);
+
+}; // 删除用户最后一次连接设备
+exports.doPrint = doPrint;
+var deleteUserLastDevice = function deleteUserLastDevice(params) {
+  return invokeAuthenticate("".concat(baseUrl, "/deleteUserLastDevice"), { data: params });
+}; // 重新打印
+exports.deleteUserLastDevice = deleteUserLastDevice;
+var reprintOrder = function reprintOrder(params) {
+  return invokeAuthenticate("".concat(baseUrl, "/reprintOrder"), { data: params });
+}; // 查询我收的订单列表
+exports.reprintOrder = reprintOrder;
+var selectSendToMe = function selectSendToMe(params) {
+  return invokeAuthenticate("".concat(baseUrl, "/selectSendToMe"), { data: params });
+}; //------------------------------------------------用户相关 begin---------------------------------------------------------------
+// 发短信
+exports.selectSendToMe = selectSendToMe;
+var sendvericode = function sendvericode(params) {
+  return invokeAuthenticate("".concat(
+  baseUrl, "/userSendvericode"),
+  { data: params },
+  '3');
+
+};
+/**
+    * 获取面单模版列表
+    *
+    * @example
+    * const result = await queryMiniTemplates()
+    * console.debug(result)
+    * {
+      result: [{
+       systemDefault: false
+       expressName: "中通快递"
+       templateName: "76*180三联（蓝牙版）"
+       expressCd: "ZTO"
+       urlTemplate: "http://cloudprint.cainiao.com/template/standard/278404/3"
+       templateId: 277
+       urlImage: "https://fscdn.zto.com/fs1/M03/EC/DE/wKhBFl3KR12AXZyBAAJFzZQIhH8907.jpg"
+      }]
+    }
+    *
+    * @param {{}} params 空对象
+    */exports.sendvericode = sendvericode;
+
+var queryMiniTemplates = function queryMiniTemplates(params) {
+  return invokeAsync("".concat(baseUrl, "/queryMiniTemplates"), { data: params });
+}; // 获取图形验证图片
+exports.queryMiniTemplates = queryMiniTemplates;
+var generateGraphicVerificationCode = function generateGraphicVerificationCode(params) {
+  return invokeAuthenticate("".concat(baseUrl, "/generateGraphicVerificationCode"), { data: params });
+}; // 保存用户信息
+exports.generateGraphicVerificationCode = generateGraphicVerificationCode;
+var saveUserMiniApp = function saveUserMiniApp(params) {
+  return invokePermit("".concat(
+  baseUrl, "/userSaveUserMiniApp"),
+  { data: params },
+  '2');
+
+}; // 根据openid获取微信用户信息
+exports.saveUserMiniApp = saveUserMiniApp;
+var getOpenIdTokenInfo = function getOpenIdTokenInfo(params) {
+  return invokePermit("".concat(
+  baseUrl, "/userGetOpenIdTokenInfo"),
+  { data: params },
+  '2');
+
+}; // 待确认订单列表查询
+exports.getOpenIdTokenInfo = getOpenIdTokenInfo;
+var searchOrders = function searchOrders(params) {
+  return invokeAuthenticate("".concat(baseUrl, "/searchOrders"), { data: params });
+}; // 取消、确认订单
+exports.searchOrders = searchOrders;
+var bbk_updateOrder = function bbk_updateOrder(params) {
+  return invokeAuthenticate("".concat(baseUrl, "/bbk_updateOrder"), { data: params });
+}; // 我买的商品
+exports.bbk_updateOrder = bbk_updateOrder;
+var myGoods = function myGoods(params) {
+  return invokeAuthenticate("".concat(baseUrl, "/myBuyList"), { data: params });
+}; // 我的商品-(条件)查询
+exports.myGoods = myGoods;
+var bbkQueryProductList = function bbkQueryProductList(params) {
+  return invokeAuthenticate("".concat(baseUrl, "/bbkQueryProductList"), { data: params });
+}; // 我的商品-新增/编辑
+exports.bbkQueryProductList = bbkQueryProductList;
+var bbkAddOrUpdateProduct = function bbkAddOrUpdateProduct(params) {
+  return invokeAuthenticate("".concat(baseUrl, "/bbkAddOrUpdateProduct"), { data: params });
+}; // 我的商品-逻辑删除
+exports.bbkAddOrUpdateProduct = bbkAddOrUpdateProduct;
+var bbkDeleteProduct = function bbkDeleteProduct(params) {
+  return invokeAuthenticate("".concat(baseUrl, "/bbkDeleteProduct"), { data: params });
+};
+/** 生成分享编号接口
+    *
+    * @example
+    *
+    * const res = await generateShevlesNo({})
+    * const num = res.result // 编号
+    * console.log(num)
+    *
+    * @param {Object} params 空对象
+    */exports.bbkDeleteProduct = bbkDeleteProduct;
+
+var generateShevlesNo = function generateShevlesNo(params) {
+  return invokeAuthenticate("".concat(baseUrl, "/generateShevlesNo"), { data: params });
+}; // 用户创建分享记录接口
+exports.generateShevlesNo = generateShevlesNo;
+var addShevles = function addShevles(params) {
+  return invokeAuthenticate("".concat(baseUrl, "/addShevles"), { data: params });
+}; // 分享页信息查询接口
+exports.addShevles = addShevles;
+var searchShevles = function searchShevles(params) {
+  return invokeAuthenticate("".concat(baseUrl, "/searchShevles"), { data: params });
+}; // 经纬度获取省市区信息
+exports.searchShevles = searchShevles;
+var getGPSAddress = function getGPSAddress(params) {
+  return invokeAuthenticate("".concat(baseUrl, "/userGetGPSAddress"), { data: params });
+}; // 用户在分享页新增订单接口
+exports.getGPSAddress = getGPSAddress;
+var bbk_addOrder = function bbk_addOrder(params) {
+  return invokeAuthenticate("".concat(baseUrl, "/bbk_addOrder"), { data: params });
+}; // 退出帐号
+exports.bbk_addOrder = bbk_addOrder;
+var cancelUserBind = function cancelUserBind(params) {
+  return invokeAuthenticate("".concat(baseUrl, "/cancelUserBind"), { data: params });
+}; // 批量下单到中通
+exports.cancelUserBind = cancelUserBind;
+var batchOrderToZto = function batchOrderToZto(params) {
+  return invokeAuthenticate("".concat(baseUrl, "/batchOrderToZto"), { data: params });
+}; // 已取消
+exports.batchOrderToZto = batchOrderToZto;
+var batchCancelOrder = function batchCancelOrder(params) {
+  return invokeAuthenticate("".concat(baseUrl, "/batchCancelOrder"), { data: params });
+}; // 扫码绑定快递员
+exports.batchCancelOrder = batchCancelOrder;
+var addOrUpdateSalesMan = function addOrUpdateSalesMan(params) {
+  return invokeAuthenticate("".concat(baseUrl, "/addOrUpdateSalesMan"), { data: params });
+}; // 获取绑定快递员
+exports.addOrUpdateSalesMan = addOrUpdateSalesMan;
+var getSalesMan = function getSalesMan(params) {
+  return invokeAuthenticate("".concat(baseUrl, "/getSalesMan"), { data: params });
+}; // 设备配置的保存更新方法
+exports.getSalesMan = getSalesMan;
+var cloudPrintScan = function cloudPrintScan(params) {
+  return invokeAuthenticate("".concat(baseUrl, "/saveAndUpdateDeviceDeploy"), { data: params });
+}; // 查询用户对应的设备信息
+exports.cloudPrintScan = cloudPrintScan;
+var queryDeviceDeploy = function queryDeviceDeploy(params) {
+  return invokeAuthenticate("".concat(baseUrl, "/queryDeviceDeploy"), { data: params });
+}; // 对接实名认证接口
+exports.queryDeviceDeploy = queryDeviceDeploy;
+var userRealName = function userRealName(params) {
+  return invokeAuthenticate("".concat(baseUrl, "/userRealName"), { data: params });
+}; // 实名认证
+exports.userRealName = userRealName;
+var personalRealName = function personalRealName(params) {
+  return invokeAuthenticate("".concat(baseUrl, "/personalRealName"), { data: params });
+}; // 授权绑定用户接口
+exports.personalRealName = personalRealName;
+var wechatAuthBind = function wechatAuthBind(params) {
+  return invokeAuthenticate("".concat(baseUrl, "/wechatAuthBind"), { data: params });
+}; // 查询用户偏好设置
+exports.wechatAuthBind = wechatAuthBind;
+var getUserHobby = function getUserHobby(params) {
+  return invokeAuthenticate("".concat(
+  baseUrl, "/getCustomerPreference"),
+  { data: params || {} },
+  '3');
+
+}; // 设置用户偏好设置
+exports.getUserHobby = getUserHobby;
+var setUserHobby = function setUserHobby(params) {
+  var mode = JSON.parse(params.request).mode;
+  var version = '3';
+
+  if (mode === '0') {
+    version = '4';
+    params = { preferenceValue: JSON.parse(params.request).preferenceValue };
+  }
+
+  return invokeAuthenticate("".concat(
+  baseUrl, "/setCustomerPreference"),
+  { data: params },
+  version);
+
+}; //------------------------------------------------用户相关 end---------------------------------------------------------------
+// ---------------------------------------------------- 新建订单模块 start -----------------------------------------------------
+// 获取物品信息列表
+exports.setUserHobby = setUserHobby;
+var getFavoriteGood = function getFavoriteGood(params) {
+  return invokeAuthenticate("".concat(
+  baseUrl, "/getFavoriteGood"),
+  { data: params },
+  '1');
+
+};
+/** 保存新增订单
+    *
+    * @example
+    * const result = await addOrder({senderInfo: {"sendMan":"","sendMobile":"","sendProvince":"","sendCity":"","sendCounty":"","sendAddress":""}, recInfoList: [{"recMan":"Lu","recMobile":"13122718991","recProvince":"北京","recCity":"北京市","recCounty":"东城区","recAddress":"华南路1685号","goodsType":"生活用品","packageTotal":1,"buyerMessage":"","weight":1}]})
+    * console.log(result) // {"result":[{"orderId":"0_LocalOffline_20200703142417326_GJ2007201339469839236891272","orderCode":"GJ2007201339469839236891272"}],"success":true,"message":"成功","status":true,"statusCode":200}
+    *
+    * @param {Object} params
+    * 收、寄件人参数
+    */exports.getFavoriteGood = getFavoriteGood;
+
+var addOrder = function addOrder(params) {
+  return invokeAuthenticate("".concat(baseUrl, "/addOrder"), { data: params });
+}; // 智能解析
+exports.addOrder = addOrder;
+var parseAddress = function parseAddress(params) {
+  return invokeAuthenticate("".concat(baseUrl, "/parseAddress"), { data: params });
+}; // 获取寄件人地址簿
+exports.parseAddress = parseAddress;
+var getSenderAddess = function getSenderAddess(params) {
+  return invokeAuthenticate("".concat(baseUrl, "/getSenderAddess"), { data: params });
+}; // 新增或更新寄件人地址
+exports.getSenderAddess = getSenderAddess;
+var addOrUpdateSenderAddess = function addOrUpdateSenderAddess(params) {
+  return invokeAuthenticate("".concat(baseUrl, "/addOrUpdateSenderAddess"), { data: params });
+}; // 获取收件人地址簿
+exports.addOrUpdateSenderAddess = addOrUpdateSenderAddess;
+var getReceiverAddess = function getReceiverAddess(params) {
+  return invokeAuthenticate("".concat(baseUrl, "/getReceiverAddess"), { data: params });
+}; // 新增或更新收件人地址
+exports.getReceiverAddess = getReceiverAddess;
+var addOrUpdateReceiverAddess = function addOrUpdateReceiverAddess(params) {
+  return invokeAuthenticate("".concat(baseUrl, "/addOrUpdateReceiverAddess"), { data: params });
+}; // 删除收件人
+exports.addOrUpdateReceiverAddess = addOrUpdateReceiverAddess;
+var deleteReceiverAddess = function deleteReceiverAddess(params) {
+  return invokeAuthenticate("".concat(baseUrl, "/deleteReceiverAddess"), { data: params });
+}; // 获取默认寄件人
+exports.deleteReceiverAddess = deleteReceiverAddess;
+var getDefaultSendAddress = function getDefaultSendAddress(params) {
+  return invokeAuthenticate("".concat(baseUrl, "/getDefaultSerderAddress"), { data: params });
+}; // 寄件模块获取用户的配置信息
+exports.getDefaultSendAddress = getDefaultSendAddress;
+var getEorderSetting = function getEorderSetting(params) {
+  return invokeAuthenticate("".concat(
+  baseUrl, "/getEorderSetting"),
+  { data: params },
+  '1');
+
+}; // 获取 C 端验证码
+exports.getEorderSetting = getEorderSetting;
+var sendLoginOrRegisterSmsVerifyCode = function sendLoginOrRegisterSmsVerifyCode(mobile, captchaCodeId, captchaCode) {
+  return new Promise(function (resolve, reject) {
+    uni.request({
+      url: "".concat(userCenterUrl, "/auth_account_sendLoginOrRegisterSmsVerifyCode"),
+      header: {
+        'x-captcha-id': captchaCodeId,
+        'x-captcha-code': captchaCode },
+
+      data: { mobile: mobile },
+      method: 'POST',
+      success: function success(res) {
+        resolve(res.data);
+      },
+      fail: function fail(err) {
+        reject(err);
+      } });
+
+  });
+}; // 获取 C 端 图片验证码的图片
+exports.sendLoginOrRegisterSmsVerifyCode = sendLoginOrRegisterSmsVerifyCode;
+var getCaptchaImage = function getCaptchaImage() {
+  return new Promise(function (resolve, reject) {
+    uni.request({
+      url: "".concat(userCenterCaptchaImageUrl, "/captcha/image"),
+      data: {},
+      method: 'POST',
+      success: function success(res) {
+        resolve(res.data);
+      },
+      fail: function fail(err) {
+        reject(err);
+      } });
+
+  });
+}; // 获取 C 端 Token
+exports.getCaptchaImage = getCaptchaImage;
+var loginOrRegisterBySmsVerifyCode = function loginOrRegisterBySmsVerifyCode(mobile, captcha) {
+  return new Promise(function (resolve, reject) {
+    uni.request({
+      url: "".concat(userCenterUrl, "/auth_account_loginOrRegisterBySmsVerifyCode"),
+      data: {
+        mobile: mobile,
+        verifyCode: captcha,
+        isAgainBind: false },
+
+      method: 'POST',
+      success: function success(res) {
+        resolve(res.data);
+      },
+      fail: function fail(err) {
+        reject(err);
+      } });
+
+  });
+}; // 同步微信地址簿
+exports.loginOrRegisterBySmsVerifyCode = loginOrRegisterBySmsVerifyCode;
+var syncWeChatAddress = function syncWeChatAddress(params) {
+  return invokeAuthenticate("".concat(baseUrl, "/syncWeChatAddress"), { data: params });
+}; // 编辑订单
+exports.syncWeChatAddress = syncWeChatAddress;
+var editOrder = function editOrder(params) {
+  return invokeAuthenticate("".concat(baseUrl, "/editOrder"), { data: params });
+}; // 图片智能解析
+exports.editOrder = editOrder;
+var parseAddressByImage = function parseAddressByImage(params) {
+  return invokeAuthenticate("".concat(baseUrl, "/parseAddressByImage"), { data: params });
+}; // -------------------------------------------------- 新建订单模块 end ---------------------------------------------------
+// --------------------------------------------------- 登录模块 start ---------------------------------------------------
+// 获取微信用户信息
+exports.parseAddressByImage = parseAddressByImage;
+var wxGetUserInfo = function wxGetUserInfo() {
+  return new Promise(function (resolve, reject) {
+    // 获取用户授权列表
+    uni.getSetting({
+      success: function success(res) {
+        // 判断是否已经授权获取用户信息
+        if (res.authSetting['scope.userInfo']) {
+          // 获取用户信息
+          uni.getUserInfo({
+            withCredentials: false,
+            lang: 'zh_CN',
+            success: function success(res) {
+              console.log('获取用户信息成功', res);
+
+              if (getApp().globalData.store) {
+                getApp().globalData.store.dispatch('setState', { userInfo: res.userInfo });
+              }
+
+              resolve(true);
+            },
+            fail: function fail(err) {
+              console.log('获取用户信息失败，跳转到授权页面', err);
+              resolve(false);
+            } });
+
+        } else {
+          console.log('无权获取用户信息，跳转到授权页面', res);
+          resolve(false);
+        }
+      },
+      fail: function fail(err) {
+        console.log('获取用户权限失败，跳转到授权页面', err);
+        resolve(false);
+      } });
+
+  });
+}; // 获取微信登录凭证
+exports.wxGetUserInfo = wxGetUserInfo;
+var wxLogin = function wxLogin() {
+  return new Promise(function (resolve, reject) {
+    uni.login({
+      success: function success(res) {
+        console.log('获取微信登录凭证成功', res);
+        resolve(res);
+      },
+      fail: function fail(err) {
+        console.log('获取微信登录凭证失败', err);
+        reject(false);
+      } });
+
+  });
+};
+/** 登录获取用户信息
+    *
+    * @param {Object} params {code: ''}
+    */exports.wxLogin = wxLogin;
+
+var miniappLogin = function miniappLogin(params) {
+  return new Promise(function (resolve, reject) {
+    invokePermitNoOpenid("".concat(
+    baseUrl, "/miniappLogin"),
+    { data: params },
+    '',
+    '3').
+
+    then( /*#__PURE__*/function () {var _ref4 = _asyncToGenerator( /*#__PURE__*/_regenerator.default.mark(function _callee2(res) {var resGrayMap, grayMap, accountList;return _regenerator.default.wrap(function _callee2$(_context2) {while (1) {switch (_context2.prev = _context2.next) {case 0:if (!
+                res.status) {_context2.next = 28;break;}
+                console.log('zcat.setUserInfo================', res.result.userId, res.result.username);
+                zcat.setUserInfo({
+                  userId: res.result.userId, // 用户唯一标识
+                  userName: res.result.username, // 用户名
+                  map: {
+                    /**
+                         * 如果还有关于用户的其他信息可以依次以KV形式填入，例如
+                         * a: '1',
+                         * b: '2'
+                         * 不支持多层级形式的填入，例如
+                         * a: { b: '1'}
+                         * 多层级的数据或者值为非string类型恐无法使用metabase进行查询！
+                         * 此处的内容将与extra属性中的map合并，具体可以在控制台-网络-其他 查看具体的上报信息格式
+                         * */} });
+
+
+                console.log('miniappLogin======================', zcat);if (
+                res.result.mobile) {_context2.next = 12;break;}
+                console.log('用户未绑定手机号，跳转到绑定手机号页面', res);
+                _userDto.dto.setUserDto = {
+                  openid: res.result.openid,
+                  unionid: res.result.unionid,
+                  xToken: res.result.token };
+
+                console.log(getApp().globalData.store);
+                getApp().globalData.store.dispatch('setState', {
+                  sessionKey: '',
+                  openID: res.result.openid,
+                  unionID: res.result.unionid,
+                  bindShopSwitch: res.result.bindShopSwitch });
+
+
+                resolve(false);_context2.next = 26;break;case 12:
+
+                console.log('获取后台用户信息成功', res);
+                _userDto.dto.setUserDto = {
+                  openid: res.result.openid,
+                  unionid: res.result.unionid,
+                  xToken: res.result.token };
+
+                console.log('getApp()', getApp()); // 灰度接口依赖用户信息，所以在接口成功逻辑里调用
+                _context2.next = 17;return (
+                  grayApi({
+                    FuncNames: ['all'],
+                    userId: res.result.userId,
+                    userName: res.result.username }));case 17:resGrayMap = _context2.sent;
+                //  获取灰度值
+
+                grayMap = {};
+
+                if (resGrayMap.status) {
+                  if (resGrayMap.result && resGrayMap.result.grayMap) {
+                    grayMap = resGrayMap.result.grayMap;
+                  }
+                }
+                getApp().globalData.store.dispatch('setState', {
+                  grayMap: grayMap,
+                  sessionKey: '',
+                  openID: res.result.openid,
+                  unionID: res.result.unionid,
+                  mobile: res.result.mobile,
+                  userName: res.result.username,
+                  userId: res.result.userId,
+                  bindShopSwitch: res.result.bindShopSwitch,
+                  xToken: res.result.token });
+
+
+                if (getApp().globalData) {
+                  getApp().globalData.supportPrinters = res.result.supportPrinterList;
+                } // 保存手机号到缓存
+
+                accountList = uni.getStorageSync('accountList');
+
+                if (!accountList) {
+                  accountList = [res.result.mobile];
+                } else if (accountList && accountList.indexOf(res.result.mobile) === -1) {
+                  accountList.push(res.result.mobile);
+                }
+
+                uni.setStorageSync('accountList', accountList);
+                resolve(true);case 26:_context2.next = 30;break;case 28:
+
+
+                console.log('获取后台用户信息失败', res);
+                reject(false);case 30:case "end":return _context2.stop();}}}, _callee2);}));return function (_x2) {return _ref4.apply(this, arguments);};}()).
+
+
+    catch(function (err) {
+      console.log('获取后台用户信息出错', err);
+      reject(false);
+    });
+  });
+}; // 登录
+exports.miniappLogin = miniappLogin;
+var login = function login() {
+  return new Promise(function (resolve, reject) {
+    // wx.showLoading({
+    //   title: '加载中...',
+    //   mask: true
+    // })
+    wxLogin().
+    then(function (res) {return miniappLogin(res);}).
+    then(function (res) {
+      // wx.hideLoading()
+      if (!res) {
+        resolve(); // wx.navigateTo({
+        //   url: '/pages/authorization/authorization'
+        // })
+      }
+
+      resolve(res);
+    });
+  });
+}; // 更换手机号
+exports.login = login;
+var switchMobile = function switchMobile(params) {
+  return invokeAuthenticate("".concat(baseUrl, "/exchangeUserPhoneNumber"), { data: params });
+}; // 使用微信授权手机号更换手机号
+exports.switchMobile = switchMobile;
+var wechatSwitchMobile = function wechatSwitchMobile(params) {
+  return invokeAuthenticate("".concat(baseUrl, "/wechatAuthChange"), { data: params });
+}; // 获取用户基本信息
+exports.wechatSwitchMobile = wechatSwitchMobile;
+var getCustomerUserInfo = function getCustomerUserInfo() {
+  return invokeAuthenticate("".concat(baseUrl, "/GetCustomerUserInfo"), { data: {} });
+}; // 更新用户基本信息
+exports.getCustomerUserInfo = getCustomerUserInfo;
+var updateCustomerUserInfo = function updateCustomerUserInfo(params) {
+  return invokeAuthenticate("".concat(baseUrl, "/UpdateCustomerUserInfo"), { data: params });
+}; // 更新店铺名称
+exports.updateCustomerUserInfo = updateCustomerUserInfo;
+var updateCustomerShopInfo = function updateCustomerShopInfo(params) {
+  return invokeAuthenticate("".concat(baseUrl, "/UpdateCustomerShopInfo"), { data: params });
+}; // ---------------------------------------------------- 登录模块 end -----------------------------------------------------------
+// 绑定的电子面单和协议快递员列表查询接口
+exports.updateCustomerShopInfo = updateCustomerShopInfo;
+var getProtocolSatffElectronicInfo = function getProtocolSatffElectronicInfo(params) {
+  return invokeAuthenticate("".concat(baseUrl, "/getProtocolSatffElectronicInfo"), { data: params });
+}; // 绑定的电子面单和协议快递员列表查询接口
+exports.getProtocolSatffElectronicInfo = getProtocolSatffElectronicInfo;
+var getProtocolSatffElectronicInfoNew = function getProtocolSatffElectronicInfoNew(params) {
+  return invokeAuthenticate("".concat(
+  baseUrl, "/queryElectronic"),
+  { data: params },
+  '1');
+
+}; // 统计共享电子面单使用次数
+exports.getProtocolSatffElectronicInfoNew = getProtocolSatffElectronicInfoNew;
+var queryShareSheetNum = function queryShareSheetNum(params) {
+  return invokeAuthenticate("".concat(baseUrl, "/queryShareSheetNum"), { data: params });
+}; // 移除共享账号
+exports.queryShareSheetNum = queryShareSheetNum;
+var deleteShareAccount = function deleteShareAccount(params) {
+  return invokeAuthenticate("".concat(baseUrl, "/deleteShareAccount"), { data: params });
+}; // 修改分享人的备注
+exports.deleteShareAccount = deleteShareAccount;
+var updateShareUseUserRemark = function updateShareUseUserRemark(params) {
+  return invokeAuthenticate("".concat(baseUrl, "/updateShareUseUserRemark"), { data: params });
+}; // 查询共享面单使用记录
+exports.updateShareUseUserRemark = updateShareUseUserRemark;
+var queryShareSheetRecord = function queryShareSheetRecord(params) {
+  return invokeAuthenticate("".concat(baseUrl, "/queryShareSheetRecord"), { data: params });
+}; // 根据分享人id或者使用人id查询共享账号
+exports.queryShareSheetRecord = queryShareSheetRecord;
+var queryShareAccount = function queryShareAccount(params) {
+  return invokeAuthenticate("".concat(baseUrl, "/queryShareAccount"), { data: params });
+}; // 生成分享面单小程序码
+exports.queryShareAccount = queryShareAccount;
+var generateSheetshareCode = function generateSheetshareCode(params) {
+  return invokeAuthenticate("".concat(
+  baseUrl, "/generateSheetshareCode"),
+  { data: params },
+  '1');
+
+}; // 绑定分享面单的关系 addShareAccount
+exports.generateSheetshareCode = generateSheetshareCode;
+var addShareAccount = function addShareAccount(params) {
+  return invokeAuthenticate("".concat(baseUrl, "/addShareAccount"), { data: params });
+}; // 根据用户ID查询对应的协议详细信息
+exports.addShareAccount = addShareAccount;
+var GetProtocolDetailsByUser = function GetProtocolDetailsByUser(params) {
+  return invokeAuthenticate("".concat(baseUrl, "/GetProtocolDetailsByUser"), { data: params });
+}; // 获取掌中通运单号
+exports.GetProtocolDetailsByUser = GetProtocolDetailsByUser;
+var ZZTOrderNumber = function ZZTOrderNumber(params) {
+  return invokeAuthenticate("".concat(baseUrl, "/ZZTOrderNumber"), { data: params });
+}; // 获取掌中通运单号
+exports.ZZTOrderNumber = ZZTOrderNumber;
+var zztOrderNumberBat = function zztOrderNumberBat(params) {
+  return invokeAuthenticate("".concat(baseUrl, "/zztOrderNumberBat"), { data: params },
+  params.version);
+}; // 拉取运单号
+exports.zztOrderNumberBat = zztOrderNumberBat;
+var getMailNo = function getMailNo(params) {
+  // let request = JSON.parse(params.request);
+  // console.log(request);
+  return invokeAuthenticate("".concat(
+  baseUrl, "/getMailNo"),
+  { data: params },
+  params.version);
+
+}; // 打印记录新增接口
+exports.getMailNo = getMailNo;
+var AddOrderPrintRecord = function AddOrderPrintRecord(params) {
+  return invokeAuthenticate("".concat(baseUrl, "/AddOrderPrintRecord"), { data: params });
+}; // ------------------------打印机管理 start ---------------------------
+// 更新设备名称
+exports.AddOrderPrintRecord = AddOrderPrintRecord;
+var updateDeviceLabel = function updateDeviceLabel(params) {
+  return invokeAuthenticate("".concat(baseUrl, "/updateDeviceLabel"), { data: params });
+}; // 删除设备
+exports.updateDeviceLabel = updateDeviceLabel;
+var deleteDeviceDeploy = function deleteDeviceDeploy(params) {
+  return invokeAuthenticate("".concat(baseUrl, "/deleteDeviceDeploy"), { data: params });
+}; // 打印机配置信息
+exports.deleteDeviceDeploy = deleteDeviceDeploy;
+var getPrinterConfig = function getPrinterConfig(params) {
+  return invokeAuthenticate("".concat(baseUrl, "/getPrinterConfig"), { data: params });
+}; // 查询支持的打印机
+exports.getPrinterConfig = getPrinterConfig;
+var getByBrand = function getByBrand(params) {
+  return invokeAuthenticate("".concat(
+  baseUrl, "/getByBrand"),
+  { data: params },
+  '1');
+
+}; // 获取支持打印机的品牌
+exports.getByBrand = getByBrand;
+var getAllBrands = function getAllBrands(params) {
+  return invokeAuthenticate("".concat(
+  baseUrl, "/getAllBrands"),
+  { data: params },
+  '1');
+
+}; // -------------------------打印机 end --------------------------------
+// ------------------------------------------------- 协议客户 start -----------------------------------------------------------
+// 申请协议
+exports.getAllBrands = getAllBrands;
+var applyProtocol = function applyProtocol(params) {
+  return invokeAuthenticate("".concat(baseUrl, "/applyProtocol"), { data: params });
+}; // 申请协议关系实名认证 /miniRealName
+exports.applyProtocol = applyProtocol;
+var miniRealName = function miniRealName(params) {
+  return invokeAuthenticate("".concat(
+  baseUrl, "/miniRealName"),
+  { data: params },
+  '1');
+
+}; // 根据用户 Id 和业务员 Code 查询对应的协议详细信息
+exports.miniRealName = miniRealName;
+var queryProtocolInfo = function queryProtocolInfo(params) {
+  return invokeAuthenticate("".concat(baseUrl, "/GetProtocolDetailsByUserAndStaff"), { data: params });
+}; // 根据用户 Id 和业务员 Code 查询对应的协议详细信息
+exports.queryProtocolInfo = queryProtocolInfo;
+var queryProtocolInfoList = function queryProtocolInfoList(params) {
+  return invokeAuthenticate("".concat(baseUrl, "/GetProtocolDetailsByUser"), { data: params });
+}; // 根据业务员 Id 查询业务员信息
+exports.queryProtocolInfoList = queryProtocolInfoList;
+var getStaffInfoByCode = function getStaffInfoByCode(params) {
+  return invokeAuthenticate("".concat(baseUrl, "/getSalesManBasicInfo"), { data: params });
+}; // 提醒快递员审核
+exports.getStaffInfoByCode = getStaffInfoByCode;
+var approveRemind = function approveRemind(params) {
+  return invokeAuthenticate("".concat(baseUrl, "/approveRemind"), { data: params });
+}; // ------------------------------------------------- 协议客户 end -----------------------------------------------------------
+// ------------------------------------------------- 一键退回 begin  -----------------------------------------------------------
+
+/** 订单号校验
+ *
+ * @param {*} params
+ 格式如下：
+ {
+   billCode:string // 订单号
+ }
+ */exports.approveRemind = approveRemind;
+
+var checkBillCode = function checkBillCode(params) {
+  // 该接口又多加了一层
+  var realParam = { interceptorsRecordDto: JSON.stringify(params) };
+  return invokeAuthenticate("".concat(
+  baseUrl, "/checkBillCode"),
+  { data: realParam },
+  '1');
+
+};
+/** 发起拦截件
+    *
+    * @param {*} params
+    格式如下：
+    {
+      billCode:string, // 订单号
+      interceptorsType: int, // 退回类型:1.返回收件网点 2.返回寄件人地址
+      remark: string // 备注
+    }
+    */exports.checkBillCode = checkBillCode;
+
+var addInterceptors = function addInterceptors(params) {
+  // 该接口又多加了一层
+  var realParam = { interceptorsRecordDto: JSON.stringify(params) };
+  return invokeAuthenticate("".concat(
+  baseUrl, "/addInterceptors"),
+  { data: realParam },
+  '1');
+
+};
+/** 取消拦截
+    *
+    * @param {*} params
+    格式如下：
+    {
+      billCode:string, // 订单号
+    }
+    */exports.addInterceptors = addInterceptors;
+
+var cancelInterceptors = function cancelInterceptors(params) {
+  // 该接口又多加了一层
+  var realParam = { interceptorsRecordDto: JSON.stringify(params) };
+  return invokeAuthenticate("".concat(
+  baseUrl, "/cancelInterceptors"),
+  { data: realParam },
+  '1');
+
+};
+/** 查询拦截件记录
+    *
+    * @param {*} params
+    格式如下：
+    {
+      startTime: string, // * 开始时间（格式：2020-06-15 00:00:00）
+      endTime: string, // * 结束时间（格式：2020-06-15 23:59:59）
+      pageNum: int, // * 页码
+      pageSize: int, // * 每页大小
+      billCode: string // 运单号
+    }
+    */exports.cancelInterceptors = cancelInterceptors;
+
+var queryInterceptors = function queryInterceptors(params) {
+  // 该接口又多加了一层
+  var realParam = { interceptorsRecordDto: JSON.stringify(params) };
+  return invokeAuthenticate("".concat(
+  baseUrl, "/queryInterceptors"),
+  { data: realParam },
+  '1');
+
+}; // ------------------------------------------------- 一键退回 end  -----------------------------------------------------------
+// ------------------------------------------------- 绑定店铺 start -----------------------------------------------------------
+// 提交卷皮店铺的key
+exports.queryInterceptors = queryInterceptors;
+var setJuanPiKey = function setJuanPiKey(params) {
+  return invokeAuthenticate("".concat(baseUrl, "/juanPiAuthorization"), { data: params });
+}; // ------------------------------------------------- 绑定店铺 end -----------------------------------------------------------
+// ------------------------------------------------- 数据埋点 start -----------------------------------------------------------
+// 数据埋点
+
+/**
+ * eventId数据说明  例如：45001  45分支版本4.5.~  001第1个埋点
+ * 45001 面单模板入口访问次数
+ * 45002 选择一联单模板的次数
+ * 45003 寄件码页面访问次数
+ * 45004 查件码页面访问次数
+ * 45005 快递查询页面访问次数
+ * 45006 快递查询页面点击查询按钮正常查询的次数
+ * 45007 共享电子面单使用记录页面的访问次数
+ * 45008 共享电子面单管理页面的访问次数
+ * */exports.setJuanPiKey = setJuanPiKey;
+
+var setBuriedPoint = function setBuriedPoint(params) {
+  return new Promise(function (resolve, reject) {
+    wxLogin().
+    then(function (res) {
+      params['buriedId'] = '1';
+      params['mainId'] = res.code;
+
+      if (getApp().globalData.store.getters.userId) {
+        params['userId'] = getApp().globalData.store.getters.userId.toString();
+      }
+
+      params['channelId'] = getChannelId();
+      var data = { request: JSON.stringify(params) }; // console.log("======>", data)
+
+      invokePermitNoOpenid("".concat(buriedPointUrl, "/setBuriedPoint"), { data: data });
+      resolve();
+    }).
+    catch(function (err) {
+      reject();
+    });
+  });
+}; // 获取订单详情
+exports.setBuriedPoint = setBuriedPoint;
+var selectOrderInfos = function selectOrderInfos(params) {
+  return invokeAuthenticate("".concat(baseUrl, "/selectOrderInfos"), { data: params });
+}; // 获取埋点渠道
+exports.selectOrderInfos = selectOrderInfos;
+var getChannelId = function getChannelId() {
+  // 场景值
+  var scene = getApp().globalData.scene;
+  var isScan = getApp().globalData.isScan; // console.log("======>", scene)
+  // 搜索栏
+
+  var regSearch = new RegExp(/^(1005|1027|1042|1053|1054|1068)$/, 'g'); // 发现栏
+
+  var regFound = new RegExp(/^(1001|1006|1023|1026|1090|1103)$/, 'g'); // 分享
+
+  var regShare = new RegExp(/^(1007|1008|1022|1024|1036|1044|1045|1046|1073|1081|1084|1089|1096|1104)$/, 'g'); // 公众号
+
+  var regWPA = new RegExp(/^(1020|1035|1043|1074|1082|1102)$/, 'g'); // 公众号文章
+
+  var regWPAA = new RegExp(/^(1058|1067|1091)$/, 'g'); // 二维码
+
+  var regQR = new RegExp(/^(1011|1012|1013|1072)$/, 'g'); // 小程序码
+
+  var regWSPC = new RegExp(/^(1047|1048|1049)$/, 'g'); // 小程序
+
+  var regWSP = new RegExp(/^(1037|1038)$/, 'g');
+
+  if (regSearch.exec(scene)) {
+    return '010';
+  }
+
+  if (regFound.exec(scene)) {
+    return '020';
+  }
+
+  if (regShare.exec(scene)) {
+    return '030';
+  }
+
+  if (regWPA.exec(scene)) {
+    return '040';
+  }
+
+  if (regWPAA.exec(scene)) {
+    return '050';
+  }
+
+  if (regQR.exec(scene)) {
+    if (isScan) {
+      return '070';
+    }
+
+    return '080';
+  }
+
+  if (regWSPC.exec(scene)) {
+    return '080';
+  }
+
+  if (regWSP.exec(scene)) {
+    return '090';
+  } // 未归类
+
+  return '999';
+}; // ------------------------------------------------- 数据埋点 end -----------------------------------------------------------
+// 2.17.0版本
+
+function invokeNoAuth(url, params, version) {
+  params.method = 'POST';
+  params.header = { 'content-type': CONTENT_TYPE };
+
+  if (!version) {
+    params.header['X-Ca-Version'] = '2';
+  } else {
+    params.header['X-Ca-Version'] = version;
+  }
+
+  return invokeAsync(url, params);
+}
+/**
+   * 添加头条店铺
+   * @param params
+   * @returns {*|Promise<unknown>|Promise|null}
+   */
+
+var miniPlatformAuthor = function miniPlatformAuthor(params) {
+  return invokeAuthenticate("".concat(baseUrl, "/miniPlatformAuthor"), { data: params });
+};
+/**
+    * 获取公告信息
+    * @param params
+    * @returns {*|Promise<unknown>|Promise|null}
+    */exports.miniPlatformAuthor = miniPlatformAuthor;
+
+var queryNotice = function queryNotice(params) {
+  return invokeAuthenticate("".concat(
+  baseUrl, "/queryNoticeWithoutRead"),
+  { data: params },
+  '1');
+
+};
+/**
+    * 关闭公告（把公告标记已读）
+    * @param params
+    * @returns {*|Promise<unknown>|Promise|null}
+    */exports.queryNotice = queryNotice;
+
+var recordNotice = function recordNotice(params) {
+  return invokeAuthenticate("".concat(
+  baseUrl, "/recordNotice"),
+  { data: params },
+  '1');
+
+};
+/**
+    * 用户身份信息保存
+    * @param params
+    * @returns {*|Promise<unknown>|Promise|null}
+    */exports.recordNotice = recordNotice;
+
+var saveUserTags = function saveUserTags(params) {
+  return invokeAuthenticate("".concat(
+  baseUrl, "/saveUserTags"),
+  { data: params },
+  '1');
+
+};
+/**
+    * 根据用户信息获取寄件码
+    * @param params
+    * @returns {*|Promise<unknown>|Promise|null}
+    */exports.saveUserTags = saveUserTags;
+
+var getSendingCodeByUser = function getSendingCodeByUser(params) {
+  return invokeAuthenticate("".concat(
+  baseUrl, "/getSendingCodeByUser"),
+  { data: params },
+  '1');
+
+};
+/**
+    * 如果没有寄件信息，需要调用该方法生成一个
+    * @param params
+    * @returns {*|Promise<unknown>|Promise|null}
+    */exports.getSendingCodeByUser = getSendingCodeByUser;
+
+var generateSendingCode = function generateSendingCode(params) {
+  return invokeAuthenticate("".concat(
+  baseUrl, "/generateSendingCode"),
+  { data: params },
+  '1');
+
+};
+/**
+    * 根据寄件码id查询寄件详细寄件信息
+    * @param params
+    * @returns {*|Promise<unknown>|Promise|null}
+    */exports.generateSendingCode = generateSendingCode;
+
+var getSendingCodeInfo = function getSendingCodeInfo(params) {
+  return invokeAuthenticate("".concat(
+  baseUrl, "/getSendingCodeInfo"),
+  { data: params },
+  '1');
+
+};
+/**
+    * 寄件码寄件下单
+    * @param params
+    */exports.getSendingCodeInfo = getSendingCodeInfo;
+
+var addSendingCodeOrder = function addSendingCodeOrder(params) {
+  return invokeAuthenticate("".concat(
+  baseUrl, "/sendCodeOrderAdd"),
+  { data: params },
+  '1');
+
+};
+/**
+    * 寄件码寄件下单-开启/关闭
+    * @param params
+    */exports.addSendingCodeOrder = addSendingCodeOrder;
+
+var sendCodeStatus = function sendCodeStatus(params) {
+  return invokeAuthenticate("".concat(
+  baseUrl, "/sendCodeStatus"),
+  { data: params },
+  '1');
+
+};
+/**
+    * 订单详情-邀请码订单
+    * @param params
+    */exports.sendCodeStatus = sendCodeStatus;
+
+var bbkOrderDetail = function bbkOrderDetail(params) {
+  return invokeAuthenticate("".concat(
+  baseUrl, "/sendCodeStatus"),
+  { data: params },
+  '1');
+
+};
+/**
+    * 订单详情-寄件码订单
+    * @param params
+    */exports.bbkOrderDetail = bbkOrderDetail;
+
+var sendCodeOrderDetail = function sendCodeOrderDetail(params) {
+  return invokeAuthenticate("".concat(
+  baseUrl, "/sendCodeOrderDetail"),
+  { data: params },
+  '1');
+
+};exports.sendCodeOrderDetail = sendCodeOrderDetail;
+
+var queryBanners = function queryBanners(params) {
+  return invokeNoAuth("".concat(
+  baseUrl, "/queryBanners"),
+  { data: params },
+  '2');
+
+}; // 查收寄模块 订单查询
+exports.queryBanners = queryBanners;
+var pageOrdersWithMobile = function pageOrdersWithMobile(params) {
+  return invokeAuthenticate("".concat(
+  baseUrl, "/pageOrdersWithMobile"),
+  { data: params },
+  '1');
+
+}; // ------------------------------------------------- 代理管理 start -----------------------------------------------------------
+// 查询我的代理列表
+exports.pageOrdersWithMobile = pageOrdersWithMobile;
+var getMyAgentList = function getMyAgentList(params) {
+  return invokeAuthenticate("".concat(
+  baseUrl, "/miniQueryAgentInfo"),
+  { data: params },
+  '1');
+
+}; // 查询供货商列表
+exports.getMyAgentList = getMyAgentList;
+var querySupplierInfo = function querySupplierInfo(params) {
+  return invokeAuthenticate("".concat(
+  baseUrl, "/miniQuerySupplierInfo"),
+  { data: params },
+  '1');
+
+}; // 终止合作  供货商id不传
+exports.querySupplierInfo = querySupplierInfo;
+var updateSupplierAgentRelationship = function updateSupplierAgentRelationship(params) {
+  return invokeAuthenticate("".concat(
+  baseUrl, "/miniUpdateSupplierAgentRelationship"),
+  { data: params },
+  '1');
+
+}; // 新增代理关系接口
+exports.updateSupplierAgentRelationship = updateSupplierAgentRelationship;
+var addSupplierAgentRelationship = function addSupplierAgentRelationship(params) {
+  return invokeAuthenticate("".concat(
+  baseUrl, "/supplierAgentRelationship/addSupplierAgentRelationship"),
+  { data: params },
+  '1');
+
+}; // 提交代理订单
+exports.addSupplierAgentRelationship = addSupplierAgentRelationship;
+var sumbitProxyOrder = function sumbitProxyOrder(params) {
+  return invokeAuthenticate("".concat(
+  baseUrl, "/submitOrder"),
+  { data: params },
+  '1');
+
+}; // 撤回代理订单
+exports.sumbitProxyOrder = sumbitProxyOrder;
+var cancelProxyOrder = function cancelProxyOrder(params) {
+  return invokeAuthenticate("".concat(
+  baseUrl, "/cancelOrder"),
+  { data: params },
+  '1');
+
+}; // 小程序扫码查询是否已存在代理关系
+exports.cancelProxyOrder = cancelProxyOrder;
+var miniVerifyAgentIsExist = function miniVerifyAgentIsExist(params) {
+  return invokeAuthenticate("".concat(
+  baseUrl, "/miniVerifyAgentIsExist"),
+  { data: params },
+  '1');
+
+}; // 修改代理申请信息
+exports.miniVerifyAgentIsExist = miniVerifyAgentIsExist;
+var miniUpdateAgentInfo = function miniUpdateAgentInfo(params) {
+  return invokeAuthenticate("".concat(
+  baseUrl, "/miniUpdateAgentInfo"),
+  { data: params },
+  '1');
+
+}; // ------------------------------------------------- 代理管理 end-----------------------------------------------------------
+// --------------------------------------------------- 拦截件模块 start ---------------------------------------------------
+// 查询修改收件人信息的记录列表
+exports.miniUpdateAgentInfo = miniUpdateAgentInfo;
+var queryUpdateAddressRecord = function queryUpdateAddressRecord(params) {
+  return invokeAuthenticate("".concat(
+  baseUrl, "/queryUpdateAddressRecord"),
+  { data: params },
+  '1');
+
+}; // --------------------------------------------------- 拦截件模块 end ---------------------------------------------------
+// ------------------------------------------------- 对账单 start -----------------------------------------------------------
+//查询协议账单
+exports.queryUpdateAddressRecord = queryUpdateAddressRecord;
+var pageProtocolStatment = function pageProtocolStatment(params) {
+  return invokeAuthenticate("".concat(
+  baseUrl, "/pageProtocolStatment"),
+  { data: params },
+  '1');
+
+}; //协议账单导出
+exports.pageProtocolStatment = pageProtocolStatment;
+var exportStatment = function exportStatment(params) {
+  return invokeAuthenticate("".concat(
+  baseUrl, "/exportStatment"),
+  { data: params },
+  '1');
+
+}; //协议账单导出前端轮询接口
+exports.exportStatment = exportStatment;
+var pollingExportStatus = function pollingExportStatus(params) {
+  return invokeAuthenticate("".concat(
+  baseUrl, "/pollingExportStatus"),
+  { data: params },
+  '1');
+
+}; //查询业务员报价信息接口
+exports.pollingExportStatus = pollingExportStatus;
+var getPriceSetting = function getPriceSetting(params) {
+  return invokeAuthenticate("".concat(
+  baseUrl, "/getPriceSetting"),
+  { data: params },
+  '1');
+
+}; //提醒业务员设置报价接口
+exports.getPriceSetting = getPriceSetting;
+var setPriceRemind = function setPriceRemind(params) {
+  return invokeAuthenticate("".concat(
+  baseUrl, "/setPriceRemind"),
+  { data: params },
+  '1');
+
+}; // ------------------------------------------------- 对账单 end -----------------------------------------------------------
+// --------------------------------------------------- 广告中心 start ---------------------------------------------------
+// 广告批量获取接口
+exports.setPriceRemind = setPriceRemind;
+var queryListAdInfo = function queryListAdInfo(param) {
+  var pargams = {};
+  pargams.method = 'POST';
+  pargams.header = {
+    'content-type': 'application/json',
+    'x-zop-ns': 'ad-putting' };
+
+  pargams.data = param;
+  return invokeAsync("".concat(adBaseUrl, "/listAdInfo"), pargams);
+}; // 行为事件上报接口
+exports.queryListAdInfo = queryListAdInfo;
+var reportAdEvent = function reportAdEvent(param) {
+  var pargams = {};
+  pargams.method = 'POST';
+  pargams.header = {
+    'content-type': 'application/json',
+    'x-zop-ns': 'ad-putting' };
+
+  pargams.data = param;
+  return invokeAsync("".concat(adBaseUrl, "/reportEvent"), pargams);
+}; // 灰度接口
+exports.reportAdEvent = reportAdEvent;
+var grayApi = function grayApi(param) {
+  var pargams = {};
+  pargams.method = 'POST';
+  pargams.header = { 'x-zop-ns': 'ad-putting' };
+  pargams.data = param;
+  return invokeAsync("".concat(baseUrl, "/kdgjxcx/decision"), pargams);
+}; // --------------------------------------------------- 广告中心 end ---------------------------------------------------
+// 获取面单列表
+exports.grayApi = grayApi;
+var getSheetListApi = function getSheetListApi(params) {
+  // return invokeAuthenticate(`http://yapi.dev.ztosys.com/mock/2334/getSheetInfo`, {
+  return invokeAuthenticate("".concat(
+  baseUrl, "/getSheetInfo"),
+  { data: params },
+  '1');
+
+}; // 小程序充值计价
+exports.getSheetListApi = getSheetListApi;
+var getPayPriceApi = function getPayPriceApi(params) {
+  // return invokeAuthenticate(`http://yapi.dev.ztosys.com/mock/2334/getPayPrice`, {
+  return invokeAuthenticate("".concat(
+  baseUrl, "/getPayPrice"),
+  { data: params },
+  '1');
+
+}; // 小程序唤起支付
+exports.getPayPriceApi = getPayPriceApi;
+var createMiniOrderApi = function createMiniOrderApi(params) {
+  // return invokeAuthenticate(`http://yapi.dev.ztosys.com/mock/2334/createMiniOrder`, {
+  return invokeAuthenticate("".concat(
+  baseUrl, "/createMiniOrder"),
+  { data: params },
+  '1');
+
+}; // 小程序唤起支付
+exports.createMiniOrderApi = createMiniOrderApi;
+var toPayApi = function toPayApi(params) {
+  // return invokeAuthenticate(`http://yapi.dev.ztosys.com/mock/2334/toPay`, {
+  return invokeAuthenticate("".concat(
+  baseUrl, "/toPay"),
+  { data: params },
+  '1');
+
+}; // 小程序充值记录
+exports.toPayApi = toPayApi;
+var chargeHistoryApi = function chargeHistoryApi(params) {
+  // return invokeAuthenticate(`http://yapi.dev.ztosys.com/mock/2334/list`, {
+  return invokeAuthenticate("".concat(
+  baseUrl, "/list"),
+  { data: params },
+  '1');
+
+}; // 小程序取消订单
+exports.chargeHistoryApi = chargeHistoryApi;
+var cancelOrderApi = function cancelOrderApi(params) {
+  // return invokeAuthenticate(`http://yapi.dev.ztosys.com/mock/2334/cancelMiniOrder`, {
+  return invokeAuthenticate("".concat(
+  baseUrl, "/cancelMiniOrder"),
+  { data: params },
+  '1');
+
+};
+// 查收寄模块 订单查询
+exports.cancelOrderApi = cancelOrderApi;
+var getBills = function getBills(params) {
+  return invokeAuthenticate("".concat(
+  baseUrl, "/getBills"),
+  { data: params },
+  '1');
+
+};
+// 小程序运单轨迹查询
+exports.getBills = getBills;
+var getTraceInfo = function getTraceInfo(params) {
+  // return invokeAuthenticate(`https://zsmp.dev.ztosys.com/fat/mock/kdgjxcx/getTraceInfo`,
+  return invokeAuthenticate("".concat(
+  baseUrl, "/getTraceInfo"),
+  { data: params },
+  '1');
+
+};
+// 小程序打印时电子面单查询
+exports.getTraceInfo = getTraceInfo;
+var getUserElectrialInfoMini = function getUserElectrialInfoMini(params) {
+  return invokeAuthenticate("".concat(
+  baseUrl, "/getUserElectrialInfoMini"),
+  { data: params },
+  '1');
+
+};
+
+// 小程序提交给快递员
+exports.getUserElectrialInfoMini = getUserElectrialInfoMini;var zztOrderNumberBatWithIncrements = function zztOrderNumberBatWithIncrements(params) {
+  return invokeAuthenticate("".concat(
+  baseUrl, "/zztOrderNumberBatWithIncrements"),
+  { data: params },
+  '1');
+
+};
+// 小程序新增订单接口
+exports.zztOrderNumberBatWithIncrements = zztOrderNumberBatWithIncrements;var addOrderMiniNew = function addOrderMiniNew(params) {
+  return invokeAuthenticate("".concat(
+  baseUrl, "/addOrderMiniNew"),
+  { data: params },
+  '1');
+
+};
+// 获取小程序打印模版自定义配置
+exports.addOrderMiniNew = addOrderMiniNew;var getMiniTemplateFields = function getMiniTemplateFields(params) {
+  return invokeAuthenticate("".concat(
+  baseUrl, "/getMiniTemplateFields"),
+  { data: params },
+  '1');
+
+};
+// 小程序获取模板列表
+exports.getMiniTemplateFields = getMiniTemplateFields;var queryMiniTemplatesNew = function queryMiniTemplatesNew(params) {
+  return invokeAuthenticate("".concat(
+  baseUrl, "/queryMiniTemplatesNew"),
+  { data: params },
+  '1');
+
+};
+// 保存模板
+exports.queryMiniTemplatesNew = queryMiniTemplatesNew;var savaOrUpdateMiniTemplateFields = function savaOrUpdateMiniTemplateFields(params) {
+  return invokeAuthenticate("".concat(
+  baseUrl, "/savaOrUpdateMiniTemplateFields"),
+  { data: params },
+  '1');
+
+};
+// 小程序取号接口
+exports.savaOrUpdateMiniTemplateFields = savaOrUpdateMiniTemplateFields;var getBillCodeAhead = function getBillCodeAhead(params) {
+  return invokeAuthenticate("".concat(
+  baseUrl, "/getBillCodeAhead"),
+  { data: params },
+  '1');
+
+};
+// 小程序电子面单
+exports.getBillCodeAhead = getBillCodeAhead;var queryElectronicMini = function queryElectronicMini(params) {
+  return invokeAuthenticate("".concat(
+  baseUrl, "/queryElectronicMini"),
+  { data: params },
+  '1');
+
+};
+// 小程序原单重打接口
+exports.queryElectronicMini = queryElectronicMini;var rePrintMiniAppOrder = function rePrintMiniAppOrder(params) {
+  return invokeAuthenticate("".concat(
+  baseUrl, "/rePrintMiniAppOrder"),
+  { data: params },
+  '1');
+
+};
+// 订单详情V2
+exports.rePrintMiniAppOrder = rePrintMiniAppOrder;var selectOrderInfoV2 = function selectOrderInfoV2(params) {
+  return invokeAuthenticate("".concat(
+  baseUrl, "/selectOrderInfoV2"),
+  { data: params },
+  '1');
+
+};
+// 小程序打印效验
+exports.selectOrderInfoV2 = selectOrderInfoV2;var checkPrintOrderMini = function checkPrintOrderMini(params) {
+  return invokeAuthenticate("".concat(
+  baseUrl, "/checkPrintOrderMini"),
+  { data: params },
+  '1');
+
+};
+// 小程序订单编辑
+exports.checkPrintOrderMini = checkPrintOrderMini;var editMiniOrder = function editMiniOrder(params) {
+  return invokeAuthenticate("".concat(
+  baseUrl, "/editMiniOrder"),
+  { data: params },
+  '1');
+
+};
+// 小程序订单列表
+exports.editMiniOrder = editMiniOrder;var selectOrderList = function selectOrderList(params) {
+  return invokeAuthenticate("".concat(
+  baseUrl, "/selectOrderList"),
+  { data: params },
+  '1');
+
+};
+// 小程序端异常配置查询
+exports.selectOrderList = selectOrderList;var getAbnormalDeploysMini = function getAbnormalDeploysMini(params) {
+  return invokeAuthenticate("".concat(
+  baseUrl, "/getAbnormalDeploysMini"),
+  { data: params },
+  '1');
+
+};
+// 小程序端异常配置
+exports.getAbnormalDeploysMini = getAbnormalDeploysMini;var addOrUpdateAbnormalDeployMini = function addOrUpdateAbnormalDeployMini(params) {
+  return invokeAuthenticate("".concat(
+  baseUrl, "/addOrUpdateAbnormalDeployMini"),
+  { data: params },
+  '1');
+
+};
+// 查询异常统计：未揽收、未签收数量
+exports.addOrUpdateAbnormalDeployMini = addOrUpdateAbnormalDeployMini;var findWithCountParamsMini = function findWithCountParamsMini(params) {
+  return invokeAuthenticate("".concat(
+  baseUrl, "/findWithCountParamsMini"),
+  { data: params },
+  '1');
+
+};
+// 小程序运单跟踪获取：未揽收、运输中、已签收、退件数量
+exports.findWithCountParamsMini = findWithCountParamsMini;var queryWayBillCountMini = function queryWayBillCountMini(params) {
+  return invokeAuthenticate("".concat(
+  baseUrl, "/queryWayBillCountMini"),
+  { data: params },
+  '1');
+
+};
+// 小程序异常报表查询
+exports.queryWayBillCountMini = queryWayBillCountMini;var findWithParamsMini = function findWithParamsMini(params) {
+  return invokeAuthenticate("".concat(
+  baseUrl, "/findWithParamsMini"),
+  { data: params },
+  '1');
+
+};
+// 小程序快件跟踪-我的快递-待揽收、运输中、已签收运单列表查询
+exports.findWithParamsMini = findWithParamsMini;var searchMini = function searchMini(params) {
+  return invokeAuthenticate("".concat(
+  baseUrl, "/searchMini"),
+  { data: params },
+  '1');
+
+};
+// 小程序端：地址可达性查询
+exports.searchMini = searchMini;var canArriveMini = function canArriveMini(params) {
+  return invokeAuthenticate("".concat(
+  baseUrl, "/canArriveMini"),
+  { data: params },
+  '1');
+
+};
+// 小程序端：中通停发地址列表查询
+exports.canArriveMini = canArriveMini;var cannotArriveListMini = function cannotArriveListMini(params) {
+  return invokeAuthenticate("".concat(
+  baseUrl, "/cannotArriveListMini"),
+  { data: params },
+  '1');
+
+};
+// 小程序端：平台订单解密
+exports.cannotArriveListMini = cannotArriveListMini;var decryptByOldIdMini = function decryptByOldIdMini(params) {
+  return invokeAuthenticate("".concat(
+  baseUrl, "/decryptByOldIdMini"),
+  { data: params },
+  '1');
+
+};
+// 小程序端：拼多多平台订单解密签名
+exports.decryptByOldIdMini = decryptByOldIdMini;var signPddMethodMini = function signPddMethodMini(params) {
+  return invokeAuthenticate("".concat(
+  baseUrl, "/signPddMethodMini"),
+  { data: params },
+  '1');
+
+};
+// 小程序端：京东平台订单解密查找子订单
+exports.signPddMethodMini = signPddMethodMini;var selectOrderByMasterIdForMiniApp = function selectOrderByMasterIdForMiniApp(params) {
+  return invokeAuthenticate("".concat(
+  baseUrl, "/selectOrderByMasterIdForMiniApp"),
+  { data: params },
+  '1');
+
+};
+// 小程序端：京东平台订单解密签名
+exports.selectOrderByMasterIdForMiniApp = selectOrderByMasterIdForMiniApp;var getJdSignForMiniApp = function getJdSignForMiniApp(params) {
+  return invokeAuthenticate("".concat(
+  baseUrl, "/getJdSignForMiniApp"),
+  { data: params },
+  '1');
+
+};
+// 小程序端：拼多多平台订单收件人姓名解密
+exports.getJdSignForMiniApp = getJdSignForMiniApp;var pddReceiverName = function pddReceiverName(param) {
+  var pargams = {};
+  pargams.method = 'POST';
+  pargams.data = param;
+  return invokeAsync("".concat(pddUrlDecrypt, "/pdd/control/decrypt/v1/receiverName"), pargams);
+};
+// 小程序端：拼多多平台订单收件人手机号解密
+exports.pddReceiverName = pddReceiverName;var pddReceiverPhone = function pddReceiverPhone(param) {
+  var pargams = {};
+  pargams.method = 'POST';
+  pargams.data = param;
+  return invokeAsync("".concat(pddUrlDecrypt, "/pdd/control/decrypt/v1/receiverPhone"), pargams);
+};
+// 小程序端：拼多多平台订单收件人地址解密
+exports.pddReceiverPhone = pddReceiverPhone;var pddReceiverAddress = function pddReceiverAddress(param) {
+  var pargams = {};
+  pargams.method = 'POST';
+  pargams.data = param;
+  return invokeAsync("".concat(pddUrlDecrypt, "/pdd/control/decrypt/v1/address"), pargams);
+};
+// 小程序端：京东平台订单解密
+exports.pddReceiverAddress = pddReceiverAddress;var getJdOrderData = function getJdOrderData(param) {
+  var pargams = {};
+  pargams.method = 'POST';
+  pargams.header = {
+    'content-type': 'application/json',
+    'x-jdcloud-date': param.date,
+    'x-jdcloud-nonce': param.nonce,
+    'Authorization': param.Authorization };
+
+  pargams.data = param.zBody;
+  return invokeAsync("".concat(param.url), pargams);
+};
+// 小程序pc分享面单解绑
+exports.getJdOrderData = getJdOrderData;var deleteFaceShare = function deleteFaceShare(params) {
+  return invokeAuthenticate("".concat(
+  baseUrl, "/deleteFaceShare"),
+  { data: params },
+  '1');
+
+};
+// 小程序pc分享面单备注
+exports.deleteFaceShare = deleteFaceShare;var updateRemark = function updateRemark(params) {
+  return invokeAuthenticate("".concat(
+  baseUrl, "/updateRemark"),
+  { data: params },
+  '1');
+
+};
+// 小程序中通停发导出效验
+exports.updateRemark = updateRemark;var cannotArriveLimitMini = function cannotArriveLimitMini(params) {
+  return invokeAuthenticate("".concat(
+  baseUrl, "/cannotArriveLimitMini"),
+  { data: params },
+  '1');
+
+};
+// 小程序中通停发导出图片
+exports.cannotArriveLimitMini = cannotArriveLimitMini;var exportMiniStopArea = function exportMiniStopArea(params) {
+  return invokeAuthenticate("".concat(
+  baseUrl, "/exportMiniStopArea"),
+  { data: params },
+  '1');
+
+};
+// 小程序停发地址图片url获取
+exports.exportMiniStopArea = exportMiniStopArea;var getMiniFileUrl = function getMiniFileUrl(params) {
+  return invokeAuthenticate("".concat(
+  baseUrl, "/getMiniFileUrl"),
+  { data: params },
+  '1');
+
+};
+// 小程序停发地址最大导出数量
+exports.getMiniFileUrl = getMiniFileUrl;var limitAddressExportMaxCount = function limitAddressExportMaxCount(params) {
+  return invokeAuthenticate("".concat(
+  baseUrl, "/limitAddressExportMaxCount"),
+  { data: params },
+  '1');
+
+};
+// 地址簿翻页
+exports.limitAddressExportMaxCount = limitAddressExportMaxCount;var pageAddress = function pageAddress(params) {
+  return invokeAuthenticate("".concat(
+  baseUrl, "/pageAddress"),
+  { data: params },
+  '1');
+
+};
+// 地址簿批量删除
+exports.pageAddress = pageAddress;var deleteAddressList = function deleteAddressList(params) {
+  return invokeAuthenticate("".concat(
+  baseUrl, "/deleteAddressList"),
+  { data: params },
+  '1');
+
+};
+// 地址簿添加/修改
+exports.deleteAddressList = deleteAddressList;var addOrUpdateAddress = function addOrUpdateAddress(params) {
+  return invokeAuthenticate("".concat(
+  baseUrl, "/addOrUpdateAddress"),
+  { data: params },
+  '1');
+
+};
+// 默认店铺信息
+exports.addOrUpdateAddress = addOrUpdateAddress;var getDefaultShopInfo = function getDefaultShopInfo(params) {
+  return invokeAuthenticate("".concat(
+  baseUrl, "/invite-order/shop-info"),
+  { data: params },
+  '1');
+
+};
+// 获取apollo配置
+exports.getDefaultShopInfo = getDefaultShopInfo;var getPropertiesFromApollo = function getPropertiesFromApollo(params) {
+  return invokeAuthenticate("".concat(
+  baseUrl, "/getPropertiesFromApollo"),
+  { data: params },
+  '1');
+
+};
+// 查询店铺授权信息
+exports.getPropertiesFromApollo = getPropertiesFromApollo;var getShopsBaseInfoApi = function getShopsBaseInfoApi(params) {
+  return invokeAuthenticate("".concat(
+  baseUrl, "/getShopsBaseInfo"),
+  { data: params },
+  '1');
+
+};
+// 判断线上店铺是否在有效期内
+exports.getShopsBaseInfoApi = getShopsBaseInfoApi;var onlineAuthShopApi = function onlineAuthShopApi(params) {
+  return invokeAuthenticate("".concat(
+  baseUrl, "/onlineAuthShop"),
+  { data: params },
+  '1');
+
+};
+// 获取淘宝签名
+exports.onlineAuthShopApi = onlineAuthShopApi;var taobaoSignApi = function taobaoSignApi(params) {
+  return invokeAuthenticate("".concat(
+  baseUrl, "/taobaoSign"),
+  { data: params },
+  '1');
+
+};
+// 获取淘宝topToken
+exports.taobaoSignApi = taobaoSignApi;var taoBaoToptokenApi = function taoBaoToptokenApi(params) {
+  return invokeAuthenticate("".concat(
+  baseUrl, "/taoBaoToptoken"),
+  { data: params },
+  '1');
+
+};
+// 小程序端：拼多多平台订单收件人姓名解密
+exports.taoBaoToptokenApi = taoBaoToptokenApi;var getSecTokenByBX = function getSecTokenByBX(param) {
+  var pargams = {};
+  pargams.method = 'POST';
+  pargams.data = param;
+  return invokeAsync('https://eco-gw.alibaba.com/verify/getSecTokenByBX', pargams);
+};exports.getSecTokenByBX = getSecTokenByBX;
+/* WEBPACK VAR INJECTION */}.call(this, __webpack_require__(/*! ./node_modules/@dcloudio/uni-mp-weixin/dist/index.js */ 1)["default"]))
 
 /***/ }),
 
@@ -28704,9 +30894,9 @@ throw new Error("Module build failed (from ./node_modules/babel-loader/lib/index
 /***/ (function(module, exports, __webpack_require__) {
 
 "use strict";
-Object.defineProperty(exports, "__esModule", { value: true });exports.getShopsData = void 0;var _regenerator = _interopRequireDefault(__webpack_require__(/*! ./node_modules/@babel/runtime/regenerator */ 10));var _service = __webpack_require__(/*! ../utils/service */ 9);
-var _regenerator2 = _interopRequireDefault(__webpack_require__(/*! ../libs/regenerator */ 13));
-var _util = __webpack_require__(/*! ../utils/util */ 42);function _interopRequireDefault(obj) {return obj && obj.__esModule ? obj : { default: obj };}function asyncGeneratorStep(gen, resolve, reject, _next, _throw, key, arg) {try {var info = gen[key](arg);var value = info.value;} catch (error) {reject(error);return;}if (info.done) {resolve(value);} else {Promise.resolve(value).then(_next, _throw);}}function _asyncToGenerator(fn) {return function () {var self = this,args = arguments;return new Promise(function (resolve, reject) {var gen = fn.apply(self, args);function _next(value) {asyncGeneratorStep(gen, resolve, reject, _next, _throw, "next", value);}function _throw(err) {asyncGeneratorStep(gen, resolve, reject, _next, _throw, "throw", err);}_next(undefined);});};} // 获取店铺列表
+Object.defineProperty(exports, "__esModule", { value: true });exports.getShopsData = void 0;var _regenerator = _interopRequireDefault(__webpack_require__(/*! ./node_modules/@babel/runtime/regenerator */ 15));var _service = __webpack_require__(/*! ../utils/service */ 9);
+var _regenerator2 = _interopRequireDefault(__webpack_require__(/*! ../libs/regenerator */ 42));
+var _util = __webpack_require__(/*! ../utils/util */ 39);function _interopRequireDefault(obj) {return obj && obj.__esModule ? obj : { default: obj };}function asyncGeneratorStep(gen, resolve, reject, _next, _throw, key, arg) {try {var info = gen[key](arg);var value = info.value;} catch (error) {reject(error);return;}if (info.done) {resolve(value);} else {Promise.resolve(value).then(_next, _throw);}}function _asyncToGenerator(fn) {return function () {var self = this,args = arguments;return new Promise(function (resolve, reject) {var gen = fn.apply(self, args);function _next(value) {asyncGeneratorStep(gen, resolve, reject, _next, _throw, "next", value);}function _throw(err) {asyncGeneratorStep(gen, resolve, reject, _next, _throw, "throw", err);}_next(undefined);});};} // 获取店铺列表
 
 var getShopsData = /*#__PURE__*/function () {var _ref = _asyncToGenerator( /*#__PURE__*/_regenerator.default.mark(function _callee(param) {var _param, array, arrayId, data, res, list;return _regenerator.default.wrap(function _callee$(_context) {while (1) {switch (_context.prev = _context.next) {case 0:
             _param = param ?
@@ -28760,12 +30950,12 @@ var getShopsData = /*#__PURE__*/function () {var _ref = _asyncToGenerator( /*#__
 /***/ (function(module, exports, __webpack_require__) {
 
 "use strict";
-/* WEBPACK VAR INJECTION */(function(uni) {Object.defineProperty(exports, "__esModule", { value: true });exports.default = void 0;var _regenerator = _interopRequireDefault(__webpack_require__(/*! ./node_modules/@babel/runtime/regenerator */ 10));
+/* WEBPACK VAR INJECTION */(function(uni) {Object.defineProperty(exports, "__esModule", { value: true });exports.default = void 0;var _regenerator = _interopRequireDefault(__webpack_require__(/*! ./node_modules/@babel/runtime/regenerator */ 15));
 
 var _service = __webpack_require__(/*! ../utils/service */ 9);
-var _regenerator2 = _interopRequireDefault(__webpack_require__(/*! ../libs/regenerator */ 13));
-var _blePrinter = __webpack_require__(/*! @/service/blePrinter.js */ 44);
-var _data_manager = __webpack_require__(/*! ../utils/data_manager */ 636);function _interopRequireDefault(obj) {return obj && obj.__esModule ? obj : { default: obj };}function asyncGeneratorStep(gen, resolve, reject, _next, _throw, key, arg) {try {var info = gen[key](arg);var value = info.value;} catch (error) {reject(error);return;}if (info.done) {resolve(value);} else {Promise.resolve(value).then(_next, _throw);}}function _asyncToGenerator(fn) {return function () {var self = this,args = arguments;return new Promise(function (resolve, reject) {var gen = fn.apply(self, args);function _next(value) {asyncGeneratorStep(gen, resolve, reject, _next, _throw, "next", value);}function _throw(err) {asyncGeneratorStep(gen, resolve, reject, _next, _throw, "throw", err);}_next(undefined);});};}var utils = __webpack_require__(/*! ../utils/util */ 42);
+var _regenerator2 = _interopRequireDefault(__webpack_require__(/*! ../libs/regenerator */ 42));
+var _blePrinter = __webpack_require__(/*! @/service/blePrinter.js */ 41);
+var _data_manager = __webpack_require__(/*! ../utils/data_manager */ 636);function _interopRequireDefault(obj) {return obj && obj.__esModule ? obj : { default: obj };}function asyncGeneratorStep(gen, resolve, reject, _next, _throw, key, arg) {try {var info = gen[key](arg);var value = info.value;} catch (error) {reject(error);return;}if (info.done) {resolve(value);} else {Promise.resolve(value).then(_next, _throw);}}function _asyncToGenerator(fn) {return function () {var self = this,args = arguments;return new Promise(function (resolve, reject) {var gen = fn.apply(self, args);function _next(value) {asyncGeneratorStep(gen, resolve, reject, _next, _throw, "next", value);}function _throw(err) {asyncGeneratorStep(gen, resolve, reject, _next, _throw, "throw", err);}_next(undefined);});};}var utils = __webpack_require__(/*! ../utils/util */ 39);
 var app = getApp();var _default =
 {
   data: function data() {
