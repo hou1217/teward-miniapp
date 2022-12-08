@@ -16,7 +16,7 @@
       <view class="official-focus"
             @click="goOfficial">
         <image class="focus-img"
-               src="/static/pages/images/guanzhu.png"
+               src="https://fscdn.zto.com/fs21/M01/C1/D7/CgRRhWORuUOAJ97uAABGoHHyyug120.png"
                mode=""></image>
       </view>
     </view>
