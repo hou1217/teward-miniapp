@@ -3,26 +3,43 @@
         <!-- pages/deployFunctions/queryOrderNum.wxml -->
         <view class="container">
             <view class="imgBox">
-                <text class="codeTitle">他人扫此二维码，可以下单提交给你</text>
-                <image :src="codeImg" class="dimensionCode"></image>
-                <view class="setPersionMes" @tap="setSendPersonMes">
-                    {{
-                        detailAddress
-                            ? '寄件信息: ' + sendAddressMes.name + ' ' + sendAddressMes.province + sendAddressMes.city + sendAddressMes.district
-                            : '设置寄件人信息生成二维码'
-                    }}
-                </view>
+                <view class="codeTitle">他人扫此二维码，可以下单提交给你</view>
+								<view class="sendCodeimg">
+									<image :src="codeImg" class="dimensionCode"></image>
+								</view>
+								<view class="sendAdresswrap">
+									<view class="sendtext">寄</view>
+									<view class="setPersionMes" @tap="setSendPersonMes">
+										<text>{{
+									        detailAddress
+									            ? '寄件信息: ' + sendAddressMes.name + ' ' + sendAddressMes.province + sendAddressMes.city + sendAddressMes.district
+									            : '设置寄件人信息生成二维码'
+									    }}</text>
+											<text class="editicon"></text>
+									    
+									</view>
+								</view>
+								<view class="diviceLine"></view>
+								<view class="codeSendState">
+									<text class="ststetext">寄件码状态</text>
+									<view class="switchstate">
+										<view class="blank" @tap="asyncChangeState"></view>
+										<switch :checked="codeSendState" color="#0659EE" disabled></switch>
+									</view>
+								</view>
             </view>
+						<switch checked style="opacity: 0;"/>
+						<view class="useHelp" @tap="toUseHelp">
+						    <text class="helpText">寄件码使用帮助</text>
+								<text class="ico"></text>
+						</view>
             <view class="btnBox">
                 <button class="btn saveImage" @tap="saveImage">保存图片</button>
 				
                 <button class="btn shareDimensionCode" v-if="wxUer" open-type="share">分享寄件码</button>
 				<button class="btn shareDimensionCode" v-else @click="getShareUserInfo">分享寄件码</button>
             </view>
-            <view class="useHelp" @tap="toUseHelp">
-                <view class="ico">?</view>
-                <text class="helpText">寄件码使用帮助</text>
-            </view>
+            
         </view>
 
         <canvasdrawer :painting="painting" @getImage="eventGetImage" />
@@ -31,7 +48,7 @@
 
 <script>
 import canvasdrawer from '@/components/canvasdrawer/canvasdrawer';
-import { getSendingCodeByUser, generateSendingCode, base64src, getSendingCodeInfo, setBuriedPoint } from '../../utils/service';
+import { getSendingCodeByUser, generateSendingCode, base64src, getSendingCodeInfo, setBuriedPoint, sendCodeStatus } from '../../utils/service';
 const app = getApp();
 const helpUrl =
     'https://mp.weixin.qq.com/s?__biz=MzI4NTkzODEzMQ==&mid=2247484056&idx=2&sn=1b170ca2b9e7298ea0a9dcaf7b88398b&chksm=ebe5da24dc9253325ab774f0fd26f240c33ea030da107b928da5e3b4536f72a9fe7c2f8bc0f4&token=274227264&lang=zh_CN#rd';
@@ -58,7 +75,8 @@ export default {
                 name: null,
                 phone: null
             },
-			wxUer: null
+			      wxUer: null,
+						codeSendState: true
         };
     },
     /**
@@ -137,6 +155,31 @@ export default {
         };
     },
     methods: {
+			asyncChangeState() {
+				let that = this
+				uni.showModal({
+					content: that.codeSendState ? '暂停接单后您将无法收到用户下单，确认要暂停吗？' : '确定要打开吗',
+					success: (res) => {
+						if (res.confirm) {
+							that.updateCodeStatus()
+						}
+					}
+				})
+			},
+		// 修改寄件码的状态
+		async updateCodeStatus(){
+			const state = this.codeSendState ? '0' : '1'
+			const encryptId = this.sendCodeId
+			const { status } = await sendCodeStatus({status:state,encryptId})
+			if(status){
+				uni.showToast({
+				    title: status === '1' ? '已打开' : '已关闭',
+				    icon: 'none',
+				    mask: true
+				})
+				this.codeSendState = !this.codeSendState
+			}
+		},
 		getShareUserInfo() {
 			uni.getUserProfile({
 				desc: '获取用户昵称和头像', // 声明获取用户个人信息后的用途，后续会展示在弹窗中，请谨慎填写
@@ -437,48 +480,120 @@ export default {
 <style>
 /* pages/deployFunctions/queryOrderNum.wxss */
 
+page{
+	width: 100%;
+	background: linear-gradient(#00A2FE 10%, #29DEDF 100%) no-repeat;
+	background-size: 100% 100%;
+}
 /*@import "../../style/guide.css";*/
-
 .container {
-    color: black;
-    width: 630rpx;
-    margin: 0 auto;
+	width: 100%;
+	padding: 60rpx 30rpx 0;
+	box-sizing: border-box;
 }
 .imgBox {
     width: 100%;
-    display: flex;
-    justify-content: center;
-    flex-direction: column;
-    align-items: center;
-    background-color: #ffffff;
+    background: url('https://fscdn.zto.com/fs8/M03/6E/8B/CgRRcWOHGzWAO4-tAAAuFot1jbk386.png') no-repeat;
+		background-size: 100%;
     border-radius: 20rpx;
-    margin-top: 40rpx;
+		padding: 30rpx;
+		padding-bottom: 2rpx;
+		box-sizing: border-box;
 }
 .codeTitle {
-    font-size: 24rpx;
-    margin: 84rpx 0px 30rpx;
-    color: #999999;
+	width: 626rpx;
+	line-height: 42px;
+	font-size: 30rpx;
+	color: #333333;
+	margin: 5rpx auto 20rpx;
+}
+.sendCodeimg{
+	width: 626rpx;
+	height: 642rpx;
+	text-align: center;
+	padding-top: 71rpx;
+	background: url('https://fscdn.zto.com/fs21/M01/7D/62/CgRRhGOHFGCAPhwXAAORDiigDi4180.png') no-repeat;
+	background-size: 100% 100%;
+	margin: 0 auto;
+	box-sizing: border-box;
 }
 .dimensionCode {
-    width: 480rpx;
-    height: 480rpx;
-    background-color: #ffffff;
+	width: 504rpx;
+	height: 500rpx;
+	background-color: #ffffff;
+	margin: 0 auto;
+}
+.sendAdresswrap{
+	display: flex;
+	justify-content: flex-start;
+	align-items: center;
+	width: 626rpx;
+	margin-top: 32rpx;
+}
+.sendtext{
+	width: 40rpx;
+	height: 40rpx;
+	line-height: 40rpx;
+	font-size: 24rpx;
+	background: #0659EE;
+	text-align: center;
+	color: #ffffff;
+	border-radius: 8rpx;
+	margin-right: 5rpx;
 }
 .setPersionMes {
-    width: 630rpx;
-    height: 29rpx;
-    line-height: 29rpx;
-    font-size: 30rpx;
-    color: #3b95fa;
-    margin: 70rpx 0px 69rpx;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
+		width: 580rpx;
+    line-height: 40rpx;
+    font-size: 28rpx;
+    color: #333333;
+    margin: 0 auto;
+    display: flex;
+		flex-wrap: wrap;
+		justify-content: flex-start;
+		align-items: center;
     box-sizing: border-box;
-    padding: 0 20rpx;
-    text-align: center;
+    
 }
-
+.editicon{
+	display: inline-block;
+	width: 32rpx;
+	height: 32rpx;
+	margin-left: 6rpx;
+	margin-top: 4rpx;
+	background: url('https://fscdn.zto.com/fs21/M02/BE/FD/CgRRhWOHQZCAU6J4AAAB3G4Ai5M972.png') no-repeat;
+	background-size: 100% 100%;
+}
+.diviceLine{
+	width: 100%;
+	border-bottom: 2px dashed #CCCCCC;
+	margin: 38rpx 0 40rpx;
+}
+.codeSendState{
+	width: 100%;
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	padding-bottom: 50rpx;
+}
+.ststetext{
+	font-size: 28rpx;
+	color: #2F5EB0;
+}
+.switchstate{
+	position: relative;
+	width: 50%;
+	display: flex;
+	justify-content: flex-end;
+	align-items: center;
+}
+.blank{
+	position: absolute;
+	top: 0;
+	left: 0;
+	width: 100%;
+	height: 64rpx;
+	z-index: 2;
+}
 .btnBox {
     width: 100%;
     display: flex;
@@ -487,42 +602,38 @@ export default {
     margin-top: 60rpx;
 }
 .btn {
-    width: 302rpx;
+    width: 330rpx;
     height: 88rpx;
-    line-height: 84rpx;
+    line-height: 88rpx;
     font-size: 32rpx;
-    border-radius: 10rpx;
+    border-radius: 44rpx;
+		color: #0659EE;
 }
 .saveImage {
-    border: 2rpx solid #3b95fa;
-    color: #3b95fa;
-    background-color: transparent;
+    background-color: #92ECF0;
 }
 .shareDimensionCode {
-    background-color: #3b95fa;
-    color: #ffffff;
+    background-color: #ffffff;
+    
 }
 
 .useHelp {
-    margin: 130rpx 0 61rpx;
+    margin: 0rpx 0 138rpx;
     display: flex;
-    justify-content: center;
+    justify-content: flex-start;
     align-items: center;
 }
 .helpText {
-    font-size: 24rpx;
-    color: #999999;
+    font-size: 32rpx;
+    color: #ffffff;
 }
 .useHelp .ico {
-    width: 24rpx;
-    height: 24rpx;
-    font-size: 22rpx;
-    line-height: 26rpx;
-    text-align: center;
-    border: 1rpx solid #999999;
-    border-radius: 50%;
-    color: #999999;
+	  display: inline-block;
+    width: 36rpx;
+    height: 36rpx;
     margin-right: 10rpx;
+		background: url('https://fscdn.zto.com/fs8/M05/B5/79/CgRUnWOHQZCAEXaZAAAA7fRG1iI476.png') no-repeat;
+		background-size: 100% 100%;
 }
 
 .canvas-code {

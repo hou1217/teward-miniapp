@@ -148,7 +148,7 @@ export default {
         }
 
         return {
-            title: '您好，您有一个新快递～',
+            title: `运单号：${billCode}的物流信息`,
             path: url,
             imageUrl: '/static/images/icon_shareWaybill.png',
             success: function (res) {

@@ -225,7 +225,7 @@ export default {
 
         let url = '/pagesPackage/orderWay/index?billCode=' + this.options.billCode + '&expressNo=' + this.options.expressNo + '&phone=' + this.options.phone;
         return {
-            title: '您好，您有一个新快递～',
+            title: `运单号：${this.options.billCode}的物流信息`,
             path: url,
             imageUrl: '/static/images/icon_shareWaybill.png',
             success: function (res) {

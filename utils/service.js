@@ -1,9 +1,9 @@
-import regeneratorRuntime from '../libs/regenerator';
-import { dto } from '@/utils/userDto.js';
-import { systemExpresses } from '../service/data';
-const { zcat } = require("./zcat.uni.min.js")
-const CONTENT_TYPE = 'application/x-www-form-urlencoded; charset=UTF-8';
-export const ENV = 'test';
+import regeneratorRuntime from '../libs/regenerator'
+import { dto } from '@/utils/userDto.js'
+import { systemExpresses } from '../service/data'
+const { zcat } = require('./zcat.uni.min.js')
+const CONTENT_TYPE = 'application/x-www-form-urlencoded; charset=UTF-8'
+export const ENV = 'test'
 const baseUrl = {
   dev: 'https://kdgjxcx.gw-dev.ztosys.com',
   // test: 'https://kdgj2.test.ztosys.com',
@@ -11,35 +11,35 @@ const baseUrl = {
   test2: 'https://kdgjxcx.gw-test.ztosys.com',
   pro: 'https://yddapp.zto.com',
   mock: 'http://yapi.dev.ztosys.com/mock/2334'
-}[ENV];
+}[ENV]
 const userCenterCaptchaImageUrl = {
   dev: 'https://mapi-test.zto.cn',
   test: 'https://mapi-test.zto.cn',
   test2: 'https://mapi-test.zto.cn',
   pro: 'https://mapi.zto.com',
   mock: 'http://yapi.dev.ztosys.com/mock/2334'
-}[ENV];
+}[ENV]
 const userCenterUrl = {
   dev: 'http://10.9.35.55:8080',
   test: 'http://10.9.35.55:8080',
   test2: 'http://10.9.35.55:8080',
   pro: 'https://hdgateway.zto.com',
   mock: 'http://yapi.dev.ztosys.com/mock/2334'
-}[ENV];
+}[ENV]
 const bsUrl = {
   dev: 'http://10.9.35.91',
   test: 'http://10.9.35.91',
   test2: 'http://10.9.35.91',
   pro: 'https://yundadan.zto.com',
   mock: 'http://yapi.dev.ztosys.com/mock/2334'
-}[ENV];
+}[ENV]
 const buriedPointUrl = {
   dev: 'http://10.9.44.74:8080',
   test: 'http://10.9.44.74:8080',
   test2: 'http://10.9.44.74:8080',
   pro: 'https://bpgateway.zto.com',
   mock: 'http://yapi.dev.ztosys.com/mock/2334'
-}[ENV];
+}[ENV]
 export const wayBillUrl = {
   // dev: 'http://10.10.129.116:8080/index.html',//本地测试
   dev: 'https://eprint.zto.com/billTrack/index.html',
@@ -47,14 +47,14 @@ export const wayBillUrl = {
   test: 'https://eprint.zto.com/billTrack/index.html',
   test2: 'https://eprint.zto.com/billTrack/index.html',
   mock: 'http://yapi.dev.ztosys.com/mock/2334'
-}[ENV];
+}[ENV]
 export const uploadUrl = {
   dev: 'https://keeper.zto.com',
   pro: 'https://keeper.zto.com',
   test: 'https://keeper.zto.com',
   test2: 'https://keeper.zto.com',
   mock: 'http://yapi.dev.ztosys.com/mock/2334'
-}[ENV]; //广告中心接口域名
+}[ENV] //广告中心接口域名
 
 export const adBaseUrl = {
   pro: 'https://ad-putting.gw.zt-express.com',
@@ -62,7 +62,7 @@ export const adBaseUrl = {
   test2: 'https://ad-putting.gw-test.ztosys.com',
   dev: 'https://ad-putting.gw-test.ztosys.com',
   mock: 'http://yapi.dev.ztosys.com/mock/2334'
-}[ENV]; // 年度账单H5域名
+}[ENV] // 年度账单H5域名
 
 export const newBillOrigin = {
   pro: 'https://steward-new-bill.zto.com',
@@ -71,7 +71,7 @@ export const newBillOrigin = {
   // test: 'http://10.10.137.83:8080',
   dev: 'https://steward-new-bill.kf.ztosys.com',
   mock: 'http://yapi.dev.ztosys.com/mock/2334'
-}[ENV]; // 获取店铺的对接链接
+}[ENV] // 获取店铺的对接链接
 export const pddUrlDecrypt = {
   pro: 'https://kdgjpdd.zt-express.com',
   // test: 'https://ksgj.test.ztosys.com',
@@ -79,11 +79,11 @@ export const pddUrlDecrypt = {
   test2: 'https://kdgjpdd.zt-express.com',
   dev: 'https://kdgjpdd.zt-express.com',
   mock: 'https://kdgjpdd.zt-express.com'
-}[ENV]; // 年度账单H5域名
+}[ENV] // 年度账单H5域名
 export const getShopLink = (platform, userid) => {
-  const link = `${bsUrl}/authForMini?platform=` + platform + '&user=' + userid + '&token=' + dto.getUserDto.xToken;
-  return link;
-};
+  const link = `${bsUrl}/authForMini?platform=` + platform + '&user=' + userid + '&token=' + dto.getUserDto.xToken
+  return link
+}
 
 function invokeAsync(url, params) {
   return new Promise((resolve, reject) => {
@@ -92,10 +92,10 @@ function invokeAsync(url, params) {
       ...params,
       success: function (res) {
         if (res.data && res.data.statusCode === 'S208') {
-          uni.hideLoading();
+          uni.hideLoading()
           wxLogin()
-            .then((resWxLogin) => miniappLogin(resWxLogin))
-            .then(async (resMiniLogin) => {
+            .then(resWxLogin => miniappLogin(resWxLogin))
+            .then(async resMiniLogin => {
               // debugger
               if (!resMiniLogin) {
                 uni.showModal({
@@ -107,17 +107,15 @@ function invokeAsync(url, params) {
                   confirmColor: '#3B95FA',
                   success: function (res) {
                     if (res.confirm) {
-                      uni.navigateTo({
-                        url: '/pages/authorization/authorization'
-                      });
+                      uni.navigateTo({ url: '/pages/authorization/authorization' })
                     }
                   }
-                });
-                return false;
+                })
+                return false
               } // debugger
               // 初始化页面，尝试唤起年度账单
-              resolve(res.data);
-            });
+              resolve(res.data)
+            })
           // uni.showModal({
           //     title: '温馨提示',
           //     content: '登录后才可进行更多操作，请登录',
@@ -134,119 +132,115 @@ function invokeAsync(url, params) {
           //     }
           // });
         } else {
-          resolve(res.data);
+          resolve(res.data)
         }
       },
       fail: function (err) {
-        reject(err);
+        reject(err)
       }
-    };
-    console.log('[wx.request] ', url, params);
-    uni.request(context);
-  });
+    }
+    console.log('[wx.request] ', url, params)
+    uni.request(context)
+  })
 }
 
 function invokeAuthenticate(url, params, version) {
-  const userDto = dto.getUserDto;
-  params.data['unionid'] = userDto.unionid;
-  params.method = 'POST';
+  const userDto = dto.getUserDto
+  params.data['unionid'] = userDto.unionid
+  params.method = 'POST'
 
   if (userDto && userDto.openid && userDto.openid != undefined && userDto.openid != 'undefined') {
-    params.data['openid'] = userDto.openid;
+    params.data['openid'] = userDto.openid
     params.header = {
       'content-type': CONTENT_TYPE,
       'X-Token': userDto.xToken,
       'clientsource': 'miniApp'
-    };
+    }
     if (ENV === 'test2') {
       params.header['x-dubbo-tag'] = 'fat2'
     }
-    console.log('version:' + version);
+    console.log('version:' + version)
 
     if (!version) {
-      params.header['X-Ca-Version'] = '2';
+      params.header['X-Ca-Version'] = '2'
     } else {
-      params.header['X-Ca-Version'] = version;
+      params.header['X-Ca-Version'] = version
     }
   }
 
-  return invokeAsync(url, params);
+  return invokeAsync(url, params)
 }
 
 function invokePermit(url, params, version) {
-  const userDto = dto.getUserDto;
+  const userDto = dto.getUserDto
 
   if (userDto && userDto.openid && userDto.openid != undefined && userDto.openid != 'undefined') {
-    params.data['openid'] = userDto.openid;
-    params.data['unionid'] = userDto.unionid;
-    params.method = 'POST';
+    params.data['openid'] = userDto.openid
+    params.data['unionid'] = userDto.unionid
+    params.method = 'POST'
     params.header = {
       'content-type': CONTENT_TYPE,
       'clientsource': 'miniApp'
-    };
+    }
     if (ENV === 'test2') {
       params.header['x-dubbo-tag'] = 'fat2'
     }
     if (version) {
-      params.header['X-Ca-Version'] = version;
+      params.header['X-Ca-Version'] = version
     }
   }
 
-  return invokeAsync(url, params);
+  return invokeAsync(url, params)
 }
 
 function invokePermitNoOpenid(url, params, _rm, version) {
-  params.method = _rm ? 'GET' : 'POST';
+  params.method = _rm ? 'GET' : 'POST'
   params.header = {
     'content-type': CONTENT_TYPE,
     'clientsource': 'miniApp'
-  };
+  }
   if (ENV === 'test2') {
     params.header['x-dubbo-tag'] = 'fat2'
   }
   if (version) {
-    params.header['X-Ca-Version'] = version;
+    params.header['X-Ca-Version'] = version
   }
 
-  return invokeAsync(url, params);
+  return invokeAsync(url, params)
 } // 获取级联数据
 
 export const loadRegionData = () => {
   invokePermitNoOpenid(
     'https://platformapi.zto.com/get/basearea',
-    {
-      data: {}
-    },
+    { data: {} },
     'get'
   )
-    .then((res) => {
-      handleRegionData(res.result);
+    .then(res => {
+      handleRegionData(res.result)
     })
-    .catch((err) => {
+    .catch(err => {
       invokePermitNoOpenid(
         'https://platform.zto.com/get/basearea',
-        {
-          data: {}
-        },
+        { data: {} },
         'get'
-      ).then((res) => {
-        handleRegionData(res.result);
-      });
-    });
-};
+      ).then(res => {
+        handleRegionData(res.result)
+      })
+    })
+}
 export const getToken = (url, params) => {
-  const userDto = dto.getUserDto;
+  const userDto = dto.getUserDto
 
   if (userDto && userDto.openid && userDto.openid != undefined && userDto.openid != 'undefined') {
-    return userDto.xToken;
+    return userDto.xToken
   }
 
-  return null;
-};
+  return null
+}
 // #ifdef MP
-const fsm = uni.getFileSystemManager();
+const fsm = uni.getFileSystemManager()
 // #endif
-const FILE_BASE_NAME = 'tmp_base64src'; //自定义文件名
+const FILE_BASE_NAME = 'tmp_base64src' //自定义文件名
 
 /** base64字符串图片数据处理
  *
@@ -256,15 +250,15 @@ const FILE_BASE_NAME = 'tmp_base64src'; //自定义文件名
 
 export const base64src = function (base64data, cb) {
   // 变量的解构赋值。正则表达式获取数据、格式
-  const [, format, bodyData] = /data:image\/(\w+);base64,(.*)/.exec(base64data) || [];
+  const [, format, bodyData] = /data:image\/(\w+);base64,(.*)/.exec(base64data) || []
 
   if (!format) {
-    return new Error('ERROR_BASE64SRC_PARSE');
+    return new Error('ERROR_BASE64SRC_PARSE')
   } // 文件存储路径
 
-  const filePath = `${wx.env.USER_DATA_PATH}/${FILE_BASE_NAME}.${format}`; // 字符串转字节流
+  const filePath = `${wx.env.USER_DATA_PATH}/${FILE_BASE_NAME}.${format}` // 字符串转字节流
 
-  const buffer = uni.base64ToArrayBuffer(bodyData); // 写入磁盘
+  const buffer = uni.base64ToArrayBuffer(bodyData) // 写入磁盘
 
   fsm.writeFile({
     filePath,
@@ -272,18 +266,18 @@ export const base64src = function (base64data, cb) {
     encoding: 'binary',
 
     success() {
-      cb(filePath);
+      cb(filePath)
     },
 
     fail() {
-      return new Error('ERROR_BASE64SRC_WRITE');
+      return new Error('ERROR_BASE64SRC_WRITE')
     }
-  });
-};
-export const handleRegionData = (data) => {
+  })
+}
+export const handleRegionData = data => {
   data.forEach((item, i) => {
     if (item.text == '海外') {
-      data.splice(i, 1);
+      data.splice(i, 1)
     }
 
     if (item.text == '澳门特别行政区') {
@@ -315,340 +309,272 @@ export const handleRegionData = (data) => {
         ],
         text: '澳门特别行政区',
         value: 820000
-      };
+      }
     }
-  });
-  uni.setStorageSync('region', data);
-}; // 加载远端 Unicode
+  })
+  uni.setStorageSync('region', data)
+} // 加载远端 Unicode
 
-export const loadUnicodeChr = (index) => {
+export const loadUnicodeChr = index => {
   if (index > 10) {
-    return;
+    return
   }
 
   queryUnicodeUrl()
-    .then((res) => {
+    .then(res => {
       uni.request({
         url: res || '',
-        success: (res) => {
-          console.log('加载远端UnicodeChr成功:', res);
-          getApp().globalData.unicodeChrData = res.data;
+        success: res => {
+          console.log('加载远端UnicodeChr成功:', res)
+          getApp().globalData.unicodeChrData = res.data
         },
-        fail: (res) => {
+        fail: res => {
           setTimeout(() => {
-            loadUnicodeChr(++index);
-          }, 300);
+            loadUnicodeChr(++index)
+          }, 300)
         }
-      });
+      })
     })
-    .catch((err) => {
+    .catch(err => {
       setTimeout(() => {
-        loadUnicodeChr(++index);
-      }, 300);
-    });
-}; // 加载远端 Ascii
+        loadUnicodeChr(++index)
+      }, 300)
+    })
+} // 加载远端 Ascii
 
-export const loadAnsicodeChr = (index) => {
+export const loadAnsicodeChr = index => {
   if (index > 10) {
-    return;
+    return
   }
 
   queryAnsicodeUrl()
-    .then((res) => {
+    .then(res => {
       uni.request({
         url: res || '',
-        success: (res) => {
-          console.log('加载远端AnsicodeChr成功:', res);
-          getApp().globalData.ansicodeChrData = res.data;
+        success: res => {
+          console.log('加载远端AnsicodeChr成功:', res)
+          getApp().globalData.ansicodeChrData = res.data
         },
-        fail: (res) => {
+        fail: res => {
           setTimeout(() => {
-            loadAnsicodeChr(++index);
-          }, 300);
+            loadAnsicodeChr(++index)
+          }, 300)
         }
-      });
+      })
     })
-    .catch((err) => {
+    .catch(err => {
       setTimeout(() => {
-        loadAnsicodeChr(++index);
-      }, 300);
-    });
-}; // 获取Ansicode 文件 url
+        loadAnsicodeChr(++index)
+      }, 300)
+    })
+} // 获取Ansicode 文件 url
 
-export const queryAnsicodeUrl = (params) => {
-  return invokeAsync(`${baseUrl}/queryAnsicodeUrl`, {
-    data: params
-  });
-}; // 获取Unicode 文件 url
+export const queryAnsicodeUrl = params => {
+  return invokeAsync(`${baseUrl}/queryAnsicodeUrl`, { data: params })
+} // 获取Unicode 文件 url
 
-export const queryUnicodeUrl = (params) => {
-  return invokeAsync(`${baseUrl}/queryUnicodeUrl`, {
-    data: params
-  });
-}; // 获取系统信息，判断是否支持蓝牙
+export const queryUnicodeUrl = params => {
+  return invokeAsync(`${baseUrl}/queryUnicodeUrl`, { data: params })
+} // 获取系统信息，判断是否支持蓝牙
 
-export const loadSystemInfo = (app) => {
+export const loadSystemInfo = app => {
   uni.getSystemInfo({
-    success: (res) => {
-      console.log('获取系统信息成功', res);
-      const system = res.system.toUpperCase();
-      app.globalData.userSystem = system;
-      app.globalData.supportBlue = uni.canIUse('openBluetoothAdapter');
+    success: res => {
+      console.log('获取系统信息成功', res)
+      const system = res.system.toUpperCase()
+      app.globalData.userSystem = system
+      app.globalData.supportBlue = uni.canIUse('openBluetoothAdapter')
     }
-  });
-}; // 获取各订单状态总数
+  })
+} // 获取各订单状态总数
 
-export const queryOrderStatusTotal = (params) => {
-  return invokeAuthenticate(`${baseUrl}/order_queryOrderStatusTotal`, {
-    data: params
-  });
-}; // 获取我的订单列表
+export const queryOrderStatusTotal = params => {
+  return invokeAuthenticate(`${baseUrl}/order_queryOrderStatusTotal`, { data: params })
+} // 获取我的订单列表
 
-export const selectBillList = (params) => {
-  return invokeAuthenticate(`${baseUrl}/orderSelectBillList`, {
-    data: params
-  });
-}; // 获取异常订单列表
+export const selectBillList = params => {
+  return invokeAuthenticate(`${baseUrl}/orderSelectBillList`, { data: params })
+} // 获取异常订单列表
 
-export const exceptionList = (params) => {
-  return invokeAuthenticate(`${baseUrl}/pageReportAbnormal`, {
-    data: params
-  });
-}; // 获取异常订单订单详情
+export const exceptionList = params => {
+  return invokeAuthenticate(`${baseUrl}/pageReportAbnormal`, { data: params })
+} // 获取异常订单订单详情
 
-export const getProblemOrderInfo = (params) => {
+export const getProblemOrderInfo = params => {
   return invokeAuthenticate(
     `${baseUrl}/queryMiniProblemByProblemId`,
-    {
-      data: params
-    },
+    { data: params },
     '1'
-  );
-}; // 获取订单详情
+  )
+} // 获取订单详情
 
-export const selectOrderInfo = (params) => {
-  return invokeAuthenticate(`${baseUrl}/orderSelectOrderInfo`, {
-    data: params
-  });
-}; // 问题件详情接口
+export const selectOrderInfo = params => {
+  return invokeAuthenticate(`${baseUrl}/orderSelectOrderInfo`, { data: params })
+} // 问题件详情接口
 
-export const selectExceptionBillInfo = (params) => {
-  return invokeAuthenticate(`${baseUrl}/orderSelectExceptionBillInfo`, {
-    data: params
-  });
-}; //根据运单号查询问题件
+export const selectExceptionBillInfo = params => {
+  return invokeAuthenticate(`${baseUrl}/orderSelectExceptionBillInfo`, { data: params })
+} //根据运单号查询问题件
 
-export const queryProblemByBillCode = (params) => {
+export const queryProblemByBillCode = params => {
   return invokeAuthenticate(
     `${baseUrl}/queryProblemByBillCode`,
-    {
-      data: params
-    },
+    { data: params },
     '1'
-  );
-}; // 问题件列表接口
+  )
+} // 问题件列表接口
 
-export const getProblemOrders = (params) => {
+export const getProblemOrders = params => {
   return invokeAuthenticate(
     `${baseUrl}/queryMiniProblemInfo`,
-    {
-      data: params
-    },
+    { data: params },
     '1'
-  );
-}; //查询公众号关注状态
+  )
+} //查询公众号关注状态
 
-export const getWeChatUserInfo = (params) => {
+export const getWeChatUserInfo = params => {
   return invokeAuthenticate(
     `${baseUrl}/getWeChatUserInfo`,
-    {
-      data: params
-    },
+    { data: params },
     '1'
-  );
-}; // 查看开关状态
+  )
+} // 查看开关状态
 
-export const getStatus = (params) => {
+export const getStatus = params => {
   return invokeAuthenticate(
     `${baseUrl}/getStatus`,
-    {
-      data: params
-    },
+    { data: params },
     '1'
-  );
-}; // 保存用户提醒设置的开关状态
+  )
+} // 保存用户提醒设置的开关状态
 
-export const saveStatus = (params) => {
+export const saveStatus = params => {
   return invokeAuthenticate(
     `${baseUrl}/saveStatus`,
-    {
-      data: params
-    },
+    { data: params },
     '1'
-  );
-}; //设置问题件提醒开关状态
+  )
+} //设置问题件提醒开关状态
 
-export const setProblemSwitchStatus = (params) => {
+export const setProblemSwitchStatus = params => {
   return invokeAuthenticate(
     `${baseUrl}/setProblemSwitchStatus`,
-    {
-      data: params
-    },
+    { data: params },
     '1'
-  );
-}; //查询问题件提醒开关状态
+  )
+} //查询问题件提醒开关状态
 
-export const getProblemSwitchStatus = (params) => {
+export const getProblemSwitchStatus = params => {
   return invokeAuthenticate(
     `${baseUrl}/getProblemSwitchStatus`,
-    {
-      data: params
-    },
+    { data: params },
     '1'
-  );
-}; //统计问题件数量
+  )
+} //统计问题件数量
 
-export const countMiniProblemInfo = (params) => {
+export const countMiniProblemInfo = params => {
   return invokeAuthenticate(
     `${baseUrl}/countMiniProblemInfo`,
-    {
-      data: params
-    },
+    { data: params },
     '1'
-  );
-}; // 回复
+  )
+} // 回复
 
-export const replyProblem = (params) => {
+export const replyProblem = params => {
   return invokeAuthenticate(
     `${baseUrl}/miniAnwerProblem`,
-    {
-      data: params
-    },
+    { data: params },
     '1'
-  );
-}; // 订单打印
+  )
+} // 订单打印
 
-export const printOrders = (params) => {
+export const printOrders = params => {
   return invokeAuthenticate(
     `${baseUrl}/printMiniOrders`,
-    {
-      data: params
-    },
+    { data: params },
     params.version
-  );
-}; // 获取待发货订单列表;兼容我寄的查询列表
+  )
+} // 获取待发货订单列表;兼容我寄的查询列表
 
-export const selectPayOrderList = (params) => {
-  return invokeAuthenticate(`${baseUrl}/orderSelectPayOrderList`, {
-    data: params
-  });
-}; // 修改订单详情
+export const selectPayOrderList = params => {
+  return invokeAuthenticate(`${baseUrl}/orderSelectPayOrderList`, { data: params })
+} // 修改订单详情
 
-export const updateOrder = (params) => {
-  return invokeAuthenticate(`${baseUrl}/updateOrder`, {
-    data: params
-  });
-}; // 获取店铺信息
+export const updateOrder = params => {
+  return invokeAuthenticate(`${baseUrl}/updateOrder`, { data: params })
+} // 获取店铺信息
 
-export const profileGetMiniAppShops = (params) => {
-  return invokeAuthenticate(`${baseUrl}/profileGetMiniAppShops`, {
-    data: params
-  });
-}; // 订单发货
+export const profileGetMiniAppShops = params => {
+  return invokeAuthenticate(`${baseUrl}/profileGetMiniAppShops`, { data: params })
+} // 订单发货
 
-export const sendOrders = (params) => {
-  return invokeAuthenticate(`${baseUrl}/sendOrders`, {
-    data: params
-  });
-}; // 订单删除
+export const sendOrders = params => {
+  return invokeAuthenticate(`${baseUrl}/sendOrders`, { data: params })
+} // 订单删除
 
-export const deleteOrder = (params) => {
-  return invokeAuthenticate(`${baseUrl}/deleteOrder`, {
-    data: params
-  });
-}; // 打印发货配置方法
+export const deleteOrder = params => {
+  return invokeAuthenticate(`${baseUrl}/deleteOrder`, { data: params })
+} // 打印发货配置方法
 
-export const getMiniAppUserDeploy = (params) => {
-  return invokeAuthenticate(`${baseUrl}/profileGetMiniAppUserDeploy`, {
-    data: params
-  });
-}; // 打印发货配置方法
+export const getMiniAppUserDeploy = params => {
+  return invokeAuthenticate(`${baseUrl}/profileGetMiniAppUserDeploy`, { data: params })
+} // 打印发货配置方法
 
-export const addOrUpdateAbnormalDeploy = (params) => {
-  return invokeAuthenticate(`${baseUrl}/profileAddOrUpdateAbnormalDeploy`, {
-    data: params
-  });
-}; // 获取电子面单方法
+export const addOrUpdateAbnormalDeploy = params => {
+  return invokeAuthenticate(`${baseUrl}/profileAddOrUpdateAbnormalDeploy`, { data: params })
+} // 获取电子面单方法
 
-export const getElectronicInfo = (params) => {
-  return invokeAuthenticate(`${baseUrl}/profileGetElectronicInfo`, {
-    data: params
-  });
-}; // 保存电子面单方法
+export const getElectronicInfo = params => {
+  return invokeAuthenticate(`${baseUrl}/profileGetElectronicInfo`, { data: params })
+} // 保存电子面单方法
 
-export const saveorUpdatelectronicInfo = (params) => {
-  return invokeAuthenticate(`${baseUrl}/profileElectronicInfoMaintain`, {
-    data: params
-  });
-}; // 保存电子面单方法
+export const saveorUpdatelectronicInfo = params => {
+  return invokeAuthenticate(`${baseUrl}/profileElectronicInfoMaintain`, { data: params })
+} // 保存电子面单方法
 
-export const saveorUpdatelectronicInfoNew = (params) => {
+export const saveorUpdatelectronicInfoNew = params => {
   return invokeAuthenticate(
     `${baseUrl}/addOrUpdateElectronic`,
-    {
-      data: params
-    },
+    { data: params },
     '1'
-  );
-}; // 电子面单查网点
+  )
+} // 电子面单查网点
 
-export const queryElectronicSiteInfo = (params) => {
+export const queryElectronicSiteInfo = params => {
   return invokeAuthenticate(
     `${baseUrl}/queryElectronicSite`,
-    {
-      data: params
-    },
+    { data: params },
     '1'
-  );
-}; // 删除电子面单
+  )
+} // 删除电子面单
 
-export const deleteElectronicInfo = (params) => {
-  return invokeAuthenticate(`${baseUrl}/deleteElectronicInfo`, {
-    data: params
-  });
-}; // 删除电子面单
+export const deleteElectronicInfo = params => {
+  return invokeAuthenticate(`${baseUrl}/deleteElectronicInfo`, { data: params })
+} // 删除电子面单
 
-export const deleteElectronicInfoNew = (params) => {
+export const deleteElectronicInfoNew = params => {
   return invokeAuthenticate(
     `${baseUrl}/delElectronic`,
-    {
-      data: params
-    },
+    { data: params },
     '1'
-  );
-}; // 运单跟踪接口
+  )
+} // 运单跟踪接口
 
-export const orderBillCodeTrack = (params) => {
+export const orderBillCodeTrack = params => {
   return invokeAuthenticate(
     `${baseUrl}/orderBillCodeTrack`,
-    {
-      data: params
-    },
+    { data: params },
     '3'
-  );
-}; // 保存用户打印机信息
+  )
+} // 保存用户打印机信息
 
-export const saveUserLastPrinter = (params) => {
-  return invokeAuthenticate(`${baseUrl}/saveUserLastPrinter`, {
-    data: params
-  });
-}; // 查询用户最后一次连接配置
+export const saveUserLastPrinter = params => {
+  return invokeAuthenticate(`${baseUrl}/saveUserLastPrinter`, { data: params })
+} // 查询用户最后一次连接配置
 
-export const queryUserLastPrinter = (params) => {
-  return invokeAuthenticate(`${baseUrl}/queryUserLastPrinter`, {
-    data: params
-  });
-};
+export const queryUserLastPrinter = params => {
+  return invokeAuthenticate(`${baseUrl}/queryUserLastPrinter`, { data: params })
+}
 /** 云打印接口
  *
  * @example
@@ -670,44 +596,34 @@ export const queryUserLastPrinter = (params) => {
  *
  */
 
-export const doPrint = (params) => {
+export const doPrint = params => {
   return invokeAuthenticate(
     `${baseUrl}/doPrint`,
-    {
-      data: params
-    },
+    { data: params },
     params.version
-  );
-}; // 删除用户最后一次连接设备
+  )
+} // 删除用户最后一次连接设备
 
-export const deleteUserLastDevice = (params) => {
-  return invokeAuthenticate(`${baseUrl}/deleteUserLastDevice`, {
-    data: params
-  });
-}; // 重新打印
+export const deleteUserLastDevice = params => {
+  return invokeAuthenticate(`${baseUrl}/deleteUserLastDevice`, { data: params })
+} // 重新打印
 
-export const reprintOrder = (params) => {
-  return invokeAuthenticate(`${baseUrl}/reprintOrder`, {
-    data: params
-  });
-}; // 查询我收的订单列表
+export const reprintOrder = params => {
+  return invokeAuthenticate(`${baseUrl}/reprintOrder`, { data: params })
+} // 查询我收的订单列表
 
-export const selectSendToMe = (params) => {
-  return invokeAuthenticate(`${baseUrl}/selectSendToMe`, {
-    data: params
-  });
-}; //------------------------------------------------用户相关 begin---------------------------------------------------------------
+export const selectSendToMe = params => {
+  return invokeAuthenticate(`${baseUrl}/selectSendToMe`, { data: params })
+} //------------------------------------------------用户相关 begin---------------------------------------------------------------
 // 发短信
 
-export const sendvericode = (params) => {
+export const sendvericode = params => {
   return invokeAuthenticate(
     `${baseUrl}/userSendvericode`,
-    {
-      data: params
-    },
+    { data: params },
     '3'
-  );
-};
+  )
+}
 /**
  * 获取面单模版列表
  *
@@ -729,73 +645,53 @@ export const sendvericode = (params) => {
  * @param {{}} params 空对象
  */
 
-export const queryMiniTemplates = (params) => {
-  return invokeAsync(`${baseUrl}/queryMiniTemplates`, {
-    data: params
-  });
-}; // 获取图形验证图片
+export const queryMiniTemplates = params => {
+  return invokeAsync(`${baseUrl}/queryMiniTemplates`, { data: params })
+} // 获取图形验证图片
 
-export const generateGraphicVerificationCode = (params) => {
-  return invokeAuthenticate(`${baseUrl}/generateGraphicVerificationCode`, {
-    data: params
-  });
-}; // 保存用户信息
+export const generateGraphicVerificationCode = params => {
+  return invokeAuthenticate(`${baseUrl}/generateGraphicVerificationCode`, { data: params })
+} // 保存用户信息
 
-export const saveUserMiniApp = (params) => {
+export const saveUserMiniApp = params => {
   return invokePermit(
     `${baseUrl}/userSaveUserMiniApp`,
-    {
-      data: params
-    },
+    { data: params },
     '2'
-  );
-}; // 根据openid获取微信用户信息
+  )
+} // 根据openid获取微信用户信息
 
-export const getOpenIdTokenInfo = (params) => {
+export const getOpenIdTokenInfo = params => {
   return invokePermit(
     `${baseUrl}/userGetOpenIdTokenInfo`,
-    {
-      data: params
-    },
+    { data: params },
     '2'
-  );
-}; // 待确认订单列表查询
+  )
+} // 待确认订单列表查询
 
-export const searchOrders = (params) => {
-  return invokeAuthenticate(`${baseUrl}/searchOrders`, {
-    data: params
-  });
-}; // 取消、确认订单
+export const searchOrders = params => {
+  return invokeAuthenticate(`${baseUrl}/searchOrders`, { data: params })
+} // 取消、确认订单
 
-export const bbk_updateOrder = (params) => {
-  return invokeAuthenticate(`${baseUrl}/bbk_updateOrder`, {
-    data: params
-  });
-}; // 我买的商品
+export const bbk_updateOrder = params => {
+  return invokeAuthenticate(`${baseUrl}/bbk_updateOrder`, { data: params })
+} // 我买的商品
 
-export const myGoods = (params) => {
-  return invokeAuthenticate(`${baseUrl}/myBuyList`, {
-    data: params
-  });
-}; // 我的商品-(条件)查询
+export const myGoods = params => {
+  return invokeAuthenticate(`${baseUrl}/myBuyList`, { data: params })
+} // 我的商品-(条件)查询
 
-export const bbkQueryProductList = (params) => {
-  return invokeAuthenticate(`${baseUrl}/bbkQueryProductList`, {
-    data: params
-  });
-}; // 我的商品-新增/编辑
+export const bbkQueryProductList = params => {
+  return invokeAuthenticate(`${baseUrl}/bbkQueryProductList`, { data: params })
+} // 我的商品-新增/编辑
 
-export const bbkAddOrUpdateProduct = (params) => {
-  return invokeAuthenticate(`${baseUrl}/bbkAddOrUpdateProduct`, {
-    data: params
-  });
-}; // 我的商品-逻辑删除
+export const bbkAddOrUpdateProduct = params => {
+  return invokeAuthenticate(`${baseUrl}/bbkAddOrUpdateProduct`, { data: params })
+} // 我的商品-逻辑删除
 
-export const bbkDeleteProduct = (params) => {
-  return invokeAuthenticate(`${baseUrl}/bbkDeleteProduct`, {
-    data: params
-  });
-};
+export const bbkDeleteProduct = params => {
+  return invokeAuthenticate(`${baseUrl}/bbkDeleteProduct`, { data: params })
+}
 /** 生成分享编号接口
  *
  * @example
@@ -807,149 +703,99 @@ export const bbkDeleteProduct = (params) => {
  * @param {Object} params 空对象
  */
 
-export const generateShevlesNo = (params) => {
-  return invokeAuthenticate(`${baseUrl}/generateShevlesNo`, {
-    data: params
-  });
-}; // 用户创建分享记录接口
+export const generateShevlesNo = params => {
+  return invokeAuthenticate(`${baseUrl}/generateShevlesNo`, { data: params })
+} // 用户创建分享记录接口
 
-export const addShevles = (params) => {
-  return invokeAuthenticate(`${baseUrl}/addShevles`, {
-    data: params
-  });
-}; // 分享页信息查询接口
+export const addShevles = params => {
+  return invokeAuthenticate(`${baseUrl}/addShevles`, { data: params })
+} // 分享页信息查询接口
 
-export const searchShevles = (params) => {
-  return invokeAuthenticate(`${baseUrl}/searchShevles`, {
-    data: params
-  });
-}; // 经纬度获取省市区信息
+export const searchShevles = params => {
+  return invokeAuthenticate(`${baseUrl}/searchShevles`, { data: params })
+} // 经纬度获取省市区信息
 
-export const getGPSAddress = (params) => {
-  return invokeAuthenticate(`${baseUrl}/userGetGPSAddress`, {
-    data: params
-  });
-}; // 用户在分享页新增订单接口
+export const getGPSAddress = params => {
+  return invokeAuthenticate(`${baseUrl}/userGetGPSAddress`, { data: params })
+} // 用户在分享页新增订单接口
 
-export const bbk_addOrder = (params) => {
-  return invokeAuthenticate(`${baseUrl}/bbk_addOrder`, {
-    data: params
-  });
-};
-// 邀请下单
-export const bbkOrderList = (params) => {
-  return invokeAuthenticate(`${baseUrl}/bbkOrderList`, {
-    data: params
-  });
-};
-// 邀请下单我的订单列表
-export const bbkAddOrder = (params) => {
-  return invokeAuthenticate(`${baseUrl}/bbkAddOrder`, {
-    data: params
-  });
-};
-// 退出帐号
-export const cancelUserBind = (params) => {
-  return invokeAuthenticate(`${baseUrl}/cancelUserBind`, {
-    data: params
-  });
-}; // 批量下单到中通
+export const bbk_addOrder = params => {
+  return invokeAuthenticate(`${baseUrl}/bbk_addOrder`, { data: params })
+} // 退出帐号
 
-export const batchOrderToZto = (params) => {
-  return invokeAuthenticate(`${baseUrl}/batchOrderToZto`, {
-    data: params
-  });
-}; // 已取消
+export const cancelUserBind = params => {
+  return invokeAuthenticate(`${baseUrl}/cancelUserBind`, { data: params })
+} // 批量下单到中通
 
-export const batchCancelOrder = (params) => {
-  return invokeAuthenticate(`${baseUrl}/batchCancelOrder`, {
-    data: params
-  });
-}; // 扫码绑定快递员
+export const batchOrderToZto = params => {
+  return invokeAuthenticate(`${baseUrl}/batchOrderToZto`, { data: params })
+} // 已取消
 
-export const addOrUpdateSalesMan = (params) => {
-  return invokeAuthenticate(`${baseUrl}/addOrUpdateSalesMan`, {
-    data: params
-  });
-}; // 获取绑定快递员
+export const batchCancelOrder = params => {
+  return invokeAuthenticate(`${baseUrl}/batchCancelOrder`, { data: params })
+} // 扫码绑定快递员
 
-export const getSalesMan = (params) => {
-  return invokeAuthenticate(`${baseUrl}/getSalesMan`, {
-    data: params
-  });
-}; // 设备配置的保存更新方法
+export const addOrUpdateSalesMan = params => {
+  return invokeAuthenticate(`${baseUrl}/addOrUpdateSalesMan`, { data: params })
+} // 获取绑定快递员
 
-export const cloudPrintScan = (params) => {
-  return invokeAuthenticate(`${baseUrl}/saveAndUpdateDeviceDeploy`, {
-    data: params
-  });
-}; // 查询用户对应的设备信息
+export const getSalesMan = params => {
+  return invokeAuthenticate(`${baseUrl}/getSalesMan`, { data: params })
+} // 设备配置的保存更新方法
 
-export const queryDeviceDeploy = (params) => {
-  return invokeAuthenticate(`${baseUrl}/queryDeviceDeploy`, {
-    data: params
-  });
-}; // 对接实名认证接口
+export const cloudPrintScan = params => {
+  return invokeAuthenticate(`${baseUrl}/saveAndUpdateDeviceDeploy`, { data: params })
+} // 查询用户对应的设备信息
 
-export const userRealName = (params) => {
-  return invokeAuthenticate(`${baseUrl}/userRealName`, {
-    data: params
-  });
-}; // 实名认证
+export const queryDeviceDeploy = params => {
+  return invokeAuthenticate(`${baseUrl}/queryDeviceDeploy`, { data: params })
+} // 对接实名认证接口
 
-export const personalRealName = (params) => {
-  return invokeAuthenticate(`${baseUrl}/personalRealName`, {
-    data: params
-  });
-}; // 授权绑定用户接口
+export const userRealName = params => {
+  return invokeAuthenticate(`${baseUrl}/userRealName`, { data: params })
+} // 实名认证
 
-export const wechatAuthBind = (params) => {
-  return invokeAuthenticate(`${baseUrl}/wechatAuthBind`, {
-    data: params
-  });
-}; // 查询用户偏好设置
+export const personalRealName = params => {
+  return invokeAuthenticate(`${baseUrl}/personalRealName`, { data: params })
+} // 授权绑定用户接口
 
-export const getUserHobby = (params) => {
+export const wechatAuthBind = params => {
+  return invokeAuthenticate(`${baseUrl}/wechatAuthBind`, { data: params })
+} // 查询用户偏好设置
+
+export const getUserHobby = params => {
   return invokeAuthenticate(
     `${baseUrl}/getCustomerPreference`,
-    {
-      data: params || {}
-    },
+    { data: params || {} },
     '3'
-  );
-}; // 设置用户偏好设置
+  )
+} // 设置用户偏好设置
 
-export const setUserHobby = (params) => {
-  const mode = JSON.parse(params.request).mode;
-  let version = '3';
+export const setUserHobby = params => {
+  const mode = JSON.parse(params.request).mode
+  let version = '3'
 
   if (mode === '0') {
-    version = '4';
-    params = {
-      preferenceValue: JSON.parse(params.request).preferenceValue
-    };
+    version = '4'
+    params = { preferenceValue: JSON.parse(params.request).preferenceValue }
   }
 
   return invokeAuthenticate(
     `${baseUrl}/setCustomerPreference`,
-    {
-      data: params
-    },
+    { data: params },
     version
-  );
-}; //------------------------------------------------用户相关 end---------------------------------------------------------------
+  )
+} //------------------------------------------------用户相关 end---------------------------------------------------------------
 // ---------------------------------------------------- 新建订单模块 start -----------------------------------------------------
 // 获取物品信息列表
 
-export const getFavoriteGood = (params) => {
+export const getFavoriteGood = params => {
   return invokeAuthenticate(
     `${baseUrl}/getFavoriteGood`,
-    {
-      data: params
-    },
+    { data: params },
     '1'
-  );
-};
+  )
+}
 /** 保存新增订单
  *
  * @example
@@ -960,63 +806,45 @@ export const getFavoriteGood = (params) => {
  * 收、寄件人参数
  */
 
-export const addOrder = (params) => {
-  return invokeAuthenticate(`${baseUrl}/addOrder`, {
-    data: params
-  });
-}; // 智能解析
+export const addOrder = params => {
+  return invokeAuthenticate(`${baseUrl}/addOrder`, { data: params })
+} // 智能解析
 
-export const parseAddress = (params) => {
-  return invokeAuthenticate(`${baseUrl}/parseAddress`, {
-    data: params
-  });
-}; // 获取寄件人地址簿
+export const parseAddress = params => {
+  return invokeAuthenticate(`${baseUrl}/parseAddress`, { data: params })
+} // 获取寄件人地址簿
 
-export const getSenderAddess = (params) => {
-  return invokeAuthenticate(`${baseUrl}/getSenderAddess`, {
-    data: params
-  });
-}; // 新增或更新寄件人地址
+export const getSenderAddess = params => {
+  return invokeAuthenticate(`${baseUrl}/getSenderAddess`, { data: params })
+} // 新增或更新寄件人地址
 
-export const addOrUpdateSenderAddess = (params) => {
-  return invokeAuthenticate(`${baseUrl}/addOrUpdateSenderAddess`, {
-    data: params
-  });
-}; // 获取收件人地址簿
+export const addOrUpdateSenderAddess = params => {
+  return invokeAuthenticate(`${baseUrl}/addOrUpdateSenderAddess`, { data: params })
+} // 获取收件人地址簿
 
-export const getReceiverAddess = (params) => {
-  return invokeAuthenticate(`${baseUrl}/getReceiverAddess`, {
-    data: params
-  });
-}; // 新增或更新收件人地址
+export const getReceiverAddess = params => {
+  return invokeAuthenticate(`${baseUrl}/getReceiverAddess`, { data: params })
+} // 新增或更新收件人地址
 
-export const addOrUpdateReceiverAddess = (params) => {
-  return invokeAuthenticate(`${baseUrl}/addOrUpdateReceiverAddess`, {
-    data: params
-  });
-}; // 删除收件人
+export const addOrUpdateReceiverAddess = params => {
+  return invokeAuthenticate(`${baseUrl}/addOrUpdateReceiverAddess`, { data: params })
+} // 删除收件人
 
-export const deleteReceiverAddess = (params) => {
-  return invokeAuthenticate(`${baseUrl}/deleteReceiverAddess`, {
-    data: params
-  });
-}; // 获取默认寄件人
+export const deleteReceiverAddess = params => {
+  return invokeAuthenticate(`${baseUrl}/deleteReceiverAddess`, { data: params })
+} // 获取默认寄件人
 
-export const getDefaultSendAddress = (params) => {
-  return invokeAuthenticate(`${baseUrl}/getDefaultSerderAddress`, {
-    data: params
-  });
-}; // 寄件模块获取用户的配置信息
+export const getDefaultSendAddress = params => {
+  return invokeAuthenticate(`${baseUrl}/getDefaultSerderAddress`, { data: params })
+} // 寄件模块获取用户的配置信息
 
-export const getEorderSetting = (params) => {
+export const getEorderSetting = params => {
   return invokeAuthenticate(
     `${baseUrl}/getEorderSetting`,
-    {
-      data: params
-    },
+    { data: params },
     '1'
-  );
-}; // 获取 C 端验证码
+  )
+} // 获取 C 端验证码
 
 export const sendLoginOrRegisterSmsVerifyCode = (mobile, captchaCodeId, captchaCode) => {
   return new Promise((resolve, reject) => {
@@ -1026,19 +854,17 @@ export const sendLoginOrRegisterSmsVerifyCode = (mobile, captchaCodeId, captchaC
         'x-captcha-id': captchaCodeId,
         'x-captcha-code': captchaCode
       },
-      data: {
-        mobile: mobile
-      },
+      data: { mobile: mobile },
       method: 'POST',
       success: function (res) {
-        resolve(res.data);
+        resolve(res.data)
       },
       fail: function (err) {
-        reject(err);
+        reject(err)
       }
-    });
-  });
-}; // 获取 C 端 图片验证码的图片
+    })
+  })
+} // 获取 C 端 图片验证码的图片
 
 export const getCaptchaImage = () => {
   return new Promise((resolve, reject) => {
@@ -1047,14 +873,14 @@ export const getCaptchaImage = () => {
       data: {},
       method: 'POST',
       success: function (res) {
-        resolve(res.data);
+        resolve(res.data)
       },
       fail: function (err) {
-        reject(err);
+        reject(err)
       }
-    });
-  });
-}; // 获取 C 端 Token
+    })
+  })
+} // 获取 C 端 Token
 
 export const loginOrRegisterBySmsVerifyCode = (mobile, captcha) => {
   return new Promise((resolve, reject) => {
@@ -1067,32 +893,26 @@ export const loginOrRegisterBySmsVerifyCode = (mobile, captcha) => {
       },
       method: 'POST',
       success: function (res) {
-        resolve(res.data);
+        resolve(res.data)
       },
       fail: function (err) {
-        reject(err);
+        reject(err)
       }
-    });
-  });
-}; // 同步微信地址簿
+    })
+  })
+} // 同步微信地址簿
 
-export const syncWeChatAddress = (params) => {
-  return invokeAuthenticate(`${baseUrl}/syncWeChatAddress`, {
-    data: params
-  });
-}; // 编辑订单
+export const syncWeChatAddress = params => {
+  return invokeAuthenticate(`${baseUrl}/syncWeChatAddress`, { data: params })
+} // 编辑订单
 
-export const editOrder = (params) => {
-  return invokeAuthenticate(`${baseUrl}/editOrder`, {
-    data: params
-  });
-}; // 图片智能解析
+export const editOrder = params => {
+  return invokeAuthenticate(`${baseUrl}/editOrder`, { data: params })
+} // 图片智能解析
 
-export const parseAddressByImage = (params) => {
-  return invokeAuthenticate(`${baseUrl}/parseAddressByImage`, {
-    data: params
-  });
-}; // -------------------------------------------------- 新建订单模块 end ---------------------------------------------------
+export const parseAddressByImage = params => {
+  return invokeAuthenticate(`${baseUrl}/parseAddressByImage`, { data: params })
+} // -------------------------------------------------- 新建订单模块 end ---------------------------------------------------
 // --------------------------------------------------- 登录模块 start ---------------------------------------------------
 // 获取微信用户信息
 
@@ -1100,72 +920,68 @@ export const wxGetUserInfo = () => {
   return new Promise((resolve, reject) => {
     // 获取用户授权列表
     uni.getSetting({
-      success: (res) => {
+      success: res => {
         // 判断是否已经授权获取用户信息
         if (res.authSetting['scope.userInfo']) {
           // 获取用户信息
           uni.getUserInfo({
             withCredentials: false,
             lang: 'zh_CN',
-            success: (res) => {
-              console.log('获取用户信息成功', res);
+            success: res => {
+              console.log('获取用户信息成功', res)
 
               if (getApp().globalData.store) {
-                getApp().globalData.store.dispatch('setState', {
-                  userInfo: res.userInfo
-                });
+                getApp().globalData.store.dispatch('setState', { userInfo: res.userInfo })
               }
 
-              resolve(true);
+              resolve(true)
             },
-            fail: (err) => {
-              console.log('获取用户信息失败，跳转到授权页面', err);
-              resolve(false);
+            fail: err => {
+              console.log('获取用户信息失败，跳转到授权页面', err)
+              resolve(false)
             }
-          });
+          })
         } else {
-          console.log('无权获取用户信息，跳转到授权页面', res);
-          resolve(false);
+          console.log('无权获取用户信息，跳转到授权页面', res)
+          resolve(false)
         }
       },
-      fail: (err) => {
-        console.log('获取用户权限失败，跳转到授权页面', err);
-        resolve(false);
+      fail: err => {
+        console.log('获取用户权限失败，跳转到授权页面', err)
+        resolve(false)
       }
-    });
-  });
-}; // 获取微信登录凭证
+    })
+  })
+} // 获取微信登录凭证
 
 export const wxLogin = () => {
   return new Promise((resolve, reject) => {
     uni.login({
-      success: (res) => {
-        console.log('获取微信登录凭证成功', res);
-        resolve(res);
+      success: res => {
+        console.log('获取微信登录凭证成功', res)
+        resolve(res)
       },
-      fail: (err) => {
-        console.log('获取微信登录凭证失败', err);
-        reject(false);
+      fail: err => {
+        console.log('获取微信登录凭证失败', err)
+        reject(false)
       }
-    });
-  });
-};
+    })
+  })
+}
 /** 登录获取用户信息
  *
  * @param {Object} params {code: ''}
  */
 
-export const miniappLogin = (params) => {
+export const miniappLogin = params => {
   return new Promise((resolve, reject) => {
     invokePermitNoOpenid(
       `${baseUrl}/miniappLogin`,
-      {
-        data: params
-      },
+      { data: params },
       '',
       '3'
     )
-      .then(async (res) => {
+      .then(async res => {
         if (res.status) {
           console.log('zcat.setUserInfo================', res.result.userId, res.result.username)
           zcat.setUserInfo({
@@ -1185,41 +1001,41 @@ export const miniappLogin = (params) => {
           })
           console.log('miniappLogin======================', zcat)
           if (!res.result.mobile) {
-            console.log('用户未绑定手机号，跳转到绑定手机号页面', res);
+            console.log('用户未绑定手机号，跳转到绑定手机号页面', res)
             dto.setUserDto = {
               openid: res.result.openid,
               unionid: res.result.unionid,
               xToken: res.result.token
-            };
+            }
             console.log(getApp().globalData.store)
             getApp().globalData.store.dispatch('setState', {
               sessionKey: '',
               openID: res.result.openid,
               unionID: res.result.unionid,
               bindShopSwitch: res.result.bindShopSwitch
-            });
+            })
 
-            resolve(false);
+            resolve(false)
           } else {
-            console.log('获取后台用户信息成功', res);
+            console.log('获取后台用户信息成功', res)
             dto.setUserDto = {
               openid: res.result.openid,
               unionid: res.result.unionid,
               xToken: res.result.token
-            };
-            console.log('getApp()', getApp()); // 灰度接口依赖用户信息，所以在接口成功逻辑里调用
+            }
+            console.log('getApp()', getApp()) // 灰度接口依赖用户信息，所以在接口成功逻辑里调用
 
             const resGrayMap = await grayApi({
               FuncNames: ['all'],
               userId: res.result.userId,
               userName: res.result.username
-            }); //  获取灰度值
+            }) //  获取灰度值
 
-            let grayMap = {};
+            let grayMap = {}
 
             if (resGrayMap.status) {
               if (resGrayMap.result && resGrayMap.result.grayMap) {
-                grayMap = resGrayMap.result.grayMap;
+                grayMap = resGrayMap.result.grayMap
               }
             }
             getApp().globalData.store.dispatch('setState', {
@@ -1232,34 +1048,34 @@ export const miniappLogin = (params) => {
               userId: res.result.userId,
               bindShopSwitch: res.result.bindShopSwitch,
               xToken: res.result.token
-            });
+            })
 
             if (getApp().globalData) {
-              getApp().globalData.supportPrinters = res.result.supportPrinterList;
+              getApp().globalData.supportPrinters = res.result.supportPrinterList
             } // 保存手机号到缓存
 
-            let accountList = uni.getStorageSync('accountList');
+            let accountList = uni.getStorageSync('accountList')
 
             if (!accountList) {
-              accountList = [res.result.mobile];
+              accountList = [res.result.mobile]
             } else if (accountList && accountList.indexOf(res.result.mobile) === -1) {
-              accountList.push(res.result.mobile);
+              accountList.push(res.result.mobile)
             }
 
-            uni.setStorageSync('accountList', accountList);
-            resolve(true);
+            uni.setStorageSync('accountList', accountList)
+            resolve(true)
           }
         } else {
-          console.log('获取后台用户信息失败', res);
-          reject(false);
+          console.log('获取后台用户信息失败', res)
+          reject(false)
         }
       })
-      .catch((err) => {
-        console.log('获取后台用户信息出错', err);
-        reject(false);
-      });
-  });
-}; // 登录
+      .catch(err => {
+        console.log('获取后台用户信息出错', err)
+        reject(false)
+      })
+  })
+} // 登录
 
 export const login = () => {
   return new Promise((resolve, reject) => {
@@ -1268,31 +1084,27 @@ export const login = () => {
     //   mask: true
     // })
     wxLogin()
-      .then((res) => miniappLogin(res))
-      .then((res) => {
+      .then(res => miniappLogin(res))
+      .then(res => {
         // wx.hideLoading()
         if (!res) {
-          resolve(); // wx.navigateTo({
+          resolve() // wx.navigateTo({
           //   url: '/pages/authorization/authorization'
           // })
         }
 
-        resolve(res);
-      });
-  });
-}; // 更换手机号
+        resolve(res)
+      })
+  })
+} // 更换手机号
 
-export const switchMobile = (params) => {
-  return invokeAuthenticate(`${baseUrl}/exchangeUserPhoneNumber`, {
-    data: params
-  });
-}; // 使用微信授权手机号更换手机号
+export const switchMobile = params => {
+  return invokeAuthenticate(`${baseUrl}/exchangeUserPhoneNumber`, { data: params })
+} // 使用微信授权手机号更换手机号
 
-export const wechatSwitchMobile = (params) => {
-  return invokeAuthenticate(`${baseUrl}/wechatAuthChange`, {
-    data: params
-  });
-}; // 获取用户基本信息
+export const wechatSwitchMobile = params => {
+  return invokeAuthenticate(`${baseUrl}/wechatAuthChange`, { data: params })
+} // 获取用户基本信息
 
 export const getCustomerUserInfo = () => {
   return invokeAuthenticate(`${baseUrl}/GetCustomerUserInfo`, {
@@ -1320,185 +1132,135 @@ export const updateCustomerShopInfo = (params) => {
 }; // ---------------------------------------------------- 登录模块 end -----------------------------------------------------------
 // 绑定的电子面单和协议快递员列表查询接口
 
-export const getProtocolSatffElectronicInfo = (params) => {
-  return invokeAuthenticate(`${baseUrl}/getProtocolSatffElectronicInfo`, {
-    data: params
-  });
-}; // 绑定的电子面单和协议快递员列表查询接口
+export const getProtocolSatffElectronicInfo = params => {
+  return invokeAuthenticate(`${baseUrl}/getProtocolSatffElectronicInfo`, { data: params })
+} // 绑定的电子面单和协议快递员列表查询接口
 
-export const getProtocolSatffElectronicInfoNew = (params) => {
+export const getProtocolSatffElectronicInfoNew = params => {
   return invokeAuthenticate(
     `${baseUrl}/queryElectronic`,
-    {
-      data: params
-    },
+    { data: params },
     '1'
-  );
-}; // 统计共享电子面单使用次数
+  )
+} // 统计共享电子面单使用次数
 
-export const queryShareSheetNum = (params) => {
-  return invokeAuthenticate(`${baseUrl}/queryShareSheetNum`, {
-    data: params
-  });
-}; // 移除共享账号
+export const queryShareSheetNum = params => {
+  return invokeAuthenticate(`${baseUrl}/queryShareSheetNum`, { data: params })
+} // 移除共享账号
 
-export const deleteShareAccount = (params) => {
-  return invokeAuthenticate(`${baseUrl}/deleteShareAccount`, {
-    data: params
-  });
-}; // 修改分享人的备注
+export const deleteShareAccount = params => {
+  return invokeAuthenticate(`${baseUrl}/deleteShareAccount`, { data: params })
+} // 修改分享人的备注
 
-export const updateShareUseUserRemark = (params) => {
-  return invokeAuthenticate(`${baseUrl}/updateShareUseUserRemark`, {
-    data: params
-  });
-}; // 查询共享面单使用记录
+export const updateShareUseUserRemark = params => {
+  return invokeAuthenticate(`${baseUrl}/updateShareUseUserRemark`, { data: params })
+} // 查询共享面单使用记录
 
-export const queryShareSheetRecord = (params) => {
-  return invokeAuthenticate(`${baseUrl}/queryShareSheetRecord`, {
-    data: params
-  });
-}; // 根据分享人id或者使用人id查询共享账号
+export const queryShareSheetRecord = params => {
+  return invokeAuthenticate(`${baseUrl}/queryShareSheetRecord`, { data: params })
+} // 根据分享人id或者使用人id查询共享账号
 
-export const queryShareAccount = (params) => {
-  return invokeAuthenticate(`${baseUrl}/queryShareAccount`, {
-    data: params
-  });
-}; // 生成分享面单小程序码
+export const queryShareAccount = params => {
+  return invokeAuthenticate(`${baseUrl}/queryShareAccount`, { data: params })
+} // 生成分享面单小程序码
 
-export const generateSheetshareCode = (params) => {
+export const generateSheetshareCode = params => {
   return invokeAuthenticate(
     `${baseUrl}/generateSheetshareCode`,
-    {
-      data: params
-    },
+    { data: params },
     '1'
-  );
-}; // 绑定分享面单的关系 addShareAccount
+  )
+} // 绑定分享面单的关系 addShareAccount
 
-export const addShareAccount = (params) => {
-  return invokeAuthenticate(`${baseUrl}/addShareAccount`, {
-    data: params
-  });
-}; // 根据用户ID查询对应的协议详细信息
+export const addShareAccount = params => {
+  return invokeAuthenticate(`${baseUrl}/addShareAccount`, { data: params })
+} // 根据用户ID查询对应的协议详细信息
 
-export const GetProtocolDetailsByUser = (params) => {
-  return invokeAuthenticate(`${baseUrl}/GetProtocolDetailsByUser`, {
-    data: params
-  });
-}; // 获取掌中通运单号
+export const GetProtocolDetailsByUser = params => {
+  return invokeAuthenticate(`${baseUrl}/GetProtocolDetailsByUser`, { data: params })
+} // 获取掌中通运单号
 
-export const ZZTOrderNumber = (params) => {
-  return invokeAuthenticate(`${baseUrl}/ZZTOrderNumber`, {
-    data: params
-  });
-}; // 获取掌中通运单号
+export const ZZTOrderNumber = params => {
+  return invokeAuthenticate(`${baseUrl}/ZZTOrderNumber`, { data: params })
+} // 获取掌中通运单号
 
-export const zztOrderNumberBat = (params) => {
-  return invokeAuthenticate(`${baseUrl}/zztOrderNumberBat`, {
-    data: params
-  },
-    params.version);
-}; // 拉取运单号
+export const zztOrderNumberBat = params => {
+  return invokeAuthenticate(`${baseUrl}/zztOrderNumberBat`, { data: params },
+    params.version)
+} // 拉取运单号
 
-export const getMailNo = (params) => {
+export const getMailNo = params => {
   // let request = JSON.parse(params.request);
   // console.log(request);
   return invokeAuthenticate(
     `${baseUrl}/getMailNo`,
-    {
-      data: params
-    },
+    { data: params },
     params.version
-  );
-}; // 打印记录新增接口
+  )
+} // 打印记录新增接口
 
-export const AddOrderPrintRecord = (params) => {
-  return invokeAuthenticate(`${baseUrl}/AddOrderPrintRecord`, {
-    data: params
-  });
-}; // ------------------------打印机管理 start ---------------------------
+export const AddOrderPrintRecord = params => {
+  return invokeAuthenticate(`${baseUrl}/AddOrderPrintRecord`, { data: params })
+} // ------------------------打印机管理 start ---------------------------
 // 更新设备名称
 
-export const updateDeviceLabel = (params) => {
-  return invokeAuthenticate(`${baseUrl}/updateDeviceLabel`, {
-    data: params
-  });
-}; // 删除设备
+export const updateDeviceLabel = params => {
+  return invokeAuthenticate(`${baseUrl}/updateDeviceLabel`, { data: params })
+} // 删除设备
 
-export const deleteDeviceDeploy = (params) => {
-  return invokeAuthenticate(`${baseUrl}/deleteDeviceDeploy`, {
-    data: params
-  });
-}; // 打印机配置信息
+export const deleteDeviceDeploy = params => {
+  return invokeAuthenticate(`${baseUrl}/deleteDeviceDeploy`, { data: params })
+} // 打印机配置信息
 
-export const getPrinterConfig = (params) => {
-  return invokeAuthenticate(`${baseUrl}/getPrinterConfig`, {
-    data: params
-  });
-}; // 查询支持的打印机
+export const getPrinterConfig = params => {
+  return invokeAuthenticate(`${baseUrl}/getPrinterConfig`, { data: params })
+} // 查询支持的打印机
 
-export const getByBrand = (params) => {
+export const getByBrand = params => {
   return invokeAuthenticate(
     `${baseUrl}/getByBrand`,
-    {
-      data: params
-    },
+    { data: params },
     '1'
-  );
-}; // 获取支持打印机的品牌
+  )
+} // 获取支持打印机的品牌
 
-export const getAllBrands = (params) => {
+export const getAllBrands = params => {
   return invokeAuthenticate(
     `${baseUrl}/getAllBrands`,
-    {
-      data: params
-    },
+    { data: params },
     '1'
-  );
-}; // -------------------------打印机 end --------------------------------
+  )
+} // -------------------------打印机 end --------------------------------
 // ------------------------------------------------- 协议客户 start -----------------------------------------------------------
 // 申请协议
 
-export const applyProtocol = (params) => {
-  return invokeAuthenticate(`${baseUrl}/applyProtocol`, {
-    data: params
-  });
-}; // 申请协议关系实名认证 /miniRealName
+export const applyProtocol = params => {
+  return invokeAuthenticate(`${baseUrl}/applyProtocol`, { data: params })
+} // 申请协议关系实名认证 /miniRealName
 
-export const miniRealName = (params) => {
+export const miniRealName = params => {
   return invokeAuthenticate(
     `${baseUrl}/miniRealName`,
-    {
-      data: params
-    },
+    { data: params },
     '1'
-  );
-}; // 根据用户 Id 和业务员 Code 查询对应的协议详细信息
+  )
+} // 根据用户 Id 和业务员 Code 查询对应的协议详细信息
 
-export const queryProtocolInfo = (params) => {
-  return invokeAuthenticate(`${baseUrl}/GetProtocolDetailsByUserAndStaff`, {
-    data: params
-  });
-}; // 根据用户 Id 和业务员 Code 查询对应的协议详细信息
+export const queryProtocolInfo = params => {
+  return invokeAuthenticate(`${baseUrl}/GetProtocolDetailsByUserAndStaff`, { data: params })
+} // 根据用户 Id 和业务员 Code 查询对应的协议详细信息
 
-export const queryProtocolInfoList = (params) => {
-  return invokeAuthenticate(`${baseUrl}/GetProtocolDetailsByUser`, {
-    data: params
-  });
-}; // 根据业务员 Id 查询业务员信息
+export const queryProtocolInfoList = params => {
+  return invokeAuthenticate(`${baseUrl}/GetProtocolDetailsByUser`, { data: params })
+} // 根据业务员 Id 查询业务员信息
 
-export const getStaffInfoByCode = (params) => {
-  return invokeAuthenticate(`${baseUrl}/getSalesManBasicInfo`, {
-    data: params
-  });
-}; // 提醒快递员审核
+export const getStaffInfoByCode = params => {
+  return invokeAuthenticate(`${baseUrl}/getSalesManBasicInfo`, { data: params })
+} // 提醒快递员审核
 
-export const approveRemind = (params) => {
-  return invokeAuthenticate(`${baseUrl}/approveRemind`, {
-    data: params
-  });
-}; // ------------------------------------------------- 协议客户 end -----------------------------------------------------------
+export const approveRemind = params => {
+  return invokeAuthenticate(`${baseUrl}/approveRemind`, { data: params })
+} // ------------------------------------------------- 协议客户 end -----------------------------------------------------------
 // ------------------------------------------------- 一键退回 begin  -----------------------------------------------------------
 
 /** 订单号校验
@@ -1510,19 +1272,15 @@ export const approveRemind = (params) => {
  }
  */
 
-export const checkBillCode = (params) => {
+export const checkBillCode = params => {
   // 该接口又多加了一层
-  const realParam = {
-    interceptorsRecordDto: JSON.stringify(params)
-  };
+  const realParam = { interceptorsRecordDto: JSON.stringify(params) }
   return invokeAuthenticate(
     `${baseUrl}/checkBillCode`,
-    {
-      data: realParam
-    },
+    { data: realParam },
     '1'
-  );
-};
+  )
+}
 /** 发起拦截件
  *
  * @param {*} params
@@ -1534,19 +1292,15 @@ export const checkBillCode = (params) => {
  }
  */
 
-export const addInterceptors = (params) => {
+export const addInterceptors = params => {
   // 该接口又多加了一层
-  const realParam = {
-    interceptorsRecordDto: JSON.stringify(params)
-  };
+  const realParam = { interceptorsRecordDto: JSON.stringify(params) }
   return invokeAuthenticate(
     `${baseUrl}/addInterceptors`,
-    {
-      data: realParam
-    },
+    { data: realParam },
     '1'
-  );
-};
+  )
+}
 /** 取消拦截
  *
  * @param {*} params
@@ -1556,19 +1310,15 @@ export const addInterceptors = (params) => {
  }
  */
 
-export const cancelInterceptors = (params) => {
+export const cancelInterceptors = params => {
   // 该接口又多加了一层
-  const realParam = {
-    interceptorsRecordDto: JSON.stringify(params)
-  };
+  const realParam = { interceptorsRecordDto: JSON.stringify(params) }
   return invokeAuthenticate(
     `${baseUrl}/cancelInterceptors`,
-    {
-      data: realParam
-    },
+    { data: realParam },
     '1'
-  );
-};
+  )
+}
 /** 查询拦截件记录
  *
  * @param {*} params
@@ -1582,27 +1332,21 @@ export const cancelInterceptors = (params) => {
  }
  */
 
-export const queryInterceptors = (params) => {
+export const queryInterceptors = params => {
   // 该接口又多加了一层
-  const realParam = {
-    interceptorsRecordDto: JSON.stringify(params)
-  };
+  const realParam = { interceptorsRecordDto: JSON.stringify(params) }
   return invokeAuthenticate(
     `${baseUrl}/queryInterceptors`,
-    {
-      data: realParam
-    },
+    { data: realParam },
     '1'
-  );
-}; // ------------------------------------------------- 一键退回 end  -----------------------------------------------------------
+  )
+} // ------------------------------------------------- 一键退回 end  -----------------------------------------------------------
 // ------------------------------------------------- 绑定店铺 start -----------------------------------------------------------
 // 提交卷皮店铺的key
 
-export const setJuanPiKey = (params) => {
-  return invokeAuthenticate(`${baseUrl}/juanPiAuthorization`, {
-    data: params
-  });
-}; // ------------------------------------------------- 绑定店铺 end -----------------------------------------------------------
+export const setJuanPiKey = params => {
+  return invokeAuthenticate(`${baseUrl}/juanPiAuthorization`, { data: params })
+} // ------------------------------------------------- 绑定店铺 end -----------------------------------------------------------
 // ------------------------------------------------- 数据埋点 start -----------------------------------------------------------
 // 数据埋点
 
@@ -1618,114 +1362,106 @@ export const setJuanPiKey = (params) => {
  * 45008 共享电子面单管理页面的访问次数
  * */
 
-export const setBuriedPoint = (params) => {
+export const setBuriedPoint = params => {
   return new Promise((resolve, reject) => {
     wxLogin()
-      .then((res) => {
-        params['buriedId'] = '1';
-        params['mainId'] = res.code;
+      .then(res => {
+        params['buriedId'] = '1'
+        params['mainId'] = res.code
 
         if (getApp().globalData.store.getters.userId) {
-          params['userId'] = getApp().globalData.store.getters.userId.toString();
+          params['userId'] = getApp().globalData.store.getters.userId.toString()
         }
 
-        params['channelId'] = getChannelId();
-        let data = {
-          request: JSON.stringify(params)
-        }; // console.log("======>", data)
+        params['channelId'] = getChannelId()
+        let data = { request: JSON.stringify(params) } // console.log("======>", data)
 
-        invokePermitNoOpenid(`${buriedPointUrl}/setBuriedPoint`, {
-          data: data
-        });
-        resolve();
+        invokePermitNoOpenid(`${buriedPointUrl}/setBuriedPoint`, { data: data })
+        resolve()
       })
-      .catch((err) => {
-        reject();
-      });
-  });
-}; // 获取订单详情
+      .catch(err => {
+        reject()
+      })
+  })
+} // 获取订单详情
 
-export const selectOrderInfos = (params) => {
-  return invokeAuthenticate(`${baseUrl}/selectOrderInfos`, {
-    data: params
-  });
-}; // 获取埋点渠道
+export const selectOrderInfos = params => {
+  return invokeAuthenticate(`${baseUrl}/selectOrderInfos`, { data: params })
+} // 获取埋点渠道
 
 const getChannelId = () => {
   // 场景值
-  let scene = getApp().globalData.scene;
-  let isScan = getApp().globalData.isScan; // console.log("======>", scene)
+  let scene = getApp().globalData.scene
+  let isScan = getApp().globalData.isScan // console.log("======>", scene)
   // 搜索栏
 
-  let regSearch = new RegExp(/^(1005|1027|1042|1053|1054|1068)$/, 'g'); // 发现栏
+  let regSearch = new RegExp(/^(1005|1027|1042|1053|1054|1068)$/, 'g') // 发现栏
 
-  let regFound = new RegExp(/^(1001|1006|1023|1026|1090|1103)$/, 'g'); // 分享
+  let regFound = new RegExp(/^(1001|1006|1023|1026|1090|1103)$/, 'g') // 分享
 
-  let regShare = new RegExp(/^(1007|1008|1022|1024|1036|1044|1045|1046|1073|1081|1084|1089|1096|1104)$/, 'g'); // 公众号
+  let regShare = new RegExp(/^(1007|1008|1022|1024|1036|1044|1045|1046|1073|1081|1084|1089|1096|1104)$/, 'g') // 公众号
 
-  let regWPA = new RegExp(/^(1020|1035|1043|1074|1082|1102)$/, 'g'); // 公众号文章
+  let regWPA = new RegExp(/^(1020|1035|1043|1074|1082|1102)$/, 'g') // 公众号文章
 
-  let regWPAA = new RegExp(/^(1058|1067|1091)$/, 'g'); // 二维码
+  let regWPAA = new RegExp(/^(1058|1067|1091)$/, 'g') // 二维码
 
-  let regQR = new RegExp(/^(1011|1012|1013|1072)$/, 'g'); // 小程序码
+  let regQR = new RegExp(/^(1011|1012|1013|1072)$/, 'g') // 小程序码
 
-  let regWSPC = new RegExp(/^(1047|1048|1049)$/, 'g'); // 小程序
+  let regWSPC = new RegExp(/^(1047|1048|1049)$/, 'g') // 小程序
 
-  let regWSP = new RegExp(/^(1037|1038)$/, 'g');
+  let regWSP = new RegExp(/^(1037|1038)$/, 'g')
 
   if (regSearch.exec(scene)) {
-    return '010';
+    return '010'
   }
 
   if (regFound.exec(scene)) {
-    return '020';
+    return '020'
   }
 
   if (regShare.exec(scene)) {
-    return '030';
+    return '030'
   }
 
   if (regWPA.exec(scene)) {
-    return '040';
+    return '040'
   }
 
   if (regWPAA.exec(scene)) {
-    return '050';
+    return '050'
   }
 
   if (regQR.exec(scene)) {
     if (isScan) {
-      return '070';
+      return '070'
     }
 
-    return '080';
+    return '080'
   }
 
   if (regWSPC.exec(scene)) {
-    return '080';
+    return '080'
   }
 
   if (regWSP.exec(scene)) {
-    return '090';
+    return '090'
   } // 未归类
 
-  return '999';
-}; // ------------------------------------------------- 数据埋点 end -----------------------------------------------------------
+  return '999'
+} // ------------------------------------------------- 数据埋点 end -----------------------------------------------------------
 // 2.17.0版本
 
 function invokeNoAuth(url, params, version) {
-  params.method = 'POST';
-  params.header = {
-    'content-type': CONTENT_TYPE
-  };
+  params.method = 'POST'
+  params.header = { 'content-type': CONTENT_TYPE }
 
   if (!version) {
-    params.header['X-Ca-Version'] = '2';
+    params.header['X-Ca-Version'] = '2'
   } else {
-    params.header['X-Ca-Version'] = version;
+    params.header['X-Ca-Version'] = version
   }
 
-  return invokeAsync(url, params);
+  return invokeAsync(url, params)
 }
 /**
  * 添加头条店铺
@@ -1733,843 +1469,734 @@ function invokeNoAuth(url, params, version) {
  * @returns {*|Promise<unknown>|Promise|null}
  */
 
-export const miniPlatformAuthor = (params) => {
-  return invokeAuthenticate(`${baseUrl}/miniPlatformAuthor`, {
-    data: params
-  });
-};
+export const miniPlatformAuthor = params => {
+  return invokeAuthenticate(`${baseUrl}/miniPlatformAuthor`, { data: params })
+}
 /**
  * 获取公告信息
  * @param params
  * @returns {*|Promise<unknown>|Promise|null}
  */
 
-export const queryNotice = (params) => {
+export const queryNotice = params => {
   return invokeAuthenticate(
     `${baseUrl}/queryNoticeWithoutRead`,
-    {
-      data: params
-    },
+    { data: params },
     '1'
-  );
-};
+  )
+}
 /**
  * 关闭公告（把公告标记已读）
  * @param params
  * @returns {*|Promise<unknown>|Promise|null}
  */
 
-export const recordNotice = (params) => {
+export const recordNotice = params => {
   return invokeAuthenticate(
     `${baseUrl}/recordNotice`,
-    {
-      data: params
-    },
+    { data: params },
     '1'
-  );
-};
+  )
+}
 /**
  * 用户身份信息保存
  * @param params
  * @returns {*|Promise<unknown>|Promise|null}
  */
 
-export const saveUserTags = (params) => {
+export const saveUserTags = params => {
   return invokeAuthenticate(
     `${baseUrl}/saveUserTags`,
-    {
-      data: params
-    },
+    { data: params },
     '1'
-  );
-};
+  )
+}
 /**
  * 根据用户信息获取寄件码
  * @param params
  * @returns {*|Promise<unknown>|Promise|null}
  */
 
-export const getSendingCodeByUser = (params) => {
+export const getSendingCodeByUser = params => {
   return invokeAuthenticate(
     `${baseUrl}/getSendingCodeByUser`,
-    {
-      data: params
-    },
+    { data: params },
     '1'
-  );
-};
+  )
+}
 /**
  * 如果没有寄件信息，需要调用该方法生成一个
  * @param params
  * @returns {*|Promise<unknown>|Promise|null}
  */
 
-export const generateSendingCode = (params) => {
+export const generateSendingCode = params => {
   return invokeAuthenticate(
     `${baseUrl}/generateSendingCode`,
-    {
-      data: params
-    },
+    { data: params },
     '1'
-  );
-};
+  )
+}
 /**
  * 根据寄件码id查询寄件详细寄件信息
  * @param params
  * @returns {*|Promise<unknown>|Promise|null}
  */
 
-export const getSendingCodeInfo = (params) => {
+export const getSendingCodeInfo = params => {
   return invokeAuthenticate(
     `${baseUrl}/getSendingCodeInfo`,
-    {
-      data: params
-    },
+    { data: params },
     '1'
-  );
-};
+  )
+}
 /**
  * 寄件码寄件下单
  * @param params
  */
 
-export const addSendingCodeOrder = (params) => {
+export const addSendingCodeOrder = params => {
   return invokeAuthenticate(
-    `${baseUrl}/addSendingCodeOrder`,
-    {
-      data: params
-    },
+    `${baseUrl}/sendCodeOrderAdd`,
+    { data: params },
     '1'
-  );
-};
-export const queryBanners = (params) => {
+  )
+}
+/**
+ * 寄件码寄件下单-开启/关闭
+ * @param params
+ */
+
+export const sendCodeStatus = params => {
+  return invokeAuthenticate(
+    `${baseUrl}/sendCodeStatus`,
+    { data: params },
+    '1'
+  )
+}
+/**
+ * 订单详情-邀请码订单
+ * @param params
+ */
+
+export const bbkOrderDetail = params => {
+  return invokeAuthenticate(
+    `${baseUrl}/sendCodeStatus`,
+    { data: params },
+    '1'
+  )
+}
+/**
+ * 订单详情-寄件码订单
+ * @param params
+ */
+
+export const sendCodeOrderDetail = params => {
+  return invokeAuthenticate(
+    `${baseUrl}/sendCodeOrderDetail`,
+    { data: params },
+    '1'
+  )
+}
+
+export const queryBanners = params => {
   return invokeNoAuth(
     `${baseUrl}/queryBanners`,
-    {
-      data: params
-    },
+    { data: params },
     '2'
-  );
-}; // 查收寄模块 订单查询
+  )
+} // 查收寄模块 订单查询
 
-export const pageOrdersWithMobile = (params) => {
+export const pageOrdersWithMobile = params => {
   return invokeAuthenticate(
     `${baseUrl}/pageOrdersWithMobile`,
-    {
-      data: params
-    },
+    { data: params },
     '1'
-  );
-}; // ------------------------------------------------- 代理管理 start -----------------------------------------------------------
+  )
+} // ------------------------------------------------- 代理管理 start -----------------------------------------------------------
 // 查询我的代理列表
 
-export const getMyAgentList = (params) => {
+export const getMyAgentList = params => {
   return invokeAuthenticate(
     `${baseUrl}/miniQueryAgentInfo`,
-    {
-      data: params
-    },
+    { data: params },
     '1'
-  );
-}; // 查询供货商列表
+  )
+} // 查询供货商列表
 
-export const querySupplierInfo = (params) => {
+export const querySupplierInfo = params => {
   return invokeAuthenticate(
     `${baseUrl}/miniQuerySupplierInfo`,
-    {
-      data: params
-    },
+    { data: params },
     '1'
-  );
-}; // 终止合作  供货商id不传
+  )
+} // 终止合作  供货商id不传
 
-export const updateSupplierAgentRelationship = (params) => {
+export const updateSupplierAgentRelationship = params => {
   return invokeAuthenticate(
     `${baseUrl}/miniUpdateSupplierAgentRelationship`,
-    {
-      data: params
-    },
+    { data: params },
     '1'
-  );
-}; // 新增代理关系接口
+  )
+} // 新增代理关系接口
 
-export const addSupplierAgentRelationship = (params) => {
+export const addSupplierAgentRelationship = params => {
   return invokeAuthenticate(
     `${baseUrl}/supplierAgentRelationship/addSupplierAgentRelationship`,
-    {
-      data: params
-    },
+    { data: params },
     '1'
-  );
-}; // 提交代理订单
+  )
+} // 提交代理订单
 
-export const sumbitProxyOrder = (params) => {
+export const sumbitProxyOrder = params => {
   return invokeAuthenticate(
     `${baseUrl}/submitOrder`,
-    {
-      data: params
-    },
+    { data: params },
     '1'
-  );
-}; // 撤回代理订单
+  )
+} // 撤回代理订单
 
-export const cancelProxyOrder = (params) => {
+export const cancelProxyOrder = params => {
   return invokeAuthenticate(
     `${baseUrl}/cancelOrder`,
-    {
-      data: params
-    },
+    { data: params },
     '1'
-  );
-}; // 小程序扫码查询是否已存在代理关系
+  )
+} // 小程序扫码查询是否已存在代理关系
 
-export const miniVerifyAgentIsExist = (params) => {
+export const miniVerifyAgentIsExist = params => {
   return invokeAuthenticate(
     `${baseUrl}/miniVerifyAgentIsExist`,
-    {
-      data: params
-    },
+    { data: params },
     '1'
-  );
-}; // 修改代理申请信息
+  )
+} // 修改代理申请信息
 
-export const miniUpdateAgentInfo = (params) => {
+export const miniUpdateAgentInfo = params => {
   return invokeAuthenticate(
     `${baseUrl}/miniUpdateAgentInfo`,
-    {
-      data: params
-    },
+    { data: params },
     '1'
-  );
-}; // ------------------------------------------------- 代理管理 end-----------------------------------------------------------
+  )
+} // ------------------------------------------------- 代理管理 end-----------------------------------------------------------
 // --------------------------------------------------- 拦截件模块 start ---------------------------------------------------
 // 查询修改收件人信息的记录列表
 
-export const queryUpdateAddressRecord = (params) => {
+export const queryUpdateAddressRecord = params => {
   return invokeAuthenticate(
     `${baseUrl}/queryUpdateAddressRecord`,
-    {
-      data: params
-    },
+    { data: params },
     '1'
-  );
-}; // --------------------------------------------------- 拦截件模块 end ---------------------------------------------------
+  )
+} // --------------------------------------------------- 拦截件模块 end ---------------------------------------------------
 // ------------------------------------------------- 对账单 start -----------------------------------------------------------
 //查询协议账单
 
-export const pageProtocolStatment = (params) => {
+export const pageProtocolStatment = params => {
   return invokeAuthenticate(
     `${baseUrl}/pageProtocolStatment`,
-    {
-      data: params
-    },
+    { data: params },
     '1'
-  );
-}; //协议账单导出
+  )
+} //协议账单导出
 
-export const exportStatment = (params) => {
+export const exportStatment = params => {
   return invokeAuthenticate(
     `${baseUrl}/exportStatment`,
-    {
-      data: params
-    },
+    { data: params },
     '1'
-  );
-}; //协议账单导出前端轮询接口
+  )
+} //协议账单导出前端轮询接口
 
-export const pollingExportStatus = (params) => {
+export const pollingExportStatus = params => {
   return invokeAuthenticate(
     `${baseUrl}/pollingExportStatus`,
-    {
-      data: params
-    },
+    { data: params },
     '1'
-  );
-}; //查询业务员报价信息接口
+  )
+} //查询业务员报价信息接口
 
-export const getPriceSetting = (params) => {
+export const getPriceSetting = params => {
   return invokeAuthenticate(
     `${baseUrl}/getPriceSetting`,
-    {
-      data: params
-    },
+    { data: params },
     '1'
-  );
-}; //提醒业务员设置报价接口
+  )
+} //提醒业务员设置报价接口
 
-export const setPriceRemind = (params) => {
+export const setPriceRemind = params => {
   return invokeAuthenticate(
     `${baseUrl}/setPriceRemind`,
-    {
-      data: params
-    },
+    { data: params },
     '1'
-  );
-}; // ------------------------------------------------- 对账单 end -----------------------------------------------------------
+  )
+} // ------------------------------------------------- 对账单 end -----------------------------------------------------------
 // --------------------------------------------------- 广告中心 start ---------------------------------------------------
 // 广告批量获取接口
 
-export const queryListAdInfo = (param) => {
-  var pargams = {};
-  pargams.method = 'POST';
+export const queryListAdInfo = param => {
+  var pargams = {}
+  pargams.method = 'POST'
   pargams.header = {
     'content-type': 'application/json',
     'x-zop-ns': 'ad-putting'
-  };
-  pargams.data = param;
-  return invokeAsync(`${adBaseUrl}/listAdInfo`, pargams);
-}; // 行为事件上报接口
+  }
+  pargams.data = param
+  return invokeAsync(`${adBaseUrl}/listAdInfo`, pargams)
+} // 行为事件上报接口
 
-export const reportAdEvent = (param) => {
-  var pargams = {};
-  pargams.method = 'POST';
+export const reportAdEvent = param => {
+  var pargams = {}
+  pargams.method = 'POST'
   pargams.header = {
     'content-type': 'application/json',
     'x-zop-ns': 'ad-putting'
-  };
-  pargams.data = param;
-  return invokeAsync(`${adBaseUrl}/reportEvent`, pargams);
-}; // 灰度接口
+  }
+  pargams.data = param
+  return invokeAsync(`${adBaseUrl}/reportEvent`, pargams)
+} // 灰度接口
 
-export const grayApi = (param) => {
-  var pargams = {};
-  pargams.method = 'POST';
-  pargams.header = {
-    'x-zop-ns': 'ad-putting'
-  };
-  pargams.data = param;
-  return invokeAsync(`${baseUrl}/kdgjxcx/decision`, pargams);
-}; // --------------------------------------------------- 广告中心 end ---------------------------------------------------
+export const grayApi = param => {
+  var pargams = {}
+  pargams.method = 'POST'
+  pargams.header = { 'x-zop-ns': 'ad-putting' }
+  pargams.data = param
+  return invokeAsync(`${baseUrl}/kdgjxcx/decision`, pargams)
+} // --------------------------------------------------- 广告中心 end ---------------------------------------------------
 // 获取面单列表
 
-export const getSheetListApi = (params) => {
+export const getSheetListApi = params => {
   // return invokeAuthenticate(`http://yapi.dev.ztosys.com/mock/2334/getSheetInfo`, {
   return invokeAuthenticate(
     `${baseUrl}/getSheetInfo`,
-    {
-      data: params
-    },
+    { data: params },
     '1'
-  );
-}; // 小程序充值计价
+  )
+} // 小程序充值计价
 
-export const getPayPriceApi = (params) => {
+export const getPayPriceApi = params => {
   // return invokeAuthenticate(`http://yapi.dev.ztosys.com/mock/2334/getPayPrice`, {
   return invokeAuthenticate(
     `${baseUrl}/getPayPrice`,
-    {
-      data: params
-    },
+    { data: params },
     '1'
-  );
-}; // 小程序唤起支付
+  )
+} // 小程序唤起支付
 
-export const createMiniOrderApi = (params) => {
+export const createMiniOrderApi = params => {
   // return invokeAuthenticate(`http://yapi.dev.ztosys.com/mock/2334/createMiniOrder`, {
   return invokeAuthenticate(
     `${baseUrl}/createMiniOrder`,
-    {
-      data: params
-    },
+    { data: params },
     '1'
-  );
-}; // 小程序唤起支付
+  )
+} // 小程序唤起支付
 
-export const toPayApi = (params) => {
+export const toPayApi = params => {
   // return invokeAuthenticate(`http://yapi.dev.ztosys.com/mock/2334/toPay`, {
   return invokeAuthenticate(
     `${baseUrl}/toPay`,
-    {
-      data: params
-    },
+    { data: params },
     '1'
-  );
-}; // 小程序充值记录
+  )
+} // 小程序充值记录
 
-export const chargeHistoryApi = (params) => {
+export const chargeHistoryApi = params => {
   // return invokeAuthenticate(`http://yapi.dev.ztosys.com/mock/2334/list`, {
   return invokeAuthenticate(
     `${baseUrl}/list`,
-    {
-      data: params
-    },
+    { data: params },
     '1'
-  );
-}; // 小程序取消订单
+  )
+} // 小程序取消订单
 
-export const cancelOrderApi = (params) => {
+export const cancelOrderApi = params => {
   // return invokeAuthenticate(`http://yapi.dev.ztosys.com/mock/2334/cancelMiniOrder`, {
   return invokeAuthenticate(
     `${baseUrl}/cancelMiniOrder`,
-    {
-      data: params
-    },
+    { data: params },
     '1'
-  );
-};
+  )
+}
 // 查收寄模块 订单查询
 
-export const getBills = (params) => {
+export const getBills = params => {
   return invokeAuthenticate(
     `${baseUrl}/getBills`,
-    {
-      data: params
-    },
+    { data: params },
     '1'
-  );
-};
+  )
+}
 // 小程序运单轨迹查询
 
-export const getTraceInfo = (params) => {
+export const getTraceInfo = params => {
   // return invokeAuthenticate(`https://zsmp.dev.ztosys.com/fat/mock/kdgjxcx/getTraceInfo`,
   return invokeAuthenticate(
     `${baseUrl}/getTraceInfo`,
-    {
-      data: params
-    },
+    { data: params },
     '1'
-  );
-};
+  )
+}
 // 小程序打印时电子面单查询
 
-export const getUserElectrialInfoMini = (params) => {
+export const getUserElectrialInfoMini = params => {
   return invokeAuthenticate(
     `${baseUrl}/getUserElectrialInfoMini`,
-    {
-      data: params
-    },
+    { data: params },
     '1'
-  );
-};
+  )
+}
 
 // 小程序提交给快递员
-export const zztOrderNumberBatWithIncrements = (params) => {
+export const zztOrderNumberBatWithIncrements = params => {
   return invokeAuthenticate(
     `${baseUrl}/zztOrderNumberBatWithIncrements`,
-    {
-      data: params
-    },
+    { data: params },
     '1'
-  );
-};
+  )
+}
 // 小程序新增订单接口
-export const addOrderMiniNew = (params) => {
+export const addOrderMiniNew = params => {
   return invokeAuthenticate(
     `${baseUrl}/addOrderMiniNew`,
-    {
-      data: params
-    },
+    { data: params },
     '1'
-  );
-};
+  )
+}
 // 获取小程序打印模版自定义配置
-export const getMiniTemplateFields = (params) => {
+export const getMiniTemplateFields = params => {
   return invokeAuthenticate(
     `${baseUrl}/getMiniTemplateFields`,
-    {
-      data: params
-    },
+    { data: params },
     '1'
-  );
-};
+  )
+}
 // 小程序获取模板列表
-export const queryMiniTemplatesNew = (params) => {
+export const queryMiniTemplatesNew = params => {
   return invokeAuthenticate(
     `${baseUrl}/queryMiniTemplatesNew`,
-    {
-      data: params
-    },
+    { data: params },
     '1'
-  );
-};
+  )
+}
 // 保存模板
-export const savaOrUpdateMiniTemplateFields = (params) => {
+export const savaOrUpdateMiniTemplateFields = params => {
   return invokeAuthenticate(
     `${baseUrl}/savaOrUpdateMiniTemplateFields`,
-    {
-      data: params
-    },
+    { data: params },
     '1'
-  );
-};
+  )
+}
 // 小程序取号接口
-export const getBillCodeAhead = (params) => {
+export const getBillCodeAhead = params => {
   return invokeAuthenticate(
     `${baseUrl}/getBillCodeAhead`,
-    {
-      data: params
-    },
+    { data: params },
     '1'
-  );
-};
+  )
+}
 // 小程序电子面单
-export const queryElectronicMini = (params) => {
+export const queryElectronicMini = params => {
   return invokeAuthenticate(
     `${baseUrl}/queryElectronicMini`,
-    {
-      data: params
-    },
+    { data: params },
     '1'
-  );
-};
+  )
+}
 // 小程序原单重打接口
-export const rePrintMiniAppOrder = (params) => {
+export const rePrintMiniAppOrder = params => {
   return invokeAuthenticate(
     `${baseUrl}/rePrintMiniAppOrder`,
-    {
-      data: params
-    },
+    { data: params },
     '1'
-  );
-};
+  )
+}
 // 订单详情V2
-export const selectOrderInfoV2 = (params) => {
+export const selectOrderInfoV2 = params => {
   return invokeAuthenticate(
     `${baseUrl}/selectOrderInfoV2`,
-    {
-      data: params
-    },
+    { data: params },
     '1'
-  );
-};
+  )
+}
 // 小程序打印效验
-export const checkPrintOrderMini = (params) => {
+export const checkPrintOrderMini = params => {
   return invokeAuthenticate(
     `${baseUrl}/checkPrintOrderMini`,
-    {
-      data: params
-    },
+    { data: params },
     '1'
-  );
-};
+  )
+}
 // 小程序订单编辑
-export const editMiniOrder = (params) => {
+export const editMiniOrder = params => {
   return invokeAuthenticate(
     `${baseUrl}/editMiniOrder`,
-    {
-      data: params
-    },
+    { data: params },
     '1'
-  );
-};
+  )
+}
 // 小程序订单列表
-export const selectOrderList = (params) => {
+export const selectOrderList = params => {
   return invokeAuthenticate(
     `${baseUrl}/selectOrderList`,
-    {
-      data: params
-    },
+    { data: params },
     '1'
-  );
-};
+  )
+}
 // 小程序端异常配置查询
-export const getAbnormalDeploysMini = (params) => {
+export const getAbnormalDeploysMini = params => {
   return invokeAuthenticate(
     `${baseUrl}/getAbnormalDeploysMini`,
-    {
-      data: params
-    },
+    { data: params },
     '1'
-  );
-};
+  )
+}
 // 小程序端异常配置
-export const addOrUpdateAbnormalDeployMini = (params) => {
+export const addOrUpdateAbnormalDeployMini = params => {
   return invokeAuthenticate(
     `${baseUrl}/addOrUpdateAbnormalDeployMini`,
-    {
-      data: params
-    },
+    { data: params },
     '1'
-  );
-};
+  )
+}
 // 查询异常统计：未揽收、未签收数量
-export const findWithCountParamsMini = (params) => {
+export const findWithCountParamsMini = params => {
   return invokeAuthenticate(
     `${baseUrl}/findWithCountParamsMini`,
-    {
-      data: params
-    },
+    { data: params },
     '1'
-  );
-};
+  )
+}
 // 小程序运单跟踪获取：未揽收、运输中、已签收、退件数量
-export const queryWayBillCountMini = (params) => {
+export const queryWayBillCountMini = params => {
   return invokeAuthenticate(
     `${baseUrl}/queryWayBillCountMini`,
-    {
-      data: params
-    },
+    { data: params },
     '1'
-  );
-};
+  )
+}
 // 小程序异常报表查询
-export const findWithParamsMini = (params) => {
+export const findWithParamsMini = params => {
   return invokeAuthenticate(
     `${baseUrl}/findWithParamsMini`,
-    {
-      data: params
-    },
+    { data: params },
     '1'
-  );
-};
+  )
+}
 // 小程序快件跟踪-我的快递-待揽收、运输中、已签收运单列表查询
-export const searchMini = (params) => {
+export const searchMini = params => {
   return invokeAuthenticate(
     `${baseUrl}/searchMini`,
-    {
-      data: params
-    },
+    { data: params },
     '1'
-  );
-};
+  )
+}
 // 小程序端：地址可达性查询
-export const canArriveMini = (params) => {
+export const canArriveMini = params => {
   return invokeAuthenticate(
     `${baseUrl}/canArriveMini`,
-    {
-      data: params
-    },
+    { data: params },
     '1'
-  );
-};
+  )
+}
 // 小程序端：中通停发地址列表查询
-export const cannotArriveListMini = (params) => {
+export const cannotArriveListMini = params => {
   return invokeAuthenticate(
     `${baseUrl}/cannotArriveListMini`,
-    {
-      data: params
-    },
+    { data: params },
     '1'
-  );
-};
+  )
+}
 // 小程序端：平台订单解密
-export const decryptByOldIdMini = (params) => {
+export const decryptByOldIdMini = params => {
   return invokeAuthenticate(
     `${baseUrl}/decryptByOldIdMini`,
-    {
-      data: params
-    },
+    { data: params },
     '1'
-  );
-};
+  )
+}
 // 小程序端：拼多多平台订单解密签名
-export const signPddMethodMini = (params) => {
+export const signPddMethodMini = params => {
   return invokeAuthenticate(
     `${baseUrl}/signPddMethodMini`,
-    {
-      data: params
-    },
+    { data: params },
     '1'
-  );
-};
+  )
+}
 // 小程序端：京东平台订单解密查找子订单
-export const selectOrderByMasterIdForMiniApp = (params) => {
+export const selectOrderByMasterIdForMiniApp = params => {
   return invokeAuthenticate(
     `${baseUrl}/selectOrderByMasterIdForMiniApp`,
-    {
-      data: params
-    },
+    { data: params },
     '1'
-  );
-};
+  )
+}
 // 小程序端：京东平台订单解密签名
-export const getJdSignForMiniApp = (params) => {
+export const getJdSignForMiniApp = params => {
   return invokeAuthenticate(
     `${baseUrl}/getJdSignForMiniApp`,
-    {
-      data: params
-    },
+    { data: params },
     '1'
-  );
-};
+  )
+}
 // 小程序端：拼多多平台订单收件人姓名解密
-export const pddReceiverName = (param) => {
-  var pargams = {};
-  pargams.method = 'POST';
-  pargams.data = param;
-  return invokeAsync(`${pddUrlDecrypt}/pdd/control/decrypt/v1/receiverName`, pargams);
-};
+export const pddReceiverName = param => {
+  var pargams = {}
+  pargams.method = 'POST'
+  pargams.data = param
+  return invokeAsync(`${pddUrlDecrypt}/pdd/control/decrypt/v1/receiverName`, pargams)
+}
 // 小程序端：拼多多平台订单收件人手机号解密
-export const pddReceiverPhone = (param) => {
-  var pargams = {};
-  pargams.method = 'POST';
-  pargams.data = param;
-  return invokeAsync(`${pddUrlDecrypt}/pdd/control/decrypt/v1/receiverPhone`, pargams);
-};
+export const pddReceiverPhone = param => {
+  var pargams = {}
+  pargams.method = 'POST'
+  pargams.data = param
+  return invokeAsync(`${pddUrlDecrypt}/pdd/control/decrypt/v1/receiverPhone`, pargams)
+}
 // 小程序端：拼多多平台订单收件人地址解密
-export const pddReceiverAddress = (param) => {
-  var pargams = {};
-  pargams.method = 'POST';
-  pargams.data = param;
-  return invokeAsync(`${pddUrlDecrypt}/pdd/control/decrypt/v1/address`, pargams);
-};
+export const pddReceiverAddress = param => {
+  var pargams = {}
+  pargams.method = 'POST'
+  pargams.data = param
+  return invokeAsync(`${pddUrlDecrypt}/pdd/control/decrypt/v1/address`, pargams)
+}
 // 小程序端：京东平台订单解密
-export const getJdOrderData = (param) => {
-  var pargams = {};
-  pargams.method = 'POST';
+export const getJdOrderData = param => {
+  var pargams = {}
+  pargams.method = 'POST'
   pargams.header = {
     'content-type': 'application/json',
     'x-jdcloud-date': param.date,
     'x-jdcloud-nonce': param.nonce,
     'Authorization': param.Authorization
-  };
-  pargams.data = param.zBody;
-  return invokeAsync(`${param.url}`, pargams);
-};
+  }
+  pargams.data = param.zBody
+  return invokeAsync(`${param.url}`, pargams)
+}
 // 小程序pc分享面单解绑
-export const deleteFaceShare = (params) => {
+export const deleteFaceShare = params => {
   return invokeAuthenticate(
     `${baseUrl}/deleteFaceShare`,
-    {
-      data: params
-    },
+    { data: params },
     '1'
-  );
-};
+  )
+}
 // 小程序pc分享面单备注
-export const updateRemark = (params) => {
+export const updateRemark = params => {
   return invokeAuthenticate(
     `${baseUrl}/updateRemark`,
-    {
-      data: params
-    },
+    { data: params },
     '1'
-  );
-};
+  )
+}
 // 小程序中通停发导出效验
-export const cannotArriveLimitMini = (params) => {
+export const cannotArriveLimitMini = params => {
   return invokeAuthenticate(
     `${baseUrl}/cannotArriveLimitMini`,
-    {
-      data: params
-    },
+    { data: params },
     '1'
-  );
-};
+  )
+}
 // 小程序中通停发导出图片
-export const exportMiniStopArea = (params) => {
+export const exportMiniStopArea = params => {
   return invokeAuthenticate(
     `${baseUrl}/exportMiniStopArea`,
-    {
-      data: params
-    },
+    { data: params },
     '1'
-  );
-};
+  )
+}
 // 小程序停发地址图片url获取
-export const getMiniFileUrl = (params) => {
+export const getMiniFileUrl = params => {
   return invokeAuthenticate(
     `${baseUrl}/getMiniFileUrl`,
-    {
-      data: params
-    },
+    { data: params },
     '1'
-  );
-};
+  )
+}
 // 小程序停发地址最大导出数量
-export const limitAddressExportMaxCount = (params) => {
+export const limitAddressExportMaxCount = params => {
   return invokeAuthenticate(
     `${baseUrl}/limitAddressExportMaxCount`,
-    {
-      data: params
-    },
+    { data: params },
     '1'
-  );
-};
+  )
+}
 // 地址簿翻页
-export const pageAddress = (params) => {
+export const pageAddress = params => {
   return invokeAuthenticate(
     `${baseUrl}/pageAddress`,
-    {
-      data: params
-    },
+    { data: params },
     '1'
-  );
-};
+  )
+}
 // 地址簿批量删除
-export const deleteAddressList = (params) => {
+export const deleteAddressList = params => {
   return invokeAuthenticate(
     `${baseUrl}/deleteAddressList`,
-    {
-      data: params
-    },
+    { data: params },
     '1'
-  );
-};
+  )
+}
 // 地址簿添加/修改
-export const addOrUpdateAddress = (params) => {
+export const addOrUpdateAddress = params => {
   return invokeAuthenticate(
     `${baseUrl}/addOrUpdateAddress`,
-    {
-      data: params
-    },
+    { data: params },
     '1'
-  );
-};
+  )
+}
 // 默认店铺信息
-export const getDefaultShopInfo = (params) => {
+export const getDefaultShopInfo = params => {
   return invokeAuthenticate(
     `${baseUrl}/invite-order/shop-info`,
-    {
-      data: params
-    },
+    { data: params },
     '1'
-  );
-};
+  )
+}
 // 获取apollo配置
-export const getPropertiesFromApollo = (params) => {
+export const getPropertiesFromApollo = params => {
   return invokeAuthenticate(
     `${baseUrl}/getPropertiesFromApollo`,
-    {
-      data: params
-    },
+    { data: params },
     '1'
-  );
-};
+  )
+}
 // 查询店铺授权信息
-export const getShopsBaseInfoApi = (params) => {
+export const getShopsBaseInfoApi = params => {
   return invokeAuthenticate(
     `${baseUrl}/getShopsBaseInfo`,
-    {
-      data: params
-    },
+    { data: params },
     '1'
-  );
-};
+  )
+}
 // 判断线上店铺是否在有效期内
-export const onlineAuthShopApi = (params) => {
+export const onlineAuthShopApi = params => {
   return invokeAuthenticate(
     `${baseUrl}/onlineAuthShop`,
-    {
-      data: params
-    },
+    { data: params },
     '1'
-  );
-};
+  )
+}
 // 获取淘宝签名
-export const taobaoSignApi = (params) => {
+export const taobaoSignApi = params => {
   return invokeAuthenticate(
     `${baseUrl}/taobaoSign`,
-    {
-      data: params
-    },
+    { data: params },
     '1'
-  );
-};
+  )
+}
 // 获取淘宝topToken
-export const taoBaoToptokenApi = (params) => {
+export const taoBaoToptokenApi = params => {
   return invokeAuthenticate(
     `${baseUrl}/taoBaoToptoken`,
-    {
-      data: params
-    },
+    { data: params },
     '1'
-  );
-};
+  )
+}
 // 小程序端：拼多多平台订单收件人姓名解密
-export const getSecTokenByBX = (param) => {
-  var pargams = {};
-  pargams.method = 'POST';
-  pargams.data = param;
-  return invokeAsync('https://eco-gw.alibaba.com/verify/getSecTokenByBX', pargams);
-};
+export const getSecTokenByBX = param => {
+  var pargams = {}
+  pargams.method = 'POST'
+  pargams.data = param
+  return invokeAsync('https://eco-gw.alibaba.com/verify/getSecTokenByBX', pargams)
+}
