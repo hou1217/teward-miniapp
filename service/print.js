@@ -171,7 +171,7 @@ export default {
 			} else {
 				this.$emit('openEface', this.list);
 			}
-            
+
         },
         // 打印机连接记录
         showDeviceList: async function (canShow) {
@@ -239,9 +239,12 @@ export default {
             console.log('原单重打列表', this.list);
             console.log('选中打印列表', this.lists);
             let orderIds = [];
-			
+			let platformId = ''
             if (this.repeat) {
 				orderIds.push(this.list[0].id);
+				if (this.list[0].plateFormId === 'TaoBao') {
+					platformId = this.list[0].plateFormId
+				}
                 // if (this.lists[0].ordertype !== 3) {
                 //     orderIds.push(this.list[0].id);
                 // }
@@ -252,7 +255,14 @@ export default {
 
                 if (isDirectPrint) {
                     orderIds.push(this.lists[directIndex].id);
+					if (this.lists[directIndex].plateFormId === 'TaoBao') {
+						platformId = this.lists[directIndex].plateFormId
+					}
+					// platformId = this.lists[directIndex].plateFormId
                 } else {
+					if (this.lists[0].plateFormId === 'TaoBao') {
+						platformId = this.lists[0].plateFormId
+					}
                     _checked.map((item, i) => {
                         if (item) {
                             orderIds.push(this.lists[i].id);
@@ -318,6 +328,7 @@ export default {
 			if (this.repeat) {
 				param = {
 					orderIds: JSON.stringify(orderIds),
+					platformId: platformId,
 					sheetMode: app.globalData.store.getters.printTemplate ? app.globalData.store.getters.printTemplate.sheetMode : 'PRINT_SHEET',
 					privacyList: JSON.stringify(privacyList),
 					deviceId: app.globalData.store.getters.userLastPrinter.flag == 0 ? null : app.globalData.store.getters.userLastPrinter.deviceId,
@@ -330,6 +341,7 @@ export default {
 				if (isDirectPrint && this.lists[directIndex].billInfo) {
 					param = {
 						orderIds: JSON.stringify(orderIds),
+						platformId: platformId,
 						expressNo: this.lists[directIndex].billInfo.expressNo || 'ZTO',
 						offLineSheetId: this.lists[directIndex].billInfo.companyId,
 						eOrderType: this.lists[directIndex].billInfo.eorderType,
@@ -349,6 +361,7 @@ export default {
 							expressNo: this.list[0].billInfo.expressNo || 'ZTO',
 							offLineSheetId: this.list[0].billInfo.companyId,
 							eOrderType: this.list[0].billInfo.eorderType,
+							platformId: platformId,
 							sheetMode: app.globalData.store.getters.printTemplate ? app.globalData.store.getters.printTemplate.sheetMode : 'PRINT_SHEET',
 							privacyList: JSON.stringify(privacyList),
 							deviceId: app.globalData.store.getters.userLastPrinter.flag == 0 ? null : app.globalData.store.getters.userLastPrinter.deviceId,
@@ -381,7 +394,7 @@ export default {
 							// });
 							// const incrementList = increment.map(item => {
 							// 	return {
-									
+
 							// 	}
 							// })
 							tbSheetInfo = {
@@ -445,6 +458,7 @@ export default {
 						console.log('appreciationList:', appreciationList)
 						param = {
 							orderIds: JSON.stringify(orderIds),
+							platformId: platformId,
 							expressNo: eface.expressCode || eface.expressNo || 'ZTO',
 							sheetMode: app.globalData.store.getters.printTemplate ? app.globalData.store.getters.printTemplate.sheetMode : 'PRINT_SHEET',
 							privacyList: JSON.stringify(privacyList),
@@ -467,7 +481,7 @@ export default {
 						}
 					}
 				}
-				
+
 			}
             // let param = {
             //     orderIds: JSON.stringify(orderIds),
@@ -686,12 +700,12 @@ export default {
 												printSuccess++;
 											}, time)
 										}
-                                        
+
                                     } catch (e) {
                                         console.warn(e);
                                     }
                                 } else {
-									
+
 									try {
 										if (time) {
 											const ble = new BleUtil();

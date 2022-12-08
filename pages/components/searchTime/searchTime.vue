@@ -2,8 +2,8 @@
     <block>
         <view class="container">
 			<view class="search-zone" v-if="search">
-				<view class="search-inner" :class="searchValue ? 'hasInput' : ''">	
-					<image class="searchImage" src="/static/pages/images/searchImage@3x.png"></image>	
+				<view class="search-inner" :class="searchValue ? 'hasInput' : ''">
+					<image class="searchImage" src="/static/pages/images/searchImage@3x.png"></image>
 					<input type="text" class="searchInput"
 							confirm-type="search"
                             placeholder-class="placeholder24"
@@ -114,7 +114,7 @@
 									<text>添加店铺</text>
 								</view>
 							</view>
-                            
+
                             <button
                                 :class="'day1 _day1 shopListClass ' + (curr_shop.includes(index) ? 'curr' : '')"
                                 style="width: 220rpx; height: 110rpx; line-height: 40rpx"
@@ -131,7 +131,7 @@
 									<view class="shopName">{{ item.shopName }}</view>
 								</view>
 							</view>
-                                
+
                             </button>
                         </view>
 
@@ -290,7 +290,8 @@ export default {
             searchValue: '',
             hidden: false,
 			maxDate: formatDate(new Date(), '-', 'date'),
-			minDate: ''
+			minDate: '',
+			paltformId: ''
         };
     },
     props: {
@@ -365,7 +366,7 @@ export default {
 				this.maxDate = formatDate(new Date(maxtime), '-', 'date')
 			}
 			this.minDate = formatDate(new Date(time), '-', 'date')
-			
+
 			this.end_time = e.range.after
 			this.date.before = e.range.before || e.fulldate
 			this.date.after = e.range.after
@@ -558,6 +559,7 @@ export default {
                     afterDate: this.date.after,
                     shopId: this.shopId,
                     shopName: this.shopName,
+					platformId: this.paltformId,
                     curr: this.curr,
                     proxyStatus: this.proxyStatus
                 }
@@ -580,12 +582,13 @@ export default {
 								this.$set(item, 'disabled', false)
 							})
 						})
-						
+
 					}
 				console.log('i', i)
 				this.curr_shop.splice(i, 1)
 				this.shopId.splice(i, 1)
 				this.shopName.splice(i, 1)
+				this.paltformId = ''
                 // this.setData({
                 //     curr_shop: -1,
                 //     shopName: '',
@@ -593,8 +596,10 @@ export default {
                 // });
             } else {
                 console.log(e); //选中
-				this.curr_shop.push(index)
+
 				if (this.shopList[index].paltformId === 'TaoBao') {
+					this.curr_shop = []
+					this.paltformId = this.shopList[index].paltformId
 					if (this.shopList[index].subscriptionExpireFlag) {
 						uni.showModal({
 							title: '温馨提示',
@@ -638,6 +643,7 @@ export default {
 					this.shopId = []
 					this.shopName.push(this.shopList[index].shopName)
 					this.shopId.push(this.shopIdList[index])
+					this.curr_shop.push(index)
 					this.$nextTick(() => {
 						this.shopList.forEach((item, i) => {
 							console.log(item, i)
@@ -647,11 +653,12 @@ export default {
 						})
 					})
 				} else {
+					this.curr_shop.push(index)
 					this.shopName.push(this.shopList[index].shopName)
 					this.shopId.push(this.shopIdList[index])
 				}
-				
-				
+
+
                 // this.setData({
                 //     curr_shop: index,
                 //     shopName: this.shopList[index].shopName,
@@ -722,6 +729,7 @@ export default {
                     afterDate: this.date.after,
                     shopId: this.shopId,
                     shopName: this.shopName,
+					platformId: this.paltformId,
                     curr: this.curr,
                     proxyStatus: this.proxyStatus
                 }
@@ -1098,6 +1106,13 @@ export default {
 				maxDate: formatDate(new Date(), '-', 'date'),
 				minDate: ''
             });
+			this.$nextTick(() => {
+				this.shopList.forEach(item => {
+					this.$set(item, 'disabled', false)
+				})
+			})
+			this.paltformId = ''
+
             this.timeRange(new Date(), 0, 1);
 			this.$refs.calendar.cale.cleanMultipleStatus()
             uni.removeStorageSync('shopId');
@@ -1238,7 +1253,7 @@ export default {
 			}
 		}
 	}
-	
+
 	.search-zone {
 		background-color: #3B95FA;
 		padding: 15rpx 20rpx;

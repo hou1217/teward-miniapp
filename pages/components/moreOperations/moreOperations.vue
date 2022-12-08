@@ -182,7 +182,7 @@
 				<scroll-view scroll-y="true" style="max-height: 100vh;">
 					<view class="title">
 						<text>打印确认</text>
-					
+
 						<i-icon type="close" color="#333" :size="40" class="close" @tap.native.stop.prevent="closePrintShow" />
 					</view>
 					<view class="courier-text"><text>打印机设置</text></view>
@@ -639,7 +639,7 @@ export default {
 				// });
 				// const incrementList = increment.map(item => {
 				// 	return {
-						
+
 				// 	}
 				// })
 				tbSheetInfo = {
@@ -691,7 +691,7 @@ export default {
 						})
 					}
 				})
-			
+
 			// const printTemplate = await userSettingTemplage.getTemplate();
 			// const that = this;
 			// console.log('printTemplate: --- ', printTemplate); // 如果接口加载失败并且用户没有选择电子面单的情况下，电子面单类型是未知的
@@ -719,7 +719,7 @@ export default {
 			// 	shareId: eface.shareId || null,
 			// 	version: '4'
 			// });
-			
+
 			let param = {
 				orderIds: JSON.stringify(orderIds),
 				payType: eface.payType ? eface.payType.toString() : '3',
@@ -779,7 +779,7 @@ export default {
 						showCancel: false
 					});
 				} else {
-					
+
 					uni.showModal({
 						title: '提示',
 						content: '获取面单成功',
@@ -1298,11 +1298,11 @@ export default {
 						        if (res.confirm) {
 
 						        } else if (res.cancel) {
-						            
+
 						        }
 						    }
 						};
-						
+
 						if (Number(res.result.successCount) === 0) {
 						    if (res.result.failList[0].message.indexOf('面单余额已用完') === -1) {
 						        errMessage += '\n原因:' + res.result.failList[0].message;
@@ -1328,7 +1328,7 @@ export default {
 						            }
 						        };
 						    }
-						
+
 						    params.content = errMessage;
 						    uni.showModal(params);
 						} else {
@@ -1531,26 +1531,31 @@ export default {
 					console.log(this.list)
 					this.$forceUpdate()
 					console.log(this.list.plateFormID)
+					console.log(this.list.plateFormId)
 				// this.setData({
 				// 	list: e.data[0]
 				// });
 			}
 			const ids = [this.list.id]
-			const resCheck = await checkPrintOrderMini({
-				orderList: JSON.stringify(ids)
-			})
-			if (resCheck.status) {
-				
-			} else {
-				uni.showModal({
-					title: '提示',
-					content: resCheck.message,
-					showCancel: false,
-					cancelColor: '#333333',
-					confirmColor: '#3B95FA'
-				});
-				return;
+			let resCheck = {}
+			if (this.list.plateFormId !== 'TaoBao') {
+				resCheck = await checkPrintOrderMini({
+					orderList: JSON.stringify(ids)
+				})
+				if (resCheck.status) {
+
+				} else {
+					uni.showModal({
+						title: '提示',
+						content: resCheck.message,
+						showCancel: false,
+						cancelColor: '#333333',
+						confirmColor: '#3B95FA'
+					});
+					return;
+				}
 			}
+
 			try {
 				// const shareAccount = await queryShareAccount({
 				//     shareSheetUseDto: JSON.stringify({
@@ -1562,12 +1567,17 @@ export default {
 				//     shareFaceList = shareAccount.result || [];
 				// }
 				let params = {}
-				if (resCheck.result && resCheck.result.eorderType) {
-					params.eorderType = resCheck.result.eorderType
+				if (this.list.plateFormId !== 'TaoBao') {
+					if (resCheck.result && resCheck.result.eorderType) {
+						params.eorderType = resCheck.result.eorderType
+					}
+					if (resCheck.result && resCheck.result.expressNo) {
+						params.expressNo = resCheck.result.expressNo
+					}
+				} else {
+					params.platformId = this.list.plateFormId
 				}
-				if (resCheck.result && resCheck.result.expressNo) {
-					params.expressNo = resCheck.result.expressNo
-				}
+
 				const res = await getUserElectrialInfoMini({
 					callChannel: 'miniApp',
 					...params
@@ -1599,7 +1609,7 @@ export default {
 							cancelText: '添快递员',
 							cancelColor: '#333333',
 							confirmColor: '#3B95FA',
-						
+
 							success(res) {
 								if (res.confirm) {
 									uni.navigateTo({

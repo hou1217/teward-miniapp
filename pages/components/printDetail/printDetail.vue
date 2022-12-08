@@ -156,12 +156,12 @@
 		<view v-if="buttonShow">
 			<view v-if="print" :class="from !== 'myBuys' ? 'bottom' : ''">
 				<view class="more" @tap.stop.prevent="onMore"
-					v-if="lists[0].platStatus !== '0' && from !== 'myBuys' && orderInfo.agentStatus !== 1 && orderInfo.agentStatus !== 3">
+					v-if="lists[0].plateFormId !== 'TaoBao' && lists[0].platStatus !== '0' && from !== 'myBuys' && orderInfo.agentStatus !== 1 && orderInfo.agentStatus !== 3">
 					<image src="/static/images/more_point.png"></image>
 				</view>
 				<view class="bottomRight">
 					<view class="white"
-						v-if="orderInfo.platformId === '线下订单' && lists[0].agentStatus !== 1 && lists[0].agentStatus !== 3 && orderInfo.printStatus !== '3' && from !== 'myBuys' && orderInfo.status != '1' && orderInfo.status !== '0' && orderInfo.agentStatus !== 10"
+						v-if="lists[0].plateFormId !== 'TaoBao' && orderInfo.platformId === '线下订单' && lists[0].agentStatus !== 1 && lists[0].agentStatus !== 3 && orderInfo.printStatus !== '3' && from !== 'myBuys' && orderInfo.status != '1' && orderInfo.status !== '0' && orderInfo.agentStatus !== 10"
 						@tap="editOrder">
 						编辑快递
 					</view>
@@ -170,7 +170,7 @@
                             from !== 'myBuys' &&
                             lists[0].agentStatus !== 1 &&
                             lists[0].agentStatus !== 3 &&
-                            orderInfo.agentStatus !== 10
+                            orderInfo.agentStatus !== 10 && lists[0].plateFormId !== 'TaoBao'
                         " class="white" @tap.stop.prevent="onSubmit">
 						提交给快递员
 					</view>
@@ -180,7 +180,7 @@
 						@tap.stop.prevent="handlePrintOrder">
 						打印
 					</view>
-					<view v-if="(orderInfo.agentStatus === 1 || orderInfo.agentStatus === 3) && from !== 'myBuys'"
+					<view v-if="(orderInfo.agentStatus === 1 || orderInfo.agentStatus === 3) && from !== 'myBuys' && lists[0].plateFormId !== 'TaoBao'"
 						class="white" @tap.stop.prevent="cancelProxyOrder">
 						撤回订单
 					</view>
@@ -189,7 +189,7 @@
 
 			<!-- 已打印订单详情 -->
 			<view v-if="!print" class="bottom">
-				<view class="white" @tap.stop.prevent="onResend">再寄一单</view>
+				<view class="white" v-if="lists[0].plateFormId !== 'TaoBao'" @tap.stop.prevent="onResend">再寄一单</view>
 				<view class="white" @tap.stop.prevent="handleReprintOrder">原单重打</view>
 				<view class="primary" @tap.stop.prevent="onExpress">查看物流</view>
 			</view>
@@ -201,10 +201,7 @@
 	import regeneratorRuntime from '../../../libs/regenerator';
 	import {
 		selectOrderInfo,
-		deleteOrder,
-		taobaoSignApi,
-		taoBaoToptokenApi,
-		getSecTokenByBX
+		deleteOrder
 	} from '../../../utils/service';
 	import printOrder from '../../../service/print';
 	import {
@@ -313,11 +310,11 @@
 			}
 		},
 		mounted: () => {
-			wx.getLocalIPAddress({
-				success(res) {
-					this.localIp = res.localip
-				}
-			})
+			// wx.getLocalIPAddress({
+			// 	success(res) {
+			// 		this.localIp = res.localip
+			// 	}
+			// })
 		},
 		methods: {
 			copyOrderId(value) {
@@ -572,7 +569,7 @@
 		display: flex;
 		align-items: center;
 		justify-content: space-between;
-		padding: 10rpx 30rpx;
+		padding: 10rpx 30rpx 30rpx 30rpx;
 		font-size: 28rpx;
 	}
 
