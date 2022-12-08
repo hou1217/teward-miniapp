@@ -1298,7 +1298,14 @@ export const getCustomerUserInfo = () => {
   return invokeAuthenticate(`${baseUrl}/GetCustomerUserInfo`, {
     data: {}
   });
-}; // 更新用户基本信息
+};
+// 终止合作
+export const terminateRelation = () => {
+  return invokeAuthenticate(`${baseUrl}/terminateRelation`, {
+    data: {}
+  });
+};
+// 更新用户基本信息
 
 export const updateCustomerUserInfo = (params) => {
   return invokeAuthenticate(`${baseUrl}/UpdateCustomerUserInfo`, {

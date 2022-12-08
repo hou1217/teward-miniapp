@@ -253,10 +253,9 @@ export default {
 
     // 修改备注
     editRemark(val) {
-      console.log(val);
-      this.setData({
-        receive: [{ ...this.receive[0], remark: val.detail.value }]
-      });
+      // console.log('---editRemark:', val);
+      const { e, index } = val
+      this.$set(this.receive[index], 'remark', e.detail.value)
     },
     // 删除收件人
     removeReceiver(e) {
@@ -280,7 +279,7 @@ export default {
      * 跳转到收件人地址簿页面
      */
     toReceiveAddressBook() {
-      // if (!this.handleUserAuth()) return
+      if (!this.handleUserAuth()) return
       uni.navigateTo({
         url: '/pagesPackage/receiveAddressBook/receiveAddressBook?mode=1'
       })

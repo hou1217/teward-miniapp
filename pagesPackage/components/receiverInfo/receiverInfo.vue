@@ -11,11 +11,11 @@
           :class="receiverLength>1?'box-cornor':''">
       <view class="item"
             v-for="(item,index) in dataList"
-            :key="index"
-            @tap.stop="onClickAddress(index)">
+            :key="index">
         <view class="item-address">
           <view class="icon">{{sourceType==='receiver'?'收':'寄'}}</view>
-          <view class="receiver">
+          <view class="receiver"
+                @tap.stop="onClickAddress(index)">
             <view class="per"
                   v-if="item.name||item.phone">
               <view class="name">{{item.name?item.name:''}}</view>
@@ -50,7 +50,7 @@
                  placeholder-class="remark-placeholder"
                  maxlength="200"
                  :value="item.remark"
-                 @input="onInputRemark(index)"
+                 @input="onInputRemark($event,index)"
                  type="text"
                  confirm-type="done" />
         </view>
@@ -200,8 +200,8 @@ export default {
         index
       });
     },
-    onInputRemark(index) {
-      this.$emit('remark', { index })
+    onInputRemark(e, index) {
+      this.$emit('remark', { e, index })
     },
     onClickAddressBook() {
       this.$emit('book');
