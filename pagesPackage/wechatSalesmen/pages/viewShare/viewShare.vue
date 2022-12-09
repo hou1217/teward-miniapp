@@ -483,7 +483,7 @@ export default {
       try {
         if (res.status) {
           uni.redirectTo({
-            url: `/pagesPackage/wechatSalesmen/pages/orderSuccess/orderSuccess?from=${this.pageName}&order=${encodeURIComponent(JSON.stringify(res.result.inviteOrders))}&shevles=${encodeURIComponent(JSON.stringify(that.shevlesCode))}`
+            url: `/pagesPackage/wechatSalesmen/pages/orderSuccess/orderSuccess?from=invite&order=${encodeURIComponent(JSON.stringify(res.result.inviteOrders))}&shevles=${encodeURIComponent(JSON.stringify(that.shevlesCode))}`
           });
         }
       } catch (e) {

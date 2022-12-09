@@ -1115,7 +1115,7 @@ export const getCustomerUserInfo = () => {
 export const terminateRelation = (params) => {
   return invokeAuthenticate(`${baseUrl}/terminateRelation`, {
     data: params
-  });
+  }, '1');
 };
 // 更新用户基本信息
 

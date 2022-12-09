@@ -147,7 +147,7 @@ import excusive from '../../components/excusive/excusive';
 import bannerList from './components/bannerList/bannerList';
 // import ztoCustomTop from '../../components/zto-custom-top/zto-custom-top';
 import officialAccount from '../../components/official-accounts/official-accounts';
-import { defaultSkinData } from '@/config/defaultSkin'
+import { getClientTitleBarInfo } from '@/config/defaultSkin'
 import {
   isNumber,
   getQueryVariable
@@ -296,14 +296,14 @@ export default {
     this.wxUser = uni.getStorageSync('shareUserInfo')
     this.onLoadClone3389(options);
     const titleBarInfo = app.globalData.store && app.globalData.store.getters && app.globalData.store.getters.set_skin_data && app.globalData.store.getters.set_skin_data.titleBarInfo
-    this.titleBarInfo = titleBarInfo && titleBarInfo.totalBarHeight >= 44 ? titleBarInfo : defaultSkinData()
+    this.titleBarInfo = titleBarInfo && titleBarInfo.totalBarHeight >= 44 ? titleBarInfo : getClientTitleBarInfo()
   },
   /**
    * 生命周期函数--监听页面显示
    */
   onShow() {
     const titleBarInfo = app.globalData.store && app.globalData.store.getters && app.globalData.store.getters.set_skin_data && app.globalData.store.getters.set_skin_data.titleBarInfo
-    this.titleBarInfo = titleBarInfo && titleBarInfo.totalBarHeight >= 44 ? titleBarInfo : defaultSkinData()
+    this.titleBarInfo = titleBarInfo && titleBarInfo.totalBarHeight >= 44 ? titleBarInfo : getClientTitleBarInfo()
     this.wxUser = uni.getStorageSync('shareUserInfo')
     this.onShowClone3389();
     this.getProperties()

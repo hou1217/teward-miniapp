@@ -21,7 +21,7 @@
             </view>
             <view class="myOrder"
                   @click="myOrder">
-              <text>我的订单</text>
+              <text>查看订单</text>
             </view>
           </view>
         </view>
@@ -56,14 +56,16 @@ export default {
         wechatSellerNick: ''
       },
       createDate: '',
-      orderState: ''
+      orderState: '',
+      options: null
     };
   }
     /**
      * 生命周期函数--监听页面加载
      */,
   onLoad(options) {
-    const title = options.from === 'viewShare' ? '邀请下单' : '下单成功'
+    this.options = options
+    const title = options.from === 'invite' ? '邀请下单' : '下单成功'
     uni.setNavigationBarTitle({
       title
     });
@@ -99,7 +101,9 @@ export default {
       })
     },
     myOrder() {
-
+      uni.navigateTo({
+        url: `${this.$urls.MY_ORDER_LIST}?from=${this.options}`
+      })
     }
   }
 };
