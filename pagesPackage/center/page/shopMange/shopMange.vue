@@ -13,7 +13,7 @@
 					<view class="shopDetail">
 						<view class="shopName">{{ item.shopName }}</view>
 						<view class="overDate"
-							:class="(item.tokenOverDateFlag || item.overDateFlag) ? 'yellowColor' : ''">
+							:class="(item.authorizationExpireFlag || item.subscriptionExpireFlag) ? 'yellowColor' : ''">
 							{{ getOverDate(item)}}</view>
 						<!-- <view :class="'status ' + (item.isEffective === '过期' ? 'yellowColor' : '') + ' ' + (item.isEffective === '已停用' ? 'grayColor' : '')">
 						    {{ item.isEffective }}
@@ -23,7 +23,7 @@
 				</view>
 
 				<view class="shopInfoRight">
-					<view class="status" v-if="isShowModal(true)">电脑端查看</view>
+					<view class="status" v-if="isShowModal(item)">电脑端查看</view>
 					<view class="status" v-else>查看订单</view>
 					<image class="arrow" src="https://fscdn.zto.com/fs21/M01/AC/8C/CgRRhWOGx0WAKcgwAAACZt_HDYE216.png">
 					</image>
@@ -118,7 +118,7 @@
 					// Zhe800: '/static/pages/images/zhe800-shop.png',
 					// BeiBei: 'https://fscdn.zto.com/fs21/M00/AC/8C/CgRRhWOGx0WASNEgAAA0VtrR5Z8381.png',
 					// DangDang: '/static/pages/images/dangdang-shop.png',
-					// OpenKDGJ: '/static/pages/images/kaifang-shop.png',
+					OpenKDGJ: '/static/pages/images/kaifang-shop.png',
 					// selfAdd: '/static/pages/images/kaifang-shop.png',
 					// LuBan: 'https://fscdn.zto.com/fs21/M00/0E/20/CgRRhWMr0DGAduieAAANt8VlYo8109.png',
 					// KuaiShou: 'https://fscdn.zto.com/fs8/M05/46/AB/CgRRcWMr0DCASbstAAAM5ny-e7M204.png'
@@ -173,7 +173,6 @@
 			getShopList() {
 				getShopsBaseInfoApi({}).then(res => {
 					if (res.status) {
-
 						res.result.forEach(item => {
 							this.shopLogo[item.paltformId] = item.shopLogoForApp
 						})
@@ -193,7 +192,7 @@
 				console.log('item.overDateFlag', item.overDateFlag, item.tokenOverDateFlag)
 				if (item.subscriptionExpireFlag) {
 					return '订购过期，请及时订购'
-				} else if (item.accessTokenExpired) {
+				} else if (item.authorizationExpireFlag) {
 					return '授权过期'
 				} else {
 					return `有效期至：${item.overDate}`
@@ -384,7 +383,7 @@
 					uni.showModal({
 						title: '温馨提示',
 						content: shop[0].jumpPageDesc,
-						showCancel: false,
+						showCancel: true,
 						cancelColor: '#333333',
 						cancelText: '复制',
 						confirmColor: '#0659EE',
@@ -404,7 +403,7 @@
 							uni.showModal({
 								title: '温馨提示',
 								content: `您的店铺【${item.shopName}】订购已过期，为了不影响订单同步等正常操作，请及时在淘宝服务市场续订（复制链接，在浏览器打开）`,
-								showCancel: false,
+								showCancel: true,
 								cancelColor: '#333333',
 								cancelText: '我知道了',
 								confirmColor: '#0659EE',
@@ -423,7 +422,7 @@
 							uni.showModal({
 								title: '温馨提示',
 								content: `您的店铺【${item.shopName}】授权已过期，为了不影响订单同步等正常操作，请及时授权（复制链接，在浏览器打开）`,
-								showCancel: false,
+								showCancel: true,
 								cancelColor: '#333333',
 								cancelText: '我知道了',
 								confirmColor: '#0659EE',
@@ -444,6 +443,11 @@
 								url: '/pages/printing/printing'
 							});
 						}
+					} else {
+						uni.setStorageSync('shopId', item.shopId);
+						uni.switchTab({
+							url: '/pages/printing/printing'
+						});
 					}
 				}
 			},

@@ -14,7 +14,7 @@
             <view :class="'stepBox ' + (shopInfo.jumpPageDesc ? 'stepBoxLast' : '')" >
                 <view class="dot"></view>
                 <view class="stepTitle">第二步：</view>
-                <view class="stepCon">登录{{ shopName }}账号授权快递管家</view>
+                <view class="stepCon">登录{{ shopInfo.paltformName }}账号授权快递管家</view>
             </view>
 
             <view :class="'stepBox ' + (!shopInfo.jumpPageDesc ? 'stepBoxLast' : '')" v-if="!shopInfo.jumpPageDesc">
@@ -270,7 +270,7 @@ export default {
 }
 .point-image {
 	position: absolute;
-	bottom: 0;
+	bottom: 20rpx;
 	right: 60rpx;
 	width: 64rpx;
 	height: 74rpx;
