@@ -1,11 +1,8 @@
 <template>
 	<view class="orderdetailwrap">
 		<view class="orderstatus">
-			<view class="orderstatusname">
-				{{localOrderDetail.status==='1'?'运输中':'待发货'}}
-			</view>
-			
-			<view v-if="localOrderDetail.status==='1'" class="ordernum">
+			<view class="orderstatusname">{{localOrderDetail.statusRemark}}</view>
+			<view v-if="localOrderDetail.billCode" class="ordernum">
 				<image class="expresslogo" :src="expressLogo" mode="widthFix"></image>
 				<text class="expressnum">{{localOrderDetail.mobile}}</text>
 				<image class="expresscopy" @tap.stop.prevent="copyValue(localOrderDetail.mobile)" src="https://fscdn.zto.com/fs8/M04/00/38/CgRRcWOOrfGACElgAAADtjpMwGQ610.png" mode="widthFix"></image>
@@ -30,7 +27,7 @@
 							<image class="expresscopy" @tap.stop.prevent="copyValue(localOrderDetail.sendMobile)" src="https://fscdn.zto.com/fs8/M04/00/38/CgRRcWOOrfGACElgAAADtjpMwGQ610.png" mode="widthFix"></image>
 						</view>
 						<view class="recieveadress">
-							{{localOrderDetail.sendProvince}}{{localOrderDetail.sendCity}}{{localOrderDetail.sendCounty}}{{localOrderDetail.sendTown}}{{localOrderDetail.sendAddress}}
+							{{localOrderDetail.sendProvince}}{{localOrderDetail.sendCity}}{{localOrderDetail.sendCounty}}{{localOrderDetail.sendTown || ''}}{{localOrderDetail.sendAddress}}
 						</view>
 					</view>
 				</view>
@@ -44,7 +41,7 @@
 							<image class="expresscopy"  @tap.stop.prevent="copyValue(localOrderDetail.recMobile)" src="https://fscdn.zto.com/fs8/M04/00/38/CgRRcWOOrfGACElgAAADtjpMwGQ610.png" mode="widthFix"></image>
 						</view>
 						<view class="recieveadress">
-							{{localOrderDetail.recProvince}}{{localOrderDetail.recCity}}{{localOrderDetail.recCounty}}{{localOrderDetail.recTown}}{{localOrderDetail.recAddress}}
+							{{localOrderDetail.recProvince}}{{localOrderDetail.recCity}}{{localOrderDetail.recCounty}}{{localOrderDetail.recTown || ''}}{{localOrderDetail.recAddress}}
 						</view>
 					</view>
 				</view>
@@ -53,8 +50,8 @@
 		
 		<view class="applyname">
 			<view class="applytext">邀请人：{{localOrderDetail.buyerNickName}}</view>
-			<view class="applytext">备注：{{localOrderDetail.remark}}</view>
-			<view class="applytext">提交时间：{{localOrderDetail.orderDate}}</view>
+			<view class="applytext">备注：{{localOrderDetail.remark || '无'}}</view>
+			<view class="applytext">提交时间：{{localOrderDetail.orderDate | dateFormatter('MM-DD HH:mm:ss')}}</view>
 		</view>
 	</view>
 </template>
@@ -76,7 +73,12 @@
 		},
 		computed:  {
 				expressLogo() {
-					return expressList[this.localOrderDetail.expressNo]
+					if(this.localOrderDetail?.expressNo){
+						return expressList[this.localOrderDetail.expressNo]
+					} else {
+						return undefined
+					}
+					
 				}
 		},
 		watch:{
