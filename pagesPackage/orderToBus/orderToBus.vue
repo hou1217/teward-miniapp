@@ -1,6 +1,6 @@
 <template>
 	<block>
-		<view class="container">
+		<view class="container" v-if="isOnSendCode">
 			<view class="orderToBusTitle">
 				<!-- <view class="grayCircle"></view> -->
 				<image :src="avatarUrl" class="grayCircle" />
@@ -78,7 +78,7 @@
 		</view>
 		
 		<!-- 没有开通接单s -->
-		<view class="emptyResult" v-if="false">
+		<view class="emptyResult" v-if="!isOnSendCode">
 			<image class="emptyImage" style="width: 200px; height: 200px;" src="https://fscdn.zto.com/fs21/M00/C7/3F/CgRRhWOIHDyAXSpAAADmxb6kfI8193.png"></image>
 			<view class="emptyText">商家已暂停接单，请联系商家开通</view>
 		</view>
@@ -133,8 +133,9 @@ export default {
 			sendingCodeId: '',
 			authVisible: false,
 			wxUser: null,
-			receive:[]
-		};
+			receive:[],
+			isOnSendCode: true
+		}
 	},
 	/**
 	 * 生命周期函数--监听页面加载
@@ -335,9 +336,7 @@ export default {
 				const { avatarUrl, nickName } = { ...this.wxUser };
 				params.headAddress = avatarUrl;
 				params.nickName = nickName;
-				addSendingCodeOrder({
-					request: JSON.stringify(params)
-				})
+				addSendingCodeOrder(params)
 					.then(res => {
 						console.log(res);
 			
@@ -367,7 +366,10 @@ export default {
 		hasAddressMes() {
 			const { sendProv, sendCity, sendCountry, sendAddress, sendName, sendMobile } = { ...this.sendAddress }
 			const { sendingCodeId } = { ...this }
-			const recieveAddresses = this.receive
+			const recieveAddresses = this.receive.map(ele => {
+				const {goodsType, weight, packageCount, ...rest} = ele
+				return rest
+			})
 			if (recieveAddresses.length <=0 ) {
 				return false
 			}
@@ -383,7 +385,7 @@ export default {
 			}
 			
 			const params = {
-				recieveAddresses,
+				recieveAddresses: JSON.stringify(recieveAddresses),
 				sendingCodeId,
 				sendProv,
 				sendCity,
@@ -412,8 +414,7 @@ export default {
 
 					if (res.status) {
 						const { sendProv, sendCity, sendCountry, sendAddress, sendName, sendMobile, creatorNickName, creatorHeadAddress } = { ...res.result };
-						console.log(creatorNickName);
-						console.log(creatorHeadAddress);
+						this.isOnSendCode = true
 
 						if (sendProv) {
 							self.setData({
@@ -438,10 +439,12 @@ export default {
 								avatarUrl: creatorHeadAddress
 							});
 						}
+					} else {
+						this.isOnSendCode = false
 					}
 				})
 				.catch(err => {
-					console.error(err);
+					this.isOnSendCode = false
 				});
 		},
 
