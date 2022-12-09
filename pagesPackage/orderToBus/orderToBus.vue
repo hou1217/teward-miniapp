@@ -366,13 +366,23 @@ export default {
 		hasAddressMes() {
 			const { sendProv, sendCity, sendCountry, sendAddress, sendName, sendMobile } = { ...this.sendAddress }
 			const { sendingCodeId } = { ...this }
-			const recieveAddresses = this.receive.map(ele => {
-				const {goodsType, weight, packageCount, ...rest} = ele
-				return rest
-			})
-			if (recieveAddresses.length <=0 ) {
+			
+			if (this.receive.length <=0 ) {
 				return false
 			}
+			const recieveAddresses = this.receive.map(ele => {
+				const {goodsType, weight, packageCount, address,city,district,id,name,phone,province,remark} = ele
+				return {
+					receiveAddress: address,
+					receiveCity: city,
+					receiveCountry: district,
+					receiveMobile: phone,
+					receiveName: name,
+					receiveProv: province,
+					remark
+				}
+			})
+			
 			if (
 				!sendProv ||
 				!sendCity ||

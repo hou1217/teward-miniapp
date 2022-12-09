@@ -21,19 +21,23 @@
 		data() {
 			return {
 				orderDetail: undefined,
-				from: INVITE,
+				from: undefined,
 				orderCode: undefined
 			}
 		},
 		computed:{
 			isShowinvite() {
-				return this.from === INVITE
+				return this.from === INVITE && this.orderDetail
 			},
 			isShowsetcode(){
-				return this.from === SETCODE
+				return this.from === SETCODE && this.orderDetail
 			}
 		},
 		onLoad: function (options) {
+			uni.showLoading({
+			  title: '加载中...',
+			  mask: true
+			});
 			 const { from, orderCode } = options
 			 this.from = from
 			 this.orderCode = orderCode
@@ -55,6 +59,7 @@
 						icon: 'none',
 					})
 				}
+				uni.hideLoading()
 			},
 			// 寄件码下单订单详情
 			async getSendCodeOrderDetail(){
@@ -67,6 +72,7 @@
 						icon: 'none',
 					})
 				}
+				uni.hideLoading()
 			},
 			copyValue(value) {
 				copyValue(value);
