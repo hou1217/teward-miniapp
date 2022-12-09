@@ -22,7 +22,7 @@
               v-if="index===1">
           <view class="bill-left">
             <image class="logo"
-                   :src="expressList[item.logo?item.logo:'ZTO']"
+                   :src="getExpressImage(item.expressNo)"
                    mode="" />
             <view class="code"
                   @tap.stop="copyCode(item.billCode)">
@@ -78,6 +78,10 @@ export default {
   mounted() {
   },
   methods: {
+    getExpressImage(expressNo) {
+      const key = expressNo || 'ZTO'
+      return this.expressList[key];
+    },
     // 复制单号
     copyCode(waybill) {
       copyInfo(waybill).then(res => {

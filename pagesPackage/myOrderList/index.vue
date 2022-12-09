@@ -52,16 +52,40 @@
                        notFixed=true>
       </zto-empty-image>
     </view> -->
+    <!-- 授权弹窗 -->
+    <van-popup :show="authVisible"
+               custom-class="popup"
+               position="bottom"
+               @touchmove.prevent="touchmove"
+               @close="onCloseAuthPopup"
+               @click-overlay="onCloseAuthPopup">
+      <view class="PrinterTotol">
+        <view class="closePopup"
+              @tap="onCloseAuthPopup">x</view>
+        <view class="authText">欢迎使用中通快递管家</view>
+        <button class="authWxLogin"
+                open-type="getUserInfo"
+                @getuserinfo="getUserInfo"
+                lang="zh_CN">
+          <image src="/static/images/wxIco.png"
+                 class="wxIco"></image>
+          <view>微信授权</view>
+        </button>
+      </view>
+    </van-popup>
   </view>
 </template>
 
 <script>
 import dayjs from 'dayjs'
+const app = getApp()
+import vanPopup from '../../components/popup/index';
 import inviteOrderItem from './components/inviteOrderItem/inviteOrderItem'
 import { debounce } from '@/utils/util'
-import { bbkOrderList, sendCodeOrderList } from '@/utils/service';
+import { wxGetUserInfo, miniappLogin, wxLogin, bbkOrderList, sendCodeOrderList } from '@/utils/service';
 export default {
   components: {
+    vanPopup,
     inviteOrderItem
   },
   data() {
@@ -75,7 +99,7 @@ export default {
       upOptions: {
         auto: false,
         textLoading: '加载中 ...', // 上拉加载中的文本
-        textNoMore: '- 仅展示近一年数据 -', // 没有更多数据的提示文本
+        textNoMore: '- 仅展示近一月数据 -', // 没有更多数据的提示文本
         page: { num: 0, size: 5 }, // 默认值
         noMoreSize: 3, // 如果列表已无数据,可设置列表的总数量要大于5条才显示无更多数据;
         // 列表第一页无任何数据时,显示的空布局
@@ -123,7 +147,8 @@ export default {
       }],
       // 暂存需要删除的对象
       deleteItem: {},
-      isLoading: true
+      isLoading: true,
+      authVisible: false,
     }
   },
   onLoad(options) {
@@ -131,6 +156,7 @@ export default {
     if (options && Object.keys(options).indexOf('tabIndex') > -1) {
       this.currentIndex = Number(options.tabIndex)
     }
+    this.handleUserAuth()
     uni.hideShareMenu()
   },
   async onShow() {
@@ -248,7 +274,13 @@ export default {
         content = []
       }
       const result = res.result ? res.result : {}
-      let list = result.list && Array.isArray(result.list) ? result.list : []
+      let list
+      if (this.options.from === 'invite') {
+        list = result.list && Array.isArray(result.list) ? result.list : []
+      } else if (this.options.from === 'setcode') {
+        list = result.inviteOrders && Array.isArray(result.inviteOrders) ? result.inviteOrders : []
+      }
+
       list = list.map(item => {
         if (item.orderDate) {
           item.createTime = dayjs(item.orderDate).format(
@@ -263,6 +295,7 @@ export default {
         const wChatPhoto = item.wChatPhoto
         return { ...item, senderCity, senderName, receiverCity, receiverName, invitePerson, wChatPhoto, type }
       })
+
       setTimeout(() => {
         if (currentIndex === 0) {
           this.listData.myInviteList = content.concat(list)
@@ -280,6 +313,56 @@ export default {
     // 无数据时 展现 邀请下单按钮 点击 跳转邀请下单
     emptyclick() {
 
+    },
+    /**
+     * 关闭授权弹窗
+     */
+    onCloseAuthPopup() {
+      this.authVisible = false
+    },
+    /**
+     * 判断用户授权
+     */
+    handleUserAuth() {
+      if (!app.globalData.store.getters.mobile || !app.globalData.store.getters.userInfo) {
+        wxGetUserInfo().then((res) => {
+          if (!res) {
+            this.setData({
+              authVisible: true
+            });
+            return false;
+          } else {
+            wxLogin()
+              .then((res) => miniappLogin(res))
+              .then(async (res) => {
+                // debugger
+                if (!res) {
+                  uni.showModal({
+                    title: '温馨提示',
+                    content: '登录后才可进行更多操作，请登录',
+                    cancelText: '暂不登录',
+                    confirmText: '立即登录',
+                    cancelColor: '#333333',
+                    confirmColor: '#3B95FA',
+                    success(res) {
+                      uni.hideLoading();
+                      if (res.confirm) {
+                        uni.navigateTo({
+                          url: '/pages/authorization/authorization'
+                        });
+                      }
+                    }
+                  });
+                  return false;
+                }
+                return true;
+              });
+          }
+        });
+        console.log('fase-----');
+        return false;
+      }
+      return true;
     },
     orderDetail(item) {
       uni.navigateTo({

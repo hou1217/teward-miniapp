@@ -80,7 +80,7 @@
     display: flex;
     align-items: center;
     .status{
-      width: 130rpx;
+      max-width: 170rpx;
       height: 100%;
       box-sizing: border-box;
       font-size: 26rpx;
@@ -98,7 +98,8 @@
       .logo{
         width: 32rpx;
         height: 32rpx;
-        background: green;
+        border-radius: 50%;
+        background: #f3f3f3;
       }
       .code{
         display: flex;

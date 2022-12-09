@@ -111,7 +111,7 @@
     <van-popup :show="qrcodeVisible"
                custom-class="popup"
                position="center"
-               @touchmove.native.stop.prevent="touchmove"
+               @touchmove.prevent="touchmove"
                @close="closeQrcodeAuthPopup"
                @click-overlay="closeQrcodeAuthPopup">
       <view class="qrcodePop">
@@ -136,6 +136,27 @@
                  :isWitch="isWitch"
                  @close="joinMyHintClose"></zto-doubble>
     <!-- #endif -->
+    <!-- 授权弹窗 -->
+    <van-popup :show="authVisible"
+               custom-class="popup"
+               position="bottom"
+               @touchmove.prevent="touchmove"
+               @close="onCloseAuthPopup"
+               @click-overlay="onCloseAuthPopup">
+      <view class="PrinterTotol">
+        <view class="closePopup"
+              @tap="onCloseAuthPopup">x</view>
+        <view class="authText">欢迎使用中通快递管家</view>
+        <button class="authWxLogin"
+                open-type="getUserInfo"
+                @getuserinfo="getUserInfo"
+                lang="zh_CN">
+          <image src="/static/images/wxIco.png"
+                 class="wxIco"></image>
+          <view>微信授权</view>
+        </button>
+      </view>
+    </van-popup>
 
   </view>
 </template>
