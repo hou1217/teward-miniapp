@@ -1107,29 +1107,21 @@ export const wechatSwitchMobile = params => {
 } // 获取用户基本信息
 
 export const getCustomerUserInfo = () => {
-  return invokeAuthenticate(`${baseUrl}/GetCustomerUserInfo`, {
-    data: {}
-  });
-};
+  return invokeAuthenticate(`${baseUrl}/GetCustomerUserInfo`, { data: {} })
+}
 // 终止合作
-export const terminateRelation = (params) => {
-  return invokeAuthenticate(`${baseUrl}/terminateRelation`, {
-    data: params
-  }, '1');
-};
+export const terminateRelation = params => {
+  return invokeAuthenticate(`${baseUrl}/terminateRelation`, { data: params }, '1')
+}
 // 更新用户基本信息
 
-export const updateCustomerUserInfo = (params) => {
-  return invokeAuthenticate(`${baseUrl}/UpdateCustomerUserInfo`, {
-    data: params
-  });
-}; // 更新店铺名称
+export const updateCustomerUserInfo = params => {
+  return invokeAuthenticate(`${baseUrl}/UpdateCustomerUserInfo`, { data: params })
+} // 更新店铺名称
 
-export const updateCustomerShopInfo = (params) => {
-  return invokeAuthenticate(`${baseUrl}/UpdateCustomerShopInfo`, {
-    data: params
-  });
-}; // ---------------------------------------------------- 登录模块 end -----------------------------------------------------------
+export const updateCustomerShopInfo = params => {
+  return invokeAuthenticate(`${baseUrl}/UpdateCustomerShopInfo`, { data: params })
+} // ---------------------------------------------------- 登录模块 end -----------------------------------------------------------
 // 绑定的电子面单和协议快递员列表查询接口
 
 export const getProtocolSatffElectronicInfo = params => {
@@ -1581,7 +1573,7 @@ export const sendCodeStatus = params => {
 
 export const bbkOrderDetail = params => {
   return invokeAuthenticate(
-    `${baseUrl}/sendCodeStatus`,
+    `${baseUrl}/bbkOrderDetail`,
     { data: params },
     '1'
   )

@@ -109,7 +109,7 @@
                         <view v-if="shopList.length > 1 && shopVisible">
 							<view class="shop-header">
 								<view class="text">店铺名称</view>
-								<view class="add-shop">
+								<view class="add-shop" @tap="addShop">
 									<image mode="aspectFit" class="add-icon" src="https://fscdn.zto.com/fs8/M05/C5/10/CgRUnWOIReeACa4-AAAEhqnyEF8305.png"></image>
 									<text>添加店铺</text>
 								</view>
@@ -352,6 +352,16 @@ export default {
     moved: function () {},
     destroyed: function () {},
     methods: {
+		// 添加店铺
+		addShop: function() {
+			if (!this.handleUserAuth()) {
+				return;
+			}
+		
+			uni.navigateTo({
+				url: '/pagesPackage/center/page/addShop/addShop'
+			});
+		},
 		getMinDate() {
 			let time = new Date().getTime() - 24 * 60 * 60 * 1000 * 180;
 			return formatDate(new Date(time), '-', 'date')
@@ -489,6 +499,18 @@ export default {
                     shopList: list.shopList,
                     shopIdList: list.shopIdList
                 });
+				if (this.paltformId === 'TaoBao') {
+					this.$nextTick(() => {
+						this.shopList.forEach((item, i) => {
+							if (this.shopId[0] !== item.shopId) {
+								this.$set(item, 'disabled', true)
+							} else {
+								this.$set(item, 'disabled', false)
+							}
+						})
+						console.log('this.shopList:', this.shopList)
+					})
+				}
             }
 
             if (this.shopList.length === 1) {
@@ -685,18 +707,21 @@ export default {
             } else {
                 index = e.curr;
             }
-
+			console.log('paltformId:', uni.getStorageSync('paltformId'))
             if (e.shopId || uni.getStorageSync('shopId')) {
                 this.setData({
-                    shopId: e.shopId || [uni.getStorageSync('shopId')]
+                    shopId: e.shopId || [uni.getStorageSync('shopId')],
+					paltformId: uni.getStorageSync('paltformId') || '',
                 });
                 uni.removeStorageSync('shopId');
+				uni.removeStorageSync('paltformId');
             }
 
             this.setData({
                 curr: index
             });
-
+			
+			
             if (e.before) {
                 this.setData({
                     start_time: Number(e.before.slice(5, 7)) + '月' + Number(e.before.slice(8, 10)) + '日',
