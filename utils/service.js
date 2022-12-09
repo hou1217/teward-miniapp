@@ -1607,7 +1607,7 @@ export const bbkAddOrder = params => {
   return invokeAuthenticate(
     `${baseUrl}/bbkAddOrder`,
     { data: params },
-    '1'
+    '3'
   )
 }
 

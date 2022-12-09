@@ -355,9 +355,14 @@ export default {
             display: flex;
             align-items: center;
             .name {
-              max-width: 100rpx;
+              height: 38rpx;
+              max-width: 140rpx;
+              white-space: nowrap;
+              text-overflow: ellipsis;
+              overflow: hidden;
             }
             .phone {
+              height: 38rpx;
               margin-left: 12rpx;
               font-weight: 400;
               color: #999999;

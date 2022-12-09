@@ -10,7 +10,7 @@
           <view class="submitSuccessText"
                 v-if="orderState === '1'">订单已被取消</view>
           <view class="submitSuccessText"
-                v-if="orderState === '0' || !orderState">提交成功<span v-if="order.length">&nbsp;{{''}}{{order.length}}&nbsp;{{''}}</span>条
+                v-if="orderState === '0' || !orderState">提交成功<span v-if="orderLines.length">&nbsp;{{''}}{{orderLines.length}}&nbsp;{{''}}</span>条
           </view>
           <view class="submitSuccessPrompt"
                 v-if="orderState === '0' || !orderState">请等待邀请人确认发货</view>
