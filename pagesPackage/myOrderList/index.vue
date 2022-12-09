@@ -82,7 +82,7 @@ const app = getApp()
 import vanPopup from '../../components/popup/index';
 import inviteOrderItem from './components/inviteOrderItem/inviteOrderItem'
 import { debounce } from '@/utils/util'
-import { wxGetUserInfo, miniappLogin, wxLogin, bbkOrderList, sendCodeOrderList } from '@/utils/service';
+import { login, wxGetUserInfo, miniappLogin, wxLogin, bbkOrderList, sendCodeOrderList } from '@/utils/service';
 export default {
   components: {
     vanPopup,
@@ -320,10 +320,34 @@ export default {
     onCloseAuthPopup() {
       this.authVisible = false
     },
+    /** 微信授权获取用户信息后的处理
+     *
+     * @param {Object} e
+     */
+    getUserInfo(e) {
+      let that = this;
+
+      if (e.detail.errMsg == 'getUserInfo:fail auth deny') {
+        console.log('用户拒绝授权');
+        return;
+      }
+
+      login().then(() => {
+      });
+      this.onCloseAuthPopup();
+    },
     /**
      * 判断用户授权
      */
     handleUserAuth() {
+
+      // return new Promise((resolve, reject) => {
+      //   if (!app.globalData.store.getters.mobile || !app.globalData.store.getters.userInfo) {
+      //     return
+      //   }
+      //   resolve(true)
+      // })
+
       if (!app.globalData.store.getters.mobile || !app.globalData.store.getters.userInfo) {
         wxGetUserInfo().then((res) => {
           if (!res) {
@@ -366,7 +390,7 @@ export default {
     },
     orderDetail(item) {
       uni.navigateTo({
-        url: `${this.$urls.INVITE_ORDER_DEATIL}?from=${options.from ? options.from : ''}&&orderCode=${item.tid ? item.tid : ''}&billCode=${item.billCode ? item.billCode : ''}`
+        url: `${this.$urls.INVITE_ORDER_DEATIL}?from=${this.options.from ? this.options.from : ''}&&orderCode=${item.tid ? item.tid : ''}&billCode=${item.billCode ? item.billCode : ''}`
       })
     }
   }

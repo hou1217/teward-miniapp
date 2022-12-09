@@ -971,6 +971,7 @@ export default {
     handleUserAuth() {
       if (!app.globalData.store.getters.mobile || !app.globalData.store.getters.userInfo) {
         wxGetUserInfo().then((res) => {
+          console.log('--wxGetUserInfo:', res)
           if (!res) {
             this.setData({
               authVisible: true
