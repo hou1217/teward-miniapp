@@ -24,6 +24,7 @@
 									<text class="ststetext">寄件码状态</text>
 									<view class="switchstate">
 										<view class="blank" @tap="asyncChangeState"></view>
+										<text class="statetext" :class="{'stateactive':codeSendState}">{{codeSendState?'开始接单':'暂停接单'}}</text>
 										<switch :checked="codeSendState" color="#0659EE" disabled></switch>
 									</view>
 								</view>
@@ -158,7 +159,7 @@ export default {
 			asyncChangeState() {
 				let that = this
 				uni.showModal({
-					content: that.codeSendState ? '暂停接单后您将无法收到用户下单，确认要暂停吗？' : '确定要打开吗',
+					content: that.codeSendState ? '暂停接单后您将无法收到用户下单，确认要暂停吗？' : '确定要开始接单吗？',
 					success: (res) => {
 						if (res.confirm) {
 							that.updateCodeStatus()
@@ -585,6 +586,15 @@ page{
 	display: flex;
 	justify-content: flex-end;
 	align-items: center;
+}
+.statetext{
+	font-size: 28rpx;
+	font-weight: bold;
+	color: #999999;
+	margin-right: 16rpx;
+}
+.stateactive{
+	color: #0659EE;
 }
 .blank{
 	position: absolute;

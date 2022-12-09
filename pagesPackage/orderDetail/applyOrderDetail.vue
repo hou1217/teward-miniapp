@@ -85,8 +85,13 @@
 		},
 		computed:  {
 				expressLogo() {
-					return expressList[this.orderDetail.expressNo]
+					return expressList[this.localOrderDetail.expressNo]
 				}
+		},
+		watch:{
+			orderDetail(val) {
+				this.localOrderDetail = this.orderDetail
+			}
 		},
 		methods:{
 			copyValue(value) {
