@@ -438,10 +438,12 @@
 								}
 							});
 						} else {
+							uni.setStorageSync('paltformId', item.paltformId)
 							uni.setStorageSync('shopId', item.shopId);
 							uni.switchTab({
 								url: '/pages/printing/printing'
 							});
+							console.log('paltformId:', uni.getStorageSync('paltformId'))
 						}
 					} else {
 						uni.setStorageSync('shopId', item.shopId);

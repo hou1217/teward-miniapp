@@ -321,6 +321,7 @@ export default {
         if (res.status) {
           idList.push(res.result);
           addShevles({
+			shopId: that.shopInfo.shopId,
             shevlesCode: that.shevlesCode,
             productIds: '[' + idList + ']',
             wechatSellerPhoto: that.userInfo.avatarUrl,
@@ -336,6 +337,7 @@ export default {
       });
     } else {
       addShevles({
+		shopId: that.shopInfo.shopId,
         shevlesCode: that.shevlesCode,
         productIds: '[' + idList + ']',
         wechatSellerPhoto: that.userInfo.avatarUrl,
@@ -421,6 +423,7 @@ export default {
       } // 发送用户创建分享记录
 
       addShevles({
+		shopId: that.shopInfo.shopId,
         shevlesCode: that.shevlesCode,
         productIds: '[' + idList + ']',
         wechatSellerPhoto: that.userInfo.avatarUrl,
