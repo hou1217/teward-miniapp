@@ -147,7 +147,16 @@
         <view class="closePopup"
               @tap="onCloseAuthPopup">x</view>
         <view class="authText">欢迎使用中通快递管家</view>
-        <button class="authWxLogin"
+        <button v-if="canIUseGetUserProfile"
+                class="authWxLogin"
+                @tap="getUserProfile"
+                lang="zh_CN">
+          <image src="/static/images/wxIco.png"
+                 class="wxIco"></image>
+          <view>微信授权</view>
+        </button>
+        <button v-else
+                class="authWxLogin"
                 open-type="getUserInfo"
                 @getuserinfo="getUserInfo"
                 lang="zh_CN">
@@ -263,7 +272,8 @@ export default {
       qrcodeVisible: false,
       quickList,
       skinFlag: '',
-      isWitch: true
+      isWitch: true,
+      canIUseGetUserProfile: false
     }
   },
   computed: {
@@ -314,6 +324,9 @@ export default {
    * 生命周期函数--监听页面加载
    */
   onLoad(options) {
+    if (wx.getUserProfile) {
+      this.canIUseGetUserProfile = true
+    }
     this.wxUser = uni.getStorageSync('shareUserInfo')
     this.onLoadClone3389(options);
     const titleBarInfo = app.globalData.store && app.globalData.store.getters && app.globalData.store.getters.set_skin_data && app.globalData.store.getters.set_skin_data.titleBarInfo
@@ -328,6 +341,7 @@ export default {
     this.wxUser = uni.getStorageSync('shareUserInfo')
     this.onShowClone3389();
     this.getProperties()
+    this.handleUserAuth()
   },
   onShareAppMessage() {
 
@@ -938,9 +952,14 @@ export default {
      *
      * @param {Object} e
      */
+    getUserProfile(e) {
+      this.handleUserInfo(e)
+    },
     getUserInfo(e) {
+      this.handleUserInfo(e)
+    },
+    handleUserInfo(e) {
       let that = this;
-
       if (e.detail.errMsg == 'getUserInfo:fail auth deny') {
         console.log('用户拒绝授权');
         return;
@@ -1025,6 +1044,7 @@ export default {
     async queryLogin() {
       return new Promise((resolve, reject) => {
         wxGetUserInfo().then(async res => {
+          console.log('---res:', res)
           if (!res) {
             this.authVisible = true
             resolve(false)
