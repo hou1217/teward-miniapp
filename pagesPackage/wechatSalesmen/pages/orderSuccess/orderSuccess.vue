@@ -95,7 +95,6 @@ export default {
       })
     },
     myOrder() {
-      debugger
       const url = `${this.$urls.MY_ORDER_LIST}?from=${this.options.from}`
       console.log('--url:', url)
       uni.navigateTo({
