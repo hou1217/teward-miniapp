@@ -71,6 +71,7 @@
 
 <script>
 	import { copyValue } from'../../utils/util'
+	import expressList from '@/constants/constants.js'
 	export default {
 		props:{
 			orderDetail:{

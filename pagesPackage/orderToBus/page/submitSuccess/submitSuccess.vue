@@ -59,7 +59,7 @@ export default {
 			},
 			onViewOrder(){
 				uni.navigateTo({
-					url: '/pagesPackage/myOrderList/index?from=invite'
+					url: '/pagesPackage/myOrderList/index?from=setcode'
 				})
 			}
 		}
