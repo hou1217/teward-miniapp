@@ -568,6 +568,9 @@
         {
           "path": "wechatSalesmen/pages/viewShare/viewShare",
           "style": {
+            "navigationBarTitleText": "我的订单",
+            "navigationBarBackgroundColor": "#fff",
+            "navigationBarTextStyle": "black",
             "enablePullDownRefresh": false
           }
         },
@@ -733,6 +736,15 @@
           "path": "orderDetail/orderDetail",
           "style": {
             "navigationBarTitleText": "订单详情",
+            "enablePullDownRefresh": false
+          }
+        },
+        {
+          "path": "myOrderList/index",
+          "style": {
+            "navigationBarTitleText": "我的订单",
+            "navigationBarBackgroundColor": "#fff",
+            "navigationBarTextStyle": "black",
             "enablePullDownRefresh": false
           }
         }

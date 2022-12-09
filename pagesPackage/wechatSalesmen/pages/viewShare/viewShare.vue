@@ -397,9 +397,11 @@ export default {
     /**
      * 我的订单
      */
-    myOrders() {
+    myOrders: function () {
+      const url = `${this.$urls.MY_ORDER_LIST}?from=invite`
+      console.log('--url:', url)
       uni.navigateTo({
-        url: `${this.$urls.MY_ORDER_LIST}?from=invite`
+        url
       })
     },
 

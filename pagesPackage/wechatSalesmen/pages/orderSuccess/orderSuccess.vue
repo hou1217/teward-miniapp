@@ -7,13 +7,9 @@
                  src="https://fscdn.zto.com/fs21/M02/36/6A/CgRRhWONWDmAc6G8AADuZ4Z59mU003.png"
                  mode="">
           </image>
-          <view class="submitSuccessText"
-                v-if="orderState === '1'">订单已被取消</view>
-          <view class="submitSuccessText"
-                v-if="orderState === '0' || !orderState">提交成功<span v-if="orderLines.length">&nbsp;{{''}}{{orderLines.length}}&nbsp;{{''}}</span>条
+          <view class="submitSuccessText">提交成功&nbsp;{{''}}<span v-if="orderLines.length">{{orderLines.length}}&nbsp;{{''}}条</span>
           </view>
-          <view class="submitSuccessPrompt"
-                v-if="orderState === '0' || !orderState">请等待邀请人确认发货</view>
+          <view class="submitSuccessPrompt">请等待邀请人确认发货</view>
           <view class="btn-list">
             <view class="again"
                   @click="again">
@@ -55,8 +51,8 @@ export default {
         wechatSellerPhoto: '',
         wechatSellerNick: ''
       },
-      createDate: '',
-      orderState: '',
+      // createDate: '',
+      // orderState: '',
       options: null
     };
   }
@@ -68,16 +64,14 @@ export default {
     const title = options.from === 'invite' ? '邀请下单' : '下单成功'
     uni.setNavigationBarTitle({
       title
-    });
+    })
 
     if (options.orderLines) {
-      this.setData({
-        orderLines: JSON.parse(decodeURIComponent(options.orderLines)),
-        order: JSON.parse(decodeURIComponent(options.order)),
-        shevles: JSON.parse(decodeURIComponent(options.shevles)),
-        createDate: formatDate(new Date(JSON.parse(decodeURIComponent(options.order)).createDate)),
-        orderState: options.orderState
-      });
+      this.$nextTick(() => {
+        this.orderLines = JSON.parse(decodeURIComponent(options.orderLines ? options.orderLines : '[]'))
+        this.order = JSON.parse(decodeURIComponent(options.order ? options.order : '[]'))
+        this.shevles = JSON.parse(decodeURIComponent(options.shevles ? options.shevles : '{}'))
+      })
     }
   },
   /**
@@ -101,8 +95,10 @@ export default {
       })
     },
     myOrder() {
+      const url = `${this.$urls.MY_ORDER_LIST}?from=${this.options.from}`
+      console.log('--url:', url)
       uni.navigateTo({
-        url: `${this.$urls.MY_ORDER_LIST}?from=${this.options}`
+        url
       })
     }
   }
@@ -110,120 +106,4 @@ export default {
 </script>
 <style scoped lang="scss">
 @import "./orderSuccess.scss";
-// .submitSuccessText {
-//   font-size: 34rpx;
-//   color: #333;
-//   margin-bottom: 10rpx;
-// }
-
-// .submitSuccessPrompt {
-//   font-size: 28rpx;
-//   color: #999;
-// }
-
-// .order_submit_head2 image {
-//   width: 240rpx;
-//   height: 160rpx;
-// }
-
-// .collectConBox {
-//   padding: 20rpx 0;
-//   width: 100%;
-//   background: #fff;
-// }
-
-// .collectCon {
-//   display: flex;
-//   align-items: center;
-//   padding: 0 30rpx 20rpx;
-//   border-bottom: 2rpx solid #ccc;
-// }
-
-// .collectIco {
-//   width: 44rpx;
-//   height: 44rpx;
-//   font-size: 22rpx;
-//   color: #fff;
-//   background: #ff8a00;
-//   border-radius: 50%;
-//   text-align: center;
-//   line-height: 44rpx;
-//   margin-right: 30rpx;
-// }
-
-// .collectName {
-//   color: #333333;
-//   font-size: 30rpx;
-//   margin-bottom: 10rpx;
-// }
-
-// .collectProvince {
-//   color: #999999;
-//   font-size: 24rpx;
-// }
-
-// .shopListBox {
-//   padding: 20rpx 30rpx;
-//   border-bottom: 2rpx solid #ccc;
-//   display: flex;
-//   align-items: center;
-//   justify-content: flex-start;
-// }
-
-// .shopImage {
-//   width: 120rpx;
-//   height: 120rpx;
-//   margin-right: 20rpx;
-// }
-
-// .shopCon {
-//   display: flex;
-//   align-items: center;
-//   justify-content: flex-start;
-// }
-
-// .shopCount,
-// .shopPrice {
-//   font-size: 28rpx;
-//   color: #333333;
-// }
-
-// .shopCount {
-//   margin-right: 30rpx;
-// }
-
-// .shopName {
-//   overflow: hidden;
-//   font-size: 28rpx;
-//   color: #333;
-//   margin-bottom: 26rpx;
-// }
-
-// .remark {
-//   font-size: 30rpx;
-//   color: #333;
-//   padding: 20rpx 30rpx;
-//   border-bottom: 2rpx solid #ccc;
-// }
-
-// .invitationPerson {
-//   display: flex;
-//   align-items: center;
-//   font-size: 30rpx;
-//   color: #333;
-//   padding: 30rpx 30rpx 20rpx;
-// }
-
-// .personIco {
-//   width: 44rpx;
-//   height: 44rpx;
-//   margin-right: 10rpx;
-//   border-radius: 50%;
-// }
-
-// .createTime {
-//   padding: 0 30rpx 20rpx;
-//   font-size: 30rpx;
-//   color: #333;
-// }
 </style>
