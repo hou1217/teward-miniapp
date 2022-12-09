@@ -201,7 +201,7 @@ export default {
       if (this.options.from === 'invite') {
         bbkOrderList(params)
           .then(res => {
-            this.inviteList(res, 'unDeliver')
+            this.inviteList(res, 'unDeliver', 0)
           }).catch(err => {
             this.isLoading = false
             this.mescroll.endByPage(0, 0)
@@ -209,7 +209,7 @@ export default {
       } else if (this.options.from === 'setcode') {
         sendCodeOrderList(params)
           .then(res => {
-            this.inviteList(res, 'unDeliver')
+            this.inviteList(res, 'unDeliver', 0)
           }).catch(err => {
             this.isLoading = false
             this.mescroll.endByPage(0, 0)
@@ -222,7 +222,7 @@ export default {
       if (this.options.from === 'invite') {
         bbkOrderList(params)
           .then(res => {
-            this.inviteList(res, 'deliver')
+            this.inviteList(res, 'deliver', 1)
           }).catch(err => {
             this.isLoading = false
             this.mescroll.endByPage(0, 0)
@@ -230,39 +230,31 @@ export default {
       } else if (this.options.from === 'setcode') {
         sendCodeOrderList(params)
           .then(res => {
-            this.inviteList(res, 'deliver')
+            this.inviteList(res, 'deliver', 1)
           }).catch(err => {
             this.isLoading = false
             this.mescroll.endByPage(0, 0)
           })
       }
     },
-    inviteList(res, type) {
-      let content = this.listData.myInviteList
+    inviteList(res, type, currentIndex) {
+      let content
+      if (currentIndex === 0) {
+        content = this.listData.myInviteList
+      } else {
+        content = this.listData.listInviteMy
+      }
       if (this.pageNum === 1) {
         content = []
       }
-      let inviteOrders = res.inviteOrders && Array.isArray(res.inviteOrders) ? res.inviteOrders : []
-      inviteOrders = inviteOrders.map(item => {
+      const result = res.result ? res.result : {}
+      let list = result.list && Array.isArray(result.list) ? result.list : []
+      list = list.map(item => {
         if (item.orderDate) {
           item.createTime = dayjs(item.orderDate).format(
             'MM-DD HH:mm:ss'
           )
         }
-        // let status = ''
-        // switch (item.status) {
-        //   case 0:
-        //     break
-        //   case 10:
-        //     status = '待下单'
-        //     break
-        //   case 20:
-        //     status = '已下单'
-        //     break
-        //   case 40:
-        //     status = '已删除'
-        //     break
-        // }
         const senderCity = item.sendCity
         const senderName = item.sendMan
         const receiverCity = item.recCity
@@ -272,11 +264,15 @@ export default {
         return { ...item, senderCity, senderName, receiverCity, receiverName, invitePerson, wChatPhoto, type }
       })
       setTimeout(() => {
-        this.listData.myInviteList = content.concat(inviteOrders)
-        this.totalCount = res.totalCount
-        this.totalPage = res.totalPage
-        if (this.currentIndex === 0) {
-          this.mescroll.endByPage(inviteOrders.length, res.totalPage)
+        if (currentIndex === 0) {
+          this.listData.myInviteList = content.concat(list)
+        } else {
+          this.listData.listInviteMy = content.concat(list)
+        }
+        this.totalCount = result.total
+        this.totalPage = result.pages
+        if (this.currentIndex === currentIndex) {
+          this.mescroll.endByPage(list.length, result.pages)
           this.isLoading = false
         }
       }, 500)

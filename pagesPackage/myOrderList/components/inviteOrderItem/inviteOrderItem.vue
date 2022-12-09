@@ -4,7 +4,8 @@
           @tap.stop="orderDetail(item)">
       <view class="topView">
         <view class="createTime">提交时间：<span v-if="item.createTime">{{ item.createTime | dateFormatter('MM-DD HH:mm:ss') }}</span></view>
-        <view class="head">
+        <view class="head"
+              v-if="index===0">
           来自
           <view class="head-img">
             <image class="head-img-icon"
@@ -16,9 +17,9 @@
       </view>
       <view class="city_view">
         <view class="space"
-              v-if="item.type==='deliver'"></view>
+              v-if="index===1"></view>
         <view class="bill"
-              v-if="item.type==='deliver'">
+              v-if="index===1">
           <view class="bill-left">
             <image class="logo"
                    :src="expressList[item.logo?item.logo:'ZTO']"
