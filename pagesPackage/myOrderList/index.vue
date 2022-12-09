@@ -156,11 +156,17 @@ export default {
     if (options && Object.keys(options).indexOf('tabIndex') > -1) {
       this.currentIndex = Number(options.tabIndex)
     }
-    this.handleUserAuth()
+    // this.handleUserAuth()
     uni.hideShareMenu()
   },
   async onShow() {
-    this.titleClick(this.currentIndex)
+    const isLogin = await this.handleUserAuth()
+    if (!isLogin) {
+      return
+    } else {
+      this.titleClick(this.currentIndex)
+    }
+
   },
   computed: {
   },
@@ -339,54 +345,67 @@ export default {
     /**
      * 判断用户授权
      */
-    handleUserAuth() {
-
-      // return new Promise((resolve, reject) => {
-      //   if (!app.globalData.store.getters.mobile || !app.globalData.store.getters.userInfo) {
-      //     return
-      //   }
-      //   resolve(true)
-      // })
-
-      if (!app.globalData.store.getters.mobile || !app.globalData.store.getters.userInfo) {
-        wxGetUserInfo().then((res) => {
+    async handleUserAuth() {
+      return new Promise((resolve, reject) => {
+        const app = getApp()
+        if (!app.globalData.store.getters.mobile || !app.globalData.store.getters.userInfo) {
+          const des = this.queryLogin();
+          resolve(des)
+          return
+        }
+        resolve(true)
+      })
+    },
+    async queryLogin() {
+      return new Promise((resolve, reject) => {
+        wxGetUserInfo().then(async res => {
           if (!res) {
-            this.setData({
-              authVisible: true
-            });
-            return false;
-          } else {
-            wxLogin()
-              .then((res) => miniappLogin(res))
-              .then(async (res) => {
-                // debugger
-                if (!res) {
-                  uni.showModal({
-                    title: '温馨提示',
-                    content: '登录后才可进行更多操作，请登录',
-                    cancelText: '暂不登录',
-                    confirmText: '立即登录',
-                    cancelColor: '#333333',
-                    confirmColor: '#3B95FA',
-                    success(res) {
-                      uni.hideLoading();
-                      if (res.confirm) {
-                        uni.navigateTo({
-                          url: '/pages/authorization/authorization'
-                        });
-                      }
-                    }
-                  });
-                  return false;
-                }
-                return true;
-              });
+            this.authVisible = true
+            resolve(false)
+            return
           }
-        });
-        console.log('fase-----');
-        return false;
-      }
-      return true;
+          const resp = await this.wxLogin()
+          resolve(resp)
+        }).catch(() => {
+          resolve(false)
+        })
+      })
+
+    },
+    async wxLogin() {
+      return new Promise((resolve, reject) => {
+        wxLogin()
+          .then(async res => {
+            const flag = await miniappLogin(res)
+            // console.log('----name:', getApp().globalData.store.getters.mobile)
+            // console.log('----userInfo:', getApp().globalData.store.getters.userInfo)
+            return flag
+          })
+          .then((res) => {
+            console.log('----name1:', res)
+            if (!res) {
+              uni.showModal({
+                title: '温馨提示',
+                content: '登录后才可进行更多操作，请登录',
+                cancelText: '暂不登录',
+                confirmText: '立即登录',
+                cancelColor: '#333333',
+                confirmColor: '#3B95FA',
+                success(res) {
+                  uni.hideLoading();
+                  if (res.confirm) {
+                    uni.navigateTo({
+                      url: '/pages/authorization/authorization'
+                    });
+                  }
+                }
+              })
+            }
+            resolve(res)
+          }).catch(() => {
+            resolve(false)
+          })
+      })
     },
     orderDetail(item) {
       uni.navigateTo({
