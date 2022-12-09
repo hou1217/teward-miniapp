@@ -341,27 +341,25 @@ export default {
     });
   },
   methods: {
-    jump(e) {
-      if (e.mustLogin && !this.handleUserAuth()) {
-        return
+    async jump(e) {
+      const { mustLogin, url, eventId, title } = e
+      if (mustLogin) {
+        const res = await this.handleUserAuth()
+        if (res) {
+          app.mtj.trackEvent(eventId)
+          app.globalData.zcatTrack(title)
+          // this.$zcat.trackEvent('点击', '首页', '快速寄件')
+          // #ifdef MP-WEIXIN
+          if (uni.canIUse('reportEvent') && eventId === 'quickSend') {
+            console.log('index_go_send')
+            wx.reportEvent("index_go_send", {})
+          }
+          // #endif
+          uni.navigateTo({
+            url
+          })
+        }
       }
-      const {
-        url,
-        eventId,
-        title
-      } = e
-      app.mtj.trackEvent(eventId)
-      app.globalData.zcatTrack(title)
-      // this.$zcat.trackEvent('点击', '首页', '快速寄件')
-      // #ifdef MP-WEIXIN
-      if (uni.canIUse('reportEvent') && eventId === 'quickSend') {
-        console.log('index_go_send')
-        wx.reportEvent("index_go_send", {})
-      }
-      // #endif
-      uni.navigateTo({
-        url
-      });
     },
     closeQrcodeAuthPopup() {
       this.qrcodeVisible = false
@@ -369,10 +367,13 @@ export default {
     goFocus() {
       this.qrcodeVisible = true
     },
-    bindTemplate() {
-      uni.navigateTo({
-        url: '/pagesPackage/sheetTemplate/sheetTemplate?from=print'
-      });
+    async bindTemplate() {
+      const res = await this.handleUserAuth()
+      if (res) {
+        uni.navigateTo({
+          url: '/pagesPackage/sheetTemplate/sheetTemplate?from=print'
+        });
+      }
     },
     /**
      * 生命周期函数--监听页面加载
@@ -470,12 +471,15 @@ export default {
     /**
      * 快递单号查询假搜索框被点击
      */
-    onCodeSearch() {
-      app.mtj.trackEvent('home_logistics_query'); // 进入快递单号查询页面
+    async onCodeSearch() {
+      const res = await this.handleUserAuth()
+      if (res) {
+        app.mtj.trackEvent('home_logistics_query'); // 进入快递单号查询页面
+        uni.navigateTo({
+          url: '/pagesPackage/queryOrderNum/queryOrderNum'
+        });
+      }
 
-      uni.navigateTo({
-        url: '/pagesPackage/queryOrderNum/queryOrderNum'
-      });
     },
     getProperties() {
       getPropertiesFromApollo({
@@ -486,71 +490,64 @@ export default {
         }
       })
     },
-    bindTemplate() {
-      uni.navigateTo({
-        url: '/pagesPackage/sheetTemplate/sheetTemplate?from=print'
-      });
-    },
     /**
      * 扫一扫
      */
-    onCodeScan() {
+    async onCodeScan() {
       app.mtj.trackEvent('home_scan');
+      const resp = await this.handleUserAuth()
+      if (resp) {
+        uni.scanCode({
+          fail: (err) => {
+            console.log('err: ', err);
+          },
+          success: (res) => {
+            if (res.errMsg != 'scanCode:ok') {
+              return;
+            }
 
-      if (!this.handleUserAuth()) {
-        return;
+            let url = res.path || res.result;
+            let scene = getQueryVariable(url, 'scene');
+            if (url.indexOf('staffCode') != -1) {
+              getApp().globalData.isScan = true;
+              this.jumpByStaffCode(getQueryVariable(url, 'staffCode'));
+            } else if (url.indexOf('expressmanCode') != -1) {
+              // 扫描协议快递员
+              getApp().globalData.isScan = true; // 通过快递员账号获取该快递员的账号状态
+
+              this.jumpByStaffCode(getQueryVariable(url, 'expressmanCode'));
+            } else if (scene) {
+              // 扫（寄件码）的二维码
+              // 扫描共享面单账号和协议快递员的二维码
+              this.handleOptionsScene(scene);
+            } else if (this.validateCloudPrinterUrl(url)) {
+              // 扫描云打印机的二维码
+              this.addCloudPrint(res);
+            } else if (url && isNumber(url)) {
+              // 扫描运单条形码，跳转到物流详情页面
+              uni.navigateTo({
+                url: '/pagesPackage/queryOrderNum/queryOrderNum?billCode=' + url
+              });
+            } else {
+              uni.showModal({
+                title: '提示',
+                content: `无法识别扫描内容`,
+                cancelText: '取消',
+                confirmText: '查看介绍',
+                cancelColor: '#333333',
+                confirmColor: '#3B95FA',
+                success(res) {
+                  if (res.confirm) {
+                    uni.navigateTo({
+                      url: '/pages/index/page/scanPrompt/scanPrompt'
+                    });
+                  } else if (res.cancel) { }
+                }
+              });
+            }
+          }
+        });
       }
-
-      uni.scanCode({
-        fail: (err) => {
-          console.log('err: ', err);
-        },
-        success: (res) => {
-          if (res.errMsg != 'scanCode:ok') {
-            return;
-          }
-
-          let url = res.path || res.result;
-          let scene = getQueryVariable(url, 'scene');
-          if (url.indexOf('staffCode') != -1) {
-            getApp().globalData.isScan = true;
-            this.jumpByStaffCode(getQueryVariable(url, 'staffCode'));
-          } else if (url.indexOf('expressmanCode') != -1) {
-            // 扫描协议快递员
-            getApp().globalData.isScan = true; // 通过快递员账号获取该快递员的账号状态
-
-            this.jumpByStaffCode(getQueryVariable(url, 'expressmanCode'));
-          } else if (scene) {
-            // 扫（寄件码）的二维码
-            // 扫描共享面单账号和协议快递员的二维码
-            this.handleOptionsScene(scene);
-          } else if (this.validateCloudPrinterUrl(url)) {
-            // 扫描云打印机的二维码
-            this.addCloudPrint(res);
-          } else if (url && isNumber(url)) {
-            // 扫描运单条形码，跳转到物流详情页面
-            uni.navigateTo({
-              url: '/pagesPackage/queryOrderNum/queryOrderNum?billCode=' + url
-            });
-          } else {
-            uni.showModal({
-              title: '提示',
-              content: `无法识别扫描内容`,
-              cancelText: '取消',
-              confirmText: '查看介绍',
-              cancelColor: '#333333',
-              confirmColor: '#3B95FA',
-              success(res) {
-                if (res.confirm) {
-                  uni.navigateTo({
-                    url: '/pages/index/page/scanPrompt/scanPrompt'
-                  });
-                } else if (res.cancel) { }
-              }
-            });
-          }
-        }
-      });
     },
 
     // 判断二维码是否是云打印机
@@ -611,98 +608,99 @@ export default {
     /**
      * 打印机管理被点击
      */
-    bindPrinter() {
-      app.mtj.trackEvent('printer_management'); // 进入打印机管理页面
-
-      uni.navigateTo({
-        url: '/pagesPackage/center/page/printerManagement/printerManagement'
-      });
+    async bindPrinter() {
+      const res = await this.handleUserAuth()
+      if (res) {
+        app.mtj.trackEvent('printer_management'); // 进入打印机管理页面
+        uni.navigateTo({
+          url: '/pagesPackage/center/page/printerManagement/printerManagement'
+        });
+      }
     },
 
     /**
      * 蓝牙打印机设备连接
      */
-    onConnectDevice() {
+    async onConnectDevice() {
       app.mtj.trackEvent('home_to_connect');
+      const res = await this.handleUserAuth()
+      if (res) {
+        // 待连接设备
+        let printer = app.globalData.store.getters.userLastPrinter; // 没有待连接设备
 
-      if (!this.handleUserAuth()) {
-        return;
-      } // 待连接设备
+        if (!printer) {
+          return;
+        } // 如果是云打印机，只是进行当前连接打印机与上次使用打印机进行同步，这样打印机状态就变成已连接的云打印机了
 
-      let printer = app.globalData.store.getters.userLastPrinter; // 没有待连接设备
+        if (printer.flag !== 0) {
+          app.globalData.store.dispatch('setState', {
+            userLastPrinter: printer,
+            connectedPrinter: printer
+          });
+          this.state = {
+            userLastPrinter: app.globalData.store.getters.userLastPrinter,
+            connectedPrinter: app.globalData.store.getters.connectedPrinter
+          }
+          uni.setStorageSync('userLastPrinter', printer);
+          return;
+        } // 当前连接设备
 
-      if (!printer) {
-        return;
-      } // 如果是云打印机，只是进行当前连接打印机与上次使用打印机进行同步，这样打印机状态就变成已连接的云打印机了
+        const currentPrinter = app.globalData.store.getters.connectedPrinter; // 已连接，不需要连接
 
-      if (printer.flag !== 0) {
-        app.globalData.store.dispatch('setState', {
-          userLastPrinter: printer,
-          connectedPrinter: printer
-        });
-        this.state = {
-          userLastPrinter: app.globalData.store.getters.userLastPrinter,
-          connectedPrinter: app.globalData.store.getters.connectedPrinter
-        }
-        uni.setStorageSync('userLastPrinter', printer);
-        return;
-      } // 当前连接设备
+        if (printer && currentPrinter && printer.deviceId == currentPrinter.deviceId) {
+          return;
+        } // 生成连接蓝牙需要的参数
 
-      const currentPrinter = app.globalData.store.getters.connectedPrinter; // 已连接，不需要连接
+        printer['characteristic'] = {
+          indicate: null,
+          notify: null,
+          read: null,
+          write: null
+        };
+        printer['serviceId'] = null;
+        bleUtil
+          .checkBluetoothAdapterAvailable()
+          .then((res) => bleUtil.createBLEConnection(printer))
+          .then((res) => {
+            // 发送连接上的打印机信息到服务端
+            this.saveDeviceDeploy(printer); // 取消对蓝牙连接状态的监听
 
-      if (printer && currentPrinter && printer.deviceId == currentPrinter.deviceId) {
-        return;
-      } // 生成连接蓝牙需要的参数
+            uni.offBLEConnectionStateChange(); // 监听蓝牙连接状态
 
-      printer['characteristic'] = {
-        indicate: null,
-        notify: null,
-        read: null,
-        write: null
-      };
-      printer['serviceId'] = null;
-      bleUtil
-        .checkBluetoothAdapterAvailable()
-        .then((res) => bleUtil.createBLEConnection(printer))
-        .then((res) => {
-          // 发送连接上的打印机信息到服务端
-          this.saveDeviceDeploy(printer); // 取消对蓝牙连接状态的监听
+            uni.onBLEConnectionStateChange((res) => {
+              console.log('蓝牙连接状态变化', res);
 
-          uni.offBLEConnectionStateChange(); // 监听蓝牙连接状态
+              if (!res.connected) {
+                app.globalData.store.dispatch('setState', {
+                  connectedPrinter: null
+                });
+              }
+            });
+          })
+          .catch((err) => {
+            let errMsg = (err && err.errMsg) || '';
+            let errCode = (err && err.errCode) || '';
 
-          uni.onBLEConnectionStateChange((res) => {
-            console.log('蓝牙连接状态变化', res);
-
-            if (!res.connected) {
-              app.globalData.store.dispatch('setState', {
-                connectedPrinter: null
+            if (errCode === 10001 || (errMsg && errMsg.indexOf('10001') >= 0)) {
+              uni.showModal({
+                showCancel: false,
+                title: '连接失败',
+                content: '手机蓝牙未开启,请前往开启',
+                confirmColor: '#3B95FA'
+              });
+            } else {
+              uni.showModal({
+                showCancel: false,
+                title: '连接失败',
+                content: '请检查蓝牙打印设备 ‘是否开启’ 或 ‘是否在通信范围内’ 或 ‘是否有可用的服务’...',
+                cancelColor: '#333333',
+                confirmColor: '#3B95FA'
               });
             }
+
+            console.warn('连接蓝牙失败');
           });
-        })
-        .catch((err) => {
-          let errMsg = (err && err.errMsg) || '';
-          let errCode = (err && err.errCode) || '';
-
-          if (errCode === 10001 || (errMsg && errMsg.indexOf('10001') >= 0)) {
-            uni.showModal({
-              showCancel: false,
-              title: '连接失败',
-              content: '手机蓝牙未开启,请前往开启',
-              confirmColor: '#3B95FA'
-            });
-          } else {
-            uni.showModal({
-              showCancel: false,
-              title: '连接失败',
-              content: '请检查蓝牙打印设备 ‘是否开启’ 或 ‘是否在通信范围内’ 或 ‘是否有可用的服务’...',
-              cancelColor: '#333333',
-              confirmColor: '#3B95FA'
-            });
-          }
-
-          console.warn('连接蓝牙失败');
-        });
+      }
     },
 
     /** 保存打印机信息
@@ -745,7 +743,7 @@ export default {
     /**
      * Banner图被点击
      */
-    jumpToAdDetail(e) {
+    async jumpToAdDetail(e) {
       console.log(e);
       app.mtj.trackEvent('home_banner_click');
       let item = e.currentTarget.dataset.item;
@@ -769,11 +767,10 @@ export default {
         });
       } else if (item.adInfo[0].title === '快递管家年度账单') {
         // 如果未登录，提示登录
-        if (!this.handleUserAuth()) {
-          return;
+        const resp = await this.handleUserAuth()
+        if (resp) {
+          tryGoToNewBill(true);
         }
-
-        tryGoToNewBill(true);
       }
 
       this.reportAdEvent(item, 'click');
@@ -810,31 +807,28 @@ export default {
      *
      * @param {int} index 功能按钮所在顺序
      */
-    onAdvanceItemTap(e) {
-      if (e.mustLogin && !this.handleUserAuth()) {
-        return
-      }
-      const {
-        url,
-        guideUrl,
-        oldKey,
-        eventId
-      } = e;
-      app.mtj.trackEvent(eventId);
-      if (!url) {
-        return;
-      } // 如果没有显示过功能指引需要先显示功能指引
+    async onAdvanceItemTap(e) {
+      const { mustLogin, url, guideUrl, oldKey, eventId } = e
+      if (mustLogin) {
+        const res = await this.handleUserAuth()
+        if (res) {
+          app.mtj.trackEvent(eventId);
+          if (!url) {
+            return;
+          } // 如果没有显示过功能指引需要先显示功能指引
 
-      const olduser = uni.getStorageSync(oldKey);
+          const olduser = uni.getStorageSync(oldKey);
 
-      if (olduser) {
-        uni.navigateTo({
-          url: url
-        });
-      } else {
-        uni.navigateTo({
-          url: guideUrl
-        });
+          if (olduser) {
+            uni.navigateTo({
+              url: url
+            });
+          } else {
+            uni.navigateTo({
+              url: guideUrl
+            });
+          }
+        }
       }
     },
 
@@ -842,20 +836,19 @@ export default {
      *
      * @param {int} index 功能按钮所在顺序
      */
-    onOtherFuncItemTap(e) {
-      if (e.mustLogin && !this.handleUserAuth()) {
-        return
+    async onOtherFuncItemTap(e) {
+      const { mustLogin, url, eventId } = e
+      if (mustLogin) {
+        const res = await this.handleUserAuth()
+        if (res) {
+          if (eventId !== "stop_Address") {
+            app.mtj.trackEvent(eventId)
+          }
+          uni.navigateTo({
+            url: url
+          })
+        }
       }
-      const {
-        url,
-        eventId
-      } = e
-      if (eventId !== "stop_Address") {
-        app.mtj.trackEvent(eventId)
-      }
-      uni.navigateTo({
-        url: url
-      })
     },
     onHideStopGuide() {
       uni.setStorageSync('hiddenStopGuideIndex', true);
@@ -965,54 +958,120 @@ export default {
       this.onCloseAuthPopup();
     },
 
+    // /**
+    //  * 判断用户授权
+    //  */
+    // handleUserAuth() {
+    //   if (!app.globalData.store.getters.mobile || !app.globalData.store.getters.userInfo) {
+    //     wxGetUserInfo().then((res) => {
+    //       if (!res) {
+    //         this.setData({
+    //           authVisible: true
+    //         });
+    //         return false;
+    //       } else {
+    //         wxLogin()
+    //           .then((res) => miniappLogin(res))
+    //           .then(async (res) => {
+    //             // debugger
+    //             if (!res) {
+    //               uni.showModal({
+    //                 title: '温馨提示',
+    //                 content: '登录后才可进行更多操作，请登录',
+    //                 cancelText: '暂不登录',
+    //                 confirmText: '立即登录',
+    //                 cancelColor: '#333333',
+    //                 confirmColor: '#3B95FA',
+    //                 success(res) {
+    //                   uni.hideLoading();
+
+    //                   if (res.confirm) {
+    //                     uni.navigateTo({
+    //                       url: '/pages/authorization/authorization'
+    //                     });
+    //                   }
+    //                 }
+    //               });
+    //               return false;
+    //             } // debugger
+    //             // 初始化页面，尝试唤起年度账单
+
+    //             tryGoToNewBill();
+    //             return true;
+    //           });
+    //       }
+    //     });
+    //     console.log('fase-----');
+    //     return false;
+    //   }
+
+    //   return true;
+    // },
+
     /**
      * 判断用户授权
      */
-    handleUserAuth() {
-      if (!app.globalData.store.getters.mobile || !app.globalData.store.getters.userInfo) {
-        wxGetUserInfo().then((res) => {
+    async handleUserAuth() {
+      return new Promise((resolve, reject) => {
+        const app = getApp()
+        if (!app.globalData.store.getters.mobile || !app.globalData.store.getters.userInfo) {
+          const des = this.queryLogin();
+          resolve(des)
+          return
+        }
+        resolve(true)
+      })
+    },
+    async queryLogin() {
+      return new Promise((resolve, reject) => {
+        wxGetUserInfo().then(async res => {
           if (!res) {
-            this.setData({
-              authVisible: true
-            });
-            return false;
-          } else {
-            wxLogin()
-              .then((res) => miniappLogin(res))
-              .then(async (res) => {
-                // debugger
-                if (!res) {
-                  uni.showModal({
-                    title: '温馨提示',
-                    content: '登录后才可进行更多操作，请登录',
-                    cancelText: '暂不登录',
-                    confirmText: '立即登录',
-                    cancelColor: '#333333',
-                    confirmColor: '#3B95FA',
-                    success(res) {
-                      uni.hideLoading();
-
-                      if (res.confirm) {
-                        uni.navigateTo({
-                          url: '/pages/authorization/authorization'
-                        });
-                      }
-                    }
-                  });
-                  return false;
-                } // debugger
-                // 初始化页面，尝试唤起年度账单
-
-                tryGoToNewBill();
-                return true;
-              });
+            this.authVisible = true
+            resolve(false)
+            return
           }
-        });
-        console.log('fase-----');
-        return false;
-      }
+          const resp = await this.wxLogin()
+          resolve(resp)
+        }).catch(() => {
+          resolve(false)
+        })
+      })
 
-      return true;
+    },
+    async wxLogin() {
+      return new Promise((resolve, reject) => {
+        wxLogin()
+          .then(async res => {
+            const flag = await miniappLogin(res)
+            // console.log('----name:', getApp().globalData.store.getters.mobile)
+            // console.log('----userInfo:', getApp().globalData.store.getters.userInfo)
+            return flag
+          })
+          .then((res) => {
+            console.log('----name1:', res)
+            if (!res) {
+              uni.showModal({
+                title: '温馨提示',
+                content: '登录后才可进行更多操作，请登录',
+                cancelText: '暂不登录',
+                confirmText: '立即登录',
+                cancelColor: '#333333',
+                confirmColor: '#3B95FA',
+                success(res) {
+                  uni.hideLoading();
+                  if (res.confirm) {
+                    uni.navigateTo({
+                      url: '/pages/authorization/authorization'
+                    });
+                  }
+                }
+              })
+            }
+            resolve(res)
+          }).catch(() => {
+            resolve(false)
+          })
+      })
     },
 
     jumpByStaffCode(staffCode) {
@@ -1075,86 +1134,125 @@ export default {
           });
         },
         // 扫共享面单账号处理
-        sheetsharecode: () => {
-          if (!this.handleUserAuth()) {
-            return;
-          } // 添加共享电子面单账号
-          if (!this.wxUser) {
-            uni.showModal({
-              title: '温馨提示',
-              content: `您还没有授权获取微信名称和头像`,
-              showCancel: false,
-              confirmText: '去授权',
-              confirmColor: '#3B95FA',
-              success: (res) => {
-                if (res.confirm) {
-                  uni.getUserProfile({
-                    desc: '获取用户昵称和头像', // 声明获取用户个人信息后的用途，后续会展示在弹窗中，请谨慎填写
-                    success: (resUser) => {
-                      console.log(resUser)
-                      that.wxUser = resUser.userInfo
-                      uni.setStorageSync('shareUserInfo', resUser
-                        .userInfo)
-                      addShareAccount({
-                        shareSheetUseDto: JSON
-                          .stringify({
-                            sheetCode: obj.id,
-                            useUserId: app
-                              .globalData
-                              .store.getters
-                              .userId
-                              .toString(),
-                            useNickName: that
-                              .wxUser
-                              .nickName,
-                            usePhotoUrl: that
-                              .wxUser
-                              .avatarUrl
-                          })
-                      }).then((resStatus) => {
-                        if (resStatus.status) {
-                          uni.showToast({
-                            title: '分享面单绑定成功！',
-                            icon: 'none',
-                            mask: true
-                          });
-                        } else {
-                          uni.showToast({
-                            title: resStatus
-                              .message,
-                            icon: 'none',
-                            mask: true
-                          });
-                        }
-                      });
-                    },
-                    fail: (resUser) => {
-                      uni.showToast({
-                        title: '分享面单绑定失败！',
-                        icon: 'none',
-                        mask: true
-                      });
-                      console.log(resUser)
-                    }
-                  })
+        sheetsharecode: async () => {
+          const desp = await this.handleUserAuth()
+          if (desp) {
+            // 添加共享电子面单账号
+            if (!this.wxUser) {
+              uni.showModal({
+                title: '温馨提示',
+                content: `您还没有授权获取微信名称和头像`,
+                showCancel: false,
+                confirmText: '去授权',
+                confirmColor: '#3B95FA',
+                success: (res) => {
+                  if (res.confirm) {
+                    uni.getUserProfile({
+                      desc: '获取用户昵称和头像', // 声明获取用户个人信息后的用途，后续会展示在弹窗中，请谨慎填写
+                      success: (resUser) => {
+                        console.log(resUser)
+                        that.wxUser = resUser.userInfo
+                        uni.setStorageSync('shareUserInfo', resUser
+                          .userInfo)
+                        addShareAccount({
+                          shareSheetUseDto: JSON
+                            .stringify({
+                              sheetCode: obj.id,
+                              useUserId: app
+                                .globalData
+                                .store.getters
+                                .userId
+                                .toString(),
+                              useNickName: that
+                                .wxUser
+                                .nickName,
+                              usePhotoUrl: that
+                                .wxUser
+                                .avatarUrl
+                            })
+                        }).then((resStatus) => {
+                          if (resStatus.status) {
+                            uni.showToast({
+                              title: '分享面单绑定成功！',
+                              icon: 'none',
+                              mask: true
+                            });
+                          } else {
+                            uni.showToast({
+                              title: resStatus
+                                .message,
+                              icon: 'none',
+                              mask: true
+                            });
+                          }
+                        });
+                      },
+                      fail: (resUser) => {
+                        uni.showToast({
+                          title: '分享面单绑定失败！',
+                          icon: 'none',
+                          mask: true
+                        });
+                        console.log(resUser)
+                      }
+                    })
+                  }
                 }
-              }
-            });
-          } else {
-            addShareAccount({
-              shareSheetUseDto: JSON.stringify({
-                qrCodeId: obj.id,
-                useUserId: app.globalData.store.getters.userId.toString(),
-                useNickName: that.wxUser.nickName,
-                usePhotoUrl: that.wxUser.avatarUrl
+              });
+            } else {
+              addShareAccount({
+                shareSheetUseDto: JSON.stringify({
+                  qrCodeId: obj.id,
+                  useUserId: app.globalData.store.getters.userId.toString(),
+                  useNickName: that.wxUser.nickName,
+                  usePhotoUrl: that.wxUser.avatarUrl
+                })
+              }).then((res) => {
+                if (res.status) {
+                  uni.showToast({
+                    title: '分享面单绑定成功！',
+                    icon: 'none',
+                    mask: true
+                  });
+                } else {
+                  uni.showToast({
+                    title: res.message,
+                    icon: 'none',
+                    mask: true
+                  });
+                }
+              });
+            }
+          }
+
+        },
+        // 代理管理分享处理
+        2: async () => {
+          const desp = await this.handleUserAuth()
+          if (desp) {
+            miniVerifyAgentIsExist({
+              agentRequest: JSON.stringify({
+                code: obj.code,
+                type: 2
               })
             }).then((res) => {
               if (res.status) {
-                uni.showToast({
-                  title: '分享面单绑定成功！',
-                  icon: 'none',
-                  mask: true
-                });
+                // res.result.status 0: 终止合作， 1: 合作中
+                if (res.result.status === 2) {
+                  let QRInfo = JSON.stringify({
+                    code: obj.code,
+                    type: 2,
+                    supplierInfoVo: res.result.supplierInfoVo
+                  });
+                  uni.navigateTo({
+                    url: `/pagesPackage/agentModel/invitationAgent/invitationAgent?QRInfo=${QRInfo}`
+                  });
+                } else {
+                  const supplierItem = JSON.stringify(res.result);
+                  uni.navigateTo({
+                    url: `/pagesPackage/agentModel/supplierDetail/supplierDetail?supplierItem=${supplierItem}`
+                  });
+                }
               } else {
                 uni.showToast({
                   title: res.message,
@@ -1165,44 +1263,6 @@ export default {
             });
           }
 
-        },
-        // 代理管理分享处理
-        2: () => {
-          if (!this.handleUserAuth()) {
-            return;
-          }
-
-          miniVerifyAgentIsExist({
-            agentRequest: JSON.stringify({
-              code: obj.code,
-              type: 2
-            })
-          }).then((res) => {
-            if (res.status) {
-              // res.result.status 0: 终止合作， 1: 合作中
-              if (res.result.status === 2) {
-                let QRInfo = JSON.stringify({
-                  code: obj.code,
-                  type: 2,
-                  supplierInfoVo: res.result.supplierInfoVo
-                });
-                uni.navigateTo({
-                  url: `/pagesPackage/agentModel/invitationAgent/invitationAgent?QRInfo=${QRInfo}`
-                });
-              } else {
-                const supplierItem = JSON.stringify(res.result);
-                uni.navigateTo({
-                  url: `/pagesPackage/agentModel/supplierDetail/supplierDetail?supplierItem=${supplierItem}`
-                });
-              }
-            } else {
-              uni.showToast({
-                title: res.message,
-                icon: 'none',
-                mask: true
-              });
-            }
-          });
         }
       };
       if (newScene.length === 1) {
