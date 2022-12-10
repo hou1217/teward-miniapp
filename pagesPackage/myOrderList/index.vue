@@ -45,13 +45,6 @@
         <zto-list-empty emptyText="暂无记录"></zto-list-empty>
       </view>
     </mescroll-uni>
-    <!-- <view class="page-empty-loading"
-          v-if="isLoading">
-      <zto-empty-image imgSrc="https://fscdn.zto.com/fs21/M02/40/E4/CgRRhGIcNj6APe6FAAMM2J3DqlE429.gif"
-                       text="加载中"
-                       notFixed=true>
-      </zto-empty-image>
-    </view> -->
     <!--#ifdef MP-WEIXIN -->
     <!-- 授权弹窗 -->
     <van-popup :show="authVisible"

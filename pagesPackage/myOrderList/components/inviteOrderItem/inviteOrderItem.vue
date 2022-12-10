@@ -3,7 +3,7 @@
     <view class="name"
           @tap.stop="orderDetail(item)">
       <view class="topView">
-        <view class="createTime">提交时间：<span v-if="item.createTime">{{ item.createTime | dateFormatter('MM-DD HH:mm:ss') }}</span></view>
+        <view class="createTime">提交时间：<span v-if="item.createTime">{{ item.createTime}}</span></view>
         <view class="head"
               v-if="index===0">
           来自
