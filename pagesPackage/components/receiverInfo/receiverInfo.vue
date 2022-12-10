@@ -3,7 +3,8 @@
     <view class="con-count"
           v-if="receiverLength>1">
       <view class="con-count-left">共{{receiverLength}}个收件人</view>
-      <view class="con-count-right">地址簿</view>
+      <view class="con-count-right"
+            @tap="onClickAddressBook">地址簿</view>
       <!-- <image class="line"
              src="/static/images/icon_jiantou2.png"></image> -->
     </view>

@@ -90,12 +90,12 @@ export default {
       })
     },
     again() {
-      uni.navigateBack({
-        delta: 1
-      })
+      uni.navigateTo({
+        url: '/pagesPackage/invitationPlaceOrder/index'
+      });
     },
     myOrder() {
-      const url = `${this.$urls.MY_ORDER_LIST}?from=${this.options.from}`
+      const url = `${this.$urls.MY_ORDER_LIST}?from=invite`
       console.log('--url:', url)
       uni.navigateTo({
         url

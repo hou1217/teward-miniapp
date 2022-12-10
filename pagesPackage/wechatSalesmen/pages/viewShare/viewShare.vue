@@ -442,6 +442,10 @@ export default {
         });
         return;
       }
+      uni.showLoading({
+        title: '加载中...',
+        mask: true
+      })
       let orders = this.receive.map((item) => {
         return {
           buyerName: item.name,
@@ -479,14 +483,22 @@ export default {
         buyerOpenId: dto.getUserDto.openid,
         shevlesCode: that.shevlesCode,
       };
-      const res = await bbkAddOrder(param);
-      console.log('12313', res);
+
 
       try {
+        const res = await bbkAddOrder(param);
+        console.log('12313', res);
+        uni.hideLoading()
         if (res.status) {
           uni.redirectTo({
             url: `/pagesPackage/wechatSalesmen/pages/orderSuccess/orderSuccess?from=invite&orderLines=${encodeURIComponent(JSON.stringify(res.result.inviteOrders))}&shevles=${encodeURIComponent(JSON.stringify(that.shevlesCode))}`
           });
+        } else {
+          uni.showToast({
+            title: res.message,
+            icon: 'none',
+            mask: true
+          })
         }
       } catch (e) {
         console.warn('下单catch：', e);

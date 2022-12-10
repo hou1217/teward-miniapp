@@ -52,6 +52,7 @@
                        notFixed=true>
       </zto-empty-image>
     </view> -->
+    <!--#ifdef MP-WEIXIN -->
     <!-- 授权弹窗 -->
     <van-popup :show="authVisible"
                custom-class="popup"
@@ -63,7 +64,16 @@
         <view class="closePopup"
               @tap="onCloseAuthPopup">x</view>
         <view class="authText">欢迎使用中通快递管家</view>
-        <button class="authWxLogin"
+        <button v-if="canIUseGetUserProfile"
+                class="authWxLogin"
+                @tap="getUserProfile"
+                lang="zh_CN">
+          <image src="/static/images/wxIco.png"
+                 class="wxIco"></image>
+          <view>微信授权</view>
+        </button>
+        <button v-else
+                class="authWxLogin"
                 open-type="getUserInfo"
                 @getuserinfo="getUserInfo"
                 lang="zh_CN">
@@ -73,6 +83,7 @@
         </button>
       </view>
     </van-popup>
+    <!-- #endif -->
   </view>
 </template>
 
@@ -82,12 +93,17 @@ const app = getApp()
 import vanPopup from '../../components/popup/index';
 import inviteOrderItem from './components/inviteOrderItem/inviteOrderItem'
 import { debounce } from '@/utils/util'
-import { login, wxGetUserInfo, miniappLogin, wxLogin, bbkOrderList, sendCodeOrderList } from '@/utils/service';
+import { bbkOrderList, sendCodeOrderList } from '@/utils/service';
+import { commonMixin } from '@/utils/mixins/commonMixin'
+
 export default {
   components: {
     vanPopup,
     inviteOrderItem
   },
+  mixins: [
+    commonMixin
+  ],
   data() {
     return {
       pageName: 'myOrderList',
@@ -148,11 +164,13 @@ export default {
       // 暂存需要删除的对象
       deleteItem: {},
       isLoading: true,
-      authVisible: false,
+
     }
   },
   onLoad(options) {
+    options.from = options && options.from ? options.from : 'invite'
     this.options = options
+    console.log('----00----', options)
     if (options && Object.keys(options).indexOf('tabIndex') > -1) {
       this.currentIndex = Number(options.tabIndex)
     }
@@ -160,13 +178,12 @@ export default {
     uni.hideShareMenu()
   },
   async onShow() {
-    const isLogin = await this.handleUserAuth()
+    const isLogin = await this.queryHandleUserAuth()
     if (!isLogin) {
       return
     } else {
       this.titleClick(this.currentIndex)
     }
-
   },
   computed: {
   },
@@ -320,93 +337,7 @@ export default {
     emptyclick() {
 
     },
-    /**
-     * 关闭授权弹窗
-     */
-    onCloseAuthPopup() {
-      this.authVisible = false
-    },
-    /** 微信授权获取用户信息后的处理
-     *
-     * @param {Object} e
-     */
-    getUserInfo(e) {
-      let that = this;
 
-      if (e.detail.errMsg == 'getUserInfo:fail auth deny') {
-        console.log('用户拒绝授权');
-        return;
-      }
-
-      login().then(() => {
-      });
-      this.onCloseAuthPopup();
-    },
-    /**
-     * 判断用户授权
-     */
-    async handleUserAuth() {
-      return new Promise((resolve, reject) => {
-        const app = getApp()
-        if (!app.globalData.store.getters.mobile || !app.globalData.store.getters.userInfo) {
-          const des = this.queryLogin();
-          resolve(des)
-          return
-        }
-        resolve(true)
-      })
-    },
-    async queryLogin() {
-      return new Promise((resolve, reject) => {
-        wxGetUserInfo().then(async res => {
-          if (!res) {
-            this.authVisible = true
-            resolve(false)
-            return
-          }
-          const resp = await this.wxLogin()
-          resolve(resp)
-        }).catch(() => {
-          resolve(false)
-        })
-      })
-
-    },
-    async wxLogin() {
-      return new Promise((resolve, reject) => {
-        wxLogin()
-          .then(async res => {
-            const flag = await miniappLogin(res)
-            // console.log('----name:', getApp().globalData.store.getters.mobile)
-            // console.log('----userInfo:', getApp().globalData.store.getters.userInfo)
-            return flag
-          })
-          .then((res) => {
-            console.log('----name1:', res)
-            if (!res) {
-              uni.showModal({
-                title: '温馨提示',
-                content: '登录后才可进行更多操作，请登录',
-                cancelText: '暂不登录',
-                confirmText: '立即登录',
-                cancelColor: '#333333',
-                confirmColor: '#3B95FA',
-                success(res) {
-                  uni.hideLoading();
-                  if (res.confirm) {
-                    uni.navigateTo({
-                      url: '/pages/authorization/authorization'
-                    });
-                  }
-                }
-              })
-            }
-            resolve(res)
-          }).catch(() => {
-            resolve(false)
-          })
-      })
-    },
     orderDetail(item) {
       uni.navigateTo({
         url: `${this.$urls.INVITE_ORDER_DEATIL}?from=${this.options.from ? this.options.from : ''}&&orderCode=${item.tid ? item.tid : ''}&billCode=${item.billCode ? item.billCode : ''}`
