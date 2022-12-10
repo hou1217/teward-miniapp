@@ -5,7 +5,7 @@
                     :titleBarInfo="titleBarInfo"
                     :title="null"
                     :titleIcon="titleIcon"
-                    backgroundColor="#0078FF"
+                    backgroundColor="transparent"
                     :backgroundUrl="homeBgUrl"></zto-custom-top>
     <view class="home-wrap"
           :style="{height: `calc(100vh - ${titleBarInfo.totalBarHeight}rpx)`, top: `${titleBarInfo.totalBarHeight}rpx`}">
