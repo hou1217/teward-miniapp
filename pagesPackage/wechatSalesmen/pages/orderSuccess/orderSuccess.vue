@@ -42,6 +42,10 @@
 
 <script>
 import { formatDate } from '../../../../utils/util.js';
+import {
+  searchShevles
+} from '@/utils/service'
+const app = getApp()
 export default {
   data() {
     return {
@@ -90,9 +94,18 @@ export default {
       })
     },
     again() {
-      uni.navigateTo({
-        url: '/pagesPackage/invitationPlaceOrder/index'
-      });
+      // uni.navigateTo({
+      //   url: '/pagesPackage/invitationPlaceOrder/index'
+      // });
+      searchShevles({
+        shevlesCode: this.shevles
+      }).then((res) => {
+        app.globalData.putPreloadData('share', Promise.resolve(res));
+        app.globalData.query = {};
+        uni.redirectTo({
+          url: `/pagesPackage/wechatSalesmen/pages/viewShare/viewShare?shevlesCode=${this.shevles}`
+        });
+      })
     },
     myOrder() {
       const url = `${this.$urls.MY_ORDER_LIST}?from=invite`
