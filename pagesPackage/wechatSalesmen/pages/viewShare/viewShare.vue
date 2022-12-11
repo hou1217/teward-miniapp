@@ -458,21 +458,18 @@ export default {
           buyerMessage: item.remark,
         }
       })
-
+      // console.log('---list:', that.list)
       for (let i = 0; i < that.list.length; i++) {
         const temp = that.list[i]
-
-        if (temp.num !== 0) {
-          array.push({
-            productId: temp.productId,
-            productName: temp.productName,
-            status: 1,
-            productDescription: temp.productDescription,
-            price: temp.productPrice,
-            quantity: temp.num,
-            productImage: temp.productImage
-          });
-        }
+        array.push({
+          productId: temp.productId,
+          productName: temp.productName,
+          status: 1,
+          productDescription: temp.productDescription,
+          price: temp.productPrice,
+          quantity: 1,
+          productImage: temp.productImage
+        });
       }
 
       const param = {
