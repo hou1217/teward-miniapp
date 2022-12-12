@@ -60,7 +60,7 @@ export default {
   margin: 0 auto;
   margin-top: 20rpx;
   background: #ffffff;
-  border-radius: 24px;
+  border-radius: 24rpx;
   .excusive-title {
     padding-left: 28rpx;
     height: 34rpx;

@@ -11,6 +11,11 @@
                class="list-item-img"
                :src="item.imageUrl"></image>
         <text class="list-item-title">{{item.title}}</text>
+        <image v-if="item.right"
+               mode="widthFix"
+               class="list-item-dot"
+               :src="item.rightTips"></image>
+
       </view>
     </view>
   </view>
@@ -83,12 +88,14 @@ export default {
     display: flex;
     flex-direction: row;
     justify-content: space-around;
-    align-items: center;
+    // align-items: center;
+    padding-top: 34rpx;
   }
   .list-item {
     display: flex;
     flex-direction: column;
     align-items: center;
+    position: relative;
     .list-item-img {
       width: 104rpx;
       height: 94rpx;
@@ -101,6 +108,14 @@ export default {
       color: #01112e;
       line-height: 40rpx;
       margin-top: 16rpx;
+    }
+    .list-item-dot {
+      position: absolute;
+      width: 70rpx;
+      height: 37rpx;
+      z-index: 20;
+      top: -5rpx;
+      right: -49rpx;
     }
   }
 }

@@ -157,7 +157,7 @@ export const quickList = {
     url: '/pagesPackage/newOrder/newOrder',
     imageUrl: '/static/pages/images/jijian.png',
     right: true,
-    rightTips: '可批量',
+    rightTips: 'https://fscdn.zto.com/fs8/M02/FB/82/CgRRcWOWj32AQcrtAAAMF_XEBqY825.png',
     eventId: 'home_quick_send'
   },
   inviteOrders: {

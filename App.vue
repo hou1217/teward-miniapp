@@ -232,7 +232,13 @@ export default {
 <style lang="scss">
 @import "scss/send.scss";
 page {
-  background: #f5f5f5;
+  // background: #f5f5f5;
+  position: relative;
+  width: 100%;
+  height: 100%;
+  background: #f3f3f3;
+  font-size: 30rpx;
+  color: #666;
 }
 switch:disabled {
   border-color: #d1d1d1 !important;
@@ -333,7 +339,7 @@ switch:disabled {
 
 button[type="primary"] {
   color: #fff;
-  background-color: #0f92f4;
+  background-color: #0659ee;
 }
 
 button[type="_primary"] {
@@ -342,8 +348,8 @@ button[type="_primary"] {
 }
 
 button[type="__primary"] {
-  color: #0f92f4;
-  border: 1px solid #0f92f4;
+  color: #0659ee;
+  border: 1px solid #0659ee;
   background-color: #fff;
 }
 

@@ -104,7 +104,7 @@ export default {
   &-text {
     height: 100%;
     line-height: 70rpx;
-    font-weight: 500;
+    font-weight: 400;
     flex: 1;
     color: #333333;
     font-size: 26rpx;

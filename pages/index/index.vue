@@ -72,12 +72,9 @@
       </view>
       <!-- 滚动广告位 -->
       <view class="funcItemsContainer"
-            indicator-color="rgba(255, 255, 255, 0.4)"
-            v-if="swiper.length > 0"
-            indicator-active-color="#ffffff">
+            v-if="swiper.length > 0">
         <swiper class="swiper"
                 @change="bannerChanged"
-                indicator-dots
                 :autoplay="autoplay"
                 circular>
           <swiper-item v-for="(item, index) in swiper"
@@ -90,6 +87,17 @@
             </view>
           </swiper-item>
         </swiper>
+
+        <!--重置小圆点的样式  -->
+        <view class="dots"
+              v-if="swiper.length > 1">
+          <block v-for="(item,index) in swiper"
+                 :key="index">
+            <view class="dot"
+                  :class="{'dot-active': index == curBanner}"></view>
+          </block>
+        </view>
+        <!--重置小圆点的样式 end -->
       </view>
       <excusive :excusiveList="excusiveList"
                 title="专属售后"
@@ -276,6 +284,7 @@ export default {
       quickList,
       skinFlag: '',
       isWitch: true,
+      curBanner: 0
     }
   },
   computed: {
@@ -748,6 +757,7 @@ export default {
      * Banner图改变
      */
     bannerChanged(e) {
+      this.curBanner = e.target.current // 获取当前轮播图片的下标, 可以给当前指示点加样式
       let item = this.swiper[e.detail.current];
       this.reportAdEvent(item, 'exposure');
     },

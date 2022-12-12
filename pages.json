@@ -22,13 +22,17 @@
     {
       "path": "pages/printing/printing",
       "style": {
-        "navigationBarTitleText": "待打印"
+        "navigationBarTitleText": "待打印",
+        "navigationBarBackgroundColor": "#0659EE",
+        "navigationBarTextStyle": "white"
       }
     },
     {
       "path": "pages/printed/printed",
       "style": {
-        "navigationBarTitleText": "已打印"
+        "navigationBarTitleText": "已打印",
+        "navigationBarBackgroundColor": "#0659EE",
+        "navigationBarTextStyle": "white"
       }
     },
     {
@@ -93,7 +97,9 @@
     {
       "path": "pages/authorization/authorization",
       "style": {
-        "enablePullDownRefresh": false
+        "enablePullDownRefresh": false,
+        "navigationBarBackgroundColor": "#fff",
+        "navigationBarTextStyle": "black"
       }
     },
     {
@@ -297,8 +303,8 @@
         "selectedIconPath": "static/images/tabNow4.png"
       }
     ],
-    "color": "#999",
-    "selectedColor": "#3b95fa",
+    "color": "#666666",
+    "selectedColor": "#0659EE",
     "borderStyle": "white",
     "backgroundColor": "#fff"
   },
@@ -521,6 +527,8 @@
           "path": "queryOrderNum/queryOrderNum",
           "style": {
             "navigationBarTitleText": "快递单号查询",
+            "navigationBarBackgroundColor": "#0659EE",
+            "navigationBarTextStyle": "white",
             "enablePullDownRefresh": false
           }
         },
