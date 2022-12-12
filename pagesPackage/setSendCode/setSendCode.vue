@@ -596,7 +596,7 @@ page{
 	display: flex;
 	justify-content: space-between;
 	align-items: center;
-	padding-bottom: 40rpx;
+	padding-bottom: 36rpx;
 	margin: 0 auto;
 }
 .ststetext{
