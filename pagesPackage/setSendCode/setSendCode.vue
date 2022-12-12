@@ -28,7 +28,7 @@
 										<text class="ststetext">寄件码状态</text>
 										<view class="switchstate">
 											<view class="blank" @tap="asyncChangeState"></view>
-											<text class="statetext" :class="{'stateactive':codeSendState}">{{codeSendState?'开始接单':'暂停接单'}}</text>
+											<text class="statetext" :class="{'stateactive':codeSendState}">{{codeSendState?'接单中':'暂停接单'}}</text>
 											<switch class="switchclass" :checked="codeSendState" color="#0659EE" disabled></switch>
 										</view>
 									</view>
@@ -56,7 +56,7 @@
 
 <script>
 import canvasdrawer from '@/components/canvasdrawer/canvasdrawer';
-import { getSendingCodeByUser, generateSendingCode, base64src, getSendingCodeInfo, setBuriedPoint, sendCodeStatus } from '../../utils/service';
+import { getSendingCodeByUser, generateSendingCode, base64src, getSendingCodeForSet, setBuriedPoint, sendCodeStatus } from '../../utils/service';
 const app = getApp();
 const helpUrl =
     'https://mp.weixin.qq.com/s?__biz=MzI4NTkzODEzMQ==&mid=2247484056&idx=2&sn=1b170ca2b9e7298ea0a9dcaf7b88398b&chksm=ebe5da24dc9253325ab774f0fd26f240c33ea030da107b928da5e3b4536f72a9fe7c2f8bc0f4&token=274227264&lang=zh_CN#rd';
@@ -115,13 +115,13 @@ export default {
 		}
         if (!firstSetSendCode) {
             uni.showModal({
-                title: '提示',
+                title: '',
                 content: '暂未设置寄件信息，他人扫码后可以自己填写寄件信息',
                 showCancel: true,
                 cancelText: '暂不设置',
                 cancelColor: '#666666',
                 confirmText: '立即设置',
-                confirmColor: '#333333',
+                confirmColor: '#0659ee',
 
                 success(res) {
                     uni.setStorage({
@@ -402,7 +402,7 @@ export default {
             uni.hideLoading();
 
             if (sendCodeId && sendCodeId !== 'null' && sendCodeId !== 'undefined') {
-                this.getSendingCodeInfo(sendCodeId);
+                this.getSendingCodeForSet(sendCodeId);
             }
         },
 
@@ -410,8 +410,8 @@ export default {
          * 获取寄件码信息
          * @param sendCodeId
          */
-        getSendingCodeInfo(sendCodeId) {
-            getSendingCodeInfo({
+        getSendingCodeForSet(sendCodeId) {
+            getSendingCodeForSet({
                  encryptId: `${sendCodeId}`
             })
                 .then((res) => {

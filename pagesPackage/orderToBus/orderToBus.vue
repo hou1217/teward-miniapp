@@ -415,7 +415,7 @@ export default {
 		getSendingCodeInfo(sendingCodeId) {
 			const self = this;
 			getSendingCodeInfo({
-				encryptId: `${sendingCodeId}`
+				request: JSON.stringify({encryptId: `${sendingCodeId}`})
 			})
 				.then(res => {
 					console.log('136行', res);
@@ -535,11 +535,9 @@ export default {
 };
 </script>
 <style lang="scss">
-/*.container{*/
-/*  display: flex;*/
-/*  justify-content: center;*/
-/*  align-items: center;*/
-/*}*/
+.container{
+	padding-bottom: 120rpx;
+}
 .orderToBusTitle {
 	box-sizing: border-box;
 	width: 750rpx;

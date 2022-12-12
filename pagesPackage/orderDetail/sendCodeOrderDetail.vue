@@ -53,7 +53,7 @@
 		<view class="applyname">
 			<view class="applytext">邀请人：{{localOrderDetail.buyerNickName}}</view>
 			<view class="applytext">备注：{{localOrderDetail.remark || '无'}}</view>
-			<view class="applytext">提交时间：{{localOrderDetail.orderDate | dateFormatter('MM-DD HH:mm:ss')}}</view>
+			<view class="applytext">提交时间：{{localOrderDetail.orderDate | dateFormatter('YYYY-MM-DD HH:mm:ss')}}</view>
 		</view>
 	</view>
 </template>

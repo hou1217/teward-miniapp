@@ -3,7 +3,7 @@ import { dto } from '@/utils/userDto.js'
 import { systemExpresses } from '../service/data'
 const { zcat } = require('./zcat.uni.min.js')
 const CONTENT_TYPE = 'application/x-www-form-urlencoded; charset=UTF-8'
-export const ENV = 'test'
+export const ENV = 'test2'
 const baseUrl = {
   dev: 'https://kdgjxcx.gw-dev.ztosys.com',
   // test: 'https://kdgj2.test.ztosys.com',
@@ -1535,9 +1535,22 @@ export const generateSendingCode = params => {
  * @returns {*|Promise<unknown>|Promise|null}
  */
 
-export const getSendingCodeInfo = params => {
+export const getSendingCodeForSet = params => {
   return invokeAuthenticate(
     `${baseUrl}/getSendingCodeForSet`,
+    { data: params },
+    '1'
+  )
+}
+/**
+ * 根据寄件码id查询寄件详细寄件信息
+ * @param params
+ * @returns {*|Promise<unknown>|Promise|null}
+ */
+
+export const getSendingCodeInfo = params => {
+  return invokeAuthenticate(
+    `${baseUrl}/getSendingCodeInfo`,
     { data: params },
     '1'
   )
