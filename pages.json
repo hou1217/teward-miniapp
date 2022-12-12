@@ -234,7 +234,7 @@
 			"path": "pages/submitResult/index",
 			"style": {}
 		},
-		
+
 		{
 			"path": "pages/agreement-price/index",
 			"style": {
@@ -278,8 +278,17 @@
 			"style": {
 				"navigationBarTitleText": "账单管理"
 			}
-		}
-	],
+		},
+		{
+            "path" : "pages/realNameAuth/realNameAuth",
+            "style" :
+            {
+                "navigationBarTitleText": "实名认证",
+                "enablePullDownRefresh": false
+            }
+
+        }
+    ],
 	"tabBar": {
 		"list": [
 			{
@@ -470,7 +479,7 @@
 					"enablePullDownRefresh": false
 				}
 			},
-			
+
 			{
 				"path": "fixReceive/index",
 				"style": {
