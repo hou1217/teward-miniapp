@@ -3,7 +3,7 @@ import { dto } from '@/utils/userDto.js'
 import { systemExpresses } from '../service/data'
 const { zcat } = require('./zcat.uni.min.js')
 const CONTENT_TYPE = 'application/x-www-form-urlencoded; charset=UTF-8'
-export const ENV = 'test2'
+export const ENV = 'test'
 const baseUrl = {
   dev: 'https://kdgjxcx.gw-dev.ztosys.com',
   // test: 'https://kdgj2.test.ztosys.com',
@@ -1537,7 +1537,7 @@ export const generateSendingCode = params => {
 
 export const getSendingCodeInfo = params => {
   return invokeAuthenticate(
-    `${baseUrl}/getSendingCodeInfo`,
+    `${baseUrl}/getSendingCodeForSet`,
     { data: params },
     '1'
   )
@@ -1578,6 +1578,20 @@ export const bbkOrderDetail = params => {
     '1'
   )
 }
+
+/**
+ * 订单详情-邀请下单、寄件码 订单详情,脱敏和解脱敏
+ * @param params
+ */
+
+export const phoneDesensitization = params => {
+  return invokeAuthenticate(
+    `${baseUrl}/phoneDesensitization`,
+    { data: params },
+    '1'
+  )
+}
+
 /**
  * 订单详情-寄件码订单
  * @param params

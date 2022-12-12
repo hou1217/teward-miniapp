@@ -158,14 +158,13 @@
 		 */
 		onLoad: function(options) {
 			console.log(app.globalData.store.getters)
-			console.log(window)
 		},
 		/**
 		 * 生命周期函数--监听页面初次渲染完成
 		 */
 		onReady: function() {
 			this.setData({
-				needLogin: !app.globalData.store.getters.userInfo ? true : app.globalData.store.getters
+				needLogin: !app.globalData.store.getters.mobile ? true : app.globalData.store.getters
 					.mobile ? false : true
 			});
 		},
@@ -176,6 +175,7 @@
 			const list = [...menuList]
 			this.menuList = list
 			this.wxUser = uni.getStorageSync('shareUserInfo')
+			console.log('this.wxUser', this.wxUser)
 			this.onShowClone3389();
 		},
 		methods: {

@@ -23,7 +23,8 @@
 						<view class="ordername">
 							<text class="receivename">{{localOrderDetail.sendMan}}</text>
 							<text class="receivephone">{{localOrderDetail.sendMobile}}</text>
-							<image class="eyeicon" src="https://fscdn.zto.com/fs8/M00/5F/EE/CgRRcWOGxHSAAFmiAAAGvo-gYvs067.png" mode="widthFix"></image>
+							<view class="eyeicon eyeon" v-if="localOrderDetail.sendMobile.includes('****')" @click="onPhoneDesensitization(2,1)"></view>
+							<view class="eyeicon eyeoff" v-else @click="onPhoneDesensitization(1,1)"></view>
 							<image class="expresscopy" @tap.stop.prevent="copyValue(localOrderDetail.sendMobile)" src="https://fscdn.zto.com/fs8/M04/00/38/CgRRcWOOrfGACElgAAADtjpMwGQ610.png" mode="widthFix"></image>
 						</view>
 						<view class="recieveadress">
@@ -37,7 +38,8 @@
 						<view class="ordername">
 							<text class="receivename">{{localOrderDetail.recMan}}</text>
 							<text class="receivephone">{{localOrderDetail.recMobile}}</text>
-							<image class="eyeicon" src="https://fscdn.zto.com/fs8/M00/5F/EE/CgRRcWOGxHSAAFmiAAAGvo-gYvs067.png" mode="widthFix"></image>
+							<view class="eyeicon eyeon" v-if="localOrderDetail.recMobile.includes('****')" @click="onPhoneDesensitization(2,2)"></view>
+							<view class="eyeicon eyeoff" v-else @click="onPhoneDesensitization(1,2)"></view>
 							<image class="expresscopy"  @tap.stop.prevent="copyValue(localOrderDetail.recMobile)" src="https://fscdn.zto.com/fs8/M04/00/38/CgRRcWOOrfGACElgAAADtjpMwGQ610.png" mode="widthFix"></image>
 						</view>
 						<view class="recieveadress">
@@ -96,6 +98,9 @@
 				uni.navigateTo({
 					url: `/pagesPackage/orderWay/index?billCode=${billCode}&expressNo=${expressNo}&phone=${recMobile}`
 				})
+			},
+			onPhoneDesensitization(operateType, phoneType){
+				this.$emit('phoneDesensitization',{apiType:2, operateType, phoneType})
 			}
 		}
 	}
@@ -208,7 +213,16 @@
 						}
 						.eyeicon{
 							width: 26rpx;
+							height: 26rpx;
 							margin-right: 12rpx;
+						}
+						.eyeon{
+							background: url('https://fscdn.zto.com/fs8/M00/5F/EE/CgRRcWOGxHSAAFmiAAAGvo-gYvs067.png') no-repeat;
+							background-size: 100% 100%;
+						}
+						.eyeoff{
+							background: url('https://fscdn.zto.com/fs8/M03/3D/A8/CgRUnWOWkCCAP-sCAAAF2Pr_uoM882.png') no-repeat;
+							background-size: 100% 100%;
 						}
 						.expresscopy{
 							width: 24rpx;
