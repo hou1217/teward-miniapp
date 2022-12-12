@@ -156,7 +156,10 @@
 		/**
 		 * 生命周期函数--监听页面加载
 		 */
-		onLoad: function(options) {},
+		onLoad: function(options) {
+			console.log(app.globalData.store.getters)
+			console.log(window)
+		},
 		/**
 		 * 生命周期函数--监听页面初次渲染完成
 		 */
@@ -498,7 +501,7 @@
 	}
 	.tools-view {
 		position: relative;
-		top: -120rpx;
+		top: -150rpx;
 	}
 	.header {
 		height: 551rpx;
@@ -508,7 +511,7 @@
 		.go-real-name {
 			padding: 20rpx;
 			position: relative;
-			top: 316rpx;
+			top: 286rpx;
 			.go-real-name-bkg {
 				height: 82rpx;
 				background: url('https://fscdn.zto.com/fs8/M01/73/30/CgRUnWOEZLKAPnJQAACMNCV_iOk881.png') no-repeat center center;
@@ -597,7 +600,7 @@
 		align-items: flex-start;
 		justify-content: space-between;
 		color: #fff;
-		top: 190rpx;
+		top: 170rpx;
 		width: 100%;
 		padding-bottom: 16rpx;
 		.name-phone-setting {
@@ -736,8 +739,8 @@
 	}
 
 	.sub-menu-item image {
-		width: 68rpx;
-		height: 68rpx;
-		margin-bottom: 12rpx;
+		width: 64rpx;
+		height: 64rpx;
+		margin-bottom: 6rpx;
 	}
 </style>

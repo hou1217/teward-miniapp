@@ -3,7 +3,7 @@
         <view class="content">
             <view class="address" :style="logoText === '收' ? '	background-color: #FEFAF3;' : ''">
                 <view class="logo">
-					<image class="logo-image" :src="logoText === '寄' ? '/pagesPackage/static/image/newOrder/ji@2x.png' : '/pagesPackage/static/image/newOrder/shou@2x.png'"></image>
+					<image class="logo-image" :src="logoText === '寄' ? 'https://fscdn.zto.com/fs21/M03/A8/99/CgRRhGL58Y-AeyZ9AAAH96hsSzQ333.png' : '/pagesPackage/static/image/newOrder/shou@2x.png'"></image>
 				</view>
                 <view class="info" @tap.stop.prevent="onClickAddress">
                     <view class="name ellipsis-1">

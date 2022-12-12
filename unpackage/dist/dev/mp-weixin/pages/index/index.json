@@ -1,9 +1,0 @@
-{
-  "enablePullDownRefresh": false,
-  "navigationBarBackgroundColor": "#FFF",
-  "navigationBarTextStyle": "black",
-  "usingComponents": {
-    "func-item-group": "/pages/components/funcItemGroup/index",
-    "van-popup": "/components/popup/index"
-  }
-}

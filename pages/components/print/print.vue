@@ -70,11 +70,11 @@
 
 			<view class="orderItemBottom">
 				<view
-					v-if="print || (!print && !(item.plateFormID === 'miniapp' && item.platStatus === '0'))"
+					v-if="(print || (!print && !(item.plateFormID === 'miniapp' && item.platStatus === '0')))"
 					class="rec_more"
 
 				>
-					<image v-if="item.platStatus !== '0'"
+					<image v-if="item.platStatus !== '0' && item.plateFormId !== 'TaoBao'"
 					:data-ind="index"
 					:data-submit="item.platStatus === '0' || item.platStatus === '1' || item.platStatus === '88'"
 					@tap.stop.prevent="onMore" src="/static/images/more_point.png"></image>
@@ -90,7 +90,7 @@
 								item.platStatus != '1' &&
 								item.agentStatus !== 1 &&
 								item.agentStatus !== 3 &&
-								item.agentStatus !== 10
+								item.agentStatus !== 10 && item.plateFormId !== 'TaoBao'
 						"
 						@tap="showGetEface(item, index)"
 					>
@@ -98,7 +98,7 @@
 					</button>
 					<button
 						class="hobbyOperationBtn"
-						v-else-if="print && item.platStatus !== '0' && item.platStatus != '1' && item.agentStatus !== 1 && item.agentStatus !== 3 && item.agentStatus !== 10"
+						v-else-if="print && item.platStatus !== '0' && item.platStatus != '1' && item.agentStatus !== 1 && item.agentStatus !== 3 && item.agentStatus !== 10 && item.plateFormId !== 'TaoBao'"
 						:data-ind="index"
 						@tap="submitCourierPrint"
 					>
@@ -307,7 +307,7 @@
 													<view class="increment-column-tips" v-if="daofuMoney">保价与到付不能同时存在</view>
 												</view>
 											</view>
-											
+
 										</view>
 										<view class="increment-info-column" v-if="item2.serviceType === 10 ||item2.serviceType === 11 ||item2.serviceType === 0 ||item2.serviceType === 15" v-for="(item2, index2) in item.segmentInfo.serviceInfos" :key="index2">
 											<view class="increment-info-column-left">{{ item2.serviceName }}</view>
@@ -322,11 +322,11 @@
 										</view>
 									</view>
 								</view>
-						
+
 							</radio-group>
 						</view>
 					</scroll-view>
-					
+
 				</view>
 				<view class="bottom-btn-box">
 					<button v-if="getEface" class="next-button" type="primary" @tap="submitGetEface">确认</button>
@@ -374,7 +374,7 @@
 				<scroll-view scroll-y="true" style="max-height: 100vh">
 					<view class="title">
 						<text>打印确认</text>
-					
+
 						<i-icon type="close" color="#333" :size="40" class="close" @tap.native.stop.prevent="closePrintShow" />
 					</view>
 					<view class="courier-text"><text>打印机设置</text></view>
@@ -480,7 +480,7 @@
 													<view class="increment-column-tips" v-if="daofuMoney">保价与到付不能同时存在</view>
 												</view>
 											</view>
-											
+
 										</view>
 										<view class="increment-info-column" v-if="item2.serviceType === 10 ||item2.serviceType === 11 ||item2.serviceType === 0 ||item2.serviceType === 15" v-for="(item2, index2) in item.segmentInfo.serviceInfos" :key="index2">
 											<view class="increment-info-column-left">{{ item2.serviceName }}</view>
@@ -628,7 +628,7 @@ export default {
 
 			//选择查询的店铺ID
 			shopList: [],
-
+			platformId: '',
 			shopIdList: [],
 			orderIds: [],
 
@@ -936,7 +936,7 @@ export default {
 				orderList: JSON.stringify(ids)
 			})
 			if (resCheck.status) {
-				
+
 			} else {
 				uni.showModal({
 					title: '提示',
@@ -997,7 +997,7 @@ export default {
 						cancelText: '添快递员',
 						cancelColor: '#333333',
 						confirmColor: '#3B95FA',
-					
+
 						success(res) {
 							if (res.confirm) {
 								uni.navigateTo({
@@ -1037,7 +1037,7 @@ export default {
 			} else {
 				return false
 			}
-			
+
 			const orderIds = [this.lists[this.selectIndex].id];
 			const privacyList = this.privateList
 				.filter(item => {
@@ -1102,7 +1102,7 @@ export default {
 				// });
 				// const incrementList = increment.map(item => {
 				// 	return {
-						
+
 				// 	}
 				// })
 				tbSheetInfo = {
@@ -1206,7 +1206,7 @@ export default {
 						});
 						return;
 					}
-				
+
 					uni.showModal({
 						title: '提示',
 						content: res.result.errorList[0].message,
@@ -1222,7 +1222,7 @@ export default {
 						detail: ''
 					});
 				}
-				
+
 			} else {
 				if (res.message.indexOf('未实名') > -1) {
 					uni.showModal({
@@ -1264,7 +1264,7 @@ export default {
 			}
 			// this.getEface = false;
 		},
-		
+
 		clearIncrementPop() {
 			if (this.type === 'daishou') {
 				this.daishouMoney = '';
@@ -1537,7 +1537,7 @@ export default {
 				} else {
 					this.canShowFaceBtn = false
 				}
-				
+
 				// this.efaceList = [...offlineSheetInfoList, ...customerProtocolInfos, ...taoBaoSheetInfoResponse];
 				// this.courierList = [...res.result.customerProtocolInfos];
 			}
@@ -1845,7 +1845,7 @@ export default {
 			} else {
 				this.printOrder(true, index)
 			}
-			
+
 		},
 		// item直接打印
 		handlePrintOrder: async function(e) {
@@ -1854,6 +1854,7 @@ export default {
 			const ids = []
 			let agentOrder = []; // 直接打印
 			let courierOrder = []
+			let plateFormId = ''
 			if (this.printAll > 10) {
 			    uni.showModal({
 			        title: '提示',
@@ -1865,6 +1866,7 @@ export default {
 			} // 到付订单数组
 			this.checked.map((item, index) => {
 				if (item) {
+					plateFormId = this.lists[index].plateFormId
 					ids.push(this.lists[index].id)
 					express.push(this.lists[index].expressNo);
 					plate.push(this.lists[index].plateFormID);
@@ -1919,22 +1921,26 @@ export default {
 			// 	return;
 			// }
 			uni.showLoading()
-			const resCheck = await checkPrintOrderMini({
-				orderList: JSON.stringify(ids)
-			})
-			if (resCheck.status) {
-				
-			} else {
-				uni.hideLoading()
-				uni.showModal({
-					title: '提示',
-					content: resCheck.message,
-					showCancel: false,
-					cancelColor: '#333333',
-					confirmColor: '#3B95FA'
-				});
-				return;
+			let resCheck = {}
+			if (plateFormId !== 'TaoBao') {
+				resCheck = await checkPrintOrderMini({
+					orderList: JSON.stringify(ids)
+				})
+				if (resCheck.status) {
+
+				} else {
+					uni.hideLoading()
+					uni.showModal({
+						title: '提示',
+						content: resCheck.message,
+						showCancel: false,
+						cancelColor: '#333333',
+						confirmColor: '#3B95FA'
+					});
+					return;
+				}
 			}
+
 			try {
 				this.efaceList = []
 				this.daishouMoney = ''
@@ -1950,12 +1956,17 @@ export default {
 				//     shareFaceList = shareAccount.result || [];
 				// }
 				let params = {}
-				if (resCheck.result && resCheck.result.eorderType) {
-					params.eorderType = resCheck.result.eorderType
+				if (plateFormId !== 'TaoBao') {
+					if (resCheck.result && resCheck.result.eorderType) {
+						params.eorderType = resCheck.result.eorderType
+					}
+					if (resCheck.result && resCheck.result.expressNo) {
+						params.expressNo = resCheck.result.expressNo
+					}
+				} else {
+					params.platformId = plateFormId
 				}
-				if (resCheck.result && resCheck.result.expressNo) {
-					params.expressNo = resCheck.result.expressNo
-				}
+
 				const res = await getUserElectrialInfoMini({
 					callChannel: 'miniApp',
 					...params
@@ -1990,7 +2001,7 @@ export default {
 							cancelText: '添快递员',
 							cancelColor: '#333333',
 							confirmColor: '#3B95FA',
-						
+
 							success(res) {
 								if (res.confirm) {
 									uni.navigateTo({
@@ -2027,7 +2038,7 @@ export default {
 				uni.hideLoading()
 				console.warn('获取面单', e);
 			}
-			
+
 			// app.mtj.trackEvent('print_directly');
 			// const index = parseInt(e.currentTarget.dataset.ind);
 			// // const item = this.lists[index];
@@ -2356,7 +2367,7 @@ export default {
 			const res = await getUserElectrialInfoMini({
 				callChannel: 'miniApp'
 			});
-			
+
 			if (res.status) {
 				if (res.result.customerProtocolInfos.length === 0) {
 					uni.showModal({
@@ -2435,7 +2446,7 @@ export default {
 					return true;
 				}
 			} else {
-				
+
 			}
 		},
 
@@ -2491,6 +2502,7 @@ export default {
 			const param = {
 				userId: 1,
 				shopIds: JSON.stringify(this.shopId),
+				platformId: this.platformId,
 				queryParam: this.value,
 				startTime: this.beforeDate,
 				endTime: this.afterDate,
@@ -2512,6 +2524,7 @@ export default {
 					const shopIds = this.shopIdList;
 					let len = this.length;
 					array.forEach((item, i) => {
+						array[i].plateFormId = array[i].plateFormID;
 						array[i].plateFormID = that.formatOrder(array[i].plateFormID);
 						const j = shopIds.indexOf(item.shopId);
 						item.isTouchMove = false;
@@ -2578,6 +2591,7 @@ export default {
 				afterDate: value.afterDate,
 				shopId: value.shopId,
 				shopName: value.shopName,
+				platformId: value.platformId,
 				proxyStatus: value.proxyStatus
 			});
 

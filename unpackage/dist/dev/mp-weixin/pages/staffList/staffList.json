@@ -1,6 +1,0 @@
-{
-  "navigationBarTitleText": "协议快递员",
-  "usingComponents": {
-    "van-popup": "/components/popup/index"
-  }
-}

@@ -1,9 +1,0 @@
-{
-  "navigationBarTitleText": "邀请下单",
-  "enablePullDownRefresh": false,
-  "usingComponents": {
-    "canvasdrawer": "/components/canvasdrawer/canvasdrawer",
-    "i-address-card": "/components/addressCard/index",
-    "van-popup": "/components/popup/index"
-  }
-}

@@ -158,7 +158,7 @@ export default {
 		url = '/pagesPackage/orderWay/index?billCode=' + this.orderInfo.billCode + '&expressNo=' + this.orderInfo.expressNo + '&phone=' + (this.orderInfo.sendMobile || this.orderInfo.recMobile)
 	    // url = '/pages/index/index?billCode=' + this.orderInfo.billCode;
 	    return {
-	        title: '您好，您有一个新快递～',
+	        title: `运单号：${this.orderInfo.billCode}的物流信息`,
 	        path: url,
 	        imageUrl: '/static/images/icon_shareWaybill.png',
 	        success: function (res) {
@@ -167,11 +167,11 @@ export default {
 	    };
 	},
     onReady: function () {
-        
+
     },
     onLoad: function (options) {
         // 获取页面传递的订单数据
-        console.log('订单信息' + JSON.parse(decodeURIComponent(options.list)));
+        console.log('订单信息', JSON.parse(decodeURIComponent(options.list)));
 		//获得moreOperations组件
         // this.moreOperations = this.$refs.moreOperations;
         if (options.list) {
@@ -259,11 +259,12 @@ export default {
             }
 
             const list = this.list[0];
-
+			console.log('list数据：', this.list[0])
             try {
                 const res = await selectOrderInfoV2({
                     id: list.id || list.id,
-                    shopId: list.shopId
+                    shopId: list.shopId,
+					plateFormID: list.plateFormID,
                 });
 
                 if (res.status) {

@@ -1,8 +1,0 @@
-{
-  "enablePullDownRefresh": false,
-  "navigationBarTitleText": "问题件详情",
-  "usingComponents": {
-    "print-detail": "/pages/components/printDetail/printDetail",
-    "van-popup": "/components/popup/index"
-  }
-}
