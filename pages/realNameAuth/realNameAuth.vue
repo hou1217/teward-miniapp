@@ -6,7 +6,7 @@
                 <view class="group-title" :class="group.titleClasses" v-if="group.title">{{ group.title }}</view>
                 <view class="item-wrap" :class="cell.wrapClasses" v-for="(cell, cIndex) in group.cells" :key="cIndex">
 					<view class="item-inner-wrap" :class="cell.innerWrapClasses">
-						<view :class="{ 'item__label': true, 'is-required': cell.required, [cell.labelClasses]: true }">
+						<view :class="['item__label', cell.labelClasses, cell.required ? 'is-required' : '']">
 							{{ cell.label }}
 							<view class="item__label--desc" v-if="cell.desc">{{ cell.desc }}</view>
 						</view>
