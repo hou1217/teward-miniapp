@@ -24,7 +24,7 @@
                    @confirm="inputSearchEvent"
                    confirm-type="search"
                    v-model="billCode"
-                   placeholder="请输入或扫描运单号" />
+                   placeholder="请输入运单号，支持多家快递公司查件" />
             <image mode="widthFix"
                    class="scanImage"
                    @tap.stop="getOrderNumByCode"

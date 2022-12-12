@@ -578,12 +578,15 @@ page{
 	background-size: 100% 100%;
 }
 .diviceLine{
+	display: block;
 	width: 100%;
-	height: 32rpx;
-	background-image: url('https://fscdn.zto.com/fs21/M03/13/94/CgRRhGOWu4yAfSYVAAAGt1V3II4247.png');
+	height: 48rpx;
+	background-image: url('https://fscdn.zto.com/fs21/M00/1B/04/CgRRhGOW1iSAOIh5AAAICBhsTys050.png');
 	background-size: 100% 100%;
-	background-position: 50% 0;
+	background-position: 100% 100%;
 	background-repeat: no-repeat;
+	margin-top: -2rpx;
+	margin-bottom: -2rpx;
 }
 .codeSendStatewrap{
 	width: 100%;
