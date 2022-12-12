@@ -176,16 +176,17 @@ export default {
 			},
 		// 修改寄件码的状态
 		async updateCodeStatus(){
+			const that = this
 			const state = this.codeSendState ? '0' : '1'
 			const encryptId = this.sendCodeId
 			const { status } = await sendCodeStatus({status:state,encryptId})
 			if(status){
+				this.codeSendState = !this.codeSendState
 				uni.showToast({
-				    title: status === '1' ? '已打开' : '已关闭',
+				    title: that.codeSendState ? '已打开' : '已关闭',
 				    icon: 'none',
 				    mask: true
 				})
-				this.codeSendState = !this.codeSendState
 			}
 		},
 		getShareUserInfo() {
