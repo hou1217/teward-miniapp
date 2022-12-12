@@ -1,6 +1,6 @@
 <template>
 	<block>
-		<view class="container" v-if="isOnSendCode">
+		<view class="container" v-if="!isOnSendCode">
 			<view class="orderToBusTitle">
 				<!-- <view class="grayCircle"></view> -->
 				<image :src="avatarUrl" class="grayCircle" />
@@ -74,11 +74,14 @@
 				</view>
 			</view>
 
-			<view class="bottonView"><button class="imediateOrder" @tap="addSendingCodeOrder">立即下单</button></view>
+			<view class="bottonView">
+				<text class="myOrder" @click="onGoMyOrder">我的订单</text>
+				<button class="imediateOrder" :disabled="!isAddSending" @tap="addSendingCodeOrder">立即下单 （{{receive.length}}）</button>
+			</view>
 		</view>
 		
 		<!-- 没有开通接单s -->
-		<view class="emptyResult" v-if="!isOnSendCode">
+		<view class="emptyResult" v-if="isOnSendCode">
 			<image class="emptyImage" style="width: 200px; height: 200px;" src="https://fscdn.zto.com/fs21/M00/C7/3F/CgRRhWOIHDyAXSpAAADmxb6kfI8193.png"></image>
 			<view class="emptyText">商家已暂停接单，请联系商家开通</view>
 		</view>
@@ -135,6 +138,11 @@ export default {
 			wxUser: null,
 			receive:[],
 			isOnSendCode: true
+		}
+	},
+	computed: {
+		isAddSending(){
+			return this.receive.length>0
 		}
 	},
 	/**
@@ -530,6 +538,11 @@ export default {
 
 		touchmove() {
 			console.log('占位：函数 touchmove 未声明');
+		},
+		onGoMyOrder(){
+			uni.navigateTo({
+				url: '/pagesPackage/myOrderList/index?from=setcode'
+			})
 		}
 	}
 };
@@ -750,20 +763,38 @@ export default {
 }
 
 .bottonView {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
 	position: fixed;
 	bottom: 0;
 	left: 0;
-	width: 750rpx;
+	width: 100%;
 	background-color: #fff;
+	padding: 20rpx 30rpx 70rpx;
+	box-sizing: border-box;
+	z-index: 99;
 }
 
 .imediateOrder {
-	width: 690rpx;
-	height: 80rpx;
-	line-height: 80rpx;
+	width: 434rpx;
+	height: 88rpx;
+	line-height: 88rpx;
 	color: #ffffff;
-	margin: 10rpx auto;
-	background-color: #3b95fa;
+	background-color: #0659EE;
+	border-radius: 44rpx;
+}
+.myOrder{
+	display: inline-block;
+	width: 226rpx;
+	height: 88rpx;
+	line-height: 88rpx;
+	background: #FFFFFF;
+	border-radius: 44rpx;
+	border: 2rpx solid #0659EE;
+	text-align: center;
+	color: #0659EE;
+	font-size: 32rpx;
 }
 .emptyResult{
 	width: 100%;

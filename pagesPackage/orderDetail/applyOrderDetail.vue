@@ -51,15 +51,17 @@
 		</view>
 		
 		<view class="applyname">
-			<view v-if="localOrderDetail.goodInfoList && localOrderDetail.goodInfoList.length>0" class="goodsinfo">
-				<view class="goodswrap" v-for="(goods,index) in localOrderDetail.goodInfoList" :key="index">
-					<image class="goodsimg" :src="goods.picPath" mode="widthFix"></image>
-					<view class="goodstitle">
-						<view class="titlesf">{{goods.title}}</view>
-						<view class="goodsnum">X{{goods.num}}</view>
+			<view v-if="localOrderDetail.goodInfoList && localOrderDetail.goodInfoList.length>0" class="goodswraps">
+				<view class="goodsinfo" v-for="(goods,index) in localOrderDetail.goodInfoList" :key="index">
+					<view class="goodswrap">
+						<image class="goodsimg" :src="goods.picPath" mode="widthFix"></image>
+						<view class="goodstitle">
+							<view class="titlesf">{{goods.title}}</view>
+							<view class="goodsnum">X{{goods.num}}</view>
+						</view>
 					</view>
+					<view class="goodsporice">￥{{goods.payment}}</view>
 				</view>
-				<view class="goodsporice">￥{{goods.payment}}</view>
 			</view>
 			<view class="applytext">邀请人：{{localOrderDetail.buyerNickName}}</view>
 			<view class="applytext">备注：{{localOrderDetail.remark || '无'}}</view>
@@ -134,18 +136,20 @@
 			font-size: 32rpx;
 			font-weight: bold;
 			color: #333333;
-			line-height: 48px;
+			line-height: 48rpx;
 		}
 		.statuscontent{
 			width: 100%;
 			font-size: 26rpx;
 			color: #333333;
 			line-height: 34rpx;
+			margin-top: 12rpx;
 		}
 		.ordernum{
 			display: flex;
 			justify-content: flex-start;
 			align-items: center;
+			margin-top: 12rpx;
 			.expresslogo{
 				width: 32rpx;
 			}

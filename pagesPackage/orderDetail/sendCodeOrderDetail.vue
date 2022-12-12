@@ -125,18 +125,20 @@
 			font-size: 32rpx;
 			font-weight: bold;
 			color: #333333;
-			line-height: 48px;
+			line-height: 48rpx;
 		}
 		.statuscontent{
 			width: 100%;
 			font-size: 26rpx;
 			color: #333333;
 			line-height: 34rpx;
+			margin-top: 12rpx;
 		}
 		.ordernum{
 			display: flex;
 			justify-content: flex-start;
 			align-items: center;
+			margin-top: 12rpx;
 			.expresslogo{
 				width: 32rpx;
 			}
