@@ -274,6 +274,14 @@
       "style": {
         "navigationBarTitleText": "账单管理"
       }
+    },
+    {
+      "path" : "pages/realNameAuth/realNameAuth",
+      "style" :
+      {
+        "navigationBarTitleText": "实名认证",
+        "enablePullDownRefresh": false
+      }
     }
   ],
   "tabBar": {

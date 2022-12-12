@@ -130,6 +130,7 @@
             style="background: #fff; width: 200px; height: 200px" />
     <single-picker :list="shopNameList"
                    ref="singlePicker"
+				   :selectDefault="selectDefault"
                    @confirm="selectShopHandle"></single-picker>
     <!-- 分享弹窗 -->
     <van-popup :show="invitationVisible"
@@ -223,7 +224,8 @@ export default {
 
       receive: '',
       isSave: false,
-      userInfo: null
+      userInfo: null,
+	  selectDefault: 0
     };
   },
   /**
@@ -365,6 +367,7 @@ export default {
     selectShopHandle(e) {
       console.log(e)
       this.shopInfo = this.shopInfoList[e]
+	  this.selectDefault = e
     },
     // 获取店铺
     getDefaultShopList() {
@@ -372,6 +375,8 @@ export default {
         if (res.status) {
           this.shopInfoList = res.result
           this.shopNameList = res.result.map(item => item.shopName)
+		  this.selectDefault = 0
+		  this.shopInfo = this.shopInfoList[0]
           console.log('this.shopNameList', this.shopNameList)
         } else {
 

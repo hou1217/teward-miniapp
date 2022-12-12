@@ -2,34 +2,41 @@
     <block>
         <!-- pages/deployFunctions/queryOrderNum.wxml -->
         <view class="container">
+					<view class="imgboxwrap">
             <view class="imgBox">
-                <view class="codeTitle">他人扫此二维码，可以下单提交给你</view>
-								<view class="sendCodeimg">
-									<image :src="codeImg" class="dimensionCode"></image>
-								</view>
-								<view class="sendAdresswrap">
-									<view class="sendtext">寄</view>
-									<view class="setPersionMes" @tap="setSendPersonMes">
-										<text>{{
-									        detailAddress
-									            ? '寄件信息: ' + sendAddressMes.name + ' ' + sendAddressMes.province + sendAddressMes.city + sendAddressMes.district
-									            : '设置寄件人信息生成二维码'
-									    }}</text>
-											<text class="editicon"></text>
-									    
+							<view class="headertopwrap">
+									<view class="codeTitle">他人扫此二维码，可以下单提交给你</view>
+									<view class="sendCodeimg">
+										<image :src="codeImg" class="dimensionCode"></image>
+									</view>
+									<view class="sendAdresswrap">
+										<view class="sendtext">寄</view>
+										<view class="setPersionMes" @tap="setSendPersonMes">
+											<text>{{
+														detailAddress
+																? '寄件信息: ' + sendAddressMes.name + ' ' + sendAddressMes.province + sendAddressMes.city + sendAddressMes.district
+																: '设置寄件人信息生成二维码'
+												}}</text>
+												<text class="editicon"></text>
+												
+										</view>
 									</view>
 								</view>
 								<view class="diviceLine"></view>
-								<view class="codeSendState">
-									<text class="ststetext">寄件码状态</text>
-									<view class="switchstate">
-										<view class="blank" @tap="asyncChangeState"></view>
-										<text class="statetext" :class="{'stateactive':codeSendState}">{{codeSendState?'开始接单':'暂停接单'}}</text>
-										<switch :checked="codeSendState" color="#0659EE" disabled></switch>
+								<view class="codeSendStatewrap">
+									<view class="codeSendState">
+										<text class="ststetext">寄件码状态</text>
+										<view class="switchstate">
+											<view class="blank" @tap="asyncChangeState"></view>
+											<text class="statetext" :class="{'stateactive':codeSendState}">{{codeSendState?'开始接单':'暂停接单'}}</text>
+											<switch class="switchclass" :checked="codeSendState" color="#0659EE" disabled></switch>
+										</view>
 									</view>
 								</view>
             </view>
-						<switch checked style="opacity: 0;"/>
+						<view class="bottomwraps"></view>
+					</view>
+						<switch checked style="opacity: 0;zoom: 0.5;"/>
 						<view class="useHelp" @tap="toUseHelp">
 						    <text class="helpText">寄件码使用帮助</text>
 								<text class="ico"></text>
@@ -404,9 +411,7 @@ export default {
          */
         getSendingCodeInfo(sendCodeId) {
             getSendingCodeInfo({
-                request: JSON.stringify({
-                    encryptId: `${sendCodeId}`
-                })
+                 encryptId: `${sendCodeId}`
             })
                 .then((res) => {
                     console.log(res);
@@ -485,28 +490,35 @@ page{
 	width: 100%;
 	background: linear-gradient(#00A2FE 10%, #29DEDF 100%) no-repeat;
 	background-size: 100% 100%;
+	background-attachment: fixed;
 }
 /*@import "../../style/guide.css";*/
 .container {
 	width: 100%;
-	padding: 60rpx 30rpx 0;
+	padding: 60rpx 30rpx 30rpx;
 	box-sizing: border-box;
 }
+.imgboxwrap{
+	position: relative;
+}
+.headertopwrap{
+	width: 100%;
+	background: #ffffff;
+	border-radius: 20rpx 20rpx 0 0;
+	padding: 32rpx 0 16rpx;
+}
 .imgBox {
-    width: 100%;
-    background: url('https://fscdn.zto.com/fs8/M03/6E/8B/CgRRcWOHGzWAO4-tAAAuFot1jbk386.png') no-repeat;
-		background-size: 100%;
-    border-radius: 20rpx;
-		padding: 30rpx;
-		padding-bottom: 2rpx;
-		box-sizing: border-box;
+	position: relative;
+	width: 100%;
+	box-sizing: border-box;
+	z-index: 2;
 }
 .codeTitle {
 	width: 626rpx;
-	line-height: 42px;
+	line-height: 42rpx;
 	font-size: 30rpx;
 	color: #333333;
-	margin: 5rpx auto 20rpx;
+	margin: 0 auto 24rpx;
 }
 .sendCodeimg{
 	width: 626rpx;
@@ -529,6 +541,7 @@ page{
 	justify-content: flex-start;
 	align-items: center;
 	width: 626rpx;
+	margin: 0 auto;
 	margin-top: 32rpx;
 }
 .sendtext{
@@ -566,15 +579,25 @@ page{
 }
 .diviceLine{
 	width: 100%;
-	border-bottom: 2px dashed #CCCCCC;
-	margin: 38rpx 0 40rpx;
+	height: 32rpx;
+	background-image: url('https://fscdn.zto.com/fs21/M03/13/94/CgRRhGOWu4yAfSYVAAAGt1V3II4247.png');
+	background-size: 100% 100%;
+	background-position: 50% 0;
+	background-repeat: no-repeat;
+}
+.codeSendStatewrap{
+	width: 100%;
+	background-color: #ffffff;
+	border-radius: 0 0 20rpx 20rpx;
+	padding-top: 16rpx;
 }
 .codeSendState{
-	width: 100%;
+	width: 626rpx;
 	display: flex;
 	justify-content: space-between;
 	align-items: center;
-	padding-bottom: 50rpx;
+	padding-bottom: 36rpx;
+	margin: 0 auto;
 }
 .ststetext{
 	font-size: 28rpx;
@@ -595,6 +618,9 @@ page{
 }
 .stateactive{
 	color: #0659EE;
+}
+.switchclass{
+	zoom: 0.7;
 }
 .blank{
 	position: absolute;
@@ -628,7 +654,6 @@ page{
 }
 
 .useHelp {
-    margin: 0rpx 0 138rpx;
     display: flex;
     justify-content: flex-start;
     align-items: center;
@@ -649,5 +674,17 @@ page{
 .canvas-code {
     position: absolute;
     top: -10000rpx;
+}
+.bottomwraps{
+	position: absolute;
+	bottom: -16rpx;
+	left: 0;
+	width: 100%;
+	height: 136rpx;
+	background: url('https://fscdn.zto.com/fs8/M01/00/7F/CgRRcWOWq-eACg_LAAA6UFQxUHs182.png') no-repeat;
+	background-size: 100% 100%;
+	background-position: 50% 100%;
+	margin-bottom: -20rpx;
+	z-index: 0;
 }
 </style>

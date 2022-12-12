@@ -487,33 +487,6 @@ const debounce = (fn, delay) => {
   }
 }
 
-// 节流
-const throttle = (fn, threshhold) => {
-  var last
-  var timer
-  threshhold || (threshhold = 250)
-
-  // eslint-disable-next-line space-before-function-paren
-  return function () {
-    var context = this
-    var args = arguments
-
-    var now = +new Date()
-
-    if (last && now < last + threshhold) {
-      clearTimeout(timer)
-
-      // eslint-disable-next-line space-before-function-paren
-      timer = setTimeout(function () {
-        last = now
-        fn.apply(context, args)
-      }, threshhold)
-    } else {
-      last = now
-      fn.apply(context, args)
-    }
-  }
-}
 const showTip = (str, icon, duration) => {
   uni.showToast({
     title: str,

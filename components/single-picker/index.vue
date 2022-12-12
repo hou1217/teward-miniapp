@@ -45,6 +45,10 @@
 				type: String || Number,
 				default: ''
 			},
+			selectDefault: {
+				type: Number,
+				default: 0
+			}
 		},
 		data() {
 			return {
@@ -70,6 +74,9 @@
 		methods: {
 			open(data) {
 				this.recShow = true
+				if (this.selectDefault) {
+					this.selectColumn = [this.selectDefault]
+				}
 			},
 			sureEvent() {
 				this.$emit('confirm', this.selectColumn[0])
