@@ -794,7 +794,7 @@ view {
 }
 .content {
     width: 710rpx;
-    border-radius: 16rpx;
+    border-radius: 24rpx;
     background: #fff;
     /* box-shadow: 0 2rpx 10px rgba(0, 0, 0, 0.1); */
     border: 1rpx solid rgba(0, 0, 0, 0.1);
