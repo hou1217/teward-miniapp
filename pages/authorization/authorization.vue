@@ -2,7 +2,7 @@
   <view class="con">
     <view class="container">
       <view class="authIcoBox">
-        <image src="https://fscdn.zto.com/fs21/M03/16/40/CgRRhGOWxc2AR_thAABiyrrVmJE088.png"
+        <image src="https://fscdn.zto.com/fs8/M01/0F/F5/CgRRcWOW8jCANmBhAABiyrrVmJE255.png"
                class="authIcoImg"></image>
         <view>欢迎使用</view>
         <view>中通快递管家</view>
@@ -265,7 +265,7 @@ export default {
 
 .authIcoImg {
   width: 160rpx;
-  height: 160rpx;
+  height: 192rpx;
   margin-bottom: 10rpx;
 }
 
@@ -303,9 +303,9 @@ export default {
   align-items: center;
   justify-content: center;
   position: absolute;
-  bottom: 50rpx;
+  bottom: 85rpx;
   width: 100%;
-  font-size: 24rpx;
+  font-size: 26rpx;
 }
 
 .blueColor {

@@ -5,7 +5,7 @@
       "style": {
         "enablePullDownRefresh": false,
         "navigationBarBackgroundColor": "#FFF",
-        "navigationBarTextStyle": "#ffffff",
+        "navigationBarTextStyle": "black",
         "navigationStyle": "custom"
       }
     },
@@ -23,16 +23,14 @@
       "path": "pages/printing/printing",
       "style": {
         "navigationBarTitleText": "待打印",
-        "navigationBarBackgroundColor": "#0659EE",
-        "navigationBarTextStyle": "white"
+        "navigationBarBackgroundColor": "#0659EE"
       }
     },
     {
       "path": "pages/printed/printed",
       "style": {
         "navigationBarTitleText": "已打印",
-        "navigationBarBackgroundColor": "#0659EE",
-        "navigationBarTextStyle": "white"
+        "navigationBarBackgroundColor": "#0659EE"
       }
     },
     {
@@ -97,9 +95,7 @@
     {
       "path": "pages/authorization/authorization",
       "style": {
-        "enablePullDownRefresh": false,
-        "navigationBarBackgroundColor": "#fff",
-        "navigationBarTextStyle": "black"
+        "enablePullDownRefresh": false
       }
     },
     {
@@ -303,8 +299,8 @@
         "selectedIconPath": "static/images/tabNow4.png"
       }
     ],
-    "color": "#666666",
-    "selectedColor": "#0659EE",
+    "color": "#999",
+    "selectedColor": "#065955",
     "borderStyle": "white",
     "backgroundColor": "#fff"
   },
@@ -317,12 +313,20 @@
     "wx7ddec43d9d27276a"
   ],
   "sitemapLocation": "sitemap.json",
+  "easycom": {
+    "autoscan": true,
+    "custom": {
+      "mescroll-uni": "@/uni_modules/mescroll-uni/components/mescroll-uni/mescroll-uni.vue",
+      "mescroll-body": "@/uni_modules/mescroll-uni/components/mescroll-uni/mescroll-body.vue",
+      "zto-(.*)": "@/components/zto-$1/zto-$1.vue"
+    }
+  },
   "globalStyle": {
     "backgroundTextStyle": "dark",
     "navigationBarBackgroundColor": "#3b95fa",
     "navigationBarTitleText": "中通快递管家",
     "navigationBarTextStyle": "white",
-    "backgroundColor": "#f3f3f3",
+    "backgroundColor": "#f5f5f5",
     "enablePullDownRefresh": true,
     "onReachBottomDistance": 10,
     "rpxCalcMaxDeviceWidth": 2000
@@ -406,8 +410,7 @@
           "path": "setSendCode/setSendCode",
           "style": {
             "navigationBarTitleText": "寄件码",
-            "enablePullDownRefresh": false,
-            "navigationBarBackgroundColor": "#00A2FE"
+            "enablePullDownRefresh": false
           }
         },
         {
@@ -536,8 +539,6 @@
           "path": "queryOrderNum/queryOrderNum",
           "style": {
             "navigationBarTitleText": "快递单号查询",
-            "navigationBarBackgroundColor": "#0659EE",
-            "navigationBarTextStyle": "white",
             "enablePullDownRefresh": false
           }
         },
@@ -581,6 +582,7 @@
         {
           "path": "wechatSalesmen/pages/orderSuccess/orderSuccess",
           "style": {
+            "navigationBarTitleText": "邀请下单",
             "navigationBarBackgroundColor": "#fff",
             "navigationBarTextStyle": "black",
             "enablePullDownRefresh": false
@@ -590,6 +592,15 @@
           "path": "wechatSalesmen/pages/viewShare/viewShare",
           "style": {
             "navigationBarTitleText": "邀请下单",
+            "navigationBarBackgroundColor": "#fff",
+            "navigationBarTextStyle": "black",
+            "enablePullDownRefresh": false
+          }
+        },
+        {
+          "path": "myOrderList/index",
+          "style": {
+            "navigationBarTitleText": "我的订单",
             "navigationBarBackgroundColor": "#fff",
             "navigationBarTextStyle": "black",
             "enablePullDownRefresh": false
@@ -750,22 +761,6 @@
           "path": "center/page/connectedHelp/connectedHelp",
           "style": {
             "navigationBarTitleText": "连接帮助",
-            "enablePullDownRefresh": false
-          }
-        },
-        {
-          "path": "orderDetail/orderDetail",
-          "style": {
-            "navigationBarTitleText": "订单详情",
-            "enablePullDownRefresh": false
-          }
-        },
-        {
-          "path": "myOrderList/index",
-          "style": {
-            "navigationBarTitleText": "我的订单",
-            "navigationBarBackgroundColor": "#fff",
-            "navigationBarTextStyle": "black",
             "enablePullDownRefresh": false
           }
         }

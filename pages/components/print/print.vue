@@ -307,7 +307,7 @@
 													<view class="increment-column-tips" v-if="daofuMoney">保价与到付不能同时存在</view>
 												</view>
 											</view>
-
+											
 										</view>
 										<view class="increment-info-column" v-if="item2.serviceType === 10 ||item2.serviceType === 11 ||item2.serviceType === 0 ||item2.serviceType === 15" v-for="(item2, index2) in item.segmentInfo.serviceInfos" :key="index2">
 											<view class="increment-info-column-left">{{ item2.serviceName }}</view>
@@ -322,11 +322,11 @@
 										</view>
 									</view>
 								</view>
-
+						
 							</radio-group>
 						</view>
 					</scroll-view>
-
+					
 				</view>
 				<view class="bottom-btn-box">
 					<button v-if="getEface" class="next-button" type="primary" @tap="submitGetEface">确认</button>
@@ -374,7 +374,7 @@
 				<scroll-view scroll-y="true" style="max-height: 100vh">
 					<view class="title">
 						<text>打印确认</text>
-
+					
 						<i-icon type="close" color="#333" :size="40" class="close" @tap.native.stop.prevent="closePrintShow" />
 					</view>
 					<view class="courier-text"><text>打印机设置</text></view>
@@ -480,7 +480,7 @@
 													<view class="increment-column-tips" v-if="daofuMoney">保价与到付不能同时存在</view>
 												</view>
 											</view>
-
+											
 										</view>
 										<view class="increment-info-column" v-if="item2.serviceType === 10 ||item2.serviceType === 11 ||item2.serviceType === 0 ||item2.serviceType === 15" v-for="(item2, index2) in item.segmentInfo.serviceInfos" :key="index2">
 											<view class="increment-info-column-left">{{ item2.serviceName }}</view>
@@ -936,7 +936,7 @@ export default {
 				orderList: JSON.stringify(ids)
 			})
 			if (resCheck.status) {
-
+				
 			} else {
 				uni.showModal({
 					title: '提示',
@@ -997,7 +997,7 @@ export default {
 						cancelText: '添快递员',
 						cancelColor: '#333333',
 						confirmColor: '#3B95FA',
-
+					
 						success(res) {
 							if (res.confirm) {
 								uni.navigateTo({
@@ -1037,7 +1037,7 @@ export default {
 			} else {
 				return false
 			}
-
+			
 			const orderIds = [this.lists[this.selectIndex].id];
 			const privacyList = this.privateList
 				.filter(item => {
@@ -1102,7 +1102,7 @@ export default {
 				// });
 				// const incrementList = increment.map(item => {
 				// 	return {
-
+						
 				// 	}
 				// })
 				tbSheetInfo = {
@@ -1206,7 +1206,7 @@ export default {
 						});
 						return;
 					}
-
+				
 					uni.showModal({
 						title: '提示',
 						content: res.result.errorList[0].message,
@@ -1222,7 +1222,7 @@ export default {
 						detail: ''
 					});
 				}
-
+				
 			} else {
 				if (res.message.indexOf('未实名') > -1) {
 					uni.showModal({
@@ -1264,7 +1264,7 @@ export default {
 			}
 			// this.getEface = false;
 		},
-
+		
 		clearIncrementPop() {
 			if (this.type === 'daishou') {
 				this.daishouMoney = '';
@@ -1537,7 +1537,7 @@ export default {
 				} else {
 					this.canShowFaceBtn = false
 				}
-
+				
 				// this.efaceList = [...offlineSheetInfoList, ...customerProtocolInfos, ...taoBaoSheetInfoResponse];
 				// this.courierList = [...res.result.customerProtocolInfos];
 			}
@@ -1845,7 +1845,7 @@ export default {
 			} else {
 				this.printOrder(true, index)
 			}
-
+			
 		},
 		// item直接打印
 		handlePrintOrder: async function(e) {
@@ -1927,7 +1927,7 @@ export default {
 					orderList: JSON.stringify(ids)
 				})
 				if (resCheck.status) {
-
+					
 				} else {
 					uni.hideLoading()
 					uni.showModal({
@@ -1940,7 +1940,7 @@ export default {
 					return;
 				}
 			}
-
+			
 			try {
 				this.efaceList = []
 				this.daishouMoney = ''
@@ -1966,7 +1966,7 @@ export default {
 				} else {
 					params.platformId = plateFormId
 				}
-
+				
 				const res = await getUserElectrialInfoMini({
 					callChannel: 'miniApp',
 					...params
@@ -2001,7 +2001,7 @@ export default {
 							cancelText: '添快递员',
 							cancelColor: '#333333',
 							confirmColor: '#3B95FA',
-
+						
 							success(res) {
 								if (res.confirm) {
 									uni.navigateTo({
@@ -2038,7 +2038,7 @@ export default {
 				uni.hideLoading()
 				console.warn('获取面单', e);
 			}
-
+			
 			// app.mtj.trackEvent('print_directly');
 			// const index = parseInt(e.currentTarget.dataset.ind);
 			// // const item = this.lists[index];
@@ -2367,7 +2367,7 @@ export default {
 			const res = await getUserElectrialInfoMini({
 				callChannel: 'miniApp'
 			});
-
+			
 			if (res.status) {
 				if (res.result.customerProtocolInfos.length === 0) {
 					uni.showModal({
@@ -2446,7 +2446,7 @@ export default {
 					return true;
 				}
 			} else {
-
+				
 			}
 		},
 
@@ -3888,6 +3888,7 @@ export default {
 	font-size: 32rpx;
 	margin-right: 16rpx;
 	vertical-align: middle;
+	background-color: #0659EE;
 }
 
 .btn240::after {

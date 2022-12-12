@@ -431,6 +431,7 @@ export default {
 
 .black-sub {
     color: #666;
+	font-weight: normal;
 }
 
 .gray {

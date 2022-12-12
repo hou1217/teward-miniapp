@@ -5,6 +5,7 @@
 			<view class="user-info" @tap.stop.prevent="toUserInfo">
 				<view class="name-phone-setting">
 					<!-- 头像 -->
+					<!-- <button open-type="chooseAvatar" @bindchooseavatar="bindchooseavatar"><image mode="scaleToFill" class="avatar" :src="wxUser.avatarUrl"></image></button> -->
 					<image mode="scaleToFill" class="avatar" :src="wxUser.avatarUrl"></image>
 					<view class="name-phone">
 
@@ -36,7 +37,7 @@
 			</view>
 
 		</view>
-		<view class="tools-view">
+		<view class="tools-view" :class="!isRealName || tipsShow ? '' : 'noReal'">
 			<view class="advancedTools" v-for="(outerItem, outerIndex) in menuList" :key="outerItem.outerIndex">
 				<!-- 工具栏标题：常用工具&更多服务 -->
 			
@@ -179,6 +180,9 @@
 			this.onShowClone3389();
 		},
 		methods: {
+			bindchooseavatar(e) {
+				console.log(e)
+			},
 			closeFocus() {
 				this.focusVisiable = false
 			},
@@ -502,6 +506,9 @@
 	.tools-view {
 		position: relative;
 		top: -150rpx;
+		&.noReal {
+			top: -260rpx;
+		}
 	}
 	.header {
 		height: 551rpx;
@@ -708,14 +715,13 @@
 		background: #fff;
 		margin: 26rpx;
 		padding-bottom: 16rpx;
-		box-shadow: 0rpx 0rpx 24rpx 0rpx rgba(0, 0, 0, 0.08);
 		border-radius: 24rpx;
 	}
 
 	.title {
 		display: flex;
 		align-items: center;
-		padding: 30rpx;
+		padding: 28rpx 30rpx 30rpx 30rpx;
 		color: #01112E;
 		font-size: 32rpx;
 		font-weight: 600;
@@ -735,12 +741,12 @@
 		position: relative;
 		text-align: center;
 		width: 25%;
-		padding: 12rpx 0 16rpx;
+		padding: 12rpx 0 20rpx;
 	}
 
 	.sub-menu-item image {
 		width: 64rpx;
 		height: 64rpx;
-		margin-bottom: 6rpx;
+		margin-bottom: 12rpx;
 	}
 </style>

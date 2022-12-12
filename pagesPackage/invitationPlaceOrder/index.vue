@@ -55,8 +55,8 @@
         </view>
 
         <view class="shopNameBox">
-          <image src="/static/images/shop_name.png"
-                 class="shopNameIco"></image>
+          <!-- <image src="/static/images/shop_name.png"
+                 class="shopNameIco"></image> -->
           <input placeholder="商品名称，不超过20个字"
                  :value="shopName"
                  @input="inputFunc"
@@ -69,7 +69,7 @@
       </view>
 
       <!-- 底部‘邀请客户填写地址’项 -->
-      <button class="authWxLogin invitationBtn"
+      <button class="authWxLogin invitationBtn" :disabled="!shopInfo.shopName || !send.phone"
               @tap="handleInvitationUser">
         <image src="/static/images/wxIco.png"
                class="wxIco"></image>
@@ -985,9 +985,17 @@ export default {
   font-size: 32rpx;
   background: #00bd64;
   color: #fff;
+  opacity: 1;
   margin: 50rpx auto 80rpx;
+  border-radius: 41rpx;
+  
 }
-
+button[disabled]:not([type]) {
+	background: #00bd64;
+	opacity: 0.5;
+	
+	color: #fff;
+}
 .wxIco {
   width: 45rpx;
   height: 45rpx;
@@ -1042,14 +1050,14 @@ export default {
 .shopList {
   width: 710rpx;
   background: #fff;
-  border-radius: 10rpx;
-  margin-top: 30rpx;
+  border-radius: 24rpx;
+  margin-top: 20rpx;
   border: 1rpx solid rgba(0, 0, 0, 0.1);
 }
 
 .shopListTitle {
   display: flex;
-  padding: 20rpx 30rpx;
+  padding: 20rpx 28rpx;
   align-items: center;
   justify-content: space-between;
   border-bottom: 2rpx solid rgba(0, 0, 0, 0.1);
@@ -1063,11 +1071,11 @@ export default {
 
 .addShopBtn {
   font-size: 24rpx;
-  color: #3b95fa;
+  color: #0659EE;
 }
 
 .shopNameBox {
-  padding: 20rpx 30rpx;
+  padding: 20rpx 18rpx 20rpx 28rpx;
   height: 100rpx;
   display: flex;
   justify-content: space-between;
@@ -1122,6 +1130,6 @@ export default {
 }
 
 .invitationBtn {
-  margin-top: 100rpx;
+  margin-top: 60rpx;
 }
 </style>
