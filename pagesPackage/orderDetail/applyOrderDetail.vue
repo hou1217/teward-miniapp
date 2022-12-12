@@ -4,8 +4,8 @@
 			<view class="orderstatusname">{{localOrderDetail.statusRemark}}</view>
 			<view v-if="localOrderDetail.billCode" class="ordernum">
 				<image class="expresslogo" :src="expressLogo" mode="widthFix"></image>
-				<text class="expressnum">{{localOrderDetail.mobile}}</text>
-				<image class="expresscopy" @tap.stop.prevent="copyValue(localOrderDetail.mobile)" src="https://fscdn.zto.com/fs8/M04/00/38/CgRRcWOOrfGACElgAAADtjpMwGQ610.png" mode="widthFix"></image>
+				<text class="expressnum">{{localOrderDetail.billCode}}</text>
+				<image class="expresscopy" @tap.stop.prevent="copyValue(localOrderDetail.billCode)" src="https://fscdn.zto.com/fs8/M04/00/38/CgRRcWOOrfGACElgAAADtjpMwGQ610.png" mode="widthFix"></image>
 			</view>
 			<view class="statuscontent" v-else>
 				您的订单正在处理中…
@@ -70,7 +70,7 @@
 
 <script>
 	import { copyValue } from'../../utils/util'
-	import expressList from '@/constants/constants.js'
+	import { expressList } from '@/constants/constants.js'
 	export default {
 		props:{
 			orderDetail:{

@@ -148,9 +148,23 @@ export default {
 			console.log(e);
 		},
 		deleteHistory(index) {
-			this.historyList.splice(index, 1);
-			this.allHistoryList[this.openId] = this.historyList
-			uni.setStorageSync('historyList', this.allHistoryList);
+			const that = this
+			uni.showModal({
+					title: '',
+					cancelColor: '#999999',
+					confirmColor: '#3B95FA',
+					content: '你确定要删除本条搜索历史吗？',
+					success: function(res) {
+						if (res.confirm) {
+							that.historyList.splice(index, 1);
+							that.allHistoryList[that.openId] = that.historyList
+							uni.setStorageSync('historyList', that.allHistoryList);
+						} else if (res.cancel) {
+							console.log('用户点击取消');
+						}
+					}
+				})
+			
 		},
 		/**
 		 * 点击输入的input值
@@ -289,7 +303,7 @@ export default {
 					title: '',
 					cancelColor: '#999999',
 					confirmColor: '#3B95FA',
-					content: '是否确认清空',
+					content: '你确定要清空搜索历史吗？',
 					success: function(res) {
 						if (res.confirm) {
 							console.log('用户点击确定');
