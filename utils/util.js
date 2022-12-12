@@ -559,7 +559,6 @@ module.exports = {
   reportEvent,
   getMobileType, // 获取手机系统（ios, android）
   debounce,
-  throttle,
   showTip,
   copyInfo,
   concatAddress
