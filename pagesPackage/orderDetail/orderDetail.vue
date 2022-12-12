@@ -1,13 +1,13 @@
 <template>
 	<view class="orderDetailinner">
-		<ApplyOrderDetail v-if="isShowinvite" :orderDetail="orderDetail"/>
-		<SendCodeOrderDetail v-if="isShowsetcode" :orderDetail="orderDetail"/>
+		<ApplyOrderDetail v-if="isShowinvite" :orderDetail="orderDetail" @phoneDesensitization= "phoneDesensitization"/>
+		<SendCodeOrderDetail v-if="isShowsetcode" :orderDetail="orderDetail" @phoneDesensitization="phoneDesensitization"/>
 	</view>
 </template>
 
 <script>
 	import { copyValue } from'../../utils/util'
-	import { bbkOrderDetail, sendCodeOrderDetail } from '../../utils/service'
+	import { bbkOrderDetail, sendCodeOrderDetail, phoneDesensitization } from '../../utils/service'
 	import ApplyOrderDetail from './applyOrderDetail'
 	import SendCodeOrderDetail from './sendCodeOrderDetail'
 	
@@ -77,6 +77,19 @@
 			copyValue(value) {
 				copyValue(value);
 				console.log('占位：函数 copyValue 未声明');
+			},
+			// 信息脱敏
+			async phoneDesensitization(prams){
+				const {apiType,operateType, phoneType} = prams
+				const {status, result} = await phoneDesensitization({tid: this.orderCode, apiType, operateType, phoneType})
+				if(status) {
+					if(phoneType === 1) {
+						this.$set(this.orderDetail,'sendMobile',result)
+					} else {
+						this.$set(this.orderDetail,'recMobile',result)
+					}
+					console.log('result', result)
+				}
 			}
 		}
 	}

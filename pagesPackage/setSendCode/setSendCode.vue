@@ -404,9 +404,7 @@ export default {
          */
         getSendingCodeInfo(sendCodeId) {
             getSendingCodeInfo({
-                request: JSON.stringify({
-                    encryptId: `${sendCodeId}`
-                })
+                 encryptId: `${sendCodeId}`
             })
                 .then((res) => {
                     console.log(res);

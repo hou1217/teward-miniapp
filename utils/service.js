@@ -1537,7 +1537,7 @@ export const generateSendingCode = params => {
 
 export const getSendingCodeInfo = params => {
   return invokeAuthenticate(
-    `${baseUrl}/getSendingCodeInfo`,
+    `${baseUrl}/getSendingCodeForSet`,
     { data: params },
     '1'
   )
@@ -1578,6 +1578,20 @@ export const bbkOrderDetail = params => {
     '1'
   )
 }
+
+/**
+ * 订单详情-邀请下单、寄件码 订单详情,脱敏和解脱敏
+ * @param params
+ */
+
+export const phoneDesensitization = params => {
+  return invokeAuthenticate(
+    `${baseUrl}/phoneDesensitization`,
+    { data: params },
+    '1'
+  )
+}
+
 /**
  * 订单详情-寄件码订单
  * @param params
