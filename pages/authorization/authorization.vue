@@ -2,7 +2,7 @@
   <view class="con">
     <view class="container">
       <view class="authIcoBox">
-        <image src="/static/images/auth_ico.png"
+        <image src="https://fscdn.zto.com/fs21/M03/16/40/CgRRhGOWxc2AR_thAABiyrrVmJE088.png"
                class="authIcoImg"></image>
         <view>欢迎使用</view>
         <view>中通快递管家</view>

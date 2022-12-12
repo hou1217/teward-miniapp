@@ -6,7 +6,7 @@
         <view class="submitSuccessPrompt">赶快分享物流给朋友吧！</view>
       </view>
       <view class="order_submit_head2">
-        <image src="/static/images/print_success.png"></image>
+        <image src="https://fscdn.zto.com/fs21/M03/16/5E/CgRRhGOWxjaAZ6yVAAAOYdi24Vk090.png"></image>
       </view>
     </view>
     <scroll-view class="scroll-view"
