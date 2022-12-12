@@ -232,13 +232,7 @@ export default {
 <style lang="scss">
 @import "scss/send.scss";
 page {
-  // background: #f5f5f5;
-  position: relative;
-  width: 100%;
-  height: 100%;
   background: #f3f3f3;
-  font-size: 30rpx;
-  color: #666;
 }
 switch:disabled {
   border-color: #d1d1d1 !important;
