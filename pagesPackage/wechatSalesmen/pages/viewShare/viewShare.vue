@@ -100,7 +100,7 @@ export default {
     return {
       name: 'viewShare',
       pageName: 'viewShare',
-      avatar: '/static/pages/images/avator.jpg',
+      avatar: 'https://fscdn.zto.com/fs21/M01/17/62/CgRRhGOWydiAfP_iAAAPuOEyCr0967.jpg',
       autoHeight: true,
       shevlesCode: '',
       isEmpty: true,
