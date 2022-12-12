@@ -25,8 +25,8 @@
 							<template v-else-if="cell.type === `${CRE_TYPES.PERSONAL.key}-files`">
 								<view class="cer_img_content">
 									<view class="cer_img">
-										<image class="cer_img__bg" src="/static/pages/images/sfz_tx.png"></image>
-										<image class="cer_img__fg" src="/static/pages/images/zxj.png"></image>
+										<image class="cer_img__bg" src="/pagesPackage/static/image/sfz_tx.png"></image>
+										<image class="cer_img__fg" src="/pagesPackage/static/image/zxj.png"></image>
 									</view>
 									<view class="tips">身份证
 										<text class="tips-name">人面像</text>
@@ -34,8 +34,8 @@
 								</view>
 								<view class="cer_img_content">
 									<view class="cer_img">
-										<image class="cer_img__bg" src="/static/pages/images/sfz_gh.png"></image>
-										<image class="cer_img__fg" src="/static/pages/images/zxj.png"></image>
+										<image class="cer_img__bg" src="/pagesPackage/static/image/sfz_gh.png"></image>
+										<image class="cer_img__fg" src="/pagesPackage/static/image/zxj.png"></image>
 									</view>
 									<view class="tips">身份证
 										<text class="tips-name">国徽面</text>
@@ -47,9 +47,9 @@
 									<view class="business_license_img_content">
 										<view class="business_license_img">
 											<image class="business_license_img__bg"
-												   src="/static/pages/images/yyzz.png"></image>
+												   src="/pagesPackage/static/image/yyzz.png"></image>
 											<image class="business_license_img__fg"
-												   src="/static/pages/images/zxj.png"></image>
+												   src="/pagesPackage/static/image/zxj.png"></image>
 										</view>
 									</view>
 								</view>
