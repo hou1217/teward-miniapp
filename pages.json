@@ -331,14 +331,13 @@
     {
       "root": "pagesPackage",
       "pages": [
-		  {
-		    "path" : "realNameAuth/realNameAuth",
-		    "style" :
-		    {
-		      "navigationBarTitleText": "实名认证",
-		      "enablePullDownRefresh": false
-		    }
-		  },
+        {
+          "path": "realNameAuth/realNameAuth",
+          "style": {
+            "navigationBarTitleText": "实名认证",
+            "enablePullDownRefresh": false
+          }
+        },
         {
           "path": "sendBack/index",
           "style": {
@@ -465,7 +464,9 @@
         {
           "path": "orderToBus/page/submitSuccess/submitSuccess",
           "style": {
-            "navigationBarTitleText": "订单详情",
+            "navigationBarTitleText": "寄件码下单",
+            "navigationBarBackgroundColor": "#fff",
+            "navigationBarTextStyle": "black",
             "enablePullDownRefresh": false
           }
         },
@@ -579,7 +580,11 @@
         },
         {
           "path": "wechatSalesmen/pages/orderSuccess/orderSuccess",
-          "style": {}
+          "style": {
+            "navigationBarBackgroundColor": "#fff",
+            "navigationBarTextStyle": "black",
+            "enablePullDownRefresh": false
+          }
         },
         {
           "path": "wechatSalesmen/pages/viewShare/viewShare",
