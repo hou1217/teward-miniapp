@@ -3,7 +3,7 @@
         v-if="isWitch"
         :style="{top : from === 'home'? `${titleBarInfo.totalBarHeight+10}rpx` : '10rpx'}">
     <view class="arrow"></view>
-    <image src="https://fscdn.zto.com/fs21/M02/C5/5D/CgRRhWORztuAKvuGAAAHZQrRmvI757.png"
+    <image src="https://fscdn.zto.com/fs21/M00/46/B4/CgRRhGOYI7iAIlgtAAAHX0hlxuM442.png"
            class="join-icon"></image>
     <view class="join-my-text">添加到“我的小程序”</view>
     <view class="join-close"
