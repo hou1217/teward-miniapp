@@ -482,15 +482,15 @@
             "enablePullDownRefresh": false
           }
         },
-				{
-				  "path": "orderDetail/orderDetail",
-				  "style": {
-				    "navigationBarTitleText": "订单详情",
-						"navigationBarBackgroundColor": "#fff",
-						"navigationBarTextStyle": "black",
-				    "enablePullDownRefresh": false
-				  }
-				},
+        {
+          "path": "orderDetail/orderDetail",
+          "style": {
+            "navigationBarTitleText": "订单详情",
+            "navigationBarBackgroundColor": "#fff",
+            "navigationBarTextStyle": "black",
+            "enablePullDownRefresh": false
+          }
+        },
         {
           "path": "fixReceive/index",
           "style": {
@@ -550,6 +550,8 @@
           "path": "queryOrderNum/queryOrderNum",
           "style": {
             "navigationBarTitleText": "快递单号查询",
+            "navigationBarBackgroundColor": "#fff",
+            "navigationBarTextStyle": "black",
             "enablePullDownRefresh": false
           }
         },
