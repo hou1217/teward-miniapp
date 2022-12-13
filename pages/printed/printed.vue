@@ -141,7 +141,7 @@ export default {
       title: '订单轨迹',
       path: '路径',
       // 默认是当前页面，必须是以‘/’开头的完整路径
-      imgUrl: 'https://fscdn.zto.com/fs8/M01/65/A7/CgRUnWOX7fOAUDk-AAoVvl2Kyn8844.png',
+      imgUrl: 'https://fscdn.zto.com/fs21/M00/8D/21/CgRRhWOYR36ANdBgAALfPM5H5Xc441.png',
       //转发时显示的图片路径，支持网络和本地，不传则使用当前页默认截图。
       success: function (res) {
         // 转发成功之后的回调
@@ -170,9 +170,14 @@ export default {
       shareObj.path = '/pages/printed/printed'
     }
 
-    console.log('shareObj.path', shareObj.path); // 返回shareObj
+    console.log('shareObj.path', shareObj); // 返回shareObj
 
-    return shareObj;
+    // return shareObj;
+	return {
+	  title: shareObj.title,
+	  imageUrl: shareObj.imgUrl,
+	  path: shareObj.path
+	};
   },
   // /**
   //  * 用户点击右上角分享
