@@ -13,7 +13,7 @@
         <view class="copy-img"></view>
         <text style="font-size: 22rpx; color: #999">复制</text>
       </view>
-      <view class="num1">{{ orderInfo.bigpen === null ? '密文数据不影响打印' : orderInfo.bigpen }}</view>
+      <view class="num1">{{ orderInfo.bigpen === null || orderInfo.bigpen === ' ' ? '密文数据不影响打印' : orderInfo.bigpen }}</view>
       <view class="top_item">{{ orderInfo.bagPackage || '' }}</view>
       <view class="top_item1">{{ orderInfo.modifyDate ? formatDateChange(orderInfo.modifyDate) : '' }}</view>
     </view>

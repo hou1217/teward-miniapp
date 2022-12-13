@@ -608,20 +608,24 @@ export default {
         return;
       }
       if (!this.userInfo) {
-        uni.getUserProfile({
-          desc: '获取用户昵称和头像', // 声明获取用户个人信息后的用途，后续会展示在弹窗中，请谨慎填写
-          success: (res) => {
-            console.log(res)
-            this.setData({
-              userInfo: res.userInfo,
-              invitationVisible: true
-            });
-            uni.setStorageSync('shareUserInfo', res.userInfo)
-          },
-          fail: (res) => {
-            console.log(res)
-          }
-        })
+		  uni.navigateTo({
+		  	url: '/pagesPackage/center/page/nickAndPhoto/index'
+		  });
+		  return
+        // uni.getUserProfile({
+        //   desc: '获取用户昵称和头像', // 声明获取用户个人信息后的用途，后续会展示在弹窗中，请谨慎填写
+        //   success: (res) => {
+        //     console.log(res)
+        //     this.setData({
+        //       userInfo: res.userInfo,
+        //       invitationVisible: true
+        //     });
+        //     uni.setStorageSync('shareUserInfo', res.userInfo)
+        //   },
+        //   fail: (res) => {
+        //     console.log(res)
+        //   }
+        // })
       } else {
         this.setData({
           invitationVisible: true

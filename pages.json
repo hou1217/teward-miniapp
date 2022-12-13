@@ -339,6 +339,13 @@
       "root": "pagesPackage",
       "pages": [
         {
+          "path": "center/page/nickAndPhoto/index",
+          "style": {
+            "navigationBarTitleText": "填写信息",
+            "enablePullDownRefresh": false
+          }
+        },
+        {
           "path": "realNameAuth/realNameAuth",
           "style": {
             "navigationBarTitleText": "实名认证",
