@@ -1,11 +1,18 @@
 <template>
 	<view class="nick-and-photo">
 		<!-- 头像 -->
-		<button class="avatar-btn" open-type="chooseAvatar" @chooseavatar="bindchooseavatar">
-			<image mode="scaleToFill" class="avatar" :src="wxUser.avatarUrl"></image>
-		</button>
-		<input v-model="wxUser.nickName" @blur="getNick" @input="getNick" placeholder="请输入昵称" type="nickname" />
-		<view @tap="save">保存</view>
+		<view class="photo-info">
+			<button class="avatar-btn" open-type="chooseAvatar" @chooseavatar="bindchooseavatar">
+				<image mode="scaleToFill" class="avatar" :src="wxUser.avatarUrl ? wxUser.avatarUrl : 'https://fscdn.zto.com/fs21/M02/49/68/CgRRhGOYLPOAcnGPAAAN75Th1oo411.png'"></image>
+			</button>
+		</view>
+		
+		<view class="nickInput">
+			<view class="nick-text">昵称</view>
+			<input class="nick" v-model="wxUser.nickName" @blur="getNick" @input="getNick" placeholder="请输入昵称" type="nickname" />
+		</view>
+		
+		<view class="save-btn" @tap="save">保存</view>
 	</view>
 </template>
 
@@ -53,6 +60,15 @@
 </script>
 
 <style scoped lang="scss">
+	.nick-and-photo {
+		width: 100%;
+		height: 100vh;
+		background-color: #fff;
+	}
+	.photo-info {
+		padding-top: 76rpx;
+		padding-bottom: 44rpx;
+	}
 	.avatar-btn {
 		width: 100rpx;
 		height: 100rpx;
@@ -62,6 +78,33 @@
 			width: 100rpx;
 			height: 100rpx;
 			border-radius: 50%;
+		}
+	}
+	.save-btn {
+		width: 630rpx;
+		height: 88rpx;
+		line-height: 88rpx;
+		font-size: 32rpx;
+		font-weight: 500;
+		background: #0659ee;
+		border-radius: 41rpx;
+		color: #fff;
+		margin: 120rpx auto;
+	}
+	.nickInput {
+		margin: 0 20rpx;
+		padding: 36rpx 28rpx;
+		border-bottom: 1rpx solid #E6E6E6;
+		display: flex;
+		align-items: center;
+		.nick-text {
+			font-size: 28rpx;
+			font-weight: 500;
+			color: #333333;
+			padding-right: 36rpx;
+		}
+		.nick {
+			
 		}
 	}
 </style>
