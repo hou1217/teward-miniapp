@@ -49,12 +49,12 @@
 				</view>
 			</view>
 		</view>
-		
+		<view class="diviceLine"></view>
 		<view class="applyname">
 			<view v-if="localOrderDetail.goodInfoList && localOrderDetail.goodInfoList.length>0" class="goodswraps">
 				<view class="goodsinfo" v-for="(goods,index) in localOrderDetail.goodInfoList" :key="index">
 					<view class="goodswrap">
-						<image class="goodsimg" :src="goods.picPath" mode="widthFix"></image>
+						<image class="goodsimg" :src="goods.picPath?goods.picPath:'https://fscdn.zto.com/fs21/M01/6F/D4/CgRRhWOX1_KAIo3SAAAj7Stq35g783.png'" mode="widthFix"></image>
 						<view class="goodstitle">
 							<view class="titlesf">{{goods.title}}</view>
 							<view class="goodsnum">X{{goods.num}}</view>
@@ -184,9 +184,8 @@
 	.orderlist{
 		width: 100%;
 		background: #FFFFFF;
-		border-radius: 24rpx;
+		border-radius: 24rpx 24rpx 0 0;
 		padding: 36rpx 28rpx;
-		border-bottom: 1rpx dashed #cccccc;
 		box-sizing: border-box;
 		.orderone{
 			width: 100%;
@@ -262,7 +261,7 @@
 	.applyname{
 		width: 100%;
 		background: #ffffff;
-		border-radius: 24rpx;
+		border-radius: 0 0 24rpx 24rpx;
 		padding: 22rpx 28rpx;
 		box-sizing: border-box;
 		.goodsinfo{
@@ -306,6 +305,17 @@
 			margin-bottom: 16rpx;
 		}
 	}
-	
+	.diviceLine{
+		display: block;
+		width: 710rpx;
+		height: 48rpx;
+		background-image: url('https://fscdn.zto.com/fs21/M00/1B/04/CgRRhGOW1iSAOIh5AAAICBhsTys050.png');
+		background-size: 100% 100%;
+		background-position: 100% 100%;
+		background-repeat: no-repeat;
+		margin: 0 auto;
+		margin-top: -2rpx;
+		margin-bottom: -2rpx;
+	}
 }
 </style>

@@ -158,7 +158,7 @@ export default {
     onShareAppMessage() {
         return {
             title: `${this.wxUer.nickName} 邀请您下单`,
-            imageUrl: this.cardImageUrl,
+            imageUrl: 'https://fscdn.zto.com/fs8/M00/E9/0D/CgRfYWOYEpCAc-fUAAU0wXdjtMU108.png',
             path: `/pages/index/index?scene=id:${this.sendCodeId};type:${this.sendCodeType}`
         };
     },
@@ -240,24 +240,24 @@ export default {
             uni.showLoading();
             base64src(this.codeImg, (filePath) => {
                 let obj = {
-                    width: 630,
-                    height: 800,
+                    width: 750,
+                    height: 1000,
                     views: [
                         {
                             type: 'image',
-                            url: '/static/pages/images/custom/orderBg.png',
+                            url: 'https://fscdn.zto.com/fs21/M03/7E/7D/CgRRhWOYFxeALCJIAAUGoXQpyhg300.png',
                             top: 0,
                             left: 0,
-                            width: 630,
-                            height: 800
+                            width: 750,
+                            height: 1000
                         },
                         {
                             type: 'image',
                             url: filePath,
-                            top: 250,
+                            top: 320,
                             left: 75,
-                            width: 480,
-                            height: 480
+                            width: 600,
+                            height: 600
                         }
                     ]
                 };
