@@ -1,6 +1,6 @@
 <template>
 	<block>
-		<view class="container" v-if="!isOnSendCode">
+		<view class="container" v-if="isOnSendCode">
 			<view class="orderToBusTitle">
 				<!-- <view class="grayCircle"></view> -->
 				<image :src="avatarUrl" class="grayCircle" />
