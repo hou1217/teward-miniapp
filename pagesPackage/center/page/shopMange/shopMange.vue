@@ -2,8 +2,7 @@
 	<block>
 		<view class="container">
 			<view class="info">
-				<view>对接电商平台后，可在【待打印】中查看到平台订单。</view>
-				<view>注：小程序上，电商订单打印后会自动设置为发货状态。</view>
+				<view>对接电商平台后，可在【待打印】中查看到平台订单。注：小程序上，电商订单打印后会自动设置为发货状态。</view>
 			</view>
 
 			<view class="center2-content" :data-item="item" @tap="handleShop(item)" v-for="(item, index) in list"
@@ -579,9 +578,10 @@
 
 	.shopName {
 		width: 300rpx;
-		line-height: 46rpx;
+		font-weight: 500;
+		line-height: 38rpx;
 		font-size: 28rpx;
-		color: #666;
+		color: #333;
 	}
 
 	.overDate {
@@ -649,7 +649,7 @@
 		padding: 20rpx;
 		color: #666;
 		font-size: 26rpx;
-		line-height: 40rpx;
+		line-height: 33rpx;
 		background-color: #f2f4f7;
 	}
 

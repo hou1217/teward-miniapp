@@ -339,11 +339,7 @@ export default {
     }
   },
   mounted: () => {
-    // wx.getLocalIPAddress({
-    // 	success(res) {
-    // 		this.localIp = res.localip
-    // 	}
-    // })
+
   },
   methods: {
     copyOrderId(value) {

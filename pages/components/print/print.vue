@@ -817,6 +817,7 @@ export default {
 				YT: '/static/images/yt@2x.png',
 				YTO: '/static/images/yt@2x.png',
 			},
+			localIp: ''
 		};
 	},
 	mixins: [printOrder],
@@ -2493,14 +2494,20 @@ export default {
 			if (this.currentTotal >= this.total) {
 				return;
 			}
-
 			const that = this;
+			wx.getLocalIPAddress({
+				success(res) {
+					console.log('getLocalIPAddress', res)
+					that.localIp = res.localip
+				}
+			})
 			uni.showLoading({
 				title: '加载中...',
 				mask: true
 			});
 			const param = {
 				userId: 1,
+				ip: that.localIp,
 				shopIds: JSON.stringify(this.shopId),
 				platformId: this.platformId,
 				queryParam: this.value,

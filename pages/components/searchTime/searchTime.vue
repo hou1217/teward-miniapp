@@ -135,7 +135,7 @@
                                 {{ end_time ? end_time : '结束时间' }}
                             </view> -->
             </view>
-            <view v-if="shopList.length > 1 && shopVisible">
+            <view v-if="shopVisible">
               <view class="shop-header">
                 <view class="text">店铺名称</view>
                 <view class="add-shop"
@@ -557,14 +557,14 @@ export default {
         return;
       }
       console.log(this.shopVisible)
+	  const list = await getShopsData('');
+	  list.shopList.shift();
+	  list.shopIdList.shift();
+	  this.setData({
+	    shopList: list.shopList,
+	    shopIdList: list.shopIdList
+	  });
       if (this.shopList.length === 0) {
-        const list = await getShopsData('');
-        list.shopList.shift();
-        list.shopIdList.shift();
-        this.setData({
-          shopList: list.shopList,
-          shopIdList: list.shopIdList
-        });
         if (this.paltformId === 'TaoBao') {
           this.$nextTick(() => {
             this.shopList.forEach((item, i) => {
@@ -1279,6 +1279,7 @@ export default {
   }
   .shop-detail {
     padding-left: 8rpx;
+	text-align: left;
   }
 }
 .shop-header {

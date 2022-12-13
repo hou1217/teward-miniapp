@@ -98,7 +98,7 @@ export default {
             captchaCode: '',
             codeImage: '',
             captchaCodeId: '',
-            isAuditing: ''
+            isAuditing: '',
         };
     },
     /**

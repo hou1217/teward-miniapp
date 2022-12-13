@@ -221,10 +221,10 @@
 	}
 
 	.info {
-		padding: 30rpx;
+		padding: 20rpx;
 		color: #666;
 		font-size: 26rpx;
-		line-height: 40rpx;
+		line-height: 33rpx;
 		background-color: #f2f4f7;
 	}
 </style>
