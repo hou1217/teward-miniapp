@@ -254,19 +254,19 @@ export default {
                         {
                             type: 'image',
                             url: filePath,
-                            top: 320,
-                            left: 75,
-                            width: 600,
-                            height: 600
+                            top: 330,
+                            left: 95,
+                            width: 560,
+                            height: 560
                         },
 												{
 												  type: 'text',
-												  content: '扫描二维码，即可提交订单给邀请人扫描二维码，即可提交订单给邀请人',
-												  fontSize: 14,
+												  content: '扫描二维码，即可提交订单给邀请人',
+												  fontSize: 22,
 												  color: '#333333',
 												  textAlign: 'left',
-												  top:938,
-												  left: 136
+												  top: 916,
+												  left: 199
 												},
                     ]
                 };
@@ -660,6 +660,10 @@ page{
     font-size: 32rpx;
     border-radius: 44rpx;
 		color: #0659EE;
+}
+.btn::after{
+	height: 0;
+	border: 0;
 }
 .saveImage {
     background-color: #92ECF0;

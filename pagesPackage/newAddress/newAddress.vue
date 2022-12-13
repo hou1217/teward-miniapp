@@ -985,7 +985,16 @@ export default {
           }
         });
       }
-
+			// 寄件地址多选编辑
+			if (addressType === 5) {
+				let receive = lastPage.data.receive
+				const {index,...adressRest} = this.address
+				receive[index] = adressRest
+					lastPage.setData({
+							receive: receive
+					})
+			}
+			
       uni.navigateBack({
         delta: 1
       });

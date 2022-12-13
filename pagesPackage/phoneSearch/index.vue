@@ -54,7 +54,7 @@
           <view @tap="onDateChange(4)"
                 :class="dateType === 4 ? 'active' : ''">自定义</view>
         </view>
-        <view class="tips">根据当前登录手机号查询您寄出或收到的快递</view>
+        <view class="tips">根据当前登录手机号查询您的快递（仅限管家件和中通件）</view>
       </view>
       <uni-calendar ref="calendar"
                     :range="true"

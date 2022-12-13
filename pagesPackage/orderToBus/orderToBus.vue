@@ -32,7 +32,8 @@
 					<text class="opt" @tap="toReceviceAddressBook">地址簿</text>
 				</view>
 				<view class="leaveMess">
-					<input class="weui-input" type="text" placeholder-style="color: #d9d9d9" @input="bindKeyInput" placeholder="备注: 留言给对方" />
+					<text class="remark">备注</text>
+					<input class="weui-input" type="text" placeholder-style="color: #d9d9d9" @input="bindKeyInput" placeholder="留言给对方" />
 				</view>
 			</view>
 			<view class="hasreceivewrap" v-if="receive.length>0">
@@ -56,11 +57,12 @@
 								</view>
 								<view class="editwrap">
 									<view class="editicon"></view>
-									<image src="/static/pages/images/delete1.png" class="icon" @tap="onDeleteAdress(index)" />
+									<image src="https://fscdn.zto.com/fs8/M05/F3/6A/CgRfYWOYQKWAKYJ5AAAE1lNfmdw309.png" class="icon" @tap="onDeleteAdress(index)" />
 								</view>
 							</view>
 							<view class="leaveMess">
-								<input class="weui-input" v-model="item.remark" type="text" placeholder-style="color: #d9d9d9" placeholder="备注:留言给对方" />
+								<text class="remark">备注</text>
+								<input class="weui-input" v-model="item.remark" type="text" placeholder-style="color: #d9d9d9" maxlength="15" placeholder="留言给对方" />
 							</view>
 					</view>
 				</view>
@@ -72,7 +74,7 @@
 					<text class="add-receive-single-text">添加收件人</text>
 				</view>
 				<view class="add-receive-mul" @tap="toAddressAnalysis">
-					<image class="add-receive-mul-image" src="/pagesPackage/static/image/newOrder/pil@2x.png"></image>
+					<image class="add-receive-mul-image" src="https://fscdn.zto.com/fs21/M02/89/3E/CgRRhWOYO2WAaIOsAAAEIHu9lGw871.png"></image>
 					<text class="add-receive-mul-text">批量识别地址</text>
 				</view>
 			</view>
@@ -627,11 +629,13 @@ export default {
 	background-color: #fff;
 	border: 1rpx solid #e6e6e6;
 	margin: 0 auto;
-	padding: 36rpx 28rpx 32rpx;
+	padding: 36rpx 28rpx 24rpx;
 	border-radius: 24rpx;
 	box-sizing: border-box;
 }
-
+.addresslist .addressBox{
+	padding-bottom: 0;
+}
 .sendAddress {
 	display: flex;
 	justify-content: flex-start;
@@ -751,22 +755,27 @@ export default {
 	margin-top: 24rpx;
 	box-sizing: border-box;
 }
-
+.remark{
+	color: #333333;
+	font-size: 26rpx;
+}
 .rowLine {
 	width: 650rpx;
 	border-bottom: 1px solid #d9d9d9;
 }
 
 .weui-input {
-	color: #b3b3b3;
-	font-size: 28rpx;
+	width: 516rpx;
+	color: #333333;
+	font-size: 26rpx;
 	height: 48rpx;
 	line-height: 48rpx;
 	border: none;
 	outline: none;
+	margin-left: 20rpx;
 }
 .weui-input::-webkit-input-placeholder {
-	color: #d9d9d9;
+	color: #F3F3F3;
 }
 
 .bottonView {
@@ -856,9 +865,13 @@ export default {
 	border-radius: 0 0 24rpx 24rpx;
 	background: #ffffff;
 	margin: 0 auto;
+	padding-bottom: 24rpx;
 }
 .addresslist .addressBox{
 	border: 0;
+}
+.addresslist .addressBox:nth-child(1){
+	padding-top: 20rpx;
 }
 .add-receive-list {
 		margin: 20rpx;
@@ -898,7 +911,7 @@ export default {
 				padding-left: 12rpx;
 				font-size: 28rpx;
 				font-weight: 500;
-				color: #3B95FA;
+				color: #999999;
 			}
 		}
 	}
