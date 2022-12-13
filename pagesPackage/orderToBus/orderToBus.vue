@@ -15,7 +15,6 @@
 				<view class="addressMes hasMes" v-else @tap="editSendAddress">
 					<view class="name ellipsis-1"><text class="usernamed">{{sendAddress.sendName}}</text>{{ sendAddress.sendMobile }}</view>
 					<view class="ellipsis-2" style="margin-top: 14rpx">{{ sendAddress.sendProv + '-' + sendAddress.sendCity + '-' + sendAddress.sendCountry }}{{ sendAddress.sendAddress }}</view>
-					<view class="ellipsis-2">{{ sendAddress.sendAddress }}</view>
 				</view>
 				<view class="y-line"></view>
 				<text class="opt" @tap="toSendAddressBook">地址簿</text>
@@ -78,6 +77,12 @@
 					<text class="add-receive-mul-text">批量识别地址</text>
 				</view>
 			</view>
+			<view class="tips"
+			      @tap="openExplain">
+			  <image src="/pagesPackage/static/image/tishi@2x.png"
+			         class="tips-icon"></image>
+			  <span>地址识别说明和示例</span>
+			</view>
 
 			<view class="bottonView">
 				<text class="myOrder" @click="onGoMyOrder">我的订单</text>
@@ -103,16 +108,48 @@
 				</button>
 			</view>
 		</van-popup>
+		
+		<!-- 地址解析说明弹框 -->
+		<i-popup :show="explainVisible"
+		         @close="closeExplain"
+		         @touchmove.prevent="catchtouchmove"
+		         custom-class="explain-popup-root">
+		  <view class="explain-popup">
+		    <text class="title">地址识别说明和示例</text>
+		    <i-icon type="close"
+		            color="#333"
+		            :size="40"
+		            class="close"
+		            @tap.prevent="closeExplain" />
+		    <view class="explain-info">
+		      <text class="label">1</text>
+		      <text class="text">复制地址信息到系统粘贴板中</text>
+		    </view>
+		    <image src="https://fscdn.zto.com/fs1/M01/F8/64/wKhBFV3TgvWAB66RAABInz_tfzA531.png"
+		           class="address-explain" />
+		    <view class="explain-info"
+		          style="margin-bottom: 55rpx">
+		      <text class="label">2</text>
+		      <text class="text">打开中通快递管家小程序，在寄快递和新建地址时，粘贴到输入框会自动识别地址，无需再手动输入。</text>
+		    </view>
+		    <view class="explain-info">
+		      <text class="label">3</text>
+		      <text class="text">输入多个地址需要使用分号“；”隔开。</text>
+		    </view>
+		  </view>
+		</i-popup>
 	</block>
 </template>
 
 <script>
 import vanPopup from '../../components/popup/index';
+import iPopup from '@/components/popup/index';
 import { addSendingCodeOrder, getSendingCodeInfo, wxGetUserInfo, login, miniappLogin, wxLogin, setBuriedPoint} from '../../utils/service';
 const app = getApp();
 export default {
 	components: {
-		vanPopup
+		vanPopup,
+		iPopup
 	},
 	data() {
 		return {
@@ -142,7 +179,8 @@ export default {
 			authVisible: false,
 			wxUser: null,
 			receive:[],
-			isOnSendCode: true
+			isOnSendCode: true,
+			explainVisible: false
 		}
 	},
 	/**
@@ -195,6 +233,16 @@ export default {
 		uni.hideLoading();
 	},
 	methods: {
+		openExplain() {
+		  this.$nextTick(() => {
+		    this.explainVisible = true
+		  })
+		},
+		closeExplain() {
+		  this.$nextTick(() => {
+		    this.explainVisible = false
+		  })
+		},
 		//删除收件人地址
 		onDeleteAdress: function(index){
 			let receives = [...this.receive]
@@ -871,7 +919,7 @@ export default {
 	border: 0;
 }
 .addresslist .addressBox:nth-child(1){
-	padding-top: 20rpx;
+	padding-top: 15rpx;
 }
 .add-receive-list {
 		margin: 20rpx;
@@ -914,6 +962,85 @@ export default {
 				color: #999999;
 			}
 		}
+	}
+	.explain-popup-root {
+	  border-radius: 10rpx;
+	}
+	
+	.explain-popup {
+	  width: 540rpx;
+	  height: 707.8rpx;
+	  display: flex;
+	  flex-direction: column;
+	}
+	
+	.explain-popup .title {
+	  font-size: 32rpx;
+	  line-height: 32rpx;
+	  color: #333;
+	  margin-top: 39rpx;
+	  margin-bottom: 63rpx;
+	  margin-left: 127rpx;
+	  margin-right: 127rpx;
+	}
+	
+	.explain-popup .close {
+	  position: absolute;
+	  right: 26rpx;
+	  top: 24rpx;
+	}
+	
+	.explain-popup .explain-info {
+	  font-size: 28rpx;
+	  line-height: 32rpx;
+	  color: #333;
+	  display: flex;
+	  flex-direction: row;
+	}
+	
+	.explain-popup .explain-info .label {
+	  width: 36rpx;
+	  height: 36rpx;
+	  border-radius: 50%;
+	  background: #3b95fa;
+	  margin-left: 40rpx;
+	  margin-right: 20rpx;
+	  color: #fff;
+	  font-size: 22rpx;
+	  display: flex;
+	  justify-content: center;
+	  align-items: center;
+	}
+	
+	.explain-popup .explain-info .text {
+	  width: 389rpx;
+	  text-align: justify;
+	}
+	
+	.explain-popup .address-explain {
+	  width: 448rpx;
+	  height: 168rpx;
+	  margin: 30rpx 40rpx;
+	}
+	.tips {
+	  display: flex;
+	  align-items: center;
+		width: 710rpx;
+		margin: 0 auto;
+	  margin-top: 20rpx;
+	  .tips-icon {
+	    margin-right: 6rpx;
+	    width: 28rpx;
+	    height: 28rpx;
+	  }
+	  span {
+	    height: 40rpx;
+	    font-size: 26rpx;
+	    font-family: PingFangSC-Regular, PingFang SC;
+	    font-weight: 400;
+	    color: #999999;
+	    line-height: 40rpx;
+	  }
 	}
 	.diviceLine{
 		display: block;
