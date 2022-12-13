@@ -258,7 +258,16 @@ export default {
                             left: 75,
                             width: 600,
                             height: 600
-                        }
+                        },
+												{
+												  type: 'text',
+												  content: '扫描二维码，即可提交订单给邀请人扫描二维码，即可提交订单给邀请人',
+												  fontSize: 14,
+												  color: '#333333',
+												  textAlign: 'left',
+												  top:938,
+												  left: 136
+												},
                     ]
                 };
                 that.setData({

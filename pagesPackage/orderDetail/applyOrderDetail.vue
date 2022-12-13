@@ -5,7 +5,7 @@
 			<view v-if="localOrderDetail.billCode" class="ordernum">
 				<image class="expresslogo" :src="expressLogo" mode="widthFix"></image>
 				<text class="expressnum">{{localOrderDetail.billCode}}</text>
-				<image class="expresscopy" @tap.stop.prevent="copyValue(localOrderDetail.billCode)" src="https://fscdn.zto.com/fs8/M04/00/38/CgRRcWOOrfGACElgAAADtjpMwGQ610.png" mode="widthFix"></image>
+				<image class="expresscopy" @tap.stop.prevent="copyValue(localOrderDetail.billCode)" src="https://fscdn.zto.com/fs21/M01/46/5B/CgRRhGOYIn2ANx-jAAADkNNmrKY596.png" mode="widthFix"></image>
 			</view>
 			<view class="statuscontent" v-else>
 				您的订单正在处理中…
@@ -25,7 +25,7 @@
 							<text class="receivephone">{{localOrderDetail.sendMobile}}</text>
 							<view class="eyeicon eyeon" v-if="localOrderDetail.sendMobile.includes('****')" @click="onPhoneDesensitization(2,1)"></view>
 							<view class="eyeicon eyeoff" v-else @click="onPhoneDesensitization(1,1)"></view>
-							<image class="expresscopy" @tap.stop.prevent="copyValue(localOrderDetail.sendMobile)" src="https://fscdn.zto.com/fs8/M04/00/38/CgRRcWOOrfGACElgAAADtjpMwGQ610.png" mode="widthFix"></image>
+							<image class="expresscopy" @tap.stop.prevent="copyValue(localOrderDetail.sendMobile)" src="https://fscdn.zto.com/fs21/M01/46/5B/CgRRhGOYIn2ANx-jAAADkNNmrKY596.png" mode="widthFix"></image>
 						</view>
 						<view class="recieveadress">
 							{{localOrderDetail.sendProvince}}{{localOrderDetail.sendCity}}{{localOrderDetail.sendCounty}}{{localOrderDetail.sendTown || ''}}{{localOrderDetail.sendAddress}}
@@ -40,7 +40,7 @@
 							<text class="receivephone">{{localOrderDetail.recMobile}}</text>
 							<view class="eyeicon eyeon" v-if="localOrderDetail.recMobile.includes('****')" @click="onPhoneDesensitization(2,2)"></view>
 							<view class="eyeicon eyeoff" v-else @click="onPhoneDesensitization(1,2)"></view>
-							<image class="expresscopy"  @tap.stop.prevent="copyValue(localOrderDetail.recMobile)" src="https://fscdn.zto.com/fs8/M04/00/38/CgRRcWOOrfGACElgAAADtjpMwGQ610.png" mode="widthFix"></image>
+							<image class="expresscopy"  @tap.stop.prevent="copyValue(localOrderDetail.recMobile)" src="https://fscdn.zto.com/fs21/M01/46/5B/CgRRhGOYIn2ANx-jAAADkNNmrKY596.png" mode="widthFix"></image>
 						</view>
 						<view class="recieveadress">
 							{{localOrderDetail.recProvince}}{{localOrderDetail.recCity}}{{localOrderDetail.recCounty}}{{localOrderDetail.recTown || ''}}{{localOrderDetail.recAddress}}
