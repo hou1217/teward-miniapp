@@ -18,7 +18,7 @@
       <button class="authWxLogin"
               open-type="getPhoneNumber"
               @getphonenumber="getWxPhoneNumber"
-              @tap.stop.prevent="onBlurMobileDelay">
+              >
         <image src="/static/images/wxIco.png"
                class="wxIco"></image>
         <view>微信账户快速登录</view>

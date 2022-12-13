@@ -204,7 +204,7 @@
 						width: 100%;
 						.receivename{
 							font-size: 28rpx;
-							font-weight: 500;
+							font-weight: bold;
 							color: #000000;
 						}
 						.receivephone{

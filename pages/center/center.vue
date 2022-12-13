@@ -6,7 +6,10 @@
 				<view class="name-phone-setting">
 					<!-- 头像 -->
 					<!-- <button open-type="chooseAvatar" @bindchooseavatar="bindchooseavatar"><image mode="scaleToFill" class="avatar" :src="wxUser.avatarUrl"></image></button> -->
-					<image mode="scaleToFill" class="avatar" :src="wxUser.avatarUrl"></image>
+					<view class="avatar-area">
+						<image mode="scaleToFill" :class="wxUser.avatarUrl ? 'avatar' : 'avatar-null'" :src="wxUser.avatarUrl ? wxUser.avatarUrl : 'https://fscdn.zto.com/fs21/M02/49/68/CgRRhGOYLPOAcnGPAAAN75Th1oo411.png'"></image>
+					</view>
+					
 					<view class="name-phone">
 
 						<!-- 昵称 -->
@@ -149,7 +152,7 @@
 					name: ''
 				},
 				wxUser: {
-					avatarUrl: '/static/pages/images/icon_center_avatar@3x.png',
+					avatarUrl: 'https://fscdn.zto.com/fs21/M02/49/68/CgRRhGOYLPOAcnGPAAAN75Th1oo411.png',
 					nickName: '微信用户'
 				},
 			};
@@ -249,22 +252,26 @@
 					return;
 				}
 				if (!uni.getStorageSync('shareUserInfo')) {
-					uni.getUserProfile({
-						desc: '获取用户昵称和头像', // 声明获取用户个人信息后的用途，后续会展示在弹窗中，请谨慎填写
-						success: (res) => {
-							console.log(res)
-							this.setData({
-								wxUser: res.userInfo
-							});
-							uni.setStorageSync('shareUserInfo', res.userInfo)
-							uni.navigateTo({
-								url: url
-							});
-						},
-						fail: (res) => {
-							console.log(res)
-						}
-					})
+					uni.navigateTo({
+						url: '/pagesPackage/center/page/nickAndPhoto/index'
+					});
+					return
+					// uni.getUserProfile({
+					// 	desc: '获取用户昵称和头像', // 声明获取用户个人信息后的用途，后续会展示在弹窗中，请谨慎填写
+					// 	success: (res) => {
+					// 		console.log(res)
+					// 		this.setData({
+					// 			wxUser: res.userInfo
+					// 		});
+					// 		uni.setStorageSync('shareUserInfo', res.userInfo)
+					// 		uni.navigateTo({
+					// 			url: url
+					// 		});
+					// 	},
+					// 	fail: (res) => {
+					// 		console.log(res)
+					// 	}
+					// })
 				} else {
 					uni.navigateTo({
 						url: url
@@ -281,22 +288,26 @@
 					return;
 				}
 				if (!uni.getStorageSync('shareUserInfo')) {
-					uni.getUserProfile({
-						desc: '获取用户昵称和头像', // 声明获取用户个人信息后的用途，后续会展示在弹窗中，请谨慎填写
-						success: (res) => {
-							console.log(res)
-							this.setData({
-								wxUser: res.userInfo
-							});
-							uni.setStorageSync('shareUserInfo', res.userInfo)
-							uni.navigateTo({
-								url: '../userInfo/userInfo'
-							});
-						},
-						fail: (res) => {
-							console.log(res)
-						}
-					})
+					uni.navigateTo({
+						url: '/pagesPackage/center/page/nickAndPhoto/index'
+					});
+					return
+					// uni.getUserProfile({
+					// 	desc: '获取用户昵称和头像', // 声明获取用户个人信息后的用途，后续会展示在弹窗中，请谨慎填写
+					// 	success: (res) => {
+					// 		console.log(res)
+					// 		this.setData({
+					// 			wxUser: res.userInfo
+					// 		});
+					// 		uni.setStorageSync('shareUserInfo', res.userInfo)
+					// 		uni.navigateTo({
+					// 			url: '../userInfo/userInfo'
+					// 		});
+					// 	},
+					// 	fail: (res) => {
+					// 		console.log(res)
+					// 	}
+					// })
 				} else {
 					uni.navigateTo({
 						url: '../userInfo/userInfo'
@@ -607,7 +618,7 @@
 		align-items: flex-start;
 		justify-content: space-between;
 		color: #fff;
-		top: 170rpx;
+		top: 180rpx;
 		width: 100%;
 		padding-bottom: 16rpx;
 		.name-phone-setting {
@@ -627,14 +638,27 @@
 			padding-right: 38rpx;
 		}
 	}
-
+	.avatar-area {
+		width: 110rpx;
+		height: 110rpx;
+		border-radius: 50%;
+		margin: 0 20rpx 0 0;
+		background-color: #E6F1FE;
+		border: 4rpx solid #FFFFFF;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+	}
+	.avatar-null {
+		width: 58rpx;
+		height: 68rpx;
+	}
 	.avatar {
 		width: 110rpx;
 		height: 110rpx;
 		overflow: hidden;
 		border-radius: 50%;
-		margin: 0 20rpx 0 0;
-		background: #fff;
+		
 	}
 
 	.name-phone {
@@ -741,12 +765,12 @@
 		position: relative;
 		text-align: center;
 		width: 25%;
-		padding: 12rpx 0 20rpx;
+		padding-bottom: 20rpx;
 	}
 
 	.sub-menu-item image {
 		width: 64rpx;
 		height: 64rpx;
-		margin-bottom: 12rpx;
+		margin-bottom: 8rpx;
 	}
 </style>

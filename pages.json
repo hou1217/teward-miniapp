@@ -17,7 +17,10 @@
     },
     {
       "path": "pages/index/page/h5view/h5view",
-      "style": {}
+      "style": {
+				"navigationBarBackgroundColor": "#ffffff",
+				 "navigationBarTextStyle": "black"
+			}
     },
     {
       "path": "pages/printing/printing",
@@ -336,6 +339,13 @@
       "root": "pagesPackage",
       "pages": [
         {
+          "path": "center/page/nickAndPhoto/index",
+          "style": {
+            "navigationBarTitleText": "填写信息",
+            "enablePullDownRefresh": false
+          }
+        },
+        {
           "path": "realNameAuth/realNameAuth",
           "style": {
             "navigationBarTitleText": "实名认证",
@@ -410,6 +420,7 @@
           "path": "setSendCode/setSendCode",
           "style": {
             "navigationBarTitleText": "寄件码",
+						"navigationBarBackgroundColor": "#00A2FE",
             "enablePullDownRefresh": false
           }
         },
@@ -478,7 +489,9 @@
         {
           "path": "orderToBus/orderToBus",
           "style": {
-            "navigationBarTitleText": "下单给他",
+            "navigationBarTitleText": "寄件码下单",
+						"navigationBarBackgroundColor": "#fff",
+						"navigationBarTextStyle": "black",
             "enablePullDownRefresh": false
           }
         },

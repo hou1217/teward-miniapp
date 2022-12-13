@@ -9,13 +9,13 @@ export const menuList = [
 			    eventId: 'tools_face_sheet'
 			},
 			{
-			    image: '/static/pages/images/icon_center_sender@3x.png',
+			    image: 'https://fscdn.zto.com/fs8/M02/2E/FA/CgRRcWOYKQ-AQoC1AAAU526GVpQ273.png',
 			    url: '/pagesPackage/sendAddressBook/sendAddressBook',
 			    name: '寄件人地址',
 			    eventId: 'send_address'
 			},
 			{
-			    image: '/static/pages/images/icon_center_receiver@3x.png',
+			    image: 'https://fscdn.zto.com/fs21/M02/83/85/CgRRhWOYKRCAScmyAAAVeptTqb8897.png',
 			    url: '/pagesPackage/receiveAddressBook/receiveAddressBook',
 			    name: '收件人地址',
 			    eventId: 'receive_address'

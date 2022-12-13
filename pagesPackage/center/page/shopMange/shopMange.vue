@@ -593,7 +593,7 @@
 
 	.status {
 		font-size: 28rpx;
-		color: #666666;
+		color: #333333;
 		display: inline-block;
 	}
 

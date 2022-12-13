@@ -1,6 +1,6 @@
 <template>
     <block>
-        <button class="cell" open-type="getPhoneNumber" @getphonenumber="getPhoneNumber" @tap.stop.prevent="getUser">
+        <button class="cell" open-type="getPhoneNumber" @getphonenumber="getPhoneNumber">
             <text class="left fc-333 fs-30">使用微信绑定手机号</text>
             <view class="right fs-30 fc-blue">
                 <text style="margin-right: 20rpx">去授权</text>
