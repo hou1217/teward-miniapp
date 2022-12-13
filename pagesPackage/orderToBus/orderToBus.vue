@@ -1,6 +1,6 @@
 <template>
 	<block>
-		<view class="container" v-if="isOnSendCode">
+		<view class="container" v-if="!isOnSendCode">
 			<view class="orderToBusTitle">
 				<!-- <view class="grayCircle"></view> -->
 				<image :src="avatarUrl" class="grayCircle" />
@@ -8,10 +8,13 @@
 			</view>
 			<view class="sendAddress addressBox" v-if="!sendCodeAddress">
 				<view class="circleText" style="background: #3b95fa">寄</view>
-				<view class="addressMes noMes" v-if="!sendAddress.sendAddress" @tap="addSendAddress">点击输入/粘贴地址填写</view>
+				<view class="addressMes noMes" v-if="!sendAddress.sendAddress" @tap="addSendAddress">
+					<view class="adresstitle">填写寄件地址</view>
+					<view class="adressplace">点击输入/粘贴地址填写</view>
+				</view>
 				<view class="addressMes hasMes" v-else @tap="editSendAddress">
-					<view class="name ellipsis-1">{{ sendAddress.sendName + ' ' + sendAddress.sendMobile }}</view>
-					<view class="ellipsis-2" style="margin-top: 14rpx">{{ sendAddress.sendProv + '-' + sendAddress.sendCity + '-' + sendAddress.sendCountry }}</view>
+					<view class="name ellipsis-1"><text class="usernamed">{{sendAddress.sendName}}</text>{{ sendAddress.sendMobile }}</view>
+					<view class="ellipsis-2" style="margin-top: 14rpx">{{ sendAddress.sendProv + '-' + sendAddress.sendCity + '-' + sendAddress.sendCountry }}{{ sendAddress.sendAddress }}</view>
 					<view class="ellipsis-2">{{ sendAddress.sendAddress }}</view>
 				</view>
 				<view class="y-line"></view>
@@ -21,13 +24,15 @@
 			<view v-if="receive.length <= 0" class="receiveAddress addressBox">
 				<view class="orderRow">
 					<view class="circleText" style="background: #ff8a00">收</view>
-					<view class="addressMes" @tap="addReceiveAddress">点击输入/粘贴地址填写</view>
+					<view class="addressMes" @tap="addReceiveAddress">
+						<view class="adresstitle">填写收件地址</view>
+						<view class="adressplace">点击输入/粘贴地址填写</view>
+					</view>
 					<view class="y-line"></view>
 					<text class="opt" @tap="toReceviceAddressBook">地址簿</text>
 				</view>
 				<view class="leaveMess">
-					<text style="height: 44rpx; line-height: 44rpx; color: #666666; font-size: 28rpx; margin-left: 30rpx">备注</text>
-					<input class="weui-input" type="text" placeholder-style="color: #d9d9d9" @input="bindKeyInput" placeholder="留言给对方" />
+					<input class="weui-input" type="text" placeholder-style="color: #d9d9d9" @input="bindKeyInput" placeholder="备注: 留言给对方" />
 				</view>
 			</view>
 			<view class="hasreceivewrap" v-if="receive.length>0">
@@ -37,8 +42,8 @@
 						<view class="y-line"></view>
 						<text class="adressbook" @tap="toReceviceAddressBook">地址簿</text>
 					</view>
-					
 				</view>
+				<view class="diviceLine"></view>
 				<view class="addresslist">
 					<view class="receiveAddress addressBox" v-for="(item,index) in receive" :key="index">
 							<view class="orderRow">
@@ -46,9 +51,8 @@
 								<view class="addressMes hasMes" @tap="editReceiveAddress(index)">
 									<view class="name ellipsis-1"><text class="usernamed">{{item.name}}</text>{{item.phone }}</view>
 									<view class="ellipsis-2" style="margin-top: 14rpx">
-										{{ item.province + '-' + item.city + '-' + item.district }}
+										{{ item.province + '-' + item.city + '-' + item.district }}{{item.address}}
 									</view>
-									<view class="ellipsis-2">{{ item.address }}</view>
 								</view>
 								<view class="editwrap">
 									<view class="editicon"></view>
@@ -56,8 +60,7 @@
 								</view>
 							</view>
 							<view class="leaveMess">
-								<text style="height: 44rpx; line-height: 44rpx; color: #666666; font-size: 28rpx; margin-left: 30rpx">备注</text>
-								<input class="weui-input" v-model="item.remark" type="text" placeholder-style="color: #d9d9d9" placeholder="留言给对方" />
+								<input class="weui-input" v-model="item.remark" type="text" placeholder-style="color: #d9d9d9" placeholder="备注:留言给对方" />
 							</view>
 					</view>
 				</view>
@@ -544,12 +547,12 @@ export default {
 </script>
 <style lang="scss">
 .container{
-	padding-bottom: 120rpx;
+	padding-bottom: 220rpx;
 }
 .orderToBusTitle {
 	box-sizing: border-box;
 	width: 750rpx;
-	margin: 30rpx 0 28rpx;
+	margin: 20rpx 0 20rpx;
 	padding: 0 30rpx;
 	display: flex;
 	justify-content: flex-start;
@@ -613,7 +616,7 @@ export default {
 }
 
 .orderToBusTitle .title {
-	font-size: 32rpx;
+	font-size: 28rpx;
 	color: #333333;
 }
 
@@ -624,20 +627,20 @@ export default {
 	background-color: #fff;
 	border: 1rpx solid #e6e6e6;
 	margin: 0 auto;
-	padding-bottom: 20rpx;
-	margin-bottom: 20rpx;
+	padding: 36rpx 28rpx 32rpx;
 	border-radius: 24rpx;
+	box-sizing: border-box;
 }
 
 .sendAddress {
 	display: flex;
 	justify-content: flex-start;
 	align-items: center;
+	margin-bottom: 20rpx;
 }
 
 .orderRow {
-	width: 710rpx;
-	min-height: 200rpx;
+	width: 100%;
 	display: flex;
 	justify-content: flex-start;
 	align-items: center;
@@ -650,23 +653,34 @@ export default {
 	color: #ffffff;
 	font-size: 24rpx;
 	text-align: center;
-	margin-left: 30rpx;
 	line-height: 46rpx;
 }
 .addressMes {
 	width: 510rpx;
-	margin-left: 30rpx;
+	margin-left: 18rpx;
 	font-size: 30rpx;
 	color: #999999;
+}
+.adresstitle{
+	font-size: 28rpx;
+	color: #000000;
+	line-height: 38rpx;
+	margin-bottom: 10rpx;
+}
+.adressplace{
+	font-size: 26rpx;
+	font-weight: 400;
+	color: #999999;
+	line-height: 34rpx;
 }
 .y-line {
 	width: 1px;
 	height: 28rpx;
-	background-color: #d9d9d9;
+	background-color: #E6E6E6;
 }
 .opt {
 	color: #333333;
-	font-size: 24rpx;
+	font-size: 28rpx;
 	width: 130rpx;
 	height: 100%;
 	display: flex;
@@ -708,13 +722,11 @@ export default {
 .usernamed{
 	font-weight: bold;
 	color: #000000;
+	font-weight: 400;
+	margin-right: 12rpx;
 }
 .ellipsis-2 {
-	display: -webkit-box;
-	-webkit-box-orient: vertical;
-	-webkit-line-clamp: 1;
-	overflow: hidden;
-	word-break: break-all;
+	line-height: 34rpx;
 	font-size: 24rpx;
 }
 
@@ -736,6 +748,7 @@ export default {
 	border-radius: 34rpx;
 	padding: 0 30rpx;
 	margin: 0 auto;
+	margin-top: 24rpx;
 	box-sizing: border-box;
 }
 
@@ -747,7 +760,6 @@ export default {
 .weui-input {
 	color: #b3b3b3;
 	font-size: 28rpx;
-	margin-left: 30rpx;
 	height: 48rpx;
 	line-height: 48rpx;
 	border: none;
@@ -814,19 +826,17 @@ export default {
 	justify-content: space-between;
 	align-items: center;
 	width: 710rpx;
-	height: 88rpx;
 	font-size: 28rpx;
 	color: #333333;
 	margin: 0 auto;
-	border-bottom: 1rpx dashed #cccccc;
-	border-radius: 24rpx;
+	border-radius: 24rpx 24rpx 0 0;
 	background: #ffffff;
-	padding: 0 20rpx;
+	padding: 24rpx 28rpx 8rpx;
 	box-sizing: border-box;
 }
 .totalnum text {
 	display: inline-block;
-	line-height: 88rpx;
+	line-height: 38rpx;
 }
 .totalnums{
 	width: 510rpx;
@@ -839,12 +849,12 @@ export default {
 .adressbook{
 	display: inline-block;
 	padding-left: 28rpx;
+	font-size: 28rpx;
 }
 .addresslist {
 	width: 710rpx;
-	border-radius: 24rpx;
+	border-radius: 0 0 24rpx 24rpx;
 	background: #ffffff;
-	border-radius: 24rpx;
 	margin: 0 auto;
 }
 .addresslist .addressBox{
@@ -891,5 +901,17 @@ export default {
 				color: #3B95FA;
 			}
 		}
+	}
+	.diviceLine{
+		display: block;
+		width: 710rpx;
+		height: 48rpx;
+		background-image: url('https://fscdn.zto.com/fs21/M00/1B/04/CgRRhGOW1iSAOIh5AAAICBhsTys050.png');
+		background-size: 100% 100%;
+		background-position: 100% 100%;
+		background-repeat: no-repeat;
+		margin: 0 auto;
+		margin-top: -2rpx;
+		margin-bottom: -2rpx;
 	}
 </style>
