@@ -76,7 +76,7 @@
 
 			<view class="bottonView">
 				<text class="myOrder" @click="onGoMyOrder">我的订单</text>
-				<button class="imediateOrder" :disabled="!isAddSending" @tap="addSendingCodeOrder">立即下单 （{{receive.length}}）</button>
+				<button class="imediateOrder" @tap="addSendingCodeOrder">立即下单 （{{receive.length}}）</button>
 			</view>
 		</view>
 		
@@ -138,11 +138,6 @@ export default {
 			wxUser: null,
 			receive:[],
 			isOnSendCode: true
-		}
-	},
-	computed: {
-		isAddSending(){
-			return this.receive.length>0
 		}
 	},
 	/**

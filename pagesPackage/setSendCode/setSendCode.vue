@@ -421,7 +421,7 @@ export default {
 
                     if (res.status) {
                         if (res.result) {
-                            const { sendProv, sendCity, sendCountry, sendAddress, sendName, sendMobile } = { ...res.result };
+                            const { sendProv, sendCity, sendCountry, sendAddress, sendName, sendMobile, status } = { ...res.result };
 
                             if (sendAddress) {
                                 this.setData({
@@ -433,7 +433,8 @@ export default {
                                         name: sendName,
                                         phone: sendMobile
                                     },
-                                    detailAddress: `${sendProv}${sendCity}${sendCountry}${sendAddress}`
+                                    detailAddress: `${sendProv}${sendCity}${sendCountry}${sendAddress}`,
+																		codeSendState: status === 1 ? true: false
                                 });
                             }
                         }

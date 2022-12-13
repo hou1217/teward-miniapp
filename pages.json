@@ -477,6 +477,8 @@
           "path": "orderToBus/orderToBus",
           "style": {
             "navigationBarTitleText": "寄件码下单",
+						"navigationBarBackgroundColor": "#fff",
+						"navigationBarTextStyle": "black",
             "enablePullDownRefresh": false
           }
         },
