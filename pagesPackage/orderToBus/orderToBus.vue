@@ -180,16 +180,18 @@ export default {
 			wxUser: null,
 			receive:[],
 			isOnSendCode: true,
-			explainVisible: false
+			explainVisible: false,
+			sendCodeType: ''
 		}
 	},
 	/**
 	 * 生命周期函数--监听页面加载
 	 */
 	onLoad: function(options) {
-		const { sendingCodeId } = { ...options };
+		const { sendingCodeId, sendCodeType } = { ...options };
 		console.log(options);
 		this.sendingCodeId = sendingCodeId
+		this.sendCodeType = sendCodeType
 		if (sendingCodeId) {
 			this.getSendingCodeInfo(sendingCodeId);
 		}
@@ -231,6 +233,13 @@ export default {
 		
 		this.wxUser = uni.getStorageSync('shareUserInfo')
 		uni.hideLoading();
+	},
+	onShareAppMessage() {
+	    return {
+	        title: `${this.inviter} 邀请您下单`,
+	        imageUrl: 'https://fscdn.zto.com/fs8/M00/E9/0D/CgRfYWOYEpCAc-fUAAU0wXdjtMU108.png',
+	        path: `/pages/index/index?scene=id:${this.sendingCodeId};type:${this.sendCodeType}`
+	    }
 	},
 	methods: {
 		openExplain() {
