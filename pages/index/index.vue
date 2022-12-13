@@ -351,7 +351,17 @@ export default {
     this.getProperties()
   },
   onShareAppMessage() {
-
+    let title = ''
+    let path = ''
+    let imageUrl = ''
+    // title = info.title
+    // path = info.path
+    // imageUrl = info.imageUrl
+    return {
+      title,
+      path,
+      imageUrl
+    }
   },
   /**
    * 生命周期函数--监听页面隐藏

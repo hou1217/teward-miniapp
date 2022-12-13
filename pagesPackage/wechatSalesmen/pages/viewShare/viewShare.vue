@@ -180,6 +180,13 @@ export default {
     uni.removeStorageSync('shareAddr');
     uni.removeStorageSync('totalNum');
   },
+  onShareAppMessage() {
+    return {
+      title: `${this.name} 邀请您下单`,
+      imageUrl: 'https://fscdn.zto.com/fs21/M02/73/11/CgRRhWOX5qiAfoomABJjCoYhLys099.png',
+      path: `/pages/index/index?shevlesCode=${this.shevlesCode}`
+    };
+  },
   methods: {
     /**
      * 生命周期函数--监听页面显示
@@ -509,10 +516,10 @@ export default {
       if (this.wxUser) {
         this.orderFuncSure()
       } else {
-		  uni.navigateTo({
-		  	url: '/pagesPackage/center/page/nickAndPhoto/index'
-		  });
-		  return
+        uni.navigateTo({
+          url: '/pagesPackage/center/page/nickAndPhoto/index'
+        });
+        return
         // uni.getUserProfile({
         //   desc: '获取用户昵称和头像', // 声明获取用户个人信息后的用途，后续会展示在弹窗中，请谨慎填写
         //   success: (res) => {
