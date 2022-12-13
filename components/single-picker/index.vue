@@ -123,7 +123,7 @@
 		}
 		.title {
 			background-color: #ffffff;
-			padding: 37rpx;
+			padding: 30rpx;
 			text-align: center;
 			position: relative;
 			font-size: 32rpx;

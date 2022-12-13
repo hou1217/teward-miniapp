@@ -22,7 +22,7 @@
 				</view>
 				<view class="right-info">
 					<text class="black-sub">{{ f.encryptMobile($state.mobile) }}</text>
-					<i-icon type="enter" :size="30" color="#999" class="enter" />
+					<image class="right-icon" mode="aspectFit" src="https://fscdn.zto.com/fs21/M01/AC/8C/CgRRhWOGx0WAKcgwAAACZt_HDYE216.png"></image>
 				</view>
 			</view>
 			<view class="user-info-cell" @click="goLink('/pages/realName/realName')">
@@ -31,7 +31,7 @@
 				</view>
 				<view class="right-info">
 					<text :class="isRealName ? 'black-sub' : 'gray'">{{ isRealName ? '已实名' : '未实名' }}</text>
-					<i-icon type="enter" :size="30" color="#999" class="enter" />
+					<image class="right-icon" mode="aspectFit" src="https://fscdn.zto.com/fs21/M01/AC/8C/CgRRhWOGx0WAKcgwAAACZt_HDYE216.png"></image>
 				</view>
 			</view>
 			<view class="user-info-cell" @click="showShopName">
@@ -40,7 +40,7 @@
 				</view>
 				<view class="right-info">
 					<text :class="'shopName ' + (shopName ? 'black-sub' : 'gray')">{{ shopName ? shopName : '未设置' }}</text>
-					<i-icon type="enter" :size="30" color="#999" class="enter" />
+					<image class="right-icon" mode="aspectFit" src="https://fscdn.zto.com/fs21/M01/AC/8C/CgRRhWOGx0WAKcgwAAACZt_HDYE216.png"></image>
 				</view>
 			</view>
 			<view class="user-info-cell" @click="goLink('/pagesPackage/center/page/identity/identity')">
@@ -49,7 +49,7 @@
 				</view>
 				<view class="right-info">
 					<text :class="'identify ' + (identify ? 'black-sub' : 'gray')">{{ identify ? identify : '未设置' }}</text>
-					<i-icon type="enter" :size="30" color="#999" class="enter" />
+					<image class="right-icon" mode="aspectFit" src="https://fscdn.zto.com/fs21/M01/AC/8C/CgRRhWOGx0WAKcgwAAACZt_HDYE216.png"></image>
 				</view>
 			</view>
 		</view>
@@ -363,6 +363,11 @@ export default {
 .right-info {
 	display: flex;
 	align-items: center;
+	font-weight: normal;
+	.right-icon {
+		width: 44rpx;
+		height: 44rpx;
+	}
 }
 .bg {
     top: 0;
@@ -427,6 +432,7 @@ export default {
 }
 .black-main {
     color: #333;
+	font-weight: normal;
 }
 
 .black-sub {
@@ -436,6 +442,7 @@ export default {
 
 .gray {
     color: #999;
+	font-weight: normal;
 }
 
 .click:active {

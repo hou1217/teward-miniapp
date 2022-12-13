@@ -19,7 +19,7 @@
                         class="img"
                         mode="aspectFit"
                         :id="index"
-                        :src="item.image === 'null' || !item.image ? '/static/pages/images/noneImage.jpg' : item.image"
+                        :src="item.image === 'null' || !item.image ? 'https://fscdn.zto.com/fs21/M01/6F/D4/CgRRhWOX1_KAIo3SAAAj7Stq35g783.png' : item.image"
                         @tap.stop.prevent="selectFunc"
                     />
 
@@ -27,15 +27,14 @@
 
                     <view class="item-box" @tap.stop.prevent="selectFunc" :id="index">
                         <text>{{ item.description }}</text>
-                        <text class="money">￥{{ item.price }}</text>
-                    </view>
-
-                    <view class="operation">
-                        <!-- 编辑图片 -->
-                        <image class="icon" :id="index" @tap.stop.prevent="editFunc" src="/static/pages/images/edit1.png" />
-                        <view class="y-line"></view>
-                        <!-- 删除图片 -->
-                        <image class="icon" :id="index" @tap.stop.prevent="deleteFunc" src="/static/pages/images/delete1.png" />
+						<view class="operation">
+							<text class="money">￥{{ item.price }}</text>
+							<view style="display: flex;">
+								<image @tap.stop.prevent="editFunc" class="icon" mode="aspectFit" src="https://fscdn.zto.com/fs8/M02/62/4F/CgRUnWOX2zqAYiOoAAAEUwu5okw859.png"></image>
+								<image @tap.stop.prevent="deleteFunc" class="icon" mode="aspectFit" src="https://fscdn.zto.com/fs21/M03/35/35/CgRRhGOX2zqAAFHlAAAG3440C_c430.png"></image>								
+							</view>
+						</view>
+                        
                     </view>
                 </view>
             </view>
@@ -503,10 +502,11 @@ filter {
 }
 
 .item {
-    padding: 20rpx 0 20rpx 30rpx;
+    padding: 28rpx;
     box-sizing: border-box;
     background-color: #fff;
-    margin-bottom: 2rpx;
+	border-radius: 24rpx;
+    margin: 20rpx;
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -514,26 +514,28 @@ filter {
 
 .img {
     display: inline-block;
-    width: 120rpx;
-    height: 120rpx;
+    width: 132rpx;
+    height: 132rpx;
 }
 
 .item-box {
     flex: 1;
     display: flex;
     flex-direction: column;
-    padding: 0 30rpx;
+    padding-left: 24rpx;
     color: #333;
-    font-size: 28rpx;
+    font-size: 32rpx;
 }
 
 .money {
-    padding-top: 20rpx;
+	color: #666666;
 }
 
 .operation {
+	padding-top: 20rpx;
     display: flex;
     align-items: center;
+	justify-content: space-between;
 }
 
 .y-line {
@@ -543,9 +545,9 @@ filter {
 }
 
 .icon {
-    width: 28rpx;
-    height: 28rpx;
-    padding: 30rpx;
+    width: 36rpx;
+    height: 36rpx;
+	padding-left: 20rpx;
 }
 
 .new {
@@ -557,31 +559,34 @@ filter {
     right: 0;
     display: flex;
     align-items: center;
-    padding: 10rpx 40rpx;
-    box-shadow: 1rpx 1rpx 1rpx 1rpx #e6e6e6 inset;
+    padding: 20rpx 30rpx 60rpx 30rpx;
 }
 
 .new-btn {
-    min-width: 300rpx;
-    height: 80rpx;
-    line-height: 80rpx;
-    background: #3b95fa;
-    border-radius: 10rpx;
-    color: #fff;
+    min-width: 330rpx;
+    background: #0659EE;
+    padding: 28rpx 0;
+    color: #ffffff;
     font-size: 32rpx;
+	font-weight: 500;
     text-align: center;
+	border-radius: 43px;
 }
 
 .add_new_btn {
-    background: #fff;
-    color: #ccc;
-    border: 2rpx solid #ccc;
+    min-width: 330rpx;
+    background: #ffffff;
+    padding: 28rpx 0;
+    color: #0659EE;
+    font-size: 32rpx;
+    font-weight: 500;
+    text-align: center;
+    border-radius: 43px;
+    border: 2px solid #0659EE;
 }
 
 .icon-box {
-    display: inline-block;
-    width: 80rpx;
-    height: 60rpx;
+    padding-right: 28rpx;
     text-align: center;
 }
 </style>

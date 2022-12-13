@@ -797,7 +797,7 @@ view {
     border-radius: 24rpx;
     background: #fff;
     /* box-shadow: 0 2rpx 10px rgba(0, 0, 0, 0.1); */
-    border: 1rpx solid rgba(0, 0, 0, 0.1);
+    // border: 1rpx solid rgba(0, 0, 0, 0.1);
 }
 
 .address {
@@ -808,8 +808,7 @@ view {
 }
 
 .logo {
-    border-radius: 50%;
-    margin: 0 30rpx;
+    margin: 0 28rpx;
     color: #fff;
     font-size: 22rpx;
     display: flex;
@@ -877,7 +876,7 @@ view {
 }
 
 .opt {
-    color: #3b95fa;
+    color: #333333;
     font-size: 24rpx;
     width: 130rpx;
     height: 100%;

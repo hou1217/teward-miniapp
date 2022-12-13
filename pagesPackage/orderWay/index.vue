@@ -276,7 +276,7 @@ export default {
     return {
       title: `运单号：${this.options.billCode}的物流信息`,
       path: url,
-      imageUrl: 'https://fscdn.zto.com/fs21/M01/C1/31/CgRRhWORtkGAI_4EAACZH5e-SiY080.png',
+      imageUrl: 'https://fscdn.zto.com/fs8/M01/65/A7/CgRUnWOX7fOAUDk-AAoVvl2Kyn8844.png',
       success: function (res) {
         console.log('res', res);
       }

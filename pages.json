@@ -461,6 +461,8 @@
           "path": "invitationPlaceOrder/index",
           "style": {
             "navigationBarTitleText": "邀请下单",
+            "navigationBarBackgroundColor": "#fff",
+            "navigationBarTextStyle": "black",
             "enablePullDownRefresh": false
           }
         },
@@ -476,9 +478,7 @@
         {
           "path": "orderToBus/orderToBus",
           "style": {
-            "navigationBarTitleText": "寄件码下单",
-						"navigationBarBackgroundColor": "#fff",
-						"navigationBarTextStyle": "black",
+            "navigationBarTitleText": "下单给他",
             "enablePullDownRefresh": false
           }
         },

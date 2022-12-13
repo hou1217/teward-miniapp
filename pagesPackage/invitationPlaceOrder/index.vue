@@ -12,10 +12,11 @@
                 @tap="selectShop">
             <text class="shop-name"
                   :class="shopInfo.shopName ? 'hasShop' : ''">{{shopInfo.shopName ? shopInfo.shopName : '选择店铺'}}</text>
-            <i-icon type="enter"
+				  <image class="right-icon" mode="aspectFit" src="https://fscdn.zto.com/fs21/M01/AC/8C/CgRRhWOGx0WAKcgwAAACZt_HDYE216.png"></image>
+            <!-- <i-icon type="enter"
                     :size="30"
                     color="#999"
-                    class="enter" />
+                    class="enter" /> -->
           </view>
         </view>
       </view>
@@ -38,20 +39,22 @@
               v-for="(item, index) in shopList"
               :key="index">
           <view class="shopConBox">
-            <image :src="item.image ? item.image : '/static/pages/images/noneImage.jpg'"
+            <image :src="item.image ? item.image : 'https://fscdn.zto.com/fs21/M01/6F/D4/CgRRhWOX1_KAIo3SAAAj7Stq35g783.png'"
                    class="shopImage">
             </image>
             <view class="shopName">
               <view class="shopNameText">{{ item.description }}</view>
-              <view class="shopPrice">￥{{ item.price }}</view>
+			  <view class="operation">
+				  <!-- 删除按钮 -->
+					<view class="shopPrice">￥{{ item.price }}</view>
+					<image src="https://fscdn.zto.com/fs21/M03/35/35/CgRRhGOX2zqAAFHlAAAG3440C_c430.png"
+				         @tap="handleDeleteShop(index)"
+				         class="deleteBtn"></image>
+			  </view>
             </view>
           </view>
 
-          <!-- 删除按钮 -->
-
-          <image src="/static/images/delete_btn.png"
-                 @tap="handleDeleteShop(index)"
-                 class="deleteBtn"></image>
+          
         </view>
 
         <view class="shopNameBox">
@@ -62,7 +65,7 @@
                  @input="inputFunc"
                  maxlength="20"
                  class="shopNameInput" />
-          <image :src="shopName ? '/static/pages/images/cancel.png' : ''"
+          <image :src="shopName ? 'https://fscdn.zto.com/fs21/M02/6F/8D/CgRRhWOX1nuAYshoAAAG3uH-wv0076.png' : ''"
                  @tap="handleDeleteInput"
                  class="shopNameIco"></image>
         </view>
@@ -134,28 +137,32 @@
                    @confirm="selectShopHandle"></single-picker>
     <!-- 分享弹窗 -->
     <van-popup :show="invitationVisible"
-               custom-class="popup"
+               custom-class="invitePopup"
                position="bottom"
                @touchmove.native.stop.prevent="touchmove"
                @close="closeInvitationPopup"
                @click-overlay="closeInvitationPopup">
       <view class="invitationPrinterTotol">
         <view class="invitationPrinterTotolTitle">选择邀请方式</view>
-        <view class="invatationBox">
-          <button class="shareBtn"
-                  @tap="sharePoster">
-            <image src="/static/images/poster.png"
-                   class="poster"></image>
-            <view class="invitationTotolText">分享海报邀请</view>
-          </button>
-
-          <button open-type="share"
-                  class="shareBtn">
-            <image src="/static/images/invatationLink.png"
-                   class="poster"></image>
-            <view class="invitationTotolText">分享链接邀请</view>
-          </button>
-        </view>
+		<view class="grayBackground">
+			<view class="invatationBox">
+			  <button class="shareBtn"
+			          @tap="sharePoster">
+			    <image src="/static/images/poster.png"
+			           class="poster"></image>
+			    <view class="invitationTotolText">分享海报邀请</view>
+			  </button>
+			
+			  <button open-type="share"
+			          class="shareBtn">
+			    <image src="/static/images/invatationLink.png"
+			           class="poster"></image>
+			    <view class="invitationTotolText">分享链接邀请</view>
+			  </button>
+			</view>
+		</view>
+        
+		<view class="cancelPop" @tap="closeInvitationPopup">取消</view>
       </view>
     </van-popup>
   </block>
@@ -358,7 +365,7 @@ export default {
     });
     return {
       title: `${this.userInfo.nickName} 邀请您下单`,
-      imageUrl: 'https://fscdn.zto.com/fs21/M02/86/0D/CgRRhGORtteAEsXDAAAkZUoF-8A804.png',
+      imageUrl: 'https://fscdn.zto.com/fs21/M02/73/11/CgRRhWOX5qiAfoomABJjCoYhLys099.png',
       path: `/pages/index/index?shevlesCode=${this.shevlesCode}`
     };
 
@@ -874,7 +881,10 @@ export default {
       font-size: 28rpx;
       font-weight: 400;
       color: #999999;
-
+		.right-icon {
+			width: 44rpx;
+			height: 44rpx;
+		}
       .hasShop {
         color: #333333;
       }
@@ -888,7 +898,8 @@ export default {
   align-items: center;
 }
 
-.popup {
+.invitePopup {
+	border-radius: 24rpx 24rpx 0 0;
   background: rgba(0, 0, 0, 0) !important;
 }
 
@@ -907,7 +918,6 @@ export default {
   height: 550px;
   border-radius: 20rpx;
   overflow: hidden;
-  background: #fff;
   margin-top: 100rpx;
 }
 
@@ -940,7 +950,7 @@ export default {
   font-weight: 500;
   font-size: 32rpx;
   color: #0659ee;
-  border: 4rpx solid #ffffff;
+  border: 2rpx solid #ffffff;
   background-color: rgba(255, 255, 255, 0.5);
 }
 
@@ -1007,16 +1017,17 @@ button[disabled]:not([type]) {
   /* margin: 0 auto 10px; */
   background-color: #fff;
   position: relative;
-  padding: 30rpx 120rpx 80rpx;
   text-align: center;
   overflow: hidden;
 }
 
 .invitationPrinterTotolTitle {
-  font-size: 34rpx;
+  font-size: 32rpx;
   color: #333333;
-  font-weight: 600;
-  margin-bottom: 80rpx;
+  font-weight: 500;
+  padding: 30rpx;
+  border-bottom: 1rpx solid #e1e1e1;
+  
 }
 
 .invitationTotolText {
@@ -1034,17 +1045,30 @@ button[disabled]:not([type]) {
 .shareBtn::after {
   border: none;
 }
-
+.grayBackground {
+	background-color: #F3F3F3;
+	padding-bottom: 20rpx;
+}
 .invatationBox {
+	padding: 32rpx 0 22rpx 0;
+	background-color: #ffffff;
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: space-evenly;
 }
-
+.cancelPop {
+	padding: 34rpx;
+	text-align: center;
+	font-size: 32rpx;
+	font-weight: 400;
+	color: #666666;
+}
 .poster,
 .invatationLink {
-  width: 120rpx;
-  height: 120rpx;
+  width: 112rpx;
+  height: 112rpx;
+  display: block;
+  margin: 0 auto;
 }
 
 .shopList {
@@ -1060,7 +1084,7 @@ button[disabled]:not([type]) {
   padding: 20rpx 28rpx;
   align-items: center;
   justify-content: space-between;
-  border-bottom: 2rpx solid rgba(0, 0, 0, 0.1);
+  border-bottom: 1rpx solid #e6e6e6;
 }
 
 .shopPromptText {
@@ -1075,7 +1099,7 @@ button[disabled]:not([type]) {
 }
 
 .shopNameBox {
-  padding: 20rpx 18rpx 20rpx 28rpx;
+  padding: 20rpx 28rpx 20rpx 18rpx;
   height: 100rpx;
   display: flex;
   justify-content: space-between;
@@ -1083,8 +1107,8 @@ button[disabled]:not([type]) {
 }
 
 .shopBox {
-  padding: 10rpx 30rpx;
-  border-bottom: 2rpx solid rgba(0, 0, 0, 0.1);
+  padding: 20rpx 28rpx;
+  border-bottom: 1rpx solid #e1e1e1;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -1094,32 +1118,42 @@ button[disabled]:not([type]) {
   display: flex;
   align-items: center;
   justify-content: flex-start;
+  width: 100%;
 }
 
 .shopImage {
-  width: 120rpx;
-  height: 120rpx;
-  margin-right: 10rpx;
+  width: 132rpx;
+  height: 132rpx;
+  margin-right: 24rpx;
 }
-
-.shopNameText,
-.shopPrice {
-  font-size: 28rpx;
+.operation {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+}
+.shopNameText {
+  font-size: 32rpx;
+  font-weight: 500;
   color: #333333;
 }
-
+.shopPrice {
+	font-size: 32rpx;
+	color: #666666;
+}
 .shopNameText {
-  margin-bottom: 20rpx;
+  margin-bottom: 24rpx;
 }
 
 .deleteBtn {
-  width: 44rpx;
-  height: 44rpx;
+  width: 32rpx;
+  height: 32rpx;
 }
-
+.shopName {
+	flex: 1;
+}
 .shopNameIco {
-  width: 44rpx;
-  height: 44rpx;
+  width: 32rpx;
+  height: 32rpx;
 }
 
 .shopNameInput {
