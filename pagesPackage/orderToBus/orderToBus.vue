@@ -1,6 +1,6 @@
 <template>
 	<block>
-		<view class="container" v-if="!isOnSendCode">
+		<view class="container" v-if="isOnSendCode">
 			<view class="orderToBusTitle">
 				<!-- <view class="grayCircle"></view> -->
 				<image :src="avatarUrl" class="grayCircle" />
@@ -81,7 +81,7 @@
 		</view>
 		
 		<!-- 没有开通接单s -->
-		<view class="emptyResult" v-if="isOnSendCode">
+		<view class="emptyResult" v-if="!isOnSendCode">
 			<image class="emptyImage" style="width: 200px; height: 200px;" src="https://fscdn.zto.com/fs21/M00/C7/3F/CgRRhWOIHDyAXSpAAADmxb6kfI8193.png"></image>
 			<view class="emptyText">商家已暂停接单，请联系商家开通</view>
 		</view>

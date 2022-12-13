@@ -476,7 +476,7 @@
         {
           "path": "orderToBus/orderToBus",
           "style": {
-            "navigationBarTitleText": "下单给他",
+            "navigationBarTitleText": "寄件码下单",
             "enablePullDownRefresh": false
           }
         },
