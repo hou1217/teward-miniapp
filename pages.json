@@ -461,6 +461,8 @@
           "path": "invitationPlaceOrder/index",
           "style": {
             "navigationBarTitleText": "邀请下单",
+            "navigationBarBackgroundColor": "#fff",
+            "navigationBarTextStyle": "black",
             "enablePullDownRefresh": false
           }
         },

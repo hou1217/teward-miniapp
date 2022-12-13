@@ -167,6 +167,8 @@ export default {
 				let that = this
 				uni.showModal({
 					content: that.codeSendState ? '暂停接单后您将无法收到用户下单，确认要暂停吗？' : '确定要开始接单吗？',
+					cancelColor: '#333333',
+					confirmColor: '#0659ee',
 					success: (res) => {
 						if (res.confirm) {
 							that.updateCodeStatus()
@@ -419,7 +421,7 @@ export default {
 
                     if (res.status) {
                         if (res.result) {
-                            const { sendProv, sendCity, sendCountry, sendAddress, sendName, sendMobile } = { ...res.result };
+                            const { sendProv, sendCity, sendCountry, sendAddress, sendName, sendMobile, status } = { ...res.result };
 
                             if (sendAddress) {
                                 this.setData({
@@ -431,7 +433,8 @@ export default {
                                         name: sendName,
                                         phone: sendMobile
                                     },
-                                    detailAddress: `${sendProv}${sendCity}${sendCountry}${sendAddress}`
+                                    detailAddress: `${sendProv}${sendCity}${sendCountry}${sendAddress}`,
+																		codeSendState: status === 1 ? true: false
                                 });
                             }
                         }
@@ -651,6 +654,8 @@ page{
 }
 .saveImage {
     background-color: #92ECF0;
+		border: 2rpx solid #ffffff;
+		box-sizing: border-box;
 }
 .shareDimensionCode {
     background-color: #ffffff;
@@ -690,5 +695,8 @@ page{
 	background-position: 50% 100%;
 	margin-bottom: -20rpx;
 	z-index: 0;
+}
+.uni-switch-input:before{
+		background-color: #ccc;
 }
 </style>

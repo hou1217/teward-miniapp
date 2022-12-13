@@ -646,7 +646,7 @@
 	}
 
 	.info {
-		padding: 30rpx;
+		padding: 20rpx;
 		color: #666;
 		font-size: 26rpx;
 		line-height: 40rpx;

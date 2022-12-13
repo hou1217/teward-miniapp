@@ -141,7 +141,7 @@ export default {
       title: '订单轨迹',
       path: '路径',
       // 默认是当前页面，必须是以‘/’开头的完整路径
-      imgUrl: '',
+      imgUrl: 'https://fscdn.zto.com/fs8/M01/65/A7/CgRUnWOX7fOAUDk-AAoVvl2Kyn8844.png',
       //转发时显示的图片路径，支持网络和本地，不传则使用当前页默认截图。
       success: function (res) {
         // 转发成功之后的回调
@@ -164,7 +164,7 @@ export default {
     if (options.from == 'button') {
       var data = options.target.dataset.text; //上方data-id=shareBtn设置的值
       // 此处可以修改 shareObj 中的内容
-
+		shareObj.title = `订单${data.billCode}轨迹`
       shareObj.path = '/pagesPackage/orderWay/index?billCode=' + data.billCode + '&expressNo=' + data.expressNo + '&phone=' + (data.sendMobile || data.recMobile);
     } else {
       shareObj.path = '/pages/printed/printed'

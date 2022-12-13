@@ -1,7 +1,7 @@
 <template>
     <view class="container">
 		<view class="remark">{{getRemark()}}</view>
-        <view class="step">
+        <view class="step" :class="shopInfo.jumpPageDesc ? '' : 'flex1'">
             <view class="stepBox">
                 <view class="dot"></view>
                 <view class="stepTitle">第一步：</view>
@@ -204,7 +204,15 @@ export default {
     }
 };
 </script>
-<style scoped>
+<style scoped lang="scss">
+	.container {
+		display: flex;
+		flex-direction: column;
+		height: 100vh;
+		.flex1 {
+			flex: 1;
+		}
+	}
 	.tips {
 		font-size: 24rpx;
 		font-weight: 400;
