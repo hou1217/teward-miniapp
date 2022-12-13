@@ -636,6 +636,7 @@
 			width: 48rpx;
 			height: 48rpx;
 			padding-right: 38rpx;
+			padding-top: 10rpx;
 		}
 	}
 	.avatar-area {
@@ -771,6 +772,8 @@
 	.sub-menu-item image {
 		width: 64rpx;
 		height: 64rpx;
-		margin-bottom: 8rpx;
+		display: block;
+		margin: 0 auto;
+		padding-bottom: 12rpx;
 	}
 </style>
