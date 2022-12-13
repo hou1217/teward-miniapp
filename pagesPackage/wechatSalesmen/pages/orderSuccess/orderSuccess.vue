@@ -102,9 +102,11 @@ export default {
       }).then((res) => {
         app.globalData.putPreloadData('share', Promise.resolve(res));
         app.globalData.query = {};
-        uni.redirectTo({
-          url: `/pagesPackage/wechatSalesmen/pages/viewShare/viewShare?shevlesCode=${this.shevles}`
-        });
+        setTimeout(() => {
+          uni.redirectTo({
+            url: `/pagesPackage/wechatSalesmen/pages/viewShare/viewShare?shevlesCode=${this.shevles}`
+          });
+        }, 500)
       })
     },
     myOrder() {

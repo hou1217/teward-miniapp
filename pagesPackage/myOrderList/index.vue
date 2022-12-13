@@ -332,8 +332,10 @@ export default {
     },
 
     orderDetail(item) {
+      const url = `${this.$urls.INVITE_ORDER_DEATIL}?from=${this.options.from ? this.options.from : ''}&&orderCode=${item.tid ? item.tid : ''}&billCode=${item.billCode ? item.billCode : ''}`
+      console.log('-----orderDetail:', url)
       uni.navigateTo({
-        url: `${this.$urls.INVITE_ORDER_DEATIL}?from=${this.options.from ? this.options.from : ''}&&orderCode=${item.tid ? item.tid : ''}&billCode=${item.billCode ? item.billCode : ''}`
+        url
       })
     }
   }

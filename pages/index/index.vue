@@ -1217,14 +1217,14 @@ export default {
           return;
         }
 
-        if (res.result.order) {
-          uni.navigateTo({
-            url: `/pagesPackage/wechatSalesmen/pages/orderSuccess/orderSuccess?from=invite&orderLines=${encodeURIComponent(
-              JSON.stringify(res.result.orderLines)
-            )}&order=${encodeURIComponent(JSON.stringify(res.result.order))}&shevles=${encodeURIComponent(JSON.stringify(res.result.shevles))}`
-          });
-          return;
-        }
+        // if (res.result.order) {
+        //   uni.navigateTo({
+        //     url: `/pagesPackage/wechatSalesmen/pages/orderSuccess/orderSuccess?from=invite&orderLines=${encodeURIComponent(
+        //       JSON.stringify(res.result.orderLines)
+        //     )}&order=${encodeURIComponent(JSON.stringify(res.result.order))}&shevles=${encodeURIComponent(JSON.stringify(res.result.shevles))}`
+        //   });
+        //   return;
+        // }
 
         app.globalData.putPreloadData('share', Promise.resolve(res));
         app.globalData.query = {};
