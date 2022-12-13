@@ -24,11 +24,11 @@ export let getShopsData = async (param) => {
 
         if (res.status) {
             let list = res.list;
-            list.unshift({
-                shopId: '',
-                isEffective: '1',
-                shopName: '选择全部'
-            });
+            // list.unshift({
+            //     shopId: '',
+            //     isEffective: '1',
+            //     shopName: '选择全部'
+            // });
             list.forEach((item, i) => {
                 if (item.isEffective === '1') {
                     array.push(item);

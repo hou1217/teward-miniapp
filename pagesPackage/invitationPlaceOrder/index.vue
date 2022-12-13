@@ -374,6 +374,7 @@ export default {
     selectShopHandle(e) {
       console.log(e)
       this.shopInfo = this.shopInfoList[e]
+	  uni.setStorageSync('inviteShopInfo', e)
 	  this.selectDefault = e
     },
     // 获取店铺
@@ -382,8 +383,8 @@ export default {
         if (res.status) {
           this.shopInfoList = res.result
           this.shopNameList = res.result.map(item => item.shopName)
-		  this.selectDefault = 0
-		  this.shopInfo = this.shopInfoList[0]
+		  this.selectDefault = uni.getStorageSync('inviteShopInfo') || 0
+		  this.shopInfo = this.shopInfoList[this.selectDefault]
           console.log('this.shopNameList', this.shopNameList)
         } else {
 
@@ -454,20 +455,20 @@ export default {
               console.log(shopList);
               let obj = {
                 width: 345,
-                height: 550,
+                height: 570,
                 views: [{
                   type: 'image',
                   url: 'https://fscdn.zto.com/fs8/M01/BC/23/CgRfYWOOl5iAPqEtAAR3WIJM548090.png',
                   top: 0,
                   left: 0,
                   width: 345,
-                  height: 550
+                  height: 570
                 },
                 {
                   type: 'image',
                   url: that.userInfo.avatarUrl,
                   borderRadius: '50%',
-                  top: 35,
+                  top: 38,
                   left: 30,
                   width: 32,
                   height: 32
@@ -491,17 +492,17 @@ export default {
                   width: 288,
                   height: 305
                 },
-                // {
-                // 	type: 'image',
-                // 	url: shopList.length > 0 ? (shopList[0].image ?
-                // 			shopList[0].image :
-                // 			'https://fscdn.zto.com/fs21/M02/86/0D/CgRRhGORtteAEsXDAAAkZUoF-8A804.png') :
-                // 		'https://fscdn.zto.com/fs21/M02/86/0D/CgRRhGORtteAEsXDAAAkZUoF-8A804.png',
-                // 	top: 65,
-                // 	left: 10,
-                // 	width: 280,
-                // 	height: 223
-                // },
+                {
+                	type: 'image',
+                	url: shopList.length > 0 ? (shopList[0].image ?
+                			shopList[0].image :
+                			'https://fscdn.zto.com/fs21/M01/6F/D4/CgRRhWOX1_KAIo3SAAAj7Stq35g783.png') :
+                		'https://fscdn.zto.com/fs21/M01/6F/D4/CgRRhWOX1_KAIo3SAAAj7Stq35g783.png',
+                	top: 420,
+                	left: 30,
+                	width: 50,
+                	height: 50
+                },
                 {
                   type: 'image',
                   url: filePath,
@@ -512,15 +513,24 @@ export default {
                 },
                 {
                   type: 'text',
-                  content: shopList.length > 0 ? '商品信息：' + shopList[0].name :
-                    value ? (value.length >= 6 ? '商品信息：' + value.substring(0,
-                      6) : '商品信息：' + value) : '商品信息：暂无商品名称',
+                  content: shopList.length > 0 ? shopList[0].name :
+                    value ? (value.length >= 6 ? value.substring(0,
+                      6) : value) : '暂无商品名称',
                   fontSize: 14,
                   color: '#333',
                   textAlign: 'left',
-                  top: 415,
-                  left: 30
-                }
+                  top: 430,
+                  left: 90
+                },
+				{
+				  type: 'text',
+				  content: (shopList.length > 0 || value) ? 'X1' : '',
+				  fontSize: 14,
+				  color: '#333',
+				  textAlign: 'left',
+				  top: 450,
+				  left: 90
+				}
                 ]
               };
               that.setData({
@@ -931,7 +941,7 @@ export default {
 
 .buttonBox {
   position: absolute;
-  bottom: 0;
+  bottom: 10rpx;
   left: 0;
   width: 100%;
   .buttonBoxList {

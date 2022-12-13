@@ -5,7 +5,7 @@
 			<view v-if="localOrderDetail.billCode" class="ordernum">
 				<image class="expresslogo" :src="expressLogo" mode="widthFix"></image>
 				<text class="expressnum">{{localOrderDetail.billCode}}</text>
-				<image class="expresscopy" @tap.stop.prevent="copyValue(localOrderDetail.billCode)" src="https://fscdn.zto.com/fs8/M04/00/38/CgRRcWOOrfGACElgAAADtjpMwGQ610.png" mode="widthFix"></image>
+				<image class="expresscopy" @tap.stop.prevent="copyValue(localOrderDetail.billCode)" src="https://fscdn.zto.com/fs21/M01/46/5B/CgRRhGOYIn2ANx-jAAADkNNmrKY596.png" mode="widthFix"></image>
 			</view>
 			<view class="statuscontent" v-else>
 				您的订单正在处理中…
@@ -25,7 +25,7 @@
 							<text class="receivephone">{{localOrderDetail.sendMobile}}</text>
 							<view class="eyeicon eyeon" v-if="localOrderDetail.sendMobile.includes('****')" @click="onPhoneDesensitization(2,1)"></view>
 							<view class="eyeicon eyeoff" v-else @click="onPhoneDesensitization(1,1)"></view>
-							<image class="expresscopy" @tap.stop.prevent="copyValue(localOrderDetail.sendMobile)" src="https://fscdn.zto.com/fs8/M04/00/38/CgRRcWOOrfGACElgAAADtjpMwGQ610.png" mode="widthFix"></image>
+							<image class="expresscopy" @tap.stop.prevent="copyValue(localOrderDetail.sendMobile)" src="https://fscdn.zto.com/fs21/M01/46/5B/CgRRhGOYIn2ANx-jAAADkNNmrKY596.png" mode="widthFix"></image>
 						</view>
 						<view class="recieveadress">
 							{{localOrderDetail.sendProvince}}{{localOrderDetail.sendCity}}{{localOrderDetail.sendCounty}}{{localOrderDetail.sendTown || ''}}{{localOrderDetail.sendAddress}}
@@ -40,7 +40,7 @@
 							<text class="receivephone">{{localOrderDetail.recMobile}}</text>
 							<view class="eyeicon eyeon" v-if="localOrderDetail.recMobile.includes('****')" @click="onPhoneDesensitization(2,2)"></view>
 							<view class="eyeicon eyeoff" v-else @click="onPhoneDesensitization(1,2)"></view>
-							<image class="expresscopy"  @tap.stop.prevent="copyValue(localOrderDetail.recMobile)" src="https://fscdn.zto.com/fs8/M04/00/38/CgRRcWOOrfGACElgAAADtjpMwGQ610.png" mode="widthFix"></image>
+							<image class="expresscopy"  @tap.stop.prevent="copyValue(localOrderDetail.recMobile)" src="https://fscdn.zto.com/fs21/M01/46/5B/CgRRhGOYIn2ANx-jAAADkNNmrKY596.png" mode="widthFix"></image>
 						</view>
 						<view class="recieveadress">
 							{{localOrderDetail.recProvince}}{{localOrderDetail.recCity}}{{localOrderDetail.recCounty}}{{localOrderDetail.recTown || ''}}{{localOrderDetail.recAddress}}
@@ -49,12 +49,12 @@
 				</view>
 			</view>
 		</view>
-		
+		<view class="diviceLine"></view>
 		<view class="applyname">
 			<view v-if="localOrderDetail.goodInfoList && localOrderDetail.goodInfoList.length>0" class="goodswraps">
 				<view class="goodsinfo" v-for="(goods,index) in localOrderDetail.goodInfoList" :key="index">
 					<view class="goodswrap">
-						<image class="goodsimg" :src="goods.picPath" mode="widthFix"></image>
+						<image class="goodsimg" :src="goods.picPath?goods.picPath:'https://fscdn.zto.com/fs21/M01/6F/D4/CgRRhWOX1_KAIo3SAAAj7Stq35g783.png'" mode="widthFix"></image>
 						<view class="goodstitle">
 							<view class="titlesf">{{goods.title}}</view>
 							<view class="goodsnum">X{{goods.num}}</view>
@@ -184,9 +184,8 @@
 	.orderlist{
 		width: 100%;
 		background: #FFFFFF;
-		border-radius: 24rpx;
+		border-radius: 24rpx 24rpx 0 0;
 		padding: 36rpx 28rpx;
-		border-bottom: 1rpx dashed #cccccc;
 		box-sizing: border-box;
 		.orderone{
 			width: 100%;
@@ -262,7 +261,7 @@
 	.applyname{
 		width: 100%;
 		background: #ffffff;
-		border-radius: 24rpx;
+		border-radius: 0 0 24rpx 24rpx;
 		padding: 22rpx 28rpx;
 		box-sizing: border-box;
 		.goodsinfo{
@@ -306,6 +305,17 @@
 			margin-bottom: 16rpx;
 		}
 	}
-	
+	.diviceLine{
+		display: block;
+		width: 710rpx;
+		height: 48rpx;
+		background-image: url('https://fscdn.zto.com/fs21/M00/1B/04/CgRRhGOW1iSAOIh5AAAICBhsTys050.png');
+		background-size: 100% 100%;
+		background-position: 100% 100%;
+		background-repeat: no-repeat;
+		margin: 0 auto;
+		margin-top: -2rpx;
+		margin-bottom: -2rpx;
+	}
 }
 </style>
