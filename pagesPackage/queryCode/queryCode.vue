@@ -208,14 +208,14 @@ export default {
   line-height: 80rpx;
 }
 .saveImage {
-  border: 2rpx solid #0187f8;
+  border: 2rpx solid #0659EE;
   font-size: 36rpx;
   font-weight: 500;
-  color: #0187f8;
+  color: #0659EE;
   background-color: transparent;
 }
 .shareDimensionCode {
-  background-color: #0187f8;
+  background-color: #0659EE;
   color: #ffffff;
   font-size: 36rpx;
   font-weight: 500;

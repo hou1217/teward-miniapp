@@ -562,6 +562,8 @@
           "path": "queryCode/queryCode",
           "style": {
             "navigationBarTitleText": "查件码",
+						"navigationBarBackgroundColor": "#0068F9",
+						"navigationBarTextStyle": "white",
             "enablePullDownRefresh": false
           }
         },
