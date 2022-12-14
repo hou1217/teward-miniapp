@@ -23,8 +23,8 @@
 						<view class="ordername">
 							<text class="receivename">{{localOrderDetail.sendMan}}</text>
 							<text class="receivephone">{{localOrderDetail.sendMobile}}</text>
-							<view class="eyeicon eyeon" v-if="localOrderDetail.sendMobile.includes('****')" @click="onPhoneDesensitization(2,1)"></view>
-							<view class="eyeicon eyeoff" v-else @click="onPhoneDesensitization(1,1)"></view>
+							<view class="eyeicon eyeoff" v-if="localOrderDetail.sendMobile.includes('****')" @click="onPhoneDesensitization(2,1)"></view>
+							<view class="eyeicon eyeon" v-else @click="onPhoneDesensitization(1,1)"></view>
 							<image class="expresscopy" @tap.stop.prevent="copyValue(localOrderDetail.sendMobile)" src="https://fscdn.zto.com/fs21/M01/46/5B/CgRRhGOYIn2ANx-jAAADkNNmrKY596.png" mode="widthFix"></image>
 						</view>
 						<view class="recieveadress">
@@ -38,8 +38,9 @@
 						<view class="ordername">
 							<text class="receivename">{{localOrderDetail.recMan}}</text>
 							<text class="receivephone">{{localOrderDetail.recMobile}}</text>
-							<view class="eyeicon eyeon" v-if="localOrderDetail.recMobile.includes('****')" @click="onPhoneDesensitization(2,2)"></view>
-							<view class="eyeicon eyeoff" v-else @click="onPhoneDesensitization(1,2)"></view>
+							<view class="eyeicon eyeoff" v-if="localOrderDetail.recMobile.includes('****')" @click="onPhoneDesensitization(2,2)"></view>
+							<view class="eyeicon eyeon" v-else @click="onPhoneDesensitization(1,2)"></view>
+							
 							<image class="expresscopy"  @tap.stop.prevent="copyValue(localOrderDetail.recMobile)" src="https://fscdn.zto.com/fs21/M01/46/5B/CgRRhGOYIn2ANx-jAAADkNNmrKY596.png" mode="widthFix"></image>
 						</view>
 						<view class="recieveadress">
