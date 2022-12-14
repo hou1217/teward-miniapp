@@ -887,7 +887,7 @@ page {
         padding-left: 14rpx;
         font-size: 28rpx;
         font-weight: 500;
-        color: #0659EE;
+        color: #0659ee;
       }
     }
     .look-column-right {
@@ -906,7 +906,7 @@ page {
 /* pages/phoneSearch/index.wxss */
 .tab-zone {
   display: flex;
-  background: #0659EE;
+  background: #0659ee;
 }
 .tab {
   width: 50%;
@@ -948,7 +948,7 @@ page {
     background-color: #fefaf3;
   }
   .search-zone {
-    background-color: #0659EE;
+    background-color: #0659ee;
     padding: 15rpx 20rpx;
     display: flex;
     align-items: center;
@@ -965,7 +965,7 @@ page {
       }
       .searchInput {
         border-radius: 36rpx;
-        border: 2rpx solid #0659EE;
+        border: 2rpx solid #0659ee;
         height: 68rpx;
         padding-left: 70rpx;
         font-size: 28rpx;
@@ -996,7 +996,7 @@ page {
   text-align: center;
 }
 .date-zone .active {
-  background: #3995f9;
+  background: #0659ee;
   color: #fff;
 }
 .flexBetween {
@@ -1037,8 +1037,8 @@ page {
 }
 
 .navItemSelected {
-  color: #0659EE;
-  border-bottom: 4rpx solid #0659EE;
+  color: #0659ee;
+  border-bottom: 4rpx solid #0659ee;
 }
 
 .searchBox {
@@ -1078,7 +1078,7 @@ page {
 
 .selectedDateType {
   color: #fff;
-  background: #0659EE;
+  background: #0659ee;
 }
 
 .searchType text:first-child {
@@ -1150,7 +1150,7 @@ page {
 }
 
 .orderSendType .send {
-  background: #0659EE;
+  background: #0659ee;
 }
 
 .orderDetail {

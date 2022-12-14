@@ -18,9 +18,9 @@
     {
       "path": "pages/index/page/h5view/h5view",
       "style": {
-				"navigationBarBackgroundColor": "#ffffff",
-				 "navigationBarTextStyle": "black"
-			}
+        "navigationBarBackgroundColor": "#ffffff",
+        "navigationBarTextStyle": "black"
+      }
     },
     {
       "path": "pages/printing/printing",
@@ -357,6 +357,8 @@
           "style": {
             "navigationBarTitleText": "一键退回",
             "enablePullDownRefresh": true,
+            "navigationBarBackgroundColor": "#fff",
+            "navigationBarTextStyle": "black",
             "onReachBottomDistance": 10
           }
         },
@@ -406,6 +408,8 @@
           "path": "stopAddress/stopAddress",
           "style": {
             "navigationBarTitleText": "停发地址",
+            "navigationBarBackgroundColor": "#0659EE",
+            "navigationBarTextStyle": "#fff",
             "enablePullDownRefresh": false
           }
         },
@@ -420,7 +424,7 @@
           "path": "setSendCode/setSendCode",
           "style": {
             "navigationBarTitleText": "寄件码",
-						"navigationBarBackgroundColor": "#00A2FE",
+            "navigationBarBackgroundColor": "#00A2FE",
             "enablePullDownRefresh": false
           }
         },
@@ -438,12 +442,17 @@
         {
           "path": "staffList/staffList",
           "style": {
+            "navigationBarBackgroundColor": "#fff",
+            "navigationBarTextStyle": "black",
             "navigationBarTitleText": "协议快递员"
           }
         },
         {
           "path": "shopOrder/shopOrder",
-          "style": {}
+          "style": {
+            "navigationBarBackgroundColor": "#fff",
+            "navigationBarTextStyle": "black"
+          }
         },
         {
           "path": "problem-detail/index",
@@ -455,6 +464,8 @@
         {
           "path": "my-problem/index",
           "style": {
+            "navigationBarBackgroundColor": "#fff",
+            "navigationBarTextStyle": "black",
             "navigationBarTitleText": "我的问题件"
           }
         },
@@ -465,7 +476,9 @@
         {
           "path": "bill-management/bill-management",
           "style": {
-            "navigationBarTitleText": "账单管理"
+            "navigationBarTitleText": "账单管理",
+            "navigationBarBackgroundColor": "#fff",
+            "navigationBarTextStyle": "black"
           }
         },
         {
@@ -490,8 +503,8 @@
           "path": "orderToBus/orderToBus",
           "style": {
             "navigationBarTitleText": "寄件码下单",
-						"navigationBarBackgroundColor": "#fff",
-						"navigationBarTextStyle": "black",
+            "navigationBarBackgroundColor": "#fff",
+            "navigationBarTextStyle": "black",
             "enablePullDownRefresh": false
           }
         },
@@ -508,6 +521,8 @@
           "path": "fixReceive/index",
           "style": {
             "navigationBarTitleText": "改收件信息",
+            "navigationBarBackgroundColor": "#fff",
+            "navigationBarTextStyle": "black",
             "enablePullDownRefresh": true
           }
         },
@@ -536,6 +551,8 @@
           "path": "sheetTemplate/sheetTemplate",
           "style": {
             "enablePullDownRefresh": false,
+            "navigationBarBackgroundColor": "#fff",
+            "navigationBarTextStyle": "black",
             "navigationBarTitleText": "面单模板"
           }
         },
@@ -556,7 +573,9 @@
         {
           "path": "phoneSearch/index",
           "style": {
-            "navigationBarTitleText": "查快递"
+            "navigationBarTitleText": "查快递",
+            "navigationBarBackgroundColor": "#0659EE",
+            "navigationBarTextStyle": "#fff"
           }
         },
         {
@@ -706,8 +725,8 @@
           "path": "center/page/addShop/addShop",
           "style": {
             "navigationBarTitleText": "添加电商店铺",
-			"navigationBarBackgroundColor": "#fff",
-			"navigationBarTextStyle": "black",
+            "navigationBarBackgroundColor": "#fff",
+            "navigationBarTextStyle": "black",
             "enablePullDownRefresh": false
           }
         },
@@ -723,6 +742,8 @@
           "path": "center/page/printerManagement/printerManagement",
           "style": {
             "navigationBarTitleText": "打印机管理",
+            "navigationBarBackgroundColor": "#fff",
+            "navigationBarTextStyle": "black",
             "enablePullDownRefresh": false
           }
         },
@@ -743,9 +764,9 @@
         {
           "path": "center/page/shopMange/shopMange",
           "style": {
-			  "navigationBarBackgroundColor": "#fff",
-			  "navigationBarTextStyle": "black"
-		  }
+            "navigationBarBackgroundColor": "#fff",
+            "navigationBarTextStyle": "black"
+          }
         },
         {
           "path": "center/page/eFaceAccount/eFaceAccount",

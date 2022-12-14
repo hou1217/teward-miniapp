@@ -526,8 +526,8 @@ export default {
       align-items: center;
       .copy-btn {
         background-color: #ffffff;
-        border: 1rpx solid #0792f3;
-        color: #0792f3;
+        border: 1rpx solid #0659ee;
+        color: #0659ee;
         font-size: 34rpx;
       }
       button {

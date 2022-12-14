@@ -301,11 +301,11 @@ export default {
         const array = res.result.shevlesLineDTOList;
         console.log(array)
         var temp = [];
-        this.setData({
-          shevlesCode: this.shevlesCode,
-          name: res.result.wechatSellerNick,
-          avatar: res.result.wechatSellerPhoto
-        });
+        this.$nextTick(() => {
+          this.shevlesCode = this.shevlesCode
+          this.name = res.result.wechatSellerNick
+          this.avatar = res.result.wechatSellerPhoto
+        })
         var goodsNum = [];
 
         for (var i = 0; i < array.length; i++) {
