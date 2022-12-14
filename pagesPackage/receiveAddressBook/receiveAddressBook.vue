@@ -1086,21 +1086,23 @@ export default {
     display: flex;
     justify-content: center;
     align-items: center;
+	padding: 20rpx 0 40rpx;
 }
 
 .btn {
-    width: 690rpx;
-    height: 80rpx;
+    width: 600rpx;
+    height: 88rpx;
     border: 1px solid #0659EE;
     font-size: 32rpx;
     line-height: 80rpx;
     text-align: center;
     vertical-align: middle;
-    border-radius: 10rpx;
+    border-radius: 43rpx;
 }
 
 .new-btn {
-    color: #0659EE;
+    color: #fff;
+	background: #0659EE;
 }
 
 .confirm-btn {

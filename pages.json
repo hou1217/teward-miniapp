@@ -369,8 +369,8 @@
         {
           "path": "sendAddressBook/sendAddressBook",
           "style": {
-            "navigationBarBackgroundColor": "#3b95fa",
-            "navigationBarTextStyle": "white",
+            "navigationBarBackgroundColor": "#fff",
+            "navigationBarTextStyle": "black",
             "navigationBarTitleText": "寄件人地址簿",
             "enablePullDownRefresh": true
           }
@@ -378,8 +378,8 @@
         {
           "path": "receiveAddressBook/receiveAddressBook",
           "style": {
-            "navigationBarBackgroundColor": "#3b95fa",
-            "navigationBarTextStyle": "white",
+            "navigationBarBackgroundColor": "#fff",
+            "navigationBarTextStyle": "black",
             "navigationBarTitleText": "收件人地址簿",
             "enablePullDownRefresh": true
           }
@@ -706,6 +706,8 @@
           "path": "center/page/addShop/addShop",
           "style": {
             "navigationBarTitleText": "添加电商店铺",
+			"navigationBarBackgroundColor": "#fff",
+			"navigationBarTextStyle": "black",
             "enablePullDownRefresh": false
           }
         },
@@ -740,7 +742,10 @@
         },
         {
           "path": "center/page/shopMange/shopMange",
-          "style": {}
+          "style": {
+			  "navigationBarBackgroundColor": "#fff",
+			  "navigationBarTextStyle": "black"
+		  }
         },
         {
           "path": "center/page/eFaceAccount/eFaceAccount",
