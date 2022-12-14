@@ -18,9 +18,9 @@
     {
       "path": "pages/index/page/h5view/h5view",
       "style": {
-				"navigationBarBackgroundColor": "#ffffff",
-				 "navigationBarTextStyle": "black"
-			}
+        "navigationBarBackgroundColor": "#ffffff",
+        "navigationBarTextStyle": "black"
+      }
     },
     {
       "path": "pages/printing/printing",
@@ -98,6 +98,8 @@
     {
       "path": "pages/authorization/authorization",
       "style": {
+        "navigationBarTextStyle": "black",
+        "navigationBarBackgroundColor": "#FFF",
         "enablePullDownRefresh": false
       }
     },
@@ -420,7 +422,7 @@
           "path": "setSendCode/setSendCode",
           "style": {
             "navigationBarTitleText": "寄件码",
-						"navigationBarBackgroundColor": "#00A2FE",
+            "navigationBarBackgroundColor": "#00A2FE",
             "enablePullDownRefresh": false
           }
         },
@@ -490,8 +492,8 @@
           "path": "orderToBus/orderToBus",
           "style": {
             "navigationBarTitleText": "寄件码下单",
-						"navigationBarBackgroundColor": "#fff",
-						"navigationBarTextStyle": "black",
+            "navigationBarBackgroundColor": "#fff",
+            "navigationBarTextStyle": "black",
             "enablePullDownRefresh": false
           }
         },
@@ -536,6 +538,8 @@
           "path": "sheetTemplate/sheetTemplate",
           "style": {
             "enablePullDownRefresh": false,
+            "navigationBarBackgroundColor": "#fff",
+            "navigationBarTextStyle": "black",
             "navigationBarTitleText": "面单模板"
           }
         },
@@ -721,6 +725,8 @@
           "path": "center/page/printerManagement/printerManagement",
           "style": {
             "navigationBarTitleText": "打印机管理",
+            "navigationBarBackgroundColor": "#fff",
+            "navigationBarTextStyle": "black",
             "enablePullDownRefresh": false
           }
         },

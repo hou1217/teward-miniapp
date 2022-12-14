@@ -710,6 +710,9 @@ export const generateShevlesNo = params => {
 export const addShevles = params => {
   return invokeAuthenticate(`${baseUrl}/addShevles`, { data: params })
 } // 分享页信息查询接口
+export const searchShevlesNew = params => {
+  return invokeAuthenticate(`${baseUrl}/searchShevlesNew`, { data: params }, '1')
+}
 
 export const searchShevles = params => {
   return invokeAuthenticate(`${baseUrl}/searchShevles`, { data: params })

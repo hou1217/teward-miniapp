@@ -210,6 +210,7 @@ import {
   addShareAccount,
   miniVerifyAgentIsExist,
   searchShevles,
+  searchShevlesNew,
   queryBanners,
   cloudPrintScan,
   getToken,
@@ -979,7 +980,7 @@ export default {
                     cancelText: '暂不登录',
                     confirmText: '立即登录',
                     cancelColor: '#333333',
-                    confirmColor: '#3B95FA',
+                    confirmColor: '#0659EE',
                     success(res) {
                       uni.hideLoading();
 
@@ -1215,7 +1216,7 @@ export default {
      * @param {String} shevlesCode 邀请人唯一标识符
      */
     jumpByShevlesCode(shevlesCode) {
-      searchShevles({
+      searchShevlesNew({
         shevlesCode: shevlesCode
       }).then((res) => {
         if (!res.status) {

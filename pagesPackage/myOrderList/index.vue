@@ -303,6 +303,11 @@ export default {
             'MM-DD HH:mm:ss'
           )
         }
+        if (item.sendDate) {
+          item.sendDate = dayjs(item.sendDate).format(
+            'MM-DD HH:mm:ss'
+          )
+        }
         const senderCity = item.sendCity
         const senderName = item.sendMan
         const receiverCity = item.recCity

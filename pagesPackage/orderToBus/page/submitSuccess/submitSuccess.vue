@@ -15,17 +15,8 @@
       </view>
 
     </view>
-    <view class="wxcode">
-      <view class="wxcode-left">
-        <view class="wxcode-left-text1">长按二维码关注管家公众号</view>
-        <view class="wxcode-left-text2">实时物流跟踪及一键拦截</view>
-        <view class="wxcode-left-text3">www.yundadan.com</view>
-      </view>
-      <view class="wxcode-right">
-        <image :show-menu-by-longpress="true"
-               class="qrcode-image"
-               src="https://fscdn.zto.com/fs8/M01/B0/FF/CgRfYWMbFpaABYzFAAK9ZfTI3mE696.png"></image>
-      </view>
+    <view class="panel">
+      <zto-scan-code></zto-scan-code>
     </view>
   </view>
 </template>

@@ -3,7 +3,10 @@
     <view class="name"
           @tap.stop="orderDetail(item)">
       <view class="topView">
-        <view class="createTime">提交时间：<span v-if="item.createTime">{{ item.createTime}}</span></view>
+        <view class="createTime"
+              v-if="index===0">提交时间：<span v-if="item.createTime">{{ item.createTime}}</span></view>
+        <view class="createTime"
+              v-if="index===1">发货时间：<span v-if="item.sendDate">{{ item.sendDate}}</span></view>
         <view class="head"
               v-if="index===0">
           来自
