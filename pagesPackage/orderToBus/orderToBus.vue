@@ -7,7 +7,7 @@
 				<text class="title">{{ inviter }} 邀请您填写订单信息</text>
 			</view>
 			<view class="sendAddress addressBox" v-if="!sendCodeAddress">
-				<view class="circleText" style="background: #3b95fa">寄</view>
+				<view class="circleText" style="background: #0659EE">寄</view>
 				<view class="addressMes noMes" v-if="!sendAddress.sendAddress" @tap="addSendAddress">
 					<view class="adresstitle">填写寄件地址</view>
 					<view class="adressplace">点击输入/粘贴地址填写</view>

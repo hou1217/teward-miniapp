@@ -262,11 +262,11 @@ export default {
 												{
 												  type: 'text',
 												  content: '扫描二维码，即可提交订单给邀请人',
-												  fontSize: 22,
+												  fontSize: 28,
 												  color: '#333333',
 												  textAlign: 'left',
 												  top: 916,
-												  left: 199
+												  left: 151
 												},
                     ]
                 };
@@ -442,10 +442,10 @@ export default {
                                         name: sendName,
                                         phone: sendMobile
                                     },
-                                    detailAddress: `${sendProv}${sendCity}${sendCountry}${sendAddress}`,
-																		codeSendState: status === 1 ? true: false
+                                    detailAddress: `${sendProv}${sendCity}${sendCountry}${sendAddress}`
                                 });
                             }
+														this.codeSendState = status === 1 ? true: false
                         }
                     } else {
                         uni.showToast({
