@@ -2,8 +2,7 @@
   <block>
     <!-- pages/deployFunctions/queryOrderNum.wxml -->
     <view class="container">
-      <image src="/pagesPackage/static/image/queryCode.png"
-             class="dimensionCode"></image>
+      <image src="https://fscdn.zto.com/fs21/M00/AD/9A/CgRRhWOZcxaAfEkiAAypzcCbUqQ430.png" class="dimensionCode" mode="widthFix"></image>
       <view class="useHelp"
             @tap="toUseHelp">
         <view class="ico">?</view>
@@ -35,7 +34,7 @@ export default {
   },
   data() {
     return {
-      codeImg: '/pagesPackage/static/image/queryCode.png',
+      codeImg: 'https://fscdn.zto.com/fs21/M00/AD/9A/CgRRhWOZcxaAfEkiAAypzcCbUqQ430.png',
       painting: '',
       cardImageUrl: '',
       detailAddress: '',
