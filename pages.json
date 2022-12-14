@@ -98,6 +98,8 @@
     {
       "path": "pages/authorization/authorization",
       "style": {
+        "navigationBarBackgroundColor": "#fff",
+        "navigationBarTextStyle": "black",
         "enablePullDownRefresh": false
       }
     },

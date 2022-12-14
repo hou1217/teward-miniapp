@@ -60,16 +60,10 @@
     </view>
     <empty :is-empty="isEmpty"
            textTop="亲，未查询到停发地址"></empty>
-    <view class="fixed-foot">
-      <view class="bottom-button">
-        <button class="copy-btn"
-                :disabled="canCopy"
-                @tap="copyAddress">一键复制</button>
-        <button type="primary"
-                :disabled="canCopy"
-                @tap="downloadNew">生成图片</button>
-      </view>
-    </view>
+
+    <stop-address-bottom :submitDisable="canCopy"
+                         @copyAddress="copyAddress"
+                         @downloadNew="downloadNew"></stop-address-bottom>
 
     <!-- 省-市-区选择弹框 -->
     <region-with-hot ref="regionRef"
@@ -106,6 +100,7 @@
 import vanPopup from '../../components/popup/index';
 import regionWithHot from '../../components/region/regionWithHot.vue';
 import empty from '../../pages/components/empty/empty';
+import stopAddressBottom from '../stopAddressBottom/stopAddressBottom';
 import {
   cannotArriveListMini, cannotArriveLimitMini, exportMiniStopArea, getMiniFileUrl, wxGetUserInfo, login, setBuriedPoint,
   miniappLogin,
@@ -119,7 +114,8 @@ export default {
   components: {
     vanPopup,
     regionWithHot,
-    empty
+    empty,
+    stopAddressBottom
   },
   data() {
     return {
@@ -513,30 +509,30 @@ export default {
   margin-right: 20rpx;
 }
 .zto-stop-address {
-  .fixed-foot {
-    position: fixed;
-    bottom: 0;
-    left: 0;
-    width: 100%;
-    background: #ffffff;
-    box-shadow: 0px -4px 10px 0px rgba(0, 0, 0, 0.08);
-    .bottom-button {
-      padding: 20rpx 100rpx 40rpx 100rpx;
-      display: flex;
-      align-items: center;
-      .copy-btn {
-        background-color: #ffffff;
-        border: 1rpx solid #0659ee;
-        color: #0659ee;
-        font-size: 34rpx;
-      }
-      button {
-        width: 240rpx;
-        height: 80rpx;
-        line-height: 80rpx;
-      }
-    }
-  }
+  // .fixed-foot {
+  //   position: fixed;
+  //   bottom: 0;
+  //   left: 0;
+  //   width: 100%;
+  //   background: #ffffff;
+  //   box-shadow: 0px -4px 10px 0px rgba(0, 0, 0, 0.08);
+  //   .bottom-button {
+  //     padding: 20rpx 100rpx 40rpx 100rpx;
+  //     display: flex;
+  //     align-items: center;
+  //     .copy-btn {
+  //       background-color: #ffffff;
+  //       border: 1rpx solid #0659ee;
+  //       color: #0659ee;
+  //       font-size: 34rpx;
+  //     }
+  //     button {
+  //       width: 240rpx;
+  //       height: 80rpx;
+  //       line-height: 80rpx;
+  //     }
+  //   }
+  // }
 
   .exportBox {
     width: 100%;

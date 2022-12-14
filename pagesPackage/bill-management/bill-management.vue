@@ -78,6 +78,7 @@
             <view class="loadOver"
                   v-else>数据已加载完全</view>
           </view>
+
           <view class="bottom-wrapper">
             <view class="total">
               <view class="weight"><text v-if="totalNum">{{ totalNum }}件</text><text v-if="totalWeight">,{{totalWeight}}kg</text></view>
@@ -87,6 +88,7 @@
             <view class="download-btn"
                   @tap="downloadBill">下载</view>
           </view>
+
           <view @touchmove.stop.prevent="buttonMove"
                 class="remind-btn-float"
                 @touchstart="buttonStart"
@@ -715,7 +717,7 @@ export default {
   }
 };
 </script>
-<style>
+<style lang="scss" scoped>
 /* pages/bill-management/bill-management.wxss */
 .tips {
   background: #e5f1ff;
@@ -780,7 +782,7 @@ export default {
 .bottom-wrapper {
   position: fixed;
   /* height: 120rpx; */
-  padding: 20rpx;
+  padding-top: 20rpx;
   bottom: 0;
   width: 100%;
   box-sizing: border-box;
@@ -789,6 +791,7 @@ export default {
   align-items: center;
   justify-content: flex-end;
   z-index: 1;
+  padding-bottom: calc(20rpx + env(safe-area-inset-bottom));
 }
 
 .bottom-wrapper > view {
