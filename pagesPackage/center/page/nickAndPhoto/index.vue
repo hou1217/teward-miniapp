@@ -3,7 +3,7 @@
 		<!-- 头像 -->
 		<view class="photo-info">
 			<button class="avatar-btn" open-type="chooseAvatar" @chooseavatar="bindchooseavatar">
-				<image mode="scaleToFill" class="avatar" :src="wxUser.avatarUrl ? wxUser.avatarUrl : 'https://fscdn.zto.com/fs21/M02/49/68/CgRRhGOYLPOAcnGPAAAN75Th1oo411.png'"></image>
+				<image mode="scaleToFill" :class="wxUser.avatarUrl ? 'avatar' : 'avatar-none'" :src="wxUser.avatarUrl ? wxUser.avatarUrl : 'https://fscdn.zto.com/fs21/M02/49/68/CgRRhGOYLPOAcnGPAAAN75Th1oo411.png'"></image>
 			</button>
 		</view>
 		
@@ -90,10 +90,20 @@
 		height: 100rpx;
 		border-radius: 50%;
 		padding: 0;
+		display: flex;
+		align-items: center;
+		justify-content: center;
 		.avatar {
 			width: 100rpx;
 			height: 100rpx;
 			border-radius: 50%;
+		}
+		.avatar-none {
+			width: 70rpx;
+			height: 70rpx;
+		}
+		&::after {
+			border: none;
 		}
 	}
 	.save-btn {

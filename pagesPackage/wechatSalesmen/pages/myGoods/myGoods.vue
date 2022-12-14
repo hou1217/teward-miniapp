@@ -343,7 +343,7 @@ export default {
         /**
          * 我的商品-编辑
          */
-        editFunc: function (e) {
+        editFunc(item) {
             // const i = parseInt(e.currentTarget.id);
             // const array = this.list;
             var list = {
