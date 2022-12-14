@@ -25,10 +25,9 @@
                    confirm-type="search"
                    v-model="billCode"
                    placeholder="请输入运单号，支持多家快递公司查件" />
-            <image mode="widthFix"
-                   class="scanImage"
+            <image class="scanImage"
                    @tap.stop="getOrderNumByCode"
-                   src="/static/pages/images/boldScan.png"></image>
+                   src="https://fscdn.zto.com/fs21/M02/BC/A1/CgRRhWOZqJaAc732AAAGwGbWk44414.png"></image>
           </view>
         </view>
         <view class="tab-zone">
@@ -973,9 +972,11 @@ page {
       }
       .scanImage {
         position: absolute;
-        top: 6rpx;
-        right: 20rpx;
-        width: 60rpx;
+        width: 32rpx;
+        height: 32rpx;
+        top: 50%;
+        right: 32rpx;
+        transform: translateY(-50%);
         z-index: 1000;
       }
     }
