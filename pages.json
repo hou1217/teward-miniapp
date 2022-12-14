@@ -18,9 +18,9 @@
     {
       "path": "pages/index/page/h5view/h5view",
       "style": {
-        "navigationBarBackgroundColor": "#ffffff",
-        "navigationBarTextStyle": "black"
-      }
+				"navigationBarBackgroundColor": "#ffffff",
+				 "navigationBarTextStyle": "black"
+			}
     },
     {
       "path": "pages/printing/printing",
@@ -98,8 +98,6 @@
     {
       "path": "pages/authorization/authorization",
       "style": {
-        "navigationBarTextStyle": "black",
-        "navigationBarBackgroundColor": "#FFF",
         "enablePullDownRefresh": false
       }
     },
@@ -371,8 +369,8 @@
         {
           "path": "sendAddressBook/sendAddressBook",
           "style": {
-            "navigationBarBackgroundColor": "#3b95fa",
-            "navigationBarTextStyle": "white",
+            "navigationBarBackgroundColor": "#fff",
+            "navigationBarTextStyle": "black",
             "navigationBarTitleText": "寄件人地址簿",
             "enablePullDownRefresh": true
           }
@@ -380,8 +378,8 @@
         {
           "path": "receiveAddressBook/receiveAddressBook",
           "style": {
-            "navigationBarBackgroundColor": "#3b95fa",
-            "navigationBarTextStyle": "white",
+            "navigationBarBackgroundColor": "#fff",
+            "navigationBarTextStyle": "black",
             "navigationBarTitleText": "收件人地址簿",
             "enablePullDownRefresh": true
           }
@@ -422,7 +420,7 @@
           "path": "setSendCode/setSendCode",
           "style": {
             "navigationBarTitleText": "寄件码",
-            "navigationBarBackgroundColor": "#00A2FE",
+						"navigationBarBackgroundColor": "#00A2FE",
             "enablePullDownRefresh": false
           }
         },
@@ -492,8 +490,8 @@
           "path": "orderToBus/orderToBus",
           "style": {
             "navigationBarTitleText": "寄件码下单",
-            "navigationBarBackgroundColor": "#fff",
-            "navigationBarTextStyle": "black",
+						"navigationBarBackgroundColor": "#fff",
+						"navigationBarTextStyle": "black",
             "enablePullDownRefresh": false
           }
         },
@@ -538,8 +536,6 @@
           "path": "sheetTemplate/sheetTemplate",
           "style": {
             "enablePullDownRefresh": false,
-            "navigationBarBackgroundColor": "#fff",
-            "navigationBarTextStyle": "black",
             "navigationBarTitleText": "面单模板"
           }
         },
@@ -710,6 +706,8 @@
           "path": "center/page/addShop/addShop",
           "style": {
             "navigationBarTitleText": "添加电商店铺",
+			"navigationBarBackgroundColor": "#fff",
+			"navigationBarTextStyle": "black",
             "enablePullDownRefresh": false
           }
         },
@@ -725,8 +723,6 @@
           "path": "center/page/printerManagement/printerManagement",
           "style": {
             "navigationBarTitleText": "打印机管理",
-            "navigationBarBackgroundColor": "#fff",
-            "navigationBarTextStyle": "black",
             "enablePullDownRefresh": false
           }
         },
@@ -746,7 +742,10 @@
         },
         {
           "path": "center/page/shopMange/shopMange",
-          "style": {}
+          "style": {
+			  "navigationBarBackgroundColor": "#fff",
+			  "navigationBarTextStyle": "black"
+		  }
         },
         {
           "path": "center/page/eFaceAccount/eFaceAccount",

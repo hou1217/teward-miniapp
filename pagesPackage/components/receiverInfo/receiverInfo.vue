@@ -256,7 +256,7 @@ export default {
   width: 36rpx;
   height: 36rpx;
   border-radius: 50%;
-  background: #0699EE;
+  background: #0659EE;
   margin-left: 40rpx;
   margin-right: 20rpx;
   color: #fff;

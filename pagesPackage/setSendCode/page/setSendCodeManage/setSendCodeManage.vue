@@ -143,7 +143,7 @@ export default {
 		                                cancelText: '暂不登录',
 		                                confirmText: '立即登录',
 		                                cancelColor: '#333333',
-		                                confirmColor: '#0699EE',
+		                                confirmColor: '#0659EE',
 		                                success: function (res) {
 		                                    uni.hideLoading();
 		
@@ -240,10 +240,10 @@ export default {
 				height: 66rpx;
 				line-height: 66rpx;
 				text-align: center;
-				border: 2rpx solid #0699EE;
+				border: 2rpx solid #0659EE;
 				background-color: #d8eafe;
 				border-radius: 10rpx;
-				color: #0699EE;
+				color: #0659EE;
 				font-size: 28rpx;
 				margin-bottom: 28rpx;
 			}
@@ -259,7 +259,7 @@ export default {
 				width: 690rpx;
 				height: 80rpx;
 				line-height: 80rpx;
-				background-color: #0699EE;
+				background-color: #0659EE;
 				border-radius: 10rpx;
 				color: #fff;
 				font-size: 32rpx;

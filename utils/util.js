@@ -131,7 +131,7 @@ const showModal = (content) => {
     showCancel: false,
     confirmText: '确定',
     cancelColor: '#333333',
-    confirmColor: '#0699EE'
+    confirmColor: '#0659EE'
   });
 };
 
@@ -418,7 +418,7 @@ function makePhoneCall(value) {
       content: value,
       confirmText: '拨打',
       cancelColor: '#333333',
-      confirmColor: '#0699EE',
+      confirmColor: '#0659EE',
       success: (res) => {
         if (res.confirm) {
           uni.makePhoneCall({

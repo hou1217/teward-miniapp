@@ -458,7 +458,7 @@ export default {
                 height: 570,
                 views: [{
                   type: 'image',
-                  url: 'https://fscdn.zto.com/fs8/M01/BC/23/CgRfYWOOl5iAPqEtAAR3WIJM548090.png',
+                  url: 'https://fscdn.zto.com/fs8/M05/08/14/CgRfYWOZPruARYfHAAQluLy3FLM629.png',
                   top: 0,
                   left: 0,
                   width: 345,
@@ -468,7 +468,7 @@ export default {
                   type: 'image',
                   url: that.userInfo.avatarUrl,
                   borderRadius: '50%',
-                  top: 38,
+                  top: 34,
                   left: 30,
                   width: 32,
                   height: 32
@@ -482,7 +482,7 @@ export default {
                   color: '#2F5EB0',
                   textAlign: 'left',
                   top: 42,
-                  left: 65
+                  left: 75
                 },
                 {
                   type: 'image',
@@ -737,7 +737,7 @@ export default {
                     cancelText: '暂不登录',
                     confirmText: '立即登录',
                     cancelColor: '#333333',
-                    confirmColor: '#0699EE',
+                    confirmColor: '#0659EE',
                     success: function (res) {
                       uni.hideLoading();
 
@@ -1102,13 +1102,13 @@ button[disabled]:not([type]) {
 }
 
 .shopPromptText {
-  font-size: 34rpx;
+  font-size: 28rpx;
   color: #333333;
   font-weight: 600;
 }
 
 .addShopBtn {
-  font-size: 24rpx;
+  font-size: 28rpx;
   color: #0659EE;
 }
 

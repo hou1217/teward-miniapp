@@ -951,7 +951,7 @@ export default {
 	width: 36rpx;
 	height: 36rpx;
 	border-radius: 50%;
-	background: #0699EE;
+	background: #0659EE;
 	color: #fff;
 	font-size: 22rpx;
 	display: flex;

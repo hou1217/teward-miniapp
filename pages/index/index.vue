@@ -457,7 +457,7 @@ export default {
               content: '登录失败，请重试',
               showCancel: false,
               cancelColor: '#333333',
-              confirmColor: '#0699EE',
+              confirmColor: '#0659EE',
               success: (res) => { }
             });
           });
@@ -567,7 +567,7 @@ export default {
                 cancelText: '取消',
                 confirmText: '查看介绍',
                 cancelColor: '#333333',
-                confirmColor: '#0699EE',
+                confirmColor: '#0659EE',
                 success(res) {
                   if (res.confirm) {
                     uni.navigateTo({
@@ -718,7 +718,7 @@ export default {
                 showCancel: false,
                 title: '连接失败',
                 content: '手机蓝牙未开启,请前往开启',
-                confirmColor: '#0699EE'
+                confirmColor: '#0659EE'
               });
             } else {
               uni.showModal({
@@ -726,7 +726,7 @@ export default {
                 title: '连接失败',
                 content: '请检查蓝牙打印设备 ‘是否开启’ 或 ‘是否在通信范围内’ 或 ‘是否有可用的服务’...',
                 cancelColor: '#333333',
-                confirmColor: '#0699EE'
+                confirmColor: '#0659EE'
               });
             }
 
@@ -980,7 +980,7 @@ export default {
                     cancelText: '暂不登录',
                     confirmText: '立即登录',
                     cancelColor: '#333333',
-                    confirmColor: '#0699EE',
+                    confirmColor: '#0659EE',
                     success(res) {
                       uni.hideLoading();
 
@@ -1078,7 +1078,7 @@ export default {
               content: `您还没有授权获取微信名称和头像`,
               showCancel: false,
               confirmText: '去授权',
-              confirmColor: '#0699EE',
+              confirmColor: '#0659EE',
               success: (res) => {
                 if (res.confirm) {
                   uni.getUserProfile({

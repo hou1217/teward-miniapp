@@ -280,7 +280,7 @@ export default {
                 content: '确认停止分享账号信息吗？',
                 confirmText: '删除',
                 cancelColor: '#333333',
-                confirmColor: '#0699EE',
+                confirmColor: '#0659EE',
 
                 success(res) {
                     if (res.confirm) {

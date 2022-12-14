@@ -20,7 +20,7 @@
             <view class="express-status hasExpress"
                   v-if="!expressNull">{{expressInfo.traces[0].scanType}}</view>
             <view class="express-status"
-                  v-else><text style="color: #0699EE;padding-right: 20rpx;">待揽收</text>暂无物流详情</view>
+                  v-else><text style="color: #0659EE;padding-right: 20rpx;">待揽收</text>暂无物流详情</view>
             <view class="express-name">快递公司：{{expressNameList[options.expressNo] || ''}}</view>
           </view>
         </view>
@@ -337,7 +337,7 @@ export default {
                       cancelText: '暂不登录',
                       confirmText: '立即登录',
                       cancelColor: '#333333',
-                      confirmColor: '#0699EE',
+                      confirmColor: '#0659EE',
                       success: function (res) {
                         uni.hideLoading();
 
@@ -542,7 +542,7 @@ export default {
               content: mapData.senderAddress.city,
               fontSize: 14,
               color: '#ffffff',
-              bgColor: '#0699EE',
+              bgColor: '#0659EE',
               padding: 4,
               borderRadius: 4,
               display: 'ALWAYS'
@@ -587,7 +587,7 @@ export default {
                     content: mapData.receiverAddress.city,
                     fontSize: 14,
                     color: '#ffffff',
-                    bgColor: '#0699EE',
+                    bgColor: '#0659EE',
                     padding: 4,
                     borderRadius: 4,
                     display: 'ALWAYS'
@@ -676,7 +676,7 @@ export default {
                     content: mapData.traces[0].address.city,
                     fontSize: 14,
                     color: '#ffffff',
-                    bgColor: '#0699EE',
+                    bgColor: '#0659EE',
                     padding: 4,
                     borderRadius: 4,
                     display: 'ALWAYS'
@@ -759,7 +759,7 @@ export default {
                             content: mapData.receiverAddress.city,
                             fontSize: 14,
                             color: '#ffffff',
-                            bgColor: '#0699EE',
+                            bgColor: '#0659EE',
                             padding: 4,
                             borderRadius: 4,
                             display: 'ALWAYS'
@@ -864,7 +864,7 @@ export default {
               content: mapData.senderAddress.city,
               fontSize: 14,
               color: '#ffffff',
-              bgColor: '#0699EE',
+              bgColor: '#0659EE',
               padding: 4,
               borderRadius: 4,
               display: 'ALWAYS'
@@ -908,7 +908,7 @@ export default {
                   content: mapData.receiverAddress.city,
                   fontSize: 14,
                   color: '#ffffff',
-                  bgColor: '#0699EE',
+                  bgColor: '#0659EE',
                   padding: 4,
                   borderRadius: 4,
                   display: 'ALWAYS'
@@ -1052,7 +1052,7 @@ export default {
             background-color: #bdbdbd;
             border-radius: 50%;
             &.active {
-              background-color: #0699EE;
+              background-color: #0659EE;
             }
           }
           .express-info-detail-image {
@@ -1166,7 +1166,7 @@ export default {
           font-weight: 500;
           color: #333333;
           &.hasExpress {
-            color: #0699EE;
+            color: #0659EE;
           }
         }
         .express-name {

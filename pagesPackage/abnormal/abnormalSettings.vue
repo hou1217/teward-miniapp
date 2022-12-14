@@ -71,7 +71,7 @@ export default {
 			recList: [1, 2, 3, 4, 5, 6, 7],
 			signList: [1, 2, 3, 4, 5, 6, 7],
 			dayList: [],
-			indicatorStyle: `height: 55px;color: #0699EE;`,
+			indicatorStyle: `height: 55px;color: #0659EE;`,
 			type: '',
 			abnormalList: []
 		};

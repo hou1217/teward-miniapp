@@ -34,7 +34,7 @@ const outStore = new Store({
                     content: event.currentTarget.dataset.value,
                     confirmText: '拨打',
                     cancelColor: '#333333',
-                    confirmColor: '#0699EE',
+                    confirmColor: '#0659EE',
                     success: (res) => {
                         if (res.confirm) {
                             uni.makePhoneCall({

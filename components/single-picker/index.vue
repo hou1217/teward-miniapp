@@ -131,8 +131,8 @@
 			color: #333333;
 			.close {
 				position: absolute;
-				top: 37rpx;
-				right: 37rpx;
+				top: 28rpx;
+				right: 30rpx;
 			}
 		}
 	}

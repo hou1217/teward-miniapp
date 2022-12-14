@@ -17,7 +17,7 @@
         <view class="cell">
           <text class="label">手机号</text>
           <text class="value"
-                style="color: #0699EE"
+                style="color: #0659EE"
                 :data-value="staffMobile"
                 @tap.stop.prevent="makePhoneCallEvent(staffMobile)">{{ staffMobile }}</text>
         </view>
@@ -373,7 +373,7 @@ export default {
               content: '已短信提醒快递员，请耐心等待~',
               showCancel: false,
               cancelColor: '#333333',
-              confirmColor: '#0699EE'
+              confirmColor: '#0659EE'
             });
           } else if (res.statusCode == 'S101') {
             uni.showModal({
@@ -382,7 +382,7 @@ export default {
               cancelText: '再等等',
               confirmText: '拨打电话',
               cancelColor: '#333333',
-              confirmColor: '#0699EE',
+              confirmColor: '#0659EE',
               success: res => {
                 if (res.confirm) {
                   uni.makePhoneCall({
@@ -498,7 +498,7 @@ export default {
       width: 50%;
       font-size: 34rpx;
       font-weight: 500;
-      color: #0699EE;
+      color: #0659EE;
       text-align: center;
       padding: 30rpx 0;
     }
@@ -632,12 +632,12 @@ export default {
   line-height: 88rpx;
   text-align: center;
   box-sizing: border-box;
-  border: 2rpx solid #0699EE;
+  border: 2rpx solid #0659EE;
   border-radius: 8rpx;
   margin: 0 auto;
   margin-top: 60rpx;
   font-size: 32rpx;
-  color: #0699EE;
+  color: #0659EE;
 }
 .stop {
   padding: 20rpx 30rpx 40rpx 30rpx;
@@ -649,7 +649,7 @@ export default {
   line-height: 80rpx;
   text-align: center;
   border-radius: 8rpx;
-  background: #0699EE;
+  background: #0659EE;
   color: #fff;
   font-size: 34rpx;
 }

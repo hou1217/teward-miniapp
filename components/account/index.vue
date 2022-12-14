@@ -64,7 +64,7 @@
         <!-- 同意协议 -->
         <view class="agreement" @tap.stop.prevent="onAgree" v-if="!isAuditing">
             <icon v-if="!agree" type="circle" size="15" />
-            <icon v-if="agree" type="success" size="15" color="#0699EE" />
+            <icon v-if="agree" type="success" size="15" color="#0659EE" />
             <text>我已经阅读并同意</text>
             <text style="color: #0f92f4" @tap.stop.prevent="openAgreement">《隐私政策协议》</text>
         </view>
@@ -450,7 +450,7 @@ export default {
 }
 
 .fc-blue {
-    color: #0699EE;
+    color: #0659EE;
 }
 
 .fc-white {
@@ -481,7 +481,7 @@ export default {
     height: 60rpx;
     line-height: 60rpx;
     text-align: center;
-    border: 2rpx solid #0699EE;
+    border: 2rpx solid #0659EE;
     border-radius: 10rpx;
 }
 
@@ -496,7 +496,7 @@ export default {
     line-height: 88rpx;
     text-align: center;
     margin: 0 auto;
-    background: #0699EE;
+    background: #0659EE;
     border-radius: 8rpx;
 }
 

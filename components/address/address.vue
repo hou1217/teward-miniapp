@@ -2,7 +2,7 @@
     <block>
         <view class="container">
             <view class="data" @tap="checkAddress">
-                <radio v-if="mode == 2" :checked="checked" color="#0699EE" style="transform: scale(0.6); padding-left: 20rpx" />
+                <radio v-if="mode == 2" :checked="checked" color="#0659EE" style="transform: scale(0.6); padding-left: 20rpx" />
 
                 <view class="address" :style="mode == 1 ? 'padding-left: 30rpx;' : ''">
                     <view class="info1">
@@ -193,10 +193,10 @@ export default {
 
 .default {
     padding: 2rpx 12rpx;
-    color: #0699EE;
+    color: #0659EE;
     font-size: 22rpx;
     line-height: 32rpx;
-    border: 1px solid #0699EE;
+    border: 1px solid #0659EE;
 }
 
 .del-btn {

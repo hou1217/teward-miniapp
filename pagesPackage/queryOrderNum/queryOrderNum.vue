@@ -152,7 +152,7 @@ export default {
 			uni.showModal({
 					title: '',
 					cancelColor: '#999999',
-					confirmColor: '#0699EE',
+					confirmColor: '#0659EE',
 					content: '你确定要删除本条搜索历史吗？',
 					success: function(res) {
 						if (res.confirm) {
@@ -302,7 +302,7 @@ export default {
 				uni.showModal({
 					title: '',
 					cancelColor: '#999999',
-					confirmColor: '#0699EE',
+					confirmColor: '#0659EE',
 					content: '你确定要清空搜索历史吗？',
 					success: function(res) {
 						if (res.confirm) {
@@ -419,7 +419,7 @@ export default {
 			width: 50%;
 			font-size: 34rpx;
 			font-weight: 500;
-			color: #0699EE;
+			color: #0659EE;
 			text-align: center;
 			padding: 30rpx 0;
 		}
@@ -481,7 +481,7 @@ export default {
 		}
 		.searchInput {
 			border-radius: 36rpx;
-			border: 2rpx solid #0699EE;
+			border: 2rpx solid #0659EE;
 			height: 68rpx;
 			padding-left: 70rpx;
 			font-size: 28rpx;
@@ -526,7 +526,7 @@ export default {
 	line-height: 80rpx;
 	color: #ffffff;
 	margin: 10rpx auto;
-	background-color: #0699EE;
+	background-color: #0659EE;
 	margin-top: 60rpx;
 	font-size: 32rpx;
 }

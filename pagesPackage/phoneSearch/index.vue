@@ -793,7 +793,7 @@ export default {
                       cancelText: '暂不登录',
                       confirmText: '立即登录',
                       cancelColor: '#333333',
-                      confirmColor: '#0699EE',
+                      confirmColor: '#0659EE',
                       success: function (res) {
                         uni.hideLoading();
 
@@ -887,7 +887,7 @@ page {
         padding-left: 14rpx;
         font-size: 28rpx;
         font-weight: 500;
-        color: #0699EE;
+        color: #0659EE;
       }
     }
     .look-column-right {
@@ -906,7 +906,7 @@ page {
 /* pages/phoneSearch/index.wxss */
 .tab-zone {
   display: flex;
-  background: #0699EE;
+  background: #0659EE;
 }
 .tab {
   width: 50%;
@@ -948,7 +948,7 @@ page {
     background-color: #fefaf3;
   }
   .search-zone {
-    background-color: #0699EE;
+    background-color: #0659EE;
     padding: 15rpx 20rpx;
     display: flex;
     align-items: center;
@@ -965,7 +965,7 @@ page {
       }
       .searchInput {
         border-radius: 36rpx;
-        border: 2rpx solid #0699EE;
+        border: 2rpx solid #0659EE;
         height: 68rpx;
         padding-left: 70rpx;
         font-size: 28rpx;
@@ -1037,8 +1037,8 @@ page {
 }
 
 .navItemSelected {
-  color: #0699EE;
-  border-bottom: 4rpx solid #0699EE;
+  color: #0659EE;
+  border-bottom: 4rpx solid #0659EE;
 }
 
 .searchBox {
@@ -1078,7 +1078,7 @@ page {
 
 .selectedDateType {
   color: #fff;
-  background: #0699EE;
+  background: #0659EE;
 }
 
 .searchType text:first-child {
@@ -1150,7 +1150,7 @@ page {
 }
 
 .orderSendType .send {
-  background: #0699EE;
+  background: #0659EE;
 }
 
 .orderDetail {

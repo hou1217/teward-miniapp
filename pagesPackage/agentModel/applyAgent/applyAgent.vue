@@ -490,7 +490,7 @@ export default {
                             content: `代理申请人和供货商不可为同一人，请他人代理二维码申请`,
                             showCancel: false,
                             cancelColor: '#333333',
-                            confirmColor: '#0699EE',
+                            confirmColor: '#0659EE',
                             success: (res) => {
                                 // this.onLoad(options)
                             }
@@ -701,7 +701,7 @@ export default {
 }
 
 .submitBtn {
-    background: #0699EE;
+    background: #0659EE;
     color: #fff;
     font-size: 32rpx;
     height: 88rpx;
@@ -737,7 +737,7 @@ export default {
 }
 
 .blurColor {
-    color: #0699EE;
+    color: #0659EE;
 }
 
 .successBtn {
@@ -745,8 +745,8 @@ export default {
     height: 80rpx;
     text-align: center;
     font-size: 32rpx;
-    color: #0699EE;
-    border: 2rpx solid #0699EE;
+    color: #0659EE;
+    border: 2rpx solid #0659EE;
     border-radius: 10rpx;
     margin: 0 auto;
     line-height: 80rpx;

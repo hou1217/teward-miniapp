@@ -249,6 +249,6 @@ export default {
     line-height: 90rpx;
     text-align: center;
     color: #fff;
-    background: #0699EE;
+    background: #0659EE;
 }
 </style>

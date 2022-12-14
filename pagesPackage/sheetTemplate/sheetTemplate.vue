@@ -147,7 +147,7 @@ export default {
 											cancelText: '暂不登录',
 											confirmText: '立即登录',
 											cancelColor: '#333333',
-											confirmColor: '#0699EE',
+											confirmColor: '#0659EE',
 											success: function(res) {
 												uni.hideLoading();
 		
@@ -398,9 +398,9 @@ export default {
 		border: 2rpx solid #F6F6F6;
 		&.active {
 			background-color: #EEF6FF;
-			border: 2rpx solid #0699EE;
+			border: 2rpx solid #0659EE;
 			.tab-text {
-				color: #0699EE;
+				color: #0659EE;
 			}
 		}
 		.tab-text {

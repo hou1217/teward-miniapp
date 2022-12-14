@@ -115,12 +115,12 @@ export default {
 }
 
 .btn1 {
-    border: 2rpx solid #0699EE;
-    color: #0699EE;
+    border: 2rpx solid #0659EE;
+    color: #0659EE;
 }
 
 .btn2 {
-    background-color: #0699EE;
+    background-color: #0659EE;
     color: #fff;
 }
 </style>
