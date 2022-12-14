@@ -161,7 +161,7 @@ export default {
     url = '/pagesPackage/orderWay/index?billCode=' + this.orderInfo.billCode + '&expressNo=' + this.orderInfo.expressNo + '&phone=' + (this.orderInfo.sendMobile || this.orderInfo.recMobile)
     // url = '/pagesPackage/orderWay/index?billCode=' + this.orderInfo.billCode;
     return {
-      title: `运单号：${this.orderInfo.billCode}的物流信息`,
+      title: `运单号：${this.orderInfo.billCode}`,
       path: url,
       imageUrl: 'https://fscdn.zto.com/fs21/M01/C1/31/CgRRhWORtkGAI_4EAACZH5e-SiY080.png',
       success: function (res) {

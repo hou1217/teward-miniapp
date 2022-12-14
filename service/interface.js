@@ -30,7 +30,7 @@ export let getShopsData = async (param) => {
             //     shopName: '选择全部'
             // });
             list.forEach((item, i) => {
-                if (item.isEffective === '1') {
+                if (item.isEffective === '1' && (item.paltformId !== 'Jd' && item.paltformId !== 'Pdd' && item.paltformId !== 'LuBan' && item.paltformId !== 'KuaiShou' && item.paltformId !== 'YouZan')) {
                     array.push(item);
                     arrayId.push(item.shopId);
                 }

@@ -11,7 +11,7 @@ export const menuList = [
 			{
 			    image: 'https://fscdn.zto.com/fs8/M02/2E/FA/CgRRcWOYKQ-AQoC1AAAU526GVpQ273.png',
 			    url: '/pagesPackage/sendAddressBook/sendAddressBook',
-			    name: '寄件人地址',
+			    name: '发件人地址',
 			    eventId: 'send_address'
 			},
 			{
@@ -30,7 +30,7 @@ export const menuList = [
            {
                image: 'https://fscdn.zto.com/fs8/M03/41/BE/CgRfYWOIRP-AB0SKAAASUc1G1pc312.png',
                url: '/pagesPackage/center/page/printerManagement/printerManagement',
-               name: '打印机链接',
+               name: '打印机管理',
                eventId: 'tools_printer'
            }
         ]

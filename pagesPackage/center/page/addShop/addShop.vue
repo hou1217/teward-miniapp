@@ -4,7 +4,7 @@
 			<view>中通快递管家小程序当前支持导入以下电商平台订单。</view>
 			<view>
 				<text>注：</text>
-				<text class="yellowColor">拼多多、抖音、京东、快手</text>
+				<text class="yellowColor">拼多多、抖音、京东、快手、有赞</text>
 				<text>电商平台订单获取与打印，请访问中通快递管家网页版(</text>
 				<text class="blueColor" @tap="copyLink">https://vip.zto.com</text>
 				<text>)</text>

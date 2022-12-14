@@ -18,7 +18,7 @@
 				<!-- 已打印 -->
 				<view v-else class="order_time">打印：{{ item.printDate }} ({{ item.printCount }} 次)</view>
 
-				<view class="send_name" v-if="item.senderNickName">
+				<view class="send_name" v-if="item.senderNickName && item.plateFormID!== '淘宝订单'">
 					<text>来自：</text>
 					<image :src="item.sendHeadPic" class="nickNamePic"></image>
 					<text>{{ item.senderNickName }}</text>

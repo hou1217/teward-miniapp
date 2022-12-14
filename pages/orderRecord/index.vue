@@ -120,7 +120,7 @@ export default {
   onShareAppMessage: function (ops) {
     //运单号为空不可跳
     let url = '';
-
+	let title = ''
     if (ops.from === 'button') {
       let item = ops.target.dataset.text; // 来自页面内转发按钮
 
@@ -128,14 +128,14 @@ export default {
       this.setData({
         isShareAgain: true
       });
-
+		title = `运单号：${item.billCode}`
       url = '/pagesPackage/orderWay/index?billCode=' + item.billCode + '&expressNo=' + (item.expressNo || '') + '&phone=' + (item.sendMobile || item.recMobile || '')
     }
 
     return {
-      title: '转发',
+      title: title,
       path: url,
-      imageUrl: 'https://fscdn.zto.com/fs21/M00/C1/9E/CgRRhWORuDeAcc3CAAAn9swoNcs756.png',
+      imageUrl: 'https://fscdn.zto.com/fs21/M00/8D/21/CgRRhWOYR36ANdBgAALfPM5H5Xc441.png',
       success: function (res) {
         console.log('res', res);
       }

@@ -48,6 +48,22 @@
 				this.wxUser.avatarUrl = e.detail.avatarUrl
 			},
 			save() {
+				if (!this.wxUser.avatarUrl) {
+					uni.showToast({
+					    title: '请上传头像',
+					    icon: 'none',
+					    mask: true
+					});
+					return;
+				}
+				if (!this.wxUser.nickName) {
+					uni.showToast({
+					    title: '请输入昵称',
+					    icon: 'none',
+					    mask: true
+					});
+					return;
+				}
 				console.log('wxUser', this.wxUser)
 				uni.setStorageSync('shareUserInfo', this.wxUser)
 				uni.navigateBack({
@@ -89,6 +105,7 @@
 		background: #0659ee;
 		border-radius: 41rpx;
 		color: #fff;
+		text-align: center;
 		margin: 120rpx auto;
 	}
 	.nickInput {
