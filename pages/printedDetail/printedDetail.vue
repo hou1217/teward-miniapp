@@ -163,7 +163,7 @@ export default {
     return {
       title: `运单号：${this.orderInfo.billCode}`,
       path: url,
-      imageUrl: 'https://fscdn.zto.com/fs21/M01/C1/31/CgRRhWORtkGAI_4EAACZH5e-SiY080.png',
+      imageUrl: 'https://fscdn.zto.com/fs21/M00/8D/21/CgRRhWOYR36ANdBgAALfPM5H5Xc441.png',
       success: function (res) {
         console.log('res', res);
       }

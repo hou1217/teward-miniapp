@@ -164,7 +164,7 @@ export default {
     if (options.from == 'button') {
       var data = options.target.dataset.text; //上方data-id=shareBtn设置的值
       // 此处可以修改 shareObj 中的内容
-		shareObj.title = `订单号：${data.billCode}`
+		shareObj.title = `运单号：${data.billCode}`
       shareObj.path = '/pagesPackage/orderWay/index?billCode=' + data.billCode + '&expressNo=' + data.expressNo + '&phone=' + (data.sendMobile || data.recMobile);
     } else {
       shareObj.path = '/pages/printed/printed'

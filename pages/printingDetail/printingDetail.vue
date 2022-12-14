@@ -158,9 +158,9 @@ export default {
 		url = '/pagesPackage/orderWay/index?billCode=' + this.orderInfo.billCode + '&expressNo=' + this.orderInfo.expressNo + '&phone=' + (this.orderInfo.sendMobile || this.orderInfo.recMobile)
 	    // url = '/pages/index/index?billCode=' + this.orderInfo.billCode;
 	    return {
-	        title: `运单号：${this.orderInfo.billCode}的物流信息`,
+	        title: `运单号：${this.orderInfo.billCode}`,
 	        path: url,
-	        imageUrl: '/static/images/icon_shareWaybill.png',
+	        imageUrl: 'https://fscdn.zto.com/fs21/M00/8D/21/CgRRhWOYR36ANdBgAALfPM5H5Xc441.png',
 	        success: function (res) {
 	            console.log('res', res);
 	        }

@@ -1081,8 +1081,6 @@ export default {
     left: 0;
     background: #fff;
     width: 100%;
-    height: 100rpx;
-    box-shadow: 1px 1px 7rpx #e6e6e6 inset;
     display: flex;
     justify-content: center;
     align-items: center;
