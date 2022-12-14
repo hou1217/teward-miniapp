@@ -191,7 +191,7 @@ export default {
 }
 
 .record-status-dealing {
-    color: #3b95fa;
+    color: #0699EE;
 }
 
 .record-status-success {
@@ -203,7 +203,7 @@ export default {
 }
 
 .cancle-success {
-    color: #3b95fa;
+    color: #0699EE;
 }
 
 .action-btn {

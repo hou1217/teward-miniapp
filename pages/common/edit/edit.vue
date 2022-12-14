@@ -28,13 +28,13 @@
         </view>
         <!-- 保存到常用收件地址 -->
         <view :class="'news-default ' + (list.isDefault ? 'news-default-is' : '')" v-if="defaultRec" @tap="onDefault">
-            <icon type="success" size="15" color="#3b95fa" v-if="list.isDefault"></icon>
+            <icon type="success" size="15" color="#0699EE" v-if="list.isDefault"></icon>
             <icon type="circle" size="15" v-if="list.isDefault"></icon>
             <view class="default-text">保存到常用收件地址</view>
         </view>
         <!-- 设为默认寄件人 -->
         <view :class="'news-default ' + (list.isDefault ? 'news-default-is' : '')" v-if="defaultSend" @tap="onDefault">
-            <icon type="success" size="15" color="#3b95fa" v-if="list.isDefault"></icon>
+            <icon type="success" size="15" color="#0699EE" v-if="list.isDefault"></icon>
             <icon type="circle" size="15" v-if="list.isDefault"></icon>
             <view class="default-text">设为默认寄件人</view>
         </view>
@@ -524,7 +524,7 @@ export default {
     vertical-align: middle;
 }
 .news-default-is {
-    color: #3b95fa;
+    color: #0699EE;
 }
 .addr-box {
     display: inline-block;

@@ -217,7 +217,7 @@
 	}
 
 	.blueColor {
-		color: #3b95fa;
+		color: #0699EE;
 	}
 
 	.info {

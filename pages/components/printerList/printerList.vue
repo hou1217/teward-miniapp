@@ -66,7 +66,7 @@ export default {
                         content: '附近没有搜索到打印机，请尝试重启打印机',
                         cancelText: '设备管理',
                         confirmText: '我知道了',
-                        cancelColor: '#3B95FA',
+                        cancelColor: '#0699EE',
                         confirmColor: '#999999',
                         success: function (res) {
                             uni.hideLoading();

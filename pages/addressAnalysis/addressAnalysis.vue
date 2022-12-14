@@ -20,7 +20,7 @@
             </view>
             <view class="addr">
                 <view :class="'default ' + (isSave ? '_default' : '')" @tap="onSave">
-                    <icon type="success" size="15" color="#3b95fa" v-if="isSave"></icon>
+                    <icon type="success" size="15" color="#0699EE" v-if="isSave"></icon>
                     <icon type="circle" size="15" v-else></icon>
                     <view class="default-text">
                         <!-- <view class="default-text-prompt">
@@ -172,7 +172,7 @@ export default {
                                         cancelText: '暂不登录',
                                         confirmText: '立即登录',
                                         cancelColor: '#333333',
-                                        confirmColor: '#3B95FA',
+                                        confirmColor: '#0699EE',
                                         success: function (res) {
                                             uni.hideLoading();
 
@@ -445,7 +445,7 @@ page {
 }
 
 ._default {
-    color: #3b95fa;
+    color: #0699EE;
 }
 
 .default-text {
@@ -483,7 +483,7 @@ page {
 
 .addr-empty {
     font-size: 26rpx;
-    color: #3b95fa;
+    color: #0699EE;
     padding: 20rpx;
 }
 
@@ -508,7 +508,7 @@ page {
 }
 
 .intell_btn {
-    background: #3b95fa;
+    background: #0699EE;
 }
 
 .disable {

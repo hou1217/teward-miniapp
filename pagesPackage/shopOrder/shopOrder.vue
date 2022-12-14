@@ -263,7 +263,7 @@ export default {
         //     content: '关注“中通快递管家”公众号，及时接收消息',
         //     cancelText: '取消',
         //     confirmText: '去关注',
-        //     confirmColor: '#3B95FA',
+        //     confirmColor: '#0699EE',
         //     success (res) {
         //       console.log(res)
         //       if (res.confirm) { // 点击确认
@@ -300,7 +300,7 @@ export default {
                                             cancelText: '暂不登录',
                                             confirmText: '立即登录',
                                             cancelColor: '#333333',
-                                            confirmColor: '#3B95FA',
+                                            confirmColor: '#0699EE',
                                             success: function (res) {
                                                 uni.hideLoading();
 
@@ -547,7 +547,7 @@ getUserInfo: function(e) {
 		font-size: 24rpx;
 	}
 	.selfSettings {
-		color: #3B95FA;
+		color: #0699EE;
 		font-size: 26rpx;
 	}
 .top {
@@ -579,8 +579,8 @@ getUserInfo: function(e) {
 }
 .curr {
     color: #fff;
-    border-color: #3b95fa;
-    background-color: #3b95fa;
+    border-color: #0699EE;
+    background-color: #0699EE;
 }
 .time {
     position: absolute;
@@ -641,12 +641,12 @@ getUserInfo: function(e) {
 }
 .num {
     font-size: 56rpx;
-    color: #3B95FA;
+    color: #0699EE;
     margin-top: 15rpx;
 }
 .set-tips {
     float: right;
-    color: #3b95fa;
+    color: #0699EE;
 }
 
 .modal-content {
@@ -692,6 +692,6 @@ getUserInfo: function(e) {
 }
 
 .modal-content .button view:last-child {
-    color: #3b95fa;
+    color: #0699EE;
 }
 </style>

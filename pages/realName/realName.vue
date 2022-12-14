@@ -111,7 +111,7 @@
                     <!-- 同意协议 -->
                     <view class="agreement" @tap.stop.prevent="onAgree" v-if="!isAuditing">
                         <icon v-if="!agree" type="circle" size="15" />
-                        <icon v-if="agree" type="success" size="15" color="#3b95fa" />
+                        <icon v-if="agree" type="success" size="15" color="#0699EE" />
                         <text>我已经阅读并同意</text>
                         <text style="color: #0f92f4" @tap.stop.prevent="openAgreement">《隐私权政策》</text>
                     </view>
@@ -497,7 +497,7 @@ export default {
                                     cancelText: '暂不打印',
                                     confirmText: '继续打印',
                                     cancelColor: '#333333',
-                                    confirmColor: '#3B95FA',
+                                    confirmColor: '#0699EE',
                                     success: function (res) {
                                         uni.hideLoading();
 

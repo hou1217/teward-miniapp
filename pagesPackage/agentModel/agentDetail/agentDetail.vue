@@ -159,7 +159,7 @@ export default {
                 content: '确认终止合作？终止合作后，代理将无法提交订单给你',
                 confirmText: '终止合作',
                 cancelColor: '#333333',
-                confirmColor: '#3B95FA',
+                confirmColor: '#0699EE',
 
                 success(res) {
                     if (res.confirm) {
@@ -185,7 +185,7 @@ export default {
                                         content: '亲，终止合作前请先把该代理提交的订单处理完成',
                                         showCancel: false,
                                         confirmText: '知道了',
-                                        confirmColor: '#3B95FA',
+                                        confirmColor: '#0699EE',
                                         success: (res) => {}
                                     });
                                 } else {
@@ -211,7 +211,7 @@ export default {
                 content: '确认重新合作？重新合作后，该代理将可以重新提交订单给您',
                 confirmText: '重新合作',
                 cancelColor: '#333333',
-                confirmColor: '#3B95FA',
+                confirmColor: '#0699EE',
 
                 success(res) {
                     if (res.confirm) {
@@ -296,7 +296,7 @@ export default {
     font-size: 24rpx;
     color: #fff;
     text-align: center;
-    background: #3b95fa;
+    background: #0699EE;
     border-radius: 36rpx;
 }
 
@@ -321,7 +321,7 @@ export default {
 }
 
 .phoneColor {
-    color: #3b95fa;
+    color: #0699EE;
 }
 
 .agentDateBox {
@@ -354,13 +354,13 @@ export default {
     height: 88rpx;
     font-size: 32rpx;
     background: #fff;
-    color: #3b95fa;
+    color: #0699EE;
     line-height: 88rpx;
-    border-color: #3b95fa;
+    border-color: #0699EE;
 }
 
 .endCooperateBtn::after {
-    border-color: #3b95fa;
+    border-color: #0699EE;
 }
 
 .cooperateBtn {

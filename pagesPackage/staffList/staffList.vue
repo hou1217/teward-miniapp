@@ -146,7 +146,7 @@ export default {
                                         cancelText: '暂不登录',
                                         confirmText: '立即登录',
                                         cancelColor: '#333333',
-                                        confirmColor: '#3B95FA',
+                                        confirmColor: '#0699EE',
                                         success: function (res) {
                                             uni.hideLoading();
 
@@ -246,7 +246,7 @@ export default {
                 content: '请扫描中通快递员的专属二维码，提交合作申请',
                 confirmText: '去扫描',
                 cancelColor: '#333333',
-                confirmColor: '#3B95FA',
+                confirmColor: '#0699EE',
                 success: (res) => {
                     if (res.confirm) {
                         uni.scanCode({
@@ -477,7 +477,7 @@ export default {
 }
 
 .blue {
-    color: #3b95fa;
+    color: #0699EE;
 }
 
 .red {

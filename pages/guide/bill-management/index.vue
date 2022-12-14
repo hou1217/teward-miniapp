@@ -52,7 +52,7 @@ export default {
 .title {
     font-size: 48rpx;
     font-weight: bold;
-    color: #3b95fa;
+    color: #0699EE;
     line-height: 50rpx;
     text-align: center;
     margin-top: 50rpx;
@@ -61,7 +61,7 @@ export default {
 
 .title::before {
     content: '';
-    border-bottom: 1rpx solid #3b95fa;
+    border-bottom: 1rpx solid #0699EE;
     width: 80rpx;
     position: absolute;
     top: 26rpx;
@@ -70,7 +70,7 @@ export default {
 
 .title::after {
     content: '';
-    border-bottom: 1rpx solid #3b95fa;
+    border-bottom: 1rpx solid #0699EE;
     width: 80rpx;
     position: absolute;
     top: 26rpx;
@@ -95,7 +95,7 @@ export default {
     display: inline-block;
     margin-right: 30rpx;
     border-radius: 18rpx;
-    background-color: #3b95fa;
+    background-color: #0699EE;
     color: #fff;
     line-height: 36rpx;
     text-align: center;

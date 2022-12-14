@@ -175,7 +175,7 @@ export default {
   height: 29rpx;
   line-height: 29rpx;
   font-size: 30rpx;
-  color: #3b95fa;
+  color: #0699EE;
   margin: 70rpx 0px 69rpx;
   white-space: nowrap;
   overflow: hidden;

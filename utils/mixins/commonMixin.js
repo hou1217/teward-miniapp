@@ -98,7 +98,7 @@ export const commonMixin = {
                 cancelText: '暂不登录',
                 confirmText: '立即登录',
                 cancelColor: '#333333',
-                confirmColor: '#3B95FA',
+                confirmColor: '#0699EE',
                 success(res) {
                   uni.hideLoading();
                   if (res.confirm) {

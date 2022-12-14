@@ -2,14 +2,14 @@
     <block>
         <i-cell-group title="请选择反馈类型" wux-class="content">
             <i-cell title="问题求助" is-link open-type="contact">
-                <i-icon slot="header" class="footer-tip" type="customerservice" :size="44" color="#3b95fa" />
+                <i-icon slot="header" class="footer-tip" type="customerservice" :size="44" color="#0699EE" />
                 <view slot="footer">
                     <text class="footer-tip">前往中通快递管家客服</text>
                     <i-icon type="enter" :size="30" color="#999" />
                 </view>
             </i-cell>
             <i-cell title="意见反馈" is-link open-type="feedback">
-                <i-icon slot="header" class="footer-tip" type="activity" :size="44" color="#3b95fa" />
+                <i-icon slot="header" class="footer-tip" type="activity" :size="44" color="#0699EE" />
                 <view slot="footer">
                     <text class="footer-tip">功能异常</text>
                     <i-icon type="enter" :size="30" color="#999" />

@@ -3,7 +3,7 @@
         <view class="header" @tap.stop.prevent="onCheck">
             <block v-if="showCheck" class="icon">
                 <icon v-if="!check" class="icon" type="circle" size="15" />
-                <icon v-if="check" class="icon" type="success" size="15" color="#3b95fa" />
+                <icon v-if="check" class="icon" type="success" size="15" color="#0699EE" />
             </block>
             <text class="header-left ellipsis">{{ mode ? '下单：' + (order.orderdate || '') : '打印：' + (order.printDate || '') + '(' + (item.printCount || '') + ' 次)' }}</text>
             <text class="header-right ellipsis">寄：{{ order.sendMan || '' }}</text>
