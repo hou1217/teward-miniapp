@@ -593,11 +593,17 @@
         },
         {
           "path": "wechatSalesmen/pages/myGoods/myGoods",
-          "style": {}
+          "style": {
+			  "navigationBarBackgroundColor": "#fff",
+			  "navigationBarTextStyle": "black",
+			  "enablePullDownRefresh": false
+		  }
         },
         {
           "path": "wechatSalesmen/pages/editOrAddGoods/editOrAddGoods",
           "style": {
+            "navigationBarBackgroundColor": "#fff",
+            "navigationBarTextStyle": "black",
             "enablePullDownRefresh": false
           }
         },
