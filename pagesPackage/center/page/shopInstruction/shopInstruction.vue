@@ -3,7 +3,14 @@
 		<view class="remark">{{getRemark()}}</view>
         <view class="step" :class="shopInfo.jumpPageDesc ? '' : 'flex1'">
             <view class="stepBox">
-                <view class="dot"></view>
+                <view class="dot">
+					<image mode="aspectFit" class="dot-top" src="https://fscdn.zto.com/fs8/M03/8A/A4/CgRRcWOIe8KAUm9HAAABZz1RNW8849.png"></image>
+					<view class="dot-middle">
+						<view class="dot-point"></view>
+						<view class="dot-point"></view>
+						<view class="dot-point"></view>
+					</view>
+				</view>
                 <view class="stepTitle">第一步：</view>
                 <view class="stepCon">
                     <button class="btn" @tap="copyLink">点击复制链接，在浏览器中打开</button>
@@ -11,14 +18,23 @@
                 </view>
             </view>
 
-            <view :class="'stepBox ' + (shopInfo.jumpPageDesc ? 'stepBoxLast' : '')" >
-                <view class="dot"></view>
+            <view class="stepBox" >
+                <view class="dot">
+                	<image mode="aspectFit" class="dot-top" src="https://fscdn.zto.com/fs8/M03/8A/A4/CgRRcWOIe8KAUm9HAAABZz1RNW8849.png"></image>
+                	<view class="dot-middle" v-if="!shopInfo.jumpPageDesc">
+                		<view class="dot-point"></view>
+                		<view class="dot-point"></view>
+                		<view class="dot-point"></view>
+                	</view>
+                </view>
                 <view class="stepTitle">第二步：</view>
                 <view class="stepCon">登录{{ shopInfo.paltformName }}账号授权快递管家</view>
             </view>
 
-            <view :class="'stepBox ' + (!shopInfo.jumpPageDesc ? 'stepBoxLast' : '')" v-if="!shopInfo.jumpPageDesc">
-                <view class="dot"></view>
+            <view class="stepBox" v-if="!shopInfo.jumpPageDesc">
+                <view class="dot">
+                	<image mode="aspectFit" class="dot-top" src="https://fscdn.zto.com/fs8/M03/8A/A4/CgRRcWOIe8KAUm9HAAABZz1RNW8849.png"></image>
+                </view>
                 <view class="stepTitle">第三步：</view>
                 <view class="stepCon">进入“打单-待打印”列表，同步订单进行打印</view>
             </view>
@@ -231,7 +247,6 @@ export default {
 }
 
 .stepBox {
-    border-left: 2rpx solid #0659EE;
     position: relative;
     padding: 1px;
     padding-left: 50rpx;
@@ -253,14 +268,33 @@ export default {
 }
 
 .dot {
-    width: 28rpx;
-    height: 28rpx;
-    border-radius: 50%;
-    background: #0659EE;
-    box-shadow: 0 0 20rpx #0659EE;
-    position: absolute;
+	position: absolute;
     top: 0;
-    left: -16rpx;
+    left: -5rpx;
+	height: 100%;
+	display: flex;
+	align-items: center;
+	flex-direction: column;
+	justify-content: flex-start;
+	.dot-top {
+		width: 28rpx;
+		height: 28rpx;
+	}
+	.dot-middle {
+		flex: 1;
+		    text-align: center;
+		    display: flex;
+		    flex-direction: column;
+		    align-items: center;
+		    justify-content: center;
+		.dot-point {
+			background-color: #D3D3D3;
+			width: 10rpx;
+			border-radius: 50%;
+			height: 10rpx;
+			margin-bottom: 20rpx;
+		}
+	}
 }
 
 .stepTitle {

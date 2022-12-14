@@ -168,7 +168,7 @@ export default {
     onShow: function () {
 		this.wxUser = uni.getStorageSync('shareUserInfo')
 		this.$state = app.globalData.store.getters
-        if (!app.globalData.store.getters.mobile || !app.globalData.store.getters.userInfo) {
+        if (!app.globalData.store.getters.mobile) {
             return;
         }
 

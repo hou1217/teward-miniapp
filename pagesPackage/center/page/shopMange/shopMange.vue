@@ -406,7 +406,7 @@
 								cancelColor: '#333333',
 								cancelText: '我知道了',
 								confirmColor: '#0659EE',
-								confirmText: '复制授权链接',
+								confirmText: '复制链接',
 								success: async (res) => {
 									if (res.confirm) {
 										uni.setClipboardData({
@@ -425,7 +425,7 @@
 								cancelColor: '#333333',
 								cancelText: '我知道了',
 								confirmColor: '#0659EE',
-								confirmText: '复制授权链接',
+								confirmText: '复制链接',
 								success: async (res) => {
 									if (res.confirm) {
 										uni.setClipboardData({

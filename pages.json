@@ -355,6 +355,8 @@
         {
           "path": "sendBack/index",
           "style": {
+            "navigationBarBackgroundColor": "#fff",
+            "navigationBarTextStyle": "black",
             "navigationBarTitleText": "一键退回",
             "enablePullDownRefresh": true,
             "navigationBarBackgroundColor": "#fff",
@@ -520,6 +522,8 @@
         {
           "path": "fixReceive/index",
           "style": {
+            "navigationBarBackgroundColor": "#fff",
+            "navigationBarTextStyle": "black",
             "navigationBarTitleText": "改收件信息",
             "navigationBarBackgroundColor": "#fff",
             "navigationBarTextStyle": "black",
@@ -612,11 +616,17 @@
         },
         {
           "path": "wechatSalesmen/pages/myGoods/myGoods",
-          "style": {}
+          "style": {
+            "navigationBarBackgroundColor": "#fff",
+            "navigationBarTextStyle": "black",
+            "enablePullDownRefresh": false
+          }
         },
         {
           "path": "wechatSalesmen/pages/editOrAddGoods/editOrAddGoods",
           "style": {
+            "navigationBarBackgroundColor": "#fff",
+            "navigationBarTextStyle": "black",
             "enablePullDownRefresh": false
           }
         },

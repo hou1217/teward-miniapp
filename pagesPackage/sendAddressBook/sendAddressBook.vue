@@ -706,7 +706,7 @@ export default {
 }
 
 .pb100 {
-    padding-bottom: 100rpx;
+    padding-bottom: 160rpx;
 }
 
 .new {
