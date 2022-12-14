@@ -660,6 +660,7 @@ page{
     font-size: 32rpx;
     border-radius: 44rpx;
 		color: #0659EE;
+		font-weight: bold;
 }
 .btn::after{
 	height: 0;

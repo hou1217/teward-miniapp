@@ -53,7 +53,7 @@ export default {
   onShareAppMessage: function () {
     return {
       title: `${this.wxUser.nickName} 邀请您查快件`,
-      imageUrl: 'https://fscdn.zto.com/fs21/M02/86/0D/CgRRhGORtteAEsXDAAAkZUoF-8A804.png',
+      imageUrl: 'https://fscdn.zto.com/fs8/M02/4E/46/CgRRcWOZb2eAZF2FAARAViNOQgo536.png',
       path: `/pagesPackage/phoneSearch/index?navSelected=2`
     };
   },
@@ -79,17 +79,26 @@ export default {
     saveImage() {
       uni.showLoading();
       let obj = {
-        width: 560,
-        height: 800,
+        width: 750,
+        height: 1000,
         views: [
           {
             type: 'image',
-            url: this.codeImg,
+            url: 'https://fscdn.zto.com/fs21/M00/AD/9A/CgRRhWOZcxaAfEkiAAypzcCbUqQ430.png',
             top: 0,
             left: 0,
-            width: 560,
-            height: 800
-          }
+            width: 750,
+            height: 1000
+          },
+					{
+					  type: 'text',
+					  content: '扫描二维码登录快递管家，即可查询快递的物流信息',
+					  fontSize: 26,
+					  color: '#333333',
+					  textAlign: 'left',
+					  top: 908,
+					  left: 70
+					}
         ]
       };
       this.setData({
