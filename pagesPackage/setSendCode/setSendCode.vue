@@ -41,7 +41,7 @@
 						    <text class="helpText">寄件码使用帮助</text>
 								<text class="ico"></text>
 						</view>
-            <view class="btnBox">
+            <view class="btnBox" :class="isHightScreen?'fixbtoom':''">
                 <button class="btn saveImage" @tap="saveImage">保存图片</button>
 				
                 <button class="btn shareDimensionCode" v-if="wxUer" open-type="share">分享寄件码</button>
@@ -84,7 +84,8 @@ export default {
                 phone: null
             },
 			      wxUer: null,
-						codeSendState: true
+						codeSendState: true,
+						isHightScreen: false
         };
     },
     /**
@@ -96,6 +97,14 @@ export default {
             eventId: '45003'
         };
         setBuriedPoint(params);
+				
+				uni.getSystemInfo({ 
+					success: (res) => {
+						if(res.windowHeight > 650) {
+							this.isHightScreen = true
+						}
+					}
+				})
     },
     /**
      * 生命周期函数--监听页面显示
@@ -645,6 +654,12 @@ page{
 	width: 100%;
 	height: 64rpx;
 	z-index: 2;
+}
+.fixbtoom{
+	position: fixed;
+	bottom: 80rpx;
+	left: 0;
+	z-index: 99;
 }
 .btnBox {
     width: 100%;
