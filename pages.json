@@ -355,6 +355,8 @@
         {
           "path": "sendBack/index",
           "style": {
+			  "navigationBarBackgroundColor": "#fff",
+			  "navigationBarTextStyle": "black",
             "navigationBarTitleText": "一键退回",
             "enablePullDownRefresh": true,
             "onReachBottomDistance": 10
@@ -455,6 +457,8 @@
         {
           "path": "my-problem/index",
           "style": {
+			  "navigationBarBackgroundColor": "#fff",
+			  "navigationBarTextStyle": "black",
             "navigationBarTitleText": "我的问题件"
           }
         },
@@ -465,6 +469,8 @@
         {
           "path": "bill-management/bill-management",
           "style": {
+			  "navigationBarBackgroundColor": "#fff",
+			  "navigationBarTextStyle": "black",
             "navigationBarTitleText": "账单管理"
           }
         },
@@ -490,8 +496,8 @@
           "path": "orderToBus/orderToBus",
           "style": {
             "navigationBarTitleText": "寄件码下单",
-						"navigationBarBackgroundColor": "#fff",
-						"navigationBarTextStyle": "black",
+			"navigationBarBackgroundColor": "#fff",
+			"navigationBarTextStyle": "black",
             "enablePullDownRefresh": false
           }
         },
@@ -507,6 +513,8 @@
         {
           "path": "fixReceive/index",
           "style": {
+			"navigationBarBackgroundColor": "#fff",
+			"navigationBarTextStyle": "black",
             "navigationBarTitleText": "改收件信息",
             "enablePullDownRefresh": true
           }
