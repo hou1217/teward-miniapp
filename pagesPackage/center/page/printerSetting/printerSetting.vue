@@ -218,7 +218,7 @@ export default {
                                 showCancel: false,
                                 title: '连接失败',
                                 content: '手机蓝牙未开启,请前往开启',
-                                confirmColor: '#3B95FA'
+                                confirmColor: '#0699EE'
                             });
                         } else {
                             uni.showModal({
@@ -226,7 +226,7 @@ export default {
                                 title: '连接失败',
                                 content: '请检查蓝牙打印设备 ‘是否开启’ 或 ‘是否在通信范围内’ 或 ‘是否有可用的服务’...',
                                 cancelColor: '#333333',
-                                confirmColor: '#3B95FA'
+                                confirmColor: '#0699EE'
                             });
                         }
 
@@ -482,7 +482,7 @@ export default {
 }
 
 .button-wap .disConnectedBtn {
-    background-color: #3b95fa;
+    background-color: #0699EE;
     color: #fff;
 }
 

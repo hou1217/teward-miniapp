@@ -231,7 +231,7 @@ export default {
 }
 
 .stepBox {
-    border-left: 2rpx solid #3b95fa;
+    border-left: 2rpx solid #0699EE;
     position: relative;
     padding: 1px;
     padding-left: 50rpx;
@@ -256,8 +256,8 @@ export default {
     width: 28rpx;
     height: 28rpx;
     border-radius: 50%;
-    background: #3b95fa;
-    box-shadow: 0 0 20rpx #3b95fa;
+    background: #0699EE;
+    box-shadow: 0 0 20rpx #0699EE;
     position: absolute;
     top: 0;
     left: -16rpx;
@@ -291,7 +291,7 @@ export default {
 }
 
 .blueColor {
-    color: #3b95fa;
+    color: #0699EE;
 }
 
 .addShop {

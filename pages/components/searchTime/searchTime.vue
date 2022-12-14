@@ -494,7 +494,7 @@ export default {
                       cancelText: '暂不登录',
                       confirmText: '立即登录',
                       cancelColor: '#333333',
-                      confirmColor: '#3B95FA',
+                      confirmColor: '#0699EE',
                       success: function (res) {
                         uni.hideLoading();
 
@@ -608,21 +608,37 @@ export default {
         this.curr_shop = []
         this.shopName = []
         this.shopId = []
-        for (let j = 0; j < shopId.length; j++) {
-          for (let i = 0; i < this.shopIdList.length; i++) {
-            if (this.shopIdList[i] === shopId[j]) {
-              this.curr_shop.push(i)
-              this.shopName.push(this.shopList[i].shopName)
-              this.shopId.push(this.shopIdList[i])
-              // this.setData({
-              //     curr_shop: i,
-              //     shopName: this.shopList[i],
-              //     shopId: this.shopIdList[i]
-              // });
-              break;
-            }
-          }
-        }
+		if (this.paltformId === 'TaoBao') {
+		  this.$nextTick(() => {
+		    this.shopList.forEach((item, i) => {
+		      if (shopId[0] !== item.shopId) {
+		        this.$set(item, 'disabled', true)
+		      } else {
+				this.curr_shop.push(i)
+				this.shopName.push(this.shopList[i].shopName)
+				this.shopId.push(this.shopIdList[i])
+		        this.$set(item, 'disabled', false)
+		      }
+		    })
+		    console.log('this.shopList:', this.shopList)
+		  })
+		} else {
+			for (let j = 0; j < shopId.length; j++) {
+			  for (let i = 0; i < this.shopIdList.length; i++) {
+			    if (this.shopIdList[i] === shopId[j]) {
+			      this.curr_shop.push(i)
+			      this.shopName.push(this.shopList[i].shopName)
+			      this.shopId.push(this.shopIdList[i])
+			      // this.setData({
+			      //     curr_shop: i,
+			      //     shopName: this.shopList[i],
+			      //     shopId: this.shopIdList[i]
+			      // });
+			      break;
+			    }
+			  }
+			}
+		}
       }
     },
 
@@ -637,7 +653,7 @@ export default {
           content: '请补全开始时间和结束时间',
           showCancel: false,
           cancelColor: '#333333',
-          confirmColor: '#3B95FA'
+          confirmColor: '#0699EE'
         });
         return;
       }
@@ -909,7 +925,7 @@ export default {
             content: '开始时间不能超过结束时间',
             showCancel: false,
             cancelColor: '#333333',
-            confirmColor: '#3B95FA'
+            confirmColor: '#0699EE'
           });
           return;
         }
@@ -926,7 +942,7 @@ export default {
             content: '开始时间不能超过结束时间',
             showCancel: false,
             cancelColor: '#333333',
-            confirmColor: '#3B95FA'
+            confirmColor: '#0699EE'
           });
           return;
         }
@@ -951,7 +967,7 @@ export default {
           content: '时间范围超过30天',
           showCancel: false,
           cancelColor: '#333333',
-          confirmColor: '#3B95FA'
+          confirmColor: '#0699EE'
         });
         return;
       }
@@ -967,7 +983,7 @@ export default {
           content: '时间范围超过90天',
           showCancel: false,
           cancelColor: '#333333',
-          confirmColor: '#3B95FA'
+          confirmColor: '#0699EE'
         });
         return;
       }
@@ -1370,7 +1386,7 @@ export default {
     }
     .searchInput {
       border-radius: 36rpx;
-      border: 2rpx solid #3b95fa;
+      border: 2rpx solid #0699EE;
       height: 68rpx;
       padding-left: 70rpx;
       font-size: 28rpx;
@@ -1402,7 +1418,7 @@ export default {
   text-align: left;
 }
 .curr .shopPaltformName {
-  color: #3b95fa;
+  color: #0699EE;
 }
 .popup {
   background: rgba(0, 0, 0, 0) !important;
@@ -1563,8 +1579,8 @@ export default {
 }
 
 .curr {
-  color: #3b95fa;
-  border-color: #3b95fa;
+  color: #0699EE;
+  border-color: #0699EE;
   background-color: #d8eafe;
 }
 
@@ -1796,7 +1812,7 @@ export default {
 }
 
 .ope_true {
-  color: #3b95fa;
+  color: #0699EE;
 }
 
 .ope_false {
@@ -1864,7 +1880,7 @@ export default {
 
 .blue,
 .curr_day {
-  color: #3b95fa;
+  color: #0699EE;
 }
 
 .start,
@@ -1877,7 +1893,7 @@ export default {
 }
 
 .start {
-  background-color: #3b95fa;
+  background-color: #0699EE;
 }
 
 .end {

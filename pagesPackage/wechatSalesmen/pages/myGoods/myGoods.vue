@@ -179,7 +179,7 @@ export default {
                                         cancelText: '暂不登录',
                                         confirmText: '立即登录',
                                         cancelColor: '#333333',
-                                        confirmColor: '#3B95FA',
+                                        confirmColor: '#0699EE',
                                         success: function (res) {
                                             uni.hideLoading();
 
@@ -387,7 +387,7 @@ export default {
                 title: '提示',
                 content: '确认要删除该商品吗？',
                 cancelColor: '#333333',
-                confirmColor: '#3B95FA',
+                confirmColor: '#0699EE',
                 success: async function (res_s) {
                     if (res_s.confirm) {
                         const id = parseInt(e.currentTarget.id);

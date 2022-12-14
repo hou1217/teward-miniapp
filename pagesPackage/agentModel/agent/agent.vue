@@ -302,7 +302,7 @@ export default {
                 content: '确认终止合作？终止合作后，代理将无法提交订单给你',
                 confirmText: '终止合作',
                 cancelColor: '#333333',
-                confirmColor: '#3B95FA',
+                confirmColor: '#0699EE',
 
                 success(res) {
                     if (res.confirm) {
@@ -330,7 +330,7 @@ export default {
                                         content: '亲，终止合作前请先把该代理提交的订单处理完成',
                                         showCancel: false,
                                         confirmText: '知道了',
-                                        confirmColor: '#3B95FA',
+                                        confirmColor: '#0699EE',
                                         success: (res) => {}
                                     });
                                 } else {
@@ -357,7 +357,7 @@ export default {
                 content: '确认重新合作？重新合作后，该代理将可以重新提交订单给您',
                 confirmText: '重新合作',
                 cancelColor: '#333333',
-                confirmColor: '#3B95FA',
+                confirmColor: '#0699EE',
 
                 success(res) {
                     if (res.confirm) {
@@ -553,7 +553,7 @@ export default {
                                         cancelText: '暂不登录',
                                         confirmText: '立即登录',
                                         cancelColor: '#333333',
-                                        confirmColor: '#3B95FA',
+                                        confirmColor: '#0699EE',
                                         success: function (res) {
                                             uni.hideLoading();
 
@@ -784,8 +784,8 @@ export default {
 }
 
 .selectedNav {
-    color: #3b95fa;
-    border-bottom: 4rpx solid #3b95fa;
+    color: #0699EE;
+    border-bottom: 4rpx solid #0699EE;
 }
 
 .addAgent,
@@ -812,7 +812,7 @@ export default {
 }
 
 .website {
-    color: #3b95fa;
+    color: #0699EE;
 }
 
 .QRCodeBox image {
@@ -825,7 +825,7 @@ export default {
     width: 400rpx;
     height: 88rpx;
     font-size: 32rpx;
-    background: #3b95fa;
+    background: #0699EE;
     color: #fff;
     line-height: 88rpx;
 }
@@ -885,8 +885,8 @@ export default {
     width: 200rpx;
     height: 60rpx;
     background: #fff;
-    border: 2rpx solid #3b95fa;
-    color: #3b95fa;
+    border: 2rpx solid #0699EE;
+    color: #0699EE;
     font-size: 30rpx;
     line-height: 60rpx;
     margin-right: 0;
@@ -920,7 +920,7 @@ export default {
 .invitationAgentBtn {
     height: 88rpx;
     font-size: 32rpx;
-    background: #3b95fa;
+    background: #0699EE;
     color: #fff;
     line-height: 88rpx;
 }
@@ -1061,7 +1061,7 @@ export default {
     padding: 20rpx 30rpx;
     text-align: center;
     font-size: 30rpx;
-    color: #3b95fa;
+    color: #0699EE;
 }
 
 .loadOver {

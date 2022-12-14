@@ -424,8 +424,8 @@ export default {
 }
 
 .curr {
-    color: #3b95fa;
-    border-color: #3b95fa;
+    color: #0699EE;
+    border-color: #0699EE;
     background-color: #d8eafe;
 }
 
@@ -572,7 +572,7 @@ export default {
     line-height: 60rpx;
     margin: 0 20rpx;
     padding: 0 24rpx;
-    color: #3b95fa;
+    color: #0699EE;
     border-radius: 10rpx;
     border: 1px solid #ccc;
     box-sizing: border-box;

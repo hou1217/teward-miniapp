@@ -445,7 +445,7 @@ export default {
           content: '请完善收件人信息',
           showCancel: false,
           cancelColor: '#333333',
-          confirmColor: '#3B95FA'
+          confirmColor: '#0699EE'
         });
         return;
       }

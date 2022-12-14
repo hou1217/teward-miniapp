@@ -316,7 +316,7 @@ export default {
                                     content: '请打开浏览器在地址栏粘贴，\r\n 即可查看或下载对账单',
                                     confirmText: '知道了',
                                     showCancel: false,
-                                    confirmColor: '#3B95FA',
+                                    confirmColor: '#0699EE',
 
                                     success(res) {
                                         if (res.confirm) {
@@ -381,7 +381,7 @@ export default {
                         content: `已提醒，${this.countDownTime}后可再次提醒,\r\n 业务员设置报价后次日生效`,
                         confirmText: '知道了',
                         showCancel: false,
-                        confirmColor: '#3B95FA',
+                        confirmColor: '#0699EE',
 
                         success(res) {
                             if (res.confirm) {
@@ -694,7 +694,7 @@ export default {
 .tips {
     background: #e5f1ff;
     height: 88rpx;
-    color: #3b95fa;
+    color: #0699EE;
     font-size: 28rpx;
     line-height: 88rpx;
     padding: 0 30rpx;
@@ -731,7 +731,7 @@ export default {
     align-items: center;
 }
 .price-list {
-    color: #3b95fa;
+    color: #0699EE;
     font-size: 28rpx;
 }
 .price-list .text {
@@ -786,7 +786,7 @@ export default {
 }
 
 .total .price {
-    color: #3b95fa;
+    color: #0699EE;
     font-size: 32rpx;
     font-weight: 600;
 }
@@ -837,7 +837,7 @@ export default {
 
 .remind {
     font-size: 30rpx;
-    color: #3b95fa;
+    color: #0699EE;
 }
 
 .bill-info {
@@ -916,6 +916,6 @@ export default {
 }
 
 .phone {
-    color: #3b95fa;
+    color: #0699EE;
 }
 </style>

@@ -184,8 +184,8 @@ export default {
 }
 
 .labelItemActive {
-    color: #3b95fa;
-    border-color: #3b95fa;
+    color: #0699EE;
+    border-color: #0699EE;
     background-color: rgba(216, 234, 254, 1);
 }
 
@@ -196,7 +196,7 @@ export default {
     line-height: 88rpx;
     text-align: center;
     color: #ffffff;
-    background-color: #3b95fa;
+    background-color: #0699EE;
     border-radius: 10rpx;
     margin: 0 auto;
     margin-top: 60rpx;

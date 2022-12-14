@@ -295,7 +295,7 @@ export default {
                   cancelText: '拒绝',
                   confirmText: '允许',
                   cancelColor: '#333333',
-                  confirmColor: '#3B95FA',
+                  confirmColor: '#0699EE',
                   success: function (res) {
                     if (res.confirm) {
                       uni.openSetting({
@@ -545,7 +545,7 @@ export default {
 <style scoped lang="scss">
 .tab-zone {
   display: flex;
-  background: #3b95fa;
+  background: #0699EE;
 }
 .tab {
   width: 50%;

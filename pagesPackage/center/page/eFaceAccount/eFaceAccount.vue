@@ -373,7 +373,7 @@ export default {
                 content: str,
                 confirmText: '解绑',
                 cancelColor: '#333333',
-                confirmColor: '#3B95FA',
+                confirmColor: '#0699EE',
 
                 success(res) {
                     if (res.confirm) {
@@ -640,7 +640,7 @@ export default {
                 content: '请扫描中通快递员的专属二维码，提交合作申请',
                 confirmText: '去扫描',
                 cancelColor: '#333333',
-                confirmColor: '#3B95FA',
+                confirmColor: '#0699EE',
                 success: (res) => {
                     if (res.confirm) {
                         uni.scanCode({
@@ -688,7 +688,7 @@ export default {
                                         cancelText: '暂不登录',
                                         confirmText: '立即登录',
                                         cancelColor: '#333333',
-                                        confirmColor: '#3B95FA',
+                                        confirmColor: '#0699EE',
                                         success: function (res) {
                                             uni.hideLoading();
 
@@ -833,12 +833,12 @@ export default {
 			height: 80rpx;
 			font-size: 34rpx;
 			font-weight: 400;
-			color: #3B95FA;
+			color: #0699EE;
 			padding: 0;
 			margin: 0;
 			line-height: 74rpx;
 			border-radius: 8rpx;
-			border: 1rpx solid #3B95FA;
+			border: 1rpx solid #0699EE;
 		}
 		.eface-btn {
 			width: 335rpx;

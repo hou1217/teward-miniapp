@@ -229,12 +229,12 @@ export default {
     font-size: 24rpx;
     color: #fff;
     text-align: center;
-    background: #3b95fa;
+    background: #0699EE;
     border-radius: 36rpx;
 }
 
 .companyColor {
-    color: #3b95fa;
+    color: #0699EE;
 }
 
 .supplierStatePrompt {
@@ -279,7 +279,7 @@ export default {
 }
 
 .phoneColor {
-    color: #3b95fa;
+    color: #0699EE;
 }
 
 .supplierDateBox {
@@ -312,13 +312,13 @@ export default {
     height: 88rpx;
     font-size: 32rpx;
     background: #fff;
-    color: #3b95fa;
+    color: #0699EE;
     line-height: 88rpx;
-    border-color: #3b95fa;
+    border-color: #0699EE;
 }
 
 .endCooperateBtn::after {
-    border-color: #3b95fa;
+    border-color: #0699EE;
 }
 
 .cooperateBtn {

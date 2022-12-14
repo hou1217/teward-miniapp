@@ -208,7 +208,7 @@ export default {
                 cancelText: '取消',
                 confirmText: '撤回订单',
                 cancelColor: '#333333',
-                confirmColor: '#3B95FA',
+                confirmColor: '#0699EE',
                 success: function (res) {
                     if (res.confirm) {
                         cancelProxyOrder({

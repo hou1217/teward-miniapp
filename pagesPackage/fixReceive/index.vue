@@ -977,8 +977,8 @@ export default {
 }
 
 .navItemSelected {
-    color: #3b95fa;
-    border-bottom: 4rpx solid #3b95fa;
+    color: #0699EE;
+    border-bottom: 4rpx solid #0699EE;
 }
 
 .fixModelBox {
@@ -1162,7 +1162,7 @@ export default {
 
 .jieXiBtn {
     display: inline-block;
-    background: #3b95fa;
+    background: #0699EE;
     border-radius: 10rpx;
     color: #fff;
     font-size: 28rpx;
@@ -1180,7 +1180,7 @@ export default {
 }
 
 .save-address .clear-data {
-    color: #3b95fa;
+    color: #0699EE;
 }
 
 .save-address text {
@@ -1204,7 +1204,7 @@ export default {
 .submit-bar .submit-btn {
     width: 690rpx;
     height: 80rpx;
-    background: #3b95fa;
+    background: #0699EE;
     border-radius: 10rpx;
     color: #fff;
     font-size: 32rpx;
@@ -1259,7 +1259,7 @@ export default {
     width: 36rpx;
     height: 36rpx;
     border-radius: 50%;
-    background: #3b95fa;
+    background: #0699EE;
     margin-left: 40rpx;
     margin-right: 20rpx;
     color: #fff;
@@ -1377,7 +1377,7 @@ export default {
 }
 
 .blueColor {
-    color: #3b95fa;
+    color: #0699EE;
 }
 
 .blackColor {

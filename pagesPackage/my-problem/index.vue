@@ -577,8 +577,8 @@ export default {
 }
 
 .active {
-    color: #3b95fa;
-    border-bottom: 2px solid #3b95fa;
+    color: #0699EE;
+    border-bottom: 2px solid #0699EE;
 }
 
 .problem-wrapper {
@@ -651,8 +651,8 @@ export default {
 }
 
 .action-btn button.blue {
-    color: #3b95fa;
-    border-color: #3b95fa;
+    color: #0699EE;
+    border-color: #0699EE;
 }
 
 .header {

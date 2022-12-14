@@ -62,13 +62,13 @@
 											</view>
 										</view>
 										<view class="courier-column-right">
-											<radio color="#3B95FA"  style="transform:scale(0.8)" :value="index" :checked="index === selectEface" @tap="radioChange(index)" />
+											<radio color="#0699EE"  style="transform:scale(0.8)" :value="index" :checked="index === selectEface" @tap="radioChange(index)" />
 										</view>
 									</view>
 									<view class="increment-info" v-if="index === selectEface && (item.expressNo === 'SF')">
 										<view class="increment-info-column">
 											<view class="increment-info-column-left">月结（未勾选时默认其它支付方式，可直接打单）</view>
-											<switch :checked="item.selectType" style="transform:scale(0.8)" color="#3B95FA" @change="event => selectTypeChange(event, item, index)" />
+											<switch :checked="item.selectType" style="transform:scale(0.8)" color="#0699EE" @change="event => selectTypeChange(event, item, index)" />
 										</view>
 									</view>
 									<view class="increment-info" v-if="index === selectEface && item.segmentInfo.serviceInfos && item.segmentInfo.serviceInfos.length > 0">
@@ -126,7 +126,7 @@
 											<switch v-else
 												:checked="item.isSelected"
 												style="transform:scale(0.8)"
-												color="#3B95FA"
+												color="#0699EE"
 												@change="event => incrementChange(event, item2, index2)"
 											/>
 										</view>
@@ -214,7 +214,7 @@
 							<view class="private-info-title">隐私服务<view class="trangle"></view></view>
 							<view class="private-info-column" v-for="(item, index) in privateList" :key="index">
 								<view class="private-info-column-left">{{ item.label }}</view>
-								<switch style="transform:scale(0.8)" color="#3B95FA" :checked="item.checked" @change="event => incrementPrivatyChange(event, item, index)" />
+								<switch style="transform:scale(0.8)" color="#0699EE" :checked="item.checked" @change="event => incrementPrivatyChange(event, item, index)" />
 							</view>
 						</view>
 					</view>
@@ -248,7 +248,7 @@
 											</view>
 										</view>
 										<view class="courier-column-right">
-											<radio  style="transform:scale(0.8)" color="#3B95FA" :value="index" :checked="index === selectCourier" @tap="radioCourierChange(index)" />
+											<radio  style="transform:scale(0.8)" color="#0699EE" :value="index" :checked="index === selectCourier" @tap="radioCourierChange(index)" />
 										</view>
 									</view>
 									<view class="increment-info" v-if="index === selectCourier && item.segmentInfo.serviceInfos && item.segmentInfo.serviceInfos.length > 0">
@@ -307,7 +307,7 @@
 												v-else
 												:checked="item.isSelected"
 												style="transform:scale(0.8)"
-												color="#3B95FA"
+												color="#0699EE"
 												@change="event => incrementCourierChange(event, item2, index2)"
 											/>
 										</view>
@@ -574,7 +574,7 @@ export default {
 					content: '尊享，标快和特快互斥，只能选择一种增值进行打印',
 					confirmText: '我知道了',
 					showCancel: false,
-					confirmColor: '#3B95FA',
+					confirmColor: '#0699EE',
 					success(res) {
 						if (res.confirm) {
 						} else if (res.cancel) {
@@ -604,7 +604,7 @@ export default {
 					content: '尊享，标快和特快互斥，只能选择一种增值进行打印',
 					confirmText: '我知道了',
 					showCancel: false,
-					confirmColor: '#3B95FA',
+					confirmColor: '#0699EE',
 					success(res) {
 						if (res.confirm) {
 						} else if (res.cancel) {
@@ -748,7 +748,7 @@ export default {
 							cancelText: '取消',
 							confirmText: '去实名',
 							cancelColor: '#333333',
-							confirmColor: '#3B95FA',
+							confirmColor: '#0699EE',
 							success: function(res) {
 								if (res.confirm) {
 									app.globalData.putPreloadData(
@@ -798,7 +798,7 @@ export default {
 						cancelText: '取消',
 						confirmText: '去实名',
 						cancelColor: '#333333',
-						confirmColor: '#3B95FA',
+						confirmColor: '#0699EE',
 						success: function(res) {
 							if (res.confirm) {
 								app.globalData.putPreloadData(
@@ -968,7 +968,7 @@ export default {
 						content: '尊享，标快和特快互斥，只能选择一种增值进行打印',
 						confirmText: '我知道了',
 						showCancel: false,
-						confirmColor: '#3B95FA',
+						confirmColor: '#0699EE',
 						success(res) {
 							if (res.confirm) {
 							} else if (res.cancel) {
@@ -998,7 +998,7 @@ export default {
 						content: '尊享，标快和特快互斥，只能选择一种增值进行打印',
 						confirmText: '我知道了',
 						showCancel: false,
-						confirmColor: '#3B95FA',
+						confirmColor: '#0699EE',
 						success(res) {
 							if (res.confirm) {
 							} else if (res.cancel) {
@@ -1174,7 +1174,7 @@ export default {
 				cancelText: '取消',
 				confirmText: '撤回订单',
 				cancelColor: '#333333',
-				confirmColor: '#3B95FA',
+				confirmColor: '#0699EE',
 				success: function(res) {
 					if (res.confirm) {
 						cancelProxyOrder({
@@ -1293,7 +1293,7 @@ export default {
 						    title: '提示',
 						    content: errMessage,
 							showCancel: false,
-						    confirmColor: '#3B95FA',
+						    confirmColor: '#0699EE',
 						    success: (res) => {
 						        if (res.confirm) {
 
@@ -1311,7 +1311,7 @@ export default {
 						        params.cancelText = '拨打电话';
 						        params.cancelColor = '#333333';
 						        params.confirmText = '查看订单';
-						        params.confirmColor = '#3B95FA';
+						        params.confirmColor = '#0699EE';
 						        params.showCancel = true;
 						        params.success = (modalRes) => {
 						            if (modalRes.confirm) {
@@ -1356,7 +1356,7 @@ export default {
 								cancelText: '取消',
 								confirmText: '去实名',
 								cancelColor: '#333333',
-								confirmColor: '#3B95FA',
+								confirmColor: '#0699EE',
 								success: function(res) {
 									if (res.confirm) {
 										app.globalData.putPreloadData(
@@ -1386,7 +1386,7 @@ export default {
 							content: res.message,
 							cancelText: '拨打电话',
 							cancelColor: '#333333',
-							confirmColor: '#3B95FA',
+							confirmColor: '#0699EE',
 							success: modalRes => {
 								if (modalRes.confirm) {
 									//
@@ -1433,7 +1433,7 @@ export default {
 							title: '提示',
 							content: '你还没有与快递员建立协议关系，无法进行【提交给快递员】设置。如何与快递员建立协议关系？',
 							confirmText: '操作指南',
-							confirmColor: '#3B95FA',
+							confirmColor: '#0699EE',
 
 							success(res) {
 								if (res.confirm) {
@@ -1455,7 +1455,7 @@ export default {
 								title: '提示',
 								content: '你发起与快递员协议申请正处于审核状态，无法进行【提交给快递员】设置。是否去提醒快递员审核？',
 								confirmText: '去提醒',
-								confirmColor: '#3B95FA',
+								confirmColor: '#0699EE',
 
 								success(res) {
 									if (res.confirm) {
@@ -1474,7 +1474,7 @@ export default {
 								title: '提示',
 								content: '你发起与快递员协议申请审核未通过/已终止合作，无法进行【提交给快递员】设置。是否去去查看申请详情？',
 								confirmText: '去查看',
-								confirmColor: '#3B95FA',
+								confirmColor: '#0699EE',
 
 								success(res) {
 									if (res.confirm) {
@@ -1550,7 +1550,7 @@ export default {
 						content: resCheck.message,
 						showCancel: false,
 						cancelColor: '#333333',
-						confirmColor: '#3B95FA'
+						confirmColor: '#0699EE'
 					});
 					return;
 				}
@@ -1608,7 +1608,7 @@ export default {
 							confirmText: '新增网点',
 							cancelText: '添快递员',
 							cancelColor: '#333333',
-							confirmColor: '#3B95FA',
+							confirmColor: '#0699EE',
 
 							success(res) {
 								if (res.confirm) {
@@ -1771,7 +1771,7 @@ export default {
 								cancelText: '取消',
 								confirmText: '去实名',
 								cancelColor: '#333333',
-								confirmColor: '#3B95FA',
+								confirmColor: '#0699EE',
 								success: function(res) {
 									if (res.confirm) {
 										app.globalData.putPreloadData(
@@ -1814,7 +1814,7 @@ export default {
 							cancelText: '取消',
 							confirmText: '去实名',
 							cancelColor: '#333333',
-							confirmColor: '#3B95FA',
+							confirmColor: '#0699EE',
 							success: function(res) {
 								if (res.confirm) {
 									app.globalData.putPreloadData(
@@ -1887,7 +1887,7 @@ export default {
 							cancelText: '取消',
 							confirmText: '去实名',
 							cancelColor: '#333333',
-							confirmColor: '#3B95FA',
+							confirmColor: '#0699EE',
 							success: function(res) {
 								if (res.confirm) {
 									app.globalData.putPreloadData(
@@ -2178,7 +2178,7 @@ export default {
 			width: 50%;
 			font-size: 34rpx;
 			font-weight: 500;
-			color: #3b95fa;
+			color: #0699EE;
 			text-align: center;
 			padding: 30rpx 0;
 		}
@@ -2243,8 +2243,8 @@ export default {
 			width: 330rpx;
 			font-size: 34rpx;
 			border-radius: 8rpx;
-			color: #3b95fa;
-			border: 1rpx solid #3b95fa;
+			color: #0699EE;
+			border: 1rpx solid #0699EE;
 		}
 		.print-button {
 			height: 80rpx;
@@ -2540,13 +2540,13 @@ export default {
 }
 
 .printConfig .configlist .printValue .courierColor {
-	color: #3b95fa;
+	color: #0699EE;
 }
 
 .printConfig .submit-btn {
 	min-width: 200rpx;
 	height: 80rpx;
-	background: #3b95fa;
+	background: #0699EE;
 	border-radius: 10rpx;
 	color: #fff;
 	font-size: 32rpx;

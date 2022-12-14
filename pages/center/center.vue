@@ -13,12 +13,12 @@
 					<view class="name-phone">
 
 						<!-- 昵称 -->
-						<view class="name">
+						<view class="name"  v-if="!needLogin">
 							<text>{{wxUser.nickName}}</text>
 							<image mode="scaleToFill" class="is-real" @tap.stop.prevent="toRealName" :src="isRealName ? 'https://fscdn.zto.com/fs21/M01/81/E3/CgRRhWOEYsiAIzG3AAAY27OrRBM862.png' : 'https://fscdn.zto.com/fs21/M00/7D/CA/CgRRhWOESoaAZ0ubAAAYfA6i0QA310.png'"></image>
 						</view>
 						<!-- 未登录 -->
-						<view class="phone" v-if="needLogin">
+						<view class="needLogin" v-if="needLogin">
 							<text>请登录</text>
 						</view>
 						<text class="phone" v-if="!needLogin && hasMobile">{{ f.encryptMobile(hasMobile) }}</text>
@@ -339,7 +339,7 @@
 												cancelText: '暂不登录',
 												confirmText: '立即登录',
 												cancelColor: '#333333',
-												confirmColor: '#3B95FA',
+												confirmColor: '#0699EE',
 												success: function(res) {
 													uni.hideLoading();
 
@@ -516,9 +516,9 @@
 	}
 	.tools-view {
 		position: relative;
-		top: -150rpx;
+		top: -145rpx;
 		&.noReal {
-			top: -260rpx;
+			top: -240rpx;
 		}
 	}
 	.header {
@@ -527,14 +527,14 @@
 		background: url('https://fscdn.zto.com/fs8/M01/EB/A9/CgRfYWOESoiAHfGyAArKlOPoV8o033.png') no-repeat center center;
 		background-size: 100% 551rpx;
 		.go-real-name {
-			padding: 20rpx;
+			padding:0 20rpx;
 			position: relative;
-			top: 286rpx;
+			top: 326rpx;
 			.go-real-name-bkg {
 				height: 82rpx;
 				background: url('https://fscdn.zto.com/fs8/M01/73/30/CgRUnWOEZLKAPnJQAACMNCV_iOk881.png') no-repeat center center;
 				background-size: 100% 82rpx;
-				padding: 16rpx;
+				padding: 0 16rpx;
 				display: flex;
 				align-items: center;
 				justify-content: space-evenly;
@@ -615,12 +615,11 @@
 	.user-info {
 		position: absolute;
 		display: flex;
-		align-items: flex-start;
+		align-items: center;
 		justify-content: space-between;
 		color: #fff;
 		top: 180rpx;
 		width: 100%;
-		padding-bottom: 16rpx;
 		.name-phone-setting {
 			display: flex;
 			align-items: center;
@@ -643,7 +642,7 @@
 		width: 110rpx;
 		height: 110rpx;
 		border-radius: 50%;
-		margin: 0 20rpx 0 0;
+		margin: 0 30rpx 0 0;
 		background-color: #E6F1FE;
 		border: 4rpx solid #FFFFFF;
 		display: flex;
@@ -670,15 +669,23 @@
 		font-weight: bold;
 		display: flex;
 		align-items: center;
-		color: #000000;
+		color: #01112E;
 	}
-
+	.needLogin {
+		margin-top: 10rpx;
+		font-size: 42rpx;
+		display: flex;
+		align-items: center;
+		font-weight: bold;
+		color: #01112E;
+		
+	}
 	.phone {
 		margin-top: 10rpx;
 		font-size: 28rpx;
 		display: flex;
 		align-items: center;
-		color: #333333;
+		color: #666666;
 	}
 
 	.edit {
@@ -738,8 +745,8 @@
 
 	.advancedTools {
 		background: #fff;
-		margin: 26rpx;
-		padding-bottom: 16rpx;
+		margin: 20rpx;
+		padding-bottom: 8rpx;
 		border-radius: 24rpx;
 	}
 

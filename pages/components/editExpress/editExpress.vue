@@ -209,7 +209,7 @@
                 </view>
                 <view class="cod-tip">
                     <view class="tip-message">代收货款服务（最高支持1万）</view>
-                    <view class="tip-message" v-if="showCodHelpTips" style="color: #3b95fa">
+                    <view class="tip-message" v-if="showCodHelpTips" style="color: #0699EE">
                         <image class="icon" src="/static/images/cod_question.png" @tap.stop.prevent="codHelp" />
                         请确保已在网点开通此服务
                     </view>
@@ -258,7 +258,7 @@
 				</view>
 				<view class="cod-tip">
 					<view class="tip-message">代收货款服务（最高支持1万）</view>
-					<view class="tip-message" v-if="showCodHelpTips" style="color: #3b95fa">
+					<view class="tip-message" v-if="showCodHelpTips" style="color: #0699EE">
 						<image class="icon" src="/static/images/cod_question.png" @tap.stop.prevent="codHelp" />
 						请确保已在网点开通此服务
 					</view>
@@ -1116,7 +1116,7 @@ export default {
 }
 
 .opt {
-	color: #3b95fa;
+	color: #0699EE;
 	font-size: 24rpx;
 	width: 130rpx;
 	height: 100%;
@@ -1190,7 +1190,7 @@ export default {
 			width: 50%;
 			font-size: 34rpx;
 			font-weight: 500;
-			color: #3b95fa;
+			color: #0699EE;
 			text-align: center;
 			padding: 30rpx 0;
 		}
@@ -1267,7 +1267,7 @@ export default {
 	border-radius: 50%;
 	text-align: center;
 	margin-right: 20rpx;
-	background: #3b95fa;
+	background: #0699EE;
 	color: #fff;
 	line-height: 42rpx;
 }
@@ -1620,10 +1620,10 @@ export default {
 	height: 66rpx;
 	line-height: 66rpx;
 	text-align: center;
-	border: 2rpx solid #3b95fa;
+	border: 2rpx solid #0699EE;
 	background-color: #d8eafe;
 	border-radius: 10rpx;
-	color: #3b95fa;
+	color: #0699EE;
 	font-size: 28rpx;
 	margin-bottom: 28rpx;
 }
@@ -1639,7 +1639,7 @@ export default {
 	width: 690rpx;
 	height: 80rpx;
 	line-height: 80rpx;
-	background-color: #3b95fa;
+	background-color: #0699EE;
 	border-radius: 10rpx;
 	color: #fff;
 	font-size: 32rpx;
@@ -1666,7 +1666,7 @@ export default {
 .submit-bar .submit-btn {
 	width: 690rpx;
 	height: 80rpx;
-	background: #3b95fa;
+	background: #0699EE;
 	border-radius: 10rpx;
 	color: #fff;
 	font-size: 32rpx;
