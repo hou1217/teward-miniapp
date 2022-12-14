@@ -767,6 +767,7 @@
 		justify-content: flex-start;
 		align-items: center;
 		flex-wrap: wrap;
+		border-radius: 24rpx;
 	}
 
 	.sub-menu-item {

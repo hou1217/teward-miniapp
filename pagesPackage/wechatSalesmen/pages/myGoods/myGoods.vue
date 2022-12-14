@@ -30,8 +30,8 @@
 						<view class="operation">
 							<text class="money">￥{{ item.price }}</text>
 							<view style="display: flex;">
-								<image @tap.stop.prevent="editFunc" class="icon" mode="aspectFit" src="https://fscdn.zto.com/fs8/M02/62/4F/CgRUnWOX2zqAYiOoAAAEUwu5okw859.png"></image>
-								<image @tap.stop.prevent="deleteFunc" class="icon" mode="aspectFit" src="https://fscdn.zto.com/fs21/M03/35/35/CgRRhGOX2zqAAFHlAAAG3440C_c430.png"></image>								
+								<image @tap.stop.prevent="editFunc(item)" class="icon" mode="aspectFit" src="https://fscdn.zto.com/fs8/M02/62/4F/CgRUnWOX2zqAYiOoAAAEUwu5okw859.png"></image>
+								<image @tap.stop.prevent="deleteFunc(item)" class="icon" mode="aspectFit" src="https://fscdn.zto.com/fs21/M03/35/35/CgRRhGOX2zqAAFHlAAAG3440C_c430.png"></image>								
 							</view>
 						</view>
                         
@@ -344,14 +344,14 @@ export default {
          * 我的商品-编辑
          */
         editFunc: function (e) {
-            const i = parseInt(e.currentTarget.id);
-            const array = this.list;
+            // const i = parseInt(e.currentTarget.id);
+            // const array = this.list;
             var list = {
-                id: array[i].id,
-                price: String(array[i].price),
-                name: array[i].name,
-                description: array[i].description,
-                image: array[i].image
+                id: item.id,
+                price: String(item.price),
+                name: item.name,
+                description: item.description,
+                image: item.image
             };
             list = JSON.stringify(list);
             setTimeout(function () {
@@ -381,7 +381,7 @@ export default {
         /**
          * 我的商品-逻辑删除
          */
-        deleteFunc: function (e) {
+        deleteFunc(item) {
             const that = this;
             uni.showModal({
                 title: '提示',
@@ -390,9 +390,9 @@ export default {
                 confirmColor: '#0659EE',
                 success: async function (res_s) {
                     if (res_s.confirm) {
-                        const id = parseInt(e.currentTarget.id);
+                        const id = parseInt(item.id);
                         const param = {
-                            productId: that.list[id].id
+                            productId: item.id
                         }; // 调用删除接口
 
                         const res = await bbkDeleteProduct(param);

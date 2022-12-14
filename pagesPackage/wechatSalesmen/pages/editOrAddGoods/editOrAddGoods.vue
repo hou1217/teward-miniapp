@@ -427,14 +427,15 @@ export default {
     justify-content: center;
     align-items: center;
     box-shadow: 1rpx 1rpx 1rpx 1rpx #e6e6e6 inset;
+	padding: 20rpx 0 40rpx;
 }
 
 .save-btn {
-    width: 690rpx;
-    height: 80rpx;
+    width: 600rpx;
+    height: 88rpx;
     line-height: 80rpx;
     background: #0659EE;
-    border-radius: 10rpx;
+    border-radius: 43rpx;
     color: #fff;
     font-size: 32rpx;
     text-align: center;
