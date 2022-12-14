@@ -224,7 +224,7 @@
 											cancelText: '暂不登录',
 											confirmText: '立即登录',
 											cancelColor: '#333333',
-											confirmColor: '#0699EE',
+											confirmColor: '#0659EE',
 											success: function(res) {
 												uni.hideLoading();
 

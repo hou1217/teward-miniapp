@@ -252,7 +252,7 @@ export default {
     text-align: center;
     margin-right: 20rpx;
     border-radius: 50%;
-    background-color: #0699EE;
+    background-color: #0659EE;
     color: #fff;
 }
 .explain_cont .cont {

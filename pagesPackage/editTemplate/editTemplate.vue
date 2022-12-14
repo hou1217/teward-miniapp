@@ -208,7 +208,7 @@ export default {
 				.bottom-btn {
 					width: 100%;
 					height: 80rpx;
-					background-color: #0699EE;
+					background-color: #0659EE;
 					border-radius: 8rpx;
 					font-size: 34rpx;
 					font-weight: 400;
@@ -260,8 +260,8 @@ export default {
 					padding: 14rpx 0;
 					&.selected {
 						background-color: #EEF6FF;
-						border: 2rpx solid #0699EE;
-						color: #0699EE;
+						border: 2rpx solid #0659EE;
+						color: #0659EE;
 					}
 				}
 			}

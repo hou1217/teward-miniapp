@@ -381,7 +381,7 @@ export default {
                                         cancelText: '暂不登录',
                                         confirmText: '立即登录',
                                         cancelColor: '#333333',
-                                        confirmColor: '#0699EE',
+                                        confirmColor: '#0659EE',
                                         success: function (res) {
                                             uni.hideLoading();
 
@@ -716,7 +716,6 @@ export default {
     left: 0;
     background: #fff;
     width: 100%;
-    height: 100rpx;
     box-shadow: 1px 1px 7rpx #e6e6e6 inset;
     display: flex;
     justify-content: center;
@@ -724,15 +723,15 @@ export default {
 }
 
 .btn {
-    width: 690rpx;
-    height: 80rpx;
-    border: 1px solid #0699EE;
-    color: #0699EE;
+    width: 600rpx;
+    height: 88rpx;
+	background-color: #0659EE;
+    color: #fff;
     font-size: 32rpx;
     line-height: 80rpx;
     text-align: center;
     vertical-align: middle;
-    border-radius: 10rpx;
+    border-radius: 43rpx;
     box-sizing: border-box;
 }
 
@@ -747,7 +746,7 @@ export default {
 
 .bnt-slide-in {
     height: 80rpx;
-    border: 1px solid #0699EE;
+    border: 1px solid #0659EE;
     transition: all 0.1s linear;
 }
 

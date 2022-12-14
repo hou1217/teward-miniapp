@@ -74,6 +74,6 @@ export default {
     margin-bottom: 20rpx;
 }
 .phone {
-    color: #0699EE;
+    color: #0659EE;
 }
 </style>

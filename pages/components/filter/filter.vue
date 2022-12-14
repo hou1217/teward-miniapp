@@ -424,8 +424,8 @@ export default {
 }
 
 .curr {
-    color: #0699EE;
-    border-color: #0699EE;
+    color: #0659EE;
+    border-color: #0659EE;
     background-color: #d8eafe;
 }
 
@@ -456,8 +456,8 @@ export default {
 
 .box2 {
     position: relative;
-    padding: 10rpx 30rpx;
-    background-color: #f5f5f5;
+    padding: 10rpx 20rpx;
+    background-color: #fff;
     height: 92rpx;
     box-sizing: border-box;
     overflow: hidden;
@@ -469,9 +469,9 @@ export default {
 }
 
 .box {
-    border-radius: 10rpx;
+    border-radius: 33rpx;
     position: relative;
-    background-color: #fff;
+    background-color: #F3F3F3;
 }
 
 .input {
@@ -493,7 +493,7 @@ export default {
     width: 80rpx;
     height: 62rpx;
     border-radius: 30rpx;
-    background-color: #fff;
+    background-color: transparent;
 }
 
 .img-box1::after,
@@ -572,7 +572,7 @@ export default {
     line-height: 60rpx;
     margin: 0 20rpx;
     padding: 0 24rpx;
-    color: #0699EE;
+    color: #0659EE;
     border-radius: 10rpx;
     border: 1px solid #ccc;
     box-sizing: border-box;

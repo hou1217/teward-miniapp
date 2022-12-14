@@ -81,7 +81,7 @@ export default {
     display: inline-block;
     width: 326rpx;
     height: 80rpx;
-    background: linear-gradient(139deg, #0699EE 0%, #0279ff 100%);
+    background: linear-gradient(139deg, #0659EE 0%, #0279ff 100%);
     border-radius: 42rpx;
     font-size: 32rpx;
     font-weight: bold;

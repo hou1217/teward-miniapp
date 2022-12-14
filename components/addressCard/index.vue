@@ -173,7 +173,7 @@
 					                </view>
 					                <view class="cod-tip">
 					                    <view class="tip-message">代收货款服务（最高支持1万）</view>
-					                    <view class="tip-message" v-if="showCodHelpTips" style="color: #0699EE">
+					                    <view class="tip-message" v-if="showCodHelpTips" style="color: #0659EE">
 					                        <image class="icon" src="/static/images/cod_question.png" @tap.stop.prevent="codHelp" />
 					                        请确保已在网点开通此服务
 					                    </view>
@@ -745,7 +745,7 @@ view {
 			width: 50%;
 			font-size: 34rpx;
 			font-weight: 500;
-			color: #0699EE;
+			color: #0659EE;
 			text-align: center;
 			padding: 30rpx 0;
 		}
@@ -1072,10 +1072,10 @@ view {
     height: 66rpx;
     line-height: 66rpx;
     text-align: center;
-    border: 2rpx solid #0699EE;
+    border: 2rpx solid #0659EE;
     background-color: #EEF6FF;
     border-radius: 32rpx;
-    color: #0699EE;
+    color: #0659EE;
     font-size: 26rpx;
     margin-bottom: 20rpx;
     margin-right: 20rpx;
@@ -1095,7 +1095,7 @@ view {
 .confirm {
     height: 80rpx;
     line-height: 80rpx;
-    background-color: #0699EE;
+    background-color: #0659EE;
     border-radius: 8rpx;
     color: #fff;
     font-size: 34rpx;

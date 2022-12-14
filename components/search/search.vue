@@ -166,7 +166,7 @@ input {
 }
 
 .cancel {
-    color: #0699EE;
+    color: #0659EE;
     font-size: 28rpx;
     line-height: 34rpx;
     padding: 20rpx;

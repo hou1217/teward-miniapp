@@ -99,7 +99,7 @@
           <view @tap="changeSaveAddressStatus"
                 v-if="isLogin">
             <radio :checked="saveAddress"
-                   color="#0699EE"
+                   color="#0659EE"
                    style="transform: scale(0.6)"></radio>
             <text>{{ (mode == 1 && !isFirst) || mode == 2 || mode == 3 ? '保存到地址簿' : '设为默认寄件人' }}</text>
           </view>
@@ -866,7 +866,7 @@ export default {
                   cancelText: '暂不登录',
                   confirmText: '立即登录',
                   cancelColor: '#333333',
-                  confirmColor: '#0699EE',
+                  confirmColor: '#0659EE',
                   success: function (res) {
                     uni.hideLoading();
 
@@ -1785,7 +1785,7 @@ export default {
 
 .jieXiBtn {
   display: inline-block;
-  background: #0699EE;
+  background: #0659EE;
   border-radius: 10rpx;
   color: #fff;
   font-size: 28rpx;
@@ -1803,7 +1803,7 @@ export default {
 }
 
 .save-address .clear-data {
-  color: #0699EE;
+  color: #0659EE;
 }
 
 .save-address text {
@@ -1827,7 +1827,7 @@ export default {
 .submit-bar .submit-btn {
   width: 690rpx;
   height: 80rpx;
-  background: #0699EE;
+  background: #0659EE;
   border-radius: 10rpx;
   color: #fff;
   font-size: 32rpx;
@@ -1882,7 +1882,7 @@ export default {
   width: 36rpx;
   height: 36rpx;
   border-radius: 50%;
-  background: #0699EE;
+  background: #0659EE;
   margin-left: 40rpx;
   margin-right: 20rpx;
   color: #fff;

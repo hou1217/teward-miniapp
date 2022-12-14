@@ -364,8 +364,8 @@ export default {
 }
 
 .tab-header .active {
-    color: #0699EE;
-    border-bottom: 2px solid #0699EE;
+    color: #0659EE;
+    border-bottom: 2px solid #0659EE;
 }
 
 .weui-cell-third {
@@ -379,7 +379,7 @@ export default {
 }
 .weui-cell-line {
     margin-left: 20rpx;
-    border-left: 1px solid #0699EE;
+    border-left: 1px solid #0659EE;
     /* height: 100px;  */
     background: #fff;
     position: relative;
@@ -394,7 +394,7 @@ export default {
     border-radius: 100%;
     width: 20rpx;
     height: 20rpx;
-    background-color: #0699EE;
+    background-color: #0659EE;
     /* margin-left: -5px; */
     position: absolute;
     top: 0;

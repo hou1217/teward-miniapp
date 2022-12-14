@@ -10,7 +10,7 @@
                     <view class="icon-box" @tap.stop.prevent="selectFunc" :id="index" v-if="whereFrom === 'invitation'">
                         <!-- 勾选/非勾选图标 -->
                         <icon type="circle" size="15" v-if="!item.checked"></icon>
-                        <icon type="success" size="15" color="#0f92f4" v-if="item.checked"></icon>
+                        <icon type="success" size="15" color="#0659EE" v-if="item.checked"></icon>
                     </view>
 
                     <!-- 商品图片 -->
@@ -41,7 +41,7 @@
 
             <!-- 底部功能区域 -->
             <view class="new" :style="'justify-content: ' + (whereFrom === 'invitation' ? 'space-between' : 'center')">
-                <view :class="'new-btn ' + (whereFrom === 'invitation' ? 'add_new_btn' : '')" @tap.stop.prevent="addFunc">添加新商品</view>
+                <view :class="'new-btn ' + (whereFrom === 'invitation' ? 'add_new_btn' : 'only-new-btn')" @tap.stop.prevent="addFunc">添加新商品</view>
                 <view class="new-btn" v-if="whereFrom === 'invitation'" @tap.stop.prevent="handleSubmitShop">确定</view>
             </view>
 
@@ -179,7 +179,7 @@ export default {
                                         cancelText: '暂不登录',
                                         confirmText: '立即登录',
                                         cancelColor: '#333333',
-                                        confirmColor: '#0699EE',
+                                        confirmColor: '#0659EE',
                                         success: function (res) {
                                             uni.hideLoading();
 
@@ -387,7 +387,7 @@ export default {
                 title: '提示',
                 content: '确认要删除该商品吗？',
                 cancelColor: '#333333',
-                confirmColor: '#0699EE',
+                confirmColor: '#0659EE',
                 success: async function (res_s) {
                     if (res_s.confirm) {
                         const id = parseInt(e.currentTarget.id);
@@ -565,24 +565,26 @@ filter {
 .new-btn {
     min-width: 330rpx;
     background: #0659EE;
-    padding: 28rpx 0;
+    padding: 22rpx 0;
     color: #ffffff;
     font-size: 32rpx;
 	font-weight: 500;
     text-align: center;
 	border-radius: 43px;
 }
-
+.only-new-btn {
+	width: 600rpx
+}
 .add_new_btn {
     min-width: 330rpx;
     background: #ffffff;
-    padding: 28rpx 0;
+    padding: 22rpx 0;
     color: #0659EE;
     font-size: 32rpx;
     font-weight: 500;
     text-align: center;
     border-radius: 43px;
-    border: 2px solid #0659EE;
+    border: 2rpx solid #0659EE;
 }
 
 .icon-box {

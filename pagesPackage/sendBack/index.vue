@@ -16,11 +16,11 @@
             <view class="back-select-type">
                 <view>退回类型</view>
                 <view class="select-item" @tap="onSendBackNet">
-                    <radio :checked="backNetSelect" color="#0699EE" />
+                    <radio :checked="backNetSelect" color="#0659EE" />
                     退回寄件网点
                 </view>
                 <view class="select-item" @tap="onSendBackSender">
-                    <radio :checked="backSenderSelect" color="#0699EE" />
+                    <radio :checked="backSenderSelect" color="#0659EE" />
                     退回寄件人
                 </view>
             </view>
@@ -517,7 +517,7 @@ export default {
                 cancelText: '取消',
                 confirmText: '确定',
                 cancelColor: '#333333',
-                confirmColor: '#0699EE',
+                confirmColor: '#0659EE',
                 success: function (res) {
                     if (res.confirm) {
                         that.cancelInterceptors(billCode);
@@ -556,8 +556,8 @@ export default {
 }
 
 .navItemSelected {
-    color: #0699EE;
-    border-bottom: 4rpx solid #0699EE;
+    color: #0659EE;
+    border-bottom: 4rpx solid #0659EE;
 }
 
 .back-container {
@@ -622,7 +622,7 @@ export default {
     margin: 60rpx 30rpx;
     height: 88rpx;
     font-size: 32rpx;
-    background-color: #0699EE !important;
+    background-color: #0659EE !important;
 }
 
 .submit-button[disabled] {

@@ -135,7 +135,7 @@ export default {
                     showCancel: false,
                     confirmText: '确定',
                     cancelColor: '#333333',
-                    confirmColor: '#0699EE',
+                    confirmColor: '#0659EE',
                     success: () => {
                         value = utils.price(value);
                         that.setData({
@@ -251,7 +251,7 @@ export default {
                             showCancel: false,
                             confirmText: '确定',
                             cancelColor: '#333333',
-                            confirmColor: '#0699EE'
+                            confirmColor: '#0659EE'
                         });
                         return;
                     }
@@ -268,7 +268,7 @@ export default {
                                 showCancel: false,
                                 confirmText: '确定',
                                 cancelColor: '#333333',
-                                confirmColor: '#0699EE'
+                                confirmColor: '#0659EE'
                             });
                             return;
                         } //获取当前上传的图片路径
@@ -287,7 +287,7 @@ export default {
                             showCancel: false,
                             confirmText: '确定',
                             cancelColor: '#333333',
-                            confirmColor: '#0699EE'
+                            confirmColor: '#0659EE'
                         });
                     }
                 },
@@ -299,7 +299,7 @@ export default {
                         showCancel: false,
                         confirmText: '确定',
                         cancelColor: '#333333',
-                        confirmColor: '#0699EE'
+                        confirmColor: '#0659EE'
                     });
                 },
                 complete: function (res) {
@@ -433,7 +433,7 @@ export default {
     width: 690rpx;
     height: 80rpx;
     line-height: 80rpx;
-    background: #0699EE;
+    background: #0659EE;
     border-radius: 10rpx;
     color: #fff;
     font-size: 32rpx;

@@ -196,7 +196,7 @@ export default {
 }
 
 .searchBox .datePicker view {
-    color: #0699EE;
+    color: #0659EE;
     display: flex;
     align-items: center;
 }

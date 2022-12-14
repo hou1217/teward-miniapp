@@ -161,7 +161,7 @@ export default {
     width: 110rpx;
 }
 .ope_true {
-    color: #0699EE;
+    color: #0659EE;
 }
 .ope_false {
     color: #666;
@@ -217,7 +217,7 @@ export default {
     transform: rotate(180deg);
 }
 .curr {
-    color: #0699EE;
+    color: #0659EE;
 }
 .start,
 .end {
@@ -228,7 +228,7 @@ export default {
     margin: 0 auto;
 }
 .start {
-    background-color: #0699EE;
+    background-color: #0659EE;
 }
 .end {
     background-color: #ff8a00;

@@ -6,7 +6,7 @@
                 <view class="title">问题件提醒</view>
                 <view class="prompt">当产生问题件时，通过公众号消息提醒您</view>
             </view>
-            <switch :checked="switch1Checked" color="#0699EE" @change="switch1Change" />
+            <switch :checked="switch1Checked" color="#0659EE" @change="switch1Change" />
         </view>
 
         <view class="settingItem">
@@ -14,7 +14,7 @@
                 <view class="title">退回提醒</view>
                 <view class="prompt">发起退回后，通过公众号消息提醒您退回结果</view>
             </view>
-            <switch :checked="sendBackSwitch" color="#0699EE" :data-switchtype="1" @change="handleChangeSwitch" />
+            <switch :checked="sendBackSwitch" color="#0659EE" :data-switchtype="1" @change="handleChangeSwitch" />
         </view>
 
         <view class="settingItem">
@@ -22,7 +22,7 @@
                 <view class="title">改收件信息提醒</view>
                 <view class="prompt">修改收件人信息后，通过公众号消息提醒您修改结果</view>
             </view>
-            <switch :checked="fixReceiveSwitch" color="#0699EE" :data-switchtype="2" @change="handleChangeSwitch" />
+            <switch :checked="fixReceiveSwitch" color="#0659EE" :data-switchtype="2" @change="handleChangeSwitch" />
         </view>
 
         <view class="setting-des">

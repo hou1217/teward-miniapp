@@ -134,7 +134,7 @@ export default {
 }
 
 .successNum {
-  color: #0699EE;
+  color: #0659EE;
 }
 
 .failNum {
@@ -169,12 +169,12 @@ export default {
 
 .btn_bottom_fixed > button:nth-child(1) {
   background: #fff;
-  color: #0699EE;
-  border: 1px solid #0699EE;
+  color: #0659EE;
+  border: 1px solid #0659EE;
 }
 
 .btn_bottom_fixed > button:nth-child(2) {
-  background-color: #0699EE;
+  background-color: #0659EE;
   color: #fff;
 }
 </style>

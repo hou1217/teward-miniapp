@@ -11,7 +11,7 @@
                 :checked="keepAlived"
                 @change="onChange"
                 size="24px"
-                color="#0699EE" />
+                color="#0659EE" />
       </view>
 
       <!-- 当前打印机 -->
@@ -32,7 +32,7 @@
               <view class="template-name">{{ printTemplate.templateName }}</view>
             </view>
             <view class="right_item"
-                  style="color: #0699EE">
+                  style="color: #0659EE">
               {{ userLastPrinter.isLink ? '已连接' : '未连接' }}
               <image class="icon"
                      src="/static/pages/images/info_circle.png"
@@ -280,7 +280,7 @@ export default {
                     cancelText: '暂不登录',
                     confirmText: '立即登录',
                     cancelColor: '#333333',
-                    confirmColor: '#0699EE',
+                    confirmColor: '#0659EE',
                     success: function (res) {
                       uni.hideLoading();
 
@@ -389,7 +389,7 @@ export default {
         showCancel: false,
         title: title ? title : '提示',
         content: errMsg,
-        confirmColor: '#0699EE'
+        confirmColor: '#0659EE'
       });
     },
 
@@ -507,7 +507,7 @@ export default {
                 showCancel: false,
                 title: '连接失败',
                 content: '手机蓝牙未开启,请前往开启',
-                confirmColor: '#0699EE'
+                confirmColor: '#0659EE'
               });
             } else {
               uni.showModal({
@@ -515,7 +515,7 @@ export default {
                 title: '连接失败',
                 content: '请检查蓝牙打印设备 ‘是否开启’ 或 ‘是否在通信范围内’ 或 ‘是否有可用的服务’...',
                 cancelColor: '#333333',
-                confirmColor: '#0699EE'
+                confirmColor: '#0659EE'
               });
             }
 
@@ -930,7 +930,7 @@ text {
 .connected-help {
   box-sizing: border-box;
   display: block;
-  color: #0699ee;
+  color: #0659EE;
 }
 
 .addedMain {

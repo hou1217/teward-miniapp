@@ -516,7 +516,7 @@ export default {
 }
 
 .blue {
-    color: #0699EE;
+    color: #0659EE;
 }
 
 .y-line {

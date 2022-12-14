@@ -228,8 +228,8 @@ export default {
 }
 
 .selectedNav {
-    color: #0699EE;
-    border-bottom: 4rpx solid #0699EE;
+    color: #0659EE;
+    border-bottom: 4rpx solid #0659EE;
 }
 
 .instructions {
