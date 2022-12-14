@@ -98,15 +98,10 @@
       </view>
 
       <!-- 底部按钮区 -->
-      <view class="btn_bottom_fixed">
-        <button @tap.stop.prevent="scanCodeToAddCloudPrinter"
-                data-cloud-Print="1">扫码添加云打印机</button>
-        <!-- <button catchtap='startScan'>搜索蓝牙打印机</button> -->
-        <button v-if="!isSearch"
-                @tap.stop.prevent="startScan">搜索蓝牙打印机</button>
-        <button v-else
-                @tap.stop.prevent="stopBluetoothDevicesDiscovery">停止搜索</button>
-      </view>
+      <bottom-printer :isSearch="isSearch"
+                      @scanCodeToAddCloudPrinter="scanCodeToAddCloudPrinter"
+                      @startScan="startScan"
+                      @stopBluetoothDevicesDiscovery="stopBluetoothDevicesDiscovery"></bottom-printer>
     </view>
 
     <!-- 授权弹窗 -->
@@ -149,12 +144,14 @@ import {
 import { BleUtil } from '../../../../service/blePrinter';
 import { isBlank, getQueryVariable } from '../../../../utils/util.js';
 import regeneratorRuntime from '../../../../libs/regenerator';
+import bottomPrinter from '../../../components/bottomPrinter/bottomPrinter'
 const app = getApp();
 var scanTimeout = null;
 const bleUtil = new BleUtil();
 export default {
   components: {
-    vanPopup
+    vanPopup,
+    bottomPrinter
   },
   data() {
     return {
@@ -410,7 +407,7 @@ export default {
     },
 
     // 开始搜索
-    startScan: async function (e) {
+    async startScan(e) {
       app.mtj.trackEvent('scan_printer');
       await bleUtil.closeBL();
       this.doSearch();
@@ -743,7 +740,7 @@ export default {
     /**
      * 扫码添加云打印机
      */
-    scanCodeToAddCloudPrinter: function () {
+    scanCodeToAddCloudPrinter() {
       app.mtj.trackEvent('add_cloud_printer');
 
       if (!this.handleUserAuth()) {
@@ -1001,43 +998,6 @@ text {
   font-size: 24rpx;
   color: #999999;
   margin-top: 20rpx;
-}
-
-.btn_bottom_fixed {
-  position: fixed;
-  bottom: 0;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  background: #fff;
-  border-top: 1px solid #d9d9d9;
-  width: 100%;
-  height: 100rpx;
-}
-
-.btn_bottom_fixed > button {
-  width: 336rpx;
-  height: 80rpx;
-  line-height: 80rpx;
-  border: 0;
-  background-color: none;
-  border-radius: 10rpx;
-  font-size: 32rpx;
-}
-
-.btn_bottom_fixed > button:after {
-  border: none;
-}
-
-.btn_bottom_fixed > button:nth-child(1) {
-  background: #fff;
-  color: #0659ee;
-  border: 1px solid #0659ee;
-}
-
-.btn_bottom_fixed > button:nth-child(2) {
-  background-color: #0659ee;
-  color: #fff;
 }
 
 .instructions {
