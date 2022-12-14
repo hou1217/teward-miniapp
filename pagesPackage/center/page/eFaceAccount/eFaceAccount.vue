@@ -303,7 +303,7 @@ export default {
             return;
         }
 
-        this.getProtocolSatffElectronicInfo();
+        // this.getProtocolSatffElectronicInfo();
         // this.queryShareAccount();
     },
     /**

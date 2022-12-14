@@ -706,7 +706,7 @@ export default {
 }
 
 .pb100 {
-    padding-bottom: 160rpx;
+    padding-bottom: 190rpx;
 }
 
 .new {
@@ -720,7 +720,7 @@ export default {
     display: flex;
     justify-content: center;
     align-items: center;
-	padding: 20rpx 0 40rpx;
+	padding: 20rpx 0 70rpx;
 }
 
 .btn {

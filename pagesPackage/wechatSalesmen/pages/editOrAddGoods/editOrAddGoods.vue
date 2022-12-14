@@ -427,7 +427,7 @@ export default {
     justify-content: center;
     align-items: center;
     box-shadow: 1rpx 1rpx 1rpx 1rpx #e6e6e6 inset;
-	padding: 20rpx 0 40rpx;
+	padding: 20rpx 0 70rpx;
 }
 
 .save-btn {

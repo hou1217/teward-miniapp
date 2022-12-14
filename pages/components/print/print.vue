@@ -1,5 +1,6 @@
 <template>
 	<view class="hasTotal" :class="[lists.length > 0 ? 'hasTotal' : '', print && printAll >= 1 ? 'container' : '']">
+		<view class="tips">淘宝与其他订单不能同时展示，请筛选淘宝店铺</view>
 		<view class="noLoginBox" v-if="isLogin">
 			<image src="/static/images/login_bck_ico.png" class="loginBckIco"></image>
 			<view class="loginText">请登录后查看订单详情</view>
@@ -1841,6 +1842,9 @@ export default {
 		singlePrint(item, index) {
 			this.selectIndex = index
 			console.log(item)
+			if (item.plateFormId === TaoBao) {
+				
+			}
 			if (item.billCode) {
 				this.$emit('hasBillPrint')
 			} else {
@@ -2827,6 +2831,12 @@ export default {
 };
 </script>
 <style scoped lang="scss">
+	.tips {
+		background-color: rgba(250,173,20,0.1);
+		padding: 14rpx 20rpx;
+		color: #FAAD14;
+		font-size: 24rpx;
+	}
 	.scroll-class {
 		height: 700rpx;
 	}
