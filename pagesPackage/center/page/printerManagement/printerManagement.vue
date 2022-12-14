@@ -11,7 +11,7 @@
                 :checked="keepAlived"
                 @change="onChange"
                 size="24px"
-                color="#3B95FA" />
+                color="#0699EE" />
       </view>
 
       <!-- 当前打印机 -->
@@ -30,195 +30,106 @@
                 {{ userLastPrinter.flag == 0 ? (userLastPrinter.deviceMac ? '(' + userLastPrinter.deviceMac + ')' : '') : '' }}
               </view>
               <view class="template-name">{{ printTemplate.templateName }}</view>
-              <block>
-                <view class="container">
-                  <!-- 长连接设置 -->
-                  <view class="connect-mode-wap">
-                    <view class="tips-wap">
-                      <view class="tips-title">打印机开启长连接模式</view>
-                      <view class="tips-content">连接期间，他人无法连接上该打印机</view>
-                    </view>
-                    <switch class="switch"
-                            :checked="keepAlived"
-                            @change="onChange"
-                            size="24px"
-                            color="#0699EE" />
-                  </view>
-
-                  <!-- 当前打印机 -->
-                  <view class="added"
-                        v-if="userLastPrinter.deviceId">
-                    <view class="addedHeader">
-                      <text class="addedTitle">已配对设备</text>
-                    </view>
-                    <view class="addedMain">
-                      <view class="printerList"
-                            @tap="linkPrinter"
-                            :data-item="userLastPrinter">
-                        <view class="left_item">
-                          <view class="printer-name">
-                            {{ userLastPrinter.flag == 0 ? '蓝' : '云' }} {{ userLastPrinter.deviceLabel || userLastPrinter.name }}
-                            {{ userLastPrinter.flag == 0 ? (userLastPrinter.deviceMac ? '(' + userLastPrinter.deviceMac + ')' : '') : '' }}
-                          </view>
-                          <view class="template-name">{{ printTemplate.templateName }}</view>
-                        </view>
-                        <view class="right_item"
-                              style="color: #0699EE">
-                          {{ userLastPrinter.isLink ? '已连接' : '未连接' }}
-                          <image class="icon"
-                                 src="/static/pages/images/info_circle.png"
-                                 :data-printer="userLastPrinter"
-                                 @tap.stop.prevent="printerSetting" />
-                        </view>
-                      </view>
-                    </view>
-                  </view>
-
-                  <!-- 已添加打印机 -->
-                  <view class="added">
-                    <view class="addedHeader">
-                      <text class="addedTitle">添加设备</text>
-                      <text class="connected-help"
-                            @tap="connectedHelp">连接帮助</text>
-                    </view>
-
-                    <view class="addedMain"
-                          v-if="userLastPrinter.deviceId !== item.deviceId"
-                          :data-printer="item"
-                          v-for="(item, index) in printerList"
-                          :key="index">
-                      <view class="printerList"
-                            @tap.stop.prevent="linkPrinter"
-                            :data-item="item">
-                        <view class="left_item">
-                          <view class="printer-name">
-                            {{ item.flag > 0 ? '云' : '蓝' }} {{ item.deviceLabel || item.name }} {{ item.flag == 0 ? '(' + item.deviceMac + ')' : '' }}
-                          </view>
-                          <view class="template-name"
-                                v-if="item.hasConnected">最近连接</view>
-                        </view>
-                        <text class="right_item"
-                              style="color: #666666">添加</text>
-                      </view>
-                    </view>
-                  </view>
-
-                  <view class="loading"
-                        v-if="isSearch">
-                    <image src="/static/pages/images/loading.gif" />
-                    <text>搜索中</text>
-                  </view>
-
-                  <!-- 无打印机 -->
-                  <view class="tips"
-                        v-if="printerList.length > 0 || isSearch">
-                    <text class="tips_ps">你还没有添加打印机信息</text>
-                    <view class="tip_help">
-                      <text>如何添加打印机?</text>
-                      <text>蓝牙打印机：点击下方的【搜索添加打印机】，到添加蓝牙打印机界面，通过手机蓝牙搜索附近的蓝牙打印机，添加成功后使用。</text>
-                      <text>云打印机：点击下方的【扫码添加云打印机】，扫描云打印机二维码，绑定添加成功后使用。</text>
-                    </view>
-                    >>>>>>> 7ec58fe416a3aa94bf74526e7269b8190ba8e6f4
-                  </view>
-                  <view class="right_item"
-                        style="color: #3b95fa">
-                    {{ userLastPrinter.isLink ? '已连接' : '未连接' }}
-                    <image class="icon"
-                           src="/static/pages/images/info_circle.png"
-                           :data-printer="userLastPrinter"
-                           @tap.stop.prevent="printerSetting" />
-                  </view>
-                </view>
             </view>
-          </view>
-
-          <!-- 已添加打印机 -->
-          <view class="added">
-            <view class="addedHeader">
-              <text class="addedTitle">添加设备</text>
-              <text class="connected-help"
-                    @tap="connectedHelp">连接帮助</text>
+            <view class="right_item"
+                  style="color: #0699EE">
+              {{ userLastPrinter.isLink ? '已连接' : '未连接' }}
+              <image class="icon"
+                     src="/static/pages/images/info_circle.png"
+                     :data-printer="userLastPrinter"
+                     @tap.stop.prevent="printerSetting" />
             </view>
-
-            <view class="addedMain"
-                  v-if="userLastPrinter.deviceId !== item.deviceId"
-                  :data-printer="item"
-                  v-for="(item, index) in printerList"
-                  :key="index">
-              <view class="printerList"
-                    @tap.stop.prevent="linkPrinter"
-                    :data-item="item">
-                <view class="left_item">
-                  <view class="printer-name">
-                    {{ item.flag > 0 ? '云' : '蓝' }} {{ item.deviceLabel || item.name }} {{ item.flag == 0 ? '(' + item.deviceMac + ')' : '' }}
-                  </view>
-                  <view class="template-name"
-                        v-if="item.hasConnected">最近连接</view>
-                </view>
-                <text class="right_item"
-                      style="color: #666666">添加</text>
-              </view>
-            </view>
-          </view>
-
-          <view class="loading"
-                v-if="isSearch">
-            <image src="/static/pages/images/loading.gif" />
-            <text>搜索中</text>
-          </view>
-
-          <!-- 无打印机 -->
-          <view class="tips"
-                v-if="printerList.length > 0 || isSearch">
-            <text class="tips_ps">你还没有添加打印机信息</text>
-            <view class="tip_help">
-              <text>如何添加打印机?</text>
-              <text>蓝牙打印机：点击下方的【搜索添加打印机】，到添加蓝牙打印机界面，通过手机蓝牙搜索附近的蓝牙打印机，添加成功后使用。</text>
-              <text>云打印机：点击下方的【扫码添加云打印机】，扫描云打印机二维码，绑定添加成功后使用。</text>
-            </view>
-          </view>
-
-          <!-- 云打印机说明 -->
-          <view class="instructions"
-                @tap.stop.prevent="jump">
-            <image class="feedback"
-                   src="/static/pages/images/feedback.png"></image>
-            <text>云打印机说明</text>
-          </view>
-
-          <!-- 底部按钮区 -->
-          <view class="btn_bottom_fixed">
-            <button @tap.stop.prevent="scanCodeToAddCloudPrinter"
-                    data-cloud-Print="1">扫码添加云打印机</button>
-            <!-- <button catchtap='startScan'>搜索蓝牙打印机</button> -->
-            <button v-if="!isSearch"
-                    @tap.stop.prevent="startScan">搜索蓝牙打印机</button>
-            <button v-else
-                    @tap.stop.prevent="stopBluetoothDevicesDiscovery">停止搜索</button>
           </view>
         </view>
+      </view>
 
-        <!-- 授权弹窗 -->
-        <van-popup :show="authVisible"
-                   custom-class="popup"
-                   position="bottom"
-                   @touchmove.native.stop.prevent="touchmove"
-                   @close="closeAuthPopup"
-                   @click-overlay="closeAuthPopup">
-          <view class="authPrinterTotol">
-            <view class="closePopup"
-                  @tap="closeAuthPopup">x</view>
-            <view class="authText">欢迎使用中通快递管家</view>
-            <button class="authWxLogin"
-                    open-type="getUserInfo"
-                    @getuserinfo="getUserInfo"
-                    lang="zh_CN">
-              <image src="/static/images/wxIco.png"
-                     class="wxIco"></image>
-              <view>微信授权</view>
-            </button>
+      <!-- 已添加打印机 -->
+      <view class="added">
+        <view class="addedHeader">
+          <text class="addedTitle">添加设备</text>
+          <text class="connected-help"
+                @tap="connectedHelp">连接帮助</text>
+        </view>
+
+        <view class="addedMain"
+              v-if="userLastPrinter.deviceId !== item.deviceId"
+              :data-printer="item"
+              v-for="(item, index) in printerList"
+              :key="index">
+          <view class="printerList"
+                @tap.stop.prevent="linkPrinter"
+                :data-item="item">
+            <view class="left_item">
+              <view class="printer-name">
+                {{ item.flag > 0 ? '云' : '蓝' }} {{ item.deviceLabel || item.name }} {{ item.flag == 0 ? '(' + item.deviceMac + ')' : '' }}
+              </view>
+              <view class="template-name"
+                    v-if="item.hasConnected">最近连接</view>
+            </view>
+            <text class="right_item"
+                  style="color: #666666">添加</text>
           </view>
-        </van-popup>
+        </view>
+      </view>
+
+      <view class="loading"
+            v-if="isSearch">
+        <image src="/static/pages/images/loading.gif" />
+        <text>搜索中</text>
+      </view>
+
+      <!-- 无打印机 -->
+      <view class="tips"
+            v-if="printerList.length > 0 || isSearch">
+        <text class="tips_ps">你还没有添加打印机信息</text>
+        <view class="tip_help">
+          <text>如何添加打印机?</text>
+          <text>蓝牙打印机：点击下方的【搜索添加打印机】，到添加蓝牙打印机界面，通过手机蓝牙搜索附近的蓝牙打印机，添加成功后使用。</text>
+          <text>云打印机：点击下方的【扫码添加云打印机】，扫描云打印机二维码，绑定添加成功后使用。</text>
+        </view>
+      </view>
+
+      <!-- 云打印机说明 -->
+      <view class="instructions"
+            @tap.stop.prevent="jump">
+        <image class="feedback"
+               src="/static/pages/images/feedback.png"></image>
+        <text>云打印机说明</text>
+      </view>
+
+      <!-- 底部按钮区 -->
+      <view class="btn_bottom_fixed">
+        <button @tap.stop.prevent="scanCodeToAddCloudPrinter"
+                data-cloud-Print="1">扫码添加云打印机</button>
+        <!-- <button catchtap='startScan'>搜索蓝牙打印机</button> -->
+        <button v-if="!isSearch"
+                @tap.stop.prevent="startScan">搜索蓝牙打印机</button>
+        <button v-else
+                @tap.stop.prevent="stopBluetoothDevicesDiscovery">停止搜索</button>
+      </view>
+    </view>
+
+    <!-- 授权弹窗 -->
+    <van-popup :show="authVisible"
+               custom-class="popup"
+               position="bottom"
+               @touchmove.native.stop.prevent="touchmove"
+               @close="closeAuthPopup"
+               @click-overlay="closeAuthPopup">
+      <view class="authPrinterTotol">
+        <view class="closePopup"
+              @tap="closeAuthPopup">x</view>
+        <view class="authText">欢迎使用中通快递管家</view>
+        <button class="authWxLogin"
+                open-type="getUserInfo"
+                @getuserinfo="getUserInfo"
+                lang="zh_CN">
+          <image src="/static/images/wxIco.png"
+                 class="wxIco"></image>
+          <view>微信授权</view>
+        </button>
+      </view>
+    </van-popup>
   </block>
 </template>
 
@@ -369,7 +280,7 @@ export default {
                     cancelText: '暂不登录',
                     confirmText: '立即登录',
                     cancelColor: '#333333',
-                    confirmColor: '#3B95FA',
+                    confirmColor: '#0699EE',
                     success: function (res) {
                       uni.hideLoading();
 
@@ -478,7 +389,7 @@ export default {
         showCancel: false,
         title: title ? title : '提示',
         content: errMsg,
-        confirmColor: '#3B95FA'
+        confirmColor: '#0699EE'
       });
     },
 
@@ -524,6 +435,7 @@ export default {
         isSearch: false
       });
     },
+
     /**
      * 清除搜索定时器
      */
@@ -595,7 +507,7 @@ export default {
                 showCancel: false,
                 title: '连接失败',
                 content: '手机蓝牙未开启,请前往开启',
-                confirmColor: '#3B95FA'
+                confirmColor: '#0699EE'
               });
             } else {
               uni.showModal({
@@ -603,7 +515,7 @@ export default {
                 title: '连接失败',
                 content: '请检查蓝牙打印设备 ‘是否开启’ 或 ‘是否在通信范围内’ 或 ‘是否有可用的服务’...',
                 cancelColor: '#333333',
-                confirmColor: '#3B95FA'
+                confirmColor: '#0699EE'
               });
             }
 
@@ -677,6 +589,7 @@ export default {
       that.foundDevices.forEach(function (e) {
         //最近使用的设备
         const idx = that.inArray(that.devices, 'deviceId', e.deviceId);
+
         if (idx > -1) {
           let printer = that.devices[idx];
           printer['name'] = e['name'];
