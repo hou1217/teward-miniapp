@@ -17,6 +17,7 @@
 </template>
 
 <script>
+	import { uploadUrl } from '../../../../utils/service.js';
 	export default {
 		data() {
 			return {
@@ -45,7 +46,85 @@
 			},
 			bindchooseavatar(e) {
 				console.log(e)
-				this.wxUser.avatarUrl = e.detail.avatarUrl
+				console.log(e.detail.avatarUrl)
+				const that = this
+				// uni.downloadFile({
+				// 	url: e.detail.avatarUrl, //仅为示例，并非真实的资源
+				// 	success: (res) => {
+				// 		if (res.statusCode === 200) {
+				// 			console.log(res);
+				// 		}
+				// 	}
+				// })
+				uni.uploadFile({
+				    url: `${uploadUrl}/product/uploadWechatFile`,
+				    //仅为示例，非真实的接口地址  这里开发的时候 换成测试环境的地址 http://10.9.15.39:8082/product/newUploadWechatFile
+				    filePath: e.detail.avatarUrl,
+				    name: 'file',
+				    formData: {
+				        appkey: 'yddProduct',
+				        time: new Date().getTime()
+				    },
+				    success: function (res) {
+				        //{statusCode: 200, data: "{"statusCode":200,"message":"请求成功","result":"https…KhBFVp7sF6ACGoaAAAth2pm8cY409.png","status":true}", errMsg: "uploadFile:ok"}
+				        if (res.data.indexOf('status') < 0) {
+				            uni.showModal({
+				                title: '上传失败',
+				                content: '上传头像失败,请稍后重试',
+				                showCancel: false,
+				                confirmText: '确定',
+				                cancelColor: '#333333',
+				                confirmColor: '#0659EE'
+				            });
+				            return;
+				        }
+				
+				        const data = JSON.parse(res.data);
+				
+				        if (data.status) {
+				            console.log('上传文件success', res, res.data);
+				
+				            if (res.data.indexOf('5242880') > 0) {
+				                uni.showModal({
+				                    title: '提示',
+				                    content: '请上传不超过5M的图片',
+				                    showCancel: false,
+				                    confirmText: '确定',
+				                    cancelColor: '#333333',
+				                    confirmColor: '#0659EE'
+				                });
+				                return;
+				            } //获取当前上传的图片路径
+				
+				            let url = JSON.parse(res.data).result;
+				            console.log('上传文件的路径', url);
+				            that.wxUser.avatarUrl = e.detail.avatarUrl
+				        } else {
+				            uni.showModal({
+				                title: '上传失败',
+				                content: '上传头像失败,请稍后重试',
+				                showCancel: false,
+				                confirmText: '确定',
+				                cancelColor: '#333333',
+				                confirmColor: '#0659EE'
+				            });
+				        }
+				    },
+				    fail: function (res) {
+				        console.log('上传文件fail', res);
+				        uni.showModal({
+				            title: '上传失败',
+				            content: '上传头像失败,请稍后重试',
+				            showCancel: false,
+				            confirmText: '确定',
+				            cancelColor: '#333333',
+				            confirmColor: '#0659EE'
+				        });
+				    },
+				    complete: function (res) {
+				        console.log('上传文件complete', res);
+				    }
+				});
 			},
 			save() {
 				if (!this.wxUser.avatarUrl) {

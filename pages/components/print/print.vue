@@ -1842,7 +1842,7 @@ export default {
 		singlePrint(item, index) {
 			this.selectIndex = index
 			console.log(item)
-			if (item.plateFormId === TaoBao) {
+			if (item.plateFormId === 'TaoBao') {
 				
 			}
 			if (item.billCode) {
