@@ -127,14 +127,8 @@
           <text>地址识别说明和示例</text>
         </view>
 
-        <!-- 底部固定确认栏 -->
-        <view class="submit-bar">
-          <view v-if="canConfirm"
-                class="submit-btn"
-                @tap="confirmFixReceive">确认</view>
-          <view v-else
-                class="disable submit-btn">确认</view>
-        </view>
+        <fix-receive-btn :submitDisable="!canConfirm"
+                         @confirmFixReceive="confirmFixReceive"></fix-receive-btn>
       </view>
 
       <!-- 修改记录 -->
@@ -256,6 +250,7 @@ import vanPopup from '../../components/popup/index';
 import region from '../../components/region/region';
 import orderBill from '../../pages/components/billCode/index';
 import iIcon from '../../components/icon/index';
+import fixReceiveBtn from '../components/fixReceiveBtn/fixReceiveBtn';
 // pages/fixReceive/index.js
 import regeneratorRuntime from '../../libs/regenerator';
 import { parseAddress, addInterceptors, checkBillCode, queryUpdateAddressRecord } from '../../utils/service';
@@ -268,7 +263,8 @@ export default {
     vanPopup,
     region,
     orderBill,
-    iIcon
+    iIcon,
+    fixReceiveBtn
   },
   data() {
     return {
@@ -1235,36 +1231,6 @@ export default {
 .save-address text {
   font-size: 26rpx;
   color: #999;
-}
-
-.submit-bar {
-  width: 750rpx;
-  height: 100rpx;
-  background: #fff;
-  position: fixed;
-  left: 0;
-  bottom: 0;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  box-shadow: 1px 1px 7rpx #e6e6e6 inset;
-}
-
-.submit-bar .submit-btn {
-  width: 690rpx;
-  height: 80rpx;
-  background: #0659ee;
-  border-radius: 10rpx;
-  color: #fff;
-  font-size: 32rpx;
-  line-height: 36rpx;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-}
-
-.submit-bar .disable {
-  background: #ccc;
 }
 
 .explain-popup-root {
