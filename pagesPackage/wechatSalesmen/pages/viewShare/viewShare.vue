@@ -386,7 +386,15 @@ export default {
     /**
      * 跳转到添加收件人页面
      */
-    toAddReceiveInfo: function (e) {
+    toAddReceiveInfo(e) {
+      if (Array.isArray(this.receive) && this.receive.length >= 10) {
+        uni.showToast({
+          title: '收件人已满10条，添加失败',
+          icon: 'none',
+          mask: true
+        })
+        return
+      }
       uni.navigateTo({
         url: '/pagesPackage/newAddress/newAddress?mode=3'
       });
@@ -395,7 +403,15 @@ export default {
     /**
      * 跳转到地址解析页面
      */
-    toAddressAnalysis: function () {
+    toAddressAnalysis() {
+      if (Array.isArray(this.receive) && this.receive.length >= 10) {
+        uni.showToast({
+          title: '收件人已满10条，添加失败',
+          icon: 'none',
+          mask: true
+        })
+        return
+      }
       uni.navigateTo({
         url: '/pages/addressAnalysis/addressAnalysis'
       });
