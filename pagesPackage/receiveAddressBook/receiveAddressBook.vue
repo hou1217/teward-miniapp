@@ -1072,7 +1072,7 @@ export default {
 }
 
 .pb100 {
-    padding-bottom: 160rpx;
+    padding-bottom: 190rpx;
 }
 
 .new {
@@ -1081,12 +1081,10 @@ export default {
     left: 0;
     background: #fff;
     width: 100%;
-    height: 100rpx;
-    box-shadow: 1px 1px 7rpx #e6e6e6 inset;
     display: flex;
     justify-content: center;
     align-items: center;
-	padding: 20rpx 0 40rpx;
+	padding: 20rpx 0 70rpx;
 }
 
 .btn {

@@ -13,7 +13,7 @@
         <view class="copy-img"></view>
         <text style="font-size: 22rpx; color: #999">复制</text>
       </view>
-      <view class="num1">{{ orderInfo.bigpen === null || orderInfo.bigpen === ' ' ? '密文数据不影响打印' : orderInfo.bigpen }}</view>
+      <view class="num1">{{ orderInfo.bigpen === null || orderInfo.bigpen === '' || orderInfo.bigpen === ' ' ? '密文数据不影响打印' : orderInfo.bigpen }}</view>
       <view class="top_item">{{ orderInfo.bagPackage || '' }}</view>
       <view class="top_item1">{{ orderInfo.modifyDate ? formatDateChange(orderInfo.modifyDate) : '' }}</view>
     </view>
@@ -163,7 +163,7 @@ export default {
     return {
       title: `运单号：${this.orderInfo.billCode}`,
       path: url,
-      imageUrl: 'https://fscdn.zto.com/fs21/M01/C1/31/CgRRhWORtkGAI_4EAACZH5e-SiY080.png',
+      imageUrl: 'https://fscdn.zto.com/fs21/M00/8D/21/CgRRhWOYR36ANdBgAALfPM5H5Xc441.png',
       success: function (res) {
         console.log('res', res);
       }
@@ -257,7 +257,8 @@ export default {
     // 原单重打
     rePrinterEvent: function () {
       this.$refs.moreOperationsRef.onRepeat({
-        repeat: !this.print
+        repeat: !this.print,
+		list: this.list
       });
     },
     // 原单重打

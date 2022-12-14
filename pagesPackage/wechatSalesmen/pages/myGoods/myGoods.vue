@@ -498,7 +498,7 @@ filter {
 
 .content {
     padding-top: 88rpx;
-    padding-bottom: 100rpx;
+    padding-bottom: 190rpx;
 }
 
 .item {
@@ -559,7 +559,7 @@ filter {
     right: 0;
     display: flex;
     align-items: center;
-    padding: 20rpx 30rpx 60rpx 30rpx;
+    padding: 20rpx 30rpx 70rpx 30rpx;
 }
 
 .new-btn {

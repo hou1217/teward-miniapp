@@ -361,8 +361,6 @@
             "navigationBarTextStyle": "black",
             "navigationBarTitleText": "一键退回",
             "enablePullDownRefresh": true,
-            "navigationBarBackgroundColor": "#fff",
-            "navigationBarTextStyle": "black",
             "onReachBottomDistance": 10
           }
         },
@@ -527,8 +525,6 @@
             "navigationBarBackgroundColor": "#fff",
             "navigationBarTextStyle": "black",
             "navigationBarTitleText": "改收件信息",
-            "navigationBarBackgroundColor": "#fff",
-            "navigationBarTextStyle": "black",
             "enablePullDownRefresh": true
           }
         },

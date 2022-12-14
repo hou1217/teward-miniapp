@@ -1704,6 +1704,9 @@ export default {
 			if (e && e.repeat) {
 				this.repeat_print = e.repeat
 			}
+			if (e && e.list) {
+				this.list = e.list[0]
+			}
 			this.animation_cancel = false;
 			this.cancel_show = true;
 			this.nowPrintShow = true;
