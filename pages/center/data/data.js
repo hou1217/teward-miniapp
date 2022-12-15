@@ -11,7 +11,7 @@ export const menuList = [
 			{
 			    image: 'https://fscdn.zto.com/fs8/M02/2E/FA/CgRRcWOYKQ-AQoC1AAAU526GVpQ273.png',
 			    url: '/pagesPackage/sendAddressBook/sendAddressBook',
-			    name: '发件人地址',
+			    name: '寄件人地址',
 			    eventId: 'send_address'
 			},
 			{
