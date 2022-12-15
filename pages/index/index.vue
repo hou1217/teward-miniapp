@@ -389,10 +389,23 @@ export default {
           }
           // #endif
 		  if (!uni.getStorageSync('shareUserInfo') && e.key === 'sendCode') {
-				uni.navigateTo({
-					url: '/pagesPackage/center/page/nickAndPhoto/index'
-			  	});
-			  	return
+				// uni.navigateTo({
+				// 	url: '/pagesPackage/center/page/nickAndPhoto/index'
+			 //  	});
+			 //  	return
+			 uni.getUserProfile({
+			 	desc: '获取用户昵称和头像', // 声明获取用户个人信息后的用途，后续会展示在弹窗中，请谨慎填写
+			 	success: (res) => {
+			 		console.log(res)
+			 		uni.setStorageSync('shareUserInfo', res.userInfo)
+			 		uni.navigateTo({
+			 		  url
+			 		})
+			 	},
+			 	fail: (res) => {
+			 		console.log(res)
+			 	}
+			 })
 		  } else {
 			  uni.navigateTo({
 			    url
