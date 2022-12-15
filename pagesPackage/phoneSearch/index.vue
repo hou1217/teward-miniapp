@@ -357,9 +357,9 @@ export default {
     if (e.from === 'button') {
       let item = e.target.dataset.item;
       return {
-        title: '订单轨迹',
+        title: `运单号：${item.billCode}`,
         path: '/pagesPackage/orderWay/index?billCode=' + item.billCode + '&expressNo=' + item.expressNo + '&phone=' + item.address.telnumber,
-        imageUrl: 'https://fscdn.zto.com/fs21/M00/C1/9E/CgRRhWORuDeAcc3CAAAn9swoNcs756.png',
+        imageUrl: 'https://fscdn.zto.com/fs21/M00/8D/21/CgRRhWOYR36ANdBgAALfPM5H5Xc441.png',
         success: function (res) {
           console.log('res', res);
         }
