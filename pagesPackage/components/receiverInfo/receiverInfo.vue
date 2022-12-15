@@ -49,7 +49,7 @@
           <input class="item-input-remark"
                  placeholder="备注：留言给对方"
                  placeholder-class="remark-placeholder"
-                 maxlength="200"
+                 maxlength="15"
                  :value="item.remark"
                  @input="onInputRemark($event,index)"
                  type="text"
@@ -256,7 +256,7 @@ export default {
   width: 36rpx;
   height: 36rpx;
   border-radius: 50%;
-  background: #0659EE;
+  background: #0659ee;
   margin-left: 40rpx;
   margin-right: 20rpx;
   color: #fff;
