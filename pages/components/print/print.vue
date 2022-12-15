@@ -824,7 +824,8 @@ import {
   getStaffInfoByCode,
   getCustomerUserInfo,
   queryShareAccount,
-  wxLogin
+  wxLogin,
+  pageAddress
 } from '../../../utils/service';
 import { BleUtil } from '../../../service/blePrinter';
 import regeneratorRuntime from '../../../libs/regenerator';
@@ -2086,11 +2087,66 @@ export default {
         }
       });
     },
-    singlePrint(item, index) {
+    async singlePrint(item, index) {
       this.selectIndex = index
       console.log(item)
       if (item.plateFormId === 'TaoBao') {
-
+      	const addressRes = await pageAddress({
+      		type: 1,
+      		keyword: '',
+      		pageSize: 10,
+      		current: 1
+      	})
+      	console.log('addressRes', addressRes)
+      	if (!addressRes.status) {
+      		uni.showToast({
+      			title: addressRes.message,
+      			icon: 'none',
+      			mask: true
+      		});
+      		return
+      	}
+      	if (addressRes.list.length === 0) {
+      		uni.showModal({
+      			title: '提示',
+      			content: '当前账号没有发件人，请先去维护发件人',
+      			confirmText: '去维护',
+      			cancelText: '取消',
+      			cancelColor: '#333333',
+      			confirmColor: '#0659EE',
+      			success(res) {
+      				if (res.confirm) {
+      					uni.navigateTo({
+      						url: `/pagesPackage/sendAddressBook/sendAddressBook`
+      					});
+      				} else if (res.cancel) {
+      					
+      				}
+      			}
+      		});
+      		return false;
+      	} else if (addressRes.list.length > 1) {
+      		if (!addressRes.list[0].isdefault) {
+      			uni.showModal({
+      				title: '提示',
+      				content: '当前账号没有默认发件人',
+      				confirmText: '去设置',
+      				cancelText: '取消',
+      				cancelColor: '#333333',
+      				confirmColor: '#0659EE',
+      				success(res) {
+      					if (res.confirm) {
+      						uni.navigateTo({
+      							url: `/pagesPackage/sendAddressBook/sendAddressBook`
+      						});
+      					} else if (res.cancel) {
+      						
+      					}
+      				}
+      			});
+      			return false;
+      		}
+      	}
       }
       if (item.billCode) {
         this.$emit('hasBillPrint')
