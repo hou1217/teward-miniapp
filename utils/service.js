@@ -51,7 +51,7 @@ export const wayBillUrl = {
 export const uploadUrl = {
   dev: 'https://keeper.zto.com',
   pro: 'https://keeper.zto.com',
-  test: 'https://keeper.zto.com',
+  test: 'https://ksgj.test.ztosys.com',
   test2: 'https://keeper.zto.com',
   mock: 'http://yapi.dev.ztosys.com/mock/2334'
 }[ENV] //广告中心接口域名

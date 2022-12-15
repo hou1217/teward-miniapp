@@ -12,9 +12,14 @@
 				<view class="cell-left">
 					昵称
 				</view>
-				<view class="right-info">
-					{{wxUser.nickName}}
+				<view class="right-info" @tap="goNickAndPhoto">
+					<text :class="wxUser.nickName ? 'black-sub' : 'gray'">{{wxUser.nickName ? wxUser.nickName : '去设置'}}</text>
+					<image class="right-icon" mode="aspectFit" src="https://fscdn.zto.com/fs21/M01/AC/8C/CgRRhWOGx0WAKcgwAAACZt_HDYE216.png"></image>
 				</view>
+				<!-- <view v-else class="right-info" @tap="goNickAndPhoto">
+					<text class="gray">去设置</text>
+					<image class="right-icon" mode="aspectFit" src="https://fscdn.zto.com/fs21/M01/AC/8C/CgRRhWOGx0WAKcgwAAACZt_HDYE216.png"></image>
+				</view> -->
 			</view>
 			<view class="user-info-cell" @click="goLink('/pages/switchMobile/switchMobile')">
 				<view class="cell-left">
@@ -198,6 +203,11 @@ export default {
             });
     },
     methods: {
+		goNickAndPhoto() {
+			uni.navigateTo({
+				url: '/pagesPackage/center/page/nickAndPhoto/index'
+			});
+		},
 		switchAccount() {
 			uni.navigateTo({
 				url: '/pages/switchAccount/switchAccount'

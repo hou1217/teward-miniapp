@@ -375,6 +375,7 @@ export default {
   methods: {
     async jump(e) {
       const { mustLogin, url, eventId, title } = e
+	  console.log(e)
       if (mustLogin) {
         const res = await this.queryHandleUserAuth()
         if (res) {
@@ -387,9 +388,30 @@ export default {
             wx.reportEvent("index_go_send", {})
           }
           // #endif
-          uni.navigateTo({
-            url
-          })
+		  if (!uni.getStorageSync('shareUserInfo') && e.key === 'sendCode') {
+				// uni.navigateTo({
+				// 	url: '/pagesPackage/center/page/nickAndPhoto/index'
+			 //  	});
+			 //  	return
+			 uni.getUserProfile({
+			 	desc: '获取用户昵称和头像', // 声明获取用户个人信息后的用途，后续会展示在弹窗中，请谨慎填写
+			 	success: (res) => {
+			 		console.log(res)
+			 		uni.setStorageSync('shareUserInfo', res.userInfo)
+			 		uni.navigateTo({
+			 		  url
+			 		})
+			 	},
+			 	fail: (res) => {
+			 		console.log(res)
+			 	}
+			 })
+		  } else {
+			  uni.navigateTo({
+			    url
+			  })
+		  }
+          
         }
       }
     },

@@ -4,7 +4,7 @@
     <view class="container">
       <image src="https://fscdn.zto.com/fs8/M02/27/46/CgRfYWOafKaAVZWKAA0g1CVSEzo358.png" class="dimensionCode" mode="widthFix"></image>
 			<view class="useHelp" @tap="toUseHelp">
-			    <text class="helpText">寄件码使用帮助</text>
+			    <text class="helpText">查件码使用帮助</text>
 					<text class="ico"></text>
 			</view>
       <view class="btnBox" :class="isHightScreen?'fixbtoom':''">
@@ -51,7 +51,7 @@ export default {
   },
   onShareAppMessage: function () {
     return {
-      title: `${this.wxUser.nickName} 邀请您查快件`,
+      title: `${this.wxUser.nickName} 邀请您查快递`,
       imageUrl: 'https://fscdn.zto.com/fs8/M02/4E/46/CgRRcWOZb2eAZF2FAARAViNOQgo536.png',
       path: `/pagesPackage/phoneSearch/index?navSelected=2`
     };

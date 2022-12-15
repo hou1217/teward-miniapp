@@ -55,17 +55,17 @@ export default {
                 console.log('用户拒绝授权');
                 return;
             }
-			// uni.getUserProfile({
-			// 		desc: '获取用户昵称和头像', // 声明获取用户个人信息后的用途，后续会展示在弹窗中，请谨慎填写
-			// 		success: (res) => {
-			// 			console.log(res)
-			// 			uni.setStorageSync('shareUserInfo', res.userInfo)
-			// 		},
-			// 		fail: (res) => {
-			// 			uni.setStorageSync('shareUserInfo', null)
-			// 			console.log(res)
-			// 		}
-			// })
+			uni.getUserProfile({
+					desc: '获取用户昵称和头像', // 声明获取用户个人信息后的用途，后续会展示在弹窗中，请谨慎填写
+					success: (res) => {
+						console.log(res)
+						uni.setStorageSync('shareUserInfo', res.userInfo)
+					},
+					fail: (res) => {
+						uni.setStorageSync('shareUserInfo', null)
+						console.log(res)
+					}
+			})
             wechatAuthBind({
                 sessionKey: '',
                 encryptedData: e.detail.encryptedData,
@@ -105,11 +105,11 @@ export default {
         bindPhone: function (e) {
             const mobile = e.detail.mobile;
             const captcha = e.detail.captcha;
-			// uni.getUserProfile({
-			// 	desc: '获取用户昵称和头像', // 声明获取用户个人信息后的用途，后续会展示在弹窗中，请谨慎填写
-			// 	success: (res) => {
-			// 		console.log(res)
-			// 		uni.setStorageSync('shareUserInfo', res.userInfo)
+			uni.getUserProfile({
+				desc: '获取用户昵称和头像', // 声明获取用户个人信息后的用途，后续会展示在弹窗中，请谨慎填写
+				success: (res) => {
+					console.log(res)
+					uni.setStorageSync('shareUserInfo', res.userInfo)
 					uni.showLoading({
 					    title: '处理中...',
 					    mask: true
@@ -143,11 +143,11 @@ export default {
 					    .catch((err) => {
 					        console.warn('绑定手机号出错', err);
 					    });
-			// 	},
-			// 	fail: (res) => {
-			// 		console.log(res)
-			// 	}
-			// })
+				},
+				fail: (res) => {
+					console.log(res)
+				}
+			})
             
         }
     }

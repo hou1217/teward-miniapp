@@ -155,9 +155,15 @@
                       v-for="(item, index) in shopList"
                       :key="index">
                 <view class="shop-info">
-                  <image mode="aspectFit"
-                         :src="item.shopLogoForApp"
+                  <image v-if="item.paltformId === 'LocalOffline'" mode="aspectFit"
+                         src="https://fscdn.zto.com/fs21/M03/A4/9F/CgRRhGOJWxaAMZVrAAAOpe0JM74458.png"
                          class="shop-icon"></image>
+					<image v-else-if="item.paltformId === 'OpenKDGJ'" mode="aspectFit"
+						        src="/static/pages/images/kaifang-shop.png"
+						        class="shop-icon"></image>
+					<image v-else mode="aspectFit"
+					       :src="item.shopLogoForApp"
+					       class="shop-icon"></image>
                   <view class="shop-detail">
                     <view class="shopPaltformName">{{ item.paltformName }}</view>
                     <view class="shopName">{{ item.shopName }}</view>
