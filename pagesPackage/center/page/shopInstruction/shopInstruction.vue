@@ -13,9 +13,9 @@
 				</view>
                 <view class="stepTitle">第一步：</view>
                 <view class="stepCon">
-					<button class="btn" v-if="shopInfo.paltformId==='TaoBao'" @tap="copyLink">请前往网页端https://vip.zto.com授权</button>
-                    <button class="btn" v-else @tap="copyLink">点击复制链接，在浏览器中打开</button>
-					
+					<!-- <button class="btn" v-if="item.paltformId==='TaoBao'" @tap="copyLink">请前往网页端https://vip.zto.com授权</button> -->
+                    <!-- <button class="btn" v-else @tap="copyLink">点击复制链接，在浏览器中打开</button> -->
+					<button class="btn" @tap="copyLink">点击复制链接，在浏览器中打开</button>
 					<image class="point-image" src="https://fscdn.zto.com/fs8/M03/D3/71/CgRUnWOJVs6AdsHtAAARMRuqKFE605.png" mode="aspectFill"></image>
                 </view>
             </view>
@@ -135,12 +135,12 @@ export default {
         copyLink: function () {
             
             console.log('link: ', this.shopInfo.authorizationUrl);
-			const link = this.shopInfo.paltformId==='TaoBao' ? 'https://vip.zto.com' : this.shopInfo.authorizationUrl
+			// const link = this.shopInfo.paltformId==='TaoBao' ? 'https://vip.zto.com' : this.shopInfo.authorizationUrl
             // uni.setClipboardData({
-            //     data: link
+            //     data: this.shopInfo.authorizationUrl
             // });
 			uni.setClipboardData({
-				data: link,
+				data: this.shopInfo.authorizationUrl,
 				success: () => {
 					uni.showModal({
 						title: '温馨提示',
