@@ -2,7 +2,7 @@
   <view class="container"
         v-if="JSON.stringify(orderInfo) !== '{}'">
     <view class="content_box"
-          v-if="!(print && lists[0].plateFormId === 'TaoBao')">
+          v-if="!(print && ( lists[0].plateFormId === 'TaoBao' || lists[0].plateFormId === 'Vdian'))">
       <image class="img"
              src="/static/pages/images/ji.png"></image>
       <view class="content">

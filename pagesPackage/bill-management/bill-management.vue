@@ -425,6 +425,12 @@ export default {
             icon: 'none',
             mask: true
           });
+        } else {
+          uni.showToast({
+            title: res.message,
+            icon: 'none',
+            duration: 2000
+          });
         }
       });
     },
