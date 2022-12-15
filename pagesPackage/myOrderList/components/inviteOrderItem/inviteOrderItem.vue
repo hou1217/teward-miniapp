@@ -11,7 +11,11 @@
               v-if="index===0">
           来自
           <view class="head-img">
-            <image class="head-img-icon"
+            <image v-if="item.wChatPhoto"
+                   class="head-img-icon"
+                   :src="item.wChatPhoto"></image>
+            <image v-else
+                   class="head-img-icon"
                    src="https://fscdn.zto.com/fs8/M02/35/0F/CgRUnWONtw2AS64fAAAHOCxmJ1M505.png"></image>
           </view>
           <text class="head-nick">{{item.invitePerson }}</text>
