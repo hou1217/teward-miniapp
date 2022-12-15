@@ -187,15 +187,9 @@
 				if (!this.handleUserAuth()) {
 					return;
 				}
-				if (!this.wxUser) {
-					uni.navigateTo({
-						url: '/pagesPackage/center/page/nickAndPhoto/index'
-					});
-				} else {
-					uni.navigateTo({
-						url: '../userInfo/userInfo'
-					});
-				}
+				uni.navigateTo({
+					url: '/pagesPackage/center/page/nickAndPhoto/index'
+				});
 				
 			},
 			bindchooseavatar(e) {
@@ -266,35 +260,35 @@
 				if (!url || !this.handleUserAuth()) {
 					return;
 				}
-				uni.navigateTo({
-					url: url
-				});
-				// if (!uni.getStorageSync('shareUserInfo')) {
+				// uni.navigateTo({
+				// 	url: url
+				// });
+				if (!uni.getStorageSync('shareUserInfo')) {
 				// 	uni.navigateTo({
 				// 		url: '/pagesPackage/center/page/nickAndPhoto/index'
 				// 	});
 				// 	return
-				// 	// uni.getUserProfile({
-				// 	// 	desc: '获取用户昵称和头像', // 声明获取用户个人信息后的用途，后续会展示在弹窗中，请谨慎填写
-				// 	// 	success: (res) => {
-				// 	// 		console.log(res)
-				// 	// 		this.setData({
-				// 	// 			wxUser: res.userInfo
-				// 	// 		});
-				// 	// 		uni.setStorageSync('shareUserInfo', res.userInfo)
-				// 	// 		uni.navigateTo({
-				// 	// 			url: url
-				// 	// 		});
-				// 	// 	},
-				// 	// 	fail: (res) => {
-				// 	// 		console.log(res)
-				// 	// 	}
-				// 	// })
-				// } else {
-				// 	uni.navigateTo({
-				// 		url: url
-				// 	});
-				// }
+					uni.getUserProfile({
+						desc: '获取用户昵称和头像', // 声明获取用户个人信息后的用途，后续会展示在弹窗中，请谨慎填写
+						success: (res) => {
+							console.log(res)
+							this.setData({
+								wxUser: res.userInfo
+							});
+							uni.setStorageSync('shareUserInfo', res.userInfo)
+							uni.navigateTo({
+								url: url
+							});
+						},
+						fail: (res) => {
+							console.log(res)
+						}
+					})
+				} else {
+					uni.navigateTo({
+						url: url
+					});
+				}
 
 			},
 
