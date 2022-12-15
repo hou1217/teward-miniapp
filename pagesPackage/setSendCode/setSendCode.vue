@@ -92,6 +92,7 @@ export default {
      * 生命周期函数--监听页面加载
      */
     onLoad: function (options) {
+			  this.wxUer = uni.getStorageSync('shareUserInfo')
         this.getSendingCodeByUser();
         let params = {
             eventId: '45003'
@@ -157,6 +158,7 @@ export default {
                 }
             });
         } else {
+					console.log('888888')
             this.firstCreateSendCode();
         }
     },
