@@ -143,6 +143,7 @@
 			margin-top: 12rpx;
 			.expresslogo{
 				width: 32rpx;
+				height: 32rpx;
 			}
 			.expressnum{
 				font-size: 26rpx;
@@ -151,6 +152,7 @@
 			}
 			.expresscopy{
 				width: 24rpx;
+				height: 24rpx;
 			}
 		}
 		.lookview{
