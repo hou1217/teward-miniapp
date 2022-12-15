@@ -1,7 +1,8 @@
 <template>
   <view class="container"
         v-if="JSON.stringify(orderInfo) !== '{}'">
-    <view class="content_box" v-if="!(print && lists[0].plateFormId === 'TaoBao')">
+    <view class="content_box"
+          v-if="!(print && lists[0].plateFormId === 'TaoBao')">
       <image class="img"
              src="/static/pages/images/ji.png"></image>
       <view class="content">
@@ -128,13 +129,13 @@
       </view>
       <view>
         <text class="label">下单时间：</text>
-        <text class="addr">{{ formatDateChange(orderInfo.orderdate) }}</text>
+        <text class="addr">{{ orderInfo.orderdate|formatDateChange }}</text>
       </view>
 
       <!-- 已打印订单详情 -->
       <view v-if="!print">
         <text class="label">打印时间：</text>
-        <text class="addr">{{ formatDateChange(orderInfo.printdate) }}</text>
+        <text class="addr">{{ orderInfo.printdate|formatDateChange }}</text>
         <!--                <view class="print_time">
                     <view class="addr" v-for="(item, index) in subList.printDateTime" :key="index">{{ item }}</view>
                 </view> -->
@@ -236,6 +237,7 @@ import printOrder from '../../../service/print';
 import {
   formatTime
 } from '../../../utils/util';
+import dayjs from 'dayjs'
 const utils = require('../../../utils/util');
 const app = getApp();
 export default {
@@ -338,16 +340,24 @@ export default {
       default: true
     }
   },
+  filters: {
+    formatDateChange(date) {
+      if (!date) {
+        return ''
+      }
+      const time = dayjs(date).format('YYYY-MM-DD HH:mm:ss')
+      return time
+    }
+  },
   mounted: () => {
 
   },
+
   methods: {
     copyOrderId(value) {
       utils.copyValue(value)
     },
-    formatDateChange(date) {
-      return formatTime(new Date(date))
-    },
+
     handleSureReprint(e) {
       console.log(e)
       this.efaceList = e.detail.efaceList
