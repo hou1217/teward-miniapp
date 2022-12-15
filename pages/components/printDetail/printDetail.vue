@@ -230,7 +230,8 @@
 import regeneratorRuntime from '../../../libs/regenerator';
 import {
   selectOrderInfo,
-  deleteOrder
+  deleteOrder,
+  pageAddress
 } from '../../../utils/service';
 import printOrder from '../../../service/print';
 import {
@@ -391,7 +392,66 @@ export default {
     editOrder: function () {
       this.$emit('edit');
     },
-    handlePrintOrder: function () {
+    async handlePrintOrder() {
+		console.log(this.lists[0].plateFormId)
+		if (this.lists[0].plateFormId === 'TaoBao') {
+			const addressRes = await pageAddress({
+				type: 1,
+				keyword: '',
+				pageSize: 10,
+				current: 1
+			})
+			console.log('addressRes', addressRes)
+			if (!addressRes.status) {
+				uni.showToast({
+					title: addressRes.message,
+					icon: 'none',
+					mask: true
+				});
+				return
+			}
+			if (addressRes.list.length === 0) {
+				uni.showModal({
+					title: '提示',
+					content: '当前账号没有发件人，请先去维护发件人',
+					confirmText: '去维护',
+					cancelText: '取消',
+					cancelColor: '#333333',
+					confirmColor: '#0659EE',
+					success(res) {
+						if (res.confirm) {
+							uni.navigateTo({
+								url: `/pagesPackage/sendAddressBook/sendAddressBook`
+							});
+						} else if (res.cancel) {
+
+						}
+					}
+				});
+				return false;
+			} else if (addressRes.list.length > 1) {
+				if (!addressRes.list[0].isdefault) {
+					uni.showModal({
+						title: '提示',
+						content: '当前账号没有默认发件人',
+						confirmText: '去设置',
+						cancelText: '取消',
+						cancelColor: '#333333',
+						confirmColor: '#0659EE',
+						success(res) {
+							if (res.confirm) {
+								uni.navigateTo({
+									url: `/pagesPackage/sendAddressBook/sendAddressBook`
+								});
+							} else if (res.cancel) {
+
+							}
+						}
+					});
+					return false;
+				}
+			}
+		}
       if (this.billInfo.billCode) {
         this.$emit('hasBillPrint')
       } else {
