@@ -51,7 +51,7 @@ export default {
   },
   onShareAppMessage: function () {
     return {
-      title: `${this.wxUser.nickName} 邀请您查快件`,
+      title: `${this.wxUser.nickName} 邀请您查快递`,
       imageUrl: 'https://fscdn.zto.com/fs8/M02/4E/46/CgRRcWOZb2eAZF2FAARAViNOQgo536.png',
       path: `/pagesPackage/phoneSearch/index?navSelected=2`
     };
