@@ -2,8 +2,8 @@
 	<block>
 		<view class="header">
 			<!-- 头部背景 -->
-			<view class="user-info" @tap.stop.prevent="toUserInfo">
-				<view class="name-phone-setting">
+			<view class="user-info">
+				<view class="name-phone-setting" @tap.stop.prevent="goNickAndPhoto">
 					<!-- 头像 -->
 					<!-- <button open-type="chooseAvatar" @bindchooseavatar="bindchooseavatar"><image mode="scaleToFill" class="avatar" :src="wxUser.avatarUrl"></image></button> -->
 					<view class="avatar-area">
@@ -25,7 +25,7 @@
 					</view>
 
 				</view>
-				<view class="setting">
+				<view class="setting"  @tap.stop.prevent="toUserInfo">
 					<image mode="scaleToFill" class="setting-image"
 						src="https://fscdn.zto.com/fs8/M05/2C/D3/CgRRcWOESoaALN-sAAAQmP3mT5w112.png"></image>
 				</view>
@@ -183,6 +183,21 @@
 			this.onShowClone3389();
 		},
 		methods: {
+			goNickAndPhoto() {
+				if (!this.handleUserAuth()) {
+					return;
+				}
+				if (!this.wxUser) {
+					uni.navigateTo({
+						url: '/pagesPackage/center/page/nickAndPhoto/index'
+					});
+				} else {
+					uni.navigateTo({
+						url: '../userInfo/userInfo'
+					});
+				}
+				
+			},
 			bindchooseavatar(e) {
 				console.log(e)
 			},
@@ -251,32 +266,35 @@
 				if (!url || !this.handleUserAuth()) {
 					return;
 				}
-				if (!uni.getStorageSync('shareUserInfo')) {
-					uni.navigateTo({
-						url: '/pagesPackage/center/page/nickAndPhoto/index'
-					});
-					return
-					// uni.getUserProfile({
-					// 	desc: '获取用户昵称和头像', // 声明获取用户个人信息后的用途，后续会展示在弹窗中，请谨慎填写
-					// 	success: (res) => {
-					// 		console.log(res)
-					// 		this.setData({
-					// 			wxUser: res.userInfo
-					// 		});
-					// 		uni.setStorageSync('shareUserInfo', res.userInfo)
-					// 		uni.navigateTo({
-					// 			url: url
-					// 		});
-					// 	},
-					// 	fail: (res) => {
-					// 		console.log(res)
-					// 	}
-					// })
-				} else {
-					uni.navigateTo({
-						url: url
-					});
-				}
+				uni.navigateTo({
+					url: url
+				});
+				// if (!uni.getStorageSync('shareUserInfo')) {
+				// 	uni.navigateTo({
+				// 		url: '/pagesPackage/center/page/nickAndPhoto/index'
+				// 	});
+				// 	return
+				// 	// uni.getUserProfile({
+				// 	// 	desc: '获取用户昵称和头像', // 声明获取用户个人信息后的用途，后续会展示在弹窗中，请谨慎填写
+				// 	// 	success: (res) => {
+				// 	// 		console.log(res)
+				// 	// 		this.setData({
+				// 	// 			wxUser: res.userInfo
+				// 	// 		});
+				// 	// 		uni.setStorageSync('shareUserInfo', res.userInfo)
+				// 	// 		uni.navigateTo({
+				// 	// 			url: url
+				// 	// 		});
+				// 	// 	},
+				// 	// 	fail: (res) => {
+				// 	// 		console.log(res)
+				// 	// 	}
+				// 	// })
+				// } else {
+				// 	uni.navigateTo({
+				// 		url: url
+				// 	});
+				// }
 
 			},
 
@@ -287,32 +305,35 @@
 				if (!this.handleUserAuth()) {
 					return;
 				}
-				if (!uni.getStorageSync('shareUserInfo')) {
-					uni.navigateTo({
-						url: '/pagesPackage/center/page/nickAndPhoto/index'
-					});
-					return
-					// uni.getUserProfile({
-					// 	desc: '获取用户昵称和头像', // 声明获取用户个人信息后的用途，后续会展示在弹窗中，请谨慎填写
-					// 	success: (res) => {
-					// 		console.log(res)
-					// 		this.setData({
-					// 			wxUser: res.userInfo
-					// 		});
-					// 		uni.setStorageSync('shareUserInfo', res.userInfo)
-					// 		uni.navigateTo({
-					// 			url: '../userInfo/userInfo'
-					// 		});
-					// 	},
-					// 	fail: (res) => {
-					// 		console.log(res)
-					// 	}
-					// })
-				} else {
-					uni.navigateTo({
-						url: '../userInfo/userInfo'
-					});
-				}
+				uni.navigateTo({
+					url: '../userInfo/userInfo'
+				});
+				// if (!uni.getStorageSync('shareUserInfo')) {
+				// 	uni.navigateTo({
+				// 		url: '/pagesPackage/center/page/nickAndPhoto/index'
+				// 	});
+				// 	return
+				// 	// uni.getUserProfile({
+				// 	// 	desc: '获取用户昵称和头像', // 声明获取用户个人信息后的用途，后续会展示在弹窗中，请谨慎填写
+				// 	// 	success: (res) => {
+				// 	// 		console.log(res)
+				// 	// 		this.setData({
+				// 	// 			wxUser: res.userInfo
+				// 	// 		});
+				// 	// 		uni.setStorageSync('shareUserInfo', res.userInfo)
+				// 	// 		uni.navigateTo({
+				// 	// 			url: '../userInfo/userInfo'
+				// 	// 		});
+				// 	// 	},
+				// 	// 	fail: (res) => {
+				// 	// 		console.log(res)
+				// 	// 	}
+				// 	// })
+				// } else {
+				// 	uni.navigateTo({
+				// 		url: '../userInfo/userInfo'
+				// 	});
+				// }
 			},
 
 			/**

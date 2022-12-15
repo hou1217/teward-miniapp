@@ -1813,7 +1813,6 @@ export default {
 
 .submit-bar {
   width: 750rpx;
-  height: 100rpx;
   background: #fff;
   position: fixed;
   left: 0;
@@ -1822,10 +1821,10 @@ export default {
   justify-content: center;
   align-items: center;
   box-shadow: 1px 1px 7rpx #e6e6e6 inset;
+  padding: 20rpx 0 70rpx;
 }
-
 .submit-bar .submit-btn {
-  width: 690rpx;
+  width: 600rpx;
   height: 80rpx;
   background: #0659EE;
   border-radius: 10rpx;
@@ -1835,6 +1834,7 @@ export default {
   display: flex;
   justify-content: center;
   align-items: center;
+  border-radius: 43rpx;
 }
 
 .submit-bar .disable {

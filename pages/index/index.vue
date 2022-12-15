@@ -375,6 +375,7 @@ export default {
   methods: {
     async jump(e) {
       const { mustLogin, url, eventId, title } = e
+	  console.log(e)
       if (mustLogin) {
         const res = await this.queryHandleUserAuth()
         if (res) {
@@ -387,9 +388,17 @@ export default {
             wx.reportEvent("index_go_send", {})
           }
           // #endif
-          uni.navigateTo({
-            url
-          })
+		  if (!uni.getStorageSync('shareUserInfo') && e.key === 'sendCode') {
+				uni.navigateTo({
+					url: '/pagesPackage/center/page/nickAndPhoto/index'
+			  	});
+			  	return
+		  } else {
+			  uni.navigateTo({
+			    url
+			  })
+		  }
+          
         }
       }
     },
