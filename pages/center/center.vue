@@ -112,6 +112,7 @@
 		},
 		data() {
 			return {
+				closed: false,
 				focusVisiable: true,
 				qrcodeVisible: false,
 				menuList: [],
@@ -218,13 +219,14 @@
 			 * 生命周期函数--监听页面显示
 			 */
 			onShowClone3389: function() {
-				this.tipsShow = false
 				this.setData({
-					needLogin: !app.globalData.store.getters.userInfo ? true : app.globalData.store.getters
+					needLogin: !app.globalData.store.getters.mobile ? true : app.globalData.store.getters
 						.mobile ? false : true
 				});
 
-				if (!app.globalData.store.getters.mobile || !app.globalData.store.getters.userInfo) {
+				if (!app.globalData.store.getters.mobile) {
+					this.tipsShow = false
+					this.closed = false
 					return;
 				}
 
@@ -238,7 +240,7 @@
 							this.setData({
 								hasMobile: app.globalData.store.getters.mobile,
 								isRealName: isRealName,
-								tipsShow: !isRealName || !tags 
+								tipsShow: this.closed ? false : !isRealName || !tags 
 							});
 							console.log(this.tipsShow)
 						} else {
@@ -484,6 +486,7 @@
 				this.setData({
 					tipsShow: false
 				});
+				this.closed = true
 			},
 
 			touchmove() {
