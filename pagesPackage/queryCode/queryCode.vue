@@ -2,13 +2,12 @@
   <block>
     <!-- pages/deployFunctions/queryOrderNum.wxml -->
     <view class="container">
-      <image src="https://fscdn.zto.com/fs21/M00/AD/9A/CgRRhWOZcxaAfEkiAAypzcCbUqQ430.png" class="dimensionCode" mode="widthFix"></image>
-      <view class="useHelp"
-            @tap="toUseHelp">
-        <view class="ico">?</view>
-        <text class="helpText">查件码使用帮助</text>
-      </view>
-      <view class="btnBox">
+      <image src="https://fscdn.zto.com/fs8/M02/27/46/CgRfYWOafKaAVZWKAA0g1CVSEzo358.png" class="dimensionCode" mode="widthFix"></image>
+			<view class="useHelp" @tap="toUseHelp">
+			    <text class="helpText">寄件码使用帮助</text>
+					<text class="ico"></text>
+			</view>
+      <view class="btnBox" :class="isHightScreen?'fixbtoom':''">
         <button class="btn saveImage"
                 @tap="saveImage">保存图片</button>
         <button class="btn shareDimensionCode"
@@ -46,7 +45,8 @@ export default {
         name: '',
         phone: ''
       },
-      wxUser: null
+      wxUser: null,
+			isHightScreen: false
     };
   },
   onShareAppMessage: function () {
@@ -64,6 +64,13 @@ export default {
       eventId: '45004'
     };
     setBuriedPoint(params);
+		uni.getSystemInfo({
+			success: (res) => {
+				if(res.windowHeight > 650) {
+					this.isHightScreen = true
+				}
+			}
+		})
   },
   /**
    * 生命周期函数--监听页面显示
@@ -148,12 +155,17 @@ export default {
 /* pages/deployFunctions/queryOrderNum.wxss */
 
 /*@import "../../style/guide.css";*/
-
+page{
+	width: 100%;
+	background: linear-gradient(#2270FB, #0D61F7) no-repeat;
+	background-size: 100% 100%;
+	background-attachment: fixed;
+}
 .container {
-  min-height: 100vh;
   color: black;
   width: 100%;
-  background-color: #dcecff;
+	padding: 52rpx 30rpx 30rpx;
+	box-sizing: border-box;
 }
 .imgBox {
   width: 100%;
@@ -176,7 +188,6 @@ export default {
 }
 .dimensionCode {
   width: 100%;
-  height: 1050rpx;
 }
 .setPersionMes {
   width: 630rpx;
@@ -192,55 +203,59 @@ export default {
   padding: 0 20rpx;
   text-align: center;
 }
-
+.fixbtoom{
+	position: fixed;
+	bottom: 80rpx;
+	left: 0;
+	z-index: 99;
+}
 .btnBox {
-  width: 100%;
-  display: flex;
-  justify-content: space-evenly;
-  align-items: center;
-  padding-bottom: 30rpx;
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 60rpx;
 }
 .btn {
-  width: 260rpx;
-  border-radius: 12rpx;
-  margin: 0;
-  height: 80rpx;
-  line-height: 80rpx;
+    width: 330rpx;
+    height: 88rpx;
+    line-height: 88rpx;
+    font-size: 32rpx;
+    border-radius: 44rpx;
+		color: #ffffff;
+		font-weight: bold;
+}
+.btn::after{
+	height: 0;
+	border: 0;
 }
 .saveImage {
-  border: 2rpx solid #0659EE;
-  font-size: 36rpx;
-  font-weight: 500;
-  color: #0659EE;
-  background-color: transparent;
+	background: none;
+		border: 2rpx solid #ffffff;
+		box-sizing: border-box;
 }
 .shareDimensionCode {
-  background-color: #0659EE;
-  color: #ffffff;
-  font-size: 36rpx;
-  font-weight: 500;
+    background-color: #ffffff;
+		color: #0659EE;
+    
 }
-
 .useHelp {
-  padding: 0 0 20rpx;
-  display: flex;
-  justify-content: center;
-  align-items: center;
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+		margin-top: 32rpx;
 }
 .helpText {
-  font-size: 24rpx;
-  color: #999999;
+    font-size: 32rpx;
+    color: #ffffff;
 }
 .useHelp .ico {
-  width: 24rpx;
-  height: 24rpx;
-  font-size: 22rpx;
-  line-height: 26rpx;
-  text-align: center;
-  border: 1rpx solid #999999;
-  border-radius: 50%;
-  color: #999999;
-  margin-right: 10rpx;
+	  display: inline-block;
+    width: 36rpx;
+    height: 36rpx;
+    margin-right: 10rpx;
+		background: url('https://fscdn.zto.com/fs8/M05/B5/79/CgRUnWOHQZCAEXaZAAAA7fRG1iI476.png') no-repeat;
+		background-size: 100% 100%;
 }
 
 .canvas-code {
