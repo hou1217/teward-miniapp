@@ -37,7 +37,11 @@
 		 * 生命周期函数--监听页面显示
 		 */
 		onShow: function() {
-			
+			const wxUser = uni.getStorageSync('shareUserInfo')
+			this.wxUser =  {
+					avatarUrl: wxUser.avatarUrl,
+					nickName: wxUser.nickName
+				}
 		},
 		methods: {
 			getNick(e) {
@@ -50,8 +54,8 @@
 				const that = this
 				// that.wxUser.avatarUrl = e.detail.avatarUrl
 				uni.uploadFile({
-				    url: `${uploadUrl}/product/newUploadWechatFile`,
-				    //仅为示例，非真实的接口地址  这里开发的时候 换成测试环境的地址 http://10.9.15.39:8082/product/newUploadWechatFile
+				    url: `${uploadUrl}/product/uploadFileNotAuth`,
+				    //仅为示例，非真实的接口地址  这里开发的时候 换成测试环境的地址 http://10.9.15.39:8082/product/uploadFileNotAuth
 				    filePath: e.detail.avatarUrl,
 				    name: 'file',
 				    formData: {
@@ -59,6 +63,7 @@
 				        time: new Date().getTime()
 				    },
 				    success: function (res) {
+						console.log('上传文件success status前', res, res.data);
 				        //{statusCode: 200, data: "{"statusCode":200,"message":"请求成功","result":"https…KhBFVp7sF6ACGoaAAAth2pm8cY409.png","status":true}", errMsg: "uploadFile:ok"}
 				        if (res.data.indexOf('status') < 0) {
 				            uni.showModal({
@@ -89,9 +94,9 @@
 				                return;
 				            } //获取当前上传的图片路径
 				
-				            let url = JSON.parse(res.data).result;
+				            let url = JSON.parse(res.data).result.uploadedHost;
 				            console.log('上传文件的路径', url);
-				            that.wxUser.avatarUrl = e.detail.avatarUrl
+				            that.wxUser.avatarUrl = url
 				        } else {
 							console.log('上传文件success status false', res)
 				            uni.showModal({

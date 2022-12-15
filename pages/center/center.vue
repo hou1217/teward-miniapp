@@ -30,7 +30,7 @@
 						src="https://fscdn.zto.com/fs8/M05/2C/D3/CgRRcWOESoaALN-sAAAQmP3mT5w112.png"></image>
 				</view>
 			</view>
-			<view class="go-real-name" v-if="!isRealName || tipsShow">
+			<view class="go-real-name" v-if="tipsShow">
 				<view class="go-real-name-bkg">
 					<image @tap="closeConsum" style="width: 32rpx; height: 32rpx" src="https://fscdn.zto.com/fs21/M00/83/51/CgRRhWOEameAH2t7AAACxwLBJ6A567.png">
 					</image>
@@ -40,7 +40,7 @@
 			</view>
 
 		</view>
-		<view class="tools-view" :class="!isRealName || tipsShow ? '' : 'noReal'">
+		<view class="tools-view" :class="tipsShow ? '' : 'noReal'">
 			<view class="advancedTools" v-for="(outerItem, outerIndex) in menuList" :key="outerItem.outerIndex">
 				<!-- 工具栏标题：常用工具&更多服务 -->
 			
@@ -155,6 +155,7 @@
 					avatarUrl: 'https://fscdn.zto.com/fs21/M02/49/68/CgRRhGOYLPOAcnGPAAAN75Th1oo411.png',
 					nickName: '微信用户'
 				},
+				isLoading: false
 			};
 		},
 		/**
@@ -184,9 +185,18 @@
 		},
 		methods: {
 			goNickAndPhoto() {
+				if (this.isLoading) {
+					return
+				}
+				this.isLoading = true
 				if (!this.handleUserAuth()) {
+					setTimeout(() => {
+						this.isLoading = false
+					}, 1500);
+					
 					return;
 				}
+				this.isLoading = false
 				uni.navigateTo({
 					url: '/pagesPackage/center/page/nickAndPhoto/index'
 				});
@@ -208,6 +218,7 @@
 			 * 生命周期函数--监听页面显示
 			 */
 			onShowClone3389: function() {
+				this.tipsShow = false
 				this.setData({
 					needLogin: !app.globalData.store.getters.userInfo ? true : app.globalData.store.getters
 						.mobile ? false : true
@@ -227,8 +238,9 @@
 							this.setData({
 								hasMobile: app.globalData.store.getters.mobile,
 								isRealName: isRealName,
-								tipsShow: !tags
+								tipsShow: !isRealName || !tags 
 							});
+							console.log(this.tipsShow)
 						} else {
 							uni.showToast({
 								title: res.message,
@@ -253,13 +265,21 @@
 			 * 页面跳转
 			 */
 			onNavigate: function(e) {
+				if (this.isLoading) {
+					return
+				}
+				this.isLoading = true
 				//百度统计埋点
 				let eventId = e.currentTarget.dataset.eventid;
 				app.mtj.trackEvent(eventId);
 				const url = e.currentTarget.dataset.url;
 				if (!url || !this.handleUserAuth()) {
+					setTimeout(() => {
+						this.isLoading = false
+					}, 1500);
 					return;
 				}
+				this.isLoading = false
 				// uni.navigateTo({
 				// 	url: url
 				// });
@@ -296,9 +316,18 @@
 			 * 跳转到个人信息
 			 */
 			toUserInfo: function() {
+				if (this.isLoading) {
+					return
+				}
+				this.isLoading = true
 				if (!this.handleUserAuth()) {
+					setTimeout(() => {
+						this.isLoading = false
+					}, 1500);
+					
 					return;
 				}
+				this.isLoading = false
 				uni.navigateTo({
 					url: '../userInfo/userInfo'
 				});
