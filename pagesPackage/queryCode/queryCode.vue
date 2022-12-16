@@ -2,7 +2,7 @@
   <block>
     <!-- pages/deployFunctions/queryOrderNum.wxml -->
     <view class="container">
-      <image src="https://fscdn.zto.com/fs8/M01/C4/F7/CgRUnWObOhaAMYruAAXU9hl2J90425.png" class="dimensionCode" mode="widthFix"></image>
+      <image src="https://fscdn.zto.com/fs21/M02/04/34/CgRRhWOcJDSAIMpZAA9saLaDwic055.png" class="dimensionCode" mode="widthFix"></image>
 			<view class="useHelp" @tap="toUseHelp">
 			    <text class="helpText">查件码使用帮助</text>
 					<text class="ico"></text>
@@ -157,7 +157,7 @@ export default {
 /*@import "../../style/guide.css";*/
 page{
 	width: 100%;
-	background: linear-gradient(#2270FB, #0D61F7) no-repeat;
+	background: linear-gradient(#0D72FD, #0AAAFD) no-repeat;
 	background-size: 100% 100%;
 	background-attachment: fixed;
 }

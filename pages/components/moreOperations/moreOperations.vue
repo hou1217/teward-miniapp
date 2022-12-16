@@ -2485,28 +2485,28 @@ export default {
 	background-color: rgba(0, 0, 0, 0.5);
 }
 
-.PrinterTotol {
-	width: 90%;
-	margin: 10px auto;
-	background-color: #fff;
-	border-radius: 10px;
-}
+// .PrinterTotol {
+// 	width: 90%;
+// 	margin: 10px auto;
+// 	background-color: #fff;
+// 	border-radius: 10px;
+// }
 
-.PrinterTotol > text {
-	display: block;
-	border-bottom: 1px solid #d9d9d9;
-	padding: 15px 0;
-	text-align: center;
-	font-size: 15px;
-}
+// .PrinterTotol text {
+// 	display: block;
+// 	border-bottom: 1px solid #d9d9d9;
+// 	padding: 15px 0;
+// 	text-align: center;
+// 	font-size: 15px;
+// }
 
-.PrinterTotol > text:active {
-	opacity: 0.7;
-}
+// .PrinterTotol text:active {
+// 	opacity: 0.7;
+// }
 
-.PrinterTotol > text:last-child {
-	border-bottom: 0px;
-}
+// .PrinterTotol text:last-child {
+// 	border-bottom: 0px;
+// }
 
 .printConfig {
 	padding: 10rpx 20rpx;

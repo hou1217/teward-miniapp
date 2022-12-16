@@ -114,7 +114,7 @@
       <view class="orderItemBottom">
         <view v-if="(print || (!print && !(item.plateFormID === 'miniapp' && item.platStatus === '0')))"
               class="rec_more">
-          <image v-if="item.platStatus !== '0' && item.plateFormId !== 'TaoBao'"
+          <image class="rec_more_image" v-if="item.platStatus !== '0' && item.plateFormId !== 'TaoBao'"
                  :data-ind="index"
                  :data-submit="item.platStatus === '0' || item.platStatus === '1' || item.platStatus === '88'"
                  @tap.stop.prevent="onMore"
@@ -736,11 +736,11 @@
                @close="closeHobby"
                @click-overlay="closeHobby">
       <view class="PrinterTotol">
-        <text @tap="directPrint">直接打印</text>
-        <text @tap="submitToCourier">提交给快递员</text>
-        <text @tap="submitSupplierHobbySet">提交给供货商</text>
+        <text class="PrinterTotolText" @tap="directPrint">直接打印</text>
+        <text class="PrinterTotolText" @tap="submitToCourier">提交给快递员</text>
+        <text class="PrinterTotolText" @tap="submitSupplierHobbySet">提交给供货商</text>
       </view>
-      <view class="PrinterTotol"><text @tap.stop.prevent="closeHobby">取消</text></view>
+      <view class="PrinterTotol"><text class="PrinterTotolText" @tap.stop.prevent="closeHobby">取消</text></view>
     </van-popup>
 
     <!-- 授权弹窗 -->
@@ -3574,7 +3574,7 @@ export default {
   align-items: center;
 }
 
-.send_name image {
+.send_name .nickNamePic {
   width: 44rpx;
   height: 44rpx;
   border-radius: 50%;
@@ -3633,16 +3633,16 @@ export default {
   }
 }
 
-.rec_name {
-  line-height: 44rpx;
-  display: flex;
-  align-items: center;
-  text {
-    color: #333;
-    font-size: 28rpx;
-    font-weight: 600;
-  }
-}
+// .rec_name {
+//   line-height: 44rpx;
+//   display: flex;
+//   align-items: center;
+//   text {
+//     color: #333;
+//     font-size: 28rpx;
+//     font-weight: 600;
+//   }
+// }
 
 .text {
   margin-right: 20rpx;
@@ -3667,7 +3667,7 @@ export default {
   padding-left: 30rpx;
 }
 
-.rec_more image {
+.rec_more .rec_more_image {
   width: 44rpx;
   height: 44rpx;
 }
@@ -4017,14 +4017,14 @@ export default {
   line-height: 60rpx;
 }
 
-.hobbyGuideCon image {
-  width: 238rpx;
-  height: 142rpx;
-  position: absolute;
-  top: -110rpx;
-  left: 20rpx;
-  z-index: 9;
-}
+// .hobbyGuideCon image {
+//   width: 238rpx;
+//   height: 142rpx;
+//   position: absolute;
+//   top: -110rpx;
+//   left: 20rpx;
+//   z-index: 9;
+// }
 
 .hobbyGuideCon .arrow {
   width: 200rpx;
@@ -4085,7 +4085,7 @@ export default {
   border-radius: 10px;
 }
 
-.PrinterTotol > text {
+.PrinterTotol .PrinterTotolText {
   display: block;
   border-bottom: 1px solid #d9d9d9;
   padding: 15px 0;
@@ -4093,13 +4093,6 @@ export default {
   font-size: 15px;
 }
 
-.PrinterTotol > text:active {
-  opacity: 0.7;
-}
-
-.PrinterTotol > text:last-child {
-  border-bottom: 0px;
-}
 
 .authPrinterTotol {
   width: 100%;
