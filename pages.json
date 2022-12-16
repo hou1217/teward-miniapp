@@ -341,6 +341,13 @@
       "root": "pagesPackage",
       "pages": [
         {
+          "path": "activity/prizeDraw/index",
+          "style": {
+            "navigationBarTitleText": "免费抽大奖",
+            "enablePullDownRefresh": true
+          }
+        },
+        {
           "path": "center/page/nickAndPhoto/index",
           "style": {
             "navigationBarTitleText": "填写信息",
