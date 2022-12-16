@@ -229,6 +229,7 @@ export default {
 					height: 64rpx;
 					font-size: 26rpx;
 					padding-left: 30rpx;
+					padding-right: 120rpx;
 				}
 				.sure-btn {
 					font-size: 26rpx;
