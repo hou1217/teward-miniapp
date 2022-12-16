@@ -114,7 +114,7 @@
       <view class="orderItemBottom">
         <view v-if="(print || (!print && !(item.plateFormID === 'miniapp' && item.platStatus === '0')))"
               class="rec_more">
-          <image v-if="item.platStatus !== '0' && item.plateFormId !== 'TaoBao'"
+          <image class="rec_more_image" v-if="item.platStatus !== '0' && item.plateFormId !== 'TaoBao'"
                  :data-ind="index"
                  :data-submit="item.platStatus === '0' || item.platStatus === '1' || item.platStatus === '88'"
                  @tap.stop.prevent="onMore"
@@ -3574,7 +3574,7 @@ export default {
   align-items: center;
 }
 
-.send_name image {
+.send_name .nickNamePic {
   width: 44rpx;
   height: 44rpx;
   border-radius: 50%;
@@ -3633,16 +3633,16 @@ export default {
   }
 }
 
-.rec_name {
-  line-height: 44rpx;
-  display: flex;
-  align-items: center;
-  text {
-    color: #333;
-    font-size: 28rpx;
-    font-weight: 600;
-  }
-}
+// .rec_name {
+//   line-height: 44rpx;
+//   display: flex;
+//   align-items: center;
+//   text {
+//     color: #333;
+//     font-size: 28rpx;
+//     font-weight: 600;
+//   }
+// }
 
 .text {
   margin-right: 20rpx;
@@ -3667,7 +3667,7 @@ export default {
   padding-left: 30rpx;
 }
 
-.rec_more image {
+.rec_more .rec_more_image {
   width: 44rpx;
   height: 44rpx;
 }
@@ -4017,14 +4017,14 @@ export default {
   line-height: 60rpx;
 }
 
-.hobbyGuideCon image {
-  width: 238rpx;
-  height: 142rpx;
-  position: absolute;
-  top: -110rpx;
-  left: 20rpx;
-  z-index: 9;
-}
+// .hobbyGuideCon image {
+//   width: 238rpx;
+//   height: 142rpx;
+//   position: absolute;
+//   top: -110rpx;
+//   left: 20rpx;
+//   z-index: 9;
+// }
 
 .hobbyGuideCon .arrow {
   width: 200rpx;
