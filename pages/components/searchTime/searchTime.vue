@@ -450,8 +450,14 @@ export default {
       this.minDate = formatDate(new Date(time), '-', 'date')
 
       this.end_time = e.range.after
-      this.date.before = e.range.before || e.fulldate
-      this.date.after = e.range.after
+	  if (this.end_time > this.start_time) {
+		  this.date.before = e.range.before || e.fulldate
+		  this.date.after = e.range.after
+	  } else {
+		  this.date.before = e.range.after
+		  this.date.after = e.range.before
+	  }
+      
     },
     onSearch: function () {
       if (!app.globalData.store.getters.mobile || !app.globalData.store.getters.userInfo) {
