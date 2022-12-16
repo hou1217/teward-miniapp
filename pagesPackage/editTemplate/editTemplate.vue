@@ -37,7 +37,7 @@
 
 			</view>
 			<view v-if="selectList.includes('自定义')" class="self-input">
-				<input type="text" v-model="selfInput" class="edit-select-input" placeholder="请输入自定义内容"/>
+				<input type="text" v-model="selfInput" maxlength="30" class="edit-select-input" placeholder="请输入自定义内容"/>
 				<view class="sure-btn" @tap.stop="sureSelfInput">确定</view>
 			</view>
 			<view class="bottom-box">

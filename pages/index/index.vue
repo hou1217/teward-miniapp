@@ -285,7 +285,10 @@ export default {
       quickList,
       skinFlag: '',
       isWitch: true,
-      curBanner: 0
+      curBanner: 0,
+	  list: [quickList['quickSend'], quickList['inviteOrders'], quickList['sendCode'], quickList['queryOde']],
+	  excusiveList: [menu['wentijian'], menu['tuihui'], menu['xinxi']],
+	  normalList: [normal['kuaidiyuan'], normal['genzong'], normal['zhangdan'], normal['chakuaidi'], normal['moban'], normal['tifa']]
     }
   },
   computed: {
@@ -299,38 +302,16 @@ export default {
       // #endif
       return show
     },
-    excusiveList() {
-      let list = []
-      const wentijian = menu['wentijian']
-      const tuihui = menu['tuihui']
-      const xinxi = menu['xinxi']
-      // const paijian = menu['paijian']
-      // const cuijian = menu['cuijian']
-      // const chazhong = menu['chazhong']
-      list = [wentijian, tuihui, xinxi]
-      return list
-    },
-
-    normalList() {
-      let list = []
-      const kuaidiyuan = normal['kuaidiyuan']
-      const genzong = normal['genzong']
-      const zhangdan = normal['zhangdan']
-      const chakuaidi = normal['chakuaidi']
-      const moban = normal['moban']
-      const tifa = normal['tifa']
-      list = [kuaidiyuan, genzong, zhangdan, chakuaidi, moban, tifa]
-      return list
-    },
-    list() {
-      let list = []
-      const quickSend = quickList['quickSend']
-      const inviteOrders = quickList['inviteOrders']
-      const sendCode = quickList['sendCode']
-      const queryOde = quickList['queryOde']
-      list = [quickSend, inviteOrders, sendCode, queryOde]
-      return list
-    }
+    
+    // list() {
+    //   let list = []
+    //   const quickSend = quickList['quickSend']
+    //   const inviteOrders = quickList['inviteOrders']
+    //   const sendCode = quickList['sendCode']
+    //   const queryOde = quickList['queryOde']
+    //   list = [quickSend, inviteOrders, sendCode, queryOde]
+    //   return list
+    // }
   },
   /**
    * 生命周期函数--监听页面加载
@@ -350,6 +331,7 @@ export default {
     this.wxUser = uni.getStorageSync('shareUserInfo')
     this.onShowClone3389()
     this.getProperties()
+	
   },
   onShareAppMessage() {
     let title = ''
@@ -373,6 +355,29 @@ export default {
     });
   },
   methods: {
+	  // excusiveList() {
+	  //   let list = []
+	  //   const wentijian = menu['wentijian']
+	  //   const tuihui = menu['tuihui']
+	  //   const xinxi = menu['xinxi']
+	  //   // const paijian = menu['paijian']
+	  //   // const cuijian = menu['cuijian']
+	  //   // const chazhong = menu['chazhong']
+	  //   list = [wentijian, tuihui, xinxi]
+	  //   return list
+	  // },
+	  
+	  // normalList() {
+	  //   let list = []
+	  //   const kuaidiyuan = normal['kuaidiyuan']
+	  //   const genzong = normal['genzong']
+	  //   const zhangdan = normal['zhangdan']
+	  //   const chakuaidi = normal['chakuaidi']
+	  //   const moban = normal['moban']
+	  //   const tifa = normal['tifa']
+	  //   list = [kuaidiyuan, genzong, zhangdan, chakuaidi, moban, tifa]
+	  //   return list
+	  // },
     async jump(e) {
       const { mustLogin, url, eventId, title } = e
 	  console.log(e)
