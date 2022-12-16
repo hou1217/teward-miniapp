@@ -564,8 +564,6 @@ export default {
       }
       console.log(this.shopVisible)
 	  const list = await getShopsData('');
-	  list.shopList.shift();
-	  list.shopIdList.shift();
 	  this.setData({
 	    shopList: list.shopList,
 	    shopIdList: list.shopIdList

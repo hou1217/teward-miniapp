@@ -161,7 +161,7 @@ export default {
     url = '/pagesPackage/orderWay/index?billCode=' + this.orderInfo.billCode + '&expressNo=' + this.orderInfo.expressNo + '&phone=' + (this.orderInfo.sendMobile || this.orderInfo.recMobile)
     // url = '/pagesPackage/orderWay/index?billCode=' + this.orderInfo.billCode;
     return {
-      title: `运单号：${this.orderInfo.billCode}`,
+      title: this.orderInfo.billCode ? `运单号：${this.orderInfo.billCode}` : '中通快递管家',
       path: url,
       imageUrl: 'https://fscdn.zto.com/fs21/M00/8D/21/CgRRhWOYR36ANdBgAALfPM5H5Xc441.png',
       success: function (res) {

@@ -233,6 +233,7 @@
 						}
 						.expresscopy{
 							width: 24rpx;
+							height: 24rpx;
 						}
 					}
 					.recieveadress{
