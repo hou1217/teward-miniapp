@@ -736,11 +736,11 @@
                @close="closeHobby"
                @click-overlay="closeHobby">
       <view class="PrinterTotol">
-        <text @tap="directPrint">直接打印</text>
-        <text @tap="submitToCourier">提交给快递员</text>
-        <text @tap="submitSupplierHobbySet">提交给供货商</text>
+        <text class="PrinterTotolText" @tap="directPrint">直接打印</text>
+        <text class="PrinterTotolText" @tap="submitToCourier">提交给快递员</text>
+        <text class="PrinterTotolText" @tap="submitSupplierHobbySet">提交给供货商</text>
       </view>
-      <view class="PrinterTotol"><text @tap.stop.prevent="closeHobby">取消</text></view>
+      <view class="PrinterTotol"><text class="PrinterTotolText" @tap.stop.prevent="closeHobby">取消</text></view>
     </van-popup>
 
     <!-- 授权弹窗 -->
@@ -4085,7 +4085,7 @@ export default {
   border-radius: 10px;
 }
 
-.PrinterTotol > text {
+.PrinterTotol .PrinterTotolText {
   display: block;
   border-bottom: 1px solid #d9d9d9;
   padding: 15px 0;
@@ -4093,13 +4093,6 @@ export default {
   font-size: 15px;
 }
 
-.PrinterTotol > text:active {
-  opacity: 0.7;
-}
-
-.PrinterTotol > text:last-child {
-  border-bottom: 0px;
-}
 
 .authPrinterTotol {
   width: 100%;
