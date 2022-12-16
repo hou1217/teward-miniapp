@@ -15,7 +15,7 @@
     </view>
     <view class="zto-stop-address"
           v-if="navSelected === 1">
-      <zto-stop-address></zto-stop-address>
+      <cus-stop-address></cus-stop-address>
     </view>
     <view class="stop-address"
           v-if="navSelected === 2">
@@ -209,7 +209,7 @@ import vanPopup from '../../components/popup/index';
 import region from '../../components/region/region';
 import { list } from '../../service/data.js';
 import { canArriveMini } from '../../utils/service';
-// import ztoStopAddress from './ztoStopAddress'
+import cusStopAddress from './cusStopAddress'
 const app = getApp();
 const plugin = requirePlugin('WechatSI');
 const manager = plugin.getRecordRecognitionManager();
@@ -217,8 +217,8 @@ const utils = require('../../utils/util');
 export default {
   components: {
     vanPopup,
-    region
-    // ztoStopAddress
+    region,
+    cusStopAddress
   },
   data() {
     return {
@@ -404,7 +404,7 @@ export default {
     },
     goZtoStop() {
       uni.navigateTo({
-        url: `/pagesPackage/stopAddress/ztoStopAddress`
+        url: `/pagesPackage/stopAddress/cusStopAddress`
       });
     },
     /**
@@ -545,7 +545,7 @@ export default {
 <style scoped lang="scss">
 .tab-zone {
   display: flex;
-  background: #0659EE;
+  background: #0659ee;
 }
 .tab {
   width: 50%;
