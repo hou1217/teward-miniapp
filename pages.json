@@ -400,7 +400,7 @@
           }
         },
         {
-          "path": "stopAddress/ztoStopAddress",
+          "path": "stopAddress/cusStopAddress",
           "style": {
             "navigationBarTitleText": "中通停发信息",
             "enablePullDownRefresh": false
@@ -562,8 +562,8 @@
           "path": "queryCode/queryCode",
           "style": {
             "navigationBarTitleText": "查件码",
-						"navigationBarBackgroundColor": "#2270FB",
-						"navigationBarTextStyle": "white",
+            "navigationBarBackgroundColor": "#2270FB",
+            "navigationBarTextStyle": "white",
             "enablePullDownRefresh": false
           }
         },
