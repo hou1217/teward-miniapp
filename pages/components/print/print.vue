@@ -1053,18 +1053,18 @@ export default {
       efaceTipsVisible: false,
       noClick: true,
       expressList: {
-        ZTO: '/static/images/zto@2x.png',
-        YD: '/static/images/yd@2x.png',
-        YUNDA: '/static/images/yd@2x.png',
-        ST: '/static/images/st@2x.png',
-        STO: '/static/images/st@2x.png',
-        SF: '/static/images/sf@2x.png',
-        ZJS: '/static/images/zjs@2x.png',
-        BEST: '/static/images/bs.png',
-        HTKY: '/static/images/bs.png',
-        EMS: '/static/images/ems.png',
-        YT: '/static/images/yt@2x.png',
-        YTO: '/static/images/yt@2x.png',
+        ZTO: '/static/images/com/icon_zt@2x.png',
+        YD: '/static/images/com/icon_yd@2x.png',
+        YUNDA: '/static/images/com/icon_yd@2x.png',
+        ST: '/static/images/com/icon_st@2x.png',
+        STO: '/static/images/com/icon_st@2x.png',
+        SF: '/static/images/com/icon_sf@2x.png',
+        ZJS: '/static/images/com/icon_zjs@2x.png',
+        BEST: '/static/images/com/icon_bsht@2x.png',
+        HTKY: '/static/images/com/icon_bsht@2x.png',
+        EMS: '/static/images/com/icon_ems@2x.png',
+        YT: '/static/images/com/icon_yt@2x.png',
+        YTO: '/static/images/com/icon_yt@2x.png',
       },
       localIp: ''
     };
@@ -2091,62 +2091,62 @@ export default {
       this.selectIndex = index
       console.log(item)
       if (item.plateFormId === 'TaoBao') {
-      	const addressRes = await pageAddress({
-      		type: 1,
-      		keyword: '',
-      		pageSize: 10,
-      		current: 1
-      	})
-      	console.log('addressRes', addressRes)
-      	if (!addressRes.status) {
-      		uni.showToast({
-      			title: addressRes.message,
-      			icon: 'none',
-      			mask: true
-      		});
-      		return
-      	}
-      	if (addressRes.list.length === 0) {
-      		uni.showModal({
-      			title: '提示',
-      			content: '当前账号没有发件人，请先去维护发件人',
-      			confirmText: '去维护',
-      			cancelText: '取消',
-      			cancelColor: '#333333',
-      			confirmColor: '#0659EE',
-      			success(res) {
-      				if (res.confirm) {
-      					uni.navigateTo({
-      						url: `/pagesPackage/sendAddressBook/sendAddressBook`
-      					});
-      				} else if (res.cancel) {
-      					
-      				}
-      			}
-      		});
-      		return false;
-      	} else if (addressRes.list.length > 1) {
-      		if (!addressRes.list[0].isdefault) {
-      			uni.showModal({
-      				title: '提示',
-      				content: '当前账号没有默认发件人',
-      				confirmText: '去设置',
-      				cancelText: '取消',
-      				cancelColor: '#333333',
-      				confirmColor: '#0659EE',
-      				success(res) {
-      					if (res.confirm) {
-      						uni.navigateTo({
-      							url: `/pagesPackage/sendAddressBook/sendAddressBook`
-      						});
-      					} else if (res.cancel) {
-      						
-      					}
-      				}
-      			});
-      			return false;
-      		}
-      	}
+        const addressRes = await pageAddress({
+          type: 1,
+          keyword: '',
+          pageSize: 10,
+          current: 1
+        })
+        console.log('addressRes', addressRes)
+        if (!addressRes.status) {
+          uni.showToast({
+            title: addressRes.message,
+            icon: 'none',
+            mask: true
+          });
+          return
+        }
+        if (addressRes.list.length === 0) {
+          uni.showModal({
+            title: '提示',
+            content: '当前账号没有发件人，请先去维护发件人',
+            confirmText: '去维护',
+            cancelText: '取消',
+            cancelColor: '#333333',
+            confirmColor: '#0659EE',
+            success(res) {
+              if (res.confirm) {
+                uni.navigateTo({
+                  url: `/pagesPackage/sendAddressBook/sendAddressBook`
+                });
+              } else if (res.cancel) {
+
+              }
+            }
+          });
+          return false;
+        } else if (addressRes.list.length > 1) {
+          if (!addressRes.list[0].isdefault) {
+            uni.showModal({
+              title: '提示',
+              content: '当前账号没有默认发件人',
+              confirmText: '去设置',
+              cancelText: '取消',
+              cancelColor: '#333333',
+              confirmColor: '#0659EE',
+              success(res) {
+                if (res.confirm) {
+                  uni.navigateTo({
+                    url: `/pagesPackage/sendAddressBook/sendAddressBook`
+                  });
+                } else if (res.cancel) {
+
+                }
+              }
+            });
+            return false;
+          }
+        }
       }
       if (item.billCode) {
         this.$emit('hasBillPrint')
