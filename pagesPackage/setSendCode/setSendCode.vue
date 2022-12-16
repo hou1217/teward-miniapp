@@ -5,7 +5,7 @@
 					<view class="imgboxwrap">
             <view class="imgBox">
 							<view class="headertopwrap">
-									<view class="codeTitle">他人扫此二维码，可以下单提交给你</view>
+									<view class="codeTitle" @click="goshiming">他人扫此二维码，可以下单提交给你</view>
 									<view class="sendCodeimg">
 										<image :src="codeImg" class="dimensionCode"></image>
 									</view>
@@ -174,6 +174,11 @@ export default {
         };
     },
     methods: {
+			goshiming(){
+				uni.navigateTo({
+					url: '/pagesPackage/realNameAuth/realNameAuth',
+				})
+			},
 			asyncChangeState() {
 				let that = this
 				uni.showModal({

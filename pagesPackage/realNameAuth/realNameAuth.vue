@@ -1,10 +1,10 @@
 <template>
-    <view class="read-name-auth-wrap">
-        <view class="tip">请上传实名信息，用于电子面单相关服务开通</view>
-        <view class="content-wrap">
-            <view class="group-wrap" v-for="(group, gIndex) in configs.groups" :key="gIndex">
-                <view class="group-title" :class="group.titleClasses" v-if="group.title">{{ group.title }}</view>
-                <view class="item-wrap" :class="cell.wrapClasses" v-for="(cell, cIndex) in group.cells" :key="cIndex">
+	<view class="read-name-auth-wrap">
+		<view class="tip">请上传实名信息，用于电子面单相关服务开通</view>
+		<view class="content-wrap">
+			<view class="group-wrap" v-for="(group, gIndex) in configs.groups" :key="gIndex">
+				<view class="group-title" :class="group.titleClasses" v-if="group.title">{{ group.title }}</view>
+				<view class="item-wrap" :class="cell.wrapClasses" v-for="(cell, cIndex) in group.cells" :key="cIndex">
 					<view class="item-inner-wrap" :class="cell.innerWrapClasses">
 						<view :class="['item__label', cell.labelClasses, cell.required ? 'is-required' : '']">
 							{{ cell.label }}
@@ -12,15 +12,17 @@
 						</view>
 						<view class="item__content" :class="cell.contentClasses">
 							<template v-if="cell.type === 'tabs'">
-								<view v-for="(tab, tIndex) in cell.options" :key="tIndex" @click="onCellClick(cell, tab)"
-									  :class="{ 'cer_type': true, 'is-selected': formModel.cerType === tab.value }">
+								<view v-for="(tab, tIndex) in cell.options" :key="tIndex"
+									@click="onCellClick(cell, tab)"
+									:class="{ 'cer_type': true, 'is-selected': formModel.realNameInfo.qualType === tab.value }">
 									{{ tab.label }}
 								</view>
 							</template>
-							<input v-else-if="cell.type === 'input'" class="uni-input" :placeholder="`请输入${cell.label}`"/>
-							<input v-else-if="cell.type === 'select'" class="uni-input" disabled placeholder="请选择省市区"/>
+							<input v-else-if="cell.type === 'input'" class="uni-input" v-model="formModel[cell.prop]"
+								:placeholder="`请输入${cell.label}`" />
+							<input v-else-if="cell.type === 'select'" class="uni-input" disabled placeholder="请选择省市区" />
 							<view v-else-if="cell.type === 'address'">
-								<input class="uni-input" disabled placeholder="请选择省市区"/>
+								<input class="uni-input" disabled placeholder="请选择省市区" />
 							</view>
 							<template v-else-if="cell.type === `${CRE_TYPES.PERSONAL.key}-files`">
 								<view class="cer_img_content">
@@ -47,9 +49,9 @@
 									<view class="business_license_img_content">
 										<view class="business_license_img">
 											<image class="business_license_img__bg"
-												   src="/pagesPackage/static/image/yyzz.png"></image>
+												src="/pagesPackage/static/image/yyzz.png"></image>
 											<image class="business_license_img__fg"
-												   src="/pagesPackage/static/image/zxj.png"></image>
+												src="/pagesPackage/static/image/zxj.png"></image>
 										</view>
 									</view>
 								</view>
@@ -57,81 +59,105 @@
 						</view>
 					</view>
 					<view v-if="cell.type === 'address'">
-						<input class="uni-input" placeholder="请输入详细地址"/>
+						<input class="uni-input" placeholder="请输入详细地址" />
 					</view>
 					<view v-if="cell.tips" class="item__tips">{{ cell.tips }}</view>
-                </view>
-            </view>
-            <view class="submit-btn">提 交</view>
+				</view>
+			</view>
+			<view class="submit-btn">提 交</view>
 			<view class=""></view>
-        </view>
-    </view>
+		</view>
+	</view>
 </template>
 
 <script>
-    const CRE_TYPES = {
-        // 个人
-        PERSONAL: {
-            key: 'personal',
-            title: '个人'
-        },
-        // 个体工商户
-        INDIVIDUAL: {
-            key: 'individual',
-            title: '个体工商户'
-        },
-        // 企业/公司
-        ENTERPRISE: {
-            key: 'enterprise',
-            title: '企业/公司'
-        }
-    }
-    export default {
-        data() {
-            return {
-                CRE_TYPES,
-                formModel: {
-                    cerType: CRE_TYPES.PERSONAL.key,
-                    cerImages: []
-                }
-            }
-        },
-        computed: {
-            configs() {
-            	const [ typeGroup, personalGroup, individualGroup, enterpriseGroup, shopGroup, baseGroup] = [
-					{
+	import { queryGoodsType, queryCertificationInfo, saveCertificationInfo } from '@/utils/certificationService'
+	const CRE_TYPES = {
+		// 个人
+		PERSONAL: {
+			key: '10',
+			title: '个人'
+		},
+		// 个体工商户
+		INDIVIDUAL: {
+			key: '30',
+			title: '个体工商户'
+		},
+		// 企业/公司
+		ENTERPRISE: {
+			key: '20',
+			title: '企业/公司'
+		}
+	}
+	export default {
+		data() {
+			return {
+				CRE_TYPES,
+				formModel: {
+					cerImages: [],
+					province: undefined,
+					provinceId: undefined,
+					city: undefined,
+					cityId: undefined,
+					district: undefined,
+					districtId: undefined,
+					address: undefined,
+					
+					qualType: CRE_TYPES.PERSONAL.key,// 资质类型:10-个体,20-公司/企业,30-个体工商户
+					certType: '01',// 01-身份证 02：临时居民身份证 03：户口薄 04：中国人民解放军军人身份证件 05：中国人民武装警察 身份证件
+					name: undefined,// 姓名/法人
+					creditCode: undefined,// 社会统一信用代码
+					address: undefined, // 住所
+					companyName: undefined, //公司名称
+					validStart: undefined, // 有效期开始时间
+					validEnd: undefined, // 有效期结束时间
+					certUrl: undefined, // 营业执照url
+					frontUrl: undefined,// 身份证正面url
+					reverseUrl: undefined, // 身份证反面url
+					
+					contactManMobile: undefined, //联系手机
+					contactMan: undefined, // 联系人
+					goodsTypeList: [],
+					secondChannelId: undefined,//2级渠道id
+					firstChannelId: undefined,//一级渠道id
+					merchantName: undefined, // 店铺名称
+					siteCode: undefined, // 合作网点编号
+					siteName: undefined, // 合作网点名称
+					coopBizCode: undefined, // 面单账号
+				}
+			}
+		},
+		computed: {
+			configs() {
+				const [typeGroup, personalGroup, individualGroup, enterpriseGroup, shopGroup, baseGroup] = [{
 						title: '',
-						cells: [
-							{
-								prop: 'cerType',
-								labelClasses: 'mb-28',
-								contentClasses: 'cer_type_wrap',
-								label: '资质类型',
-								required: true,
-								type: 'tabs',
-								options: [
-									{
-										label: CRE_TYPES.PERSONAL.title,
-										value: CRE_TYPES.PERSONAL.key
-									},
-									{
-										label: CRE_TYPES.INDIVIDUAL.title,
-										value: CRE_TYPES.INDIVIDUAL.key
-									},
-									{
-										label: CRE_TYPES.ENTERPRISE.title,
-										value: CRE_TYPES.ENTERPRISE.key
-									}
-								]
-							}
-						]
+						cells: [{
+							prop: 'qualType',
+							labelClasses: 'mb-28',
+							contentClasses: 'cer_type_wrap',
+							label: '资质类型',
+							required: true,
+							type: 'tabs',
+							options: [{
+									label: CRE_TYPES.PERSONAL.title,
+									value: CRE_TYPES.PERSONAL.key
+								},
+								{
+									label: CRE_TYPES.INDIVIDUAL.title,
+									value: CRE_TYPES.INDIVIDUAL.key
+								},
+								{
+									label: CRE_TYPES.ENTERPRISE.title,
+									value: CRE_TYPES.ENTERPRISE.key
+								}
+							]
+						}]
 					},
 					{
 						title: '资质信息',
 						titleClasses: 'mb-36',
-						cells: [
-							{
-								prop: 'cerImages',
+						cells: [{
+								prop: 'realNameInfo.',
 								labelClasses: 'mb-28',
 								contentClasses: 'cer_img_wrap',
 								label: '身份证图片',
@@ -156,7 +182,7 @@
 								type: 'input'
 							},
 							{
-								prop: 'cerNo',
+								prop: 'cerNoDate',
 								wrapClasses: 'cell',
 								innerWrapClasses: 'flex',
 								label: '身份证有效期',
@@ -168,8 +194,7 @@
 					{
 						title: '资质信息',
 						titleClasses: 'mb-36',
-						cells: [
-							{
+						cells: [{
 								prop: 'cerImages',
 								labelClasses: 'mb-28',
 								wrapClasses: 'mb-28',
@@ -187,7 +212,7 @@
 								type: 'input'
 							},
 							{
-								prop: 'cerNo',
+								prop: 'cerNoname',
 								wrapClasses: 'cell',
 								innerWrapClasses: 'flex',
 								label: '名称',
@@ -195,7 +220,7 @@
 								type: 'input'
 							},
 							{
-								prop: 'cerNo',
+								prop: 'cerNouser',
 								wrapClasses: 'cell',
 								innerWrapClasses: 'flex',
 								label: '经营者',
@@ -203,7 +228,7 @@
 								type: 'input'
 							},
 							{
-								prop: 'cerNo',
+								prop: 'cerNoid',
 								wrapClasses: 'cell',
 								innerWrapClasses: 'flex',
 								label: '身份证号',
@@ -211,7 +236,7 @@
 								type: 'input'
 							},
 							{
-								prop: 'cerNo',
+								prop: 'cerNoadress',
 								wrapClasses: 'cell',
 								innerWrapClasses: 'flex',
 								label: '住所',
@@ -219,7 +244,7 @@
 								type: 'input'
 							},
 							{
-								prop: 'cerNo',
+								prop: 'cerNodate',
 								wrapClasses: 'cell',
 								innerWrapClasses: 'flex',
 								label: '营业期限',
@@ -231,8 +256,7 @@
 					{
 						title: '资质信息',
 						titleClasses: 'mb-36',
-						cells: [
-							{
+						cells: [{
 								prop: 'cerImages',
 								labelClasses: 'mb-28',
 								wrapClasses: 'mb-28',
@@ -242,7 +266,7 @@
 								type: `${CRE_TYPES.INDIVIDUAL.key}-files`
 							},
 							{
-								prop: 'cerNo',
+								prop: 'cerNoer',
 								wrapClasses: 'cell',
 								innerWrapClasses: 'flex',
 								label: '社会统一信用代码',
@@ -250,7 +274,7 @@
 								type: 'input'
 							},
 							{
-								prop: 'cerNo',
+								prop: 'cerNoername',
 								wrapClasses: 'cell',
 								innerWrapClasses: 'flex',
 								label: '企业全称',
@@ -258,7 +282,7 @@
 								type: 'input'
 							},
 							{
-								prop: 'cerNo',
+								prop: 'cerNouserf',
 								wrapClasses: 'cell',
 								innerWrapClasses: 'flex',
 								label: '法人',
@@ -266,7 +290,7 @@
 								type: 'input'
 							},
 							{
-								prop: 'cerNo',
+								prop: 'cerNoids',
 								wrapClasses: 'cell',
 								innerWrapClasses: 'flex',
 								label: '法人身份证',
@@ -274,7 +298,7 @@
 								type: 'input'
 							},
 							{
-								prop: 'cerNo',
+								prop: 'cerNoadressff',
 								wrapClasses: 'cell',
 								innerWrapClasses: 'flex',
 								label: '住所',
@@ -282,7 +306,7 @@
 								type: 'input'
 							},
 							{
-								prop: 'cerNo',
+								prop: 'cerNodaterrr',
 								wrapClasses: 'cell',
 								innerWrapClasses: 'flex',
 								label: '营业期限',
@@ -293,8 +317,7 @@
 					},
 					{
 						title: '店铺信息',
-						cells: [
-							{
+						cells: [{
 								prop: '店铺名称',
 								wrapClasses: 'cell',
 								innerWrapClasses: 'flex',
@@ -332,8 +355,7 @@
 					},
 					{
 						title: '基础信息',
-						cells: [
-							{
+						cells: [{
 								prop: 'name',
 								wrapClasses: 'cell',
 								innerWrapClasses: 'flex',
@@ -361,78 +383,86 @@
 				} else if (this.formModel.cerType === CRE_TYPES.ENTERPRISE.key) {
 					groups.push(enterpriseGroup, shopGroup, baseGroup)
 				}
-                return { groups }
-            }
-        },
-        methods: {
-            onCellClick(cell, params) {
-                // 资质信息
-                if (cell.prop === 'cerType') {
-                    this.formModel.cerType = params.value || ''
+				return { groups }
+			}
+		},
+		onLoad(){
+			this.getQueryGoodsType()
+		},
+		methods: {
+			onCellClick(cell, params) {
+				// 资质信息
+				if (cell.prop === 'cerType') {
+					this.formModel.cerType = params.value || ''
 
-                }
-            }
-        }
-    }
+				}
+			},
+			async getQueryGoodsType(){
+				const {status, result} = await queryGoodsType({})
+				console.log(status)
+			}
+		}
+	}
 </script>
 
 <style lang="scss" scoped>
-    .mb-28 {
-        margin-bottom: 28rpx;
-    }
+	.mb-28 {
+		margin-bottom: 28rpx;
+	}
 
-    .read-name-auth-wrap {
-        .tip {
-            display: flex;
-            align-items: center;
-            padding: 14rpx 30rpx;
-            box-sizing: border-box;
-            height: 60rpx;
-            font-size: 24rpx;
-            color: #FAAD14;
-            background-color: rgba(250, 173, 20, 0.1);
-        }
+	.read-name-auth-wrap {
+		.tip {
+			display: flex;
+			align-items: center;
+			padding: 14rpx 30rpx;
+			box-sizing: border-box;
+			height: 60rpx;
+			font-size: 24rpx;
+			color: #FAAD14;
+			background-color: rgba(250, 173, 20, 0.1);
+		}
 
-        .content-wrap {
-            width: 100%;
-            padding: 20rpx;
-            box-sizing: border-box;
+		.content-wrap {
+			width: 100%;
+			padding: 20rpx;
+			box-sizing: border-box;
 
-            .group-wrap {
-                background-color: #fff;
-                border-radius: 24rpx;
-                padding: 28rpx;
-                box-sizing: border-box;
+			.group-wrap {
+				background-color: #fff;
+				border-radius: 24rpx;
+				padding: 28rpx;
+				box-sizing: border-box;
 
-                & + .group-wrap {
-                    margin-top: 20rpx;
-                }
+				&+.group-wrap {
+					margin-top: 20rpx;
+				}
 
-                .group-title {
-                    color: #333333;
-                    line-height: 40rpx;
-                    height: 40rpx;
+				.group-title {
+					color: #333333;
+					line-height: 40rpx;
+					height: 40rpx;
 
-                    &.mb-36 {
-                        margin-bottom: 36rpx;
-                    }
-                }
+					&.mb-36 {
+						margin-bottom: 36rpx;
+					}
+				}
 
-                .item-wrap {
+				.item-wrap {
 
-                    .flex,
-                    &.flex {
-                        display: flex;
-                        align-items: center;
+					.flex,
+					&.flex {
+						display: flex;
+						align-items: center;
 
-                        .item__label {
-                            width: 200rpx;
-                        }
+						.item__label {
+							width: 200rpx;
+						}
 
-                        .item__content {
-                            margin-left: 20rpx;
-                        }
-                    }
+						.item__content {
+							margin-left: 20rpx;
+						}
+					}
+
 					.item-inner-wrap {
 						min-height: 112rpx;
 					}
@@ -441,209 +471,210 @@
 						color: #999999;
 						font-size: 22rpx;
 					}
-                    &.cell {
-                        position: relative;
 
-                        &:not(:last-child):before {
-                            content: ' ';
-                            position: absolute;
-                            bottom: 0;
-                            left: -28rpx;
-                            right: -28rpx;
-                            background-color: #E6E6E6;
-                            height: 2rpx;
-                        }
+					&.cell {
+						position: relative;
 
-                        &.select:after {
-                            content: ' ';
-                            width: 20rpx;
-                            height: 20rpx;
-                            border-top: 2rpx solid #999999;
-                            border-right: 2rpx solid #999999;
-                            transform: rotate(45deg);
-                            position: absolute;
-                            right: 0;
-                        }
-                    }
+						&:not(:last-child):before {
+							content: ' ';
+							position: absolute;
+							bottom: 0;
+							left: -28rpx;
+							right: -28rpx;
+							background-color: #E6E6E6;
+							height: 2rpx;
+						}
 
-                    &.sender-address-wrap,
-                    &.goods-type-wrap {
-                        padding-top: 16rpx;
+						&.select:after {
+							content: ' ';
+							width: 20rpx;
+							height: 20rpx;
+							border-top: 2rpx solid #999999;
+							border-right: 2rpx solid #999999;
+							transform: rotate(45deg);
+							position: absolute;
+							right: 0;
+						}
+					}
 
-                        &.select:after {
+					&.sender-address-wrap,
+					&.goods-type-wrap {
+						padding-top: 16rpx;
+
+						&.select:after {
 							top: 62rpx
-                        }
+						}
 
-                        .flex {
-                            height: 68rpx;
-                        }
-                    }
+						.flex {
+							height: 68rpx;
+						}
+					}
 
-                    &.goods-type-wrap {
-                        padding-bottom: 20rpx;
-                    }
+					&.goods-type-wrap {
+						padding-bottom: 20rpx;
+					}
 
-                    .item__label {
-                        display: flex;
-                        align-items: center;
-                        color: #333333;
-                        line-height: 40rpx;
-                        font-weight: 500;
-                        position: relative;
+					.item__label {
+						display: flex;
+						align-items: center;
+						color: #333333;
+						line-height: 40rpx;
+						font-weight: 500;
+						position: relative;
 
-                        &.is-required:before {
-                            content: '*';
-                            color: #F5242D;
-                            font-size: 28rpx;
-                            position: absolute;
-                            left: -16rpx;
-                        }
+						&.is-required:before {
+							content: '*';
+							color: #F5242D;
+							font-size: 28rpx;
+							position: absolute;
+							left: -16rpx;
+						}
 
-                        .item__label--desc {
-                            flex-grow: 1;
-                            text-align: right;
-                            font-size: 24rpx;
-                            color: #999999;
-                        }
-                    }
+						.item__label--desc {
+							flex-grow: 1;
+							text-align: right;
+							font-size: 24rpx;
+							color: #999999;
+						}
+					}
 
-                    .item__content {
-                        &.cer_type_wrap {
-                            display: flex;
-                            align-items: center;
-                            justify-content: space-between;
+					.item__content {
+						&.cer_type_wrap {
+							display: flex;
+							align-items: center;
+							justify-content: space-between;
 
-                            .cer_type {
-                                width: calc((100% - 54rpx) / 3);
-                                background-color: #F7F7F7;
-                                color: #333333;
-                                height: 64rpx;
-                                line-height: 64rpx;
-                                border-radius: 34rpx;
-                                font-size: 28rpx;
-                                text-align: center;
+							.cer_type {
+								width: calc((100% - 54rpx) / 3);
+								background-color: #F7F7F7;
+								color: #333333;
+								height: 64rpx;
+								line-height: 64rpx;
+								border-radius: 34rpx;
+								font-size: 28rpx;
+								text-align: center;
 
-                                &.is-selected {
-                                    background-color: #EAF4FF;
-                                    color: #0659EE;
-                                }
-                            }
-                        }
+								&.is-selected {
+									background-color: #EAF4FF;
+									color: #0659EE;
+								}
+							}
+						}
 
-                        &.cer_img_wrap {
-                            display: flex;
-                            justify-content: space-between;
+						&.cer_img_wrap {
+							display: flex;
+							justify-content: space-between;
 
-                            .cer_img_content {
-                                background-color: #fff;
-                                width: calc((100% - 22rpx) / 2);
-                                display: flex;
-                                flex-direction: column;
+							.cer_img_content {
+								background-color: #fff;
+								width: calc((100% - 22rpx) / 2);
+								display: flex;
+								flex-direction: column;
 
-                                .tips {
-                                    margin-top: 20rpx;
-                                    font-size: 24rpx;
-                                    color: #666666;
-                                    line-height: 33rpx;
-                                    text-align: center;
+								.tips {
+									margin-top: 20rpx;
+									font-size: 24rpx;
+									color: #666666;
+									line-height: 33rpx;
+									text-align: center;
 
-                                    .tips-name {
-                                        margin-left: 10rpx;
-                                        color: #404040;
-                                    }
-                                }
+									.tips-name {
+										margin-left: 10rpx;
+										color: #404040;
+									}
+								}
 
-                                .cer_img {
-                                    position: relative;
-                                    overflow: hidden;
-                                    height: 200rpx;
-                                    width: 100%;
-                                    box-shadow: 0px 0px 32rpx 0px rgba(54, 78, 88, 0.08);
-                                    border-radius: 16rpx;
-
-
-                                    .cer_img__fg {
-                                        width: 80rpx;
-                                        height: 80rpx;
-                                        position: absolute;
-                                        z-index: 2;
-                                        top: 50%;
-                                        left: 50%;
-                                        margin-top: -40rpx;
-                                        margin-left: -40rpx;
-                                    }
-
-                                    .cer_img__bg {
-                                        position: absolute;
-                                        width: 100%;
-                                        height: 200rpx;
-                                        left: 0;
-                                        top: 0
-                                    }
-                                }
-                            }
-                        }
-
-                        &.business_license_img_wrap {
-                            display: flex;
-                            justify-content: center;
-
-                            .business_license_img_content {
-                                background-color: #fff;
-                                width: 496rpx;
-                                display: flex;
-                                flex-direction: column;
-
-                                .business_license_img {
-                                    position: relative;
-                                    overflow: hidden;
-                                    height: 325rpx;
-                                    width: 100%;
-                                    box-shadow: 0px 0px 32rpx 0px rgba(54, 78, 88, 0.08);
-                                    border-radius: 16rpx;
+								.cer_img {
+									position: relative;
+									overflow: hidden;
+									height: 200rpx;
+									width: 100%;
+									box-shadow: 0px 0px 32rpx 0px rgba(54, 78, 88, 0.08);
+									border-radius: 16rpx;
 
 
-                                    .business_license_img__fg {
-                                        width: 80rpx;
-                                        height: 80rpx;
-                                        position: absolute;
-                                        z-index: 2;
-                                        top: 50%;
-                                        left: 50%;
-                                        margin-top: -40rpx;
-                                        margin-left: -40rpx;
-                                    }
+									.cer_img__fg {
+										width: 80rpx;
+										height: 80rpx;
+										position: absolute;
+										z-index: 2;
+										top: 50%;
+										left: 50%;
+										margin-top: -40rpx;
+										margin-left: -40rpx;
+									}
 
-                                    .business_license_img__bg {
-                                        position: absolute;
-                                        width: 100%;
-                                        height: 325rpx;
-                                        left: 0;
-                                        top: 0
-                                    }
-                                }
-                            }
-                        }
+									.cer_img__bg {
+										position: absolute;
+										width: 100%;
+										height: 200rpx;
+										left: 0;
+										top: 0
+									}
+								}
+							}
+						}
 
-                        input {
-                            font-size: 28rpx;
-                            color: #333333;
-                        }
-                    }
-                }
-            }
+						&.business_license_img_wrap {
+							display: flex;
+							justify-content: center;
 
-            .submit-btn {
-                margin-top: 30rpx;
-                background-color: #729FEE;
-                color: #fff;
-                height: 88rpx;
-                line-height: 88rpx;
-                border-radius: 41rpx;
-                text-align: center;
-                width: calc(100% - 150rpx);
-                margin-left: 75rpx;
-            }
-        }
-    }
+							.business_license_img_content {
+								background-color: #fff;
+								width: 496rpx;
+								display: flex;
+								flex-direction: column;
+
+								.business_license_img {
+									position: relative;
+									overflow: hidden;
+									height: 325rpx;
+									width: 100%;
+									box-shadow: 0px 0px 32rpx 0px rgba(54, 78, 88, 0.08);
+									border-radius: 16rpx;
+
+
+									.business_license_img__fg {
+										width: 80rpx;
+										height: 80rpx;
+										position: absolute;
+										z-index: 2;
+										top: 50%;
+										left: 50%;
+										margin-top: -40rpx;
+										margin-left: -40rpx;
+									}
+
+									.business_license_img__bg {
+										position: absolute;
+										width: 100%;
+										height: 325rpx;
+										left: 0;
+										top: 0
+									}
+								}
+							}
+						}
+
+						input {
+							font-size: 28rpx;
+							color: #333333;
+						}
+					}
+				}
+			}
+
+			.submit-btn {
+				margin-top: 30rpx;
+				background-color: #729FEE;
+				color: #fff;
+				height: 88rpx;
+				line-height: 88rpx;
+				border-radius: 41rpx;
+				text-align: center;
+				width: calc(100% - 150rpx);
+				margin-left: 75rpx;
+			}
+		}
+	}
 </style>
