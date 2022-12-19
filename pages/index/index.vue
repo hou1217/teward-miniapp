@@ -179,6 +179,9 @@
 	<van-popup :show="true" borderStyle="background-color: transparent; border-radius: 15rpx;">
 		<receiver-info-from></receiver-info-from>
 	</van-popup>
+	<van-popup :show="true" borderStyle="background-color: transparent; border-radius: 15rpx;">
+		<submit-success @close="" />
+	</van-popup>
   </view>
   
 </template>
@@ -231,6 +234,7 @@ import {
   tryGoToNewBill
 } from '../../utils/newBill'
 import ReceiverInfoFrom from './components/ReceiverInfoForm'
+import SubmitSuccess from './components/SubmitSuccess'
 
 const app = getApp();
 const bleUtil = new BleUtil();
@@ -242,7 +246,8 @@ export default {
     officialAccount,
     excusive,
     bannerList, 
-	ReceiverInfoFrom
+	ReceiverInfoFrom,
+	SubmitSuccess
   },
   mixins: [
     commonMixin
