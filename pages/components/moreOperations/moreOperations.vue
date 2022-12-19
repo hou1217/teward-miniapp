@@ -1448,7 +1448,26 @@ export default {
 						});
 						return false;
 					}
+					if (res.result.customerProtocolInfos.length === 1 && res.result.customerProtocolInfos[0].shareFrom) {
+						uni.showModal({
+							title: '提示',
+							content: '你还没有与快递员建立协议关系，无法进行【提交给快递员】设置。如何与快递员建立协议关系？',
+							confirmText: '操作指南',
+							confirmColor: '#0659EE',
 
+							success(res) {
+								if (res.confirm) {
+									that.onClose();
+									uni.navigateTo({
+										url: '../index/page/banner/banner'
+									});
+								} else if (res.cancel) {
+									that.onClose();
+								}
+							}
+						});
+						return false;
+					}
 					if (res.result.customerProtocolInfos.length >= 1) {
 						if (res.result.customerProtocolInfos[0].status === 0) {
 							uni.showModal({

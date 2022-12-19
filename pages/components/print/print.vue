@@ -2698,7 +2698,27 @@ export default {
           });
           return false;
         }
+		if (res.result.customerProtocolInfos.length === 1 && res.result.customerProtocolInfos[0].shareFrom) {
+          uni.showModal({
+            title: '提示',
+            content: '你还没有与快递员建立协议关系，无法进行【提交给快递员】设置。如何与快递员建立协议关系？',
+            confirmText: '操作指南',
+            cancelColor: '#333333',
+            confirmColor: '#0659EE',
 
+            success(res) {
+              if (res.confirm) {
+                that.closeHobby();
+                uni.navigateTo({
+                  url: `/pages/index/page/h5view/h5view?url=${encodeURIComponent(helpUrl)}`
+                });
+              } else if (res.cancel) {
+                that.closeHobby();
+              }
+            }
+          });
+          return false;
+        }
         if (res.result.customerProtocolInfos.length >= 1) {
           if (res.result.customerProtocolInfos[0].status === 0) {
             uni.showModal({
@@ -3633,16 +3653,14 @@ export default {
   }
 }
 
-// .rec_name {
-//   line-height: 44rpx;
-//   display: flex;
-//   align-items: center;
-//   text {
-//     color: #333;
-//     font-size: 28rpx;
-//     font-weight: 600;
-//   }
-// }
+.rec_name {
+  line-height: 44rpx;
+  display: flex;
+  align-items: center;
+  color: #333;
+  font-size: 28rpx;
+  font-weight: 600;
+}
 
 .text {
   margin-right: 20rpx;
