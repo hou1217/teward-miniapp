@@ -286,9 +286,9 @@ export default {
       skinFlag: '',
       isWitch: true,
       curBanner: 0,
-	  list: [quickList['quickSend'], quickList['inviteOrders'], quickList['sendCode'], quickList['queryOde']],
-	  excusiveList: [menu['wentijian'], menu['tuihui'], menu['xinxi']],
-	  normalList: [normal['kuaidiyuan'], normal['genzong'], normal['zhangdan'], normal['chakuaidi'], normal['moban'], normal['tifa']]
+      list: [quickList['quickSend'], quickList['inviteOrders'], quickList['sendCode'], quickList['queryOde']],
+      excusiveList: [menu['wentijian'], menu['tuihui'], menu['xinxi']],
+      normalList: [normal['kuaidiyuan'], normal['genzong'], normal['zhangdan'], normal['chakuaidi'], normal['moban'], normal['tifa']]
     }
   },
   computed: {
@@ -302,7 +302,7 @@ export default {
       // #endif
       return show
     },
-    
+
     // list() {
     //   let list = []
     //   const quickSend = quickList['quickSend']
@@ -331,7 +331,7 @@ export default {
     this.wxUser = uni.getStorageSync('shareUserInfo')
     this.onShowClone3389()
     this.getProperties()
-	
+
   },
   onShareAppMessage() {
     let title = ''
@@ -355,32 +355,32 @@ export default {
     });
   },
   methods: {
-	  // excusiveList() {
-	  //   let list = []
-	  //   const wentijian = menu['wentijian']
-	  //   const tuihui = menu['tuihui']
-	  //   const xinxi = menu['xinxi']
-	  //   // const paijian = menu['paijian']
-	  //   // const cuijian = menu['cuijian']
-	  //   // const chazhong = menu['chazhong']
-	  //   list = [wentijian, tuihui, xinxi]
-	  //   return list
-	  // },
-	  
-	  // normalList() {
-	  //   let list = []
-	  //   const kuaidiyuan = normal['kuaidiyuan']
-	  //   const genzong = normal['genzong']
-	  //   const zhangdan = normal['zhangdan']
-	  //   const chakuaidi = normal['chakuaidi']
-	  //   const moban = normal['moban']
-	  //   const tifa = normal['tifa']
-	  //   list = [kuaidiyuan, genzong, zhangdan, chakuaidi, moban, tifa]
-	  //   return list
-	  // },
+    // excusiveList() {
+    //   let list = []
+    //   const wentijian = menu['wentijian']
+    //   const tuihui = menu['tuihui']
+    //   const xinxi = menu['xinxi']
+    //   // const paijian = menu['paijian']
+    //   // const cuijian = menu['cuijian']
+    //   // const chazhong = menu['chazhong']
+    //   list = [wentijian, tuihui, xinxi]
+    //   return list
+    // },
+
+    // normalList() {
+    //   let list = []
+    //   const kuaidiyuan = normal['kuaidiyuan']
+    //   const genzong = normal['genzong']
+    //   const zhangdan = normal['zhangdan']
+    //   const chakuaidi = normal['chakuaidi']
+    //   const moban = normal['moban']
+    //   const tifa = normal['tifa']
+    //   list = [kuaidiyuan, genzong, zhangdan, chakuaidi, moban, tifa]
+    //   return list
+    // },
     async jump(e) {
       const { mustLogin, url, eventId, title } = e
-	  console.log(e)
+      console.log(e)
       if (mustLogin) {
         const res = await this.queryHandleUserAuth()
         if (res) {
@@ -393,30 +393,30 @@ export default {
             wx.reportEvent("index_go_send", {})
           }
           // #endif
-		  if (!uni.getStorageSync('shareUserInfo') && e.key === 'sendCode') {
-				// uni.navigateTo({
-				// 	url: '/pagesPackage/center/page/nickAndPhoto/index'
-			 //  	});
-			 //  	return
-			 uni.getUserProfile({
-			 	desc: '获取用户昵称和头像', // 声明获取用户个人信息后的用途，后续会展示在弹窗中，请谨慎填写
-			 	success: (res) => {
-			 		console.log(res)
-			 		uni.setStorageSync('shareUserInfo', res.userInfo)
-			 		uni.navigateTo({
-			 		  url
-			 		})
-			 	},
-			 	fail: (res) => {
-			 		console.log(res)
-			 	}
-			 })
-		  } else {
-			  uni.navigateTo({
-			    url
-			  })
-		  }
-          
+          if (!uni.getStorageSync('shareUserInfo') && e.key === 'sendCode') {
+            // uni.navigateTo({
+            // 	url: '/pagesPackage/center/page/nickAndPhoto/index'
+            //  	});
+            //  	return
+            uni.getUserProfile({
+              desc: '获取用户昵称和头像', // 声明获取用户个人信息后的用途，后续会展示在弹窗中，请谨慎填写
+              success: (res) => {
+                console.log(res)
+                uni.setStorageSync('shareUserInfo', res.userInfo)
+                uni.navigateTo({
+                  url
+                })
+              },
+              fail: (res) => {
+                console.log(res)
+              }
+            })
+          } else {
+            uni.navigateTo({
+              url
+            })
+          }
+
         }
       }
     },
@@ -1329,57 +1329,57 @@ export default {
       })
         .then((res) => {
           console.log('广告列表-------', res); // 模拟数据
-          res = {
-            result: [{
-              "actionType": 0,
-              "adType": 1,
-              "adId": "160276",
-              "adSpaceCode": "kdgj_index_banner_1",
-              "adSize": "433x123",
-              "adInfo": [{
-                "envVersion": null,
-                "extraData": null,
-                "imageUrl": "https://fscdn.zto.com/fs21/M02/63/B9/CgRRhWGe5lmAPYjPAAD4ALn7Uqc329.jpg",
-                "appId": null,
-                "title": "快递管家年度账单",
-                "url": null
-              }],
-              "mediaCode": "zto_kdgj"
-            },
-            {
-              "actionType": 1,
-              "adType": 1,
-              "adId": "160275",
-              "adSpaceCode": "kdgj_index_banner_2",
-              "adSize": "433x123",
-              "adInfo": [{
-                "envVersion": null,
-                "extraData": null,
-                "imageUrl": "https://fscdn.zto.com/fs21/M00/63/A3/CgRRhWGe5hSAbx_rAADjKZNHqHQ834.jpg",
-                "appId": null,
-                "title": "商家开具发票",
-                "url": "https://yundadan.zto.com/settings/invoiceManager"
-              }],
-              "mediaCode": "zto_kdgj"
-            },
-            {
-              "actionType": 1,
-              "adType": 1,
-              "adId": "160128",
-              "adSpaceCode": "kdgj_index_banner_3",
-              "adSize": "433x123",
-              "adInfo": [{
-                "envVersion": null,
-                "extraData": null,
-                "imageUrl": "https://fscdn.zto.com/fs8/M02/C2/40/wKhBEGDukwCAf6mDAAE8ILjhafQ748.jpg",
-                "appId": null,
-                "title": "商家免单充值",
-                "url": "https://yundadan.zto.com/settings/sheet"
-              }],
-              "mediaCode": "zto_kdgj"
-            }
-            ]
-          }
+          // res = {
+          //   result: [{
+          //     "actionType": 0,
+          //     "adType": 1,
+          //     "adId": "160276",
+          //     "adSpaceCode": "kdgj_index_banner_1",
+          //     "adSize": "433x123",
+          //     "adInfo": [{
+          //       "envVersion": null,
+          //       "extraData": null,
+          //       "imageUrl": "https://fscdn.zto.com/fs21/M02/63/B9/CgRRhWGe5lmAPYjPAAD4ALn7Uqc329.jpg",
+          //       "appId": null,
+          //       "title": "快递管家年度账单",
+          //       "url": null
+          //     }],
+          //     "mediaCode": "zto_kdgj"
+          //   },
+          //   {
+          //     "actionType": 1,
+          //     "adType": 1,
+          //     "adId": "160275",
+          //     "adSpaceCode": "kdgj_index_banner_2",
+          //     "adSize": "433x123",
+          //     "adInfo": [{
+          //       "envVersion": null,
+          //       "extraData": null,
+          //       "imageUrl": "https://fscdn.zto.com/fs21/M00/63/A3/CgRRhWGe5hSAbx_rAADjKZNHqHQ834.jpg",
+          //       "appId": null,
+          //       "title": "商家开具发票",
+          //       "url": "https://yundadan.zto.com/settings/invoiceManager"
+          //     }],
+          //     "mediaCode": "zto_kdgj"
+          //   },
+          //   {
+          //     "actionType": 1,
+          //     "adType": 1,
+          //     "adId": "160128",
+          //     "adSpaceCode": "kdgj_index_banner_3",
+          //     "adSize": "433x123",
+          //     "adInfo": [{
+          //       "envVersion": null,
+          //       "extraData": null,
+          //       "imageUrl": "https://fscdn.zto.com/fs8/M02/C2/40/wKhBEGDukwCAf6mDAAE8ILjhafQ748.jpg",
+          //       "appId": null,
+          //       "title": "商家免单充值",
+          //       "url": "https://yundadan.zto.com/settings/sheet"
+          //     }],
+          //     "mediaCode": "zto_kdgj"
+          //   }
+          //   ]
+          // }
 
           this.setData({
             swiper: res.result
