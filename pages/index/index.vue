@@ -175,7 +175,12 @@
       </view>
     </van-popup>
     <!-- #endif -->
+	
+	<van-popup :show="true" borderStyle="background-color: transparent; border-radius: 15rpx;">
+		<receiver-info-from></receiver-info-from>
+	</van-popup>
   </view>
+  
 </template>
 
 <script>
@@ -225,6 +230,8 @@ import {
 import {
   tryGoToNewBill
 } from '../../utils/newBill'
+import ReceiverInfoFrom from './components/ReceiverInfoForm'
+
 const app = getApp();
 const bleUtil = new BleUtil();
 export default {
@@ -234,7 +241,8 @@ export default {
     // ztoCustomTop,
     officialAccount,
     excusive,
-    bannerList
+    bannerList, 
+	ReceiverInfoFrom
   },
   mixins: [
     commonMixin
