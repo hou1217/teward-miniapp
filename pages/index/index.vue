@@ -179,7 +179,7 @@
 	<van-popup :show="true" borderStyle="background-color: transparent; border-radius: 15rpx;">
 		<receiver-info-from></receiver-info-from>
 	</van-popup>
-	<van-popup :show="true" borderStyle="background-color: transparent; border-radius: 15rpx;">
+	<van-popup :show="false" borderStyle="background-color: transparent; border-radius: 15rpx;">
 		<submit-success @close="" />
 	</van-popup>
   </view>
