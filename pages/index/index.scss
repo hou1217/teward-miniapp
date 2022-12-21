@@ -6,7 +6,28 @@
 filter: grayscale(100%);
 filter: gray;
 }
-
+.activityPop {
+	position: relative;
+	.activityClosePopup {
+		position: absolute;
+		top: 0;
+		right: 0;
+	}
+	.activity-area {
+		text-align: center;
+	}
+	.activity-image {
+		width: 600rpx;
+		height: 600rpx;
+		
+	}
+	.join-image {
+		width: 419rpx;
+		height: 115rpx;
+		position: relative;
+		top: -30rpx;
+	}
+}
 .home-wrap {
   position: fixed;
   width: 100%;

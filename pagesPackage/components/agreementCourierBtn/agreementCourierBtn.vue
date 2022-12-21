@@ -1,7 +1,6 @@
 <template>
   <block>
-    <view class="send-footer-submit"
-          catchtouchmove="true">
+    <view class="send-footer-submit">
       <view class="submit-box">
         <view class="right-container"
               @click.stop="addAgreementCourier">

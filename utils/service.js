@@ -2286,3 +2286,43 @@ export const addAddressApi = params => {
     '1'
   )
 }
+// 抽奖状态查询
+export const activityDetailApi = params => {
+  return invokeAuthenticate(
+    `${baseUrl}/activityDetail`,
+    { data: params },
+    '1'
+  )
+}
+// 抽奖助力
+export const lotteryHelpApi = params => {
+  return invokeAuthenticate(
+    `${baseUrl}/lotteryHelp`,
+    { data: params },
+    '1'
+  )
+}
+// 活动有效期判断
+export const judgeActivityValidityApi = params => {
+  return invokeAuthenticate(
+    `${baseUrl}/judgeActivityValidity`,
+    { data: params },
+    '1'
+  )
+}
+// 记录运营活动入口渠道
+export const recordActivitySourceApi = params => {
+  return invokeAuthenticate(
+    `${baseUrl}/recordActivitySource`,
+    { data: params },
+    '1'
+  )
+}
+// 已中奖的礼品详细
+export const giftDetailsApi = params => {
+  return invokeAuthenticate(
+    `${baseUrl}/giftDetails`,
+    { data: params },
+    '1'
+  )
+}
