@@ -3,7 +3,7 @@ import { dto } from '@/utils/userDto.js'
 import { systemExpresses } from '../service/data'
 const { zcat } = require('./zcat.uni.min.js')
 const CONTENT_TYPE = 'application/x-www-form-urlencoded; charset=UTF-8'
-export const ENV = 'test'
+export const ENV = 'test2'
 export const baseUrl = {
   dev: 'https://kdgjxcx.gw-dev.ztosys.com',
   // test: 'https://kdgj2.test.ztosys.com',
@@ -52,7 +52,7 @@ export const uploadUrl = {
   dev: 'https://keeper.zto.com',
   pro: 'https://keeper.zto.com',
   test: 'https://ksgj.test.ztosys.com',
-  test2: 'https://keeper.zto.com',
+  test2: 'https://kdgj2.test.ztosys.com',
   mock: 'http://yapi.dev.ztosys.com/mock/2334'
 }[ENV] //广告中心接口域名
 

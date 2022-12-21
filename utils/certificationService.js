@@ -26,3 +26,12 @@ export const saveCertificationInfo = params => {
 		'1'
 	)
 }
+
+// 根据shareCode查询资质信息
+export const queryInfoByCreditCodeOrCompanyName = params =>{
+	return invokeAuthenticate(
+	  `${baseUrl}/queryInfoByCreditCodeOrCompanyName`,
+	  { data: params },
+	  '1'
+	)
+}

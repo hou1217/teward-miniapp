@@ -361,6 +361,13 @@
             "enablePullDownRefresh": false
           }
         },
+				{
+				  "path": "realNameAuth/goodsType",
+				  "style": {
+				    "navigationBarTitleText": "选择类型",
+				    "enablePullDownRefresh": false
+				  }
+				},
         {
           "path": "sendBack/index",
           "style": {
