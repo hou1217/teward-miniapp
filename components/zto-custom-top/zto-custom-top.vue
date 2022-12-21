@@ -21,14 +21,14 @@
         <view class="title"
               :class="[{'title-left': titleLeft}, {'ios-font':mobileType === 'ios'}]"
               :style="[color ? {color: color} : null]"
-              v-if="title">{{title}}</view>
+              v-if="title">{{title || ''}}</view>
         <view class="title-perch"
               v-if="pageType === 'inside'"></view>
         <!-- #ifndef MP-TOUTIAO -->
         <view class="title-logo"
               v-if="titleIcon">
           <view class="logo">
-            <image :src="titleIcon"
+            <image class="logo-image" :src="titleIcon"
                    alt="logo"></image>
           </view>
         </view>
@@ -51,7 +51,7 @@ export default {
     },
     title: {
       type: String, // 导航栏title
-      default: '中通快递'
+      default: ''
     },
     titleIcon: {
       type: String,
@@ -103,6 +103,7 @@ export default {
     const pages = getCurrentPages()
     this.firstPage = pages.length <= 1
     this.titleLeft = getPlatform() === 'alipay'
+	console.log('title', this.title)
     this.iosFont()
   },
   methods: {
@@ -192,7 +193,7 @@ export default {
         height: 32rpx;
         margin-left: 30rpx;
 
-        image {
+        .logo-image {
           width: 100%;
           height: 100%;
         }

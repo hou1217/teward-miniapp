@@ -1,21 +1,20 @@
 <template>
   <block>
-    <view class="send-footer-submit"
-          catchtouchmove="true">
+    <view class="send-footer-submit">
       <view class="submit-box">
         <view class="left-container"
-              @click.stop="scanCodeToAddCloudPrinter">
+              @tap="scanCodeToAddCloudPrinter">
           <text>扫码添加云打印机</text>
         </view>
         <view class="right-container"
               data-cloud-Print="1"
               v-if="!isSearch"
-              @click.stop="startScan">
+              @tap="startScan">
           <text>搜索蓝牙打印机</text>
         </view>
         <view class="right-container"
               v-else
-              @click.stop="stopBluetoothDevicesDiscovery">
+              @tap="stopBluetoothDevicesDiscovery">
           <text>停止搜索</text>
         </view>
       </view>
@@ -42,6 +41,7 @@ export default {
       this.$emit('scanCodeToAddCloudPrinter')
     },
     startScan() {
+		console.log('startScan')
       this.$emit('startScan')
     },
     stopBluetoothDevicesDiscovery() {
@@ -113,7 +113,7 @@ export default {
       border-radius: 10rpx;
     }
 
-    .btn_bottom_fixed > button {
+    .btn_bottom_fixed .button {
       width: 336rpx;
       height: 80rpx;
       line-height: 80rpx;
