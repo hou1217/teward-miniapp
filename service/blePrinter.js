@@ -514,6 +514,7 @@ class BleUtil {
             uni.showLoading({
                 title: '正在连接...'
             });
+			console.log('printer', printer);
             console.log('开始创建蓝牙连接');
             uni.createBLEConnection({
                 deviceId: printer.deviceId,
@@ -589,7 +590,10 @@ class BleUtil {
                             console.log('获取服务的结果 fail', res);
                             that.closeBL();
                             reject(res);
-                        }
+                        },
+						complete: function (res) {
+                            console.log('获取服务的结果 complete', res);
+                        },
                     });
                 },
                 fail: function (res) {

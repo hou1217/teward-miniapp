@@ -114,7 +114,7 @@
       <view class="orderItemBottom">
         <view v-if="(print || (!print && !(item.plateFormID === 'miniapp' && item.platStatus === '0')))"
               class="rec_more">
-          <image v-if="item.platStatus !== '0' && item.plateFormId !== 'TaoBao'"
+          <image class="rec_more_image" v-if="item.platStatus !== '0' && item.plateFormId !== 'TaoBao'"
                  :data-ind="index"
                  :data-submit="item.platStatus === '0' || item.platStatus === '1' || item.platStatus === '88'"
                  @tap.stop.prevent="onMore"
@@ -736,11 +736,11 @@
                @close="closeHobby"
                @click-overlay="closeHobby">
       <view class="PrinterTotol">
-        <text @tap="directPrint">直接打印</text>
-        <text @tap="submitToCourier">提交给快递员</text>
-        <text @tap="submitSupplierHobbySet">提交给供货商</text>
+        <text class="PrinterTotolText" @tap="directPrint">直接打印</text>
+        <text class="PrinterTotolText" @tap="submitToCourier">提交给快递员</text>
+        <text class="PrinterTotolText" @tap="submitSupplierHobbySet">提交给供货商</text>
       </view>
-      <view class="PrinterTotol"><text @tap.stop.prevent="closeHobby">取消</text></view>
+      <view class="PrinterTotol"><text class="PrinterTotolText" @tap.stop.prevent="closeHobby">取消</text></view>
     </van-popup>
 
     <!-- 授权弹窗 -->
@@ -1053,18 +1053,18 @@ export default {
       efaceTipsVisible: false,
       noClick: true,
       expressList: {
-        ZTO: '/static/images/zto@2x.png',
-        YD: '/static/images/yd@2x.png',
-        YUNDA: '/static/images/yd@2x.png',
-        ST: '/static/images/st@2x.png',
-        STO: '/static/images/st@2x.png',
-        SF: '/static/images/sf@2x.png',
-        ZJS: '/static/images/zjs@2x.png',
-        BEST: '/static/images/bs.png',
-        HTKY: '/static/images/bs.png',
-        EMS: '/static/images/ems.png',
-        YT: '/static/images/yt@2x.png',
-        YTO: '/static/images/yt@2x.png',
+        ZTO: '/static/images/com/icon_zt@2x.png',
+        YD: '/static/images/com/icon_yd@2x.png',
+        YUNDA: '/static/images/com/icon_yd@2x.png',
+        ST: '/static/images/com/icon_st@2x.png',
+        STO: '/static/images/com/icon_st@2x.png',
+        SF: '/static/images/com/icon_sf@2x.png',
+        ZJS: '/static/images/com/icon_zjs@2x.png',
+        BEST: '/static/images/com/icon_bsht@2x.png',
+        HTKY: '/static/images/com/icon_bsht@2x.png',
+        EMS: '/static/images/com/icon_ems@2x.png',
+        YT: '/static/images/com/icon_yt@2x.png',
+        YTO: '/static/images/com/icon_yt@2x.png',
       },
       localIp: ''
     };
@@ -2091,62 +2091,62 @@ export default {
       this.selectIndex = index
       console.log(item)
       if (item.plateFormId === 'TaoBao') {
-      	const addressRes = await pageAddress({
-      		type: 1,
-      		keyword: '',
-      		pageSize: 10,
-      		current: 1
-      	})
-      	console.log('addressRes', addressRes)
-      	if (!addressRes.status) {
-      		uni.showToast({
-      			title: addressRes.message,
-      			icon: 'none',
-      			mask: true
-      		});
-      		return
-      	}
-      	if (addressRes.list.length === 0) {
-      		uni.showModal({
-      			title: '提示',
-      			content: '当前账号没有发件人，请先去维护发件人',
-      			confirmText: '去维护',
-      			cancelText: '取消',
-      			cancelColor: '#333333',
-      			confirmColor: '#0659EE',
-      			success(res) {
-      				if (res.confirm) {
-      					uni.navigateTo({
-      						url: `/pagesPackage/sendAddressBook/sendAddressBook`
-      					});
-      				} else if (res.cancel) {
-      					
-      				}
-      			}
-      		});
-      		return false;
-      	} else if (addressRes.list.length > 1) {
-      		if (!addressRes.list[0].isdefault) {
-      			uni.showModal({
-      				title: '提示',
-      				content: '当前账号没有默认发件人',
-      				confirmText: '去设置',
-      				cancelText: '取消',
-      				cancelColor: '#333333',
-      				confirmColor: '#0659EE',
-      				success(res) {
-      					if (res.confirm) {
-      						uni.navigateTo({
-      							url: `/pagesPackage/sendAddressBook/sendAddressBook`
-      						});
-      					} else if (res.cancel) {
-      						
-      					}
-      				}
-      			});
-      			return false;
-      		}
-      	}
+        const addressRes = await pageAddress({
+          type: 1,
+          keyword: '',
+          pageSize: 10,
+          current: 1
+        })
+        console.log('addressRes', addressRes)
+        if (!addressRes.status) {
+          uni.showToast({
+            title: addressRes.message,
+            icon: 'none',
+            mask: true
+          });
+          return
+        }
+        if (addressRes.list.length === 0) {
+          uni.showModal({
+            title: '提示',
+            content: '当前账号没有发件人，请先去维护发件人',
+            confirmText: '去维护',
+            cancelText: '取消',
+            cancelColor: '#333333',
+            confirmColor: '#0659EE',
+            success(res) {
+              if (res.confirm) {
+                uni.navigateTo({
+                  url: `/pagesPackage/sendAddressBook/sendAddressBook`
+                });
+              } else if (res.cancel) {
+
+              }
+            }
+          });
+          return false;
+        } else if (addressRes.list.length > 1) {
+          if (!addressRes.list[0].isdefault) {
+            uni.showModal({
+              title: '提示',
+              content: '当前账号没有默认发件人',
+              confirmText: '去设置',
+              cancelText: '取消',
+              cancelColor: '#333333',
+              confirmColor: '#0659EE',
+              success(res) {
+                if (res.confirm) {
+                  uni.navigateTo({
+                    url: `/pagesPackage/sendAddressBook/sendAddressBook`
+                  });
+                } else if (res.cancel) {
+
+                }
+              }
+            });
+            return false;
+          }
+        }
       }
       if (item.billCode) {
         this.$emit('hasBillPrint')
@@ -2698,7 +2698,27 @@ export default {
           });
           return false;
         }
+		if (res.result.customerProtocolInfos.length === 1 && res.result.customerProtocolInfos[0].shareFrom) {
+          uni.showModal({
+            title: '提示',
+            content: '你还没有与快递员建立协议关系，无法进行【提交给快递员】设置。如何与快递员建立协议关系？',
+            confirmText: '操作指南',
+            cancelColor: '#333333',
+            confirmColor: '#0659EE',
 
+            success(res) {
+              if (res.confirm) {
+                that.closeHobby();
+                uni.navigateTo({
+                  url: `/pages/index/page/h5view/h5view?url=${encodeURIComponent(helpUrl)}`
+                });
+              } else if (res.cancel) {
+                that.closeHobby();
+              }
+            }
+          });
+          return false;
+        }
         if (res.result.customerProtocolInfos.length >= 1) {
           if (res.result.customerProtocolInfos[0].status === 0) {
             uni.showModal({
@@ -3574,7 +3594,7 @@ export default {
   align-items: center;
 }
 
-.send_name image {
+.send_name .nickNamePic {
   width: 44rpx;
   height: 44rpx;
   border-radius: 50%;
@@ -3637,11 +3657,9 @@ export default {
   line-height: 44rpx;
   display: flex;
   align-items: center;
-  text {
-    color: #333;
-    font-size: 28rpx;
-    font-weight: 600;
-  }
+  color: #333;
+  font-size: 28rpx;
+  font-weight: 600;
 }
 
 .text {
@@ -3667,7 +3685,7 @@ export default {
   padding-left: 30rpx;
 }
 
-.rec_more image {
+.rec_more .rec_more_image {
   width: 44rpx;
   height: 44rpx;
 }
@@ -4017,14 +4035,14 @@ export default {
   line-height: 60rpx;
 }
 
-.hobbyGuideCon image {
-  width: 238rpx;
-  height: 142rpx;
-  position: absolute;
-  top: -110rpx;
-  left: 20rpx;
-  z-index: 9;
-}
+// .hobbyGuideCon image {
+//   width: 238rpx;
+//   height: 142rpx;
+//   position: absolute;
+//   top: -110rpx;
+//   left: 20rpx;
+//   z-index: 9;
+// }
 
 .hobbyGuideCon .arrow {
   width: 200rpx;
@@ -4085,7 +4103,7 @@ export default {
   border-radius: 10px;
 }
 
-.PrinterTotol > text {
+.PrinterTotol .PrinterTotolText {
   display: block;
   border-bottom: 1px solid #d9d9d9;
   padding: 15px 0;
@@ -4093,13 +4111,6 @@ export default {
   font-size: 15px;
 }
 
-.PrinterTotol > text:active {
-  opacity: 0.7;
-}
-
-.PrinterTotol > text:last-child {
-  border-bottom: 0px;
-}
 
 .authPrinterTotol {
   width: 100%;

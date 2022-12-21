@@ -1448,7 +1448,26 @@ export default {
 						});
 						return false;
 					}
+					if (res.result.customerProtocolInfos.length === 1 && res.result.customerProtocolInfos[0].shareFrom) {
+						uni.showModal({
+							title: '提示',
+							content: '你还没有与快递员建立协议关系，无法进行【提交给快递员】设置。如何与快递员建立协议关系？',
+							confirmText: '操作指南',
+							confirmColor: '#0659EE',
 
+							success(res) {
+								if (res.confirm) {
+									that.onClose();
+									uni.navigateTo({
+										url: '../index/page/banner/banner'
+									});
+								} else if (res.cancel) {
+									that.onClose();
+								}
+							}
+						});
+						return false;
+					}
 					if (res.result.customerProtocolInfos.length >= 1) {
 						if (res.result.customerProtocolInfos[0].status === 0) {
 							uni.showModal({
@@ -2485,28 +2504,28 @@ export default {
 	background-color: rgba(0, 0, 0, 0.5);
 }
 
-.PrinterTotol {
-	width: 90%;
-	margin: 10px auto;
-	background-color: #fff;
-	border-radius: 10px;
-}
+// .PrinterTotol {
+// 	width: 90%;
+// 	margin: 10px auto;
+// 	background-color: #fff;
+// 	border-radius: 10px;
+// }
 
-.PrinterTotol > text {
-	display: block;
-	border-bottom: 1px solid #d9d9d9;
-	padding: 15px 0;
-	text-align: center;
-	font-size: 15px;
-}
+// .PrinterTotol text {
+// 	display: block;
+// 	border-bottom: 1px solid #d9d9d9;
+// 	padding: 15px 0;
+// 	text-align: center;
+// 	font-size: 15px;
+// }
 
-.PrinterTotol > text:active {
-	opacity: 0.7;
-}
+// .PrinterTotol text:active {
+// 	opacity: 0.7;
+// }
 
-.PrinterTotol > text:last-child {
-	border-bottom: 0px;
-}
+// .PrinterTotol text:last-child {
+// 	border-bottom: 0px;
+// }
 
 .printConfig {
 	padding: 10rpx 20rpx;

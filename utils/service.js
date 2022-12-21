@@ -2277,3 +2277,12 @@ export const getSecTokenByBX = param => {
   pargams.data = param
   return invokeAsync('https://eco-gw.alibaba.com/verify/getSecTokenByBX', pargams)
 }
+
+// 填写收件地址
+export const addAddressApi = params => {
+  return invokeAuthenticate(
+    `${baseUrl}/addOrUpdateActivityAddress`,
+    { data: params },
+    '1'
+  )
+}

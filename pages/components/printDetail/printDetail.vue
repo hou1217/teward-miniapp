@@ -179,7 +179,7 @@
         <view class="more"
               @tap.stop.prevent="onMore"
               v-if="lists[0].plateFormId !== 'TaoBao' && lists[0].platStatus !== '0' && from !== 'myBuys' && orderInfo.agentStatus !== 1 && orderInfo.agentStatus !== 3">
-          <image src="/static/images/more_point.png"></image>
+          <image class="moreImage" src="/static/images/more_point.png"></image>
         </view>
         <view class="bottomRight">
           <view class="white"
@@ -705,7 +705,7 @@ export default {
   display: inline-block;
 }
 
-.more image {
+.more .moreImage {
   width: 44rpx;
   height: 44rpx;
 }

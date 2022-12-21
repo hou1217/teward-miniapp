@@ -1,300 +1,300 @@
 export const menuList = [{
-	url: 'pages/index/index',
-	name: '首页'
+  url: 'pages/index/index',
+  name: '首页'
 }, {
-	url: 'pages/index/page/banner/banner',
-	name: '协议寄件操作指南'
+  url: 'pages/index/page/banner/banner',
+  name: '协议寄件操作指南'
 }, {
-	url: 'pages/printing/printing',
-	name: '待打印'
+  url: 'pages/printing/printing',
+  name: '待打印'
 }, {
-	url: 'pages/index/page/h5view/h5view',
-	name: 'h5页面'
+  url: 'pages/index/page/h5view/h5view',
+  name: 'h5页面'
 }, {
-	url: 'pages/printed/printed',
-	name: '已打印'
+  url: 'pages/printed/printed',
+  name: '已打印'
 }, {
-	url: 'pages/center/center',
-	name: '我的'
+  url: 'pages/center/center',
+  name: '我的'
 }, {
-	url: 'pages/order/order',
-	name: '首页/快件跟踪/我的快递'
+  url: 'pages/order/order',
+  name: '首页/快件跟踪/我的快递'
 }, {
-	url: 'pages/printingDetail/printingDetail',
-	name: '待打印/订单详情'
+  url: 'pages/printingDetail/printingDetail',
+  name: '待打印/订单详情'
 }, {
-	url: 'pages/printedDetail/printedDetail',
-	name: '已打印/订单详情'
+  url: 'pages/printedDetail/printedDetail',
+  name: '已打印/订单详情'
 }, {
-	url: 'pages/userInfo/userInfo',
-	name: '我的/个人信息'
+  url: 'pages/userInfo/userInfo',
+  name: '我的/个人信息'
 }, {
-	url: 'pages/realName/realName',
-	name: '我的/实名认证'
+  url: 'pages/realName/realName',
+  name: '我的/实名认证'
 }, {
-	url: 'pages/realName/doc/doc',
-	name: '《隐私政策协议》'
+  url: 'pages/realName/doc/doc',
+  name: '《隐私政策协议》'
 }, {
-	url: 'pages/authorization/authorization',
-	name: '登录'
+  url: 'pages/authorization/authorization',
+  name: '登录'
 }, {
-	url: 'pages/bindPhone/bindPhone',
-	name: '手机号登录'
+  url: 'pages/bindPhone/bindPhone',
+  name: '手机号登录'
 }, {
-	url: 'pages/staffDetail/staffDetail',
-	name: '首页/协议快递员/协议快递员详情'
+  url: 'pages/staffDetail/staffDetail',
+  name: '首页/协议快递员/协议快递员详情'
 }, {
-	url: 'pages/common/edit/edit',
-	name: '首页/快件跟踪/订单编辑'
+  url: 'pages/common/edit/edit',
+  name: '首页/快件跟踪/订单编辑'
 }, {
-	url: 'pages/common/orderDetail/orderDetail',
-	name: '首页/快件跟踪/订单详情'
+  url: 'pages/common/orderDetail/orderDetail',
+  name: '首页/快件跟踪/订单详情'
 }, {
-	url: 'pages/common/tracks/track',
-	name: '物流详情'
+  url: 'pages/common/tracks/track',
+  name: '物流详情'
 }, {
-	url: 'pages/addressAnalysis/addressAnalysis',
-	name: '新增-编辑地址/批量识别地址'
+  url: 'pages/addressAnalysis/addressAnalysis',
+  name: '新增-编辑地址/批量识别地址'
 }, {
-	url: 'pages/analysisCheck/analysisCheck',
-	name: '核对地址'
+  url: 'pages/analysisCheck/analysisCheck',
+  name: '核对地址'
 }, {
-	url: 'pages/feedback/feedback',
-	name: '我的/求助反馈'
+  url: 'pages/feedback/feedback',
+  name: '我的/求助反馈'
 }, {
-	url: 'pages/switchMobile/switchMobile',
-	name: '我的/个人信息/更换手机号'
+  url: 'pages/switchMobile/switchMobile',
+  name: '我的/个人信息/更换手机号'
 }, {
-	url: 'pages/switchAccount/switchAccount',
-	name: '我的/切换账号'
+  url: 'pages/switchAccount/switchAccount',
+  name: '我的/切换账号'
 }, {
-	url: 'pages/applyResult/applyResult',
-	name: '申请协议关系'
+  url: 'pages/applyResult/applyResult',
+  name: '申请协议关系'
 }, {
-	url: 'pages/components/editExpress/editExpress',
-	name: '待打印/编辑快递'
+  url: 'pages/components/editExpress/editExpress',
+  name: '待打印/编辑快递'
 }, {
-	url: 'pages/components/photoUpdate/photoUpdate',
-	name: '图片解析'
+  url: 'pages/components/photoUpdate/photoUpdate',
+  name: '图片解析'
 }, {
-	url: 'pages/orderRecord/index',
-	name: '打印/打印结果'
+  url: 'pages/orderRecord/index',
+  name: '打印/打印结果'
 }, {
-	url: 'pages/index/page/serverStatus/serverStatus',
-	name: '服务动态'
+  url: 'pages/index/page/serverStatus/serverStatus',
+  name: '服务动态'
 }, {
-	url: 'pages/index/page/scanPrompt/scanPrompt',
-	name: '扫一扫介绍'
+  url: 'pages/index/page/scanPrompt/scanPrompt',
+  name: '扫一扫介绍'
 }, {
-	url: 'pages/reminder-settings/reminder-settings',
-	name: '我的/提醒设置'
+  url: 'pages/reminder-settings/reminder-settings',
+  name: '我的/提醒设置'
 }, {
-	url: 'pages/submitResult/index',
-	name: '订单提交成功落地页'
+  url: 'pages/submitResult/index',
+  name: '订单提交成功落地页'
 }, {
-	url: 'pages/agreement-price/index',
-	name: '首页/账单管理/账单管理协议价格表'
+  url: 'pages/agreement-price/index',
+  name: '首页/账单管理/账单管理协议价格表'
 }, {
-	url: 'pages/guide/bill-management/index',
-	name: '首页/账单管理'
+  url: 'pages/guide/bill-management/index',
+  name: '首页/账单管理'
 }, {
-	url: 'pages/guide/change-info/index',
-	name: '首页/改收件信息'
+  url: 'pages/guide/change-info/index',
+  name: '首页/改收件信息'
 }, {
-	url: 'pages/guide/express-return/index',
-	name: '首页/快递退回'
+  url: 'pages/guide/express-return/index',
+  name: '首页/快递退回'
 }, {
-	url: 'pages/guide/my-promble/index',
-	name: '首页/我的问题件'
+  url: 'pages/guide/my-promble/index',
+  name: '首页/我的问题件'
 }, {
-	url: 'pages/remind-courier/remind-courier',
-	name: '首页/账单管理'
+  url: 'pages/remind-courier/remind-courier',
+  name: '首页/账单管理'
 }, {
-	url: 'pagesPackage/sendBack/index',
-	name: '首页/一键退回'
+  url: 'pagesPackage/sendBack/index',
+  name: '首页/一键退回'
 }, {
-	url: 'pagesPackage/auditingDetail/auditingDetail',
-	name: '首页/协议快递员/审核详情'
+  url: 'pagesPackage/auditingDetail/auditingDetail',
+  name: '首页/协议快递员/审核详情'
 }, {
-	url: 'pagesPackage/sendAddressBook/sendAddressBook',
-	name: '我的（下单）/寄件人地址簿'
+  url: 'pagesPackage/sendAddressBook/sendAddressBook',
+  name: '我的（下单）/寄件人地址簿'
 }, {
-	url: 'pagesPackage/receiveAddressBook/receiveAddressBook',
-	name: '我的（下单）/收件人地址簿'
+  url: 'pagesPackage/receiveAddressBook/receiveAddressBook',
+  name: '我的（下单）/收件人地址簿'
 }, {
-	url: 'pagesPackage/bill-detail/bill-detail',
-	name: '首页/账单详情'
+  url: 'pagesPackage/bill-detail/bill-detail',
+  name: '首页/账单详情'
 }, {
-	url: 'pagesPackage/abnormal/abnormalSettings',
-	name: '首页/快件跟踪/自定义异常配置'
+  url: 'pagesPackage/abnormal/abnormalSettings',
+  name: '首页/快件跟踪/自定义异常配置'
 }, {
-	url: 'pagesPackage/stopAddress/ztoStopAddress',
-	name: '首页/停发查询/中通停发信息'
+  url: 'pagesPackage/stopAddress/cusStopAddress',
+  name: '首页/停发查询/中通停发信息'
 }, {
-	url: 'pagesPackage/stopAddress/stopAddress',
-	name: '首页/停发查询/停发地址'
+  url: 'pagesPackage/stopAddress/stopAddress',
+  name: '首页/停发查询/停发地址'
 }, {
-	url: 'pagesPackage/setSendCode/page/setSendCodeManage/setSendCodeManage',
-	name: '我的/寄件码管理'
+  url: 'pagesPackage/setSendCode/page/setSendCodeManage/setSendCodeManage',
+  name: '我的/寄件码管理'
 }, {
-	url: 'pagesPackage/setSendCode/setSendCode',
-	name: '我的/寄件码'
+  url: 'pagesPackage/setSendCode/setSendCode',
+  name: '我的/寄件码'
 }, {
-	url: 'pagesPackage/setSendCode/page/setSendCodeHelp/setSendCodeHelp',
-	name: '我的/寄件码/寄件码帮助'
+  url: 'pagesPackage/setSendCode/page/setSendCodeHelp/setSendCodeHelp',
+  name: '我的/寄件码/寄件码帮助'
 }, {
-	url: 'pagesPackage/staffList/staffList',
-	name: '首页/协议快递员'
+  url: 'pagesPackage/staffList/staffList',
+  name: '首页/协议快递员'
 }, {
-	url: 'pagesPackage/shopOrder/shopOrder',
-	name: '首页/快件跟踪'
+  url: 'pagesPackage/shopOrder/shopOrder',
+  name: '首页/快件跟踪'
 }, {
-	url: 'pagesPackage/problem-detail/index',
-	name: '首页/我的问题件/问题件详情'
+  url: 'pagesPackage/problem-detail/index',
+  name: '首页/我的问题件/问题件详情'
 }, {
-	url: 'pagesPackage/my-problem/index',
-	name: '首页/我的问题件'
+  url: 'pagesPackage/my-problem/index',
+  name: '首页/我的问题件'
 }, {
-	url: 'pagesPackage/abnormal/abnormal',
-	name: '首页/快件跟踪/异常快递'
+  url: 'pagesPackage/abnormal/abnormal',
+  name: '首页/快件跟踪/异常快递'
 }, {
-	url: 'pagesPackage/bill-management/bill-management',
-	name: '首页/账单管理'
+  url: 'pagesPackage/bill-management/bill-management',
+  name: '首页/账单管理'
 }, {
-	url: 'pagesPackage/invitationPlaceOrder/index',
-	name: '首页/邀请下单'
+  url: 'pagesPackage/invitationPlaceOrder/index',
+  name: '首页/邀请下单'
 }, {
-	url: 'pagesPackage/orderToBus/page/submitSuccess/submitSuccess',
-	name: '我的/扫寄件码/下单结果页'
+  url: 'pagesPackage/orderToBus/page/submitSuccess/submitSuccess',
+  name: '我的/扫寄件码/下单结果页'
 }, {
-	url: 'pagesPackage/orderToBus/orderToBus',
-	name: '我的/扫寄件码/下单给他'
+  url: 'pagesPackage/orderToBus/orderToBus',
+  name: '我的/扫寄件码/下单给他'
 }, {
-	url: 'pagesPackage/fixReceive/index',
-	name: '首页/改收件信息'
+  url: 'pagesPackage/fixReceive/index',
+  name: '首页/改收件信息'
 }, {
-	url: 'pagesPackage/applyAgreement/doc/doc',
-	name: '《中通电子面单服务协议》'
+  url: 'pagesPackage/applyAgreement/doc/doc',
+  name: '《中通电子面单服务协议》'
 }, {
-	url: 'pagesPackage/applyAgreement/applyAgreement',
-	name: '申请协议关系'
+  url: 'pagesPackage/applyAgreement/applyAgreement',
+  name: '申请协议关系'
 }, {
-	url: 'pagesPackage/editTemplate/editTemplate',
-	name: '首页/面单模板/编辑模版'
+  url: 'pagesPackage/editTemplate/editTemplate',
+  name: '首页/面单模板/编辑模版'
 }, {
-	url: 'pagesPackage/sheetTemplate/sheetTemplate',
-	name: '首页/面单模板'
+  url: 'pagesPackage/sheetTemplate/sheetTemplate',
+  name: '首页/面单模板'
 }, {
-	url: 'pagesPackage/queryCode/queryCode',
-	name: '我的/查件码'
+  url: 'pagesPackage/queryCode/queryCode',
+  name: '我的/查件码'
 }, {
-	url: 'pagesPackage/orderWay/index',
-	name: '物流详情'
+  url: 'pagesPackage/orderWay/index',
+  name: '物流详情'
 }, {
-	url: 'pagesPackage/phoneSearch/index',
-	name: '首页/查快递'
+  url: 'pagesPackage/phoneSearch/index',
+  name: '首页/查快递'
 }, {
-	url: 'pagesPackage/queryOrderNum/queryOrderNum',
-	name: '首页/快递单号查询'
+  url: 'pagesPackage/queryOrderNum/queryOrderNum',
+  name: '首页/快递单号查询'
 }, {
-	url: 'pagesPackage/privacyPolicy/privacyPolicy',
-	name: '《隐私政策协议》'
+  url: 'pagesPackage/privacyPolicy/privacyPolicy',
+  name: '《隐私政策协议》'
 }, {
-	url: 'pagesPackage/newAddress/newAddress',
-	name: '新增/编辑地址'
+  url: 'pagesPackage/newAddress/newAddress',
+  name: '新增/编辑地址'
 }, {
-	url: 'pagesPackage/newOrder/newOrder',
-	name: '首页/寄快递'
+  url: 'pagesPackage/newOrder/newOrder',
+  name: '首页/寄快递'
 }, {
-	url: 'pagesPackage/wechatSalesmen/pages/myGoods/myGoods',
-	name: '我的/我的商品'
+  url: 'pagesPackage/wechatSalesmen/pages/myGoods/myGoods',
+  name: '我的/我的商品'
 }, {
-	url: 'pagesPackage/wechatSalesmen/pages/editOrAddGoods/editOrAddGoods',
-	name: '新增/编辑商品'
+  url: 'pagesPackage/wechatSalesmen/pages/editOrAddGoods/editOrAddGoods',
+  name: '新增/编辑商品'
 }, {
-	url: 'pagesPackage/wechatSalesmen/pages/shareOrder/shareOrder',
-	name: '我的小店/分享下单'
+  url: 'pagesPackage/wechatSalesmen/pages/shareOrder/shareOrder',
+  name: '我的小店/分享下单'
 }, {
-	url: 'pagesPackage/wechatSalesmen/pages/orderSuccess/orderSuccess',
-	name: '首页/邀请下单结果页'
+  url: 'pagesPackage/wechatSalesmen/pages/orderSuccess/orderSuccess',
+  name: '首页/邀请下单结果页'
 }, {
-	url: 'pagesPackage/wechatSalesmen/pages/viewShare/viewShare',
-	name: '首页/邀请下单/下单'
+  url: 'pagesPackage/wechatSalesmen/pages/viewShare/viewShare',
+  name: '首页/邀请下单/下单'
 }, {
-	url: 'pagesPackage/agentModel/agent/agent',
-	name: '我的/我的代理/代理管理'
+  url: 'pagesPackage/agentModel/agent/agent',
+  name: '我的/我的代理/代理管理'
 }, {
-	url: 'pagesPackage/agentModel/agentDetail/agentDetail',
-	name: '我的/我的代理/代理详情'
+  url: 'pagesPackage/agentModel/agentDetail/agentDetail',
+  name: '我的/我的代理/代理详情'
 }, {
-	url: 'pagesPackage/agentModel/supplierDetail/supplierDetail',
-	name: '我的/我的代理/供货商管理/供货商详情'
+  url: 'pagesPackage/agentModel/supplierDetail/supplierDetail',
+  name: '我的/我的代理/供货商管理/供货商详情'
 }, {
-	url: 'pagesPackage/agentModel/userInfo/userInfo',
-	name: '我的/申请人详情'
+  url: 'pagesPackage/agentModel/userInfo/userInfo',
+  name: '我的/申请人详情'
 }, {
-	url: 'pagesPackage/agentModel/mySupplier/mySupplier',
-	name: '我的/我的代理/供货商管理'
+  url: 'pagesPackage/agentModel/mySupplier/mySupplier',
+  name: '我的/我的代理/供货商管理'
 }, {
-	url: 'pagesPackage/agentModel/invitationAgent/invitationAgent',
-	name: '我的/我的代理/代理邀请'
+  url: 'pagesPackage/agentModel/invitationAgent/invitationAgent',
+  name: '我的/我的代理/代理邀请'
 }, {
-	url: 'pagesPackage/agentModel/applyAgent/applyAgent',
-	name: '申请代理'
+  url: 'pagesPackage/agentModel/applyAgent/applyAgent',
+  name: '申请代理'
 }, {
-	url: 'pagesPackage/center/page/shareFaceAccount/shareFaceAccount',
-	name: '我的/电子面单/共享账号管理'
+  url: 'pagesPackage/center/page/shareFaceAccount/shareFaceAccount',
+  name: '我的/电子面单/共享账号管理'
 }, {
-	url: 'pagesPackage/center/page/eFaceUseList/eFaceUseList',
-	name: '我的/电子面单/共享账号管理/面单使用记录'
+  url: 'pagesPackage/center/page/eFaceUseList/eFaceUseList',
+  name: '我的/电子面单/共享账号管理/面单使用记录'
 }, {
-	url: 'pagesPackage/center/page/eFaceUseDetail/eFaceUseDetail',
-	name: '我的/电子面单/共享账号管理/面单使用详情'
+  url: 'pagesPackage/center/page/eFaceUseDetail/eFaceUseDetail',
+  name: '我的/电子面单/共享账号管理/面单使用详情'
 }, {
-	url: 'pagesPackage/center/page/addPrinter/configInstructions/configInstructions',
-	name: '我的/打印机管理/连接帮助/配置说明'
+  url: 'pagesPackage/center/page/addPrinter/configInstructions/configInstructions',
+  name: '我的/打印机管理/连接帮助/配置说明'
 }, {
-	url: 'pagesPackage/center/page/addShop/addShop',
-	name: '我的/绑定电商/添加电商店铺'
+  url: 'pagesPackage/center/page/addShop/addShop',
+  name: '我的/绑定电商/添加电商店铺'
 }, {
-	url: 'pagesPackage/center/page/printerManagement/printerManagement',
-	name: '我的/打印机管理'
+  url: 'pagesPackage/center/page/printerManagement/printerManagement',
+  name: '我的/打印机管理'
 }, {
-	url: 'pagesPackage/center/page/cloud/cloudPrinterInstructions',
-	name: '我的/打印机管理/中通快递管家说明'
+  url: 'pagesPackage/center/page/cloud/cloudPrinterInstructions',
+  name: '我的/打印机管理/中通快递管家说明'
 }, {
-	url: 'pagesPackage/center/page/addPrinter/addPrinter',
-	name: '我的/打印机管理/添加蓝牙打印机'
+  url: 'pagesPackage/center/page/addPrinter/addPrinter',
+  name: '我的/打印机管理/添加蓝牙打印机'
 }, {
-	url: 'pagesPackage/center/page/shopMange/shopMange',
-	name: '我的/绑定电商'
+  url: 'pagesPackage/center/page/shopMange/shopMange',
+  name: '我的/绑定电商'
 }, {
-	url: 'pagesPackage/center/page/eFaceAccount/eFaceAccount',
-	name: '我的/电子面单'
+  url: 'pagesPackage/center/page/eFaceAccount/eFaceAccount',
+  name: '我的/电子面单'
 }, {
-	url: 'pagesPackage/center/page/identity/identity',
-	name: '我的/个人信息/我的身份'
+  url: 'pagesPackage/center/page/identity/identity',
+  name: '我的/个人信息/我的身份'
 }, {
-	url: 'pagesPackage/center/page/eFace/eFace',
-	name: '我的/电子面单/绑定电子面单'
+  url: 'pagesPackage/center/page/eFace/eFace',
+  name: '我的/电子面单/绑定电子面单'
 }, {
-	url: 'pagesPackage/center/page/printerSetting/printerSetting',
-	name: '我的/打印机管理/打印机设置'
+  url: 'pagesPackage/center/page/printerSetting/printerSetting',
+  name: '我的/打印机管理/打印机设置'
 }, {
-	url: 'pagesPackage/center/page/bugSheetHistory/bugSheetHistory',
-	name: '我的/面单充值/购买面单/充值记录'
+  url: 'pagesPackage/center/page/bugSheetHistory/bugSheetHistory',
+  name: '我的/面单充值/购买面单/充值记录'
 }, {
-	url: 'pagesPackage/center/page/buySheet/buySheet',
-	name: '我的/面单充值/购买面单'
+  url: 'pagesPackage/center/page/buySheet/buySheet',
+  name: '我的/面单充值/购买面单'
 }, {
-	url: 'pagesPackage/center/page/connectedHelp/connectedHelp',
-	name: '我的/打印机管理/连接帮助'
+  url: 'pagesPackage/center/page/connectedHelp/connectedHelp',
+  name: '我的/打印机管理/连接帮助'
 }]
 export function formatName(url) {
-	if (!url) return ''
-	const menu = menuList.filter(item => item.url === url)
-	if (menu.length > 0) {
-		return menu[0].name
-	}
-	return ''
+  if (!url) return ''
+  const menu = menuList.filter(item => item.url === url)
+  if (menu.length > 0) {
+    return menu[0].name
+  }
+  return ''
 }
