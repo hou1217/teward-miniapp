@@ -44,7 +44,7 @@
       </view>
     </view>
     <!-- 新增协议快递员 -->
-    <agreement-courier-btn></agreement-courier-btn>
+    <agreement-courier-btn @addAgreementCourier="addAgreementCourier"></agreement-courier-btn>
 
     <!-- 授权弹窗 -->
     <van-popup :show="authVisible"

@@ -3,7 +3,6 @@
         :class="skinFlag==='gray' ? 'fliter-gray' : ''">
     <zto-custom-top :pageName="pageName"
                     :titleBarInfo="titleBarInfo"
-                    :title="null"
                     :titleIcon="titleIcon"
                     backgroundColor="transparent"
                     :backgroundUrl="homeBgUrl"></zto-custom-top>

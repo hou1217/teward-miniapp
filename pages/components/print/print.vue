@@ -2822,12 +2822,14 @@ export default {
         return;
       }
       const that = this;
-      wx.getLocalIPAddress({
-        success(res) {
-          console.log('getLocalIPAddress', res)
-          that.localIp = res.localip
-        }
-      })
+	  if (wx.getLocalIPAddress) {
+		wx.getLocalIPAddress({
+		  success(res) {
+		    console.log('getLocalIPAddress', res)
+		    that.localIp = res.localip
+		  }
+		})
+	  }
       uni.showLoading({
         title: '加载中...',
         mask: true

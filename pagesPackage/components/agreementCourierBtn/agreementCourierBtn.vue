@@ -1,10 +1,9 @@
 <template>
   <block>
-    <view class="send-footer-submit"
-          catchtouchmove="true">
+    <view class="send-footer-submit">
       <view class="submit-box">
         <view class="right-container"
-              @click.stop="addAgreementCourier">
+              @tap.stop="addAgreementCourier">
           <text>新增协议快递员</text>
         </view>
       </view>

@@ -638,10 +638,13 @@ class BleUtil {
 
     async closeBL() {
         // 如果是蓝牙打印机，并且已经连接了蓝牙打印机，则关闭蓝牙连接
+		console.log('app.globalData.store.getters', app.globalData.store.getters)
         const userLastPrinter =app.globalData.store.getters.userLastPrinter;
         const connectedPrinter =app.globalData.store.getters.connectedPrinter;
-
+		console.log('userLastPrinter', userLastPrinter)
+		console.log('connectedPrinter', connectedPrinter)
         if (userLastPrinter && userLastPrinter.flag == 0 && connectedPrinter) {
+			console.log('closeBLEConnection')
             try {
                 await this.bleWrapper.closeBLEConnection(connectedPrinter.deviceId);
 
