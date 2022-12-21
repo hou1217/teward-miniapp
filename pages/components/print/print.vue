@@ -2822,21 +2822,21 @@ export default {
         return;
       }
       const that = this;
-	  if (wx.getLocalIPAddress) {
-		wx.getLocalIPAddress({
-		  success(res) {
-		    console.log('getLocalIPAddress', res)
-		    that.localIp = res.localip
-		  }
-		})
-	  }
+	 //  if (wx.getLocalIPAddress) {
+		// wx.getLocalIPAddress({
+		//   success(res) {
+		//     console.log('getLocalIPAddress', res)
+		//     that.localIp = res.localip
+		//   }
+		// })
+	 //  }
       uni.showLoading({
         title: '加载中...',
         mask: true
       });
       const param = {
         userId: 1,
-        ip: that.localIp,
+        // ip: that.localIp,
         shopIds: JSON.stringify(this.shopId),
         platformId: this.platformId,
         queryParam: this.value,
