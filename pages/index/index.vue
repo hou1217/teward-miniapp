@@ -233,8 +233,6 @@ import {
 import {
   tryGoToNewBill
 } from '../../utils/newBill'
-import ReceiverInfoFrom from './components/ReceiverInfoForm'
-import SubmitSuccess from './components/SubmitSuccess'
 
 const app = getApp();
 const bleUtil = new BleUtil();
@@ -246,8 +244,6 @@ export default {
     officialAccount,
     excusive,
     bannerList, 
-	ReceiverInfoFrom,
-	SubmitSuccess
   },
   mixins: [
     commonMixin
@@ -1439,4 +1435,5 @@ export default {
 </script>
 <style lang="scss" scoped>
 @import "./index.scss";
+
 </style>
