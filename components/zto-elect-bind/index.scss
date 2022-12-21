@@ -1,0 +1,27 @@
+.popup-container {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 630rpx;
+  height: 311rpx;
+  // background: #fff;
+  border-radius: 24rpx;
+  color: #333;
+  box-sizing: border-box;
+}
+.img{
+  margin: 0 auto;
+}
+
+.list{
+  position: absolute;
+  height: 65rpx;
+  width: 100%;
+  box-sizing: border-box;
+  bottom: 0;
+  left: 0;
+  display: flex;
+  align-items: center;
+  margin-bottom: 58rpx;
+  justify-content: center;
+}

@@ -175,6 +175,19 @@
       </view>
     </van-popup>
     <!-- #endif -->
+    <zto-advertising ref="ztoAdvertising"
+                     :pro="this.pageName"
+                     @showElectBind="showElectBind">
+    </zto-advertising>
+
+    <zto-elect-bind ref="ztoElectBind"
+                    closeOnClickModal="true"
+                    imgWidth="573"
+                    imgHeight="311"
+                    :bgImgUrl="bgImgUrl"
+                    :btnImgList="btnImgList"
+                    @cancel="cancelElectBind"
+                    @confirm="confirmElectBind"></zto-elect-bind>
   </view>
 </template>
 
@@ -217,7 +230,8 @@ import {
   queryListAdInfo,
   reportAdEvent,
   grayApi,
-  getPropertiesFromApollo
+  getPropertiesFromApollo,
+  judgeActivityValidity
 } from '../../utils/service';
 import {
   BleUtil
@@ -285,7 +299,24 @@ export default {
       quickList,
       skinFlag: '',
       isWitch: true,
-      curBanner: 0
+      curBanner: 0,
+      bgImgUrl: 'https://fscdn.zto.com/fs21/M03/07/02/CgRRhWOcLrSARgISAAJso7bZ4Bg261.png',
+      btnImgList: [
+        {
+          img: 'https://fscdn.zto.com/fs8/M05/55/7E/CgRfYWOcLrWAZY24AABox7auwAE696.png',
+          width: 175,
+          height: 65,
+          left: 0,
+          event: 'cancel'
+        },
+        {
+          img: 'https://fscdn.zto.com/fs8/M00/55/7E/CgRfYWOcLrWAGt2xAAC-eWvRQWg673.png',
+          width: 294,
+          height: 65,
+          left: 20,
+          event: 'confirm'
+        }
+      ]
     }
   },
   computed: {
@@ -340,6 +371,8 @@ export default {
     this.onLoadClone3389(options);
     const titleBarInfo = app.globalData.store && app.globalData.store.getters && app.globalData.store.getters.set_skin_data && app.globalData.store.getters.set_skin_data.titleBarInfo
     this.titleBarInfo = titleBarInfo && titleBarInfo.totalBarHeight >= 44 ? titleBarInfo : getClientTitleBarInfo()
+
+    this.showAdvertiseModal() // 判断是否显示广告弹框
   },
   /**
    * 生命周期函数--监听页面显示
@@ -373,9 +406,23 @@ export default {
     });
   },
   methods: {
+    /** 判断 显示广告弹框
+     * @param {*}  是否授权
+     */
+    async showAdvertiseModal() {
+      const res = await this.queryHandleUserAuth()
+      if (res) {
+        const judgeActivityReq = {}
+        const resp = await judgeActivityValidity(judgeActivityReq)
+        // console.log('-----resp:', resp)
+        if (resp.status === 1) {
+          this.$refs.ztoAdvertising.getOpenAdvert()
+        }
+      }
+    },
     async jump(e) {
       const { mustLogin, url, eventId, title } = e
-	  console.log(e)
+      console.log(e)
       if (mustLogin) {
         const res = await this.queryHandleUserAuth()
         if (res) {
@@ -388,30 +435,30 @@ export default {
             wx.reportEvent("index_go_send", {})
           }
           // #endif
-		  if (!uni.getStorageSync('shareUserInfo') && e.key === 'sendCode') {
-				// uni.navigateTo({
-				// 	url: '/pagesPackage/center/page/nickAndPhoto/index'
-			 //  	});
-			 //  	return
-			 uni.getUserProfile({
-			 	desc: '获取用户昵称和头像', // 声明获取用户个人信息后的用途，后续会展示在弹窗中，请谨慎填写
-			 	success: (res) => {
-			 		console.log(res)
-			 		uni.setStorageSync('shareUserInfo', res.userInfo)
-			 		uni.navigateTo({
-			 		  url
-			 		})
-			 	},
-			 	fail: (res) => {
-			 		console.log(res)
-			 	}
-			 })
-		  } else {
-			  uni.navigateTo({
-			    url
-			  })
-		  }
-          
+          if (!uni.getStorageSync('shareUserInfo') && e.key === 'sendCode') {
+            // uni.navigateTo({
+            // 	url: '/pagesPackage/center/page/nickAndPhoto/index'
+            //  	});
+            //  	return
+            uni.getUserProfile({
+              desc: '获取用户昵称和头像', // 声明获取用户个人信息后的用途，后续会展示在弹窗中，请谨慎填写
+              success: (res) => {
+                console.log(res)
+                uni.setStorageSync('shareUserInfo', res.userInfo)
+                uni.navigateTo({
+                  url
+                })
+              },
+              fail: (res) => {
+                console.log(res)
+              }
+            })
+          } else {
+            uni.navigateTo({
+              url
+            })
+          }
+
         }
       }
     },
@@ -1415,6 +1462,20 @@ export default {
     },
     joinMyHintClose() {
       this.isWitch = false
+    },
+    showElectBind() {
+      this.$refs.ztoAdvertising.advertisingClose()
+      this.$refs.ztoElectBind.open()
+    },
+    cancelElectBind() {
+      this.$refs.ztoElectBind.close()
+    },
+    confirmElectBind() {
+      this.$refs.ztoElectBind.close()
+      // 去绑定电子面单页
+      uni.navigateTo({
+        url: `/pagesPackage/center/page/eFaceAccount/eFaceAccount?from=lottery`
+      })
     }
   }
 };

@@ -1,0 +1,90 @@
+@import '@/scss/themeVar.scss';
+
+.advertising{
+	width:100%;
+	height: 100%;
+	position: fixed;
+	left:0;
+	top:0;
+	z-index: 101;
+	.advertising-shandow{
+		width:100%;
+		height: 100%;
+		position: absolute;
+		left:0;
+		top:0;
+		z-index: 1;
+		background: rgba(0,0,0,.5);
+	}
+	.advertising-box{
+		width:600rpx;
+		height: 700rpx;
+		position: absolute;
+		left:50%;
+		top:50%;
+		z-index: 2;
+		margin-left: -290rpx;
+		margin-top: -360rpx;
+		.advertising-close{
+			width:52rpx;
+			height: 52rpx;
+			border-radius: 50%;
+			border:2rpx solid #fff;
+			position: absolute;
+			top:-52rpx;
+			right:0;
+			.line{
+				width:26rpx;
+				height: 3rpx;
+				position: absolute;
+				left:13rpx;
+				top:25rpx;
+				background: #fff;
+				&.x{
+					-webkit-transform:rotate(45deg);
+				}
+				&.y{
+					-webkit-transform:rotate(-45deg);
+				}
+			}
+		}
+		.advertising-img{
+			width:600rpx;
+			height: 600rpx;
+			overflow: hidden;
+			image{
+				width:100%;
+				height: 100%;
+			}
+		}
+		.advertising-hide{
+			width:419rpx;
+      height: 115rpx;
+			position: absolute;
+			left:50%;
+			bottom:0;
+      transform: translateX(-50%);
+			bottom:0;
+      
+      image{
+				width:100%;
+				height: 100%;
+        animation: myBreath 1s linear infinite;
+			}
+		}
+
+    
+	}
+}
+
+@keyframes myBreath {
+  0%{
+      transform: scale(0.88);
+  }
+  50%{
+      transform: scale(100%);
+  }
+  100%{
+      transform: scale(0.88);
+  }
+}

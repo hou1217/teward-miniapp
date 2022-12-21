@@ -1,0 +1,26 @@
+.container {
+  box-sizing: border-box;
+  position: relative;
+  .img-size {
+    display: block;
+    width: 100%;
+    margin: auto;
+  }
+  .lottery{
+    position: absolute;
+    left: 50%;
+    top: 1028rpx;
+    width: 236rpx;
+    height: 83rpx;
+    transform: translateX(-50%);
+    z-index: 1;
+    .lottery-img{
+      width: 236rpx;
+      height: 83rpx;
+    }
+  }
+  .img-block {
+    width: 100%;
+    height: calc(130rpx + env(safe-area-inset-bottom));
+  }
+}

@@ -1,0 +1,132 @@
+<template>
+  <uni-popup ref="dialog"
+             type="center"
+             :mask-click="closeOnClickModal"
+             @change="changeVisibleState">
+    <view class="popup-container"
+          v-if="alertType==='1'">
+      <image class="img"
+             :src="bgImgUrl"
+             :style="[{width:imgWidth+'rpx'},{height:imgHeight+'rpx'}]"
+             v-if="bgImgUrl"></image>
+      <view class="gift"
+            :style="[{width:giftImg.width+'rpx'},{height:giftImg.height+'rpx'}]"
+            v-if="giftImg.img">
+        <image class="gift-img"
+               :src="giftImg.img"></image>
+      </view>
+      <view class="list">
+        <image v-for="(item, index) in btnImgList"
+               class="list-btn"
+               :src="item.img"
+               :style="[{marginLeft: item.left+'rpx'},{width:item.width+'rpx'},{height:item.height+'rpx'}]"
+               :key="index"
+               @click="triggerEvent(item)"></image>
+      </view>
+    </view>
+    <view class="popup-container"
+          v-if="alertType==='2'">
+      <image class="img"
+             :src="bgImgUrl"
+             :style="[{width:imgWidth+'rpx'},{height:imgHeight+'rpx'}]"
+             v-if="bgImgUrl"></image>
+
+      <view class="list bom">
+        <image v-for="(item, index) in btnImgList"
+               class="list-btn"
+               :src="item.img"
+               :style="[{marginLeft: item.left+'rpx'},{width:item.width+'rpx'},{height:item.height+'rpx'}]"
+               :key="index"
+               @click="triggerEvent(item)"></image>
+      </view>
+    </view>
+  </uni-popup>
+</template>
+<script>
+import uniPopup from '@/components/uni-popup/uni-popup';
+export default {
+  components: {
+    uniPopup
+  },
+  props: {
+    // 点击蒙层是否可关闭
+    closeOnClickModal: {
+      type: Boolean,
+      default: false
+    },
+    // 
+    alertType: {
+      type: String,
+      default: '1'
+    },
+    // 图片长度
+    imgWidth: {
+      type: String,
+      default: ''
+    },
+    // 图片高度
+    imgHeight: {
+      type: String,
+      default: ''
+    },
+    bgImgUrl: {
+      type: String,
+      default: ''
+    },
+    gift: {
+      type: Number,
+      default: 0
+    },
+    btnImgList: {
+      type: Array,
+      default: () => []
+    },
+  },
+  computed: {
+    giftImg() {
+      const { gift, giftArr } = this
+      return giftArr[gift]
+    }
+  },
+  data() {
+    return {
+      giftArr: [{
+        width: 290,
+        height: 95,
+        img: 'https://fscdn.zto.com/fs21/M00/CD/B6/CgRRhWOiseWATrB7AAEAiESVhW8131.png'
+      }, {
+        width: 373,
+        height: 73,
+        img: 'https://fscdn.zto.com/fs8/M05/38/E9/CgRUnWOiseWAC_fVAAFE2U_64G4604.png'
+      }, {
+        width: 322,
+        height: 94,
+        img: 'https://fscdn.zto.com/fs21/M00/92/70/CgRRhGOiseWAbQP6AAF3SPrnO9U051.png'
+      }]
+    }
+  },
+  methods: {
+    triggerEvent(btn) {
+      if (btn.event) {
+        this.$emit(btn.event)
+      }
+    },
+    // 打开弹框
+    open() {
+      this.$refs.dialog.open()
+    },
+    // 关闭弹框
+    close() {
+      this.$refs.dialog.close()
+    },
+    changeVisibleState(visibleState) {
+      if (!visibleState) {
+        this.$emit('close')
+      }
+    }
+  }
+}
+</script>
+<style scoped lang="scss">
+@import "./index";
+</style>

@@ -3,7 +3,7 @@ import { dto } from '@/utils/userDto.js'
 import { systemExpresses } from '../service/data'
 const { zcat } = require('./zcat.uni.min.js')
 const CONTENT_TYPE = 'application/x-www-form-urlencoded; charset=UTF-8'
-export const ENV = 'test'
+export const ENV = 'test2'
 const baseUrl = {
   dev: 'https://kdgjxcx.gw-dev.ztosys.com',
   // test: 'https://kdgj2.test.ztosys.com',
@@ -1985,6 +1985,25 @@ export const checkPrintOrderMini = params => {
     '1'
   )
 }
+
+// 活动查询
+export const judgeActivityValidity = params => {
+  return invokeAuthenticate(
+    `${baseUrl}/judgeActivityValidity`,
+    { data: params },
+    '1'
+  )
+}
+
+// 用户面单绑定情况查询接口
+export const querySheetListByScene = params => {
+  return invokeAuthenticate(
+    `${baseUrl}/querySheetListByScene`,
+    { data: params },
+    '1'
+  )
+}
+
 // 小程序订单编辑
 export const editMiniOrder = params => {
   return invokeAuthenticate(

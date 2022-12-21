@@ -562,8 +562,8 @@
           "path": "queryCode/queryCode",
           "style": {
             "navigationBarTitleText": "查件码",
-						"navigationBarBackgroundColor": "#2270FB",
-						"navigationBarTextStyle": "white",
+            "navigationBarBackgroundColor": "#2270FB",
+            "navigationBarTextStyle": "white",
             "enablePullDownRefresh": false
           }
         },
@@ -823,6 +823,20 @@
           "path": "center/page/connectedHelp/connectedHelp",
           "style": {
             "navigationBarTitleText": "连接帮助",
+            "enablePullDownRefresh": false
+          }
+        }
+      ]
+    },
+    {
+      "root": "pagesActivity",
+      "pages": [
+        {
+          "path": "startLottery/index",
+          "style": {
+            "navigationBarBackgroundColor": "#F84B48",
+            "navigationBarTextStyle": "white",
+            "navigationBarTitleText": "",
             "enablePullDownRefresh": false
           }
         }
