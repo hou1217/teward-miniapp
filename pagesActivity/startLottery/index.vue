@@ -34,6 +34,7 @@ import {
 } from '@/utils/service';
 import lotteryAlert from './components/lotteryAlert/lotteryAlert';
 import { commonMixin } from '@/utils/mixins/commonMixin'
+import { debounce } from '@/utils/util'
 export default {
   components: {
     lotteryAlert
@@ -83,14 +84,11 @@ export default {
   computed: {
   },
   methods: {
-    async lottery() {
-      // this.$refs.lotteryAlert.open()
-      // this.$refs.lotteryAlertTwo.open()
+    lottery: debounce(async function () {
       const isLogin = await this.queryHandleUserAuth()
       if (isLogin) {
         startLottery({})
           .then((res) => {
-            console.log('----抽奖:', res)
             if (res.status) {
               const result = res.result ? res.result : {}
               if (result.win) {
@@ -112,7 +110,7 @@ export default {
           })
       }
 
-    },
+    }, 300),
     cancel() {
       this.$refs.lotteryAlert.close()
       this.$refs.lotteryAlertTwo.close()
