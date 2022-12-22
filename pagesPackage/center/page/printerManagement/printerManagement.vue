@@ -98,10 +98,17 @@
       </view>
 
       <!-- 底部按钮区 -->
-      <bottom-printer :isSearch="isSearch"
+	              <view class="btn_bottom_fixed">
+	                  <button @tap.stop.prevent="scanCodeToAddCloudPrinter" data-cloud-Print="1">扫码添加云打印机</button>
+	                  <!-- <button catchtap='startScan'>搜索蓝牙打印机</button> -->
+	                  <button v-if="!isSearch" @tap.stop.prevent="startScan">搜索蓝牙打印机</button>
+	                  <button v-else @tap.stop.prevent="stopBluetoothDevicesDiscovery">停止搜索</button>
+	              </view>
+
+      <!-- <bottom-printer :isSearch="isSearch"
                       @scanCodeToAddCloudPrinter="scanCodeToAddCloudPrinter"
                       @startScan="startScan"
-                      @stopBluetoothDevicesDiscovery="stopBluetoothDevicesDiscovery"></bottom-printer>
+                      @stopBluetoothDevicesDiscovery="stopBluetoothDevicesDiscovery"></bottom-printer> -->
     </view>
 
     <!-- 授权弹窗 -->
@@ -331,6 +338,7 @@ export default {
     },
 
     doSearch: function () {
+		console.log('doSearch=======')
       const that = this; //判断用户微信版本是否支持蓝牙
 
       if (!app.globalData.supportBlue) {
@@ -348,15 +356,17 @@ export default {
           console.log(res)
           if (res.available) {
             scanTimeout = setTimeout(function () {
+				console.log('scanTimeout =============')
               that.stopBluetoothDevicesDiscovery();
 
               if (that.foundDevices.length == 0) {
                 that.showModal('附近没有搜索到打印机，请尝试重启打印机');
               }
-            }, 15000);
+            }, 30000);
             bleUtil.startDiscovery(
               false,
               (devices) => {
+				  console.log('bleUtil.startDiscovery==========', devices)
                 // 停止搜索变量赋值
                 that.setData({
                   foundDevices: devices
@@ -998,6 +1008,43 @@ text {
   font-size: 24rpx;
   color: #999999;
   margin-top: 20rpx;
+}
+.btn_bottom_fixed {
+    position: fixed;
+    bottom: 0;
+	padding-bottom: env(safe-area-inset-bottom);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #fff;
+    border-top: 1px solid #d9d9d9;
+    width: 100%;
+    height: 100rpx;
+}
+
+.btn_bottom_fixed > button {
+    width: 336rpx;
+    height: 80rpx;
+    line-height: 80rpx;
+    border: 0;
+    background-color: none;
+    border-radius: 10rpx;
+    font-size: 32rpx;
+}
+
+.btn_bottom_fixed > button:after {
+    border: none;
+}
+
+.btn_bottom_fixed > button:nth-child(1) {
+    background: #fff;
+    color: #3b95fa;
+    border: 1px solid #3b95fa;
+}
+
+.btn_bottom_fixed > button:nth-child(2) {
+    background-color: #3b95fa;
+    color: #fff;
 }
 
 .instructions {

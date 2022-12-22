@@ -691,7 +691,7 @@ export default {
                                     const ble = new BleUtil();
 
                                     try {
-										if (time) {
+										if (!time) {
 											await ble.print(order, isIOS);
 											printSuccess++;
 										} else {
@@ -707,7 +707,7 @@ export default {
                                 } else {
 
 									try {
-										if (time) {
+										if (!time) {
 											const ble = new BleUtil();
 											// andriodList.push(order);
 											await ble.print([order], isIOS);

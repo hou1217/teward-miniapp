@@ -4,7 +4,7 @@ import { systemExpresses } from '../service/data'
 const { zcat } = require('./zcat.uni.min.js')
 const CONTENT_TYPE = 'application/x-www-form-urlencoded; charset=UTF-8'
 export const ENV = 'test2'
-const baseUrl = {
+export const baseUrl = {
   dev: 'https://kdgjxcx.gw-dev.ztosys.com',
   // test: 'https://kdgj2.test.ztosys.com',
   test: 'https://kdgjxcx.gw-test.ztosys.com',
@@ -52,7 +52,7 @@ export const uploadUrl = {
   dev: 'https://keeper.zto.com',
   pro: 'https://keeper.zto.com',
   test: 'https://ksgj.test.ztosys.com',
-  test2: 'https://keeper.zto.com',
+  test2: 'https://kdgj2.test.ztosys.com',
   mock: 'http://yapi.dev.ztosys.com/mock/2334'
 }[ENV] //广告中心接口域名
 
@@ -144,7 +144,7 @@ function invokeAsync(url, params) {
   })
 }
 
-function invokeAuthenticate(url, params, version) {
+export const invokeAuthenticate = (url, params, version) => {
   const userDto = dto.getUserDto
   params.data['unionid'] = userDto.unionid
   params.method = 'POST'
@@ -2282,6 +2282,46 @@ export const getSecTokenByBX = param => {
 export const addAddressApi = params => {
   return invokeAuthenticate(
     `${baseUrl}/addOrUpdateActivityAddress`,
+    { data: params },
+    '1'
+  )
+}
+// 抽奖状态查询
+export const activityDetailApi = params => {
+  return invokeAuthenticate(
+    `${baseUrl}/activityDetail`,
+    { data: params },
+    '1'
+  )
+}
+// 抽奖助力
+export const lotteryHelpApi = params => {
+  return invokeAuthenticate(
+    `${baseUrl}/lotteryHelp`,
+    { data: params },
+    '1'
+  )
+}
+// 活动有效期判断
+export const judgeActivityValidityApi = params => {
+  return invokeAuthenticate(
+    `${baseUrl}/judgeActivityValidity`,
+    { data: params },
+    '1'
+  )
+}
+// 记录运营活动入口渠道
+export const recordActivitySourceApi = params => {
+  return invokeAuthenticate(
+    `${baseUrl}/recordActivitySource`,
+    { data: params },
+    '1'
+  )
+}
+// 已中奖的礼品详细
+export const giftDetailsApi = params => {
+  return invokeAuthenticate(
+    `${baseUrl}/giftDetails`,
     { data: params },
     '1'
   )

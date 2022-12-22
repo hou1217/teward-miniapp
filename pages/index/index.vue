@@ -3,7 +3,6 @@
         :class="skinFlag==='gray' ? 'fliter-gray' : ''">
     <zto-custom-top :pageName="pageName"
                     :titleBarInfo="titleBarInfo"
-                    :title="null"
                     :titleIcon="titleIcon"
                     backgroundColor="transparent"
                     :backgroundUrl="homeBgUrl"></zto-custom-top>
@@ -188,16 +187,32 @@
                     :btnImgList="btnImgList"
                     @cancel="cancelElectBind"
                     @confirm="confirmElectBind"></zto-elect-bind>
-    <!-- <van-popup :show="true"
-               borderStyle="background-color: transparent; border-radius: 15rpx;">
-      <receiver-info-from></receiver-info-from>
+    <!-- 活动弹窗 -->
+    <van-popup :show="activityVisible"
+               borderStyle="top: 50%;"
+               custom-class="popup"
+               position="center"
+               @touchmove.prevent="touchmove"
+               @close="closeActivityPopup"
+               @click-overlay="closeActivityPopup">
+      <view class="activityPop">
+        <view class="activityClosePopup"
+              @tap="closeActivityPopup">
+          <image style="width: 39rpx; height: 39rpx"
+                 src="https://fscdn.zto.com/fs8/M04/E2/93/CgRRcWOgN5eAQsKwAAAkwL_PMic659.png"></image>
+        </view>
+        <view class="activity-area">
+          <image mode="scaleToFill"
+                 class="activity-image"
+                 src="https://fscdn.zto.com/fs8/M04/EF/58/CgRRcWOhU1aAExc7ABsZiW-Wt0s121.png"></image>
+          <image @tap="goActivity"
+                 mode="scaleToFill"
+                 class="join-image"
+                 src="https://fscdn.zto.com/fs21/M03/53/26/CgRRhGOhU1WAUiLBAAEk53Yn9gY752.png"></image>
+        </view>
+      </view>
     </van-popup>
-    <van-popup :show="false"
-               borderStyle="background-color: transparent; border-radius: 15rpx;">
-      <submit-success @close="" />
-    </van-popup> -->
   </view>
-
 </template>
 
 <script>
@@ -239,8 +254,7 @@ import {
   queryListAdInfo,
   reportAdEvent,
   grayApi,
-  getPropertiesFromApollo,
-  judgeActivityValidity
+  getPropertiesFromApollo
 } from '../../utils/service';
 import {
   BleUtil
@@ -248,7 +262,6 @@ import {
 import {
   tryGoToNewBill
 } from '../../utils/newBill'
-
 const app = getApp();
 const bleUtil = new BleUtil();
 export default {
@@ -258,13 +271,14 @@ export default {
     // ztoCustomTop,
     officialAccount,
     excusive,
-    bannerList,
+    bannerList
   },
   mixins: [
     commonMixin
   ],
   data() {
     return {
+      activityVisible: true,
       pageName: 'home',
       guideStopVisible: false,
       printer: {
@@ -310,23 +324,6 @@ export default {
       skinFlag: '',
       isWitch: true,
       curBanner: 0,
-      bgImgUrl: 'https://fscdn.zto.com/fs21/M03/07/02/CgRRhWOcLrSARgISAAJso7bZ4Bg261.png',
-      btnImgList: [
-        {
-          img: 'https://fscdn.zto.com/fs8/M05/55/7E/CgRfYWOcLrWAZY24AABox7auwAE696.png',
-          width: 175,
-          height: 65,
-          left: 0,
-          event: 'cancel'
-        },
-        {
-          img: 'https://fscdn.zto.com/fs8/M00/55/7E/CgRfYWOcLrWAGt2xAAC-eWvRQWg673.png',
-          width: 294,
-          height: 65,
-          left: 20,
-          event: 'confirm'
-        }
-      ],
       list: [quickList['quickSend'], quickList['inviteOrders'], quickList['sendCode'], quickList['queryOde']],
       excusiveList: [menu['wentijian'], menu['tuihui'], menu['xinxi']],
       normalList: [normal['kuaidiyuan'], normal['genzong'], normal['zhangdan'], normal['chakuaidi'], normal['moban'], normal['tifa']]
@@ -362,8 +359,6 @@ export default {
     this.onLoadClone3389(options);
     const titleBarInfo = app.globalData.store && app.globalData.store.getters && app.globalData.store.getters.set_skin_data && app.globalData.store.getters.set_skin_data.titleBarInfo
     this.titleBarInfo = titleBarInfo && titleBarInfo.totalBarHeight >= 44 ? titleBarInfo : getClientTitleBarInfo()
-
-    this.showAdvertiseModal() // 判断是否显示广告弹框
   },
   /**
    * 生命周期函数--监听页面显示
@@ -398,19 +393,13 @@ export default {
     });
   },
   methods: {
-    /** 判断 显示广告弹框
-     * @param {*}  是否授权
-     */
-    async showAdvertiseModal() {
-      const res = await this.queryHandleUserAuth()
-      if (res) {
-        const judgeActivityReq = {}
-        const resp = await judgeActivityValidity(judgeActivityReq)
-        // console.log('-----resp:', resp)
-        if (resp.status === 1) {
-          this.$refs.ztoAdvertising.getOpenAdvert()
-        }
-      }
+    goActivity() {
+      uni.navigateTo({
+        url: '/pagesPackage/activity/prizeDraw/index'
+      })
+    },
+    closeActivityPopup() {
+      this.activityVisible = false
     },
     async jump(e) {
       const { mustLogin, url, eventId, title } = e
@@ -865,6 +854,14 @@ export default {
           return;
         }
         tryGoToNewBill(true);
+      } else if (item.adInfo[0].title === '商家节活动') {
+        // 如果未登录，提示登录
+        if (!this.handleUserAuth()) {
+          return;
+        }
+        uni.navigateTo({
+          url: '/pagesPackage/activity/prizeDraw/index'
+        })
       }
 
       this.reportAdEvent(item, 'click');
@@ -1454,20 +1451,6 @@ export default {
     },
     joinMyHintClose() {
       this.isWitch = false
-    },
-    showElectBind() {
-      this.$refs.ztoAdvertising.advertisingClose()
-      this.$refs.ztoElectBind.open()
-    },
-    cancelElectBind() {
-      this.$refs.ztoElectBind.close()
-    },
-    confirmElectBind() {
-      this.$refs.ztoElectBind.close()
-      // 去绑定电子面单页
-      uni.navigateTo({
-        url: `/pagesPackage/center/page/eFaceAccount/eFaceAccount?from=lottery`
-      })
     }
   }
 };

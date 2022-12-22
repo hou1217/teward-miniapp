@@ -276,7 +276,7 @@ export default {
 							billInfo: res.result.billInfo || {},
                             orderInfo: orderInfo,
                             goodsInfo: res.result.goodsInfo,
-							orderIncrementList: res.result.orderIncrementList,
+							orderIncrementList: res.result.orderIncrementList || [],
                             subList: {
                                 shopName: res.result.shopName,
                                 staffName: res.result.staffName,

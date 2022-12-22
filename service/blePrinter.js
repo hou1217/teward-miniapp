@@ -97,8 +97,9 @@ const strUnicode2Ansi = async (asContents) => {
 
     var len1 = asContents.length;
     var temp = '';
-
+	console.log('len1', len1)
     for (var i = 0; i < len1; i++) {
+		console.log('i=============', i)
         var varasc = asContents.charCodeAt(i);
         if (varasc < 0) varasc += 65536;
         if (varasc > 127) varasc = await UnicodeToAnsi(varasc);
@@ -112,7 +113,6 @@ const strUnicode2Ansi = async (asContents) => {
             temp += String.fromCharCode(varasc);
         }
     }
-
     return temp;
 }; // 将Ansi编码的字符串，转换成Unicode编码的字符串
 
@@ -365,7 +365,6 @@ class BleUtil {
         const deviceFoundCallback = (res) => {
             let printers = [];
             const devices = res.devices;
-			console.log('devices', devices)
             devices.forEach(async function (device) {
                 const name = device.name;
                 if (name != undefined && name.length > 0) {
@@ -397,7 +396,6 @@ class BleUtil {
                     }
                 }
             });
-			console.log('printers', printers)
             if (printers.length > 0) {
                 app.globalData.foundPrinters.push(...printers);
                 const foundPrinters = app.globalData.foundPrinters;
@@ -425,9 +423,18 @@ class BleUtil {
                 }
             }
         }; // 先关闭适配器
+		let isIOS = false;
 
-        await this.bleWrapper.closeBluetoothAdapter(); // 初始化蓝牙模块
-
+		if (app.globalData.userSystem.indexOf('IOS') >= 0) {
+		    isIOS = true;
+		}
+		if (!isIOS) {
+			await this.bleWrapper.closeBluetoothAdapter();
+			console.log('closeBluetoothAdapter end=======')
+		}
+		// await this.bleWrapper.closeBluetoothAdapter();
+		// console.log('closeBluetoothAdapter end=======')
+        // 初始化蓝牙模块
         await this.bleWrapper
             .openBluetoothAdapter()
             .then(async (res) => {
@@ -458,7 +465,6 @@ class BleUtil {
             success: function (res) {
                 let printers = [];
                 const devices = res.devices;
-				console.log('devices', devices)
                 devices.forEach(function (device) {
                     const name = device.name;
 
@@ -475,7 +481,6 @@ class BleUtil {
                         }
                     }
                 });
-				console.log('printers', printers)
                 if (deviceFoundCallback) {
                     deviceFoundCallback(printers);
                 }
@@ -640,8 +645,8 @@ class BleUtil {
         // 如果是蓝牙打印机，并且已经连接了蓝牙打印机，则关闭蓝牙连接
         const userLastPrinter =app.globalData.store.getters.userLastPrinter;
         const connectedPrinter =app.globalData.store.getters.connectedPrinter;
-
         if (userLastPrinter && userLastPrinter.flag == 0 && connectedPrinter) {
+			console.log('closeBLEConnection')
             try {
                 await this.bleWrapper.closeBLEConnection(connectedPrinter.deviceId);
 
@@ -949,22 +954,22 @@ class BleUtil {
             console.log('orderList', orderList);
             const me = this;
             var instructOrders = [];
-    
+
             for (var i = 0; i < orderList.length; i++) {
                 let order = orderList[i]; // let instructs = this.createCPCLString(order)
-    
+
                 let instructs = order.cpcl;
                 let instructStr = await strUnicode2Ansi(instructs);
                 console.log('instructStr', instructStr.length);
-    
+
                 while (instructStr.length > 20) {
                     instructOrders.push(instructStr.substr(0, 20));
                     instructStr = instructStr.substring(20, instructStr.length);
                 }
-    
+
                 instructOrders.push(instructStr);
             }
-    
+
             console.log('instructOrders', instructOrders.length);
             return instructOrders.map((instructSet, index) => {
                 const result = encode64(instructSet);
@@ -979,6 +984,7 @@ class BleUtil {
 
         let strCPCL = order.cpcl;
         let strAnsi = await strUnicode2Ansi(strCPCL);
+		console.log('strAnsi=======', strAnsi)
         let strResult = encode64(strAnsi);
         console.log('strResult', strResult);
 
