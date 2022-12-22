@@ -375,6 +375,15 @@
 				    "navigationBarTitleText": "实名认证"
 				  }
 				},
+				{
+				  "path": "realNameAuth/openCamera",
+				  "style": {
+						"navigationBarBackgroundColor": "#fff",
+						"navigationBarTextStyle": "black",
+				    "enablePullDownRefresh": false,
+				    "navigationBarTitleText": "拍摄"
+				  }
+				},
         {
           "path": "sendBack/index",
           "style": {

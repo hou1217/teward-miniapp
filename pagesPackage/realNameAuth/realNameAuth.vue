@@ -81,7 +81,6 @@
 				</view>
 			</view>
 			<view class="submit-btn" @tap="onSubmit">提 交</view>
-			<view class=""></view>
 		</view>
 		<!-- 省-市-区选择弹框 -->
 		<region ref="regionRef" :region-txt="regionText" @confirmDate="confirmRegion" @cancel="cancelRegion"></region>
@@ -98,8 +97,8 @@
 		    </view>
 		</van-popup>
 		
-		<UploadDemo @onChooseImage="onChooseImage" :showUp="showUp" :imageKey="imageKey"/>
-		<RealNameDialog />
+		<UploadDemo @onChooseImage="onChooseImage" :showUp.sync="showUp" :imageKey="imageKey"/>
+		<RealNameDialog v-if="isLoading"/>
 	</view>
 </template>
 
@@ -185,6 +184,7 @@
 				
 				showUp: false,// 打开上传图片的示例
 				imageKey: undefined, // 图片的类型
+				isLoading: true,// 是否登录了
 			}
 		},
 		computed: {
@@ -486,7 +486,10 @@
 		onLoad(options){
 			if(options?.shareCode) this.shareCode = options.shareCode
 			if(this.handleUserAuth()){
+				this.isLoading = true
 				this.getQueryCertificationInfo()
+			} else {
+				this.isLoading = false
 			}
 		},
 		onShow(){},
@@ -672,10 +675,25 @@
 				this.showUp = true
 				this.imageKey = key
 			},
-			onChooseImage(key,type) {
+			onChooseImage(key) {
 				console.log('key',key)
-				console.log('type',type)
-				const sourceType = [type]
+				const that = this
+				uni.chooseImage({
+				  // 限制上传图片张数
+					count:1,
+					sourceType: ['album'],
+					// 成功之后的回调函数
+					success:res=> {
+						const imgUrl = res.tempFilePaths[0]
+						that.upLoadImage(key,imgUrl)
+					}
+				})
+	
+			},
+			upLoadImage(key,imgUrl){
+				uni.showLoading({
+					title: '上传中'
+				})
 				const that = this
 				let url = `${uploadUrl}/certificate/parseBusinessLicense`
 				if(key === 'frontUrl') {
@@ -689,79 +707,65 @@
 				if (ENV === 'test2') {
 				  header['x-dubbo-tag'] = 'fat2'
 				}
-				uni.chooseImage({
-				  // 限制上传图片张数
-					count:1,
-					sourceType: sourceType,
-					// 成功之后的回调函数
-					success:res=> {
-						const imgUrl = res.tempFilePaths[0]
-						uni.showLoading({
-							title: '上传中'
-						})
-						uni.uploadFile({
-						    url: url,
-						    filePath: imgUrl,
-						    name: 'file',
-								header: header,
-						    formData: {
-						        appkey: 'yddProduct',
-						        time: new Date().getTime()
-						    },
-						    success: function (res) {
-									console.log('res',res)
-									const {status, result, message} = JSON.parse(res.data)
-						        if (status) {
-						            that.formModel[key] = imgUrl
-												if(key === 'frontUrl') {
-													const {qualificationIDCard, qualificationName} = result
-													that.formModel['certNo'] = qualificationIDCard
-													that.formModel['name'] = qualificationName
-												} else if (key === 'reverseUrl') {
-													const {qualificationValidBegin, qualificationValidEnd} = result
-													that.formModel['validStart'] = qualificationValidBegin
-													that.formModel['validEnd'] = qualificationValidEnd
-												} else {
-													const {qualificationAddress,qualificationBusinessName,qualificationCreditCode,qualificationName,qualificationValidBegin, qualificationValidEnd} = result
-													that.formModel['address'] = qualificationAddress
-													that.formModel['companyName'] = qualificationBusinessName
-													that.formModel['creditCode'] = qualificationCreditCode
-													that.formModel['name'] = qualificationName
-													that.formModel['certValidStart'] = qualificationValidBegin
-													that.formModel['certValidEnd'] = qualificationValidEnd
-													that.formModel['cervalidDate'] = `${qualificationValidBegin} 至 ${qualificationValidEnd}`
-													
-												}
-						        } else {
-						            uni.showModal({
-						                title: '图片解析失败',
-						                content: message,
-						                showCancel: false,
-						                confirmText: '确定',
-						                cancelColor: '#333333',
-						                confirmColor: '#0659EE'
-						            });
-						        }
-						    },
-						    fail: function (res) {
-						        uni.showModal({
-						            title: '图片解析失败',
-						            content: '图片解析失败,请稍后重试',
-						            showCancel: false,
-						            confirmText: '确定',
-						            cancelColor: '#333333',
-						            confirmColor: '#0659EE'
-						        });
-						    },
-						    complete: function (res) {
-						       uni.hideLoading()
-									 that.showUp = false
-						    }
-						})
-						
-					}
+				uni.uploadFile({
+				    url: url,
+				    filePath: imgUrl,
+				    name: 'file',
+						header: header,
+				    formData: {
+				        appkey: 'yddProduct',
+				        time: new Date().getTime()
+				    },
+				    success: function (res) {
+							console.log('res',res)
+							const {status, result, message} = JSON.parse(res.data)
+				        if (status) {
+				            that.formModel[key] = imgUrl
+										if(key === 'frontUrl') {
+											const {qualificationIDCard, qualificationName} = result
+											that.formModel['certNo'] = qualificationIDCard
+											that.formModel['name'] = qualificationName
+										} else if (key === 'reverseUrl') {
+											const {qualificationValidBegin, qualificationValidEnd} = result
+											that.formModel['validStart'] = qualificationValidBegin
+											that.formModel['validEnd'] = qualificationValidEnd
+										} else {
+											const {qualificationAddress,qualificationBusinessName,qualificationCreditCode,qualificationName,qualificationValidBegin, qualificationValidEnd} = result
+											that.formModel['address'] = qualificationAddress
+											that.formModel['companyName'] = qualificationBusinessName
+											that.formModel['creditCode'] = qualificationCreditCode
+											that.formModel['name'] = qualificationName
+											that.formModel['certValidStart'] = qualificationValidBegin
+											that.formModel['certValidEnd'] = qualificationValidEnd
+											that.formModel['cervalidDate'] = `${qualificationValidBegin} 至 ${qualificationValidEnd}`
+											
+										}
+				        } else {
+				            uni.showModal({
+				                title: '图片解析失败',
+				                content: message,
+				                showCancel: false,
+				                confirmText: '确定',
+				                cancelColor: '#333333',
+				                confirmColor: '#0659EE'
+				            });
+				        }
+				    },
+				    fail: function (res) {
+				        uni.showModal({
+				            title: '图片解析失败',
+				            content: '图片解析失败,请稍后重试',
+				            showCancel: false,
+				            confirmText: '确定',
+				            cancelColor: '#333333',
+				            confirmColor: '#0659EE'
+				        });
+				    },
+				    complete: function (res) {
+				       uni.hideLoading()
+							 that.showUp = false
+				    }
 				})
-	
 			},
 			
 			/**

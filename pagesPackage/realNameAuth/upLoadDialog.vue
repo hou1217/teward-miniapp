@@ -26,8 +26,8 @@
 				<image class="realicons" style="width: 496rpx;" src="https://fscdn.zto.com/fs8/M02/B6/9A/CgRfYWOjzT6AFTmMAA5R91z73BA936.png" mode="widthFix"></image>
 			</view>
 			<view class="btnwraps">
-				<view class="btnssaup" @tap="onUpLoad('album')">照片上传</view>
-				<view class="btnssa" @tap="onUpLoad('camera')">开始拍摄</view>
+				<view class="btnssaup" @tap="onUpLoad()">照片上传</view>
+				<view class="btnssa" @tap="onPoto()">开始拍摄</view>
 			</view>
 		</view>
 	</view>
@@ -52,6 +52,7 @@
 		},
 		watch: {
 			showUp(val){
+				console.log('val',val)
 				this.isShowUp = val
 			}
 		},
@@ -59,10 +60,16 @@
 		},
 		methods:{
 			onUpLoad(type){
-				this.$emit('onChooseImage',this.imageKey,type)
+				this.$emit('onChooseImage',this.imageKey)
+			},
+			onPoto(){
+				uni.navigateTo({
+					url: `/pagesPackage/realNameAuth/openCamera?imageKey=${this.imageKey}`
+				})
 			},
 			onClosedDemo(){
 				this.isShowUp = false
+				this.$emit("update:showUp", false)
 			}
 		}
 	}
