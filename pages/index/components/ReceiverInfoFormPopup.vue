@@ -87,7 +87,7 @@
 						status,
 						message: title
 					} = res ?? {}
-					if (!status) {
+					if (status) {
 						this.close()
 						this.$emit('success')
 					} else {
