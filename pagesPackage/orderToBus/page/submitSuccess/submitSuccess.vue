@@ -22,7 +22,11 @@
 </template>
 
 <script>
+import ztoScanCode from '../../../../components/zto-scan-code/zto-scan-code';
 export default {
+  components: {
+    ztoScanCode
+  },
   data() {
     return {
       successimage: 'https://fscdn.zto.com/fs8/M00/AE/4E/CgRfYWONpFuAN1hYAAEzpw0p7hk313.png',

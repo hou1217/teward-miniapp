@@ -85,6 +85,7 @@ import dayjs from 'dayjs'
 import MescrollUni from "@/uni_modules/mescroll-uni/components/mescroll-uni/mescroll-uni.vue";
 const app = getApp()
 import vanPopup from '../../components/popup/index';
+import ztoListEmpty from '../../components/zto-list-empty/zto-list-empty';
 import inviteOrderItem from './components/inviteOrderItem/inviteOrderItem'
 import { debounce } from '@/utils/util'
 import { bbkOrderList, sendCodeOrderList } from '@/utils/service';
@@ -94,7 +95,8 @@ export default {
   components: {
     MescrollUni,
     vanPopup,
-    inviteOrderItem
+    inviteOrderItem,
+    ztoListEmpty
   },
   mixins: [
     commonMixin

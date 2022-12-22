@@ -318,12 +318,12 @@
     "wx7ddec43d9d27276a"
   ],
   "sitemapLocation": "sitemap.json",
-  "easycom": {
-    "autoscan": false,
-    "custom": {
-      "zto-(.*)": "@/components/zto-$1/zto-$1.vue"
-    }
-  },
+  // "easycom": {
+  //   "autoscan": false,
+  //   "custom": {
+  //     "zto-(.*)": "@/components/zto-$1/zto-$1.vue"
+  //   }
+  // },
   "globalStyle": {
     "backgroundTextStyle": "dark",
     "navigationBarBackgroundColor": "#3b95fa",
@@ -359,13 +359,13 @@
             "enablePullDownRefresh": false
           }
         },
-				{
-				  "path": "realNameAuth/goodsType",
-				  "style": {
-				    "navigationBarTitleText": "选择类型",
-				    "enablePullDownRefresh": false
-				  }
-				},
+        {
+          "path": "realNameAuth/goodsType",
+          "style": {
+            "navigationBarTitleText": "选择类型",
+            "enablePullDownRefresh": false
+          }
+        },
         {
           "path": "sendBack/index",
           "style": {

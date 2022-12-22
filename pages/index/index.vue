@@ -220,7 +220,10 @@ import funcItemGroup from '../components/funcItemGroup/index';
 import vanPopup from '../../components/popup/index';
 import excusive from '../../components/excusive/excusive';
 import bannerList from './components/bannerList/bannerList';
-// import ztoCustomTop from '../../components/zto-custom-top/zto-custom-top';
+import ztoCustomTop from '../../components/zto-custom-top/zto-custom-top';
+import ztoAdvertising from '../../components/zto-advertising/zto-advertising';
+import ztoDoubble from '../../components/zto-doubble/zto-doubble';
+import ztoElectBind from '../../components/zto-elect-bind/zto-elect-bind';
 import officialAccount from '../../components/official-accounts/official-accounts';
 import { getClientTitleBarInfo } from '@/config/defaultSkin'
 import { commonMixin } from '@/utils/mixins/commonMixin'
@@ -266,9 +269,12 @@ const app = getApp();
 const bleUtil = new BleUtil();
 export default {
   components: {
+    ztoCustomTop,
+    ztoAdvertising,
+    ztoDoubble,
+    ztoElectBind,
     funcItemGroup,
     vanPopup,
-    // ztoCustomTop,
     officialAccount,
     excusive,
     bannerList
