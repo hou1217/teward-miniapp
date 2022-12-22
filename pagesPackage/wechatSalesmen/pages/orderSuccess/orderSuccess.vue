@@ -30,6 +30,7 @@
 </template>
 
 <script>
+import ztoScanCode from '../../../../components/zto-scan-code/zto-scan-code';
 import { formatDate } from '../../../../utils/util.js';
 import {
   searchShevles,
@@ -37,6 +38,9 @@ import {
 } from '@/utils/service'
 const app = getApp()
 export default {
+  components: {
+    ztoScanCode
+  },
   data() {
     return {
       orderLines: [],

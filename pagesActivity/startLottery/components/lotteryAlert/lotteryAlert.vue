@@ -11,9 +11,9 @@
              v-if="bgImgUrl"></image>
       <view class="gift"
             :style="[{width:giftImg.width+'rpx'},{height:giftImg.height+'rpx'}]"
-            v-if="giftImg.img">
+            v-if="awardImgUrl">
         <image class="gift-img"
-               :src="giftImg.img"></image>
+               :src="awardImgUrl"></image>
       </view>
       <view class="list">
         <image v-for="(item, index) in btnImgList"
@@ -59,6 +59,10 @@ export default {
       type: String,
       default: '1'
     },
+    awardImgUrl: {
+      type: String,
+      default: ''
+    },
     // 图片长度
     imgWidth: {
       type: String,
@@ -74,8 +78,8 @@ export default {
       default: ''
     },
     gift: {
-      type: Number,
-      default: 0
+      type: String,
+      default: '鼠标套装'
     },
     btnImgList: {
       type: Array,
@@ -85,7 +89,9 @@ export default {
   computed: {
     giftImg() {
       const { gift, giftArr } = this
-      return giftArr[gift]
+      const obj = giftArr.filter(item => item.gift === gift)
+      console.log('---obj:', obj)
+      return obj[0]
     }
   },
   data() {
@@ -93,14 +99,17 @@ export default {
       giftArr: [{
         width: 290,
         height: 95,
+        gift: '打印机',
         img: 'https://fscdn.zto.com/fs21/M00/CD/B6/CgRRhWOiseWATrB7AAEAiESVhW8131.png'
       }, {
         width: 373,
         height: 73,
+        gift: '鼠标套装',
         img: 'https://fscdn.zto.com/fs8/M05/38/E9/CgRUnWOiseWAC_fVAAFE2U_64G4604.png'
       }, {
         width: 322,
         height: 94,
+        gift: '卡车玩偶',
         img: 'https://fscdn.zto.com/fs21/M00/92/70/CgRRhGOiseWAbQP6AAF3SPrnO9U051.png'
       }]
     }

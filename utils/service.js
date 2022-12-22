@@ -430,7 +430,17 @@ export const getProblemOrders = params => {
     { data: params },
     '1'
   )
-} //查询公众号关注状态
+}
+// 
+export const startLottery = params => {
+  return invokeAuthenticate(
+    `${baseUrl}/startLottery`,
+    { data: params },
+    '1'
+  )
+}
+
+//查询公众号关注状态
 
 export const getWeChatUserInfo = params => {
   return invokeAuthenticate(
