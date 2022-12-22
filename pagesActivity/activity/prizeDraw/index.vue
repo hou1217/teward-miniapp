@@ -9,15 +9,15 @@
 					<image mode="scaleToFill" :src="photoList && photoList.length >= 3 ? photoList[2] : 'https://fscdn.zto.com/fs21/M00/B6/08/CgRRhGObzkqAGG_5AAARs-oGTnY629.png'" class="photo"></image>
 				</view>
 				<view class="operation">
-					<button class="invite-btn" v-if="!isLogin || !hasEface">
-						<image mode="scaleToFill" v-if="activityDetail === 1" src="https://fscdn.zto.com/fs21/M02/F1/4E/CgRRhWObzkqAJPrZAABfSkZfR6U020.png" class="operationBtn"></image>
+					<button class="invite-btn" @tap="onCheckStatus" v-if="!isLogin || !hasEface">
+						<image mode="scaleToFill" src="https://fscdn.zto.com/fs21/M02/F1/4E/CgRRhWObzkqAJPrZAABfSkZfR6U020.png" class="operationBtn"></image>
 					</button>
 					<button class="invite-btn" open-type="share" v-else-if="isLogin && hasEface && activityDetail === 1">
 						<image mode="scaleToFill" v-if="activityDetail === 1" src="https://fscdn.zto.com/fs21/M02/F1/4E/CgRRhWObzkqAJPrZAABfSkZfR6U020.png" class="operationBtn"></image>
 					</button>
 					<button class="invite-btn" v-else>
-						<image mode="scaleToFill" v-if="activityDetail === 2" src="https://fscdn.zto.com/fs8/M03/83/FB/CgRRcWObzkqAYGzWAABNW4251jY661.png" class="operationBtn"></image>
-						<image mode="scaleToFill" v-else-if="activityDetail === 3" src="https://fscdn.zto.com/fs21/M02/F1/4E/CgRRhWObzkqAHqxBAABLwANIci0592.png" class="operationBtn"></image>
+						<image mode="scaleToFill" @tap="goPrize" v-if="activityDetail === 2" src="https://fscdn.zto.com/fs8/M03/83/FB/CgRRcWObzkqAYGzWAABNW4251jY661.png" class="operationBtn"></image>
+						<image mode="scaleToFill" v-if="activityDetail === 3" src="https://fscdn.zto.com/fs21/M02/F1/4E/CgRRhWObzkqAHqxBAABLwANIci0592.png" class="operationBtn"></image>
 					</button>
 					
 				</view>
@@ -79,21 +79,66 @@
 			</view>
 		  </view>
 		</van-popup>
+		<lottery-alert ref="lotteryAlert"
+		               imgWidth="561"
+		               imgHeight="740"
+		               :gift="gift"
+		               alertType="1"
+		               :bgImgUrl="bgImgUrl"
+		               :btnImgList="btnImgList"
+		               @cancel="cancel"
+		               @addReceive="addReceive"></lottery-alert>
+		<lottery-alert ref="lotteryAlertTwo"
+		               imgWidth="643"
+		               imgHeight="600"
+		               alertType="2"
+		               :bgImgUrl="bgImgUrlTwo"
+		               :btnImgList="btnImgListTwo"
+		               @cancel="cancel"></lottery-alert>
+		<receiver-info-from-popup :visible.sync="v" @success="successV = true" />
 	</view>
 </template>
 
 <script>
+import lotteryAlert from '../../startLottery/components/lotteryAlert/lotteryAlert';
 import vanPopup from '../../../components/popup/index';
 import { reject } from '../../../libs/promise';
-import { wxGetUserInfo, login, miniappLogin, wxLogin, activityDetailApi, lotteryHelpApi, judgeActivityValidityApi, recordActivitySourceApi, giftDetailsApi } from '../../../utils/service';
+import { wxGetUserInfo, login, miniappLogin, wxLogin, activityDetailApi, lotteryHelpApi, judgeActivityValidityApi, recordActivitySourceApi, giftDetailsApi, querySheetListBySceneApi } from '../../../utils/service';
 
 const app = getApp();
 export default {
     components: {
-        vanPopup
+        vanPopup,
+		lotteryAlert
     },
     data() {
         return {
+			bgImgUrl: 'https://fscdn.zto.com/fs21/M03/CD/EC/CgRRhWOiwXKAHBoeAAOBQoYLHBU752.png',
+			bgImgUrlTwo: 'https://fscdn.zto.com/fs21/M00/CE/2F/CgRRhWOi0x-ABjaNAAGiTen-OaI409.png',
+			gift: 0,
+			btnImgList: [
+			  {
+			    img: 'https://fscdn.zto.com/fs8/M04/B5/7F/CgRfYWOihgmALtV-AACGSTv9rgE618.png',
+			    width: 191,
+			    height: 68,
+			    left: 0,
+			    event: 'cancel'
+			  },
+			  {
+			    img: 'https://fscdn.zto.com/fs21/M00/8A/6F/CgRRhGOihgmAO7knAACz336Qz-k325.png',
+			    width: 236,
+			    height: 68,
+			    left: 27,
+			    event: 'addReceive'
+			  }
+			],
+			btnImgListTwo: [{
+			  img: 'https://fscdn.zto.com/fs8/M00/B5/F2/CgRfYWOi0waAThoeAAAYnHYF0jo676.png',
+			  width: 292,
+			  height: 68,
+			  left: 0,
+			  event: 'cancel'
+			}],
 			sharePersonalCode: '',
 			shareFrom: '',
 			efaceVisible: false,
@@ -154,7 +199,7 @@ export default {
 			  // }
 		    })
 	  let url = '';
-	  url = '/pagesPackage/activity/prizeDraw/index?mobile=' + app.globalData.store.getters.mobile + '&from=WX'
+	  url = '/pagesActivity/activity/prizeDraw/index?mobile=' + app.globalData.store.getters.mobile + '&from=WX'
 	  console.log('url==============', url)
 	  return {
 	    title: '快递管家商家节，免费抽大奖',
@@ -167,12 +212,35 @@ export default {
 	  };
 	},
     methods: {
+		lottery() {
+		  // this.$refs.lotteryAlert.open()
+		  
+		
+		},
+		cancel() {
+		  // this.$refs.lotteryAlert.close()
+		  this.$refs.lotteryAlertTwo.close()
+		  this.$refs.lotteryAlert.close()
+		},
+		addReceive() {
+		
+		},
+		goPrize() {
+			uni.navigateTo({
+				url: '/pagesActivity/startLottery/index'
+			})
+		},
 		getMyPrize() {
 			giftDetailsApi({
 				channel: this.shareFrom || 'WX'
 			}).then(res => {
 				if (res.status) {
 					this.prizeInfo = res.result
+					if(res.result) {
+						this.$refs.lotteryAlertTwo.open()
+					} else {
+						this.$refs.lotteryAlertTwo.open()
+					}
 				} else {
 					uni.showToast({
 					  title: res.message,
@@ -245,6 +313,8 @@ export default {
 			activityDetailApi({}).then(res => {
 				if (res.status) {
 					this.activityDetail = res.result.lotteryStatus
+					console.log('this.activityDetail', this.activityDetail)
+					this.photoList = res.result.helperPhoto || []
 				}
 			})
 		},
@@ -263,8 +333,16 @@ export default {
 				});
 			})
 		},
+		async onCheckStatus() {
+			this.isLogin = await this.handleUserAuth()
+			console.log('isLogin', this.isLogin)
+			if (!this.isLogin) return false
+			await this.recordActivitySource()
+			await this.judgeActivityValidity()
+			await this.checkEface()
+		},
 		async onShowMethod() {
-			await this.checkActivityTime()
+			
 			this.isLogin = await this.handleUserAuth()
 			console.log('isLogin', this.isLogin)
 			if (!this.isLogin) return false
@@ -278,6 +356,7 @@ export default {
 			} else {
 				await this.checkEface()
 			}
+			await this.checkActivityDetail()
 		},
 		async checkActivityTime() {
 			const res = await wxGetUserInfo({})
@@ -287,12 +366,31 @@ export default {
 		bindEface() {
 			this.efaceVisible = false
 			uni.navigateTo({
-				url: '/pagesPackage/center/page/eFaceAccount/eFaceAccount'
+				url: '/pagesPackage/center/page/eFace/eFace?source=6'
 			})
 		},
 		// 检查电子面单
 		checkEface() {
 			console.log('checkEface==============')
+			querySheetListBySceneApi({
+				scene: 'OPERATE_THE_ACTIVITY'
+			}).then(res => {
+				if (res.status) {
+					if (res.result && res.result.length > 0) {
+						this.hasEface = true
+					} else {
+						this.hasEface = false
+					}
+					
+				} else {
+					this.hasEface = false
+					uni.showToast({
+					  title: res.message,
+					  icon: 'none',
+					  mask: true
+					});
+				}
+			})
 			// this.efaceVisible = true
 		},
 		closeEfacePopup() {

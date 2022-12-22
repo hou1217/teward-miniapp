@@ -126,7 +126,8 @@ export default {
 				interSecrest: '',
 				companyId: '',
 				siteCode: '',
-				orderType: 1
+				orderType: 1,
+				source: ''
 			},
 
             oldList: {
@@ -142,7 +143,8 @@ export default {
             siteName: '',
             siteCode: '',
             value: '',
-			companyIndex: null
+			companyIndex: null,
+			source: ''
         };
     }
     /**
@@ -153,7 +155,7 @@ export default {
             title: '新增电子面单账号'
         });
         console.log(options);
-
+		this.source = options.source || ''
         if (options.eList) {
             var eList = JSON.parse(options.eList);
 			const index = this.companyList.findIndex(item => item.expressNo === eList.expressCode)
@@ -243,6 +245,7 @@ export default {
 			if (list.expressNo === 'SF') {
 				this.form.interSecrest = list.companyId
 			}
+			this.form.source = this.source
             // if (list.expressName !== '顺丰' && !list.companyId) {
             //     showToast('请输入电子面单账号', this.circle);
             //     return;

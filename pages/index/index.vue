@@ -401,7 +401,7 @@ export default {
   methods: {
     goActivity() {
       uni.navigateTo({
-        url: '/pagesPackage/activity/prizeDraw/index'
+        url: '/pagesActivity/activity/prizeDraw/index'
       })
     },
     closeActivityPopup() {

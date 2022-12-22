@@ -318,12 +318,6 @@
     "wx7ddec43d9d27276a"
   ],
   "sitemapLocation": "sitemap.json",
-  // "easycom": {
-  //   "autoscan": false,
-  //   "custom": {
-  //     "zto-(.*)": "@/components/zto-$1/zto-$1.vue"
-  //   }
-  // },
   "globalStyle": {
     "backgroundTextStyle": "dark",
     "navigationBarBackgroundColor": "#3b95fa",
@@ -861,6 +855,15 @@
     {
       "root": "pagesActivity",
       "pages": [
+        {
+          "path": "activity/prizeDraw/index",
+          "style": {
+            "navigationBarBackgroundColor": "#F84B48",
+            "navigationBarTextStyle": "white",
+            "navigationBarTitleText": "免费抽大奖",
+            "enablePullDownRefresh": true
+          }
+        },
         {
           "path": "startLottery/index",
           "style": {

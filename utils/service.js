@@ -431,7 +431,7 @@ export const getProblemOrders = params => {
     '1'
   )
 }
-// 
+//
 export const startLottery = params => {
   return invokeAuthenticate(
     `${baseUrl}/startLottery`,
@@ -2334,5 +2334,13 @@ export const giftDetailsApi = params => {
     `${baseUrl}/giftDetails`,
     { data: params },
     '1'
+  )
+}
+// querySheetListByScene
+export const querySheetListBySceneApi = params => {
+  return invokeAuthenticate(
+      `${baseUrl}/querySheetListByScene`,
+      { data: params },
+      '1'
   )
 }
