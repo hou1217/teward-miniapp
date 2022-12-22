@@ -82,6 +82,7 @@
 
 <script>
 import dayjs from 'dayjs'
+import MescrollUni from "@/uni_modules/mescroll-uni/components/mescroll-uni/mescroll-uni.vue";
 const app = getApp()
 import vanPopup from '../../components/popup/index';
 import inviteOrderItem from './components/inviteOrderItem/inviteOrderItem'
@@ -91,6 +92,7 @@ import { commonMixin } from '@/utils/mixins/commonMixin'
 
 export default {
   components: {
+    MescrollUni,
     vanPopup,
     inviteOrderItem
   },
@@ -209,9 +211,9 @@ export default {
     // eslint-disable-next-line space-before-function-paren
     handleClick: debounce(function (cIndex) {
       this.$nextTick(() => {
-        this.mescroll.scrollTo(0)
+        this.mescroll && this.mescroll.scrollTo(0)
         this.currentIndex = cIndex
-        this.mescroll.triggerDownScroll()
+        this.mescroll && this.mescroll.triggerDownScroll()
         // 这一块这么写原因是  首次进入页面的时候 在onshow里 我们调用  titleClick 方法
         // 首次我们是需要调用 俩个接口的 来渲染 tab 上的数值
         // 所以这里 这么写防止 进入邀请我的 调用两次同样接口

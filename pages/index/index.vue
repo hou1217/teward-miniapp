@@ -188,14 +188,14 @@
                     :btnImgList="btnImgList"
                     @cancel="cancelElectBind"
                     @confirm="confirmElectBind"></zto-elect-bind>
-    <van-popup :show="true"
+    <!-- <van-popup :show="true"
                borderStyle="background-color: transparent; border-radius: 15rpx;">
       <receiver-info-from></receiver-info-from>
     </van-popup>
     <van-popup :show="false"
                borderStyle="background-color: transparent; border-radius: 15rpx;">
       <submit-success @close="" />
-    </van-popup>
+    </van-popup> -->
   </view>
 
 </template>
