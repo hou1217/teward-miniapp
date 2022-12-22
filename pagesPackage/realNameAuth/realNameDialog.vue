@@ -1,0 +1,98 @@
+<template>
+	<view class="realnametywrap" v-if="isShowUp">
+		<view class="realnameDemoinner">
+			<view class="realclosed" @tap="onClosedDemo">X</view>
+			<view class="idcardwrap">
+				<view class="realtips" style="margin-top: 20rpx;">
+					<view class="tipone">亲爱的用户：</view>
+					<view class="tipone">合作网点XXXX邀请您进行电子面单信息填写，用于电子面单相关服务开通，请您配合完成信息登记。根据国家邮政局《寄件渠道“三个100%”》的要求，请您配合完成实名登记。中通快递已通过公安部三级登保认证，将依法保护您的隐私与信息安全。</view>
+				</view>
+			</view>
+			<view class="btnwraps">
+				<view class="btnssa" @tap="onClosedDemo">立即认证</view>
+			</view>
+		</view>
+	</view>
+</template>
+
+<script>
+	export default {
+		data () {
+			return {
+				isShowUp: true
+			}
+		},
+		onLoad(){},
+		methods:{
+			onClosedDemo(){
+				this.isShowUp = false
+			}
+		}
+	}
+</script>
+
+<style lang="scss">
+.realnametywrap{
+	position: fixed;
+	top: 0;
+	left: 0;
+	width: 100%;
+	height: 100%;
+	background: rgba(0, 0, 0, 1);
+	z-index: 999;
+	.realnameDemoinner{
+		position: absolute;
+		bottom: 0;
+		left: 0;
+		width: 100%;
+		background: #ffffff;
+		border-radius: 24rpx 24rpx 0 0;
+		overflow: hidden;
+		padding: 56rpx 30rpx 70rpx;
+		box-sizing: border-box;
+		.realclosed{
+			position: absolute;
+			top: 20rpx;
+			right: 20rpx;
+			width: 56rpx;
+			height: 56rpx;
+			line-height: 56rpx;
+			text-align: center;
+			font-size: 32rpx;
+			color: #999999;
+		}
+		
+		.realtips {
+			width: 100%;
+			margin-top: 32rpx;
+			.tipone{
+				font-size: 28rpx;
+				font-weight: 400;
+				color: #666666;
+				line-height: 48rpx;
+			}
+		}
+		.btnwraps{
+			display: flex;
+			justify-content: space-between;
+			align-items: center;
+			width: 100%;
+			margin-top: 66rpx;
+			.btnssa{
+				width: 600rpx;
+				height: 88rpx;
+				line-height: 88rpx;
+				background: #0659EE;
+				border-radius: 44rpx;
+				text-align: center;
+				font-size: 32rpx;
+				color: #ffffff;
+				&:active{
+					opacity: 0.7;
+				}
+			}
+		}
+		
+	}
+}
+</style>

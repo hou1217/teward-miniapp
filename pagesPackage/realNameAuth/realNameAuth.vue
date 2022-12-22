@@ -40,19 +40,21 @@
 								</view>
 							</view>
 							<template v-else-if="cell.type === `${CRE_TYPES.PERSONAL.key}-files`">
-								<view class="cer_img_content" @tap="onChooseImage('frontUrl')">
+								<view class="cer_img_content" @tap="onUploadImg('frontUrl')">
 									<view class="cer_img">
 										<image class="cer_img__bg" :src="formModel.frontUrl?formModel.frontUrl:'/pagesPackage/static/image/sfz_tx.png'"></image>
 										<image v-if="!formModel.frontUrl" class="cer_img__fg" src="/pagesPackage/static/image/zxj.png"></image>
+										<view v-if="formModel.frontUrl" class="inputagain">重新上传</view>
 									</view>
 									<view class="tips">身份证
 										<text class="tips-name">人面像</text>
 									</view>
 								</view>
-								<view class="cer_img_content" @tap="onChooseImage('reverseUrl')">
+								<view class="cer_img_content" @tap="onUploadImg('reverseUrl')">
 									<view class="cer_img">
 										<image class="cer_img__bg" :src="formModel.reverseUrl?formModel.reverseUrl:'/pagesPackage/static/image/sfz_gh.png'"></image>
 										<image class="cer_img__fg" v-if="!formModel.reverseUrl" src="/pagesPackage/static/image/zxj.png"></image>
+										<view v-if="formModel.reverseUrl" class="inputagain">重新上传</view>
 									</view>
 									<view class="tips">身份证
 										<text class="tips-name">国徽面</text>
@@ -62,9 +64,10 @@
 							<template v-else-if="cell.type === `${CRE_TYPES.INDIVIDUAL.key}-files`">
 								<view class="cer_img_content">
 									<view class="business_license_img_content">
-										<view class="business_license_img" @tap="onChooseImage('certUrl')">
+										<view class="business_license_img" @tap="onUploadImg('certUrl')">
 											<image class="business_license_img__bg" :src="formModel.certUrl?formModel.certUrl:'/pagesPackage/static/image/yyzz.png'"></image>
 											<image class="business_license_img__fg" v-if="!formModel.certUrl"  src="/pagesPackage/static/image/zxj.png"></image>
+											<view v-if="formModel.certUrl" class="inputagain">重新上传</view>
 										</view>
 									</view>
 								</view>
@@ -94,6 +97,9 @@
 		        </button>
 		    </view>
 		</van-popup>
+		
+		<UploadDemo @onChooseImage="onChooseImage" :showUp="showUp" :imageKey="imageKey"/>
+		<RealNameDialog />
 	</view>
 </template>
 
@@ -101,6 +107,8 @@
 	import region from '@/components/region/region'
 	import vanPopup from '@/components/popup/index'
 	import { dto } from '@/utils/userDto.js'
+	import UploadDemo from './upLoadDialog'
+	import RealNameDialog from './realNameDialog'
 	import { uploadUrl,wxLogin,login,wxGetUserInfo,miniappLogin,ENV } from '@/utils/service.js'
 	import { queryCertificationInfo, saveCertificationInfo, queryInfoByCreditCodeOrCompanyName } from '@/utils/certificationService'
 	const CRE_TYPES = {
@@ -124,7 +132,9 @@
 	export default {
 		components: {
 		  region,
-			vanPopup
+			vanPopup,
+			UploadDemo,
+			RealNameDialog
 		},
 		data() {
 			return {
@@ -171,7 +181,10 @@
 					certValidEnd: undefined, // 营业执照有效期结束时间
 				},
 				authVisible: false,
-				shareCode: 'wKHgekDm08v7bpQxRFwopg=='
+				shareCode: 'JlT1HGLRhBSTC+rCytvjWg==',
+				
+				showUp: false,// 打开上传图片的示例
+				imageKey: undefined, // 图片的类型
 			}
 		},
 		computed: {
@@ -471,7 +484,7 @@
 			}
 		},
 		onLoad(options){
-			// if(options?.shareCode) this.shareCode = decodeURIComponent(options.shareCode)
+			if(options?.shareCode) this.shareCode = options.shareCode
 			if(this.handleUserAuth()){
 				this.getQueryCertificationInfo()
 			}
@@ -547,13 +560,13 @@
 						}
 					} else if(qualType === CRE_TYPES.INDIVIDUAL.key) {//个体
 						params = {
-							realNameInfo:{qualType,certType,name,certNo,creditCode,validStart: certValidStart,validEnd: certValidEnd,address},
+							realNameInfo:{qualType,certType,name,creditCode,validStart: certValidStart,validEnd: certValidEnd,address},
 							merchantName,goodsTypeList,sendAddress,
 							contactManMobile,contactMan,firstChannelId,secondChannelId,siteCode,siteName
 						}
 					} else if (qualType === CRE_TYPES.ENTERPRISE.key) {//公司
 						params = {
-							realNameInfo:{qualType,certType,companyName,name,certNo,creditCode,validStart: certValidStart,validEnd: certValidEnd,address},
+							realNameInfo:{qualType,certType,companyName,name,creditCode,validStart: certValidStart,validEnd: certValidEnd,address},
 							merchantName,goodsTypeList,sendAddress,
 							contactManMobile,contactMan,firstChannelId,secondChannelId,siteCode,siteName
 						}
@@ -564,12 +577,13 @@
 					console.log('checkParams',checkParams)
 					for(let key in checkParams) {
 						if(!checkParams[key]) {
-							let nowItem = propsList.find(ele => ele.prop === key)
-							if(['validStart','validEnd'].includes(key)) {
-								titles = '身份证或营业执照有效期不能为空'
-							}
+							let titles = ''
+							const nowItem = propsList.find(ele => ele.prop === key)
 							if(nowItem) {
-								let titles = nowItem.label
+								titles = nowItem?.label
+								if(['validStart','validEnd'].includes(key)) {
+									titles = '身份证或营业执照有效期不能为空'
+								}
 								uni.showToast({
 									title: `${titles}不能为空`,
 									icon: 'none'
@@ -604,6 +618,9 @@
 						uni.showToast({
 							title: '保存成功',
 							icon: 'none'
+						})
+						uni.navigateTo({
+							url: '/pagesPackage/realNameAuth/realNameSuccess'
 						})
 					} else {
 						uni.showToast({
@@ -651,7 +668,14 @@
 					url: '/pagesPackage/realNameAuth/goodsType'
 				});
 			},
-			onChooseImage(key) {
+			onUploadImg(key){
+				this.showUp = true
+				this.imageKey = key
+			},
+			onChooseImage(key,type) {
+				console.log('key',key)
+				console.log('type',type)
+				const sourceType = [type]
 				const that = this
 				let url = `${uploadUrl}/certificate/parseBusinessLicense`
 				if(key === 'frontUrl') {
@@ -668,9 +692,13 @@
 				uni.chooseImage({
 				  // 限制上传图片张数
 					count:1,
+					sourceType: sourceType,
 					// 成功之后的回调函数
 					success:res=> {
 						const imgUrl = res.tempFilePaths[0]
+						uni.showLoading({
+							title: '上传中'
+						})
 						uni.uploadFile({
 						    url: url,
 						    filePath: imgUrl,
@@ -706,7 +734,7 @@
 												}
 						        } else {
 						            uni.showModal({
-						                title: '上传失败',
+						                title: '图片解析失败',
 						                content: message,
 						                showCancel: false,
 						                confirmText: '确定',
@@ -717,8 +745,8 @@
 						    },
 						    fail: function (res) {
 						        uni.showModal({
-						            title: '上传失败',
-						            content: '上传失败,请稍后重试',
+						            title: '图片解析失败',
+						            content: '图片解析失败,请稍后重试',
 						            showCancel: false,
 						            confirmText: '确定',
 						            cancelColor: '#333333',
@@ -726,7 +754,8 @@
 						        });
 						    },
 						    complete: function (res) {
-						        console.log('上传文件complete', res)
+						       uni.hideLoading()
+									 that.showUp = false
 						    }
 						})
 						
@@ -1045,6 +1074,18 @@
 										left: 0;
 										top: 0
 									}
+									.inputagain{
+										position: absolute;
+										bottom: 0;
+										left: 0;
+										width: 100%;
+										height: 46rpx;
+										line-height: 46rpx;
+										font-size: 22rpx;
+										text-align: center;
+										color: #ffffff;
+										background: rgba(0, 0, 0, 0.3);
+									}
 								}
 							}
 						}
@@ -1085,6 +1126,18 @@
 										height: 325rpx;
 										left: 0;
 										top: 0
+									}
+									.inputagain{
+										position: absolute;
+										bottom: 0;
+										left: 0;
+										width: 100%;
+										height: 46rpx;
+										line-height: 46rpx;
+										font-size: 22rpx;
+										text-align: center;
+										color: #ffffff;
+										background: rgba(0, 0, 0, 0.3);
 									}
 								}
 							}
