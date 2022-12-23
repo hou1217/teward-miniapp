@@ -86,9 +86,11 @@ export default {
   methods: {
     lottery: debounce(async function () {
       const isLogin = await this.queryHandleUserAuth()
+      console.log('-----isLogin:', isLogin)
       if (isLogin) {
         startLottery({})
           .then((res) => {
+            console.log('----startLottery:', res)
             if (res.status) {
               const result = res.result ? res.result : {}
               if (result.win) {
