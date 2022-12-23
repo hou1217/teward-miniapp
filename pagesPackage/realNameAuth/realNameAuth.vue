@@ -98,7 +98,7 @@
 		</van-popup>
 		
 		<UploadDemo @onChooseImage="onChooseImage" :showUp.sync="showUp" :imageKey="imageKey"/>
-		<RealNameDialog v-if="isLoading"/>
+		<RealNameDialog v-if="isLoading" :siteName="formModel.siteName"/>
 	</view>
 </template>
 
@@ -485,10 +485,13 @@
 		},
 		onLoad(options){
 			if(options?.shareCode) this.shareCode = options.shareCode
+			console.log(this.handleUserAuth())
 			if(this.handleUserAuth()){
+				console.log('888')
 				this.isLoading = true
 				this.getQueryCertificationInfo()
 			} else {
+				console.log('8880')
 				this.isLoading = false
 			}
 		},
@@ -801,7 +804,6 @@
 			  }, 100);
 			},
 			handleUserAuth() {
-			  console.log('app.globalData.store.getters', app.globalData.store.getters)
 			  if (!app.globalData.store.getters.mobile) {
 			    wxGetUserInfo().then((res) => {
 			      if (!res) {
@@ -839,6 +841,7 @@
 			              return false;
 			            }
 			            this.getQueryCertificationInfo()
+									this.isLoading = true
 			            return true;
 			          });
 			      }
