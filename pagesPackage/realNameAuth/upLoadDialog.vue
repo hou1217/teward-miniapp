@@ -1,7 +1,7 @@
 <template>
 	<view class="realnameDemowrap" v-if="isShowUp">
 		<view class="realnameDemoinner">
-			<view class="realclosed" @tap="onClosedDemo">X</view>
+			<view class="realclosed" @tap="onClosedDemo">×</view>
 			<view class="realtitle">示例说明</view>
 			<view v-if="imageKey === 'frontUrl'" class="idcardwrap">
 				<image class="realicons" src="https://fscdn.zto.com/fs8/M03/F2/11/CgRRcWOjze2AdTnBAATBUGiyxEE201.png" mode="widthFix"></image>
@@ -102,8 +102,9 @@
 			height: 56rpx;
 			line-height: 56rpx;
 			text-align: center;
-			font-size: 32rpx;
+			font-size: 48rpx;
 			color: #999999;
+			font-weight: lighter;
 		}
 		.realtitle{
 			width: 100%;
