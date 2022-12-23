@@ -333,13 +333,6 @@
       "root": "pagesPackage",
       "pages": [
         {
-          "path": "activity/prizeDraw/index",
-          "style": {
-            "navigationBarTitleText": "免费抽大奖",
-            "enablePullDownRefresh": true
-          }
-        },
-        {
           "path": "center/page/nickAndPhoto/index",
           "style": {
             "navigationBarTitleText": "填写信息",
@@ -353,31 +346,31 @@
             "enablePullDownRefresh": false
           }
         },
-				{
-				  "path": "realNameAuth/goodsType",
-				  "style": {
-				    "navigationBarTitleText": "选择类型",
-				    "enablePullDownRefresh": false
-				  }
-				},
-				{
-				  "path": "realNameAuth/realNameSuccess",
-				  "style": {
-						"navigationBarBackgroundColor": "#fff",
-						"navigationBarTextStyle": "black",
-				    "enablePullDownRefresh": false,
-				    "navigationBarTitleText": "实名认证"
-				  }
-				},
-				{
-				  "path": "realNameAuth/openCamera",
-				  "style": {
-						"navigationBarBackgroundColor": "#fff",
-						"navigationBarTextStyle": "black",
-				    "enablePullDownRefresh": false,
-				    "navigationBarTitleText": "拍摄"
-				  }
-				},
+        {
+          "path": "realNameAuth/goodsType",
+          "style": {
+            "navigationBarTitleText": "选择类型",
+            "enablePullDownRefresh": false
+          }
+        },
+        {
+          "path": "realNameAuth/realNameSuccess",
+          "style": {
+            "navigationBarBackgroundColor": "#fff",
+            "navigationBarTextStyle": "black",
+            "enablePullDownRefresh": false,
+            "navigationBarTitleText": "实名认证"
+          }
+        },
+        {
+          "path": "realNameAuth/openCamera",
+          "style": {
+            "navigationBarBackgroundColor": "#fff",
+            "navigationBarTextStyle": "black",
+            "enablePullDownRefresh": false,
+            "navigationBarTitleText": "拍摄"
+          }
+        },
         {
           "path": "sendBack/index",
           "style": {
