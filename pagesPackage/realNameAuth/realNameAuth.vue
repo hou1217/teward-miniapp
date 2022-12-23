@@ -19,7 +19,7 @@
 										{{ tab.label }}
 									</view>
 								</template>
-								<input v-else-if="cell.type === 'input'" class="uni-input" :disabled="cell.disabled" v-model="formModel[cell.prop]" @confirm="onQueryInfoByCreditCodeOrCompanyName(cell)"
+								<input v-else-if="cell.type === 'input'" class="uni-input" :disabled="cell.disabled" v-model="formModel[cell.prop]" @blur="onQueryInfoByCreditCodeOrCompanyName(cell)"
 									:placeholder="`请输入${cell.label}`" />
 								<input v-else-if="cell.type === 'select'" v-model="goodsTypeStr" class="uni-input" @tap="onSelectGoods" disabled placeholder="请选择商品类型" />
 								<view v-else-if="cell.type === 'address'" :class="{'disabled': isDianShang}">
