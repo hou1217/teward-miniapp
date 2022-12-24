@@ -147,51 +147,32 @@ export default {
       })
     },
     lottery: debounce(async function () {
-      // const isLogin = await this.queryHandleUserAuth()
-      // console.log('-----isLogin:', isLogin)
-      // if (isLogin) {
-      //   startLottery({})
-      //     .then((res) => {
-      //       console.log('----startLottery:', res)
-      //       if (res.status) {
-      //         const result = res.result ? res.result : {}
-      //         if (result.win) {
-      //           this.gift = result.awardName ? result.awardName : '鼠标套装'
-      //           this.awardImgUrl = result.awardImgUrl ? result.awardImgUrl : ''
-      //           this.$refs.lotteryAlert.open()
-      //         } else {
-      //           this.$refs.lotteryAlertTwo.open()
-      //         }
-      //       } else {
-      //         uni.showToast({
-      //           title: res.message,
-      //           icon: 'none',
-      //           mask: true
-      //         })
-      //       }
-      //     })
-      //     .catch((err) => {
-      //     })
-      // }
-
-      const res = {
-        status: true,
-        result: {
-          win: true,
-          awardName: "键鼠套装",
-          awardImgUrl: "https://fs.test.ztosys.com/GetPublicFile?appid=DFS1413031533596745729&remoteFileId=CgRUnWOiseWAC_fVAAFE2U_64G4604-1671786993103.png"
-        }
+      const isLogin = await this.queryHandleUserAuth()
+      console.log('-----isLogin:', isLogin)
+      if (isLogin) {
+        startLottery({})
+          .then((res) => {
+            console.log('----startLottery:', res)
+            if (res.status) {
+              const result = res.result ? res.result : {}
+              if (result.win) {
+                this.gift = result.awardName ? result.awardName : '鼠标套装'
+                this.awardImgUrl = result.awardImgUrl ? result.awardImgUrl : ''
+                this.$refs.lotteryAlert.open()
+              } else {
+                this.$refs.lotteryAlertTwo.open()
+              }
+            } else {
+              uni.showToast({
+                title: res.message,
+                icon: 'none',
+                mask: true
+              })
+            }
+          })
+          .catch((err) => {
+          })
       }
-      if (res.status) {
-        const result = res.result ? res.result : {}
-        if (result.win) {
-          this.gift = result.awardName ? result.awardName : '键鼠套装'
-          this.awardImgUrl = result.awardImgUrl ? result.awardImgUrl : ''
-          this.$refs.lotteryAlert.open()
-        } else {
-          this.$refs.lotteryAlertTwo.open()
-        }
-      } else { }
     }, 500),
     cancelDs() {
       this.$refs.lotteryAlert.close()
