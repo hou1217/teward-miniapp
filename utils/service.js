@@ -2339,8 +2339,17 @@ export const giftDetailsApi = params => {
 // querySheetListByScene
 export const querySheetListBySceneApi = params => {
   return invokeAuthenticate(
-      `${baseUrl}/querySheetListByScene`,
-      { data: params },
-      '1'
+    `${baseUrl}/querySheetListByScene`,
+    { data: params },
+    '1'
   )
 }
+// 中奖弹幕
+export const lotteryUserList = params => {
+  return invokeAuthenticate(
+    `${baseUrl}/lotteryUserList`,
+    { data: params },
+    '1'
+  )
+}
+
