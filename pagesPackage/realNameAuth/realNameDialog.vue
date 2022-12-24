@@ -1,15 +1,15 @@
 <template>
 	<view class="realnametywrap" v-if="isShowUp">
 		<view class="realnameDemoinner">
-			<view class="realclosed" @tap="onClosedDemo">X</view>
+			<view class="realclosed" @tap="onClosedDemo">×</view>
 			<view class="idcardwrap">
 				<view class="realtips" style="margin-top: 20rpx;">
 					<view class="tipone">亲爱的用户：</view>
-					<view class="tipone">合作网点【{{siteName}}】邀请您进行电子面单信息填写，用于电子面单相关服务开通，请您配合完成信息登记。根据国家邮政局《寄件渠道“三个100%”》的要求，请您配合完成实名登记。中通快递已通过公安部三级登保认证，将依法保护您的隐私与信息安全。</view>
+					<view class="tipone">合作网点<text v-if="siteName">【{{siteName}}】</text>邀请您进行电子面单信息填写，用于电子面单相关服务开通，请您配合完成信息登记。根据国家邮政局《寄件渠道“三个100%”》的要求，请您配合完成实名登记。中通快递已通过公安部三级登保认证，将依法保护您的隐私与信息安全。</view>
 				</view>
 			</view>
 			<view class="btnwraps">
-				<view class="btnssa" @tap="onClosedDemo">立即认证</view>
+				<view class="btnssa" @tap="onConfirm">立即认证</view>
 			</view>
 		</view>
 	</view>
@@ -30,8 +30,29 @@
 		},
 		onLoad(){},
 		methods:{
-			onClosedDemo(){
+			onConfirm(){
 				this.isShowUp = false
+			},
+			onClosedDemo(){
+				uni.showModal({
+					title: '温馨提示',
+					content: '确定要放弃实名认证吗？',
+					cancelText: '取消',
+					confirmText: '确认',
+					cancelColor: '#333333',
+					confirmColor: '#0659EE',
+					success: function (res) {
+							
+						if (res.confirm) {
+							uni.navigateTo({
+								url: '/pages/index/index'
+							})
+						} else if (res.cancel) {
+							//
+						}
+					}
+				})
+				this.isShowUp =  true
 			}
 		}
 	}
@@ -64,8 +85,9 @@
 			height: 56rpx;
 			line-height: 56rpx;
 			text-align: center;
-			font-size: 32rpx;
+			font-size: 48rpx;
 			color: #999999;
+			font-weight: lighter;
 		}
 		
 		.realtips {
@@ -93,6 +115,7 @@
 				text-align: center;
 				font-size: 32rpx;
 				color: #ffffff;
+				margin: 0 auto;
 				&:active{
 					opacity: 0.7;
 				}

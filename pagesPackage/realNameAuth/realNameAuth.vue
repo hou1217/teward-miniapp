@@ -4,81 +4,83 @@
 		<view class="content-wrap">
 			<view class="group-wrap" v-for="(group, gIndex) in configs.groups" :key="gIndex">
 				<view class="group-title" :class="group.titleClasses" v-if="group.title">{{ group.title }}</view>
-				<view class="item-wrap" :class="cell.wrapClasses" v-for="(cell, cIndex) in group.cells" :key="cIndex">
-					<view class="item-inner-wrap" :class="cell.innerWrapClasses" v-if="!['certNo','validdate'].includes(cell.prop)||(cell.prop === 'certNo' && formModel.frontUrl)||(cell.prop === 'validdate' && formModel.reverseUrl)">
-						<view :class="['item__label', cell.labelClasses, cell.required ? 'is-required' : '']">
-							{{ cell.label }}
-							<view class="item__label--desc" v-if="cell.desc">{{ cell.desc }}</view>
-						</view>
-						<view class="item__content" :class="cell.contentClasses">
-							<template v-if="cell.type === 'tabs'">
-								<view v-for="(tab, tIndex) in cell.options" :key="tIndex"
-									@click="onCellClick(cell, tab)"
-									:class="{ 'cer_type': true, 'is-selected': formModel.qualType === tab.value }">
-									{{ tab.label }}
-								</view>
-							</template>
-							<input v-else-if="cell.type === 'input'" class="uni-input" :disabled="cell.disabled" v-model="formModel[cell.prop]" @confirm="onQueryInfoByCreditCodeOrCompanyName(cell)"
-								:placeholder="`请输入${cell.label}`" />
-							<input v-else-if="cell.type === 'select'" v-model="goodsTypeStr" class="uni-input" @tap="onSelectGoods" disabled placeholder="请选择商品类型" />
-							<view v-else-if="cell.type === 'address'">
-								<input class="uni-input" disabled placeholder="请选择省市区" v-model="formModel['regionText']" @tap="getRegionData"/>
+				<block v-for="(cell, cIndex) in group.cells" :key="cIndex">
+					<view class="item-wrap" :class="cell.wrapClasses" v-if="isShowIuput(cell.prop)">
+						<view class="item-inner-wrap" :class="cell.innerWrapClasses">
+							<view :class="['item__label', cell.labelClasses, cell.required ? 'is-required' : '']">
+								{{ cell.label }}
+								<view class="item__label--desc" v-if="cell.desc">{{ cell.desc }}</view>
 							</view>
-							<view class="dateSelect" v-else-if="cell.type === 'idValid'">
-								<view class="uni-list-cell-db">
-									<picker mode="date" :value="formModel.validStart"  @change="bindStartChange">
-										<view class="uni-input" v-if="formModel.validStart">{{formModel.validStart}}</view>
-										<view class="uni-inputholder" v-else>请选择</view>
-									</picker>
-								</view>
-								<text>至</text>
-								<view class="uni-list-cell-db">
-									<picker mode="date" :value="formModel.validEnd" @change="bindEndChange">
-										<view class="uni-input" v-if="formModel.validEnd">{{formModel.validEnd}}</view>
-										<view class="uni-inputholder" v-else>请选择</view>
-									</picker>
-								</view>
-							</view>
-							<template v-else-if="cell.type === `${CRE_TYPES.PERSONAL.key}-files`">
-								<view class="cer_img_content" @tap="onUploadImg('frontUrl')">
-									<view class="cer_img">
-										<image class="cer_img__bg" :src="formModel.frontUrl?formModel.frontUrl:'/pagesPackage/static/image/sfz_tx.png'"></image>
-										<image v-if="!formModel.frontUrl" class="cer_img__fg" src="/pagesPackage/static/image/zxj.png"></image>
-										<view v-if="formModel.frontUrl" class="inputagain">重新上传</view>
+							<view class="item__content" :class="[cell.contentClasses,{'disabled': cell.disabled}]">
+								<template v-if="cell.type === 'tabs'">
+									<view v-for="(tab, tIndex) in cell.options" :key="tIndex"
+										@click="onCellClick(cell, tab)"
+										:class="{ 'cer_type': true, 'is-selected': formModel.qualType === tab.value }">
+										{{ tab.label }}
 									</view>
-									<view class="tips">身份证
-										<text class="tips-name">人面像</text>
-									</view>
+								</template>
+								<input v-else-if="cell.type === 'input'" class="uni-input" :disabled="cell.disabled" v-model="formModel[cell.prop]" @blur="onQueryInfoByCreditCodeOrCompanyName(cell)"
+									:placeholder="`请输入${cell.label}`" />
+								<input v-else-if="cell.type === 'select'" v-model="goodsTypeStr" class="uni-input" @tap="onSelectGoods" disabled placeholder="请选择商品类型" />
+								<view v-else-if="cell.type === 'address'" :class="{'disabled': isDianShang}">
+									<input class="uni-input" disabled placeholder="请选择省市区" v-model="formModel['regionText']" @tap="getRegionData"/>
 								</view>
-								<view class="cer_img_content" @tap="onUploadImg('reverseUrl')">
-									<view class="cer_img">
-										<image class="cer_img__bg" :src="formModel.reverseUrl?formModel.reverseUrl:'/pagesPackage/static/image/sfz_gh.png'"></image>
-										<image class="cer_img__fg" v-if="!formModel.reverseUrl" src="/pagesPackage/static/image/zxj.png"></image>
-										<view v-if="formModel.reverseUrl" class="inputagain">重新上传</view>
+								<view class="dateSelect" v-else-if="cell.type === 'idValid'">
+									<view class="uni-list-cell-db">
+										<picker mode="date" :value="formModel.validStart"  @change="bindStartChange">
+											<view class="uni-input" v-if="formModel.validStart">{{formModel.validStart}}</view>
+											<view class="uni-inputholder" v-else>请选择</view>
+										</picker>
 									</view>
-									<view class="tips">身份证
-										<text class="tips-name">国徽面</text>
+									<text>至</text>
+									<view class="uni-list-cell-db">
+										<picker mode="date" :value="formModel.validEnd" @change="bindEndChange">
+											<view class="uni-input" v-if="formModel.validEnd">{{formModel.validEnd}}</view>
+											<view class="uni-inputholder" v-else>请选择</view>
+										</picker>
 									</view>
 								</view>
-							</template>
-							<template v-else-if="cell.type === `${CRE_TYPES.INDIVIDUAL.key}-files`">
-								<view class="cer_img_content">
-									<view class="business_license_img_content">
-										<view class="business_license_img" @tap="onUploadImg('certUrl')">
-											<image class="business_license_img__bg" :src="formModel.certUrl?formModel.certUrl:'/pagesPackage/static/image/yyzz.png'"></image>
-											<image class="business_license_img__fg" v-if="!formModel.certUrl"  src="/pagesPackage/static/image/zxj.png"></image>
-											<view v-if="formModel.certUrl" class="inputagain">重新上传</view>
+								<template v-else-if="cell.type === `${CRE_TYPES.PERSONAL.key}-files`">
+									<view class="cer_img_content" @tap="onUploadImg('frontUrl')">
+										<view class="cer_img">
+											<image class="cer_img__bg" :src="formModel.frontUrl?formModel.frontUrl:'/pagesPackage/static/image/sfz_tx.png'"></image>
+											<image v-if="!formModel.frontUrl" class="cer_img__fg" src="/pagesPackage/static/image/zxj.png"></image>
+											<view v-if="formModel.frontUrl" class="inputagain">重新上传</view>
+										</view>
+										<view class="tips">身份证
+											<text class="tips-name">人面像</text>
 										</view>
 									</view>
-								</view>
-							</template>
+									<view class="cer_img_content" @tap="onUploadImg('reverseUrl')">
+										<view class="cer_img">
+											<image class="cer_img__bg" :src="formModel.reverseUrl?formModel.reverseUrl:'/pagesPackage/static/image/sfz_gh.png'"></image>
+											<image class="cer_img__fg" v-if="!formModel.reverseUrl" src="/pagesPackage/static/image/zxj.png"></image>
+											<view v-if="formModel.reverseUrl" class="inputagain">重新上传</view>
+										</view>
+										<view class="tips">身份证
+											<text class="tips-name">国徽面</text>
+										</view>
+									</view>
+								</template>
+								<template v-else-if="cell.type === `${CRE_TYPES.INDIVIDUAL.key}-files`">
+									<view class="cer_img_content">
+										<view class="business_license_img_content">
+											<view class="business_license_img" @tap="onUploadImg('certUrl')">
+												<image class="business_license_img__bg" :src="formModel.certUrl?formModel.certUrl:'/pagesPackage/static/image/yyzz.png'"></image>
+												<image class="business_license_img__fg" v-if="!formModel.certUrl"  src="/pagesPackage/static/image/zxj.png"></image>
+												<view v-if="formModel.certUrl" class="inputagain">重新上传</view>
+											</view>
+										</view>
+									</view>
+								</template>
+							</view>
 						</view>
+						<view class="shopAdress" v-if="cell.type === 'address'" :class="{'disabled':isDianShang}">
+							<input class="uni-input" :disabled="isDianShang" v-model="formModel.sendAddress['address']" placeholder="请输入详细地址" />
+						</view>
+						<view v-if="cell.tips" class="item__tips">{{ cell.tips }}</view>
 					</view>
-					<view v-if="cell.type === 'address'">
-						<input class="uni-input" v-model="formModel.sendAddress['address']" placeholder="请输入详细地址" />
-					</view>
-					<view v-if="cell.tips" class="item__tips">{{ cell.tips }}</view>
-				</view>
+				</block>
 			</view>
 			<view class="submit-btn" @tap="onSubmit">提 交</view>
 		</view>
@@ -98,7 +100,7 @@
 		</van-popup>
 		
 		<UploadDemo @onChooseImage="onChooseImage" :showUp.sync="showUp" :imageKey="imageKey"/>
-		<RealNameDialog v-if="isLoading" :siteName="formModel.siteName"/>
+		<RealNameDialog :siteName="formModel.siteName"/>
 	</view>
 </template>
 
@@ -108,6 +110,7 @@
 	import { dto } from '@/utils/userDto.js'
 	import UploadDemo from './upLoadDialog'
 	import RealNameDialog from './realNameDialog'
+	import { isBlank, isMobile } from '@/utils/util'
 	import { uploadUrl,wxLogin,login,wxGetUserInfo,miniappLogin,ENV } from '@/utils/service.js'
 	import { queryCertificationInfo, saveCertificationInfo, queryInfoByCreditCodeOrCompanyName } from '@/utils/certificationService'
 	const CRE_TYPES = {
@@ -166,6 +169,7 @@
 					contactManMobile: undefined, //联系手机
 					contactMan: undefined, // 联系人
 					goodsTypeList: [],
+					
 					secondChannelId: undefined,//2级渠道id
 					firstChannelId: undefined,//一级渠道id
 					merchantName: undefined, // 店铺名称
@@ -183,12 +187,12 @@
 				shareCode: 'JlT1HGLRhBSTC+rCytvjWg==',
 				
 				showUp: false,// 打开上传图片的示例
-				imageKey: undefined, // 图片的类型
-				isLoading: true,// 是否登录了
+				imageKey: undefined // 图片的类型
 			}
 		},
 		computed: {
 			configs() {
+				const isDianShang = this.isDianShang
 				const [typeGroup, personalGroup, individualGroup, enterpriseGroup, shopGroup, baseGroup] = [{
 						title: '',
 						cells: [{
@@ -402,7 +406,7 @@
 								label: '店铺名称',
 								required: true,
 								type: 'input',
-								disabled: false
+								disabled: isDianShang ? true : false
 							},
 							// {
 							// 	prop: 'shopUrl',
@@ -423,7 +427,7 @@
 							},
 							{
 								prop: 'sendAddress',
-								wrapClasses: 'select cell sender-address-wrap',
+								wrapClasses: 'cell sender-address-wrap',
 								innerWrapClasses: 'flex',
 								label: '发货地址',
 								required: true,
@@ -472,7 +476,6 @@
 				} else {
 					return ''
 				}
-				
 			},
 			propsList(){
 				const groups = this.configs.groups
@@ -481,21 +484,34 @@
 					arrays.push(...ele.cells)
 				})
 				return arrays
+			},
+			// 是否是电商,店铺信息_发货省市区,店铺名称-电商渠道不支持编辑
+			isDianShang(){
+				return this.formModel.firstChannelId === 3 || (this.formModel.firstChannelId === 2 && this.formModel.secondChannelId === 56)
+			},
+			/**
+			 * 未上传身份证人像面时，不显示身份证号，名字输入框；
+			 * 未上传身份证国徽面时，不显示有效期输入框；
+			 * 未上传营业执照时，企业信息都不显示；
+			 * */
+			isShowIuput(){
+				return function (prop){
+					const showIDIofo = !['certNo','validdate','name','creditCode','address','companyName','cervalidDate'].includes(prop)||
+					(['certNo','name'].includes(prop) && this.formModel.frontUrl)||
+					(prop === 'validdate' && this.formModel.reverseUrl)||
+					(['creditCode','address','companyName','cervalidDate','name','certNo'].includes(prop) && this.formModel.certUrl)
+					
+					return showIDIofo
+				}
 			}
 		},
 		onLoad(options){
 			if(options?.shareCode) this.shareCode = options.shareCode
-			console.log(this.handleUserAuth())
 			if(this.handleUserAuth()){
-				console.log('888')
-				this.isLoading = true
 				this.getQueryCertificationInfo()
-			} else {
-				console.log('8880')
-				this.isLoading = false
 			}
 		},
-		onShow(){},
+		onShow(){},		
 		methods: {
 			bindStartChange(e){
 				this.formModel.validStart = e.detail.value
@@ -610,6 +626,14 @@
 							title: `请选择商品类型`,
 							icon: 'none'
 						})
+						return
+					}
+					if(!params.contactManMobile.includes('****') && !isMobile(params.contactManMobile)){
+						uni.showToast({
+						    title: '手机号格式有误',
+						    icon: 'none',
+						    mask: true
+						});
 						return
 					}
 					params.realNameInfo['validStart'] = params.realNameInfo['validStart'] + ' 00:00:00'
@@ -775,6 +799,7 @@
 			 * 选择省市区
 			 */
 			getRegionData () {
+				if(this.isDianShang) return
 			  this.$refs.regionRef.showRegion()
 			  this.regionVisible = true
 			},
@@ -817,31 +842,30 @@
 			          .then((res) => {
 			            console.log('miniappLogin', res)
 			            if (!res) {
-										uni.$u.throttle(() => {
-											uni.showModal({
-												title: '温馨提示',
-												content: '登录后才可进行更多操作，请登录',
-												cancelText: '暂不登录',
-												confirmText: '立即登录',
-												cancelColor: '#333333',
-												confirmColor: '#0659EE',
-												success: function (res) {
-													uni.hideLoading();
-				
-													if (res.confirm) {
-														uni.navigateTo({
-															url: '/pages/authorization/authorization'
-														});
-													} else if (res.cancel) {
-														//
-													}
+										uni.showModal({
+											title: '温馨提示',
+											content: '登录后才可进行更多操作，请登录',
+											cancelText: '暂不登录',
+											confirmText: '立即登录',
+											cancelColor: '#333333',
+											confirmColor: '#0659EE',
+											success: function (res) {
+												uni.hideLoading();
+			
+												if (res.confirm) {
+													uni.navigateTo({
+														url: '/pages/authorization/authorization'
+													})
+												} else if (res.cancel) {
+													uni.navigateTo({
+														url: '/pages/index/index'
+													})
 												}
-											})
-										},2000)
+											}
+										})
 			              return false;
 			            }
 			            this.getQueryCertificationInfo()
-									this.isLoading = true
 			            return true;
 			          });
 			      }
@@ -930,7 +954,12 @@
 
 						.item__content {
 							width: 412rpx;
+							min-height: 88rpx;
 							margin-left: 20rpx;
+							input{
+								height: 88rpx;
+								padding-left: 30rpx;
+							}
 						}
 					}
 
@@ -1181,17 +1210,32 @@
 			width: 43%;
 			.uni-input{
 				width: 100%;
+				height: 88rpx;
+				line-height: 88rpx;
 				font-size: 28rpx;
 				color: #333333;
 				text-align: center;
 			}
 			.uni-inputholder{
 				width: 100%;
+				height: 88rpx;
+				line-height: 88rpx;
 				text-align: center;
 				font-size: 28rpx;
 				color: #999999;
 			}
 		}
-		
+  }
+	.shopAdress{
+		margin-right: 20rpx;
+		input{
+			height: 88rpx;
+			padding-left: 30rpx;
+		}
+	}
+	.disabled{
+		background: #f2f2f2;
+		border-radius: 6rpx;
+		overflow: hidden;
 	}
 </style>

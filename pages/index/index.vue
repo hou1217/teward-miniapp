@@ -257,7 +257,8 @@ import {
   queryListAdInfo,
   reportAdEvent,
   grayApi,
-  getPropertiesFromApollo
+  getPropertiesFromApollo,
+  judgeActivityValidityApi
 } from '../../utils/service';
 import {
   BleUtil
@@ -284,7 +285,7 @@ export default {
   ],
   data() {
     return {
-      activityVisible: true,
+      activityVisible: false,
       pageName: 'home',
       guideStopVisible: false,
       printer: {
@@ -400,6 +401,7 @@ export default {
   },
   methods: {
     goActivity() {
+		 app.globalData.zcatTrack('弹窗-商家节活动-点击')
       uni.navigateTo({
         url: '/pagesActivity/activity/prizeDraw/index'
       })
@@ -463,6 +465,19 @@ export default {
         });
       }
     },
+	judgeActivityValidity() {
+		judgeActivityValidityApi({
+			channel: this.shareFrom || 'WX'
+		}).then(res => {
+			if (res.status) {
+				if (res.result.status === 1) {
+					this.activityVisible = true
+				} else {
+					this.activityVisible = false
+				}
+			}
+		})
+	},
     /**
      * 生命周期函数--监听页面加载
      */
@@ -865,8 +880,9 @@ export default {
         if (!this.handleUserAuth()) {
           return;
         }
+		app.globalData.zcatTrack('banner-商家节活动')
         uni.navigateTo({
-          url: '/pagesPackage/activity/prizeDraw/index'
+          url: '/pagesActivity/activity/prizeDraw/index'
         })
       }
 
@@ -982,6 +998,7 @@ export default {
       // } // 初始化页面，尝试唤起年度账单
       console.log('options:', options)
       tryGoToNewBill();
+	  this.judgeActivityValidity()
       getApp().globalData.isScan = false;
       console.log('options.q:', options.q)
       console.log('app.globalData.query.q:', app.globalData.query.q)

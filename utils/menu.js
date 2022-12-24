@@ -289,6 +289,12 @@ export const menuList = [{
 }, {
   url: 'pagesPackage/center/page/connectedHelp/connectedHelp',
   name: '我的/打印机管理/连接帮助'
+}, {
+  url: 'pagesActivity/activity/prizeDraw/index',
+  name: '商家节活动页面'
+}, {
+  url: 'pagesActivity/startLottery/index',
+  name: '商家节抽奖页面'
 }]
 export function formatName(url) {
   if (!url) return ''
