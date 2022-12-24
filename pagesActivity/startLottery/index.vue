@@ -12,7 +12,6 @@
                    imgWidth="561"
                    imgHeight="740"
                    :gift="gift"
-                   :awardImgUrl="awardImgUrl"
                    alertType="1"
                    :bgImgUrl="bgImgUrl"
                    :btnImgList="btnImgList"
@@ -25,31 +24,32 @@
                    :bgImgUrl="bgImgUrlTwo"
                    :btnImgList="btnImgListTwo"
                    @cancel="cancel"></lottery-alert>
+	<receiver-info-from-popup :visible.sync="receiverVisible" @success="receiverVisible = false;successV = true" />
+	<submit-success-popup :visible.sync="successV" />
+				   
   </view>
 </template>
 
 <script>
-import {
-  startLottery
-} from '@/utils/service';
 import lotteryAlert from './components/lotteryAlert/lotteryAlert';
-import { commonMixin } from '@/utils/mixins/commonMixin'
-import { debounce } from '@/utils/util'
+import receiverInfoFromPopup from '../../pages/index/components/ReceiverInfoFormPopup'
+import submitSuccessPopup from '../../pages/index/components/SubmitSuccessPopup'
 export default {
   components: {
-    lotteryAlert
+    lotteryAlert,
+	receiverInfoFromPopup,
+	submitSuccessPopup
   },
-  mixins: [
-    commonMixin
-  ],
+  mixins: [],
   data() {
     return {
+		receiverVisible: false,
+		successV: false,
       pageName: 'startLottery',
       bgImgUrl: 'https://fscdn.zto.com/fs21/M03/CD/EC/CgRRhWOiwXKAHBoeAAOBQoYLHBU752.png',
       bgImgUrlTwo: 'https://fscdn.zto.com/fs21/M00/CE/2F/CgRRhWOi0x-ABjaNAAGiTen-OaI409.png',
       backgroundUrl: 'https://fscdn.zto.com/fs21/M00/92/B0/CgRRhGOixB-ABg_XAAbw9QVv4VU016.png',
-      gift: '鼠标套装',
-      awardImgUrl: '',
+      gift: 0,
       btnImgList: [
         {
           img: 'https://fscdn.zto.com/fs8/M04/B5/7F/CgRfYWOihgmALtV-AACGSTv9rgE618.png',
@@ -76,7 +76,6 @@ export default {
     }
   },
   onLoad(options) {
-    this.queryHandleUserAuth()
     uni.hideShareMenu()
   },
   async onShow() {
@@ -84,41 +83,17 @@ export default {
   computed: {
   },
   methods: {
-    lottery: debounce(async function () {
-      const isLogin = await this.queryHandleUserAuth()
-      console.log('-----isLogin:', isLogin)
-      if (isLogin) {
-        startLottery({})
-          .then((res) => {
-            console.log('----startLottery:', res)
-            if (res.status) {
-              const result = res.result ? res.result : {}
-              if (result.win) {
-                this.gift = result.awardName ? result.awardName : '鼠标套装'
-                this.awardImgUrl = result.awardImgUrl ? result.awardImgUrl : ''
-                this.$refs.lotteryAlert.open()
-              } else {
-                this.$refs.lotteryAlertTwo.open()
-              }
-            } else {
-              uni.showToast({
-                title: res.message,
-                icon: 'none',
-                mask: true
-              })
-            }
-          })
-          .catch((err) => {
-          })
-      }
+    lottery() {
+      // this.$refs.lotteryAlert.open()
+      this.$refs.lotteryAlertTwo.open()
 
-    }, 300),
+    },
     cancel() {
-      this.$refs.lotteryAlert.close()
+      // this.$refs.lotteryAlert.close()
       this.$refs.lotteryAlertTwo.close()
     },
     addReceive() {
-
+		this.receiverVisible = true
     }
   }
 }

@@ -201,7 +201,7 @@
 			color: black;
 			font-size: 25rpx;
 			margin-right: 15rpx;
-			width: 96rpx;
+			width: 100rpx;
 			text-align: right;
 			line-height: 50rpx;
 		}

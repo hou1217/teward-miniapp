@@ -865,8 +865,9 @@ export default {
         if (!this.handleUserAuth()) {
           return;
         }
+		app.globalData.zcatTrack('banner-商家节活动')
         uni.navigateTo({
-          url: '/pagesPackage/activity/prizeDraw/index'
+          url: '/pagesActivity/activity/prizeDraw/index'
         })
       }
 
