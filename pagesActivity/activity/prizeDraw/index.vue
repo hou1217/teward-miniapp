@@ -97,7 +97,7 @@
 		               :btnImgList="btnImgListTwo"
 		               @cancel="cancel"></lottery-alert>
 		<receiver-info-from-popup :visible.sync="receiverVisible" @success="receiverVisible = false;successV = true" />
-		<submit-success-popup :visible.sync="successV" />
+		<submit-success-popup :visible.sync="successV" @ensure="ensure"/>
 	</view>
 </template>
 
@@ -212,6 +212,9 @@ export default {
 	  };
 	},
     methods: {
+		ensure() {
+			this.successV = false
+		},
 		cancel() {
 		  // this.$refs.lotteryAlert.close()
 		  this.$refs.lotteryAlertTwo.close()

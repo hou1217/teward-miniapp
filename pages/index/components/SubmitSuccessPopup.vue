@@ -23,7 +23,7 @@
 		},
 		methods: {
 			ensure() {
-				this.$emit('update:visible', false)
+				this.$emit('ensure')
 			}
 		}
 	}

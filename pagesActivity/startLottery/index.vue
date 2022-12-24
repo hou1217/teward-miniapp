@@ -29,9 +29,9 @@
                    :bgImgUrl="bgImgUrlTwo"
                    :btnImgList="btnImgListTwo"
                    @cancel="cancelDs"></lottery-alert>
-    <receiver-info-from-popup :visible.sync="receiverVisible"
-                              @success="receiverSuccess" />
-    <submit-success-popup :visible.sync="successV" />
+   <receiver-info-from-popup :visible.sync="receiverVisible"
+                                 @success="successMethod" />
+       <submit-success-popup :visible.sync="successV" @ensure="ensure"/>
 
   </view>
 </template>
@@ -105,6 +105,16 @@ export default {
     clearTimeout(this.timeoutId)
   },
   methods: {
+	  successMethod() {
+	  		  this.receiverVisible = false
+	  		  this.successV = true
+	  	  },
+	  	  ensure() {
+	  	  	this.successV = false
+	  		uni.navigateBack({
+	  			delta: 1
+	  		})
+	  	  },
     async colrdo() {
       const isLogin = await this.queryHandleUserAuth()
       console.log('-----colrdo-login:', isLogin)
