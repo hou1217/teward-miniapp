@@ -400,6 +400,7 @@ export default {
   },
   methods: {
     goActivity() {
+		 app.globalData.zcatTrack('弹窗-商家节活动-点击')
       uni.navigateTo({
         url: '/pagesActivity/activity/prizeDraw/index'
       })

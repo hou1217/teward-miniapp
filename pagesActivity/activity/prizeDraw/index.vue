@@ -191,23 +191,14 @@ export default {
 	 * 用户点击右上角分享
 	 */
 	onShareAppMessage: async function (ops) {
-		const promise = new Promise(resolve => {
-			setTimeout(() => {
-			        resolve({
-			          title: '1231'
-			        })
-			      }, 2000)
-		   //    if (!isLogin) {
-				 //  reject()
-			  // } else if (!this.hasEfac) {
-				 //  this.efaceVisible = true
-				 //  reject()
-			  // } else {
-				 //  resolve()
-			  // }
-		    })
-	  let url = '';
-	  url = '/pagesActivity/activity/prizeDraw/index?mobile=' + app.globalData.store.getters.mobile + '&from=WX'
+		let url = '';
+		if (ops.from === 'button') {
+			app.globalData.zcatTrack('立即邀请')
+			url = '/pagesActivity/activity/prizeDraw/index?mobile=' + app.globalData.store.getters.mobile + '&from=WX'
+		} else {
+			app.globalData.zcatTrack('菜单分享')
+			url = '/pagesActivity/activity/prizeDraw/index?mobile=' + this.sharePersonalCode + '&from=' + this.shareFrom
+		}
 	  console.log('url==============', url)
 	  return {
 	    title: '快递管家商家节，免费抽大奖',
@@ -373,6 +364,7 @@ export default {
 		},
 		bindEface() {
 			this.efaceVisible = false
+			app.globalData.zcatTrack('绑定电子面单-点击次数')
 			uni.navigateTo({
 				url: '/pagesPackage/center/page/eFace/eFace?source=6'
 			})
@@ -388,6 +380,7 @@ export default {
 						this.hasEface = true
 					} else {
 						this.hasEface = false
+						app.globalData.zcatTrack('绑定电子面单-弹窗次数')
 					}
 					
 				} else {
