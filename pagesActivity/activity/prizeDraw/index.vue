@@ -83,6 +83,7 @@
 		               imgWidth="561"
 		               imgHeight="740"
 		               :gift="gift"
+					   :awardImgUrl="awardImgUrl"
 		               alertType="1"
 		               :bgImgUrl="bgImgUrl"
 		               :btnImgList="btnImgList"
@@ -122,7 +123,8 @@ export default {
 			receiverVisible: false,
 			bgImgUrl: 'https://fscdn.zto.com/fs21/M03/CD/EC/CgRRhWOiwXKAHBoeAAOBQoYLHBU752.png',
 			bgImgUrlTwo: 'https://fscdn.zto.com/fs21/M00/CE/2F/CgRRhWOi0x-ABjaNAAGiTen-OaI409.png',
-			gift: 0,
+			gift: '',
+			awardImgUrl: '',
 			btnImgList: [
 			  {
 			    img: 'https://fscdn.zto.com/fs8/M04/B5/7F/CgRfYWOihgmALtV-AACGSTv9rgE618.png',
@@ -235,7 +237,10 @@ export default {
 				if (res.status) {
 					this.prizeInfo = res.result
 					if(res.result) {
+						this.gift = res.result.giftName
+						this.awardImgUrl = res.result.giftUrl
 						this.$refs.lotteryAlert.open()
+						// this.$refs.lotteryAlert.open()
 					} else {
 						this.$refs.lotteryAlertTwo.open()
 					}
