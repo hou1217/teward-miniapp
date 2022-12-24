@@ -10,7 +10,7 @@
       <image class="lottery-img"
              src="https://fscdn.zto.com/fs21/M00/89/6C/CgRRhGOigqKAXwxjAAD1Kh4VovE196.png"></image>
     </view>
-
+    <!-- 中奖 -->
     <lottery-alert ref="lotteryAlert"
                    imgWidth="561"
                    imgHeight="740"
@@ -20,6 +20,7 @@
                    :btnImgList="btnImgList"
                    @cancel="cancel"
                    @addReceive="addReceive"></lottery-alert>
+    <!-- 未抽奖 -->
     <lottery-alert ref="lotteryAlertTwo"
                    imgWidth="643"
                    imgHeight="600"
@@ -111,12 +112,14 @@ export default {
             if (res.status) {
               const result = res.result ? res.result : []
               this.list = result
-              this.done()
-              clearInterval(this.intervalId)
-              this.intervalId = setInterval(() => {
-                this.addIndex = 0
+              if (this.list.length > 0) {
                 this.done()
-              }, this.list.length * 1500)
+                clearInterval(this.intervalId)
+                this.intervalId = setInterval(() => {
+                  this.addIndex = 0
+                  this.done()
+                }, this.list.length * 1500)
+              }
             }
           })
           .catch((err) => {
