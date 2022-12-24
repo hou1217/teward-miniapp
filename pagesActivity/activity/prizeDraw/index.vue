@@ -204,7 +204,6 @@ export default {
 	    title: '快递管家商家节，免费抽大奖',
 	    path: url,
 	    imageUrl: 'https://fscdn.zto.com/fs21/M00/2B/BD/CgRRhGOgD_mAC894AATjLFIWZro198.png',
-		promise,
 	    success: function (res) {
 	      console.log('res', res);
 	    }
@@ -325,6 +324,7 @@ export default {
 				mainUserMobile: this.sharePersonalCode,
 				channel: this.shareFrom
 			}).then(res => {
+				this.hasLottery = true
 				uni.showToast({
 				  title: res.message,
 				  icon: 'none',

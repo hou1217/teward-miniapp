@@ -257,7 +257,8 @@ import {
   queryListAdInfo,
   reportAdEvent,
   grayApi,
-  getPropertiesFromApollo
+  getPropertiesFromApollo,
+  judgeActivityValidityApi
 } from '../../utils/service';
 import {
   BleUtil
@@ -284,7 +285,7 @@ export default {
   ],
   data() {
     return {
-      activityVisible: true,
+      activityVisible: false,
       pageName: 'home',
       guideStopVisible: false,
       printer: {
@@ -464,6 +465,19 @@ export default {
         });
       }
     },
+	judgeActivityValidity() {
+		judgeActivityValidityApi({
+			channel: this.shareFrom || 'WX'
+		}).then(res => {
+			if (res.status) {
+				if (res.result.status === 1) {
+					this.activityVisible = true
+				} else {
+					this.activityVisible = false
+				}
+			}
+		})
+	},
     /**
      * 生命周期函数--监听页面加载
      */
@@ -984,6 +998,7 @@ export default {
       // } // 初始化页面，尝试唤起年度账单
       console.log('options:', options)
       tryGoToNewBill();
+	  this.judgeActivityValidity()
       getApp().globalData.isScan = false;
       console.log('options.q:', options.q)
       console.log('app.globalData.query.q:', app.globalData.query.q)
