@@ -212,17 +212,13 @@ export default {
 	  };
 	},
     methods: {
-		lottery() {
-		  // this.$refs.lotteryAlert.open()
-		  
-		
-		},
 		cancel() {
 		  // this.$refs.lotteryAlert.close()
 		  this.$refs.lotteryAlertTwo.close()
 		  this.$refs.lotteryAlert.close()
 		},
 		addReceive() {
+			this.$refs.lotteryAlert.close()
 			this.receiverVisible = true
 		},
 		goPrize() {
