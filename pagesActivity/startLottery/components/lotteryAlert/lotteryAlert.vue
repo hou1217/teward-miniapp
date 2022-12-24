@@ -96,6 +96,7 @@ export default {
   },
   data() {
     return {
+      name: 'lotteryAlert',
       giftArr: [{
         width: 290,
         height: 95,
@@ -116,7 +117,7 @@ export default {
   },
   methods: {
     triggerEvent(btn) {
-      if (btn.event) {
+      if (btn && btn.event) {
         this.$emit(btn.event)
       }
     },
@@ -126,7 +127,9 @@ export default {
     },
     // 关闭弹框
     close() {
-      this.$refs.dialog && this.$refs.dialog.close()
+      this.$nextTick(() => {
+        this.$refs.dialog && this.$refs.dialog.close()
+      })
     },
     changeVisibleState(visibleState) {
       if (!visibleState) {

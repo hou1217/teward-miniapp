@@ -19,7 +19,7 @@
                    :bgImgUrl="bgImgUrl"
                    :awardImgUrl="awardImgUrl"
                    :btnImgList="btnImgList"
-                   @cancel="cancel"
+                   @cancel="cancelDs"
                    @addReceive="addReceive"></lottery-alert>
     <!-- 未抽奖 -->
     <lottery-alert ref="lotteryAlertTwo"
@@ -28,7 +28,7 @@
                    alertType="2"
                    :bgImgUrl="bgImgUrlTwo"
                    :btnImgList="btnImgListTwo"
-                   @cancel="cancel"></lottery-alert>
+                   @cancel="cancelDs"></lottery-alert>
     <receiver-info-from-popup :visible.sync="receiverVisible"
                               @success="receiverSuccess" />
     <submit-success-popup :visible.sync="successV" />
@@ -54,6 +54,7 @@ export default {
   mixins: [commonMixin],
   data() {
     return {
+      name: 'startLottery',
       receiverVisible: false,
       successV: false,
       pageName: 'startLottery',
@@ -192,7 +193,7 @@ export default {
         }
       } else { }
     }, 500),
-    cancel() {
+    cancelDs() {
       this.$refs.lotteryAlert.close()
       this.$refs.lotteryAlertTwo.close()
       uni.navigateBack({
