@@ -3,11 +3,14 @@
     <image class="img-size"
            :src="backgroundUrl"
            mode="widthFix"></image>
+    <lff-barrage ref="lffBarrage"
+                 :maxTop="100"></lff-barrage>
     <view class="lottery"
           @tap="lottery">
       <image class="lottery-img"
              src="https://fscdn.zto.com/fs21/M00/89/6C/CgRRhGOigqKAXwxjAAD1Kh4VovE196.png"></image>
     </view>
+
     <lottery-alert ref="lotteryAlert"
                    imgWidth="561"
                    imgHeight="740"
@@ -33,11 +36,13 @@ import {
   startLottery
 } from '@/utils/service';
 import lotteryAlert from './components/lotteryAlert/lotteryAlert';
+import lffBarrage from '../components/lff-barrage/lff-barrage';
 import { commonMixin } from '@/utils/mixins/commonMixin'
 import { debounce } from '@/utils/util'
 export default {
   components: {
-    lotteryAlert
+    lotteryAlert,
+    lffBarrage
   },
   mixins: [
     commonMixin
@@ -72,18 +77,71 @@ export default {
         height: 68,
         left: 0,
         event: 'cancel'
-      }]
+      }],
+      list: [],
+      addIndex: 0,
+      timeoutId: null,
+      intervalId: null,
     }
   },
   onLoad(options) {
     this.queryHandleUserAuth()
     uni.hideShareMenu()
+    this.list = [
+      '小明1抽到了键鼠套装',
+      '小明2抽到了打印机',
+      '小明3抽到了卡车玩偶',
+      '小明4抽到了键鼠套装',
+      '小明5抽到了打印机',
+      '小明6抽到了卡车玩偶',
+      '小明7抽到了键鼠套装',
+      '小明8抽到了打印机',
+      '小明9抽到了卡车玩偶',
+      '小明10抽到了键鼠套装',
+      '小明11抽到了打印机',
+      '小明12抽到了卡车玩偶',
+      '小明13抽到了键鼠套装',
+      '小明14抽到了打印机',
+      '小明15抽到了卡车玩偶',
+      '小明16抽到了键鼠套装',
+      '小明17抽到了打印机',
+      '小明18抽到了卡车玩偶',
+      '小明19抽到了键鼠套装',
+      '小明20抽到了打印机',
+    ]
+    this.colrdo()
   },
   async onShow() {
   },
   computed: {
   },
+  onUnload() {
+    clearInterval(this.intervalId)
+    clearTimeout(this.timeoutId)
+  },
   methods: {
+    colrdo() {
+      this.done()
+      clearInterval(this.intervalId)
+      this.intervalId = setInterval(() => {
+        this.addIndex = 0
+        this.done()
+      }, 20000)
+    },
+    async done() {
+      for (let i = 0; i <= 20; i++) {
+        this.addIndex += 1;
+        this.$refs.lffBarrage.add({ item: this.list[this.addIndex] })
+        await this.fun('wait')
+      }
+    },
+    fun(prop) {
+      return new Promise(resolve => {
+        clearTimeout(this.timeoutId)
+        this.timeoutId = setTimeout(() =>
+          resolve(`done ${prop}`), 1000)
+      })
+    },
     lottery: debounce(async function () {
       const isLogin = await this.queryHandleUserAuth()
       console.log('-----isLogin:', isLogin)
