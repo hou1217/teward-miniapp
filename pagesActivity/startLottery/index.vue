@@ -17,6 +17,7 @@
                    :gift="gift"
                    alertType="1"
                    :bgImgUrl="bgImgUrl"
+                   :awardImgUrl="awardImgUrl"
                    :btnImgList="btnImgList"
                    @cancel="cancel"
                    @addReceive="addReceive"></lottery-alert>
@@ -29,7 +30,7 @@
                    :btnImgList="btnImgListTwo"
                    @cancel="cancel"></lottery-alert>
     <receiver-info-from-popup :visible.sync="receiverVisible"
-                              @success="receiverVisible = false;successV = true" />
+                              @success="receiverSuccess" />
     <submit-success-popup :visible.sync="successV" />
 
   </view>
@@ -59,7 +60,8 @@ export default {
       bgImgUrl: 'https://fscdn.zto.com/fs21/M03/CD/EC/CgRRhWOiwXKAHBoeAAOBQoYLHBU752.png',
       bgImgUrlTwo: 'https://fscdn.zto.com/fs21/M00/CE/2F/CgRRhWOi0x-ABjaNAAGiTen-OaI409.png',
       backgroundUrl: 'https://fscdn.zto.com/fs21/M00/92/B0/CgRRhGOixB-ABg_XAAbw9QVv4VU016.png',
-      gift: 0,
+      gift: '键鼠套装',
+      awardImgUrl: '',
       btnImgList: [
         {
           img: 'https://fscdn.zto.com/fs8/M04/B5/7F/CgRfYWOihgmALtV-AACGSTv9rgE618.png',
@@ -124,29 +126,6 @@ export default {
           })
           .catch((err) => {
           })
-        // this.list = [
-        // '小明1抽到了键鼠套装',
-        // '小明2抽到了打印机',
-        // '小明3抽到了卡车玩偶',
-        // '小明4抽到了键鼠套装',
-        // '小明5抽到了打印机',
-        // '小明6抽到了卡车玩偶',
-        // '小明7抽到了键鼠套装',
-        // '小明8抽到了打印机',
-        // '小明9抽到了卡车玩偶',
-        // '小明10抽到了键鼠套装',
-        // '小明11抽到了打印机',
-        // '小明12抽到了卡车玩偶',
-        // '小明13抽到了键鼠套装',
-        // '小明14抽到了打印机',
-        // '小明15抽到了卡车玩偶',
-        // '小明16抽到了键鼠套装',
-        // '小明17抽到了打印机',
-        // '小明18抽到了卡车玩偶',
-        // '小明19抽到了键鼠套装',
-        // '小明20抽到了打印机',
-        // ]
-
       }
 
     },
@@ -167,32 +146,51 @@ export default {
       })
     },
     lottery: debounce(async function () {
-      const isLogin = await this.queryHandleUserAuth()
-      console.log('-----isLogin:', isLogin)
-      if (isLogin) {
-        startLottery({})
-          .then((res) => {
-            console.log('----startLottery:', res)
-            if (res.status) {
-              const result = res.result ? res.result : {}
-              if (result.win) {
-                this.gift = result.awardName ? result.awardName : '鼠标套装'
-                this.awardImgUrl = result.awardImgUrl ? result.awardImgUrl : ''
-                this.$refs.lotteryAlert.open()
-              } else {
-                this.$refs.lotteryAlertTwo.open()
-              }
-            } else {
-              uni.showToast({
-                title: res.message,
-                icon: 'none',
-                mask: true
-              })
-            }
-          })
-          .catch((err) => {
-          })
+      // const isLogin = await this.queryHandleUserAuth()
+      // console.log('-----isLogin:', isLogin)
+      // if (isLogin) {
+      //   startLottery({})
+      //     .then((res) => {
+      //       console.log('----startLottery:', res)
+      //       if (res.status) {
+      //         const result = res.result ? res.result : {}
+      //         if (result.win) {
+      //           this.gift = result.awardName ? result.awardName : '鼠标套装'
+      //           this.awardImgUrl = result.awardImgUrl ? result.awardImgUrl : ''
+      //           this.$refs.lotteryAlert.open()
+      //         } else {
+      //           this.$refs.lotteryAlertTwo.open()
+      //         }
+      //       } else {
+      //         uni.showToast({
+      //           title: res.message,
+      //           icon: 'none',
+      //           mask: true
+      //         })
+      //       }
+      //     })
+      //     .catch((err) => {
+      //     })
+      // }
+
+      const res = {
+        status: true,
+        result: {
+          win: true,
+          awardName: "键鼠套装",
+          awardImgUrl: "https://fs.test.ztosys.com/GetPublicFile?appid=DFS1413031533596745729&remoteFileId=CgRUnWOiseWAC_fVAAFE2U_64G4604-1671786993103.png"
+        }
       }
+      if (res.status) {
+        const result = res.result ? res.result : {}
+        if (result.win) {
+          this.gift = result.awardName ? result.awardName : '键鼠套装'
+          this.awardImgUrl = result.awardImgUrl ? result.awardImgUrl : ''
+          this.$refs.lotteryAlert.open()
+        } else {
+          this.$refs.lotteryAlertTwo.open()
+        }
+      } else { }
     }, 500),
     cancel() {
       this.$refs.lotteryAlert.close()
@@ -203,6 +201,10 @@ export default {
     },
     addReceive() {
       this.receiverVisible = true
+    },
+    receiverSuccess() {
+      this.receiverVisible = false
+      this.successV = true
     }
   }
 }

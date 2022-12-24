@@ -79,7 +79,7 @@ export default {
     },
     gift: {
       type: String,
-      default: '鼠标套装'
+      default: '键鼠套装'
     },
     btnImgList: {
       type: Array,
@@ -104,7 +104,7 @@ export default {
       }, {
         width: 373,
         height: 73,
-        gift: '鼠标套装',
+        gift: '键鼠套装',
         img: 'https://fscdn.zto.com/fs8/M05/38/E9/CgRUnWOiseWAC_fVAAFE2U_64G4604.png'
       }, {
         width: 322,
@@ -126,7 +126,7 @@ export default {
     },
     // 关闭弹框
     close() {
-      this.$refs.dialog.close()
+      this.$refs.dialog && this.$refs.dialog.close()
     },
     changeVisibleState(visibleState) {
       if (!visibleState) {
