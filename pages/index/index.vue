@@ -875,7 +875,7 @@ export default {
           return;
         }
         tryGoToNewBill(true);
-      } else if (item.adInfo[0].title === '商家节活动') {
+      } else if (item.adInfo[0].title === '商家节运营活动') {
         // 如果未登录，提示登录
         if (!this.handleUserAuth()) {
           return;
