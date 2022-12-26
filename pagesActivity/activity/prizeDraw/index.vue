@@ -325,7 +325,7 @@ export default {
 		},
 		lotteryHelp() {
 			const that = this
-			if (uni.getStorageSync('shareUserInfo')) {
+			if (!uni.getStorageSync('shareUserInfo')) {
 				uni.showModal({
 				  title: '温馨提示',
 				  content: `您还没有授权获取微信名称和头像`,
