@@ -372,6 +372,9 @@ export default {
 					helperPhoto: uni.getStorageSync('shareUserInfo').avatarUrl
 				}).then(res => {
 					this.hasLottery = true
+					if (res.status) {
+						app.globalData.zcatTrack('活动页-助力次数')
+					}
 					uni.showToast({
 					  title: res.message,
 					  icon: 'none',
