@@ -1,6 +1,6 @@
 <template>
     <view class="prize-draw">
-		<image class="prize-bkg" mode="scaleToFill" src="https://fscdn.zto.com/fs8/M02/C9/64/CgRUnWObzk2Ad_RoAEiIirdWGkM570.png"></image>
+		<image class="prize-bkg" mode="scaleToFill" src="https://fscdn.zto.com/fs41/M09/6F/06/CgRReWOpP8qAcNGbAEXjd6-3NFs392.png"></image>
 		<view class="activity-info">
 			<view class="join-method" v-if="!isEnd">
 				<view class="photoList">
@@ -524,7 +524,7 @@ export default {
 </script>
 <style scoped lang="scss">
 	.help-popup-detail {
-		background: url('https://fscdn.zto.com/fs21/M02/67/B3/CgRRhWOgE0mAdj0-ABhdywpf4SM179.png') center center no-repeat;
+		background: url('https://fscdn.zto.com/fs41/M03/FA/76/CgRRbWOpWPWAQ-KYABWgVif0uUk600.png') center center no-repeat;
 		background-size: 558rpx 904rpx;
 		width: 558rpx;
 		height: 904rpx;
@@ -568,6 +568,7 @@ export default {
 		.prize-bkg {
 			width: 100%;
 			height: 2600rpx;
+			display: block;
 		}
 		.activity-info {
 			position: absolute;
