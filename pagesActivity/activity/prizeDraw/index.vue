@@ -340,7 +340,7 @@ export default {
 		checkActivityDetail() {
 			activityDetailApi({}).then(res => {
 				if (res.status) {
-					this.activityDetail = 2
+					this.activityDetail = res.result.lotteryStatus
 					console.log('this.activityDetail', this.activityDetail)
 					this.photoList = res.result.helperPhoto || []
 				}
