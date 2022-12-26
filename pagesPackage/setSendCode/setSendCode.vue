@@ -5,7 +5,7 @@
 					<view class="imgboxwrap">
             <view class="imgBox">
 							<view class="headertopwrap">
-									<view class="codeTitle" @click="goRealName">他人扫此二维码，可以下单提交给你</view>
+									<view class="codeTitle">他人扫此二维码，可以下单提交给你</view>
 									<view class="sendCodeimg">
 										<image :src="codeImg" class="dimensionCode"></image>
 									</view>
@@ -25,7 +25,7 @@
 								<view class="diviceLine"></view>
 								<view class="codeSendStatewrap">
 									<view class="codeSendState">
-										<text class="ststetext" @click="goRealName2">寄件码状态</text>
+										<text class="ststetext">寄件码状态</text>
 										<view class="switchstate">
 											<view class="blank" @tap="asyncChangeState"></view>
 											<text class="statetext" :class="{'stateactive':codeSendState}">{{codeSendState?'接单中':'暂停接单'}}</text>
@@ -51,6 +51,10 @@
         </view>
 
         <canvasdrawer :painting="painting" @getImage="eventGetImage" />
+				
+				<view style="position: fixed;top: 60rpx;left: 0;z-index: 999;width: 100%;display: flex;">
+					<input type="text" style="border: 2rpx solid blue;background: #f7b2e5;width: 80%;" v-model="shareCode"><text style="margin-left: 20rpx;" @tap="goRealName()">GO</text>
+				</view>
     </block>
 </template>
 
@@ -85,7 +89,8 @@ export default {
             },
 			      wxUer: null,
 						codeSendState: true,
-						isHightScreen: false
+						isHightScreen: false,
+						shareCode: ''
         };
     },
     /**
@@ -174,14 +179,10 @@ export default {
     },
     methods: {
 			goRealName(){
+				if(!this.shareCode) return
 				uni.navigateTo({
-					url: '/pagesPackage/realNameAuth/realNameAuth?shareCode='+ encodeURIComponent('NoQvfkdWCrZHch5JM0Qtiw==')
+					url: '/pagesPackage/realNameAuth/realNameAuth?shareCode='+ encodeURIComponent(this.shareCode)
 				})
-			},
-			goRealName2(){
-					uni.navigateTo({
-						url: '/pagesPackage/realNameAuth/realNameAuth?shareCode='+ encodeURIComponent('ApyYEXcNWu5aXAZr29GnbQ==')
-					})
 			},
 			asyncChangeState() {
 				let that = this

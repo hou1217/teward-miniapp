@@ -590,13 +590,13 @@
 						}
 					} else if(qualType === CRE_TYPES.INDIVIDUAL.key) {//个体
 						params = {
-							realNameInfo:{qualType,certType,name,creditCode,validStart: certValidStart,validEnd: certValidEnd,address},
+							realNameInfo:{qualType,certType,companyName,name,certNo,creditCode,validStart: certValidStart,validEnd: certValidEnd,address},
 							merchantName,goodsTypeList,sendAddress,
 							contactManMobile,contactMan,firstChannelId,secondChannelId,siteCode,siteName
 						}
 					} else if (qualType === CRE_TYPES.ENTERPRISE.key) {//公司
 						params = {
-							realNameInfo:{qualType,certType,companyName,name,creditCode,validStart: certValidStart,validEnd: certValidEnd,address},
+							realNameInfo:{qualType,certType,companyName,name,certNo,creditCode,validStart: certValidStart,validEnd: certValidEnd,address},
 							merchantName,goodsTypeList,sendAddress,
 							contactManMobile,contactMan,firstChannelId,secondChannelId,siteCode,siteName
 						}
