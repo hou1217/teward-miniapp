@@ -324,17 +324,46 @@ export default {
 			this.helpVisible = false
 		},
 		lotteryHelp() {
-			lotteryHelpApi({
-				mainUserMobile: this.sharePersonalCode,
-				channel: this.shareFrom
-			}).then(res => {
-				this.hasLottery = true
-				uni.showToast({
-				  title: res.message,
-				  icon: 'none',
-				  mask: true
-				});
-			})
+			if (uni.getStorageSync('shareUserInfo')) {
+				uni.getUserProfile({
+				    desc: '获取用户昵称和头像', // 声明获取用户个人信息后的用途，后续会展示在弹窗中，请谨慎填写
+				    success: (resUser) => {
+				      console.log(resUser)
+				      uni.setStorageSync('shareUserInfo', resUser
+				        .userInfo)
+				      lotteryHelpApi({
+				      	mainUserMobile: this.sharePersonalCode,
+				      	channel: this.shareFrom,
+				      	helperPhoto: resUser.userInfo.avatarUrl
+				      }).then(res => {
+				      	this.hasLottery = true
+				      	uni.showToast({
+				      	  title: res.message,
+				      	  icon: 'none',
+				      	  mask: true
+				      	});
+				      })
+				    },
+				    fail: (resUser) => {
+				      console.log(resUser)
+				    }
+				  })
+			} else {
+				lotteryHelpApi({
+					mainUserMobile: this.sharePersonalCode,
+					channel: this.shareFrom,
+					helperPhoto: uni.getStorageSync('shareUserInfo').avatarUrl
+				}).then(res => {
+					this.hasLottery = true
+					uni.showToast({
+					  title: res.message,
+					  icon: 'none',
+					  mask: true
+					});
+				})
+			}
+			
+			
 		},
 		async onCheckStatus() {
 			this.isLogin = await this.handleUserAuth()
