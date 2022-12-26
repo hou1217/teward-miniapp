@@ -324,30 +324,47 @@ export default {
 			this.helpVisible = false
 		},
 		lotteryHelp() {
+			const that = this
 			if (uni.getStorageSync('shareUserInfo')) {
-				uni.getUserProfile({
-				    desc: '获取用户昵称和头像', // 声明获取用户个人信息后的用途，后续会展示在弹窗中，请谨慎填写
-				    success: (resUser) => {
-				      console.log(resUser)
-				      uni.setStorageSync('shareUserInfo', resUser
-				        .userInfo)
-				      lotteryHelpApi({
-				      	mainUserMobile: this.sharePersonalCode,
-				      	channel: this.shareFrom,
-				      	helperPhoto: resUser.userInfo.avatarUrl
-				      }).then(res => {
-				      	this.hasLottery = true
-				      	uni.showToast({
-				      	  title: res.message,
-				      	  icon: 'none',
-				      	  mask: true
-				      	});
+				uni.showModal({
+				  title: '温馨提示',
+				  content: `您还没有授权获取微信名称和头像`,
+				  showCancel: false,
+				  confirmText: '去授权',
+				  confirmColor: '#0659EE',
+				  success: (res) => {
+				    if (res.confirm) {
+				      uni.getUserProfile({
+				        desc: '获取用户昵称和头像', // 声明获取用户个人信息后的用途，后续会展示在弹窗中，请谨慎填写
+				        success: (resUser) => {
+				          console.log(resUser)
+				          uni.setStorageSync('shareUserInfo', resUser
+				            .userInfo)
+				          lotteryHelpApi({
+				          	mainUserMobile: that.sharePersonalCode,
+				          	channel: that.shareFrom,
+				          	helperPhoto: resUser.userInfo.avatarUrl
+				          }).then(res => {
+				          	that.hasLottery = true
+				          	uni.showToast({
+				          	  title: res.message,
+				          	  icon: 'none',
+				          	  mask: true
+				          	});
+				          })
+				        },
+				        fail: (resUser) => {
+				          uni.showToast({
+				            title: '获取用户昵称和头像失败！',
+				            icon: 'none',
+				            mask: true
+				          });
+				          console.log(resUser)
+				        }
 				      })
-				    },
-				    fail: (resUser) => {
-				      console.log(resUser)
 				    }
-				  })
+				  }
+				});
 			} else {
 				lotteryHelpApi({
 					mainUserMobile: this.sharePersonalCode,
