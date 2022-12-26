@@ -403,7 +403,7 @@ export default {
 			console.log('this.sharePersonalCode', this.sharePersonalCode)
 			console.log('this.shareFrom', this.shareFrom)
 			if (this.sharePersonalCode && this.shareFrom && !this.hasLottery) {
-				this.helpVisible = true
+				// this.helpVisible = true
 				await this.lotteryHelp()
 			} else {
 				await this.checkEface()
