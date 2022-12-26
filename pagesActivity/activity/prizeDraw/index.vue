@@ -19,7 +19,7 @@
 						<image mode="scaleToFill" @tap="goPrize" v-if="activityDetail === 2" src="https://fscdn.zto.com/fs8/M03/83/FB/CgRRcWObzkqAYGzWAABNW4251jY661.png" class="operationBtn"></image>
 						<image mode="scaleToFill" v-if="activityDetail === 3" src="https://fscdn.zto.com/fs21/M02/F1/4E/CgRRhWObzkqAHqxBAABLwANIci0592.png" class="operationBtn"></image>
 					</button>
-					
+
 				</view>
 			</view>
 			<view class="isEnd" v-else>
@@ -62,6 +62,21 @@
 			  <view class="efaceBtnList">
 				<image mode="scaleToFill" @tap="closeEfacePopup" class="cancel-image" src="https://fscdn.zto.com/fs8/M05/55/7E/CgRfYWOcLrWAZY24AABox7auwAE696.png"></image>
 				<image mode="scaleToFill" @tap="bindEface"  class="bind-image" src="https://fscdn.zto.com/fs8/M00/55/7E/CgRfYWOcLrWAGt2xAAC-eWvRQWg673.png"></image>
+			</view>
+		  </view>
+		</van-popup>
+		<!-- 助力结果 -->
+		<van-popup :show="helpResultVisible"
+					borderStyle="background-color: transparent"
+		           custom-class="help-popup"
+		           position="center"
+		           @touchmove.native.stop.prevent="touchmove"
+		           @close="closeHelpResultPopup"
+		           @click-overlay="closeHelpResultPopup">
+		  <view class="help-result-popup-detail">
+			  <view class="help-resul-list">
+				  <view class="help-messsage">{{helpMessage}}</view>
+				<image mode="scaleToFill" @tap="closeHelpResultPopup" class="close-image" src="https://fscdn.zto.com/fs41/M04/88/28/CgRReWOpfhuARETuAABNelBNf94453.png"></image>
 			</view>
 		  </view>
 		</van-popup>
@@ -119,6 +134,8 @@ export default {
     },
     data() {
         return {
+			helpMessage: '助力成功',
+			helpResultVisible: true,
 			successV: false,
 			receiverVisible: false,
 			bgImgUrl: 'https://fscdn.zto.com/fs21/M03/CD/EC/CgRRhWOiwXKAHBoeAAOBQoYLHBU752.png',
@@ -167,15 +184,21 @@ export default {
      */
     onLoad: function (options) {
 		console.log('options', options)
+		console.log('options', decodeURIComponent(options.q))
         this.sharePersonalCode = options.mobile || ''
-		this.shareFrom = options.from || ''
+		if (options.q) {
+			this.shareFrom = decodeURIComponent(options.q).split('channel=')[1]
+		} else {
+			this.shareFrom = options.from || 'WX'
+		}
+
 		// this.$refs.lotteryAlert.open()
     },
     /**
      * 生命周期函数--监听页面初次渲染完成
      */
     onReady: function () {
-        
+
     },
     /**
      * 生命周期函数--监听页面显示
@@ -212,6 +235,9 @@ export default {
 	  };
 	},
     methods: {
+		closeHelpResultPopup() {
+			this.helpResultVisible = false
+		},
 		ensure() {
 			this.successV = false
 		},
@@ -349,11 +375,8 @@ export default {
 							if (res.status) {
 								app.globalData.zcatTrack('活动页-助力次数')
 							}
-				          	uni.showToast({
-				          	  title: res.message,
-				          	  icon: 'none',
-				          	  mask: true
-				          	});
+							that.helpMessage = res.message
+							that.helpResultVisible = true
 				          })
 				        },
 				        fail: (resUser) => {
@@ -378,15 +401,12 @@ export default {
 					if (res.status) {
 						app.globalData.zcatTrack('活动页-助力次数')
 					}
-					uni.showToast({
-					  title: res.message,
-					  icon: 'none',
-					  mask: true
-					});
+					that.helpMessage = res.message
+					that.helpResultVisible = true
 				})
 			}
-			
-			
+
+
 		},
 		async onCheckStatus() {
 			this.isLogin = await this.handleUserAuth()
@@ -397,7 +417,7 @@ export default {
 			await this.checkEface()
 		},
 		async onShowMethod() {
-			
+
 			this.isLogin = await this.handleUserAuth()
 			console.log('isLogin', this.isLogin)
 			if (!this.isLogin) return false
@@ -436,16 +456,22 @@ export default {
 						this.hasEface = true
 					} else {
 						this.hasEface = false
+						this.efaceVisible = true
 						app.globalData.zcatTrack('绑定电子面单-弹窗次数')
 					}
-					
+
 				} else {
 					this.hasEface = false
-					uni.showToast({
-					  title: res.message,
-					  icon: 'none',
-					  mask: true
-					});
+					if(res.statusCode === 500 || res.statusCode === '500') {
+						this.efaceVisible = true
+					} else {
+						uni.showToast({
+						  title: res.message,
+						  icon: 'none',
+						  mask: true
+						});
+					}
+					
 				}
 			})
 			// this.efaceVisible = true
@@ -529,6 +555,30 @@ export default {
 };
 </script>
 <style scoped lang="scss">
+	.help-result-popup-detail {
+		background: url('https://fscdn.zto.com/fs41/M0B/88/28/CgRReWOpfhuAC3ELAAEBFYYaOzA205.png') center center no-repeat;
+		background-size: 403rpx 232rpx;
+		width: 403rpx;
+		height: 232rpx;
+		.help-resul-list {
+			position: absolute;
+			top: 0;
+			left: 0;
+			text-align: center;
+			width: 100%;
+			.help-messsage {
+				font-size: 28rpx;
+				color: #333333;
+				padding-top: 50rpx;
+			}
+			.close-image {
+				padding-top: 40rpx;
+				width: 253rpx;
+				height: 53rpx;
+			}
+
+		}
+	}
 	.help-popup-detail {
 		background: url('https://fscdn.zto.com/fs41/M03/FA/76/CgRRbWOpWPWAQ-KYABWgVif0uUk600.png') center center no-repeat;
 		background-size: 558rpx 904rpx;
@@ -542,7 +592,7 @@ export default {
 				width: 35rpx;
 				height: 35rpx;
 			}
-			
+
 		}
 	}
 	.eface-popup-detail {
@@ -557,7 +607,7 @@ export default {
 			position: absolute;
 			left: 45rpx;
 			bottom: 60rpx;
-			
+
 			.cancel-image {
 				width: 175rpx;
 				height: 65rpx;
@@ -568,7 +618,7 @@ export default {
 				padding-left: 20rpx;
 			}
 		}
-		
+
 	}
 	.prize-draw {
 		.prize-bkg {
@@ -639,7 +689,7 @@ export default {
 				}
 			}
 		}
-		
+
 	}
 	.authPrinterTotol {
 		width: 100%;
@@ -650,7 +700,7 @@ export default {
 		text-align: center;
 		overflow: hidden;
 	}
-	
+
 	.closePopup {
 		position: absolute;
 		right: 20rpx;
@@ -659,13 +709,13 @@ export default {
 		padding: 0 25rpx;
 		color: #ccc;
 	}
-	
+
 	.authText {
 		font-size: 36rpx;
 		color: #333;
 		margin: 30rpx 0;
 	}
-	
+
 	.authWxLogin {
 		width: 630rpx;
 		height: 88rpx;
@@ -678,13 +728,13 @@ export default {
 		color: #fff;
 		margin: 50rpx auto 80rpx;
 	}
-	
+
 	.wxIco {
 		width: 45rpx;
 		height: 45rpx;
 		margin-right: 20rpx;
 	}
-	
+
 	.my-bg {
 		width: 100%;
 		height: 552rpx;
