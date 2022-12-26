@@ -14,20 +14,50 @@
             </view> -->
       <view class="search-area">
         <view class="search-zone">
-          <view class="search-inner"
-                @tap="goQueryOrder">
+          <view class="search-inner">
             <image class="searchImage"
                    src="/static/pages/images/searchImage@3x.png"></image>
             <input type="text"
-                   disabled="true"
                    class="searchInput"
-                   @confirm="inputSearchEvent"
-                   confirm-type="search"
-                   v-model="billCode"
+                   :focus="focusInput"
+                   v-model.trim="inputValue"
                    placeholder="请输入运单号，支持多家快递公司查件" />
+
+            <image class="clearImage"
+                   v-if="inputValue"
+                   @tap.stop="clearInput"
+                   src="https://fscdn.zto.com/fs41/M04/73/11/CgRReWOpSWeAE-hPAAAFszMVGsw806.png"></image>
             <image class="scanImage"
                    @tap.stop="getOrderNumByCode"
                    src="https://fscdn.zto.com/fs21/M02/BC/A1/CgRRhWOZqJaAc732AAAGwGbWk44414.png"></image>
+          </view>
+          <view class="search-Btn"
+                v-if="inputValue"
+                @tap.stop="imediateOrder">搜索</view>
+        </view>
+        <view class="search-tips">支持查询中通、圆通、申通、韵达、顺丰、宅急送、百世、EMS</view>
+        <view v-if="inputValue"
+              class="queryHistory">
+          <view class="history-header"
+                v-if="historyList.length > 0">
+            <view class="historyTitle">查询历史</view>
+            <image class="history-header-delete"
+                   src="https://fscdn.zto.com/fs41/M01/FD/97/CgRRbWOpX6iAWBuqAAAGr0BWEAY448.png"
+                   @tap.stop="clearHistory"></image>
+          </view>
+          <view class="history-list"
+                v-if="historyList.length > 0">
+            <view class="history-box">
+              <view class="scrollItem"
+                    @tap="selectCurrent(item)"
+                    v-for="(item, index) in historyList"
+                    :key="index">
+                <view class="history-num">{{ item.text }}</view>
+                <image class="delete-icon"
+                       src="https://fscdn.zto.com/fs41/M04/73/11/CgRReWOpSWeAE-hPAAAFszMVGsw806.png"
+                       @tap.stop="deleteHistory(index)"></image>
+              </view>
+            </view>
           </view>
         </view>
         <view class="tab-zone">
@@ -222,13 +252,38 @@
                      @clear="clearDateRange"></time-picker>
       </view>
     </van-popup>
+
+    <!-- 手机号验证 -->
+    <van-popup :show="phoneVisible"
+               custom-class="popup"
+               position="center"
+               @touchmove.native.stop.prevent="touchmove"
+               @click-overlay="onClosePhone">
+      <view class="phone-box">
+        <view class="phone-header">身份验证</view>
+        <image class="close-btn"
+               @tap.stop="onClosePhone"
+               src="/pagesPackage/static/image/shanchu@2x.png"></image>
+        <view class="phone-input-volumn"><input class="phone-input"
+                 type="number"
+                 maxlength="11"
+                 v-model.trim="phone"
+                 placeholder="请输入寄件人或收件人的手机号再次确认" /></view>
+        <view class="bottom-btn">
+          <view class="cancel-btn"
+                @tap="onClosePhone">取消</view>
+          <view class="confirm-btn"
+                @tap="phoneSearch">确认</view>
+        </view>
+      </view>
+    </van-popup>
   </block>
 </template>
 
 <script>
 import vanPopup from '../../components/popup/index';
 import timePicker from '../../components/time-picker/index'
-// pages/phoneSearch/index.js
+import { queryOrderNumMixin } from '@/pagesPackage/mixins/queryOrderNumMixin'
 import { getBills, login, wxGetUserInfo, setBuriedPoint, wxLogin, miniappLogin } from '../../utils/service';
 import { formatDate, mGetDate, isNumber } from '../../utils/util';
 const utils = require('../../utils/util');
@@ -238,6 +293,9 @@ export default {
     timePicker,
     vanPopup
   },
+  mixins: [
+    queryOrderNumMixin
+  ],
   data() {
     return {
       expressList: {
@@ -293,13 +351,22 @@ export default {
       // 是否登录 true: 没有登录， false 登录
       authVisible: false,
       // 授权弹窗
-      loadOver: false // 数据是否全部加载
+      loadOver: false, // 数据是否全部加载
     };
   },
   /**
    * 生命周期函数--监听页面加载
    */
   onLoad: function (options) {
+    // 如果是从其它页面进入页面，获取传入的单号参数
+    let billCode = options.billCode || '';
+    if (billCode) {
+      this.setData({
+        inputValue: billCode
+      });
+      this.imediateOrder()
+    }
+
     let isShowPrompt = uni.getStorageSync('isShowPrompt');
     this.setData({
       isLogin: !app.globalData.store.getters.userInfo ? true : app.globalData.store.getters.mobile ? false : true,
@@ -320,10 +387,26 @@ export default {
   /**
    * 生命周期函数--监听页面显示
    */
-  onShow: function () {
-    this.setData({
-      isLogin: !app.globalData.store.getters.userInfo ? true : app.globalData.store.getters.mobile ? false : true
-    });
+  onShow() {
+    const that = this;
+    that.phone = ''
+    this.focusInput = true
+    this.openId = getApp().globalData.store.getters ? getApp().globalData.store.getters.mobile : null
+    console.log(getApp().globalData.store.getters)
+    try {
+      // 加载磁盘中存储的单号查询历史列表
+      console.log(uni.getStorageSync('historyList'))
+      this.allHistoryList = uni.getStorageSync('historyList') || {}
+
+      that.setData({
+        isLogin: !getApp().globalData.store.getters.userInfo ? true : getApp().globalData.store.getters.mobile ? false : true,
+        historyList: this.allHistoryList[this.openId] || []
+      });
+    } catch (e) {
+      that.setData({
+        historyList: []
+      });
+    }
   },
   /**
    * 页面相关事件处理函数--监听用户下拉动作
@@ -859,481 +942,5 @@ export default {
 };
 </script>
 <style lang="scss" scoped>
-page {
-  height: 100%;
-}
-.lookDetail {
-  position: fixed;
-  bottom: 0;
-  left: 0;
-  width: 100%;
-  background: #eaf4ff;
-  box-shadow: 0px 2rpx 14rpx 0px rgba(177, 177, 177, 0.5);
-  border-radius: 20rpx;
-  .look-column {
-    padding: 14rpx 30rpx;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    .look-column-left {
-      display: flex;
-      align-items: center;
-      .look-column-left-image {
-        width: 40rpx;
-        height: 43rpx;
-      }
-      .look-column-left-text {
-        padding-left: 14rpx;
-        font-size: 28rpx;
-        font-weight: 500;
-        color: #0659ee;
-      }
-    }
-    .look-column-right {
-      .look-column-right-image {
-        width: 60rpx;
-        height: 60rpx;
-      }
-    }
-  }
-}
-.content-list {
-  position: relative;
-  top: 342rpx;
-  padding-top: 20rpx;
-}
-/* pages/phoneSearch/index.wxss */
-.tab-zone {
-  display: flex;
-  background: #0659ee;
-}
-.tab {
-  width: 50%;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-}
-.tab text {
-  display: block;
-  padding: 0.6rem 0;
-  font-size: 32rpx;
-  font-weight: 400;
-  color: rgba(255, 255, 255, 0.8);
-}
-.tab text.active {
-  font-weight: 600;
-  color: #ffffff;
-}
-.tab .line {
-  width: 30%;
-  height: 0.2rem;
-  background: transparent;
-  border-radius: 0.2rem;
-}
-.tab .line.active {
-  background: #ffffff;
-}
-.search-area {
-  position: fixed;
-  width: 100%;
-  top: 0;
-  left: 0;
-  z-index: 10;
-  .tips {
-    padding: 9rpx 20rpx;
-    font-size: 26rpx;
-    font-weight: 400;
-    color: #ff9700;
-    background-color: #fefaf3;
-  }
-  .search-zone {
-    background-color: #0659ee;
-    padding: 15rpx 20rpx;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    .search-inner {
-      position: relative;
-      width: 100%;
-      .searchImage {
-        position: absolute;
-        top: 20rpx;
-        left: 30rpx;
-        width: 30rpx;
-        height: 30rpx;
-      }
-      .searchInput {
-        border-radius: 36rpx;
-        border: 2rpx solid #0659ee;
-        height: 68rpx;
-        padding-left: 70rpx;
-        font-size: 28rpx;
-        background-color: #f7f7f7;
-      }
-      .scanImage {
-        position: absolute;
-        width: 32rpx;
-        height: 32rpx;
-        top: 50%;
-        right: 32rpx;
-        transform: translateY(-50%);
-        z-index: 1000;
-      }
-    }
-  }
-}
-.date-zone {
-  display: flex;
-  justify-content: space-between;
-  padding: 20rpx 22rpx;
-  background: #fff;
-}
-.date-zone view {
-  background-color: #f4f5f6;
-  width: 160rpx;
-  height: 60rpx;
-  line-height: 60rpx;
-  border-radius: 40rpx;
-  text-align: center;
-}
-.date-zone .active {
-  background: #0659ee;
-  color: #fff;
-}
-.flexBetween {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
-
-.ellipsis {
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.pagePrompt {
-  background: #fef9e8;
-  padding: 20rpx;
-  font-size: 24rpx;
-}
-
-.closeIcon {
-  width: 24rpx;
-  height: 24rpx;
-}
-
-.nav {
-  background: #fff;
-  font-size: 32rpx;
-  border-bottom: 2rpx solid #cccccc;
-}
-
-.navItem {
-  width: 50%;
-  text-align: center;
-  line-height: 50rpx;
-  padding: 16rpx 0;
-  border-bottom: 4rpx solid #fff;
-}
-
-.navItemSelected {
-  color: #0659ee;
-  border-bottom: 4rpx solid #0659ee;
-}
-
-.searchBox {
-  padding: 20rpx;
-  font-size: 28rpx;
-  background: #fff;
-}
-
-.billCodeBox {
-  width: 80%;
-  padding: 8rpx 20rpx;
-  border: 2rpx solid #ececec;
-  border-radius: 16rpx;
-  justify-content: flex-start;
-}
-
-.searchIco {
-  width: 28.5rpx;
-  height: 33rpx;
-}
-
-.billCodeInput {
-  margin-left: 20rpx;
-}
-
-.searchType {
-  color: #999999;
-  background: #fff;
-  border: 2rpx solid #999;
-  border-radius: 10rpx;
-}
-
-.searchType text {
-  display: inline-block;
-  padding: 10rpx 20rpx;
-}
-
-.selectedDateType {
-  color: #fff;
-  background: #0659ee;
-}
-
-.searchType text:first-child {
-  border-right: 2rpx solid #999;
-}
-
-.searchDate image {
-  display: inline-block;
-  width: 42rpx;
-  height: 42rpx;
-}
-
-.searchDate .picker {
-  width: 200rpx;
-  height: 42rpx;
-  margin: 0 20rpx;
-  text-align: center;
-}
-
-.searchQuery {
-  color: #0080ff;
-  padding: 10rpx 0 10rpx 20rpx;
-  border-left: 2rpx solid #e6e6e6;
-}
-
-.orderItem {
-  padding: 0 20rpx 20rpx 20rpx;
-  border-radius: 16rpx;
-}
-
-.orderTitle {
-  font-size: 24rpx;
-  color: #999999;
-  padding: 20rpx 30rpx;
-  background-color: #fff;
-  border-bottom: 2rpx solid rgba(0, 0, 0, 0.1);
-}
-.billCode-num {
-  font-size: 26rpx;
-  padding-left: 20rpx;
-  font-weight: 400;
-  color: #333333;
-}
-.ztoLogo {
-  width: 32rpx;
-  height: 32rpx;
-}
-
-.fromText {
-  width: 250rpx;
-}
-
-.orderCon {
-  background-color: #ffffff;
-}
-
-.orderSendType view {
-  width: 42rpx;
-  height: 42rpx;
-  line-height: 42rpx;
-  font-size: 24rpx;
-  text-align: center;
-  border-radius: 50%;
-  color: #fff;
-}
-
-.orderSendType .receipt {
-  background: #ff8a00;
-}
-
-.orderSendType .send {
-  background: #0659ee;
-}
-
-.orderDetail {
-  font-size: 26rpx;
-  padding: 20rpx;
-  border-bottom: 2rpx solid rgba(0, 0, 0, 0.1);
-}
-
-.billCode {
-  color: #333333;
-  justify-content: flex-start;
-}
-
-.billCode .copy {
-  width: 30rpx;
-  height: 30rpx;
-  margin-left: 20rpx;
-}
-
-.userInfo {
-  color: #333333;
-  font-weight: 600;
-  font-size: 28rpx;
-  padding-top: 20rpx;
-  padding-bottom: 10rpx;
-}
-
-.userInfo .name {
-  margin-right: 10rpx;
-}
-
-.address,
-.addressDetail {
-  color: #999999;
-  font-size: 26rpx;
-  font-weight: 400;
-}
-
-.orderState {
-  padding: 20rpx 30rpx;
-  .operationBtn {
-    display: flex;
-    align-items: center;
-    justify-content: flex-end;
-  }
-}
-
-.state {
-  font-size: 28rpx;
-  font-weight: 500;
-  color: #333333;
-  text-align: right;
-}
-.share-btn {
-  height: 64rpx;
-  border-radius: 30rpx;
-  color: #666666;
-  border: 2rpx solid #e5e5e5;
-  font-size: 24rpx;
-  text-align: center;
-  width: 150rpx;
-  background-color: #ffffff;
-  box-sizing: border-box;
-  margin-left: 20rpx;
-  margin-right: 0;
-  &::after {
-    border: none;
-  }
-}
-.seeLogistics {
-  padding: 14rpx 30rpx;
-  border-radius: 30rpx;
-  color: #666666;
-  border: 2rpx solid #e5e5e5;
-  font-size: 24rpx;
-  text-align: center;
-  min-width: 132rpx;
-  box-sizing: border-box;
-  margin-left: 20rpx;
-}
-
-.noData {
-  text-align: center;
-  font-size: 28rpx;
-  color: #999999;
-  margin-top: 200rpx;
-}
-
-.noData image {
-  width: 281rpx;
-  height: 281rpx;
-}
-
-.popup {
-  background: rgba(0, 0, 0, 0) !important;
-}
-
-.authPrinterTotol {
-  width: 100%;
-  /* margin: 0 auto 10px; */
-  background-color: #fff;
-  position: relative;
-  padding-top: 80rpx;
-  text-align: center;
-  overflow: hidden;
-}
-
-.closePopup {
-  position: absolute;
-  right: 20rpx;
-  top: 20rpx;
-  font-size: 60rpx;
-  padding: 0 25rpx;
-  color: #ccc;
-}
-
-.authText {
-  font-size: 36rpx;
-  color: #333333;
-  margin: 30rpx 0;
-}
-
-.authWxLogin {
-  width: 630rpx;
-  height: 88rpx;
-  line-height: 88rpx;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  font-size: 32rpx;
-  background: #00bd64;
-  color: #fff;
-  margin: 50rpx auto 80rpx;
-}
-
-.wxIco {
-  width: 45rpx;
-  height: 45rpx;
-  margin-right: 20rpx;
-}
-
-.noLoginBox {
-  width: 100%;
-  height: 100%;
-  padding: 150rpx 30rpx 50rpx;
-  text-align: center;
-  box-sizing: border-box;
-}
-
-.loginText {
-  color: #999999;
-  font-size: 30rpx;
-  margin-bottom: 70rpx;
-}
-
-.loginBckIco {
-  width: 350rpx;
-  height: 350rpx;
-}
-
-.btn240 {
-  display: inline-block;
-  min-width: 240rpx;
-  height: 80rpx;
-  line-height: 80rpx;
-  font-size: 32rpx;
-  margin-right: 16rpx;
-  vertical-align: middle;
-}
-
-.btn240::after {
-  border: none;
-  border-radius: 0;
-}
-
-.loadOver {
-  width: 100%;
-  height: 70rpx;
-  line-height: 70rpx;
-  text-align: center;
-  color: #999;
-  font-size: 24rpx;
-  background-color: #f2f4f7;
-}
+@import "./style.scss";
 </style>
