@@ -1,5 +1,5 @@
 <template>
-	<view class="realnametywrap" v-if="isShowUp">
+	<view class="realnametywrap" v-if="isShowUper">
 		<view class="realnameDemoinner">
 			<view class="realclosed" @tap="onClosedDemo">×</view>
 			<view class="idcardwrap">
@@ -25,13 +25,13 @@
 		},
 		data () {
 			return {
-				isShowUp: true
+				isShowUper: true
 			}
 		},
 		onLoad(){},
 		methods:{
 			onConfirm(){
-				this.isShowUp = false
+				this.isShowUper = false
 			},
 			onClosedDemo(){
 				uni.showModal({
@@ -52,7 +52,7 @@
 						}
 					}
 				})
-				this.isShowUp =  true
+				this.isShowUper =  true
 			}
 		}
 	}

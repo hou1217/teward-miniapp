@@ -177,6 +177,10 @@
 					siteName: undefined, // 合作网点名称
 					coopBizCode: undefined, // 面单账号
 					
+					
+					//辅助字段
+					cerName: undefined, // 身份证姓名
+					cerNoId: undefined, // 身份证上的号码
 					cervalidDate: undefined,// 营业时间
 					validdate: undefined, // 身份证有效期
 					regionText: undefined, // 发货地址
@@ -184,7 +188,7 @@
 					certValidEnd: undefined, // 营业执照有效期结束时间
 				},
 				authVisible: false,
-				shareCode: 'JlT1HGLRhBSTC+rCytvjWg==',
+				shareCode: 'd5okSbX3eR2pVEGHAkUxDw==',
 				
 				showUp: false,// 打开上传图片的示例
 				imageKey: undefined // 图片的类型
@@ -231,7 +235,7 @@
 								disabled: false
 							},
 							{
-								prop: 'name',
+								prop: 'cerName',
 								wrapClasses: 'cell',
 								innerWrapClasses: 'flex',
 								label: '姓名',
@@ -240,7 +244,7 @@
 								disabled: false
 							},
 							{
-								prop: 'certNo',
+								prop: 'cerNoId',
 								wrapClasses: 'cell',
 								innerWrapClasses: 'flex',
 								label: '身份证号',
@@ -303,7 +307,7 @@
 								prop: 'certNo',
 								wrapClasses: 'cell',
 								innerWrapClasses: 'flex',
-								label: '身份证号',
+								label: '法人身份证号',
 								required: true,
 								type: 'input',
 								disabled: false
@@ -522,7 +526,9 @@
 			// 通过shareCode获取部分数据
 			async getQueryCertificationInfo(){
 				const shareCode = this.shareCode
-				const {status, result, message} = await queryCertificationInfo({shareCode})
+				const res = await queryCertificationInfo({shareCode})
+				if(!res) return
+				const {status, result, message} = res
 				if(status){
 					const {sendAddress,companyAuthentication,personalIdentity,contactMan,contactManMobile,
 					contactManPhone,coopBizCode,firstChannelId,goodsTypeList,merchantName,
@@ -552,8 +558,8 @@
 					if(personalIdentity){
 						const {idNoType,idFullName,idNo,idNoPicUrl,idNoVersoPicUrl,perIdcardValidBegin,perIdcardValidEnd} = personalIdentity
 						this.formModel['certType'] = idNoType
-						this.formModel['name'] = idFullName
-						this.formModel['certNo'] = idNo
+						this.formModel['cerName'] = idFullName
+						this.formModel['cerNoId'] = idNo
 						this.formModel['frontUrl'] = idNoPicUrl
 						this.formModel['reverseUrl'] = idNoPicUrl
 						this.formModel['validStart'] = perIdcardValidBegin
@@ -569,6 +575,7 @@
 			},
 			async onSubmit(){
 				const {
+					cerNoId,cerName,
 					qualType,certType,name,creditCode,address,companyName,certNo,validStart,validEnd,certValidStart,certValidEnd,
 					sendAddress,contactManMobile,contactMan,goodsTypeList,merchantName,siteCode,siteName,
 					firstChannelId,secondChannelId
@@ -576,7 +583,7 @@
 					let params = {}
 					if(qualType === CRE_TYPES.PERSONAL.key) {//个人
 						params = {
-							realNameInfo:{qualType,certType,name,certNo,validStart,validEnd},
+							realNameInfo:{qualType,certType,name:cerName,certNo:cerNoId,validStart,validEnd},
 							merchantName,goodsTypeList,sendAddress,
 							contactManMobile,firstChannelId,secondChannelId,siteCode,siteName
 						}
@@ -750,8 +757,8 @@
 				            that.formModel[key] = imgUrl
 										if(key === 'frontUrl') {
 											const {qualificationIDCard, qualificationName} = result
-											that.formModel['certNo'] = qualificationIDCard
-											that.formModel['name'] = qualificationName
+											that.formModel['cerNoId'] = qualificationIDCard
+											that.formModel['cerName'] = qualificationName
 										} else if (key === 'reverseUrl') {
 											const {qualificationValidBegin, qualificationValidEnd} = result
 											that.formModel['validStart'] = qualificationValidBegin
