@@ -81,6 +81,7 @@
 				if (!this.validateSubmit()) return
 
 				try {
+					app.globalData.zcatTrack('弹窗-提交地址-点击')
 					const res = await addAddressApi(this.form)
 					console.log(this.form, res)
 					const {

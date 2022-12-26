@@ -471,6 +471,7 @@ export default {
 		}).then(res => {
 			if (res.status) {
 				if (res.result.status === 1) {
+					app.globalData.zcatTrack('弹窗-商家节活动-弹窗次数')
 					this.activityVisible = true
 				} else {
 					this.activityVisible = false

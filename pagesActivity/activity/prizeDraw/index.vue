@@ -1,6 +1,6 @@
 <template>
     <view class="prize-draw">
-		<image class="prize-bkg" mode="scaleToFill" src="https://fscdn.zto.com/fs8/M02/C9/64/CgRUnWObzk2Ad_RoAEiIirdWGkM570.png"></image>
+		<image class="prize-bkg" mode="scaleToFill" src="https://fscdn.zto.com/fs41/M09/6F/06/CgRReWOpP8qAcNGbAEXjd6-3NFs392.png"></image>
 		<view class="activity-info">
 			<view class="join-method" v-if="!isEnd">
 				<view class="photoList">
@@ -195,10 +195,10 @@ export default {
 	onShareAppMessage: async function (ops) {
 		let url = '';
 		if (ops.from === 'button') {
-			app.globalData.zcatTrack('立即邀请')
+			app.globalData.zcatTrack('活动页-立即邀请')
 			url = '/pagesActivity/activity/prizeDraw/index?mobile=' + app.globalData.store.getters.mobile + '&from=WX'
 		} else {
-			app.globalData.zcatTrack('菜单分享')
+			app.globalData.zcatTrack('活动页-菜单分享')
 			url = '/pagesActivity/activity/prizeDraw/index?mobile=' + this.sharePersonalCode + '&from=' + this.shareFrom
 		}
 	  console.log('url==============', url)
@@ -346,6 +346,9 @@ export default {
 				          	helperPhoto: resUser.userInfo.avatarUrl
 				          }).then(res => {
 				          	that.hasLottery = true
+							if (res.status) {
+								app.globalData.zcatTrack('活动页-助力次数')
+							}
 				          	uni.showToast({
 				          	  title: res.message,
 				          	  icon: 'none',
@@ -372,6 +375,9 @@ export default {
 					helperPhoto: uni.getStorageSync('shareUserInfo').avatarUrl
 				}).then(res => {
 					this.hasLottery = true
+					if (res.status) {
+						app.globalData.zcatTrack('活动页-助力次数')
+					}
 					uni.showToast({
 					  title: res.message,
 					  icon: 'none',
@@ -400,7 +406,7 @@ export default {
 			console.log('this.sharePersonalCode', this.sharePersonalCode)
 			console.log('this.shareFrom', this.shareFrom)
 			if (this.sharePersonalCode && this.shareFrom && !this.hasLottery) {
-				this.helpVisible = true
+				// this.helpVisible = true
 				await this.lotteryHelp()
 			} else {
 				await this.checkEface()
@@ -524,7 +530,7 @@ export default {
 </script>
 <style scoped lang="scss">
 	.help-popup-detail {
-		background: url('https://fscdn.zto.com/fs21/M02/67/B3/CgRRhWOgE0mAdj0-ABhdywpf4SM179.png') center center no-repeat;
+		background: url('https://fscdn.zto.com/fs41/M03/FA/76/CgRRbWOpWPWAQ-KYABWgVif0uUk600.png') center center no-repeat;
 		background-size: 558rpx 904rpx;
 		width: 558rpx;
 		height: 904rpx;
@@ -568,6 +574,7 @@ export default {
 		.prize-bkg {
 			width: 100%;
 			height: 2600rpx;
+			display: block;
 		}
 		.activity-info {
 			position: absolute;
