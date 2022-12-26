@@ -15,10 +15,10 @@
 					<button class="invite-btn" open-type="share" v-else-if="isLogin && hasEface && activityDetail === 1">
 						<image mode="scaleToFill" v-if="activityDetail === 1" src="https://fscdn.zto.com/fs21/M02/F1/4E/CgRRhWObzkqAJPrZAABfSkZfR6U020.png" class="operationBtn"></image>
 					</button>
-					<button class="invite-btn" v-else>
+					<view class="invite-btn" v-else>
 						<image mode="scaleToFill" @tap="goPrize" v-if="activityDetail === 2" src="https://fscdn.zto.com/fs8/M03/83/FB/CgRRcWObzkqAYGzWAABNW4251jY661.png" class="operationBtn"></image>
 						<image mode="scaleToFill" v-if="activityDetail === 3" src="https://fscdn.zto.com/fs21/M02/F1/4E/CgRRhWObzkqAHqxBAABLwANIci0592.png" class="operationBtn"></image>
-					</button>
+					</view>
 
 				</view>
 			</view>
@@ -340,7 +340,7 @@ export default {
 		checkActivityDetail() {
 			activityDetailApi({}).then(res => {
 				if (res.status) {
-					this.activityDetail = res.result.lotteryStatus
+					this.activityDetail = 2
 					console.log('this.activityDetail', this.activityDetail)
 					this.photoList = res.result.helperPhoto || []
 				}
