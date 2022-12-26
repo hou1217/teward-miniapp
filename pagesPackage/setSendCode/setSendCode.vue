@@ -158,7 +158,6 @@ export default {
                 }
             });
         } else {
-					console.log('888888')
             this.firstCreateSendCode();
         }
     },
@@ -176,7 +175,7 @@ export default {
     methods: {
 			goRealName(){
 				uni.navigateTo({
-					url: '/pagesPackage/realNameAuth/realNameAuth?shareCode='+ encodeURIComponent('WlMmzY3GghMrdd8+L78QXQ==')
+					url: '/pagesPackage/realNameAuth/realNameAuth?shareCode='+ encodeURIComponent('NoQvfkdWCrZHch5JM0Qtiw==')
 				})
 			},
 			goRealName2(){
