@@ -308,7 +308,7 @@ export default {
       }).then(res => {
         if (res.status) {
           this.prizeInfo = res.result
-          if (res.result) {
+          if (res.result && res.result.giftName) {
             this.gift = res.result.giftName
             this.awardImgUrl = res.result.giftUrl
             this.$refs.lotteryAlert.open()
