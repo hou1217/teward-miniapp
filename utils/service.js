@@ -3,7 +3,7 @@ import { dto } from '@/utils/userDto.js'
 import { systemExpresses } from '../service/data'
 const { zcat } = require('./zcat.uni.min.js')
 const CONTENT_TYPE = 'application/x-www-form-urlencoded; charset=UTF-8'
-export const ENV = 'test2'
+export const ENV = 'test'
 export const baseUrl = {
   dev: 'https://kdgjxcx.gw-dev.ztosys.com',
   // test: 'https://kdgj2.test.ztosys.com',
