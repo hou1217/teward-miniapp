@@ -370,7 +370,7 @@ export default {
 			this.efaceVisible = false
 			app.globalData.zcatTrack('绑定电子面单-点击次数')
 			uni.navigateTo({
-				url: '/pagesPackage/center/page/eFace/eFace?source=6'
+				url: '/pagesPackage/center/page/eFaceAccount/eFaceAccount?source=6'
 			})
 		},
 		// 检查电子面单

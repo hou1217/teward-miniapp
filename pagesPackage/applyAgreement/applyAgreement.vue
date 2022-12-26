@@ -306,7 +306,8 @@ export default {
             agree: true,
             authVisible: false,
             options: null,
-            userMobile: '' // 用户手机号
+            userMobile: '', // 用户手机号
+			source: ''
         };
     },
     /**
@@ -319,7 +320,7 @@ export default {
             options,
             userMobile: app.globalData.store.getters.mobile
         });
-
+		this.source = options.source || ''
         if (options.from === 'realName') {
             uni.setNavigationBarTitle({
                 title: '协议关系实名'
@@ -828,7 +829,8 @@ export default {
                     address: this.address,
                     shopName: this.shopName,
                     avgCount: this.amounts[this.amountsIndex].value,
-                    payWay: this.ways[this.waysIndex].value
+                    payWay: this.ways[this.waysIndex].value,
+					source: this.source
                 })
             })
                 .then((res) => {

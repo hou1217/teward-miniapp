@@ -280,7 +280,8 @@ export default {
 
             faceAccount: {},
             authVisible: false,
-			platformElectronicList: []
+			platformElectronicList: [],
+			source: ''
         };
     },
     /**
@@ -296,7 +297,7 @@ export default {
                 from: options.from
             });
         }
-
+		this.source = options.source || ''
         console.log(options);
 
         if (!app.globalData.store.getters.mobile || !app.globalData.store.getters.userInfo) {
@@ -615,7 +616,7 @@ export default {
             let efaceList = '';
             // this.handleAccountPopup();
             uni.navigateTo({
-                url: '../eFace/eFace?eList=' + efaceList
+                url: '../eFace/eFace?eList=' + efaceList + '&source=' + this.source
             });
         },
 
@@ -779,7 +780,7 @@ export default {
                     );
                     app.globalData.query = {};
                     uni.navigateTo({
-                        url: `/pagesPackage/applyAgreement/applyAgreement?staffCode=${staffCode}`
+                        url: `/pagesPackage/applyAgreement/applyAgreement?staffCode=${staffCode}&source=${this.source}`
                     });
                 }
             });
