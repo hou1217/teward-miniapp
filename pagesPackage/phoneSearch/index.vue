@@ -450,6 +450,11 @@ export default {
     }
   },
   methods: {
+    clearInput() {
+      this.$nextTick(() => {
+        this.inputValue = ''
+      })
+    },
     confirmDate(e) {
       console.log(e);
       // this.timeRange = [e.range.before, e.range.after]

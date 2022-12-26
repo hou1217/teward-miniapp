@@ -161,11 +161,6 @@ export default {
     }
   },
   methods: {
-    clearInput() {
-      this.$nextTick(() => {
-        this.inputValue = ''
-      })
-    },
     phoneSearch() {
       if (!isMobile(this.phone)) {
         uni.showToast({
