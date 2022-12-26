@@ -97,9 +97,7 @@ const strUnicode2Ansi = async (asContents) => {
 
     var len1 = asContents.length;
     var temp = '';
-	console.log('len1', len1)
     for (var i = 0; i < len1; i++) {
-		console.log('i=============', i)
         var varasc = asContents.charCodeAt(i);
         if (varasc < 0) varasc += 65536;
         if (varasc > 127) varasc = await UnicodeToAnsi(varasc);
@@ -423,16 +421,16 @@ class BleUtil {
                 }
             }
         }; // 先关闭适配器
-		let isIOS = false;
-
-		if (app.globalData.userSystem.indexOf('IOS') >= 0) {
-		    isIOS = true;
-		}
-		if (!isIOS) {
-			await this.bleWrapper.closeBluetoothAdapter();
-			console.log('closeBluetoothAdapter end=======')
-		}
-		// await this.bleWrapper.closeBluetoothAdapter();
+		// let isIOS = false;
+        //
+		// if (app.globalData.userSystem.indexOf('IOS') >= 0) {
+		//     isIOS = true;
+		// }
+		// if (!isIOS) {
+		// 	await this.bleWrapper.closeBluetoothAdapter();
+		// 	console.log('closeBluetoothAdapter end=======')
+		// }
+		await this.bleWrapper.closeBluetoothAdapter();
 		// console.log('closeBluetoothAdapter end=======')
         // 初始化蓝牙模块
         await this.bleWrapper
