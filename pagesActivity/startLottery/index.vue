@@ -44,6 +44,7 @@ import { commonMixin } from '@/utils/mixins/commonMixin'
 import { debounce } from '@/utils/util'
 import receiverInfoFromPopup from '../../pages/index/components/ReceiverInfoFormPopup'
 import submitSuccessPopup from '../../pages/index/components/SubmitSuccessPopup'
+const app = getApp()
 export default {
   components: {
     lffBarrage,
@@ -157,6 +158,7 @@ export default {
       })
     },
     lottery: debounce(async function () {
+		app.globalData.zcatTrack('抽奖页-点击【开始抽奖】')
       const isLogin = await this.queryHandleUserAuth()
       console.log('-----isLogin:', isLogin)
       if (isLogin) {
