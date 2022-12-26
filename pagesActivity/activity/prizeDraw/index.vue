@@ -183,7 +183,7 @@ export default {
   data() {
     return {
       helpMessage: '助力成功',
-      helpResultVisible: true,
+      helpResultVisible: false,
       successV: false,
       receiverVisible: false,
       bgImgUrl: 'https://fscdn.zto.com/fs21/M03/CD/EC/CgRRhWOiwXKAHBoeAAOBQoYLHBU752.png',
