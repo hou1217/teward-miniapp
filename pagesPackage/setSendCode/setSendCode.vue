@@ -25,7 +25,7 @@
 								<view class="diviceLine"></view>
 								<view class="codeSendStatewrap">
 									<view class="codeSendState">
-										<text class="ststetext">寄件码状态</text>
+										<text class="ststetext" @click="goRealName2">寄件码状态</text>
 										<view class="switchstate">
 											<view class="blank" @tap="asyncChangeState"></view>
 											<text class="statetext" :class="{'stateactive':codeSendState}">{{codeSendState?'接单中':'暂停接单'}}</text>
@@ -176,8 +176,13 @@ export default {
     methods: {
 			goRealName(){
 				uni.navigateTo({
-					url: '/pagesPackage/realNameAuth/realNameAuth'
+					url: '/pagesPackage/realNameAuth/realNameAuth?shareCode='+ encodeURIComponent('WlMmzY3GghMrdd8+L78QXQ==')
 				})
+			},
+			goRealName2(){
+					uni.navigateTo({
+						url: '/pagesPackage/realNameAuth/realNameAuth?shareCode='+ encodeURIComponent('ApyYEXcNWu5aXAZr29GnbQ==')
+					})
 			},
 			asyncChangeState() {
 				let that = this

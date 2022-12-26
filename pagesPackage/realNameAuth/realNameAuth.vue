@@ -188,7 +188,7 @@
 					certValidEnd: undefined, // 营业执照有效期结束时间
 				},
 				authVisible: false,
-				shareCode: 'd5okSbX3eR2pVEGHAkUxDw==',
+				shareCode: 'VLtYcbOnNI8rLjzF+reLxg==',
 				
 				showUp: false,// 打开上传图片的示例
 				imageKey: undefined // 图片的类型
@@ -510,7 +510,7 @@
 			}
 		},
 		onLoad(options){
-			if(options?.shareCode) this.shareCode = options.shareCode
+			if(options?.shareCode) this.shareCode = decodeURIComponent(options.shareCode)
 			if(this.handleUserAuth()){
 				this.getQueryCertificationInfo()
 			}
