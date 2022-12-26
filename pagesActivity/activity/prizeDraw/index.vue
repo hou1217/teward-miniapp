@@ -195,10 +195,10 @@ export default {
 	onShareAppMessage: async function (ops) {
 		let url = '';
 		if (ops.from === 'button') {
-			app.globalData.zcatTrack('立即邀请')
+			app.globalData.zcatTrack('活动页-立即邀请')
 			url = '/pagesActivity/activity/prizeDraw/index?mobile=' + app.globalData.store.getters.mobile + '&from=WX'
 		} else {
-			app.globalData.zcatTrack('菜单分享')
+			app.globalData.zcatTrack('活动页-菜单分享')
 			url = '/pagesActivity/activity/prizeDraw/index?mobile=' + this.sharePersonalCode + '&from=' + this.shareFrom
 		}
 	  console.log('url==============', url)
@@ -346,6 +346,9 @@ export default {
 				          	helperPhoto: resUser.userInfo.avatarUrl
 				          }).then(res => {
 				          	that.hasLottery = true
+							if (res.status) {
+								app.globalData.zcatTrack('活动页-助力次数')
+							}
 				          	uni.showToast({
 				          	  title: res.message,
 				          	  icon: 'none',
