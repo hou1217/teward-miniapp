@@ -556,7 +556,7 @@ export default {
 </script>
 <style scoped lang="scss">
 	.help-result-popup-detail {
-		background: url('https://fscdn.zto.com/fs41/M0B/88/28/CgRReWOpfhuAC3ELAAEBFYYaOzA205.png') center center no-repeat;
+		background: url('https://fscdn.zto.com/fs41/M0B/20/AA/CgRRbWOqZHiAcscUAAAVtqTsf_U501.png') center center no-repeat;
 		background-size: 403rpx 232rpx;
 		width: 403rpx;
 		height: 232rpx;
@@ -567,7 +567,7 @@ export default {
 			text-align: center;
 			width: 100%;
 			.help-messsage {
-				font-size: 28rpx;
+				font-size: 26rpx;
 				color: #333333;
 				padding-top: 50rpx;
 			}
