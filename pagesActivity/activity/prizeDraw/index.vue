@@ -423,14 +423,11 @@ export default {
 			if (!this.isLogin) return false
 			await this.recordActivitySource()
 			await this.judgeActivityValidity()
-			console.log('this.sharePersonalCode', this.sharePersonalCode)
-			console.log('this.shareFrom', this.shareFrom)
+			await this.checkEface()
 			if (this.sharePersonalCode && this.shareFrom && !this.hasLottery) {
-				// this.helpVisible = true
 				await this.lotteryHelp()
-			} else {
-				await this.checkEface()
 			}
+			
 			await this.checkActivityDetail()
 		},
 		async checkActivityTime() {
@@ -456,21 +453,32 @@ export default {
 						this.hasEface = true
 					} else {
 						this.hasEface = false
-						this.efaceVisible = true
-						app.globalData.zcatTrack('绑定电子面单-弹窗次数')
+						if (this.sharePersonalCode && this.shareFrom) {
+							
+						} else {
+							this.efaceVisible = true
+							app.globalData.zcatTrack('绑定电子面单-弹窗次数')
+						}
+						
 					}
 
 				} else {
 					this.hasEface = false
-					if(res.statusCode === 500 || res.statusCode === '500') {
-						this.efaceVisible = true
+					if (this.sharePersonalCode && this.shareFrom) {
+						
 					} else {
-						uni.showToast({
-						  title: res.message,
-						  icon: 'none',
-						  mask: true
-						});
+						if(res.statusCode === 500 || res.statusCode === '500') {
+							this.efaceVisible = true
+							app.globalData.zcatTrack('绑定电子面单-弹窗次数')
+						} else {
+							uni.showToast({
+							  title: res.message,
+							  icon: 'none',
+							  mask: true
+							});
+						}
 					}
+					
 					
 				}
 			})
