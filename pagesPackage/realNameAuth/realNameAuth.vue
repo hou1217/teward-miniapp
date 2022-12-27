@@ -760,6 +760,16 @@
 											const {qualificationIDCard, qualificationName} = result
 											that.formModel['cerNoId'] = qualificationIDCard
 											that.formModel['cerName'] = qualificationName
+											if(!qualificationIDCard || !qualificationName){
+												uni.showModal({
+												    title: '部分识别',
+												    content: '部分信息无法识别,请重新上传',
+												    showCancel: false,
+												    confirmText: '确定',
+												    cancelColor: '#333333',
+												    confirmColor: '#0659EE'
+												})
+											}
 										} else if (key === 'reverseUrl') {
 											const {qualificationValidBegin, qualificationValidEnd} = result
 											that.formModel['validStart'] = qualificationValidBegin
@@ -773,23 +783,33 @@
 											that.formModel['certValidStart'] = qualificationValidBegin
 											that.formModel['certValidEnd'] = qualificationValidEnd
 											that.formModel['cervalidDate'] = `${qualificationValidBegin} 至 ${qualificationValidEnd}`
-
+											
+											if(!qualificationAddress || !qualificationBusinessName || !qualificationCreditCode || !qualificationName || !qualificationValidBegin || !qualificationValidEnd){
+												uni.showModal({
+												    title: '部分识别',
+												    content: '部分信息无法识别,请重新上传',
+												    showCancel: false,
+												    confirmText: '确定',
+												    cancelColor: '#333333',
+												    confirmColor: '#0659EE'
+												})
+											}
 										}
 				        } else {
 				            uni.showModal({
-				                title: '图片解析失败',
-				                content: message,
+				                title: '识别失败',
+				                content: '识别失败,请提升照片清晰度后重试',
 				                showCancel: false,
 				                confirmText: '确定',
 				                cancelColor: '#333333',
 				                confirmColor: '#0659EE'
-				            });
+				            })
 				        }
 				    },
 				    fail: function (res) {
 				        uni.showModal({
-				            title: '图片解析失败',
-				            content: '图片解析失败,请稍后重试',
+				            title: '识别失败',
+				            content: '识别失败,请提升照片清晰度后重试',
 				            showCancel: false,
 				            confirmText: '确定',
 				            cancelColor: '#333333',
@@ -1238,7 +1258,7 @@
 		margin-right: 20rpx;
 		input{
 			height: 88rpx;
-			padding-left: 30rpx;
+			padding-left: 250rpx;
 		}
 	}
 	.disabled{
