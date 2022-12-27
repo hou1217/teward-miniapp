@@ -43,7 +43,7 @@
 								<template v-else-if="cell.type === `${CRE_TYPES.PERSONAL.key}-files`">
 									<view class="cer_img_content" @tap="onUploadImg('frontUrl')">
 										<view class="cer_img">
-											<image class="cer_img__bg" :src="formModel.frontUrl?formModel.frontUrl:'/pagesPackage/static/image/sfz_tx.png'"></image>
+											<image class="cer_img__bg" :src="formModel.frontUrl?'https://fscdn.zto.com/fs21/M02/9F/D1/CgRRhGOqg8-AYhisAADSkmR8YrY655.png':'/pagesPackage/static/image/sfz_tx.png'"></image>
 											<image v-if="!formModel.frontUrl" class="cer_img__fg" src="/pagesPackage/static/image/zxj.png"></image>
 											<view v-if="formModel.frontUrl" class="inputagain">重新上传</view>
 										</view>
@@ -53,7 +53,7 @@
 									</view>
 									<view class="cer_img_content" @tap="onUploadImg('reverseUrl')">
 										<view class="cer_img">
-											<image class="cer_img__bg" :src="formModel.reverseUrl?formModel.reverseUrl:'/pagesPackage/static/image/sfz_gh.png'"></image>
+											<image class="cer_img__bg" :src="formModel.reverseUrl?'https://fscdn.zto.com/fs41/M0B/AB/27/CgRReWOqg8uAH-B-AAD3hiOXNjE300.png':'/pagesPackage/static/image/sfz_gh.png'"></image>
 											<image class="cer_img__fg" v-if="!formModel.reverseUrl" src="/pagesPackage/static/image/zxj.png"></image>
 											<view v-if="formModel.reverseUrl" class="inputagain">重新上传</view>
 										</view>
@@ -66,7 +66,7 @@
 									<view class="cer_img_content">
 										<view class="business_license_img_content">
 											<view class="business_license_img" @tap="onUploadImg('certUrl')">
-												<image class="business_license_img__bg" :src="formModel.certUrl?formModel.certUrl:'/pagesPackage/static/image/yyzz.png'"></image>
+												<image class="business_license_img__bg" :src="formModel.certUrl?'https://fscdn.zto.com/fs41/M08/AB/22/CgRReWOqg72AOQ6RAAHKM4LPsVk601.png':'/pagesPackage/static/image/yyzz.png'"></image>
 												<image class="business_license_img__fg" v-if="!formModel.certUrl"  src="/pagesPackage/static/image/zxj.png"></image>
 												<view v-if="formModel.certUrl" class="inputagain">重新上传</view>
 											</view>
@@ -636,7 +636,7 @@
 						})
 						return
 					}
-					if(!params.contactManMobile.includes('****') && !isMobile(params.contactManMobile)){
+					if(!params?.contactManMobile.includes('****') && !isMobile(params?.contactManMobile)){
 						uni.showToast({
 						    title: '手机号格式有误',
 						    icon: 'none',
