@@ -51,6 +51,10 @@
         </view>
 
         <canvasdrawer :painting="painting" @getImage="eventGetImage" />
+        <view style="position: fixed;top: 60rpx;left: 0;z-index: 999;width: 100%;display: flex;">
+            <input type="text" style="border: 2rpx solid blue;background: #f7b2e5;width: 80%;" v-model="shareCode"><text style="margin-left: 20rpx;" @tap="goRealName()">GO</text>
+        </view>
+
     </block>
 </template>
 
@@ -85,7 +89,8 @@ export default {
             },
 			      wxUer: null,
 						codeSendState: true,
-						isHightScreen: false
+						isHightScreen: false,
+                        shareCode: ''
         };
     },
     /**
@@ -175,15 +180,12 @@ export default {
     methods: {
 			// 测试用的
 			goRealName(){
+				if(!this.shareCode) return
 				uni.navigateTo({
-					url: '/pagesPackage/realNameAuth/realNameAuth?shareCode='+ encodeURIComponent('NoQvfkdWCrZHch5JM0Qtiw==')
+					url: '/pagesPackage/realNameAuth/realNameAuth?shareCode='+ encodeURIComponent(this.shareCode)
 				})
 			},
-			goRealName2(){
-					uni.navigateTo({
-						url: '/pagesPackage/realNameAuth/realNameAuth?shareCode='+ encodeURIComponent('ApyYEXcNWu5aXAZr29GnbQ==')
-					})
-			},
+
 			asyncChangeState() {
 				let that = this
 				uni.showModal({
