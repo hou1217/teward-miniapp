@@ -261,7 +261,7 @@ export default {
 			}).then(res => {
 				if (res.status) {
 					this.prizeInfo = res.result
-					if(res.result) {
+					if(res.result.giftName) {
 						this.gift = res.result.giftName
 						this.awardImgUrl = res.result.giftUrl
 						this.$refs.lotteryAlert.open()
@@ -375,8 +375,11 @@ export default {
 							if (res.status) {
 								app.globalData.zcatTrack('活动页-助力次数')
 							}
-							that.helpMessage = res.message
-							that.helpResultVisible = true
+							if (res.statusCode === 200 || res.statusCode === 505 || res.statusCode === 506 || res.statusCode === 507) {
+								that.helpMessage = res.message
+								that.helpResultVisible = true
+							}
+							
 				          })
 				        },
 				        fail: (resUser) => {
@@ -401,8 +404,10 @@ export default {
 					if (res.status) {
 						app.globalData.zcatTrack('活动页-助力次数')
 					}
-					that.helpMessage = res.message
-					that.helpResultVisible = true
+					if (res.statusCode === 200 || res.statusCode === 505 || res.statusCode === 506 || res.statusCode === 507) {
+						that.helpMessage = res.message
+						that.helpResultVisible = true
+					}
 				})
 			}
 
