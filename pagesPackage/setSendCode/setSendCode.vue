@@ -18,7 +18,7 @@
 																: '设置寄件人信息生成二维码'
 												}}</text>
 												<text class="editicon"></text>
-												
+
 										</view>
 									</view>
 								</view>
@@ -43,11 +43,11 @@
 						</view>
             <view class="btnBox" :class="isHightScreen?'fixbtoom':''">
                 <button class="btn saveImage" @tap="saveImage">保存图片</button>
-				
+
                 <button class="btn shareDimensionCode" v-if="wxUer" open-type="share">分享寄件码</button>
 				<button class="btn shareDimensionCode" v-else @click="getShareUserInfo">分享寄件码</button>
             </view>
-            
+
         </view>
 
         <canvasdrawer :painting="painting" @getImage="eventGetImage" />
@@ -98,8 +98,8 @@ export default {
             eventId: '45003'
         };
         setBuriedPoint(params);
-				
-				uni.getSystemInfo({ 
+
+				uni.getSystemInfo({
 					success: (res) => {
 						if(res.windowHeight > 650) {
 							this.isHightScreen = true
@@ -599,7 +599,7 @@ page{
 		justify-content: flex-start;
 		align-items: center;
     box-sizing: border-box;
-    
+
 }
 .editicon{
 	display: inline-block;
@@ -699,7 +699,7 @@ page{
 }
 .shareDimensionCode {
     background-color: #ffffff;
-    
+
 }
 
 .useHelp {

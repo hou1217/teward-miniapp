@@ -86,7 +86,7 @@
 		</view>
 		<!-- 省-市-区选择弹框 -->
 		<region ref="regionRef" :region-txt="regionText" @confirmDate="confirmRegion" @cancel="cancelRegion"></region>
-		
+
 		<!-- 授权弹窗 -->
 		<van-popup :show="authVisible" custom-class="popup" position="bottom" @touchmove.native.stop.prevent="touchmove" @close="closeAuthPopup" @click-overlay="closeAuthPopup">
 		    <view class="PrinterTotol">
@@ -98,7 +98,7 @@
 		        </button>
 		    </view>
 		</van-popup>
-		
+
 		<UploadDemo @onChooseImage="onChooseImage" :showUp.sync="showUp" :imageKey="imageKey"/>
 		<RealNameDialog :siteName="formModel.siteName"/>
 	</view>
@@ -165,19 +165,19 @@
 					certUrl: undefined, // 营业执照url
 					frontUrl: undefined,// 身份证正面url
 					reverseUrl: undefined, // 身份证反面url
-					
+
 					contactManMobile: undefined, //联系手机
 					contactMan: undefined, // 联系人
 					goodsTypeList: [],
-					
+
 					secondChannelId: undefined,//2级渠道id
 					firstChannelId: undefined,//一级渠道id
 					merchantName: undefined, // 店铺名称
 					siteCode: undefined, // 合作网点编号
 					siteName: undefined, // 合作网点名称
 					coopBizCode: undefined, // 面单账号
-					
-					
+
+
 					//辅助字段
 					cerName: undefined, // 身份证姓名
 					cerNoId: undefined, // 身份证上的号码
@@ -189,7 +189,7 @@
 				},
 				authVisible: false,
 				shareCode: 'VLtYcbOnNI8rLjzF+reLxg==',
-				
+
 				showUp: false,// 打开上传图片的示例
 				imageKey: undefined // 图片的类型
 			}
@@ -504,7 +504,7 @@
 					(['certNo','name'].includes(prop) && this.formModel.frontUrl)||
 					(prop === 'validdate' && this.formModel.reverseUrl)||
 					(['creditCode','address','companyName','cervalidDate','name','certNo'].includes(prop) && this.formModel.certUrl)
-					
+
 					return showIDIofo
 				}
 			}
@@ -516,7 +516,7 @@
 				this.getQueryCertificationInfo()
 			}
 		},
-		onShow(){},		
+		onShow(){},
 		methods: {
 			bindStartChange(e){
 				this.formModel.validStart = e.detail.value
@@ -555,7 +555,7 @@
 						this.formModel['validStart'] = comBusinessBegin
 						this.formModel['validEnd'] = comBusinessEnd
 					}
-					
+
 					if(personalIdentity){
 						const {idNoType,idFullName,idNo,idNoPicUrl,idNoVersoPicUrl,perIdcardValidBegin,perIdcardValidEnd} = personalIdentity
 						this.formModel['certType'] = idNoType
@@ -566,7 +566,7 @@
 						this.formModel['validStart'] = perIdcardValidBegin
 						this.formModel['validEnd'] = perIdcardValidEnd
 					}
-					
+
 				} else {
 					uni.showToast({
 						title: message,
@@ -723,7 +723,7 @@
 						that.upLoadImage(key,imgUrl)
 					}
 				})
-	
+
 			},
 			upLoadImage(key,imgUrl){
 				uni.showLoading({
@@ -773,7 +773,7 @@
 											that.formModel['certValidStart'] = qualificationValidBegin
 											that.formModel['certValidEnd'] = qualificationValidEnd
 											that.formModel['cervalidDate'] = `${qualificationValidBegin} 至 ${qualificationValidEnd}`
-											
+
 										}
 				        } else {
 				            uni.showModal({
@@ -802,7 +802,7 @@
 				    }
 				})
 			},
-			
+
 			/**
 			 * 选择省市区
 			 */
@@ -825,7 +825,7 @@
 				this.formModel.sendAddress.district = district
 				this.$refs.regionRef.hideRegion()
 			},
-			
+
 			/**
 			 * 取消省市区选择
 			 */
@@ -859,7 +859,7 @@
 											confirmColor: '#0659EE',
 											success: function (res) {
 												uni.hideLoading();
-			
+
 												if (res.confirm) {
 													uni.navigateTo({
 														url: '/pages/authorization/authorization'
@@ -880,14 +880,14 @@
 			    });
 			    return false;
 			  }
-			
+
 			  return true;
 			},
 			// 关闭授权弹窗
 			closeAuthPopup() {
 					this.authVisible = false
 			},
-			
+
 			getUserInfo (e) {
 			    if (e.detail.errMsg == 'getUserInfo:fail auth deny') {
 			        uni.hideLoading();
