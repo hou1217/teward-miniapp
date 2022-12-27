@@ -9,7 +9,8 @@
 				</view>
 			</view>
 			<view class="btnwraps">
-				<view class="btnssa" @tap="onConfirm">立即认证</view>
+				<view v-if="siteName" class="btnssa" @tap="onConfirm">立即认证</view>
+				<view v-else class="btnssatext">邀请链接已失效</view>
 			</view>
 		</view>
 	</view>
@@ -119,6 +120,17 @@
 				&:active{
 					opacity: 0.7;
 				}
+			}
+			.btnssatext{
+				width: 600rpx;
+				height: 88rpx;
+				line-height: 88rpx;
+				background: #f4f4f4;
+				border-radius: 44rpx;
+				text-align: center;
+				font-size: 32rpx;
+				color: #999999;
+				margin: 0 auto;
 			}
 		}
 		

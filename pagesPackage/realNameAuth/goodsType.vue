@@ -19,27 +19,37 @@
 		data () {
 			return {
 				typeList: [],
-				selectList: []
+				selectList: [],
+				goodsTypeList:[]
 			}
 		},
-		onLoad(){
+		onLoad(){},
+		onShow(){
+			const pages = getCurrentPages()
+			const prevPage = pages[pages.length - 2]
+			const goodsTypeList = prevPage.$vm.formModel.goodsTypeList
+			this.goodsTypeList = goodsTypeList
 			this.getQueryGoodsType()
 		},
 		methods:{
 			async getQueryGoodsType(){
+				const that = this
 				const {status, result} = await queryGoodsType({})
 				if(status) {
 					let typeList = result || []
 					if(typeList?.length>0) {
 						typeList = typeList.map(ele => {
 							return {
-								checked: false,
+								checked: that.goodsTypeList.includes(ele.value)?true:false,
 								value: ele.value
 							}
 						})
 						this.typeList = typeList
+						uni.setStorageSync('typeList',typeList)
+						return
 					}
 				}
+				this.typeList = uni.getStorageSync('typeList')
 			},
 			onConfirm(e){
 				const pages = getCurrentPages()
