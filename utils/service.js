@@ -995,6 +995,7 @@ export const miniappLogin = params => {
       '3'
     )
       .then(async res => {
+        console.log('获取后台用户信息开始:', res)
         if (res.status) {
           console.log('zcat.setUserInfo================', res.result.userId, res.result.username)
           zcat.setUserInfo({
