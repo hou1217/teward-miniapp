@@ -376,7 +376,7 @@ export default {
 								app.globalData.zcatTrack('活动页-助力次数')
 							}
 							if (res.statusCode === 200 || res.statusCode === 505 || res.statusCode === 506 || res.statusCode === 507) {
-								that.helpMessage = res.message
+								that.helpMessage = res.statusCode === 200 ? '助力成功' : res.message
 								that.helpResultVisible = true
 							}
 							
@@ -405,7 +405,7 @@ export default {
 						app.globalData.zcatTrack('活动页-助力次数')
 					}
 					if (res.statusCode === 200 || res.statusCode === 505 || res.statusCode === 506 || res.statusCode === 507) {
-						that.helpMessage = res.message
+						that.helpMessage = res.statusCode === 200 ? '助力成功' : res.message
 						that.helpResultVisible = true
 					}
 				})
