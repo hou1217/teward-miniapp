@@ -675,7 +675,6 @@ class BleUtil {
             console.log('调用了打印 IOS 系统订单');
             let cpclList = await me.createCPCLList(order);
             cpclList.forEach(async function (instructSet) {
-                console.log('instructSet', instructSet);
                 const buffer = uni.base64ToArrayBuffer(instructSet);
                 await me.bleWrapper.writeBLECharacteristicValue(target.deviceId, target.serviceId, target.characteristic ? target.characteristic.write: null, buffer);
             });
@@ -982,10 +981,7 @@ class BleUtil {
 
         let strCPCL = order.cpcl;
         let strAnsi = await strUnicode2Ansi(strCPCL);
-		console.log('strAnsi=======', strAnsi)
         let strResult = encode64(strAnsi);
-        console.log('strResult', strResult);
-
         while (strResult.length > 100) {
             lstResult.push(strResult.substr(0, 100));
             strResult = strResult.substring(100, strResult.length);
