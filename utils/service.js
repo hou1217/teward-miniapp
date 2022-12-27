@@ -3,7 +3,7 @@ import { dto } from '@/utils/userDto.js'
 import { systemExpresses } from '../service/data'
 const { zcat } = require('./zcat.uni.min.js')
 const CONTENT_TYPE = 'application/x-www-form-urlencoded; charset=UTF-8'
-export const ENV = 'test2'
+export const ENV = 'test'
 export const baseUrl = {
   dev: 'https://kdgjxcx.gw-dev.ztosys.com',
   // test: 'https://kdgj2.test.ztosys.com',
@@ -995,6 +995,7 @@ export const miniappLogin = params => {
       '3'
     )
       .then(async res => {
+        console.log('获取后台用户信息开始:', res)
         if (res.status) {
           console.log('zcat.setUserInfo================', res.result.userId, res.result.username)
           zcat.setUserInfo({
