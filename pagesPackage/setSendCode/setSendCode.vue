@@ -173,6 +173,7 @@ export default {
         };
     },
     methods: {
+			// 测试用的
 			goRealName(){
 				uni.navigateTo({
 					url: '/pagesPackage/realNameAuth/realNameAuth?shareCode='+ encodeURIComponent('NoQvfkdWCrZHch5JM0Qtiw==')
