@@ -423,9 +423,12 @@ export default {
 			if (!this.isLogin) return false
 			await this.recordActivitySource()
 			await this.judgeActivityValidity()
-			await this.checkEface()
+			
 			if (this.sharePersonalCode && this.shareFrom && !this.hasLottery) {
+				await this.notWindowCheckEface()
 				await this.lotteryHelp()
+			} else {
+				await this.checkEface()
 			}
 			
 			await this.checkActivityDetail()
@@ -442,9 +445,7 @@ export default {
 				url: '/pagesPackage/center/page/eFaceAccount/eFaceAccount?source=6'
 			})
 		},
-		// 检查电子面单
-		checkEface() {
-			console.log('checkEface==============')
+		notWindowCheckEface() {
 			querySheetListBySceneApi({
 				scene: 'OPERATE_THE_ACTIVITY'
 			}).then(res => {
@@ -453,30 +454,38 @@ export default {
 						this.hasEface = true
 					} else {
 						this.hasEface = false
-						if (this.sharePersonalCode && this.shareFrom) {
-							
-						} else {
-							this.efaceVisible = true
-							app.globalData.zcatTrack('绑定电子面单-弹窗次数')
-						}
-						
+					}
+			
+				} else {
+					this.hasEface = false
+				}
+			})
+		},
+		// 检查电子面单
+		checkEface() {
+			querySheetListBySceneApi({
+				scene: 'OPERATE_THE_ACTIVITY'
+			}).then(res => {
+				if (res.status) {
+					if (res.result && res.result.length > 0) {
+						this.hasEface = true
+					} else {
+						this.hasEface = false
+						this.efaceVisible = true
+						app.globalData.zcatTrack('绑定电子面单-弹窗次数')
 					}
 
 				} else {
 					this.hasEface = false
-					if (this.sharePersonalCode && this.shareFrom) {
-						
+					if(res.statusCode === 500 || res.statusCode === '500') {
+						this.efaceVisible = true
+						app.globalData.zcatTrack('绑定电子面单-弹窗次数')
 					} else {
-						if(res.statusCode === 500 || res.statusCode === '500') {
-							this.efaceVisible = true
-							app.globalData.zcatTrack('绑定电子面单-弹窗次数')
-						} else {
-							uni.showToast({
-							  title: res.message,
-							  icon: 'none',
-							  mask: true
-							});
-						}
+						uni.showToast({
+						  title: res.message,
+						  icon: 'none',
+						  mask: true
+						});
 					}
 					
 					
