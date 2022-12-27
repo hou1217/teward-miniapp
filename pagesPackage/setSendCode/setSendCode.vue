@@ -5,7 +5,7 @@
 					<view class="imgboxwrap">
             <view class="imgBox">
 							<view class="headertopwrap">
-									<view class="codeTitle">他人扫此二维码，可以下单提交给你</view>
+									<view class="codeTitle" @click="goRealName">他人扫此二维码，可以下单提交给你</view>
 									<view class="sendCodeimg">
 										<image :src="codeImg" class="dimensionCode"></image>
 									</view>
@@ -18,14 +18,14 @@
 																: '设置寄件人信息生成二维码'
 												}}</text>
 												<text class="editicon"></text>
-												
+
 										</view>
 									</view>
 								</view>
 								<view class="diviceLine"></view>
 								<view class="codeSendStatewrap">
 									<view class="codeSendState">
-										<text class="ststetext">寄件码状态</text>
+										<text class="ststetext" @click="goRealName2">寄件码状态</text>
 										<view class="switchstate">
 											<view class="blank" @tap="asyncChangeState"></view>
 											<text class="statetext" :class="{'stateactive':codeSendState}">{{codeSendState?'接单中':'暂停接单'}}</text>
@@ -43,18 +43,14 @@
 						</view>
             <view class="btnBox" :class="isHightScreen?'fixbtoom':''">
                 <button class="btn saveImage" @tap="saveImage">保存图片</button>
-				
+
                 <button class="btn shareDimensionCode" v-if="wxUer" open-type="share">分享寄件码</button>
 				<button class="btn shareDimensionCode" v-else @click="getShareUserInfo">分享寄件码</button>
             </view>
-            
+
         </view>
 
         <canvasdrawer :painting="painting" @getImage="eventGetImage" />
-				
-				<view style="position: fixed;top: 60rpx;left: 0;z-index: 999;width: 100%;display: flex;">
-					<input type="text" style="border: 2rpx solid blue;background: #f7b2e5;width: 80%;" v-model="shareCode"><text style="margin-left: 20rpx;" @tap="goRealName()">GO</text>
-				</view>
     </block>
 </template>
 
@@ -89,8 +85,7 @@ export default {
             },
 			      wxUer: null,
 						codeSendState: true,
-						isHightScreen: false,
-						shareCode: ''
+						isHightScreen: false
         };
     },
     /**
@@ -103,8 +98,8 @@ export default {
             eventId: '45003'
         };
         setBuriedPoint(params);
-				
-				uni.getSystemInfo({ 
+
+				uni.getSystemInfo({
 					success: (res) => {
 						if(res.windowHeight > 650) {
 							this.isHightScreen = true
@@ -179,10 +174,14 @@ export default {
     },
     methods: {
 			goRealName(){
-				if(!this.shareCode) return
 				uni.navigateTo({
-					url: '/pagesPackage/realNameAuth/realNameAuth?shareCode='+ encodeURIComponent(this.shareCode)
+					url: '/pagesPackage/realNameAuth/realNameAuth?shareCode='+ encodeURIComponent('NoQvfkdWCrZHch5JM0Qtiw==')
 				})
+			},
+			goRealName2(){
+					uni.navigateTo({
+						url: '/pagesPackage/realNameAuth/realNameAuth?shareCode='+ encodeURIComponent('ApyYEXcNWu5aXAZr29GnbQ==')
+					})
 			},
 			asyncChangeState() {
 				let that = this
@@ -600,7 +599,7 @@ page{
 		justify-content: flex-start;
 		align-items: center;
     box-sizing: border-box;
-    
+
 }
 .editicon{
 	display: inline-block;
@@ -700,7 +699,7 @@ page{
 }
 .shareDimensionCode {
     background-color: #ffffff;
-    
+
 }
 
 .useHelp {
