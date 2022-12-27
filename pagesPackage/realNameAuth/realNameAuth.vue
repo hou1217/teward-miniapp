@@ -500,8 +500,8 @@
 			 * */
 			isShowIuput(){
 				return function (prop){
-					const showIDIofo = !['certNo','validdate','name','creditCode','address','companyName','cervalidDate'].includes(prop)||
-					(['certNo','name'].includes(prop) && this.formModel.frontUrl)||
+					const showIDIofo = !['cerNoId','validdate','cerName','name','certNo','creditCode','address','companyName','cervalidDate'].includes(prop)||
+					(['cerNoId','cerName'].includes(prop) && this.formModel.frontUrl)||
 					(prop === 'validdate' && this.formModel.reverseUrl)||
 					(['creditCode','address','companyName','cervalidDate','name','certNo'].includes(prop) && this.formModel.certUrl)
 					
@@ -629,14 +629,14 @@
 						})
 						return
 					}
-					if(checkeGoodsTypeList.length<=0){
-						uni.showToast({
-							title: `请选择商品类型`,
-							icon: 'none'
-						})
-						return
-					}
-					if(!params.contactManMobile.includes('****') && !isMobile(params.contactManMobile)){
+					// if(checkeGoodsTypeList.length<=0){
+					// 	uni.showToast({
+					// 		title: `请选择商品类型`,
+					// 		icon: 'none'
+					// 	})
+					// 	return
+					// }
+					if(!params?.contactManMobile.includes('****') && !isMobile(params?.contactManMobile)){
 						uni.showToast({
 						    title: '手机号格式有误',
 						    icon: 'none',
