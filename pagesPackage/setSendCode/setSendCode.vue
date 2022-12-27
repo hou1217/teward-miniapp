@@ -5,7 +5,7 @@
 					<view class="imgboxwrap">
             <view class="imgBox">
 							<view class="headertopwrap">
-									<view class="codeTitle" @click="goRealName">他人扫此二维码，可以下单提交给你</view>
+									<view class="codeTitle">他人扫此二维码，可以下单提交给你</view>
 									<view class="sendCodeimg">
 										<image :src="codeImg" class="dimensionCode"></image>
 									</view>
@@ -25,7 +25,7 @@
 								<view class="diviceLine"></view>
 								<view class="codeSendStatewrap">
 									<view class="codeSendState">
-										<text class="ststetext" @click="goRealName2">寄件码状态</text>
+										<text class="ststetext">寄件码状态</text>
 										<view class="switchstate">
 											<view class="blank" @tap="asyncChangeState"></view>
 											<text class="statetext" :class="{'stateactive':codeSendState}">{{codeSendState?'接单中':'暂停接单'}}</text>

@@ -500,8 +500,8 @@
 			 * */
 			isShowIuput(){
 				return function (prop){
-					const showIDIofo = !['certNo','validdate','name','creditCode','address','companyName','cervalidDate'].includes(prop)||
-					(['certNo','name'].includes(prop) && this.formModel.frontUrl)||
+					const showIDIofo = !['cerNoId','cerName','certNo','validdate','name','creditCode','address','companyName','cervalidDate'].includes(prop)||
+					(['cerNoId','cerName'].includes(prop) && this.formModel.frontUrl)||
 					(prop === 'validdate' && this.formModel.reverseUrl)||
 					(['creditCode','address','companyName','cervalidDate','name','certNo'].includes(prop) && this.formModel.certUrl)
 
