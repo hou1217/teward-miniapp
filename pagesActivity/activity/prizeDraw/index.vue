@@ -9,7 +9,7 @@
 					<image mode="scaleToFill" :src="photoList && photoList.length >= 3 ? photoList[2] : 'https://fscdn.zto.com/fs21/M00/B6/08/CgRRhGObzkqAGG_5AAARs-oGTnY629.png'" class="photo"></image>
 				</view>
 				<view class="operation">
-					<button class="invite-btn" @tap="onCheckStatus" v-if="!isLogin || !hasEface">
+					<button class="invite-btn" @tap="onCheckStatus" v-if="(!isLogin || !hasEface) && activityDetail !==2  && activityDetail !==3">
 						<image mode="scaleToFill" src="https://fscdn.zto.com/fs21/M02/F1/4E/CgRRhWObzkqAJPrZAABfSkZfR6U020.png" class="operationBtn"></image>
 					</button>
 					<button class="invite-btn" open-type="share" v-else-if="isLogin && hasEface && activityDetail === 1">
