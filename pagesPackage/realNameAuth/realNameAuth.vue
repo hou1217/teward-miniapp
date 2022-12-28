@@ -710,7 +710,7 @@
 						})
 						return
 					}
-					if(!isIdCard(params?.certNo)){
+					if(!isIdCard(realNameInfo?.certNo)){
 						if(qualType === CRE_TYPES.PERSONAL.key){
 							uni.showToast({
 								title: `身份证号不合法`,
