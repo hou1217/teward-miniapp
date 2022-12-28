@@ -388,7 +388,7 @@
 								prop: 'certNo',
 								wrapClasses: 'cell',
 								innerWrapClasses: 'flex',
-								label: '法人身份证',
+								label: '法人身份证号',
 								required: true,
 								type: 'input',
 								disabled: false,
@@ -611,13 +611,13 @@
 						}
 					} else if(qualType === CRE_TYPES.INDIVIDUAL.key) {//个体
 						params = {
-							realNameInfo:{qualType,certType,name,creditCode,validStart: certValidStart,validEnd: certValidEnd,address},
+							realNameInfo:{qualType,certType,companyName,name,certNo,creditCode,validStart: certValidStart,validEnd: certValidEnd,address},
 							merchantName,goodsTypeList,sendAddress,
 							contactManMobile,contactMan,firstChannelId,secondChannelId,siteCode,siteName
 						}
 					} else if (qualType === CRE_TYPES.ENTERPRISE.key) {//公司
 						params = {
-							realNameInfo:{qualType,certType,companyName,name,creditCode,validStart: certValidStart,validEnd: certValidEnd,address},
+							realNameInfo:{qualType,certType,companyName,name,certNo,creditCode,validStart: certValidStart,validEnd: certValidEnd,address},
 							merchantName,goodsTypeList,sendAddress,
 							contactManMobile,contactMan,firstChannelId,secondChannelId,siteCode,siteName
 						}
@@ -626,6 +626,7 @@
 					const {realNameInfo,sendAddress:checkAdress,goodsTypeList:checkeGoodsTypeList,...rest} = params
 					const checkParams = {...rest,...realNameInfo}
 					console.log('checkParams',checkParams)
+					console.log('realNameInfo',realNameInfo)
 					for(let key in checkParams) {// 非电商渠道，店铺名称选填
 						if(!checkParams[key]&&((key === 'merchantName' && this.isDianShang) || key !== 'merchantName')) {
 							let titles = ''
@@ -646,7 +647,7 @@
 							}
 							if(key=== 'certNo' && qualType === CRE_TYPES.PERSONAL.key){
 								titles = '身份证号'
-							}sss
+							}
 							uni.showToast({
 								title: `${titles}不能为空`,
 								icon: 'none'
