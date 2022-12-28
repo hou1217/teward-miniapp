@@ -657,7 +657,6 @@
 			},
 			async onSubmit(){
 				if(!this.submitFlag) return
-				this.submitFlag = false
 				const {
 					cerNoId,cerName,
 					qualType,certType,name,creditCode,address,companyName,certNo,validStart,validEnd,certValidStart,certValidEnd,
@@ -763,6 +762,7 @@
 					params.goodsTypeList = JSON.stringify(params.goodsTypeList)
 					params['shareCode'] = this.shareCode
 					console.log('params',params)
+					this.submitFlag = false
 					const {status, result, message} = await saveCertificationInfo(params)
 					if(status){
 						uni.navigateTo({
