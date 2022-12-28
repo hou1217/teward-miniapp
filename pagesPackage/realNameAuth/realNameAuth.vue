@@ -587,7 +587,7 @@
 		},
 		onShow(){},
 		methods: {
-			changeProp(prop){sss
+			changeProp(prop){
 				this.$set(this.isShowObj,prop,true)
 			},
 			bindStartChange(e){
@@ -628,8 +628,8 @@
 						this.formModel['certUrl'] = businessLicenseUrl
 						this.formModel['name'] = comLegalRepresentative
 						this.formModel['address'] = address
-						this.formModel['validStart'] = comBusinessBegin
-						this.formModel['validEnd'] = comBusinessEnd
+						this.formModel['certValidStart'] = comBusinessBegin
+						this.formModel['certValidEnd'] = comBusinessEnd
 						this.formModel['certNo'] = idNo
 						if(comBusinessBegin){
 							this.formModel['cervalidDate'] = `${comBusinessBegin} 至 ${comBusinessEnd}`
