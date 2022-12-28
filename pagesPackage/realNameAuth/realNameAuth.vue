@@ -110,7 +110,7 @@
 	import { dto } from '@/utils/userDto.js'
 	import UploadDemo from './upLoadDialog'
 	import RealNameDialog from './realNameDialog'
-	import { isBlank, isMobile } from '@/utils/util'
+	import { isBlank, isMobile, isIdCard} from '@/utils/util'
 	import { uploadUrl,wxLogin,login,wxGetUserInfo,miniappLogin,ENV } from '@/utils/service.js'
 	import { queryCertificationInfo, saveCertificationInfo, queryInfoByCreditCodeOrCompanyName } from '@/utils/certificationService'
 	const CRE_TYPES = {
@@ -667,6 +667,20 @@
 							title: `请选择商品类型`,
 							icon: 'none'
 						})
+						return
+					}
+					if(!isIdCard(params?.certNo)){
+						if(qualType === CRE_TYPES.PERSONAL.key){
+							uni.showToast({
+								title: `身份证号不合法`,
+								icon: 'none'
+							})
+						} else {
+							uni.showToast({
+								title: `法人身份证号不合法`,
+								icon: 'none'
+							})
+						}
 						return
 					}
 					if(!params?.contactManMobile.includes('****') && !isMobile(params?.contactManMobile)){
