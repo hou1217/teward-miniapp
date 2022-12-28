@@ -6,17 +6,42 @@
     width: 100%;
     margin: auto;
   }
+  .pai{
+    position: absolute;
+    left: 50%;
+    top: 218rpx;
+    width: 664rpx;
+    height: 901rpx;
+    transform: translateX(-50%);
+    z-index: 1;
+    .pai-img{
+      width: 664rpx;
+      height: 901rpx;
+    }
+  }
   .lottery{
     position: absolute;
     left: 50%;
-    top: 1028rpx;
-    width: 236rpx;
-    height: 83rpx;
+    top: 995rpx;
+    width: 248rpx;
+    height: 93rpx;
     transform: translateX(-50%);
-    z-index: 1;
+    z-index: 2;
     .lottery-img{
-      width: 236rpx;
-      height: 83rpx;
+      width: 248rpx;
+      height: 93rpx;
+    }
+  }
+  .rule{
+    position: absolute;
+    left: 50%;
+    top: 1151rpx;
+    width: 636rpx;
+    height: 413rpx;
+    transform: translateX(-50%);
+    .rule-img{
+      width: 636rpx;
+      height: 413rpx;
     }
   }
   .img-block {

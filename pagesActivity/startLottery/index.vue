@@ -5,10 +5,18 @@
            mode="widthFix"></image>
     <lff-barrage ref="lffBarrage"
                  :maxTop="100"></lff-barrage>
+    <view class="pai">
+      <image class="pai-img"
+             src="https://fscdn.zto.com/fs41/M08/8C/21/CgRRbWOsGmOAHaUdAATmE4GqAdA551.png"></image>
+    </view>
     <view class="lottery"
           @tap="lottery">
       <image class="lottery-img"
              src="https://fscdn.zto.com/fs21/M00/89/6C/CgRRhGOigqKAXwxjAAD1Kh4VovE196.png"></image>
+    </view>
+    <view class="rule">
+      <image class="rule-img"
+             src="https://fscdn.zto.com/fs41/M0A/8C/44/CgRRbWOsGtWABdEjAADXo4JnnYw397.png"></image>
     </view>
     <!-- 中奖 -->
     <lottery-alert ref="lotteryAlert"
@@ -29,9 +37,10 @@
                    :bgImgUrl="bgImgUrlTwo"
                    :btnImgList="btnImgListTwo"
                    @cancel="cancelDs"></lottery-alert>
-   <receiver-info-from-popup :visible.sync="receiverVisible"
-                                 @success="successMethod" />
-       <submit-success-popup :visible.sync="successV" @ensure="ensure"/>
+    <receiver-info-from-popup :visible.sync="receiverVisible"
+                              @success="successMethod" />
+    <submit-success-popup :visible.sync="successV"
+                          @ensure="ensure" />
 
   </view>
 </template>
@@ -61,7 +70,7 @@ export default {
       pageName: 'startLottery',
       bgImgUrl: 'https://fscdn.zto.com/fs21/M03/CD/EC/CgRRhWOiwXKAHBoeAAOBQoYLHBU752.png',
       bgImgUrlTwo: 'https://fscdn.zto.com/fs21/M00/CE/2F/CgRRhWOi0x-ABjaNAAGiTen-OaI409.png',
-      backgroundUrl: 'https://fscdn.zto.com/fs21/M00/92/B0/CgRRhGOixB-ABg_XAAbw9QVv4VU016.png',
+      backgroundUrl: 'https://fscdn.zto.com/fs41/M01/8C/21/CgRRbWOsGmOAZ14NAAPT3U2tlZs797.png',
       gift: '键鼠套装',
       awardImgUrl: '',
       btnImgList: [
@@ -91,6 +100,8 @@ export default {
       addIndex: 0,
       timeoutId: null,
       intervalId: null,
+      timeoutTwoId: null,
+      isLoadingLottery: false,
     }
   },
   onLoad(options) {
@@ -106,16 +117,16 @@ export default {
     clearTimeout(this.timeoutId)
   },
   methods: {
-	  successMethod() {
-	  		  this.receiverVisible = false
-	  		  this.successV = true
-	  	  },
-	  	  ensure() {
-	  	  	this.successV = false
-	  		uni.navigateBack({
-	  			delta: 1
-	  		})
-	  	  },
+    successMethod() {
+      this.receiverVisible = false
+      this.successV = true
+    },
+    ensure() {
+      this.successV = false
+      uni.navigateBack({
+        delta: 1
+      })
+    },
     async colrdo() {
       const isLogin = await this.queryHandleUserAuth()
       console.log('-----colrdo-login:', isLogin)
@@ -158,10 +169,14 @@ export default {
       })
     },
     lottery: debounce(async function () {
-		app.globalData.zcatTrack('抽奖页-点击【开始抽奖】')
+      app.globalData.zcatTrack('抽奖页-点击【开始抽奖】')
       const isLogin = await this.queryHandleUserAuth()
       console.log('-----isLogin:', isLogin)
       if (isLogin) {
+        if (this.isLoadingLottery) {
+          return
+        }
+        this.isLoadingLottery = true
         startLottery({})
           .then((res) => {
             console.log('----startLottery:', res)
@@ -181,11 +196,19 @@ export default {
                 mask: true
               })
             }
+            clearTimeout(this.timeoutTwoId)
+            this.timeoutTwoId = setTimeout(() => {
+              this.isLoadingLottery = false
+            }, 100)
           })
           .catch((err) => {
+            clearTimeout(this.timeoutTwoId)
+            this.timeoutTwoId = setTimeout(() => {
+              this.isLoadingLottery = false
+            }, 100)
           })
       }
-    }, 500),
+    }, 300),
     cancelDs() {
       this.$refs.lotteryAlert.close()
       this.$refs.lotteryAlertTwo.close()
