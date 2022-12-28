@@ -725,7 +725,7 @@
 						if(paramsObj[key]) params[key] = paramsObj[key]
 					}
 					const {status,result,message} = await queryInfoByCreditCodeOrCompanyName(params)
-					if(status){
+					if(status&&result){
 						const {address,comBusinessBegin,comBusinessEnd,comLegalRepresentative,comSocialCreditNo,customerName} = result
 						this.formModel['address'] = address
 						this.formModel['certValidStart'] = comBusinessBegin
