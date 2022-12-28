@@ -20,11 +20,22 @@
 									</view>
 								</template>
 								<input v-else-if="cell.type === 'input'" class="uni-input" :disabled="cell.disabled" v-model="formModel[cell.prop]" :maxlength="cell.maxLen" @blur="onQueryInfoByCreditCodeOrCompanyName(cell)"
-									:placeholder="cell.prop === 'contactManMobile'?'请输入联系人手机号码':`请输入${cell.label}`" />
+									:placeholder="`请输入${cell.label}`" />
+									
+								<input v-else-if="cell.type === 'mobileInput'&&isShowObj.mobile" class="uni-input" :disabled="cell.disabled" v-model="formModel[cell.prop]" :maxlength="cell.maxLen" placeholder="请输入联系人手机号"/>
+								<input v-else-if="cell.type === 'mobileInput'&&!isShowObj.mobile" class="uni-input" :disabled="cell.disabled" v-model="mobile" :maxlength="cell.maxLen" placeholder="请输入联系人手机号" @click="changeProp('mobile')"/>
+								
+								<input v-else-if="cell.type === 'cerNoInput'&&isShowObj.cerNo" class="uni-input" :disabled="cell.disabled" v-model="formModel[cell.prop]" :maxlength="cell.maxLen" placeholder="请输入身份证号"/>
+								<input v-else-if="cell.type === 'cerNoInput'&&!isShowObj.cerNo" class="uni-input" :disabled="cell.disabled" v-model="cerNoCoputed" :maxlength="cell.maxLen" placeholder="请输入身份证号" @click="changeProp('cerNo')"/>
+								
+								
 								<input v-else-if="cell.type === 'select'" v-model="goodsTypeStr" class="uni-input" @tap="onSelectGoods" disabled placeholder="请选择商品类型" />
 								<view v-else-if="cell.type === 'address'" :class="{'disabled': isDianShang}">
 									<input class="uni-input" disabled placeholder="请选择省市区" v-model="formModel['regionText']" @tap="getRegionData"/>
 								</view>
+								
+								<view v-else-if="cell.type === 'zusuo'" class="adressDetal">{{formModel[cell.prop]}}</view>
+								
 								<view class="dateSelect" v-else-if="cell.type === 'idValid'">
 									<view class="uni-list-cell-db">
 										<picker mode="date" :value="formModel.validStart"  @change="bindStartChange">
@@ -191,7 +202,11 @@
 				shareCode: '',
 
 				showUp: false,// 打开上传图片的示例
-				imageKey: undefined // 图片的类型
+				imageKey: undefined, // 图片的类型
+				isShowObj:{
+					mobile: false,
+					cerNo: false
+				}
 			}
 		},
 		computed: {
@@ -250,7 +265,7 @@
 								innerWrapClasses: 'flex',
 								label: '身份证号',
 								required: true,
-								type: 'input',
+								type: 'cerNoInput',
 								disabled: false,
 								maxLen: 18
 							},
@@ -325,7 +340,7 @@
 								innerWrapClasses: 'flex',
 								label: '住所',
 								required: true,
-								type: 'input',
+								type: 'zusuo',
 								disabled: true,
 								maxLen: 100
 							},
@@ -400,7 +415,7 @@
 								innerWrapClasses: 'flex',
 								label: '住所',
 								required: true,
-								type: 'input',
+								type: 'zusuo',
 								disabled: true,
 								maxLen: 100
 							},
@@ -473,7 +488,7 @@
 								innerWrapClasses: 'flex',
 								label: '手机号',
 								required: true,
-								type: 'input',
+								type: 'mobileInput',
 								disabled: false,
 								maxLen: 11
 							}
@@ -524,6 +539,26 @@
 
 					return showIDIofo
 				}
+			},
+			mobile(){
+				const contactManMobile = this.formModel.contactManMobile
+				const reg=/(\d{3})\d{4}(\d{4})/
+				let phone = ''
+				if(contactManMobile){
+					phone= contactManMobile.replace(reg, "$1****$2")
+				}
+				
+				return phone
+			},
+			cerNoCoputed(){
+				const cerNos = this.formModel.cerNoId
+				const reg=/(\w{6})\w*(\w{4})/
+				let cerNo = ''
+				if(cerNos){
+					cerNo= cerNos.replace(reg, "$1********$2")
+				}
+				
+				return cerNo
 			}
 		},
 		onLoad(options){
@@ -535,6 +570,9 @@
 		},
 		onShow(){},
 		methods: {
+			changeProp(prop){
+				this.isShowObj[prop] = true
+			},
 			bindStartChange(e){
 				this.formModel.validStart = e.detail.value
 			},
@@ -648,11 +686,13 @@
 							if(key=== 'certNo' && qualType === CRE_TYPES.PERSONAL.key){
 								titles = '身份证号'
 							}
-							uni.showToast({
-								title: `${titles}不能为空`,
-								icon: 'none'
-							})
-							return
+							if(titles){
+								uni.showToast({
+									title: `${titles}不能为空`,
+									icon: 'none'
+								})
+								return
+							}
 						}
 					}
 					if(!checkAdress.province || !checkAdress.city || !checkAdress.district || !checkAdress.address){
@@ -1274,6 +1314,14 @@
 				margin-left: 75rpx;
 			}
 		}
+	}
+	.adressDetal{
+		width: 100%;
+		font-size: 28rpx;
+		line-height: 42rpx;
+		color: #333333;
+		padding: 2rpx 10rpx;
+		box-sizing: border-box;
 	}
 	.dateSelect{
 		display: flex;
