@@ -20,7 +20,7 @@
 									</view>
 								</template>
 								<input v-else-if="cell.type === 'input'" class="uni-input" :disabled="cell.disabled" v-model="formModel[cell.prop]" :maxlength="cell.maxLen" @blur="onQueryInfoByCreditCodeOrCompanyName(cell)"
-									:placeholder="`请输入${cell.label}`" />
+									:placeholder="cell.prop === 'contactManMobile'?'请输入联系人手机号码':`请输入${cell.label}`" />
 								<input v-else-if="cell.type === 'select'" v-model="goodsTypeStr" class="uni-input" @tap="onSelectGoods" disabled placeholder="请选择商品类型" />
 								<view v-else-if="cell.type === 'address'" :class="{'disabled': isDianShang}">
 									<input class="uni-input" disabled placeholder="请选择省市区" v-model="formModel['regionText']" @tap="getRegionData"/>
@@ -76,7 +76,7 @@
 							</view>
 						</view>
 						<view class="shopAdress" v-if="cell.type === 'address'" :class="{'disabled':isDianShang}">
-							<input class="uni-input" :disabled="isDianShang" v-model="formModel.sendAddress['address']" placeholder="请输入详细地址" maxlength="100"/>
+							<input class="uni-input" :style="{'padding-left':formModel.sendAddress['address']?'10rpx':'250rpx'}" :disabled="isDianShang" v-model="formModel.sendAddress['address']" placeholder="请输入详细地址" maxlength="100"/>
 						</view>
 						<view v-if="cell.tips" class="item__tips">{{ cell.tips }}</view>
 					</view>
@@ -188,7 +188,7 @@
 					certValidEnd: undefined, // 营业执照有效期结束时间
 				},
 				authVisible: false,
-				shareCode: 'VLtYcbOnNI8rLjzF+reLxg==',
+				shareCode: '',
 
 				showUp: false,// 打开上传图片的示例
 				imageKey: undefined // 图片的类型
@@ -562,6 +562,10 @@
 					this.formModel['secondChannelId'] = secondChannelId
 					this.formModel['siteCode'] = siteCode
 					this.formModel['siteName'] = siteName
+					if(sendAddress){
+						this.formModel['regionText'] = `${sendAddress.province}-${sendAddress.city}-${sendAddress.district}`
+					}
+					
 					if(companyAuthentication){
 						const {businessName,comSocialCreditNo,businessLicenseUrlPath,comLegalRepresentative,address,comBusinessBegin,comBusinessEnd} = companyAuthentication
 						this.formModel['creditCode'] = comSocialCreditNo
@@ -628,15 +632,26 @@
 							const nowItem = propsList.find(ele => ele.prop === key)
 							if(nowItem) {
 								titles = nowItem?.label
-								if(['validStart','validEnd'].includes(key)) {
-									titles = '身份证或营业执照有效期不能为空'
-								}
-								uni.showToast({
-									title: `${titles}不能为空`,
-									icon: 'none'
-								})
-								return
 							}
+							if(['validStart','validEnd'].includes(key)) {
+								if(qualType === CRE_TYPES.PERSONAL.key) {
+									titles = '身份证照有效期'
+								} else {
+									titles = '营业执照有效期'
+								}
+								
+							}
+							if(key === 'name' && qualType === CRE_TYPES.PERSONAL.key){
+								titles = '姓名'
+							}
+							if(key=== 'certNo' && qualType === CRE_TYPES.PERSONAL.key){
+								titles = '身份证号'
+							}sss
+							uni.showToast({
+								title: `${titles}不能为空`,
+								icon: 'none'
+							})
+							return
 						}
 					}
 					if(!checkAdress.province || !checkAdress.city || !checkAdress.district || !checkAdress.address){
@@ -1276,6 +1291,7 @@
 		input{
 			height: 88rpx;
 			padding-left: 250rpx;
+			font-size: 28rpx;
 		}
 	}
 	.disabled{

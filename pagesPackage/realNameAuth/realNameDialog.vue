@@ -5,7 +5,7 @@
 			<view class="idcardwrap">
 				<view class="realtips" style="margin-top: 20rpx;">
 					<view class="tipone">亲爱的用户：</view>
-					<view class="tipone">合作网点<text v-if="siteName">【{{siteName}}】</text>邀请您进行电子面单信息填写，用于电子面单相关服务开通，请您配合完成信息登记。根据国家邮政局《寄件渠道“三个100%”》的要求，请您配合完成实名登记。中通快递已通过公安部三级登保认证，将依法保护您的隐私与信息安全。</view>
+					<view class="tipone">中通快递合作网点<text v-if="siteName">【{{siteName}}】</text>邀请您进行电子面单信息填写，用于电子面单账号相关服务开通，请您配合完成信息登记。根据国家邮政局要求，请您配合完成实名登记。中通快递已通过公安部三级等保认证，将依法保护您的隐私与信息安全~</view>
 				</view>
 			</view>
 			<view class="btnwraps">
