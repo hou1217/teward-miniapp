@@ -45,7 +45,7 @@
 					success: function (res) {
 							
 						if (res.confirm) {
-							uni.navigateTo({
+							uni.switchTab({
 								url: '/pages/index/index'
 							})
 						} else if (res.cancel) {

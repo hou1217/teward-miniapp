@@ -19,7 +19,7 @@
 										{{ tab.label }}
 									</view>
 								</template>
-								<input v-else-if="cell.type === 'input'" class="uni-input" :disabled="cell.disabled" v-model="formModel[cell.prop]" maxlength="100" @blur="onQueryInfoByCreditCodeOrCompanyName(cell)"
+								<input v-else-if="cell.type === 'input'" class="uni-input" :disabled="cell.disabled" v-model="formModel[cell.prop]" :maxlength="cell.maxLen" @blur="onQueryInfoByCreditCodeOrCompanyName(cell)"
 									:placeholder="`请输入${cell.label}`" />
 								<input v-else-if="cell.type === 'select'" v-model="goodsTypeStr" class="uni-input" @tap="onSelectGoods" disabled placeholder="请选择商品类型" />
 								<view v-else-if="cell.type === 'address'" :class="{'disabled': isDianShang}">
@@ -76,7 +76,7 @@
 							</view>
 						</view>
 						<view class="shopAdress" v-if="cell.type === 'address'" :class="{'disabled':isDianShang}">
-							<input class="uni-input" :disabled="isDianShang" v-model="formModel.sendAddress['address']" placeholder="请输入详细地址" />
+							<input class="uni-input" :disabled="isDianShang" v-model="formModel.sendAddress['address']" placeholder="请输入详细地址" maxlength="100"/>
 						</view>
 						<view v-if="cell.tips" class="item__tips">{{ cell.tips }}</view>
 					</view>
@@ -241,7 +241,8 @@
 								label: '姓名',
 								required: true,
 								type: 'input',
-								disabled: false
+								disabled: false,
+								maxLen: 12
 							},
 							{
 								prop: 'cerNoId',
@@ -250,7 +251,8 @@
 								label: '身份证号',
 								required: true,
 								type: 'input',
-								disabled: false
+								disabled: false,
+								maxLen: 18
 							},
 							{
 								prop: 'validdate',
@@ -259,7 +261,8 @@
 								label: '身份证有效期',
 								required: true,
 								type: 'idValid',
-								disabled: false
+								disabled: false,
+								maxLen: 100
 							}
 						]
 					},
@@ -283,7 +286,8 @@
 								label: '社会统一信用代码',
 								required: true,
 								type: 'input',
-								disabled: false
+								disabled: false,
+								maxLen: 100
 							},
 							{
 								prop: 'companyName',
@@ -292,7 +296,8 @@
 								label: '企业全称/名称',
 								required: true,
 								type: 'input',
-								disabled: false
+								disabled: false,
+								maxLen: 100
 							},
 							{
 								prop: 'name',
@@ -301,7 +306,8 @@
 								label: '法人/经营者',
 								required: true,
 								type: 'input',
-								disabled: false
+								disabled: false,
+								maxLen: 12
 							},
 							{
 								prop: 'certNo',
@@ -310,7 +316,8 @@
 								label: '法人身份证号',
 								required: true,
 								type: 'input',
-								disabled: false
+								disabled: false,
+								maxLen: 18
 							},
 							{
 								prop: 'address',
@@ -319,7 +326,8 @@
 								label: '住所',
 								required: true,
 								type: 'input',
-								disabled: true
+								disabled: true,
+								maxLen: 100
 							},
 							{
 								prop: 'cervalidDate',
@@ -328,7 +336,8 @@
 								label: '营业期限',
 								required: true,
 								type: 'input',
-								disabled: true
+								disabled: true,
+								maxLen: 100
 							}
 						]
 					},
@@ -352,7 +361,8 @@
 								label: '社会统一信用代码',
 								required: true,
 								type: 'input',
-								disabled: false
+								disabled: false,
+								maxLen: 100
 							},
 							{
 								prop: 'companyName',
@@ -361,7 +371,8 @@
 								label: '企业全称',
 								required: true,
 								type: 'input',
-								disabled: false
+								disabled: false,
+								maxLen: 100
 							},
 							{
 								prop: 'name',
@@ -370,7 +381,8 @@
 								label: '法人',
 								required: true,
 								type: 'input',
-								disabled: false
+								disabled: false,
+								maxLen: 12
 							},
 							{
 								prop: 'certNo',
@@ -379,7 +391,8 @@
 								label: '法人身份证',
 								required: true,
 								type: 'input',
-								disabled: false
+								disabled: false,
+								maxLen: 18
 							},
 							{
 								prop: 'address',
@@ -388,7 +401,8 @@
 								label: '住所',
 								required: true,
 								type: 'input',
-								disabled: true
+								disabled: true,
+								maxLen: 100
 							},
 							{
 								prop: 'cervalidDate',
@@ -397,7 +411,8 @@
 								label: '营业期限',
 								required: true,
 								type: 'input',
-								disabled: true
+								disabled: true,
+								maxLen: 100
 							}
 						]
 					},
@@ -408,7 +423,7 @@
 								wrapClasses: 'cell',
 								innerWrapClasses: 'flex',
 								label: '店铺名称',
-								required: true,
+								required: isDianShang ? true : false,
 								type: 'input',
 								disabled: isDianShang ? true : false
 							},
@@ -449,7 +464,8 @@
 								label: '姓名',
 								required: true,
 								type: 'input',
-								disabled: false
+								disabled: false,
+								maxLen: 12
 							},
 							{
 								prop: 'contactManMobile',
@@ -458,7 +474,8 @@
 								label: '手机号',
 								required: true,
 								type: 'input',
-								disabled: false
+								disabled: false,
+								maxLen: 11
 							}
 						]
 					}
@@ -605,8 +622,8 @@
 					const {realNameInfo,sendAddress:checkAdress,goodsTypeList:checkeGoodsTypeList,...rest} = params
 					const checkParams = {...rest,...realNameInfo}
 					console.log('checkParams',checkParams)
-					for(let key in checkParams) {
-						if(!checkParams[key]) {
+					for(let key in checkParams) {// 非电商渠道，店铺名称选填
+						if(!checkParams[key]&&((key === 'merchantName' && this.isDianShang) || key !== 'merchantName')) {
 							let titles = ''
 							const nowItem = propsList.find(ele => ele.prop === key)
 							if(nowItem) {
