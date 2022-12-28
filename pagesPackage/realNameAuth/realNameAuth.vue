@@ -206,7 +206,8 @@
 				isShowObj:{
 					mobile: false,
 					cerNo: false
-				}
+				},
+				submitFlag: true
 			}
 		},
 		computed: {
@@ -605,14 +606,17 @@
 					}
 					
 					if(companyAuthentication){
-						const {businessName,comSocialCreditNo,businessLicenseUrlPath,comLegalRepresentative,address,comBusinessBegin,comBusinessEnd} = companyAuthentication
+						const {businessName,comSocialCreditNo,businessLicenseUrl,comLegalRepresentative,address,comBusinessBegin,comBusinessEnd} = companyAuthentication
 						this.formModel['creditCode'] = comSocialCreditNo
 						this.formModel['companyName'] = businessName
-						this.formModel['certUrl'] = businessLicenseUrlPath
+						this.formModel['certUrl'] = businessLicenseUrl
 						this.formModel['name'] = comLegalRepresentative
 						this.formModel['address'] = address
 						this.formModel['validStart'] = comBusinessBegin
 						this.formModel['validEnd'] = comBusinessEnd
+						if(comBusinessBegin){
+							this.formModel['cervalidDate'] = `${comBusinessBegin} 至 ${comBusinessEnd}`
+						}
 					}
 
 					if(personalIdentity){
@@ -634,6 +638,8 @@
 				}
 			},
 			async onSubmit(){
+				if(!this.submitFlag) return
+				this.submitFlag = false
 				const {
 					cerNoId,cerName,
 					qualType,certType,name,creditCode,address,companyName,certNo,validStart,validEnd,certValidStart,certValidEnd,
@@ -754,6 +760,7 @@
 							icon: 'none'
 						})
 					}
+					this.submitFlag = true
 			},
 			// 根据社会统一编码或者企业名称查询资质
 			async onQueryInfoByCreditCodeOrCompanyName(cell) {
