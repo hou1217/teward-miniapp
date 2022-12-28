@@ -1,6 +1,6 @@
 <template>
     <view class="prize-draw">
-		<image class="prize-bkg" mode="scaleToFill" src="https://fscdn.zto.com/fs41/M09/6F/06/CgRReWOpP8qAcNGbAEXjd6-3NFs392.png"></image>
+		<image class="prize-bkg" mode="scaleToFill" src="https://fscdn.zto.com/fs41/M0B/88/D7/CgRRbWOsEN6AG3aEAEgPLqNwKgc618.png"></image>
 		<view class="activity-info">
 			<view class="join-method" v-if="!isEnd">
 				<view class="photoList">
@@ -104,6 +104,16 @@
 		               :btnImgList="btnImgList"
 		               @cancel="cancel"
 		               @addReceive="addReceive"></lottery-alert>
+		<lottery-alert ref="lotteryAlertThree"
+					                  imgWidth="561"
+					                  imgHeight="740"
+					                  :gift="gift"
+					   			   :awardImgUrl="awardImgUrl"
+					                  alertType="3"
+					                  :bgImgUrl="bgImgUrlThree"
+					                  :btnImgList="btnImgListTwo"
+					                  @cancel="cancelThree"
+					></lottery-alert>
 		<lottery-alert ref="lotteryAlertTwo"
 		               imgWidth="643"
 		               imgHeight="600"
@@ -140,6 +150,7 @@ export default {
 			receiverVisible: false,
 			bgImgUrl: 'https://fscdn.zto.com/fs21/M03/CD/EC/CgRRhWOiwXKAHBoeAAOBQoYLHBU752.png',
 			bgImgUrlTwo: 'https://fscdn.zto.com/fs21/M00/CE/2F/CgRRhWOi0x-ABjaNAAGiTen-OaI409.png',
+			bgImgUrlThree: 'https://fscdn.zto.com/fs41/M0B/88/76/CgRRbWOsD-eAUvtRAA4KdR1isY0514.png',
 			gift: '',
 			awardImgUrl: '',
 			btnImgList: [
@@ -241,6 +252,9 @@ export default {
 		ensure() {
 			this.successV = false
 		},
+		cancelThree() {
+			this.$refs.lotteryAlertThree.close()
+		},
 		cancel() {
 		  // this.$refs.lotteryAlert.close()
 		  this.$refs.lotteryAlertTwo.close()
@@ -262,11 +276,12 @@ export default {
 				if (res.status) {
 					this.prizeInfo = res.result
 					if(res.result.giftName) {
+						this.gift = res.result.giftName
+						this.awardImgUrl = res.result.giftUrl
 						if (res.result.addressFilled) {
-							this.successV = true
+							this.$refs.lotteryAlertThree.open()
 						} else {
-							this.gift = res.result.giftName
-							this.awardImgUrl = res.result.giftUrl
+							
 							this.$refs.lotteryAlert.open()
 						}
 					} else {
@@ -653,11 +668,11 @@ export default {
 		}
 		.activity-info {
 			position: absolute;
-			top: 1320rpx;
+			top: 1280rpx;
 			left: 105rpx;
 			.myPrize {
 				position: absolute;
-				top: -24rpx;
+				top: -30rpx;
 				left: -55rpx;
 				.myPrizeBtn {
 					width: 129rpx;

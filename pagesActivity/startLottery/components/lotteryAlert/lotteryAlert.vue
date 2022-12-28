@@ -4,18 +4,18 @@
              :mask-click="closeOnClickModal"
              @change="changeVisibleState">
     <view class="popup-container"
-          v-if="alertType==='1'">
+          v-if="alertType==='1' || alertType==='3'">
       <image class="img"
              :src="bgImgUrl"
              :style="[{width:imgWidth+'rpx'},{height:imgHeight+'rpx'}]"
              v-if="bgImgUrl"></image>
-      <view class="gift"
+      <view class="gift" :class="alertType==='3' ? 'onlyGift' : ''"
             :style="[{width:giftImg.width+'rpx'},{height:giftImg.height+'rpx'}]"
             v-if="awardImgUrl">
         <image class="gift-img"
                :src="awardImgUrl"></image>
       </view>
-      <view class="list">
+      <view class="list" :class="alertType==='3' ? 'onlyGiftList' : ''">
         <image v-for="(item, index) in btnImgList"
                class="list-btn"
                :src="item.img"
