@@ -667,6 +667,7 @@
 					console.log('realNameInfo',realNameInfo)
 					for(let key in checkParams) {// 非电商渠道，店铺名称选填
 						if(!checkParams[key]&&((key === 'merchantName' && this.isDianShang) || key !== 'merchantName')) {
+							console.log('key===>',key)
 							let titles = ''
 							const nowItem = propsList.find(ele => ele.prop === key)
 							if(nowItem) {
