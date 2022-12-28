@@ -29,6 +29,7 @@
 			const prevPage = pages[pages.length - 2]
 			const goodsTypeList = prevPage.$vm.formModel.goodsTypeList
 			this.goodsTypeList = goodsTypeList
+			this.selectList = [...goodsTypeList]
 			this.getQueryGoodsType()
 		},
 		methods:{

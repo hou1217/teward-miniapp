@@ -10,7 +10,7 @@
 			</view>
 			<view class="btnwraps">
 				<view v-if="siteName" class="btnssa" @tap="onConfirm">立即认证</view>
-				<view v-else class="btnssatext">邀请链接已失效</view>
+				<view v-else class="btnssatext">{{errorMessage}}</view>
 			</view>
 		</view>
 	</view>
@@ -20,6 +20,10 @@
 	export default {
 		props:{
 			siteName: {
+				type: String,
+				default: ''
+			},
+			errorMessage:{
 				type: String,
 				default: ''
 			}

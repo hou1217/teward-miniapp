@@ -111,7 +111,7 @@
 		</van-popup>
 
 		<UploadDemo @onChooseImage="onChooseImage" :showUp.sync="showUp" :imageKey="imageKey"/>
-		<RealNameDialog :siteName="formModel.siteName"/>
+		<RealNameDialog :siteName="formModel.siteName" :errorMessage="errorMessage"/>
 	</view>
 </template>
 
@@ -207,7 +207,8 @@
 					mobile: false,
 					cerNo: false
 				},
-				submitFlag: true
+				submitFlag: true,
+				errorMessage: '',//第一次进来错误信息
 			}
 		},
 		computed: {
@@ -631,6 +632,7 @@
 					}
 
 				} else {
+					this.errorMessage = message
 					uni.showToast({
 						title: message,
 						icon: 'none'
@@ -747,10 +749,6 @@
 					console.log('params',params)
 					const {status, result, message} = await saveCertificationInfo(params)
 					if(status){
-						uni.showToast({
-							title: '保存成功',
-							icon: 'none'
-						})
 						uni.navigateTo({
 							url: '/pagesPackage/realNameAuth/realNameSuccess'
 						})
