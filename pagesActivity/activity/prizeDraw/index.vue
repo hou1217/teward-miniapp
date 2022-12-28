@@ -658,7 +658,7 @@ export default {
 			.myPrize {
 				position: absolute;
 				top: -24rpx;
-				left: -40rpx;
+				left: -55rpx;
 				.myPrizeBtn {
 					width: 129rpx;
 					height: 49rpx;
