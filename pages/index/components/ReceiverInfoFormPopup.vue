@@ -42,6 +42,7 @@
 	import {
 		addAddressApi
 	} from '@/utils/service.js'
+	const app= getApp()
 	export default {
 		props: {
 			visible: {
