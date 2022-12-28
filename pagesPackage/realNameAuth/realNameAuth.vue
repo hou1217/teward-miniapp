@@ -28,6 +28,8 @@
 								<input v-else-if="cell.type === 'cerNoInput'&&isShowObj.cerNo" class="uni-input" :disabled="cell.disabled" v-model="formModel[cell.prop]" :maxlength="cell.maxLen" placeholder="请输入身份证号"/>
 								<input v-else-if="cell.type === 'cerNoInput'&&!isShowObj.cerNo" class="uni-input" :disabled="cell.disabled" v-model="cerNoCoputed" :maxlength="cell.maxLen" placeholder="请输入身份证号" @click="changeProp('cerNo')"/>
 								
+								<input v-else-if="cell.type === 'idInput'&&isShowObj.idcerNo" class="uni-input" :disabled="cell.disabled" v-model="formModel[cell.prop]" :maxlength="cell.maxLen" placeholder="请输入法人身份证号"/>
+								<input v-else-if="cell.type === 'idInput'&&!isShowObj.idcerNo" class="uni-input" :disabled="cell.disabled" v-model="idcerNoCoputed" :maxlength="cell.maxLen" placeholder="请输入法人身份证号" @click="changeProp('idcerNo')"/>
 								
 								<input v-else-if="cell.type === 'select'" v-model="goodsTypeStr" class="uni-input" @tap="onSelectGoods" disabled placeholder="请选择商品类型" />
 								<view v-else-if="cell.type === 'address'" :class="{'disabled': isDianShang}">
@@ -205,7 +207,8 @@
 				imageKey: undefined, // 图片的类型
 				isShowObj:{
 					mobile: false,
-					cerNo: false
+					cerNo: false,
+					idcerNo: false
 				},
 				submitFlag: true,
 				errorMessage: '',//第一次进来错误信息
@@ -332,7 +335,7 @@
 								innerWrapClasses: 'flex',
 								label: '法人身份证号',
 								required: true,
-								type: 'input',
+								type: 'idInput',
 								disabled: false,
 								maxLen: 18
 							},
@@ -407,7 +410,7 @@
 								innerWrapClasses: 'flex',
 								label: '法人身份证号',
 								required: true,
-								type: 'input',
+								type: 'idInput',
 								disabled: false,
 								maxLen: 18
 							},
@@ -561,6 +564,16 @@
 				}
 				
 				return cerNo
+			},
+			idcerNoCoputed(){
+				const cerNos = this.formModel.certNo
+				const reg=/(\w{6})\w*(\w{4})/
+				let cerNo = ''
+				if(cerNos){
+					cerNo= cerNos.replace(reg, "$1********$2")
+				}
+				
+				return cerNo
 			}
 		},
 		onLoad(options){
@@ -568,12 +581,14 @@
 			if(options?.shareCode) this.shareCode = decodeURIComponent(options.shareCode)
 			if(this.handleUserAuth()){
 				this.getQueryCertificationInfo()
+			} else {
+				this.errorMessage = '未登录'
 			}
 		},
 		onShow(){},
 		methods: {
-			changeProp(prop){
-				this.isShowObj[prop] = true
+			changeProp(prop){sss
+				this.$set(this.isShowObj,prop,true)
 			},
 			bindStartChange(e){
 				this.formModel.validStart = e.detail.value
@@ -607,7 +622,7 @@
 					}
 					
 					if(companyAuthentication){
-						const {businessName,comSocialCreditNo,businessLicenseUrl,comLegalRepresentative,address,comBusinessBegin,comBusinessEnd} = companyAuthentication
+						const {idNo,businessName,comSocialCreditNo,businessLicenseUrl,comLegalRepresentative,address,comBusinessBegin,comBusinessEnd} = companyAuthentication
 						this.formModel['creditCode'] = comSocialCreditNo
 						this.formModel['companyName'] = businessName
 						this.formModel['certUrl'] = businessLicenseUrl
@@ -615,6 +630,7 @@
 						this.formModel['address'] = address
 						this.formModel['validStart'] = comBusinessBegin
 						this.formModel['validEnd'] = comBusinessEnd
+						this.formModel['certNo'] = idNo
 						if(comBusinessBegin){
 							this.formModel['cervalidDate'] = `${comBusinessBegin} 至 ${comBusinessEnd}`
 						}
