@@ -155,7 +155,7 @@ export default {
     async done() {
       for (let i = 0; i < this.list.length; i++) {
         const msg = this.list[this.addIndex]
-        console.log('--------1:', msg)
+        // console.log('--------1:', msg)
         this.$refs.lffBarrage.add({ item: msg })
         await this.fun('wait')
         this.addIndex += 1;
@@ -199,13 +199,13 @@ export default {
             clearTimeout(this.timeoutTwoId)
             this.timeoutTwoId = setTimeout(() => {
               this.isLoadingLottery = false
-            }, 100)
+            }, 1000)
           })
           .catch((err) => {
             clearTimeout(this.timeoutTwoId)
             this.timeoutTwoId = setTimeout(() => {
               this.isLoadingLottery = false
-            }, 100)
+            }, 1000)
           })
       }
     }, 300),
