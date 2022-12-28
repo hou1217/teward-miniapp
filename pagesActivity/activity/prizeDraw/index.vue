@@ -262,10 +262,13 @@ export default {
 				if (res.status) {
 					this.prizeInfo = res.result
 					if(res.result.giftName) {
-						this.gift = res.result.giftName
-						this.awardImgUrl = res.result.giftUrl
-						this.$refs.lotteryAlert.open()
-						// this.$refs.lotteryAlert.open()
+						if (res.result.addressFilled) {
+							this.successV = true
+						} else {
+							this.gift = res.result.giftName
+							this.awardImgUrl = res.result.giftUrl
+							this.$refs.lotteryAlert.open()
+						}
 					} else {
 						this.$refs.lotteryAlertTwo.open()
 					}
