@@ -628,7 +628,11 @@
 					this.formModel['siteCode'] = siteCode
 					this.formModel['siteName'] = siteName
 					if(sendAddress){
-						this.formModel['regionText'] = `${sendAddress.province}-${sendAddress.city}-${sendAddress.district}`
+						const {province,city,district} = sendAddress
+						if(province && city && district) {
+							this.formModel['regionText'] = `${province}-${city}-${district}`
+						}
+						
 					}
 					
 					if(companyAuthentication){
@@ -846,6 +850,14 @@
 					sourceType: ['album'],
 					// 成功之后的回调函数
 					success:res=> {
+						const imgSize = res.tempFiles[0].size
+						if(Number(imgSize)>Number(4194304)){
+							uni.showToast({
+								title: '图片大小不能超过4M',
+								icon: 'none'
+							})
+							return
+						}
 						const imgUrl = res.tempFilePaths[0]
 						that.upLoadImage(key,imgUrl)
 					}
