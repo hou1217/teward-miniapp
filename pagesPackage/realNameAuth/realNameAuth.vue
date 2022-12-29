@@ -57,7 +57,7 @@
 								<template v-else-if="cell.type === `${CRE_TYPES.PERSONAL.key}-files`">
 									<view class="cer_img_content" @tap="onUploadImg('frontUrl')">
 										<view class="cer_img">
-											<image class="cer_img__bg" :src="formModel.frontUrl?'https://fscdn.zto.com/fs21/M02/9F/D1/CgRRhGOqg8-AYhisAADSkmR8YrY655.png':'/pagesPackage/static/image/sfz_tx.png'"></image>
+											<image class="cer_img__bg" :src="formModel.frontUrl?formModel.frontUrl:'/pagesPackage/static/image/sfz_tx.png'"></image>
 											<image v-if="!formModel.frontUrl" class="cer_img__fg" src="/pagesPackage/static/image/zxj.png"></image>
 											<view v-if="formModel.frontUrl" class="inputagain">重新上传</view>
 										</view>
@@ -67,7 +67,7 @@
 									</view>
 									<view class="cer_img_content" @tap="onUploadImg('reverseUrl')">
 										<view class="cer_img">
-											<image class="cer_img__bg" :src="formModel.reverseUrl?'https://fscdn.zto.com/fs41/M0B/AB/27/CgRReWOqg8uAH-B-AAD3hiOXNjE300.png':'/pagesPackage/static/image/sfz_gh.png'"></image>
+											<image class="cer_img__bg" :src="formModel.reverseUrl?formModel.reverseUrl:'/pagesPackage/static/image/sfz_gh.png'"></image>
 											<image class="cer_img__fg" v-if="!formModel.reverseUrl" src="/pagesPackage/static/image/zxj.png"></image>
 											<view v-if="formModel.reverseUrl" class="inputagain">重新上传</view>
 										</view>
@@ -80,7 +80,7 @@
 									<view class="cer_img_content">
 										<view class="business_license_img_content">
 											<view class="business_license_img" @tap="onUploadImg('certUrl')">
-												<image class="business_license_img__bg" :src="formModel.certUrl?'https://fscdn.zto.com/fs41/M08/AB/22/CgRReWOqg72AOQ6RAAHKM4LPsVk601.png':'/pagesPackage/static/image/yyzz.png'"></image>
+												<image class="business_license_img__bg" :src="formModel.certUrl?formModel.certUrl:'/pagesPackage/static/image/yyzz.png'"></image>
 												<image class="business_license_img__fg" v-if="!formModel.certUrl"  src="/pagesPackage/static/image/zxj.png"></image>
 												<view v-if="formModel.certUrl" class="inputagain">重新上传</view>
 											</view>
@@ -90,7 +90,7 @@
 							</view>
 						</view>
 						<view class="shopAdress" v-if="cell.type === 'address'" :class="{'disabled':isDianShang}">
-							<input class="uni-input" :style="{'padding-left':formModel.sendAddress['address']?'10rpx':'250rpx'}" :disabled="isDianShang" v-model="formModel.sendAddress['address']" placeholder="请输入详细地址" maxlength="100"/>
+							<textarea class="uni-input" auto-height :style="{'padding-left':formModel.sendAddress['address']?'10rpx':'250rpx'}" :disabled="isDianShang" v-model="formModel.sendAddress['address']" placeholder="请输入详细地址" maxlength="100"/>
 						</view>
 						<view v-if="cell.tips" class="item__tips">{{ cell.tips }}</view>
 					</view>
@@ -211,8 +211,8 @@
 				imageKey: undefined, // 图片的类型
 				isShowObj:{
 					mobile: false,
-					cerNo: false,
-					idcerNo: false
+					cerNo: true,
+					idcerNo: true
 				},
 				submitFlag: true,
 				errorMessage: '',//第一次进来错误信息
@@ -470,7 +470,7 @@
 							},
 							{
 								prop: 'sendAddress',
-								wrapClasses: 'cell sender-address-wrap',
+								wrapClasses: 'cell select sender-address-wrap',
 								innerWrapClasses: 'flex',
 								label: '发货地址',
 								required: true,
@@ -629,7 +629,7 @@
 						const {idNo,businessName,comSocialCreditNo,businessLicenseUrl,comLegalRepresentative,address,comBusinessBegin,comBusinessEnd} = companyAuthentication
 						this.formModel['creditCode'] = comSocialCreditNo
 						this.formModel['companyName'] = businessName
-						this.formModel['certUrl'] = businessLicenseUrl
+						
 						this.formModel['name'] = comLegalRepresentative
 						this.formModel['address'] = address
 						this.formModel['certValidStart'] = comBusinessBegin
@@ -638,6 +638,11 @@
 						if(comBusinessBegin){
 							this.formModel['cervalidDate'] = `${comBusinessBegin} 至 ${comBusinessEnd}`
 						}
+						
+						if(businessLicenseUrl){
+							this.formModel['certUrl'] = 'https://fscdn.zto.com/fs41/M08/AB/22/CgRReWOqg72AOQ6RAAHKM4LPsVk601.png'
+							this.$set(this.isShowObj,'cerNo',false)
+						}
 					}
 
 					if(personalIdentity){
@@ -645,10 +650,16 @@
 						this.formModel['certType'] = idNoType
 						this.formModel['cerName'] = idFullName
 						this.formModel['cerNoId'] = idNo
-						this.formModel['frontUrl'] = idNoPicUrl
-						this.formModel['reverseUrl'] = idNoPicUrl
 						this.formModel['validStart'] = perIdcardValidBegin
 						this.formModel['validEnd'] = perIdcardValidEnd
+						
+						if(idNoPicUrl){
+							this.$set(this.isShowObj,'idcerNo',false)
+							this.formModel['frontUrl'] = 'https://fscdn.zto.com/fs21/M02/9F/D1/CgRRhGOqg8-AYhisAADSkmR8YrY655.png'
+						}
+						if(idNoVersoPicUrl){
+							this.formModel['reverseUrl'] = 'https://fscdn.zto.com/fs41/M0B/AB/27/CgRReWOqg8uAH-B-AAD3hiOXNjE300.png'
+						}
 					}
 
 				} else {
@@ -1258,12 +1269,12 @@
 										bottom: 0;
 										left: 0;
 										width: 100%;
-										height: 46rpx;
-										line-height: 46rpx;
+										height: 44rpx;
+										line-height: 44rpx;
 										font-size: 22rpx;
 										text-align: center;
 										color: #ffffff;
-										background: rgba(0, 0, 0, 0.3);
+										background: rgba(0, 0, 0, 0.6);
 									}
 								}
 							}
@@ -1388,10 +1399,12 @@
   }
 	.shopAdress{
 		margin-right: 20rpx;
-		input{
-			height: 88rpx;
+		textarea{
+			min-height: 88rpx;
 			padding-left: 250rpx;
 			font-size: 28rpx;
+			color: #333333;
+			box-sizing: border-box;
 		}
 	}
 	.disabled{
