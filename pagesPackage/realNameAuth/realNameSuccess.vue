@@ -164,7 +164,7 @@
 			width: 100%;
 			height: 360rpx;
 			background: url('https://fscdn.zto.com/fs41/M01/36/69/CgRRbWOqnaqAEK12AAAwIqlWCHE932.png') no-repeat;
-			background-size: 100% 100%;
+			background-size: 101% 100%;
 			padding: 0 27rpx 30rpx 0;
 			box-sizing: border-box;
 			z-index: 6;
