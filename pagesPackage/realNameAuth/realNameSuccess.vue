@@ -48,7 +48,7 @@
 					<text>1、拦截退改等售后服务线上发起，进度实时跟进
 					 2、停发区域实时获取，保障时效避免损失
 					 3、订单物流轨迹实时跟踪查询
-					 4、服务商系统接入后，商家快速授权启用（已合作服务商：聚水潭、旺店通等
+					 4、服务商系统接入后，商家快速授权启用（已合作服务商：聚水潭、旺店通等)
 					</text>
 				</view>
 				<image class="yuansu" src="https://fscdn.zto.com/fs21/M00/A0/17/CgRRhGOqnaqAbT3pAAADzn7b_VM581.png" mode="widthFix"></image>
