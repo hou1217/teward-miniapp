@@ -500,7 +500,7 @@ export default {
 
 				} else {
 					this.hasEface = false
-					if(res.statusCode === 500 || res.statusCode === '500') {
+					if(res.statusCode === -100 || res.statusCode === 500 || res.statusCode === '500') {
 						this.efaceVisible = true
 						app.globalData.zcatTrack('绑定电子面单-弹窗次数')
 					} else {
