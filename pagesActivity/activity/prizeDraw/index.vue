@@ -435,7 +435,7 @@ export default {
     },
     lotteryHelp() {
       const that = this
-      const decrypt = that.AES.decrypt(that.sharePersonalCode, '1234567891234567', '1234567891234567')
+      // const decrypt = that.AES.decrypt(that.sharePersonalCode, '1234567891234567', '1234567891234567')
       if (!uni.getStorageSync('shareUserInfo')) {
         uni.showModal({
           title: '温馨提示',
@@ -452,7 +452,7 @@ export default {
                   uni.setStorageSync('shareUserInfo', resUser
                     .userInfo)
                   lotteryHelpApi({
-                    mainUserMobile: decrypt,
+                    mainUserMobile: that.sharePersonalCode,
                     channel: that.shareFrom,
                     helperPhoto: resUser.userInfo.avatarUrl
                   }).then(res => {
@@ -481,7 +481,7 @@ export default {
         });
       } else {
         lotteryHelpApi({
-          mainUserMobile: decrypt,
+          mainUserMobile: that.sharePersonalCode,
           channel: this.shareFrom,
           helperPhoto: uni.getStorageSync('shareUserInfo').avatarUrl
         }).then(res => {
