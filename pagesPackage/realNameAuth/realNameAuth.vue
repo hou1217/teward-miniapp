@@ -147,6 +147,11 @@
 			title: '企业/公司'
 		}
 	}
+	const FROM_RSOURCE = [
+		{detailCode: 'ZTO_WECHAT',detailName: '中通快递公众号'},
+		{detailCode: 'KDGJ_WECHAT',detailName: '快递管家公众号'},
+		{detailCode: 'DUANLIAN',detailName: '短链'}
+	]
 	const app = getApp()
 	export default {
 		components: {
@@ -585,6 +590,8 @@
 			if(options?.shareCode) this.shareCode = decodeURIComponent(options.shareCode)
 			if(this.handleUserAuth()){
 				this.getQueryCertificationInfo()
+				const phone = app.globalData.store.getters.mobile
+				this.$zcat.trackEvent('去实名认证', '认证手机号', phone)
 			} else {
 				this.errorMessage = '未登录'
 			}
@@ -1412,6 +1419,9 @@
 		border-radius: 6rpx;
 		overflow: hidden;
 		input{
+			color: #999999!important;
+		}
+		textarea{
 			color: #999999!important;
 		}
 	}
