@@ -64,8 +64,23 @@
 								<view class="account-company" v-if="item.sheetType === 1">{{item.expressName}}·{{item.siteName}}</view> -->
 								<view class="account-detail">
 									<view class="account-companyId">账号：{{item.electronicAccount || '无'}}</view>
-									<view class="account-count" v-if="item.electronicType === 1">余额：{{item.sheetCount===null || item.sheetCount===undefined ? '--' : item.sheetCount}}</view>
-									<view class="account-count" v-else>每日面单额度：{{ item.dayLimitCount === -1 ? '不限' : (item.dayLimitCount || 0) + ' (剩余 ' + (item.dayAvailableCount || 0) + ')' }}</view>
+                  <view class="cooperation">
+                    <view class="teamwork" v-if="item.electronicType === 1" :class="[item.eorderStatus?'':'forbidden']">
+                      {{item.eorderStatus?'启用':'禁用'}}
+                    </view>
+                    <view class="teamwork" v-if="item.electronicType === 0 || item.electronicType === 4" :class="[item.eorderStatus?'':'forbidden']">
+                      {{item.eorderStatus?'合作中':'终止合作'}}
+                    </view>
+                  </view>
+									<view class="account-count" v-if="item.electronicType === 1">余额：
+                  <view>{{item.sheetCount===null || item.sheetCount===undefined ? '--' : item.sheetCount}}</view>
+                  </view>
+									<view class="account-count" v-else>
+                    <view>每日面单额度：</view>
+                  <view>{{ item.dayLimitCount === -1 ? '不限' : (item.dayLimitCount || 0) + ' (剩余 ' + (item.dayAvailableCount || 0) + ')' }}</view>
+
+                  </view>
+
 								</view>
 							</view>
 						</view>
@@ -96,7 +111,18 @@
 					        		<view class="account-company">{{expressNameList[item.expressCode]}}<text v-if="item.electronicName">·{{item.electronicName}}</text></view>
 									<view class="account-detail">
 										<view class="account-companyId">账号：{{item.electronicAccount || '无'}}</view>
-										<view class="account-count">每日面单额度：{{ item.dayLimitCount === -1 ? '不限' : (item.dayLimitCount || 0) + ' (剩余 ' + (item.dayAvailableCount || 0) + ')' }}</view>
+                    <view class="cooperation">
+                      <view class="teamwork" v-if="item.electronicType === 1" :class="[item.eorderStatus?'':'forbidden']">
+                        {{item.eorderStatus?'启用':'禁用'}}
+                      </view>
+                      <view class="teamwork" v-if="item.electronicType === 0 || item.electronicType === 4" :class="[item.eorderStatus?'':'forbidden']">
+                        {{item.eorderStatus?'合作中':'终止合作'}}
+                      </view>
+                    </view>
+										<view class="account-count">
+                      <view>每日面单额度：</view>
+                    <view>{{ item.dayLimitCount === -1 ? '不限' : (item.dayLimitCount || 0) + ' (剩余 ' + (item.dayAvailableCount || 0) + ')' }}</view>
+                    </view>
 									</view>
 					        	</view>
 					        </view>
@@ -108,7 +134,7 @@
 					        </view>
 					</view>
 				</view>
-                
+
                 <view class="listBox" v-for="(item, index) in branchAccountList" :key="index">
                     <view class="list" @tap.stop.prevent="selectFaceAccount" data-type="branchAccount" :data-item="item">
                         <view class="account-header">
@@ -121,7 +147,17 @@
                         		<view class="account-company">{{item.companyName}}<text v-if="item.siteName">·{{item.siteName}}</text></view>
 								<view class="account-detail">
 									<view class="account-companyId">账号：{{item.electronicAccount || '无'}}</view>
-									<view class="account-count">余额：{{item.sheetCount===null ? '--' : item.sheetCount}}</view>
+                  <view class="cooperation">
+                    <view class="teamwork" v-if="item.electronicType === 1" :class="[item.eorderStatus?'':'forbidden']">
+                      {{item.eorderStatus?'启用':'禁用'}}
+                    </view>
+                    <view class="teamwork" v-if="item.electronicType === 0 || item.electronicType === 4" :class="[item.eorderStatus?'':'forbidden']">
+                      {{item.eorderStatus?'合作中':'终止合作'}}
+                    </view>
+                  </view>
+									<view class="account-count">余额：
+                  <view>{{item.sheetCount===null ? '--' : item.sheetCount}}</view>
+                  </view>
 								</view>
                         	</view>
                         </view>
@@ -146,7 +182,17 @@
 				        		<view class="account-company">{{item2.companyName}}·{{item2.siteName}}</view>
 								<view class="account-detail">
 									<view class="account-companyId">账号：{{item2.electronicAccount || '无'}}</view>
-									<view class="account-count">余额：{{item2.sheetCount===null ? '--' : item2.sheetCount}}</view>
+                  <view class="cooperation">
+                    <view class="teamwork" v-if="item.electronicType === 1" :class="[item.eorderStatus?'':'forbidden']">
+                      {{item.eorderStatus?'启用':'禁用'}}
+                    </view>
+                    <view class="teamwork" v-if="item.electronicType === 0 || item.electronicType === 4" :class="[item.eorderStatus?'':'forbidden']">
+                      {{item.eorderStatus?'合作中':'终止合作'}}
+                    </view>
+                  </view>
+									<view class="account-count">余额：
+                  <view>{{item2.sheetCount===null ? '--' : item2.sheetCount}}</view>
+                  </view>
 								</view>
 				        	</view>
 				        </view>
@@ -523,7 +569,7 @@ export default {
         // 获取面单账号信息
         getProtocolSatffElectronicInfo: function () {
             let that = this;
-			
+
                 queryElectronicMini({
 					callChannel: 'miniApp'
 				}).then(function (data) {
@@ -544,7 +590,7 @@ export default {
 									    agreementCourierCount += 1;
 									    agreementCourierList.push(item);
 									}
-																
+
 									if (item.electronicType === 1) {
 									    branchAccountCount += 1;
 									    branchAccountList.push(item);
@@ -853,7 +899,7 @@ export default {
 			border-radius: 8rpx;
 		}
 	}
-	
+
 }
 
 .btn {
@@ -966,9 +1012,9 @@ export default {
 						color: #333333;
 					}
 				}
-				
+
 			}
-			
+
 		}
 	}
 }
@@ -1083,5 +1129,22 @@ export default {
     width: 45rpx;
     height: 45rpx;
     margin-right: 20rpx;
+}
+.cooperation{
+  margin-left: -30rpx;
+  font-size:20rpx;
+    .teamwork{
+      background-color: rgba(82, 196, 26, 0.1);
+      padding:5rpx;
+      border-radius: 14rpx 0 14rpx 0;
+      color: #52C41A;
+
+    }
+  .forbidden{
+    background-color: rgba(245,36,45,0.1);
+    padding:5rpx;
+    border-radius: 14rpx 0 14rpx 0;
+    color: #F5242D;
+  }
 }
 </style>
