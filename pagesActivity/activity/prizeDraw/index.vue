@@ -195,14 +195,16 @@ export default {
      */
     onLoad: function (options) {
 		console.log('options', options)
-		console.log('options', decodeURIComponent(options.q))
         this.sharePersonalCode = options.mobile || ''
 		if (options.q) {
 			this.shareFrom = decodeURIComponent(options.q).split('channel=')[1]
 		} else {
 			this.shareFrom = options.from || 'WX'
 		}
-
+		// const encrypt = this.AES.encrypt(app.globalData.store.getters.mobile, '1234567891234567', '1234567891234567')
+		// console.log('encrypt', encrypt)
+		// const decrypt = this.AES.decrypt(encrypt, '1234567891234567', '1234567891234567')
+		// console.log('decrypt', decrypt)
 		// this.$refs.lotteryAlert.open()
     },
     /**
@@ -230,7 +232,7 @@ export default {
 		let url = '';
 		if (ops.from === 'button') {
 			app.globalData.zcatTrack('活动页-立即邀请')
-			url = '/pagesActivity/activity/prizeDraw/index?mobile=' + app.globalData.store.getters.mobile + '&from=WX'
+			url = '/pagesActivity/activity/prizeDraw/index?mobile=' + this.AES.encrypt(app.globalData.store.getters.mobile, '1234567891234567', '1234567891234567') + '&from=WX'
 		} else {
 			app.globalData.zcatTrack('活动页-菜单分享')
 			url = '/pagesActivity/activity/prizeDraw/index?mobile=' + this.sharePersonalCode + '&from=' + this.shareFrom
@@ -369,6 +371,7 @@ export default {
 		},
 		lotteryHelp() {
 			const that = this
+			const decrypt = that.AES.decrypt(that.sharePersonalCode, '1234567891234567', '1234567891234567')
 			if (!uni.getStorageSync('shareUserInfo')) {
 				uni.showModal({
 				  title: '温馨提示',
@@ -385,7 +388,7 @@ export default {
 				          uni.setStorageSync('shareUserInfo', resUser
 				            .userInfo)
 				          lotteryHelpApi({
-				          	mainUserMobile: that.sharePersonalCode,
+				          	mainUserMobile: decrypt,
 				          	channel: that.shareFrom,
 				          	helperPhoto: resUser.userInfo.avatarUrl
 				          }).then(res => {
@@ -414,7 +417,7 @@ export default {
 				});
 			} else {
 				lotteryHelpApi({
-					mainUserMobile: this.sharePersonalCode,
+					mainUserMobile: decrypt,
 					channel: this.shareFrom,
 					helperPhoto: uni.getStorageSync('shareUserInfo').avatarUrl
 				}).then(res => {
