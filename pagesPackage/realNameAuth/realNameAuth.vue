@@ -709,10 +709,8 @@
 					const {realNameInfo,sendAddress:checkAdress,goodsTypeList:checkeGoodsTypeList,...rest} = params
 					const checkParams = {...rest,...realNameInfo}
 					console.log('checkParams',checkParams)
-					console.log('realNameInfo',realNameInfo)
 					for(let key in checkParams) {// 非电商渠道，店铺名称选填
 						if(!checkParams[key]&&((key === 'merchantName' && this.isDianShang) || key !== 'merchantName')) {
-							console.log('key===>',key)
 							let titles = ''
 							const nowItem = propsList.find(ele => ele.prop === key)
 							if(nowItem) {
@@ -800,7 +798,6 @@
 			},
 			// 根据社会统一编码或者企业名称查询资质
 			async onQueryInfoByCreditCodeOrCompanyName(cell) {
-				console.log('cell.prop',cell.prop)
 				if(['creditCode','companyName'].includes(cell.prop)){
 					const {qualType,companyName,creditCode} = this.formModel
 					const paramsObj = {qualType,businessName:companyName,creditCode,shareCode: this.shareCode}
@@ -842,7 +839,6 @@
 				this.imageKey = key
 			},
 			onChooseImage(key) {
-				console.log('key',key)
 				const that = this
 				uni.chooseImage({
 				  // 限制上传图片张数
@@ -883,7 +879,6 @@
 				        time: new Date().getTime()
 				    },
 				    success: function (res) {
-							console.log('res',res)
 							const {status, result, message} = JSON.parse(res.data)
 				        if (status) {
 				            that.formModel[key] = imgUrl
@@ -1000,7 +995,6 @@
 			        wxLogin()
 			          .then((res) => miniappLogin(res))
 			          .then((res) => {
-			            console.log('miniappLogin', res)
 			            if (!res) {
 										uni.showModal({
 											title: '温馨提示',
