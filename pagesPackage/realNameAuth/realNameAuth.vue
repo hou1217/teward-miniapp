@@ -37,6 +37,7 @@
 								</view>
 								
 								<view v-else-if="cell.type === 'zusuo'" class="adressDetal">{{formModel[cell.prop]}}</view>
+								<input v-else-if="cell.type === 'creditInput'" class="uni-input" v-model="formModel[cell.prop]" maxlength="100" placeholder="请输入社会统一信用代码"/>
 								
 								<view class="dateSelect" v-else-if="cell.type === 'idValid'">
 									<view class="uni-list-cell-db">
@@ -305,7 +306,7 @@
 								innerWrapClasses: 'flex',
 								label: '社会统一信用代码',
 								required: true,
-								type: 'input',
+								type: 'creditInput',
 								disabled: false,
 								maxLen: 100
 							},
@@ -380,7 +381,7 @@
 								innerWrapClasses: 'flex',
 								label: '社会统一信用代码',
 								required: true,
-								type: 'input',
+								type: 'creditInput',
 								disabled: false,
 								maxLen: 100
 							},
@@ -1042,6 +1043,7 @@
 	}
 
 	.read-name-auth-wrap {
+		padding-bottom: 120rpx;
 		.tip {
 			display: flex;
 			align-items: center;
@@ -1094,6 +1096,7 @@
 							min-height: 88rpx;
 							margin-left: 20rpx;
 							input{
+								width: 100%;
 								height: 88rpx;
 								padding-left: 30rpx;
 							}
@@ -1325,15 +1328,19 @@
 			}
 
 			.submit-btn {
+				position: fixed;
+				bottom: 30rpx;
+				left: 50%;
 				margin-top: 30rpx;
 				background-color: #0659EE;
 				color: #fff;
 				height: 88rpx;
 				line-height: 88rpx;
-				border-radius: 41rpx;
+				border-radius: 44rpx;
 				text-align: center;
-				width: calc(100% - 150rpx);
-				margin-left: 75rpx;
+				width: 600rpx;
+				margin-left: -300rpx;
+				z-index: 999;
 			}
 		}
 	}
@@ -1341,8 +1348,8 @@
 		width: 100%;
 		font-size: 28rpx;
 		line-height: 42rpx;
-		color: #333333;
-		padding: 2rpx 10rpx;
+		color: #999999;
+		padding: 2rpx 10rpx 0 30rpx;
 		box-sizing: border-box;
 	}
 	.dateSelect{
@@ -1380,8 +1387,10 @@
 		}
 	}
 	.disabled{
-		background: #f2f2f2;
 		border-radius: 6rpx;
 		overflow: hidden;
+		input{
+			color: #999999!important;
+		}
 	}
 </style>

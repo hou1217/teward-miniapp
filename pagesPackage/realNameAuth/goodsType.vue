@@ -68,6 +68,9 @@
 </script>
 
 <style lang="scss">
+	page{
+		background: #ffffff;
+	}
 	.goodstypewrap{
 		padding: 30rpx;
 		box-sizing: border-box;
