@@ -6,14 +6,27 @@
     <lff-barrage ref="lffBarrage"
                  :maxTop="100"></lff-barrage>
     <view class="pai">
-      <image class="pai-img"
-             src="https://fscdn.zto.com/fs41/M08/8C/21/CgRRbWOsGmOAHaUdAATmE4GqAdA551.png"></image>
+      <!-- <image class="pai-img"
+             src="https://fscdn.zto.com/fs41/M08/8C/21/CgRRbWOsGmOAHaUdAATmE4GqAdA551.png"></image> -->
+      <almost-lottery :lottery-size="lotteryConfig.lotterySize"
+                      :action-size="lotteryConfig.actionSize"
+                      :ring-count="2"
+                      :duration="1"
+                      :img-circled="true"
+                      :canvasCached="true"
+                      :prize-list="prizeList"
+                      :prize-index="prizeIndex"
+                      @reset-index="prizeIndex = -1"
+                      @draw-start="lottery"
+                      @draw-end="handleDrawEnd"
+                      @finish="handleDrawFinish"
+                      v-if="prizeList.length"></almost-lottery>
     </view>
-    <view class="lottery"
-          @tap="lottery">
+
+    <!-- <view class="lottery">
       <image class="lottery-img"
              src="https://fscdn.zto.com/fs21/M00/89/6C/CgRRhGOigqKAXwxjAAD1Kh4VovE196.png"></image>
-    </view>
+    </view> -->
     <view class="rule">
       <image class="rule-img"
              src="https://fscdn.zto.com/fs41/M0A/8C/44/CgRRbWOsGtWABdEjAADXo4JnnYw397.png"></image>
@@ -53,13 +66,16 @@ import { commonMixin } from '@/utils/mixins/commonMixin'
 import { debounce } from '@/utils/util'
 import receiverInfoFromPopup from '../../pages/index/components/ReceiverInfoFormPopup'
 import submitSuccessPopup from '../../pages/index/components/SubmitSuccessPopup'
+import AlmostLottery from '../components/almost-lottery/almost-lottery.vue'
+import { clearCacheFile, clearStore } from '../components/almost-lottery/almost-utils.js'
 const app = getApp()
 export default {
   components: {
     lffBarrage,
     lotteryAlert,
     receiverInfoFromPopup,
-    submitSuccessPopup
+    submitSuccessPopup,
+    AlmostLottery
   },
   mixins: [commonMixin],
   data() {
@@ -102,13 +118,25 @@ export default {
       intervalId: null,
       timeoutTwoId: null,
       isLoadingLottery: false,
+      prizeList: [],
+      prizeIndex: -1, // 中奖下标
+      // 以下是转盘配置相关数据
+      lotteryConfig: {
+        // 抽奖转盘的整体尺寸，单位rpx
+        lotterySize: 600,
+        // 抽奖按钮的尺寸，单位rpx
+        actionSize: 200
+      },
     }
   },
   onLoad(options) {
     uni.hideShareMenu()
     this.colrdo()
+
   },
   async onShow() {
+
+    this.getPrizeList()
   },
   computed: {
   },
@@ -185,11 +213,26 @@ export default {
               if (result.win) {
                 this.gift = result.awardName ? result.awardName : '鼠标套装'
                 this.awardImgUrl = result.awardImgUrl ? result.awardImgUrl : ''
-                this.$refs.lotteryAlert.open()
+                let list = [...this.prizeList]
+                const prize = list.filter(item => item.prizeName === this.gift)
+
+                // 拿到后端返回的 prizeId 后，开始循环比对得出那个中奖的数据
+                for (let i = 0; i < list.length; i++) {
+                  let item = list[i]
+                  if (item.prizeId === prize[0].prizeId) {
+                    // 中奖下标
+                    this.prizeIndex = i
+                    break
+                  }
+                }
+
+                // this.$refs.lotteryAlert.open()
               } else {
-                this.$refs.lotteryAlertTwo.open()
+                this.prizeIndex = 7
+                // this.$refs.lotteryAlertTwo.open()
               }
             } else {
+              this.prizeIndex = 7
               uni.showToast({
                 title: res.message,
                 icon: 'none',
@@ -202,6 +245,7 @@ export default {
             }, 1000)
           })
           .catch((err) => {
+            this.prizeIndex = 7
             clearTimeout(this.timeoutTwoId)
             this.timeoutTwoId = setTimeout(() => {
               this.isLoadingLottery = false
@@ -222,6 +266,32 @@ export default {
     receiverSuccess() {
       this.receiverVisible = false
       this.successV = true
+    },
+    // 获取奖品列表
+    async getPrizeList() {
+      this.prizeList = [{ prizeId: 1, prizeName: '打印机', prizeStock: 1000, prizeWeight: 200, prizeImage: 'https://fscdn.zto.com/fs41/M08/CA/BC/CgRRbWOtXPiAW49-AAAM3Yel6us937.png' },
+      { prizeId: 2, prizeName: '卡车玩偶', prizeStock: 1000, prizeWeight: 50, prizeImage: 'https://fscdn.zto.com/fs41/M03/CA/BC/CgRRbWOtXPiAJZSaAAAbkqQKt6o972.png' },
+      { prizeId: 3, prizeName: '打印机', prizeStock: 1000, prizeWeight: 80, prizeImage: 'https://fscdn.zto.com/fs41/M08/CA/BC/CgRRbWOtXPiAW49-AAAM3Yel6us937.png' },
+      { prizeId: 4, prizeName: '键鼠套装', prizeStock: 1000, prizeWeight: 10, prizeImage: 'https://fscdn.zto.com/fs41/M0B/4A/48/CgRReWOtXPiARl4ZAAAREaRc6qc728.png' },
+      { prizeId: 5, prizeName: '卡车玩偶', prizeStock: 1000, prizeWeight: 3000, prizeImage: 'https://fscdn.zto.com/fs41/M03/CA/BC/CgRRbWOtXPiAJZSaAAAbkqQKt6o972.png' },
+      { prizeId: 6, prizeName: '键鼠套装', prizeStock: 1000, prizeWeight: 120, prizeImage: 'https://fscdn.zto.com/fs41/M0B/4A/48/CgRReWOtXPiARl4ZAAAREaRc6qc728.png' },
+      { prizeId: 7, prizeName: '谢谢参与', prizeStock: 1000, prizeWeight: 10000, prizeImage: 'https://fscdn.zto.com/fs41/M0B/CA/BC/CgRRbWOtXPiAd4t1AAAQKm5N3zE307.png' },
+      { prizeId: 8, prizeName: '谢谢参与', prizeStock: 1000, prizeWeight: 3000, prizeImage: 'https://fscdn.zto.com/fs41/M0B/CA/BC/CgRRbWOtXPiAd4t1AAAQKm5N3zE307.png' }]
+    },
+    // 本次抽奖结束
+    handleDrawEnd() {
+      // console.log('旋转结束，执行拿到结果后到逻辑')
+      // 旋转结束后，开始处理拿到结果后的逻辑
+      let prizeName = this.prizeList[this.prizeIndex].prizeName
+      if (prizeName === '谢谢参与') {
+        this.$refs.lotteryAlertTwo.open()
+      } else {
+        this.$refs.lotteryAlert.open()
+      }
+    },
+    // 抽奖转盘绘制完成
+    handleDrawFinish(res) {
+      // console.log('抽奖转盘绘制完成', res)
     }
   }
 }
