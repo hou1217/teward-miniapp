@@ -635,7 +635,7 @@
 						this.formModel['certValidStart'] = comBusinessBegin
 						this.formModel['certValidEnd'] = comBusinessEnd
 						this.formModel['certNo'] = idNo
-						if(comBusinessBegin){
+						if(comBusinessBegin && comBusinessEnd){
 							this.formModel['cervalidDate'] = `${comBusinessBegin} 至 ${comBusinessEnd}`
 						}
 						
