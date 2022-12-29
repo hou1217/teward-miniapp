@@ -314,7 +314,7 @@ export default {
       this.receiverVisible = true
     },
     goPrize() {
-      if (this.errCode === '509') {
+      if (this.errCode === 509) {
         uni.showToast({
           title: '本次活动期间注销账号后不允许抽奖',
           icon: 'none',
@@ -419,7 +419,7 @@ export default {
           console.log('this.activityDetail', this.activityDetail)
           this.photoList = res.result.helperPhoto || []
         } else {
-          if (res.statusCode === '509') {
+          if (res.statusCode === 509) {
             this.errCode = res.statusCode
             uni.showToast({
               title: '本次活动期间注销账号后不允许抽奖',
@@ -502,7 +502,7 @@ export default {
       this.isLogin = await this.handleUserAuth()
       console.log('isLogin', this.isLogin)
       if (!this.isLogin) return false
-      if (this.errCode === '509') {
+      if (this.errCode === 509) {
         uni.showToast({
           title: '本次活动期间注销账号后不允许抽奖',
           icon: 'none',
