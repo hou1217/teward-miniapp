@@ -210,9 +210,9 @@
 				showUp: false,// 打开上传图片的示例
 				imageKey: undefined, // 图片的类型
 				isShowObj:{
-					mobile: false,
-					cerNo: true,
-					idcerNo: true
+					mobile: false,//手机号是否加密
+					cerNo: true,//身份证号是否加密
+					idcerNo: true//法人身份证号是否加密
 				},
 				submitFlag: true,
 				errorMessage: '',//第一次进来错误信息
@@ -641,7 +641,7 @@
 						
 						if(businessLicenseUrl){
 							this.formModel['certUrl'] = 'https://fscdn.zto.com/fs41/M08/AB/22/CgRReWOqg72AOQ6RAAHKM4LPsVk601.png'
-							this.$set(this.isShowObj,'cerNo',false)
+							this.$set(this.isShowObj,'idcerNo',false)
 						}
 					}
 
@@ -654,7 +654,7 @@
 						this.formModel['validEnd'] = perIdcardValidEnd
 						
 						if(idNoPicUrl){
-							this.$set(this.isShowObj,'idcerNo',false)
+							this.$set(this.isShowObj,'cerNo',false)
 							this.formModel['frontUrl'] = 'https://fscdn.zto.com/fs21/M02/9F/D1/CgRRhGOqg8-AYhisAADSkmR8YrY655.png'
 						}
 						if(idNoVersoPicUrl){
@@ -884,6 +884,7 @@
 											const {qualificationIDCard, qualificationName} = result
 											that.formModel['cerNoId'] = qualificationIDCard
 											that.formModel['cerName'] = qualificationName
+											that.$set(that.isShowObj,'cerNo',true)
 											if(!qualificationIDCard || !qualificationName){
 												uni.showModal({
 												    title: '部分识别',
@@ -907,7 +908,7 @@
 											that.formModel['certValidStart'] = qualificationValidBegin
 											that.formModel['certValidEnd'] = qualificationValidEnd
 											that.formModel['cervalidDate'] = `${qualificationValidBegin} 至 ${qualificationValidEnd}`
-											
+											that.$set(that.isShowObj,'idcerNo',true)
 											if(!qualificationAddress || !qualificationBusinessName || !qualificationCreditCode || !qualificationName || !qualificationValidBegin || !qualificationValidEnd){
 												uni.showModal({
 												    title: '部分识别',
