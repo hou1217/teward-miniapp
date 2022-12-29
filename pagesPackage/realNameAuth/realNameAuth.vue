@@ -96,7 +96,10 @@
 					</view>
 				</block>
 			</view>
-			<view class="submit-btn" @tap="onSubmit">提 交</view>
+			<view class="submitwrap">
+				<view class="submit-btn" @tap="onSubmit">提 交</view>
+			</view>
+			
 		</view>
 		<!-- 省-市-区选择弹框 -->
 		<region ref="regionRef" :region-txt="regionText" @confirmDate="confirmRegion" @cancel="cancelRegion"></region>
@@ -1326,21 +1329,25 @@
 					}
 				}
 			}
-
-			.submit-btn {
+			.submitwrap{
 				position: fixed;
-				bottom: 30rpx;
-				left: 50%;
-				margin-top: 30rpx;
+				bottom: 0;
+				left: 0;
+				width: 100%;
+				background: #ffffff;
+				padding: 20rpx 0 30rpx;
+				z-index: 999;
+			}
+			.submit-btn {
+				width: 600rpx;
 				background-color: #0659EE;
 				color: #fff;
 				height: 88rpx;
 				line-height: 88rpx;
 				border-radius: 44rpx;
 				text-align: center;
-				width: 600rpx;
-				margin-left: -300rpx;
-				z-index: 999;
+				margin: 0 auto;
+				
 			}
 		}
 	}
@@ -1358,6 +1365,7 @@
 		align-items: center;
 		font-size: 28rpx;
 		color: #333333;
+		padding-left: 30rpx;
 		.uni-list-cell-db{
 			width: 43%;
 			.uni-input{
