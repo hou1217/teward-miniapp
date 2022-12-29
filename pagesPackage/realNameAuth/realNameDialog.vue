@@ -70,7 +70,10 @@
 	left: 0;
 	width: 100%;
 	height: 100%;
-	background: rgba(0,0,0,0.6);
+	background: url('https://fscdn.zto.com/fs21/M00/DF/39/CgRRhWOta7GARgMaAALQpg5AlYk49.jpeg') no-repeat;
+	background-position: 50% 0;
+	background-size: 100%;
+	background-attachment: fixed;
 	z-index: 999;
 	.realnameDemoinner{
 		position: absolute;
