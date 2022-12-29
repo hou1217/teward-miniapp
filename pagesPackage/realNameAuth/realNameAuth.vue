@@ -37,7 +37,7 @@
 								</view>
 								
 								<view v-else-if="cell.type === 'zusuo'" class="adressDetal">{{formModel[cell.prop]}}</view>
-								<input v-else-if="cell.type === 'creditInput'" class="uni-input" v-model="formModel[cell.prop]" maxlength="100" placeholder="请输入社会统一信用代码"/>
+								<input v-else-if="cell.type === 'creditInput'" class="uni-input" v-model="formModel[cell.prop]" maxlength="100" @blur="onQueryInfoByCreditCodeOrCompanyName(cell)" placeholder="请输入社会统一信用代码"/>
 								
 								<view class="dateSelect" v-else-if="cell.type === 'idValid'">
 									<view class="uni-list-cell-db">
@@ -800,9 +800,9 @@
 			},
 			// 根据社会统一编码或者企业名称查询资质
 			async onQueryInfoByCreditCodeOrCompanyName(cell) {
+				console.log('cell.prop',cell.prop)
 				if(['creditCode','companyName'].includes(cell.prop)){
 					const {qualType,companyName,creditCode} = this.formModel
-					if(!companyName && !creditCode) return
 					const paramsObj = {qualType,businessName:companyName,creditCode,shareCode: this.shareCode}
 					let params = {}
 					for(let key in paramsObj){
@@ -1111,6 +1111,7 @@
 
 						.item__label {
 							width: 200rpx;
+							font-size: 28rpx;
 						}
 
 						.item__content {
@@ -1162,7 +1163,6 @@
 					&.sender-address-wrap,
 					&.goods-type-wrap {
 						padding-top: 16rpx;
-
 						&.select:after {
 							top: 62rpx
 						}
@@ -1183,6 +1183,7 @@
 						line-height: 40rpx;
 						font-weight: 500;
 						position: relative;
+						font-size: 28rpx;
 
 						&.is-required:before {
 							content: '*';
