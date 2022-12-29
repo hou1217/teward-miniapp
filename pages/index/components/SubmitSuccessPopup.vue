@@ -1,7 +1,7 @@
 <template>
 	<van-popup :show="visible" borderStyle="background-color: transparent; border-radius: 15rpx;">
 		<view style="position: relative;">
-			<image src="https://fscdn.zto.com/fs21/M02/69/83/CgRRhWOgG7yAPEKhAAV6PIM77sU813.png"
+			<image src="https://fscdn.zto.com/fs41/M02/4E/AD/CgRReWOtaFGAFcONAAUqYmc5UvI550.png"
 				style="width: 561rpx;height: 447rpx;"></image>
 			<image @tap="ensure" src="https://fscdn.zto.com/fs21/M00/69/B2/CgRRhWOgHImAa8ZoAACOyRNmwro324.png"
 				class="button"></image>

@@ -19,8 +19,7 @@
 										{{ tab.label }}
 									</view>
 								</template>
-								<input v-else-if="cell.type === 'input'" class="uni-input" :disabled="cell.disabled" v-model="formModel[cell.prop]" :maxlength="cell.maxLen" @blur="onQueryInfoByCreditCodeOrCompanyName(cell)"
-									:placeholder="`请输入${cell.label}`" />
+								<input v-else-if="cell.type === 'input'" class="uni-input" :disabled="cell.disabled" v-model="formModel[cell.prop]" :maxlength="cell.maxLen" :placeholder="`请输入${cell.label}`" />
 									
 								<input v-else-if="cell.type === 'mobileInput'&&isShowObj.mobile" class="uni-input" :disabled="cell.disabled" v-model="formModel[cell.prop]" :maxlength="cell.maxLen" placeholder="请输入联系人手机号"/>
 								<input v-else-if="cell.type === 'mobileInput'&&!isShowObj.mobile" class="uni-input" :disabled="cell.disabled" v-model="mobile" :maxlength="cell.maxLen" placeholder="请输入联系人手机号" @click="changeProp('mobile')"/>
@@ -798,9 +797,10 @@
 			},
 			// 根据社会统一编码或者企业名称查询资质
 			async onQueryInfoByCreditCodeOrCompanyName(cell) {
-				if(['creditCode','companyName'].includes(cell.prop)){
-					const {qualType,companyName,creditCode} = this.formModel
-					const paramsObj = {qualType,businessName:companyName,creditCode,shareCode: this.shareCode}
+				if(['creditCode'].includes(cell.prop)){
+					const {qualType,creditCode} = this.formModel
+					if(!creditCode) return
+					const paramsObj = {qualType,creditCode,shareCode: this.shareCode}
 					let params = {}
 					for(let key in paramsObj){
 						if(paramsObj[key]) params[key] = paramsObj[key]

@@ -10,6 +10,8 @@ import Mixin from './polyfill/mixins';
 import dayjs from 'dayjs'
 import { ENV } from './utils/service'
 import { formatName } from './utils/menu'
+import AES from '@/js_sdk/ar-aes/ar-aes.js'
+Vue.prototype.AES = AES.AES
 Vue.prototype.$store = store
 Vue.prototype.$urls = urls
 const { ZCatUni, zcat } = require("./utils/zcat.uni.min.js")
