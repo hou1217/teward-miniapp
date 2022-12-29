@@ -342,6 +342,8 @@
         {
           "path": "realNameAuth/realNameAuth",
           "style": {
+						"navigationBarBackgroundColor": "#fff",
+						"navigationBarTextStyle": "black",
             "navigationBarTitleText": "实名认证",
             "enablePullDownRefresh": false
           }

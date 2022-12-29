@@ -1,5 +1,6 @@
 <template>
 	<view class="realnametywrap" v-if="isShowUper">
+		<view class="realblacklank"></view>
 		<view class="realnameDemoinner">
 			<view class="realclosed" @tap="onClosedDemo">×</view>
 			<view class="idcardwrap">
@@ -70,11 +71,20 @@
 	left: 0;
 	width: 100%;
 	height: 100%;
-	background: url('https://fscdn.zto.com/fs21/M00/DF/39/CgRRhWOta7GARgMaAALQpg5AlYk49.jpeg') no-repeat;
+	background: url('https://fscdn.zto.com/fs41/M05/D2/5E/CgRRbWOtctyAKhgvAAMi-3IOWSw12.jpeg') no-repeat;
 	background-position: 50% 0;
 	background-size: 100%;
 	background-attachment: fixed;
 	z-index: 999;
+	.realblacklank{
+		position: absolute;
+		top: 0;
+		left: 0;
+		width: 100%;
+		height: 100%;
+		background: rgba(0, 0, 0, 0.6);
+		z-index: 20;
+	}
 	.realnameDemoinner{
 		position: absolute;
 		bottom: 0;
@@ -85,6 +95,7 @@
 		overflow: hidden;
 		padding: 56rpx 30rpx 70rpx;
 		box-sizing: border-box;
+		z-index: 30;
 		.realclosed{
 			position: absolute;
 			top: 20rpx;
