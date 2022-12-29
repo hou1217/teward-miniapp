@@ -196,7 +196,7 @@ export default {
       receiverVisible: false,
       bgImgUrl: 'https://fscdn.zto.com/fs21/M03/CD/EC/CgRRhWOiwXKAHBoeAAOBQoYLHBU752.png',
       bgImgUrlTwo: 'https://fscdn.zto.com/fs21/M00/CE/2F/CgRRhWOi0x-ABjaNAAGiTen-OaI409.png',
-      bgImgUrlThree: 'https://fscdn.zto.com/fs41/M0B/88/76/CgRRbWOsD-eAUvtRAA4KdR1isY0514.png',
+      bgImgUrlThree: 'https://fscdn.zto.com/fs41/M02/56/0D/CgRReWOtgqKAEe1AAAqdB24XQkE333.png',
       gift: '',
       awardImgUrl: '',
       btnImgList: [
