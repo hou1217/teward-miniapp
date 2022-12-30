@@ -178,6 +178,7 @@ import receiverInfoFromPopup from '../../../pages/index/components/ReceiverInfoF
 import submitSuccessPopup from '../../../pages/index/components/SubmitSuccessPopup'
 import vanPopup from '../../../components/popup/index';
 import { reject } from '../../../libs/promise';
+import { debounce } from '@/utils/util'
 import { wxGetUserInfo, login, miniappLogin, wxLogin, activityDetailApi, lotteryHelpApi, judgeActivityValidityApi, recordActivitySourceApi, giftDetailsApi, querySheetListBySceneApi } from '../../../utils/service';
 
 const app = getApp();
@@ -502,7 +503,7 @@ export default {
 
 
     },
-    async onCheckStatus() {
+     onCheckStatus: debounce(async function() {
       this.isLogin = await this.handleUserAuth()
       console.log('isLogin', this.isLogin)
       if (!this.isLogin) return false
@@ -517,7 +518,7 @@ export default {
       await this.recordActivitySource()
       await this.judgeActivityValidity()
       await this.checkEface()
-    },
+    }, 1500),
     async onShowMethod() {
 
       this.isLogin = await this.handleUserAuth()
@@ -630,13 +631,15 @@ export default {
                     }
                   });
                   return false;
-                }
-                return true;
+                } else {
+					return true;
+				}
               });
           }
         });
-      }
-      return true;
+      } else {
+		  return true;
+	  }
     },
 
     getUserInfo: function (e) {
