@@ -89,7 +89,11 @@
 							</view>
 						</view>
 						<view class="shopAdress" v-if="cell.type === 'address'" :class="{'disabled':isDianShang}">
-							<textarea class="uni-input" auto-height :style="{'padding-left':formModel.sendAddress['address']?'10rpx':'250rpx'}" :disabled="isDianShang" v-model="formModel.sendAddress['address']" placeholder="请输入详细地址" maxlength="100"/>
+							<textarea v-if="showArea" class="uni-input" auto-height auto-focus="true" :style="{'padding-left':formModel.sendAddress['address']?'10rpx':'250rpx'}" :disabled="isDianShang" v-model="formModel.sendAddress['address']" placeholder="请输入详细地址" maxlength="100" @blur="onHiddenArea"/>
+							<view v-else class="textarea" :style="{'padding-left':formModel.sendAddress['address']?'10rpx':'250rpx'}" @click="onShowArea">
+								<text v-if="formModel.sendAddress['address']">{{formModel.sendAddress['address']}}</text>
+								<text v-else class="areaplacehold">请输入详细地址</text>
+							</view>
 						</view>
 						<view v-if="cell.tips" class="item__tips">{{ cell.tips }}</view>
 					</view>
@@ -220,6 +224,7 @@
 				},
 				submitFlag: true,
 				errorMessage: '',//第一次进来错误信息
+				showArea: false
 			}
 		},
 		computed: {
@@ -597,6 +602,13 @@
 		},
 		onShow(){},
 		methods: {
+			onShowArea(){
+				if(this.isDianShang) return
+				this.showArea = true
+			},
+			onHiddenArea(){
+				this.showArea = false
+			},
 			changeProp(prop){
 				this.$set(this.isShowObj,prop,true)
 			},
@@ -1421,6 +1433,20 @@
 			color: #333333;
 			box-sizing: border-box;
 		}
+		
+	}
+	.textarea{
+		min-height: 88rpx;
+		padding-left: 250rpx;
+		font-size: 28rpx;
+		line-height: 44rpx;
+		color: #333333;
+		box-sizing: border-box;
+		.areaplacehold{
+			font-size: 28rpx;
+			color: #808080;
+			line-height: 44rpx;
+		}
 	}
 	.disabled{
 		border-radius: 6rpx;
@@ -1429,6 +1455,9 @@
 			color: #999999!important;
 		}
 		textarea{
+			color: #999999!important;
+		}
+		.textarea{
 			color: #999999!important;
 		}
 	}
