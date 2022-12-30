@@ -13,7 +13,7 @@
 		</view>
 		<view class="cardmodern">
 			<view class="moderntitle">
-				<text>网址：vip.zto.com   热线：021-56695311</text>
+				<text>网址：vip.zto.com   热线：021-60775577</text>
 			</view>
 			<view class="moderntext">
 				<view class="modernalert">
