@@ -80,7 +80,7 @@
                   </view>
 									<view class="account-count" v-else>
                     <view>每日面单额度：</view>
-                  <view>{{ item.dayLimitCount === -1 ? '不限' : (item.dayLimitCount || 0) + ' (剩余 ' + (item.dayAvailableCount || 0) + ')' }}</view>
+                  <view>{{ item.dayLimitCount === -1 ? '无限制' : (item.dayLimitCount || 0) + ' (剩余 ' + (item.dayAvailableCount || 0) + ')' }}</view>
 
                   </view>
 
@@ -126,7 +126,7 @@
                     </view>
 										<view class="account-count">
                       <view>每日面单额度：</view>
-                    <view>{{ item.dayLimitCount === -1 ? '不限' : (item.dayLimitCount || 0) + ' (剩余 ' + (item.dayAvailableCount || 0) + ')' }}</view>
+                    <view>{{ item.dayLimitCount === -1 ? '无限制' : (item.dayLimitCount || 0) + ' (剩余 ' + (item.dayAvailableCount || 0) + ')' }}</view>
                     </view>
 									</view>
 					        	</view>
