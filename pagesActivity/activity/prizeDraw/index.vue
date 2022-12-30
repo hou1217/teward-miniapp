@@ -355,7 +355,8 @@ export default {
     },
     recordActivitySource() {
       recordActivitySourceApi({
-        channel: this.shareFrom || 'WX'
+		channel: this.shareFrom || 'WX',
+        clientSource: this.shareFrom || 'WX'
       }).then(res => {
         if (!res.status) {
           uni.showToast({
@@ -389,7 +390,8 @@ export default {
     },
     judgeActivityValidity() {
       judgeActivityValidityApi({
-        channel: this.shareFrom || 'WX'
+        channel: this.shareFrom || 'WX',
+		clientSource: this.shareFrom || 'WX',
       }).then(res => {
         if (res.status) {
           const text = this.getStatusText(res.result.status)
@@ -454,6 +456,7 @@ export default {
                   lotteryHelpApi({
                     mainUserMobile: that.sharePersonalCode,
                     channel: that.shareFrom,
+					clientSource: that.shareFrom,
                     helperPhoto: resUser.userInfo.avatarUrl
                   }).then(res => {
                     that.hasLottery = true
@@ -482,10 +485,11 @@ export default {
       } else {
         lotteryHelpApi({
           mainUserMobile: that.sharePersonalCode,
-          channel: this.shareFrom,
+          channel: that.shareFrom,
+		  clientSource: that.shareFrom,
           helperPhoto: uni.getStorageSync('shareUserInfo').avatarUrl
         }).then(res => {
-          this.hasLottery = true
+          that.hasLottery = true
           if (res.status) {
             app.globalData.zcatTrack('活动页-助力次数')
           }
@@ -585,8 +589,6 @@ export default {
               mask: true
             });
           }
-
-
         }
       })
       // this.efaceVisible = true
