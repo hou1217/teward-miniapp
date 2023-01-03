@@ -384,9 +384,6 @@ filter: gray;
   bottom: 0;
   background: rgba(0, 0, 0,.5);
   .step-box{
-    position:absolute;
-    top: 371rpx;
-    right: 30rpx;
     z-index: 100;
     .step-img{
       left: 50rpx;
@@ -424,9 +421,6 @@ filter: gray;
     }
   }
   .after-box{
-    position: absolute;
-    top: 778rpx;
-    left: 20rpx;
     .after-img{
       image{
         width:710rpx;
@@ -461,9 +455,6 @@ filter: gray;
     }
   }
   .tool-box{
-    position: absolute;
-    top: 900rpx;
-    left: 20rpx;
     .tool-img{
       image{
         width:710rpx;

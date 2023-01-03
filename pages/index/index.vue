@@ -214,9 +214,9 @@
     </van-popup>
 <!--    <van-popup :show="guidanceMask" custom-class="popup" position="center">-->
       <view class="guideVisible" v-if="guidanceMask">
-            <view v-if="stepSend" class="step-box">
+            <view v-if="stepSend" class="step-box" :style="[{position:'absolute',top:(titleBarInfo.totalBarHeight+201)+'rpx',right:30+'rpx'}]">
                 <view class="step-img">
-                  <image src="https://fscdn.zto.com/fs21/M02/E0/B0/CgRRhWOucs-ADR4WAAFI19r0mCs461.png"></image>
+                  <image src="https://fscdn.zto.com/fs21/M03/A6/02/CgRRhGOupgSAYbWfAANJkGev690473.png"></image>
                 </view>
                 <view class="step-img-info">
                   <image src="https://fscdn.zto.com/fs21/M03/A5/63/CgRRhGOucumARcNLAACOH2AOjIg694.png"></image>
@@ -224,9 +224,9 @@
                 </view>
                 <view class="next-step" @tap="closeSend">下一步</view>
             </view>
-        <view v-if="afterSale" class="after-box">
+        <view v-if="afterSale" class="after-box" :style="[{position:'absolute',top:(titleBarInfo.totalBarHeight+608)+'rpx',left:20+'rpx'}]">
           <view class="after-img">
-            <image src="https://fscdn.zto.com/fs21/M03/E0/B0/CgRRhWOucuGAO6h_AACIIY4lLSU347.png"></image>
+            <image src="https://fscdn.zto.com/fs21/M01/E1/4F/CgRRhWOuphKAfWpPAAC1ioZdXhw498.png"></image>
           </view>
           <view class="after-img-info">
             <image src="https://fscdn.zto.com/fs41/M0B/74/FE/CgRReWOucvGAABLvAACwEb8d7Rc683.png"></image>
@@ -235,13 +235,13 @@
           <view class="next-step" @tap="closeAfter">下一步</view>
         </view>
 
-        <view v-if="commonTool" class="tool-box">
+        <view v-if="commonTool" class="tool-box" :style="[{position:'absolute',top:(titleBarInfo.totalBarHeight+700)+'rpx',left:20+'rpx'}]">
           <view class="tool-img-info">
             <image src="https://fscdn.zto.com/fs21/M02/A5/63/CgRRhGOucvmAEgBLAAC0ONDh1to726.png"></image>
             <view class="tool-text">(3/3）常用工具可以在这里使用</view>
           </view>
           <view class="tool-img">
-            <image src="https://fscdn.zto.com/fs21/M00/A5/63/CgRRhGOuctuAPYWEAADqGzOqHKM145.png"></image>
+            <image src="https://fscdn.zto.com/fs21/M03/A6/02/CgRRhGOupguAXyMaAAE3tGHuH9s057.png"></image>
           </view>
 
           <view class="next-step" @tap="closeTool">我知道了</view>
@@ -416,6 +416,9 @@ export default {
     this.wxUser = uni.getStorageSync('shareUserInfo')
     this.onShowClone3389()
     this.getProperties()
+
+
+    console.log(this.titleBarInfo,"---------------------------------1")
 
   },
   onShareAppMessage() {
