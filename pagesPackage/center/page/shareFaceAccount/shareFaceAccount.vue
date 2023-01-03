@@ -60,7 +60,7 @@
             <view class="PrinterTotol">
                 <text @tap="toUseList">面单使用记录</text>
                 <text @tap="handleUseRemarVisible">设置备注名</text>
-                <text class="delete" @tap="deleteShareAccount">移除该账号</text>
+                <text class="delete" @tap="deleteShareAccount">删除共享关系</text>
             </view>
             <view class="PrinterTotol">
                 <text @tap.stop.prevent="closemoreOptions">取消</text>
