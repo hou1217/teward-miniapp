@@ -8,6 +8,19 @@
   color: #333;
   box-sizing: border-box;
 }
+.award-text {
+	position: absolute;
+	bottom: 120rpx;
+	text-align: center;
+	width: 100%;
+	.text1 {
+		font-size: 24rpx;
+	}
+	.text2 {
+		font-size: 20rpx;
+		padding-top: 10rpx;
+	}
+}
 .img{
   margin: 0 auto;
 }
@@ -39,7 +52,7 @@
   margin-bottom: 58rpx;
   justify-content: center;
   &.onlyGiftList {
-	  bottom: 20rpx;
+	  margin-bottom: 30rpx;
   }
   &.bom{
     bottom: 94rpx;

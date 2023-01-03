@@ -19,8 +19,7 @@
 										{{ tab.label }}
 									</view>
 								</template>
-								<input v-else-if="cell.type === 'input'" class="uni-input" :disabled="cell.disabled" v-model="formModel[cell.prop]" :maxlength="cell.maxLen" @blur="onQueryInfoByCreditCodeOrCompanyName(cell)"
-									:placeholder="`请输入${cell.label}`" />
+								<input v-else-if="cell.type === 'input'" class="uni-input" :disabled="cell.disabled" v-model="formModel[cell.prop]" :maxlength="cell.maxLen" :placeholder="`请输入${cell.label}`" />
 									
 								<input v-else-if="cell.type === 'mobileInput'&&isShowObj.mobile" class="uni-input" :disabled="cell.disabled" v-model="formModel[cell.prop]" :maxlength="cell.maxLen" placeholder="请输入联系人手机号"/>
 								<input v-else-if="cell.type === 'mobileInput'&&!isShowObj.mobile" class="uni-input" :disabled="cell.disabled" v-model="mobile" :maxlength="cell.maxLen" placeholder="请输入联系人手机号" @click="changeProp('mobile')"/>
@@ -37,7 +36,7 @@
 								</view>
 								
 								<view v-else-if="cell.type === 'zusuo'" class="adressDetal">{{formModel[cell.prop]}}</view>
-								<input v-else-if="cell.type === 'creditInput'" class="uni-input" v-model="formModel[cell.prop]" maxlength="100" placeholder="请输入社会统一信用代码"/>
+								<input v-else-if="cell.type === 'creditInput'" class="uni-input" v-model="formModel[cell.prop]" maxlength="100" @blur="onQueryInfoByCreditCodeOrCompanyName(cell)" placeholder="请输入社会统一信用代码"/>
 								
 								<view class="dateSelect" v-else-if="cell.type === 'idValid'">
 									<view class="uni-list-cell-db">
@@ -90,7 +89,11 @@
 							</view>
 						</view>
 						<view class="shopAdress" v-if="cell.type === 'address'" :class="{'disabled':isDianShang}">
-							<textarea class="uni-input" auto-height :style="{'padding-left':formModel.sendAddress['address']?'10rpx':'250rpx'}" :disabled="isDianShang" v-model="formModel.sendAddress['address']" placeholder="请输入详细地址" maxlength="100"/>
+							<textarea v-if="showArea" class="uni-input" auto-height auto-focus="true" :style="{'padding-left':formModel.sendAddress['address']?'10rpx':'250rpx'}" :disabled="isDianShang" v-model="formModel.sendAddress['address']" placeholder="请输入详细地址" maxlength="100" @blur="onHiddenArea"/>
+							<view v-else class="textarea" :style="{'padding-left':formModel.sendAddress['address']?'10rpx':'250rpx'}" @click="onShowArea">
+								<text v-if="formModel.sendAddress['address']">{{formModel.sendAddress['address']}}</text>
+								<text v-else class="areaplacehold">请输入详细地址</text>
+							</view>
 						</view>
 						<view v-if="cell.tips" class="item__tips">{{ cell.tips }}</view>
 					</view>
@@ -147,6 +150,11 @@
 			title: '企业/公司'
 		}
 	}
+	const FROM_RSOURCE = [
+		{detailCode: 'ZTO_WECHAT',detailName: '中通快递公众号'},
+		{detailCode: 'KDGJ_WECHAT',detailName: '快递管家公众号'},
+		{detailCode: 'DUANLIAN',detailName: '短链'}
+	]
 	const app = getApp()
 	export default {
 		components: {
@@ -216,6 +224,7 @@
 				},
 				submitFlag: true,
 				errorMessage: '',//第一次进来错误信息
+				showArea: false
 			}
 		},
 		computed: {
@@ -585,12 +594,21 @@
 			if(options?.shareCode) this.shareCode = decodeURIComponent(options.shareCode)
 			if(this.handleUserAuth()){
 				this.getQueryCertificationInfo()
+				const phone = app.globalData.store.getters.mobile
+				this.$zcat.trackEvent('去实名认证', '认证手机号', phone)
 			} else {
 				this.errorMessage = '未登录'
 			}
 		},
 		onShow(){},
 		methods: {
+			onShowArea(){
+				if(this.isDianShang) return
+				this.showArea = true
+			},
+			onHiddenArea(){
+				this.showArea = false
+			},
 			changeProp(prop){
 				this.$set(this.isShowObj,prop,true)
 			},
@@ -622,7 +640,11 @@
 					this.formModel['siteCode'] = siteCode
 					this.formModel['siteName'] = siteName
 					if(sendAddress){
-						this.formModel['regionText'] = `${sendAddress.province}-${sendAddress.city}-${sendAddress.district}`
+						const {province,city,district} = sendAddress
+						if(province && city && district) {
+							this.formModel['regionText'] = `${province}-${city}-${district}`
+						}
+						
 					}
 					
 					if(companyAuthentication){
@@ -702,10 +724,8 @@
 					const {realNameInfo,sendAddress:checkAdress,goodsTypeList:checkeGoodsTypeList,...rest} = params
 					const checkParams = {...rest,...realNameInfo}
 					console.log('checkParams',checkParams)
-					console.log('realNameInfo',realNameInfo)
 					for(let key in checkParams) {// 非电商渠道，店铺名称选填
 						if(!checkParams[key]&&((key === 'merchantName' && this.isDianShang) || key !== 'merchantName')) {
-							console.log('key===>',key)
 							let titles = ''
 							const nowItem = propsList.find(ele => ele.prop === key)
 							if(nowItem) {
@@ -793,10 +813,10 @@
 			},
 			// 根据社会统一编码或者企业名称查询资质
 			async onQueryInfoByCreditCodeOrCompanyName(cell) {
-				if(['creditCode','companyName'].includes(cell.prop)){
-					const {qualType,companyName,creditCode} = this.formModel
-					if(!companyName && !creditCode) return
-					const paramsObj = {qualType,businessName:companyName,creditCode,shareCode: this.shareCode}
+				if(['creditCode'].includes(cell.prop)){
+					const {qualType,creditCode} = this.formModel
+					if(!creditCode) return
+					const paramsObj = {qualType,creditCode,shareCode: this.shareCode}
 					let params = {}
 					for(let key in paramsObj){
 						if(paramsObj[key]) params[key] = paramsObj[key]
@@ -835,7 +855,6 @@
 				this.imageKey = key
 			},
 			onChooseImage(key) {
-				console.log('key',key)
 				const that = this
 				uni.chooseImage({
 				  // 限制上传图片张数
@@ -843,6 +862,14 @@
 					sourceType: ['album'],
 					// 成功之后的回调函数
 					success:res=> {
+						const imgSize = res.tempFiles[0].size
+						if(Number(imgSize)>Number(4194304)){
+							uni.showToast({
+								title: '图片大小不能超过4M',
+								icon: 'none'
+							})
+							return
+						}
 						const imgUrl = res.tempFilePaths[0]
 						that.upLoadImage(key,imgUrl)
 					}
@@ -876,7 +903,6 @@
 				        time: new Date().getTime()
 				    },
 				    success: function (res) {
-							console.log('res',res)
 							const {status, result, message} = JSON.parse(res.data)
 				        if (status) {
 				            that.formModel[key] = imgUrl
@@ -993,7 +1019,6 @@
 			        wxLogin()
 			          .then((res) => miniappLogin(res))
 			          .then((res) => {
-			            console.log('miniappLogin', res)
 			            if (!res) {
 										uni.showModal({
 											title: '温馨提示',
@@ -1104,6 +1129,7 @@
 
 						.item__label {
 							width: 200rpx;
+							font-size: 28rpx;
 						}
 
 						.item__content {
@@ -1155,7 +1181,6 @@
 					&.sender-address-wrap,
 					&.goods-type-wrap {
 						padding-top: 16rpx;
-
 						&.select:after {
 							top: 62rpx
 						}
@@ -1176,6 +1201,7 @@
 						line-height: 40rpx;
 						font-weight: 500;
 						position: relative;
+						font-size: 28rpx;
 
 						&.is-required:before {
 							content: '*';
@@ -1407,11 +1433,31 @@
 			color: #333333;
 			box-sizing: border-box;
 		}
+		
+	}
+	.textarea{
+		min-height: 88rpx;
+		padding-left: 250rpx;
+		font-size: 28rpx;
+		line-height: 44rpx;
+		color: #333333;
+		box-sizing: border-box;
+		.areaplacehold{
+			font-size: 28rpx;
+			color: #808080;
+			line-height: 44rpx;
+		}
 	}
 	.disabled{
 		border-radius: 6rpx;
 		overflow: hidden;
 		input{
+			color: #999999!important;
+		}
+		textarea{
+			color: #999999!important;
+		}
+		.textarea{
 			color: #999999!important;
 		}
 	}

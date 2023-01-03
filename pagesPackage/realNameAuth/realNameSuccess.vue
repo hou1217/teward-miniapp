@@ -20,10 +20,10 @@
 					<view class="moderntip">
 						快递管家
 					</view>
-					<text class="tiptext">推荐电商、微商、代理/供货商等使用</text>
+					<text class="tiptext">推荐电商、微商、代理/供货商等使用  </text>
 				</view>
 				<view class="textconts">
-					<text>1、网页、APP、小程序全端覆盖、高效协
+					<text>1、网页、APP、小程序全端覆盖、高效协同
 					 2、15家电商平台秒级拉单不漏单、批量打单不卡单
 					 3、拦截、催件、理赔、查重等数十类售后服务线上发起，24h全天候智能处理
 					 4、面单申请、充值、分享、回收全面支持
@@ -35,7 +35,7 @@
 		
 		<view class="cardmodern">
 			<view class="moderntitle">
-				<text>网址：open.zto.com   热线：021-60775577</text>
+				<text>网址：open.zto.com   热线：021-56695311</text>
 			</view>
 			<view class="moderntext">
 				<view class="modernalert">
@@ -45,10 +45,10 @@
 					<text class="tiptext">推荐有自研能力的商家或服务商使用</text>
 				</view>
 				<view class="textconts">
-					<text>1、拦截退改等售后服务线上发起，等售后服务线上发起，进度实时跟进
+					<text>1、拦截退改等售后服务线上发起，进度实时跟进
 					 2、停发区域实时获取，保障时效避免损失
 					 3、订单物流轨迹实时跟踪查询
-					 4、服务商系统接入后，商家快速授权启用（已合作服务商：聚水潭、旺店通等）
+					 4、服务商系统接入后，商家快速授权启用（已合作服务商：聚水潭、旺店通等)
 					</text>
 				</view>
 				<image class="yuansu" src="https://fscdn.zto.com/fs21/M00/A0/17/CgRRhGOqnaqAbT3pAAADzn7b_VM581.png" mode="widthFix"></image>
@@ -164,7 +164,7 @@
 			width: 100%;
 			height: 360rpx;
 			background: url('https://fscdn.zto.com/fs41/M01/36/69/CgRRbWOqnaqAEK12AAAwIqlWCHE932.png') no-repeat;
-			background-size: 100% 100%;
+			background-size: 101% 100%;
 			padding: 0 27rpx 30rpx 0;
 			box-sizing: border-box;
 			z-index: 6;

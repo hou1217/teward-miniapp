@@ -14,7 +14,12 @@
             v-if="awardImgUrl">
         <image class="gift-img"
                :src="awardImgUrl"></image>
+			   
       </view>
+	  <view class="award-text" v-if="alertType==='3'">
+	  				   <view class="text1">我们将尽快为您寄出奖品～</view>
+	  				   <view class="text2">若因疫情原因，导致发货时间延迟，敬请谅解</view>
+	  </view>
       <view class="list" :class="alertType==='3' ? 'onlyGiftList' : ''">
         <image v-for="(item, index) in btnImgList"
                class="list-btn"
