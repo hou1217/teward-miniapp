@@ -363,6 +363,7 @@ export default {
    */
   onLoad(options) {
     this.wxUser = uni.getStorageSync('shareUserInfo')
+    this.onLoadScanLogin(options)
     this.onLoadClone3389(options);
     const titleBarInfo = app.globalData.store && app.globalData.store.getters && app.globalData.store.getters.set_skin_data && app.globalData.store.getters.set_skin_data.titleBarInfo
     this.titleBarInfo = titleBarInfo && titleBarInfo.totalBarHeight >= 44 ? titleBarInfo : getClientTitleBarInfo()
@@ -479,6 +480,18 @@ export default {
 			}
 		})
 	},
+  /**
+   * 处理开放平台扫码结果
+   */
+  onLoadScanLogin(options) {
+    if (options.scanLogin) {
+      uni.showToast({
+        title: options.scanLogin,
+        icon: 'none',
+        mask: true,
+      })
+    }
+  },
     /**
      * 生命周期函数--监听页面加载
      */

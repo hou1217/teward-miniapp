@@ -2354,3 +2354,11 @@ export const lotteryUserList = params => {
   )
 }
 
+export const scanQrcode = params => {
+  return invokeAuthenticate(`${baseUrl}/scanQrcode`, { data: params })
+} // 开放平台二维码-扫码回传
+
+export const authQrcode = params => {
+  return invokeAuthenticate(`${baseUrl}/authQrcode`, { data: params })
+} // 开放平台二维码-授权回传
+

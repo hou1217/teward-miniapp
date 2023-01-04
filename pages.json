@@ -275,6 +275,12 @@
       "style": {
         "navigationBarTitleText": "账单管理"
       }
+    },
+    {
+      "path": "pages/scanLogin/scanLogin",
+      "style": {
+        "navigationBarTitleText": "扫码登录"
+      }
     }
   ],
   "tabBar": {
