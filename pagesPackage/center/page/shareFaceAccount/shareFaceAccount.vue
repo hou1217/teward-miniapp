@@ -10,7 +10,7 @@
                 <view class="shareFaceAccountTitle">已共享账号（{{ shareAccountList.length }}）</view>
                 <view class="faceAccountItem" v-for="(item, index) in shareAccountList" :key="index">
                     <view class="itemLeft">
-                        <image :src="item.usePhotoUrl"></image>
+                        <image :src="item.usePhotoUrl?item.usePhotoUrl:'https://thirdwx.qlogo.cn/mmopen/vi_32/POgEwh4mIHO4nibH0KlMECNjjGxQUq24ZEaGT4poC6icRiccVGKSyXwibcPq4BWmiaIGuG1icwxaQX6grC9VemZoJ8rg/132'"></image>
                         <view>
                             <view class="nickNameRemarks">{{ item.useRemark || item.useNickName }}</view>
                             <view class="nickName" v-if="item.useRemark">昵称：{{ item.useNickName }}</view>
@@ -277,7 +277,7 @@ export default {
             let that = this;
             uni.showModal({
                 title: '温馨提示',
-                content: '确认停止分享账号信息吗？',
+                content: '确认停止共享账号信息吗？',
                 confirmText: '删除',
                 cancelColor: '#333333',
                 confirmColor: '#0659EE',
@@ -292,7 +292,7 @@ export default {
 							}).then((res) => {
 							    if (res.status) {
 							        uni.showToast({
-							            title: '停止分享成功！',
+							            title: '停止共享成功！',
 							            icon: 'none',
 							            mask: true
 							        });
@@ -313,7 +313,7 @@ export default {
 							}).then((res) => {
 							    if (res.status) {
 							        uni.showToast({
-							            title: '停止分享成功！',
+							            title: '停止共享成功！',
 							            icon: 'none',
 							            mask: true
 							        });
