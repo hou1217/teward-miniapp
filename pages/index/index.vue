@@ -418,8 +418,6 @@ export default {
     this.getProperties()
 
 
-    console.log(this.titleBarInfo,"---------------------------------1")
-
   },
   onShareAppMessage() {
     let title = ''
@@ -533,18 +531,20 @@ export default {
 		judgeActivityValidityApi({
 			channel: this.shareFrom || 'WX'
 		}).then(res => {
-
+      console.log(res,"=================1")
 			if (res.status) {
 				if (res.result.status === 1) {
 					app.globalData.zcatTrack('弹窗-商家节活动-弹窗次数')
 					this.activityVisible = true
-          // this.judgeMask()
 				} else {
 					this.activityVisible = false
           this.judgeMask()
 				}
-			}
+			}else {
+        this.judgeMask()
+      }
 		}).catch(()=>{
+      console.log("=================2")
       this.judgeMask()
     })
 	},

@@ -66,11 +66,11 @@
                   <view class="account-box">
                     <view class="account-companyId">账号：{{item.electronicAccount || '无'}}</view>
                     <view class="cooperation">
-                      <view class="teamwork" v-if="item.electronicType === 1" :class="[item.eorderStatus?'':'forbidden']">
-                        {{item.eorderStatus?'启用':'禁用'}}
+                      <view class="teamwork" v-if="item.electronicType === 1" :class="[item.eorderStatus!==0?'':'forbidden']">
+                        {{item.eorderStatus!==0?'启用':'禁用'}}
                       </view>
-                      <view class="teamwork collaborate" v-if="item.electronicType === 0 || item.electronicType === 4" :class="[item.eorderStatus?'':'forbidden']">
-                        {{item.eorderStatus?'合作中':'终止合作'}}
+                      <view class="teamwork collaborate" v-if="item.electronicType === 0 || item.electronicType === 4" :class="[item.eorderStatus!==0?'':'forbidden']">
+                        {{item.eorderStatus!==0?'合作中':'终止合作'}}
                       </view>
                     </view>
                   </view>
@@ -116,11 +116,11 @@
                     <view class="account-box">
                       <view class="account-companyId">账号：{{item.electronicAccount || '无'}}</view>
                       <view class="cooperation">
-                        <view class="teamwork" v-if="item.electronicType === 1" :class="[item.eorderStatus?'':'forbidden']">
-                          {{item.eorderStatus?'启用':'禁用'}}
+                        <view class="teamwork" v-if="item.electronicType === 1" :class="[item.eorderStatus!==0?'':'forbidden']">
+                          {{item.eorderStatus!==0?'启用':'禁用'}}
                         </view>
-                        <view class="teamwork collaborate" v-if="item.electronicType === 0 || item.electronicType === 4" :class="[item.eorderStatus?'':'forbidden']">
-                          {{item.eorderStatus?'合作中':'终止合作'}}
+                        <view class="teamwork collaborate" v-if="item.electronicType === 0 || item.electronicType === 4" :class="[item.eorderStatus!==0?'':'forbidden']">
+                          {{item.eorderStatus!==0?'合作中':'终止合作'}}
                         </view>
                       </view>
                     </view>
@@ -154,11 +154,11 @@
                   <view class="account-box">
 									<view class="account-companyId">账号：{{item.electronicAccount || '无'}}</view>
                   <view class="cooperation">
-                    <view class="teamwork" v-if="item.electronicType === 1" :class="[item.eorderStatus?'':'forbidden']">
-                      {{item.eorderStatus?'启用':'禁用'}}
+                    <view class="teamwork" v-if="item.electronicType === 1" :class="[item.eorderStatus!==0?'':'forbidden']">
+                      {{item.eorderStatus!==0?'启用':'禁用'}}
                     </view>
-                    <view class="teamwork collaborate" v-if="item.electronicType === 0 || item.electronicType === 4" :class="[item.eorderStatus?'':'forbidden']">
-                      {{item.eorderStatus?'合作中':'终止合作'}}
+                    <view class="teamwork collaborate" v-if="item.electronicType === 0 || item.electronicType === 4" :class="[item.eorderStatus!==0?'':'forbidden']">
+                      {{item.eorderStatus!==0?'合作中':'终止合作'}}
                     </view>
                   </view>
                   </view>
@@ -191,11 +191,11 @@
                   <view class="account-box">
 									<view class="account-companyId">账号：{{item2.electronicAccount || '无'}}</view>
                   <view class="cooperation">
-                    <view class="teamwork" v-if="item.electronicType === 1" :class="[item.eorderStatus?'':'forbidden']">
-                      {{item.eorderStatus?'启用':'禁用'}}
+                    <view class="teamwork" v-if="item2.electronicType === 2" :class="[item2.eorderStatus!==0?'':'forbidden']">
+                      {{item2.eorderStatus!==0?'启用':'禁用'}}
                     </view>
-                    <view class="teamwork collaborate" v-if="item.electronicType === 0 || item.electronicType === 4" :class="[item.eorderStatus?'':'forbidden']">
-                      {{item.eorderStatus?'合作中':'终止合作'}}
+                    <view class="teamwork collaborate" v-if="item2.electronicType === 0 || item2.electronicType === 4" :class="[item2.eorderStatus!==0?'':'forbidden']">
+                      {{item2.eorderStatus!==0?'合作中':'终止合作'}}
                     </view>
                   </view>
                 </view>
@@ -353,7 +353,6 @@ export default {
             });
         }
 		this.source = options.source || ''
-        console.log(options);
 
         if (!app.globalData.store.getters.mobile || !app.globalData.store.getters.userInfo) {
             return;
@@ -501,7 +500,6 @@ export default {
                             }
                         }
                     } else if (res.cancel) {
-                        // console.log('用户点击取消')
                     }
                 }
             });
@@ -569,7 +567,6 @@ export default {
                 return;
             }
 
-            console.log(item);
             uni.navigateTo({
                 url: '../shareFaceAccount/shareFaceAccount?accountItem=' + JSON.stringify(item)
             });
@@ -662,7 +659,7 @@ export default {
                 uni.hideLoading();
                 showToast('获取失败', '/static/pages/images/info_circle.png');
             } catch (e) {
-                console.log('电子面单帐号管理页面加载失败：', e);
+                // console.log('电子面单帐号管理页面加载失败：', e);
             }
         },
 
@@ -718,7 +715,7 @@ export default {
                             }
                         });
                     } else if (res.cancel) {
-                        console.log('用户点击取消');
+                        // console.log('用户点击取消');
                     }
                 }
             });
@@ -774,7 +771,7 @@ export default {
             if (e.detail.errMsg == 'getUserInfo:fail auth deny') {
                 uni.hideLoading();
                 this.closeAuthPopup();
-                console.log('用户拒绝授权');
+                // console.log('用户拒绝授权');
                 return;
             }
 
@@ -842,7 +839,7 @@ export default {
         },
 
         touchmove() {
-            console.log('占位：函数 touchmove 未声明');
+            // console.log('占位：函数 touchmove 未声明');
         }
     }
 };

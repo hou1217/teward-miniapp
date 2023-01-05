@@ -113,7 +113,7 @@
                 <view class="courierConfig">
                     <view class="title">
                         <text>获取面单</text>
-						
+
                         <i-icon type="close" color="#333" :size="40" class="close" @tap.native.stop.prevent="closeEfaceShow" />
                     </view>
                 	<view class="courier-text" @tap="openEfaceTips">
@@ -140,8 +140,18 @@
 													<view class="courier-id" v-if="item.type==='pu'">{{item.companyId}}</view>
 													<view class="courier-id" v-else-if="item.type==='xie'">{{item.staffCode}}</view>
 													<view class="courier-id" v-else-if="item.type==='cainiao'">{{item.shopName}}</view>
-													<view class="eface-money" v-if="item.type==='cainiao'">余额：{{item.segmentInfo.sheetAmount}}</view>
-													<view class="eface-money" v-else-if="item.type==='pu'">余额：{{item.electronicCount}}</view>
+<!--													<view class="eface-money" v-if="item.type==='cainiao'">余额：{{item.segmentInfo.sheetAmount}}</view>-->
+<!--													<view class="eface-money" v-else-if="item.type==='pu'">余额：{{item.electronicCount}}</view>-->
+                          <view class="eface-money"
+                                v-if="item.type==='cainiao'">余额：{{item.segmentInfo.sheetAmount===null || item.segmentInfo.sheetAmount===undefined ? '--' : item.segmentInfo.sheetAmount}}</view>
+                          <view class="eface-money"
+                                v-else-if="item.type==='pu'">余额：
+                            {{item.electronicCount===null || item.electronicCount===undefined ? '--' : item.electronicCount}}
+                          </view>
+                          <view class="eface-money"
+                                v-else-if="item.type==='xie'">每日面单额度：
+                            {{ item.dayLimitCount === -1 ? '无限制' : (item.dayLimitCount || 0) + ' (剩余 ' + (item.dayAvailableCount || 0) + ')' }}
+                          </view>
 												</view>
 											</view>
 											<view class="courier-column-right">
@@ -156,18 +166,18 @@
 										</view>
 										<view class="increment-info" v-if="index === selectEface && item.segmentInfo.serviceInfos && item.segmentInfo.serviceInfos.length > 0">
 											<view class="increment-info-title">增值服务<view class="trangle"></view></view>
-											<view class="increment-info-column" v-if="item2.serviceType === 10 ||item2.serviceType === 11 ||item2.serviceType === 0 ||item2.serviceType === 15" v-for="(item2, index2) in item.segmentInfo.serviceInfos" :key="index2">
+											<view class="increment-info-column" v-if="item2.serviceType === 10 ||item2.serviceType === 11 ||item2.serviceType === 0 ||item2.serviceType===15 || item2.serviceType === 26" v-for="(item2, index2) in item.segmentInfo.serviceInfos" :key="index2">
 												<view class="increment-info-column-left">{{item2.serviceName}}</view>
 												<view class="no-permission-text" v-if="!item2.power">无权限</view>
 												<switch v-else :checked="item.isSelected" style="transform:scale(0.8)" color="#0659EE" @change="event => incrementChange(event, item2, index2)" />
 											</view>
 										</view>
 									</view>
-									
+
 								</radio-group>
 							</view>
 						</scroll-view>
-                		
+
                 	</view>
 					<view class="bottom-btn-box">
 						<button class="next-button" type="primary" @tap="goNext">下一步</button>
@@ -180,7 +190,7 @@
 					<scroll-view scroll-y="true" style="max-height: 100vh">
 						<view class="title">
 						    <text>打印确认</text>
-							
+
 						    <i-icon type="close" color="#333" :size="40" class="close" @tap.native.stop.prevent="closePrintShow" />
 						</view>
 						<view class="courier-text">
@@ -245,7 +255,7 @@
 														<view class="eface-name">{{item.staffName}}</view>
 													</view>
 													<view class="courier-id">{{item.staffCode}}</view>
-													
+
 												</view>
 											</view>
 											<view class="courier-column-right">
@@ -261,7 +271,7 @@
 											</view>
 										</view>
 									</view>
-									
+
 								</radio-group>
 							</view>
 						</scroll-view>
@@ -677,7 +687,7 @@ export default {
 		let pages = getCurrentPages();
 		    let currPage = pages[pages.length-1];
 			if(currPage.data.receive == undefined || currPage.data.receive == ''){
-				
+
 			}else{
 
 				// console.log(this.receive)
@@ -685,11 +695,11 @@ export default {
 				this.$nextTick(() => {
 					this.$set(this, 'receive', currPage.data.receive)
 					// this.receive = currPage.data.receive
-					console.log(this.receive)
+					// console.log(this.receive)
 				})
 			}
 			if(currPage.data.send == undefined || currPage.data.send == '' || currPage.data.send.name == undefined){
-				
+
 			}else{
 				this.send = {...currPage.data.send}
 				// console.log(this.send)
@@ -700,17 +710,17 @@ export default {
 				// })
 			}
 		    if(currPage.data.faceAccount == undefined || currPage.data.faceAccount == ''){
-				
+
 		    }else{
 		        this.faceAccount = currPage.data.faceAccount
 		    }
 			if(currPage.data.supplierItem == undefined || currPage.data.supplierItem == ''){
-				
+
 			}else{
 			    this.supplierItem = currPage.data.supplierItem
 			}
 			if(currPage.data.courierItem == undefined || currPage.data.courierItem == ''){
-				
+
 			}else{
 			    this.courierItem = currPage.data.courierItem
 			}
@@ -770,6 +780,11 @@ export default {
 			this.efaceShow = true
 			this.nowPrintShow = false
 		},
+      // 校验纯手机号不含固话
+      regMobile(mobile) {
+        const reg = /^(13[0-9]|14[01456879]|15[0-35-9]|16[2567]|17[0-8]|18[0-9]|19[0-35-9])\d{8}$/
+        return reg.test(mobile)
+      },
 		goNext() {
 			if (this.selectEface === null || this.selectEface === '') {
 				uni.showToast({
@@ -781,7 +796,27 @@ export default {
 			}
 			const serviceInfos = this.efaceList[this.selectEface].segmentInfo ? this.efaceList[this.selectEface].segmentInfo.serviceInfos || [] : []
 			const selectedService = serviceInfos.filter(i => { return i.isSelected }).map(j => j.serviceType)
-			console.log(selectedService)
+      // console.log(selectedService,"====选择的增值====")
+      // console.log("收件人===>>",this.receive)
+      //如果选了密钥签收增值服务，则进行收件人手机号校验
+      if(selectedService.includes(26)){
+      if(this.receive && this.receive.length > 0){
+        for(let i=0;i<this.receive.length;i++){
+            if(!this.regMobile(this.receive[i].phone)){
+              uni.showToast({
+                title: '密钥签收服务要求收件人手机号不能为空，请检查订单',
+                mask: true,
+                icon: 'none'
+              });
+              // break;
+              return;
+            }
+
+        }
+      }
+      }
+      // 如果选了密钥签收增值，则进行手机号校验
+
 			if ((selectedService.includes(10) && selectedService.includes(11)) || (selectedService.includes(0) && selectedService.includes(11)) || (selectedService.includes(10) && selectedService.includes(0))) {
 				uni.showModal({
 					title: '提示',
@@ -1174,7 +1209,7 @@ export default {
 								confirmText: '操作指南',
 								cancelColor: '#333333',
 								confirmColor: '#0659EE',
-							
+
 								success(res) {
 									if (res.confirm) {
 										uni.navigateTo({
@@ -1202,7 +1237,7 @@ export default {
 					uni.hideLoading();
 			        console.warn('查询协议快递员列表出错', err);
 			    });
-			
+
         },
 
         // 关闭快递员弹窗
@@ -1243,7 +1278,7 @@ export default {
 					cancelText: '添快递员',
 					cancelColor: '#333333',
 					confirmColor: '#0659EE',
-				
+
 					success(res) {
 						if (res.confirm) {
 							uni.navigateTo({
@@ -1538,7 +1573,7 @@ export default {
 				// });
 				// const incrementList = increment.map(item => {
 				// 	return {
-						
+
 				// 	}
 				// })
 				tbSheetInfo = {
@@ -1803,7 +1838,7 @@ export default {
 								console.log('打印间隔：', time)
 								if (isIOS) {
 								    const ble = new BleUtil();
-								
+
 								    try {
 										if (time) {
 											await ble.print(order, isIOS);
@@ -1814,12 +1849,12 @@ export default {
 												printSuccess++;
 											}, time)
 										}
-								        
+
 								    } catch (e) {
 								        console.warn(e);
 								    }
 								} else {
-									
+
 									try {
 										if (time) {
 											const ble = new BleUtil();
@@ -2214,7 +2249,7 @@ export default {
 			    sendCounty: this.send.district,
 			    sendAddress: this.send.address
 			}; // 收件信息列表
-			
+
 			let recInfoList = this.receive.map((item) => {
 			    return {
 			        recMan: item.name,
@@ -2236,16 +2271,16 @@ export default {
 			    senderInfo: JSON.stringify(senderInfo),
 			    recInfoList: JSON.stringify(recInfoList)
 			}); // 标识已经收、寄件信息已经下过单了
-			
+
 			this.setData({
 			    orderDataIsUse: true
 			});
-			
+
 			if (res.status) {
 			    uni.setStorageSync('newOrder', 'true'); // 订单列表(订单id、code)
-			
+
 			    const orderList = res.result; // 存储订单信息列表
-			
+
 			    uni.setStorageSync('printOrderList', JSON.stringify(orderList));
 			    uni.hideLoading();
 				uni.setStorageSync('newOrderRecieve', [
@@ -2323,7 +2358,7 @@ export default {
 						cancelText: '添快递员',
 						cancelColor: '#333333',
 						confirmColor: '#0659EE',
-					
+
 						success(res) {
 							if (res.confirm) {
 								uni.navigateTo({
@@ -2339,7 +2374,7 @@ export default {
 				} else {
 					this.efaceShow = true
 				}
-				
+
             }
 			if (title === '提交给快递员打印') {
 				uni.showLoading({
@@ -2360,7 +2395,7 @@ export default {
 									confirmText: '操作指南',
 									cancelColor: '#333333',
 									confirmColor: '#0659EE',
-								
+
 									success(res) {
 										if (res.confirm) {
 											uni.navigateTo({
@@ -2393,7 +2428,7 @@ export default {
 				// 		confirmText: '操作指南',
 				// 		cancelColor: '#333333',
 				// 		confirmColor: '#0659EE',
-					
+
 				// 		success(res) {
 				// 			if (res.confirm) {
 				// 				uni.navigateTo({
@@ -2407,7 +2442,7 @@ export default {
 				// } else {
 				// 	this.courierShow = true
 				// }
-			    
+
 			}
             if (title === '提交给供货商') {
                 uni.hideLoading();
@@ -2616,16 +2651,16 @@ export default {
 				    try {
 				        // 判断蓝牙是否可用
 				        let res = await bleUtil.checkBluetoothAdapterAvailable();
-				
+
 				        if (res.available) {
 				            if (app.globalData.store.getters.userLastPrinter) {
 				                //连接过自动连接
 				                await this.linkPrinter(app.globalData.store.getters.userLastPrinter);
-				
+
 				                if (!app.globalData.store.getters.connectedPrinter) {
 				                    return;
 				                }
-				
+
 				                f;//连接后打印
 				            } else {
 				                //未连接过跳列表
@@ -2661,7 +2696,7 @@ export default {
 						return;
 				    }
 				}
-			   
+
 			}
 			uni.showLoading();
 			// 生成下单参数
@@ -3320,7 +3355,7 @@ export default {
 			margin-top: 20rpx;
 		}
 	}
-	
+
 	.PrinterTotol > text {
 	    display: block;
 	    border-bottom: 1rpx solid #d9d9d9;
@@ -3328,15 +3363,15 @@ export default {
 	    text-align: center;
 	    font-size: 30rpx;
 	}
-	
+
 	.PrinterTotol > text:active {
 	    opacity: 0.7;
 	}
-	
+
 	.PrinterTotol > text:last-child {
 	    border-bottom: 0px;
 	}
-	
+
 }
 
 .explain-popup-root {
@@ -3555,7 +3590,7 @@ export default {
 	}
 	.print-box {
 		padding-bottom: 20rpx;
-		
+
 		.private-info {
 			.private-info-column {
 				display: flex;
