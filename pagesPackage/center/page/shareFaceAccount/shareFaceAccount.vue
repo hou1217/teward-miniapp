@@ -526,7 +526,7 @@ export default {
     left: 0;
     width: 100%;
     background: #fff;
-    padding: 10rpx 0;
+    padding: 26rpx 0 26rpx;
 }
 
 .btn {
