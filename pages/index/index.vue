@@ -226,7 +226,7 @@
             </view>
         <view v-if="afterSale" class="after-box" :style="[{position:'absolute',top:(titleBarInfo.totalBarHeight+608)+'rpx',left:20+'rpx'}]">
           <view class="after-img">
-            <image src="https://fscdn.zto.com/fs21/M01/E1/4F/CgRRhWOuphKAfWpPAAC1ioZdXhw498.png"></image>
+            <image src="https://fscdn.zto.com/fs21/M03/F2/01/CgRRhWO3veyAWdFbAAC04fcTuP0231.png"></image>
           </view>
           <view class="after-img-info">
             <image src="https://fscdn.zto.com/fs41/M0B/74/FE/CgRReWOucvGAABLvAACwEb8d7Rc683.png"></image>
@@ -470,7 +470,8 @@ export default {
     closeActivityPopup() {
       this.activityVisible = false
       // this.guidanceMask=true
-      this.judgeMask()
+        this.judgeMask()
+
     },
     async jump(e) {
       const { mustLogin, url, eventId, title } = e
@@ -539,14 +540,16 @@ export default {
 					this.activityVisible = true
 				} else {
 					this.activityVisible = false
-          this.judgeMask()
+            this.judgeMask()
+
+
 				}
 			}else {
-        this.judgeMask()
+          this.judgeMask()
+
       }
 		}).catch(()=>{
-      console.log("=================2")
-      this.judgeMask()
+        this.judgeMask()
     })
 	},
   /**
@@ -612,11 +615,20 @@ export default {
     // 判断弹框是否符合弹出条件
     judgeMask(){
       const hiddenGuideIndex = uni.getStorageSync('hiddenGuideIndex'); // 如果没值 // 如果没值，说明是第一次弹出，需要显示
-      if (!hiddenGuideIndex || hiddenGuideIndex === false) {
-        this.setData({
-          guidanceMask: true
-        });
+      //未登录
+      if(!app.globalData.store.getters.mobile || !app.globalData.store.getters.userInfo){
+        return
+      }else {
+        if (!hiddenGuideIndex || hiddenGuideIndex === false) {
+          this.setData({
+            guidanceMask: true
+          });
+          this.stepSend=true //寄件引导
+          this.afterSale=false//售后引导
+          this.commonTool=false//常用工具
+        }
       }
+
     },
     /**
      * 隐藏新功能指导弹层
