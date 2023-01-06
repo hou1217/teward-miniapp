@@ -1004,7 +1004,6 @@ export default {
 					color: #333333;
 				}
 				.account-detail {
-					padding-top: 16rpx;
 					display: flex;
 					align-items: center;
 					justify-content: space-between;
