@@ -3,11 +3,7 @@
   <component name="ChangeListManager">
     <list default="true" id="11c973cb-249f-46e4-aba0-765e2e78f0a1" name="默认的" comment="feat: 初始化上传">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/pages/components/moreOperations/moreOperations.vue" beforeDir="false" afterPath="$PROJECT_DIR$/pages/components/moreOperations/moreOperations.vue" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/pages/components/print/print.vue" beforeDir="false" afterPath="$PROJECT_DIR$/pages/components/print/print.vue" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/pages/index/index.scss" beforeDir="false" afterPath="$PROJECT_DIR$/pages/index/index.scss" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/pagesPackage/center/page/eFaceAccount/eFaceAccount.vue" beforeDir="false" afterPath="$PROJECT_DIR$/pagesPackage/center/page/eFaceAccount/eFaceAccount.vue" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/pagesPackage/newOrder/newOrder.vue" beforeDir="false" afterPath="$PROJECT_DIR$/pagesPackage/newOrder/newOrder.vue" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -85,7 +81,7 @@
       <workItem from="1649933731709" duration="1295000" />
       <workItem from="1672361666024" duration="19560000" />
       <workItem from="1672707131271" duration="22779000" />
-      <workItem from="1672794004778" duration="25981000" />
+      <workItem from="1672794004778" duration="28136000" />
     </task>
     <task id="LOCAL-00001" summary="feat: 初始化上传">
       <created>1647856522933</created>

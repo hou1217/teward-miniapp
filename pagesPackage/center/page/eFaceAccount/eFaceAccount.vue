@@ -69,17 +69,17 @@
                       <view class="teamwork" v-if="item.electronicType === 1 && item.eorderStatus!==null" :class="[item.eorderStatus!==0?'':'forbidden']">
                         {{item.eorderStatus===1?'启用':'禁用'}}
                       </view>
-                      <view class="teamwork collaborate" v-if="(item.electronicType === 0 || item.electronicType === 4) && item.eorderStatus!==null" :class="[item.eorderStatus===1?'':'forbidden']">
+                      <view class="teamwork" v-if="(item.electronicType === 0 || item.electronicType === 4) && item.eorderStatus!==null" :class="[item.eorderStatus===1?'':'forbidden']">
                         {{item.eorderStatus===1?'合作中':'终止合作'}}
                       </view>
                     </view>
                   </view>
 
-									<view class="account-count" v-if="item.electronicType === 1">余额：
+									<view class="account-count" v-if="item.electronicType === 1">余额
                   <view>{{item.sheetCount===null || item.sheetCount===undefined ? '-' : item.sheetCount}}</view>
                   </view>
 									<view class="account-count" v-else>
-                    <view>每日额度：</view>
+                    <view>每日额度</view>
                   <view>{{ item.dayLimitCount === -1 ? '无限额' : (item.dayLimitCount || 0) + ' (剩余 ' + (item.dayAvailableCount || 0) + ')' }}</view>
 
                   </view>
@@ -119,13 +119,13 @@
                         <view class="teamwork" v-if="item.electronicType === 1 && item.eorderStatus!==null" :class="[item.eorderStatus!==0?'':'forbidden']">
                           {{item.eorderStatus===1?'启用':'禁用'}}
                         </view>
-                        <view class="teamwork collaborate" v-if="(item.electronicType === 0 || item.electronicType === 4) && item.eorderStatus!==null" :class="[item.eorderStatus===1?'':'forbidden']">
+                        <view class="teamwork" v-if="(item.electronicType === 0 || item.electronicType === 4) && item.eorderStatus!==null" :class="[item.eorderStatus===1?'':'forbidden']">
                           {{item.eorderStatus===1?'合作中':'终止合作'}}
                         </view>
                       </view>
                     </view>
 										<view class="account-count">
-                      <view>每日额度：</view>
+                      <view>每日额度</view>
                     <view>{{ item.dayLimitCount === -1 ? '无限额' : (item.dayLimitCount || 0) + ' (剩余 ' + (item.dayAvailableCount || 0) + ')' }}</view>
                     </view>
 									</view>
@@ -157,14 +157,15 @@
                       <view class="teamwork" v-if="item.electronicType === 1 && item.eorderStatus!==null" :class="[item.eorderStatus!==0?'':'forbidden']">
                         {{item.eorderStatus===1?'启用':'禁用'}}
                       </view>
-                      <view class="teamwork collaborate" v-if="(item.electronicType === 0 || item.electronicType === 4) && item.eorderStatus!==null" :class="[item.eorderStatus===1?'':'forbidden']">
+                      <view class="teamwork" v-if="(item.electronicType === 0 || item.electronicType === 4) && item.eorderStatus!==null" :class="[item.eorderStatus===1?'':'forbidden']">
                         {{item.eorderStatus===1?'合作中':'终止合作'}}
                       </view>
                     </view>
                   </view>
-									<view class="account-count">余额：
-                  <view>{{item.sheetCount===null ? '-' : item.sheetCount}}</view>
-                  </view>
+<!--									<view class="account-count">余额：-->
+<!--                  <view>{{item.sheetCount===null ? '-' : item.sheetCount}}</view>-->
+<!--                  </view>-->
+
 								</view>
                         	</view>
                         </view>
@@ -194,12 +195,12 @@
                     <view class="teamwork" v-if="item2.electronicType === 2 && item2.eorderStatus!==null" :class="[item2.eorderStatus===1?'':'forbidden']">
                       {{item2.eorderStatus===1?'启用':'禁用'}}
                     </view>
-                    <view class="teamwork collaborate" v-if="(item2.electronicType === 0 || item2.electronicType === 4) && item2.eorderStatus!==null" :class="[item2.eorderStatus===1?'':'forbidden']">
+                    <view class="teamwork" v-if="(item2.electronicType === 0 || item2.electronicType === 4) && item2.eorderStatus!==null" :class="[item2.eorderStatus===1?'':'forbidden']">
                       {{item2.eorderStatus===1?'合作中':'终止合作'}}
                     </view>
                   </view>
                 </view>
-									<view class="account-count">余额：
+									<view class="account-count">余额
                   <view>{{item2.sheetCount===null ? '-' : item2.sheetCount}}</view>
                   </view>
 								</view>
@@ -1016,6 +1017,9 @@ export default {
 						font-size: 26rpx;
 						font-weight: 400;
 						color: #333333;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
 					}
           .account-box{
             display: flex;
