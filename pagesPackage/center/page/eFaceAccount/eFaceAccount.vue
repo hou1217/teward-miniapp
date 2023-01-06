@@ -63,9 +63,27 @@
 <!-- 								<view class="account-company" v-if="item.sheetType === 0">{{item.expressName}}·{{item.electronicName}}</view>
 								<view class="account-company" v-if="item.sheetType === 1">{{item.expressName}}·{{item.siteName}}</view> -->
 								<view class="account-detail">
-									<view class="account-companyId">账号：{{item.electronicAccount || '无'}}</view>
-									<view class="account-count" v-if="item.electronicType === 1">余额：{{item.sheetCount===null || item.sheetCount===undefined ? '--' : item.sheetCount}}</view>
-									<view class="account-count" v-else>每日面单额度：{{ item.dayLimitCount === -1 ? '不限' : (item.dayLimitCount || 0) + ' (剩余 ' + (item.dayAvailableCount || 0) + ')' }}</view>
+                  <view class="account-box">
+                    <view class="account-companyId">账号：{{item.electronicAccount || '无'}}</view>
+                    <view class="cooperation">
+                      <view class="teamwork" v-if="item.electronicType === 1 && item.eorderStatus!==null" :class="[item.eorderStatus!==0?'':'forbidden']">
+                        {{item.eorderStatus===1?'启用':'禁用'}}
+                      </view>
+                      <view class="teamwork" v-if="(item.electronicType === 0 || item.electronicType === 4) && item.eorderStatus!==null" :class="[item.eorderStatus===1?'':'forbidden']">
+                        {{item.eorderStatus===1?'合作中':'终止合作'}}
+                      </view>
+                    </view>
+                  </view>
+
+									<view class="account-count" v-if="item.electronicType === 1">余额
+                  <view>{{item.sheetCount===null || item.sheetCount===undefined ? '-' : item.sheetCount}}</view>
+                  </view>
+									<view class="account-count" v-else>
+                    <view>每日额度</view>
+                  <view>{{ item.dayLimitCount === -1 ? '无限额' : (item.dayLimitCount || 0) + ' (剩余 ' + (item.dayAvailableCount || 0) + ')' }}</view>
+
+                  </view>
+
 								</view>
 							</view>
 						</view>
@@ -95,8 +113,21 @@
 					        	<view class="account-content">
 					        		<view class="account-company">{{expressNameList[item.expressCode]}}<text v-if="item.electronicName">·{{item.electronicName}}</text></view>
 									<view class="account-detail">
-										<view class="account-companyId">账号：{{item.electronicAccount || '无'}}</view>
-										<view class="account-count">每日面单额度：{{ item.dayLimitCount === -1 ? '不限' : (item.dayLimitCount || 0) + ' (剩余 ' + (item.dayAvailableCount || 0) + ')' }}</view>
+                    <view class="account-box">
+                      <view class="account-companyId">账号：{{item.electronicAccount || '无'}}</view>
+                      <view class="cooperation">
+                        <view class="teamwork" v-if="item.electronicType === 1 && item.eorderStatus!==null" :class="[item.eorderStatus!==0?'':'forbidden']">
+                          {{item.eorderStatus===1?'启用':'禁用'}}
+                        </view>
+                        <view class="teamwork" v-if="(item.electronicType === 0 || item.electronicType === 4) && item.eorderStatus!==null" :class="[item.eorderStatus===1?'':'forbidden']">
+                          {{item.eorderStatus===1?'合作中':'终止合作'}}
+                        </view>
+                      </view>
+                    </view>
+										<view class="account-count">
+                      <view>每日额度</view>
+                    <view>{{ item.dayLimitCount === -1 ? '无限额' : (item.dayLimitCount || 0) + ' (剩余 ' + (item.dayAvailableCount || 0) + ')' }}</view>
+                    </view>
 									</view>
 					        	</view>
 					        </view>
@@ -108,7 +139,7 @@
 					        </view>
 					</view>
 				</view>
-                
+
                 <view class="listBox" v-for="(item, index) in branchAccountList" :key="index">
                     <view class="list" @tap.stop.prevent="selectFaceAccount" data-type="branchAccount" :data-item="item">
                         <view class="account-header">
@@ -120,8 +151,21 @@
                         	<view class="account-content">
                         		<view class="account-company">{{item.companyName}}<text v-if="item.siteName">·{{item.siteName}}</text></view>
 								<view class="account-detail">
+                  <view class="account-box">
 									<view class="account-companyId">账号：{{item.electronicAccount || '无'}}</view>
-									<view class="account-count">余额：{{item.sheetCount===null ? '--' : item.sheetCount}}</view>
+                    <view class="cooperation">
+                      <view class="teamwork" v-if="item.electronicType === 1 && item.eorderStatus!==null" :class="[item.eorderStatus!==0?'':'forbidden']">
+                        {{item.eorderStatus===1?'启用':'禁用'}}
+                      </view>
+                      <view class="teamwork" v-if="(item.electronicType === 0 || item.electronicType === 4) && item.eorderStatus!==null" :class="[item.eorderStatus===1?'':'forbidden']">
+                        {{item.eorderStatus===1?'合作中':'终止合作'}}
+                      </view>
+                    </view>
+                  </view>
+<!--									<view class="account-count">余额：-->
+<!--                  <view>{{item.sheetCount===null ? '-' : item.sheetCount}}</view>-->
+<!--                  </view>-->
+
 								</view>
                         	</view>
                         </view>
@@ -145,8 +189,20 @@
 				        	<view class="account-content">
 				        		<view class="account-company">{{item2.companyName}}·{{item2.siteName}}</view>
 								<view class="account-detail">
+                  <view class="account-box">
 									<view class="account-companyId">账号：{{item2.electronicAccount || '无'}}</view>
-									<view class="account-count">余额：{{item2.sheetCount===null ? '--' : item2.sheetCount}}</view>
+                  <view class="cooperation">
+                    <view class="teamwork" v-if="item2.electronicType === 2 && item2.eorderStatus!==null" :class="[item2.eorderStatus===1?'':'forbidden']">
+                      {{item2.eorderStatus===1?'启用':'禁用'}}
+                    </view>
+                    <view class="teamwork" v-if="(item2.electronicType === 0 || item2.electronicType === 4) && item2.eorderStatus!==null" :class="[item2.eorderStatus===1?'':'forbidden']">
+                      {{item2.eorderStatus===1?'合作中':'终止合作'}}
+                    </view>
+                  </view>
+                </view>
+									<view class="account-count">余额
+                  <view>{{item2.sheetCount===null ? '-' : item2.sheetCount}}</view>
+                  </view>
 								</view>
 				        	</view>
 				        </view>
@@ -298,7 +354,6 @@ export default {
             });
         }
 		this.source = options.source || ''
-        console.log(options);
 
         if (!app.globalData.store.getters.mobile || !app.globalData.store.getters.userInfo) {
             return;
@@ -446,7 +501,6 @@ export default {
                             }
                         }
                     } else if (res.cancel) {
-                        // console.log('用户点击取消')
                     }
                 }
             });
@@ -514,7 +568,6 @@ export default {
                 return;
             }
 
-            console.log(item);
             uni.navigateTo({
                 url: '../shareFaceAccount/shareFaceAccount?accountItem=' + JSON.stringify(item)
             });
@@ -523,7 +576,7 @@ export default {
         // 获取面单账号信息
         getProtocolSatffElectronicInfo: function () {
             let that = this;
-			
+
                 queryElectronicMini({
 					callChannel: 'miniApp'
 				}).then(function (data) {
@@ -544,7 +597,7 @@ export default {
 									    agreementCourierCount += 1;
 									    agreementCourierList.push(item);
 									}
-																
+
 									if (item.electronicType === 1) {
 									    branchAccountCount += 1;
 									    branchAccountList.push(item);
@@ -607,7 +660,7 @@ export default {
                 uni.hideLoading();
                 showToast('获取失败', '/static/pages/images/info_circle.png');
             } catch (e) {
-                console.log('电子面单帐号管理页面加载失败：', e);
+                // console.log('电子面单帐号管理页面加载失败：', e);
             }
         },
 
@@ -663,7 +716,7 @@ export default {
                             }
                         });
                     } else if (res.cancel) {
-                        console.log('用户点击取消');
+                        // console.log('用户点击取消');
                     }
                 }
             });
@@ -719,7 +772,7 @@ export default {
             if (e.detail.errMsg == 'getUserInfo:fail auth deny') {
                 uni.hideLoading();
                 this.closeAuthPopup();
-                console.log('用户拒绝授权');
+                // console.log('用户拒绝授权');
                 return;
             }
 
@@ -787,7 +840,7 @@ export default {
         },
 
         touchmove() {
-            console.log('占位：函数 touchmove 未声明');
+            // console.log('占位：函数 touchmove 未声明');
         }
     }
 };
@@ -853,7 +906,7 @@ export default {
 			border-radius: 8rpx;
 		}
 	}
-	
+
 }
 
 .btn {
@@ -964,11 +1017,18 @@ export default {
 						font-size: 26rpx;
 						font-weight: 400;
 						color: #333333;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
 					}
+          .account-box{
+            display: flex;
+            align-items: center;
+          }
 				}
-				
+
 			}
-			
+
 		}
 	}
 }
@@ -1083,5 +1143,26 @@ export default {
     width: 45rpx;
     height: 45rpx;
     margin-right: 20rpx;
+}
+.cooperation{
+  margin-left: 5rpx;
+  font-size:20rpx;
+    .teamwork{
+      background-color: rgba(82, 196, 26, 0.1);
+      padding:5rpx;
+      border-radius: 14rpx 0 14rpx 0;
+      color: #52C41A;
+
+    }
+  .collaborate{
+    color: #FAAD14;
+    background-color:#FEF6E7;
+  }
+  .forbidden{
+    background-color: #F4F4F4;
+    padding:5rpx;
+    border-radius: 14rpx 0 14rpx 0;
+    color: #999;
+  }
 }
 </style>

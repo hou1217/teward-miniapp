@@ -805,7 +805,10 @@
         },
         {
           "path": "center/page/eFaceAccount/eFaceAccount",
-          "style": {}
+          "style": {
+            "navigationBarBackgroundColor": "#fff",
+            "navigationBarTextStyle": "black"
+          }
         },
         {
           "path": "center/page/identity/identity",

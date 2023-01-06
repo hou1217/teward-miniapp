@@ -30,13 +30,14 @@
                     @refresh="refreshEvent"
                     @setRefreshFlag="setRefreshFlag"
                     @print="sendPrint"
+                    :hasChecked="hasChecked"
                     :supplierItem="supplierItem"></moreOperations>
     <!-- 数据为空时 -->
     <empty v-if="!isLogin"
            :is-empty="isEmpty"></empty>
   </view>
 
-  <!-- 
+  <!--
 布局说明：
 1、searchTime：搜索组件
 2、订单列表组件。
@@ -79,18 +80,21 @@ export default {
       supplierItem: null,
 
       hobbyMaskShow: '',
-      value: ''
+      value: '',
+      recMobile:'',//收件人手机号
+      recPhone:'',//收件人固话,
+      hasChecked:[]
     };
   },
   onLoad: function (options) {
     event.on('REFRESH-PRINTING', this.setRefreshFlag); // 获得组件
 
-    console.log('printing-onLoad-------'); // 获取组件。组件间的通信是： 源组件event -> js -> 目标组件（函数）
+    // console.log('printing-onLoad-------'); // 获取组件。组件间的通信是： 源组件event -> js -> 目标组件（函数）
 
     this.moreOperations = this.$refs.moreOperations;
     this.printing = this.$refs.printing;
     this.searchTime = this.$refs.searchTime;
-    console.log(app.globalData.store.getters.userInfo);
+    // console.log(app.globalData.store.getters.userInfo);
     this.setData({
       isLogin: !app.globalData.store.getters.userInfo ? true : app.globalData.store.getters.mobile ? false : true,
       hobbyMaskShow: uni.getStorageSync('hobby')
@@ -99,6 +103,7 @@ export default {
     if (!app.globalData.store.getters.mobile || !app.globalData.store.getters.userInfo) {
       return;
     }
+    uni.setStorageSync('choicePhoneList',[]);
   },
   onShow: function () {
     let pages = getCurrentPages();
@@ -154,7 +159,7 @@ export default {
     if (ops.from === 'button') {
       let billCode = ops.target.dataset.text; // 来自页面内转发按钮
 
-      console.log('ops.target', ops.target);
+      // console.log('ops.target', ops.target);
       url = '/pages/index/index?billCode=' + billCode;
     }
 
@@ -163,7 +168,7 @@ export default {
       path: url,
       imageUrl: 'https://fscdn.zto.com/fs21/M00/8D/21/CgRRhWOYR36ANdBgAALfPM5H5Xc441.png',
       success: function (res) {
-        console.log('res', res);
+        // console.log('res', res);
       }
     };
   },
@@ -187,7 +192,7 @@ export default {
     // 订单详情
     detailEvent: function (e) {
       app.mtj.trackEvent('printing_details');
-      console.log(e);
+      // console.log(e);
       this.setData({
         refreshFlag: true
       });
@@ -317,7 +322,7 @@ export default {
     },
 
     faceEvent() {
-      console.log('占位：函数 faceEvent 未声明');
+      // console.log('占位：函数 faceEvent 未声明');
     }
   }
 };
