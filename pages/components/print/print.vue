@@ -365,14 +365,14 @@
                         <view class="courier-id"
                               v-else-if="item.type==='cainiao'">{{item.shopName}}</view>
                         <view class="eface-money"
-                              v-if="item.type==='cainiao'">余额：{{item.segmentInfo.sheetAmount===null || item.segmentInfo.sheetAmount===undefined ? '--' : item.segmentInfo.sheetAmount}}</view>
+                              v-if="item.type==='cainiao'">余额：{{item.segmentInfo.sheetAmount===null || item.segmentInfo.sheetAmount===undefined ? '-' : item.segmentInfo.sheetAmount}}</view>
                         <view class="eface-money"
                               v-else-if="item.type==='pu'">余额：
-                          {{item.electronicCount===null || item.electronicCount===undefined ? '--' : item.electronicCount}}
+                          {{item.electronicCount===null || item.electronicCount===undefined ? '-' : item.electronicCount}}
                         </view>
                         <view class="eface-money"
-                              v-else-if="item.type==='xie'">每日面单额度：
-                          {{ item.dayLimitCount === -1 ? '无限制' : (item.dayLimitCount || 0) + ' (剩余 ' + (item.dayAvailableCount || 0) + ')' }}
+                              v-else-if="item.type==='xie'">每日额度：
+                          {{ item.dayLimitCount === -1 ? '无限额' : (item.dayLimitCount || 0) + ' (剩余 ' + (item.dayAvailableCount || 0) + ')' }}
                         </view>
 
                       </view>
@@ -1307,6 +1307,15 @@ export default {
           return item.checked;
         })
         .map(item => item.value);
+
+      if (this.selectEface === null || this.selectEface === '') {
+        uni.showToast({
+          title: '请选择电子面单',
+          icon: 'none',
+          mask: true
+        });
+        return;
+      }
       const serviceInfos = this.efaceList[this.selectEface].segmentInfo ? this.efaceList[this.selectEface].segmentInfo.serviceInfos || [] : []
       const selectedService = serviceInfos.filter(i => { return i.isSelected }).map(j => j.serviceType)
       // 如果是获取面单则无需校验，如果是底部打印则进行密钥签收校验

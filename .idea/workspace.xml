@@ -5,11 +5,9 @@
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/pages/components/moreOperations/moreOperations.vue" beforeDir="false" afterPath="$PROJECT_DIR$/pages/components/moreOperations/moreOperations.vue" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/pages/components/print/print.vue" beforeDir="false" afterPath="$PROJECT_DIR$/pages/components/print/print.vue" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/pages/index/index.vue" beforeDir="false" afterPath="$PROJECT_DIR$/pages/index/index.vue" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/pages/printing/printing.vue" beforeDir="false" afterPath="$PROJECT_DIR$/pages/printing/printing.vue" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/pages/index/index.scss" beforeDir="false" afterPath="$PROJECT_DIR$/pages/index/index.scss" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/pagesPackage/center/page/eFaceAccount/eFaceAccount.vue" beforeDir="false" afterPath="$PROJECT_DIR$/pagesPackage/center/page/eFaceAccount/eFaceAccount.vue" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/pagesPackage/newOrder/newOrder.vue" beforeDir="false" afterPath="$PROJECT_DIR$/pagesPackage/newOrder/newOrder.vue" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/utils/service.js" beforeDir="false" afterPath="$PROJECT_DIR$/utils/service.js" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -87,7 +85,7 @@
       <workItem from="1649933731709" duration="1295000" />
       <workItem from="1672361666024" duration="19560000" />
       <workItem from="1672707131271" duration="22779000" />
-      <workItem from="1672794004778" duration="21526000" />
+      <workItem from="1672794004778" duration="25981000" />
     </task>
     <task id="LOCAL-00001" summary="feat: 初始化上传">
       <created>1647856522933</created>
