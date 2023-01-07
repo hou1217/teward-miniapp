@@ -88,7 +88,7 @@ export default {
         }
       })
       uni.reLaunch({
-        url: `/pages/index/index?scanLogin=${status ? '授权成功' : message}`,
+        url: `/pages/index/index?scanLogin=${status ? '中通开放平台授权登录成功' : message}`,
       })
     },
   },
