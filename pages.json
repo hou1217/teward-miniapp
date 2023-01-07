@@ -820,6 +820,14 @@
         {
           "path": "center/page/eFace/eFace",
           "style": {
+            "enablePullDownRefresh": false,
+            "navigationBarBackgroundColor": "#fff",
+            "navigationBarTextStyle": "black"
+          }
+        },
+        {
+          "path": "center/page/eFace/eFaceOld",
+          "style": {
             "enablePullDownRefresh": false
           }
         },

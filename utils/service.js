@@ -2363,4 +2363,84 @@ export const scanQrcode = params => {
 export const authQrcode = params => {
   return invokeAuthenticate(`${baseUrl}/authQrcode`, { data: params }, '1')
 } // 开放平台二维码-授权回传
+// 根据面单账号或客户编码查询未绑定面单信息
+export const queryUnboundEorderAccountApi = params => {
+  return invokeAuthenticate(
+      `${baseUrl}/queryUnboundEorderAccount`,
+      { data: params },
+      '1'
+  )
+}
+// 根据当前手机号判断手动绑单模式
+export const estimateBindingElectronicPatternApi = params => {
+  return invokeAuthenticate(
+      `${baseUrl}/estimateBindingElectronicPattern`,
+      { data: params },
+      '1'
+  )
+}
+// 绑定电子面单
+export const confirmPhoneBatchApi = params => {
+  return invokeAuthenticate(
+      `${baseUrl}/confirmPhoneBatch`,
+      { data: params },
+      '1'
+  )
+}
+// 更换其他手机号绑单
+export const changePhoneBindingElectronicApi = params => {
+  return invokeAuthenticate(
+      `${baseUrl}/changePhoneBindingElectronic`,
+      { data: params },
+      '1'
+  )
+}
+// 账号绑单发送手机验证码
+export const smsCodeApi = params => {
+  return invokeAuthenticate(
+      `${baseUrl}/electronicSet/smsCode`,
+      { data: params },
+      '1'
+  )
+}
+// 手机绑单图片验证码
+export const getGraphicVerificationCodeCommonApi = params => {
+  return invokeAuthenticate(
+      `${baseUrl}/getGraphicVerificationCodeCommon`,
+      { data: params },
+      '1'
+  )
+}
+// 更换手机号验证码
+export const getSmsCodeCommonApi = params => {
+  return invokeAuthenticate(
+      `${baseUrl}/getSmsCodeCommon`,
+      { data: params },
+      '1'
+  )
+}
+// 获取当前用户获取短信验证码
+export const getSmsCodeCommonCurrentApi = params => {
+  return invokeAuthenticate(
+      `${baseUrl}/getSmsCodeCommonCurrent`,
+      { data: params },
+      '1'
+  )
+}
+// 账号绑单
+export const bindEorderAccountApi = params => {
+  return invokeAuthenticate(
+      `${baseUrl}/bindEorderAccount`,
+      { data: params },
+      '1'
+  )
+}
+// 当前手机号绑单发送验证码
+export const getSelfBindingElectronicSmsCodeApi = params => {
+  return invokeAuthenticate(
+      `${baseUrl}/getSelfBindingElectronicSmsCode`,
+      { data: params },
+      '1'
+  )
+}
 
