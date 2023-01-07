@@ -15,9 +15,16 @@
     </block>
   </swiper> -->
       <!-- <button class='auth click' open-type='getUserInfo' bindgetuserinfo='getUserInfo' lang='zh_CN'>获取授权</button> -->
-      <button class="authWxLogin"
+      <button class="authWxLogin" v-if="agree"
               open-type="getPhoneNumber"
               @getphonenumber="getWxPhoneNumber"
+              >
+        <image src="/static/images/wxIco.png"
+               class="wxIco"></image>
+        <view>微信账户快速登录</view>
+      </button>
+	  <button v-else class="authWxLogin"
+              @tap="checkAgree"
               >
         <image src="/static/images/wxIco.png"
                class="wxIco"></image>
@@ -27,10 +34,12 @@
             @tap="bindPhonePage">手机号登录</view>
     </view>
 
-    <view class="bottomPrompt">
-      <view>登录即代表同意</view>
+    <view class="bottomPrompt" @tap.stop.prevent="onAgree">
+      <icon v-if="!agree" type="circle" size="15" />
+      <icon v-if="agree" type="success" size="15" color="#0659EE" />
+      <text>我已经阅读并同意</text>
       <view class="blueColor"
-            @tap="openAgreement">《隐私政策协议》</view>
+            @tap.stop.prevent="openAgreement">《隐私政策协议》</view>
     </view>
   </view>
 </template>
@@ -43,6 +52,7 @@ const app = getApp();
 export default {
   data() {
     return {
+		agree: false,
       options: null,
       // flag: false,
       slideImg: [
@@ -88,6 +98,12 @@ export default {
     // }
   },
   methods: {
+	  /**
+	   * 同意用户协议
+	   */
+	  onAgree: function () {
+	      this.agree = !this.agree
+	  },
     /**
      * 打开协议
      */
@@ -128,7 +144,16 @@ export default {
       //   wx.hideLoading()
       // })
     },
-
+	checkAgree() {
+		if (!this.agree) {
+		    uni.showToast({
+		        title: '请同意《隐私政策协议》',
+		        icon: 'none',
+		        mask: true
+		    });
+		    return;
+		}
+	},
     // 微信授权登录
     getWxPhoneNumber: function (e) {
       uni.showLoading({
