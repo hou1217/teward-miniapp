@@ -18,7 +18,7 @@
                     </view>
 
                     <view class="itemRight">
-                        <image src="/static/pages/images/ellipsis.png" @tap="closemoreOptions(item)"></image>
+                        <image src="https://fscdn.zto.com/fs41/M06/D6/BE/CgRReWO44kWAEZQVAAACD8hm9w0534.png" @tap="closemoreOptions(item)"></image>
                     </view>
                 </view>
             </view>
@@ -473,8 +473,8 @@ export default {
 }
 
 .itemRight image {
-    width: 44rpx;
-    height: 44rpx;
+    width: 48rpx;
+    height: 12rpx;
 }
 
 .popup {
