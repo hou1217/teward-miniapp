@@ -11,6 +11,8 @@ import {
   authQrcode,
 } from '../../utils/service'
 
+import { parseScene } from '../../utils/util'
+
 const app = getApp()
 export default {
   data() {
@@ -20,17 +22,20 @@ export default {
     }
   },
   onLoad: async function (options) {
+    const scene = decodeURIComponent(options.scene)
+    const query = parseScene(scene)
     uni.showLoading({
       mask: true,
     })
-    if (!options.from || !options.token) {
-      return uni.redirectTo({
+    if (!query.f || !query.t) {
+      return uni.reLaunch({
         url: '/pages/index/index?scanLogin=二维码参数错误',
       })
     }
     if (this.status === 0) {
       scanQrcode({
-        ...options,
+        from: query.f,
+        oToken: query.t
       })
     }
     this.status = 2
@@ -43,44 +48,46 @@ export default {
         .then((res) => {
           if (res) {
             this.mobile = getApp().globalData.store.getters.mobile
-            this.authQrcode(options)
+            this.authQrcode(query)
           } else {
             this.status = 1
             uni.navigateTo({
-              url: `/pages/authorization/authorization?from=${options.from}&token=${options.token}`,
+              url: `/pages/authorization/authorization?scene=${options.scene}`,
             })
           }
           // this.init(options)
         })
         .catch((error) => {
           console.log(error)
-          uni.showModal({
-            title: '提示',
-            content: '登录失败，请重试',
-            showCancel: false,
-            cancelColor: '#333333',
-            confirmColor: '#0659EE',
-            success: (res) => {},
+          uni.reLaunch({
+            url: '/pages/index/index?scanLogin=登录失败，请重试',
           })
         })
     } else {
       this.mobile = mobile
-      this.authQrcode(options)
+      this.authQrcode(query)
     }
   },
   onShow: function () {
     if (this.status === 1) {
-      uni.redirectTo({
+      uni.reLaunch({
         url: '/pages/index/index',
       })
     }
   },
   methods: {
-    async authQrcode(options) {
+    async authQrcode(query) {
       const { status, message } = await authQrcode({
-        ...options,
+        from: query.f,
+        oToken: query.t
+      }).catch((e) => {
+        console.log('authQrcode', e)
+        return {
+          status: false,
+          message: '网络异常'
+        }
       })
-      uni.redirectTo({
+      uni.reLaunch({
         url: `/pages/index/index?scanLogin=${status ? '授权成功' : message}`,
       })
     },
