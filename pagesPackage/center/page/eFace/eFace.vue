@@ -299,7 +299,7 @@
 				<view class="eface-popup-list">
 					<view class="eface-popup-col" v-for="item in efaceList" :key="item.companyId">
 						<view class="eface-popup-col-left">
-							<image mode="scaleToFill" :src="item.icon" class="eface-popup-col-left-image"></image>
+							<image mode="scaleToFill" :src="item.platformIcon" class="eface-popup-col-left-image"></image>
 							<view class="eface-popup-col-left-info">
 								<view class="eface-popup-account">{{item.companyId}}</view>
 								<view class="eface-popup-shop-name">店铺名称：{{item.shopName}}</view>
@@ -1030,15 +1030,17 @@
 						this.form.interSecrest = list.companyId
 					}
 					this.form.source = this.source
-					if (this.typeActive === 1) {
-						if (this.form.expressNo === 'ZTO') {
+					
+					if (this.form.expressNo === 'ZTO') {
+						if (this.typeActive === 1) {
 							const res = await bindEorderAccountApi({
 								authCode: list.code,
-								canSecretKeyAuth: list.interSecrest,
+								canSecretKeyAuth: !this.isCustomer,
+								keyword: list.companyId,
 								siteName: this.siteName,
 								siteCode: this.siteCode,
-								siteInfoCOList: JSON.stringify(this.siteList[this.changeSite[0]]),
-								crmCustomerCode: list.companyId,
+								siteInfoCO: JSON.stringify(this.siteList[this.changeSite[0]]),
+								crmCustomerCode: this.isCustomer ? list.companyId : '',
 								sheetCoList: this.isCustomer ? JSON.stringify(this.hasSelectedList) : ''
 							})
 							if (!res.status) {
@@ -1056,7 +1058,8 @@
 						} else {
 							this.addFace(this.form);
 						}
-						
+					} else {
+						this.addFace(this.form);
 					}
 				}
 				
