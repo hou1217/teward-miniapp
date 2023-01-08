@@ -66,17 +66,17 @@
                   <view class="account-box">
                     <view class="account-companyId">账号：{{item.electronicAccount || '无'}}</view>
                     <view class="cooperation">
-                      <view class="teamwork" v-if="item.electronicType === 1 && item.eorderStatus!==null" :class="[item.eorderStatus!==0?'':'forbidden']">
-                        {{item.eorderStatus===1?'启用':'禁用'}}
+                      <view class="teamwork" v-if="item.electronicType === 1 && item.eorderStatus!==null" :class="[item.eorderStatus==='1'?'':'forbidden']">
+                        {{item.eorderStatus==='1'?'启用':'禁用'}}
                       </view>
-                      <view class="teamwork" v-if="(item.electronicType === 0 || item.electronicType === 4) && item.eorderStatus!==null" :class="[item.eorderStatus===1?'':'forbidden']">
-                        {{item.eorderStatus===1?'合作中':'终止合作'}}
+                      <view class="teamwork" v-if="(item.electronicType === 0 || item.electronicType === 4) && item.eorderStatus!==null" :class="[item.eorderStatus==='1'?'':'forbidden']">
+                        {{item.eorderStatus==='1'?'合作中':'终止合作'}}
                       </view>
                     </view>
                   </view>
 
 									<view class="account-count" v-if="item.electronicType === 1">余额
-                  <view>{{item.sheetCount===null || item.sheetCount===undefined ? '-' : item.sheetCount}}</view>
+                  <view>{{item.sheetCount===null || item.sheetCount===undefined || item.sheetCount==='' ? '-' : item.sheetCount}}</view>
                   </view>
 									<view class="account-count" v-else>
                     <view>每日额度</view>
@@ -116,11 +116,11 @@
                     <view class="account-box">
                       <view class="account-companyId">账号：{{item.electronicAccount || '无'}}</view>
                       <view class="cooperation">
-                        <view class="teamwork" v-if="item.electronicType === 1 && item.eorderStatus!==null" :class="[item.eorderStatus!==0?'':'forbidden']">
-                          {{item.eorderStatus===1?'启用':'禁用'}}
+                        <view class="teamwork" v-if="item.electronicType === 1 && item.eorderStatus!==null" :class="[item.eorderStatus==='1'?'':'forbidden']">
+                          {{item.eorderStatus==='1'?'启用':'禁用'}}
                         </view>
-                        <view class="teamwork" v-if="(item.electronicType === 0 || item.electronicType === 4) && item.eorderStatus!==null" :class="[item.eorderStatus===1?'':'forbidden']">
-                          {{item.eorderStatus===1?'合作中':'终止合作'}}
+                        <view class="teamwork" v-if="(item.electronicType === 0 || item.electronicType === 4) && item.eorderStatus!==null" :class="[item.eorderStatus==='1'?'':'forbidden']">
+                          {{item.eorderStatus==='1'?'合作中':'终止合作'}}
                         </view>
                       </view>
                     </view>
@@ -154,11 +154,11 @@
                   <view class="account-box">
 									<view class="account-companyId">账号：{{item.electronicAccount || '无'}}</view>
                     <view class="cooperation">
-                      <view class="teamwork" v-if="item.electronicType === 1 && item.eorderStatus!==null" :class="[item.eorderStatus!==0?'':'forbidden']">
-                        {{item.eorderStatus===1?'启用':'禁用'}}
+                      <view class="teamwork" v-if="item.electronicType === 1 && item.eorderStatus!==null" :class="[item.eorderStatus==='1'?'':'forbidden']">
+                        {{item.eorderStatus==='1'?'启用':'禁用'}}
                       </view>
-                      <view class="teamwork" v-if="(item.electronicType === 0 || item.electronicType === 4) && item.eorderStatus!==null" :class="[item.eorderStatus===1?'':'forbidden']">
-                        {{item.eorderStatus===1?'合作中':'终止合作'}}
+                      <view class="teamwork" v-if="(item.electronicType === 0 || item.electronicType === 4) && item.eorderStatus!==null" :class="[item.eorderStatus==='1'?'':'forbidden']">
+                        {{item.eorderStatus==='1'?'合作中':'终止合作'}}
                       </view>
                     </view>
                   </view>
@@ -181,8 +181,27 @@
 				<view class="listBox" v-for="(item, index) in platformElectronicList" :key="index">
 				    <view class="list" @tap.stop.prevent="selectFaceAccount" data-type="branchAccount" :data-item="item">
 				        <view class="account-header">
-				        	<image class="account-type-icon" src="/pagesPackage/static/image/cainiao.png"></image>
-				        	<view class="account-type-text">菜鸟电子面单 · {{item.shopName}}</view>
+                  <view v-if="item.sheetType===2" class="account-header-box">
+                    <image class="account-type-icon" src="/pagesPackage/static/image/cainiao.png"></image>
+                    <view class="account-type-text">菜鸟电子面单 {{item.shopName?'·'+item.shopName:''}}</view>
+                  </view>
+                  <view v-else-if="item.sheetType===3" class="account-header-box">
+                    <image class="account-type-icon" src="https://fscdn.zto.com/fs41/M07/38/5D/CgRReWO6bfyACEr9AAAHjeFxMmo992.png"></image>
+                    <view class="account-type-text">京东电子面单{{item.shopName?'·'+item.shopName:''}}</view>
+                  </view>
+                  <view v-else-if="item.sheetType===5" class="account-header-box">
+                    <image class="account-type-icon" src="https://fscdn.zto.com/fs21/M03/BA/CA/CgRRhGO6bgCAXl89AAALuq4LwLo574.png"></image>
+                    <view class="account-type-text">拼多多电子面单{{item.shopName?'·'+item.shopName:''}}</view>
+                  </view>
+                  <view v-else-if="item.sheetType===6" class="account-header-box">
+                    <image class="account-type-icon" src="https://fscdn.zto.com/fs41/M07/E4/01/CgRRbWO6bfGAUGFgAAAJvISLvrg831.png"></image>
+                    <view class="account-type-text">抖店电子面单{{item.shopName?'·'+item.shopName:''}}</view>
+                  </view>
+                  <view v-else-if="item.sheetType===7" class="account-header-box">
+                    <image class="account-type-icon" src="https://fscdn.zto.com/fs41/M05/E4/05/CgRRbWO6bfiALro7AAAJphtv5EE421.png"></image>
+                    <view class="account-type-text">快手电子面单{{item.shopName?'·'+item.shopName:''}}</view>
+                  </view>
+
 				        </view>
 				        <view class="account-content-info" v-for="(item2, index2) in item.electronicList" :key="index2">
 				        	<image class="account-icon" :src="expressList[item2.expressCode]"></image>
@@ -192,27 +211,20 @@
                   <view class="account-box">
 									<view class="account-companyId">账号：{{item2.electronicAccount || '无'}}</view>
                   <view class="cooperation">
-                    <view class="teamwork" v-if="item2.electronicType === 2 && item2.eorderStatus!==null" :class="[item2.eorderStatus===1?'':'forbidden']">
-                      {{item2.eorderStatus===1?'启用':'禁用'}}
+                    <view class="teamwork" v-if="(item2.electronicType === 2 ||item2.electronicType === 3 ||item2.electronicType === 5 || item2.electronicType === 6 || item2.electronicType === 7) && item2.eorderStatus!==null" :class="[item2.eorderStatus==='1'?'':'forbidden']">
+                      {{item2.eorderStatus==='1'?'启用':'禁用'}}
                     </view>
-                    <view class="teamwork" v-if="(item2.electronicType === 0 || item2.electronicType === 4) && item2.eorderStatus!==null" :class="[item2.eorderStatus===1?'':'forbidden']">
-                      {{item2.eorderStatus===1?'合作中':'终止合作'}}
+                    <view class="teamwork" v-if="(item2.electronicType === 0 || item2.electronicType === 4) && item2.eorderStatus!==null" :class="[item2.eorderStatus==='1'?'':'forbidden']">
+                      {{item2.eorderStatus==='1'?'合作中':'终止合作'}}
                     </view>
                   </view>
                 </view>
 									<view class="account-count">余额
-                  <view>{{item2.sheetCount===null ? '-' : item2.sheetCount}}</view>
+                  <view>{{item2.sheetCount===null ||  item2.sheetCount===''  ? '-' : item2.sheetCount}}</view>
                   </view>
 								</view>
 				        	</view>
 				        </view>
-<!-- 				        <view class="account-bottom">
-							<view class="account-bottom-left"></view>
-							<view class="account-bottom-right">
-								<button class="account-btn" type="default" plain="true" @tap.stop.prevent="deleteAccount(item, false)">删除</button>
-								<button class="account-btn" type="default" plain="true" @tap.stop.prevent="toAccountManagement(item)">共享管理({{item.countShartUser}})</button>
-							</view>
-				        </view> -->
 				    </view>
 				</view>
             </view>
@@ -975,6 +987,10 @@ export default {
 			align-items: center;
 			padding: 20rpx 30rpx;
 			border-bottom: 1rpx solid rgba(0, 0, 0, 0.1);
+      .account-header-box{
+        display: flex;
+        align-items: center;
+      }
 			.account-type-icon {
 				width: 34rpx;
 				height: 34rpx;
