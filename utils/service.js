@@ -2435,10 +2435,26 @@ export const bindEorderAccountApi = params => {
       '1'
   )
 }
+// 账号绑单发送短信验证码
+export const sendElectronicBindingSmsApi = params => {
+  return invokeAuthenticate(
+      `${baseUrl}/sendElectronicBindingSms`,
+      { data: params },
+      '1'
+  )
+}
 // 当前手机号绑单发送验证码
 export const getSelfBindingElectronicSmsCodeApi = params => {
   return invokeAuthenticate(
       `${baseUrl}/getSelfBindingElectronicSmsCode`,
+      { data: params },
+      '1'
+  )
+}
+// 绑单图形验证码
+export const getGraphicCodeApi = params => {
+  return invokeAuthenticate(
+      `${baseUrl}/getGraphicCode`,
       { data: params },
       '1'
   )

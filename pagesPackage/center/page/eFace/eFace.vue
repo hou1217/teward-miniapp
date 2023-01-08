@@ -133,14 +133,13 @@
 					<text class="lable">面单账号</text>
 					<view class="info-right">
 						<input class="input" :disabled="oldList && oldList.electronicAccount ? true : false"
-							:placeholder="placeholderText" placeholder-class="placeholder32" v-model="form.companyId"
-							@confirm="findSite" confirm-type="done" />
+							:placeholder="placeholderText" placeholder-class="placeholder32" v-model="form.companyId"/>
 					</view>
 
 				</view>
 				<view class="info" v-if="form.expressNo==='ZTO'">
 					<text class="lable">网 点</text>
-					<view class="info-right" flex-end @tap="findSite">
+					<view class="info-right" flex-end @tap="showSite">
 						<view :disabled="oldList && oldList.electronicAccount ? true : false"
 							:class="'sitePicker ' + (siteName ? '' : 'placeholder32')">
 							{{ siteName ? siteName + '(' + siteCode + ')' : '请选择网点' }}
@@ -215,7 +214,7 @@
 							</view>
 						</view>
 						<view class="info-right">
-							<input class="input" maxlength="11"
+							<input class="input" maxlength="11" disabled
 								placeholder="请先填写面单账号" placeholder-class="placeholder32" v-model="form.mobile" />
 						</view>
 					
@@ -298,16 +297,16 @@
 				</view>
 				<view class="eface-popup-num">共查询到{{efaceList.length}}个面单</view>
 				<view class="eface-popup-list">
-					<view class="eface-popup-col" v-for="item in efaceList" :key="item.electronic">
+					<view class="eface-popup-col" v-for="item in efaceList" :key="item.companyId">
 						<view class="eface-popup-col-left">
 							<image mode="scaleToFill" :src="item.icon" class="eface-popup-col-left-image"></image>
 							<view class="eface-popup-col-left-info">
-								<view class="eface-popup-account">{{item.electronic}}</view>
+								<view class="eface-popup-account">{{item.companyId}}</view>
 								<view class="eface-popup-shop-name">店铺名称：{{item.shopName}}</view>
 							</view>
 						</view>
 						<view class="eface-popup-col-right">
-							<radio @tap="changeEface(item)" color="#0659EE" style="transform:scale(0.7)" :value="item.electronic" :checked="item.checked" />
+							<radio @tap="changeEface(item)" color="#0659EE" style="transform:scale(0.7)" :value="item.companyId" :checked="item.checked" />
 						</view>
 					</view>
 				</view>
@@ -349,7 +348,7 @@
 		sendvericode,
 		getGraphicCodeApi,
 		getGraphicVerificationCodeCommonApi,
-		smsCodeApi,
+		sendElectronicBindingSmsApi,
 		bindEorderAccountApi,
 		getSelfBindingElectronicSmsCodeApi,
 		getSmsCodeCommonApi,
@@ -405,7 +404,8 @@
 					electronicAccount: [],
 					code: '',
 					accountPic: '',
-					picId: ''
+					picId: '',
+					online: false
 				},
 				mobileBindForm: {
 					verImage: '',
@@ -500,7 +500,9 @@
 				
 			},
 			async getAccountPic() {
-				const res = await generateGraphicVerificationCode({})
+				const res = await getGraphicCodeApi({
+					type: 1
+				})
 				if (!res.status) {
 					uni.showToast({
 						title: res.message,
@@ -510,7 +512,7 @@
 					return
 				}
 				this.form.accountPic = res.result.image
-				this.form.picId = res.result.id
+				this.form.picId = res.result.picId
 			},
 			async getElectronicPatternApi() {
 				uni.showLoading({
@@ -547,6 +549,39 @@
 					});
 					return
 				}
+				this.isCustomer = !res.result.canSecretKeyAuth
+				this.online = res.result.online
+				this.typeActive = 1
+				if (res.result.canSecretKeyAuth) {
+					this.$nextTick(() => {
+						this.setData({
+							siteList: res.result.siteInfoCOList || [],
+							siteIndex: null,
+							siteName: '',
+							siteCode: '',
+							'form.siteCode': '',
+							'form.siteName': '',
+							'form.mobile': '',
+							efaceList: res.result.sheetCoList || []
+						});
+					});
+					this.showTk = true
+				} else {
+					this.$nextTick(() => {
+						this.setData({
+							siteList: res.result.siteInfoCOList || [],
+							siteIndex: 0,
+							siteName: res.result.siteInfoCOList[0].siteName,
+							siteCode: res.result.siteInfoCOList[0].siteCode,
+							'form.siteCode': res.result.siteInfoCOList[0].siteCode,
+							'form.mobile': res.result.siteInfoCOList[0].contactNumber,
+							'form.siteName': res.result.siteInfoCOList[0].siteName,
+							efaceList: res.result.sheetCoList || []
+						});
+					});
+					this.$refs.efacePopup.open()
+				}
+				
 				
 			},
 			showEfacePop() {
@@ -624,7 +659,7 @@
 			},
 			sureEface() {
 				this.$nextTick(() => {
-					this.sureSelectedList = this.hasSelectedList.map(item => {return item.electronic})
+					this.sureSelectedList = this.hasSelectedList.map(item => {return item.companyId})
 					// this.$set()
 					console.log('this.sureSelectedList', this.sureSelectedList)
 				})
@@ -744,7 +779,14 @@
 				}
 			},
 			async getSelfMessage() {
-				
+				if (!this.mobileBindForm.verImage) {
+					uni.showToast({
+					    title: '请输入图片验证码',
+					    icon: 'none',
+					    mask: true
+					});
+					return
+				}
 				const res = await getSmsCodeCommonCurrentApi({
 					mobile: app.globalData.store.getters.mobile,
 					picId: this.mobileBindForm.picId,
@@ -771,13 +813,58 @@
 				}, 1000)
 			},
 			async getMessage() {
-				const res = await smsCodeApi({
-					electronic: this.form.electronic || this.form.companyId,
+				if (!this.form.expressNo) {
+					uni.showToast({
+					    title: '请选择快递公司',
+					    icon: 'none',
+					    mask: true
+					});
+					return
+				}
+				if (!this.form.companyId) {
+					uni.showToast({
+					    title: '请输入账号',
+					    icon: 'none',
+					    mask: true
+					});
+					return
+				}
+				if (!this.form.siteCode) {
+					uni.showToast({
+					    title: '请选择网点',
+					    icon: 'none',
+					    mask: true
+					});
+					return
+				}
+				if (this.isCustomer) {
+					if (!this.hasSelectedList || this.hasSelectedList.length === 0) {
+						uni.showToast({
+						    title: '请选择网点',
+						    icon: 'none',
+						    mask: true
+						});
+						return
+					}
+				}
+				if (!this.form.verImage) {
+					uni.showToast({
+					    title: '请输入图片验证码',
+					    icon: 'none',
+					    mask: true
+					});
+					return
+				}
+				
+				const res = await sendElectronicBindingSmsApi({
+					electronic: this.form.companyId,
 					siteCode: this.siteCode,
 					picId: this.form.picId,
-					code: this.form.verImage
+					code: this.form.verImage,
+					type: 1
 				})
 				if (!res.status) {
+					this.getAccountPic()
 					uni.showToast({
 					    title: res.message,
 					    icon: 'none',
@@ -796,6 +883,22 @@
 				}, 1000)
 			},
 			choiceVerTab(index) {
+				if (this.online && index === 2) {
+					uni.showToast({
+					    title: '线上面单暂不支持密钥验证',
+					    icon: 'none',
+					    mask: true
+					});
+					return;
+				}
+				if (this.isCustomer && index === 2) {
+					uni.showToast({
+					    title: '客户编码暂不支持密钥验证',
+					    icon: 'none',
+					    mask: true
+					});
+					return;
+				}
 				if (this.typeActive !== index) {
 					this.typeActive = index
 				}
@@ -822,12 +925,14 @@
 			},
 
 			confirmSite: function() {
+				
 				console.log(this.changeSite);
 				var siteList = this.siteList;
 				var index = this.changeSite[0];
 				this.setData({
 					'form.siteCode': siteList.length > 0 ? this.siteList[index].siteCode : '',
 					'form.siteName': siteList.length > 0 ? this.siteList[index].siteName : '',
+					'form.mobile': siteList.length > 0 ? this.siteList[index].contactNumber : '',
 					siteName: siteList.length > 0 ? this.siteList[index].siteName : '',
 					siteCode: siteList.length > 0 ? this.siteList[index].siteCode : '',
 					showTk: false
@@ -932,8 +1037,9 @@
 								canSecretKeyAuth: list.interSecrest,
 								siteName: this.siteName,
 								siteCode: this.siteCode,
-								crmCustomerCode: this.isCustomer ? list.companyId : '',
-								eOrderAccountItemDtoList: this.isCustomer ? this.hasSelectedList : []
+								siteInfoCOList: JSON.stringify(this.siteList[this.changeSite[0]]),
+								crmCustomerCode: list.companyId,
+								sheetCoList: this.isCustomer ? JSON.stringify(this.hasSelectedList) : ''
 							})
 							if (!res.status) {
 								uni.showToast({
@@ -1061,7 +1167,7 @@
 				if (this.oldList && this.oldList.electronicAccount) {
 					return;
 				}
-
+				
 				const res = await queryElectronicSiteInfo({
 					companyId: this.form.companyId
 				});
@@ -1723,7 +1829,7 @@
 		font-size: 24rpx;
 		color: #999;
 		margin-top: 26rpx;
-		padding: 0 20rpx;
+		padding: 0 20rpx 20rpx;
 		line-height: 32rpx;
 	}
 
