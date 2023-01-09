@@ -533,7 +533,6 @@ export default {
 		judgeActivityValidityApi({
 			channel: this.shareFrom || 'WX'
 		}).then(res => {
-      console.log(res,"=================1")
 			if (res.status) {
 				if (res.result.status === 1) {
 					app.globalData.zcatTrack('弹窗-商家节活动-弹窗次数')

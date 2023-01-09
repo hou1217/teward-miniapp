@@ -372,7 +372,7 @@
                         </view>
                         <view class="eface-money"
                               v-else-if="item.type==='xie'">每日额度：
-                          {{ item.dayLimitCount === -1 ? '无限额' : (item.dayLimitCount || 0) + ' (剩余 ' + (item.dayAvailableCount || 0) + ')' }}
+                          {{ item.dayLimitCount === -1 ? '无限额' : (item.dayLimitCount || 0) + ' (剩余 : ' + (item.dayAvailableCount || 0) + ')' }}
                         </view>
 
                       </view>

@@ -80,7 +80,7 @@
                   </view>
 									<view class="account-count" v-else>
                     <view>每日额度</view>
-                  <view>{{ item.dayLimitCount === -1 ? '无限额' : (item.dayLimitCount || 0) + ' (剩余 ' + (item.dayAvailableCount || 0) + ')' }}</view>
+                  <view>{{ item.dayLimitCount === -1 ? '无限额' : (item.dayLimitCount || 0) + ' (剩余 ：' + (item.dayAvailableCount || 0) + ')' }}</view>
 
                   </view>
 
@@ -126,7 +126,7 @@
                     </view>
 										<view class="account-count">
                       <view>每日额度</view>
-                    <view>{{ item.dayLimitCount === -1 ? '无限额' : (item.dayLimitCount || 0) + ' (剩余 ' + (item.dayAvailableCount || 0) + ')' }}</view>
+                    <view>{{ item.dayLimitCount === -1 ? '无限额' : (item.dayLimitCount || 0) + ' (剩余 ：' + (item.dayAvailableCount || 0) + ')' }}</view>
                     </view>
 									</view>
 					        	</view>
@@ -162,9 +162,9 @@
                       </view>
                     </view>
                   </view>
-<!--									<view class="account-count">余额：-->
-<!--                  <view>{{item.sheetCount===null ? '-' : item.sheetCount}}</view>-->
-<!--                  </view>-->
+									<view class="account-count">余额
+                  <view>{{item.sheetCount===null || item.sheetCount==='' ? '-' : item.sheetCount}}</view>
+                  </view>
 
 								</view>
                         	</view>
@@ -1169,15 +1169,11 @@ export default {
       color: #52C41A;
 
     }
-  .collaborate{
-    color: #FAAD14;
-    background-color:#FEF6E7;
-  }
   .forbidden{
-    background-color: #F4F4F4;
+    background-color: rgba(245, 36, 45, 0.1);
     padding:5rpx;
     border-radius: 14rpx 0 14rpx 0;
-    color: #999;
+    color: #F5242D;
   }
 }
 </style>
