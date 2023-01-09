@@ -3,7 +3,8 @@
   <component name="ChangeListManager">
     <list default="true" id="11c973cb-249f-46e4-aba0-765e2e78f0a1" name="默认的" comment="feat: 初始化上传">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/pages/components/print/print.vue" beforeDir="false" afterPath="$PROJECT_DIR$/pages/components/print/print.vue" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/pages/common/orderDetail/orderDetail.vue" beforeDir="false" afterPath="$PROJECT_DIR$/pages/common/orderDetail/orderDetail.vue" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/pages/components/printDetail/printDetail.vue" beforeDir="false" afterPath="$PROJECT_DIR$/pages/components/printDetail/printDetail.vue" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
