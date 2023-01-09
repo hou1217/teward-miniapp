@@ -296,7 +296,7 @@
 					<image mode="scaleToFill" @tap="closeEface" class="close-btn" src="https://fscdn.zto.com/fs41/M03/47/B0/CgRRbWO0EOqAGDXNAAACRPMyPPk949.png"></image>
 				</view>
 				<view class="eface-popup-num">共查询到{{efaceList.length}}个面单</view>
-				<view class="eface-popup-list">
+				<scroll-view class="eface-popup-list" scroll-y="true">
 					<view class="eface-popup-col" v-for="item in efaceList" :key="item.companyId">
 						<view class="eface-popup-col-left">
 							<image mode="scaleToFill" :src="item.platformIcon" class="eface-popup-col-left-image"></image>
@@ -309,7 +309,7 @@
 							<radio @tap="changeEface(item)" color="#0659EE" style="transform:scale(0.7)" :value="item.companyId" :checked="item.checked" />
 						</view>
 					</view>
-				</view>
+				</scroll-view>
 				<view class="eface-bottom">
 					<button class="all-option-btn" type="default" @tap="allOption">{{efaceAllSelected ? '取消全选' : '全选'}}</button>
 					<button class="sure-eface-btn" type="primary" @tap="sureEface">确定<text v-if="hasSelectedList.length > 0">（{{hasSelectedList.length}})</text></button>
@@ -549,6 +549,7 @@
 					});
 					return
 				}
+				if (!res.result) return
 				this.isCustomer = !res.result.canSecretKeyAuth
 				this.online = res.result.online
 				this.typeActive = 1
@@ -1441,7 +1442,6 @@
 		
 		.eface-popup-list {
 			height: 600rpx;
-			overflow-y: auto;
 			.eface-popup-col {
 				padding: 32rpx 20rpx;
 				display: flex;
