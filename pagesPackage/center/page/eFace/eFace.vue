@@ -172,7 +172,8 @@
 					<text class="lable">电子面单</text>
 					<view class="info-right" flex-end @tap="showEfacePop">
 						<view :disabled="oldList && oldList.electronicAccount.length > 0 ? true : false"
-							:class="'sitePicker ' + (sureSelectedList.length > 0 ? '' : 'placeholder32')">
+						class="sitePicker"
+							:class="hasEfaceClass ? '' : 'placeholder32'">
 							{{ sureSelectedList && sureSelectedList.length > 0 ? sureSelectedList.length === 1 ? sureSelectedList[0] : sureSelectedList[0] + '…等' + sureSelectedList.length + '个面单' : '请选择要绑定的电子面单' }}
 						</view>
 						<image class="right-icon" src="/pagesPackage/static/image/icn_dropdown.png"></image>
@@ -365,6 +366,7 @@
 	export default {
 		data() {
 			return {
+				hasEfaceClass: false,
 				changeMobileForm: {
 					mobile: '',
 					verImage: '',
@@ -662,6 +664,11 @@
 				this.$nextTick(() => {
 					this.sureSelectedList = this.hasSelectedList.map(item => {return item.companyId})
 					// this.$set()
+					if (this.sureSelectedList && this.sureSelectedList.length > 0) {
+						this.hasEfaceClass = true
+					} else {
+						this.hasEfaceClass = false
+					}
 					console.log('this.sureSelectedList', this.sureSelectedList)
 				})
 				this.$refs.efacePopup.close()
