@@ -549,7 +549,7 @@ export default {
 				    content: '电子面单未实名，请实名后充值',
 				    showCancel: false,
 				    cancelColor: '#333333',
-				    confirmColor: '#3B95FA'
+				    confirmColor: '#0659EE'
 				});
 				return;
 			}
@@ -606,7 +606,7 @@ export default {
 							    content: payRes.message,
 							    showCancel: false,
 							    cancelColor: '#333333',
-							    confirmColor: '#3B95FA'
+							    confirmColor: '#0659EE'
 							});
 						}
 			        } catch (e) {
@@ -619,7 +619,7 @@ export default {
 			            content: res.message,
 			            showCancel: false,
 			            cancelColor: '#333333',
-			            confirmColor: '#3B95FA'
+			            confirmColor: '#0659EE'
 			        });
 			    }
 			} catch (e) {
@@ -740,7 +740,7 @@ export default {
                         content: res.message,
                         showCancel: false,
                         cancelColor: '#333333',
-                        confirmColor: '#3B95FA'
+                        confirmColor: '#0659EE'
                     });
                 }
             } catch (e) {
@@ -897,7 +897,7 @@ export default {
                                             cancelText: '暂不登录',
                                             confirmText: '立即登录',
                                             cancelColor: '#333333',
-                                            confirmColor: '#3B95FA',
+                                            confirmColor: '#0659EE',
                                             success: function (res) {
                                                 uni.hideLoading();
 

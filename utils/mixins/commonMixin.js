@@ -1,0 +1,119 @@
+import { login, wxGetUserInfo, miniappLogin, wxLogin } from '@/utils/service'
+export const commonMixin = {
+  data() {
+    return {
+      authVisible: false,
+      canIUseGetUserProfile: false
+    }
+  },
+  computed: {
+  },
+  onLoad() {
+    if (wx.getUserProfile) {
+      this.canIUseGetUserProfile = true
+    }
+  },
+  methods: {
+    /**
+     * 关闭授权弹窗
+     */
+    onCloseAuthPopup() {
+      this.authVisible = false
+    },
+    /** 微信授权获取用户信息后的处理
+     *
+     * @param {Object} e
+     */
+    getUserProfile(e) {
+      this.handleUserInfo(e)
+    },
+    getUserInfo(e) {
+      this.handleUserInfo(e)
+    },
+    handleUserInfo(e) {
+      let that = this;
+      if (e.detail.errMsg == 'getUserInfo:fail auth deny') {
+        console.log('用户拒绝授权');
+        return;
+      }
+      login().then(() => {
+        if (that.pageName === 'home') {
+          that.onShowClone3389({});
+          that.onLoadClone3389({}, {}); // 事件埋点
+          let params = {
+            eventId: '00002'
+          };
+          setBuriedPoint(params);
+        }
+      });
+      if (that.pageName === 'home') {
+        this.onCloseAuthPopup()
+      }
+    },
+    /**
+     * 判断用户授权
+     */
+    async queryHandleUserAuth() {
+      return new Promise((resolve, reject) => {
+        const app = getApp()
+        if (!app.globalData.store.getters.mobile || !app.globalData.store.getters.userInfo) {
+          const des = this.queryLogin();
+          resolve(des)
+          return
+        }
+        resolve(true)
+      })
+    },
+    async queryLogin() {
+      return new Promise((resolve, reject) => {
+        wxGetUserInfo().then(async res => {
+          if (!res) {
+            this.authVisible = true
+            resolve(false)
+            return
+          }
+          const resp = await this.wxLogin()
+          resolve(resp)
+        }).catch(() => {
+          resolve(false)
+        })
+      })
+
+    },
+    async wxLogin() {
+      return new Promise((resolve, reject) => {
+        wxLogin()
+          .then(async res => {
+            const flag = await miniappLogin(res)
+            // console.log('----name:', getApp().globalData.store.getters.mobile)
+            // console.log('----userInfo:', getApp().globalData.store.getters.userInfo)
+            return flag
+          })
+          .then((res) => {
+            console.log('----name1:', res)
+            if (!res) {
+              uni.showModal({
+                title: '温馨提示',
+                content: '登录后才可进行更多操作，请登录',
+                cancelText: '暂不登录',
+                confirmText: '立即登录',
+                cancelColor: '#333333',
+                confirmColor: '#0659EE',
+                success(res) {
+                  uni.hideLoading();
+                  if (res.confirm) {
+                    uni.navigateTo({
+                      url: '/pages/authorization/authorization'
+                    });
+                  }
+                }
+              })
+            }
+            resolve(res)
+          }).catch(() => {
+            resolve(false)
+          })
+      })
+    },
+  }
+}

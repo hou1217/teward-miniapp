@@ -160,7 +160,7 @@
             <!-- 同意协议 -->
             <view class="agreement" @tap.stop.prevent="onAgree">
                 <icon v-if="!agree" type="circle" size="15" />
-                <icon v-if="agree" type="success" size="15" color="#3b95fa" />
+                <icon v-if="agree" type="success" size="15" color="#0659EE" />
                 <text class="tip">我已经阅读并同意</text>
                 <text class="tip" style="color: #0f92f4" @tap.stop.prevent="openAgreement">《中通电子面单服务协议》</text>
             </view>
@@ -306,7 +306,8 @@ export default {
             agree: true,
             authVisible: false,
             options: null,
-            userMobile: '' // 用户手机号
+            userMobile: '', // 用户手机号
+			source: ''
         };
     },
     /**
@@ -319,7 +320,7 @@ export default {
             options,
             userMobile: app.globalData.store.getters.mobile
         });
-
+		this.source = options.source || ''
         if (options.from === 'realName') {
             uni.setNavigationBarTitle({
                 title: '协议关系实名'
@@ -492,7 +493,7 @@ export default {
                                         cancelText: '暂不登录',
                                         confirmText: '立即登录',
                                         cancelColor: '#333333',
-                                        confirmColor: '#3B95FA',
+                                        confirmColor: '#0659EE',
                                         success: function (res) {
                                             uni.hideLoading();
 
@@ -828,7 +829,8 @@ export default {
                     address: this.address,
                     shopName: this.shopName,
                     avgCount: this.amounts[this.amountsIndex].value,
-                    payWay: this.ways[this.waysIndex].value
+                    payWay: this.ways[this.waysIndex].value,
+					source: this.source
                 })
             })
                 .then((res) => {

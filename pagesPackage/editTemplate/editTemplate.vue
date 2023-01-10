@@ -37,7 +37,7 @@
 
 			</view>
 			<view v-if="selectList.includes('自定义')" class="self-input">
-				<input type="text" v-model="selfInput" class="edit-select-input" placeholder="请输入自定义内容"/>
+				<input type="text" v-model="selfInput" maxlength="30" class="edit-select-input" placeholder="请输入自定义内容"/>
 				<view class="sure-btn" @tap.stop="sureSelfInput">确定</view>
 			</view>
 			<view class="bottom-box">
@@ -208,7 +208,7 @@ export default {
 				.bottom-btn {
 					width: 100%;
 					height: 80rpx;
-					background-color: #3B95FA;
+					background-color: #0659EE;
 					border-radius: 8rpx;
 					font-size: 34rpx;
 					font-weight: 400;
@@ -229,6 +229,7 @@ export default {
 					height: 64rpx;
 					font-size: 26rpx;
 					padding-left: 30rpx;
+					padding-right: 120rpx;
 				}
 				.sure-btn {
 					font-size: 26rpx;
@@ -260,8 +261,8 @@ export default {
 					padding: 14rpx 0;
 					&.selected {
 						background-color: #EEF6FF;
-						border: 2rpx solid #3B95FA;
-						color: #3B95FA;
+						border: 2rpx solid #0659EE;
+						color: #0659EE;
 					}
 				}
 			}

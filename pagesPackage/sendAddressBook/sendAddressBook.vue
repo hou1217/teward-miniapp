@@ -71,7 +71,7 @@ import emptyAddress from '../../components/emptyAddressBook/emptyAddressBook';
 import searchBar from '../../components/search/search';
 import iAddress from '../../components/address/address';
 import vanPopup from '../../components/popup/index';
-import { getSenderAddess, addOrUpdateSenderAddess, wxGetUserInfo, setBuriedPoint, miniappLogin, login, wxLogin } from '../../utils/service';
+import { deleteAddressList, pageAddress, getSenderAddess, addOrUpdateSenderAddess, wxGetUserInfo, setBuriedPoint, miniappLogin, login, wxLogin } from '../../utils/service';
 import { formatName, changeTel } from '../../utils/util';
 const app = getApp();
 export default {
@@ -381,7 +381,7 @@ export default {
                                         cancelText: '暂不登录',
                                         confirmText: '立即登录',
                                         cancelColor: '#333333',
-                                        confirmColor: '#3B95FA',
+                                        confirmColor: '#0699EE',
                                         success: function (res) {
                                             uni.hideLoading();
 
@@ -547,16 +547,9 @@ export default {
                 return;
             } // 删除
 
-            addOrUpdateSenderAddess({
-                Id: item.id,
-                senderName: item.name,
-                senderMobilePhone: item.phone,
-                senderProvince: item.province,
-                senderCity: item.city,
-                senderCountry: item.district,
-                senderAddr: item.address,
-                isDefault: item.isDefault ? 1 : 0,
-                isEffective: 0
+            deleteAddressList({
+                type: 1,
+                list: [item.id]
             })
                 .then((res) => {
                     if (res.status) {
@@ -713,7 +706,7 @@ export default {
 }
 
 .pb100 {
-    padding-bottom: 100rpx;
+    padding-bottom: 190rpx;
 }
 
 .new {
@@ -723,23 +716,22 @@ export default {
     left: 0;
     background: #fff;
     width: 100%;
-    height: 100rpx;
-    box-shadow: 1px 1px 7rpx #e6e6e6 inset;
     display: flex;
     justify-content: center;
     align-items: center;
+	padding: 20rpx 0 70rpx;
 }
 
 .btn {
-    width: 690rpx;
-    height: 80rpx;
-    border: 1px solid #3b95fa;
-    color: #3b95fa;
+    width: 600rpx;
+    height: 88rpx;
+	background-color: #0659EE;
+    color: #fff;
     font-size: 32rpx;
     line-height: 80rpx;
     text-align: center;
     vertical-align: middle;
-    border-radius: 10rpx;
+    border-radius: 43rpx;
     box-sizing: border-box;
 }
 
@@ -754,7 +746,7 @@ export default {
 
 .bnt-slide-in {
     height: 80rpx;
-    border: 1px solid #3b95fa;
+    border: 1px solid #0699EE;
     transition: all 0.1s linear;
 }
 

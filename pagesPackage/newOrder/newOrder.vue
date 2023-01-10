@@ -145,13 +145,13 @@
 												</view>
 											</view>
 											<view class="courier-column-right">
-												<radio style="transform:scale(0.8)" color="#3B95FA" :value="index" :checked="index === selectEface" @tap="radioChange(index)"/>
+												<radio style="transform:scale(0.8)" color="#0659EE" :value="index" :checked="index === selectEface" @tap="radioChange(index)"/>
 											</view>
 										</view>
 										<view class="increment-info" v-if="index === selectEface && (item.expressNo === 'SF')">
 											<view class="increment-info-column">
 												<view class="increment-info-column-left">月结（未勾选时默认其它支付方式，可直接打单）</view>
-												<switch :checked="item.selectType" style="transform:scale(0.8)" color="#3B95FA" @change="event => selectTypeChange(event, item, index)" />
+												<switch :checked="item.selectType" style="transform:scale(0.8)" color="#0659EE" @change="event => selectTypeChange(event, item, index)" />
 											</view>
 										</view>
 										<view class="increment-info" v-if="index === selectEface && item.segmentInfo.serviceInfos && item.segmentInfo.serviceInfos.length > 0">
@@ -159,7 +159,7 @@
 											<view class="increment-info-column" v-if="item2.serviceType === 10 ||item2.serviceType === 11 ||item2.serviceType === 0 ||item2.serviceType === 15" v-for="(item2, index2) in item.segmentInfo.serviceInfos" :key="index2">
 												<view class="increment-info-column-left">{{item2.serviceName}}</view>
 												<view class="no-permission-text" v-if="!item2.power">无权限</view>
-												<switch v-else :checked="item.isSelected" style="transform:scale(0.8)" color="#3B95FA" @change="event => incrementChange(event, item2, index2)" />
+												<switch v-else :checked="item.isSelected" style="transform:scale(0.8)" color="#0659EE" @change="event => incrementChange(event, item2, index2)" />
 											</view>
 										</view>
 									</view>
@@ -211,7 +211,7 @@
 							    <view class="private-info-title">隐私服务<view class="trangle"></view></view>
 							    <view class="private-info-column" v-for="(item, index) in privateList" :key="index">
 							        <view class="private-info-column-left">{{item.label}}</view>
-							        <switch style="transform:scale(0.8)" color="#3B95FA" :checked="item.checked" @change="event => incrementPrivatyChange(event, item, index)" />
+							        <switch style="transform:scale(0.8)" color="#0659EE" :checked="item.checked" @change="event => incrementPrivatyChange(event, item, index)" />
 							    </view>
 							</view>
 						</view>
@@ -249,7 +249,7 @@
 												</view>
 											</view>
 											<view class="courier-column-right">
-												<radio style="transform:scale(0.8)" color="#3B95FA" :value="index" :checked="index===selectCourier" @tap="radioCourierChange(index)"/>
+												<radio style="transform:scale(0.8)" color="#0659EE" :value="index" :checked="index===selectCourier" @tap="radioCourierChange(index)"/>
 											</view>
 										</view>
 										<view class="increment-info" v-if="index===selectCourier && item.segmentInfo.serviceInfos && item.segmentInfo.serviceInfos.length > 0">
@@ -257,7 +257,7 @@
 											<view class="increment-info-column" v-if="item2.serviceType === 10 ||item2.serviceType === 11 ||item2.serviceType === 0 ||item2.serviceType === 15" v-for="(item2, index2) in item.segmentInfo.serviceInfos" :key="index2">
 												<view class="increment-info-column-left">{{item2.serviceName}}</view>
 												<view class="no-permission-text" v-if="!item2.power">无权限</view>
-												<switch v-else :checked="item.isSelected" style="transform:scale(0.8)" color="#3B95FA" @change="event => incrementCourierChange(event, item2, index2)" />
+												<switch v-else :checked="item.isSelected" style="transform:scale(0.8)" color="#0659EE" @change="event => incrementCourierChange(event, item2, index2)" />
 											</view>
 										</view>
 									</view>
@@ -315,7 +315,7 @@
                         </view>
                         <view class="wordWarp">
                             <text>详细地址：</text>
-                            <text :class="copyData.handle.address ? '' : 'errorcolor'">{{ copyData.handle.address || '请输入详细地址' }}</text>
+                            <text :class="!copyData.handle.address || copyData.handle.address.length < 4 || copyData.handle.address.length > 50 ?  'errorcolor' : ''">{{ !copyData.handle.address ? '请输入详细地址' : copyData.handle.address.length < 4 || copyData.handle.address.length > 50 ? '详细地址必须在4-50个汉字之间' : copyData.handle.address }}</text>
                         </view>
                     </view>
                     <view class="copy-dialog-foot">
@@ -368,7 +368,7 @@
         <!-- 单号源说明弹窗 -->
         <van-popup :show="efaceTipsVisible" borderClass="pop-bottom-border-radius" customClass="pop-important" custom-class="popup" position="bottom" @touchmove.native.stop.prevent="touchmove" @close="closeEfaceTips" @click-overlay="closeEfaceTips">
             <view class="eface-tips">
-                <view class="title">					<text>单号源</text>
+                <view class="title">					<text>单号源</text>
 					<i-icon type="close" color="#333" :size="40" class="close" @tap.native.stop.prevent="closeEfaceTips" />
 				</view>
 				<view class="eface-content">
@@ -440,7 +440,7 @@ import { BleUtil } from '../../service/blePrinter.js';
 import { userSettingTemplage } from '../../utils/data_manager';
 const app = getApp();
 const helpUrl =
-	'https://mp.weixin.qq.com/s?__biz=MzI4NTkzODEzMQ==&mid=2247484000&idx=1&sn=4c72132a8c72c65d10f180b0ed4f74a0&chksm=ebe5dadcdc9253ca8a9ebe00901aceb95000bca051a1ceda2262f77c4af1eb5e6dd5c17e0bdf&token=607191495&lang=zh_CN#rd';
+	'https://mp.weixin.qq.com/s?__biz=MzI4NTkzODEzMQ==&mid=2247485002&idx=1&sn=2bd10ed6bdda6f28a490b09bfa374281&chksm=ebe5def6dc9257e0f626008c2df7050e6f1c98b0659b63daeb7d3e679d76d8cfecc83a8ed7d5&token=1185554619&lang=zh_CN#rd';
 const utils = require('../../utils/util');
 
 const bleUtil = new BleUtil();
@@ -788,7 +788,7 @@ export default {
 					content: '尊享，标快和特快互斥，只能选择一种增值进行打印',
 					confirmText: '我知道了',
 					showCancel: false,
-					confirmColor: '#3B95FA',
+					confirmColor: '#0659EE',
 					success(res) {
 						if (res.confirm) {
 						} else if (res.cancel) {
@@ -821,7 +821,9 @@ export default {
    //              shareFaceList = shareAccount.result || [];
    //          }
 
-		    getUserElectrialInfoMini({}).then((res) => {
+		    getUserElectrialInfoMini({
+				callChannel: 'miniApp'
+			}).then((res) => {
 					uni.hideLoading();
 		            if (res.status) {
 						// const shareFace =  shareFaceList.filter(item => { return item.sheetType === 1}).map(i => {
@@ -904,7 +906,7 @@ export default {
 						content: '尊享，标快和特快互斥，只能选择一种增值进行打印',
 						confirmText: '我知道了',
 						showCancel: false,
-						confirmColor: '#3B95FA',
+						confirmColor: '#0659EE',
 						success(res) {
 							if (res.confirm) {
 							} else if (res.cancel) {
@@ -935,7 +937,7 @@ export default {
 						content: '尊享，标快和特快互斥，只能选择一种增值进行打印',
 						confirmText: '我知道了',
 						showCancel: false,
-						confirmColor: '#3B95FA',
+						confirmColor: '#0659EE',
 						success(res) {
 							if (res.confirm) {
 							} else if (res.cancel) {
@@ -1159,7 +1161,9 @@ export default {
 				mask: true
 			})
 			this.courierList = []
-			getUserElectrialInfoMini({}).then((res) => {
+			getUserElectrialInfoMini({
+				callChannel: 'miniApp'
+			}).then((res) => {
 					uni.hideLoading();
 			        if (res.status) {
 						this.courierList = [...res.result.customerProtocolInfos.filter(i => { return !i.shareFrom })]
@@ -1169,7 +1173,7 @@ export default {
 								content: '你还没有与快递员建立协议关系，无法进行【提交给快递员】设置。如何与快递员建立协议关系？',
 								confirmText: '操作指南',
 								cancelColor: '#333333',
-								confirmColor: '#3B95FA',
+								confirmColor: '#0659EE',
 							
 								success(res) {
 									if (res.confirm) {
@@ -1238,7 +1242,7 @@ export default {
 					confirmText: '新增网点',
 					cancelText: '添快递员',
 					cancelColor: '#333333',
-					confirmColor: '#3B95FA',
+					confirmColor: '#0659EE',
 				
 					success(res) {
 						if (res.confirm) {
@@ -1351,7 +1355,7 @@ export default {
                                 validateAddress(item.address.province, item.address.city, item.address.county) === '' &&
                                 (isMobile(item.phone) || isMobileOrTel(item.phone)) &&
                                 !isBlank(temp.name) &&
-                                !isBlank(temp.address)
+                                !isBlank(temp.address) && temp.address.length > 4 && temp.address.length < 50
                             ) {
                                 this.setData({
                                     errorCopyAddress: false,
@@ -1580,7 +1584,38 @@ export default {
             //     });
             //     return;
             // }
-
+			console.log('app.globalData:', app.globalData)
+			let supportFlag = false
+			let name = app.globalData.store.getters.userLastPrinter.name || app.globalData.store.getters.userLastPrinter.deviceLabel
+			if (app.globalData.store.getters.userLastPrinter.flag === 0) {
+				app.globalData.supportPrinters.forEach(function (e) {
+					console.log('printName:', name)
+					console.log('e:', e)
+					console.log('name.indexOf(printName):', name.indexOf(e))
+				    if (name.indexOf(e) >= 0) {
+				        supportFlag = true;
+				    }
+				});
+				if (!supportFlag) {
+					uni.showModal({
+					    title: '温馨提示',
+					    content: '该打印机不兼容，请连接适配打印机进行打印',
+					    cancelText: '我知道了',
+					    confirmText: '链接帮助',
+					    cancelColor: '#666666',
+					    confirmColor: '#0659EE',
+					    success: function (res) {
+					        if (res.confirm) {
+					            uni.navigateTo({
+					                url: '/pagesPackage/center/page/connectedHelp/connectedHelp'
+					            });
+					        } else if (res.cancel) {
+					        }
+					    }
+					});
+					return false
+				}
+			}
             let param = {
                 orderIds: JSON.stringify(orderIds),
                 expressNo: eface.expressCode || eface.expressNo || 'ZTO',
@@ -1599,8 +1634,8 @@ export default {
                 shareId: (eface.shareFrom) ? eface.type === "pu" ? eface.electronicId : eface.id : null,
 				version: '4',
 				shareSheetType: eface.shareFrom || '',
-				takeSiteName: eface.siteName,
-				takeSiteCode: eface.siteCode,
+				takeSiteName: eface.siteName || '',
+				takeSiteCode: eface.siteCode || '',
 				payType: (eface.expressNo === 'SF' || eface.expressNo === 'EMS' || eface.expressNo === 'ZJS') ? eface.selectType ? 3 : 1 : 3
             }; // flag为‘0’标识蓝牙打印机，否则为云打印
             // 如果是云打印，把数据提交给后端，后端返回结果，整个打印流程就结束了
@@ -1628,7 +1663,7 @@ export default {
                             cancelText: '暂不打印',
                             confirmText: '立即实名',
                             cancelColor: '#333333',
-                            confirmColor: '#3B95FA',
+                            confirmColor: '#0659EE',
                             success: function (res) {
                                 uni.hideLoading();
 
@@ -1761,24 +1796,66 @@ export default {
 									// topayMoney: contents[0].data.order ? contents[0].data.order.topayMoney : ''
                                 };
 								console.log('发送给打印机的参数：', order)
-                                if (isIOS) {
-                                    try {
-                                        await bleUtil.print(order, isIOS);
-                                        printSuccess++;
-                                    } catch (e) {
-                                        console.warn(e);
-                                    }
-                                } else {
-                                    andriodList.push(order);
-                                }
+								let time = 0
+								if (app.globalData.store.getters.grayMap && app.globalData.store.getters.grayMap.bluePrintFrontFrequenceTime) {
+									time = app.globalData.store.getters.grayMap.bluePrintFrontFrequenceTime
+								}
+								console.log('打印间隔：', time)
+								if (isIOS) {
+								    const ble = new BleUtil();
+								
+								    try {
+										if (time) {
+											await ble.print(order, isIOS);
+											printSuccess++;
+										} else {
+											setTimeout(async () => {
+												await ble.print(order, isIOS);
+												printSuccess++;
+											}, time)
+										}
+								        
+								    } catch (e) {
+								        console.warn(e);
+								    }
+								} else {
+									
+									try {
+										if (time) {
+											const ble = new BleUtil();
+											// andriodList.push(order);
+											await ble.print([order], isIOS);
+											printSuccess++;
+										} else {
+											setTimeout(async () => {
+												const ble = new BleUtil();
+												// andriodList.push(order);
+												await ble.print([order], isIOS);
+												printSuccess++;
+											}, time)
+										}
+									} catch (e) {
+									    console.warn(e);
+									}
+								}
+                                // if (isIOS) {
+                                //     try {
+                                //         await bleUtil.print(order, isIOS);
+                                //         printSuccess++;
+                                //     } catch (e) {
+                                //         console.warn(e);
+                                //     }
+                                // } else {
+                                //     andriodList.push(order);
+                                // }
                             }
                         }
                     } //打印安卓订单
 
-                    if (!isIOS && andriodList.length > 0) {
-                        printSuccess = andriodList.length;
-                        bleUtil.print(andriodList, isIOS);
-                    }
+                    // if (!isIOS && andriodList.length > 0) {
+                    //     printSuccess = andriodList.length;
+                    //     bleUtil.print(andriodList, isIOS);
+                    // }
 
                     let msg = '打印失败';
                     var errList = printResult.errorList;
@@ -1799,7 +1876,7 @@ export default {
                                     cancelText: '换打印机',
                                     confirmText: '查看订单',
                                     cancelColor: '#333333',
-                                    confirmColor: '#3B95FA',
+                                    confirmColor: '#0659EE',
                                     success: function (res) {
                                         uni.hideLoading();
 
@@ -1829,7 +1906,7 @@ export default {
                                 title: '提示',
                                 content: msg,
                                 confirmText: '失败订单',
-                                confirmColor: '#3B95FA',
+                                confirmColor: '#0659EE',
                                 showCancel: false,
                                 success: (res) => {
                                     uni.hideLoading();
@@ -1871,7 +1948,7 @@ export default {
                                 cancelText: '失败订单',
                                 confirmText: '成功订单',
                                 cancelColor: '#333333',
-                                confirmColor: '#3B95FA',
+                                confirmColor: '#0659EE',
                                 success: (res) => {
                                     uni.hideLoading();
 
@@ -1928,7 +2005,7 @@ export default {
                         cancelText: '取消',
                         confirmText: '去实名',
                         cancelColor: '#333333',
-                        confirmColor: '#3B95FA',
+                        confirmColor: '#0659EE',
                         success: function (res) {
                             if (res.confirm) {
                                 app.globalData.putPreloadData(
@@ -1958,7 +2035,7 @@ export default {
                     content: res.message,
                     showCancel: false,
                     cancelColor: '#333333',
-                    confirmColor: '#3B95FA',
+                    confirmColor: '#0659EE',
                     success: function (res) {
                         if (res.message === '存在无发件人订单，请先设置默认寄件人！') {
                             if (res.confirm) {
@@ -2032,7 +2109,7 @@ export default {
                         cancelText: '继续寄件',
                         confirmText: '查看订单',
                         cancelColor: '#333333',
-                        confirmColor: '#3B95FA',
+                        confirmColor: '#0659EE',
                         success: (res) => {
                             if (res.confirm) {
                                 uni.switchTab({
@@ -2054,7 +2131,7 @@ export default {
                             params.cancelText = '拨打电话';
                             params.cancelColor = '#333333';
                             params.confirmText = '查看订单';
-                            params.confirmColor = '#3B95FA';
+                            params.confirmColor = '#0659EE';
                             params.showCancel = true;
 
                             params.success = (modalRes) => {
@@ -2090,7 +2167,7 @@ export default {
                             cancelText: '取消',
                             confirmText: '去实名',
                             cancelColor: '#333333',
-                            confirmColor: '#3B95FA',
+                            confirmColor: '#0659EE',
                             success: function (res) {
                                 uni.hideLoading();
 
@@ -2123,7 +2200,7 @@ export default {
                         content: res.message,
                         showCancel: false,
                         cancelColor: '#333333',
-                        confirmColor: '#3B95FA'
+                        confirmColor: '#0659EE'
                     });
                 }
             })
@@ -2199,7 +2276,7 @@ export default {
 			                cancelText: '立即查看',
 			                confirmText: '继续下单',
 			                cancelColor: '#333333',
-			                confirmColor: '#3B95FA',
+			                confirmColor: '#0659EE',
 			                success: (res) => {
 			                    if (res.confirm) {
 			                        //
@@ -2245,7 +2322,7 @@ export default {
 						confirmText: '新增网点',
 						cancelText: '添快递员',
 						cancelColor: '#333333',
-						confirmColor: '#3B95FA',
+						confirmColor: '#0659EE',
 					
 						success(res) {
 							if (res.confirm) {
@@ -2270,7 +2347,9 @@ export default {
 					mask: true
 				})
 				this.courierList = []
-				getUserElectrialInfoMini({}).then((res) => {
+				getUserElectrialInfoMini({
+					callChannel: 'miniApp'
+				}).then((res) => {
 						uni.hideLoading();
 				        if (res.status) {
 							this.courierList = [...res.result.customerProtocolInfos.filter(i => { return !i.shareFrom })]
@@ -2280,7 +2359,7 @@ export default {
 									content: '你还没有与快递员建立协议关系，无法进行【提交给快递员】设置。如何与快递员建立协议关系？',
 									confirmText: '操作指南',
 									cancelColor: '#333333',
-									confirmColor: '#3B95FA',
+									confirmColor: '#0659EE',
 								
 									success(res) {
 										if (res.confirm) {
@@ -2313,7 +2392,7 @@ export default {
 				// 		content: '你还没有与快递员建立协议关系，无法进行【提交给快递员】设置。如何与快递员建立协议关系？',
 				// 		confirmText: '操作指南',
 				// 		cancelColor: '#333333',
-				// 		confirmColor: '#3B95FA',
+				// 		confirmColor: '#0659EE',
 					
 				// 		success(res) {
 				// 			if (res.confirm) {
@@ -2406,7 +2485,7 @@ export default {
                             title: '连接失败',
                             content: '请检查蓝牙打印设备 ‘是否开启’ 或 ‘是否在通信范围内’ 或 ‘是否有可用的服务’...',
                             cancelColor: '#333333',
-                            confirmColor: '#3B95FA'
+                            confirmColor: '#0659EE'
                         });
                         console.warn('连接蓝牙失败');
                     });
@@ -2470,7 +2549,7 @@ export default {
                             cancelText: '换打印机',
                             confirmText: '知道了',
                             cancelColor: '#333333',
-                            confirmColor: '#3B95FA',
+                            confirmColor: '#0659EE',
                             success: (res) => {
                                 if (res.confirm) {
                                     //
@@ -2490,7 +2569,7 @@ export default {
                         showCancel: false,
                         title: '提示',
                         content: '手机蓝牙未开启,请前往开启',
-                        confirmColor: '#3B95FA'
+                        confirmColor: '#0659EE'
                     });
                 }
             } catch (err) {
@@ -2498,7 +2577,7 @@ export default {
                     showCancel: false,
                     title: '提示',
                     content: '手机蓝牙未开启,请前往开启',
-                    confirmColor: '#3B95FA'
+                    confirmColor: '#0659EE'
                 });
             }
         },
@@ -2567,7 +2646,7 @@ export default {
 				                showCancel: false,
 				                title: '提示',
 				                content: '手机蓝牙未开启,请前往开启',
-				                confirmColor: '#3B95FA'
+				                confirmColor: '#0659EE'
 				            });
 							return;
 				        }
@@ -2577,7 +2656,7 @@ export default {
 				            showCancel: false,
 				            title: '提示',
 				            content: '手机蓝牙未开启,请前往开启',
-				            confirmColor: '#3B95FA'
+				            confirmColor: '#0659EE'
 				        });
 						return;
 				    }
@@ -2793,7 +2872,7 @@ export default {
                                         cancelText: '暂不登录',
                                         confirmText: '立即登录',
                                         cancelColor: '#333333',
-                                        confirmColor: '#3B95FA',
+                                        confirmColor: '#0659EE',
                                         success: function (res) {
                                             uni.hideLoading();
 
@@ -2978,7 +3057,7 @@ export default {
 				padding-left: 12rpx;
 				font-size: 28rpx;
 				font-weight: 500;
-				color: #3B95FA;
+				color: #0659EE;
 			}
 		}
 	}
@@ -3091,7 +3170,7 @@ export default {
 
 .address-book {
     width: 130rpx;
-    color: #3b95fa;
+    color: #0659EE;
     font-size: 24rpx;
     line-height: 32rpx;
     display: flex;
@@ -3102,8 +3181,8 @@ export default {
     width: 240rpx;
     height: 60rpx;
     border-radius: 10rpx;
-    color: #3b95fa;
-    border: 1px solid #3b95fa;
+    color: #0659EE;
+    border: 1px solid #0659EE;
     margin: 20rpx 255rpx 31rpx 255rpx;
     font-size: 26rpx;
     display: flex;
@@ -3194,8 +3273,8 @@ export default {
 	height: 80rpx;
 	background: #FFFFFF;
 	border-radius: 10rpx;
-	border: 2rpx solid #3B95FA;
-	color: #3B95FA;
+	border: 2rpx solid #0659EE;
+	color: #0659EE;
 	font-size: 34rpx;
 	line-height: 36rpx;
 	display: flex;
@@ -3212,7 +3291,7 @@ export default {
 .printConfig .submit-btn {
     min-width: 210rpx;
     height: 80rpx;
-    background: #3b95fa;
+    background: #0659EE;
     border-radius: 10rpx;
     color: #fff;
     font-size: 34rpx;
@@ -3299,7 +3378,7 @@ export default {
     width: 36rpx;
     height: 36rpx;
     border-radius: 50%;
-    background: #3b95fa;
+    background: #0659EE;
     margin-left: 40rpx;
     margin-right: 20rpx;
     color: #fff;
@@ -3363,9 +3442,9 @@ export default {
     border-radius: 10rpx;
     font-size: 28rpx;
     margin: 0 15rpx 28rpx 15rpx;
-    border: 1px solid #3b95fa;
+    border: 1px solid #0659EE;
     background: #d8eafe;
-    color: #3b95fa;
+    color: #0659EE;
 }
 
 .goods-type-popup .other-goods-type {
@@ -3393,7 +3472,7 @@ export default {
     width: 690rpx;
     height: 80rpx;
     margin-top: 30rpx;
-    background: #3b95fa;
+    background: #0659EE;
     border-radius: 10rpx;
     line-height: 80rpx;
     text-align: center;
@@ -3406,7 +3485,7 @@ export default {
 
 .copy-dialog-popup .title {
     color: #fff;
-    background: #3b95fa;
+    background: #0659EE;
     padding: 20rpx;
     font-size: 32rpx;
     text-align: center;
@@ -3444,7 +3523,7 @@ export default {
 
 .copy-dialog-foot .use {
     font-size: 34rpx;
-    color: #3b95fa;
+    color: #0659EE;
 }
 
 .errorcolor {
@@ -3464,8 +3543,8 @@ export default {
 			width: 330rpx;
 			font-size: 34rpx;
 			border-radius: 8rpx;
-			color: #3B95FA;
-			border: 1rpx solid #3B95FA;
+			color: #0659EE;
+			border: 1rpx solid #0659EE;
 		}
 		.print-button {
 			height: 80rpx;
@@ -3686,7 +3765,7 @@ export default {
 }
 
 .printConfig .configlist .printValue .courierColor {
-    color: #3b95fa;
+    color: #0659EE;
 }
 
 .wordWarp {

@@ -1,7 +1,0 @@
-{
-  "enablePullDownRefresh": false,
-  "usingComponents": {
-    "region": "/components/region/region",
-    "intell": "/pages/components/intellAnalysis/intellAnalysis"
-  }
-}

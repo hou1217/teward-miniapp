@@ -233,7 +233,7 @@ export default {
                     title: '提示',
                     content: '请选择需要分享的商品',
                     cancelColor: '#333333',
-                    confirmColor: '#3B95FA',
+                    confirmColor: '#0659EE',
                     showCancel: false
                 });
                 return;
@@ -244,7 +244,7 @@ export default {
                     title: '提示',
                     content: '您还未设置默认寄件人信息，请设置后再分享。',
                     cancelColor: '#333333',
-                    confirmColor: '#3B95FA',
+                    confirmColor: '#0659EE',
                     success: (res) => {
                         if (res.confirm) {
                             uni.navigateTo({

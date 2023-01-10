@@ -171,7 +171,7 @@ export default {
 			} else {
 				this.$emit('openEface', this.list);
 			}
-            
+
         },
         // 打印机连接记录
         showDeviceList: async function (canShow) {
@@ -239,9 +239,12 @@ export default {
             console.log('原单重打列表', this.list);
             console.log('选中打印列表', this.lists);
             let orderIds = [];
-			
+			let platformId = ''
             if (this.repeat) {
 				orderIds.push(this.list[0].id);
+				if (this.list[0].plateFormId === 'TaoBao') {
+					platformId = this.list[0].plateFormId
+				}
                 // if (this.lists[0].ordertype !== 3) {
                 //     orderIds.push(this.list[0].id);
                 // }
@@ -252,7 +255,14 @@ export default {
 
                 if (isDirectPrint) {
                     orderIds.push(this.lists[directIndex].id);
+					if (this.lists[directIndex].plateFormId === 'TaoBao') {
+						platformId = this.lists[directIndex].plateFormId
+					}
+					// platformId = this.lists[directIndex].plateFormId
                 } else {
+					if (this.lists[0].plateFormId === 'TaoBao') {
+						platformId = this.lists[0].plateFormId
+					}
                     _checked.map((item, i) => {
                         if (item) {
                             orderIds.push(this.lists[i].id);
@@ -276,6 +286,32 @@ export default {
            const privacyList = this.privateList.filter(item => { return item.checked }).map(item => item.value)
 		   console.log('privacyList:', privacyList)
             if (app.globalData.store.getters.userLastPrinter.flag == 0) {
+				let supportFlag = false
+				let name = app.globalData.store.getters.userLastPrinter.name || app.globalData.store.getters.userLastPrinter.deviceLabel
+				app.globalData.supportPrinters.forEach(function (e) {
+				    if (name.indexOf(e) >= 0) {
+				        supportFlag = true;
+				    }
+				});
+				if (!supportFlag) {
+					uni.showModal({
+					    title: '温馨提示',
+					    content: '该打印机不兼容，请连接适配打印机进行打印',
+					    cancelText: '我知道了',
+					    confirmText: '链接帮助',
+					    cancelColor: '#666666',
+					    confirmColor: '#3B95FA',
+					    success: function (res) {
+					        if (res.confirm) {
+					            uni.navigateTo({
+					                url: '/pagesPackage/center/page/connectedHelp/connectedHelp'
+					            });
+					        } else if (res.cancel) {
+					        }
+					    }
+					});
+					return false
+				}
                 const connectedDevices = await new BleUtil().getConnectedBluetoothDevices({
                     services: [app.globalData.store.getters.userLastPrinter.serviceId]
                 });
@@ -292,6 +328,7 @@ export default {
 			if (this.repeat) {
 				param = {
 					orderIds: JSON.stringify(orderIds),
+					platformId: platformId,
 					sheetMode: app.globalData.store.getters.printTemplate ? app.globalData.store.getters.printTemplate.sheetMode : 'PRINT_SHEET',
 					privacyList: JSON.stringify(privacyList),
 					deviceId: app.globalData.store.getters.userLastPrinter.flag == 0 ? null : app.globalData.store.getters.userLastPrinter.deviceId,
@@ -304,6 +341,7 @@ export default {
 				if (isDirectPrint && this.lists[directIndex].billInfo) {
 					param = {
 						orderIds: JSON.stringify(orderIds),
+						platformId: platformId,
 						expressNo: this.lists[directIndex].billInfo.expressNo || 'ZTO',
 						offLineSheetId: this.lists[directIndex].billInfo.companyId,
 						eOrderType: this.lists[directIndex].billInfo.eorderType,
@@ -323,6 +361,7 @@ export default {
 							expressNo: this.list[0].billInfo.expressNo || 'ZTO',
 							offLineSheetId: this.list[0].billInfo.companyId,
 							eOrderType: this.list[0].billInfo.eorderType,
+							platformId: platformId,
 							sheetMode: app.globalData.store.getters.printTemplate ? app.globalData.store.getters.printTemplate.sheetMode : 'PRINT_SHEET',
 							privacyList: JSON.stringify(privacyList),
 							deviceId: app.globalData.store.getters.userLastPrinter.flag == 0 ? null : app.globalData.store.getters.userLastPrinter.deviceId,
@@ -355,7 +394,7 @@ export default {
 							// });
 							// const incrementList = increment.map(item => {
 							// 	return {
-									
+
 							// 	}
 							// })
 							tbSheetInfo = {
@@ -419,6 +458,7 @@ export default {
 						console.log('appreciationList:', appreciationList)
 						param = {
 							orderIds: JSON.stringify(orderIds),
+							platformId: platformId,
 							expressNo: eface.expressCode || eface.expressNo || 'ZTO',
 							sheetMode: app.globalData.store.getters.printTemplate ? app.globalData.store.getters.printTemplate.sheetMode : 'PRINT_SHEET',
 							privacyList: JSON.stringify(privacyList),
@@ -435,13 +475,13 @@ export default {
 							shareId: (eface.shareFrom) ? eface.type === "pu" ? eface.electronicId : eface.id : null,
 							version: '4',
 							shareSheetType: eface.shareFrom || '',
-							takeSiteName: eface.siteName,
-							takeSiteCode: eface.siteCode,
+							takeSiteName: eface.siteName || '',
+							takeSiteCode: eface.siteCode || '',
 							payType: (eface.expressNo === 'SF' || eface.expressNo === 'EMS' || eface.expressNo === 'ZJS') ? eface.selectType ? 3 : 1 : 3
 						}
 					}
 				}
-				
+
 			}
             // let param = {
             //     orderIds: JSON.stringify(orderIds),
@@ -476,7 +516,7 @@ export default {
 				if (!res.status) {
 					uni.showModal({
 						title: '提示',
-						content: res.result,
+						content: res.message,
 						showCancel: false,
 						cancelColor: '#333333',
 						confirmColor: '#3B95FA'
@@ -621,27 +661,78 @@ export default {
 									topayMoney: contents[0].data.order ? contents[0].data.order.topayMoney : ''
                                 };
 								console.log('发送给打印机的参数：', order)
+								let time = 0
+								// if (app.globalData.store.getters.grayMap && app.globalData.store.getters.grayMap.bluePrintFrontFrequenceTime) {
+								// 	time = app.globalData.store.getters.grayMap.bluePrintFrontFrequenceTime
+								// 	console.log('打印间隔：', time)
+								// 	setTimeout(async () => {
+								// 		const ble = new BleUtil();
+								// 		try {
+								// 		    await ble.print(order, isIOS);
+								// 		    printSuccess++;
+								// 		} catch (e) {
+								// 		    console.warn(e);
+								// 		}
+								// 	}, time)
+								// } else {
+								// 	const ble = new BleUtil();
+								// 	try {
+								// 	    await ble.print(order, isIOS);
+								// 	    printSuccess++;
+								// 	} catch (e) {
+								// 	    console.warn(e);
+								// 	}
+								// }
+								if (app.globalData.store.getters.grayMap && app.globalData.store.getters.grayMap.bluePrintFrontFrequenceTime) {
+									time = app.globalData.store.getters.grayMap.bluePrintFrontFrequenceTime
+								}
+								console.log('打印间隔：', time)
                                 if (isIOS) {
                                     const ble = new BleUtil();
 
                                     try {
-                                        await ble.print(order, isIOS);
-                                        printSuccess++;
+										if (!time) {
+											await ble.print(order, isIOS);
+											printSuccess++;
+										} else {
+											setTimeout(async () => {
+												await ble.print(order, isIOS);
+												printSuccess++;
+											}, time)
+										}
+
                                     } catch (e) {
                                         console.warn(e);
                                     }
                                 } else {
-                                    andriodList.push(order);
+
+									try {
+										if (!time) {
+											const ble = new BleUtil();
+											// andriodList.push(order);
+											await ble.print([order], isIOS);
+											printSuccess++;
+										} else {
+											setTimeout(async () => {
+												const ble = new BleUtil();
+												// andriodList.push(order);
+												await ble.print([order], isIOS);
+												printSuccess++;
+											}, time)
+										}
+									} catch (e) {
+									    console.warn(e);
+									}
                                 }
                             }
                         }
                     } //打印安卓订单
 
-                    if (!isIOS && andriodList.length > 0) {
-                        printSuccess = andriodList.length;
-                        const ble = new BleUtil();
-                        ble.print(andriodList, isIOS);
-                    }
+                    // if (!isIOS && andriodList.length > 0) {
+                    //     printSuccess = andriodList.length;
+                    //     const ble = new BleUtil();
+                    //     ble.print(andriodList, isIOS);
+                    // }
 
                     let msg = '打印失败';
                     var errList = printResult.errorList || [];

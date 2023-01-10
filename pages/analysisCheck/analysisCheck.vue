@@ -31,7 +31,7 @@
 
                 <view class="opt">
                     <view class="save" :data-index="index" @tap="onSave">
-                        <icon type="success" size="15" color="#3b95fa" v-if="item.isDefault"></icon>
+                        <icon type="success" size="15" color="#0659EE" v-if="item.isDefault"></icon>
                         <icon type="circle" size="15" v-else></icon>
                         <text>保存到地址簿</text>
                     </view>
@@ -180,7 +180,7 @@ export default {
                     title: '提示',
                     content: '收件人已满10条，添加失败' + (this.after.length - i) + '条',
                     cancelColor: '#333333',
-                    confirmColor: '#3B95FA',
+                    confirmColor: '#0659EE',
                     showCancel: false,
                     success: (res) => {
                         if (res.confirm) {
@@ -438,7 +438,7 @@ export default {
 }
 
 .submit-btn {
-    background: #3b95fa;
+    background: #0659EE;
 }
 
 .disable {
@@ -446,7 +446,7 @@ export default {
 }
 
 .selected {
-    border: 1px solid #3b95fa;
+    border: 1px solid #0659EE;
 }
 
 .error {

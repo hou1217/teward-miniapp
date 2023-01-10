@@ -1,0 +1,76 @@
+.container {
+  width: 100%;
+  min-height: 100%;
+  position: relative;
+  .order_submit {
+    background: #fff;
+    width: 710rpx;
+    margin: 0 auto;
+    border-radius: 24rpx;
+    box-sizing: border-box;
+    padding: 16rpx 20rpx 32rpx;
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    .success-img{
+      width: 218rpx;
+      height: 210rpx;
+    }
+    .submitSuccessText{
+      height: 48rpx;
+      font-size: 32rpx;
+      font-family: PingFangSC-Medium, PingFang SC;
+      font-weight: 500;
+      color: #333333;
+      line-height: 48rpx;
+      text-align: center;
+    }
+    .submitSuccessPrompt{
+      height: 38rpx;
+      font-size: 28rpx;
+      font-family: PingFangSC-Regular, PingFang SC;
+      font-weight: 400;
+      color: #666666;
+      line-height: 38rpx;
+      margin-top: 8rpx;
+      text-align: center;
+    }
+    .btn-list{
+      margin-top: 32rpx;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      .again{
+        width: 280rpx;
+        height: 88rpx;
+        background: #FFFFFF;
+        border-radius: 44rpx;
+        border: 2rpx solid #0659EE;
+        font-size: 32rpx;
+        font-family: PingFangSC-Regular, PingFang SC;
+        font-weight: 400;
+        color: #0659EE;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+      }
+      .myOrder{
+        width: 280rpx;
+        height: 88rpx;
+        background: #0659EE;
+        border-radius: 44rpx;
+        font-size: 32rpx;
+        font-family: PingFangSC-Medium, PingFang SC;
+        font-weight: 500;
+        color: #FFFFFF;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        margin-left: 30rpx;
+      }
+    }
+  }
+}
+
+
+

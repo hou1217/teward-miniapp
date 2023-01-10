@@ -153,7 +153,7 @@ export default {
                     cancelText: '取消',
                     confirmText: '查看详情',
                     cancelColor: '#333333',
-                    confirmColor: '#3B95FA',
+                    confirmColor: '#0659EE',
                     success: function (res) {
                         if (res.confirm) {
                             const supplierItem = JSON.stringify({
@@ -316,7 +316,7 @@ export default {
 .invitationAgentBtn {
     height: 88rpx;
     font-size: 32rpx;
-    background: #3b95fa;
+    background: #0659EE;
     color: #fff;
     line-height: 88rpx;
 }
@@ -332,7 +332,7 @@ export default {
 }
 
 .borderStyle {
-    border: 2rpx solid #3b95fa;
+    border: 2rpx solid #0659EE;
 }
 
 .greyColor {

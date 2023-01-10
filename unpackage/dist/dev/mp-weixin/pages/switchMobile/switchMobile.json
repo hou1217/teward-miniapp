@@ -1,7 +1,0 @@
-{
-  "enablePullDownRefresh": false,
-  "navigationBarTitleText": "更换手机号",
-  "usingComponents": {
-    "i-account": "/components/account/index"
-  }
-}

@@ -72,7 +72,7 @@
 						<view class="account-bottom">
 							<view class="account-bottom-left">共享自“{{ item.shareNickName }}”的电子面单</view>
 							<view class="account-bottom-right">
-								<button v-if="item.sheetType === 1" class="account-btn" type="default" plain="true" @tap.stop.prevent="deleteAccount(item, true)">删除</button>
+								<button v-if="item.sheetType === 1" class="account-btn" type="default" plain="true" @tap.stop.prevent="deleteAccount(item, true)">解绑</button>
 							</view>
 						</view>
                     </view>
@@ -128,8 +128,8 @@
                         <view class="account-bottom">
 							<view class="account-bottom-left"></view>
 							<view class="account-bottom-right">
-								<button class="account-btn" type="default" plain="true" @tap.stop.prevent="deleteAccount(item, false)">删除</button>
-								<button class="account-btn" type="default" plain="true" @tap.stop.prevent="toAccountManagement(item)">共享管理({{item.countShartUser}})</button>
+								<button class="account-btn" type="default" plain="true" @tap.stop.prevent="deleteAccount(item, false)">解绑</button>
+								<button class="account-btn" v-if="item.expressCode==='ZTO' || (item.countShartUser > 0 && item.expressCode!=='ZTO')" type="default" plain="true" @tap.stop.prevent="toAccountManagement(item)">共享管理({{item.countShartUser}})</button>
 							</view>
                         </view>
                     </view>
@@ -280,7 +280,8 @@ export default {
 
             faceAccount: {},
             authVisible: false,
-			platformElectronicList: []
+			platformElectronicList: [],
+			source: ''
         };
     },
     /**
@@ -296,14 +297,14 @@ export default {
                 from: options.from
             });
         }
-
+		this.source = options.source || ''
         console.log(options);
 
         if (!app.globalData.store.getters.mobile || !app.globalData.store.getters.userInfo) {
             return;
         }
 
-        this.getProtocolSatffElectronicInfo();
+        // this.getProtocolSatffElectronicInfo();
         // this.queryShareAccount();
     },
     /**
@@ -355,25 +356,25 @@ export default {
             });
         },
 
-        // 删除电子面单账号
+        // 解绑电子面单账号
         deleteAccount: function (item, isShare) {
             const that = this;
             // const item = e.currentTarget.dataset.item;
             // const isShare = e.currentTarget.dataset.share;
-            let str = '确定删除电子面单账号信息吗？';
+            let str = '确定解绑电子面单账号信息吗？';
 
             if (isShare) {
-                str = `确认删除该共享账号？删除后，\r\n您将无法使用共享账号`;
+                str = `确认解绑该共享账号？解绑后，\r\n您将无法使用共享账号`;
             } else {
-                str = `确认删除账号网点账号信息？删除\r\n后，他人将无法使用共享账号`;
+                str = `确认解绑账号网点账号信息？解绑\r\n后，他人将无法使用共享账号`;
             }
 
             uni.showModal({
                 title: '温馨提示',
                 content: str,
-                confirmText: '删除',
+                confirmText: '解绑',
                 cancelColor: '#333333',
-                confirmColor: '#3B95FA',
+                confirmColor: '#0659EE',
 
                 success(res) {
                     if (res.confirm) {
@@ -385,7 +386,7 @@ export default {
                             }).then((res) => {
                                 if (res.status) {
                                     uni.showToast({
-                                        title: '删除成功！',
+                                        title: '解绑成功！',
                                         icon: 'none',
                                         mask: true
                                     });
@@ -407,7 +408,7 @@ export default {
                                 }).then((res) => {
                                     if (res.status) {
                                         uni.showToast({
-                                            title: '删除成功！',
+                                            title: '解绑成功！',
                                             icon: 'none',
                                             mask: true
                                         });
@@ -428,7 +429,7 @@ export default {
                                 }).then((res) => {
                                     if (res.status) {
                                         uni.showToast({
-                                            title: '删除成功！',
+                                            title: '解绑成功！',
                                             icon: 'none',
                                             mask: true
                                         });
@@ -523,7 +524,9 @@ export default {
         getProtocolSatffElectronicInfo: function () {
             let that = this;
 			
-                queryElectronicMini({}).then(function (data) {
+                queryElectronicMini({
+					callChannel: 'miniApp'
+				}).then(function (data) {
                     if (data.status) {
                         let agreementCourierCount = 0;
                         const agreementCourierList = [];
@@ -537,7 +540,7 @@ export default {
 									shareAccountCount += 1;
 									shareAccountList.push(item)
 								} else {
-									if (item.electronicType === 0) {
+									if (item.electronicType === 0 || item.electronicType === 4) {
 									    agreementCourierCount += 1;
 									    agreementCourierList.push(item);
 									}
@@ -613,7 +616,7 @@ export default {
             let efaceList = '';
             // this.handleAccountPopup();
             uni.navigateTo({
-                url: '../eFace/eFace?eList=' + efaceList
+                url: '../eFace/eFace?eList=' + efaceList + '&source=' + this.source
             });
         },
 
@@ -638,7 +641,7 @@ export default {
                 content: '请扫描中通快递员的专属二维码，提交合作申请',
                 confirmText: '去扫描',
                 cancelColor: '#333333',
-                confirmColor: '#3B95FA',
+                confirmColor: '#0659EE',
                 success: (res) => {
                     if (res.confirm) {
                         uni.scanCode({
@@ -686,7 +689,7 @@ export default {
                                         cancelText: '暂不登录',
                                         confirmText: '立即登录',
                                         cancelColor: '#333333',
-                                        confirmColor: '#3B95FA',
+                                        confirmColor: '#0659EE',
                                         success: function (res) {
                                             uni.hideLoading();
 
@@ -777,7 +780,7 @@ export default {
                     );
                     app.globalData.query = {};
                     uni.navigateTo({
-                        url: `/pagesPackage/applyAgreement/applyAgreement?staffCode=${staffCode}`
+                        url: `/pagesPackage/applyAgreement/applyAgreement?staffCode=${staffCode}&source=${this.source}`
                     });
                 }
             });
@@ -831,12 +834,12 @@ export default {
 			height: 80rpx;
 			font-size: 34rpx;
 			font-weight: 400;
-			color: #3B95FA;
+			color: #0659EE;
 			padding: 0;
 			margin: 0;
 			line-height: 74rpx;
 			border-radius: 8rpx;
-			border: 1rpx solid #3B95FA;
+			border: 1rpx solid #0659EE;
 		}
 		.eface-btn {
 			width: 335rpx;

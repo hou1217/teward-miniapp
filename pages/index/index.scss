@@ -1,0 +1,520 @@
+.send-home {
+  width: 100%;
+  height: 100%;
+}
+.fliter-gray {
+filter: grayscale(100%);
+filter: gray;
+}
+.activityPop {
+	position: relative;
+	.activityClosePopup {
+		position: absolute;
+		top: 0;
+		right: 0;
+	}
+	.activity-area {
+		text-align: center;
+	}
+	.activity-image {
+		width: 600rpx;
+		height: 600rpx;
+		
+	}
+	.join-image {
+		width: 419rpx;
+		height: 115rpx;
+		position: relative;
+		top: -30rpx;
+	}
+}
+.home-wrap {
+  position: fixed;
+  width: 100%;
+  overflow-y: scroll;
+  .home-bg {
+    position: absolute;
+    width: 100%;
+    height: 417rpx;
+    background-size: 100% auto;
+    background-repeat: no-repeat;
+
+    &.animation {
+      animation: fade-in 1s linear;
+    }
+  }
+  .home-head{
+    position: relative;
+    width: 750rpx;
+    height: 417rpx;
+    margin: 0 auto;
+
+    .rowBetweenAlignCenter {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .rowStartAlignCenter {
+      display: flex;
+      justify-content: flex-start;
+      align-items: center;
+    }
+    .queryOrderNum {
+      width: 100%;
+      padding-top: 20rpx;
+      .radiusContainer {
+        width: 710rpx;
+        height: 68rpx;
+        box-sizing: border-box;
+        flex-grow: 1;
+        color: #B3B3B3;
+        font-size: 28rpx;
+        background: #F7F7F7;
+        border-radius: 36px;
+        margin: 0 auto;
+        padding: 0rpx 26rpx 0 24rpx;
+      }
+
+      .rowStartAlignCenter text {
+        font-size: 28rpx;
+      }
+      .expressCodeSearchInput {
+        flex-grow: 1;
+      }
+      .searchImage {
+        width: 32rpx;
+        height: 32rpx;
+      }
+      .tipText {
+        font-size: 28rpx;
+        margin-left: 20rpx;
+      }
+
+      .flexCenter {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+      }
+
+      .scanImage {
+        width: 32rpx;
+        height: 32rpx;
+      }
+
+    }
+
+    .bluetoothContainer {
+      color: #0659EE;
+      font-size: 26rpx;
+      padding: 0 20rpx 0 24rpx;
+      width: 710rpx;
+      height: 77rpx;
+      box-sizing: border-box;
+      background: #DEEEFF;
+      border-radius: 24rpx 24rpx 0 0;
+      margin: 0 auto;
+      margin-top: 24rpx;
+    }
+
+    .bluetoothInfoContainer {
+      position: relative;
+      width: 370rpx;
+      height: 100%;
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+    }
+    .lanya {
+      width: 20rpx;
+      height: 26rpx;
+    }
+    .bluetoothInfoName {
+      max-width: 210rpx;
+      overflow: hidden;
+      white-space: nowrap;
+      text-overflow: ellipsis;
+      font-size: 26rpx;
+      color: #01112E;
+    }
+    .rowEndAlignCenter {
+      flex: 1;
+      height: 100%;
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+    }
+    .lianJieed{
+      font-size: 26rpx;
+      color: #0659EE;
+      margin: 0 5rpx;
+    }
+    .unLianJie{
+      width: 68rpx;
+      height: 32rpx;
+      box-sizing: border-box;
+      background: #DEEAFF;
+      border-radius: 8rpx;
+      border: 1px solid #0659EE;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    .deviceManager {
+    }
+
+    .deviceManager text {
+      font-size: 28rpx;
+      color: #4a4a4a;
+    }
+    .arrowIcon {
+      // margin-left: 8rpx;
+      width: 36rpx;
+      height: 36rpx;
+    }
+
+  }
+  .funcItemsContainer {
+    margin-top: -16rpx;
+    margin-left: 20rpx;
+    margin-right: 20rpx;
+    border-radius: 24rpx;
+    position: relative;
+    .swiper {
+      height: 178rpx;
+      width: 100%;
+      border-radius: 24rpx;
+    }
+    .bannerImage {
+      height: 178rpx;
+      width: 100%;
+      border-radius: 24rpx;
+    }
+
+    .dots {
+      position: absolute;
+      right: 0;
+      left: 0;
+      bottom: 10rpx;
+      text-align: center;
+    }
+  
+    .dot {
+      display: inline-block;
+      margin: 0 7rpx;
+      width: 10rpx;
+      height: 10rpx;
+      background: rgba(255, 255, 255, 0.5);
+      border-radius: 100%;
+  
+      &-active {
+        width: 20rpx;
+        background: white;
+        border-radius: 6rpx;
+      }
+    }
+  }
+
+  .excusive{
+    width: 710rpx;
+    height: auto;
+    padding: 28rpx 0;
+    margin: 0 auto;
+    margin-top: 20rpx;
+    background: #FFFFFF;
+    border-radius: 24px;
+    .excusive-title{
+      padding-left: 28rpx;
+      height: 34rpx;
+      font-size: 30rpx;
+      font-family: PingFangSC-Semibold, PingFang SC;
+      font-weight: 600;
+      color: #01112E;
+      line-height: 34rpx;
+    }
+    .excusive-list{
+      height: auto;
+      margin: 0 28rpx;
+      margin-top: 4rpx;
+      display: flex;
+      flex-direction: row;
+      flex-wrap: wrap;
+      .item{
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        margin-top: 20rpx;
+        width: 120rpx;
+        height: 110rpx;
+        &:not(:nth-child(4n+1)){
+          margin-left: 58rpx;
+        }
+
+        .item-img{
+          width: 64rpx;
+          height: 64rpx;
+        }
+        .item-title{
+          margin-top: 12rpx;
+          height: 33rpx;
+          font-size: 24rpx;
+          font-family: PingFangSC-Regular, PingFang SC;
+          font-weight: 400;
+          color: #333333;
+          line-height: 33rpx;
+        }
+      }
+
+    }
+  }
+  .empty{
+    height: 111rpx;
+  }
+}
+
+
+.official-account-wrap {
+  position: fixed;
+  left: 0;
+  bottom: 20rpx;
+  width: 100%;
+}
+
+
+.wrapper {
+  width: 100%;
+}
+
+.paddingAll20 {
+  padding: 20rpx 20rpx;
+}
+
+.bottomContainer {
+  background-color: #f5f5f5;
+}
+
+.noticeContainer {
+  background-color: #fff;
+  color: #4a4a4a;
+  font-size: 24rpx;
+  padding: 16rpx 20rpx;
+}
+
+
+.radiusItem {
+  color: #fff;
+  box-sizing: border-box;
+  height: 172rpx;
+
+  padding-left: 20rpx;
+  padding-top: 36rpx;
+
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+
+  position: relative;
+}
+
+.leftRadiusItem {
+  flex-grow: 2;
+  border-radius: 10rpx;
+}
+
+
+.radiusItemHead,
+.radiusItemDesc {
+  z-index: 1;
+}
+
+.rightRadiusItem {
+  flex-grow: 1;
+  margin-left: 10rpx;
+  border-radius: 8rpx;
+}
+
+.radiusItemHead {
+  font-size: 32rpx;
+  font-weight: bold;
+}
+
+.radiusItemDesc {
+  font-size: 24rpx;
+}
+
+
+
+.noticeImage {
+  width: 32rpx;
+  height: 32rpx;
+}
+
+.noticeMessageContainer {
+  margin-left: 20rpx;
+
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+
+  width: 580rpx;
+
+  color: #4a4a4a;
+}
+
+.closeItem {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20rpx 20rpx;
+}
+
+.closeImage {
+  width: 20rpx;
+  height: 20rpx;
+}
+
+.popup {
+  background: rgba(0, 0, 0, 0) !important;
+}
+
+.guideVisible {
+  width: 100%;
+  position: relative;
+  padding-top: 80rpx;
+  text-align: center;
+  overflow: hidden;
+}
+.stop-image {
+  height: 400rpx !important;
+}
+.guideVisible image {
+  width: 710rpx;
+  height: 262rpx;
+}
+
+.guideVisible .prompt {
+  font-size: 30rpx;
+  color: #fff;
+  width: 100%;
+  text-align: center;
+  margin: 24rpx 0;
+}
+
+.submitBtn {
+  width: 220rpx;
+  height: 66rpx;
+  font-size: 30rpx;
+  line-height: 66rpx;
+  background: transparent;
+  border-radius: 34rpx;
+  border: 2rpx solid #fff;
+  color: #fff;
+}
+
+.PrinterTotol {
+  width: 100%;
+  background-color: #fff;
+  position: relative;
+  padding-top: 80rpx;
+  text-align: center;
+  overflow: hidden;
+}
+
+.closePopup {
+  position: absolute;
+  right: 20rpx;
+  top: 20rpx;
+  font-size: 60rpx;
+  padding: 0 25rpx;
+  color: #ccc;
+}
+
+.authText {
+  font-size: 36rpx;
+  color: #333333;
+  margin: 30rpx 0;
+}
+
+.authWxLogin {
+  width: 630rpx;
+  height: 88rpx;
+  line-height: 88rpx;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 32rpx;
+  background: #00bd64;
+  color: #fff;
+  margin: 50rpx auto;
+}
+
+.wxIco {
+  width: 45rpx;
+  height: 45rpx;
+  margin-right: 20rpx;
+}
+
+.official-account-wrap {
+  position: fixed;
+  left: 0;
+  bottom: 20rpx;
+  width: 100%;
+}
+
+.login-wrap {
+  position: fixed;
+  left: 0;
+  bottom: 20rpx;
+  width: 100%;
+}
+
+@keyframes fade-in {
+  0% {
+    opacity: 0;
+  }
+
+  100% {
+    opacity: 1;
+  }
+}
+
+
+
+
+
+.qrcodePop {
+  position: relative;
+  padding-top: 60rpx;
+  padding-left: 30rpx;
+  padding-right: 30rpx;
+  border-radius: 20rpx;
+  text-align: center;
+
+  .qrcode-area {
+    padding: 50rpx 134rpx;
+    background: linear-gradient(180deg, #ffffff 0%, #d2f0fe 100%);
+    border-radius: 16rpx;
+  }
+
+  .qrcodeText {
+    font-size: 32rpx;
+    padding-bottom: 24rpx;
+    font-weight: 500;
+  }
+
+  .qrcodeClosePopup {
+    position: absolute;
+    right: 30rpx;
+    top: -10rpx;
+    font-size: 50rpx;
+    color: #ccc;
+  }
+
+  .qrcode-image {
+    width: 400rpx;
+    height: 400rpx;
+  }
+}
+
+.popup {
+  background: rgba(0, 0, 0, 0) !important;
+}

@@ -199,7 +199,7 @@ export default {
     left: 0;
     top: 0;
     bottom: 0;
-    z-index: 99;
+    z-index: 1000;
 }
 
 .custom-picker .gray {
@@ -249,6 +249,6 @@ export default {
     line-height: 90rpx;
     text-align: center;
     color: #fff;
-    background: #3b95fa;
+    background: #0659EE;
 }
 </style>

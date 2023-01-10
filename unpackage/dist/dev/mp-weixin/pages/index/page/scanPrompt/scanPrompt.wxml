@@ -1,1 +1,0 @@
-<view class="scanPrompt"><view class="title">扫码说明</view><view class="scanPromptCon">1.扫（寄件码）的二维码，跳转到下单页面</view><view class="scanPromptCon">2.运单条形码，查询对应的包裹物流详情（仅支持中通快递）</view><view class="scanPromptCon">3.打印机二维码，扫码添加打印机</view><view class="scanPromptCon">4.扫码快递员，跳转到协议快递员申请</view><view class="scanPromptCon">5.共享面单账号和协议快递员的二维码</view></view>

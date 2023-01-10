@@ -336,7 +336,7 @@ export default {
                         showCancel: false,
                         cancelText: '确定',
                         cancelColor: '#333333',
-                        confirmColor: '#3B95FA'
+                        confirmColor: '#0659EE'
                     });
                 }
 

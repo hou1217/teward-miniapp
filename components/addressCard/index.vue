@@ -3,7 +3,7 @@
         <view class="content">
             <view class="address" :style="logoText === '收' ? '	background-color: #FEFAF3;' : ''">
                 <view class="logo">
-					<image class="logo-image" :src="logoText === '寄' ? '/pagesPackage/static/image/newOrder/ji@2x.png' : '/pagesPackage/static/image/newOrder/shou@2x.png'"></image>
+					<image class="logo-image" :src="logoText === '寄' ? 'https://fscdn.zto.com/fs21/M03/A8/99/CgRRhGL58Y-AeyZ9AAAH96hsSzQ333.png' : '/pagesPackage/static/image/newOrder/shou@2x.png'"></image>
 				</view>
                 <view class="info" @tap.stop.prevent="onClickAddress">
                     <view class="name ellipsis-1">
@@ -173,7 +173,7 @@
 					                </view>
 					                <view class="cod-tip">
 					                    <view class="tip-message">代收货款服务（最高支持1万）</view>
-					                    <view class="tip-message" v-if="showCodHelpTips" style="color: #3b95fa">
+					                    <view class="tip-message" v-if="showCodHelpTips" style="color: #0659EE">
 					                        <image class="icon" src="/static/images/cod_question.png" @tap.stop.prevent="codHelp" />
 					                        请确保已在网点开通此服务
 					                    </view>
@@ -745,7 +745,7 @@ view {
 			width: 50%;
 			font-size: 34rpx;
 			font-weight: 500;
-			color: #3b95fa;
+			color: #0659EE;
 			text-align: center;
 			padding: 30rpx 0;
 		}
@@ -794,10 +794,10 @@ view {
 }
 .content {
     width: 710rpx;
-    border-radius: 16rpx;
+    border-radius: 24rpx;
     background: #fff;
     /* box-shadow: 0 2rpx 10px rgba(0, 0, 0, 0.1); */
-    border: 1rpx solid rgba(0, 0, 0, 0.1);
+    // border: 1rpx solid rgba(0, 0, 0, 0.1);
 }
 
 .address {
@@ -808,8 +808,7 @@ view {
 }
 
 .logo {
-    border-radius: 50%;
-    margin: 0 30rpx;
+    margin: 0 28rpx;
     color: #fff;
     font-size: 22rpx;
     display: flex;
@@ -877,7 +876,7 @@ view {
 }
 
 .opt {
-    color: #3b95fa;
+    color: #333333;
     font-size: 24rpx;
     width: 130rpx;
     height: 100%;
@@ -1073,10 +1072,10 @@ view {
     height: 66rpx;
     line-height: 66rpx;
     text-align: center;
-    border: 2rpx solid #3B95FA;
+    border: 2rpx solid #0659EE;
     background-color: #EEF6FF;
     border-radius: 32rpx;
-    color: #3B95FA;
+    color: #0659EE;
     font-size: 26rpx;
     margin-bottom: 20rpx;
     margin-right: 20rpx;
@@ -1096,7 +1095,7 @@ view {
 .confirm {
     height: 80rpx;
     line-height: 80rpx;
-    background-color: #3b95fa;
+    background-color: #0659EE;
     border-radius: 8rpx;
     color: #fff;
     font-size: 34rpx;

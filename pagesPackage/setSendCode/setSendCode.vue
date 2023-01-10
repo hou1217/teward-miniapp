@@ -2,36 +2,65 @@
     <block>
         <!-- pages/deployFunctions/queryOrderNum.wxml -->
         <view class="container">
+					<view class="imgboxwrap">
             <view class="imgBox">
-                <text class="codeTitle">他人扫此二维码，可以下单提交给你</text>
-                <image :src="codeImg" class="dimensionCode"></image>
-                <view class="setPersionMes" @tap="setSendPersonMes">
-                    {{
-                        detailAddress
-                            ? '寄件信息: ' + sendAddressMes.name + ' ' + sendAddressMes.province + sendAddressMes.city + sendAddressMes.district
-                            : '设置寄件人信息生成二维码'
-                    }}
-                </view>
+							<view class="headertopwrap">
+									<view class="codeTitle">他人扫此二维码，可以下单提交给你</view>
+									<view class="sendCodeimg">
+										<image :src="codeImg" class="dimensionCode"></image>
+									</view>
+									<view class="sendAdresswrap">
+										<view class="sendtext">寄</view>
+										<view class="setPersionMes" @tap="setSendPersonMes">
+											<text>{{
+														detailAddress
+																? '寄件信息: ' + sendAddressMes.name + ' ' + sendAddressMes.province + sendAddressMes.city + sendAddressMes.district
+																: '设置寄件人信息生成二维码'
+												}}</text>
+												<text class="editicon"></text>
+
+										</view>
+									</view>
+								</view>
+								<view class="diviceLine"></view>
+								<view class="codeSendStatewrap">
+									<view class="codeSendState">
+										<text class="ststetext">寄件码状态</text>
+										<view class="switchstate">
+											<view class="blank" @tap="asyncChangeState"></view>
+											<text class="statetext" :class="{'stateactive':codeSendState}">{{codeSendState?'接单中':'暂停接单'}}</text>
+											<switch class="switchclass" :checked="codeSendState" color="#0659EE" disabled></switch>
+										</view>
+									</view>
+								</view>
             </view>
-            <view class="btnBox">
+						<view class="bottomwraps"></view>
+					</view>
+						<switch checked style="opacity: 0;zoom: 0.5;"/>
+						<view class="useHelp" @tap="toUseHelp">
+						    <text class="helpText">寄件码使用帮助</text>
+								<text class="ico"></text>
+						</view>
+            <view class="btnBox" :class="isHightScreen?'fixbtoom':''">
                 <button class="btn saveImage" @tap="saveImage">保存图片</button>
-				
+
                 <button class="btn shareDimensionCode" v-if="wxUer" open-type="share">分享寄件码</button>
 				<button class="btn shareDimensionCode" v-else @click="getShareUserInfo">分享寄件码</button>
             </view>
-            <view class="useHelp" @tap="toUseHelp">
-                <view class="ico">?</view>
-                <text class="helpText">寄件码使用帮助</text>
-            </view>
+
         </view>
 
         <canvasdrawer :painting="painting" @getImage="eventGetImage" />
+       <!-- <view style="position: fixed;top: 60rpx;left: 0;z-index: 999;width: 100%;display: flex;">
+            <input type="text" style="border: 2rpx solid blue;background: #f7b2e5;width: 80%;" v-model="shareCode"><text style="margin-left: 20rpx;" @tap="goRealName()">GO</text>
+        </view> -->
+
     </block>
 </template>
 
 <script>
 import canvasdrawer from '@/components/canvasdrawer/canvasdrawer';
-import { getSendingCodeByUser, generateSendingCode, base64src, getSendingCodeInfo, setBuriedPoint } from '../../utils/service';
+import { getSendingCodeByUser, generateSendingCode, base64src, getSendingCodeForSet, setBuriedPoint, sendCodeStatus } from '../../utils/service';
 const app = getApp();
 const helpUrl =
     'https://mp.weixin.qq.com/s?__biz=MzI4NTkzODEzMQ==&mid=2247484056&idx=2&sn=1b170ca2b9e7298ea0a9dcaf7b88398b&chksm=ebe5da24dc9253325ab774f0fd26f240c33ea030da107b928da5e3b4536f72a9fe7c2f8bc0f4&token=274227264&lang=zh_CN#rd';
@@ -58,18 +87,30 @@ export default {
                 name: null,
                 phone: null
             },
-			wxUer: null
+			      wxUer: null,
+						codeSendState: true,
+						isHightScreen: false,
+                        shareCode: ''
         };
     },
     /**
      * 生命周期函数--监听页面加载
      */
     onLoad: function (options) {
+			  this.wxUer = uni.getStorageSync('shareUserInfo')
         this.getSendingCodeByUser();
         let params = {
             eventId: '45003'
         };
         setBuriedPoint(params);
+
+				uni.getSystemInfo({
+					success: (res) => {
+						if(res.windowHeight > 650) {
+							this.isHightScreen = true
+						}
+					}
+				})
     },
     /**
      * 生命周期函数--监听页面显示
@@ -89,13 +130,13 @@ export default {
 		}
         if (!firstSetSendCode) {
             uni.showModal({
-                title: '提示',
+                title: '',
                 content: '暂未设置寄件信息，他人扫码后可以自己填写寄件信息',
                 showCancel: true,
                 cancelText: '暂不设置',
                 cancelColor: '#666666',
                 confirmText: '立即设置',
-                confirmColor: '#333333',
+                confirmColor: '#0659ee',
 
                 success(res) {
                     uni.setStorage({
@@ -132,11 +173,47 @@ export default {
     onShareAppMessage() {
         return {
             title: `${this.wxUer.nickName} 邀请您下单`,
-            imageUrl: this.cardImageUrl,
+            imageUrl: 'https://fscdn.zto.com/fs8/M00/E9/0D/CgRfYWOYEpCAc-fUAAU0wXdjtMU108.png',
             path: `/pages/index/index?scene=id:${this.sendCodeId};type:${this.sendCodeType}`
         };
     },
     methods: {
+			// 测试用的
+			// goRealName(){
+			// 	if(!this.shareCode) return
+			// 	uni.navigateTo({
+			// 		url: '/pagesPackage/realNameAuth/realNameAuth?shareCode='+ encodeURIComponent(this.shareCode)
+			// 	})
+			// },
+
+			asyncChangeState() {
+				let that = this
+				uni.showModal({
+					content: that.codeSendState ? '暂停接单后您将无法收到用户下单，确认要暂停吗？' : '确定要开始接单吗？',
+					cancelColor: '#333333',
+					confirmColor: '#0659ee',
+					success: (res) => {
+						if (res.confirm) {
+							that.updateCodeStatus()
+						}
+					}
+				})
+			},
+		// 修改寄件码的状态
+		async updateCodeStatus(){
+			const that = this
+			const state = this.codeSendState ? '0' : '1'
+			const encryptId = this.sendCodeId
+			const { status } = await sendCodeStatus({status:state,encryptId})
+			if(status){
+				this.codeSendState = !this.codeSendState
+				uni.showToast({
+				    title: that.codeSendState ? '已打开' : '已关闭',
+				    icon: 'none',
+				    mask: true
+				})
+			}
+		},
 		getShareUserInfo() {
 			uni.getUserProfile({
 				desc: '获取用户昵称和头像', // 声明获取用户个人信息后的用途，后续会展示在弹窗中，请谨慎填写
@@ -186,25 +263,34 @@ export default {
             uni.showLoading();
             base64src(this.codeImg, (filePath) => {
                 let obj = {
-                    width: 630,
-                    height: 800,
+                    width: 750,
+                    height: 1000,
                     views: [
                         {
                             type: 'image',
-                            url: '/static/pages/images/custom/orderBg.png',
+                            url: 'https://fscdn.zto.com/fs21/M03/7E/7D/CgRRhWOYFxeALCJIAAUGoXQpyhg300.png',
                             top: 0,
                             left: 0,
-                            width: 630,
-                            height: 800
+                            width: 750,
+                            height: 1000
                         },
                         {
                             type: 'image',
                             url: filePath,
-                            top: 250,
-                            left: 75,
-                            width: 480,
-                            height: 480
-                        }
+                            top: 330,
+                            left: 95,
+                            width: 560,
+                            height: 560
+                        },
+												{
+												  type: 'text',
+												  content: '扫描二维码，即可提交订单给邀请人',
+												  fontSize: 28,
+												  color: '#333333',
+												  textAlign: 'left',
+												  top: 916,
+												  left: 151
+												},
                     ]
                 };
                 that.setData({
@@ -350,7 +436,7 @@ export default {
             uni.hideLoading();
 
             if (sendCodeId && sendCodeId !== 'null' && sendCodeId !== 'undefined') {
-                this.getSendingCodeInfo(sendCodeId);
+                this.getSendingCodeForSet(sendCodeId);
             }
         },
 
@@ -358,18 +444,16 @@ export default {
          * 获取寄件码信息
          * @param sendCodeId
          */
-        getSendingCodeInfo(sendCodeId) {
-            getSendingCodeInfo({
-                request: JSON.stringify({
-                    encryptId: `${sendCodeId}`
-                })
+        getSendingCodeForSet(sendCodeId) {
+            getSendingCodeForSet({
+                 encryptId: `${sendCodeId}`
             })
                 .then((res) => {
                     console.log(res);
 
                     if (res.status) {
                         if (res.result) {
-                            const { sendProv, sendCity, sendCountry, sendAddress, sendName, sendMobile } = { ...res.result };
+                            const { sendProv, sendCity, sendCountry, sendAddress, sendName, sendMobile, status } = { ...res.result };
 
                             if (sendAddress) {
                                 this.setData({
@@ -384,6 +468,7 @@ export default {
                                     detailAddress: `${sendProv}${sendCity}${sendCountry}${sendAddress}`
                                 });
                             }
+														this.codeSendState = status === 1 ? true: false
                         }
                     } else {
                         uni.showToast({
@@ -437,48 +522,159 @@ export default {
 <style>
 /* pages/deployFunctions/queryOrderNum.wxss */
 
+page{
+	width: 100%;
+	background: linear-gradient(#00A2FE 10%, #29DEDF 100%) no-repeat;
+	background-size: 100% 100%;
+	background-attachment: fixed;
+}
 /*@import "../../style/guide.css";*/
-
 .container {
-    color: black;
-    width: 630rpx;
-    margin: 0 auto;
+	width: 100%;
+	padding: 60rpx 30rpx 30rpx;
+	box-sizing: border-box;
+}
+.imgboxwrap{
+	position: relative;
+}
+.headertopwrap{
+	width: 100%;
+	background: #ffffff;
+	border-radius: 20rpx 20rpx 0 0;
+	padding: 32rpx 0 16rpx;
 }
 .imgBox {
-    width: 100%;
-    display: flex;
-    justify-content: center;
-    flex-direction: column;
-    align-items: center;
-    background-color: #ffffff;
-    border-radius: 20rpx;
-    margin-top: 40rpx;
+	position: relative;
+	width: 100%;
+	box-sizing: border-box;
+	z-index: 2;
 }
 .codeTitle {
-    font-size: 24rpx;
-    margin: 84rpx 0px 30rpx;
-    color: #999999;
+	width: 626rpx;
+	line-height: 42rpx;
+	font-size: 30rpx;
+	color: #333333;
+	margin: 0 auto 24rpx;
+}
+.sendCodeimg{
+	width: 626rpx;
+	height: 642rpx;
+	text-align: center;
+	padding-top: 71rpx;
+	background: url('https://fscdn.zto.com/fs21/M01/7D/62/CgRRhGOHFGCAPhwXAAORDiigDi4180.png') no-repeat;
+	background-size: 100% 100%;
+	margin: 0 auto;
+	box-sizing: border-box;
 }
 .dimensionCode {
-    width: 480rpx;
-    height: 480rpx;
-    background-color: #ffffff;
+	width: 504rpx;
+	height: 500rpx;
+	background-color: #ffffff;
+	margin: 0 auto;
+}
+.sendAdresswrap{
+	display: flex;
+	justify-content: flex-start;
+	align-items: center;
+	width: 626rpx;
+	margin: 0 auto;
+	margin-top: 32rpx;
+}
+.sendtext{
+	width: 40rpx;
+	height: 40rpx;
+	line-height: 40rpx;
+	font-size: 24rpx;
+	background: #0659EE;
+	text-align: center;
+	color: #ffffff;
+	border-radius: 8rpx;
+	margin-right: 5rpx;
 }
 .setPersionMes {
-    width: 630rpx;
-    height: 29rpx;
-    line-height: 29rpx;
-    font-size: 30rpx;
-    color: #3b95fa;
-    margin: 70rpx 0px 69rpx;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
+		width: 580rpx;
+    line-height: 40rpx;
+    font-size: 28rpx;
+    color: #333333;
+    margin: 0 auto;
+    display: flex;
+		flex-wrap: wrap;
+		justify-content: flex-start;
+		align-items: center;
     box-sizing: border-box;
-    padding: 0 20rpx;
-    text-align: center;
-}
 
+}
+.editicon{
+	display: inline-block;
+	width: 32rpx;
+	height: 32rpx;
+	margin-left: 6rpx;
+	margin-top: 4rpx;
+	background: url('https://fscdn.zto.com/fs21/M02/BE/FD/CgRRhWOHQZCAU6J4AAAB3G4Ai5M972.png') no-repeat;
+	background-size: 100% 100%;
+}
+.diviceLine{
+	display: block;
+	width: 100%;
+	height: 48rpx;
+	background-image: url('https://fscdn.zto.com/fs21/M00/1B/04/CgRRhGOW1iSAOIh5AAAICBhsTys050.png');
+	background-size: 100% 100%;
+	background-position: 100% 100%;
+	background-repeat: no-repeat;
+	margin-top: -2rpx;
+	margin-bottom: -2rpx;
+}
+.codeSendStatewrap{
+	width: 100%;
+	background-color: #ffffff;
+	border-radius: 0 0 20rpx 20rpx;
+	padding-top: 16rpx;
+}
+.codeSendState{
+	width: 626rpx;
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	padding-bottom: 36rpx;
+	margin: 0 auto;
+}
+.ststetext{
+	font-size: 28rpx;
+	color: #2F5EB0;
+}
+.switchstate{
+	position: relative;
+	width: 50%;
+	display: flex;
+	justify-content: flex-end;
+	align-items: center;
+}
+.statetext{
+	font-size: 28rpx;
+	font-weight: bold;
+	color: #999999;
+	margin-right: 16rpx;
+}
+.stateactive{
+	color: #0659EE;
+}
+.switchclass{
+	zoom: 0.7;
+}
+.blank{
+	position: absolute;
+	top: 0;
+	left: 0;
+	width: 100%;
+	height: 64rpx;
+	z-index: 2;
+}
+.fixbtoom{
+	position: fixed;
+	bottom: 80rpx;
+	left: 0;
+	z-index: 99;
+}
 .btnBox {
     width: 100%;
     display: flex;
@@ -487,46 +683,63 @@ export default {
     margin-top: 60rpx;
 }
 .btn {
-    width: 302rpx;
+    width: 330rpx;
     height: 88rpx;
-    line-height: 84rpx;
+    line-height: 88rpx;
     font-size: 32rpx;
-    border-radius: 10rpx;
+    border-radius: 44rpx;
+		color: #0659EE;
+		font-weight: bold;
+}
+.btn::after{
+	height: 0;
+	border: 0;
 }
 .saveImage {
-    border: 2rpx solid #3b95fa;
-    color: #3b95fa;
-    background-color: transparent;
+    background-color: #92ECF0;
+		border: 2rpx solid #ffffff;
+		box-sizing: border-box;
 }
 .shareDimensionCode {
-    background-color: #3b95fa;
-    color: #ffffff;
+    background-color: #ffffff;
+
 }
 
 .useHelp {
-    margin: 130rpx 0 61rpx;
     display: flex;
-    justify-content: center;
+    justify-content: flex-start;
     align-items: center;
 }
 .helpText {
-    font-size: 24rpx;
-    color: #999999;
+    font-size: 32rpx;
+    color: #ffffff;
 }
 .useHelp .ico {
-    width: 24rpx;
-    height: 24rpx;
-    font-size: 22rpx;
-    line-height: 26rpx;
-    text-align: center;
-    border: 1rpx solid #999999;
-    border-radius: 50%;
-    color: #999999;
+	  display: inline-block;
+    width: 36rpx;
+    height: 36rpx;
     margin-right: 10rpx;
+		background: url('https://fscdn.zto.com/fs8/M05/B5/79/CgRUnWOHQZCAEXaZAAAA7fRG1iI476.png') no-repeat;
+		background-size: 100% 100%;
 }
 
 .canvas-code {
     position: absolute;
     top: -10000rpx;
+}
+.bottomwraps{
+	position: absolute;
+	bottom: -16rpx;
+	left: 0;
+	width: 100%;
+	height: 136rpx;
+	background: url('https://fscdn.zto.com/fs8/M01/00/7F/CgRRcWOWq-eACg_LAAA6UFQxUHs182.png') no-repeat;
+	background-size: 100% 100%;
+	background-position: 50% 100%;
+	margin-bottom: -20rpx;
+	z-index: 0;
+}
+.uni-switch-input:before{
+		background-color: #ccc;
 }
 </style>

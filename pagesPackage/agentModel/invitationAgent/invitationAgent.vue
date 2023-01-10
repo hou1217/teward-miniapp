@@ -101,7 +101,7 @@ export default {
 }
 
 .blueColor {
-    color: #3b95fa;
+    color: #0659EE;
 }
 
 .invitationAgentUser .userName {
@@ -131,7 +131,7 @@ export default {
 }
 
 .invitationBtn {
-    background: #3b95fa;
+    background: #0659EE;
     color: #fff;
     font-size: 32rpx;
     height: 88rpx;
@@ -140,12 +140,12 @@ export default {
 }
 
 .invitationBtn::after {
-    border-color: #3b95fa;
+    border-color: #0659EE;
 }
 
 .invitationHelpBtn {
     background: transparent;
-    color: #3b95fa;
+    color: #0659EE;
     font-size: 32rpx;
     height: 88rpx;
     line-height: 88rpx;

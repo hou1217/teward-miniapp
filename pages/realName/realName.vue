@@ -76,13 +76,19 @@
                     </view>
                     <view class="x-line" />
 
-                    <view class="cell click">
+                    <view class="cell click" v-if="!isAuditing">
                         <view class="field" @tap.stop.prevent="selectRegion(index)">
                             <text class="label">省-市-区</text>
                             <input class="input" disabled placeholder-class="place-holder" placeholder="请选择省-市-区" :value="item.region" />
                         </view>
                         <image class="location" src="/static/pages/images/position.png" @tap.stop.prevent="location(index)" />
                     </view>
+					<view class="cell click" v-else>
+						<view class="field">
+						    <text class="label">省-市-区</text>
+						    <input class="input" disabled placeholder-class="place-holder" placeholder="请选择省-市-区" :value="item.region" />
+						</view>
+					</view>
                     <view class="x-line" />
 
                     <view class="cell">
@@ -105,7 +111,7 @@
                     <!-- 同意协议 -->
                     <view class="agreement" @tap.stop.prevent="onAgree" v-if="!isAuditing">
                         <icon v-if="!agree" type="circle" size="15" />
-                        <icon v-if="agree" type="success" size="15" color="#3b95fa" />
+                        <icon v-if="agree" type="success" size="15" color="#0659EE" />
                         <text>我已经阅读并同意</text>
                         <text style="color: #0f92f4" @tap.stop.prevent="openAgreement">《隐私权政策》</text>
                     </view>
@@ -491,7 +497,7 @@ export default {
                                     cancelText: '暂不打印',
                                     confirmText: '继续打印',
                                     cancelColor: '#333333',
-                                    confirmColor: '#3B95FA',
+                                    confirmColor: '#0659EE',
                                     success: function (res) {
                                         uni.hideLoading();
 

@@ -1,7 +1,0 @@
-{
-  "navigationBarTitleText": "下单给他",
-  "enablePullDownRefresh": false,
-  "usingComponents": {
-    "van-popup": "/components/popup/index"
-  }
-}

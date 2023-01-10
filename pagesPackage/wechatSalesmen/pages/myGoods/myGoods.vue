@@ -2,7 +2,7 @@
     <block>
         <view class="container">
             <!-- 搜索框 -->
-            <filter :only-search="true" :normal="normal" bind:searchValue="searchEvent" />
+            <filter :only-search="true" :normal="normal" @searchValue="searchEvent" />
 
             <!-- 商品列表 -->
             <view class="content">
@@ -10,7 +10,7 @@
                     <view class="icon-box" @tap.stop.prevent="selectFunc" :id="index" v-if="whereFrom === 'invitation'">
                         <!-- 勾选/非勾选图标 -->
                         <icon type="circle" size="15" v-if="!item.checked"></icon>
-                        <icon type="success" size="15" color="#0f92f4" v-if="item.checked"></icon>
+                        <icon type="success" size="15" color="#0659EE" v-if="item.checked"></icon>
                     </view>
 
                     <!-- 商品图片 -->
@@ -19,7 +19,7 @@
                         class="img"
                         mode="aspectFit"
                         :id="index"
-                        :src="item.image === 'null' || !item.image ? '/static/pages/images/noneImage.jpg' : item.image"
+                        :src="item.image === 'null' || !item.image ? 'https://fscdn.zto.com/fs21/M01/6F/D4/CgRRhWOX1_KAIo3SAAAj7Stq35g783.png' : item.image"
                         @tap.stop.prevent="selectFunc"
                     />
 
@@ -27,22 +27,21 @@
 
                     <view class="item-box" @tap.stop.prevent="selectFunc" :id="index">
                         <text>{{ item.description }}</text>
-                        <text class="money">￥{{ item.price }}</text>
-                    </view>
-
-                    <view class="operation">
-                        <!-- 编辑图片 -->
-                        <image class="icon" :id="index" @tap.stop.prevent="editFunc" src="/static/pages/images/edit1.png" />
-                        <view class="y-line"></view>
-                        <!-- 删除图片 -->
-                        <image class="icon" :id="index" @tap.stop.prevent="deleteFunc" src="/static/pages/images/delete1.png" />
+						<view class="operation">
+							<text class="money">￥{{ item.price }}</text>
+							<view style="display: flex;">
+								<image @tap.stop.prevent="editFunc(item)" class="icon" mode="aspectFit" src="https://fscdn.zto.com/fs8/M02/62/4F/CgRUnWOX2zqAYiOoAAAEUwu5okw859.png"></image>
+								<image @tap.stop.prevent="deleteFunc(item)" class="icon" mode="aspectFit" src="https://fscdn.zto.com/fs21/M03/35/35/CgRRhGOX2zqAAFHlAAAG3440C_c430.png"></image>								
+							</view>
+						</view>
+                        
                     </view>
                 </view>
             </view>
 
             <!-- 底部功能区域 -->
             <view class="new" :style="'justify-content: ' + (whereFrom === 'invitation' ? 'space-between' : 'center')">
-                <view :class="'new-btn ' + (whereFrom === 'invitation' ? 'add_new_btn' : '')" @tap.stop.prevent="addFunc">添加新商品</view>
+                <view :class="'new-btn ' + (whereFrom === 'invitation' ? 'add_new_btn' : 'only-new-btn')" @tap.stop.prevent="addFunc">添加新商品</view>
                 <view class="new-btn" v-if="whereFrom === 'invitation'" @tap.stop.prevent="handleSubmitShop">确定</view>
             </view>
 
@@ -180,7 +179,7 @@ export default {
                                         cancelText: '暂不登录',
                                         confirmText: '立即登录',
                                         cancelColor: '#333333',
-                                        confirmColor: '#3B95FA',
+                                        confirmColor: '#0659EE',
                                         success: function (res) {
                                             uni.hideLoading();
 
@@ -335,7 +334,6 @@ export default {
             if (!this.handleUserAuth()) {
                 return;
             }
-
             this.setData({
                 extention: e.detail
             });
@@ -345,15 +343,15 @@ export default {
         /**
          * 我的商品-编辑
          */
-        editFunc: function (e) {
-            const i = parseInt(e.currentTarget.id);
-            const array = this.list;
+        editFunc(item) {
+            // const i = parseInt(e.currentTarget.id);
+            // const array = this.list;
             var list = {
-                id: array[i].id,
-                price: String(array[i].price),
-                name: array[i].name,
-                description: array[i].description,
-                image: array[i].image
+                id: item.id,
+                price: String(item.price),
+                name: item.name,
+                description: item.description,
+                image: item.image
             };
             list = JSON.stringify(list);
             setTimeout(function () {
@@ -383,18 +381,18 @@ export default {
         /**
          * 我的商品-逻辑删除
          */
-        deleteFunc: function (e) {
+        deleteFunc(item) {
             const that = this;
             uni.showModal({
                 title: '提示',
                 content: '确认要删除该商品吗？',
                 cancelColor: '#333333',
-                confirmColor: '#3B95FA',
+                confirmColor: '#0659EE',
                 success: async function (res_s) {
                     if (res_s.confirm) {
-                        const id = parseInt(e.currentTarget.id);
+                        const id = parseInt(item.id);
                         const param = {
-                            productId: that.list[id].id
+                            productId: item.id
                         }; // 调用删除接口
 
                         const res = await bbkDeleteProduct(param);
@@ -500,14 +498,15 @@ filter {
 
 .content {
     padding-top: 88rpx;
-    padding-bottom: 100rpx;
+    padding-bottom: 190rpx;
 }
 
 .item {
-    padding: 20rpx 0 20rpx 30rpx;
+    padding: 28rpx;
     box-sizing: border-box;
     background-color: #fff;
-    margin-bottom: 2rpx;
+	border-radius: 24rpx;
+    margin: 20rpx;
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -515,26 +514,28 @@ filter {
 
 .img {
     display: inline-block;
-    width: 120rpx;
-    height: 120rpx;
+    width: 132rpx;
+    height: 132rpx;
 }
 
 .item-box {
     flex: 1;
     display: flex;
     flex-direction: column;
-    padding: 0 30rpx;
+    padding-left: 24rpx;
     color: #333;
-    font-size: 28rpx;
+    font-size: 32rpx;
 }
 
 .money {
-    padding-top: 20rpx;
+	color: #666666;
 }
 
 .operation {
+	padding-top: 20rpx;
     display: flex;
     align-items: center;
+	justify-content: space-between;
 }
 
 .y-line {
@@ -544,9 +545,9 @@ filter {
 }
 
 .icon {
-    width: 28rpx;
-    height: 28rpx;
-    padding: 30rpx;
+    width: 36rpx;
+    height: 36rpx;
+	padding-left: 20rpx;
 }
 
 .new {
@@ -558,31 +559,36 @@ filter {
     right: 0;
     display: flex;
     align-items: center;
-    padding: 10rpx 40rpx;
-    box-shadow: 1rpx 1rpx 1rpx 1rpx #e6e6e6 inset;
+    padding: 20rpx 30rpx 70rpx 30rpx;
 }
 
 .new-btn {
-    min-width: 300rpx;
-    height: 80rpx;
-    line-height: 80rpx;
-    background: #3b95fa;
-    border-radius: 10rpx;
-    color: #fff;
+    min-width: 330rpx;
+    background: #0659EE;
+    padding: 22rpx 0;
+    color: #ffffff;
     font-size: 32rpx;
+	font-weight: 500;
     text-align: center;
+	border-radius: 43px;
 }
-
+.only-new-btn {
+	width: 600rpx
+}
 .add_new_btn {
-    background: #fff;
-    color: #ccc;
-    border: 2rpx solid #ccc;
+    min-width: 330rpx;
+    background: #ffffff;
+    padding: 22rpx 0;
+    color: #0659EE;
+    font-size: 32rpx;
+    font-weight: 500;
+    text-align: center;
+    border-radius: 43px;
+    border: 2rpx solid #0659EE;
 }
 
 .icon-box {
-    display: inline-block;
-    width: 80rpx;
-    height: 60rpx;
+    padding-right: 28rpx;
     text-align: center;
 }
 </style>

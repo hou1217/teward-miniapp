@@ -303,7 +303,7 @@ export default {
                                         cancelText: '暂不登录',
                                         confirmText: '立即登录',
                                         cancelColor: '#333333',
-                                        confirmColor: '#3B95FA',
+                                        confirmColor: '#0659EE',
                                         success: function (res) {
                                             uni.hideLoading();
 
@@ -466,7 +466,7 @@ export default {
                     title: '提示',
                     content: '确定删除该订单吗？',
                     cancelColor: '#333333',
-                    confirmColor: '#3B95FA',
+                    confirmColor: '#0659EE',
                     success: function (res) {
                         if (res.confirm) {
                             that.updateOrder(id, _type);
@@ -592,7 +592,7 @@ export default {
                 title: '提示',
                 content: '确认是否取消该订单',
                 cancelColor: '#333333',
-                confirmColor: '#3B95FA',
+                confirmColor: '#0659EE',
                 success: async (_res) => {
                     if (_res.confirm) {
                         const index = parseInt(e.currentTarget.id);
@@ -709,7 +709,7 @@ export default {
                 showCancel: false,
                 confirmText: '确定',
                 cancelColor: '#333333',
-                confirmColor: '#3B95FA',
+                confirmColor: '#0659EE',
                 success: function (_res) {
                     if (_res.confirm) {
                         setTimeout(() => {
@@ -730,7 +730,7 @@ export default {
                 showCancel: false,
                 confirmText: '确定',
                 cancelColor: '#333333',
-                confirmColor: '#3B95FA'
+                confirmColor: '#0659EE'
             });
         },
 
@@ -843,8 +843,8 @@ export default {
 }
 
 .tab-title-curr.open_type {
-    color: #3b95fa;
-    border-bottom: 4rpx solid #3b95fa;
+    color: #0659EE;
+    border-bottom: 4rpx solid #0659EE;
 }
 
 .img2 {
@@ -1051,7 +1051,7 @@ export default {
 }
 
 .mobile {
-    color: #3b95fa;
+    color: #0659EE;
 }
 
 .btn1,

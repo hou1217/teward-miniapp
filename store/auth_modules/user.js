@@ -1,3 +1,18 @@
+import STORAGE_KEY from '@/constants/storageKey'
+import { defaultSkinData } from '@/config/defaultSkin'
+function getLocalSkinData() {
+  try {
+    const skinData = uni.getStorageSync(STORAGE_KEY.SKIN_DATA)
+    if (skinData && skinData.detail) {
+      return skinData
+    } else {
+      return defaultSkinData
+    }
+  } catch (err) {
+    return defaultSkinData
+  }
+}
+
 // 此处可以import api
 const Types = {
   SET_USER_INFO: 'userInfo',
@@ -13,8 +28,10 @@ const Types = {
   SET_BIND_SHOP_SWITCH: 'bindShopSwitch',
   SET_KEEP_ALIVED: 'keepAlived',
   SET_X_TOKEN: 'xToken',
-  SET_PRINT_TEMPLATE: 'printTemplate'
+  SET_PRINT_TEMPLATE: 'printTemplate',
+  SET_SKIN_DATA: 'set_skin_data'
 }
+
 const state = {
   grayMap: null,
   mobile: null,
@@ -28,7 +45,8 @@ const state = {
   userId: null,
   bindShopSwitch: true,
   printTemplate: null,
-  keepAlived: uni.getStorageSync('keepAlived') ? uni.getStorageSync('keepAlived').keepAlived : true
+  keepAlived: uni.getStorageSync('keepAlived') ? uni.getStorageSync('keepAlived').keepAlived : true,
+  set_skin_data: getLocalSkinData()
 }
 const getters = {
   grayMap: state => state.grayMap,
@@ -43,39 +61,41 @@ const getters = {
   userId: state => state.userId,
   bindShopSwitch: state => state.bindShopSwitch,
   keepAlived: state => state.keepAlived,
-  printTemplate: state => state.printTemplate
+  printTemplate: state => state.printTemplate,
+  set_skin_data: state => state.set_skin_data
 }
 const actions = {
   // 获取用户信息
   async setState({ commit, state }, params) {
-	  Object.keys(params).forEach(item => {
-		  commit(item, params[item])
-	  })
+    Object.keys(params).forEach(item => {
+      commit(item, params[item])
+    })
   },
   // 清除用户信息
   async clearState({ commit, state }, params) {
-  	commit(Types.SET_X_TOKEN, null)
-	commit(Types.SET_USER_INFO, null)
-	commit(Types.SET_GRAY_MAP, null)
-	commit(Types.SET_MOBILE, null)
-	commit(Types.SET_SESSION_KEY, null)
-	commit(Types.SET_OPEN_ID, null)
-	commit(Types.SET_UNION_ID, null)
-	commit(Types.SET_USER_LAST_PRINTER, null)
-	commit(Types.SET_CONNECTED_PRINTER, null)
-	commit(Types.SET_USER_NAME, null)
-	commit(Types.SET_USER_ID, null)
-	commit(Types.SET_BIND_SHOP_SWITCH, null)
-	commit(Types.SET_KEEP_ALIVED, null)
+    commit(Types.SET_X_TOKEN, null)
+    commit(Types.SET_USER_INFO, null)
+    commit(Types.SET_GRAY_MAP, null)
+    commit(Types.SET_MOBILE, null)
+    commit(Types.SET_SESSION_KEY, null)
+    commit(Types.SET_OPEN_ID, null)
+    commit(Types.SET_UNION_ID, null)
+    commit(Types.SET_USER_LAST_PRINTER, null)
+    commit(Types.SET_CONNECTED_PRINTER, null)
+    commit(Types.SET_USER_NAME, null)
+    commit(Types.SET_USER_ID, null)
+    commit(Types.SET_BIND_SHOP_SWITCH, null)
+    commit(Types.SET_KEEP_ALIVED, null)
+    commit(Types.SET_SKIN_DATA, null)
   },
 }
 const mutations = {
-	[Types.SET_PRINT_TEMPLATE]: (state, params) => {
-	  state.printTemplate = params
-	},
-	[Types.SET_X_TOKEN]: (state, params) => {
-	  state.xToken = params
-	},
+  [Types.SET_PRINT_TEMPLATE]: (state, params) => {
+    state.printTemplate = params
+  },
+  [Types.SET_X_TOKEN]: (state, params) => {
+    state.xToken = params
+  },
   [Types.SET_USER_INFO]: (state, params) => {
     state.userInfo = params
   },
@@ -111,6 +131,9 @@ const mutations = {
   },
   [Types.SET_KEEP_ALIVED]: (state, params) => {
     state.keepAlived = params
+  },
+  [Types.SET_SKIN_DATA]: (state, params) => {
+    state.set_skin_data = params
   }
 }
 export default {

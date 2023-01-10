@@ -3,7 +3,11 @@
         <view class="img">
             <image src="/static/pages/images/success-big.png" />
         </view>
-        <view class="tip">协议申请提交成功</view>
+        <view class="tip">您的申请已提交成功，长按识别<text class="qrcode-text">中通快递管家公众号</text>，第一时间向您反馈审核结果，也可联系快递员咨询审核情况。</view>
+		<view class="qrcode-image-area">
+			<image :show-menu-by-longpress="true" class="qrcode-image" src="https://fscdn.zto.com/fs8/M01/B0/FF/CgRfYWMbFpaABYzFAAK9ZfTI3mE696.png"></image>
+		</view>
+		
         <view class="btn-group">
             <view class="btn btn1" @tap="onSwitchHome">中通快递管家首页</view>
             <view class="btn btn2" @tap="onApplyStatus">查看申请状态</view>
@@ -57,7 +61,19 @@ export default {
     }
 };
 </script>
-<style>
+<style scoped lang="scss">
+	.qrcode-image-area {
+		padding: 10rpx;
+		text-align: center;
+	}
+	.qrcode-text {
+		color: #2f75ff;
+	}
+	.qrcode-image {
+		width: 400rpx;
+		height: 400rpx;
+		text-align: center;
+	}
 .img {
     margin-top: 70rpx;
     margin-bottom: 30rpx;
@@ -71,15 +87,16 @@ export default {
 
 .tip {
     color: #000;
-    font-size: 36rpx;
+    font-size: 28rpx;
     text-align: center;
+	padding: 0 20rpx;
 }
 
 .btn-group {
     display: flex;
     align-items: center;
     justify-content: space-around;
-    margin-top: 118rpx;
+    margin-top: 80rpx;
 }
 
 .btn {
@@ -98,12 +115,12 @@ export default {
 }
 
 .btn1 {
-    border: 2rpx solid #3b95fa;
-    color: #3b95fa;
+    border: 2rpx solid #0659EE;
+    color: #0659EE;
 }
 
 .btn2 {
-    background-color: #3b95fa;
+    background-color: #0659EE;
     color: #fff;
 }
 </style>

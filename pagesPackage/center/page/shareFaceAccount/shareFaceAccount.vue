@@ -6,11 +6,11 @@
                 <view class="qrCodePrompt">他人扫码即可加入共享账号</view>
                 <view class="qrCodePrompt">二维码有效时间（{{ expireDate }}前）</view>
             </view>
-            <view v-if="!isShowQRCode">
+            <view v-if="!isShowQRCode" style="padding-bottom: 60px">
                 <view class="shareFaceAccountTitle">已共享账号（{{ shareAccountList.length }}）</view>
                 <view class="faceAccountItem" v-for="(item, index) in shareAccountList" :key="index">
                     <view class="itemLeft">
-                        <image :src="item.usePhotoUrl"></image>
+                        <image :src="item.usePhotoUrl?item.usePhotoUrl:'https://thirdwx.qlogo.cn/mmopen/vi_32/POgEwh4mIHO4nibH0KlMECNjjGxQUq24ZEaGT4poC6icRiccVGKSyXwibcPq4BWmiaIGuG1icwxaQX6grC9VemZoJ8rg/132'"></image>
                         <view>
                             <view class="nickNameRemarks">{{ item.useRemark || item.useNickName }}</view>
                             <view class="nickName" v-if="item.useRemark">昵称：{{ item.useNickName }}</view>
@@ -18,13 +18,13 @@
                     </view>
 
                     <view class="itemRight">
-                        <image src="/static/pages/images/ellipsis.png" @tap="closemoreOptions(item)"></image>
+                        <image src="https://fscdn.zto.com/fs41/M06/D6/BE/CgRReWO44kWAEZQVAAACD8hm9w0534.png" @tap="closemoreOptions(item)"></image>
                     </view>
                 </view>
             </view>
 
             <view class="btnBox" v-if="!isShowQRCode">
-                <button class="btn" type="primary" @tap="handleShareAccountPopup">共享面单账号</button>
+                <button class="btn" type="primary" v-if="accountItem.expressCode==='ZTO'" @tap="handleShareAccountPopup">共享面单账号</button>
             </view>
         </view>
 
@@ -60,7 +60,7 @@
             <view class="PrinterTotol">
                 <text @tap="toUseList">面单使用记录</text>
                 <text @tap="handleUseRemarVisible">设置备注名</text>
-                <text class="delete" @tap="deleteShareAccount">移除该账号</text>
+                <text class="delete" @tap="deleteShareAccount">删除共享关系</text>
             </view>
             <view class="PrinterTotol">
                 <text @tap.stop.prevent="closemoreOptions">取消</text>
@@ -117,7 +117,7 @@ export default {
         let params = {
             eventId: '45008'
         };
-        if (!count) {
+        if (!count && accountItem.expressCode==='ZTO') {
             this.generateSheetshareCode(accountItem);
             this.setData({
                 isShowQRCode: true,
@@ -162,11 +162,25 @@ export default {
     methods: {
         // 查询分享面单信息列表
         queryShareAccount: function () {
-            let params = {
-                shareUserId: app.globalData.store.getters.userId,
-                sheetCode: this.accountItem.electronicAccount,
-				
-            };
+			let params = {
+				shareUserId: app.globalData.store.getters.userId,
+				sheetCode: this.accountItem.electronicAccount,
+				sheetType: this.accountItem.electronicType,
+				sheetId: this.accountItem.sheetId,
+			}
+			// if (this.accountItem.electronicType === 0 || this.accountItem.electronicType === 4) {
+			// 	params = {
+			// 	    shareUserId: app.globalData.store.getters.userId,
+			// 	    sheetCode: this.accountItem.electronicAccount,
+			// 		sheetType: this.accountItem.electronicType
+			// 	}
+			// } else {
+			// 	params = {
+			// 	    shareUserId: app.globalData.store.getters.userId,
+			// 	    sheetId: this.accountItem.sheetId,
+			// 		sheetType: this.accountItem.electronicType
+			// 	}
+			// }
             queryShareAccount({
                 shareSheetUseDto: JSON.stringify(params)
             }).then((res) => {
@@ -263,10 +277,10 @@ export default {
             let that = this;
             uni.showModal({
                 title: '温馨提示',
-                content: '确认停止分享账号信息吗？',
+                content: '确认停止共享账号信息吗？',
                 confirmText: '删除',
                 cancelColor: '#333333',
-                confirmColor: '#3B95FA',
+                confirmColor: '#0659EE',
 
                 success(res) {
                     if (res.confirm) {
@@ -278,7 +292,7 @@ export default {
 							}).then((res) => {
 							    if (res.status) {
 							        uni.showToast({
-							            title: '停止分享成功！',
+							            title: '停止共享成功！',
 							            icon: 'none',
 							            mask: true
 							        });
@@ -299,7 +313,7 @@ export default {
 							}).then((res) => {
 							    if (res.status) {
 							        uni.showToast({
-							            title: '停止分享成功！',
+							            title: '停止共享成功！',
 							            icon: 'none',
 							            mask: true
 							        });
@@ -373,7 +387,9 @@ export default {
                     shareNickName: this.wxUser.nickName,
                     sharePhotoUrl: this.wxUser.avatarUrl,
                     sheetType: accountItem.electronicType.toString(),
-                    sheetCode: accountItem.sheetId || accountItem.electronicAccount
+                    sheetCode: accountItem.electronicAccount,
+					sheetId: accountItem.sheetId,
+					siteCode: accountItem.siteCode
                 })
             }).then((res) => {
                 if (res.status) {
@@ -457,8 +473,8 @@ export default {
 }
 
 .itemRight image {
-    width: 44rpx;
-    height: 44rpx;
+    width: 48rpx;
+    height: 12rpx;
 }
 
 .popup {
@@ -510,7 +526,7 @@ export default {
     left: 0;
     width: 100%;
     background: #fff;
-    padding: 10rpx 0;
+    padding: 26rpx 0 26rpx;
 }
 
 .btn {

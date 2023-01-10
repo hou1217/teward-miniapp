@@ -1,0 +1,51 @@
+.container {
+  box-sizing: border-box;
+  position: relative;
+  .img-size {
+    display: block;
+    width: 100%;
+    margin: auto;
+  }
+  .pai{
+    position: absolute;
+    left: 50%;
+    top: 254rpx;
+    width: 664rpx;
+    height: 664rpx;
+    transform: translateX(-50%);
+    z-index: 1;
+    .pai-img{
+      width: 664rpx;
+      height: 901rpx;
+    }
+  }
+  .lottery{
+    position: absolute;
+    left: 50%;
+    top: 995rpx;
+    width: 248rpx;
+    height: 93rpx;
+    transform: translateX(-50%);
+    z-index: 2;
+    .lottery-img{
+      width: 248rpx;
+      height: 93rpx;
+    }
+  }
+  .rule{
+    position: absolute;
+    left: 50%;
+    top: 900rpx;
+    width: 636rpx;
+    height: 413rpx;
+    transform: translateX(-50%);
+    .rule-img{
+      width: 636rpx;
+      height: 413rpx;
+    }
+  }
+  .img-block {
+    width: 100%;
+    height: calc(130rpx + env(safe-area-inset-bottom));
+  }
+}

@@ -182,7 +182,7 @@ export default {
 										cancelText: '暂不登录',
 										confirmText: '立即登录',
 										cancelColor: '#333333',
-										confirmColor: '#3B95FA',
+										confirmColor: '#0659EE',
 										success: function(res) {
 											uni.hideLoading();
 
@@ -560,7 +560,7 @@ searchTime {
 }
 
 .blue {
-	color: #3b95fa;
+	color: #0659EE;
 }
 
 .bottom {

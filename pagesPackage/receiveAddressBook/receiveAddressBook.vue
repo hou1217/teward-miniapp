@@ -40,7 +40,7 @@
 
             <!-- 同步中通快递公众号地址簿 -->
             <view class="sync-address" @tap.stop.prevent="syncAddress">
-                <i-icon type="refresh" :size="46" color="#3b95fa" />
+                <i-icon type="refresh" :size="46" color="#0659EE" />
                 <text>同步中通快递公众号地址簿</text>
             </view>
         </view>
@@ -78,7 +78,7 @@
                 </view>
                 <view class="opt">
                     <button type="default" @tap.stop.prevent="closeSyncAddress">取消</button>
-                    <button v-if="!synching" type="default" style="color: #3b95fa" @tap.stop.prevent="confirmSyncAddress">确认</button>
+                    <button v-if="!synching" type="default" style="color: #0659EE" @tap.stop.prevent="confirmSyncAddress">确认</button>
                     <button v-else>
                         <image style="width: 30rpx; height: 30rpx" src="/static/pages/images/loading.gif" />
                     </button>
@@ -107,6 +107,8 @@ import iAddress from '../../components/address/address';
 import iIcon from '../../components/icon/index';
 import vanPopup from '../../components/popup/index';
 import {
+	deleteAddressList,
+	pageAddress,
     getReceiverAddess,
     deleteReceiverAddess,
     sendLoginOrRegisterSmsVerifyCode,
@@ -309,10 +311,11 @@ export default {
                 title: '加载中',
                 mask: true
             });
-            getReceiverAddess({
-                nameOrMobile: this.nameOrMobileOrAddress,
+            pageAddress({
+				type: 2,
+                keyword: this.nameOrMobileOrAddress,
                 pageSize: this.pageSize,
-                pageNumber: this.pageNumber
+                current: this.pageNumber
             })
                 .then((res) => {
                     if (res.status) {
@@ -322,12 +325,12 @@ export default {
                                     res.list.map((item) => {
                                         return {
                                             id: item.id,
-                                            name: item.realname,
-                                            phone: item.mobile || item.telephone,
+                                            name: item.name,
+                                            phone: item.mobile || item.phone,
                                             province: item.province,
                                             city: item.city,
-                                            district: item.county,
-                                            address: item.address
+                                            district: item.country,
+                                            address: item.detail
                                         };
                                     })
                                 ),
@@ -440,7 +443,7 @@ export default {
                                         cancelText: '暂不登录',
                                         confirmText: '立即登录',
                                         cancelColor: '#333333',
-                                        confirmColor: '#3B95FA',
+                                        confirmColor: '#0659EE',
                                         success: function (res) {
                                             uni.hideLoading();
 
@@ -586,8 +589,9 @@ export default {
 
             // const item = e.currentTarget.dataset.item; // 删除
 
-            deleteReceiverAddess({
-                Id: item.id
+            deleteAddressList({
+				type: 2,
+                list: [item.id]
             })
                 .then((res) => {
                     if (res.status) {
@@ -652,7 +656,7 @@ export default {
                         title: '提示',
                         content: '收件人已满10条，添加失败' + (checkedAddressList.length - i) + '条',
                         cancelColor: '#333333',
-                        confirmColor: '#3B95FA',
+                        confirmColor: '#0659EE',
                         showCancel: false,
                         success: (res) => {
                             if (res.confirm) {
@@ -878,7 +882,7 @@ export default {
                                         content: `成功同步 ${res.result} 条地址！`,
                                         showCancel: false,
                                         cancelColor: '#333333',
-                                        confirmColor: '#3B95FA'
+                                        confirmColor: '#0659EE'
                                     }); // 初始化查询条件
 
                                     this.changeCodeImage();
@@ -1068,7 +1072,7 @@ export default {
 }
 
 .pb100 {
-    padding-bottom: 100rpx;
+    padding-bottom: 190rpx;
 }
 
 .new {
@@ -1077,31 +1081,31 @@ export default {
     left: 0;
     background: #fff;
     width: 100%;
-    height: 100rpx;
-    box-shadow: 1px 1px 7rpx #e6e6e6 inset;
     display: flex;
     justify-content: center;
     align-items: center;
+	padding: 20rpx 0 70rpx;
 }
 
 .btn {
-    width: 690rpx;
-    height: 80rpx;
-    border: 1px solid #3b95fa;
+    width: 600rpx;
+    height: 88rpx;
+    border: 1px solid #0659EE;
     font-size: 32rpx;
     line-height: 80rpx;
     text-align: center;
     vertical-align: middle;
-    border-radius: 10rpx;
+    border-radius: 43rpx;
 }
 
 .new-btn {
-    color: #3b95fa;
+    color: #fff;
+	background: #0659EE;
 }
 
 .confirm-btn {
     color: #fff;
-    background: #3b95fa;
+    background: #0659EE;
 }
 
 .checked-bar {
@@ -1124,7 +1128,7 @@ export default {
     padding: 10rpx 20rpx;
     border-radius: 24rpx;
     background: #f5f5f5;
-    color: #3b95fa;
+    color: #0659EE;
     font-size: 26rpx;
     margin: 20rpx 10rpx;
 }
@@ -1137,7 +1141,7 @@ export default {
 
 .bnt-slide-in {
     height: 80rpx;
-    border: 1px solid #3b95fa;
+    border: 1px solid #0659EE;
     transition: all 0.1s linear;
 }
 
@@ -1165,7 +1169,7 @@ export default {
     background: #fff;
     border-radius: 40rpx;
     box-shadow: 0 10rpx 20rpx 0 rgba(0, 0, 0, 0.25);
-    color: #3b95fa;
+    color: #0659EE;
     font-size: 28rpx;
     font-weight: bold;
     position: fixed;
@@ -1184,7 +1188,7 @@ export default {
     justify-content: center;
     align-items: center;
     font-size: 28rpx;
-    color: #3b95fa;
+    color: #0659EE;
     margin: 100rpx 0;
 }
 

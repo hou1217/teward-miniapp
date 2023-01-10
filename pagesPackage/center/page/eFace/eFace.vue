@@ -126,7 +126,8 @@ export default {
 				interSecrest: '',
 				companyId: '',
 				siteCode: '',
-				orderType: 1
+				orderType: 1,
+				source: ''
 			},
 
             oldList: {
@@ -142,7 +143,8 @@ export default {
             siteName: '',
             siteCode: '',
             value: '',
-			companyIndex: null
+			companyIndex: null,
+			source: ''
         };
     }
     /**
@@ -153,7 +155,7 @@ export default {
             title: '新增电子面单账号'
         });
         console.log(options);
-
+		this.source = options.source || ''
         if (options.eList) {
             var eList = JSON.parse(options.eList);
 			const index = this.companyList.findIndex(item => item.expressNo === eList.expressCode)
@@ -243,6 +245,7 @@ export default {
 			if (list.expressNo === 'SF') {
 				this.form.interSecrest = list.companyId
 			}
+			this.form.source = this.source
             // if (list.expressName !== '顺丰' && !list.companyId) {
             //     showToast('请输入电子面单账号', this.circle);
             //     return;
@@ -284,7 +287,7 @@ export default {
             //     title: '温馨提示',
             //     content: '您已有该快递公司的普通电子面单，是否替换原有的电子面单账号？',
             //     cancelColor: "#333333",
-            //     confirmColor: "#3B95FA",
+            //     confirmColor: "#0659EE",
             //     success: (res) => {
             //       if (res.confirm) {
             //         this.addFace(param)
@@ -323,7 +326,7 @@ export default {
                     content: res.message,
                     showCancel: false,
                     cancelColor: '#333333',
-                    confirmColor: '#3B95FA'
+                    confirmColor: '#0659EE'
                 });
             } catch (e) {
                 console.log('获取电子面单页面失败：', e);
@@ -378,7 +381,7 @@ export default {
                     content: res.message,
                     showCancel: false,
                     cancelColor: '#333333',
-                    confirmColor: '#3B95FA'
+                    confirmColor: '#0659EE'
                 });
             } catch (e) {
                 console.log('获取电子面单网点失败：', e);

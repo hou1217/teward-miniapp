@@ -1,6 +1,6 @@
 <template>
     <view class="wrapper" @touchmove.stop.prevent="onTouchMove">
-        <i-indicator size="small" color="#3b95fa" type="ball" />
+        <i-indicator size="small" color="#0659EE" type="ball" />
     </view>
 </template>
 

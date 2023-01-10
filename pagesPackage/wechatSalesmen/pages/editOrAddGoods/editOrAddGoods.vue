@@ -135,7 +135,7 @@ export default {
                     showCancel: false,
                     confirmText: '确定',
                     cancelColor: '#333333',
-                    confirmColor: '#3B95FA',
+                    confirmColor: '#0659EE',
                     success: () => {
                         value = utils.price(value);
                         that.setData({
@@ -251,7 +251,7 @@ export default {
                             showCancel: false,
                             confirmText: '确定',
                             cancelColor: '#333333',
-                            confirmColor: '#3B95FA'
+                            confirmColor: '#0659EE'
                         });
                         return;
                     }
@@ -268,7 +268,7 @@ export default {
                                 showCancel: false,
                                 confirmText: '确定',
                                 cancelColor: '#333333',
-                                confirmColor: '#3B95FA'
+                                confirmColor: '#0659EE'
                             });
                             return;
                         } //获取当前上传的图片路径
@@ -287,7 +287,7 @@ export default {
                             showCancel: false,
                             confirmText: '确定',
                             cancelColor: '#333333',
-                            confirmColor: '#3B95FA'
+                            confirmColor: '#0659EE'
                         });
                     }
                 },
@@ -299,7 +299,7 @@ export default {
                         showCancel: false,
                         confirmText: '确定',
                         cancelColor: '#333333',
-                        confirmColor: '#3B95FA'
+                        confirmColor: '#0659EE'
                     });
                 },
                 complete: function (res) {
@@ -427,14 +427,15 @@ export default {
     justify-content: center;
     align-items: center;
     box-shadow: 1rpx 1rpx 1rpx 1rpx #e6e6e6 inset;
+	padding: 20rpx 0 70rpx;
 }
 
 .save-btn {
-    width: 690rpx;
-    height: 80rpx;
+    width: 600rpx;
+    height: 88rpx;
     line-height: 80rpx;
-    background: #3b95fa;
-    border-radius: 10rpx;
+    background: #0659EE;
+    border-radius: 43rpx;
     color: #fff;
     font-size: 32rpx;
     text-align: center;
