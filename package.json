@@ -4,6 +4,7 @@
   "description": "",
   "main": "main.js",
   "scripts": {
+    "build": "echo build success! && exit 0",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
   "keywords": [],
