@@ -984,6 +984,12 @@
 						channelType: 4
 					})
 					if (res.status) {
+						if (this.changeMobile) {
+							app.globalData.zcatTrack('绑定电子面单账号', '手机号绑定-更换手机号绑定')
+						} else {
+							app.globalData.zcatTrack('绑定电子面单账号', '手机号绑定-登录手机号绑定')
+						}
+						
 						app.globalData.eFaceTamp = true;
 						uni.navigateBack({
 							delta: 1
@@ -1060,6 +1066,12 @@
 								});
 								return false
 							}
+							if (this.isCustomer) {
+								app.globalData.zcatTrack('绑定客户编码', '账号绑定-短信验证', '绑定成功')
+							} else {
+								app.globalData.zcatTrack('绑定电子面单账号', '账号绑定-短信验证', '绑定成功')
+							}
+							
 							app.globalData.eFaceTamp = true;
 							uni.navigateBack({
 								delta: 1
@@ -1140,6 +1152,7 @@
 
 				try {
 					if (res.status) {
+						app.globalData.zcatTrack('绑定客户编码', '账号绑定-密钥验证', '绑定成功')
 						app.globalData.eFaceTamp = true;
 						uni.navigateBack({
 							delta: 1
