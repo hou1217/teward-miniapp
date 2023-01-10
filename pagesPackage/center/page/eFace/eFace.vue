@@ -22,7 +22,7 @@
 							<view class="change-mobile-text">更换</view>
 							<image class="right-icon" src="/pagesPackage/static/image/icn_dropdown.png"></image>
 						</view>
-						
+
 					</view>
 				</view>
 			</view>
@@ -218,7 +218,7 @@
 							<input class="input" maxlength="11" disabled
 								placeholder="请先填写面单账号" placeholder-class="placeholder32" v-model="form.mobile" />
 						</view>
-					
+
 					</view>
 					<view class="info">
 						<text class="lable">图形验证码</text>
@@ -244,7 +244,7 @@
 						</view>
 					</view>
 				</template>
-				
+
 			</view>
 			<view class="prompt">
 				<view>温馨提示：</view>
@@ -282,8 +282,8 @@
 						<text class="change-form-get-code" v-if="time2 === 60" @tap="getChangeMobileCode">获取验证码</text>
 						<text class="change-form-get-code hasSend" v-else>{{time2}}s</text>
 					</view>
-					
-					
+
+
 				</view>
 				<view class="change-bottom">
 					<button class="sure-change-btn" :disabled="!changeMobileForm.mobile || !changeMobileForm.verImage || !changeMobileForm.code" type="primary" @tap="sureChangeMobile">确定</button>
@@ -438,7 +438,7 @@
 		/**
 		 * 生命周期函数--监听页面加载
 		 */
-		
+
 		onLoad: function(options) {
 			this.getAccountPic();
 			this.getMobilePic()
@@ -447,7 +447,7 @@
 			});
 			console.log(options);
 			this.source = options.source || ''
-			
+
 			if (options.eList) {
 				var eList = JSON.parse(options.eList);
 				const index = this.companyList.findIndex(item => item.expressNo === eList.expressCode)
@@ -480,7 +480,7 @@
 		 * 生命周期函数--监听页面显示
 		 */
 		onShow: function () {
-		    
+
 		},
 		methods: {
 			async getMobilePic() {
@@ -499,7 +499,7 @@
 					this.mobileBindForm.mobilePic = res.result.image
 					this.mobileBindForm.picId = res.result.picId
 				})
-				
+
 			},
 			async getAccountPic() {
 				const res = await getGraphicCodeApi({
@@ -584,8 +584,8 @@
 					});
 					this.$refs.efacePopup.open()
 				}
-				
-				
+
+
 			},
 			showEfacePop() {
 				this.$refs.efacePopup.open()
@@ -736,7 +736,7 @@
 				    });
 				    return;
 				}
-				
+
 				if (!isMobile(this.changeMobileForm.mobile)) {
 				    uni.showToast({
 				        title: '手机号格式有误',
@@ -745,7 +745,7 @@
 				    });
 				    return;
 				}
-				
+
 				if (!this.changeMobileForm.verImage) {
 				    uni.showToast({
 				        title: '请输入图片验证码',
@@ -754,7 +754,7 @@
 				    });
 				    return;
 				}
-				
+
 				uni.showLoading({
 				    title: '发送中...',
 				    mask: true
@@ -863,7 +863,7 @@
 					});
 					return
 				}
-				
+
 				const res = await sendElectronicBindingSmsApi({
 					electronic: this.form.companyId,
 					siteCode: this.siteCode,
@@ -933,7 +933,7 @@
 			},
 
 			confirmSite: function() {
-				
+
 				console.log(this.changeSite);
 				var siteList = this.siteList;
 				var index = this.changeSite[0];
@@ -980,7 +980,8 @@
 						phone: this.changeMobile ? this.changeMobile : app.globalData.store.getters.mobile,
 						mobile: this.changeMobile ? this.changeMobile : app.globalData.store.getters.mobile,
 						list: JSON.stringify(this.mobileHasSelectedList),
-						bindingType: this.changeMobile ? 'OBinding' : 'SBinding'
+						bindingType: this.changeMobile ? 'OBinding' : 'SBinding',
+						channelType: 4
 					})
 					if (res.status) {
 						app.globalData.eFaceTamp = true;
@@ -1038,7 +1039,7 @@
 						this.form.interSecrest = list.companyId
 					}
 					this.form.source = this.source
-					
+
 					if (this.form.expressNo === 'ZTO') {
 						if (this.typeActive === 1) {
 							const res = await bindEorderAccountApi({
@@ -1070,7 +1071,7 @@
 						this.addFace(this.form);
 					}
 				}
-				
+
 				// if (list.expressName !== '顺丰' && !list.companyId) {
 				//     showToast('请输入电子面单账号', this.circle);
 				//     return;
@@ -1178,7 +1179,7 @@
 				if (this.oldList && this.oldList.electronicAccount) {
 					return;
 				}
-				
+
 				const res = await queryElectronicSiteInfo({
 					companyId: this.form.companyId
 				});
@@ -1446,7 +1447,7 @@
 				border-radius: 44px;
 			}
 		}
-		
+
 		.eface-popup-list {
 			height: 600rpx;
 			.eface-popup-col {
@@ -1709,7 +1710,7 @@
 					  background-size: 100% 100%;
 					}
 				}
-				
+
 				.zto-left-tips-image {
 					padding-left: 8rpx;
 					width: 26rpx;
