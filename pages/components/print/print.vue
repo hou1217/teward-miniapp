@@ -365,9 +365,16 @@
                         <view class="courier-id"
                               v-else-if="item.type==='cainiao'">{{item.shopName}}</view>
                         <view class="eface-money"
-                              v-if="item.type==='cainiao'">余额：{{item.segmentInfo.sheetAmount}}</view>
+                              v-if="item.type==='cainiao'">余额：{{item.segmentInfo.sheetAmount===null || item.segmentInfo.sheetAmount===undefined ? '-' : item.segmentInfo.sheetAmount}}</view>
                         <view class="eface-money"
-                              v-else-if="item.type==='pu'">余额：{{item.electronicCount}}</view>
+                              v-else-if="item.type==='pu'">余额：
+                          {{item.electronicCount===null || item.electronicCount===undefined ? '-' : item.electronicCount}}
+                        </view>
+                        <view class="eface-money"
+                              v-else-if="item.type==='xie'">每日额度：
+                          {{ item.dayLimitCount === -1 ? '无限额' : (item.dayLimitCount || 0) + ' (剩余 : ' + (item.dayAvailableCount || 0) + ')' }}
+                        </view>
+
                       </view>
                     </view>
                     <view class="courier-column-right">
@@ -453,7 +460,7 @@
 
                     </view>
                     <view class="increment-info-column"
-                          v-if="item2.serviceType === 10 ||item2.serviceType === 11 ||item2.serviceType === 0 ||item2.serviceType === 15"
+                          v-if="item2.serviceType === 10 ||item2.serviceType === 11 ||item2.serviceType === 0 ||item2.serviceType === 15 || item2.serviceType === 26"
                           v-for="(item2, index2) in item.segmentInfo.serviceInfos"
                           :key="index2">
                       <view class="increment-info-column-left">{{ item2.serviceName }}</view>
@@ -473,6 +480,7 @@
           </scroll-view>
 
         </view>
+<!--        ****************************************************************************-->
         <view class="bottom-btn-box">
           <button v-if="getEface"
                   class="next-button"
@@ -1036,7 +1044,8 @@ export default {
         12: '代收',
         13: '到付',
         14: '保价',
-        15: '签单返还'
+        15: '签单返还',
+        26: '密钥签收'
       },
       getEface: false,
       isPlateForm: false,
@@ -1066,7 +1075,9 @@ export default {
         YT: '/static/images/com/icon_yt@2x.png',
         YTO: '/static/images/com/icon_yt@2x.png',
       },
-      localIp: ''
+      localIp: '',
+      choicePhoneList: [],//已选手机号
+      popType:''//弹框类型
     };
   },
   mixins: [printOrder],
@@ -1175,6 +1186,7 @@ export default {
       });
     },
     async showGetEface(item, index) {
+
       this.efaceList = []
       this.selectIndex = index
       this.baojiaMoney = ''
@@ -1264,6 +1276,7 @@ export default {
         }
         this.getEface = true;
         this.efaceShow = true;
+        this.popType='getExpress'
         if (this.lists[index].plateFormID !== '线下订单') {
           this.isPlateForm = true;
         } else {
@@ -1278,6 +1291,7 @@ export default {
       }
 
     },
+    //确认
     async submitGetEface() {
       if (this.noClick) {
         this.noClick = false
@@ -1294,9 +1308,50 @@ export default {
           return item.checked;
         })
         .map(item => item.value);
+
+      if (this.selectEface === null || this.selectEface === '') {
+        uni.showToast({
+          title: '请选择电子面单',
+          icon: 'none',
+          mask: true
+        });
+        return;
+      }
       const serviceInfos = this.efaceList[this.selectEface].segmentInfo ? this.efaceList[this.selectEface].segmentInfo.serviceInfos || [] : []
       const selectedService = serviceInfos.filter(i => { return i.isSelected }).map(j => j.serviceType)
-      console.log(selectedService)
+      // 如果是获取面单则无需校验，如果是底部打印则进行密钥签收校验
+      let choicePhoneList=uni.getStorageSync('choicePhoneList')
+      // 底部打印
+      if(selectedService.includes(26)){
+        if(this.popType==='direct'){
+          //先进行密钥签收判断，再进行手机号校验
+          for(let i=0;i<choicePhoneList.length;i++){
+            if(!choicePhoneList[i]){
+              uni.showToast({
+                title: '密钥签收服务要求收件人手机号不能为空，请检查订单',
+                mask: true,
+                icon: 'none'
+              });
+              return;
+            }
+
+          }
+        }// 获取面单
+        else if(this.popType==='getExpress') {
+          let phoneNum=this.lists[this.selectIndex].recMobile
+          if(!phoneNum) {
+            uni.showToast({
+              title: '密钥签收服务要求收件人手机号不能为空，请检查订单',
+              mask: true,
+              icon: 'none'
+            });
+            return;
+          }
+        }
+      }
+
+
+
       if ((selectedService.includes(10) && selectedService.includes(11)) || (selectedService.includes(0) && selectedService.includes(11)) || (selectedService.includes(10) && selectedService.includes(0))) {
         uni.showModal({
           title: '提示',
@@ -1514,7 +1569,67 @@ export default {
       }
       // this.getEface = false;
     },
+    //下一步
+    goNext() {
+      if (this.selectEface === null || this.selectEface === '') {
+        uni.showToast({
+          title: '请选择电子面单',
+          icon: 'none',
+          mask: true
+        });
+        return;
+      }
+      const serviceInfos = this.efaceList[this.selectEface].segmentInfo ? this.efaceList[this.selectEface].segmentInfo.serviceInfos || [] : []
+      const selectedService = serviceInfos.filter(i => { return i.isSelected }).map(j => j.serviceType)
+      // 如果是获取面单则无需校验，如果是底部打印则进行密钥签收校验
+      let choicePhoneList=uni.getStorageSync('choicePhoneList')
+      // 底部打印
+      if(selectedService.includes(26)){
+        if(this.popType==='direct'){
+          //先进行密钥签收判断，再进行手机号校验
+          for(let i=0;i<choicePhoneList.length;i++){
+            if(!choicePhoneList[i]){
+              uni.showToast({
+                title: '密钥签收服务要求收件人手机号不能为空，请检查订单',
+                mask: true,
+                icon: 'none'
+              });
+              return;
+            }
 
+          }
+        }// 获取面单
+        else if(this.popType==='getExpress') {
+          let phoneNum=this.lists[this.selectIndex].recMobile
+          if(!phoneNum) {
+            uni.showToast({
+              title: '密钥签收服务要求收件人手机号不能为空，请检查订单',
+              mask: true,
+              icon: 'none'
+            });
+            return;
+          }
+        }
+      }
+
+      if ((selectedService.includes(10) && selectedService.includes(11)) || (selectedService.includes(0) && selectedService.includes(11)) || (selectedService.includes(10) && selectedService.includes(0))) {
+        uni.showModal({
+          title: '提示',
+          content: '尊享，标快和特快互斥，只能选择一种增值进行打印',
+          confirmText: '我知道了',
+          showCancel: false,
+          confirmColor: '#0659EE',
+          success(res) {
+            if (res.confirm) {
+            } else if (res.cancel) {
+            }
+          }
+        });
+        return false
+      }
+      this.efaceShow = false;
+      this.nowPrintShow = true;
+    },
     clearIncrementPop() {
       if (this.type === 'daishou') {
         this.daishouMoney = '';
@@ -1558,9 +1673,9 @@ export default {
         this.baojiaMoney = this.money;
       }
       this.closeIncrementPop();
-      console.log('baojiaMoney:', this.baojiaMoney)
-      console.log('daofuMoney:', this.daofuMoney)
-      console.log('daishouMoney:', this.daishouMoney)
+      // console.log('baojiaMoney:', this.baojiaMoney)
+      // console.log('daofuMoney:', this.daofuMoney)
+      // console.log('daishouMoney:', this.daishouMoney)
     },
     showPop(type, item) {
       this.type = type;
@@ -1643,7 +1758,7 @@ export default {
       this.$nextTick(() => {
         this.$set(item, 'checked', e.detail.value);
         this.privateList[index] = item;
-        console.log(this.privateList);
+        // console.log(this.privateList);
       });
     },
     incrementCourierChange(e, item, index) {
@@ -1651,7 +1766,7 @@ export default {
         this.$set(item, 'isSelected', e.detail.value);
         this.courierList[this.selectCourier].segmentInfo.serviceInfos[index] = item;
         const selectedService = this.courierList[this.selectCourier].segmentInfo.serviceInfos.filter(i => { return i.isSelected }).map(j => j.serviceType)
-        console.log(selectedService)
+        // console.log(selectedService)
         if ((selectedService.includes(10) && selectedService.includes(11)) || (selectedService.includes(0) && selectedService.includes(11)) || (selectedService.includes(10) && selectedService.includes(0))) {
           uni.showModal({
             title: '提示',
@@ -1672,16 +1787,16 @@ export default {
       this.$nextTick(() => {
         this.$set(item, 'selectType', e.detail.value)
         this.efaceList[this.selectEface] = item
-        console.log(this.efaceList[this.selectEface])
+        // console.log(this.efaceList[this.selectEface])
       })
     },
     incrementChange(e, item, index) {
       this.$nextTick(() => {
         this.$set(item, 'isSelected', e.detail.value);
         this.efaceList[this.selectEface].segmentInfo.serviceInfos[index] = item;
-        console.log(this.efaceList[this.selectEface].segmentInfo.serviceInfos)
+        // console.log(this.efaceList[this.selectEface].segmentInfo.serviceInfos)
         const selectedService = this.efaceList[this.selectEface].segmentInfo.serviceInfos.filter(i => { return i.isSelected }).map(j => j.serviceType)
-        console.log(selectedService)
+        // console.log(selectedService)
         if ((selectedService.includes(10) && selectedService.includes(11)) || (selectedService.includes(0) && selectedService.includes(11)) || (selectedService.includes(10) && selectedService.includes(0))) {
           uni.showModal({
             title: '提示',
@@ -1718,36 +1833,7 @@ export default {
       this.efaceShow = true;
       this.nowPrintShow = false;
     },
-    goNext() {
-      if (this.selectEface === null || this.selectEface === '') {
-        uni.showToast({
-          title: '请选择电子面单',
-          icon: 'none',
-          mask: true
-        });
-        return;
-      }
-      const serviceInfos = this.efaceList[this.selectEface].segmentInfo ? this.efaceList[this.selectEface].segmentInfo.serviceInfos || [] : []
-      const selectedService = serviceInfos.filter(i => { return i.isSelected }).map(j => j.serviceType)
-      console.log(selectedService)
-      if ((selectedService.includes(10) && selectedService.includes(11)) || (selectedService.includes(0) && selectedService.includes(11)) || (selectedService.includes(10) && selectedService.includes(0))) {
-        uni.showModal({
-          title: '提示',
-          content: '尊享，标快和特快互斥，只能选择一种增值进行打印',
-          confirmText: '我知道了',
-          showCancel: false,
-          confirmColor: '#0659EE',
-          success(res) {
-            if (res.confirm) {
-            } else if (res.cancel) {
-            }
-          }
-        });
-        return false
-      }
-      this.efaceShow = false;
-      this.nowPrintShow = true;
-    },
+
     /**
      * 查询协议列表
      */
@@ -1874,7 +1960,7 @@ export default {
       if (e.detail.errMsg == 'getUserInfo:fail auth deny') {
         uni.hideLoading();
         this.closeAuthPopup();
-        console.log('用户拒绝授权');
+        // console.log('用户拒绝授权');
         return;
       }
 
@@ -1964,7 +2050,7 @@ export default {
           }
         }
       });
-      console.log(checkedOrder);
+      // console.log(checkedOrder);
 
       if (courierOrderCount > 0) {
         //提交给快递员的订单不能提交给供货商
@@ -1999,7 +2085,7 @@ export default {
             })
           }).then(res => {
             if (res.status) {
-              console.log(res);
+              // console.log(res);
               successCount += 1;
             } else {
               failCount += 1;
@@ -2088,8 +2174,32 @@ export default {
       });
     },
     async singlePrint(item, index) {
+
+
+      // let choiceIndex=[]
+      // if(this.checked && this.checked.length > 0){
+      //   this.checked.map((item,index)=>{
+      //     console.log("item",item)
+      //     if(item){
+      //       choiceIndex.push(index)
+      //     }
+      //   })
+      // }
+      // let choicePhoneList=[]
+      // console.log(choiceIndex,"=====已选择=====1")
+      //
+      // for (let i=0; i<this.lists.length; i++){
+      //   for (let j=0; j<choiceIndex.length; j++){
+      //     if(i===choiceIndex[j]){
+      //       choicePhoneList.push(this.lists[i].recMobile)
+      //     }
+      //   }
+      // }
+      // console.log(choicePhoneList,"=====已选择=====2")
+      // uni.setStorageSync('choicePhoneList',choicePhoneList);
+
       this.selectIndex = index
-      console.log(item)
+      // console.log(item)
       if (item.plateFormId === 'TaoBao') {
         const addressRes = await pageAddress({
           type: 1,
@@ -2097,7 +2207,7 @@ export default {
           pageSize: 10,
           current: 1
         })
-        console.log('addressRes', addressRes)
+        // console.log('addressRes', addressRes)
         if (!addressRes.status) {
           uni.showToast({
             title: addressRes.message,
@@ -2171,7 +2281,9 @@ export default {
           confirmColor: '#0659EE'
         });
         return;
-      } // 到付订单数组
+      }
+
+      // 到付订单数组
       this.checked.map((item, index) => {
         if (item) {
           plateFormId = this.lists[index].plateFormId
@@ -2335,6 +2447,7 @@ export default {
             this.isPlateForm = false;
           }
           this.efaceShow = true
+          this.popType='direct'
         } else {
           uni.showToast({
             title: res.message,
@@ -2344,7 +2457,7 @@ export default {
         }
       } catch (e) {
         uni.hideLoading()
-        console.warn('获取面单', e);
+        // console.warn('获取面单', e);
       }
 
       // app.mtj.trackEvent('print_directly');
@@ -2363,7 +2476,6 @@ export default {
     // 打开偏好设置弹窗（打印设置事件）
     openHobby: function () {
       app.mtj.trackEvent('print_settings');
-      console.log(this.checked);
       this.setData({
         hobbyVisible: true,
         hobbyMaskShow: true
@@ -2664,7 +2776,7 @@ export default {
           });
         }
       } catch (e) {
-        console.warn('提交给快递员', e);
+        // console.warn('提交给快递员', e);
       }
     },
 
@@ -2789,14 +2901,13 @@ export default {
         });
         that.closeHobby();
       } catch (e) {
-        console.warn('获取快递员列表', e);
+        // console.warn('获取快递员列表', e);
       }
     },
 
     // 更多
     onMore: function (e) {
       app.mtj.trackEvent('printing_more');
-      console.log('更多操作', e);
       const val = e.currentTarget.dataset;
       const list = this.lists[val.ind];
       this.selectIndex = val.ind
@@ -2849,9 +2960,9 @@ export default {
         // 待打印 1；已打印 3
         agentType: this.proxyStatus
       };
-      console.log('查询参数param：', param);
-      console.log(this.print);
-      console.log(this.printAll);
+      // console.log('查询参数param：', param);
+      // console.log(this.print);
+      // console.log(this.printAll);
       try {
         const res = await selectOrderList(param);
 
@@ -2914,14 +3025,14 @@ export default {
       } catch (e) {
         uni.hideLoading();
         uni.stopPullDownRefresh();
-        console.warn('获取待发货订单列表失败：', e);
+        // console.warn('获取待发货订单列表失败：', e);
       }
     },
 
     // 时间范围查询
     timeRangeEvent: function (e) {
       const value = e.detail;
-      console.log(value);
+      // console.log(value);
       this.setData({
         beforeDate: value.beforeDate,
         afterDate: value.afterDate,
@@ -2994,19 +3105,39 @@ export default {
 
     // 选择一项
     onSelect: function (item, index) {
+
       // const index = parseInt(e.currentTarget.dataset.ind);
       const _data = this;
       const count = _data.checked[index] ? _data.printAll - 1 : _data.printAll + 1;
       this.checked[index] = _data.checked[index] ? false : true;
+
       this.setData({
         printAll: count
       });
+
+
+      let choiceIndex=[]
+      if(this.checked && this.checked.length > 0){
+        this.checked.map((item,index)=>{
+          if(item){
+            choiceIndex.push(index)
+          }
+        })
+      }
+      let choicePhoneList=[]
+      for (let i=0; i<this.lists.length; i++){
+        for (let j=0; j<choiceIndex.length; j++){
+          if(i===choiceIndex[j]){
+            choicePhoneList.push(this.lists[i].recMobile)
+          }
+        }
+      }
+      uni.setStorageSync('choicePhoneList',choicePhoneList);
     },
 
     // 全选
     onSelectAll: function () {
       app.mtj.trackEvent('print_select_all');
-      console.log('isSelect', this.isSelect);
 
       if (this.isSelect) {
         return;
@@ -3083,11 +3214,11 @@ export default {
 
     copyValue(value) {
       utils.copyValue(value);
-      console.log('占位：函数 copyValue 未声明');
+      // console.log('占位：函数 copyValue 未声明');
     },
 
     touchmove() {
-      console.log('占位：函数 touchmove 未声明');
+      // console.log('占位：函数 touchmove 未声明');
     }
   },
   watch: {

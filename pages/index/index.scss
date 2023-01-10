@@ -19,7 +19,7 @@ filter: gray;
 	.activity-image {
 		width: 600rpx;
 		height: 600rpx;
-		
+
 	}
 	.join-image {
 		width: 419rpx;
@@ -197,7 +197,7 @@ filter: gray;
       bottom: 10rpx;
       text-align: center;
     }
-  
+
     .dot {
       display: inline-block;
       margin: 0 7rpx;
@@ -205,7 +205,7 @@ filter: gray;
       height: 10rpx;
       background: rgba(255, 255, 255, 0.5);
       border-radius: 100%;
-  
+
       &-active {
         width: 20rpx;
         background: white;
@@ -377,12 +377,128 @@ filter: gray;
 }
 
 .guideVisible {
-  width: 100%;
-  position: relative;
-  padding-top: 80rpx;
-  text-align: center;
-  overflow: hidden;
+  position:fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0,.5);
+  .step-box{
+    z-index: 100;
+    .step-img{
+      left: 50rpx;
+      image{
+        width:531rpx;
+        height:186rpx;
+      }
+    }
+    .step-img-info{
+      position:relative;
+      padding-left: 60rpx;
+      image{
+        width:447rpx;
+        height:107rpx;
+      }
+      .step-text{
+        font-size:28rpx;
+        color:#fff;
+        position:absolute;
+        top: 43rpx;
+        left: 90rpx;
+      }
+    }
+    .next-step{
+      font-size:26rpx;
+      color:#fff;
+      border-radius:37rpx;
+      border:1px solid #fff;
+      width:174rpx;
+      height:70rpx;
+      display: flex;
+      justify-content:center;
+      align-items: center;
+      box-sizing: border-box;
+      margin-left: 320rpx;
+      margin-top:20rpx;
+    }
+  }
+  .after-box{
+    .after-img{
+      image{
+        width:710rpx;
+        height:223rpx;
+      }
+    }
+    .after-img-info{
+      position: relative;
+      image{
+        width:507rpx;
+        height:111rpx;
+      }
+      .after-text{
+        font-size:28rpx;
+        color:#fff;
+        position:absolute;
+        top: 43rpx;
+        left: 38rpx;
+      }
+    }
+    .next-step{
+      font-size:26rpx;
+      color:#fff;
+      border-radius:37rpx;
+      border:1px solid #fff;
+      width:174rpx;
+      height:70rpx;
+      display: flex;
+      justify-content:center;
+      align-items: center;
+      box-sizing: border-box;
+      margin-left: 320rpx;
+      margin-top:20rpx;
+    }
+  }
+  .tool-box{
+    .tool-img{
+      image{
+        width:710rpx;
+        height:352rpx;
+      }
+    }
+    .tool-img-info{
+      position: relative;
+      image{
+        width:507rpx;
+        height:111rpx;
+      }
+      .tool-text{
+        font-size:28rpx;
+        color:#fff;
+        position:absolute;
+        top: 23rpx;
+        left: 38rpx;
+      }
+    }
+    .next-step{
+      font-size:26rpx;
+      color:#fff;
+      border-radius:37rpx;
+      border:1px solid #fff;
+      width:174rpx;
+      height:70rpx;
+      display: flex;
+      justify-content:center;
+      align-items: center;
+      box-sizing: border-box;
+      position:absolute;
+      top:10rpx;
+      right:0;
+    }
+  }
+
 }
+
+
 .stop-image {
   height: 400rpx !important;
 }
@@ -517,4 +633,12 @@ filter: gray;
 
 .popup {
   background: rgba(0, 0, 0, 0) !important;
+}
+.guidance-mask{
+  position:fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0,0,0,.5);
 }

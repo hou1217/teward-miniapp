@@ -275,6 +275,12 @@
       "style": {
         "navigationBarTitleText": "账单管理"
       }
+    },
+    {
+      "path": "pages/scanLogin/scanLogin",
+      "style": {
+        "navigationBarTitleText": "扫码登录"
+      }
     }
   ],
   "tabBar": {
@@ -799,7 +805,10 @@
         },
         {
           "path": "center/page/eFaceAccount/eFaceAccount",
-          "style": {}
+          "style": {
+            "navigationBarBackgroundColor": "#fff",
+            "navigationBarTextStyle": "black"
+          }
         },
         {
           "path": "center/page/identity/identity",
@@ -810,6 +819,14 @@
         },
         {
           "path": "center/page/eFace/eFace",
+          "style": {
+            "enablePullDownRefresh": false,
+            "navigationBarBackgroundColor": "#fff",
+            "navigationBarTextStyle": "black"
+          }
+        },
+        {
+          "path": "center/page/eFace/eFaceOld",
           "style": {
             "enablePullDownRefresh": false
           }

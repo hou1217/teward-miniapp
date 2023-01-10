@@ -186,7 +186,7 @@ export default {
                   }
                 });
                 const lastPage = getCurrentPages()[getCurrentPages().length - 2];
-                lastPage.onLoad({});
+                lastPage.onLoad({ ...(this.options || {}) });
               });
             } else {
               uni.showToast({

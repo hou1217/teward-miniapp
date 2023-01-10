@@ -3,7 +3,9 @@ import { dto } from '@/utils/userDto.js'
 import { systemExpresses } from '../service/data'
 const { zcat } = require('./zcat.uni.min.js')
 const CONTENT_TYPE = 'application/x-www-form-urlencoded; charset=UTF-8'
-export const ENV = 'test'
+
+export const ENV = 'test2'
+
 export const baseUrl = {
   dev: 'https://kdgjxcx.gw-dev.ztosys.com',
   // test: 'https://kdgj2.test.ztosys.com',
@@ -2351,6 +2353,110 @@ export const lotteryUserList = params => {
     `${baseUrl}/lotteryUserList`,
     { data: params },
     '1'
+  )
+}
+
+export const scanQrcode = params => {
+  return invokePermitNoOpenid(`${baseUrl}/scanQrcode`, { data: params }, '', '1')
+} // 开放平台二维码-扫码回传
+
+export const authQrcode = params => {
+  return invokeAuthenticate(`${baseUrl}/authQrcode`, { data: params }, '1')
+} // 开放平台二维码-授权回传
+// 根据面单账号或客户编码查询未绑定面单信息
+export const queryUnboundEorderAccountApi = params => {
+  return invokeAuthenticate(
+      `${baseUrl}/queryUnboundEorderAccount`,
+      { data: params },
+      '1'
+  )
+}
+// 根据当前手机号判断手动绑单模式
+export const estimateBindingElectronicPatternApi = params => {
+  return invokeAuthenticate(
+      `${baseUrl}/estimateBindingElectronicPattern`,
+      { data: params },
+      '1'
+  )
+}
+// 绑定电子面单
+export const confirmPhoneBatchApi = params => {
+  return invokeAuthenticate(
+      `${baseUrl}/confirmPhoneBatch`,
+      { data: params },
+      '1'
+  )
+}
+// 更换其他手机号绑单
+export const changePhoneBindingElectronicApi = params => {
+  return invokeAuthenticate(
+      `${baseUrl}/changePhoneBindingElectronic`,
+      { data: params },
+      '1'
+  )
+}
+// 账号绑单发送手机验证码
+export const smsCodeApi = params => {
+  return invokeAuthenticate(
+      `${baseUrl}/electronicSet/smsCode`,
+      { data: params },
+      '1'
+  )
+}
+// 手机绑单图片验证码
+export const getGraphicVerificationCodeCommonApi = params => {
+  return invokeAuthenticate(
+      `${baseUrl}/getGraphicVerificationCodeCommon`,
+      { data: params },
+      '1'
+  )
+}
+// 更换手机号验证码
+export const getSmsCodeCommonApi = params => {
+  return invokeAuthenticate(
+      `${baseUrl}/getSmsCodeCommon`,
+      { data: params },
+      '1'
+  )
+}
+// 获取当前用户获取短信验证码
+export const getSmsCodeCommonCurrentApi = params => {
+  return invokeAuthenticate(
+      `${baseUrl}/getSmsCodeCommonCurrent`,
+      { data: params },
+      '1'
+  )
+}
+// 账号绑单
+export const bindEorderAccountApi = params => {
+  return invokeAuthenticate(
+      `${baseUrl}/bindEorderAccount`,
+      { data: params },
+      '1'
+  )
+}
+// 账号绑单发送短信验证码
+export const sendElectronicBindingSmsApi = params => {
+  return invokeAuthenticate(
+      `${baseUrl}/sendElectronicBindingSms`,
+      { data: params },
+      '1'
+  )
+}
+// 当前手机号绑单发送验证码
+export const getSelfBindingElectronicSmsCodeApi = params => {
+  return invokeAuthenticate(
+      `${baseUrl}/getSelfBindingElectronicSmsCode`,
+      { data: params },
+      '1'
+  )
+}
+// 绑单图形验证码
+export const getGraphicCodeApi = params => {
+  return invokeAuthenticate(
+      `${baseUrl}/getGraphicCode`,
+      { data: params },
+      '1'
   )
 }
 
