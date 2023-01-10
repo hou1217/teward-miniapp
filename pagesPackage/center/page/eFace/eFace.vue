@@ -8,7 +8,6 @@
 			<view class="eface-tab-col" :class="active===2 ? 'active' : ''" @tap="choiceTab(2)">
 				<view class="eface-tab-text">手机号绑定</view>
 				<view class="eface-tab-line"></view>
-				<view class="eface-tab-tips">仅支持中通</view>
 			</view>
 		</view>
 		<view class="content-area" v-if="active===2">
@@ -41,7 +40,7 @@
 				<view class="mobile-eface-list">
 					<view class="mobile-eface-col" v-for="item in mobileEfaceList" :key="item.electronic">
 						<view class="mobile-eface-col-left">
-							<image mode="scaleToFill" src="../../../static/image/bs.png" class="mobile-eface-col-left-image"></image>
+							<image mode="scaleToFill" :src="item.icon" class="mobile-eface-col-left-image"></image>
 							<view class="mobile-eface-col-left-info">
 								<view class="mobile-eface-account">{{item.electronic}}</view>
 								<view class="mobile-eface-shop-name">店铺名称：{{item.shopName}}</view>
@@ -246,7 +245,7 @@
 				</template>
 
 			</view>
-			<view class="prompt">
+			<view class="prompt" v-if="form.expressNo !=='ZTO'">
 				<view>温馨提示：</view>
 				<view>1.如果您是普通散户，就不需要维护账号可直接打单。</view>
 				<view>2.如果您是大客户，需要维护电子面单账号，账号名称就是大客户号。</view>
@@ -395,8 +394,8 @@
 				companyList: list,
 				placeholderText: '请输入合作网点提供的面单账号',
 				form: {
-					expressNo: '',
-					expressName: '',
+					expressNo: 'ZTO',
+					expressName: '中通快递',
 					interSecrest: '',
 					companyId: '',
 					siteCode: '',
@@ -551,7 +550,17 @@
 					});
 					return
 				}
-				if (!res.result) return
+				if (!res.result) {
+					this.siteCode = ''
+					this.siteName = ''
+					this.form.siteCode = ''
+					this.form.siteName = ''
+					this.form.mobile = ''
+					this.siteIndex = 0
+					this.siteList = []
+					this.efaceList = []
+					return
+				}
 				this.isCustomer = !res.result.canSecretKeyAuth
 				this.online = res.result.online
 				this.typeActive = 1
@@ -571,6 +580,10 @@
 					this.showTk = true
 				} else {
 					this.$nextTick(() => {
+						res.result.sheetCoList.forEach(i => {
+							this.$set(i, 'checked', true)
+						})
+						this.efaceAllSelected = true
 						this.setData({
 							siteList: res.result.siteInfoCOList || [],
 							siteIndex: 0,
@@ -579,7 +592,7 @@
 							'form.siteCode': res.result.siteInfoCOList[0].siteCode,
 							'form.mobile': res.result.siteInfoCOList[0].contactNumber,
 							'form.siteName': res.result.siteInfoCOList[0].siteName,
-							efaceList: res.result.sheetCoList || []
+							efaceList: res.result.sheetCoList
 						});
 					});
 					this.$refs.efacePopup.open()
@@ -917,7 +930,9 @@
 				}
 			},
 			showSite: function() {
-				this.showTk = true
+				if (this.siteList && this.siteList.length > 0) {
+					this.showTk = true
+				}
 			},
 
 			closeTk: function() {
@@ -1004,41 +1019,89 @@
 				} else if (this.active === 1) {
 					if (!list.companyId) {
 						if (list.expressNo === 'SF') {
-							showToast('请输入顺丰月结号', this.circle);
+							uni.showToast({
+								title: '请输入顺丰月结号',
+								icon: 'none',
+								mask: true
+							});
 							return;
 						} else if (list.expressNo === 'ZJS') {
-							showToast('请输入EMS大客户号', this.circle);
+							uni.showToast({
+								title: '请输入EMS大客户号',
+								icon: 'none',
+								mask: true
+							});
 							return;
 						} else if (list.expressNo === 'ZTO') {
-							showToast('请输入面单账号或客户编码', this.circle);
+							uni.showToast({
+								title: '请输入面单账号或客户编码',
+								icon: 'none',
+								mask: true
+							});
+							
 							return;
-						} {
-							showToast('请输入电子面单账号', this.circle);
+						} else {
+							uni.showToast({
+								title: '请输入电子面单账号',
+								icon: 'none',
+								mask: true
+							});
 							return;
 						}
 					}
 					if (list.expressNo === 'ZTO' && this.isCustomer && !list.electronic) {
-						showToast('请选择要绑定的电子面单', this.circle);
+						
+						uni.showToast({
+							title: '请选择要绑定的电子面单',
+							icon: 'none',
+							mask: true
+						});
+						return;
 					}
 					if ((list.expressNo === 'ZTO') && !list.siteCode) {
-						showToast('请选择合作网点', this.circle);
+						uni.showToast({
+							title: '请选择合作网点',
+							icon: 'none',
+							mask: true
+						});
+						
 						return;
 					}
 					if ((list.expressNo === 'ST') && !list.siteName) {
-						showToast('请输入合作网点', this.circle);
+						uni.showToast({
+							title: '请输入合作网点',
+							icon: 'none',
+							mask: true
+						});
+						
 						return;
 					}
 					if ((list.expressNo !== 'ZTO' && list.expressNo !== 'SF' && list.expressNo !== 'ZJS' && list.expressNo !== 'EMS') && !list
 						.interSecrest) {
-						showToast('请输入账号密码', this.circle);
+							uni.showToast({
+								title: '请输入账号密码',
+								icon: 'none',
+								mask: true
+							});
+						
 						return;
 					}
 					if (list.expressNo === 'ZTO' && this.typeActive === 2 && !list.interSecrest) {
-						showToast('请输入账号密码', this.circle);
+						uni.showToast({
+							title: '请输入账号密码',
+							icon: 'none',
+							mask: true
+						});
+						
 						return;
 					}
 					if (list.expressNo === 'ZTO' && this.typeActive === 1 && !list.code) {
-						showToast('请输入短信验证码', this.circle);
+						uni.showToast({
+							title: '请输入短信验证码',
+							icon: 'none',
+							mask: true
+						});
+						
 						return;
 					}
 					if (list.expressNo === 'SF') {
@@ -1054,7 +1117,7 @@
 								keyword: list.companyId,
 								siteName: this.siteName,
 								siteCode: this.siteCode,
-								siteInfoCO: JSON.stringify(this.siteList[this.changeSite[0]]),
+								siteInfoCO: null,
 								crmCustomerCode: this.isCustomer ? list.companyId : '',
 								sheetCoList: this.isCustomer ? JSON.stringify(this.hasSelectedList) : ''
 							})
@@ -1413,7 +1476,7 @@
 				.mobile-eface-col-left-info {
 					padding-left: 12rpx;
 					.mobile-eface-account {
-						font-size: 26rpx;
+						font-size: 28rpx;
 						font-weight: 400;
 						color: #333333;
 					}
@@ -1496,7 +1559,7 @@
 		.eface-popup-num {
 			padding: 20rpx 30rpx;
 			background-color: #F3F3F3;
-			font-size: 28rpx;
+			font-size: 26rpx;
 			font-weight: 400;
 			color: #999999;
 		}
@@ -1682,7 +1745,11 @@
 			align-items: center;
 			width: 160rpx;
 
-			.zto-left-text {}
+			.zto-left-text {
+				font-size: 28rpx;
+				color: #333333;
+				font-weight: 500;
+			}
 
 			.zto-left-tips {
 				position: relative;
@@ -1739,7 +1806,7 @@
 	}
 
 	/deep/.placeholder32 {
-		font-size: 26rpx !important;
+		font-size: 28rpx !important;
 		font-weight: normal !important;
 		color: #999999 !important;
 	}
@@ -1775,7 +1842,7 @@
 
 		.picker {
 			font-size: 28rpx;
-			font-weight: bold;
+			font-weight: 400;
 			color: #333333;
 
 		}
@@ -1793,12 +1860,12 @@
 		box-sizing: border-box;
 		display: inline-block;
 		vertical-align: middle;
-		font-weight: bold
+		font-weight: 400;
 	}
 
 	.lable {
 		font-size: 28rpx;
-		font-weight: 400;
+		font-weight: 500;
 		color: #333333;
 		vertical-align: middle;
 		width: 160rpx;
