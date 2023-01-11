@@ -963,7 +963,7 @@
 							return;
 						}
 					}
-					if (list.expressNo === 'ZTO' && this.isCustomer && !list.electronic) {
+					if (list.expressNo === 'ZTO' && this.isCustomer && (!this.sureSelectedList || this.sureSelectedList.length === 0)) {
 						
 						uni.showToast({
 							title: '请选择要绑定的电子面单',
