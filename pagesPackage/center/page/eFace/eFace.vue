@@ -258,7 +258,7 @@
 			<button class="save-btn" type="primary" @tap="saveData">提交</button>
 		</view>
 		<!-- 更换手机号 -->
-		<uni-popup ref="changeMobilePopup" type="bottom">
+		<!-- <uni-popup ref="changeMobilePopup" type="bottom">
 			<view class="change-popup-content">
 				<image mode="scaleToFill" @tap="closeChangeMobile" class="close-btn" src="https://fscdn.zto.com/fs41/M04/9F/1E/CgRRbWO1PUCATy1UAAADswDn0iQ168.png"></image>
 				<view class="change-popup-content-header">
@@ -288,7 +288,7 @@
 					<button class="sure-change-btn" :disabled="!changeMobileForm.mobile || !changeMobileForm.verImage || !changeMobileForm.code" type="primary" @tap="sureChangeMobile">确定</button>
 				</view>
 			</view>
-		</uni-popup>
+		</uni-popup> -->
 		<uni-popup ref="efacePopup" type="bottom" background-color="#fff">
 			<view class="eface-popup-content">
 				<view class="eface-popup-content-header">
@@ -432,7 +432,9 @@
 			};
 		},
 		onUnload() {
-			clearInterval(this.timer)
+			console.log('onUnload')
+			this.timer && clearInterval(this.timer)
+			this.timer3 && clearInterval(this.timer3)
 		},
 		/**
 		 * 生命周期函数--监听页面加载
@@ -479,7 +481,21 @@
 		 * 生命周期函数--监听页面显示
 		 */
 		onShow: function () {
+			let pages = getCurrentPages();
+		    let currPage = pages[pages.length-1];
+			if(currPage.data.changeMobile == undefined || currPage.data.changeMobile === ''){
 
+			}else{
+				this.changeMobile = currPage.data.changeMobile
+				console.log('this.changeMobile',this.changeMobile)
+			}
+			console.log('currPage.data.mobileEfaceList', currPage.data.mobileEfaceList)
+			console.log('this.mobileEfaceList', this.mobileEfaceList)
+			if(currPage.data.mobileEfaceList == undefined || currPage.data.mobileEfaceList === ''){
+				console.log('mobileEfaceList =============')
+			}else{
+				this.mobileEfaceList = [...currPage.data.mobileEfaceList]
+			}
 		},
 		methods: {
 			async getMobilePic() {
@@ -608,27 +624,11 @@
 				this.$refs.efacePopup.open()
 			},
 			showChangePop() {
-				this.getChangeMobileVerImage()
-				this.time2 = 60
-				this.$refs.changeMobilePopup.open()
-			},
-			getChangeMobileVerImage() {
-				getGraphicVerificationCodeCommonApi({
-					type: 6
-				}).then((res)=> {
-					if (res.status) {
-						this.changeMobileForm.codeImage = res.result.image
-						this.changeMobileForm.picId = res.result.picId
-						console.log('this.changeMobileForm', this.changeMobileForm)
-					} else {
-						uni.showToast({
-							title: res.message,
-							icon: 'none',
-							mask: true
-						});
-					}
+				uni.navigateTo({
+					url: '/pagesPackage/center/page/changeMobile/changeMobile'
 				})
 			},
+			
 			showMobileToolTips() {
 				this.isMobileTooltips = true
 			},
@@ -641,39 +641,7 @@
 			closeAccountToolTips() {
 				this.isAccountTooltips = false
 			},
-			closeChangeMobile() {
-				clearInterval(this.timer2)
-				this.changeMobileForm = {
-					mobile: '',
-					verImage: '',
-					code: '',
-					codeImage: '',
-					captchaCodeId: ''
-				}
-				this.$refs.changeMobilePopup.close()
-			},
-			async sureChangeMobile() {
-				uni.showLoading({
-					title: '查询中...',
-					mask: true
-				})
-				const res = await changePhoneBindingElectronicApi({
-					phone: this.changeMobileForm.mobile,
-					code: this.changeMobileForm.code
-				})
-				uni.hideLoading()
-				if (!res.status) {
-					uni.showToast({
-						title: res.message,
-						icon: 'none',
-						mask: true
-					});
-					return
-				}
-				this.mobileEfaceList = res.result
-				this.changeMobile = this.changeMobileForm.mobile
-				this.closeChangeMobile()
-			},
+
 			closeEface() {
 				this.$refs.efacePopup.close()
 			},
@@ -744,65 +712,7 @@
 				}
 				console.log(this.hasSelectedList)
 			},
-			async getChangeMobileCode() {
-				if (isBlank(this.changeMobileForm.mobile)) {
-				    uni.showToast({
-				        title: '请输入手机号',
-				        icon: 'none',
-				        mask: true
-				    });
-				    return;
-				}
-
-				if (!isMobile(this.changeMobileForm.mobile)) {
-				    uni.showToast({
-				        title: '手机号格式有误',
-				        icon: 'none',
-				        mask: true
-				    });
-				    return;
-				}
-
-				if (!this.changeMobileForm.verImage) {
-				    uni.showToast({
-				        title: '请输入图片验证码',
-				        icon: 'none',
-				        mask: true
-				    });
-				    return;
-				}
-
-				uni.showLoading({
-				    title: '发送中...',
-				    mask: true
-				});
-				console.log('this.changeMobileForm', this.changeMobileForm)
-				const res = await getSmsCodeCommonApi({
-				    mobile: this.changeMobileForm.mobile,
-				    picCode: this.changeMobileForm.verImage,
-				    picId: this.changeMobileForm.picId,
-					codeType: 6
-				});
-				uni.hideLoading();
-				if (res.status) {
-				    this.timer2 = 59;
-				    this.timer2=setInterval(() => {
-				    	if (this.time2 > 0) {
-				    		this.time2--
-				    	} else {
-				    		this.time2 = 60
-				    		clearInterval(this.timer2)
-				    	}
-				    }, 1000)
-				} else {
-				    uni.showToast({
-				        title: res.message,
-				        icon: 'none',
-				        mask: true
-				    });
-				    this.getChangeMobileVerImage();
-				}
-			},
+			
 			async getSelfMessage() {
 				if (!this.mobileBindForm.verImage) {
 					uni.showToast({

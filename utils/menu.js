@@ -295,6 +295,9 @@ export const menuList = [{
 }, {
   url: 'pagesActivity/startLottery/index',
   name: '商家节抽奖页面'
+}, {
+  url: 'pagesPackage/center/page/changeMobile/changeMobile',
+  name: '更换手机号'
 }]
 export function formatName(url) {
   if (!url) return ''

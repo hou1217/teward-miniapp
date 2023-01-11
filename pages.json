@@ -338,6 +338,15 @@
     {
       "root": "pagesPackage",
       "pages": [
+		  {
+		    "path": "center/page/changeMobile/changeMobile",
+		    "style": {
+		      "navigationBarTitleText": "更换手机号",
+		      "navigationBarBackgroundColor": "#fff",
+		      "navigationBarTextStyle": "black",
+		      "enablePullDownRefresh": false
+		    }
+		  },
         {
           "path": "center/page/nickAndPhoto/index",
           "style": {
