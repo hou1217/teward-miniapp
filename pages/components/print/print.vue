@@ -1328,7 +1328,7 @@ export default {
           for(let i=0;i<choicePhoneList.length;i++){
             if(!choicePhoneList[i]){
               uni.showToast({
-                title: '密钥签收服务要求收件人手机号不能为空，请检查订单',
+                title: '密钥签收服务要求收件人手机号不能为空',
                 mask: true,
                 icon: 'none'
               });
@@ -1341,7 +1341,7 @@ export default {
           let phoneNum=this.lists[this.selectIndex].recMobile
           if(!phoneNum) {
             uni.showToast({
-              title: '密钥签收服务要求收件人手机号不能为空，请检查订单',
+              title: '密钥签收服务要求收件人手机号不能为空',
               mask: true,
               icon: 'none'
             });
@@ -1590,7 +1590,7 @@ export default {
           for(let i=0;i<choicePhoneList.length;i++){
             if(!choicePhoneList[i]){
               uni.showToast({
-                title: '密钥签收服务要求收件人手机号不能为空，请检查订单',
+                title: '密钥签收服务要求收件人手机号不能为空',
                 mask: true,
                 icon: 'none'
               });
@@ -1603,7 +1603,7 @@ export default {
           let phoneNum=this.lists[this.selectIndex].recMobile
           if(!phoneNum) {
             uni.showToast({
-              title: '密钥签收服务要求收件人手机号不能为空，请检查订单',
+              title: '密钥签收服务要求收件人手机号不能为空',
               mask: true,
               icon: 'none'
             });

@@ -581,7 +581,7 @@ export default {
       if(selectedService.includes(26)){
         if(!this.list.recMobile){
           uni.showToast({
-            title: '密钥签收服务要求收件人手机号不能为空，请检查订单',
+            title: '密钥签收服务要求收件人手机号不能为空',
             mask: true,
             icon: 'none'
           });
@@ -839,7 +839,7 @@ export default {
       if(selectedService.includes(26)){
         if(!this.list.recMobile){
           uni.showToast({
-            title: '密钥签收服务要求收件人手机号不能为空，请检查订单',
+            title: '密钥签收服务要求收件人手机号不能为空',
             mask: true,
             icon: 'none'
           });
