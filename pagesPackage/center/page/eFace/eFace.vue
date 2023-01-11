@@ -551,6 +551,8 @@
 					return
 				}
 				if (!res.result) {
+					this.isCustomer = false
+					this.online = false
 					this.siteCode = ''
 					this.siteName = ''
 					this.form.siteCode = ''
@@ -584,6 +586,8 @@
 							this.$set(i, 'checked', true)
 						})
 						this.efaceAllSelected = true
+						this.hasSelectedList = res.result.sheetCoList.filter(i => i.checked)
+						this.sureSelectedList = this.hasSelectedList.map(item => {return item.companyId})
 						this.setData({
 							siteList: res.result.siteInfoCOList || [],
 							siteIndex: 0,
