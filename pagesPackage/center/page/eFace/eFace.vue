@@ -204,7 +204,7 @@
 							<view class="zto-left-tips">
 								<view class="tool-tips mobile-tool-tips" v-if="isMobileTooltips">
 									<view class="tool-content">
-										<view class="tool-text">若无手机号或手机号不对可联系网点修改</view>
+										<view class="tool-text">此手机号是您预留合作网点的联系方式</view>
 										<view class="tool-close" @tap="closeMobileToolTips"></view>
 									</view>
 									<view class="tool-arrow"></view>
@@ -1389,6 +1389,7 @@
 				}
 				.mobile-eface-col-left-info {
 					padding-left: 12rpx;
+					flex: 1;
 					.mobile-eface-account {
 						font-size: 28rpx;
 						font-weight: 400;
