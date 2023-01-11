@@ -38,7 +38,7 @@
 					<view class="mobile-all-btn" @tap="mobileAllChange">{{ mobileEfaceAllSelected ? '取消全选' : '全选'}}</view>
 				</view>
 				<view class="mobile-eface-list">
-					<view class="mobile-eface-col" v-for="item in mobileEfaceList" :key="item.electronic">
+					<view class="mobile-eface-col" v-for="item in mobileEfaceList" :key="item.electronic" @tap="changeMobileEface(item)" >
 						<view class="mobile-eface-col-left">
 							<image mode="scaleToFill" :src="item.icon" class="mobile-eface-col-left-image"></image>
 							<view class="mobile-eface-col-left-info">
@@ -47,7 +47,7 @@
 							</view>
 						</view>
 						<view class="mobile-eface-col-right">
-							<radio @tap="changeMobileEface(item)" color="#0659EE" style="transform:scale(0.7)" :value="item.electronic" :checked="item.checked" />
+							<radio color="#0659EE" style="transform:scale(0.7)" :value="item.electronic" :checked="item.checked" />
 						</view>
 					</view>
 				</view>
@@ -1500,7 +1500,7 @@
 		.eface-bottom {
 			width: 100%;
 			background: #fff;
-			padding: 20rpx 0 70rpx;
+			padding: 20rpx 0 40rpx;
 			display: flex;
 			align-items: center;
 			justify-content: space-between;
