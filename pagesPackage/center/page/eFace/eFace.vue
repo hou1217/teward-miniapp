@@ -558,6 +558,9 @@
 					keyword: this.form.companyId
 				})
 				uni.hideLoading()
+				this.form.verImage = ''
+				this.form.picId = ''
+				this.form.code = ''
 				if (!res.status) {
 					uni.showToast({
 						title: res.message,
@@ -566,6 +569,7 @@
 					});
 					return
 				}
+				
 				if (!res.result) {
 					this.isCustomer = false
 					this.online = false
@@ -579,6 +583,7 @@
 					this.efaceList = []
 					return
 				}
+				
 				this.isCustomer = !res.result.canSecretKeyAuth
 				this.online = res.result.online
 				this.typeActive = 1

@@ -1240,6 +1240,9 @@ export default {
       if (resCheck.result && resCheck.result.expressNo) {
         params.expressNo = resCheck.result.expressNo
       }
+	  console.log('item', item)
+	  const platformIdList = [item.plateFormId]
+	  params.platformIdList = JSON.stringify(platformIdList)
       const res = await getUserElectrialInfoMini({
         callChannel: 'miniApp',
         ...params
@@ -2288,6 +2291,7 @@ export default {
       let agentOrder = []; // 直接打印
       let courierOrder = []
       let plateFormId = ''
+	  let platformIdList = []
       if (this.printAll > 10) {
         uni.showModal({
           title: '提示',
@@ -2302,6 +2306,7 @@ export default {
       this.checked.map((item, index) => {
         if (item) {
           plateFormId = this.lists[index].plateFormId
+		  platformIdList.push(this.lists[index].plateFormId)
           ids.push(this.lists[index].id)
           express.push(this.lists[index].expressNo);
           plate.push(this.lists[index].plateFormID);
@@ -2401,7 +2406,8 @@ export default {
         } else {
           params.platformId = plateFormId
         }
-
+		console.log('platformIdList', platformIdList)
+		params.platformIdList = JSON.stringify(platformIdList)
         const res = await getUserElectrialInfoMini({
           callChannel: 'miniApp',
           ...params

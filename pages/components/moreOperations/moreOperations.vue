@@ -1631,7 +1631,9 @@ export default {
 				} else {
 					params.platformId = this.list.plateFormId
 				}
-
+				console.log('this.list', this.list)
+				const platformIdList = [this.list.plateFormId]
+				params.platformIdList = JSON.stringify(platformIdList)
 				const res = await getUserElectrialInfoMini({
 					callChannel: 'miniApp',
 					...params
