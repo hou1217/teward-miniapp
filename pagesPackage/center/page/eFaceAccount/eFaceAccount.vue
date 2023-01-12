@@ -7,6 +7,8 @@
     <view class="money"><text wx:if="{{item.count}}">余额：{{item.count}}</text></view>
     <text class="bind {{ item.isBind === '未绑定' ? 'unBind' : ''}}">{{item.isBind}}</text>
   </view> -->
+
+
         <view class="faceAccountList">
             <view class="no-face-account" v-if="agreementCourierCount === 0 && branchAccountCount === 0 && shareAccountCount === 0">您还未添加面单账号</view>
 
@@ -97,10 +99,10 @@
                 </view>
             </view>
 
-            <view class="branch-account-list" v-if="branchAccountCount || agreementCourierCount">
+            <view class="branch-account-list" >
                 <view class="title">
                     <text>我的账号</text>
-                    <text>（{{ branchAccountCount + agreementCourierCount }}）</text>
+                    <text>({{platformElectronicList && platformElectronicList.length > 0?platformElectronicList.length+1:0}})</text>
                 </view>
 				<view class="listBox" v-for="(item, index) in agreementCourierList" :key="index">
 					<view class="list" @tap.stop.prevent="selectFaceAccount" data-type="agreementCourier" :data-item="item">
@@ -180,6 +182,7 @@
                 </view>
 				<view class="listBox" v-for="(item, index) in platformElectronicList" :key="index">
 				    <view class="list" @tap.stop.prevent="selectFaceAccount" data-type="branchAccount" :data-item="item">
+
 				        <view class="account-header">
                   <view v-if="item.sheetType===2" class="account-header-box">
                     <image class="account-type-icon" src="/pagesPackage/static/image/cainiao.png"></image>
@@ -646,6 +649,8 @@ export default {
 								}
 							});
 						}
+
+            console.log(data.result.platformElectronic,"data.result.platformElectronic")
                         that.setData({
                             list: data.result.sheetInfoResponseList,
 							platformElectronicList: data.result.platformElectronic || [],
