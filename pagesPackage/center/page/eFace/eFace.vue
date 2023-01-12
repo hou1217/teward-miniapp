@@ -10,7 +10,7 @@
 				<view class="eface-tab-line"></view>
 			</view>
 		</view>
-		<view class="content-area" v-if="active===2">
+		<view class="content-area flex" v-if="active===2">
 			<view class="mobile-tips">手机号绑单方式只适用于中通电子面单</view>
 			<view class="content">
 				<view class="info">
@@ -24,6 +24,31 @@
 
 					</view>
 				</view>
+				<template v-if="!changeMobile && mobileEfaceList && mobileEfaceList.length > 0">
+					<view class="info">
+						<text class="lable">图形验证码</text>
+						<view class="info-right">
+							<input class="input" placeholder="请输入"
+								v-model="mobileBindForm.verImage" placeholder-class="placeholder32" />
+						</view>
+						<view class="ver-pic">
+							<image mode="scaleToFill" @tap="getMobilePic" class="ver-pic-image" :src="mobileBindForm.mobilePic"></image>
+						</view>
+					</view>
+					<view class="info">
+						<text class="lable">短信验证码</text>
+						<view class="info-right">
+							<input class="input" placeholder="请输入"
+								v-model="mobileBindForm.code" placeholder-class="placeholder32" />
+						</view>
+						<view class="ver-message" v-if="time===60" @tap="getSelfMessage">
+							获取验证码
+						</view>
+						<view class="ver-has-message" v-else>
+							{{time}}s
+						</view>
+					</view>
+				</template>
 			</view>
 			<view class="content flex1" v-if="!mobileEfaceList || mobileEfaceList.length === 0">
 				<view class="mobile-list-null">
@@ -32,7 +57,7 @@
 					<view class="mobile-list-null-text">请更换其他手机号尝试</view>
 				</view>
 			</view>
-			<view class="content" v-else>
+			<view class="content flex flex1" style="margin-bottom: 20rpx;" v-else>
 				<view class="mobile-eface-header">
 					<view class="mobile-eface-header-text">根据手机号查询到以下可绑定的电子面单</view>
 					<view class="mobile-all-btn" @tap="mobileAllChange">{{ mobileEfaceAllSelected ? '取消全选' : '全选'}}</view>
@@ -49,31 +74,6 @@
 						<view class="mobile-eface-col-right">
 							<radio color="#0659EE" style="transform:scale(0.7)" :checked="item.checked" />
 						</view>
-					</view>
-				</view>
-			</view>
-			<view class="content" v-if="!changeMobile && mobileEfaceList && mobileEfaceList.length > 0">
-				<view class="info">
-					<text class="lable">图形验证码</text>
-					<view class="info-right">
-						<input class="input" placeholder="请输入"
-							v-model="mobileBindForm.verImage" placeholder-class="placeholder32" />
-					</view>
-					<view class="ver-pic">
-						<image mode="scaleToFill" @tap="getMobilePic" class="ver-pic-image" :src="mobileBindForm.mobilePic"></image>
-					</view>
-				</view>
-				<view class="info">
-					<text class="lable">短信验证码</text>
-					<view class="info-right">
-						<input class="input" placeholder="请输入"
-							v-model="mobileBindForm.code" placeholder-class="placeholder32" />
-					</view>
-					<view class="ver-message" v-if="time===60" @tap="getSelfMessage">
-						获取验证码
-					</view>
-					<view class="ver-has-message" v-else>
-						{{time}}s
 					</view>
 				</view>
 			</view>
@@ -1090,7 +1090,6 @@
 								keyword: list.companyId,
 								siteName: this.siteName,
 								siteCode: this.siteCode,
-								siteInfoCO: null,
 								crmCustomerCode: this.isCustomer ? list.companyId : '',
 								sheetCoList: this.isCustomer ? JSON.stringify(this.hasSelectedList) : ''
 							})
@@ -1315,6 +1314,11 @@
 	};
 </script>
 <style lang="scss" scoped>
+	.flex {
+		display: flex;
+		flex-direction: column;
+		flex: 1;
+	}
 	.change-popup-content {
 		height: 100vh;
 		background: linear-gradient(180deg, #E3F2FF 0%, #F3F3F3 100%);
@@ -1391,13 +1395,13 @@
 			color: #333333;
 		}
 	}
+	
 	.container {
 		display: flex;
 		flex-direction: column;
 		height: 100vh;
 		.content-area {
 			flex: 1;
-			overflow-y: auto;
 			.mobile-list-null {
 				padding: 120rpx 0;
 				text-align: center;
@@ -1438,6 +1442,7 @@
 	}
 	.mobile-eface-list {
 		overflow-y: auto;
+		height: 620rpx;
 		.mobile-eface-col {
 			padding: 24rpx 28rpx;
 			display: flex;
@@ -1706,7 +1711,7 @@
 	}
 
 	.content {
-		margin: 20rpx;
+		margin: 20rpx 20rpx 0 20rpx;
 		background-color: #ffffff;
 		border-radius: 24rpx;
 		&.flex1 {
