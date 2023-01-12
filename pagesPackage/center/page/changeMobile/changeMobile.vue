@@ -167,13 +167,15 @@
 					});
 					return
 				}
-				res.result.forEach(item => {
-					this.$set(item, 'checked', true)
-				})
+				if (res.result && res.result.length > 0) {
+					res.result.forEach(item => {
+						this.$set(item, 'checked', true)
+					})
+				}
 				let lastPage = getCurrentPages()[getCurrentPages().length - 2];
 				lastPage.setData({
 				    mobileEfaceList: res.result || [],
-					mobileEfaceAllSelected: true,
+					mobileEfaceAllSelected: res.result ? true : false,
 					mobileHasSelectedList: res.result ? [...res.result] : [],
 				    changeMobile: this.changeMobileForm.mobile
 				});

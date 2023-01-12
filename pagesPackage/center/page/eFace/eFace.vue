@@ -10,7 +10,7 @@
 				<view class="eface-tab-line"></view>
 			</view>
 		</view>
-		<view class="content-area flex" v-if="active===2">
+		<view class="content-area" v-if="active===2">
 			<view class="mobile-tips">手机号绑单方式只适用于中通电子面单</view>
 			<view class="content">
 				<view class="info">
@@ -50,14 +50,14 @@
 					</view>
 				</template>
 			</view>
-			<view class="content flex1" v-if="!mobileEfaceList || mobileEfaceList.length === 0">
+			<view class="content flex1" style="margin-bottom: 20rpx;" v-if="!mobileEfaceList || mobileEfaceList.length === 0">
 				<view class="mobile-list-null">
 					<image class="mobile-list-null-image" src="https://fscdn.zto.com/fs41/M08/8D/DE/CgRRbWO1H7qALJKDAADMEzcNPEc048.png"></image>
 					<view class="mobile-list-null-text">未查询到可绑定的电子面单账号</view>
 					<view class="mobile-list-null-text">请更换其他手机号尝试</view>
 				</view>
 			</view>
-			<view class="content flex flex1" style="margin-bottom: 20rpx;" v-else>
+			<view class="content"  :class="changeMobile ? 'change-mobile' : 'self-mobile'" v-else>
 				<view class="mobile-eface-header">
 					<view class="mobile-eface-header-text">根据手机号查询到以下可绑定的电子面单</view>
 					<view class="mobile-all-btn" @tap="mobileAllChange">{{ mobileEfaceAllSelected ? '取消全选' : '全选'}}</view>
@@ -574,7 +574,21 @@
 				}
 			},
 			async checkAccount() {
-				if (!this.form.companyId) return false
+				if (!this.form.companyId) {
+					this.form.verImage = ''
+					this.form.code = ''
+					this.isCustomer = false
+					this.online = false
+					this.siteCode = ''
+					this.siteName = ''
+					this.form.siteCode = ''
+					this.form.siteName = ''
+					this.form.mobile = ''
+					this.siteIndex = 0
+					this.siteList = []
+					this.efaceList = []
+					return false
+				}
 				uni.showLoading({
 					title: '查询中...',
 					mask: true
@@ -1091,7 +1105,7 @@
 								siteName: this.siteName,
 								siteCode: this.siteCode,
 								crmCustomerCode: this.isCustomer ? list.companyId : '',
-								sheetCoList: this.isCustomer ? JSON.stringify(this.hasSelectedList) : ''
+								sheetCoList: this.isCustomer ? JSON.stringify(this.hasSelectedList) : []
 							})
 							if (!res.status) {
 								uni.showToast({
@@ -1401,7 +1415,9 @@
 		flex-direction: column;
 		height: 100vh;
 		.content-area {
-			flex: 1;
+			display: flex;
+			flex-direction: column;
+			height: calc(100vh - 240rpx);
 			.mobile-list-null {
 				padding: 120rpx 0;
 				text-align: center;
@@ -1442,7 +1458,10 @@
 	}
 	.mobile-eface-list {
 		overflow-y: auto;
-		height: 620rpx;
+		height: calc(100% - 80rpx);
+		// &.change-mobile {
+		// 	height: 880rpx !important;
+		// }
 		.mobile-eface-col {
 			padding: 24rpx 28rpx;
 			display: flex;
@@ -1714,6 +1733,14 @@
 		margin: 20rpx 20rpx 0 20rpx;
 		background-color: #ffffff;
 		border-radius: 24rpx;
+		&.self-mobile {
+			height: calc(100% - 500rpx);
+			margin-bottom: 20rpx;
+		}
+		&.change-mobile {
+			height: calc(100% - 230rpx);
+			margin-bottom: 20rpx;
+		}
 		&.flex1 {
 			flex: 1;
 		}
