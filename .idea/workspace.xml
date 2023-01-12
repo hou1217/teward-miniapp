@@ -3,13 +3,9 @@
   <component name="ChangeListManager">
     <list default="true" id="11c973cb-249f-46e4-aba0-765e2e78f0a1" name="默认的" comment="feat: 初始化上传">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/manifest.json" beforeDir="false" afterPath="$PROJECT_DIR$/manifest.json" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/pages/common/orderDetail/orderDetail.vue" beforeDir="false" afterPath="$PROJECT_DIR$/pages/common/orderDetail/orderDetail.vue" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/pages/components/editExpress/editExpress.vue" beforeDir="false" afterPath="$PROJECT_DIR$/pages/components/editExpress/editExpress.vue" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/pages/printedDetail/printedDetail.vue" beforeDir="false" afterPath="$PROJECT_DIR$/pages/printedDetail/printedDetail.vue" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/pages/printingDetail/printingDetail.vue" beforeDir="false" afterPath="$PROJECT_DIR$/pages/printingDetail/printingDetail.vue" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/pagesPackage/bill-detail/bill-detail.vue" beforeDir="false" afterPath="$PROJECT_DIR$/pagesPackage/bill-detail/bill-detail.vue" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/pagesPackage/center/page/eFaceAccount/eFaceAccount.vue" beforeDir="false" afterPath="$PROJECT_DIR$/pagesPackage/center/page/eFaceAccount/eFaceAccount.vue" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/pagesPackage/newOrder/newOrder.vue" beforeDir="false" afterPath="$PROJECT_DIR$/pagesPackage/newOrder/newOrder.vue" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/service/print.js" beforeDir="false" afterPath="$PROJECT_DIR$/service/print.js" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
@@ -93,7 +89,7 @@
       <workItem from="1672794004778" duration="34625000" />
       <workItem from="1673156773829" duration="5100000" />
       <workItem from="1673417333359" duration="11083000" />
-      <workItem from="1673485428734" duration="4250000" />
+      <workItem from="1673485428734" duration="7985000" />
     </task>
     <task id="LOCAL-00001" summary="feat: 初始化上传">
       <created>1647856522933</created>

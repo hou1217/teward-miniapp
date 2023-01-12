@@ -102,7 +102,7 @@
             <view class="branch-account-list" >
                 <view class="title">
                     <text>我的账号</text>
-                    <text>({{platformElectronicList && platformElectronicList.length > 0?platformElectronicList.length+1:0}})</text>
+                    <text>({{myAccount}})</text>
                 </view>
 				<view class="listBox" v-for="(item, index) in agreementCourierList" :key="index">
 					<view class="list" @tap.stop.prevent="selectFaceAccount" data-type="agreementCourier" :data-item="item">
@@ -381,7 +381,8 @@ export default {
             faceAccount: {},
             authVisible: false,
 			platformElectronicList: [],
-			source: ''
+			source: '',
+          myAccount:0
         };
     },
     /**
@@ -661,8 +662,14 @@ export default {
 							shareAccountList: shareAccountList,
 							shareAccountCount: shareAccountCount
                         });
+                      let agreeLength=agreementCourierList && agreementCourierList.length>0?agreementCourierList.length:0
+                      let branchLength=branchAccountList && branchAccountList.length>0?branchAccountList.length:0
+                      let platLength=that.platformElectronicList && that.platformElectronicList.length>0?that.platformElectronicList.length:0
+                      that.myAccount=agreeLength+branchLength+platLength
                     }
                 });
+
+
         },
 
         searchData: async function (eFaceTamp) {
