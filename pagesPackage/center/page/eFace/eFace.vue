@@ -1055,9 +1055,17 @@
 							}
 							
 							app.globalData.eFaceTamp = true;
-							uni.navigateBack({
-								delta: 1
+							uni.showToast({
+							    title: '绑定成功',
+							    icon: 'none',
+							    mask: true
 							});
+							setTimeout(() => {
+								uni.navigateBack({
+									delta: 1
+								});
+							}, 1500)
+							
 						} else {
 							this.addFace(this.form);
 						}
