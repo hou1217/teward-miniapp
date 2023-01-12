@@ -133,6 +133,23 @@
 				})
 			},
 			async sureChangeMobile() {
+				if (isBlank(this.changeMobileForm.mobile)) {
+				    uni.showToast({
+				        title: '请输入手机号',
+				        icon: 'none',
+				        mask: true
+				    });
+				    return;
+				}
+				
+				if (!isMobile(this.changeMobileForm.mobile)) {
+				    uni.showToast({
+				        title: '手机号格式有误',
+				        icon: 'none',
+				        mask: true
+				    });
+				    return;
+				}
 				uni.showLoading({
 					title: '查询中...',
 					mask: true
@@ -150,10 +167,14 @@
 					});
 					return
 				}
+				res.result.forEach(item => {
+					this.$set(item, 'checked', true)
+				})
 				let lastPage = getCurrentPages()[getCurrentPages().length - 2];
-				
 				lastPage.setData({
 				    mobileEfaceList: res.result || [],
+					mobileEfaceAllSelected: true,
+					mobileHasSelectedList: res.result ? [...res.result] : [],
 				    changeMobile: this.changeMobileForm.mobile
 				});
 				uni.navigateBack({

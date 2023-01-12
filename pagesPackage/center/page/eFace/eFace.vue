@@ -38,7 +38,7 @@
 					<view class="mobile-all-btn" @tap="mobileAllChange">{{ mobileEfaceAllSelected ? '取消全选' : '全选'}}</view>
 				</view>
 				<view class="mobile-eface-list">
-					<view class="mobile-eface-col" v-for="item in mobileEfaceList" :key="item.electronic" @tap="changeMobileEface(item)" >
+					<view class="mobile-eface-col" v-for="(item, index) in mobileEfaceList" :key="item.electronic" @tap="changeMobileEface(item, index)" >
 						<view class="mobile-eface-col-left">
 							<image mode="scaleToFill" :src="item.icon" class="mobile-eface-col-left-image"></image>
 							<view class="mobile-eface-col-left-info">
@@ -47,7 +47,7 @@
 							</view>
 						</view>
 						<view class="mobile-eface-col-right">
-							<radio color="#0659EE" style="transform:scale(0.7)" :value="item.electronic" :checked="item.checked" />
+							<radio color="#0659EE" style="transform:scale(0.7)" :checked="item.checked" />
 						</view>
 					</view>
 				</view>
@@ -141,7 +141,7 @@
 					<view class="info-right" flex-end @tap="showSite">
 						<view :disabled="oldList && oldList.electronicAccount ? true : false"
 							:class="'sitePicker ' + (siteName ? '' : 'placeholder32')">
-							{{ siteName ? siteName + '(' + siteCode + ')' : '请选择网点' }}
+							{{ siteName ? siteName + '(' + siteCode + ')' : '请先填写账号' }}
 						</view>
 						<image class="right-icon" src="/pagesPackage/static/image/icn_dropdown.png"></image>
 					</view>
@@ -431,6 +431,14 @@
 				source: ''
 			};
 		},
+		watch: {
+			mobileEfaceList: {
+				deep: true,
+				handler: function( val, oldval) {
+					console.log('watch', val, oldval)
+				}
+			}
+		},
 		onUnload() {
 			console.log('onUnload')
 			this.timer && clearInterval(this.timer)
@@ -494,7 +502,19 @@
 			if(currPage.data.mobileEfaceList == undefined || currPage.data.mobileEfaceList === ''){
 				console.log('mobileEfaceList =============')
 			}else{
-				this.mobileEfaceList = [...currPage.data.mobileEfaceList]
+				// this.mobileEfaceList.splice(0, this.mobileEfaceList.length, ...currPage.data.mobileEfaceList)
+				this.$set(this, 'mobileEfaceList', [...currPage.data.mobileEfaceList])
+				// this.mobileEfaceList = [...currPage.data.mobileEfaceList]
+			}
+			if(currPage.data.mobileEfaceAllSelected == undefined || currPage.data.mobileEfaceAllSelected === ''){
+				
+			}else{
+				this.mobileEfaceAllSelected = currPage.data.mobileEfaceAllSelected
+			}
+			if(currPage.data.mobileHasSelectedList == undefined || currPage.data.mobileHasSelectedList === ''){
+				
+			}else{
+				this.mobileHasSelectedList = [...currPage.data.mobileHasSelectedList]
 			}
 		},
 		methods: {
@@ -541,7 +561,12 @@
 				if (res.status) {
 					if (res.result && res.result.length > 0) {
 						this.active = 2
-						this.mobileEfaceList = res.result
+						res.result.forEach(item => {
+							this.$set(item, 'checked', true)
+						})
+						this.mobileEfaceAllSelected = true
+						this.mobileEfaceList = [...res.result]
+						this.mobileHasSelectedList = [...this.mobileEfaceList]
 					} else {
 						this.active = 1
 						this.mobileEfaceList = []
@@ -559,9 +584,18 @@
 				})
 				uni.hideLoading()
 				this.form.verImage = ''
-				this.form.picId = ''
 				this.form.code = ''
-				if (!res.status) {
+				if (!res.status || res.message !== '成功') {
+					this.isCustomer = false
+					this.online = false
+					this.siteCode = ''
+					this.siteName = ''
+					this.form.siteCode = ''
+					this.form.siteName = ''
+					this.form.mobile = ''
+					this.siteIndex = 0
+					this.siteList = []
+					this.efaceList = []
 					uni.showToast({
 						title: res.message,
 						icon: 'none',
@@ -680,31 +714,45 @@
 				console.log('this.hasSelectedList', this.hasSelectedList)
 			},
 			mobileAllChange() {
-				if (this.mobileEfaceAllSelected) {
-					this.mobileHasSelectedList = []
-					this.mobileEfaceList.forEach(item => {
-						item.checked = false
-					})
-				} else {
-					this.mobileEfaceList.forEach(item => {
-						item.checked = true
-					})
-					this.mobileHasSelectedList = [...this.mobileEfaceList]
-				}
-				this.mobileEfaceAllSelected = !this.mobileEfaceAllSelected
-				console.log('this.mobileEfaceList', this.mobileEfaceList)
-				console.log('this.mobileHasSelectedList', this.mobileHasSelectedList)
+				this.$nextTick(() => {
+					if (this.mobileEfaceAllSelected) {
+						this.mobileHasSelectedList = []
+						this.mobileEfaceList.forEach(item => {
+							this.$set(item, 'checked', false)
+							// item.checked = false
+						})
+					} else {
+						this.mobileEfaceList.forEach(item => {
+							this.$set(item, 'checked', true)
+							// item.checked = true
+						})
+						this.mobileHasSelectedList = [...this.mobileEfaceList]
+					}
+					this.mobileEfaceAllSelected = !this.mobileEfaceAllSelected
+					console.log('this.mobileEfaceList', this.mobileEfaceList)
+					console.log('this.mobileHasSelectedList', this.mobileHasSelectedList)
+					this.$forceUpdate()
+				})
 			},
-			changeMobileEface(item) {
-				item.checked = !item.checked
-				console.log(item.checked)
-				this.mobileHasSelectedList = this.mobileEfaceList.filter(i => i.checked)
-				if (this.mobileEfaceList.length === this.mobileHasSelectedList.length) {
-					this.mobileEfaceAllSelected = true
-				} else {
-					this.mobileEfaceAllSelected = false
-				}
-				console.log(this.mobileHasSelectedList)
+			changeMobileEface(item, index) {
+				this.$nextTick(() => {
+					let checked = !item.checked
+					this.mobileEfaceList[index].checked = checked
+					// this.$set(item, 'checked', checked)
+					// this.$set(item, 'shopName', '123')
+					
+					console.log(item.checked)
+					console.log('this.mobileEfaceList', this.mobileEfaceList)
+					this.mobileHasSelectedList = this.mobileEfaceList.filter(i => i.checked)
+					if (this.mobileEfaceList.length === this.mobileHasSelectedList.length) {
+						this.mobileEfaceAllSelected = true
+					} else {
+						this.mobileEfaceAllSelected = false
+					}
+					console.log(this.mobileHasSelectedList)
+					this.$forceUpdate()
+				})
+				
 			},
 			changeEface(item) {
 				item.checked = !item.checked
@@ -851,6 +899,12 @@
 			showSite: function() {
 				if (this.siteList && this.siteList.length > 0) {
 					this.showTk = true
+				} else {
+					uni.showToast({
+					    title: '请先填写账号',
+					    icon: 'none',
+					    mask: true
+					});
 				}
 			},
 
@@ -1056,7 +1110,7 @@
 							
 							app.globalData.eFaceTamp = true;
 							uni.showToast({
-							    title: '绑定成功',
+							    title: res.message,
 							    icon: 'none',
 							    mask: true
 							});
