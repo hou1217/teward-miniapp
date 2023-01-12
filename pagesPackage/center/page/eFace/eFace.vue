@@ -1810,7 +1810,7 @@
 	.btnBox {
 		width: 100%;
 		background: #fff;
-		padding: 20rpx 0 70rpx;
+		padding: 20rpx 0 40rpx;
 		display: flex;
 		align-items: center;
 		justify-content: space-between;
