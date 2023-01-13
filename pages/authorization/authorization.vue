@@ -32,11 +32,6 @@
 			<text>我已经阅读并同意</text>
 			<view class="blueColor" @tap.stop.prevent="openAgreement">《隐私政策协议》</view>
 		</view>
-
-		<view class="bottomPrompt">
-			<view>登录即代表同意</view>
-			<view class="blueColor" @tap="openAgreement">《隐私政策协议》</view>
-		</view>
 	</view>
 </template>
 
