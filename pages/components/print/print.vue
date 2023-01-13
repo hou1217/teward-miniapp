@@ -2285,6 +2285,7 @@ export default {
     },
     // item直接打印
     handlePrintOrder: async function (e) {
+		this.getEface = false
       let plate = [];
       let express = [];
       const ids = []

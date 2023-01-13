@@ -127,15 +127,12 @@
 					<view class="list" @tap.stop.prevent="selectFaceAccount" data-type="agreementCourier"
 						:data-item="item">
 						<view class="account-header">
-							<view class="account-header">
 								<view class="account-header-left">
 									<image class="account-type-icon" src="/pagesPackage/static/image/eface/xie.png"></image>
 									<view class="account-type-text">协议快递员</view>
 								</view>
 								<view class="account-header-right">
 								</view>
-							
-							</view>
 							
 						</view>
 						<view class="account-content-info">
