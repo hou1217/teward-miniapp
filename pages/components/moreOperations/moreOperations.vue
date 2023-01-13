@@ -293,7 +293,7 @@
 														<view class="increment-column-left">保价</view>
 														<view class="increment-column-right">
 															<text :class="daofuMoney || !item3.power ? 'placeholder' : baojiaMoney ? '' : 'placeholder'">
-																{{ daofuMoney || !item3.power ? '不可选' : baojiaMoney ? baojiaMoney : '代收货款金额' }}
+																{{ daofuMoney || !item3.power ? '不可选' : baojiaMoney ? baojiaMoney : '保价金额' }}
 															</text>
 															<!-- <text>保价金额</text> -->
 															<uni-icons type="right" color="#999999" size="15"></uni-icons>
