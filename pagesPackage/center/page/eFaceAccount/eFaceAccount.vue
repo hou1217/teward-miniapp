@@ -726,7 +726,7 @@
 										agreementCourierList.push(item);
 									}
 
-									if (item.electronicType === 1) {
+									if (item.electronicType !== 0 && item.electronicType !== 4 && item.electronicType !== 74) {
 										branchAccountCount += 1;
 										branchAccountList.push(item);
 									}
