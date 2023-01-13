@@ -52,13 +52,21 @@
 												<view class="courier-name">
 													<text class="eface-name" v-if="item.type==='pu' || item.type==='cainiao'" >{{item.expressName}}<text v-if="item.siteName">-{{item.siteName}}</text></text>
 													<text class="eface-name" v-if="item.type==='xie'" >{{item.staffName}}<text v-if="item.staffSitename">-{{item.staffSitename}}</text></text>
-													<image class="share-image" v-if="item.shareFrom" src="/static/images/xiang@2x.png"></image>
+													<image class="share-image" v-if="item.shareFlag" src="/static/images/xiang@2x.png"></image>
 												</view>
 												<view class="courier-id" v-if="item.type==='pu'">{{item.companyId}}</view>
 												<view class="courier-id" v-else-if="item.type==='xie'">{{item.staffCode}}</view>
 												<view class="courier-id" v-else-if="item.type==='cainiao'">{{item.shopName}}</view>
-												<view class="eface-money" v-if="item.type==='cainiao'">余额：{{item.segmentInfo.sheetAmount}}</view>
-												<view class="eface-money" v-else-if="item.type==='pu'">余额：{{item.electronicCount}}</view>
+                        <view class="eface-money"
+                              v-if="item.type==='cainiao'">余额：{{item.segmentInfo.sheetAmount===null || item.segmentInfo.sheetAmount===undefined ? '-' : item.segmentInfo.sheetAmount}}</view>
+                        <view class="eface-money"
+                              v-else-if="item.type==='pu'">余额：
+                          {{item.electronicCount===null || item.electronicCount===undefined ? '-' : item.electronicCount}}
+                        </view>
+                        <view class="eface-money"
+                              v-else-if="item.type==='xie'">每日额度：
+                          {{ item.dayLimitCount === -1 ? '无限额' : (item.dayLimitCount || 0) + ' (剩余 : ' + (item.dayAvailableCount || 0) + ')' }}
+                        </view>
 											</view>
 										</view>
 										<view class="courier-column-right">
@@ -105,7 +113,7 @@
 														<view class="increment-column-left">保价</view>
 														<view class="increment-column-right">
 															<text :class="daofuMoney || !item3.power ? 'placeholder' : baojiaMoney ? '' : 'placeholder'">
-																{{ daofuMoney || !item3.power ? '不可选' : baojiaMoney ? baojiaMoney : '代收货款金额' }}
+																{{ daofuMoney || !item3.power ? '不可选' : baojiaMoney ? baojiaMoney : '保价金额' }}
 															</text>
 															<!-- <text>保价金额</text> -->
 															<uni-icons type="right" color="#999999" size="15"></uni-icons>
@@ -117,7 +125,7 @@
 										</view>
 										<view
 											class="increment-info-column"
-											v-if="item2.serviceType === 10 || item2.serviceType === 11 || item2.serviceType === 0 || item2.serviceType === 15"
+											v-if="item2.serviceType === 10 || item2.serviceType === 11 || item2.serviceType === 0 || item2.serviceType === 15 || item2.serviceType === 26"
 											v-for="(item2, index2) in item.segmentInfo.serviceInfos"
 											:key="index2"
 										>
@@ -285,7 +293,7 @@
 														<view class="increment-column-left">保价</view>
 														<view class="increment-column-right">
 															<text :class="daofuMoney || !item3.power ? 'placeholder' : baojiaMoney ? '' : 'placeholder'">
-																{{ daofuMoney || !item3.power ? '不可选' : baojiaMoney ? baojiaMoney : '代收货款金额' }}
+																{{ daofuMoney || !item3.power ? '不可选' : baojiaMoney ? baojiaMoney : '保价金额' }}
 															</text>
 															<!-- <text>保价金额</text> -->
 															<uni-icons type="right" color="#999999" size="15"></uni-icons>
@@ -556,36 +564,7 @@ export default {
 			this.efaceShow = true;
 			this.nowPrintShow = false;
 		},
-		goNext() {
-			if (this.selectEface === null || this.selectEface === '') {
-				uni.showToast({
-					title: '请选择电子面单',
-					icon: 'none',
-					mask: true
-				});
-				return;
-			}
-			const serviceInfos = this.efaceList[this.selectEface].segmentInfo ? this.efaceList[this.selectEface].segmentInfo.serviceInfos || [] : []
-			const selectedService = serviceInfos.filter(i => { return i.isSelected }).map(j => j.serviceType)
-			console.log(selectedService)
-			if ((selectedService.includes(10) && selectedService.includes(11)) || (selectedService.includes(0) && selectedService.includes(11)) || (selectedService.includes(10) && selectedService.includes(0))) {
-				uni.showModal({
-					title: '提示',
-					content: '尊享，标快和特快互斥，只能选择一种增值进行打印',
-					confirmText: '我知道了',
-					showCancel: false,
-					confirmColor: '#0659EE',
-					success(res) {
-						if (res.confirm) {
-						} else if (res.cancel) {
-						}
-					}
-				});
-				return false
-			}
-			this.efaceShow = false;
-			this.nowPrintShow = true;
-		},
+
 		async submitGetEface() {
 			if (this.noClick) {
 				this.noClick = false
@@ -597,7 +576,20 @@ export default {
 			}
 			const serviceInfos = this.efaceList[this.selectEface].segmentInfo ? this.efaceList[this.selectEface].segmentInfo.serviceInfos || [] : []
 			const selectedService = serviceInfos.filter(i => { return i.isSelected }).map(j => j.serviceType)
-			console.log(selectedService)
+      // console.log(selectedService,"====选择的增值====")
+      // console.log("手机号===>>",this.list.recMobile,this.list.recPhone)
+      if(selectedService.includes(26)){
+        if(!this.list.recMobile){
+          uni.showToast({
+            title: '密钥签收服务要求收件人手机号不能为空',
+            mask: true,
+            icon: 'none'
+          });
+          return
+        }
+      }
+
+
 			if ((selectedService.includes(10) && selectedService.includes(11)) || (selectedService.includes(0) && selectedService.includes(11)) || (selectedService.includes(10) && selectedService.includes(0))) {
 				uni.showModal({
 					title: '提示',
@@ -729,7 +721,7 @@ export default {
 				staffCode: (eface.type === 'xie') ? eface.staffCode || eface.shareSheetAccount : '',
 				offLineSheetId: (eface.type === 'pu') ? eface.companyId : eface.type === 'cainiao' ? eface.id : '',
 				eOrderType: (eface.type === 'pu') ? 1 : eface.type === 'cainiao' ? 2 : (eface.type === 'xie') ? 4 : '',
-				shareId: (eface.shareFrom) ? eface.type === "pu" ? eface.electronicId : eface.id : null,
+				shareId: (eface.shareFlag) ? eface.type === "pu" ? eface.electronicId : eface.id : null,
 				version: '4',
 				shareSheetType: eface.shareFrom || '',
 				takeSiteName: eface.siteName || '',
@@ -830,6 +822,49 @@ export default {
 				});
 			}
 		},
+    goNext() {
+
+      if (this.selectEface === null || this.selectEface === '') {
+        uni.showToast({
+          title: '请选择电子面单',
+          icon: 'none',
+          mask: true
+        });
+        return;
+      }
+      const serviceInfos = this.efaceList[this.selectEface].segmentInfo ? this.efaceList[this.selectEface].segmentInfo.serviceInfos || [] : []
+      const selectedService = serviceInfos.filter(i => { return i.isSelected }).map(j => j.serviceType)
+      // 增值选了密钥签收，需要校验收件人手机号
+      // console.log(selectedService,"====选择的增值====")
+      if(selectedService.includes(26)){
+        if(!this.list.recMobile){
+          uni.showToast({
+            title: '密钥签收服务要求收件人手机号不能为空',
+            mask: true,
+            icon: 'none'
+          });
+          return
+        }
+      }
+
+      if ((selectedService.includes(10) && selectedService.includes(11)) || (selectedService.includes(0) && selectedService.includes(11)) || (selectedService.includes(10) && selectedService.includes(0))) {
+        uni.showModal({
+          title: '提示',
+          content: '尊享，标快和特快互斥，只能选择一种增值进行打印',
+          confirmText: '我知道了',
+          showCancel: false,
+          confirmColor: '#0659EE',
+          success(res) {
+            if (res.confirm) {
+            } else if (res.cancel) {
+            }
+          }
+        });
+        return false
+      }
+      this.efaceShow = false;
+      this.nowPrintShow = true;
+    },
 		clearIncrementPop() {
 			if (this.type === 'daishou') {
 				this.daishouMoney = '';
@@ -953,7 +988,7 @@ export default {
 			this.$nextTick(() => {
 				this.$set(item, 'checked', e.detail.value);
 				this.privateList[index] = item;
-				console.log(this.privateList);
+				// console.log(this.privateList);
 			});
 		},
 		incrementCourierChange(e, item, index) {
@@ -961,7 +996,7 @@ export default {
 				this.$set(item, 'isSelected', e.detail.value);
 				this.courierList[this.selectCourier].segmentInfo.serviceInfos[index] = item;
 				const selectedService = this.courierList[this.selectCourier].segmentInfo.serviceInfos.filter(i => { return i.isSelected }).map(j => j.serviceType)
-				console.log(selectedService)
+				// console.log(selectedService)
 				if ((selectedService.includes(10) && selectedService.includes(11)) || (selectedService.includes(0) && selectedService.includes(11)) || (selectedService.includes(10) && selectedService.includes(0))) {
 					uni.showModal({
 						title: '提示',
@@ -982,16 +1017,16 @@ export default {
 			this.$nextTick(() => {
 				this.$set(item, 'selectType', e.detail.value)
 				this.efaceList[this.selectEface] = item
-				console.log(this.efaceList[this.selectEface])
+				// console.log(this.efaceList[this.selectEface])
 			})
 		},
 		incrementChange(e, item, index) {
 			this.$nextTick(() => {
 				this.$set(item, 'isSelected', e.detail.value);
 				this.efaceList[this.selectEface].segmentInfo.serviceInfos[index] = item;
-				console.log(this.efaceList[this.selectEface].segmentInfo.serviceInfos)
+				// console.log(this.efaceList[this.selectEface].segmentInfo.serviceInfos)
 				const selectedService = this.efaceList[this.selectEface].segmentInfo.serviceInfos.filter(i => { return i.isSelected }).map(j => j.serviceType)
-				console.log(selectedService)
+				// console.log(selectedService)
 				if ((selectedService.includes(10) && selectedService.includes(11)) || (selectedService.includes(0) && selectedService.includes(11)) || (selectedService.includes(10) && selectedService.includes(0))) {
 					uni.showModal({
 						title: '提示',
@@ -1074,7 +1109,7 @@ export default {
 
 		// 更多
 		onMore: function(e) {
-			console.log(e);
+			// console.log(e);
 			this.setData({
 				cancel_show: false,
 				list: e.list,
@@ -1448,7 +1483,7 @@ export default {
 						});
 						return false;
 					}
-					if (res.result.customerProtocolInfos.length === 1 && res.result.customerProtocolInfos[0].shareFrom) {
+					if (res.result.customerProtocolInfos.length === 1 && res.result.customerProtocolInfos[0].shareFlag) {
 						uni.showModal({
 							title: '提示',
 							content: '你还没有与快递员建立协议关系，无法进行【提交给快递员】设置。如何与快递员建立协议关系？',
@@ -1516,7 +1551,7 @@ export default {
 						// 	}
 						// });
 						this.setData({
-							courierList: res.result.customerProtocolInfos.filter(i => { return !i.shareFrom })
+							courierList: res.result.customerProtocolInfos.filter(i => { return !i.shareFlag })
 						});
 						this.setData({
 							cancel_show: false,
@@ -1596,7 +1631,9 @@ export default {
 				} else {
 					params.platformId = this.list.plateFormId
 				}
-
+				console.log('this.list', this.list)
+				const platformIdList = [this.list.plateFormId]
+				params.platformIdList = JSON.stringify(platformIdList)
 				const res = await getUserElectrialInfoMini({
 					callChannel: 'miniApp',
 					...params
@@ -1686,9 +1723,9 @@ export default {
 			});
 		},
 		handlePrintOrder() {
-			console.log(this.efaceList);
-			console.log(this.selectEface);
-			console.log(this.privateList);
+			// console.log(this.efaceList);
+			// console.log(this.selectEface);
+			// console.log(this.privateList);
 			if (this.noClick) {
 				this.noClick = false
 				setTimeout(() => {
@@ -1956,7 +1993,7 @@ export default {
 
 		// 打印机列表
 		onPrinter: function(e) {
-			console.log('@@@@@@', e);
+			// console.log('@@@@@@', e);
 			this.setData({
 				print: e.detail.devices,
 				canShow: e.detail.canShow,
@@ -1973,7 +2010,7 @@ export default {
 		onPrinterLink: async function(e) {
 			const ds = e.currentTarget && e.currentTarget.dataset.item ? e.currentTarget.dataset.item : e.detail.devices[0];
 			const deviceId = ds.deviceId;
-			console.log(ds, deviceId, 123213123);
+			// console.log(ds, deviceId, 123213123);
 
 			if (ds.flag == 1 || ds.flag == 2) {
 				// 云打印机
@@ -1984,7 +2021,7 @@ export default {
 				uni.setStorageSync('userLastPrinter', ds);
 				this.showEfaceList();
 			} else {
-				console.log('点击选择蓝牙打印事件');
+				// console.log('点击选择蓝牙打印事件');
 				ds['characteristic'] = {
 					indicate: null,
 					notify: null,
@@ -2003,7 +2040,7 @@ export default {
 							.then(res => {
 								// 监听蓝牙连接状态
 								uni.onBLEConnectionStateChange(res => {
-									console.log('蓝牙连接状态变化', res);
+									// console.log('蓝牙连接状态变化', res);
 
 									if (!res.connected) {
 										app.globalData.store.dispatch('setState', {
@@ -2019,7 +2056,7 @@ export default {
 									title: '连接失败',
 									content: '请检查蓝牙打印设备 ‘是否开启’ 或 ‘是否在通信范围内’ 或 ‘是否有可用的服务’...'
 								});
-								console.warn('连接蓝牙失败');
+								// console.warn('连接蓝牙失败');
 							});
 					},
 					fail: () => {

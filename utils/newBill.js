@@ -1,6 +1,6 @@
 import { newBillOrigin } from './service.js';
-
-const moment = require('@/libs/moment.js');
+import dayjs from 'dayjs'
+// const moment = require('@/libs/moment.js');
 
 const app = getApp();
 
@@ -9,7 +9,7 @@ const getUserName = () => {
 };
 
 const initNewBillInfo = () => {
-    const currentDate = moment().format('YYYY-MM-DD');
+    const currentDate = dayjs(new Date()).format('YYYY-MM-DD');
     const userName = getUserName();
     uni.setStorageSync(userName, {
         date: currentDate
@@ -23,7 +23,7 @@ const withoutShowHandler = () => {
 
     if (newBillInfo) {
         //  如果当前日期和存储日期是同一天，说明已经存储过
-        if (moment().isSame(newBillInfo.date, 'day')) {
+        if (dayjs(new Date()).isSame(newBillInfo.date, 'day')) {
             return false;
         } else {
             // 否则更新存储信息

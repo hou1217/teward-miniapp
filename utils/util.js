@@ -29,14 +29,14 @@ const formatDate = (date, fomart, d) => {
     ':');
 }; // 获取每月的天数
 
-function mGetDate(date) {
+function mGetDate (date) {
   const year = date.getFullYear();
   const month = date.getMonth() + 1;
   const d = new Date(year, month, 0);
   return d.getDate();
 } //获得某月的天数
 
-function getMonthDays(nowYear, myMonth) {
+function getMonthDays (nowYear, myMonth) {
   var monthStartDate = new Date(nowYear, myMonth, 1);
   var monthEndDate = new Date(nowYear, myMonth + 1, 1);
   var days = (monthEndDate - monthStartDate) / (1000 * 60 * 60 * 24);
@@ -321,7 +321,7 @@ class Event {
     this._callbacks = {};
   }
 
-  static getInstance() {
+  static getInstance () {
     if (!this.instance) {
       this.instance = new Event();
     }
@@ -332,7 +332,7 @@ class Event {
    * 监听事件
    */
 
-  on(eventName, callback) {
+  on (eventName, callback) {
     let _self = this;
 
     if (!_self._callbacks[eventName]) {
@@ -345,7 +345,7 @@ class Event {
    * 取消监听
    */
 
-  off(eventName, callback) {
+  off (eventName, callback) {
     let _self = this;
 
     let callbacks = _self._callbacks[eventName];
@@ -373,7 +373,7 @@ class Event {
    * 触发事件
    */
 
-  trigger(eventName) {
+  trigger (eventName) {
     let _self = this;
 
     console.log('触发事件:' + eventName);
@@ -399,13 +399,13 @@ const encryptMobile = function (mobile) {
   }
 };
 
-function copyValue(value) {
+function copyValue (value) {
   uni.setClipboardData({
     data: value
   });
 };
 
-function makePhoneCall(value) {
+function makePhoneCall (value) {
   console.log(getApp().globalData.userSystem);
 
   if (getApp().globalData.userSystem.indexOf('IOS') != -1) {
@@ -429,7 +429,7 @@ function makePhoneCall(value) {
     });
   }
 };
-function getClientTitleBarInfo() {
+function getClientTitleBarInfo () {
   try {
     const info = uni.getSystemInfoSync()
     const rpxRatio = 750 / info.windowWidth
@@ -456,7 +456,7 @@ let systemInfo = {
   version: undefined
 }
 
-function getMobileType() {
+function getMobileType () {
   if (systemInfo.mobileType) {
     return systemInfo
   } else {
@@ -500,7 +500,7 @@ const copyInfo = (str, message) => {
     if (str) {
       uni.setClipboardData({
         data: str,
-        success(res) {
+        success (res) {
           if (message) {
             showTip(message)
           } else {
@@ -508,7 +508,7 @@ const copyInfo = (str, message) => {
           }
           resolve(res)
         },
-        fail() {
+        fail () {
           showTip('复制失败，请重新尝试！')
         }
       })
@@ -525,6 +525,26 @@ const concatAddress = (data) => {
   }
   return `${data.province || ''}${data.city || ''}${data.district || ''}${data.address || ''}`
 }
+
+const parseScene = function (querystring) {
+  const list = querystring.split(';');
+  const ret = {};
+
+  list.forEach(function (item) {
+    const slices = item.split(':');
+    const key = slices[0];
+    const val = slices[1];
+
+    if (ret[key]) {
+      ret[key] = Array.isArray(ret[key]) ? ret[key] : [ret[key]];
+      ret[key].push(val);
+    } else {
+      ret[key] = val;
+    }
+  });
+
+  return ret;
+};
 
 
 
@@ -561,5 +581,6 @@ module.exports = {
   debounce,
   showTip,
   copyInfo,
-  concatAddress
+  concatAddress,
+  parseScene
 };

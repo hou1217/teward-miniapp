@@ -1,611 +1,2011 @@
 <template>
-    <view class="container">
-        <view class="title">请填写您在快递网点开通的账号信息</view>
-        <view class="content">
-            <view class="info">
-                <text class="lable">快递公司</text>
-				<view class="info-right">
-					<picker @change="bindPickerChange" :disabled="oldList && oldList.electronicAccount ? true : false" class="companyPicker" range-key="expressName" :value="companyIndex" :range="companyList">
-					  <view class="right-content">
-						  <view class="picker" :class="form.expressName ? '' : 'placeholder32'">{{form.expressName ? form.expressName : '请选择快递公司'}}</view>
-						  <image class="right-icon" src="/pagesPackage/static/image/icn_dropdown.png"></image>
-					  </view>
+	<view class="container">
+		<view class="eface-tab">
+			<view class="eface-tab-col" :class="active===1 ? 'active' : ''" @tap="choiceTab(1)">
+				<view class="eface-tab-text">账号绑定</view>
+				<view class="eface-tab-line"></view>
+			</view>
+			<view class="eface-tab-col" :class="active===2 ? 'active' : ''" @tap="choiceTab(2)">
+				<view class="eface-tab-text">手机号绑定</view>
+				<view class="eface-tab-line"></view>
+			</view>
+		</view>
+		<view class="content-area" v-if="active===2">
+			<view class="mobile-tips">手机号绑单方式只适用于中通电子面单</view>
+			<view class="content">
+				<view class="info">
+					<text class="lable">当前手机号</text>
+					<view class="info-right" flex-end>
+						<view class="mobile">{{changeMobile || mobile}}</view>
+						<view class="change-mobile" @tap="showChangePop">
+							<view class="change-mobile-text">更换</view>
+							<image class="right-icon" src="/pagesPackage/static/image/icn_dropdown.png"></image>
+						</view>
 
-					</picker>
+					</view>
 				</view>
-
-<!--                <input class="input" placeholder="请输入快递公司" placeholder-class="placeholder32" :value="list.expressName" disabled />
- -->            </view>
-			<view class="info" v-if="form.expressNo==='SF'">
-				<text class="lable">月结号</text>
-				<view class="info-right">
-					<input
-						:password="true"
-						class="input"
-						:disabled="oldList && oldList.electronicAccount ? true : false"
-						placeholder="请输入顺丰月结号"
-						v-model="form.companyId"
-						placeholder-class="placeholder32"
-					/>
+				<template v-if="!changeMobile && mobileEfaceList && mobileEfaceList.length > 0">
+					<view class="info">
+						<text class="lable">图形验证码</text>
+						<view class="info-right">
+							<input class="input" placeholder="请输入"
+								v-model="mobileBindForm.verImage" placeholder-class="placeholder32" />
+						</view>
+						<view class="ver-pic">
+							<image mode="scaleToFill" @tap="getMobilePic" class="ver-pic-image" :src="mobileBindForm.mobilePic"></image>
+						</view>
+					</view>
+					<view class="info">
+						<text class="lable">短信验证码</text>
+						<view class="info-right">
+							<input class="input" placeholder="请输入"
+								v-model="mobileBindForm.code" placeholder-class="placeholder32" />
+						</view>
+						<view class="ver-message" v-if="time===60" @tap="getSelfMessage">
+							获取验证码
+						</view>
+						<view class="ver-has-message" v-else>
+							{{time}}s
+						</view>
+					</view>
+				</template>
+			</view>
+			<view class="content flex1" style="margin-bottom: 20rpx;" v-if="!mobileEfaceList || mobileEfaceList.length === 0">
+				<view class="mobile-list-null">
+					<image class="mobile-list-null-image" src="https://fscdn.zto.com/fs41/M08/8D/DE/CgRRbWO1H7qALJKDAADMEzcNPEc048.png"></image>
+					<view class="mobile-list-null-text">未查询到可绑定的电子面单账号</view>
+					<view class="mobile-list-null-text">请更换其他手机号尝试</view>
 				</view>
 			</view>
-            <view class="info" v-else>
-                <text class="lable">账号名称</text>
-				<view class="info-right">
-					<input
-					    class="input"
-					    :disabled="oldList && oldList.electronicAccount ? true : false"
-					    :placeholder="placeholderText"
-					    placeholder-class="placeholder32"
-					    v-model="form.companyId"
-					    @confirm="findSite"
-					    confirm-type="done"
-					/>
+			<view class="content"  :class="changeMobile ? 'change-mobile' : 'self-mobile'" v-else>
+				<view class="mobile-eface-header">
+					<view class="mobile-eface-header-text">根据手机号查询到以下可绑定的电子面单</view>
+					<view class="mobile-all-btn" @tap="mobileAllChange">{{ mobileEfaceAllSelected ? '取消全选' : '全选'}}</view>
 				</view>
-                
-            </view>
-            <view class="info" v-if="form.expressNo==='ZTO'">
-                <text class="lable">网 点</text>
-				<view class="info-right" flex-end>
-					<view @tap="findSite" :disabled="oldList && oldList.electronicAccount ? true : false" :class="'sitePicker ' + (siteName ? '' : 'placeholder32')">
-					    {{ siteName ? siteName + '(' + siteCode + ')' : '请选择网点' }}
+				<view class="mobile-eface-list">
+					<view class="mobile-eface-col" v-for="(item, index) in mobileEfaceList" :key="item.electronic" @tap="changeMobileEface(item, index)" >
+						<view class="mobile-eface-col-left">
+							<image mode="scaleToFill" :src="item.icon" class="mobile-eface-col-left-image"></image>
+							<view class="mobile-eface-col-left-info">
+								<view class="mobile-eface-account">{{item.electronic}}</view>
+								<view class="mobile-eface-shop-name">店铺名称：{{item.shopName}}</view>
+							</view>
+						</view>
+						<view class="mobile-eface-col-right">
+							<radio color="#0659EE" style="transform:scale(0.7)" :checked="item.checked" />
+						</view>
 					</view>
-					<image class="right-icon" src="/pagesPackage/static/image/icn_dropdown.png"></image>
 				</view>
+			</view>
+		</view>
+		<view class="content-area" v-if="active===1">
+			<view class="content">
+				<view class="info">
+					<text class="lable">快递公司</text>
+					<view class="info-right">
+						<picker @change="bindPickerChange"
+							:disabled="oldList && oldList.electronicAccount ? true : false" class="companyPicker"
+							range-key="expressName" :value="companyIndex" :range="companyList">
+							<view class="right-content">
+								<view class="picker" :class="form.expressName ? '' : 'placeholder32'">
+									{{form.expressName ? form.expressName : '请选择快递公司'}}</view>
+								<image class="right-icon" src="/pagesPackage/static/image/icn_dropdown.png"></image>
+							</view>
 
-                <!-- <picker bindchange="bindPickerChange" class="sitePicker" range-key="siteName" value="{{siteIndex}}" range="{{siteList}}">
-        <view class="picker {{siteIndex!==null ? '' : 'placeholder32'}}">{{siteIndex!==null ? siteList[siteIndex].siteName + '(' + siteList[siteIndex].siteCode + ')' : '请选择网点'}}</view>
-      </picker> -->
-            </view>
-			<view class="info" v-if="form.expressNo==='ST'">
-                <text class="lable">网 点</text>
-				<view class="info-right flex-end">
-					<input
-					    class="input"
-					    :disabled="oldList && oldList.electronicAccount ? true : false"
-					    placeholder="请输入网点"
-					    placeholder-class="placeholder32"
-					    v-model="form.siteName"
-					/>
+						</picker>
+					</view>
+
+					<!--                <input class="input" placeholder="请输入快递公司" placeholder-class="placeholder32" :value="list.expressName" disabled />
+			 -->
 				</view>
-            </view>
-            <view class="info" v-if="form.expressNo!=='ZJS' && form.expressNo!=='EMS' && form.expressNo!=='SF'">
-                <text class="lable">账号密码</text>
-				<view class="info-right">
-					<input
-					    class="input"
-					    :password="true"
-					    :disabled="oldList && oldList.electronicAccount ? true : false"
-					    placeholder="请输入面单账号密码"
-					    v-model="form.interSecrest"
-					    placeholder-class="placeholder32"
-					/>
+				<view class="info" v-if="form.expressNo==='SF'">
+					<text class="lable">月结号</text>
+					<view class="info-right">
+						<input :password="true" class="input"
+							:disabled="oldList && oldList.electronicAccount ? true : false" placeholder="请输入顺丰月结号"
+							v-model="form.companyId" placeholder-class="placeholder32" />
+					</view>
 				</view>
-            </view>
-        </view>
-        <view class="prompt">
-            <view>温馨提示：</view>
-            <view>1.如果您是普通散户，就不需要维护账号可直接打单。</view>
-            <view>2.如果您是大客户，需要维护电子面单账号，账号名称就是大客户号。</view>
-			<view>3.快递管家无法验证除中通外其他物流公司账号密码的正确性，建议保存后，使用该账号打印一个快递单进行验证。</view>
-        </view>
-        <view class="btnBox">
-            <button class="btn" type="primary" @tap="saveData">保存</button>
-        </view>
-        <view class="mask" @tap="closeTk" v-if="showTk"></view>
-        <view class="mask_model" v-if="showTk">
-            <view class="mask_tit">
-                <view class="calcelBtn" @tap="closeTk">取消</view>
-                <view class="confirmBtn" @tap="confirmSite">确定</view>
-            </view>
-            <view class="mask_content">
-                <picker-view indicator-style="height: 50px;" style="width: 100%; height: 200px" :value="value" @change="bindChange">
-                    <picker-view-column>
-                        <view style="line-height: 50px; text-align: center" v-for="(item, index) in siteList" :key="item.siteList">{{ item.siteName }}({{ item.siteCode }})</view>
-                    </picker-view-column>
-                </picker-view>
-            </view>
-        </view>
-    </view>
+				<view class="info" v-else-if="form.expressNo==='ZTO'">
+					<view class="zto-left">
+						<view class="zto-left-text">账号</view>
+						<view class="zto-left-tips">
+							<view class="tool-tips" v-if="isAccountTooltips">
+								<view class="tool-content">
+									<view class="tool-text">面单账号或客户编码不是您的手机号，是网点提供给您的一串字母或数字的组合</view>
+									<view class="tool-close" @tap="closeAccountToolTips"></view>
+								</view>
+								<view class="tool-arrow"></view>
+							</view>
+							<image @tap="showAccountToolTips" mode="scaleToFill" class="zto-left-tips-image"
+								src="https://fscdn.zto.com/fs41/M0B/22/66/CgRRbWOz1QKAERjqAAAIFfdEjuM470.png"></image>
+						</view>
+					</view>
+					<view class="info-right">
+						<input class="input" :disabled="oldList && oldList.electronicAccount ? true : false"
+							placeholder="请输入面单账号或客户编码" placeholder-class="placeholder32" v-model="form.companyId"
+							@confirm="checkAccount" @blur="checkAccount" confirm-type="done" />
+					</view>
+
+				</view>
+				<view class="info" v-else>
+					<text class="lable">面单账号</text>
+					<view class="info-right">
+						<input class="input" :disabled="oldList && oldList.electronicAccount ? true : false"
+							:placeholder="placeholderText" placeholder-class="placeholder32" v-model="form.companyId"/>
+					</view>
+
+				</view>
+				<view class="info" v-if="form.expressNo==='ZTO'">
+					<text class="lable">网 点</text>
+					<view class="info-right" flex-end @tap="showSite">
+						<view :disabled="oldList && oldList.electronicAccount ? true : false"
+							:class="'sitePicker ' + (siteName ? '' : 'placeholder32')">
+							{{ siteName ? siteName + '(' + siteCode + ')' : '请先填写账号' }}
+						</view>
+						<image class="right-icon" src="/pagesPackage/static/image/icn_dropdown.png"></image>
+					</view>
+
+					<!-- <picker bindchange="bindPickerChange" class="sitePicker" range-key="siteName" value="{{siteIndex}}" range="{{siteList}}">
+			        <view class="picker {{siteIndex!==null ? '' : 'placeholder32'}}">{{siteIndex!==null ? siteList[siteIndex].siteName + '(' + siteList[siteIndex].siteCode + ')' : '请选择网点'}}</view>
+			      </picker> -->
+				</view>
+				<view class="info" v-if="form.expressNo==='ST'">
+					<text class="lable">网 点</text>
+					<view class="info-right flex-end">
+						<input class="input" :disabled="oldList && oldList.electronicAccount ? true : false"
+							placeholder="请输入网点" placeholder-class="placeholder32" v-model="form.siteName" />
+					</view>
+				</view>
+				<view class="info"
+					v-if="form.expressNo!=='ZJS' && form.expressNo!=='EMS' && form.expressNo!=='SF' && form.expressNo!=='ZTO'">
+					<text class="lable">账号密码</text>
+					<view class="info-right">
+						<input class="input" :password="true"
+							:disabled="oldList && oldList.electronicAccount ? true : false" placeholder="请输入面单账号密码"
+							v-model="form.interSecrest" placeholder-class="placeholder32" />
+					</view>
+				</view>
+				<view class="info"
+					v-if="isCustomer && form.expressNo==='ZTO'">
+					<text class="lable">电子面单</text>
+					<view class="info-right" flex-end @tap="showEfacePop">
+						<view :disabled="oldList && oldList.electronicAccount.length > 0 ? true : false"
+						class="sitePicker"
+							:class="hasEfaceClass ? '' : 'placeholder32'">
+							{{ sureSelectedList && sureSelectedList.length > 0 ? sureSelectedList.length === 1 ? sureSelectedList[0] : sureSelectedList[0] + '…等' + sureSelectedList.length + '个面单' : '请选择要绑定的电子面单' }}
+						</view>
+						<image class="right-icon" src="/pagesPackage/static/image/icn_dropdown.png"></image>
+					</view>
+				</view>
+			</view>
+			<view class="content" v-if="!form.expressNo || form.expressNo==='ZTO'">
+				<view class="ver-type-tab">
+					<view class="ver-type-tab-message" :class="typeActive === 1 ? 'typeActive' : ''" @tap="choiceVerTab(1)">
+						<view class="ver-type-tab-message-text">短信验证</view>
+					</view>
+					<view class="ver-type-tab-password" :class="typeActive === 2 ? 'typeActive' : ''" @tap="choiceVerTab(2)">
+						<view class="ver-type-tab-password-text">密钥验证</view>
+					</view>
+				</view>
+				<template v-if="typeActive === 2">
+					<view class="info borderNone">
+						<text class="lable">账号密码</text>
+						<view class="info-right">
+							<input class="input" placeholder="请输入面单账号密码"
+								v-model="form.interSecrest" placeholder-class="placeholder32" />
+						</view>
+					</view>
+				</template>
+				<template v-if="typeActive === 1">
+					<view class="info borderNone">
+						<view class="zto-left">
+							<view class="zto-left-text">手机号</view>
+							<view class="zto-left-tips">
+								<view class="tool-tips mobile-tool-tips" v-if="isMobileTooltips">
+									<view class="tool-content">
+										<view class="tool-text">此手机号是您预留合作网点的联系方式</view>
+										<view class="tool-close" @tap="closeMobileToolTips"></view>
+									</view>
+									<view class="tool-arrow"></view>
+								</view>
+								<image @tap="showMobileToolTips" mode="scaleToFill" class="zto-left-tips-image"
+									src="https://fscdn.zto.com/fs41/M0B/22/66/CgRRbWOz1QKAERjqAAAIFfdEjuM470.png"></image>
+							</view>
+						</view>
+						<view class="info-right">
+							<input class="input" maxlength="11" disabled
+								placeholder="请先填写面单账号" placeholder-class="placeholder32" v-model="form.mobile" />
+						</view>
+
+					</view>
+					<view class="info">
+						<text class="lable">图形验证码</text>
+						<view class="info-right">
+							<input class="input" placeholder="请输入"
+								v-model="form.verImage" placeholder-class="placeholder32" />
+						</view>
+						<view class="ver-pic">
+							<image mode="scaleToFill" @tap="getAccountPic" class="ver-pic-image" :src="form.accountPic"></image>
+						</view>
+					</view>
+					<view class="info">
+						<text class="lable">短信验证码</text>
+						<view class="info-right">
+							<input class="input" placeholder="请输入"
+								v-model="form.code" placeholder-class="placeholder32" />
+						</view>
+						<view class="ver-message" v-if="time===60" @tap="getMessage">
+							获取验证码
+						</view>
+						<view class="ver-has-message" v-else>
+							{{time}}s
+						</view>
+					</view>
+				</template>
+
+			</view>
+			<view class="prompt" v-if="form.expressNo !=='ZTO'">
+				<view>温馨提示：</view>
+				<view>1.如果您是普通散户，就不需要维护账号可直接打单。</view>
+				<view>2.如果您是大客户，需要维护电子面单账号，账号名称就是大客户号。</view>
+				<view>3.快递管家无法验证除中通外其他物流公司账号密码的正确性，建议保存后，使用该账号打印一个快递单进行验证。</view>
+			</view>
+		</view>
+
+		<view class="btnBox">
+			<!-- <button class="apply-btn" type="default" @tap="applyData">没有面单，去申请</button> -->
+			<button class="save-btn" type="primary" @tap="saveData">提交</button>
+		</view>
+		<!-- 更换手机号 -->
+		<!-- <uni-popup ref="changeMobilePopup" type="bottom">
+			<view class="change-popup-content">
+				<image mode="scaleToFill" @tap="closeChangeMobile" class="close-btn" src="https://fscdn.zto.com/fs41/M04/9F/1E/CgRRbWO1PUCATy1UAAADswDn0iQ168.png"></image>
+				<view class="change-popup-content-header">
+					<view class="change-popup-content-header-title">更换手机号</view>
+				</view>
+				<view class="change-popup-tips">请输入您预留合作网点的联系方式，验证通过后即可绑定面单</view>
+				<view class="change-form">
+					<view class="change-form-col">
+						<input class="change-form-input" maxlength="11" placeholder="请输入新的手机号"
+							v-model="changeMobileForm.mobile" placeholder-class="placeholder32" />
+					</view>
+					<view class="change-form-col">
+						<input class="change-form-input" placeholder="请输入图形验证码"
+								v-model="changeMobileForm.verImage" placeholder-class="placeholder32" />
+						<image mode="scaleToFill" @tap="getChangeMobileVerImage" class="change-form-input-image" :src="changeMobileForm.codeImage"></image>
+					</view>
+					<view class="change-form-col">
+						<input class="change-form-input" placeholder="请输入验证码"
+								v-model="changeMobileForm.code" placeholder-class="placeholder32" />
+						<text class="change-form-get-code" v-if="time2 === 60" @tap="getChangeMobileCode">获取验证码</text>
+						<text class="change-form-get-code hasSend" v-else>{{time2}}s</text>
+					</view>
+
+
+				</view>
+				<view class="change-bottom">
+					<button class="sure-change-btn" :disabled="!changeMobileForm.mobile || !changeMobileForm.verImage || !changeMobileForm.code" type="primary" @tap="sureChangeMobile">确定</button>
+				</view>
+			</view>
+		</uni-popup> -->
+		<uni-popup ref="efacePopup" type="bottom" background-color="#fff">
+			<view class="eface-popup-content">
+				<view class="eface-popup-content-header">
+					<view class="eface-popup-content-header-title">选择要绑定的面单账号</view>
+					<image mode="scaleToFill" @tap="closeEface" class="close-btn" src="https://fscdn.zto.com/fs41/M03/47/B0/CgRRbWO0EOqAGDXNAAACRPMyPPk949.png"></image>
+				</view>
+				<view class="eface-popup-num">共查询到{{efaceList.length}}个面单</view>
+				<scroll-view class="eface-popup-list" scroll-y="true">
+					<view class="eface-popup-col" v-for="item in efaceList" :key="item.companyId">
+						<view class="eface-popup-col-left">
+							<image mode="scaleToFill" :src="item.platformIcon" class="eface-popup-col-left-image"></image>
+							<view class="eface-popup-col-left-info">
+								<view class="eface-popup-account">{{item.companyId}}</view>
+								<view class="eface-popup-shop-name">店铺名称：{{item.shopName}}</view>
+							</view>
+						</view>
+						<view class="eface-popup-col-right">
+							<radio @tap="changeEface(item)" color="#0659EE" style="transform:scale(0.7)" :value="item.companyId" :checked="item.checked" />
+						</view>
+					</view>
+				</scroll-view>
+				<view class="eface-bottom">
+					<button class="all-option-btn" type="default" @tap="allOption">{{efaceAllSelected ? '取消全选' : '全选'}}</button>
+					<button class="sure-eface-btn" type="primary" @tap="sureEface">确定<text v-if="hasSelectedList.length > 0">（{{hasSelectedList.length}})</text></button>
+				</view>
+			</view>
+		</uni-popup>
+		<view class="mask" @tap="closeTk" v-if="showTk"></view>
+		<view class="mask_model" v-if="showTk">
+			<view class="mask_tit">
+				<view class="calcelBtn" @tap="closeTk">取消</view>
+				<view class="confirmBtn" @tap="confirmSite">确定</view>
+			</view>
+			<view class="mask_content">
+				<picker-view indicator-style="height: 50px;" style="width: 100%; height: 200px" :value="value"
+					@change="bindChange">
+					<picker-view-column>
+						<view style="line-height: 50px; text-align: center" v-for="(item, index) in siteList"
+							:key="item.siteList">{{ item.siteName }}({{ item.siteCode }})</view>
+					</picker-view-column>
+				</picker-view>
+			</view>
+		</view>
+	</view>
 </template>
 
 <script>
-import { saveorUpdatelectronicInfo, queryElectronicSiteInfo, saveorUpdatelectronicInfoNew } from '../../../../utils/service.js';
-import regeneratorRuntime from '../../../../libs/regenerator';
-import { showToast } from '../../../../utils/util.js';
-import { list } from '../../../../service/data.js';
-const app = getApp();
-export default {
-    data() {
-        return {
-			companyList: list,
-			placeholderText: '请输入合作网点提供的面单账号',
-            form: {
-				expressNo: '',
-				expressName: '',
-				interSecrest: '',
-				companyId: '',
+	import {
+		saveorUpdatelectronicInfo,
+		queryElectronicSiteInfo,
+		saveorUpdatelectronicInfoNew,
+		queryUnboundEorderAccountApi,
+		estimateBindingElectronicPatternApi,
+		confirmPhoneBatchApi,
+		changePhoneBindingElectronicApi,
+		generateGraphicVerificationCode,
+		sendvericode,
+		getGraphicCodeApi,
+		getGraphicVerificationCodeCommonApi,
+		sendElectronicBindingSmsApi,
+		bindEorderAccountApi,
+		getSelfBindingElectronicSmsCodeApi,
+		getSmsCodeCommonApi,
+		getSmsCodeCommonCurrentApi
+	} from '../../../../utils/service.js';
+	import regeneratorRuntime from '../../../../libs/regenerator';
+	import {
+		showToast, isBlank, isMobile
+	} from '../../../../utils/util.js';
+	import {
+		list
+	} from '../../../../service/data.js';
+	const app = getApp();
+	export default {
+		data() {
+			return {
+				hasEfaceClass: false,
+				changeMobileForm: {
+					mobile: '',
+					verImage: '',
+					code: '',
+					codeImage: '',
+					captchaCodeId: ''
+				},
+				mobile: app.globalData.store.getters.mobile,
+				changeMobile: '',
+				isMobileTooltips: false,
+				isAccountTooltips: false,
+				hasSelectedList: [],
+				sureSelectedList: [],
+				mobileHasSelectedList: [],
+				mobileEfaceAllSelected: false,
+				efaceList: [],
+				mobileEfaceList: [],
+				efaceAllSelected: false,
+				isCustomer: false,
+				timer2: null,
+				time2: 60,
+				timer: null,
+				time: 60,
+				typeActive: 1,
+				active: 1,
+				companyList: list,
+				placeholderText: '请输入合作网点提供的面单账号',
+				form: {
+					expressNo: 'ZTO',
+					expressName: '中通快递',
+					interSecrest: '',
+					companyId: '',
+					siteCode: '',
+					orderType: 1,
+					source: '',
+					electronic: '',
+					electronicAccount: [],
+					code: '',
+					accountPic: '',
+					picId: '',
+					online: false
+				},
+				mobileBindForm: {
+					verImage: '',
+					code: '',
+					mobilePic: '',
+					picId: ''
+				},
+				oldList: {
+					electronicAccount: ''
+				},
+
+				circle: '/static/pages/images/info_circle.png',
+				siteIndex: null,
+				siteList: [],
+				itemShow: false,
+				showTk: false,
+				changeSite: [0],
+				siteName: '',
 				siteCode: '',
-				orderType: 1,
+				value: '',
+				companyIndex: null,
 				source: ''
-			},
-
-            oldList: {
-                electronicAccount: ''
-            },
-
-            circle: '/static/pages/images/info_circle.png',
-            siteIndex: null,
-            siteList: [],
-            itemShow: false,
-            showTk: false,
-            changeSite: [0],
-            siteName: '',
-            siteCode: '',
-            value: '',
-			companyIndex: null,
-			source: ''
-        };
-    }
-    /**
-     * 生命周期函数--监听页面加载
-     */,
-    onLoad: function (options) {
-        uni.setNavigationBarTitle({
-            title: '新增电子面单账号'
-        });
-        console.log(options);
-		this.source = options.source || ''
-        if (options.eList) {
-            var eList = JSON.parse(options.eList);
-			const index = this.companyList.findIndex(item => item.expressNo === eList.expressCode)
-			if (index !== -1) {
-				this.companyIndex = index
-			}
-            let listData = { expressName: eList.companyName,expressNo: eList.expressCode, companyId: eList.electronicAccount, interSecrest: '********' };
-            if (eList.expressCode === 'ZTO') {
-            	listData.siteCode = eList.siteCode
-				this.siteCode = eList.siteCode
-				this.siteName = eList.siteName
-            }
-			this.setData({
-                oldList: eList,
-                form: listData
-            });
-			if (eList.expressCode === 'ST') {
-				this.form.siteName = eList.siteName
-			}
-			console.log(this.form)
-        }
-    },
-    methods: {
-        showSite: function () {
-            this.showTk = true
-        },
-
-        closeTk: function () {
-            this.showTk = false
-        },
-
-        bindChange(e) {
-            const val = e.detail.value;
-            console.log(val);
-            this.setData({
-                changeSite: val
-            });
-        },
-
-        confirmSite: function () {
-            console.log(this.changeSite);
-            var siteList = this.siteList;
-            var index = this.changeSite[0];
-            this.setData({
-                'form.siteCode': siteList.length > 0 ? this.siteList[index].siteCode : '',
-				'form.siteName': siteList.length > 0 ? this.siteList[index].siteName : '',
-                siteName: siteList.length > 0 ? this.siteList[index].siteName : '',
-                siteCode: siteList.length > 0 ? this.siteList[index].siteCode : '',
-                showTk: false
-            });
-            console.log(this.form);
-        },
-
-        saveData: function () {
-            if (this.oldList && this.oldList.electronicAccount) {
-                uni.navigateBack({
-                    delta: 1
-                });
-                return;
-            }
-
-            var list = this.form;
-			if (!list.companyId) {
-				if (list.expressNo === 'SF') {
-					showToast('请输入顺丰月结号', this.circle);
-					return;
-				} else if (list.expressNo === 'ZJS') {
-					showToast('请输入EMS大客户号', this.circle);
-					return;
-				} else {
-					showToast('请输入电子面单账号', this.circle);
-					return;
+			};
+		},
+		watch: {
+			mobileEfaceList: {
+				deep: true,
+				handler: function( val, oldval) {
+					console.log('watch', val, oldval)
 				}
 			}
-			if ((list.expressNo === 'ZTO') && !list.siteCode) {
-			    showToast('请选择合作网点', this.circle);
-			    return;
-			}
-			if ((list.expressNo === 'ST') && !list.siteName) {
-			    showToast('请输入合作网点', this.circle);
-			    return;
-			}
-			if ((list.expressNo !== 'SF' && list.expressNo !== 'ZJS' && list.expressNo !== 'EMS') && !list.interSecrest) {
-			    showToast('请输入账号密码', this.circle);
-			    return;
-			}
-			if (list.expressNo === 'SF') {
-				this.form.interSecrest = list.companyId
-			}
-			this.form.source = this.source
-            // if (list.expressName !== '顺丰' && !list.companyId) {
-            //     showToast('请输入电子面单账号', this.circle);
-            //     return;
-            // }
+		},
+		onUnload() {
+			console.log('onUnload')
+			this.timer && clearInterval(this.timer)
+			this.timer3 && clearInterval(this.timer3)
+		},
+		/**
+		 * 生命周期函数--监听页面加载
+		 */
 
-            // if (list.expressName !== '顺丰' && !list.siteCode) {
-            //     showToast('请选择合作网点', this.circle);
-            //     return;
-            // }
+		onLoad: function(options) {
+			this.getAccountPic();
+			this.getMobilePic()
+			uni.setNavigationBarTitle({
+				title: '绑定面单账号'
+			});
+			console.log(options);
+			this.source = options.source || ''
 
-            // if (list.expressName !== '顺丰' && !list.interSecrest) {
-            //     showToast('请输入账号密码', this.circle);
-            //     return;
-            // }
-
-            // if (list.expressName === '顺丰' && !list.interSecrest) {
-            //     showToast('请输入账号密码', this.circle);
-            //     return;
-            // }
-
-            // let param = list;
-            // list;
-            // param.expressName === '宅急送' || list;
-
-            // if (param.expressName === 'EMS') {
-            //     list;
-            //     param.expressName += '快递';
-            // }
-
-            // param.id = this.oldList.sheetId || list.id;
-            this.addFace(this.form); // if (this.oldList.expressCode) {
-            //   if (list.interSecrest === '********') {
-            //     wx.navigateBack({
-            //       delta: 1,
-            //     });
-            //     return
-            //   }
-            //   wx.showModal({
-            //     title: '温馨提示',
-            //     content: '您已有该快递公司的普通电子面单，是否替换原有的电子面单账号？',
-            //     cancelColor: "#333333",
-            //     confirmColor: "#0659EE",
-            //     success: (res) => {
-            //       if (res.confirm) {
-            //         this.addFace(param)
-            //       } else if (res.cancel) {
-            //         // console.log('用户点击取消')
-            //       }
-            //     }
-            //   })
-            // } else {
-            //   this.addFace(param)
-            // }
-        },
-
-        // 新增面单账号
-        addFace: async function (param) {
-			uni.showLoading()
-			const res = await saveorUpdatelectronicInfoNew(param);
-			uni.hideLoading()
-            // if (app.globalData.store.getters.grayMap && app.globalData.store.getters.grayMap.miniElectronic) {
-            //     res = await saveorUpdatelectronicInfoNew(param);
-            // } else {
-            //     res = await saveorUpdatelectronicInfo(param);
-            // }
-
-            try {
-                if (res.status) {
-                    app.globalData.eFaceTamp = true;
-                    uni.navigateBack({
-                        delta: 1
-                    });
-                    return;
-                }
-
-                uni.showModal({
-                    title: '',
-                    content: res.message,
-                    showCancel: false,
-                    cancelColor: '#333333',
-                    confirmColor: '#0659EE'
-                });
-            } catch (e) {
-                console.log('获取电子面单页面失败：', e);
-            }
-        },
-
-        selectPicker: function (e) {
-            console.log('selectPicker');
-            this.findSite();
-        },
-
-        // 查询网点
-        findSite: async function (e) {
-            console.log(e);
-			if (!this.form.companyId) {
-				uni.showToast({
-				    title: '请先填写电子面单',
-				    icon: 'none',
-				    mask: true
+			if (options.eList) {
+				var eList = JSON.parse(options.eList);
+				const index = this.companyList.findIndex(item => item.expressNo === eList.expressCode)
+				if (index !== -1) {
+					this.companyIndex = index
+				}
+				let listData = {
+					expressName: eList.companyName,
+					expressNo: eList.expressCode,
+					companyId: eList.electronicAccount,
+					interSecrest: '********'
+				};
+				if (eList.expressCode === 'ZTO') {
+					listData.siteCode = eList.siteCode
+					this.siteCode = eList.siteCode
+					this.siteName = eList.siteName
+				}
+				this.setData({
+					oldList: eList,
+					form: listData
 				});
-				return
+				if (eList.expressCode === 'ST') {
+					this.form.siteName = eList.siteName
+				}
+				console.log(this.form)
 			}
-			if (this.form.expressNo !== 'ZTO' && this.form.expressNo !== 'ST') return
-            if (this.oldList && this.oldList.electronicAccount) {
-                return;
-            }
+			this.getElectronicPatternApi()
+		},
+		/**
+		 * 生命周期函数--监听页面显示
+		 */
+		onShow: function () {
+			let pages = getCurrentPages();
+		    let currPage = pages[pages.length-1];
+			if(currPage.data.changeMobile == undefined || currPage.data.changeMobile === ''){
 
-            const res = await queryElectronicSiteInfo({
-                companyId: this.form.companyId
-            });
-			console.log(res)
-            try {
-                if (res.status) {
-                    this.$nextTick(() => {
-                        this.setData({
-                            siteList: res.result || [],
-                            siteIndex: null,
-                            siteName: '',
-                            siteCode: '',
-                            'form.siteCode': '',
+			}else{
+				this.changeMobile = currPage.data.changeMobile
+				console.log('this.changeMobile',this.changeMobile)
+			}
+			console.log('currPage.data.mobileEfaceList2', currPage.data.mobileEfaceList)
+			console.log('this.mobileEfaceList', this.mobileEfaceList)
+			if(currPage.data.mobileEfaceList2 == undefined || currPage.data.mobileEfaceList2 === ''){
+				console.log('mobileEfaceList =============')
+			}else{
+				// this.mobileEfaceList.splice(0, this.mobileEfaceList.length, ...currPage.data.mobileEfaceList)
+				// this.$set(this, 'mobileEfaceList', [...currPage.data.mobileEfaceList2])
+				this.mobileEfaceList = [...currPage.data.mobileEfaceList2]
+			}
+			if(currPage.data.mobileEfaceAllSelected == undefined || currPage.data.mobileEfaceAllSelected === ''){
+				
+			}else{
+				this.mobileEfaceAllSelected = currPage.data.mobileEfaceAllSelected
+			}
+			if(currPage.data.mobileHasSelectedList == undefined || currPage.data.mobileHasSelectedList === ''){
+				
+			}else{
+				this.mobileHasSelectedList = [...currPage.data.mobileHasSelectedList]
+			}
+		},
+		methods: {
+			async getMobilePic() {
+				const res = await getGraphicVerificationCodeCommonApi({
+					type: 6
+				})
+				if (!res.status) {
+					uni.showToast({
+						title: res.message,
+						icon: 'none',
+						mask: true
+					});
+					return
+				}
+				this.$nextTick(() => {
+					this.mobileBindForm.mobilePic = res.result.image
+					this.mobileBindForm.picId = res.result.picId
+				})
+
+			},
+			async getAccountPic() {
+				const res = await getGraphicCodeApi({
+					type: 1
+				})
+				if (!res.status) {
+					uni.showToast({
+						title: res.message,
+						icon: 'none',
+						mask: true
+					});
+					return
+				}
+				this.form.accountPic = res.result.image
+				this.form.picId = res.result.picId
+			},
+			async getElectronicPatternApi() {
+				uni.showLoading({
+					title: '加载中...',
+					mask: true
+				})
+				const res = await estimateBindingElectronicPatternApi({})
+				uni.hideLoading()
+				if (res.status) {
+					if (res.result && res.result.length > 0) {
+						this.active = 2
+						res.result.forEach(item => {
+							this.$set(item, 'checked', true)
+						})
+						this.mobileEfaceAllSelected = true
+						this.mobileEfaceList = [...res.result]
+						this.mobileHasSelectedList = [...this.mobileEfaceList]
+					} else {
+						this.active = 1
+						this.mobileEfaceList = []
+					}
+				}
+			},
+			async checkAccount() {
+				if (!this.form.companyId) {
+					this.form.verImage = ''
+					this.form.code = ''
+					this.isCustomer = false
+					this.online = false
+					this.siteCode = ''
+					this.siteName = ''
+					this.form.siteCode = ''
+					this.form.siteName = ''
+					this.form.mobile = ''
+					this.siteIndex = 0
+					this.siteList = []
+					this.efaceList = []
+					return false
+				}
+				uni.showLoading({
+					title: '查询中...',
+					mask: true
+				})
+				const res = await queryUnboundEorderAccountApi({
+					keyword: this.form.companyId
+				})
+				uni.hideLoading()
+				this.form.verImage = ''
+				this.form.code = ''
+				if (!res.status || res.message !== '成功') {
+					this.isCustomer = false
+					this.online = false
+					this.siteCode = ''
+					this.siteName = ''
+					this.form.siteCode = ''
+					this.form.siteName = ''
+					this.form.mobile = ''
+					this.siteIndex = 0
+					this.siteList = []
+					this.efaceList = []
+					uni.showToast({
+						title: res.message,
+						icon: 'none',
+						mask: true
+					});
+					return
+				}
+				
+				if (!res.result) {
+					this.isCustomer = false
+					this.online = false
+					this.siteCode = ''
+					this.siteName = ''
+					this.form.siteCode = ''
+					this.form.siteName = ''
+					this.form.mobile = ''
+					this.siteIndex = 0
+					this.siteList = []
+					this.efaceList = []
+					return
+				}
+				
+				this.isCustomer = !res.result.canSecretKeyAuth
+				this.online = res.result.online
+				this.typeActive = 1
+				if (res.result.canSecretKeyAuth) {
+					this.$nextTick(() => {
+						this.setData({
+							siteList: res.result.siteInfoCOList || [],
+							siteIndex: null,
+							siteName: '',
+							siteCode: '',
+							'form.siteCode': '',
 							'form.siteName': '',
-                        });
-						this.showTk = true
-						console.log(this.siteList)
-						console.log(this.showTk)
-                    });
-                    return;
-                }
+							'form.mobile': '',
+							efaceList: res.result.sheetCoList || []
+						});
+					});
+					this.showTk = true
+				} else {
+					this.$nextTick(() => {
+						res.result.sheetCoList.forEach(i => {
+							this.$set(i, 'checked', true)
+						})
+						this.efaceAllSelected = true
+						this.hasSelectedList = res.result.sheetCoList.filter(i => i.checked)
+						this.sureSelectedList = this.hasSelectedList.map(item => {return item.companyId})
+						this.setData({
+							siteList: res.result.siteInfoCOList || [],
+							siteIndex: 0,
+							siteName: res.result.siteInfoCOList[0].siteName,
+							siteCode: res.result.siteInfoCOList[0].siteCode,
+							'form.siteCode': res.result.siteInfoCOList[0].siteCode,
+							'form.mobile': res.result.siteInfoCOList[0].contactNumber,
+							'form.siteName': res.result.siteInfoCOList[0].siteName,
+							efaceList: res.result.sheetCoList
+						});
+					});
+					this.$refs.efacePopup.open()
+				}
 
-                uni.showModal({
-                    title: '',
-                    content: res.message,
-                    showCancel: false,
-                    cancelColor: '#333333',
-                    confirmColor: '#0659EE'
-                });
-            } catch (e) {
-                console.log('获取电子面单网点失败：', e);
-            }
-        },
 
-        // 选择快递公司
-        bindPickerChange: function (e) {
-            console.log('picker发送选择改变，携带值为', e.detail.value);
-            this.setData({
-                companyIndex: e.detail.value,
-                'form.expressNo': this.companyList[e.detail.value].expressNo,
-				'form.expressName': this.companyList[e.detail.value].expressName
-            });
-			if (this.companyList[e.detail.value].expressNo === 'EMS') {
-				this.placeholderText = '请输入EMS大客户号'
+			},
+			showEfacePop() {
+				this.$refs.efacePopup.open()
+			},
+			showChangePop() {
+				uni.navigateTo({
+					url: '/pagesPackage/center/page/changeMobile/changeMobile'
+				})
+			},
+			
+			showMobileToolTips() {
+				this.isMobileTooltips = true
+			},
+			closeMobileToolTips() {
+				this.isMobileTooltips = false
+			},
+			showAccountToolTips() {
+				this.isAccountTooltips = true
+			},
+			closeAccountToolTips() {
+				this.isAccountTooltips = false
+			},
+
+			closeEface() {
+				this.$refs.efacePopup.close()
+			},
+			sureEface() {
+				this.$nextTick(() => {
+					this.sureSelectedList = this.hasSelectedList.map(item => {return item.companyId})
+					// this.$set()
+					if (this.sureSelectedList && this.sureSelectedList.length > 0) {
+						this.hasEfaceClass = true
+					} else {
+						this.hasEfaceClass = false
+					}
+					console.log('this.sureSelectedList', this.sureSelectedList)
+				})
+				this.$refs.efacePopup.close()
+			},
+			allOption() {
+				if (this.efaceAllSelected) {
+					this.hasSelectedList = []
+					this.efaceList.forEach(item => {
+						item.checked = false
+					})
+				} else {
+					this.efaceList.forEach(item => {
+						item.checked = true
+					})
+					this.hasSelectedList = [...this.efaceList]
+				}
+				this.efaceAllSelected = !this.efaceAllSelected
+				console.log('this.efaceList', this.efaceList)
+				console.log('this.hasSelectedList', this.hasSelectedList)
+			},
+			mobileAllChange() {
+				this.$nextTick(() => {
+					if (this.mobileEfaceAllSelected) {
+						this.mobileHasSelectedList = []
+						this.mobileEfaceList.forEach(item => {
+							this.$set(item, 'checked', false)
+							// item.checked = false
+						})
+					} else {
+						this.mobileEfaceList.forEach(item => {
+							this.$set(item, 'checked', true)
+							// item.checked = true
+						})
+						this.mobileHasSelectedList = [...this.mobileEfaceList]
+					}
+					this.mobileEfaceAllSelected = !this.mobileEfaceAllSelected
+					console.log('this.mobileEfaceList', this.mobileEfaceList)
+					console.log('this.mobileHasSelectedList', this.mobileHasSelectedList)
+					this.$forceUpdate()
+				})
+			},
+			changeMobileEface(item, index) {
+				this.$nextTick(() => {
+					let checked = !item.checked
+					this.mobileEfaceList[index].checked = checked
+					// this.$set(item, 'checked', checked)
+					// this.$set(item, 'shopName', '123')
+					
+					console.log(item.checked)
+					console.log('this.mobileEfaceList', this.mobileEfaceList)
+					this.mobileHasSelectedList = this.mobileEfaceList.filter(i => i.checked)
+					if (this.mobileEfaceList.length === this.mobileHasSelectedList.length) {
+						this.mobileEfaceAllSelected = true
+					} else {
+						this.mobileEfaceAllSelected = false
+					}
+					console.log(this.mobileHasSelectedList)
+					this.$forceUpdate()
+				})
 				
-			} else if (this.companyList[e.detail.value].expressNo === 'ZJS') {
-				this.placeholderText = '请输入合作网点提供的大客户号'
-				
-			} else {
-				this.placeholderText = '请输入合作网点提供的面单账号'
+			},
+			changeEface(item) {
+				item.checked = !item.checked
+				console.log(item.checked)
+				this.hasSelectedList = this.efaceList.filter(i => i.checked)
+				if (this.efaceList.length === this.hasSelectedList.length) {
+					this.efaceAllSelected = true
+				} else {
+					this.efaceAllSelected = false
+				}
+				console.log(this.hasSelectedList)
+			},
+			
+			async getSelfMessage() {
+				if (!this.mobileBindForm.verImage) {
+					uni.showToast({
+					    title: '请输入图片验证码',
+					    icon: 'none',
+					    mask: true
+					});
+					return
+				}
+				const res = await getSmsCodeCommonCurrentApi({
+					mobile: app.globalData.store.getters.mobile,
+					picId: this.mobileBindForm.picId,
+					picCode: this.mobileBindForm.verImage,
+					codeType: 6
+				})
+				if (!res.status) {
+					this.getMobilePic()
+					uni.showToast({
+					    title: res.message,
+					    icon: 'none',
+					    mask: true
+					});
+					return
+				}
+				this.time = 59
+				this.timer=setInterval(() => {
+					if (this.time > 0) {
+						this.time--
+					} else {
+						this.time = 60
+						clearInterval(this.timer)
+					}
+				}, 1000)
+			},
+			async getMessage() {
+				if (!this.form.expressNo) {
+					uni.showToast({
+					    title: '请选择快递公司',
+					    icon: 'none',
+					    mask: true
+					});
+					return
+				}
+				if (!this.form.companyId) {
+					uni.showToast({
+					    title: '请输入账号',
+					    icon: 'none',
+					    mask: true
+					});
+					return
+				}
+				if (!this.form.siteCode) {
+					uni.showToast({
+					    title: '请选择网点',
+					    icon: 'none',
+					    mask: true
+					});
+					return
+				}
+				if (this.isCustomer) {
+					if (!this.hasSelectedList || this.hasSelectedList.length === 0) {
+						uni.showToast({
+						    title: '请选择网点',
+						    icon: 'none',
+						    mask: true
+						});
+						return
+					}
+				}
+				if (!this.form.verImage) {
+					uni.showToast({
+					    title: '请输入图片验证码',
+					    icon: 'none',
+					    mask: true
+					});
+					return
+				}
+
+				const res = await sendElectronicBindingSmsApi({
+					electronic: this.form.companyId,
+					siteCode: this.siteCode,
+					picId: this.form.picId,
+					code: this.form.verImage,
+					type: 1
+				})
+				if (!res.status) {
+					this.getAccountPic()
+					uni.showToast({
+					    title: res.message,
+					    icon: 'none',
+					    mask: true
+					});
+					return
+				}
+				this.time = 59
+				this.timer=setInterval(() => {
+					if (this.time > 0) {
+						this.time--
+					} else {
+						this.time = 60
+						clearInterval(this.timer)
+					}
+				}, 1000)
+			},
+			choiceVerTab(index) {
+				if (this.online && index === 2) {
+					uni.showToast({
+					    title: '线上面单暂不支持密钥验证',
+					    icon: 'none',
+					    mask: true
+					});
+					return;
+				}
+				if (this.isCustomer && index === 2) {
+					uni.showToast({
+					    title: '客户编码暂不支持密钥验证',
+					    icon: 'none',
+					    mask: true
+					});
+					return;
+				}
+				if (this.typeActive !== index) {
+					this.typeActive = index
+				}
+			},
+			choiceTab(index) {
+				if (this.active !== index) {
+					this.active = index
+				}
+			},
+			showSite: function() {
+				if (this.siteList && this.siteList.length > 0) {
+					this.showTk = true
+				} else {
+					uni.showToast({
+					    title: '请先填写账号',
+					    icon: 'none',
+					    mask: true
+					});
+				}
+			},
+
+			closeTk: function() {
+				this.showTk = false
+			},
+
+			bindChange(e) {
+				const val = e.detail.value;
+				console.log(val);
+				this.setData({
+					changeSite: val
+				});
+			},
+
+			confirmSite: function() {
+
+				console.log(this.changeSite);
+				var siteList = this.siteList;
+				var index = this.changeSite[0];
+				this.setData({
+					'form.siteCode': siteList.length > 0 ? this.siteList[index].siteCode : '',
+					'form.siteName': siteList.length > 0 ? this.siteList[index].siteName : '',
+					'form.mobile': siteList.length > 0 ? this.siteList[index].contactNumber : '',
+					siteName: siteList.length > 0 ? this.siteList[index].siteName : '',
+					siteCode: siteList.length > 0 ? this.siteList[index].siteCode : '',
+					showTk: false
+				});
+				console.log(this.form);
+			},
+
+			saveData: async function() {
+				if (this.oldList && this.oldList.electronicAccount) {
+					uni.navigateBack({
+						delta: 1
+					});
+					return;
+				}
+				var list = this.form;
+				if (this.active === 2) {
+					if (this.mobileHasSelectedList.length === 0) {
+						uni.showToast({
+						    title: '请选择需要绑定的面单',
+						    icon: 'none',
+						    mask: true
+						});
+						return;
+					}
+					if (!this.changeMobile) {
+						if (!this.mobileBindForm.code) {
+							uni.showToast({
+							    title: '请输入短信验证码',
+							    icon: 'none',
+							    mask: true
+							});
+							return;
+						}
+					}
+					const res = await confirmPhoneBatchApi({
+						code: this.changeMobile ? '' : this.mobileBindForm.code,
+						phone: this.changeMobile ? this.changeMobile : app.globalData.store.getters.mobile,
+						mobile: this.changeMobile ? this.changeMobile : app.globalData.store.getters.mobile,
+						list: JSON.stringify(this.mobileHasSelectedList),
+						bindingType: this.changeMobile ? 'OBinding' : 'SBinding',
+						channelType: 4
+					})
+					if (res.status) {
+						if (this.changeMobile) {
+							app.globalData.zcatTrack('绑定电子面单账号', '手机号绑定-更换手机号绑定')
+						} else {
+							app.globalData.zcatTrack('绑定电子面单账号', '手机号绑定-登录手机号绑定')
+						}
+						
+						app.globalData.eFaceTamp = true;
+						uni.navigateBack({
+							delta: 1
+						});
+						return;
+					}
+					uni.showToast({
+					    title: res.message,
+					    icon: 'none',
+					    mask: true
+					});
+				} else if (this.active === 1) {
+					if (!list.companyId) {
+						if (list.expressNo === 'SF') {
+							uni.showToast({
+								title: '请输入顺丰月结号',
+								icon: 'none',
+								mask: true
+							});
+							return;
+						} else if (list.expressNo === 'ZJS') {
+							uni.showToast({
+								title: '请输入EMS大客户号',
+								icon: 'none',
+								mask: true
+							});
+							return;
+						} else if (list.expressNo === 'ZTO') {
+							uni.showToast({
+								title: '请输入面单账号或客户编码',
+								icon: 'none',
+								mask: true
+							});
+							
+							return;
+						} else {
+							uni.showToast({
+								title: '请输入电子面单账号',
+								icon: 'none',
+								mask: true
+							});
+							return;
+						}
+					}
+					if (list.expressNo === 'ZTO' && this.isCustomer && (!this.sureSelectedList || this.sureSelectedList.length === 0)) {
+						
+						uni.showToast({
+							title: '请选择要绑定的电子面单',
+							icon: 'none',
+							mask: true
+						});
+						return;
+					}
+					if ((list.expressNo === 'ZTO') && !list.siteCode) {
+						uni.showToast({
+							title: '请选择合作网点',
+							icon: 'none',
+							mask: true
+						});
+						
+						return;
+					}
+					if ((list.expressNo === 'ST') && !list.siteName) {
+						uni.showToast({
+							title: '请输入合作网点',
+							icon: 'none',
+							mask: true
+						});
+						
+						return;
+					}
+					if ((list.expressNo !== 'ZTO' && list.expressNo !== 'SF' && list.expressNo !== 'ZJS' && list.expressNo !== 'EMS') && !list
+						.interSecrest) {
+							uni.showToast({
+								title: '请输入账号密码',
+								icon: 'none',
+								mask: true
+							});
+						
+						return;
+					}
+					if (list.expressNo === 'ZTO' && this.typeActive === 2 && !list.interSecrest) {
+						uni.showToast({
+							title: '请输入账号密码',
+							icon: 'none',
+							mask: true
+						});
+						
+						return;
+					}
+					if (list.expressNo === 'ZTO' && this.typeActive === 1 && !list.code) {
+						uni.showToast({
+							title: '请输入短信验证码',
+							icon: 'none',
+							mask: true
+						});
+						
+						return;
+					}
+					if (list.expressNo === 'SF') {
+						this.form.interSecrest = list.companyId
+					}
+					this.form.source = this.source
+
+					if (this.form.expressNo === 'ZTO') {
+						if (this.typeActive === 1) {
+							const res = await bindEorderAccountApi({
+								authCode: list.code,
+								canSecretKeyAuth: !this.isCustomer,
+								keyword: list.companyId,
+								siteName: this.siteName,
+								siteCode: this.siteCode,
+								crmCustomerCode: this.isCustomer ? list.companyId : '',
+								sheetCoList: this.isCustomer ? JSON.stringify(this.hasSelectedList) : []
+							})
+							if (!res.status) {
+								uni.showToast({
+								    title: res.message,
+								    icon: 'none',
+								    mask: true
+								});
+								return false
+							}
+							if (this.isCustomer) {
+								app.globalData.zcatTrack('绑定客户编码', '账号绑定-短信验证', '绑定成功')
+							} else {
+								app.globalData.zcatTrack('绑定电子面单账号', '账号绑定-短信验证', '绑定成功')
+							}
+							
+							app.globalData.eFaceTamp = true;
+							uni.showToast({
+							    title: res.message,
+							    icon: 'none',
+							    mask: true
+							});
+							setTimeout(() => {
+								uni.navigateBack({
+									delta: 1
+								});
+							}, 1500)
+							
+						} else {
+							this.addFace(this.form);
+						}
+					} else {
+						this.addFace(this.form);
+					}
+				}
+
+				// if (list.expressName !== '顺丰' && !list.companyId) {
+				//     showToast('请输入电子面单账号', this.circle);
+				//     return;
+				// }
+
+				// if (list.expressName !== '顺丰' && !list.siteCode) {
+				//     showToast('请选择合作网点', this.circle);
+				//     return;
+				// }
+
+				// if (list.expressName !== '顺丰' && !list.interSecrest) {
+				//     showToast('请输入账号密码', this.circle);
+				//     return;
+				// }
+
+				// if (list.expressName === '顺丰' && !list.interSecrest) {
+				//     showToast('请输入账号密码', this.circle);
+				//     return;
+				// }
+
+				// let param = list;
+				// list;
+				// param.expressName === '宅急送' || list;
+
+				// if (param.expressName === 'EMS') {
+				//     list;
+				//     param.expressName += '快递';
+				// }
+
+				// param.id = this.oldList.sheetId || list.id;
+				 // if (this.oldList.expressCode) {
+				//   if (list.interSecrest === '********') {
+				//     wx.navigateBack({
+				//       delta: 1,
+				//     });
+				//     return
+				//   }
+				//   wx.showModal({
+				//     title: '温馨提示',
+				//     content: '您已有该快递公司的普通电子面单，是否替换原有的电子面单账号？',
+				//     cancelColor: "#333333",
+				//     confirmColor: "#0659EE",
+				//     success: (res) => {
+				//       if (res.confirm) {
+				//         this.addFace(param)
+				//       } else if (res.cancel) {
+				//         // console.log('用户点击取消')
+				//       }
+				//     }
+				//   })
+				// } else {
+				//   this.addFace(param)
+				// }
+			},
+
+			// 新增面单账号
+			addFace: async function(param) {
+				uni.showLoading()
+				const res = await saveorUpdatelectronicInfoNew(param);
+				uni.hideLoading()
+				// if (app.globalData.store.getters.grayMap && app.globalData.store.getters.grayMap.miniElectronic) {
+				//     res = await saveorUpdatelectronicInfoNew(param);
+				// } else {
+				//     res = await saveorUpdatelectronicInfo(param);
+				// }
+
+				try {
+					if (res.status) {
+						app.globalData.zcatTrack('绑定客户编码', '账号绑定-密钥验证', '绑定成功')
+						app.globalData.eFaceTamp = true;
+						uni.navigateBack({
+							delta: 1
+						});
+						return;
+					}
+
+					uni.showModal({
+						title: '',
+						content: res.message,
+						showCancel: false,
+						cancelColor: '#333333',
+						confirmColor: '#0659EE'
+					});
+				} catch (e) {
+					console.log('获取电子面单页面失败：', e);
+				}
+			},
+
+			selectPicker: function(e) {
+				console.log('selectPicker');
+				this.findSite();
+			},
+
+			// 查询网点
+			findSite: async function(e) {
+				console.log(e);
+				if (!this.form.companyId) {
+					uni.showToast({
+						title: '请先填写电子面单',
+						icon: 'none',
+						mask: true
+					});
+					return
+				}
+				if (this.form.expressNo !== 'ZTO' && this.form.expressNo !== 'ST') return
+				if (this.oldList && this.oldList.electronicAccount) {
+					return;
+				}
+
+				const res = await queryElectronicSiteInfo({
+					companyId: this.form.companyId
+				});
+				console.log(res)
+				try {
+					if (res.status) {
+						this.$nextTick(() => {
+							this.setData({
+								siteList: res.result || [],
+								siteIndex: null,
+								siteName: '',
+								siteCode: '',
+								'form.siteCode': '',
+								'form.siteName': '',
+							});
+							this.showTk = true
+							console.log(this.siteList)
+							console.log(this.showTk)
+						});
+						return;
+					}
+
+					uni.showModal({
+						title: '',
+						content: res.message,
+						showCancel: false,
+						cancelColor: '#333333',
+						confirmColor: '#0659EE'
+					});
+				} catch (e) {
+					console.log('获取电子面单网点失败：', e);
+				}
+			},
+
+			// 选择快递公司
+			bindPickerChange: function(e) {
+				console.log('picker发送选择改变，携带值为', e.detail.value);
+				this.setData({
+					companyIndex: e.detail.value,
+					'form.expressNo': this.companyList[e.detail.value].expressNo,
+					'form.expressName': this.companyList[e.detail.value].expressName
+				});
+				if (this.companyList[e.detail.value].expressNo === 'EMS') {
+					this.placeholderText = '请输入EMS大客户号'
+
+				} else if (this.companyList[e.detail.value].expressNo === 'ZJS') {
+					this.placeholderText = '请输入合作网点提供的大客户号'
+
+				} else {
+					this.placeholderText = '请输入合作网点提供的面单账号'
+				}
+				this.form.interSecrest = ''
+				this.form.companyId = ''
+				this.form.siteCode = ''
+				this.form.siteName = ''
+			},
+
+			/**
+			 * 获取输入的帐号值或月结号值
+			 */
+			inputcompanyId: function(e) {
+				this.setData({
+					'list.companyId': e.detail.value
+				});
+			},
+
+			/**
+			 * 获取输入的密码值
+			 */
+			inputinterSecret: function(e) {
+				this.setData({
+					'list.interSecrest': e.detail.value
+				});
 			}
-			this.form.interSecrest = ''
-			this.form.companyId = ''
-			this.form.siteCode = ''
-			this.form.siteName = ''
-        },
-
-        /**
-         * 获取输入的帐号值或月结号值
-         */
-        inputcompanyId: function (e) {
-            this.setData({
-                'list.companyId': e.detail.value
-            });
-        },
-
-        /**
-         * 获取输入的密码值
-         */
-        inputinterSecret: function (e) {
-            this.setData({
-                'list.interSecrest': e.detail.value
-            });
-        }
-    }
-};
+		}
+	};
 </script>
 <style lang="scss" scoped>
-.logo {
-    display: block;
-    width: 132rpx;
-    height: 132rpx;
-    margin: 65rpx auto 20rpx;
-}
-.sitePicker {
-    font-size: 28rpx;
-    font-weight: 500;
-    color: #333333;
-    box-sizing: border-box;
-    display: inline-block;
-    vertical-align: middle;
-}
-.title {
-    font-size: 24rpx;
-    color: #333333;
-    padding: 20rpx;
-}
-.content {
-    margin: 0 20rpx;
-    background-color: #ffffff;
-	border-radius: 16rpx;
-}
-.info {
-    position: relative;
-	display: flex;
-	align-items: center;
-	justify-content: space-between;
-    padding: 37rpx 30rpx;
-    border-top: 1rpx solid #d9d9d9;
-}
-.info:nth-child(1) {
-    border-top: none;
-}
-/deep/.placeholder32 {
-	font-size: 26rpx !important;
-	font-weight: normal !important;
-	color: #999999 !important;
-}
-.info-right {
-	display: flex;
-	align-items: center;
-	.right-content {
+	.flex {
+		display: flex;
+		flex-direction: column;
+		flex: 1;
+	}
+	.change-popup-content {
+		height: 100vh;
+		background: linear-gradient(180deg, #E3F2FF 0%, #F3F3F3 100%);
+		position: relative;
+		.change-bottom {
+			padding: 0 75rpx;
+			.sure-change-btn {
+				border-radius: 41rpx;
+				background-color: #0659EE;
+				font-size: 32rpx;
+				font-weight: 500;
+				color: #FFFFFF;
+				opacity: 1;
+				&[disabled] {
+					opacity: 0.5;
+				}
+			}
+		}
+		.change-form {
+			padding: 0 40rpx 100rpx 40rpx;
+			.change-form-col {
+				position: relative;
+				padding-top: 56rpx;
+				padding-bottom: 16rpx;
+				border-bottom: 1rpx solid #D4D4D4;
+				.change-form-input {
+					font-size: 28rpx;
+					font-weight: 400;
+					color: #333333;
+				}
+				.change-form-input-image {
+					position: absolute;
+					bottom: 16rpx;
+					right: 0;
+					width: 130rpx;
+					height: 48rpx;
+					z-index: 100;
+				}
+				.change-form-get-code {
+					width: 140rpx;
+					text-align: center;
+					position: absolute;
+					bottom: 16rpx;
+					right: 0;
+					font-size: 28rpx;
+					font-weight: 400;
+					color: #0659EE;
+					z-index: 100;
+					&.hasSend {
+						color: #999999;
+					}
+				}
+			}
+		}
+		.close-btn {
+			width: 44rpx;
+			height: 44rpx;
+			position: absolute;
+			top: 22rpx;
+			left: 22rpx;
+		}
+		.change-popup-content-header {
+			padding: 120rpx 40rpx 0;
+			.change-popup-content-header-title {
+				font-size: 52rpx;
+				font-weight: 600;
+				color: #01112E;
+			}
+		}
+		.change-popup-tips {
+			padding: 18rpx 40rpx;
+			font-size: 28rpx;
+			font-weight: 400;
+			color: #333333;
+		}
+	}
+	
+	.container {
+		display: flex;
+		flex-direction: column;
+		height: 100vh;
+		.content-area {
+			display: flex;
+			flex-direction: column;
+			height: calc(100vh - 240rpx);
+			.mobile-list-null {
+				padding: 120rpx 0;
+				text-align: center;
+				.mobile-list-null-image {
+					width: 260rpx;
+					height: 260rpx;
+					padding-bottom: 32rpx;
+				}
+				.mobile-list-null-text {
+					font-size: 28rpx;
+					font-weight: 400;
+					color: #666666;
+				}
+			}
+		}
+	}
+	.mobile-tips {
+		padding: 20rpx 20rpx 0 20rpx;
+		font-size: 26rpx;
+		font-weight: 400;
+		color: #999999;
+	}
+	.mobile-eface-header {
+		padding: 24rpx 28rpx 8rpx 24rpx;
 		display: flex;
 		align-items: center;
+		justify-content: space-between;
+		.mobile-eface-header-text {
+			font-size: 26rpx;
+			font-weight: 400;
+			color: #999999;
+		}
+		.mobile-all-btn {
+			font-size: 26rpx;
+			font-weight: 400;
+			color: #0659EE;
+		}
+	}
+	.mobile-eface-list {
+		overflow-y: auto;
+		height: calc(100% - 80rpx);
+		// &.change-mobile {
+		// 	height: 880rpx !important;
+		// }
+		.mobile-eface-col {
+			padding: 24rpx 28rpx;
+			display: flex;
+			align-items: center;
+			justify-content: space-between;
+			border-bottom: 1rpx solid #E6E6E6;
+			&:last-child {
+				border-bottom: none;
+			}
+			.mobile-eface-col-left {
+				display: flex;
+				align-items: flex-start;
+				.mobile-eface-col-left-image {
+					width: 36rpx;
+					height: 36rpx;
+				}
+				.mobile-eface-col-left-info {
+					padding-left: 12rpx;
+					flex: 1;
+					.mobile-eface-account {
+						font-size: 28rpx;
+						font-weight: 400;
+						color: #333333;
+					}
+					.mobile-eface-shop-name {
+						font-size: 26rpx;
+						padding-top: 6rpx;
+						font-weight: 400;
+						color: #999999;
+					}
+				}
+			}
+		}
+	}
+	.eface-popup-content {
+		border-radius: 24rpx 24rpx 0px 0px;
+		background-color: #FFFFFF;
+		.eface-bottom {
+			width: 100%;
+			background: #fff;
+			padding: 20rpx 0 40rpx;
+			display: flex;
+			align-items: center;
+			justify-content: space-between;
+			box-shadow: 0rpx 1rpx 4rpx 0rpx rgba(0,0,0,0.5);
+			.all-option-btn {
+				width: 330rpx;
+				height: 88rpx;
+				line-height: 88rpx;
+				font-size: 32rpx;
+				font-weight: 500;
+				color: #0659EE;
+				background: #FFFFFF;
+				border-radius: 44px;
+				border: 1rpx solid #0659EE;
+			}
+			.sure-eface-btn {
+				width: 330rpx;
+				height: 88rpx;
+				line-height: 88rpx;
+				font-size: 32rpx;
+				border: none;
+				color: #FFFFFF;
+				background: #0659EE;
+				border-radius: 44px;
+			}
+		}
+
+		.eface-popup-list {
+			height: 600rpx;
+			.eface-popup-col {
+				padding: 32rpx 20rpx;
+				display: flex;
+				align-items: center;
+				justify-content: space-between;
+				border-bottom: 1rpx solid #E6E6E6;
+				.eface-popup-col-left {
+					display: flex;
+					align-items: flex-start;
+					.eface-popup-col-left-image {
+						width: 36rpx;
+						height: 36rpx;
+					}
+					.eface-popup-col-left-info {
+						padding-left: 12rpx;
+						.eface-popup-account {
+							font-size: 26rpx;
+							font-weight: 400;
+							color: #333333;
+						}
+						.eface-popup-shop-name {
+							font-size: 26rpx;
+							padding-top: 6rpx;
+							font-weight: 400;
+							color: #999999;
+						}
+					}
+				}
+			}
+		}
+		.eface-popup-num {
+			padding: 20rpx 30rpx;
+			background-color: #F3F3F3;
+			font-size: 26rpx;
+			font-weight: 400;
+			color: #999999;
+		}
+		.eface-popup-content-header {
+			position: relative;
+			padding: 30rpx;
+			text-align: center;
+			.eface-popup-content-header-title {
+				font-size: 32rpx;
+				font-weight: 500;
+				color: #333333;
+			}
+			.close-btn {
+				width: 28rpx;
+				height: 28rpx;
+				position: absolute;
+				top: 38rpx;
+				right: 30rpx;
+			}
+		}
+	}
+	.ver-message {
+		border-radius: 33rpx;
+		font-size: 24rpx;
+		font-weight: 400;
+		color: #0659EE;
+		padding: 12rpx 36rpx;
+		border: 1rpx solid #0659EE;
+	}
+	.ver-has-message {
+		border-radius: 33rpx;
+		font-size: 24rpx;
+		font-weight: 400;
+		color: #999999;
+		padding: 12rpx 36rpx;
+		border: 1rpx solid #999999;
+	}
+	.ver-pic-image {
+		width: 120rpx;
+		height: 48rpx;
+	}
+	.ver-type-tab {
+		display: flex;
+		align-items: center;
+		width: 100%;
+		.ver-type-tab-message {
+			&.typeActive {
+				background: #EAF1FB;
+				.ver-type-tab-message-text {
+					border-radius: 24rpx 24rpx 0rpx 0rpx;
+					background: #ffffff;
+					color: #0659EE;
+				}
+			}
+			width: 50%;
+			background: #ffffff;
+			border-radius: 24rpx 0 0 0;
+			.ver-type-tab-message-text {
+				border-radius: 24rpx 0 24rpx 0rpx;
+				font-size: 28rpx;
+				font-weight: 500;
+				color: #666666;
+				background: #EAF1FB;
+				padding: 26rpx 0;
+				text-align: center;
+			}
+		}
+		.ver-type-tab-password {
+			border-radius: 0 24rpx 0 0;
+			width: 50%;
+			background-color: #ffffff;
+			&.typeActive {
+				background: #EAF1FB;
+				.ver-type-tab-password-text {
+					border-radius: 24rpx 24rpx 0 0;
+					background: #ffffff;
+					color: #0659EE;
+				}
+			}
+			.ver-type-tab-password-text {
+				font-size: 28rpx;
+				font-weight: 500;
+				color: #666666;
+				border-radius: 0rpx 24rpx 0rpx 24rpx;
+				background: #EAF1FB;
+				padding: 26rpx 0;
+				text-align: center;
+			}
+		}
+	}
+	.eface-tab {
+		display: flex;
+		align-items: center;
+		background-color: #fff;
+		width: 100%;
+
+		.eface-tab-col {
+			width: 50%;
+			text-align: center;
+			position: relative;
+			padding: 30rpx 0 24rpx;
+
+			.eface-tab-tips {
+				background: #FEF6E7;
+				border-radius: 18rpx 0px 18rpx 0px;
+				font-size: 24rpx;
+				font-weight: 400;
+				color: #FAAD14;
+				padding: 1rpx 12rpx;
+				position: absolute;
+				top: 0;
+				right: 38rpx;
+			}
+
+			&.active {
+				.eface-tab-text {
+					font-weight: 500;
+					color: #0659EE;
+				}
+
+				.eface-tab-line {
+					width: 96rpx;
+					height: 4rpx;
+					background: #0659EE;
+					border-radius: 4rpx;
+					position: absolute;
+					bottom: 0;
+					left: 140rpx;
+				}
+			}
+
+			.eface-tab-text {
+				font-size: 28rpx;
+				font-weight: 400;
+				color: #999999;
+			}
+		}
 	}
 
-	.picker {
+	.logo {
+		display: block;
+		width: 132rpx;
+		height: 132rpx;
+		margin: 65rpx auto 20rpx;
+	}
+	.borderNone {
+		border: none !important;
+	}
+	.sitePicker {
 		font-size: 28rpx;
-		font-weight: bold;
+		font-weight: 500;
 		color: #333333;
-		
+		box-sizing: border-box;
+		display: inline-block;
+		vertical-align: middle;
 	}
-	.right-icon {
-		width: 36rpx;
-		height: 36rpx;
+
+	.title {
+		font-size: 24rpx;
+		color: #333333;
+		padding: 20rpx;
 	}
-}
-.input {
-    width: 500rpx;
-    height: 100%;
-    font-size: 28rpx;
-    box-sizing: border-box;
-    display: inline-block;
-    vertical-align: middle;
-	text-align: right;
-	font-weight: bold
-}
 
-.lable {
-    font-size: 28rpx;
-	font-weight: 400;
-	color: #333333;
-    vertical-align: middle;
-}
-.text {
-    height: 60rpx;
-    line-height: 60rpx;
-    padding-left: 48rpx;
-    font-size: 28rpx;
-    color: #ff9515;
-}
+	.content {
+		margin: 20rpx 20rpx 0 20rpx;
+		background-color: #ffffff;
+		border-radius: 24rpx;
+		&.self-mobile {
+			height: calc(100% - 500rpx);
+			margin-bottom: 20rpx;
+		}
+		&.change-mobile {
+			height: calc(100% - 230rpx);
+			margin-bottom: 20rpx;
+		}
+		&.flex1 {
+			flex: 1;
+		}
+	}
 
-.btnBox {
-    position: fixed;
-    bottom: 0;
-    left: 0;
-    width: 100%;
-    background: #fff;
-    padding: 20rpx 0 45rpx;
-}
+	.info {
+		position: relative;
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		padding: 37rpx 30rpx;
+		border-top: 1rpx solid #d9d9d9;
 
-.btn {
-    width: 650rpx;
-    border: none;
-    margin: 0 auto;
-	height: 80rpx;
-	line-height: 80rpx;
-}
+		.zto-left {
+			display: flex;
+			align-items: center;
+			width: 160rpx;
 
-.prompt {
-    font-size: 24rpx;
-    color: #999;
-    margin-top: 26rpx;
-    padding: 0 20rpx;
-	line-height: 32rpx;
-}
-/* 蒙层 */
-.mask {
-    position: fixed;
-    left: 0;
-    bottom: 0;
-    width: 100%;
-    height: 100%;
-    background: rgba(0, 0, 0, 0.7);
-    z-index: 100;
-}
+			.zto-left-text {
+				font-size: 28rpx;
+				color: #333333;
+				font-weight: 500;
+			}
 
-.mask_model {
-    position: fixed;
-    bottom: 0;
-    left: 0;
-    width: 100%;
-    height: 50%;
-    margin: auto;
-    background: #fff;
-    z-index: 101;
-    box-sizing: border-box;
-}
+			.zto-left-tips {
+				position: relative;
+				.tool-tips {
+					position: absolute;
+					top: -110rpx;
+					left: -40rpx;
+					&.mobile-tool-tips {
+						top: -90rpx;
+					}
+					.tool-content {
+						width: 492rpx;
+						padding: 15rpx 17rpx;
+						font-size: 24rpx;
+						background: rgba(0,0,0,0.7);
+						border-radius: 16rpx;
+						font-weight: 400;
+						color: #FFFFFF;
+						display: flex;
+						align-items: center;
+						.tool-text {
+							flex: 1;
+						}
+					}
+					.tool-arrow {
+					  width: 0;
+					  height: 0;
+					  border: 10rpx solid transparent;
+					  border-top-color: rgba(0, 0, 0, 0.75);
+					  position: absolute;
+					  left: 50rpx;
+					}
+					.tool-close {
+					  width: 24rpx;
+					  height: 24rpx;
+					  background: url("https://fscdn.zto.com/fs21/M01/C5/5A/CgRRhWORzr-ADVRcAAACBcIKhHY573.png")
+					    no-repeat center;
+					  background-size: 100% 100%;
+					}
+				}
 
-.mask_tit {
-    height: 60rpx;
-    display: flex;
-    padding: 10rpx 20rpx;
-    align-items: center;
-    justify-content: space-between;
-    border-bottom: 1rpx solid rgba(0, 0, 0, 0.1);
-    font-size: 32rpx;
-}
+				.zto-left-tips-image {
+					padding-left: 8rpx;
+					width: 26rpx;
+					height: 26rpx;
+					display: block;
+				}
+			}
+		}
+	}
 
-.mask_tit .cancelBtn {
-    color: #adafaf;
-    padding: 10rpx;
-}
-.mask_tit .confirmBtn {
-    color: #0ec365;
-    padding: 10rpx;
-}
-.mask_content {
-    color: #666;
-    line-height: 38rpx;
-    font-size: 26rpx;
-    text-align: center;
-    padding: 0 35rpx;
-}
+	.info:nth-child(1) {
+		border-top: none;
+	}
 
-.mask_content input {
-    width: 580rpx;
-    height: 88rpx;
-    text-align: center;
-    border-radius: 10rpx;
-    border: 1rpx solid #d7d7d7;
-}
+	/deep/.placeholder32 {
+		font-size: 28rpx !important;
+		font-weight: normal !important;
+		color: #999999 !important;
+	}
 
-.btn_save {
-    width: 220rpx;
-    height: 66rpx;
-    background: rgba(252, 192, 46, 1);
-    border-radius: 33rpx;
-    text-align: center;
-    line-height: 66rpx;
-    color: #fff;
-    margin: 28rpx auto 0;
-    font-size: 30rpx;
-}
+	.info-right {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		flex: 1;
+		.mobile {
+			font-size: 28rpx;
+			font-weight: 400;
+			color: #333333;
+		}
+		.change-mobile {
+			display: flex;
+			align-items: center;
+			.change-mobile-text {
+				font-size: 28rpx;
+				font-weight: 400;
+				color: #999999;
+			}
+		}
+		.right-content {
+			display: flex;
+			align-items: center;
+			justify-content: space-between;
+		}
+
+		.companyPicker {
+			width: 100%;
+		}
+
+		.picker {
+			font-size: 28rpx;
+			font-weight: 400;
+			color: #333333;
+
+		}
+
+		.right-icon {
+			width: 36rpx;
+			height: 36rpx;
+		}
+	}
+
+	.input {
+		flex: 1;
+		height: 100%;
+		font-size: 28rpx;
+		box-sizing: border-box;
+		display: inline-block;
+		vertical-align: middle;
+		font-weight: 400;
+	}
+
+	.lable {
+		font-size: 28rpx;
+		font-weight: 500;
+		color: #333333;
+		vertical-align: middle;
+		width: 160rpx;
+	}
+
+	.text {
+		height: 60rpx;
+		line-height: 60rpx;
+		padding-left: 48rpx;
+		font-size: 28rpx;
+		color: #ff9515;
+	}
+
+	.btnBox {
+		width: 100%;
+		background: #fff;
+		padding: 20rpx 0 40rpx;
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+	}
+	.apply-btn {
+		width: 330rpx;
+		height: 88rpx;
+		line-height: 88rpx;
+		font-size: 32rpx;
+		font-weight: 500;
+		color: #0659EE;
+		background: #FFFFFF;
+		border-radius: 44px;
+		border: 1rpx solid #0659EE;
+	}
+	.save-btn {
+		width: 680rpx;
+		height: 88rpx;
+		line-height: 88rpx;
+		font-size: 32rpx;
+		border: none;
+		color: #FFFFFF;
+		background: #0659EE;
+		border-radius: 44px;
+	}
+	.btn {
+		width: 330rpx;
+		border: none;
+		margin: 0 auto;
+		height: 80rpx;
+		line-height: 80rpx;
+	}
+
+	.prompt {
+		font-size: 24rpx;
+		color: #999;
+		margin-top: 26rpx;
+		padding: 0 20rpx 20rpx;
+		line-height: 32rpx;
+	}
+
+	/* 蒙层 */
+	.mask {
+		position: fixed;
+		left: 0;
+		bottom: 0;
+		width: 100%;
+		height: 100%;
+		background: rgba(0, 0, 0, 0.7);
+		z-index: 100;
+	}
+
+	.mask_model {
+		position: fixed;
+		bottom: 0;
+		left: 0;
+		width: 100%;
+		height: 50%;
+		margin: auto;
+		background: #fff;
+		z-index: 101;
+		box-sizing: border-box;
+	}
+
+	.mask_tit {
+		height: 60rpx;
+		display: flex;
+		padding: 10rpx 20rpx;
+		align-items: center;
+		justify-content: space-between;
+		border-bottom: 1rpx solid rgba(0, 0, 0, 0.1);
+		font-size: 32rpx;
+	}
+
+	.mask_tit .cancelBtn {
+		color: #adafaf;
+		padding: 10rpx;
+	}
+
+	.mask_tit .confirmBtn {
+		color: #0ec365;
+		padding: 10rpx;
+	}
+
+	.mask_content {
+		color: #666;
+		line-height: 38rpx;
+		font-size: 26rpx;
+		text-align: center;
+		padding: 0 35rpx;
+	}
+
+	.mask_content input {
+		width: 580rpx;
+		height: 88rpx;
+		text-align: center;
+		border-radius: 10rpx;
+		border: 1rpx solid #d7d7d7;
+	}
+
+	.btn_save {
+		width: 220rpx;
+		height: 66rpx;
+		background: rgba(252, 192, 46, 1);
+		border-radius: 33rpx;
+		text-align: center;
+		line-height: 66rpx;
+		color: #fff;
+		margin: 28rpx auto 0;
+		font-size: 30rpx;
+	}
 </style>
