@@ -99,7 +99,7 @@
                 </view>
             </view>
 
-            <view class="branch-account-list" v-if="agreementCourierList && agreementCourierList.length > 0">
+            <view class="branch-account-list" v-if="myAccount">
                 <view class="title">
                     <text>我的账号</text>
                     <text>({{myAccount}})</text>
@@ -632,6 +632,7 @@ export default {
 						const shareAccountList = []
 						let shareAccountCount = 0
                         let branchAccountCount = 0;
+						if (!data.result) return
 						if (data.result.sheetInfoResponseList && data.result.sheetInfoResponseList.length > 0) {
 							data.result.sheetInfoResponseList.map(function (item) {
 								if (item.shareFrom) {
@@ -650,8 +651,6 @@ export default {
 								}
 							});
 						}
-
-            console.log(data.result.platformElectronic,"data.result.platformElectronic")
                         that.setData({
                             list: data.result.sheetInfoResponseList,
 							platformElectronicList: data.result.platformElectronic || [],
