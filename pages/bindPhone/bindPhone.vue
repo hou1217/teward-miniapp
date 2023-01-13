@@ -14,13 +14,16 @@ export default {
     },
     data() {
         return {
+          options: null
             // flag: false
         };
     },
     /**
      * 生命周期函数--监听页面加载
      */
-    onLoad: function () {},
+    onLoad: function (options) {
+      this.options = options
+    },
     /**
      * 生命周期函数--监听页面初次渲染完成
      */
@@ -82,9 +85,17 @@ export default {
                             eventId: '00004'
                         };
                         setBuriedPoint(params);
-                        uni.reLaunch({
-                            url: '/pages/index/index'
-                        });
+                        if (this.options.from === 'scene') {
+                          uni.navigateBack({
+                            delta: -1,
+                          })
+                          const lastPage = getCurrentPages()[getCurrentPages().length - 2]
+                          lastPage.back()
+                        } else {
+                          uni.reLaunch({
+                              url: '/pages/index/index'
+                          });
+                        }
                     } else {
                         uni.showToast({
                             title: res.message,

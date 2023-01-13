@@ -2,8 +2,10 @@
   <view class="con">
     <view class="container">
       <view class="authIcoBox">
-        <image src="https://fscdn.zto.com/fs8/M01/0F/F5/CgRRcWOW8jCANmBhAABiyrrVmJE255.png"
-               class="authIcoImg"></image>
+        <image
+          src="https://fscdn.zto.com/fs8/M01/0F/F5/CgRRcWOW8jCANmBhAABiyrrVmJE255.png"
+          class="authIcoImg"
+        ></image>
         <view>欢迎使用</view>
         <view>中通快递管家</view>
       </view>
@@ -15,40 +17,34 @@
     </block>
   </swiper> -->
       <!-- <button class='auth click' open-type='getUserInfo' bindgetuserinfo='getUserInfo' lang='zh_CN'>获取授权</button> -->
-      <button class="authWxLogin" v-if="agree"
-              open-type="getPhoneNumber"
-              @getphonenumber="getWxPhoneNumber"
-              >
-        <image src="/static/images/wxIco.png"
-               class="wxIco"></image>
+      <button
+        class="authWxLogin"
+        open-type="getPhoneNumber"
+        @getphonenumber="getWxPhoneNumber"
+      >
+        <image src="/static/images/wxIco.png" class="wxIco"></image>
         <view>微信账户快速登录</view>
       </button>
-	  <button v-else class="authWxLogin"
-              @tap="checkAgree"
-              >
-        <image src="/static/images/wxIco.png"
-               class="wxIco"></image>
-        <view>微信账户快速登录</view>
-      </button>
-      <view class="phoneLogin"
-            @tap="bindPhonePage">手机号登录</view>
+      <view class="phoneLogin" @tap="bindPhonePage">手机号登录</view>
     </view>
 
-    <view class="bottomPrompt" @tap.stop.prevent="onAgree">
-      <icon v-if="!agree" type="circle" size="15" />
-      <icon v-if="agree" type="success" size="15" color="#0659EE" />
-      <text>我已经阅读并同意</text>
-      <view class="blueColor"
-            @tap.stop.prevent="openAgreement">《隐私政策协议》</view>
+    <view class="bottomPrompt">
+      <view>登录即代表同意</view>
+      <view class="blueColor" @tap="openAgreement">《隐私政策协议》</view>
     </view>
   </view>
 </template>
 
 <script>
-import { login, setBuriedPoint, wechatAuthBind, wxGetUserInfo } from '../../utils/service';
-import { urlBuilder } from '../../utils/util';
-import { tryGoToNewBill } from '.././../utils/newBill';
-const app = getApp();
+import {
+  login,
+  setBuriedPoint,
+  wechatAuthBind,
+  wxGetUserInfo,
+} from '../../utils/service'
+import { urlBuilder } from '../../utils/util'
+import { tryGoToNewBill } from '.././../utils/newBill'
+const app = getApp()
 export default {
   data() {
     return {
@@ -57,39 +53,38 @@ export default {
       // flag: false,
       slideImg: [
         {
-          img: 'https://zpa.zto.com/template/auth_banner_1.png'
+          img: 'https://zpa.zto.com/template/auth_banner_1.png',
         },
         {
-          img: 'https://zpa.zto.com/template/auth_banner_2.png'
+          img: 'https://zpa.zto.com/template/auth_banner_2.png',
         },
         {
-          img: 'https://zpa.zto.com/template/auth_banner_3.png'
-        }
-      ]
-    };
-  }
-    /**
-     * 生命周期函数--监听页面加载
-     */,
-  onLoad: function (options) {
-    this.onLoadClone3389(options);
+          img: 'https://zpa.zto.com/template/auth_banner_3.png',
+        },
+      ],
+    }
+  },
+  /**
+   * 生命周期函数--监听页面加载
+   */ onLoad: function (options) {
+    this.onLoadClone3389(options)
   },
   /**
    * 生命周期函数--监听页面初次渲染完成
    */
   onReady: function () {
     uni.reportAnalytics('visit_uv_new_source', {
-      scene: app.globalData.scene
-    });
+      scene: app.globalData.scene,
+    })
     let params = {
-      eventId: '00001'
-    };
-    setBuriedPoint(params);
+      eventId: '00001',
+    }
+    setBuriedPoint(params)
   },
   /**
    * 生命周期函数--监听页面显示
    */
-  onShow: function () { },
+  onShow: function () {},
   onUnload() {
     // if (!this.flag) {
     //   wx.navigateTo({
@@ -109,14 +104,14 @@ export default {
      */
     openAgreement: function () {
       uni.navigateTo({
-        url: '/pagesPackage/privacyPolicy/privacyPolicy'
-      });
+        url: '/pagesPackage/privacyPolicy/privacyPolicy',
+      })
     },
     /**
      * 生命周期函数--监听页面加载
      */
     onLoadClone3389: function (options) {
-      this.options = options;
+      this.options = options
     },
 
     /**
@@ -128,19 +123,19 @@ export default {
       //   mask: true
       // })
       if (e.detail.errMsg == 'getUserInfo:fail auth deny') {
-        uni.hideLoading();
-        console.log('用户拒绝授权');
-        return;
+        uni.hideLoading()
+        console.log('用户拒绝授权')
+        return
       }
 
       let params = {
-        eventId: '00002'
-      };
-      setBuriedPoint(params);
-      this.flag = true;
+        eventId: '00002',
+      }
+      setBuriedPoint(params)
+      this.flag = true
       uni.reLaunch({
-        url: '/pages/index/index'
-      }); // login().then(() => {
+        url: '/pages/index/index',
+      }) // login().then(() => {
       //   wx.hideLoading()
       // })
     },
@@ -158,59 +153,74 @@ export default {
     getWxPhoneNumber: function (e) {
       uni.showLoading({
         title: '处理中...',
-        mask: true
-      });
+        mask: true,
+      })
 
       if (e.detail.errMsg === 'getPhoneNumber:ok') {
         wechatAuthBind({
           sessionKey: '',
           encryptedData: e.detail.encryptedData,
-          iv: e.detail.iv
+          iv: e.detail.iv,
         })
           .then((res) => {
             if (res.status) {
               uni.reportAnalytics('register_uv_new_source', {
-                scene: app.globalData.scene
-              });
+                scene: app.globalData.scene,
+              })
               login().then(() => {
-                console.log('lastPage---------23');
-                wxGetUserInfo();
-                uni.hideLoading();
+                console.log('lastPage---------23')
+                wxGetUserInfo()
+                uni.hideLoading()
                 uni.navigateBack({
                   delta: -1,
                   success: function () {
                     // 授权成功，并登录成功后，尝试跳转年度账单活动页（间隔2s）
                     setTimeout(() => {
-                      tryGoToNewBill();
-                    }, 2000);
-                  }
-                });
-                const lastPage = getCurrentPages()[getCurrentPages().length - 2];
-                lastPage.onLoad({ ...(this.options || {}) });
-              });
+                      tryGoToNewBill()
+                    }, 2000)
+                  },
+                })
+                const lastPage = getCurrentPages()[getCurrentPages().length - 2]
+                lastPage.onLoad(this.options.from === 'scan' ? { scene: this.options.scene }: {})
+              })
             } else {
               uni.showToast({
                 title: res.message,
                 mask: true,
-                icon: 'none'
-              });
+                icon: 'none',
+              })
             }
           })
           .catch(() => {
-            console.warn('获取微信手机号出错');
-            uni.hideLoading();
-          });
+            console.warn('获取微信手机号出错')
+            uni.hideLoading()
+          })
       } else {
-        uni.hideLoading();
-        console.log('用户拒绝授权');
-        return;
+        uni.hideLoading()
+        console.log('用户拒绝授权')
+        return
       }
     },
 
+    back() {
+      uni.navigateBack({
+        delta: -1,
+        success: function () {
+          // 授权成功，并登录成功后，尝试跳转年度账单活动页（间隔2s）
+          setTimeout(() => {
+            tryGoToNewBill()
+          }, 2000)
+        },
+      })
+      const lastPage = getCurrentPages()[getCurrentPages().length - 2]
+      lastPage.onLoad(this.options.from === 'scan' ? { scene: this.options.scene }: {})
+    },
+
     bindPhonePage: function () {
+      const scene = this.options.scene
       uni.navigateTo({
-        url: '/pages/bindPhone/bindPhone'
-      });
+        url: `/pages/bindPhone/bindPhone${scene ? '?scene=' + scene : ''}`,
+      })
     },
 
     onBlurMobileDelay() {
@@ -223,11 +233,11 @@ export default {
         fail: (res) => {
           uni.setStorageSync('shareUserInfo', null)
           console.log(res)
-        }
+        },
       })
-    }
-  }
-};
+    },
+  },
+}
 </script>
 <style lang="scss" scoped>
 /* pages/authorization/authorization.wxss */
