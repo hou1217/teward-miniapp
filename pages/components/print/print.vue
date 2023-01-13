@@ -355,7 +355,7 @@
                           <text class="eface-name"
                                 v-if="item.type==='xie'">{{item.staffName}}<text v-if="item.staffSitename">-{{item.staffSitename}}</text></text>
                           <image class="share-image"
-                                 v-if="item.shareFrom"
+                                 v-if="item.shareFlag"
                                  src="/static/images/xiang@2x.png"></image>
                         </view>
                         <view class="courier-id"
@@ -2831,7 +2831,7 @@ export default {
           });
           return false;
         }
-		if (res.result.customerProtocolInfos.length === 1 && res.result.customerProtocolInfos[0].shareFrom) {
+		if (res.result.customerProtocolInfos.length === 1 && res.result.customerProtocolInfos[0].shareFlag) {
           uni.showModal({
             title: '提示',
             content: '你还没有与快递员建立协议关系，无法进行【提交给快递员】设置。如何与快递员建立协议关系？',
@@ -2902,7 +2902,7 @@ export default {
           // 	}
           // });
           this.setData({
-            courierList: res.result.customerProtocolInfos.filter(i => { return !i.shareFrom })
+            courierList: res.result.customerProtocolInfos.filter(i => { return !i.shareFlag })
           });
           return true;
         }

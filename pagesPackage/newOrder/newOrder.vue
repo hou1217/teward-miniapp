@@ -135,7 +135,7 @@
 													<view class="courier-name">
 														<text class="eface-name" v-if="item.type==='pu' || item.type==='cainiao'" >{{item.expressName}}<text v-if="item.siteName">-{{item.siteName}}</text></text>
 														<text class="eface-name" v-if="item.type==='xie'" >{{item.staffName}}<text v-if="item.staffSitename">-{{item.staffSitename}}</text></text>
-														<image class="share-image" v-if="item.shareFrom" src="/pagesPackage/static/image/newOrder/xiang@2x.png"></image>
+														<image class="share-image" v-if="item.shareFlag" src="/pagesPackage/static/image/newOrder/xiang@2x.png"></image>
 													</view>
 													<view class="courier-id" v-if="item.type==='pu'">{{item.companyId}}</view>
 													<view class="courier-id" v-else-if="item.type==='xie'">{{item.staffCode}}</view>
@@ -877,7 +877,7 @@ export default {
 							return {...item, type: 'cainiao'}
 						})
 		                this.efaceList = [...offlineSheetInfoList, ...customerProtocolInfos, ...taoBaoSheetInfoResponse]
-						this.courierList = [...res.result.customerProtocolInfos.filter(i => { return !i.shareFrom })]
+						this.courierList = [...res.result.customerProtocolInfos.filter(i => { return !i.shareFlag })]
 		            } else {
 		                uni.showToast({
 		                    title: res.message,
@@ -1201,7 +1201,7 @@ export default {
 			}).then((res) => {
 					uni.hideLoading();
 			        if (res.status) {
-						this.courierList = [...res.result.customerProtocolInfos.filter(i => { return !i.shareFrom })]
+						this.courierList = [...res.result.customerProtocolInfos.filter(i => { return !i.shareFlag })]
 						if (this.courierList.length === 0) {
 							uni.showModal({
 								title: '提示',
@@ -2387,7 +2387,7 @@ export default {
 				}).then((res) => {
 						uni.hideLoading();
 				        if (res.status) {
-							this.courierList = [...res.result.customerProtocolInfos.filter(i => { return !i.shareFrom })]
+							this.courierList = [...res.result.customerProtocolInfos.filter(i => { return !i.shareFlag })]
 							if (this.courierList.length === 0) {
 								uni.showModal({
 									title: '提示',

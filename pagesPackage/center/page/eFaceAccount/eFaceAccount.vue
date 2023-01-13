@@ -635,7 +635,7 @@ export default {
 						if (!data.result) return
 						if (data.result.sheetInfoResponseList && data.result.sheetInfoResponseList.length > 0) {
 							data.result.sheetInfoResponseList.map(function (item) {
-								if (item.shareFrom) {
+								if (item.shareFlag) {
 									shareAccountCount += 1;
 									shareAccountList.push(item)
 								} else {
