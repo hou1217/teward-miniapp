@@ -497,14 +497,14 @@
 				this.changeMobile = currPage.data.changeMobile
 				console.log('this.changeMobile',this.changeMobile)
 			}
-			console.log('currPage.data.mobileEfaceList', currPage.data.mobileEfaceList)
+			console.log('currPage.data.mobileEfaceList2', currPage.data.mobileEfaceList)
 			console.log('this.mobileEfaceList', this.mobileEfaceList)
-			if(currPage.data.mobileEfaceList == undefined || currPage.data.mobileEfaceList === ''){
+			if(currPage.data.mobileEfaceList2 == undefined || currPage.data.mobileEfaceList2 === ''){
 				console.log('mobileEfaceList =============')
 			}else{
 				// this.mobileEfaceList.splice(0, this.mobileEfaceList.length, ...currPage.data.mobileEfaceList)
-				this.$set(this, 'mobileEfaceList', [...currPage.data.mobileEfaceList])
-				// this.mobileEfaceList = [...currPage.data.mobileEfaceList]
+				// this.$set(this, 'mobileEfaceList', [...currPage.data.mobileEfaceList2])
+				this.mobileEfaceList = [...currPage.data.mobileEfaceList2]
 			}
 			if(currPage.data.mobileEfaceAllSelected == undefined || currPage.data.mobileEfaceAllSelected === ''){
 				

@@ -174,7 +174,7 @@
 				}
 				let lastPage = getCurrentPages()[getCurrentPages().length - 2];
 				lastPage.setData({
-				    mobileEfaceList: res.result || [],
+				    mobileEfaceList2: res.result || [],
 					mobileEfaceAllSelected: res.result ? true : false,
 					mobileHasSelectedList: res.result ? [...res.result] : [],
 				    changeMobile: this.changeMobileForm.mobile
