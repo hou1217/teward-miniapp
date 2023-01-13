@@ -52,7 +52,7 @@ export default {
           } else {
             this.status = 1
             uni.navigateTo({
-              url: `/pages/authorization/authorization?scene=${options.scene}`,
+              url: `/pages/authorization/authorization?from=scan&scene=${options.scene}`,
             })
           }
           // this.init(options)
