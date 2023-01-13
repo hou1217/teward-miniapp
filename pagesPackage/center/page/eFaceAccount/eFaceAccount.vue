@@ -99,7 +99,7 @@
                 </view>
             </view>
 
-            <view class="branch-account-list" >
+            <view class="branch-account-list" v-if="agreementCourierList && agreementCourierList.length > 0">
                 <view class="title">
                     <text>我的账号</text>
                     <text>({{myAccount}})</text>
