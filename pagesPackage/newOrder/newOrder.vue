@@ -1666,7 +1666,7 @@ export default {
                 qrcodeId: app.globalData.store.getters.userLastPrinter.flag == 2 ? app.globalData.store.getters.userLastPrinter.qrcodeId : '',
                 userNickName: app.globalData.store.getters.userName,
                 printerName: app.globalData.store.getters.userLastPrinter.name || app.globalData.store.getters.userLastPrinter.deviceLabel || null,
-                shareId: (eface.shareFrom) ? eface.type === "pu" ? eface.electronicId : eface.id : null,
+                shareId: (eface.shareFlag) ? eface.type === "pu" ? eface.electronicId : eface.id : null,
 				version: '4',
 				shareSheetType: eface.shareFrom || '',
 				takeSiteName: eface.siteName || '',
