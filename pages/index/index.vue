@@ -212,6 +212,42 @@
         </view>
       </view>
     </van-popup>
+<!--    <van-popup :show="guidanceMask" custom-class="popup" position="center">-->
+      <view class="guideVisible" v-if="guidanceMask">
+            <view v-if="stepSend" class="step-box" :style="[{position:'absolute',top:(titleBarInfo.totalBarHeight+201)+'rpx',right:30+'rpx'}]">
+                <view class="step-img">
+                  <image src="https://fscdn.zto.com/fs21/M03/A6/02/CgRRhGOupgSAYbWfAANJkGev690473.png"></image>
+                </view>
+                <view class="step-img-info">
+                  <image src="https://fscdn.zto.com/fs21/M03/A5/63/CgRRhGOucumARcNLAACOH2AOjIg694.png"></image>
+                  <view class="step-text">(1/3）分享功能已全面升级</view>
+                </view>
+                <view class="next-step" @tap="closeSend">下一步</view>
+            </view>
+        <view v-if="afterSale" class="after-box" :style="[{position:'absolute',top:(titleBarInfo.totalBarHeight+608)+'rpx',left:20+'rpx'}]">
+          <view class="after-img">
+            <image src="https://fscdn.zto.com/fs21/M03/F2/01/CgRRhWO3veyAWdFbAAC04fcTuP0231.png"></image>
+          </view>
+          <view class="after-img-info">
+            <image src="https://fscdn.zto.com/fs41/M0B/74/FE/CgRReWOucvGAABLvAACwEb8d7Rc683.png"></image>
+            <view class="after-text">(2/3）专属售后可以在这里使用</view>
+          </view>
+          <view class="next-step" @tap="closeAfter">下一步</view>
+        </view>
+
+        <view v-if="commonTool" class="tool-box" :style="[{position:'absolute',top:(titleBarInfo.totalBarHeight+700)+'rpx',left:20+'rpx'}]">
+          <view class="tool-img-info">
+            <image src="https://fscdn.zto.com/fs21/M02/A5/63/CgRRhGOucvmAEgBLAAC0ONDh1to726.png"></image>
+            <view class="tool-text">(3/3）常用工具可以在这里使用</view>
+          </view>
+          <view class="tool-img">
+            <image src="https://fscdn.zto.com/fs21/M03/A6/02/CgRRhGOupguAXyMaAAE3tGHuH9s057.png"></image>
+          </view>
+
+          <view class="next-step" @tap="closeTool">我知道了</view>
+        </view>
+      </view>
+<!--    </van-popup>-->
   </view>
 </template>
 
@@ -287,7 +323,7 @@ export default {
     return {
       activityVisible: false,
       pageName: 'home',
-      guideStopVisible: false,
+      // guideStopVisible: false,
       printer: {
         flag: '',
         mac: '',
@@ -302,7 +338,7 @@ export default {
       // 公告信息
       showNoticeMes: false,
       // 是否显示公告信息（与noticeMes同时决定是否渲染，控制用户点击关闭）
-      guideVisible: false,
+      // guideVisible: false,
       // 新功能指导页面是否显示
       // 是否显示微信授权弹框
       autoplay: true,
@@ -333,7 +369,11 @@ export default {
       curBanner: 0,
       list: [quickList['quickSend'], quickList['inviteOrders'], quickList['sendCode'], quickList['queryOde']],
       excusiveList: [menu['wentijian'], menu['tuihui'], menu['xinxi']],
-      normalList: [normal['kuaidiyuan'], normal['genzong'], normal['zhangdan'], normal['chakuaidi'], normal['moban'], normal['tifa']]
+      normalList: [normal['kuaidiyuan'], normal['genzong'], normal['zhangdan'], normal['chakuaidi'], normal['moban'], normal['tifa']],
+      guidanceMask:false, //引导封面
+      stepSend:true ,//寄件引导
+      afterSale:false,//售后引导
+      commonTool:false//常用工具
     }
   },
   computed: {
@@ -363,6 +403,7 @@ export default {
    */
   onLoad(options) {
     this.wxUser = uni.getStorageSync('shareUserInfo')
+    this.onLoadScanLogin(options)
     this.onLoadClone3389(options);
     const titleBarInfo = app.globalData.store && app.globalData.store.getters && app.globalData.store.getters.set_skin_data && app.globalData.store.getters.set_skin_data.titleBarInfo
     this.titleBarInfo = titleBarInfo && titleBarInfo.totalBarHeight >= 44 ? titleBarInfo : getClientTitleBarInfo()
@@ -376,6 +417,7 @@ export default {
     this.wxUser = uni.getStorageSync('shareUserInfo')
     this.onShowClone3389()
     this.getProperties()
+
 
   },
   onShareAppMessage() {
@@ -400,6 +442,25 @@ export default {
     });
   },
   methods: {
+    //关闭下单引导
+    closeSend(){
+      this.stepSend=false
+      this.afterSale=true
+      this.commonTool=false
+    },
+    //关闭售后说明
+    closeAfter(){
+      this.stepSend=false
+      this.afterSale=false
+      this.commonTool=true
+    },
+    //关闭遮罩
+    closeTool(){
+      this.stepSend=false
+      this.afterSale=false
+      this.commonTool=false
+      this.onHideGuide()
+    },
     goActivity() {
 		 app.globalData.zcatTrack('弹窗-商家节活动-点击')
       uni.navigateTo({
@@ -408,6 +469,9 @@ export default {
     },
     closeActivityPopup() {
       this.activityVisible = false
+      // this.guidanceMask=true
+        this.judgeMask()
+
     },
     async jump(e) {
       const { mustLogin, url, eventId, title } = e
@@ -475,10 +539,30 @@ export default {
 					this.activityVisible = true
 				} else {
 					this.activityVisible = false
+            this.judgeMask()
+
+
 				}
-			}
-		})
+			}else {
+          this.judgeMask()
+
+      }
+		}).catch(()=>{
+        this.judgeMask()
+    })
 	},
+  /**
+   * 处理开放平台扫码结果
+   */
+  onLoadScanLogin(options) {
+    if (options.scanLogin) {
+      uni.showToast({
+        title: options.scanLogin,
+        icon: 'none',
+        mask: true,
+      })
+    }
+  },
     /**
      * 生命周期函数--监听页面加载
      */
@@ -496,19 +580,7 @@ export default {
         userLastPrinter: userLastPrinter,
         connectedPrinter: app.globalData.store.getters.connectedPrinter || false
       }
-      const hiddenGuideIndex = uni.getStorageSync('hiddenGuideIndex'); // 如果没值，说明是第一次弹出，需要显示
-      const hiddenStopGuideIndex = uni.getStorageSync('hiddenStopGuideIndex'); // 如果没值，说明是第一次弹出，需要显示
-      if (!hiddenGuideIndex || hiddenGuideIndex === false) {
-        this.setData({
-          guideVisible: true
-        });
-      } else {
-        if (!hiddenStopGuideIndex || hiddenStopGuideIndex === false) {
-          this.setData({
-            guideStopVisible: true
-          });
-        }
-      }
+
       // 从其它页面传递来的参数
       if (JSON.stringify(options) !== '{}') {
         this.setData({
@@ -539,6 +611,34 @@ export default {
 
       this.queryBanners();
     },
+    // 判断弹框是否符合弹出条件
+    judgeMask(){
+      const hiddenGuideIndex = uni.getStorageSync('hiddenGuideIndex'); // 如果没值 // 如果没值，说明是第一次弹出，需要显示
+      //未登录
+      if(!app.globalData.store.getters.mobile || !app.globalData.store.getters.userInfo){
+        return
+      }else {
+        if (!hiddenGuideIndex || hiddenGuideIndex === false) {
+          this.setData({
+            guidanceMask: true
+          });
+          this.stepSend=true //寄件引导
+          this.afterSale=false//售后引导
+          this.commonTool=false//常用工具
+        }
+      }
+
+    },
+    /**
+     * 隐藏新功能指导弹层
+     */
+    onHideGuide() {
+      uni.setStorageSync('hiddenGuideIndex', true);
+      this.setData({
+        guidanceMask: false
+      });
+    },
+
 
     /**
      * 生命周期函数--监听页面显示
@@ -964,27 +1064,13 @@ export default {
         }
       }
     },
-    onHideStopGuide() {
-      uni.setStorageSync('hiddenStopGuideIndex', true);
-      this.setData({
-        guideStopVisible: false
-      });
-    },
-    /**
-     * 隐藏新功能指导弹层
-     */
-    onHideGuide() {
-      uni.setStorageSync('hiddenGuideIndex', true);
-      this.setData({
-        guideVisible: false
-      });
-      const hiddenStopGuideIndex = uni.getStorageSync('hiddenStopGuideIndex'); // 如果没值，说明是第一次弹出，需要显示
-      if (!hiddenStopGuideIndex || hiddenStopGuideIndex === false) {
-        this.setData({
-          guideStopVisible: true
-        });
-      }
-    },
+    // onHideStopGuide() {
+    //   // uni.setStorageSync('hiddenStopGuideIndex', true);
+    //   // this.setData({
+    //   //   guideVisible: false
+    //   // });
+    // },
+
 
     /**
      * 初始化数据

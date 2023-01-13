@@ -34,7 +34,7 @@
 									<view class="orderTitle flexBetween">
 										<view>打印时间：{{ item.orderDate }}</view>
 									</view>
-			
+
 									<view class="orderCon">
 										<view class="orderDetail">
 											<view class="flexBetween">
@@ -45,7 +45,7 @@
 												</view>
 												<view class="state">{{ item.statusName }}</view>
 											</view>
-			
+
 											<view class="userInfo ellipsis">
 												<text class="name">{{ item.address.linkman }}</text>
 												<text class="phone">{{ item.address.telnumber }}</text>
@@ -210,7 +210,25 @@ export default {
         ZJS: '/static/images/com/icon_zjs@2x.png',
         BEST: '/static/images/com/icon_bsht@2x.png',
         EMS: '/static/images/com/icon_ems@2x.png',
-        YT: '/static/images/com/icon_yt@2x.png'
+        YT: '/static/images/com/icon_yt@2x.png',
+        JD:'https://fscdn.zto.com/fs21/M00/FF/5C/CgRRhWO-bPqAM8lIAAA4iD78zQM133.png',
+        JT:'https://fscdn.zto.com/fs21/M02/FF/5C/CgRRhWO-bPKAZ6F7AAAXIqFXmCI936.png',
+        TT:'https://fscdn.zto.com/fs21/M01/C4/10/CgRRhGO-bRaAbnHVAAAgxfKqVlE810.png',
+        DBWL:'https://fscdn.zto.com/fs21/M00/C4/17/CgRRhGO-bpuAQjxeAAAfgT7jrw8553.png',
+        DNWL:'https://fscdn.zto.com/fs21/M01/FF/5B/CgRRhWO-bL-AD1DKAAAgvRNSlWs150.png',
+        FWSY:'https://fscdn.zto.com/fs21/M02/C4/18/CgRRhGO-bumAG9O9AAAo1cDZT6w722.png',
+        KYSY:'https://fscdn.zto.com/fs21/M00/C4/10/CgRRhGO-bQCAAqhbAAAz-48-E6w987.png',
+        SNWL:'https://fscdn.zto.com/fs41/M06/2C/71/CgRReWO-bQ6AerChAAAqwCsYM2c266.png',
+        SURE:'https://fscdn.zto.com/fs41/M0A/2C/67/CgRReWO-bQSAG0IKAAAooaN9ib8531.png',
+        XFWL:'https://fscdn.zto.com/fs21/M02/C4/10/CgRRhGO-bR6AasP6AAAiXduF6Sw366.png',
+        YCKY:'https://fscdn.zto.com/fs41/M05/2C/84/CgRReWO-bSKAJcLWAAAidan5Rgg932.png',
+        YSKD:'https://fscdn.zto.com/fs41/M0A/2C/7C/CgRReWO-bRqAMzLQAAAoyonZTZA004.png',
+        ZYKD:'https://fscdn.zto.com/fs21/M00/FF/5D/CgRRhWO-bTeAZztNAAAwEEpP180600.png',
+        ZTOLL:'https://fscdn.zto.com/fs21/M00/FF/81/CgRRhWO-dbCASRGWAAAqE_uOEOA446.png',
+        YZKDBG:'https://fscdn.zto.com/fs41/M0B/2C/90/CgRReWO-bS6Aa2KCAAAjn84qbPs964.png'
+
+
+
       },
       checkedList: [],
       cntSelected: 0,
