@@ -85,12 +85,12 @@ export default {
                             eventId: '00004'
                         };
                         setBuriedPoint(params);
-                        if (this.options.from === 'scene') {
-                          uni.navigateBack({
-                            delta: -1,
-                          })
-                          const lastPage = getCurrentPages()[getCurrentPages().length - 2]
-                          lastPage.back()
+                        if (this.options.from === 'scan') {
+						  uni.navigateBack({
+							delta: -2,
+						  })
+						  const lastPage = getCurrentPages()[getCurrentPages().length - 3]
+						  lastPage.onLoad(this.options.from === 'scan' ? { scene: this.options.scene }: {})
                         } else {
                           uni.reLaunch({
                               url: '/pages/index/index'
@@ -140,9 +140,18 @@ export default {
 					                eventId: '00004'
 					            };
 					            setBuriedPoint(params);
-					            uni.reLaunch({
-					                url: '/pages/index/index'
-					            });
+								if (this.options.from === 'scan') {
+								  uni.navigateBack({
+								    delta: -2,
+								  })
+								  const lastPage = getCurrentPages()[getCurrentPages().length - 3]
+								  lastPage.onLoad(this.options.from === 'scan' ? { scene: this.options.scene }: {})
+								} else {
+								  uni.reLaunch({
+								      url: '/pages/index/index'
+								  });
+								}
+					            
 					        } else {
 					            uni.showToast({
 					                title: '手机号或者验证码不正确',
