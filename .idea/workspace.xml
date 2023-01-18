@@ -1,186 +1,603 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project version="4">
+  <component name="BranchesTreeState">
+    <expand>
+      <path>
+        <item name="ROOT" type="e8cecc67:BranchNodeDescriptor" />
+        <item name="LOCAL_ROOT" type="e8cecc67:BranchNodeDescriptor" />
+      </path>
+      <path>
+        <item name="ROOT" type="e8cecc67:BranchNodeDescriptor" />
+        <item name="REMOTE_ROOT" type="e8cecc67:BranchNodeDescriptor" />
+      </path>
+      <path>
+        <item name="ROOT" type="e8cecc67:BranchNodeDescriptor" />
+        <item name="REMOTE_ROOT" type="e8cecc67:BranchNodeDescriptor" />
+        <item name="GROUP_NODE:origin" type="e8cecc67:BranchNodeDescriptor" />
+      </path>
+    </expand>
+    <select />
+  </component>
   <component name="ChangeListManager">
-    <list default="true" id="11c973cb-249f-46e4-aba0-765e2e78f0a1" name="默认的" comment="feat: 初始化上传">
+    <list default="true" id="4532f2bf-db79-4193-86b4-9624a476eeb7" name="Default Changelist" comment="feat: cli脚手架及团队规范接入, 支持小程序和H5">
+      <change beforePath="$PROJECT_DIR$/.hbuilderx/launch.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/keeping-mini-uniapp.iml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/modules.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/modules.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/vcs.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/vcs.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/manifest.json" beforeDir="false" afterPath="$PROJECT_DIR$/manifest.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/pages/common/orderDetail/orderDetail.vue" beforeDir="false" afterPath="$PROJECT_DIR$/pages/common/orderDetail/orderDetail.vue" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/pagesPackage/center/page/eFaceAccount/eFaceAccount.vue" beforeDir="false" afterPath="$PROJECT_DIR$/pagesPackage/center/page/eFaceAccount/eFaceAccount.vue" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/service/print.js" beforeDir="false" afterPath="$PROJECT_DIR$/service/print.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/.editorconfig" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/CHANGELOG.md" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/LICENSE" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/README.md" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/dayjs.min.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/esm/constant.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/esm/index.d.ts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/esm/index.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/esm/locale/af.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/esm/locale/am.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/esm/locale/ar-dz.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/esm/locale/ar-iq.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/esm/locale/ar-kw.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/esm/locale/ar-ly.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/esm/locale/ar-ma.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/esm/locale/ar-sa.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/esm/locale/ar-tn.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/esm/locale/ar.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/esm/locale/az.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/esm/locale/be.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/esm/locale/bg.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/esm/locale/bi.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/esm/locale/bm.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/esm/locale/bn.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/esm/locale/bo.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/esm/locale/br.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/esm/locale/bs.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/esm/locale/ca.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/esm/locale/cs.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/esm/locale/cv.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/esm/locale/cy.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/esm/locale/da.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/esm/locale/de-at.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/esm/locale/de-ch.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/esm/locale/de.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/esm/locale/dv.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/esm/locale/el.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/esm/locale/en-au.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/esm/locale/en-ca.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/esm/locale/en-gb.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/esm/locale/en-ie.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/esm/locale/en-il.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/esm/locale/en-in.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/esm/locale/en-nz.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/esm/locale/en-sg.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/esm/locale/en-tt.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/esm/locale/en.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/esm/locale/eo.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/esm/locale/es-do.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/esm/locale/es-mx.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/esm/locale/es-pr.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/esm/locale/es-us.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/esm/locale/es.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/esm/locale/et.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/esm/locale/eu.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/esm/locale/fa.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/esm/locale/fi.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/esm/locale/fo.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/esm/locale/fr-ca.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/esm/locale/fr-ch.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/esm/locale/fr.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/esm/locale/fy.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/esm/locale/ga.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/esm/locale/gd.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/esm/locale/gl.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/esm/locale/gom-latn.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/esm/locale/gu.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/esm/locale/he.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/esm/locale/hi.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/esm/locale/hr.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/esm/locale/ht.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/esm/locale/hu.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/esm/locale/hy-am.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/esm/locale/id.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/esm/locale/index.d.ts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/esm/locale/is.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/esm/locale/it-ch.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/esm/locale/it.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/esm/locale/ja.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/esm/locale/jv.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/esm/locale/ka.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/esm/locale/kk.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/esm/locale/km.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/esm/locale/kn.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/esm/locale/ko.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/esm/locale/ku.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/esm/locale/ky.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/esm/locale/lb.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/esm/locale/lo.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/esm/locale/lt.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/esm/locale/lv.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/esm/locale/me.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/esm/locale/mi.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/esm/locale/mk.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/esm/locale/ml.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/esm/locale/mn.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/esm/locale/mr.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/esm/locale/ms-my.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/esm/locale/ms.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/esm/locale/mt.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/esm/locale/my.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/esm/locale/nb.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/esm/locale/ne.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/esm/locale/nl-be.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/esm/locale/nl.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/esm/locale/nn.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/esm/locale/oc-lnc.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/esm/locale/pa-in.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/esm/locale/pl.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/esm/locale/pt-br.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/esm/locale/pt.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/esm/locale/rn.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/esm/locale/ro.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/esm/locale/ru.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/esm/locale/rw.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/esm/locale/sd.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/esm/locale/se.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/esm/locale/si.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/esm/locale/sk.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/esm/locale/sl.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/esm/locale/sq.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/esm/locale/sr-cyrl.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/esm/locale/sr.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/esm/locale/ss.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/esm/locale/sv-fi.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/esm/locale/sv.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/esm/locale/sw.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/esm/locale/ta.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/esm/locale/te.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/esm/locale/tet.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/esm/locale/tg.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/esm/locale/th.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/esm/locale/tk.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/esm/locale/tl-ph.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/esm/locale/tlh.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/esm/locale/tr.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/esm/locale/types.d.ts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/esm/locale/tzl.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/esm/locale/tzm-latn.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/esm/locale/tzm.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/esm/locale/ug-cn.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/esm/locale/uk.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/esm/locale/ur.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/esm/locale/uz-latn.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/esm/locale/uz.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/esm/locale/vi.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/esm/locale/x-pseudo.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/esm/locale/yo.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/esm/locale/zh-cn.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/esm/locale/zh-hk.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/esm/locale/zh-tw.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/esm/locale/zh.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/esm/plugin/advancedFormat/index.d.ts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/esm/plugin/advancedFormat/index.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/esm/plugin/arraySupport/index.d.ts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/esm/plugin/arraySupport/index.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/esm/plugin/badMutable/index.d.ts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/esm/plugin/badMutable/index.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/esm/plugin/buddhistEra/index.d.ts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/esm/plugin/buddhistEra/index.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/esm/plugin/calendar/index.d.ts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/esm/plugin/calendar/index.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/esm/plugin/customParseFormat/index.d.ts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/esm/plugin/customParseFormat/index.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/esm/plugin/dayOfYear/index.d.ts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/esm/plugin/dayOfYear/index.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/esm/plugin/devHelper/index.d.ts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/esm/plugin/devHelper/index.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/esm/plugin/duration/index.d.ts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/esm/plugin/duration/index.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/esm/plugin/isBetween/index.d.ts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/esm/plugin/isBetween/index.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/esm/plugin/isLeapYear/index.d.ts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/esm/plugin/isLeapYear/index.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/esm/plugin/isMoment/index.d.ts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/esm/plugin/isMoment/index.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/esm/plugin/isSameOrAfter/index.d.ts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/esm/plugin/isSameOrAfter/index.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/esm/plugin/isSameOrBefore/index.d.ts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/esm/plugin/isSameOrBefore/index.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/esm/plugin/isToday/index.d.ts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/esm/plugin/isToday/index.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/esm/plugin/isTomorrow/index.d.ts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/esm/plugin/isTomorrow/index.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/esm/plugin/isYesterday/index.d.ts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/esm/plugin/isYesterday/index.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/esm/plugin/isoWeek/index.d.ts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/esm/plugin/isoWeek/index.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/esm/plugin/isoWeeksInYear/index.d.ts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/esm/plugin/isoWeeksInYear/index.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/esm/plugin/localeData/index.d.ts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/esm/plugin/localeData/index.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/esm/plugin/localizedFormat/index.d.ts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/esm/plugin/localizedFormat/index.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/esm/plugin/localizedFormat/utils.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/esm/plugin/minMax/index.d.ts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/esm/plugin/minMax/index.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/esm/plugin/objectSupport/index.d.ts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/esm/plugin/objectSupport/index.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/esm/plugin/pluralGetSet/index.d.ts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/esm/plugin/pluralGetSet/index.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/esm/plugin/preParsePostFormat/index.d.ts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/esm/plugin/preParsePostFormat/index.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/esm/plugin/quarterOfYear/index.d.ts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/esm/plugin/quarterOfYear/index.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/esm/plugin/relativeTime/index.d.ts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/esm/plugin/relativeTime/index.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/esm/plugin/timezone/index.d.ts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/esm/plugin/timezone/index.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/esm/plugin/toArray/index.d.ts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/esm/plugin/toArray/index.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/esm/plugin/toObject/index.d.ts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/esm/plugin/toObject/index.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/esm/plugin/updateLocale/index.d.ts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/esm/plugin/updateLocale/index.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/esm/plugin/utc/index.d.ts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/esm/plugin/utc/index.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/esm/plugin/weekOfYear/index.d.ts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/esm/plugin/weekOfYear/index.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/esm/plugin/weekYear/index.d.ts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/esm/plugin/weekYear/index.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/esm/plugin/weekday/index.d.ts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/esm/plugin/weekday/index.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/esm/utils.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/index.d.ts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/locale.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/locale/af.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/locale/am.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/locale/ar-dz.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/locale/ar-iq.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/locale/ar-kw.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/locale/ar-ly.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/locale/ar-ma.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/locale/ar-sa.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/locale/ar-tn.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/locale/ar.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/locale/az.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/locale/be.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/locale/bg.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/locale/bi.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/locale/bm.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/locale/bn.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/locale/bo.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/locale/br.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/locale/bs.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/locale/ca.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/locale/cs.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/locale/cv.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/locale/cy.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/locale/da.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/locale/de-at.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/locale/de-ch.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/locale/de.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/locale/dv.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/locale/el.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/locale/en-au.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/locale/en-ca.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/locale/en-gb.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/locale/en-ie.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/locale/en-il.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/locale/en-in.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/locale/en-nz.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/locale/en-sg.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/locale/en-tt.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/locale/en.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/locale/eo.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/locale/es-do.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/locale/es-mx.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/locale/es-pr.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/locale/es-us.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/locale/es.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/locale/et.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/locale/eu.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/locale/fa.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/locale/fi.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/locale/fo.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/locale/fr-ca.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/locale/fr-ch.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/locale/fr.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/locale/fy.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/locale/ga.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/locale/gd.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/locale/gl.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/locale/gom-latn.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/locale/gu.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/locale/he.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/locale/hi.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/locale/hr.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/locale/ht.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/locale/hu.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/locale/hy-am.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/locale/id.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/locale/index.d.ts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/locale/is.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/locale/it-ch.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/locale/it.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/locale/ja.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/locale/jv.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/locale/ka.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/locale/kk.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/locale/km.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/locale/kn.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/locale/ko.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/locale/ku.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/locale/ky.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/locale/lb.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/locale/lo.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/locale/lt.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/locale/lv.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/locale/me.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/locale/mi.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/locale/mk.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/locale/ml.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/locale/mn.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/locale/mr.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/locale/ms-my.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/locale/ms.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/locale/mt.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/locale/my.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/locale/nb.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/locale/ne.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/locale/nl-be.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/locale/nl.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/locale/nn.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/locale/oc-lnc.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/locale/pa-in.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/locale/pl.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/locale/pt-br.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/locale/pt.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/locale/rn.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/locale/ro.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/locale/ru.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/locale/rw.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/locale/sd.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/locale/se.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/locale/si.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/locale/sk.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/locale/sl.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/locale/sq.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/locale/sr-cyrl.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/locale/sr.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/locale/ss.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/locale/sv-fi.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/locale/sv.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/locale/sw.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/locale/ta.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/locale/te.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/locale/tet.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/locale/tg.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/locale/th.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/locale/tk.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/locale/tl-ph.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/locale/tlh.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/locale/tr.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/locale/types.d.ts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/locale/tzl.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/locale/tzm-latn.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/locale/tzm.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/locale/ug-cn.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/locale/uk.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/locale/ur.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/locale/uz-latn.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/locale/uz.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/locale/vi.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/locale/x-pseudo.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/locale/yo.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/locale/zh-cn.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/locale/zh-hk.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/locale/zh-tw.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/locale/zh.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/package.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/plugin/advancedFormat.d.ts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/plugin/advancedFormat.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/plugin/arraySupport.d.ts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/plugin/arraySupport.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/plugin/badMutable.d.ts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/plugin/badMutable.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/plugin/buddhistEra.d.ts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/plugin/buddhistEra.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/plugin/calendar.d.ts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/plugin/calendar.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/plugin/customParseFormat.d.ts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/plugin/customParseFormat.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/plugin/dayOfYear.d.ts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/plugin/dayOfYear.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/plugin/devHelper.d.ts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/plugin/devHelper.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/plugin/duration.d.ts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/plugin/duration.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/plugin/isBetween.d.ts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/plugin/isBetween.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/plugin/isLeapYear.d.ts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/plugin/isLeapYear.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/plugin/isMoment.d.ts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/plugin/isMoment.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/plugin/isSameOrAfter.d.ts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/plugin/isSameOrAfter.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/plugin/isSameOrBefore.d.ts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/plugin/isSameOrBefore.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/plugin/isToday.d.ts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/plugin/isToday.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/plugin/isTomorrow.d.ts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/plugin/isTomorrow.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/plugin/isYesterday.d.ts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/plugin/isYesterday.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/plugin/isoWeek.d.ts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/plugin/isoWeek.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/plugin/isoWeeksInYear.d.ts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/plugin/isoWeeksInYear.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/plugin/localeData.d.ts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/plugin/localeData.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/plugin/localizedFormat.d.ts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/plugin/localizedFormat.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/plugin/minMax.d.ts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/plugin/minMax.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/plugin/objectSupport.d.ts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/plugin/objectSupport.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/plugin/pluralGetSet.d.ts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/plugin/pluralGetSet.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/plugin/preParsePostFormat.d.ts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/plugin/preParsePostFormat.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/plugin/quarterOfYear.d.ts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/plugin/quarterOfYear.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/plugin/relativeTime.d.ts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/plugin/relativeTime.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/plugin/timezone.d.ts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/plugin/timezone.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/plugin/toArray.d.ts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/plugin/toArray.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/plugin/toObject.d.ts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/plugin/toObject.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/plugin/updateLocale.d.ts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/plugin/updateLocale.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/plugin/utc.d.ts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/plugin/utc.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/plugin/weekOfYear.d.ts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/plugin/weekOfYear.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/plugin/weekYear.d.ts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/plugin/weekYear.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/plugin/weekday.d.ts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/dayjs/plugin/weekday.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/package.json" beforeDir="false" afterPath="$PROJECT_DIR$/package.json" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
     <option name="LAST_RESOLUTION" value="IGNORE" />
   </component>
+  <component name="ChangesViewManager">
+    <option name="groupingKeys">
+      <option value="directory" />
+    </option>
+  </component>
   <component name="Git.Settings">
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
   </component>
-  <component name="MarkdownSettingsMigration">
-    <option name="stateVersion" value="1" />
-  </component>
-  <component name="ProjectConfigurationFiles">
-    <option name="files">
-      <list>
-        <option value="$PROJECT_DIR$/.idea/keeping-mini-uniapp.iml" />
-        <option value="$PROJECT_DIR$/.idea/misc.xml" />
-        <option value="$PROJECT_DIR$/.idea/modules.xml" />
-        <option value="$PROJECT_DIR$/.idea/vcs.xml" />
-      </list>
-    </option>
-  </component>
-  <component name="ProjectFrameBounds" extendedState="6">
-    <option name="x" value="-10" />
-    <option name="width" value="1290" />
-    <option name="height" value="990" />
-  </component>
-  <component name="ProjectId" id="2Jbze80CeKkUyE3oQq2LSpV0Apg" />
-  <component name="ProjectLevelVcsManager" settingsEditedManually="true" />
-  <component name="ProjectView">
-    <navigator proportions="" version="1">
-      <foldersAlwaysOnTop value="true" />
-    </navigator>
-    <panes>
-      <pane id="ProjectPane">
-        <subPane>
-          <expand>
-            <path>
-              <item name="keeping-mini-uniapp" type="b2602c69:ProjectViewProjectNode" />
-              <item name="keeping-mini-uniapp" type="462c0819:PsiDirectoryNode" />
-            </path>
-          </expand>
-          <select />
-        </subPane>
-      </pane>
-      <pane id="Scope" />
-    </panes>
-  </component>
+  <component name="ProjectId" id="2KRvxoQvxY5UXW6VOeqXUT413Nv" />
   <component name="ProjectViewState">
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent">{
-  &quot;keyToString&quot;: {
-    &quot;RunOnceActivity.OpenProjectViewOnStart&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
-    &quot;WebServerToolWindowFactoryState&quot;: &quot;false&quot;,
-    &quot;last_opened_file_path&quot;: &quot;/Users/gaoyuan/Desktop/快递管家小程序/keeping-mini-uniapp&quot;,
-    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
-    &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
-  }
-}</component>
-  <component name="SpellCheckerSettings" RuntimeDictionaries="0" Folders="0" CustomDictionaries="0" DefaultDictionary="应用程序级" UseSingleDictionary="true" transferred="true" />
+  <component name="PropertiesComponent">
+    <property name="RunOnceActivity.OpenProjectViewOnStart" value="true" />
+    <property name="RunOnceActivity.ShowReadmeOnStart" value="true" />
+    <property name="WebServerToolWindowFactoryState" value="false" />
+    <property name="last_opened_file_path" value="$PROJECT_DIR$/dist" />
+    <property name="nodejs_package_manager_path" value="npm" />
+    <property name="ts.external.directory.path" value="D:\Program Files\JetBrains\WebStorm 2020.1.4\plugins\JavaScriptLanguage\jsLanguageServicesImpl\external" />
+  </component>
+  <component name="RecentsManager">
+    <key name="CopyFile.RECENT_KEYS">
+      <recent name="D:\git\keeping-mini-uniapp-3\dist" />
+    </key>
+  </component>
+  <component name="RunManager" selected="npm.build:mp-weixin">
+    <configuration name="build:mp-weixin" type="js.build_tools.npm" temporary="true" nameIsGenerated="true">
+      <package-json value="$PROJECT_DIR$/package.json" />
+      <command value="run" />
+      <scripts>
+        <script value="build:mp-weixin" />
+      </scripts>
+      <node-interpreter value="project" />
+      <envs />
+      <method v="2" />
+    </configuration>
+    <configuration name="dev:mp-weixin" type="js.build_tools.npm" temporary="true" nameIsGenerated="true">
+      <package-json value="$PROJECT_DIR$/package.json" />
+      <command value="run" />
+      <scripts>
+        <script value="dev:mp-weixin" />
+      </scripts>
+      <node-interpreter value="project" />
+      <envs />
+      <method v="2" />
+    </configuration>
+    <configuration name="serve" type="js.build_tools.npm" temporary="true" nameIsGenerated="true">
+      <package-json value="$PROJECT_DIR$/package.json" />
+      <command value="run" />
+      <scripts>
+        <script value="serve" />
+      </scripts>
+      <node-interpreter value="project" />
+      <envs />
+      <method v="2" />
+    </configuration>
+    <recent_temporary>
+      <list>
+        <item itemvalue="npm.build:mp-weixin" />
+        <item itemvalue="npm.dev:mp-weixin" />
+        <item itemvalue="npm.serve" />
+      </list>
+    </recent_temporary>
+  </component>
   <component name="SvnConfiguration">
     <configuration />
   </component>
   <component name="TaskManager">
     <task active="true" id="Default" summary="Default task">
-      <changelist id="11c973cb-249f-46e4-aba0-765e2e78f0a1" name="默认的" comment="" />
-      <created>1647855594734</created>
+      <changelist id="4532f2bf-db79-4193-86b4-9624a476eeb7" name="Default Changelist" comment="" />
+      <created>1673950458415</created>
       <option name="number" value="Default" />
       <option name="presentableId" value="Default" />
-      <updated>1647855594734</updated>
-      <workItem from="1647855597800" duration="5243000" />
-      <workItem from="1648177551013" duration="1999000" />
-      <workItem from="1649237813378" duration="3799000" />
-      <workItem from="1649933731709" duration="1295000" />
-      <workItem from="1672361666024" duration="19560000" />
-      <workItem from="1672707131271" duration="22779000" />
-      <workItem from="1672794004778" duration="34625000" />
-      <workItem from="1673156773829" duration="5100000" />
-      <workItem from="1673417333359" duration="11083000" />
-      <workItem from="1673485428734" duration="7985000" />
+      <updated>1673950458415</updated>
+      <workItem from="1673950459856" duration="1393000" />
     </task>
-    <task id="LOCAL-00001" summary="feat: 初始化上传">
-      <created>1647856522933</created>
+    <task id="LOCAL-00001" summary="feat: cli脚手架及团队规范接入, 支持小程序和H5">
+      <created>1674005084037</created>
       <option name="number" value="00001" />
       <option name="presentableId" value="LOCAL-00001" />
       <option name="project" value="LOCAL" />
-      <updated>1647856522933</updated>
+      <updated>1674005084037</updated>
     </task>
-    <task id="LOCAL-00002" summary="feat: 初始化上传">
-      <created>1647940860743</created>
-      <option name="number" value="00002" />
-      <option name="presentableId" value="LOCAL-00002" />
-      <option name="project" value="LOCAL" />
-      <updated>1647940860743</updated>
-    </task>
-    <task id="LOCAL-00003" summary="feat: 初始化上传">
-      <created>1648026780632</created>
-      <option name="number" value="00003" />
-      <option name="presentableId" value="LOCAL-00003" />
-      <option name="project" value="LOCAL" />
-      <updated>1648026780632</updated>
-    </task>
-    <task id="LOCAL-00004" summary="feat: 初始化上传">
-      <created>1648177762131</created>
-      <option name="number" value="00004" />
-      <option name="presentableId" value="LOCAL-00004" />
-      <option name="project" value="LOCAL" />
-      <updated>1648177762131</updated>
-    </task>
-    <task id="LOCAL-00005" summary="feat: 初始化上传">
-      <created>1649239703782</created>
-      <option name="number" value="00005" />
-      <option name="presentableId" value="LOCAL-00005" />
-      <option name="project" value="LOCAL" />
-      <updated>1649239703782</updated>
-    </task>
-    <task id="LOCAL-00006" summary="feat: 初始化上传">
-      <created>1649388313826</created>
-      <option name="number" value="00006" />
-      <option name="presentableId" value="LOCAL-00006" />
-      <option name="project" value="LOCAL" />
-      <updated>1649388313826</updated>
-    </task>
-    <task id="LOCAL-00007" summary="feat: 初始化上传">
-      <created>1649396439427</created>
-      <option name="number" value="00007" />
-      <option name="presentableId" value="LOCAL-00007" />
-      <option name="project" value="LOCAL" />
-      <updated>1649396439427</updated>
-    </task>
-    <task id="LOCAL-00008" summary="feat: 问题修复">
-      <created>1649939101511</created>
-      <option name="number" value="00008" />
-      <option name="presentableId" value="LOCAL-00008" />
-      <option name="project" value="LOCAL" />
-      <updated>1649939101511</updated>
-    </task>
-    <option name="localTasksCounter" value="9" />
+    <option name="localTasksCounter" value="2" />
     <servers />
   </component>
-  <component name="TimeTrackingManager">
-    <option name="totallyTimeSpent" value="12336000" />
-  </component>
-  <component name="ToolWindowManager">
-    <frame x="-8" y="-8" width="1936" height="1056" extended-state="6" />
-    <layout>
-      <window_info active="true" content_ui="combo" id="Project" order="0" visible="true" weight="0.24973656" />
-      <window_info id="Structure" order="1" side_tool="true" weight="0.25" />
-      <window_info id="Favorites" order="2" side_tool="true" />
-      <window_info anchor="bottom" id="Message" order="0" />
-      <window_info anchor="bottom" id="Find" order="1" />
-      <window_info anchor="bottom" id="Run" order="2" />
-      <window_info anchor="bottom" id="Debug" order="3" weight="0.4" />
-      <window_info anchor="bottom" id="Cvs" order="4" weight="0.25" />
-      <window_info anchor="bottom" id="Inspection" order="5" weight="0.4" />
-      <window_info anchor="bottom" id="TODO" order="6" />
-      <window_info anchor="bottom" id="Docker" order="7" show_stripe_button="false" />
-      <window_info anchor="bottom" id="Version Control" order="8" />
-      <window_info anchor="bottom" id="Terminal" order="9" />
-      <window_info anchor="bottom" id="Event Log" order="10" side_tool="true" />
-      <window_info anchor="right" id="Commander" internal_type="SLIDING" order="0" type="SLIDING" weight="0.4" />
-      <window_info anchor="right" id="Ant Build" order="1" weight="0.25" />
-      <window_info anchor="right" content_ui="combo" id="Hierarchy" order="2" weight="0.25" />
-    </layout>
-  </component>
   <component name="TypeScriptGeneratedFilesManager">
-    <option name="version" value="3" />
+    <option name="version" value="2" />
+  </component>
+  <component name="Vcs.Log.Tabs.Properties">
+    <option name="TAB_STATES">
+      <map>
+        <entry key="MAIN">
+          <value>
+            <State />
+          </value>
+        </entry>
+      </map>
+    </option>
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="feat: 初始化上传" />
-    <MESSAGE value="feat: 问题修复" />
-    <option name="LAST_COMMIT_MESSAGE" value="feat: 问题修复" />
+    <MESSAGE value="feat: cli脚手架及团队规范接入, 支持小程序和H5" />
+    <option name="LAST_COMMIT_MESSAGE" value="feat: cli脚手架及团队规范接入, 支持小程序和H5" />
+  </component>
+  <component name="WindowStateProjectService">
+    <state width="1899" height="282" key="GridCell.Tab.0.bottom" timestamp="1674004621012">
+      <screen x="-1920" y="0" width="1920" height="1040" />
+    </state>
+    <state width="1899" height="282" key="GridCell.Tab.0.bottom/0.0.1920.1040/-1920.0.1920.1040@-1920.0.1920.1040" timestamp="1674004621012" />
+    <state width="1899" height="282" key="GridCell.Tab.0.center" timestamp="1674004621012">
+      <screen x="-1920" y="0" width="1920" height="1040" />
+    </state>
+    <state width="1899" height="282" key="GridCell.Tab.0.center/0.0.1920.1040/-1920.0.1920.1040@-1920.0.1920.1040" timestamp="1674004621012" />
+    <state width="1899" height="282" key="GridCell.Tab.0.left" timestamp="1674004621012">
+      <screen x="-1920" y="0" width="1920" height="1040" />
+    </state>
+    <state width="1899" height="282" key="GridCell.Tab.0.left/0.0.1920.1040/-1920.0.1920.1040@-1920.0.1920.1040" timestamp="1674004621012" />
+    <state width="1899" height="282" key="GridCell.Tab.0.right" timestamp="1674004621012">
+      <screen x="-1920" y="0" width="1920" height="1040" />
+    </state>
+    <state width="1899" height="282" key="GridCell.Tab.0.right/0.0.1920.1040/-1920.0.1920.1040@-1920.0.1920.1040" timestamp="1674004621012" />
+    <state x="-1368" y="253" key="Vcs.Push.Dialog.v2" timestamp="1674005197232">
+      <screen x="-1920" y="0" width="1920" height="1040" />
+    </state>
+    <state x="-1368" y="253" key="Vcs.Push.Dialog.v2/0.0.1920.1040/-1920.0.1920.1040@-1920.0.1920.1040" timestamp="1674005197232" />
   </component>
 </project>
