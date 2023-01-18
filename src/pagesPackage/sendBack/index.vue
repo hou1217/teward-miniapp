@@ -649,7 +649,7 @@ export default {
 
 .record-list-container {
   margin-top: 44px;
-  /deep/ .search-zone {
+  ::v-deep .search-zone {
     background-color: #fff;
     .search-inner .searchInput {
       border: none;

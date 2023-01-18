@@ -57,7 +57,7 @@
 					</view>
 					<view class="increment-tips">{{type==='daishou' ? '代收金额最多支持一万元': type==='baojia' ? '保价金额最多支持三万元' : type==='daofu' ? '到付金额最多支持200元' : ''}}</view>
 				</view>
-				
+
 				<view class="bottom-btn">
 					<view class="cancel-btn" v-if="(type==='daishou' && daishouMoney) || (type==='baojia' && baojiaMoney) || (type==='daofu' && daofuMoney)" @tap="clearIncrementPop">{{type==='daishou' ? '取消代收' : type==='baojia' ? '取消保价' : type==='daofu' ? '取消到付' : ''}}</view>
 					<view class="cancel-btn" v-else @tap="closeIncrementPop">取消</view>
@@ -97,7 +97,7 @@
 									        type="text"
 									        confirm-type="done"
 									    />
-									   
+
 									</view>
 					                <view style="background-color: #fff">
 					                    <view class="input">
@@ -112,7 +112,7 @@
 					                            <text style="width: 30rpx">单</text>
 					                        </view>
 					                    </view>
-					                    
+
 					                    <view class="input">
 					                        <text class="label">重量</text>
 					                        <view class="value">
@@ -674,7 +674,7 @@ export default {
 view {
     box-sizing: border-box;
 }
-/deep/.placeholder32 {
+::v-deep .placeholder32 {
 	font-size: 28rpx !important;
 	font-weight: normal !important;
 	color: #999999 !important;
@@ -726,9 +726,9 @@ view {
 				color: #333333;
 			}
 		}
-		
+
 	}
-	
+
 	.bottom-btn {
 		display: flex;
 		width: 100%;
@@ -770,7 +770,7 @@ view {
 				display: flex;
 				align-items: center;
 				justify-content: space-between;
-				
+
 				.increment-column-left {
 					font-size: 28rpx;
 					font-weight: 400;

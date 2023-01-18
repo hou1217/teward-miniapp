@@ -42,7 +42,7 @@
 					    confirm-type="done"
 					/>
 				</view>
-                
+
             </view>
             <view class="info" v-if="form.expressNo==='ZTO'">
                 <text class="lable">网 点</text>
@@ -398,10 +398,10 @@ export default {
             });
 			if (this.companyList[e.detail.value].expressNo === 'EMS') {
 				this.placeholderText = '请输入EMS大客户号'
-				
+
 			} else if (this.companyList[e.detail.value].expressNo === 'ZJS') {
 				this.placeholderText = '请输入合作网点提供的大客户号'
-				
+
 			} else {
 				this.placeholderText = '请输入合作网点提供的面单账号'
 			}
@@ -467,7 +467,7 @@ export default {
 .info:nth-child(1) {
     border-top: none;
 }
-/deep/.placeholder32 {
+::v-deep .placeholder32 {
 	font-size: 26rpx !important;
 	font-weight: normal !important;
 	color: #999999 !important;
@@ -484,7 +484,7 @@ export default {
 		font-size: 28rpx;
 		font-weight: bold;
 		color: #333333;
-		
+
 	}
 	.right-icon {
 		width: 36rpx;

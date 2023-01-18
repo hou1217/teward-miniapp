@@ -62,7 +62,7 @@
 					</view>
 				</view>
 			</view>
-			
+
 			<!-- 底部固定确认栏 -->
 			<view class="submit-bar"><view class="submit-btn" @tap="submitOrder">确认</view></view>
 		</view>
@@ -1029,7 +1029,7 @@ export default {
     bottom: 0;
     left: 56rpx;
 }
-	/deep/.placeholder32 {
+	::v-deep .placeholder32 {
 		font-size: 28rpx !important;
 		font-weight: normal !important;
 		color: #999999 !important;

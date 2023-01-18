@@ -104,9 +104,9 @@
     "lint-staged": "^8.2.1",
     "mini-types": "*",
     "miniprogram-api-typings": "*",
-    "node-sass": "^4.14.1",
     "postcss-comment": "^2.0.0",
     "prettier": "^1.19.1",
+    "sass": "^1.57.1",
     "vue-eslint-parser": "^8.0.1",
     "vue-template-compiler": "^2.6.11",
     "yorkie": "^2.0.0"

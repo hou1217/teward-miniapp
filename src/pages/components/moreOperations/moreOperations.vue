@@ -2283,7 +2283,7 @@ export default {
 		}
 	}
 }
-/deep/.placeholder32 {
+::v-deep .placeholder32 {
 	font-size: 28rpx !important;
 	font-weight: normal !important;
 	color: #999999 !important;

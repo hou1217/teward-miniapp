@@ -669,19 +669,19 @@ export default {
     .search-result-column {
       padding: 20rpx;
       border-radius: 16rpx;
-      /deep/ .uni-collapse-item {
+      ::v-deep .uni-collapse-item {
         border-radius: 16rpx;
         background-color: #fff;
         margin: 10rpx 0;
       }
-      /deep/ .uni-collapse {
+      ::v-deep .uni-collapse {
         border-radius: 16rpx;
         background-color: transparent;
       }
-      /deep/ .uni-collapse-item__title.uni-collapse-item-border {
+      ::v-deep .uni-collapse-item__title.uni-collapse-item-border {
         border-bottom-color: transparent;
       }
-      /deep/ .uni-collapse-item__title.is-open {
+      ::v-deep .uni-collapse-item__title.is-open {
         border-bottom: 1px solid #ebeef5;
       }
       .collapse-title {

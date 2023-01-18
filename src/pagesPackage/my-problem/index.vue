@@ -718,7 +718,7 @@ export default {
   left: 0;
   right: 0;
   z-index: 2;
-  /deep/ .search-zone {
+  ::v-deep .search-zone {
     background-color: #fff;
     .search-inner .searchInput {
       border: none;

@@ -507,12 +507,12 @@
 				this.mobileEfaceList = [...currPage.data.mobileEfaceList2]
 			}
 			if(currPage.data.mobileEfaceAllSelected == undefined || currPage.data.mobileEfaceAllSelected === ''){
-				
+
 			}else{
 				this.mobileEfaceAllSelected = currPage.data.mobileEfaceAllSelected
 			}
 			if(currPage.data.mobileHasSelectedList == undefined || currPage.data.mobileHasSelectedList === ''){
-				
+
 			}else{
 				this.mobileHasSelectedList = [...currPage.data.mobileHasSelectedList]
 			}
@@ -617,7 +617,7 @@
 					});
 					return
 				}
-				
+
 				if (!res.result) {
 					this.isCustomer = false
 					this.online = false
@@ -631,7 +631,7 @@
 					this.efaceList = []
 					return
 				}
-				
+
 				this.isCustomer = !res.result.canSecretKeyAuth
 				this.online = res.result.online
 				this.typeActive = 1
@@ -681,7 +681,7 @@
 					url: '/pagesPackage/center/page/changeMobile/changeMobile'
 				})
 			},
-			
+
 			showMobileToolTips() {
 				this.isMobileTooltips = true
 			},
@@ -754,7 +754,7 @@
 					this.mobileEfaceList[index].checked = checked
 					// this.$set(item, 'checked', checked)
 					// this.$set(item, 'shopName', '123')
-					
+
 					console.log(item.checked)
 					console.log('this.mobileEfaceList', this.mobileEfaceList)
 					this.mobileHasSelectedList = this.mobileEfaceList.filter(i => i.checked)
@@ -766,7 +766,7 @@
 					console.log(this.mobileHasSelectedList)
 					this.$forceUpdate()
 				})
-				
+
 			},
 			changeEface(item) {
 				item.checked = !item.checked
@@ -779,7 +779,7 @@
 				}
 				console.log(this.hasSelectedList)
 			},
-			
+
 			async getSelfMessage() {
 				if (!this.mobileBindForm.verImage) {
 					uni.showToast({
@@ -991,7 +991,7 @@
 						} else {
 							app.globalData.zcatTrack('绑定电子面单账号', '手机号绑定-登录手机号绑定')
 						}
-						
+
 						app.globalData.eFaceTamp = true;
 						uni.navigateBack({
 							delta: 1
@@ -1025,7 +1025,7 @@
 								icon: 'none',
 								mask: true
 							});
-							
+
 							return;
 						} else {
 							uni.showToast({
@@ -1037,7 +1037,7 @@
 						}
 					}
 					if (list.expressNo === 'ZTO' && this.isCustomer && (!this.sureSelectedList || this.sureSelectedList.length === 0)) {
-						
+
 						uni.showToast({
 							title: '请选择要绑定的电子面单',
 							icon: 'none',
@@ -1051,7 +1051,7 @@
 							icon: 'none',
 							mask: true
 						});
-						
+
 						return;
 					}
 					if ((list.expressNo === 'ST') && !list.siteName) {
@@ -1060,7 +1060,7 @@
 							icon: 'none',
 							mask: true
 						});
-						
+
 						return;
 					}
 					if ((list.expressNo !== 'ZTO' && list.expressNo !== 'SF' && list.expressNo !== 'ZJS' && list.expressNo !== 'EMS') && !list
@@ -1070,7 +1070,7 @@
 								icon: 'none',
 								mask: true
 							});
-						
+
 						return;
 					}
 					if (list.expressNo === 'ZTO' && this.typeActive === 2 && !list.interSecrest) {
@@ -1079,7 +1079,7 @@
 							icon: 'none',
 							mask: true
 						});
-						
+
 						return;
 					}
 					if (list.expressNo === 'ZTO' && this.typeActive === 1 && !list.code) {
@@ -1088,7 +1088,7 @@
 							icon: 'none',
 							mask: true
 						});
-						
+
 						return;
 					}
 					if (list.expressNo === 'SF') {
@@ -1120,7 +1120,7 @@
 							} else {
 								app.globalData.zcatTrack('绑定电子面单账号', '账号绑定-短信验证', '绑定成功')
 							}
-							
+
 							app.globalData.eFaceTamp = true;
 							uni.showToast({
 							    title: res.message,
@@ -1132,7 +1132,7 @@
 									delta: 1
 								});
 							}, 1500)
-							
+
 						} else {
 							this.addFace(this.form);
 						}
@@ -1409,7 +1409,7 @@
 			color: #333333;
 		}
 	}
-	
+
 	.container {
 		display: flex;
 		flex-direction: column;
@@ -1819,7 +1819,7 @@
 		border-top: none;
 	}
 
-	/deep/.placeholder32 {
+	::v-deep .placeholder32 {
 		font-size: 28rpx !important;
 		font-weight: normal !important;
 		color: #999999 !important;

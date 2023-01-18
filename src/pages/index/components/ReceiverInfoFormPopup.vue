@@ -176,7 +176,7 @@
 
 <style scoped lang="scss">
 	.region {
-		/deep/ .custom-picker {
+		::v-deep .custom-picker {
 			z-index: 1000;
 		}
 	}

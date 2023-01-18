@@ -996,7 +996,7 @@ export default {
 <style lang="scss" scoped>
 /* pages/fixReceive/index.wxss */
 .search-box {
-  /deep/ .search-zone {
+  ::v-deep .search-zone {
     background-color: #fff;
     .search-inner .searchInput {
       border: none;
