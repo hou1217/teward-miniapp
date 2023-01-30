@@ -11,6 +11,8 @@ import dayjs from 'dayjs'
 import { ENV } from './utils/service'
 import { formatName } from './utils/menu'
 import AES from '@/js_sdk/ar-aes/ar-aes.js'
+import '@/static/iconfont/iconfont.css'
+
 Vue.prototype.AES = AES.AES
 Vue.prototype.$store = store
 Vue.prototype.$urls = urls
