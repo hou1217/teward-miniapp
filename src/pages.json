@@ -870,6 +870,15 @@
             "navigationBarTitleText": "连接帮助",
             "enablePullDownRefresh": false
           }
+        },
+        {
+          "path": "customerBusinessCard/checkLinkCode/checkLinkCode",
+          "style": {
+            "navigationBarTitleText": "中通快递管家",
+            "enablePullDownRefresh": false,
+            "navigationBarBackgroundColor": "#1966FF",
+            "navigationBarTextStyle": "white"
+          }
         }
       ]
     },
