@@ -55,15 +55,15 @@
           <view class="desc">为商家提供打单、售后、对账等一站式物流综合服务</view>
           <view class="btn">立即使用 ></view>
         </view>
-        <view class="cell">
+        <view class="cell" @click="() => toOpenPlatform()">
           <view class="mark">自主对接</view>
           <view class="title">中通开放平台</view>
           <view class="desc">供开发者/服务商系统用户与中通进行业务对接</view>
           <view class="btn">立即使用 ></view>
         </view>
       </view>
-      <view class="ad-wrap">
-        <image :src="adUrl"></image>
+      <view v-if="!!adUrl" class="ad-wrap">
+        <image :src="adUrl" @click="() => toAd(adUrl)"></image>
       </view>
     </view>
     <uni-popup ref="popup">
@@ -164,6 +164,17 @@ export default {
     toEFace() {
       uni.navigateTo({
         url: `/pagesPackage/center/eFace/eFace?shortLinkCode=${this.shortLinkCode}&crmCustomerCode=${this.customerInfo.crmCustomerCode}`
+      })
+    },
+    toOpenPlatform() {
+      const url = 'https://www.baidu.com'
+      uni.navigateTo({
+        url: `/pages/index/page/h5view/h5view?url=${encodeURIComponent(url)}`
+      })
+    },
+    toAd(url) {
+      uni.navigateTo({
+        url: `/pages/index/page/h5view/h5view?url=${encodeURIComponent(url)}`
       })
     },
     loadMore() {
