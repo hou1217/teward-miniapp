@@ -15,5 +15,8 @@ module.exports = {
   parserOptions: {
     parser: 'babel-eslint',
     ecmaVersion: 6 // 支持 ES6 语法
+  },
+  globals: {
+    uni: true
   }
 }
