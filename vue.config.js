@@ -17,5 +17,9 @@ module.exports = {
         }
       ])
     ]
+  },
+  devServer: {
+    // eslint-disable-next-line global-require
+    after: require('./mock/mock-server')
   }
 }

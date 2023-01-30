@@ -4,7 +4,7 @@ import { systemExpresses } from '../service/data'
 const { zcat } = require('./zcat.uni.min.js')
 const CONTENT_TYPE = 'application/x-www-form-urlencoded; charset=UTF-8'
 
-export const ENV = 'test2'
+export const ENV = 'mock'
 
 export const baseUrl = {
   dev: 'https://kdgjxcx.gw-dev.ztosys.com',
@@ -12,7 +12,7 @@ export const baseUrl = {
   test: 'https://kdgjxcx.gw-test.ztosys.com',
   test2: 'https://kdgjxcx.gw-test.ztosys.com',
   pro: 'https://yddapp.zto.com',
-  mock: 'http://yapi.dev.ztosys.com/mock/2334'
+  mock: ''
 }[ENV]
 const userCenterCaptchaImageUrl = {
   dev: 'https://mapi-test.zto.cn',
