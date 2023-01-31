@@ -33,3 +33,34 @@ export const queryCrmCustomerSecretApi = (shortLinkCode = '') => {
 export const queryOfflineSheetSecretApi = ({ shortLinkCode = '', companyId = '' } = {}) => {
   return invokeAuthenticate(`${baseUrl}/queryOfflineSheetSecret`, { data: { shortLinkCode, companyId } }, '1')
 }
+
+/**
+ * 根据链接code查询有效期
+ * @param shortLinkCode 图形验证码
+ * @returns {Promise<unknown>}
+ */
+export const queryLinkStateAndCrmGrantApi = ({ shortLinkCode = '' } = {}) => {
+  return invokeAuthenticate(`${baseUrl}/queryLinkStateAndCrmGrant`, { data: { shortLinkCode } }, '1')
+}
+
+/**
+ * 发送CRM客户授信短信验证码
+ * @param shortLinkCode 图形验证码
+ * @param code 面单
+ * @param type 验证码类型 9
+ * @param picId 图形验证码ID
+ * @returns {Promise<unknown>}
+ */
+export const sendCrmGrantSmsApi = ({ shortLinkCode = '', code = '', type = 9, picId = '' } = {}) => {
+  return invokeAuthenticate(`${baseUrl}/sendCrmGrantSms`, { data: { shortLinkCode, code, type, picId } }, '1')
+}
+
+/**
+ * 新增CRM授信手机号
+ * @param shortLinkCode 图形验证码
+ * @param authCode 验证码
+ * @returns {Promise<unknown>}
+ */
+export const addCrmGrantPhoneApi = ({ shortLinkCode = '', authCode = '' } = {}) => {
+  return invokeAuthenticate(`${baseUrl}/addCrmGrantPhone`, { data: { shortLinkCode, authCode } }, '1')
+}
