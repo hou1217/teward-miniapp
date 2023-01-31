@@ -1,834 +1,880 @@
 <template>
-	<block>
-		<view class="header">
-			<!-- 头部背景 -->
-			<view class="user-info">
-				<view class="name-phone-setting" @tap.stop.prevent="goNickAndPhoto">
-					<!-- 头像 -->
-					<!-- <button open-type="chooseAvatar" @bindchooseavatar="bindchooseavatar"><image mode="scaleToFill" class="avatar" :src="wxUser.avatarUrl"></image></button> -->
-					<view class="avatar-area">
-						<image mode="scaleToFill" :class="wxUser.avatarUrl ? 'avatar' : 'avatar-null'" :src="wxUser.avatarUrl ? wxUser.avatarUrl : 'https://fscdn.zto.com/fs21/M02/49/68/CgRRhGOYLPOAcnGPAAAN75Th1oo411.png'"></image>
-					</view>
-					
-					<view class="name-phone">
+  <block>
+    <view class="header">
+      <!-- 头部背景 -->
+      <view class="user-info">
+        <view class="name-phone-setting" @tap.stop.prevent="goNickAndPhoto">
+          <!-- 头像 -->
+          <!-- <button open-type="chooseAvatar" @bindchooseavatar="bindchooseavatar"><image mode="scaleToFill" class="avatar" :src="wxUser.avatarUrl"></image></button> -->
+          <view class="avatar-area">
+            <image
+              mode="scaleToFill"
+              :class="wxUser.avatarUrl ? 'avatar' : 'avatar-null'"
+              :src="
+                wxUser.avatarUrl
+                  ? wxUser.avatarUrl
+                  : 'https://fscdn.zto.com/fs21/M02/49/68/CgRRhGOYLPOAcnGPAAAN75Th1oo411.png'
+              "
+            ></image>
+          </view>
 
-						<!-- 昵称 -->
-						<view class="name"  v-if="!needLogin">
-							<text>{{wxUser.nickName}}</text>
-							<image mode="scaleToFill" class="is-real" @tap.stop.prevent="toRealName" :src="isRealName ? 'https://fscdn.zto.com/fs21/M01/81/E3/CgRRhWOEYsiAIzG3AAAY27OrRBM862.png' : 'https://fscdn.zto.com/fs21/M00/7D/CA/CgRRhWOESoaAZ0ubAAAYfA6i0QA310.png'"></image>
-						</view>
-						<!-- 未登录 -->
-						<view class="needLogin" v-if="needLogin">
-							<text>请登录</text>
-						</view>
-						<text class="phone" v-if="!needLogin && hasMobile">{{ f.encryptMobile(hasMobile) }}</text>
-					</view>
+          <view class="name-phone">
+            <!-- 昵称 -->
+            <view v-if="!needLogin" class="name">
+              <text>{{ wxUser.nickName }}</text>
+              <image
+                mode="scaleToFill"
+                class="is-real"
+                :src="
+                  isRealName
+                    ? 'https://fscdn.zto.com/fs21/M01/81/E3/CgRRhWOEYsiAIzG3AAAY27OrRBM862.png'
+                    : 'https://fscdn.zto.com/fs21/M00/7D/CA/CgRRhWOESoaAZ0ubAAAYfA6i0QA310.png'
+                "
+                @tap.stop.prevent="toRealName"
+              ></image>
+            </view>
+            <!-- 未登录 -->
+            <view v-if="needLogin" class="needLogin">
+              <text>请登录</text>
+            </view>
+            <text v-if="!needLogin && hasMobile" class="phone">{{ f.encryptMobile(hasMobile) }}</text>
+          </view>
+        </view>
+        <view class="setting" @tap.stop.prevent="toUserInfo">
+          <image
+            mode="scaleToFill"
+            class="setting-image"
+            src="https://fscdn.zto.com/fs8/M05/2C/D3/CgRRcWOESoaALN-sAAAQmP3mT5w112.png"
+          ></image>
+        </view>
+      </view>
+      <view v-if="tipsShow" class="go-real-name">
+        <view class="go-real-name-bkg">
+          <image
+            style="width: 32rpx; height: 32rpx"
+            src="https://fscdn.zto.com/fs21/M00/83/51/CgRRhWOEameAH2t7AAACxwLBJ6A567.png"
+            @tap="closeConsum"
+          >
+          </image>
+          <text class="go-real-name-text">{{
+            !isRealName ? '因国家邮政局要求，寄件需要您进行实名认证' : '请完善个人信息,可为您提供更好的服务'
+          }}</text>
+          <view class="real-btn" @tap="immediateConsum">{{ !isRealName ? '立即实名' : '立即完善' }}</view>
+        </view>
+      </view>
+    </view>
+    <view class="tools-view" :class="tipsShow ? '' : 'noReal'">
+      <view v-for="(outerItem, outerIndex) in menuList" :key="outerItem.outerIndex" class="advancedTools">
+        <!-- 工具栏标题：常用工具&更多服务 -->
 
-				</view>
-				<view class="setting"  @tap.stop.prevent="toUserInfo">
-					<image mode="scaleToFill" class="setting-image"
-						src="https://fscdn.zto.com/fs8/M05/2C/D3/CgRRcWOESoaALN-sAAAQmP3mT5w112.png"></image>
-				</view>
-			</view>
-			<view class="go-real-name" v-if="tipsShow">
-				<view class="go-real-name-bkg">
-					<image @tap="closeConsum" style="width: 32rpx; height: 32rpx" src="https://fscdn.zto.com/fs21/M00/83/51/CgRRhWOEameAH2t7AAACxwLBJ6A567.png">
-					</image>
-					<text class="go-real-name-text">{{!isRealName ? '因国家邮政局要求，寄件需要您进行实名认证' : '请完善个人信息,可为您提供更好的服务'}}</text>
-					<view class="real-btn" @tap="immediateConsum">{{!isRealName ? '立即实名' : '立即完善'}}</view>
-				</view>
-			</view>
+        <view class="title">{{ outerItem.title }}</view>
+        <!-- 菜单 -->
+        <view class="sub-menu">
+          <view
+            v-for="(innerItem, innerIndex) in outerItem.subMenu"
+            :key="innerItem.innerIndex"
+            class="sub-menu-item"
+            :data-url="innerItem.url"
+            :data-eventid="innerItem.eventId"
+            @tap.stop.prevent="onNavigate"
+          >
+            <image :src="innerItem.image" />
 
-		</view>
-		<view class="tools-view" :class="tipsShow ? '' : 'noReal'">
-			<view class="advancedTools" v-for="(outerItem, outerIndex) in menuList" :key="outerItem.outerIndex">
-				<!-- 工具栏标题：常用工具&更多服务 -->
-			
-				<view class="title">{{ outerItem.title }}</view>
-				<!-- 菜单 -->
-				<view class="sub-menu">
-					<view class="sub-menu-item" :data-url="innerItem.url" :data-eventid="innerItem.eventId"
-						@tap.stop.prevent="onNavigate" v-for="(innerItem, innerIndex) in outerItem.subMenu"
-						:key="innerItem.innerIndex">
-						<image :src="innerItem.image" />
-			
-						<view>{{ innerItem.name }}</view>
-						<image v-if="innerItem.name === '面单充值'" class="new-image" src="/static/images/tip@2x.png"></image>
-					</view>
-				</view>
-			</view>
-		</view>
-		
+            <view>{{ innerItem.name }}</view>
+            <image v-if="innerItem.name === '面单充值'" class="new-image" src="/static/images/tip@2x.png"></image>
+          </view>
+        </view>
+      </view>
+    </view>
 
-		<!-- 授权弹窗 -->
-		<van-popup :show="authVisible" custom-class="popup" position="bottom" @touchmove.native.stop.prevent="touchmove"
-			@close="closeAuthPopup" @click-overlay="closeAuthPopup">
-			<view class="authPrinterTotol">
-				<view class="closePopup" @tap="closeAuthPopup">x</view>
-				<view class="authText">欢迎使用中通快递管家</view>
-				<button class="authWxLogin" open-type="getUserInfo" @getuserinfo="getUserInfo" lang="zh_CN">
-					<image src="/static/images/wxIco.png" class="wxIco"></image>
-					<view>微信授权</view>
-				</button>
-			</view>
-		</van-popup>
-		<!-- 二维码弹窗 -->
-		<van-popup :show="qrcodeVisible" custom-class="popup" position="center"
-			@touchmove.native.stop.prevent="touchmove" @close="closeQrcodeAuthPopup"
-			@click-overlay="closeQrcodeAuthPopup">
-			<view class="qrcodePop">
-				<view class="qrcodeClosePopup" @tap="closeQrcodeAuthPopup">
-					<image style="width: 46rpx; height: 46rpx" src="/static/pages/images/shanchu@2x.png"></image>
-				</view>
-				<view class="qrcode-area">
-					<view class="qrcodeText">长按识别并关注<br>中通快递管家公众号</view>
-					<image :show-menu-by-longpress="true" class="qrcode-image"
-						src="https://fscdn.zto.com/fs8/M01/B0/FF/CgRfYWMbFpaABYzFAAK9ZfTI3mE696.png"></image>
-				</view>
-			</view>
-		</van-popup>
-	</block>
+    <!-- 授权弹窗 -->
+    <van-popup
+      :show="authVisible"
+      custom-class="popup"
+      position="bottom"
+      @touchmove.native.stop.prevent="touchmove"
+      @close="closeAuthPopup"
+      @click-overlay="closeAuthPopup"
+    >
+      <view class="authPrinterTotol">
+        <view class="closePopup" @tap="closeAuthPopup">x</view>
+        <view class="authText">欢迎使用中通快递管家</view>
+        <button class="authWxLogin" open-type="getUserInfo" lang="zh_CN" @getuserinfo="getUserInfo">
+          <image src="/static/images/wxIco.png" class="wxIco"></image>
+          <view>微信授权</view>
+        </button>
+      </view>
+    </van-popup>
+    <!-- 二维码弹窗 -->
+    <van-popup
+      :show="qrcodeVisible"
+      custom-class="popup"
+      position="center"
+      @touchmove.native.stop.prevent="touchmove"
+      @close="closeQrcodeAuthPopup"
+      @click-overlay="closeQrcodeAuthPopup"
+    >
+      <view class="qrcodePop">
+        <view class="qrcodeClosePopup" @tap="closeQrcodeAuthPopup">
+          <image style="width: 46rpx; height: 46rpx" src="/static/pages/images/shanchu@2x.png"></image>
+        </view>
+        <view class="qrcode-area">
+          <view class="qrcodeText">长按识别并关注<br />中通快递管家公众号</view>
+          <image
+            :show-menu-by-longpress="true"
+            class="qrcode-image"
+            src="https://fscdn.zto.com/fs8/M01/B0/FF/CgRfYWMbFpaABYzFAAK9ZfTI3mE696.png"
+          ></image>
+        </view>
+      </view>
+    </van-popup>
+    <view style="display: flex;">
+      <input
+        v-model="shortLinkCode"
+        type="text"
+        placeholder="请输入客户编码"
+        style="width: 200rpx;font-size: 24rpx;color: #333333;border: 1rpx solid #333;"
+      />
+      <text style="margin-left: 12rpx;font-size: 24rpx;color: blue;" @click="onDown">去客户编码</text>
+    </view>
+  </block>
 </template>
 <script module="f" lang="wxs" src="../../utils/filter.wxs"></script>
 <script>
-	import vanPopup from '../../components/popup/index';
-	import {
-		getCustomerUserInfo,
-		wxGetUserInfo,
-		setBuriedPoint,
-		miniappLogin,
-		login,
-		wxLogin,
-		cancelUserBind
-	} from '../../utils/service';
-	import {
-		menuList
-	} from './data/data.js';
-	const app = getApp();
+import vanPopup from '../../components/popup/index'
+import {
+  getCustomerUserInfo,
+  wxGetUserInfo,
+  setBuriedPoint,
+  miniappLogin,
+  login,
+  wxLogin,
+  cancelUserBind
+} from '../../utils/service'
+import { menuList } from './data/data.js'
+const app = getApp()
 
-	export default {
-		components: {
-			vanPopup
-		},
-		data() {
-			return {
-				closed: false,
-				focusVisiable: true,
-				qrcodeVisible: false,
-				menuList: [],
+export default {
+  components: {
+    vanPopup
+  },
+  data() {
+    return {
+      closed: false,
+      focusVisiable: true,
+      qrcodeVisible: false,
+      menuList: [],
 
-				//菜单列表数据模型
-				isRealName: false,
+      //菜单列表数据模型
+      isRealName: false,
 
-				//是否实名
-				hasMobile: false,
+      //是否实名
+      hasMobile: false,
 
-				//是否有登陆手机号
-				needLogin: false,
+      //是否有登陆手机号
+      needLogin: false,
 
-				//是否需要登陆
-				authVisible: false,
+      //是否需要登陆
+      authVisible: false,
 
-				//是否授权
-				// 完善信息tip 是否显示
-				tipsShow: false,
+      //是否授权
+      // 完善信息tip 是否显示
+      tipsShow: false,
 
-				state: {
-					userInfo: {
-						nickName: ''
-					}
-				},
+      state: {
+        userInfo: {
+          nickName: ''
+        }
+      },
 
-				outerItem: {
-					outerIndex: '',
-					title: '',
-					subMenu: []
-				},
+      outerItem: {
+        outerIndex: '',
+        title: '',
+        subMenu: []
+      },
 
-				innerItem: {
-					url: '',
-					eventId: '',
-					innerIndex: '',
-					image: '',
-					name: ''
-				},
-				wxUser: {
-					avatarUrl: 'https://fscdn.zto.com/fs21/M02/49/68/CgRRhGOYLPOAcnGPAAAN75Th1oo411.png',
-					nickName: '微信用户'
-				},
-				isLoading: false
-			};
-		},
-		/**
-		 * 生命周期函数--监听页面加载
-		 */
-		onLoad: function(options) {
-			console.log(app.globalData.store.getters)
-		},
-		/**
-		 * 生命周期函数--监听页面初次渲染完成
-		 */
-		onReady: function() {
-			this.setData({
-				needLogin: !app.globalData.store.getters.mobile ? true : app.globalData.store.getters
-					.mobile ? false : true
-			});
-		},
-		/**
-		 * 生命周期函数--监听页面显示
-		 */
-		onShow: function() {
-			const list = [...menuList]
-			this.menuList = list
-			this.wxUser = uni.getStorageSync('shareUserInfo')
-			console.log('this.wxUser', this.wxUser)
-			this.onShowClone3389();
-		},
-		methods: {
-			goNickAndPhoto() {
-				if (this.isLoading) {
-					return
-				}
-				this.isLoading = true
-				if (!this.handleUserAuth()) {
-					setTimeout(() => {
-						this.isLoading = false
-					}, 1500);
-					
-					return;
-				}
-				this.isLoading = false
-				uni.navigateTo({
-					url: '/pagesPackage/center/page/nickAndPhoto/index'
-				});
-				
-			},
-			bindchooseavatar(e) {
-				console.log(e)
-			},
-			closeFocus() {
-				this.focusVisiable = false
-			},
-			closeQrcodeAuthPopup() {
-				this.qrcodeVisible = false
-			},
-			goFocus() {
-				this.qrcodeVisible = true
-			},
-			/**
-			 * 生命周期函数--监听页面显示
-			 */
-			onShowClone3389: function() {
-				this.setData({
-					needLogin: !app.globalData.store.getters.mobile ? true : app.globalData.store.getters
-						.mobile ? false : true
-				});
+      innerItem: {
+        url: '',
+        eventId: '',
+        innerIndex: '',
+        image: '',
+        name: ''
+      },
+      wxUser: {
+        avatarUrl: 'https://fscdn.zto.com/fs21/M02/49/68/CgRRhGOYLPOAcnGPAAAN75Th1oo411.png',
+        nickName: '微信用户'
+      },
+      isLoading: false,
+      shortLinkCode: undefined
+    }
+  },
+  /**
+   * 生命周期函数--监听页面加载
+   */
+  onLoad: function(options) {
+    console.log(app.globalData.store.getters)
+  },
+  /**
+   * 生命周期函数--监听页面初次渲染完成
+   */
+  onReady: function() {
+    this.setData({
+      needLogin: !app.globalData.store.getters.mobile ? true : app.globalData.store.getters.mobile ? false : true
+    })
+  },
+  /**
+   * 生命周期函数--监听页面显示
+   */
+  onShow: function() {
+    const list = [...menuList]
+    this.menuList = list
+    this.wxUser = uni.getStorageSync('shareUserInfo')
+    console.log('this.wxUser', this.wxUser)
+    this.onShowClone3389()
+  },
+  methods: {
+    onDown() {
+      uni.navigateTo({
+        url: `/pagesPackage/customerBusinessCard/checkLinkCode/checkLinkCode?shortLinkCode=${encodeURIComponent(
+          this.shortLinkCode
+        )}`
+      })
+    },
+    goNickAndPhoto() {
+      if (this.isLoading) {
+        return
+      }
+      this.isLoading = true
+      if (!this.handleUserAuth()) {
+        setTimeout(() => {
+          this.isLoading = false
+        }, 1500)
 
-				if (!app.globalData.store.getters.mobile) {
-					this.tipsShow = false
-					this.closed = false
-					return;
-				}
+        return
+      }
+      this.isLoading = false
+      uni.navigateTo({
+        url: '/pagesPackage/center/page/nickAndPhoto/index'
+      })
+    },
+    bindchooseavatar(e) {
+      console.log(e)
+    },
+    closeFocus() {
+      this.focusVisiable = false
+    },
+    closeQrcodeAuthPopup() {
+      this.qrcodeVisible = false
+    },
+    goFocus() {
+      this.qrcodeVisible = true
+    },
+    /**
+     * 生命周期函数--监听页面显示
+     */
+    onShowClone3389: function() {
+      this.setData({
+        needLogin: !app.globalData.store.getters.mobile ? true : app.globalData.store.getters.mobile ? false : true
+      })
 
-				getCustomerUserInfo()
-					.then((res) => {
-						if (res.status) {
-							const isRealName = res.result.realName;
-							const shopName = res.result.shopName; //身份标签是否存在&&是否实名
+      if (!app.globalData.store.getters.mobile) {
+        this.tipsShow = false
+        this.closed = false
+        return
+      }
 
-							const tags = res.result.tags && isRealName;
-							this.setData({
-								hasMobile: app.globalData.store.getters.mobile,
-								isRealName: isRealName,
-								tipsShow: this.closed ? false : !isRealName || !tags 
-							});
-							console.log(this.tipsShow)
-						} else {
-							uni.showToast({
-								title: res.message,
-								icon: 'none',
-								mask: true
-							});
-						}
-					})
-					.catch((err) => {
-						console.warn('查询用户基础资料失败', err);
-					});
+      getCustomerUserInfo()
+        .then(res => {
+          if (res.status) {
+            const isRealName = res.result.realName
+            const shopName = res.result.shopName //身份标签是否存在&&是否实名
 
-				if (app.globalData.tabbarIndex != 3) {
-					app.mtj.trackEvent('tabbar_mine');
-				}
+            const tags = res.result.tags && isRealName
+            this.setData({
+              hasMobile: app.globalData.store.getters.mobile,
+              isRealName: isRealName,
+              tipsShow: this.closed ? false : !isRealName || !tags
+            })
+            console.log(this.tipsShow)
+          } else {
+            uni.showToast({
+              title: res.message,
+              icon: 'none',
+              mask: true
+            })
+          }
+        })
+        .catch(err => {
+          console.warn('查询用户基础资料失败', err)
+        })
 
-				app.globalData.tabbarIndex = 3;
-			},
+      if (app.globalData.tabbarIndex != 3) {
+        app.mtj.trackEvent('tabbar_mine')
+      }
 
-			
-			/**
-			 * 页面跳转
-			 */
-			onNavigate: function(e) {
-				if (this.isLoading) {
-					return
-				}
-				this.isLoading = true
-				//百度统计埋点
-				let eventId = e.currentTarget.dataset.eventid;
-				app.mtj.trackEvent(eventId);
-				const url = e.currentTarget.dataset.url;
-				if (!url || !this.handleUserAuth()) {
-					setTimeout(() => {
-						this.isLoading = false
-					}, 1500);
-					return;
-				}
-				this.isLoading = false
-				// uni.navigateTo({
-				// 	url: url
-				// });
-				if (!uni.getStorageSync('shareUserInfo')) {
-				// 	uni.navigateTo({
-				// 		url: '/pagesPackage/center/page/nickAndPhoto/index'
-				// 	});
-				// 	return
-					uni.getUserProfile({
-						desc: '获取用户昵称和头像', // 声明获取用户个人信息后的用途，后续会展示在弹窗中，请谨慎填写
-						success: (res) => {
-							console.log(res)
-							this.setData({
-								wxUser: res.userInfo
-							});
-							uni.setStorageSync('shareUserInfo', res.userInfo)
-							uni.navigateTo({
-								url: url
-							});
-						},
-						fail: (res) => {
-							console.log(res)
-						}
-					})
-				} else {
-					uni.navigateTo({
-						url: url
-					});
-				}
+      app.globalData.tabbarIndex = 3
+    },
 
-			},
+    /**
+     * 页面跳转
+     */
+    onNavigate: function(e) {
+      if (this.isLoading) {
+        return
+      }
+      this.isLoading = true
+      //百度统计埋点
+      let eventId = e.currentTarget.dataset.eventid
+      app.mtj.trackEvent(eventId)
+      const url = e.currentTarget.dataset.url
+      if (!url || !this.handleUserAuth()) {
+        setTimeout(() => {
+          this.isLoading = false
+        }, 1500)
+        return
+      }
+      this.isLoading = false
+      // uni.navigateTo({
+      // 	url: url
+      // });
+      if (!uni.getStorageSync('shareUserInfo')) {
+        // 	uni.navigateTo({
+        // 		url: '/pagesPackage/center/page/nickAndPhoto/index'
+        // 	});
+        // 	return
+        uni.getUserProfile({
+          desc: '获取用户昵称和头像', // 声明获取用户个人信息后的用途，后续会展示在弹窗中，请谨慎填写
+          success: res => {
+            console.log(res)
+            this.setData({
+              wxUser: res.userInfo
+            })
+            uni.setStorageSync('shareUserInfo', res.userInfo)
+            uni.navigateTo({
+              url: url
+            })
+          },
+          fail: res => {
+            console.log(res)
+          }
+        })
+      } else {
+        uni.navigateTo({
+          url: url
+        })
+      }
+    },
 
-			/**
-			 * 跳转到个人信息
-			 */
-			toUserInfo: function() {
-				if (this.isLoading) {
-					return
-				}
-				this.isLoading = true
-				if (!this.handleUserAuth()) {
-					setTimeout(() => {
-						this.isLoading = false
-					}, 1500);
-					
-					return;
-				}
-				this.isLoading = false
-				uni.navigateTo({
-					url: '../userInfo/userInfo'
-				});
-				// if (!uni.getStorageSync('shareUserInfo')) {
-				// 	uni.navigateTo({
-				// 		url: '/pagesPackage/center/page/nickAndPhoto/index'
-				// 	});
-				// 	return
-				// 	// uni.getUserProfile({
-				// 	// 	desc: '获取用户昵称和头像', // 声明获取用户个人信息后的用途，后续会展示在弹窗中，请谨慎填写
-				// 	// 	success: (res) => {
-				// 	// 		console.log(res)
-				// 	// 		this.setData({
-				// 	// 			wxUser: res.userInfo
-				// 	// 		});
-				// 	// 		uni.setStorageSync('shareUserInfo', res.userInfo)
-				// 	// 		uni.navigateTo({
-				// 	// 			url: '../userInfo/userInfo'
-				// 	// 		});
-				// 	// 	},
-				// 	// 	fail: (res) => {
-				// 	// 		console.log(res)
-				// 	// 	}
-				// 	// })
-				// } else {
-				// 	uni.navigateTo({
-				// 		url: '../userInfo/userInfo'
-				// 	});
-				// }
-			},
+    /**
+     * 跳转到个人信息
+     */
+    toUserInfo: function() {
+      if (this.isLoading) {
+        return
+      }
+      this.isLoading = true
+      if (!this.handleUserAuth()) {
+        setTimeout(() => {
+          this.isLoading = false
+        }, 1500)
 
-			/**
-			 * 判断登录授权
-			 */
-			handleUserAuth: function() {
-				if (!app.globalData.store.getters.mobile || !app.globalData.store.getters.userInfo) {
-					wxGetUserInfo().then((res) => {
-						if (!res) {
-							this.setData({
-								authVisible: true
-							});
-							return false;
-						} else {
-							if (!app.globalData.store.getters.mobile || !app.globalData.store.getters
-								.userInfo) {
-								wxLogin()
-									.then((res) => miniappLogin(res))
-									.then((res) => {
-										if (!res) {
-											uni.showModal({
-												title: '温馨提示',
-												content: '登录后才可进行更多操作，请登录',
-												cancelText: '暂不登录',
-												confirmText: '立即登录',
-												cancelColor: '#333333',
-												confirmColor: '#0659EE',
-												success: function(res) {
-													uni.hideLoading();
+        return
+      }
+      this.isLoading = false
+      uni.navigateTo({
+        url: '../userInfo/userInfo'
+      })
+      // if (!uni.getStorageSync('shareUserInfo')) {
+      // 	uni.navigateTo({
+      // 		url: '/pagesPackage/center/page/nickAndPhoto/index'
+      // 	});
+      // 	return
+      // 	// uni.getUserProfile({
+      // 	// 	desc: '获取用户昵称和头像', // 声明获取用户个人信息后的用途，后续会展示在弹窗中，请谨慎填写
+      // 	// 	success: (res) => {
+      // 	// 		console.log(res)
+      // 	// 		this.setData({
+      // 	// 			wxUser: res.userInfo
+      // 	// 		});
+      // 	// 		uni.setStorageSync('shareUserInfo', res.userInfo)
+      // 	// 		uni.navigateTo({
+      // 	// 			url: '../userInfo/userInfo'
+      // 	// 		});
+      // 	// 	},
+      // 	// 	fail: (res) => {
+      // 	// 		console.log(res)
+      // 	// 	}
+      // 	// })
+      // } else {
+      // 	uni.navigateTo({
+      // 		url: '../userInfo/userInfo'
+      // 	});
+      // }
+    },
 
-													if (res.confirm) {
-														uni.navigateTo({
-															url: '/pages/authorization/authorization'
-														});
-													} else if (res.cancel) {
-														//
-													}
-												}
-											});
-											return false;
-										} else {
-											this.setData({
-												needLogin: true
-											});
-											return true;
-										}
-									});
-							} else {
-								return true;
-							}
-						}
-					});
-					return false;
-				}
+    /**
+     * 判断登录授权
+     */
+    handleUserAuth: function() {
+      if (!app.globalData.store.getters.mobile || !app.globalData.store.getters.userInfo) {
+        wxGetUserInfo().then(res => {
+          if (!res) {
+            this.setData({
+              authVisible: true
+            })
+            return false
+          } else {
+            if (!app.globalData.store.getters.mobile || !app.globalData.store.getters.userInfo) {
+              wxLogin()
+                .then(res => miniappLogin(res))
+                .then(res => {
+                  if (!res) {
+                    uni.showModal({
+                      title: '温馨提示',
+                      content: '登录后才可进行更多操作，请登录',
+                      cancelText: '暂不登录',
+                      confirmText: '立即登录',
+                      cancelColor: '#333333',
+                      confirmColor: '#0659EE',
+                      success: function(res) {
+                        uni.hideLoading()
 
-				return true;
-			},
+                        if (res.confirm) {
+                          uni.navigateTo({
+                            url: '/pages/authorization/authorization'
+                          })
+                        } else if (res.cancel) {
+                          //
+                        }
+                      }
+                    })
+                    return false
+                  } else {
+                    this.setData({
+                      needLogin: true
+                    })
+                    return true
+                  }
+                })
+            } else {
+              return true
+            }
+          }
+        })
+        return false
+      }
 
-			/**
-			 * 获取用户信息
-			 */
-			getUserInfo: function(e) {
-				if (e.detail.errMsg == 'getUserInfo:fail auth deny') {
-					uni.hideLoading();
-					this.closeAuthPopup();
-					console.log('用户拒绝授权');
-					return;
-				} //登录
+      return true
+    },
 
-				login().then(() => {
-					this.onShowClone3389({});
-					wxGetUserInfo().then(() => {
-						this.onShowClone3389({});
-					});
-					this.setData({
-						needLogin: true
-					});
-					this.closeAuthPopup(); // 数据埋点
+    /**
+     * 获取用户信息
+     */
+    getUserInfo: function(e) {
+      if (e.detail.errMsg == 'getUserInfo:fail auth deny') {
+        uni.hideLoading()
+        this.closeAuthPopup()
+        console.log('用户拒绝授权')
+        return
+      } //登录
 
-					let params = {
-						eventId: '00002'
-					};
-					setBuriedPoint(params);
-				});
-			},
+      login().then(() => {
+        this.onShowClone3389({})
+        wxGetUserInfo().then(() => {
+          this.onShowClone3389({})
+        })
+        this.setData({
+          needLogin: true
+        })
+        this.closeAuthPopup() // 数据埋点
 
-			/**
-			 * 关闭授权弹窗
-			 */
-			closeAuthPopup: function() {
-				this.setData({
-					authVisible: false
-				});
-			},
+        let params = {
+          eventId: '00002'
+        }
+        setBuriedPoint(params)
+      })
+    },
 
-			/**
-			 * 跳转到实名认证页面
-			 */
-			toRealName: function() {
-				uni.navigateTo({
-					url: '../realName/realName'
-				});
-			},
+    /**
+     * 关闭授权弹窗
+     */
+    closeAuthPopup: function() {
+      this.setData({
+        authVisible: false
+      })
+    },
 
-			/**
-			 * 完善 身份信息
-			 */
-			immediateConsum() {
-				//百度统计埋点
-				app.mtj.trackEvent('done_personal_data');
-				if (this.isRealName) {
-					uni.navigateTo({
-						url: '/pages/userInfo/userInfo'
-					});
-				} else {
-					this.toRealName()
-				}
-				
-			},
+    /**
+     * 跳转到实名认证页面
+     */
+    toRealName: function() {
+      uni.navigateTo({
+        url: '../realName/realName'
+      })
+    },
 
-			/**
-			 * 关闭完善 身份信息
-			 */
-			closeConsum() {
-				this.setData({
-					tipsShow: false
-				});
-				this.closed = true
-			},
+    /**
+     * 完善 身份信息
+     */
+    immediateConsum() {
+      //百度统计埋点
+      app.mtj.trackEvent('done_personal_data')
+      if (this.isRealName) {
+        uni.navigateTo({
+          url: '/pages/userInfo/userInfo'
+        })
+      } else {
+        this.toRealName()
+      }
+    },
 
-			touchmove() {
-				console.log('占位：函数 touchmove 未声明');
-			}
-		}
-	};
+    /**
+     * 关闭完善 身份信息
+     */
+    closeConsum() {
+      this.setData({
+        tipsShow: false
+      })
+      this.closed = true
+    },
+
+    touchmove() {
+      console.log('占位：函数 touchmove 未声明')
+    }
+  }
+}
 </script>
 <style lang="scss" scoped>
-	.qrcodePop {
-		position: relative;
-		padding-top: 60rpx;
-		padding-left: 30rpx;
-		padding-right: 30rpx;
-		border-radius: 20rpx;
-		text-align: center;
+.qrcodePop {
+  position: relative;
+  padding-top: 60rpx;
+  padding-left: 30rpx;
+  padding-right: 30rpx;
+  border-radius: 20rpx;
+  text-align: center;
 
-		.qrcode-area {
-			padding: 50rpx 134rpx;
-			background: linear-gradient(180deg, #FFFFFF 0%, #D2F0FE 100%);
-			border-radius: 16rpx;
-		}
+  .qrcode-area {
+    padding: 50rpx 134rpx;
+    background: linear-gradient(180deg, #ffffff 0%, #d2f0fe 100%);
+    border-radius: 16rpx;
+  }
 
-		.qrcodeText {
-			font-size: 32rpx;
-			padding-bottom: 24rpx;
-			font-weight: 500;
-		}
+  .qrcodeText {
+    font-size: 32rpx;
+    padding-bottom: 24rpx;
+    font-weight: 500;
+  }
 
-		.qrcodeClosePopup {
-			position: absolute;
-			right: 30rpx;
-			top: -10rpx;
-			font-size: 50rpx;
-			color: #ccc;
-		}
+  .qrcodeClosePopup {
+    position: absolute;
+    right: 30rpx;
+    top: -10rpx;
+    font-size: 50rpx;
+    color: #ccc;
+  }
 
-		.qrcode-image {
-			width: 400rpx;
-			height: 400rpx;
-		}
-	}
+  .qrcode-image {
+    width: 400rpx;
+    height: 400rpx;
+  }
+}
 
-	.qrcode-tips {
-		padding: 0 20rpx;
-		display: flex;
-		align-items: center;
-		justify-content: space-between;
+.qrcode-tips {
+  padding: 0 20rpx;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
 
-		.qrcode-tips-text {
-			font-size: 26rpx;
+  .qrcode-tips-text {
+    font-size: 26rpx;
 
-			.focus {
-				padding-left: 5rpx;
-				color: #397DFF;
-				text-decoration: underline;
-			}
-		}
-	}
+    .focus {
+      padding-left: 5rpx;
+      color: #397dff;
+      text-decoration: underline;
+    }
+  }
+}
 
-	/* pages/center/sheetTemplate.wxss */
-	.new-image {
-		position: absolute;
-		width: 52rpx !important;
-		height: 24rpx !important;
-		top: 10rpx;
-		right: 20rpx;
-	}
+/* pages/center/sheetTemplate.wxss */
+.new-image {
+  position: absolute;
+  width: 52rpx !important;
+  height: 24rpx !important;
+  top: 10rpx;
+  right: 20rpx;
+}
 
-	.avatar {
-		width: 110rpx;
-		height: 110rpx;
-		border-radius: 50%;
-	}
-	.tools-view {
-		position: relative;
-		top: -145rpx;
-		&.noReal {
-			top: -240rpx;
-		}
-	}
-	.header {
-		height: 551rpx;
-		width: 100%;
-		background: url('https://fscdn.zto.com/fs8/M01/EB/A9/CgRfYWOESoiAHfGyAArKlOPoV8o033.png') no-repeat center center;
-		background-size: 100% 551rpx;
-		.go-real-name {
-			padding:0 20rpx;
-			position: relative;
-			top: 326rpx;
-			.go-real-name-bkg {
-				height: 82rpx;
-				background: url('https://fscdn.zto.com/fs8/M01/73/30/CgRUnWOEZLKAPnJQAACMNCV_iOk881.png') no-repeat center center;
-				background-size: 100% 82rpx;
-				padding: 0 16rpx;
-				display: flex;
-				align-items: center;
-				justify-content: space-evenly;
-				.go-real-name-text {
-					font-size: 26rpx;
-					color: #FFFFFF;
-				}
-				.real-btn {
-					padding: 6rpx 12rpx;
-					background-color: #FFFFFF;
-					font-size: 22rpx;
-					font-weight: 400;
-					color: #0279FF;
-					border-radius: 24rpx;
-				}
-			}
-			
-		}
-	}
+.avatar {
+  width: 110rpx;
+  height: 110rpx;
+  border-radius: 50%;
+}
+.tools-view {
+  position: relative;
+  top: -145rpx;
+  &.noReal {
+    top: -240rpx;
+  }
+}
+.header {
+  height: 551rpx;
+  width: 100%;
+  background: url('https://fscdn.zto.com/fs8/M01/EB/A9/CgRfYWOESoiAHfGyAArKlOPoV8o033.png') no-repeat center center;
+  background-size: 100% 551rpx;
+  .go-real-name {
+    padding: 0 20rpx;
+    position: relative;
+    top: 326rpx;
+    .go-real-name-bkg {
+      height: 82rpx;
+      background: url('https://fscdn.zto.com/fs8/M01/73/30/CgRUnWOEZLKAPnJQAACMNCV_iOk881.png') no-repeat center center;
+      background-size: 100% 82rpx;
+      padding: 0 16rpx;
+      display: flex;
+      align-items: center;
+      justify-content: space-evenly;
+      .go-real-name-text {
+        font-size: 26rpx;
+        color: #ffffff;
+      }
+      .real-btn {
+        padding: 6rpx 12rpx;
+        background-color: #ffffff;
+        font-size: 22rpx;
+        font-weight: 400;
+        color: #0279ff;
+        border-radius: 24rpx;
+      }
+    }
+  }
+}
 
-	.headerBottom {
-		margin-bottom: 68rpx;
-	}
+.headerBottom {
+  margin-bottom: 68rpx;
+}
 
-	.popup {
-		background: rgba(0, 0, 0, 0) !important;
-	}
+.popup {
+  background: rgba(0, 0, 0, 0) !important;
+}
 
-	.authPrinterTotol {
-		width: 100%;
-		/* margin: 0 auto 10px; */
-		background-color: #fff;
-		position: relative;
-		padding-top: 80rpx;
-		text-align: center;
-		overflow: hidden;
-	}
+.authPrinterTotol {
+  width: 100%;
+  /* margin: 0 auto 10px; */
+  background-color: #fff;
+  position: relative;
+  padding-top: 80rpx;
+  text-align: center;
+  overflow: hidden;
+}
 
-	.closePopup {
-		position: absolute;
-		right: 20rpx;
-		top: 20rpx;
-		font-size: 60rpx;
-		padding: 0 25rpx;
-		color: #ccc;
-	}
+.closePopup {
+  position: absolute;
+  right: 20rpx;
+  top: 20rpx;
+  font-size: 60rpx;
+  padding: 0 25rpx;
+  color: #ccc;
+}
 
-	.authText {
-		font-size: 36rpx;
-		color: #333;
-		margin: 30rpx 0;
-	}
+.authText {
+  font-size: 36rpx;
+  color: #333;
+  margin: 30rpx 0;
+}
 
-	.authWxLogin {
-		width: 630rpx;
-		height: 88rpx;
-		line-height: 88rpx;
-		display: flex;
-		justify-content: center;
-		align-items: center;
-		font-size: 32rpx;
-		background: #00bd64;
-		color: #fff;
-		margin: 50rpx auto 80rpx;
-	}
+.authWxLogin {
+  width: 630rpx;
+  height: 88rpx;
+  line-height: 88rpx;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 32rpx;
+  background: #00bd64;
+  color: #fff;
+  margin: 50rpx auto 80rpx;
+}
 
-	.wxIco {
-		width: 45rpx;
-		height: 45rpx;
-		margin-right: 20rpx;
-	}
+.wxIco {
+  width: 45rpx;
+  height: 45rpx;
+  margin-right: 20rpx;
+}
 
-	.my-bg {
-		width: 100%;
-		height: 552rpx;
-	}
+.my-bg {
+  width: 100%;
+  height: 552rpx;
+}
 
-	.user-info {
-		position: absolute;
-		display: flex;
-		align-items: center;
-		justify-content: space-between;
-		color: #fff;
-		top: 180rpx;
-		width: 100%;
-		.name-phone-setting {
-			display: flex;
-			align-items: center;
-			padding-left: 30rpx;
-			.is-real {
-				padding-left: 20rpx;
-				width: 116rpx;
-				height: 46rpx;
-			}
-		}
+.user-info {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: #fff;
+  top: 180rpx;
+  width: 100%;
+  .name-phone-setting {
+    display: flex;
+    align-items: center;
+    padding-left: 30rpx;
+    .is-real {
+      padding-left: 20rpx;
+      width: 116rpx;
+      height: 46rpx;
+    }
+  }
 
-		.setting-image {
-			width: 48rpx;
-			height: 48rpx;
-			padding-right: 38rpx;
-			padding-top: 10rpx;
-		}
-	}
-	.avatar-area {
-		width: 110rpx;
-		height: 110rpx;
-		border-radius: 50%;
-		margin: 0 30rpx 0 0;
-		background-color: #E6F1FE;
-		border: 4rpx solid #FFFFFF;
-		display: flex;
-		align-items: center;
-		justify-content: center;
-	}
-	.avatar-null {
-		width: 58rpx;
-		height: 68rpx;
-	}
-	.avatar {
-		width: 110rpx;
-		height: 110rpx;
-		overflow: hidden;
-		border-radius: 50%;
-		
-	}
+  .setting-image {
+    width: 48rpx;
+    height: 48rpx;
+    padding-right: 38rpx;
+    padding-top: 10rpx;
+  }
+}
+.avatar-area {
+  width: 110rpx;
+  height: 110rpx;
+  border-radius: 50%;
+  margin: 0 30rpx 0 0;
+  background-color: #e6f1fe;
+  border: 4rpx solid #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.avatar-null {
+  width: 58rpx;
+  height: 68rpx;
+}
+.avatar {
+  width: 110rpx;
+  height: 110rpx;
+  overflow: hidden;
+  border-radius: 50%;
+}
 
-	.name-phone {
-	}
+.name-phone {
+}
 
-	.name {
-		font-size: 42rpx;
-		font-weight: bold;
-		display: flex;
-		align-items: center;
-		color: #01112E;
-	}
-	.needLogin {
-		margin-top: 10rpx;
-		font-size: 42rpx;
-		display: flex;
-		align-items: center;
-		font-weight: bold;
-		color: #01112E;
-		
-	}
-	.phone {
-		margin-top: 10rpx;
-		font-size: 28rpx;
-		display: flex;
-		align-items: center;
-		color: #666666;
-	}
+.name {
+  font-size: 42rpx;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  color: #01112e;
+}
+.needLogin {
+  margin-top: 10rpx;
+  font-size: 42rpx;
+  display: flex;
+  align-items: center;
+  font-weight: bold;
+  color: #01112e;
+}
+.phone {
+  margin-top: 10rpx;
+  font-size: 28rpx;
+  display: flex;
+  align-items: center;
+  color: #666666;
+}
 
-	.edit {
-		width: 25rpx;
-		height: 25rpx;
-		margin-right: 11rpx;
-	}
+.edit {
+  width: 25rpx;
+  height: 25rpx;
+  margin-right: 11rpx;
+}
 
-	.realName {
-		display: inline-block;
-		text-align: center;
-		font-size: 22rpx;
-		color: white;
-		margin-left: 24rpx;
-		width: 84rpx;
-		height: 32rpx;
-		border-radius: 4rpx;
-	}
+.realName {
+  display: inline-block;
+  text-align: center;
+  font-size: 22rpx;
+  color: white;
+  margin-left: 24rpx;
+  width: 84rpx;
+  height: 32rpx;
+  border-radius: 4rpx;
+}
 
-	.hasRealName {
-		background: linear-gradient(90deg, #3c7eff 0%, #2f75ff 100%);
-	}
+.hasRealName {
+  background: linear-gradient(90deg, #3c7eff 0%, #2f75ff 100%);
+}
 
-	.needRealName {
-		background: linear-gradient(90deg, #ff6d6d 0%, #ff9595 100%);
-	}
+.needRealName {
+  background: linear-gradient(90deg, #ff6d6d 0%, #ff9595 100%);
+}
 
-	.consummateMes {
-		box-sizing: border-box;
-		position: absolute;
-		bottom: -48rpx;
-		left: 20rpx;
-		right: 20rpx;
-		height: 96rpx;
-		background-color: #fff;
-		border-radius: 8rpx;
-		display: flex;
-		justify-content: space-between;
-		align-items: center;
-		padding-right: 24rpx;
-		box-shadow: 0px 0px 8px 0px rgba(0, 0, 0, 0.08);
-	}
+.consummateMes {
+  box-sizing: border-box;
+  position: absolute;
+  bottom: -48rpx;
+  left: 20rpx;
+  right: 20rpx;
+  height: 96rpx;
+  background-color: #fff;
+  border-radius: 8rpx;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-right: 24rpx;
+  box-shadow: 0px 0px 8px 0px rgba(0, 0, 0, 0.08);
+}
 
-	.consumBtn {
-		flex: 0 0 auto;
-		width: 128rpx;
-		height: 44rpx;
-		line-height: 44rpx;
-		background: linear-gradient(146deg, rgba(60, 126, 255, 1) 0%, rgba(47, 117, 255, 1) 100%);
-		border-radius: 22rpx;
-		text-align: center;
-		font-size: 22rpx;
-		color: #fff;
-		padding: 0;
-		border: none;
-	}
+.consumBtn {
+  flex: 0 0 auto;
+  width: 128rpx;
+  height: 44rpx;
+  line-height: 44rpx;
+  background: linear-gradient(146deg, rgba(60, 126, 255, 1) 0%, rgba(47, 117, 255, 1) 100%);
+  border-radius: 22rpx;
+  text-align: center;
+  font-size: 22rpx;
+  color: #fff;
+  padding: 0;
+  border: none;
+}
 
-	.advancedTools {
-		background: #fff;
-		margin: 20rpx;
-		padding-bottom: 8rpx;
-		border-radius: 24rpx;
-	}
+.advancedTools {
+  background: #fff;
+  margin: 20rpx;
+  padding-bottom: 8rpx;
+  border-radius: 24rpx;
+}
 
-	.title {
-		display: flex;
-		align-items: center;
-		padding: 28rpx 30rpx 30rpx 30rpx;
-		color: #01112E;
-		font-size: 32rpx;
-		font-weight: 600;
-	}
+.title {
+  display: flex;
+  align-items: center;
+  padding: 28rpx 30rpx 30rpx 30rpx;
+  color: #01112e;
+  font-size: 32rpx;
+  font-weight: 600;
+}
 
-	.sub-menu {
-		background: #fff;
-		color: #333333;
-		font-size: 24rpx;
-		display: flex;
-		justify-content: flex-start;
-		align-items: center;
-		flex-wrap: wrap;
-		border-radius: 24rpx;
-	}
+.sub-menu {
+  background: #fff;
+  color: #333333;
+  font-size: 24rpx;
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  flex-wrap: wrap;
+  border-radius: 24rpx;
+}
 
-	.sub-menu-item {
-		position: relative;
-		text-align: center;
-		width: 25%;
-		padding-bottom: 20rpx;
-	}
+.sub-menu-item {
+  position: relative;
+  text-align: center;
+  width: 25%;
+  padding-bottom: 20rpx;
+}
 
-	.sub-menu-item image {
-		width: 64rpx;
-		height: 64rpx;
-		display: block;
-		margin: 0 auto;
-		padding-bottom: 12rpx;
-	}
+.sub-menu-item image {
+  width: 64rpx;
+  height: 64rpx;
+  display: block;
+  margin: 0 auto;
+  padding-bottom: 12rpx;
+}
 </style>

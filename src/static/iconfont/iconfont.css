@@ -1,0 +1,26 @@
+@font-face {
+  font-family: "iconfont"; /* Project id 3800678 */
+  src:
+       url('data:application/x-font-woff2;charset=utf-8;base64,d09GMgABAAAAAAPQAAsAAAAACBgAAAOCAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAHFQGYACDFAqDVIMYATYCJAMQCwoABCAFhGcHPRsNB8gekiQlAgUUUKCACEw4Hr7W0Pd39y6MisHGJR6hVWWhqlpJpDQZ36kix0ZkUqcpdQrALiIYJHOSc1Rg575Tsj0gjUC8Ec/dHiL44tI4jUqjYF0LANTSPHhg8QAFqPRG+PP+7r8MrzrI3bhFoNmKcnZb9a29wOMBhQ0ghJ5eH0SV8UDgKODEGZWKytAo1NCZRbwGFemJ3SMAvPJ+Pv6D7HAiqTJ9nZ1bdSy49q302xCh/dfI34BTJ+DeCRUyFmZmjpvVzjNEkFxAaC7aTG8JUCtC+lX2bej/f3oXeEZmnGpEavXPi5pe3go2sCLvlcjikvhVJixSDWHxzu9UQCNqvMcHOmHUaiHJo9HeIX6Bc4jbYtls9WORzdio+UOWsckWyMGVt1hmdMfuu+qeth8O2a5zSV9eZV4D2uFrg2IbePt6naX6/JtB65v005aMM29tr9NOaaknX0lWP7+NG0F65O+/6ZCr+7PAwC07dMTj4y5uEdM/vp6ru/ZItD99ciMn/+bDAetxywmA/vVrSnY0xqdGnr5ywaVEC966bfMW5PPIB7lSH791Gw+L8OkgO68/tBY9kaAvXzX5oZwqF0Pn7/DGjsSauKrq+JqE3SaP8EJefJWOxvDfhk78Nn8879RT9fGJsSwloJ18ah4J7Ced72zMXbGfd5abeh2cKfqb1TpTC99tvvNt8zHrk6Pta5LWx8xH70+K0aIT9jSl+G6L3+Y7VzRZWEQVzse2MQen9X0KAiYA1/kqUeENiCMKACA/JF7o3/jKhRATnqVrTq4F/Pzz4QsOXBfQrkSjBFj4+lQXQMSihCilSGqJf4kx2wiQ0IxSeWPV0O1dH+4eILKHRk6EIWkwAlmjMVTBzUGlxRrUGm1Cs3l181v0MCFEacKUdQhCp2OQtPsMWae7qIJ7C5V+36HW6S80Owr31VpMBVOjQgpDlqTnSIExGpCpwV6z3ZCbkik1L9YPVbOAI2RWemY60wANUO1ijHmay8YYkUg1KmQ9sx+UZSNpUo0iZHA6j7GpOCMDFX0lnTEqoIYKomAQi0SbQxIwjAyQg4yTv68bxJkio6hAVL9dZaYEpHlSlnSZAFSD0gCqOZN1zKZxsmEYQkJUlFaQ6jk7JMtJI5KpuJsIYmDp+BZxk2IZBhKCKtPHVyuXtwGa6ReVSJGjRKW+PUUZaIGQ4JyeMZrmAAAAAA==') format('woff2'),
+       url('//at.alicdn.com/t/c/font_3800678_n1ifg9jgndl.ttf?t=1675047012411') format('truetype');
+}
+
+.iconfont {
+  font-family: "iconfont" !important;
+  font-size: 16px;
+  font-style: normal;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.icon-guanbi:before {
+  content: "\e659";
+}
+
+.icon-key:before {
+  content: "\e63c";
+}
+
+.icon-copy:before {
+  content: "\e63d";
+}

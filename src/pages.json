@@ -281,6 +281,14 @@
       "style": {
         "navigationBarTitleText": "扫码登录"
       }
+    },
+    {
+      "path": "pages/customerBusinessCard/businessCard",
+      "style": {
+        "navigationBarTitleText": "客户名片信息",
+        "navigationBarBackgroundColor": "#1966FF",
+        "enablePullDownRefresh": false
+      }
     }
   ],
   "tabBar": {
@@ -869,6 +877,15 @@
           "style": {
             "navigationBarTitleText": "连接帮助",
             "enablePullDownRefresh": false
+          }
+        },
+        {
+          "path": "customerBusinessCard/checkLinkCode/checkLinkCode",
+          "style": {
+            "navigationBarTitleText": "中通快递管家",
+            "enablePullDownRefresh": false,
+            "navigationBarBackgroundColor": "#1966FF",
+            "navigationBarTextStyle": "white"
           }
         }
       ]
