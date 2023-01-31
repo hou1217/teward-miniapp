@@ -209,7 +209,7 @@ export default {
         font-weight: bold;
         color: #333333;
       }
-       .zto-left-tips {
+      .zto-left-tips {
         position: relative;
         .tool-tips {
           position: absolute;
