@@ -10,6 +10,7 @@
         :siteInfoCO="siteInfoCO"
         :shortLinkCode="shortLinkCode"
         :crmGrantMobile="crmGrantMobile"
+        @reloadPage="queryLinkStateAndCrmGrant"
       />
       <CheckError v-if="showStatus === 30" :errorMessage="errorMessage" />
     </view>
