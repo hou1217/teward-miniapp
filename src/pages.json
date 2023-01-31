@@ -289,6 +289,13 @@
         "navigationBarBackgroundColor": "#1966FF",
         "enablePullDownRefresh": false
       }
+    },
+    {
+      "path": "pages/customerBusinessCard/leaflet",
+      "style": {
+        "navigationBarTitleText": "中通快递管家",
+        "enablePullDownRefresh": false
+      }
     }
   ],
   "tabBar": {
