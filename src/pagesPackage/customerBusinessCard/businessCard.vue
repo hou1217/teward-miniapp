@@ -120,6 +120,7 @@ export default {
     }
   },
   onLoad(options = {}) {
+    app.globalData.zcatTrack('客户名片信息', '浏览')
     this.shortLinkCode = options.shortLinkCode || ''
     this.queryCrmCustomerCard()
   },
@@ -137,6 +138,7 @@ export default {
       this.$refs.popup.close()
     },
     onQueryCrmCustomerSecret() {
+      app.globalData.zcatTrack('客户名片信息', '点击-客户编码-查看密钥')
       queryCrmCustomerSecretApi(this.shortLinkCode).then(res => {
         if (res.status) {
           const result = res.result
@@ -151,6 +153,7 @@ export default {
       })
     },
     onQueryOfflineSheetSecretApi(companyId) {
+      app.globalData.zcatTrack('客户名片信息', '点击-面单-查看密钥')
       queryOfflineSheetSecretApi({ shortLinkCode: this.shortLinkCode, companyId }).then(res => {
         if (res.status) {
           const result = res.result
@@ -165,11 +168,13 @@ export default {
       })
     },
     toLeaflet() {
+      app.globalData.zcatTrack('客户名片信息', '点击-快递管家入口')
       uni.navigateTo({
         url: `./leaflet?shortLinkCode=${this.shortLinkCode}&crmCustomerCode=${this.customerInfo.crmCustomerCode}`
       })
     },
     toOpenPlatform() {
+      app.globalData.zcatTrack('客户名片信息', '点击-开放平台入口')
       queryCrmCustomerSecretApi(this.shortLinkCode).then(res => {
         if (res.status) {
           const result = res.result
@@ -188,6 +193,7 @@ export default {
       })
     },
     toAd(url) {
+      app.globalData.zcatTrack('客户名片信息', '点击-运营位')
       uni.navigateTo({
         url: `/pages/index/page/h5view/h5view?url=${encodeURIComponent(url)}`
       })

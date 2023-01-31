@@ -8,6 +8,7 @@
 </template>
 
 <script>
+const app = getApp()
 export default {
   name: 'leaflet',
   data() {
@@ -17,11 +18,13 @@ export default {
     }
   },
   onLoad(options = {}) {
+    app.globalData.zcatTrack('客户名片信息-快递管家宣传页面', '浏览')
     this.shortLinkCode = options.shortLinkCode || ''
     this.crmCustomerCode = options.crmCustomerCode || ''
   },
   methods: {
     toEFace() {
+      app.globalData.zcatTrack('客户名片信息-快递管家宣传页面', '立即使用')
       uni.navigateTo({
         url: `/pagesPackage/center/page/eFace/eFace?shortLinkCode=${this.shortLinkCode}&crmCustomerCode=${this.crmCustomerCode}`
       })
