@@ -64,3 +64,12 @@ export const sendCrmGrantSmsApi = ({ shortLinkCode = '', code = '', type = 9, pi
 export const addCrmGrantPhoneApi = ({ shortLinkCode = '', authCode = '' } = {}) => {
   return invokeAuthenticate(`${baseUrl}/addCrmGrantPhone`, { data: { shortLinkCode, authCode } }, '1')
 }
+
+/**
+ * 图形验证码接获取
+ * @param type 9
+ * @returns {Promise<unknown>}
+ */
+export const getGraphicCodeApi = ({ type = 9 } = {}) => {
+  return invokeAuthenticate(`${baseUrl}/getGraphicCode`, { data: { type } }, '1')
+}
