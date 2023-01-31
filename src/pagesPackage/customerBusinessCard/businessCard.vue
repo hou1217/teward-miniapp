@@ -166,7 +166,7 @@ export default {
     },
     toLeaflet() {
       uni.navigateTo({
-        url: `/pages/customerBusinessCard/leaflet?shortLinkCode=${this.shortLinkCode}&crmCustomerCode=${this.customerInfo.crmCustomerCode}`
+        url: `./leaflet?shortLinkCode=${this.shortLinkCode}&crmCustomerCode=${this.customerInfo.crmCustomerCode}`
       })
     },
     toOpenPlatform() {

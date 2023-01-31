@@ -281,21 +281,6 @@
       "style": {
         "navigationBarTitleText": "扫码登录"
       }
-    },
-    {
-      "path": "pages/customerBusinessCard/businessCard",
-      "style": {
-        "navigationBarTitleText": "客户名片信息",
-        "navigationBarBackgroundColor": "#1966FF",
-        "enablePullDownRefresh": false
-      }
-    },
-    {
-      "path": "pages/customerBusinessCard/leaflet",
-      "style": {
-        "navigationBarTitleText": "中通快递管家",
-        "enablePullDownRefresh": false
-      }
     }
   ],
   "tabBar": {
@@ -893,6 +878,21 @@
             "enablePullDownRefresh": false,
             "navigationBarBackgroundColor": "#1966FF",
             "navigationBarTextStyle": "white"
+          }
+        },
+        {
+          "path": "customerBusinessCard/businessCard",
+          "style": {
+            "navigationBarTitleText": "客户名片信息",
+            "navigationBarBackgroundColor": "#1966FF",
+            "enablePullDownRefresh": false
+          }
+        },
+        {
+          "path": "customerBusinessCard/leaflet",
+          "style": {
+            "navigationBarTitleText": "中通快递管家",
+            "enablePullDownRefresh": false
           }
         }
       ]

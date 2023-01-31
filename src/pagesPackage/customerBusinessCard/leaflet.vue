@@ -23,7 +23,7 @@ export default {
   methods: {
     toEFace() {
       uni.navigateTo({
-        url: `/pagesPackage/center/eFace/eFace?shortLinkCode=${this.shortLinkCode}&crmCustomerCode=${this.crmCustomerCode}`
+        url: `/pagesPackage/center/page/eFace/eFace?shortLinkCode=${this.shortLinkCode}&crmCustomerCode=${this.crmCustomerCode}`
       })
     }
   }
