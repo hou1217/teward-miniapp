@@ -10,7 +10,7 @@
         :siteInfoCO="siteInfoCO"
         :shortLinkCode="shortLinkCode"
         :crmGrantMobile="crmGrantMobile"
-        @reloadPage="queryLinkStateAndCrmGrant"
+        @reloadPage="reloadPage"
       />
       <CheckError v-if="showStatus === 30" :errorMessage="errorMessage" />
     </view>
@@ -44,6 +44,8 @@ export default {
     if (options?.shortLinkCode) this.shortLinkCode = decodeURIComponent(options.shortLinkCode)
     if (this.handleUserAuth()) {
       this.queryLinkStateAndCrmGrant()
+      const phone = app.globalData.store.getters.mobile
+      this.$zcat.trackEvent('客户编码落地页', '短链', phone)
     } else {
       this.alertToLogin()
     }
@@ -127,6 +129,10 @@ export default {
           }
         }
       })
+    },
+    reloadPage() {
+      this.showStatus = 20
+      this.queryLinkStateAndCrmGrant()
     }
   }
 }

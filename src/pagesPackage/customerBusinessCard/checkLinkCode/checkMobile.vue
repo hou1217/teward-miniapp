@@ -162,8 +162,8 @@ export default {
           icon: 'none',
           mask: true
         })
+        this.onChangeCodeImage()
       }
-      this.$emit('reloadPage')
     },
     onShowAccountToolTips() {
       this.isAccountTooltips = true
