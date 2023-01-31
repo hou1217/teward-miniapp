@@ -1,17 +1,20 @@
 <template>
   <view class="business-card-wrap">
     <view class="top-wrap">
-      <view class="top-left">
-        <text
-          ><text class="white">{{ customerInfo.crmCustomerName }}</text
-          >的客户编码</text
-        >
-        <view class="mt-8">
+      <view v-if="customerInfo.crmCustomerName || customerInfo.crmCustomerCode" class="top-left">
+        <view class="name">
+          <view class="white">{{ customerInfo.crmCustomerName }}</view>的客户编码
+        </view>
+        <view class="code">
           <text class="white">{{ customerInfo.crmCustomerCode }}</text>
           <i class="iconfont icon-copy copy-icon" @click="() => copyValue(customerInfo.crmCustomerCode)"></i>
         </view>
       </view>
-      <view class="top-right" @click="onQueryCrmCustomerSecret">
+      <view
+        v-if="customerInfo.crmCustomerName || customerInfo.crmCustomerCode"
+        class="top-right"
+        @click="onQueryCrmCustomerSecret"
+      >
         <i class="iconfont icon-key"></i>
         <text>查看密钥</text>
       </view>
@@ -31,7 +34,7 @@
             </view>
           </view>
           <view
-            v-if="item.eOrderType === 0 || item.eOrderType === '0'"
+            v-if="item.eOrderType === 1 || item.eOrderType === '1'"
             class="cell-right"
             @click="onQueryOfflineSheetSecretApi(item.companyId)"
           >
@@ -49,14 +52,14 @@
         中通官方商家服务解决方案
       </view>
       <view class="link-wrap">
-        <view class="cell" @click="() => toEFace()">
+        <view class="cell" @click="() => toLeaflet()">
           <view class="mark">商家免费</view>
           <view class="title">中通快递管家</view>
           <view class="desc">为商家提供打单、售后、对账等一站式物流综合服务</view>
           <view class="btn">立即使用 ></view>
         </view>
         <view class="cell" @click="() => toOpenPlatform()">
-          <view class="mark">自主对接</view>
+          <view class="mark">软件对接</view>
           <view class="title">中通开放平台</view>
           <view class="desc">供开发者/服务商系统用户与中通进行业务对接</view>
           <view class="btn">立即使用 ></view>
@@ -91,13 +94,17 @@ import {
   queryOfflineSheetSecretApi
 } from '@/api/customerBusinessCard/index.js'
 
+const app = getApp()
+
 export default {
   name: 'businessCard',
   data() {
     return {
+      shortLinkCode: '', // 短链code, 依赖外部传入
       customerInfo: {
         crmCustomerName: '',
-        crmCustomerCode: ''
+        crmCustomerCode: '',
+        crmGrantMobile: ''
       },
       sheetInfo: {
         pageNo: 1,
@@ -112,12 +119,9 @@ export default {
       }
     }
   },
-  computed: {
-    shortLinkCode() {
-      return (this.$route.query || {}).shortLinkCode || ''
-    }
-  },
-  mounted() {
+  onLoad(options = {}) {
+    app.globalData.zcatTrack('客户名片信息', '浏览')
+    this.shortLinkCode = options.shortLinkCode || ''
     this.queryCrmCustomerCard()
   },
   methods: {
@@ -134,6 +138,7 @@ export default {
       this.$refs.popup.close()
     },
     onQueryCrmCustomerSecret() {
+      app.globalData.zcatTrack('客户名片信息', '点击-客户编码-查看密钥')
       queryCrmCustomerSecretApi(this.shortLinkCode).then(res => {
         if (res.status) {
           const result = res.result
@@ -148,6 +153,7 @@ export default {
       })
     },
     onQueryOfflineSheetSecretApi(companyId) {
+      app.globalData.zcatTrack('客户名片信息', '点击-面单-查看密钥')
       queryOfflineSheetSecretApi({ shortLinkCode: this.shortLinkCode, companyId }).then(res => {
         if (res.status) {
           const result = res.result
@@ -161,18 +167,33 @@ export default {
         }
       })
     },
-    toEFace() {
+    toLeaflet() {
+      app.globalData.zcatTrack('客户名片信息', '点击-快递管家入口')
       uni.navigateTo({
-        url: `/pagesPackage/center/eFace/eFace?shortLinkCode=${this.shortLinkCode}&crmCustomerCode=${this.customerInfo.crmCustomerCode}`
+        url: `./leaflet?shortLinkCode=${this.shortLinkCode}&crmCustomerCode=${this.customerInfo.crmCustomerCode}`
       })
     },
     toOpenPlatform() {
-      const url = 'https://www.baidu.com'
-      uni.navigateTo({
-        url: `/pages/index/page/h5view/h5view?url=${encodeURIComponent(url)}`
+      app.globalData.zcatTrack('客户名片信息', '点击-开放平台入口')
+      queryCrmCustomerSecretApi(this.shortLinkCode).then(res => {
+        if (res.status) {
+          const result = res.result
+          const url = `https://open-h5.zt-express.com?customerCode=${this.customerInfo.crmCustomerCode}&customerMobile=${this.customerInfo.crmGrantMobile}&wxMobile=${app.globalData.store.getters.mobile}&customerSecret=${result}`
+          console.log('open url: ', url)
+          uni.navigateTo({
+            url: `/pages/index/page/h5view/h5view?url=${encodeURIComponent(url)}`
+          })
+        } else {
+          uni.showToast({
+            title: res.message,
+            icon: 'none',
+            mask: true
+          })
+        }
       })
     },
     toAd(url) {
+      app.globalData.zcatTrack('客户名片信息', '点击-运营位')
       uni.navigateTo({
         url: `/pages/index/page/h5view/h5view?url=${encodeURIComponent(url)}`
       })
@@ -189,6 +210,8 @@ export default {
           } else {
             this.customerInfo.crmCustomerName = result.crmCustomerName
             this.customerInfo.crmCustomerCode = result.crmCustomerCode
+            this.customerInfo.crmGrantMobile = result.crmGrantMobile
+
             this.sheetInfo.total = result.sheetTotal
             this.sheetInfo.list = result.sheetCoList
             this.adUrl = result.bannerCo
@@ -223,24 +246,40 @@ export default {
       flex-grow: 1;
       display: flex;
       flex-direction: column;
-      text {
+      width: calc(100% - 188px);
+
+      .name,
+      .code {
+        display: flex;
+        width: 100%;
         color: rgba(255, 255, 255, 0.7);
-        &.white {
+        .white {
           color: #fff;
           margin-right: 10rpx;
+          overflow: hidden;
+          text-overflow: ellipsis;
+          white-space: nowrap;
         }
       }
-      .mt-8 {
+      .name {
+        .white {
+          max-width: calc(100% - 220rpx);
+        }
+      }
+      .code {
         margin-top: 8rpx;
         display: flex;
         align-items: center;
-      }
+        .white {
+          max-width: calc(100% - 46rpx);
+        }
 
-      .copy-icon {
-        width: 28rpx;
-        height: 28rpx;
-        margin-left: 8rpx;
-        color: #fff;
+        .copy-icon {
+          width: 28rpx;
+          height: 28rpx;
+          margin-left: 8rpx;
+          color: #fff;
+        }
       }
     }
     .top-right {
@@ -288,6 +327,7 @@ export default {
         align-items: center;
         .cell-left {
           flex-grow: 1;
+          width: calc(100% - 188rpx);
           .cell-left-top {
             display: flex;
             align-items: center;
@@ -296,6 +336,12 @@ export default {
               width: 40rpx;
               height: 40rpx;
               margin-right: 16rpx;
+            }
+            text {
+              max-width: calc(100% - 100rpx);
+              overflow: hidden;
+              text-overflow: ellipsis;
+              white-space: nowrap;
             }
             .copy-icon {
               width: 28rpx;
@@ -453,6 +499,7 @@ export default {
       color: #666666;
       font-size: 28rpx;
       line-height: 40rpx;
+      display: flex;
       text {
         margin-left: 12rpx;
       }
