@@ -61,7 +61,7 @@ export default {
       })
       if (status) {
         uni.navigateTo({
-          url: `/pages/customerBusinessCard/businessCard?shortLinkCode=${encodeURIComponent(this.shortLinkCode)}`
+          url: `/pagesPackage/customerBusinessCard/businessCard?shortLinkCode=${encodeURIComponent(this.shortLinkCode)}`
         })
       } else {
         let errorMsg = message

@@ -31,7 +31,7 @@ export const queryCrmCustomerSecretApi = (shortLinkCode = '') => {
  * @returns {Promise<unknown>}
  */
 export const queryOfflineSheetSecretApi = ({ shortLinkCode = '', companyId = '' } = {}) => {
-  return invokeAuthenticate(`${baseUrl}/queryOfflineSheetSecret`, { data: { shortLinkCode } }, '1')
+  return invokeAuthenticate(`${baseUrl}/queryOfflineSheetSecret`, { data: { shortLinkCode, companyId } }, '1')
 }
 
 /**
