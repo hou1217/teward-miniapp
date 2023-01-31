@@ -59,7 +59,7 @@
           <view class="btn">立即使用 ></view>
         </view>
         <view class="cell" @click="() => toOpenPlatform()">
-          <view class="mark">自主对接</view>
+          <view class="mark">软件对接</view>
           <view class="title">中通开放平台</view>
           <view class="desc">供开发者/服务商系统用户与中通进行业务对接</view>
           <view class="btn">立即使用 ></view>
