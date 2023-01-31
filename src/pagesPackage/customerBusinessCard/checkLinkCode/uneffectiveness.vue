@@ -7,14 +7,30 @@
     />
     <view class="codetitle">授权已过期</view>
     <view class="codetdetail">该授权已过期，请联系“中通湖南网点” 重新获取新的链接</view>
-    <view class="codebtn">联系网点</view>
+    <view v-if="siteInfoCO.contactNumber" class="codebtn" @tap="onPhoneCall">联系网点</view>
   </view>
 </template>
 <script>
 export default {
+  props: {
+    siteInfoCO: {
+      type: Object,
+      default: () => {
+        return {}
+      }
+    }
+  },
   data() {
     return {
       status: 10
+    }
+  },
+  methods: {
+    onPhoneCall() {
+      const phoneNumber = this.siteInfoCO?.contactNumber
+      uni.makePhoneCall({
+        phoneNumber
+      })
     }
   }
 }

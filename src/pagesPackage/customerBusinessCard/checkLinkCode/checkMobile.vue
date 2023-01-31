@@ -1,6 +1,6 @@
 <template>
   <view class="formwrap">
-    <view class="formtitle">中通{xx}网点为您分享了一个客户名片</view>
+    <view class="formtitle">中通{{ siteInfoCO.siteName }}网点为您分享了一个客户名片</view>
     <view class="formdetail"
       >由于您当前登录的手机号和预留的手机号不一致，为了您的账号与资产安全，请先进行安全校验， 方可查看详细信息！</view
     >
@@ -9,7 +9,7 @@
         <text>手机号</text>
       </view>
       <view class="input">
-        <text>182*****7890</text>
+        <text>{{ crmGrantMobile }}</text>
       </view>
     </view>
     <view class="inputwrap">
@@ -18,9 +18,9 @@
       </view>
       <view class="input">
         <view class="inputinner">
-          <input type="text" placeholder="请输入" />
+          <input v-model="imageCode" type="text" placeholder="请输入" />
         </view>
-        <image :src="codeImage" class="codeImage" @tap="changeCodeImage" />
+        <image :src="codeImage" class="codeImage" @tap="onChangeCodeImage" />
       </view>
     </view>
     <view class="inputwrap">
@@ -29,39 +29,118 @@
       </view>
       <view class="input">
         <view class="inputinner">
-          <input type="text" placeholder="请输入" />
+          <input v-model="authCode" type="text" placeholder="请输入" />
         </view>
-        <text class="mobilecheckcode">获取验证码</text>
+        <text v-if="time === 60" class="mobilecheckcode" @tap="onGetMobileCode">获取验证码</text>
+        <text v-else class="mobilecheckcode">{{ time }}s</text>
       </view>
     </view>
-    <view class="submitbtn">提交</view>
+    <view class="submitbtn" @tap="onSubmit">提交</view>
   </view>
 </template>
 <script>
 import { getGraphicVerificationCodeCommonApi } from '@/utils/service'
+import { sendCrmGrantSmsApi, addCrmGrantPhoneApi } from '@/api/customerBusinessCard/index.js'
 
 export default {
+  props: {
+    crmGrantMobile: {
+      type: String,
+      default: ''
+    },
+    shortLinkCode: {
+      type: String,
+      default: ''
+    },
+    siteInfoCO: {
+      type: Object,
+      default: () => {
+        return {}
+      }
+    }
+  },
   data() {
     return {
       codeImage: undefined,
-      captchaCodeId: undefined
+      picId: undefined,
+      imageCode: undefined,
+      time: 60,
+      timer: null,
+      authCode: undefined
     }
   },
   mounted() {
-    this.changeCodeImage()
+    this.onChangeCodeImage()
   },
   methods: {
     // 点击更换图片验证码图片
-    async changeCodeImage() {
-      const imagesInfo = await getGraphicVerificationCodeCommonApi({ type: 9 })
-      const { status, result, message } = imagesInfo
-      console.log('result', imagesInfo)
-      console.log('status', status)
-      console.log('result', result)
+    async onChangeCodeImage() {
+      const { status, result, message } = await getGraphicVerificationCodeCommonApi({ type: 9 })
       if (status) {
         this.codeImage = result.image
-        console.log('result.image', result.image)
-        this.captchaCodeId = result.id
+        this.picId = result.picId
+      } else {
+        uni.showToast({
+          title: message,
+          icon: 'none',
+          mask: true
+        })
+      }
+    },
+    async onGetMobileCode() {
+      if (!this.imageCode) {
+        uni.showToast({
+          title: '请输入图片验证码',
+          icon: 'none',
+          mask: true
+        })
+        return
+      }
+      const { status, message } = await sendCrmGrantSmsApi({
+        type: 9,
+        code: this.imageCode,
+        shortLinkCode: this.shortLinkCode,
+        picId: this.picId
+      })
+      if (!status) {
+        this.onChangeCodeImage()
+        uni.showToast({
+          title: message,
+          icon: 'none',
+          mask: true
+        })
+        return
+      }
+      this.time = 59
+      this.timer = setInterval(() => {
+        if (this.time > 0) {
+          this.time--
+        } else {
+          this.time = 60
+          clearInterval(this.timer)
+        }
+      }, 1000)
+    },
+    async onSubmit() {
+      if (!this.authCode) {
+        uni.showToast({
+          title: '请输入短信验证码',
+          icon: 'none',
+          mask: true
+        })
+        return
+      }
+      const { status, message } = await addCrmGrantPhoneApi({
+        authCode: this.authCode,
+        shortLinkCode: this.shortLinkCode
+      })
+      if (status) {
+        uni.showToast({
+          title: '提交成功',
+          icon: 'none',
+          mask: true
+        })
+        uni.navigateBack()
       } else {
         uni.showToast({
           title: message,

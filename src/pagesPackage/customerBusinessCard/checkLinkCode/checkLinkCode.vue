@@ -4,23 +4,128 @@
       <image mode="widthFix" src="https://fscdn.zto.com/fs41/M02/6A/7B/CgRReWPWK_KACIjGAAKaO-_xHh8948.png" />
     </view>
     <view class="contents">
-      <CheckMobile />
-      <Uneffectiveness v-if="status === 10" />
+      <Uneffectiveness v-if="showStatus === 10" :siteInfoCO="siteInfoCO" />
+      <CheckMobile
+        v-if="showStatus === 20"
+        :siteInfoCO="siteInfoCO"
+        :shortLinkCode="shortLinkCode"
+        :crmGrantMobile="crmGrantMobile"
+      />
+      <CheckError v-if="showStatus === 30" :errorMessage="errorMessage" />
     </view>
   </view>
 </template>
 <script>
 import Uneffectiveness from './uneffectiveness'
 import CheckMobile from './checkMobile'
+import CheckError from './checkError'
+import { queryLinkStateAndCrmGrantApi } from '@/api/customerBusinessCard/index.js'
+import { wxLogin, wxGetUserInfo, miniappLogin } from '@/utils/service.js'
 
+const app = getApp()
 export default {
   components: {
     Uneffectiveness,
-    CheckMobile
+    CheckMobile,
+    CheckError
   },
   data() {
     return {
-      status: 20
+      shortLinkCode: undefined,
+      showStatus: 0,
+      authVisible: false,
+      siteInfoCO: undefined,
+      errorMessage: '',
+      crmGrantMobile: undefined
+    }
+  },
+  onLoad(options) {
+    if (options?.shortLinkCode) this.shortLinkCode = decodeURIComponent(options.shortLinkCode)
+    if (this.handleUserAuth()) {
+      this.queryLinkStateAndCrmGrant()
+    } else {
+      this.alertToLogin()
+    }
+  },
+  onUnload() {
+    this.shortLinkCode = undefined
+    this.showStatus = 0
+    this.siteInfoCO = undefined
+    this.errorMessage = undefined
+  },
+  methods: {
+    async queryLinkStateAndCrmGrant() {
+      const { status, statusCode, message, result } = await queryLinkStateAndCrmGrantApi({
+        shortLinkCode: this.shortLinkCode
+      })
+      if (status) {
+        uni.navigateTo({
+          url: `/pages/customerBusinessCard/businessCard?shortLinkCode=${encodeURIComponent(this.shortLinkCode)}`
+        })
+      } else {
+        let errorMsg = message
+        if (statusCode === 201) errorMsg = '分享链接不存在'
+        if (statusCode === 202) {
+          this.showStatus = 10
+        } else if (statusCode === 203) {
+          this.showStatus = 20
+          this.crmGrantMobile = result?.crmGrantMobile
+        } else {
+          this.errorMessage = errorMsg
+          this.showStatus = 30
+          uni.showToast({
+            title: errorMsg,
+            icon: 'none',
+            mask: true
+          })
+        }
+        this.siteInfoCO = result?.siteInfoCO
+      }
+    },
+    handleUserAuth() {
+      if (!app.globalData.store.getters.mobile) {
+        wxGetUserInfo().then(res => {
+          if (!res) {
+            return false
+          }
+          wxLogin()
+            .then(res => miniappLogin(res))
+            .then(res => {
+              if (!res) {
+                return false
+              }
+            })
+        })
+        return false
+      }
+      return true
+    },
+    // 关闭授权弹窗
+    closeAuthPopup() {
+      this.authVisible = false
+    },
+    // 提示去登录
+    alertToLogin() {
+      uni.showModal({
+        title: '温馨提示',
+        content: '登录后才可进行更多操作，请登录',
+        cancelText: '暂不登录',
+        confirmText: '立即登录',
+        cancelColor: '#333333',
+        confirmColor: '#0659EE',
+        success(res) {
+          uni.hideLoading()
+          if (res.confirm) {
+            uni.navigateTo({
+              url: '/pages/authorization/authorization'
+            })
+          } else if (res.cancel) {
+            uni.navigateTo({
+              url: '/pages/index/index'
+            })
+          }
+        }
+      })
     }
   }
 }
@@ -48,6 +153,24 @@ page {
     background: #ffffff;
     border-radius: 32rpx;
     margin-top: -32rpx;
+  }
+  .authWxLogin {
+    width: 630rpx;
+    height: 88rpx;
+    line-height: 88rpx;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 32rpx;
+    background: #00bd64;
+    color: #fff;
+    margin: 50rpx auto 80rpx;
+  }
+
+  .wxIco {
+    width: 45rpx;
+    height: 45rpx;
+    margin-right: 20rpx;
   }
 }
 </style>
