@@ -3,11 +3,15 @@
     <view class="top-wrap">
       <view v-if="customerInfo.crmCustomerName || customerInfo.crmCustomerCode" class="top-left">
         <view class="name">
-          <view class="white">{{ customerInfo.crmCustomerName }}</view>的客户编码
+          <view class="white">{{ customerInfo.crmCustomerName || '-' }}</view
+          >的客户编码
         </view>
         <view class="code">
-          <text class="white">{{ customerInfo.crmCustomerCode }}</text>
+          <text class="white">{{ customerInfo.crmCustomerCode || '-' }}</text>
           <i class="iconfont icon-copy copy-icon" @click="() => copyValue(customerInfo.crmCustomerCode)"></i>
+        </view>
+        <view class="site">
+          <view class="white">{{ customerInfo.siteName ? `${customerInfo.siteName}网点` : '-' }}</view>
         </view>
       </view>
       <view
@@ -65,8 +69,8 @@
           <view class="btn">立即使用 ></view>
         </view>
       </view>
-      <view v-if="!!adUrl" class="ad-wrap">
-        <image :src="adUrl" @click="() => toAd(adUrl)"></image>
+      <view v-if="!!bannerInfo.image" class="ad-wrap">
+        <image :src="bannerInfo.image" @click="() => toAd(bannerInfo.linkUrl)"></image>
       </view>
     </view>
     <uni-popup ref="popup">
@@ -100,18 +104,30 @@ export default {
   name: 'businessCard',
   data() {
     return {
-      shortLinkCode: '', // 短链code, 依赖外部传入
+      // 短链code, 依赖外部传入
+      shortLinkCode: '',
+      // 客户信息
       customerInfo: {
         crmCustomerName: '',
         crmCustomerCode: '',
-        crmGrantMobile: ''
+        crmGrantMobile: '',
+        siteName: '',
+        siteCode: ''
       },
+      // 面单
       sheetInfo: {
         pageNo: 1,
         total: 0,
         list: []
       },
-      adUrl: '',
+      // 广告位
+      bannerInfo: {
+        linkUrl: '',
+        image: ''
+      },
+      // 开发平台地址
+      openPlatformUrl: '',
+      // 弹框
       popupInfo: {
         type: 1,
         code: '',
@@ -121,7 +137,7 @@ export default {
   },
   onLoad(options = {}) {
     app.globalData.zcatTrack('客户名片信息', '浏览')
-    this.shortLinkCode = options.shortLinkCode || ''
+    this.shortLinkCode = decodeURIComponent(options.shortLinkCode || '')
     this.queryCrmCustomerCard()
   },
   methods: {
@@ -170,15 +186,16 @@ export default {
     toLeaflet() {
       app.globalData.zcatTrack('客户名片信息', '点击-快递管家入口')
       uni.navigateTo({
-        url: `./leaflet?shortLinkCode=${this.shortLinkCode}&crmCustomerCode=${this.customerInfo.crmCustomerCode}`
+        url: `./leaflet?shortLinkCode=${encodeURIComponent(this.shortLinkCode)}&crmCustomerCode=${this.customerInfo.crmCustomerCode}`
       })
     },
     toOpenPlatform() {
+      if (!this.openPlatformUrl) return
       app.globalData.zcatTrack('客户名片信息', '点击-开放平台入口')
       queryCrmCustomerSecretApi(this.shortLinkCode).then(res => {
         if (res.status) {
           const result = res.result
-          const url = `https://open-h5.zt-express.com?customerCode=${this.customerInfo.crmCustomerCode}&customerMobile=${this.customerInfo.crmGrantMobile}&wxMobile=${app.globalData.store.getters.mobile}&customerSecret=${result}`
+          const url = `${this.openPlatformUrl}?customerCode=${this.customerInfo.crmCustomerCode}&customerMobile=${this.customerInfo.crmGrantMobile}&wxMobile=${app.globalData.store.getters.mobile}&customerSecret=${result}`
           console.log('open url: ', url)
           uni.navigateTo({
             url: `/pages/index/page/h5view/h5view?url=${encodeURIComponent(url)}`
@@ -194,6 +211,7 @@ export default {
     },
     toAd(url) {
       app.globalData.zcatTrack('客户名片信息', '点击-运营位')
+      if (!url) return
       uni.navigateTo({
         url: `/pages/index/page/h5view/h5view?url=${encodeURIComponent(url)}`
       })
@@ -211,11 +229,22 @@ export default {
             this.customerInfo.crmCustomerName = result.crmCustomerName
             this.customerInfo.crmCustomerCode = result.crmCustomerCode
             this.customerInfo.crmGrantMobile = result.crmGrantMobile
+            this.customerInfo.siteCode = (result.siteInfoCO || {}).siteCode || ''
+            this.customerInfo.siteName = (result.siteInfoCO || {}).siteName || ''
 
             this.sheetInfo.total = result.sheetTotal
             this.sheetInfo.list = result.sheetCoList
-            this.adUrl = result.bannerCo
+
+            this.openPlatformUrl = result.openPlatformUrl || ''
+            this.bannerInfo.linkUrl = (result.bannerCo || {}).linkUrl || ''
+            this.bannerInfo.image = (result.bannerCo || {}).image || ''
           }
+        } else if (res.statusCode === 202) {
+          uni.navigateTo({
+            url: `/pagesPackage/customerBusinessCard/checkLinkCode?shortLinkCode=${encodeURIComponent(
+              this.shortLinkCode
+            )}`
+          })
         } else {
           uni.showToast({
             title: res.message,
@@ -232,6 +261,9 @@ export default {
 <style scoped lang="scss">
 .business-card-wrap {
   width: 100%;
+  .icon-key {
+    font-size: 28rpx;
+  }
   .top-wrap {
     width: 100%;
     height: 364rpx;
@@ -249,7 +281,8 @@ export default {
       width: calc(100% - 188px);
 
       .name,
-      .code {
+      .code,
+      .site {
         display: flex;
         width: 100%;
         color: rgba(255, 255, 255, 0.7);
@@ -262,11 +295,13 @@ export default {
         }
       }
       .name {
+        font-size: 28rpx;
         .white {
           max-width: calc(100% - 220rpx);
         }
       }
       .code {
+        font-size: 32rpx;
         margin-top: 8rpx;
         display: flex;
         align-items: center;
@@ -278,7 +313,15 @@ export default {
           width: 28rpx;
           height: 28rpx;
           margin-left: 8rpx;
+          margin-top: -8rpx;
           color: #fff;
+        }
+      }
+      .site {
+        margin-top: 8rpx;
+        .white {
+          max-width: 100%;
+          font-size: 24rpx;
         }
       }
     }
@@ -347,6 +390,7 @@ export default {
               width: 28rpx;
               height: 28rpx;
               margin-left: 16rpx;
+              margin-top: -8rpx;
               color: #666666;
             }
           }

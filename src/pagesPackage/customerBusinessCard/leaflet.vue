@@ -19,7 +19,7 @@ export default {
   },
   onLoad(options = {}) {
     app.globalData.zcatTrack('客户名片信息-快递管家宣传页面', '浏览')
-    this.shortLinkCode = options.shortLinkCode || ''
+    this.shortLinkCode = decodeURIComponent(options.shortLinkCode || '')
     this.crmCustomerCode = options.crmCustomerCode || ''
   },
   methods: {
