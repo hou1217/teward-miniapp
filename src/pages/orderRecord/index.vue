@@ -78,7 +78,7 @@ export default {
       //orderIds: ["0_LocalOffline_20190416200003942_GJ2019041720505382-395419611"],
       orderIds: [],
 
-      orderList: [{}],
+      orderList: [],
       isShareAgain: false,
       orderIndex: 0,
 
