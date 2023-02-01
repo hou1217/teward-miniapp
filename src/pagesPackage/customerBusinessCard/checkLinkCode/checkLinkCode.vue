@@ -41,11 +41,10 @@ export default {
     }
   },
   onLoad(options) {
+    app.globalData.zcatTrack('客户名片信息-分享码验证', '浏览')
     if (options?.shortLinkCode) this.shortLinkCode = decodeURIComponent(options.shortLinkCode)
     if (this.handleUserAuth()) {
       this.queryLinkStateAndCrmGrant()
-      const phone = app.globalData.store.getters.mobile
-      this.$zcat.trackEvent('客户编码落地页', '短链', phone)
     } else {
       this.alertToLogin()
     }
@@ -70,9 +69,11 @@ export default {
         if (statusCode === 201) errorMsg = '分享链接不存在'
         if (statusCode === 202) {
           this.showStatus = 10
+          app.globalData.zcatTrack('客户名片信息-分享码失效', '浏览')
         } else if (statusCode === 203) {
           this.showStatus = 20
           this.crmGrantMobile = result?.crmGrantMobile
+          app.globalData.zcatTrack('客户名片信息-添加手机号授信', '浏览')
         } else {
           this.errorMessage = errorMsg
           this.showStatus = 30
