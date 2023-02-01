@@ -9,9 +9,9 @@ module.exports = {
           from: path.join(__dirname, 'src/cloudfunctions'),
           to: path.join(
             __dirname,
-            'dist/build',
+            'dist',
             process.env.NODE_ENV === 'production' ? 'build' : 'dev',
-            process.env.UNI_PLATFORM,
+            'mp-weixin',
             'cloudfunctions'
           )
         }
