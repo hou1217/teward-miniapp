@@ -34,7 +34,7 @@
               <i class="iconfont icon-copy copy-icon" @click="() => copyValue(item.companyId)"></i>
             </view>
             <view class="cell-left-bottom">
-              <text>绑定店铺：{{ item.shopName }}</text>
+              绑定店铺：{{ item.shopName }}
             </view>
           </view>
           <view
@@ -44,6 +44,12 @@
           >
             <i class="iconfont icon-key"></i>
             <text>查看密钥</text>
+          </view>
+          <view v-if="item.eOrderType !== 1 && item.eOrderType !== '1' && item.eOrderType !== 4 && item.eOrderType !== '1'"
+                  class="cell-right"
+                  @click="() => toLeaflet()"
+          >
+            <text>绑定快递管家</text>
           </view>
         </view>
       </view>
@@ -400,12 +406,17 @@ export default {
             height: 40rpx;
             line-height: 40rpx;
             color: #666666;
+            width: 100%;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
           }
         }
         .cell-right {
           flex-shrink: 0;
           width: 168rpx;
           height: 50rpx;
+          line-height: 50rpx;
           border-radius: 25rpx;
           margin-left: 20rpx;
           background: rgba(10, 89, 237, 0.1);
@@ -513,7 +524,6 @@ export default {
       }
     }
     .ad-wrap {
-      margin-bottom: 20rpx;
       width: 100%;
       height: 168rpx;
       image {
