@@ -61,7 +61,7 @@ export default {
         shortLinkCode: this.shortLinkCode
       })
       if (status) {
-        uni.navigateTo({
+        uni.redirectTo({
           url: `/pagesPackage/customerBusinessCard/businessCard?shortLinkCode=${encodeURIComponent(this.shortLinkCode)}`
         })
       } else {
