@@ -240,7 +240,7 @@ export default {
             this.bannerInfo.image = (result.bannerCo || {}).image || ''
           }
         } else if (res.statusCode === 202) {
-          uni.navigateTo({
+          uni.redirectTo({
             url: `/pagesPackage/customerBusinessCard/checkLinkCode?shortLinkCode=${encodeURIComponent(
               this.shortLinkCode
             )}`
