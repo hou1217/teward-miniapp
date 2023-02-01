@@ -42,7 +42,7 @@ export default {
   },
   onLoad(options) {
     app.globalData.zcatTrack('客户名片信息-分享码验证', '浏览')
-    if (options?.shortLinkCode) this.shortLinkCode = decodeURIComponent(options.shortLinkCode)
+    if (options?.shortLinkCode) this.shortLinkCode = decodeURIComponent(options.shortLinkCode).replace(/^\s+|\s+$/g, '')
     if (this.handleUserAuth()) {
       this.queryLinkStateAndCrmGrant()
     } else {
@@ -117,6 +117,7 @@ export default {
         confirmText: '立即登录',
         cancelColor: '#333333',
         confirmColor: '#0659EE',
+        showCancel: false,
         success(res) {
           uni.hideLoading()
           if (res.confirm) {
