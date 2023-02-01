@@ -137,7 +137,7 @@ export default {
   },
   onLoad(options = {}) {
     app.globalData.zcatTrack('客户名片信息', '浏览')
-    this.shortLinkCode = options.shortLinkCode || ''
+    this.shortLinkCode = decodeURIComponent(options.shortLinkCode || '')
     this.queryCrmCustomerCard()
   },
   methods: {
@@ -186,7 +186,7 @@ export default {
     toLeaflet() {
       app.globalData.zcatTrack('客户名片信息', '点击-快递管家入口')
       uni.navigateTo({
-        url: `./leaflet?shortLinkCode=${this.shortLinkCode}&crmCustomerCode=${this.customerInfo.crmCustomerCode}`
+        url: `./leaflet?shortLinkCode=${encodeURIComponent(this.shortLinkCode)}&crmCustomerCode=${this.customerInfo.crmCustomerCode}`
       })
     },
     toOpenPlatform() {
@@ -239,6 +239,12 @@ export default {
             this.bannerInfo.linkUrl = (result.bannerCo || {}).linkUrl || ''
             this.bannerInfo.image = (result.bannerCo || {}).image || ''
           }
+        } else if (res.statusCode === 202) {
+          uni.navigateTo({
+            url: `/pagesPackage/customerBusinessCard/checkLinkCode?shortLinkCode=${encodeURIComponent(
+              this.shortLinkCode
+            )}`
+          })
         } else {
           uni.showToast({
             title: res.message,
