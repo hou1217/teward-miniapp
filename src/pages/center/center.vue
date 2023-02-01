@@ -132,10 +132,10 @@
       <input
         v-model="shortLinkCode"
         type="text"
-        placeholder="请输入客户编码"
+        placeholder="请输入分享编码"
         style="width: 200rpx;font-size: 24rpx;color: #333333;border: 1rpx solid #333;"
       />
-      <text style="margin-left: 12rpx;font-size: 24rpx;color: blue;" @click="onDown">去客户编码</text>
+      <text style="margin-left: 12rpx;font-size: 24rpx;color: blue;" @click="onDown">去客户编码落地</text>
     </view>
   </block>
 </template>
