@@ -583,10 +583,12 @@ export default {
      */
     this.shortLinkCode = options?.shortLinkCode
     if (options?.crmCustomerCode) {
-      this.form.companyId = options?.crmCustomerCode || 'B13517113181'
+      this.form.companyId = options?.crmCustomerCode
       this.checkAccount()
     }
-    this.getElectronicPatternApi()
+    if (!options?.shortLinkCode) {
+      this.getElectronicPatternApi()
+    }
   },
   /**
    * 生命周期函数--监听页面显示
