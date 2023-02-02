@@ -102,7 +102,7 @@
           <text class="lable">快递公司</text>
           <view class="info-right">
             <picker
-              :disabled="oldList && oldList.electronicAccount ? true : false"
+              :disabled="(oldList && oldList.electronicAccount ? true : false) || shortLinkCode"
               class="companyPicker"
               range-key="expressName"
               :value="companyIndex"
@@ -1082,8 +1082,7 @@ export default {
           mobile: this.changeMobile ? this.changeMobile : app.globalData.store.getters.mobile,
           list: JSON.stringify(this.mobileHasSelectedList),
           bindingType: this.changeMobile ? 'OBinding' : 'SBinding',
-          channelType: 4,
-          shortLinkCode: this.shortLinkCode ? this.shortLinkCode : ''
+          channelType: 4
         })
         if (res.status) {
           if (this.changeMobile) {
@@ -1191,7 +1190,7 @@ export default {
 
           return
         }
-        if (list.expressNo === 'ZTO' && this.typeActive === 1 && !list.code) {
+        if (list.expressNo === 'ZTO' && this.typeActive === 1 && !list.code && !this.shortLinkCode) {
           uni.showToast({
             title: '请输入短信验证码',
             icon: 'none',
@@ -1214,7 +1213,8 @@ export default {
               siteName: this.siteName,
               siteCode: this.siteCode,
               crmCustomerCode: this.isCustomer ? list.companyId : '',
-              sheetCoList: this.isCustomer ? JSON.stringify(this.hasSelectedList) : []
+              sheetCoList: this.isCustomer ? JSON.stringify(this.hasSelectedList) : [],
+              shortLinkCode: this.shortLinkCode ? this.shortLinkCode : ''
             })
             if (!res.status) {
               uni.showToast({
@@ -1237,9 +1237,16 @@ export default {
               mask: true
             })
             setTimeout(() => {
-              uni.navigateBack({
-                delta: 1
-              })
+              if (this.shortLinkCode) {
+                // 客户编码落地页来的，绑定成功后跳转首页
+                uni.switchTab({
+                  url: '/pages/index/index'
+                })
+              } else {
+                uni.navigateBack({
+                  delta: 1
+                })
+              }
             }, 1500)
           } else {
             this.addFace(this.form)
