@@ -24,9 +24,9 @@ export default {
     if (this.shareMessageData) {
       return {
         title: this.shareMessageData.title || '中通官方商家服务解决方案',
-        path: `${this.$urls.OPEN_H5_VIEW}?src=${encodeURIComponent(this.shareMessageData.url)}` || path,
+        path: `${this.$urls.OPEN_H5_VIEW}?src=${encodeURIComponent(this.loadUrl)}` || path,
         imageUrl:
-          this.shareMessageData.imageUrl || 'https://fscdn.zto.com/fs41/M03/20/99/CgRReWPaIcSAL2cEAAk27ev6TEg949.png'
+          this.shareMessageData.imgUrl || 'https://fscdn.zto.com/fs41/M03/20/99/CgRReWPaIcSAL2cEAAk27ev6TEg949.png'
       }
     }
     return {
