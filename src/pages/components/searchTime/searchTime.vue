@@ -1,8 +1,7 @@
 <template>
   <block>
     <view class="container">
-      <view v-if="search"
-            class="search-zone">
+      <view v-if="search" class="search-zone">
         <view class="search-inner" :class="searchValue ? 'hasInput' : ''">
           <image class="searchImage" src="/static/pages/images/searchImage@3x.png"></image>
           <input
@@ -17,21 +16,19 @@
           />
           <!-- 					<image mode="widthFix" class="scanImage" @tap.stop="getOrderNumByCode" src="/static/pages/images/boldScan.png"></image> -->
         </view>
-        <text v-if="searchValue"
-              class="search-cancel"
-              @tap="onClearSearch">取消</text>
+        <text v-if="searchValue" class="search-cancel" @tap="onClearSearch">取消</text>
       </view>
       <view v-if="!focus" class="box1">
         <!--                <view class="search_box" v-if="search" @tap="onSearch">
                     <image class="search" src="/static/pages/images/search2.png"></image>
                 </view> -->
-        <view v-if="curr !== -1 && hidden_time"
-              class="select-btn-list search-header">
+        <view v-if="curr !== -1 && hidden_time" class="select-btn-list search-header">
           <!-- <button catchtap="searchBlock" class="day _day {{curr === index ? 'curr' : ''}} {{index === timeBlock.length -1 ? 'last' : ''}}" wx:for="{{timeBlock}}" wx:key="{{index}}" data-ind="{{index}}">{{item}}</button> -->
           <button
             v-for="(item, index) in isBill ? timeBlockForBill : timeBlock"
-                  :key="index"
-            :class="'searchBtn ' + (curr === index ? 'curr' : '') + ' ' + (index === timeBlock.length - 1 ? 'last' : '')"
+            :key="index"
+            :class="
+              'searchBtn ' + (curr === index ? 'curr' : '') + ' ' + (index === timeBlock.length - 1 ? 'last' : '')
             "
             :data-ind="index"
             @tap.stop.prevent="searchBlock"
@@ -42,8 +39,7 @@
         <view v-if="curr === -1 && hidden_time" class="time_range" @tap.stop.prevent="onTime"
           >{{ start_time }} — {{ end_time }}</view
         >
-        <button class="image"
-                @tap.stop.prevent="onTime">
+        <button class="image" @tap.stop.prevent="onTime">
           <view class="image_text">筛选</view>
           <image
             class="image_arrow"
@@ -52,8 +48,7 @@
         </button>
       </view>
 
-      <form v-if="focus"
-            @reset="formReset">
+      <form v-if="focus" @reset="formReset">
         <view :class="'box2 ' + (time ? '_box2' : '')" :animation="animation.b">
           <view class="box">
             <input
@@ -70,17 +65,11 @@
             <button class="img-box1" @tap.stop.prevent="startSearch">
               <icon class="img1" type="search" size="18"></icon>
             </button>
-            <button v-if="isSearch"
-                    class="img-box2"
-                    formType="reset">
+            <button v-if="isSearch" class="img-box2" formType="reset">
               <icon class="img2" type="clear" size="18"></icon>
             </button>
           </view>
-          <button v-if="time"
-                  id="1"
-                  class="img-box2 cancel"
-                  formType="reset"
-                  @tap="onCancelSearch">取消</button>
+          <button v-if="time" id="1" class="img-box2 cancel" formType="reset" @tap="onCancelSearch">取消</button>
         </view>
       </form>
 
@@ -88,8 +77,7 @@
         <view :class="search ? 'mask' : 'mask2'" @touchmove.stop.prevent="catchtouchmove" @tap="onClose"></view>
         <view :class="'content ' + (show_time ? 'show_active' : '') + (search ? '' : ' no_search')">
           <view class="shaixuan">
-            <button class="shaixuan-image"
-                    @tap.stop.prevent="onClose">
+            <button class="shaixuan-image" @tap.stop.prevent="onClose">
               <view class="image_text">筛选</view>
               <image class="image_arrow" src="/static/pages/images/arrow_top.png"></image>
             </button>
@@ -100,8 +88,9 @@
               <!-- <button catchtap="searchBlock" class="day _day {{curr === index ? 'curr' : ''}} {{index === timeBlock.length -1 ? 'last' : ''}}" wx:for="{{timeBlock}}" wx:key="{{index}}" data-ind="{{index}}">{{item}}</button> -->
               <button
                 v-for="(item, index) in isBill ? timeBlockForBill : timeBlock"
-                      :key="index"
-                :class="'searchBtn ' + (curr === index ? 'curr' : '') + ' ' + (index === timeBlock.length - 1 ? 'last' : '')"
+                :key="index"
+                :class="
+                  'searchBtn ' + (curr === index ? 'curr' : '') + ' ' + (index === timeBlock.length - 1 ? 'last' : '')
                 "
                 :data-id="index"
                 @tap.stop.prevent="searchInlineBlock"
@@ -156,7 +145,7 @@
                 :key="index"
                 :class="'day1 _day1 shopListClass ' + (curr_shop.includes(index) ? 'curr' : '')"
                 style="width: 220rpx; height: 110rpx; line-height: 40rpx"
-                      :disabled="item.disabled"
+                :disabled="item.disabled"
                 @tap.stop.prevent="searchShop"
               >
                 <view class="shop-info">
@@ -226,9 +215,7 @@
             <view class="time_type">{{ calendar_title ? '选择开始时间' : '选择结束时间' }}</view>
             <view class="ope_true" @tap.stop.prevent="onTrue_Calendar">确定</view>
           </view>
-          <view v-for="(item, index) in weeks"
-                :key="index"
-                class="week">{{ item }}</view>
+          <view v-for="(item, index) in weeks" :key="index" class="week">{{ item }}</view>
           <scroll-view :scroll-y="true" class="months_box">
             <view class="month">
               <view class="left" @tap.stop.prevent="onLeft">
@@ -245,7 +232,7 @@
             <block v-for="(item, index) in months" :key="index">
               <view
                 class="days"
-                :style="index == 0 ? 'margin-left:' + marLet + 'rpx;' : ''"
+                :style="index === 0 ? 'margin-left:' + marLet + 'rpx;' : ''"
                 :data-index="item"
                 @tap.stop.prevent="selectDay"
               >
@@ -419,25 +406,25 @@ export default {
       maxDate: formatDate(new Date(), '-', 'date'),
       minDate: '',
       paltformId: ''
-    };
+    }
   },
   // 生命周期函数，可以为函数，或一个在methods段中定义的方法名
-  beforeMount () {
-    const DATE = new Date();
-    this.timeRange(DATE, 0, 1); // 默认查当天
+  beforeMount() {
+    const DATE = new Date()
+    this.timeRange(DATE, 0, 1) // 默认查当天
   },
-  moved () { },
-  destroyed () { },
+  moved() {},
+  destroyed() {},
   methods: {
     // 添加店铺
-    addShop () {
+    addShop() {
       if (!this.handleUserAuth()) {
-        return;
+        return
       }
 
       uni.navigateTo({
         url: '/pagesPackage/center/page/addShop/addShop'
-      });
+      })
     },
     getMinDate() {
       const time = new Date().getTime() - 24 * 60 * 60 * 1000 * 180
@@ -463,121 +450,119 @@ export default {
         this.date.after = e.range.before
       }
     },
-    onSearch () {
+    onSearch() {
       if (!app.globalData.store.getters.mobile || !app.globalData.store.getters.userInfo) {
-        return;
+        return
       }
 
       if (this.searchJump) {
         this.$emit('search', {
           detail: ''
-        });
+        })
       } else {
         this.setData({
           focus: true,
           'animation.a': this.onAnimationTime('88rpx'),
           'animation.b': this.onAnimationTime('0')
-        });
+        })
       }
     },
 
     // 关联信息选择
-    searchAgentInfo (e) {
-      const proxyStatus = e.currentTarget.dataset.proxy;
+    searchAgentInfo(e) {
+      const proxyStatus = e.currentTarget.dataset.proxy
       this.setData({
         proxyStatus
-      });
+      })
     },
 
     // 判断登录授权
-    handleUserAuth () {
+    handleUserAuth() {
       if (!app.globalData.store.getters.mobile || !app.globalData.store.getters.userInfo) {
-        wxGetUserInfo().then((res) => {
+        wxGetUserInfo().then(res => {
           if (!res) {
             this.setData({
               authVisible: true
-            });
-            return false;
-          } 
-            if (!app.globalData.store.getters.mobile || !app.globalData.store.getters.userInfo) {
-              wxLogin()
-                .then((res) => miniappLogin(res))
-                .then((res) => {
-                  if (!res) {
-                    uni.showModal({
-                      title: '温馨提示',
-                      content: '登录后才可进行更多操作，请登录',
-                      cancelText: '暂不登录',
-                      confirmText: '立即登录',
-                      cancelColor: '#333333',
-                      confirmColor: '#0659EE',
-                      success (res) {
-                        uni.hideLoading();
+            })
+            return false
+          }
+          if (!app.globalData.store.getters.mobile || !app.globalData.store.getters.userInfo) {
+            wxLogin()
+              .then(res => miniappLogin(res))
+              .then(res => {
+                if (!res) {
+                  uni.showModal({
+                    title: '温馨提示',
+                    content: '登录后才可进行更多操作，请登录',
+                    cancelText: '暂不登录',
+                    confirmText: '立即登录',
+                    cancelColor: '#333333',
+                    confirmColor: '#0659EE',
+                    success(res) {
+                      uni.hideLoading()
 
-                        if (res.confirm) {
-                          uni.navigateTo({
-                            url: '/pages/authorization/authorization'
-                          });
-                        } else if (res.cancel) {
-                          //
-                        }
+                      if (res.confirm) {
+                        uni.navigateTo({
+                          url: '/pages/authorization/authorization'
+                        })
+                      } else if (res.cancel) {
+                        //
                       }
-                    });
-                    return false;
-                  } 
-                    this.setData({
-                      isLogin: true
-                    });
-                    return true;
-                  
-                });
-            } else {
-              return true;
-            }
-          
-        });
-        return false;
+                    }
+                  })
+                  return false
+                }
+                this.setData({
+                  isLogin: true
+                })
+                return true
+              })
+          } else {
+            return true
+          }
+        })
+        return false
       }
 
-      return true;
+      return true
     },
 
-    getUserInfo (e) {
+    getUserInfo(e) {
       if (e.detail.errMsg == 'getUserInfo:fail auth deny') {
-        uni.hideLoading();
-        this.closeAuthPopup();
-        console.log('用户拒绝授权');
-        return;
+        uni.hideLoading()
+        this.closeAuthPopup()
+        console.log('用户拒绝授权')
+        return
       }
 
       login().then(() => {
-        wxGetUserInfo();
-        this.closeAuthPopup();
+        wxGetUserInfo()
+        this.closeAuthPopup()
         const params = {
           eventId: '00002'
-        };
-        setBuriedPoint(params);
-      });
+        }
+        setBuriedPoint(params)
+      })
     },
 
     // 关闭授权弹窗
-    closeAuthPopup () {
+    closeAuthPopup() {
       this.setData({
         authVisible: false
-      });
+      })
     },
 
     // 开始查询条件选择
-    async onTime (e) {
+    async onTime(e) {
       if (!this.handleUserAuth()) {
-        return;
+        return
       }
       console.log(this.shopVisible)
-	  const list = await getShopsData('');
-	  this.setData({
-	    shopList: list.shopList,
-	    shopIdList: list.shopIdList
-	  });
+      const list = await getShopsData('')
+      this.setData({
+        shopList: list.shopList,
+        shopIdList: list.shopIdList
+      })
       if (this.shopList.length === 0) {
         if (this.paltformId === 'TaoBao') {
           this.$nextTick(() => {
@@ -597,79 +582,82 @@ export default {
         this.setData({
           shopName: this.shopList[0],
           shopId: this.shopIdList[0]
-        });
+        })
       }
 
-      this.handleShop(this.shopId);
+      this.handleShop(this.shopId)
 
       if (this.hidden_time) {
         this.setData({
           hidden_time: false
-        });
+        })
         setTimeout(() => {
           this.setData({
             show_time: true
-          });
-        }, 20);
+          })
+        }, 20)
       } else {
-        this.onClose();
+        this.onClose()
       }
     },
 
     // 选中店铺
-    handleShop (shopId) {
+    handleShop(shopId) {
       if (shopId && shopId.length > 0) {
         this.curr_shop = []
         this.shopName = []
         this.shopId = []
-		if (this.paltformId === 'TaoBao') {
-		  this.$nextTick(() => {
-		    this.shopList.forEach((item, i) => {
-		      if (shopId[0] !== item.shopId) {
-		        this.$set(item, 'disabled', true)
-		      } else {
-				this.curr_shop.push(i)
-				this.shopName.push(this.shopList[i].shopName)
-				this.shopId.push(this.shopIdList[i])
-		        this.$set(item, 'disabled', false)
-		      }
-		    })
-		    console.log('this.shopList:', this.shopList)
-		  })
-		} else {
-			for (let j = 0; j < shopId.length; j++) {
-			  for (let i = 0; i < this.shopIdList.length; i++) {
-			    if (this.shopIdList[i] === shopId[j]) {
-			      this.curr_shop.push(i)
-			      this.shopName.push(this.shopList[i].shopName)
-			      this.shopId.push(this.shopIdList[i])
-			      // this.setData({
-			      //     curr_shop: i,
-			      //     shopName: this.shopList[i],
-			      //     shopId: this.shopIdList[i]
-			      // });
-			      break;
-			    }
-			  }
-			}
-		}
+        if (this.paltformId === 'TaoBao') {
+          this.$nextTick(() => {
+            this.shopList.forEach((item, i) => {
+              if (shopId[0] !== item.shopId) {
+                this.$set(item, 'disabled', true)
+              } else {
+                this.curr_shop.push(i)
+                this.shopName.push(this.shopList[i].shopName)
+                this.shopId.push(this.shopIdList[i])
+                this.$set(item, 'disabled', false)
+              }
+            })
+            console.log('this.shopList:', this.shopList)
+          })
+        } else {
+          for (let j = 0; j < shopId.length; j++) {
+            for (let i = 0; i < this.shopIdList.length; i++) {
+              if (this.shopIdList[i] === shopId[j]) {
+                this.curr_shop.push(i)
+                this.shopName.push(this.shopList[i].shopName)
+                this.shopId.push(this.shopIdList[i])
+                // this.setData({
+                //     curr_shop: i,
+                //     shopName: this.shopList[i],
+                //     shopId: this.shopIdList[i]
+                // });
+                break
+              }
+            }
+          }
+        }
       }
     },
 
     // 完成
-    onTrue_Filter () {
+    onTrue_Filter() {
       if (!app.globalData.store.getters.mobile || !app.globalData.store.getters.userInfo) {
-        return;
+        return
       }
-      if ((this.date.before && (!this.date.after || this.date.after === '0-00-00')) || ((this.date.before === '0-00-00' || !this.date.before) && this.date.after)) {
+      if (
+        (this.date.before && (!this.date.after || this.date.after === '0-00-00')) ||
+        ((this.date.before === '0-00-00' || !this.date.before) && this.date.after)
+      ) {
         uni.showModal({
           title: '提示',
           content: '请补全开始时间和结束时间',
           showCancel: false,
           cancelColor: '#333333',
           confirmColor: '#0659EE'
-        });
-        return;
+        })
+        return
       }
       this.$emit('timeRange', {
         detail: {
@@ -681,13 +669,13 @@ export default {
           curr: this.curr,
           proxyStatus: this.proxyStatus
         }
-      });
-      this.onClose();
+      })
+      this.onClose()
     },
 
     // 选择店铺
-    searchShop (e) {
-      const index = parseInt(e.currentTarget.id);
+    searchShop(e) {
+      const index = parseInt(e.currentTarget.id)
 
       if (this.curr_shop.includes(index)) {
         // 如果已经选中，点击取消选中
@@ -700,7 +688,6 @@ export default {
               this.$set(item, 'disabled', false)
             })
           })
-
         }
         console.log('i', i)
         this.curr_shop.splice(i, 1)
@@ -713,7 +700,7 @@ export default {
         //     shopId: 0
         // });
       } else {
-        console.log(e); // 选中
+        console.log(e) // 选中
 
         if (this.shopList[index].paltformId === 'TaoBao') {
           this.curr_shop = []
@@ -727,16 +714,16 @@ export default {
               cancelText: '我知道了',
               confirmColor: '#0659EE',
               confirmText: '复制授权链接',
-              success: async (res) => {
+              success: async res => {
                 if (res.confirm) {
                   uni.setClipboardData({
                     data: this.shopList[index].subscriptionUrl
-                  });
+                  })
                 } else if (res.cancel) {
                   // console.log('用户点击取消')
                 }
               }
-            });
+            })
           } else if (this.shopList[index].authorizationExpireFlag) {
             uni.showModal({
               title: '温馨提示',
@@ -746,16 +733,16 @@ export default {
               cancelText: '我知道了',
               confirmColor: '#0659EE',
               confirmText: '复制授权链接',
-              success: async (res) => {
+              success: async res => {
                 if (res.confirm) {
                   uni.setClipboardData({
                     data: this.shopList[index].authorizationUrl
-                  });
+                  })
                 } else if (res.cancel) {
                   // console.log('用户点击取消')
                 }
               }
-            });
+            })
           }
           this.shopName = []
           this.shopId = []
@@ -776,7 +763,6 @@ export default {
           this.shopId.push(this.shopIdList[index])
         }
 
-
         // this.setData({
         //     curr_shop: index,
         //     shopName: this.shopList[index].shopName,
@@ -787,41 +773,40 @@ export default {
     },
 
     // 选择时间按钮
-    searchBlock (e) {
-      let index = 1;
+    searchBlock(e) {
+      let index = 1
 
       if (e.detail) {
         if (e.detail && !/^[0,1,2,3]{1}$/.test(e) && e !== -1) {
-          index = parseInt(e.currentTarget.dataset.ind);
+          index = parseInt(e.currentTarget.dataset.ind)
         } else {
-          index = e;
-          const temp = uni.getStorageSync('searchTime');
+          index = e
+          const temp = uni.getStorageSync('searchTime')
           this.setData({
             shopName: temp.shopName
-          });
+          })
         }
       } else {
-        index = e.curr;
+        index = e.curr
       }
       console.log('paltformId:', uni.getStorageSync('paltformId'))
       if (e.shopId || uni.getStorageSync('shopId')) {
         this.setData({
           shopId: e.shopId || [uni.getStorageSync('shopId')],
-          paltformId: uni.getStorageSync('paltformId') || '',
-        });
-        uni.removeStorageSync('shopId');
-        uni.removeStorageSync('paltformId');
+          paltformId: uni.getStorageSync('paltformId') || ''
+        })
+        uni.removeStorageSync('shopId')
+        uni.removeStorageSync('paltformId')
       }
 
       this.setData({
         curr: index
-      });
-
+      })
 
       if (e.before) {
         this.setData({
-          start_time: `${Number(e.before.slice(5, 7))  }月${  Number(e.before.slice(8, 10))  }日`,
-          end_time: `${Number(e.after.slice(5, 7))  }月${  Number(e.after.slice(8, 10))  }日`,
+          start_time: `${Number(e.before.slice(5, 7))}月${Number(e.before.slice(8, 10))}日`,
+          end_time: `${Number(e.after.slice(5, 7))}月${Number(e.after.slice(8, 10))}日`,
           start_month: Number(e.before.slice(5, 7)),
           end_month: Number(e.after.slice(5, 7)),
           start: Number(e.before.slice(8, 10)),
@@ -830,18 +815,20 @@ export default {
           end_year: Number(e.after.slice(0, 4)),
           date: {
             ...this.date,
-            before: `${Number(e.before.slice(0, 4))  }年${  Number(e.before.slice(5, 7))  }月${  Number(e.before.slice(8, 10))  }日`,
-            after: `${Number(e.after.slice(0, 4))  }年${  Number(e.after.slice(5, 7))  }月${  Number(e.after.slice(8, 10))  }日`
+            before: `${Number(e.before.slice(0, 4))}年${Number(e.before.slice(5, 7))}月${Number(
+              e.before.slice(8, 10)
+            )}日`,
+            after: `${Number(e.after.slice(0, 4))}年${Number(e.after.slice(5, 7))}月${Number(e.after.slice(8, 10))}日`
           }
-        });
+        })
       }
 
       if (this.isBill && index != 0) {
         // 对账单上月上周时间处理
-        this.timeRangeForBill(index);
+        this.timeRangeForBill(index)
       } else {
-        const tag = index === 0 ? 1 : index === 1 ? 0 : index === 2 ? 6 : 29;
-        this.timeRange(new Date(), tag, index);
+        const tag = index === 0 ? 1 : index === 1 ? 0 : index === 2 ? 6 : 29
+        this.timeRange(new Date(), tag, index)
       }
 
       this.$emit('timeRange', {
@@ -854,12 +841,12 @@ export default {
           curr: this.curr,
           proxyStatus: this.proxyStatus
         }
-      });
+      })
     },
 
     // 选择筛选里面的时间按钮
-    searchInlineBlock (e) {
-      const index = e.currentTarget.dataset.id;
+    searchInlineBlock(e) {
+      const index = e.currentTarget.dataset.id
       this.setData({
         curr: index,
         start_time: '',
@@ -868,68 +855,72 @@ export default {
         end_month: 0,
         start: 0,
         end: 0
-      });
+      })
 
       if (this.isBill && index != 0) {
         // 对账单上月上周时间处理
-        this.timeRangeForBill(index);
+        this.timeRangeForBill(index)
       } else {
-        const tag = index === 0 ? 1 : index === 1 ? 0 : index === 2 ? 6 : 29;
-        this.timeRange(new Date(), tag, index);
+        const tag = index === 0 ? 1 : index === 1 ? 0 : index === 2 ? 6 : 29
+        this.timeRange(new Date(), tag, index)
       }
     },
 
     // 选择开始、结束时间
-    onStart_End (time) {
+    onStart_End(time) {
       this.setData({
         hidden_calendar: false,
         calendar_title: time === 'true'
-      });
-      this.dataTime();
-      this.judge_last_day_and_first_week(this.year, this.month);
-      this.getMonths();
+      })
+      this.dataTime()
+      this.judge_last_day_and_first_week(this.year, this.month)
+      this.getMonths()
       setTimeout(() => {
         this.setData({
           show_calendar: true
-        });
-      }, 20);
+        })
+      }, 20)
     },
 
     // 选定时间
-    onTrue_Calendar () {
+    onTrue_Calendar() {
       if ((this.calendar_title && this.start_month === 0) || (!this.calendar_title && this.end_month === 0)) {
-        this.onClose_Calendar();
-        return;
+        this.onClose_Calendar()
+        return
       }
 
       this.setData({
-        start_time: this.calendar_title ? `${this.start_month  }月${  this.start  }日` : this.start_time,
-        end_time: !this.calendar_title ? `${this.end_month  }月${  this.end  }日` : this.end_time,
+        start_time: this.calendar_title ? `${this.start_month}月${this.start}日` : this.start_time,
+        end_time: !this.calendar_title ? `${this.end_month}月${this.end}日` : this.end_time,
         date: {
-          before: `${this.start_year  }-${  this.start_month < 10 ? `0${  this.start_month}` : this.start_month  }-${  this.start < 10 ? `0${  this.start}` : this.start}`,
-          after: `${this.end_year  }-${  this.end_month < 10 ? `0${  this.end_month}` : this.end_month  }-${  this.end < 10 ? `0${  this.end}` : this.end}`
+          before: `${this.start_year}-${this.start_month < 10 ? `0${this.start_month}` : this.start_month}-${
+            this.start < 10 ? `0${this.start}` : this.start
+          }`,
+          after: `${this.end_year}-${this.end_month < 10 ? `0${this.end_month}` : this.end_month}-${
+            this.end < 10 ? `0${this.end}` : this.end
+          }`
         }
-      });
+      })
 
       if (this.start_time && this.end_time) {
         this.setData({
           curr: -1
-        });
+        })
       }
 
-      this.onClose_Calendar();
+      this.onClose_Calendar()
     },
 
     // 选择某一天
-    selectDay (e) {
-      const index = parseInt(e.currentTarget.dataset.index);
-      const today = new Date(new Date().getFullYear(), new Date().getMonth() + 1, new Date().getDate()).getTime();
-      const curr = new Date(this.year, this.month, index).getTime();
-      const start = new Date(this.start_year, this.start_month, this.start).getTime();
-      const end = new Date(this.end_year, this.end_month, this.end).getTime();
+    selectDay(e) {
+      const index = parseInt(e.currentTarget.dataset.index)
+      const today = new Date(new Date().getFullYear(), new Date().getMonth() + 1, new Date().getDate()).getTime()
+      const curr = new Date(this.year, this.month, index).getTime()
+      const start = new Date(this.start_year, this.start_month, this.start).getTime()
+      const end = new Date(this.end_year, this.end_month, this.end).getTime()
 
       if (curr - today > 0) {
-        return;
+        return
       }
 
       if (this.calendar_title) {
@@ -940,15 +931,15 @@ export default {
             showCancel: false,
             cancelColor: '#333333',
             confirmColor: '#0659EE'
-          });
-          return;
+          })
+          return
         }
 
         this.setData({
           start: index,
           start_month: this.month,
           start_year: this.year
-        });
+        })
       } else {
         if (curr - start < 0 && this.start_year) {
           uni.showModal({
@@ -957,21 +948,24 @@ export default {
             showCancel: false,
             cancelColor: '#333333',
             confirmColor: '#0659EE'
-          });
-          return;
+          })
+          return
         }
 
         this.setData({
           end: index,
           end_month: this.month,
           end_year: this.year
-        });
+        })
       }
 
-      console.log(this.from);
+      console.log(this.from)
 
       if (
-        new Date(this.end_year, this.end_month, this.end) - new Date(this.start_year, this.start_month, this.start) - 30 * 24 * 60 * 60 * 1000 > 0 &&
+        new Date(this.end_year, this.end_month, this.end) -
+          new Date(this.start_year, this.start_month, this.start) -
+          30 * 24 * 60 * 60 * 1000 >
+          0 &&
         this.start_year !== 0 &&
         this.from !== 'billManagement'
       ) {
@@ -981,12 +975,15 @@ export default {
           showCancel: false,
           cancelColor: '#333333',
           confirmColor: '#0659EE'
-        });
-        return;
+        })
+        return
       }
 
       if (
-        new Date(this.end_year, this.end_month, this.end) - new Date(this.start_year, this.start_month, this.start) - 90 * 24 * 60 * 60 * 1000 > 0 &&
+        new Date(this.end_year, this.end_month, this.end) -
+          new Date(this.start_year, this.start_month, this.start) -
+          90 * 24 * 60 * 60 * 1000 >
+          0 &&
         this.start_year !== 0 &&
         this.from === 'billManagement'
       ) {
@@ -996,16 +993,15 @@ export default {
           showCancel: false,
           cancelColor: '#333333',
           confirmColor: '#0659EE'
-        });
-        
+        })
       }
     },
 
     // 点击蒙层关闭
-    onClose () {
+    onClose() {
       this.setData({
         show_time: false
-      });
+      })
 
       if (this.start_time === '' || this.end_time === '') {
         this.setData({
@@ -1017,25 +1013,25 @@ export default {
           end: 0,
           end_year: 0,
           end_month: 0
-        });
+        })
       }
 
       setTimeout(() => {
         this.setData({
           hidden_time: true
-        });
-      }, 300);
+        })
+      }, 300)
     },
 
     // 关闭日历
-    onClose_Calendar () {
+    onClose_Calendar() {
       this.setData({
         show_calendar: false
-      });
+      })
       setTimeout(() => {
         this.setData({
           hidden_calendar: true
-        });
+        })
 
         if (this.calendar_title) {
           this.onStart_End({
@@ -1044,33 +1040,33 @@ export default {
                 time: 'false'
               }
             }
-          });
+          })
         }
-      }, 300);
+      }, 300)
     },
 
     // 取消检索
-    onCancelSearch (e) {
-      this.$emit('cancelSearch');
+    onCancelSearch(e) {
+      this.$emit('cancelSearch')
     },
 
     // 筛选中的搜索
-    onSelectSearch () {
-      this.onClose();
-      this.onSearch();
+    onSelectSearch() {
+      this.onClose()
+      this.onSearch()
     },
 
     // 处理时间范围
-    timeRange (DATE, day, index) {
-      let _before = '';
-      let _after = '';
-      const date = new Date(DATE.getTime() - day * 24 * 60 * 60 * 1000);
-      _before = yearMonthDay(date);
+    timeRange(DATE, day, index) {
+      let _before = ''
+      let _after = ''
+      const date = new Date(DATE.getTime() - day * 24 * 60 * 60 * 1000)
+      _before = yearMonthDay(date)
 
       if (index === 0 || index === 1) {
-        _after = yearMonthDay(date);
+        _after = yearMonthDay(date)
       } else {
-        _after = yearMonthDay(DATE);
+        _after = yearMonthDay(DATE)
       }
 
       this.setData({
@@ -1078,16 +1074,16 @@ export default {
           before: _before,
           after: _after
         }
-      }); // 缓存中的时间
+      }) // 缓存中的时间
 
       if (index === -1) {
-        const temp = uni.getStorageSync('searchTime');
+        const temp = uni.getStorageSync('searchTime')
         this.setData({
           date: {
             before: temp.before,
             after: temp.after
           }
-        });
+        })
       }
     },
 
@@ -1138,76 +1134,74 @@ export default {
     },
 
     // 阻止滑动
-    catchtouchmove () {
-      
-    },
+    catchtouchmove() {},
 
-    dataTime () {
-      const date = new Date(); // 获取现今年份
+    dataTime() {
+      const date = new Date() // 获取现今年份
 
-      const year = date.getFullYear(); // 获取现今月份
+      const year = date.getFullYear() // 获取现今月份
 
-      const month = date.getMonth() + 1; // 获取今日日期
+      const month = date.getMonth() + 1 // 获取今日日期
 
-      const curr_day = date.getDate();
+      const curr_day = date.getDate()
       this.setData({
         year,
         month,
         curr_year: year,
         curr_month: month,
         curr_day
-      });
+      })
     },
 
-    judge_last_day_and_first_week (year, month) {
+    judge_last_day_and_first_week(year, month) {
       // 最后一天是几号
-      const lastDay = new Date(year, month, 0);
-      const last_day = lastDay.getDate(); // 第一天是星期几
+      const lastDay = new Date(year, month, 0)
+      const last_day = lastDay.getDate() // 第一天是星期几
 
-      const firstDay = new Date(year, month - 1, 1);
-      const first_week = firstDay.getDay();
+      const firstDay = new Date(year, month - 1, 1)
+      const first_week = firstDay.getDay()
       this.setData({
         last_day,
         first_week
-      });
+      })
     },
 
     // 根据得到今月的最后一天日期遍历 得到所有日期
-    getMonths () {
-      const months = [];
+    getMonths() {
+      const months = []
 
       for (let i = 1; i < this.last_day + 1; i++) {
-        months.push(i);
+        months.push(i)
       }
 
       this.setData({
         months,
         marLet: ((uni.getSystemInfoSync().windowWidth * 2) / 7) * this.first_week
-      });
+      })
     },
 
     // 前一月
-    onLeft () {
+    onLeft() {
       this.setData({
         month: this.month === 1 ? 12 : this.month - 1,
         year: this.month === 1 ? this.year - 1 : this.year
-      });
-      this.judge_last_day_and_first_week(this.year, this.month);
-      this.getMonths();
+      })
+      this.judge_last_day_and_first_week(this.year, this.month)
+      this.getMonths()
     },
 
     // 后一月
-    onRight () {
+    onRight() {
       this.setData({
         month: this.month === 12 ? 1 : this.month + 1,
         year: this.month === 12 ? this.year + 1 : this.year
-      });
-      this.judge_last_day_and_first_week(this.year, this.month);
-      this.getMonths();
+      })
+      this.judge_last_day_and_first_week(this.year, this.month)
+      this.getMonths()
     },
 
     // 重置
-    onReset () {
+    onReset() {
       this.setData({
         start_time: '',
         end_time: '',
@@ -1224,7 +1218,7 @@ export default {
         proxyStatus: '',
         maxDate: formatDate(new Date(), '-', 'date'),
         minDate: ''
-      });
+      })
       this.$nextTick(() => {
         this.shopList.forEach(item => {
           this.$set(item, 'disabled', false)
@@ -1232,61 +1226,61 @@ export default {
       })
       this.paltformId = ''
 
-      this.timeRange(new Date(), 0, 1);
+      this.timeRange(new Date(), 0, 1)
       this.$refs.calendar.cale.cleanMultipleStatus()
-      uni.removeStorageSync('shopId');
+      uni.removeStorageSync('shopId')
     },
 
     // 重置搜索信息
-    formReset (e) {
+    formReset(e) {
       this.setData({
         focus: false,
         isSearch: false,
         searchValue: ''
-      });
+      })
 
       if (e.detail.target.id === '1') {
         // 取消
         this.setData({
           'animation.a': this.onAnimationTime('0'),
           'animation.b': this.onAnimationTime('-92rpx')
-        });
+        })
       }
 
       this.$emit('searchValue', {
         detail: this.searchValue
-      });
+      })
     },
 
     // 输入搜索信息
-    onInput (e) {
+    onInput(e) {
       this.setData({
         isSearch: !!e.detail.value
-      });
+      })
     },
 
     // 点击右下角搜索或者失去焦点时开始查询
-    startSearch (e) {
-      this.onClose();
+    startSearch(e) {
+      this.onClose()
       this.$emit('searchValue', {
         detail: this.searchValue
-      });
+      })
     },
-    onClearSearch (e) {
+    onClearSearch(e) {
       this.searchValue = ''
-      this.onClose();
+      this.onClose()
       this.$emit('searchValue', {
         detail: this.searchValue
-      });
+      })
     },
     // 动画
-    onAnimationTime (top) {
+    onAnimationTime(top) {
       const animation = uni.createAnimation({
         duration: 300,
         timingFunction: 'ease-in-out'
-      });
-      animation.top(top).step();
-      return animation.export();
+      })
+      animation.top(top).step()
+      return animation.export()
     },
 
     touchmove() {
