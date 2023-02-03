@@ -3,7 +3,7 @@ const PAGE_PACK = '/pagesPackage'
 
 // ==============> page 模块 <==============//
 export const HOME_INDEX = `${BASE_URL}/index/index` // 首页
-
+export const OPEN_H5_VIEW = `${BASE_URL}/openH5View/index` // h5分享页
 
 
 

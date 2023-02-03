@@ -281,6 +281,15 @@
       "style": {
         "navigationBarTitleText": "扫码登录"
       }
+    },
+    {
+      "path": "pages/openH5View/index",
+      "style": {
+        "navigationBarBackgroundColor": "#fff",
+        "navigationBarTextStyle": "black",
+        "enablePullDownRefresh": false,
+        "navigationBarTitleText": ""
+      }
     }
   ],
   "tabBar": {

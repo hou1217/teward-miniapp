@@ -98,7 +98,11 @@ export default {
      */
     onLoad: function (options) {
 			  this.wxUer = uni.getStorageSync('shareUserInfo')
-        this.getSendingCodeByUser();
+        if(options.wechatCode&&options.info){
+            this.dealwithCodeImg(options)
+        }else{
+            this.getSendingCodeByUser()
+        }
         let params = {
             eventId: '45003'
         };

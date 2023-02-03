@@ -971,7 +971,6 @@ export default {
         this.start_year !== 0 &&
         this.from !== 'billManagement'
       ) {
-        wx;
         uni.showModal({
           title: '提示',
           content: '时间范围超过30天',
@@ -987,7 +986,6 @@ export default {
         this.start_year !== 0 &&
         this.from === 'billManagement'
       ) {
-        wx;
         uni.showModal({
           title: '提示',
           content: '时间范围超过90天',

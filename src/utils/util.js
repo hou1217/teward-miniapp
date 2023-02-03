@@ -526,6 +526,15 @@ const concatAddress = (data) => {
   return `${data.province || ''}${data.city || ''}${data.district || ''}${data.address || ''}`
 }
 
+/**
+ * h5随机数
+ */
+const h5Count = () => {
+  const i = Math.random() * (999999 - 100000) + 100000
+  const j = parseInt(i, 15)
+  return j
+}
+
 const parseScene = function (querystring) {
   const list = querystring.split(';');
   const ret = {};
@@ -582,5 +591,6 @@ module.exports = {
   showTip,
   copyInfo,
   concatAddress,
-  parseScene
+  parseScene,
+  h5Count
 };
