@@ -5,10 +5,6 @@ const PAGE_PACK = '/pagesPackage'
 export const HOME_INDEX = `${BASE_URL}/index/index` // 首页
 export const OPEN_H5_VIEW = `${BASE_URL}/openH5View/index` // h5分享页
 
-
-
 // ==============> pagesPackage 模块 <==============//
 export const MY_ORDER_LIST = `${PAGE_PACK}/myOrderList/index` // 我的订单列表
 export const INVITE_ORDER_DEATIL = `${PAGE_PACK}/orderDetail/orderDetail` // 我的订单详情 邀请下单、寄件码
-
-

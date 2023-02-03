@@ -1,84 +1,87 @@
-const formatTime = (date) => {
-  const year = date.getFullYear();
-  const month = date.getMonth() + 1;
-  const day = date.getDate();
-  const hour = date.getHours();
-  const minute = date.getMinutes();
-  const second = date.getSeconds();
-  return [year, month, day].map(formatNumber).join('-') + ' ' + [hour, minute, second].map(formatNumber).join(
-    ':');
-};
+const formatTime = date => {
+  const year = date.getFullYear()
+  const month = date.getMonth() + 1
+  const day = date.getDate()
+  const hour = date.getHours()
+  const minute = date.getMinutes()
+  const second = date.getSeconds()
+  return `${[year, month, day].map(formatNumber).join('-')} ${[hour, minute, second].map(formatNumber).join(':')}`
+}
 
 const formatDate = (date, fomart, d) => {
-  const year = date.getFullYear();
-  const month = date.getMonth() + 1;
-  const day = date.getDate();
-  const hour = date.getHours();
-  const minute = date.getMinutes();
-  const second = date.getSeconds();
+  const year = date.getFullYear()
+  const month = date.getMonth() + 1
+  const day = date.getDate()
+  const hour = date.getHours()
+  const minute = date.getMinutes()
+  const second = date.getSeconds()
 
   if (d === 'date') {
-    return [year, month, day].map(formatNumber).join(fomart);
+    return [year, month, day].map(formatNumber).join(fomart)
   }
 
   if (d === 'month') {
-    return [year, month].map(formatNumber).join(fomart);
+    return [year, month].map(formatNumber).join(fomart)
   }
 
-  return [year, month, day].map(formatNumber).join('-') + ' ' + [hour, minute, second].map(formatNumber).join(
-    ':');
-}; // 获取每月的天数
+  return `${[year, month, day].map(formatNumber).join('-')} ${[hour, minute, second].map(formatNumber).join(':')}`
+} // 获取每月的天数
 
-function mGetDate (date) {
-  const year = date.getFullYear();
-  const month = date.getMonth() + 1;
-  const d = new Date(year, month, 0);
-  return d.getDate();
-} //获得某月的天数
+function mGetDate(date) {
+  const year = date.getFullYear()
+  const month = date.getMonth() + 1
+  const d = new Date(year, month, 0)
+  return d.getDate()
+} // 获得某月的天数
 
-function getMonthDays (nowYear, myMonth) {
-  var monthStartDate = new Date(nowYear, myMonth, 1);
-  var monthEndDate = new Date(nowYear, myMonth + 1, 1);
-  var days = (monthEndDate - monthStartDate) / (1000 * 60 * 60 * 24);
-  return days;
-} //商品价格格式
+function getMonthDays(nowYear, myMonth) {
+  const monthStartDate = new Date(nowYear, myMonth, 1)
+  const monthEndDate = new Date(nowYear, myMonth + 1, 1)
+  const days = (monthEndDate - monthStartDate) / (1000 * 60 * 60 * 24)
+  return days
+} // 商品价格格式
 
-const price = (value) => {
-  var n = value.indexOf('.');
+const price = value => {
+  let n = value.indexOf('.')
 
   if (n > 0) {
     if (value.slice(0, n).length > 1 && value.slice(0, 1) === 0) {
-      n = n - 1;
-      value = value.slice(1, value.length);
+      n -= 1
+      value = value.slice(1, value.length)
     }
 
     if (value.slice(n + 1, value.length).length > 2) {
-      value = value.slice(0, n + 1) + value.slice(n + 1, n + 3);
+      value = value.slice(0, n + 1) + value.slice(n + 1, n + 3)
     }
 
     if (value.slice(n + 1, value.length).length === 1) {
-      value = value + '0';
+      value += '0'
     }
   } else if (value) {
-    value = value + '.00';
+    value += '.00'
   }
 
-  return value;
-}; // 姓名省略
+  return value
+} // 姓名省略
 
-const formatName = (name) => {
-  return name.length > 4 ? name.split('').splice(0, 2).join('') + '···' : name;
-}; // 日期为个位数时在其前加‘0’
+const formatName = name => {
+  return name.length > 4
+    ? `${name
+        .split('')
+        .splice(0, 2)
+        .join('')}···`
+    : name
+} // 日期为个位数时在其前加‘0’
 
-const formatNumber = (n) => {
-  n = n.toString();
-  return n[1] ? n : '0' + n;
-};
-const parseAddAddress = (address) => {
+const formatNumber = n => {
+  n = n.toString()
+  return n[1] ? n : `0${n}`
+}
+const parseAddAddress = address => {
   const list = uni.getStorageSync('region')
   const proviceIndex = list.findIndex(item => item.text === address.province)
   if (proviceIndex === -1) {
-    let proviceJson = {
+    const proviceJson = {
       text: address.province,
       value: address.provinceId,
       children: [
@@ -88,7 +91,7 @@ const parseAddAddress = (address) => {
           children: [
             {
               text: address.county,
-              value: address.countyId,
+              value: address.countyId
             }
           ]
         }
@@ -98,21 +101,23 @@ const parseAddAddress = (address) => {
   } else {
     const cityIndex = list[proviceIndex].children.findIndex(item => item.text === address.city)
     if (cityIndex === -1) {
-      let cityJson = {
+      const cityJson = {
         text: address.city,
         value: address.cityId,
         children: [
           {
             text: address.county,
-            value: address.countyId,
+            value: address.countyId
           }
         ]
       }
       list[proviceIndex].children.push(cityJson)
     } else {
-      const countyIndex = list[proviceIndex].children[cityIndex].children.findIndex(item => item.text === address.county)
+      const countyIndex = list[proviceIndex].children[cityIndex].children.findIndex(
+        item => item.text === address.county
+      )
       if (countyIndex === -1) {
-        let countyJson = {
+        const countyJson = {
           text: address.county,
           value: address.countyId
         }
@@ -123,132 +128,124 @@ const parseAddAddress = (address) => {
   uni.setStorageSync('region', list)
   console.log(list)
   return list
-};
-const showModal = (content) => {
+}
+const showModal = content => {
   uni.showModal({
     title: '提示',
-    content: content,
+    content,
     showCancel: false,
     confirmText: '确定',
     cancelColor: '#333333',
     confirmColor: '#0659EE'
-  });
-};
+  })
+}
 
 const showToast = (content, image) => {
   uni.showToast({
     title: content,
     mask: true,
-    image: image,
+    image,
     duration: 1000
-  });
-}; //计算滑动角度  start 起点坐标  end 终点坐标
+  })
+} // 计算滑动角度  start 起点坐标  end 终点坐标
 
 const angle = (start, end) => {
-  let _X = end.X - start.X;
+  const _X = end.X - start.X
 
-  let _Y = end.Y - start.Y;
+  const _Y = end.Y - start.Y
 
-  return (360 * Math.atan(_Y / _X)) / (2 * Math.PI); //返回正切值
-}; // 处理年月日
+  return (360 * Math.atan(_Y / _X)) / (2 * Math.PI) // 返回正切值
+} // 处理年月日
 
-const yearMonthDay = (date) => {
-  let year = date.getFullYear();
-  let month = date.getMonth() + 1;
-  let day = date.getDate();
+const yearMonthDay = date => {
+  const year = date.getFullYear()
+  let month = date.getMonth() + 1
+  let day = date.getDate()
 
   if (month < 10) {
-    month = '0' + month;
+    month = `0${month}`
   }
 
   if (day < 10) {
-    day = '0' + day;
+    day = `0${day}`
   }
 
-  return year + '-' + month + '-' + day;
-};
+  return `${year}-${month}-${day}`
+}
 
-const countDown = (date) => {
-  let newdate = date.replace(/-/g, '/');
-  let nowtime = new Date();
-  let endtime = new Date(newdate);
-  let lefttime = parseInt((endtime.getTime() - nowtime.getTime()) / 1000);
-  let h = parseInt((lefttime / (60 * 60)) % 24);
-  let m = parseInt((lefttime / 60) % 60);
-  return h + '小时' + m + '分';
-};
+const countDown = date => {
+  const newdate = date.replace(/-/g, '/')
+  const nowtime = new Date()
+  const endtime = new Date(newdate)
+  const lefttime = parseInt((endtime.getTime() - nowtime.getTime()) / 1000)
+  const h = parseInt((lefttime / (60 * 60)) % 24)
+  const m = parseInt((lefttime / 60) % 60)
+  return `${h}小时${m}分`
+}
 
-const isBlank = (str) => {
-  if (str == null || typeof str == 'undefined' || str == '' || str.replace(/(^\s*)|(\s*$)/g, '') == '') {
-    return true;
+const isBlank = str => {
+  if (str == null || typeof str === 'undefined' || str == '' || str.replace(/(^\s*)|(\s*$)/g, '') == '') {
+    return true
   }
 
-  return false;
-};
+  return false
+}
 
-const isNotBlank = (str) => {
-  return !isBlank(str);
-};
+const isNotBlank = str => {
+  return !isBlank(str)
+}
 
-const isMobile = (str) => {
-  var tmp = /^[1][3-9]\d{9}$|^([6|9])\d{7}$|^[0][9]\d{8}$|^[6]([8|6])\d{5}$/;
-  var reg = new RegExp(tmp, 'g');
-  return reg.exec(str);
-};
+const isMobile = str => {
+  const tmp = /^[1][3-9]\d{9}$|^([6|9])\d{7}$|^[0][9]\d{8}$|^[6]([8|6])\d{5}$/
+  const reg = new RegExp(tmp, 'g')
+  return reg.exec(str)
+}
 
-const isMobileOrTel = (str) => {
-  var tmp =
-    /^[1][3-9]\d{9}$|^([6|9])\d{7}$|^[0][9]\d{8}$|^[6]([8|6])\d{5}$|^((\d{7,8})|([0]\d{2,3})(-|\*?)(\d{7,8})|([0]\d{2,3})(-|\*?)(\d{7,8})(-|\*)(\d{1,4})|(\d{7,8})(-|\*)(\d{1,4}))$|^(0\d{2,3})?(-?)400\d{7}$|^(0\d{2,3})?(-?)800\d{7}$/;
-  var reg = new RegExp(tmp, 'g');
-  return reg.exec(str);
-};
-const changeTel = (str) => {
+const isMobileOrTel = str => {
+  const tmp = /^[1][3-9]\d{9}$|^([6|9])\d{7}$|^[0][9]\d{8}$|^[6]([8|6])\d{5}$|^((\d{7,8})|([0]\d{2,3})(-|\*?)(\d{7,8})|([0]\d{2,3})(-|\*?)(\d{7,8})(-|\*)(\d{1,4})|(\d{7,8})(-|\*)(\d{1,4}))$|^(0\d{2,3})?(-?)400\d{7}$|^(0\d{2,3})?(-?)800\d{7}$/
+  const reg = new RegExp(tmp, 'g')
+  return reg.exec(str)
+}
+const changeTel = str => {
   if (str.length < 10) return str
   if (str[0] === '0') {
     if (str[1] === '1' || str[1] === '2') {
       if (str[3] === '-') {
         return str
-      } else {
-        return str.substring(0, 3) + '-' + str.substring(3, str.length)
       }
-
-    } else {
-      if (str[4] === '-') {
-        return str
-      } else {
-        return str.substring(0, 4) + '-' + str.substring(4, str.length)
-      }
-
+      return `${str.substring(0, 3)}-${str.substring(3, str.length)}`
     }
-  } else {
-    return str
+    if (str[4] === '-') {
+      return str
+    }
+    return `${str.substring(0, 4)}-${str.substring(4, str.length)}`
   }
-};
-const isDecimal2 = (str) => {
-  var tmp = /^([0-9]{1,})(.[0-9]{1,2})?$/;
-  var reg = new RegExp(tmp, 'g');
-  return reg.exec(str);
-};
+  return str
+}
+const isDecimal2 = str => {
+  const tmp = /^([0-9]{1,})(.[0-9]{1,2})?$/
+  const reg = new RegExp(tmp, 'g')
+  return reg.exec(str)
+}
 
-const isNumber = (str) => {
-  var tmp = /^[0-9]*$/;
-  var reg = new RegExp(tmp, 'g');
-  return reg.test(str);
-};
+const isNumber = str => {
+  const tmp = /^[0-9]*$/
+  const reg = new RegExp(tmp, 'g')
+  return reg.test(str)
+}
 
-const isIdCard = (str) => {
-  var tmp =
-    /(^[1-9]\d{5}(18|19|([23]\d))\d{2}((0[1-9])|(10|11|12))(([0-2][1-9])|10|20|30|31)\d{3}[0-9Xx]$)|(^[1-9]\d{5}\d{2}((0[1-9])|(10|11|12))(([0-2][1-9])|10|20|30|31)\d{2}$)/;
-  var reg = new RegExp(tmp, 'g');
-  return reg.exec(str);
-};
+const isIdCard = str => {
+  const tmp = /(^[1-9]\d{5}(18|19|([23]\d))\d{2}((0[1-9])|(10|11|12))(([0-2][1-9])|10|20|30|31)\d{3}[0-9Xx]$)|(^[1-9]\d{5}\d{2}((0[1-9])|(10|11|12))(([0-2][1-9])|10|20|30|31)\d{2}$)/
+  const reg = new RegExp(tmp, 'g')
+  return reg.exec(str)
+}
 const reportEvent = (name, data) => {
   // #ifdef MP-WEIXIN
   if (uni.canIUse('reportEvent')) {
     wx.reportEvent(name, data)
   }
   // #endif
-};
+}
 /** 解析url中的参数值
  *
  * @example
@@ -262,28 +259,28 @@ const reportEvent = (name, data) => {
  */
 
 const getQueryVariable = (url, variable) => {
-  const i = url.indexOf('?');
+  const i = url.indexOf('?')
 
   if (i >= 0) {
-    const parts = url.substr(i + 1).split('&');
-    var parameters = new Object();
+    const parts = url.substr(i + 1).split('&')
+    const parameters = new Object()
 
-    for (var j = 0; j < parts.length; j++) {
-      const part = parts[j];
+    for (let j = 0; j < parts.length; j++) {
+      const part = parts[j]
 
       if (part.length > 0) {
-        const x = part.indexOf('=');
+        const x = part.indexOf('=')
 
         if (x >= 0) {
-          parameters[part.substr(0, x)] = part.substr(x + 1);
+          parameters[part.substr(0, x)] = part.substr(x + 1)
         }
       }
     }
 
-    console.log(parameters);
-    return parameters[variable];
+    console.log(parameters)
+    return parameters[variable]
   }
-};
+}
 /**
  * 根据中通省市区信息校验智能解析的省市区是否正确
  *
@@ -294,124 +291,123 @@ const getQueryVariable = (url, variable) => {
  */
 
 const validateAddress = (province, city, district) => {
-  const region = uni.getStorageSync('region');
-  const provinceRes = region.find((item) => item.text === province);
+  const region = uni.getStorageSync('region')
+  const provinceRes = region.find(item => item.text === province)
 
   if (!provinceRes) {
-    return '省';
+    return '省'
   }
 
-  const cityRes = provinceRes.children.find((item) => item.text === city);
+  const cityRes = provinceRes.children.find(item => item.text === city)
 
   if (!cityRes) {
-    return '市';
+    return '市'
   }
 
-  const districtRes = cityRes.children.find((item) => item.text === district);
+  const districtRes = cityRes.children.find(item => item.text === district)
 
   if (!districtRes) {
-    return '区';
+    return '区'
   }
 
-  return '';
-};
+  return ''
+}
 
 class Event {
   constructor() {
-    this._callbacks = {};
+    this._callbacks = {}
   }
 
-  static getInstance () {
+  static getInstance() {
     if (!this.instance) {
-      this.instance = new Event();
+      this.instance = new Event()
     }
 
-    return this.instance;
+    return this.instance
   }
   /**
    * 监听事件
    */
 
-  on (eventName, callback) {
-    let _self = this;
+  on(eventName, callback) {
+    const _self = this
 
     if (!_self._callbacks[eventName]) {
-      _self._callbacks[eventName] = [];
+      _self._callbacks[eventName] = []
     }
 
-    _self._callbacks[eventName].push(callback);
+    _self._callbacks[eventName].push(callback)
   }
   /**
    * 取消监听
    */
 
-  off (eventName, callback) {
-    let _self = this;
+  off(eventName, callback) {
+    const _self = this
 
-    let callbacks = _self._callbacks[eventName];
+    const callbacks = _self._callbacks[eventName]
 
     if (!callbacks) {
-      return;
+      return
     }
 
-    let index = -1;
+    let index = -1
 
     for (let i = 0; i < callbacks.length; i++) {
       if (callbacks[i] === callback) {
-        index = i;
-        break;
+        index = i
+        break
       }
     }
 
     if (index < 0) {
-      return;
+      return
     }
 
-    _self._callbacks[eventName].splice(index, 1);
+    _self._callbacks[eventName].splice(index, 1)
   }
   /**
    * 触发事件
    */
 
-  trigger (eventName) {
-    let _self = this;
+  trigger(eventName) {
+    const _self = this
 
-    console.log('触发事件:' + eventName);
-    let callbacks = _self._callbacks[eventName];
+    console.log(`触发事件:${eventName}`)
+    const callbacks = _self._callbacks[eventName]
 
     if (!callbacks || !callbacks.length) {
-      return;
+      return
     }
 
-    let args = Array.prototype.slice.call(arguments, 1);
+    const args = Array.prototype.slice.call(arguments, 1)
 
     for (let i = 0; i < callbacks.length; i++) {
-      callbacks[i].apply(this, args);
+      callbacks[i].apply(this, args)
     }
   }
 }
 
-const encryptMobile = function (mobile) {
+const encryptMobile = function(mobile) {
   if (mobile) {
-    return mobile.substring(0, 3) + '****' + mobile.substring(mobile.length - 4);
-  } else {
-    return '';
+    return `${mobile.substring(0, 3)}****${mobile.substring(mobile.length - 4)}`
   }
-};
+  return ''
+}
 
-function copyValue (value) {
+function copyValue(value) {
   uni.setClipboardData({
     data: value
-  });
-};
+  })
+}
 
-function makePhoneCall (value) {
-  console.log(getApp().globalData.userSystem);
+function makePhoneCall(value) {
+  console.log(getApp().globalData.userSystem)
 
   if (getApp().globalData.userSystem.indexOf('IOS') != -1) {
     uni.makePhoneCall({
       phoneNumber: value
-    });
+    })
   } else {
     uni.showModal({
       title: '',
@@ -419,17 +415,17 @@ function makePhoneCall (value) {
       confirmText: '拨打',
       cancelColor: '#333333',
       confirmColor: '#0659EE',
-      success: (res) => {
+      success: res => {
         if (res.confirm) {
           uni.makePhoneCall({
             phoneNumber: value
-          });
+          })
         }
       }
-    });
+    })
   }
-};
-function getClientTitleBarInfo () {
+}
+function getClientTitleBarInfo() {
   try {
     const info = uni.getSystemInfoSync()
     const rpxRatio = 750 / info.windowWidth
@@ -456,32 +452,31 @@ let systemInfo = {
   version: undefined
 }
 
-function getMobileType () {
+function getMobileType() {
   if (systemInfo.mobileType) {
     return systemInfo
-  } else {
-    const res = uni.getSystemInfoSync()
-    const system = res.system.toLowerCase()
-    const mobileType = system.indexOf('ios') > -1 ? 'ios' : 'android'
-    systemInfo = {
-      mobileType,
-      system,
-      version: res.version
-    }
-    return systemInfo
   }
+  const res = uni.getSystemInfoSync()
+  const system = res.system.toLowerCase()
+  const mobileType = system.indexOf('ios') > -1 ? 'ios' : 'android'
+  systemInfo = {
+    mobileType,
+    system,
+    version: res.version
+  }
+  return systemInfo
 }
 
 // 防抖
 const debounce = (fn, delay) => {
-  var timer = null
+  let timer = null
   // eslint-disable-next-line space-before-function-paren
-  return function () {
-    var context = this
-    var args = arguments
+  return function() {
+    const context = this
+    const args = arguments
     clearTimeout(timer)
     // eslint-disable-next-line space-before-function-paren
-    timer = setTimeout(function () {
+    timer = setTimeout(function() {
       fn.apply(context, args)
     }, delay)
   }
@@ -500,7 +495,7 @@ const copyInfo = (str, message) => {
     if (str) {
       uni.setClipboardData({
         data: str,
-        success (res) {
+        success(res) {
           if (message) {
             showTip(message)
           } else {
@@ -508,7 +503,7 @@ const copyInfo = (str, message) => {
           }
           resolve(res)
         },
-        fail () {
+        fail() {
           showTip('复制失败，请重新尝试！')
         }
       })
@@ -519,7 +514,7 @@ const copyInfo = (str, message) => {
 /**
  * 获取地址文本
  */
-const concatAddress = (data) => {
+const concatAddress = data => {
   if (!data) {
     return ''
   }
@@ -535,27 +530,25 @@ const h5Count = () => {
   return j
 }
 
-const parseScene = function (querystring) {
-  const list = querystring.split(';');
-  const ret = {};
+const parseScene = function(querystring) {
+  const list = querystring.split(';')
+  const ret = {}
 
-  list.forEach(function (item) {
-    const slices = item.split(':');
-    const key = slices[0];
-    const val = slices[1];
+  list.forEach(function(item) {
+    const slices = item.split(':')
+    const key = slices[0]
+    const val = slices[1]
 
     if (ret[key]) {
-      ret[key] = Array.isArray(ret[key]) ? ret[key] : [ret[key]];
-      ret[key].push(val);
+      ret[key] = Array.isArray(ret[key]) ? ret[key] : [ret[key]]
+      ret[key].push(val)
     } else {
-      ret[key] = val;
+      ret[key] = val
     }
-  });
+  })
 
-  return ret;
-};
-
-
+  return ret
+}
 
 module.exports = {
   formatTime,
@@ -593,4 +586,4 @@ module.exports = {
   concatAddress,
   parseScene,
   h5Count
-};
+}
