@@ -220,6 +220,14 @@ page {
   background: #0659ee;
   color: #fff;
 }
+.date-zone .date-zone-cus{
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.date-zone-cus-txt {
+  font-size: 24rpx;
+}
 .flexBetween {
   display: flex;
   align-items: center;

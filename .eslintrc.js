@@ -9,7 +9,10 @@ module.exports = {
   extends: '@zto/eslint-config-zto/js-vue',
   rules: {
     'prettier/prettier': ['warn'],
-    'no-console': 'off'
+    'no-console': 'off',
+    'vue/no-template-shadow':'off',
+    'no-nested-ternary': 0,
+    camelcase: "off",
   },
   // parser: "vue-eslint-parser",
   parserOptions: {
