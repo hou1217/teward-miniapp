@@ -1,4 +1,5 @@
-import { login, wxGetUserInfo, miniappLogin, wxLogin } from '@/utils/service'
+import { login, wxGetUserInfo, miniappLogin, wxLogin, setBuriedPoint } from '@/utils/service'
+
 export const commonMixin = {
   data() {
     return {
@@ -6,10 +7,9 @@ export const commonMixin = {
       canIUseGetUserProfile: false
     }
   },
-  computed: {
-  },
+  computed: {},
   onLoad() {
-    if (wx.getUserProfile) {
+    if (uni.getUserProfile) {
       this.canIUseGetUserProfile = true
     }
   },
@@ -31,21 +31,21 @@ export const commonMixin = {
       this.handleUserInfo(e)
     },
     handleUserInfo(e) {
-      let that = this;
-      if (e.detail.errMsg == 'getUserInfo:fail auth deny') {
-        console.log('用户拒绝授权');
-        return;
+      const that = this
+      if (e.detail.errMsg === 'getUserInfo:fail auth deny') {
+        console.log('用户拒绝授权')
+        return
       }
       login().then(() => {
         if (that.pageName === 'home') {
-          that.onShowClone3389({});
-          that.onLoadClone3389({}, {}); // 事件埋点
-          let params = {
+          that.onShowClone3389({})
+          that.onLoadClone3389({}, {}) // 事件埋点
+          const params = {
             eventId: '00002'
-          };
-          setBuriedPoint(params);
+          }
+          setBuriedPoint(params)
         }
-      });
+      })
       if (that.pageName === 'home') {
         this.onCloseAuthPopup()
       }
@@ -53,34 +53,35 @@ export const commonMixin = {
     /**
      * 判断用户授权
      */
-    async queryHandleUserAuth() {
+    queryHandleUserAuth() {
       return new Promise((resolve, reject) => {
         const app = getApp()
         if (!app.globalData.store.getters.mobile || !app.globalData.store.getters.userInfo) {
-          const des = this.queryLogin();
+          const des = this.queryLogin()
           resolve(des)
           return
         }
         resolve(true)
       })
     },
-    async queryLogin() {
+    queryLogin() {
       return new Promise((resolve, reject) => {
-        wxGetUserInfo().then(async res => {
-          if (!res) {
-            this.authVisible = true
+        wxGetUserInfo()
+          .then(async res => {
+            if (!res) {
+              this.authVisible = true
+              resolve(false)
+              return
+            }
+            const resp = await this.wxLogin()
+            resolve(resp)
+          })
+          .catch(() => {
             resolve(false)
-            return
-          }
-          const resp = await this.wxLogin()
-          resolve(resp)
-        }).catch(() => {
-          resolve(false)
-        })
+          })
       })
-
     },
-    async wxLogin() {
+    wxLogin() {
       return new Promise((resolve, reject) => {
         wxLogin()
           .then(async res => {
@@ -89,7 +90,7 @@ export const commonMixin = {
             // console.log('----userInfo:', getApp().globalData.store.getters.userInfo)
             return flag
           })
-          .then((res) => {
+          .then(res => {
             console.log('----name1:', res)
             if (!res) {
               uni.showModal({
@@ -100,20 +101,21 @@ export const commonMixin = {
                 cancelColor: '#333333',
                 confirmColor: '#0659EE',
                 success(res) {
-                  uni.hideLoading();
+                  uni.hideLoading()
                   if (res.confirm) {
                     uni.navigateTo({
                       url: '/pages/authorization/authorization'
-                    });
+                    })
                   }
                 }
               })
             }
             resolve(res)
-          }).catch(() => {
+          })
+          .catch(() => {
             resolve(false)
           })
       })
-    },
+    }
   }
 }
