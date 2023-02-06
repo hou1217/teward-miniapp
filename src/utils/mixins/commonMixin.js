@@ -31,22 +31,24 @@ export const commonMixin = {
       this.handleUserInfo(e)
     },
     handleUserInfo(e) {
-      const that = this
+      const self = this
       if (e.detail.errMsg === 'getUserInfo:fail auth deny') {
         console.log('用户拒绝授权')
         return
       }
       login().then(() => {
-        if (that.pageName === 'home') {
-          that.onShowClone3389({})
-          that.onLoadClone3389({}, {}) // 事件埋点
+        if (self.pageName === 'home') {
+          self.onShowClone3389({})
+          self.onLoadClone3389({}, {}) // 事件埋点
           const params = {
             eventId: '00002'
           }
           setBuriedPoint(params)
+        } else if (self.pageName === 'ztoopen') {
+          self.reloadData()
         }
       })
-      if (that.pageName === 'home') {
+      if (self.pageName === 'home' || self.pageName === 'ztoopen') {
         this.onCloseAuthPopup()
       }
     },

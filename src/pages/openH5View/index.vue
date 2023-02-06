@@ -1,22 +1,39 @@
 <template>
   <view>
     <web-view v-if="isShow" :src="src" @message="postMessage"></web-view>
+    <!-- 授权弹窗 -->
+    <zto-wx-auth
+      :authVisible="authVisible"
+      :canIUseGetUserProfile="canIUseGetUserProfile"
+      @onCloseAuthPopup="onCloseAuthPopup"
+      @getUserProfile="getUserProfile"
+      @getUserInfo="getUserInfo"
+    ></zto-wx-auth>
   </view>
 </template>
 
 <script>
 import { h5Count } from '@/utils/util'
+import { commonMixin } from '@/utils/mixins/commonMixin'
+import ztoWxAuth from '../../components/zto-wx-auth/zto-wx-auth'
 
 export default {
   name: 'ztoopen', // 商家服务开发平台H5
+  components: {
+    ztoWxAuth
+  },
+  mixins: [commonMixin],
   data() {
     return {
+      pageName: 'ztoopen',
       src: '',
-      isShow: true,
+      isShow: false,
       options: null,
       loadUrl: 'https://open-platform-housekeeper-h5.test.ztosys.com/', // 测试环境
       // loadUrl: 'https://open-h5.zt-express.com/', // 正式环境
-      shareMessageData: null
+      shareMessageData: null,
+      activityVisible: false,
+      isFirstLoad: true
     }
   },
   onShareAppMessage() {
@@ -35,17 +52,31 @@ export default {
       imageUrl: 'https://fscdn.zto.com/fs41/M03/20/99/CgRReWPaIcSAL2cEAAk27ev6TEg949.png'
     }
   },
-  onLoad(options) {
+  async onLoad(options) {
     this.options = options
+    // 查询登陆情况
+    const res = await this.queryHandleUserAuth()
+    this.isShow = !!res
+    if (res) {
+      this.applyUrl(this.options)
+    }
   },
   onShow() {
-    this.applyUrl(this.options)
+    if (!this.isFirstLoad) {
+      this.applyUrl(this.options)
+    }
+    this.isFirstLoad = false
   },
   onHide() {
     // 禁止缓存
     // this.isShow = false
   },
   methods: {
+    // 微信授权成功返回重新查询登陆情况
+    async reloadData() {
+      const res = await this.queryHandleUserAuth()
+      this.isShow = !!res
+    },
     applyUrl(options) {
       const that = this
       let url
