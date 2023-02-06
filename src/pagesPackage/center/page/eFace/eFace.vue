@@ -157,7 +157,7 @@
             <input
               v-model="form.companyId"
               class="input"
-              :disabled="oldList && oldList.electronicAccount ? true : false"
+              :disabled="(oldList && oldList.electronicAccount ? true : false) || shortLinkCode"
               placeholder="请输入面单账号或客户编码"
               placeholder-class="placeholder32"
               confirm-type="done"
