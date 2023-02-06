@@ -73,3 +73,13 @@ export const addCrmGrantPhoneApi = ({ shortLinkCode = '', authCode = '' } = {}) 
 export const getGraphicCodeApi = ({ type = 9 } = {}) => {
   return invokeAuthenticate(`${baseUrl}/getGraphicCode`, { data: { type } }, '1')
 }
+
+/**
+ * 根据客户编码判断是否还有可绑定面单
+ * @param keyword 客户编码
+ * @returns {Promise<unknown>}
+ */
+export const hasUnboundSheetListApi = ({ keyword = '' } = {}) => {
+  return invokeAuthenticate(`${baseUrl}/hasUnboundSheetList`, { data: { keyword } }, '1')
+}
+
