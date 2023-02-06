@@ -40,10 +40,10 @@ export default {
       crmGrantMobile: undefined
     }
   },
-  onLoad(options) {
+  async onLoad(options) {
     app.globalData.zcatTrack('客户名片信息-分享码验证', '浏览')
     if (options?.shortLinkCode) this.shortLinkCode = decodeURIComponent(options.shortLinkCode).replace(/^\s+|\s+$/g, '')
-    if (this.handleUserAuth()) {
+    if (await this.handleUserAuth()) {
       this.queryLinkStateAndCrmGrant()
     } else {
       this.alertToLogin()

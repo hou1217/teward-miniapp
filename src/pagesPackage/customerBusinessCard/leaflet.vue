@@ -8,26 +8,44 @@
 </template>
 
 <script>
+import { hasUnboundSheetListApi } from '@/api/customerBusinessCard/index.js'
+
 const app = getApp()
 export default {
   name: 'leaflet',
   data() {
     return {
       shortLinkCode: '',
-      crmCustomerCode: ''
+      crmCustomerCode: '',
+      isHasUnBound: true
     }
   },
   onLoad(options = {}) {
     app.globalData.zcatTrack('客户名片信息-快递管家宣传页面', '浏览')
     this.shortLinkCode = decodeURIComponent(options.shortLinkCode || '')
     this.crmCustomerCode = options.crmCustomerCode || ''
+    this.queryHasUnBound()
   },
   methods: {
     toEFace() {
+      if (!this.isHasUnBound) {
+        uni.switchTab({
+          url: `/pages/index/index`
+        })
+        return
+      }
       app.globalData.zcatTrack('客户名片信息-快递管家宣传页面', '立即使用')
       uni.navigateTo({
         url: `/pagesPackage/center/page/eFace/eFace?shortLinkCode=${this.shortLinkCode}&crmCustomerCode=${this.crmCustomerCode}`
       })
+    },
+    async queryHasUnBound() {
+      const { status } = await hasUnboundSheetListApi({ keyword: this.crmCustomerCode })
+      if (status) {
+        this.isHasUnBound = true
+      } else {
+        this.isHasUnBound = false
+      }
     }
   }
 }
