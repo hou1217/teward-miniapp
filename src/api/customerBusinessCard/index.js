@@ -82,4 +82,3 @@ export const getGraphicCodeApi = ({ type = 9 } = {}) => {
 export const hasUnboundSheetListApi = ({ keyword = '' } = {}) => {
   return invokeAuthenticate(`${baseUrl}/hasUnboundSheetList`, { data: { keyword } }, '1')
 }
-
