@@ -1,6 +1,6 @@
 <template>
   <view>
-    <web-view v-if="isShow" :src="src" @message="postMessage"></web-view>
+    <web-view v-if="isShow" :src="scene" @message="postMessage"></web-view>
     <!-- 授权弹窗 -->
     <zto-wx-auth
       :authVisible="authVisible"
@@ -26,7 +26,7 @@ export default {
   data() {
     return {
       pageName: 'ztoopen',
-      src: '',
+      scene: '',
       isShow: false,
       options: null,
       loadUrl: 'https://open-platform-housekeeper-h5.test.ztosys.com/', // 测试环境
@@ -41,7 +41,7 @@ export default {
     if (this.shareMessageData) {
       return {
         title: this.shareMessageData.title || '中通官方商家服务解决方案',
-        path: `${this.$urls.OPEN_H5_VIEW}?src=${encodeURIComponent(this.loadUrl)}` || path,
+        path: `${this.$urls.OPEN_H5_VIEW}?scene=${encodeURIComponent(this.loadUrl)}` || path,
         imageUrl:
           this.shareMessageData.imgUrl || 'https://fscdn.zto.com/fs41/M03/20/99/CgRReWPaIcSAL2cEAAk27ev6TEg949.png'
       }
@@ -53,6 +53,7 @@ export default {
     }
   },
   async onLoad(options) {
+    // console.log('----openH5View:', options)
     this.options = options
     // 查询登陆情况
     const res = await this.queryHandleUserAuth()
@@ -80,8 +81,8 @@ export default {
     applyUrl(options) {
       const that = this
       let url
-      if (options && options.src) {
-        const urlSrc = decodeURIComponent(options.src)
+      if (options && options.scene) {
+        const urlSrc = decodeURIComponent(options.scene)
         if (options.title) {
           uni.setNavigationBarTitle({
             title: options.title
@@ -91,7 +92,7 @@ export default {
       } else {
         url = `${this.loadUrl}?${h5Count()}`
       }
-      that.src = url
+      that.scene = url
       that.isShow = true
     },
     // 获取分享内容
