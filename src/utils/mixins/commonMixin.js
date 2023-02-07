@@ -107,9 +107,9 @@ export const commonMixin = {
                   uni.hideLoading()
                   if (res.confirm) {
                     let url = '/pages/authorization/authorization'
-                    if(that.pageName === 'ztoopen'){
-                      const pa = that.options.scene ? '&scene=' + that.options.scene : ''
-                       url = url + '?from=ztoopen' + pa
+                    if (that.pageName === 'ztoopen') {
+                      const pa = that.options.scene ? `&scene=${that.options.scene}` : ''
+                      url = `${url}?from=ztoopen${pa}`
                     }
                     // console.log('----url123:', url)
                     uni.navigateTo({
