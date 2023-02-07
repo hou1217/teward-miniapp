@@ -6,7 +6,7 @@
       src="https://fscdn.zto.com/fs41/M02/04/BF/CgRRbWPWIaSAPZ4hAAAxTc7MW3A348.png"
     />
     <view class="codetitle">授权已过期</view>
-    <view class="codetdetail">该授权已过期，请联系“中通湖南网点” 重新获取新的链接</view>
+    <view class="codetdetail">该授权已过期，请联系中通{{ siteInfoCO.siteName }}网点重新获取新的链接</view>
     <view v-if="siteInfoCO.contactNumber" class="codebtn" @tap="onPhoneCall">联系网点</view>
   </view>
 </template>
