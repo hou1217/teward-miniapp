@@ -113,7 +113,11 @@
                 <view class="picker" :class="form.expressName ? '' : 'placeholder32'">
                   {{ form.expressName ? form.expressName : '请选择快递公司' }}</view
                 >
-                <image class="right-icon" src="/pagesPackage/static/image/icn_dropdown.png"></image>
+                <image
+                  v-if="!shortLinkCode"
+                  class="right-icon"
+                  src="/pagesPackage/static/image/icn_dropdown.png"
+                ></image>
               </view>
             </picker>
           </view>
