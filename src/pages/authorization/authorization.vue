@@ -185,7 +185,7 @@
 										},
 									})
 									const lastPage = getCurrentPages()[getCurrentPages().length - 2]
-									lastPage.onLoad(this.options.from === 'scan' ? {
+									lastPage.onLoad(this.options.from === 'scan' || this.options.from === 'ztoopen' ? {
 										scene: this.options.scene
 									} : {})
 								})
@@ -219,7 +219,7 @@
 					},
 				})
 				const lastPage = getCurrentPages()[getCurrentPages().length - 2]
-				lastPage.onLoad(this.options.from === 'scan' ? {
+				lastPage.onLoad(this.options.from === 'scan' || this.options.from === 'ztoopen' ? {
 					scene: this.options.scene
 				} : {})
 			},
@@ -227,8 +227,11 @@
 			bindPhonePage: function() {
 				const from = this.options.from
 				const scene = this.options.scene
+        const fr = from === 'scan' || from === 'ztoopen' ? `?from=${from}` : ''
+        const sc = scene ? `&scene=${scene}` : ''
+        const url = `/pages/bindPhone/bindPhone${fr}${sc}`
 				uni.navigateTo({
-					url: `/pages/bindPhone/bindPhone${from === 'scan' ? '?from=scan&scene=' + scene : ''}`,
+					url
 				})
 			},
 

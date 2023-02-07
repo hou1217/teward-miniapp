@@ -85,12 +85,12 @@ export default {
                             eventId: '00004'
                         };
                         setBuriedPoint(params);
-                        if (this.options.from === 'scan') {
+                        if (this.options.from === 'scan' || this.options.from === 'ztoopen') {
 						  uni.navigateBack({
 							delta: -2,
 						  })
 						  const lastPage = getCurrentPages()[getCurrentPages().length - 3]
-						  lastPage.onLoad(this.options.from === 'scan' ? { scene: this.options.scene }: {})
+						  lastPage.onLoad(this.options.from === 'scan' || this.options.from === 'ztoopen' ? { scene: this.options.scene }: {})
                         } else {
                           uni.reLaunch({
                               url: '/pages/index/index'
@@ -140,12 +140,12 @@ export default {
 					                eventId: '00004'
 					            };
 					            setBuriedPoint(params);
-								if (this.options.from === 'scan') {
+								if (this.options.from === 'scan' || this.options.from === 'ztoopen') {
 								  uni.navigateBack({
 								    delta: -2,
 								  })
 								  const lastPage = getCurrentPages()[getCurrentPages().length - 3]
-								  lastPage.onLoad(this.options.from === 'scan' ? { scene: this.options.scene }: {})
+								  lastPage.onLoad(this.options.from === 'scan' || this.options.from === 'ztoopen' ? { scene: this.options.scene }: {})
 								} else {
 								  uni.reLaunch({
 								      url: '/pages/index/index'
