@@ -13,6 +13,7 @@
 </template>
 
 <script>
+import { getToken } from '@/utils/service'
 import { h5Count } from '@/utils/util'
 import { commonMixin } from '@/utils/mixins/commonMixin'
 import ztoWxAuth from '../../components/zto-wx-auth/zto-wx-auth'
@@ -88,9 +89,12 @@ export default {
             title: options.title
           })
         }
-        url = urlSrc.indexOf('?') !== -1 ? urlSrc + h5Count() : `${urlSrc}?${h5Count()}`
+        url =
+          urlSrc.indexOf('?') !== -1
+            ? `${urlSrc}token=${getToken()}&${h5Count()}`
+            : `${urlSrc}?token=${getToken()}&${h5Count()}`
       } else {
-        url = `${this.loadUrl}?${h5Count()}`
+        url = `${this.loadUrl}?token=${getToken()}&${h5Count()}`
       }
       that.scene = url
       that.isShow = true
