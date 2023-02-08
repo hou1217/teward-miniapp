@@ -28,14 +28,13 @@
       <view class="content">
         <view v-for="(item, index) in sheetInfo.list" :key="index" class="cell">
           <view class="cell-left">
+            <view v-if="item.enable === '0'" class="nouse">禁用</view>
             <view class="cell-left-top">
               <image class="platform-icon" :src="item.platformIcon"></image>
               <text>{{ item.companyId }}</text>
               <i class="iconfont icon-copy copy-icon" @click="() => copyValue(item.companyId)"></i>
             </view>
-            <view class="cell-left-bottom">
-              绑定店铺：{{ item.shopName }}
-            </view>
+            <view class="cell-left-bottom"> 绑定店铺：{{ item.shopName }} </view>
           </view>
           <view
             v-if="item.eOrderType === 1 || item.eOrderType === '1'"
@@ -45,9 +44,10 @@
             <i class="iconfont icon-key"></i>
             <text>查看密钥</text>
           </view>
-          <view v-if="item.eOrderType !== 1 && item.eOrderType !== '1' && item.eOrderType !== 4 && item.eOrderType !== '1'"
-                  class="cell-right"
-                  @click="() => toLeaflet()"
+          <view
+            v-if="item.eOrderType !== 1 && item.eOrderType !== '1' && item.eOrderType !== 4 && item.eOrderType !== '1'"
+            class="cell-right"
+            @click="() => toLeaflet()"
           >
             <text>绑定快递管家</text>
           </view>
@@ -88,7 +88,7 @@
           <i class="iconfont icon-copy copy-icon" @click="() => copyValue(popupInfo.code)"></i>
         </view>
         <view class="secret"
-          >秘钥: <text>{{ popupInfo.secret }}</text></view
+          >密钥: <text>{{ popupInfo.secret }}</text></view
         >
         <view class="btns" @click="() => copyValue(popupInfo.secret)">复制密钥</view>
       </view>
@@ -146,6 +146,15 @@ export default {
     this.shortLinkCode = decodeURIComponent(options.shortLinkCode || '')
     this.queryCrmCustomerCard()
   },
+  onShareAppMessage(ops) {
+    const url = `/pagesPackage/customerBusinessCard/checkLinkCode?shortLinkCode=${encodeURIComponent(
+      this.shortLinkCode
+    )}`
+    return {
+      title: `客户名片`,
+      path: url
+    }
+  },
   methods: {
     copyValue(content) {
       copyValue(content)
@@ -192,7 +201,9 @@ export default {
     toLeaflet() {
       app.globalData.zcatTrack('客户名片信息', '点击-快递管家入口')
       uni.navigateTo({
-        url: `./leaflet?shortLinkCode=${encodeURIComponent(this.shortLinkCode)}&crmCustomerCode=${this.customerInfo.crmCustomerCode}`
+        url: `./leaflet?shortLinkCode=${encodeURIComponent(this.shortLinkCode)}&crmCustomerCode=${
+          this.customerInfo.crmCustomerCode
+        }`
       })
     },
     toOpenPlatform() {
@@ -316,8 +327,8 @@ export default {
         }
 
         .copy-icon {
-          width: 28rpx;
-          height: 28rpx;
+          width: 32rpx;
+          height: 32rpx;
           margin-left: 8rpx;
           margin-top: -8rpx;
           color: #fff;
@@ -369,7 +380,7 @@ export default {
       box-sizing: border-box;
       .cell {
         height: 152rpx;
-        border-bottom: 2rpx solid #e6e6e6;
+        border-bottom: 1rpx solid #e6e6e6;
         padding: 32rpx 0;
         box-sizing: border-box;
         display: flex;
@@ -377,6 +388,18 @@ export default {
         .cell-left {
           flex-grow: 1;
           width: calc(100% - 188rpx);
+          position: relative;
+          .nouse {
+            position: absolute;
+            top: -32rpx;
+            left: 0;
+            line-height: 28rpx;
+            color: #dc454b;
+            font-size: 20rpx;
+            padding: 0 8rpx;
+            border-radius: 0 0 8rpx 8rpx;
+            background: rgba(250, 229, 230, 1);
+          }
           .cell-left-top {
             display: flex;
             align-items: center;
@@ -525,10 +548,14 @@ export default {
     }
     .ad-wrap {
       width: 100%;
-      height: 168rpx;
+      height: 178rpx;
+      padding: 0 20rpx;
+      box-sizing: border-box;
       image {
+        display: block;
         width: 100%;
         height: 100%;
+        border-radius: 24rpx;
       }
     }
   }

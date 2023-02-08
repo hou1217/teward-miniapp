@@ -33,7 +33,13 @@
       </view>
       <view class="input">
         <view class="inputinner">
-          <input v-model="imageCode" type="text" placeholder="请输入" placeholder-style="font-size:28rpx" />
+          <input
+            v-model="imageCode"
+            type="text"
+            placeholder="请输入"
+            cursor-spacing="80"
+            placeholder-style="font-size:28rpx"
+          />
         </view>
         <image :src="codeImage" class="codeImage" @tap="onChangeCodeImage" />
       </view>
