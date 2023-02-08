@@ -26,11 +26,20 @@ export default {
     this.crmCustomerCode = options.crmCustomerCode || ''
     this.queryHasUnBound()
   },
+  onUnload() {
+    this.isHasUnBound = true
+  },
   methods: {
     toEFace() {
       if (!this.isHasUnBound) {
-        uni.switchTab({
-          url: `/pages/index/index`
+        uni.showToast({
+          title: '该客户名片下所有电子面单账号均已被绑定，无需再次绑定',
+          duration: 2000,
+          complete: () => {
+            uni.switchTab({
+              url: `/pages/index/index`
+            })
+          }
         })
         return
       }
