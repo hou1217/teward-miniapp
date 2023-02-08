@@ -1221,7 +1221,7 @@ export default {
               siteName: this.siteName,
               siteCode: this.siteCode,
               crmCustomerCode: this.isCustomer ? list.companyId : '',
-              sheetCoList: this.isCustomer ? JSON.stringify(this.hasSelectedList) : [],
+              sheetCoList: this.isCustomer ? this.hasSelectedList : [],
               shortLinkCode: this.shortLinkCode ? this.shortLinkCode : ''
             })
             if (!res.status) {
