@@ -33,12 +33,14 @@ export default {
     toEFace() {
       if (!this.isHasUnBound) {
         uni.showToast({
-          title: '该客户名片下所有电子面单账号均已被绑定，无需再次绑定',
+          title: '电子面单账号均已被绑定',
           duration: 2000,
           complete: () => {
-            uni.switchTab({
-              url: `/pages/index/index`
-            })
+            setTimeout(() => {
+              uni.switchTab({
+                url: `/pages/index/index`
+              })
+            }, 2000)
           }
         })
         return
