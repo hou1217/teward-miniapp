@@ -30,8 +30,8 @@ export default {
       scene: '',
       isShow: false,
       options: null,
-      loadUrl: 'https://open-platform-housekeeper-h5.test.ztosys.com/', // 测试环境
-      // loadUrl: 'https://open-h5.zt-express.com/', // 正式环境
+      // loadUrl: 'https://open-platform-housekeeper-h5.test.ztosys.com/', // 测试环境
+      loadUrl: 'https://open-h5.zt-express.com/', // 正式环境
       shareMessageData: null,
       activityVisible: false,
       isFirstLoad: true
