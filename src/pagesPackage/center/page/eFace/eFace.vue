@@ -1,6 +1,6 @@
 <template>
   <view class="container">
-    <view v-if="!shortLinkCode" class="eface-tab">
+    <view v-if="!shortLinkCode && isShowTab" class="eface-tab">
       <view class="eface-tab-col" :class="active === 1 ? 'active' : ''" @tap="choiceTab(1)">
         <view class="eface-tab-text">账号绑定</view>
         <view class="eface-tab-line"></view>
@@ -526,7 +526,8 @@ export default {
       companyIndex: null,
       source: '',
       crmCustomerCode: undefined, // 客户编码
-      shortLinkCode: undefined // 短链分享码
+      shortLinkCode: undefined, // 短链分享码
+      isShowTab: false
     }
   },
   watch: {
@@ -593,6 +594,7 @@ export default {
     if (!options?.shortLinkCode) {
       this.getElectronicPatternApi()
     }
+    this.isShowTab = true
   },
   /**
    * 生命周期函数--监听页面显示
@@ -1240,7 +1242,8 @@ export default {
             uni.showToast({
               title: res.message,
               icon: 'none',
-              mask: true
+              mask: true,
+              duration: 3000
             })
             setTimeout(() => {
               if (this.shortLinkCode) {
@@ -1663,9 +1666,12 @@ export default {
         .eface-popup-col-left-image {
           width: 36rpx;
           height: 36rpx;
+          flex: 1 auto;
         }
         .eface-popup-col-left-info {
+          width: 596rpx;
           padding-left: 12rpx;
+          box-sizing: border-box;
           .eface-popup-account {
             font-size: 26rpx;
             font-weight: 400;

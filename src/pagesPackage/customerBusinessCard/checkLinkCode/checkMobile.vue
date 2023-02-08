@@ -159,14 +159,16 @@ export default {
         uni.showToast({
           title: '提交成功',
           icon: 'none',
-          mask: true
+          mask: true,
+          duration: 3000
         })
         this.$emit('reloadPage')
       } else {
         uni.showToast({
           title: message,
           icon: 'none',
-          mask: true
+          mask: true,
+          duration: 3000
         })
         this.onChangeCodeImage()
       }
