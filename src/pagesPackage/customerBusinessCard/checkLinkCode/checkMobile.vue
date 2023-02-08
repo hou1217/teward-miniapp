@@ -33,7 +33,13 @@
       </view>
       <view class="input">
         <view class="inputinner">
-          <input v-model="imageCode" type="text" placeholder="请输入" placeholder-style="font-size:28rpx" />
+          <input
+            v-model="imageCode"
+            type="text"
+            placeholder="请输入"
+            cursor-spacing="80"
+            placeholder-style="font-size:28rpx"
+          />
         </view>
         <image :src="codeImage" class="codeImage" @tap="onChangeCodeImage" />
       </view>
@@ -153,14 +159,16 @@ export default {
         uni.showToast({
           title: '提交成功',
           icon: 'none',
-          mask: true
+          mask: true,
+          duration: 3000
         })
         this.$emit('reloadPage')
       } else {
         uni.showToast({
           title: message,
           icon: 'none',
-          mask: true
+          mask: true,
+          duration: 3000
         })
         this.onChangeCodeImage()
       }

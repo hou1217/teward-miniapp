@@ -14,35 +14,40 @@ export const baseUrl = {
   test: 'https://kdgjxcx.gw-test.ztosys.com',
   test2: 'https://kdgjxcx.gw-test.ztosys.com',
   pro: 'https://yddapp.zto.com',
-  mock: ''
+  mock: '',
+  pre: 'https://yddapp.zto.com'
 }[ENV]
 const userCenterCaptchaImageUrl = {
   dev: 'https://mapi-test.zto.cn',
   test: 'https://mapi-test.zto.cn',
   test2: 'https://mapi-test.zto.cn',
   pro: 'https://mapi.zto.com',
-  mock: 'http://yapi.dev.ztosys.com/mock/2334'
+  mock: 'http://yapi.dev.ztosys.com/mock/2334',
+  pre: 'https://mapi.zto.com'
 }[ENV]
 const userCenterUrl = {
   dev: 'http://10.9.35.55:8080',
   test: 'http://10.9.35.55:8080',
   test2: 'http://10.9.35.55:8080',
   pro: 'https://hdgateway.zto.com',
-  mock: 'http://yapi.dev.ztosys.com/mock/2334'
+  mock: 'http://yapi.dev.ztosys.com/mock/2334',
+  pre: 'https://hdgateway.zto.com'
 }[ENV]
 const bsUrl = {
   dev: 'http://10.9.35.91',
   test: 'http://10.9.35.91',
   test2: 'http://10.9.35.91',
   pro: 'https://yundadan.zto.com',
-  mock: 'http://yapi.dev.ztosys.com/mock/2334'
+  mock: 'http://yapi.dev.ztosys.com/mock/2334',
+  pre: 'https://yundadan.zto.com'
 }[ENV]
 const buriedPointUrl = {
   dev: 'http://10.9.44.74:8080',
   test: 'http://10.9.44.74:8080',
   test2: 'http://10.9.44.74:8080',
   pro: 'https://bpgateway.zto.com',
-  mock: 'http://yapi.dev.ztosys.com/mock/2334'
+  mock: 'http://yapi.dev.ztosys.com/mock/2334',
+  pre: 'https://bpgateway.zto.com'
 }[ENV]
 export const wayBillUrl = {
   // dev: 'http://10.10.129.116:8080/index.html',//本地测试
@@ -50,14 +55,16 @@ export const wayBillUrl = {
   pro: 'https://eprint.zto.com/billTrack/index.html',
   test: 'https://eprint.zto.com/billTrack/index.html',
   test2: 'https://eprint.zto.com/billTrack/index.html',
-  mock: 'http://yapi.dev.ztosys.com/mock/2334'
+  mock: 'http://yapi.dev.ztosys.com/mock/2334',
+  pre: 'https://eprint.zto.com/billTrack/index.html'
 }[ENV]
 export const uploadUrl = {
   dev: 'https://keeper.zto.com',
   pro: 'https://keeper.zto.com',
   test: 'https://ksgj.test.ztosys.com',
   test2: 'https://kdgj2.test.ztosys.com',
-  mock: 'http://yapi.dev.ztosys.com/mock/2334'
+  mock: 'http://yapi.dev.ztosys.com/mock/2334',
+  pre: 'https://keeper.zto.com'
 }[ENV] // 广告中心接口域名
 
 export const adBaseUrl = {
@@ -65,7 +72,8 @@ export const adBaseUrl = {
   test: 'https://ad-putting.gw-test.ztosys.com',
   test2: 'https://ad-putting.gw-test.ztosys.com',
   dev: 'https://ad-putting.gw-test.ztosys.com',
-  mock: 'http://yapi.dev.ztosys.com/mock/2334'
+  mock: 'http://yapi.dev.ztosys.com/mock/2334',
+  pre: 'https://ad-putting.gw.zt-express.com'
 }[ENV] // 年度账单H5域名
 
 export const newBillOrigin = {
@@ -74,7 +82,8 @@ export const newBillOrigin = {
   test2: 'https://steward-new-bill.test.ztosys.com',
   // test: 'http://10.10.137.83:8080',
   dev: 'https://steward-new-bill.kf.ztosys.com',
-  mock: 'http://yapi.dev.ztosys.com/mock/2334'
+  mock: 'http://yapi.dev.ztosys.com/mock/2334',
+  pre: 'https://steward-new-bill.zto.com'
 }[ENV] // 获取店铺的对接链接
 export const pddUrlDecrypt = {
   pro: 'https://kdgjpdd.zt-express.com',
@@ -82,7 +91,8 @@ export const pddUrlDecrypt = {
   test: 'https://kdgjpdd.zt-express.com',
   test2: 'https://kdgjpdd.zt-express.com',
   dev: 'https://kdgjpdd.zt-express.com',
-  mock: 'https://kdgjpdd.zt-express.com'
+  mock: 'https://kdgjpdd.zt-express.com',
+  pre: 'https://kdgjpdd.zt-express.com'
 }[ENV] // 年度账单H5域名
 export const getShopLink = (platform, userid) => {
   const link = `${bsUrl}/authForMini?platform=${platform}&user=${userid}&token=${dto.getUserDto.xToken}`
@@ -162,6 +172,8 @@ export const invokeAuthenticate = (url, params, version) => {
     }
     if (ENV === 'test2') {
       params.header['x-dubbo-tag'] = 'fat2'
+    } else if (ENV === 'pre') {
+      params.header['x-dubbo-tag'] = 'pre'
     }
     console.log(`version:${version}`)
 
@@ -169,6 +181,9 @@ export const invokeAuthenticate = (url, params, version) => {
       params.header['X-Ca-Version'] = '2'
     } else {
       params.header['X-Ca-Version'] = version
+    }
+    if (url === `${baseUrl}/bindEorderAccount`) {
+      params.header['content-type'] = 'application/json;charset=UTF-8'
     }
   }
 
@@ -188,6 +203,8 @@ function invokePermit(url, params, version) {
     }
     if (ENV === 'test2') {
       params.header['x-dubbo-tag'] = 'fat2'
+    } else if (ENV === 'pre') {
+      params.header['x-dubbo-tag'] = 'pre'
     }
     if (version) {
       params.header['X-Ca-Version'] = version
@@ -205,6 +222,8 @@ function invokePermitNoOpenid(url, params, _rm, version) {
   }
   if (ENV === 'test2') {
     params.header['x-dubbo-tag'] = 'fat2'
+  } else if (ENV === 'pre') {
+    params.header['x-dubbo-tag'] = 'pre'
   }
   if (version) {
     params.header['X-Ca-Version'] = version
@@ -1900,7 +1919,7 @@ export const getSmsCodeCommonCurrentApi = params => {
 }
 // 账号绑单
 export const bindEorderAccountApi = params => {
-  return invokeAuthenticate(`${baseUrl}/bindEorderAccount`, { data: params }, '1')
+  return invokeAuthenticate(`${baseUrl}/bindEorderAccount`, { data: params }, '2')
 }
 // 账号绑单发送短信验证码
 export const sendElectronicBindingSmsApi = params => {
