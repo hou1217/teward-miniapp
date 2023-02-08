@@ -233,6 +233,13 @@ export const getToken = (url, params) => {
 
   return null
 }
+export const getUnionid = (url, params) => {
+  const userDto = dto.getUserDto
+  if (userDto && userDto.unionid && userDto.unionid != undefined && userDto.unionid != 'undefined') {
+    return userDto.unionid
+  }
+  return null
+ }
 // #ifdef MP
 const fsm = uni.getFileSystemManager()
 // #endif
