@@ -84,6 +84,7 @@ export const commonMixin = {
       })
     },
     wxLogin() {
+      const that = this
       return new Promise((resolve, reject) => {
         wxLogin()
           .then(async res => {
@@ -105,8 +106,14 @@ export const commonMixin = {
                 success(res) {
                   uni.hideLoading()
                   if (res.confirm) {
+                    let url = '/pages/authorization/authorization'
+                    if (that.pageName === 'ztoopen') {
+                      const pa = that.options.scene ? `&scene=${that.options.scene}` : ''
+                      url = `${url}?from=ztoopen${pa}`
+                    }
+                    // console.log('----url123:', url)
                     uni.navigateTo({
-                      url: '/pages/authorization/authorization'
+                      url
                     })
                   }
                 }
