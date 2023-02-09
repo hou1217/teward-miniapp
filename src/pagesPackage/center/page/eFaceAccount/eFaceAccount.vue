@@ -81,7 +81,7 @@
 									<view class="account-box">
 										<view class="account-companyId">账号：{{item.electronicAccount || '无'}}</view>
 										<view class="cooperation" v-if="item.electronicStatusStr">
-										
+
 										<view class="teamwork" :class="[item.electronicStatusStr==='合作中'?'':'forbidden']">
 											{{item.electronicStatusStr==='合作中'?'合作中':'终止合作'}}
 										</view>
@@ -91,14 +91,14 @@
 										{{item.electronicAmountStr}}
 									</view>
 								</view>
-								
+
 							</view>
 						</view>
 						<view class="account-bottom">
 							<view class="account-bottom-left">共享自“{{ item.shareFromUserName }}”的电子面单</view>
 						</view>
 					</view>
-					
+
 				</view>
 			</view>
 
@@ -176,7 +176,7 @@
 												:class="[item.electronicStatusStr==='启用'?'':'forbidden']">
 												{{item.electronicStatusStr}}
 											</view>
-											
+
 										</view>
 									</view>
 									<view class="account-count">{{item.electronicAmountStr}}
@@ -210,7 +210,7 @@
 
 							</view>
 							<view class="account-header-right">
-								<image class="auth-type-icon" v-if="item.shareFrom === 3"
+								<image class="auth-type-icon" v-if="item.electronicList[0].shareFrom === 3"
 									src="https://fscdn.zto.com/fs41/M09/D3/1E/CgRReWPBRFGAZUOKAAANs4uIAcU809.png">
 								</image>
 							</view>
@@ -673,7 +673,7 @@
 							this.ownList.onLines.forEach(item => {
 								this.myAccount = this.myAccount + item.electronicList.length
 							})
-							
+
 							console.log('this.ownList.onLines', this.ownList.onLines)
 						})
 
@@ -1176,7 +1176,7 @@
 						align-items: center;
 						justify-content: space-between;
 
-						
+
 					}
 
 				}
