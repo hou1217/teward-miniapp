@@ -1,7 +1,7 @@
 <template>
   <view class="checkwrapper">
     <view class="checkheader">
-      <image mode="widthFix" src="https://fscdn.zto.com/fs41/M02/6A/7B/CgRReWPWK_KACIjGAAKaO-_xHh8948.png" />
+      <image mode="widthFix" src="https://fscdn.zto.com/fs21/M01/35/53/CgRRhWPjw2SAWSibAAK2z_VzrEk389.png" />
     </view>
     <view class="contents">
       <Uneffectiveness v-if="showStatus === 10" :siteInfoCO="siteInfoCO" />
@@ -14,6 +14,14 @@
       />
       <CheckError v-if="showStatus === 30" :errorMessage="errorMessage" />
     </view>
+    <!-- 授权弹窗 -->
+    <zto-wx-auth
+      :authVisible="authVisible"
+      :canIUseGetUserProfile="canIUseGetUserProfile"
+      @onCloseAuthPopup="onCloseAuthPopup"
+      @getUserProfile="getUserProfile"
+      @getUserInfo="getUserInfo"
+    ></zto-wx-auth>
   </view>
 </template>
 <script>
@@ -22,14 +30,18 @@ import CheckMobile from './checkMobile'
 import CheckError from './checkError'
 import { queryLinkStateAndCrmGrantApi } from '@/api/customerBusinessCard/index.js'
 import { wxLogin, wxGetUserInfo, miniappLogin } from '@/utils/service.js'
+import { commonMixin } from '@/utils/mixins/commonMixin'
+import ztoWxAuth from '@/components/zto-wx-auth/zto-wx-auth'
 
 const app = getApp()
 export default {
   components: {
     Uneffectiveness,
     CheckMobile,
-    CheckError
+    CheckError,
+    ztoWxAuth
   },
+  mixins: [commonMixin],
   data() {
     return {
       shortLinkCode: undefined,
@@ -42,14 +54,18 @@ export default {
   },
   onLoad(options) {
     app.globalData.zcatTrack('客户名片信息-分享码验证', '浏览')
-    if (options?.shortLinkCode) this.shortLinkCode = decodeURIComponent(options.shortLinkCode).replace(/^\s+|\s+$/g, '')
+    if (options?.shareCode) this.shortLinkCode = decodeURIComponent(options.shareCode).replace(/^\s+|\s+$/g, '')
   },
   async onShow() {
-    if (await this.handleUserAuth()) {
+    const res = await this.queryHandleUserAuth()
+    if (res) {
       this.queryLinkStateAndCrmGrant()
-    } else {
-      this.alertToLogin()
     }
+    // if (await this.handleUserAuth()) {
+    //   this.queryLinkStateAndCrmGrant()
+    // } else {
+    //   this.alertToLogin()
+    // }
   },
   onUnload() {
     this.shortLinkCode = undefined
