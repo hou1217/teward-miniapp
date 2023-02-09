@@ -6,7 +6,7 @@ const { zcat } = require('./zcat.uni.min.js')
 
 const CONTENT_TYPE = 'application/x-www-form-urlencoded; charset=UTF-8'
 
-export const ENV = 'pro'
+export const ENV = 'test2'
 
 export const baseUrl = {
   dev: 'https://kdgjxcx.gw-dev.ztosys.com',
@@ -1932,4 +1932,8 @@ export const getSelfBindingElectronicSmsCodeApi = params => {
 // 绑单图形验证码
 export const getGraphicCodeApi = params => {
   return invokeAuthenticate(`${baseUrl}/getGraphicCode`, { data: params }, '1')
+}
+// 电子面单列表
+export const queryElectronicMiniAndAppApi = params => {
+  return invokeAuthenticate(`${baseUrl}/queryElectronicMiniAndApp`, { data: params }, '1')
 }
