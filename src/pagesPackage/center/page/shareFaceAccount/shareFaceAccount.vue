@@ -113,7 +113,8 @@ export default {
         console.log(options);
 		this.wxUser = uni.getStorageSync('shareUserInfo')
         let accountItem = JSON.parse(options.accountItem);
-        let count = accountItem.countShartUser;
+		console.log('accountItem', accountItem)
+        let count = accountItem.shareUserCount;
         let params = {
             eventId: '45008'
         };
@@ -165,8 +166,8 @@ export default {
 			let params = {
 				shareUserId: app.globalData.store.getters.userId,
 				sheetCode: this.accountItem.electronicAccount,
-				sheetType: this.accountItem.electronicType,
-				sheetId: this.accountItem.sheetId,
+				sheetType: this.accountItem.electronicType === 4 ? 0 : this.accountItem.electronicType,
+				sheetId: this.accountItem.electronicId,
 			}
 			// if (this.accountItem.electronicType === 0 || this.accountItem.electronicType === 4) {
 			// 	params = {
@@ -386,9 +387,9 @@ export default {
                     shareUserID: app.globalData.store.getters.userId.toString(),
                     shareNickName: this.wxUser.nickName,
                     sharePhotoUrl: this.wxUser.avatarUrl,
-                    sheetType: accountItem.electronicType.toString(),
+                    sheetType: accountItem.electronicType=== 4 ? '0' : accountItem.electronicType.toString(),
                     sheetCode: accountItem.electronicAccount,
-					sheetId: accountItem.sheetId,
+					sheetId: accountItem.electronicId,
 					siteCode: accountItem.siteCode
                 })
             }).then((res) => {

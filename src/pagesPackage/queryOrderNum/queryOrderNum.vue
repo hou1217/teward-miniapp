@@ -370,6 +370,7 @@ export default {
      * 通过扫一扫获取运单号
      */
     getOrderNumByCode() {
+		this.focusInput = false
       const self = this;
       uni.scanCode({
         success(res) {
@@ -517,15 +518,17 @@ export default {
       height: 68rpx;
       padding-left: 70rpx;
       font-size: 28rpx;
+	  padding-right: 70rpx;
     }
     .scanImage {
       position: absolute;
       width: 32rpx;
       height: 32rpx;
-      top: 50%;
-      right: 32rpx;
+      top: 18rpx;
+      right: 6rpx;
       transform: translateY(-50%);
       z-index: 1000;
+	  margin: 20rpx;
     }
   }
   .searchBtn {
