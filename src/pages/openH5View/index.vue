@@ -13,7 +13,7 @@
 </template>
 
 <script>
-import { getToken, getUnionid } from '@/utils/service'
+import { getToken } from '@/utils/service'
 import { h5Count } from '@/utils/util'
 import { commonMixin } from '@/utils/mixins/commonMixin'
 import ztoWxAuth from '../../components/zto-wx-auth/zto-wx-auth'
@@ -82,6 +82,8 @@ export default {
     applyUrl(options) {
       const that = this
       let url
+      const app = getApp()
+      const userId = app.globalData.store.getters.userId
       if (options && options.scene) {
         const urlSrc = decodeURIComponent(options.scene)
         if (options.title) {
@@ -91,12 +93,13 @@ export default {
         }
         url =
           urlSrc.indexOf('?') !== -1
-            ? `${urlSrc}token=${getToken()}&unionid=${getUnionid()}&${h5Count()}`
-            : `${urlSrc}?token=${getToken()}&unionid=${getUnionid()}&${h5Count()}`
+            ? `${urlSrc}token=${getToken()}&unionid=${userId}&${h5Count()}`
+            : `${urlSrc}?token=${getToken()}&unionid=${userId}&${h5Count()}`
       } else {
-        url = `${this.loadUrl}?token=${getToken()}&unionid=${getUnionid()}&${h5Count()}`
+        url = `${this.loadUrl}?token=${getToken()}&unionid=${userId}&${h5Count()}`
       }
       that.scene = url
+      console.log('----handle share url:', url)
       that.isShow = true
     },
     // 获取分享内容
