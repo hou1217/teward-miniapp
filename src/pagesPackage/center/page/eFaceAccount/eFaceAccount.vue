@@ -55,8 +55,8 @@
 						<view class="account-bottom">
 							<view class="account-bottom-left">共享自“{{ item.shareFromUserName }}”的电子面单</view>
 							<view class="account-bottom-right">
-								<button v-if="item.electronicType === 1" class="account-btn" type="default" plain="true"
-									@tap.stop.prevent="deleteAccount(item, true)">解绑</button>
+<!--								<button v-if="item.electronicType === 1" class="account-btn" type="default" plain="true"-->
+<!--									@tap.stop.prevent="deleteAccount(item, true)">解绑</button>-->
 							</view>
 						</view>
 					</view>
@@ -207,7 +207,6 @@
 									</image>
 									<view class="account-type-text">{{item.platformName}}{{item.shopName?'·'+item.shopName:''}}</view>
 								</view>
-
 							</view>
 							<view class="account-header-right">
 								<image class="auth-type-icon" v-if="item.electronicList[0].shareFrom === 3"
