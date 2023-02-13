@@ -28,6 +28,9 @@
 								<view class="account-type-text">普通电子面单</view>
 							</view>
 							<view class="account-header-right">
+                <image class="auth-type-icon" v-if="item.shareFrom === 3"
+                       src="https://fscdn.zto.com/fs41/M09/D3/1E/CgRReWPBRFGAZUOKAAANs4uIAcU809.png">
+                </image>
 							</view>
 
 						</view>
@@ -70,6 +73,9 @@
 								<view class="account-type-text">协议快递员</view>
 							</view>
 							<view class="account-header-right">
+                <image class="auth-type-icon" v-if="item.shareFrom === 3"
+                       src="https://fscdn.zto.com/fs41/M09/D3/1E/CgRReWPBRFGAZUOKAAANs4uIAcU809.png">
+                </image>
 							</view>
 
 						</view>
