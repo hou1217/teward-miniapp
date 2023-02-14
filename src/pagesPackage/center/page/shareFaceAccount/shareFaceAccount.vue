@@ -17,8 +17,8 @@
                         </view>
                     </view>
 
-                    <view class="itemRight">
-                        <image src="https://fscdn.zto.com/fs41/M06/D6/BE/CgRReWO44kWAEZQVAAACD8hm9w0534.png" @tap="closemoreOptions(item)"></image>
+                    <view class="itemRight" @tap="closemoreOptions(item)">
+                        <image src="https://fscdn.zto.com/fs41/M06/D6/BE/CgRReWO44kWAEZQVAAACD8hm9w0534.png"></image>
                     </view>
                 </view>
             </view>
@@ -270,7 +270,7 @@ export default {
 				    }
 				});
 			}
-            
+
         },
 
         // 移除共享账号
@@ -305,7 +305,7 @@ export default {
 							            mask: true
 							        });
 							    }
-							
+
 							    that.queryShareAccount();
 							});
 						} else {
@@ -326,11 +326,11 @@ export default {
 							            mask: true
 							        });
 							    }
-							
+
 							    that.queryShareAccount();
 							});
 						}
-                        
+
                     } else if (res.cancel) {
                         // console.log('用户点击取消')
                     }
@@ -472,7 +472,9 @@ export default {
     text-overflow: ellipsis;
     white-space: nowrap;
 }
-
+.itemRight {
+  padding: 20rpx 0 20rpx 20rpx;
+}
 .itemRight image {
     width: 48rpx;
     height: 12rpx;
