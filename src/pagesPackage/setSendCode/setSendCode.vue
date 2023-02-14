@@ -102,7 +102,9 @@ export default {
       wxUer: null,
       codeSendState: true,
       isHightScreen: false,
-      shareCode: ''
+      shareCode: '',
+      isNeedCheckAdress: true,
+      isBackCheck: false
     }
   },
   /**
@@ -127,60 +129,34 @@ export default {
         }
       }
     })
+    this.isBackCheck = false
   },
   /**
    * 生命周期函数--监听页面显示
    */
   onShow() {
     this.wxUer = uni.getStorageSync('shareUserInfo')
-    const firstSetSendCode = uni.getStorageSync('firstSetSendCode')
-    const that = this
-    const { avatarUrl, nickName } = { ...this.wxUer }
     const pages = getCurrentPages()
     const currPage = pages[pages.length - 1]
-    if (currPage.data.sendAddressMes == undefined || currPage.data.sendAddressMes == '') {
-    } else {
-      this.sendAddressMes = currPage.data.sendAddressMes
-      this.setStatus = currPage.data.setStatus
-      console.log(this.sendAddressMes)
-    }
-    if (!firstSetSendCode) {
-      uni.showModal({
-        title: '',
-        content: '暂未设置寄件信息，他人扫码后可以自己填写寄件信息',
-        showCancel: true,
-        cancelText: '暂不设置',
-        cancelColor: '#666666',
-        confirmText: '立即设置',
-        confirmColor: '#0659ee',
-
-        success(res) {
-          uni.setStorage({
-            key: 'firstSetSendCode',
-            data: 'true'
-          })
-
-          if (res.cancel) {
-            // 选择暂不设置 生成一个不包含 寄件信息的二维码
-            const { avatarUrl, nickName } = { ...that.wxUer }
-            uni.showLoading()
-            that.generateSendingCode({
-              request: JSON.stringify({
-                creatorHeadAddress: avatarUrl,
-                creatorNickName: nickName
-              })
-            })
-          }
-
-          if (res.confirm) {
-            // 选择立即设置 进入寄件码地址薄
-            that.setSendMes()
-          }
-        }
-      })
-    } else {
+    // if (currPage.data.sendAddressMes === undefined || currPage.data.sendAddressMes === '') {
+    // } else {
+    //   this.sendAddressMes = currPage.data.sendAddressMes
+    //   this.setStatus = currPage.data.setStatus
+    // }
+    const { sendAddressMes, setStatus } = currPage.data
+    if (sendAddressMes?.province) {
+      this.sendAddressMes = sendAddressMes
+      this.setStatus = setStatus
+      this.isNeedCheckAdress = false
       this.firstCreateSendCode()
     }
+
+    // 去了地址本页面后没有选择地址，回来后需要再次校验
+    if (this.isBackCheck) this.checkHadAdress()
+    this.isBackCheck = true
+  },
+  onUnload() {
+    this.isNeedCheckAdress = true
   },
   /**
    * 分享寄件码 - 链接
@@ -194,14 +170,42 @@ export default {
     }
   },
   methods: {
-    // 测试用的
-    // goRealName(){
-    // 	if(!this.shareCode) return
-    // 	uni.navigateTo({
-    // 		url: '/pagesPackage/realNameAuth/realNameAuth?shareCode='+ encodeURIComponent(this.shareCode)
-    // 	})
-    // },
+    checkHadAdress() {
+      if (!this.isNeedCheckAdress) return
+      const { province, city, district } = this.sendAddressMes
+      const self = this
+      if (!province || !city || !district) {
+        uni.showModal({
+          title: '',
+          content: '暂未设置寄件信息，他人扫码后可以自己填写寄件信息',
+          showCancel: true,
+          cancelText: '暂不设置',
+          cancelColor: '#666666',
+          confirmText: '立即设置',
+          confirmColor: '#0659ee',
 
+          success(res) {
+            if (res.cancel) {
+              // 选择暂不设置 生成一个不包含 寄件信息的二维码
+              const { avatarUrl, nickName } = self.wxUer
+              uni.showLoading()
+              self.isNeedCheckAdress = false
+              self.generateSendingCode({
+                request: JSON.stringify({
+                  creatorHeadAddress: avatarUrl,
+                  creatorNickName: nickName
+                })
+              })
+            }
+
+            if (res.confirm) {
+              // 选择立即设置 进入寄件码地址薄
+              self.setSendMes()
+            }
+          }
+        })
+      }
+    },
     asyncChangeState() {
       const that = this
       uni.showModal({
@@ -485,6 +489,7 @@ export default {
                 })
               }
               this.codeSendState = status === 1
+              this.checkHadAdress()
             }
           } else {
             uni.showToast({

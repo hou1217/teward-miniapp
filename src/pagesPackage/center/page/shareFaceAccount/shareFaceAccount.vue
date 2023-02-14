@@ -17,8 +17,8 @@
                         </view>
                     </view>
 
-                    <view class="itemRight">
-                        <image src="https://fscdn.zto.com/fs41/M06/D6/BE/CgRReWO44kWAEZQVAAACD8hm9w0534.png" @tap="closemoreOptions(item)"></image>
+                    <view class="itemRight" @tap="closemoreOptions(item)">
+                        <image src="https://fscdn.zto.com/fs41/M06/D6/BE/CgRReWO44kWAEZQVAAACD8hm9w0534.png"></image>
                     </view>
                 </view>
             </view>
@@ -113,7 +113,8 @@ export default {
         console.log(options);
 		this.wxUser = uni.getStorageSync('shareUserInfo')
         let accountItem = JSON.parse(options.accountItem);
-        let count = accountItem.countShartUser;
+		console.log('accountItem', accountItem)
+        let count = accountItem.shareUserCount;
         let params = {
             eventId: '45008'
         };
@@ -165,8 +166,8 @@ export default {
 			let params = {
 				shareUserId: app.globalData.store.getters.userId,
 				sheetCode: this.accountItem.electronicAccount,
-				sheetType: this.accountItem.electronicType,
-				sheetId: this.accountItem.sheetId,
+				sheetType: this.accountItem.electronicType === 4 ? 0 : this.accountItem.electronicType,
+				sheetId: this.accountItem.electronicId,
 			}
 			// if (this.accountItem.electronicType === 0 || this.accountItem.electronicType === 4) {
 			// 	params = {
@@ -269,7 +270,7 @@ export default {
 				    }
 				});
 			}
-            
+
         },
 
         // 移除共享账号
@@ -304,7 +305,7 @@ export default {
 							            mask: true
 							        });
 							    }
-							
+
 							    that.queryShareAccount();
 							});
 						} else {
@@ -325,11 +326,11 @@ export default {
 							            mask: true
 							        });
 							    }
-							
+
 							    that.queryShareAccount();
 							});
 						}
-                        
+
                     } else if (res.cancel) {
                         // console.log('用户点击取消')
                     }
@@ -386,9 +387,9 @@ export default {
                     shareUserID: app.globalData.store.getters.userId.toString(),
                     shareNickName: this.wxUser.nickName,
                     sharePhotoUrl: this.wxUser.avatarUrl,
-                    sheetType: accountItem.electronicType.toString(),
+                    sheetType: accountItem.electronicType=== 4 ? '0' : accountItem.electronicType.toString(),
                     sheetCode: accountItem.electronicAccount,
-					sheetId: accountItem.sheetId,
+					sheetId: accountItem.electronicId,
 					siteCode: accountItem.siteCode
                 })
             }).then((res) => {
@@ -471,7 +472,9 @@ export default {
     text-overflow: ellipsis;
     white-space: nowrap;
 }
-
+.itemRight {
+  padding: 20rpx 0 20rpx 20rpx;
+}
 .itemRight image {
     width: 48rpx;
     height: 12rpx;

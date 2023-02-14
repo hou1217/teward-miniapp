@@ -372,7 +372,8 @@ export default {
       guidanceMask: false, // 引导封面
       stepSend: true, // 寄件引导
       afterSale: false, // 售后引导
-      commonTool: false // 常用工具
+      commonTool: false, // 常用工具
+      isSendCodeClick: false
     }
   },
   computed: {
@@ -476,10 +477,10 @@ export default {
       this.judgeMask()
     },
     async jump(e) {
+      const that = this
       const { mustLogin, url, eventId, title } = e
-      console.log(e)
       if (mustLogin) {
-        const res = await this.queryHandleUserAuth()
+        const res = await that.queryHandleUserAuth()
         if (res) {
           app.mtj.trackEvent(eventId)
           app.globalData.zcatTrack(title)
@@ -487,11 +488,27 @@ export default {
           // #ifdef MP-WEIXIN
           if (uni.canIUse('reportEvent') && eventId === 'quickSend') {
             console.log('index_go_send')
-            wx.reportEvent('index_go_send', {})
+            uni.reportEvent('index_go_send', {})
           }
           // #endif
           if (e.key === 'sendCode') {
-            this.handleSendCode(url)
+            if (that.isSendCodeClick) return
+            this.isSendCodeClick = true
+            if (!uni.getStorageSync('shareUserInfo')) {
+              uni.getUserProfile({
+                desc: '获取用户昵称和头像', // 声明获取用户个人信息后的用途，后续会展示在弹窗中，请谨慎填写
+                success(res) {
+                  uni.setStorageSync('shareUserInfo', res.userInfo)
+                  that.handleSXCode(url)
+                },
+                fail: res => {
+                  console.log(res)
+                  that.isSendCodeClick = false
+                }
+              })
+            } else {
+              that.handleSXCode(url)
+            }
           } else {
             uni.navigateTo({
               url
@@ -500,35 +517,23 @@ export default {
         }
       }
     },
+    handleSXCode(url) {
+      this.handleSendCode(url)
+    },
     async handleSendCode(url) {
-      if (!uni.getStorageSync('shareUserInfo')) {
-        uni.getUserProfile({
-          desc: '获取用户昵称和头像', // 声明获取用户个人信息后的用途，后续会展示在弹窗中，请谨慎填写
-          success: async res => {
-            uni.setStorageSync('shareUserInfo', res.userInfo)
-            let loadUrl = url
-            const des = await this.previewLoadSetImageCode()
-            if (des) {
-              loadUrl = `${loadUrl}?wechatCode=${des.wechatCode}&info=${des.info}`
-            }
-            uni.navigateTo({
-              url: loadUrl
-            })
-          },
-          fail: res => {
-            console.log(res)
-          }
-        })
-      } else {
-        let loadUrl = url
-        const des = await this.previewLoadSetImageCode()
-        if (des) {
-          loadUrl = `${loadUrl}?wechatCode=${des.wechatCode}&info=${des.info}`
-        }
-        uni.navigateTo({
-          url: loadUrl
-        })
+      const that = this
+      let loadUrl = url
+      const des = await this.previewLoadSetImageCode()
+      if (des) {
+        loadUrl = `${loadUrl}?wechatCode=${des.wechatCode}&info=${des.info}`
       }
+      console.log('----handleSendCode1:', loadUrl)
+      uni.navigateTo({
+        url: loadUrl,
+        complete() {
+          that.isSendCodeClick = false
+        }
+      })
     },
     // 预加载寄件码
     previewLoadSetImageCode() {
