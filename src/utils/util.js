@@ -550,6 +550,33 @@ const parseScene = function(querystring) {
   return ret
 }
 
+const UUID = data => {
+  return `${Date.now().toString(10)}${Math.random()
+    .toString(10)
+    .substr(2, 5)}`
+}
+
+const picRandomName = count => {
+  const str = 'a,b,c,d,e,f,g,h,i,j,k,l,m,n,o,p,q,r,s,t,u,v,w,x,y,z,0,1,2,3,4,5,6,7,8,9'
+  const arr = str.split(',')
+  let rand = ''
+  for (let i = 0; i < count; i++) {
+    rand += arr[Math.floor(Math.random() * 36)]
+  }
+  return rand
+}
+
+// 固话 || 手机 正则
+const icertificateNum = str => {
+  let res
+  if (!res) {
+    return false
+  }
+  const reg = /^[0-9A-HJ-NPQRTUWXY]{2}\d{6}[0-9A-HJ-NPQRTUWXY]{10}$/
+  res = reg.test(str)
+  return res
+}
+
 module.exports = {
   formatTime,
   formatDate,
@@ -585,5 +612,8 @@ module.exports = {
   copyInfo,
   concatAddress,
   parseScene,
-  h5Count
+  h5Count,
+  UUID,
+  picRandomName,
+  icertificateNum
 }
