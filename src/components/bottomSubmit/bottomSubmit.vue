@@ -8,7 +8,7 @@
     >
       <view class="submit-box">
         <view class="right-container" :class="submitDisable ? 'disabled' : ''" @click.stop="submit">
-          <text>提交</text>
+          <text>{{ submitTxt }}</text>
         </view>
       </view>
     </view>
@@ -26,6 +26,10 @@ export default {
     submitDisable: {
       type: Boolean,
       default: true
+    },
+    submitTxt: {
+      type: String,
+      default: '提交'
     },
     bgColor: {
       type: String,

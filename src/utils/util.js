@@ -566,15 +566,28 @@ const picRandomName = count => {
   return rand
 }
 
-// 固话 || 手机 正则
+// 营业执照-社会统一信用代码 正则
 const icertificateNum = str => {
-  let res
-  if (!res) {
+  if (!str) {
     return false
   }
   const reg = /^[0-9A-HJ-NPQRTUWXY]{2}\d{6}[0-9A-HJ-NPQRTUWXY]{10}$/
-  res = reg.test(str)
-  return res
+  if (reg.test(str)) {
+    return true
+  }
+  return false
+}
+
+// 身份证号 正则
+const idCardValide = idCard => {
+  if (!idCard) {
+    return false
+  }
+  const idVa = /^[1-9][0-9]{5}(19|20)[0-9]{2}((01|03|05|07|08|10|12)(0[1-9]|[1-2][0-9]|3[0-1])|(04|06|09|11)(0[1-9]|[1-2][0-9]|30)|02(0[1-9]|[1-2][0-9]))[0-9]{3}([0-9]|x|X)$/
+  if (idVa.test(idCard)) {
+    return true
+  }
+  return false
 }
 
 module.exports = {
@@ -615,5 +628,6 @@ module.exports = {
   h5Count,
   UUID,
   picRandomName,
-  icertificateNum
+  icertificateNum,
+  idCardValide
 }

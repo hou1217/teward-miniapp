@@ -1990,3 +1990,7 @@ export const getUploadTokenApi = params => {
 export const parseQualification = params => {
   return invokeAuthenticate(`${baseUrl}/parseQualification`, { data: params }, '1')
 }
+
+export const newRealNameCust = params => {
+  return invokeAuthenticate(`${baseUrl}/sheet/newRealNameCust`, { data: params }, '1')
+}

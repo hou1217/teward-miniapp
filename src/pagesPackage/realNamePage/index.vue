@@ -121,12 +121,15 @@
         </view>
       </view>
     </view>
+    <!-- 提交按钮 -->
     <bottom-submit
       ref="bottomSubmit"
+      :submitTxt="uploadData.submitTxt"
       :submitDisable="submitDisable"
       :bgColor="transparent"
       @submit="submit"
     ></bottom-submit>
+    <!-- 上传提示说明弹窗 -->
     <upLoadDialogTips
       ref="upLoadDialogTips"
       :btnList="btnList"
@@ -151,10 +154,10 @@ import { commonMixin } from '@/utils/mixins/commonMixin'
 import { imageRecognitionMixin } from '@/utils/mixins/imageRecognitionMixin'
 import ztoWxAuth from '../../components/zto-wx-auth/zto-wx-auth'
 import bottomSubmit from '@/components/bottomSubmit/bottomSubmit'
-import { showTip, icertificateNum } from '@/utils/util.js'
+import { showTip, icertificateNum, idCardValide, newRealNameCust } from '@/utils/util.js'
 // import { dto } from '@/utils/userDto.js'
 
-const app = getApp()
+// const app = getApp()
 export default {
   components: {
     upLoadDialogTips,
@@ -172,7 +175,8 @@ export default {
         certUrl: '',
         name: '',
         idcarNum: '',
-        certificateNum: ''
+        certificateNum: '',
+        submitTxt: '提交'
       },
       imageKey: undefined, // 图片的类型
       btnList: [
@@ -327,7 +331,63 @@ export default {
         // }
       }
     },
-    submit() {}
+    submit() {
+      const { name, idcarNum, certificateNum } = this.uploadData
+      let qualType
+      if (this.selectIndex === 0) {
+        if (!name) {
+          showTip('姓名不能为空')
+          return
+        }
+        if (name.length > 14) {
+          showTip('姓名长度最长14位')
+          return
+        }
+        if (!idcarNum) {
+          showTip('证件号不能为空')
+          return
+        }
+        if (!idCardValide(idcarNum)) {
+          showTip('证件号格式不正确')
+          return
+        }
+        qualType = 10
+      } else if (this.selectIndex === 1) {
+        if (!certificateNum) {
+          showTip('社会统一信用代码不能为空')
+          return
+        }
+        if (!icertificateNum(certificateNum)) {
+          showTip('社会统一信用代码格式不正确')
+          return
+        }
+        qualType = 20
+      }
+      this.uploadData = {
+        ...this.uploadData,
+        submitTxt: '实名认证中...'
+      }
+      newRealNameCust({ qualType, linkName: name, linkIdCardNumber: idcarNum, creditCode: certificateNum })
+        .then(res => {
+          const { status } = res
+          if (status) {
+            this.uploadData = {
+              ...this.uploadData,
+              submitTxt: '实名认证成功'
+            }
+            setTimeout(() => {
+              uni.navigateBack({
+                delta: 1
+              })
+            }, 600)
+            return
+          }
+          showTip('网络错误，请稍后重试')
+        })
+        .catch(err => {
+          showTip(err.message || '网络错误，请稍后重试')
+        })
+    }
   }
 }
 </script>
