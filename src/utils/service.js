@@ -94,6 +94,51 @@ export const pddUrlDecrypt = {
   mock: 'https://kdgjpdd.zt-express.com',
   pre: 'https://kdgjpdd.zt-express.com'
 }[ENV] // 年度账单H5域名
+
+export const ZFSPARAMS = {
+  pro: {
+    Appid: 'ztZRRCgPS_XuCOjRFVv5D6zA',
+    SDAppid: 'zt5KKDQDIuWUyBDHxk1J2MbQ',
+    HostName: 'https://fs.zto.com',
+    printEnv: 'prod',
+    isvCode: 'sjfwpt20220117085743742770'
+  },
+  pre: {
+    Appid: 'ztZRRCgPS_XuCOjRFVv5D6zA',
+    SDAppid: 'zt5KKDQDIuWUyBDHxk1J2MbQ',
+    HostName: 'https://fs.zto.com',
+    printEnv: 'prod',
+    isvCode: 'sjfwpt20220117085743742770'
+  },
+  test: {
+    Appid: 'DFS1432154593317392385',
+    SDAppid: 'DFS1402447223386099713',
+    HostName: 'https://fs.test.ztosys.com',
+    printEnv: 'test',
+    isvCode: 'sjfwpt20220117085817975816'
+  },
+  test2: {
+    Appid: 'DFS1432154593317392385',
+    SDAppid: 'DFS1402447223386099713',
+    HostName: 'https://fs.test.ztosys.com',
+    printEnv: 'test',
+    isvCode: 'sjfwpt20220117085817975816'
+  },
+  dev: {
+    Appid: 'DFS1432154593317392385',
+    SDAppid: 'DFS1402447223386099713',
+    HostName: 'https://fs.test.ztosys.com',
+    printEnv: 'test',
+    isvCode: 'sjfwpt20220117085817975816'
+  },
+  mock: {
+    Appid: 'DFS1432154593317392385',
+    SDAppid: 'DFS1402447223386099713',
+    HostName: 'https://fs.test.ztosys.com',
+    printEnv: 'test',
+    isvCode: 'sjfwpt20220117085817975816'
+  }
+}[ENV]
 export const getShopLink = (platform, userid) => {
   const link = `${bsUrl}/authForMini?platform=${platform}&user=${userid}&token=${dto.getUserDto.xToken}`
   return link
@@ -1936,4 +1981,16 @@ export const getGraphicCodeApi = params => {
 // 电子面单列表
 export const queryElectronicMiniAndAppApi = params => {
   return invokeAuthenticate(`${baseUrl}/queryElectronicMiniAndApp`, { data: params }, '1')
+}
+
+export const getUploadTokenApi = params => {
+  return invokeAuthenticate(`${baseUrl}/getUploadToken`, { data: params }, '1')
+}
+
+export const parseQualification = params => {
+  return invokeAuthenticate(`${baseUrl}/parseQualification`, { data: params }, '1')
+}
+
+export const newRealNameCust = params => {
+  return invokeAuthenticate(`${baseUrl}/sheet/newRealNameCust`, { data: params }, '1')
 }
