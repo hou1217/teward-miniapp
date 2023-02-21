@@ -1,0 +1,214 @@
+<template>
+  <block>
+    <view
+      v-if="isShow"
+      class="popup-mask"
+      :class="[animateFlag ? 'fade-in' : 'fade-out']"
+      :style="[zIndex ? { zIndex: zIndex - 1 } : null]"
+      catchtouchmove="true"
+      @tap="handleClickMask"
+      @touchmove.stop.prevent
+    ></view>
+    <view
+      v-if="isShow"
+      class="popup-container"
+      :class="[animateFlag ? 'slide-up' : 'slide-down']"
+      :style="[zIndex ? { zIndex: zIndex } : null, { background: bgColor }]"
+      catchtouchmove="true"
+      @touchmove.stop.prevent
+    >
+      <view class="popup-title">
+        <view v-if="title" class="title">{{ title }}</view>
+        <slot v-else name="title"></slot>
+        <view class="btn-close-wrap" @tap="handleClickClose">
+          <image
+            src="https://fscdn.zto.com/fs41/M02/E4/72/CgRReWPthl-ALSTGAAABK0V0xqc245.png"
+            class="btn-close-wrap-close"
+          ></image>
+        </view>
+      </view>
+      <view class="popup-content">
+        <slot name="content"></slot>
+      </view>
+    </view>
+  </block>
+</template>
+
+<script>
+export default {
+  props: {
+    title: {
+      type: String,
+      default: ''
+    },
+    bottom: {
+      type: Number,
+      default: 0
+    },
+    zIndex: {
+      type: Number,
+      default: 0
+    },
+    bgColor: {
+      type: String,
+      default: '#ffffff'
+    }
+  },
+  data() {
+    return {
+      isShow: false,
+      animateFlag: false,
+      timer: null
+    }
+  },
+  methods: {
+    open() {
+      this.isShow = true
+      setTimeout(() => {
+        this.animateFlag = true
+      }, 20)
+      this.$emit('open')
+    },
+    close() {
+      this.animateFlag = false
+      if (this.timer) {
+        clearTimeout(this.timer)
+      }
+      this.timer = setTimeout(() => {
+        this.isShow = false
+        this.$emit('close')
+      }, 200)
+    },
+    handleClickMask() {
+      this.close()
+    },
+    handleClickClose() {
+      this.close()
+    }
+  }
+}
+</script>
+
+<style lang="scss" scoped>
+@import '@/scss/themeVar.scss';
+
+.fade-in {
+  // animation: fade-in 0.2s linear;
+  opacity: 1;
+}
+
+.fade-out {
+  // animation: fade-out 0.2s linear;
+  opacity: 0;
+}
+
+@keyframes fade-in {
+  0% {
+    opacity: 0;
+  }
+
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes fade-out {
+  0% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes slide-up {
+  0% {
+    transform: translateY(100%);
+  }
+
+  100% {
+    transform: translateY(0);
+  }
+}
+
+@keyframes slide-down {
+  0% {
+    transform: translateY(0);
+  }
+
+  100% {
+    transform: translateY(100%);
+  }
+}
+
+.popup-mask {
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: $--mask-background-color;
+  z-index: 99;
+}
+
+.popup-container {
+  background: #fff;
+  z-index: 100;
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding-bottom: env(safe-area-inset-bottom);
+  border-top-left-radius: $--popup-border-radius;
+  border-top-right-radius: $--popup-border-radius;
+  transform: translateY(100%);
+  transition: transform 0.2s linear;
+
+  &.slide-up {
+    transform: translateY(0);
+  }
+
+  &.slide-down {
+    transform: translateY(100%);
+  }
+
+  .popup-title {
+    height: 80rpx;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+
+    .title {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-weight: bold;
+      font-size: 32rpx;
+      color: #333;
+
+      .icon {
+        margin-left: 10rpx;
+      }
+    }
+
+    .btn-close-wrap {
+      box-sizing: border-box;
+      width: 80rpx;
+      height: 80rpx;
+      position: absolute;
+      right: 0;
+      top: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      .btn-close-wrap-close {
+        width: 28rpx;
+        height: 28rpx;
+      }
+    }
+  }
+}
+</style>

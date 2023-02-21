@@ -945,6 +945,15 @@
             "navigationBarTitleText": "申请记录",
             "enablePullDownRefresh": false
           }
+        },
+        {
+          "path": "realNamePage/index",
+          "style": {
+						"navigationBarTitleText": "实名认证",
+            "enablePullDownRefresh": false,
+            "navigationBarBackgroundColor": "#fff",
+            "navigationBarTextStyle": "black"
+          }
         }
       ]
     },
