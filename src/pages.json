@@ -909,6 +909,42 @@
             "navigationBarTitleText": "中通快递管家",
             "enablePullDownRefresh": false
           }
+        },
+        {
+          "path": "applyFaceSheet/applyFaceSheet",
+          "style": {
+						"navigationBarBackgroundColor": "#fff",
+						"navigationBarTextStyle": "black",
+            "navigationBarTitleText": "申请面单账号",
+            "enablePullDownRefresh": false
+          }
+        },
+        {
+          "path": "searchNetwork/searchNetwork",
+          "style": {
+						"navigationBarBackgroundColor": "#fff",
+						"navigationBarTextStyle": "black",
+            "navigationBarTitleText": "选择网点",
+            "enablePullDownRefresh": false
+          }
+        },
+        {
+          "path": "applyFaceSheet/applyFaceDetail/applyFaceDetail",
+          "style": {
+						"navigationBarBackgroundColor": "#fff",
+						"navigationBarTextStyle": "black",
+            "navigationBarTitleText": "面单申请详情",
+            "enablePullDownRefresh": false
+          }
+        },
+        {
+          "path": "applyFaceSheet/applyFaceHistory/applyFaceHistory",
+          "style": {
+						"navigationBarBackgroundColor": "#fff",
+						"navigationBarTextStyle": "black",
+            "navigationBarTitleText": "申请记录",
+            "enablePullDownRefresh": false
+          }
         }
       ]
     },
