@@ -2,22 +2,18 @@
   <!--#ifdef MP-WEIXIN -->
   <view class="official">
     <view class="official-cont">
-      <view class="official-close"
-            name="officialClose"
-            @click="closeTip">
-        <image class="icon-close-white"
-               src="/static/pages/images/chaClose.png"
-               mode=""></image>
+      <view class="official-close" name="officialClose" @click="closeTip">
+        <image class="icon-close-white" src="/static/pages/images/chaClose.png" mode=""></image>
       </view>
-      <view class="official-text"
-            name="officialText">
-        {{contentText}}
+      <view class="official-text" name="officialText">
+        {{ contentText }}
       </view>
-      <view class="official-focus"
-            @click="goOfficial">
-        <image class="focus-img"
-               src="https://fscdn.zto.com/fs21/M01/C1/D7/CgRRhWORuUOAJ97uAABGoHHyyug120.png"
-               mode=""></image>
+      <view class="official-focus" @click="goOfficial">
+        <image
+          class="focus-img"
+          src="https://fscdn.zto.com/fs21/M01/C1/D7/CgRRhWORuUOAJ97uAABGoHHyyug120.png"
+          mode=""
+        ></image>
       </view>
     </view>
   </view>
@@ -25,7 +21,6 @@
 </template>
 
 <script>
-
 export default {
   name: 'official-accounts',
   props: {
@@ -38,19 +33,16 @@ export default {
     }
   },
   data() {
-    return {
-
-    }
+    return {}
   },
   computed: {
     animation() {
       const focusAnimation = uni.getStorageSync('focusAnimation')
       if (focusAnimation) {
         return false
-      } else {
-        uni.setStorageSync('focusAnimation', 1)
-        return true
       }
+      uni.setStorageSync('focusAnimation', 1)
+      return true
     }
   },
 

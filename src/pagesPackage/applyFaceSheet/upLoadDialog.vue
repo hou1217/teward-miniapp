@@ -1,5 +1,5 @@
 <template>
-  <view class="realnameDemowrap" v-if="isShowUp">
+  <view v-if="isShowUp" class="realnameDemowrap">
     <view class="realnameDemoinner">
       <view class="realclosed" @tap="onClosedDemo">×</view>
       <view class="realtitle">示例说明</view>
@@ -39,8 +39,8 @@
         ></image>
       </view>
       <view class="btnwraps">
-        <view class="btnssaup" @tap="onUpLoad()">照片上传</view>
-        <view class="btnssa" @tap="onPoto()">开始拍摄</view>
+        <view class="btnssaup" @tap="onUpLoad">照片上传</view>
+        <view class="btnssa" @tap="onPoto">开始拍摄</view>
       </view>
     </view>
   </view>

@@ -195,7 +195,7 @@
     <!-- 省-市-区选择弹框 -->
     <region ref="regionRef" :region-txt="regionText" @confirmDate="confirmRegion" @cancel="cancelRegion"></region>
 
-    <UploadDemo @onChooseImage="onChooseImage" :showUp.sync="showUp" :imageKey="imageKey" />
+    <UploadDemo :showUp.sync="showUp" :imageKey="imageKey" @onChooseImage="onChooseImage" />
   </view>
 </template>
 

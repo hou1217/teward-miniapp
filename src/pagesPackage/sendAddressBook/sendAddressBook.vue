@@ -2,9 +2,9 @@
   <block>
     <search-bar
       id="search-bar"
+      :value="nameOrMobileOrAddress"
       @search="searchAddressBook"
       @cancel="searchAddressBook"
-      :value="nameOrMobileOrAddress"
     />
 
     <view class="container pb100">
@@ -17,21 +17,21 @@
       >
         <!-- 当前选中的寄件人 -->
         <i-address
+          v-if="checkedAddress.name && mode === 1"
           :mode="2"
           :checked="true"
-          v-if="checkedAddress.name && mode === 1"
           :data="checkedAddress"
-          @check="checkAddress(checkedAddress)"
           :line="!checkedAddress.isDefault"
+          :data-item="checkedAddress"
+          @check="checkAddress(checkedAddress)"
           @delete="deleteCheckedAddress(checkedAddress)"
           @edit="editAddress(checkedAddress)"
-          :data-item="checkedAddress"
         />
         <!-- 当前选中的寄件人 -->
 
         <!-- 地址列表 -->
         <block v-for="(outerItem, outerIndex) in addressList" :key="outerIndex">
-          <view class="letter" v-if="outerItem.letter != 'default' && outerItem.list.length > 0">{{
+          <view v-if="outerItem.letter != 'default' && outerItem.list.length > 0" class="letter">{{
             outerItem.letter
           }}</view>
           <view v-for="(item, index) in outerItem.list" :key="item.id">
@@ -39,12 +39,12 @@
               :mode="1"
               :data="item"
               :line="outerItem.list.length - 1 != index"
-              @check="checkAddress(item)"
-              @delete="deleteAddress(item)"
-              @edit="editAddress(item)"
               :data-outerindex="outerIndex"
               :data-index="index"
               :data-item="item"
+              @check="checkAddress(item)"
+              @delete="deleteAddress(item)"
+              @edit="editAddress(item)"
             ></i-address>
           </view>
         </block>
@@ -53,7 +53,7 @@
     </view>
 
     <!-- 未登录模块 -->
-    <view class="noLoginBox" v-if="isLogin">
+    <view v-if="isLogin" class="noLoginBox">
       <image src="/static/images/login_bck_ico.png" class="loginBckIco"></image>
       <view class="loginText">请登录后查看详情</view>
       <button class="btn240" type="primary" @tap="handleUserAuth">登录</button>
@@ -75,7 +75,7 @@
       <view class="authPrinterTotol">
         <view class="closePopup" @tap="closeAuthPopup">x</view>
         <view class="authText">欢迎使用中通快递管家</view>
-        <button class="authWxLogin" open-type="getUserInfo" @getuserinfo="getUserInfo" lang="zh_CN">
+        <button class="authWxLogin" open-type="getUserInfo" lang="zh_CN" @getuserinfo="getUserInfo">
           <image src="/static/images/wxIco.png" class="wxIco"></image>
           <view>微信授权</view>
         </button>
@@ -101,6 +101,7 @@ import {
   wxLogin
 } from '../../utils/service'
 import { formatName, changeTel } from '../../utils/util'
+
 const app = getApp()
 export default {
   components: {
@@ -159,10 +160,10 @@ export default {
   /**
    * 生命周期函数--监听页面加载
    */
-  onLoad: function(options) {
+  onLoad(options) {
     console.log(options)
     this.setData({
-      isLogin: !app.globalData.store.getters.userInfo ? true : app.globalData.store.getters.mobile ? false : true,
+      isLogin: !app.globalData.store.getters.userInfo ? true : !app.globalData.store.getters.mobile,
       address: options.address ? JSON.parse(decodeURIComponent(options.address)) : {},
       mode: options.mode ? parseInt(options.mode) : 2
     })
@@ -170,13 +171,13 @@ export default {
   /**
    * 生命周期函数--监听页面显示
    */
-  onShow: function() {
+  onShow() {
     this.onShowClone3389()
   },
   /**
    * 页面相关事件处理函数--监听用户下拉动作
    */
-  onPullDownRefresh: function() {
+  onPullDownRefresh() {
     uni.stopPullDownRefresh()
     this.setData(
       {
@@ -197,11 +198,11 @@ export default {
     /**
      * 生命周期函数--监听页面显示
      */
-    onShowClone3389: function() {
+    onShowClone3389() {
       this.setData(
         {
           nameOrMobileOrAddress: '',
-          isLogin: !app.globalData.store.getters.userInfo ? true : app.globalData.store.getters.mobile ? false : true
+          isLogin: !app.globalData.store.getters.userInfo ? true : !app.globalData.store.getters.mobile
         },
         () => {
           if (!app.globalData.store.getters.mobile || !app.globalData.store.getters.userInfo) {
@@ -218,7 +219,7 @@ export default {
     /**
      * 获取寄件人列表
      */
-    getSendAddess: function() {
+    getSendAddess() {
       return new Promise((resolve, reject) => {
         uni.showLoading({
           title: '加载中',
@@ -229,12 +230,12 @@ export default {
         })
           .then(res => {
             if (res.status && res.result) {
-              let addressList = []
+              const addressList = []
               const result = res.result
               const keys = Object.keys(result)
 
               for (const key of keys) {
-                let list = []
+                const list = []
 
                 for (const item of result[key]) {
                   list.push({
@@ -252,24 +253,24 @@ export default {
                 if (key === 'default') {
                   addressList.splice(0, 0, {
                     letter: key,
-                    list: list
+                    list
                   })
                 } else if (key === '#') {
                   addressList.splice(1, 0, {
                     letter: key,
-                    list: list
+                    list
                   })
                 } else {
                   addressList.push({
                     letter: key,
-                    list: list
+                    list
                   })
                 }
               }
 
               this.setData(
                 {
-                  addressList: addressList,
+                  addressList,
                   checkedAddress: {},
                   empty: false
                 },
@@ -306,7 +307,7 @@ export default {
     /**
      * 搜索地址簿
      */
-    searchAddressBook: function(e) {
+    searchAddressBook(e) {
       this.setData(
         {
           nameOrMobileOrAddress: e.detail.value
@@ -326,7 +327,7 @@ export default {
     /**
      * 处理手指上下滑动操作
      */
-    handleTouchMove: function(e) {
+    handleTouchMove(e) {
       if (this.currentGesture != 0) {
         return
       }
@@ -363,13 +364,13 @@ export default {
       })
     },
 
-    handleTouchStart: function(e) {
+    handleTouchStart(e) {
       this.setData({
         lastY: e.touches[0].pageY
       })
     },
 
-    handleTouchEnd: function(e) {
+    handleTouchEnd(e) {
       this.setData({
         currentGesture: 0
       })
@@ -378,7 +379,7 @@ export default {
     /**
      * 新建寄件人地址
      */
-    newAddress: function() {
+    newAddress() {
       getApp().mtj.trackEvent('add_new_sender')
 
       if (!this.handleUserAuth()) {
@@ -391,7 +392,7 @@ export default {
     },
 
     // 判断登录授权
-    handleUserAuth: function() {
+    handleUserAuth() {
       if (!app.globalData.store.getters.mobile || !app.globalData.store.getters.userInfo) {
         wxGetUserInfo().then(res => {
           if (!res) {
@@ -399,36 +400,35 @@ export default {
               authVisible: true
             })
             return false
-          } else {
-            wxLogin()
-              .then(res => miniappLogin(res))
-              .then(res => {
-                if (!res) {
-                  uni.showModal({
-                    title: '温馨提示',
-                    content: '登录后才可进行更多操作，请登录',
-                    cancelText: '暂不登录',
-                    confirmText: '立即登录',
-                    cancelColor: '#333333',
-                    confirmColor: '#0699EE',
-                    success: function(res) {
-                      uni.hideLoading()
-
-                      if (res.confirm) {
-                        uni.navigateTo({
-                          url: '/pages/authorization/authorization'
-                        })
-                      } else if (res.cancel) {
-                        //
-                      }
-                    }
-                  })
-                  return false
-                }
-
-                return true
-              })
           }
+          wxLogin()
+            .then(res => miniappLogin(res))
+            .then(res => {
+              if (!res) {
+                uni.showModal({
+                  title: '温馨提示',
+                  content: '登录后才可进行更多操作，请登录',
+                  cancelText: '暂不登录',
+                  confirmText: '立即登录',
+                  cancelColor: '#333333',
+                  confirmColor: '#0699EE',
+                  success(res) {
+                    uni.hideLoading()
+
+                    if (res.confirm) {
+                      uni.navigateTo({
+                        url: '/pages/authorization/authorization'
+                      })
+                    } else if (res.cancel) {
+                      //
+                    }
+                  }
+                })
+                return false
+              }
+
+              return true
+            })
         })
         return false
       }
@@ -436,7 +436,7 @@ export default {
       return true
     },
 
-    getUserInfo: function(e) {
+    getUserInfo(e) {
       if (e.detail.errMsg == 'getUserInfo:fail auth deny') {
         uni.hideLoading()
         this.closeAuthPopup()
@@ -449,7 +449,7 @@ export default {
           this.onShowClone3389({})
         })
         this.closeAuthPopup()
-        let params = {
+        const params = {
           eventId: '00002'
         }
         setBuriedPoint(params)
@@ -457,7 +457,7 @@ export default {
     },
 
     // 关闭授权弹窗
-    closeAuthPopup: function() {
+    closeAuthPopup() {
       this.setData({
         authVisible: false
       })
@@ -466,7 +466,7 @@ export default {
     /**
      * 编辑寄件人地址
      */
-    editAddress: function(item) {
+    editAddress(item) {
       console.log(this.checkedAddress)
       console.log(item)
       if (!this.handleUserAuth()) {
@@ -482,7 +482,7 @@ export default {
     /**
      * 选中一个寄件人地址
      */
-    checkAddress: function(item) {
+    checkAddress(item) {
       if (!this.handleUserAuth()) {
         return
       }
@@ -493,7 +493,7 @@ export default {
       }
 
       // const item = e.currentTarget.dataset.item;
-      let lastPage = getCurrentPages()[getCurrentPages().length - 2]
+      const lastPage = getCurrentPages()[getCurrentPages().length - 2]
 
       if (this.mode == 1) {
         lastPage.setData({
@@ -522,15 +522,15 @@ export default {
         // const item = e.currentTarget.dataset.item
         // const lastPage = getCurrentPages()[getCurrentPages().length - 2]
         lastPage.setData({
-          ['address.sendMan']: item.name,
-          ['address.sendMobile']:
+          'address.sendMan': item.name,
+          'address.sendMobile':
             app.globalData.store.getters.grayMap && app.globalData.store.getters.grayMap.grayForPhoneSplit
               ? changeTel(item.phone)
               : item.phone,
-          ['address.sendProvince']: item.province,
-          ['address.sendCity']: item.city,
-          ['address.sendCounty']: item.district,
-          ['address.sendAddress']: item.address
+          'address.sendProvince': item.province,
+          'address.sendCity': item.city,
+          'address.sendCounty': item.district,
+          'address.sendAddress': item.address
         })
         console.log(lastPage.data.address)
       } else if (this.mode === 5) {
@@ -575,7 +575,7 @@ export default {
     /**
      * 删除寄件人地址
      */
-    deleteAddress: function(item) {
+    deleteAddress(item) {
       if (!this.handleUserAuth()) {
         return
       }
@@ -613,7 +613,7 @@ export default {
     /**
      * 删除当前选中地址
      */
-    deleteCheckedAddress: function(item) {
+    deleteCheckedAddress(item) {
       if (!this.handleUserAuth()) {
         return
       }
@@ -660,7 +660,7 @@ export default {
      */
     setCheckedAddress() {
       if (this.mode === 1 && this.address.id) {
-        let addressList = this.addressList
+        const addressList = this.addressList
 
         for (let i = 0; i < addressList.length; i++) {
           for (let j = 0; j < addressList[i].list.length; j++) {
@@ -668,8 +668,8 @@ export default {
               const checkedAddress = addressList[i].list[j]
               addressList[i].list.splice(j--, 1)
               this.setData({
-                checkedAddress: checkedAddress,
-                addressList: addressList
+                checkedAddress,
+                addressList
               })
               return
             }

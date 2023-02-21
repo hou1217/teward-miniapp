@@ -103,11 +103,11 @@ export default {
         }
         .appystatusfail {
           font-size: 28rpx;
-          color: #F5242D;
+          color: #f5242d;
         }
         .appystatussuccess {
           font-size: 28rpx;
-          color: #24A906;
+          color: #24a906;
         }
         .lookdetails {
           width: 60%;
