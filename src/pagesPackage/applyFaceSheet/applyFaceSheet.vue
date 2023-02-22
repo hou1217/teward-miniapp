@@ -41,7 +41,7 @@
               <view class="item-inner-wrap flex select">
                 <view class="item__label">发件地址</view>
                 <view class="item__content">
-                  <input v-model="regionText" class="uni-input" placeholder="选择省市区" @tap="getRegionData" />
+                  <input v-model="regionText" class="uni-input" placeholder="选择省市区" @click="getRegionData" />
                 </view>
               </view>
               <view class="item-inner-wrap flex">
@@ -68,7 +68,7 @@
               </view>
             </view>
             <view class="adressbook">
-              <text @tap="onSelectAdress">地址薄</text>
+              <text @click="onSelectAdress">地址薄</text>
             </view>
           </view>
 
@@ -79,7 +79,7 @@
                 v-model="formModel.siteName"
                 class="uni-input"
                 placeholder="请选择合作的网点"
-                @tap="onChangeNetWork"
+                @click="onChangeNetWork"
               />
             </view>
           </view>
@@ -104,7 +104,7 @@
                 v-model="goodsTypeStr"
                 class="uni-input"
                 placeholder="请选择物品类型（选填）"
-                @tap="onSelectGoods"
+                @click="onSelectGoods"
               />
             </view>
           </view>
@@ -115,7 +115,7 @@
                 <view class="item__label--desc">请确保图片清晰，四角完整</view>
               </view>
               <view class="item__content cer_img_wrap">
-                <view class="cer_img_content" @tap="onUploadImg('frontUrl')">
+                <view class="cer_img_content" @click="onUploadImg('frontUrl')">
                   <view class="cer_img">
                     <image
                       class="cer_img__bg"
@@ -129,7 +129,7 @@
                     <text class="tips-name">人面像</text>
                   </view>
                 </view>
-                <view class="cer_img_content" @tap="onUploadImg('reverseUrl')">
+                <view class="cer_img_content" @click="onUploadImg('reverseUrl')">
                   <view class="cer_img">
                     <image
                       class="cer_img__bg"
@@ -167,7 +167,7 @@
               <view class="item__content business_license_img_wrap">
                 <view class="cer_img_content">
                   <view class="business_license_img_content">
-                    <view class="business_license_img" @tap="onUploadImg('certUrl')">
+                    <view class="business_license_img" @click="onUploadImg('certUrl')">
                       <image
                         class="business_license_img__bg"
                         :src="
@@ -195,7 +195,7 @@
         </view>
       </view>
       <view class="submitwrap">
-        <view class="submit-btn" @tap="onSubmitApplyFace">提 交</view>
+        <view class="submit-btn" @click="onSubmitApplyFace">提 交</view>
       </view>
     </view>
     <!-- 省-市-区选择弹框 -->
