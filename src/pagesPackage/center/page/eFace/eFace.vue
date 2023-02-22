@@ -333,7 +333,7 @@
     </view>
 
     <view class="btnBox">
-      <!-- <button class="apply-btn" type="default" @tap="applyData">没有面单，去申请</button> -->
+      <button class="apply-btn" type="default" @tap="applyData">没有面单，去申请</button>
       <button class="save-btn" type="primary" @tap="saveData">提交</button>
     </view>
     <!-- 更换手机号 -->
@@ -1055,6 +1055,12 @@ export default {
         showTk: false
       })
       console.log(this.form)
+    },
+
+    applyData() {
+      uni.navigateTo({
+        url: '/pagesPackage/applyFaceSheet/applyFaceSheet'
+      })
     },
 
     async saveData() {
@@ -2036,7 +2042,7 @@ export default {
   border: 1rpx solid #0659ee;
 }
 .save-btn {
-  width: 680rpx;
+  width: 330rpx;
   height: 88rpx;
   line-height: 88rpx;
   font-size: 32rpx;
