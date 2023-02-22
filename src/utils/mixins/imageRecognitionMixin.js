@@ -6,7 +6,11 @@ export const imageRecognitionMixin = {
   data() {
     return {}
   },
-  computed: {},
+  computed: {
+    appId() {
+      return ZFSPARAMS.SDAppid
+    }
+  },
   onLoad() {},
   methods: {
     getUploadToken() {

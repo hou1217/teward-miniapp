@@ -11,7 +11,7 @@ import { baseUrl, invokeAuthenticate } from '@/utils/service'
  * @returns {Promise<unknown>}
  */
 export const queryApplyFaceList = params => {
-  return invokeAuthenticate(`${baseUrl}/sheet/sheets`, {}, '1')
+  return invokeAuthenticate(`${baseUrl}/getSheetsByUserId`, { data: params }, '1')
 }
 
 /**
@@ -20,5 +20,35 @@ export const queryApplyFaceList = params => {
  * @returns {Promise<unknown>}
  */
 export const queryApplyFaceDetail = params => {
-  return invokeAuthenticate(`${baseUrl}/sheet/getSheetBySheetId`, {}, '1')
+  return invokeAuthenticate(`${baseUrl}/sheet/getSheetBySheetId`, { data: params }, '1')
+}
+
+/**
+ * 电子面单提交
+ * @param object
+ * @returns {Promise<unknown>}
+ */
+export const submitApplyFace = params => {
+  return invokeAuthenticate(`${baseUrl}/addApplySheet`, { data: params }, '1')
+}
+
+/**
+ * 根据详情地址查询合作网点
+ * @param provinces
+ * @param city
+ * @param district
+ * @param address
+ * @returns {Promise<unknown>}
+ */
+export const querySitesNearby = params => {
+  return invokeAuthenticate(`${baseUrl}/getSitesNearby`, { data: params }, '1')
+}
+
+/**
+ * 模糊查询合作网点
+ * @param siteName
+ * @returns {Promise<unknown>}
+ */
+export const querySitesByFullName = params => {
+  return invokeAuthenticate(`${baseUrl}/querySitesByFullName`, { data: params }, '1')
 }

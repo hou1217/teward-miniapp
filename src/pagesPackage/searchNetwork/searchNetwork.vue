@@ -1,42 +1,30 @@
 <template>
   <view class="searchNetwrap">
     <view class="searchheader">
-      <view class="search-inner" :class="searchValue ? 'hasInput' : ''">
+      <view class="search-inner">
         <image class="searchImage" src="/static/pages/images/searchImage@3x.png"></image>
         <input
-          v-model.trim="searchValue"
+          v-model.trim="searchKeyword"
           type="text"
           class="searchInput"
           confirm-type="search"
           placeholder-class="placeholder24"
-          placeholder="请入职网点名称"
-          @input="onInput"
-          @confirm="startSearch"
+          placeholder="请入网点名称"
+          @confirm="onSearchKeyword"
         />
       </view>
     </view>
 
     <view class="searchcontent">
       <view class="netlist">
-        <view class="netone">
-          <view class="nettitle"> <text class="netarea">青浦</text><text>—青浦一部</text> </view>
+        <view v-for="(item, index) in searchList" :key="index" class="netone" @click="onSelectNet(item)">
+          <view class="nettitle"
+            ><text class="netarea">{{ searchKeyword }}</text
+            ><text>—{{ item.siteName }}</text></view
+          >
           <view class="adressde">
-            <text>18217553898</text>
-            <text>上海市青浦区华南路688号上海市青浦区华南路688号</text>
-          </view>
-        </view>
-        <view class="netone">
-          <view class="nettitle"> <text class="netarea">青浦</text><text>—青浦一部</text> </view>
-          <view class="adressde">
-            <text>18217553898</text>
-            <text>上海市青浦区华南路688号上海市青浦区华南路688号</text>
-          </view>
-        </view>
-        <view class="netone">
-          <view class="nettitle"> <text class="netarea">青浦</text><text>—青浦一部</text> </view>
-          <view class="adressde">
-            <text>18217553898</text>
-            <text>上海市青浦区华南路688号上海市青浦区华南路688号</text>
+            <text>{{ item.sitePhone }}</text>
+            <text>{{ item.siteAddress }}</text>
           </view>
         </view>
       </view>
@@ -48,22 +36,58 @@
 </template>
 
 <script>
-import { queryGoodsType } from '@/utils/certificationService'
+import { querySitesByFullName } from '@/api/applyFaceSheet/applyFaceSheet.api.js'
 
 export default {
   data() {
     return {
-      searchValue: '',
-      typeList: [],
-      selectList: [],
-      goodsTypeList: []
+      searchKeyword: '',
+      searchList: [],
+      currentPage: 1,
+      pageSize: 12,
+      total: 0
     }
   },
-  onLoad() {
-    // this.getQueryGoodsType()
-  },
+  onLoad() {},
   onShow() {},
-  methods: {}
+  onReachBottom() {
+    if (this.total > this.currentPage * this.pageSize) {
+      this.currentPage++
+      this.haddleGetSitesByFullName()
+    }
+  },
+  methods: {
+    onSearchKeyword() {
+      if (this.searchKeyword.length > 0) {
+        this.currentPage = 1
+        this.haddleGetSitesByFullName()
+      }
+    },
+    async haddleGetSitesByFullName() {
+      const { status, result, message } = await querySitesByFullName({
+        fullName: this.searchKeyword,
+        pageSize: 12,
+        current: this.currentPage
+      })
+      if (status) {
+        if (this.currentPage === 1) {
+          this.searchList = result.list
+        } else {
+          this.searchList = [...this.searchList, ...result.list]
+        }
+        this.total = result.total
+      } else {
+        uni.showToast(message)
+      }
+    },
+    onSelectNet(item) {
+      const lastPage = getCurrentPages()[getCurrentPages().length - 2]
+      lastPage.$vm.netWork = item
+      uni.navigateBack({
+        delta: 1
+      })
+    }
+  }
 }
 </script>
 

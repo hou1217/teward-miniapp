@@ -3,17 +3,13 @@
   <view class="official">
     <view class="official-cont">
       <view class="official-close" name="officialClose" @click="closeTip">
-        <image class="icon-close-white" src="/static/pages/images/chaClose.png" mode=""></image>
+        <image class="icon-close-white" src="https://fscdn.zto.com/fs41/M0B/A3/68/CgRReWP1xEuANJxAAAADghCeS2c883.png" mode="widthFix"></image>
       </view>
       <view class="official-text" name="officialText">
         {{ contentText }}
       </view>
       <view class="official-focus" @click="goOfficial">
-        <image
-          class="focus-img"
-          src="https://fscdn.zto.com/fs21/M01/C1/D7/CgRRhWORuUOAJ97uAABGoHHyyug120.png"
-          mode=""
-        ></image>
+        立即关注
       </view>
     </view>
   </view>
@@ -22,7 +18,7 @@
 
 <script>
 export default {
-  name: 'official-accounts',
+  name: 'official-accounts-gray',
   props: {
     contentText: {
       type: String,
@@ -64,13 +60,12 @@ export default {
 .official {
   position: relative;
   width: 710rpx;
-  height: 70rpx;
+  height: 72rpx;
   box-sizing: border-box;
   margin: 0 auto;
-  background: linear-gradient(90deg, #fef4e3 0%, #ffe3cd 100%);
+  background: #000000;
   border-radius: 35rpx;
-  border: 2rpx solid #ffffff;
-
+  
   &-cont {
     position: absolute;
     top: 0;
@@ -88,28 +83,31 @@ export default {
     width: 32rpx;
     height: 32rpx;
     .icon-close-white {
-      width: 32rpx;
-      height: 32rpx;
+      width: 36rpx;
+      height: 36rpx;
+      color: #ffffff;
     }
   }
 
   &-text {
     height: 100%;
-    line-height: 70rpx;
+    line-height: 72rpx;
     font-weight: 400;
     flex: 1;
-    color: #333333;
-    font-size: 26rpx;
+    color: #ffffff;
+    font-size: 24rpx;
   }
 
   &-focus {
-    width: 126rpx;
-    height: 60rpx;
-
-    .focus-img {
-      width: 100%;
-      height: 100%;
-    }
+    width: 156rpx;
+    height: 48rpx;
+    line-height: 48rpx;
+    background: #0659EE;
+    border-radius: 24rpx;
+    font-size: 24rpx;
+    color: #ffffff;
+    text-align: center;
+    margin-right: 12rpx;
   }
 }
 

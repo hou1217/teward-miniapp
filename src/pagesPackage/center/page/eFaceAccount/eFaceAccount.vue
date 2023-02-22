@@ -18,6 +18,7 @@
 				<view class="title">
 					<text>共享账号</text>
 					<text>（{{ shareAccountCount }}）</text>
+					<text class="applyhistory" @tap="onGoHistory">申请记录</text>
 				</view>
 				<view class="listBox" v-for="(item, index) in otherUserShareList.offLines" :key="index">
 					<view class="list">
@@ -458,6 +459,11 @@
 			this.onShowClone3389();
 		},
 		methods: {
+			onGoHistory(){
+				uni.navigateTo({
+					url: '/pagesPackage/applyFaceSheet/applyFaceHistory/applyFaceHistory'
+				})
+			},
 			/**
 			 * 生命周期函数--监听页面显示
 			 */
@@ -1058,6 +1064,11 @@
 		color: #333333;
 		font-size: 28rpx;
 		padding: 20rpx 30rpx;
+		overflow: hidden;
+	}
+
+	.applyhistory{
+		float: right;
 	}
 
 	.listBox {

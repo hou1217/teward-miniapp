@@ -246,7 +246,10 @@ export default {
                     city: item.senderCity,
                     district: item.senderCountry,
                     address: item.senderAddr,
-                    isDefault: item.isDefault == '1'
+                    isDefault: item.isDefault == '1',
+                    provId: item.senderProvinceId,
+                    cityId: item.senderCityId,
+                    distId: item.senderCountryId
                   })
                 }
 

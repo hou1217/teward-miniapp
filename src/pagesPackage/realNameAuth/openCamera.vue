@@ -17,7 +17,7 @@
         <cover-image
           v-if="imageKey === 'certUrl'"
           class="img"
-          src="https://fscdn.zto.com/fs8/M03/B6/FB/CgRfYWOkHEOAckYbAAE5vIdtatA535.png"
+          src="https://fscdn.zto.com/fs41/M04/F1/3A/CgRRbWP0NRqAcCDsAADpXC56yg4899.png"
           mode="widthFix"
         />
       </cover-view>

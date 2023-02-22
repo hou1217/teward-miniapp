@@ -216,7 +216,7 @@ export const invokeAuthenticate = (url, params, version) => {
       clientsource: 'miniApp'
     }
     if (ENV === 'test2') {
-      params.header['x-dubbo-tag'] = 'fat2'
+      params.header['x-dubbo-tag'] = 'fat3'
     } else if (ENV === 'pre') {
       params.header['x-dubbo-tag'] = 'pre'
     }
@@ -247,7 +247,7 @@ function invokePermit(url, params, version) {
       clientsource: 'miniApp'
     }
     if (ENV === 'test2') {
-      params.header['x-dubbo-tag'] = 'fat2'
+      params.header['x-dubbo-tag'] = 'fat3'
     } else if (ENV === 'pre') {
       params.header['x-dubbo-tag'] = 'pre'
     }
@@ -266,7 +266,7 @@ function invokePermitNoOpenid(url, params, _rm, version) {
     clientsource: 'miniApp'
   }
   if (ENV === 'test2') {
-    params.header['x-dubbo-tag'] = 'fat2'
+    params.header['x-dubbo-tag'] = 'fat3'
   } else if (ENV === 'pre') {
     params.header['x-dubbo-tag'] = 'pre'
   }

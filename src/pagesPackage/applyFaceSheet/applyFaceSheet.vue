@@ -54,13 +54,14 @@
                       class="uni-input"
                       auto-height
                       auto-focus="true"
-                      placeholder="请填写详细地址"
+                      placeholder="请输入详细地址"
                       maxlength="100"
                       @blur="onHiddenArea"
+                      @confirm="haddlerQuerySitesNearby"
                     />
                     <view v-else class="textarea" @click="onShowArea">
                       <text v-if="formModel.address" class="areaplacetext">{{ formModel.address }}</text>
-                      <text v-else class="areaplacehold">请填写详细地址</text>
+                      <text v-else class="areaplacehold">请输入详细地址</text>
                     </view>
                   </view>
                 </view>
@@ -74,20 +75,25 @@
           <view class="item-inner-wrap flex select">
             <view class="item__label">合作网点</view>
             <view class="item__content">
-              <input v-model="formModel.mobile" class="uni-input" placeholder="请选择合作的网点" />
+              <input
+                v-model="formModel.siteName"
+                class="uni-input"
+                placeholder="请选择合作的网点"
+                @tap="onChangeNetWork"
+              />
             </view>
           </view>
           <view class="item-inner-wrap flex">
             <view class="item__label">联系人姓名</view>
             <view class="item__content">
-              <input v-model="formModel.mobile" class="uni-input" placeholder="请填写联系人姓名" />
+              <input v-model="formModel.customerName" class="uni-input" placeholder="请输入联系人姓名" />
             </view>
           </view>
 
           <view class="item-inner-wrap flex">
             <view class="item__label">手机号</view>
             <view class="item__content">
-              <input v-model="formModel.name" class="uni-input" placeholder="请填写手机号" />
+              <input v-model="formModel.customerMobile" class="uni-input" placeholder="请输入手机号" />
             </view>
           </view>
 
@@ -113,14 +119,10 @@
                   <view class="cer_img">
                     <image
                       class="cer_img__bg"
-                      :src="formModel.frontUrl ? formModel.frontUrl : '/pagesPackage/static/image/sfz_tx.png'"
+                      :src="formModel.front ? formModel.front : '/pagesPackage/static/image/sfz_tx.png'"
                     ></image>
-                    <image
-                      v-if="!formModel.frontUrl"
-                      class="cer_img__fg"
-                      src="/pagesPackage/static/image/zxj.png"
-                    ></image>
-                    <view v-if="formModel.frontUrl" class="inputagain">重新上传</view>
+                    <image v-if="!formModel.front" class="cer_img__fg" src="/pagesPackage/static/image/zxj.png"></image>
+                    <view v-if="formModel.front" class="inputagain">重新上传</view>
                   </view>
                   <view class="tips"
                     >身份证
@@ -131,14 +133,10 @@
                   <view class="cer_img">
                     <image
                       class="cer_img__bg"
-                      :src="formModel.reverseUrl ? formModel.reverseUrl : '/pagesPackage/static/image/sfz_gh.png'"
+                      :src="formModel.back ? formModel.back : '/pagesPackage/static/image/sfz_gh.png'"
                     ></image>
-                    <image
-                      v-if="!formModel.reverseUrl"
-                      class="cer_img__fg"
-                      src="/pagesPackage/static/image/zxj.png"
-                    ></image>
-                    <view v-if="formModel.reverseUrl" class="inputagain">重新上传</view>
+                    <image v-if="!formModel.back" class="cer_img__fg" src="/pagesPackage/static/image/zxj.png"></image>
+                    <view v-if="formModel.back" class="inputagain">重新上传</view>
                   </view>
                   <view class="tips"
                     >身份证
@@ -147,10 +145,16 @@
                 </view>
               </view>
             </view>
-            <view class="item-inner-wrap flex">
+            <view v-if="formModel.front" class="item-inner-wrap flex">
+              <view class="item__label">身份证姓名</view>
+              <view class="item__content">
+                <input v-model="formModel.certName" class="uni-input" placeholder="请输入" />
+              </view>
+            </view>
+            <view v-if="formModel.front" class="item-inner-wrap flex">
               <view class="item__label">身份证号</view>
               <view class="item__content">
-                <input v-model="formModel.name" class="uni-input" placeholder="请输入身份证号" />
+                <input v-model="formModel.linkIdCardNumber" class="uni-input" placeholder="请输入身份证号" />
               </view>
             </view>
           </block>
@@ -166,61 +170,65 @@
                     <view class="business_license_img" @tap="onUploadImg('certUrl')">
                       <image
                         class="business_license_img__bg"
-                        :src="formModel.certUrl ? formModel.certUrl : '/pagesPackage/static/image/yyzz.png'"
+                        :src="
+                          formModel.businessLicense ? formModel.businessLicense : '/pagesPackage/static/image/yyzz.png'
+                        "
                       ></image>
                       <image
-                        v-if="!formModel.certUrl"
+                        v-if="!formModel.businessLicense"
                         class="business_license_img__fg"
                         src="/pagesPackage/static/image/zxj.png"
                       ></image>
-                      <view v-if="formModel.certUrl" class="inputagain">重新上传</view>
+                      <view v-if="formModel.businessLicense" class="inputagain">重新上传</view>
                     </view>
                   </view>
                 </view>
               </view>
             </view>
-            <view class="item-inner-wrap flex">
+            <view v-if="formModel.businessLicense" class="item-inner-wrap flex">
               <view class="item__label">社会统一信用代码</view>
               <view class="item__content">
-                <input v-model="formModel.name" class="uni-input" placeholder="请输入社会统一信用代码" />
+                <input v-model="formModel.creditCode" class="uni-input" placeholder="请输入社会统一信用代码" />
               </view>
             </view>
           </block>
         </view>
       </view>
       <view class="submitwrap">
-        <view class="submit-btn" @tap="onSubmit">提 交</view>
+        <view class="submit-btn" @tap="onSubmitApplyFace">提 交</view>
       </view>
     </view>
     <!-- 省-市-区选择弹框 -->
     <region ref="regionRef" :region-txt="regionText" @confirmDate="confirmRegion" @cancel="cancelRegion"></region>
-
-    <UploadDemo :showUp.sync="showUp" :imageKey="imageKey" @onChooseImage="onChooseImage" />
+    <!-- 上传提示说明弹窗 -->
+    <upLoadDialogTips
+      ref="upLoadDialogTips"
+      :btnList="btnList"
+      :imageKey="imageKey"
+      @onUpLoad="onUpLoad"
+      @onPoto="onPoto"
+    ></upLoadDialogTips>
+    <!-- <view @tap="onGoHistory">历史记录</view> -->
   </view>
 </template>
 
 <script>
 import region from '@/components/region/region'
-import vanPopup from '@/components/popup/index'
-import { dto } from '@/utils/userDto.js'
-import UploadDemo from './upLoadDialog'
-import { isBlank, isMobile, isIdCard } from '@/utils/util'
-import { uploadUrl, wxLogin, login, wxGetUserInfo, miniappLogin, ENV } from '@/utils/service.js'
-import {
-  queryCertificationInfo,
-  saveCertificationInfo,
-  queryInfoByCreditCodeOrCompanyName
-} from '@/utils/certificationService'
+import upLoadDialogTips from '../components/upLoadDialogTips/upLoadDialogTips'
+import { commonMixin } from '@/utils/mixins/commonMixin'
+import { imageRecognitionMixin } from '@/utils/mixins/imageRecognitionMixin'
+import { submitApplyFace, querySitesNearby, queryApplyFaceDetail } from '@/api/applyFaceSheet/applyFaceSheet.api.js'
+import { showTip, icertificateNum, idCardValide, newRealNameCust } from '@/utils/util.js'
 
 const CRE_TYPES = {
   // 个人
   PERSONAL: {
-    key: '10',
+    key: 10,
     title: '个人'
   },
   // 企业/公司
   ENTERPRISE: {
-    key: '20',
+    key: 20,
     title: '公司/个体'
   }
 }
@@ -239,29 +247,34 @@ const app = getApp()
 export default {
   components: {
     region,
-    UploadDemo
+    upLoadDialogTips
   },
+  mixins: [commonMixin, imageRecognitionMixin],
   data() {
     return {
       regionVisible: false,
       CRE_TYPES,
       formModel: {
+        prov: undefined,
+        city: undefined,
+        dist: undefined,
+        provId: undefined,
+        cityId: undefined,
+        distId: undefined,
+        address: undefined,
+        siteName: undefined, // 网点名称,不能为空
+        sitePhone: undefined, // 网点电话
+        siteCode: undefined, // 网点code
+        customerName: undefined, // 联系人名称,不能为空
+        customerMobile: undefined, // 联系人电话,不能为空
+        certName: undefined, // 实名姓名
+        linkIdCardNumber: undefined, // 身份证号码
+        creditCode: undefined, // 社会信用代码
         qualType: CRE_TYPES.PERSONAL.key, // 资质类型:10-个体,20-公司/企业
-        certType: '01', // 01-身份证 02：临时居民身份证 03：户口薄 04：中国人民解放军军人身份证件 05：中国人民武装警察 身份证件
-        name: undefined, // 姓名/法人
-        certNo: undefined, // 身份证号
-        creditCode: undefined, // 社会统一信用代码
-        address: undefined, // 住所
-        certUrl: undefined, // 营业执照url
-        frontUrl: undefined, // 身份证正面url
-        reverseUrl: undefined, // 身份证反面url
-
-        contactManMobile: undefined, // 联系手机
-        contactMan: undefined, // 联系人
-        goodsTypeList: [],
-
-        siteCode: undefined, // 合作网点编号
-        siteName: undefined // 合作网点名称
+        front: undefined, // 身份证正面图片名称
+        back: undefined, // 身份证反面图片名称
+        businessLicense: undefined, // 营业执照图片名称
+        goodsTypeList: []
       },
 
       showUp: false, // 打开上传图片的示例
@@ -270,70 +283,227 @@ export default {
       showArea: false,
       tapOptions,
       sendAdress: {},
-      regionText: undefined
+      regionText: undefined,
+      btnList: [
+        {
+          name: '照片上传',
+          event: 'onUpLoad'
+        },
+        {
+          name: '开始拍摄',
+          event: 'onPoto',
+          active: true
+        }
+      ],
+      recommendSite: [],
+      netWork: undefined
     }
   },
   computed: {
     goodsTypeStr() {
       if (this.formModel.goodsTypeList?.length > 0) {
-        return this.formModel.goodsTypeList.join(',')
+        const goodsTypeList = this.formModel.goodsTypeList.join(',')
+        if (goodsTypeList.length > 16) {
+          return `${goodsTypeList.substring(0, 16)}...`
+        }
+        return goodsTypeList
       }
       return ''
     }
   },
-  onLoad(options) {},
+  watch: {
+    netWork(newval) {
+      this.formModel.siteName = newval.siteName
+      this.formModel.siteCode = newval.siteCode
+      this.formModel.sitePhone = newval.sitePhone
+    }
+  },
+  onLoad(options) {
+    if (options?.sheetId) this.queryApplyFaceDetailByid(options.sheetId)
+  },
   onShow() {
-    const { name, phone, province, city, district, address } = this.sendAdress
+    const { name, phone, province, city, district, address, provId, cityId, distId } = this.sendAdress
     if (province && city && district) {
-      this.formModel.province = province
+      this.formModel.prov = province
       this.formModel.city = city
-      this.formModel.district = district
+      this.formModel.dist = district
       this.formModel.address = address
       this.regionText = `${province}-${city}-${district}`
+      this.formModel.customerName = name
+      this.formModel.customerMobile = phone
+      this.formModel.provId = provId
+      this.formModel.cityId = cityId
+      this.formModel.distId = distId
+      this.haddlerQuerySitesNearby()
     }
   },
   methods: {
+    onGoHistory() {
+      uni.navigateTo({
+        url: '/pagesPackage/applyFaceSheet/applyFaceHistory/applyFaceHistory'
+      })
+    },
+    onChangeNetWork() {
+      uni.navigateTo({
+        url: `/pagesPackage/searchNetwork/searchNetwork`
+      })
+    },
+    async onSubmitApplyFace() {
+      let params = {}
+      const {
+        businessLicense,
+        back,
+        front,
+        qualType,
+        creditCode,
+        linkIdCardNumber,
+        certName,
+        customerMobile,
+        customerName,
+        siteName,
+        address,
+        dist,
+        city,
+        prov,
+        goodsTypeList,
+        ...rest
+      } = this.formModel
+      if (!prov || !dist || !city) {
+        showTip('请选择省市区')
+        return
+      }
+      if (!address) {
+        showTip('请输入详细地址')
+        return
+      }
+      if (!siteName) {
+        showTip('请选择合作网点')
+        return
+      }
+      if (!customerName) {
+        showTip('请输入联系人姓名')
+        return
+      }
+      if (!customerMobile) {
+        showTip('请输入联系人电话')
+        return
+      }
+      if (qualType === CRE_TYPES.PERSONAL.key) {
+        params = {
+          qualType,
+          front,
+          back,
+          certName,
+          linkIdCardNumber,
+          customerMobile,
+          customerName,
+          siteName,
+          address,
+          dist,
+          city,
+          prov,
+          goodsType: JSON.stringify(goodsTypeList),
+          appId: this.appId,
+          ...rest
+        }
+      } else {
+        params = {
+          qualType,
+          businessLicense,
+          creditCode,
+          customerMobile,
+          customerName,
+          siteName,
+          address,
+          dist,
+          city,
+          prov,
+          goodsType: JSON.stringify(goodsTypeList),
+          appId: this.appId,
+          ...rest
+        }
+      }
+      const { status, result, message } = await submitApplyFace(params)
+      if (status) {
+        showTip('提交成功，请等待审核')
+        uni.navigateTo({
+          url: `/pagesPackage/applyFaceSheet/applyFaceDetail/applyFaceDetail?sheetId=${result}`
+        })
+      } else {
+        showTip(message)
+      }
+    },
     onSelectAdress() {
       uni.navigateTo({
         url: `/pagesPackage/sendAddressBook/sendAddressBook?mode=9`
       })
     },
     onShowArea() {
-      if (this.isDianShang) return
       this.showArea = true
     },
     onHiddenArea() {
       this.showArea = false
+      this.haddlerQuerySitesNearby()
     },
-    changeProp(prop) {
-      this.$set(this.isShowObj, prop, true)
+    onUploadImg(key) {
+      this.imageKey = key
+      this.$refs.upLoadDialogTips.open()
     },
-    bindStartChange(e) {
-      this.formModel.validStart = e.detail.value
+    onUpLoad() {
+      this.onChooseImage(this.imageKey)
     },
-    bindEndChange(e) {
-      this.formModel.validEnd = e.detail.value
+    onPoto() {
+      uni.navigateTo({
+        url: `/pagesPackage/realNameAuth/openCamera?imageKey=${this.imageKey}`
+      })
     },
-
-    // 根据社会统一编码或者企业名称查询资质
-    async onQueryInfoByCreditCodeOrCompanyName(cell) {
-      if (['creditCode'].includes(cell.prop)) {
-        const { qualType, creditCode } = this.formModel
-        if (!creditCode) return
-        const paramsObj = { qualType, creditCode, shareCode: this.shareCode }
-        const params = {}
-        for (const key in paramsObj) {
-          if (paramsObj[key]) params[key] = paramsObj[key]
+    onChooseImage(key) {
+      const that = this
+      uni.chooseImage({
+        // 限制上传图片张数
+        count: 1,
+        sourceType: ['album'],
+        // 成功之后的回调函数
+        success: res => {
+          console.log('-----onChooseImage0:', res)
+          const imgSize = res.tempFiles[0].size
+          if (Number(imgSize) > Number(4194304)) {
+            uni.showToast({
+              title: '图片大小不能超过4M',
+              icon: 'none'
+            })
+            return
+          }
+          const imgUrl = res.tempFilePaths[0]
+          that.upLoadImage(key, imgUrl)
+        },
+        fail: err => {
+          console.log('-----onChooseImage1:', err)
         }
-        const { status, result, message } = await queryInfoByCreditCodeOrCompanyName(params)
-        if (status && result) {
-          const { comSocialCreditNo } = result
-          this.formModel.creditCode = comSocialCreditNo
+      })
+    },
+    async upLoadImage(key, imgUrl) {
+      const that = this
+      const tokenRes = await that.getUploadToken()
+      if (tokenRes && tokenRes.status) {
+        const resp = await that.upLoadFile(tokenRes.result, imgUrl)
+        if (resp) {
+          const parseObj = await that.parseQualification(key, resp.fileName)
+          if (parseObj) {
+            const { qualificationName, qualificationIDCard, qualificationCreditCode } = parseObj
+            if (key === 'certUrl') {
+              that.formModel.businessLicense = imgUrl
+              that.formModel.creditCode = qualificationCreditCode
+            } else if (key === 'frontUrl') {
+              that.formModel.front = imgUrl
+              that.formModel.linkIdCardNumber = qualificationIDCard
+              that.formModel.certName = qualificationName
+            } else if (key === 'reverseUrl') {
+              that.formModel.back = imgUrl
+            }
+          }
         } else {
-          uni.showToast({
-            title: message,
-            icon: 'none'
-          })
+          showTip('识别失败,请提升照片清晰度后重试')
         }
       }
     },
@@ -345,107 +515,6 @@ export default {
         url: '/pagesPackage/realNameAuth/goodsType'
       })
     },
-    onUploadImg(key) {
-      this.showUp = true
-      this.imageKey = key
-    },
-    onChooseImage(key) {
-      const that = this
-      uni.chooseImage({
-        // 限制上传图片张数
-        count: 1,
-        sourceType: ['album'],
-        // 成功之后的回调函数
-        success: res => {
-          const imgSize = res.tempFiles[0].size
-          if (Number(imgSize) > Number(4194304)) {
-            uni.showToast({
-              title: '图片大小不能超过4M',
-              icon: 'none'
-            })
-            return
-          }
-          const imgUrl = res.tempFilePaths[0]
-          that.upLoadImage(key, imgUrl)
-        }
-      })
-    },
-    upLoadImage(key, imgUrl) {
-      uni.showLoading({
-        title: '上传中'
-      })
-      const that = this
-      let url = `${uploadUrl}/certificate/parseBusinessLicense`
-      if (key === 'frontUrl') {
-        url = `${uploadUrl}/certificate/parseFrontIDCard`
-      } else if (key === 'reverseUrl') {
-        url = `${uploadUrl}/certificate/parseBackIDCard`
-      }
-      const header = {
-        'X-Token': dto.getUserDto.xToken
-      }
-      if (ENV === 'test2') {
-        header['x-dubbo-tag'] = 'fat2'
-      }
-      uni.uploadFile({
-        url,
-        filePath: imgUrl,
-        name: 'file',
-        header,
-        formData: {
-          appkey: 'yddProduct',
-          time: new Date().getTime()
-        },
-        success: res => {
-          const { status, result } = JSON.parse(res.data)
-          if (status) {
-            that.formModel[key] = imgUrl
-            if (key === 'frontUrl') {
-              const { qualificationIDCard, qualificationName } = result
-              that.formModel.cerNoId = qualificationIDCard
-              that.formModel.cerName = qualificationName
-              if (!qualificationIDCard || !qualificationName) {
-                uni.showModal({
-                  title: '部分识别',
-                  content: '部分信息无法识别,请重新上传',
-                  showCancel: false,
-                  confirmText: '确定',
-                  cancelColor: '#333333',
-                  confirmColor: '#0659EE'
-                })
-              }
-            } else {
-              const { qualificationCreditCode } = result
-              that.formModel.creditCode = qualificationCreditCode
-            }
-          } else {
-            uni.showModal({
-              title: '识别失败',
-              content: '识别失败,请提升照片清晰度后重试',
-              showCancel: false,
-              confirmText: '确定',
-              cancelColor: '#333333',
-              confirmColor: '#0659EE'
-            })
-          }
-        },
-        fail: res => {
-          uni.showModal({
-            title: '识别失败',
-            content: '识别失败,请提升照片清晰度后重试',
-            showCancel: false,
-            confirmText: '确定',
-            cancelColor: '#333333',
-            confirmColor: '#0659EE'
-          })
-        },
-        complete: res => {
-          uni.hideLoading()
-          that.showUp = false
-        }
-      })
-    },
-
     /**
      * 选择省市区
      */
@@ -469,13 +538,14 @@ export default {
         ? region.districtList[region.regionIndex[2]].value
         : ''
       this.regionText = `${province}-${city}-${district}`
-      this.formModel.province = province
+      this.formModel.prov = province
       this.formModel.city = city
-      this.formModel.district = district
-      this.formModel.provinceCode = provinceCode
-      this.formModel.cityCode = cityCode
-      this.formModel.districtCode = districtCode
+      this.formModel.dist = district
+      this.formModel.provId = provinceCode
+      this.formModel.cityId = cityCode
+      this.formModel.distId = districtCode
       this.$refs.regionRef.hideRegion()
+      this.haddlerQuerySitesNearby()
     },
 
     /**
@@ -488,9 +558,66 @@ export default {
         })
       }, 100)
     },
-    // 关闭授权弹窗
-    closeAuthPopup() {
-      this.authVisible = false
+    async haddlerQuerySitesNearby() {
+      const { prov, city, dist, address } = this.formModel
+      if (prov && city && dist && address) {
+        const { status, result, message } = await querySitesNearby({
+          provinces: prov,
+          city,
+          district: dist,
+          address,
+          pageSize: 12,
+          current: 1
+        })
+
+        if (status) {
+          if (result?.list?.length > 0) {
+            this.recommendSite = result.list
+            this.formModel.siteName = result.list[0].siteName
+            this.formModel.siteCode = result.list[0].siteCode
+            this.formModel.sitePhone = result.list[0].sitePhone
+          }
+        } else {
+          showTip(message)
+        }
+      }
+    },
+    async queryApplyFaceDetailByid(id) {
+      const { status, result, message } = await queryApplyFaceDetail({ sheetId: id })
+      if (status) {
+        const detailInfos = result
+        const applyFaceDetail = result.offlineSheet
+        const allKeys = { ...detailInfos, ...applyFaceDetail }
+        console.log('allKeys', allKeys)
+        this.formModel = {
+          prov: allKeys?.prov,
+          city: allKeys?.city,
+          dist: allKeys?.dist,
+          provId: allKeys?.provId,
+          cityId: allKeys?.cityId,
+          distId: allKeys?.distId,
+          address: allKeys?.tinyAddress,
+          siteName: allKeys?.siteName,
+          sitePhone: allKeys?.sitePhone,
+          siteCode: allKeys?.siteCode,
+          customerName: allKeys?.linkName,
+          customerMobile: allKeys?.linkPhone,
+          certName: allKeys?.certName,
+          linkIdCardNumber: allKeys?.linkIdCardNumber,
+          creditCode: allKeys?.creditCode,
+          qualType: allKeys?.qualType,
+          front: allKeys?.front,
+          back: allKeys?.back,
+          businessLicense: allKeys?.businessLicense,
+          goodsTypeList: allKeys?.goodsType
+        }
+        this.regionText = `${allKeys.prov}-${allKeys.city}-${allKeys.dist}`
+      } else {
+        uni.showToast({
+          icon: 'none',
+          title: message
+        })
+      }
     }
   }
 }
@@ -916,7 +1043,7 @@ export default {
       width: 100%;
       background: #ffffff;
       padding: 20rpx 0 30rpx;
-      z-index: 999;
+      z-index: 88;
     }
     .submit-btn {
       width: 600rpx;

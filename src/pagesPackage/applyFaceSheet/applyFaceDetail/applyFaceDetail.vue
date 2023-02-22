@@ -27,13 +27,13 @@
       <view class="stateimg">
         <image
           v-if="applyFaceDetail.customerCheckFlag === 2"
-          src="https://fscdn.zto.com/fs41/M0A/4B/49/CgRReWPvJimAd7J3AAAUdXrj-q8099.png"
+          src="https://fscdn.zto.com/fs41/M06/F6/60/CgRRbWPvJimADjRnAAAYDSY0v2c715.png"
         />
         <image
           v-else-if="applyFaceDetail.customerCheckFlag === 1"
           src="https://fscdn.zto.com/fs41/M06/4B/49/CgRReWPvJimAesbQAAAXiBRM-fc009.png"
         />
-        <image v-else src="https://fscdn.zto.com/fs41/M06/F6/60/CgRRbWPvJimADjRnAAAYDSY0v2c715.png" />
+        <image v-else src="https://fscdn.zto.com/fs41/M0A/4B/49/CgRReWPvJimAd7J3AAAUdXrj-q8099.png" />
       </view>
       <view v-if="applyFaceDetail.customerCheckFlag === 2" class="statecontent">
         <view class="statetext">审核通过</view>
@@ -102,8 +102,8 @@
         <view class="cernuminfo">
           <view class="imgtitle">身份证信息</view>
           <view class="idcardimg">
-            <image :src="applyFaceDetail.front" />
-            <image :src="applyFaceDetail.back" />
+            <image :src="detailInfos.front" />
+            <image :src="detailInfos.back" />
           </view>
         </view>
         <view class="infoone autowidth">
@@ -148,7 +148,7 @@
 </template>
 
 <script>
-import officialAccount from '@/components/official-accounts/official-accounts'
+import officialAccount from '@/components/official-accountsgray/official-accountsgray'
 import vanPopup from '@/components/popup/index'
 import { queryApplyFaceDetail } from '@/api/applyFaceSheet/applyFaceSheet.api.js'
 
@@ -161,7 +161,8 @@ export default {
       qrcodeVisible: false,
       applyFaceDetail: undefined,
       goodsTypeStr: undefined,
-      sheetId: undefined
+      sheetId: undefined,
+      detailInfos: undefined
     }
   },
   computed: {
@@ -176,7 +177,7 @@ export default {
   },
   onLoad(options) {
     this.sheetId = options.sheetId
-    this.queryApplyFaceDetail()
+    this.queryApplyFaceDetailByid()
   },
   onShow() {},
   methods: {
@@ -189,10 +190,14 @@ export default {
     async queryApplyFaceDetailByid() {
       const { status, result, message } = await queryApplyFaceDetail({ sheetId: this.sheetId })
       if (status) {
+        this.detailInfos = result
         this.applyFaceDetail = result.offlineSheet
         this.goodsTypeStr = result.goodsType.join(',')
       } else {
-        uni.showToast(message)
+        uni.showToast({
+          icon: 'none',
+          title: message
+        })
       }
     }
   }
@@ -230,7 +235,7 @@ export default {
           position: absolute;
           left: 40rpx;
           top: 18rpx;
-          width: 122rpx;
+          width: 98rpx;
           background: #0659ee;
           height: 4rpx;
           &.allwidth {
@@ -272,7 +277,10 @@ export default {
       }
       .stepscond {
         left: 50%;
-        margin-left: -16rpx;
+        width: 40rpx;
+        height: 40rpx;
+        top: -18rpx;
+        margin-left: -20rpx;
       }
       .stepThird {
         right: 0;
@@ -332,7 +340,7 @@ export default {
     .infoone {
       display: flex;
       justify-content: flex-start;
-      align-items: center;
+      align-items: flex-start;
       width: 100%;
       font-size: 28rpx;
       color: #666666;
@@ -404,7 +412,7 @@ export default {
     .qrcodeClosePopup {
       position: absolute;
       right: 30rpx;
-      top: -10rpx;
+      top: -5rpx;
       font-size: 50rpx;
       color: #ccc;
     }

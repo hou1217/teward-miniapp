@@ -1,13 +1,9 @@
 <template>
   <view class="historywrap">
     <view class="hiscontent">
-      <view v-for="item in applyFaceList" :key="item.id" class="hisone">
+      <view v-for="(item, index) in applyFaceList" :key="index" class="hisone">
         <view class="histitle">
-          <text
-            >【{{ item.offlineSheet.siteName }}】 {{ item.offlineSheet.linkName }} {{ item.offlineSheet.linkPhone }}
-            {{ item.offlineSheet.prov }}{{ item.offlineSheet.city }}{{ item.offlineSheet.dist
-            }}{{ item.offlineSheet.linkAddress }}</text
-          >
+          <text>【{{ item.offlineSheet.siteName }}】 {{ item.offlineSheet.linkName }} {{ item.offlineSheet.linkPhone }} {{ item.offlineSheet.prov }}{{ item.offlineSheet.city }}{{ item.offlineSheet.dist}}{{ item.offlineSheet.linkAddress }}</text>
         </view>
         <view class="datehistory">{{ item.offlineSheet.createDate }} 申请</view>
         <view class="applystate">
@@ -15,13 +11,13 @@
           <text v-if="item.offlineSheet.customerCheckFlag === 1" class="appystatusfail">审核失败</text>
           <text v-if="item.offlineSheet.customerCheckFlag === 2" class="appystatussuccess">审核通过</text>
           <view class="lookdetails">
-            <text v-if="item.offlineSheet.customerCheckFlag === 1">重新申请</text>
-            <text>查看详情</text>
+            <text v-if="item.offlineSheet.customerCheckFlag === 1" @click="onApplyAgain(item)">重新申请</text>
+            <text @click="onGoDetail(item)">查看详情</text>
           </view>
         </view>
       </view>
     </view>
-    <view class="nomore">没有更多记录了</view>
+    <view v-if="!isLoad" class="nomore">没有更多记录了</view>
   </view>
 </template>
 
@@ -33,7 +29,13 @@ export default {
     return {
       applyFaceList: [],
       current: 1,
-      pageSize: 12
+      pageSize: 12,
+      total: 0
+    }
+  },
+  computed: {
+    isLoad() {
+      return this.total > this.current * this.pageSize
     }
   },
   onLoad() {
@@ -41,8 +43,10 @@ export default {
   },
   onShow() {},
   onReachBottom() {
-    this.current++
-    this.queryApplyFaceListFn()
+    if (this.isLoad) {
+      this.current++
+      this.queryApplyFaceListFn()
+    }
   },
   methods: {
     async queryApplyFaceListFn() {
@@ -51,10 +55,27 @@ export default {
         pageSize: this.pageSize
       })
       if (status) {
-        this.applyFaceList = result
+        if (this.current === 1) {
+          this.applyFaceList = result.list
+        } else {
+          this.applyFaceList = [...this.applyFaceList, ...result.list]
+        }
       } else {
-        uni.showToast(message)
+        uni.showToast({
+          title: message,
+          icon: 'none'
+        })
       }
+    },
+    onGoDetail(item) {
+      uni.navigateTo({
+        url: `/pagesPackage/applyFaceSheet/applyFaceDetail/applyFaceDetail?sheetId=${item.offlineSheet.id}`
+      })
+    },
+    onApplyAgain(item) {
+      uni.navigateTo({
+        url: `/pagesPackage/applyFaceSheet/applyFaceSheet?sheetId=${item.offlineSheet.id}`
+      })
     }
   }
 }
@@ -82,6 +103,9 @@ export default {
         line-height: 46rpx;
         color: #333333;
         font-size: 32rpx;
+        text {
+          word-break: break-all;
+        }
       }
       .datehistory {
         font-size: 24rpx;
