@@ -1,48 +1,54 @@
 <template>
   <view class="business-card-wrap">
-    <view class="top-wrap">
-      <view v-if="customerInfo.crmCustomerName || customerInfo.crmCustomerCode" class="top-left">
-        <view class="name">
-          <view class="white">{{ customerInfo.crmCustomerName || '-' }}</view
-          >的客户编码
+    <view class="tiptext">推荐使用【客户密钥】一键绑定面单账号（仅快递管家）</view>
+    <view class="customcard">
+      <image
+        class="cardicon"
+        src="https://fscdn.zto.com/fs41/M08/DD/D0/CgRReWP297-AQ0m0AAArLOuSeZY694.png"
+        mode="widthFix"
+      />
+      <view class="cardinfo">
+        <view class="customnamewrap">
+          <text class="cusname">{{ customerInfo.crmCustomerName }}</text>
+          <text>{{ customerInfo.crmCustomerCode }}</text>
+          <image
+            src="https://fscdn.zto.com/fs41/M01/DD/D0/CgRReWP297-AC1USAAAEC0a16nY612.png"
+            mode="widthFix"
+            @click="() => copyValue(customerInfo.crmCustomerCode)"
+          />
         </view>
-        <view class="code">
-          <text class="white">{{ customerInfo.crmCustomerCode || '-' }}</text>
-          <i class="iconfont icon-copy copy-icon" @click="() => copyValue(customerInfo.crmCustomerCode)"></i>
+        <view class="hasopen">
+          <text>已开通电子面单：{{ sheetInfo.total }} 个</text>
+          <image
+            src="https://fscdn.zto.com/fs41/M00/85/A9/CgRRbWP297-AApXnAABqmDJCj3Q099.png"
+            mode="widthFix"
+            @click="onQueryCrmCustomerSecret"
+          />
         </view>
-        <view class="site">
-          <view class="white">{{ customerInfo.siteName ? `${customerInfo.siteName}网点` : '-' }}</view>
-        </view>
-      </view>
-      <view
-        v-if="customerInfo.crmCustomerName || customerInfo.crmCustomerCode"
-        class="top-right"
-        @click="onQueryCrmCustomerSecret"
-      >
-        <i class="iconfont icon-key"></i>
-        <text>查看密钥</text>
       </view>
     </view>
     <view class="middle-wrap">
-      <view class="total-tips"> 已开通{{ sheetInfo.total }}个电子面单 </view>
       <view class="content">
         <view v-for="(item, index) in sheetInfo.list" :key="index" class="cell">
           <view class="cell-left">
             <view v-if="item.enable === '0'" class="nouse">禁用</view>
             <view class="cell-left-top">
               <image class="platform-icon" :src="item.platformIcon"></image>
-              <text>{{ item.companyId }}</text>
-              <i class="iconfont icon-copy copy-icon" @click="() => copyValue(item.companyId)"></i>
+              <view class="platinfoswrap">
+                <view class="platinfos">
+                  <text>{{ item.companyId }}</text>
+                  <i class="iconfont icon-copy copy-icon" @click="() => copyValue(item.companyId)"></i>
+                </view>
+                <view class="cell-left-bottom">{{ item.shopName }} </view>
+              </view>
             </view>
-            <view class="cell-left-bottom"> 绑定店铺：{{ item.shopName }} </view>
           </view>
           <view
             v-if="item.eOrderType === 1 || item.eOrderType === '1'"
             class="cell-right"
             @click="onQueryOfflineSheetSecretApi(item.companyId)"
           >
-            <i class="iconfont icon-key"></i>
-            <text>查看密钥</text>
+            <text>面单密钥</text>
           </view>
           <view
             v-if="item.eOrderType !== 1 && item.eOrderType !== '1' && item.eOrderType !== 4 && item.eOrderType !== '1'"
@@ -54,25 +60,84 @@
         </view>
       </view>
       <view v-if="sheetInfo.total !== sheetInfo.list.length" class="load-more-wrap" @click="() => loadMore()">
-        加载更多 >
+        <text>加载更多</text>
+        <image src="https://fscdn.zto.com/fs41/M03/E7/EF/CgRReWP3EFuAC9UzAAADTML1O74462.png" mode="widthFix" />
       </view>
     </view>
     <view class="bottom-wrap">
-      <view class="tips-wrap">
+      <!-- <view class="tips-wrap">
         中通官方商家服务解决方案
-      </view>
+      </view> -->
       <view class="link-wrap">
-        <view class="cell" @click="() => toLeaflet()">
-          <view class="mark">商家免费</view>
-          <view class="title">中通快递管家</view>
-          <view class="desc">为商家提供打单、售后、对账等一站式物流综合服务</view>
-          <view class="btn">立即使用 ></view>
+        <view class="cell">
+          <view class="title">
+            <view class="titleleft">
+              <text class="titletext">快递管家（vip.zto.com）</text>
+              <image
+                class="titleicon"
+                src="https://fscdn.zto.com/fs41/M01/76/A4/CgRRbWP2zFOAVK8hAAAxRhRDaOQ591.png"
+                mode="widthFix"
+              />
+            </view>
+            <view class="titleright" @click="() => toLeaflet()">
+              <text>去使用</text>
+              <image src="https://fscdn.zto.com/fs41/M0A/76/A6/CgRRbWP2zFqAVLgkAAABsPPbRQI374.png" mode="widthFix" />
+            </view>
+          </view>
+          <view class="decttext">中通商家一站式服务平台</view>
+          <view class="tablist">
+            <view class="tabone">
+              <image src="https://fscdn.zto.com/fs41/M01/D0/33/CgRReWP20FKAeEFoAAAdLkfw0eY711.png" mode="widthFix" />
+              <view class="tabtext">自助售后</view>
+            </view>
+            <view class="tabone">
+              <image src="https://fscdn.zto.com/fs41/M01/D0/33/CgRReWP20FKAeEFoAAAdLkfw0eY711.png" mode="widthFix" />
+              <view class="tabtext">打单发货</view>
+            </view>
+            <view class="tabone">
+              <image src="https://fscdn.zto.com/fs41/M01/D0/33/CgRReWP20FKAeEFoAAAdLkfw0eY711.png" mode="widthFix" />
+              <view class="tabtext">面单充值</view>
+            </view>
+            <view class="tabone">
+              <image src="https://fscdn.zto.com/fs41/M01/D0/33/CgRReWP20FKAeEFoAAAdLkfw0eY711.png" mode="widthFix" />
+              <view class="tabtext">财务对账</view>
+            </view>
+          </view>
         </view>
-        <view class="cell" @click="() => toOpenPlatform()">
-          <view class="mark">软件对接</view>
-          <view class="title">中通开放平台</view>
-          <view class="desc">供开发者/服务商系统用户与中通进行业务对接</view>
-          <view class="btn">立即使用 ></view>
+        <view class="cell">
+          <view class="title">
+            <view class="titleleft">
+              <text class="titletext">集成主流ERP 开通自助售后</text>
+            </view>
+            <view class="titleright" @click="() => toOpenPlatform()">
+              <text>查看更多</text>
+              <image src="https://fscdn.zto.com/fs41/M0A/76/A6/CgRRbWP2zFqAVLgkAAABsPPbRQI374.png" mode="widthFix" />
+            </view>
+          </view>
+          <view class="labels">
+            <text>拦截退改</text>
+            <text>催件</text>
+            <text>签收未到</text>
+            <text>在线理赔</text>
+          </view>
+          <view class="tablist">
+            <view class="tabone">
+              <image src="https://fscdn.zto.com/fs41/M01/D0/33/CgRReWP20FKAeEFoAAAdLkfw0eY711.png" mode="widthFix" />
+              <view class="tabtext">自助售后</view>
+            </view>
+            <view class="tabone">
+              <image src="https://fscdn.zto.com/fs41/M01/D0/33/CgRReWP20FKAeEFoAAAdLkfw0eY711.png" mode="widthFix" />
+              <view class="tabtext">打单发货</view>
+            </view>
+            <view class="tabone">
+              <image src="https://fscdn.zto.com/fs41/M01/D0/33/CgRReWP20FKAeEFoAAAdLkfw0eY711.png" mode="widthFix" />
+              <view class="tabtext">面单充值</view>
+            </view>
+            <view class="tabone">
+              <image src="https://fscdn.zto.com/fs41/M01/D0/33/CgRReWP20FKAeEFoAAAdLkfw0eY711.png" mode="widthFix" />
+              <view class="tabtext">财务对账</view>
+            </view>
+          </view>
         </view>
       </view>
       <view v-if="!!bannerInfo.image" class="ad-wrap">
@@ -278,6 +343,85 @@ export default {
 <style scoped lang="scss">
 .business-card-wrap {
   width: 100%;
+  .tiptext {
+    width: 100%;
+    height: 60rpx;
+    line-height: 60rpx;
+    background: #e5eeff;
+    color: #0659ee;
+    font-size: 24rpx;
+    padding-left: 20rpx;
+    box-sizing: border-box;
+  }
+  .customcard {
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    width: calc(100% - 40rpx);
+    height: 134rpx;
+    background: url(https://fscdn.zto.com/fs41/M06/86/E4/CgRRbWP2-wSAccpnAAEAb1tQMRU477.png) 0 50% no-repeat;
+    background-size: 100% 100%;
+    padding: 12rpx 26rpx;
+    margin: 20rpx auto 0;
+    box-sizing: border-box;
+    .cardicon {
+      width: 48rpx;
+      height: 48rpx;
+      margin-right: 16rpx;
+    }
+    .cardinfo {
+      width: 630rpx;
+      .customnamewrap {
+        display: flex;
+        justify-content: flex-start;
+        align-items: center;
+        width: 100%;
+        font-size: 30rpx;
+        color: #ffffff;
+        .cusname {
+          position: relative;
+          width: auto;
+          line-height: 42rpx;
+          max-width: 6em;
+          overflow: hidden;
+          text-overflow: ellipsis;
+          white-space: nowrap;
+          padding-right: 16rpx;
+          margin-right: 16rpx;
+          font-size: 30rpx;
+          &::after {
+            content: '';
+            position: absolute;
+            right: 0;
+            top: 6rpx;
+            width: 2rpx;
+            height: 30rpx;
+            background: #ffffff;
+          }
+        }
+        image {
+          width: 28rpx;
+          height: 28rpx;
+          margin-left: 8rpx;
+        }
+      }
+      .hasopen {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-top: 12rpx;
+        width: 100%;
+        text {
+          font-size: 24rpx;
+          color: #ffffff;
+        }
+        image {
+          width: 166rpx;
+          height: 48rpx;
+        }
+      }
+    }
+  }
   .icon-key {
     font-size: 28rpx;
   }
@@ -361,11 +505,9 @@ export default {
   }
   .middle-wrap {
     width: calc(100% - 40rpx);
-    margin-top: -202rpx;
-    margin-left: 20rpx;
-    border-radius: 24rpx;
+    margin: 20rpx auto;
     background: #ffffff;
-    overflow: hidden;
+    border-radius: 24rpx;
     .total-tips {
       background: linear-gradient(180deg, rgba(255, 255, 255, 0) 0%, #f7f7f7 100%);
       height: 80rpx;
@@ -376,22 +518,25 @@ export default {
       box-sizing: border-box;
     }
     .content {
-      padding: 0 32rpx;
+      padding: 0 30rpx;
       box-sizing: border-box;
       .cell {
         height: 152rpx;
         border-bottom: 1rpx solid #e6e6e6;
-        padding: 32rpx 0;
+        padding: 28rpx 0;
         box-sizing: border-box;
         display: flex;
         align-items: center;
+        &:nth-last-child(1) {
+          border: 0;
+        }
         .cell-left {
           flex-grow: 1;
           width: calc(100% - 188rpx);
           position: relative;
           .nouse {
             position: absolute;
-            top: -32rpx;
+            top: -56rpx;
             left: 0;
             line-height: 28rpx;
             color: #dc454b;
@@ -407,14 +552,37 @@ export default {
             .platform-icon {
               width: 40rpx;
               height: 40rpx;
-              margin-right: 16rpx;
+              margin-right: 18rpx;
             }
-            text {
-              max-width: calc(100% - 100rpx);
-              overflow: hidden;
-              text-overflow: ellipsis;
-              white-space: nowrap;
+            .platinfoswrap {
+              width: auto;
+              max-width: 420rpx;
+              .platinfos {
+                display: flex;
+                justify-content: flex-start;
+                align-items: center;
+                width: 100%;
+                text {
+                  font-size: 28rpx;
+                  max-width: calc(100% - 30rpx);
+                  overflow: hidden;
+                  text-overflow: ellipsis;
+                  white-space: nowrap;
+                }
+              }
+              .cell-left-bottom {
+                margin-top: 8rpx;
+                font-size: 24rpx;
+                height: 28rpx;
+                line-height: 28rpx;
+                color: #999999;
+                width: 100%;
+                overflow: hidden;
+                text-overflow: ellipsis;
+                white-space: nowrap;
+              }
             }
+
             .copy-icon {
               width: 28rpx;
               height: 28rpx;
@@ -423,45 +591,37 @@ export default {
               color: #666666;
             }
           }
-          .cell-left-bottom {
-            margin-top: 8rpx;
-            font-size: 24rpx;
-            height: 40rpx;
-            line-height: 40rpx;
-            color: #666666;
-            width: 100%;
-            overflow: hidden;
-            text-overflow: ellipsis;
-            white-space: nowrap;
-          }
         }
         .cell-right {
+          display: inline-block;
           flex-shrink: 0;
-          width: 168rpx;
-          height: 50rpx;
-          line-height: 50rpx;
-          border-radius: 25rpx;
-          margin-left: 20rpx;
-          background: rgba(10, 89, 237, 0.1);
-          font-size: 24rpx;
-          display: flex;
-          justify-content: center;
-          align-items: center;
-          color: #0a59ee;
-          i {
-            margin-right: 8rpx;
-          }
+          width: auto;
+          height: 48rpx;
+          line-height: 48rpx;
+          border-radius: 24rpx;
+          background: rgba(255, 244, 227, 1);
+          font-size: 26rpx;
+          text-align: center;
+          color: #6f3700;
+          padding: 0 30rpx;
         }
       }
     }
     .load-more-wrap {
+      display: flex;
+      justify-content: center;
+      align-items: center;
       width: 100%;
       text-align: center;
       height: 82rpx;
       line-height: 82rpx;
       font-size: 24rpx;
-      font-weight: 500;
-      color: #0659ee;
+      color: #999999;
+      image {
+        width: 24rpx;
+        height: 24rpx;
+        margin-left: 4rpx;
+      }
     }
   }
   .bottom-wrap {
@@ -492,57 +652,95 @@ export default {
       }
     }
     .link-wrap {
-      margin-bottom: 20rpx;
       padding: 0 20rpx;
+      margin-bottom: 20rpx;
       box-sizing: border-box;
-      display: flex;
-      justify-content: space-between;
       .cell {
-        width: calc((100% - 22rpx) / 2);
-        height: 250rpx;
+        width: 100%;
         border-radius: 24rpx;
         position: relative;
-        padding: 32rpx 22rpx 32rpx 32rpx;
+        padding: 24rpx 30rpx 30rpx 30rpx;
         box-sizing: border-box;
-        background: url('https://fscdn.zto.com/fs41/M01/0C/90/CgRRbWPWNi6AXKPSAAARBs24Vmo908.png')
-          rgba(249, 250, 255, 0.8);
-        .mark {
-          position: absolute;
-          width: 124rpx;
-          height: 56rpx;
-          right: 0;
-          top: 0;
-          border-bottom-left-radius: 24rpx;
-          border-top-right-radius: 24rpx;
-          background: linear-gradient(317deg, #ff9a40 0%, #ffb96d 100%);
-          font-size: 24rpx;
-          line-height: 56rpx;
-          text-align: center;
-          color: #fff;
-        }
-        &:last-child {
-          .mark {
-            background: linear-gradient(317deg, #0a78ee 0%, #58bfff 98%);
+        background: #ffffff;
+        margin-top: 20rpx;
+        .title {
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          .titleleft {
+            display: flex;
+            justify-content: flex-start;
+            align-items: center;
+            max-width: 520rpx;
+            .titletext {
+              font-size: 32rpx;
+              font-weight: bold;
+              line-height: 45rpx;
+              color: #333333;
+            }
+            .titleicon {
+              width: 110rpx;
+              height: 36rpx;
+            }
+          }
+          .titleright {
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+            text {
+              color: #333333;
+              line-height: 32rpx;
+              font-size: 28prx;
+            }
+            image {
+              width: 24rpx;
+              height: 24rpx;
+              margin-left: 4rpx;
+            }
           }
         }
-        .title {
-          margin-bottom: 16rpx;
-          font-size: 28rpx;
-          line-height: 40rpx;
-          font-weight: bold;
-          color: #333333;
-        }
-        .desc {
-          margin-bottom: 16rpx;
+        .decttext {
+          color: #999999;
+          line-height: 33rpx;
           font-size: 24rpx;
-          line-height: 40rpx;
-          color: #666666;
+          margin: 8rpx 0 22rpx;
         }
-        .btn {
-          font-size: 24rpx;
-          line-height: 34rpx;
-          font-weight: 500;
-          color: #1966ff;
+        .labels {
+          width: 100%;
+          display: flex;
+          justify-content: flex-start;
+          align-items: center;
+          margin: 8rpx 0 22rpx;
+          text {
+            display: inline-block;
+            padding: 10rpx;
+            color: #0659ee;
+            font-size: 22rpx;
+            margin-right: 12rpx;
+            background: #f3f8ff;
+            border-radius: 4rpx;
+          }
+        }
+        .tablist {
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          width: 100%;
+          .tabone {
+            width: 100rpx;
+            image {
+              width: 79rpx;
+              height: 78rpx;
+            }
+            .tabtext {
+              width: 100%;
+              color: #333333;
+              line-height: 32rpx;
+              font-size: 24rpx;
+              text-align: center;
+              margin-top: 6rpx;
+            }
+          }
         }
       }
     }
