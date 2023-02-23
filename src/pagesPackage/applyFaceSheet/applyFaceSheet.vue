@@ -316,27 +316,30 @@ export default {
       this.formModel.siteName = newval.siteName
       this.formModel.siteCode = newval.siteCode
       this.formModel.sitePhone = newval.sitePhone
+    },
+    sendAdress(newval) {
+      if (newval) {
+        const { name, phone, province, city, district, address, provId, cityId, distId } = this.sendAdress
+        if (province && city && district) {
+          this.formModel.prov = province
+          this.formModel.city = city
+          this.formModel.dist = district
+          this.formModel.address = address
+          this.regionText = `${province}-${city}-${district}`
+          this.formModel.customerName = name
+          this.formModel.customerMobile = phone
+          this.formModel.provId = provId
+          this.formModel.cityId = cityId
+          this.formModel.distId = distId
+          this.haddlerQuerySitesNearby()
+        }
+      }
     }
   },
   onLoad(options) {
     if (options?.sheetId) this.queryApplyFaceDetailByid(options.sheetId)
   },
-  onShow() {
-    const { name, phone, province, city, district, address, provId, cityId, distId } = this.sendAdress
-    if (province && city && district) {
-      this.formModel.prov = province
-      this.formModel.city = city
-      this.formModel.dist = district
-      this.formModel.address = address
-      this.regionText = `${province}-${city}-${district}`
-      this.formModel.customerName = name
-      this.formModel.customerMobile = phone
-      this.formModel.provId = provId
-      this.formModel.cityId = cityId
-      this.formModel.distId = distId
-      this.haddlerQuerySitesNearby()
-    }
-  },
+  onShow() {},
   methods: {
     onGoHistory() {
       uni.navigateTo({
@@ -345,7 +348,7 @@ export default {
     },
     onChangeNetWork() {
       uni.navigateTo({
-        url: `/pagesPackage/searchNetwork/searchNetwork`
+        url: `/pagesPackage/searchNetwork/searchNetwork?mode=1`
       })
     },
     async onSubmitApplyFace() {
@@ -576,6 +579,7 @@ export default {
             this.formModel.siteName = result.list[0].siteName
             this.formModel.siteCode = result.list[0].siteCode
             this.formModel.sitePhone = result.list[0].sitePhone
+            uni.setStorageSync('recommendSite', result.list)
           }
         } else {
           showTip(message)
