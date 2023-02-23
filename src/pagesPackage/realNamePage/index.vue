@@ -154,7 +154,8 @@ import { commonMixin } from '@/utils/mixins/commonMixin'
 import { imageRecognitionMixin } from '@/utils/mixins/imageRecognitionMixin'
 import ztoWxAuth from '../../components/zto-wx-auth/zto-wx-auth'
 import bottomSubmit from '@/components/bottomSubmit/bottomSubmit'
-import { showTip, icertificateNum, idCardValide, newRealNameCust } from '@/utils/util.js'
+import { showTip, icertificateNum, idCardValide } from '@/utils/util.js'
+import { newRealNameCust } from '@/utils/service'
 // import { dto } from '@/utils/userDto.js'
 
 // const app = getApp()
@@ -266,73 +267,35 @@ export default {
           const parseObj = await that.parseQualification(key, resp.fileName)
           if (parseObj) {
             that.uploadData[key] = imgUrl
+            if (key === 'reverseUrl') return
             const { qualificationName, qualificationIDCard, qualificationCreditCode } = parseObj
             that.uploadData = {
               ...that.uploadData,
-              qualificationName: '滑红波',
-              qualificationIDCard: '410728198807152572',
-              qualificationCreditCode
+              qualificationName,
+              qualificationIDCard,
+              qualificationCreditCode,
+              name: qualificationName,
+              idcarNum: qualificationIDCard,
+              certificateNum: qualificationCreditCode
             }
           }
         } else {
           showTip('识别失败,请提升照片清晰度后重试')
         }
-        // let hasEmpty = false
-        // if (key === 'frontUrl') {
-        //   const { qualificationIDCard, qualificationName } = resp
-        //   that.uploadData.cerNoId = qualificationIDCard
-        //   that.uploadData.cerName = qualificationName
-        //   if (!qualificationIDCard || !qualificationName) {
-        //     hasEmpty = true
-        //   }
-        // } else if (key === 'reverseUrl') {
-        //   const { qualificationValidBegin, qualificationValidEnd } = resp
-        //   that.uploadData.validStart = qualificationValidBegin
-        //   that.uploadData.validEnd = qualificationValidEnd
-        //   if (!qualificationValidBegin || !qualificationValidEnd) {
-        //     hasEmpty = true
-        //   }
-        // } else {
-        //   const {
-        //     qualificationAddress,
-        //     qualificationBusinessName,
-        //     qualificationCreditCode,
-        //     qualificationName,
-        //     qualificationValidBegin,
-        //     qualificationValidEnd
-        //   } = resp
-        //   that.uploadData.address = qualificationAddress
-        //   that.uploadData.companyName = qualificationBusinessName
-        //   that.uploadData.creditCode = qualificationCreditCode
-        //   that.uploadData.name = qualificationName
-        //   that.uploadData.certValidStart = qualificationValidBegin
-        //   that.uploadData.certValidEnd = qualificationValidEnd
-        //   that.uploadData.cervalidDate = `${qualificationValidBegin} 至 ${qualificationValidEnd}`
-        //   if (
-        //     !qualificationAddress ||
-        //     !qualificationBusinessName ||
-        //     !qualificationCreditCode ||
-        //     !qualificationName ||
-        //     !qualificationValidBegin ||
-        //     !qualificationValidEnd
-        //   ) {
-        //     hasEmpty = true
-        //   }
-        // }
-        // if (hasEmpty) {
-        //   uni.showModal({
-        //     title: '部分识别',
-        //     content: '部分信息无法识别,请重新上传',
-        //     showCancel: false,
-        //     confirmText: '确定',
-        //     cancelColor: '#333333',
-        //     confirmColor: '#0659EE'
-        //   })
-        // }
       }
     },
     submit() {
-      const { name, idcarNum, certificateNum } = this.uploadData
+      const {
+        frontUrl,
+        reverseUrl,
+        certUrl,
+        name,
+        idcarNum,
+        qualificationName,
+        qualificationIDCard,
+        certificateNum,
+        qualificationCreditCode
+      } = this.uploadData
       let qualType
       if (this.selectIndex === 0) {
         if (!name) {
@@ -347,6 +310,17 @@ export default {
           showTip('证件号不能为空')
           return
         }
+
+        if (!(qualificationName && qualificationIDCard && frontUrl)) {
+          showTip('请上传身份证正面')
+          return
+        }
+
+        if (!reverseUrl) {
+          showTip('请上传身份证反面')
+          return
+        }
+
         if (!idCardValide(idcarNum)) {
           showTip('证件号格式不正确')
           return
@@ -355,6 +329,10 @@ export default {
       } else if (this.selectIndex === 1) {
         if (!certificateNum) {
           showTip('社会统一信用代码不能为空')
+          return
+        }
+        if (!(qualificationCreditCode && certUrl)) {
+          showTip('请上传营业执照')
           return
         }
         if (!icertificateNum(certificateNum)) {
