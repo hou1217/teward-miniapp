@@ -190,7 +190,8 @@ export default {
           event: 'onPoto',
           active: true
         }
-      ]
+      ],
+      options: null
     }
   },
   computed: {
@@ -206,6 +207,7 @@ export default {
    * 生命周期函数--监听页面加载
    */
   async onLoad(options) {
+    this.options = options
     await this.queryHandleUserAuth()
   },
   /**
@@ -341,11 +343,22 @@ export default {
         }
         qualType = 20
       }
+      uni.showLoading({
+        title: '认证中...',
+        mask: true
+      })
       this.uploadData = {
         ...this.uploadData,
         submitTxt: '实名认证中...'
       }
-      newRealNameCust({ qualType, linkName: name, linkIdCardNumber: idcarNum, creditCode: certificateNum })
+      newRealNameCust({
+        qualType,
+        linkName: name,
+        linkIdCardNumber: idcarNum,
+        creditCode: certificateNum,
+        siteCode: this.options.siteCode,
+        id: this.options.id
+      })
         .then(res => {
           const { status } = res
           if (status) {
@@ -360,10 +373,17 @@ export default {
             }, 600)
             return
           }
-          showTip('网络错误，请稍后重试')
+          this.uploadData = {
+            ...this.uploadData,
+            submitTxt: '提交'
+          }
+          showTip(res.message || '网络错误，请稍后重试')
         })
         .catch(err => {
           showTip(err.message || '网络错误，请稍后重试')
+        })
+        .finally(() => {
+          uni.hideLoading()
         })
     }
   }
