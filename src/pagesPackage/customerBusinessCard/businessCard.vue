@@ -343,6 +343,7 @@ export default {
 <style scoped lang="scss">
 .business-card-wrap {
   width: 100%;
+  padding-bottom: 34rpx;
   .tiptext {
     width: 100%;
     height: 60rpx;
