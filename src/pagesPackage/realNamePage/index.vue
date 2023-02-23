@@ -269,7 +269,15 @@ export default {
           const parseObj = await that.parseQualification(key, resp.fileName)
           if (parseObj) {
             that.uploadData[key] = imgUrl
-            if (key === 'reverseUrl') return
+            if (key === 'reverseUrl') {
+              that.uploadData.back = resp.fileName
+              return
+            }
+            if (key === 'frontUrl') {
+              that.uploadData.front = resp.fileName
+            } else if (key === 'certUrl') {
+              that.uploadData.businessLicense = resp.fileName
+            }
             const { qualificationName, qualificationIDCard, qualificationCreditCode } = parseObj
             that.uploadData = {
               ...that.uploadData,
@@ -296,7 +304,10 @@ export default {
         qualificationName,
         qualificationIDCard,
         certificateNum,
-        qualificationCreditCode
+        qualificationCreditCode,
+        front,
+        back,
+        businessLicense
       } = this.uploadData
       let qualType
       if (this.selectIndex === 0) {
@@ -355,9 +366,12 @@ export default {
         qualType,
         linkName: name,
         linkIdCardNumber: idcarNum,
+        front,
+        back,
+        businessLicense,
         creditCode: certificateNum,
         siteCode: this.options.siteCode,
-        id: this.options.id
+        id: this.options.companyId
       })
         .then(res => {
           const { status } = res

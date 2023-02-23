@@ -18,10 +18,10 @@
             <text class="form-title">充值账号</text>
             <input
               v-model="formData.iptValue"
-                            class="input-cell"
+              class="input-cell"
               :placeholder="formConfig.sheepAccountPlacehodler"
               confirm-type="done"
-                            @confirm="getSheetList"
+              @confirm="getSheetList"
             />
             <!-- <picker bindchange="sheetListChange" bindtap="findSite" range="{{sheetList}}" range-key="label"> -->
             <view class="sheet-select" @tap="getSheetList">
@@ -43,8 +43,9 @@
                 <text
                   data-index="1"
                   data-num="20"
-                  :class="(sheetNumActiveIndex === '1' ? 'active' : '') + ' ' + (formData.maxBuyNum < 20 ? 'disabled' : '')"
-                                    "
+                  :class="
+                    (sheetNumActiveIndex === '1' ? 'active' : '') + ' ' + (formData.maxBuyNum < 20 ? 'disabled' : '')
+                  "
                   @tap="onSheetNum"
                 >
                   20单
@@ -52,8 +53,9 @@
                 <text
                   data-index="2"
                   data-num="50"
-                  :class="(sheetNumActiveIndex === '2' ? 'active' : '') + ' ' + (formData.maxBuyNum < 50 ? 'disabled' : '')"
-                                    "
+                  :class="
+                    (sheetNumActiveIndex === '2' ? 'active' : '') + ' ' + (formData.maxBuyNum < 50 ? 'disabled' : '')
+                  "
                   @tap="onSheetNum"
                 >
                   50单
@@ -61,8 +63,9 @@
                 <text
                   data-index="3"
                   data-num="80"
-                  :class="(sheetNumActiveIndex === '3' ? 'active' : '') + ' ' + (formData.maxBuyNum < 80 ? 'disabled' : '')"
-                                    "
+                  :class="
+                    (sheetNumActiveIndex === '3' ? 'active' : '') + ' ' + (formData.maxBuyNum < 80 ? 'disabled' : '')
+                  "
                   @tap="onSheetNum"
                 >
                   80单
@@ -70,8 +73,9 @@
                 <text
                   data-index="4"
                   data-num="100"
-                  :class="(sheetNumActiveIndex === '4' ? 'active' : '') + ' ' + (formData.maxBuyNum < 100 ? 'disabled' : '')"
-                                    "
+                  :class="
+                    (sheetNumActiveIndex === '4' ? 'active' : '') + ' ' + (formData.maxBuyNum < 100 ? 'disabled' : '')
+                  "
                   @tap="onSheetNum"
                 >
                   100单
@@ -82,7 +86,7 @@
                   v-model="formData.buyNum"
                   :disabled="formData.maxBuyNum === 0"
                   class="input-cell"
-                                    placeholder="点击输入购买数量"
+                  placeholder="点击输入购买数量"
                   @input="onBuyNumInput"
                   @blur="onBuyNumBlur"
                 />
@@ -578,7 +582,7 @@ import {
   login,
   wxLogin
 } from '../../../../utils/service'
- // 配置信息
+// 配置信息
 const app = getApp()
 const chargeConfig = {
   // 面单账号充值
@@ -735,8 +739,7 @@ export default {
       const siteList = this.sheetList
       const index = this.changeSite[0]
       this.setData({
-        'formData.sheetLabel':
-          siteList.length > 0 ? `${siteList[index].siteName  }(${  siteList[index].siteCode  })` : '',
+        'formData.sheetLabel': siteList.length > 0 ? `${siteList[index].siteName}(${siteList[index].siteCode})` : '',
         'formData.maxBuyNum': siteList.length > 0 ? siteList[index].remainCount : '',
         'formData.count': siteList.length > 0 ? siteList[index].count : '',
         'formData.buyNum': '',
@@ -845,7 +848,7 @@ export default {
           success(res) {
             if (res.confirm) {
               uni.navigateTo({
-                url: `${url}?siteCode=${sheet.siteCode}&id=${sheet.id}`
+                url: `${url}?siteCode=${sheet.siteCode}&companyId=${sheet.companyId}`
               })
             } else if (res.cancel) {
               // console.log('用户点击取消')
@@ -958,96 +961,93 @@ export default {
     },
 
     async getSheetList(e) {
-			this.sheetList = []
-			this.formData.sheetLabel = ''
-			this.formData.maxBuyNum = 0
-			this.sheetActiveItem = {}
-			this.formData.buyNum = ''
-			this.sheetNumActiveIndex = ''
-			this.calculateMoney = {
-			    totalPrice: 0,
-			    sheetPrice: 0,
-			    servicePrice: 0,
-			    transFeePayerType: null
-			}
-			if (!this.formData.iptValue) {
-				if (this.activeTabIndex === '1') {
-				    // 面单账号充值
-				   uni.showToast({
-				       title: `请输入面单账号`,
-				       icon: 'none',
-				       mask: true
-				   });
-				   return false
-				} 
-				    // 手机号充值
-				   uni.showToast({
-				       title: `请输入手机号`,
-				       icon: 'none',
-				       mask: true
-				   });
-				   return false
-				
-				
-			}
-            const params = {}; // 查询入参
+      this.sheetList = []
+      this.formData.sheetLabel = ''
+      this.formData.maxBuyNum = 0
+      this.sheetActiveItem = {}
+      this.formData.buyNum = ''
+      this.sheetNumActiveIndex = ''
+      this.calculateMoney = {
+        totalPrice: 0,
+        sheetPrice: 0,
+        servicePrice: 0,
+        transFeePayerType: null
+      }
+      if (!this.formData.iptValue) {
+        if (this.activeTabIndex === '1') {
+          // 面单账号充值
+          uni.showToast({
+            title: `请输入面单账号`,
+            icon: 'none',
+            mask: true
+          })
+          return false
+        }
+        // 手机号充值
+        uni.showToast({
+          title: `请输入手机号`,
+          icon: 'none',
+          mask: true
+        })
+        return false
+      }
+      const params = {} // 查询入参
 
-            if (this.activeTabIndex === '1') {
-                // 面单账号充值
-                params.companyId = this.formData.iptValue;
-            } else {
-                // 手机号充值
-                params.phone = this.formData.iptValue;
+      if (this.activeTabIndex === '1') {
+        // 面单账号充值
+        params.companyId = this.formData.iptValue
+      } else {
+        // 手机号充值
+        params.phone = this.formData.iptValue
+      }
+
+      const res = await getSheetListApi(params)
+
+      try {
+        if (res.status) {
+          const canList = res.result.filter(item => item.sheetType === 1)
+          console.log(canList)
+          const list = canList.map(item => {
+            return {
+              value: item.companyId,
+              // 电子面单号
+              label: item.siteName,
+              // 电子面单网点名
+              ...item
             }
-
-            const res = await getSheetListApi(params);
-
-            try {
-                if (res.status) {
-					const canList = res.result.filter((item) => item.sheetType === 1)
-					console.log(canList)
-                    const list = canList.map((item) => {
-                        return {
-                            value: item.companyId,
-                            // 电子面单号
-                            label: item.siteName,
-                            // 电子面单网点名
-                            ...item
-                        };
-                    });
-					console.log(list)
-					if (list.length === 1) {
-						this.$nextTick(() => {
-							this.sheetList = list
-							this.formData.sheetLabel = `${list[0].siteName  }(${  list[0].siteCode  })`
-							this.formData.maxBuyNum = list[0].remainCount
-							this.formData.count = list[0].count
-							this.sheetActiveItem = list[0]
-							this.showTk = false
-						});
-					} else {
-						this.$nextTick(() => {
-							this.sheetList = list
-							this.showTk = true
-						});
-					}
-                    
-                } else {
-                    this.setData({
-                        sheetList: []
-                    });
-                    uni.showModal({
-                        title: '',
-                        content: res.message,
-                        showCancel: false,
-                        cancelColor: '#333333',
-                        confirmColor: '#0659EE'
-                    });
-                }
-            } catch (e) {
-                console.log('获取电子面单网点失败：', e);
-            }
-        },
+          })
+          console.log(list)
+          if (list.length === 1) {
+            this.$nextTick(() => {
+              this.sheetList = list
+              this.formData.sheetLabel = `${list[0].siteName}(${list[0].siteCode})`
+              this.formData.maxBuyNum = list[0].remainCount
+              this.formData.count = list[0].count
+              this.sheetActiveItem = list[0]
+              this.showTk = false
+            })
+          } else {
+            this.$nextTick(() => {
+              this.sheetList = list
+              this.showTk = true
+            })
+          }
+        } else {
+          this.setData({
+            sheetList: []
+          })
+          uni.showModal({
+            title: '',
+            content: res.message,
+            showCancel: false,
+            cancelColor: '#333333',
+            confirmColor: '#0659EE'
+          })
+        }
+      } catch (e) {
+        console.log('获取电子面单网点失败：', e)
+      }
+    },
 
     // 计算需要支付的钱
     async calculatePayMoney(buyNum) {
@@ -1183,44 +1183,44 @@ export default {
               authVisible: true
             })
             return false
-          } if (!app.globalData.store.getters.mobile || !app.globalData.store.getters.userInfo) {
-                            wxLogin()
-                                .then((res) => miniappLogin(res))
-                                .then((res) => {
-                                    console.log(res);
+          }
+          if (!app.globalData.store.getters.mobile || !app.globalData.store.getters.userInfo) {
+            wxLogin()
+              .then(res => miniappLogin(res))
+              .then(res => {
+                console.log(res)
 
-                                    if (!res) {
-                                        uni.showModal({
-                                            title: '温馨提示',
-                                            content: '登录后才可进行更多操作，请登录',
-                                            cancelText: '暂不登录',
-                                            confirmText: '立即登录',
-                                            cancelColor: '#333333',
-                                            confirmColor: '#0659EE',
-                                            success (res) {
-                                                uni.hideLoading();
+                if (!res) {
+                  uni.showModal({
+                    title: '温馨提示',
+                    content: '登录后才可进行更多操作，请登录',
+                    cancelText: '暂不登录',
+                    confirmText: '立即登录',
+                    cancelColor: '#333333',
+                    confirmColor: '#0659EE',
+                    success(res) {
+                      uni.hideLoading()
 
-                                                if (res.confirm) {
-                                                    uni.navigateTo({
-                                                        url: '/pages/authorization/authorization'
-                                                    });
-                                                } else if (res.cancel) {
-                                                    //
-                                                }
-                                            }
-                                        });
-                                        return false;
-                                    } 
-                                        // this.setData({
-                                        //   needLogin: true
-                                        // })
-                                        console.log(app.globalData.store.getters);
-                                        return true;
-                                    
-                                });
-                        } else {
-                            return true;
-                        }
+                      if (res.confirm) {
+                        uni.navigateTo({
+                          url: '/pages/authorization/authorization'
+                        })
+                      } else if (res.cancel) {
+                        //
+                      }
+                    }
+                  })
+                  return false
+                }
+                // this.setData({
+                //   needLogin: true
+                // })
+                console.log(app.globalData.store.getters)
+                return true
+              })
+          } else {
+            return true
+          }
         })
         return false
       }
