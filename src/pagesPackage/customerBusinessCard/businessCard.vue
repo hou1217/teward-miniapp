@@ -69,7 +69,7 @@
         中通官方商家服务解决方案
       </view> -->
       <view class="link-wrap">
-        <view class="cell">
+        <view class="cell" @click="() => toLeaflet()">
           <view class="title">
             <view class="titleleft">
               <text class="titletext">快递管家（vip.zto.com）</text>
@@ -79,7 +79,7 @@
                 mode="widthFix"
               />
             </view>
-            <view class="titleright" @click="() => toLeaflet()">
+            <view class="titleright">
               <text>去使用</text>
               <image src="https://fscdn.zto.com/fs41/M0A/76/A6/CgRRbWP2zFqAVLgkAAABsPPbRQI374.png" mode="widthFix" />
             </view>
@@ -104,12 +104,12 @@
             </view>
           </view>
         </view>
-        <view class="cell">
+        <view class="cell" @click="() => toOpenPlatform()">
           <view class="title">
             <view class="titleleft">
               <text class="titletext">集成主流ERP 开通自助售后</text>
             </view>
-            <view class="titleright" @click="() => toOpenPlatform()">
+            <view class="titleright">
               <text>查看更多</text>
               <image src="https://fscdn.zto.com/fs41/M0A/76/A6/CgRRbWP2zFqAVLgkAAABsPPbRQI374.png" mode="widthFix" />
             </view>
