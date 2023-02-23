@@ -38,11 +38,12 @@ export const imageRecognitionMixin = {
           .then(res => {
             const { status, result } = res
             if (status) {
+              showTip('识别成功')
               resolve(result)
               // eslint-disable-next-line
               return
             }
-            showTip('网络异常，请稍后重试')
+            showTip(res.message || '网络异常，请稍后重试')
             resolve(false)
           })
           .catch(err => {

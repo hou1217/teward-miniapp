@@ -6,7 +6,7 @@ const { zcat } = require('./zcat.uni.min.js')
 
 const CONTENT_TYPE = 'application/x-www-form-urlencoded; charset=UTF-8'
 
-export const ENV = 'test2'
+export const ENV = 'test'
 
 export const baseUrl = {
   dev: 'https://kdgjxcx.gw-dev.ztosys.com',
@@ -1992,5 +1992,5 @@ export const parseQualification = params => {
 }
 
 export const newRealNameCust = params => {
-  return invokeAuthenticate(`${baseUrl}/sheet/newRealNameCust`, { data: params }, '1')
+  return invokeAuthenticate(`${baseUrl}/newRealName`, { data: params }, '1')
 }

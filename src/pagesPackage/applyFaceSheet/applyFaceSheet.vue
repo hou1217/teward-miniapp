@@ -218,7 +218,7 @@ import upLoadDialogTips from '../components/upLoadDialogTips/upLoadDialogTips'
 import { commonMixin } from '@/utils/mixins/commonMixin'
 import { imageRecognitionMixin } from '@/utils/mixins/imageRecognitionMixin'
 import { submitApplyFace, querySitesNearby, queryApplyFaceDetail } from '@/api/applyFaceSheet/applyFaceSheet.api.js'
-import { showTip, icertificateNum, idCardValide, newRealNameCust } from '@/utils/util.js'
+import { showTip, icertificateNum, idCardValide } from '@/utils/util.js'
 
 const CRE_TYPES = {
   // 个人
