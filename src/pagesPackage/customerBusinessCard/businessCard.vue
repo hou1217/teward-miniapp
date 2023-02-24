@@ -91,15 +91,15 @@
               <view class="tabtext">自助售后</view>
             </view>
             <view class="tabone">
-              <image src="https://fscdn.zto.com/fs41/M01/D0/33/CgRReWP20FKAeEFoAAAdLkfw0eY711.png" mode="widthFix" />
+              <image src="https://fscdn.zto.com/fs41/M03/B4/B0/CgRRbWP4CZqAAbOOAAAYqEk-fp0176.png" mode="widthFix" />
               <view class="tabtext">打单发货</view>
             </view>
             <view class="tabone">
-              <image src="https://fscdn.zto.com/fs41/M01/D0/33/CgRReWP20FKAeEFoAAAdLkfw0eY711.png" mode="widthFix" />
+              <image src="https://fscdn.zto.com/fs41/M01/0C/D6/CgRReWP4CZqAYZyhAAAaGz6ZEbQ178.png" mode="widthFix" />
               <view class="tabtext">面单充值</view>
             </view>
             <view class="tabone">
-              <image src="https://fscdn.zto.com/fs41/M01/D0/33/CgRReWP20FKAeEFoAAAdLkfw0eY711.png" mode="widthFix" />
+              <image src="https://fscdn.zto.com/fs41/M0A/B4/B0/CgRRbWP4CZuAZYehAAAamiyuXOs602.png" mode="widthFix" />
               <view class="tabtext">财务对账</view>
             </view>
           </view>
@@ -122,20 +122,20 @@
           </view>
           <view class="tablist">
             <view class="tabone">
-              <image src="https://fscdn.zto.com/fs41/M01/D0/33/CgRReWP20FKAeEFoAAAdLkfw0eY711.png" mode="widthFix" />
-              <view class="tabtext">自助售后</view>
+              <image src="https://fscdn.zto.com/fs41/M09/0C/D6/CgRReWP4CZqAPZEBAABByTQ8q-8136.png" mode="widthFix" />
+              <view class="tabtext">旺店通</view>
             </view>
             <view class="tabone">
-              <image src="https://fscdn.zto.com/fs41/M01/D0/33/CgRReWP20FKAeEFoAAAdLkfw0eY711.png" mode="widthFix" />
-              <view class="tabtext">打单发货</view>
+              <image src="https://fscdn.zto.com/fs41/M06/0C/D6/CgRReWP4CZqAaYNMAAAar9GzfZo990.png" mode="widthFix" />
+              <view class="tabtext">聚水潭</view>
             </view>
             <view class="tabone">
-              <image src="https://fscdn.zto.com/fs41/M01/D0/33/CgRReWP20FKAeEFoAAAdLkfw0eY711.png" mode="widthFix" />
-              <view class="tabtext">面单充值</view>
+              <image src="https://fscdn.zto.com/fs41/M05/0C/D6/CgRReWP4CZqAe4LfAAAqUYb6eRA024.png" mode="widthFix" />
+              <view class="tabtext">吉客云</view>
             </view>
             <view class="tabone">
-              <image src="https://fscdn.zto.com/fs41/M01/D0/33/CgRReWP20FKAeEFoAAAdLkfw0eY711.png" mode="widthFix" />
-              <view class="tabtext">财务对账</view>
+              <image src="https://fscdn.zto.com/fs41/M00/B4/B0/CgRRbWP4CZuAXC_XAAAS0RjQbBY820.png" mode="widthFix" />
+              <view class="tabtext">更多</view>
             </view>
           </view>
         </view>
@@ -730,8 +730,10 @@ export default {
           .tabone {
             width: 100rpx;
             image {
+              display: block;
               width: 79rpx;
               height: 78rpx;
+              margin: 0 auto;
             }
             .tabtext {
               width: 100%;
