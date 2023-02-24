@@ -59,15 +59,12 @@
           </view>
         </view>
       </view>
-      <view v-if="sheetInfo.total !== sheetInfo.list.length" class="load-more-wrap" @click="() => loadMore()">
+      <view v-if="isShowMore" class="load-more-wrap" @click="() => loadMore()">
         <text>加载更多</text>
         <image src="https://fscdn.zto.com/fs41/M03/E7/EF/CgRReWP3EFuAC9UzAAADTML1O74462.png" mode="widthFix" />
       </view>
     </view>
     <view class="bottom-wrap">
-      <!-- <view class="tips-wrap">
-        中通官方商家服务解决方案
-      </view> -->
       <view class="link-wrap">
         <view class="cell" @click="() => toLeaflet()">
           <view class="title">
@@ -170,7 +167,6 @@ import {
 } from '@/api/customerBusinessCard/index.js'
 
 const app = getApp()
-
 export default {
   name: 'businessCard',
   data() {
@@ -203,7 +199,17 @@ export default {
         type: 1,
         code: '',
         secret: ''
-      }
+      },
+      firstPages: [],
+      num: 3
+    }
+  },
+  computed: {
+    isShowMore() {
+      const ishow =
+        this.sheetInfo.total !== this.sheetInfo.list.length ||
+        (this.firstPages.length > this.sheetInfo.list.length && this.sheetInfo.pageNo === 1)
+      return ishow
     }
   },
   onLoad(options = {}) {
@@ -253,6 +259,14 @@ export default {
       queryOfflineSheetSecretApi({ shortLinkCode: this.shortLinkCode, companyId }).then(res => {
         if (res.status) {
           const result = res.result
+          if (!result) {
+            uni.showToast({
+              title: '未查询到密钥，请联系网点获取',
+              icon: 'none',
+              mask: true
+            })
+            return
+          }
           this.open(2, companyId, result)
         } else {
           uni.showToast({
@@ -299,6 +313,10 @@ export default {
       })
     },
     loadMore() {
+      if (this.sheetInfo.pageNo === 1 && this.firstPages.length > this.sheetInfo.list.length) {
+        this.sheetInfo.list = this.firstPages
+        return
+      }
       this.queryCrmCustomerCard(++this.sheetInfo.pageNo)
     },
     queryCrmCustomerCard(pageNo = 1) {
@@ -315,7 +333,12 @@ export default {
             this.customerInfo.siteName = (result.siteInfoCO || {}).siteName || ''
 
             this.sheetInfo.total = result.sheetTotal
-            this.sheetInfo.list = result.sheetCoList
+            if (result.sheetCoList?.length > this.num) {
+              this.sheetInfo.list = result.sheetCoList.slice(0, this.num)
+            } else {
+              this.sheetInfo.list = result.sheetCoList
+            }
+            this.firstPages = result.sheetCoList
 
             this.openPlatformUrl = result.openPlatformUrl || ''
             this.bannerInfo.linkUrl = (result.bannerCo || {}).linkUrl || ''
@@ -616,10 +639,11 @@ export default {
       align-items: center;
       width: 100%;
       text-align: center;
-      height: 82rpx;
-      line-height: 82rpx;
+      height: 56rpx;
+      padding: 2rpx 0 30rpx;
       font-size: 24rpx;
       color: #999999;
+      box-sizing: border-box;
       image {
         width: 24rpx;
         height: 24rpx;

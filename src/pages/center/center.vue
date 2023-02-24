@@ -128,7 +128,7 @@
         </view>
       </view>
     </van-popup>
-    <view style="display: flex;">
+    <!-- <view style="display: flex;">
       <input
         v-model="shortLinkCode"
         type="text"
@@ -136,7 +136,7 @@
         style="width: 200rpx;font-size: 24rpx;color: #333333;border: 1rpx solid #333;"
       />
       <text style="margin-left: 12rpx;font-size: 24rpx;color: blue;" @click="onDown">去客户编码落地</text>
-    </view>
+    </view> -->
   </block>
 </template>
 <script module="f" lang="wxs" src="../../utils/filter.wxs"></script>
@@ -233,13 +233,13 @@ export default {
     this.onShowClone3389()
   },
   methods: {
-    onDown() {
-      uni.navigateTo({
-        url: `/pagesPackage/customerBusinessCard/checkLinkCode/checkLinkCode?shareCode=${encodeURIComponent(
-          this.shortLinkCode
-        )}`
-      })
-    },
+    // onDown() {
+    //   uni.navigateTo({
+    //     url: `/pagesPackage/customerBusinessCard/checkLinkCode/checkLinkCode?shareCode=${encodeURIComponent(
+    //       this.shortLinkCode
+    //     )}`
+    //   })
+    // },
     goNickAndPhoto() {
       if (this.isLoading) {
         return
