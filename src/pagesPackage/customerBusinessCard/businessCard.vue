@@ -362,7 +362,7 @@ export default {
     height: 134rpx;
     background: url(https://fscdn.zto.com/fs41/M06/86/E4/CgRRbWP2-wSAccpnAAEAb1tQMRU477.png) 0 50% no-repeat;
     background-size: 100% 100%;
-    padding: 12rpx 26rpx;
+    padding: 20rpx 26rpx;
     margin: 20rpx auto 0;
     box-sizing: border-box;
     .cardicon {
@@ -379,6 +379,7 @@ export default {
         width: 100%;
         font-size: 30rpx;
         color: #ffffff;
+        font-weight: bold;
         .cusname {
           position: relative;
           width: auto;
@@ -410,7 +411,7 @@ export default {
         display: flex;
         justify-content: space-between;
         align-items: center;
-        margin-top: 12rpx;
+        margin-top: 10rpx;
         width: 100%;
         text {
           font-size: 24rpx;
@@ -509,6 +510,7 @@ export default {
     margin: 20rpx auto;
     background: #ffffff;
     border-radius: 24rpx;
+    overflow: hidden;
     .total-tips {
       background: linear-gradient(180deg, rgba(255, 255, 255, 0) 0%, #f7f7f7 100%);
       height: 80rpx;
@@ -519,12 +521,10 @@ export default {
       box-sizing: border-box;
     }
     .content {
-      padding: 0 30rpx;
-      box-sizing: border-box;
       .cell {
-        height: 152rpx;
+        position: relative;
         border-bottom: 1rpx solid #e6e6e6;
-        padding: 28rpx 0;
+        padding: 28rpx 30rpx;
         box-sizing: border-box;
         display: flex;
         align-items: center;
@@ -534,22 +534,21 @@ export default {
         .cell-left {
           flex-grow: 1;
           width: calc(100% - 188rpx);
-          position: relative;
           .nouse {
             position: absolute;
-            top: -56rpx;
+            top: -2rpx;
             left: 0;
-            line-height: 28rpx;
-            color: #dc454b;
-            font-size: 20rpx;
-            padding: 0 8rpx;
+            width: 72rpx;
+            line-height: 34rpx;
+            color: #ed4014;
+            font-size: 22rpx;
             border-radius: 0 0 8rpx 8rpx;
-            background: rgba(250, 229, 230, 1);
+            background: #fdefec;
+            text-align: center;
           }
           .cell-left-top {
             display: flex;
             align-items: center;
-            height: 40rpx;
             .platform-icon {
               width: 40rpx;
               height: 40rpx;
@@ -564,18 +563,21 @@ export default {
                 align-items: center;
                 width: 100%;
                 text {
+                  display: inline-block;
                   font-size: 28rpx;
+                  line-height: 28rpx;
                   max-width: calc(100% - 30rpx);
+                  font-weight: bold;
                   overflow: hidden;
                   text-overflow: ellipsis;
                   white-space: nowrap;
                 }
               }
               .cell-left-bottom {
-                margin-top: 8rpx;
+                margin-top: 10rpx;
                 font-size: 24rpx;
-                height: 28rpx;
-                line-height: 28rpx;
+                height: 24rpx;
+                line-height: 24rpx;
                 color: #999999;
                 width: 100%;
                 overflow: hidden;
@@ -626,7 +628,6 @@ export default {
     }
   }
   .bottom-wrap {
-    margin-top: 40rpx;
     .tips-wrap {
       text-align: center;
       margin: 0 auto 40rpx;
@@ -691,7 +692,7 @@ export default {
             text {
               color: #333333;
               line-height: 32rpx;
-              font-size: 28prx;
+              font-size: 28rpx;
             }
             image {
               width: 24rpx;
@@ -714,7 +715,8 @@ export default {
           margin: 8rpx 0 22rpx;
           text {
             display: inline-block;
-            padding: 10rpx;
+            padding: 0 10rpx;
+            line-height: 34rpx;
             color: #0659ee;
             font-size: 22rpx;
             margin-right: 12rpx;
