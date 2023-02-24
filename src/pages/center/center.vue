@@ -235,7 +235,7 @@ export default {
   methods: {
     // onDown() {
     //   uni.navigateTo({
-    //     url: `/pagesPackage/customerBusinessCard/checkLinkCode/checkLinkCode?shortLinkCode=${encodeURIComponent(
+    //     url: `/pagesPackage/customerBusinessCard/checkLinkCode/checkLinkCode?shareCode=${encodeURIComponent(
     //       this.shortLinkCode
     //     )}`
     //   })
