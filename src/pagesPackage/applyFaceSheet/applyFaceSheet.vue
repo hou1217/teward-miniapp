@@ -41,7 +41,7 @@
               <view class="item-inner-wrap flex select">
                 <view class="item__label">发件地址</view>
                 <view class="item__content">
-                  <input v-model="regionText" class="uni-input" placeholder="选择省市区" @click="getRegionData" />
+                  <input v-model="regionText" disabled class="uni-input" placeholder="选择省市区" @click="getRegionData" />
                 </view>
               </view>
               <view class="item-inner-wrap flex">
@@ -77,6 +77,7 @@
             <view class="item__content">
               <input
                 v-model="formModel.siteName"
+                disabled
                 class="uni-input"
                 placeholder="请选择合作的网点"
                 @click="onChangeNetWork"
@@ -104,6 +105,7 @@
                 v-model="goodsTypeStr"
                 class="uni-input"
                 placeholder="请选择物品类型（选填）"
+                disabled
                 @click="onSelectGoods"
               />
             </view>
@@ -208,7 +210,7 @@
       @onUpLoad="onUpLoad"
       @onPoto="onPoto"
     ></upLoadDialogTips>
-    <!-- <view @tap="onGoHistory">历史记录</view> -->
+    <view @tap="onGoHistory">历史记录</view>
   </view>
 </template>
 
@@ -296,7 +298,8 @@ export default {
         }
       ],
       recommendSite: [],
-      netWork: undefined
+      netWork: undefined,
+      sheetId: undefined
     }
   },
   computed: {
@@ -337,7 +340,10 @@ export default {
     }
   },
   onLoad(options) {
-    if (options?.sheetId) this.queryApplyFaceDetailByid(options.sheetId)
+    if (options?.sheetId) {
+      this.sheetId = options.sheetId
+      this.queryApplyFaceDetailByid(options.sheetId)
+    }
   },
   onShow() {},
   methods: {
@@ -442,6 +448,7 @@ export default {
           ...rest
         }
       }
+      if (this.sheetId) params.sheetId = this.sheetId
       const { status, result, message } = await submitApplyFace(params)
       if (status) {
         showTip('提交成功，请等待审核')
