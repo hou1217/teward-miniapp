@@ -218,7 +218,7 @@ import upLoadDialogTips from '../components/upLoadDialogTips/upLoadDialogTips'
 import { commonMixin } from '@/utils/mixins/commonMixin'
 import { imageRecognitionMixin } from '@/utils/mixins/imageRecognitionMixin'
 import { submitApplyFace, querySitesNearby, queryApplyFaceDetail } from '@/api/applyFaceSheet/applyFaceSheet.api.js'
-import { showTip, icertificateNum, idCardValide } from '@/utils/util.js'
+import { showTip, isMobileOrTel } from '@/utils/util.js'
 
 const CRE_TYPES = {
   // 个人
@@ -391,7 +391,19 @@ export default {
         showTip('请输入联系人电话')
         return
       }
+      if (!isMobileOrTel(customerMobile)) {
+        showTip('联系人电话格式不正确')
+        return
+      }
       if (qualType === CRE_TYPES.PERSONAL.key) {
+        if (!front) {
+          showTip('请上传身份证正面照片')
+          return
+        }
+        if (!back) {
+          showTip('请上传身份证反面照片')
+          return
+        }
         params = {
           qualType,
           front,
@@ -410,6 +422,10 @@ export default {
           ...rest
         }
       } else {
+        if (!businessLicense) {
+          showTip('请上传营业执照')
+          return
+        }
         params = {
           qualType,
           businessLicense,
