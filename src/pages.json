@@ -905,8 +905,9 @@
           "path": "customerBusinessCard/businessCard",
           "style": {
             "navigationBarTitleText": "客户名片信息",
-            "navigationBarBackgroundColor": "#1966FF",
-            "enablePullDownRefresh": false
+            "navigationBarBackgroundColor": "#ffffff",
+            "enablePullDownRefresh": false,
+            "navigationBarTextStyle": "black"
           }
         },
         {
