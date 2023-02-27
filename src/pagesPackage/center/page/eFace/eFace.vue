@@ -379,7 +379,7 @@
             @tap="closeEface"
           ></image>
         </view>
-        <view class="eface-popup-num">共查询到{{ efaceList.length }}个面单</view>
+        <view class="eface-popup-num">共查询到{{ efaceList.length }}个未绑定的面单</view>
         <scroll-view class="eface-popup-list" scroll-y="true">
           <view v-for="item in efaceList" :key="item.companyId" class="eface-popup-col">
             <view class="eface-popup-col-left">

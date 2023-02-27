@@ -330,6 +330,12 @@
       "^z-zto-(.*)": "@/components/z-zto-$1/z-zto-$1.vue"
     }
   },
+  "easycom": {
+    "autoscan": true,
+    "custom": {
+      "^z-zto-(.*)": "@/components/z-zto-$1/z-zto-$1.vue"
+    }
+  },
   "permission": {
     "scope.userLocation": {
       "desc": "你的位置信息将用于选择地址"
@@ -899,8 +905,9 @@
           "path": "customerBusinessCard/businessCard",
           "style": {
             "navigationBarTitleText": "客户名片信息",
-            "navigationBarBackgroundColor": "#1966FF",
-            "enablePullDownRefresh": false
+            "navigationBarBackgroundColor": "#ffffff",
+            "enablePullDownRefresh": false,
+            "navigationBarTextStyle": "black"
           }
         },
         {
