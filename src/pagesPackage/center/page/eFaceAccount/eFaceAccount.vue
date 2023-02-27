@@ -113,6 +113,7 @@
 				<view class="title">
 					<text>我的账号</text>
 					<text>({{myAccount}})</text>
+					<text class="applyhistory" @tap="onGoHistory">申请记录</text>
 				</view>
 				<view class="listBox" v-for="(item, index) in ownList.protocols" :key="index">
 					<view class="list" data-type="agreementCourier" :data-item="item">

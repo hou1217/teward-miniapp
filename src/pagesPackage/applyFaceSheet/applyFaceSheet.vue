@@ -7,7 +7,7 @@
           <view class="stepimgInner">
             <image class="stepimg" src="https://fscdn.zto.com/fs41/M05/01/7A/CgRReWPt04-AZuDvAAAIXCZtskQ384.png" />
           </view>
-          <view class="steptext">填写信息</view>
+          <view class="steptext">提交信息</view>
         </view>
         <view class="step stepscond">
           <view class="stepnum">2</view>
@@ -113,7 +113,7 @@
           <block v-if="formModel.qualType === CRE_TYPES.PERSONAL.key">
             <view class="item-inner-wrap mt-20">
               <view class="item__label mb-28">
-                身份证
+                身份证图片
                 <view class="item__label--desc">请确保图片清晰，四角完整</view>
               </view>
               <view class="item__content cer_img_wrap">
@@ -121,10 +121,10 @@
                   <view class="cer_img">
                     <image
                       class="cer_img__bg"
-                      :src="formModel.front ? formModel.front : '/pagesPackage/static/image/sfz_tx.png'"
+                      :src="formModel.frontUrl ? formModel.frontUrl : '/pagesPackage/static/image/sfz_tx.png'"
                     ></image>
-                    <image v-if="!formModel.front" class="cer_img__fg" src="/pagesPackage/static/image/zxj.png"></image>
-                    <view v-if="formModel.front" class="inputagain">重新上传</view>
+                    <image v-if="!formModel.frontUrl" class="cer_img__fg" src="/pagesPackage/static/image/zxj.png" />
+                    <view v-if="formModel.frontUrl" class="inputagain">重新上传</view>
                   </view>
                   <view class="tips"
                     >身份证
@@ -135,10 +135,10 @@
                   <view class="cer_img">
                     <image
                       class="cer_img__bg"
-                      :src="formModel.back ? formModel.back : '/pagesPackage/static/image/sfz_gh.png'"
+                      :src="formModel.backUrl ? formModel.backUrl : '/pagesPackage/static/image/sfz_gh.png'"
                     ></image>
-                    <image v-if="!formModel.back" class="cer_img__fg" src="/pagesPackage/static/image/zxj.png"></image>
-                    <view v-if="formModel.back" class="inputagain">重新上传</view>
+                    <image v-if="!formModel.backUrl" class="cer_img__fg" src="/pagesPackage/static/image/zxj.png"></image>
+                    <view v-if="formModel.backUrl" class="inputagain">重新上传</view>
                   </view>
                   <view class="tips"
                     >身份证
@@ -147,13 +147,13 @@
                 </view>
               </view>
             </view>
-            <view v-if="formModel.front" class="item-inner-wrap flex">
+            <view v-if="formModel.frontUrl" class="item-inner-wrap flex">
               <view class="item__label">身份证姓名</view>
               <view class="item__content">
                 <input v-model="formModel.certName" class="uni-input" placeholder="请输入" />
               </view>
             </view>
-            <view v-if="formModel.front" class="item-inner-wrap flex">
+            <view v-if="formModel.frontUrl" class="item-inner-wrap flex">
               <view class="item__label">身份证号</view>
               <view class="item__content">
                 <input v-model="formModel.linkIdCardNumber" class="uni-input" placeholder="请输入身份证号" />
@@ -163,7 +163,7 @@
           <block v-if="formModel.qualType === CRE_TYPES.ENTERPRISE.key">
             <view class="item-inner-wrap mt-20">
               <view class="item__label mb-28">
-                社会统一信用代码
+                营业执照
                 <view class="item__label--desc">请确保图片清晰，四角完整</view>
               </view>
               <view class="item__content business_license_img_wrap">
@@ -173,21 +173,21 @@
                       <image
                         class="business_license_img__bg"
                         :src="
-                          formModel.businessLicense ? formModel.businessLicense : '/pagesPackage/static/image/yyzz.png'
+                          formModel.businessLicenseUrl ? formModel.businessLicenseUrl : '/pagesPackage/static/image/yyzz.png'
                         "
                       ></image>
                       <image
-                        v-if="!formModel.businessLicense"
+                        v-if="!formModel.businessLicenseUrl"
                         class="business_license_img__fg"
                         src="/pagesPackage/static/image/zxj.png"
                       ></image>
-                      <view v-if="formModel.businessLicense" class="inputagain">重新上传</view>
+                      <view v-if="formModel.businessLicenseUrl" class="inputagain">重新上传</view>
                     </view>
                   </view>
                 </view>
               </view>
             </view>
-            <view v-if="formModel.businessLicense" class="item-inner-wrap flex">
+            <view v-if="formModel.businessLicenseUrl" class="item-inner-wrap flex">
               <view class="item__label">社会统一信用代码</view>
               <view class="item__content">
                 <input v-model="formModel.creditCode" class="uni-input" placeholder="请输入社会统一信用代码" />
@@ -210,7 +210,6 @@
       @onUpLoad="onUpLoad"
       @onPoto="onPoto"
     ></upLoadDialogTips>
-    <view @tap="onGoHistory">历史记录</view>
   </view>
 </template>
 
@@ -275,7 +274,10 @@ export default {
         qualType: CRE_TYPES.PERSONAL.key, // 资质类型:10-个体,20-公司/企业
         front: undefined, // 身份证正面图片名称
         back: undefined, // 身份证反面图片名称
+        frontUrl: undefined,
+        backUrl: undefined,
         businessLicense: undefined, // 营业执照图片名称
+        businessLicenseUrl: undefined,
         goodsTypeList: []
       },
 
@@ -347,11 +349,6 @@ export default {
   },
   onShow() {},
   methods: {
-    onGoHistory() {
-      uni.navigateTo({
-        url: '/pagesPackage/applyFaceSheet/applyFaceHistory/applyFaceHistory'
-      })
-    },
     onChangeNetWork() {
       uni.navigateTo({
         url: `/pagesPackage/searchNetwork/searchNetwork?mode=1`
@@ -361,8 +358,11 @@ export default {
       let params = {}
       const {
         businessLicense,
+        businessLicenseUrl,
         back,
+        backUrl,
         front,
+        frontUrl,
         qualType,
         creditCode,
         linkIdCardNumber,
@@ -402,11 +402,11 @@ export default {
         return
       }
       if (qualType === CRE_TYPES.PERSONAL.key) {
-        if (!front) {
+        if (!frontUrl) {
           showTip('请上传身份证正面照片')
           return
         }
-        if (!back) {
+        if (!backUrl) {
           showTip('请上传身份证反面照片')
           return
         }
@@ -428,7 +428,7 @@ export default {
           ...rest
         }
       } else {
-        if (!businessLicense) {
+        if (!businessLicenseUrl) {
           showTip('请上传营业执照')
           return
         }
@@ -518,14 +518,17 @@ export default {
           if (parseObj) {
             const { qualificationName, qualificationIDCard, qualificationCreditCode } = parseObj
             if (key === 'certUrl') {
-              that.formModel.businessLicense = imgUrl
+              that.formModel.businessLicense = resp.fileName
+              that.formModel.businessLicenseUrl = imgUrl
               that.formModel.creditCode = qualificationCreditCode
             } else if (key === 'frontUrl') {
-              that.formModel.front = imgUrl
+              that.formModel.front = resp.fileName
+              that.formModel.frontUrl = imgUrl
               that.formModel.linkIdCardNumber = qualificationIDCard
               that.formModel.certName = qualificationName
             } else if (key === 'reverseUrl') {
-              that.formModel.back = imgUrl
+              that.formModel.back = resp.fileName
+              that.formModel.backUrl = imgUrl
             }
           }
         } else {
@@ -599,9 +602,11 @@ export default {
         if (status) {
           if (result?.list?.length > 0) {
             this.recommendSite = result.list
-            this.formModel.siteName = result.list[0].siteName
-            this.formModel.siteCode = result.list[0].siteCode
-            this.formModel.sitePhone = result.list[0].sitePhone
+            if (!this.formModel.siteName) {
+              this.formModel.siteName = result.list[0].siteName
+              this.formModel.siteCode = result.list[0].siteCode
+              this.formModel.sitePhone = result.list[0].sitePhone
+            }
             uni.setStorageSync('recommendSite', result.list)
           }
         } else {

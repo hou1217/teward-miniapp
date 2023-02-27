@@ -7,7 +7,7 @@
           <view class="stepimgInner">
             <image class="stepimg" src="https://fscdn.zto.com/fs41/M08/AE/34/CgRRbWPt04KAR2bDAAAJ5dexwfo411.png" />
           </view>
-          <view class="steptext">填写信息</view>
+          <view class="steptext">提交信息</view>
         </view>
         <view class="step stepscond" :class="applyFaceDetail.customerCheckFlag === 2 ? 'activer' : ''">
           <view class="blueline" :class="applyFaceDetail.customerCheckFlag === 2 ? 'allwidth' : ''"></view>
@@ -58,7 +58,9 @@
       <view v-else class="statecontent">
         <view class="statetext">信息已提交，网点审核中…</view>
         <view class="statedec"
-          >网点审核预计48h，超出48h若未审核完网点审核预计48h，超出48h若未审核完成，可拨打021-66666666 进行咨询</view
+          >网点审核预计24h，超出24h若未审核完,可拨打{{ applyFaceDetail.siteName }}网点网点电话{{
+            applyFaceDetail.sitePhone
+          }}进行咨询</view
         >
       </view>
     </view>

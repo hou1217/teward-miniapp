@@ -28,7 +28,7 @@
         </view>
       </view>
       <view class="nonet">
-        <text>没有想合作的网点？拨打021-6077577 进行咨询</text>
+        <text>没有想合作的网点？拨打021-60775577 进行咨询</text>
       </view>
     </view>
   </view>
