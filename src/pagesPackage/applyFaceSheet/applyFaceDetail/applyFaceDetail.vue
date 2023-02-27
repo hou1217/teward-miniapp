@@ -58,7 +58,7 @@
       <view v-else class="statecontent">
         <view class="statetext">信息已提交，网点审核中…</view>
         <view class="statedec"
-          >网点审核预计24h，超出24h若未审核完,可拨打{{ applyFaceDetail.siteName }}网点网点电话{{
+          >网点审核预计24h，超出24h若未审核完,可拨打{{ applyFaceDetail.siteName }}网点电话{{
             applyFaceDetail.sitePhone
           }}进行咨询</view
         >
@@ -73,10 +73,7 @@
       </view>
       <view class="infoone">
         <view class="labels">发件地址：</view>
-        <view class="contents"
-          >{{ applyFaceDetail.prov }}{{ applyFaceDetail.city }}{{ applyFaceDetail.dist
-          }}{{ applyFaceDetail.linkAddress }}</view
-        >
+        <view class="contents">{{ applyFaceDetail.linkAddress }}</view>
       </view>
       <view class="infoone">
         <view class="labels">合作网点：</view>
@@ -206,7 +203,7 @@ export default {
       if (status) {
         this.detailInfos = result
         this.applyFaceDetail = result.offlineSheet
-        this.goodsTypeStr = result.goodsType.join(',')
+        this.goodsTypeStr = result.goodsType ? result.goodsType.join(',') : '无'
       } else {
         uni.showToast({
           icon: 'none',

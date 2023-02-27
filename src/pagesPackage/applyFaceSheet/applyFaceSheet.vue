@@ -41,7 +41,13 @@
               <view class="item-inner-wrap flex select">
                 <view class="item__label">发件地址</view>
                 <view class="item__content">
-                  <input v-model="regionText" disabled class="uni-input" placeholder="选择省市区" @click="getRegionData" />
+                  <input
+                    v-model="regionText"
+                    disabled
+                    class="uni-input"
+                    placeholder="选择省市区"
+                    @click="getRegionData"
+                  />
                 </view>
               </view>
               <view class="item-inner-wrap flex">
@@ -137,7 +143,11 @@
                       class="cer_img__bg"
                       :src="formModel.backUrl ? formModel.backUrl : '/pagesPackage/static/image/sfz_gh.png'"
                     ></image>
-                    <image v-if="!formModel.backUrl" class="cer_img__fg" src="/pagesPackage/static/image/zxj.png"></image>
+                    <image
+                      v-if="!formModel.backUrl"
+                      class="cer_img__fg"
+                      src="/pagesPackage/static/image/zxj.png"
+                    ></image>
                     <view v-if="formModel.backUrl" class="inputagain">重新上传</view>
                   </view>
                   <view class="tips"
@@ -173,7 +183,9 @@
                       <image
                         class="business_license_img__bg"
                         :src="
-                          formModel.businessLicenseUrl ? formModel.businessLicenseUrl : '/pagesPackage/static/image/yyzz.png'
+                          formModel.businessLicenseUrl
+                            ? formModel.businessLicenseUrl
+                            : '/pagesPackage/static/image/yyzz.png'
                         "
                       ></image>
                       <image
@@ -600,6 +612,7 @@ export default {
         })
 
         if (status) {
+          uni.setStorageSync('recommendSite', [])
           if (result?.list?.length > 0) {
             this.recommendSite = result.list
             if (!this.formModel.siteName) {
