@@ -41,7 +41,7 @@
               <view class="item-inner-wrap flex select">
                 <view class="item__label">发件地址</view>
                 <view class="item__content">
-                  <input v-model="regionText" class="uni-input" placeholder="选择省市区" @click="getRegionData" />
+                  <input v-model="regionText" disabled class="uni-input" placeholder="选择省市区" @click="getRegionData" />
                 </view>
               </view>
               <view class="item-inner-wrap flex">
@@ -77,6 +77,7 @@
             <view class="item__content">
               <input
                 v-model="formModel.siteName"
+                disabled
                 class="uni-input"
                 placeholder="请选择合作的网点"
                 @click="onChangeNetWork"
@@ -104,6 +105,7 @@
                 v-model="goodsTypeStr"
                 class="uni-input"
                 placeholder="请选择物品类型（选填）"
+                disabled
                 @click="onSelectGoods"
               />
             </view>
@@ -208,7 +210,7 @@
       @onUpLoad="onUpLoad"
       @onPoto="onPoto"
     ></upLoadDialogTips>
-    <!-- <view @tap="onGoHistory">历史记录</view> -->
+    <view @tap="onGoHistory">历史记录</view>
   </view>
 </template>
 
@@ -218,7 +220,7 @@ import upLoadDialogTips from '../components/upLoadDialogTips/upLoadDialogTips'
 import { commonMixin } from '@/utils/mixins/commonMixin'
 import { imageRecognitionMixin } from '@/utils/mixins/imageRecognitionMixin'
 import { submitApplyFace, querySitesNearby, queryApplyFaceDetail } from '@/api/applyFaceSheet/applyFaceSheet.api.js'
-import { showTip, icertificateNum, idCardValide } from '@/utils/util.js'
+import { showTip, isMobileOrTel } from '@/utils/util.js'
 
 const CRE_TYPES = {
   // 个人
@@ -296,7 +298,8 @@ export default {
         }
       ],
       recommendSite: [],
-      netWork: undefined
+      netWork: undefined,
+      sheetId: undefined
     }
   },
   computed: {
@@ -337,7 +340,10 @@ export default {
     }
   },
   onLoad(options) {
-    if (options?.sheetId) this.queryApplyFaceDetailByid(options.sheetId)
+    if (options?.sheetId) {
+      this.sheetId = options.sheetId
+      this.queryApplyFaceDetailByid(options.sheetId)
+    }
   },
   onShow() {},
   methods: {
@@ -391,7 +397,19 @@ export default {
         showTip('请输入联系人电话')
         return
       }
+      if (!isMobileOrTel(customerMobile)) {
+        showTip('联系人电话格式不正确')
+        return
+      }
       if (qualType === CRE_TYPES.PERSONAL.key) {
+        if (!front) {
+          showTip('请上传身份证正面照片')
+          return
+        }
+        if (!back) {
+          showTip('请上传身份证反面照片')
+          return
+        }
         params = {
           qualType,
           front,
@@ -410,6 +428,10 @@ export default {
           ...rest
         }
       } else {
+        if (!businessLicense) {
+          showTip('请上传营业执照')
+          return
+        }
         params = {
           qualType,
           businessLicense,
@@ -426,6 +448,7 @@ export default {
           ...rest
         }
       }
+      if (this.sheetId) params.sheetId = this.sheetId
       const { status, result, message } = await submitApplyFace(params)
       if (status) {
         showTip('提交成功，请等待审核')

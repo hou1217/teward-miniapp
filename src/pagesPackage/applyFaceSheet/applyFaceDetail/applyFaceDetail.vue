@@ -10,14 +10,26 @@
           <view class="steptext">填写信息</view>
         </view>
         <view class="step stepscond" :class="applyFaceDetail.customerCheckFlag === 2 ? 'activer' : ''">
-          <view class="blueline"></view>
+          <view class="blueline" :class="applyFaceDetail.customerCheckFlag === 2 ? 'allwidth' : ''"></view>
           <view class="stepimgInner">
-            <image class="stepimg" src="https://fscdn.zto.com/fs41/M05/01/7A/CgRReWPt04-AZuDvAAAIXCZtskQ384.png" />
+            <image
+              v-if="applyFaceDetail.customerCheckFlag === 2"
+              class="stepimg"
+              src="https://fscdn.zto.com/fs41/M08/AE/34/CgRRbWPt04KAR2bDAAAJ5dexwfo411.png"
+            />
+            <image
+              v-else
+              class="stepimg"
+              src="https://fscdn.zto.com/fs41/M05/01/7A/CgRReWPt04-AZuDvAAAIXCZtskQ384.png"
+            />
           </view>
           <view class="steptext">网点审核</view>
         </view>
         <view class="step stepThird" :class="applyFaceDetail.customerCheckFlag === 2 ? 'activer' : ''">
-          <view class="stepnum">3</view>
+          <view v-if="applyFaceDetail.customerCheckFlag === 2" class="stepimgInner">
+            <image class="stepimg" src="https://fscdn.zto.com/fs41/M08/AE/34/CgRRbWPt04KAR2bDAAAJ5dexwfo411.png" />
+          </view>
+          <view v-else class="stepnum">3</view>
           <view class="steptext">审核通过</view>
         </view>
       </view>
@@ -26,11 +38,11 @@
     <view class="applystate">
       <view class="stateimg">
         <image
-          v-if="applyFaceDetail.customerCheckFlag === 2"
+          v-if="applyFaceDetail.customerCheckFlag === 1"
           src="https://fscdn.zto.com/fs41/M06/F6/60/CgRRbWPvJimADjRnAAAYDSY0v2c715.png"
         />
         <image
-          v-else-if="applyFaceDetail.customerCheckFlag === 1"
+          v-else-if="applyFaceDetail.customerCheckFlag === 2"
           src="https://fscdn.zto.com/fs41/M06/4B/49/CgRReWPvJimAesbQAAAXiBRM-fc009.png"
         />
         <image v-else src="https://fscdn.zto.com/fs41/M0A/4B/49/CgRReWPvJimAd7J3AAAUdXrj-q8099.png" />
@@ -89,11 +101,11 @@
     <view class="baseInfos">
       <view v-if="applyFaceDetail.qualType === 20">
         <view class="infotitle">营业执照</view>
-        <view v-if="false" class="cernuminfo">
+        <view class="cernuminfo">
           <view class="imgtitle">营业执照信息</view>
-          <image class="cerimage" :src="applyFaceDetail.front" />
+          <image class="cerimage" :src="detailInfos.businessLicense" mode="widthFix" />
         </view>
-        <view v-if="false" class="infoone autowidth">
+        <view class="infoone autowidth">
           <view class="labels">社会使用统一代码：</view>
           <view class="contents">{{ applyFaceDetail.creditCode }}</view>
         </view>
@@ -102,8 +114,8 @@
         <view class="cernuminfo">
           <view class="imgtitle">身份证信息</view>
           <view class="idcardimg">
-            <image :src="detailInfos.front" />
-            <image :src="detailInfos.back" />
+            <image :src="detailInfos.front" mode="widthFix" />
+            <image :src="detailInfos.back" mode="widthFix" />
           </view>
         </view>
         <view class="infoone autowidth">
@@ -239,7 +251,7 @@ export default {
           background: #0659ee;
           height: 4rpx;
           &.allwidth {
-            width: 228rpx;
+            width: 220rpx;
           }
         }
         .stepnum {
@@ -281,6 +293,9 @@ export default {
         height: 40rpx;
         top: -18rpx;
         margin-left: -20rpx;
+        .steptext {
+          color: #333333;
+        }
       }
       .stepThird {
         right: 0;

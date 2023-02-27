@@ -3,9 +3,11 @@
     <view class="hiscontent">
       <view v-for="(item, index) in applyFaceList" :key="index" class="hisone">
         <view class="histitle">
-          <text>【{{ item.offlineSheet.siteName }}】 {{ item.offlineSheet.linkName }} {{ item.offlineSheet.linkPhone }} {{ item.offlineSheet.prov }}{{ item.offlineSheet.city }}{{ item.offlineSheet.dist}}{{ item.offlineSheet.linkAddress }}</text>
+          <text
+            >【{{ item.offlineSheet.siteName }}】 {{ item.offlineSheet.linkName }} {{ item.offlineSheet.linkPhone }} {{ item.offlineSheet.prov }}{{ item.offlineSheet.city }}{{ item.offlineSheet.dist}}{{ item.offlineSheet.linkAddress }}</text
+          >
         </view>
-        <view class="datehistory">{{ item.offlineSheet.createDate }} 申请</view>
+        <view class="datehistory">{{ item.offlineSheet.createDate | formatDateChange }} 申请</view>
         <view class="applystate">
           <text v-if="item.offlineSheet.customerCheckFlag === 0" class="appystatus">审核中</text>
           <text v-if="item.offlineSheet.customerCheckFlag === 1" class="appystatusfail">审核失败</text>
@@ -23,8 +25,18 @@
 
 <script>
 import { queryApplyFaceList } from '@/api/applyFaceSheet/applyFaceSheet.api.js'
+import { formatTime } from '@/utils/util'
 
 export default {
+  filters: {
+    formatDateChange(date) {
+      if (!date) {
+        return ''
+      }
+      const time = formatTime(new Date(date))
+      return time
+    }
+  },
   data() {
     return {
       applyFaceList: [],
@@ -38,6 +50,7 @@ export default {
       return this.total > this.current * this.pageSize
     }
   },
+ 
   onLoad() {
     this.queryApplyFaceListFn()
   },
