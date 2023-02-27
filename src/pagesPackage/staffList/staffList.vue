@@ -377,7 +377,9 @@ export default {
 </script>
 <style>
 /* views/staffList/staffList.wxss */
-
+.container {
+  padding-bottom: 200rpx;
+}
 .empty {
   display: flex;
   flex-direction: column;
