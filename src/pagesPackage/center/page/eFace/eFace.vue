@@ -700,9 +700,11 @@ export default {
         title: '查询中...',
         mask: true
       })
-      const res = await queryUnboundEorderAccountApi({
+      const params = {
         keyword: this.form.companyId
-      })
+      }
+      if (this.shortLinkCode) params.weakCheckMode = true
+      const res = await queryUnboundEorderAccountApi(params)
       uni.hideLoading()
       this.form.verImage = ''
       this.form.code = ''
