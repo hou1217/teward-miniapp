@@ -8,7 +8,7 @@
             <i-address-card class="send" :address="send" @info="toEditSendInfo" @book="toSendAddressBook" />
 
             <!-- 已添加收件人数显示（大于1个才显示） -->
-            <view class="receive-bar" v-if="receive.length > 1">
+            <view class="receive-bar" v-if="isReceiveOne">
                 <text class="receive-logo">收</text>
                 <text class="count-tip">
                     已添加
@@ -25,7 +25,7 @@
 			<i-address-card
 				ref="receiveRef"
 				    class="receive"
-				    :logoText="receive.length <= 1 ? '收' : index + 1"
+				    :logoText="!isReceiveOne ? '收' : index + 1"
 				    :address.sync="item"
 				    :dataIndex="index"
 				    @info="toEditReceiveInfo"
@@ -463,6 +463,12 @@ export default {
         vanPopup,
         printerList
     },
+    computed: {
+    isReceiveOne() {
+      const receive = this.receive && Array.isArray(this.receive) ? this.receive : []
+      return receive.length > 1
+    }
+  },
     data() {
         return {
 			efaceTipsVisible: false,
@@ -795,8 +801,9 @@ export default {
 				});
 				return;
 			}
-			const serviceInfos = this.efaceList[this.selectEface].segmentInfo ? this.efaceList[this.selectEface].segmentInfo.serviceInfos || [] : []
-			const selectedService = serviceInfos.filter(i => { return i.isSelected }).map(j => j.serviceType)
+			const objs = this.efaceList[this.selectEface] || {}
+      const serviceInfos = objs.segmentInfo ? objs.segmentInfo.serviceInfos || [] : []
+      const selectedService = serviceInfos.filter(i => { return i.isSelected }).map(j => j.serviceType)
       // console.log(selectedService,"====选择的增值====")
       // console.log("收件人===>>",this.receive)
       //如果选了密钥签收增值服务，则进行收件人手机号校验
@@ -933,9 +940,10 @@ export default {
 		incrementCourierChange(e, item, index) {
 			this.$nextTick(() => {
 				// this.$set(item, 'isSelected', e.detail.value)
-				this.courierList[this.selectCourier].segmentInfo.serviceInfos[index].isSelected = e.detail.value
-				const selectedService = this.courierList[this.selectCourier].segmentInfo.serviceInfos.filter(i => { return i.isSelected }).map(j => j.serviceType)
-				console.log(selectedService)
+				const objs = this.courierList[this.selectCourier] || {}
+        objs.segmentInfo.serviceInfos[index].isSelected = e.detail.value
+        const selectedService = objs.segmentInfo.serviceInfos.filter(i => { return i.isSelected }).map(j => j.serviceType)
+        console.log(selectedService)
 				if ((selectedService.includes(10) && selectedService.includes(11)) || (selectedService.includes(0) && selectedService.includes(11)) || (selectedService.includes(10) && selectedService.includes(0))) {
 					uni.showModal({
 						title: '提示',
@@ -962,11 +970,12 @@ export default {
 		incrementChange(e, item, index) {
 			this.$nextTick(() => {
 				// this.$set(item, 'isSelected', e.detail.value)
-				this.efaceList[this.selectEface].segmentInfo.serviceInfos[index].isSelected = e.detail.value
-				console.log(this.efaceList[this.selectEface])
-				console.log(this.courierList)
-				const selectedService = this.efaceList[this.selectEface].segmentInfo.serviceInfos.filter(i => { return i.isSelected }).map(j => j.serviceType)
-				console.log(selectedService)
+				const objs = this.efaceList[this.selectEface] || {}
+        objs.segmentInfo.serviceInfos[index].isSelected = e.detail.value
+        // console.log(this.efaceList[this.selectEface])
+        // console.log(this.courierList)
+        const selectedService = objs.segmentInfo.serviceInfos.filter(i => { return i.isSelected }).map(j => j.serviceType)
+        console.log(selectedService)
 				if ((selectedService.includes(10) && selectedService.includes(11)) || (selectedService.includes(0) && selectedService.includes(11)) || (selectedService.includes(10) && selectedService.includes(0))) {
 					uni.showModal({
 						title: '提示',
@@ -1271,7 +1280,7 @@ export default {
         // 打开直接打印弹窗
         handleNowPrint: function () {
             this.handlePrintConfig();
-			if (!this.efaceList || this.efaceList.length === 0) {
+			if (!this.efaceList || (Array.isArray(this.efaceList) && this.efaceList.length === 0)) {
 				uni.showModal({
 					title: '提示',
 					content: '您还没有可以使用的中通快递电子面单账号，请先设置电子面单账号',
@@ -1336,27 +1345,29 @@ export default {
                         address: copyText.data
                     }).then((res) => {
                         if (res.status) {
-                            const item = res.result[0];
-							parseAddAddress(item.address)
-
-                            if (!(item.address && item.address.province && item.address.city && item.address.county)) {
-                                return;
+                            const result = res.result && Array.isArray(res.result) ? res.result : []
+                            if(result.length > 0){
+                            const item = result[0] ? result[0] : {}
+                            const address = item.address ? item.address : {}
+                            parseAddAddress(address)
+                            if (!(address && address.province && address.city && address.county)) {
+                              return;
                             }
 
                             let temp = {
                                 name: item.name,
                                 phone: app.globalData.store.getters.grayMap && app.globalData.store.getters.grayMap.grayForPhoneSplit ? changeTel(item.phone) : item.phone,
-                                province: item.address.province,
-                                city: item.address.city,
-                                district: item.address.county,
-                                address: item.address.detail,
+                                province: address.province,
+                                city: address.city,
+                                district: address.county,
+                                address: address.detail,
                                 goodsType: '生活用品',
                                 packageCount: 1,
                                 weight: 1,
                                 remark: ''
                             };
 
-                            if (validateAddress(item.address.province, item.address.city, item.address.county) !== '') {
+                            if (validateAddress(address.province, address.city, address.county) !== '') {
                                 temp.province = '';
                                 temp.city = '';
                                 temp.district = '';
@@ -1388,7 +1399,7 @@ export default {
                             }
 
                             if (
-                                validateAddress(item.address.province, item.address.city, item.address.county) === '' &&
+                                validateAddress(address.province, address.city, address.county) === '' &&
                                 (isMobile(item.phone) || isMobileOrTel(item.phone)) &&
                                 !isBlank(temp.name) &&
                                 !isBlank(temp.address) && temp.address.length > 4 && temp.address.length < 50
@@ -1732,10 +1743,9 @@ export default {
                     var andriodList = [];
 
                     if (printResult != undefined) {
-                        const printList = printResult.printEntityList;
+                        const printList = printResult.printEntityList && Array.isArray(printResult.printEntityList) ? printResult.printEntityList : [];
 
-                        if (printList != undefined && printList.length > 0) {
-                            for (var i = 0; i < printList.length; i++) {
+                        for (var i = 0; i < printList.length; i++) {
                                 const thisPrintParam = printList[i]; //打印区域内容
 
                                 const contents = thisPrintParam.contents;
@@ -1885,7 +1895,6 @@ export default {
                                 //     andriodList.push(order);
                                 // }
                             }
-                        }
                     } //打印安卓订单
 
                     // if (!isIOS && andriodList.length > 0) {
@@ -1894,7 +1903,7 @@ export default {
                     // }
 
                     let msg = '打印失败';
-                    var errList = printResult.errorList;
+                    var errList = printResult.errorList && Array.isArray(printResult.errorList) ? printResult.errorList : [];
                     const errorCount = errList.length;
                     let errMsg = ''; //判断是否连接云打印
 
@@ -1932,7 +1941,7 @@ export default {
                             }
                         }
 
-                        printSuccess = orderIds.length - errorCount;
+                        printSuccess = Number(orderIds.length) - Number(errorCount);
                         msg = '打印成功' + printResult.successOrdersNum + '条，失败' + printResult.failOrdersNum + '条' + (errMsg.length > 0 ? '\n原因:' + errMsg : '');
                     }
 
@@ -2103,7 +2112,8 @@ export default {
 			// const appreciationList = this.courierList[this.selectCourier].segmentInfo.serviceInfos.filter(item => { return item.isSelected })
             let appreciationList = []
 			// const selectedService = this.courierList[this.selectCourier].segmentInfo.serviceInfos.filter(i => { return i.isSelected }).map(j => j.serviceType)
-			const serviceInfos = this.courierList[this.selectCourier].segmentInfo ? this.courierList[this.selectCourier].segmentInfo.serviceInfos || [] : []
+			const objs = this.courierList[this.selectCourier] || {}
+      const serviceInfos = objs.segmentInfo ? objs.segmentInfo.serviceInfos || [] : []
             serviceInfos.forEach(item => {
             		if(item.isSelected) {
             			appreciationList.push({
@@ -2255,7 +2265,7 @@ export default {
 			    return {
 			        recMan: item.name,
 			        recMobile: app.globalData.store.getters.grayMap && app.globalData.store.getters.grayMap.grayForPhoneSplit ? changeTel(item.phone) : item.phone,
-			        recProvince: item.province,
+			        recProvince: item && item.province ? item.province : null,
 			        recCity: item.city,
 			        recCounty: item.district,
 			        recAddress: item.address,
@@ -2351,7 +2361,7 @@ export default {
             const title = this.hobbyText;
 
             if (title === '直接打印') {
-				if (!this.efaceList || this.efaceList.length === 0) {
+				if (!this.efaceList || (this.efaceList && this.efaceList.length === 0)) {
 					uni.showModal({
 						title: '提示',
 						content: '您还没有可以使用的中通快递电子面单账号，请先设置电子面单账号',
@@ -2715,7 +2725,7 @@ export default {
                 return {
                     recMan: item.name,
                     recMobile: app.globalData.store.getters.grayMap && app.globalData.store.getters.grayMap.grayForPhoneSplit ? changeTel(item.phone) : item.phone,
-                    recProvince: item.province,
+                    recProvince: item && item.province ? item.province : null,
                     recCity: item.city,
                     recCounty: item.district,
                     recAddress: item.address,
@@ -2952,23 +2962,24 @@ export default {
          */
         validateOrderInfo: function () {
             // 校验寄件人信息
-            const send = this.send;
+            const send = this.send ? this.send : {}
 
             if (isBlank(send.name) || isBlank(send.phone) || isBlank(send.province) || isBlank(send.city) || isBlank(send.district) || isBlank(send.address)) {
                 return false;
             } // 校验收件人信息
 
-            const receive = this.receive;
+            const receive = this.receive && Array.isArray(this.receive) ? this.receive : [];
 
             for (let i = 0; i < receive.length; i++) {
+              const obj = receive[i] ? receive[i] : {}
                 if (
-                    isBlank(receive[i].name) ||
-                    isBlank(receive[i].phone) ||
-                    isBlank(receive[i].province) ||
-                    isBlank(receive[i].city) ||
-                    isBlank(receive[i].district) ||
-                    isBlank(receive[i].address) ||
-                    isBlank(receive[i].goodsType)
+                    isBlank(obj.name) ||
+                    isBlank(obj.phone) ||
+                    isBlank(obj.province) ||
+                    isBlank(obj.city) ||
+                    isBlank(obj.district) ||
+                    isBlank(obj.address) ||
+                    isBlank(obj.goodsType)
                 ) {
                     return false;
                 }
