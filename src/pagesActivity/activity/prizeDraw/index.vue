@@ -38,16 +38,10 @@
         </view>
         <view class="operation">
           <button
-<<<<<<< HEAD
-            v-if="(!isLogin || !hasEface) && activityDetail !==2  && activityDetail !==3"
-            class="invite-btn"
-                  @tap="onCheckStatus">
-=======
             v-if="(!isLogin || !hasEface) && activityDetail !== 2 && activityDetail !== 3"
             class="invite-btn"
             @tap="onCheckStatus"
           >
->>>>>>> feature-V3.69.0
             <image
               mode="scaleToFill"
               src="https://fscdn.zto.com/fs21/M02/F1/4E/CgRRhWObzkqAJPrZAABfSkZfR6U020.png"
@@ -57,28 +51,11 @@
           <button v-else-if="isLogin && hasEface && activityDetail === 1" class="invite-btn" open-type="share">
             <image
               v-if="activityDetail === 1"
-<<<<<<< HEAD
-                   mode="scaleToFill"
-=======
               mode="scaleToFill"
->>>>>>> feature-V3.69.0
               src="https://fscdn.zto.com/fs21/M02/F1/4E/CgRRhWObzkqAJPrZAABfSkZfR6U020.png"
               class="operationBtn"
             ></image>
           </button>
-<<<<<<< HEAD
-          <view v-else
-                class="invite-btn">
-              mode="scaleToFill"
-              v-if="activityDetail === 2"
-                   @tap="goPrize"
-              src="https://fscdn.zto.com/fs8/M03/83/FB/CgRRcWObzkqAYGzWAABNW4251jY661.png"
-              class="operationBtn"
-            ></image>
-            <image
-              v-if="activityDetail === 3"
-                   mode="scaleToFill"
-=======
           <view v-else class="invite-btn">
             <image
               v-if="activityDetail === 2"
@@ -90,39 +67,24 @@
             <image
               v-if="activityDetail === 3"
               mode="scaleToFill"
->>>>>>> feature-V3.69.0
               src="https://fscdn.zto.com/fs21/M02/F1/4E/CgRRhWObzkqAHqxBAABLwANIci0592.png"
               class="operationBtn"
             ></image>
           </view>
         </view>
       </view>
-<<<<<<< HEAD
-      <view v-else
-            class="isEnd">
-=======
       <view v-else class="isEnd">
->>>>>>> feature-V3.69.0
         <image
           class="isEnd-image"
           mode="scaleToFill"
           src="https://fscdn.zto.com/fs21/M03/50/40/CgRRhGOhSvOARrusAACZIdroQbE585.png"
         ></image>
       </view>
-<<<<<<< HEAD
-      <view v-if="activityDetail === 3"
-            class="myPrize">
-        <image
-          mode="scaleToFill"
-          src="https://fscdn.zto.com/fs21/M00/F1/4E/CgRRhWObzkmAPsL2AABkZjMQ-kE128.png"
-               class="myPrizeBtn"
-=======
       <view v-if="activityDetail === 3" class="myPrize">
         <image
           mode="scaleToFill"
           src="https://fscdn.zto.com/fs21/M00/F1/4E/CgRRhWObzkmAPsL2AABkZjMQ-kE128.png"
           class="myPrizeBtn"
->>>>>>> feature-V3.69.0
           @tap="getMyPrize"
         ></image>
       </view>
@@ -160,21 +122,13 @@
           <image
             mode="scaleToFill"
             class="cancel-image"
-<<<<<<< HEAD
-                 src="https://fscdn.zto.com/fs8/M05/55/7E/CgRfYWOcLrWAZY24AABox7auwAE696.png"
-=======
             src="https://fscdn.zto.com/fs8/M05/55/7E/CgRfYWOcLrWAZY24AABox7auwAE696.png"
->>>>>>> feature-V3.69.0
             @tap="closeEfacePopup"
           ></image>
           <image
             mode="scaleToFill"
             class="bind-image"
-<<<<<<< HEAD
-                 src="https://fscdn.zto.com/fs8/M00/55/7E/CgRfYWOcLrWAGt2xAAC-eWvRQWg673.png"
-=======
             src="https://fscdn.zto.com/fs8/M00/55/7E/CgRfYWOcLrWAGt2xAAC-eWvRQWg673.png"
->>>>>>> feature-V3.69.0
             @tap="bindEface"
           ></image>
         </view>
@@ -196,11 +150,7 @@
           <image
             mode="scaleToFill"
             class="close-image"
-<<<<<<< HEAD
-                 src="https://fscdn.zto.com/fs41/M04/88/28/CgRReWOpfhuARETuAABNelBNf94453.png"
-=======
             src="https://fscdn.zto.com/fs41/M04/88/28/CgRReWOpfhuARETuAABNelBNf94453.png"
->>>>>>> feature-V3.69.0
             @tap="closeHelpResultPopup"
           ></image>
         </view>
@@ -221,11 +171,7 @@
           <image
             mode="scaleToFill"
             class="close-image"
-<<<<<<< HEAD
-                 src="https://fscdn.zto.com/fs21/M02/2C/6D/CgRRhGOgE0iALNQYAAATEfeac8s404.png"
-=======
             src="https://fscdn.zto.com/fs21/M02/2C/6D/CgRRhGOgE0iALNQYAAATEfeac8s404.png"
->>>>>>> feature-V3.69.0
             @tap="closeHelpPopup"
           ></image>
         </view>
@@ -356,11 +302,7 @@ export default {
   /**
    * 生命周期函数--监听页面加载
    */
-<<<<<<< HEAD
-  onLoad (options) {
-=======
   onLoad(options) {
->>>>>>> feature-V3.69.0
     console.log('options', options)
     this.sharePersonalCode = options.mobile || ''
     if (options.q) {
@@ -377,46 +319,22 @@ export default {
   /**
    * 生命周期函数--监听页面初次渲染完成
    */
-<<<<<<< HEAD
-  onReady () {
-
-  },
-  /**
-   * 生命周期函数--监听页面显示
-   */
-  onShow () {
-=======
   onReady() {},
   /**
    * 生命周期函数--监听页面显示
    */
   onShow() {
->>>>>>> feature-V3.69.0
     this.onShowMethod()
   },
   /**
    * 页面相关事件处理函数--监听用户下拉动作
    */
-<<<<<<< HEAD
-  onPullDownRefresh () {
-=======
   onPullDownRefresh() {
->>>>>>> feature-V3.69.0
     this.onShowMethod()
   },
   /**
    * 用户点击右上角分享
    */
-<<<<<<< HEAD
-  async onShareAppMessage (ops) {
-    let url = '';
-    if (ops.from === 'button') {
-      app.globalData.zcatTrack('活动页-立即邀请')
-      url = `/pagesActivity/activity/prizeDraw/index?mobile=${  this.AES.encrypt(app.globalData.store.getters.mobile, '1234567891234567', '1234567891234567')  }&from=WX`
-    } else {
-      app.globalData.zcatTrack('活动页-菜单分享')
-      url = `/pagesActivity/activity/prizeDraw/index?mobile=${  this.sharePersonalCode  }&from=${  this.shareFrom}`
-=======
   async onShareAppMessage(ops) {
     let url = ''
     if (ops.from === 'button') {
@@ -429,20 +347,14 @@ export default {
     } else {
       app.globalData.zcatTrack('活动页-菜单分享')
       url = `/pagesActivity/activity/prizeDraw/index?mobile=${this.sharePersonalCode}&from=${this.shareFrom}`
->>>>>>> feature-V3.69.0
     }
     console.log('url==============', url)
     return {
       title: '快递管家商家节，免费抽大奖',
       path: url,
       imageUrl: 'https://fscdn.zto.com/fs21/M00/2B/BD/CgRRhGOgD_mAC894AATjLFIWZro198.png',
-<<<<<<< HEAD
-      success (res) {
-        console.log('res', res);
-=======
       success(res) {
         console.log('res', res)
->>>>>>> feature-V3.69.0
       }
     }
   },
@@ -572,15 +484,6 @@ export default {
           console.log('this.activityDetail', this.activityDetail)
           this.photoList = res.result.helperPhoto || []
         } else if (res.statusCode === 509) {
-<<<<<<< HEAD
-            this.errCode = res.statusCode
-            uni.showToast({
-              title: '本次活动期间注销账号后不允许抽奖',
-              icon: 'none',
-              mask: true
-            })
-          }
-=======
           this.errCode = res.statusCode
           uni.showToast({
             title: '本次活动期间注销账号后不允许抽奖',
@@ -588,7 +491,6 @@ export default {
             mask: true
           })
         }
->>>>>>> feature-V3.69.0
       })
     },
     closeHelpPopup() {
@@ -753,52 +655,12 @@ export default {
     closeEfacePopup() {
       this.efaceVisible = false
     },
-<<<<<<< HEAD
-    async handleUserAuth () {
-=======
     async handleUserAuth() {
->>>>>>> feature-V3.69.0
       if (!app.globalData.store.getters || !app.globalData.store.getters.mobile) {
         await wxGetUserInfo().then(async res => {
           if (!res) {
             this.setData({
               authVisible: true
-<<<<<<< HEAD
-            });
-            return false;
-          } 
-            await wxLogin()
-              .then((res) => miniappLogin(res))
-              .then((res) => {
-                console.log('res', res)
-                if (!res) {
-                  uni.showModal({
-                    title: '温馨提示',
-                    content: '登录后才可进行更多操作，请登录',
-                    cancelText: '暂不登录',
-                    confirmText: '立即登录',
-                    cancelColor: '#333333',
-                    confirmColor: '#0659EE',
-                    success (res) {
-                      uni.hideLoading();
-
-                      if (res.confirm) {
-                        uni.navigateTo({
-                          url: '/pages/authorization/authorization'
-                        });
-                      } else if (res.cancel) {
-                        //
-                      }
-                    }
-                  });
-                  return false;
-                } 
-					return true;
-				
-              });
-          
-        });
-=======
             })
             return false
           }
@@ -831,17 +693,12 @@ export default {
               return true
             })
         })
->>>>>>> feature-V3.69.0
       } else {
         return true
       }
     },
 
-<<<<<<< HEAD
-    getUserInfo (e) {
-=======
     getUserInfo(e) {
->>>>>>> feature-V3.69.0
       if (e.detail.errMsg == 'getUserInfo:fail auth deny') {
         uni.hideLoading()
         this.closeAuthPopup()
@@ -851,15 +708,9 @@ export default {
 
       login().then(() => {
         wxGetUserInfo().then(() => {
-<<<<<<< HEAD
-          this.onShowClone3389({});
-        });
-        this.closeAuthPopup();
-=======
           this.onShowClone3389({})
         })
         this.closeAuthPopup()
->>>>>>> feature-V3.69.0
         const params = {
           eventId: '00002'
         }
@@ -868,11 +719,7 @@ export default {
     },
 
     // 关闭授权弹窗
-<<<<<<< HEAD
-    closeAuthPopup () {
-=======
     closeAuthPopup() {
->>>>>>> feature-V3.69.0
       this.setData({
         authVisible: false
       })
