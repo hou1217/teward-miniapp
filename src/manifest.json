@@ -42,7 +42,7 @@
   },
   "quickapp": {},
   "mp-weixin": {
-    "appid": "wxfc9b372e215fef80",
+    "appid": "wx68f79cefc696411e",
     "cloudfunctionRoot": "./cloudfunctions/",
     "setting": {
       "urlCheck": false,
