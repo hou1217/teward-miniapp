@@ -413,7 +413,7 @@ export default {
 						}
 						console.log(this.efaceList)
 						console.log(this.selectEface)
-						const serviceInfos = this.efaceList[this.selectEface].segmentInfo ? this.efaceList[this.selectEface].segmentInfo.serviceInfos || [] : []
+						const serviceInfos = this.efaceList[this.selectEface] && this.efaceList[this.selectEface].segmentInfo ? this.efaceList[this.selectEface].segmentInfo.serviceInfos || [] : []
 						console.log('serviceInfos:', serviceInfos)
 						serviceInfos.forEach(item => {
 							if (item.serviceType === 12 && this.daishouMoney) {

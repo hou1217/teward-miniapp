@@ -396,7 +396,7 @@
                     </view>
                   </view>
                   <view class="increment-info"
-                        v-if="index === selectEface && item.segmentInfo.serviceInfos && item.segmentInfo.serviceInfos.length > 0">
+                        v-if="index === selectEface  && item && item.segmentInfo && item.segmentInfo.serviceInfos && item.segmentInfo.serviceInfos.length > 0">
                     <view class="increment-info-title">增值服务<view class="trangle"></view>
                     </view>
                     <view class="increment-list"
@@ -648,7 +648,7 @@
                     </view>
                   </view>
                   <view class="increment-info"
-                        v-if="index === selectCourier && item.segmentInfo.serviceInfos && item.segmentInfo.serviceInfos.length > 0">
+                        v-if="index === selectCourier && item && item.segmentInfo && item.segmentInfo.serviceInfos && item.segmentInfo.serviceInfos.length > 0">
                     <view class="increment-info-title">增值服务<view class="trangle"></view>
                     </view>
                     <view class="increment-list"
@@ -1335,7 +1335,7 @@ export default {
         });
         return;
       }
-      const serviceInfos = this.efaceList[this.selectEface].segmentInfo ? this.efaceList[this.selectEface].segmentInfo.serviceInfos || [] : []
+      const serviceInfos = this.efaceList[this.selectEface] && this.efaceList[this.selectEface].segmentInfo ? this.efaceList[this.selectEface].segmentInfo.serviceInfos || [] : []
       const selectedService = serviceInfos.filter(i => { return i.isSelected }).map(j => j.serviceType)
       // 如果是获取面单则无需校验，如果是底部打印则进行密钥签收校验
       let choicePhoneList=uni.getStorageSync('choicePhoneList')
@@ -1597,7 +1597,7 @@ export default {
         });
         return;
       }
-      const serviceInfos = this.efaceList[this.selectEface].segmentInfo ? this.efaceList[this.selectEface].segmentInfo.serviceInfos || [] : []
+      const serviceInfos = this.efaceList[this.selectEface] && this.efaceList[this.selectEface].segmentInfo ? this.efaceList[this.selectEface].segmentInfo.serviceInfos || [] : []
       const selectedService = serviceInfos.filter(i => { return i.isSelected }).map(j => j.serviceType)
       // 如果是获取面单则无需校验，如果是底部打印则进行密钥签收校验
       let choicePhoneList=uni.getStorageSync('choicePhoneList')
@@ -1782,8 +1782,10 @@ export default {
     incrementCourierChange(e, item, index) {
       this.$nextTick(() => {
         this.$set(item, 'isSelected', e.detail.value);
-        this.courierList[this.selectCourier].segmentInfo.serviceInfos[index] = item;
-        const selectedService = this.courierList[this.selectCourier].segmentInfo.serviceInfos.filter(i => { return i.isSelected }).map(j => j.serviceType)
+        let objs = this.courierList[this.selectCourier]
+        objs = objs ? objs : {}
+        objs.segmentInfo.serviceInfos[index] = item;
+        const selectedService = objs.segmentInfo.serviceInfos.filter(i => { return i.isSelected }).map(j => j.serviceType)
         // console.log(selectedService)
         if ((selectedService.includes(10) && selectedService.includes(11)) || (selectedService.includes(0) && selectedService.includes(11)) || (selectedService.includes(10) && selectedService.includes(0))) {
           uni.showModal({
@@ -1811,9 +1813,10 @@ export default {
     incrementChange(e, item, index) {
       this.$nextTick(() => {
         this.$set(item, 'isSelected', e.detail.value);
-        this.efaceList[this.selectEface].segmentInfo.serviceInfos[index] = item;
-        // console.log(this.efaceList[this.selectEface].segmentInfo.serviceInfos)
-        const selectedService = this.efaceList[this.selectEface].segmentInfo.serviceInfos.filter(i => { return i.isSelected }).map(j => j.serviceType)
+        let objs = this.efaceList[this.selectEface]
+        objs = objs ? objs : {}
+        objs.segmentInfo.serviceInfos[index] = item;
+        const selectedService = objs.segmentInfo.serviceInfos.filter(i => { return i.isSelected }).map(j => j.serviceType)
         // console.log(selectedService)
         if ((selectedService.includes(10) && selectedService.includes(11)) || (selectedService.includes(0) && selectedService.includes(11)) || (selectedService.includes(10) && selectedService.includes(0))) {
           uni.showModal({

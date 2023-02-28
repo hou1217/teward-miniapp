@@ -574,7 +574,7 @@ export default {
 			} else {
 				return false
 			}
-			const serviceInfos = this.efaceList[this.selectEface].segmentInfo ? this.efaceList[this.selectEface].segmentInfo.serviceInfos || [] : []
+			const serviceInfos = this.efaceList[this.selectEface].segmentInfo && this.efaceList[this.selectEface].segmentInfo ? this.efaceList[this.selectEface].segmentInfo.serviceInfos || [] : []
 			const selectedService = serviceInfos.filter(i => { return i.isSelected }).map(j => j.serviceType)
       // console.log(selectedService,"====选择的增值====")
       // console.log("手机号===>>",this.list.recMobile,this.list.recPhone)
@@ -1023,9 +1023,10 @@ export default {
 		incrementChange(e, item, index) {
 			this.$nextTick(() => {
 				this.$set(item, 'isSelected', e.detail.value);
-				this.efaceList[this.selectEface].segmentInfo.serviceInfos[index] = item;
+				const objs = this.efaceList[this.selectEface] || {}
+				objs.segmentInfo.serviceInfos[index] = item;
 				// console.log(this.efaceList[this.selectEface].segmentInfo.serviceInfos)
-				const selectedService = this.efaceList[this.selectEface].segmentInfo.serviceInfos.filter(i => { return i.isSelected }).map(j => j.serviceType)
+				const selectedService = objs.segmentInfo.serviceInfos.filter(i => { return i.isSelected }).map(j => j.serviceType)
 				// console.log(selectedService)
 				if ((selectedService.includes(10) && selectedService.includes(11)) || (selectedService.includes(0) && selectedService.includes(11)) || (selectedService.includes(10) && selectedService.includes(0))) {
 					uni.showModal({

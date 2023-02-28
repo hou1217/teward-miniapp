@@ -11,7 +11,7 @@
                         <view v-else class="tip1">{{ logoText == '寄' ? '填写寄件地址' : '填写收件地址' }}</view>
                     </view>
                     <view class="province ellipsis-2">
-                        <view class="ellipsis-2" v-if="address.province">{{ address.province + address.city + address.district + address.address }}</view>
+                        <view class="ellipsis-2" v-if="address && address.province">{{ address.province + address.city + address.district + address.address }}</view>
 <!--                        <view class="ellipsis-2" v-if="address.province">{{ address.address }}</view> -->
                         <view v-else class="tip2">{{ logoText == '寄' ? '点击输入您的寄件地址' : '点击输入/粘贴至智能填写，自动识别' }}</view>
                     </view>
