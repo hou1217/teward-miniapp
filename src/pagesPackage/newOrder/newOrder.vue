@@ -33,7 +33,7 @@
         @info="toEditReceiveInfo"
         @book="toReceiveAddressBook"
         @delete="deleteReceive"
-					@remark="editRemark"
+        @remark="editRemark"
         @confirm="chooseGoodsInfo"
       ></i-address-card>
 
@@ -170,9 +170,14 @@
                           <view v-else-if="item.type === 'cainiao'" class="courier-id">{{ item.shopName }}</view>
                           <!--													<view class="eface-money" v-if="item.type==='cainiao'">余额：{{item.segmentInfo.sheetAmount}}</view>-->
                           <!--													<view class="eface-money" v-else-if="item.type==='pu'">余额：{{item.electronicCount}}</view>-->
-                          <view v-if="item.type==='cainiao'"
-                                class="eface-money">余额：{{item.segmentInfo.sheetAmount===null || item.segmentInfo.sheetAmount===undefined ? '-' : item.segmentInfo.sheetAmount}}</view>
-                            
+                          <view v-if="item.type === 'cainiao'" class="eface-money"
+                            >余额：{{
+                              item.segmentInfo.sheetAmount === null || item.segmentInfo.sheetAmount === undefined
+                                ? '-'
+                                : item.segmentInfo.sheetAmount
+                            }}</view
+                          >
+
                           <view v-else-if="item.type === 'pu'" class="eface-money"
                             >余额：
                             {{
@@ -181,8 +186,8 @@
                                 : item.electronicCount
                             }}
                           </view>
-                          <view v-else-if="item.type==='xie'"
-                                class="eface-money">每日额度：
+                          <view v-else-if="item.type === 'xie'" class="eface-money"
+                            >每日额度：
                             {{
                               item.dayLimitCount === -1
                                 ? '无限额'
@@ -649,137 +654,142 @@ export default {
     vanPopup,
     printerList
   },
-    data() {
-        return {
-			efaceTipsVisible: false,
-            send: {},
+  data() {
+    return {
+      efaceTipsVisible: false,
+      send: {},
 
-            // 寄件信息
-            receive: [
-                {
-                    goodsType: '生活用品',
-                    // 物品类型
-                    packageCount: 1,
-                    // 数量
-                    weight: 1,
-                    // 重量
-                    remark: '' // 备注
-                }
-            ],
+      // 寄件信息
+      receive: [
+        {
+          goodsType: '生活用品',
+          // 物品类型
+          packageCount: 1,
+          // 数量
+          weight: 1,
+          // 重量
+          remark: '' // 备注
+        }
+      ],
 
-            // 收件信息容器（可以多个收件人）
-            explainVisible: false,
+      // 收件信息容器（可以多个收件人）
+      explainVisible: false,
 
-            // 是否显示地址识别说明和示例弹窗
-            canSubmit: false,
+      // 是否显示地址识别说明和示例弹窗
+      canSubmit: false,
 
-            // 底部提交按钮是否可用（收、寄件信息完整时可用）
-            copyDialogVisible: false,
+      // 底部提交按钮是否可用（收、寄件信息完整时可用）
+      copyDialogVisible: false,
 
-            // 是否显示粘贴板地址解析弹窗
-            useText: '完善信息',
+      // 是否显示粘贴板地址解析弹窗
+      useText: '完善信息',
 
-            // 粘贴板按钮文本提示（动态的）
-            errorCopyPhone: false,
+      // 粘贴板按钮文本提示（动态的）
+      errorCopyPhone: false,
 
-            // 拷贝的手机号是否出错
-            errorCopyAddress: false,
+      // 拷贝的手机号是否出错
+      errorCopyAddress: false,
 
-            // 拷贝的地址号是否出错
-            copyData: {
-                original: '',
-                handle: {
-                    name: false,
-                    phone: '',
-                    province: false,
-                    city: '',
-                    district: '',
-                    address: false
-                }
-            },
+      // 拷贝的地址号是否出错
+      copyData: {
+        original: '',
+        handle: {
+          name: false,
+          phone: '',
+          province: false,
+          city: '',
+          district: '',
+          address: false
+        }
+      },
 
-            // 拷贝的数据
-            printConfig: false,
+      // 拷贝的数据
+      printConfig: false,
 
-            // 是否显示打印设置弹框
-            nowPrintShow: false,
+      // 是否显示打印设置弹框
+      nowPrintShow: false,
 
-            // 是否显示直接打印弹框
-            courierShow: false,
+      // 是否显示直接打印弹框
+      courierShow: false,
 
-            // 是否显示提交给快递员打印弹窗
-            hobbyText: '直接打印',
+      // 是否显示提交给快递员打印弹窗
+      hobbyText: '直接打印',
 
-            // 底部固定栏右边按钮文本（动态改变的）
-            courierItem: null,
+      // 底部固定栏右边按钮文本（动态改变的）
+      courierItem: null,
 
-            // 上次打印时 协议快递员信息
-            faceAccount: null,
+      // 上次打印时 协议快递员信息
+      faceAccount: null,
 
-            // 上次打印时 电子面单信息（用户如果重新选择了电子面单，则该值会变化）
-            printerItem: null,
+      // 上次打印时 电子面单信息（用户如果重新选择了电子面单，则该值会变化）
+      printerItem: null,
 
-            // 打印机配置
-            submitResult: [],
+      // 打印机配置
+      submitResult: [],
 
-            // 提交后返回的数据
-            orderDataIsUse: false,
+      // 提交后返回的数据
+      orderDataIsUse: false,
 
-            // 订单数据是否已经使用（就是是否下过单了）
-            authVisible: false,
+      // 订单数据是否已经使用（就是是否下过单了）
+      authVisible: false,
 
-            // 是否弹出微信信息授权弹窗
-            supplierVisible: false,
+      // 是否弹出微信信息授权弹窗
+      supplierVisible: false,
 
-            // 供货商弹窗状态控制
-            supplierItem: null,
+      // 供货商弹窗状态控制
+      supplierItem: null,
 
-            // 选择的供货商信息
-            settingState: {
-                bindEorder: true,
-                // 是否绑定电子面单
-                bindStaff: true,
-                // 是否绑定业务员
-                bindSupplier: true // 是否绑定供货商
-            },
+      // 选择的供货商信息
+      settingState: {
+        bindEorder: true,
+        // 是否绑定电子面单
+        bindStaff: true,
+        // 是否绑定业务员
+        bindSupplier: true // 是否绑定供货商
+      },
 
-            // 用户设置状态，用来控制点击“打印设置”操作表的功能列表
-            printTemplate: null,
+      // 用户设置状态，用来控制点击“打印设置”操作表的功能列表
+      printTemplate: null,
 
-            // 打印模版
-            // 打印机列表弹窗
-            printerListVisible: false,
+      // 打印模版
+      // 打印机列表弹窗
+      printerListVisible: false,
 
-            state: {
-                userLastPrinter: false,
-                connectedPrinter: false
-            },
-			selectCourier: '',
-			courierList: [],
-			efaceList: [],
-			selectEface: '',
-			efaceShow: false,
-			privateList: [{
-				label: '寄件人电话加密',
-				value: 1,
-				checked: false
-			},{
-				label: '收件人电话加密',
-				value: 2,
-				checked: false
-			},{
-				label: '寄件人姓名加密',
-				value: 3,
-				checked: false
-			},{
-				label: '收件人姓名加密',
-				value: 4,
-				checked: false
-			}],
-			noClick: true
-        };
-    },
-    computed: {
+      state: {
+        userLastPrinter: false,
+        connectedPrinter: false
+      },
+      selectCourier: '',
+      courierList: [],
+      efaceList: [],
+      selectEface: '',
+      efaceShow: false,
+      privateList: [
+        {
+          label: '寄件人电话加密',
+          value: 1,
+          checked: false
+        },
+        {
+          label: '收件人电话加密',
+          value: 2,
+          checked: false
+        },
+        {
+          label: '寄件人姓名加密',
+          value: 3,
+          checked: false
+        },
+        {
+          label: '收件人姓名加密',
+          value: 4,
+          checked: false
+        }
+      ],
+      noClick: true
+    }
+  },
+  computed: {
     isReceiveOne() {
       const receive = this.receive && Array.isArray(this.receive) ? this.receive : []
       return receive.length > 1
@@ -1450,11 +1460,10 @@ export default {
                 }
               })
               return false
-            } 
-              this.setData({
-                courierShow: !this.courierShow
-              })
-            
+            }
+            this.setData({
+              courierShow: !this.courierShow
+            })
           } else {
             uni.showToast({
               title: res.message,
@@ -1645,7 +1654,6 @@ export default {
                     handle: temp
                   }
                 })
-                
               }
             }
           })
@@ -1964,7 +1972,7 @@ export default {
               content:
                 realName.length === 1
                   ? '您提交的订单中寄件人手机号未实名,无法使用云打印打单。'
-                  : `您提交的订单中有${  list.length  }个寄件人手机号未实名,无法使用云打印打单。`,
+                  : `您提交的订单中有${list.length}个寄件人手机号未实名,无法使用云打印打单。`,
               cancelText: '暂不打印',
               confirmText: '立即实名',
               cancelColor: '#333333',
@@ -1975,8 +1983,9 @@ export default {
                 if (res.confirm) {
                   // 跳转到“实名认证”页面
                   uni.navigateTo({
-                    url:
-                      `/pages/realName/realName?from=newOrder&realList=${  JSON.stringify(encodeURIComponent(realName))}`
+                    url: `/pages/realName/realName?from=newOrder&realList=${JSON.stringify(
+                      encodeURIComponent(realName)
+                    )}`
                   })
                 } else if (res.cancel) {
                   // 跳转到“待打印”页面
@@ -2017,15 +2026,15 @@ export default {
               titles.forEach(item => {
                 let title = ''
                 if (item.title === '到付') {
-                  title = `${item.title  }：${  item.toPayMoney}`
+                  title = `${item.title}：${item.toPayMoney}`
                   titleArr.push(title)
                 }
                 if (item.title === '代收') {
-                  title = `${item.title  }：${  item.collectionMoney}`
+                  title = `${item.title}：${item.collectionMoney}`
                   titleArr.push(title)
                 }
                 if (item.title === '保价') {
-                  title = `${item.title  }：${  item.freightMoney}`
+                  title = `${item.title}：${item.freightMoney}`
                   titleArr.push(title)
                 }
               })
@@ -2183,7 +2192,7 @@ export default {
           let errMsg = '' // 判断是否连接云打印
 
           if (printResult.successOrdersNum > 0 && app.globalData.store.getters.userLastPrinter.flag == 0) {
-            msg = `打印成功${  printResult.successOrdersNum  }条，失败${  printResult.failOrdersNum  }条`
+            msg = `打印成功${printResult.successOrdersNum}条，失败${printResult.failOrdersNum}条`
           } else {
             if (errorCount > 0) {
               // 云打印设备离线 提醒
@@ -2217,13 +2226,9 @@ export default {
             }
 
             printSuccess = Number(orderIds.length) - Number(errorCount)
-            msg =
-              `打印成功${ 
-              printResult.successOrdersNum 
-              }条，失败${ 
-              printResult.failOrdersNum 
-              }条${ 
-              errMsg.length > 0 ? `\n原因:${  errMsg}` : ''}`
+            msg = `打印成功${printResult.successOrdersNum}条，失败${printResult.failOrdersNum}条${
+              errMsg.length > 0 ? `\n原因:${errMsg}` : ''
+            }`
           }
 
           if (errorCount > 0) {
@@ -2280,7 +2285,7 @@ export default {
 
                   if (res.confirm) {
                     uni.navigateTo({
-                      url: `/pages/orderRecord/index?orderIds=${  JSON.stringify(orderIds)}`
+                      url: `/pages/orderRecord/index?orderIds=${JSON.stringify(orderIds)}`
                     })
                   } else if (res.cancel) {
                     uni.switchTab({
@@ -2293,7 +2298,7 @@ export default {
           } else {
             uni.hideLoading()
             uni.navigateTo({
-              url: `/pages/orderRecord/index?orderIds=${  JSON.stringify(orderIds)}`
+              url: `/pages/orderRecord/index?orderIds=${JSON.stringify(orderIds)}`
             })
           } // 判断打印机长连接设置是否开启，如果未开启状态 打印完成断开蓝牙连接
 
@@ -2305,9 +2310,8 @@ export default {
           } // 事件监听蓝牙打印
 
           utils.event.on('changeRepeatTag', () => {
-                        uni.hideLoading();
-                        
-                    }); // 如果云打印不要监听时间,初始化repeatTag,隐藏loading
+            uni.hideLoading()
+          }) // 如果云打印不要监听时间,初始化repeatTag,隐藏loading
 
           if (app.globalData.store.getters.userLastPrinter.flag != 0) {
             uni.hideLoading()
@@ -2431,7 +2435,7 @@ export default {
       }).then(res => {
         this.courierShow = false
         if (res.status) {
-          let errMessage = `订单提交成功${  res.result.successCount  }条，失败${  res.result.failCount  }条`
+          let errMessage = `订单提交成功${res.result.successCount}条，失败${res.result.failCount}条`
           const params = {
             title: '提示',
             content: errMessage,
@@ -2454,7 +2458,7 @@ export default {
 
           if (Number(res.result.successCount) === 0) {
             if (res.result.failList[0].message.indexOf('面单余额已用完') === -1) {
-              errMessage += `\n原因:${  res.result.failList[0].message}`
+              errMessage += `\n原因:${res.result.failList[0].message}`
             } else {
               errMessage = res.result.failList[0].message
               params.cancelText = '拨打电话'
@@ -2710,9 +2714,8 @@ export default {
                   }
                 })
                 return false
-              } 
-                this.courierShow = true
-              
+              }
+              this.courierShow = true
             } else {
               uni.showToast({
                 title: res.message,
@@ -2752,7 +2755,6 @@ export default {
         this.setData({
           supplierVisible: true
         })
-        
       }
 
       // this.submitOrderRequest();
@@ -3210,36 +3212,35 @@ export default {
               authVisible: true
             })
             return false
-          } 
-            wxLogin()
-              .then(res => miniappLogin(res))
-              .then(res => {
-                if (!res) {
-                  uni.showModal({
-                    title: '温馨提示',
-                    content: '登录后才可进行更多操作，请登录',
-                    cancelText: '暂不登录',
-                    confirmText: '立即登录',
-                    cancelColor: '#333333',
-                    confirmColor: '#0659EE',
-                    success(res) {
-                      uni.hideLoading()
+          }
+          wxLogin()
+            .then(res => miniappLogin(res))
+            .then(res => {
+              if (!res) {
+                uni.showModal({
+                  title: '温馨提示',
+                  content: '登录后才可进行更多操作，请登录',
+                  cancelText: '暂不登录',
+                  confirmText: '立即登录',
+                  cancelColor: '#333333',
+                  confirmColor: '#0659EE',
+                  success(res) {
+                    uni.hideLoading()
 
-                      if (res.confirm) {
-                        uni.navigateTo({
-                          url: '/pages/authorization/authorization'
-                        })
-                      } else if (res.cancel) {
-                        //
-                      }
+                    if (res.confirm) {
+                      uni.navigateTo({
+                        url: '/pages/authorization/authorization'
+                      })
+                    } else if (res.cancel) {
+                      //
                     }
-                  })
-                  return false
-                }
+                  }
+                })
+                return false
+              }
 
-                return true
-              })
-          
+              return true
+            })
         })
         return false
       }
@@ -3298,9 +3299,7 @@ export default {
       return true
     },
 
-    touchmove() {
-      
-    },
+    touchmove() {},
 
     catchtouchmove() {
       console.log('占位：函数 catchtouchmove 未声明')
