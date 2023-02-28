@@ -32,16 +32,8 @@ export default {
   methods: {
     toEFace() {
       if (!this.isHasUnBound) {
-        uni.showToast({
-          title: '电子面单账号均已被绑定',
-          duration: 2000,
-          complete: () => {
-            setTimeout(() => {
-              uni.switchTab({
-                url: `/pages/index/index`
-              })
-            }, 2000)
-          }
+        uni.switchTab({
+          url: `/pages/index/index`
         })
         return
       }
