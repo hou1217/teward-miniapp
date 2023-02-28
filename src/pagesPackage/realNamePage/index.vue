@@ -59,7 +59,7 @@
                 </view>
               </view>
             </view>
-            <view class="input-item item-top">
+            <view v-if="uploadData.frontUrl" class="input-item item-top">
               <text class="input-item-ti">身份证姓名</text>
               <input
                 v-model="uploadData.name"
@@ -71,7 +71,7 @@
                 placeholder-style="text-align:left;color:#999;"
               />
             </view>
-            <view class="input-item">
+            <view v-if="uploadData.frontUrl" class="input-item">
               <text class="input-item-ti">身份证号</text>
               <input
                 v-model="uploadData.idcarNum"
@@ -105,15 +105,15 @@
                 </view>
               </view>
             </view>
-            <view class="input-item item-top">
-              <text class="input-item-ti w-ti">社会使用统一代码:</text>
+            <view v-if="uploadData.certUrl" class="input-item item-top">
+              <text class="input-item-ti w-ti">社会统一信用代码:</text>
               <input
                 v-model="uploadData.certificateNum"
                 class="input-item-in"
                 name="certificateNum"
                 maxlength="18"
                 type="text"
-                placeholder="请输入社会使用统一代码"
+                placeholder="请输入社会统一信用代码"
                 placeholder-style="text-align:left;color:#999;"
               />
             </view>
