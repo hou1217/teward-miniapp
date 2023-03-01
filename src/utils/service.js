@@ -11,8 +11,10 @@ export const ENV = 'test2'
 export const baseUrl = {
   dev: 'https://kdgjxcx.gw-dev.ztosys.com',
   // test: 'https://kdgj2.test.ztosys.com',
-  test: 'https://kdgjxcx.gw-test.ztosys.com',
-  test2: 'https://kdgjxcx.gw-test.ztosys.com',
+  // test: 'https://kdgjxcx.gw-test.ztosys.com',
+  test: 'https://kdgjfat.zt-express.com',
+  // test2: 'https://kdgjxcx.gw-test.ztosys.com',
+  test2: 'https://kdgjfat.zt-express.com',
   pro: 'https://yddapp.zto.com',
   mock: '',
   pre: 'https://yddapp.zto.com'
@@ -216,7 +218,7 @@ export const invokeAuthenticate = (url, params, version) => {
       clientsource: 'miniApp'
     }
     if (ENV === 'test2') {
-      params.header['x-dubbo-tag'] = 'fat2'
+      params.header['x-dubbo-tag'] = 'fat3'
     } else if (ENV === 'pre') {
       params.header['x-dubbo-tag'] = 'pre'
     }
@@ -247,7 +249,7 @@ function invokePermit(url, params, version) {
       clientsource: 'miniApp'
     }
     if (ENV === 'test2') {
-      params.header['x-dubbo-tag'] = 'fat2'
+      params.header['x-dubbo-tag'] = 'fat3'
     } else if (ENV === 'pre') {
       params.header['x-dubbo-tag'] = 'pre'
     }
@@ -266,7 +268,7 @@ function invokePermitNoOpenid(url, params, _rm, version) {
     clientsource: 'miniApp'
   }
   if (ENV === 'test2') {
-    params.header['x-dubbo-tag'] = 'fat2'
+    params.header['x-dubbo-tag'] = 'fat3'
   } else if (ENV === 'pre') {
     params.header['x-dubbo-tag'] = 'pre'
   }
