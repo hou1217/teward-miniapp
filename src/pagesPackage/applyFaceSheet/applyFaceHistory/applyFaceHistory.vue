@@ -12,7 +12,7 @@
         <view class="applystate">
           <text v-if="item.offlineSheet.customerCheckFlag === 0" class="appystatus">审核中</text>
           <text v-if="item.offlineSheet.customerCheckFlag === 1" class="appystatusfail">审核失败</text>
-          <text v-if="item.offlineSheet.customerCheckFlag === 2" class="appystatussuccess">审核通过</text>
+          <text v-if="item.offlineSheet.customerCheckFlag === 2" class="appystatussuccess">申请成功</text>
           <view class="lookdetails">
             <text v-if="item.offlineSheet.customerCheckFlag === 1" @click="onApplyAgain(item)">重新申请</text>
             <text @click="onGoDetail(item)">查看详情</text>

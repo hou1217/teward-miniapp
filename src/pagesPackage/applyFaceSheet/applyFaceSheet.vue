@@ -110,7 +110,7 @@
                 <view v-if="isAccountTooltips" class="tool-tips">
                   <view class="tool-content">
                     <view class="tool-text"
-                      >部分商品类型享有更优化的报价政策，填写商品类型便于网点为您提供更贴心的服务</view
+                      >部分商品类型享有更优惠的报价政策，填写商品类型便于网点为您提供更贴心的服务</view
                     >
                     <view class="tool-close" @tap="onCloseAccountToolTips"></view>
                   </view>
