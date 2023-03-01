@@ -4,7 +4,8 @@
       <view v-for="(item, index) in applyFaceList" :key="index" class="hisone">
         <view class="histitle">
           <text
-            >【{{ item.offlineSheet.siteName }}】 {{ item.offlineSheet.linkName }} {{ item.offlineSheet.linkPhone }} {{ item.offlineSheet.prov }}{{ item.offlineSheet.city }}{{ item.offlineSheet.dist}}{{ item.offlineSheet.linkAddress }}</text
+            >【{{ item.offlineSheet.siteName }}】 {{ item.offlineSheet.linkName }} {{ item.offlineSheet.linkPhone
+            }}{{ item.offlineSheet.linkAddress }}</text
           >
         </view>
         <view class="datehistory">{{ item.offlineSheet.createDate | formatDateChange }} 申请</view>
@@ -50,7 +51,7 @@ export default {
       return this.total > this.current * this.pageSize
     }
   },
- 
+
   onLoad() {
     this.queryApplyFaceListFn()
   },
@@ -73,6 +74,7 @@ export default {
         } else {
           this.applyFaceList = [...this.applyFaceList, ...result.list]
         }
+        this.total = result.total
       } else {
         uni.showToast({
           title: message,

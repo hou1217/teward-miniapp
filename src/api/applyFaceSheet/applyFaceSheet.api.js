@@ -52,3 +52,12 @@ export const querySitesNearby = params => {
 export const querySitesByFullName = params => {
   return invokeAuthenticate(`${baseUrl}/querySitesByFullName`, { data: params }, '1')
 }
+
+/**
+ * 模糊查询合作网点
+ * @param siteName
+ * @returns {Promise<unknown>}
+ */
+export const getDefaultAddressForMini = params => {
+  return invokeAuthenticate(`${baseUrl}/getDefaultAddressForMini`, { data: params }, '1')
+}
