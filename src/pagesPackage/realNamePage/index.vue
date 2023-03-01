@@ -66,7 +66,6 @@
                 class="input-item-in"
                 name="name"
                 type="text"
-                maxlength="14"
                 placeholder="请输入身份证姓名"
                 placeholder-style="text-align:left;color:#999;"
               />
