@@ -41,7 +41,13 @@
               <view class="item-inner-wrap flex select">
                 <view class="item__label">发件地址</view>
                 <view class="item__content">
-                  <input v-model="regionText" disabled class="uni-input" placeholder="选择省市区" @click="getRegionData" />
+                  <input
+                    v-model="regionText"
+                    disabled
+                    class="uni-input"
+                    placeholder="选择省市区"
+                    @click="getRegionData"
+                  />
                 </view>
               </view>
               <view class="item-inner-wrap flex">
@@ -99,7 +105,24 @@
           </view>
 
           <view class="item-inner-wrap flex select">
-            <view class="item__label">物品类型</view>
+            <view class="item__label"
+              >物品类型<view class="zto-left-tips">
+                <view v-if="isAccountTooltips" class="tool-tips">
+                  <view class="tool-content">
+                    <view class="tool-text"
+                      >部分商品类型享有更优化的报价政策，填写商品类型便于网点为您提供更贴心的服务</view
+                    >
+                    <view class="tool-close" @tap="onCloseAccountToolTips"></view>
+                  </view>
+                  <view class="tool-arrow"></view>
+                </view>
+                <image
+                  mode="scaleToFill"
+                  class="zto-left-tips-image"
+                  src="https://fscdn.zto.com/fs41/M0B/22/66/CgRRbWOz1QKAERjqAAAIFfdEjuM470.png"
+                  @tap="onShowAccountToolTips"
+                ></image> </view
+            ></view>
             <view class="item__content">
               <input
                 v-model="goodsTypeStr"
@@ -137,7 +160,11 @@
                       class="cer_img__bg"
                       :src="formModel.backUrl ? formModel.backUrl : '/pagesPackage/static/image/sfz_gh.png'"
                     ></image>
-                    <image v-if="!formModel.backUrl" class="cer_img__fg" src="/pagesPackage/static/image/zxj.png"></image>
+                    <image
+                      v-if="!formModel.backUrl"
+                      class="cer_img__fg"
+                      src="/pagesPackage/static/image/zxj.png"
+                    ></image>
                     <view v-if="formModel.backUrl" class="inputagain">重新上传</view>
                   </view>
                   <view class="tips"
@@ -173,7 +200,9 @@
                       <image
                         class="business_license_img__bg"
                         :src="
-                          formModel.businessLicenseUrl ? formModel.businessLicenseUrl : '/pagesPackage/static/image/yyzz.png'
+                          formModel.businessLicenseUrl
+                            ? formModel.businessLicenseUrl
+                            : '/pagesPackage/static/image/yyzz.png'
                         "
                       ></image>
                       <image
@@ -218,7 +247,12 @@ import region from '@/components/region/region'
 import upLoadDialogTips from '../components/upLoadDialogTips/upLoadDialogTips'
 import { commonMixin } from '@/utils/mixins/commonMixin'
 import { imageRecognitionMixin } from '@/utils/mixins/imageRecognitionMixin'
-import { submitApplyFace, querySitesNearby, queryApplyFaceDetail } from '@/api/applyFaceSheet/applyFaceSheet.api.js'
+import {
+  submitApplyFace,
+  querySitesNearby,
+  queryApplyFaceDetail,
+  getDefaultAddressForMini
+} from '@/api/applyFaceSheet/applyFaceSheet.api.js'
 import { showTip, isMobileOrTel } from '@/utils/util.js'
 
 const CRE_TYPES = {
@@ -301,7 +335,8 @@ export default {
       ],
       recommendSite: [],
       netWork: undefined,
-      sheetId: undefined
+      sheetId: undefined,
+      isAccountTooltips: false
     }
   },
   computed: {
@@ -345,10 +380,21 @@ export default {
     if (options?.sheetId) {
       this.sheetId = options.sheetId
       this.queryApplyFaceDetailByid(options.sheetId)
+    } else {
+      this.getSendAddess()
     }
+  },
+  onUnload() {
+    uni.setStorageSync('recommendSite', [])
   },
   onShow() {},
   methods: {
+    onShowAccountToolTips() {
+      this.isAccountTooltips = true
+    },
+    onCloseAccountToolTips() {
+      this.isAccountTooltips = false
+    },
     onChangeNetWork() {
       uni.navigateTo({
         url: `/pagesPackage/searchNetwork/searchNetwork?mode=1`
@@ -600,13 +646,12 @@ export default {
         })
 
         if (status) {
+          uni.setStorageSync('recommendSite', [])
           if (result?.list?.length > 0) {
             this.recommendSite = result.list
-            if (!this.formModel.siteName) {
-              this.formModel.siteName = result.list[0].siteName
-              this.formModel.siteCode = result.list[0].siteCode
-              this.formModel.sitePhone = result.list[0].sitePhone
-            }
+            this.formModel.siteName = result.list[0].siteName
+            this.formModel.siteCode = result.list[0].siteCode
+            this.formModel.sitePhone = result.list[0].sitePhone
             uni.setStorageSync('recommendSite', result.list)
           }
         } else {
@@ -649,6 +694,36 @@ export default {
           icon: 'none',
           title: message
         })
+      }
+    },
+    /**
+     * 获取寄件人列表
+     */
+    async getSendAddess() {
+      const { status, result } = await getDefaultAddressForMini({})
+      if (status && result) {
+        const {
+          senderProvince,
+          senderProvinceId,
+          senderCity,
+          senderCityId,
+          senderCountry,
+          senderCountryId,
+          senderAddr,
+          senderMobilePhone,
+          senderName
+        } = result
+        this.formModel.prov = senderProvince
+        this.formModel.city = senderCity
+        this.formModel.dist = senderCountry
+        this.formModel.provId = senderProvinceId
+        this.formModel.cityId = senderCityId
+        this.formModel.distId = senderCountryId
+        this.formModel.address = senderAddr
+        this.formModel.customerName = senderName
+        this.formModel.customerMobile = senderMobilePhone
+        this.regionText = `${senderProvince}-${senderCity}-${senderCountry}`
+        this.haddlerQuerySitesNearby()
       }
     }
   }
@@ -1166,6 +1241,53 @@ export default {
   }
   .textarea {
     color: #999999 !important;
+  }
+}
+.zto-left-tips {
+  position: relative;
+  .tool-tips {
+    position: absolute;
+    top: -110rpx;
+    left: -40rpx;
+    z-index: 666;
+    &.mobile-tool-tips {
+      top: -90rpx;
+    }
+    .tool-content {
+      width: 492rpx;
+      padding: 15rpx 17rpx;
+      font-size: 24rpx;
+      background: rgba(0, 0, 0, 0.7);
+      border-radius: 16rpx;
+      font-weight: 400;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      .tool-text {
+        flex: 1;
+      }
+    }
+    .tool-arrow {
+      width: 0;
+      height: 0;
+      border: 10rpx solid transparent;
+      border-top-color: rgba(0, 0, 0, 0.75);
+      position: absolute;
+      left: 50rpx;
+    }
+    .tool-close {
+      width: 24rpx;
+      height: 24rpx;
+      background: url('https://fscdn.zto.com/fs21/M01/C5/5A/CgRRhWORzr-ADVRcAAACBcIKhHY573.png') no-repeat center;
+      background-size: 100% 100%;
+    }
+  }
+
+  .zto-left-tips-image {
+    padding-left: 8rpx;
+    width: 26rpx;
+    height: 26rpx;
+    display: block;
   }
 }
 </style>

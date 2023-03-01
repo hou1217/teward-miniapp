@@ -48,7 +48,6 @@ export default {
     }
   },
   onLoad(options) {
-    console.log('options', options)
     if (options?.mode === '1') {
       const recommendSite = uni.getStorageSync('recommendSite')
       if (recommendSite?.length > 0) this.searchList = recommendSite
