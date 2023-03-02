@@ -1,6 +1,4 @@
-import regeneratorRuntime from '../libs/regenerator'
 import { dto } from '@/utils/userDto.js'
-import { systemExpresses } from '../service/data'
 
 const { zcat } = require('./zcat.uni.min.js')
 
@@ -12,7 +10,9 @@ export const baseUrl = {
   dev: 'https://kdgjxcx.gw-dev.ztosys.com',
   // test: 'https://kdgj2.test.ztosys.com',
   test: 'https://kdgjxcx.gw-test.ztosys.com',
-  test2: 'https://kdgjxcx.gw-test.ztosys.com',
+  // test: 'https://kdgjfat.zt-express.com',
+  // test2: 'https://kdgjxcx.gw-test.ztosys.com',
+  test2: 'https://kdgjfat.zt-express.com',
   pro: 'https://yddapp.zto.com',
   mock: '',
   pre: 'https://yddapp.zto.com'

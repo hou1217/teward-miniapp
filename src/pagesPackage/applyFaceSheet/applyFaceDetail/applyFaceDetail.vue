@@ -81,15 +81,15 @@
       </view>
       <view class="infoone">
         <view class="labels">网点电话：</view>
-        <view class="contents">{{ applyFaceDetail.sitePhone }}</view>
+        <view class="contents">{{ applyFaceDetail.sitePhone || '无' }}</view>
       </view>
       <view class="infoone autowidth">
         <view class="labels">联系人姓名：</view>
-        <view class="contents">{{ applyFaceDetail.linkName }}</view>
+        <view class="contents">{{ applyFaceDetail.linkName || '无' }}</view>
       </view>
       <view class="infoone autowidth">
         <view class="labels">手机号：</view>
-        <view class="contents">{{ applyFaceDetail.linkPhone }}</view>
+        <view class="contents">{{ applyFaceDetail.linkPhone || '无' }}</view>
       </view>
       <view class="infoone">
         <view class="labels">商品类型：</view>
