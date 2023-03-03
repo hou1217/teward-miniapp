@@ -53,9 +53,7 @@ export default {
     }
   },
 
-  onLoad() {
-    this.queryApplyFaceListFn()
-  },
+  onLoad() {},
   onShow() {
     if (!this.isFirstLoad) {
       this.current = 1

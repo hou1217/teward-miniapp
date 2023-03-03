@@ -59,7 +59,7 @@
         <view class="statetext">信息已提交，网点审核中…</view>
         <view class="statedec"
           >网点审核预计24h，超出24h若未审核完,可拨打{{ applyFaceDetail.siteName }}网点电话{{
-            applyFaceDetail.sitePhone
+            applyFaceDetail.sitePhone || ''
           }}进行咨询</view
         >
       </view>
@@ -203,7 +203,7 @@ export default {
       if (status) {
         this.detailInfos = result
         this.applyFaceDetail = result.offlineSheet
-        this.goodsTypeStr = result.goodsType ? result.goodsType.join(',') : '无'
+        this.goodsTypeStr = result.goodsType?.length > 0 ? result.goodsType.join(',') : '-'
       } else {
         uni.showToast({
           icon: 'none',

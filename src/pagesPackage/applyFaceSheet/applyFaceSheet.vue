@@ -697,7 +697,7 @@ export default {
           backUrl: allKeys?.back,
           businessLicense: allKeys?.businessLicenseFileName,
           businessLicenseUrl: allKeys?.businessLicense,
-          goodsTypeList: allKeys?.goodsType
+          goodsTypeList: allKeys?.goodsType || []
         }
         this.regionText = `${allKeys.prov}-${allKeys.city}-${allKeys.dist}`
       } else {
