@@ -43,7 +43,8 @@ export default {
       applyFaceList: [],
       current: 1,
       pageSize: 12,
-      total: 0
+      total: 0,
+      isFirstLoad: true
     }
   },
   computed: {
@@ -55,7 +56,14 @@ export default {
   onLoad() {
     this.queryApplyFaceListFn()
   },
-  onShow() {},
+  onShow() {
+    if (!this.isFirstLoad) {
+      this.current = 1
+      this.applyFaceList = []
+      this.queryApplyFaceListFn()
+    }
+    this.isFirstLoad = false
+  },
   onReachBottom() {
     if (this.isLoad) {
       this.current++

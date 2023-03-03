@@ -278,7 +278,7 @@ const tapOptions = [
   }
 ]
 
-const app = getApp()
+// const app = getApp()
 export default {
   components: {
     region,
@@ -336,7 +336,8 @@ export default {
       recommendSite: [],
       netWork: undefined,
       sheetId: undefined,
-      isAccountTooltips: false
+      isAccountTooltips: false,
+      isLoading: false // 提交中
     }
   },
   computed: {
@@ -494,14 +495,21 @@ export default {
           ...rest
         }
       }
+
+      if (this.isLoading) return
+      this.isLoading = true
       if (this.sheetId) params.sheetId = this.sheetId
       const { status, result, message } = await submitApplyFace(params)
       if (status) {
         showTip('提交成功，请等待审核')
         uni.navigateTo({
-          url: `/pagesPackage/applyFaceSheet/applyFaceDetail/applyFaceDetail?sheetId=${result}`
+          url: `/pagesPackage/applyFaceSheet/applyFaceDetail/applyFaceDetail?sheetId=${result}`,
+          success() {
+            this.isLoading = false
+          }
         })
       } else {
+        this.isLoading = false
         showTip(message)
       }
     },
