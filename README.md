@@ -1,12 +1,3 @@
-<!--
- * @Descripttion:
- * @version:
- * @Author: congsir
- * @Date: 2023-02-15 15:37:05
- * @LastEditors: Please set LastEditors
- * @LastEditTime: 2023-03-01 15:40:11
--->
-
 # 管家小程序（uni-app）
 
 [![npm package](https://img.shields.io/badge/vue-2.7.14-blue)](https://www.npmjs.com/package/vue)
