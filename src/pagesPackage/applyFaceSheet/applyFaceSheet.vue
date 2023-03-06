@@ -317,7 +317,6 @@ export default {
 
       showUp: false, // 打开上传图片的示例
       imageKey: undefined, // 图片的类型
-      submitFlag: true,
       showArea: false,
       tapOptions,
       sendAdress: {},
@@ -500,12 +499,13 @@ export default {
       this.isLoading = true
       if (this.sheetId) params.sheetId = this.sheetId
       const { status, result, message } = await submitApplyFace(params)
+      const self = this
       if (status) {
         showTip('提交成功，请等待审核')
         uni.navigateTo({
           url: `/pagesPackage/applyFaceSheet/applyFaceDetail/applyFaceDetail?sheetId=${result}`,
           success() {
-            this.isLoading = false
+            self.isLoading = false
           }
         })
       } else {
@@ -699,6 +699,14 @@ export default {
           businessLicenseUrl: allKeys?.businessLicense,
           goodsTypeList: allKeys?.goodsType || []
         }
+        if (this.appId !== allKeys.appId) {
+          this.formModel.front = undefined
+          this.formModel.back = undefined
+          this.formModel.businessLicense = undefined
+          this.formModel.frontUrl = undefined
+          this.formModel.backUrl = undefined
+          this.formModel.businessLicenseUrl = undefined
+        }
         this.regionText = `${allKeys.prov}-${allKeys.city}-${allKeys.dist}`
       } else {
         uni.showToast({
@@ -750,11 +758,11 @@ export default {
   padding-bottom: 120rpx;
   .classprocess {
     width: 100%;
-    padding: 46rpx 100rpx 98rpx;
+    padding: 46rpx 40rpx 80rpx;
     box-sizing: border-box;
     .processline {
       position: relative;
-      width: 484rpx;
+      width: 626rpx;
       height: 4rpx;
       background: #dedede;
       margin: 0 auto;
@@ -776,7 +784,7 @@ export default {
           position: absolute;
           left: 40rpx;
           top: 18rpx;
-          width: 92rpx;
+          width: 132rpx;
           background: #0659ee;
           height: 4rpx;
         }
@@ -793,7 +801,7 @@ export default {
         }
         .steptext {
           position: absolute;
-          top: 56rpx;
+          top: 42rpx;
           left: 50%;
           width: 160rpx;
           margin-left: -80rpx;
@@ -850,7 +858,6 @@ export default {
           .item__content {
             width: 446rpx;
             min-height: 56rpx;
-            margin-left: 20rpx;
             input {
               width: 100%;
               height: 56rpx;
@@ -1013,6 +1020,7 @@ export default {
             display: flex;
             align-items: center;
             justify-content: space-between;
+            padding-left: 30rpx;
             .cer_type {
               width: calc((100% - 54rpx) / 2);
               background-color: #f7f7f7;

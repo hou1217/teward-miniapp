@@ -217,14 +217,14 @@ export default {
 
 <style lang="scss" scoped>
 .apply-face-sheet {
-  padding: 0 20rpx 30rpx;
+  padding: 0 20rpx 110rpx;
   .classprocess {
     width: 100%;
-    padding: 46rpx 100rpx 98rpx;
+    padding: 46rpx 40rpx 80rpx;
     box-sizing: border-box;
     .processline {
       position: relative;
-      width: 484rpx;
+      width: 626rpx;
       height: 4rpx;
       background: #dedede;
       margin: 0 auto;
@@ -246,11 +246,11 @@ export default {
           position: absolute;
           left: 40rpx;
           top: 18rpx;
-          width: 98rpx;
+          width: 132rpx;
           background: #0659ee;
           height: 4rpx;
           &.allwidth {
-            width: 220rpx;
+            width: 262rpx;
           }
         }
         .stepnum {
@@ -266,7 +266,7 @@ export default {
         }
         .steptext {
           position: absolute;
-          top: 56rpx;
+          top: 42rpx;
           left: 50%;
           width: 160rpx;
           margin-left: -80rpx;
@@ -436,5 +436,12 @@ export default {
       height: 400rpx;
     }
   }
+}
+.official-account-wrap {
+  position: fixed;
+  bottom: 36rpx;
+  left: 0;
+  width: 100%;
+  z-index: 99;
 }
 </style>

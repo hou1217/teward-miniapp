@@ -3,7 +3,11 @@
   <view class="official">
     <view class="official-cont">
       <view class="official-close" name="officialClose" @click="closeTip">
-        <image class="icon-close-white" src="https://fscdn.zto.com/fs41/M0B/A3/68/CgRReWP1xEuANJxAAAADghCeS2c883.png" mode="widthFix"></image>
+        <image
+          class="icon-close-white"
+          src="https://fscdn.zto.com/fs41/M0B/A3/68/CgRReWP1xEuANJxAAAADghCeS2c883.png"
+          mode="widthFix"
+        ></image>
       </view>
       <view class="official-text" name="officialText">
         {{ contentText }}
@@ -63,9 +67,9 @@ export default {
   height: 72rpx;
   box-sizing: border-box;
   margin: 0 auto;
-  background: #000000;
+  background: rgba(0, 0, 0, 0.7);
   border-radius: 35rpx;
-  
+
   &-cont {
     position: absolute;
     top: 0;
@@ -102,7 +106,7 @@ export default {
     width: 156rpx;
     height: 48rpx;
     line-height: 48rpx;
-    background: #0659EE;
+    background: #0659ee;
     border-radius: 24rpx;
     font-size: 24rpx;
     color: #ffffff;

@@ -1,1336 +1,1347 @@
 <template>
-	<view class="container">
-		<view class="faceAccountList">
-			<view class="no-face-account"
-				v-if="myAccount === 0 && shareAccountCount === 0">您还未添加面单账号
-			</view>
+  <view class="container">
+    <view class="faceAccountList">
+      <view v-if="myAccount === 0 && shareAccountCount === 0" class="applyhiswrap"
+        ><text class="applyhistory" @tap="onGoHistory">申请记录</text></view
+      >
+      <view v-if="myAccount === 0 && shareAccountCount === 0" class="no-face-account">您还未添加面单账号 </view>
 
-			<view class="how-add-face-account"
-				v-if="myAccount === 0 && shareAccountCount === 0">
-				<view class="title">如何添加面单账号？</view>
-				<view class="add-account-text">
-					中通协议快递员：点击下方的【添加协议快递员】，扫描中通快递员的专属二维码，提交合作申请，快递员审核通过之后，即可使用。
-				</view>
-				<view class="add-account-text">快递网点账号：点击下方的【新增网点面单】，输入面单账号和密码即可。</view>
-			</view>
+      <view v-if="myAccount === 0 && shareAccountCount === 0" class="how-add-face-account">
+        <view class="title">如何添加面单账号？</view>
+        <view class="add-account-text">
+          中通协议快递员：点击下方的【添加协议快递员】，扫描中通快递员的专属二维码，提交合作申请，快递员审核通过之后，即可使用。
+        </view>
+        <view class="add-account-text">快递网点账号：点击下方的【新增网点面单】，输入面单账号和密码即可。</view>
+      </view>
 
-			<view class="agreement-courier-list" v-if="shareAccountCount">
-				<view class="title">
-					<text>共享账号</text>
-					<text>（{{ shareAccountCount }}）</text>
-					<text class="applyhistory" @tap="onGoHistory">申请记录</text>
-				</view>
-				<view class="listBox" v-for="(item, index) in otherUserShareList.offLines" :key="index">
-					<view class="list">
-						<view class="account-header">
-							<view class="account-header-left">
-								<image class="account-type-icon" src="/pagesPackage/static/image/eface/pu.png">
-								</image>
-								<view class="account-type-text">普通电子面单</view>
-							</view>
-							<view class="account-header-right">
-                <image class="auth-type-icon" v-if="item.shareFrom === 3"
-                       src="https://fscdn.zto.com/fs41/M09/D3/1E/CgRReWPBRFGAZUOKAAANs4uIAcU809.png">
+      <view v-if="shareAccountCount" class="agreement-courier-list">
+        <view class="title">
+          <text>共享账号</text>
+          <text>（{{ shareAccountCount }}）</text>
+          <text class="applyhistory" @tap="onGoHistory">申请记录</text>
+        </view>
+        <view v-for="(item, index) in otherUserShareList.offLines" :key="index" class="listBox">
+          <view class="list">
+            <view class="account-header">
+              <view class="account-header-left">
+                <image class="account-type-icon" src="/pagesPackage/static/image/eface/pu.png"> </image>
+                <view class="account-type-text">普通电子面单</view>
+              </view>
+              <view class="account-header-right">
+                <image
+                  v-if="item.shareFrom === 3"
+                  class="auth-type-icon"
+                  src="https://fscdn.zto.com/fs41/M09/D3/1E/CgRReWPBRFGAZUOKAAANs4uIAcU809.png"
+                >
                 </image>
-							</view>
+              </view>
+            </view>
+            <view class="account-content-info">
+              <image class="account-icon" :src="item.expressIconUrl"></image>
+              <view class="account-content">
+                <view class="account-company">{{ item.expressName }}</view>
+                <view class="account-detail">
+                  <view class="account-box">
+                    <view class="account-companyId">账号：{{ item.electronicAccount || '无' }}</view>
+                    <view v-if="item.electronicStatusStr" class="cooperation">
+                      <view class="teamwork" :class="[item.electronicStatusStr === '启用' ? '' : 'forbidden']">
+                        {{ item.electronicStatusStr === '启用' ? '启用' : '禁用' }}
+                      </view>
+                    </view>
+                  </view>
 
-						</view>
-						<view class="account-content-info">
-							<image class="account-icon" :src="item.expressIconUrl"></image>
-							<view class="account-content">
-								<view class="account-company">{{item.expressName}}</view>
-								<view class="account-detail">
-									<view class="account-box">
-										<view class="account-companyId">账号：{{item.electronicAccount || '无'}}</view>
-										<view class="cooperation" v-if="item.electronicStatusStr">
-											<view class="teamwork"
-												:class="[item.electronicStatusStr==='启用'?'':'forbidden']">
-												{{item.electronicStatusStr==='启用'?'启用':'禁用'}}
-											</view>
-										</view>
-									</view>
-
-									<view class="account-count">{{item.electronicAmountStr}}
-									</view>
-
-								</view>
-							</view>
-						</view>
-						<view class="account-bottom">
-							<view class="account-bottom-left">共享自“{{ item.shareFromUserName }}”的电子面单</view>
-							<view class="account-bottom-right">
-<!--								<button v-if="item.electronicType === 1" class="account-btn" type="default" plain="true"-->
-<!--									@tap.stop.prevent="deleteAccount(item, true)">解绑</button>-->
-							</view>
-						</view>
-					</view>
-				</view>
-				<view class="listBox" v-for="(item, index) in otherUserShareList.protocols" :key="index">
-					<view class="list">
-						<view class="account-header">
-							<view class="account-header-left">
-								<image class="account-type-icon" src="/pagesPackage/static/image/eface/xie.png">
-								</image>
-								<view class="account-type-text">协议快递员</view>
-							</view>
-							<view class="account-header-right">
-                <image class="auth-type-icon" v-if="item.shareFrom === 3"
-                       src="https://fscdn.zto.com/fs41/M09/D3/1E/CgRReWPBRFGAZUOKAAANs4uIAcU809.png">
+                  <view class="account-count">{{ item.electronicAmountStr }} </view>
+                </view>
+              </view>
+            </view>
+            <view class="account-bottom">
+              <view class="account-bottom-left">共享自“{{ item.shareFromUserName }}”的电子面单</view>
+              <view class="account-bottom-right">
+                <!--								<button v-if="item.electronicType === 1" class="account-btn" type="default" plain="true"-->
+                <!--									@tap.stop.prevent="deleteAccount(item, true)">解绑</button>-->
+              </view>
+            </view>
+          </view>
+        </view>
+        <view v-for="(item, index) in otherUserShareList.protocols" :key="index" class="listBox">
+          <view class="list">
+            <view class="account-header">
+              <view class="account-header-left">
+                <image class="account-type-icon" src="/pagesPackage/static/image/eface/xie.png"> </image>
+                <view class="account-type-text">协议快递员</view>
+              </view>
+              <view class="account-header-right">
+                <image
+                  v-if="item.shareFrom === 3"
+                  class="auth-type-icon"
+                  src="https://fscdn.zto.com/fs41/M09/D3/1E/CgRReWPBRFGAZUOKAAANs4uIAcU809.png"
+                >
                 </image>
-							</view>
+              </view>
+            </view>
+            <view class="account-content-info">
+              <image class="account-icon" :src="item.expressIconUrl"></image>
+              <view class="account-content">
+                <view class="account-company">{{ item.expressName }}</view>
+                <view class="account-detail">
+                  <view class="account-box">
+                    <view class="account-companyId">账号：{{ item.electronicAccount || '无' }}</view>
+                    <view v-if="item.electronicStatusStr" class="cooperation">
+                      <view class="teamwork" :class="[item.electronicStatusStr === '合作中' ? '' : 'forbidden']">
+                        {{ item.electronicStatusStr === '合作中' ? '合作中' : '终止合作' }}
+                      </view>
+                    </view>
+                  </view>
+                  <view class="account-count">
+                    {{ item.electronicAmountStr }}
+                  </view>
+                </view>
+              </view>
+            </view>
+            <view class="account-bottom">
+              <view class="account-bottom-left">共享自“{{ item.shareFromUserName }}”的电子面单</view>
+            </view>
+          </view>
+        </view>
+      </view>
 
-						</view>
-						<view class="account-content-info">
-							<image class="account-icon" :src="item.expressIconUrl"></image>
-							<view class="account-content">
-								<view class="account-company">{{item.expressName}}</view>
-								<view class="account-detail">
-									<view class="account-box">
-										<view class="account-companyId">账号：{{item.electronicAccount || '无'}}</view>
-										<view class="cooperation" v-if="item.electronicStatusStr">
+      <view v-if="myAccount" class="branch-account-list">
+        <view class="title">
+          <text>我的账号</text>
+          <text>({{ myAccount }})</text>
+          <text v-if="!shareAccountCount" class="applyhistory" @tap="onGoHistory">申请记录</text>
+        </view>
+        <view v-for="(item, index) in ownList.protocols" :key="index" class="listBox">
+          <view class="list" data-type="agreementCourier" :data-item="item">
+            <view class="account-header">
+              <view class="account-header-left">
+                <image class="account-type-icon" src="/pagesPackage/static/image/eface/xie.png"></image>
+                <view class="account-type-text">协议快递员</view>
+              </view>
+              <view class="account-header-right"> </view>
+            </view>
+            <view class="account-content-info">
+              <image class="account-icon" :src="item.expressIconUrl"></image>
+              <view class="account-content">
+                <view class="account-company"
+                  >{{ item.expressName }}<text v-if="item.siteName">·{{ item.siteName }}</text></view
+                >
+                <view class="account-detail">
+                  <view class="account-box">
+                    <view class="account-companyId">账号：{{ item.electronicAccount || '无' }}</view>
+                    <view v-if="item.electronicStatusStr" class="cooperation">
+                      <view class="teamwork" :class="[item.electronicStatusStr === '合作中' ? '' : 'forbidden']">
+                        {{ item.electronicStatusStr }}
+                      </view>
+                    </view>
+                  </view>
+                  <view class="account-count">
+                    {{ item.electronicAmountStr }}
+                  </view>
+                </view>
+              </view>
+            </view>
+            <view class="account-bottom">
+              <view class="account-bottom-left"></view>
+              <view class="account-bottom-right">
+                <button class="account-btn" type="default" plain="true" @tap.stop.prevent="toAccountManagement(item)">
+                  共享管理({{ item.shareUserCount }})
+                </button>
+              </view>
+            </view>
+          </view>
+        </view>
 
-										<view class="teamwork" :class="[item.electronicStatusStr==='合作中'?'':'forbidden']">
-											{{item.electronicStatusStr==='合作中'?'合作中':'终止合作'}}
-										</view>
-										</view>
-									</view>
-									<view class="account-count">
-										{{item.electronicAmountStr}}
-									</view>
-								</view>
+        <view v-for="(item, index) in ownList.offLines" :key="index" class="listBox">
+          <view class="list" data-type="branchAccount" :data-item="item">
+            <view class="account-header">
+              <view class="account-header-left">
+                <image class="account-type-icon" src="/pagesPackage/static/image/eface/pu.png"></image>
+                <view class="account-type-text">普通电子面单</view>
+              </view>
+              <view class="account-header-right">
+                <image
+                  v-if="item.shareFrom === 3"
+                  class="auth-type-icon"
+                  src="https://fscdn.zto.com/fs41/M09/D3/1E/CgRReWPBRFGAZUOKAAANs4uIAcU809.png"
+                >
+                </image>
+              </view>
+            </view>
+            <view class="account-content-info">
+              <image class="account-icon" :src="item.expressIconUrl"></image>
+              <view class="account-content">
+                <view class="account-company"
+                  >{{ item.expressName }}<text v-if="item.siteName">·{{ item.siteName }}</text></view
+                >
+                <view class="account-detail">
+                  <view class="account-box">
+                    <view class="account-companyId">账号：{{ item.electronicAccount || '无' }}</view>
+                    <view v-if="item.electronicStatusStr" class="cooperation">
+                      <view class="teamwork" :class="[item.electronicStatusStr === '启用' ? '' : 'forbidden']">
+                        {{ item.electronicStatusStr }}
+                      </view>
+                    </view>
+                  </view>
+                  <view class="account-count">{{ item.electronicAmountStr }} </view>
+                </view>
+              </view>
+            </view>
+            <view v-if="item.shareFrom !== 3" class="account-bottom">
+              <view class="account-bottom-left"></view>
+              <view class="account-bottom-right">
+                <button class="account-btn" type="default" plain="true" @tap.stop.prevent="deleteAccount(item, false)">
+                  解绑
+                </button>
+                <button
+                  v-if="item.expressCode === 'ZTO' || (item.shareUserCount > 0 && item.expressCode !== 'ZTO')"
+                  class="account-btn"
+                  type="default"
+                  plain="true"
+                  @tap.stop.prevent="toAccountManagement(item)"
+                >
+                  共享管理({{ item.shareUserCount }})
+                </button>
+              </view>
+            </view>
+          </view>
+        </view>
+        <view v-for="(item, index) in ownList.onLines" :key="index" class="listBox">
+          <view class="list" data-type="branchAccount">
+            <view class="account-header">
+              <view class="account-header-left">
+                <view class="account-header-box">
+                  <image class="account-type-icon" :src="item.platformIconUrl"> </image>
+                  <view class="account-type-text"
+                    >{{ item.platformName }}{{ item.shopName ? '·' + item.shopName : '' }}</view
+                  >
+                </view>
+              </view>
+              <view class="account-header-right">
+                <image
+                  v-if="item.electronicList[0].shareFrom === 3"
+                  class="auth-type-icon"
+                  src="https://fscdn.zto.com/fs41/M09/D3/1E/CgRReWPBRFGAZUOKAAANs4uIAcU809.png"
+                >
+                </image>
+              </view>
+            </view>
+            <view
+              v-for="(item2, index2) in item.electronicList"
+              :key="index2"
+              class="account-content-info"
+              :class="index2 === item.electronicList.length - 1 ? 'borderNone' : ''"
+            >
+              <image class="account-icon" :src="item2.expressIconUrl"></image>
+              <view class="account-content">
+                <view class="account-company"
+                  >{{ item2.expressName }}<text v-if="item2.siteName">·{{ item2.siteName }}</text></view
+                >
+                <view class="account-detail">
+                  <view class="account-box">
+                    <view class="account-companyId">账号：{{ item2.electronicAccount || '无' }}</view>
+                    <view v-if="item2.electronicStatusStr" class="cooperation">
+                      <view
+                        v-if="
+                          (item2.electronicType === 2 ||
+                            item2.electronicType === 3 ||
+                            item2.electronicType === 5 ||
+                            item2.electronicType === 6 ||
+                            item2.electronicType === 7) &&
+                            item2.electronicStatusStr !== null
+                        "
+                        class="teamwork"
+                        :class="[item2.electronicStatusStr === '启用' ? '' : 'forbidden']"
+                      >
+                        {{ item2.electronicStatusStr }}
+                      </view>
+                      <view
+                        v-if="
+                          (item2.electronicType === 0 || item2.electronicType === 4) &&
+                            item2.electronicStatusStr !== null
+                        "
+                        class="teamwork"
+                        :class="[item2.electronicStatusStr === '合作中' ? '' : 'forbidden']"
+                      >
+                        {{ item2.electronicStatusStr }}
+                      </view>
+                    </view>
+                  </view>
+                  <view class="account-count">{{ item2.electronicAmountStr }} </view>
+                </view>
+              </view>
+            </view>
+          </view>
+        </view>
+      </view>
+    </view>
+    <view class="btnBox">
+      <view class="btn-list">
+        <button class="courier-btn" type="default" plain="true" @tap="bindingAgreementCourier">添加协议快递员</button>
+        <button class="eface-btn" type="primary" @tap="efaceFunc">新增网点面单</button>
+      </view>
+    </view>
 
-							</view>
-						</view>
-						<view class="account-bottom">
-							<view class="account-bottom-left">共享自“{{ item.shareFromUserName }}”的电子面单</view>
-						</view>
-					</view>
+    <!-- 新增面单弹窗 -->
+    <van-popup
+      :show="accountVisible"
+      custom-class="popup"
+      position="bottom"
+      @touchmove.native.stop.prevent="touchmove"
+      @click-overlay="handleAccountPopup"
+    >
+      <view class="PrinterTotol">
+        <text @tap.stop.prevent="bindingAgreementCourier">协议快递员</text>
+        <text @tap.stop.prevent="efaceFunc">快递网点账号</text>
+      </view>
+      <view class="PrinterTotol">
+        <text @tap.stop.prevent="handleAccountPopup">取消</text>
+      </view>
+    </van-popup>
 
-				</view>
-			</view>
-
-			<view class="branch-account-list" v-if="myAccount">
-				<view class="title">
-					<text>我的账号</text>
-					<text>({{myAccount}})</text>
-					<text class="applyhistory" @tap="onGoHistory">申请记录</text>
-				</view>
-				<view class="listBox" v-for="(item, index) in ownList.protocols" :key="index">
-					<view class="list" data-type="agreementCourier" :data-item="item">
-						<view class="account-header">
-							<view class="account-header-left">
-								<image class="account-type-icon" src="/pagesPackage/static/image/eface/xie.png"></image>
-								<view class="account-type-text">协议快递员</view>
-							</view>
-							<view class="account-header-right">
-							</view>
-
-						</view>
-						<view class="account-content-info">
-							<image class="account-icon" :src="item.expressIconUrl"></image>
-							<view class="account-content">
-								<view class="account-company">{{item.expressName}}<text
-										v-if="item.siteName">·{{item.siteName}}</text></view>
-								<view class="account-detail">
-									<view class="account-box">
-										<view class="account-companyId">账号：{{item.electronicAccount || '无'}}</view>
-										<view class="cooperation" v-if="item.electronicStatusStr">
-											<view class="teamwork"
-												:class="[item.electronicStatusStr==='合作中'?'':'forbidden']">
-												{{item.electronicStatusStr}}
-											</view>
-										</view>
-									</view>
-									<view class="account-count">
-										{{item.electronicAmountStr}}
-									</view>
-								</view>
-							</view>
-						</view>
-						<view class="account-bottom">
-							<view class="account-bottom-left"></view>
-							<view class="account-bottom-right">
-								<button class="account-btn" type="default" plain="true"
-									@tap.stop.prevent="toAccountManagement(item)">共享管理({{item.shareUserCount}})</button>
-							</view>
-						</view>
-					</view>
-				</view>
-
-				<view class="listBox" v-for="(item, index) in ownList.offLines" :key="index">
-					<view class="list" data-type="branchAccount" :data-item="item">
-						<view class="account-header">
-							<view class="account-header-left">
-								<image class="account-type-icon" src="/pagesPackage/static/image/eface/pu.png"></image>
-								<view class="account-type-text">普通电子面单</view>
-							</view>
-							<view class="account-header-right">
-								<image class="auth-type-icon" v-if="item.shareFrom === 3"
-									src="https://fscdn.zto.com/fs41/M09/D3/1E/CgRReWPBRFGAZUOKAAANs4uIAcU809.png">
-								</image>
-							</view>
-
-						</view>
-						<view class="account-content-info">
-							<image class="account-icon" :src="item.expressIconUrl"></image>
-							<view class="account-content">
-								<view class="account-company">{{item.expressName}}<text
-										v-if="item.siteName">·{{item.siteName}}</text></view>
-								<view class="account-detail">
-									<view class="account-box">
-										<view class="account-companyId">账号：{{item.electronicAccount || '无'}}</view>
-										<view class="cooperation" v-if="item.electronicStatusStr">
-											<view class="teamwork"
-												:class="[item.electronicStatusStr==='启用'?'':'forbidden']">
-												{{item.electronicStatusStr}}
-											</view>
-
-										</view>
-									</view>
-									<view class="account-count">{{item.electronicAmountStr}}
-									</view>
-
-								</view>
-							</view>
-						</view>
-						<view class="account-bottom" v-if="item.shareFrom !== 3">
-							<view class="account-bottom-left"></view>
-							<view class="account-bottom-right">
-								<button class="account-btn" type="default" plain="true"
-									@tap.stop.prevent="deleteAccount(item, false)">解绑</button>
-								<button class="account-btn"
-									v-if="item.expressCode==='ZTO' || (item.shareUserCount > 0 && item.expressCode!=='ZTO')"
-									type="default" plain="true"
-									@tap.stop.prevent="toAccountManagement(item)">共享管理({{item.shareUserCount}})</button>
-							</view>
-						</view>
-					</view>
-				</view>
-				<view class="listBox" v-for="(item, index) in ownList.onLines" :key="index">
-					<view class="list" data-type="branchAccount">
-						<view class="account-header">
-							<view class="account-header-left">
-								<view class="account-header-box">
-									<image class="account-type-icon" :src="item.platformIconUrl">
-									</image>
-									<view class="account-type-text">{{item.platformName}}{{item.shopName?'·'+item.shopName:''}}</view>
-								</view>
-							</view>
-							<view class="account-header-right">
-								<image class="auth-type-icon" v-if="item.electronicList[0].shareFrom === 3"
-									src="https://fscdn.zto.com/fs41/M09/D3/1E/CgRReWPBRFGAZUOKAAANs4uIAcU809.png">
-								</image>
-							</view>
-
-						</view>
-						<view class="account-content-info"
-							:class="index2 === item.electronicList.length - 1 ? 'borderNone' : ''"
-							v-for="(item2, index2) in item.electronicList" :key="index2">
-							<image class="account-icon" :src="item2.expressIconUrl"></image>
-							<view class="account-content">
-								<view class="account-company">{{item2.expressName}}<text v-if="item2.siteName">·{{item2.siteName}}</text></view>
-								<view class="account-detail">
-									<view class="account-box">
-										<view class="account-companyId">账号：{{item2.electronicAccount || '无'}}</view>
-										<view class="cooperation" v-if="item2.electronicStatusStr">
-											<view class="teamwork"
-												v-if="(item2.electronicType === 2 ||item2.electronicType === 3 ||item2.electronicType === 5 || item2.electronicType === 6 || item2.electronicType === 7) && item2.electronicStatusStr!==null"
-												:class="[item2.electronicStatusStr==='启用'?'':'forbidden']">
-												{{item2.electronicStatusStr}}
-											</view>
-											<view class="teamwork"
-												v-if="(item2.electronicType === 0 || item2.electronicType === 4) && item2.electronicStatusStr!==null"
-												:class="[item2.electronicStatusStr==='合作中'?'':'forbidden']">
-												{{item2.electronicStatusStr}}
-											</view>
-										</view>
-									</view>
-									<view class="account-count">{{item2.electronicAmountStr}}
-									</view>
-								</view>
-							</view>
-						</view>
-					</view>
-				</view>
-			</view>
-		</view>
-		<view class="btnBox">
-			<view class="btn-list">
-				<button class="courier-btn" type="default" plain="true" @tap="bindingAgreementCourier">添加协议快递员</button>
-				<button class="eface-btn" type="primary" @tap="efaceFunc">新增网点面单</button>
-			</view>
-
-		</view>
-
-		<!-- 新增面单弹窗 -->
-		<van-popup :show="accountVisible" custom-class="popup" position="bottom"
-			@touchmove.native.stop.prevent="touchmove" @click-overlay="handleAccountPopup">
-			<view class="PrinterTotol">
-				<text @tap.stop.prevent="bindingAgreementCourier">协议快递员</text>
-				<text @tap.stop.prevent="efaceFunc">快递网点账号</text>
-			</view>
-			<view class="PrinterTotol">
-				<text @tap.stop.prevent="handleAccountPopup">取消</text>
-			</view>
-		</van-popup>
-
-		<!-- 授权弹窗 -->
-		<van-popup :show="authVisible" custom-class="popup" position="bottom" @touchmove.native.stop.prevent="touchmove"
-			@close="closeAuthPopup" @click-overlay="closeAuthPopup">
-			<view class="authPrinterTotol">
-				<view class="closePopup" @tap="closeAuthPopup">x</view>
-				<view class="authText">欢迎使用中通快递管家</view>
-				<button class="authWxLogin" open-type="getUserInfo" @getuserinfo="getUserInfo" lang="zh_CN">
-					<image src="/static/images/wxIco.png" class="wxIco"></image>
-					<view>微信授权</view>
-				</button>
-			</view>
-		</van-popup>
-	</view>
+    <!-- 授权弹窗 -->
+    <van-popup
+      :show="authVisible"
+      custom-class="popup"
+      position="bottom"
+      @touchmove.native.stop.prevent="touchmove"
+      @close="closeAuthPopup"
+      @click-overlay="closeAuthPopup"
+    >
+      <view class="authPrinterTotol">
+        <view class="closePopup" @tap="closeAuthPopup">x</view>
+        <view class="authText">欢迎使用中通快递管家</view>
+        <button class="authWxLogin" open-type="getUserInfo" lang="zh_CN" @getuserinfo="getUserInfo">
+          <image src="/static/images/wxIco.png" class="wxIco"></image>
+          <view>微信授权</view>
+        </button>
+      </view>
+    </van-popup>
+  </view>
 </template>
 
 <script>
-	import vanPopup from '../../../../components/popup/index';
-	import {
-		getElectronicInfo,
-		getProtocolSatffElectronicInfo,
-		getProtocolSatffElectronicInfoNew,
-		queryElectronicMiniAndAppApi,
-		queryProtocolInfo,
-		getStaffInfoByCode,
-		getCustomerUserInfo,
-		deleteElectronicInfo,
-		deleteElectronicInfoNew,
-		wxGetUserInfo,
-		setBuriedPoint,
-		miniappLogin,
-		login,
-		wxLogin,
-		queryShareAccount,
-		deleteShareAccount
-	} from '../../../../utils/service.js';
-	import regeneratorRuntime from '../../../../libs/regenerator';
-	import {
-		showToast,
-		showModal,
-		getQueryVariable
-	} from '../../../../utils/util.js'; // import { list } from '../../../../service/data.js'
+import vanPopup from '../../../../components/popup/index'
+import {
+  getElectronicInfo,
+  getProtocolSatffElectronicInfo,
+  getProtocolSatffElectronicInfoNew,
+  queryElectronicMiniAndAppApi,
+  queryProtocolInfo,
+  getStaffInfoByCode,
+  getCustomerUserInfo,
+  deleteElectronicInfo,
+  deleteElectronicInfoNew,
+  wxGetUserInfo,
+  setBuriedPoint,
+  miniappLogin,
+  login,
+  wxLogin,
+  queryShareAccount,
+  deleteShareAccount
+} from '../../../../utils/service.js'
+import regeneratorRuntime from '../../../../libs/regenerator'
+import { showToast, showModal, getQueryVariable } from '../../../../utils/util.js' // import { list } from '../../../../service/data.js'
 
-	const app = getApp();
-	export default {
-		components: {
-			vanPopup
-		},
-		data() {
-			return {
-				expressNameList: {
-					JD: '京东快递',
-					JT: '极兔速递',
-					SF: '顺丰快递',
-					ST: '申通快递',
-					TT: '天天快递',
-					YD: '韵达快递',
-					YT: '圆通快递',
-					EMS: 'EMS',
-					GTO: '国通快递',
-					STO: '申通快递',
-					YTO: '圆通快递',
-					ZJS: '宅急送',
-					ZTO: '中通快递',
-					BEST: '百世快递',
-					DBWL: '德邦快递',
-					DNWL: '丹鸟物流',
-					FWSY: '丰网速运',
-					KYSY: '跨越速运',
-					SNWL: '苏宁物流',
-					SURE: '速尔快递',
-					XFWL: '信丰物流',
-					YCKY: '远成快运',
-					YSKD: '优速快递',
-					ZYKD: '众邮快递',
-					ZTOLL: '中通冷链',
-					YZKDBG: '邮政快递包裹'
-				},
-				expressList: {
-					ZTO: '/pagesPackage/static/image/eface/icon_zt@2x.png',
-					YD: '/pagesPackage/static/image/eface/icon_yd@2x.png',
-					YUNDA: '/pagesPackage/static/image/eface/icon_yd@2x.png',
-					ST: '/pagesPackage/static/image/eface/icon_st@2x.png',
-					STO: '/pagesPackage/static/image/eface/icon_st@2x.png',
-					SF: '/pagesPackage/static/image/eface/icon_sf@2x.png',
-					ZJS: '/pagesPackage/static/image/eface/icon_zjs@2x.png',
-					BEST: '/pagesPackage/static/image/eface/icon_bsht@2x.png',
-					HTKY: '/pagesPackage/static/image/eface/icon_bsht@2x.png',
-					EMS: '/pagesPackage/static/image/eface/icon_ems@2x.png',
-					YT: '/pagesPackage/static/image/eface/icon_yt@2x.png',
-					YTO: '/pagesPackage/static/image/eface/icon_yt@2x.png',
-					JD: 'https://fscdn.zto.com/fs21/M00/FF/5C/CgRRhWO-bPqAM8lIAAA4iD78zQM133.png',
-					JT: 'https://fscdn.zto.com/fs21/M02/FF/5C/CgRRhWO-bPKAZ6F7AAAXIqFXmCI936.png',
-					TT: 'https://fscdn.zto.com/fs21/M01/C4/10/CgRRhGO-bRaAbnHVAAAgxfKqVlE810.png',
-					DBWL: 'https://fscdn.zto.com/fs21/M00/C4/17/CgRRhGO-bpuAQjxeAAAfgT7jrw8553.png',
-					DNWL: 'https://fscdn.zto.com/fs21/M01/FF/5B/CgRRhWO-bL-AD1DKAAAgvRNSlWs150.png',
-					FWSY: 'https://fscdn.zto.com/fs21/M02/C4/18/CgRRhGO-bumAG9O9AAAo1cDZT6w722.png',
-					KYSY: 'https://fscdn.zto.com/fs21/M00/C4/10/CgRRhGO-bQCAAqhbAAAz-48-E6w987.png',
-					SNWL: 'https://fscdn.zto.com/fs41/M06/2C/71/CgRReWO-bQ6AerChAAAqwCsYM2c266.png',
-					SURE: 'https://fscdn.zto.com/fs41/M0A/2C/67/CgRReWO-bQSAG0IKAAAooaN9ib8531.png',
-					XFWL: 'https://fscdn.zto.com/fs21/M02/C4/10/CgRRhGO-bR6AasP6AAAiXduF6Sw366.png',
-					YCKY: 'https://fscdn.zto.com/fs41/M05/2C/84/CgRReWO-bSKAJcLWAAAidan5Rgg932.png',
-					YSKD: 'https://fscdn.zto.com/fs41/M0A/2C/7C/CgRReWO-bRqAMzLQAAAoyonZTZA004.png',
-					ZYKD: 'https://fscdn.zto.com/fs21/M00/FF/5D/CgRRhWO-bTeAZztNAAAwEEpP180600.png',
-					ZTOLL: 'https://fscdn.zto.com/fs21/M00/FF/81/CgRRhWO-dbCASRGWAAAqE_uOEOA446.png',
-					YZKDBG: 'https://fscdn.zto.com/fs41/M0B/2C/90/CgRReWO-bS6Aa2KCAAAjn84qbPs964.png'
-				},
-				list: [],
-				agreementCourierList: [],
+const app = getApp()
+export default {
+  components: {
+    vanPopup
+  },
+  data() {
+    return {
+      expressNameList: {
+        JD: '京东快递',
+        JT: '极兔速递',
+        SF: '顺丰快递',
+        ST: '申通快递',
+        TT: '天天快递',
+        YD: '韵达快递',
+        YT: '圆通快递',
+        EMS: 'EMS',
+        GTO: '国通快递',
+        STO: '申通快递',
+        YTO: '圆通快递',
+        ZJS: '宅急送',
+        ZTO: '中通快递',
+        BEST: '百世快递',
+        DBWL: '德邦快递',
+        DNWL: '丹鸟物流',
+        FWSY: '丰网速运',
+        KYSY: '跨越速运',
+        SNWL: '苏宁物流',
+        SURE: '速尔快递',
+        XFWL: '信丰物流',
+        YCKY: '远成快运',
+        YSKD: '优速快递',
+        ZYKD: '众邮快递',
+        ZTOLL: '中通冷链',
+        YZKDBG: '邮政快递包裹'
+      },
+      expressList: {
+        ZTO: '/pagesPackage/static/image/eface/icon_zt@2x.png',
+        YD: '/pagesPackage/static/image/eface/icon_yd@2x.png',
+        YUNDA: '/pagesPackage/static/image/eface/icon_yd@2x.png',
+        ST: '/pagesPackage/static/image/eface/icon_st@2x.png',
+        STO: '/pagesPackage/static/image/eface/icon_st@2x.png',
+        SF: '/pagesPackage/static/image/eface/icon_sf@2x.png',
+        ZJS: '/pagesPackage/static/image/eface/icon_zjs@2x.png',
+        BEST: '/pagesPackage/static/image/eface/icon_bsht@2x.png',
+        HTKY: '/pagesPackage/static/image/eface/icon_bsht@2x.png',
+        EMS: '/pagesPackage/static/image/eface/icon_ems@2x.png',
+        YT: '/pagesPackage/static/image/eface/icon_yt@2x.png',
+        YTO: '/pagesPackage/static/image/eface/icon_yt@2x.png',
+        JD: 'https://fscdn.zto.com/fs21/M00/FF/5C/CgRRhWO-bPqAM8lIAAA4iD78zQM133.png',
+        JT: 'https://fscdn.zto.com/fs21/M02/FF/5C/CgRRhWO-bPKAZ6F7AAAXIqFXmCI936.png',
+        TT: 'https://fscdn.zto.com/fs21/M01/C4/10/CgRRhGO-bRaAbnHVAAAgxfKqVlE810.png',
+        DBWL: 'https://fscdn.zto.com/fs21/M00/C4/17/CgRRhGO-bpuAQjxeAAAfgT7jrw8553.png',
+        DNWL: 'https://fscdn.zto.com/fs21/M01/FF/5B/CgRRhWO-bL-AD1DKAAAgvRNSlWs150.png',
+        FWSY: 'https://fscdn.zto.com/fs21/M02/C4/18/CgRRhGO-bumAG9O9AAAo1cDZT6w722.png',
+        KYSY: 'https://fscdn.zto.com/fs21/M00/C4/10/CgRRhGO-bQCAAqhbAAAz-48-E6w987.png',
+        SNWL: 'https://fscdn.zto.com/fs41/M06/2C/71/CgRReWO-bQ6AerChAAAqwCsYM2c266.png',
+        SURE: 'https://fscdn.zto.com/fs41/M0A/2C/67/CgRReWO-bQSAG0IKAAAooaN9ib8531.png',
+        XFWL: 'https://fscdn.zto.com/fs21/M02/C4/10/CgRRhGO-bR6AasP6AAAiXduF6Sw366.png',
+        YCKY: 'https://fscdn.zto.com/fs41/M05/2C/84/CgRReWO-bSKAJcLWAAAidan5Rgg932.png',
+        YSKD: 'https://fscdn.zto.com/fs41/M0A/2C/7C/CgRReWO-bRqAMzLQAAAoyonZTZA004.png',
+        ZYKD: 'https://fscdn.zto.com/fs21/M00/FF/5D/CgRRhWO-bTeAZztNAAAwEEpP180600.png',
+        ZTOLL: 'https://fscdn.zto.com/fs21/M00/FF/81/CgRRhWO-dbCASRGWAAAqE_uOEOA446.png',
+        YZKDBG: 'https://fscdn.zto.com/fs41/M0B/2C/90/CgRReWO-bS6Aa2KCAAAjn84qbPs964.png'
+      },
+      list: [],
+      agreementCourierList: [],
 
-				// 协议快递员电子面单列表
-				branchAccountList: [],
+      // 协议快递员电子面单列表
+      branchAccountList: [],
 
-				// 线下电子面单列表
-				accountVisible: false,
+      // 线下电子面单列表
+      accountVisible: false,
 
-				agreementCourierCount: 0,
+      agreementCourierCount: 0,
 
-				// 协议快递员的数量
-				branchAccountCount: 0,
+      // 协议快递员的数量
+      branchAccountCount: 0,
 
-				// 网点账号的数量
-				from: '',
+      // 网点账号的数量
+      from: '',
 
-				shareAccountList: [],
+      shareAccountList: [],
 
-				// 共享电子面单列表
-				shareAccountCount: 0,
+      // 共享电子面单列表
+      shareAccountCount: 0,
 
-				faceAccount: {},
-				authVisible: false,
-				platformElectronicList: [],
-				source: '',
-				myAccount: 0,
-				otherUserShareList: {
-					onLines: [],
-					offLines: [],
-					protocols: []
-				},
-				ownList: {
-					onLines: [],
-					offLines: [],
-					protocols: []
-				},
-			};
-		},
-		/**
-		 * 生命周期函数--监听页面加载
-		 */
-		onLoad: function(options) {
-			uni.setNavigationBarTitle({
-				title: '电子面单账号管理'
-			});
+      faceAccount: {},
+      authVisible: false,
+      platformElectronicList: [],
+      source: '',
+      myAccount: 0,
+      otherUserShareList: {
+        onLines: [],
+        offLines: [],
+        protocols: []
+      },
+      ownList: {
+        onLines: [],
+        offLines: [],
+        protocols: []
+      }
+    }
+  },
+  /**
+   * 生命周期函数--监听页面加载
+   */
+  onLoad(options) {
+    uni.setNavigationBarTitle({
+      title: '电子面单账号管理'
+    })
 
-			if (options.from) {
-				this.setData({
-					from: options.from
-				});
-			}
-			this.source = options.source || ''
+    if (options.from) {
+      this.setData({
+        from: options.from
+      })
+    }
+    this.source = options.source || ''
 
-			if (!app.globalData.store.getters.mobile || !app.globalData.store.getters.userInfo) {
-				return;
-			}
+    if (!app.globalData.store.getters.mobile || !app.globalData.store.getters.userInfo) {
+    }
 
-			// this.getProtocolSatffElectronicInfo();
-			// this.queryShareAccount();
-		},
-		/**
-		 * 页面相关事件处理函数--监听用户下拉动作
-		 */
-		onPullDownRefresh: function() {
-			if (!app.globalData.store.getters.mobile || !app.globalData.store.getters.userInfo) {
-				return;
-			}
+    // this.getProtocolSatffElectronicInfo();
+    // this.queryShareAccount();
+  },
+  /**
+   * 页面相关事件处理函数--监听用户下拉动作
+   */
+  onPullDownRefresh() {
+    if (!app.globalData.store.getters.mobile || !app.globalData.store.getters.userInfo) {
+      return
+    }
 
-			this.getProtocolSatffElectronicInfo();
-			// this.queryShareAccount();
-			uni.stopPullDownRefresh();
-		},
-		/**
-		 * 生命周期函数--监听页面显示
-		 */
-		onShow: function() {
-			this.onShowClone3389();
-		},
-		methods: {
-			onGoHistory(){
-				uni.navigateTo({
-					url: '/pagesPackage/applyFaceSheet/applyFaceHistory/applyFaceHistory'
-				})
-			},
-			/**
-			 * 生命周期函数--监听页面显示
-			 */
-			onShowClone3389: function() {
-				// this.searchData(app.globalData.eFaceTamp);
-				if (!app.globalData.store.getters.mobile || !app.globalData.store.getters.userInfo) {
-					return;
-				}
+    this.getProtocolSatffElectronicInfo()
+    // this.queryShareAccount();
+    uni.stopPullDownRefresh()
+  },
+  /**
+   * 生命周期函数--监听页面显示
+   */
+  onShow() {
+    this.onShowClone3389()
+  },
+  methods: {
+    onGoHistory() {
+      uni.navigateTo({
+        url: '/pagesPackage/applyFaceSheet/applyFaceHistory/applyFaceHistory'
+      })
+    },
+    /**
+     * 生命周期函数--监听页面显示
+     */
+    onShowClone3389() {
+      // this.searchData(app.globalData.eFaceTamp);
+      if (!app.globalData.store.getters.mobile || !app.globalData.store.getters.userInfo) {
+        return
+      }
 
-				this.getProtocolSatffElectronicInfo();
-				// this.queryShareAccount();
-			},
+      this.getProtocolSatffElectronicInfo()
+      // this.queryShareAccount();
+    },
 
-			// 根据分享人id或者使用人id查询共享账号
-			queryShareAccount: function() {
-				let params = {
-					useUserId: app.globalData.store.getters.userId
-				};
-				queryShareAccount({
-					shareSheetUseDto: JSON.stringify(params)
-				}).then((res) => {
-					if (res.status) {
-						this.setData({
-							shareAccountList: res.result,
-							shareAccountCount: res.result.length
-						});
-					}
-				});
-			},
+    // 根据分享人id或者使用人id查询共享账号
+    queryShareAccount() {
+      const params = {
+        useUserId: app.globalData.store.getters.userId
+      }
+      queryShareAccount({
+        shareSheetUseDto: JSON.stringify(params)
+      }).then(res => {
+        if (res.status) {
+          this.setData({
+            shareAccountList: res.result,
+            shareAccountCount: res.result.length
+          })
+        }
+      })
+    },
 
-			// 解绑电子面单账号
-			deleteAccount: function(item, isShare) {
-				const that = this;
-				// const item = e.currentTarget.dataset.item;
-				// const isShare = e.currentTarget.dataset.share;
-				let str = '确定解绑电子面单账号信息吗？';
+    // 解绑电子面单账号
+    deleteAccount(item, isShare) {
+      const that = this
+      // const item = e.currentTarget.dataset.item;
+      // const isShare = e.currentTarget.dataset.share;
+      let str = '确定解绑电子面单账号信息吗？'
 
-				if (isShare) {
-					str = `确认解绑该共享账号？解绑后，\r\n您将无法使用共享账号`;
-				} else {
-					str = `确认解绑账号网点账号信息？解绑\r\n后，他人将无法使用共享账号`;
-				}
+      if (isShare) {
+        str = `确认解绑该共享账号？解绑后，\r\n您将无法使用共享账号`
+      } else {
+        str = `确认解绑账号网点账号信息？解绑\r\n后，他人将无法使用共享账号`
+      }
 
-				uni.showModal({
-					title: '温馨提示',
-					content: str,
-					confirmText: '解绑',
-					cancelColor: '#333333',
-					confirmColor: '#0659EE',
+      uni.showModal({
+        title: '温馨提示',
+        content: str,
+        confirmText: '解绑',
+        cancelColor: '#333333',
+        confirmColor: '#0659EE',
 
-					success(res) {
-						if (res.confirm) {
-							if (item.id) {
-								deleteShareAccount({
-									shareSheetUseDto: JSON.stringify({
-										id: item.id.toString()
-									})
-								}).then((res) => {
-									if (res.status) {
-										uni.showToast({
-											title: '解绑成功！',
-											icon: 'none',
-											mask: true
-										});
-									} else {
-										uni.showToast({
-											title: res.message,
-											icon: 'none',
-											mask: true
-										});
-									}
+        success(res) {
+          if (res.confirm) {
+            if (item.id) {
+              deleteShareAccount({
+                shareSheetUseDto: JSON.stringify({
+                  id: item.id.toString()
+                })
+              }).then(res => {
+                if (res.status) {
+                  uni.showToast({
+                    title: '解绑成功！',
+                    icon: 'none',
+                    mask: true
+                  })
+                } else {
+                  uni.showToast({
+                    title: res.message,
+                    icon: 'none',
+                    mask: true
+                  })
+                }
 
-									that.getProtocolSatffElectronicInfo();
-								});
-							} else {
-								if (app.globalData.store.getters.grayMap && app.globalData.store.getters
-									.grayMap.miniElectronic) {
-									deleteElectronicInfoNew({
-										sheetAccount: item.electronicAccount,
-										expressCode: item.expressCode
-									}).then((res) => {
-										if (res.status) {
-											uni.showToast({
-												title: '解绑成功！',
-												icon: 'none',
-												mask: true
-											});
-										} else {
-											uni.showToast({
-												title: res.message,
-												icon: 'none',
-												mask: true
-											});
-										}
+                that.getProtocolSatffElectronicInfo()
+              })
+            } else if (app.globalData.store.getters.grayMap && app.globalData.store.getters.grayMap.miniElectronic) {
+              deleteElectronicInfoNew({
+                sheetAccount: item.electronicAccount,
+                expressCode: item.expressCode
+              }).then(res => {
+                if (res.status) {
+                  uni.showToast({
+                    title: '解绑成功！',
+                    icon: 'none',
+                    mask: true
+                  })
+                } else {
+                  uni.showToast({
+                    title: res.message,
+                    icon: 'none',
+                    mask: true
+                  })
+                }
 
-										that.getProtocolSatffElectronicInfo();
-									});
-								} else {
-									deleteElectronicInfo({
-										sheetAccount: item.electronicAccount,
-										expressCode: item.expressCode
-									}).then((res) => {
-										if (res.status) {
-											uni.showToast({
-												title: '解绑成功！',
-												icon: 'none',
-												mask: true
-											});
-										} else {
-											uni.showToast({
-												title: res.message,
-												icon: 'none',
-												mask: true
-											});
-										}
+                that.getProtocolSatffElectronicInfo()
+              })
+            } else {
+              deleteElectronicInfo({
+                sheetAccount: item.electronicAccount,
+                expressCode: item.expressCode
+              }).then(res => {
+                if (res.status) {
+                  uni.showToast({
+                    title: '解绑成功！',
+                    icon: 'none',
+                    mask: true
+                  })
+                } else {
+                  uni.showToast({
+                    title: res.message,
+                    icon: 'none',
+                    mask: true
+                  })
+                }
 
-										that.getProtocolSatffElectronicInfo();
-									});
-								}
-							}
-						} else if (res.cancel) {}
-					}
-				});
-			},
+                that.getProtocolSatffElectronicInfo()
+              })
+            }
+          } else if (res.cancel) {
+          }
+        }
+      })
+    },
 
-			// 选择面单账号
-			selectFaceAccount: function(e) {
-				let type = e.currentTarget.dataset.type;
-				let data = e.currentTarget.dataset.item;
+    // 选择面单账号
+    selectFaceAccount(e) {
+      const type = e.currentTarget.dataset.type
+      const data = e.currentTarget.dataset.item
 
-				if (this.from === 'newOrder') {
-					let lastPage = getCurrentPages()[getCurrentPages().length - 2]; // 电子面单账号信息
+      if (this.from === 'newOrder') {
+        const lastPage = getCurrentPages()[getCurrentPages().length - 2] // 电子面单账号信息
 
-					const item = e.currentTarget.dataset.item;
-					lastPage.setData({
-						faceAccount: {
-							sheetAccount: item.electronicAccount || item.shareSheetAccount,
-							sheetCompany: item.electronicName,
-							shareId: item.id ? String(item.id) : '',
-							electronicType: item.electronicType
-						}
-					});
-					uni.setStorageSync('selectedAccount', {
-						sheetAccount: item.electronicAccount || item.shareSheetAccount,
-						sheetCompany: item.electronicName,
-						shareId: item.id ? String(item.id) : '',
-						electronicType: item.electronicType
-					})
-					uni.navigateBack({
-						delta: 1
-					});
-				} else {
-					if (type === 'branchAccount') {
-						this.toBranchAccountDetail(data);
-					}
+        const item = e.currentTarget.dataset.item
+        lastPage.setData({
+          faceAccount: {
+            sheetAccount: item.electronicAccount || item.shareSheetAccount,
+            sheetCompany: item.electronicName,
+            shareId: item.id ? String(item.id) : '',
+            electronicType: item.electronicType
+          }
+        })
+        uni.setStorageSync('selectedAccount', {
+          sheetAccount: item.electronicAccount || item.shareSheetAccount,
+          sheetCompany: item.electronicName,
+          shareId: item.id ? String(item.id) : '',
+          electronicType: item.electronicType
+        })
+        uni.navigateBack({
+          delta: 1
+        })
+      } else {
+        if (type === 'branchAccount') {
+          this.toBranchAccountDetail(data)
+        }
 
-					if (type === 'agreementCourier') {
-						this.toAgreementCourier(e.currentTarget.dataset.item.electronicAccount);
-					}
-				}
+        if (type === 'agreementCourier') {
+          this.toAgreementCourier(e.currentTarget.dataset.item.electronicAccount)
+        }
+      }
+    },
 
-				return;
-			},
+    // 协议快递员详情
+    toAgreementCourier(electronicAccount) {
+      uni.navigateTo({
+        url: `/pagesPackage/auditingDetail/auditingDetail?staffCode=${electronicAccount}&status=1`
+      })
+    },
 
-			// 协议快递员详情
-			toAgreementCourier(electronicAccount) {
-				uni.navigateTo({
-					url: `/pagesPackage/auditingDetail/auditingDetail?staffCode=${electronicAccount}&status=1`
-				});
-			},
+    // 网点账号详情
+    toBranchAccountDetail(data) {
+      const efaceList = data ? JSON.stringify(data) : ''
+      uni.navigateTo({
+        url: `../eFace/eFace?eList=${efaceList}`
+      })
+    },
 
-			// 网点账号详情
-			toBranchAccountDetail(data) {
-				let efaceList = data ? JSON.stringify(data) : '';
-				uni.navigateTo({
-					url: '../eFace/eFace?eList=' + efaceList
-				});
-			},
+    // 跳转至共享面单管理页面
+    toAccountManagement(item) {
+      // let accountItem = e.currentTarget.dataset.item;
 
-			// 跳转至共享面单管理页面
-			toAccountManagement: function(item) {
-				// let accountItem = e.currentTarget.dataset.item;
+      if (this.from === 'newOrder') {
+        return
+      }
 
-				if (this.from === 'newOrder') {
-					return;
-				}
+      uni.navigateTo({
+        url: `../shareFaceAccount/shareFaceAccount?accountItem=${JSON.stringify(item)}`
+      })
+    },
 
-				uni.navigateTo({
-					url: '../shareFaceAccount/shareFaceAccount?accountItem=' + JSON.stringify(item)
-				});
-			},
+    // 获取面单账号信息
+    getProtocolSatffElectronicInfo() {
+      const that = this
+      uni.showLoading({
+        title: '加载中'
+      })
+      queryElectronicMiniAndAppApi({
+        channel: 'miniApp'
+      }).then(data => {
+        uni.hideLoading()
+        if (data.status) {
+          this.$nextTick(() => {
+            this.otherUserShareList.onLines = data.result.otherUserShareList.onLines || []
+            this.otherUserShareList.offLines = data.result.otherUserShareList.offLines || []
+            this.otherUserShareList.protocols = data.result.otherUserShareList.protocols || []
+            this.shareAccountCount =
+              this.otherUserShareList.onLines.length +
+              this.otherUserShareList.offLines.length +
+              this.otherUserShareList.protocols.length
+            this.ownList.onLines = data.result.ownList.onLines || []
+            this.ownList.offLines = data.result.ownList.offLines || []
+            this.ownList.protocols = data.result.ownList.protocols || []
+            this.myAccount = this.ownList.protocols.length + this.ownList.offLines.length
+            this.ownList.onLines.forEach(item => {
+              this.myAccount += item.electronicList.length
+            })
 
-			// 获取面单账号信息
-			getProtocolSatffElectronicInfo: function() {
-				let that = this;
-				uni.showLoading({
-					title: '加载中'
-				})
-				queryElectronicMiniAndAppApi({
-					channel: 'miniApp'
-				}).then(data => {
-					uni.hideLoading()
-					if (data.status) {
-						this.$nextTick(() => {
-							this.otherUserShareList.onLines = data.result.otherUserShareList.onLines ||
-								[]
-							this.otherUserShareList.offLines = data.result.otherUserShareList
-								.offLines || []
-							this.otherUserShareList.protocols = data.result.otherUserShareList
-								.protocols || []
-							this.shareAccountCount = this.otherUserShareList.onLines.length + this
-								.otherUserShareList.offLines.length + this.otherUserShareList.protocols
-								.length
-							this.ownList.onLines = data.result.ownList.onLines || []
-							this.ownList.offLines = data.result.ownList.offLines || []
-							this.ownList.protocols = data.result.ownList.protocols || []
-							this.myAccount = this.ownList.protocols.length + this.ownList.offLines.length
-							this.ownList.onLines.forEach(item => {
-								this.myAccount = this.myAccount + item.electronicList.length
-							})
+            console.log('this.ownList.onLines', this.ownList.onLines)
+          })
 
-							console.log('this.ownList.onLines', this.ownList.onLines)
-						})
+          // let agreementCourierCount = 0;
+          // const agreementCourierList = [];
+          // const branchAccountList = [];
+          // const shareAccountList = []
+          // let shareAccountCount = 0
+          // let branchAccountCount = 0;
+          // if (!data.result) return
+          // if (data.result.sheetInfoResponseList && data.result.sheetInfoResponseList.length >
+          // 	0) {
+          // 	data.result.sheetInfoResponseList.map(function(item) {
+          // 		if (item.shareFrom === 1 || item.shareFrom === 2) {
+          // 			shareAccountCount += 1;
+          // 			shareAccountList.push(item)
+          // 		} else {
+          // 			if (item.electronicType === 0 || item.electronicType === 4) {
+          // 				agreementCourierCount += 1;
+          // 				agreementCourierList.push(item);
+          // 			}
 
-						// let agreementCourierCount = 0;
-						// const agreementCourierList = [];
-						// const branchAccountList = [];
-						// const shareAccountList = []
-						// let shareAccountCount = 0
-						// let branchAccountCount = 0;
-						// if (!data.result) return
-						// if (data.result.sheetInfoResponseList && data.result.sheetInfoResponseList.length >
-						// 	0) {
-						// 	data.result.sheetInfoResponseList.map(function(item) {
-						// 		if (item.shareFrom === 1 || item.shareFrom === 2) {
-						// 			shareAccountCount += 1;
-						// 			shareAccountList.push(item)
-						// 		} else {
-						// 			if (item.electronicType === 0 || item.electronicType === 4) {
-						// 				agreementCourierCount += 1;
-						// 				agreementCourierList.push(item);
-						// 			}
+          // 			if (item.electronicType === 1) {
+          // 				branchAccountCount += 1;
+          // 				branchAccountList.push(item);
+          // 			}
+          // 		}
+          // 	});
+          // }
+          // that.setData({
+          // 	list: data.result.sheetInfoResponseList,
+          // 	platformElectronicList: data.result.platformElectronic || [],
+          // 	branchAccountCount: branchAccountCount,
+          // 	agreementCourierCount: agreementCourierCount,
+          // 	agreementCourierList: agreementCourierList,
+          // 	branchAccountList: branchAccountList,
+          // 	shareAccountList: shareAccountList,
+          // 	shareAccountCount: shareAccountCount
+          // });
+          // let agreeLength = agreementCourierList && agreementCourierList.length > 0 ?
+          // 	agreementCourierList.length : 0
+          // let branchLength = branchAccountList && branchAccountList.length > 0 ?
+          // 	branchAccountList.length : 0
+          // let platLength = that.platformElectronicList && that.platformElectronicList.length >
+          // 	0 ? that.platformElectronicList.length : 0
+          // that.myAccount = agreeLength + branchLength + platLength
+        }
+      })
+    },
 
-						// 			if (item.electronicType === 1) {
-						// 				branchAccountCount += 1;
-						// 				branchAccountList.push(item);
-						// 			}
-						// 		}
-						// 	});
-						// }
-						// that.setData({
-						// 	list: data.result.sheetInfoResponseList,
-						// 	platformElectronicList: data.result.platformElectronic || [],
-						// 	branchAccountCount: branchAccountCount,
-						// 	agreementCourierCount: agreementCourierCount,
-						// 	agreementCourierList: agreementCourierList,
-						// 	branchAccountList: branchAccountList,
-						// 	shareAccountList: shareAccountList,
-						// 	shareAccountCount: shareAccountCount
-						// });
-						// let agreeLength = agreementCourierList && agreementCourierList.length > 0 ?
-						// 	agreementCourierList.length : 0
-						// let branchLength = branchAccountList && branchAccountList.length > 0 ?
-						// 	branchAccountList.length : 0
-						// let platLength = that.platformElectronicList && that.platformElectronicList.length >
-						// 	0 ? that.platformElectronicList.length : 0
-						// that.myAccount = agreeLength + branchLength + platLength
-					}
-				});
+    async searchData(eFaceTamp) {
+      const param = {}
+      uni.showLoading({
+        title: '加载中...',
+        mask: true
+      })
 
+      try {
+        // 判断是否调接口查询(有新电子面单绑定时)
+        const res = await getElectronicInfo(param)
 
-			},
+        if (res !== null && !res.status) {
+          uni.hideLoading()
+          showToast('获取失败', '/static/pages/images/info_circle.png')
+          return
+        } // 置为false,下次进入直接取全局变量值
 
-			searchData: async function(eFaceTamp) {
-				let param = {};
-				uni.showLoading({
-					title: '加载中...',
-					mask: true
-				});
+        app.globalData.eFaceTamp = false
+        const electronicInfoGetDTOList = res === null ? app.globalData.electronicInfoGetDTOList : res.result
+        app.globalData.electronicInfoGetDTOList = electronicInfoGetDTOList
 
-				try {
-					//判断是否调接口查询(有新电子面单绑定时)
-					const res = await getElectronicInfo(param);
+        if (undefined !== electronicInfoGetDTOList && electronicInfoGetDTOList !== null) {
+          const list = this.list
+          list.forEach((item, i) => {
+            electronicInfoGetDTOList.forEach((temp, j) => {
+              if (item.ztoExpressNo == temp.ztoExpressNo) {
+                this.list[i].interSecrest = '******'
+                this.list[i].companyId = temp.companyId
+                this.list[i].id = temp.id
+                this.list[i].count = temp.count
+                this.list[i].isBind = '已绑定'
+              }
+            })
+          })
+          uni.hideLoading()
+          return
+        }
 
-					if (null !== res && !res.status) {
-						uni.hideLoading();
-						showToast('获取失败', '/static/pages/images/info_circle.png');
-						return;
-					} //置为false,下次进入直接取全局变量值
+        uni.hideLoading()
+        showToast('获取失败', '/static/pages/images/info_circle.png')
+      } catch (e) {
+        // console.log('电子面单帐号管理页面加载失败：', e);
+      }
+    },
 
-					app.globalData.eFaceTamp = false;
-					const electronicInfoGetDTOList = null === res ? app.globalData.electronicInfoGetDTOList : res
-						.result;
-					app.globalData.electronicInfoGetDTOList = electronicInfoGetDTOList;
+    // 快递网点账号绑定
+    efaceFunc() {
+      const efaceList = ''
+      // this.handleAccountPopup();
+      uni.navigateTo({
+        url: `../eFace/eFace?eList=${efaceList}&source=${this.source}`
+      })
+    },
 
-					if (undefined !== electronicInfoGetDTOList && null !== electronicInfoGetDTOList) {
-						const list = this.list;
-						list.forEach((item, i) => {
-							electronicInfoGetDTOList.forEach((temp, j) => {
-								if (item.ztoExpressNo == temp.ztoExpressNo) {
-									this.list[i].interSecrest = '******';
-									this.list[i].companyId = temp.companyId;
-									this.list[i].id = temp.id;
-									this.list[i].count = temp.count;
-									this.list[i].isBind = '已绑定';
-								}
-							});
-						});
-						uni.hideLoading();
-						return;
-					}
+    // 电子面单新增弹窗控制
+    handleAccountPopup() {
+      getApp().mtj.trackEvent('add_surface_sheet')
 
-					uni.hideLoading();
-					showToast('获取失败', '/static/pages/images/info_circle.png');
-				} catch (e) {
-					// console.log('电子面单帐号管理页面加载失败：', e);
-				}
-			},
+      if (!this.handleUserAuth()) {
+        return
+      }
 
-			// 快递网点账号绑定
-			efaceFunc: function() {
-				let efaceList = '';
-				// this.handleAccountPopup();
-				uni.navigateTo({
-					url: '../eFace/eFace?eList=' + efaceList + '&source=' + this.source
-				});
-			},
+      this.setData({
+        accountVisible: !this.accountVisible
+      })
+    },
 
-			// 电子面单新增弹窗控制
-			handleAccountPopup: function() {
-				getApp().mtj.trackEvent('add_surface_sheet');
+    // 绑定协议快递员
+    bindingAgreementCourier() {
+      // this.handleAccountPopup();
+      uni.showModal({
+        title: '温馨提示',
+        content: '请扫描中通快递员的专属二维码，提交合作申请',
+        confirmText: '去扫描',
+        cancelColor: '#333333',
+        confirmColor: '#0659EE',
+        success: res => {
+          if (res.confirm) {
+            uni.scanCode({
+              success: res => {
+                if (res.errMsg == 'scanCode:ok') {
+                  if (res.result.indexOf('staffCode') != -1) {
+                    getApp().globalData.isScan = true
+                    this.jumpByStaffCode(getQueryVariable(res.result, 'staffCode'))
+                  } else if (res.result.indexOf('expressmanCode') != -1) {
+                    getApp().globalData.isScan = true
+                    this.jumpByStaffCode(getQueryVariable(res.result, 'expressmanCode'))
+                  } else {
+                    uni.showToast({
+                      title: '目前仅支持扫描中通快递员的专属二维码！',
+                      icon: 'none'
+                    })
+                  }
+                }
+              }
+            })
+          } else if (res.cancel) {
+            // console.log('用户点击取消');
+          }
+        }
+      })
+    },
 
-				if (!this.handleUserAuth()) {
-					return;
-				}
+    // 判断登录授权
+    handleUserAuth() {
+      if (!app.globalData.store.getters.mobile || !app.globalData.store.getters.userInfo) {
+        wxGetUserInfo().then(res => {
+          if (!res) {
+            this.setData({
+              authVisible: true
+            })
+            return false
+          }
+          wxLogin()
+            .then(res => miniappLogin(res))
+            .then(res => {
+              if (!res) {
+                uni.showModal({
+                  title: '温馨提示',
+                  content: '登录后才可进行更多操作，请登录',
+                  cancelText: '暂不登录',
+                  confirmText: '立即登录',
+                  cancelColor: '#333333',
+                  confirmColor: '#0659EE',
+                  success(res) {
+                    uni.hideLoading()
 
-				this.setData({
-					accountVisible: !this.accountVisible
-				});
-			},
+                    if (res.confirm) {
+                      uni.navigateTo({
+                        url: '/pages/authorization/authorization'
+                      })
+                    } else if (res.cancel) {
+                      //
+                    }
+                  }
+                })
+                return false
+              }
 
-			// 绑定协议快递员
-			bindingAgreementCourier: function() {
-				// this.handleAccountPopup();
-				uni.showModal({
-					title: '温馨提示',
-					content: '请扫描中通快递员的专属二维码，提交合作申请',
-					confirmText: '去扫描',
-					cancelColor: '#333333',
-					confirmColor: '#0659EE',
-					success: (res) => {
-						if (res.confirm) {
-							uni.scanCode({
-								success: (res) => {
-									if (res.errMsg == 'scanCode:ok') {
-										if (res.result.indexOf('staffCode') != -1) {
-											getApp().globalData.isScan = true;
-											this.jumpByStaffCode(getQueryVariable(res.result,
-												'staffCode'));
-										} else if (res.result.indexOf('expressmanCode') != -
-											1) {
-											getApp().globalData.isScan = true;
-											this.jumpByStaffCode(getQueryVariable(res.result,
-												'expressmanCode'));
-										} else {
-											uni.showToast({
-												title: '目前仅支持扫描中通快递员的专属二维码！',
-												icon: 'none'
-											});
-										}
-									}
-								}
-							});
-						} else if (res.cancel) {
-							// console.log('用户点击取消');
-						}
-					}
-				});
-			},
+              return true
+            })
+        })
+        return false
+      }
 
-			// 判断登录授权
-			handleUserAuth: function() {
-				if (!app.globalData.store.getters.mobile || !app.globalData.store.getters.userInfo) {
-					wxGetUserInfo().then((res) => {
-						if (!res) {
-							this.setData({
-								authVisible: true
-							});
-							return false;
-						} else {
-							wxLogin()
-								.then((res) => miniappLogin(res))
-								.then((res) => {
-									if (!res) {
-										uni.showModal({
-											title: '温馨提示',
-											content: '登录后才可进行更多操作，请登录',
-											cancelText: '暂不登录',
-											confirmText: '立即登录',
-											cancelColor: '#333333',
-											confirmColor: '#0659EE',
-											success: function(res) {
-												uni.hideLoading();
+      return true
+    },
 
-												if (res.confirm) {
-													uni.navigateTo({
-														url: '/pages/authorization/authorization'
-													});
-												} else if (res.cancel) {
-													//
-												}
-											}
-										});
-										return false;
-									}
+    getUserInfo(e) {
+      if (e.detail.errMsg == 'getUserInfo:fail auth deny') {
+        uni.hideLoading()
+        this.closeAuthPopup()
+        // console.log('用户拒绝授权');
+        return
+      }
 
-									return true;
-								});
-						}
-					});
-					return false;
-				}
+      login().then(() => {
+        wxGetUserInfo().then(() => {
+          this.onShowClone3389({})
+        })
+        this.closeAuthPopup()
+        const params = {
+          eventId: '00002'
+        }
+        setBuriedPoint(params)
+      })
+    },
 
-				return true;
-			},
+    // 关闭授权弹窗
+    closeAuthPopup() {
+      this.setData({
+        authVisible: false
+      })
+    },
 
-			getUserInfo: function(e) {
-				if (e.detail.errMsg == 'getUserInfo:fail auth deny') {
-					uni.hideLoading();
-					this.closeAuthPopup();
-					// console.log('用户拒绝授权');
-					return;
-				}
+    jumpByStaffCode(staffCode) {
+      queryProtocolInfo({
+        staffCode
+      }).then(res => {
+        if (!res.status) {
+          uni.showToast({
+            title: res.message,
+            icon: 'none',
+            mask: true
+          })
+        } else if (res.result) {
+          // 协议已存在，判断协议的状态，然后跳转页面
+          // 0-等待通过（申请中），1-申请成功（已合作），2-终止合作，3-申请失败
+          if (res.result.status == 1) {
+            app.globalData.query = {}
+            uni.navigateTo({
+              url: '/pagesPackage/newOrder/newOrder'
+            })
+          } else {
+            app.globalData.query = {}
+            uni.navigateTo({
+              url: '/pagesPackage/staffList/staffList'
+            })
+          }
+        } else {
+          app.globalData.putPreloadData(
+            'apply',
+            Promise.all([
+              getStaffInfoByCode({
+                request: JSON.stringify({
+                  staffCode
+                })
+              }),
+              getCustomerUserInfo()
+            ])
+          )
+          app.globalData.query = {}
+          uni.navigateTo({
+            url: `/pagesPackage/applyAgreement/applyAgreement?staffCode=${staffCode}&source=${this.source}`
+          })
+        }
+      })
+    },
 
-				login().then(() => {
-					wxGetUserInfo().then(() => {
-						this.onShowClone3389({});
-					});
-					this.closeAuthPopup();
-					let params = {
-						eventId: '00002'
-					};
-					setBuriedPoint(params);
-				});
-			},
-
-			// 关闭授权弹窗
-			closeAuthPopup: function() {
-				this.setData({
-					authVisible: false
-				});
-			},
-
-			jumpByStaffCode(staffCode) {
-				queryProtocolInfo({
-					staffCode: staffCode
-				}).then((res) => {
-					if (!res.status) {
-						uni.showToast({
-							title: res.message,
-							icon: 'none',
-							mask: true
-						});
-					} else if (res.result) {
-						// 协议已存在，判断协议的状态，然后跳转页面
-						// 0-等待通过（申请中），1-申请成功（已合作），2-终止合作，3-申请失败
-						if (res.result.status == 1) {
-							app.globalData.query = {};
-							uni.navigateTo({
-								url: '/pagesPackage/newOrder/newOrder'
-							});
-						} else {
-							app.globalData.query = {};
-							uni.navigateTo({
-								url: '/pagesPackage/staffList/staffList'
-							});
-						}
-					} else {
-						app.globalData.putPreloadData(
-							'apply',
-							Promise.all([
-								getStaffInfoByCode({
-									request: JSON.stringify({
-										staffCode: staffCode
-									})
-								}),
-								getCustomerUserInfo()
-							])
-						);
-						app.globalData.query = {};
-						uni.navigateTo({
-							url: `/pagesPackage/applyAgreement/applyAgreement?staffCode=${staffCode}&source=${this.source}`
-						});
-					}
-				});
-			},
-
-			touchmove() {
-				// console.log('占位：函数 touchmove 未声明');
-			}
-		}
-	};
+    touchmove() {
+      // console.log('占位：函数 touchmove 未声明');
+    }
+  }
+}
 </script>
 <style lang="scss" scoped>
-	.borderNone {
-		border: none !important;
-	}
+.borderNone {
+  border: none !important;
+}
 
-	.container {
-		position: relative;
-		padding-bottom: 140rpx;
-	}
+.container {
+  position: relative;
+  padding-bottom: 140rpx;
+}
 
-	.no-face-account {
-		color: #999999;
-		font-size: 30rpx;
-		line-height: 300rpx;
-		text-align: center;
-	}
+.no-face-account {
+  color: #999999;
+  font-size: 30rpx;
+  line-height: 300rpx;
+  text-align: center;
+}
 
-	.how-add-face-account {
-		color: #999;
-		font-size: 30rpx;
-		padding: 0 30rpx;
-	}
+.how-add-face-account {
+  color: #999;
+  font-size: 30rpx;
+  padding: 0 30rpx;
+}
 
-	.how-add-face-account .title {
-		color: #333333;
-		font-size: 34rpx;
-		margin-bottom: 40rpx;
-	}
+.how-add-face-account .title {
+  color: #333333;
+  font-size: 34rpx;
+  margin-bottom: 40rpx;
+}
 
-	.btnBox {
-		position: fixed;
-		bottom: 0;
-		left: 0;
-		width: 100%;
-		background: #fff;
-		padding: 24rpx 0 50rpx;
+.btnBox {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  background: #fff;
+  padding: 24rpx 0 50rpx;
 
-		.btn-list {
-			padding: 0 30rpx;
-			display: flex;
-			align-items: center;
-			justify-content: space-between;
+  .btn-list {
+    padding: 0 30rpx;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
 
-			.courier-btn {
-				width: 335rpx;
-				height: 80rpx;
-				font-size: 34rpx;
-				font-weight: 400;
-				color: #0659EE;
-				padding: 0;
-				margin: 0;
-				line-height: 74rpx;
-				border-radius: 8rpx;
-				border: 1rpx solid #0659EE;
-			}
+    .courier-btn {
+      width: 335rpx;
+      height: 80rpx;
+      font-size: 34rpx;
+      font-weight: 400;
+      color: #0659ee;
+      padding: 0;
+      margin: 0;
+      line-height: 74rpx;
+      border-radius: 8rpx;
+      border: 1rpx solid #0659ee;
+    }
 
-			.eface-btn {
-				width: 335rpx;
-				font-size: 34rpx;
-				height: 80rpx;
-				font-weight: 400;
-				color: #FFFFFF;
-				padding: 0;
-				margin: 0;
-				line-height: 74rpx;
-				border-radius: 8rpx;
-			}
-		}
+    .eface-btn {
+      width: 335rpx;
+      font-size: 34rpx;
+      height: 80rpx;
+      font-weight: 400;
+      color: #ffffff;
+      padding: 0;
+      margin: 0;
+      line-height: 74rpx;
+      border-radius: 8rpx;
+    }
+  }
+}
 
-	}
+.btn {
+  width: 650rpx;
+  border: none;
+  margin: 0 auto;
+  font-size: 32rpx;
+}
 
-	.btn {
-		width: 650rpx;
-		border: none;
-		margin: 0 auto;
-		font-size: 32rpx;
-	}
+.space-right-10 {
+  margin-right: 15px;
+}
 
-	.space-right-10 {
-		margin-right: 15px;
-	}
+.branch-account-list .deleteImage,
+.agreement-courier-list .deleteImage {
+  position: absolute;
+  right: 40rpx;
+  top: 30rpx;
+  width: 40rpx;
+  height: 44rpx;
+  z-index: 1;
+}
 
-	.branch-account-list .deleteImage,
-	.agreement-courier-list .deleteImage {
-		position: absolute;
-		right: 40rpx;
-		top: 30rpx;
-		width: 40rpx;
-		height: 44rpx;
-		z-index: 1;
-	}
+.agreement-courier-list .title,
+.branch-account-list .title {
+  color: #333333;
+  font-size: 28rpx;
+  padding: 20rpx 30rpx;
+  overflow: hidden;
+}
+.applyhiswrap {
+  overflow: hidden;
+  color: #333333;
+  font-size: 28rpx;
+  padding: 20rpx 30rpx;
+}
+.applyhistory {
+  float: right;
+}
 
-	.agreement-courier-list .title,
-	.branch-account-list .title {
-		color: #333333;
-		font-size: 28rpx;
-		padding: 20rpx 30rpx;
-		overflow: hidden;
-	}
+.listBox {
+  margin-bottom: 30rpx;
+  position: relative;
+  padding: 0 20rpx;
 
-	.applyhistory{
-		float: right;
-	}
+  .list {
+    border-radius: 16rpx;
+    position: relative;
+    background: #fff;
 
-	.listBox {
-		margin-bottom: 30rpx;
-		position: relative;
-		padding: 0 20rpx;
+    .account-bottom {
+      display: flex;
+      align-items: center;
+      padding: 20rpx 30rpx;
+      justify-content: space-between;
 
-		.list {
-			border-radius: 16rpx;
-			position: relative;
-			background: #fff;
+      .account-bottom-left {
+        font-size: 26rpx;
+        font-weight: 400;
+        color: #333333;
+      }
 
-			.account-bottom {
-				display: flex;
-				align-items: center;
-				padding: 20rpx 30rpx;
-				justify-content: space-between;
+      .account-bottom-right {
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
 
-				.account-bottom-left {
-					font-size: 26rpx;
-					font-weight: 400;
-					color: #333333;
-				}
+        .account-btn {
+          min-width: 160rpx;
+          font-size: 24rpx;
+          font-weight: 400;
+          color: #333333;
+          margin-left: 20rpx;
+          border-radius: 30rpx;
+          border: 1rpx solid #e5e5e5;
+        }
+      }
+    }
 
-				.account-bottom-right {
-					display: flex;
-					align-items: center;
-					justify-content: flex-end;
+    .account-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 20rpx 30rpx;
+      border-bottom: 1rpx solid rgba(0, 0, 0, 0.1);
 
-					.account-btn {
-						min-width: 160rpx;
-						font-size: 24rpx;
-						font-weight: 400;
-						color: #333333;
-						margin-left: 20rpx;
-						border-radius: 30rpx;
-						border: 1rpx solid #E5E5E5;
-					}
-				}
-			}
+      .account-header-left {
+        display: flex;
+        align-items: center;
+      }
 
-			.account-header {
-				display: flex;
-				align-items: center;
-				justify-content: space-between;
-				padding: 20rpx 30rpx;
-				border-bottom: 1rpx solid rgba(0, 0, 0, 0.1);
+      .account-header-right {
+        .auth-type-icon {
+          width: 52rpx;
+          height: 30rpx;
+          display: block;
+        }
+      }
 
-				.account-header-left {
-					display: flex;
-					align-items: center;
-				}
+      .account-header-box {
+        display: flex;
+        align-items: center;
+      }
 
-				.account-header-right {
-					.auth-type-icon {
-						width: 52rpx;
-						height: 30rpx;
-						display: block;
-					}
-				}
+      .account-type-icon {
+        width: 34rpx;
+        height: 34rpx;
+      }
 
-				.account-header-box {
-					display: flex;
-					align-items: center;
-				}
+      .account-type-text {
+        font-size: 26rpx;
+        font-weight: 400;
+        color: #333333;
+        padding-left: 8rpx;
+      }
+    }
 
-				.account-type-icon {
-					width: 34rpx;
-					height: 34rpx;
-				}
+    .account-content-info {
+      display: flex;
+      align-items: center;
+      padding: 20rpx 30rpx;
+      border-bottom: 1rpx solid rgba(0, 0, 0, 0.1);
 
-				.account-type-text {
-					font-size: 26rpx;
-					font-weight: 400;
-					color: #333333;
-					padding-left: 8rpx;
-				}
-			}
+      .account-icon {
+        width: 60rpx;
+        height: 60rpx;
+      }
 
-			.account-content-info {
-				display: flex;
-				align-items: center;
-				padding: 20rpx 30rpx;
-				border-bottom: 1rpx solid rgba(0, 0, 0, 0.1);
+      .account-content {
+        padding-left: 20rpx;
+        width: calc(100% - 80rpx);
 
-				.account-icon {
-					width: 60rpx;
-					height: 60rpx;
-				}
+        .account-company {
+          font-size: 28rpx;
+          font-weight: 500;
+          color: #333333;
+        }
+        .account-companyId {
+          font-size: 26rpx;
+          font-weight: 400;
+          color: #999999;
+        }
 
-				.account-content {
-					padding-left: 20rpx;
-					width: calc(100% - 80rpx);
+        .account-count {
+          font-size: 26rpx;
+          font-weight: 400;
+          color: #333333;
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+        }
 
-					.account-company {
-						font-size: 28rpx;
-						font-weight: 500;
-						color: #333333;
-					}
-					.account-companyId {
-							font-size: 26rpx;
-							font-weight: 400;
-							color: #999999;
-						}
+        .account-box {
+          display: flex;
+          align-items: center;
+        }
+        .account-detail {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+        }
+      }
+    }
+  }
+}
 
-						.account-count {
-							font-size: 26rpx;
-							font-weight: 400;
-							color: #333333;
-							display: flex;
-							flex-direction: column;
-							align-items: center;
-						}
+.shareAccountListBox {
+  margin-bottom: 30rpx;
+  position: relative;
+}
 
-						.account-box {
-							display: flex;
-							align-items: center;
-						}
-					.account-detail {
-						display: flex;
-						align-items: center;
-						justify-content: space-between;
+.operationBtn {
+  padding: 20rpx 0;
+  font-size: 32rpx;
+  margin-top: 20rpx;
+  border-top: 1rpx solid #e6e6e6;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
 
+.operationBtn view {
+  display: flex;
+  align-items: center;
+}
 
-					}
+.operationBtn image {
+  width: 21rpx;
+  height: 36rpx;
+  margin-left: 20rpx;
+}
 
-				}
+.operationBtn text {
+  color: #333;
+}
 
-			}
-		}
-	}
+.companyName text {
+  color: #333;
+}
 
-	.shareAccountListBox {
-		margin-bottom: 30rpx;
-		position: relative;
-	}
+.companyName image {
+  width: 50rpx;
+  height: 18rpx;
+  margin-right: 20rpx;
+}
 
+.popup {
+  background: rgba(0, 0, 0, 0) !important;
+}
 
-	.operationBtn {
-		padding: 20rpx 0;
-		font-size: 32rpx;
-		margin-top: 20rpx;
-		border-top: 1rpx solid #e6e6e6;
-		display: flex;
-		align-items: center;
-		justify-content: space-between;
-	}
+.PrinterTotol {
+  width: 90%;
+  margin: 10px auto;
+  background-color: #fff;
+  border-radius: 10px;
+}
 
-	.operationBtn view {
-		display: flex;
-		align-items: center;
-	}
+.PrinterTotol > text {
+  display: block;
+  border-bottom: 1px solid #d9d9d9;
+  padding: 15px 0;
+  text-align: center;
+  font-size: 15px;
+}
 
-	.operationBtn image {
-		width: 21rpx;
-		height: 36rpx;
-		margin-left: 20rpx;
-	}
+.PrinterTotol > text:active {
+  opacity: 0.7;
+}
 
-	.operationBtn text {
-		color: #333;
-	}
+.PrinterTotol > text:last-child {
+  border-bottom: 0px;
+}
 
-	.companyName text {
-		color: #333;
-	}
+.authPrinterTotol {
+  width: 100%;
+  /* margin: 0 auto 10px; */
+  background-color: #fff;
+  position: relative;
+  padding-top: 80rpx;
+  text-align: center;
+  overflow: hidden;
+}
 
-	.companyName image {
-		width: 50rpx;
-		height: 18rpx;
-		margin-right: 20rpx;
-	}
+.closePopup {
+  position: absolute;
+  right: 20rpx;
+  top: 20rpx;
+  font-size: 60rpx;
+  padding: 0 25rpx;
+  color: #ccc;
+}
 
-	.popup {
-		background: rgba(0, 0, 0, 0) !important;
-	}
+.authText {
+  font-size: 36rpx;
+  color: #333333;
+  margin: 30rpx 0;
+}
 
-	.PrinterTotol {
-		width: 90%;
-		margin: 10px auto;
-		background-color: #fff;
-		border-radius: 10px;
-	}
+.authWxLogin {
+  width: 630rpx;
+  height: 88rpx;
+  line-height: 88rpx;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 32rpx;
+  background: #00bd64;
+  color: #fff;
+  margin: 50rpx auto 80rpx;
+}
 
-	.PrinterTotol>text {
-		display: block;
-		border-bottom: 1px solid #d9d9d9;
-		padding: 15px 0;
-		text-align: center;
-		font-size: 15px;
-	}
+.wxIco {
+  width: 45rpx;
+  height: 45rpx;
+  margin-right: 20rpx;
+}
 
-	.PrinterTotol>text:active {
-		opacity: 0.7;
-	}
+.cooperation {
+  margin-left: 5rpx;
+  font-size: 20rpx;
 
-	.PrinterTotol>text:last-child {
-		border-bottom: 0px;
-	}
+  .teamwork {
+    background-color: rgba(82, 196, 26, 0.1);
+    padding: 5rpx;
+    border-radius: 14rpx 0 14rpx 0;
+    color: #52c41a;
+  }
 
-	.authPrinterTotol {
-		width: 100%;
-		/* margin: 0 auto 10px; */
-		background-color: #fff;
-		position: relative;
-		padding-top: 80rpx;
-		text-align: center;
-		overflow: hidden;
-	}
-
-	.closePopup {
-		position: absolute;
-		right: 20rpx;
-		top: 20rpx;
-		font-size: 60rpx;
-		padding: 0 25rpx;
-		color: #ccc;
-	}
-
-	.authText {
-		font-size: 36rpx;
-		color: #333333;
-		margin: 30rpx 0;
-	}
-
-	.authWxLogin {
-		width: 630rpx;
-		height: 88rpx;
-		line-height: 88rpx;
-		display: flex;
-		justify-content: center;
-		align-items: center;
-		font-size: 32rpx;
-		background: #00bd64;
-		color: #fff;
-		margin: 50rpx auto 80rpx;
-	}
-
-	.wxIco {
-		width: 45rpx;
-		height: 45rpx;
-		margin-right: 20rpx;
-	}
-
-	.cooperation {
-		margin-left: 5rpx;
-		font-size: 20rpx;
-
-		.teamwork {
-			background-color: rgba(82, 196, 26, 0.1);
-			padding: 5rpx;
-			border-radius: 14rpx 0 14rpx 0;
-			color: #52C41A;
-
-		}
-
-		.forbidden {
-			background-color: rgba(245, 36, 45, 0.1);
-			padding: 5rpx;
-			border-radius: 14rpx 0 14rpx 0;
-			color: #F5242D;
-		}
-	}
+  .forbidden {
+    background-color: rgba(245, 36, 45, 0.1);
+    padding: 5rpx;
+    border-radius: 14rpx 0 14rpx 0;
+    color: #f5242d;
+  }
+}
 </style>
