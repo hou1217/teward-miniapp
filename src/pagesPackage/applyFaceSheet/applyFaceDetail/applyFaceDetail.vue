@@ -220,8 +220,9 @@ export default {
   padding: 0 20rpx 110rpx;
   .classprocess {
     width: 100%;
-    padding: 46rpx 40rpx 80rpx;
+    padding: 46rpx 16rpx 80rpx;
     box-sizing: border-box;
+    overflow: hidden;
     .processline {
       position: relative;
       width: 626rpx;
