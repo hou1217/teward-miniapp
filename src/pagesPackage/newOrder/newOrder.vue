@@ -220,6 +220,8 @@
                     <view
                       v-if="
                         index === selectEface &&
+                          item &&
+                          item.segmentInfo &&
                           item.segmentInfo.serviceInfos &&
                           item.segmentInfo.serviceInfos.length > 0
                       "
@@ -367,6 +369,8 @@
                     <view
                       v-if="
                         index === selectCourier &&
+                          item &&
+                          item.segmentInfo &&
                           item.segmentInfo.serviceInfos &&
                           item.segmentInfo.serviceInfos.length > 0
                       "
@@ -467,14 +471,16 @@
               <text>详细地址：</text>
               <text
                 :class="
-                  !copyData.handle.address || copyData.handle.address.length < 4 || copyData.handle.address.length > 50
+                  !(copyData && copyData.handle && copyData.handle.address) ||
+                  (copyData.handle.address &&
+                    (copyData.handle.address.length < 4 || copyData.handle.address.length > 50))
                     ? 'errorcolor'
                     : ''
                 "
                 >{{
-                  !copyData.handle.address
+                  !(copyData && copyData.handle && copyData.handle.address)
                     ? '请输入详细地址'
-                    : copyData.handle.address.length < 4 || copyData.handle.address.length > 50
+                    : copyData.handle.address.length > 50 || 4 > copyData.handle.address.length
                     ? '详细地址必须在4-50个汉字之间'
                     : copyData.handle.address
                 }}</text
@@ -639,6 +645,7 @@ import regeneratorRuntime from '../../libs/regenerator'
 import { isBlank, isMobile, isMobileOrTel, validateAddress, parseAddAddress, changeTel } from '../../utils/util'
 import { BleUtil } from '../../service/blePrinter.js'
 import { userSettingTemplage } from '../../utils/data_manager'
+import { arrayBufferToBase64 } from '../../polyfill/base64Binary'
 
 const app = getApp()
 const helpUrl =
@@ -889,7 +896,7 @@ export default {
   onShow() {
     const pages = getCurrentPages()
     const currPage = pages[pages.length - 1]
-    if (currPage.data.receive == undefined || currPage.data.receive == '') {
+    if (!(currPage && currPage.data && currPage.data.receive)) {
     } else {
       // console.log(this.receive)
       this.receive = currPage.data.receive
@@ -1002,7 +1009,7 @@ export default {
       // console.log("收件人===>>",this.receive)
       // 如果选了密钥签收增值服务，则进行收件人手机号校验
       if (selectedService.includes(26)) {
-        if (this.receive && this.receive.length > 0) {
+        if (this.receive && Array.isArray(this.receive) && this.receive.length > 0) {
           for (let i = 0; i < this.receive.length; i++) {
             if (!this.regMobile(this.receive[i].phone)) {
               uni.showToast({
@@ -1959,6 +1966,7 @@ export default {
           if (
             app.globalData.store.getters.userLastPrinter.flag != 0 &&
             res.result.realNameList &&
+            Array.isArray(res.result.realNameList) &&
             res.result.realNameList.length > 0
           ) {
             console.log('进入realNameList')
@@ -1999,7 +2007,7 @@ export default {
             return
           } // 蓝牙打印
 
-          let printSuccess = 0 // 获取用户当前操作系统
+          // let printSuccess = 0 // 获取用户当前操作系统
 
           const userSystem = app.globalData.userSystem
           let isIOS = false
@@ -2010,7 +2018,7 @@ export default {
 
           const andriodList = []
 
-          if (printResult != undefined) {
+          if (printResult !== undefined && printResult !== '' && printResult !== null) {
             const printList =
               printResult.printEntityList && Array.isArray(printResult.printEntityList)
                 ? printResult.printEntityList
@@ -2139,11 +2147,11 @@ export default {
                 try {
                   if (time) {
                     await ble.print(order, isIOS)
-                    printSuccess++
+                    // printSuccess++
                   } else {
                     setTimeout(async () => {
                       await ble.print(order, isIOS)
-                      printSuccess++
+                      // printSuccess++
                     }, time)
                   }
                 } catch (e) {
@@ -2155,13 +2163,13 @@ export default {
                     const ble = new BleUtil()
                     // andriodList.push(order);
                     await ble.print([order], isIOS)
-                    printSuccess++
+                    // printSuccess++
                   } else {
                     setTimeout(async () => {
                       const ble = new BleUtil()
                       // andriodList.push(order);
                       await ble.print([order], isIOS)
-                      printSuccess++
+                      // printSuccess++
                     }, time)
                   }
                 } catch (e) {
@@ -2188,7 +2196,7 @@ export default {
 
           let msg = '打印失败'
           const errList = printResult.errorList && Array.isArray(printResult.errorList) ? printResult.errorList : []
-          const errorCount = errList.length
+          const errorCount = errList && Array.isArray(errList) ? errList.length : []
           let errMsg = '' // 判断是否连接云打印
 
           if (printResult.successOrdersNum > 0 && app.globalData.store.getters.userLastPrinter.flag == 0) {
@@ -2225,10 +2233,11 @@ export default {
               }
             }
 
-            printSuccess = Number(orderIds.length) - Number(errorCount)
-            msg = `打印成功${printResult.successOrdersNum}条，失败${printResult.failOrdersNum}条${
-              errMsg.length > 0 ? `\n原因:${errMsg}` : ''
-            }`
+            // printSuccess = Number(orderIds.length) - Number(errorCount)
+            if (errMsg) {
+              errMsg = `\n原因:${errMsg}`
+            }
+            msg = `打印成功${printResult.successOrdersNum}条，失败${printResult.failOrdersNum}条${errMsg}`
           }
 
           if (errorCount > 0) {
@@ -2654,7 +2663,7 @@ export default {
       const title = this.hobbyText
 
       if (title === '直接打印') {
-        if (!this.efaceList || (this.efaceList && this.efaceList.length === 0)) {
+        if (!this.efaceList || (this.efaceList && Array.isArray(this.efaceList) && this.efaceList.length === 0)) {
           uni.showModal({
             title: '提示',
             content: '您还没有可以使用的中通快递电子面单账号，请先设置电子面单账号',

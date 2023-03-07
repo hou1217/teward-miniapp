@@ -10,9 +10,10 @@ module.exports = {
   rules: {
     'prettier/prettier': ['warn'],
     'no-console': 'off',
-    'vue/no-template-shadow':'off',
+    'vue/no-template-shadow': 'off',
     'no-nested-ternary': 0,
-    camelcase: "off",
+    camelcase: 'off',
+    'no-else-return': 2 // 如果if语句里面有return,后面不能跟else语句
   },
   // parser: "vue-eslint-parser",
   parserOptions: {
@@ -20,6 +21,7 @@ module.exports = {
     ecmaVersion: 6 // 支持 ES6 语法
   },
   globals: {
-    uni: true
+    uni: true,
+    getApp: true
   }
 }
