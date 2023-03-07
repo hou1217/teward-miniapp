@@ -1,18 +1,16 @@
-import regeneratorRuntime from '../libs/regenerator'
 import { dto } from '@/utils/userDto.js'
-import { systemExpresses } from '../service/data'
 
 const { zcat } = require('./zcat.uni.min.js')
 
 const CONTENT_TYPE = 'application/x-www-form-urlencoded; charset=UTF-8'
 
-export const ENV = 'pro'
+export const ENV = 'pre'
 
 export const baseUrl = {
   dev: 'https://kdgjxcx.gw-dev.ztosys.com',
   // test: 'https://kdgj2.test.ztosys.com',
-  // test: 'https://kdgjxcx.gw-test.ztosys.com',
-  test: 'https://kdgjfat.zt-express.com',
+  test: 'https://kdgjxcx.gw-test.ztosys.com',
+  // test: 'https://kdgjfat.zt-express.com',
   // test2: 'https://kdgjxcx.gw-test.ztosys.com',
   test2: 'https://kdgjfat.zt-express.com',
   pro: 'https://yddapp.zto.com',
@@ -96,6 +94,51 @@ export const pddUrlDecrypt = {
   mock: 'https://kdgjpdd.zt-express.com',
   pre: 'https://kdgjpdd.zt-express.com'
 }[ENV] // 年度账单H5域名
+
+export const ZFSPARAMS = {
+  pro: {
+    Appid: 'ztZRRCgPS_XuCOjRFVv5D6zA',
+    SDAppid: 'zt5KKDQDIuWUyBDHxk1J2MbQ',
+    HostName: 'https://fs.zto.com',
+    printEnv: 'prod',
+    isvCode: 'sjfwpt20220117085743742770'
+  },
+  pre: {
+    Appid: 'ztZRRCgPS_XuCOjRFVv5D6zA',
+    SDAppid: 'zt5KKDQDIuWUyBDHxk1J2MbQ',
+    HostName: 'https://fs.zto.com',
+    printEnv: 'prod',
+    isvCode: 'sjfwpt20220117085743742770'
+  },
+  test: {
+    Appid: 'DFS1432154593317392385',
+    SDAppid: 'DFS1402447223386099713',
+    HostName: 'https://fs.test.ztosys.com',
+    printEnv: 'test',
+    isvCode: 'sjfwpt20220117085817975816'
+  },
+  test2: {
+    Appid: 'DFS1432154593317392385',
+    SDAppid: 'DFS1402447223386099713',
+    HostName: 'https://fs.test.ztosys.com',
+    printEnv: 'test',
+    isvCode: 'sjfwpt20220117085817975816'
+  },
+  dev: {
+    Appid: 'DFS1432154593317392385',
+    SDAppid: 'DFS1402447223386099713',
+    HostName: 'https://fs.test.ztosys.com',
+    printEnv: 'test',
+    isvCode: 'sjfwpt20220117085817975816'
+  },
+  mock: {
+    Appid: 'DFS1432154593317392385',
+    SDAppid: 'DFS1402447223386099713',
+    HostName: 'https://fs.test.ztosys.com',
+    printEnv: 'test',
+    isvCode: 'sjfwpt20220117085817975816'
+  }
+}[ENV]
 export const getShopLink = (platform, userid) => {
   const link = `${bsUrl}/authForMini?platform=${platform}&user=${userid}&token=${dto.getUserDto.xToken}`
   return link
@@ -1938,4 +1981,16 @@ export const getGraphicCodeApi = params => {
 // 电子面单列表
 export const queryElectronicMiniAndAppApi = params => {
   return invokeAuthenticate(`${baseUrl}/queryElectronicMiniAndApp`, { data: params }, '1')
+}
+
+export const getUploadTokenApi = params => {
+  return invokeAuthenticate(`${baseUrl}/getUploadToken`, { data: params }, '1')
+}
+
+export const parseQualification = params => {
+  return invokeAuthenticate(`${baseUrl}/parseQualification`, { data: params }, '1')
+}
+
+export const newRealNameCust = params => {
+  return invokeAuthenticate(`${baseUrl}/newRealName`, { data: params }, '1')
 }

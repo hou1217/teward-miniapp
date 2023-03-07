@@ -1,6 +1,6 @@
 <template>
-  <view class="z-zto-form" :style="{backgroundColor: backgroundColor}">
-	  <slot></slot>
+  <view class="z-zto-form" :style="{ backgroundColor: backgroundColor }">
+    <slot></slot>
   </view>
 </template>
 
@@ -14,24 +14,17 @@ export default {
     }
   },
   data() {
-    return {
-      
-    }
+    return {}
   },
-  watch: {
-    
-  },
-  created() {
-    
-  },
-  methods: {
-    
-  }
+  watch: {},
+  created() {},
+  methods: {}
 }
 </script>
 <style lang="scss" scoped>
-	.z-zto-form {
-		margin: 20rpx;
-		border-radius: 24rpx;
-	}
+.z-zto-form {
+  position: relative;
+  //margin: 20rpx;
+  //border-radius: 24rpx;
+}
 </style>

@@ -550,6 +550,46 @@ const parseScene = function(querystring) {
   return ret
 }
 
+const UUID = data => {
+  return `${Date.now().toString(10)}${Math.random()
+    .toString(10)
+    .substr(2, 5)}`
+}
+
+const picRandomName = count => {
+  const str = 'a,b,c,d,e,f,g,h,i,j,k,l,m,n,o,p,q,r,s,t,u,v,w,x,y,z,0,1,2,3,4,5,6,7,8,9'
+  const arr = str.split(',')
+  let rand = ''
+  for (let i = 0; i < count; i++) {
+    rand += arr[Math.floor(Math.random() * 36)]
+  }
+  return rand
+}
+
+// 营业执照-社会统一信用代码 正则
+const icertificateNum = str => {
+  if (!str) {
+    return false
+  }
+  const reg = /^[0-9A-HJ-NPQRTUWXY]{2}\d{6}[0-9A-HJ-NPQRTUWXY]{10}$/
+  if (reg.test(str)) {
+    return true
+  }
+  return false
+}
+
+// 身份证号 正则
+const idCardValide = idCard => {
+  if (!idCard) {
+    return false
+  }
+  const idVa = /^[1-9][0-9]{5}(19|20)[0-9]{2}((01|03|05|07|08|10|12)(0[1-9]|[1-2][0-9]|3[0-1])|(04|06|09|11)(0[1-9]|[1-2][0-9]|30)|02(0[1-9]|[1-2][0-9]))[0-9]{3}([0-9]|x|X)$/
+  if (idVa.test(idCard)) {
+    return true
+  }
+  return false
+}
+
 module.exports = {
   formatTime,
   formatDate,
@@ -585,5 +625,9 @@ module.exports = {
   copyInfo,
   concatAddress,
   parseScene,
-  h5Count
+  h5Count,
+  UUID,
+  picRandomName,
+  icertificateNum,
+  idCardValide
 }
