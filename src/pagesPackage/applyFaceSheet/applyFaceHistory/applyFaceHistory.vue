@@ -72,6 +72,7 @@ export default {
   },
   methods: {
     async queryApplyFaceListFn() {
+      uni.showLoading()
       const { status, result, message } = await queryApplyFaceList({
         current: this.current,
         pageSize: this.pageSize
@@ -89,6 +90,7 @@ export default {
           icon: 'none'
         })
       }
+      uni.hideLoading()
     },
     onGoDetail(item) {
       uni.navigateTo({
