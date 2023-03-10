@@ -320,6 +320,9 @@ export default {
    */
   onUnload: function () { },
   methods: {
+    touchmove(e) {
+
+    },
     detailScroll(e) {
     },
     moveStart(e) {
