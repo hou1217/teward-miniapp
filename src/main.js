@@ -1,34 +1,36 @@
-import App from './App';
-import Vue from 'vue';
+import Vue, { createSSRApp } from 'vue'
+import dayjs from 'dayjs'
+import App from './App'
 import * as urls from '@/config/routerPath'
 // Api函数polyfill（目前为实验版本，如不需要，可删除！）';
-import Polyfill from './polyfill/polyfill';
-Polyfill.init();
-import store from './store/store.js';
+import Polyfill from './polyfill/polyfill'
+import store from './store/store.js'
 // 全局mixins，用于实现setData等功能，请勿删除！';
-import Mixin from './polyfill/mixins';
-import dayjs from 'dayjs'
+import Mixin from './polyfill/mixins'
 import { ENV } from './utils/service'
 import { formatName } from './utils/menu'
 import AES from '@/js_sdk/ar-aes/ar-aes.js'
 import '@/static/iconfont/iconfont.css'
+// #endif
+
+// #ifdef VUE3
+
+Polyfill.init()
 
 Vue.prototype.AES = AES.AES
 Vue.prototype.$store = store
 Vue.prototype.$urls = urls
-const { ZCatUni, zcat } = require("./utils/zcat.uni.min.js")
+const { ZCatUni, zcat } = require('./utils/zcat.uni.min.js')
+
 const REPORT_TO_TEST = true // 汇报到zcat测试环境, 只有在zcat生产环境没有的新功能时才是true
 /** 初始化zcat */
-console.log(ENV)
+console.log(ENV, '当前环境')
 Vue.use(ZCatUni, {
   appKey: REPORT_TO_TEST || ENV === 'pro' ? 'exsteward' : 'exsteward-test',
-  vue: Vue,
-  isProd: !REPORT_TO_TEST || ENV === 'pro' ? true : false,
+  isProd: !!(!REPORT_TO_TEST || ENV === 'pro'),
   beforeReport(task, next) {
-    const { url, reportType, appKey, api, uid, extra } = task;
+    const { url, reportType, appKey, api, uid, extra } = task
     if (reportType === 'pv') {
-      console.log('beforeReport===============', task)
-      console.log('formatName', formatName(url))
       // 用户可以自行通过url判断该页面属于哪个菜单
       next({
         ...task,
@@ -44,19 +46,19 @@ Vue.use(ZCatUni, {
              * a: { b: '2'}
              * 多层级的数据或者值为非string类型恐无法使用metabase进行查询！
              * */
-          },
+          }
         })
-      });
+      })
     } else {
-      next(task);
+      next(task)
     }
   }
 })
 Vue.prototype.$zcat = zcat
 
 // #ifndef VUE3
-Vue.mixin(Mixin);
-Vue.config.productionTip = false;
+Vue.mixin(Mixin)
+Vue.config.productionTip = false
 Vue.filter('dateFormatter', (date, format = 'YYYY-MM-DD') => {
   let result = ''
   // if (dayjs(date).format('YYYY-MM-DD') === dayjs(new Date()).format('YYYY-MM-DD')) {
@@ -67,20 +69,16 @@ Vue.filter('dateFormatter', (date, format = 'YYYY-MM-DD') => {
   }
   return result
 })
-App.mpType = 'app';
+App.mpType = 'app'
 const app = new Vue({
   ...App
-});
-app.$mount();
-// #endif
-
-// #ifdef VUE3
-import { createSSRApp } from 'vue';
+})
+app.$mount()
 export function createApp() {
-  const app = createSSRApp(App);
-  app.mixin(Mixin);
+  const app = createSSRApp(App)
+  app.mixin(Mixin)
   return {
     app
-  };
+  }
 }
 // #endif

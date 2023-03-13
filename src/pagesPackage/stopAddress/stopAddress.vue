@@ -1,100 +1,97 @@
 <template>
   <view class="stop-page">
     <view class="tab-zone">
-      <view class="tab"
-            @tap.native.stop="onTab(1)">
+      <view class="tab" @tap.native.stop="onTab(1)">
         <text :class="navSelected === 1 ? 'active' : ''">停发区域列表</text>
         <view :class="navSelected === 1 ? 'line active' : 'line'"></view>
       </view>
-      <view class="tab"
-            @tap.native.stop="onTab(2)">
+      <view class="tab" @tap.native.stop="onTab(2)">
         <text :class="navSelected === 2 ? 'active' : ''">地址可达性查询</text>
-        <view class="line"
-              :class="navSelected === 2 ? 'line active' : 'line'"></view>
+        <view class="line" :class="navSelected === 2 ? 'line active' : 'line'"></view>
       </view>
     </view>
-    <view class="zto-stop-address"
-          v-if="navSelected === 1">
+    <view v-if="navSelected === 1" class="zto-stop-address">
       <cus-stop-address></cus-stop-address>
     </view>
-    <view class="stop-address"
-          v-if="navSelected === 2">
-
+    <view v-if="navSelected === 2" class="stop-address">
       <view class="info">
         <text class="lable">快递公司</text>
         <view class="info-right">
-          <picker @change="bindPickerChange"
-                  class="companyPicker"
-                  range-key="expressName"
-                  :value="companyIndex"
-                  :range="companyList">
+          <picker
+            class="companyPicker"
+            range-key="expressName"
+            :value="companyIndex"
+            :range="companyList"
+            @change="bindPickerChange"
+          >
             <view class="right-content">
-              <view class="picker"
-                    :class="stopForm.expressName ? '' : 'placeholder32'">{{ stopForm.expressName ? stopForm.expressName : '请选择快递公司' }}</view>
-              <image class="right-icon"
-                     src="/pagesPackage/static/image/icn_dropdown.png"></image>
+              <view class="picker" :class="stopForm.expressName ? '' : 'placeholder32'">{{
+                stopForm.expressName ? stopForm.expressName : '请选择快递公司'
+              }}</view>
+              <image class="right-icon" src="/pagesPackage/static/image/icn_dropdown.png"></image>
             </view>
           </picker>
         </view>
       </view>
       <view class="address-detail">
-        <textarea class="address-input"
-                  placeholder="请输入或粘贴地址信息，必须包含省市区和详细地址，多个地址用；或换行隔开（单次最多查询20条）"
-                  v-model="stopForm.address"
-                  maxlength="-1"
-                  placeholder-class="placeholder32"
-                  type="text"
-                  style="height: 320rpx !important;" />
-        <image v-if="stopForm.address"
-               src="/pagesPackage/static/image/stopAddress/clear.png"
-               class="clear-address"
-               @tap="clearAddress"></image>
+        <textarea
+          v-model="stopForm.address"
+          class="address-input"
+          placeholder="请输入或粘贴地址信息，必须包含省市区和详细地址，多个地址用；或换行隔开（单次最多查询20条）"
+          maxlength="-1"
+          placeholder-class="placeholder32"
+          type="text"
+          style="height: 320rpx !important;"
+        />
+        <image
+          v-if="stopForm.address"
+          src="/pagesPackage/static/image/stopAddress/clear.png"
+          class="clear-address"
+          @tap="clearAddress"
+        ></image>
         <view class="func-list">
-          <view class="func-column"
-                @tap="getRegionData">
-            <image class="func-image"
-                   src="/pagesPackage/static/image/stopAddress/address.png"></image>
+          <view class="func-column" @tap="getRegionData">
+            <image class="func-image" src="/pagesPackage/static/image/stopAddress/address.png"></image>
             <view class="func-text">选地址</view>
           </view>
           <view class="lineY"></view>
-          <view class="func-column"
-                @tap="photoUpload">
-            <image class="func-image"
-                   src="/pagesPackage/static/image/stopAddress/tupian.png"></image>
+          <view class="func-column" @tap="photoUpload">
+            <image class="func-image" src="/pagesPackage/static/image/stopAddress/tupian.png"></image>
             <view class="func-text">图片识别</view>
           </view>
           <view class="lineY"></view>
-          <view class="func-column"
-                @tap="showVideo">
-            <image class="func-image"
-                   src="/pagesPackage/static/image/stopAddress/yuyin.png"></image>
+          <view class="func-column" @tap="showVideo">
+            <image class="func-image" src="/pagesPackage/static/image/stopAddress/yuyin.png"></image>
             <view class="func-text">语音识别</view>
           </view>
         </view>
       </view>
-      <view class="search-btn-area"><button type="primary"
-                class="search-btn"
-                @tap="searchSop">查询</button></view>
-      <view class="search-result"
-            v-if="showResult">
+      <view class="search-btn-area"><button type="primary" class="search-btn" @tap="searchSop">查询</button></view>
+      <view v-if="showResult" class="search-result">
         <view class="search-result-title">查询结果</view>
         <view class="search-result-list">
-          <view class="search-result-list-column"
-                v-for="(item, index) in resultList"
-                :key="index">
+          <view v-for="(item, index) in resultList" :key="index" class="search-result-list-column">
             <view class="search-result-list-column-header">
-              <view class="search-result-status"
-                    :class="item.arriveFlag === 1 ? 'arrive' : ''">
-                {{ item.arriveFlag === 0 ? '查询失败' : item.arriveFlag === 1 ? '可达' : item.arriveFlag === 2 ? '不可达' : '' }}
+              <view class="search-result-status" :class="item.arriveFlag === 1 ? 'arrive' : ''">
+                {{
+                  item.arriveFlag === 0
+                    ? '查询失败'
+                    : item.arriveFlag === 1
+                    ? '可达'
+                    : item.arriveFlag === 2
+                    ? '不可达'
+                    : ''
+                }}
               </view>
               <view class="search-result-pro">{{ item.province }}{{ item.city }}{{ item.county }}</view>
-              <image class="copy-image"
-                     @tap="copyPro(item)"
-                     src="/pagesPackage/static/image/stopAddress/copy.png"></image>
+              <image
+                class="copy-image"
+                src="/pagesPackage/static/image/stopAddress/copy.png"
+                @tap="copyPro(item)"
+              ></image>
             </view>
             <view class="search-result-address">详细地址：{{ item.detailAddress }}</view>
-            <view class="search-result-reason"
-                  v-if="item.reason">
+            <view v-if="item.reason" class="search-result-reason">
               原因：
               <text>{{ item.reason }}</text>
             </view>
@@ -118,22 +115,20 @@
 				<view class="all-info-right" @tap="goZtoStop">立即查看</view>
 			</view> -->
       <!-- 省-市-区选择弹框 -->
-      <region ref="regionRef"
-              :region-txt="regionText"
-              @confirmDate="confirmRegion"
-              @cancel="cancelRegion"></region>
+      <region ref="regionRef" :region-txt="regionText" @confirmDate="confirmRegion" @cancel="cancelRegion"></region>
       <!-- 打印确认弹框 -->
-      <van-popup borderStyle="border-radius: 22rpx 22rpx 0 0"
-                 :show="videoShow"
-                 position="bottom"
-                 @close="closeVideoShow"
-                 @touchmove.native.stop.prevent="catchtouchmove"
-                 custom-class="explain-popup-root">
+      <van-popup
+        borderStyle="border-radius: 22rpx 22rpx 0 0"
+        :show="videoShow"
+        position="bottom"
+        custom-class="explain-popup-root"
+        @close="closeVideoShow"
+        @touchmove.native.stop.prevent="catchtouchmove"
+      >
         <view class="video-pop">
           <view class="title">语音识别</view>
           <view class="content-wrap">
-            <view v-if="step === 1"
-                  class="say-wrap">
+            <view v-if="step === 1" class="say-wrap">
               <view class="icon-wrap">
                 <view class="progress-wrap">
                   <view class="icon-address-lines"></view>
@@ -142,8 +137,7 @@
               <view class="text">请依次说出姓名、手机号、省市区详细地址信息</view>
               <view class="text text2">单条语音最长支持60s</view>
             </view>
-            <view v-if="step === 2"
-                  class="say-wrap">
+            <view v-if="step === 2" class="say-wrap">
               <view class="icon-wrap">
                 <view class="progress-wrap">
                   <view class="progress"></view>
@@ -153,8 +147,7 @@
               <view class="text">请依次说出姓名、手机号、省市区详细地址信息</view>
               <view class="text text2">单条语音最长支持60s</view>
             </view>
-            <view v-if="step === 3"
-                  class="analysising-wrap">
+            <view v-if="step === 3" class="analysising-wrap">
               <view class="icon-wrap">
                 <view class="progress-wrap">
                   <view class="progress"></view>
@@ -163,15 +156,13 @@
               </view>
               <view class="text">正在解析中</view>
             </view>
-            <view v-if="step === 4"
-                  class="success-wrap">
+            <view v-if="step === 4" class="success-wrap">
               <view class="icon-wrap">
                 <view class="icon-success"></view>
               </view>
               <view class="text">解析成功</view>
             </view>
-            <view v-if="step === 5"
-                  class="error-wrap">
+            <view v-if="step === 5" class="error-wrap">
               <view class="icon-wrap">
                 <view class="icon-error"></view>
               </view>
@@ -184,36 +175,30 @@
 					<view class="tips1">请依此说出省、市、区和详细地址信息</view>
 					<view class="tips2">单条语音最长支持60s</view> -->
           <view class="bottom">
-            <button type="primary"
-                    class="bottom-btn"
-                    v-if="step === 1"
-                    @tap="touchVoiceStart">开始说</button>
-            <button type="primary"
-                    class="bottom-btn"
-                    v-if="step === 2"
-                    @tap="touchVoiceEnd">说完了</button>
-            <button type="primary"
-                    class="bottom-btn"
-                    v-if="step === 5"
-                    @tap="touchVoiceStart">重新说</button>
+            <button v-if="step === 1" type="primary" class="bottom-btn" @tap="touchVoiceStart">开始说</button>
+            <button v-if="step === 2" type="primary" class="bottom-btn" @tap="touchVoiceEnd">说完了</button>
+            <button v-if="step === 5" type="primary" class="bottom-btn" @tap="touchVoiceStart">重新说</button>
           </view>
         </view>
       </van-popup>
     </view>
   </view>
-
 </template>
 
 <script>
-import vanPopup from '../../components/popup/index';
-import region from '../../components/region/region';
-import { list } from '../../service/data.js';
-import { canArriveMini } from '../../utils/service';
+import vanPopup from '../../components/popup/index'
+import region from '../../components/region/region'
+import { list } from '../../service/data.js'
+import { canArriveMini } from '../../utils/service'
 import cusStopAddress from './cusStopAddress'
-const app = getApp();
-const plugin = requirePlugin('WechatSI');
-const manager = plugin.getRecordRecognitionManager();
-const utils = require('../../utils/util');
+
+const app = getApp()
+// #ifdef MP-WEIXIN
+const plugin = requirePlugin('WechatSI')
+const manager = plugin.getRecordRecognitionManager()
+// #endif
+const utils = require('../../utils/util')
+
 export default {
   components: {
     vanPopup,
@@ -238,21 +223,21 @@ export default {
       videoShow: false,
       timer: null,
       time: 0
-    };
+    }
   },
   /**
    * 生命周期函数--监听页面加载
    */
 
-  onLoad: function (options) {
-    this.initRecord();
+  onLoad(options) {
+    this.initRecord()
   },
-  onShow: function () {
-    let pages = getCurrentPages();
-    let currPage = pages[pages.length - 1];
+  onShow() {
+    const pages = getCurrentPages()
+    const currPage = pages[pages.length - 1]
     if (currPage.data.stopForm.address == undefined || currPage.data.stopForm.address == '') {
     } else {
-      this.stopForm.address = currPage.data.stopForm.address;
+      this.stopForm.address = currPage.data.stopForm.address
     }
   },
   methods: {
@@ -269,11 +254,11 @@ export default {
       }
     },
     clearAddress() {
-      this.stopForm.address = '';
+      this.stopForm.address = ''
     },
     showVideo() {
       utils.reportEvent('address_can_receive_select_video', {})
-      const that = this;
+      const that = this
       uni.getSetting({
         success(res) {
           console.log('getSetting', res)
@@ -282,10 +267,10 @@ export default {
               scope: 'scope.record',
               success() {
                 console.log('authorize,success')
-                that.videoShow = true;
-                clearInterval(that.timer);
-                that.step = 1;
-                that.time = 0;
+                that.videoShow = true
+                clearInterval(that.timer)
+                that.step = 1
+                that.time = 0
               },
               fail(err) {
                 console.log('fail,openSetting', err)
@@ -296,53 +281,54 @@ export default {
                   confirmText: '允许',
                   cancelColor: '#333333',
                   confirmColor: '#0659EE',
-                  success: function (res) {
+                  success(res) {
                     if (res.confirm) {
                       uni.openSetting({
                         success(res) {
-                          console.log(res.authSetting);
+                          console.log(res.authSetting)
                           if (res.authSetting['scope.record']) {
-                            res.authSetting['scope.record'] = true;
-                            that.videoShow = true;
-                            clearInterval(that.timer);
-                            that.step = 1;
-                            that.time = 0;
+                            res.authSetting['scope.record'] = true
+                            that.videoShow = true
+                            clearInterval(that.timer)
+                            that.step = 1
+                            that.time = 0
                           }
                         }
-                      });
+                      })
                     } else if (res.cancel) {
                       //
                     }
                   }
-                });
+                })
               }
-            });
+            })
           } else {
-            that.videoShow = true;
-            clearInterval(that.timer);
-            that.step = 1;
-            that.time = 0;
+            that.videoShow = true
+            clearInterval(that.timer)
+            that.step = 1
+            that.time = 0
           }
         }
-      });
+      })
     },
     closeVideoShow() {
-      this.videoShow = false;
+      this.videoShow = false
     },
     // 阻止滑动
-    catchtouchmove: function () {
-      return;
-    },
+    catchtouchmove() {},
     copyPro(item) {
-      const value = `快递公司：${item.expressName}\n省市区：${item.province}${item.city}${item.county}\n详细地址：${item.detailAddress}\n可达情况：${item.arriveFlag === 0 ? '查询失败' : item.arriveFlag === 1 ? '可达' : item.arriveFlag === 2 ? '不可达' : ''
-        }\n原因：${item.reason ? item.reason : ''}`;
-      utils.copyValue(value);
-      console.log('占位：函数 copyValue 未声明');
+      const value = `快递公司：${item.expressName}\n省市区：${item.province}${item.city}${item.county}\n详细地址：${
+        item.detailAddress
+      }\n可达情况：${
+        item.arriveFlag === 0 ? '查询失败' : item.arriveFlag === 1 ? '可达' : item.arriveFlag === 2 ? '不可达' : ''
+      }\n原因：${item.reason ? item.reason : ''}`
+      utils.copyValue(value)
+      console.log('占位：函数 copyValue 未声明')
     },
     dealWidthBillCodes(billCodes) {
-      if (!billCodes.trim().length) return [];
-      const reg = /[;；\n]/g;
-      return billCodes.split(reg).filter(item => item !== '');
+      if (!billCodes.trim().length) return []
+      const reg = /[;；\n]/g
+      return billCodes.split(reg).filter(item => item !== '')
     },
     async searchSop() {
       if (!this.stopForm.expressNo) {
@@ -350,30 +336,30 @@ export default {
           title: '请选择快递公司',
           icon: 'none',
           duration: 2000
-        });
-        return;
+        })
+        return
       }
       if (!this.stopForm.address) {
         uni.showToast({
           title: '请输入地址信息',
           icon: 'none',
           duration: 2000
-        });
-        return;
+        })
+        return
       }
       utils.reportEvent('address_can_receive_search', {})
       const params = {
         expressCode: this.stopForm.expressNo,
         expressName: this.stopForm.expressName,
         multiLineAddress: JSON.stringify(this.dealWidthBillCodes(this.stopForm.address))
-      };
+      }
       uni.showLoading({
         title: '加载中...',
         mask: true
-      });
-      const res = await canArriveMini(params);
-      uni.hideLoading();
-      console.log(res);
+      })
+      const res = await canArriveMini(params)
+      uni.hideLoading()
+      console.log(res)
       if (res.status) {
         if (res.message !== '成功' && res.message !== '请求成功') {
           uni.showToast({
@@ -381,101 +367,101 @@ export default {
             mask: true,
             icon: 'none',
             duration: 2000
-          });
+          })
         } else {
           uni.showToast({
             title: '查询成功',
             mask: true,
             icon: 'none',
             duration: 2000
-          });
+          })
         }
 
-        this.showResult = true;
-        this.resultList = res.result;
+        this.showResult = true
+        this.resultList = res.result
       } else {
         uni.showToast({
           title: res.message,
           mask: true,
           icon: 'none',
           duration: 2500
-        });
+        })
       }
     },
     goZtoStop() {
       uni.navigateTo({
         url: `/pagesPackage/stopAddress/cusStopAddress`
-      });
+      })
     },
     /**
      * 语音解析
      */
-    touchVoiceStart: function () {
+    touchVoiceStart() {
       manager.start({
         duration: 60000,
         lang: 'zh_CN'
-      });
+      })
       this.timer = setInterval(() => {
-        this.time++;
+        this.time++
         if (this.time === 60) {
-          clearInterval(this.timer);
-          this.time = 0;
-          this.step = 3;
-          manager.stop();
+          clearInterval(this.timer)
+          this.time = 0
+          this.step = 3
+          manager.stop()
         }
-      }, 1000);
+      }, 1000)
 
-      this.step = 2;
+      this.step = 2
     },
-    touchVoiceEnd: function () {
-      clearInterval(this.timer);
-      this.step = 3;
-      manager.stop();
+    touchVoiceEnd() {
+      clearInterval(this.timer)
+      this.step = 3
+      manager.stop()
     },
     /**
      * 初始化语音识别回调
      * 绑定语音播放开始事件
      */
 
-    initRecord: function () {
-      manager.onStart = function (res) {
-        console.log('onStart', res);
-      };
-      //有新的识别内容返回，则会调用此事件
+    initRecord() {
+      manager.onStart = function(res) {
+        console.log('onStart', res)
+      }
+      // 有新的识别内容返回，则会调用此事件
       manager.onRecognize = res => {
-        console.log('onRecognize', res);
-      };
+        console.log('onRecognize', res)
+      }
 
       // 识别结束事件
       manager.onStop = res => {
-        console.log('onStop', res);
+        console.log('onStop', res)
         if (res.result) {
           setTimeout(() => {
-            this.step = 4;
+            this.step = 4
             if (!this.stopForm.address) {
-              this.stopForm.address = `${res.result}`;
+              this.stopForm.address = `${res.result}`
             } else {
-              this.stopForm.address = `${this.stopForm.address};${res.result}`;
+              this.stopForm.address = `${this.stopForm.address};${res.result}`
             }
-            this.videoShow = false;
+            this.videoShow = false
             // this.form.address = res.result;
-          }, 1000);
+          }, 1000)
         } else {
           setTimeout(() => {
-            this.step = 5;
-          }, 1000);
+            this.step = 5
+          }, 1000)
         }
-      };
+      }
 
       // 识别错误事件
       manager.onError = res => {
-        this.voiceState = 'onError' + res.msg;
-      };
+        this.voiceState = `onError${res.msg}`
+      }
     },
     /**
      * 图片解析
      */
-    photoUpload: function () {
+    photoUpload() {
       utils.reportEvent('address_can_receive_select_photo', {})
       uni.chooseImage({
         count: 1,
@@ -486,16 +472,16 @@ export default {
 
         // 可以指定来源是相册还是相机，默认二者都有
         success(res) {
-          const src = res.tempFilePaths[0];
+          const src = res.tempFilePaths[0]
           uni.navigateTo({
-            url: '/pages/components/photoUpdate/photoUpdate?src=' + src
-          });
+            url: `/pages/components/photoUpdate/photoUpdate?src=${src}`
+          })
         }
-      });
+      })
     },
     // 选择快递公司
-    bindPickerChange: function (e) {
-      console.log('picker发送选择改变，携带值为', e.detail.value);
+    bindPickerChange(e) {
+      console.log('picker发送选择改变，携带值为', e.detail.value)
       if (e.detail.value !== 0) {
         utils.reportEvent('address_can_receive_company_change', {})
       }
@@ -503,35 +489,35 @@ export default {
         companyIndex: e.detail.value,
         'stopForm.expressNo': this.companyList[e.detail.value].expressNo,
         'stopForm.expressName': this.companyList[e.detail.value].expressName
-      });
+      })
     },
     /**
      * 选择省市区
      */
-    getRegionData: function () {
+    getRegionData() {
       utils.reportEvent('address_can_receive_select_address', {})
-      this.$refs.regionRef.showRegion();
+      this.$refs.regionRef.showRegion()
     },
     /**
      * 确定省市区选择
      */
-    confirmRegion: function () {
-      const region = this.$refs.regionRef.$data;
-      const province = region.provinceList[region.regionIndex[0]]['text'];
-      const city = region.cityList[region.regionIndex[1]]['text'];
-      const district = region.districtList[region.regionIndex[2]] ? region.districtList[region.regionIndex[2]]['text'] : '';
+    confirmRegion() {
+      const region = this.$refs.regionRef.$data
+      const province = region.provinceList[region.regionIndex[0]].text
+      const city = region.cityList[region.regionIndex[1]].text
+      const district = region.districtList[region.regionIndex[2]] ? region.districtList[region.regionIndex[2]].text : ''
       if (!this.stopForm.address) {
-        this.stopForm.address = `${province}${city}${district}`;
+        this.stopForm.address = `${province}${city}${district}`
       } else {
-        this.stopForm.address = `${this.stopForm.address};${province}${city}${district}`;
+        this.stopForm.address = `${this.stopForm.address};${province}${city}${district}`
       }
-      this.$refs.regionRef.hideRegion();
+      this.$refs.regionRef.hideRegion()
     },
 
     /**
      * 取消省市区选择
      */
-    cancelRegion: function () {
+    cancelRegion() {
       // setTimeout(() => {
       // 	this.setData({
       // 		regionVisible: false
@@ -539,7 +525,7 @@ export default {
       // }, 100);
     }
   }
-};
+}
 </script>
 
 <style scoped lang="scss">
@@ -609,8 +595,7 @@ export default {
         .icon-address-lines {
           width: 60rpx;
           height: 60rpx;
-          background: url("/pagesPackage/static/image/stopAddress/lines.png")
-            center center no-repeat;
+          background: url('/pagesPackage/static/image/stopAddress/lines.png') center center no-repeat;
           background-size: 100% 100%;
         }
       }
@@ -636,8 +621,7 @@ export default {
         .icon-address-cloud {
           width: 60rpx;
           height: 60rpx;
-          background: url("/pagesPackage/static/image/stopAddress/cloud.png")
-            center center no-repeat;
+          background: url('/pagesPackage/static/image/stopAddress/cloud.png') center center no-repeat;
           background-size: 100% 100%;
         }
       }
@@ -656,8 +640,7 @@ export default {
       .icon-error {
         width: 200rpx;
         height: 140rpx;
-        background: url(https://fscdn.zto.com/fs21/M00/89/28/CgRRhWHT2-CALVHfAAAhWxzRxOA134.png)
-          center center no-repeat;
+        background: url(https://fscdn.zto.com/fs21/M00/89/28/CgRRhWHT2-CALVHfAAAhWxzRxOA134.png) center center no-repeat;
         background-size: 100% 100%;
         margin-top: 60rpx;
       }
@@ -676,8 +659,7 @@ export default {
       .icon-success {
         width: 150rpx;
         height: 150rpx;
-        background: url(https://fscdn.zto.com/fs21/M03/B3/11/CgRRhGHT3ACAFwWnAAAPlMB96dk560.png)
-          center center no-repeat;
+        background: url(https://fscdn.zto.com/fs21/M03/B3/11/CgRRhGHT3ACAFwWnAAAPlMB96dk560.png) center center no-repeat;
         background-size: 100% 100%;
         margin-top: 50rpx;
       }
@@ -701,8 +683,7 @@ export default {
       .progress {
         width: 180rpx;
         height: 180rpx;
-        background: url(https://fscdn.zto.com/fs21/M00/93/33/CgRRhWHT8HuAb7joAAAb0ItUnU0625.png)
-          center center no-repeat;
+        background: url(https://fscdn.zto.com/fs21/M00/93/33/CgRRhWHT8HuAb7joAAAb0ItUnU0625.png) center center no-repeat;
         background-size: 180rpx 180rpx;
         position: absolute;
         left: 0;

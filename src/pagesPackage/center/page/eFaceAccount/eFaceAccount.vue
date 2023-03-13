@@ -812,8 +812,6 @@ export default {
 
     // 电子面单新增弹窗控制
     handleAccountPopup() {
-      getApp().mtj.trackEvent('add_surface_sheet')
-
       if (!this.handleUserAuth()) {
         return
       }

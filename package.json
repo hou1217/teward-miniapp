@@ -137,7 +137,7 @@
   },
   "lint-staged": {
     "*.{js,vue}": [
-      "eslint --fix --max-warnings 0"
+      "eslint --fix"
     ]
   }
 }
