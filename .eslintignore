@@ -2,3 +2,4 @@ node_modules/
 .eslintrc.js
 src/utils/zcat.uni.min.js
 src/pages/components/print/print.vue
+src/main.js

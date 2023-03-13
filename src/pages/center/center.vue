@@ -64,14 +64,14 @@
       </view>
     </view>
     <view class="tools-view" :class="tipsShow ? '' : 'noReal'">
-      <view v-for="(outerItem) in menuList" :key="outerItem.outerIndex" class="advancedTools">
+      <view v-for="outerItem in menuList" :key="outerItem.outerIndex" class="advancedTools">
         <!-- 工具栏标题：常用工具&更多服务 -->
 
         <view class="title">{{ outerItem.title }}</view>
         <!-- 菜单 -->
         <view class="sub-menu">
           <view
-            v-for="(innerItem) in outerItem.subMenu"
+            v-for="innerItem in outerItem.subMenu"
             :key="innerItem.innerIndex"
             class="sub-menu-item"
             :data-url="innerItem.url"
