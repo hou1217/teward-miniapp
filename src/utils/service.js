@@ -1994,3 +1994,69 @@ export const parseQualification = params => {
 export const newRealNameCust = params => {
   return invokeAuthenticate(`${baseUrl}/newRealName`, { data: params }, '1')
 }
+
+// ------ 面单充值新增接口 ------- //
+// 查询用户已绑定面单
+export const queryCurrentUserBindedSheet = params => {
+  return invokeAuthenticate(`${baseUrl}/queryCurrentUserBindedSheet`, { data: params }, '1')
+}
+// 网点模糊查询
+export const querySitesByName = params => {
+  return invokeAuthenticate(`${baseUrl}/querySitesByName`, { data: params }, '1')
+}
+// 面单模糊查询
+export const querySheetByAccountOrShopName = params => {
+  return invokeAuthenticate(`${baseUrl}/querySheetByAccountOrShopName`, { data: params }, '1')
+}
+// 面单权限认证
+export const electronicAccountAuth = params => {
+  return invokeAuthenticate(`${baseUrl}/electronicAccountAuth`, { data: params }, '1')
+}
+// 手机号权限认证
+export const phoneAuth = params => {
+  return invokeAuthenticate(`${baseUrl}/phoneAuth`, { data: params }, '1')
+}
+// 手机号查询面单
+export const querySheetByMobile = params => {
+  return invokeAuthenticate(`${baseUrl}/querySheetByMobile`, { data: params }, '1')
+}
+// 报价查询
+export const getPayPrice = params => {
+  return invokeAuthenticate(`${baseUrl}/electronicRecharge/getPayPrice`, { data: params }, '1')
+}
+// 创建业务订单
+export const createRechargeOrder = params => {
+  return invokeAuthenticate(`${baseUrl}/createRechargeOrder`, { data: params }, '1')
+}
+// 创建交易单 - 支付宝
+export const createAliPayOrder = params => {
+  return invokeAuthenticate(`${baseUrl}/createAliPayOrder`, { data: params }, '1')
+}
+// 授权签约查询 - 支付宝
+export const getAlipayWallet = params => {
+  return invokeAuthenticate(`${baseUrl}/electronicRecharge/getAlipayWallet`, { data: params }, '1')
+}
+// 获取支付记录
+export const pageRechargeRecord = params => {
+  return invokeAuthenticate(`${baseUrl}/electronicRecharge/pageRechargeRecord`, { data: params }, '1')
+}
+// 登录 - 支付宝
+export const loginWithAlipay = params => {
+  return invokeAuthenticate(`${baseUrl}/loginWithAlipay`, { data: params }, '1')
+}
+// 获取token/userID - 支付宝
+export const getTokenInfoByAuthCode = params => {
+  return invokeAuthenticate(`${baseUrl}/getTokenInfoByAuthCode`, { data: params }, '1')
+}
+// 获取用户信息 - 支付宝
+export const getUserInfoCommon = params => {
+  return invokeAuthenticate(`${baseUrl}/getUserInfoCommon`, { data: params }, '1')
+}
+// 下单并创建交易单 - 微信
+export const createMiniOrder = params => {
+  return invokeAuthenticate(`${baseUrl}/createMiniOrder`, { data: params }, '1')
+}
+// 下单并创建交易单 - 支付宝
+export const createAppOrAliPayOrder = params => {
+  return invokeAuthenticate(`${baseUrl}/createAppOrAliPayOrder`, { data: params }, '1')
+}
