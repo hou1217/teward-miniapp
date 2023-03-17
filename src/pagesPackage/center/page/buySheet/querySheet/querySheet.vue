@@ -3,12 +3,17 @@
     <view class="query-header">
       <view class="query-box">
         <view class="query-icon"></view>
-        <input type="text" class="query-input" placeholder="请输入要充值的店铺名称或面单账号" />
+        <input
+          v-model="keyword"
+          type="text"
+          class="query-input"
+          placeholder="请输入要充值的店铺名称或面单账号"
+          @blur="seachSheet"
+        />
       </view>
     </view>
     <view class="query-result">
       <view v-if="!sheetList.length" class="result-history">
-        <view class="history-title" :class="{ 'no-border': !sheetHistoryList.length }">历史记录</view>
         <view class="result-list">
           <view v-for="(item, index) in sheetHistoryList" :key="index" class="result-item" @tap="checkSheet(item)">{{
             item.platformId
@@ -25,186 +30,83 @@
 </template>
 
 <script>
+import { mapMutations, mapActions } from 'vuex'
+import {
+  queryCurrentUserBindedSheet,
+  querySheetByAccountOrShopName,
+  electronicAccountAuth
+} from '../../../../../utils/service'
+
 export default {
   components: {},
   data() {
     return {
-      sheetList: [
-        // {
-        //   eleNo: '1',
-        //   eleSheetType: '类型',
-        //   platformId: '电子面单名称',
-        //   desc: '中文类型'
-        // },
-        // {
-        //   eleNo: '1',
-        //   eleSheetType: '类型',
-        //   platformId: '电子面单名称',
-        //   desc: '中文类型'
-        // },
-        // {
-        //   eleNo: '1',
-        //   eleSheetType: '类型',
-        //   platformId: '电子面单名称',
-        //   desc: '中文类型'
-        // },
-        // {
-        //   eleNo: '1',
-        //   eleSheetType: '类型',
-        //   platformId: '电子面单名称',
-        //   desc: '中文类型'
-        // },
-        // {
-        //   eleNo: '1',
-        //   eleSheetType: '类型',
-        //   platformId: '电子面单名称',
-        //   desc: '中文类型'
-        // },
-        // {
-        //   eleNo: '1',
-        //   eleSheetType: '类型',
-        //   platformId: '电子面单名称',
-        //   desc: '中文类型'
-        // },
-        // {
-        //   eleNo: '1',
-        //   eleSheetType: '类型',
-        //   platformId: '电子面单名称',
-        //   desc: '中文类型'
-        // },
-        // {
-        //   eleNo: '1',
-        //   eleSheetType: '类型',
-        //   platformId: '电子面单名称',
-        //   desc: '中文类型'
-        // }
-      ],
-      sheetHistoryList: [
-        {
-          eleNo: '1',
-          eleSheetType: '类型',
-          platformId: '电子面单名称-历史-历史',
-          desc: '中文类型'
-        },
-        {
-          eleNo: '1',
-          eleSheetType: '类型',
-          platformId: '电子面单名称-历史',
-          desc: '中文类型'
-        },
-        {
-          eleNo: '1',
-          eleSheetType: '类型',
-          platformId: '电子面单名称-历史',
-          desc: '中文类型'
-        },
-        {
-          eleNo: '1',
-          eleSheetType: '类型',
-          platformId: '电子面单名称-历史',
-          desc: '中文类型'
-        },
-        {
-          eleNo: '1',
-          eleSheetType: '类型',
-          platformId: '电子面单名称-历史',
-          desc: '中文类型'
-        },
-        {
-          eleNo: '1',
-          eleSheetType: '类型',
-          platformId: '电子面单名称-历史',
-          desc: '中文类型'
-        },
-        {
-          eleNo: '1',
-          eleSheetType: '类型',
-          platformId: '电子面单名称-历史',
-          desc: '中文类型'
-        },
-        {
-          eleNo: '1',
-          eleSheetType: '类型',
-          platformId: '电子面单名称-历史',
-          desc: '中文类型'
-        }
-      ]
+      keyword: '', // 输入的关键字
+      siteCode: '', // 网点编号
+      sheetList: [],
+      sheetHistoryList: []
     }
   },
-  onLoad() {},
-  onShow() {},
+  onLoad(options) {
+    this.siteCode = options.siteCode || ''
+    this.getUserBindList()
+  },
   methods: {
-    checkSheet(item) {
-      console.log(item, 'item')
+    ...mapMutations(['SET_SHEET_CHECKED_ACCOUNT']),
+    ...mapActions(['GET_PAY_PRICE']),
+    async checkSheet(item) {
+      console.log(item, 'sheetItem')
+      const params = {
+        mobile: '15901818772',
+        siteCode: item.siteCode,
+        sheetAccount: item.eleNo
+      }
+      // 电子面单权限认证
+      const res = await electronicAccountAuth(params)
+      console.log(res, '认证结果')
+      if (!res.status) {
+        console.log('弹验证弹窗')
+        // this.$$refs.mobileCheck.open()
+      } else {
+        // 储存选中面单
+        this.SET_SHEET_CHECKED_ACCOUNT(item)
+        // 触发获取报价
+        this.GET_PAY_PRICE(item)
+        uni.navigateBack()
+      }
+    },
+    // 获取用户已绑定电子面单
+    async getUserBindList() {
+      let sheetHistoryList = []
+      const res = await queryCurrentUserBindedSheet({ siteCode: this.siteCode })
+      if (res && res.result) {
+        for (const item of res.result) {
+          console.log(item, 'item')
+          if (item.list) {
+            sheetHistoryList = sheetHistoryList.concat(item.list)
+          }
+        }
+        console.log(sheetHistoryList, 'sheetHistoryList')
+        this.sheetHistoryList = sheetHistoryList
+      }
+    },
+    // 通过网点查面单
+    async seachSheet() {
+      if (!this.keyword || !this.siteCode) {
+        return
+      }
+      const params = {
+        keyword: this.keyword,
+        siteCode: this.siteCode
+      }
+      const res = await querySheetByAccountOrShopName(params)
+      if (res && res.result && res.result.list.length) {
+        this.sheetList = res.result.list
+      }
     }
   }
 }
 </script>
 <style lang="scss">
-.query {
-  .query-header {
-    padding: 10rpx 20rpx;
-    background: #fff;
-    border-bottom: 1px solid #eee;
-    position: relative;
-    z-index: 2;
-    .query-box {
-      display: flex;
-      align-items: center;
-      width: 710rpx;
-      height: 70rpx;
-      line-height: 70rpx;
-      border-radius: 34rpx;
-      background: #f3f3f3;
-      padding: 0 28rpx;
-      box-sizing: border-box;
-      margin: 0 auto;
-      .query-icon {
-        width: 32rpx;
-        height: 32rpx;
-        background: url('https://fscdn.zto.com/fs21/M03/77/CA/CgRRhGQRhueAfTNPAAAGAaq5UI8090.png') no-repeat;
-        background-size: 100%;
-      }
-      .query-input {
-        flex: 1;
-        font-size: 28rpx;
-        padding: 14rpx;
-        background: #f3f3f3;
-      }
-    }
-  }
-  .query-result {
-    width: 100%;
-    height: 100%;
-    padding-top: 90rpx;
-    box-sizing: border-box;
-    position: absolute;
-    top: 0;
-    left: 0;
-    z-index: 1;
-    overflow: auto;
-    .history-title {
-      padding: 35rpx 28rpx;
-      font-size: 28rpx;
-      line-height: 42rpx;
-      color: #999;
-      background: #fff;
-      border-bottom: 1px solid #eee;
-      &.no-border {
-        border: 0;
-      }
-    }
-    .result-list {
-      background: #fff;
-      padding-bottom: calc(20rpx + env(safe-area-inset-bottom));
-      .result-item {
-        padding: 35rpx 28rpx;
-        font-size: 28rpx;
-        line-height: 42rpx;
-        color: #333;
-        border-bottom: 1px solid #eee;
-      }
-    }
-  }
-}
+@import '../querySite/query.scss';
 </style>

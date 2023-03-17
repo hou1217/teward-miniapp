@@ -16,33 +16,41 @@
         <view v-if="sheetType === 'account'" class="sheet-form-item">
           <view class="sheet-type" @tap="toQuerySite">
             <view class="type-title">合作网点</view>
-            <view class="type-value arrow" :class="{ gray: !siteChecked.siteCode }">{{
-              siteChecked.siteCode ? siteChecked.siteName : '请选择合作网点'
+            <view class="type-value arrow" :class="{ gray: !siteCheckedAccount.siteCode }">{{
+              siteCheckedAccount.siteCode ? siteCheckedAccount.siteName : '请选择合作网点'
             }}</view>
           </view>
-          <view class="sheet-type" :class="!siteCodeChecked ? 'disable' : ''" @tap="toQuerySheet">
+          <view class="sheet-type" :class="!siteCheckedAccount.siteCode ? 'disable' : ''" @tap="toQuerySheet">
             <view class="type-title">面单账号</view>
-            <view class="type-value arrow" :class="{ gray: !eleChecked.platformId }">{{
-              !siteChecked.siteCode ? '请先选择合作网点' : eleChecked.platformId || '请选择面单账号'
+            <view class="type-value arrow" :class="{ gray: !sheetCheckedAccount.platformId }">{{
+              !siteCheckedAccount.siteCode ? '请先选择合作网点' : sheetCheckedAccount.platformId || '请选择面单账号'
             }}</view>
           </view>
         </view>
         <view v-if="sheetType === 'mobile'" class="sheet-form-item">
           <view class="sheet-type">
             <view class="type-title">手机号</view>
-            <input type="number" placeholder="请输入手机号" placeholder-class="placeholderClass" />
+            <input
+              v-model="phone"
+              type="number"
+              placeholder="请输入手机号"
+              placeholder-class="placeholderClass"
+              @blur="checkPhone"
+            />
           </view>
           <view class="sheet-type" :class="!realMobile ? 'disable' : ''" @tap="showSheetPopup">
             <view class="type-title">面单账号</view>
-            <view class="type-value arrow" :class="{ gray: !eleChecked.platformId }">{{
-              !realMobile ? '请先填写手机号' : eleChecked.platformId || '请选择面单账号'
+            <view class="type-value arrow" :class="{ gray: !sheetCheckedByMobile.platformId }">{{
+              !realMobile ? '请先填写手机号' : sheetCheckedByMobile.platformId || '请选择面单账号'
             }}</view>
           </view>
         </view>
       </view>
       <view class="sheet-type">
         <view class="type-title">面单单价</view>
-        <view class="type-value" :class="{ gray: !unitPrice }">暂无单价（选择面单号自动带出）</view>
+        <view class="type-value" :class="{ gray: !payPrice.unitPrice }"
+          >{{ payPrice.unitPrice || '暂无单价（选择面单号自动带出）' }}{{ payPrice.unitPrice ? '元' : '' }}</view
+        >
       </view>
       <view class="sheet-type last linefeed">
         <view class="type-title">充值数量</view>
@@ -80,13 +88,15 @@
       </view>
     </view>
     <view class="sheet-footer">
-      <view class="sheet-amount">
+      <view class="sheet-amount" @tap="checkPrice">
         应付金额：
         <view class="amount-text">￥200</view>
+        <view class="amount-icon" :class="{ open: pricePopupSwitch }"></view>
       </view>
       <view class="sheet-submit">立即充值</view>
     </view>
-
+    <!-- 登录提示 -->
+    <login-hint :loginStauts="loginStauts"></login-hint>
     <!-- 购买协议 -->
     <agreement
       ref="agreement"
@@ -96,14 +106,26 @@
         }
       "
     ></agreement>
-    <!-- 手机 - 查面单号选择列表 -->
-    <sheet-list ref="sheetListPopup" :sheetList="sheetListByMobile" @sheetChecked="sheetChecked"></sheet-list>
+    <!-- 手机查面单号 - 选择弹窗 -->
+    <sheet-list-by-mobile ref="sheetListPopup" :sheetList="sheetListByMobile"></sheet-list-by-mobile>
+    <!-- 费用明细弹窗 -->
+    <price
+      ref="pricePopup"
+      @pricePopupClose="
+        () => {
+          pricePopupSwitch = false
+        }
+      "
+    ></price>
   </view>
 </template>
 
 <script>
+import { mapState } from 'vuex'
 import agreement from './components/agreement'
-import sheetList from './components/sheetList'
+import sheetListByMobile from './components/sheetListByMobile'
+import price from './components/price'
+import loginHint from './components/loginHint'
 import { getPlatform } from '@/utils/compatible'
 import vanPopup from '../../../../components/popup/index'
 import {
@@ -116,47 +138,29 @@ import {
   setBuriedPoint,
   miniappLogin,
   login,
-  wxLogin
+  wxLogin,
+  phoneAuth,
+  querySheetByMobile
 } from '../../../../utils/service'
 // 配置信息
 const app = getApp()
-const chargeConfig = {
-  // 面单账号充值
-  sheet: {
-    sheepAccountPlacehodler: '请输入要充值的电子面单账号',
-    sheetValuePlaceholder: '请选择网点名称及ID'
-  },
-  // 手机号充值
-  phone: {
-    sheepAccountPlacehodler: '请输入要充值的手机号',
-    sheetValuePlaceholder: '请选择电子面单账号'
-  }
-}
 export default {
   components: {
     agreement,
-    sheetList,
+    sheetListByMobile,
+    price,
+    loginHint,
     vanPopup
   },
   data() {
     return {
       platfrom: getPlatform(),
+      phone: '', // 输入的手机号
+      loginStauts: null, // 是否登录
       sheetType: 'account', // 充值方式
-      // 选中的合作网点
-      siteChecked: {
-        siteName: '',
-        siteCode: null
-      },
-      // 选中的电子面单
-      eleChecked: {
-        eleNo: '',
-        eleSheetType: '',
-        platformId: '',
-        desc: ''
-      },
-      unitPrice: null, // 面单单价
       realMobile: '', // 已认证的手机号
       agreementChecked: false, // 协议状态
+      pricePopupSwitch: false, // 金额详情弹窗开关状态
       sheetListByMobile: [
         {
           eleNo: '1',
@@ -175,39 +179,17 @@ export default {
           eleSheetType: '类型',
           platformId: '电子面单名称-历史',
           desc: '中文类型'
-        },
-        {
-          eleNo: '1',
-          eleSheetType: '类型',
-          platformId: '电子面单名称-历史',
-          desc: '中文类型'
-        },
-        {
-          eleNo: '1',
-          eleSheetType: '类型',
-          platformId: '电子面单名称-历史',
-          desc: '中文类型'
-        },
-        {
-          eleNo: '1',
-          eleSheetType: '类型',
-          platformId: '电子面单名称-历史',
-          desc: '中文类型'
-        },
-        {
-          eleNo: '1',
-          eleSheetType: '类型',
-          platformId: '电子面单名称-历史',
-          desc: '中文类型'
-        },
-        {
-          eleNo: '1',
-          eleSheetType: '类型',
-          platformId: '电子面单名称-历史',
-          desc: '中文类型'
         }
       ]
     }
+  },
+  computed: {
+    ...mapState({
+      siteCheckedAccount: state => state.buySheet.siteCheckedAccount, // 选中的合作网点
+      sheetCheckedAccount: state => state.buySheet.sheetCheckedAccount, // 通过合作网点查询 - 选中的电子面单
+      sheetCheckedByMobile: state => state.buySheet.sheetCheckedByMobile, // 通过手机号查询 - 选中的电子面单
+      payPrice: state => state.buySheet.payPrice // 面单报价
+    })
   },
   async onLoad(options) {
     // 进入购买面单页面
@@ -220,6 +202,7 @@ export default {
     }
   },
   onShow() {
+    this.loginStauts = false
     this.orderNo = ''
     this.onShowClone3389()
   },
@@ -241,17 +224,59 @@ export default {
     },
     // 跳转选择电子面单页面
     toQuerySheet() {
-      uni.navigateTo({
-        url: '/pagesPackage/center/page/buySheet/querySheet/querySheet'
-      })
+      if (!this.siteCheckedAccount.siteCode) {
+        uni.showToast({
+          title: '请先选择合作网点',
+          icon: 'none',
+          mask: true
+        })
+      } else {
+        uni.navigateTo({
+          url: `/pagesPackage/center/page/buySheet/querySheet/querySheet?siteCode=${this.siteCheckedAccount.siteCode}`
+        })
+      }
+    },
+    // 手机号权限验证
+    async checkPhone() {
+      if (!this.phone) {
+        return
+      }
+      const res = await phoneAuth({ mobile: this.phone })
+      if (res.status) {
+        this.realMobile = this.phone
+        this.searchSheetByMobile()
+      } else {
+        console.log('弹验证弹窗')
+      }
+    },
+    // 手机号查面单 - 查询电子面单列表
+    async searchSheetByMobile() {
+      const res = await querySheetByMobile({ mobile: this.realMobile })
+      console.log(res, 'ress')
+      if (res && res.result && res.result.length) {
+        this.sheetListByMobile = res.result
+      }
     },
     // 手机号查面单 - 展示面单列表弹窗
     showSheetPopup() {
-      this.$refs.sheetListPopup.open()
+      if (!this.realMobile) {
+        uni.showToast({
+          title: '请先填写手机号',
+          icon: 'none',
+          mask: true
+        })
+      } else {
+        this.$refs.sheetListPopup.open()
+      }
     },
-    // 手机号查面单 - 选择面单
-    sheetChecked(item) {
-      this.eleChecked = item
+    // 查看金额详情
+    checkPrice() {
+      if (this.pricePopupSwitch) {
+        this.$refs.pricePopup.close()
+      } else {
+        this.$refs.pricePopup.open()
+      }
+      this.pricePopupSwitch = !this.pricePopupSwitch
     },
     // -------------------------------- //
     agreeAgreement() {

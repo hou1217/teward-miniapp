@@ -1,7 +1,7 @@
 <template>
   <uni-popup ref="sheetPopup" type="bottom" :mask-click="true">
     <view class="sheet-popup">
-      <view class="sheet-popup-close"></view>
+      <view class="sheet-popup-close" @tap="close"></view>
       <view class="sheet-popup-header">请选择要充值的面单号</view>
       <view class="sheet-popup-list">
         <view
@@ -17,6 +17,7 @@
   </uni-popup>
 </template>
 <script>
+import { mapMutations, mapActions } from 'vuex'
 import uniPopup from '@/components/uni-popup/uni-popup'
 
 export default {
@@ -37,8 +38,13 @@ export default {
     return {}
   },
   methods: {
+    ...mapMutations(['SET_SHEET_CHECKED_BY_MOBILE']),
+    ...mapActions(['GET_PAY_PRICE']),
     checkSheet(item) {
-      this.$emit('sheetChecked', item)
+      // 储存面单数据
+      this.SET_SHEET_CHECKED_BY_MOBILE(item)
+      // 触发获取报价
+      this.GET_PAY_PRICE(item)
       this.close()
     },
     // 打开弹框

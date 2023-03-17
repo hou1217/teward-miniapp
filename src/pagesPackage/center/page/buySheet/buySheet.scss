@@ -89,6 +89,7 @@ body {
             line-height: 52rpx;
             border: 0;
             background: #f3f3f3;
+            padding: 0;
           }
           .num-unit {
             width: 50rpx;
@@ -189,7 +190,7 @@ body {
   .pay-agreement {
     display: flex;
     align-items: center;
-    margin-bottom: 200rpx;
+    margin-bottom: 280rpx;
     .agreement-icon {
       width: 24rpx;
       height: 24rpx;
@@ -223,22 +224,30 @@ body {
     position: fixed;
     left: 0;
     bottom: 0;
-    z-index: 5;
+    z-index: 10;
     .sheet-amount {
       display: flex;
       align-items: center;
       font-size: 28rpx;
       color: #333;
       padding-right: 40rpx;
-      background: url("https://fscdn.zto.com/fs21/M00/A6/08/CgRRhWQRbi2Aa0bHAAACUxt92zY493.png") no-repeat right center;
-      background-size: 36rpx;
       .amount-text {
         font-size: 44rpx;
         font-weight: bold;
       }
+      .amount-icon{
+        width: 36rpx;
+        height: 36rpx;
+        background: url("https://fscdn.zto.com/fs21/M00/A6/08/CgRRhWQRbi2Aa0bHAAACUxt92zY493.png") no-repeat right center;
+        background-size: 36rpx;
+        transition: all .3s;
+        &.open{
+          transform: rotate(180deg);
+        }
+      }
     }
     .sheet-submit {
-      width: 360rpx;
+      width: 340rpx;
       height: 88rpx;
       line-height: 88rpx;
       font-size: 32rpx;

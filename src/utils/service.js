@@ -155,7 +155,6 @@ function invokeAsync(url, params) {
           wxLogin()
             .then(resWxLogin => miniappLogin(resWxLogin))
             .then(async resMiniLogin => {
-              // debugger
               if (!resMiniLogin) {
                 uni.showModal({
                   title: '温馨提示',
@@ -171,25 +170,9 @@ function invokeAsync(url, params) {
                   }
                 })
                 return false
-              } // debugger
-              // 初始化页面，尝试唤起年度账单
+              }
               resolve(res.data)
             })
-          // uni.showModal({
-          //     title: '温馨提示',
-          //     content: '登录后才可进行更多操作，请登录',
-          //     cancelText: '暂不登录',
-          //     confirmText: '立即登录',
-          //     cancelColor: '#333333',
-          //     confirmColor: '#0659EE',
-          //     success: function (res) {
-          //         if (res.confirm) {
-          //             uni.navigateTo({
-          //                 url: '/pages/authorization/authorization'
-          //             });
-          //         }
-          //     }
-          // });
         } else {
           resolve(res.data)
         }
@@ -213,7 +196,12 @@ export const invokeAuthenticate = (url, params, version) => {
     params.header = {
       'content-type': CONTENT_TYPE,
       'X-Token': userDto.xToken,
-      clientsource: 'miniApp'
+      // #ifdef MP-WEIXIN
+      clientsource: 'miniApp',
+      // #endif
+      // #ifdef MP-ALIPAY
+      clientsource: 'alipay'
+      // #endif
     }
     if (ENV === 'test2') {
       params.header['x-dubbo-tag'] = 'fat3'
@@ -244,7 +232,12 @@ function invokePermit(url, params, version) {
     params.method = 'POST'
     params.header = {
       'content-type': CONTENT_TYPE,
-      clientsource: 'miniApp'
+      // #ifdef MP-WEIXIN
+      clientsource: 'miniApp',
+      // #endif
+      // #ifdef MP-ALIPAY
+      clientsource: 'alipay'
+      // #endif
     }
     if (ENV === 'test2') {
       params.header['x-dubbo-tag'] = 'fat3'
@@ -1059,20 +1052,12 @@ export const miniappLogin = params => {
 
 export const login = () => {
   return new Promise((resolve, reject) => {
-    // wx.showLoading({
-    //   title: '加载中...',
-    //   mask: true
-    // })
     wxLogin()
       .then(res => miniappLogin(res))
       .then(res => {
-        // wx.hideLoading()
         if (!res) {
-          resolve() // wx.navigateTo({
-          //   url: '/pages/authorization/authorization'
-          // })
+          resolve()
         }
-
         resolve(res)
       })
   })
@@ -1998,31 +1983,38 @@ export const newRealNameCust = params => {
 // ------ 面单充值新增接口 ------- //
 // 查询用户已绑定面单
 export const queryCurrentUserBindedSheet = params => {
-  return invokeAuthenticate(`${baseUrl}/queryCurrentUserBindedSheet`, { data: params }, '1')
+  return invokeAuthenticate(`https://zbase.dev.ztosys.com/_index/mock/prd6g9zgn/queryCurrentUserBindedSheet`, { data: params }, '1')
+  // return invokeAuthenticate(`${baseUrl}/queryCurrentUserBindedSheet`, { data: params }, '1')
 }
 // 网点模糊查询
 export const querySitesByName = params => {
-  return invokeAuthenticate(`${baseUrl}/querySitesByName`, { data: params }, '1')
+  return invokeAuthenticate(`https://zbase.dev.ztosys.com/_index/mock/prd6g9zgn/querySitesByName`, { data: params }, '1')
+  // return invokeAuthenticate(`${baseUrl}/querySitesByName`, { data: params }, '1')
 }
 // 面单模糊查询
 export const querySheetByAccountOrShopName = params => {
-  return invokeAuthenticate(`${baseUrl}/querySheetByAccountOrShopName`, { data: params }, '1')
+  return invokeAuthenticate(`https://zbase.dev.ztosys.com/_index/mock/prd6g9zgn/querySheetByAccountOrShopName`, { data: params }, '1')
+  // return invokeAuthenticate(`${baseUrl}/querySheetByAccountOrShopName`, { data: params }, '1')
 }
 // 面单权限认证
 export const electronicAccountAuth = params => {
-  return invokeAuthenticate(`${baseUrl}/electronicAccountAuth`, { data: params }, '1')
+  return invokeAuthenticate(`https://zbase.dev.ztosys.com/_index/mock/prd6g9zgn/electronicAccountAuth`, { data: params }, '1')
+  // return invokeAuthenticate(`${baseUrl}/electronicAccountAuth`, { data: params }, '1')
 }
 // 手机号权限认证
 export const phoneAuth = params => {
-  return invokeAuthenticate(`${baseUrl}/phoneAuth`, { data: params }, '1')
+  return invokeAuthenticate(`https://zbase.dev.ztosys.com/_index/mock/prd6g9zgn/phoneAuth`, { data: params }, '1')
+  // return invokeAuthenticate(`${baseUrl}/phoneAuth`, { data: params }, '1')
 }
 // 手机号查询面单
 export const querySheetByMobile = params => {
-  return invokeAuthenticate(`${baseUrl}/querySheetByMobile`, { data: params }, '1')
+  return invokeAuthenticate(`https://zbase.dev.ztosys.com/_index/mock/prd6g9zgn/querySheetByMobile`, { data: params }, '1')
+  // return invokeAuthenticate(`${baseUrl}/querySheetByMobile`, { data: params }, '1')
 }
 // 报价查询
 export const getPayPrice = params => {
-  return invokeAuthenticate(`${baseUrl}/electronicRecharge/getPayPrice`, { data: params }, '1')
+  return invokeAuthenticate(`https://zbase.dev.ztosys.com/_index/mock/prd6g9zgn/electronicRecharge/getPayPrice`, { data: params }, '1')
+  // return invokeAuthenticate(`${baseUrl}/electronicRecharge/getPayPrice`, { data: params }, '1')
 }
 // 创建业务订单
 export const createRechargeOrder = params => {
