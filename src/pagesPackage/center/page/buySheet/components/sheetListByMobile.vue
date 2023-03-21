@@ -1,29 +1,49 @@
 <template>
-  <uni-popup ref="sheetPopup" type="bottom" :mask-click="true">
-    <view class="sheet-popup">
-      <view class="sheet-popup-close" @tap="close"></view>
-      <view class="sheet-popup-header">请选择要充值的面单号</view>
-      <view class="sheet-popup-list">
-        <view
-          v-for="(item, index) in sheetList"
-          :key="index"
-          class="sheet-popup-item"
-          :class="{ checked: sheetChecked.platformId === item.platformId }"
-          @tap="checkSheet(item)"
-          >{{ item.platformId }}
+  <view>
+    <uni-popup ref="sheetPopup" type="bottom" :mask-click="true">
+      <view class="sheet-popup">
+        <view class="sheet-popup-close" @tap="close"></view>
+        <view class="sheet-popup-header">请选择要充值的面单号</view>
+        <view class="sheet-popup-list">
+          <view
+            v-for="(item, index) in sheetList"
+            :key="index"
+            class="sheet-popup-item"
+            :class="{ checked: sheetChecked.eleNo === item.eleNo }"
+            @tap="checkSheet(item)"
+            >{{ item.eleNo }}
+          </view>
         </view>
       </view>
-    </view>
-  </uni-popup>
+    </uni-popup>
+    <hint-dialog
+      ref="hintDialog"
+      :dialogSwitch="dialogSwitch"
+      :title="title"
+      :content="content"
+      :imgUrl="imgUrl"
+      :imgWidth="imgWidth"
+      :imgHeight="imgHeight"
+      :btnList="btnList"
+      @toRealName="toRealName"
+      @reminderSite="reminderSite"
+      @cancel="cancel"
+    ></hint-dialog>
+  </view>
 </template>
 <script>
-import { mapMutations, mapActions } from 'vuex'
+import { mapMutations } from 'vuex'
 import uniPopup from '@/components/uni-popup/uni-popup'
+import hintDialog from './hintDialog'
+import priceHint from '../mixins/priceHint.js'
+import { getPayPrice } from '../../../../../utils/service'
 
 export default {
   components: {
-    uniPopup
+    uniPopup,
+    hintDialog
   },
+  mixins: [priceHint],
   props: {
     sheetList: {
       type: Array,
@@ -39,13 +59,29 @@ export default {
   },
   methods: {
     ...mapMutations(['SET_SHEET_CHECKED_BY_MOBILE']),
-    ...mapActions(['GET_PAY_PRICE']),
     checkSheet(item) {
       // 储存面单数据
       this.SET_SHEET_CHECKED_BY_MOBILE(item)
       // 触发获取报价
-      this.GET_PAY_PRICE(item)
-      this.close()
+      this.getPrice(item)
+    },
+    // 获取报价
+    async getPrice(sheet) {
+      const params = {
+        electronicAccount: sheet.eleNo,
+        siteCode: sheet.siteCode
+      }
+      const res = await getPayPrice(params)
+      if (res.status) {
+        if (res && res.result && res.result.unitPrice) {
+          this.SET_PAY_PRICE(res.result)
+          this.close()
+          console.log(res.result, '报价')
+        }
+      } else {
+        // 处理错误code弹窗（方法在mixins:priceHint）
+        this.openDialog(res.statusCode, sheet)
+      }
     },
     // 打开弹框
     open() {

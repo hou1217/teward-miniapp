@@ -16,32 +16,49 @@
       <view v-if="!sheetList.length" class="result-history">
         <view class="result-list">
           <view v-for="(item, index) in sheetHistoryList" :key="index" class="result-item" @tap="checkSheet(item)">{{
-            item.platformId
+            item.eleNo
           }}</view>
         </view>
       </view>
       <view class="result-list">
         <view v-for="(item, index) in sheetList" :key="index" class="result-item" @tap="checkSheet(item)">{{
-          item.platformId
+          item.eleNo
         }}</view>
       </view>
     </view>
     <!-- 手机号验证 -->
     <mobile-verification ref="mobilePopup" :item="sheetItem" @success="sheetCheckSuccess"></mobile-verification>
+    <hint-dialog
+      ref="hintDialog"
+      :dialogSwitch="dialogSwitch"
+      :title="title"
+      :content="content"
+      :btnList="btnList"
+      :imgUrl="imgUrl"
+      :imgWidth="imgWidth"
+      :imgHeight="imgHeight"
+      @toRealName="toRealName"
+      @reminderSite="reminderSite"
+      @cancel="cancel"
+    ></hint-dialog>
   </view>
 </template>
 
 <script>
-import { mapMutations, mapActions } from 'vuex'
+import { mapMutations } from 'vuex'
 import mobileVerification from '../components/mobileVerification'
+import hintDialog from '../components/hintDialog'
+import priceHint from '../mixins/priceHint.js'
 import {
   queryCurrentUserBindedSheet,
   querySheetByAccountOrShopName,
-  electronicAccountAuth
+  electronicAccountAuth,
+  getPayPrice
 } from '../../../../../utils/service'
 
 export default {
-  components: { mobileVerification },
+  components: { mobileVerification, hintDialog },
+  mixins: [priceHint],
   data() {
     return {
       keyword: '', // 输入的关键字
@@ -56,8 +73,7 @@ export default {
     this.getUserBindList()
   },
   methods: {
-    ...mapMutations(['SET_SHEET_CHECKED_ACCOUNT']),
-    ...mapActions(['GET_PAY_PRICE']),
+    ...mapMutations(['SET_SHEET_CHECKED_ACCOUNT', 'SET_PAY_PRICE']),
     async checkSheet(item) {
       console.log(item, 'sheetItem')
       const params = {
@@ -75,8 +91,25 @@ export default {
         // 储存选中面单
         this.SET_SHEET_CHECKED_ACCOUNT(item)
         // 触发获取报价
-        this.GET_PAY_PRICE(item)
-        uni.navigateBack()
+        this.getPrice(item)
+      }
+    },
+    // 获取报价
+    async getPrice(sheet) {
+      const params = {
+        electronicAccount: sheet.eleNo,
+        siteCode: sheet.siteCode
+      }
+      const res = await getPayPrice(params)
+      if (res.status) {
+        if (res && res.result && res.result.unitPrice) {
+          this.SET_PAY_PRICE(res.result)
+          uni.navigateBack()
+          console.log(res.result, '报价')
+        }
+      } else {
+        // 处理错误code弹窗（方法在mixins:priceHint）
+        this.openDialog(res.statusCode, sheet)
       }
     },
     // 获取用户已绑定电子面单
@@ -104,8 +137,8 @@ export default {
         siteCode: this.siteCode
       }
       const res = await querySheetByAccountOrShopName(params)
-      if (res && res.result && res.result.list.length) {
-        this.sheetList = res.result.list
+      if (res && res.result && res.result.length) {
+        this.sheetList = res.result
       }
     },
     // 面单手机号验证成功

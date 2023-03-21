@@ -1,36 +1,38 @@
 <template>
-  <view v-if="dialog" class="popup-container">
-    <view class="popup-cont">
-      <image
-        v-if="imgUrl"
-        class="img"
-        :style="[{ width: imgWidth + 'rpx' }, { height: imgHeight + 'rpx' }]"
-        :src="imgUrl"
-      ></image>
-      <view v-if="title" class="title">{{ title }}</view>
-      <view v-if="showClose" class="close-btn" @click="close">
-        <view class="icon-close-gray"></view>
+  <view v-if="dialogSwitch" class="popup-container">
+    <view class="popup-box">
+      <view class="popup-cont">
+        <image
+          v-if="imgUrl"
+          class="img"
+          :style="[{ width: imgWidth + 'rpx' }, { height: imgHeight + 'rpx' }]"
+          :src="imgUrl"
+        ></image>
+        <view v-if="title" class="title">{{ title }}</view>
+        <view v-if="showClose" class="close-btn" @click="close">
+          <view class="icon-close-gray"></view>
+        </view>
+        <view class="content">
+          <text>{{ content }}</text>
+        </view>
       </view>
-      <view class="content">
-        <text v-if="content">{{ content }}</text>
-        <slot v-else name="content"></slot>
-      </view>
-    </view>
-    <view class="popup-footer" :class="btnLayoutType ? btnLayoutType : ''">
-      <view
-        v-for="(item, index) in btnList"
-        :key="index"
-        class="btn"
-        :class="item.active ? 'active' : ''"
-        :style="item.style"
-        @click="triggerEvent(item)"
-        >{{ item.name }}
+      <view class="popup-footer" :class="btnLayoutType ? btnLayoutType : ''">
+        <view
+          v-for="(item, index) in btnList"
+          :key="index"
+          class="btn"
+          :class="item.active ? 'active' : ''"
+          :style="item.style"
+          @tap.stop="triggerEvent(item)"
+          >{{ item.name }}
+        </view>
       </view>
     </view>
   </view>
 </template>
 <script>
 export default {
+  name: 'hintDialog',
   props: {
     // 按钮列表
     btnList: {
@@ -82,7 +84,7 @@ export default {
   },
   data() {
     return {
-      dialog: false
+      dialogSwitch: false
     }
   },
   methods: {
@@ -91,13 +93,11 @@ export default {
         this.$emit(btn.event)
       }
     },
-    // 打开弹框
     open() {
-      this.dialog = true
+      this.dialogSwitch = true
     },
-    // 关闭弹框
     close() {
-      this.dialog = false
+      this.dialogSwitch = false
     },
     changeVisibleState(visibleState) {
       if (!visibleState) {
@@ -109,15 +109,28 @@ export default {
 </script>
 <style lang="scss">
 .popup-container {
-  position: relative;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.5);
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 99;
+}
+.popup-box {
   display: flex;
   flex-direction: column;
   width: 630rpx;
-  min-height: 340rpx;
+  min-height: 300rpx;
   background: #fff;
   border-radius: 24rpx;
   color: #333;
   box-sizing: border-box;
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  margin-left: -315rpx;
+  margin-top: -300rpx;
 }
 
 .popup-cont {
@@ -164,51 +177,22 @@ export default {
   box-sizing: border-box;
 }
 
-.btn {
-  min-width: 260rpx;
-  text-align: center;
-  height: 80rpx;
-  line-height: 80rpx;
-  color: #666;
-  font-size: 34rpx;
-  font-family: PingFangSC-Regular, PingFang SC;
-  font-weight: 400;
-  border: 1px solid #a8a9b1;
-  border-radius: 40rpx;
-  box-sizing: border-box;
-}
-
-.active {
-  color: #fff;
-  border: none;
-  background: #0279ff;
-}
-
 .popup-footer {
+  height: 100rpx;
   display: flex;
+  border-top: 1px solid #e5e5e5;
+  box-sizing: border-box;
   justify-content: space-between;
-  padding: 0 45rpx 30rpx 45rpx;
-
-  &.onlyone {
-    padding: 10rpx 0;
-    border-top: 1rpx solid #f0f0f0;
-
-    .btn {
-      width: 100%;
-      border: 0;
-      color: #0279ff;
+  .btn {
+    width: 50%;
+    line-height: 100rpx;
+    text-align: center;
+    font-size: 36rpx;
+    &:first {
+      border-right: 1px solid #e5e5e5;
     }
-  }
-
-  &.upDown {
-    display: block;
-
-    .btn {
-      min-width: 550rpx;
-
-      &:first-child {
-        margin-bottom: 20rpx;
-      }
+    &.active {
+      color: #0659ee;
     }
   }
 }

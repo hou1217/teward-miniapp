@@ -47,7 +47,7 @@ export default {
       oldScrollTop: 0,
       scrollTop: 0, // 滚动条位置
       pageTotal: 0, // 总页数
-      pageIndex: 0, // 当前页码
+      pageIndex: 1, // 当前页码
       pageSize: 10, // 每页数据量
       siteName: '', // 关键字
       siteList: [],
@@ -84,8 +84,8 @@ export default {
       }
       const params = {
         siteName: this.siteName,
-        current: this.pageIndex,
-        size: this.pageSize
+        pageIndex: this.pageIndex,
+        pageSize: this.pageSize
       }
       const res = await querySitesByName(params)
       if (res && res.result && res.result.list) {
@@ -112,7 +112,7 @@ export default {
     },
     // 数据重置
     clearData() {
-      this.pageIndex = 0
+      this.pageIndex = 1
       this.pageTotal = 0
       this.notMore = false
       this.goTop()

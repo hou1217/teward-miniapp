@@ -7,7 +7,7 @@
         <view type="text" disabled="true" class="mobile-text">{{ item.mobilePhone }}</view>
         <view class="code-box mb">
           <input v-model="imgCode" type="text" class="code-text" placeholder="请输入图形验证码" />
-          <image :src="imgData.image" class="code-img" />
+          <image :src="imgData.image" class="code-img" @tap="getImgCode" />
         </view>
         <view class="code-box">
           <input v-model="smsCode" type="text" class="code-text" placeholder="请输入短信验证码" />
@@ -23,18 +23,28 @@
               mobileSwitch = false
             }
           "
-          >取消</view
-        >
+          >取消
+        </view>
         <view class="btn blue" @tap="codeSubmit">确认</view>
       </view>
     </view>
   </view>
 </template>
 <script>
-import { getGraphicVerificationCodeCommon, getSmsCodeCommon, smsCheck } from '../../../../../utils/service'
+import {
+  getGraphicVerificationCodeCommon,
+  getSmsCodeCommon,
+  smsCheck,
+  sendSmsByEOrder,
+  checkSmsByEOrder
+} from '../../../../../utils/service'
 
 export default {
   props: {
+    type: {
+      type: String,
+      default: ''
+    },
     item: {
       type: Object,
       default: () => ({})
@@ -80,12 +90,27 @@ export default {
         return
       }
       if (this.item.mobilePhone) {
-        const params = {
-          picId: this.imgData.picId,
-          picCode: this.imgCode,
-          mobile: this.item.mobilePhone
+        let params
+        let res
+        // 发送验证码 - 自填手机号
+        if (type === 'mobile') {
+          params = {
+            picId: this.imgData.picId,
+            picCode: this.imgCode,
+            mobile: this.item.mobilePhone
+          }
+          res = await getSmsCodeCommon(params)
         }
-        const res = await getSmsCodeCommon(params)
+        // 发送验证码 - 面单手机号
+        if (type === 'sheet') {
+          params = {
+            picId: this.imgData.picId,
+            picCode: this.imgCode,
+            siteCode: this.item.siteCode,
+            sheetAccount: this.item.eleNo
+          }
+          res = await sendSmsByEOrder(params)
+        }
         if (res.status) {
           uni.showToast({
             title: '验证码发送成功',
@@ -131,11 +156,25 @@ export default {
         })
         return
       }
-      const params = {
-        mobile: this.item.mobilePhone,
-        code: this.smsCode
+      let params
+      let res
+      // 发送验证码 - 自填手机号
+      if (type === 'mobile') {
+        params = {
+          mobile: this.item.mobilePhone,
+          code: this.smsCode
+        }
+        res = await smsCheck(params)
       }
-      const res = await smsCheck(params)
+      // 发送验证码 - 面单手机号
+      if (type === 'sheet') {
+        params = {
+          code: this.smsCode,
+          siteCode: this.item.siteCode,
+          sheetAccount: this.item.eleNo
+        }
+        res = await checkSmsByEOrder(params)
+      }
       if (res.status) {
         uni.showToast({
           title: '验证成功',

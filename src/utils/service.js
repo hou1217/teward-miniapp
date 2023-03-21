@@ -187,6 +187,7 @@ function invokeAsync(url, params) {
 }
 
 export const invokeAuthenticate = (url, params, version) => {
+  const userDto = dto.getUserDto
   params.data.unionid = userDto.unionid
   params.method = 'POST'
 
@@ -240,7 +241,7 @@ function invokePermit(url, params, version) {
       // #endif
     }
     if (ENV === 'test2') {
-      params.header['x-dubbo-tag'] = 'fat3'
+      params.header['x-dubbo-tag'] = 'fat2'
     } else if (ENV === 'pre') {
       params.header['x-dubbo-tag'] = 'pre'
     }
@@ -259,7 +260,7 @@ function invokePermitNoOpenid(url, params, _rm, version) {
     clientsource: 'miniApp'
   }
   if (ENV === 'test2') {
-    params.header['x-dubbo-tag'] = 'fat3'
+    params.header['x-dubbo-tag'] = 'fat2'
   } else if (ENV === 'pre') {
     params.header['x-dubbo-tag'] = 'pre'
   }
@@ -2104,20 +2105,40 @@ export const getPayPrice = params => {
   // return invokeAuthenticate(`https://zbase.dev.ztosys.com/_index/mock/prd6g9zgn/electronicRecharge/getPayPrice`, { data: params }, '1')
   return invokeAuthenticate(`${baseUrl}/electronicRecharge/getPayPrice`, { data: params }, '1')
 }
+// 获取应付金额
+export const getPayFee = params => {
+  // return invokeAuthenticate(`https://zbase.dev.ztosys.com/_index/mock/prd6g9zgn/electronicRecharge/getPayFee`, { data: params }, '1')
+  return invokeAuthenticate(`${baseUrl}/electronicRecharge/getPayFee`, { data: params }, '1')
+}
 // 图片验证码
 export const getGraphicVerificationCodeCommon = params => {
   // return invokeAuthenticate(`https://zbase.dev.ztosys.com/_index/mock/prd6g9zgn/getGraphicVerificationCodeCommon`, { data: params }, '1')
   return invokeAuthenticate(`${baseUrl}/getGraphicVerificationCodeCommon`, { data: params }, '1')
 }
-// 短信验证码
+// 获取短信验证码 - 输入手机号认证
 export const getSmsCodeCommon = params => {
   // return invokeAuthenticate(`https://zbase.dev.ztosys.com/_index/mock/prd6g9zgn/getSmsCodeCommon`, { data: params }, '1')
   return invokeAuthenticate(`${baseUrl}/getSmsCodeCommon`, { data: params }, '1')
 }
-// 手机号提交验证
+// 获取短信验证码 - 面单手机号认证
+export const sendSmsByEOrder = params => {
+  // return invokeAuthenticate(`https://zbase.dev.ztosys.com/_index/mock/prd6g9zgn/sendSmsByEOrder`, { data: params }, '1')
+  return invokeAuthenticate(`${baseUrl}/sendSmsByEOrder`, { data: params }, '1')
+}
+// 手机号提交验证 - 输入手机号认证
 export const smsCheck = params => {
   // return invokeAuthenticate(`https://zbase.dev.ztosys.com/_index/mock/prd6g9zgn/smsCheck`, { data: params }, '1')
   return invokeAuthenticate(`${baseUrl}/smsCheck`, { data: params }, '1')
+}
+// 手机号提交验证 - 面单手机号认证
+export const checkSmsByEOrder = params => {
+  // return invokeAuthenticate(`https://zbase.dev.ztosys.com/_index/mock/prd6g9zgn/checkSmsByEOrder`, { data: params }, '1')
+  return invokeAuthenticate(`${baseUrl}/checkSmsByEOrder`, { data: params }, '1')
+}
+// 提醒网点配置报价
+export const remindConfigurePrice = params => {
+  // return invokeAuthenticate(`https://zbase.dev.ztosys.com/_index/mock/prd6g9zgn/electronicRecharge/remindConfigurePrice`, { data: params }, '1')
+  return invokeAuthenticate(`${baseUrl}/electronicRecharge/remindConfigurePrice`, { data: params }, '1')
 }
 // 创建业务订单
 export const createRechargeOrder = params => {

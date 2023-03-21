@@ -110,6 +110,9 @@ body {
           color: #999;
         }
       }
+      &.notclick{
+        pointer-events: none;
+      }
     }
   }
   .sheet-paytype {

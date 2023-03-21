@@ -22,8 +22,8 @@
           </view>
           <view class="sheet-type" :class="!siteCheckedAccount.siteCode ? 'disable' : ''" @tap="toQuerySheet">
             <view class="type-title">面单账号</view>
-            <view class="type-value arrow" :class="{ gray: !sheetCheckedAccount.platformId }">{{
-              !siteCheckedAccount.siteCode ? '请先选择合作网点' : sheetCheckedAccount.platformId || '请选择面单账号'
+            <view class="type-value arrow" :class="{ gray: !sheetCheckedAccount.eleNo }">{{
+              !siteCheckedAccount.siteCode ? '请先选择合作网点' : sheetCheckedAccount.eleNo || '请选择面单账号'
             }}</view>
           </view>
         </view>
@@ -40,8 +40,8 @@
           </view>
           <view class="sheet-type" :class="!realMobile ? 'disable' : ''" @tap="showSheetPopup">
             <view class="type-title">面单账号</view>
-            <view class="type-value arrow" :class="{ gray: !sheetCheckedByMobile.platformId }">{{
-              !realMobile ? '请先填写手机号' : sheetCheckedByMobile.platformId || '请选择面单账号'
+            <view class="type-value arrow" :class="{ gray: !sheetCheckedByMobile.eleNo }">{{
+              !realMobile ? '请先填写手机号' : sheetCheckedByMobile.eleNo || '请选择面单账号'
             }}</view>
           </view>
         </view>
@@ -52,7 +52,13 @@
           >{{ payPrice.unitPrice || '暂无单价（选择面单号自动带出）' }}{{ payPrice.unitPrice ? '元' : '' }}</view
         >
       </view>
-      <view class="sheet-type last linefeed">
+      <view
+        class="sheet-type last linefeed"
+        :class="{
+          notclick:
+            !payPrice.unitPrice && (sheetType === 'account' ? !sheetCheckedAccount.eleNo : !sheetCheckedByMobile.eleNo)
+        }"
+      >
         <view class="type-title">充值数量</view>
         <view class="num-list">
           <view
@@ -61,10 +67,10 @@
             class="num-item"
             :class="{ checked: numChecked === item }"
             @tap="checkNum(item)"
-            >{{ item }}单</view
-          >
+            >{{ item }}单
+          </view>
           <view class="num-input-box">
-            <input type="number" class="num-input" placeholder="请输入数量" />
+            <input v-model="numText" type="number" class="num-input" placeholder="请输入数量" @blur="changeNum" />
             <view class="num-unit">单</view>
           </view>
         </view>
@@ -94,7 +100,7 @@
     <view class="sheet-footer">
       <view class="sheet-amount" @tap="checkPrice">
         应付金额：
-        <view class="amount-text">￥200</view>
+        <view class="amount-text">{{ amount }}</view>
         <view class="amount-icon" :class="{ open: pricePopupSwitch }"></view>
       </view>
       <view class="sheet-submit">立即充值</view>
@@ -138,7 +144,6 @@ import mobileVerification from './components/mobileVerification'
 import vanPopup from '../../../../components/popup/index'
 import {
   getSheetListApi,
-  getPayPriceApi,
   createMiniOrderApi,
   toPayApi,
   cancelOrderApi,
@@ -147,6 +152,7 @@ import {
   miniappLogin,
   login,
   wxLogin,
+  getPayPriceApi,
   phoneAuth,
   querySheetByMobile
 } from '../../../../utils/service'
@@ -173,6 +179,8 @@ export default {
       pricePopupSwitch: false, // 金额详情弹窗开关状态
       numList: [100, 500, 1000, 5000], // 充值单位
       numChecked: null, // 选中的充值单位
+      numText: '', // 输入的充值单位
+      amount: 0, // 应付金额
       sheetListByMobile: [
         {
           eleNo: '1',
@@ -231,6 +239,42 @@ export default {
     // 选中充值单位
     checkNum(item) {
       this.numChecked = item
+      this.getAmount()
+    },
+    // 输入充值单位
+    changeNum() {
+      if (parseInt(this.numText) < this.payPrice.minBuyCount) {
+        uni.showToast({
+          title: `充值数量最少不能低于${this.payPrice.minBuyCount}个`,
+          icon: 'none',
+          mask: true
+        })
+        this.numText = ''
+        return
+      }
+      if (parseInt(this.numText) > this.payPrice.maxBuyCount) {
+        uni.showToast({
+          title: `充值数量最多不能超过${this.payPrice.maxBuyCount}个`,
+          icon: 'none',
+          mask: true
+        })
+        this.numText = ''
+        return
+      }
+      this.numChecked = parseInt(this.numText)
+    },
+    // 获取应付金额
+    async getAmount() {
+      const params = {
+        payType: 2,
+        companyId: sheetType === 'account' ? sheetCheckedAccount.eleNo : sheetCheckedByMobile.eleNo,
+        siteCode: sheetType === 'account' ? sheetCheckedAccount.siteCode : sheetCheckedByMobile.siteCode,
+        quantity: this.numChecked
+      }
+      const res = await getPayPriceApi(params)
+      if (res.status && res.result) {
+        this.amount = res.result
+      }
     },
     // 跳转选择合作网点页面
     toQuerySite() {
