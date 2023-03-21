@@ -298,12 +298,23 @@ export const menuList = [{
 }, {
   url: 'pagesPackage/center/page/changeMobile/changeMobile',
   name: '更换手机号'
+}, {
+  url: 'pagesPackage/customerBusinessCard/businessCard',
+  name: '客户名片信息'
+}, {
+  url: 'pagesPackage/customerBusinessCard/leaflet',
+  name: '客户名片信息/快递管家宣传页面'
+}, {
+  url: 'pagesPackage/customerBusinessCard/checkLinkCode/checkLinkCode',
+  name: '客户名片信息/验证'
 }]
+
+
 export function formatName(url) {
   if (!url) return ''
   const menu = menuList.filter(item => item.url === url)
   if (menu.length > 0) {
     return menu[0].name
   }
-  return ''
+  return url
 }
