@@ -26,11 +26,14 @@
         }}</view>
       </view>
     </view>
+    <!-- 手机号验证 -->
+    <mobile-verification ref="mobilePopup" :item="sheetItem" @success="sheetCheckSuccess"></mobile-verification>
   </view>
 </template>
 
 <script>
 import { mapMutations, mapActions } from 'vuex'
+import mobileVerification from '../components/mobileVerification'
 import {
   queryCurrentUserBindedSheet,
   querySheetByAccountOrShopName,
@@ -38,13 +41,14 @@ import {
 } from '../../../../../utils/service'
 
 export default {
-  components: {},
+  components: { mobileVerification },
   data() {
     return {
       keyword: '', // 输入的关键字
       siteCode: '', // 网点编号
       sheetList: [],
-      sheetHistoryList: []
+      sheetHistoryList: [],
+      sheetItem: {} // 需要验证的面单信息
     }
   },
   onLoad(options) {
@@ -57,7 +61,7 @@ export default {
     async checkSheet(item) {
       console.log(item, 'sheetItem')
       const params = {
-        mobile: '15901818772',
+        mobile: item.mobilePhone,
         siteCode: item.siteCode,
         sheetAccount: item.eleNo
       }
@@ -65,8 +69,8 @@ export default {
       const res = await electronicAccountAuth(params)
       console.log(res, '认证结果')
       if (!res.status) {
-        console.log('弹验证弹窗')
-        // this.$$refs.mobileCheck.open()
+        this.sheetItem = item
+        this.$refs.mobilePopup.open()
       } else {
         // 储存选中面单
         this.SET_SHEET_CHECKED_ACCOUNT(item)
@@ -103,6 +107,10 @@ export default {
       if (res && res.result && res.result.list.length) {
         this.sheetList = res.result.list
       }
+    },
+    // 面单手机号验证成功
+    sheetCheckSuccess() {
+      this.checkSheet(this.sheetItem)
     }
   }
 }

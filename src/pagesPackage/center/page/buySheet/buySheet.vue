@@ -55,10 +55,14 @@
       <view class="sheet-type last linefeed">
         <view class="type-title">充值数量</view>
         <view class="num-list">
-          <view class="num-item">100单</view>
-          <view class="num-item">500单</view>
-          <view class="num-item">1000单</view>
-          <view class="num-item">5000单</view>
+          <view
+            v-for="(item, index) in numList"
+            :key="index"
+            class="num-item"
+            :class="{ checked: numChecked === item }"
+            @tap="checkNum(item)"
+            >{{ item }}单</view
+          >
           <view class="num-input-box">
             <input type="number" class="num-input" placeholder="请输入数量" />
             <view class="num-unit">单</view>
@@ -117,16 +121,20 @@
         }
       "
     ></price>
+    <!-- 手机号验证 -->
+    <mobile-verification ref="mobilePopup" :item="item" @success="phoneCheckSuccess"></mobile-verification>
   </view>
 </template>
 
 <script>
 import { mapState } from 'vuex'
-import agreement from './components/agreement'
-import sheetListByMobile from './components/sheetListByMobile'
+import { getPlatform } from '@/utils/compatible'
+import { isMobile } from '../../../../utils/util'
 import price from './components/price'
 import loginHint from './components/loginHint'
-import { getPlatform } from '@/utils/compatible'
+import agreement from './components/agreement'
+import sheetListByMobile from './components/sheetListByMobile'
+import mobileVerification from './components/mobileVerification'
 import vanPopup from '../../../../components/popup/index'
 import {
   getSheetListApi,
@@ -150,17 +158,21 @@ export default {
     sheetListByMobile,
     price,
     loginHint,
+    mobileVerification,
     vanPopup
   },
   data() {
     return {
       platfrom: getPlatform(),
+      item: null, // 用于做手机号验证
       phone: '', // 输入的手机号
       loginStauts: null, // 是否登录
       sheetType: 'account', // 充值方式
       realMobile: '', // 已认证的手机号
       agreementChecked: false, // 协议状态
       pricePopupSwitch: false, // 金额详情弹窗开关状态
+      numList: [100, 500, 1000, 5000], // 充值单位
+      numChecked: null, // 选中的充值单位
       sheetListByMobile: [
         {
           eleNo: '1',
@@ -216,6 +228,10 @@ export default {
     agreementOpen() {
       this.$refs.agreement.open()
     },
+    // 选中充值单位
+    checkNum(item) {
+      this.numChecked = item
+    },
     // 跳转选择合作网点页面
     toQuerySite() {
       uni.navigateTo({
@@ -241,13 +257,28 @@ export default {
       if (!this.phone) {
         return
       }
+      if (!isMobile(this.phone)) {
+        uni.showToast({
+          title: '手机号格式有误',
+          icon: 'none',
+          mask: true
+        })
+        return
+      }
       const res = await phoneAuth({ mobile: this.phone })
-      if (res.status) {
+      if (!res.status) {
+        this.item = {
+          mobilePhone: this.phone
+        }
+        this.$refs.mobilePopup.open()
+      } else {
         this.realMobile = this.phone
         this.searchSheetByMobile()
-      } else {
-        console.log('弹验证弹窗')
       }
+    },
+    // 手机号验证通过
+    phoneCheckSuccess() {
+      this.checkPhone()
     },
     // 手机号查面单 - 查询电子面单列表
     async searchSheetByMobile() {
@@ -791,10 +822,7 @@ export default {
                   })
                   return false
                 }
-                // this.setData({
-                //   needLogin: true
-                // })
-                console.log(app.globalData.store.getters)
+                console.log(app.globalData.store.getters, '微信授权信息')
                 return true
               })
           } else {
@@ -806,6 +834,9 @@ export default {
 
       return true
     },
+
+    // 判断支付宝登录搜全
+    handleAlipayUserAuth() {},
 
     /**
      * 获取用户信息
