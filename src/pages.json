@@ -880,9 +880,27 @@
           "path": "center/page/buySheet/buySheet",
           "style": {
             "enablePullDownRefresh": false,
-            "navigationBarBackgroundColor": "#3b95fa",
+            "navigationBarBackgroundColor": "#ffffff",
             "navigationBarTextStyle": "black",
-            "navigationBarTitleText": "购买面单"
+            "navigationBarTitleText": "面单充值"
+          }
+        },
+        {
+          "path": "center/page/buySheet/querySite/querySite",
+          "style": {
+            "enablePullDownRefresh": false,
+            "navigationBarBackgroundColor": "#ffffff",
+            "navigationBarTextStyle": "black",
+            "navigationBarTitleText": "选择合作网点"
+          }
+        },
+        {
+          "path": "center/page/buySheet/querySheet/querySheet",
+          "style": {
+            "enablePullDownRefresh": false,
+            "navigationBarBackgroundColor": "#ffffff",
+            "navigationBarTextStyle": "black",
+            "navigationBarTitleText": "选择面单账号"
           }
         },
         {

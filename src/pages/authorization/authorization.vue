@@ -6,14 +6,7 @@
         <view>欢迎使用</view>
         <view>中通快递管家</view>
       </view>
-      <!-- <swiper class="authSwiper" circular="true" previous-margin="40rpx" next-margin="80rpx"  autoplay="true" interval="2000" indicator-dots="true" duration="500">
-    <block wx:for="{{slideImg}}" wx:key="{{index}}">
-      <swiper-item class="swiperItem">
-        <image src="{{item.img}}" class="slide-image" />
-      </swiper-item>
-    </block>
-  </swiper> -->
-      <!-- <button class='auth click' open-type='getUserInfo' bindgetuserinfo='getUserInfo' lang='zh_CN'>获取授权</button> -->
+      <!-- #ifdef MP-WEIXIN -->
       <button v-if="agree" class="authWxLogin" open-type="getPhoneNumber" @getphonenumber="getWxPhoneNumber">
         <image src="/static/images/wxIco.png" class="wxIco"></image>
         <view>微信账户快速登录</view>
@@ -22,7 +15,20 @@
         <image src="/static/images/wxIco.png" class="wxIco"></image>
         <view>微信账户快速登录</view>
       </button>
+      <!-- #endif -->
+      <!-- #ifdef MP-WEIXIN -->
       <view class="phoneLogin" @tap="bindPhonePage">手机号登录</view>
+      <!-- #endif -->
+      <!-- #ifdef MP-ALIPAY -->
+      <button v-if="agree" class="authWxLogin" open-type="getPhoneNumber" @getphonenumber="getWxPhoneNumber">
+        <image src="/static/images/wxIco.png" class="wxIco"></image>
+        <view>支付宝账户快速登录</view>
+      </button>
+      <button v-else class="authWxLogin" @tap="checkAgree">
+        <image src="/static/images/wxIco.png" class="wxIco"></image>
+        <view>支付宝账户快速登录</view>
+      </button>
+      <!-- #endif -->
     </view>
 
     <view class="bottomPrompt" @tap.stop.prevent="onAgree">
@@ -36,13 +42,14 @@
 
 <script>
 import { login, setBuriedPoint, wechatAuthBind, wxGetUserInfo } from '../../utils/service'
-import { urlBuilder } from '../../utils/util'
+import { getPlatform } from '@/utils/compatible'
 import { tryGoToNewBill } from '../../utils/newBill'
 
 const app = getApp()
 export default {
   data() {
     return {
+      platfrom: getPlatform(),
       agree: false,
       options: null,
       // flag: false,
@@ -150,7 +157,7 @@ export default {
         title: '处理中...',
         mask: true
       })
-
+      console.log(e, 'ee')
       if (e.detail.errMsg === 'getPhoneNumber:ok') {
         wechatAuthBind({
           sessionKey: '',

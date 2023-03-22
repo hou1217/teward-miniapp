@@ -155,7 +155,6 @@ function invokeAsync(url, params) {
           wxLogin()
             .then(resWxLogin => miniappLogin(resWxLogin))
             .then(async resMiniLogin => {
-              // debugger
               if (!resMiniLogin) {
                 uni.showModal({
                   title: '温馨提示',
@@ -171,25 +170,9 @@ function invokeAsync(url, params) {
                   }
                 })
                 return false
-              } // debugger
-              // 初始化页面，尝试唤起年度账单
+              }
               resolve(res.data)
             })
-          // uni.showModal({
-          //     title: '温馨提示',
-          //     content: '登录后才可进行更多操作，请登录',
-          //     cancelText: '暂不登录',
-          //     confirmText: '立即登录',
-          //     cancelColor: '#333333',
-          //     confirmColor: '#0659EE',
-          //     success: function (res) {
-          //         if (res.confirm) {
-          //             uni.navigateTo({
-          //                 url: '/pages/authorization/authorization'
-          //             });
-          //         }
-          //     }
-          // });
         } else {
           resolve(res.data)
         }
@@ -210,10 +193,16 @@ export const invokeAuthenticate = (url, params, version) => {
 
   if (userDto && userDto.openid && userDto.openid != undefined && userDto.openid != 'undefined') {
     params.data.openid = userDto.openid
+    console.log(userDto.xToken,'userDto.xToken')
     params.header = {
       'content-type': CONTENT_TYPE,
       'X-Token': userDto.xToken,
-      clientsource: 'miniApp'
+      // #ifdef MP-WEIXIN
+      clientsource: 'miniApp',
+      // #endif
+      // #ifdef MP-ALIPAY
+      clientsource: 'alipay'
+      // #endif
     }
     if (ENV === 'test2') {
       params.header['x-dubbo-tag'] = 'fat2'
@@ -244,7 +233,12 @@ function invokePermit(url, params, version) {
     params.method = 'POST'
     params.header = {
       'content-type': CONTENT_TYPE,
-      clientsource: 'miniApp'
+      // #ifdef MP-WEIXIN
+      clientsource: 'miniApp',
+      // #endif
+      // #ifdef MP-ALIPAY
+      clientsource: 'alipay'
+      // #endif
     }
     if (ENV === 'test2') {
       params.header['x-dubbo-tag'] = 'fat2'
@@ -936,8 +930,9 @@ export const wxGetUserInfo = () => {
       }
     })
   })
-} // 获取微信登录凭证
+} 
 
+// 获取微信/支付宝登录凭证
 export const wxLogin = () => {
   return new Promise((resolve, reject) => {
     uni.login({
@@ -952,7 +947,7 @@ export const wxLogin = () => {
     })
   })
 }
-/** 登录获取用户信息
+/** 微信 - 登录获取用户信息
  *
  * @param {Object} params {code: ''}
  */
@@ -1057,22 +1052,101 @@ export const miniappLogin = params => {
   })
 } // 登录
 
+/** 支付宝 - 登录获取用户信息
+ *
+ * @param {Object} params {code: ''}
+ */
+
+export const alipayLogin = params => {
+  return new Promise((resolve, reject) => {
+    invokePermitNoOpenid(`${baseUrl}/getTokenInfoByAuthCode`, { data: params }, '', '3')
+      .then(async res => {
+        console.log(res, '支付宝auth_code换取的信息')
+        if (res.status) {
+          if (!res.result.mobile) {
+            console.log('用户未绑定手机号，跳转到绑定手机号页面', res)
+            dto.setUserDto = {
+              openid: res.result.openid,
+              unionid: res.result.unionid,
+              xToken: res.result.token
+            }
+            console.log(getApp().globalData.store)
+            getApp().globalData.store.dispatch('setState', {
+              sessionKey: '',
+              openID: res.result.openid,
+              unionID: res.result.unionid,
+              bindShopSwitch: res.result.bindShopSwitch
+            })
+
+            resolve(false)
+          } else {
+            dto.setUserDto = {
+              openid: res.result.openid,
+              unionid: res.result.unionid,
+              xToken: res.result.token
+            }
+            console.log('getApp()', getApp()) // 灰度接口依赖用户信息，所以在接口成功逻辑里调用
+
+            const resGrayMap = await grayApi({
+              FuncNames: ['all'],
+              userId: res.result.userId,
+              userName: res.result.username
+            }) //  获取灰度值
+
+            let grayMap = {}
+
+            if (resGrayMap.status) {
+              if (resGrayMap.result && resGrayMap.result.grayMap) {
+                grayMap = resGrayMap.result.grayMap
+              }
+            }
+            getApp().globalData.store.dispatch('setState', {
+              grayMap,
+              sessionKey: '',
+              openID: res.result.openid,
+              unionID: res.result.unionid,
+              mobile: res.result.mobile,
+              userName: res.result.username,
+              userId: res.result.userId,
+              bindShopSwitch: res.result.bindShopSwitch,
+              xToken: res.result.token
+            })
+
+            if (getApp().globalData) {
+              getApp().globalData.supportPrinters = res.result.supportPrinterList
+            } // 保存手机号到缓存
+
+            let accountList = uni.getStorageSync('accountList')
+
+            if (!accountList) {
+              accountList = [res.result.mobile]
+            } else if (accountList && accountList.indexOf(res.result.mobile) === -1) {
+              accountList.push(res.result.mobile)
+            }
+
+            uni.setStorageSync('accountList', accountList)
+            resolve(true)
+          }
+        } else {
+          console.log('获取后台用户信息失败', res)
+          reject(false)
+        }
+      })
+      .catch(err => {
+        console.log('获取后台用户信息出错', err)
+        reject(false)
+      })
+  })
+} // 登录
+
 export const login = () => {
   return new Promise((resolve, reject) => {
-    // wx.showLoading({
-    //   title: '加载中...',
-    //   mask: true
-    // })
     wxLogin()
       .then(res => miniappLogin(res))
       .then(res => {
-        // wx.hideLoading()
         if (!res) {
-          resolve() // wx.navigateTo({
-          //   url: '/pages/authorization/authorization'
-          // })
+          resolve()
         }
-
         resolve(res)
       })
   })
@@ -1995,6 +2069,110 @@ export const newRealNameCust = params => {
   return invokeAuthenticate(`${baseUrl}/newRealName`, { data: params }, '1')
 }
 
+// ------ 面单充值新增接口 ------- //
+// 查询用户已绑定面单
+export const queryCurrentUserBindedSheet = params => {
+  // return invokeAuthenticate(`https://zbase.dev.ztosys.com/_index/mock/prd6g9zgn/queryCurrentUserBindedSheet`, { data: params }, '1')
+  return invokeAuthenticate(`${baseUrl}/queryCurrentUserBindedSheet`, { data: params }, '1')
+}
+// 网点模糊查询
+export const querySitesByName = params => {
+  // return invokeAuthenticate(`https://zbase.dev.ztosys.com/_index/mock/prd6g9zgn/querySitesByName`, { data: params }, '1')
+  return invokeAuthenticate(`${baseUrl}/querySitesByName`, { data: params }, '1')
+}
+// 面单模糊查询
+export const querySheetByAccountOrShopName = params => {
+  // return invokeAuthenticate(`https://zbase.dev.ztosys.com/_index/mock/prd6g9zgn/querySheetByAccountOrShopName`, { data: params }, '1')
+  return invokeAuthenticate(`${baseUrl}/querySheetByAccountOrShopName`, { data: params }, '1')
+}
+// 面单权限认证
+export const electronicAccountAuth = params => {
+  // return invokeAuthenticate(`https://zbase.dev.ztosys.com/_index/mock/prd6g9zgn/electronicAccountAuth`, { data: params }, '1')
+  return invokeAuthenticate(`${baseUrl}/electronicAccountAuth`, { data: params }, '1')
+}
+// 手机号权限认证
+export const phoneAuth = params => {
+  // return invokeAuthenticate(`https://zbase.dev.ztosys.com/_index/mock/prd6g9zgn/phoneAuth`, { data: params }, '1')
+  return invokeAuthenticate(`${baseUrl}/phoneAuth`, { data: params }, '1')
+}
+// 手机号查询面单
+export const querySheetByMobile = params => {
+  // return invokeAuthenticate(`https://zbase.dev.ztosys.com/_index/mock/prd6g9zgn/querySheetByMobile`, { data: params }, '1')
+  return invokeAuthenticate(`${baseUrl}/querySheetByMobile`, { data: params }, '1')
+}
+// 报价查询
+export const getPayPrice = params => {
+  // return invokeAuthenticate(`https://zbase.dev.ztosys.com/_index/mock/prd6g9zgn/electronicRecharge/getPayPrice`, { data: params }, '1')
+  return invokeAuthenticate(`${baseUrl}/electronicRecharge/getPayPrice`, { data: params }, '1')
+}
+// 获取应付金额
+export const getPayFee = params => {
+  // return invokeAuthenticate(`https://zbase.dev.ztosys.com/_index/mock/prd6g9zgn/electronicRecharge/getPayFee`, { data: params }, '1')
+  return invokeAuthenticate(`${baseUrl}/electronicRecharge/getPayFee`, { data: params }, '1')
+}
+// 图片验证码
+export const getGraphicVerificationCodeCommon = params => {
+  // return invokeAuthenticate(`https://zbase.dev.ztosys.com/_index/mock/prd6g9zgn/getGraphicVerificationCodeCommon`, { data: params }, '1')
+  return invokeAuthenticate(`${baseUrl}/getGraphicVerificationCodeCommon`, { data: params }, '1')
+}
+// 获取短信验证码 - 输入手机号认证
+export const getSmsCodeCommon = params => {
+  // return invokeAuthenticate(`https://zbase.dev.ztosys.com/_index/mock/prd6g9zgn/getSmsCodeCommon`, { data: params }, '1')
+  return invokeAuthenticate(`${baseUrl}/getSmsCodeCommon`, { data: params }, '1')
+}
+// 获取短信验证码 - 面单手机号认证
+export const sendSmsByEOrder = params => {
+  // return invokeAuthenticate(`https://zbase.dev.ztosys.com/_index/mock/prd6g9zgn/sendSmsByEOrder`, { data: params }, '1')
+  return invokeAuthenticate(`${baseUrl}/sendSmsByEOrder`, { data: params }, '1')
+}
+// 手机号提交验证 - 输入手机号认证
+export const smsCheck = params => {
+  // return invokeAuthenticate(`https://zbase.dev.ztosys.com/_index/mock/prd6g9zgn/smsCheck`, { data: params }, '1')
+  return invokeAuthenticate(`${baseUrl}/smsCheck`, { data: params }, '1')
+}
+// 手机号提交验证 - 面单手机号认证
+export const checkSmsByEOrder = params => {
+  // return invokeAuthenticate(`https://zbase.dev.ztosys.com/_index/mock/prd6g9zgn/checkSmsByEOrder`, { data: params }, '1')
+  return invokeAuthenticate(`${baseUrl}/checkSmsByEOrder`, { data: params }, '1')
+}
+// 提醒网点配置报价
+export const remindConfigurePrice = params => {
+  // return invokeAuthenticate(`https://zbase.dev.ztosys.com/_index/mock/prd6g9zgn/electronicRecharge/remindConfigurePrice`, { data: params }, '1')
+  return invokeAuthenticate(`${baseUrl}/electronicRecharge/remindConfigurePrice`, { data: params }, '1')
+}
+// 创建业务订单
+export const createRechargeOrder = params => {
+  return invokeAuthenticate(`${baseUrl}/createRechargeOrder`, { data: params }, '1')
+}
+// 创建交易单 - 支付宝
+export const createAliPayOrder = params => {
+  return invokeAuthenticate(`${baseUrl}/createAliPayOrder`, { data: params }, '1')
+}
+// 授权签约查询 - 支付宝
+export const getAlipayWallet = params => {
+  return invokeAuthenticate(`${baseUrl}/electronicRecharge/getAlipayWallet`, { data: params }, '1')
+}
+// 获取支付记录
 export const pageRechargeRecord = params => {
   return invokeAuthenticate(`${baseUrl}/electronicRecharge/pageRechargeRecord`, { data: params }, '1')
+}
+// 登录 - 支付宝
+export const loginWithAlipay = params => {
+  return invokeAuthenticate(`${baseUrl}/loginWithAlipay`, { data: params }, '1')
+}
+// 获取token/userID - 支付宝
+export const getTokenInfoByAuthCode = params => {
+  return invokeAuthenticate(`${baseUrl}/getTokenInfoByAuthCode`, { data: params }, '1')
+}
+// 获取用户信息 - 支付宝
+export const getUserInfoCommon = params => {
+  return invokeAuthenticate(`${baseUrl}/getUserInfoCommon`, { data: params }, '1')
+}
+// 下单并创建交易单 - 微信
+export const createMiniOrder = params => {
+  return invokeAuthenticate(`${baseUrl}/createMiniOrder`, { data: params }, '1')
+}
+// 下单并创建交易单 - 支付宝
+export const createAppOrAliPayOrder = params => {
+  return invokeAuthenticate(`${baseUrl}/createAppOrAliPayOrder`, { data: params }, '1')
 }
