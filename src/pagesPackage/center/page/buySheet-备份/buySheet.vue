@@ -1264,9 +1264,9 @@ export default {
     onBuyHistory() {
       console.log('onBuyHistory')
 
-      if (!this.handleUserAuth()) {
-        return
-      }
+      // if (!this.handleUserAuth()) {
+      //   return
+      // }
 
       uni.navigateTo({
         url: this.$urls.CHARGERECORDS

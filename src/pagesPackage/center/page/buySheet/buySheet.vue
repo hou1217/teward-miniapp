@@ -89,7 +89,7 @@
       </view>
       <view class="paytype-more">更多支付方式接入中...</view>
     </view>
-    <view class="pay-history">充值记录</view>
+    <view class="pay-history" @tap="onBuyHistory">充值记录</view>
     <view class="pay-agreement" @tap="agreementChecked = !agreementChecked">
       <view class="agreement-icon" :class="{ checked: agreementChecked }"></view>
       <view class="agreement-text">
@@ -922,10 +922,9 @@ export default {
     onBuyHistory() {
       console.log('onBuyHistory')
 
-      // if (!this.handleUserAuth()) {
-      //   return
-      // }
-
+      if (!this.handleUserAuth()) {
+        return
+      }
       uni.navigateTo({
         url: this.$urls.CHARGERECORDS
       })
