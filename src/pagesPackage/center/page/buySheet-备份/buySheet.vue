@@ -1269,7 +1269,7 @@ export default {
       }
 
       uni.navigateTo({
-        url: '/pagesPackage/center/page/bugSheetHistory/bugSheetHistory'
+        url: this.$urls.CHARGERECORDS
       })
     },
 
