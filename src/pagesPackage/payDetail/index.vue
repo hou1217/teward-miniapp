@@ -16,6 +16,7 @@ import orderFooterSubmit from './components/orderFooterSubmit.vue'
 import { cancelOrderApi } from '@/utils/service'
 import { showToast } from '@/utils/util'
 import { wxPay } from '@/pagesPackage/mixins/wxPay'
+import { getPlatform } from '@/utils/compatible'
 
 export default {
   components: {
@@ -28,11 +29,13 @@ export default {
       options: null,
       orderNo: '',
       orderDetail: {},
-      isFirst: true
+      isFirst: true,
+      platform: ''
     }
   },
   onLoad(options) {
     this.orderNo = options && options.orderNo ? options.orderNo : ''
+    this.platform = getPlatform()
     this.detail()
   },
   onShow() {
@@ -85,8 +88,7 @@ export default {
     },
     async pay(e) {
       if (!(e && e.orderNo)) return
-      const flag = true
-      if (flag) {
+      if (this.platform === 'weixin') {
         // 微信端
         const result = await this.onCharge(e.orderNo)
         if (result.flag) {
@@ -94,7 +96,7 @@ export default {
         } else {
           showToast(result.message || '网络异常，请稍后重试', '', 2000)
         }
-      } else if (!flag) {
+      } else if (this.platform === 'alipay') {
         // 支付宝
       }
     }

@@ -97,6 +97,7 @@
 
 <script>
 import dayjs from 'dayjs'
+import { getPlatform } from '@/utils/compatible'
 import { pageRechargeRecord, cancelOrderApi } from '@/utils/service'
 import MescrollUni from '@/uni_modules/mescroll-uni/components/mescroll-uni/mescroll-uni.vue'
 import { filterEmoji, filterSpace } from '@/utils/regExps'
@@ -153,12 +154,14 @@ export default {
       downOptions: {
         auto: false
       },
-      isBottom: 0
+      isBottom: 0,
+      platform: ''
     }
   },
   onLoad() {
     const temp = dayjs(new Date()).format('YYYY-MM-DD')
     this.range = [temp, temp]
+    this.platform = getPlatform()
   },
   onShow() {
     this.mescroll.scrollTo(0)
@@ -440,8 +443,7 @@ export default {
     },
     async pay(e) {
       if (!(e && e.orderNo)) return
-      const flag = true
-      if (flag) {
+      if (this.platform === 'weixin') {
         // 微信端
         const result = await this.onCharge(e.orderNo)
         if (result.flag) {
@@ -449,7 +451,7 @@ export default {
         } else {
           showToast(result.message || '网络异常，请稍后重试', '', 2000)
         }
-      } else if (!flag) {
+      } else if (this.platform === 'alipay') {
         // 支付宝
       }
     }
