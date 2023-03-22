@@ -1,0 +1,104 @@
+.record-item {
+  margin: 0 auto;
+  margin-top: 20rpx;
+  width: 710rpx;
+  height: 277rpx;
+  box-sizing: border-box;
+  background: #FFFFFF;
+  border-radius: 24rpx;
+
+  font-size: 30rpx;
+  box-shadow: 0 0 14rpx 0 #d4dae5;
+  .topView {
+    width: 100%;
+    height: 166rpx;
+    border-bottom: 1rpx solid #ededed;
+    display: flex;
+    align-items: center;
+    box-sizing: border-box;
+    padding: 0 28rpx;
+    .topView-left{
+      width: 450rpx;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+
+      .topView-left-name {
+        height: 40rpx;
+        font-size: 28rpx;
+        font-family: PingFangSC-Medium, PingFang SC;
+        font-weight: 500;
+        color: #333333;
+        line-height: 40rpx;
+      }
+      .time {
+        height: 37rpx;
+        font-size: 26rpx;
+        font-family: PingFangSC-Regular, PingFang SC;
+        font-weight: 400;
+        color: #999999;
+        line-height: 37rpx;
+        margin-top: 18rpx;
+      }
+    }
+    .topView-right {
+      flex: 1;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: flex-end;
+      .moeny  {
+        height: 45rpx;
+        font-size: 32rpx;
+        font-family: PingFangSC-Medium, PingFang SC;
+        font-weight: 500;
+        color: #333333;
+        line-height: 45rpx;
+      }
+      .status {
+        height: 37rpx;
+        font-size: 26rpx;
+        font-family: PingFangSC-Regular, PingFang SC;
+        font-weight: 400;
+        color: #999999;
+        line-height: 37rpx;
+        margin-top: 16rpx;
+        &.active {
+          color: #F5242D;
+        }
+      }
+    }
+  }
+  .bottomView{
+    width: 100%;
+    height: 110rpx;
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    padding: 0 28rpx;
+    .detail, .concel, .pay {
+      width: 166rpx;
+      height: 54rpx;
+      box-sizing: border-box;
+      border-radius: 44rpx;
+      border: 2rpx solid #E6E6E6;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      
+      font-size: 26rpx;
+      font-family: PingFangSC-Regular, PingFang SC;
+      font-weight: 400;
+      color: #333333;
+      margin-left: 30rpx;
+    }
+    .pay {
+      border: 2rpx solid #0659EE;
+      color: #0659EE;
+    }
+  }
+}
+

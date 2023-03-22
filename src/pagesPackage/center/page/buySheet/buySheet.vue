@@ -1268,12 +1268,12 @@ export default {
     onBuyHistory() {
       console.log('onBuyHistory')
 
-      if (!this.handleUserAuth()) {
-        return
-      }
+      // if (!this.handleUserAuth()) {
+      //   return
+      // }
 
       uni.navigateTo({
-        url: '/pagesPackage/center/page/bugSheetHistory/bugSheetHistory'
+        url: this.$urls.CHARGERECORDS
       })
     },
 

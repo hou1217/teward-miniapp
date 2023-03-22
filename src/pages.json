@@ -877,14 +877,6 @@
           }
         },
         {
-          "path": "center/page/bugSheetHistory/bugSheetHistory",
-          "style": {
-            "navigationBarBackgroundColor": "#3b95fa",
-            "navigationBarTextStyle": "black",
-            "navigationBarTitleText": "充值记录"
-          }
-        },
-        {
           "path": "center/page/buySheet/buySheet",
           "style": {
             "enablePullDownRefresh": false,
@@ -968,6 +960,24 @@
             "enablePullDownRefresh": false,
             "navigationBarBackgroundColor": "#fff",
             "navigationBarTextStyle": "black"
+          }
+        },
+        {
+          "path": "bugSheetHistory/index",
+          "style": {
+            "navigationBarBackgroundColor": "#fff",
+						"navigationBarTextStyle": "black",
+            "navigationBarTitleText": "充值记录",
+            "enablePullDownRefresh": false
+          }
+        },
+        {
+          "path": "payDetail/index",
+          "style": {
+            "navigationBarBackgroundColor": "#fff",
+						"navigationBarTextStyle": "black",
+            "navigationBarTitleText": "充值详情",
+            "enablePullDownRefresh": false
           }
         }
       ]
