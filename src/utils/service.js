@@ -216,7 +216,7 @@ export const invokeAuthenticate = (url, params, version) => {
     } else {
       params.header['X-Ca-Version'] = version
     }
-    if (url === `${baseUrl}/bindEorderAccount`) {
+    if (url === `${baseUrl}/bindEorderAccount` || url === `${baseUrl}/electronicRecharge/pageRechargeRecord`) {
       params.header['content-type'] = 'application/json;charset=UTF-8'
     }
   }
@@ -2153,7 +2153,7 @@ export const getAlipayWallet = params => {
   return invokeAuthenticate(`${baseUrl}/electronicRecharge/getAlipayWallet`, { data: params }, '1')
 }
 // 获取支付记录
-export const pageRechargeRecord = params => {
+export const pageRechargeRecordApi = params => {
   return invokeAuthenticate(`${baseUrl}/electronicRecharge/pageRechargeRecord`, { data: params }, '1')
 }
 // 登录 - 支付宝

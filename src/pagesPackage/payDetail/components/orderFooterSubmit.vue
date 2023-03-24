@@ -14,8 +14,6 @@
 </template>
 
 <script>
-import { isAllEmpty } from '@/utils/validateInfo'
-
 export default {
   name: 'sendFooterSubmit',
   props: {
@@ -33,7 +31,7 @@ export default {
     },
     submitDisable: {
       type: Boolean,
-      default: true
+      default: false
     }
   },
   data() {
@@ -42,7 +40,7 @@ export default {
   computed: {},
 
   mounted() {
-    console.log('---submitDisable:', this.submitDisable)
+    // console.log('---submitDisable:', this.submitDisable)
   },
   methods: {
     concelOrders() {

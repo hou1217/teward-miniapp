@@ -5,6 +5,7 @@
     </view>
     <order-footer-submit
       v-if="orderDetail && orderDetail.status === 1"
+      :submitDisable="!showPay"
       @concelOrders="concelOrders"
       @orderPay="pay"
     ></order-footer-submit>
@@ -46,37 +47,88 @@ export default {
   },
   methods: {
     detail() {
-      // this.orderDetail = {
-      //   lastTime: '2022-03-24 17:35:29',
-      //   orderNo: '124543877877989376',
-      //   siteCode: '02100',
-      //   quantity: '100',
-      //   payTime: '2022-03-24 17:35:29',
-      //   shopName: '抖音7960',
-      //   siteName: '上海',
-      //   eorderName: '菜鸟电子面单',
-      //   currentTime: '2022-03-24 17:35:29',
-      //   payType: '2',
-      //   totalFee: '100.88',
-      //   price: '0.01',
-      //   statusName: '待支付',
-      //   refundPayTime: '2022-03-24 17:35:29',
-      //   electronicAccount: 'ZTO811619334',
-      //   shopId: '7960',
-      //   payName: '微信',
-      //   orderDate: '2022-03-24 17:35:29',
-      //   status: 1,
-      //   money: 1000
-      // }
-      // 接口给的晚
       electronicRechargeOrderDetailApi({
         orderNo: this.orderNo
       })
         .then(res => {
-          if (res.status) {
+          if (res && res.status && res.result) {
+            let platformName = ''
+            switch (res.result.eorderType) {
+              case 1:
+                platformName = '普通电子面单'
+                break
+              case 2:
+                platformName = '菜鸟电子面单'
+                break
+              case 3:
+                platformName = '京东无界电子面单'
+                break
+              case 4:
+                platformName = '协议快递员'
+                break
+              case 5:
+                platformName = '拼多多电子面单'
+                break
+              case 6:
+                platformName = '抖店'
+                break
+              case 7:
+                platformName = '快手'
+                break
+              case 74:
+                platformName = '星联电子面单'
+                break
+            }
+            const status = res.result.status
+            let statusStr = ''
+            switch (status) {
+              case null:
+                statusStr = ''
+                break
+              case 1:
+                statusStr = '待付款'
+                break
+              case 2:
+                statusStr = '待充号'
+                break
+              case 3:
+                statusStr = '已冲号'
+                break
+              case 4:
+                statusStr = '退款中'
+                break
+              case 5:
+                statusStr = '已退款'
+                break
+              case 6:
+                statusStr = '已取消'
+                break
+              case 7:
+                statusStr = '已关闭'
+                break
+              default:
+                statusStr = ''
+                break
+            }
+
+            // 是否展示立即支付
+            let platform = ''
+            let showPay = false
+            if (res.result.payType === 1) {
+              platform = 'alipay'
+            } else if (res.result.payType === 2) {
+              platform = 'weixin'
+            }
+            if (this.platform === platform) {
+              showPay = true
+            }
+
             this.orderDetail = {
               ...this.orderDetail,
-              ...res.result
+              ...res.result,
+              platformName,
+              statusStr,
+              showPay
             }
           }
         })
@@ -84,15 +136,28 @@ export default {
           showToast(err.message || '网络异常，请稍后重试', '', 2000)
         })
     },
-    async concelOrders(e) {
-      if (!(e && e.orderNo)) return
+    concelOrders() {
+      uni.showModal({
+        title: '提示',
+        content: '您确定要取消订单吗?',
+        confirmText: '确认',
+        cancelText: '取消',
+        success: res => {
+          if (res.confirm) {
+            this.concelDeOrder()
+          }
+        }
+      })
+    },
+    async concelDeOrder() {
       try {
         const res = await cancelOrderApi({
-          orderNo: e.orderNo
+          orderNo: this.orderNo
         })
         if (res.status) {
-          // 获取充值记录
-          this.handleSearch()
+          showToast('取消成功', '', 2000)
+          // 刷新详情
+          this.detail()
         } else {
           showToast(res.message || '网络异常，请稍后重试', '', 2000)
         }

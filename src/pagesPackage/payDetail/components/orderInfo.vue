@@ -4,61 +4,61 @@
       <view class="topsf">
         <view class="payable">
           <text class="payable-left">应付金额</text>
-          <text class="payable-right" :class="{ active: obj && obj.status === 1 }">{{ statusStr }}</text>
+          <text class="payable-right" :class="{ active: obj && obj.status === 1 }">{{ obj.statusStr }}</text>
         </view>
-        <view v-if="obj && obj.money" class="payStatus">{{ obj.money }}<span class="yuan">元</span></view>
+        <view class="payStatus">{{ obj.totalFee ? obj.totalFee : '-' }}<span class="yuan">元</span></view>
       </view>
       <view class="title">充值信息</view>
-      <view v-if="obj.electronicAccount" class="item itemTop">
+      <view class="item itemTop">
         <view class="item-name">电子面单账号:</view>
-        <view class="item-txt">{{ obj.electronicAccount }}</view>
+        <view class="item-txt">{{ obj.electronicAccount ? obj.electronicAccount : '-' }}</view>
       </view>
-      <view v-if="obj.shopName" class="item itemTop">
+      <view class="item itemTop">
         <view class="item-name">店铺名称:</view>
-        <view class="item-txt">{{ obj.shopName }}</view>
+        <view class="item-txt">{{ obj.shopName ? obj.shopName : '-' }}</view>
       </view>
       <view class="item itemTop">
         <view class="item-name">平台:</view>
-        <view class="item-txt">拼多多电子面单</view>
+        <view class="item-txt">{{ obj.platformName ? obj.platformName : '-' }}</view>
       </view>
 
-      <view v-if="obj.siteName" class="item itemTop">
+      <view class="item itemTop">
         <view class="item-name">合作网点:</view>
-        <view class="item-txt">{{ obj.siteName }}</view>
+        <view class="item-txt">{{ obj.siteName ? obj.siteName : '-' }}</view>
       </view>
-      <view v-if="obj.eorderName" class="item itemTop">
+      <view class="item itemTop">
         <view class="item-name">面单类型:</view>
-        <view class="item-txt">{{ obj.eorderName }}</view>
+        <view class="item-txt">{{ obj.eorderName ? obj.eorderName : '-' }}</view>
       </view>
-      <view v-if="obj.price" class="item itemTop">
+      <view class="item itemTop">
         <view class="item-name">面单单价:</view>
-        <view class="item-txt">{{ obj.price }}</view>
+        <view class="item-txt">{{ obj.price ? obj.price : '-' }}<span>元</span></view>
       </view>
-      <view v-if="obj.quantity" class="item itemTop">
+      <view class="item itemTop">
         <view class="item-name">购买数量:</view>
-        <view class="item-txt">{{ obj.quantity }}</view>
+        <view class="item-txt">{{ obj.quantity ? obj.quantity : '-' }}</view>
       </view>
       <view class="item itemTop">
         <view class="item-name">面单金额:</view>
-        <view class="item-txt">3445565665665</view>
+        <view class="item-txt">{{ obj.payFee ? obj.payFee : '-' }}</view>
       </view>
       <view class="item itemTop">
         <view class="item-name">服务费:</view>
-        <view class="item-txt">3445565665665</view>
+        <view class="item-txt">{{ obj.serviceFee ? obj.serviceFee : '-' }}</view>
       </view>
-      <view v-if="obj.payName" class="item itemTop">
+      <view class="item itemTop">
         <view class="item-name">支付方式:</view>
-        <view class="item-txt">{{ obj.payName }}</view>
+        <view class="item-txt">{{ obj.payName ? obj.payName : '-' }}</view>
       </view>
 
       <view class="title sdTop">订单信息</view>
-      <view v-if="obj.orderNo" class="item itemTop">
+      <view class="item itemTop">
         <view class="item-name">订单编号:</view>
-        <view class="item-txt">{{ obj.orderNo }}</view>
+        <view class="item-txt">{{ obj.orderNo ? obj.orderNo : '-' }}</view>
       </view>
       <view v-if="obj.orderDate" class="item">
         <view class="item-name">下单时间:</view>
-        <view class="item-txt">{{ obj.orderDate }}</view>
+        <view class="item-txt">{{ obj.orderDate ? obj.orderDate : '-' }}</view>
       </view>
     </view>
   </view>
@@ -70,36 +70,11 @@ export default {
     obj: {
       type: Object,
       default() {
-        return {
-          status: 1,
-          money: 1001
-        }
+        return {}
       }
     }
   },
-  computed: {
-    statusStr() {
-      const { status } = this.obj
-      let str = ''
-      switch (status) {
-        case 1:
-          str = '待付款'
-          break
-        case 2:
-          str = '待充值'
-          break
-        case 3:
-          str = '已充值'
-          break
-        case 4:
-          str = '已取消'
-          break
-        default:
-          break
-      }
-      return str
-    }
-  }
+  computed: {}
 }
 </script>
 

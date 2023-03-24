@@ -93,16 +93,30 @@ export default {
         let params
         let res
         // 发送验证码 - 自填手机号
-        if (type === 'mobile') {
+        if (this.type === 'mobile') {
           params = {
             picId: this.imgData.picId,
             picCode: this.imgCode,
             mobile: this.item.mobilePhone
           }
           res = await getSmsCodeCommon(params)
+          if (res.status) {
+            uni.showToast({
+              title: '验证码发送成功',
+              icon: 'none',
+              mask: true
+            })
+            this.countdown()
+          } else {
+            uni.showToast({
+              title: '验证码发送失败，请重试',
+              icon: 'none',
+              mask: true
+            })
+          }
         }
         // 发送验证码 - 面单手机号
-        if (type === 'sheet') {
+        if (this.type === 'sheet') {
           params = {
             picId: this.imgData.picId,
             picCode: this.imgCode,
@@ -110,20 +124,20 @@ export default {
             sheetAccount: this.item.eleNo
           }
           res = await sendSmsByEOrder(params)
-        }
-        if (res.status) {
-          uni.showToast({
-            title: '验证码发送成功',
-            icon: 'none',
-            mask: true
-          })
-          this.countdown()
-        } else {
-          uni.showToast({
-            title: '验证码发送失败，请重试',
-            icon: 'none',
-            mask: true
-          })
+          if (res.status) {
+            uni.showToast({
+              title: '验证码发送成功',
+              icon: 'none',
+              mask: true
+            })
+            this.countdown()
+          } else {
+            uni.showToast({
+              title: '验证码发送失败，请重试',
+              icon: 'none',
+              mask: true
+            })
+          }
         }
       } else {
         uni.showToast({

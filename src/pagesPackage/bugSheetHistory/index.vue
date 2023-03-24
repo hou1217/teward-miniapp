@@ -98,12 +98,11 @@
 <script>
 import dayjs from 'dayjs'
 import { getPlatform } from '@/utils/compatible'
-import { pageRechargeRecord, cancelOrderApi } from '@/utils/service'
+import { pageRechargeRecordApi, cancelOrderApi } from '@/utils/service'
 import MescrollUni from '@/uni_modules/mescroll-uni/components/mescroll-uni/mescroll-uni.vue'
 import { filterEmoji, filterSpace } from '@/utils/regExps'
 import { showToast } from '@/utils/util'
 import { wxPay } from '@/pagesPackage/mixins/wxPay'
-
 import tabList from './components/tabList/tabList.vue'
 import chargeItem from './components/chargeItem/chargeItem'
 import listEmpty from './components/listEmpty/listEmpty'
@@ -137,7 +136,7 @@ export default {
       upOptions: {
         auto: false,
         textLoading: '加载中 ...', // 上拉加载中的文本
-        textNoMore: '- 仅展示近一年数据 -', // 没有更多数据的提示文本
+        textNoMore: '- 没有更多了 -', // 没有更多数据的提示文本
         page: { num: 0, size: 5 }, // 默认值
         noMoreSize: 3, // 如果列表已无数据,可设置列表的总数量要大于5条才显示无更多数据;
         // 列表第一页无任何数据时,显示的空布局
@@ -155,7 +154,8 @@ export default {
         auto: false
       },
       isBottom: 0,
-      platform: ''
+      platform: '',
+      deleteItem: null
     }
   },
   onLoad() {
@@ -191,44 +191,26 @@ export default {
         const temp = dayjs(new Date()).format('YYYY-MM-DD')
         rangeTime = [temp, temp]
       }
-      pageRechargeRecord({
-        channel: 'alipay',
-        electronicAccount: this.search ? this.search : null,
+      const params = {
+        channel: this.platform,
         pageSize: this.pageSize,
         current: this.pageNum,
         status: this.status,
         startTime: `${rangeTime[0]} 00:00:00`,
-        endTime: `${rangeTime[1]} 00:00:00`,
+        endTime: `${rangeTime[1]} 23:59:59`,
         timeType: 1
-      })
+      }
+      if (this.search) {
+        params.electronicAccount = this.search ? this.search : null
+      }
+
+      pageRechargeRecordApi(params)
         .then(res => {
           let content = this.listData
           if (this.pageNum === 1) {
             content = []
           }
-          let list = [
-            {
-              lastTime: '2022-03-24 17:35:29',
-              orderNo: '124543877877989376',
-              siteCode: '02100',
-              quantity: '100',
-              payTime: '2022-03-24 17:35:29',
-              shopName: '抖音7960',
-              siteName: '上海',
-              eorderName: '菜鸟电子面单',
-              currentTime: '2022-03-24 17:35:29',
-              payType: '2',
-              totalFee: '100.88',
-              price: '0.01',
-              statusName: '待支付',
-              refundPayTime: '2022-03-24 17:35:29',
-              electronicAccount: 'ZTO811619334',
-              shopId: '7960',
-              payName: '微信',
-              orderDate: '2022-03-24 17:35:29',
-              status: 1
-            }
-          ]
+          let list = res.list && Array.isArray(res.list) ? res.list : []
           list = list.map(item => {
             if (item.orderDate) {
               item.orderDate = dayjs(item.orderDate).format('YYYY-MM-DD HH:mm:ss')
@@ -291,8 +273,20 @@ export default {
                 platformName = '星联电子面单'
                 break
             }
+            // 店铺名称-平台-电子面单账号
             const nameShow = `${[item.shopName, platformName, item.electronicAccount].filter(i => !!i).join('-')}`
-            return { ...item, nameShow, statusStr }
+            // 是否展示立即支付
+            let platform = ''
+            let showPay = false
+            if (item.payType === 1) {
+              platform = 'alipay'
+            } else if (item.payType === 2) {
+              platform = 'weixin'
+            }
+            if (this.platform === platform) {
+              showPay = true
+            }
+            return { ...item, nameShow, statusStr, showPay }
           })
           // console.log('-----0:', list)
           setTimeout(() => {
@@ -452,19 +446,38 @@ export default {
         url: `${this.$urls.CHARGEREDETAIL}?orderNo=${e.orderNo}`
       })
     },
-    async concelOrder(e) {
+    concelOrder(e) {
       if (!(e && e.orderNo)) return
+      uni.showModal({
+        title: '提示',
+        content: '您确定要取消订单吗?',
+        confirmText: '确认',
+        cancelText: '取消',
+        success: res => {
+          if (res.confirm) {
+            this.deleteItem = e
+            this.concelDeOrder()
+          }
+        }
+      })
+    },
+
+    async concelDeOrder() {
+      const { orderNo } = this.deleteItem
       try {
         const res = await cancelOrderApi({
-          orderNo: e.orderNo
+          orderNo
         })
         if (res.status) {
-          // 获取充值记录
+          showToast('取消成功', '', 2000)
+          // 刷新详情
           this.handleSearch()
         } else {
           showToast(res.message || '网络异常，请稍后重试', '', 2000)
         }
+        this.deleteItem = null
       } catch (err) {
+        this.deleteItem = null
         showToast(err.message || '网络异常，请稍后重试', '', 2000)
       }
     },
