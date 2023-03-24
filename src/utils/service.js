@@ -2176,3 +2176,8 @@ export const createMiniOrder = params => {
 export const createAppOrAliPayOrder = params => {
   return invokeAuthenticate(`${baseUrl}/createAppOrAliPayOrder`, { data: params }, '1')
 }
+
+// 查询电子面单充值详情 - 微信、支付宝
+export const electronicRechargeOrderDetailApi = params => {
+  return invokeAuthenticate(`${baseUrl}/electronicRecharge/orderDetail`, { data: params }, '1')
+}

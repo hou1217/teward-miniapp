@@ -13,7 +13,7 @@
 <script>
 import orderInfo from './components/orderInfo.vue'
 import orderFooterSubmit from './components/orderFooterSubmit.vue'
-import { cancelOrderApi } from '@/utils/service'
+import { cancelOrderApi, electronicRechargeOrderDetailApi } from '@/utils/service'
 import { showToast } from '@/utils/util'
 import { wxPay } from '@/pagesPackage/mixins/wxPay'
 import { getPlatform } from '@/utils/compatible'
@@ -46,29 +46,43 @@ export default {
   },
   methods: {
     detail() {
-      this.orderDetail = {
-        lastTime: '2022-03-24 17:35:29',
-        orderNo: '124543877877989376',
-        siteCode: '02100',
-        quantity: '100',
-        payTime: '2022-03-24 17:35:29',
-        shopName: '抖音7960',
-        siteName: '上海',
-        eorderName: '菜鸟电子面单',
-        currentTime: '2022-03-24 17:35:29',
-        payType: '2',
-        totalFee: '100.88',
-        price: '0.01',
-        statusName: '待支付',
-        refundPayTime: '2022-03-24 17:35:29',
-        electronicAccount: 'ZTO811619334',
-        shopId: '7960',
-        payName: '微信',
-        orderDate: '2022-03-24 17:35:29',
-        status: 1,
-        money: 1000
-      }
+      // this.orderDetail = {
+      //   lastTime: '2022-03-24 17:35:29',
+      //   orderNo: '124543877877989376',
+      //   siteCode: '02100',
+      //   quantity: '100',
+      //   payTime: '2022-03-24 17:35:29',
+      //   shopName: '抖音7960',
+      //   siteName: '上海',
+      //   eorderName: '菜鸟电子面单',
+      //   currentTime: '2022-03-24 17:35:29',
+      //   payType: '2',
+      //   totalFee: '100.88',
+      //   price: '0.01',
+      //   statusName: '待支付',
+      //   refundPayTime: '2022-03-24 17:35:29',
+      //   electronicAccount: 'ZTO811619334',
+      //   shopId: '7960',
+      //   payName: '微信',
+      //   orderDate: '2022-03-24 17:35:29',
+      //   status: 1,
+      //   money: 1000
+      // }
       // 接口给的晚
+      electronicRechargeOrderDetailApi({
+        orderNo: this.orderNo
+      })
+        .then(res => {
+          if (res.status) {
+            this.orderDetail = {
+              ...this.orderDetail,
+              ...res.result
+            }
+          }
+        })
+        .catch(err => {
+          showToast(err.message || '网络异常，请稍后重试', '', 2000)
+        })
     },
     async concelOrders(e) {
       if (!(e && e.orderNo)) return

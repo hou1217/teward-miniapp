@@ -264,7 +264,34 @@ export default {
                 statusStr = ''
                 break
             }
-            const nameShow = `${[item.shopName, item.electronicAccount].filter(i => !!i).join('-')}`
+            let platformName = ''
+            switch (item.eorderType) {
+              case 1:
+                platformName = '普通电子面单'
+                break
+              case 2:
+                platformName = '菜鸟电子面单'
+                break
+              case 3:
+                platformName = '京东无界电子面单'
+                break
+              case 4:
+                platformName = '协议快递员'
+                break
+              case 5:
+                platformName = '拼多多电子面单'
+                break
+              case 6:
+                platformName = '抖店'
+                break
+              case 7:
+                platformName = '快手'
+                break
+              case 74:
+                platformName = '星联电子面单'
+                break
+            }
+            const nameShow = `${[item.shopName, platformName, item.electronicAccount].filter(i => !!i).join('-')}`
             return { ...item, nameShow, statusStr }
           })
           // console.log('-----0:', list)
