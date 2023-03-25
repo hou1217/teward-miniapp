@@ -9,11 +9,15 @@ export default {
       imgHeight: '80',
       title: '',
       content: '',
+      contentType: '',
       btnList: null, // 按钮配置
+      siteManagerMobile: null, // 网点电话
+      telPhoneContent: null,
       reminderSiteBtn: [
         {
           name: '取消',
-          event: 'cancel'
+          event: 'cancel',
+          first: true
         },
         {
           name: '提醒网点配置',
@@ -24,7 +28,8 @@ export default {
       realNameBtn: [
         {
           name: '取消',
-          event: 'cancel'
+          event: 'cancel',
+          first: true
         },
         {
           name: '去实名',
@@ -35,7 +40,8 @@ export default {
       reminderResultBtn: [
         {
           name: '联系网点',
-          event: 'contact'
+          event: 'contactSite',
+          first: true
         },
         {
           name: '我知道了',
@@ -46,25 +52,25 @@ export default {
     }
   },
   methods: {
+    // 启动弹窗
     openDialog(statusCode, sheet) {
-      console.log(statusCode, sheet.eleNo, sheet.siteName, '报错')
       this.hintSheetItem = sheet
       switch (statusCode) {
         case 110:
         case 111:
         case 112:
         case 114:
-          console.log('您合作的网点未配置面单单价，请联系网点配置')
           this.imgUrl = ''
           this.title = ''
-          this.content = `面单“${sheet.siteName}”暂未配置面单价格，请提醒网点及时配置`
+          this.contentType = ''
+          this.content = `面单“${sheet.eleNo}”暂未配置面单价格，请提醒网点及时配置`
           this.btnList = this.reminderSiteBtn
           this.$refs.hintDialog.open()
           break
         case 113:
-          console.log('电子面单未实名，请实名后充值')
           this.imgUrl = ''
           this.title = ''
+          this.contentType = ''
           this.content = `面单“${sheet.eleNo}”暂未实名，无法直接充值，请先完成实名后继续充值`
           this.btnList = this.realNameBtn
           this.$refs.hintDialog.open()
@@ -78,14 +84,25 @@ export default {
           break
       }
     },
+    // 关闭弹窗
     cancel() {
       this.$refs.hintDialog.close()
     },
+    // 去实名
     toRealName() {
+      const url = this.$urls.REALNAMEPAGE
+      this.cancel()
       uni.navigateTo({
-        url: `/pages/realName/realName?siteCode=${this.hintSheetItem.siteCode}&companyId=${this.hintSheetItem.eleNo}`
+        url: `${url}?siteCode=${this.hintSheetItem.siteCode}&companyId=${this.hintSheetItem.eleNo}`
       })
     },
+    // 联系网点
+    contactSite() {
+      uni.makePhoneCall({
+        phoneNumber: this.siteManagerMobile
+      })
+    },
+    // 提醒网点
     async reminderSite() {
       const params = {
         shopName: this.hintSheetItem.shopName,
@@ -97,10 +114,15 @@ export default {
         this.cancel()
         this.imgUrl = 'https://fscdn.zto.com/fs41/M01/A1/CE/CgRReWQZiHSAAo1WAAAaRsyaoEM007.png'
         this.title = '提醒成功'
-        this.content = `成功成功成功成功成功成功成功成功`
+        this.contentType = 'telPhone'
+        this.telPhoneContent = {
+          start: '预计24小时回复，若需加急，请拨打',
+          end: '进行咨询',
+          mobile: res.result.siteManagerMobile
+        }
         this.btnList = this.reminderResultBtn
         this.$refs.hintDialog.open()
-        console.log('提醒成功')
+        this.siteManagerMobile = res.result.siteManagerMobile
       }
     }
   }

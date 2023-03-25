@@ -118,7 +118,7 @@ export default {
   props: {},
   data() {
     return {
-      pageName: 'bugSheetHistory',
+      pageName: 'buySheetHistory',
       isFocus: false,
       search: '',
       activeIndex: -1,
@@ -188,16 +188,19 @@ export default {
         const temp = dayjs(new Date()).format('YYYY-MM-DD')
         rangeTime = [temp, temp]
       }
-      pageRechargeRecord({
+      const params = {
         channel: 'alipay',
         electronicAccount: this.search ? this.search : null,
         pageSize: this.pageSize,
         current: this.pageNum,
-        status: this.status,
         startTime: `${rangeTime[0]} 00:00:00`,
         endTime: `${rangeTime[1]} 00:00:00`,
         timeType: 1
-      })
+      }
+      if (this.status) {
+        params.status = this.status
+      }
+      pageRechargeRecord(params)
         .then(res => {
           let content = this.listData
           if (this.pageNum === 1) {

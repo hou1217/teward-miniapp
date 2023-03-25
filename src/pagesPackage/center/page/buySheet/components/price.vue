@@ -1,18 +1,18 @@
 <template>
-  <uni-popup ref="pricePopup" type="bottom" :mask-click="true" :returnClose="true" :zIndex="9" @close="closeEmit">
+  <uni-popup ref="pricePopup" type="bottom" :mask-click="true" :returnClose="true" zIndex="9" @close="closeEmit">
     <view class="sheet-popup">
       <view class="sheet-popup-close" @tap="btnClose"></view>
       <view class="sheet-popup-header">费用明细</view>
       <view class="price-list">
         <view class="price-item">
           <text>面单费</text>
-          <text>￥{{ `500` }}</text>
+          <text>￥{{ sheetAmount.sheetPrice }}</text>
         </view>
         <view class="price-item">
           <text>手续费</text>
           <block>
-            <text class="underline">￥{{ `5` }}</text>
-            <text>￥0</text>
+            <text class="underline">￥{{ sheetAmount.servicePrice }}</text>
+            <text>￥{{ sheetAmount.servicePrice }}</text>
           </block>
         </view>
       </view>
@@ -26,7 +26,14 @@ export default {
   components: {
     uniPopup
   },
-  props: {},
+  props: {
+    sheetAmount: {
+      type: Object,
+      default() {
+        return {}
+      }
+    }
+  },
   data() {
     return {}
   },

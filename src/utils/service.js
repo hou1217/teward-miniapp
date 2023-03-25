@@ -150,10 +150,16 @@ function invokeAsync(url, params) {
       url,
       ...params,
       success(res) {
+        console.log(res.data,'208了------------------')
         if (res.data && res.data.statusCode === 'S208') {
           uni.hideLoading()
           wxLogin()
+            // #ifdef MP-WEIXIN
             .then(resWxLogin => miniappLogin(resWxLogin))
+            // #endif
+            // #ifdef MP-ALIPAY
+            .then(resAlLogin => alipayLogin(resAlLogin))
+            // #endif
             .then(async resMiniLogin => {
               if (!resMiniLogin) {
                 uni.showModal({
@@ -181,19 +187,22 @@ function invokeAsync(url, params) {
         reject(err)
       }
     }
-    console.log('[wx.request] ', url, params)
+    // console.log('[wx.request] ', url, params)
     uni.request(context)
   })
 }
 
 export const invokeAuthenticate = (url, params, version) => {
   const userDto = dto.getUserDto
+  // #ifdef MP-WEIXIN
   params.data.unionid = userDto.unionid
+  // #endif
   params.method = 'POST'
 
+  // #ifdef MP-WEIXIN
   if (userDto && userDto.openid && userDto.openid != undefined && userDto.openid != 'undefined') {
     params.data.openid = userDto.openid
-    console.log(userDto.xToken,'userDto.xToken')
+  // #endif
     params.header = {
       'content-type': CONTENT_TYPE,
       'X-Token': userDto.xToken,
@@ -209,18 +218,17 @@ export const invokeAuthenticate = (url, params, version) => {
     } else if (ENV === 'pre') {
       params.header['x-dubbo-tag'] = 'pre'
     }
-    console.log(`version:${version}`)
-
     if (!version) {
       params.header['X-Ca-Version'] = '2'
     } else {
       params.header['X-Ca-Version'] = version
     }
-    if (url === `${baseUrl}/bindEorderAccount`) {
+    if (url === `${baseUrl}/bindEorderAccount` || url === `${baseUrl}/loginWithAlipay` || url === `${baseUrl}/electronicRecharge/getAlipayWallet` || url === `${baseUrl}/createRechargeAppOrder`) {
       params.header['content-type'] = 'application/json;charset=UTF-8'
     }
+  // #ifdef MP-WEIXIN
   }
-
+  // #endif
   return invokeAsync(url, params)
 }
 
@@ -249,7 +257,6 @@ function invokePermit(url, params, version) {
       params.header['X-Ca-Version'] = version
     }
   }
-
   return invokeAsync(url, params)
 }
 
@@ -267,7 +274,7 @@ function invokePermitNoOpenid(url, params, _rm, version) {
   if (version) {
     params.header['X-Ca-Version'] = version
   }
-
+  console.log(url,'3')
   return invokeAsync(url, params)
 } // 获取级联数据
 
@@ -386,7 +393,7 @@ export const loadUnicodeChr = index => {
       uni.request({
         url: res || '',
         success: res => {
-          console.log('加载远端UnicodeChr成功:', res)
+          // console.log('加载远端UnicodeChr成功:', res)
           getApp().globalData.unicodeChrData = res.data
         },
         fail: res => {
@@ -413,7 +420,7 @@ export const loadAnsicodeChr = index => {
       uni.request({
         url: res || '',
         success: res => {
-          console.log('加载远端AnsicodeChr成功:', res)
+          // console.log('加载远端AnsicodeChr成功:', res)
           getApp().globalData.ansicodeChrData = res.data
         },
         fail: res => {
@@ -441,7 +448,7 @@ export const queryUnicodeUrl = params => {
 export const loadSystemInfo = app => {
   uni.getSystemInfo({
     success: res => {
-      console.log('获取系统信息成功', res)
+      // console.log('获取系统信息成功', res)
       const system = res.system.toUpperCase()
       app.globalData.userSystem = system
       app.globalData.supportBlue = uni.canIUse('openBluetoothAdapter')
@@ -906,7 +913,7 @@ export const wxGetUserInfo = () => {
             withCredentials: false,
             lang: 'zh_CN',
             success: res => {
-              console.log('获取用户信息成功', res)
+              // console.log('获取用户信息成功', res)
 
               if (getApp().globalData.store) {
                 getApp().globalData.store.dispatch('setState', { userInfo: res.userInfo })
@@ -937,11 +944,11 @@ export const wxLogin = () => {
   return new Promise((resolve, reject) => {
     uni.login({
       success: res => {
-        console.log('获取微信登录凭证成功', res)
+        // console.log('获取登录凭证成功', res)
         resolve(res)
       },
       fail: err => {
-        console.log('获取微信登录凭证失败', err)
+        // console.log('获取登录凭证失败', err)
         reject(false)
       }
     })
@@ -956,9 +963,8 @@ export const miniappLogin = params => {
   return new Promise((resolve, reject) => {
     invokePermitNoOpenid(`${baseUrl}/miniappLogin`, { data: params }, '', '3')
       .then(async res => {
-        console.log('获取后台用户信息开始:', res)
+        console.log(res,'微信用户信息')
         if (res.status) {
-          console.log('zcat.setUserInfo================', res.result.userId, res.result.username)
           zcat.setUserInfo({
             userId: res.result.userId, // 用户唯一标识
             userName: res.result.username, // 用户名
@@ -974,9 +980,7 @@ export const miniappLogin = params => {
                * */
             }
           })
-          console.log('miniappLogin======================', zcat)
           if (!res.result.mobile) {
-            console.log('用户未绑定手机号，跳转到绑定手机号页面', res)
             dto.setUserDto = {
               openid: res.result.openid,
               unionid: res.result.unionid,
@@ -992,7 +996,6 @@ export const miniappLogin = params => {
 
             resolve(false)
           } else {
-            console.log('获取后台用户信息成功', res)
             dto.setUserDto = {
               openid: res.result.openid,
               unionid: res.result.unionid,
@@ -1041,12 +1044,12 @@ export const miniappLogin = params => {
             resolve(true)
           }
         } else {
-          console.log('获取后台用户信息失败', res)
+          console.log('获取微信用户信息失败', res)
           reject(false)
         }
       })
       .catch(err => {
-        console.log('获取后台用户信息出错', err)
+        console.log('获取微信用户信息失败', err)
         reject(false)
       })
   })
@@ -1059,81 +1062,66 @@ export const miniappLogin = params => {
 
 export const alipayLogin = params => {
   return new Promise((resolve, reject) => {
-    invokePermitNoOpenid(`${baseUrl}/getTokenInfoByAuthCode`, { data: params }, '', '3')
+    invokePermitNoOpenid(`${baseUrl}/getTokenInfoByAuthCode`, { data: params }, '', '1')
       .then(async res => {
-        console.log(res, '支付宝auth_code换取的信息')
+        console.log(res, '支付宝用户信息')
         if (res.status) {
-          if (!res.result.mobile) {
-            console.log('用户未绑定手机号，跳转到绑定手机号页面', res)
+          // 判断是否有手机号 并储存信息
+          if (!res.result.phone) {
             dto.setUserDto = {
-              openid: res.result.openid,
-              unionid: res.result.unionid,
-              xToken: res.result.token
+              userId: res.result.userId,
+              xToken: res.result.xToken,
+              alipayUserInfo: res.result.alipayUserInfo
             }
-            console.log(getApp().globalData.store)
             getApp().globalData.store.dispatch('setState', {
-              sessionKey: '',
-              openID: res.result.openid,
-              unionID: res.result.unionid,
-              bindShopSwitch: res.result.bindShopSwitch
+              userId: res.result.userId,
+              xToken: res.result.xToken,
+              alipayUserInfo: res.result.alipayUserInfo
             })
-
             resolve(false)
           } else {
             dto.setUserDto = {
-              openid: res.result.openid,
-              unionid: res.result.unionid,
-              xToken: res.result.token
-            }
-            console.log('getApp()', getApp()) // 灰度接口依赖用户信息，所以在接口成功逻辑里调用
-
-            const resGrayMap = await grayApi({
-              FuncNames: ['all'],
               userId: res.result.userId,
-              userName: res.result.username
-            }) //  获取灰度值
-
-            let grayMap = {}
-
-            if (resGrayMap.status) {
-              if (resGrayMap.result && resGrayMap.result.grayMap) {
-                grayMap = resGrayMap.result.grayMap
-              }
+              xToken: res.result.xToken,
+              alipayUserInfo: res.result.alipayUserInfo,
+              mobile: res.result.phone
             }
+            // 灰度机制
+            // const resGrayMap = await grayApi({
+            //   FuncNames: ['all'],
+            //   userId: res.result.userId,
+            //   userName: res.result.username
+            // })
+            // let grayMap = {}
+            // if (resGrayMap.status) {
+            //   if (resGrayMap.result && resGrayMap.result.grayMap) {
+            //     grayMap = resGrayMap.result.grayMap
+            //   }
+            // }
             getApp().globalData.store.dispatch('setState', {
-              grayMap,
-              sessionKey: '',
-              openID: res.result.openid,
-              unionID: res.result.unionid,
-              mobile: res.result.mobile,
-              userName: res.result.username,
+              // grayMap,
               userId: res.result.userId,
-              bindShopSwitch: res.result.bindShopSwitch,
-              xToken: res.result.token
+              xToken: res.result.xToken,
+              alipayUserInfo: res.result.alipayUserInfo,
+              mobile: res.result.phone
             })
-
-            if (getApp().globalData) {
-              getApp().globalData.supportPrinters = res.result.supportPrinterList
-            } // 保存手机号到缓存
-
+            // 手机号缓存
             let accountList = uni.getStorageSync('accountList')
-
             if (!accountList) {
-              accountList = [res.result.mobile]
-            } else if (accountList && accountList.indexOf(res.result.mobile) === -1) {
-              accountList.push(res.result.mobile)
+              accountList = [res.result.phone]
+            } else if (accountList && accountList.indexOf(res.result.phone) === -1) {
+              accountList.push(res.result.phone)
             }
-
             uni.setStorageSync('accountList', accountList)
             resolve(true)
           }
         } else {
-          console.log('获取后台用户信息失败', res)
+          console.log('获取支付宝用户信息失败', res)
           reject(false)
         }
       })
       .catch(err => {
-        console.log('获取后台用户信息出错', err)
+        console.log('获取支付宝用户信息失败', err)
         reject(false)
       })
   })
@@ -1141,6 +1129,7 @@ export const alipayLogin = params => {
 
 export const login = () => {
   return new Promise((resolve, reject) => {
+    // #ifdef MP-WEIXIN
     wxLogin()
       .then(res => miniappLogin(res))
       .then(res => {
@@ -1149,6 +1138,17 @@ export const login = () => {
         }
         resolve(res)
       })
+    // #endif
+    // #ifdef MP-ALIPAY
+    wxLogin()
+      .then(res => alipayLogin(res))
+      .then(res => {
+        if (!res) {
+          resolve()
+        }
+        resolve(res)
+      })
+    // #endif
   })
 } // 更换手机号
 
@@ -2140,10 +2140,6 @@ export const remindConfigurePrice = params => {
   // return invokeAuthenticate(`https://zbase.dev.ztosys.com/_index/mock/prd6g9zgn/electronicRecharge/remindConfigurePrice`, { data: params }, '1')
   return invokeAuthenticate(`${baseUrl}/electronicRecharge/remindConfigurePrice`, { data: params }, '1')
 }
-// 创建业务订单
-export const createRechargeOrder = params => {
-  return invokeAuthenticate(`${baseUrl}/createRechargeOrder`, { data: params }, '1')
-}
 // 创建交易单 - 支付宝
 export const createAliPayOrder = params => {
   return invokeAuthenticate(`${baseUrl}/createAliPayOrder`, { data: params }, '1')
@@ -2164,10 +2160,6 @@ export const loginWithAlipay = params => {
 export const getTokenInfoByAuthCode = params => {
   return invokeAuthenticate(`${baseUrl}/getTokenInfoByAuthCode`, { data: params }, '1')
 }
-// 获取用户信息 - 支付宝
-export const getUserInfoCommon = params => {
-  return invokeAuthenticate(`${baseUrl}/getUserInfoCommon`, { data: params }, '1')
-}
 // 下单并创建交易单 - 微信
 export const createMiniOrder = params => {
   return invokeAuthenticate(`${baseUrl}/createMiniOrder`, { data: params }, '1')
@@ -2175,4 +2167,13 @@ export const createMiniOrder = params => {
 // 下单并创建交易单 - 支付宝
 export const createAppOrAliPayOrder = params => {
   return invokeAuthenticate(`${baseUrl}/createAppOrAliPayOrder`, { data: params }, '1')
+}
+
+// 下单并创建交易单 - 移动端通用
+export const createRechargeAppOrder = params => {
+  return invokeAuthenticate(`${baseUrl}/createRechargeAppOrder`, { data: params }, '1')
+}
+// 根据单号获取支付信息
+export const toAppPay = params => {
+  return invokeAuthenticate(`${baseUrl}/toAppPay`, { data: params }, '1')
 }

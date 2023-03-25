@@ -42,10 +42,12 @@ body {
       }
       .type-value {
         flex: 1;
-        height: 52rpx;
         line-height: 52rpx;
         font-size: 28rpx;
         color: #333;
+        // text-overflow: ellipsis;
+        // overflow: hidden;
+        // word-wrap: break-word;
         &.arrow {
           background: url("https://fscdn.zto.com/fs21/M00/9D/A8/CgRRhWQO5n2AQI6qAAACZt_HDYE595.png") no-repeat right center;
           background-size: 36rpx;

@@ -92,8 +92,9 @@ export default {
       if (this.item.mobilePhone) {
         let params
         let res
+        console.log(this.type, 'type')
         // 发送验证码 - 自填手机号
-        if (type === 'mobile') {
+        if (this.type === 'mobile') {
           params = {
             picId: this.imgData.picId,
             picCode: this.imgCode,
@@ -102,7 +103,7 @@ export default {
           res = await getSmsCodeCommon(params)
         }
         // 发送验证码 - 面单手机号
-        if (type === 'sheet') {
+        if (this.type === 'sheet') {
           params = {
             picId: this.imgData.picId,
             picCode: this.imgCode,
@@ -119,8 +120,9 @@ export default {
           })
           this.countdown()
         } else {
+          this.getImgCode()
           uni.showToast({
-            title: '验证码发送失败，请重试',
+            title: res.message,
             icon: 'none',
             mask: true
           })
@@ -159,7 +161,7 @@ export default {
       let params
       let res
       // 发送验证码 - 自填手机号
-      if (type === 'mobile') {
+      if (this.type === 'mobile') {
         params = {
           mobile: this.item.mobilePhone,
           code: this.smsCode
@@ -167,7 +169,7 @@ export default {
         res = await smsCheck(params)
       }
       // 发送验证码 - 面单手机号
-      if (type === 'sheet') {
+      if (this.type === 'sheet') {
         params = {
           code: this.smsCode,
           siteCode: this.item.siteCode,

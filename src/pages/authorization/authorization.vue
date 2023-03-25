@@ -20,12 +20,12 @@
       <view class="phoneLogin" @tap="bindPhonePage">手机号登录</view>
       <!-- #endif -->
       <!-- #ifdef MP-ALIPAY -->
-      <button v-if="agree" class="authWxLogin" open-type="getPhoneNumber" @getphonenumber="getWxPhoneNumber">
-        <image src="/static/images/wxIco.png" class="wxIco"></image>
+      <button v-if="agree" class="authWxLogin alipay" open-type="getPhoneNumber" @getphonenumber="getAlipayPhoneNumber">
+        <image src="https://fscdn.zto.com/fs21/M02/F0/01/CgRRhWO2cBuAMsBbAAAD_DEo-A8631.png" class="wxIco"></image>
         <view>支付宝账户快速登录</view>
       </button>
-      <button v-else class="authWxLogin" @tap="checkAgree">
-        <image src="/static/images/wxIco.png" class="wxIco"></image>
+      <button v-else class="authWxLogin alipay" @tap="checkAgree">
+        <image src="https://fscdn.zto.com/fs21/M02/F0/01/CgRRhWO2cBuAMsBbAAAD_DEo-A8631.png" class="wxIco"></image>
         <view>支付宝账户快速登录</view>
       </button>
       <!-- #endif -->
@@ -41,9 +41,10 @@
 </template>
 
 <script>
-import { login, setBuriedPoint, wechatAuthBind, wxGetUserInfo } from '../../utils/service'
+import { login, setBuriedPoint, wechatAuthBind, wxGetUserInfo, loginWithAlipay } from '../../utils/service'
 import { getPlatform } from '@/utils/compatible'
 import { tryGoToNewBill } from '../../utils/newBill'
+import { dto } from '@/utils/userDto.js'
 
 const app = getApp()
 export default {
@@ -209,6 +210,44 @@ export default {
       }
     },
 
+    // 支付宝手机号登录
+    async getAlipayPhoneNumber(e) {
+      console.log(e, '支付宝手机号授权信息')
+      uni.showLoading({
+        title: '处理中...',
+        mask: true
+      })
+      if (e.detail.errMsg === 'getPhoneNumber:ok') {
+        const userDto = dto.getUserDto
+        console.log(userDto, 'code换取的信息')
+        const params = {
+          loginType: '31',
+          aliPayLoginReq: {
+            encrytedData: e.detail.encryptedData,
+            sign: e.detail.sign,
+            codeKey: userDto.alipayUserInfo.codeKey
+          }
+        }
+        const res = await loginWithAlipay(params)
+        console.log(res, '支付宝登录信息')
+        if (res.status) {
+          console.log('登录成功')
+          login().then(() => {
+            uni.hideLoading()
+            uni.navigateBack({
+              delta: 1
+            })
+          })
+        } else {
+          uni.showToast({
+            title: res.message,
+            mask: true,
+            icon: 'none'
+          })
+        }
+      }
+    },
+
     back() {
       uni.navigateBack({
         delta: -1,
@@ -336,6 +375,9 @@ export default {
   border-radius: 41rpx;
   color: #fff;
   margin-top: 80rpx;
+  &.alipay {
+    background: #1577ff;
+  }
 }
 
 .wxIco {

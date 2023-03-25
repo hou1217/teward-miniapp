@@ -376,7 +376,7 @@ export const menuList = [
     name: '我的/打印机管理/打印机设置'
   },
   {
-    url: 'pagesPackage/center/page/bugSheetHistory/bugSheetHistory',
+    url: 'pagesPackage/center/page/buySheetHistory/buySheetHistory',
     name: '我的/面单充值/购买面单/充值记录'
   },
   {
