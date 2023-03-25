@@ -2149,7 +2149,7 @@ export const getAlipayWallet = params => {
   return invokeAuthenticate(`${baseUrl}/electronicRecharge/getAlipayWallet`, { data: params }, '1')
 }
 // 获取支付记录
-export const pageRechargeRecord = params => {
+export const pageRechargeRecordApi = params => {
   return invokeAuthenticate(`${baseUrl}/electronicRecharge/pageRechargeRecord`, { data: params }, '1')
 }
 // 登录 - 支付宝
@@ -2168,7 +2168,6 @@ export const createMiniOrder = params => {
 export const createAppOrAliPayOrder = params => {
   return invokeAuthenticate(`${baseUrl}/createAppOrAliPayOrder`, { data: params }, '1')
 }
-
 // 下单并创建交易单 - 移动端通用
 export const createRechargeAppOrder = params => {
   return invokeAuthenticate(`${baseUrl}/createRechargeAppOrder`, { data: params }, '1')
@@ -2176,4 +2175,8 @@ export const createRechargeAppOrder = params => {
 // 根据单号获取支付信息
 export const toAppPay = params => {
   return invokeAuthenticate(`${baseUrl}/toAppPay`, { data: params }, '1')
+}
+// 查询电子面单充值详情 - 微信、支付宝
+export const electronicRechargeOrderDetailApi = params => {
+  return invokeAuthenticate(`${baseUrl}/electronicRecharge/orderDetail`, { data: params }, '1')
 }

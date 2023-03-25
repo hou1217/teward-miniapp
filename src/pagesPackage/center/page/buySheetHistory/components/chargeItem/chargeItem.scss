@@ -25,12 +25,18 @@
       justify-content: center;
 
       .topView-left-name {
-        height: 40rpx;
+        max-width: 445rpx;
         font-size: 28rpx;
         font-family: PingFangSC-Medium, PingFang SC;
         font-weight: 500;
         color: #333333;
-        line-height: 40rpx;
+        //超出隐藏
+        overflow-x: hidden;
+        //溢出显示
+        text-overflow: ellipsis;
+        //文本一行不换行直到遇到换行符
+        white-space: nowrap;
+
       }
       .time {
         height: 37rpx;

@@ -101,6 +101,20 @@ export default {
             mobile: this.item.mobilePhone
           }
           res = await getSmsCodeCommon(params)
+          if (res.status) {
+            uni.showToast({
+              title: '验证码发送成功',
+              icon: 'none',
+              mask: true
+            })
+            this.countdown()
+          } else {
+            uni.showToast({
+              title: '验证码发送失败，请重试',
+              icon: 'none',
+              mask: true
+            })
+          }
         }
         // 发送验证码 - 面单手机号
         if (this.type === 'sheet') {

@@ -106,7 +106,11 @@
       </view>
       <view class="paytype-more">更多支付方式接入中...</view>
     </view>
+    <<<<<<< HEAD
     <view class="pay-history" @tap="toBuySheetHistory">充值记录</view>
+    =======
+    <view class="pay-history" @tap="onBuyHistory">充值记录</view>
+    >>>>>>> d629aff92ab464c8ea873ecd99a029ac91d473d0
     <view class="pay-agreement" @tap="agreementChecked = !agreementChecked">
       <view class="agreement-icon" :class="{ checked: agreementChecked }"></view>
       <view class="agreement-text">

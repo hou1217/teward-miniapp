@@ -1,0 +1,257 @@
+.uni-calendar {
+  display: flex;
+  flex-direction: column;
+}
+
+.uni-calendar__mask {
+  position: fixed;
+  bottom: 0;
+  top: 0;
+  left: 0;
+  right: 0;
+  background-color: rgba(0, 0, 0, 0.4);
+  transition-property: opacity;
+  transition-duration: 0.3s;
+  opacity: 0;
+  z-index: 99;
+}
+
+.uni-calendar--mask-show {
+  opacity: 1
+}
+
+.uni-calendar--fixed {
+  position: fixed;
+  bottom: calc(var(--window-bottom));
+  left: 0;
+  right: 0;
+  transition-property: transform;
+  transition-duration: 0.3s;
+  transform: translateY(460px);
+  z-index: 99;
+}
+
+.uni-calendar--ani-show {
+  transform: translateY(0);
+}
+
+.uni-calendar__content {
+  background-color: #fff;
+}
+
+.uni-calendar__content-mobile {
+  border-top-left-radius: 10px;
+  border-top-right-radius: 10px;
+  box-shadow: 0px 0px 5px 3px rgba(0, 0, 0, 0.1);
+}
+
+.uni-calendar__header {
+  position: relative;
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+  height: 50px;
+}
+
+.uni-calendar__header-mobile {
+  padding: 10px;
+  padding-bottom: 0;
+}
+
+
+.uni-calendar--fixed-width {
+  width: 50px;
+}
+
+.uni-calendar__backtoday {
+  position: absolute;
+  right: 0;
+  top: 25rpx;
+  padding: 0 5px;
+  padding-left: 10px;
+  height: 25px;
+  line-height: 25px;
+  font-size: 12px;
+  border-top-left-radius: 25px;
+  border-bottom-left-radius: 25px;
+  color: #fff;
+  background-color: #f1f1f1;
+}
+
+.uni-calendar__header-text {
+  text-align: center;
+  width: 100px;
+  font-size: 30rpx;
+  font-family: PingFang-SC-Bold, PingFang-SC;
+  font-weight: bold;
+  color: #333333;
+  line-height: 42rpx;
+}
+
+.uni-calendar__button-text {
+  text-align: center;
+  width: 100px;
+  font-size: 14px;
+  color: #007aff;
+  letter-spacing: 3px;
+}
+
+.uni-calendar__header-btn-box {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  width: 50px;
+  height: 50px;
+}
+
+.uni-calendar__header-btn {
+  width: 9px;
+  height: 9px;
+  border-left-color: #808080;
+  border-left-style: solid;
+  border-left-width: 1px;
+  border-top-color: #555555;
+  border-top-style: solid;
+  border-top-width: 1px;
+}
+
+.uni-calendar--left {
+  transform: rotate(-45deg);
+}
+
+.uni-calendar--right {
+  transform: rotate(135deg);
+}
+
+
+.uni-calendar__weeks {
+  position: relative;
+  display: flex;
+  flex-direction: row;
+}
+
+.uni-calendar__weeks-item {
+  flex: 1;
+}
+
+.uni-calendar__weeks-day {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  height: 56rpx;
+  border-top-color: #F5F5F5;
+  border-top-style: solid;
+  border-top-width: 1rpx;
+}
+
+.uni-calendar__weeks-day-text {
+  color: #333;
+  font-size: 26rpx;
+  font-family: PingFangSC-Regular, PingFang SC;
+  font-weight: 400;
+  &.wsk {
+    color: #999;
+  }
+}
+.uni-calendar__box {
+  position: relative;
+  // padding: 0 10px;
+  padding-bottom: 7px;
+  padding: 0 18rpx 0;
+}
+
+.uni-calendar__box-bg {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+}
+
+.uni-calendar__box-bg-text {
+  font-size: 200px;
+  font-weight: bold;
+  color: #999;
+  opacity: 0.1;
+  text-align: center;
+  line-height: 1;
+}
+.footer{
+  padding-top: 20rpx;
+  border-top: 1rpx solid #ededed;
+}
+.timeShow{
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 28rpx;
+  font-size: 24rpx;
+  font-family: PingFangSC-Regular, PingFang SC;
+  font-weight: 400;
+  color: #0659EE;
+  line-height: 28rpx;
+  text-align: center;
+}
+.uni-date-changed {
+  padding-top: 12rpx;
+  height: 80rpx;
+  text-align: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  .regainPay {
+    width: 300rpx;
+    height: 80rpx;
+    box-sizing: border-box;
+    border-radius: 40rpx;
+    border: 2rpx solid #0659ee;
+    background: #fff;
+    font-size: 32rpx;
+    font-family: PingFangSC-Medium, PingFang SC;
+    font-weight: 500;
+    color: #0659EE;
+    line-height: 78rpx;
+    text-align: center;
+    margin-right: 34rpx;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .uni-datetime-picker--btn {
+    width: 300rpx;
+    height: 80rpx;
+    box-sizing: border-box;
+    border-radius: 40rpx;
+    background: #0659ee;
+    font-size: 32rpx;
+    font-family: PingFangSC-Medium, PingFang SC;
+    font-weight: 500;
+    color: #fff;
+    line-height: 80rpx;
+    text-align: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+}
+
+
+.time-picker-style {
+  // width: 62px;
+  display: flex;
+  justify-content: center;
+  align-items: center
+}
+
+.mr-10 {
+  margin-right: 10px;
+}
+
+
