@@ -82,8 +82,12 @@ export default {
       this.$refs.hintDialog.close()
     },
     toRealName() {
+      // uni.navigateTo({
+      //   url: `/pages/realName/realName?siteCode=${this.hintSheetItem.siteCode}&companyId=${this.hintSheetItem.eleNo}`
+      // })
+      const url = this.$urls.REALNAMEPAGE
       uni.navigateTo({
-        url: `/pages/realName/realName?siteCode=${this.hintSheetItem.siteCode}&companyId=${this.hintSheetItem.eleNo}`
+        url: `${url}?siteCode=${this.hintSheetItem.siteCode}&companyId=${this.hintSheetItem.eleNo}`
       })
     },
     async reminderSite() {
