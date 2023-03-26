@@ -92,6 +92,7 @@ export default {
       if (this.item.mobilePhone) {
         let params
         let res
+        console.log(this.type, 'type')
         // 发送验证码 - 自填手机号
         if (this.type === 'mobile') {
           params = {
@@ -124,20 +125,21 @@ export default {
             sheetAccount: this.item.eleNo
           }
           res = await sendSmsByEOrder(params)
-          if (res.status) {
-            uni.showToast({
-              title: '验证码发送成功',
-              icon: 'none',
-              mask: true
-            })
-            this.countdown()
-          } else {
-            uni.showToast({
-              title: '验证码发送失败，请重试',
-              icon: 'none',
-              mask: true
-            })
-          }
+        }
+        if (res.status) {
+          uni.showToast({
+            title: '验证码发送成功',
+            icon: 'none',
+            mask: true
+          })
+          this.countdown()
+        } else {
+          this.getImgCode()
+          uni.showToast({
+            title: res.message,
+            icon: 'none',
+            mask: true
+          })
         }
       } else {
         uni.showToast({
@@ -173,7 +175,7 @@ export default {
       let params
       let res
       // 发送验证码 - 自填手机号
-      if (type === 'mobile') {
+      if (this.type === 'mobile') {
         params = {
           mobile: this.item.mobilePhone,
           code: this.smsCode
@@ -181,7 +183,7 @@ export default {
         res = await smsCheck(params)
       }
       // 发送验证码 - 面单手机号
-      if (type === 'sheet') {
+      if (this.type === 'sheet') {
         params = {
           code: this.smsCode,
           siteCode: this.item.siteCode,

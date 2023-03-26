@@ -19,7 +19,7 @@ Vue.prototype.$urls = urls
 const { ZCatUni, zcat } = require("./utils/zcat.uni.min.js")
 const REPORT_TO_TEST = true // 汇报到zcat测试环境, 只有在zcat生产环境没有的新功能时才是true
 /** 初始化zcat */
-console.log(ENV,'当前环境')
+// console.log(ENV,'当前环境')
 Vue.use(ZCatUni, {
   appKey: REPORT_TO_TEST || ENV === 'pro' ? 'exsteward' : 'exsteward-test',
   isProd: !REPORT_TO_TEST || ENV === 'pro' ? true : false,

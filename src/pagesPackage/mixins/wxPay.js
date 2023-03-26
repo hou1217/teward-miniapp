@@ -1,4 +1,4 @@
-import { toPayApi } from '@/utils/service'
+import { toAppPay } from '@/utils/service'
 
 export const wxPay = {
   data() {
@@ -16,7 +16,7 @@ export const wxPay = {
       })
 
       return new Promise((resolve, reject) => {
-        toPayApi({ orderNo })
+        toAppPay({ orderNo })
           .then(async payRes => {
             if (payRes.status) {
               const paydes = await that.goPay(payRes)

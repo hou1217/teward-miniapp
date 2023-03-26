@@ -1,9 +1,10 @@
 const buySheet = {
   state: {
     siteCheckedAccount: {}, // 选中的合作网点
-    sheetCheckedAccount: {}, // 选中的电子面单
+    sheetCheckedAccount: {}, // 选中的电子面单 - 合作网点查询
     sheetCheckedByMobile: {}, // 选中的电子面单 - 手机号查询
-    payPrice: {} // 面单报价
+    payPriceSite: {}, // 面单单价 - 合作网点查询
+    payPriceMobile: {} // 面单单价 - 手机号查询
   },
   getters: {},
 
@@ -18,8 +19,11 @@ const buySheet = {
     SET_SHEET_CHECKED_BY_MOBILE(state, data) {
       state.sheetCheckedByMobile = data
     },
-    SET_PAY_PRICE(state, data) {
-      state.payPrice = data
+    SET_PAY_PRICE_SITE(state, data) {
+      state.payPriceSite = data
+    },
+    SET_PAY_PRICE_MOBILE(state, data) {
+      state.payPriceMobile = data
     }
   },
 

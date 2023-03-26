@@ -8,37 +8,45 @@
           type="text"
           class="query-input"
           placeholder="请输入要充值的店铺名称或面单账号"
-          @blur="seachSheet"
+          @blur="seachSheet('start')"
         />
       </view>
     </view>
-    <view class="query-result">
-      <view v-if="!sheetList.length" class="result-history">
-        <view class="result-list">
-          <view v-for="(item, index) in sheetHistoryList" :key="index" class="result-item" @tap="checkSheet(item)">{{
-            item.eleNo
-          }}</view>
-        </view>
-      </view>
+    <scroll-view
+      :scroll-y="true"
+      :scroll-top="scrollTop"
+      class="query-result"
+      @scrolltolower="searchSheetNext"
+      @scroll="scroll"
+    >
       <view class="result-list">
         <view v-for="(item, index) in sheetList" :key="index" class="result-item" @tap="checkSheet(item)">{{
-          item.eleNo
+          `${item.shopName || ''}-${item.desc || ''}-${item.eleNo || ''}`
         }}</view>
+        <view v-if="!sheetList || !sheetList.length" class="not-more">没有更多数据了</view>
       </view>
-    </view>
+    </scroll-view>
     <!-- 手机号验证 -->
-    <mobile-verification ref="mobilePopup" :item="sheetItem" @success="sheetCheckSuccess"></mobile-verification>
+    <mobile-verification
+      ref="mobilePopup"
+      type="sheet"
+      :item="sheetItem"
+      @success="sheetCheckSuccess"
+    ></mobile-verification>
     <hint-dialog
       ref="hintDialog"
       :dialogSwitch="dialogSwitch"
       :title="title"
+      :contentType="contentType"
       :content="content"
+      :telPhoneContent="telPhoneContent"
       :btnList="btnList"
       :imgUrl="imgUrl"
       :imgWidth="imgWidth"
       :imgHeight="imgHeight"
       @toRealName="toRealName"
       @reminderSite="reminderSite"
+      @contactSite="contactSite"
       @cancel="cancel"
     ></hint-dialog>
   </view>
@@ -61,21 +69,26 @@ export default {
   mixins: [priceHint],
   data() {
     return {
+      dataType: 'user', // 数据源：用户绑定的面单 or 关键字搜索的面单
       keyword: '', // 输入的关键字
       siteCode: '', // 网点编号
       sheetList: [],
-      sheetHistoryList: [],
-      sheetItem: {} // 需要验证的面单信息
+      sheetItem: {}, // 需要验证的面单信息
+      oldScrollTop: 0,
+      scrollTop: 0, // 滚动条位置
+      pageTotal: 0, // 总页数
+      pageIndex: 1, // 当前页码
+      pageSize: 50, // 每页数据量
+      notMore: false // 没有更多数据
     }
   },
   onLoad(options) {
     this.siteCode = options.siteCode || ''
-    this.getUserBindList()
+    this.getUserBindList('start')
   },
   methods: {
-    ...mapMutations(['SET_SHEET_CHECKED_ACCOUNT', 'SET_PAY_PRICE']),
+    ...mapMutations(['SET_SHEET_CHECKED_ACCOUNT', 'SET_PAY_PRICE_SITE']),
     async checkSheet(item) {
-      console.log(item, 'sheetItem')
       const params = {
         mobile: item.mobilePhone,
         siteCode: item.siteCode,
@@ -88,8 +101,6 @@ export default {
         this.sheetItem = item
         this.$refs.mobilePopup.open()
       } else {
-        // 储存选中面单
-        this.SET_SHEET_CHECKED_ACCOUNT(item)
         // 触发获取报价
         this.getPrice(item)
       }
@@ -103,9 +114,11 @@ export default {
       const res = await getPayPrice(params)
       if (res.status) {
         if (res && res.result && res.result.unitPrice) {
-          this.SET_PAY_PRICE(res.result)
+          // 储存选中面单
+          this.SET_SHEET_CHECKED_ACCOUNT(sheet)
+          // 储存报价数据
+          this.SET_PAY_PRICE_SITE(res.result)
           uni.navigateBack()
-          console.log(res.result, '报价')
         }
       } else {
         // 处理错误code弹窗（方法在mixins:priceHint）
@@ -113,37 +126,117 @@ export default {
       }
     },
     // 获取用户已绑定电子面单
-    async getUserBindList() {
-      let sheetHistoryList = []
-      const res = await queryCurrentUserBindedSheet({ siteCode: this.siteCode })
-      if (res && res.result) {
-        for (const item of res.result) {
-          console.log(item, 'item')
-          if (item.list) {
-            sheetHistoryList = sheetHistoryList.concat(item.list)
+    async getUserBindList(type) {
+      const params = {
+        siteCode: this.siteCode,
+        pageIndex: this.pageIndex,
+        pageSize: this.pageSize
+      }
+      const res = await queryCurrentUserBindedSheet(params)
+      if (res.status) {
+        if (res.list) {
+          if (type === 'add') {
+            const that = this
+            that.sheetList = that.sheetList.concat(res.list)
+          } else {
+            this.sheetList = res.list
           }
+          this.pageTotal = Math.ceil(res.total / this.pageSize)
+          console.log(this.pageTotal, 'this.pageTotal')
+          if (this.pageIndex === this.pageTotal) {
+            this.notMore = true
+          }
+        } else {
+          if (type === 'add') {
+            const that = this
+            that.sheetList = that.sheetList.concat([])
+          } else {
+            this.sheetList = []
+          }
+          this.pageTotal = 0
+          this.notMore = true
         }
-        console.log(sheetHistoryList, 'sheetHistoryList')
-        this.sheetHistoryList = sheetHistoryList
       }
     },
     // 通过网点查面单
-    async seachSheet() {
+    async seachSheet(type) {
       if (!this.keyword || !this.siteCode) {
         return
       }
+      if (type === 'start') {
+        this.clearData()
+      }
+      this.dataType = 'query'
       const params = {
         keyword: this.keyword,
-        siteCode: this.siteCode
+        siteCode: this.siteCode,
+        pageIndex: this.pageIndex,
+        pageSize: this.pageSize
       }
       const res = await querySheetByAccountOrShopName(params)
-      if (res && res.result && res.result.length) {
-        this.sheetList = res.result
+      if (res.status) {
+        if (res.list) {
+          if (type === 'add') {
+            const that = this
+            that.sheetList = that.sheetList.concat(res.list)
+          } else {
+            this.sheetList = res.list
+          }
+          this.pageTotal = Math.ceil(res.total / this.pageSize)
+          if (this.pageIndex === this.pageTotal) {
+            this.notMore = true
+          }
+        } else {
+          if (type === 'add') {
+            const that = this
+            that.sheetList = that.sheetList.concat([])
+          } else {
+            this.sheetList = []
+          }
+          this.pageTotal = 0
+          this.notMore = true
+        }
+      } else {
+        uni.showToast({
+          title: res.message,
+          icon: 'none',
+          mask: true
+        })
       }
     },
     // 面单手机号验证成功
     sheetCheckSuccess() {
       this.checkSheet(this.sheetItem)
+    },
+    // 模糊查询合作网点 - 触底加载
+    searchSheetNext() {
+      if (!this.notMore) {
+        this.pageIndex += 1
+        if (this.pageIndex <= this.pageTotal) {
+          if (this.dataType === 'query') {
+            this.seachSite('add')
+          } else {
+            this.getUserBindList('add')
+          }
+        }
+      }
+    },
+    // 数据重置
+    clearData() {
+      this.pageIndex = 1
+      this.pageTotal = 0
+      this.notMore = false
+      this.goTop()
+    },
+    scroll(e) {
+      this.oldScrollTop = e.detail.scrollTop
+    },
+    goTop() {
+      // 解决view层不同步的问题
+      this.scrollTop = this.oldScrollTop
+      this.$nextTick(function() {
+        this.scrollTop = 0
+      })
     }
   }
 }

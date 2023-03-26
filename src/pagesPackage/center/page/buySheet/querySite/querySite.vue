@@ -19,13 +19,6 @@
       @scrolltolower="searchSiteNext"
       @scroll="scroll"
     >
-      <view v-if="!siteList.length" class="result-history">
-        <view class="result-list">
-          <view v-for="(item, index) in userSiteList" :key="index" class="result-item" @tap="checkSite(item)">{{
-            item.siteName
-          }}</view>
-        </view>
-      </view>
       <view class="result-list">
         <view v-for="(item, index) in siteList" :key="index" class="result-item" @tap="checkSite(item)">{{
           item.siteName
@@ -38,7 +31,7 @@
 
 <script>
 import { mapMutations } from 'vuex'
-import { queryCurrentUserBindedSheet, querySitesByName } from '../../../../../utils/service'
+import { querySitesByName } from '../../../../../utils/service'
 
 export default {
   components: {},
@@ -48,15 +41,14 @@ export default {
       scrollTop: 0, // 滚动条位置
       pageTotal: 0, // 总页数
       pageIndex: 1, // 当前页码
-      pageSize: 10, // 每页数据量
+      pageSize: 50, // 每页数据量
       siteName: '', // 关键字
       siteList: [],
-      userSiteList: [], // 用户已绑定网点
       notMore: false // 没有更多数据
     }
   },
   onLoad() {
-    this.getUserBindList()
+    this.seachSite()
   },
   onShow() {},
   methods: {
@@ -67,18 +59,8 @@ export default {
       this.SET_SITE_CHECKED_ACCOUNT(item)
       uni.navigateBack()
     },
-    // 获取用户已绑定网点
-    async getUserBindList() {
-      const res = await queryCurrentUserBindedSheet({})
-      if (res && res.result) {
-        this.userSiteList = res.result
-      }
-    },
     // 模糊查询合作网点
     async seachSite(type) {
-      if (!this.siteName) {
-        return
-      }
       if (type === 'start') {
         this.clearData()
       }
@@ -88,15 +70,26 @@ export default {
         pageSize: this.pageSize
       }
       const res = await querySitesByName(params)
-      if (res && res.result && res.result.list) {
-        if (type === 'add') {
-          const that = this
-          that.siteList = that.siteList.concat(res.result.list)
+      if (res) {
+        if (res.status && res.list) {
+          if (type === 'add') {
+            const that = this
+            that.siteList = that.siteList.concat(res.list)
+          } else {
+            this.siteList = res.list
+          }
+          this.pageTotal = Math.ceil(res.total / this.pageSize)
+          if (this.pageIndex === this.pageTotal) {
+            this.notMore = true
+          }
         } else {
-          this.siteList = res.result.list
-        }
-        this.pageTotal = Math.ceil(res.result.total / this.pageSize)
-        if (this.pageIndex === this.pageTotal - 1) {
+          if (type === 'add') {
+            const that = this
+            that.siteList = that.siteList.concat([])
+          } else {
+            this.siteList = []
+          }
+          this.pageTotal = 0
           this.notMore = true
         }
       }
@@ -105,7 +98,7 @@ export default {
     searchSiteNext() {
       if (!this.notMore) {
         this.pageIndex += 1
-        if (this.pageIndex < this.pageTotal) {
+        if (this.pageIndex <= this.pageTotal) {
           this.seachSite('add')
         }
       }

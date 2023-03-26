@@ -118,7 +118,7 @@ export default {
   props: {},
   data() {
     return {
-      pageName: 'bugSheetHistory',
+      pageName: 'buySheetHistory',
       isFocus: false,
       search: '',
       activeIndex: -1,
@@ -192,19 +192,21 @@ export default {
         const temp = dayjs(new Date()).format('YYYY-MM-DD')
         rangeTime = [temp, temp]
       }
+      const status = this.status
       const params = {
         channel: this.platform,
         pageSize: this.pageSize,
         current: this.pageNum,
-        status: this.status,
         startTime: `${rangeTime[0]} 00:00:00`,
         endTime: `${rangeTime[1]} 23:59:59`,
-        timeType: 1
+        timeType: 1,
+        status
       }
       if (this.search) {
         params.electronicAccount = this.search ? this.search : null
       }
 
+      console.log('----params:', params)
       pageRechargeRecordApi(params)
         .then(res => {
           let content = this.listData
@@ -354,8 +356,8 @@ export default {
     selectStatus(e) {
       this.$nextTick(() => {
         this.stateName = e.stateName
+        this.status = JSON.parse(JSON.stringify(e.status))
         this.selectH = e.selectH
-        this.status = e.status
         this.handleSearch()
       })
     },

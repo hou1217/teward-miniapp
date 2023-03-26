@@ -122,7 +122,7 @@ class Calendar {
     const dateArr = []
     const fullDate = this.date.fullDate
     for (let i = 1; i <= dateData; i++) {
-      const isinfo = false
+      // const isinfo = false
       const nowDate = `${full.year}-${full.month < 10 ? full.month : full.month}-${i < 10 ? `0${i}` : i}`
       // 是否今天
       const isDay = fullDate === nowDate
@@ -133,6 +133,7 @@ class Calendar {
           if (this.dateEqual(nowDate, item.date)) {
             return item
           }
+          return false
         })
 
       // 日期禁用

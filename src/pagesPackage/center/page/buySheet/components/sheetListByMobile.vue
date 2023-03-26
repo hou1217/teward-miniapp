@@ -4,29 +4,41 @@
       <view class="sheet-popup">
         <view class="sheet-popup-close" @tap="close"></view>
         <view class="sheet-popup-header">请选择要充值的面单号</view>
-        <view class="sheet-popup-list">
-          <view
-            v-for="(item, index) in sheetList"
-            :key="index"
-            class="sheet-popup-item"
-            :class="{ checked: sheetChecked.eleNo === item.eleNo }"
-            @tap="checkSheet(item)"
-            >{{ item.eleNo }}
+        <scroll-view
+          :scroll-y="true"
+          :scroll-top="scrollTop"
+          class="query-result"
+          @scrolltolower="searchSheetNext"
+          @scroll="scroll"
+        >
+          <view class="sheet-popup-list">
+            <view
+              v-for="(item, index) in sheetList"
+              :key="index"
+              class="sheet-popup-item"
+              :class="{ checked: sheetChecked.eleNo === item.eleNo }"
+              @tap="checkSheet(item)"
+              >{{ `${item.shopName || ''}-${item.desc || ''}-${item.eleNo || ''}` }}
+            </view>
+            <view v-if="notMore" class="not-more">没有更多数据了</view>
           </view>
-        </view>
+        </scroll-view>
       </view>
     </uni-popup>
     <hint-dialog
       ref="hintDialog"
       :dialogSwitch="dialogSwitch"
       :title="title"
+      :contentType="contentType"
       :content="content"
+      :telPhoneContent="telPhoneContent"
       :imgUrl="imgUrl"
       :imgWidth="imgWidth"
       :imgHeight="imgHeight"
       :btnList="btnList"
       @toRealName="toRealName"
       @reminderSite="reminderSite"
+      @contactSite="contactSite"
       @cancel="cancel"
     ></hint-dialog>
   </view>
@@ -52,16 +64,33 @@ export default {
     sheetChecked: {
       type: Object,
       default: () => {}
+    },
+    pageIndex: {
+      type: Number,
+      default: 1
+    },
+    pageSize: {
+      type: Number,
+      default: 50
+    },
+    pageTotal: {
+      type: Number,
+      default: 0
+    },
+    notMore: {
+      type: Boolean,
+      default: false
     }
   },
   data() {
-    return {}
+    return {
+      oldScrollTop: 0,
+      scrollTop: 0 // 滚动条位置
+    }
   },
   methods: {
-    ...mapMutations(['SET_SHEET_CHECKED_BY_MOBILE']),
+    ...mapMutations(['SET_SHEET_CHECKED_BY_MOBILE', 'SET_PAY_PRICE_MOBILE']),
     checkSheet(item) {
-      // 储存面单数据
-      this.SET_SHEET_CHECKED_BY_MOBILE(item)
       // 触发获取报价
       this.getPrice(item)
     },
@@ -74,9 +103,11 @@ export default {
       const res = await getPayPrice(params)
       if (res.status) {
         if (res && res.result && res.result.unitPrice) {
-          this.SET_PAY_PRICE(res.result)
+          // 储存面单数据
+          this.SET_SHEET_CHECKED_BY_MOBILE(sheet)
+          // 储存报价数据
+          this.SET_PAY_PRICE_MOBILE(res.result)
           this.close()
-          console.log(res.result, '报价')
         }
       } else {
         // 处理错误code弹窗（方法在mixins:priceHint）
@@ -90,6 +121,21 @@ export default {
     // 关闭弹框
     close() {
       this.$refs.sheetPopup.close()
+    },
+    // 模糊查询合作网点 - 触底加载
+    searchSheetNext() {
+      console.log('触底加载')
+      this.$emit('searchSheetNext')
+    },
+    scroll(e) {
+      this.oldScrollTop = e.detail.scrollTop
+    },
+    goTop() {
+      // 解决view层不同步的问题
+      this.scrollTop = this.oldScrollTop
+      this.$nextTick(function() {
+        this.scrollTop = 0
+      })
     }
   }
 }
@@ -116,9 +162,12 @@ export default {
     text-align: center;
     border-bottom: 1px solid #eee;
   }
+  .query-result {
+    width: 100%;
+    height: 510rpx;
+    overflow: hidden;
+  }
   .sheet-popup-list {
-    height: 600rpx;
-    overflow: auto;
     .sheet-popup-item {
       padding: 35rpx 28rpx;
       font-size: 28rpx;
@@ -135,6 +184,13 @@ export default {
         border: 0;
         margin-bottom: calc(env(safe-area-inset-bottom));
       }
+    }
+    .not-more {
+      padding: 20rpx 0;
+      text-align: center;
+      font-size: 24rpx;
+      line-height: 40rpx;
+      color: #999;
     }
   }
 }

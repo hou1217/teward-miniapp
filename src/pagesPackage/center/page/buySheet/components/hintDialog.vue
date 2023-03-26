@@ -13,7 +13,12 @@
           <view class="icon-close-gray"></view>
         </view>
         <view class="content">
-          <text>{{ content }}</text>
+          <text v-if="!contentType">{{ content }}</text>
+          <view v-if="contentType === 'telPhone'">
+            {{ telPhoneContent.start }}
+            <view class="mobile" @tap="telPhone">{{ telPhoneContent.mobile }}</view>
+            {{ telPhoneContent.end }}
+          </view>
         </view>
       </view>
       <view class="popup-footer" :class="btnLayoutType ? btnLayoutType : ''">
@@ -21,7 +26,7 @@
           v-for="(item, index) in btnList"
           :key="index"
           class="btn"
-          :class="item.active ? 'active' : ''"
+          :class="[{ active: item.active }, { first: item.first }]"
           :style="item.style"
           @tap.stop="triggerEvent(item)"
           >{{ item.name }}
@@ -66,6 +71,16 @@ export default {
       type: String,
       default: ''
     },
+    // 内容类型
+    contentType: {
+      type: String,
+      default: ''
+    },
+    // 可拨打电话内容
+    telPhoneContent: {
+      type: Object,
+      default() {}
+    },
     // 是否显示关闭按钮
     showClose: {
       type: Boolean,
@@ -103,6 +118,11 @@ export default {
       if (!visibleState) {
         this.$emit('close')
       }
+    },
+    telPhone() {
+      uni.makePhoneCall({
+        phoneNumber: this.telPhoneContent.mobile
+      })
     }
   }
 }
@@ -115,7 +135,7 @@ export default {
   position: fixed;
   left: 0;
   top: 0;
-  z-index: 99;
+  z-index: 110;
 }
 .popup-box {
   display: flex;
@@ -175,6 +195,11 @@ export default {
   font-family: PingFangSC-Regular, PingFang SC;
   font-weight: 400;
   box-sizing: border-box;
+  .mobile {
+    display: inline;
+    margin: 0 10rpx;
+    color: #0659ee;
+  }
 }
 
 .popup-footer {
@@ -188,7 +213,7 @@ export default {
     line-height: 100rpx;
     text-align: center;
     font-size: 36rpx;
-    &:first {
+    &.first {
       border-right: 1px solid #e5e5e5;
     }
     &.active {

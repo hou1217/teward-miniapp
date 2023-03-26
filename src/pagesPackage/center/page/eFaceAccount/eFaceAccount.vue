@@ -202,6 +202,9 @@
                 >
                   共享管理({{ item.shareUserCount }})
                 </button>
+                <button class="account-btn" type="default" plain="true" @tap.stop.prevent="getPrice(item)">
+                  充值
+                </button>
               </view>
             </view>
           </view>
@@ -317,10 +320,33 @@
         </button>
       </view>
     </van-popup>
+    <!-- 手机号验证 -->
+    <mobile-verification
+      ref="mobilePopup"
+      type="sheet"
+      :item="sheetItem"
+      @success="sheetCheckSuccess"
+    ></mobile-verification>
+    <hint-dialog
+      ref="hintDialog"
+      :title="title"
+      :contentType="contentType"
+      :content="content"
+      :telPhoneContent="telPhoneContent"
+      :btnList="btnList"
+      :imgUrl="imgUrl"
+      :imgWidth="imgWidth"
+      :imgHeight="imgHeight"
+      @toRealName="toRealName"
+      @reminderSite="reminderSite"
+      @contactSite="contactSite"
+      @cancel="cancel"
+    ></hint-dialog>
   </view>
 </template>
 
 <script>
+import { mapMutations } from 'vuex'
 import vanPopup from '../../../../components/popup/index'
 import {
   getElectronicInfo,
@@ -338,16 +364,21 @@ import {
   login,
   wxLogin,
   queryShareAccount,
-  deleteShareAccount
+  deleteShareAccount,
+  getPayPrice
 } from '../../../../utils/service.js'
+import hintDialog from '../buySheet/components/hintDialog'
 import regeneratorRuntime from '../../../../libs/regenerator'
 import { showToast, showModal, getQueryVariable } from '../../../../utils/util.js' // import { list } from '../../../../service/data.js'
+import priceHint from '../buySheet/mixins/priceHint.js'
 
 const app = getApp()
 export default {
   components: {
-    vanPopup
+    vanPopup,
+    hintDialog
   },
+  mixins: [priceHint],
   data() {
     return {
       expressNameList: {
@@ -443,7 +474,8 @@ export default {
         onLines: [],
         offLines: [],
         protocols: []
-      }
+      },
+      sheetItem: {} // 需要验证的面单信息
     }
   },
   /**
@@ -486,6 +518,7 @@ export default {
     this.onShowClone3389()
   },
   methods: {
+    ...mapMutations(['SET_SITE_CHECKED_ACCOUNT', 'SET_SHEET_CHECKED_ACCOUNT', 'SET_PAY_PRICE']),
     onGoHistory() {
       uni.navigateTo({
         url: '/pagesPackage/applyFaceSheet/applyFaceHistory/applyFaceHistory'
@@ -975,6 +1008,37 @@ export default {
 
     touchmove() {
       // console.log('占位：函数 touchmove 未声明');
+    },
+    // 获取报价
+    async getPrice(sheet) {
+      const filterSheet = sheet
+      filterSheet.eleNo = filterSheet.electronicAccount
+      const params = {
+        electronicAccount: filterSheet.eleNo,
+        siteCode: filterSheet.siteCode
+      }
+      const res = await getPayPrice(params)
+      if (res.status) {
+        if (res && res.result && res.result.unitPrice) {
+          // 储存选中网点
+          const site = {
+            siteName: filterSheet.siteName,
+            siteCode: filterSheet.siteCode
+          }
+          this.SET_SITE_CHECKED_ACCOUNT(site)
+          // 储存选中面单
+          this.SET_SHEET_CHECKED_ACCOUNT(filterSheet)
+          // 储存报价数据
+          this.SET_PAY_PRICE(res.result)
+          console.log('跳转充值页面')
+          uni.navigateTo({
+            url: this.$urls.BUYSHEET
+          })
+        }
+      } else {
+        // 处理错误code弹窗（方法在mixins:priceHint）
+        this.openDialog(res.statusCode, filterSheet)
+      }
     }
   }
 }
