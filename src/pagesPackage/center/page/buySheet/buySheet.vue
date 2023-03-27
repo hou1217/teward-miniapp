@@ -37,6 +37,7 @@
             <view class="type-title">手机号</view>
             <input
               v-model="phone"
+              class="mobile-text"
               type="number"
               placeholder="请输入手机号"
               placeholder-class="placeholderClass"
@@ -141,6 +142,7 @@
       :pageSize="pageSize"
       :pageTotal="pageTotal"
       :notMore="notMore"
+      :sheetListByMobileFirstLoad="sheetListByMobileFirstLoad"
       @searchSheetNext="searchSheetNext"
     ></sheet-list-by-mobile>
     <!-- 费用明细弹窗 -->
@@ -210,11 +212,12 @@ export default {
       numText: '', // 输入的充值单位
       sheetAmount: null, // 应付金额
       firstClickMobile: true, // 是否首次点击手机号tab
-      sheetListByMobile: [],
+      sheetListByMobile: [], // 面单列表 - 手机号查单
       pageTotal: 0, // 总页数
       pageIndex: 1, // 当前页码
       pageSize: 50, // 每页数据量
-      notMore: false // 没有更多数据
+      notMore: false, // 没有更多数据
+      sheetListByMobileFirstLoad: true // 手机号查单是否首次加载
     }
   },
   computed: {
@@ -286,27 +289,33 @@ export default {
     },
     // 输入充值单位
     changeNum() {
-      // 当前TAB的报价数据
-      const payPrice = this.getPayPrice()
-      if (parseInt(this.numText) < payPrice.minBuyCount) {
-        uni.showToast({
-          title: `充值数量最少不能低于${payPrice.minBuyCount}个`,
-          icon: 'none',
-          mask: true
-        })
-        this.numText = ''
-        return
+      if (this.numText) {
+        // 当前TAB的报价数据
+        const payPrice = this.getPayPrice()
+        if (parseInt(this.numText) < payPrice.minBuyCount) {
+          uni.showToast({
+            title: `充值数量最少不能低于${payPrice.minBuyCount}个`,
+            icon: 'none',
+            mask: true
+          })
+          this.numText = ''
+          return
+        }
+        if (parseInt(this.numText) > payPrice.maxBuyCount) {
+          uni.showToast({
+            title: `充值数量最多不能超过${payPrice.maxBuyCount}个`,
+            icon: 'none',
+            mask: true
+          })
+          this.numText = ''
+          return
+        }
+        this.numChecked = parseInt(this.numText)
+      } else {
+        this.numChecked = null
+        // 清空应付金额
+        this.sheetAmount = null
       }
-      if (parseInt(this.numText) > payPrice.maxBuyCount) {
-        uni.showToast({
-          title: `充值数量最多不能超过${payPrice.maxBuyCount}个`,
-          icon: 'none',
-          mask: true
-        })
-        this.numText = ''
-        return
-      }
-      this.numChecked = parseInt(this.numText)
       this.getAmount()
     },
     // 获取应付金额
@@ -635,9 +644,15 @@ export default {
             paySign: payRes.result.paySign,
             success(res) {
               console.log(JSON.stringify(res), '支付成功回调')
+              this.toBuySheetHistory()
             },
             fail(err) {
               console.log(JSON.stringify(err), '支付失败回调')
+              uni.showToast({
+                title: '支付失败，请重试!',
+                icon: 'none',
+                mask: true
+              })
             }
           })
         } else {
@@ -679,9 +694,9 @@ export default {
         siteCode: sheetChecked.siteCode, // 网点code
         companyId: sheetChecked.eleNo, // 面单账号
         transFeePayerType: this.sheetAmount.transFeePayerType, // 服务费承担方
-        totalFee: this.sheetAmount.totalPrice, // 总费用
-        serviceAmount: this.sheetAmount.servicePrice, // 服务费
-        payFee: this.sheetAmount.sheetPrice, // 面单费
+        totalFee: this.sheetAmount.totalFee, // 总费用
+        serviceAmount: this.sheetAmount.serviceFee, // 服务费
+        payFee: this.sheetAmount.payFee, // 面单费
         price: this.sheetAmount.price.toString(), // 单价
         qunantity: this.sheetAmount.qunantity // 充值数量
       }
@@ -696,9 +711,15 @@ export default {
             orderInfo: payRes.result.orderInfo,
             success(res) {
               console.log(JSON.stringify(res), '支付成功回调')
+              this.toBuySheetHistory()
             },
             fail(err) {
               console.log(JSON.stringify(err), '支付失败回调')
+              uni.showToast({
+                title: '支付失败，请重试!',
+                icon: 'none',
+                mask: true
+              })
             }
           })
         } else {
@@ -719,6 +740,7 @@ export default {
     // 验证支付宝钱包和代扣状态，并跳转
     walletCheck(walletRes) {
       let checked = true
+      walletRes.result.withHoldStatusOpened = false
       // 未开通钱包 && 未开通代扣
       if (!walletRes.result.walletStatusOpened && !walletRes.result.withHoldStatusOpened) {
         checked = false
@@ -740,8 +762,8 @@ export default {
     toSceneWallet(walletRes) {
       // 跳转场景钱包端签约页面
       SceneWallet.goToSign({
-        bizScene: walletRes.result.bizScene,
-        bindToken: walletRes.result.bindToken
+        bizScene: 'INNER_SCENE_WALLET',
+        bindToken: walletRes.result.walletBindToken
       })
     },
     // 跳转代扣签约页面
@@ -750,6 +772,17 @@ export default {
         signStr: walletRes.result.signStr,
         success: res => {
           console.log(JSON.stringify(res), '代扣签约成功回调')
+          const result = JSON.stringify(res)
+          switch (result.resultStatus) {
+            case '7000':
+              console.log('代扣开通成功')
+              break
+            case '6001':
+            case '6002':
+            case '7002':
+              console.log('代扣开通失败')
+              break
+          }
         },
         fail: err => {
           console.log(JSON.stringify(err), '代扣签约失败回调')

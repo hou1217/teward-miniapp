@@ -150,8 +150,8 @@ function invokeAsync(url, params) {
       url,
       ...params,
       success(res) {
-        console.log(res.data,'208了------------------')
         if (res.data && res.data.statusCode === 'S208') {
+          console.log(res.data,'208了------------------')
           uni.hideLoading()
           wxLogin()
             // #ifdef MP-WEIXIN
@@ -906,6 +906,7 @@ export const wxGetUserInfo = () => {
     // 获取用户授权列表
     uni.getSetting({
       success: res => {
+        console.log(res,'用户授权列表')
         // 判断是否已经授权获取用户信息
         if (res.authSetting['scope.userInfo']) {
           // 获取用户信息
@@ -943,6 +944,7 @@ export const wxGetUserInfo = () => {
 export const wxLogin = () => {
   return new Promise((resolve, reject) => {
     uni.login({
+      scopes:'auth_user',
       success: res => {
         // console.log('获取登录凭证成功', res)
         resolve(res)

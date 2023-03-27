@@ -20,7 +20,9 @@
               @tap="checkSheet(item)"
               >{{ `${item.shopName || ''}-${item.desc || ''}-${item.eleNo || ''}` }}
             </view>
-            <view v-if="notMore" class="not-more">没有更多数据了</view>
+            <view v-if="notMore" class="not-more">{{
+              sheetListByMobileFirstLoad ? '暂无数据' : '没有更多数据了'
+            }}</view>
           </view>
         </scroll-view>
       </view>
@@ -80,6 +82,10 @@ export default {
     notMore: {
       type: Boolean,
       default: false
+    },
+    sheetListByMobileFirstLoad: {
+      type: Boolean,
+      default: true
     }
   },
   data() {

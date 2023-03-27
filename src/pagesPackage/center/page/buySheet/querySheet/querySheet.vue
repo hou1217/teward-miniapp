@@ -23,7 +23,7 @@
         <view v-for="(item, index) in sheetList" :key="index" class="result-item" @tap="checkSheet(item)">{{
           `${item.shopName || ''}-${item.desc || ''}-${item.eleNo || ''}`
         }}</view>
-        <view v-if="!sheetList || !sheetList.length" class="not-more">没有更多数据了</view>
+        <view v-if="(!sheetList || !sheetList.length) && !firstLoad" class="not-more">没有更多数据了</view>
       </view>
     </scroll-view>
     <!-- 手机号验证 -->
@@ -79,7 +79,8 @@ export default {
       pageTotal: 0, // 总页数
       pageIndex: 1, // 当前页码
       pageSize: 50, // 每页数据量
-      notMore: false // 没有更多数据
+      notMore: false, // 没有更多数据
+      firstLoad: true // 页面首次加载（首次加载不展示 - 没有更多数据）
     }
   },
   onLoad(options) {
@@ -134,7 +135,8 @@ export default {
       }
       const res = await queryCurrentUserBindedSheet(params)
       if (res.status) {
-        if (res.list) {
+        if (res.list && res.list.length) {
+          this.firstLoad = false
           if (type === 'add') {
             const that = this
             that.sheetList = that.sheetList.concat(res.list)
@@ -175,7 +177,8 @@ export default {
       }
       const res = await querySheetByAccountOrShopName(params)
       if (res.status) {
-        if (res.list) {
+        if (res.list && res.list.length) {
+          this.firstLoad = false
           if (type === 'add') {
             const that = this
             that.sheetList = that.sheetList.concat(res.list)

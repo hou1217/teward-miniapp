@@ -42,7 +42,7 @@
     overflow: auto;
     .result-list {
       background: #fff;
-      padding-bottom: calc(env(safe-area-inset-bottom));
+      margin-bottom: calc(env(safe-area-inset-bottom));
       .result-item {
         padding: 35rpx 28rpx;
         font-size: 28rpx;
