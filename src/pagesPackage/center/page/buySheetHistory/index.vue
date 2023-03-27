@@ -502,10 +502,10 @@ export default {
     },
     // 立即支付
     async pay(e) {
-      if (!(e && e.orderNo)) return
+      if (!(e && e.tradeNo)) return
       if (this.platform === 'weixin') {
         // 微信端
-        const result = await this.onCharge(e.orderNo)
+        const result = await this.onCharge(e.tradeNo)
         if (result.flag) {
           this.handleSearch()
         } else {
