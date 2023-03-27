@@ -165,8 +165,8 @@ export default {
     this.platform = getPlatform()
   },
   onShow() {
-    this.mescroll.scrollTo(0)
-    this.mescroll.triggerDownScroll()
+    this.mescroll && this.mescroll.scrollTo(0)
+    this.mescroll && this.mescroll.triggerDownScroll()
   },
   methods: {
     // 初始方法
