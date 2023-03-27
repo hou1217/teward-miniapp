@@ -40,11 +40,13 @@
       </view>
       <view class="item itemTop">
         <view class="item-name">面单金额:</view>
-        <view class="item-txt">{{ obj.payFee ? obj.payFee : '-' }}</view>
+        <view class="item-txt">{{ obj.payFee ? obj.payFee : '-' }}<span>元</span></view>
       </view>
       <view class="item itemTop">
         <view class="item-name">服务费:</view>
-        <view class="item-txt">{{ obj.serviceFee ? obj.serviceFee : '-' }}</view>
+        <view class="item-txt"
+          >{{ obj.serviceFee || obj.serviceFee + '' === '0' ? obj.serviceFee : '-' }}<span>元</span></view
+        >
       </view>
       <view class="item itemTop">
         <view class="item-name">支付方式:</view>
@@ -81,7 +83,7 @@ export default {
 <style lang="scss" scoped>
 .box {
   background: #fff;
-  width: 355px;
+  // width: 355px;
   margin: 0 auto;
   border-radius: 12px;
   box-sizing: border-box;

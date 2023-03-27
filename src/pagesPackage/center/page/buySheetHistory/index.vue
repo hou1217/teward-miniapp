@@ -206,7 +206,7 @@ export default {
         params.electronicAccount = this.search ? this.search : null
       }
 
-      console.log('----params:', params)
+      // console.log('----params:', params)
       pageRechargeRecordApi(params)
         .then(res => {
           let content = this.listData
@@ -281,7 +281,7 @@ export default {
             // 是否展示立即支付
             let platform = ''
             let showPay = false
-            if (item.payType === 1) {
+            if (item.payType === 7) {
               platform = 'alipay'
             } else if (item.payType === 2) {
               platform = 'weixin'
@@ -354,10 +354,11 @@ export default {
     },
     // 选择状态
     selectStatus(e) {
+      const { stateName, status, selectH } = e
       this.$nextTick(() => {
-        this.stateName = e.stateName
-        this.status = JSON.parse(JSON.stringify(e.status))
-        this.selectH = e.selectH
+        this.stateName = stateName || '全部状态'
+        this.status = status && Array.isArray(status) && status.length > 0 ? JSON.parse(JSON.stringify(status)) : [null]
+        this.selectH = selectH
         this.handleSearch()
       })
     },
@@ -454,8 +455,8 @@ export default {
       this.selectH = 0
       this.btnText = '今天'
       this.dateType = 'today'
-      this.stateName = '全部状态'
       this.range = [temp, temp]
+      this.handleSearch()
     },
     // 查看详情
     skanDetail(e) {

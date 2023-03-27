@@ -114,6 +114,7 @@ export default {
       justify-content: center;
       &.disabled {
         opacity: 0.5;
+        pointer-events: none;
       }
     }
   }

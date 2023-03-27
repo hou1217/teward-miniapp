@@ -8,7 +8,7 @@ export const wxPay = {
   onLoad() {},
   methods: {
     // 充值
-    onCharge(orderNo) {
+    onCharge(tradeNo) {
       const that = this
       uni.showLoading({
         title: '加载中...',
@@ -16,16 +16,16 @@ export const wxPay = {
       })
 
       return new Promise((resolve, reject) => {
-        toAppPay({ orderNo })
+        toAppPay({ tradeNo })
           .then(async payRes => {
             if (payRes.status) {
               const paydes = await that.goPay(payRes)
-              if (paydes && paydes.res && paydes.res.status) {
+              if (paydes && paydes.status) {
                 resolve({ flag: true })
                 return
               }
               uni.hideLoading()
-              resolve({ flag: false, message: paydes.err.message || '网络异常，请稍后重试' })
+              resolve({ flag: false, message: '支付失败' })
               return
             }
             uni.hideLoading()
@@ -52,11 +52,11 @@ export const wxPay = {
               icon: 'none',
               mask: true
             })
-            resolve({ status: true, res })
+            resolve({ status: true })
           },
 
           fail(err) {
-            resolve({ status: false, err: err || {} })
+            resolve({ status: false })
             // console.log('onCharge', err)
           }
         })
