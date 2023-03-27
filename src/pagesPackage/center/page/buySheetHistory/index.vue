@@ -206,7 +206,7 @@ export default {
         params.electronicAccount = this.search ? this.search : null
       }
 
-      console.log('----params:', params)
+      // console.log('----params:', params)
       pageRechargeRecordApi(params)
         .then(res => {
           let content = this.listData

@@ -27,7 +27,7 @@ export const wxPay = {
               }
               console.log('----toAppPay1:')
               uni.hideLoading()
-              resolve({ flag: false, message: paydes.err.message || '网络异常，请稍后重试' })
+              resolve({ flag: false, message: '支付失败' })
               return
             }
             uni.hideLoading()
@@ -59,8 +59,7 @@ export const wxPay = {
           },
 
           fail(err) {
-            console.log('----goPay1:', err)
-            resolve({ status: false, err: err || {} })
+            resolve({ status: false })
             // console.log('onCharge', err)
           }
         })
