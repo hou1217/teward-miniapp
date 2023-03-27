@@ -83,7 +83,7 @@ export default {
 <style lang="scss" scoped>
 .box {
   background: #fff;
-  width: 355px;
+  // width: 355px;
   margin: 0 auto;
   border-radius: 12px;
   box-sizing: border-box;
