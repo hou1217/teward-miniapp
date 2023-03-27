@@ -5,7 +5,7 @@
     </view>
     <order-footer-submit
       v-if="orderDetail && orderDetail.status === 1"
-      :submitDisable="!showPay"
+      :submitDisable="!orderDetail.showPay"
       @concelOrders="concelOrders"
       @orderPay="pay"
     ></order-footer-submit>
@@ -166,10 +166,11 @@ export default {
       }
     },
     async pay(e) {
-      if (!(e && e.tradeNo)) return
+      const { tradeNo } = this.orderDetail
+      if (!tradeNo) return
       if (this.platform === 'weixin') {
         // 微信端
-        const result = await this.onCharge(e.tradeNo)
+        const result = await this.onCharge(tradeNo)
         if (result.flag) {
           this.detail()
         } else {

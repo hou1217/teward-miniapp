@@ -20,12 +20,10 @@ export const wxPay = {
           .then(async payRes => {
             if (payRes.status) {
               const paydes = await that.goPay(payRes)
-              console.log('----toAppPay0:', paydes)
               if (paydes && paydes.status) {
                 resolve({ flag: true })
                 return
               }
-              console.log('----toAppPay1:')
               uni.hideLoading()
               resolve({ flag: false, message: '支付失败' })
               return
@@ -49,7 +47,6 @@ export const wxPay = {
           paySign: payRes.result.paySign,
 
           success(res) {
-            console.log('----goPay0:', res)
             uni.showToast({
               title: `充值成功`,
               icon: 'none',
