@@ -6,13 +6,13 @@
       <view class="price-list">
         <view class="price-item">
           <text>面单费</text>
-          <text>￥{{ sheetAmount.sheetPrice }}</text>
+          <text>￥{{ sheetAmount.payFee }}</text>
         </view>
         <view class="price-item">
           <text>手续费</text>
           <block>
-            <text class="underline">￥{{ sheetAmount.servicePrice }}</text>
-            <text>￥{{ sheetAmount.servicePrice }}</text>
+            <text class="underline">￥{{ sheetAmount.serviceFee }}</text>
+            <text>￥{{ sheetAmount.serviceFee }}</text>
           </block>
         </view>
       </view>

@@ -106,11 +106,7 @@
       </view>
       <view class="paytype-more">更多支付方式接入中...</view>
     </view>
-    <<<<<<< HEAD
     <view class="pay-history" @tap="toBuySheetHistory">充值记录</view>
-    =======
-    <view class="pay-history" @tap="onBuyHistory">充值记录</view>
-    >>>>>>> d629aff92ab464c8ea873ecd99a029ac91d473d0
     <view class="pay-agreement" @tap="agreementChecked = !agreementChecked">
       <view class="agreement-icon" :class="{ checked: agreementChecked }"></view>
       <view class="agreement-text">
@@ -121,7 +117,7 @@
     <view class="sheet-footer">
       <view class="sheet-amount" @tap="checkPrice">
         应付金额：
-        <view class="amount-text">{{ sheetAmount.totalPrice || '0' }}</view>
+        <view class="amount-text">{{ sheetAmount.totalFee || '0' }}</view>
         <view class="amount-icon" :class="{ open: pricePopupSwitch }"></view>
       </view>
       <view class="sheet-submit" @tap="onPay">立即充值</view>
@@ -182,7 +178,7 @@ import {
   wxLogin,
   miniappLogin,
   alipayLogin,
-  getPayPriceApi,
+  getPayFee,
   phoneAuth,
   querySheetByMobile,
   getAlipayWallet,
@@ -318,13 +314,16 @@ export default {
       const sheetChecked = this.getSheetChecked()
       const params = {
         payType: 2,
-        companyId: sheetChecked.eleNo,
+        electronicAccount: sheetChecked.eleNo,
         siteCode: sheetChecked.siteCode,
         quantity: this.numChecked
       }
-      const res = await getPayPriceApi(params)
+      const res = await getPayFee(params)
       if (res.status && res.result) {
+        const payPrice = this.getPayPrice()
         this.sheetAmount = res.result
+        this.sheetAmount.price = payPrice.unitPrice.toString()
+        this.sheetAmount.qunantity = this.numChecked
       }
     },
     // 跳转选择合作网点页面
@@ -361,6 +360,7 @@ export default {
         return
       }
       const res = await phoneAuth({ mobile: this.phone })
+      console.log(res, '手机鉴权')
       if (!res.status) {
         this.item = {
           mobilePhone: this.phone
@@ -612,11 +612,11 @@ export default {
         shopName: sheetChecked.shopName, // 商户名称
         siteCode: sheetChecked.siteCode, // 网点code
         companyId: sheetChecked.eleNo, // 面单账号
-        transFeePayerType: this.sheetAmount.transFeePayerType, // 服务费承担方
-        totalFee: this.sheetAmount.totalPrice, // 总费用
-        serviceAmount: this.sheetAmount.servicePrice, // 服务费
-        payFee: this.sheetAmount.sheetPrice, // 面单费
-        price: this.sheetAmount.price.toString(), // 单价
+        transFeePayerType: 1, // 服务费承担方
+        totalFee: this.sheetAmount.totalFee, // 总费用
+        serviceAmount: this.sheetAmount.serviceFee, // 服务费
+        payFee: this.sheetAmount.payFee, // 面单费
+        price: this.sheetAmount.price, // 单价
         qunantity: this.sheetAmount.qunantity // 充值数量
       }
       const orderRes = await createRechargeAppOrder(params)
@@ -658,18 +658,17 @@ export default {
     // 支付宝 - 充值逻辑
     onPayAlipay() {
       // 判断是否开通钱包和代扣
-      // wxLogin().then(async res => {
-      //   const walletRes = await getAlipayWallet({ authCode: res.authCode })
-      //   if (walletRes.result) {
-      //     const checked = await this.walletCheck(walletRes)
-      //     if (!checked) {
-      //       return
-      //     }
-      //     // 支付
-      //     this.alipayApi()
-      //   }
-      // })
-      this.alipayApi()
+      wxLogin().then(async res => {
+        const walletRes = await getAlipayWallet({ channel: 'alipayMiniProgram', authCode: res.authCode })
+        if (walletRes.result) {
+          const checked = await this.walletCheck(walletRes)
+          if (!checked) {
+            return
+          }
+          // 支付
+          this.alipayApi()
+        }
+      })
     },
     // 支付宝 - 支付API
     async alipayApi() {
