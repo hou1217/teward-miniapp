@@ -166,10 +166,10 @@ export default {
       }
     },
     async pay(e) {
-      if (!(e && e.orderNo)) return
+      if (!(e && e.tradeNo)) return
       if (this.platform === 'weixin') {
         // 微信端
-        const result = await this.onCharge(e.orderNo)
+        const result = await this.onCharge(e.tradeNo)
         if (result.flag) {
           this.detail()
         } else {

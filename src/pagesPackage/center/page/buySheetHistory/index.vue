@@ -126,7 +126,7 @@ export default {
       btnText: '今天',
       dateType: 'today',
       stateName: '全部状态',
-      status: null,
+      status: [null],
       range: [],
       pageNum: 1,
       pageSize: 5,
@@ -158,6 +158,7 @@ export default {
       deleteItem: null
     }
   },
+  watch: {},
   onLoad() {
     const temp = dayjs(new Date()).format('YYYY-MM-DD')
     this.range = [temp, temp]
@@ -191,18 +192,21 @@ export default {
         const temp = dayjs(new Date()).format('YYYY-MM-DD')
         rangeTime = [temp, temp]
       }
+      const status = this.status
       const params = {
         channel: this.platform,
         pageSize: this.pageSize,
         current: this.pageNum,
         startTime: `${rangeTime[0]} 00:00:00`,
         endTime: `${rangeTime[1]} 23:59:59`,
-        timeType: 1
+        timeType: 1,
+        status
       }
       if (this.search) {
         params.electronicAccount = this.search ? this.search : null
       }
 
+      console.log('----params:', params)
       pageRechargeRecordApi(params)
         .then(res => {
           let content = this.listData
@@ -325,33 +329,40 @@ export default {
       this.search = ''
       this.handleSearch()
     },
+    // 刷新搜索条件
     handleSearch() {
       this.mescroll.scrollTo(0)
       this.mescroll.triggerDownScroll()
     },
+    // 切换tab类型
     switchTab(e) {
       this.activeIndex = e
       if (e === 0) {
         this.selectH = 457 * 2
       } else if (e === 1) {
-        this.selectH = 477 * 2
+        if (this.dateType === 'custom') {
+          this.selectH = 477 * 2
+        } else {
+          this.selectH = 44 * 2
+        }
       }
     },
+    // 点击阴影-下拉窗消失
     hideDropdownList() {
       this.selectH = 0
       this.activeIndex = -1
     },
+    // 选择状态
     selectStatus(e) {
       this.$nextTick(() => {
         this.stateName = e.stateName
+        this.status = JSON.parse(JSON.stringify(e.status))
         this.selectH = e.selectH
-        this.status = e.status
         this.handleSearch()
       })
     },
-
+    // 切换时间类型
     switchTypeByUser(type) {
-      // console.log('----obj--type:', type)
       const obj = this.typeFilter(type, this.range, this.selectH)
 
       this.$nextTick(() => {
@@ -359,16 +370,21 @@ export default {
         this.range = JSON.parse(JSON.stringify(obj.date))
         this.btnText = obj.text
         this.dateType = type
+        if (this.dateType !== 'custom') {
+          this.handleSearch()
+        }
       })
     },
+    // 自定义-确定
     refreshFilterTime(val) {
       const obj = this.typeFilter(val.type, val.e, val.selectH)
       // console.log('----obj:', obj)
       this.$nextTick(() => {
-        this.selectH = obj.selectH
+        this.selectH = 0
         this.btnText = obj.text
         this.range = JSON.parse(JSON.stringify(obj.date))
         this.dateType = val.type
+        this.handleSearch()
       })
     },
     typeFilter(type, range, h) {
@@ -400,7 +416,7 @@ export default {
           break
         case 'last_month':
           selectH = 0
-          text = '近一个月'
+          text = '近30天'
           date = [
             dayjs(new Date())
               .add(-30, 'day')
@@ -409,6 +425,7 @@ export default {
           ]
           break
         case 'custom':
+          selectH = 477 * 2
           if (date[0] && date[1]) {
             const start = date[0].split('-')
             const end = date[1].split('-')
@@ -431,6 +448,7 @@ export default {
       }
       return { text, date, selectH }
     },
+    // 自定义-重置
     reset() {
       const temp = dayjs(new Date()).format('YYYY-MM-DD')
       this.selectH = 0
@@ -439,12 +457,14 @@ export default {
       this.stateName = '全部状态'
       this.range = [temp, temp]
     },
+    // 查看详情
     skanDetail(e) {
       if (!(e && e.orderNo)) return
       uni.navigateTo({
         url: `${this.$urls.CHARGEREDETAIL}?orderNo=${e.orderNo}`
       })
     },
+    // 取消订单
     concelOrder(e) {
       if (!(e && e.orderNo)) return
       uni.showModal({
@@ -480,11 +500,12 @@ export default {
         showToast(err.message || '网络异常，请稍后重试', '', 2000)
       }
     },
+    // 立即支付
     async pay(e) {
-      if (!(e && e.orderNo)) return
+      if (!(e && e.tradeNo)) return
       if (this.platform === 'weixin') {
         // 微信端
-        const result = await this.onCharge(e.orderNo)
+        const result = await this.onCharge(e.tradeNo)
         if (result.flag) {
           this.handleSearch()
         } else {

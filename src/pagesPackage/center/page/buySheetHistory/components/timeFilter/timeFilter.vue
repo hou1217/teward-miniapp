@@ -397,7 +397,8 @@ export default {
     init(date) {
       this.cale.setDate(date)
       this.weeks = this.cale.weeks
-      this.nowDate = this.calendar = this.cale.getInfo(date)
+      this.calendar = this.cale.getInfo(date)
+      this.nowDate = this.calendar
     },
     // choiceDate(weeks) {
     // 	if (weeks.disable) return

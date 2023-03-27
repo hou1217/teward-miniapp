@@ -1,7 +1,7 @@
 <template>
   <view class="tab">
     <view class="tab-one" :class="activeIndex === 0 ? 'active-color' : ''" @tap="switchTab(0)">
-      {{ stateName }}
+      <text class="tab-one-txt">{{ stateName }}</text>
       <view class="arrow" :class="activeIndex === 0 ? 'arrow-up' : ''"></view>
     </view>
     <view class="tab-two" :class="activeIndex === 1 ? 'active-color' : ''" @tap="switchTab(1)">
@@ -42,14 +42,16 @@
             {{ item.type === DATA_TYPE.CUSTOMER && item.type === dateType && timeName ? timeName : item.name }}
           </view>
         </view>
-        <datetime-picker
-          v-model="rangeValue"
-          type="daterange"
-          :dateType="dateType"
-          @maskClick="maskClick"
-          @input="refreshFilterTime"
-          @reset="reset"
-        />
+        <block v-if="type === DATA_TYPE.CUSTOMER">
+          <datetime-picker
+            v-model="rangeValue"
+            type="daterange"
+            :dateType="dateType"
+            @maskClick="maskClick"
+            @input="refreshFilterTime"
+            @reset="reset"
+          />
+        </block>
       </block>
     </view>
   </view>
@@ -93,8 +95,8 @@ export default {
       default: '全部状态'
     },
     status: {
-      type: Number,
-      default: null
+      type: Array,
+      default: () => [null]
     },
     range: {
       type: Array,
@@ -104,11 +106,12 @@ export default {
   data() {
     return {
       rangeValue: [],
+      DATA_TYPE,
       statusArr: [
         {
           name: '全部',
           status: null,
-          selected: true
+          selected: false
         },
         {
           name: '待付款',
@@ -160,7 +163,7 @@ export default {
         {
           type: DATA_TYPE.LAST_MONTH,
           // name: `${new Date().getMonth()}月`
-          name: '近一个月',
+          name: '近30天',
           selected: true
         },
         {
@@ -179,7 +182,7 @@ export default {
   },
   watch: {
     type(newval) {
-      console.log('type---newval:', newval)
+      // console.log('type---newval:', newval)
       this.dateType = newval
     },
     range(newval) {
@@ -187,18 +190,11 @@ export default {
       this.rangeValue = JSON.parse(JSON.stringify(newval))
     },
     status(newVal) {
-      const arr = this.statusArr
-      arr.forEach(element => {
-        if (element.status === newVal) {
-          element.selected = true
-        } else {
-          element.selected = false
-        }
-      })
-      this.statusArr = JSON.parse(JSON.stringify(arr))
+      this.handleStatus(newVal)
     }
   },
   created() {
+    this.handleStatus(this.status)
     this.setTimeTab(this.type)
   },
   methods: {
@@ -209,22 +205,29 @@ export default {
     selectStatus(e) {
       const index = e.currentTarget.dataset.index
       const arr = this.statusArr
-      let status = null
+      const selectH = 0
+      const status = []
+      let stateName = ''
+
       for (let i = 0; i < arr.length; i++) {
         if (i === index) {
-          arr[i].selected = true
-          status = arr[i].status
-        } else {
-          arr[i].selected = false
+          arr[i].selected = !arr[i].selected
         }
       }
       this.statusArr = arr
-      const stateName = arr[index].name
-      const selectH = 0
+
+      arr.forEach(item => {
+        if (item.selected) {
+          status.push(item.status)
+          stateName = `${stateName + item.name}、`
+        }
+      })
+      if (stateName.indexOf('、') !== -1) {
+        stateName = stateName.slice(0, stateName.length - 1)
+      }
       this.$emit('selectStatus', { stateName, selectH, status })
     },
     switchTypeByUser(e) {
-      // console.log('----switchTypeByUser:', e)
       switch (e) {
         case DATA_TYPE.TODAY:
           break
@@ -238,7 +241,17 @@ export default {
           break
       }
       this.setTimeTab(e)
-      // this.$emit('switchTypeByUser', e)
+      this.$emit('switchTypeByUser', e)
+    },
+    handleStatus(newVal) {
+      const arr = this.statusArr
+      const temp = newVal && Array.isArray(newVal) ? newVal : [null]
+      arr.forEach(element => {
+        if (temp.indexOf(element.status) !== -1) {
+          element.selected = true
+        }
+      })
+      this.statusArr = JSON.parse(JSON.stringify(arr))
     },
     setTimeTab(type) {
       const arr = this.dateTypeList
@@ -255,7 +268,6 @@ export default {
         this.dateTypeList = JSON.parse(JSON.stringify(arr))
         this.dateType = type
         this.rangeValue = JSON.parse(JSON.stringify(obj.date))
-        // console.log('----setTimeTab:', this.rangeValue)
       })
     },
     typeFilter(type, range) {
@@ -303,7 +315,7 @@ export default {
       this.$emit('hideDropdownList')
     },
     maskClick(e) {
-      console.log('----maskClick事件:', e)
+      // console.log('----maskClick事件:', e)
     },
     refreshFilterTime(e) {
       // console.log('----refreshFilterTime:', e)
@@ -339,6 +351,15 @@ export default {
     line-height: 68rpx;
     text-align: center;
     justify-content: center;
+    .tab-one-txt {
+      max-width: 300rpx;
+      //超出隐藏
+      overflow-x: hidden;
+      //溢出显示
+      text-overflow: ellipsis;
+      //文本一行不换行直到遇到换行符
+      white-space: nowrap;
+    }
   }
 
   .tab-two {
