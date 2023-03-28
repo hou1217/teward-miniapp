@@ -7,7 +7,7 @@
             <image
               class="search-img"
               src="https://fscdn.zto.com/fs41/M02/8A/25/CgRReWQQQK6AS0KrAAAFsPKuo5s995.png"
-              mode=""
+              mode="aspectFit"
             />
           </view>
           <input
@@ -98,7 +98,7 @@
 <script>
 import dayjs from 'dayjs'
 import { getPlatform } from '@/utils/compatible'
-import { pageRechargeRecordApi, cancelOrderApi } from '@/utils/service'
+import { pageRechargeRecordApi, cancelOrderApi, wxLogin, alipayLogin } from '@/utils/service'
 import MescrollUni from '@/uni_modules/mescroll-uni/components/mescroll-uni/mescroll-uni.vue'
 import { filterEmoji, filterSpace } from '@/utils/regExps'
 import { showToast } from '@/utils/util'
@@ -107,7 +107,8 @@ import { alipayPay } from '@/pagesPackage/mixins/alipayPay'
 import tabList from './components/tabList/tabList.vue'
 import chargeItem from './components/chargeItem/chargeItem'
 import listEmpty from './components/listEmpty/listEmpty'
-
+// 配置信息
+const app = getApp()
 export default {
   components: {
     tabList,
@@ -167,10 +168,13 @@ export default {
     }
   },
   watch: {},
-  onLoad() {
+  async onLoad() {
     const temp = dayjs(new Date()).format('YYYY-MM-DD')
     this.range = [temp, temp]
     this.platform = getPlatform()
+    // #ifdef MP-ALIPAY
+    await this.needLoginAlipay()
+    // #endif
   },
   onShow() {
     this.mescroll && this.mescroll.scrollTo(0)
@@ -190,6 +194,42 @@ export default {
     // 下拉刷新回调
     downCallback() {
       this.mescroll.resetUpScroll()
+    },
+    // 支付宝 - 登录判断方法
+    needLoginAlipay() {
+      return new Promise(resolve => {
+        if (!app.globalData.store.getters.mobile) {
+          // 获取 auth_code （微信/支付宝通用）
+          wxLogin()
+            // code换取支付宝用户信息
+            .then(res => alipayLogin(res))
+            .then(res => {
+              console.log(res, '支付宝用户信息')
+              if (!res) {
+                uni.showModal({
+                  title: '温馨提示',
+                  content: '登录后才可进行更多操作，请登录',
+                  cancelText: '暂不登录',
+                  confirmText: '立即登录',
+                  cancelColor: '#333333',
+                  confirmColor: '#0659EE',
+                  success(res) {
+                    uni.hideLoading()
+                    if (res.confirm) {
+                      uni.navigateTo({
+                        url: '/pages/authorization/authorization'
+                      })
+                    }
+                  }
+                })
+                resolve(false)
+              }
+              resolve(true)
+            })
+        } else {
+          resolve(true)
+        }
+      })
     },
     getList() {
       let rangeTime = JSON.parse(JSON.stringify(this.range))
