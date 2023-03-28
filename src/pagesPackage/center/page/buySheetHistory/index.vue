@@ -168,18 +168,25 @@ export default {
     }
   },
   watch: {},
-  async onLoad() {
-    const temp = dayjs(new Date()).format('YYYY-MM-DD')
-    this.range = [temp, temp]
+  onLoad() {
+    this.btnText = '近七天'
+    this.dateType = 'last_week'
+    const temp = [
+      dayjs(new Date())
+        .add(-6, 'day')
+        .format('YYYY-MM-DD'),
+      dayjs(new Date())
+        .add(-1)
+        .format('YYYY-MM-DD')
+    ]
+    this.range = temp
     this.platform = getPlatform()
-    if (this.platform === 'alipay') {
-      await this.needLoginAlipay()
-    }
   },
-  onShow() {
+  async onShow() {
     let second = 0
     if (this.platform === 'alipay') {
       second = 1000
+      await this.needLoginAlipay()
     }
     setTimeout(() => {
       this.mescroll && this.mescroll.scrollTo(0)
