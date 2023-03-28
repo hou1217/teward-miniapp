@@ -17,6 +17,7 @@ import orderFooterSubmit from './components/orderFooterSubmit.vue'
 import { cancelOrderApi, electronicRechargeOrderDetailApi } from '@/utils/service'
 import { showToast } from '@/utils/util'
 import { wxPay } from '@/pagesPackage/mixins/wxPay'
+import { alipayPay } from '@/pagesPackage/mixins/alipayPay'
 import { getPlatform } from '@/utils/compatible'
 
 export default {
@@ -24,7 +25,14 @@ export default {
     orderInfo,
     orderFooterSubmit
   },
-  mixins: [wxPay],
+  mixins: [
+    // #ifdef MP-WEIXIN
+    wxPay,
+    // #endif
+    // #ifdef MP-ALIPAY
+    alipayPay
+    // #endif
+  ],
   data() {
     return {
       options: null,
@@ -168,16 +176,16 @@ export default {
     async pay(e) {
       const { tradeNo } = this.orderDetail
       if (!tradeNo) return
-      if (this.platform === 'weixin') {
-        // 微信端
-        const result = await this.onCharge(tradeNo)
-        if (result.flag) {
-          this.detail()
-        } else {
-          showToast(result.message || '网络异常，请稍后重试', '', 2000)
-        }
-      } else if (this.platform === 'alipay') {
-        // 支付宝
+      // if (this.platform === 'weixin') {
+      //   // 微信端
+      // } else if (this.platform === 'alipay') {
+      //   // 支付宝
+      // }
+      const result = await this.onCharge(tradeNo)
+      if (result.flag) {
+        this.detail()
+      } else {
+        showToast(result.message || '网络异常，请稍后重试', '', 2000)
       }
     }
   }

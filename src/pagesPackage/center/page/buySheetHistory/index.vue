@@ -103,6 +103,7 @@ import MescrollUni from '@/uni_modules/mescroll-uni/components/mescroll-uni/mesc
 import { filterEmoji, filterSpace } from '@/utils/regExps'
 import { showToast } from '@/utils/util'
 import { wxPay } from '@/pagesPackage/mixins/wxPay'
+import { alipayPay } from '@/pagesPackage/mixins/alipayPay'
 import tabList from './components/tabList/tabList.vue'
 import chargeItem from './components/chargeItem/chargeItem'
 import listEmpty from './components/listEmpty/listEmpty'
@@ -114,7 +115,14 @@ export default {
     chargeItem,
     listEmpty
   },
-  mixins: [wxPay],
+  mixins: [
+    // #ifdef MP-WEIXIN
+    wxPay,
+    // #endif
+    // #ifdef MP-ALIPAY
+    alipayPay
+    // #endif
+  ],
   props: {},
   data() {
     return {
