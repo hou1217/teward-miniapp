@@ -57,8 +57,15 @@
             <view class="account-bottom">
               <view class="account-bottom-left">共享自“{{ item.shareFromUserName }}”的电子面单</view>
               <view class="account-bottom-right">
-                <!--								<button v-if="item.electronicType === 1" class="account-btn" type="default" plain="true"-->
-                <!--									@tap.stop.prevent="deleteAccount(item, true)">解绑</button>-->
+                <button
+                  v-if="item.expressCode === 'ZTO' && item.electronicStatusStr === '启用'"
+                  class="account-btn"
+                  type="default"
+                  plain="true"
+                  @tap.stop.prevent="getPrice(item)"
+                >
+                  充值
+                </button>
               </view>
             </view>
           </view>
@@ -202,7 +209,13 @@
                 >
                   共享管理({{ item.shareUserCount }})
                 </button>
-                <button class="account-btn" type="default" plain="true" @tap.stop.prevent="getPrice(item)">
+                <button
+                  v-if="item.expressCode === 'ZTO' && item.electronicStatusStr === '启用'"
+                  class="account-btn"
+                  type="default"
+                  plain="true"
+                  @tap.stop.prevent="getPrice(item)"
+                >
                   充值
                 </button>
               </view>
@@ -272,6 +285,20 @@
                   </view>
                   <view class="account-count">{{ item2.electronicAmountStr }} </view>
                 </view>
+              </view>
+            </view>
+            <view class="account-bottom">
+              <view class="account-bottom-left"></view>
+              <view class="account-bottom-right">
+                <button
+                  v-if="item.expressCode === 'ZTO' && item.electronicStatusStr === '启用'"
+                  class="account-btn"
+                  type="default"
+                  plain="true"
+                  @tap.stop.prevent="getPrice(item)"
+                >
+                  充值
+                </button>
               </view>
             </view>
           </view>

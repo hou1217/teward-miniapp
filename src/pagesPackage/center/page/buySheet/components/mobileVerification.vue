@@ -25,7 +25,7 @@
           "
           >取消
         </view>
-        <view class="btn blue" @tap="codeSubmit">确认</view>
+        <view class="btn blue" :class="{ gray: isGray }" @tap="codeSubmit">确认</view>
       </view>
     </view>
   </view>
@@ -59,7 +59,8 @@ export default {
       smsCode: '', // 短信验证码
       smsData: {},
       imgCode: '', // 图片验证码
-      imgData: {}
+      imgData: {},
+      isGray: true // 按钮置灰
     }
   },
   methods: {
@@ -70,6 +71,8 @@ export default {
     },
     // 关闭弹框
     close() {
+      this.smsCode = ''
+      this.imgCode = ''
       this.mobileSwitch = false
     },
     // 获取图形验证码
@@ -132,6 +135,7 @@ export default {
             icon: 'none',
             mask: true
           })
+          this.isGray = false
           this.countdown()
         } else {
           this.getImgCode()
@@ -313,6 +317,11 @@ export default {
         }
         &.blue {
           color: #0659ee;
+        }
+        &.gray {
+          background: #ccc;
+          color: #fff;
+          pointer-events: none;
         }
       }
     }

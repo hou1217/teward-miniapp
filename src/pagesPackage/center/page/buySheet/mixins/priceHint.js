@@ -41,12 +41,12 @@ export default {
         {
           name: '联系网点',
           event: 'contactSite',
-          first: true
+          first: true,
+          active: true
         },
         {
           name: '我知道了',
-          event: 'cancel',
-          active: true
+          event: 'cancel'
         }
       ]
     }
@@ -63,7 +63,7 @@ export default {
           this.imgUrl = ''
           this.title = ''
           this.contentType = ''
-          this.content = `面单“${sheet.eleNo}”暂未配置面单价格，请提醒网点及时配置`
+          this.content = `网点未配置报价`
           this.btnList = this.reminderSiteBtn
           this.$refs.hintDialog.open()
           break
@@ -71,7 +71,7 @@ export default {
           this.imgUrl = ''
           this.title = ''
           this.contentType = ''
-          this.content = `面单“${sheet.eleNo}”暂未实名，无法直接充值，请先完成实名后继续充值`
+          this.content = `电子面单未实名，请实名后充值`
           this.btnList = this.realNameBtn
           this.$refs.hintDialog.open()
           break
@@ -116,7 +116,7 @@ export default {
         this.title = '提醒成功'
         this.contentType = 'telPhone'
         this.telPhoneContent = {
-          start: '预计24小时回复，若需加急，请拨打',
+          start: '已提醒网点配置，您也可以电话联系网点',
           end: '进行咨询',
           mobile: res.result.siteManagerMobile
         }
