@@ -29,6 +29,14 @@
             mode=""
           />
         </view>
+        <view class="uni-date-changed uni-date-btn--ok">
+          <div class="regainPay" @click="resetStatus">
+            <text>重置</text>
+          </div>
+          <view class="uni-datetime-picker--btn" @click="confirmStatus">
+            <text>确定</text>
+          </view>
+        </view>
       </block>
       <block v-if="activeIndex === 1">
         <view class="option-list-inner">
@@ -96,7 +104,7 @@ export default {
     },
     status: {
       type: Array,
-      default: () => [null]
+      default: () => []
     },
     range: {
       type: Array,
@@ -108,11 +116,6 @@ export default {
       rangeValue: [],
       DATA_TYPE,
       statusArr: [
-        {
-          name: '全部',
-          status: null,
-          selected: false
-        },
         {
           name: '待付款',
           status: 1,
@@ -171,7 +174,9 @@ export default {
           name: '自定义',
           selected: true
         }
-      ]
+      ],
+      tempStatus: [],
+      tempStateName: ''
     }
   },
   computed: {
@@ -201,11 +206,23 @@ export default {
     switchTab(e) {
       this.$emit('switchTab', e)
     },
-
+    resetStatus() {
+      const selectH = 0
+      const arr = this.statusArr
+      for (let i = 0; i < arr.length; i++) {
+        arr[i].selected = false
+      }
+      this.statusArr = arr
+      this.$emit('selectStatus', { stateName: '', selectH, status: [] })
+    },
+    confirmStatus() {
+      const selectH = 0
+      this.$emit('selectStatus', { stateName: this.tempStateName, selectH, status: this.tempStatus })
+    },
     selectStatus(e) {
       const index = e.currentTarget.dataset.index
       const arr = this.statusArr
-      const selectH = 0
+
       const status = []
       let stateName = ''
 
@@ -225,7 +242,8 @@ export default {
       if (stateName.indexOf('、') !== -1) {
         stateName = stateName.slice(0, stateName.length - 1)
       }
-      this.$emit('selectStatus', { stateName, selectH, status })
+      this.tempStateName = stateName
+      this.tempStatus = status
     },
     switchTypeByUser(e) {
       switch (e) {
@@ -245,7 +263,7 @@ export default {
     },
     handleStatus(newVal) {
       const arr = this.statusArr
-      const temp = newVal && Array.isArray(newVal) ? newVal : [null]
+      const temp = newVal && Array.isArray(newVal) ? newVal : []
       arr.forEach(element => {
         if (temp.indexOf(element.status) !== -1) {
           element.selected = true
@@ -427,6 +445,49 @@ export default {
       .tui-item-img {
         width: 32rpx;
         height: 32rpx;
+      }
+    }
+
+    .uni-date-changed {
+      padding-top: 12rpx;
+      height: 80rpx;
+      text-align: center;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      .regainPay {
+        width: 300rpx;
+        height: 80rpx;
+        box-sizing: border-box;
+        border-radius: 40rpx;
+        border: 2rpx solid #0659ee;
+        background: #fff;
+        font-size: 32rpx;
+        font-family: PingFangSC-Medium, PingFang SC;
+        font-weight: 500;
+        color: #0659ee;
+        line-height: 78rpx;
+        text-align: center;
+        margin-right: 34rpx;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .uni-datetime-picker--btn {
+        width: 300rpx;
+        height: 80rpx;
+        box-sizing: border-box;
+        border-radius: 40rpx;
+        background: #0659ee;
+        font-size: 32rpx;
+        font-family: PingFangSC-Medium, PingFang SC;
+        font-weight: 500;
+        color: #fff;
+        line-height: 80rpx;
+        text-align: center;
+        display: flex;
+        align-items: center;
+        justify-content: center;
       }
     }
 
