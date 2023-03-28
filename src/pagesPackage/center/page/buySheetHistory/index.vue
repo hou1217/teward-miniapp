@@ -169,8 +169,17 @@ export default {
   },
   watch: {},
   onLoad() {
-    const temp = dayjs(new Date()).format('YYYY-MM-DD')
-    this.range = [temp, temp]
+    this.btnText = '近七天'
+    this.dateType = 'last_week'
+    const temp = [
+      dayjs(new Date())
+        .add(-6, 'day')
+        .format('YYYY-MM-DD'),
+      dayjs(new Date())
+        .add(-1)
+        .format('YYYY-MM-DD')
+    ]
+    this.range = temp
     this.platform = getPlatform()
   },
   async onShow() {

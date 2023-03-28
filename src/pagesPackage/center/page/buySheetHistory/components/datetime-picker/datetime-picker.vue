@@ -38,14 +38,8 @@
  * @event {Function} close 关闭弹出层
  * @event {Function} clear 清除上次选中的状态和值
  * */
+import dayjs from 'dayjs'
 import timeFilter from '../timeFilter/timeFilter.vue'
-// import {
-// 	initVueI18n
-// } from '@dcloudio/uni-i18n'
-// import messages from './i18n/index.js'
-// const {
-// 	t
-// } = initVueI18n(messages)
 
 export default {
   name: 'UniDatetimePicker',
@@ -523,11 +517,23 @@ export default {
         })
         return
       }
+
       if (!this.tempRange.startDate && this.tempRange.endDate) {
         this.tempRange.startDate = this.tempRange.endDate
       }
       if (this.tempRange.startDate && !this.tempRange.endDate) {
         this.tempRange.endDate = this.tempRange.startDate
+      }
+
+      const startTimef = dayjs(this.tempRange.startDate)
+      const endTimef = dayjs(this.tempRange.endDate)
+      if (startTimef.diff(endTimef, 'day') > 31) {
+        uni.showToast({
+          title: '选择范围不能超过31天',
+          icon: 'none',
+          mask: true
+        })
+        return
       }
       let start
       let end
