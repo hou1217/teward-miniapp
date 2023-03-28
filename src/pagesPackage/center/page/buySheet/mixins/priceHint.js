@@ -107,7 +107,8 @@ export default {
       const params = {
         shopName: this.hintSheetItem.shopName,
         siteCode: this.hintSheetItem.siteCode,
-        electronicAccount: this.hintSheetItem.eleNo
+        electronicAccount: this.hintSheetItem.eleNo,
+        customerName: this.hintSheetItem.customerName
       }
       const res = await remindConfigurePrice(params)
       if (res.status) {
@@ -123,6 +124,12 @@ export default {
         this.btnList = this.reminderResultBtn
         this.$refs.hintDialog.open()
         this.siteManagerMobile = res.result.siteManagerMobile
+      } else {
+        uni.showToast({
+          title: '提醒失败，请重试！',
+          icon: 'none',
+          mask: true
+        })
       }
     }
   }

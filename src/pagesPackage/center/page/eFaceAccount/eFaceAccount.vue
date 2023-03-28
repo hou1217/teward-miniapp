@@ -246,7 +246,10 @@
               v-for="(item2, index2) in item.electronicList"
               :key="index2"
               class="account-content-info"
-              :class="index2 === item.electronicList.length - 1 ? 'borderNone' : ''"
+              :class="[
+                index2 === item.electronicList.length - 1 ? 'borderNone' : '',
+                item2.expressCode === 'ZTO' && item2.electronicStatusStr === '启用' ? 'pb' : ''
+              ]"
             >
               <image class="account-icon" :src="item2.expressIconUrl"></image>
               <view class="account-content">
@@ -286,16 +289,13 @@
                   <view class="account-count">{{ item2.electronicAmountStr }} </view>
                 </view>
               </view>
-            </view>
-            <view class="account-bottom">
-              <view class="account-bottom-left"></view>
-              <view class="account-bottom-right">
+              <view class="btn-box-right">
                 <button
-                  v-if="item.expressCode === 'ZTO' && item.electronicStatusStr === '启用'"
+                  v-if="item2.expressCode === 'ZTO' && item2.electronicStatusStr === '启用'"
                   class="account-btn"
                   type="default"
                   plain="true"
-                  @tap.stop.prevent="getPrice(item)"
+                  @tap.stop.prevent="getPrice(item2)"
                 >
                   充值
                 </button>
@@ -545,7 +545,7 @@ export default {
     this.onShowClone3389()
   },
   methods: {
-    ...mapMutations(['SET_SITE_CHECKED_ACCOUNT', 'SET_SHEET_CHECKED_ACCOUNT', 'SET_PAY_PRICE']),
+    ...mapMutations(['SET_SITE_CHECKED_ACCOUNT', 'SET_SHEET_CHECKED_ACCOUNT', 'SET_PAY_PRICE_SITE']),
     onGoHistory() {
       uni.navigateTo({
         url: '/pagesPackage/applyFaceSheet/applyFaceHistory/applyFaceHistory'
@@ -1056,7 +1056,7 @@ export default {
           // 储存选中面单
           this.SET_SHEET_CHECKED_ACCOUNT(filterSheet)
           // 储存报价数据
-          this.SET_PAY_PRICE(res.result)
+          this.SET_PAY_PRICE_SITE(res.result)
           console.log('跳转充值页面')
           uni.navigateTo({
             url: this.$urls.BUYSHEET
@@ -1260,12 +1260,35 @@ export default {
       align-items: center;
       padding: 20rpx 30rpx;
       border-bottom: 1rpx solid rgba(0, 0, 0, 0.1);
-
+      &.pb {
+        position: relative;
+        padding-bottom: 70rpx;
+      }
       .account-icon {
         width: 60rpx;
         height: 60rpx;
       }
-
+      .btn-box-right {
+        width: 100%;
+        padding: 0 20rpx;
+        box-sizing: border-box;
+        text-align: right;
+        padding-top: 10rpx;
+        position: absolute;
+        left: 0;
+        bottom: 0;
+        .account-btn {
+          display: inline-block !important;
+          width: 100rpx !important;
+          font-size: 24rpx !important;
+          line-height: 50rpx !important;
+          padding: 0 20rpx !important;
+          font-weight: 400;
+          color: #333333;
+          border-radius: 30rpx !important;
+          border: 1rpx solid #e5e5e5 !important;
+        }
+      }
       .account-content {
         padding-left: 20rpx;
         width: calc(100% - 80rpx);
