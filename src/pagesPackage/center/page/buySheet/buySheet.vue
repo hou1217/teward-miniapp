@@ -167,7 +167,7 @@
 
 <script>
 import { SceneWallet } from 'ep-open-tool-mini'
-import { mapState } from 'vuex'
+import { mapState, mapMutations } from 'vuex'
 import { getPlatform } from '@/utils/compatible'
 import { isMobile } from '../../../../utils/util'
 import price from './components/price'
@@ -234,8 +234,18 @@ export default {
     // 判断是否登录
     await this.needLogin()
   },
+  onUnload() {
+    this.clearPageData()
+  },
   onShareAppMessage() {},
   methods: {
+    ...mapMutations([
+      'SET_SITE_CHECKED_ACCOUNT',
+      'SET_SHEET_CHECKED_ACCOUNT',
+      'SET_SHEET_CHECKED_BY_MOBILE',
+      'SET_PAY_PRICE_SITE',
+      'SET_PAY_PRICE_MOBILE'
+    ]),
     // 充值方式切换
     sheetTypeCheck(type) {
       // 查询方式切换时，清空重置数量及应付金额
@@ -740,7 +750,6 @@ export default {
     // 验证支付宝钱包和代扣状态，并跳转
     walletCheck(walletRes) {
       let checked = true
-      walletRes.result.withHoldStatusOpened = false
       // 未开通钱包 && 未开通代扣
       if (!walletRes.result.walletStatusOpened && !walletRes.result.withHoldStatusOpened) {
         checked = false
@@ -763,15 +772,16 @@ export default {
       // 跳转场景钱包端签约页面
       SceneWallet.goToSign({
         bizScene: 'INNER_SCENE_WALLET',
-        bindToken: walletRes.result.walletBindToken
+        bindToken: walletRes.result.walletBindToken,
+        returnUrl: walletRes.result.withHoldSignUrl
       })
     },
     // 跳转代扣签约页面
     toPaySignCenter(walletRes) {
       my.paySignCenter({
-        signStr: walletRes.result.signStr,
+        signStr: walletRes.result.withHoldSignUrl,
         success: res => {
-          console.log(JSON.stringify(res), '代扣签约成功回调')
+          console.log(res, '代扣签约成功回调')
           const result = JSON.stringify(res)
           switch (result.resultStatus) {
             case '7000':
@@ -785,7 +795,7 @@ export default {
           }
         },
         fail: err => {
-          console.log(JSON.stringify(err), '代扣签约失败回调')
+          console.log(err, '代扣签约失败回调')
         }
       })
     },
@@ -808,6 +818,14 @@ export default {
         payPrice = this.payPriceMobile
       }
       return payPrice
+    },
+    // 销毁页面时，清空数据
+    clearPageData() {
+      this.SET_SITE_CHECKED_ACCOUNT({})
+      this.SET_SHEET_CHECKED_ACCOUNT({})
+      this.SET_SHEET_CHECKED_BY_MOBILE({})
+      this.SET_PAY_PRICE_SITE({})
+      this.SET_PAY_PRICE_MOBILE({})
     }
   }
 }

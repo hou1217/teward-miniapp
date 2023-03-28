@@ -77,7 +77,7 @@ export default {
           break
         default:
           uni.showToast({
-            title: '报价获取失败',
+            title: '面单单价获取失败，请重新选择店铺名称',
             icon: 'none',
             mask: true
           })
