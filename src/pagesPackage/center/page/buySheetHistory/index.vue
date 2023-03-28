@@ -261,7 +261,7 @@ export default {
         startTime: `${rangeTime[0]} 00:00:00`,
         endTime: `${rangeTime[1]} 23:59:59`,
         timeType: 1,
-        statusSet:status
+        statusSet: status
       }
       if (this.search) {
         params.electronicAccount = this.search ? this.search : null
