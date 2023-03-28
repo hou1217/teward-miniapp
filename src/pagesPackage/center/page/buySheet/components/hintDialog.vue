@@ -141,7 +141,7 @@ export default {
   display: flex;
   flex-direction: column;
   width: 630rpx;
-  min-height: 300rpx;
+  min-height: 200rpx;
   background: #fff;
   border-radius: 24rpx;
   color: #333;

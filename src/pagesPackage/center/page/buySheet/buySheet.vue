@@ -26,8 +26,10 @@
               !siteCheckedAccount.siteCode
                 ? '请先选择合作网点'
                 : sheetCheckedAccount.eleNo
-                ? `${sheetCheckedAccount.shopName || ''}-${sheetCheckedAccount.desc ||
-                    ''}-${sheetCheckedAccount.eleNo || ''}`
+                ? `${sheetCheckedAccount.shopName || ''}${
+                    sheetCheckedAccount.shopName ? '-' : ''
+                  }${sheetCheckedAccount.desc || ''}${sheetCheckedAccount.desc ? '-' : ''}${sheetCheckedAccount.eleNo ||
+                    ''}`
                 : '请选择店铺名称'
             }}</view>
           </view>
@@ -367,6 +369,9 @@ export default {
     },
     // 手机号权限验证
     async checkPhone() {
+      this.realMobile = ''
+      this.sheetListByMobile = []
+      this.clearMobileChecked()
       if (!this.phone) {
         return
       }
@@ -434,6 +439,7 @@ export default {
           that.sheetListByMobile = that.sheetListByMobile.concat(res.list)
         } else {
           this.sheetListByMobile = res.list
+          this.clearMobileChecked()
         }
         this.pageTotal = Math.ceil(res.total / this.pageSize)
         console.log(this.pageIndex, this.pageTotal, 'pageTotal')
@@ -446,6 +452,7 @@ export default {
           that.sheetListByMobile = that.siteList.concat([])
         } else {
           this.sheetListByMobile = []
+          this.clearMobileChecked()
         }
         this.pageTotal = 0
         this.notMore = true
@@ -827,6 +834,11 @@ export default {
       this.SET_SHEET_CHECKED_ACCOUNT({})
       this.SET_SHEET_CHECKED_BY_MOBILE({})
       this.SET_PAY_PRICE_SITE({})
+      this.SET_PAY_PRICE_MOBILE({})
+    },
+    // 销毁手机号查单数据
+    clearMobileChecked() {
+      this.SET_SHEET_CHECKED_BY_MOBILE({})
       this.SET_PAY_PRICE_MOBILE({})
     }
   }
