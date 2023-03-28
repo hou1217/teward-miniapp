@@ -168,18 +168,16 @@ export default {
     }
   },
   watch: {},
-  async onLoad() {
+  onLoad() {
     const temp = dayjs(new Date()).format('YYYY-MM-DD')
     this.range = [temp, temp]
     this.platform = getPlatform()
-    if (this.platform === 'alipay') {
-      await this.needLoginAlipay()
-    }
   },
-  onShow() {
+  async onShow() {
     let second = 0
     if (this.platform === 'alipay') {
       second = 1000
+      await this.needLoginAlipay()
     }
     setTimeout(() => {
       this.mescroll && this.mescroll.scrollTo(0)
