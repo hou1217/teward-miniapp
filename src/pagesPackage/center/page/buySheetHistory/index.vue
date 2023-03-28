@@ -172,13 +172,19 @@ export default {
     const temp = dayjs(new Date()).format('YYYY-MM-DD')
     this.range = [temp, temp]
     this.platform = getPlatform()
-    // #ifdef MP-ALIPAY
-    await this.needLoginAlipay()
-    // #endif
+    if (this.platform === 'alipay') {
+      await this.needLoginAlipay()
+    }
   },
   onShow() {
-    this.mescroll && this.mescroll.scrollTo(0)
-    this.mescroll && this.mescroll.triggerDownScroll()
+    let second = 0
+    if (this.platform === 'alipay') {
+      second = 1000
+    }
+    setTimeout(() => {
+      this.mescroll && this.mescroll.scrollTo(0)
+      this.mescroll && this.mescroll.triggerDownScroll()
+    }, second)
   },
   methods: {
     // 初始方法
