@@ -1,4 +1,4 @@
-import { remindConfigurePrice } from '../../../../../utils/service'
+import { remindConfigurePrice } from '../../../utils/service'
 
 export default {
   data() {
@@ -77,7 +77,7 @@ export default {
           break
         default:
           uni.showToast({
-            title: '面单单价获取失败，请重新选择店铺名称',
+            title: '面单单价获取失败',
             icon: 'none',
             mask: true
           })

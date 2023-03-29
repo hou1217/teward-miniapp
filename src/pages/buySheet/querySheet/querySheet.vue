@@ -63,7 +63,7 @@ import {
   querySheetByAccountOrShopName,
   electronicAccountAuth,
   getPayPrice
-} from '../../../../../utils/service'
+} from '../../../utils/service'
 
 export default {
   components: { mobileVerification, hintDialog },

@@ -171,7 +171,7 @@
 import { SceneWallet } from 'ep-open-tool-mini'
 import { mapState, mapMutations } from 'vuex'
 import { getPlatform } from '@/utils/compatible'
-import { isMobile, debounce } from '../../../../utils/util'
+import { isMobile, debounce } from '../../utils/util'
 import price from './components/price'
 import loginHint from './components/loginHint'
 import agreement from './components/agreement'
@@ -188,7 +188,7 @@ import {
   getAlipayWallet,
   createRechargeAppOrder,
   toAppPay
-} from '../../../../utils/service'
+} from '../../utils/service'
 // 配置信息
 const app = getApp()
 export default {
@@ -350,7 +350,7 @@ export default {
     // 跳转选择合作网点页面
     toQuerySite: debounce(function() {
       uni.navigateTo({
-        url: '/pagesPackage/center/page/buySheet/querySite/querySite'
+        url: '/pages/buySheet/querySite/querySite'
       })
     }, 300),
     // 跳转选择电子面单页面
@@ -363,7 +363,7 @@ export default {
         })
       } else {
         uni.navigateTo({
-          url: `/pagesPackage/center/page/buySheet/querySheet/querySheet?siteCode=${this.siteCheckedAccount.siteCode}`
+          url: `/pages/buySheet/querySheet/querySheet?siteCode=${this.siteCheckedAccount.siteCode}`
         })
       }
     }, 300),

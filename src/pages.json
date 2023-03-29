@@ -2,9 +2,12 @@
   "pages": [
     // #ifdef  MP-ALIPAY
     {
-      "path": "pages/alipayIndex/alipayIndex",
+      "path": "pages/buySheet/buySheet",
       "style": {
-        "navigationBarTitleText": ""
+        "enablePullDownRefresh": false,
+        "navigationBarBackgroundColor": "#ffffff",
+        "navigationBarTextStyle": "black",
+        "navigationBarTitleText": "面单充值"
       }
     },
     // #endif
@@ -28,6 +31,35 @@
       "style": {
         "navigationBarBackgroundColor": "#ffffff",
         "navigationBarTextStyle": "black"
+      }
+    },
+    // #ifdef  MP-WEIXIN
+    {
+      "path": "pages/buySheet/buySheet",
+      "style": {
+        "enablePullDownRefresh": false,
+        "navigationBarBackgroundColor": "#ffffff",
+        "navigationBarTextStyle": "black",
+        "navigationBarTitleText": "面单充值"
+      }
+    },
+    // #endif
+    {
+      "path": "pages/buySheet/querySite/querySite",
+      "style": {
+        "enablePullDownRefresh": false,
+        "navigationBarBackgroundColor": "#ffffff",
+        "navigationBarTextStyle": "black",
+        "navigationBarTitleText": "选择合作网点"
+      }
+    },
+    {
+      "path": "pages/buySheet/querySheet/querySheet",
+      "style": {
+        "enablePullDownRefresh": false,
+        "navigationBarBackgroundColor": "#ffffff",
+        "navigationBarTextStyle": "black",
+        "navigationBarTitleText": "选择面单账号"
       }
     },
     {
@@ -874,33 +906,6 @@
           "style": {
             "navigationBarTitleText": "打印机设置",
             "enablePullDownRefresh": false
-          }
-        },
-        {
-          "path": "center/page/buySheet/buySheet",
-          "style": {
-            "enablePullDownRefresh": false,
-            "navigationBarBackgroundColor": "#ffffff",
-            "navigationBarTextStyle": "black",
-            "navigationBarTitleText": "面单充值"
-          }
-        },
-        {
-          "path": "center/page/buySheet/querySite/querySite",
-          "style": {
-            "enablePullDownRefresh": false,
-            "navigationBarBackgroundColor": "#ffffff",
-            "navigationBarTextStyle": "black",
-            "navigationBarTitleText": "选择合作网点"
-          }
-        },
-        {
-          "path": "center/page/buySheet/querySheet/querySheet",
-          "style": {
-            "enablePullDownRefresh": false,
-            "navigationBarBackgroundColor": "#ffffff",
-            "navigationBarTextStyle": "black",
-            "navigationBarTitleText": "选择面单账号"
           }
         },
         {

@@ -31,7 +31,7 @@
 
 <script>
 import { mapState, mapMutations } from 'vuex'
-import { querySitesByName } from '../../../../../utils/service'
+import { querySitesByName } from '../../../utils/service'
 
 export default {
   components: {},
