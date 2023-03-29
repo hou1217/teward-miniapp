@@ -27,6 +27,7 @@
         </scroll-view>
       </view>
     </uni-popup>
+    <!-- 提示类弹窗 -->
     <hint-dialog
       ref="hintDialog"
       :dialogSwitch="dialogSwitch"
@@ -130,7 +131,6 @@ export default {
     },
     // 模糊查询合作网点 - 触底加载
     searchSheetNext() {
-      console.log('触底加载')
       this.$emit('searchSheetNext')
     },
     scroll(e) {

@@ -33,6 +33,7 @@
       :item="sheetItem"
       @success="sheetCheckSuccess"
     ></mobile-verification>
+    <!-- 提示类弹窗 -->
     <hint-dialog
       ref="hintDialog"
       :dialogSwitch="dialogSwitch"
@@ -97,7 +98,6 @@ export default {
       }
       // 电子面单权限认证
       const res = await electronicAccountAuth(params)
-      console.log(res, '认证结果')
       if (!res.status) {
         this.sheetItem = item
         this.$refs.mobilePopup.open()
@@ -144,7 +144,6 @@ export default {
             this.sheetList = res.list
           }
           this.pageTotal = Math.ceil(res.total / this.pageSize)
-          console.log(this.pageTotal, 'this.pageTotal')
           if (this.pageIndex === this.pageTotal) {
             this.notMore = true
           }

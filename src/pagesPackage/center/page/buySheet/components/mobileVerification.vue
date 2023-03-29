@@ -95,7 +95,6 @@ export default {
       if (this.item.mobilePhone) {
         let params
         let res
-        console.log(this.type, 'type')
         // 发送验证码 - 自填手机号
         if (this.type === 'mobile') {
           params = {
