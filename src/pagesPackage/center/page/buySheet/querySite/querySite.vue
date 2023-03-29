@@ -30,7 +30,7 @@
 </template>
 
 <script>
-import { mapMutations } from 'vuex'
+import { mapState, mapMutations } from 'vuex'
 import { querySitesByName } from '../../../../../utils/service'
 
 export default {
@@ -47,17 +47,31 @@ export default {
       notMore: false // 没有更多数据
     }
   },
+  computed: {
+    ...mapState({
+      siteCheckedAccount: state => state.buySheet.siteCheckedAccount // 选中的合作网点
+    })
+  },
   onLoad() {
     this.seachSite()
   },
   onShow() {},
   methods: {
-    ...mapMutations(['SET_SITE_CHECKED_ACCOUNT']),
+    ...mapMutations(['SET_SITE_CHECKED_ACCOUNT', 'SET_SHEET_CHECKED_ACCOUNT', 'SET_PAY_PRICE_SITE']),
     // 选中网点
     checkSite(item) {
       console.log(item, 'siteItem')
-      this.SET_SITE_CHECKED_ACCOUNT(item)
-      uni.navigateBack()
+      if (item.siteCode !== this.siteCheckedAccount.siteCode) {
+        const pages = getCurrentPages()
+        const prevPage = pages[pages.length - 2]
+        this.SET_SITE_CHECKED_ACCOUNT(item)
+        this.SET_SHEET_CHECKED_ACCOUNT({})
+        this.SET_PAY_PRICE_SITE({})
+        prevPage.$vm.clearNumAndPrice()
+        uni.navigateBack()
+      } else {
+        uni.navigateBack()
+      }
     },
     // 模糊查询合作网点
     async seachSite(type) {
