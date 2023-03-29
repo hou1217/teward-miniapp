@@ -29,14 +29,14 @@
             mode=""
           />
         </view>
-        <view class="uni-date-changed uni-date-btn--ok">
+        <!-- <view class="uni-date-changed uni-date-btn--ok">
           <div class="regainPay" @click="resetStatus">
             <text>重置</text>
           </div>
           <view class="uni-datetime-picker--btn" @click="confirmStatus">
             <text>确定</text>
           </view>
-        </view>
+        </view> -->
       </block>
       <block v-if="activeIndex === 1">
         <view class="option-list-inner">
@@ -103,8 +103,8 @@ export default {
       default: '全部状态'
     },
     status: {
-      type: Array,
-      default: () => []
+      type: Number,
+      default: () => null
     },
     range: {
       type: Array,
@@ -116,6 +116,11 @@ export default {
       rangeValue: [],
       DATA_TYPE,
       statusArr: [
+        {
+          name: '全部',
+          status: null,
+          selected: false
+        },
         {
           name: '待付款',
           status: 1,
@@ -174,9 +179,9 @@ export default {
           name: '自定义',
           selected: false
         }
-      ],
-      tempStatus: [],
-      tempStateName: ''
+      ]
+      // tempStatus: [],
+      // tempStateName: ''
     }
   },
   computed: {
@@ -195,10 +200,12 @@ export default {
       this.rangeValue = JSON.parse(JSON.stringify(newval))
     },
     status(newVal) {
+      console.log('type---status0:', newval)
       this.handleStatus(newVal)
     }
   },
   created() {
+    console.log('type---status1:', this.status)
     this.handleStatus(this.status)
     this.setTimeTab(this.type)
   },
@@ -206,44 +213,35 @@ export default {
     switchTab(e) {
       this.$emit('switchTab', e)
     },
-    resetStatus() {
-      const selectH = 0
-      const arr = this.statusArr
-      for (let i = 0; i < arr.length; i++) {
-        arr[i].selected = false
-      }
-      this.statusArr = arr
-      this.$emit('selectStatus', { stateName: '', selectH, status: [] })
-    },
-    confirmStatus() {
-      const selectH = 0
-      this.$emit('selectStatus', { stateName: this.tempStateName, selectH, status: this.tempStatus })
-    },
+    // resetStatus() {
+    //   const selectH = 0
+    //   const arr = this.statusArr
+    //   for (let i = 0; i < arr.length; i++) {
+    //     arr[i].selected = false
+    //   }
+    //   this.statusArr = arr
+    //   this.$emit('selectStatus', { stateName: '', selectH, status: [] })
+    // },
+    // confirmStatus() {
+    //   const selectH = 0
+    //   this.$emit('selectStatus', { stateName: this.tempStateName, selectH, status: this.tempStatus })
+    // },
     selectStatus(e) {
       const index = e.currentTarget.dataset.index
       const arr = this.statusArr
-
-      const status = []
-      let stateName = ''
-
+      let status = null
       for (let i = 0; i < arr.length; i++) {
         if (i === index) {
-          arr[i].selected = !arr[i].selected
+          arr[i].selected = true
+          status = arr[i].status
+        } else {
+          arr[i].selected = false
         }
       }
       this.statusArr = arr
-
-      arr.forEach(item => {
-        if (item.selected) {
-          status.push(item.status)
-          stateName = `${stateName + item.name}、`
-        }
-      })
-      if (stateName.indexOf('、') !== -1) {
-        stateName = stateName.slice(0, stateName.length - 1)
-      }
-      this.tempStateName = stateName
-      this.tempStatus = status
+      const stateName = arr[index].name
+      const selectH = 0
+      this.$emit('selectStatus', { stateName, selectH, status })
     },
     switchTypeByUser(e) {
       switch (e) {
@@ -263,13 +261,16 @@ export default {
     },
     handleStatus(newVal) {
       const arr = this.statusArr
-      const temp = newVal && Array.isArray(newVal) ? newVal : []
       arr.forEach(element => {
-        if (temp.indexOf(element.status) !== -1) {
+        if (element.status === newVal) {
           element.selected = true
+        } else {
+          element.selected = false
         }
       })
+      console.log('----handleStatus0:', arr)
       this.statusArr = JSON.parse(JSON.stringify(arr))
+      console.log('----handleStatus1:', this.statusArr)
     },
     setTimeTab(type) {
       const arr = this.dateTypeList

@@ -135,7 +135,7 @@ export default {
       btnText: '近7天',
       dateType: 'last_week',
       stateName: '全部状态',
-      status: [],
+      status: null,
       range: [
         dayjs(new Date())
           .add(-6, 'day')
@@ -269,7 +269,7 @@ export default {
         startTime: `${rangeTime[0]} 00:00:00`,
         endTime: `${rangeTime[1]} 23:59:59`,
         timeType: 1,
-        statusSet: status
+        status
       }
       if (this.search) {
         params.electronicAccount = this.search ? this.search : null
@@ -423,11 +423,10 @@ export default {
     },
     // 选择状态
     selectStatus(e) {
-      const { stateName, status, selectH } = e
       this.$nextTick(() => {
-        this.stateName = stateName || '全部状态'
-        this.status = status && Array.isArray(status) && status.length > 0 ? JSON.parse(JSON.stringify(status)) : []
-        this.selectH = selectH
+        this.stateName = e.stateName
+        this.status = e.status
+        this.selectH = e.selectH
         this.handleSearch()
       })
     },
