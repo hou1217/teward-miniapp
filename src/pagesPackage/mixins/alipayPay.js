@@ -100,7 +100,7 @@ export const alipayPay = {
                 resolve({ flag: true })
                 return
               }
-              resolve({ flag: false, message: '支付失败' })
+              resolve({ flag: false, message: paydes.message })
               return
             }
             uni.hideLoading()
@@ -117,7 +117,6 @@ export const alipayPay = {
         my.tradePay({
           orderStr: payRes.result.nonceStr,
           success(res) {
-            // console.log('-----goPay0：', res)
             if (res.resultCode === '9000') {
               uni.showToast({
                 title: `充值成功`,
@@ -127,21 +126,18 @@ export const alipayPay = {
               resolve({ status: true })
               return
             }
+            let msg = '支付失败'
             if (res.resultCode === '4000') {
-              showToast('订单处理失败', '', 2000)
+              msg = '订单处理失败'
             } else if (res.resultCode === '6001') {
-              showToast('用户中途取消', '', 2000)
+              msg = '用户中途取消'
             } else if (res.resultCode === '6002') {
-              showToast('网络连接出错', '', 2000)
-            } else {
-              showToast('支付失败', '', 2000)
+              msg = '网络连接出错'
             }
-            resolve({ status: false })
+            resolve({ status: false, message: msg })
           },
-
           fail(err) {
-            resolve({ status: false })
-            // console.log('-----goPay1：', err)
+            resolve({ status: false, message: '支付失败' })
           }
         })
       })

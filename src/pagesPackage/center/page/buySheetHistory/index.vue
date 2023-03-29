@@ -164,7 +164,8 @@ export default {
       },
       isBottom: 0,
       platform: '',
-      deleteItem: null
+      deleteItem: null,
+      isPaying: false
     }
   },
   watch: {},
@@ -565,6 +566,8 @@ export default {
     // 立即支付
     async pay(e) {
       if (!(e && e.tradeNo)) return
+      if (this.isPaying) return
+      this.isPaying = true
       if (this.platform === 'weixin') {
         // 微信端
         const result = await this.onCharge(e.tradeNo)
@@ -573,6 +576,7 @@ export default {
         } else {
           showToast(result.message || '网络异常，请稍后重试', '', 2000)
         }
+        this.isPaying = false
       } else if (this.platform === 'alipay') {
         // 支付宝
         try {
@@ -583,7 +587,9 @@ export default {
           } else {
             showToast(result.message || '网络异常，请稍后重试', '', 2000)
           }
+          this.isPaying = false
         } catch (error) {
+          this.isPaying = false
           showToast('支付失败', '', 2000)
         }
       }
