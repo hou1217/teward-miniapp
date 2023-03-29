@@ -747,7 +747,6 @@ export default {
       courierList: [],
       efaceShow: false,
       nowPrintShow: false,
-      supplierVisible: false,
       privateList: [
         {
           label: '寄件人电话加密',
@@ -1008,7 +1007,7 @@ export default {
 
       const param = {
         orderIds: JSON.stringify(orderIds),
-        payType: eface.payType ? eface.payType.toString() : '3',
+        // payType: eface.payType ? eface.payType.toString() : '3',
         expressNo: eface.expressCode || eface.expressNo || 'ZTO',
         appreciationParmInfos: JSON.stringify(appreciationList),
         tbSheetInfo: JSON.stringify(tbSheetInfo),
@@ -2337,7 +2336,7 @@ export default {
     },
 
     // 选择打印机连接
-    async onPrinterLink(e) {
+    onPrinterLink(e) {
       const ds = e.currentTarget && e.currentTarget.dataset.item ? e.currentTarget.dataset.item : e.detail.devices[0]
       const deviceId = ds.deviceId
       // console.log(ds, deviceId, 123213123);
@@ -2401,7 +2400,7 @@ export default {
     },
 
     // 显示电子面单列表
-    async showEfaceList() {
+     showEfaceList() {
       if (!this.canShow) {
         app.globalData.startPrinting = true
         this.onClose()
