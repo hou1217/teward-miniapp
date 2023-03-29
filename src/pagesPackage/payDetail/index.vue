@@ -174,7 +174,7 @@ export default {
         showToast(err.message || '网络异常，请稍后重试', '', 2000)
       }
     },
-    async pay(e) {
+    async pay() {
       const { tradeNo } = this.orderDetail
       if (!tradeNo) return
       if (this.isPaying) return
@@ -192,7 +192,7 @@ export default {
         // 支付宝
         try {
           await this.onPayAlipay()
-          const result = await this.onCharge(e.tradeNo)
+          const result = await this.onCharge(tradeNo)
           if (result.flag) {
             this.detail()
           } else {

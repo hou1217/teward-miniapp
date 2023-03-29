@@ -26,7 +26,7 @@
             v-if="item.selected"
             class="tui-item-img"
             src="https://fscdn.zto.com/fs41/M09/8D/C1/CgRReWQRkzaAYfcTAAAHI10q32Y713.png"
-            mode=""
+            mode="aspectFit"
           />
         </view>
         <!-- <view class="uni-date-changed uni-date-btn--ok">
@@ -200,12 +200,12 @@ export default {
       this.rangeValue = JSON.parse(JSON.stringify(newval))
     },
     status(newVal) {
-      console.log('type---status0:', newVal)
+      // console.log('type---status0:', newVal)
       this.handleStatus(newVal)
     }
   },
   created() {
-    console.log('type---status1:', this.status)
+    // console.log('type---status1:', this.status)
     this.handleStatus(this.status)
     this.setTimeTab(this.type)
   },

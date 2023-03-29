@@ -94,8 +94,8 @@ export const alipayPay = {
         toAppPay({ tradeNo })
           .then(async payRes => {
             if (payRes.status && payRes.result && payRes.result.nonceStr) {
-              const paydes = await that.goPay(payRes)
               uni.hideLoading()
+              const paydes = await that.goPay(payRes)
               if (paydes && paydes.status) {
                 resolve({ flag: true })
                 return
