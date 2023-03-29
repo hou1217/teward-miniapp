@@ -131,7 +131,6 @@ export default {
     },
     // 模糊查询合作网点 - 触底加载
     searchSheetNext() {
-      console.log('触底加载')
       this.$emit('searchSheetNext')
     },
     scroll(e) {

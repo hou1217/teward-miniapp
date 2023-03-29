@@ -256,7 +256,6 @@ export default {
         this.clearNumAndPrice()
       }
       // 首次点击手机号方式 - 自动带入登录手机号并查询面单
-      console.log(app.globalData.store.getters, 'app.globalData.store.getters')
       if (type === 'mobile' && this.firstClickMobile) {
         if (app.globalData.store.getters.mobile) {
           this.firstClickMobile = false
@@ -385,7 +384,6 @@ export default {
         return
       }
       const res = await phoneAuth({ mobile: this.phone })
-      console.log(res, '手机鉴权')
       if (!res.status) {
         this.item = {
           mobilePhone: this.phone
@@ -443,7 +441,6 @@ export default {
           this.clearMobileChecked()
         }
         this.pageTotal = Math.ceil(res.total / this.pageSize)
-        console.log(this.pageIndex, this.pageTotal, 'pageTotal')
         if (this.pageIndex === this.pageTotal) {
           this.notMore = true
         }
@@ -458,7 +455,6 @@ export default {
         this.pageTotal = 0
         this.notMore = true
       }
-      console.log(this.notMore, 'notMore')
     },
     // 手机号查面单 - 触底加载
     searchSheetNext() {
@@ -507,16 +503,13 @@ export default {
     async needLogin() {
       if (this.platfrom === 'weixin') {
         this.loginStauts = await this.needLoginWechat()
-        console.log(this.loginStauts, 'this.loginStauts')
       }
       if (this.platfrom === 'alipay') {
         this.loginStauts = await this.needLoginAlipay()
-        console.log(this.loginStauts, 'this.loginStauts')
       }
     },
     // 微信 - 登录判断方法
     needLoginWechat() {
-      console.log(app.globalData.store.getters, 'getters')
       return new Promise(resolve => {
         if (!app.globalData.store.getters.mobile || !app.globalData.store.getters.userInfo) {
           wxGetUserInfo().then(res => {
@@ -562,7 +555,6 @@ export default {
     },
     // 支付宝 - 登录判断方法
     needLoginAlipay() {
-      console.log(app.globalData.store.getters, '走支付宝登录-已存的用户信息')
       return new Promise(resolve => {
         if (!app.globalData.store.getters.mobile) {
           // 获取 auth_code （微信/支付宝通用）
@@ -570,7 +562,6 @@ export default {
             // code换取支付宝用户信息
             .then(res => alipayLogin(res))
             .then(res => {
-              console.log(res, '支付宝用户信息')
               if (!res) {
                 uni.showModal({
                   title: '温馨提示',
@@ -651,10 +642,8 @@ export default {
         qunantity: this.sheetAmount.qunantity // 充值数量
       }
       const orderRes = await createRechargeAppOrder(params)
-      console.log(orderRes, 'orderRes')
       if (orderRes.status && orderRes.result && orderRes.result.tradeNo) {
         const payRes = await toAppPay({ tradeNo: orderRes.result.tradeNo })
-        console.log(payRes, 'payRes')
         if (payRes.status && payRes.result) {
           uni.requestPayment({
             provider: 'wxpay',
@@ -665,12 +654,10 @@ export default {
             signType: payRes.result.signType,
             paySign: payRes.result.paySign,
             success(res) {
-              console.log(JSON.stringify(res), '支付成功回调')
               that.paySwitch = true
               that.toBuySheetHistory()
             },
             fail(err) {
-              console.log(JSON.stringify(err), '支付失败回调')
               that.paySwitch = true
               that.toBuySheetHistory()
             }
@@ -728,21 +715,17 @@ export default {
         qunantity: this.sheetAmount.qunantity // 充值数量
       }
       const orderRes = await createRechargeAppOrder(params)
-      console.log(orderRes, 'orderRes')
       if (orderRes.status && orderRes.result && orderRes.result.tradeNo) {
         const payRes = await toAppPay({ tradeNo: orderRes.result.tradeNo })
-        console.log(payRes, 'payRes')
         if (payRes.status && payRes.result) {
           // #ifdef MP-ALIPAY
           my.tradePay({
             orderStr: payRes.result.nonceStr,
             success: res => {
-              console.log(JSON.stringify(res), '支付成功回调')
               that.paySwitch = true
               that.toBuySheetHistory()
             },
             fail: err => {
-              console.log(JSON.stringify(err), '支付失败回调')
               that.paySwitch = true
               that.toBuySheetHistory()
             }
@@ -799,21 +782,32 @@ export default {
       my.paySignCenter({
         signStr: walletRes.result.withHoldSignUrl,
         success: res => {
-          console.log(res, '代扣签约成功回调')
           const result = JSON.stringify(res)
           switch (result.resultStatus) {
             case '7000':
-              console.log('代扣开通成功')
+              uni.showToast({
+                title: '开通成功！',
+                icon: 'none',
+                mask: true
+              })
               break
             case '6001':
             case '6002':
             case '7002':
-              console.log('代扣开通失败')
+              uni.showToast({
+                title: '开通失败，请重试！',
+                icon: 'none',
+                mask: true
+              })
               break
           }
         },
         fail: err => {
-          console.log(err, '代扣签约失败回调')
+          uni.showToast({
+            title: '开通失败，请重试！',
+            icon: 'none',
+            mask: true
+          })
         }
       })
     },

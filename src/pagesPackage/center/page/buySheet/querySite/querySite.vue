@@ -60,7 +60,6 @@ export default {
     ...mapMutations(['SET_SITE_CHECKED_ACCOUNT', 'SET_SHEET_CHECKED_ACCOUNT', 'SET_PAY_PRICE_SITE']),
     // 选中网点
     checkSite(item) {
-      console.log(item, 'siteItem')
       if (item.siteCode !== this.siteCheckedAccount.siteCode) {
         const pages = getCurrentPages()
         const prevPage = pages[pages.length - 2]
@@ -125,7 +124,6 @@ export default {
       this.goTop()
     },
     scroll(e) {
-      console.log(e)
       this.oldScrollTop = e.detail.scrollTop
     },
     goTop() {
