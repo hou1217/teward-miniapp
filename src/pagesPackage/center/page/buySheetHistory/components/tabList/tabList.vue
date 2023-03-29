@@ -67,7 +67,7 @@
 
 <script>
 import dayjs from 'dayjs'
-import datetimePicker from '../datetime-picker/datetime-picker'
+import datetimePicker from '../../../../../components/datetime-picker/datetime-picker'
 
 const DATA_TYPE = {
   TODAY: 'today',
