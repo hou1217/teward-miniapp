@@ -132,11 +132,18 @@ export default {
       search: '',
       activeIndex: -1,
       selectH: 0,
-      btnText: '今天',
-      dateType: 'today',
+      btnText: '近7天',
+      dateType: 'last_week',
       stateName: '全部状态',
       status: [],
-      range: [],
+      range: [
+        dayjs(new Date())
+          .add(-6, 'day')
+          .format('YYYY-MM-DD'),
+        dayjs(new Date())
+          .add(-1)
+          .format('YYYY-MM-DD')
+      ],
       pageNum: 1,
       pageSize: 5,
       listData: [],
@@ -170,17 +177,17 @@ export default {
   },
   watch: {},
   onLoad() {
-    this.btnText = '近7天'
-    this.dateType = 'last_week'
-    const temp = [
-      dayjs(new Date())
-        .add(-6, 'day')
-        .format('YYYY-MM-DD'),
-      dayjs(new Date())
-        .add(-1)
-        .format('YYYY-MM-DD')
-    ]
-    this.range = temp
+    // this.btnText = '近7天'
+    // this.dateType = 'last_week'
+    // const temp = [
+    //   dayjs(new Date())
+    //     .add(-6, 'day')
+    //     .format('YYYY-MM-DD'),
+    //   dayjs(new Date())
+    //     .add(-1)
+    //     .format('YYYY-MM-DD')
+    // ]
+    // this.range = temp
     this.platform = getPlatform()
   },
   async onShow() {
@@ -479,7 +486,7 @@ export default {
           break
         case 'last_month':
           selectH = 0
-          text = '近30天'
+          text = '近31天'
           date = [
             dayjs(new Date())
               .add(-30, 'day')

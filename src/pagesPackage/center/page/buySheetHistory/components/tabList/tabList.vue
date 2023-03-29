@@ -156,23 +156,23 @@ export default {
         {
           type: DATA_TYPE.TODAY,
           name: '今天',
-          selected: true
+          selected: false
         },
         {
           type: DATA_TYPE.LAST_WEEK,
           name: '近7天',
-          selected: true
+          selected: false
         },
         {
           type: DATA_TYPE.LAST_MONTH,
           // name: `${new Date().getMonth()}月`
-          name: '近30天',
-          selected: true
+          name: '近31天',
+          selected: false
         },
         {
           type: DATA_TYPE.CUSTOMER,
           name: '自定义',
-          selected: true
+          selected: false
         }
       ],
       tempStatus: [],
@@ -276,9 +276,9 @@ export default {
       for (let i = 0; i < arr.length; i++) {
         const obj = arr[i]
         if (obj.type === type) {
-          arr[i].selected = true
+          obj.selected = true
         } else {
-          arr[i].selected = false
+          obj.selected = false
         }
       }
       const obj = this.typeFilter(type, this.rangeValue)
