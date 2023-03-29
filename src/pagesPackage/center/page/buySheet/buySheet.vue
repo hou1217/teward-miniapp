@@ -233,6 +233,8 @@ export default {
   },
   onLoad() {},
   async onShow() {
+    wxLogin()
+    console.log('11')
     // 判断是否登录
     await this.needLogin()
   },

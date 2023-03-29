@@ -946,7 +946,7 @@ export const wxLogin = () => {
     uni.login({
       scopes:'auth_user',
       success: res => {
-        // console.log('获取登录凭证成功', res)
+        console.log('获取登录凭证成功', res)
         resolve(res)
       },
       fail: err => {
