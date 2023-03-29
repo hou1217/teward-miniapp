@@ -575,6 +575,17 @@ export default {
         }
       } else if (this.platform === 'alipay') {
         // 支付宝
+        try {
+          await this.onPayAlipay()
+          const result = await this.onCharge(e.tradeNo)
+          if (result.flag) {
+            this.handleSearch()
+          } else {
+            showToast(result.message || '网络异常，请稍后重试', '', 2000)
+          }
+        } catch (error) {
+          showToast('支付失败', '', 2000)
+        }
       }
     }
   }
