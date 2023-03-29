@@ -135,7 +135,7 @@ export default {
       btnText: '今天',
       dateType: 'today',
       stateName: '全部状态',
-      status: [null],
+      status: [],
       range: [],
       pageNum: 1,
       pageSize: 5,
@@ -169,7 +169,7 @@ export default {
   },
   watch: {},
   onLoad() {
-    this.btnText = '近七天'
+    this.btnText = '近7天'
     this.dateType = 'last_week'
     const temp = [
       dayjs(new Date())
@@ -261,7 +261,7 @@ export default {
         startTime: `${rangeTime[0]} 00:00:00`,
         endTime: `${rangeTime[1]} 23:59:59`,
         timeType: 1,
-        status
+        statusSet: status
       }
       if (this.search) {
         params.electronicAccount = this.search ? this.search : null
@@ -381,7 +381,7 @@ export default {
     clearWaybill() {
       this.$nextTick(() => {
         this.search = ''
-        this.reSearch()
+        this.handleSearch()
       })
     },
     // 取消搜索
@@ -418,7 +418,7 @@ export default {
       const { stateName, status, selectH } = e
       this.$nextTick(() => {
         this.stateName = stateName || '全部状态'
-        this.status = status && Array.isArray(status) && status.length > 0 ? JSON.parse(JSON.stringify(status)) : [null]
+        this.status = status && Array.isArray(status) && status.length > 0 ? JSON.parse(JSON.stringify(status)) : []
         this.selectH = selectH
         this.handleSearch()
       })
