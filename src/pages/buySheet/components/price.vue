@@ -95,5 +95,8 @@ export default {
       }
     }
   }
+  .underline {
+    text-decoration: line-through;
+  }
 }
 </style>

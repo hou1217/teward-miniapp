@@ -340,6 +340,10 @@ export default {
           siteCode: sheetChecked.siteCode,
           quantity: this.numChecked
         }
+        // 1-支付宝, 2-汇付-微信支付,3-汇付-企业网银支付,4-汇付-个人网银支付,5-汇付-线下银行卡转账,6-汇付-支付宝，7-支付宝-支付宝小程序支付，8-支付宝-支付宝H5支付，9-支付宝-app端支付
+        if (this.platfrom === 'alipay') {
+          params.payType = 7
+        }
         const res = await getPayFee(params)
         if (res.status && res.result) {
           const payPrice = this.getPayPrice()
