@@ -33,6 +33,7 @@
       :item="sheetItem"
       @success="sheetCheckSuccess"
     ></mobile-verification>
+    <!-- 提示类弹窗 -->
     <hint-dialog
       ref="hintDialog"
       :dialogSwitch="dialogSwitch"

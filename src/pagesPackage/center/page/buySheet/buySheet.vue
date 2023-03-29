@@ -171,7 +171,7 @@
 import { SceneWallet } from 'ep-open-tool-mini'
 import { mapState, mapMutations } from 'vuex'
 import { getPlatform } from '@/utils/compatible'
-import { isMobile } from '../../../../utils/util'
+import { isMobile, debounce } from '../../../../utils/util'
 import price from './components/price'
 import loginHint from './components/loginHint'
 import agreement from './components/agreement'
@@ -219,7 +219,8 @@ export default {
       pageIndex: 1, // 当前页码
       pageSize: 50, // 每页数据量
       notMore: false, // 没有更多数据
-      sheetListByMobileFirstLoad: true // 手机号查单是否首次加载
+      sheetListByMobileFirstLoad: true, // 手机号查单是否首次加载
+      paySwitch: true // 支付防抖开关
     }
   },
   computed: {
@@ -233,8 +234,6 @@ export default {
   },
   onLoad() {},
   async onShow() {
-    wxLogin()
-    console.log('11')
     // 判断是否登录
     await this.needLogin()
   },
@@ -350,13 +349,13 @@ export default {
       }
     },
     // 跳转选择合作网点页面
-    toQuerySite() {
+    toQuerySite: debounce(function() {
       uni.navigateTo({
         url: '/pagesPackage/center/page/buySheet/querySite/querySite'
       })
-    },
+    }, 300),
     // 跳转选择电子面单页面
-    toQuerySheet() {
+    toQuerySheet: debounce(function() {
       if (!this.siteCheckedAccount.siteCode) {
         uni.showToast({
           title: '请先选择合作网点',
@@ -368,7 +367,7 @@ export default {
           url: `/pagesPackage/center/page/buySheet/querySheet/querySheet?siteCode=${this.siteCheckedAccount.siteCode}`
         })
       }
-    },
+    }, 300),
     // 手机号权限验证
     async checkPhone() {
       this.realMobile = ''
@@ -625,11 +624,14 @@ export default {
         })
         return
       }
-      if (this.platfrom === 'weixin') {
-        this.onPayWechat()
-      }
-      if (this.platfrom === 'alipay') {
-        this.onPayAlipay()
+      if (this.paySwitch) {
+        this.paySwitch = false
+        if (this.platfrom === 'weixin') {
+          this.onPayWechat()
+        }
+        if (this.platfrom === 'alipay') {
+          this.onPayAlipay()
+        }
       }
     },
     // 微信 - 充值API调用
@@ -664,14 +666,17 @@ export default {
             paySign: payRes.result.paySign,
             success(res) {
               console.log(JSON.stringify(res), '支付成功回调')
+              that.paySwitch = true
               that.toBuySheetHistory()
             },
             fail(err) {
               console.log(JSON.stringify(err), '支付失败回调')
+              that.paySwitch = true
               that.toBuySheetHistory()
             }
           })
         } else {
+          that.paySwitch = true
           uni.showToast({
             title: payRes.message,
             icon: 'none',
@@ -679,6 +684,7 @@ export default {
           })
         }
       } else {
+        that.paySwitch = true
         uni.showToast({
           title: orderRes.message,
           icon: 'none',
@@ -688,16 +694,20 @@ export default {
     },
     // 支付宝 - 充值逻辑
     onPayAlipay() {
+      const that = this
       // 判断是否开通钱包和代扣
       wxLogin().then(async res => {
         const walletRes = await getAlipayWallet({ channel: 'alipayMiniProgram', authCode: res.authCode })
         if (walletRes.result) {
-          const checked = await this.walletCheck(walletRes)
+          const checked = await that.walletCheck(walletRes)
           if (!checked) {
+            that.paySwitch = true
             return
           }
           // 支付
-          this.alipayApi()
+          that.alipayApi()
+        } else {
+          that.paySwitch = true
         }
       })
     },
@@ -723,19 +733,23 @@ export default {
         const payRes = await toAppPay({ tradeNo: orderRes.result.tradeNo })
         console.log(payRes, 'payRes')
         if (payRes.status && payRes.result) {
-          uni.requestPayment({
-            provider: 'alipay',
-            orderInfo: payRes.result.orderInfo,
-            success(res) {
+          // #ifdef MP-ALIPAY
+          my.tradePay({
+            orderStr: payRes.result.nonceStr,
+            success: res => {
               console.log(JSON.stringify(res), '支付成功回调')
+              that.paySwitch = true
               that.toBuySheetHistory()
             },
-            fail(err) {
+            fail: err => {
               console.log(JSON.stringify(err), '支付失败回调')
+              that.paySwitch = true
               that.toBuySheetHistory()
             }
           })
+          // #endif
         } else {
+          that.paySwitch = true
           uni.showToast({
             title: payRes.message,
             icon: 'none',
@@ -743,6 +757,7 @@ export default {
           })
         }
       } else {
+        that.paySwitch = true
         uni.showToast({
           title: orderRes.message,
           icon: 'none',

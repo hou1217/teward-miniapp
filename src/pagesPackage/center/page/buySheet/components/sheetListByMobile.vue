@@ -27,6 +27,7 @@
         </scroll-view>
       </view>
     </uni-popup>
+    <!-- 提示类弹窗 -->
     <hint-dialog
       ref="hintDialog"
       :dialogSwitch="dialogSwitch"
