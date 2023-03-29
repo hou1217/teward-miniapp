@@ -36,7 +36,7 @@ export const menuList = [
     name: '已打印/订单详情'
   },
   {
-    url: 'pages/userInfo/userInfo',
+    url: 'my/userInfo/userInfo',
     name: '我的/个人信息'
   },
   {
@@ -56,7 +56,7 @@ export const menuList = [
     name: '手机号登录'
   },
   {
-    url: 'pages/staffDetail/staffDetail',
+    url: 'my/staffDetail/staffDetail',
     name: '首页/协议快递员/协议快递员详情'
   },
   {
@@ -80,7 +80,7 @@ export const menuList = [
     name: '核对地址'
   },
   {
-    url: 'pages/feedback/feedback',
+    url: 'my/feedback/feedback',
     name: '我的/求助反馈'
   },
   {
@@ -116,11 +116,11 @@ export const menuList = [
     name: '扫一扫介绍'
   },
   {
-    url: 'pages/reminder-settings/reminder-settings',
+    url: 'my/reminder-settings/reminder-settings',
     name: '我的/提醒设置'
   },
   {
-    url: 'pages/submitResult/index',
+    url: 'my/submitResult/index',
     name: '订单提交成功落地页'
   },
   {

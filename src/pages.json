@@ -91,10 +91,6 @@
       "style": {}
     },
     {
-      "path": "pages/problem/problem",
-      "style": {}
-    },
-    {
       "path": "pages/printingDetail/printingDetail",
       "style": {
         "enablePullDownRefresh": false
@@ -110,15 +106,6 @@
       "path": "pages/printSend/page/realName/realName",
       "style": {
         "enablePullDownRefresh": false
-      }
-    },
-    {
-      "path": "pages/userInfo/userInfo",
-      "style": {
-        "enablePullDownRefresh": false,
-        "navigationBarTitleText": "个人信息",
-        "navigationBarTextStyle": "black",
-        "navigationBarBackgroundColor": "#FFF"
       }
     },
     {
@@ -148,13 +135,6 @@
       "style": {
         "enablePullDownRefresh": false,
         "navigationBarTitleText": "绑定手机"
-      }
-    },
-    {
-      "path": "pages/staffDetail/staffDetail",
-      "style": {
-        "enablePullDownRefresh": false,
-        "navigationBarTitleText": "协议快递员详情"
       }
     },
     {
@@ -193,13 +173,6 @@
         "navigationBarTextStyle": "white",
         "navigationBarTitleText": "核对地址",
         "enablePullDownRefresh": false
-      }
-    },
-    {
-      "path": "pages/feedback/feedback",
-      "style": {
-        "enablePullDownRefresh": false,
-        "navigationBarTitleText": "求助反馈"
       }
     },
     {
@@ -260,17 +233,6 @@
         "enablePullDownRefresh": false,
         "navigationBarTitleText": "扫一扫介绍"
       }
-    },
-    {
-      "path": "pages/reminder-settings/reminder-settings",
-      "style": {
-        "navigationBarTitleText": "提醒设置",
-        "enablePullDownRefresh": false
-      }
-    },
-    {
-      "path": "pages/submitResult/index",
-      "style": {}
     },
     {
       "path": "pages/agreement-price/index",
@@ -1024,6 +986,45 @@
             "navigationBarTextStyle": "white",
             "navigationBarTitleText": "",
             "enablePullDownRefresh": false
+          }
+        }
+      ]
+    },
+    {
+      "root": "my",
+      "pages": [
+        {
+          "path": "feedback/feedback",
+          "style": {
+            "enablePullDownRefresh": false,
+            "navigationBarTitleText": "求助反馈"
+          }
+        },
+        {
+          "path": "reminder-settings/reminder-settings",
+          "style": {
+            "navigationBarTitleText": "提醒设置",
+            "enablePullDownRefresh": false
+          }
+        },
+        {
+          "path": "staffDetail/staffDetail",
+          "style": {
+            "enablePullDownRefresh": false,
+            "navigationBarTitleText": "协议快递员详情"
+          }
+        },
+        {
+          "path": "submitResult/index",
+          "style": {}
+        },
+        {
+          "path": "userInfo/userInfo",
+          "style": {
+            "enablePullDownRefresh": false,
+            "navigationBarTitleText": "个人信息",
+            "navigationBarTextStyle": "black",
+            "navigationBarBackgroundColor": "#FFF"
           }
         }
       ]

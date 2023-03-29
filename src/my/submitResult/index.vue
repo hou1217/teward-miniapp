@@ -1,13 +1,17 @@
 <template>
   <block>
-    <!-- pages/submitResult/index.wxml -->
+    <!-- my/submitResult/index.wxml -->
     <view class="result_wap">
-      <image v-if="errorMessage && errorMessage.length > 0"
-             class="result_image"
-             src="https://fscdn.zto.com/fs21/M03/16/8B/CgRRhGOWxtqAAbBdAAAUFFJZbYc211.png"></image>
-      <image v-else
-             class="result_image"
-             src="https://fscdn.zto.com/fs21/M03/16/5E/CgRRhGOWxjaAZ6yVAAAOYdi24Vk090.png"></image>
+      <image
+        v-if="errorMessage && errorMessage.length > 0"
+        class="result_image"
+        src="https://fscdn.zto.com/fs21/M03/16/8B/CgRRhGOWxtqAAbBdAAAUFFJZbYc211.png"
+      ></image>
+      <image
+        v-else
+        class="result_image"
+        src="https://fscdn.zto.com/fs21/M03/16/5E/CgRRhGOWxjaAZ6yVAAAOYdi24Vk090.png"
+      ></image>
 
       <text class="title">{{ title }}</text>
       <view class="message">
@@ -17,8 +21,7 @@
         <text class="failNum">{{ failNum }}</text>
         条
       </view>
-      <view v-if="errorMessage && errorMessage.length > 0"
-            class="errorMessage">{{ errorMessage }}</view>
+      <view v-if="errorMessage && errorMessage.length > 0" class="errorMessage">{{ errorMessage }}</view>
     </view>
 
     <!-- 底部按钮区 -->
@@ -30,7 +33,7 @@
 </template>
 
 <script>
-// pages/submitResult/index.js
+// my/submitResult/index.js
 export default {
   data() {
     return {
@@ -38,56 +41,55 @@ export default {
       errorMessage: '0',
       successNum: '0',
       failNum: ''
-    };
-  }
-    /**
-     * 生命周期函数--监听页面加载
-     */,
-  onLoad: function (options) {
-    const { navigationTitle, title, errorMessage, successNum, failNum } = options;
-    const index = '../submitResult/index';
+    }
+  },
+  /**
+   * 生命周期函数--监听页面加载
+   */ onLoad(options) {
+    const { navigationTitle, title, errorMessage, successNum, failNum } = options
+    // const index = '../submitResult/index'
     this.setData({
-      title: title ? title : '',
-      errorMessage: errorMessage ? errorMessage : '',
-      successNum: successNum ? successNum : '0',
-      failNum: failNum ? failNum : '0'
-    });
+      title: title || '',
+      errorMessage: errorMessage || '',
+      successNum: successNum || '0',
+      failNum: failNum || '0'
+    })
     uni.setNavigationBarTitle({
       title: navigationTitle
-    });
+    })
   },
   /**
    * 生命周期函数--监听页面初次渲染完成
    */
-  onReady: function () { },
+  onReady() {},
   /**
    * 生命周期函数--监听页面显示
    */
-  onShow: function () { },
+  onShow() {},
   /**
    * 生命周期函数--监听页面隐藏
    */
-  onHide: function () { },
+  onHide() {},
   /**
    * 生命周期函数--监听页面卸载
    */
-  onUnload: function () { },
+  onUnload() {},
   methods: {
-    //查看订单
+    // 查看订单
     showOrder() {
       uni.switchTab({
         url: '../printing/printing'
-      });
+      })
     },
 
-    //继续寄件
+    // 继续寄件
     againSend() {
       uni.navigateTo({
         url: '/pagesPackage/newOrder/newOrder'
-      });
+      })
     }
   }
-};
+}
 </script>
 <style>
 /* pages/submitResult/index.wxss */
@@ -134,7 +136,7 @@ export default {
 }
 
 .successNum {
-  color: #0659EE;
+  color: #0659ee;
 }
 
 .failNum {
@@ -169,12 +171,12 @@ export default {
 
 .btn_bottom_fixed > button:nth-child(1) {
   background: #fff;
-  color: #0659EE;
-  border: 1px solid #0659EE;
+  color: #0659ee;
+  border: 1px solid #0659ee;
 }
 
 .btn_bottom_fixed > button:nth-child(2) {
-  background-color: #0659EE;
+  background-color: #0659ee;
   color: #fff;
 }
 </style>

@@ -545,7 +545,7 @@ export default {
      */
     goSetting() {
       uni.navigateTo({
-        url: `/pages/reminder-settings/reminder-settings`
+        url: `/my/reminder-settings/reminder-settings`
       })
     },
 

@@ -314,7 +314,7 @@ export default {
     /**
      * 页面跳转
      */
-    onNavigate: function(e) {
+    onNavigate(e) {
       if (this.isLoading) {
         return
       }
@@ -375,7 +375,7 @@ export default {
       }
       this.isLoading = false
       uni.navigateTo({
-        url: '../userInfo/userInfo'
+        url: '/my/userInfo/userInfo'
       })
       // if (!uni.getStorageSync('shareUserInfo')) {
       // 	uni.navigateTo({
@@ -391,7 +391,7 @@ export default {
       // 	// 		});
       // 	// 		uni.setStorageSync('shareUserInfo', res.userInfo)
       // 	// 		uni.navigateTo({
-      // 	// 			url: '../userInfo/userInfo'
+      // 	// 			url: '/my/userInfo/userInfo'
       // 	// 		});
       // 	// 	},
       // 	// 	fail: (res) => {
@@ -400,7 +400,7 @@ export default {
       // 	// })
       // } else {
       // 	uni.navigateTo({
-      // 		url: '../userInfo/userInfo'
+      // 		url: '/my/userInfo/userInfo'
       // 	});
       // }
     },
@@ -512,7 +512,7 @@ export default {
     immediateConsum() {
       if (this.isRealName) {
         uni.navigateTo({
-          url: '/pages/userInfo/userInfo'
+          url: '/my/userInfo/userInfo'
         })
       } else {
         this.toRealName()

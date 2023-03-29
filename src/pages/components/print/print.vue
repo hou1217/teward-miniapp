@@ -2119,7 +2119,7 @@ export default {
       this.dataInitialization();
       this.selectNoPrintOrderList(); //提交成功落地页
 
-      const url = `/pages/submitResult/index?navigationTitle=提交给供货商&title=订单已提交到供货商&successNum=${successCount}&failNum=${failCount + agentOrderCount}`;
+      const url = `/my/submitResult/index?navigationTitle=提交给供货商&title=订单已提交到供货商&successNum=${successCount}&failNum=${failCount + agentOrderCount}`;
       uni.navigateTo({
         url: agentOrderCount > 0 ? url + '&errorMessage=已提交给供货商的订单不可再次提交给供货商' : url
       });
@@ -2607,7 +2607,7 @@ export default {
           uni.showModal(params);
         } else {
           //提交成功落地页
-          const url = `/pages/submitResult/index?navigationTitle=提交结果&title=订单已提交到快递员&successNum=${res.result.successCount}&failNum=${parseInt(
+          const url = `/my/submitResult/index?navigationTitle=提交结果&title=订单已提交到快递员&successNum=${res.result.successCount}&failNum=${parseInt(
             res.result.failCount
           ) + agentOrderCount}`;
           uni.navigateTo({

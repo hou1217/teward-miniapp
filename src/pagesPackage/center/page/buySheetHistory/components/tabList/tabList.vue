@@ -104,7 +104,7 @@ export default {
     },
     status: {
       type: Number,
-      default: () => null
+      default: null
     },
     range: {
       type: Array,
@@ -119,7 +119,7 @@ export default {
         {
           name: '全部',
           status: null,
-          selected: false
+          selected: true
         },
         {
           name: '待付款',
@@ -200,7 +200,7 @@ export default {
       this.rangeValue = JSON.parse(JSON.stringify(newval))
     },
     status(newVal) {
-      console.log('type---status0:', newval)
+      console.log('type---status0:', newVal)
       this.handleStatus(newVal)
     }
   },
@@ -262,15 +262,13 @@ export default {
     handleStatus(newVal) {
       const arr = this.statusArr
       arr.forEach(element => {
-        if (element.status === newVal) {
+        if (Number(element.status) === Number(newVal)) {
           element.selected = true
         } else {
           element.selected = false
         }
       })
-      console.log('----handleStatus0:', arr)
       this.statusArr = JSON.parse(JSON.stringify(arr))
-      console.log('----handleStatus1:', this.statusArr)
     },
     setTimeTab(type) {
       const arr = this.dateTypeList
