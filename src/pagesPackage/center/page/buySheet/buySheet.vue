@@ -720,10 +720,10 @@ export default {
       if (orderRes.status && orderRes.result && orderRes.result.tradeNo) {
         const payRes = await toAppPay({ tradeNo: orderRes.result.tradeNo })
         console.log(payRes, 'payRes')
-        if (payRes.status && payRes.result) {
+        if (payRes.status && payRes.result && payRes.result.nonceStr) {
           uni.requestPayment({
             provider: 'alipay',
-            orderInfo: payRes.result.orderInfo,
+            orderInfo: payRes.result.nonceStr,
             success(res) {
               console.log(JSON.stringify(res), '支付成功回调')
               that.toBuySheetHistory()
