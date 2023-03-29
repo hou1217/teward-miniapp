@@ -119,7 +119,7 @@ export const alipayPay = {
           success(res) {
             if (res.resultCode === '9000') {
               uni.showToast({
-                title: `充值成功`,
+                title: `支付成功`,
                 icon: 'none',
                 mask: true
               })

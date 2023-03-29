@@ -737,6 +737,13 @@ export default {
             success: res => {
               that.paySwitch = true
               uni.hideLoading()
+              if (res.resultCode === '9000') {
+                uni.showToast({
+                  title: `支付成功`,
+                  icon: 'none',
+                  mask: true
+                })
+              }
               that.toBuySheetHistory()
             },
             fail: err => {
