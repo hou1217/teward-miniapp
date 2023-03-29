@@ -7,7 +7,7 @@ export default {
   data() {
     return {}
   },
-  onLoad() {
+  onReady() {
     uni.redirectTo({
       url: '/pagesPackage/center/page/buySheet/buySheet'
     })
