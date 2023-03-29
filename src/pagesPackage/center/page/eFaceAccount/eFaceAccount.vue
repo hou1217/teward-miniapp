@@ -394,10 +394,10 @@ import {
   deleteShareAccount,
   getPayPrice
 } from '../../../../utils/service.js'
-import hintDialog from '../buySheet/components/hintDialog'
+import hintDialog from '../../../../pages/buySheet/components/hintDialog'
 import regeneratorRuntime from '../../../../libs/regenerator'
 import { showToast, showModal, getQueryVariable } from '../../../../utils/util.js' // import { list } from '../../../../service/data.js'
-import priceHint from '../buySheet/mixins/priceHint.js'
+import priceHint from '../../../../pages/buySheet/mixins/priceHint.js'
 
 const app = getApp()
 export default {

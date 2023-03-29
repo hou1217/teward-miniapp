@@ -380,7 +380,7 @@ export const menuList = [
     name: '我的/面单充值/购买面单/充值记录'
   },
   {
-    url: 'pagesPackage/center/page/buySheet/buySheet',
+    url: 'pages/buySheet/buySheet',
     name: '我的/面单充值/购买面单'
   },
   {

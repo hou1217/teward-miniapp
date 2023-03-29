@@ -51,7 +51,7 @@ import { mapMutations } from 'vuex'
 import uniPopup from '@/components/uni-popup/uni-popup'
 import hintDialog from './hintDialog'
 import priceHint from '../mixins/priceHint.js'
-import { getPayPrice } from '../../../../../utils/service'
+import { getPayPrice } from '../../../utils/service'
 
 export default {
   components: {
