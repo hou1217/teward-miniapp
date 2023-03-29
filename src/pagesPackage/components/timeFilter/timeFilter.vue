@@ -80,7 +80,7 @@
 </template>
 
 <script>
-import Calendar from '../calendar.js'
+import Calendar from './calendar.js'
 import calendarItem from '../calendar-item/calendar-item'
 
 export default {

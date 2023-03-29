@@ -92,7 +92,7 @@ export const alipayPay = {
       return new Promise((resolve, reject) => {
         toAppPay({ tradeNo })
           .then(async payRes => {
-            if (payRes.status && payRes.result && payRes.result.orderInfo) {
+            if (payRes.status && payRes.result && payRes.result.nonceStr) {
               const paydes = await that.goPay(payRes)
               uni.hideLoading()
               if (paydes && paydes.status) {
@@ -115,7 +115,7 @@ export const alipayPay = {
       return new Promise((resolve, reject) => {
         uni.requestPayment({
           provider: 'alipay',
-          orderInfo: payRes.result.orderInfo,
+          orderInfo: payRes.result.nonceStr,
           success(res) {
             uni.showToast({
               title: `充值成功`,

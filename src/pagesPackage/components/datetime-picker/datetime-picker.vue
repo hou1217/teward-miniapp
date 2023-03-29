@@ -527,7 +527,7 @@ export default {
 
       const startTimef = dayjs(this.tempRange.startDate)
       const endTimef = dayjs(this.tempRange.endDate)
-      if (startTimef.diff(endTimef, 'day') > 31) {
+      if (endTimef.diff(startTimef, 'day') > 30) {
         uni.showToast({
           title: '选择范围不能超过31天',
           icon: 'none',
