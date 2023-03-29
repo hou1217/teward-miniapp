@@ -1,5 +1,6 @@
 import { SceneWallet } from 'ep-open-tool-mini'
 import { toAppPay, wxLogin, getAlipayWallet } from '@/utils/service'
+import { showToast } from '@/utils/util'
 
 export const alipayPay = {
   data() {
@@ -113,21 +114,34 @@ export const alipayPay = {
     },
     goPay(payRes) {
       return new Promise((resolve, reject) => {
-        uni.requestPayment({
-          provider: 'alipay',
-          orderInfo: payRes.result.nonceStr,
+        my.tradePay({
+          orderStr: payRes.result.nonceStr,
           success(res) {
-            uni.showToast({
-              title: `充值成功`,
-              icon: 'none',
-              mask: true
-            })
-            resolve({ status: true })
+            // console.log('-----goPay0：', res)
+            if (res.resultCode === '9000') {
+              uni.showToast({
+                title: `充值成功`,
+                icon: 'none',
+                mask: true
+              })
+              resolve({ status: true })
+              return
+            }
+            if (res.resultCode === '4000') {
+              showToast('订单处理失败', '', 2000)
+            } else if (res.resultCode === '6001') {
+              showToast('用户中途取消', '', 2000)
+            } else if (res.resultCode === '6002') {
+              showToast('网络连接出错', '', 2000)
+            } else {
+              showToast('支付失败', '', 2000)
+            }
+            resolve({ status: false })
           },
 
           fail(err) {
             resolve({ status: false })
-            // console.log('onCharge', err)
+            // console.log('-----goPay1：', err)
           }
         })
       })
