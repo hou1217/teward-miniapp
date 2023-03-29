@@ -666,11 +666,7 @@ export default {
             },
             fail(err) {
               console.log(JSON.stringify(err), '支付失败回调')
-              uni.showToast({
-                title: '支付失败，请重试!',
-                icon: 'none',
-                mask: true
-              })
+              that.toBuySheetHistory()
             }
           })
         } else {
@@ -734,11 +730,7 @@ export default {
             },
             fail(err) {
               console.log(JSON.stringify(err), '支付失败回调')
-              uni.showToast({
-                title: '支付失败，请重试!',
-                icon: 'none',
-                mask: true
-              })
+              that.toBuySheetHistory()
             }
           })
         } else {
