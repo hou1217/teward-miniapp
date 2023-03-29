@@ -268,13 +268,14 @@ export default {
         justify-content: space-between;
         align-items: center;
         .code-text {
-          width: 270rpx;
+          width: 280rpx;
           height: 70rpx;
           line-height: 70rpx;
           border: 1px solid #e5e5e5;
           padding: 0 20rpx;
           box-sizing: border-box;
           border-radius: 4rpx;
+          font-size: 28rpx;
         }
         .code-img {
           flex: 1;
@@ -289,7 +290,7 @@ export default {
           color: #0659ee;
           border: 1px solid #0659ee;
           text-align: center;
-          font-size: 30rpx;
+          font-size: 24rpx;
           box-sizing: border-box;
           border-radius: 4rpx;
           &.gray {

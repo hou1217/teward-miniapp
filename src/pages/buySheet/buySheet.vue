@@ -332,19 +332,21 @@ export default {
     },
     // 获取应付金额
     async getAmount() {
-      const sheetChecked = this.getSheetChecked()
-      const params = {
-        payType: 2,
-        electronicAccount: sheetChecked.eleNo,
-        siteCode: sheetChecked.siteCode,
-        quantity: this.numChecked
-      }
-      const res = await getPayFee(params)
-      if (res.status && res.result) {
-        const payPrice = this.getPayPrice()
-        this.sheetAmount = res.result
-        this.sheetAmount.price = payPrice.unitPrice.toString()
-        this.sheetAmount.qunantity = this.numChecked
+      if (this.numChecked) {
+        const sheetChecked = this.getSheetChecked()
+        const params = {
+          payType: 2,
+          electronicAccount: sheetChecked.eleNo,
+          siteCode: sheetChecked.siteCode,
+          quantity: this.numChecked
+        }
+        const res = await getPayFee(params)
+        if (res.status && res.result) {
+          const payPrice = this.getPayPrice()
+          this.sheetAmount = res.result
+          this.sheetAmount.price = payPrice.unitPrice.toString()
+          this.sheetAmount.qunantity = this.numChecked
+        }
       }
     },
     // 跳转选择合作网点页面
