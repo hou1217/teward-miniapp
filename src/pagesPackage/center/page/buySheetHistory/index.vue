@@ -267,7 +267,7 @@ export default {
         params.electronicAccount = this.search ? this.search : null
       }
 
-      console.log('----params:', params)
+      // console.log('----params:', params)
       pageRechargeRecordApi(params)
         .then(res => {
           let content = this.listData
@@ -381,7 +381,7 @@ export default {
     clearWaybill() {
       this.$nextTick(() => {
         this.search = ''
-        this.reSearch()
+        this.handleSearch()
       })
     },
     // 取消搜索
