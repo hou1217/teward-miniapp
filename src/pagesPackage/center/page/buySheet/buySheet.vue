@@ -617,6 +617,7 @@ export default {
       }
       if (this.paySwitch) {
         this.paySwitch = false
+        uni.showLoading()
         if (this.platfrom === 'weixin') {
           this.onPayWechat()
         }
@@ -655,15 +656,18 @@ export default {
             paySign: payRes.result.paySign,
             success(res) {
               that.paySwitch = true
+              uni.hideLoading()
               that.toBuySheetHistory()
             },
             fail(err) {
               that.paySwitch = true
+              uni.hideLoading()
               that.toBuySheetHistory()
             }
           })
         } else {
           that.paySwitch = true
+          uni.hideLoading()
           uni.showToast({
             title: payRes.message,
             icon: 'none',
@@ -672,6 +676,7 @@ export default {
         }
       } else {
         that.paySwitch = true
+        uni.hideLoading()
         uni.showToast({
           title: orderRes.message,
           icon: 'none',
@@ -689,12 +694,14 @@ export default {
           const checked = await that.walletCheck(walletRes)
           if (!checked) {
             that.paySwitch = true
+            uni.hideLoading()
             return
           }
           // 支付
           that.alipayApi()
         } else {
           that.paySwitch = true
+          uni.hideLoading()
         }
       })
     },
@@ -723,16 +730,19 @@ export default {
             orderStr: payRes.result.nonceStr,
             success: res => {
               that.paySwitch = true
+              uni.hideLoading()
               that.toBuySheetHistory()
             },
             fail: err => {
               that.paySwitch = true
+              uni.hideLoading()
               that.toBuySheetHistory()
             }
           })
           // #endif
         } else {
           that.paySwitch = true
+          uni.hideLoading()
           uni.showToast({
             title: payRes.message,
             icon: 'none',
@@ -741,6 +751,7 @@ export default {
         }
       } else {
         that.paySwitch = true
+        uni.hideLoading()
         uni.showToast({
           title: orderRes.message,
           icon: 'none',
