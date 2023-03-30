@@ -52,7 +52,7 @@ export const menuList = [
     name: '登录'
   },
   {
-    url: 'pages/bindPhone/bindPhone',
+    url: 'my/bindPhone/bindPhone',
     name: '手机号登录'
   },
   {

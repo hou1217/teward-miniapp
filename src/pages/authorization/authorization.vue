@@ -273,7 +273,7 @@ export default {
       const scene = this.options.scene
       const fr = from === 'scan' || from === 'ztoopen' ? `?from=${from}` : ''
       const sc = scene ? `&scene=${scene}` : ''
-      const url = `/pages/bindPhone/bindPhone${fr}${sc}`
+      const url = `/my/bindPhone/bindPhone${fr}${sc}`
       uni.navigateTo({
         url
       })

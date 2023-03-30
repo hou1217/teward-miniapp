@@ -5,7 +5,7 @@
 </template>
 
 <script>
-import iAccount from '@/components/account/index'
+import iAccount from '../components/account/index'
 import { saveUserMiniApp, wechatAuthBind, login, setBuriedPoint } from '../../utils/service'
 
 const app = getApp()
@@ -39,7 +39,7 @@ export default {
   onUnload() {
     // if (!this.flag) {
     //   wx.navigateTo({
-    //     url: `/pages/bindPhone/bindPhone`
+    //     url: `/my/bindPhone/bindPhone`
     //   })
     // }
   },

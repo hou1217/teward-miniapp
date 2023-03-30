@@ -5,7 +5,7 @@
 </template>
 
 <script>
-import iAccount from '@/components/account/index';
+import iAccount from '../components/account/index.vue'
 import { saveUserMiniApp, wechatAuthBind, login } from '../../utils/service';
 import { isMobile } from '../../utils/util';
 const app = getApp();

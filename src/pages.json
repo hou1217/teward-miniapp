@@ -131,13 +131,6 @@
       }
     },
     {
-      "path": "pages/bindPhone/bindPhone",
-      "style": {
-        "enablePullDownRefresh": false,
-        "navigationBarTitleText": "绑定手机"
-      }
-    },
-    {
       "path": "pages/common/edit/edit",
       "style": {
         "enablePullDownRefresh": false
@@ -305,12 +298,6 @@
     "selectedColor": "#0659ee",
     "borderStyle": "white",
     "backgroundColor": "#fff"
-  },
-  "easycom": {
-    "autoscan": true,
-    "custom": {
-      "^z-zto-(.*)": "@/components/z-zto-$1/z-zto-$1.vue"
-    }
   },
   "easycom": {
     "autoscan": true,
@@ -1025,6 +1012,13 @@
           "style": {
             "enablePullDownRefresh": false,
             "navigationBarTitleText": "更换手机号"
+          }
+        },
+        {
+          "path": "bindPhone/bindPhone",
+          "style": {
+            "enablePullDownRefresh": false,
+            "navigationBarTitleText": "绑定手机"
           }
         }
       ]
