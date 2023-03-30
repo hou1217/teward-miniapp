@@ -16,7 +16,7 @@
         </view>
       </view>
       <view class="btn-box">
-        <view class="btn border" @tap="close">取消 </view>
+        <view class="btn border" @tap="close('channel')">取消 </view>
         <view class="btn blue" :class="{ gray: isGray }" @tap="codeSubmit">确认</view>
       </view>
     </view>
@@ -62,7 +62,10 @@ export default {
       this.getImgCode()
     },
     // 关闭弹框
-    close() {
+    close(type) {
+      if (type === 'channel') {
+        this.$parent.phone = ''
+      }
       this.smsCode = ''
       this.imgCode = ''
       this.mobileSwitch = false
@@ -95,20 +98,6 @@ export default {
             mobile: this.item.mobilePhone
           }
           res = await getSmsCodeCommon(params)
-          if (res.status) {
-            uni.showToast({
-              title: '验证码发送成功',
-              icon: 'none',
-              mask: true
-            })
-            this.countdown()
-          } else {
-            uni.showToast({
-              title: '验证码发送失败，请重试',
-              icon: 'none',
-              mask: true
-            })
-          }
         }
         // 发送验证码 - 面单手机号
         if (this.type === 'sheet') {
@@ -195,7 +184,7 @@ export default {
         this.smsSwtich = true
         clearInterval(this.smsTimer)
         this.smsNum = 60
-        this.mobileSwitch = false
+        this.close()
         this.$emit('success')
       } else {
         uni.showToast({

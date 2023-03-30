@@ -116,8 +116,12 @@ export default {
           this.SET_PAY_PRICE_MOBILE(res.result)
           this.close()
         }
+      } else if (res.statusCode === 116) {
+        // 手机号认证有效期已过3分钟
+        this.close()
+        this.$emit('checkPhone')
       } else {
-        // 处理错误code弹窗（方法在mixins:priceHint）
+        // 处理面单其他错误code弹窗（方法在mixins:priceHint）
         this.openDialog(res.statusCode, sheet)
       }
     },

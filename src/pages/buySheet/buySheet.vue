@@ -146,6 +146,7 @@
       :notMore="notMore"
       :sheetListByMobileFirstLoad="sheetListByMobileFirstLoad"
       @searchSheetNext="searchSheetNext"
+      @checkPhone="checkPhone"
     ></sheet-list-by-mobile>
     <!-- 费用明细弹窗 -->
     <price
@@ -415,29 +416,6 @@ export default {
         pageSize: this.pageSize
       }
       const res = await querySheetByMobile(params)
-      // res.list = []
-      // res.status = true
-      // res.total = 101
-      // for (let i = 0; i < 50; i++) {
-      //   res.list.push({
-      //     customerName: 'KDGJ解绑面单test',
-      //     desc: '线下',
-      //     eleNo: 'ZTO2491679535392396',
-      //     eleSheetType: '1',
-      //     eorderStatus: '1',
-      //     expressName: null,
-      //     expressNo: null,
-      //     mobilePhone: '159****8772',
-      //     platformId: 'LocalOffline',
-      //     realNameFlag: true,
-      //     segmentInfos: [],
-      //     shopId: null,
-      //     shopName: '323测试面单001',
-      //     siteCode: '02145',
-      //     siteName: '奉贤东部',
-      //     vendorCode: null
-      //   })
-      // }
       if (res.status && res.list) {
         if (type === 'add') {
           const that = this
@@ -663,6 +641,8 @@ export default {
             success(res) {
               that.paySwitch = true
               uni.hideLoading()
+              // 支付成功后清空页面数据
+              that.clearPageData()
               that.toBuySheetHistory()
             },
             fail(err) {
@@ -743,6 +723,8 @@ export default {
                   icon: 'none',
                   mask: true
                 })
+                // 支付成功后清空页面数据
+                that.clearPageData()
               }
               that.toBuySheetHistory()
             },
