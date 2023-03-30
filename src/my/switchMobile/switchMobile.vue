@@ -5,7 +5,7 @@
 </template>
 
 <script>
-import iAccount from '../components/account/index'
+import iAccount from '@/components/account/index'
 import { wechatSwitchMobile, switchMobile, login } from '../../utils/service';
 const app = getApp();
 export default {
