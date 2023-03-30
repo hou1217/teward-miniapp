@@ -16,15 +16,7 @@
         </view>
       </view>
       <view class="btn-box">
-        <view
-          class="btn border"
-          @tap="
-            () => {
-              mobileSwitch = false
-            }
-          "
-          >取消
-        </view>
+        <view class="btn border" @tap="close">取消 </view>
         <view class="btn blue" :class="{ gray: isGray }" @tap="codeSubmit">确认</view>
       </view>
     </view>

@@ -401,6 +401,9 @@ export default {
   bottom: 85rpx;
   width: 100%;
   font-size: 26rpx;
+  text {
+    margin-left: 10rpx;
+  }
 }
 
 .blueColor {
