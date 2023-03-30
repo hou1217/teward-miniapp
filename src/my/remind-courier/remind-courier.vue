@@ -1,5 +1,5 @@
 <template>
-    <!-- pages/remind-courier/remind-courier.wxml -->
+    <!-- my/remind-courier/remind-courier.wxml -->
     <view class="main-wap">
         <view>
             <image src="/static/images/notice.png"></image>
@@ -13,7 +13,7 @@
 </template>
 
 <script>
-// pages/remind-courier/remind-courier.js
+// my/remind-courier/remind-courier.js
 export default {
     data() {
         return {};
@@ -60,7 +60,7 @@ export default {
 };
 </script>
 <style>
-/* pages/remind-courier/remind-courier.wxss */
+/* my/remind-courier/remind-courier.wxss */
 .main-wap {
     text-align: center;
     margin-top: 260rpx;

@@ -27,7 +27,7 @@
 					<image class="right-icon" mode="aspectFit" src="https://fscdn.zto.com/fs21/M01/AC/8C/CgRRhWOGx0WAKcgwAAACZt_HDYE216.png"></image>
 				</view> -->
       </view>
-      <view class="user-info-cell" @click="goLink('/pages/switchMobile/switchMobile')">
+      <view class="user-info-cell" @click="goLink('/my/switchMobile/switchMobile')">
         <view class="cell-left">
           手机号
         </view>
@@ -92,7 +92,7 @@
 			        <text class="black-sub">{{wxUser.nickName}}</text>
 			    </view>
 			</i-cell>
-            <i-cell title="手机号" url="/pages/switchMobile/switchMobile" isLink>
+            <i-cell title="手机号" url="/my/switchMobile/switchMobile" isLink>
                 <view class="right-info" slot="footer">
                     <text class="black-sub">{{ f.encryptMobile($state.mobile) }}</text>
                     <i-icon type="enter" :size="30" color="#999" class="enter" />
@@ -236,7 +236,7 @@ export default {
     },
     switchAccount() {
       uni.navigateTo({
-        url: '/pages/switchAccount/switchAccount'
+        url: '/my/switchAccount/switchAccount'
       })
     },
     /**

@@ -84,11 +84,11 @@ export const menuList = [
     name: '我的/求助反馈'
   },
   {
-    url: 'pages/switchMobile/switchMobile',
+    url: 'my/switchMobile/switchMobile',
     name: '我的/个人信息/更换手机号'
   },
   {
-    url: 'pages/switchAccount/switchAccount',
+    url: 'my/switchAccount/switchAccount',
     name: '我的/切换账号'
   },
   {
@@ -144,7 +144,7 @@ export const menuList = [
     name: '首页/我的问题件'
   },
   {
-    url: 'pages/remind-courier/remind-courier',
+    url: 'my/remind-courier/remind-courier',
     name: '首页/账单管理'
   },
   {

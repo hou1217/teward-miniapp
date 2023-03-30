@@ -176,20 +176,6 @@
       }
     },
     {
-      "path": "pages/switchMobile/switchMobile",
-      "style": {
-        "enablePullDownRefresh": false,
-        "navigationBarTitleText": "更换手机号"
-      }
-    },
-    {
-      "path": "pages/switchAccount/switchAccount",
-      "style": {
-        "enablePullDownRefresh": false,
-        "navigationBarTitleText": "切换账号"
-      }
-    },
-    {
       "path": "pages/applyResult/applyResult",
       "style": {
         "navigationBarTitleText": "申请协议关系",
@@ -270,12 +256,6 @@
         "navigationBarTitleText": "我的问题件",
         "backgroundColor": "#fff",
         "enablePullDownRefresh": false
-      }
-    },
-    {
-      "path": "pages/remind-courier/remind-courier",
-      "style": {
-        "navigationBarTitleText": "账单管理"
       }
     },
     {
@@ -1025,6 +1005,26 @@
             "navigationBarTitleText": "个人信息",
             "navigationBarTextStyle": "black",
             "navigationBarBackgroundColor": "#FFF"
+          }
+        },
+        {
+          "path": "remind-courier/remind-courier",
+          "style": {
+            "navigationBarTitleText": "账单管理"
+          }
+        },
+        {
+          "path": "switchAccount/switchAccount",
+          "style": {
+            "enablePullDownRefresh": false,
+            "navigationBarTitleText": "切换账号"
+          }
+        },
+        {
+          "path": "switchMobile/switchMobile",
+          "style": {
+            "enablePullDownRefresh": false,
+            "navigationBarTitleText": "更换手机号"
           }
         }
       ]
