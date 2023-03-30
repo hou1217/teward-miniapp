@@ -56,17 +56,7 @@
             </view>
             <view class="account-bottom">
               <view class="account-bottom-left">共享自“{{ item.shareFromUserName }}”的电子面单</view>
-              <view class="account-bottom-right">
-                <button
-                  v-if="item.expressCode === 'ZTO' && item.electronicStatusStr === '启用'"
-                  class="account-btn"
-                  type="default"
-                  plain="true"
-                  @tap.stop.prevent="getPrice(item)"
-                >
-                  充值
-                </button>
-              </view>
+              <view class="account-bottom-right"></view>
             </view>
           </view>
         </view>
@@ -214,7 +204,7 @@
                   class="account-btn"
                   type="default"
                   plain="true"
-                  @tap.stop.prevent="getPrice(item)"
+                  @tap.stop.prevent="toPaySheet(item)"
                 >
                   充值
                 </button>
@@ -295,7 +285,7 @@
                   class="account-btn"
                   type="default"
                   plain="true"
-                  @tap.stop.prevent="getPrice(item2)"
+                  @tap.stop.prevent="toPaySheet(item2)"
                 >
                   充值
                 </button>
@@ -392,7 +382,8 @@ import {
   wxLogin,
   queryShareAccount,
   deleteShareAccount,
-  getPayPrice
+  getPayPrice,
+  queryCurrentUserBindedSheet
 } from '../../../../utils/service.js'
 import hintDialog from '../../../../pages/buySheet/components/hintDialog'
 import regeneratorRuntime from '../../../../libs/regenerator'
@@ -1035,6 +1026,21 @@ export default {
 
     touchmove() {
       // console.log('占位：函数 touchmove 未声明');
+    },
+    // 面单充值
+    async toPaySheet(sheet) {
+      const params = {
+        sheetAccount: sheet.electronicAccount,
+        siteCode: sheet.siteCode,
+        pageIndex: 1,
+        pageSize: 1
+      }
+      const res = await queryCurrentUserBindedSheet(params)
+      if (res.status && res.list && res.list.length) {
+        this.getPrice(res.list[0])
+      } else {
+        this.getPrice(sheet)
+      }
     },
     // 获取报价
     async getPrice(sheet) {
