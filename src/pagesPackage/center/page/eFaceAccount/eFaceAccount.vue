@@ -1039,13 +1039,16 @@ export default {
       if (res.status && res.list && res.list.length) {
         this.getPrice(res.list[0])
       } else {
-        this.getPrice(sheet)
+        this.getPrice(sheet, 'noQuery')
       }
     },
     // 获取报价
-    async getPrice(sheet) {
+    async getPrice(sheet, type) {
       const filterSheet = sheet
-      filterSheet.eleNo = filterSheet.electronicAccount
+      // 如果是反查面单信息不成功的 则做字段替换
+      if (type === 'noQuery') {
+        filterSheet.eleNo = filterSheet.electronicAccount
+      }
       const params = {
         electronicAccount: filterSheet.eleNo,
         siteCode: filterSheet.siteCode
