@@ -153,6 +153,7 @@ export default {
     margin-top: 15px;
     display: flex;
     flex-direction: row;
+    align-items: center;
     .item-name {
       // width: 65px;
       margin-right: 10rpx;
@@ -160,7 +161,9 @@ export default {
     }
     .item-txt {
       flex: 1;
-      height: auto;
+      height: 20px;
+      display: flex;
+      align-items: center;
     }
   }
   .itemTop {

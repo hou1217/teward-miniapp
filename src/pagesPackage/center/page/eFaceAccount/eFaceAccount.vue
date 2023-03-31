@@ -493,7 +493,8 @@ export default {
         offLines: [],
         protocols: []
       },
-      sheetItem: {} // 需要验证的面单信息
+      sheetItem: {}, // 需要验证的面单信息
+      isPaying:false
     }
   },
   /**
@@ -757,7 +758,7 @@ export default {
               this.myAccount += item.electronicList.length
             })
 
-            console.log('this.ownList.onLines', this.ownList.onLines)
+            // console.log('this.ownList.onLines', this.ownList.onLines)
           })
 
           // let agreementCourierCount = 0;
@@ -1029,6 +1030,9 @@ export default {
     },
     // 面单充值
     async toPaySheet(sheet) {
+      const that = this
+      if(that.isPaying)return
+      that.isPaying = true
       const params = {
         sheetAccount: sheet.electronicAccount,
         siteCode: sheet.siteCode,
@@ -1054,6 +1058,7 @@ export default {
         siteCode: filterSheet.siteCode
       }
       const res = await getPayPrice(params)
+      this.isPaying = false
       if (res.status) {
         if (res && res.result && res.result.unitPrice) {
           // 储存选中网点
@@ -1066,7 +1071,7 @@ export default {
           this.SET_SHEET_CHECKED_ACCOUNT(filterSheet)
           // 储存报价数据
           this.SET_PAY_PRICE_SITE(res.result)
-          console.log('跳转充值页面')
+          // console.log('跳转充值页面')
           uni.navigateTo({
             url: this.$urls.BUYSHEET
           })
