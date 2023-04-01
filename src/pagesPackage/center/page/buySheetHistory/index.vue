@@ -16,7 +16,7 @@
             :focus="isFocus"
             maxlength="50"
             confirm-type="search"
-            placeholder="请输入面单账号或店铺名称"
+            placeholder="请输入面单账号"
             :enableNative="false"
             placeholder-style="color: #B3B3B3;"
             @input="validateSearch"

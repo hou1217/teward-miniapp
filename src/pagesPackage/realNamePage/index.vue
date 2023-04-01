@@ -207,7 +207,9 @@ export default {
    */
   async onLoad(options) {
     this.options = options
+    // #ifdef MP-WEIXIN
     await this.queryHandleUserAuth()
+    // #endif
   },
   /**
    * 生命周期函数--监听页面初次渲染完成
