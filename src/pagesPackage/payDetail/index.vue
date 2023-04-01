@@ -101,7 +101,7 @@ export default {
                 statusStr = '待充号'
                 break
               case 3:
-                statusStr = '已冲号'
+                statusStr = '已充号'
                 break
               case 4:
                 statusStr = '退款中'

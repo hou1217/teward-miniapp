@@ -27,7 +27,7 @@
             <image
               class="close-img"
               src="https://fscdn.zto.com/fs41/M02/E4/72/CgRReWPthl-ALSTGAAABK0V0xqc245.png"
-              mode=""
+              mode="aspectFit"
             />
           </view>
         </view>
@@ -300,7 +300,7 @@ export default {
                 statusStr = '待充号'
                 break
               case 3:
-                statusStr = '已冲号'
+                statusStr = '已充号'
                 break
               case 4:
                 statusStr = '退款中'
