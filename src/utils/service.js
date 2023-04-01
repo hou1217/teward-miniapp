@@ -18,28 +18,20 @@ export const baseUrl = {
   pre: 'https://yddapp.zto.com'
 }[ENV]
 const userCenterCaptchaImageUrl = {
-  dev: 'https://mapi-test.zto.cn',
-  test: 'https://mapi-test.zto.cn',
-  test2: 'https://mapi-test.zto.cn',
+  dev: 'https://mapi-test.zt-express.com',
+  test: 'https://mapi-test.zt-express.com',
+  test2: 'https://mapi-test.zt-express.com',
   pro: 'https://mapi.zto.com',
   mock: 'http://yapi.dev.ztosys.com/mock/2334',
   pre: 'https://mapi.zto.com'
 }[ENV]
 const userCenterUrl = {
-  dev: 'http://10.9.35.55:8080',
-  test: 'http://10.9.35.55:8080',
-  test2: 'http://10.9.35.55:8080',
+  dev: 'https://collapsar-test.zt-express.com',
+  test: 'https://collapsar-test.zt-express.com',
+  test2: 'https://collapsar-test.zt-express.com',
   pro: 'https://hdgateway.zto.com',
   mock: 'http://yapi.dev.ztosys.com/mock/2334',
   pre: 'https://hdgateway.zto.com'
-}[ENV]
-const bsUrl = {
-  dev: 'http://10.9.35.91',
-  test: 'http://10.9.35.91',
-  test2: 'http://10.9.35.91',
-  pro: 'https://yundadan.zto.com',
-  mock: 'http://yapi.dev.ztosys.com/mock/2334',
-  pre: 'https://yundadan.zto.com'
 }[ENV]
 const buriedPointUrl = {
   dev: 'http://10.9.44.74:8080',
@@ -139,10 +131,6 @@ export const ZFSPARAMS = {
     isvCode: 'sjfwpt20220117085817975816'
   }
 }[ENV]
-export const getShopLink = (platform, userid) => {
-  const link = `${bsUrl}/authForMini?platform=${platform}&user=${userid}&token=${dto.getUserDto.xToken}`
-  return link
-}
 
 function invokeAsync(url, params) {
   return new Promise((resolve, reject) => {
@@ -1476,9 +1464,9 @@ function invokeNoAuth(url, params, version) {
  * @returns {*|Promise<unknown>|Promise|null}
  */
 
-export const miniPlatformAuthor = params => {
-  return invokeAuthenticate(`${baseUrl}/miniPlatformAuthor`, { data: params })
-}
+// export const miniPlatformAuthor = params => {
+//   return invokeAuthenticate(`${baseUrl}/miniPlatformAuthor`, { data: params })
+// }
 /**
  * 获取公告信息
  * @param params

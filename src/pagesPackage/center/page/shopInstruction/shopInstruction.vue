@@ -80,7 +80,7 @@
 
 <script>
 // pagesPackage/center/page/shopInstruction/selfAddShop.js
-import { getShopLink, setJuanPiKey, miniPlatformAuthor, getShopsBaseInfoApi } from '../../../../utils/service';
+import { setJuanPiKey, getShopsBaseInfoApi } from '../../../../utils/service';
 const app = getApp()
 export default {
     data() {
