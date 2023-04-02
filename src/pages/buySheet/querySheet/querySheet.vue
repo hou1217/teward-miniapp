@@ -23,7 +23,9 @@
         <view v-for="(item, index) in sheetList" :key="index" class="result-item" @tap="checkSheet(item)">{{
           `${item.shopName || ''}-${item.desc || ''}-${item.eleNo || ''}`
         }}</view>
-        <view v-if="(!sheetList || !sheetList.length) && !firstLoad" class="not-more">没有更多数据了</view>
+        <view v-if="notMore && !firstLoad" class="not-more">{{
+          sheetList.length ? '没有更多数据了' : '暂无匹配的面单账号'
+        }}</view>
       </view>
     </scroll-view>
     <!-- 手机号验证 -->
@@ -55,6 +57,7 @@
 
 <script>
 import { mapMutations } from 'vuex'
+import { debounce } from '../../../utils/util'
 import mobileVerification from '../components/mobileVerification'
 import hintDialog from '../components/hintDialog'
 import priceHint from '../mixins/priceHint.js'
@@ -90,7 +93,7 @@ export default {
   },
   methods: {
     ...mapMutations(['SET_SHEET_CHECKED_ACCOUNT', 'SET_PAY_PRICE_SITE']),
-    async checkSheet(item) {
+    checkSheet: debounce(async function(item) {
       const params = {
         mobile: item.mobilePhone,
         siteCode: item.siteCode,
@@ -105,7 +108,7 @@ export default {
         // 触发获取报价
         this.getPrice(item)
       }
-    },
+    }, 200),
     // 获取报价
     async getPrice(sheet) {
       const params = {
@@ -136,7 +139,6 @@ export default {
       const res = await queryCurrentUserBindedSheet(params)
       if (res.status) {
         if (res.list && res.list.length) {
-          this.firstLoad = false
           if (type === 'add') {
             const that = this
             that.sheetList = that.sheetList.concat(res.list)
@@ -157,6 +159,7 @@ export default {
           this.pageTotal = 0
           this.notMore = true
         }
+        console.log(this.notMore, 'notMore')
       }
     },
     // 通过网点查面单
@@ -176,8 +179,8 @@ export default {
       }
       const res = await querySheetByAccountOrShopName(params)
       if (res.status) {
+        this.firstLoad = false
         if (res.list && res.list.length) {
-          this.firstLoad = false
           if (type === 'add') {
             const that = this
             that.sheetList = that.sheetList.concat(res.list)

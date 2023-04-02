@@ -6,15 +6,15 @@
       <view class="price-list">
         <view class="price-item">
           <text>面单费</text>
-          <text>￥{{ sheetAmount.payFee || 0 }}</text>
+          <text>￥{{ sheetAmount.payFee || '-' }}</text>
         </view>
         <view class="price-item">
           <text>手续费</text>
           <block class="sheetAmount">
             <!-- #ifdef MP-ALIPAY -->
-            <text class="underline">￥{{ sheetAmount.originalServiceFee || 0 }}</text>
+            <text class="underline">￥{{ sheetAmount.originalServiceFee || '-' }}</text>
             <!-- #endif -->
-            <text>￥{{ sheetAmount.serviceFee || 0 }}</text>
+            <text>￥{{ sheetAmount.serviceFee || '-' }}</text>
           </block>
         </view>
       </view>

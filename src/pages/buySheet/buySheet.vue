@@ -43,6 +43,7 @@
               type="number"
               placeholder="请输入手机号"
               placeholder-class="placeholderClass"
+              @focus="shopNotClick === true"
               @blur="checkPhone"
             />
           </view>
@@ -120,7 +121,7 @@
     <view class="sheet-footer">
       <view class="sheet-amount" @tap="checkPrice">
         应付金额：
-        <view class="amount-text">{{ sheetAmount.totalFee || '0' }}</view>
+        <view class="amount-text">{{ sheetAmount.totalFee || '-' }}</view>
         <view class="amount-icon" :class="{ open: pricePopupSwitch }"></view>
       </view>
       <view class="sheet-submit" @tap="onPay">立即充值</view>
@@ -188,7 +189,8 @@ import {
   querySheetByMobile,
   getAlipayWallet,
   createRechargeAppOrder,
-  toAppPay
+  toAppPay,
+  getPropertiesFromApollo
 } from '../../utils/service'
 // 配置信息
 const app = getApp()
@@ -210,7 +212,7 @@ export default {
       realMobile: '', // 已认证的手机号
       agreementChecked: false, // 协议状态
       pricePopupSwitch: false, // 金额详情弹窗开关状态
-      numList: [100, 500, 1000, 5000], // 充值单位
+      numList: [20, 500, 1000, 5000], // 充值单位
       numChecked: null, // 选中的充值单位
       numText: '', // 输入的充值单位
       sheetAmount: null, // 应付金额
@@ -220,8 +222,8 @@ export default {
       pageIndex: 1, // 当前页码
       pageSize: 50, // 每页数据量
       notMore: false, // 没有更多数据
-      sheetListByMobileFirstLoad: true, // 手机号查单是否首次加载
-      paySwitch: true // 支付防抖开关
+      paySwitch: true, // 支付防抖开关
+      shopNotClick: false // 店铺选项不可点击状态
     }
   },
   computed: {
@@ -237,6 +239,7 @@ export default {
   async onShow() {
     // 判断是否登录
     await this.needLogin()
+    this.getNumList()
   },
   onUnload() {
     this.clearPageData()
@@ -250,6 +253,22 @@ export default {
       'SET_PAY_PRICE_SITE',
       'SET_PAY_PRICE_MOBILE'
     ]),
+    getNumList() {
+      getPropertiesFromApollo({
+        apolloKey: 'xcxgateway.electronicRechargeQuantityOption'
+      }).then(res => {
+        if (res.status) {
+          const numList = []
+          const list = JSON.parse(res.result)
+          console.log(list, 'list')
+          for (let i = 0; i < list.length; i++) {
+            numList.push(list[i].value)
+            console.log('1')
+          }
+          this.numList = numList
+        }
+      })
+    },
     // 充值方式切换
     sheetTypeCheck(type) {
       // 查询方式切换时，清空重置数量及应付金额
@@ -376,6 +395,7 @@ export default {
     }, 300),
     // 手机号权限验证
     async checkPhone() {
+      this.shopNotClick = false
       this.realMobile = ''
       this.sheetListByMobile = []
       this.clearMobileChecked()
@@ -403,7 +423,9 @@ export default {
     },
     // 手机号验证通过
     phoneCheckSuccess() {
-      this.checkPhone()
+      this.realMobile = this.phone
+      this.searchSheetByMobile('start')
+      this.showSheetPopup()
     },
     // 手机号查面单 - 查询电子面单列表
     async searchSheetByMobile(type) {
@@ -458,6 +480,9 @@ export default {
     },
     // 手机号查面单 - 展示面单列表弹窗
     showSheetPopup() {
+      if (this.shopNotClick) {
+        return
+      }
       if (!this.realMobile) {
         uni.showToast({
           title: '请先填写手机号',
@@ -578,6 +603,22 @@ export default {
       if (!this.agreementChecked) {
         uni.showToast({
           title: '请确认购买协议',
+          icon: 'none',
+          mask: true
+        })
+        return
+      }
+      if (!this.siteCheckedAccount.siteCode && this.sheetType === 'account') {
+        uni.showToast({
+          title: '请选择合作网点',
+          icon: 'none',
+          mask: true
+        })
+        return
+      }
+      if (!this.realMobile && this.sheetType === 'mobile') {
+        uni.showToast({
+          title: '请选择合作网点',
           icon: 'none',
           mask: true
         })
