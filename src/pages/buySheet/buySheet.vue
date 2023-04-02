@@ -66,9 +66,7 @@
         <view
           class="type-value"
           :class="{ gray: sheetType === 'account' ? !payPriceSite.unitPrice : !payPriceMobile.unitPrice }"
-          >{{
-            (sheetType === 'account' ? payPriceSite.unitPrice : payPriceMobile.unitPrice) ||
-              '暂无单价（选择面单号自动带出）'
+          >{{ (sheetType === 'account' ? payPriceSite.unitPrice : payPriceMobile.unitPrice) || '暂无单价'
           }}{{ (sheetType === 'account' ? payPriceSite.unitPrice : payPriceMobile.unitPrice) ? '元' : '' }}</view
         >
       </view>
