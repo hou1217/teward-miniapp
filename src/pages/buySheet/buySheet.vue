@@ -624,7 +624,7 @@ export default {
       }
       if (!sheetChecked || !sheetChecked.eleNo) {
         uni.showToast({
-          title: '请选择要充值的店铺',
+          title: '请选择要充值的店铺/面单账号',
           icon: 'none',
           mask: true
         })
@@ -667,7 +667,7 @@ export default {
       }
       const orderRes = await createRechargeAppOrder(params)
       if (orderRes.status && orderRes.result && orderRes.result.tradeNo) {
-        const payRes = await toAppPay({ tradeNo: orderRes.result.tradeNo })
+        const payRes = await toAppPay({ tradeNo: orderRes.result.tradeNo, payType: 2 })
         if (payRes.status && payRes.result) {
           uni.requestPayment({
             provider: 'wxpay',
@@ -748,7 +748,7 @@ export default {
       }
       const orderRes = await createRechargeAppOrder(params)
       if (orderRes.status && orderRes.result && orderRes.result.tradeNo) {
-        const payRes = await toAppPay({ tradeNo: orderRes.result.tradeNo })
+        const payRes = await toAppPay({ tradeNo: orderRes.result.tradeNo, payType: 7 })
         if (payRes.status && payRes.result) {
           // #ifdef MP-ALIPAY
           my.tradePay({
