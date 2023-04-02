@@ -155,6 +155,7 @@ import ztoWxAuth from '../../components/zto-wx-auth/zto-wx-auth'
 import bottomSubmit from '@/components/bottomSubmit/bottomSubmit'
 import { showTip, icertificateNum, idCardValide } from '@/utils/util.js'
 import { newRealNameCust } from '@/utils/service'
+import { getPlatform } from '@/utils/compatible'
 // import { dto } from '@/utils/userDto.js'
 
 // const app = getApp()
@@ -167,6 +168,7 @@ export default {
   mixins: [commonMixin, imageRecognitionMixin],
   data() {
     return {
+      platfrom: getPlatform(),
       selectIndex: 0,
       tabs: ['个人', '公司/个人'],
       uploadData: {
@@ -190,7 +192,9 @@ export default {
           active: true
         }
       ],
-      options: null
+      options: null,
+      isPoto: false,
+      imageSrc: ''
     }
   },
   computed: {
@@ -232,9 +236,61 @@ export default {
       this.onChooseImage(this.imageKey)
     },
     onPoto() {
+      const that = this
+      // #ifdef MP-WEIXIN
       uni.navigateTo({
         url: `/pagesPackage/realNameAuth/openCamera?imageKey=${this.imageKey}`
       })
+      // #endif
+
+      // #ifdef MP-ALIPAY
+      uni.chooseImage({
+        // 限制上传图片张数
+        count: 1,
+        sizeType: ['compressed'],
+        sourceType: ['camera'],
+        // 成功之后的回调函数
+        success: res => {
+          console.log('-----onPoto0:', res)
+          let imgSize = 0
+          if (res && res.tempFiles && res.tempFiles[0]) {
+            imgSize = res.tempFiles[0].size
+          }
+          if (Number(imgSize) > Number(4194304)) {
+            uni.showToast({
+              title: '图片大小不能超过4M',
+              icon: 'none'
+            })
+            return
+          }
+
+          const imageSrc = res.tempFilePaths[0]
+          uni.navigateTo({
+            url: `${that.$urls.PIC_CUT}?imageSrc=${imageSrc}&imageKey=${that.imageKey}`,
+            success() {
+              that.isPoto = true
+            }
+          })
+          // 预览图片
+          // uni.previewImage({
+          //   urls: res.tempFilePaths,
+          //   longPressActions: {
+          //     itemList: ['发送给朋友', '保存图片', '收藏'],
+          //     success(data) {
+          //       console.log(`选中了第${data.tapIndex + 1}个按钮,第${data.index + 1}张图片`)
+          //     },
+          //     fail(err) {
+          //       console.log(err.errMsg)
+          //     }
+          //   }
+          // })
+          // that.upLoadImage(this.imageKey, imgUrl)
+        },
+        fail: err => {
+          console.log('-----onPoto1:', err)
+        }
+      })
+      // #endif
     },
     onChooseImage(key) {
       const that = this
@@ -245,7 +301,10 @@ export default {
         // 成功之后的回调函数
         success: res => {
           console.log('-----onChooseImage0:', res)
-          const imgSize = res.tempFiles[0].size
+          let imgSize = 0
+          if (res && res.tempFiles && res.tempFiles[0]) {
+            imgSize = res.tempFiles[0].size
+          }
           if (Number(imgSize) > Number(4194304)) {
             uni.showToast({
               title: '图片大小不能超过4M',
@@ -253,6 +312,7 @@ export default {
             })
             return
           }
+
           const imgUrl = res.tempFilePaths[0]
           that.upLoadImage(key, imgUrl)
         },

@@ -1,0 +1,241 @@
+@import "@/scss/themeVar.scss";
+
+.image-cutter {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 1000;
+}
+
+.toolbar {
+  position: fixed;
+  left: 0;
+  bottom: 0;
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  height: 80rpx;
+  padding: 30rpx 0;
+  z-index: 1;
+}
+
+.btn-cancel, .btn-submit {
+  width: 280rpx;
+  height: 80rpx;
+  line-height: 80rpx;
+  text-align: center;
+  font-size: 28rpx;
+  border-radius: 44rpx;
+}
+
+.btn-cancel {
+  color: $--color-primary;
+  background: $--color-white;
+}
+
+.btn-submit {
+  color: $--color-white;
+  background: $--color-primary;
+}
+
+.body {
+  position: absolute;
+  left: 0rpx;
+  right: 0rpx;
+  top: 0rpx;
+  bottom: 140rpx;
+  overflow: hidden;
+}
+
+.mask {
+  position: absolute;
+  left: 0rpx;
+  right: 0rpx;
+  top: 0rpx;
+  bottom: 0rpx;
+  background: $--color-black;
+  opacity: 0.4;
+}
+
+.plank {
+  position: absolute;
+  left: 0rpx;
+  right: 0rpx;
+  top: 0rpx;
+  bottom: 0rpx;
+}
+
+.image {
+  position: absolute;
+}
+
+.frame {
+  position: absolute;
+}
+
+.canvas {
+  position: absolute;
+  display: block;
+  left: 0;
+  top: 0;
+}
+
+.rect {
+  position: absolute;
+  left: -1px;
+  top: -1px;
+  width: 100%;
+  height: 100%;
+  border: 1px solid $--color-white;
+}
+
+.line-one {
+  position: absolute;
+  width: 100%;
+  height: 1px;
+  background: $--color-primary;
+  left: 0;
+  top: 33.3%;
+}
+
+.line-two {
+  position: absolute;
+  width: 100%;
+  height: 1px;
+  background: $--color-primary;
+  left: 0;
+  top: 66.7%;
+}
+
+.line-three {
+  position: absolute;
+  width: 1px;
+  height: 100%;
+  background: $--color-primary;
+  top: 0;
+  left: 33.3%;
+}
+
+.line-four {
+  position: absolute;
+  width: 1px;
+  height: 100%;
+  background: $--color-primary;
+  top: 0;
+  left: 66.7%;
+}
+
+.frame-left {
+  position: absolute;
+  height: 100%;
+  width: 8px;
+  left: -4px;
+  top: 0;
+}
+
+.frame-right {
+  position: absolute;
+  height: 100%;
+  width: 8px;
+  right: -4px;
+  top: 0;
+}
+
+.frame-top {
+  position: absolute;
+  width: 100%;
+  height: 8px;
+  top: -4px;
+  left: 0;
+}
+
+.frame-bottom {
+  position: absolute;
+  width: 100%;
+  height: 8px;
+  bottom: -4px;
+  left: 0;
+}
+
+.frame-top-center {
+  position: absolute;
+  width: 20px;
+  height: 4px;
+  left: 50%;
+  top: -5px;
+  margin-left: -10px;
+  background-color: $--color-primary;
+}
+
+.frame-left-top {
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  left: -5px;
+  top: -5px;
+  border-left: 3px solid $--color-primary;
+  border-top: 3px solid $--color-primary;
+}
+
+.frame-left-center {
+  position: absolute;
+  width: 4px;
+  height: 20px;
+  left: -5px;
+  top: 50%;
+  margin-top: -10px;
+  background-color: $--color-primary;
+}
+
+.frame-left-bottom {
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  left: -5px;
+  bottom: -5px;
+  border-left: 3px solid $--color-primary;
+  border-bottom: 3px solid $--color-primary;
+}
+
+.frame-right-top {
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  right: -5px;
+  top: -5px;
+  border-right: 3px solid $--color-primary;
+  border-top: 3px solid $--color-primary;
+}
+
+.frame-right-center {
+  position: absolute;
+  width: 4px;
+  height: 20px;
+  right: -5px;
+  top: 50%;
+  margin-top: -10px;
+  background-color: $--color-primary;
+}
+
+.frame-right-bottom {
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  right: -5px;
+  bottom: -5px;
+  border-right: 3px solid $--color-primary;
+  border-bottom: 3px solid $--color-primary;
+}
+
+.frame-bottom-center {
+  position: absolute;
+  width: 20px;
+  height: 4px;
+  left: 50%;
+  bottom: -5px;
+  margin-left: -10px;
+  background-color: $--color-primary;
+}

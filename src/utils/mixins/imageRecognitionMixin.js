@@ -58,17 +58,20 @@ export const imageRecognitionMixin = {
         uni.showLoading({
           title: '上传中'
         })
+        console.log('-----0--')
         let ext = ''
         const appid = ZFSPARAMS.SDAppid
         const idx = imgUrl.lastIndexOf('.')
         if (idx !== -1 && idx < imgUrl.length - 1) {
           ext = imgUrl.substring(idx + 1, imgUrl.length)
         }
-        if (ext !== 'jpeg' && ext !== 'jpg' && ext !== 'png') {
+        console.log('-----1--', ext)
+        if (ext !== 'jpeg' && ext !== 'jpg' && ext !== 'png' && ext !== 'image') {
           showTip('只支持上传jpeg/jpg/png图片')
           resolve(false)
           return
         }
+        console.log('-----2--')
         const filename = UUID() + picRandomName(32)
         const upload_token = token
         const nonce = CryptoJS.SHA1(new Date().getTime()).toString()
@@ -76,6 +79,7 @@ export const imageRecognitionMixin = {
         const signature = CryptoJS.SHA1([nonce, timestamp, upload_token].sort().join(''))
           .toString()
           .toUpperCase()
+        console.log('-----3--')
         const params = {
           ext,
           filename,
@@ -87,16 +91,23 @@ export const imageRecognitionMixin = {
           // uploadfile: imgUrl,
           appid
         }
+        console.log('-----4--')
         console.log('----uploadFile2:', params)
         const url = `${ZFSPARAMS.HostName}/UploadFile`
         const header = {
           'X-Token': getToken()
         }
+        // #ifdef MP-ALIPAY
+        header['Content-Type'] = 'application/x-www-form-urlencoded'
+        // #endif
+        // #ifndef MP-ALIPAY
+        header['Content-Type'] = 'multipart/form-data'
+        // #endif
         uni.uploadFile({
           url,
           filePath: imgUrl,
           header,
-          name: 'uploadfile',
+          name: 'file',
           fileType: 'image',
           formData: {
             ...params
