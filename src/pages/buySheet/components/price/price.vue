@@ -10,7 +10,7 @@
         </view>
         <view class="price-item">
           <text>手续费</text>
-          <block>
+          <block class="sheetAmount">
             <!-- #ifdef MP-ALIPAY -->
             <text class="underline">￥{{ sheetAmount.originalServiceFee || 0 }}</text>
             <!-- #endif -->
@@ -94,6 +94,11 @@ export default {
         border-bottom: 1px solid #eee;
       }
     }
+  }
+  .sheetAmount {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
   }
   .underline {
     text-decoration: line-through;

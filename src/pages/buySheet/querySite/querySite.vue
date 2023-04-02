@@ -8,7 +8,7 @@
           type="text"
           class="query-input"
           placeholder="请输入合作网点"
-          @blur="seachSite('start')"
+          @input="changeSiteName"
         />
       </view>
     </view>
@@ -44,7 +44,8 @@ export default {
       pageSize: 50, // 每页数据量
       siteName: '', // 关键字
       siteList: [],
-      notMore: false // 没有更多数据
+      notMore: false, // 没有更多数据
+      timeoutId: null
     }
   },
   computed: {
@@ -71,6 +72,12 @@ export default {
       } else {
         uni.navigateBack()
       }
+    },
+    changeSiteName(e) {
+      clearTimeout(this.timeoutId)
+      this.timeoutId = setTimeout(() => {
+        this.seachSite('start')
+      }, 0)
     },
     // 模糊查询合作网点
     async seachSite(type) {

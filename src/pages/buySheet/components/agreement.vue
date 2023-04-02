@@ -420,6 +420,7 @@ export default {
       border-radius: 8rpx;
       background: #0792f3;
       height: 80rpx;
+      line-height: 80rpx;
       font-size: 34rpx;
       font-weight: 400;
       color: rgba(255, 255, 255, 0.9);

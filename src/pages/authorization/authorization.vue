@@ -32,7 +32,7 @@
     </view>
 
     <view class="bottomPrompt" @tap.stop.prevent="onAgree">
-      <icon v-if="!agree" type="circle" size="15" />
+      <view v-if="!agree" class="circle"></view>
       <icon v-if="agree" type="success" size="15" color="#0659EE" />
       <text>我已经阅读并同意</text>
       <view class="blueColor" @tap.stop.prevent="openAgreement">《隐私政策协议》</view>
@@ -408,5 +408,12 @@ export default {
 
 .blueColor {
   color: #0659ee;
+}
+.circle {
+  width: 24rpx;
+  height: 24rpx;
+  box-sizing: border-box;
+  border-radius: 50%;
+  border: 2rpx solid #999;
 }
 </style>

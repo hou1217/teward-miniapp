@@ -26,7 +26,7 @@
         flex: 1;
         font-size: 28rpx;
         padding: 14rpx;
-        background: #f3f3f3;
+        background: transparent;
       }
     }
   }
@@ -46,9 +46,9 @@
       .result-item {
         padding: 35rpx 28rpx;
         font-size: 28rpx;
-        line-height: 42rpx;
+        line-height: 40rpx;
         color: #333;
-        border-bottom: 1px solid #eee;
+        border-bottom: 1rpx solid #ededed;
         &:last-child {
           border: 0;
         }

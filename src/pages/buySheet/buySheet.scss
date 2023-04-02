@@ -14,12 +14,12 @@ body {
       justify-content: left;
       padding: 30rpx;
       box-sizing: border-box;
-      border-bottom: 1px solid #E6E6E6;
+      border-bottom: 1rpx solid #ededed;
       color: #333;
       .type-title {
         width: 180rpx;
         font-size: 28rpx;
-        line-height: 52rpx;
+        line-height: 50rpx;
         font-weight: 500;
       }
       .type-list {
@@ -27,8 +27,8 @@ body {
         display: flex;
         .type-item {
           width: 168rpx;
-          height: 52rpx;
-          line-height: 52rpx;
+          height: 50rpx;
+          line-height: 50rpx;
           background: #F3F3F3;
           font-size: 26rpx;
           text-align: center;
@@ -45,6 +45,7 @@ body {
         line-height: 52rpx;
         font-size: 28rpx;
         color: #333;
+        text-align: left;
         // text-overflow: ellipsis;
         // overflow: hidden;
         // word-wrap: break-word;
@@ -177,7 +178,7 @@ body {
       }
     }
     .paytype-more {
-      border-top: 1px solid #E6E6E6;
+      border-top: 1rpx solid #ededed;
       height: 80rpx;
       line-height: 80rpx;
       text-align: center;
