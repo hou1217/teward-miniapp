@@ -11,4 +11,5 @@ export const INVITE_ORDER_DEATIL = `${PAGE_PACK}/orderDetail/orderDetail` // 我
 export const REALNAMEPAGE = `${PAGE_PACK}/realNamePage/index` // 身份证、营业执照实名
 export const BUYSHEET = `${BASE_URL}/buySheet/buySheet` // 充值记录
 export const CHARGERECORDS = `${PAGE_PACK}/center/page/buySheetHistory/index` // 充值记录
-export const CHARGEREDETAIL = `${PAGE_PACK}/payDetail/index` // 充值详情
+export const CHARGEREDETAIL = `${PAGE_PACK}/payDetail/index` //
+export const PIC_CUT = `${PAGE_PACK}/cutPic/index`

@@ -931,6 +931,12 @@
             "navigationBarTitleText": "充值详情",
             "enablePullDownRefresh": false
           }
+        },
+        {
+          "path": "cutPic/index",
+          "style": {
+						"navigationBarTitleText": "图片裁剪"
+          }
         }
       ]
     },

@@ -192,7 +192,9 @@ export default {
           active: true
         }
       ],
-      options: null
+      options: null,
+      isPoto: false,
+      imageSrc: ''
     }
   },
   computed: {
@@ -245,6 +247,7 @@ export default {
       uni.chooseImage({
         // 限制上传图片张数
         count: 1,
+        sizeType: ['compressed'],
         sourceType: ['camera'],
         // 成功之后的回调函数
         success: res => {
@@ -261,8 +264,27 @@ export default {
             return
           }
 
-          const imgUrl = res.tempFilePaths[0]
-          that.upLoadImage(this.imageKey, imgUrl)
+          const imageSrc = res.tempFilePaths[0]
+          uni.navigateTo({
+            url: `${that.$urls.PIC_CUT}?imageSrc=${imageSrc}&imageKey=${that.imageKey}`,
+            success() {
+              that.isPoto = true
+            }
+          })
+          // 预览图片
+          // uni.previewImage({
+          //   urls: res.tempFilePaths,
+          //   longPressActions: {
+          //     itemList: ['发送给朋友', '保存图片', '收藏'],
+          //     success(data) {
+          //       console.log(`选中了第${data.tapIndex + 1}个按钮,第${data.index + 1}张图片`)
+          //     },
+          //     fail(err) {
+          //       console.log(err.errMsg)
+          //     }
+          //   }
+          // })
+          // that.upLoadImage(this.imageKey, imgUrl)
         },
         fail: err => {
           console.log('-----onPoto1:', err)
