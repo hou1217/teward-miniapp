@@ -624,7 +624,7 @@ export default {
       }
       if (!sheetChecked || !sheetChecked.eleNo) {
         uni.showToast({
-          title: '请选择要充值的店铺',
+          title: '请选择要充值的店铺/面单账号',
           icon: 'none',
           mask: true
         })
