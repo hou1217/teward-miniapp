@@ -21,7 +21,7 @@
               >{{ `${item.shopName || ''}-${item.desc || ''}-${item.eleNo || ''}` }}
             </view>
             <view v-if="notMore" class="not-more">{{
-              sheetListByMobileFirstLoad ? '暂无匹配的面单账号' : '没有更多数据了'
+              !sheetList.length ? '暂无匹配的面单账号' : '没有更多数据了'
             }}</view>
           </view>
         </scroll-view>
@@ -83,10 +83,6 @@ export default {
     notMore: {
       type: Boolean,
       default: false
-    },
-    sheetListByMobileFirstLoad: {
-      type: Boolean,
-      default: true
     }
   },
   data() {

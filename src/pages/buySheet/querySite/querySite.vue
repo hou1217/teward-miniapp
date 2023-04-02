@@ -8,7 +8,8 @@
           type="text"
           class="query-input"
           placeholder="请输入合作网点"
-          @input="changeSiteName"
+          @input="changeSiteName('input')"
+          @change="changeSiteName"
         />
       </view>
     </view>
@@ -32,6 +33,7 @@
 <script>
 import { mapState, mapMutations } from 'vuex'
 import { querySitesByName } from '../../../utils/service'
+import { debounce } from '../../../utils/util'
 
 export default {
   components: {},
@@ -60,7 +62,7 @@ export default {
   methods: {
     ...mapMutations(['SET_SITE_CHECKED_ACCOUNT', 'SET_SHEET_CHECKED_ACCOUNT', 'SET_PAY_PRICE_SITE']),
     // 选中网点
-    checkSite(item) {
+    checkSite: debounce(function(item) {
       if (item.siteCode !== this.siteCheckedAccount.siteCode) {
         const pages = getCurrentPages()
         const prevPage = pages[pages.length - 2]
@@ -72,13 +74,22 @@ export default {
       } else {
         uni.navigateBack()
       }
-    },
-    changeSiteName(e) {
-      clearTimeout(this.timeoutId)
-      this.timeoutId = setTimeout(() => {
-        this.seachSite('start')
-      }, 0)
-    },
+    }, 200),
+    changeSiteName: debounce(function(type) {
+      if (type === 'input') {
+        if (this.siteName.length > 1) {
+          clearTimeout(this.timeoutId)
+          this.timeoutId = setTimeout(() => {
+            this.seachSite('start')
+          }, 0)
+        }
+      } else {
+        clearTimeout(this.timeoutId)
+        this.timeoutId = setTimeout(() => {
+          this.seachSite('start')
+        }, 0)
+      }
+    }, 300),
     // 模糊查询合作网点
     async seachSite(type) {
       if (type === 'start') {
