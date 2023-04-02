@@ -667,7 +667,7 @@ export default {
       }
       const orderRes = await createRechargeAppOrder(params)
       if (orderRes.status && orderRes.result && orderRes.result.tradeNo) {
-        const payRes = await toAppPay({ tradeNo: orderRes.result.tradeNo })
+        const payRes = await toAppPay({ tradeNo: orderRes.result.tradeNo, payType: 2 })
         if (payRes.status && payRes.result) {
           uni.requestPayment({
             provider: 'wxpay',
@@ -748,7 +748,7 @@ export default {
       }
       const orderRes = await createRechargeAppOrder(params)
       if (orderRes.status && orderRes.result && orderRes.result.tradeNo) {
-        const payRes = await toAppPay({ tradeNo: orderRes.result.tradeNo })
+        const payRes = await toAppPay({ tradeNo: orderRes.result.tradeNo, payType: 7 })
         if (payRes.status && payRes.result) {
           // #ifdef MP-ALIPAY
           my.tradePay({

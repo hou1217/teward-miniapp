@@ -251,7 +251,7 @@ export default {
         sourceType: ['camera'],
         // 成功之后的回调函数
         success: res => {
-          console.log('-----onPoto0:', res)
+          // console.log('-----onPoto0:', res)
           let imgSize = 0
           if (res && res.tempFiles && res.tempFiles[0]) {
             imgSize = res.tempFiles[0].size
@@ -271,23 +271,9 @@ export default {
               that.isPoto = true
             }
           })
-          // 预览图片
-          // uni.previewImage({
-          //   urls: res.tempFilePaths,
-          //   longPressActions: {
-          //     itemList: ['发送给朋友', '保存图片', '收藏'],
-          //     success(data) {
-          //       console.log(`选中了第${data.tapIndex + 1}个按钮,第${data.index + 1}张图片`)
-          //     },
-          //     fail(err) {
-          //       console.log(err.errMsg)
-          //     }
-          //   }
-          // })
-          // that.upLoadImage(this.imageKey, imgUrl)
         },
         fail: err => {
-          console.log('-----onPoto1:', err)
+          // console.log('-----onPoto1:', err)
         }
       })
       // #endif
@@ -300,7 +286,7 @@ export default {
         sourceType: ['album'],
         // 成功之后的回调函数
         success: res => {
-          console.log('-----onChooseImage0:', res)
+          // console.log('-----onChooseImage0:', res)
           let imgSize = 0
           if (res && res.tempFiles && res.tempFiles[0]) {
             imgSize = res.tempFiles[0].size
@@ -317,7 +303,7 @@ export default {
           that.upLoadImage(key, imgUrl)
         },
         fail: err => {
-          console.log('-----onChooseImage1:', err)
+          // console.log('-----onChooseImage1:', err)
         }
       })
     },

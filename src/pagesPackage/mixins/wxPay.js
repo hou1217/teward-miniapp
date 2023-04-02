@@ -1,3 +1,11 @@
+/*
+ * @Descripttion:
+ * @version:
+ * @Author: congsir
+ * @Date: 2023-03-29 19:34:02
+ * @LastEditors:
+ * @LastEditTime: 2023-04-02 17:37:51
+ */
 import { toAppPay } from '@/utils/service'
 
 export const wxPay = {
@@ -16,7 +24,7 @@ export const wxPay = {
       })
 
       return new Promise((resolve, reject) => {
-        toAppPay({ tradeNo })
+        toAppPay({ payType: 2, tradeNo })
           .then(async payRes => {
             if (payRes.status) {
               const paydes = await that.goPay(payRes)

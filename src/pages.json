@@ -935,7 +935,9 @@
         {
           "path": "cutPic/index",
           "style": {
-						"navigationBarTitleText": "图片裁剪"
+						"navigationBarTitleText": "图片裁剪",
+            "disableScroll": true,
+            "allowsBounceVertical": "NO"
           }
         }
       ]

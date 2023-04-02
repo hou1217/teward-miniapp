@@ -1,6 +1,7 @@
 import CryptoJS from 'crypto-js'
 import { getToken, getUploadTokenApi, ZFSPARAMS, parseQualification } from '@/utils/service.js'
 import { showTip, UUID, picRandomName } from '@/utils/util.js'
+import { async } from '../../../dist/dev/mp-weixin/common/vendor'
 
 export const imageRecognitionMixin = {
   data() {
@@ -54,24 +55,22 @@ export const imageRecognitionMixin = {
     },
     upLoadFile(token, imgUrl) {
       // const that = this
-      return new Promise((resolve, reject) => {
+      // eslint-disable-next-line
+      return new Promise(async resolve => {
         uni.showLoading({
           title: '上传中'
         })
-        console.log('-----0--')
         let ext = ''
         const appid = ZFSPARAMS.SDAppid
         const idx = imgUrl.lastIndexOf('.')
         if (idx !== -1 && idx < imgUrl.length - 1) {
           ext = imgUrl.substring(idx + 1, imgUrl.length)
         }
-        console.log('-----1--', ext)
         if (ext !== 'jpeg' && ext !== 'jpg' && ext !== 'png' && ext !== 'image') {
           showTip('只支持上传jpeg/jpg/png图片')
           resolve(false)
           return
         }
-        console.log('-----2--')
         const filename = UUID() + picRandomName(32)
         const upload_token = token
         const nonce = CryptoJS.SHA1(new Date().getTime()).toString()
@@ -79,7 +78,6 @@ export const imageRecognitionMixin = {
         const signature = CryptoJS.SHA1([nonce, timestamp, upload_token].sort().join(''))
           .toString()
           .toUpperCase()
-        console.log('-----3--')
         const params = {
           ext,
           filename,
@@ -91,29 +89,29 @@ export const imageRecognitionMixin = {
           // uploadfile: imgUrl,
           appid
         }
-        console.log('-----4--')
-        console.log('----uploadFile2:', params)
+        // console.log('----uploadFile2:', params)
         const url = `${ZFSPARAMS.HostName}/UploadFile`
+        const xToken = await getToken()
         const header = {
-          'X-Token': getToken()
+          'X-Token': xToken
         }
-        // #ifdef MP-ALIPAY
-        header['Content-Type'] = 'application/x-www-form-urlencoded'
-        // #endif
-        // #ifndef MP-ALIPAY
-        header['Content-Type'] = 'multipart/form-data'
-        // #endif
+        // // #ifdef MP-ALIPAY
+        // header['Content-Type'] = 'application/x-www-form-urlencoded'
+        // // #endif
+        // // #ifndef MP-ALIPAY
+        // header['Content-Type'] = 'multipart/form-data'
+        // // #endif
         uni.uploadFile({
           url,
           filePath: imgUrl,
           header,
-          name: 'file',
+          name: 'uploadfile',
           fileType: 'image',
           formData: {
             ...params
           },
           success(res) {
-            console.log('----uploadFile0:', res)
+            // console.log('----uploadFile0:', res)
             const { status, result } = JSON.parse(res.data)
             if (status) {
               resolve(result)

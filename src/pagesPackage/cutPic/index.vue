@@ -30,7 +30,7 @@ export default {
       console.log('----filePath:', filePath)
       const pages = getCurrentPages()
       const prevPage = pages[pages.length - 2]
-      prevPage.$vm.upLoadImage(this.imageKey, this.filePath)
+      prevPage.$vm.upLoadImage(this.imageKey, filePath)
       uni.navigateBack()
     }
   }
