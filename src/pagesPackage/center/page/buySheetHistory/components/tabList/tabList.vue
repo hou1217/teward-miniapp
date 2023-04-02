@@ -127,12 +127,12 @@ export default {
           selected: false
         },
         {
-          name: '待冲号',
+          name: '待充号',
           status: 2,
           selected: false
         },
         {
-          name: '已冲号',
+          name: '已充号',
           status: 3,
           selected: false
         },
