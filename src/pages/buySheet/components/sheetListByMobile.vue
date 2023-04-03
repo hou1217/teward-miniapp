@@ -1,6 +1,6 @@
 <template>
   <view>
-    <uni-popup ref="sheetPopup" type="bottom" :mask-click="true">
+    <uni-popup ref="sheetPopup" type="bottom" :mask-click="true" @touchmove.stop.prevent="clear">
       <view class="sheet-popup">
         <view class="sheet-popup-close" @tap="close"></view>
         <view class="sheet-popup-header">请选择要充值的面单号</view>
@@ -20,9 +20,7 @@
               @tap="checkSheet(item)"
               >{{ `${item.shopName || ''}-${item.desc || ''}-${item.eleNo || ''}` }}
             </view>
-            <view v-if="notMore" class="not-more">{{
-              !sheetList.length ? '暂无匹配的面单账号' : '没有更多数据了'
-            }}</view>
+            <view v-if="notMore" class="not-more">{{ !sheetList.length ? '暂无匹配的面单账号' : '没有更多了' }}</view>
           </view>
         </scroll-view>
       </view>
@@ -142,6 +140,10 @@ export default {
       this.$nextTick(function() {
         this.scrollTop = 0
       })
+    },
+    clear(e) {
+      // TODO nvue 取消冒泡
+      e.stopPropagation()
     }
   }
 }

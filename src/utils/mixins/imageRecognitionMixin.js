@@ -1,7 +1,6 @@
 import CryptoJS from 'crypto-js'
 import { getToken, getUploadTokenApi, ZFSPARAMS, parseQualification } from '@/utils/service.js'
 import { showTip, UUID, picRandomName } from '@/utils/util.js'
-import { async } from '../../../dist/dev/mp-weixin/common/vendor'
 
 export const imageRecognitionMixin = {
   data() {

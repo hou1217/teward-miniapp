@@ -920,7 +920,8 @@
             "navigationBarBackgroundColor": "#fff",
 						"navigationBarTextStyle": "black",
             "navigationBarTitleText": "充值记录",
-            "enablePullDownRefresh": false
+            "enablePullDownRefresh": false,
+            "allowsBounceVertical": "NO"
           }
         },
         {

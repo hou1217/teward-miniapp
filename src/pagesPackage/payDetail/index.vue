@@ -200,7 +200,7 @@ export default {
           }
           this.isPaying = false
         } catch (error) {
-          showToast('支付失败', '', 2000)
+          // showToast('支付失败', '', 2000)
           this.isPaying = false
         }
       }

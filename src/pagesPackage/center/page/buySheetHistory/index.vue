@@ -70,7 +70,6 @@
       @emptyclick="emptyclick"
     >
       <view v-if="Number(listData.length)" class="tab_list">
-        <!-- 内容布局 -->
         <view class="items_card">
           <block v-for="(item, index) in listData" :key="index">
             <charge-item
@@ -596,7 +595,7 @@ export default {
           this.isPaying = false
         } catch (error) {
           this.isPaying = false
-          showToast('支付失败', '', 2000)
+          // showToast('支付失败', '', 2000)
         }
       }
     }

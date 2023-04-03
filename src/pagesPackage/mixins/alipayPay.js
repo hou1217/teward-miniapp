@@ -20,7 +20,9 @@ export const alipayPay = {
               const checked = await this.walletCheck(walletRes)
               if (checked) {
                 resolve(true)
+                return
               }
+              reject()
               return
             }
             reject()
@@ -33,6 +35,7 @@ export const alipayPay = {
     // 验证支付宝钱包和代扣状态，并跳转
     walletCheck(walletRes) {
       let checked = true
+      console.log('----0---')
       // 未开通钱包 && 未开通代扣
       if (!walletRes.result.walletStatusOpened && !walletRes.result.withHoldStatusOpened) {
         checked = false
@@ -40,11 +43,13 @@ export const alipayPay = {
       }
       // 未开通钱包 &&  已开通代扣（非常规场景）
       if (!walletRes.result.walletStatusOpened && walletRes.result.withHoldStatusOpened) {
+        console.log('----1---')
         checked = false
         this.toSceneWallet(walletRes)
       }
       // 已开通钱包 && 未开通代扣
       if (walletRes.result.walletStatusOpened && !walletRes.result.withHoldStatusOpened) {
+        console.log('----2---')
         checked = false
         this.toPaySignCenter(walletRes)
       }
@@ -64,21 +69,34 @@ export const alipayPay = {
       my.paySignCenter({
         signStr: walletRes.result.withHoldSignUrl,
         success: res => {
-          console.log(res, '代扣签约成功回调')
-          const result = JSON.stringify(res)
+          console.log('----toPaySignCenter0:', res)
+          // const result = JSON.stringify(res)
           switch (result.resultStatus) {
             case '7000':
-              console.log('代扣开通成功')
+              uni.showToast({
+                title: '开通成功！',
+                icon: 'none',
+                mask: true
+              })
               break
             case '6001':
             case '6002':
             case '7002':
-              console.log('代扣开通失败')
+              uni.showToast({
+                title: '开通失败，请重试！',
+                icon: 'none',
+                mask: true
+              })
               break
           }
         },
         fail: err => {
-          console.log(err, '代扣签约失败回调')
+          console.log('----toPaySignCenter1:', err)
+          uni.showToast({
+            title: '开通失败，请重试！',
+            icon: 'none',
+            mask: true
+          })
         }
       })
     },

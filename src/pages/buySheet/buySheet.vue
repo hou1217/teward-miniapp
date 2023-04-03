@@ -838,7 +838,8 @@ export default {
       my.paySignCenter({
         signStr: walletRes.result.withHoldSignUrl,
         success: res => {
-          const result = JSON.stringify(res)
+          // console.log('----toPaySignCenter0:', res)
+          // const result = JSON.stringify(res)
           switch (result.resultStatus) {
             case '7000':
               uni.showToast({
@@ -859,6 +860,7 @@ export default {
           }
         },
         fail: err => {
+          // console.log('----toPaySignCenter1:', err)
           uni.showToast({
             title: '开通失败，请重试！',
             icon: 'none',

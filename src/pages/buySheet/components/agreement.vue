@@ -3,7 +3,13 @@
     <view class="agreement">
       <view class="agreement-header">
         <text>中通电子面单用户充值购买协议</text>
-        <text class="agreement-close-btn" @tap="close">确定</text>
+        <!-- <text class="agreement-close-btn">确定</text> -->
+        <image
+          class="agreement-close-btn"
+          src="https://fscdn.zto.com/fs41/M02/E4/72/CgRReWPthl-ALSTGAAABK0V0xqc245.png"
+          mode="aspectFit"
+          @tap="close"
+        />
         <!-- <image src="../images/cancel.png"></image> -->
       </view>
       <view class="agreement-content">
@@ -391,6 +397,8 @@ export default {
     padding: 26rpx 0;
     border-bottom: 2rpx solid rgba(0, 0, 0, 0.1);
     .agreement-close-btn {
+      width: 30rpx;
+      height: 30rpx;
       position: absolute;
       top: 26rpx;
       right: 34rpx;
