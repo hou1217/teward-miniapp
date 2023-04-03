@@ -358,6 +358,10 @@ export default {
       } = this.uploadData
       let qualType
       if (this.selectIndex === 0) {
+        if (!frontUrl) {
+          showTip('请上传身份证')
+          return
+        }
         if (!name) {
           showTip('姓名不能为空')
           return
@@ -387,6 +391,10 @@ export default {
         }
         qualType = 10
       } else if (this.selectIndex === 1) {
+        if (!certUrl) {
+          showTip('请上传营业执照')
+          return
+        }
         if (!certificateNum) {
           showTip('社会统一信用代码不能为空')
           return
@@ -438,14 +446,15 @@ export default {
             ...this.uploadData,
             submitTxt: '提交'
           }
-          showTip(res.message || '网络错误，请稍后重试')
+
+          uni.hideLoading()
+          showTip(res.message || '网络错误，请稍后重试', '', 2000)
         })
         .catch(err => {
-          showTip(err.message || '网络错误，请稍后重试')
-        })
-        .finally(() => {
           uni.hideLoading()
+          showTip(err.message || '网络错误，请稍后重试', '', 2000)
         })
+        .finally(() => {})
     }
   }
 }
