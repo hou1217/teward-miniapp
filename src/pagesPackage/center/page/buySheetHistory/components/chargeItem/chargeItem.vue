@@ -1,5 +1,5 @@
 <template>
-  <view class="record-item">
+  <view class="record-item" @tap="skanDetail">
     <view class="topView">
       <view class="topView-left">
         <view class="topView-left-name">{{ item.nameShow }}</view>
