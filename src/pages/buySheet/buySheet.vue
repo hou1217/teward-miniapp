@@ -270,10 +270,8 @@ export default {
         if (res.status) {
           const numList = []
           const list = JSON.parse(res.result)
-          console.log(list, 'list')
           for (let i = 0; i < list.length; i++) {
             numList.push(list[i].value)
-            console.log('1')
           }
           this.numList = numList
         }
@@ -333,6 +331,7 @@ export default {
         })
         return
       }
+      this.numText = ''
       this.numChecked = item
       this.getAmount()
     },
@@ -347,7 +346,7 @@ export default {
             icon: 'none',
             mask: true
           })
-          this.numText = ''
+          this.clearNumAndPrice()
           return
         }
         if (parseInt(this.numText) > payPrice.maxBuyCount) {
@@ -356,7 +355,7 @@ export default {
             icon: 'none',
             mask: true
           })
-          this.numText = ''
+          this.clearNumAndPrice()
           return
         }
         this.numChecked = parseInt(this.numText)
@@ -623,14 +622,6 @@ export default {
     // 立即充值
     onPay() {
       const sheetChecked = this.getSheetChecked()
-      if (!this.agreementChecked) {
-        uni.showToast({
-          title: '请确认购买协议',
-          icon: 'none',
-          mask: true
-        })
-        return
-      }
       if (!this.siteCheckedAccount.siteCode && this.sheetType === 'account') {
         uni.showToast({
           title: '请选择合作网点',
@@ -658,6 +649,14 @@ export default {
       if (!this.sheetAmount || !this.sheetAmount.qunantity) {
         uni.showToast({
           title: '请输入充值数量',
+          icon: 'none',
+          mask: true
+        })
+        return
+      }
+      if (!this.agreementChecked) {
+        uni.showToast({
+          title: '请确认购买协议',
           icon: 'none',
           mask: true
         })
