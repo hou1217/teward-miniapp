@@ -19,13 +19,16 @@
       @scrolltolower="searchSheetNext"
       @scroll="scroll"
     >
-      <view class="result-list">
+      <view v-if="Number(sheetList.length)" class="result-list">
         <view v-for="(item, index) in sheetList" :key="index" class="result-item" @tap="checkSheet(item)">{{
           `${item.shopName || ''}-${item.desc || ''}-${item.eleNo || ''}`
         }}</view>
         <view v-if="notMore && !firstLoad" class="not-more">{{
           sheetList.length ? '没有更多数据了' : '暂无匹配的面单账号'
         }}</view>
+      </view>
+      <view v-else class="result-list">
+        <zto-list-empty :bgColor="'#f3f3f3'" emptyText="暂无匹配的面单账号"></zto-list-empty>
       </view>
     </scroll-view>
     <!-- 手机号验证 -->
@@ -89,7 +92,7 @@ export default {
   },
   onLoad(options) {
     this.siteCode = options.siteCode || ''
-    this.getUserBindList('start')
+    // this.getUserBindList('start')
   },
   methods: {
     ...mapMutations(['SET_SHEET_CHECKED_ACCOUNT', 'SET_PAY_PRICE_SITE']),
