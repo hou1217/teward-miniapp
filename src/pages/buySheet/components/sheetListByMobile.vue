@@ -166,6 +166,7 @@ export default {
   .sheet-popup-header {
     line-height: 90rpx;
     font-size: 32rpx;
+    font-weight: 500;
     color: #333;
     text-align: center;
     border-bottom: 1px solid #eee;

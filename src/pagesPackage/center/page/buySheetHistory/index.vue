@@ -100,7 +100,7 @@ import { getPlatform } from '@/utils/compatible'
 import { pageRechargeRecordApi, cancelOrderApi, wxLogin, alipayLogin } from '@/utils/service'
 import MescrollUni from '@/uni_modules/mescroll-uni/components/mescroll-uni/mescroll-uni.vue'
 import { filterEmoji, filterSpace } from '@/utils/regExps'
-import { showToast } from '@/utils/util'
+import { showTip } from '@/utils/util'
 import { wxPay } from '@/pagesPackage/mixins/wxPay'
 import { alipayPay } from '@/pagesPackage/mixins/alipayPay'
 import tabList from './components/tabList/tabList.vue'
@@ -395,7 +395,9 @@ export default {
     cancelSearch() {
       this.isFocus = false
       this.search = ''
-      this.handleSearch()
+      if (this.search) {
+        this.handleSearch()
+      }
     },
     // 刷新搜索条件
     handleSearch() {
@@ -556,16 +558,16 @@ export default {
           orderNo
         })
         if (res.status) {
-          showToast('取消成功', '', 2000)
+          showTip('取消成功', '', 2000)
           // 刷新详情
           this.handleSearch()
         } else {
-          showToast(res.message || '网络异常，请稍后重试', '', 2000)
+          showTip(res.message || '网络异常，请稍后重试', '', 2000)
         }
         this.deleteItem = null
       } catch (err) {
         this.deleteItem = null
-        showToast(err.message || '网络异常，请稍后重试', '', 2000)
+        showTip(err.message || '网络异常，请稍后重试', '', 2000)
       }
     },
     // 立即支付
@@ -579,7 +581,7 @@ export default {
         if (result.flag) {
           this.handleSearch()
         } else {
-          showToast(result.message || '网络异常，请稍后重试', '', 2000)
+          showTip(result.message || '网络异常，请稍后重试', '', 2000)
         }
         this.isPaying = false
       } else if (this.platform === 'alipay') {
@@ -590,7 +592,7 @@ export default {
           if (result.flag) {
             this.handleSearch()
           } else {
-            showToast(result.message || '网络异常，请稍后重试', '', 2000)
+            showTip(result.message || '网络异常，请稍后重试', '', 2000)
           }
           this.isPaying = false
         } catch (error) {

@@ -118,6 +118,8 @@ export default {
     width: 100%;
     height: 150px;
     color: #ffffff;
+    font-size: 32rpx;
+    font-weight: 500;
     padding: 76rpx 30rpx 0;
     box-sizing: border-box;
     text-align: center;

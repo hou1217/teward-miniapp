@@ -426,7 +426,7 @@ export default {
     .agree-agreement-btn {
       width: 100%;
       border-radius: 8rpx;
-      background: #0792f3;
+      background: #006aff;
       height: 80rpx;
       line-height: 80rpx;
       font-size: 34rpx;

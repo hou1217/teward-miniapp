@@ -1,6 +1,5 @@
 import { SceneWallet } from 'ep-open-tool-mini'
 import { toAppPay, wxLogin, getAlipayWallet } from '@/utils/service'
-import { showToast } from '@/utils/util'
 
 export const alipayPay = {
   data() {
@@ -69,7 +68,7 @@ export const alipayPay = {
       my.paySignCenter({
         signStr: walletRes.result.withHoldSignUrl,
         success: res => {
-          console.log('----toPaySignCenter0:', res)
+          // console.log('----toPaySignCenter0:', res)
           // const result = JSON.stringify(res)
           switch (result.resultStatus) {
             case '7000':
@@ -91,7 +90,7 @@ export const alipayPay = {
           }
         },
         fail: err => {
-          console.log('----toPaySignCenter1:', err)
+          // console.log('----toPaySignCenter1:', err)
           uni.showToast({
             title: '开通失败，请重试！',
             icon: 'none',

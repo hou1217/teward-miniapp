@@ -15,7 +15,7 @@
 import orderInfo from './components/orderInfo.vue'
 import orderFooterSubmit from './components/orderFooterSubmit.vue'
 import { cancelOrderApi, electronicRechargeOrderDetailApi } from '@/utils/service'
-import { showToast } from '@/utils/util'
+import { showTip } from '@/utils/util'
 import { wxPay } from '@/pagesPackage/mixins/wxPay'
 import { alipayPay } from '@/pagesPackage/mixins/alipayPay'
 import { getPlatform } from '@/utils/compatible'
@@ -142,7 +142,7 @@ export default {
           }
         })
         .catch(err => {
-          showToast(err.message || '网络异常，请稍后重试', '', 2000)
+          showTip(err.message || '网络异常，请稍后重试', '', 2000)
         })
     },
     concelOrders() {
@@ -164,14 +164,14 @@ export default {
           orderNo: this.orderNo
         })
         if (res.status) {
-          showToast('取消成功', '', 2000)
+          showTip('取消成功', '', 2000)
           // 刷新详情
           this.detail()
         } else {
-          showToast(res.message || '网络异常，请稍后重试', '', 2000)
+          showTip(res.message || '网络异常，请稍后重试', '', 2000)
         }
       } catch (err) {
-        showToast(err.message || '网络异常，请稍后重试', '', 2000)
+        showTip(err.message || '网络异常，请稍后重试', '', 2000)
       }
     },
     async pay() {
@@ -185,7 +185,7 @@ export default {
         if (result.flag) {
           this.detail()
         } else {
-          showToast(result.message || '网络异常，请稍后重试', '', 2000)
+          showTip(result.message || '网络异常，请稍后重试', '', 2000)
         }
         this.isPaying = false
       } else if (this.platform === 'alipay') {
@@ -196,7 +196,7 @@ export default {
           if (result.flag) {
             this.detail()
           } else {
-            showToast(result.message || '网络异常，请稍后重试', '', 2000)
+            showTip(result.message || '网络异常，请稍后重试', '', 2000)
           }
           this.isPaying = false
         } catch (error) {
