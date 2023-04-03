@@ -92,7 +92,7 @@ export default {
   },
   onLoad(options) {
     this.siteCode = options.siteCode || ''
-    // this.getUserBindList('start')
+    this.getUserBindList('start')
   },
   methods: {
     ...mapMutations(['SET_SHEET_CHECKED_ACCOUNT', 'SET_PAY_PRICE_SITE']),

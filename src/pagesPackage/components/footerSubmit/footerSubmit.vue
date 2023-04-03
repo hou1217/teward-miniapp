@@ -1,17 +1,13 @@
 <template>
   <block>
-    <view class="send-footer-submit"
-          catchtouchmove="true">
+    <view class="send-footer-submit" catchtouchmove="true">
       <view class="submit-box">
-        <view class="left-container"
-              @click.stop="myOrders">
+        <view class="left-container" @click.stop="myOrders">
           <text>我的订单</text>
         </view>
-        <view class="right-container"
-              :class="submitDisable?'disabled':''"
-              @click.stop="orderFunc">
+        <view class="right-container" :class="submitDisable ? 'disabled' : ''" @click.stop="orderFunc">
           <text>立即下单</text>
-          <text v-if="!authVisible">&nbsp;{{''}}({{totalNum}})</text>
+          <text v-if="!authVisible">&nbsp;{{ '' }}({{ totalNum }})</text>
         </view>
       </view>
     </view>
@@ -20,6 +16,7 @@
 
 <script>
 import { isAllEmpty } from '@/utils/validateInfo'
+
 export default {
   name: 'sendFooterSubmit',
   props: {
@@ -38,21 +35,19 @@ export default {
     submitDisable: {
       type: Boolean,
       default: true
-    },
+    }
   },
   data() {
-    return {
-
-    }
+    return {}
   },
   computed: {
     totalNum() {
       const { receivers } = this
-      if (receivers.length < 1 || receivers.length === 1 && isAllEmpty(receivers[0])) {
+      if (receivers.length < 1 || (receivers.length === 1 && isAllEmpty(receivers[0]))) {
         return 0
       }
       return Number(receivers.length)
-    },
+    }
   },
 
   mounted() {
@@ -70,7 +65,7 @@ export default {
 </script>
 
 <style lang="scss" scoped>
-@import "@/scss/themeVar.scss";
+@import '@/scss/themeVar.scss';
 .send-footer-submit {
   width: 100%;
   height: $--send-footer-height;
@@ -82,7 +77,7 @@ export default {
   display: flex;
 
   &::before {
-    content: "";
+    content: '';
     position: absolute;
     left: 0;
     top: -1rpx;

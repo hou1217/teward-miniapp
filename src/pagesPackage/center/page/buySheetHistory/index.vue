@@ -192,7 +192,7 @@ export default {
   async onShow() {
     let second = 0
     if (this.platform === 'alipay') {
-      second = 1000
+      second = 200
       await this.needLoginAlipay()
     }
     setTimeout(() => {
