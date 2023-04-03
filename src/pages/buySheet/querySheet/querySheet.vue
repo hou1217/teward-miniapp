@@ -87,7 +87,8 @@ export default {
       pageIndex: 1, // 当前页码
       pageSize: 50, // 每页数据量
       notMore: false, // 没有更多数据
-      firstLoad: true // 页面首次加载（首次加载不展示 - 没有更多数据）
+      firstLoad: true, // 页面首次加载（首次加载不展示 - 没有更多数据）
+      checkSheetSwitch: true // 面单选择防抖开关
     }
   },
   onLoad(options) {
@@ -97,19 +98,25 @@ export default {
   methods: {
     ...mapMutations(['SET_SHEET_CHECKED_ACCOUNT', 'SET_PAY_PRICE_SITE']),
     checkSheet: debounce(async function(item) {
-      const params = {
-        mobile: item.mobilePhone,
-        siteCode: item.siteCode,
-        sheetAccount: item.eleNo
-      }
-      // 电子面单权限认证
-      const res = await electronicAccountAuth(params)
-      if (!res.status) {
-        this.sheetItem = item
-        this.$refs.mobilePopup.open()
-      } else {
-        // 触发获取报价
-        this.getPrice(item)
+      if (this.checkSheetSwitch) {
+        this.checkSheetSwitch = false
+        const params = {
+          mobile: item.mobilePhone,
+          siteCode: item.siteCode,
+          sheetAccount: item.eleNo
+        }
+        uni.showLoading()
+        // 电子面单权限认证
+        const res = await electronicAccountAuth(params)
+        if (!res.status) {
+          uni.hideLoading()
+          this.sheetItem = item
+          this.$refs.mobilePopup.open()
+          this.checkSheetSwitch = true
+        } else {
+          // 触发获取报价
+          this.getPrice(item)
+        }
       }
     }, 200),
     // 获取报价
@@ -125,11 +132,18 @@ export default {
           this.SET_SHEET_CHECKED_ACCOUNT(sheet)
           // 储存报价数据
           this.SET_PAY_PRICE_SITE(res.result)
+          const pages = getCurrentPages()
+          const prevPage = pages[pages.length - 2]
+          prevPage.$vm.clearNumAndPrice()
+          this.checkSheetSwitch = true
           uni.navigateBack()
         }
+        uni.hideLoading()
       } else {
         // 处理错误code弹窗（方法在mixins:priceHint）
         this.openDialog(res.statusCode, sheet)
+        uni.hideLoading()
+        this.checkSheetSwitch = true
       }
     },
     // 获取用户已绑定电子面单
