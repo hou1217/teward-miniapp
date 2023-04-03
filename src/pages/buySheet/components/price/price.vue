@@ -6,15 +6,17 @@
       <view class="price-list">
         <view class="price-item">
           <text>面单费</text>
-          <text>￥{{ sheetAmount.payFee || '-' }}</text>
+          <text>￥{{ sheetAmount.payFee === underfind ? '-' : sheetAmount.payFee }}</text>
         </view>
         <view class="price-item">
           <text>手续费</text>
           <view class="sheetAmount">
             <!-- #ifdef MP-ALIPAY -->
-            <text class="underline">￥{{ sheetAmount.originalServiceFee || '-' }}</text>
+            <text v-if="sheetAmount.originalServiceFee !== underfind" class="underline"
+              >￥{{ sheetAmount.originalServiceFee === underfind ? '-' : sheetAmount.originalServiceFee }}</text
+            >
             <!-- #endif -->
-            <text class="serviceFee">￥{{ sheetAmount.serviceFee || '-' }}</text>
+            <text class="serviceFee">￥{{ sheetAmount.serviceFee === underfind ? '-' : sheetAmount.serviceFee }}</text>
           </view>
         </view>
       </view>
