@@ -138,7 +138,8 @@ function invokeAsync(url, params) {
       url,
       ...params,
       success(res) {
-        if (res.data && res.data.statusCode === 'S208') {
+        console.log('------------------invokeAsync0:',res)
+        if (res.data && (res.data.statusCode === 'S208' || res.data.statusCode === 'S209')) {
           console.log(res.data,'208了------------------')
           uni.hideLoading()
           wxLogin()
@@ -172,6 +173,7 @@ function invokeAsync(url, params) {
         }
       },
       fail(err) {
+        console.log('------------------invokeAsync1:',err)
         reject(err)
       }
     }
