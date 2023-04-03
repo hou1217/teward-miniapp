@@ -43,11 +43,15 @@
               type="number"
               placeholder="请输入手机号"
               placeholder-class="placeholderClass"
-              @focus="shopNotClick === true"
+              @focus="shopNotClick = true"
               @blur="checkPhone"
             />
           </view>
-          <view class="sheet-type" :class="!realMobile ? 'disable' : ''" @tap="showSheetPopup">
+          <view
+            class="sheet-type"
+            :class="[{ disable: !realMobile }, { notclick: shopNotClick }]"
+            @tap="showSheetPopup"
+          >
             <view class="type-title">店铺名称</view>
             <view class="type-value arrow" :class="{ gray: !sheetCheckedByMobile.eleNo }">{{
               !realMobile
@@ -89,7 +93,14 @@
             >{{ item }}单
           </view>
           <view class="num-input-box">
-            <input v-model="numText" type="number" class="num-input" placeholder="请输入数量" @blur="changeNum" />
+            <input
+              v-model="numText"
+              type="number"
+              class="num-input"
+              placeholder="请输入数量"
+              @blur="changeNum"
+              @input="clearNotNum"
+            />
             <view class="num-unit">单</view>
           </view>
         </view>
@@ -146,6 +157,7 @@
       :sheetListByMobileFirstLoad="sheetListByMobileFirstLoad"
       @searchSheetNext="searchSheetNext"
       @checkPhone="checkPhone"
+      @clearNumAndPrice="clearNumAndPrice"
     ></sheet-list-by-mobile>
     <!-- 费用明细弹窗 -->
     <price
@@ -267,6 +279,13 @@ export default {
         }
       })
     },
+    clearNotNum(e) {
+      const numText = e.detail.value
+      console.log(numText.replace(/[^\d.-]/g, ''), '222')
+      this.$nextTick(() => {
+        this.numText = numText.replace(/[^0-9]/gi, '')
+      })
+    },
     // 充值方式切换
     sheetTypeCheck(type) {
       // 查询方式切换时，清空重置数量及应付金额
@@ -368,6 +387,12 @@ export default {
           this.sheetAmount = res.result
           this.sheetAmount.price = payPrice.unitPrice.toString()
           this.sheetAmount.qunantity = this.numChecked
+        } else {
+          uni.showToast({
+            title: res.message,
+            icon: 'none',
+            mask: true
+          })
         }
       }
     },
