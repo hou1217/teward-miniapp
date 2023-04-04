@@ -176,7 +176,6 @@ export default {
           this.pageTotal = 0
           this.notMore = true
         }
-        console.log(this.notMore, 'notMore')
       }
     },
     // 通过网点查面单

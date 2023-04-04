@@ -280,7 +280,6 @@ export default {
     },
     clearNotNum(e) {
       const numText = e.detail.value
-      console.log(numText.replace(/[^\d.-]/g, ''), '222')
       this.$nextTick(() => {
         this.numText = numText.replace(/[^0-9]/gi, '')
       })
@@ -703,7 +702,6 @@ export default {
             signType: payRes.result.signType,
             paySign: payRes.result.paySign,
             success(res) {
-              console.log('---0:', res)
               that.paySwitch = true
               uni.hideLoading()
               // 支付成功后清空页面数据
@@ -714,7 +712,6 @@ export default {
               that.toBuySheetHistory()
             },
             fail(err) {
-              console.log('--1:', err)
               that.paySwitch = true
               uni.hideLoading()
               setTimeout(() => {
@@ -867,8 +864,6 @@ export default {
       my.paySignCenter({
         signStr: walletRes.result.withHoldSignUrl,
         success: res => {
-          // console.log('----toPaySignCenter0:', res)
-          // const result = JSON.stringify(res)
           switch (result.resultStatus) {
             case '7000':
               uni.showToast({
@@ -888,8 +883,7 @@ export default {
               break
           }
         },
-        fail: err => {
-          // console.log('----toPaySignCenter1:', err)
+        fail: () => {
           uni.showToast({
             title: '开通失败，请重试！',
             icon: 'none',

@@ -70,7 +70,6 @@ export default {
     // 打开弹框
     open() {
       this.$refs.pricePopup.open()
-      console.log('----newVal:', this.sheetAmount)
     },
     // 关闭弹框
     close() {

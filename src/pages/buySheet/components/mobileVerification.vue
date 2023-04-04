@@ -12,7 +12,7 @@
         <view class="code-box">
           <input v-model="smsCode" type="text" class="code-text" placeholder="请输入短信验证码" />
           <view v-if="smsSwtich" class="code-btn" @tap="getSmsCode">获取短信验证码</view>
-          <view v-else class="code-btn gray">{{ smsNum }}</view>
+          <view v-else class="code-btn gray">{{ smsNum }}秒</view>
         </view>
       </view>
       <view class="btn-box">
