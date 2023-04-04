@@ -21,7 +21,7 @@
             }}</view>
           </view>
           <view class="sheet-type" :class="!siteCheckedAccount.siteCode ? 'disable' : ''" @tap="toQuerySheet">
-            <view class="type-title">店铺名称</view>
+            <view class="type-title">面单账号</view>
             <view class="type-value arrow" :class="{ gray: !sheetCheckedAccount.eleNo }">{{
               !siteCheckedAccount.siteCode
                 ? '请先选择合作网点'
@@ -30,7 +30,7 @@
                     sheetCheckedAccount.shopName ? '-' : ''
                   }${sheetCheckedAccount.desc || ''}${sheetCheckedAccount.desc ? '-' : ''}${sheetCheckedAccount.eleNo ||
                     ''}`
-                : '请选择店铺名称'
+                : '请选择面单账号'
             }}</view>
           </view>
         </view>

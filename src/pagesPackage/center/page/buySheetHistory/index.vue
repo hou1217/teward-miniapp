@@ -277,6 +277,10 @@ export default {
       // console.log('----params:', params)
       pageRechargeRecordApi(params)
         .then(res => {
+          if (!res.status && res.statusCode === 300) {
+            showTip('网络错误，请刷新重试', '', 2000)
+            return
+          }
           let content = this.listData
           if (this.pageNum === 1) {
             content = []
@@ -366,6 +370,7 @@ export default {
           }, 500)
         })
         .catch(err => {
+          console.log('-------er:', err)
           if (err && (err.statusCode === '300' || err.statusCode === 300)) {
             showTip('网络错误，请刷新重试', '', 2000)
           }
