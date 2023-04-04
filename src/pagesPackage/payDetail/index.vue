@@ -14,7 +14,7 @@
 <script>
 import orderInfo from './components/orderInfo.vue'
 import orderFooterSubmit from './components/orderFooterSubmit.vue'
-import { cancelOrderApi, electronicRechargeOrderDetailApi } from '@/utils/service'
+import { cancelTradeOrderApi, electronicRechargeOrderDetailApi } from '@/utils/service'
 import { showTip } from '@/utils/util'
 import { wxPay } from '@/pagesPackage/mixins/wxPay'
 import { alipayPay } from '@/pagesPackage/mixins/alipayPay'
@@ -160,7 +160,7 @@ export default {
     },
     async concelDeOrder() {
       try {
-        const res = await cancelOrderApi({
+        const res = await cancelTradeOrderApi({
           orderNo: this.orderNo
         })
         if (res.status) {

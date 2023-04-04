@@ -41,6 +41,7 @@ export default {
   position: fixed;
   left: 20rpx;
   bottom: calc(148rpx + env(safe-area-inset-bottom));
+  z-index: 999;
   .login-hint-title {
     margin-left: 40rpx;
   }

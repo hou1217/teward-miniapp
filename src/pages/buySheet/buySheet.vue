@@ -189,6 +189,7 @@ import loginHint from './components/loginHint'
 import agreement from './components/agreement'
 import sheetListByMobile from './components/sheetListByMobile'
 import mobileVerification from './components/mobileVerification'
+import { showTip } from '@/utils/util'
 import {
   wxGetUserInfo,
   wxLogin,
@@ -702,25 +703,23 @@ export default {
             signType: payRes.result.signType,
             paySign: payRes.result.paySign,
             success(res) {
+              console.log('---0:', res)
               that.paySwitch = true
               uni.hideLoading()
               // 支付成功后清空页面数据
               that.clearPageData()
-              uni.showToast({
-                title: `支付成功`,
-                icon: 'none',
-                mask: true
-              })
+              setTimeout(() => {
+                showTip('支付成功', '', 2000)
+              }, 1000)
               that.toBuySheetHistory()
             },
-            fail() {
+            fail(err) {
+              console.log('--1:', err)
               that.paySwitch = true
               uni.hideLoading()
-              uni.showToast({
-                title: `支付失败，请重试`,
-                icon: 'none',
-                mask: true
-              })
+              setTimeout(() => {
+                showTip('支付失败，请重试', '', 2000)
+              }, 1000)
               that.toBuySheetHistory()
             }
           })
@@ -799,11 +798,7 @@ export default {
                 // 支付成功后清空页面数据
                 that.clearPageData()
               } else {
-                uni.showToast({
-                  title: `支付失败，请重试`,
-                  icon: 'none',
-                  mask: true
-                })
+                showTip('支付失败，请重试', '', 2000)
               }
               that.toBuySheetHistory()
             },

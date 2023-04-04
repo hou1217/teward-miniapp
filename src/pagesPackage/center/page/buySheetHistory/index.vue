@@ -97,7 +97,7 @@
 <script>
 import dayjs from 'dayjs'
 import { getPlatform } from '@/utils/compatible'
-import { pageRechargeRecordApi, cancelOrderApi, wxLogin, alipayLogin } from '@/utils/service'
+import { pageRechargeRecordApi, cancelTradeOrderApi, wxLogin, alipayLogin } from '@/utils/service'
 import MescrollUni from '@/uni_modules/mescroll-uni/components/mescroll-uni/mescroll-uni.vue'
 import { filterEmoji, filterSpace } from '@/utils/regExps'
 import { showTip } from '@/utils/util'
@@ -554,7 +554,7 @@ export default {
     async concelDeOrder() {
       const { orderNo } = this.deleteItem
       try {
-        const res = await cancelOrderApi({
+        const res = await cancelTradeOrderApi({
           orderNo
         })
         if (res.status) {

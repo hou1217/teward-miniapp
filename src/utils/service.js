@@ -1755,6 +1755,12 @@ export const cancelOrderApi = params => {
   // return invokeAuthenticate(`http://yapi.dev.ztosys.com/mock/2334/cancelMiniOrder`, {
   return invokeAuthenticate(`${baseUrl}/cancelMiniOrder`, { data: params }, '1')
 }
+
+export const cancelTradeOrderApi = params => {
+  // return invokeAuthenticate(`http://yapi.dev.ztosys.com/mock/2334/cancelMiniOrder`, {
+  return invokeAuthenticate(`${baseUrl}/cancelTradeOrder`, { data: params }, '1')
+}
+
 // 查收寄模块 订单查询
 
 export const getBills = params => {
