@@ -366,6 +366,9 @@ export default {
           }, 500)
         })
         .catch(err => {
+          if (err && (err.statusCode === '300' || err.statusCode === 300)) {
+            showTip('网络错误，请刷新重试', '', 2000)
+          }
           this.mescroll.endByPage(0, 0)
         })
     },
