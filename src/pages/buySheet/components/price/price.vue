@@ -6,17 +6,42 @@
       <view class="price-list">
         <view class="price-item">
           <text>面单费</text>
-          <text>￥{{ sheetAmount.payFee === underfind ? '-' : sheetAmount.payFee }}</text>
+          <text
+            >￥{{
+              !sheetAmount ||
+              sheetAmount.payFee === underfind ||
+              sheetAmount.payFee === null ||
+              sheetAmount.payFee === ''
+                ? '-'
+                : sheetAmount.payFee
+            }}</text
+          >
         </view>
         <view class="price-item">
           <text>手续费</text>
           <view class="sheetAmount">
             <!-- #ifdef MP-ALIPAY -->
-            <text v-if="sheetAmount.originalServiceFee !== underfind" class="underline"
-              >￥{{ sheetAmount.originalServiceFee === underfind ? '-' : sheetAmount.originalServiceFee }}</text
+            <text class="underline"
+              >￥{{
+                !sheetAmount ||
+                sheetAmount.originalServiceFee === underfind ||
+                sheetAmount.originalServiceFee === null ||
+                sheetAmount.originalServiceFee === ''
+                  ? '-'
+                  : sheetAmount.originalServiceFee
+              }}</text
             >
             <!-- #endif -->
-            <text class="serviceFee">￥{{ sheetAmount.serviceFee === underfind ? '-' : sheetAmount.serviceFee }}</text>
+            <text class="serviceFee"
+              >￥{{
+                !sheetAmount ||
+                sheetAmount.serviceFee === underfind ||
+                heetAmount.serviceFee === null ||
+                heetAmount.serviceFee === ''
+                  ? '-'
+                  : sheetAmount.serviceFee
+              }}</text
+            >
           </view>
         </view>
       </view>
@@ -45,6 +70,7 @@ export default {
     // 打开弹框
     open() {
       this.$refs.pricePopup.open()
+      console.log('----newVal:', this.sheetAmount)
     },
     // 关闭弹框
     close() {
