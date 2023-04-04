@@ -107,6 +107,7 @@ export default {
     line-height: 90rpx;
     font-size: 32rpx;
     color: #333;
+    font-weight: 500;
     text-align: center;
   }
   .price-list {

@@ -755,8 +755,9 @@ export default {
           // 支付
           that.alipayApi()
         } else {
-          that.paySwitch = true
           uni.hideLoading()
+          showTip(walletRes.message || '支付失败，请重试', '', 2000)
+          that.paySwitch = true
         }
       })
     },
