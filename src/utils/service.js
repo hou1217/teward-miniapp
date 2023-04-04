@@ -138,7 +138,6 @@ function invokeAsync(url, params) {
       url,
       ...params,
       success(res) {
-        console.log('------------------invokeAsync0:',res)
         if (res.data && (res.data.statusCode === 'S208' || res.data.statusCode === 'S209')) {
           console.log(res.data,'208了------------------')
           uni.hideLoading()
@@ -173,16 +172,12 @@ function invokeAsync(url, params) {
         }
       },
       fail(err) {
-        console.log('------------------invokeAsync1:',err)
+        // #ifdef MP-ALIPAY
         if (err.data && (err.data.statusCode === 'S208' || err.data.statusCode === 'S209')) {
+          console.log('------------------invokeAsync1:',err)
           uni.hideLoading()
           wxLogin()
-            // #ifdef MP-WEIXIN
-            .then(resWxLogin => miniappLogin(resWxLogin))
-            // #endif
-            // #ifdef MP-ALIPAY
             .then(resAlLogin => alipayLogin(resAlLogin))
-            // #endif
             .then(async resMiniLogin => {
               if (!resMiniLogin) {
                 uni.showModal({
@@ -200,9 +195,10 @@ function invokeAsync(url, params) {
                 })
                 return false
               }
-              reject(err)
+              resolve(err.data)
             })
         }
+        // #endif
         reject(err)
       }
     }
