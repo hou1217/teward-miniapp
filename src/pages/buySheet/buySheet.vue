@@ -706,11 +706,21 @@ export default {
               uni.hideLoading()
               // 支付成功后清空页面数据
               that.clearPageData()
+              uni.showToast({
+                title: `支付成功`,
+                icon: 'none',
+                mask: true
+              })
               that.toBuySheetHistory()
             },
-            fail(err) {
+            fail() {
               that.paySwitch = true
               uni.hideLoading()
+              uni.showToast({
+                title: `支付失败，请重试`,
+                icon: 'none',
+                mask: true
+              })
               that.toBuySheetHistory()
             }
           })
