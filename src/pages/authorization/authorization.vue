@@ -245,6 +245,8 @@ export default {
             icon: 'none'
           })
         }
+      } else {
+        uni.hideLoading()
       }
     },
 
