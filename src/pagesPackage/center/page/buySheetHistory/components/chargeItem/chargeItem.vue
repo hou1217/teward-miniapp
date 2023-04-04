@@ -11,7 +11,7 @@
       </view>
     </view>
     <view class="bottomView">
-      <view class="detail" @tap="skanDetail"><text>查看详情</text></view>
+      <view class="detail" @tap.stop="skanDetail"><text>查看详情</text></view>
       <view v-if="item.status === 1" class="concel" @tap="concelOrder"><text>取消订单</text></view>
       <view v-if="item.showPay && item.status === 1" class="pay" @tap="pay"><text>立即支付</text></view>
     </view>
