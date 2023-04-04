@@ -98,9 +98,13 @@ export default {
     },
     // 联系网点
     contactSite() {
-      uni.makePhoneCall({
-        phoneNumber: this.siteManagerMobile
-      })
+      if (this.siteManagerMobile) {
+        uni.makePhoneCall({
+          phoneNumber: this.siteManagerMobile
+        })
+      } else {
+        this.cancel()
+      }
     },
     // 提醒网点
     async reminderSite() {
