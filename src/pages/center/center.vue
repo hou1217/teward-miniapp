@@ -64,14 +64,14 @@
       </view>
     </view>
     <view class="tools-view" :class="tipsShow ? '' : 'noReal'">
-      <view v-for="(outerItem, outerIndex) in menuList" :key="outerItem.outerIndex" class="advancedTools">
+      <view v-for="outerItem in menuList" :key="outerItem.outerIndex" class="advancedTools">
         <!-- 工具栏标题：常用工具&更多服务 -->
 
         <view class="title">{{ outerItem.title }}</view>
         <!-- 菜单 -->
         <view class="sub-menu">
           <view
-            v-for="(innerItem, innerIndex) in outerItem.subMenu"
+            v-for="innerItem in outerItem.subMenu"
             :key="innerItem.innerIndex"
             class="sub-menu-item"
             :data-url="innerItem.url"
@@ -308,24 +308,17 @@ export default {
           console.warn('查询用户基础资料失败', err)
         })
 
-      if (app.globalData.tabbarIndex != 3) {
-        app.mtj.trackEvent('tabbar_mine')
-      }
-
       app.globalData.tabbarIndex = 3
     },
 
     /**
      * 页面跳转
      */
-    onNavigate: function(e) {
+    onNavigate(e) {
       if (this.isLoading) {
         return
       }
       this.isLoading = true
-      //百度统计埋点
-      let eventId = e.currentTarget.dataset.eventid
-      app.mtj.trackEvent(eventId)
       const url = e.currentTarget.dataset.url
       if (!url || !this.handleUserAuth()) {
         setTimeout(() => {
@@ -382,7 +375,7 @@ export default {
       }
       this.isLoading = false
       uni.navigateTo({
-        url: '../userInfo/userInfo'
+        url: '/my/userInfo/userInfo'
       })
       // if (!uni.getStorageSync('shareUserInfo')) {
       // 	uni.navigateTo({
@@ -398,7 +391,7 @@ export default {
       // 	// 		});
       // 	// 		uni.setStorageSync('shareUserInfo', res.userInfo)
       // 	// 		uni.navigateTo({
-      // 	// 			url: '../userInfo/userInfo'
+      // 	// 			url: '/my/userInfo/userInfo'
       // 	// 		});
       // 	// 	},
       // 	// 	fail: (res) => {
@@ -407,7 +400,7 @@ export default {
       // 	// })
       // } else {
       // 	uni.navigateTo({
-      // 		url: '../userInfo/userInfo'
+      // 		url: '/my/userInfo/userInfo'
       // 	});
       // }
     },
@@ -517,11 +510,9 @@ export default {
      * 完善 身份信息
      */
     immediateConsum() {
-      //百度统计埋点
-      app.mtj.trackEvent('done_personal_data')
       if (this.isRealName) {
         uni.navigateTo({
-          url: '/pages/userInfo/userInfo'
+          url: '/my/userInfo/userInfo'
         })
       } else {
         this.toRealName()

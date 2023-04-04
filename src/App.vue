@@ -1,49 +1,27 @@
 <script>
-import { loadUnicodeChr, loadAnsicodeChr, loadRegionData, loadSystemInfo } from 'utils/service';
-import { dto } from 'utils/userDto';
-import store from './store/store.js';
+import { loadUnicodeChr, loadAnsicodeChr, loadRegionData, loadSystemInfo } from 'utils/service'
+import { dto } from 'utils/userDto'
+import store from './store/store.js'
 import { formatName } from './utils/menu'
-const { zcat } = require("./utils/zcat.uni.min.js")
-console.log('store----', store);
-// #ifdef h5
-const mtjwxsdk = mtjwxsdk || [];
-(function () {
-  var hm = document.createElement('script');
-  hm.src = 'https://hm.baidu.com/hm.js?60027f1bfc';
-  var s = document.getElementsByTagName('script')[0];
-  s.parentNode.insertBefore(hm, s);
-})();
-// #endif
-// #ifdef MP
-const mtjwxsdk = require('./utils/mtj-wx-sdk.js');
-// #endif
 
-const monitor = require('./utils/tingyun-mp-agent.js');
+const { zcat } = require('./utils/zcat.uni.min.js')
 
-monitor.config({
-  beacon: 'https://beacon-mp.tingyun.com',
-  key: 'OFOtOIrS9Vc',
-  id: 'f17vMnSb540',
-  sampleRate: 1
-});
 export default {
   data() {
-    return {};
+    return {}
   },
-  onShow: function () {
-    console.log('============================onLaunch onShow')
+  onLaunch(obj) {
+    this.$zcat.trackEvent('冷启动')
+    this.globalData.update()
+    this.globalData.query = obj.query
+    this.globalData.scene = obj.scene // 订单信息转指令所需要code
+    loadUnicodeChr(1)
+    loadAnsicodeChr(1) // 加载省-市-区基础数据
+    loadRegionData() // 判断是否支持蓝牙
+    loadSystemInfo(this)
   },
-  onLaunch: function (obj) {
-    this.globalData.update();
-    this.globalData.query = obj.query;
-    this.globalData.scene = obj.scene; // 订单信息转指令所需要code
-    console.log('onLaunch')
-    loadUnicodeChr(1);
-    loadAnsicodeChr(1); // 加载省-市-区基础数据
-
-    loadRegionData(); // 判断是否支持蓝牙
-
-    loadSystemInfo(this);
+  onShow() {
+    this.$zcat.trackEvent('热启动')
   },
   globalData: {
     /**
@@ -149,29 +127,29 @@ export default {
     /**
      * 每次新增或修改电子面单，状态改为 true，调用查询接口
      */
-    eFaceTamp: false,
+    // eFaceTamp: false,
 
     /**
      * 授权跳转页面标识（协议客户之前的版本使用）
      */
-    bindTag: false,
+    // bindTag: false,
 
     unicodeChrData: '',
     ansicodeChrData: '',
     eFaceTamp: false,
 
-    //每次新增或修改电子面单,状态改为true,调用查询接口
+    // 每次新增或修改电子面单,状态改为true,调用查询接口
     bindTag: false,
 
-    //授权跳转页面标识
+    // 授权跳转页面标识
     startPrinting: false,
 
-    //触发打印
+    // 触发打印
     lastInterval: 0,
 
     tabbarIndex: 0,
 
-    //打印列表
+    // 打印列表
     orderList: [],
 
     store,
@@ -179,21 +157,21 @@ export default {
 
     // 检查是否有新版本
     update() {
-      const updateManager = uni.getUpdateManager();
-      updateManager.onUpdateReady(function () {
+      const updateManager = uni.getUpdateManager()
+      updateManager.onUpdateReady(function() {
         uni.showModal({
           title: '更新提示',
           content: '新版本已经准备好，是否重启应用？',
           cancelColor: '#333333',
           confirmColor: '#3B95FA',
-          success: function (res) {
+          success(res) {
             if (res.confirm) {
               // 新的版本已经下载好，调用 applyUpdate 应用新版本并重启
-              updateManager.applyUpdate();
+              updateManager.applyUpdate()
             }
           }
-        });
-      });
+        })
+      })
     },
 
     /**
@@ -205,7 +183,7 @@ export default {
      * @param {Promise} promise
      */
     putPreloadData(key, promise) {
-      this.pagePreLoad.set(key, promise);
+      this.pagePreLoad.set(key, promise)
     },
 
     /**
@@ -215,23 +193,23 @@ export default {
      * @param {String} key
      */
     getPreloadData(key) {
-      let temp = this.pagePreLoad.get(key);
-      this.pagePreLoad.delete(key);
-      return temp;
+      const temp = this.pagePreLoad.get(key)
+      this.pagePreLoad.delete(key)
+      return temp
     },
     zcatTrack(tag1, tag2, tag3) {
-      let pages = getCurrentPages()
-      let currentPage = pages[pages.length - 1]
-      let fullName = formatName(currentPage.route)
+      const pages = getCurrentPages()
+      const currentPage = pages[pages.length - 1]
+      const fullName = formatName(currentPage.route)
       console.log('currentPage:fullName', fullName)
       zcat.trackEvent(fullName, tag1, tag2, tag3)
     }
   }
-};
+}
 </script>
 <style lang="scss">
-@import "scss/send.scss";
-@import "scss/z-zto.scss";
+@import 'scss/send.scss';
+@import 'scss/z-zto.scss';
 page {
   background: #f3f3f3;
 }
@@ -332,70 +310,70 @@ switch:disabled {
   border: none;
 }
 
-button[type="primary"] {
+button[type='primary'] {
   color: #fff;
   background-color: #0659ee;
 }
 
-button[type="_primary"] {
+button[type='_primary'] {
   color: #fff;
   background-color: #ff9515;
 }
 
-button[type="__primary"] {
+button[type='__primary'] {
   color: #0659ee;
   border: 1px solid #0659ee;
   background-color: #fff;
 }
 
-button[type="primary"]::after,
-button[type="_primary"]::after,
-button[type="__primary"]::after {
+button[type='primary']::after,
+button[type='_primary']::after,
+button[type='__primary']::after {
   border: none;
 }
 
-button[type="default"] {
+button[type='default'] {
   color: #fff;
   background-color: #ccc;
 }
 
-button[type="_default"] {
+button[type='_default'] {
   color: #fff;
   background-color: #bfbfbf;
 }
 
-button[type="__default"] {
+button[type='__default'] {
   color: #999;
   background-color: #fff;
 }
 
-.button-hover[type="__default"] {
+.button-hover[type='__default'] {
   color: rgba(153, 153, 153, 0.88);
   background-color: rgba(255, 255, 255, 0.99);
 }
 
-.button-hover[type="primary"] {
+.button-hover[type='primary'] {
   color: rgba(255, 255, 255, 0.88);
   background-color: rgba(15, 146, 244, 0.99);
 }
 
-.button-hover[type="_primary"] {
+.button-hover[type='_primary'] {
   color: rgba(255, 255, 255, 0.88);
   background-color: rgba(255, 149, 21, 0.99);
 }
 
-.button-hover[type="__primary"] {
+.button-hover[type='__primary'] {
   color: rgba(15, 146, 244, 0.88);
   border: 1px solid rgba(15, 146, 244, 0.88);
   background-color: rgba(255, 255, 255, 0.99);
 }
 
-.button-hover[type="default"] {
+.button-hover[type='default'] {
   color: rgba(255, 255, 255, 0.88);
   background-color: rgba(204, 204, 204, 0.99);
 }
 
-.button-hover[type="_default"] {
+.button-hover[type='_default'] {
   color: rgba(255, 255, 255, 0.88);
   background-color: rgba(191, 191, 191, 0.99);
 }
@@ -453,7 +431,7 @@ button.open_type {
 
 .right-arrow {
   display: inline-block;
-  content: "";
+  content: '';
   height: 16rpx;
   width: 16rpx;
   border-width: 1px 1px 0 0;
@@ -487,7 +465,7 @@ button.open_type {
 
 .copy-img::before {
   position: absolute;
-  content: "";
+  content: '';
   top: 0;
   left: 0;
   width: 17rpx;
@@ -498,7 +476,7 @@ button.open_type {
 
 .copy-img::after {
   position: absolute;
-  content: "";
+  content: '';
   top: 6rpx;
   left: 6rpx;
   width: 16rpx;

@@ -1,20 +1,8 @@
 <template>
-  <view v-if="showPopup"
-        class="uni-popup"
-        @touchmove.stop.prevent="clear"
-        :style="{zIndex:zIndex}">
-    <uni-transition :mode-class="['fade']"
-                    :styles="maskClass"
-                    :duration="duration"
-                    :show="showTrans"
-                    @click="onTap" />
-    <uni-transition :mode-class="ani"
-                    :styles="transClass"
-                    :duration="duration"
-                    :show="showTrans"
-                    @click="onTap">
-      <view class="uni-popup__wrapper-box"
-            @click.stop="clear">
+  <view v-if="showPopup" class="uni-popup" :style="{ zIndex: zIndex }" @touchmove.stop.prevent="clear">
+    <uni-transition :mode-class="['fade']" :styles="maskClass" :duration="duration" :show="showTrans" @click="onTap" />
+    <uni-transition :mode-class="ani" :styles="transClass" :duration="duration" :show="showTrans" @click="onTap">
+      <view class="uni-popup__wrapper-box" @click.stop="clear">
         <slot />
       </view>
     </uni-transition>
@@ -34,7 +22,8 @@
  * @property {Boolean} maskClick = [ture|false] 蒙版点击是否关闭弹窗
  * @event {Function} change 打开关闭弹窗触发，e={show: false}
  */
-import uniTransition from '@/components/uni-transition/uni-transition';
+import uniTransition from '@/components/uni-transition/uni-transition'
+
 export default {
   name: 'uniPopup',
   components: {
@@ -60,6 +49,11 @@ export default {
     zIndex: {
       type: String,
       default: '105'
+    },
+    // 是否将关闭事件上报
+    returnClose: {
+      type: Boolean,
+      default: false
     }
   },
   data() {
@@ -86,7 +80,7 @@ export default {
   },
   watch: {
     type: {
-      handler: function (newVal) {
+      handler(newVal) {
         switch (this.type) {
           case 'top':
             this.ani = ['slide-top']
@@ -165,6 +159,9 @@ export default {
     onTap() {
       if (!this.maskClick) return
       this.close()
+      if (this.returnClose) {
+        this.$emit('close')
+      }
     }
   }
 }

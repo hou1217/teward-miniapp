@@ -2,35 +2,31 @@
   <view class="sendBack">
     <!-- 顶部导航栏 -->
     <view class="sendBackNav">
-      <view :class="'navItem ' + (navSelected === item.type && 'navItemSelected')"
-            :data-type="item.type"
-            @tap="handleNav"
-            v-for="(item, index) in navData"
-            :key="index">
+      <view
+        v-for="(item, index) in navData"
+        :key="index"
+        :class="'navItem ' + (navSelected === item.type && 'navItemSelected')"
+        :data-type="item.type"
+        @tap="handleNav"
+      >
         {{ item.name }}
       </view>
     </view>
 
     <!-- 发起退回 UI -->
-    <view class="back-container"
-          v-if="navSelected === 1">
+    <view v-if="navSelected === 1" class="back-container">
       <!-- 运单号输入、扫描 -->
-      <orderBill :inputValue="billCode"
-                 @handleScanBillCode="onHandleScanBillCode" />
+      <orderBill :inputValue="billCode" @handleScanBillCode="onHandleScanBillCode" />
 
       <!-- 返回类型选择 -->
       <view class="back-select-type">
         <view>退回类型</view>
-        <view class="select-item"
-              @tap="onSendBackNet">
-          <radio :checked="backNetSelect"
-                 color="#0659EE" />
+        <view class="select-item" @tap="onSendBackNet">
+          <radio :checked="backNetSelect" color="#0659EE" />
           退回寄件网点
         </view>
-        <view class="select-item"
-              @tap="onSendBackSender">
-          <radio :checked="backSenderSelect"
-                 color="#0659EE" />
+        <view class="select-item" @tap="onSendBackSender">
+          <radio :checked="backSenderSelect" color="#0659EE" />
           退回寄件人
         </view>
       </view>
@@ -40,53 +36,51 @@
         <view class="mark-tip">备注</view>
         <!-- 输入框 + 实时显示输入的字数 -->
         <view class="input-container">
-          <textarea class="mark-input"
-                    :maxlength="200"
-                    :value="markInputValue"
-                    :auto-height="true"
-                    @input="onMarkInputChange"></textarea>
+          <textarea
+            class="mark-input"
+            :maxlength="200"
+            :value="markInputValue"
+            :auto-height="true"
+            @input="onMarkInputChange"
+          ></textarea>
           <view class="number-tip">{{ currentInput }}/{{ maxInput }}</view>
         </view>
       </view>
 
       <!-- 提交按钮 -->
-      <button class="submit-button"
-              type="primary"
-              :disabled="submitDisabled"
-              @tap="onSubmit">提交</button>
+      <button class="submit-button" type="primary" :disabled="submitDisabled" @tap="onSubmit">提交</button>
     </view>
 
     <!-- 退回记录UI -->
-    <view v-if="navSelected === 2"
-          class="record-list-container">
-      <searchTime id="searchTime"
-                  normal="请输入运单号"
-                  :searchJump="false"
-                  :shopVisible="false"
-                  :showRelated="false"
-                  :search="true"
-                  :time="true"
-                  @timeRange="timeRangeEvent"
-                  @searchValue="searchEvent"
-                  @cancelSearch="onCancelSearch"></searchTime>
+    <view v-if="navSelected === 2" class="record-list-container">
+      <searchTime
+        id="searchTime"
+        normal="请输入运单号"
+        :searchJump="false"
+        :shopVisible="false"
+        :showRelated="false"
+        :search="true"
+        :time="true"
+        @timeRange="timeRangeEvent"
+        @searchValue="searchEvent"
+        @cancelSearch="onCancelSearch"
+      ></searchTime>
       <!-- 退回记录为空 -->
-      <empty v-if="!recordList || recordList.length === 0"
-             :is-empty="false"
-             textTop="亲，您的退回记录为空"></empty>
+      <empty v-if="!recordList || recordList.length === 0" :is-empty="false" textTop="亲，您的退回记录为空"></empty>
       <!-- 退回记录不为空 -->
       <view v-else>
-        <view class="record-item"
-              v-for="(item, index) in recordList"
-              :key="index">
-          <backInfo :item="item"
-                    :code="item.billCode"
-                    :backTypeDesc="item.interceptorsType == 1 ? '退回寄件网点' : '退回寄件人'"
-                    :mark="item.remark"
-                    :beginTime="item.gmtCreate"
-                    :status="item.interceptorsStatus"
-                    :cancelInterceptors="item.cancelInterceptors"
-                    @checkExpressInfo="onCheckExpressInfo"
-                    @cancleBack="onCancleBack"></backInfo>
+        <view v-for="(item, index) in recordList" :key="index" class="record-item">
+          <backInfo
+            :item="item"
+            :code="item.billCode"
+            :backTypeDesc="item.interceptorsType == 1 ? '退回寄件网点' : '退回寄件人'"
+            :mark="item.remark"
+            :beginTime="item.gmtCreate"
+            :status="item.interceptorsStatus"
+            :cancelInterceptors="item.cancelInterceptors"
+            @checkExpressInfo="onCheckExpressInfo"
+            @cancleBack="onCancleBack"
+          ></backInfo>
         </view>
         <view class="data-loading">
           {{ loading ? '加载中...' : hasNextPage ? '上拉加载更多数据' : '没有更多数据了' }}
@@ -97,13 +91,14 @@
 </template>
 
 <script>
-import orderBill from '@/pages/components/billCode/index';
-import searchTime from '../../pages/components/searchTime/searchTime';
-import empty from '../../pages/components/empty/empty';
-import backInfo from '../../pages/components/backInfo/index';
-import { checkBillCode, addInterceptors, queryInterceptors, cancelInterceptors } from '../../utils/service';
-import { yearMonthDay } from '../../utils/util';
-import regeneratorRuntime from '../../libs/regenerator';
+import orderBill from '@/pages/components/billCode/index'
+import searchTime from '../../pages/components/searchTime/searchTime'
+import empty from '../../pages/components/empty/empty'
+import backInfo from '../../pages/components/backInfo/index'
+import { checkBillCode, addInterceptors, queryInterceptors, cancelInterceptors } from '../../utils/service'
+import { yearMonthDay } from '../../utils/util'
+import regeneratorRuntime from '../../libs/regenerator'
+
 export default {
   components: {
     orderBill,
@@ -146,7 +141,7 @@ export default {
       recordList: [],
       // 退件记录
       searchBillCode: '',
-      //检索运单号
+      // 检索运单号
       pageNum: 1,
       // 当前页码
       pageSize: 10,
@@ -159,36 +154,36 @@ export default {
       // 是否还有更多数据
       // === 数据加载状态
       loading: false // 是否加载中
-    };
+    }
   },
   onPullDownRefresh(e) {
     // 如果不是退回记录，则不能刷新
     if (this.navSelected != 2) {
-      uni.stopPullDownRefresh();
-      return;
+      uni.stopPullDownRefresh()
+      return
     }
 
-    console.log('onPullDownRefresh', e);
-    this.refreshRequest();
+    console.log('onPullDownRefresh', e)
+    this.refreshRequest()
   },
   // 触发上拉加载
   onReachBottom(e) {
     // 如果不是退回记录，则不能上拉
     if (this.navSelected != 2) {
-      return;
+      return
     } // 是否有更多数据
 
     if (!this.hasNextPage) {
-      return;
+      return
     }
 
-    console.log('onReachBottom', e);
-    const startTime = this.startTime;
-    const endTime = this.endTime;
-    const billCode = this.billCode;
-    const pageNum = this.pageNum + 1;
+    console.log('onReachBottom', e)
+    const startTime = this.startTime
+    const endTime = this.endTime
+    const billCode = this.billCode
+    const pageNum = this.pageNum + 1
 
-    this._queryInterceptors(startTime, endTime, billCode, pageNum, false);
+    this._queryInterceptors(startTime, endTime, billCode, pageNum, false)
   },
   methods: {
     /**
@@ -196,286 +191,282 @@ export default {
      */
     refreshRequest() {
       // 年-月-日
-      const startDate = !this.startTime ? yearMonthDay(new Date()) : this.startTime;
-      const endDate = !this.endTime ? startDate : this.endTime;
-      console.log('startDate: ', startDate);
+      const startDate = !this.startTime ? yearMonthDay(new Date()) : this.startTime
+      const endDate = !this.endTime ? startDate : this.endTime
+      console.log('startDate: ', startDate)
 
-      this._queryInterceptors(startDate, endDate, this.searchBillCode, 1, true);
+      this._queryInterceptors(startDate, endDate, this.searchBillCode, 1, true)
     },
 
     // 加载退件记录
     async _queryInterceptors(startTime, endTime, billCode, pageNum, isRefresh) {
       // 防止多次请求
       if (this.loading) {
-        uni.stopPullDownRefresh();
-        return;
+        uni.stopPullDownRefresh()
+        return
       }
 
       this.setData({
         loading: true
-      }); // 如果是上拉加载并且没有更多数据了
+      }) // 如果是上拉加载并且没有更多数据了
 
       if (!isRefresh && !this.hasMore) {
-        return;
+        return
       }
 
       uni.showLoading({
         title: '加载中...',
         mask: true
-      });
-      const that = this;
+      })
+      const that = this
 
       try {
         // 查询退件记录
-        const pageSize = this.pageSize;
+        const pageSize = this.pageSize
         const response = await queryInterceptors({
-          startTime: startTime,
-          endTime: endTime,
+          startTime,
+          endTime,
           searchBillCode: billCode,
-          pageNum: pageNum,
-          pageSize: pageSize
-        });
-        console.log('queryInterceptors', response);
-        uni.hideLoading();
-        const status = response.status;
+          pageNum,
+          pageSize
+        })
+        console.log('queryInterceptors', response)
+        uni.hideLoading()
+        const status = response.status
 
         if (!(status === true)) {
           // 失败
-          const message = response.message;
+          const message = response.message
           uni.showToast({
             title: message,
             icon: 'none'
-          });
-          return;
+          })
+          return
         } // 列表
 
-        const interceptorsRecord = response.result.list; // 是否存在下一页数据
+        const interceptorsRecord = response.result.list // 是否存在下一页数据
 
-        const hasNextPage = response.result.hasNextPage;
-        console.log('列表', interceptorsRecord);
-        console.log('是否存在下一页数据', hasNextPage);
+        const hasNextPage = response.result.hasNextPage
+        console.log('列表', interceptorsRecord)
+        console.log('是否存在下一页数据', hasNextPage)
 
         if (isRefresh === true) {
           // 下拉刷新处理
           this.setData({
             recordList: interceptorsRecord,
-            startTime: startTime,
-            endTime: endTime,
-            pageNum: pageNum,
+            startTime,
+            endTime,
+            pageNum,
             loading: false,
-            hasNextPage: hasNextPage,
+            hasNextPage,
             searchBillCode: billCode
-          });
+          })
         } else {
           // 数组增加
-          const nowList = this.recordList.concat(interceptorsRecord);
+          const nowList = this.recordList.concat(interceptorsRecord)
           this.setData({
             recordList: nowList,
-            startTime: startTime,
-            endTime: endTime,
-            pageNum: pageNum,
+            startTime,
+            endTime,
+            pageNum,
             searchBillCode: billCode,
             loading: false,
-            hasNextPage: hasNextPage
-          });
+            hasNextPage
+          })
         }
       } catch (error) {
-        console.log('onPullDownRefresh', error);
+        console.log('onPullDownRefresh', error)
         uni.showToast({
           title: '出错了',
           icon: 'none'
-        });
+        })
       } finally {
         that.setData({
           loading: false
-        });
+        })
 
         if (isRefresh) {
           // 停止下拉刷新
-          uni.stopPullDownRefresh();
+          uni.stopPullDownRefresh()
         }
       }
     },
 
     // 更改运单号
     async onHandleScanBillCode(billCode) {
-      getApp().mtj.trackEvent('back_bill_scan'); // 输入或者扫描运单号发生变化
-
-      const code = billCode.detail;
+      const code = billCode.detail
 
       if (!code || !code.length) {
-        return;
+        return
       } // 调用订单号校验接口
 
-      let valid = false;
+      let valid = false
 
       try {
-        let response = await checkBillCode({
+        const response = await checkBillCode({
           billCode: code
-        });
-        console.log('调用订单号校验接口成功', response); // 状态
+        })
+        console.log('调用订单号校验接口成功', response) // 状态
 
-        const status = response.status;
+        const status = response.status
 
         if (status === true) {
           // 成功
-          valid = true;
+          valid = true
         } else {
           // 失败
-          const message = response.message;
+          const message = response.message
           uni.showToast({
             title: message,
             icon: 'none',
             duration: 3000
-          });
+          })
         }
       } catch (error) {
-        console.log('onHandleScanBillCode', error);
+        console.log('onHandleScanBillCode', error)
         uni.showToast({
           title: '出错了',
           icon: 'none'
-        });
+        })
       } // 刷新UI
 
       this.setData({
         billCode: code,
         submitDisabled: !valid
-      });
+      })
     },
 
     // 导航栏改变
     handleNav(e) {
-      const type = e.currentTarget.dataset.type;
+      const type = e.currentTarget.dataset.type
       this.setData({
         navSelected: type
-      }); // 检索条件重置
+      }) // 检索条件重置
 
       this.setData({
         searchBillCode: '',
         startTime: null,
         endTime: null
-      }); // 如果不是退回记录
+      }) // 如果不是退回记录
 
       if (this.navSelected != 2) {
-        return;
+        return
       }
 
-      this.refreshRequest();
+      this.refreshRequest()
     },
 
     // 退回网点
     onSendBackNet(e) {
-      const inputValue = '此件请退回至寄件网点';
+      const inputValue = '此件请退回至寄件网点'
       this.setData({
         backNetSelect: true,
         backSenderSelect: false,
         markInputValue: inputValue,
         currentInput: inputValue.length
-      });
+      })
     },
 
     // 退回寄件人
     onSendBackSender(e) {
-      const inputValue = '此件请退回至寄件人';
+      const inputValue = '此件请退回至寄件人'
       this.setData({
         backNetSelect: false,
         backSenderSelect: true,
         markInputValue: inputValue,
         currentInput: inputValue.length
-      });
+      })
     },
 
     // 备注输入框输入改变
     onMarkInputChange(e) {
-      const value = e.detail.value;
+      const value = e.detail.value
       this.setData({
         currentInput: value.length
-      });
+      })
     },
 
     // 提交
     async onSubmit(e) {
-      getApp().mtj.trackEvent('back_submit'); // 订单号
+      const billCode = this.billCode // 退回类型
 
-      const billCode = this.billCode; // 退回类型
+      const interceptorsType = this.backNetSelect ? 1 : 2 // 备注
 
-      const interceptorsType = this.backNetSelect ? 1 : 2; // 备注
-
-      const markInputValue = this.markInputValue;
+      const markInputValue = this.markInputValue
       uni.showLoading({
         title: '处理中...',
         mask: true
-      });
+      })
 
       try {
-        let response = await addInterceptors({
-          billCode: billCode,
-          interceptorsType: interceptorsType,
+        const response = await addInterceptors({
+          billCode,
+          interceptorsType,
           remark: markInputValue
-        });
-        console.log('调用订单号校验接口成功', response);
-        uni.hideLoading(); // 状态
+        })
+        console.log('调用订单号校验接口成功', response)
+        uni.hideLoading() // 状态
 
-        const status = response.status;
+        const status = response.status
 
         if (status === true) {
           uni.showToast({
             title: '提交成功',
             icon: 'success'
-          }); // 切到“退回记录”
+          }) // 切到“退回记录”
 
           this.setData({
             navSelected: 2,
             billCode: '',
             submitDisabled: true
-          }); // 刷新请求
+          }) // 刷新请求
 
-          this.refreshRequest();
+          this.refreshRequest()
         } else {
           // 失败
-          const message = response.message;
+          const message = response.message
           uni.showToast({
             title: message,
             icon: 'none'
-          });
+          })
         }
       } catch (error) {
-        console.log('onSubmit', error);
+        console.log('onSubmit', error)
         uni.showToast({
           title: '出错了',
           icon: 'none'
-        });
+        })
       }
     },
 
     // 检索日期发生变化
     timeRangeEvent(e) {
-      console.log(e); // 下单时间：开始日期、结束日期
+      console.log(e) // 下单时间：开始日期、结束日期
 
-      const beforeDate = e.detail.beforeDate;
-      const afterDate = e.detail.afterDate;
+      const beforeDate = e.detail.beforeDate
+      const afterDate = e.detail.afterDate
 
-      this._queryInterceptors(beforeDate, afterDate, this.billCode, 1, true);
+      this._queryInterceptors(beforeDate, afterDate, this.billCode, 1, true)
     },
 
     // 检索
-    async searchEvent(e) {
-      console.log(e); // 检索值
+    searchEvent(e) {
+      console.log(e) // 检索值
 
-      const billCode = e.detail;
+      const billCode = e.detail
 
       if (!billCode || billCode.length == 0) {
-        return;
+        return
       }
 
       uni.showLoading({
         title: '加载中...',
         mask: true
-      });
-      const startTime = this.startTime;
-      const endTime = this.endTime;
+      })
+      const startTime = this.startTime
+      const endTime = this.endTime
 
-      this._queryInterceptors(startTime, endTime, billCode, 1, true);
+      this._queryInterceptors(startTime, endTime, billCode, 1, true)
     },
 
     // 取消拦截
@@ -483,52 +474,53 @@ export default {
       cancelInterceptors({
         billCode: e
       })
-        .then((res) => {
+        .then(res => {
           if (res.status) {
-            this.refreshRequest();
+            this.refreshRequest()
           } else {
             uni.showToast({
               title: res.message,
               icon: 'none',
               mask: true
-            });
+            })
           }
         })
-        .catch((err) => {
-          console.error(err);
-        });
+        .catch(err => {
+          console.error(err)
+        })
     },
 
     // 取消检索
     onCancelSearch(e) {
-      const startTime = this.startTime;
-      const endTime = this.endTime;
-      const billCode = '';
+      const startTime = this.startTime
+      const endTime = this.endTime
+      const billCode = ''
 
-      this._queryInterceptors(startTime, endTime, billCode, 1, true);
+      this._queryInterceptors(startTime, endTime, billCode, 1, true)
     },
 
     // 查看物流
     onCheckExpressInfo(e) {
-      console.log(e);
-      const item = e.detail.item;
+      console.log(e)
+      const item = e.detail.item
 
       if (!item.billCode || item.billCode.length == 0) {
-        console.log('运单号不存在');
-        return;
+        console.log('运单号不存在')
+        return
       } // 进入订单轨迹页面
 
       uni.navigateTo({
-        url: '/pagesPackage/orderWay/index?billCode=' + item.billCode + '&expressNo=ZTO&phone=' + (item.sendMobile || item.recMobile)
+        url: `/pagesPackage/orderWay/index?billCode=${item.billCode}&expressNo=ZTO&phone=${item.sendMobile ||
+          item.recMobile}`
         // url: '/pages/orderWay/index?billCode=' + code
-      });
+      })
     },
 
-    //取消拦截
+    // 取消拦截
     onCancleBack(e) {
-      console.log(e);
-      const billCode = e.detail.code;
-      const that = this;
+      console.log(e)
+      const billCode = e.detail.code
+      const that = this
       uni.showModal({
         title: '温馨提示',
         content: '您正在发起 取消拦截',
@@ -536,16 +528,16 @@ export default {
         confirmText: '确定',
         cancelColor: '#333333',
         confirmColor: '#0659EE',
-        success: function (res) {
+        success(res) {
           if (res.confirm) {
-            that.cancelInterceptors(billCode);
+            that.cancelInterceptors(billCode)
           } else if (res.cancel) {
           }
         }
-      });
+      })
     }
   }
-};
+}
 </script>
 <style lang="scss" scoped>
 /* pages/sendBack/index.wxss */

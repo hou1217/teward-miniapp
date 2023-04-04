@@ -2119,7 +2119,7 @@ export default {
       this.dataInitialization();
       this.selectNoPrintOrderList(); //提交成功落地页
 
-      const url = `/pages/submitResult/index?navigationTitle=提交给供货商&title=订单已提交到供货商&successNum=${successCount}&failNum=${failCount + agentOrderCount}`;
+      const url = `/my/submitResult/index?navigationTitle=提交给供货商&title=订单已提交到供货商&successNum=${successCount}&failNum=${failCount + agentOrderCount}`;
       uni.navigateTo({
         url: agentOrderCount > 0 ? url + '&errorMessage=已提交给供货商的订单不可再次提交给供货商' : url
       });
@@ -2141,7 +2141,6 @@ export default {
 
     // 提交给快递员打印
     submitCourierPrint: function (e) {
-      app.mtj.trackEvent('submit_to_courier');
       const index = parseInt(e.currentTarget.dataset.ind);
       const plate = []
       if (index || index === 0) {
@@ -2485,7 +2484,6 @@ export default {
         // console.warn('获取面单', e);
       }
 
-      // app.mtj.trackEvent('print_directly');
       // const index = parseInt(e.currentTarget.dataset.ind);
       // // const item = this.lists[index];
       // this.selectIndex = index
@@ -2500,7 +2498,6 @@ export default {
 
     // 打开偏好设置弹窗（打印设置事件）
     openHobby: function () {
-      app.mtj.trackEvent('print_settings');
       this.setData({
         hobbyVisible: true,
         hobbyMaskShow: true
@@ -2518,7 +2515,6 @@ export default {
 
     // 直接打印
     directPrint: function () {
-      app.mtj.trackEvent('set_print_directly');
       var that = this;
       that.setData({
         showSubmitCourier: '0'
@@ -2540,7 +2536,6 @@ export default {
 
     // 偏好设置提交给供货商
     submitSupplierHobbySet: function () {
-      app.mtj.trackEvent('set_submit_supplier');
       var that = this;
       that.setData({
         showSubmitCourier: '3'
@@ -2612,7 +2607,7 @@ export default {
           uni.showModal(params);
         } else {
           //提交成功落地页
-          const url = `/pages/submitResult/index?navigationTitle=提交结果&title=订单已提交到快递员&successNum=${res.result.successCount}&failNum=${parseInt(
+          const url = `/my/submitResult/index?navigationTitle=提交结果&title=订单已提交到快递员&successNum=${res.result.successCount}&failNum=${parseInt(
             res.result.failCount
           ) + agentOrderCount}`;
           uni.navigateTo({
@@ -2917,7 +2912,6 @@ export default {
 
     // 提交给快递员
     submitToCourier: function () {
-      app.mtj.trackEvent('set_submit_courier');
       var that = this;
 
       try {
@@ -2932,7 +2926,6 @@ export default {
 
     // 更多
     onMore: function (e) {
-      app.mtj.trackEvent('printing_more');
       const val = e.currentTarget.dataset;
       const list = this.lists[val.ind];
       this.selectIndex = val.ind
@@ -3162,8 +3155,6 @@ export default {
 
     // 全选
     onSelectAll: function () {
-      app.mtj.trackEvent('print_select_all');
-
       if (this.isSelect) {
         return;
       }

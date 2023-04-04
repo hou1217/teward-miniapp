@@ -56,10 +56,7 @@
             </view>
             <view class="account-bottom">
               <view class="account-bottom-left">共享自“{{ item.shareFromUserName }}”的电子面单</view>
-              <view class="account-bottom-right">
-                <!--								<button v-if="item.electronicType === 1" class="account-btn" type="default" plain="true"-->
-                <!--									@tap.stop.prevent="deleteAccount(item, true)">解绑</button>-->
-              </view>
+              <view class="account-bottom-right"></view>
             </view>
           </view>
         </view>
@@ -202,6 +199,15 @@
                 >
                   共享管理({{ item.shareUserCount }})
                 </button>
+                <button
+                  v-if="item.expressCode === 'ZTO' && item.electronicStatusStr === '启用'"
+                  class="account-btn"
+                  type="default"
+                  plain="true"
+                  @tap.stop.prevent="toPaySheet(item)"
+                >
+                  充值
+                </button>
               </view>
             </view>
           </view>
@@ -230,7 +236,10 @@
               v-for="(item2, index2) in item.electronicList"
               :key="index2"
               class="account-content-info"
-              :class="index2 === item.electronicList.length - 1 ? 'borderNone' : ''"
+              :class="[
+                index2 === item.electronicList.length - 1 ? 'borderNone' : '',
+                item2.expressCode === 'ZTO' && item2.electronicStatusStr === '启用' ? 'pb' : ''
+              ]"
             >
               <image class="account-icon" :src="item2.expressIconUrl"></image>
               <view class="account-content">
@@ -269,6 +278,17 @@
                   </view>
                   <view class="account-count">{{ item2.electronicAmountStr }} </view>
                 </view>
+              </view>
+              <view class="btn-box-right">
+                <button
+                  v-if="item2.expressCode === 'ZTO' && item2.electronicStatusStr === '启用'"
+                  class="account-btn"
+                  type="default"
+                  plain="true"
+                  @tap.stop.prevent="toPaySheet(item2)"
+                >
+                  充值
+                </button>
               </view>
             </view>
           </view>
@@ -317,10 +337,33 @@
         </button>
       </view>
     </van-popup>
+    <!-- 手机号验证 -->
+    <mobile-verification
+      ref="mobilePopup"
+      type="sheet"
+      :item="sheetItem"
+      @success="sheetCheckSuccess"
+    ></mobile-verification>
+    <hint-dialog
+      ref="hintDialog"
+      :title="title"
+      :contentType="contentType"
+      :content="content"
+      :telPhoneContent="telPhoneContent"
+      :btnList="btnList"
+      :imgUrl="imgUrl"
+      :imgWidth="imgWidth"
+      :imgHeight="imgHeight"
+      @toRealName="toRealName"
+      @reminderSite="reminderSite"
+      @contactSite="contactSite"
+      @cancel="cancel"
+    ></hint-dialog>
   </view>
 </template>
 
 <script>
+import { mapMutations } from 'vuex'
 import vanPopup from '../../../../components/popup/index'
 import {
   getElectronicInfo,
@@ -338,16 +381,22 @@ import {
   login,
   wxLogin,
   queryShareAccount,
-  deleteShareAccount
+  deleteShareAccount,
+  getPayPrice,
+  queryCurrentUserBindedSheet
 } from '../../../../utils/service.js'
+import hintDialog from '../../../../pages/buySheet/components/hintDialog'
 import regeneratorRuntime from '../../../../libs/regenerator'
 import { showToast, showModal, getQueryVariable } from '../../../../utils/util.js' // import { list } from '../../../../service/data.js'
+import priceHint from '../../../../pages/buySheet/mixins/priceHint.js'
 
 const app = getApp()
 export default {
   components: {
-    vanPopup
+    vanPopup,
+    hintDialog
   },
+  mixins: [priceHint],
   data() {
     return {
       expressNameList: {
@@ -443,7 +492,9 @@ export default {
         onLines: [],
         offLines: [],
         protocols: []
-      }
+      },
+      sheetItem: {}, // 需要验证的面单信息
+      isPaying:false
     }
   },
   /**
@@ -486,6 +537,7 @@ export default {
     this.onShowClone3389()
   },
   methods: {
+    ...mapMutations(['SET_SITE_CHECKED_ACCOUNT', 'SET_SHEET_CHECKED_ACCOUNT', 'SET_PAY_PRICE_SITE']),
     onGoHistory() {
       uni.navigateTo({
         url: '/pagesPackage/applyFaceSheet/applyFaceHistory/applyFaceHistory'
@@ -706,7 +758,7 @@ export default {
               this.myAccount += item.electronicList.length
             })
 
-            console.log('this.ownList.onLines', this.ownList.onLines)
+            // console.log('this.ownList.onLines', this.ownList.onLines)
           })
 
           // let agreementCourierCount = 0;
@@ -812,8 +864,6 @@ export default {
 
     // 电子面单新增弹窗控制
     handleAccountPopup() {
-      getApp().mtj.trackEvent('add_surface_sheet')
-
       if (!this.handleUserAuth()) {
         return
       }
@@ -977,6 +1027,59 @@ export default {
 
     touchmove() {
       // console.log('占位：函数 touchmove 未声明');
+    },
+    // 面单充值
+    async toPaySheet(sheet) {
+      const that = this
+      if(that.isPaying)return
+      that.isPaying = true
+      const params = {
+        sheetAccount: sheet.electronicAccount,
+        siteCode: sheet.siteCode,
+        pageIndex: 1,
+        pageSize: 1
+      }
+      const res = await queryCurrentUserBindedSheet(params)
+      if (res.status && res.list && res.list.length) {
+        this.getPrice(res.list[0])
+      } else {
+        this.getPrice(sheet, 'noQuery')
+      }
+    },
+    // 获取报价
+    async getPrice(sheet, type) {
+      const filterSheet = sheet
+      // 如果是反查面单信息不成功的 则做字段替换
+      if (type === 'noQuery') {
+        filterSheet.eleNo = filterSheet.electronicAccount
+      }
+      const params = {
+        electronicAccount: filterSheet.eleNo,
+        siteCode: filterSheet.siteCode
+      }
+      const res = await getPayPrice(params)
+      this.isPaying = false
+      if (res.status) {
+        if (res && res.result && res.result.unitPrice) {
+          // 储存选中网点
+          const site = {
+            siteName: filterSheet.siteName,
+            siteCode: filterSheet.siteCode
+          }
+          this.SET_SITE_CHECKED_ACCOUNT(site)
+          // 储存选中面单
+          this.SET_SHEET_CHECKED_ACCOUNT(filterSheet)
+          // 储存报价数据
+          this.SET_PAY_PRICE_SITE(res.result)
+          // console.log('跳转充值页面')
+          uni.navigateTo({
+            url: this.$urls.BUYSHEET
+          })
+        }
+      } else {
+        // 处理错误code弹窗（方法在mixins:priceHint）
+        this.openDialog(res.statusCode, filterSheet)
+      }
     }
   }
 }
@@ -1171,12 +1274,35 @@ export default {
       align-items: center;
       padding: 20rpx 30rpx;
       border-bottom: 1rpx solid rgba(0, 0, 0, 0.1);
-
+      &.pb {
+        position: relative;
+        padding-bottom: 70rpx;
+      }
       .account-icon {
         width: 60rpx;
         height: 60rpx;
       }
-
+      .btn-box-right {
+        width: 100%;
+        padding: 0 20rpx;
+        box-sizing: border-box;
+        text-align: right;
+        padding-top: 10rpx;
+        position: absolute;
+        left: 0;
+        bottom: 0;
+        .account-btn {
+          display: inline-block !important;
+          width: 100rpx !important;
+          font-size: 24rpx !important;
+          line-height: 50rpx !important;
+          padding: 0 20rpx !important;
+          font-weight: 400;
+          color: #333333;
+          border-radius: 30rpx !important;
+          border: 1rpx solid #e5e5e5 !important;
+        }
+      }
       .account-content {
         padding-left: 20rpx;
         width: calc(100% - 80rpx);

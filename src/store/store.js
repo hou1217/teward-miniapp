@@ -2,16 +2,20 @@ import Vue from 'vue'
 import Vuex from 'vuex'
 // import createLogger from '../plugins/logger'
 import * as auth from './auth_modules'
+import * as data from './data_modules'
+
 class Modules {
   constructor() {
     this.modules = {}
   }
+
   addModules(obj) {
     const self = this
     Object.keys(obj).forEach(key => {
       self.modules[key] = obj[key]
     })
   }
+
   getModules() {
     return this.modules
   }
@@ -19,6 +23,7 @@ class Modules {
 
 const modules = new Modules()
 modules.addModules(auth)
+modules.addModules(data)
 Vue.use(Vuex)
 const debug = process.env.NODE_ENV !== 'production'
 
