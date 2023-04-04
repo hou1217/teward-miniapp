@@ -546,7 +546,10 @@ export default {
         // 成功之后的回调函数
         success: res => {
           console.log('-----onChooseImage0:', res)
-          const imgSize = res.tempFiles[0].size
+          let imgSize = 0
+          if (res && res.tempFiles && res.tempFiles[0]) {
+            imgSize = res.tempFiles[0].size
+          }
           if (Number(imgSize) > Number(4194304)) {
             uni.showToast({
               title: '图片大小不能超过4M',

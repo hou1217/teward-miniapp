@@ -383,8 +383,6 @@ export default {
      * 新建寄件人地址
      */
     newAddress() {
-      getApp().mtj.trackEvent('add_new_sender')
-
       if (!this.handleUserAuth()) {
         return
       }

@@ -1,5 +1,16 @@
 {
   "pages": [
+    // #ifdef  MP-ALIPAY
+    {
+      "path": "pages/buySheet/buySheet",
+      "style": {
+        "enablePullDownRefresh": false,
+        "navigationBarBackgroundColor": "#ffffff",
+        "navigationBarTextStyle": "black",
+        "navigationBarTitleText": "面单充值"
+      }
+    },
+    // #endif
     {
       "path": "pages/index/index",
       "style": {
@@ -20,6 +31,35 @@
       "style": {
         "navigationBarBackgroundColor": "#ffffff",
         "navigationBarTextStyle": "black"
+      }
+    },
+    // #ifdef  MP-WEIXIN
+    {
+      "path": "pages/buySheet/buySheet",
+      "style": {
+        "enablePullDownRefresh": false,
+        "navigationBarBackgroundColor": "#ffffff",
+        "navigationBarTextStyle": "black",
+        "navigationBarTitleText": "面单充值"
+      }
+    },
+    // #endif
+    {
+      "path": "pages/buySheet/querySite/querySite",
+      "style": {
+        "enablePullDownRefresh": false,
+        "navigationBarBackgroundColor": "#ffffff",
+        "navigationBarTextStyle": "black",
+        "navigationBarTitleText": "选择合作网点"
+      }
+    },
+    {
+      "path": "pages/buySheet/querySheet/querySheet",
+      "style": {
+        "enablePullDownRefresh": false,
+        "navigationBarBackgroundColor": "#ffffff",
+        "navigationBarTextStyle": "black",
+        "navigationBarTitleText": "选择面单账号"
       }
     },
     {
@@ -51,10 +91,6 @@
       "style": {}
     },
     {
-      "path": "pages/problem/problem",
-      "style": {}
-    },
-    {
       "path": "pages/printingDetail/printingDetail",
       "style": {
         "enablePullDownRefresh": false
@@ -70,15 +106,6 @@
       "path": "pages/printSend/page/realName/realName",
       "style": {
         "enablePullDownRefresh": false
-      }
-    },
-    {
-      "path": "pages/userInfo/userInfo",
-      "style": {
-        "enablePullDownRefresh": false,
-        "navigationBarTitleText": "个人信息",
-        "navigationBarTextStyle": "black",
-        "navigationBarBackgroundColor": "#FFF"
       }
     },
     {
@@ -101,20 +128,6 @@
         "navigationBarBackgroundColor": "#fff",
         "navigationBarTextStyle": "black",
         "enablePullDownRefresh": false
-      }
-    },
-    {
-      "path": "pages/bindPhone/bindPhone",
-      "style": {
-        "enablePullDownRefresh": false,
-        "navigationBarTitleText": "绑定手机"
-      }
-    },
-    {
-      "path": "pages/staffDetail/staffDetail",
-      "style": {
-        "enablePullDownRefresh": false,
-        "navigationBarTitleText": "协议快递员详情"
       }
     },
     {
@@ -153,27 +166,6 @@
         "navigationBarTextStyle": "white",
         "navigationBarTitleText": "核对地址",
         "enablePullDownRefresh": false
-      }
-    },
-    {
-      "path": "pages/feedback/feedback",
-      "style": {
-        "enablePullDownRefresh": false,
-        "navigationBarTitleText": "求助反馈"
-      }
-    },
-    {
-      "path": "pages/switchMobile/switchMobile",
-      "style": {
-        "enablePullDownRefresh": false,
-        "navigationBarTitleText": "更换手机号"
-      }
-    },
-    {
-      "path": "pages/switchAccount/switchAccount",
-      "style": {
-        "enablePullDownRefresh": false,
-        "navigationBarTitleText": "切换账号"
       }
     },
     {
@@ -222,17 +214,6 @@
       }
     },
     {
-      "path": "pages/reminder-settings/reminder-settings",
-      "style": {
-        "navigationBarTitleText": "提醒设置",
-        "enablePullDownRefresh": false
-      }
-    },
-    {
-      "path": "pages/submitResult/index",
-      "style": {}
-    },
-    {
       "path": "pages/agreement-price/index",
       "style": {
         "navigationBarTitleText": "协议价格表"
@@ -268,12 +249,6 @@
         "navigationBarTitleText": "我的问题件",
         "backgroundColor": "#fff",
         "enablePullDownRefresh": false
-      }
-    },
-    {
-      "path": "pages/remind-courier/remind-courier",
-      "style": {
-        "navigationBarTitleText": "账单管理"
       }
     },
     {
@@ -327,7 +302,9 @@
   "easycom": {
     "autoscan": true,
     "custom": {
-      "^z-zto-(.*)": "@/components/z-zto-$1/z-zto-$1.vue"
+      "^z-zto-(.*)": "@/components/z-zto-$1/z-zto-$1.vue",
+      "zto-(.*)": "@/components/zto-$1/zto-$1.vue",
+      "send-(.*)": "@/components/send-$1/send-$1.vue"
     }
   },
   "permission": {
@@ -863,23 +840,6 @@
           }
         },
         {
-          "path": "center/page/bugSheetHistory/bugSheetHistory",
-          "style": {
-            "navigationBarBackgroundColor": "#3b95fa",
-            "navigationBarTextStyle": "black",
-            "navigationBarTitleText": "充值记录"
-          }
-        },
-        {
-          "path": "center/page/buySheet/buySheet",
-          "style": {
-            "enablePullDownRefresh": false,
-            "navigationBarBackgroundColor": "#3b95fa",
-            "navigationBarTextStyle": "black",
-            "navigationBarTitleText": "购买面单"
-          }
-        },
-        {
           "path": "center/page/connectedHelp/connectedHelp",
           "style": {
             "navigationBarTitleText": "连接帮助",
@@ -955,6 +915,33 @@
             "navigationBarBackgroundColor": "#fff",
             "navigationBarTextStyle": "black"
           }
+        },
+        {
+          "path": "center/page/buySheetHistory/index",
+          "style": {
+            "navigationBarBackgroundColor": "#fff",
+						"navigationBarTextStyle": "black",
+            "navigationBarTitleText": "充值记录",
+            "enablePullDownRefresh": false,
+            "allowsBounceVertical": "NO"
+          }
+        },
+        {
+          "path": "payDetail/index",
+          "style": {
+            "navigationBarBackgroundColor": "#fff",
+						"navigationBarTextStyle": "black",
+            "navigationBarTitleText": "充值详情",
+            "enablePullDownRefresh": false
+          }
+        },
+        {
+          "path": "cutPic/index",
+          "style": {
+						"navigationBarTitleText": "图片裁剪",
+            "disableScroll": true,
+            "allowsBounceVertical": "NO"
+          }
         }
       ]
     },
@@ -977,6 +964,72 @@
             "navigationBarTextStyle": "white",
             "navigationBarTitleText": "",
             "enablePullDownRefresh": false
+          }
+        }
+      ]
+    },
+    {
+      "root": "my",
+      "pages": [
+        {
+          "path": "feedback/feedback",
+          "style": {
+            "enablePullDownRefresh": false,
+            "navigationBarTitleText": "求助反馈"
+          }
+        },
+        {
+          "path": "reminder-settings/reminder-settings",
+          "style": {
+            "navigationBarTitleText": "提醒设置",
+            "enablePullDownRefresh": false
+          }
+        },
+        {
+          "path": "staffDetail/staffDetail",
+          "style": {
+            "enablePullDownRefresh": false,
+            "navigationBarTitleText": "协议快递员详情"
+          }
+        },
+        {
+          "path": "submitResult/index",
+          "style": {}
+        },
+        {
+          "path": "userInfo/userInfo",
+          "style": {
+            "enablePullDownRefresh": false,
+            "navigationBarTitleText": "个人信息",
+            "navigationBarTextStyle": "black",
+            "navigationBarBackgroundColor": "#FFF"
+          }
+        },
+        {
+          "path": "remind-courier/remind-courier",
+          "style": {
+            "navigationBarTitleText": "账单管理"
+          }
+        },
+        {
+          "path": "switchAccount/switchAccount",
+          "style": {
+            "enablePullDownRefresh": false,
+            "navigationBarTitleText": "切换账号"
+          }
+        },
+        {
+          "path": "switchMobile/switchMobile",
+          "style": {
+            "enablePullDownRefresh": false,
+            "navigationBarTitleText": "更换手机号"
+          }
+        },
+        {
+          "path": "bindPhone/bindPhone",
+          "style": {
+            "enablePullDownRefresh": false,
+            "navigationBarTitleText": "绑定手机"
           }
         }
       ]

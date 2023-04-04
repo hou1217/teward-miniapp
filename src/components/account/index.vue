@@ -76,9 +76,8 @@
 
 <script>
 import iIcon from '@/components/icon/index';
-import regeneratorRuntime from '../../libs/regenerator';
-import { isBlank, isMobile } from '../../utils/util';
-import { sendvericode, generateGraphicVerificationCode } from '../../utils/service';
+import { isBlank, isMobile } from '@/utils/util';
+import { sendvericode, generateGraphicVerificationCode } from '@/utils/service';
 const app = getApp();
 export default {
     components: {

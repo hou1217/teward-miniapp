@@ -1,48 +1,60 @@
 <template>
   <view>
-    <view class="custom-top"
-          :class="pageName"
-          :style="[{
-      height: titleBarInfo && titleBarInfo.totalBarHeight + 'rpx',
-      position: isFixed ? 'fixed' : 'relative'
-    }, backgroundColor ? {backgroundColor: backgroundColor} : null, backgroundUrl ? {backgroundImage: `url(${backgroundUrl})`} : null]">
-      <view class="status-bar"
-            :style="{height: titleBarInfo && titleBarInfo.statusBarHeight + 'rpx'}"></view>
-      <view class="title-bar"
-            :style="{height: titleBarInfo && titleBarInfo.titleBarHeight + 'rpx'}">
-        <view class="title-btn"
-              v-if="pageType === 'inside'"
-              @tap="pageBack">
+    <view
+      class="custom-top"
+      :class="pageName"
+      :style="[
+        {
+          height: titleBarInfo && titleBarInfo.totalBarHeight + 'rpx',
+          position: isFixed ? 'fixed' : 'relative'
+        },
+        backgroundColor ? { backgroundColor: backgroundColor } : null,
+        backgroundUrl ? { backgroundImage: `url(${backgroundUrl})` } : null
+      ]"
+    >
+      <view class="status-bar" :style="{ height: titleBarInfo && titleBarInfo.statusBarHeight + 'rpx' }"></view>
+      <view class="title-bar" :style="{ height: titleBarInfo && titleBarInfo.titleBarHeight + 'rpx' }">
+        <view v-if="pageType === 'inside'" class="title-btn" @tap="pageBack">
           <!-- #ifdef MP-WEIXIN -->
-          <view class="back"
-                :class="firstPage ? skin === 'white' ? 'icon-common-home-white home' : 'icon-common-home-black home' : skin === 'white' ? 'icon-common-back-white' : 'icon-common-back-black'"></view>
+          <view
+            class="back"
+            :class="
+              firstPage
+                ? skin === 'white'
+                  ? 'icon-common-home-white home'
+                  : 'icon-common-home-black home'
+                : skin === 'white'
+                ? 'icon-common-back-white'
+                : 'icon-common-back-black'
+            "
+          ></view>
           <!-- #endif -->
         </view>
-        <view class="title"
-              :class="[{'title-left': titleLeft}, {'ios-font':mobileType === 'ios'}]"
-              :style="[color ? {color: color} : null]"
-              v-if="title">{{title || ''}}</view>
-        <view class="title-perch"
-              v-if="pageType === 'inside'"></view>
+        <view
+          v-if="title"
+          class="title"
+          :class="[{ 'title-left': titleLeft }, { 'ios-font': mobileType === 'ios' }]"
+          :style="[color ? { color: color } : null]"
+          >{{ title || '' }}</view
+        >
+        <view v-if="pageType === 'inside'" class="title-perch"></view>
         <!-- #ifndef MP-TOUTIAO -->
-        <view class="title-logo"
-              v-if="titleIcon">
+        <view v-if="titleIcon" class="title-logo">
           <view class="logo">
-            <image class="logo-image" :src="titleIcon"
-                   alt="logo"></image>
+            <image class="logo-image" :src="titleIcon" alt="logo"></image>
           </view>
         </view>
         <!-- #endif -->
       </view>
     </view>
-    <view v-if="isFixed"
-          :style="{height: titleBarInfo && titleBarInfo.totalBarHeight + 'rpx'}"></view>
+    <view v-if="isFixed" :style="{ height: titleBarInfo && titleBarInfo.totalBarHeight + 'rpx' }"></view>
   </view>
 </template>
 
 <script>
 import { getPlatform } from '@/utils/compatible'
 import { getMobileType } from '@/utils/util'
+
 export default {
   props: {
     pageName: {
@@ -57,11 +69,13 @@ export default {
       type: String,
       default: ''
     },
-    color: { // 字体颜色
+    color: {
+      // 字体颜色
       type: String,
       default: '#000'
     },
-    backgroundColor: { // 背景色
+    backgroundColor: {
+      // 背景色
       type: String,
       default: '#FFFFFF'
     },
@@ -103,7 +117,7 @@ export default {
     const pages = getCurrentPages()
     this.firstPage = pages.length <= 1
     this.titleLeft = getPlatform() === 'alipay'
-	console.log('title', this.title)
+    console.log('title', this.title)
     this.iosFont()
   },
   methods: {

@@ -1,16 +1,20 @@
 <template>
-  <view class="empty-wrap" :class="notFixed?'notFixed':''">
+  <view class="empty-wrap" :class="notFixed ? 'notFixed' : ''">
     <view class="empty-cont">
-			<image class="empty-img" :src="imgSrc" :style="{ width : imgWidth?imgWidth:'200' + 'rpx', height : imgHeight?imgHeight:'200' + 'rpx' }"></image>
-			<view v-if="title" name="btnOperation" class="title">{{ title }}</view>
+      <image
+        class="empty-img"
+        :src="imgSrc"
+        :style="{ width: imgWidth ? imgWidth : '200' + 'rpx', height: imgHeight ? imgHeight : '200' + 'rpx' }"
+      ></image>
+      <view v-if="title" name="btnOperation" class="title">{{ title }}</view>
       <view class="text" name="text" :style="textStyle">
-				{{ text }}
-			</view>
+        {{ text }}
+      </view>
       <view class="operation">
         <view v-if="btnText" name="btnOperation" class="operation-btn" @tap="$emit('btnOperation')">
-					<view v-if="btnTextIcon" :class="btnTextIcon" class="operation-btn-icon"></view>
-					<view class="operation-btn-text">{{ btnText }}</view>
-				</view>
+          <view v-if="btnTextIcon" :class="btnTextIcon" class="operation-btn-icon"></view>
+          <view class="operation-btn-text">{{ btnText }}</view>
+        </view>
         <view v-if="linkText" name="linkOperation" class="operation-link" @tap="$emit('linkOperation')">{{
           linkText
         }}</view>
@@ -72,5 +76,5 @@ export default {
 }
 </script>
 <style lang="scss" scoped>
-@import "./index.scss";
+@import './index.scss';
 </style>

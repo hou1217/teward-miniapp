@@ -1,40 +1,45 @@
 <template>
   <view>
-    <searchTime id="searchTime"
-                ref="searchTime"
-                :searchJump="false"
-                :search="true"
-                :time="true"
-                @timeRange="timeRangeEvent"
-                @cancelSearch="searchEvent"
-                @searchValue="searchEvent"></searchTime>
-    <print ref="printing"
-           id="printing"
-           :supplierItem="supplierItem"
-           :print="printFlag"
-           :hobbyMaskShow="hobbyMaskShow"
-           :showSubmitCourier="showSubmitCourier"
-           @more="moreEvent"
-           @empty="emptyEvent"
-           @printer="printerEvent"
-           @hasBillPrint="hasBillPrintEvent"
-           @refreshLogin="onShowLoad"
-           :isLogin="isLogin"
-           @detail="detailEvent"
-           @refresh="refreshEvent"
-           @face="faceEvent"
-           @openEface="openEfaceEvent"></print>
+    <searchTime
+      id="searchTime"
+      ref="searchTime"
+      :searchJump="false"
+      :search="true"
+      :time="true"
+      @timeRange="timeRangeEvent"
+      @cancelSearch="searchEvent"
+      @searchValue="searchEvent"
+    ></searchTime>
+    <print
+      id="printing"
+      ref="printing"
+      :supplierItem="supplierItem"
+      :print="printFlag"
+      :hobbyMaskShow="hobbyMaskShow"
+      :showSubmitCourier="showSubmitCourier"
+      :isLogin="isLogin"
+      @more="moreEvent"
+      @empty="emptyEvent"
+      @printer="printerEvent"
+      @hasBillPrint="hasBillPrintEvent"
+      @refreshLogin="onShowLoad"
+      @detail="detailEvent"
+      @refresh="refreshEvent"
+      @face="faceEvent"
+      @openEface="openEfaceEvent"
+    ></print>
     <!-- 更多操作 -->
-    <moreOperations ref="moreOperations"
-                    id="moreOperations"
-                    @refresh="refreshEvent"
-                    @setRefreshFlag="setRefreshFlag"
-                    @print="sendPrint"
-                    :hasChecked="hasChecked"
-                    :supplierItem="supplierItem"></moreOperations>
+    <moreOperations
+      id="moreOperations"
+      ref="moreOperations"
+      :hasChecked="hasChecked"
+      :supplierItem="supplierItem"
+      @refresh="refreshEvent"
+      @setRefreshFlag="setRefreshFlag"
+      @print="sendPrint"
+    ></moreOperations>
     <!-- 数据为空时 -->
-    <empty v-if="!isLogin"
-           :is-empty="isEmpty"></empty>
+    <empty v-if="!isLogin" :is-empty="isEmpty"></empty>
   </view>
 
   <!--
@@ -46,13 +51,14 @@
 </template>
 
 <script>
-import searchTime from '../components/searchTime/searchTime';
-import empty from '../components/empty/empty';
-import print from '../components/print/print';
-import moreOperations from '../components/moreOperations/moreOperations';
-import { getUserHobby, getToken, getEorderSetting } from '../../utils/service';
-import { event } from '../../utils/util';
-const app = getApp();
+import searchTime from '../components/searchTime/searchTime'
+import empty from '../components/empty/empty'
+import print from '../components/print/print'
+import moreOperations from '../components/moreOperations/moreOperations'
+import { getUserHobby, getToken, getEorderSetting } from '../../utils/service'
+import { event } from '../../utils/util'
+
+const app = getApp()
 export default {
   components: {
     searchTime,
@@ -65,7 +71,7 @@ export default {
     return {
       isEmpty: true,
 
-      //列表数据为空时显示提示信息
+      // 列表数据为空时显示提示信息
       printFlag: true,
 
       timeRange: {},
@@ -81,33 +87,33 @@ export default {
 
       hobbyMaskShow: '',
       value: '',
-      recMobile:'',//收件人手机号
-      recPhone:'',//收件人固话,
-      hasChecked:[]
-    };
+      recMobile: '', // 收件人手机号
+      recPhone: '', // 收件人固话,
+      hasChecked: []
+    }
   },
-  onLoad: function (options) {
-    event.on('REFRESH-PRINTING', this.setRefreshFlag); // 获得组件
+  onLoad(options) {
+    event.on('REFRESH-PRINTING', this.setRefreshFlag) // 获得组件
 
     // console.log('printing-onLoad-------'); // 获取组件。组件间的通信是： 源组件event -> js -> 目标组件（函数）
 
-    this.moreOperations = this.$refs.moreOperations;
-    this.printing = this.$refs.printing;
-    this.searchTime = this.$refs.searchTime;
+    this.moreOperations = this.$refs.moreOperations
+    this.printing = this.$refs.printing
+    this.searchTime = this.$refs.searchTime
     // console.log(app.globalData.store.getters.userInfo);
     this.setData({
-      isLogin: !app.globalData.store.getters.userInfo ? true : app.globalData.store.getters.mobile ? false : true,
+      isLogin: !app.globalData.store.getters.userInfo ? true : !app.globalData.store.getters.mobile,
       hobbyMaskShow: uni.getStorageSync('hobby')
-    });
+    })
 
     if (!app.globalData.store.getters.mobile || !app.globalData.store.getters.userInfo) {
-      return;
+      return
     }
-    uni.setStorageSync('choicePhoneList',[]);
+    uni.setStorageSync('choicePhoneList', [])
   },
-  onShow: function () {
-    let pages = getCurrentPages();
-    let currPage = pages[pages.length - 1];
+  onShow() {
+    const pages = getCurrentPages()
+    const currPage = pages[pages.length - 1]
     if (currPage.data.supplierItem == undefined || currPage.data.supplierItem == '') {
     } else {
       this.supplierItem = currPage.data.supplierItem
@@ -118,59 +124,59 @@ export default {
     }
     this.onShowLoad()
   },
-  onReady: function () {
-    this.refreshFlag = false;
+  onReady() {
+    this.refreshFlag = false
     this.searchTime.searchBlock({
       curr: 3
-    });
+    })
     this.setData({
-      isLogin: !app.globalData.store.getters.userInfo ? true : app.globalData.store.getters.mobile ? false : true
-    });
-    uni.removeStorageSync('newOrder');
+      isLogin: !app.globalData.store.getters.userInfo ? true : !app.globalData.store.getters.mobile
+    })
+    uni.removeStorageSync('newOrder')
   },
-  onUnload: function () {
-    app.globalData.isPrintOk = false;
+  onUnload() {
+    app.globalData.isPrintOk = false
   },
-  onHide: function () {
-    app.globalData.isPrintOk = false;
+  onHide() {
+    app.globalData.isPrintOk = false
   },
   /**
    * 页面相关事件处理函数--监听用户下拉动作
    */
-  onPullDownRefresh: function () {
+  onPullDownRefresh() {
     if (!app.globalData.store.getters.mobile || !app.globalData.store.getters.userInfo) {
-      return;
+      return
     }
 
-    this.printing.onPullDownRefreshEvent();
+    this.printing.onPullDownRefreshEvent()
   },
   /**
    * 页面上拉触底事件的处理函数
    */
-  onReachBottom: function () {
-    this.printing.onReachBottomEvent();
+  onReachBottom() {
+    this.printing.onReachBottomEvent()
   },
   /**
    * 用户点击右上角分享
    */
-  onShareAppMessage: function (ops) {
-    let url = '';
+  onShareAppMessage(ops) {
+    let url = ''
 
     if (ops.from === 'button') {
-      let billCode = ops.target.dataset.text; // 来自页面内转发按钮
+      const billCode = ops.target.dataset.text // 来自页面内转发按钮
 
       // console.log('ops.target', ops.target);
-      url = '/pages/index/index?billCode=' + billCode;
+      url = `/pages/index/index?billCode=${billCode}`
     }
 
     return {
       title: `运单号：${billCode}`,
       path: url,
       imageUrl: 'https://fscdn.zto.com/fs21/M00/8D/21/CgRRhWOYR36ANdBgAALfPM5H5Xc441.png',
-      success: function (res) {
+      success(res) {
         // console.log('res', res);
       }
-    };
+    }
   },
   methods: {
     hasBillPrintEvent() {
@@ -182,28 +188,27 @@ export default {
       this.printing.handleSurePrintOrder(e)
     },
     // 进入页面刷新控制
-    setRefreshFlag: function (e) {
-      let refreshFlag = e && e.detail ? e.detail : false;
+    setRefreshFlag(e) {
+      const refreshFlag = e && e.detail ? e.detail : false
       this.setData({
-        refreshFlag: refreshFlag
-      });
+        refreshFlag
+      })
     },
 
     // 订单详情
-    detailEvent: function (e) {
-      app.mtj.trackEvent('printing_details');
+    detailEvent(e) {
       // console.log(e);
       this.setData({
         refreshFlag: true
-      });
+      })
       uni.navigateTo({
         // “？”后面是拼接的参数，用于页面间数据传递
-        url: '../printingDetail/printingDetail?list=' + encodeURIComponent(JSON.stringify(e.detail.list))
-      });
+        url: `../printingDetail/printingDetail?list=${encodeURIComponent(JSON.stringify(e.detail.list))}`
+      })
     },
 
     // 更多操作
-    moreEvent: function (e) {
+    moreEvent(e) {
       this.moreOperations.onMore({
         ind: e.detail.ind,
         submit: e.detail.submit,
@@ -211,24 +216,24 @@ export default {
         repeat: false,
         list: e.detail.list,
         canShowFaceBtn: e.detail.canShowFaceBtn
-      });
+      })
     },
 
     // 取消订单
-    refreshEvent: function () {
-      this.printing.dataInitialization();
-      this.printing.selectNoPrintOrderList();
+    refreshEvent() {
+      this.printing.dataInitialization()
+      this.printing.selectNoPrintOrderList()
     },
 
     // 时间范围查询
-    timeRangeEvent: function (e) {
-      this.printing.timeRangeEvent(e);
+    timeRangeEvent(e) {
+      this.printing.timeRangeEvent(e)
     },
 
     // 搜索框查询
-    searchEvent: function (e) {
+    searchEvent(e) {
       if (!app.globalData.store.getters.mobile || !app.globalData.store.getters.userInfo) {
-        return;
+        return
       } // wx.navigateTo({
       //   url: '../searchPrinting/searchPrinting'
       // })
@@ -236,96 +241,92 @@ export default {
       if (e.detail != undefined) {
         this.printing.setData({
           value: e.detail
-        });
+        })
       }
 
-      this.printing.dataInitialization();
-      this.printing.selectNoPrintOrderList();
+      this.printing.dataInitialization()
+      this.printing.selectNoPrintOrderList()
     },
 
     // 判断列表是否为空
-    emptyEvent: function (e) {
+    emptyEvent(e) {
       this.setData({
         isEmpty: e.detail
-      });
+      })
     },
 
     // 弹出电子面单账户
-    openEfaceEvent: function (e) {
+    openEfaceEvent(e) {
       this.moreOperations.onGetFaceList({
         print_select_eface: true,
         data: e
-      });
+      })
     },
 
     // 弹出打印机列表
-    printerEvent: function (e) {
+    printerEvent(e) {
       if (e.detail.devices.length > 1) {
-        this.moreOperations.onPrinter(e);
+        this.moreOperations.onPrinter(e)
       } else {
-        this.moreOperations.onPrinterLink(e);
+        this.moreOperations.onPrinterLink(e)
       }
     },
 
     onShowLoad() {
-      const isLogin = !app.globalData.store.getters.userInfo ? true : app.globalData.store.getters.mobile ? false : true;
+      const isLogin = !app.globalData.store.getters.userInfo ? true : !app.globalData.store.getters.mobile
 
       if (this.isLogin != isLogin) {
-        this.refreshEvent();
+        this.refreshEvent()
         this.setData({
-          isLogin: isLogin
-        });
+          isLogin
+        })
       }
       if (!this.refreshFlag) {
-        //每次点击进行数据刷新
+        // 每次点击进行数据刷新
         if (uni.getStorageSync('newOrder')) {
           this.searchTime.searchBlock({
             curr: 3
-          });
-          uni.removeStorageSync('newOrder');
-          return;
+          })
+          uni.removeStorageSync('newOrder')
+          return
         }
 
         if (uni.getStorageSync('shopId')) {
           this.searchTime.searchBlock({
             curr: 3
-          });
+          })
         } else {
           if (!app.globalData.store.getters.mobile || !app.globalData.store.getters.userInfo) {
-            return;
+            return
           }
 
-          this.printing.onPullDownRefreshEvent();
+          this.printing.onPullDownRefreshEvent()
         }
       }
 
       getUserHobby({
         mode: '0'
-      }).then((res) => {
+      }).then(res => {
         if (res.status) {
           this.setData({
             // preferenceValue  1：提交给快递员，0：直接打印，3：提交给供货商
             showSubmitCourier: res.result.preferenceValue
-          });
+          })
         }
-      });
+      })
       this.setData({
-        isLogin: !app.globalData.store.getters.userInfo ? true : app.globalData.store.getters.mobile ? false : true,
+        isLogin: !app.globalData.store.getters.userInfo ? true : !app.globalData.store.getters.mobile,
         refreshFlag: false
-      });
+      })
 
-      if (app.globalData.tabbarIndex != 1) {
-        app.mtj.trackEvent('tabbar_printing');
-      }
-
-      app.globalData.tabbarIndex = 1;
+      app.globalData.tabbarIndex = 1
     },
 
     faceEvent() {
       // console.log('占位：函数 faceEvent 未声明');
     }
   }
-};
+}
 </script>
 <style>
 #searchTime {

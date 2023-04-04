@@ -1,18 +1,13 @@
 <template>
   <block>
-    <view class="tab_empty"
-          :style="{paddingTop:paddingTop+'rpx'}"
-          v-if="!netError">
+    <view v-if="!netError" class="tab_empty" :style="{ paddingTop: paddingTop + 'rpx', background: bgColor }">
       <icon class="icon-empty"></icon>
-      <view class="text">{{emptyText}}</view>
+      <view class="text">{{ emptyText }}</view>
     </view>
-    <view class="tab_empty"
-          :style="{paddingTop:paddingTop+'rpx'}"
-          v-if="netError">
+    <view v-if="netError" class="tab_empty" :style="{ paddingTop: paddingTop + 'rpx' }">
       <icon class="icon-net-error"></icon>
-      <view class="text">{{netErrText}}</view>
-      <view class="refresh"
-            @tap.stop="refresh">
+      <view class="text">{{ netErrText }}</view>
+      <view class="refresh" @tap.stop="refresh">
         刷新页面
       </view>
     </view>
@@ -38,6 +33,10 @@ export default {
     paddingTop: {
       type: Number,
       default: 178
+    },
+    bgColor: {
+      type: String,
+      default: ''
     }
   },
   methods: {
@@ -63,8 +62,7 @@ export default {
     display: inline-block;
     width: 200rpx;
     height: 200rpx;
-    background: url(https://fscdn.zto.com/fs21/M00/35/6A/CgRRhGFNaWKADJcoAACmLfaOt1w378.png)
-      center center no-repeat;
+    background: url(https://fscdn.zto.com/fs21/M00/35/6A/CgRRhGFNaWKADJcoAACmLfaOt1w378.png) center center no-repeat;
     background-size: 100% 100%;
   }
 
@@ -72,8 +70,7 @@ export default {
     display: inline-block;
     width: 200rpx;
     height: 200rpx;
-    background: url(https://fscdn.zto.com/fs21/M02/35/6A/CgRRhGFNaWKAHJraAADRH2w6S0k123.png)
-      center center no-repeat;
+    background: url(https://fscdn.zto.com/fs21/M02/35/6A/CgRRhGFNaWKAHJraAADRH2w6S0k123.png) center center no-repeat;
     background-size: 100% 100%;
   }
 
@@ -81,7 +78,7 @@ export default {
     display: inline-block;
     width: 326rpx;
     height: 80rpx;
-    background: linear-gradient(139deg, #0659EE 0%, #0279ff 100%);
+    background: linear-gradient(139deg, #0659ee 0%, #0279ff 100%);
     border-radius: 42rpx;
     font-size: 32rpx;
     font-weight: bold;

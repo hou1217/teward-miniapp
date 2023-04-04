@@ -140,12 +140,12 @@ const showModal = content => {
   })
 }
 
-const showToast = (content, image) => {
+const showToast = (content, image, duration) => {
   uni.showToast({
     title: content,
     mask: true,
     image,
-    duration: 1000
+    duration: duration || 1500
   })
 } // 计算滑动角度  start 起点坐标  end 终点坐标
 
