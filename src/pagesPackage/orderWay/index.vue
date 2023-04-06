@@ -124,7 +124,6 @@ import vanPopup from '../../components/popup/index';
 import {
   getTraceInfo,
   wxGetUserInfo,
-  setBuriedPoint,
   miniappLogin,
   login,
   wxLogin
@@ -421,11 +420,6 @@ export default {
           this.onShowClone3389({});
         });
         this.closeAuthPopup(); // 数据埋点
-
-        let params = {
-          eventId: '00002'
-        };
-        setBuriedPoint(params);
       });
     },
 

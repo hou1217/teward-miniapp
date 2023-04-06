@@ -376,7 +376,6 @@ import {
   deleteElectronicInfo,
   deleteElectronicInfoNew,
   wxGetUserInfo,
-  setBuriedPoint,
   miniappLogin,
   login,
   wxLogin,
@@ -967,10 +966,6 @@ export default {
           this.onShowClone3389({})
         })
         this.closeAuthPopup()
-        const params = {
-          eventId: '00002'
-        }
-        setBuriedPoint(params)
       })
     },
 

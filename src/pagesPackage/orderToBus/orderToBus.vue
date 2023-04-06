@@ -19,7 +19,7 @@
 				<view class="y-line"></view>
 				<text class="opt" @tap="toSendAddressBook">地址簿</text>
 			</view>
-			
+
 			<view v-if="receive.length <= 0" class="receiveAddress addressBox">
 				<view class="orderRow">
 					<view class="circleText" style="background: #ff8a00">收</view>
@@ -66,7 +66,7 @@
 					</view>
 				</view>
 			</view>
-			
+
 			<view class="add-receive-list">
 				<view class="add-receive-single" @tap="toAddReceiveInfo">
 					<image class="add-receive-single-image" src="/pagesPackage/static/image/newOrder/tianjia@2x.png"></image>
@@ -89,7 +89,7 @@
 				<button class="imediateOrder" @tap="addSendingCodeOrder">立即下单 （{{receive.length}}）</button>
 			</view>
 		</view>
-		
+
 		<!-- 没有开通接单s -->
 		<view class="emptyResult" v-if="!isOnSendCode">
 			<image class="emptyImage" style="width: 200px; height: 200px;" src="https://fscdn.zto.com/fs21/M00/C7/3F/CgRRhWOIHDyAXSpAAADmxb6kfI8193.png"></image>
@@ -108,7 +108,7 @@
 				</button>
 			</view>
 		</van-popup>
-		
+
 		<!-- 地址解析说明弹框 -->
 		<i-popup :show="explainVisible"
 		         @close="closeExplain"
@@ -144,7 +144,7 @@
 <script>
 import vanPopup from '../../components/popup/index';
 import iPopup from '@/components/popup/index';
-import { addSendingCodeOrder, getSendingCodeInfo, wxGetUserInfo, login, miniappLogin, wxLogin, setBuriedPoint} from '../../utils/service';
+import { addSendingCodeOrder, getSendingCodeInfo, wxGetUserInfo, login, miniappLogin, wxLogin} from '../../utils/service';
 const app = getApp();
 export default {
 	components: {
@@ -230,7 +230,7 @@ export default {
 		if(currPage.data.receive?.length>=0){
 			this.receive = currPage.data.receive
 		}
-		
+
 		this.wxUser = uni.getStorageSync('shareUserInfo')
 		uni.hideLoading();
 	},
@@ -268,10 +268,6 @@ export default {
 			}
 
 			login().then(() => {
-				let params = {
-					eventId: '00002'
-				};
-				setBuriedPoint(params);
 			});
 			this.closeAuthPopup();
 		},
@@ -387,7 +383,7 @@ export default {
 					}
 				})
 			}
-			
+
 		},
 		sureOrder() {
 			const params = this.hasAddressMes();
@@ -404,7 +400,7 @@ export default {
 				addSendingCodeOrder(params)
 					.then(res => {
 						console.log(res);
-			
+
 						if (res.status) {
 							uni.showToast({
 								title: '订单创建成功',
@@ -431,7 +427,7 @@ export default {
 		hasAddressMes() {
 			const { sendProv, sendCity, sendCountry, sendAddress, sendName, sendMobile } = { ...this.sendAddress }
 			const { sendingCodeId } = { ...this }
-			
+
 			if (this.receive.length <=0 ) {
 				return false
 			}
@@ -447,7 +443,7 @@ export default {
 					remark
 				}
 			})
-			
+
 			if (
 				!sendProv ||
 				!sendCity ||
@@ -458,7 +454,7 @@ export default {
 			) {
 				return false
 			}
-			
+
 			const params = {
 				recieveAddresses: JSON.stringify(recieveAddresses),
 				sendingCodeId,
@@ -469,7 +465,7 @@ export default {
 				sendName,
 				sendMobile
 			}
-			
+
 			return params
 		},
 
@@ -563,7 +559,7 @@ export default {
 		        url: '/pagesPackage/newAddress/newAddress?mode=3'
 		    });
 		},
-		
+
 		/**
 		 * 跳转到地址解析页面
 		 */
@@ -991,14 +987,14 @@ export default {
 	.explain-popup-root {
 	  border-radius: 10rpx;
 	}
-	
+
 	.explain-popup {
 	  width: 540rpx;
 	  height: 707.8rpx;
 	  display: flex;
 	  flex-direction: column;
 	}
-	
+
 	.explain-popup .title {
 	  font-size: 32rpx;
 	  line-height: 32rpx;
@@ -1008,13 +1004,13 @@ export default {
 	  margin-left: 127rpx;
 	  margin-right: 127rpx;
 	}
-	
+
 	.explain-popup .close {
 	  position: absolute;
 	  right: 26rpx;
 	  top: 24rpx;
 	}
-	
+
 	.explain-popup .explain-info {
 	  font-size: 28rpx;
 	  line-height: 32rpx;
@@ -1022,7 +1018,7 @@ export default {
 	  display: flex;
 	  flex-direction: row;
 	}
-	
+
 	.explain-popup .explain-info .label {
 	  width: 36rpx;
 	  height: 36rpx;
@@ -1036,12 +1032,12 @@ export default {
 	  justify-content: center;
 	  align-items: center;
 	}
-	
+
 	.explain-popup .explain-info .text {
 	  width: 389rpx;
 	  text-align: justify;
 	}
-	
+
 	.explain-popup .address-explain {
 	  width: 448rpx;
 	  height: 168rpx;

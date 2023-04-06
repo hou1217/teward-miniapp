@@ -69,7 +69,6 @@ import {
   generateSendingCode,
   base64src,
   getSendingCodeForSet,
-  setBuriedPoint,
   sendCodeStatus
 } from '../../utils/service'
 
@@ -117,11 +116,6 @@ export default {
     } else {
       this.getSendingCodeByUser()
     }
-    const params = {
-      eventId: '45003'
-    }
-    setBuriedPoint(params)
-
     uni.getSystemInfo({
       success: res => {
         if (res.windowHeight > 650) {

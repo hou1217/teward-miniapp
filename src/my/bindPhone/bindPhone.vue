@@ -6,7 +6,7 @@
 
 <script>
 import iAccount from '@/components/account/index'
-import { saveUserMiniApp, wechatAuthBind, login, setBuriedPoint } from '../../utils/service'
+import { saveUserMiniApp, wechatAuthBind, login } from '../../utils/service'
 
 const app = getApp()
 export default {
@@ -29,8 +29,6 @@ export default {
    * 生命周期函数--监听页面初次渲染完成
    */
   onReady() {
-    // let params = { "eventId": "00003" }
-    // setBuriedPoint(params)
   },
   /**
    * 生命周期函数--监听页面显示
@@ -82,10 +80,6 @@ export default {
             })
             uni.hideLoading()
             this.flag = true
-            const params = {
-              eventId: '00004'
-            }
-            setBuriedPoint(params)
             if (this.options.from === 'scan' || this.options.from === 'ztoopen') {
               uni.navigateBack({
                 delta: -2
@@ -139,10 +133,6 @@ export default {
                 })
                 uni.hideLoading()
                 this.flag = true
-                const params = {
-                  eventId: '00004'
-                }
-                setBuriedPoint(params)
                 if (this.options.from === 'scan' || this.options.from === 'ztoopen') {
                   uni.navigateBack({
                     delta: -2

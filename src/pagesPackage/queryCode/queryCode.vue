@@ -22,7 +22,7 @@
 
 <script>
 import canvasdrawer from '@/components/canvasdrawer/canvasdrawer';
-import { getSendingCodeByUser, generateSendingCode, base64src, getSendingCodeInfo, setBuriedPoint } from '../../utils/service';
+import { getSendingCodeByUser, generateSendingCode, base64src, getSendingCodeInfo } from '../../utils/service';
 const app = getApp();
 const helpUrl =
   'https://mp.weixin.qq.com/s/7GVz3Aes_GGkGiw8-HE8-g';
@@ -60,10 +60,6 @@ export default {
    * 生命周期函数--监听页面加载
    */
   onLoad: function (options) {
-    let params = {
-      eventId: '45004'
-    };
-    setBuriedPoint(params);
 		uni.getSystemInfo({
 			success: (res) => {
 				if(res.windowHeight > 650) {
@@ -237,7 +233,7 @@ page{
 .shareDimensionCode {
     background-color: #ffffff;
 		color: #0659EE;
-    
+
 }
 .useHelp {
     display: flex;

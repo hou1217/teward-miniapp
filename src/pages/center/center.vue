@@ -145,7 +145,6 @@ import vanPopup from '../../components/popup/index'
 import {
   getCustomerUserInfo,
   wxGetUserInfo,
-  setBuriedPoint,
   miniappLogin,
   login,
   wxLogin,
@@ -480,11 +479,6 @@ export default {
           needLogin: true
         })
         this.closeAuthPopup() // 数据埋点
-
-        let params = {
-          eventId: '00002'
-        }
-        setBuriedPoint(params)
       })
     },
 

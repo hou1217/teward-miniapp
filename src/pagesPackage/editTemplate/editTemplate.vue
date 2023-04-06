@@ -48,7 +48,7 @@
 </template>
 
 <script>
-import { getMiniTemplateFields, savaOrUpdateMiniTemplateFields, getCustomerUserInfo, wxGetUserInfo, setBuriedPoint, miniappLogin, login, wxLogin } from '../../utils/service';
+import { getMiniTemplateFields, savaOrUpdateMiniTemplateFields, getCustomerUserInfo, wxGetUserInfo, miniappLogin, login, wxLogin } from '../../utils/service';
 const app = getApp();
 export default {
     data() {
