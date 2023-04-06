@@ -138,7 +138,6 @@ import {
   wxGetUserInfo,
   login,
   miniappLogin,
-  setBuriedPoint,
   wxLogin
 } from '../../../../utils/service.js'
 import { BleUtil } from '../../../../service/blePrinter'
@@ -316,10 +315,6 @@ export default {
           this.onShowClone3389({})
         })
         this.closeAuthPopup()
-        const params = {
-          eventId: '00002'
-        }
-        setBuriedPoint(params)
       })
     },
 

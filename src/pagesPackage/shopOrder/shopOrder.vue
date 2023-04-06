@@ -363,10 +363,6 @@ export default {
           })
         })
         this.closeAuthPopup()
-        const params = {
-          eventId: '00002'
-        }
-        setBuriedPoint(params)
       })
     },
     // 关闭授权弹窗

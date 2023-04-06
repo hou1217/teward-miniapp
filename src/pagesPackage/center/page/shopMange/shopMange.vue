@@ -87,7 +87,6 @@ import vanPopup from '../../../../components/popup/index'
 import {
   profileGetMiniAppShops,
   wxGetUserInfo,
-  setBuriedPoint,
   login,
   miniappLogin,
   wxLogin,
@@ -278,10 +277,6 @@ export default {
           this.onShowClone3389({})
         })
         this.closeAuthPopup()
-        const params = {
-          eventId: '00002'
-        }
-        setBuriedPoint(params)
       })
     },
 

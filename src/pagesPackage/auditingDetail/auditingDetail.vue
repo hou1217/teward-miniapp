@@ -159,8 +159,7 @@ import {
   queryProtocolInfo,
   getCustomerUserInfo,
   terminateRelation,
-  approveRemind,
-  setBuriedPoint
+  approveRemind
 } from '../../utils/service'
 import { makePhoneCall } from '../../utils/util.js'
 import vanPopup from '../../components/popup/index'
@@ -352,10 +351,6 @@ export default {
       })
         .then(res => {
           if (res.statusCode == 'S200') {
-            const params = {
-              eventId: '00009'
-            }
-            setBuriedPoint(params)
             uni.showModal({
               title: '',
               content: '已短信提醒快递员，请耐心等待~',

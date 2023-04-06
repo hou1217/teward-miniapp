@@ -973,7 +973,7 @@ export const wxGetUserInfo = () => {
       }
     })
   })
-} 
+}
 
 // 获取微信/支付宝登录凭证
 export const wxLogin = () => {
@@ -1389,43 +1389,7 @@ export const queryInterceptors = params => {
 export const setJuanPiKey = params => {
   return invokeAuthenticate(`${baseUrl}/juanPiAuthorization`, { data: params })
 } // ------------------------------------------------- 绑定店铺 end -----------------------------------------------------------
-// ------------------------------------------------- 数据埋点 start -----------------------------------------------------------
-// 数据埋点
-
-/**
- * eventId数据说明  例如：45001  45分支版本4.5.~  001第1个埋点
- * 45001 面单模板入口访问次数
- * 45002 选择一联单模板的次数
- * 45003 寄件码页面访问次数
- * 45004 查件码页面访问次数
- * 45005 快递查询页面访问次数
- * 45006 快递查询页面点击查询按钮正常查询的次数
- * 45007 共享电子面单使用记录页面的访问次数
- * 45008 共享电子面单管理页面的访问次数
- * */
-
-export const setBuriedPoint = params => {
-  return new Promise((resolve, reject) => {
-    wxLogin()
-      .then(res => {
-        params.buriedId = '1'
-        params.mainId = res.code
-
-        if (getApp().globalData.store.getters.userId) {
-          params.userId = getApp().globalData.store.getters.userId.toString()
-        }
-
-        params.channelId = getChannelId()
-        const data = { request: JSON.stringify(params) } // console.log("======>", data)
-
-        invokePermitNoOpenid(`${buriedPointUrl}/setBuriedPoint`, { data })
-        resolve()
-      })
-      .catch(err => {
-        reject()
-      })
-  })
-} // 获取订单详情
+// 获取订单详情
 
 export const selectOrderInfos = params => {
   return invokeAuthenticate(`${baseUrl}/selectOrderInfos`, { data: params })

@@ -1,4 +1,4 @@
-import { login, wxGetUserInfo, miniappLogin, wxLogin, setBuriedPoint } from '@/utils/service'
+import { login, wxGetUserInfo, miniappLogin, wxLogin } from '@/utils/service'
 
 export const commonMixin = {
   data() {
@@ -40,10 +40,6 @@ export const commonMixin = {
         if (self.pageName === 'home') {
           self.onShowClone3389({})
           self.onLoadClone3389({}, {}) // 事件埋点
-          const params = {
-            eventId: '00002'
-          }
-          setBuriedPoint(params)
         } else if (self.pageName === 'ztoopen') {
           self.reloadData()
         }

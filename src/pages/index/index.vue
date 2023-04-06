@@ -277,7 +277,6 @@ import { isNumber, getQueryVariable } from '../../utils/util'
 import { normal, menu, quickList } from './common/common'
 import {
   login,
-  setBuriedPoint,
   wxGetUserInfo,
   miniappLogin,
   wxLogin,

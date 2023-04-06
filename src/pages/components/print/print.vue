@@ -825,7 +825,6 @@ import {
   deleteOrder,
   setUserHobby,
   wxGetUserInfo,
-  setBuriedPoint,
   miniappLogin,
   login,
   sumbitProxyOrder,
@@ -1990,10 +1989,6 @@ export default {
           this.$emit('refreshLogin');
         });
         this.closeAuthPopup();
-        let params = {
-          eventId: '00002'
-        };
-        setBuriedPoint(params);
       });
     },
 

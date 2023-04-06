@@ -73,7 +73,6 @@ import {
   wxGetUserInfo,
   miniappLogin,
   login,
-  setBuriedPoint,
   wxLogin
 } from '../../utils/service'
 import { getQueryVariable } from '../../utils/util.js'
@@ -193,10 +192,6 @@ export default {
       login().then(() => {
         wxGetUserInfo().then(() => this.onLoadClone3389({}))
         this.closeAuthPopup()
-        const params = {
-          eventId: '00002'
-        }
-        setBuriedPoint(params)
       })
     },
 

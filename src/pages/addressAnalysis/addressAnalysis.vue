@@ -59,7 +59,7 @@
 
 <script>
 import vanPopup from '../../components/popup/index';
-import { parseAddress, wxGetUserInfo, miniappLogin, setBuriedPoint, login, wxLogin } from '../../utils/service';
+import { parseAddress, wxGetUserInfo, miniappLogin, login, wxLogin } from '../../utils/service';
 import { isBlank, validateAddress } from '../../utils/util';
 const app = getApp();
 export default {
@@ -207,10 +207,6 @@ export default {
 
             login().then(() => {
                 wxGetUserInfo();
-                let params = {
-                    eventId: '00002'
-                };
-                setBuriedPoint(params);
             });
             this.closeAuthPopup();
         },

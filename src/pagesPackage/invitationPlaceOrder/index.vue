@@ -54,7 +54,7 @@
             </view>
           </view>
 
-          
+
         </view>
 
         <view class="shopNameBox">
@@ -152,7 +152,7 @@
 			           class="poster"></image>
 			    <view class="invitationTotolText">分享海报邀请</view>
 			  </button>
-			
+
 			  <button open-type="share"
 			          class="shareBtn">
 			    <image src="/static/images/invatationLink.png"
@@ -161,7 +161,7 @@
 			  </button>
 			</view>
 		</view>
-        
+
 		<view class="cancelPop" @tap="closeInvitationPopup">取消</view>
       </view>
     </van-popup>
@@ -181,7 +181,6 @@ import {
   wxLogin,
   miniappLogin,
   login,
-  setBuriedPoint,
   generateShevlesNo,
   addShevles,
   base64src,
@@ -780,10 +779,6 @@ export default {
         });
         this.getDefaultSendAddress();
         this.closeAuthPopup();
-        let params = {
-          eventId: '00002'
-        };
-        setBuriedPoint(params);
       });
     },
 
@@ -1012,12 +1007,12 @@ export default {
   opacity: 1;
   margin: 50rpx auto 80rpx;
   border-radius: 41rpx;
-  
+
 }
 button[disabled]:not([type]) {
 	background: #00bd64;
 	opacity: 0.5;
-	
+
 	color: #fff;
 }
 .wxIco {
@@ -1041,7 +1036,7 @@ button[disabled]:not([type]) {
   font-weight: 500;
   padding: 30rpx;
   border-bottom: 1rpx solid #e1e1e1;
-  
+
 }
 
 .invitationTotolText {

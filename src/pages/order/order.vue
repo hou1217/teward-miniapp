@@ -48,7 +48,7 @@ import searchTime from '../components/searchTime/searchTime';
 import order from '../components/orderList/orderList';
 import vanPopup from '../../components/popup/index';
 import empty from '../components/empty/empty';
-import { searchMini, wxGetUserInfo, login, miniappLogin, setBuriedPoint, wxLogin } from '../../utils/service';
+import { searchMini, wxGetUserInfo, login, miniappLogin, wxLogin } from '../../utils/service';
 import regeneratorRuntime from '../../libs/regenerator';
 const app = getApp();
 export default {
@@ -224,10 +224,6 @@ export default {
             login().then(() => {
                 wxGetUserInfo();
                 this.closeAuthPopup();
-                let params = {
-                    eventId: '00002'
-                };
-                setBuriedPoint(params);
             });
         },
 
@@ -256,7 +252,7 @@ export default {
 
                 // const total = res.result.miniTotal;
                 this.currentTotal[index] = this.currentTotal[index] === -1 ? 0 : this.currentTotal[index];
-                
+
                 this.currentTotal[index] = this.currentTotal[index] + res.list.length;
                 this.currentPage[index] = res.current;
 				this.tabList[index].count = res.total

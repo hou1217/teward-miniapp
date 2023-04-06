@@ -61,7 +61,7 @@
 import searchTime from '../../pages/components/searchTime/searchTime';
 import empty from '../../pages/components/empty/empty';
 import vanPopup from '../../components/popup/index';
-import { myGoods, wxGetUserInfo, login, miniappLogin, setBuriedPoint, wxLogin, searchShevles } from '../../utils/service';
+import { myGoods, wxGetUserInfo, login, miniappLogin, wxLogin, searchShevles } from '../../utils/service';
 import regeneratorRuntime from '../../libs/regenerator';
 import { showToast } from '../../utils/util';
 const app = getApp();
@@ -261,10 +261,6 @@ export default {
 					this.onShowClone3389({});
 				});
 				this.closeAuthPopup();
-				let params = {
-					eventId: '00002'
-				};
-				setBuriedPoint(params);
 			});
 		},
 

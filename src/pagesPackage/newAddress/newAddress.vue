@@ -238,7 +238,7 @@ import vanPopup from '../../components/popup/index';
 import region from '../../components/region/region';
 import iIcon from '@/components/icon/index';
 import regeneratorRuntime from '../../libs/regenerator';
-import { addOrUpdateAddress, getGPSAddress, parseAddress, addOrUpdateSenderAddess, addOrUpdateReceiverAddess, setBuriedPoint, login, miniappLogin, wxGetUserInfo } from '../../utils/service';
+import { addOrUpdateAddress, getGPSAddress, parseAddress, addOrUpdateSenderAddess, addOrUpdateReceiverAddess, login, miniappLogin, wxGetUserInfo } from '../../utils/service';
 import { isBlank, isMobileOrTel, isMobile, validateAddress, parseAddAddress, changeTel } from '../../utils/util';
 const app = getApp()
 export default {
@@ -830,11 +830,6 @@ export default {
         console.log('用户拒绝授权');
         return;
       }
-
-      let params = {
-        eventId: '00002'
-      };
-      setBuriedPoint(params);
       login();
       this.closeAuthPopup();
     },
@@ -994,7 +989,7 @@ export default {
 							receive: receive
 					})
 			}
-			
+
       uni.navigateBack({
         delta: 1
       });

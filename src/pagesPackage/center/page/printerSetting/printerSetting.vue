@@ -61,7 +61,7 @@
 <script>
 import vanPopup from '../../../../components/popup/index';
 // pages/printer-setting/printer-setting.js
-import { queryDeviceDeploy, deleteDeviceDeploy, updateDeviceLabel, queryMiniTemplates, setBuriedPoint, cloudPrintScan } from '../../../../utils/service.js';
+import { queryDeviceDeploy, deleteDeviceDeploy, updateDeviceLabel, queryMiniTemplates, cloudPrintScan } from '../../../../utils/service.js';
 import { isBlank } from '../../../../utils/util.js';
 import { BleUtil } from '../../../../service/blePrinter';
 import regeneratorRuntime from '../../../../libs/regenerator';
@@ -129,14 +129,6 @@ export default {
          */
         setTemplate(e) {
             let printTemplate = e.currentTarget.dataset.item;
-
-            if (printTemplate.templateName.indexOf('一联单') !== -1) {
-                let params = {
-                    eventId: '45002'
-                };
-                setBuriedPoint(params);
-            }
-
             uni.setStorageSync('printTemplate', printTemplate);
             this.setData({
                 selectedIndex: e.currentTarget.dataset.index

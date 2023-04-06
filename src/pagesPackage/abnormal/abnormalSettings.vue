@@ -55,7 +55,7 @@
 <script>
 import vanPopup from '../../components/popup/index';
 import iIcon from '@/components/icon/index';
-import { getAbnormalDeploysMini, addOrUpdateAbnormalDeployMini, setBuriedPoint, wxGetUserInfo, login, miniappLogin, wxLogin } from '../../utils/service';
+import { getAbnormalDeploysMini, addOrUpdateAbnormalDeployMini, wxGetUserInfo, login, miniappLogin, wxLogin } from '../../utils/service';
 const app = getApp();
 export default {
 	components: {
@@ -169,7 +169,7 @@ export default {
 				})
 
 			} else {
-				
+
 				this.dayList = [...this.signList]
 				this.$nextTick(() => {
 					const index = this.signList.findIndex(item => item === this.signSelectDay)
@@ -221,7 +221,7 @@ export default {
 	}
 	.abnormal-select-day {
 		background-color: #F3F3F3;
-		
+
 		.bottom {
 			padding: 24rpx 30rpx 40rpx 30rpx;
 			background-color: #ffffff;
