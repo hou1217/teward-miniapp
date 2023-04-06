@@ -271,7 +271,7 @@
 import vanPopup from '../../components/popup/index'
 import timePicker from '../../components/time-picker/index'
 import { queryOrderNumMixin } from '@/pagesPackage/mixins/queryOrderNumMixin'
-import { getBills, login, wxGetUserInfo, setBuriedPoint, wxLogin, miniappLogin } from '../../utils/service'
+import { getBills, login, wxGetUserInfo, wxLogin, miniappLogin } from '../../utils/service'
 import { formatDate, mGetDate, isNumber } from '../../utils/util'
 
 const utils = require('../../utils/util')
@@ -941,10 +941,6 @@ export default {
           })
         })
         this.closeAuthPopup()
-        const params = {
-          eventId: '00002'
-        }
-        setBuriedPoint(params)
       })
     },
 

@@ -54,7 +54,7 @@
 
 <script>
 import vanPopup from '../../components/popup/index';
-import { queryMiniTemplatesNew, getCustomerUserInfo, wxGetUserInfo, setBuriedPoint, miniappLogin, login, wxLogin } from '../../utils/service';
+import { queryMiniTemplatesNew, getCustomerUserInfo, wxGetUserInfo, miniappLogin, login, wxLogin } from '../../utils/service';
 const app = getApp();
 export default {
 	components: {
@@ -119,10 +119,6 @@ export default {
     onLoad: function (options) {
         // this.getTemplate();
 		this.from = options.from
-        let params = {
-            eventId: '45001'
-        };
-        setBuriedPoint(params);
     },
     /**
      * 生命周期函数--监听页面初次渲染完成
@@ -208,10 +204,6 @@ export default {
 					});
 				});
 				this.closeAuthPopup();
-				let params = {
-					eventId: '00002'
-				};
-				setBuriedPoint(params);
 			});
 		},
 		// 关闭授权弹窗
@@ -282,14 +274,6 @@ export default {
          */
         bindPickerChange(e) {
             let printTemplate = this.templateArray[e.detail.value];
-
-            if (printTemplate.templateName.indexOf('一联单') !== -1) {
-                let params = {
-                    eventId: '45002'
-                };
-                setBuriedPoint(params);
-            }
-
             uni.setStorageSync('printTemplate', printTemplate);
             this.setData({
                 index: e.detail.value

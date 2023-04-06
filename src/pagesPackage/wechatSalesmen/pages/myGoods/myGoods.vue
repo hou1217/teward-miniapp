@@ -98,7 +98,6 @@ import {
   wxGetUserInfo,
   miniappLogin,
   login,
-  setBuriedPoint,
   wxLogin
 } from '../../../../utils/service.js'
 import regeneratorRuntime from '../../../../libs/regenerator'
@@ -251,10 +250,6 @@ export default {
           this.onShowClone3389({})
         })
         this.closeAuthPopup()
-        const params = {
-          eventId: '00002'
-        }
-        setBuriedPoint(params)
       })
     },
 

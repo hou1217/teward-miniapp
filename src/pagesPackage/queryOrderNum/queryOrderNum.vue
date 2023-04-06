@@ -79,7 +79,7 @@
 <script>
 // pages/deployFunctions/queryOrderNum.js
 import { isNumber, isMobile } from '../../utils/util.js';
-import { setBuriedPoint, getTraceInfo } from '../../utils/service.js';
+import { getTraceInfo } from '../../utils/service.js';
 import vanPopup from '../../components/popup/index';
 export default {
   components: {
@@ -112,20 +112,7 @@ export default {
         inputValue: billCode
       });
       this.imediateOrder()
-    } // 埋点
-
-    let params = {
-      eventId: '45005'
-    };
-    try {
-      setBuriedPoint(params).catch(err => {
-        console.log('埋点异常：' + err)
-      });
-    } catch (e) {
-      console.log('埋点异常：' + e)
-      //TODO handle the exception
     }
-
   },
   /**
    * 生命周期函数--监听页面显示
@@ -307,13 +294,6 @@ export default {
       } catch (err) {
         console.warn('查询运单', err);
       }
-
-      // 埋点
-
-      // let params = {
-      //     eventId: '45006'
-      // };
-      // setBuriedPoint(params);
     },
 
     /**

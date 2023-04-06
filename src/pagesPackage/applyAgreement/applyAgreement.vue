@@ -247,7 +247,6 @@ import vanPopup from '../../components/popup/index'
 import {
   parseAddress,
   applyProtocol,
-  setBuriedPoint,
   login,
   wxLogin,
   miniappLogin,
@@ -411,11 +410,6 @@ export default {
       // this.region = this.$mp.page.selectComponent('#region');
       const staffCode = options.staffCode
       const again = options.again ? true : false
-      let params = {
-        eventId: '00005'
-      }
-      setBuriedPoint(params)
-
       if (again) {
         app.globalData.getPreloadData('againApply').then(res => {
           if (!res[0].status) {
@@ -591,10 +585,6 @@ export default {
           this.init(this.options)
         })
         this.closeAuthPopup()
-        let params = {
-          eventId: '00002'
-        }
-        setBuriedPoint(params)
       })
     },
 
@@ -907,11 +897,6 @@ export default {
       })
         .then(res => {
           if (res.status) {
-            let params = {
-              eventId: '00006'
-            }
-            let that = this
-            setBuriedPoint(params)
             uni.hideLoading()
             uni.requestSubscribeMessage({
               tmplIds: ['qZWEs8GIvsozCrgfXfdrKV1EqgWwZuKtbzv3YKXwbi4'],

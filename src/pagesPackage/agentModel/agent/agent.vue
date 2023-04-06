@@ -147,7 +147,7 @@
 import canvasdrawer from '@/components/canvasdrawer/canvasdrawer';
 import vanPopup from '../../../components/popup/index';
 // pages/agent/agent.js
-import { wxGetUserInfo, wxLogin, miniappLogin, login, setBuriedPoint, base64src, getMyAgentList, querySupplierInfo, updateSupplierAgentRelationship } from '../../../utils/service';
+import { wxGetUserInfo, wxLogin, miniappLogin, login, base64src, getMyAgentList, querySupplierInfo, updateSupplierAgentRelationship } from '../../../utils/service';
 import regeneratorRuntime from '../../../libs/regenerator';
 const app = getApp();
 export default {
@@ -590,10 +590,6 @@ export default {
             login().then(() => {
                 wxGetUserInfo().then(() => {
                     this.closeAuthPopup();
-                    let params = {
-                        eventId: '00002'
-                    };
-                    setBuriedPoint(params);
                 });
             });
         },

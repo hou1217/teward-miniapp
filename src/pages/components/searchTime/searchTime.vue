@@ -281,7 +281,7 @@
 import vanPopup from '../../../components/popup/index'
 import regeneratorRuntime from '../../../libs/regenerator'
 import { getShopsData } from '../../../service/interface'
-import { wxGetUserInfo, setBuriedPoint, miniappLogin, login, wxLogin, onlineAuthShopApi } from '../../../utils/service'
+import { wxGetUserInfo, miniappLogin, login, wxLogin, onlineAuthShopApi } from '../../../utils/service'
 import { yearMonthDay, getMonthDays, formatDate } from '../../../utils/util'
 
 const app = getApp()
@@ -538,10 +538,6 @@ export default {
       login().then(() => {
         wxGetUserInfo()
         this.closeAuthPopup()
-        const params = {
-          eventId: '00002'
-        }
-        setBuriedPoint(params)
       })
     },
 

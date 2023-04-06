@@ -41,7 +41,7 @@
 </template>
 
 <script>
-import { login, setBuriedPoint, wechatAuthBind, wxGetUserInfo, loginWithAlipay } from '../../utils/service'
+import { login, wechatAuthBind, wxGetUserInfo, loginWithAlipay } from '../../utils/service'
 import { getPlatform } from '@/utils/compatible'
 import { tryGoToNewBill } from '../../utils/newBill'
 import { dto } from '@/utils/userDto.js'
@@ -80,10 +80,6 @@ export default {
     uni.reportAnalytics('visit_uv_new_source', {
       scene: app.globalData.scene
     })
-    const params = {
-      eventId: '00001'
-    }
-    setBuriedPoint(params)
   },
   /**
    * 生命周期函数--监听页面显示
@@ -131,11 +127,6 @@ export default {
         console.log('用户拒绝授权')
         return
       }
-
-      const params = {
-        eventId: '00002'
-      }
-      setBuriedPoint(params)
       this.flag = true
       uni.reLaunch({
         url: '/pages/index/index'

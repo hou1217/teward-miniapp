@@ -106,7 +106,6 @@ import {
   getMiniFileUrl,
   wxGetUserInfo,
   login,
-  setBuriedPoint,
   miniappLogin,
   wxLogin,
   limitAddressExportMaxCount
@@ -232,10 +231,6 @@ export default {
           this.onShowClone3389({})
         })
         this.closeAuthPopup()
-        const params = {
-          eventId: '00002'
-        }
-        setBuriedPoint(params)
       })
     },
     async downloadNew() {

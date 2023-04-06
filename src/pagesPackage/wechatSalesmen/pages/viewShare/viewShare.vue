@@ -79,7 +79,7 @@ import vanPopup from '../../../../components/popup/index'
 import shopList from '../../../components/shopList/shopList'
 import receiverInfo from '../../../components/receiverInfo/receiverInfo'
 import footerSubmit from '@/pagesPackage/components/footerSubmit/footerSubmit'
-import { bbkAddOrder, wxGetUserInfo, wxLogin, miniappLogin, login, setBuriedPoint } from '../../../../utils/service.js'
+import { bbkAddOrder, wxGetUserInfo, wxLogin, miniappLogin, login } from '../../../../utils/service.js'
 import regeneratorRuntime from '../../../../libs/regenerator'
 import { dto } from '../../../../utils/userDto'
 import { isAllFull } from '@/utils/validateInfo'
@@ -243,10 +243,6 @@ export default {
       })
       this.bindData(this)
       this.closeAuthPopup()
-      const params = {
-        eventId: '00002'
-      }
-      setBuriedPoint(params)
     },
 
     // 关闭授权弹窗
