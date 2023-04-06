@@ -2,76 +2,71 @@
   <view class="ticket-container">
     <!-- Tab布局 -->
     <view class="title">
-      <view :class="0 == currentIndex ? 'title-sel-selected' : 'title-sel'"
-            @tap.stop="titleClick(0)">
+      <view :class="0 == currentIndex ? 'title-sel-selected' : 'title-sel'" @tap.stop="titleClick(0)">
         <text>待发货</text>
-        <view class="line-style"
-              v-if="currentIndex == 0"></view>
+        <view v-if="currentIndex == 0" class="line-style"></view>
       </view>
-      <view :class="1 == currentIndex ? 'title-sel-selected' : 'title-sel'"
-            @tap.stop="titleClick(1)">
+      <view :class="1 == currentIndex ? 'title-sel-selected' : 'title-sel'" @tap.stop="titleClick(1)">
         <text>已发货</text>
-        <view class="line-style"
-              v-if="currentIndex == 1"></view>
+        <view v-if="currentIndex == 1" class="line-style"></view>
       </view>
     </view>
-    <mescroll-uni ref="mescrollRef"
-                  :page="pageName"
-                  :up="upOptions"
-                  :down="downOptions"
-                  :top="88"
-                  :safearea="true"
-                  :showEmpty="false"
-                  :bottom="isBottom"
-                  @init="initData"
-                  @up="upCallback"
-                  @down="downCallback"
-                  @emptyclick="emptyclick">
-      <view class="tab_list"
-            v-if="currentIndex === 0 ? Number(listData.myInviteList.length) : Number(listData.listInviteMy.length)">
+    <mescroll-uni
+      ref="mescrollRef"
+      :page="pageName"
+      :up="upOptions"
+      :down="downOptions"
+      :top="88"
+      :safearea="true"
+      :showEmpty="false"
+      :bottom="isBottom"
+      @init="initData"
+      @up="upCallback"
+      @down="downCallback"
+      @emptyclick="emptyclick"
+    >
+      <view
+        v-if="currentIndex === 0 ? Number(listData.myInviteList.length) : Number(listData.listInviteMy.length)"
+        class="tab_list"
+      >
         <!-- 内容布局 -->
         <view class="items_card">
-          <block v-for="(item, index) in currentIndex === 0 ? listData.myInviteList : listData.listInviteMy"
-                 :key="index">
-            <invite-order-item ref="inviteOrderItem"
-                               :index="currentIndex"
-                               :item="item"
-                               @orderDetail="orderDetail"></invite-order-item>
+          <block
+            v-for="(item, index) in currentIndex === 0 ? listData.myInviteList : listData.listInviteMy"
+            :key="index"
+          >
+            <invite-order-item
+              ref="inviteOrderItem"
+              :index="currentIndex"
+              :item="item"
+              @orderDetail="orderDetail"
+            ></invite-order-item>
           </block>
         </view>
       </view>
-      <view class="tab_list"
-            v-else>
+      <view v-else class="tab_list">
         <zto-list-empty emptyText="暂无记录"></zto-list-empty>
       </view>
     </mescroll-uni>
     <!--#ifdef MP-WEIXIN -->
     <!-- 授权弹窗 -->
-    <van-popup :show="authVisible"
-               custom-class="popup"
-               position="bottom"
-               @touchmove.prevent="touchmove"
-               @close="onCloseAuthPopup"
-               @click-overlay="onCloseAuthPopup">
+    <van-popup
+      :show="authVisible"
+      custom-class="popup"
+      position="bottom"
+      @touchmove.prevent="touchmove"
+      @close="onCloseAuthPopup"
+      @click-overlay="onCloseAuthPopup"
+    >
       <view class="PrinterTotol">
-        <view class="closePopup"
-              @tap="onCloseAuthPopup">x</view>
+        <view class="closePopup" @tap="onCloseAuthPopup">x</view>
         <view class="authText">欢迎使用中通快递管家</view>
-        <button v-if="canIUseGetUserProfile"
-                class="authWxLogin"
-                @tap="getUserProfile"
-                lang="zh_CN">
-          <image src="/static/images/wxIco.png"
-                 class="wxIco"></image>
+        <button v-if="canIUseGetUserProfile" class="authWxLogin" lang="zh_CN" @tap="getUserProfile">
+          <image src="/static/images/wxIco.png" class="wxIco"></image>
           <view>微信授权</view>
         </button>
-        <button v-else
-                class="authWxLogin"
-                open-type="getUserInfo"
-                @getuserinfo="getUserInfo"
-                lang="zh_CN">
-          <image src="/static/images/wxIco.png"
-                 class="wxIco"></image>
+        <button v-else class="authWxLogin" open-type="getUserInfo" lang="zh_CN" @getuserinfo="getUserInfo">
+          <image src="/static/images/wxIco.png" class="wxIco"></image>
           <view>微信授权</view>
         </button>
       </view>
@@ -82,14 +77,15 @@
 
 <script>
 import dayjs from 'dayjs'
-import MescrollUni from "@/uni_modules/mescroll-uni/components/mescroll-uni/mescroll-uni.vue";
-const app = getApp()
-import vanPopup from '../../components/popup/index';
-import ztoListEmpty from '../../components/zto-list-empty/zto-list-empty';
+import MescrollUni from '@/uni_modules/mescroll-uni/components/mescroll-uni/mescroll-uni.vue'
+import vanPopup from '../../components/popup/index'
+import ztoListEmpty from '../../components/zto-list-empty/zto-list-empty'
 import inviteOrderItem from './components/inviteOrderItem/inviteOrderItem'
 import { debounce } from '@/utils/util'
-import { bbkOrderList, sendCodeOrderList } from '@/utils/service';
+import { bbkOrderList, sendCodeOrderList } from '@/utils/service'
 import { commonMixin } from '@/utils/mixins/commonMixin'
+
+const app = getApp()
 
 export default {
   components: {
@@ -98,9 +94,7 @@ export default {
     inviteOrderItem,
     ztoListEmpty
   },
-  mixins: [
-    commonMixin
-  ],
+  mixins: [commonMixin],
   data() {
     return {
       pageName: 'myOrderList',
@@ -123,7 +117,7 @@ export default {
           safearea: false
         },
         empty: {
-          use: false, // 是否启用
+          use: false // 是否启用
         }
       },
       downOptions: {
@@ -149,19 +143,20 @@ export default {
         }
       },
       options: null,
-      deleteItemList: [{
-        text: '取消',
-        event: 'concel'
-      },
-      {
-        text: '确认',
-        event: 'confirm',
-        active: true
-      }],
+      deleteItemList: [
+        {
+          text: '取消',
+          event: 'concel'
+        },
+        {
+          text: '确认',
+          event: 'confirm',
+          active: true
+        }
+      ],
       // 暂存需要删除的对象
       deleteItem: {},
-      isLoading: true,
-
+      isLoading: true
     }
   },
   onLoad(options) {
@@ -176,15 +171,12 @@ export default {
   },
   async onShow() {
     const isLogin = await this.queryHandleUserAuth()
-    if (!isLogin) {
-      return
-    } else {
+    if (isLogin) {
       this.titleClick(this.currentIndex)
     }
   },
-  computed: {
-  },
-  onShareAppMessage(e) { },
+  computed: {},
+  onShareAppMessage(e) {},
   methods: {
     // 初始方法
     initData(mescroll) {
@@ -211,7 +203,7 @@ export default {
       this.handleClick(cIndex)
     },
     // eslint-disable-next-line space-before-function-paren
-    handleClick: debounce(function (cIndex) {
+    handleClick: debounce(function(cIndex) {
       this.$nextTick(() => {
         this.mescroll && this.mescroll.scrollTo(0)
         this.currentIndex = cIndex
@@ -248,7 +240,8 @@ export default {
         bbkOrderList(params)
           .then(res => {
             this.inviteList(res, 'unDeliver', 0)
-          }).catch(err => {
+          })
+          .catch(err => {
             this.isLoading = false
             this.mescroll.endByPage(0, 0)
           })
@@ -256,7 +249,8 @@ export default {
         sendCodeOrderList(params)
           .then(res => {
             this.inviteList(res, 'unDeliver', 0)
-          }).catch(err => {
+          })
+          .catch(err => {
             this.isLoading = false
             this.mescroll.endByPage(0, 0)
           })
@@ -269,7 +263,8 @@ export default {
         bbkOrderList(params)
           .then(res => {
             this.inviteList(res, 'deliver', 1)
-          }).catch(err => {
+          })
+          .catch(err => {
             this.isLoading = false
             this.mescroll.endByPage(0, 0)
           })
@@ -277,7 +272,8 @@ export default {
         sendCodeOrderList(params)
           .then(res => {
             this.inviteList(res, 'deliver', 1)
-          }).catch(err => {
+          })
+          .catch(err => {
             this.isLoading = false
             this.mescroll.endByPage(0, 0)
           })
@@ -303,14 +299,10 @@ export default {
 
       list = list.map(item => {
         if (item.orderDate) {
-          item.createTime = dayjs(item.orderDate).format(
-            'MM-DD HH:mm:ss'
-          )
+          item.createTime = dayjs(item.orderDate).format('MM-DD HH:mm:ss')
         }
         if (item.sendDate) {
-          item.sendDate = dayjs(item.sendDate).format(
-            'MM-DD HH:mm:ss'
-          )
+          item.sendDate = dayjs(item.sendDate).format('MM-DD HH:mm:ss')
         }
         const senderCity = item.sendCity
         const senderName = item.sendMan
@@ -336,12 +328,12 @@ export default {
       }, 500)
     },
     // 无数据时 展现 邀请下单按钮 点击 跳转邀请下单
-    emptyclick() {
-
-    },
+    emptyclick() {},
 
     orderDetail(item) {
-      const url = `${this.$urls.INVITE_ORDER_DEATIL}?from=${this.options.from ? this.options.from : ''}&&orderCode=${item.tid ? item.tid : ''}&billCode=${item.billCode ? item.billCode : ''}`
+      const url = `${this.$urls.INVITE_ORDER_DEATIL}?from=${this.options.from ? this.options.from : ''}&&orderCode=${
+        item.tid ? item.tid : ''
+      }&billCode=${item.billCode ? item.billCode : ''}`
       console.log('-----orderDetail:', url)
       uni.navigateTo({
         url
@@ -352,5 +344,5 @@ export default {
 </script>
 
 <style lang="scss" scoped>
-@import "./style.scss";
+@import './style.scss';
 </style>

@@ -1304,11 +1304,11 @@ export default {
 
       if (successCount === 0) {
         uni.navigateTo({
-          url: `/pages/submitResult/index?navigationTitle=提交给供货商&title=订单提交给供货商失败&errorMessage=${errorMessage}`
+          url: `/my/submitResult/index?navigationTitle=提交给供货商&title=订单提交给供货商失败&errorMessage=${errorMessage}`
         })
       } else {
         uni.navigateTo({
-          url: `/pages/submitResult/index?navigationTitle=提交给供货商&title=订单已提交到供货商&successNum=${successCount}&failNum=${failCount}`
+          url: `/my/submitResult/index?navigationTitle=提交给供货商&title=订单已提交到供货商&successNum=${successCount}&failNum=${failCount}`
         })
       }
     },
@@ -2495,7 +2495,7 @@ export default {
             uni.hideLoading()
             // 提交成功落地页
             uni.navigateTo({
-              url: `/pages/submitResult/index?navigationTitle=提交结果&title=订单已提交到快递员&successNum=${res.result.successCount}&failNum=${res.result.failCount}`
+              url: `/my/submitResult/index?navigationTitle=提交结果&title=订单已提交到快递员&successNum=${res.result.successCount}&failNum=${res.result.failCount}`
             })
           }
           uni.hideLoading()

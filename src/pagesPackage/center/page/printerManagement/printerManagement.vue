@@ -7,37 +7,37 @@
           <view class="tips-title">打印机开启长连接模式</view>
           <view class="tips-content">连接期间，他人无法连接上该打印机</view>
         </view>
-        <switch class="switch"
-                :checked="keepAlived"
-                @change="onChange"
-                size="24px"
-                color="#0659EE" />
+        <switch class="switch" :checked="keepAlived" size="24px" color="#0659EE" @change="onChange" />
       </view>
 
       <!-- 当前打印机 -->
-      <view class="added"
-            v-if="userLastPrinter.deviceId">
+      <view v-if="userLastPrinter.deviceId" class="added">
         <view class="addedHeader">
           <text class="addedTitle">已配对设备</text>
         </view>
         <view class="addedMain">
-          <view class="printerList"
-                @tap="linkPrinter"
-                :data-item="userLastPrinter">
+          <view class="printerList" :data-item="userLastPrinter" @tap="linkPrinter">
             <view class="left_item">
               <view class="printer-name">
                 {{ userLastPrinter.flag == 0 ? '蓝' : '云' }} {{ userLastPrinter.deviceLabel || userLastPrinter.name }}
-                {{ userLastPrinter.flag == 0 ? (userLastPrinter.deviceMac ? '(' + userLastPrinter.deviceMac + ')' : '') : '' }}
+                {{
+                  userLastPrinter.flag == 0
+                    ? userLastPrinter.deviceMac
+                      ? '(' + userLastPrinter.deviceMac + ')'
+                      : ''
+                    : ''
+                }}
               </view>
               <view class="template-name">{{ printTemplate.templateName }}</view>
             </view>
-            <view class="right_item"
-                  style="color: #0659EE">
+            <view class="right_item" style="color: #0659EE">
               {{ userLastPrinter.isLink ? '已连接' : '未连接' }}
-              <image class="icon"
-                     src="/static/pages/images/info_circle.png"
-                     :data-printer="userLastPrinter"
-                     @tap.stop.prevent="printerSetting" />
+              <image
+                class="icon"
+                src="/static/pages/images/info_circle.png"
+                :data-printer="userLastPrinter"
+                @tap.stop.prevent="printerSetting"
+              />
             </view>
           </view>
         </view>
@@ -47,63 +47,59 @@
       <view class="added">
         <view class="addedHeader">
           <text class="addedTitle">添加设备</text>
-          <text class="connected-help"
-                @tap="connectedHelp">连接帮助</text>
+          <text class="connected-help" @tap="connectedHelp">连接帮助</text>
         </view>
 
-        <view class="addedMain"
-              v-if="userLastPrinter.deviceId !== item.deviceId"
-              :data-printer="item"
-              v-for="(item, index) in printerList"
-              :key="index">
-          <view class="printerList"
-                @tap.stop.prevent="linkPrinter"
-                :data-item="item">
+        <view
+          v-for="(item, index) in printerList"
+          v-if="userLastPrinter.deviceId !== item.deviceId"
+          :key="index"
+          class="addedMain"
+          :data-printer="item"
+        >
+          <view class="printerList" :data-item="item" @tap.stop.prevent="linkPrinter">
             <view class="left_item">
               <view class="printer-name">
-                {{ item.flag > 0 ? '云' : '蓝' }} {{ item.deviceLabel || item.name }} {{ item.flag == 0 ? '(' + item.deviceMac + ')' : '' }}
+                {{ item.flag > 0 ? '云' : '蓝' }} {{ item.deviceLabel || item.name }}
+                {{ item.flag == 0 ? '(' + item.deviceMac + ')' : '' }}
               </view>
-              <view class="template-name"
-                    v-if="item.hasConnected">最近连接</view>
+              <view v-if="item.hasConnected" class="template-name">最近连接</view>
             </view>
-            <text class="right_item"
-                  style="color: #666666">添加</text>
+            <text class="right_item" style="color: #666666">添加</text>
           </view>
         </view>
       </view>
 
-      <view class="loading"
-            v-if="isSearch">
+      <view v-if="isSearch" class="loading">
         <image src="/static/pages/images/loading.gif" />
         <text>搜索中</text>
       </view>
 
       <!-- 无打印机 -->
-      <view class="tips"
-            v-if="printerList.length > 0 || isSearch">
+      <view v-if="printerList.length > 0 || isSearch" class="tips">
         <text class="tips_ps">你还没有添加打印机信息</text>
         <view class="tip_help">
           <text>如何添加打印机?</text>
-          <text>蓝牙打印机：点击下方的【搜索添加打印机】，到添加蓝牙打印机界面，通过手机蓝牙搜索附近的蓝牙打印机，添加成功后使用。</text>
+          <text
+            >蓝牙打印机：点击下方的【搜索添加打印机】，到添加蓝牙打印机界面，通过手机蓝牙搜索附近的蓝牙打印机，添加成功后使用。</text
+          >
           <text>云打印机：点击下方的【扫码添加云打印机】，扫描云打印机二维码，绑定添加成功后使用。</text>
         </view>
       </view>
 
       <!-- 云打印机说明 -->
-      <view class="instructions"
-            @tap.stop.prevent="jump">
-        <image class="feedback"
-               src="/static/pages/images/feedback.png"></image>
+      <view class="instructions" @tap.stop.prevent="jump">
+        <image class="feedback" src="/static/pages/images/feedback.png"></image>
         <text>云打印机说明</text>
       </view>
 
       <!-- 底部按钮区 -->
-	              <view class="btn_bottom_fixed">
-	                  <button @tap.stop.prevent="scanCodeToAddCloudPrinter" data-cloud-Print="1">扫码添加云打印机</button>
-	                  <!-- <button catchtap='startScan'>搜索蓝牙打印机</button> -->
-	                  <button v-if="!isSearch" @tap.stop.prevent="startScan">搜索蓝牙打印机</button>
-	                  <button v-else @tap.stop.prevent="stopBluetoothDevicesDiscovery">停止搜索</button>
-	              </view>
+      <view class="btn_bottom_fixed">
+        <button data-cloud-Print="1" @tap.stop.prevent="scanCodeToAddCloudPrinter">扫码添加云打印机</button>
+        <!-- <button catchtap='startScan'>搜索蓝牙打印机</button> -->
+        <button v-if="!isSearch" @tap.stop.prevent="startScan">搜索蓝牙打印机</button>
+        <button v-else @tap.stop.prevent="stopBluetoothDevicesDiscovery">停止搜索</button>
+      </view>
 
       <!-- <bottom-printer :isSearch="isSearch"
                       @scanCodeToAddCloudPrinter="scanCodeToAddCloudPrinter"
@@ -112,22 +108,19 @@
     </view>
 
     <!-- 授权弹窗 -->
-    <van-popup :show="authVisible"
-               custom-class="popup"
-               position="bottom"
-               @touchmove.native.stop.prevent="touchmove"
-               @close="closeAuthPopup"
-               @click-overlay="closeAuthPopup">
+    <van-popup
+      :show="authVisible"
+      custom-class="popup"
+      position="bottom"
+      @touchmove.native.stop.prevent="touchmove"
+      @close="closeAuthPopup"
+      @click-overlay="closeAuthPopup"
+    >
       <view class="authPrinterTotol">
-        <view class="closePopup"
-              @tap="closeAuthPopup">x</view>
+        <view class="closePopup" @tap="closeAuthPopup">x</view>
         <view class="authText">欢迎使用中通快递管家</view>
-        <button class="authWxLogin"
-                open-type="getUserInfo"
-                @getuserinfo="getUserInfo"
-                lang="zh_CN">
-          <image src="/static/images/wxIco.png"
-                 class="wxIco"></image>
+        <button class="authWxLogin" open-type="getUserInfo" lang="zh_CN" @getuserinfo="getUserInfo">
+          <image src="/static/images/wxIco.png" class="wxIco"></image>
           <view>微信授权</view>
         </button>
       </view>
@@ -136,7 +129,7 @@
 </template>
 
 <script>
-import vanPopup from '../../../../components/popup/index';
+import vanPopup from '../../../../components/popup/index'
 import {
   queryDeviceDeploy,
   deleteDeviceDeploy,
@@ -147,14 +140,15 @@ import {
   miniappLogin,
   setBuriedPoint,
   wxLogin
-} from '../../../../utils/service.js';
-import { BleUtil } from '../../../../service/blePrinter';
-import { isBlank, getQueryVariable } from '../../../../utils/util.js';
-import regeneratorRuntime from '../../../../libs/regenerator';
+} from '../../../../utils/service.js'
+import { BleUtil } from '../../../../service/blePrinter'
+import { isBlank, getQueryVariable } from '../../../../utils/util.js'
+import regeneratorRuntime from '../../../../libs/regenerator'
 import bottomPrinter from '../../../components/bottomPrinter/bottomPrinter'
-const app = getApp();
-var scanTimeout = null;
-const bleUtil = new BleUtil();
+
+const app = getApp()
+var scanTimeout = null
+const bleUtil = new BleUtil()
 export default {
   components: {
     vanPopup,
@@ -193,14 +187,14 @@ export default {
       keepAlived: true,
 
       authVisible: false
-    };
+    }
   },
   onBackPress(event) {
     // #ifndef MP-WEIXIN
-    let lastPage = getCurrentPages()[getCurrentPages().length - 2];
+    const lastPage = getCurrentPages()[getCurrentPages().length - 2]
     lastPage.setData({
       refreshFlag: true
-    });
+    })
     console.log(event)
     // #endif
   },
@@ -208,306 +202,305 @@ export default {
   /**
    * 生命周期函数--监听页面加载
    */
-  onLoad: function (options) {
+  onLoad(options) {
     if (options.from) {
       this.setData({
         from: options.from
-      });
+      })
     }
 
     this.setData({
       keepAlived: app.globalData.store.getters.keepAlived
-    });
+    })
 
     if (!app.globalData.store.getters.mobile || !app.globalData.store.getters.userInfo) {
-      return;
+      return
     }
 
     if (app.globalData.store.getters.connectedPrinter && app.globalData.store.getters.connectedPrinter.flag == 0) {
-      bleUtil.getBluetoothDevices((devices) => {
+      bleUtil.getBluetoothDevices(devices => {
         // 停止搜索变量赋值
         this.setData({
           foundDevices: devices
-        });
-        this.refreshPrinter();
-      });
+        })
+        this.refreshPrinter()
+      })
     } else {
-      this.doSearch();
+      this.doSearch()
     }
   },
   /**
    * 生命周期函数--监听页面卸载
    */
-  onUnload: function () {
-    let lastPage = getCurrentPages()[getCurrentPages().length - 2];
+  onUnload() {
+    const lastPage = getCurrentPages()[getCurrentPages().length - 2]
     lastPage.setData({
       refreshFlag: true
-    });
-    this.stopBluetoothDevicesDiscovery();
+    })
+    this.stopBluetoothDevicesDiscovery()
   },
   /**
    * 生命周期函数--监听页面显示
    */
-  onShow: function () {
-    this.onShowClone3389();
+  onShow() {
+    this.onShowClone3389()
   },
   methods: {
     /**
      * 生命周期函数--监听页面显示
      */
-    onShowClone3389: function () {
-      this.refreshUserLasePrinter();
+    onShowClone3389() {
+      this.refreshUserLasePrinter()
 
       if (!app.globalData.store.getters.mobile || !app.globalData.store.getters.userInfo) {
-        return;
+        return
       }
 
-      this.getPrinterList();
+      this.getPrinterList()
     },
 
-    handleUserAuth: function () {
+    handleUserAuth() {
       if (!app.globalData.store.getters.mobile || !app.globalData.store.getters.userInfo) {
-        wxGetUserInfo().then((res) => {
+        wxGetUserInfo().then(res => {
           if (!res) {
             this.setData({
               authVisible: true
-            });
-            return false;
-          } else {
-            wxLogin()
-              .then((res) => miniappLogin(res))
-              .then((res) => {
-                if (!res) {
-                  uni.showModal({
-                    title: '温馨提示',
-                    content: '登录后才可进行更多操作，请登录',
-                    cancelText: '暂不登录',
-                    confirmText: '立即登录',
-                    cancelColor: '#333333',
-                    confirmColor: '#0659EE',
-                    success: function (res) {
-                      uni.hideLoading();
-
-                      if (res.confirm) {
-                        uni.navigateTo({
-                          url: '/pages/authorization/authorization'
-                        });
-                      } else if (res.cancel) {
-                        //
-                      }
-                    }
-                  });
-                  return false;
-                }
-
-                return true;
-              });
+            })
+            return false
           }
-        });
-        return false;
+          wxLogin()
+            .then(res => miniappLogin(res))
+            .then(res => {
+              if (!res) {
+                uni.showModal({
+                  title: '温馨提示',
+                  content: '登录后才可进行更多操作，请登录',
+                  cancelText: '暂不登录',
+                  confirmText: '立即登录',
+                  cancelColor: '#333333',
+                  confirmColor: '#0659EE',
+                  success(res) {
+                    uni.hideLoading()
+
+                    if (res.confirm) {
+                      uni.navigateTo({
+                        url: '/pages/authorization/authorization'
+                      })
+                    } else if (res.cancel) {
+                      //
+                    }
+                  }
+                })
+                return false
+              }
+
+              return true
+            })
+        })
+        return false
       }
 
-      return true;
+      return true
     },
 
-    getUserInfo: function (e) {
+    getUserInfo(e) {
       if (e.detail.errMsg == 'getUserInfo:fail auth deny') {
-        uni.hideLoading();
-        this.closeAuthPopup();
-        console.log('用户拒绝授权');
-        return;
+        uni.hideLoading()
+        this.closeAuthPopup()
+        console.log('用户拒绝授权')
+        return
       }
 
       login().then(() => {
         wxGetUserInfo().then(() => {
-          this.onShowClone3389({});
-        });
-        this.closeAuthPopup();
-        let params = {
+          this.onShowClone3389({})
+        })
+        this.closeAuthPopup()
+        const params = {
           eventId: '00002'
-        };
-        setBuriedPoint(params);
-      });
+        }
+        setBuriedPoint(params)
+      })
     },
 
     // 关闭授权弹窗
-    closeAuthPopup: function () {
+    closeAuthPopup() {
       this.setData({
         authVisible: false
-      });
+      })
     },
 
-    doSearch: function () {
-		console.log('doSearch=======')
-      const that = this; //判断用户微信版本是否支持蓝牙
+    doSearch() {
+      console.log('doSearch=======')
+      const that = this // 判断用户微信版本是否支持蓝牙
 
       if (!app.globalData.supportBlue) {
         // 开始搜索变量赋值
-        that.showModal('您当前微信版本太低，请升级到最新版本使用');
-        return;
+        that.showModal('您当前微信版本太低，请升级到最新版本使用')
+        return
       }
 
       this.setData({
         isSearch: true
-      });
+      })
       bleUtil
         .checkBluetoothAdapterAvailable()
-        .then((res) => {
+        .then(res => {
           console.log(res)
           if (res.available) {
-            scanTimeout = setTimeout(function () {
-				console.log('scanTimeout =============')
-              that.stopBluetoothDevicesDiscovery();
+            scanTimeout = setTimeout(function() {
+              console.log('scanTimeout =============')
+              that.stopBluetoothDevicesDiscovery()
 
               if (that.foundDevices.length == 0) {
-                that.showModal('附近没有搜索到打印机，请尝试重启打印机');
+                that.showModal('附近没有搜索到打印机，请尝试重启打印机')
               }
-            }, 30000);
+            }, 30000)
             bleUtil.startDiscovery(
               false,
-              (devices) => {
-				  console.log('bleUtil.startDiscovery==========', devices)
+              devices => {
+                console.log('bleUtil.startDiscovery==========', devices)
                 // 停止搜索变量赋值
                 that.setData({
                   foundDevices: devices
-                });
-                that.refreshPrinter();
+                })
+                that.refreshPrinter()
               },
               () => {
-                that.showModal('手机蓝牙未开启,请前往开启');
-                that.endSearch();
-                that.clearScanTimeout();
+                that.showModal('手机蓝牙未开启,请前往开启')
+                that.endSearch()
+                that.clearScanTimeout()
               }
-            );
+            )
           } else {
-            that.showModal('手机蓝牙未开启,请前往开启');
-            that.endSearch();
+            that.showModal('手机蓝牙未开启,请前往开启')
+            that.endSearch()
           }
         })
-        .catch((err) => {
+        .catch(err => {
           console.log(err)
-          that.showModal('手机蓝牙未开启,请前往开启');
-          that.endSearch();
-        });
+          that.showModal('手机蓝牙未开启,请前往开启')
+          that.endSearch()
+        })
     },
 
-    showModal: function (errMsg, title) {
+    showModal(errMsg, title) {
       uni.showModal({
         showCancel: false,
-        title: title ? title : '提示',
+        title: title || '提示',
         content: errMsg,
         confirmColor: '#0659EE'
-      });
+      })
     },
 
     /**
      * 设置打印机长连接开关
      */
-    onChange: function (e) {
+    onChange(e) {
       // 需要手动对 keepAlived 状态进行更新
       this.setData({
         keepAlived: e.detail.value
-      });
+      })
       uni.setStorageSync('keepAlived', {
         keepAlived: e.detail.value
-      });
+      })
       app.globalData.store.dispatch('setState', {
         keepAlived: e.detail.value
-      });
+      })
     },
 
     // 开始搜索
     async startScan(e) {
-      app.mtj.trackEvent('scan_printer');
-      await bleUtil.closeBL();
-      this.doSearch();
+      await bleUtil.closeBL()
+      this.doSearch()
     },
 
     /**
      * 停止搜索&更新状态
      */
     stopBluetoothDevicesDiscovery() {
-      app.mtj.trackEvent('stop_scan_printer');
-
       if (this.isSearch) {
-        this.clearScanTimeout();
-        this.endSearch();
-        uni.stopBluetoothDevicesDiscovery();
+        this.clearScanTimeout()
+        this.endSearch()
+        uni.stopBluetoothDevicesDiscovery()
       }
     },
 
     // 结束搜索时更新状态
-    endSearch: function () {
+    endSearch() {
       this.setData({
         isSearch: false
-      });
+      })
     },
 
     /**
      * 清除搜索定时器
      */
-    clearScanTimeout: function () {
+    clearScanTimeout() {
       if (scanTimeout != null) {
-        clearTimeout(scanTimeout);
-        scanTimeout = null;
+        clearTimeout(scanTimeout)
+        scanTimeout = null
       }
     },
 
     /**
      *  打印机设置
      */
-    printerSetting: function (e) {
+    printerSetting(e) {
       uni.navigateTo({
         url: '../printerSetting/printerSetting'
-      });
+      })
     },
 
     /**
      * 连接打印机
      */
-    linkPrinter: async function (e) {
+    async linkPrinter(e) {
       if (!this.handleUserAuth()) {
-        return;
+        return
       }
 
-      let printer = (e.currentTarget && e.currentTarget.dataset.item) || e;
+      const printer = (e.currentTarget && e.currentTarget.dataset.item) || e
 
-      if (printer.deviceId == (app.globalData.store.getters.connectedPrinter && app.globalData.store.getters.connectedPrinter.deviceId)) {
-        return;
+      if (
+        printer.deviceId ==
+        (app.globalData.store.getters.connectedPrinter && app.globalData.store.getters.connectedPrinter.deviceId)
+      ) {
+        return
       }
 
       if (!printer.flag || printer.flag == 0) {
-        this.stopBluetoothDevicesDiscovery(); // 生成连接蓝牙需要的参数
+        this.stopBluetoothDevicesDiscovery() // 生成连接蓝牙需要的参数
 
-        printer['characteristic'] = {
+        printer.characteristic = {
           indicate: null,
           notify: null,
           read: null,
           write: null
-        };
-        printer['serviceId'] = null; // 连接蓝牙
+        }
+        printer.serviceId = null // 连接蓝牙
 
-        await bleUtil.closeBL();
+        await bleUtil.closeBL()
         bleUtil
           .createBLEConnection(printer)
-          .then((res) => {
-            this.saveDeviceDeploy(printer);
-            this.refreshPrinter(this.isFromNewOrder); // 监听蓝牙连接状态
+          .then(res => {
+            this.saveDeviceDeploy(printer)
+            this.refreshPrinter(this.isFromNewOrder) // 监听蓝牙连接状态
 
-            uni.onBLEConnectionStateChange((res) => {
-              console.log('蓝牙连接状态变化', res);
+            uni.onBLEConnectionStateChange(res => {
+              console.log('蓝牙连接状态变化', res)
 
               if (!res.connected) {
                 app.globalData.store.dispatch('setState', {
                   connectedPrinter: null
-                });
-                this.refreshUserLasePrinter();
+                })
+                this.refreshUserLasePrinter()
               }
-            });
+            })
           })
-          .catch((err) => {
-            let errMsg = (err && err.errMsg) || '';
-            let errCode = (err && err.errCode) || '';
+          .catch(err => {
+            const errMsg = (err && err.errMsg) || ''
+            const errCode = (err && err.errCode) || ''
 
             if (errCode === 10001 || (errMsg && errMsg.indexOf('10001') >= 0)) {
               uni.showModal({
@@ -515,7 +508,7 @@ export default {
                 title: '连接失败',
                 content: '手机蓝牙未开启,请前往开启',
                 confirmColor: '#0659EE'
-              });
+              })
             } else {
               uni.showModal({
                 showCancel: false,
@@ -523,34 +516,39 @@ export default {
                 content: '请检查蓝牙打印设备 ‘是否开启’ 或 ‘是否在通信范围内’ 或 ‘是否有可用的服务’...',
                 cancelColor: '#333333',
                 confirmColor: '#0659EE'
-              });
+              })
             }
 
-            console.warn('连接蓝牙失败');
-          });
+            console.warn('连接蓝牙失败')
+          })
       } else {
-        if (app.globalData.store.getters && app.globalData.store.getters.connectedPrinter && (app.globalData.store.getters.connectedPrinter.flag == 0 || !app.globalData.store.getters.connectedPrinter.flag)) {
-          await bleUtil.closeBL();
+        if (
+          app.globalData.store.getters &&
+          app.globalData.store.getters.connectedPrinter &&
+          (app.globalData.store.getters.connectedPrinter.flag == 0 ||
+            !app.globalData.store.getters.connectedPrinter.flag)
+        ) {
+          await bleUtil.closeBL()
         } // 如果是云打印机，只是进行当前连接打印机与上次使用打印机进行同步，这样打印机状态就变成已连接的云打印机了
 
         app.globalData.store.dispatch('setState', {
           userLastPrinter: printer,
           connectedPrinter: printer
-        });
-        uni.setStorageSync('userLastPrinter', printer);
-        this.refreshPrinter(this.isFromNewOrder);
+        })
+        uni.setStorageSync('userLastPrinter', printer)
+        this.refreshPrinter(this.isFromNewOrder)
       }
     },
 
-    isFromNewOrder: function () {
+    isFromNewOrder() {
       if (this.from === 'newOrder') {
-        let lastPage = getCurrentPages()[getCurrentPages().length - 2];
+        const lastPage = getCurrentPages()[getCurrentPages().length - 2]
         lastPage.setData({
           refreshFlag: true
-        });
+        })
         uni.navigateBack({
           delta: 1
-        });
+        })
         return false
       }
     },
@@ -558,169 +556,171 @@ export default {
     /**
      * 获取后台存储的已添加的打印机列表，并显示连接状态
      */
-    getPrinterList: function () {
+    getPrinterList() {
       if (!this.handleUserAuth()) {
-        return;
+        return
       } // 查询已添加的打印机列表
 
       queryDeviceDeploy({}).then(
-        (res) => {
+        res => {
           if (res.status) {
             this.setData({
               devices: res.result
-            });
-            this.refreshPrinter();
+            })
+            this.refreshPrinter()
           } else {
             uni.showToast({
               title: res.message,
               icon: 'none',
               mask: true
-            });
+            })
           }
         },
-        (err) => {
-          console.warn('查询打印机列表失败', err);
+        err => {
+          console.warn('查询打印机列表失败', err)
         }
-      );
+      )
     },
 
     /**
      * 刷新打印机列表
      */
-    refreshPrinter: function (callback) {
-      let that = this;
-      let newPrinters = []; //搜索到的设备列表
+    refreshPrinter(callback) {
+      const that = this
+      let newPrinters = [] // 搜索到的设备列表
 
-      that.refreshUserLasePrinter(); //搜索到的设备（无序）
+      that.refreshUserLasePrinter() // 搜索到的设备（无序）
 
-      that.foundDevices.forEach(function (e) {
-        //最近使用的设备
-        const idx = that.inArray(that.devices, 'deviceId', e.deviceId);
-
-        if (idx > -1) {
-          let printer = that.devices[idx];
-          printer['name'] = e['name'];
-          e = printer;
-        } //连接过的设备作标识
+      that.foundDevices.forEach(function(e) {
+        // 最近使用的设备
+        const idx = that.inArray(that.devices, 'deviceId', e.deviceId)
 
         if (idx > -1) {
-          e['hasConnected'] = true;
+          const printer = that.devices[idx]
+          printer.name = e.name
+          e = printer
+        } // 连接过的设备作标识
+
+        if (idx > -1) {
+          e.hasConnected = true
         } else {
-          e['hasConnected'] = false;
-        } //排序用
+          e.hasConnected = false
+        } // 排序用
 
         if (idx > -1) {
-          e['idx'] = idx;
+          e.idx = idx
         } else {
-          e['idx'] = 10000;
+          e.idx = 10000
         }
 
-        newPrinters.push(e);
-      });
-      let cloudPrinter = that.devices.filter(function (item, index, array) {
+        newPrinters.push(e)
+      })
+      const cloudPrinter = that.devices.filter(function(item, index, array) {
         if (item.flag > 0) {
-          item['idx'] = index;
-          item['hasConnected'] = true;
+          item.idx = index
+          item.hasConnected = true
         }
 
-        return item.flag > 0;
-      });
-      newPrinters = newPrinters.concat(cloudPrinter); //排序，最近连接过的打印机排在前面
+        return item.flag > 0
+      })
+      newPrinters = newPrinters.concat(cloudPrinter) // 排序，最近连接过的打印机排在前面
 
-      newPrinters.sort(function (a, b) {
-        return a.idx - b.idx;
-      });
+      newPrinters.sort(function(a, b) {
+        return a.idx - b.idx
+      })
       that.setData(
         {
           printerList: newPrinters
         },
         () => {
           if (callback) {
-            callback();
+            callback()
           }
         }
-      );
+      )
     },
 
-    refreshUserLasePrinter: function () {
-      let userLastPrinter =
+    refreshUserLasePrinter() {
+      let userLastPrinter
+      userLastPrinter =
         uni.getStorageSync('userLastPrinter') && uni.getStorageSync('userLastPrinter').deviceId
           ? (userLastPrinter = uni.getStorageSync('userLastPrinter'))
-          : (userLastPrinter = null);
+          : (userLastPrinter = null)
 
-      if ((app.globalData.store.getters.connectedPrinter && app.globalData.store.getters.connectedPrinter.deviceId) == (userLastPrinter && userLastPrinter.deviceId)) {
+      if (
+        (app.globalData.store.getters.connectedPrinter && app.globalData.store.getters.connectedPrinter.deviceId) ==
+        (userLastPrinter && userLastPrinter.deviceId)
+      ) {
         if (userLastPrinter) {
-          userLastPrinter['isLink'] = true;
+          userLastPrinter.isLink = true
         }
-      } else {
-        if (userLastPrinter) {
-          userLastPrinter['isLink'] = false;
-        }
+      } else if (userLastPrinter) {
+        userLastPrinter.isLink = false
       }
 
-      const printTemplate = uni.getStorageSync('printTemplate');
+      const printTemplate = uni.getStorageSync('printTemplate')
       this.setData({
-        userLastPrinter: userLastPrinter,
-        printTemplate: printTemplate
-      });
+        userLastPrinter,
+        printTemplate
+      })
     },
 
     inArray(arr, key, val) {
       for (let i = 0; i < arr.length; i++) {
         if (arr[i][key] === val) {
-          return i;
+          return i
         }
       }
 
-      return -1;
+      return -1
     },
 
     /**
      * 跳转连接帮助
      */
-    connectedHelp: function () {
+    connectedHelp() {
       uni.navigateTo({
         url: '../connectedHelp/connectedHelp'
-      });
+      })
     },
 
     /**
      * 跳转云打印说明
      */
-    jump: function () {
+    jump() {
       uni.navigateTo({
         url: '../cloud/cloudPrinterInstructions'
-      });
+      })
     },
 
     /**
      * 跳转添加蓝牙打印机
      */
-    jumpAddBluetoothPrinter: function () {
+    jumpAddBluetoothPrinter() {
       if (!this.handleUserAuth()) {
-        return;
+        return
       }
 
       uni.navigateTo({
         url: '../addPrinter/addPrinter'
-      });
+      })
     },
 
     /**
      * 解析扫描二维码得到的数据
      */
-    getQueryVariable: function (search, variable) {
-      var vars = search.split('&');
+    getQueryVariable(search, variable) {
+      var vars = search.split('&')
 
       for (var i = 0; i < vars.length; i++) {
-        var pair = vars[i].split('=');
+        var pair = vars[i].split('=')
 
         if (pair[0] == variable) {
-          return pair[1];
+          return pair[1]
         }
       }
 
-      return '';
+      return ''
     },
 
     // 保存打印机信息
@@ -729,112 +729,108 @@ export default {
         deviceId: printer.deviceId,
         deviceLabel: printer.deviceLabel || printer.name,
         pFlag: 0
-      };
+      }
       cloudPrintScan(params)
-        .then((res) => {
-          console.log(res);
+        .then(res => {
+          console.log(res)
 
           if (res.status) {
-            this.getPrinterList();
+            this.getPrinterList()
           } else {
             uni.showToast({
               title: res.message,
               icon: 'none',
               mask: true
-            });
+            })
           }
         })
-        .catch((e) => { });
+        .catch(e => {})
     },
 
     /**
      * 扫码添加云打印机
      */
     scanCodeToAddCloudPrinter() {
-      app.mtj.trackEvent('add_cloud_printer');
-
       if (!this.handleUserAuth()) {
-        return;
+        return
       } // 调用微信扫码接口
 
       uni.scanCode({
-        success: (res) => {
+        success: res => {
           if (res.errMsg == 'scanCode:ok') {
             if (this.validateCloudPrinterUrl(res.result)) {
-              const qrcodeId = getQueryVariable(res.result, 'qrcode') || null;
-              const deviceLabel = getQueryVariable(res.result, 'tag');
-              const flag = qrcodeId ? 2 : 1;
-              const deviceId = qrcodeId ? getQueryVariable(res.result, 'pid') : getQueryVariable(res.result, 'ID');
+              const qrcodeId = getQueryVariable(res.result, 'qrcode') || null
+              const deviceLabel = getQueryVariable(res.result, 'tag')
+              const flag = qrcodeId ? 2 : 1
+              const deviceId = qrcodeId ? getQueryVariable(res.result, 'pid') : getQueryVariable(res.result, 'ID')
               cloudPrintScan({
-                deviceLabel: deviceLabel,
-                deviceId: deviceId,
+                deviceLabel,
+                deviceId,
                 pFlag: flag,
-                qrcodeId: qrcodeId
+                qrcodeId
               })
-                .then(async (res) => {
+                .then(async res => {
                   if (res.status) {
-                    await this.getPrinterList();
+                    await this.getPrinterList()
                     this.linkPrinter({
                       deviceLabel,
                       deviceId,
                       flag,
                       qrcodeId
-                    });
+                    })
                     uni.setStorageSync('userLastPrinter', {
                       deviceLabel,
                       deviceId,
                       flag,
                       qrcodeId
-                    });
+                    })
                     uni.showToast({
                       title: '添加成功',
                       icon: 'none',
                       mask: true
-                    });
+                    })
                   } else {
                     uni.showToast({
                       title: '添加失败',
                       icon: 'error'
-                    });
+                    })
                   }
                 })
-                .catch((err) => {
-                  console.warn('扫描添加云打印机失败', err);
-                });
+                .catch(err => {
+                  console.warn('扫描添加云打印机失败', err)
+                })
             } else {
               uni.showToast({
                 title: '请扫描正确的二维码',
                 icon: 'none',
                 mask: true
-              });
+              })
             }
           }
         }
-      });
+      })
     },
 
     validateCloudPrinterUrl(url) {
       if (url.indexOf('tag') == -1) {
-        return false;
+        return false
       }
 
       if (url.indexOf('ID') == -1) {
         if (url.indexOf('pid') == -1 || url.indexOf('qrcode') == -1) {
-          return false;
+          return false
         }
       }
 
-      return true;
+      return true
     },
 
     /**
      * 拦截页面滑动
      */
-    touchmove: function () {
-      return;
-    }
+    touchmove() {}
   }
-};
+}
 </script>
 <style>
 .popup {
@@ -937,7 +933,7 @@ text {
 .connected-help {
   box-sizing: border-box;
   display: block;
-  color: #0659EE;
+  color: #0659ee;
 }
 
 .addedMain {
@@ -1010,41 +1006,41 @@ text {
   margin-top: 20rpx;
 }
 .btn_bottom_fixed {
-    position: fixed;
-    bottom: 0;
-	padding-bottom: env(safe-area-inset-bottom);
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    background: #fff;
-    border-top: 1px solid #d9d9d9;
-    width: 100%;
-    height: 100rpx;
+  position: fixed;
+  bottom: 0;
+  padding-bottom: env(safe-area-inset-bottom);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #fff;
+  border-top: 1px solid #d9d9d9;
+  width: 100%;
+  height: 100rpx;
 }
 
 .btn_bottom_fixed > button {
-    width: 336rpx;
-    height: 80rpx;
-    line-height: 80rpx;
-    border: 0;
-    background-color: none;
-    border-radius: 10rpx;
-    font-size: 32rpx;
+  width: 336rpx;
+  height: 80rpx;
+  line-height: 80rpx;
+  border: 0;
+  background-color: none;
+  border-radius: 10rpx;
+  font-size: 32rpx;
 }
 
 .btn_bottom_fixed > button:after {
-    border: none;
+  border: none;
 }
 
 .btn_bottom_fixed > button:nth-child(1) {
-    background: #fff;
-    color: #3b95fa;
-    border: 1px solid #3b95fa;
+  background: #fff;
+  color: #3b95fa;
+  border: 1px solid #3b95fa;
 }
 
 .btn_bottom_fixed > button:nth-child(2) {
-    background-color: #3b95fa;
-    color: #fff;
+  background-color: #3b95fa;
+  color: #fff;
 }
 
 .instructions {

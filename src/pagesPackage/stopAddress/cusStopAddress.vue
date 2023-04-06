@@ -1,17 +1,15 @@
 <template>
   <view class="zto-stop-address">
-    <view class="tips">以下区域因疫情等因素无法为您提供快递服务，若查询其他区域可使用地址可达性查询，最终请以网点咨询信息为准</view>
+    <view class="tips"
+      >以下区域因疫情等因素无法为您提供快递服务，若查询其他区域可使用地址可达性查询，最终请以网点咨询信息为准</view
+    >
     <view class="search">
       <view class="search-area">
-        <view class="search-address"
-              @tap="getRegionData">
+        <view class="search-address" @tap="getRegionData">
           <view class="search-address-text">{{ address ? address : '按省市区筛选' }}</view>
-          <image src="/pagesPackage/static/image/stopAddress/dropdown.png"
-                 class="dropdown-image"></image>
+          <image src="/pagesPackage/static/image/stopAddress/dropdown.png" class="dropdown-image"></image>
         </view>
-        <view class="reset-text"
-              v-if="address"
-              @tap="resetAddress">重置</view>
+        <view v-if="address" class="reset-text" @tap="resetAddress">重置</view>
       </view>
 
       <!-- 			<view class="download" @tap="download" v-if="address && resultList && resultList.length > 0">
@@ -21,29 +19,30 @@
     </view>
     <!-- 		<view class="updateTime">更新时间：{{ time }}</view> -->
 
-    <view class="search-result"
-          v-if="changeList.length > 0">
-      <scroll-view style="padding-bottom: 120rpx;"
-                   scroll-y="true">
+    <view v-if="changeList.length > 0" class="search-result">
+      <scroll-view style="padding-bottom: 120rpx;" scroll-y="true">
         <view class="search-result-column">
-          <uni-collapse ref="collapse"
-                        v-model="collapseValue">
-            <uni-collapse-item v-for="(item, index) in changeList"
-                               :key="index"
-                               :border="false"
-                               titleBorder="auto"
-                               :show-animation="true">
-              <template v-slot:title>
-                <view class="collapse-title">{{item.label}}<text class="collapse-num">({{item.value.length}})</text></view>
+          <uni-collapse ref="collapse" v-model="collapseValue">
+            <uni-collapse-item
+              v-for="(item, index) in changeList"
+              :key="index"
+              :border="false"
+              titleBorder="auto"
+              :show-animation="true"
+            >
+              <template #title>
+                <view class="collapse-title"
+                  >{{ item.label }}<text class="collapse-num">({{ item.value.length }})</text></view
+                >
               </template>
               <view class="content">
-                <view class="text"
-                      v-for="(item2, index2) in item.value"
-                      :key="index2">{{ item2.province + ' - ' + item2.city + ' - ' + item2.county }}{{ item2.street ? item2.street : '' }}</view>
+                <view v-for="(item2, index2) in item.value" :key="index2" class="text"
+                  >{{ item2.province + ' - ' + item2.city + ' - ' + item2.county
+                  }}{{ item2.street ? item2.street : '' }}</view
+                >
               </view>
             </uni-collapse-item>
           </uni-collapse>
-
         </view>
       </scroll-view>
       <!-- 			<view class="search-result-column" v-for="(item, index) in changeList" :key="index">
@@ -58,43 +57,37 @@
 
       <!-- <view class="search-result-column" v-for="(item, index) in resultList" :key="index">{{ item.province }}{{ item.city }}{{ item.county }}{{ item.street }}</view> -->
     </view>
-    <empty :is-empty="isEmpty"
-           textTop="亲，未查询到停发地址"></empty>
+    <empty :is-empty="isEmpty" textTop="亲，未查询到停发地址"></empty>
     <view class="fixed-foot">
       <view class="bottom-button">
-        <button class="copy-btn"
-                :disabled="canCopy"
-                @tap="copyAddress">一键复制</button>
-        <button type="primary"
-                :disabled="canCopy"
-                @tap="downloadNew">生成图片</button>
+        <button class="copy-btn" :disabled="canCopy" @tap="copyAddress">一键复制</button>
+        <button type="primary" :disabled="canCopy" @tap="downloadNew">生成图片</button>
       </view>
     </view>
 
     <!-- 省-市-区选择弹框 -->
-    <region-with-hot ref="regionRef"
-                     :region-txt="regionText"
-                     @confirmDate="confirmRegion"
-                     @cancel="cancelRegion"></region-with-hot>
+    <region-with-hot
+      ref="regionRef"
+      :region-txt="regionText"
+      @confirmDate="confirmRegion"
+      @cancel="cancelRegion"
+    ></region-with-hot>
     <!-- 		<image  class="topImg" :src="imgSrc" mode="widthFix"></image> -->
 
     <!-- 授权弹窗 -->
-    <van-popup :show="authVisible"
-               custom-class="popup"
-               position="bottom"
-               @touchmove.native.stop.prevent="touchmove"
-               @close="closeAuthPopup"
-               @click-overlay="closeAuthPopup">
+    <van-popup
+      :show="authVisible"
+      custom-class="popup"
+      position="bottom"
+      @touchmove.native.stop.prevent="touchmove"
+      @close="closeAuthPopup"
+      @click-overlay="closeAuthPopup"
+    >
       <view class="authPrinterTotol">
-        <view class="closePopup"
-              @tap="closeAuthPopup">x</view>
+        <view class="closePopup" @tap="closeAuthPopup">x</view>
         <view class="authText">欢迎使用中通快递管家</view>
-        <button class="authWxLogin"
-                open-type="getUserInfo"
-                @getuserinfo="getUserInfo"
-                lang="zh_CN">
-          <image src="/static/images/wxIco.png"
-                 class="wxIco"></image>
+        <button class="authWxLogin" open-type="getUserInfo" lang="zh_CN" @getuserinfo="getUserInfo">
+          <image src="/static/images/wxIco.png" class="wxIco"></image>
           <view>微信授权</view>
         </button>
       </view>
@@ -103,18 +96,29 @@
 </template>
 
 <script>
-import vanPopup from '../../components/popup/index';
-import regionWithHot from '../../components/region/regionWithHot.vue';
-import empty from '../../pages/components/empty/empty';
+import vanPopup from '../../components/popup/index'
+import regionWithHot from '../../components/region/regionWithHot.vue'
+import empty from '../../pages/components/empty/empty'
 import {
-  cannotArriveListMini, cannotArriveLimitMini, exportMiniStopArea, getMiniFileUrl, wxGetUserInfo, login, setBuriedPoint,
+  cannotArriveListMini,
+  cannotArriveLimitMini,
+  exportMiniStopArea,
+  getMiniFileUrl,
+  wxGetUserInfo,
+  login,
+  setBuriedPoint,
   miniappLogin,
-  wxLogin, limitAddressExportMaxCount
-} from '../../utils/service';
-const app = getApp();
-const plugin = requirePlugin('WechatSI');
-const manager = plugin.getRecordRecognitionManager();
-const utils = require('../../utils/util');
+  wxLogin,
+  limitAddressExportMaxCount
+} from '../../utils/service'
+
+const app = getApp()
+// #ifdef MP-WEIXIN
+const plugin = requirePlugin('WechatSI')
+const manager = plugin.getRecordRecognitionManager()
+// #endif
+const utils = require('../../utils/util')
+
 export default {
   components: {
     vanPopup,
@@ -146,7 +150,7 @@ export default {
         streetCode: ''
       },
       authVisible: false
-    };
+    }
   },
   mounted() {
     console.log('mounted')
@@ -158,82 +162,81 @@ export default {
    * 生命周期函数--监听页面加载
    */
 
-  onLoad: function (options) {
+  onLoad(options) {
     console.log('onLoad')
     this.getList()
   },
   methods: {
-    handleUserAuth: function () {
+    handleUserAuth() {
       console.log('app.globalData.store.getters', app.globalData.store.getters)
       if (!app.globalData.store.getters.mobile) {
-        wxGetUserInfo().then((res) => {
+        wxGetUserInfo().then(res => {
           if (!res) {
             this.setData({
               authVisible: true
-            });
-            return false;
-          } else {
-            wxLogin()
-              .then((res) => miniappLogin(res))
-              .then((res) => {
-                console.log('miniappLogin', res)
-                if (!res) {
-                  uni.showModal({
-                    title: '温馨提示',
-                    content: '登录后才可进行更多操作，请登录',
-                    cancelText: '暂不登录',
-                    confirmText: '立即登录',
-                    cancelColor: '#333333',
-                    confirmColor: '#0659EE',
-                    success: function (res) {
-                      uni.hideLoading();
-
-                      if (res.confirm) {
-                        uni.navigateTo({
-                          url: '/pages/authorization/authorization'
-                        });
-                      } else if (res.cancel) {
-                        //
-                      }
-                    }
-                  });
-                  return false;
-                }
-                this.getList()
-                return true;
-              });
+            })
+            return false
           }
-        });
-        return false;
+          wxLogin()
+            .then(res => miniappLogin(res))
+            .then(res => {
+              console.log('miniappLogin', res)
+              if (!res) {
+                uni.showModal({
+                  title: '温馨提示',
+                  content: '登录后才可进行更多操作，请登录',
+                  cancelText: '暂不登录',
+                  confirmText: '立即登录',
+                  cancelColor: '#333333',
+                  confirmColor: '#0659EE',
+                  success(res) {
+                    uni.hideLoading()
+
+                    if (res.confirm) {
+                      uni.navigateTo({
+                        url: '/pages/authorization/authorization'
+                      })
+                    } else if (res.cancel) {
+                      //
+                    }
+                  }
+                })
+                return false
+              }
+              this.getList()
+              return true
+            })
+        })
+        return false
       }
 
-      return true;
+      return true
     },
     // 关闭授权弹窗
-    closeAuthPopup: function () {
+    closeAuthPopup() {
       this.authVisible = false
     },
     /**
      * 微信用户信息授权回调
      */
-    getUserInfo: function (e) {
+    getUserInfo(e) {
       if (e.detail.errMsg == 'getUserInfo:fail auth deny') {
-        uni.hideLoading();
-        this.closeAuthPopup();
-        console.log('用户拒绝授权');
-        return;
+        uni.hideLoading()
+        this.closeAuthPopup()
+        console.log('用户拒绝授权')
+        return
       }
 
       login().then(() => {
         wxGetUserInfo().then(() => {
-          this.onShowClone3389({});
-        });
-        this.closeAuthPopup();
-        let params = {
+          this.onShowClone3389({})
+        })
+        this.closeAuthPopup()
+        const params = {
           eventId: '00002'
-        };
-        setBuriedPoint(params);
-      });
+        }
+        setBuriedPoint(params)
+      })
     },
     async downloadNew() {
       utils.reportEvent('stop_address_download', {})
@@ -244,7 +247,7 @@ export default {
           title: result.message,
           icon: 'none',
           duration: 2000
-        });
+        })
         return false
       }
       if (this.resultList.length > parseInt(result.result)) {
@@ -252,13 +255,13 @@ export default {
           title: '数据量过大，建议您使用“一键复制”',
           icon: 'none',
           duration: 2000
-        });
+        })
         return false
       }
       uni.showLoading({
         title: '生成中...',
         mask: true
-      });
+      })
       exportMiniStopArea({
         provinceCode: this.addressForm.provinceCode,
         cityCode: this.addressForm.cityCode,
@@ -266,9 +269,8 @@ export default {
         streetCode: this.addressForm.streetCode
       }).then(res => {
         if (res.status) {
-          //获取图片
+          // 获取图片
           this.getPhotoUrl(res.result)
-
         } else {
           uni.hideLoading()
           uni.showToast({
@@ -276,12 +278,12 @@ export default {
             icon: 'none',
             mask: true,
             duration: 2000
-          });
+          })
         }
       })
     },
     getPhotoUrl(data) {
-      //获取图片
+      // 获取图片
       getMiniFileUrl({
         fileKey: data
       }).then(resUrl => {
@@ -290,42 +292,41 @@ export default {
           uni.downloadFile({
             url: resUrl.result,
             success: downloadRes => {
-              const url = downloadRes.tempFilePath;
+              const url = downloadRes.tempFilePath
               console.log('url', url)
               uni.saveImageToPhotosAlbum({
                 filePath: url,
-                success: function (saveRes) {
+                success(saveRes) {
                   console.log('saveRes', saveRes)
                   uni.showToast({
                     title: '导出成功,请去相册查看',
                     icon: 'none',
                     duration: 2000
-                  });
+                  })
                 }
-              });
+              })
             }
-          });
+          })
         } else {
           setTimeout(() => {
             this.getPhotoUrl(data)
           }, 500)
         }
-
       })
     },
     copyAddress() {
       utils.reportEvent('stop_address_copy', {})
-      let value = '';
+      let value = ''
       this.resultList.forEach(item => {
         value += `${item.province}\t${item.city}\t${item.county}\t${item.street}\r\n`
       })
-      utils.copyValue(value);
+      utils.copyValue(value)
     },
     changeListMethod() {
       console.log(this.resultList)
       this.collapseValue = []
       this.changeList = []
-      let prolist = {}
+      const prolist = {}
       // if (!this.resultList || this.resultList.length === 0) {
       // 	this.changeList = []
       // 	this.collapseValue = []
@@ -340,12 +341,11 @@ export default {
             prolist[item.province].push(item)
           }
         }
-
       })
       console.log('prolist', prolist)
-      let list = []
-      for (let item in prolist) {
-        let obj = {
+      const list = []
+      for (const item in prolist) {
+        const obj = {
           label: item,
           value: prolist[item]
         }
@@ -353,14 +353,13 @@ export default {
       }
       console.log('list', list)
       this.changeList = list
-      this.canCopy = this.changeList && this.changeList.length > 0 ? false : true
+      this.canCopy = !(this.changeList && this.changeList.length > 0)
       setTimeout(() => {
         this.collapseValue = this.changeList.map((item, index) => {
           return index.toString()
         })
       }, 500)
       this.$nextTick(() => {
-
         if (this.changeList && this.changeList.length > 0) {
           this.$refs.collapse.resize()
         }
@@ -380,7 +379,7 @@ export default {
       uni.showLoading({
         title: '加载中...',
         mask: true
-      });
+      })
       console.log('getList')
       cannotArriveListMini({
         provinceCode: this.addressForm.provinceCode,
@@ -388,12 +387,11 @@ export default {
         countyCode: this.addressForm.districtCode,
         streetCode: this.addressForm.streetCode
       }).then(res => {
-
         if (res.status) {
           // this.allList = res.result.stopList
           this.resultList = res.result.stopList
           this.time = res.result.dateStr
-          this.isEmpty = res.result.stopList && res.result.stopList.length > 0 ? true : false
+          this.isEmpty = !!(res.result.stopList && res.result.stopList.length > 0)
           this.changeListMethod()
           setTimeout(() => {
             uni.hideLoading()
@@ -405,27 +403,27 @@ export default {
             icon: 'none',
             mask: true,
             duration: 2000
-          });
+          })
         }
       })
     },
     /**
      * 选择省市区
      */
-    getRegionData: function () {
-      this.$refs.regionRef.showRegion();
+    getRegionData() {
+      this.$refs.regionRef.showRegion()
     },
     /**
      * 确定省市区选择
      */
-    confirmRegion: function () {
+    confirmRegion() {
       utils.reportEvent('stop_address_list_change', {})
-      const region = this.$refs.regionRef.$data;
+      const region = this.$refs.regionRef.$data
       console.log(region)
       console.log(region.ishot, region.hotIndex)
       if (region.ishot) {
-        this.address = region.hotList[region.hotIndex]['label'];
-        this.$refs.regionRef.hideRegion();
+        this.address = region.hotList[region.hotIndex].label
+        this.$refs.regionRef.hideRegion()
         this.addressForm = {
           provinceCode: region.hotList[region.hotIndex].provinceCode,
           cityCode: region.hotList[region.hotIndex].cityCode,
@@ -433,19 +431,24 @@ export default {
           streetCode: region.hotList[region.hotIndex].streetCode
         }
       } else {
-        const province = region.provinceList[region.regionIndex[0]]['text'];
-        const city = region.cityList[region.regionIndex[1]]['text'];
-        const district = region.districtList && region.districtList[region.regionIndex[2]] ? region.districtList[region.regionIndex[2]]['text'] : '';
+        const province = region.provinceList[region.regionIndex[0]].text
+        const city = region.cityList[region.regionIndex[1]].text
+        const district =
+          region.districtList && region.districtList[region.regionIndex[2]]
+            ? region.districtList[region.regionIndex[2]].text
+            : ''
 
-        this.address = `${province}${city}${district}`;
-        this.$refs.regionRef.hideRegion();
+        this.address = `${province}${city}${district}`
+        this.$refs.regionRef.hideRegion()
         this.addressForm = {
-          provinceCode: region.provinceList[region.regionIndex[0]]['value'],
-          cityCode: region.cityList[region.regionIndex[1]]['value'],
-          districtCode: region.districtList && region.districtList[region.regionIndex[2]] ? region.districtList[region.regionIndex[2]]['value'] : '',
+          provinceCode: region.provinceList[region.regionIndex[0]].value,
+          cityCode: region.cityList[region.regionIndex[1]].value,
+          districtCode:
+            region.districtList && region.districtList[region.regionIndex[2]]
+              ? region.districtList[region.regionIndex[2]].value
+              : '',
           streetCode: ''
         }
-
       }
       this.getList()
       // this.resultList = this.allList.filter(item => item.province === province && item.city === city && item.county === district);
@@ -457,7 +460,7 @@ export default {
     /**
      * 取消省市区选择
      */
-    cancelRegion: function () {
+    cancelRegion() {
       // setTimeout(() => {
       // 	this.setData({
       // 		regionVisible: false
@@ -465,7 +468,7 @@ export default {
       // }, 100);
     }
   }
-};
+}
 </script>
 
 <style scoped lang="scss">

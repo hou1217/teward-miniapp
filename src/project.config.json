@@ -101,7 +101,7 @@
         },
         {
           "name": "手机号绑定",
-          "pathName": "pages/bindPhone/bindPhone",
+          "pathName": "my/bindPhone/bindPhone",
           "query": "",
           "scene": null
         },
