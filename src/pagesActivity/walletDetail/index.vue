@@ -14,19 +14,24 @@
       @down="downCallback"
       @emptyclick="emptyclick"
     >
-      <view class="tab_list">
+      <view v-if="Number(listData.length)" class="tab_list">
         <!-- 内容布局 -->
         <view class="items_card">
           <view v-for="(item, index) in listData" :key="index" class="record-item">
             <view class="record-item-top">
-              <view class="record-item-name">{{ item.name }}</view>
-              <view class="record-item-money"><text>+ ¥</text>11</view>
+              <view class="record-item-name">{{ item.flowTypeDesc }}</view>
+              <view class="record-item-money"
+                ><text v-if="!item.inexType">+ ¥</text><text v-if="item.inexType === 1">- ¥</text>{{ item.money }}</view
+              >
             </view>
             <view class="record-item-code">
               <text>{{ item.time }}</text>
             </view>
           </view>
         </view>
+      </view>
+      <view v-else class="tab_list">
+        <zto-list-empty emptyText="暂无明细"></zto-list-empty>
       </view>
     </mescroll-uni>
   </view>
@@ -35,6 +40,7 @@
 <script>
 import { walletDetailQueryApi } from '@/utils/service'
 import MescrollUni from '@/uni_modules/mescroll-uni/components/mescroll-uni/mescroll-uni.vue'
+import { showTip } from '@/utils/util.js'
 
 export default {
   components: {
@@ -122,12 +128,17 @@ export default {
             if (item.latestRefundTime) {
               item.latestRefundTime = dayjs(item.latestRefundTime).format('YYYY-MM-DD HH:mm:ss')
             }
+            // let money = item.money
+            // if (!money) {
+            //   money = 0
+            // }
+            // const numType = money < 0 ? -1 : money === 0 ? 0 : 1
             return { ...item }
           })
 
           setTimeout(() => {
             this.listData = content.concat(list)
-            this.mescroll.endByPage(res && res.list && Array.isArray(res.list) ? res.list.length : 0, res.totalPage)
+            this.mescroll.endByPage(res && res.list && Array.isArray(res.list) ? res.list.length : 0, res.total)
           }, 500)
         })
         .catch(err => {

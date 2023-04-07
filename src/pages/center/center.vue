@@ -65,9 +65,25 @@
     </view>
     <view class="tools-view" :class="tipsShow ? '' : 'noReal'">
       <view v-if="isShowWallet" class="wallet" @tap.stop="walletDetail">
-        <view class="yue">钱包余额</view>
+        <view class="yue"
+          ><text>钱包余额</text>
+          <view class="yue-box" @tap.stop="yueAlert"
+            ><image
+              class="yue-wen"
+              src="https://fscdn.zto.com/fs41/M05/69/D1/CgRRbWQvhYqANIqxAAAJVp_3jrk577.png"
+              mode="aspectFit"
+            />
+            <view v-if="isShowYueAlert" class="yue-doubble">
+              <view class="yue-doubble-box">余额与元(人民币)可1:1等值使用，使用余额可购买电子面单</view>
+              <view class="yue-doubble-arrow"></view>
+            </view>
+          </view>
+        </view>
+        <!-- <text v-if="walletObj.totalMoney" class="renmin">¥</text> -->
         <view class="wallet-mount">
-          <view class="mount-left"><text class="renmin">¥</text><text>8888</text></view>
+          <view class="mount-left"
+            ><text>{{ walletObj.totalMoney }}</text></view
+          >
           <view class="mount-right"
             >查看明细<image
               class="arrow-skan"
@@ -162,7 +178,7 @@ import {
   wxLogin,
   cancelUserBind,
   walletRegisterQueryApi
-} from '../../utils/service'
+} from '@/utils/service'
 import { menuList } from './data/data.js'
 import { showTip } from '@/utils/util.js'
 const app = getApp()
@@ -219,7 +235,9 @@ export default {
       },
       isLoading: false,
       shortLinkCode: undefined,
-      showWallet: false
+      showWallet: false,
+      walletObj: {},
+      isShowYueAlert: false
     }
   },
   computed: {
@@ -292,11 +310,10 @@ export default {
     /**
      * 生命周期函数--监听页面显示
      */
-    onShowClone3389: function() {
+    onShowClone3389() {
       this.setData({
         needLogin: !app.globalData.store.getters.mobile ? true : app.globalData.store.getters.mobile ? false : true
       })
-
       if (!app.globalData.store.getters.mobile) {
         this.tipsShow = false
         this.closed = false
@@ -340,18 +357,36 @@ export default {
     },
     // 钱包开通查询
     walletRegisterQuery() {
-      walletRegisterQueryApi()
+      walletRegisterQueryApi({})
         .then(res => {
-          if (res.status) {
+          console.log('-----walletRegisterQuery0:', res)
+          if (res && res.status) {
+            const result = res.result && Array.isArray(res.result) ? res.result : []
+            if (result.length === 0) {
+              result.push({
+                totalMoney: 0,
+                walletNo: null
+              })
+            }
+            const walletObj = result[0]
+            if (!walletObj.totalMoney) {
+              walletObj.totalMoney = 0
+            }
+            this.walletObj = walletObj
             this.showWallet = true
           } else {
+            this.walletObj = {}
             this.showWallet = false
-            // showTip(res.message || '网络异常，请稍后重试','',2000)
+            showTip(res.message || '网络异常，请稍后重试', '', 2000)
           }
         })
         .catch(err => {
+          this.walletObj = {}
           this.showWallet = false
         })
+    },
+    yueAlert() {
+      this.isShowYueAlert = !this.isShowYueAlert
     },
     /**
      * 页面跳转
@@ -403,7 +438,7 @@ export default {
     /**
      * 跳转到个人信息
      */
-    toUserInfo: function() {
+    toUserInfo() {
       if (this.isLoading) {
         return
       }
@@ -450,7 +485,7 @@ export default {
     /**
      * 判断登录授权
      */
-    handleUserAuth: function() {
+    handleUserAuth() {
       if (!app.globalData.store.getters.mobile || !app.globalData.store.getters.userInfo) {
         wxGetUserInfo().then(res => {
           if (!res) {
@@ -505,7 +540,7 @@ export default {
     /**
      * 获取用户信息
      */
-    getUserInfo: function(e) {
+    getUserInfo(e) {
       if (e.detail.errMsg == 'getUserInfo:fail auth deny') {
         uni.hideLoading()
         this.closeAuthPopup()
@@ -537,7 +572,7 @@ export default {
     /**
      * 跳转到实名认证页面
      */
-    toRealName: function() {
+    toRealName() {
       uni.navigateTo({
         url: '../realName/realName'
       })
@@ -888,13 +923,56 @@ export default {
   background: #ffffff;
   border-radius: 24rpx;
   .yue {
-    width: 112rpx;
+    width: 350rpx;
     height: 34rpx;
     font-size: 28rpx;
     font-family: PingFangSC-Regular, PingFang SC;
     font-weight: 400;
     color: #666666;
     line-height: 34rpx;
+    display: flex;
+    align-items: center;
+    .yue-box {
+      width: 32rpx;
+      height: 32rpx;
+      margin-left: 12rpx;
+    }
+    .yue-wen {
+      width: 100%;
+      height: 100%;
+    }
+    .yue-doubble {
+      width: 403rpx;
+      height: 111rpx;
+      box-sizing: border-box;
+      position: absolute;
+      left: 50px;
+      top: -80rpx;
+      z-index: 10;
+      .yue-doubble-box {
+        width: 403rpx;
+        height: 93rpx;
+        box-sizing: border-box;
+        padding: 10rpx 0 0 10rpx;
+        background: rgba(0, 0, 0, 0.7);
+        border-radius: 16rpx;
+
+        font-size: 26rpx;
+        font-family: PingFangSC-Regular, PingFang SC;
+        font-weight: 400;
+        color: #ffffff;
+        line-height: 37rpx;
+      }
+      .yue-doubble-arrow {
+        margin-left: 70rpx;
+
+        width: 0;
+        height: 0;
+        border: 18rpx solid transparent;
+        border-bottom: 0 solid transparent;
+        border-top-color: rgba(0, 0, 0, 0.75);
+      }
+    }
   }
   .wallet-mount {
     height: 65rpx;

@@ -4,7 +4,7 @@ const { zcat } = require('./zcat.uni.min.js')
 
 const CONTENT_TYPE = 'application/x-www-form-urlencoded; charset=UTF-8'
 
-export const ENV = 'test2'
+export const ENV = 'test'
 
 export const baseUrl = {
   dev: 'https://kdgjxcx.gw-dev.ztosys.com',
@@ -2079,11 +2079,11 @@ export const newRealNameCust = params => {
 
 // 钱包开通查询
 export const walletRegisterQueryApi = params => {
-  return invokeAuthenticate(`${baseUrl}/walletRegisterQuery`, { data: params }, '1')
+  return invokeAuthenticate(`${baseUrl}/wallet/moveRegisterQuery`, { data: params }, '1')
 }
 // 钱包明细分页查询
 export const walletDetailQueryApi = params => {
-  return invokeAuthenticate(`${baseUrl}/walletDetailQuery`, { data: params }, '1')
+  return invokeAuthenticate(`${baseUrl}/wallet/detailQuery`, { data: params }, '1')
 }
 // ------ 面单充值新增接口 ------- //
 // 查询用户已绑定面单
