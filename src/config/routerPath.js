@@ -1,6 +1,6 @@
 const BASE_URL = '/pages'
 const PAGE_PACK = '/pagesPackage'
-const PAGE_ACTIVE= '/pagesActivity'
+const PAGE_ACTIVE = '/pagesActivity'
 
 // ==============> page 模块 <==============//
 export const HOME_INDEX = `${BASE_URL}/index/index` // 首页

@@ -63,12 +63,17 @@
         </view>
       </view>
     </view>
-    <view  class="tools-view" :class="tipsShow ? '' : 'noReal'">
+    <view class="tools-view" :class="tipsShow ? '' : 'noReal'">
       <view v-if="isShowWallet" class="wallet" @tap.stop="walletDetail">
         <view class="yue">钱包余额</view>
         <view class="wallet-mount">
           <view class="mount-left"><text class="renmin">¥</text><text>8888</text></view>
-          <view class="mount-right">查看明细<image class="arrow-skan" src="https://fscdn.zto.com/fs41/M05/66/24/CgRRbWQuHcGAX5iMAAACcsI3X54709.png"></image></view>
+          <view class="mount-right"
+            >查看明细<image
+              class="arrow-skan"
+              src="https://fscdn.zto.com/fs41/M05/66/24/CgRRbWQuHcGAX5iMAAACcsI3X54709.png"
+            ></image
+          ></view>
         </view>
       </view>
       <view v-for="(outerItem, outerIndex) in menuList" :key="outerIndex" class="advancedTools">
@@ -215,12 +220,12 @@ export default {
       },
       isLoading: false,
       shortLinkCode: undefined,
-      showWallet:false
+      showWallet: false
     }
   },
-  computed:{
-    isShowWallet(){
-      const {showWallet, needLogin} = this
+  computed: {
+    isShowWallet() {
+      const { showWallet, needLogin } = this
       return !!(!needLogin && showWallet)
     }
   },
@@ -306,8 +311,8 @@ export default {
 
       app.globalData.tabbarIndex = 3
     },
-    getCustomerUserInfoQuery(){
-        getCustomerUserInfo()
+    getCustomerUserInfoQuery() {
+      getCustomerUserInfo()
         .then(res => {
           if (res.status) {
             const isRealName = res.result.realName
@@ -333,7 +338,7 @@ export default {
         })
     },
     // 钱包开通查询
-    walletRegisterQuery(){
+    walletRegisterQuery() {
       walletRegisterQueryApi()
         .then(res => {
           if (res.status) {
@@ -573,7 +578,7 @@ export default {
     touchmove() {
       console.log('占位：函数 touchmove 未声明')
     },
-    walletDetail(){
+    walletDetail() {
       const that = this
       const url = that.$urls.WALLETDEATIL
       uni.navigateTo({
@@ -925,12 +930,12 @@ export default {
       font-size: 28rpx;
       font-family: PingFangSC-Regular, PingFang SC;
       font-weight: 400;
-      color: #0659EE;
+      color: #0659ee;
       line-height: 40rpx;
       display: flex;
       align-items: center;
       justify-content: flex-end;
-      .arrow-skan{
+      .arrow-skan {
         width: 36rpx;
         height: 36rpx;
       }

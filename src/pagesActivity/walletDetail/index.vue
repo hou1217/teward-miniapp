@@ -1,29 +1,29 @@
 <template>
   <view class="ticket-container">
-    <mescroll-uni ref="mescrollRef"
-                  :page="pageName"
-                  :up="upOptions"
-                  :down="downOptions"
-                  :top="0"
-                  :safearea="true"
-                  :showEmpty="false"
-                  :bottom="isBottom"
-                  @init="initData"
-                  @up="upCallback"
-                  @down="downCallback"
-                  @emptyclick="emptyclick">
+    <mescroll-uni
+      ref="mescrollRef"
+      :page="pageName"
+      :up="upOptions"
+      :down="downOptions"
+      :top="0"
+      :safearea="true"
+      :showEmpty="false"
+      :bottom="isBottom"
+      @init="initData"
+      @up="upCallback"
+      @down="downCallback"
+      @emptyclick="emptyclick"
+    >
       <view class="tab_list">
         <!-- 内容布局 -->
         <view class="items_card">
-          <view v-for="(item, index) in listData"
-                :key="index"
-                class="record-item">
+          <view v-for="(item, index) in listData" :key="index" class="record-item">
             <view class="record-item-top">
-              <view class="record-item-name">{{item.name}}</view>
+              <view class="record-item-name">{{ item.name }}</view>
               <view class="record-item-money"><text>+ ¥</text>11</view>
             </view>
             <view class="record-item-code">
-              <text>{{item.time}}</text>
+              <text>{{ item.time }}</text>
             </view>
           </view>
         </view>
@@ -35,6 +35,7 @@
 <script>
 import { walletDetailQueryApi } from '@/utils/service'
 import MescrollUni from '@/uni_modules/mescroll-uni/components/mescroll-uni/mescroll-uni.vue'
+
 export default {
   components: {
     MescrollUni
@@ -72,8 +73,7 @@ export default {
       isBottom: 0
     }
   },
-  onLoad(options) {
-  },
+  onLoad(options) {},
   onShow() {
     setTimeout(() => {
       this.mescroll && this.mescroll.scrollTo(0)
@@ -100,11 +100,11 @@ export default {
       this.mescroll.scrollTo(0)
       this.mescroll.triggerDownScroll()
     },
-    // 
+    //
     listMyReceiveOrder() {
       const params = {
-        pageNum:this.pageNum,
-        pageSize:this.pageSize
+        pageNum: this.pageNum,
+        pageSize: this.pageSize
       }
       walletDetailQueryApi(params)
         .then(res => {
@@ -144,6 +144,5 @@ export default {
 }
 </script>
 <style lang="scss" scoped>
-@import "./style.scss";
+@import './style.scss';
 </style>
-
