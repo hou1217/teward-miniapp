@@ -21,11 +21,12 @@
             <view class="record-item-top">
               <view class="record-item-name">{{ item.flowTypeDesc }}</view>
               <view class="record-item-money"
-                ><text v-if="!item.inexType">+ ¥</text><text v-if="item.inexType === 1">- ¥</text>{{ item.money }}</view
+                ><text v-if="!item.inexTypeFlag">+ ¥</text><text v-if="item.inexTypeFlag === 1">- ¥</text
+                >{{ item.money }}</view
               >
             </view>
             <view class="record-item-code">
-              <text>{{ item.time }}</text>
+              <text>{{ item.latestRefundTime }}</text>
             </view>
           </view>
         </view>
@@ -38,6 +39,7 @@
 </template>
 
 <script>
+import dayjs from 'dayjs'
 import { walletDetailQueryApi } from '@/utils/service'
 import MescrollUni from '@/uni_modules/mescroll-uni/components/mescroll-uni/mescroll-uni.vue'
 import { showTip } from '@/utils/util.js'
@@ -128,11 +130,6 @@ export default {
             if (item.latestRefundTime) {
               item.latestRefundTime = dayjs(item.latestRefundTime).format('YYYY-MM-DD HH:mm:ss')
             }
-            // let money = item.money
-            // if (!money) {
-            //   money = 0
-            // }
-            // const numType = money < 0 ? -1 : money === 0 ? 0 : 1
             return { ...item }
           })
 

@@ -74,7 +74,7 @@
               mode="aspectFit"
             />
             <view v-if="isShowYueAlert" class="yue-doubble">
-              <view class="yue-doubble-box">余额与元(人民币)可1:1等值使用，使用余额可购买电子面单</view>
+              <view class="yue-doubble-box">余额与元（人民币）等值使用，使用余额可购买电子面单</view>
               <view class="yue-doubble-arrow"></view>
             </view>
           </view>
@@ -359,7 +359,6 @@ export default {
     walletRegisterQuery() {
       walletRegisterQueryApi({})
         .then(res => {
-          console.log('-----walletRegisterQuery0:', res)
           if (res && res.status) {
             const result = res.result && Array.isArray(res.result) ? res.result : []
             if (result.length === 0) {
