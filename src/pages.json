@@ -984,6 +984,15 @@
             "navigationBarTitleText": "",
             "enablePullDownRefresh": false
           }
+        },
+        {
+          "path": "walletDetail/index",
+          "style": {
+            "navigationBarTitleText": "钱包明细",
+            "enablePullDownRefresh": false,
+            "navigationBarBackgroundColor": "#fff",
+            "navigationBarTextStyle": "black"
+          }
         }
       ]
     }

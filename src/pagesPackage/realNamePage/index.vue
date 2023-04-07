@@ -207,6 +207,7 @@ export default {
    */
   async onLoad(options) {
     this.options = options
+
     await this.queryHandleUserAuth()
   },
   /**
