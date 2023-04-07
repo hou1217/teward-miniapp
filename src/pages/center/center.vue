@@ -157,7 +157,6 @@ import vanPopup from '../../components/popup/index'
 import {
   getCustomerUserInfo,
   wxGetUserInfo,
-  setBuriedPoint,
   miniappLogin,
   login,
   wxLogin,
@@ -336,6 +335,8 @@ export default {
         .catch(err => {
           console.warn('查询用户基础资料失败', err)
         })
+
+      app.globalData.tabbarIndex = 3
     },
     // 钱包开通查询
     walletRegisterQuery() {
@@ -355,14 +356,11 @@ export default {
     /**
      * 页面跳转
      */
-    onNavigate: function(e) {
+    onNavigate(e) {
       if (this.isLoading) {
         return
       }
       this.isLoading = true
-      //百度统计埋点
-      let eventId = e.currentTarget.dataset.eventid
-      app.mtj.trackEvent(eventId)
       const url = e.currentTarget.dataset.url
       if (!url || !this.handleUserAuth()) {
         setTimeout(() => {
@@ -419,7 +417,7 @@ export default {
       }
       this.isLoading = false
       uni.navigateTo({
-        url: '../userInfo/userInfo'
+        url: '/my/userInfo/userInfo'
       })
       // if (!uni.getStorageSync('shareUserInfo')) {
       // 	uni.navigateTo({
@@ -435,7 +433,7 @@ export default {
       // 	// 		});
       // 	// 		uni.setStorageSync('shareUserInfo', res.userInfo)
       // 	// 		uni.navigateTo({
-      // 	// 			url: '../userInfo/userInfo'
+      // 	// 			url: '/my/userInfo/userInfo'
       // 	// 		});
       // 	// 	},
       // 	// 	fail: (res) => {
@@ -444,7 +442,7 @@ export default {
       // 	// })
       // } else {
       // 	uni.navigateTo({
-      // 		url: '../userInfo/userInfo'
+      // 		url: '/my/userInfo/userInfo'
       // 	});
       // }
     },
@@ -524,11 +522,6 @@ export default {
           needLogin: true
         })
         this.closeAuthPopup() // 数据埋点
-
-        let params = {
-          eventId: '00002'
-        }
-        setBuriedPoint(params)
       })
     },
 
@@ -554,11 +547,9 @@ export default {
      * 完善 身份信息
      */
     immediateConsum() {
-      //百度统计埋点
-      app.mtj.trackEvent('done_personal_data')
       if (this.isRealName) {
         uni.navigateTo({
-          url: '/pages/userInfo/userInfo'
+          url: '/my/userInfo/userInfo'
         })
       } else {
         this.toRealName()

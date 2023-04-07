@@ -2,24 +2,24 @@
   <block v-if="statusCode !== null">
     <view v-if="statusCode === 1">
       <view class="staff-info">
-        <image class="staff-bg"
-               src="/static/pages/images/staff-bg.png" />
+        <image class="staff-bg" src="/static/pages/images/staff-bg.png" />
         <view class="avatar-name">
-          <image class="avatar-big"
-                 src="/static/pages/images/staff-big.png" />
+          <image class="avatar-big" src="/static/pages/images/staff-big.png" />
           <text class="name">{{ staffName }}</text>
         </view>
-        <image class="cooperation"
-               src="/static/pages/images/cooperation.png" />
+        <image class="cooperation" src="/static/pages/images/cooperation.png" />
       </view>
 
       <view class="content">
         <view class="cell">
           <text class="label">手机号</text>
-          <text class="value"
-                style="color: #0659EE"
-                :data-value="staffMobile"
-                @tap.stop.prevent="makePhoneCallEvent(staffMobile)">{{ staffMobile }}</text>
+          <text
+            class="value"
+            style="color: #0659EE"
+            :data-value="staffMobile"
+            @tap.stop.prevent="makePhoneCallEvent(staffMobile)"
+            >{{ staffMobile }}</text
+          >
         </view>
 
         <view class="cell">
@@ -34,68 +34,54 @@
       </view>
     </view>
 
-    <view class="content"
-          v-else>
+    <view v-else class="content">
       <view class="status">
         <!-- 等待通过 -->
         <block v-if="statusCode === 0">
-          <image class="status-icon"
-                 src="/static/pages/images/wait.png" />
+          <image class="status-icon" src="/static/pages/images/wait.png" />
           <text class="status-text">等待通过</text>
         </block>
         <!-- 等待通过 -->
 
         <!-- 终止合作 -->
         <block v-else-if="statusCode === 2">
-          <image class="status-icon"
-                 src="/static/pages/images/warning.png" />
+          <image class="status-icon" src="/static/pages/images/warning.png" />
           <text class="status-text">终止合作</text>
         </block>
         <!-- 终止合作 -->
 
         <!-- 申请失败 -->
         <block v-else-if="statusCode === 3">
-          <image class="status-icon"
-                 src="/static/pages/images/fail.png" />
+          <image class="status-icon" src="/static/pages/images/fail.png" />
           <text class="status-text">申请失败</text>
         </block>
         <!-- 申请失败 -->
 
-        <text class="reason"
-              v-if="statusCode !== 0">原因：{{ reason }}</text>
+        <text v-if="statusCode !== 0" class="reason">原因：{{ reason }}</text>
       </view>
       <view class="x-line"></view>
-      <view class="cell click"
-            style="height: 94rpx"
-            @tap.stop.prevent="toStaffDetail">
+      <view class="cell click" style="height: 94rpx" @tap.stop.prevent="toStaffDetail">
         <view class="value">
-          <image class="avatar"
-                 src="/static/pages/images/staff.png" />
+          <image class="avatar" src="/static/pages/images/staff.png" />
           <text>{{ staffName }}</text>
         </view>
-        <image class="arrow"
-               src="/static/pages/images/right-arrow.png" />
+        <image class="arrow" src="/static/pages/images/right-arrow.png" />
       </view>
     </view>
 
     <view class="content">
-      <view class="cell click"
-            @tap.stop.prevent="toUserInfo">
+      <view class="cell click" @tap.stop.prevent="toUserInfo">
         <text class="label">申请人</text>
         <view class="value">
           <text>{{ customerName }}</text>
-          <image class="arrow"
-                 src="/static/pages/images/right-arrow.png" />
+          <image class="arrow" src="/static/pages/images/right-arrow.png" />
         </view>
       </view>
 
       <view class="cell">
         <text class="label">店铺/公司名称</text>
-        <text class="value"
-              v-if="shopName">{{ shopName }}</text>
-        <text class="value"
-              v-else
-              style="color: #999">无</text>
+        <text v-if="shopName" class="value">{{ shopName }}</text>
+        <text v-else class="value" style="color: #999">无</text>
       </view>
 
       <view class="cell">
@@ -115,37 +101,31 @@
         <text class="value">{{ applyDate }}</text>
       </view>
 
-      <view class="cell"
-            v-if="statusCode != 0">
+      <view v-if="statusCode != 0" class="cell">
         <text class="label">审核时间</text>
         <text class="value">{{ approveDate }}</text>
       </view>
 
-      <view class="cell"
-            v-if="statusCode == 2">
+      <view v-if="statusCode == 2" class="cell">
         <text class="label">终止时间</text>
         <text class="value">{{ stopDate }}</text>
       </view>
     </view>
 
-    <view class="notify click"
-          v-if="statusCode == 0"
-          @tap="onNotifyStaff">提醒快递员审核</view>
+    <view v-if="statusCode == 0" class="notify click" @tap="onNotifyStaff">提醒快递员审核</view>
 
-    <view class="apply click"
-          v-if="statusCode == 2 || statusCode == 3"
-          @tap.stop.prevent="againApply">重新申请</view>
-    <view class="stop"
-          v-if="statusCode == 1">
-      <view class="stop-btn"
-            @tap.stop.prevent="stopCooperation">终止合作</view>
+    <view v-if="statusCode == 2 || statusCode == 3" class="apply click" @tap.stop.prevent="againApply">重新申请</view>
+    <view v-if="statusCode == 1" class="stop">
+      <view class="stop-btn" @tap.stop.prevent="stopCooperation">终止合作</view>
     </view>
-    <van-popup :show="stopVisible"
-               borderClass="pop-border-radius"
-               customClass="pop-important"
-               position="center"
-               @touchmove.prevent="onTouchMove"
-               @close="closeStopPop">
+    <van-popup
+      :show="stopVisible"
+      borderClass="pop-border-radius"
+      customClass="pop-important"
+      position="center"
+      @touchmove.prevent="onTouchMove"
+      @close="closeStopPop"
+    >
       <view class="stop-pop">
         <view class="stop-header">不合作原因</view>
         <!-- 	<image class="close-btn" @tap.stop="onClosePhone" src="/pagesPackage/static/image/shanchu@2x.png"></image> -->
@@ -153,21 +133,21 @@
           <view class="stop-box">
             <!-- 	<input class="stop-input" placeholder-class="placeholder32" type="digit" v-model.trim="money" :placeholder="incrementPlaceholder" />
 						<view class="stop-unit">元</view> -->
-            <textarea class="stop-input"
-                      placeholder="请输入不合作原因，不超过30字"
-                      v-model="remark"
-                      maxlength="30"
-                      placeholder-class="placeholder32"
-                      type="text"
-                      style="height: 120rpx !important;" />
+            <textarea
+              v-model="remark"
+              class="stop-input"
+              placeholder="请输入不合作原因，不超过30字"
+              maxlength="30"
+              placeholder-class="placeholder32"
+              type="text"
+              style="height: 120rpx !important;"
+            />
           </view>
         </view>
 
         <view class="bottom-btn">
-          <view class="cancel-btn"
-                @tap="closeStopPop">取消</view>
-          <view class="confirm-btn"
-                @tap="sureStopPop">完成</view>
+          <view class="cancel-btn" @tap="closeStopPop">取消</view>
+          <view class="confirm-btn" @tap="sureStopPop">完成</view>
         </view>
       </view>
     </van-popup>
@@ -175,10 +155,16 @@
 </template>
 
 <script>
-import { queryProtocolInfo, getCustomerUserInfo, terminateRelation, approveRemind, setBuriedPoint } from '../../utils/service';
-import { makePhoneCall } from '../../utils/util.js';
-import vanPopup from '../../components/popup/index';
-const app = getApp();
+import {
+  queryProtocolInfo,
+  getCustomerUserInfo,
+  terminateRelation,
+  approveRemind
+} from '../../utils/service'
+import { makePhoneCall } from '../../utils/util.js'
+import vanPopup from '../../components/popup/index'
+
+const app = getApp()
 export default {
   components: {
     vanPopup
@@ -221,35 +207,35 @@ export default {
       },
       stopVisible: false,
       remark: ''
-    };
+    }
   },
-	/**
-	 * 生命周期函数--监听页面加载
-	 */ onLoad: function (options) {
+  /**
+   * 生命周期函数--监听页面加载
+   */ onLoad(options) {
     this.setData(
       {
         staffCode: decodeURIComponent(options.staffCode),
         statusCode: options.status
       },
       () => {
-        this.queryProtocolInfo();
+        this.queryProtocolInfo()
       }
-    );
+    )
   },
   /**
    * 生命周期函数--监听页面初次渲染完成
    */
-  onReady: function () { },
+  onReady() {},
   /**
    * 生命周期函数--监听页面显示
    */
-  onShow: function () { },
+  onShow() {},
   /**
    * 页面相关事件处理函数--监听用户下拉动作
    */
-  onPullDownRefresh: function () {
-    uni.stopPullDownRefresh();
-    this.queryProtocolInfo();
+  onPullDownRefresh() {
+    uni.stopPullDownRefresh()
+    this.queryProtocolInfo()
   },
   methods: {
     sureStopPop() {
@@ -258,8 +244,8 @@ export default {
           title: '请输入不合作原因',
           icon: 'none',
           mask: true
-        });
-        return;
+        })
+        return
       }
       terminateRelation({
         optReason: this.remark,
@@ -275,37 +261,36 @@ export default {
               title: res.message || '网络错误，请稍后重试',
               icon: 'none',
               mask: true
-            });
+            })
           }
-
         })
         .catch(err => {
           uni.showToast({
             title: err.message || '网络错误，请稍后重试',
             icon: 'none',
             mask: true
-          });
-        });
+          })
+        })
     },
     closeStopPop() {
       this.stopVisible = false
     },
     // 终止合作
     stopCooperation() {
-      console.log('终止合作');
+      console.log('终止合作')
       this.remark = ''
       this.stopVisible = true
     },
     /**
      * 查询协议详情
      */
-    queryProtocolInfo: function () {
+    queryProtocolInfo() {
       queryProtocolInfo({
         staffCode: this.staffCode
       })
         .then(res => {
           if (res.status && res.result) {
-            const result = res.result;
+            const result = res.result
             this.setData({
               statusCode: result.status,
               reason: result.remark,
@@ -321,60 +306,58 @@ export default {
               applyDate: result.applyDate,
               approveDate: result.approveDate,
               stopDate: result.stopDate
-            });
+            })
           } else {
             uni.showToast({
               title: res.message,
               icon: 'none',
               mask: true
-            });
+            })
           }
         })
         .catch(err => {
-          console.warn('根据业务员Code查询对应的协议详细信息出错', err);
-        });
+          console.warn('根据业务员Code查询对应的协议详细信息出错', err)
+        })
     },
 
     /**
      * 跳转到业务员详情页面
      */
-    toStaffDetail: function () {
+    toStaffDetail() {
       uni.navigateTo({
-        url: `/pages/staffDetail/staffDetail?staffCode=${encodeURIComponent(this.staffCode)}&staffName=${encodeURIComponent(this.staffName)}&staffMobile=${encodeURIComponent(
+        url: `/my/staffDetail/staffDetail?staffCode=${encodeURIComponent(
+          this.staffCode
+        )}&staffName=${encodeURIComponent(this.staffName)}&staffMobile=${encodeURIComponent(
           this.staffMobile
         )}&staffSiteName=${encodeURIComponent(this.staffSiteName)}`
-      });
+      })
     },
 
     /**
      * 跳转到用户信息界面
      */
-    toUserInfo: function () {
+    toUserInfo() {
       uni.navigateTo({
         url: '/pages/realName/realName?from=auditing'
-      });
+      })
     },
 
     /**
      * 提醒业务员审核
      */
-    onNotifyStaff: function () {
+    onNotifyStaff() {
       approveRemind({
         staffCode: this.staffCode
       })
         .then(res => {
           if (res.statusCode == 'S200') {
-            let params = {
-              eventId: '00009'
-            };
-            setBuriedPoint(params);
             uni.showModal({
               title: '',
               content: '已短信提醒快递员，请耐心等待~',
               showCancel: false,
               cancelColor: '#333333',
               confirmColor: '#0659EE'
-            });
+            })
           } else if (res.statusCode == 'S101') {
             uni.showModal({
               title: '',
@@ -387,27 +370,27 @@ export default {
                 if (res.confirm) {
                   uni.makePhoneCall({
                     phoneNumber: this.staffMobile
-                  });
+                  })
                 }
               }
-            });
+            })
           } else {
             uni.showToast({
               icon: 'none',
               title: res.message,
               mask: true
-            });
+            })
           }
         })
         .catch(err => {
-          console.warn(err);
-        });
+          console.warn(err)
+        })
     },
 
     /**
      * 重新申请协议
      */
-    againApply: function () {
+    againApply() {
       app.globalData.putPreloadData(
         'againApply',
         Promise.all([
@@ -416,21 +399,19 @@ export default {
           }),
           getCustomerUserInfo()
         ])
-      );
+      )
       uni.redirectTo({
         url: `/pagesPackage/applyAgreement/applyAgreement?staffCode=${this.staffCode}&again=true`
-      });
+      })
     },
 
     makePhoneCallEvent(value) {
-      makePhoneCall(value);
-      console.log('占位：函数 makePhoneCall 未声明');
+      makePhoneCall(value)
+      console.log('占位：函数 makePhoneCall 未声明')
     },
-    onTouchMove(e) {
-
-    }
+    onTouchMove(e) {}
   }
-};
+}
 </script>
 <style lang="scss" scoped>
 /* views/auditingDetail/auditingDetail.wxss */
@@ -498,7 +479,7 @@ export default {
       width: 50%;
       font-size: 34rpx;
       font-weight: 500;
-      color: #0659EE;
+      color: #0659ee;
       text-align: center;
       padding: 30rpx 0;
     }
@@ -632,12 +613,12 @@ export default {
   line-height: 88rpx;
   text-align: center;
   box-sizing: border-box;
-  border: 2rpx solid #0659EE;
+  border: 2rpx solid #0659ee;
   border-radius: 8rpx;
   margin: 0 auto;
   margin-top: 60rpx;
   font-size: 32rpx;
-  color: #0659EE;
+  color: #0659ee;
 }
 .stop {
   padding: 20rpx 30rpx 40rpx 30rpx;
@@ -649,7 +630,7 @@ export default {
   line-height: 80rpx;
   text-align: center;
   border-radius: 8rpx;
-  background: #0659EE;
+  background: #0659ee;
   color: #fff;
   font-size: 34rpx;
 }

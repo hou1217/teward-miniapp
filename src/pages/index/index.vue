@@ -277,7 +277,6 @@ import { isNumber, getQueryVariable } from '../../utils/util'
 import { normal, menu, quickList } from './common/common'
 import {
   login,
-  setBuriedPoint,
   wxGetUserInfo,
   miniappLogin,
   wxLogin,
@@ -482,7 +481,6 @@ export default {
       if (mustLogin) {
         const res = await that.queryHandleUserAuth()
         if (res) {
-          app.mtj.trackEvent(eventId)
           app.globalData.zcatTrack(title)
           // this.$zcat.trackEvent('点击', '首页', '快速寄件')
           // #ifdef MP-WEIXIN
@@ -696,10 +694,6 @@ export default {
 
       this.queryBanners()
 
-      if (app.globalData.tabbarIndex != 0) {
-        app.mtj.trackEvent('tabbar_home')
-      }
-
       app.globalData.tabbarIndex = 0
     },
 
@@ -709,7 +703,6 @@ export default {
     async onCodeSearch() {
       const res = await this.queryHandleUserAuth()
       if (res) {
-        app.mtj.trackEvent('home_logistics_query') // 进入快递单号查询页面
         uni.navigateTo({
           url: '/pagesPackage/queryOrderNum/queryOrderNum'
         })
@@ -728,7 +721,6 @@ export default {
      * 扫一扫
      */
     async onCodeScan() {
-      app.mtj.trackEvent('home_scan')
       const resp = await this.queryHandleUserAuth()
       if (resp) {
         uni.scanCode({
@@ -846,7 +838,6 @@ export default {
     async bindPrinter() {
       const res = await this.queryHandleUserAuth()
       if (res) {
-        app.mtj.trackEvent('printer_management') // 进入打印机管理页面
         uni.navigateTo({
           url: '/pagesPackage/center/page/printerManagement/printerManagement'
         })
@@ -857,7 +848,6 @@ export default {
      * 蓝牙打印机设备连接
      */
     async onConnectDevice() {
-      app.mtj.trackEvent('home_to_connect')
       const res = await this.queryHandleUserAuth()
       if (res) {
         // 待连接设备
@@ -981,7 +971,6 @@ export default {
      */
     jumpToAdDetail(e) {
       console.log(e)
-      app.mtj.trackEvent('home_banner_click')
       const item = e.currentTarget.dataset.item
 
       if (item.actionType === 1) {
@@ -1057,7 +1046,6 @@ export default {
       if (mustLogin) {
         const res = await this.queryHandleUserAuth()
         if (res) {
-          app.mtj.trackEvent(eventId)
           if (!url) {
             return
           } // 如果没有显示过功能指引需要先显示功能指引
@@ -1086,9 +1074,6 @@ export default {
       if (mustLogin) {
         const res = await this.queryHandleUserAuth()
         if (res) {
-          if (eventId !== 'stop_Address') {
-            app.mtj.trackEvent(eventId)
-          }
           uni.navigateTo({
             url
           })
@@ -1170,7 +1155,7 @@ export default {
           }
           wxLogin()
             .then(res => miniappLogin(res))
-            .then(async res => {
+            .then(res => {
               // debugger
               if (!res) {
                 uni.showModal({

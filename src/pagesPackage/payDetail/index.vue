@@ -1,0 +1,211 @@
+<template>
+  <view class="container">
+    <view class="send-main-container">
+      <order-info :obj="orderDetail"></order-info>
+    </view>
+    <order-footer-submit
+      v-if="orderDetail && orderDetail.status === 1"
+      :submitDisable="!orderDetail.showPay"
+      @concelOrders="concelOrders"
+      @orderPay="pay"
+    ></order-footer-submit>
+  </view>
+</template>
+<script>
+import orderInfo from './components/orderInfo.vue'
+import orderFooterSubmit from './components/orderFooterSubmit.vue'
+import { cancelTradeOrderApi, electronicRechargeOrderDetailApi } from '@/utils/service'
+import { showTip } from '@/utils/util'
+import { wxPay } from '@/pagesPackage/mixins/wxPay'
+import { alipayPay } from '@/pagesPackage/mixins/alipayPay'
+import { getPlatform } from '@/utils/compatible'
+
+export default {
+  components: {
+    orderInfo,
+    orderFooterSubmit
+  },
+  mixins: [
+    // #ifdef MP-WEIXIN
+    wxPay,
+    // #endif
+    // #ifdef MP-ALIPAY
+    alipayPay
+    // #endif
+  ],
+  data() {
+    return {
+      options: null,
+      orderNo: '',
+      orderDetail: {},
+      isFirst: true,
+      platform: '',
+      isPaying: false
+    }
+  },
+  onLoad(options) {
+    this.orderNo = options && options.orderNo ? options.orderNo : ''
+    this.platform = getPlatform()
+    this.detail()
+  },
+  onShow() {
+    if (!this.isFirst) {
+      this.detail()
+    }
+    this.isFirst = false
+  },
+  methods: {
+    detail() {
+      electronicRechargeOrderDetailApi({
+        orderNo: this.orderNo
+      })
+        .then(res => {
+          if (res && res.status && res.result) {
+            let platformName = ''
+            switch (res.result.eorderType) {
+              case 1:
+                platformName = '中通线下'
+                break
+              case 2:
+                platformName = '淘宝'
+                break
+              case 3:
+                platformName = '京东'
+                break
+              case 4:
+                platformName = '协议快递员'
+                break
+              case 5:
+                platformName = '拼多多'
+                break
+              case 6:
+                platformName = '抖音'
+                break
+              case 7:
+                platformName = '快手'
+                break
+              case 74:
+                platformName = '星联'
+                break
+            }
+            const status = res.result.status
+            let statusStr = ''
+            switch (status) {
+              case null:
+                statusStr = ''
+                break
+              case 1:
+                statusStr = '待付款'
+                break
+              case 2:
+                statusStr = '待充号'
+                break
+              case 3:
+                statusStr = '已充号'
+                break
+              case 4:
+                statusStr = '退款中'
+                break
+              case 5:
+                statusStr = '已退款'
+                break
+              case 6:
+                statusStr = '已取消'
+                break
+              case 7:
+                statusStr = '已关闭'
+                break
+              default:
+                statusStr = ''
+                break
+            }
+
+            // 是否展示立即支付
+            let platform = ''
+            let showPay = false
+            if (res.result.payType === 7 || res.result.payType === 8) {
+              platform = 'alipay'
+            } else if (res.result.payType === 2) {
+              platform = 'weixin'
+            }
+            if (this.platform === platform) {
+              showPay = true
+            }
+
+            this.orderDetail = {
+              ...this.orderDetail,
+              ...res.result,
+              platformName,
+              statusStr,
+              showPay
+            }
+          }
+        })
+        .catch(err => {
+          showTip(err.message || '网络异常，请稍后重试', '', 2000)
+        })
+    },
+    concelOrders() {
+      uni.showModal({
+        title: '提示',
+        content: '您确定要取消订单吗?',
+        confirmText: '确认',
+        cancelText: '取消',
+        success: res => {
+          if (res.confirm) {
+            this.concelDeOrder()
+          }
+        }
+      })
+    },
+    async concelDeOrder() {
+      try {
+        const res = await cancelTradeOrderApi({
+          orderNo: this.orderNo
+        })
+        if (res.status) {
+          showTip('取消成功', '', 2000)
+          // 刷新详情
+          this.detail()
+        } else {
+          showTip(res.message || '网络异常，请稍后重试', '', 2000)
+        }
+      } catch (err) {
+        showTip(err.message || '网络异常，请稍后重试', '', 2000)
+      }
+    },
+    async pay() {
+      const { tradeNo } = this.orderDetail
+      if (!tradeNo) return
+      if (this.isPaying) return
+      this.isPaying = true
+      if (this.platform === 'weixin') {
+        // 微信端
+        const result = await this.onCharge(tradeNo)
+        if (result.flag) {
+          this.detail()
+        } else {
+          showTip(result.message || '网络异常，请稍后重试', '', 2000)
+        }
+        this.isPaying = false
+      } else if (this.platform === 'alipay') {
+        // 支付宝
+        try {
+          await this.onPayAlipay()
+          const result = await this.onCharge(tradeNo)
+          if (result.flag) {
+            this.detail()
+          } else {
+            showTip(result.message || '网络异常，请稍后重试', '', 2000)
+          }
+          this.isPaying = false
+        } catch (error) {
+          // showToast('支付失败', '', 2000)
+          this.isPaying = false
+        }
+      }
+    }
+  }
+}
+</script>
+<style></style>

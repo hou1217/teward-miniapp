@@ -20,24 +20,24 @@
 									</view>
 								</template>
 								<input v-else-if="cell.type === 'input'" class="uni-input" :disabled="cell.disabled" v-model="formModel[cell.prop]" :maxlength="cell.maxLen" :placeholder="`请输入${cell.label}`" />
-									
+
 								<input v-else-if="cell.type === 'mobileInput'&&isShowObj.mobile" class="uni-input" :disabled="cell.disabled" v-model="formModel[cell.prop]" :maxlength="cell.maxLen" placeholder="请输入联系人手机号"/>
 								<input v-else-if="cell.type === 'mobileInput'&&!isShowObj.mobile" class="uni-input" :disabled="cell.disabled" v-model="mobile" :maxlength="cell.maxLen" placeholder="请输入联系人手机号" @click="changeProp('mobile')"/>
-								
+
 								<input v-else-if="cell.type === 'cerNoInput'&&isShowObj.cerNo" class="uni-input" :disabled="cell.disabled" v-model="formModel[cell.prop]" :maxlength="cell.maxLen" placeholder="请输入身份证号"/>
 								<input v-else-if="cell.type === 'cerNoInput'&&!isShowObj.cerNo" class="uni-input" :disabled="cell.disabled" v-model="cerNoCoputed" :maxlength="cell.maxLen" placeholder="请输入身份证号" @click="changeProp('cerNo')"/>
-								
+
 								<input v-else-if="cell.type === 'idInput'&&isShowObj.idcerNo" class="uni-input" :disabled="cell.disabled" v-model="formModel[cell.prop]" :maxlength="cell.maxLen" placeholder="请输入法人身份证号"/>
 								<input v-else-if="cell.type === 'idInput'&&!isShowObj.idcerNo" class="uni-input" :disabled="cell.disabled" v-model="idcerNoCoputed" :maxlength="cell.maxLen" placeholder="请输入法人身份证号" @click="changeProp('idcerNo')"/>
-								
+
 								<input v-else-if="cell.type === 'select'" v-model="goodsTypeStr" class="uni-input" @tap="onSelectGoods" disabled placeholder="请选择商品类型" />
 								<view v-else-if="cell.type === 'address'" :class="{'disabled': isDianShang}">
 									<input class="uni-input" disabled placeholder="请选择省市区" v-model="formModel['regionText']" @tap="getRegionData"/>
 								</view>
-								
+
 								<view v-else-if="cell.type === 'zusuo'" class="adressDetal">{{formModel[cell.prop]}}</view>
 								<input v-else-if="cell.type === 'creditInput'" class="uni-input" v-model="formModel[cell.prop]" maxlength="100" @blur="onQueryInfoByCreditCodeOrCompanyName(cell)" placeholder="请输入社会统一信用代码"/>
-								
+
 								<view class="dateSelect" v-else-if="cell.type === 'idValid'">
 									<view class="uni-list-cell-db">
 										<picker mode="date" :value="formModel.validStart"  @change="bindStartChange">
@@ -102,7 +102,7 @@
 			<view class="submitwrap">
 				<view class="submit-btn" @tap="onSubmit">提 交</view>
 			</view>
-			
+
 		</view>
 		<!-- 省-市-区选择弹框 -->
 		<region ref="regionRef" :region-txt="regionText" @confirmDate="confirmRegion" @cancel="cancelRegion"></region>
@@ -565,7 +565,7 @@
 				if(contactManMobile){
 					phone= contactManMobile.replace(reg, "$1****$2")
 				}
-				
+
 				return phone
 			},
 			cerNoCoputed(){
@@ -575,7 +575,7 @@
 				if(cerNos){
 					cerNo= cerNos.replace(reg, "$1********$2")
 				}
-				
+
 				return cerNo
 			},
 			idcerNoCoputed(){
@@ -585,7 +585,7 @@
 				if(cerNos){
 					cerNo= cerNos.replace(reg, "$1********$2")
 				}
-				
+
 				return cerNo
 			}
 		},
@@ -644,14 +644,14 @@
 						if(province && city && district) {
 							this.formModel['regionText'] = `${province}-${city}-${district}`
 						}
-						
+
 					}
-					
+
 					if(companyAuthentication){
 						const {idNo,businessName,comSocialCreditNo,businessLicenseUrl,comLegalRepresentative,address,comBusinessBegin,comBusinessEnd} = companyAuthentication
 						this.formModel['creditCode'] = comSocialCreditNo
 						this.formModel['companyName'] = businessName
-						
+
 						this.formModel['name'] = comLegalRepresentative
 						this.formModel['address'] = address
 						this.formModel['certValidStart'] = comBusinessBegin
@@ -660,7 +660,7 @@
 						if(comBusinessBegin && comBusinessEnd){
 							this.formModel['cervalidDate'] = `${comBusinessBegin} 至 ${comBusinessEnd}`
 						}
-						
+
 						if(businessLicenseUrl){
 							this.formModel['certUrl'] = 'https://fscdn.zto.com/fs41/M08/AB/22/CgRReWOqg72AOQ6RAAHKM4LPsVk601.png'
 							this.$set(this.isShowObj,'idcerNo',false)
@@ -674,7 +674,7 @@
 						this.formModel['cerNoId'] = idNo
 						this.formModel['validStart'] = perIdcardValidBegin
 						this.formModel['validEnd'] = perIdcardValidEnd
-						
+
 						if(idNoPicUrl){
 							this.$set(this.isShowObj,'cerNo',false)
 							this.formModel['frontUrl'] = 'https://fscdn.zto.com/fs21/M02/9F/D1/CgRRhGOqg8-AYhisAADSkmR8YrY655.png'
@@ -737,7 +737,7 @@
 								} else {
 									titles = '营业执照有效期'
 								}
-								
+
 							}
 							if(key === 'name' && qualType === CRE_TYPES.PERSONAL.key){
 								titles = '姓名'
@@ -1066,10 +1066,6 @@
 			    }
 			    login().then(() => {
 			        wxGetUserInfo()
-			        let params = {
-			            eventId: '00002'
-			        };
-			        setBuriedPoint(params);
 			    });
 			    this.closeAuthPopup();
 			}
@@ -1385,7 +1381,7 @@
 				border-radius: 44rpx;
 				text-align: center;
 				margin: 0 auto;
-				
+
 			}
 		}
 	}
@@ -1433,7 +1429,7 @@
 			color: #333333;
 			box-sizing: border-box;
 		}
-		
+
 	}
 	.textarea{
 		min-height: 88rpx;

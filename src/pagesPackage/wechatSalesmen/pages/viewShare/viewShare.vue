@@ -2,10 +2,8 @@
   <view class="container">
     <view class="send-main-container">
       <view class="panel">
-        <view class="salesmen"
-              v-if="name">
-          <image class="avatar"
-                 :src="avatar"></image>
+        <view v-if="name" class="salesmen">
+          <image class="avatar" :src="avatar"></image>
           <view class="nickName">{{ name }}</view>
           <view class="nameprompt">邀请您下单</view>
         </view>
@@ -15,15 +13,17 @@
       </view>
 
       <view class="panel">
-        <receiver-info ref="receiverInfo"
-                       sourceType="receiver"
-                       :receivers="receivers"
-                       @info="toEditReceiveInfo"
-                       @book="toReceiveAddressBook"
-                       @delete="removeReceiver"
-                       @remark="editRemark"
-                       @addReceiver="toAddReceiveInfo"
-                       @recorgonize="toAddressAnalysis"></receiver-info>
+        <receiver-info
+          ref="receiverInfo"
+          sourceType="receiver"
+          :receivers="receivers"
+          @info="toEditReceiveInfo"
+          @book="toReceiveAddressBook"
+          @delete="removeReceiver"
+          @remark="editRemark"
+          @addReceiver="toAddReceiveInfo"
+          @recorgonize="toAddressAnalysis"
+        ></receiver-info>
       </view>
     </view>
 
@@ -45,28 +45,27 @@
               type="primary"
               @tap.stop.prevent="orderFunc">立即下单</button>
     </cover-view> -->
-    <send-footer-submit :authVisible="authVisible"
-                        :receivers="receivers"
-                        @myOrders="myOrders"
-                        :submitDisable="!canSubmit"
-                        @orderFunc="orderFunc"></send-footer-submit>
+    <footer-submit
+      :authVisible="authVisible"
+      :receivers="receivers"
+      :submitDisable="!canSubmit"
+      @myOrders="myOrders"
+      @orderFunc="orderFunc"
+    ></footer-submit>
     <!-- 授权弹窗 -->
-    <van-popup :show="authVisible"
-               custom-class="popup"
-               position="bottom"
-               @touchmove.native.stop.prevent="touchmove"
-               @close="closeAuthPopup"
-               @click-overlay="closeAuthPopup">
+    <van-popup
+      :show="authVisible"
+      custom-class="popup"
+      position="bottom"
+      @touchmove.native.stop.prevent="touchmove"
+      @close="closeAuthPopup"
+      @click-overlay="closeAuthPopup"
+    >
       <view class="authPrinterTotol">
-        <view class="closePopup"
-              @tap="closeAuthPopup">x</view>
+        <view class="closePopup" @tap="closeAuthPopup">x</view>
         <view class="authText">欢迎使用中通快递管家</view>
-        <button class="authWxLogin"
-                open-type="getUserInfo"
-                @getuserinfo="getUserInfo"
-                lang="zh_CN">
-          <image src="/static/images/wxIco.png"
-                 class="wxIco"></image>
+        <button class="authWxLogin" open-type="getUserInfo" lang="zh_CN" @getuserinfo="getUserInfo">
+          <image src="/static/images/wxIco.png" class="wxIco"></image>
           <view>微信授权</view>
         </button>
       </view>
@@ -75,26 +74,26 @@
 </template>
 
 <script>
-import iAddressCard from '@/components/addressCard/index';
-import vanPopup from '../../../../components/popup/index';
-import shopList from '../../../components/shopList/shopList';
-import receiverInfo from '../../../components/receiverInfo/receiverInfo';
-import sendFooterSubmit from '../../../components/sendFooterSubmit/sendFooterSubmit';
-import { bbkAddOrder, wxGetUserInfo, wxLogin, miniappLogin, login, setBuriedPoint } from '../../../../utils/service.js';
-import regeneratorRuntime from '../../../../libs/regenerator';
-import { dto } from '../../../../utils/userDto';
-import { isAllFull } from '@/utils/validateInfo';
+import iAddressCard from '@/components/addressCard/index'
+import vanPopup from '../../../../components/popup/index'
+import shopList from '../../../components/shopList/shopList'
+import receiverInfo from '../../../components/receiverInfo/receiverInfo'
+import footerSubmit from '@/pagesPackage/components/footerSubmit/footerSubmit'
+import { bbkAddOrder, wxGetUserInfo, wxLogin, miniappLogin, login } from '../../../../utils/service.js'
+import regeneratorRuntime from '../../../../libs/regenerator'
+import { dto } from '../../../../utils/userDto'
+import { isAllFull } from '@/utils/validateInfo'
 
-const utils = require('../../../../utils/util.js');
+const utils = require('../../../../utils/util.js')
 
-const app = getApp();
+const app = getApp()
 export default {
   components: {
     iAddressCard,
     vanPopup,
     shopList,
     receiverInfo,
-    sendFooterSubmit
+    footerSubmit
   },
   data() {
     return {
@@ -122,14 +121,14 @@ export default {
       android: false,
       newUser: false,
 
-      //新老用户标识
+      // 新老用户标识
       // 授权弹框
       authVisible: false,
       wxUser: null,
       boxs: '',
       binding: '',
       canSubmit: false
-    };
+    }
   },
   computed: {
     receivers() {
@@ -140,122 +139,117 @@ export default {
   /**
    * 生命周期函数--监听页面加载
    */
-  onLoad: function (options) {
+  onLoad(options) {
     uni.setNavigationBarTitle({
       title: '邀请下单'
-    });
+    })
     this.setData({
       shevlesCode: options.shevlesCode
-    });
-    console.log('打开分享下单页面传递的参数', options.shevlesCode);
+    })
+    console.log('打开分享下单页面传递的参数', options.shevlesCode)
 
     if (!this.handleUserAuth()) {
-      return;
+      return
     }
 
-    this.bindData(this);
+    this.bindData(this)
   },
   /**
    * 生命周期函数--监听页面显示
    */
   onShow() {
     this.wxUser = uni.getStorageSync('shareUserInfo')
-    let pages = getCurrentPages();
-    let currPage = pages[pages.length - 1];
+    const pages = getCurrentPages()
+    const currPage = pages[pages.length - 1]
     if (currPage.data.receive == undefined || currPage.data.receive == '') {
     } else {
       console.log('----receive:', currPage.data.receive)
       this.receive = JSON.parse(JSON.stringify(currPage.data.receive))
-      this.isEmpty = currPage.data.isEmpty;
+      this.isEmpty = currPage.data.isEmpty
     }
     this.canSubmit = this.validateOrderInfo()
-    this.onShowClone3389();
+    this.onShowClone3389()
   },
   /**
    * 生命周期函数--监听页面卸载
    */
-  onUnload: function () {
-    app.globalData.shareRecList = {};
-    app.globalData.goodsNum = [];
-    uni.removeStorageSync('shareAddr');
-    uni.removeStorageSync('totalNum');
+  onUnload() {
+    app.globalData.shareRecList = {}
+    app.globalData.goodsNum = []
+    uni.removeStorageSync('shareAddr')
+    uni.removeStorageSync('totalNum')
   },
   onShareAppMessage() {
     return {
       title: `${this.name} 邀请您下单`,
       imageUrl: 'https://fscdn.zto.com/fs21/M02/73/11/CgRRhWOX5qiAfoomABJjCoYhLys099.png',
       path: `/pages/index/index?shevlesCode=${this.shevlesCode}`
-    };
+    }
   },
   methods: {
     /**
      * 生命周期函数--监听页面显示
      */
-    onShowClone3389: async function () {
-      const that = this;
+    async onShowClone3389() {
+      const that = this
       uni.getSystemInfo({
-        success: function (res_p) {
+        success(res_p) {
           if (res_p.system.indexOf('Android') >= 0) {
             that.setData({
               android: true
-            });
+            })
           }
         }
-      });
+      })
     },
 
     // 预览图片
-    showShopImage: function (e) {
-      const current = e.currentTarget.dataset.src;
+    showShopImage(e) {
+      const current = e.currentTarget.dataset.src
       uni.previewImage({
-        current: current,
+        current,
         // 当前显示图片的http链接
         urls: [current] // 需要预览的图片http链接列表
-      });
+      })
     },
 
     // 登录判断
-    handleUserAuth: function () {
+    handleUserAuth() {
       if (!app.globalData.store.getters.userInfo) {
-        wxGetUserInfo().then((res) => {
+        wxGetUserInfo().then(res => {
           if (!res) {
             this.setData({
               authVisible: true
-            });
-            return false;
-          } else {
-            return true;
+            })
+            return false
           }
-        });
+          return true
+        })
       }
 
-      return true;
+      return true
     },
 
-    getUserInfo: function (e) {
+    getUserInfo(e) {
       if (e.detail.errMsg == 'getUserInfo:fail auth deny') {
-        uni.hideLoading();
-        this.closeAuthPopup();
-        console.log('用户拒绝授权');
-        return;
+        uni.hideLoading()
+        this.closeAuthPopup()
+        console.log('用户拒绝授权')
+        return
       }
 
       wxGetUserInfo().then(() => {
-        this.onShowClone3389({});
-      });
-      this.bindData(this);
-      this.closeAuthPopup();
-      let params = {
-        eventId: '00002'
-      };
-      setBuriedPoint(params);
+        this.onShowClone3389({})
+      })
+      this.bindData(this)
+      this.closeAuthPopup()
     },
 
     // 关闭授权弹窗
     closeAuthPopup() {
       this.setData({
         authVisible: false
-      });
+      })
     },
 
     // 修改备注
@@ -278,8 +272,10 @@ export default {
     toEditReceiveInfo(e) {
       const index = e.index
       uni.navigateTo({
-        url: `/pagesPackage/newAddress/newAddress?mode=2&index=${index}&address=${encodeURIComponent(JSON.stringify(this.receive[index]))}`
-      });
+        url: `/pagesPackage/newAddress/newAddress?mode=2&index=${index}&address=${encodeURIComponent(
+          JSON.stringify(this.receive[index])
+        )}`
+      })
     },
 
     /**
@@ -292,96 +288,96 @@ export default {
       })
     },
 
-    bindData: async function (that) {
+    async bindData(that) {
       // 获取分享的内容
       try {
         console.log('app.globalData,', app.globalData)
-        const res = await app.globalData.getPreloadData('share');
+        const res = await app.globalData.getPreloadData('share')
         console.log('app.globalData res,', res)
-        const array = res.result.shevlesLineDTOList;
+        const array = res.result.shevlesLineDTOList
         console.log(array)
-        var temp = [];
+        var temp = []
         this.$nextTick(() => {
           this.shevlesCode = this.shevlesCode
           this.name = res.result.wechatSellerNick
           this.avatar = res.result.wechatSellerPhoto
         })
-        var goodsNum = [];
+        var goodsNum = []
 
         for (var i = 0; i < array.length; i++) {
           temp.push({
             productDescription: array[i].productDescription,
             productImage: array[i].productImage,
             productName: array[i].productName,
-            productPrice: utils.price(array[i].productPrice + ''),
+            productPrice: utils.price(`${array[i].productPrice}`),
             productId: array[i].productId,
             shevlesLineid: array[i].shevlesLineid,
             num: app.globalData.goodsNum.length === 0 ? 0 : app.globalData.goodsNum[i]
-          });
+          })
 
           if (app.globalData.goodsNum.length === 0) {
-            goodsNum.push(1);
+            goodsNum.push(1)
           }
         }
 
         if (app.globalData.goodsNum.length === 0) {
-          app.globalData.goodsNum = goodsNum;
+          app.globalData.goodsNum = goodsNum
         } else {
-          app.globalData.goodsNum = app.globalData.goodsNum;
+          app.globalData.goodsNum = app.globalData.goodsNum
         }
 
         this.setData({
           list: temp,
           totalNum: temp.length
-        });
+        })
         uni.getStorage({
           key: 'totalNum',
-          success: function (res) {
+          success(res) {
             if (res.totalNum) {
               that.setData({
                 totalNum: res.totalNum
-              });
+              })
             }
           }
-        });
+        })
       } catch (e) {
-        console.log('获取分享的内容catch：', e);
+        console.log('获取分享的内容catch：', e)
       }
     },
 
     /**
      * 添加商品
      */
-    addGoodsFunc: function () {
-      const array = this.addList;
+    addGoodsFunc() {
+      const array = this.addList
       array.push({
         name: '',
         num: 1
-      });
-      const len = array.length - 1;
+      })
+      const len = array.length - 1
       this.setData({
         addList: array,
         totalNum: this.totalNum + 1
-      });
+      })
     },
 
     /**
      * 输入商品名称
      */
-    inputFunc: function (e) {
-      const id = parseInt(e.currentTarget.id);
-      const value = e.detail.value;
-      this.addList[id].name = value;
+    inputFunc(e) {
+      const id = parseInt(e.currentTarget.id)
+      const value = e.detail.value
+      this.addList[id].name = value
     },
 
     /**
      * 编辑收件/已绑手机号展示收件列表
      */
-    onEditRec: function () {
-      uni.setStorageSync('totalNum', this.totalNum);
+    onEditRec() {
+      uni.setStorageSync('totalNum', this.totalNum)
       uni.navigateTo({
         url: '/pagesPackage/sendAddressBook/sendAddressBook?mode=3'
-      });
+      })
     },
     /**
      * 跳转到添加收件人页面
@@ -397,7 +393,7 @@ export default {
       }
       uni.navigateTo({
         url: '/pagesPackage/newAddress/newAddress?mode=3'
-      });
+      })
     },
 
     /**
@@ -414,13 +410,13 @@ export default {
       }
       uni.navigateTo({
         url: '/pages/addressAnalysis/addressAnalysis'
-      });
+      })
     },
 
     /**
      * 我的订单
      */
-    myOrders: function () {
+    myOrders() {
       const url = `${this.$urls.MY_ORDER_LIST}?from=invite`
       console.log('--url:', url)
       uni.navigateTo({
@@ -433,25 +429,25 @@ export default {
      */
     validateOrderInfo() {
       // 校验收件人信息
-      const receive = this.receive;
+      const receive = this.receive
       for (let i = 0; i < receive.length; i++) {
         const obj = receive[i]
         if (!isAllFull(obj)) {
-          return false;
+          return false
         }
       }
-      return true;
+      return true
     },
 
     /**
      * 立即下单
      */
     async orderFuncSure() {
-      const that = this;
+      const that = this
       // const recList = that.receive;
       // const list = that.list;
       // const addList = that.addList;
-      let array = [];
+      const array = []
       // let orderLines = [];
       const isFull = this.validateOrderInfo()
       console.log('---isFull:', isFull)
@@ -462,14 +458,14 @@ export default {
           showCancel: false,
           cancelColor: '#333333',
           confirmColor: '#0659EE'
-        });
-        return;
+        })
+        return
       }
       uni.showLoading({
         title: '加载中...',
         mask: true
       })
-      let orders = this.receive.map((item) => {
+      const orders = this.receive.map(item => {
         return {
           buyerName: item.name,
           buyerProvince: item.province,
@@ -478,7 +474,7 @@ export default {
           buyerAddress: item.address,
           buyerMobile: item.phone,
           buyerPhone: item.phone,
-          buyerMessage: item.remark,
+          buyerMessage: item.remark
         }
       })
       // console.log('---list:', that.list)
@@ -492,7 +488,7 @@ export default {
           price: temp.productPrice,
           quantity: 1,
           productImage: temp.productImage
-        });
+        })
       }
 
       const param = {
@@ -501,18 +497,19 @@ export default {
         receiveNickName: that.wxUser.nickName,
         receiveHeadPic: that.wxUser.avatarUrl,
         buyerOpenId: dto.getUserDto.openid,
-        shevlesCode: that.shevlesCode,
-      };
-
+        shevlesCode: that.shevlesCode
+      }
 
       try {
-        const res = await bbkAddOrder(param);
-        console.log('12313', res);
+        const res = await bbkAddOrder(param)
+        console.log('12313', res)
         uni.hideLoading()
         if (res.status) {
           uni.redirectTo({
-            url: `/pagesPackage/wechatSalesmen/pages/orderSuccess/orderSuccess?from=invite&orderLines=${encodeURIComponent(JSON.stringify(res.result.inviteOrders))}&shevles=${encodeURIComponent(JSON.stringify(that.shevlesCode))}`
-          });
+            url: `/pagesPackage/wechatSalesmen/pages/orderSuccess/orderSuccess?from=invite&orderLines=${encodeURIComponent(
+              JSON.stringify(res.result.inviteOrders)
+            )}&shevles=${encodeURIComponent(JSON.stringify(that.shevlesCode))}`
+          })
         } else {
           uni.showToast({
             title: res.message,
@@ -521,14 +518,14 @@ export default {
           })
         }
       } catch (e) {
-        console.warn('下单catch：', e);
+        console.warn('下单catch：', e)
       }
     },
     /**
      * 下单
      */
-    orderFunc: function () {
-      this.handleUserAuth();
+    orderFunc() {
+      this.handleUserAuth()
       if (this.wxUser) {
         this.orderFuncSure()
       } else {
@@ -538,88 +535,87 @@ export default {
         // return
         uni.getUserProfile({
           desc: '获取用户昵称和头像', // 声明获取用户个人信息后的用途，后续会展示在弹窗中，请谨慎填写
-          success: (res) => {
+          success: res => {
             console.log(res)
             this.wxUser = res.userInfo
             uni.setStorageSync('shareUserInfo', res.userInfo)
             this.orderFuncSure()
           },
-          fail: (res) => {
+          fail: res => {
             uni.setStorageSync('shareUserInfo', null)
             console.log(res)
           }
         })
       }
-
     },
 
     /**
      * 增加商品数量
      */
-    addGoodsNumFunc: function (e) {
-      const index = parseInt(e.currentTarget.id);
+    addGoodsNumFunc(e) {
+      const index = parseInt(e.currentTarget.id)
 
-      const _type = e.currentTarget.dataset.type === 'true' ? true : false;
+      const _type = e.currentTarget.dataset.type === 'true'
 
       if (_type) {
-        this.list[index].num = this.list[index].num + 1;
+        this.list[index].num = this.list[index].num + 1
         this.setData({
           totalNum: this.totalNum + 1
-        });
-        app.globalData.goodsNum[index] = this.list[index].num;
+        })
+        app.globalData.goodsNum[index] = this.list[index].num
       } else {
-        this.addList[index].num = this.addList[index].num + 1;
+        this.addList[index].num = this.addList[index].num + 1
         this.setData({
           totalNum: this.totalNum + 1
-        });
+        })
       }
     },
 
     /**
      * 减少商品数量
      */
-    reduceGoodsNumFunc: function (e) {
-      const array = this.addList;
-      const index = parseInt(e.currentTarget.id);
+    reduceGoodsNumFunc(e) {
+      const array = this.addList
+      const index = parseInt(e.currentTarget.id)
 
-      const _type = e.currentTarget.dataset.type === 'true' ? true : false;
+      const _type = e.currentTarget.dataset.type === 'true'
 
       if (_type) {
         if (this.list[index].num === 0) {
-          return;
+          return
         }
 
-        this.list[index].num = this.list[index].num - 1;
+        this.list[index].num = this.list[index].num - 1
 
         this.setData({
           totalNum: this.totalNum - 1
-        });
-        app.globalData.goodsNum[index] = this.list[index].num;
+        })
+        app.globalData.goodsNum[index] = this.list[index].num
       } else {
         // 减少新添加商品的数量
         if (array[index].num === 1) {
-          array.splice(index, 1);
+          array.splice(index, 1)
           this.setData({
             addList: array,
             totalNum: this.totalNum - 1
-          });
-          return;
+          })
+          return
         }
 
-        this.addList[index].num = this.addList[index].num - 1;
+        this.addList[index].num = this.addList[index].num - 1
 
         this.setData({
           totalNum: this.totalNum - 1
-        });
+        })
       }
     },
 
     touchmove() {
-      console.log('占位：函数 touchmove 未声明');
+      console.log('占位：函数 touchmove 未声明')
     }
   }
-};
+}
 </script>
 <style lang="scss" scoped>
-@import "./viewShare.scss";
+@import './viewShare.scss';
 </style>

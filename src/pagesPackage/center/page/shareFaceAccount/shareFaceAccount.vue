@@ -73,7 +73,7 @@
 import iPopup from '@/components/popup/index';
 import vanPopup from '../../../../components/popup/index';
 // pages/center/page/shareFaceAccount/shareFaceAccount.js
-import { generateSheetshareCode, queryShareAccount, base64src, deleteShareAccount, updateShareUseUserRemark, setBuriedPoint, deleteFaceShare, updateRemark } from '../../../../utils/service.js';
+import { generateSheetshareCode, queryShareAccount, base64src, deleteShareAccount, updateShareUseUserRemark, deleteFaceShare, updateRemark } from '../../../../utils/service.js';
 const app = getApp()
 export default {
     components: {
@@ -115,9 +115,6 @@ export default {
         let accountItem = JSON.parse(options.accountItem);
 		console.log('accountItem', accountItem)
         let count = accountItem.shareUserCount;
-        let params = {
-            eventId: '45008'
-        };
         if (!count && accountItem.expressCode==='ZTO') {
             this.generateSheetshareCode(accountItem);
             this.setData({
@@ -132,8 +129,6 @@ export default {
             });
             this.queryShareAccount();
         }
-
-        setBuriedPoint(params);
     },
     /**
      * 页面相关事件处理函数--监听用户下拉动作

@@ -34,7 +34,7 @@
 
 <script>
 // pagesPackage/center/page/eFaceUseList/eFaceUseList.js
-import { queryShareSheetNum, setBuriedPoint } from '../../../../utils/service.js';
+import { queryShareSheetNum } from '../../../../utils/service.js';
 import { yearMonthDay } from '../../../../utils/util.js';
 export default {
     data() {
@@ -60,15 +60,11 @@ export default {
     onLoad: function (options) {
         let shareUserItem = JSON.parse(options.shareUserItem);
         let date = new Date();
-        let params = {
-            eventId: '45007'
-        };
         this.setData({
             shareUserItem,
             date: yearMonthDay(date).substring(0, 7)
         });
         this.queryShareSheetNum();
-        setBuriedPoint(params);
     },
     /**
      * 生命周期函数--监听页面初次渲染完成

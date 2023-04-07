@@ -151,7 +151,7 @@
 <script>
 import empty from '../../pages/components/empty/empty';
 import vanPopup from '../../components/popup/index';
-import { searchOrders, bbk_updateOrder, batchOrderToZto, batchCancelOrder, wxGetUserInfo, login, miniappLogin, setBuriedPoint, wxLogin } from '../../utils/service.js';
+import { searchOrders, bbk_updateOrder, batchOrderToZto, batchCancelOrder, wxGetUserInfo, login, miniappLogin, wxLogin } from '../../utils/service.js';
 import regeneratorRuntime from '../../libs/regenerator';
 
 const utils = require('../../utils/util.js');
@@ -342,10 +342,6 @@ export default {
                     this.onShowClone3389({});
                 });
                 this.closeAuthPopup();
-                let params = {
-                    eventId: '00002'
-                };
-                setBuriedPoint(params);
             });
         },
 

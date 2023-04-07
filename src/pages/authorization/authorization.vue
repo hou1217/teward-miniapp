@@ -6,14 +6,7 @@
         <view>欢迎使用</view>
         <view>中通快递管家</view>
       </view>
-      <!-- <swiper class="authSwiper" circular="true" previous-margin="40rpx" next-margin="80rpx"  autoplay="true" interval="2000" indicator-dots="true" duration="500">
-    <block wx:for="{{slideImg}}" wx:key="{{index}}">
-      <swiper-item class="swiperItem">
-        <image src="{{item.img}}" class="slide-image" />
-      </swiper-item>
-    </block>
-  </swiper> -->
-      <!-- <button class='auth click' open-type='getUserInfo' bindgetuserinfo='getUserInfo' lang='zh_CN'>获取授权</button> -->
+      <!-- #ifdef MP-WEIXIN -->
       <button v-if="agree" class="authWxLogin" open-type="getPhoneNumber" @getphonenumber="getWxPhoneNumber">
         <image src="/static/images/wxIco.png" class="wxIco"></image>
         <view>微信账户快速登录</view>
@@ -22,11 +15,24 @@
         <image src="/static/images/wxIco.png" class="wxIco"></image>
         <view>微信账户快速登录</view>
       </button>
+      <!-- #endif -->
+      <!-- #ifdef MP-WEIXIN -->
       <view class="phoneLogin" @tap="bindPhonePage">手机号登录</view>
+      <!-- #endif -->
+      <!-- #ifdef MP-ALIPAY -->
+      <button v-if="agree" class="authWxLogin alipay" open-type="getPhoneNumber" @getphonenumber="getAlipayPhoneNumber">
+        <image src="https://fscdn.zto.com/fs21/M02/F0/01/CgRRhWO2cBuAMsBbAAAD_DEo-A8631.png" class="wxIco"></image>
+        <view>支付宝账户快速登录</view>
+      </button>
+      <button v-else class="authWxLogin alipay" @tap="checkAgree">
+        <image src="https://fscdn.zto.com/fs21/M02/F0/01/CgRRhWO2cBuAMsBbAAAD_DEo-A8631.png" class="wxIco"></image>
+        <view>支付宝账户快速登录</view>
+      </button>
+      <!-- #endif -->
     </view>
 
     <view class="bottomPrompt" @tap.stop.prevent="onAgree">
-      <icon v-if="!agree" type="circle" size="15" />
+      <view v-if="!agree" class="circle"></view>
       <icon v-if="agree" type="success" size="15" color="#0659EE" />
       <text>我已经阅读并同意</text>
       <view class="blueColor" @tap.stop.prevent="openAgreement">《隐私政策协议》</view>
@@ -35,14 +41,16 @@
 </template>
 
 <script>
-import { login, setBuriedPoint, wechatAuthBind, wxGetUserInfo } from '../../utils/service'
-import { urlBuilder } from '../../utils/util'
+import { login, wechatAuthBind, wxGetUserInfo, loginWithAlipay } from '../../utils/service'
+import { getPlatform } from '@/utils/compatible'
 import { tryGoToNewBill } from '../../utils/newBill'
+import { dto } from '@/utils/userDto.js'
 
 const app = getApp()
 export default {
   data() {
     return {
+      platfrom: getPlatform(),
       agree: false,
       options: null,
       // flag: false,
@@ -72,10 +80,6 @@ export default {
     uni.reportAnalytics('visit_uv_new_source', {
       scene: app.globalData.scene
     })
-    const params = {
-      eventId: '00001'
-    }
-    setBuriedPoint(params)
   },
   /**
    * 生命周期函数--监听页面显示
@@ -123,11 +127,6 @@ export default {
         console.log('用户拒绝授权')
         return
       }
-
-      const params = {
-        eventId: '00002'
-      }
-      setBuriedPoint(params)
       this.flag = true
       uni.reLaunch({
         url: '/pages/index/index'
@@ -150,7 +149,7 @@ export default {
         title: '处理中...',
         mask: true
       })
-
+      console.log(e, 'ee')
       if (e.detail.errMsg === 'getPhoneNumber:ok') {
         wechatAuthBind({
           sessionKey: '',
@@ -202,6 +201,46 @@ export default {
       }
     },
 
+    // 支付宝手机号登录
+    async getAlipayPhoneNumber(e) {
+      console.log(e, '支付宝手机号授权信息')
+      uni.showLoading({
+        title: '处理中...',
+        mask: true
+      })
+      if (e.detail.errMsg === 'getPhoneNumber:ok') {
+        const userDto = dto.getUserDto
+        console.log(userDto, 'code换取的信息')
+        const params = {
+          loginType: '31',
+          aliPayLoginReq: {
+            encrytedData: e.detail.encryptedData,
+            sign: e.detail.sign,
+            codeKey: userDto.alipayUserInfo.codeKey
+          }
+        }
+        const res = await loginWithAlipay(params)
+        console.log(res, '支付宝登录信息')
+        if (res.status) {
+          console.log('登录成功')
+          login().then(() => {
+            uni.hideLoading()
+            uni.navigateBack({
+              delta: 1
+            })
+          })
+        } else {
+          uni.showToast({
+            title: res.message,
+            mask: true,
+            icon: 'none'
+          })
+        }
+      } else {
+        uni.hideLoading()
+      }
+    },
+
     back() {
       uni.navigateBack({
         delta: -1,
@@ -227,7 +266,7 @@ export default {
       const scene = this.options.scene
       const fr = from === 'scan' || from === 'ztoopen' ? `?from=${from}` : ''
       const sc = scene ? `&scene=${scene}` : ''
-      const url = `/pages/bindPhone/bindPhone${fr}${sc}`
+      const url = `/my/bindPhone/bindPhone${fr}${sc}`
       uni.navigateTo({
         url
       })
@@ -329,6 +368,9 @@ export default {
   border-radius: 41rpx;
   color: #fff;
   margin-top: 80rpx;
+  &.alipay {
+    background: #1577ff;
+  }
 }
 
 .wxIco {
@@ -352,9 +394,19 @@ export default {
   bottom: 85rpx;
   width: 100%;
   font-size: 26rpx;
+  text {
+    margin-left: 10rpx;
+  }
 }
 
 .blueColor {
   color: #0659ee;
+}
+.circle {
+  width: 24rpx;
+  height: 24rpx;
+  box-sizing: border-box;
+  border-radius: 50%;
+  border: 2rpx solid #999;
 }
 </style>

@@ -54,7 +54,8 @@ export const imageRecognitionMixin = {
     },
     upLoadFile(token, imgUrl) {
       // const that = this
-      return new Promise((resolve, reject) => {
+      // eslint-disable-next-line
+      return new Promise(async resolve => {
         uni.showLoading({
           title: '上传中'
         })
@@ -64,7 +65,7 @@ export const imageRecognitionMixin = {
         if (idx !== -1 && idx < imgUrl.length - 1) {
           ext = imgUrl.substring(idx + 1, imgUrl.length)
         }
-        if (ext !== 'jpeg' && ext !== 'jpg' && ext !== 'png') {
+        if (ext !== 'jpeg' && ext !== 'jpg' && ext !== 'png' && ext !== 'image') {
           showTip('只支持上传jpeg/jpg/png图片')
           resolve(false)
           return
@@ -87,11 +88,18 @@ export const imageRecognitionMixin = {
           // uploadfile: imgUrl,
           appid
         }
-        console.log('----uploadFile2:', params)
+        // console.log('----uploadFile2:', params)
         const url = `${ZFSPARAMS.HostName}/UploadFile`
+        const xToken = await getToken()
         const header = {
-          'X-Token': getToken()
+          'X-Token': xToken
         }
+        // // #ifdef MP-ALIPAY
+        // header['Content-Type'] = 'application/x-www-form-urlencoded'
+        // // #endif
+        // // #ifndef MP-ALIPAY
+        // header['Content-Type'] = 'multipart/form-data'
+        // // #endif
         uni.uploadFile({
           url,
           filePath: imgUrl,
@@ -102,7 +110,7 @@ export const imageRecognitionMixin = {
             ...params
           },
           success(res) {
-            console.log('----uploadFile0:', res)
+            // console.log('----uploadFile0:', res)
             const { status, result } = JSON.parse(res.data)
             if (status) {
               resolve(result)

@@ -95,7 +95,6 @@ import {
   getSenderAddess,
   addOrUpdateSenderAddess,
   wxGetUserInfo,
-  setBuriedPoint,
   miniappLogin,
   login,
   wxLogin
@@ -383,8 +382,6 @@ export default {
      * 新建寄件人地址
      */
     newAddress() {
-      getApp().mtj.trackEvent('add_new_sender')
-
       if (!this.handleUserAuth()) {
         return
       }
@@ -452,10 +449,6 @@ export default {
           this.onShowClone3389({})
         })
         this.closeAuthPopup()
-        const params = {
-          eventId: '00002'
-        }
-        setBuriedPoint(params)
       })
     },
 

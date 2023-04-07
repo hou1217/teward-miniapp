@@ -155,6 +155,7 @@ import ztoWxAuth from '../../components/zto-wx-auth/zto-wx-auth'
 import bottomSubmit from '@/components/bottomSubmit/bottomSubmit'
 import { showTip, icertificateNum, idCardValide } from '@/utils/util.js'
 import { newRealNameCust } from '@/utils/service'
+import { getPlatform } from '@/utils/compatible'
 // import { dto } from '@/utils/userDto.js'
 
 // const app = getApp()
@@ -167,6 +168,7 @@ export default {
   mixins: [commonMixin, imageRecognitionMixin],
   data() {
     return {
+      platfrom: getPlatform(),
       selectIndex: 0,
       tabs: ['个人', '公司/个人'],
       uploadData: {
@@ -190,7 +192,9 @@ export default {
           active: true
         }
       ],
-      options: null
+      options: null,
+      isPoto: false,
+      imageSrc: ''
     }
   },
   computed: {
@@ -207,8 +211,9 @@ export default {
    */
   async onLoad(options) {
     this.options = options
-
+    // #ifdef MP-WEIXIN
     await this.queryHandleUserAuth()
+    // #endif
   },
   /**
    * 生命周期函数--监听页面初次渲染完成
@@ -231,9 +236,47 @@ export default {
       this.onChooseImage(this.imageKey)
     },
     onPoto() {
+      const that = this
+      // #ifdef MP-WEIXIN
       uni.navigateTo({
         url: `/pagesPackage/realNameAuth/openCamera?imageKey=${this.imageKey}`
       })
+      // #endif
+
+      // #ifdef MP-ALIPAY
+      uni.chooseImage({
+        // 限制上传图片张数
+        count: 1,
+        sizeType: ['compressed'],
+        sourceType: ['camera'],
+        // 成功之后的回调函数
+        success: res => {
+          // console.log('-----onPoto0:', res)
+          let imgSize = 0
+          if (res && res.tempFiles && res.tempFiles[0]) {
+            imgSize = res.tempFiles[0].size
+          }
+          if (Number(imgSize) > Number(4194304)) {
+            uni.showToast({
+              title: '图片大小不能超过4M',
+              icon: 'none'
+            })
+            return
+          }
+
+          const imageSrc = res.tempFilePaths[0]
+          uni.navigateTo({
+            url: `${that.$urls.PIC_CUT}?imageSrc=${imageSrc}&imageKey=${that.imageKey}`,
+            success() {
+              that.isPoto = true
+            }
+          })
+        },
+        fail: err => {
+          // console.log('-----onPoto1:', err)
+        }
+      })
+      // #endif
     },
     onChooseImage(key) {
       const that = this
@@ -243,8 +286,11 @@ export default {
         sourceType: ['album'],
         // 成功之后的回调函数
         success: res => {
-          console.log('-----onChooseImage0:', res)
-          const imgSize = res.tempFiles[0].size
+          // console.log('-----onChooseImage0:', res)
+          let imgSize = 0
+          if (res && res.tempFiles && res.tempFiles[0]) {
+            imgSize = res.tempFiles[0].size
+          }
           if (Number(imgSize) > Number(4194304)) {
             uni.showToast({
               title: '图片大小不能超过4M',
@@ -252,11 +298,12 @@ export default {
             })
             return
           }
+
           const imgUrl = res.tempFilePaths[0]
           that.upLoadImage(key, imgUrl)
         },
         fail: err => {
-          console.log('-----onChooseImage1:', err)
+          // console.log('-----onChooseImage1:', err)
         }
       })
     },
@@ -311,6 +358,10 @@ export default {
       } = this.uploadData
       let qualType
       if (this.selectIndex === 0) {
+        if (!frontUrl) {
+          showTip('请上传身份证')
+          return
+        }
         if (!name) {
           showTip('姓名不能为空')
           return
@@ -340,6 +391,10 @@ export default {
         }
         qualType = 10
       } else if (this.selectIndex === 1) {
+        if (!certUrl) {
+          showTip('请上传营业执照')
+          return
+        }
         if (!certificateNum) {
           showTip('社会统一信用代码不能为空')
           return
@@ -391,14 +446,15 @@ export default {
             ...this.uploadData,
             submitTxt: '提交'
           }
-          showTip(res.message || '网络错误，请稍后重试')
+
+          uni.hideLoading()
+          showTip(res.message || '网络错误，请稍后重试', '', 2000)
         })
         .catch(err => {
-          showTip(err.message || '网络错误，请稍后重试')
-        })
-        .finally(() => {
           uni.hideLoading()
+          showTip(err.message || '网络错误，请稍后重试', '', 2000)
         })
+        .finally(() => {})
     }
   }
 }

@@ -1,0 +1,77 @@
+<template>
+  <view class="record-item" @tap="skanDetail">
+    <view class="topView">
+      <view class="topView-left">
+        <view class="topView-left-name">{{ item.nameShow }}</view>
+        <view class="time">{{ item.orderDate }}</view>
+      </view>
+      <view class="topView-right">
+        <view class="money">{{ item.totalFee }}<span>元</span></view>
+        <view class="status" :class="{ active: item && item.status === 1 }">{{ item.statusStr }}</view>
+      </view>
+    </view>
+    <view class="bottomView">
+      <view class="detail" @tap.stop="skanDetail"><text>查看详情</text></view>
+      <view v-if="item.status === 1" class="concel" @tap.stop="concelOrder"><text>取消订单</text></view>
+      <view v-if="item.showPay && item.status === 1" class="pay" @tap.stop="pay"><text>立即支付</text></view>
+    </view>
+  </view>
+</template>
+<script>
+export default {
+  name: 'chargeItem',
+  props: {
+    item: {
+      type: Object,
+      default() {
+        return {}
+      }
+    },
+    // tab切换 0 我邀请的 1 邀请我的
+    index: {
+      type: Number,
+      default: 0
+    }
+  },
+  data() {
+    return {}
+  },
+  computed: {
+    statusStr() {
+      const { status } = this.item
+      let str = ''
+      switch (status) {
+        case 1:
+          str = '待付款'
+          break
+        case 2:
+          str = '待充值'
+          break
+        case 3:
+          str = '已充值'
+          break
+        case 4:
+          str = '已取消'
+          break
+        default:
+          break
+      }
+      return str
+    }
+  },
+  methods: {
+    skanDetail() {
+      this.$emit('skanDetail', this.item)
+    },
+    concelOrder() {
+      this.$emit('concelOrder', this.item)
+    },
+    pay() {
+      this.$emit('pay', this.item)
+    }
+  }
+}
+</script>
+<style lang="scss" scoped>
+@import './chargeItem.scss';
+</style>

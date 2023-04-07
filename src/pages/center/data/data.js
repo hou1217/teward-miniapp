@@ -40,7 +40,7 @@ export const menuList = [
     subMenu: [
       {
         image: 'https://fscdn.zto.com/fs8/M04/41/BE/CgRfYWOIRP6AILsEAAAOqrwTmbA545.png',
-        url: '/pagesPackage/center/page/buySheet/buySheet',
+        url: '/pages/buySheet/buySheet',
         name: '面单充值',
         eventId: 'center_chongzhi'
       },
@@ -77,13 +77,13 @@ export const menuList = [
       //          },
       {
         image: 'https://fscdn.zto.com/fs21/M03/91/D4/CgRRhGOIRP6AHWjEAAARfO-XlWs944.png',
-        url: '/pages/reminder-settings/reminder-settings',
+        url: '/my/reminder-settings/reminder-settings',
         name: '提醒设置',
         eventId: 'reminder_settings'
       },
       {
         image: 'https://fscdn.zto.com/fs21/M01/91/D4/CgRRhGOIRP6AcqBxAAAPPjHCs7s863.png',
-        url: '/pages/feedback/feedback',
+        url: '/my/feedback/feedback',
         name: '咨询反馈',
         eventId: 'services_feedback'
       }
