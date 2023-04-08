@@ -21,8 +21,7 @@
             <view class="record-item-top">
               <view class="record-item-name">{{ item.flowTypeDesc }}</view>
               <view class="record-item-money"
-                ><text v-if="!item.inexTypeFlag">+ ¥</text><text v-if="item.inexTypeFlag === 1">- ¥</text
-                >{{ item.money }}</view
+                ><text>{{ item.inexTypeFlag }} ¥</text>{{ item.money }}</view
               >
             </view>
             <view class="record-item-code">
@@ -58,8 +57,8 @@ export default {
         auto: false,
         textLoading: '加载中 ...', // 上拉加载中的文本
         textNoMore: '- 没有更多了 -', // 没有更多数据的提示文本
-        page: { num: 0, size: 5 }, // 默认值
-        noMoreSize: 3, // 如果列表已无数据,可设置列表的总数量要大于5条才显示无更多数据;
+        page: { num: 0, size: 10 }, // 默认值
+        noMoreSize: 9, // 如果列表已无数据,可设置列表的总数量要大于5条才显示无更多数据;
         // 列表第一页无任何数据时,显示的空布局
 
         toTop: {
@@ -77,7 +76,7 @@ export default {
       // 我邀请的  邀请我的
       listData: [],
       pageNum: 1,
-      pageSize: 5,
+      pageSize: 10,
       isBottom: 0
     }
   },
