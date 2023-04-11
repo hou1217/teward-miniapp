@@ -1,3 +1,11 @@
+/*
+ * @Descripttion:
+ * @version:
+ * @Author: congsir
+ * @Date: 2023-04-11 09:32:16
+ * @LastEditors:
+ * @LastEditTime: 2023-04-11 09:40:10
+ */
 import { toAppPay } from '@/utils/service'
 
 export const wxPay = {
@@ -48,7 +56,7 @@ export const wxPay = {
 
           success(res) {
             uni.showToast({
-              title: `充值成功`,
+              title: `支付完成`,
               icon: 'none',
               mask: true
             })
