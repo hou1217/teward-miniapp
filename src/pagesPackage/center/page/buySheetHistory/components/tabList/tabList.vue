@@ -342,6 +342,7 @@ export default {
       this.$emit('refreshFilterTime', { e, type: this.dateType, selectH: 0 })
     },
     reset() {
+      this.setTimeTab('last_week')
       this.$emit('reset')
     }
   }

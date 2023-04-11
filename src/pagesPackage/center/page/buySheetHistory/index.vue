@@ -20,7 +20,7 @@
             :enableNative="false"
             placeholder-style="color: #B3B3B3;"
             @input="validateSearch"
-            @confirm="trySearchWayBill(search)"
+            @confirm="handleSearch"
             @focus="focus"
           />
           <view v-if="search" class="cancel-wrap" @tap="clearWaybill">
@@ -353,7 +353,7 @@ export default {
             // 是否展示立即支付
             let platform = ''
             let showPay = false
-            if (item.payType === 7 || item.payType === 8) {
+            if (item.payType === 7 || item.payType === 8 || item.payType === 9) {
               platform = 'alipay'
             } else if (item.payType === 2) {
               platform = 'weixin'
@@ -528,11 +528,17 @@ export default {
     },
     // 自定义-重置
     reset() {
-      const temp = dayjs(new Date()).format('YYYY-MM-DD')
       this.selectH = 0
-      this.btnText = '今天'
-      this.dateType = 'today'
-      this.range = [temp, temp]
+      this.btnText = '近七天'
+      this.dateType = 'last_week'
+      this.range = [
+        dayjs(new Date())
+          .add(-6, 'day')
+          .format('YYYY-MM-DD'),
+        dayjs(new Date())
+          .add(-1)
+          .format('YYYY-MM-DD')
+      ]
       this.handleSearch()
     },
     // 查看详情
