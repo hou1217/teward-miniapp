@@ -123,7 +123,7 @@ export default {
             // 是否展示立即支付
             let platform = ''
             let showPay = false
-            if (res.result.payType === 7 || res.result.payType === 8) {
+            if (res.result.payType === 7 || res.result.payType === 8 || res.result.payType === 9) {
               platform = 'alipay'
             } else if (res.result.payType === 2) {
               platform = 'weixin'
