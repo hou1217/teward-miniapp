@@ -2076,6 +2076,15 @@ export const newRealNameCust = params => {
   return invokeAuthenticate(`${baseUrl}/newRealName`, { data: params }, '1')
 }
 
+
+// 钱包开通查询
+export const walletRegisterQueryApi = params => {
+  return invokeAuthenticate(`${baseUrl}/wallet/moveRegisterQuery`, { data: params }, '1')
+}
+// 钱包明细分页查询
+export const walletDetailQueryApi = params => {
+  return invokeAuthenticate(`${baseUrl}/wallet/detailQuery`, { data: params }, '1')
+}
 // ------ 面单充值新增接口 ------- //
 // 查询用户已绑定面单
 export const queryCurrentUserBindedSheet = params => {
