@@ -52,14 +52,14 @@
             :class="[{ disable: !realMobile }, { notclick: shopNotClick }]"
             @tap="showSheetPopup"
           >
-            <view class="type-title">店铺名称</view>
+            <view class="type-title">面单账号</view>
             <view class="type-value arrow" :class="{ gray: !sheetCheckedByMobile.eleNo }">{{
               !realMobile
                 ? '请先填写手机号'
                 : sheetCheckedByMobile.eleNo
                 ? `${sheetCheckedByMobile.shopName || ''}-${sheetCheckedByMobile.desc ||
                     ''}-${sheetCheckedByMobile.eleNo || ''}`
-                : '请选择店铺名称'
+                : '请选择面单账号'
             }}</view>
           </view>
         </view>
@@ -246,8 +246,12 @@ export default {
       payPriceMobile: state => state.buySheet.payPriceMobile // 面单单价 - 手机号查询
     })
   },
-  onLoad() {},
+  onLoad() {
+    app.globalData.zcatTrack('我的-面单充值', '面单充值')
+    app.globalData.zcatTrack('电子面单列表页-充值', '充值按钮')
+  },
   async onShow() {
+    app.globalData.zcatTrack('面单充值下单页', '下单页')
     // 判断是否登录
     await this.needLogin()
     this.getNumList()
@@ -621,6 +625,7 @@ export default {
     },
     // 立即充值
     onPay() {
+      app.globalData.zcatTrack('面单充值下单页', '提交按钮')
       const sheetChecked = this.getSheetChecked()
       if (!this.siteCheckedAccount.siteCode && this.sheetType === 'account') {
         uni.showToast({
