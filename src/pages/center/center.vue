@@ -64,15 +64,43 @@
       </view>
     </view>
     <view class="tools-view" :class="tipsShow ? '' : 'noReal'">
-      <view v-for="outerItem in menuList" :key="outerItem.outerIndex" class="advancedTools">
+      <view v-if="isShowWallet" class="wallet" @tap.stop="walletDetail">
+        <view class="yue"
+          ><text>钱包余额</text>
+          <view class="yue-box" @tap.stop="yueAlert"
+            ><image
+              class="yue-wen"
+              src="https://fscdn.zto.com/fs41/M05/69/D1/CgRRbWQvhYqANIqxAAAJVp_3jrk577.png"
+              mode="aspectFit"
+            />
+            <view v-if="isShowYueAlert" class="yue-doubble">
+              <view class="yue-doubble-box">余额与元（人民币）等值使用，使用余额可购买电子面单</view>
+              <view class="yue-doubble-arrow"></view>
+            </view>
+          </view>
+        </view>
+        <!-- <text v-if="walletObj.totalMoney" class="renmin">¥</text> -->
+        <view class="wallet-mount">
+          <view class="mount-left"
+            ><text>{{ walletObj.totalMoney }}</text></view
+          >
+          <view class="mount-right"
+            >查看明细<image
+              class="arrow-skan"
+              src="https://fscdn.zto.com/fs41/M05/66/24/CgRRbWQuHcGAX5iMAAACcsI3X54709.png"
+            ></image
+          ></view>
+        </view>
+      </view>
+      <view v-for="(outerItem, outerIndex) in menuList" :key="outerIndex" class="advancedTools">
         <!-- 工具栏标题：常用工具&更多服务 -->
 
         <view class="title">{{ outerItem.title }}</view>
         <!-- 菜单 -->
         <view class="sub-menu">
           <view
-            v-for="innerItem in outerItem.subMenu"
-            :key="innerItem.innerIndex"
+            v-for="(innerItem, innerIndex) in outerItem.subMenu"
+            :key="innerIndex"
             class="sub-menu-item"
             :data-url="innerItem.url"
             :data-eventid="innerItem.eventId"
@@ -148,9 +176,11 @@ import {
   miniappLogin,
   login,
   wxLogin,
-  cancelUserBind
-} from '../../utils/service'
+  cancelUserBind,
+  walletRegisterQueryApi
+} from '@/utils/service'
 import { menuList } from './data/data.js'
+import { showTip } from '@/utils/util.js'
 const app = getApp()
 
 export default {
@@ -204,19 +234,28 @@ export default {
         nickName: '微信用户'
       },
       isLoading: false,
-      shortLinkCode: undefined
+      shortLinkCode: undefined,
+      showWallet: false,
+      walletObj: {},
+      isShowYueAlert: false
+    }
+  },
+  computed: {
+    isShowWallet() {
+      const { showWallet, needLogin } = this
+      return !!(!needLogin && showWallet)
     }
   },
   /**
    * 生命周期函数--监听页面加载
    */
-  onLoad: function(options) {
+  onLoad(options) {
     console.log(app.globalData.store.getters)
   },
   /**
    * 生命周期函数--监听页面初次渲染完成
    */
-  onReady: function() {
+  onReady() {
     this.setData({
       needLogin: !app.globalData.store.getters.mobile ? true : app.globalData.store.getters.mobile ? false : true
     })
@@ -224,7 +263,7 @@ export default {
   /**
    * 生命周期函数--监听页面显示
    */
-  onShow: function() {
+  onShow() {
     const list = [...menuList]
     this.menuList = list
     this.wxUser = uni.getStorageSync('shareUserInfo')
@@ -271,17 +310,24 @@ export default {
     /**
      * 生命周期函数--监听页面显示
      */
-    onShowClone3389: function() {
+    onShowClone3389() {
       this.setData({
         needLogin: !app.globalData.store.getters.mobile ? true : app.globalData.store.getters.mobile ? false : true
       })
-
       if (!app.globalData.store.getters.mobile) {
         this.tipsShow = false
         this.closed = false
         return
       }
+      this.getCustomerUserInfoQuery()
+      this.walletRegisterQuery()
+      if (app.globalData.tabbarIndex != 3) {
+        app.mtj.trackEvent('tabbar_mine')
+      }
 
+      app.globalData.tabbarIndex = 3
+    },
+    getCustomerUserInfoQuery() {
       getCustomerUserInfo()
         .then(res => {
           if (res.status) {
@@ -309,7 +355,38 @@ export default {
 
       app.globalData.tabbarIndex = 3
     },
-
+    // 钱包开通查询
+    walletRegisterQuery() {
+      walletRegisterQueryApi({})
+        .then(res => {
+          if (res && res.status) {
+            const result = res.result && Array.isArray(res.result) ? res.result : []
+            if (result.length === 0) {
+              result.push({
+                totalMoney: 0,
+                walletNo: null
+              })
+            }
+            const walletObj = result[0]
+            if (!walletObj.totalMoney) {
+              walletObj.totalMoney = 0
+            }
+            this.walletObj = walletObj
+            this.showWallet = true
+          } else {
+            this.walletObj = {}
+            this.showWallet = false
+            showTip(res.message || '网络异常，请稍后重试', '', 2000)
+          }
+        })
+        .catch(err => {
+          this.walletObj = {}
+          this.showWallet = false
+        })
+    },
+    yueAlert() {
+      this.isShowYueAlert = !this.isShowYueAlert
+    },
     /**
      * 页面跳转
      */
@@ -360,7 +437,7 @@ export default {
     /**
      * 跳转到个人信息
      */
-    toUserInfo: function() {
+    toUserInfo() {
       if (this.isLoading) {
         return
       }
@@ -407,7 +484,7 @@ export default {
     /**
      * 判断登录授权
      */
-    handleUserAuth: function() {
+    handleUserAuth() {
       if (!app.globalData.store.getters.mobile || !app.globalData.store.getters.userInfo) {
         wxGetUserInfo().then(res => {
           if (!res) {
@@ -462,7 +539,7 @@ export default {
     /**
      * 获取用户信息
      */
-    getUserInfo: function(e) {
+    getUserInfo(e) {
       if (e.detail.errMsg == 'getUserInfo:fail auth deny') {
         uni.hideLoading()
         this.closeAuthPopup()
@@ -494,7 +571,7 @@ export default {
     /**
      * 跳转到实名认证页面
      */
-    toRealName: function() {
+    toRealName() {
       uni.navigateTo({
         url: '../realName/realName'
       })
@@ -525,6 +602,13 @@ export default {
 
     touchmove() {
       console.log('占位：函数 touchmove 未声明')
+    },
+    walletDetail() {
+      const that = this
+      const url = that.$urls.WALLETDEATIL
+      uni.navigateTo({
+        url
+      })
     }
   }
 }
@@ -826,6 +910,105 @@ export default {
   margin: 20rpx;
   padding-bottom: 8rpx;
   border-radius: 24rpx;
+}
+
+.wallet {
+  width: 710rpx;
+  height: 170rpx;
+  box-sizing: border-box;
+  margin: 0 auto;
+  margin-top: 20rpx;
+  padding: 28rpx;
+  background: #ffffff;
+  border-radius: 24rpx;
+  .yue {
+    width: 350rpx;
+    height: 34rpx;
+    font-size: 28rpx;
+    font-family: PingFangSC-Regular, PingFang SC;
+    font-weight: 400;
+    color: #666666;
+    line-height: 34rpx;
+    display: flex;
+    align-items: center;
+    .yue-box {
+      width: 32rpx;
+      height: 32rpx;
+      margin-left: 12rpx;
+    }
+    .yue-wen {
+      width: 100%;
+      height: 100%;
+    }
+    .yue-doubble {
+      width: 403rpx;
+      height: 111rpx;
+      box-sizing: border-box;
+      position: absolute;
+      left: 50px;
+      top: -80rpx;
+      z-index: 10;
+      .yue-doubble-box {
+        width: 403rpx;
+        height: 93rpx;
+        box-sizing: border-box;
+        padding: 10rpx 0 0 10rpx;
+        background: rgba(0, 0, 0, 0.7);
+        border-radius: 16rpx;
+
+        font-size: 26rpx;
+        font-family: PingFangSC-Regular, PingFang SC;
+        font-weight: 400;
+        color: #ffffff;
+        line-height: 37rpx;
+      }
+      .yue-doubble-arrow {
+        margin-left: 70rpx;
+
+        width: 0;
+        height: 0;
+        border: 18rpx solid transparent;
+        border-bottom: 0 solid transparent;
+        border-top-color: rgba(0, 0, 0, 0.75);
+      }
+    }
+  }
+  .wallet-mount {
+    height: 65rpx;
+    font-family: PingFangSC-Medium, PingFang SC;
+    font-weight: 500;
+    margin-top: 16rpx;
+    color: #333333;
+    line-height: 65rpx;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    .mount-left {
+      display: flex;
+      align-items: flex-end;
+      height: 65rpx;
+      font-size: 46rpx;
+      .renmin {
+        font-size: 40rpx;
+        margin-right: 5rpx;
+      }
+    }
+    .mount-right {
+      height: 40rpx;
+      font-size: 28rpx;
+      font-family: PingFangSC-Regular, PingFang SC;
+      font-weight: 400;
+      color: #0659ee;
+      line-height: 40rpx;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      .arrow-skan {
+        width: 36rpx;
+        height: 36rpx;
+      }
+    }
+  }
 }
 
 .title {
