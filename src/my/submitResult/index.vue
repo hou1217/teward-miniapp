@@ -78,7 +78,7 @@ export default {
     // 查看订单
     showOrder() {
       uni.switchTab({
-        url: '../printing/printing'
+        url: '/pages/printing/printing'
       })
     },
 

@@ -4,7 +4,7 @@ const { zcat } = require('./zcat.uni.min.js')
 
 const CONTENT_TYPE = 'application/x-www-form-urlencoded; charset=UTF-8'
 
-export const ENV = 'pro'
+export const ENV = 'test2'
 
 export const baseUrl = {
   dev: 'https://kdgjxcx.gw-dev.ztosys.com',
@@ -144,6 +144,15 @@ export const ZFSPARAMS = {
     printEnv: 'test',
     isvCode: 'sjfwpt20220117085817975816'
   }
+}[ENV]
+
+// 获取店铺的对接链接
+export const pcHost = {
+  pro: 'https://yundadan.zto.com',
+  test: 'https://yundadan.test.ztosys.com',
+  test2: 'https://yundadan2.test.ztosys.com/',
+  test3: 'https://yundadan2.test.ztosys.com',
+  pre: 'https://yundadan.zto.com'
 }[ENV]
 
 function invokeAsync(url, params) {

@@ -609,7 +609,7 @@ export default {
         success(res) {
           const src = res.tempFilePaths[0]
           uni.navigateTo({
-            url: `../components/photoUpdate/photoUpdate?src=${src}`
+            url: `/pages/components/photoUpdate/photoUpdate?src=${src}`
           })
         }
       })
