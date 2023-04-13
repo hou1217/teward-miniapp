@@ -66,7 +66,8 @@
             <icon v-if="!agree" type="circle" size="15" />
             <icon v-if="agree" type="success" size="15" color="#0659EE" />
             <text>我已经阅读并同意</text>
-            <text style="color: #0f92f4" @tap.stop.prevent="openAgreement">《隐私政策协议》</text>
+            <text style="color: #006aff" @tap.stop.prevent="registerProtocol">《用户注册协议》</text
+        ><text style="color: #006aff" @tap.stop.prevent="openAgreement">、《隐私政策协议》</text>
         </view>
         <!-- 同意协议 -->
 
@@ -77,7 +78,7 @@
 <script>
 import iIcon from '@/components/icon/index';
 import { isBlank, isMobile } from '@/utils/util';
-import { sendvericode, generateGraphicVerificationCode } from '@/utils/service';
+import { sendvericode, generateGraphicVerificationCode, pcHost } from '@/utils/service';
 const app = getApp();
 export default {
     components: {
@@ -317,7 +318,12 @@ export default {
                 url: '/pagesPackage/privacyPolicy/privacyPolicy'
             });
         },
-
+        registerProtocol() {
+              const url = `${pcHost}/static/registerProtocol.html`
+              uni.navigateTo({
+                url: `/pages/index/page/h5view/h5view?url=${encodeURIComponent(url)}`
+              })
+            },
         onConfirm() {
             const mobile = this.mobile;
             const captcha = this.captcha;
