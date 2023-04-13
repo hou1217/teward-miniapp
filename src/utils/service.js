@@ -146,6 +146,15 @@ export const ZFSPARAMS = {
   }
 }[ENV]
 
+// 获取店铺的对接链接
+export const pcHost = {
+  pro: 'https://yundadan.zto.com',
+  test: 'https://yundadan.test.ztosys.com',
+  test2: 'https://yundadan2.test.ztosys.com/',
+  test3: 'https://yundadan2.test.ztosys.com',
+  pre: 'https://yundadan.zto.com'
+}[ENV]
+
 function invokeAsync(url, params) {
   return new Promise((resolve, reject) => {
     const context = {

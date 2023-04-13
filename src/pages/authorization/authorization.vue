@@ -35,13 +35,16 @@
       <view v-if="!agree" class="circle"></view>
       <icon v-if="agree" type="success" size="15" color="#0659EE" />
       <text>我已经阅读并同意</text>
-      <view class="blueColor" @tap.stop.prevent="openAgreement">《隐私政策协议》</view>
+      <view class="blueColor"
+        ><text @tap.stop.prevent="registerProtocol">《用户注册协议》</text
+        ><text @tap.stop.prevent="openAgreement">、《隐私政策协议》</text></view
+      >
     </view>
   </view>
 </template>
 
 <script>
-import { login, wechatAuthBind, wxGetUserInfo, loginWithAlipay } from '../../utils/service'
+import { login, wechatAuthBind, wxGetUserInfo, loginWithAlipay, pcHost } from '../../utils/service'
 import { getPlatform } from '@/utils/compatible'
 import { tryGoToNewBill } from '../../utils/newBill'
 import { dto } from '@/utils/userDto.js'
@@ -105,6 +108,12 @@ export default {
     openAgreement() {
       uni.navigateTo({
         url: '/pagesPackage/privacyPolicy/privacyPolicy'
+      })
+    },
+    registerProtocol() {
+      const url = `${pcHost}/static/registerProtocol.html`
+      uni.navigateTo({
+        url: `/pages/index/page/h5view/h5view?url=${encodeURIComponent(url)}`
       })
     },
     /**
