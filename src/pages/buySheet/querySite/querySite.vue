@@ -24,19 +24,47 @@
         <view v-for="(item, index) in siteList" :key="index" class="result-item" @tap="checkSite(item)">{{
           item.siteName
         }}</view>
-        <view v-if="notMore" class="not-more">没有更多数据了</view>
+        <view v-if="notMore" class="not-more">搜索查询更多网点</view>
       </view>
     </scroll-view>
+    <!-- 手机号验证 -->
+    <mobile-verification
+      ref="mobilePopup"
+      type="sheet"
+      :item="sheetItem"
+      @success="sheetCheckSuccess"
+    ></mobile-verification>
+    <!-- 提示类弹窗 -->
+    <hint-dialog
+      ref="hintDialog"
+      :dialogSwitch="dialogSwitch"
+      :title="title"
+      :contentType="contentType"
+      :content="content"
+      :telPhoneContent="telPhoneContent"
+      :btnList="btnList"
+      :imgUrl="imgUrl"
+      :imgWidth="imgWidth"
+      :imgHeight="imgHeight"
+      @toRealName="toRealName"
+      @reminderSite="reminderSite"
+      @contactSite="contactSite"
+      @cancel="cancel"
+    ></hint-dialog>
   </view>
 </template>
 
 <script>
 import { mapState, mapMutations } from 'vuex'
-import { querySitesByName } from '../../../utils/service'
+import { querySitesByName, querySiteRechargedScene, electronicAccountAuth, getPayPrice } from '../../../utils/service'
 import { debounce } from '../../../utils/util'
+import mobileVerification from '../components/mobileVerification'
+import hintDialog from '../components/hintDialog'
+import priceHint from '../mixins/priceHint.js'
 
 export default {
-  components: {},
+  components: { mobileVerification, hintDialog },
+  mixins: [priceHint],
   data() {
     return {
       oldScrollTop: 0,
@@ -47,34 +75,98 @@ export default {
       siteName: '', // 关键字
       siteList: [],
       notMore: false, // 没有更多数据
-      timeoutId: null
+      timeoutId: null,
+      eleNo: '',
+      sheetItem: {}, // 需要验证的面单信息
+      checkSheetSwitch: true // 面单选择防抖开关
     }
   },
   computed: {
     ...mapState({
-      siteCheckedAccount: state => state.buySheet.siteCheckedAccount // 选中的合作网点
+      siteCheckedAccount: state => state.buySheet.siteCheckedAccount, // 选中的合作网点
+      sheetCheckedAccount: state => state.buySheet.sheetCheckedAccount // 选中的电子面单
     })
   },
-  onLoad() {
-    this.seachSite()
+  onLoad(options) {
+    this.eleNo = options && options.eleNo ? options.eleNo : ''
+    this.querySelectNoSite()
   },
   onShow() {},
   methods: {
     ...mapMutations(['SET_SITE_CHECKED_ACCOUNT', 'SET_SHEET_CHECKED_ACCOUNT', 'SET_PAY_PRICE_SITE']),
     // 选中网点
-    checkSite: debounce(function(item) {
-      if (item.siteCode !== this.siteCheckedAccount.siteCode) {
-        const pages = getCurrentPages()
-        const prevPage = pages[pages.length - 2]
-        this.SET_SITE_CHECKED_ACCOUNT(item)
-        this.SET_SHEET_CHECKED_ACCOUNT({})
-        this.SET_PAY_PRICE_SITE({})
-        prevPage.$vm.clearNumAndPrice()
-        uni.navigateBack()
-      } else {
-        uni.navigateBack()
+    checkSite: debounce(async function(item) {
+      if (this.checkSheetSwitch) {
+        this.checkSheetSwitch = false
+        if (this.sheetCheckedAccount.eleNo) {
+          const params = {
+            mobile: item.mobilePhone,
+            siteCode: item.siteCode,
+            sheetAccount: item.eleNo
+          }
+          uni.showLoading()
+          // 电子面单权限认证
+          const res = await electronicAccountAuth(params)
+          if (!res.status) {
+            uni.hideLoading()
+            this.sheetItem = item
+            this.$refs.mobilePopup.open()
+            this.checkSheetSwitch = true
+          } else if (res.status && item.siteCode && item.eleNo) {
+            // 触发获取报价
+            this.getPrice(item)
+          } else {
+            const pages = getCurrentPages()
+            const prevPage = pages[pages.length - 2]
+            this.SET_SITE_CHECKED_ACCOUNT(item)
+            this.SET_SHEET_CHECKED_ACCOUNT({})
+            this.SET_PAY_PRICE_SITE({})
+            prevPage.$vm.clearNumAndPrice()
+            this.checkSheetSwitch = true
+            uni.navigateBack()
+          }
+        } else {
+          const pages = getCurrentPages()
+          const prevPage = pages[pages.length - 2]
+          this.SET_SITE_CHECKED_ACCOUNT(item)
+          this.SET_SHEET_CHECKED_ACCOUNT({})
+          this.SET_PAY_PRICE_SITE({})
+          prevPage.$vm.clearNumAndPrice()
+          this.checkSheetSwitch = true
+          uni.navigateBack()
+        }
       }
     }, 200),
+    // 获取报价
+    async getPrice(sheet) {
+      const params = {
+        electronicAccount: sheet.eleNo,
+        siteCode: sheet.siteCode
+      }
+      const res = await getPayPrice(params)
+      if (res.status) {
+        if (res && res.result && res.result.unitPrice) {
+          this.SET_SITE_CHECKED_ACCOUNT(item)
+          // 储存报价数据
+          this.SET_PAY_PRICE_SITE(res.result)
+          const pages = getCurrentPages()
+          const prevPage = pages[pages.length - 2]
+          prevPage.$vm.clearNumAndPrice()
+          this.checkSheetSwitch = true
+          uni.navigateBack()
+        }
+        uni.hideLoading()
+      } else {
+        // 处理错误code弹窗（方法在mixins:priceHint）
+        this.openDialog(res.statusCode, sheet)
+        uni.hideLoading()
+        this.checkSheetSwitch = true
+      }
+    },
+    // 面单手机号验证成功
+    sheetCheckSuccess() {
+      this.checkSheet(this.sheetItem)
+    },
     changeSiteName: debounce(function(type) {
       if (type === 'input') {
         if (this.siteName.length > 1) {
@@ -90,6 +182,25 @@ export default {
         }, 0)
       }
     }, 300),
+    // 模糊查询合作网点
+    async querySelectNoSite() {
+      const params = {
+        sheetAccount: this.eleNo,
+        pageIndex: 1,
+        pageSize: 50
+      }
+      const res = await querySiteRechargedScene(params)
+      if (res) {
+        if (res.status && res.list) {
+          this.siteList = res.list
+          this.notMore = true
+        } else {
+          this.siteList = []
+          this.pageTotal = 0
+          this.notMore = true
+        }
+      }
+    },
     // 模糊查询合作网点
     async seachSite(type) {
       if (type === 'start') {

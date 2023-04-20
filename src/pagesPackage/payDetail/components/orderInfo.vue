@@ -11,7 +11,14 @@
       <view class="title">充值信息</view>
       <view class="item itemTop">
         <view class="item-name">电子面单账号:</view>
-        <view class="item-txt">{{ obj.electronicAccount ? obj.electronicAccount : '-' }}</view>
+        <view class="item-txt" @tap.stop="copyCode(obj.electronicAccount)">
+          <view class="item-txt-code">{{ obj.electronicAccount ? obj.electronicAccount : '-' }}</view>
+          <image
+            v-if="obj.electronicAccount"
+            class="copy-info"
+            src="https://fscdn.zto.com/fs21/M02/19/E5/CgRRhGOOkdqAFIbPAAADrI_xIj0842.png"
+          ></image>
+        </view>
       </view>
       <view class="item itemTop">
         <view class="item-name">店铺名称:</view>
@@ -56,7 +63,14 @@
       <view class="title sdTop">订单信息</view>
       <view class="item itemTop">
         <view class="item-name">订单编号:</view>
-        <view class="item-txt">{{ obj.orderNo ? obj.orderNo : '-' }}</view>
+        <view class="item-txt" @tap.stop="copyCode(obj.orderNo)">
+          <view class="item-txt-code">{{ obj.orderNo ? obj.orderNo : '-' }}</view>
+          <image
+            v-if="obj.orderNo"
+            class="copy-info"
+            src="https://fscdn.zto.com/fs21/M02/19/E5/CgRRhGOOkdqAFIbPAAADrI_xIj0842.png"
+          ></image>
+        </view>
       </view>
       <view v-if="obj.orderDate" class="item">
         <view class="item-name">下单时间:</view>
@@ -66,6 +80,8 @@
   </view>
 </template>
 <script>
+import { copyInfo } from '@/utils/util'
+
 export default {
   name: 'orderInfo',
   props: {
@@ -76,7 +92,16 @@ export default {
       }
     }
   },
-  computed: {}
+  computed: {},
+  methods: {
+    // 复制单号
+    copyCode(waybill) {
+      if (!waybill) return
+      copyInfo(waybill).then(res => {
+        uni.setStorageSync('clipboardSuccess', true)
+      })
+    }
+  }
 }
 </script>
 
@@ -164,6 +189,11 @@ export default {
       height: 20px;
       display: flex;
       align-items: center;
+    }
+    .copy-info {
+      width: 20rpx;
+      height: 20rpx;
+      margin-left: 12rpx;
     }
   }
   .itemTop {

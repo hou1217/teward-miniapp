@@ -354,9 +354,8 @@ export default {
       })
     },
     registerProtocol() {
-      const url = `${pcHost}/static/registerProtocol.html`
       uni.navigateTo({
-        url: `/pages/index/page/h5view/h5view?url=${encodeURIComponent(url)}`
+        url: '/pagesPackage/privacyPolicy/privacyPolicy?type=register'
       })
     },
     onConfirm() {

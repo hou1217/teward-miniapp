@@ -40,21 +40,34 @@ body {
           }
         }
       }
+      .clear-img{
+        width: 21rpx;
+        height: 21rpx;
+        margin-right: 20rpx;
+      }
+      .arrow {
+        width: 36rpx;
+        height: 36rpx;
+      }
       .type-value {
         flex: 1;
         line-height: 52rpx;
         font-size: 28rpx;
         color: #333;
         text-align: left;
+        &.flex-c{
+          display: flex;
+          align-items: center;
+        }
         // text-overflow: ellipsis;
         // overflow: hidden;
         // word-wrap: break-word;
-        &.arrow {
-          background: url("https://fscdn.zto.com/fs21/M00/9D/A8/CgRRhWQO5n2AQI6qAAACZt_HDYE595.png") no-repeat right center;
-          background-size: 36rpx;
-        }
+        
         &.gray {
           color: #999;
+        }
+        .type-value-txt{
+           flex: 1;
         }
       }
       .mobile-text{

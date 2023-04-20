@@ -376,7 +376,7 @@ export default {
           } else {
             this.walletObj = {}
             this.showWallet = false
-            showTip(res.message || '网络异常，请稍后重试', '', 2000)
+            // showTip(res.message || '网络异常，请稍后重试', '', 2000)
           }
         })
         .catch(err => {

@@ -16,22 +16,47 @@
         <view v-if="sheetType === 'account'" class="sheet-form-item">
           <view class="sheet-type" @tap="toQuerySite">
             <view class="type-title">合作网点</view>
-            <view class="type-value arrow" :class="{ gray: !siteCheckedAccount.siteCode }">{{
-              siteCheckedAccount.siteCode ? siteCheckedAccount.siteName : '请选择合作网点'
-            }}</view>
+            <view class="type-value flex-c" :class="{ gray: !siteCheckedAccount.siteCode }">
+              <view class="type-value-txt">{{
+                siteCheckedAccount.siteCode ? siteCheckedAccount.siteName : '请选择合作网点'
+              }}</view>
+              <image
+                v-if="siteCheckedAccount.siteCode"
+                class="clear-img"
+                src="https://fscdn.zto.com/fs41/M02/E4/72/CgRReWPthl-ALSTGAAABK0V0xqc245.png"
+                mode="aspectFit"
+                @tap.stop="clearSite"
+              />
+              <image
+                class="arrow"
+                src="https://fscdn.zto.com/fs21/M00/9D/A8/CgRRhWQO5n2AQI6qAAACZt_HDYE595.png"
+              ></image>
+            </view>
           </view>
-          <view class="sheet-type" :class="!siteCheckedAccount.siteCode ? 'disable' : ''" @tap="toQuerySheet">
+          <view class="sheet-type" @tap="toQuerySheet">
             <view class="type-title">面单账号</view>
-            <view class="type-value arrow" :class="{ gray: !sheetCheckedAccount.eleNo }">{{
-              !siteCheckedAccount.siteCode
-                ? '请先选择合作网点'
-                : sheetCheckedAccount.eleNo
-                ? `${sheetCheckedAccount.shopName || ''}${
-                    sheetCheckedAccount.shopName ? '-' : ''
-                  }${sheetCheckedAccount.desc || ''}${sheetCheckedAccount.desc ? '-' : ''}${sheetCheckedAccount.eleNo ||
-                    ''}`
-                : '请选择面单账号'
-            }}</view>
+            <view class="type-value flex-c" :class="{ gray: !sheetCheckedAccount.eleNo }">
+              <view class="type-value-txt">{{
+                sheetCheckedAccount.eleNo
+                  ? `${sheetCheckedAccount.shopName || ''}${
+                      sheetCheckedAccount.shopName ? '-' : ''
+                    }${sheetCheckedAccount.desc || ''}${
+                      sheetCheckedAccount.desc ? '-' : ''
+                    }${sheetCheckedAccount.eleNo || ''}`
+                  : '请选择面单账号'
+              }}</view>
+              <image
+                v-if="sheetCheckedAccount.eleNo"
+                class="clear-img"
+                src="https://fscdn.zto.com/fs41/M02/E4/72/CgRReWPthl-ALSTGAAABK0V0xqc245.png"
+                mode="aspectFit"
+                @tap.stop="clearEleNo"
+              />
+              <image
+                class="arrow"
+                src="https://fscdn.zto.com/fs21/M00/9D/A8/CgRRhWQO5n2AQI6qAAACZt_HDYE595.png"
+              ></image>
+            </view>
           </view>
         </view>
         <view v-if="sheetType === 'mobile'" class="sheet-form-item">
@@ -201,7 +226,9 @@ import {
   getAlipayWallet,
   createRechargeAppOrder,
   toAppPay,
-  getPropertiesFromApollo
+  getPropertiesFromApollo,
+  getDefaultElectronicAccountRechargeScene,
+  extendH5Host
 } from '../../utils/service'
 // 配置信息
 const app = getApp()
@@ -249,6 +276,7 @@ export default {
   onLoad() {
     app.globalData.zcatTrack('我的-面单充值', '面单充值')
     app.globalData.zcatTrack('电子面单列表页-充值', '充值按钮')
+    this.getDefaultHistory()
   },
   async onShow() {
     app.globalData.zcatTrack('面单充值下单页', '下单页')
@@ -268,6 +296,31 @@ export default {
       'SET_PAY_PRICE_SITE',
       'SET_PAY_PRICE_MOBILE'
     ]),
+    async getDefaultHistory() {
+      const res = await getDefaultElectronicAccountRechargeScene({})
+      if (res && res.status && res.result) {
+        const result = res.result
+        const objSite = {
+          siteCode: result.siteCode,
+          siteName: result.siteName
+        }
+        const objEleNo = {
+          shopName: result.shopName,
+          desc: result.desc,
+          eleNo: result.electronicAccount,
+          siteCode: result.siteCode,
+          siteName: result.siteName
+        }
+        const priceObj = {
+          unitPrice: result.unitPrice
+        }
+        // 储存选中网点
+        this.SET_SITE_CHECKED_ACCOUNT(objSite)
+        // 储存选中面单
+        this.SET_SHEET_CHECKED_ACCOUNT(objEleNo)
+        this.SET_PAY_PRICE_SITE(priceObj)
+      }
+    },
     getNumList() {
       getPropertiesFromApollo({
         apolloKey: 'xcxgateway.electronicRechargeQuantityOption'
@@ -401,23 +454,17 @@ export default {
     },
     // 跳转选择合作网点页面
     toQuerySite: debounce(function() {
+      const eleNo = this.sheetCheckedAccount.eleNo || ''
       uni.navigateTo({
-        url: '/pages/buySheet/querySite/querySite'
+        url: `/pages/buySheet/querySite/querySite?eleNo=${eleNo}`
       })
     }, 300),
     // 跳转选择电子面单页面
     toQuerySheet: debounce(function() {
-      if (!this.siteCheckedAccount.siteCode) {
-        uni.showToast({
-          title: '请先选择合作网点',
-          icon: 'none',
-          mask: true
-        })
-      } else {
-        uni.navigateTo({
-          url: `/pages/buySheet/querySheet/querySheet?siteCode=${this.siteCheckedAccount.siteCode}`
-        })
-      }
+      const siteCode = this.siteCheckedAccount.siteCode || ''
+      uni.navigateTo({
+        url: `/pages/buySheet/querySheet/querySheet?siteCode=${siteCode}`
+      })
     }, 300),
     // 手机号权限验证
     async checkPhone() {
@@ -917,6 +964,14 @@ export default {
         payPrice = this.payPriceMobile
       }
       return payPrice
+    },
+    clearSite() {
+      this.SET_SITE_CHECKED_ACCOUNT({})
+      this.SET_PAY_PRICE_SITE({})
+    },
+    clearEleNo() {
+      this.SET_SHEET_CHECKED_ACCOUNT({})
+      this.SET_PAY_PRICE_SITE({})
     },
     // 销毁页面时，清空数据
     clearPageData() {
