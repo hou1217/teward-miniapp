@@ -4,7 +4,7 @@ const { zcat } = require('./zcat.uni.min.js')
 
 const CONTENT_TYPE = 'application/x-www-form-urlencoded; charset=UTF-8'
 
-export const ENV = 'pro'
+export const ENV = 'test2'
 
 export const baseUrl = {
   dev: 'https://kdgjxcx.gw-dev.ztosys.com',
@@ -2204,4 +2204,8 @@ export const toAppPay = params => {
 // 查询电子面单充值详情 - 微信、支付宝
 export const electronicRechargeOrderDetailApi = params => {
   return invokeAuthenticate(`${baseUrl}/electronicRecharge/orderDetail`, { data: params }, '1')
+}
+// 钱包支付-收银台地址
+export const toABAPayApi = params => {
+  return invokeAuthenticate(`${baseUrl}/toABAPay`, { data: params }, '1')
 }

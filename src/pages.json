@@ -974,6 +974,15 @@
             "navigationBarBackgroundColor": "#fff",
             "navigationBarTextStyle": "black"
           }
+        },
+        {
+          "path": "openCasher/openCasher",
+          "style": {
+            "navigationBarBackgroundColor": "#fff",
+            "navigationBarTextStyle": "black",
+            "enablePullDownRefresh": false,
+            "navigationBarTitleText": ""
+          }
         }
       ]
     },

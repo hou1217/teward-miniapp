@@ -1,0 +1,38 @@
+<template>
+  <view v-if="loadUrl">
+    <web-view :src="loadUrl"></web-view>
+  </view>
+</template>
+<script>
+import { toABAPayApi } from '../../utils/service'
+
+export default {
+  name: 'casher',
+  components: {},
+  data() {
+    return {
+      loadUrl: '',
+      tradeNo: ''
+    }
+  },
+  onLoad(options) {
+    this.tradeNo = options.tradeNo
+    this.getLoadUrl()
+  },
+  methods: {
+    async getLoadUrl() {
+      const tradeNo = this.tradeNo
+      const { status, result, message } = await toABAPayApi({ tradeNo })
+      if (status) {
+        this.loadUrl = result
+      } else {
+        uni.showToast({
+          title: message,
+          icon: 'none',
+          mask: true
+        })
+      }
+    }
+  }
+}
+</script>
