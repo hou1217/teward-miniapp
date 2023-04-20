@@ -160,15 +160,6 @@
       }
     },
     {
-      "path": "pages/analysisCheck/analysisCheck",
-      "style": {
-        "navigationBarBackgroundColor": "#3b95fa",
-        "navigationBarTextStyle": "white",
-        "navigationBarTitleText": "核对地址",
-        "enablePullDownRefresh": false
-      }
-    },
-    {
       "path": "pages/applyResult/applyResult",
       "style": {
         "navigationBarTitleText": "申请协议关系",
@@ -211,12 +202,6 @@
       "style": {
         "enablePullDownRefresh": false,
         "navigationBarTitleText": "扫一扫介绍"
-      }
-    },
-    {
-      "path": "pages/agreement-price/index",
-      "style": {
-        "navigationBarTitleText": "协议价格表"
       }
     },
     {
@@ -1048,6 +1033,21 @@
           "style": {
             "enablePullDownRefresh": false,
             "navigationBarTitleText": "绑定手机"
+          }
+        },
+        {
+          "path": "analysisCheck/analysisCheck",
+          "style": {
+            "navigationBarBackgroundColor": "#3b95fa",
+            "navigationBarTextStyle": "white",
+            "navigationBarTitleText": "核对地址",
+            "enablePullDownRefresh": false
+          }
+        },
+        {
+          "path": "agreement-price/index",
+          "style": {
+            "navigationBarTitleText": "协议价格表"
           }
         }
       ]
