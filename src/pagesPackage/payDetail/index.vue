@@ -131,7 +131,10 @@ export default {
             if (this.platform === platform) {
               showPay = true
             }
-
+            // 钱包支付可以在微信小程序2次付款
+            if (res.result.payType === 11 && this.platform === 'weixin') {
+              showPay = true
+            }
             this.orderDetail = {
               ...this.orderDetail,
               ...res.result,
@@ -175,11 +178,19 @@ export default {
       }
     },
     async pay() {
-      const { tradeNo } = this.orderDetail
+      const { tradeNo, payType } = this.orderDetail
       if (!tradeNo) return
       if (this.isPaying) return
       this.isPaying = true
       if (this.platform === 'weixin') {
+        // 钱包支付-跳转收银台
+        if (payType === 11) {
+          uni.navigateTo({
+            url: `/pagesActivity/openCasher/openCasher?tradeNo=${tradeNo}`
+          })
+          this.isPaying = false
+          return
+        }
         // 微信端
         const result = await this.onCharge(tradeNo)
         if (result.flag) {

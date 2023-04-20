@@ -140,8 +140,17 @@
         ></view>
         <view class="paytype-name">{{ platfrom === 'weixin' ? '微信支付' : '支付宝' }}</view>
         <view v-if="platfrom === 'alipay'" class="paytype-hint">0手续费</view>
-        <view class="paytype-icon radio"></view>
+        <view class="paytype-icon select" :class="{ radio: payTyper === 1 }" @click="onChangePayType(1)"></view>
       </view>
+      <view v-if="platfrom === 'weixin' && showWallet">
+        <view class="paytype-box">
+          <view class="paytype-icon wallet"></view>
+          <view class="paytype-name">钱包支付（余额：{{ walletObj.totalMoney }}）</view>
+          <view v-if="reduceMoney" class="paytype-name nomoney">余额不足</view>
+          <view class="paytype-icon select" :class="{ radio: payTyper === 2 }" @click="onChangePayType(2)"></view>
+        </view>
+      </view>
+
       <view class="paytype-more">更多支付方式接入中...</view>
     </view>
     <view class="pay-history" @tap="toBuySheetHistory">充值记录</view>
@@ -228,7 +237,7 @@ import {
   toAppPay,
   getPropertiesFromApollo,
   getDefaultElectronicAccountRechargeScene,
-  extendH5Host
+  walletRegisterQueryApi
 } from '../../utils/service'
 // 配置信息
 const app = getApp()
@@ -261,7 +270,11 @@ export default {
       pageSize: 50, // 每页数据量
       notMore: false, // 没有更多数据
       paySwitch: true, // 支付防抖开关
-      shopNotClick: false // 店铺选项不可点击状态
+      shopNotClick: false, // 店铺选项不可点击状态
+      payTyper: 1, // 支付方式 1是微信/支付宝，2是钱包
+      walletObj: {},
+      showWallet: false,
+      from: ''
     }
   },
   computed: {
@@ -271,12 +284,22 @@ export default {
       sheetCheckedByMobile: state => state.buySheet.sheetCheckedByMobile, // 选中的电子面单 - 手机号查询
       payPriceSite: state => state.buySheet.payPriceSite, // 面单单价 - 合作网点查询
       payPriceMobile: state => state.buySheet.payPriceMobile // 面单单价 - 手机号查询
-    })
+    }),
+    reduceMoney() {
+      const amount = Number(this.sheetAmount?.totalFee)
+      const walletMoney = Number(this.walletObj?.totalMoney)
+      return walletMoney < amount && this.payTyper === 2
+    }
   },
-  onLoad() {
+  onLoad(options) {
+    this.from = options.from || ''
     app.globalData.zcatTrack('我的-面单充值', '面单充值')
     app.globalData.zcatTrack('电子面单列表页-充值', '充值按钮')
-    this.getDefaultHistory()
+    if (this.from === 'center') {
+      this.getDefaultHistory()
+    }
+
+    this.walletRegisterQuery()
   },
   async onShow() {
     app.globalData.zcatTrack('面单充值下单页', '下单页')
@@ -320,6 +343,38 @@ export default {
         this.SET_SHEET_CHECKED_ACCOUNT(objEleNo)
         this.SET_PAY_PRICE_SITE(priceObj)
       }
+    },
+    onChangePayType(type = 1) {
+      this.payTyper = type
+    },
+    // 钱包开通查询
+    walletRegisterQuery() {
+      walletRegisterQueryApi({})
+        .then(res => {
+          if (res && res.status) {
+            const result = res.result && Array.isArray(res.result) ? res.result : []
+            if (result.length === 0) {
+              result.push({
+                totalMoney: 0,
+                walletNo: null
+              })
+            }
+            const walletObj = result[0]
+            if (!walletObj.totalMoney) {
+              walletObj.totalMoney = 0
+            }
+            this.walletObj = walletObj
+            this.showWallet = true
+          } else {
+            this.walletObj = {}
+            this.showWallet = false
+            showTip(res.message || '网络异常，请稍后重试', '', 2000)
+          }
+        })
+        .catch(err => {
+          this.walletObj = {}
+          this.showWallet = false
+        })
     },
     getNumList() {
       getPropertiesFromApollo({
@@ -706,6 +761,14 @@ export default {
         })
         return
       }
+      if (this.payTyper === 2 && this.reduceMoney) {
+        uni.showToast({
+          title: '钱包余额不足',
+          icon: 'none',
+          mask: true
+        })
+        return
+      }
       if (!this.agreementChecked) {
         uni.showToast({
           title: '请确认购买协议',
@@ -717,12 +780,44 @@ export default {
       if (this.paySwitch) {
         this.paySwitch = false
         uni.showLoading()
+        if (this.payTyper === 2) {
+          this.onWalletPay()
+          return
+        }
         if (this.platfrom === 'weixin') {
           this.onPayWechat()
         }
         if (this.platfrom === 'alipay') {
           this.onPayAlipay()
         }
+      }
+    },
+    // 钱包 - 充值逻辑
+    async onWalletPay() {
+      const that = this
+      const sheetChecked = this.getSheetChecked()
+      const params = {
+        payType: 11, // 1-支付宝, 2-汇付-微信支付,3-汇付-企业网银支付,4-汇付-个人网银支付,5-汇付-线下银行卡转账,6-汇付-支付宝，7-支付宝-支付宝小程序支付，8-支付宝-支付宝H5支付，9-支付宝-app端支付, 11-小程序-钱包支付
+        shopName: sheetChecked.shopName, // 商户名称
+        siteCode: sheetChecked.siteCode, // 网点code
+        companyId: sheetChecked.eleNo, // 面单账号
+        transFeePayerType: 1, // 服务费承担方
+        totalFee: this.sheetAmount.totalFee, // 总费用
+        serviceAmount: this.sheetAmount.serviceFee, // 服务费
+        payFee: this.sheetAmount.payFee, // 面单费
+        price: this.sheetAmount.price, // 单价
+        qunantity: this.sheetAmount.qunantity // 充值数量
+      }
+      const orderRes = await createRechargeAppOrder(params)
+      if (orderRes.status && orderRes.result) {
+        // 支付
+        uni.navigateTo({
+          url: `/pagesActivity/openCasher/openCasher?tradeNo=${orderRes.result.tradeNo}`
+        })
+      } else {
+        uni.hideLoading()
+        showTip('网络错误，请刷新重试', '', 2000)
+        that.paySwitch = true
       }
     },
     // 微信 - 充值API调用

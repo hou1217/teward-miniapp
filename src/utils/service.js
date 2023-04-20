@@ -2220,3 +2220,7 @@ export const querySiteRechargedScene = params => {
 export const querySheetRechargeScene = params => {
   return invokeAuthenticate(`${baseUrl}/querySheetRechargeScene`, { data: params }, '1')
 }
+// 钱包支付-收银台地址
+export const toABAPayApi = params => {
+  return invokeAuthenticate(`${baseUrl}/toABAPay`, { data: params }, '1')
+}
