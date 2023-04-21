@@ -8,8 +8,8 @@
           type="text"
           class="query-input"
           placeholder="请输入合作网点"
-          @input="changeSiteName('input')"
-          @change="changeSiteName"
+          @input="changeSiteName"
+          @confirm="handleSearch"
         />
       </view>
     </view>
@@ -20,11 +20,14 @@
       @scrolltolower="searchSiteNext"
       @scroll="scroll"
     >
-      <view class="result-list">
+      <view v-if="Number(siteList.length)" class="result-list">
         <view v-for="(item, index) in siteList" :key="index" class="result-item" @tap="checkSite(item)">{{
           item.siteName
         }}</view>
         <view v-if="notMore" class="not-more">搜索查询更多网点</view>
+      </view>
+      <view v-else class="result-list">
+        <zto-list-empty :bgColor="'#f3f3f3'" emptyText="暂无匹配的网点"></zto-list-empty>
       </view>
     </scroll-view>
     <!-- 手机号验证 -->
@@ -61,7 +64,7 @@ import { debounce } from '../../../utils/util'
 import mobileVerification from '../components/mobileVerification'
 import hintDialog from '../components/hintDialog'
 import priceHint from '../mixins/priceHint.js'
-
+import { filterSpace } from '@/utils/regExps'
 export default {
   components: { mobileVerification, hintDialog },
   mixins: [priceHint],
@@ -92,6 +95,9 @@ export default {
     this.querySelectNoSite()
   },
   onShow() {},
+  beforeDestroy(){
+    clearTimeout(this.timeoutId)
+  },
   methods: {
     ...mapMutations(['SET_SITE_CHECKED_ACCOUNT', 'SET_SHEET_CHECKED_ACCOUNT', 'SET_PAY_PRICE_SITE']),
     // 选中网点
@@ -167,21 +173,28 @@ export default {
     sheetCheckSuccess() {
       this.checkSheet(this.sheetItem)
     },
-    changeSiteName: debounce(function(type) {
-      if (type === 'input') {
-        if (this.siteName.length > 1) {
-          clearTimeout(this.timeoutId)
-          this.timeoutId = setTimeout(() => {
-            this.seachSite('start')
-          }, 0)
+    changeSiteName(e){
+      const value = e.target.value
+      this.handlerValue(value)
+    },
+    handlerValue(value){
+      const that = this
+      this.$nextTick(() => {
+        // 表情空格过滤
+        this.siteName = filterSpace(value)
+        if(this.siteName && this.siteName.length>=2){
+          clearTimeout(that.timeoutId)
+          that.timeoutId = setTimeout(()=>{
+            that.seachSite('start')
+          },10)
+        } else {
+          that.siteList = []
         }
-      } else {
-        clearTimeout(this.timeoutId)
-        this.timeoutId = setTimeout(() => {
-          this.seachSite('start')
-        }, 0)
-      }
-    }, 300),
+      })
+    },
+    handleSearch(){
+      this.handlerValue(this.siteName)
+    },
     // 模糊查询合作网点
     async querySelectNoSite() {
       const params = {

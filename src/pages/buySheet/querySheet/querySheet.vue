@@ -8,7 +8,8 @@
           type="text"
           class="query-input"
           placeholder="请输入要充值的店铺名称或面单账号"
-          @blur="seachSheet('start')"
+          @input="seachSheetChange"
+          @confirm="handleSearch"
         />
       </view>
     </view>
@@ -23,7 +24,7 @@
         <view v-for="(item, index) in sheetList" :key="index" class="result-item" @tap="checkSheet(item)">{{
           `${item.shopName || ''}-${item.desc || ''}-${item.eleNo || ''}`
         }}</view>
-        <view v-if="notMore && !firstLoad" class="not-more">{{
+        <view v-if="notMore" class="not-more">{{
           sheetList.length ? '搜索要充值的店铺/面单账号' : '暂无匹配的面单账号'
         }}</view>
       </view>
@@ -64,6 +65,7 @@ import { debounce } from '../../../utils/util'
 import mobileVerification from '../components/mobileVerification'
 import hintDialog from '../components/hintDialog'
 import priceHint from '../mixins/priceHint.js'
+import { filterSpace } from '@/utils/regExps'
 import {
   queryCurrentUserBindedSheet,
   querySheetByAccountOrShopName,
@@ -91,7 +93,8 @@ export default {
       pageSize: 50, // 每页数据量
       notMore: false, // 没有更多数据
       firstLoad: true, // 页面首次加载（首次加载不展示 - 没有更多数据）
-      checkSheetSwitch: true // 面单选择防抖开关
+      checkSheetSwitch: true, // 面单选择防抖开关
+      timeId:null
     }
   },
   computed: {
@@ -103,6 +106,9 @@ export default {
   onLoad(options) {
     this.siteCode = options.siteCode || ''
     this.getUserBindList('start')
+  },
+  beforeDestroy(){
+    clearTimeout(this.timeId)
   },
   methods: {
     ...mapMutations(['SET_SITE_CHECKED_ACCOUNT', 'SET_SHEET_CHECKED_ACCOUNT', 'SET_PAY_PRICE_SITE']),
@@ -222,6 +228,28 @@ export default {
           this.notMore = true
         }
       }
+    },
+    seachSheetChange(e){
+      const value = e.target.value
+      this.handlerValue(value)
+    },
+    handlerValue(value){
+      const that = this
+      this.$nextTick(() => {
+        // 表情空格过滤
+        this.keyword = filterSpace(value)
+        if(this.keyword && this.keyword.length>=2){
+          clearTimeout(that.timeId)
+          that.timeId = setTimeout(()=>{
+            that.seachSheet('start')
+          },10)
+        } else {
+          that.sheetList = []
+        }
+      })
+    },
+    handleSearch(){
+      this.handlerValue(this.keyword)
     },
     // 通过网点查面单
     async seachSheet(type) {
