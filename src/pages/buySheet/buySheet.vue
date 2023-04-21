@@ -816,7 +816,7 @@ export default {
         })
       } else {
         uni.hideLoading()
-        showTip('网络错误，请刷新重试', '', 2000)
+        showTip(orderRes.message, '', 2000)
         that.paySwitch = true
       }
     },
