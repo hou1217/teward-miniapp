@@ -94,7 +94,7 @@ export default {
       notMore: false, // 没有更多数据
       firstLoad: true, // 页面首次加载（首次加载不展示 - 没有更多数据）
       checkSheetSwitch: true, // 面单选择防抖开关
-      timeId:null
+      timeId: null
     }
   },
   computed: {
@@ -107,7 +107,7 @@ export default {
     this.siteCode = options.siteCode || ''
     this.getUserBindList('start')
   },
-  beforeDestroy(){
+  beforeDestroy() {
     clearTimeout(this.timeId)
   },
   methods: {
@@ -229,26 +229,26 @@ export default {
         }
       }
     },
-    seachSheetChange(e){
+    seachSheetChange(e) {
       const value = e.target.value
       this.handlerValue(value)
     },
-    handlerValue(value){
+    handlerValue(value) {
       const that = this
       this.$nextTick(() => {
         // 表情空格过滤
         this.keyword = filterSpace(value)
-        if(this.keyword && this.keyword.length>=2){
+        if (this.keyword && this.keyword.length >= 2) {
           clearTimeout(that.timeId)
-          that.timeId = setTimeout(()=>{
+          that.timeId = setTimeout(() => {
             that.seachSheet('start')
-          },10)
+          }, 10)
         } else {
           that.sheetList = []
         }
       })
     },
-    handleSearch(){
+    handleSearch() {
       this.handlerValue(this.keyword)
     },
     // 通过网点查面单

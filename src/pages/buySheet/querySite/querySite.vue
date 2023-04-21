@@ -65,6 +65,7 @@ import mobileVerification from '../components/mobileVerification'
 import hintDialog from '../components/hintDialog'
 import priceHint from '../mixins/priceHint.js'
 import { filterSpace } from '@/utils/regExps'
+
 export default {
   components: { mobileVerification, hintDialog },
   mixins: [priceHint],
@@ -95,7 +96,7 @@ export default {
     this.querySelectNoSite()
   },
   onShow() {},
-  beforeDestroy(){
+  beforeDestroy() {
     clearTimeout(this.timeoutId)
   },
   methods: {
@@ -173,26 +174,26 @@ export default {
     sheetCheckSuccess() {
       this.checkSheet(this.sheetItem)
     },
-    changeSiteName(e){
+    changeSiteName(e) {
       const value = e.target.value
       this.handlerValue(value)
     },
-    handlerValue(value){
+    handlerValue(value) {
       const that = this
       this.$nextTick(() => {
         // 表情空格过滤
         this.siteName = filterSpace(value)
-        if(this.siteName && this.siteName.length>=2){
+        if (this.siteName && this.siteName.length >= 2) {
           clearTimeout(that.timeoutId)
-          that.timeoutId = setTimeout(()=>{
+          that.timeoutId = setTimeout(() => {
             that.seachSite('start')
-          },10)
+          }, 10)
         } else {
           that.siteList = []
         }
       })
     },
-    handleSearch(){
+    handleSearch() {
       this.handlerValue(this.siteName)
     },
     // 模糊查询合作网点
