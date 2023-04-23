@@ -31,6 +31,9 @@ export default {
           icon: 'none',
           mask: true
         })
+        setTimeout(() => {
+          uni.navigateBack()
+        }, 2000)
       }
     }
   }
