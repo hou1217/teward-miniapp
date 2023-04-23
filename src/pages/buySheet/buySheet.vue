@@ -275,7 +275,7 @@ export default {
       walletObj: {},
       showWallet: false,
       from: '',
-      isFirstLoad:true
+      isFirstLoad: true
     }
   },
   computed: {
@@ -307,11 +307,11 @@ export default {
   },
   async onShow() {
     app.globalData.zcatTrack('面单充值下单页', '下单页')
-    if(!this.isFirstLoad){
+    if (!this.isFirstLoad) {
       // 判断是否登录
       await this.needLogin()
     }
-    
+
     this.getNumList()
     this.isFirstLoad = false
   },

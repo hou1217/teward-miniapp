@@ -172,7 +172,7 @@ export default {
           ...sheet,
           ...sheetCheckedAccount
         }
-        console.log('----siteObj:',siteObj)
+        console.log('----siteObj:', siteObj)
         this.openDialog(res.statusCode, siteObj)
         uni.hideLoading()
         this.checkSheetSwitch = true
