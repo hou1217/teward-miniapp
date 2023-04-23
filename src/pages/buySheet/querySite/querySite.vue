@@ -183,14 +183,14 @@ export default {
       this.$nextTick(() => {
         // 表情空格过滤
         this.siteName = filterSpace(value)
-        if (this.siteName && this.siteName.length >= 2) {
-          clearTimeout(that.timeoutId)
-          that.timeoutId = setTimeout(() => {
-            that.seachSite('start')
-          }, 10)
-        } else {
-          that.siteList = []
-        }
+        clearTimeout(that.timeoutId)
+        that.timeoutId = setTimeout(() => {
+          that.seachSite('start')
+        }, 10)
+        // if (this.siteName && this.siteName.length >= 2) {
+        // } else {
+        //   that.siteList = []
+        // }
       })
     },
     handleSearch() {

@@ -238,14 +238,10 @@ export default {
       this.$nextTick(() => {
         // 表情空格过滤
         this.keyword = filterSpace(value)
-        if (this.keyword && this.keyword.length >= 2) {
-          clearTimeout(that.timeId)
-          that.timeId = setTimeout(() => {
-            that.seachSheet('start')
-          }, 10)
-        } else {
-          that.sheetList = []
-        }
+        clearTimeout(that.timeId)
+        that.timeId = setTimeout(() => {
+          that.seachSheet('start')
+        }, 10)
       })
     },
     handleSearch() {
@@ -253,9 +249,9 @@ export default {
     },
     // 通过网点查面单
     async seachSheet(type) {
-      if (!this.keyword || !this.siteCode) {
-        return
-      }
+      // if (!this.keyword || !this.siteCode) {
+      //   return
+      // }
       if (type === 'start') {
         this.clearData()
       }
@@ -308,7 +304,7 @@ export default {
         this.pageIndex += 1
         if (this.pageIndex <= this.pageTotal) {
           if (this.dataType === 'query') {
-            this.seachSite('add')
+            this.seachSheet('add')
           }
         }
       }

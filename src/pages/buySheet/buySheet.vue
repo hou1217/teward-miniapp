@@ -335,7 +335,9 @@ export default {
           siteName: result.siteName
         }
         const priceObj = {
-          unitPrice: result.unitPrice
+          unitPrice: result.unitPrice,
+          maxBuyCount:result.maxBuyCount,
+          minBuyCount:result.minBuyCount
         }
         // 储存选中网点
         this.SET_SITE_CHECKED_ACCOUNT(objSite)
