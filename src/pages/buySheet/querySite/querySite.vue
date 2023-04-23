@@ -119,10 +119,11 @@ export default {
             this.sheetItem = item
             this.$refs.mobilePopup.open()
             this.checkSheetSwitch = true
-          } else if (res.status && item.siteCode && item.eleNo) {
+          } else if (res.status && item.siteCode) {
             // 触发获取报价
             this.getPrice(item)
           } else {
+            uni.hideLoading()
             const pages = getCurrentPages()
             const prevPage = pages[pages.length - 2]
             this.SET_SITE_CHECKED_ACCOUNT(item)
@@ -133,6 +134,7 @@ export default {
             uni.navigateBack()
           }
         } else {
+          uni.hideLoading()
           const pages = getCurrentPages()
           const prevPage = pages[pages.length - 2]
           this.SET_SITE_CHECKED_ACCOUNT(item)
@@ -147,7 +149,7 @@ export default {
     // 获取报价
     async getPrice(sheet) {
       const params = {
-        electronicAccount: sheet.eleNo,
+        electronicAccount: this.sheetCheckedAccount.eleNo,
         siteCode: sheet.siteCode
       }
       const res = await getPayPrice(params)
@@ -165,7 +167,13 @@ export default {
         uni.hideLoading()
       } else {
         // 处理错误code弹窗（方法在mixins:priceHint）
-        this.openDialog(res.statusCode, sheet)
+        const sheetCheckedAccount = this.sheetCheckedAccount
+        const siteObj = {
+          ...sheet,
+          ...sheetCheckedAccount
+        }
+        console.log('----siteObj:',siteObj)
+        this.openDialog(res.statusCode, siteObj)
         uni.hideLoading()
         this.checkSheetSwitch = true
       }

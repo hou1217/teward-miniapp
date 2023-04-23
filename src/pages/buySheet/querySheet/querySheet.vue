@@ -114,7 +114,7 @@ export default {
     ...mapMutations(['SET_SITE_CHECKED_ACCOUNT', 'SET_SHEET_CHECKED_ACCOUNT', 'SET_PAY_PRICE_SITE']),
     checkSheet: debounce(async function(item) {
       const that = this
-      console.log('----checkSheet-item:', item)
+      // console.log('----checkSheet-item:', item)
       if (that.checkSheetSwitch) {
         that.checkSheetSwitch = false
         if (that.siteCheckedAccount.siteCode) {
@@ -139,7 +139,7 @@ export default {
           }
         } else {
           const siteObj = await that.querySiteCount(item)
-          console.log('----siteObj:', siteObj)
+          // console.log('----siteObj:', siteObj)
           if (siteObj) {
             that.SET_SITE_CHECKED_ACCOUNT(siteObj)
             setTimeout(() => {
@@ -200,7 +200,7 @@ export default {
       })
     },
     setEleNo(item) {
-      uni.showLoading()
+      uni.hideLoading()
       const pages = getCurrentPages()
       const prevPage = pages[pages.length - 2]
       this.SET_SITE_CHECKED_ACCOUNT({})

@@ -274,7 +274,8 @@ export default {
       payTyper: 1, // 支付方式 1是微信/支付宝，2是钱包
       walletObj: {},
       showWallet: false,
-      from: ''
+      from: '',
+      isFirstLoad:true
     }
   },
   computed: {
@@ -291,10 +292,13 @@ export default {
       return walletMoney < amount && this.payTyper === 2
     }
   },
-  onLoad(options) {
-    this.from = options.from || ''
+  async onLoad(options) {
+    this.from = options.from || 'center'
     app.globalData.zcatTrack('我的-面单充值', '面单充值')
     app.globalData.zcatTrack('电子面单列表页-充值', '充值按钮')
+    // 判断是否登录
+    await this.needLogin()
+
     if (this.from === 'center') {
       this.getDefaultHistory()
     }
@@ -303,9 +307,13 @@ export default {
   },
   async onShow() {
     app.globalData.zcatTrack('面单充值下单页', '下单页')
-    // 判断是否登录
-    await this.needLogin()
+    if(!this.isFirstLoad){
+      // 判断是否登录
+      await this.needLogin()
+    }
+    
     this.getNumList()
+    this.isFirstLoad = false
   },
   onUnload() {
     this.clearPageData()
