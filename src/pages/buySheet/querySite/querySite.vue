@@ -105,11 +105,12 @@ export default {
     checkSite: debounce(async function(item) {
       if (this.checkSheetSwitch) {
         this.checkSheetSwitch = false
-        if (this.sheetCheckedAccount.eleNo) {
+        const sheetCheckedAccount = this.sheetCheckedAccount
+        if (sheetCheckedAccount.eleNo) {
           const params = {
-            mobile: item.mobilePhone,
+            mobile: sheetCheckedAccount.mobilePhone,
             siteCode: item.siteCode,
-            sheetAccount: item.eleNo
+            sheetAccount: sheetCheckedAccount.eleNo
           }
           uni.showLoading()
           // 电子面单权限认证
