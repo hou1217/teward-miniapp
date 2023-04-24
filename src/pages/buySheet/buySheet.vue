@@ -289,8 +289,10 @@ export default {
       payPriceMobile: state => state.buySheet.payPriceMobile // 面单单价 - 手机号查询
     }),
     reduceMoney() {
-      const amount = Number(this.sheetAmount?.totalFee)
-      const walletMoney = Number(this.walletObj?.totalMoney)
+      const totalFee = this.sheetAmount && this.sheetAmount.totalFee ? this.sheetAmount.totalFee : 0
+      const totalMoney = this.walletObj && this.walletObj.totalMoney ? this.walletObj.totalMoney : 0
+      const amount = Number(totalFee)
+      const walletMoney = Number(totalMoney)
       return walletMoney < amount && this.payTyper === 2
     }
   },
@@ -1080,10 +1082,12 @@ export default {
     clearSite() {
       this.SET_SITE_CHECKED_ACCOUNT({})
       this.SET_PAY_PRICE_SITE({})
+      this.clearNumAndPrice()
     },
     clearEleNo() {
       this.SET_SHEET_CHECKED_ACCOUNT({})
       this.SET_PAY_PRICE_SITE({})
+      this.clearNumAndPrice()
     },
     // 销毁页面时，清空数据
     clearPageData() {
