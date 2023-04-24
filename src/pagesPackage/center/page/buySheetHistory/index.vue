@@ -97,7 +97,13 @@
 <script>
 import dayjs from 'dayjs'
 import { getPlatform } from '@/utils/compatible'
-import { pageRechargeRecordApi, cancelTradeOrderApi, wxLogin, alipayLogin } from '@/utils/service'
+import {
+  pageRechargeRecordApi,
+  cancelTradeOrderApi,
+  wxLogin,
+  alipayLogin,
+  electronicRechargeOrderDetailApi
+} from '@/utils/service'
 import MescrollUni from '@/uni_modules/mescroll-uni/components/mescroll-uni/mescroll-uni.vue'
 import { filterEmoji, filterSpace } from '@/utils/regExps'
 import { showTip } from '@/utils/util'
@@ -171,7 +177,8 @@ export default {
       isBottom: 0,
       platform: '',
       deleteItem: null,
-      isPaying: false
+      isPaying: false,
+      orderNo: undefined
     }
   },
   watch: {},
@@ -199,6 +206,13 @@ export default {
       this.mescroll && this.mescroll.scrollTo(0)
       this.mescroll && this.mescroll.triggerDownScroll()
     }, second)
+
+    if (this.orderNo) {
+      this.queryDetail()
+    }
+  },
+  onUnload() {
+    this.orderNo = undefined
   },
   methods: {
     // 初始方法
@@ -596,6 +610,7 @@ export default {
       // 钱包支付
       if (this.platform === 'weixin') {
         if (e.payType === 11) {
+          this.orderNo = e.orderNo
           uni.navigateTo({
             url: `/pagesActivity/openCasher/openCasher?tradeNo=${e.tradeNo}`
           })
@@ -626,6 +641,33 @@ export default {
           // showToast('支付失败', '', 2000)
         }
       }
+    },
+    // 查询支付是否成功
+    queryDetail() {
+      electronicRechargeOrderDetailApi({
+        orderNo: this.orderNo
+      }).then(res => {
+        const { status, result } = res
+        /**
+         *1、支付成功：status为2、3、4、5：待充号、已充号、退款中、已退款
+         *2、支付失败：status为6：已取消
+         *3、超时未完成支付：status为7：已关闭
+         */
+        if (status) {
+          if ([2, 3, 4, 5].includes(result.status)) {
+            // 支付成功后清空页面数据
+            setTimeout(() => {
+              showTip('支付成功', '', 2000)
+            }, 1000)
+          }
+        } else {
+          setTimeout(() => {
+            showTip('支付失败，请重试', '', 2000)
+          }, 1000)
+        }
+        this.getList()
+        this.orderNo = undefined
+      })
     }
   }
 }

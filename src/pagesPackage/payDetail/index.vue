@@ -40,7 +40,8 @@ export default {
       orderDetail: {},
       isFirst: true,
       platform: '',
-      isPaying: false
+      isPaying: false,
+      orderNoCall: undefined
     }
   },
   onLoad(options) {
@@ -53,6 +54,13 @@ export default {
       this.detail()
     }
     this.isFirst = false
+
+    if (this.orderNoCall) {
+      this.queryDetail()
+    }
+  },
+  onUnload() {
+    this.orderNoCall = undefined
   },
   methods: {
     detail() {
@@ -188,6 +196,7 @@ export default {
           uni.navigateTo({
             url: `/pagesActivity/openCasher/openCasher?tradeNo=${tradeNo}`
           })
+          this.orderNoCall = this.orderNo
           this.isPaying = false
           return
         }
@@ -215,6 +224,32 @@ export default {
           this.isPaying = false
         }
       }
+    },
+    // 查询支付是否成功
+    queryDetail() {
+      electronicRechargeOrderDetailApi({
+        orderNo: this.orderNoCall
+      }).then(res => {
+        const { status, result } = res
+        /**
+         *1、支付成功：status为2、3、4、5：待充号、已充号、退款中、已退款
+         *2、支付失败：status为6：已取消
+         *3、超时未完成支付：status为7：已关闭
+         */
+        if (status) {
+          if ([2, 3, 4, 5].includes(result.status)) {
+            setTimeout(() => {
+              showTip('支付成功', '', 2000)
+            }, 1000)
+          }
+        } else {
+          setTimeout(() => {
+            showTip('支付失败，请重试', '', 2000)
+          }, 1000)
+        }
+        this.detail()
+        this.orderNoCall = undefined
+      })
     }
   }
 }

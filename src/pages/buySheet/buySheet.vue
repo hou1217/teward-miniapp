@@ -237,7 +237,8 @@ import {
   toAppPay,
   getPropertiesFromApollo,
   getDefaultElectronicAccountRechargeScene,
-  walletRegisterQueryApi
+  walletRegisterQueryApi,
+  electronicRechargeOrderDetailApi
 } from '../../utils/service'
 // 配置信息
 const app = getApp()
@@ -275,7 +276,8 @@ export default {
       walletObj: {},
       showWallet: false,
       from: '',
-      isFirstLoad: true
+      isFirstLoad: true,
+      orderNo: undefined
     }
   },
   computed: {
@@ -314,9 +316,13 @@ export default {
 
     this.getNumList()
     this.isFirstLoad = false
+    if (this.orderNo) {
+      this.queryDetail()
+    }
   },
   onUnload() {
     this.clearPageData()
+    this.orderNo = undefined
   },
   onShareAppMessage() {},
   methods: {
@@ -820,10 +826,11 @@ export default {
       }
       const orderRes = await createRechargeAppOrder(params)
       if (orderRes.status && orderRes.result) {
-        // 支付
+        this.orderNo = orderRes.result.orderNo
         uni.navigateTo({
           url: `/pagesActivity/openCasher/openCasher?tradeNo=${orderRes.result.tradeNo}`
         })
+        uni.hideLoading()
       } else {
         uni.hideLoading()
         showTip(orderRes.message, '', 2000)
@@ -1090,6 +1097,35 @@ export default {
     clearMobileChecked() {
       this.SET_SHEET_CHECKED_BY_MOBILE({})
       this.SET_PAY_PRICE_MOBILE({})
+    },
+    // 查询支付是否成功
+    queryDetail() {
+      electronicRechargeOrderDetailApi({
+        orderNo: this.orderNo
+      }).then(res => {
+        const { status, result } = res
+        /**
+         *1、支付成功：status为2、3、4、5：待充号、已充号、退款中、已退款
+         *2、支付失败：status为6：已取消
+         *3、超时未完成支付：status为7：已关闭
+         */
+        if (status) {
+          if ([2, 3, 4, 5].includes(result.status)) {
+            // 支付成功后清空页面数据
+            this.clearPageData()
+            setTimeout(() => {
+              showTip('支付成功', '', 2000)
+            }, 1000)
+            this.toBuySheetHistory()
+          }
+        } else {
+          setTimeout(() => {
+            showTip('支付失败，请重试', '', 2000)
+          }, 1000)
+          this.toBuySheetHistory()
+        }
+        this.orderNo = undefined
+      })
     }
   }
 }
