@@ -36,7 +36,7 @@
           <view class="sheet-type" @tap="toQuerySheet">
             <view class="type-title">面单账号</view>
             <view class="type-value flex-c" :class="{ gray: !sheetCheckedAccount.eleNo }">
-              <view class="type-value-txt">{{
+              <view class="type-value-txt facesheettext">{{
                 sheetCheckedAccount.eleNo
                   ? `${sheetCheckedAccount.shopName || ''}${
                       sheetCheckedAccount.shopName ? '-' : ''

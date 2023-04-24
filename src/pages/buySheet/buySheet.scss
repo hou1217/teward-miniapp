@@ -43,7 +43,7 @@ body {
       .clear-img{
         width: 21rpx;
         height: 21rpx;
-        margin-right: 20rpx;
+        margin: 0 20rpx;
       }
       .arrow {
         width: 36rpx;
@@ -326,4 +326,10 @@ body {
 }
 .placeholderClass{
   color: #999;
+}
+.facesheettext{
+  width: 350rpx;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
 }
