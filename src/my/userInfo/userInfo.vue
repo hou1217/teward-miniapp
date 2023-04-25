@@ -120,12 +120,12 @@
 
     <i-popup
       :show="shopNameVisible"
-      :custom-class="'shop-popup shop-pop-radius' + (inputShopName.length >= 16 ? 'shop-popup-prompt' : '')"
+      :custom-class="'shop-popup shop-pop-radius' + (inputShopName && inputShopName.length >= 16 ? 'shop-popup-prompt' : '')"
       @close="closeShopName"
     >
       <view class="shop-popup-content">
         <text class="title black-main">设置店铺/公司名称</text>
-        <view v-if="inputShopName.length >= 16" class="inputPrompt">
+        <view v-if="inputShopName && inputShopName.length >= 16" class="inputPrompt">
           <text class="promptText">最多输入16个字</text>
         </view>
         <view class="input">
