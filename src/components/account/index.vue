@@ -354,9 +354,8 @@ export default {
       })
     },
     registerProtocol() {
-      const url = `${pcHost}/static/registerProtocol.html`
       uni.navigateTo({
-        url: `/pages/index/page/h5view/h5view?url=${encodeURIComponent(url)}`
+        url: '/pagesPackage/privacyPolicy/privacyPolicy?type=register'
       })
     },
     onConfirm() {
@@ -392,7 +391,7 @@ export default {
 
       if (!this.agree) {
         uni.showToast({
-          title: '请同意《隐私政策协议》',
+          title: '请同意《用户注册协议》《隐私政策协议》',
           icon: 'none',
           mask: true
         })
