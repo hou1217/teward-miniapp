@@ -2968,7 +2968,7 @@ export default {
         endTime: this.afterDate,
         pageNumber: this.currentPage,
         pageSize: 10,
-        orderStatus: null,
+        orderStatus: this.print ? 2 : null,
         printStatus: this.print ? 1 : 3,
         // 待打印 1；已打印 3
         agentType: this.proxyStatus
