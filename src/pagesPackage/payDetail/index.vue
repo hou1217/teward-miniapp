@@ -133,14 +133,10 @@ export default {
             let showPay = false
             if (res.result.payType === 7 || res.result.payType === 8 || res.result.payType === 9) {
               platform = 'alipay'
-            } else if (res.result.payType === 2) {
+            } else if ([2, 10, 11, 12].includes(res.result.payType)) {
               platform = 'weixin'
             }
             if (this.platform === platform) {
-              showPay = true
-            }
-            // 钱包支付可以在微信小程序2次付款
-            if (res.result.payType === 11 && this.platform === 'weixin') {
               showPay = true
             }
             this.orderDetail = {
@@ -192,7 +188,7 @@ export default {
       this.isPaying = true
       if (this.platform === 'weixin') {
         // 钱包支付-跳转收银台
-        if (payType === 11) {
+        if ([10, 11, 12].includes(payType)) {
           uni.navigateTo({
             url: `/pagesActivity/openCasher/openCasher?tradeNo=${tradeNo}`
           })
