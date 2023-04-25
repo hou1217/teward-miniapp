@@ -120,7 +120,9 @@
 
     <i-popup
       :show="shopNameVisible"
-      :custom-class="'shop-popup shop-pop-radius' + (inputShopName && inputShopName.length >= 16 ? 'shop-popup-prompt' : '')"
+      :custom-class="
+        'shop-popup shop-pop-radius' + (inputShopName && inputShopName.length >= 16 ? 'shop-popup-prompt' : '')
+      "
       @close="closeShopName"
     >
       <view class="shop-popup-content">
