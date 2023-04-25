@@ -321,6 +321,7 @@ export default {
     if (this.orderNo) {
       this.queryDetail()
     }
+    this.paySwitch = true
   },
   onUnload() {
     this.clearPageData()
