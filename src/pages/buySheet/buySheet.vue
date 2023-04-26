@@ -1097,6 +1097,7 @@ export default {
       this.SET_SHEET_CHECKED_BY_MOBILE({})
       this.SET_PAY_PRICE_SITE({})
       this.SET_PAY_PRICE_MOBILE({})
+      this.clearNumAndPrice()
     },
     // 销毁手机号查单数据
     clearMobileChecked() {
