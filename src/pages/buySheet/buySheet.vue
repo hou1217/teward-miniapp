@@ -365,6 +365,7 @@ export default {
     },
     onChangePayType(type = 1) {
       this.payTyper = type
+      this.getAmount()
     },
     // 钱包开通查询
     walletRegisterQuery() {
@@ -502,7 +503,7 @@ export default {
       if (this.numChecked) {
         const sheetChecked = this.getSheetChecked()
         const params = {
-          payType: 2,
+          payType: this.payTyper === 2 ? 11 : 2,
           electronicAccount: sheetChecked.eleNo,
           siteCode: sheetChecked.siteCode,
           quantity: this.numChecked
