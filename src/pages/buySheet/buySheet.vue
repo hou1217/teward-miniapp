@@ -78,7 +78,7 @@
             @tap="showSheetPopup"
           >
             <view class="type-title">面单账号</view>
-            <view class="type-value arrow" :class="{ gray: !sheetCheckedByMobile.eleNo }">{{
+            <view class="type-value facesheettextMobile" :class="{ gray: !sheetCheckedByMobile.eleNo }">{{
               !realMobile
                 ? '请先填写手机号'
                 : sheetCheckedByMobile.eleNo
