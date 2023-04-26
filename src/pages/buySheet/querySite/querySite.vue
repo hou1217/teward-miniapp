@@ -148,7 +148,7 @@ export default {
       }
     }, 200),
     // 获取报价
-    async getPrice(sheet) {
+    async getPrice(item) {
       const params = {
         electronicAccount: this.sheetCheckedAccount.eleNo,
         siteCode: sheet.siteCode
@@ -173,7 +173,7 @@ export default {
           ...sheet,
           ...sheetCheckedAccount
         }
-        console.log('----siteObj:', siteObj)
+        // console.log('----siteObj:', siteObj)
         this.openDialog(res.statusCode, siteObj)
         uni.hideLoading()
         this.checkSheetSwitch = true
@@ -191,15 +191,18 @@ export default {
       const that = this
       this.$nextTick(() => {
         // 表情空格过滤
-        this.siteName = filterSpace(value)
+        that.siteName = filterSpace(value)
         clearTimeout(that.timeoutId)
         that.timeoutId = setTimeout(() => {
-          that.seachSite('start')
+          if (that.siteName && that.siteName.length > 0) {
+            that.seachSite('start')
+          } else {
+            that.siteList = []
+            that.clearData()
+            that.querySelectNoSite()
+          }
         }, 10)
-        // if (this.siteName && this.siteName.length >= 2) {
-        // } else {
-        //   that.siteList = []
-        // }
+        
       })
     },
     handleSearch() {
@@ -231,6 +234,7 @@ export default {
       }
       const params = {
         siteName: this.siteName,
+        sheetAccount: this.eleNo,
         pageIndex: this.pageIndex,
         pageSize: this.pageSize
       }
