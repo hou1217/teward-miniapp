@@ -20,8 +20,9 @@
           <view v-for="(item, index) in listData" :key="index" class="record-item">
             <view class="record-item-top">
               <view class="record-item-name"
-                >{{ item.flowTypeDesc }}<text v-if="item.note">（{{ item.note }}）</text></view
-              >
+                >{{ item.flowTypeDesc }}
+                <view v-if="item.note" class="note">{{ item.note }}</view>
+              </view>
               <view class="record-item-money"
                 ><text>{{ item.inexTypeFlag }} ¥</text>{{ item.money }}</view
               >
