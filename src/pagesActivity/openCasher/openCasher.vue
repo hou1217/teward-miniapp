@@ -22,7 +22,8 @@ export default {
   methods: {
     async getLoadUrl() {
       const tradeNo = this.tradeNo
-      const { status, result, message } = await toABAPayApi({ tradeNo })
+      const payType = 11
+      const { status, result, message } = await toABAPayApi({ tradeNo, payType })
       if (status) {
         this.loadUrl = result
       } else {
