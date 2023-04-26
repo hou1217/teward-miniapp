@@ -151,7 +151,7 @@ export default {
     async getPrice(item) {
       const params = {
         electronicAccount: this.sheetCheckedAccount.eleNo,
-        siteCode: sheet.siteCode
+        siteCode: item.siteCode
       }
       const res = await getPayPrice(params)
       if (res.status) {
@@ -170,7 +170,7 @@ export default {
         // 处理错误code弹窗（方法在mixins:priceHint）
         const sheetCheckedAccount = this.sheetCheckedAccount
         const siteObj = {
-          ...sheet,
+          ...item,
           ...sheetCheckedAccount
         }
         // console.log('----siteObj:', siteObj)
