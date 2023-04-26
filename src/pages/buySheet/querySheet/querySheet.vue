@@ -230,7 +230,6 @@ export default {
       }
     },
     seachSheetChange(e) {
-
       console.log('-----handlerValue:', e)
       const value = e.target.value
       this.handlerValue(value)
@@ -238,14 +237,14 @@ export default {
     handlerValue(value) {
       const that = this
       let isEmpty = false
-      if(value && (value[0] === ' ' || value[value.length-1] === ' ')){
+      if (value && (value[0] === ' ' || value[value.length - 1] === ' ')) {
         isEmpty = true
       }
       this.$nextTick(() => {
         // 表情空格过滤
         this.keyword = filterSpace(value)
         clearTimeout(that.timeId)
-        if(isEmpty) {
+        if (isEmpty) {
           return
         }
         that.timeId = setTimeout(() => {
