@@ -78,14 +78,22 @@
             @tap="showSheetPopup"
           >
             <view class="type-title">面单账号</view>
-            <view class="type-value arrow" :class="{ gray: !sheetCheckedByMobile.eleNo }">{{
-              !realMobile
-                ? '请先填写手机号'
-                : sheetCheckedByMobile.eleNo
-                ? `${sheetCheckedByMobile.shopName || ''}-${sheetCheckedByMobile.desc ||
-                    ''}-${sheetCheckedByMobile.eleNo || ''}`
-                : '请选择面单账号'
-            }}</view>
+            <view class="type-value flex-c" :class="{ gray: !sheetCheckedByMobile.eleNo }">
+              <view class="type-value-txt facesheettext">
+                {{
+                  !realMobile
+                    ? '请先填写手机号'
+                    : sheetCheckedByMobile.eleNo
+                    ? `${sheetCheckedByMobile.shopName || ''}-${sheetCheckedByMobile.desc ||
+                        ''}-${sheetCheckedByMobile.eleNo || ''}-${sheetCheckedByMobile.siteName || '123'}`
+                    : '请选择面单账号'
+                }}
+              </view>
+              <image
+                class="arrow"
+                src="https://fscdn.zto.com/fs21/M00/9D/A8/CgRRhWQO5n2AQI6qAAACZt_HDYE595.png"
+              ></image>
+            </view>
           </view>
         </view>
       </view>

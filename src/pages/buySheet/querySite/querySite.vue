@@ -27,7 +27,7 @@
         <view v-if="notMore" class="not-more">搜索查询更多网点</view>
       </view>
       <view v-else class="result-list">
-        <zto-list-empty :bgColor="'#f3f3f3'" emptyText="暂无匹配的网点"></zto-list-empty>
+        <zto-list-empty :bgColor="'#f3f3f3'" emptyText="暂未查询到数据"></zto-list-empty>
       </view>
     </scroll-view>
     <!-- 手机号验证 -->

@@ -29,7 +29,7 @@
         }}</view>
       </view>
       <view v-else class="result-list">
-        <zto-list-empty :bgColor="'#f3f3f3'" emptyText="暂无匹配的面单账号"></zto-list-empty>
+        <zto-list-empty :bgColor="'#f3f3f3'" emptyText="暂未查询到数据"></zto-list-empty>
       </view>
     </scroll-view>
     <!-- 手机号验证 -->
