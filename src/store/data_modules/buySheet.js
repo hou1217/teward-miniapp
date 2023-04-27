@@ -11,7 +11,7 @@ const buySheet = {
   mutations: {
     SET_SITE_CHECKED_ACCOUNT(state, data) {
       state.siteCheckedAccount = data
-      state.sheetCheckedAccount = {}
+      // state.sheetCheckedAccount = {}
     },
     SET_SHEET_CHECKED_ACCOUNT(state, data) {
       state.sheetCheckedAccount = data

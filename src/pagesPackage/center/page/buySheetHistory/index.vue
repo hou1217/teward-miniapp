@@ -97,7 +97,13 @@
 <script>
 import dayjs from 'dayjs'
 import { getPlatform } from '@/utils/compatible'
-import { pageRechargeRecordApi, cancelTradeOrderApi, wxLogin, alipayLogin } from '@/utils/service'
+import {
+  pageRechargeRecordApi,
+  cancelTradeOrderApi,
+  wxLogin,
+  alipayLogin,
+  electronicRechargeOrderDetailApi
+} from '@/utils/service'
 import MescrollUni from '@/uni_modules/mescroll-uni/components/mescroll-uni/mescroll-uni.vue'
 import { filterEmoji, filterSpace } from '@/utils/regExps'
 import { showTip } from '@/utils/util'
@@ -171,7 +177,8 @@ export default {
       isBottom: 0,
       platform: '',
       deleteItem: null,
-      isPaying: false
+      isPaying: false,
+      orderNo: undefined
     }
   },
   watch: {},
@@ -199,6 +206,13 @@ export default {
       this.mescroll && this.mescroll.scrollTo(0)
       this.mescroll && this.mescroll.triggerDownScroll()
     }, second)
+
+    if (this.orderNo) {
+      this.queryDetail()
+    }
+  },
+  onUnload() {
+    this.orderNo = undefined
   },
   methods: {
     // 初始方法
@@ -355,12 +369,13 @@ export default {
             let showPay = false
             if (item.payType === 7 || item.payType === 8 || item.payType === 9) {
               platform = 'alipay'
-            } else if (item.payType === 2) {
+            } else if (item.payType === 2 || item.payType === 10 || item.payType === 11 || item.payType === 12) {
               platform = 'weixin'
             }
             if (this.platform === platform) {
               showPay = true
             }
+
             return { ...item, nameShow, statusStr, showPay }
           })
           // console.log('-----0:', list)
@@ -589,7 +604,17 @@ export default {
       if (!(e && e.tradeNo)) return
       if (this.isPaying) return
       this.isPaying = true
+      // 钱包支付
       if (this.platform === 'weixin') {
+        // 10-pc钱包,11-小程序钱包,12-app钱包
+        if ([10, 11, 12].includes(e.payType)) {
+          this.orderNo = e.orderNo
+          uni.navigateTo({
+            url: `/pagesActivity/openCasher/openCasher?tradeNo=${e.tradeNo}`
+          })
+          this.isPaying = false
+          return
+        }
         // 微信端
         const result = await this.onCharge(e.tradeNo)
         if (result.flag) {
@@ -614,6 +639,33 @@ export default {
           // showToast('支付失败', '', 2000)
         }
       }
+    },
+    // 查询支付是否成功
+    queryDetail() {
+      electronicRechargeOrderDetailApi({
+        orderNo: this.orderNo
+      }).then(res => {
+        const { status, result } = res
+        /**
+         *1、支付成功：status为2、3、4、5：待充号、已充号、退款中、已退款
+         *2、支付失败：status为6：已取消
+         *3、超时未完成支付：status为7：已关闭
+         */
+        if (status) {
+          if ([2, 3, 4, 5].includes(result.status)) {
+            // 支付成功后清空页面数据
+            setTimeout(() => {
+              showTip('支付成功', '', 2000)
+            }, 1000)
+          }
+        } else {
+          setTimeout(() => {
+            showTip('支付失败，请重试', '', 2000)
+          }, 1000)
+        }
+        this.getList()
+        this.orderNo = undefined
+      })
     }
   }
 }

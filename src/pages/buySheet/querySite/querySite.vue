@@ -8,8 +8,8 @@
           type="text"
           class="query-input"
           placeholder="请输入合作网点"
-          @input="changeSiteName('input')"
-          @change="changeSiteName"
+          @input="changeSiteName"
+          @confirm="handleSearch"
         />
       </view>
     </view>
@@ -20,23 +20,55 @@
       @scrolltolower="searchSiteNext"
       @scroll="scroll"
     >
-      <view class="result-list">
+      <view v-if="Number(siteList.length)" class="result-list">
         <view v-for="(item, index) in siteList" :key="index" class="result-item" @tap="checkSite(item)">{{
           item.siteName
         }}</view>
-        <view v-if="notMore" class="not-more">没有更多数据了</view>
+        <view v-if="notMore" class="not-more">搜索查询更多网点</view>
+      </view>
+      <view v-else class="result-list">
+        <zto-list-empty :bgColor="'#f3f3f3'" emptyText="暂未查询到数据"></zto-list-empty>
       </view>
     </scroll-view>
+    <!-- 手机号验证 -->
+    <mobile-verification
+      ref="mobilePopup"
+      type="sheet"
+      :item="sheetItem"
+      @success="sheetCheckSuccess"
+    ></mobile-verification>
+    <!-- 提示类弹窗 -->
+    <hint-dialog
+      ref="hintDialog"
+      :dialogSwitch="dialogSwitch"
+      :title="title"
+      :contentType="contentType"
+      :content="content"
+      :telPhoneContent="telPhoneContent"
+      :btnList="btnList"
+      :imgUrl="imgUrl"
+      :imgWidth="imgWidth"
+      :imgHeight="imgHeight"
+      @toRealName="toRealName"
+      @reminderSite="reminderSite"
+      @contactSite="contactSite"
+      @cancel="cancel"
+    ></hint-dialog>
   </view>
 </template>
 
 <script>
 import { mapState, mapMutations } from 'vuex'
-import { querySitesByName } from '../../../utils/service'
+import { querySitesByName, querySiteRechargedScene, electronicAccountAuth, getPayPrice } from '../../../utils/service'
 import { debounce } from '../../../utils/util'
+import mobileVerification from '../components/mobileVerification'
+import hintDialog from '../components/hintDialog'
+import priceHint from '../mixins/priceHint.js'
+import { filterSpace } from '@/utils/regExps'
 
 export default {
-  components: {},
+  components: { mobileVerification, hintDialog },
+  mixins: [priceHint],
   data() {
     return {
       oldScrollTop: 0,
@@ -47,49 +79,153 @@ export default {
       siteName: '', // 关键字
       siteList: [],
       notMore: false, // 没有更多数据
-      timeoutId: null
+      timeoutId: null,
+      eleNo: '',
+      sheetItem: {}, // 需要验证的面单信息
+      checkSheetSwitch: true // 面单选择防抖开关
     }
   },
   computed: {
     ...mapState({
-      siteCheckedAccount: state => state.buySheet.siteCheckedAccount // 选中的合作网点
+      siteCheckedAccount: state => state.buySheet.siteCheckedAccount, // 选中的合作网点
+      sheetCheckedAccount: state => state.buySheet.sheetCheckedAccount // 选中的电子面单
     })
   },
-  onLoad() {
-    this.seachSite()
+  onLoad(options) {
+    this.eleNo = options && options.eleNo ? options.eleNo : ''
+    this.querySelectNoSite()
   },
   onShow() {},
+  beforeDestroy() {
+    clearTimeout(this.timeoutId)
+  },
   methods: {
     ...mapMutations(['SET_SITE_CHECKED_ACCOUNT', 'SET_SHEET_CHECKED_ACCOUNT', 'SET_PAY_PRICE_SITE']),
     // 选中网点
-    checkSite: debounce(function(item) {
-      if (item.siteCode !== this.siteCheckedAccount.siteCode) {
-        const pages = getCurrentPages()
-        const prevPage = pages[pages.length - 2]
-        this.SET_SITE_CHECKED_ACCOUNT(item)
-        this.SET_SHEET_CHECKED_ACCOUNT({})
-        this.SET_PAY_PRICE_SITE({})
-        prevPage.$vm.clearNumAndPrice()
-        uni.navigateBack()
-      } else {
-        uni.navigateBack()
+    checkSite: debounce(async function(item) {
+      if (this.checkSheetSwitch) {
+        this.checkSheetSwitch = false
+        const sheetCheckedAccount = this.sheetCheckedAccount
+        if (sheetCheckedAccount.eleNo) {
+          const params = {
+            mobile: sheetCheckedAccount.mobilePhone,
+            siteCode: item.siteCode,
+            sheetAccount: sheetCheckedAccount.eleNo
+          }
+          uni.showLoading()
+          // 电子面单权限认证
+          const res = await electronicAccountAuth(params)
+          if (!res.status) {
+            uni.hideLoading()
+            this.sheetItem = item
+            this.$refs.mobilePopup.open()
+            this.checkSheetSwitch = true
+          } else if (res.status && item.siteCode) {
+            // 触发获取报价
+            this.getPrice(item)
+          } else {
+            uni.hideLoading()
+            const pages = getCurrentPages()
+            const prevPage = pages[pages.length - 2]
+            this.SET_SITE_CHECKED_ACCOUNT(item)
+            this.SET_SHEET_CHECKED_ACCOUNT({})
+            this.SET_PAY_PRICE_SITE({})
+            prevPage.$vm.clearNumAndPrice()
+            this.checkSheetSwitch = true
+            uni.navigateBack()
+          }
+        } else {
+          uni.hideLoading()
+          const pages = getCurrentPages()
+          const prevPage = pages[pages.length - 2]
+          this.SET_SITE_CHECKED_ACCOUNT(item)
+          this.SET_SHEET_CHECKED_ACCOUNT({})
+          this.SET_PAY_PRICE_SITE({})
+          prevPage.$vm.clearNumAndPrice()
+          this.checkSheetSwitch = true
+          uni.navigateBack()
+        }
       }
     }, 200),
-    changeSiteName: debounce(function(type) {
-      if (type === 'input') {
-        if (this.siteName.length > 1) {
-          clearTimeout(this.timeoutId)
-          this.timeoutId = setTimeout(() => {
-            this.seachSite('start')
-          }, 0)
-        }
-      } else {
-        clearTimeout(this.timeoutId)
-        this.timeoutId = setTimeout(() => {
-          this.seachSite('start')
-        }, 0)
+    // 获取报价
+    async getPrice(item) {
+      const params = {
+        electronicAccount: this.sheetCheckedAccount.eleNo,
+        siteCode: item.siteCode
       }
-    }, 300),
+      const res = await getPayPrice(params)
+      if (res.status) {
+        if (res && res.result && res.result.unitPrice) {
+          this.SET_SITE_CHECKED_ACCOUNT(item)
+          // 储存报价数据
+          this.SET_PAY_PRICE_SITE(res.result)
+          const pages = getCurrentPages()
+          const prevPage = pages[pages.length - 2]
+          prevPage.$vm.clearNumAndPrice()
+          this.checkSheetSwitch = true
+          uni.navigateBack()
+        }
+        uni.hideLoading()
+      } else {
+        // 处理错误code弹窗（方法在mixins:priceHint）
+        const sheetCheckedAccount = this.sheetCheckedAccount
+        const siteObj = {
+          ...item,
+          ...sheetCheckedAccount
+        }
+        // console.log('----siteObj:', siteObj)
+        this.openDialog(res.statusCode, siteObj)
+        uni.hideLoading()
+        this.checkSheetSwitch = true
+      }
+    },
+    // 面单手机号验证成功
+    sheetCheckSuccess() {
+      this.checkSheet(this.sheetItem)
+    },
+    changeSiteName(e) {
+      const value = e.target.value
+      this.handlerValue(value)
+    },
+    handlerValue(value) {
+      const that = this
+      this.$nextTick(() => {
+        // 表情空格过滤
+        that.siteName = filterSpace(value)
+        clearTimeout(that.timeoutId)
+        that.timeoutId = setTimeout(() => {
+          if (that.siteName && that.siteName.length > 0) {
+            that.seachSite('start')
+          } else {
+            that.siteList = []
+            that.clearData()
+            that.querySelectNoSite()
+          }
+        }, 10)
+      })
+    },
+    handleSearch() {
+      this.handlerValue(this.siteName)
+    },
+    // 模糊查询合作网点
+    async querySelectNoSite() {
+      const params = {
+        sheetAccount: this.eleNo,
+        pageIndex: 1,
+        pageSize: 50
+      }
+      const res = await querySiteRechargedScene(params)
+      if (res) {
+        if (res.status && res.list) {
+          this.siteList = res.list
+          this.notMore = true
+        } else {
+          this.siteList = []
+          this.pageTotal = 0
+          this.notMore = true
+        }
+      }
+    },
     // 模糊查询合作网点
     async seachSite(type) {
       if (type === 'start') {
@@ -97,6 +233,7 @@ export default {
       }
       const params = {
         siteName: this.siteName,
+        sheetAccount: this.eleNo,
         pageIndex: this.pageIndex,
         pageSize: this.pageSize
       }

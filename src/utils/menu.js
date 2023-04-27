@@ -76,7 +76,7 @@ export const menuList = [
     name: '新增-编辑地址/批量识别地址'
   },
   {
-    url: 'pages/analysisCheck/analysisCheck',
+    url: 'my/analysisCheck/analysisCheck',
     name: '核对地址'
   },
   {
@@ -124,7 +124,7 @@ export const menuList = [
     name: '订单提交成功落地页'
   },
   {
-    url: 'pages/agreement-price/index',
+    url: 'my/agreement-price/index',
     name: '首页/账单管理/账单管理协议价格表'
   },
   {
