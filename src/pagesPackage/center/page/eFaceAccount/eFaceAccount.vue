@@ -493,7 +493,7 @@ export default {
         protocols: []
       },
       sheetItem: {}, // 需要验证的面单信息
-      isPaying:false
+      isPaying: false
     }
   },
   /**
@@ -1026,7 +1026,7 @@ export default {
     // 面单充值
     async toPaySheet(sheet) {
       const that = this
-      if(that.isPaying)return
+      if (that.isPaying) return
       that.isPaying = true
       const params = {
         sheetAccount: sheet.electronicAccount,
@@ -1068,7 +1068,7 @@ export default {
           this.SET_PAY_PRICE_SITE(res.result)
           // console.log('跳转充值页面')
           uni.navigateTo({
-            url: this.$urls.BUYSHEET
+            url: `${this.$urls.BUYSHEET}?from=eFaceAccount`
           })
         }
       } else {

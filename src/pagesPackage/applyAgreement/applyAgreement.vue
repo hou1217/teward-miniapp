@@ -897,6 +897,7 @@ export default {
       })
         .then(res => {
           if (res.status) {
+            let that = this
             uni.hideLoading()
             uni.requestSubscribeMessage({
               tmplIds: ['qZWEs8GIvsozCrgfXfdrKV1EqgWwZuKtbzv3YKXwbi4'],

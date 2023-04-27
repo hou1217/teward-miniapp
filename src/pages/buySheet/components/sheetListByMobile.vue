@@ -18,7 +18,7 @@
               class="sheet-popup-item"
               :class="{ checked: sheetChecked.eleNo === item.eleNo }"
               @tap="checkSheet(item)"
-              >{{ `${item.shopName || ''}-${item.desc || ''}-${item.eleNo || ''}` }}
+              >{{ `${item.shopName || ''}-${item.desc || ''}-${item.eleNo || ''}-${item.siteName || ''}` }}
             </view>
             <view v-if="notMore" class="not-more">{{ !sheetList.length ? '暂无匹配的面单账号' : '没有更多了' }}</view>
           </view>

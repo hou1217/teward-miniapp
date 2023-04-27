@@ -40,7 +40,7 @@ export const menuList = [
     subMenu: [
       {
         image: 'https://fscdn.zto.com/fs8/M04/41/BE/CgRfYWOIRP6AILsEAAAOqrwTmbA545.png',
-        url: '/pages/buySheet/buySheet',
+        url: '/pages/buySheet/buySheet?from=center',
         name: '面单充值',
         eventId: 'center_chongzhi'
       },

@@ -16,22 +16,47 @@
         <view v-if="sheetType === 'account'" class="sheet-form-item">
           <view class="sheet-type" @tap="toQuerySite">
             <view class="type-title">合作网点</view>
-            <view class="type-value arrow" :class="{ gray: !siteCheckedAccount.siteCode }">{{
-              siteCheckedAccount.siteCode ? siteCheckedAccount.siteName : '请选择合作网点'
-            }}</view>
+            <view class="type-value flex-c" :class="{ gray: !siteCheckedAccount.siteCode }">
+              <view class="type-value-txt">{{
+                siteCheckedAccount.siteCode ? siteCheckedAccount.siteName : '请选择合作网点'
+              }}</view>
+              <image
+                v-if="siteCheckedAccount.siteCode"
+                class="clear-img"
+                src="https://fscdn.zto.com/fs41/M02/E4/72/CgRReWPthl-ALSTGAAABK0V0xqc245.png"
+                mode="aspectFit"
+                @tap.stop="clearSite"
+              />
+              <image
+                class="arrow"
+                src="https://fscdn.zto.com/fs21/M00/9D/A8/CgRRhWQO5n2AQI6qAAACZt_HDYE595.png"
+              ></image>
+            </view>
           </view>
-          <view class="sheet-type" :class="!siteCheckedAccount.siteCode ? 'disable' : ''" @tap="toQuerySheet">
+          <view class="sheet-type" @tap="toQuerySheet">
             <view class="type-title">面单账号</view>
-            <view class="type-value arrow" :class="{ gray: !sheetCheckedAccount.eleNo }">{{
-              !siteCheckedAccount.siteCode
-                ? '请先选择合作网点'
-                : sheetCheckedAccount.eleNo
-                ? `${sheetCheckedAccount.shopName || ''}${
-                    sheetCheckedAccount.shopName ? '-' : ''
-                  }${sheetCheckedAccount.desc || ''}${sheetCheckedAccount.desc ? '-' : ''}${sheetCheckedAccount.eleNo ||
-                    ''}`
-                : '请选择面单账号'
-            }}</view>
+            <view class="type-value flex-c" :class="{ gray: !sheetCheckedAccount.eleNo }">
+              <view class="type-value-txt facesheettext">{{
+                sheetCheckedAccount.eleNo
+                  ? `${sheetCheckedAccount.shopName || ''}${
+                      sheetCheckedAccount.shopName ? '-' : ''
+                    }${sheetCheckedAccount.desc || ''}${
+                      sheetCheckedAccount.desc ? '-' : ''
+                    }${sheetCheckedAccount.eleNo || ''}`
+                  : '请选择面单账号'
+              }}</view>
+              <image
+                v-if="sheetCheckedAccount.eleNo"
+                class="clear-img"
+                src="https://fscdn.zto.com/fs41/M02/E4/72/CgRReWPthl-ALSTGAAABK0V0xqc245.png"
+                mode="aspectFit"
+                @tap.stop="clearEleNo"
+              />
+              <image
+                class="arrow"
+                src="https://fscdn.zto.com/fs21/M00/9D/A8/CgRRhWQO5n2AQI6qAAACZt_HDYE595.png"
+              ></image>
+            </view>
           </view>
         </view>
         <view v-if="sheetType === 'mobile'" class="sheet-form-item">
@@ -53,14 +78,22 @@
             @tap="showSheetPopup"
           >
             <view class="type-title">面单账号</view>
-            <view class="type-value arrow" :class="{ gray: !sheetCheckedByMobile.eleNo }">{{
-              !realMobile
-                ? '请先填写手机号'
-                : sheetCheckedByMobile.eleNo
-                ? `${sheetCheckedByMobile.shopName || ''}-${sheetCheckedByMobile.desc ||
-                    ''}-${sheetCheckedByMobile.eleNo || ''}`
-                : '请选择面单账号'
-            }}</view>
+            <view class="type-value flex-c" :class="{ gray: !sheetCheckedByMobile.eleNo }">
+              <view class="type-value-txt facesheettext">
+                {{
+                  !realMobile
+                    ? '请先填写手机号'
+                    : sheetCheckedByMobile.eleNo
+                    ? `${sheetCheckedByMobile.shopName || ''}-${sheetCheckedByMobile.desc ||
+                        ''}-${sheetCheckedByMobile.eleNo || ''}-${sheetCheckedByMobile.siteName || '123'}`
+                    : '请选择面单账号'
+                }}
+              </view>
+              <image
+                class="arrow"
+                src="https://fscdn.zto.com/fs21/M00/9D/A8/CgRRhWQO5n2AQI6qAAACZt_HDYE595.png"
+              ></image>
+            </view>
           </view>
         </view>
       </view>
@@ -115,8 +148,17 @@
         ></view>
         <view class="paytype-name">{{ platfrom === 'weixin' ? '微信支付' : '支付宝' }}</view>
         <view v-if="platfrom === 'alipay'" class="paytype-hint">0手续费</view>
-        <view class="paytype-icon radio"></view>
+        <view class="paytype-icon select" :class="{ radio: payTyper === 1 }" @click="onChangePayType(1)"></view>
       </view>
+      <view v-if="platfrom === 'weixin' && showWallet">
+        <view class="paytype-box">
+          <view class="paytype-icon wallet"></view>
+          <view class="paytype-name">钱包支付（余额：{{ walletObj.totalMoney }}）</view>
+          <view v-if="reduceMoney" class="paytype-name nomoney">余额不足</view>
+          <view class="paytype-icon select" :class="{ radio: payTyper === 2 }" @click="onChangePayType(2)"></view>
+        </view>
+      </view>
+
       <view class="paytype-more">更多支付方式接入中...</view>
     </view>
     <view class="pay-history" @tap="toBuySheetHistory">充值记录</view>
@@ -201,7 +243,10 @@ import {
   getAlipayWallet,
   createRechargeAppOrder,
   toAppPay,
-  getPropertiesFromApollo
+  getPropertiesFromApollo,
+  getDefaultElectronicAccountRechargeScene,
+  walletRegisterQueryApi,
+  electronicRechargeOrderDetailApi
 } from '../../utils/service'
 // 配置信息
 const app = getApp()
@@ -234,7 +279,13 @@ export default {
       pageSize: 50, // 每页数据量
       notMore: false, // 没有更多数据
       paySwitch: true, // 支付防抖开关
-      shopNotClick: false // 店铺选项不可点击状态
+      shopNotClick: false, // 店铺选项不可点击状态
+      payTyper: 1, // 支付方式 1是微信/支付宝，2是钱包
+      walletObj: {},
+      showWallet: false,
+      from: '',
+      isFirstLoad: true,
+      orderNo: undefined
     }
   },
   computed: {
@@ -244,20 +295,45 @@ export default {
       sheetCheckedByMobile: state => state.buySheet.sheetCheckedByMobile, // 选中的电子面单 - 手机号查询
       payPriceSite: state => state.buySheet.payPriceSite, // 面单单价 - 合作网点查询
       payPriceMobile: state => state.buySheet.payPriceMobile // 面单单价 - 手机号查询
-    })
+    }),
+    reduceMoney() {
+      const totalFee = this.sheetAmount && this.sheetAmount.totalFee ? this.sheetAmount.totalFee : 0
+      const totalMoney = this.walletObj && this.walletObj.totalMoney ? this.walletObj.totalMoney : 0
+      const amount = Number(totalFee)
+      const walletMoney = Number(totalMoney)
+      return walletMoney < amount && this.payTyper === 2
+    }
   },
-  onLoad() {
+  async onLoad(options) {
+    this.from = options.from || 'center'
     app.globalData.zcatTrack('我的-面单充值', '面单充值')
     app.globalData.zcatTrack('电子面单列表页-充值', '充值按钮')
+    // 判断是否登录
+    await this.needLogin()
+
+    if (this.from === 'center') {
+      this.getDefaultHistory()
+    }
+
+    this.walletRegisterQuery()
   },
   async onShow() {
     app.globalData.zcatTrack('面单充值下单页', '下单页')
-    // 判断是否登录
-    await this.needLogin()
+    if (!this.isFirstLoad) {
+      // 判断是否登录
+      await this.needLogin()
+    }
+
     this.getNumList()
+    this.isFirstLoad = false
+    if (this.orderNo) {
+      this.queryDetail()
+    }
+    this.paySwitch = true
   },
   onUnload() {
     this.clearPageData()
+    this.orderNo = undefined
   },
   onShareAppMessage() {},
   methods: {
@@ -268,6 +344,66 @@ export default {
       'SET_PAY_PRICE_SITE',
       'SET_PAY_PRICE_MOBILE'
     ]),
+    async getDefaultHistory() {
+      const res = await getDefaultElectronicAccountRechargeScene({})
+      if (res && res.status && res.result) {
+        const result = res.result
+        const objSite = {
+          siteCode: result.siteCode,
+          siteName: result.siteName
+        }
+        const objEleNo = {
+          shopName: result.shopName,
+          desc: result.desc,
+          eleNo: result.electronicAccount,
+          siteCode: result.siteCode,
+          siteName: result.siteName
+        }
+        const priceObj = {
+          unitPrice: result.unitPrice,
+          maxBuyCount: result.maxBuyCount,
+          minBuyCount: result.minBuyCount
+        }
+        // 储存选中网点
+        this.SET_SITE_CHECKED_ACCOUNT(objSite)
+        // 储存选中面单
+        this.SET_SHEET_CHECKED_ACCOUNT(objEleNo)
+        this.SET_PAY_PRICE_SITE(priceObj)
+      }
+    },
+    onChangePayType(type = 1) {
+      this.payTyper = type
+      this.getAmount()
+    },
+    // 钱包开通查询
+    walletRegisterQuery() {
+      walletRegisterQueryApi({})
+        .then(res => {
+          if (res && res.status) {
+            const result = res.result && Array.isArray(res.result) ? res.result : []
+            if (result.length === 0) {
+              result.push({
+                totalMoney: 0,
+                walletNo: null
+              })
+            }
+            const walletObj = result[0]
+            if (!walletObj.totalMoney) {
+              walletObj.totalMoney = 0
+            }
+            this.walletObj = walletObj
+            this.showWallet = true
+          } else {
+            this.walletObj = {}
+            this.showWallet = false
+            showTip(res.message || '网络异常，请稍后重试', '', 2000)
+          }
+        })
+        .catch(err => {
+          this.walletObj = {}
+          this.showWallet = false
+        })
+    },
     getNumList() {
       getPropertiesFromApollo({
         apolloKey: 'xcxgateway.electronicRechargeQuantityOption'
@@ -375,7 +511,7 @@ export default {
       if (this.numChecked) {
         const sheetChecked = this.getSheetChecked()
         const params = {
-          payType: 2,
+          payType: this.payTyper === 2 ? 11 : 2,
           electronicAccount: sheetChecked.eleNo,
           siteCode: sheetChecked.siteCode,
           quantity: this.numChecked
@@ -401,23 +537,17 @@ export default {
     },
     // 跳转选择合作网点页面
     toQuerySite: debounce(function() {
+      const eleNo = this.sheetCheckedAccount.eleNo || ''
       uni.navigateTo({
-        url: '/pages/buySheet/querySite/querySite'
+        url: `/pages/buySheet/querySite/querySite?eleNo=${eleNo}`
       })
     }, 300),
     // 跳转选择电子面单页面
     toQuerySheet: debounce(function() {
-      if (!this.siteCheckedAccount.siteCode) {
-        uni.showToast({
-          title: '请先选择合作网点',
-          icon: 'none',
-          mask: true
-        })
-      } else {
-        uni.navigateTo({
-          url: `/pages/buySheet/querySheet/querySheet?siteCode=${this.siteCheckedAccount.siteCode}`
-        })
-      }
+      const siteCode = this.siteCheckedAccount.siteCode || ''
+      uni.navigateTo({
+        url: `/pages/buySheet/querySheet/querySheet?siteCode=${siteCode}`
+      })
     }, 300),
     // 手机号权限验证
     async checkPhone() {
@@ -659,6 +789,14 @@ export default {
         })
         return
       }
+      if (this.payTyper === 2 && this.reduceMoney) {
+        uni.showToast({
+          title: '钱包余额不足',
+          icon: 'none',
+          mask: true
+        })
+        return
+      }
       if (!this.agreementChecked) {
         uni.showToast({
           title: '请确认购买协议',
@@ -670,12 +808,45 @@ export default {
       if (this.paySwitch) {
         this.paySwitch = false
         uni.showLoading()
+        if (this.payTyper === 2) {
+          this.onWalletPay()
+          return
+        }
         if (this.platfrom === 'weixin') {
           this.onPayWechat()
         }
         if (this.platfrom === 'alipay') {
           this.onPayAlipay()
         }
+      }
+    },
+    // 钱包 - 充值逻辑
+    async onWalletPay() {
+      const that = this
+      const sheetChecked = this.getSheetChecked()
+      const params = {
+        payType: 11, // 1-支付宝, 2-汇付-微信支付,3-汇付-企业网银支付,4-汇付-个人网银支付,5-汇付-线下银行卡转账,6-汇付-支付宝，7-支付宝-支付宝小程序支付，8-支付宝-支付宝H5支付，9-支付宝-app端支付, 11-小程序-钱包支付
+        shopName: sheetChecked.shopName, // 商户名称
+        siteCode: sheetChecked.siteCode, // 网点code
+        companyId: sheetChecked.eleNo, // 面单账号
+        transFeePayerType: 1, // 服务费承担方
+        totalFee: this.sheetAmount.totalFee, // 总费用
+        serviceAmount: this.sheetAmount.serviceFee, // 服务费
+        payFee: this.sheetAmount.payFee, // 面单费
+        price: this.sheetAmount.price, // 单价
+        qunantity: this.sheetAmount.qunantity // 充值数量
+      }
+      const orderRes = await createRechargeAppOrder(params)
+      if (orderRes.status && orderRes.result) {
+        this.orderNo = orderRes.result.orderNo
+        uni.navigateTo({
+          url: `/pagesActivity/openCasher/openCasher?tradeNo=${orderRes.result.tradeNo}`
+        })
+        uni.hideLoading()
+      } else {
+        uni.hideLoading()
+        showTip(orderRes.message, '', 2000)
+        that.paySwitch = true
       }
     },
     // 微信 - 充值API调用
@@ -918,6 +1089,16 @@ export default {
       }
       return payPrice
     },
+    clearSite() {
+      this.SET_SITE_CHECKED_ACCOUNT({})
+      this.SET_PAY_PRICE_SITE({})
+      this.clearNumAndPrice()
+    },
+    clearEleNo() {
+      this.SET_SHEET_CHECKED_ACCOUNT({})
+      this.SET_PAY_PRICE_SITE({})
+      this.clearNumAndPrice()
+    },
     // 销毁页面时，清空数据
     clearPageData() {
       this.SET_SITE_CHECKED_ACCOUNT({})
@@ -925,11 +1106,41 @@ export default {
       this.SET_SHEET_CHECKED_BY_MOBILE({})
       this.SET_PAY_PRICE_SITE({})
       this.SET_PAY_PRICE_MOBILE({})
+      this.clearNumAndPrice()
     },
     // 销毁手机号查单数据
     clearMobileChecked() {
       this.SET_SHEET_CHECKED_BY_MOBILE({})
       this.SET_PAY_PRICE_MOBILE({})
+    },
+    // 查询支付是否成功
+    queryDetail() {
+      electronicRechargeOrderDetailApi({
+        orderNo: this.orderNo
+      }).then(res => {
+        const { status, result } = res
+        /**
+         *1、支付成功：status为2、3、4、5：待充号、已充号、退款中、已退款
+         *2、支付失败：status为6：已取消
+         *3、超时未完成支付：status为7：已关闭
+         */
+        if (status) {
+          if ([2, 3, 4, 5].includes(result.status)) {
+            // 支付成功后清空页面数据
+            this.clearPageData()
+            setTimeout(() => {
+              showTip('支付成功', '', 2000)
+            }, 1000)
+            this.toBuySheetHistory()
+          }
+        } else {
+          setTimeout(() => {
+            showTip('支付失败，请重试', '', 2000)
+          }, 1000)
+          this.toBuySheetHistory()
+        }
+        this.orderNo = undefined
+      })
     }
   }
 }

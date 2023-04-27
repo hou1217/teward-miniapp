@@ -4,7 +4,7 @@ const { zcat } = require('./zcat.uni.min.js')
 
 const CONTENT_TYPE = 'application/x-www-form-urlencoded; charset=UTF-8'
 
-export const ENV = 'pro'
+export const ENV = 'test'
 
 export const baseUrl = {
   dev: 'https://kdgjxcx.gw-dev.ztosys.com',
@@ -2204,4 +2204,23 @@ export const toAppPay = params => {
 // 查询电子面单充值详情 - 微信、支付宝
 export const electronicRechargeOrderDetailApi = params => {
   return invokeAuthenticate(`${baseUrl}/electronicRecharge/orderDetail`, { data: params }, '1')
+}
+
+// 获取默认电子面单-充值场景
+export const getDefaultElectronicAccountRechargeScene = params => {
+  return invokeAuthenticate(`${baseUrl}/getDefaultElectronicAccountRechargeScene`, { data: params }, '1')
+}
+
+// 查询用户已充值过的面单和已绑定面单对应的所有网点，查询面单下全网网点
+export const querySiteRechargedScene = params => {
+  return invokeAuthenticate(`${baseUrl}/querySiteRechargedScene`, { data: params }, '1')
+}
+
+// 分页查询用户电子面单账号-充值场景
+export const querySheetRechargeScene = params => {
+  return invokeAuthenticate(`${baseUrl}/querySheetRechargeScene`, { data: params }, '1')
+}
+// 钱包支付-收银台地址
+export const toABAPayApi = params => {
+  return invokeAuthenticate(`${baseUrl}/toABAPay`, { data: params }, '1')
 }

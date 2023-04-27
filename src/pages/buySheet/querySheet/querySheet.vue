@@ -8,7 +8,8 @@
           type="text"
           class="query-input"
           placeholder="请输入要充值的店铺名称或面单账号"
-          @blur="seachSheet('start')"
+          @input="seachSheetChange"
+          @confirm="handleSearch"
         />
       </view>
     </view>
@@ -16,19 +17,19 @@
       :scroll-y="true"
       :scroll-top="scrollTop"
       class="query-result"
-      @scrolltolower="searchSheetNext"
       @scroll="scroll"
+      @scrolltolower="searchSheetNext"
     >
       <view v-if="Number(sheetList.length)" class="result-list">
         <view v-for="(item, index) in sheetList" :key="index" class="result-item" @tap="checkSheet(item)">{{
           `${item.shopName || ''}-${item.desc || ''}-${item.eleNo || ''}`
         }}</view>
-        <view v-if="notMore && !firstLoad" class="not-more">{{
-          sheetList.length ? '没有更多数据了' : '暂无匹配的面单账号'
+        <view v-if="notMore" class="not-more">{{
+          sheetList.length ? '搜索要充值的店铺/面单账号' : '暂无匹配的面单账号'
         }}</view>
       </view>
       <view v-else class="result-list">
-        <zto-list-empty :bgColor="'#f3f3f3'" emptyText="暂无匹配的面单账号"></zto-list-empty>
+        <zto-list-empty :bgColor="'#f3f3f3'" emptyText="暂未查询到数据"></zto-list-empty>
       </view>
     </scroll-view>
     <!-- 手机号验证 -->
@@ -59,16 +60,20 @@
 </template>
 
 <script>
-import { mapMutations } from 'vuex'
+import { mapState, mapMutations } from 'vuex'
 import { debounce } from '../../../utils/util'
 import mobileVerification from '../components/mobileVerification'
 import hintDialog from '../components/hintDialog'
 import priceHint from '../mixins/priceHint.js'
+import { filterSpace } from '@/utils/regExps'
 import {
   queryCurrentUserBindedSheet,
   querySheetByAccountOrShopName,
+  querySiteRechargedScene,
   electronicAccountAuth,
-  getPayPrice
+  getPayPrice,
+  querySheetRechargeScene,
+  querySitesByName
 } from '../../../utils/service'
 
 export default {
@@ -88,34 +93,62 @@ export default {
       pageSize: 50, // 每页数据量
       notMore: false, // 没有更多数据
       firstLoad: true, // 页面首次加载（首次加载不展示 - 没有更多数据）
-      checkSheetSwitch: true // 面单选择防抖开关
+      checkSheetSwitch: true, // 面单选择防抖开关
+      timeId: null
     }
+  },
+  computed: {
+    ...mapState({
+      siteCheckedAccount: state => state.buySheet.siteCheckedAccount, // 选中的合作网点
+      sheetCheckedAccount: state => state.buySheet.sheetCheckedAccount // 选中的合作网点
+    })
   },
   onLoad(options) {
     this.siteCode = options.siteCode || ''
-    this.getUserBindList('start')
+    this.getUserBindList()
+  },
+  beforeDestroy() {
+    clearTimeout(this.timeId)
   },
   methods: {
-    ...mapMutations(['SET_SHEET_CHECKED_ACCOUNT', 'SET_PAY_PRICE_SITE']),
+    ...mapMutations(['SET_SITE_CHECKED_ACCOUNT', 'SET_SHEET_CHECKED_ACCOUNT', 'SET_PAY_PRICE_SITE']),
     checkSheet: debounce(async function(item) {
-      if (this.checkSheetSwitch) {
-        this.checkSheetSwitch = false
-        const params = {
-          mobile: item.mobilePhone,
-          siteCode: item.siteCode,
-          sheetAccount: item.eleNo
-        }
-        uni.showLoading()
-        // 电子面单权限认证
-        const res = await electronicAccountAuth(params)
-        if (!res.status) {
-          uni.hideLoading()
-          this.sheetItem = item
-          this.$refs.mobilePopup.open()
-          this.checkSheetSwitch = true
+      const that = this
+      // console.log('----checkSheet-item:', item)
+      if (that.checkSheetSwitch) {
+        that.checkSheetSwitch = false
+        if (that.siteCheckedAccount.siteCode) {
+          const params = {
+            mobile: item.mobilePhone,
+            siteCode: item.siteCode,
+            sheetAccount: item.eleNo
+          }
+          uni.showLoading()
+          // 电子面单权限认证
+          const res = await electronicAccountAuth(params)
+          if (!res.status) {
+            uni.hideLoading()
+            that.sheetItem = item
+            that.$refs.mobilePopup.open()
+            that.checkSheetSwitch = true
+          } else if (res.status && item.siteCode && item.eleNo) {
+            // 触发获取报价
+            that.getPrice(item)
+          } else {
+            that.setEleNo(item)
+          }
         } else {
-          // 触发获取报价
-          this.getPrice(item)
+          const siteObj = await that.querySiteCount(item)
+          // console.log('----siteObj:', siteObj)
+          if (siteObj) {
+            that.SET_SITE_CHECKED_ACCOUNT(siteObj)
+            setTimeout(() => {
+              that.checkSheetSwitch = true
+              that.checkSheet(item)
+            }, 20)
+          } else {
+            that.setEleNo(item)
+          }
         }
       }
     }, 200),
@@ -138,6 +171,7 @@ export default {
           this.checkSheetSwitch = true
           uni.navigateBack()
         }
+        this.checkSheetSwitch = true
         uni.hideLoading()
       } else {
         // 处理错误code弹窗（方法在mixins:priceHint）
@@ -146,43 +180,92 @@ export default {
         this.checkSheetSwitch = true
       }
     },
+    querySiteCount(item) {
+      return new Promise((resolve, reject) => {
+        const params = {
+          sheetAccount: item.eleNo,
+          pageIndex: 1,
+          pageSize: 2
+        }
+        querySiteRechargedScene(params)
+          .then(res => {
+            if (res && res.status && res.list && Array.isArray(res.list) && res.list.length === 1) {
+              resolve(JSON.parse(JSON.stringify(res.list[0])))
+            }
+            resolve(false)
+          })
+          .catch(err => {
+            resolve(false)
+          })
+      })
+    },
+    setEleNo(item) {
+      uni.hideLoading()
+      const pages = getCurrentPages()
+      const prevPage = pages[pages.length - 2]
+      this.SET_SITE_CHECKED_ACCOUNT({})
+      this.SET_SHEET_CHECKED_ACCOUNT(item)
+      this.SET_PAY_PRICE_SITE({})
+      prevPage.$vm.clearNumAndPrice()
+      this.checkSheetSwitch = true
+      uni.navigateBack()
+    },
     // 获取用户已绑定电子面单
-    async getUserBindList(type) {
+    async getUserBindList() {
       const params = {
         siteCode: this.siteCode,
-        pageIndex: this.pageIndex,
-        pageSize: this.pageSize
+        pageIndex: 1,
+        pageSize: 50
       }
-      const res = await queryCurrentUserBindedSheet(params)
+      const res = await querySheetRechargeScene(params)
       if (res.status) {
         if (res.list && res.list.length) {
-          if (type === 'add') {
-            const that = this
-            that.sheetList = that.sheetList.concat(res.list)
-          } else {
-            this.sheetList = res.list
-          }
-          this.pageTotal = Math.ceil(res.total / this.pageSize)
-          if (this.pageIndex === this.pageTotal) {
-            this.notMore = true
-          }
+          this.sheetList = res.list
+          this.notMore = true
         } else {
-          if (type === 'add') {
-            const that = this
-            that.sheetList = that.sheetList.concat([])
-          } else {
-            this.sheetList = []
-          }
+          this.sheetList = []
           this.pageTotal = 0
           this.notMore = true
         }
       }
     },
+    seachSheetChange(e) {
+      console.log('-----handlerValue:', e)
+      const value = e.target.value
+      this.handlerValue(value)
+    },
+    handlerValue(value) {
+      const that = this
+      let isEmpty = false
+      if (value && (value[0] === ' ' || value[value.length - 1] === ' ')) {
+        isEmpty = true
+      }
+      this.$nextTick(() => {
+        // 表情空格过滤
+        this.keyword = filterSpace(value)
+        clearTimeout(that.timeId)
+        if (isEmpty) {
+          return
+        }
+        that.timeId = setTimeout(() => {
+          if (that.keyword && that.keyword.length > 0) {
+            that.seachSheet('start')
+          } else {
+            that.sheetList = []
+            that.clearData()
+            that.getUserBindList()
+          }
+        }, 10)
+      })
+    },
+    handleSearch() {
+      this.handlerValue(this.keyword)
+    },
     // 通过网点查面单
     async seachSheet(type) {
-      if (!this.keyword || !this.siteCode) {
-        return
-      }
+      // if (!this.keyword || !this.siteCode) {
+      //   return
+      // }
       if (type === 'start') {
         this.clearData()
       }
@@ -235,9 +318,7 @@ export default {
         this.pageIndex += 1
         if (this.pageIndex <= this.pageTotal) {
           if (this.dataType === 'query') {
-            this.seachSite('add')
-          } else {
-            this.getUserBindList('add')
+            this.seachSheet('add')
           }
         }
       }
