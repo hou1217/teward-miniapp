@@ -263,7 +263,7 @@ export const invokeAuthenticate = (url, params, version) => {
     } else {
       params.header['X-Ca-Version'] = version
     }
-    if (url === `${baseUrl}/bindEorderAccount` || url === `${baseUrl}/loginWithAlipay` || url === `${baseUrl}/electronicRecharge/getAlipayWallet` || url === `${baseUrl}/createRechargeAppOrder` || url === `${baseUrl}/electronicRecharge/pageRechargeRecord`) {
+    if (url === `${baseUrl}/bindEorderAccount` || url === `${baseUrl}/loginWithAlipay` || url === `${baseUrl}/electronicRecharge/getAlipayWallet` || url === `${baseUrl}/createRechargeOrder` || url === `${baseUrl}/electronicRecharge/pageRechargeRecord`) {
       params.header['content-type'] = 'application/json;charset=UTF-8'
     }
   // #ifdef MP-WEIXIN
@@ -2195,11 +2195,11 @@ export const createAppOrAliPayOrder = params => {
 }
 // 下单并创建交易单 - 移动端通用
 export const createRechargeAppOrder = params => {
-  return invokeAuthenticate(`${baseUrl}/createRechargeAppOrder`, { data: params }, '1')
+  return invokeAuthenticate(`${baseUrl}/createRechargeOrder`, { data: params }, '1')
 }
 // 根据单号获取支付信息
 export const toAppPay = params => {
-  return invokeAuthenticate(`${baseUrl}/toAppPay`, { data: params }, '1')
+  return invokeAuthenticate(`${baseUrl}/electronicRecharge/toPay`, { data: params }, '1')
 }
 // 查询电子面单充值详情 - 微信、支付宝
 export const electronicRechargeOrderDetailApi = params => {
@@ -2219,8 +2219,4 @@ export const querySiteRechargedScene = params => {
 // 分页查询用户电子面单账号-充值场景
 export const querySheetRechargeScene = params => {
   return invokeAuthenticate(`${baseUrl}/querySheetRechargeScene`, { data: params }, '1')
-}
-// 钱包支付-收银台地址
-export const toABAPayApi = params => {
-  return invokeAuthenticate(`${baseUrl}/toABAPay`, { data: params }, '1')
 }

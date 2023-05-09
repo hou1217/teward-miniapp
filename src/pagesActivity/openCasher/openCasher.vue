@@ -4,7 +4,7 @@
   </view>
 </template>
 <script>
-import { toABAPayApi } from '../../utils/service'
+import { toAppPay } from '../../utils/service'
 
 export default {
   name: 'casher',
@@ -23,9 +23,9 @@ export default {
     async getLoadUrl() {
       const tradeNo = this.tradeNo
       const payType = 11
-      const { status, result, message } = await toABAPayApi({ tradeNo, payType })
+      const { status, result, message } = await toAppPay({ orderNo: tradeNo, payType })
       if (status) {
-        this.loadUrl = result
+        this.loadUrl = result.nonceStr
       } else {
         uni.showToast({
           title: message,

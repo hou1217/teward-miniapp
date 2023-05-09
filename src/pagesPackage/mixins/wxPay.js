@@ -16,7 +16,7 @@ export const wxPay = {
       })
 
       return new Promise((resolve, reject) => {
-        toAppPay({ payType: 2, tradeNo })
+        toAppPay({ payType: 2, orderNo: tradeNo })
           .then(async payRes => {
             if (payRes.status) {
               const paydes = await that.goPay(payRes)
