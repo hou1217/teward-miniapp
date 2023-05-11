@@ -620,7 +620,12 @@ export const deleteElectronicInfo = params => {
 
 export const deleteElectronicInfoNew = params => {
   return invokeAuthenticate(`${baseUrl}/delElectronic`, { data: params }, '1')
-} // 运单跟踪接口
+} 
+ // 删除电子面单
+export const unbindElectronicAccount = params => {
+  return invokeAuthenticate(`${baseUrl}/unbindElectronicAccount`, { data: params }, '1')
+}
+// 运单跟踪接口
 
 export const orderBillCodeTrack = params => {
   return invokeAuthenticate(`${baseUrl}/orderBillCodeTrack`, { data: params }, '3')
