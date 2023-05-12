@@ -263,7 +263,7 @@ export default {
       platfrom: getPlatform(),
       item: null, // 用于做手机号验证
       phone: '', // 输入的手机号
-      loginStauts: true, // 是否登录
+      loginStauts: false, // 是否登录
       sheetType: 'account', // 充值方式
       realMobile: '', // 已认证的手机号
       agreementChecked: false, // 协议状态
@@ -304,32 +304,26 @@ export default {
       return walletMoney < amount && this.payTyper === 2
     }
   },
-  async onLoad(options) {
+  onLoad(options) {
     this.from = options.from || 'center'
     app.globalData.zcatTrack('我的-面单充值', '面单充值')
     app.globalData.zcatTrack('电子面单列表页-充值', '充值按钮')
-    // 判断是否登录
-    await this.needLogin()
-
-    if (this.from === 'center') {
-      this.getDefaultHistory()
-    }
-
-    this.walletRegisterQuery()
   },
   async onShow() {
     app.globalData.zcatTrack('面单充值下单页', '下单页')
-    if (!this.isFirstLoad) {
-      // 判断是否登录
-      await this.needLogin()
+    // 判断是否登录
+    await this.needLogin()
+    if (this.loginStauts) {
+      if (this.from === 'center') {
+        this.getDefaultHistory()
+      }
+      this.walletRegisterQuery()
+      this.getNumList()
+      if (this.orderNo) {
+        this.queryDetail()
+      }
+      this.paySwitch = true
     }
-
-    this.getNumList()
-    this.isFirstLoad = false
-    if (this.orderNo) {
-      this.queryDetail()
-    }
-    this.paySwitch = true
   },
   onUnload() {
     this.clearPageData()
