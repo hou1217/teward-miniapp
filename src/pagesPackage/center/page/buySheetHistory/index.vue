@@ -601,7 +601,7 @@ export default {
     },
     // 立即支付
     async pay(e) {
-      if (!(e && e.tradeNo)) return
+      if (!(e && e.orderNo)) return
       if (this.isPaying) return
       this.isPaying = true
       // 钱包支付
@@ -610,13 +610,13 @@ export default {
         if ([10, 11, 12].includes(e.payType)) {
           this.orderNo = e.orderNo
           uni.navigateTo({
-            url: `/pagesActivity/openCasher/openCasher?tradeNo=${e.tradeNo}`
+            url: `/pagesActivity/openCasher/openCasher?tradeNo=${e.orderNo}`
           })
           this.isPaying = false
           return
         }
         // 微信端
-        const result = await this.onCharge(e.tradeNo)
+        const result = await this.onCharge(e.orderNo)
         if (result.flag) {
           this.handleSearch()
         } else {
@@ -627,7 +627,7 @@ export default {
         // 支付宝
         try {
           await this.onPayAlipay()
-          const result = await this.onCharge(e.tradeNo)
+          const result = await this.onCharge(e.orderNo)
           if (result.flag) {
             this.handleSearch()
           } else {
