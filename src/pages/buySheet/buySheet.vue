@@ -308,13 +308,17 @@ export default {
     this.from = options.from || 'center'
     app.globalData.zcatTrack('我的-面单充值', '面单充值')
     app.globalData.zcatTrack('电子面单列表页-充值', '充值按钮')
+    // console.log('---111')
   },
   async onShow() {
     app.globalData.zcatTrack('面单充值下单页', '下单页')
     // 判断是否登录
     await this.needLogin()
+    // console.log('---222')
     if (this.loginStauts) {
-      if (this.from === 'center') {
+      // console.log('---33')
+      if (this.from === 'center' && this.isFirstLoad) {
+        // console.log('---44')
         this.getDefaultHistory()
       }
       this.walletRegisterQuery()
@@ -323,6 +327,10 @@ export default {
         this.queryDetail()
       }
       this.paySwitch = true
+
+      setTimeout(() => {
+        this.isFirstLoad = false
+      }, 1000)
     }
   },
   onUnload() {
