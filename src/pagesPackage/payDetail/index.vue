@@ -182,22 +182,22 @@ export default {
       }
     },
     async pay() {
-      const { tradeNo, payType } = this.orderDetail
-      if (!tradeNo) return
+      const { orderNo, payType } = this.orderDetail
+      if (!orderNo) return
       if (this.isPaying) return
       this.isPaying = true
       if (this.platform === 'weixin') {
         // 钱包支付-跳转收银台
         if ([10, 11, 12].includes(payType)) {
           uni.navigateTo({
-            url: `/pagesActivity/openCasher/openCasher?tradeNo=${tradeNo}`
+            url: `/pagesActivity/openCasher/openCasher?tradeNo=${orderNo}`
           })
           this.orderNoCall = this.orderNo
           this.isPaying = false
           return
         }
         // 微信端
-        const result = await this.onCharge(tradeNo)
+        const result = await this.onCharge(orderNo)
         if (result.flag) {
           this.detail()
         } else {
@@ -208,7 +208,7 @@ export default {
         // 支付宝
         try {
           await this.onPayAlipay()
-          const result = await this.onCharge(tradeNo)
+          const result = await this.onCharge(orderNo)
           if (result.flag) {
             this.detail()
           } else {
