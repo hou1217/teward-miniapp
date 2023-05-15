@@ -819,22 +819,22 @@ export default {
       const that = this
       const sheetChecked = this.getSheetChecked()
       const params = {
-        payType: 11, // 1-支付宝, 2-汇付-微信支付,3-汇付-企业网银支付,4-汇付-个人网银支付,5-汇付-线下银行卡转账,6-汇付-支付宝，7-支付宝-支付宝小程序支付，8-支付宝-支付宝H5支付，9-支付宝-app端支付, 11-小程序-钱包支付
-        shopName: sheetChecked.shopName, // 商户名称
+        // payType: 11, // 1-支付宝, 2-汇付-微信支付,3-汇付-企业网银支付,4-汇付-个人网银支付,5-汇付-线下银行卡转账,6-汇付-支付宝，7-支付宝-支付宝小程序支付，8-支付宝-支付宝H5支付，9-支付宝-app端支付, 11-小程序-钱包支付
+        // shopName: sheetChecked.shopName, // 商户名称
+        // transFeePayerType: 1, // 服务费承担方
+        // totalFee: this.sheetAmount.totalFee, // 总费用
+        // serviceAmount: this.sheetAmount.serviceFee, // 服务费
+        // payFee: this.sheetAmount.payFee, // 面单费
         siteCode: sheetChecked.siteCode, // 网点code
-        companyId: sheetChecked.eleNo, // 面单账号
-        transFeePayerType: 1, // 服务费承担方
-        totalFee: this.sheetAmount.totalFee, // 总费用
-        serviceAmount: this.sheetAmount.serviceFee, // 服务费
-        payFee: this.sheetAmount.payFee, // 面单费
+        electronicAccount: sheetChecked.eleNo, // 面单账号
         price: this.sheetAmount.price, // 单价
         qunantity: this.sheetAmount.qunantity // 充值数量
       }
       const orderRes = await createRechargeAppOrder(params)
       if (orderRes.status && orderRes.result) {
-        this.orderNo = orderRes.result.orderNo
+        this.orderNo = orderRes.result
         uni.navigateTo({
-          url: `/pagesActivity/openCasher/openCasher?tradeNo=${orderRes.result.tradeNo}`
+          url: `/pagesActivity/openCasher/openCasher?tradeNo=${orderRes.result}`
         })
         uni.hideLoading()
       } else {
@@ -848,20 +848,20 @@ export default {
       const that = this
       const sheetChecked = this.getSheetChecked()
       const params = {
-        payType: 2, // 1-支付宝, 2-汇付-微信支付,3-汇付-企业网银支付,4-汇付-个人网银支付,5-汇付-线下银行卡转账,6-汇付-支付宝，7-支付宝-支付宝小程序支付，8-支付宝-支付宝H5支付，9-支付宝-app端支付
-        shopName: sheetChecked.shopName, // 商户名称
+        // payType: 2, // 1-支付宝, 2-汇付-微信支付,3-汇付-企业网银支付,4-汇付-个人网银支付,5-汇付-线下银行卡转账,6-汇付-支付宝，7-支付宝-支付宝小程序支付，8-支付宝-支付宝H5支付，9-支付宝-app端支付
+        // shopName: sheetChecked.shopName, // 商户名称
+        // transFeePayerType: 1, // 服务费承担方
+        // totalFee: this.sheetAmount.totalFee, // 总费用
+        // serviceAmount: this.sheetAmount.serviceFee, // 服务费
+        // payFee: this.sheetAmount.payFee, // 面单费
         siteCode: sheetChecked.siteCode, // 网点code
-        companyId: sheetChecked.eleNo, // 面单账号
-        transFeePayerType: 1, // 服务费承担方
-        totalFee: this.sheetAmount.totalFee, // 总费用
-        serviceAmount: this.sheetAmount.serviceFee, // 服务费
-        payFee: this.sheetAmount.payFee, // 面单费
+        electronicAccount: sheetChecked.eleNo, // 面单账号
         price: this.sheetAmount.price, // 单价
         qunantity: this.sheetAmount.qunantity // 充值数量
       }
       const orderRes = await createRechargeAppOrder(params)
-      if (orderRes.status && orderRes.result && orderRes.result.tradeNo) {
-        const payRes = await toAppPay({ tradeNo: orderRes.result.tradeNo, payType: 2 })
+      if (orderRes.status && orderRes.result) {
+        const payRes = await toAppPay({ orderNo: orderRes.result, payType: 2 })
         if (payRes.status && payRes.result) {
           uni.requestPayment({
             provider: 'wxpay',
@@ -936,20 +936,20 @@ export default {
       const that = this
       const sheetChecked = this.getSheetChecked()
       const params = {
-        payType: 7, // 1-支付宝, 2-汇付-微信支付,3-汇付-企业网银支付,4-汇付-个人网银支付,5-汇付-线下银行卡转账,6-汇付-支付宝，7-支付宝-支付宝小程序支付，8-支付宝-支付宝H5支付，9-支付宝-app端支付
-        shopName: sheetChecked.shopName, // 商户名称
+        // payType: 7, // 1-支付宝, 2-汇付-微信支付,3-汇付-企业网银支付,4-汇付-个人网银支付,5-汇付-线下银行卡转账,6-汇付-支付宝，7-支付宝-支付宝小程序支付，8-支付宝-支付宝H5支付，9-支付宝-app端支付
+        // shopName: sheetChecked.shopName, // 商户名称
+        // transFeePayerType: this.sheetAmount.transFeePayerType, // 服务费承担方
+        // totalFee: this.sheetAmount.totalFee, // 总费用
+        // serviceAmount: this.sheetAmount.serviceFee, // 服务费
+        // payFee: this.sheetAmount.payFee, // 面单费
         siteCode: sheetChecked.siteCode, // 网点code
-        companyId: sheetChecked.eleNo, // 面单账号
-        transFeePayerType: this.sheetAmount.transFeePayerType, // 服务费承担方
-        totalFee: this.sheetAmount.totalFee, // 总费用
-        serviceAmount: this.sheetAmount.serviceFee, // 服务费
-        payFee: this.sheetAmount.payFee, // 面单费
+        electronicAccount: sheetChecked.eleNo, // 面单账号
         price: this.sheetAmount.price.toString(), // 单价
         qunantity: this.sheetAmount.qunantity // 充值数量
       }
       const orderRes = await createRechargeAppOrder(params)
-      if (orderRes.status && orderRes.result && orderRes.result.tradeNo) {
-        const payRes = await toAppPay({ tradeNo: orderRes.result.tradeNo, payType: 7 })
+      if (orderRes.status && orderRes.result) {
+        const payRes = await toAppPay({ orderNo: orderRes.result, payType: 7 })
         if (payRes.status && payRes.result) {
           // #ifdef MP-ALIPAY
           my.tradePay({
