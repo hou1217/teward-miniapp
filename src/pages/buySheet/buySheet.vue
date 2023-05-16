@@ -314,7 +314,7 @@ export default {
     // 判断是否登录
     await this.needLogin()
     if (this.loginStauts) {
-      if (this.from === 'center') {
+      if (this.from === 'center' && this.isFirstLoad) {
         this.getDefaultHistory()
       }
       this.walletRegisterQuery()
@@ -323,6 +323,8 @@ export default {
         this.queryDetail()
       }
       this.paySwitch = true
+
+      this.isFirstLoad = false
     }
   },
   onUnload() {
