@@ -946,7 +946,12 @@ export const editOrder = params => {
 
 export const parseAddressByImage = params => {
   return invokeAuthenticate(`${baseUrl}/parseAddressByImage`, { data: params })
-} // -------------------------------------------------- 新建订单模块 end ---------------------------------------------------
+} 
+// 图片智能解析new
+export const parseAddressByImageNew = params => {
+  return invokeAuthenticate(`${baseUrl}/parseAddressByImageNew`, { data: params },'1')
+} 
+// -------------------------------------------------- 新建订单模块 end ---------------------------------------------------
 // --------------------------------------------------- 登录模块 start ---------------------------------------------------
 // 获取微信用户信息
 
