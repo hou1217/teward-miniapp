@@ -223,20 +223,8 @@ export default {
           this.loginWithAlipay(e)
         } else {
           uni.hideLoading()
-          uni.showModal({
-            title: '温馨提示',
-            content: '成功授权手机号信息，还需再次授权用户信息',
-            confirmText: '确认',
-            cancelColor: '#333333',
-            confirmColor: '#0659EE',
-            success(res) {
-              uni.hideLoading()
-              if (res.confirm) {
-                login().then(() => {
-                  that.loginWithAlipay(e)
-                })
-              }
-            }
+          login().then(() => {
+            that.loginWithAlipay(e)
           })
         }
       } else {
