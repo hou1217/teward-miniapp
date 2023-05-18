@@ -210,38 +210,33 @@ export default {
     },
 
     // 支付宝手机号登录
-    async getAlipayPhoneNumber(e) {
+    getAlipayPhoneNumber(e) {
       console.log(e, '支付宝手机号授权信息')
+      const that = this
       uni.showLoading({
         title: '处理中...',
         mask: true
       })
       if (e.detail.errMsg === 'getPhoneNumber:ok') {
         const userDto = dto.getUserDto
-        console.log(userDto, 'code换取的信息')
-        const params = {
-          loginType: '31',
-          aliPayLoginReq: {
-            encrytedData: e.detail.encryptedData,
-            sign: e.detail.sign,
-            codeKey: userDto.alipayUserInfo.codeKey
-          }
-        }
-        const res = await loginWithAlipay(params)
-        console.log(res, '支付宝登录信息')
-        if (res.status) {
-          console.log('登录成功')
-          login().then(() => {
-            uni.hideLoading()
-            uni.navigateBack({
-              delta: 1
-            })
-          })
+        if (userDto?.alipayUserInfo?.codeKey) {
+          this.loginWithAlipay(e)
         } else {
-          uni.showToast({
-            title: res.message,
-            mask: true,
-            icon: 'none'
+          uni.hideLoading()
+          uni.showModal({
+            title: '温馨提示',
+            content: '成功授权手机号信息，还需再次授权用户信息',
+            confirmText: '确认',
+            cancelColor: '#333333',
+            confirmColor: '#0659EE',
+            success(res) {
+              uni.hideLoading()
+              if (res.confirm) {
+                login().then(() => {
+                  that.loginWithAlipay(e)
+                })
+              }
+            }
           })
         }
       } else {
@@ -249,6 +244,35 @@ export default {
       }
     },
 
+    async loginWithAlipay(e) {
+      const userDto = dto.getUserDto
+      console.log(userDto, 'code换取的信息')
+      const params = {
+        loginType: '31',
+        aliPayLoginReq: {
+          encrytedData: e.detail.encryptedData,
+          sign: e.detail.sign,
+          codeKey: userDto.alipayUserInfo.codeKey
+        }
+      }
+      const res = await loginWithAlipay(params)
+      console.log(res, '支付宝登录信息')
+      if (res.status) {
+        console.log('登录成功')
+        login().then(() => {
+          uni.hideLoading()
+          uni.navigateBack({
+            delta: 1
+          })
+        })
+      } else {
+        uni.showToast({
+          title: res.message,
+          mask: true,
+          icon: 'none'
+        })
+      }
+    },
     back() {
       uni.navigateBack({
         delta: -1,

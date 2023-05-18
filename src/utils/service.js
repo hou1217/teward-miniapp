@@ -4,7 +4,7 @@ const { zcat } = require('./zcat.uni.min.js')
 
 const CONTENT_TYPE = 'application/x-www-form-urlencoded; charset=UTF-8'
 
-export const ENV = 'pro'
+export const ENV = 'test'
 
 export const baseUrl = {
   dev: 'https://kdgjxcx.gw-dev.ztosys.com',
@@ -946,7 +946,12 @@ export const editOrder = params => {
 
 export const parseAddressByImage = params => {
   return invokeAuthenticate(`${baseUrl}/parseAddressByImage`, { data: params })
-} // -------------------------------------------------- 新建订单模块 end ---------------------------------------------------
+} 
+// 图片智能解析new
+export const parseAddressByImageNew = params => {
+  return invokeAuthenticate(`${baseUrl}/parseAddressByImageNew`, { data: params },'1')
+} 
+// -------------------------------------------------- 新建订单模块 end ---------------------------------------------------
 // --------------------------------------------------- 登录模块 start ---------------------------------------------------
 // 获取微信用户信息
 
