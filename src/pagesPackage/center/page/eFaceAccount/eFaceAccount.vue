@@ -374,7 +374,7 @@ import {
   getStaffInfoByCode,
   getCustomerUserInfo,
   deleteElectronicInfo,
-  deleteElectronicInfoNew,
+  unbindElectronicAccount,
   wxGetUserInfo,
   miniappLogin,
   login,
@@ -617,9 +617,10 @@ export default {
                 that.getProtocolSatffElectronicInfo()
               })
             } else if (app.globalData.store.getters.grayMap && app.globalData.store.getters.grayMap.miniElectronic) {
-              deleteElectronicInfoNew({
-                sheetAccount: item.electronicAccount,
-                expressCode: item.expressCode
+              unbindElectronicAccount({
+                // sheetAccount: item.electronicAccount,
+                // expressCode: item.expressCode
+                electronicId: item.electronicId
               }).then(res => {
                 if (res.status) {
                   uni.showToast({
