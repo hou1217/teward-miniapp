@@ -225,7 +225,7 @@ export default {
           uni.hideLoading()
           uni.showModal({
             title: '温馨提示',
-            content: '授权失败，请重试',
+            content: '成功授权手机号信息，还需再次授权用户信息',
             confirmText: '确认',
             cancelColor: '#333333',
             confirmColor: '#0659EE',
