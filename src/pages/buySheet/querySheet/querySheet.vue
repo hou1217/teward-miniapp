@@ -128,9 +128,25 @@ export default {
           const res = await electronicAccountAuth(params)
           if (!res.status) {
             uni.hideLoading()
-            that.sheetItem = item
-            that.$refs.mobilePopup.open()
-            that.checkSheetSwitch = true
+            if (item.mobilePhone) {
+              that.sheetItem = item
+              that.$refs.mobilePopup.open()
+              that.checkSheetSwitch = true
+            } else {
+              uni.showModal({
+                title:
+                  '为保障您的信息安全，此处需要进行短信验证，请联系网点在【客户管理系统-客户面单管理】中补充联系人方式，以便验证',
+                confirmColor: '#0659EE',
+                confirmText: '我知道了',
+                showCancel: false,
+                success(res) {
+                  if (res.confirm) {
+                    console.log('点击了知道了')
+                    that.checkSheetSwitch = true
+                  }
+                }
+              })
+            }
           } else if (res.status && item.siteCode && item.eleNo) {
             // 触发获取报价
             that.getPrice(item)
