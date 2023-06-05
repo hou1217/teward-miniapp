@@ -968,6 +968,15 @@
             "enablePullDownRefresh": false,
             "navigationBarTitleText": ""
           }
+        },
+        {
+          "path": "wechatList/wechatList",
+          "style": {
+            "navigationBarBackgroundColor": "#fff",
+            "navigationBarTextStyle": "black",
+            "enablePullDownRefresh": false,
+            "navigationBarTitleText": "申请群聊"
+          }
         }
       ]
     },

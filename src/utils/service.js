@@ -263,7 +263,7 @@ export const invokeAuthenticate = (url, params, version) => {
     } else {
       params.header['X-Ca-Version'] = version
     }
-    if (url === `${baseUrl}/bindEorderAccount` || url === `${baseUrl}/loginWithAlipay` || url === `${baseUrl}/electronicRecharge/getAlipayWallet` || url === `${baseUrl}/createRechargeOrder` || url === `${baseUrl}/electronicRecharge/pageRechargeRecord`) {
+    if (url === `${baseUrl}/bindEorderAccount` || url === `${baseUrl}/loginWithAlipay` || url === `${baseUrl}/electronicRecharge/getAlipayWallet` || url === `${baseUrl}/createRechargeOrder` || url === `${baseUrl}/electronicRecharge/pageRechargeRecord` || url === `${baseUrl}/applyGroupManual`) {
       params.header['content-type'] = 'application/json;charset=UTF-8'
     }
   // #ifdef MP-WEIXIN
@@ -2229,4 +2229,16 @@ export const querySiteRechargedScene = params => {
 // 分页查询用户电子面单账号-充值场景
 export const querySheetRechargeScene = params => {
   return invokeAuthenticate(`${baseUrl}/querySheetRechargeScene`, { data: params }, '1')
+}
+// 查询进入售后客服前的电子面单列表
+export const getElectronicList = params => {
+  return invokeAuthenticate(`${baseUrl}/getElectronicList`, { data: params }, '1')
+}
+// 申请售后客服前的电子面单列表
+export const applyGroupManual = params => {
+  return invokeAuthenticate(`${baseUrl}/applyGroupManual`, { data: params }, '1')
+}
+// 客服签名获取
+export const getWxKfLinkApi = params => {
+  return invokeAuthenticate(`${baseUrl}/wxCom/getWxKfLink`, { data: params }, '1')
 }

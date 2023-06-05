@@ -297,7 +297,8 @@ import {
   grayApi,
   getPropertiesFromApollo,
   judgeActivityValidityApi,
-  getSendingCodeByUser
+  getSendingCodeByUser,
+  getWxKfLinkApi
 } from '../../utils/service'
 import { BleUtil } from '../../service/blePrinter'
 import { tryGoToNewBill } from '../../utils/newBill'
@@ -366,7 +367,7 @@ export default {
       isWitch: true,
       curBanner: 0,
       list: [quickList.quickSend, quickList.inviteOrders, quickList.sendCode, quickList.queryOde],
-      excusiveList: [menu.wentijian, menu.tuihui, menu.xinxi],
+      excusiveList: [menu.wentijian, menu.tuihui, menu.xinxi, menu.serviceWorker],
       normalList: [normal.kuaidiyuan, normal.genzong, normal.zhangdan, normal.chakuaidi, normal.moban, normal.tifa],
       guidanceMask: false, // 引导封面
       stepSend: true, // 寄件引导
@@ -1047,9 +1048,13 @@ export default {
         const res = await this.queryHandleUserAuth()
         if (res) {
           if (!url) {
+            // 打开客服窗口
+            if (eventId === menu.serviceWorker.eventId) {
+              this.openKefu()
+            }
             return
-          } // 如果没有显示过功能指引需要先显示功能指引
-
+          }
+          // 如果没有显示过功能指引需要先显示功能指引
           const olduser = uni.getStorageSync(oldKey)
 
           if (olduser) {
@@ -1086,6 +1091,39 @@ export default {
     //   //   guideVisible: false
     //   // });
     // },
+    async openKefu() {
+      try {
+        const { status, message, result } = await getWxKfLinkApi({})
+        if (status && result) {
+          uni.openCustomerServiceChat({
+            // 客服信息
+            extInfo: {
+              url: result // 客服链接 https://work.weixin.qq.com/xxxxxxxx
+            },
+            corpId: 'wwa73698b4cab77c40', // 企业ID wwed1ca4d3597eXXXX
+            showMessageCard: false, // 是否发送小程序气泡消息
+            sendMessageTitle: '查快递', // 气泡消息标题
+            sendMessagePath: 'pages/index/index.html', // 气泡消息小程序路径（一定要在小程序路径后面加上“.html”，如：pages/index/index.html）
+            sendMessageImg: '', // 气泡消息图片
+            success(res) {
+              console.log('success', JSON.stringify(res))
+            },
+            fail(err) {
+              console.log('fail', JSON.stringify(err))
+              uni.showToast({
+                title: err.errMsg,
+                icon: 'none'
+              })
+            }
+          })
+        } else {
+          uni.showToast({
+            title: message,
+            icon: 'none'
+          })
+        }
+      } catch (error) {}
+    },
 
     /**
      * 初始化数据

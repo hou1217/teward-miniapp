@@ -165,10 +165,6 @@
       />
       <text style="margin-left: 12rpx;font-size: 24rpx;color: blue;" @click="onDown">去客户编码落地</text>
     </view> -->
-    <button class="authWxLogin" @click="openKefu">
-      <image src="/static/images/wxIco.png" class="wxIco"></image>
-      <view>客服</view>
-    </button>
   </block>
 </template>
 <script module="f" lang="wxs" src="../../utils/filter.wxs"></script>
@@ -275,30 +271,6 @@ export default {
     this.onShowClone3389()
   },
   methods: {
-    openKefu() {
-      uni.openCustomerServiceChat({
-        // 客服信息
-        extInfo: {
-          url: 'https://work.weixin.qq.com/kfid/kfc2facc2f8308c7937?enc_scene=ENC64zC12biRYXbSDq4iJvPLJ' // 客服链接 https://work.weixin.qq.com/xxxxxxxx
-        },
-        corpId: 'wwa73698b4cab77c40', // 企业ID wwed1ca4d3597eXXXX
-        showMessageCard: true, // 是否发送小程序气泡消息
-        sendMessageTitle: '查快递', // 气泡消息标题
-        sendMessagePath: 'pages/index/index.html', // 气泡消息小程序路径（一定要在小程序路径后面加上“.html”，如：pages/index/index.html）
-        sendMessageImg: '', // 气泡消息图片
-        success(res) {
-          console.log('success', JSON.stringify(res))
-        },
-        fail(err) {
-          console.log('fail', JSON.stringify(err))
-          // eslint-disable-next-line no-undef
-          return uni.showToast({
-            title: err.errMsg,
-            icon: 'none'
-          })
-        }
-      })
-    },
     // onDown() {
     //   uni.navigateTo({
     //     url: `/pagesPackage/customerBusinessCard/checkLinkCode/checkLinkCode?shareCode=${encodeURIComponent(
