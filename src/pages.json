@@ -975,7 +975,7 @@
             "navigationBarBackgroundColor": "#fff",
             "navigationBarTextStyle": "black",
             "enablePullDownRefresh": false,
-            "navigationBarTitleText": "申请群聊"
+            "navigationBarTitleText": "请选择要申请的面单"
           }
         }
       ]

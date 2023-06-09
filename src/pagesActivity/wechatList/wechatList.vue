@@ -61,6 +61,8 @@ export default {
                 checked: false
               }
             })
+          } else {
+            this.applyList = []
           }
           this.hasApplyList = partnerInfoDTOList || []
         } else {
@@ -95,10 +97,14 @@ export default {
           const { status, message } = await applyGroupManual({ partnerInfoDTOList })
           if (status) {
             uni.showToast({
-              title: '已提交审核',
-              icon: 'none'
+              title: message,
+              icon: 'none',
+              duration: 2000,
+              mask: true
             })
-            this.getElectronicList()
+            setTimeout(() => {
+              this.getElectronicList()
+            }, 2000)
           } else {
             uni.showToast({
               title: message,

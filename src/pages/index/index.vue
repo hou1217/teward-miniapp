@@ -1066,6 +1066,9 @@ export default {
               url: guideUrl
             })
           }
+        } else {
+          // 没有登录清除原来的客服链接
+          uni.removeStorageSync('servicePath')
         }
       }
     },
@@ -1092,37 +1095,42 @@ export default {
     //   // });
     // },
     async openKefu() {
-      try {
-        const { status, message, result } = await getWxKfLinkApi({})
-        if (status && result) {
-          uni.openCustomerServiceChat({
-            // 客服信息
-            extInfo: {
-              url: result // 客服链接 https://work.weixin.qq.com/xxxxxxxx
-            },
-            corpId: 'wwa73698b4cab77c40', // 企业ID wwed1ca4d3597eXXXX
-            showMessageCard: false, // 是否发送小程序气泡消息
-            sendMessageTitle: '查快递', // 气泡消息标题
-            sendMessagePath: 'pages/index/index.html', // 气泡消息小程序路径（一定要在小程序路径后面加上“.html”，如：pages/index/index.html）
-            sendMessageImg: '', // 气泡消息图片
-            success(res) {
-              console.log('success', JSON.stringify(res))
-            },
-            fail(err) {
-              console.log('fail', JSON.stringify(err))
-              uni.showToast({
-                title: err.errMsg,
-                icon: 'none'
-              })
-            }
-          })
-        } else {
+      let servicePath = uni.getStorageSync('servicePath')
+      if (!servicePath) {
+        try {
+          const { status, message, result } = await getWxKfLinkApi({})
+          if (status && result) {
+            servicePath = result
+            uni.setStorageSync('servicePath', result)
+          } else {
+            uni.showToast({
+              title: message,
+              icon: 'none'
+            })
+            return
+          }
+        } catch (error) {}
+      }
+      uni.openCustomerServiceChat({
+        // 客服信息
+        extInfo: {
+          url: servicePath // 客服链接 https://work.weixin.qq.com/xxxxxxxx
+        },
+        corpId: 'wwa73698b4cab77c40', // 企业ID wwed1ca4d3597eXXXX
+        showMessageCard: false, // 是否发送小程序气泡消息
+        sendMessageTitle: '查快递', // 气泡消息标题
+        sendMessagePath: 'pages/index/index.html', // 气泡消息小程序路径（一定要在小程序路径后面加上“.html”，如：pages/index/index.html）
+        sendMessageImg: '', // 气泡消息图片
+        success(res) {
+          console.log('success', JSON.stringify(res))
+        },
+        fail(err) {
           uni.showToast({
-            title: message,
+            title: err.errMsg,
             icon: 'none'
           })
         }
-      } catch (error) {}
+      })
     },
 
     /**
