@@ -156,15 +156,12 @@
         </view>
       </view>
     </van-popup>
-    <!-- <view style="display: flex;">
-      <input
-        v-model="shortLinkCode"
-        type="text"
-        placeholder="请输入分享编码"
-        style="width: 200rpx;font-size: 24rpx;color: #333333;border: 1rpx solid #333;"
-      />
-      <text style="margin-left: 12rpx;font-size: 24rpx;color: blue;" @click="onDown">去客户编码落地</text>
-    </view> -->
+    <view style="display: flex;">
+      <button class="authWxLogin alipay" @click="onDown">
+        <image src="https://fscdn.zto.com/fs21/M02/F0/01/CgRRhWO2cBuAMsBbAAAD_DEo-A8631.png" class="wxIco"></image>
+        <view>群聊申请</view>
+      </button>
+    </view>
   </block>
 </template>
 <script module="f" lang="wxs" src="../../utils/filter.wxs"></script>
@@ -271,13 +268,11 @@ export default {
     this.onShowClone3389()
   },
   methods: {
-    // onDown() {
-    //   uni.navigateTo({
-    //     url: `/pagesPackage/customerBusinessCard/checkLinkCode/checkLinkCode?shareCode=${encodeURIComponent(
-    //       this.shortLinkCode
-    //     )}`
-    //   })
-    // },
+    onDown() {
+      uni.navigateTo({
+        url: `/pagesActivity/wechatList/wechatList`
+      })
+    },
     goNickAndPhoto() {
       if (this.isLoading) {
         return
