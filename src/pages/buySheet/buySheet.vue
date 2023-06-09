@@ -285,7 +285,8 @@ export default {
       showWallet: false,
       from: '',
       isFirstLoad: true,
-      orderNo: undefined
+      orderNo: undefined,
+      authCode: ''
     }
   },
   computed: {
@@ -918,6 +919,7 @@ export default {
       wxLogin().then(async res => {
         const walletRes = await getAlipayWallet({ channel: 'alipayMiniProgram', authCode: res.authCode })
         if (walletRes.result) {
+          this.authCode = res.authCode
           const checked = await that.walletCheck(walletRes)
           if (!checked) {
             that.paySwitch = true
@@ -951,6 +953,7 @@ export default {
       }
       const orderRes = await createRechargeAppOrder(params)
       if (orderRes.status && orderRes.result) {
+        app.globalData.zcatTrack(this.authCode, orderRes.result, '支付宝小程序')
         const payRes = await toAppPay({ orderNo: orderRes.result, payType: 7 })
         if (payRes.status && payRes.result) {
           // #ifdef MP-ALIPAY
