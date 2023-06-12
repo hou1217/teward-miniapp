@@ -190,7 +190,7 @@ export default {
 
 <style lang="scss">
 .wechatWrap {
-  padding: 30rpx;
+  padding: 20rpx;
   padding-bottom: 200rpx;
   box-sizing: border-box;
   .opt {
