@@ -1,0 +1,165 @@
+{
+  "appid": "wx68f79cefc696411e",
+  "projectname": "keeping-miniapp",
+  "compileType": "miniprogram",
+  "packOptions": {
+    "ignore": [],
+    "include": []
+  },
+  "condition": {
+    "miniprogram": {
+      "list": [
+        {
+          "name": "电子面单账号管理",
+          "pathName": "pagesPackage/center/page/eFaceAccount/eFaceAccount",
+          "query": "staffCode=02100.02366",
+          "scene": null
+        },
+        {
+          "name": "添加电子面单账号",
+          "pathName": "pagesPackage/center/page/eFace/eFace",
+          "query": "staffCode=02100.02366",
+          "scene": null
+        },
+        {
+          "name": "配置说明",
+          "pathName": "pagesPackage/center/page/addPrinter/configInstructions/configInstructions",
+          "query": "",
+          "scene": null
+        },
+        {
+          "name": "寄件",
+          "pathName": "pagesPackage/newOrder/newOrder",
+          "query": "",
+          "scene": null
+        },
+        {
+          "name": "填写寄件人",
+          "pathName": "pages/orderRecord/index",
+          "query": ""
+        },
+        {
+          "name": "实名认证",
+          "pathName": "pages/realName/realName",
+          "query": "",
+          "scene": null
+        },
+        {
+          "name": "打印成功",
+          "pathName": "pages/orderRecord/index",
+          "query": "",
+          "scene": null
+        },
+        {
+          "name": "我的",
+          "pathName": "pages/center/center",
+          "query": "",
+          "scene": null
+        },
+        {
+          "name": "登录授权",
+          "pathName": "pages/authorization/authorization",
+          "query": "",
+          "scene": null
+        },
+        {
+          "name": "手机号绑定",
+          "pathName": "pages/bindPhone/bindPhone",
+          "query": "",
+          "scene": null
+        },
+        {
+          "name": "打印成功",
+          "pathName": "pages/orderRecord/index",
+          "query": "",
+          "scene": null
+        },
+        {
+          "name": "邀请下单",
+          "pathName": "pagesPackage/invitationPlaceOrder/index",
+          "query": "",
+          "scene": null
+        },
+        {
+          "name": "邀请下单客户进入",
+          "pathName": "pagesPackage/wechatSalesmen/pages/viewShare/viewShare",
+          "query": "",
+          "scene": null
+        },
+        {
+          "name": "分享下单成功",
+          "pathName": "pagesPackage/wechatSalesmen/pages/orderSuccess/orderSuccess",
+          "query": "",
+          "scene": null
+        },
+        {
+          "name": "申请协议快递员",
+          "pathName": "pages/applyAgreement/applyAgreement",
+          "query": "staffCode=02100.02366",
+          "scene": null
+        },
+        {
+          "name": "首页",
+          "pathName": "pages/index/index",
+          "query": "scene=id:213;type:sendcode",
+          "scene": null
+        },
+        {
+          "name": "查收寄",
+          "pathName": "pages/phoneSearch/index",
+          "query": "",
+          "scene": null
+        },
+        {
+          "name": "申请代理",
+          "pathName": "pagesPackage/agentModel/applyAgent/applyAgent",
+          "query": "",
+          "scene": null
+        },
+        {
+          "name": "申请协议快递员",
+          "pathName": "pages/applyAgreement/applyAgreement",
+          "query": "",
+          "scene": null
+        },
+        {
+          "name": "问题件订单详情",
+          "pathName": "pages/problem-detail/index",
+          "query": "",
+          "scene": null
+        },
+        {
+          "name": "账单管理",
+          "pathName": "pages/bill-management/bill-management",
+          "query": "",
+          "scene": null
+        },
+        {
+          "name": "pages/phoneSearch/index",
+          "pathName": "pages/phoneSearch/index",
+          "query": "",
+          "scene": null
+        }
+      ]
+    }
+  },
+  "setting": {
+    "urlCheck": false,
+    "coverView": true,
+    "minified": true,
+    "useIsolateContext": false,
+    "showShadowRootInWxmlPanel": true,
+    "packNpmRelationList": [],
+    "compileHotReLoad": true,
+    "babelSetting": {
+      "ignore": [],
+      "disablePlugins": [],
+      "outputPath": ""
+    },
+    "condition": false
+  },
+  "editorSetting": {
+    "tabIndent": "insertSpaces",
+    "tabSize": 2
+  }
+}
