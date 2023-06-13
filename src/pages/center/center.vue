@@ -156,18 +156,6 @@
         </view>
       </view>
     </van-popup>
-    <view style="display: flex;">
-      <button class="authWxLogin alipay" @click="onDown">
-        <image src="https://fscdn.zto.com/fs21/M02/F0/01/CgRRhWO2cBuAMsBbAAAD_DEo-A8631.png" class="wxIco"></image>
-        <view>群聊申请</view>
-      </button>
-    </view>
-    <view style="display: flex;">
-      <button class="authWxLogin alipay" @click="onDown2">
-        <image src="https://fscdn.zto.com/fs21/M02/F0/01/CgRRhWO2cBuAMsBbAAAD_DEo-A8631.png" class="wxIco"></image>
-        <view>去绑定面单</view>
-      </button>
-    </view>
   </block>
 </template>
 <script module="f" lang="wxs" src="../../utils/filter.wxs"></script>
