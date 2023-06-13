@@ -11,7 +11,6 @@ export const menu = {
     guideUrl: '/pages/guide/my-promble/index',
     oldKey: 'olduser-problem',
     eventId: 'home_my_promble'
-
   },
   tuihui: {
     key: 'tuihui',
@@ -38,6 +37,19 @@ export const menu = {
     guideUrl: '/pages/guide/change-info/index',
     oldKey: 'olduser-info',
     eventId: 'home_change_info'
+  },
+  serviceWorker: {
+    key: 'serviceWorker',
+    mtjkey: 'serviceWorker',
+    mustLogin: true,
+    checkNetwork: false,
+    icon: 'https://fscdn.zto.com/fs41/M08/46/46/CgRRbWSAMEyAJkInAAAGS9flj9M078.png',
+    title: '售后群聊',
+    detail: '',
+    url: '',
+    guideUrl: '',
+    oldKey: '',
+    eventId: 'service_worker'
   }
   // paijian: {
   //   key: 'paijian',
@@ -188,4 +200,3 @@ export const quickList = {
     eventId: 'query_ode'
   }
 }
-

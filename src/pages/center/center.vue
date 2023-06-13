@@ -156,15 +156,6 @@
         </view>
       </view>
     </van-popup>
-    <!-- <view style="display: flex;">
-      <input
-        v-model="shortLinkCode"
-        type="text"
-        placeholder="请输入分享编码"
-        style="width: 200rpx;font-size: 24rpx;color: #333333;border: 1rpx solid #333;"
-      />
-      <text style="margin-left: 12rpx;font-size: 24rpx;color: blue;" @click="onDown">去客户编码落地</text>
-    </view> -->
   </block>
 </template>
 <script module="f" lang="wxs" src="../../utils/filter.wxs"></script>
@@ -271,13 +262,16 @@ export default {
     this.onShowClone3389()
   },
   methods: {
-    // onDown() {
-    //   uni.navigateTo({
-    //     url: `/pagesPackage/customerBusinessCard/checkLinkCode/checkLinkCode?shareCode=${encodeURIComponent(
-    //       this.shortLinkCode
-    //     )}`
-    //   })
-    // },
+    onDown() {
+      uni.navigateTo({
+        url: `/pagesActivity/wechatList/wechatList`
+      })
+    },
+    onDown2() {
+      uni.navigateTo({
+        url: `/pagesPackage/center/page/eFaceAccount/eFaceAccount`
+      })
+    },
     goNickAndPhoto() {
       if (this.isLoading) {
         return
