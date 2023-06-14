@@ -548,6 +548,7 @@ export default {
     onShowClone3389() {
       // this.searchData(app.globalData.eFaceTamp);
       if (!app.globalData.store.getters.mobile || !app.globalData.store.getters.userInfo) {
+        this.handleUserAuth()
         return
       }
 
@@ -855,6 +856,9 @@ export default {
 
     // 快递网点账号绑定
     efaceFunc() {
+      if (!this.handleUserAuth()) {
+        return
+      }
       const efaceList = ''
       // this.handleAccountPopup();
       uni.navigateTo({
@@ -875,6 +879,9 @@ export default {
 
     // 绑定协议快递员
     bindingAgreementCourier() {
+      if (!this.handleUserAuth()) {
+        return
+      }
       // this.handleAccountPopup();
       uni.showModal({
         title: '温馨提示',
