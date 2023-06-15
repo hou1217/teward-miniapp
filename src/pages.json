@@ -1058,6 +1058,30 @@
           "style": {
             "navigationBarTitleText": "协议价格表"
           }
+        },
+        {
+          "path": "batchAfterSale/batchAfterSale",
+          "style": {
+            "navigationBarBackgroundColor": "#3b95fa",
+            "navigationBarTextStyle": "white",
+            "navigationBarTitleText": "批量售后"
+          }
+        },
+        {
+          "path": "batchAfterSale/batchAfterSaleResult",
+          "style": {
+            "navigationBarBackgroundColor": "#3b95fa",
+            "navigationBarTextStyle": "white",
+            "navigationBarTitleText": "批量售后"
+          }
+        },
+        {
+          "path": "createAfterSale/createAfterSale",
+          "style": {
+            "navigationBarBackgroundColor": "#3b95fa",
+            "navigationBarTextStyle": "white",
+            "navigationBarTitleText": "发起售后"
+          }
         }
       ]
     }
