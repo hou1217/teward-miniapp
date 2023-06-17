@@ -1,47 +1,109 @@
 <template>
-  <view class="checkwrap">
-    <view class="typewraps">
-      <view class="checkadress">
-        <textarea
-          placeholder="输入或粘贴需要修改的地址信息，示例：731627583872，张三 18790498302 上海市青浦区华新镇华南路33号"
-        ></textarea>
-        <view class="checkbtn"><text>识别</text></view>
+  <view class="checkwrapcontent">
+    <view v-if="returnTypeList.length > 0" class="typewraps">
+      <view class="typetitle">
+        <view class="typeinline"></view>
+        <text>退回类型</text>
       </view>
-      <view class="checkform">
-        <view class="checkitem">
-          <view class="checklabel">运单号</view>
-          <view class="checkinput">
-            <input type="text" placeholder="请输入运单号(仅支持单个运单号）" />
+      <view class="typelist">
+        <text
+          v-for="item in returnTypeList"
+          :key="item.id"
+          :class="curReturnType === item.enumKey ? 'typeactive' : ''"
+          @click="onChangeReturnType(item)"
+          >{{ item.enumValue }}</text
+        >
+      </view>
+    </view>
+    <view class="checkwrap">
+      <view class="typewraps">
+        <view v-if="curReturnType === editChildren.edit_delivery_address.enumKey" class="checkadress">
+          <textarea
+            v-model="analisisText"
+            placeholder-class="placeHolderclass"
+            placeholder="输入或粘贴需要修改的地址信息，示例：张三 18790498302 上海市青浦区华新镇华南路33号"
+          ></textarea>
+          <view class="checkbtn" @click="analysisAddress">
+            <text v-if="analisisText" class="active">识别</text>
+            <text v-else>识别</text>
           </view>
         </view>
-        <view class="checkitem">
-          <view class="checklabel">收件人</view>
-          <view class="checkinput">
-            <input type="text" placeholder="请输入新的收件人姓名" />
+        <view class="checkform">
+          <view class="checkitem">
+            <view class="checklabel">运单号</view>
+            <view class="checkinput">
+              <input
+                v-model="subForm.billCode"
+                type="text"
+                placeholder="请输入运单号(仅支持单个运单号）"
+                placeholder-class="placeHolderclass"
+                @blur="onChangeBill"
+              />
+            </view>
           </view>
-        </view>
-        <view class="checkitem">
-          <view class="checklabel">省市区</view>
-          <view class="checkinput">
-            <input type="text" placeholder="请选择省市区" />
+          <view class="checkitem">
+            <view class="checklabel">收件人</view>
+            <view class="checkinput">
+              <input
+                v-model="subForm.newReceiverName"
+                placeholder-class="placeHolderclass"
+                type="text"
+                placeholder="请输入新的收件人姓名"
+              />
+            </view>
           </view>
-        </view>
-        <view class="checkitem">
-          <view class="checklabel">详细地址</view>
-          <view class="checkinput">
-            <input type="text" placeholder="请输入新的收件人详细地址" />
+          <view class="checkitem">
+            <view class="checklabel">收件人手机</view>
+            <view class="checkinput">
+              <input
+                v-model="subForm.newReceiverPhone"
+                placeholder-class="placeHolderclass"
+                type="text"
+                placeholder="请输入新的收件人手机号"
+              />
+            </view>
           </view>
-        </view>
-        <view class="checkitem">
-          <view class="checklabel">发起人电话</view>
-          <view class="checkinput">
-            <input type="text" placeholder="请输入发起人电话" />
+          <view v-if="curReturnType === editChildren.edit_delivery_address.enumKey" class="checkitem">
+            <view class="checklabel">省市区</view>
+            <view class="checkinput">
+              <picker :value="regioner" mode="region" @change="onAdressChange">
+                <view v-if="regioner" class="provincecity">{{ regioner }}</view>
+                <view v-else class="placeHolderclass">请选择省市区</view>
+              </picker>
+            </view>
           </view>
-        </view>
-        <view class="checkitemtext">
-          <view class="checktitler">问题描述<text>（非必填）</text></view>
-          <view class="checkinput">
-            <textarea type="text" placeholder="请输入问题描述" />
+          <view v-if="curReturnType === editChildren.edit_delivery_address.enumKey" class="checkitem">
+            <view class="checklabel">详细地址</view>
+            <view class="checkinput">
+              <input
+                v-model="subForm.newReceiverAddress"
+                placeholder-class="placeHolderclass"
+                type="text"
+                placeholder="请输入新的收件人详细地址"
+              />
+            </view>
+          </view>
+          <view class="checkitem">
+            <view class="checklabel">发起人电话</view>
+            <view class="checkinput">
+              <input
+                v-model="subForm.linkManPhone"
+                placeholder-class="placeHolderclass"
+                type="text"
+                placeholder="请输入发起人电话"
+              />
+            </view>
+          </view>
+          <view class="checkitemtext">
+            <view class="checktitler">问题描述<text>（非必填）</text></view>
+            <view class="checkinput">
+              <textarea
+                v-model="subForm.description"
+                placeholder-class="placeHolderclass"
+                type="text"
+                placeholder="请输入问题描述"
+              />
+            </view>
           </view>
         </view>
       </view>
@@ -50,34 +112,206 @@
 </template>
 
 <script>
+import { analysisAddressApi } from '@/utils/afterSaleApi'
+import { editChildren } from '../orderTypeMap'
+
+const app = getApp()
 export default {
-  name: 'changeAdressOrPhone'
+  name: 'changeAdressOrPhone',
+  props: {
+    curType: {
+      type: String,
+      default: ''
+    },
+    returnTypeList: {
+      type: Array,
+      default: () => []
+    },
+    commonData: {
+      type: Object,
+      default: () => {}
+    }
+  },
+  data() {
+    return {
+      regioner: undefined,
+      analisisText: '',
+      editChildren,
+      subForm: {
+        billCode: undefined,
+        linkManPhone: app.globalData.store.getters.mobile,
+        description: undefined,
+        newReceiverProvince: undefined,
+        newReceiverCity: undefined,
+        newReceiverCounty: undefined,
+        newReceiverAddress: undefined,
+        newReceiverName: undefined,
+        newReceiverPhone: undefined
+      },
+      curReturnType: undefined
+    }
+  },
+  watch: {
+    curType: {
+      handler(val) {
+        this.curReturnType = val
+      },
+      immediate: true
+    },
+    commonData: {
+      handler(val) {
+        if (val?.billCode) this.subForm.billCode = val.billCode
+      },
+      immediate: true
+    }
+  },
+  methods: {
+    // 选择售后回退类型
+    onChangeReturnType(item) {
+      const { enumKey } = item
+      this.curReturnType = enumKey
+    },
+    // 解析地址
+    async analysisAddress() {
+      if (!this.analisisText) {
+        uni.showToast({
+          title: '请输入需要解析的内容',
+          icon: 'none'
+        })
+        return
+      }
+      try {
+        const { status, message, result } = await analysisAddressApi({ address: this.analisisText })
+        if (status && result) {
+          const { name, phone, province, city, district, address } = result
+          this.subForm.newReceiverName = name
+          this.subForm.newReceiverPhone = phone
+          this.subForm.newReceiverProvince = province
+          this.subForm.newReceiverCity = city
+          this.subForm.newReceiverCounty = district
+          this.subForm.newReceiverAddress = address
+          this.regioner = `${province},${city},${district}`
+        } else {
+          uni.showToast({
+            title: message,
+            icon: 'none'
+          })
+        }
+      } catch (error) {}
+    },
+    // 选择省市区
+    onAdressChange(e) {
+      const [province, city, country] = e.detail.value
+      this.subForm.newReceiverProvince = province
+      this.subForm.newReceiverCity = city
+      this.subForm.newReceiverCounty = country
+      this.regioner = `${province},${city},${country}`
+    },
+    onChangeBill() {
+      this.$emit('billCodeChange', { billCode: this.subForm.billCode })
+    },
+    init() {
+      this.subForm = {
+        billCode: undefined,
+        linkManPhone: app.globalData.store.getters.mobile,
+        description: undefined,
+        newReceiverProvince: undefined,
+        newReceiverCity: undefined,
+        newReceiverCounty: undefined,
+        newReceiverAddress: undefined,
+        newReceiverName: undefined,
+        newReceiverPhone: undefined
+      }
+    }
+  }
 }
 </script>
 
 <style lang="scss" scoped>
+.checkwrapcontent {
+  .typetitle {
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    width: 100%;
+    .typeinline {
+      width: 8rpx;
+      height: 32rpx;
+      background: #006aff;
+      margin-right: 20rpx;
+    }
+    text {
+      font-size: 28rpx;
+      line-height: 40rpx;
+      color: #232b3a;
+    }
+  }
+  .typelist {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    align-items: center;
+    width: 100%;
+    margin-top: 24rpx;
+    text {
+      display: inline-block;
+      width: auto;
+      min-width: 180rpx;
+      padding: 0 20rpx;
+      line-height: 64rpx;
+      height: 64rpx;
+      border-radius: 32rpx;
+      text-align: center;
+      background: #f2f3f5;
+      font-size: 26rpx;
+      color: #232b3a;
+      margin-bottom: 28rpx;
+      margin-left: 28rpx;
+      box-sizing: border-box;
+      &:nth-child(3n) {
+        margin-right: 0;
+      }
+      &:nth-last-child(1) {
+        margin-bottom: 0;
+      }
+      &:nth-last-child(2) {
+        margin-bottom: 0;
+      }
+      &:nth-last-child(3) {
+        margin-bottom: 0;
+      }
+    }
+    .typeactive {
+      background: #e6f0ff;
+      color: #006aff;
+    }
+  }
+}
 .checkwrap {
   width: 100%;
-  height: 100%;
-  padding: 20rpx;
-  padding-bottom: 200rpx;
-  box-sizing: border-box;
   .typewraps {
     width: 100%;
     border-radius: 24rpx;
     background: #ffffff;
-    padding: 24rpx 0;
+    padding: 24rpx 28rpx;
     margin-bottom: 20rpx;
+    box-sizing: border-box;
     .checkadress {
       width: 100%;
       height: 238rpx;
       background: #f2f3f5;
       border-radius: 20rpx;
-      padding-bottom: 24rpx;
+      padding: 24rpx;
       box-sizing: border-box;
       textarea {
         width: 100%;
         height: 126rpx;
+      }
+      .adressplaceholder {
+        font-size: 28rpx;
+        font-weight: normal;
+        line-height: 42rpx;
+        color: #8b93a4;
       }
       .checkbtn {
         width: 100%;
@@ -87,7 +321,14 @@ export default {
           display: inline-block;
           width: 140rpx;
           height: 54rpx;
+          line-height: 54rpx;
           border-radius: 27rpx;
+          background: #99c3ff;
+          color: #ffffff;
+          font-size: 28rpx;
+          text-align: center;
+        }
+        .active {
           background: #006aff;
         }
       }
@@ -102,38 +343,51 @@ export default {
         height: 112rpx;
         border-bottom: 1rpx solid #e6e6e6;
         .checklabel {
-          width: 142rpx;
+          width: 172rpx;
           font-size: 28rpx;
           line-height: 38rpx;
           color: #232b3a;
-          .checkinput {
-            width: auto;
-            flex: 1 auto;
-            input {
-              display: inline-block;
-              width: 100%;
-              height: 38rpx;
-              font-size: 28rpx;
-              color: #232b3a;
-              border: 0;
-              outline: 0;
-              padding: 0;
-            }
-            .textarea {
-              width: 100%;
-            }
+        }
+        .checkinput {
+          width: auto;
+          height: 38rpx;
+          flex: 1 auto;
+          input {
+            display: inline-block;
+            width: 100%;
+            height: 38rpx;
+            line-height: 38rpx;
+            font-size: 28rpx;
+            color: #232b3a;
+            border: 0;
+            outline: 0;
+            padding: 0;
+          }
+          .provincecity {
+            display: inline-block;
+            width: 100%;
+            height: 38rpx;
+            line-height: 38rpx;
+            font-size: 28rpx;
+            color: #232b3a;
           }
         }
       }
       .checkitemtext {
+        padding-top: 32rpx;
         .checktitler {
           width: 100%;
           font-size: 28rpx;
           line-height: 38rpx;
           color: #232b3a;
+          margin-bottom: 16rpx;
           text {
             color: #8b93a4;
           }
+        }
+        textarea {
+          width: 100%;
+          height: 160rpx;
         }
       }
     }

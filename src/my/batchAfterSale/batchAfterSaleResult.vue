@@ -5,7 +5,7 @@
         <view class="batchresult">
           <view class="batchnum">
             <image src="https://fscdn.zto.com/fs41/M00/5F/E3/CgRRbWSKqXqAB9GdAAAJt8izMRk161.png"></image>
-            <text>发起成功17条</text>
+            <text>发起成功{{ successLen }}条</text>
           </view>
           <view class="viewbtn">去查看</view>
         </view>
@@ -14,17 +14,19 @@
         <view class="batchresult">
           <view class="batchnum">
             <image src="https://fscdn.zto.com/fs41/M0B/CE/E1/CgRReWSKqZKAVBZkAAAIsAY8GDw153.png"></image>
-            <text>发起失败8条</text>
+            <text>发起失败{{ faildLen }}条</text>
           </view>
           <view class="viewbtn">去查看</view>
         </view>
         <view class="errorlist">
-          <view class="errorone">
-            <view class="bindsheet">去绑定</view>
+          <view v-for="item in faildList" :key="item.billCode" class="errorone">
+            <view v-if="item.statusCode === 502" class="bindsheet" @click="goBindSheet">去绑定</view>
             <view class="errorinfos">
-              <view class="orderno"><text>运单 731627583872</text></view>
-              <view class="worktype">工单类型：拦截-改地址</view>
-              <view class="errors">失败原因：已存在取消-拦截退回的工单</view>
+              <view class="orderno"
+                ><text>运单 {{ item.billCode }}</text></view
+              >
+              <view class="worktype">工单类型：{{ item.orderTypeName }}</view>
+              <view class="errors">失败原因：{{ item.message }}</view>
             </view>
           </view>
         </view>
@@ -35,7 +37,34 @@
 
 <script>
 export default {
-  name: 'batchAfterSaleResult'
+  name: 'batchAfterSaleResult',
+  data() {
+    return {
+      successList: [],
+      faildList: []
+    }
+  },
+  computed: {
+    successLen() {
+      return this.successList.length
+    },
+    faildLen() {
+      return this.faildList.length
+    }
+  },
+  onLoad(options) {
+    if (options) {
+      this.successList = JSON.parse(options.successListStr)
+      this.faildList = JSON.parse(options.faildListStr)
+    }
+  },
+  methods: {
+    goBindSheet(item) {
+      uni.navigateTo({
+        url: `/pagesPackage/center/page/eFace/eFace?companyId=${item.sheetNo}`
+      })
+    }
+  }
 }
 </script>
 

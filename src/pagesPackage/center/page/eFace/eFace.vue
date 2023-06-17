@@ -595,6 +595,11 @@ export default {
       this.getElectronicPatternApi()
     }
     this.isShowTab = true
+
+    if (options?.companyId) {
+      this.form.companyId = options?.companyId
+      this.checkAccount()
+    }
   },
   /**
    * 生命周期函数--监听页面显示

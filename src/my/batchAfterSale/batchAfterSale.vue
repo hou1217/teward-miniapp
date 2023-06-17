@@ -6,19 +6,142 @@
         <image src="https://fscdn.zto.com/fs21/M01/AC/8C/CgRRhWOGx0WAKcgwAAACZt_HDYE216.png"></image>
       </view>
       <view class="batchtext">
-        <textarea placeholder="多个售后用“；”间隔或换行" placeholder-class="placeholderClass"></textarea>
+        <textarea
+          v-model="analysisText"
+          placeholder="多个售后用“；”间隔或换行"
+          placeholder-class="placeholderClass"
+        ></textarea>
       </view>
     </view>
     <view class="submitbtnwrap">
-      <!-- <view class="submitbtn">提交</view> -->
-      <view class="submitbtn cannotSubmit">提交</view>
+      <view v-if="analysisText" class="submitbtn" @click="robotRecognizeMessage">提交</view>
+      <view v-else class="submitbtn cannotSubmit">提交</view>
     </view>
   </view>
 </template>
 
 <script>
+import { robotRecognizeMessageApi, createWorkOrderApi } from '@/utils/afterSaleApi'
+import { wxGetUserInfo, wxLogin, miniappLogin } from '@/utils/service'
+
+const app = getApp()
 export default {
-  name: 'batchAfterSale'
+  name: 'batchAfterSale',
+  data() {
+    return {
+      analysisText: undefined,
+      orderNoList: [],
+      successList: [],
+      faildList: [],
+      createNum: 0
+    }
+  },
+  onShow() {
+    this.needLoginWechat()
+  },
+  methods: {
+    // 解析运单号
+    async robotRecognizeMessage() {
+      try {
+        const { status, message, result } = await robotRecognizeMessageApi({ message: this.analysisText })
+        this.orderNoList = []
+        this.successList = []
+        this.faildList = []
+        if (status) {
+          if (result && result.length > 0) {
+            this.orderNoList = result
+            for (let i = 0; i < result.length; i++) {
+              const { billCode, orderTypeCode, orderTypeName } = result[i]
+              this.createWorkOrderApi({ billCode, orderType: orderTypeCode, orderTypeName, statusCode })
+            }
+          }
+        } else {
+          uni.showToast(message)
+        }
+      } catch (error) {}
+    },
+    // 发起售后
+    async createWorkOrderApi(params) {
+      const { billCode, orderType } = params
+      try {
+        const { message, success } = await createWorkOrderApi({ billCode, orderType })
+        this.createNum++
+        if (success) {
+          this.successList.push({ success, message, ...params })
+        } else {
+          this.faildList.push({ success, message, ...params })
+        }
+        if (this.createNum >= this.orderNoList.length && this.createNum > 0) {
+          if (this.faildList.length > 0) {
+            const successListStr = JSON.stringify(this.successList)
+            const faildListStr = JSON.stringify(this.faildList)
+            uni.navigateTo({
+              url: `/my/batchAfterSale/batchAfterSaleResult?successListStr=${successListStr}&faildListStr=${faildListStr}`
+            })
+          } else {
+            uni.showModal({
+              title: '发起成功',
+              content: `已成功发起${this.successList.length}条,可在售后列表查看`,
+              success(res) {
+                if (res.confirm) {
+                  console.log('用户点击确定')
+                } else if (res.cancel) {
+                  console.log('用户点击取消')
+                }
+              }
+            })
+          }
+        }
+      } catch (error) {
+        this.createNum++
+      }
+    },
+    // 微信 - 登录判断方法
+    needLoginWechat() {
+      return new Promise(resolve => {
+        if (!app.globalData.store.getters.mobile || !app.globalData.store.getters.userInfo) {
+          wxGetUserInfo().then(res => {
+            if (!res) {
+              this.setData({
+                authVisible: true
+              })
+              return false
+            }
+            if (!app.globalData.store.getters.mobile || !app.globalData.store.getters.userInfo) {
+              wxLogin()
+                .then(res => miniappLogin(res))
+                .then(res => {
+                  if (!res) {
+                    uni.showModal({
+                      title: '温馨提示',
+                      content: '登录后才可进行更多操作，请登录',
+                      cancelText: '暂不登录',
+                      confirmText: '立即登录',
+                      cancelColor: '#333333',
+                      confirmColor: '#0659EE',
+                      success(res) {
+                        uni.hideLoading()
+                        if (res.confirm) {
+                          uni.navigateTo({
+                            url: '/pages/authorization/authorization'
+                          })
+                        }
+                      }
+                    })
+                    resolve(false)
+                  }
+                  resolve(true)
+                })
+            } else {
+              resolve(true)
+            }
+          })
+        } else {
+          resolve(true)
+        }
+      })
+    }
+  }
 }
 </script>
 
