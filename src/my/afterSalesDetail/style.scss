@@ -1,0 +1,250 @@
+.container {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  box-sizing: border-box;
+}
+.container-top {
+  width: 100%;
+  margin: 0 auto;
+  padding-bottom: calc(#{$--send-footer-height} + 70rpx + env(safe-area-inset-bottom));
+  .step {
+    width: 750rpx;
+    height: 139rpx;
+    box-sizing: border-box;
+    background: #ffffff;
+    opacity: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding-bottom: 20rpx;
+    overflow: hidden;
+    .step-item {
+      display: flex;
+      align-items: center;
+    }
+    .step-line {
+      width: 250rpx;
+      height: 1px;
+      background: #e5e5e5;
+    }
+    .item-active,
+    .item-unactive {
+      position: relative;
+      width: 16rpx;
+      height: 16rpx;
+    }
+    .item-dot {
+      width: 16rpx;
+      height: 16rpx;
+      border-radius: 8rpx;
+      background: #e5e5e5;
+      &.item-dot-active {
+        background: #006aff;
+      }
+    }
+    .step-txt {
+      position: absolute;
+      width: 160rpx;
+      font-size: 24rpx;
+      font-family: PingFangSC-Regular, PingFang SC;
+      font-weight: 400;
+      color: #909399;
+      line-height: 20rpx;
+      bottom: -38rpx;
+      left: 50%;
+      transform: translateX(-50%);
+      text-align: center;
+    }
+    .step-txt-active {
+      color: #303133;
+    }
+  }
+  .panel {
+    width: 710rpx;
+    margin: 0 auto;
+    padding-top: 20rpx;
+  }
+  .afterSalesInfo {
+    background: #fff;
+    border-radius: 10rpx;
+    .sales-type {
+      border-bottom: 1rpx solid #ededed;
+      height: 80rpx;
+      line-height: 80rpx;
+      font-size: 28rpx;
+      font-family: PingFang SC-Medium, PingFang SC;
+      font-weight: 500;
+      padding-left: 28rpx;
+    }
+    .info {
+      padding: 24rpx 28rpx;
+      .item {
+        font-size: 28rpx;
+        font-family: PingFangSC-Regular, PingFang SC;
+        font-weight: 400;
+        color: #606266;
+        line-height: 20rpx;
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        height: 34rpx;
+        .item-name {
+          // width: 65px;
+          margin-right: 10rpx;
+          // height: 20px;
+        }
+        .item-txt {
+          flex: 1;
+          // height: 20rpx;
+          display: flex;
+          align-items: center;
+        }
+        .copy-info {
+          width: 20rpx;
+          height: 20rpx;
+          margin-left: 12rpx;
+        }
+        .item-txt-code {
+          color: #006aff;
+        }
+      }
+      .itemTop {
+        margin-top: 30rpx;
+      }
+    }
+
+    .list {
+      position: relative;
+      font-size: 28rpx;
+      .dot {
+        position: absolute;
+        top: 10rpx;
+        left: 2rpx;
+        width: 20rpx;
+        height: 20rpx;
+        border-radius: 10rpx;
+        z-index: 30;
+        .dot-img {
+          position: absolute;
+          width: 100%;
+          height: 100%;
+          left: 0;
+          top: 0;
+        }
+      }
+      &:nth-child(1) .now {
+        position: absolute;
+        top: 10rpx;
+        left: 2rpx;
+        width: 20rpx;
+        height: 20rpx;
+        border-radius: 10rpx;
+        z-index: 30;
+        // background: #006aff;
+        .now-img {
+          position: absolute;
+          width: 100%;
+          height: 100%;
+          left: 0;
+          top: 0;
+        }
+      }
+      .topLine {
+        position: absolute;
+        top: 0;
+        left: 12rpx;
+        height: 10rpx;
+        width: 2rpx;
+        background: #d8d8d8;
+        z-index: 10;
+      }
+      .linkLine {
+        position: absolute;
+        top: 30rpx;
+        left: 12rpx;
+        bottom: 0;
+        width: 2rpx;
+        background: #d8d8d8;
+        z-index: 10;
+      }
+
+      .information {
+        margin-left: 60rpx;
+        font-size: 28rpx;
+        padding-bottom: 32rpx;
+        font-family: PingFangSC-Regular, PingFang SC;
+        font-weight: 400;
+        color: #909399;
+      }
+      .information-active {
+        color: #303133;
+      }
+      .information .time {
+        height: 40rpx;
+        line-height: 40rpx;
+      }
+      .information .txt {
+        line-height: 40rpx;
+        margin: 16rpx 0 0;
+      }
+
+      .picture {
+        display: flex;
+        flex-wrap: wrap;
+        margin-top: 16rpx;
+        .pic-item {
+          width: 130rpx;
+          height: 130rpx;
+          background: #f3f3f3;
+          border-radius: 12rpx;
+          position: relative;
+          .pic-item-img {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            left: 0;
+            top: 0;
+          }
+          &:not(:nth-child(4n + 1)) {
+            margin-left: 10rpx;
+          }
+          &:nth-child(n + 5) {
+            margin-top: 10rpx;
+          }
+        }
+      }
+      .doc {
+        width: 606rpx;
+        height: 80rpx;
+        box-sizing: border-box;
+        padding: 0 20rpx;
+        border-radius: 40rpx;
+        margin-top: 16rpx;
+        background: #f2f3f5;
+        opacity: 1;
+        display: flex;
+        align-items: center;
+        .doc-left {
+          width: 34rpx;
+          height: 42rpx;
+        }
+        .content {
+          flex: 1;
+          padding-left: 20rpx;
+        }
+        .doc-right {
+          display: flex;
+          align-items: center;
+          justify-content: flex-end;
+          font-size: 26rpx;
+          color: #303133;
+          .doc-arrow {
+            width: 36rpx;
+            height: 36rpx;
+          }
+        }
+      }
+    }
+  }
+}

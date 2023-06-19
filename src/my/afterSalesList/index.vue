@@ -1,0 +1,585 @@
+<template>
+  <view class="container">
+    <view class="topBox">
+      <view class="search-wrap" :class="{ isFocus: isFocus }">
+        <view class="search-input-wrap">
+          <view class="search">
+            <image
+              class="search-img"
+              src="https://fscdn.zto.com/fs41/M02/8A/25/CgRReWQQQK6AS0KrAAAFsPKuo5s995.png"
+              mode="aspectFit"
+            />
+          </view>
+          <input
+            v-model="search"
+            class="search-input"
+            :focus="isFocus"
+            maxlength="500"
+            confirm-type="search"
+            placeholder="请输入运单号(多个单号用“;”间隔)"
+            :enableNative="false"
+            placeholder-style="color: #B3B3B3;"
+            @input="validateSearch"
+            @confirm="handleSearch"
+            @focus="focus"
+          />
+          <view v-if="search" class="cancel-wrap" @tap="clearWaybill">
+            <image
+              class="close-img"
+              src="https://fscdn.zto.com/fs41/M02/E4/72/CgRReWPthl-ALSTGAAABK0V0xqc245.png"
+              mode="aspectFit"
+            />
+          </view>
+          <view class="flexCenter">
+            <image
+              mode="widthFix"
+              class="scanImage"
+              src="https://fscdn.zto.com/fs21/M02/C6/24/CgRRhWOIFOuAVYJNAAAGwGbWk44107.png"
+              @tap="onCodeScan"
+            ></image>
+          </view>
+        </view>
+      </view>
+
+      <tab-list
+        :selectH="selectH"
+        :stateName="stateName"
+        :status="status"
+        :afterSalesStatus="afterSalesStatus"
+        :btnText="btnText"
+        :type="dateType"
+        :afterSalesTypes="afterSalesTypes"
+        :range="range"
+        :activeIndex="activeIndex"
+        @switchTab="switchTab"
+        @switchTypeByUser="switchTypeByUser"
+        @hideDropdownList="hideDropdownList"
+        @refreshFilterTime="refreshFilterTime"
+        @reset="reset"
+        @typesReset="typesReset"
+        @typesSure="typesSure"
+      ></tab-list>
+    </view>
+    <mescroll-uni
+      ref="mescrollRef"
+      :page="pageName"
+      :up="upOptions"
+      :down="downOptions"
+      :top="159"
+      :safearea="true"
+      :showEmpty="false"
+      :bottom="isBottom"
+      @init="initData"
+      @up="upCallback"
+      @down="downCallback"
+      @emptyclick="emptyclick"
+    >
+      <view v-if="Number(listData.length)" class="tab_list">
+        <view class="items_card">
+          <block v-for="(item, index) in listData" :key="index">
+            <charge-item
+              ref="orderItem"
+              :item="item"
+              @onCancelClick="onCancelClick"
+              @skanDetail="skanDetail"
+            ></charge-item>
+          </block>
+        </view>
+      </view>
+      <view v-else class="tab_list">
+        <zto-list-empty emptyText="暂无数据"></zto-list-empty>
+      </view>
+    </mescroll-uni>
+    <footerAfterSalesAdd ref="footerAfterSalesAdd"></footerAfterSalesAdd>
+    <view
+      class="tui-dropdownlist-mask"
+      :class="[selectH > 0 ? 'tui-mask-show' : '']"
+      @tap.stop="hideDropdownList"
+    ></view>
+
+    <!-- 授权弹窗 -->
+    <zto-wx-auth
+      :authVisible="authVisible"
+      :canIUseGetUserProfile="canIUseGetUserProfile"
+      @onCloseAuthPopup="onCloseAuthPopup"
+      @getUserProfile="getUserProfile"
+      @getUserInfo="getUserInfo"
+    ></zto-wx-auth>
+  </view>
+</template>
+
+<script>
+import dayjs from 'dayjs'
+import { getPlatform } from '@/utils/compatible'
+import { AFTERSALESTYPES, AFTERSALESSTATUS } from '@/constants/constants'
+import chargeItem from './components/chargeItem/chargeItem'
+import ztoWxAuth from '@/components/zto-wx-auth/zto-wx-auth'
+import { createWorkOrderApi, getMerchantEnumMapApi, gainWorkOrderListApi } from '@/utils/service'
+import MescrollUni from '@/uni_modules/mescroll-uni/components/mescroll-uni/mescroll-uni.vue'
+import { filterEmoji, filterSpace } from '@/utils/regExps'
+import { showTip } from '@/utils/util'
+import tabList from './components/tabList/tabList.vue'
+import footerAfterSalesAdd from './components/footerAfterSalesAdd/index.vue'
+import { commonMixin } from '@/utils/mixins/commonMixin'
+import { afterSalesCommon } from '@/my/mixins/afterSalesCommon'
+
+// 配置信息
+const app = getApp()
+export default {
+  components: {
+    tabList,
+    MescrollUni,
+    footerAfterSalesAdd,
+    chargeItem,
+    ztoWxAuth
+  },
+  mixins: [commonMixin, afterSalesCommon],
+  props: {},
+  data() {
+    return {
+      pageName: 'afterSalesList',
+      isFocus: false,
+      search: '',
+      activeIndex: -1,
+      selectH: 0,
+      btnText: '近7天',
+      dateType: 'last_week',
+      stateName: '售后状态',
+      status: null,
+      afterSalesStatus: AFTERSALESSTATUS,
+      afterSalesTypes: AFTERSALESTYPES,
+      range: [
+        dayjs(new Date())
+          .add(-6, 'day')
+          .format('YYYY-MM-DD'),
+        dayjs(new Date())
+          .add(-1)
+          .format('YYYY-MM-DD')
+      ],
+      pageNum: 1,
+      pageSize: 5,
+      listData: [],
+      //  上拉加载配置
+      mescroll: null,
+      upOptions: {
+        auto: false,
+        textLoading: '加载中 ...', // 上拉加载中的文本
+        textNoMore: '- 没有更多了 -', // 没有更多数据的提示文本
+        page: { num: 0, size: 5 }, // 默认值
+        noMoreSize: 3, // 如果列表已无数据,可设置列表的总数量要大于5条才显示无更多数据;
+        // 列表第一页无任何数据时,显示的空布局
+
+        toTop: {
+          // 回到顶部按钮,需配置src才显示
+          bottom: 200, // 到底部的距离
+          safearea: false
+        },
+        empty: {
+          use: false // 是否启用
+        }
+      },
+      downOptions: {
+        auto: false
+      },
+      isBottom: 130,
+      platform: '',
+      isLogin: false,
+      currentItem: null
+    }
+  },
+  watch: {},
+  onLoad() {
+    this.platform = getPlatform()
+  },
+  async onShow() {
+    // 查询登陆情况
+    const res = await this.queryHandleUserAuth()
+    this.isLogin = !!res
+    if (this.isLogin) {
+      await this.initDictData()
+      setTimeout(() => {
+        this.mescroll && this.mescroll.scrollTo(0)
+        this.mescroll && this.mescroll.triggerDownScroll()
+      }, 200)
+    }
+  },
+  onUnload() {},
+  methods: {
+    // 初始方法
+    initData(mescroll) {
+      this.mescroll = mescroll
+    },
+    // 上拉加载回调
+    upCallback(page) {
+      this.pageNum = page.num
+      this.pageSize = page.size
+      this.getList()
+    },
+    // 下拉刷新回调
+    downCallback() {
+      this.mescroll.resetUpScroll()
+    },
+    // 获取字典相关数据
+    initDictData() {
+      return new Promise((resolve, reject) => {
+        getMerchantEnumMapApi({})
+          .then(res => {
+            const result = res.result || {}
+            let arr = result.merchant_order_type || []
+            arr = arr.map((element, index) => ({ ...element, name: element.enumValue, status: index, selected: false }))
+            this.afterSalesTypes = arr
+            resolve(true)
+          })
+          .catch(err => {
+            resolve(true)
+          })
+      })
+    },
+    getList() {
+      let rangeTime = JSON.parse(JSON.stringify(this.range))
+      if (Array.isArray(rangeTime) && rangeTime.length === 1) {
+        const date = rangeTime[0]
+        rangeTime.push(date)
+      } else if (Array.isArray(rangeTime) && rangeTime.length !== 2) {
+        const temp = dayjs(new Date()).format('YYYY-MM-DD')
+        rangeTime = [temp, temp]
+      }
+      const orderStatus = this.afterSalesStatus.filter(item => item.selected).map(item => item.enumKey)
+      const orderType = this.afterSalesTypes.filter(item => item.selected).map(item => item.enumKey)
+
+      const params = {
+        pageSize: this.pageSize,
+        pageNum: this.pageNum,
+        startTime: `${rangeTime[0]}`.replace(/-/g, ''),
+        endTime: `${rangeTime[1]}`.replace(/-/g, ''),
+        orderStatus,
+        orderType,
+        orderSourceList: []
+      }
+      if (this.search) {
+        const billCode = this.search
+          .replace(/[;；\r\n]/g, ';')
+          .split(';')
+          .filter(item => !!item)
+          .map(item => item.trim())
+        if (billCode.length > 20) {
+          showTip('最多查询20条运单')
+        }
+        params.billCode = billCode.slice(0, 20)
+        delete params.startTime
+        delete params.endTime
+        delete params.orderStatus
+        delete params.orderSourceList
+      }
+
+      gainWorkOrderListApi(params)
+        .then(res => {
+          // console.log('----res:', res)
+          const result = res.result ? res.result : {}
+          let content = this.listData
+          if (this.pageNum === 1) {
+            content = []
+          }
+          let list = result.data || []
+          const isArr = list && Array.isArray(list)
+          list = isArr ? list : []
+          list = list.map(item => {
+            if (item.orderStartTime) {
+              item.orderStartTime = dayjs(item.orderStartTime).format('YYYY-MM-DD HH:mm:ss')
+            }
+            if (item.processNodeTime) {
+              item.processNodeTime = dayjs(item.processNodeTime).format('YYYY-MM-DD HH:mm:ss')
+            }
+
+            return { ...item }
+          })
+          // console.log('-----0:', list)
+          setTimeout(() => {
+            this.listData = content.concat(list)
+            this.mescroll.endByPage(isArr ? list.length : 0, result.pageCount)
+          }, 500)
+        })
+        .catch(err => {
+          this.mescroll.endByPage(0, 0)
+        })
+    },
+    // 无数据时 展现 邀请下单按钮 点击 跳转邀请下单
+    emptyclick() {
+      // uni.navigateTo({
+      //   url: this.$urls.HOME_INDEX
+      // })
+    },
+    validateSearch(e) {
+      this.$nextTick(() => {
+        // 表情空格过滤
+        this.search = filterEmoji(filterSpace(e.target.value))
+      })
+    },
+    focus() {
+      this.isFocus = true
+    },
+    // 清空搜索运单条件
+    clearWaybill() {
+      this.$nextTick(() => {
+        this.search = ''
+        this.handleSearch()
+      })
+    },
+    // 取消搜索
+    cancelSearch() {
+      this.isFocus = false
+      this.search = ''
+      if (this.search) {
+        this.handleSearch()
+      }
+    },
+    // 刷新搜索条件
+    handleSearch() {
+      this.mescroll.scrollTo(0)
+      this.mescroll.triggerDownScroll()
+    },
+    // 切换tab类型
+    switchTab(e) {
+      this.activeIndex = e
+      if (e === 0) {
+        this.selectH = 228 * 2
+      } else if (e === 1) {
+        this.selectH = 255 * 2
+      } else if (e === 2) {
+        if (this.dateType === 'custom') {
+          this.selectH = 477 * 2
+        } else {
+          this.selectH = 44 * 2
+        }
+      }
+    },
+    // 点击阴影-下拉窗消失
+    hideDropdownList() {
+      this.selectH = 0
+      this.activeIndex = -1
+    },
+    // 选择状态
+    // selectStatus(e) {
+    //   this.$nextTick(() => {
+    //     this.stateName = e.stateName
+    //     this.status = e.status
+    //     this.selectH = e.selectH
+    //     this.handleSearch()
+    //   })
+    // },
+    // 切换时间类型
+    switchTypeByUser(type) {
+      const obj = this.typeFilter(type, this.range, this.selectH)
+
+      this.$nextTick(() => {
+        this.selectH = obj.selectH
+        this.range = JSON.parse(JSON.stringify(obj.date))
+        this.btnText = obj.text
+        this.dateType = type
+        if (this.dateType !== 'custom') {
+          this.handleSearch()
+        }
+      })
+    },
+    // 自定义-确定
+    refreshFilterTime(val) {
+      const obj = this.typeFilter(val.type, val.e, val.selectH)
+      // console.log('----obj:', obj)
+      this.$nextTick(() => {
+        this.selectH = 0
+        this.btnText = obj.text
+        this.range = JSON.parse(JSON.stringify(obj.date))
+        this.dateType = val.type
+        this.handleSearch()
+      })
+    },
+    typeFilter(type, range, h) {
+      const format = 'YYYY-MM-DD'
+      const today = new Date()
+      let text
+      let date = JSON.parse(JSON.stringify(range))
+      let selectH = h
+      switch (type) {
+        case 'today':
+          {
+            selectH = 0
+            text = '今天'
+            const temp = dayjs(today).format(format)
+            date = [temp, temp]
+          }
+          break
+        case 'last_week':
+          selectH = 0
+          text = '近7天'
+          date = [
+            dayjs(new Date())
+              .add(-6, 'day')
+              .format(format),
+            dayjs(new Date())
+              .add(-1)
+              .format(format)
+          ]
+          break
+        case 'last_month':
+          selectH = 0
+          text = '近31天'
+          date = [
+            dayjs(new Date())
+              .add(-30, 'day')
+              .format(format),
+            dayjs(today).format(format)
+          ]
+          break
+        case 'custom':
+          selectH = 477 * 2
+          if (date[0] && date[1]) {
+            const start = date[0].split('-')
+            const end = date[1].split('-')
+            text = `${start[1]}.${start[2]}-${end[1]}.${end[2]}`
+          } else if (date[0] && !date[1]) {
+            const start = date[0].split('-')
+            text = `${start[1]}.${start[2]}-${start[1]}.${start[2]}`
+          } else {
+            text = '自定义'
+          }
+          break
+        default:
+          {
+            selectH = 0
+            text = '今天'
+            const temp = dayjs(today).format(format)
+            date = [temp, temp]
+          }
+          break
+      }
+      return { text, date, selectH }
+    },
+    // 自定义-重置
+    reset() {
+      this.selectH = 0
+      this.btnText = '近七天'
+      this.dateType = 'last_week'
+      this.range = [
+        dayjs(new Date())
+          .add(-6, 'day')
+          .format('YYYY-MM-DD'),
+        dayjs(new Date())
+          .add(-1)
+          .format('YYYY-MM-DD')
+      ]
+      this.handleSearch()
+    },
+    // 查看详情
+    skanDetail(e) {
+      if (!(e && e.billCode)) return
+      uni.navigateTo({
+        url: `${this.$urls.SALESDETAILS}?billCode=${e.billCode}&workCode=${e.workCode}`
+      })
+    },
+    // 扫一扫
+    onCodeScan() {
+      uni.scanCode({
+        fail: err => {
+          console.log('err: ', err)
+        },
+        success: res => {
+          if (res.errMsg != 'scanCode:ok') {
+            return
+          }
+
+          const url = res.path || res.result
+          if (url && isNumber(url)) {
+            // 扫描运单条形码
+            this.$nextTick(() => {
+              // 表情空格过滤
+              this.search = filterEmoji(filterSpace(url))
+            })
+          } else {
+            uni.showModal({
+              title: '提示',
+              content: `无法识别扫描内容`,
+              cancelText: '取消',
+              confirmText: '查看介绍',
+              cancelColor: '#333333',
+              confirmColor: '#006aff',
+              success(res) {
+                // if (res.confirm) {
+                // }
+              }
+            })
+          }
+        }
+      })
+    },
+    typesReset(e) {
+      this.$nextTick(() => {
+        if (this.activeIndex === 0) {
+          this.afterSalesTypes = e
+        } else if (this.activeIndex === 1) {
+          this.afterSalesStatus = e
+        }
+        this.selectH = 0
+        this.handleSearch()
+      })
+    },
+    typesSure(e) {
+      this.$nextTick(() => {
+        if (this.activeIndex === 0) {
+          this.afterSalesTypes = e
+        } else if (this.activeIndex === 1) {
+          this.afterSalesStatus = e
+        }
+        this.selectH = 0
+        this.handleSearch()
+      })
+    },
+    onCancelClick(e) {
+      this.currentItem = e
+      uni.showModal({
+        title: '',
+        content: `您确定要取消运单的${this.cancelText(e)}吗?`,
+        confirmText: '确认',
+        cancelText: '取消',
+        cancelColor: '#333333',
+        confirmColor: '#006aff',
+        success: res => {
+          if (res.confirm) {
+            this.createWorkOrder(e)
+          }
+        }
+      })
+    },
+    createWorkOrder(row) {
+      createWorkOrderApi({
+        billCode: row.billCode,
+        orderType: row.orderTypeCode,
+        cancelStatus: 1
+      })
+        .then(res => {
+          if (res.status) {
+            showTip('取消成功', '', 2000)
+            this.handleSearch()
+            return
+          }
+          this.showModal(res)
+        })
+        .catch(err => {
+          this.showModal(err)
+        })
+    },
+    showModal(err) {
+      const msg = err.message || '网络异常，请稍后重试'
+      uni.showModal({
+        title: `${this.cancelText(this.currentItem)}工单创建失败`,
+        content: msg,
+        confirmText: '我知道了',
+        confirmColor: '#006aff',
+        success: res => {}
+      })
+    }
+  }
+}
+</script>
+<style lang="scss" scoped>
+@import './style.scss';
+</style>
