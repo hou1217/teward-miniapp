@@ -22,6 +22,7 @@ export const ORDERWAY = `${PAGE_PACK}/orderWay/index` // 物流详情 运单轨�
 export const WALLETDEATIL = `${PAGE_ACTIVE}/walletDetail/index` // 钱包明细
 
 // ==============> my 模块 <==============//
+export const CREATE_AFTER_SALE = `${MY}/createAfterSale/createAfterSale` // 发起售后
 export const SALESDETAILS = `${MY}/afterSalesDetail/index` // 售后详情
 export const PREVIEWMEDIA = `${MY}/afterSalesDetail/previewMedia` // 售后详情音视频预览
 export const SALESLIST = `${MY}/afterSalesList/index` // 售后列表

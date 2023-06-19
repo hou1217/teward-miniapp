@@ -23,9 +23,7 @@ export default {
   mounted() {},
   methods: {
     addAfterSales() {
-      uni.navigateTo({
-        url: this.$urls.HOME_INDEX
-      })
+      this.$emit('addAfterSales')
     }
   }
 }

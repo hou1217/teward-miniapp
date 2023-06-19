@@ -367,7 +367,16 @@ export default {
       isWitch: true,
       curBanner: 0,
       list: [quickList.quickSend, quickList.inviteOrders, quickList.sendCode, quickList.queryOde],
-      excusiveList: [menu.wentijian, menu.tuihui, menu.xinxi, menu.serviceWorker],
+      excusiveList: [
+        menu.tuihui,
+        menu.changeAddress,
+        menu.cuijian,
+        menu.chaWeight,
+        menu.mutilAfterSales,
+        menu.myAfterSales,
+        menu.wentijian,
+        menu.serviceWorker
+      ],
       normalList: [normal.kuaidiyuan, normal.genzong, normal.zhangdan, normal.chakuaidi, normal.moban, normal.tifa],
       guidanceMask: false, // 引导封面
       stepSend: true, // 寄件引导

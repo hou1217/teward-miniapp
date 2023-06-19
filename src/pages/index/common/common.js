@@ -1,4 +1,82 @@
 export const menu = {
+  tuihui: {
+    key: 'tuihui',
+    mtjkey: 'tuihui',
+    mustLogin: true,
+    checkNetwork: false,
+    icon: '/static/pages/images/tuihui.png',
+    title: '一键退回',
+    detail: '',
+    url: '/my/createAfterSale/createAfterSale',
+    guideUrl: '/my/createAfterSale/createAfterSale',
+    oldKey: 'olduser-back',
+    eventId: 'home_express_return'
+  },
+  changeAddress: {
+    key: 'changeAddress',
+    mtjkey: 'changeAddress',
+    mustLogin: true,
+    checkNetwork: false,
+    icon: '/static/pages/images/changeAddress.png',
+    title: '改地址/电话',
+    detail: '',
+    url: '/my/createAfterSale/createAfterSale',
+    guideUrl: '/my/createAfterSale/createAfterSale',
+    oldKey: 'changeAddress',
+    eventId: 'changeAddress'
+  },
+  cuijian: {
+    key: 'cuijian',
+    mtjkey: 'cuijian',
+    mustLogin: true,
+    checkNetwork: false,
+    icon: '/static/pages/images/cuijian.png',
+    title: '催件',
+    detail: '',
+    url: '/my/createAfterSale/createAfterSale',
+    guideUrl: '/my/createAfterSale/createAfterSale',
+    oldKey: 'cuijian',
+    eventId: 'cuijian'
+  },
+  chaWeight: {
+    key: 'chaWeight',
+    mtjkey: 'chaWeight',
+    mustLogin: true,
+    checkNetwork: false,
+    icon: '/static/pages/images/chaWeight.png',
+    title: '查重',
+    detail: '',
+    url: '/my/createAfterSale/createAfterSale',
+    guideUrl: '/my/createAfterSale/createAfterSale',
+    oldKey: 'chaWeight',
+    eventId: 'chaWeight'
+  },
+  mutilAfterSales: {
+    key: 'mutilAfterSales',
+    mtjkey: 'mutilAfterSales',
+    mustLogin: true,
+    checkNetwork: false,
+    icon: '/static/pages/images/mutilAfterSales.png',
+    title: '批量售后',
+    detail: '',
+    url: '/my/batchAfterSale/batchAfterSale',
+    guideUrl: '/my/batchAfterSale/batchAfterSale',
+    oldKey: 'mutilAfterSales',
+    eventId: 'mutilAfterSales'
+  },
+  myAfterSales: {
+    key: 'myAfterSales',
+    mtjkey: 'myAfterSales',
+    mustLogin: true,
+    checkNetwork: false,
+    icon: '/static/pages/images/myAfterSales.png',
+    title: '我的售后',
+    detail: '',
+    url: '/my/afterSalesList/index',
+    guideUrl: '/my/afterSalesList/index',
+    oldKey: 'myAfterSales',
+    eventId: 'myAfterSales'
+  },
   wentijian: {
     key: 'wentijian',
     mtjkey: 'wentijian',
@@ -11,32 +89,6 @@ export const menu = {
     guideUrl: '/pages/guide/my-promble/index',
     oldKey: 'olduser-problem',
     eventId: 'home_my_promble'
-  },
-  tuihui: {
-    key: 'tuihui',
-    mtjkey: 'tuihui',
-    mustLogin: true,
-    checkNetwork: false,
-    icon: '/static/pages/images/tuihui.png',
-    title: '一键退回',
-    detail: '',
-    url: '/pagesPackage/sendBack/index',
-    guideUrl: '/pages/guide/express-return/index',
-    oldKey: 'olduser-back',
-    eventId: 'home_express_return'
-  },
-  xinxi: {
-    key: 'xinxi',
-    mtjkey: 'xinxi',
-    mustLogin: true,
-    checkNetwork: false,
-    icon: '/static/pages/images/xinxi.png',
-    title: '改收件信息',
-    detail: '',
-    url: '/pagesPackage/fixReceive/index',
-    guideUrl: '/pages/guide/change-info/index',
-    oldKey: 'olduser-info',
-    eventId: 'home_change_info'
   },
   serviceWorker: {
     key: 'serviceWorker',
@@ -51,42 +103,6 @@ export const menu = {
     oldKey: '',
     eventId: 'service_worker'
   }
-  // paijian: {
-  //   key: 'paijian',
-  //   mtjkey: 'paijian',
-  //   mustLogin: false,
-  //   checkNetwork: false,
-  //   icon: '/static/pages/images/paijian.png',
-  //   title: '派件上门',
-  //   detail: '',
-  //   url: '/pagesPackage/my-problem/index',
-  //   guideUrl: '/pages/guide/my-promble/index',
-  //   oldKey: 'olduser-problem',
-  //   eventId: 'home_my_promble'
-  // },
-  // cuijian: {
-  //   key: 'cuijian',
-  //   mtjkey: 'cuijian',
-  //   mustLogin: false,
-  //   checkNetwork: false,
-  //   icon: '/static/pages/images/cuijian.png',
-  //   title: '快速催件',
-  //   detail: '',
-  //   url: '/pagesPackage/my-problem/index',
-  //   guideUrl: '/pages/guide/my-promble/index',
-  //   oldKey: 'olduser-problem',
-  //   eventId: 'home_my_promble'
-  // },
-  // chazhong: {
-  //   key: 'chazhong',
-  //   mtjkey: 'chazhong',
-  //   mustLogin: false,
-  //   checkNetwork: false,
-  //   icon: '/static/pages/images/chazhong.png',
-  //   title: '自助查重',
-  //   detail: '',
-  //   path: ''
-  // }
 }
 
 export const normal = {
