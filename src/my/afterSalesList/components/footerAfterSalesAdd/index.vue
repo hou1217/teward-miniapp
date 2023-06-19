@@ -24,7 +24,7 @@ export default {
   methods: {
     addAfterSales() {
       uni.navigateTo({
-        url: this.$urls.HOME_INDEX
+        url: this.$urls.CREATE_AFTER_SALE
       })
     }
   }
