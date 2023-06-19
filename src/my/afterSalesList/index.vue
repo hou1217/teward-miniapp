@@ -90,7 +90,7 @@
         <zto-list-empty emptyText="暂无数据"></zto-list-empty>
       </view>
     </mescroll-uni>
-    <footerAfterSalesAdd ref="footerAfterSalesAdd"></footerAfterSalesAdd>
+    <footerAfterSalesAdd ref="footerAfterSalesAdd" @addAfterSales="addAfterSales"></footerAfterSalesAdd>
     <view
       class="tui-dropdownlist-mask"
       :class="[selectH > 0 ? 'tui-mask-show' : '']"
@@ -575,6 +575,11 @@ export default {
         confirmText: '我知道了',
         confirmColor: '#006aff',
         success: res => {}
+      })
+    },
+    addAfterSales() {
+      uni.navigateTo({
+        url: this.$urls.CREATE_AFTER_SALE
       })
     }
   }
