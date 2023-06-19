@@ -117,7 +117,10 @@ export default {
     },
     commonData: {
       handler(val) {
-        if (val?.billCode) this.subForm.billCode = val.billCode
+        if (val?.billCode) {
+          this.subForm.billCode = val.billCode
+          this.onChangeBill()
+        }
       },
       immediate: true
     }
@@ -136,7 +139,6 @@ export default {
       this.onChangeBill()
     },
     async onChangeBill() {
-      console.log('returnType000', this.subForm.billCode)
       if (!this.subForm.billCode) {
         return
       }

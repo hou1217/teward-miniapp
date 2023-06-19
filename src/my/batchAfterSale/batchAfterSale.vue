@@ -10,6 +10,7 @@
           v-model="analysisText"
           placeholder="多个售后用“；”间隔或换行"
           placeholder-class="placeholderClass"
+          maxlength="500"
         ></textarea>
       </view>
     </view>
@@ -17,83 +18,110 @@
       <view v-if="analysisText" class="submitbtn" @click="robotRecognizeMessage">提交</view>
       <view v-else class="submitbtn cannotSubmit">提交</view>
     </view>
+    <process v-if="showPropcess" ref="process"></process>
   </view>
 </template>
 
 <script>
 import { robotRecognizeMessageApi, createWorkOrderApi } from '@/utils/afterSaleApi'
 import { wxGetUserInfo, wxLogin, miniappLogin } from '@/utils/service'
+import Process from './process'
 
 const app = getApp()
 export default {
   name: 'batchAfterSale',
+  components: {
+    Process
+  },
   data() {
     return {
       analysisText: undefined,
       orderNoList: [],
       successList: [],
       faildList: [],
-      createNum: 0
+      createNum: 0,
+      showPropcess: false
     }
   },
   onShow() {
     this.needLoginWechat()
   },
   methods: {
+    onProcess(cur, total) {
+      this.$refs.process.onProcess(cur, total)
+    },
     // 解析运单号
     async robotRecognizeMessage() {
+      const that = this
       try {
         const { status, message, result } = await robotRecognizeMessageApi({ message: this.analysisText })
         this.orderNoList = []
         this.successList = []
         this.faildList = []
         if (status) {
-          if (result && result.length > 0) {
+          if (result?.length > 0) {
             this.orderNoList = result
-            for (let i = 0; i < result.length; i++) {
-              const { billCode, orderTypeCode, orderTypeName } = result[i]
-              this.createWorkOrderApi({ billCode, orderType: orderTypeCode, orderTypeName, statusCode })
-            }
+            this.createNum = 0
+            that.createon()
           }
         } else {
-          uni.showToast(message)
+          uni.showToast({
+            title: message,
+            icon: 'none'
+          })
         }
       } catch (error) {}
     },
+    createon() {
+      const orderNoList = this.orderNoList
+      const { billCode, orderTypeCode, orderTypeName } = orderNoList[this.createNum]
+      console.log(this.createNum, billCode, orderTypeCode, orderTypeName)
+      const params = { billCode, orderType: orderTypeCode, orderTypeName }
+      this.createWorkOrder(params)
+    },
     // 发起售后
-    async createWorkOrderApi(params) {
+    async createWorkOrder(params) {
+      console.log('params====>', params)
       const { billCode, orderType } = params
       try {
-        const { message, success } = await createWorkOrderApi({ billCode, orderType })
+        const { message, success, statusCode } = await createWorkOrderApi({ billCode, orderType })
         this.createNum++
+        this.showPropcess = true
         if (success) {
           this.successList.push({ success, message, ...params })
         } else {
-          this.faildList.push({ success, message, ...params })
+          this.faildList.push({ success, message, statusCode, ...params })
         }
+        this.onProcess(this.createNum, this.orderNoList.length)
         if (this.createNum >= this.orderNoList.length && this.createNum > 0) {
-          if (this.faildList.length > 0) {
-            const successListStr = JSON.stringify(this.successList)
-            const faildListStr = JSON.stringify(this.faildList)
-            uni.navigateTo({
-              url: `/my/batchAfterSale/batchAfterSaleResult?successListStr=${successListStr}&faildListStr=${faildListStr}`
-            })
-          } else {
-            uni.showModal({
-              title: '发起成功',
-              content: `已成功发起${this.successList.length}条,可在售后列表查看`,
-              success(res) {
-                if (res.confirm) {
-                  console.log('用户点击确定')
-                } else if (res.cancel) {
-                  console.log('用户点击取消')
+          setTimeout(() => {
+            this.showPropcess = false
+            if (this.faildList.length > 0) {
+              const successListStr = JSON.stringify(this.successList)
+              const faildListStr = JSON.stringify(this.faildList)
+              uni.navigateTo({
+                url: `/my/batchAfterSale/batchAfterSaleResult?successListStr=${successListStr}&faildListStr=${faildListStr}`
+              })
+            } else {
+              uni.showModal({
+                title: '发起成功',
+                content: `已成功发起${this.successList.length}条,可在售后列表查看`,
+                success(res) {
+                  if (res.confirm) {
+                    console.log('用户点击确定')
+                  } else if (res.cancel) {
+                    console.log('用户点击取消')
+                  }
                 }
-              }
-            })
-          }
+              })
+            }
+          }, 2000)
+        } else {
+          this.createon()
         }
       } catch (error) {
         this.createNum++
+        this.createon()
       }
     },
     // 微信 - 登录判断方法

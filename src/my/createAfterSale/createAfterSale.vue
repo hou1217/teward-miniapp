@@ -114,6 +114,21 @@ export default {
   methods: {
     onSubmit() {
       const orderTypeParent = this.curOrderType
+      const { billCode, linkManPhone } = this.$refs.reback.subForm
+      if (!billCode) {
+        uni.showToast({
+          title: '请输入运单号',
+          icon: 'none'
+        })
+        return
+      }
+      if (!linkManPhone) {
+        uni.showToast({
+          title: '请输入发起人手机号码',
+          icon: 'none'
+        })
+        return
+      }
       if (orderTypeParent === returnType.enumKey) {
         // 售后类型：退回操作
         this.submitReback()
@@ -156,6 +171,13 @@ export default {
       const orderTypeParent = this.curOrderType
       const orderType = this.$refs.reback.curReturnType
       const { billCode, linkManPhone, description, claimAmount } = this.$refs.reback.subForm
+      if (!claimAmount) {
+        uni.showToast({
+          title: '请输入期望理赔金额',
+          icon: 'none'
+        })
+        return
+      }
       this.haddleSubmit({
         orderTypeParent,
         orderType,
@@ -179,6 +201,30 @@ export default {
         newReceiverName,
         newReceiverPhone
       } = this.$refs.reback.subForm
+      if (!newReceiverName) {
+        uni.showToast({
+          title: '请输入新的收件人',
+          icon: 'none'
+        })
+        return
+      }
+      if (!newReceiverPhone) {
+        uni.showToast({
+          title: '请输入新的收件人手机号',
+          icon: 'none'
+        })
+        return
+      }
+      if (
+        editChildren.edit_delivery_address.enumKey === this.curReturnType &&
+        (!newReceiverProvince || !newReceiverCounty || !newReceiver)
+      ) {
+        uni.showToast({
+          title: '请选择省市区',
+          icon: 'none'
+        })
+        return
+      }
       let params = {
         orderTypeParent,
         orderType,
@@ -260,13 +306,7 @@ export default {
       }
       // 切换售后类型时，如果有运单号，需要再次校验运单到信息是否绑单，回退类型时需要额外增加网点的查询
       if (this.commonData?.billCode) {
-        console.log('enumKey', enumKey)
-        console.log('returnType', returnType)
-        console.log('returnType===', enumKey === returnType.enumKey)
-        if (enumKey === returnType.enumKey) {
-          console.log('returnType000')
-          this.$refs.reback.onChangeBill()
-        } else {
+        if (enumKey !== returnType.enumKey) {
           this.billCodeChange({ billCode: this.commonData.billCode })
         }
       }

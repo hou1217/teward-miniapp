@@ -31,7 +31,7 @@
             </view>
           </view>
           <view class="checkitem jusbetten">
-            <view class="checklabelqiwang">期望理赔金额<text>（非必填）</text></view>
+            <view class="checklabelqiwang">期望理赔金额</view>
             <view class="checkinput">
               <input
                 v-model="subForm.claimAmount"

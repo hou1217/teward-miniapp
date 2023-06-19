@@ -7,7 +7,7 @@
             <image src="https://fscdn.zto.com/fs41/M00/5F/E3/CgRRbWSKqXqAB9GdAAAJt8izMRk161.png"></image>
             <text>发起成功{{ successLen }}条</text>
           </view>
-          <view class="viewbtn">去查看</view>
+          <view class="viewbtn" @click="onViewList">去查看</view>
         </view>
       </view>
       <view class="batchresultwrap">
@@ -16,7 +16,6 @@
             <image src="https://fscdn.zto.com/fs41/M0B/CE/E1/CgRReWSKqZKAVBZkAAAIsAY8GDw153.png"></image>
             <text>发起失败{{ faildLen }}条</text>
           </view>
-          <view class="viewbtn">去查看</view>
         </view>
         <view class="errorlist">
           <view v-for="item in faildList" :key="item.billCode" class="errorone">
@@ -62,6 +61,11 @@ export default {
     goBindSheet(item) {
       uni.navigateTo({
         url: `/pagesPackage/center/page/eFace/eFace?companyId=${item.sheetNo}`
+      })
+    },
+    onViewList() {
+      uni.navigateTo({
+        url: `/my/afterSalesList/index`
       })
     }
   }
