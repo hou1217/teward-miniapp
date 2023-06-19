@@ -75,7 +75,6 @@
 </template>
 
 <script>
-import { object } from '@dcloudio/vue-cli-plugin-uni/packages/postcss/tags'
 import { getSiteInfoByBillCodesApi } from '@/utils/afterSaleApi'
 import { returnChildren } from '../orderTypeMap'
 
@@ -123,6 +122,12 @@ export default {
       immediate: true
     }
   },
+  onShow() {
+    console.log('重新加载了')
+  },
+  onLoad() {
+    console.log('重新加载了2')
+  },
   methods: {
     // 选择售后回退类型
     onChangeReturnType(item) {
@@ -131,6 +136,10 @@ export default {
       this.onChangeBill()
     },
     async onChangeBill() {
+      console.log('returnType000', this.subForm.billCode)
+      if (!this.subForm.billCode) {
+        return
+      }
       this.$emit('billCodeChange', { billCode: this.subForm.billCode })
       try {
         const billCodes = this.subForm.billCode

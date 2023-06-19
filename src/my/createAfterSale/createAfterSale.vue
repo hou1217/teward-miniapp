@@ -258,6 +258,18 @@ export default {
       if (this.returnTypeList?.length > 0) {
         this.curReturnType = this.returnTypeList[0].enumKey
       }
+      // 切换售后类型时，如果有运单号，需要再次校验运单到信息是否绑单，回退类型时需要额外增加网点的查询
+      if (this.commonData?.billCode) {
+        console.log('enumKey', enumKey)
+        console.log('returnType', returnType)
+        console.log('returnType===', enumKey === returnType.enumKey)
+        if (enumKey === returnType.enumKey) {
+          console.log('returnType000')
+          this.$refs.reback.onChangeBill()
+        } else {
+          this.billCodeChange({ billCode: this.commonData.billCode })
+        }
+      }
     },
     // 获取所有售后分类
     async getMerchantEnumMap() {
@@ -265,11 +277,7 @@ export default {
         const { status, message, result } = await getMerchantEnumMapApi({})
         if (status) {
           this.merchant_order_type = result?.merchant_order_type || []
-          this.curOrderType = result?.merchant_order_type[0]?.enumKey || undefined
           this.returnTypeList = result?.merchant_order_type[0]?.children || []
-          if (this.returnTypeList?.length > 0) {
-            this.curReturnType = this.returnTypeList[0].enumKey
-          }
         } else {
           uni.showToast({
             title: message,
