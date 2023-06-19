@@ -1,0 +1,259 @@
+<template>
+  <view class="batchwrap">
+    <view class="batchinner">
+      <view class="batchtitle">
+        <text>如何高效批量发起售后，快来看一看</text>
+        <image src="https://fscdn.zto.com/fs21/M01/AC/8C/CgRRhWOGx0WAKcgwAAACZt_HDYE216.png"></image>
+      </view>
+      <view class="batchtext">
+        <textarea
+          v-model="analysisText"
+          placeholder="多个售后用“；”间隔或换行"
+          placeholder-class="placeholderClass"
+          maxlength="500"
+        ></textarea>
+      </view>
+    </view>
+    <view class="submitbtnwrap">
+      <view v-if="analysisText" class="submitbtn" @click="robotRecognizeMessage">提交</view>
+      <view v-else class="submitbtn cannotSubmit">提交</view>
+    </view>
+    <process v-if="showPropcess" ref="process"></process>
+  </view>
+</template>
+
+<script>
+import { robotRecognizeMessageApi, createWorkOrderApi } from '@/utils/afterSaleApi'
+import { wxGetUserInfo, wxLogin, miniappLogin } from '@/utils/service'
+import Process from './process'
+
+const app = getApp()
+export default {
+  name: 'batchAfterSale',
+  components: {
+    Process
+  },
+  data() {
+    return {
+      analysisText: undefined,
+      orderNoList: [],
+      successList: [],
+      faildList: [],
+      createNum: 0,
+      showPropcess: false
+    }
+  },
+  onShow() {
+    this.needLoginWechat()
+  },
+  methods: {
+    onProcess(cur, total) {
+      this.$refs.process.onProcess(cur, total)
+    },
+    // 解析运单号
+    async robotRecognizeMessage() {
+      const that = this
+      try {
+        const { status, message, result } = await robotRecognizeMessageApi({ message: this.analysisText })
+        this.orderNoList = []
+        this.successList = []
+        this.faildList = []
+        if (status) {
+          if (result?.length > 0) {
+            this.orderNoList = result
+            this.createNum = 0
+            that.createon()
+          }
+        } else {
+          uni.showToast({
+            title: message,
+            icon: 'none'
+          })
+        }
+      } catch (error) {}
+    },
+    createon() {
+      const orderNoList = this.orderNoList
+      const { billCode, orderTypeCode, orderTypeName } = orderNoList[this.createNum]
+      console.log(this.createNum, billCode, orderTypeCode, orderTypeName)
+      const params = { billCode, orderType: orderTypeCode, orderTypeName }
+      this.createWorkOrder(params)
+    },
+    // 发起售后
+    async createWorkOrder(params) {
+      console.log('params====>', params)
+      const { billCode, orderType } = params
+      try {
+        const { message, success, statusCode } = await createWorkOrderApi({ billCode, orderType })
+        this.createNum++
+        this.showPropcess = true
+        if (success) {
+          this.successList.push({ success, message, ...params })
+        } else {
+          this.faildList.push({ success, message, statusCode, ...params })
+        }
+        this.onProcess(this.createNum, this.orderNoList.length)
+        if (this.createNum >= this.orderNoList.length && this.createNum > 0) {
+          setTimeout(() => {
+            this.showPropcess = false
+            if (this.faildList.length > 0) {
+              const successListStr = JSON.stringify(this.successList)
+              const faildListStr = JSON.stringify(this.faildList)
+              uni.navigateTo({
+                url: `/my/batchAfterSale/batchAfterSaleResult?successListStr=${successListStr}&faildListStr=${faildListStr}`
+              })
+            } else {
+              uni.showModal({
+                title: '发起成功',
+                content: `已成功发起${this.successList.length}条,可在售后列表查看`,
+                success(res) {
+                  if (res.confirm) {
+                    console.log('用户点击确定')
+                  } else if (res.cancel) {
+                    console.log('用户点击取消')
+                  }
+                }
+              })
+            }
+          }, 2000)
+        } else {
+          this.createon()
+        }
+      } catch (error) {
+        this.createNum++
+        this.createon()
+      }
+    },
+    // 微信 - 登录判断方法
+    needLoginWechat() {
+      return new Promise(resolve => {
+        if (!app.globalData.store.getters.mobile || !app.globalData.store.getters.userInfo) {
+          wxGetUserInfo().then(res => {
+            if (!res) {
+              this.setData({
+                authVisible: true
+              })
+              return false
+            }
+            if (!app.globalData.store.getters.mobile || !app.globalData.store.getters.userInfo) {
+              wxLogin()
+                .then(res => miniappLogin(res))
+                .then(res => {
+                  if (!res) {
+                    uni.showModal({
+                      title: '温馨提示',
+                      content: '登录后才可进行更多操作，请登录',
+                      cancelText: '暂不登录',
+                      confirmText: '立即登录',
+                      cancelColor: '#333333',
+                      confirmColor: '#0659EE',
+                      success(res) {
+                        uni.hideLoading()
+                        if (res.confirm) {
+                          uni.navigateTo({
+                            url: '/pages/authorization/authorization'
+                          })
+                        }
+                      }
+                    })
+                    resolve(false)
+                  }
+                  resolve(true)
+                })
+            } else {
+              resolve(true)
+            }
+          })
+        } else {
+          resolve(true)
+        }
+      })
+    }
+  }
+}
+</script>
+
+<style lang="scss">
+page {
+  width: 100%;
+  height: 100%;
+}
+.batchwrap {
+  width: 100%;
+  height: 100%;
+  padding: 20rpx;
+  padding-bottom: 200rpx;
+  box-sizing: border-box;
+  .batchinner {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    height: 100%;
+    .batchtitle {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      width: 100%;
+      height: 130rpx;
+      background: #e6f0ff;
+      padding: 0 38rpx 50rpx 28rpx;
+      box-sizing: border-box;
+      text {
+        font-size: 28rpx;
+        font-weight: normal;
+        line-height: 36rpx;
+        color: #576176;
+      }
+      image {
+        width: 30rpx;
+        height: 30rpx;
+      }
+    }
+    .batchtext {
+      width: 100%;
+      height: auto;
+      border-radius: 24rpx;
+      background: #ffffff;
+      padding: 38rpx 28rpx;
+      flex: 1 auto;
+      margin-top: -50rpx;
+      box-sizing: border-box;
+      textarea {
+        width: 100%;
+        height: 100%;
+        font-size: 28rpx;
+        color: #232b3a;
+      }
+      .placeholderClass {
+        font-size: 28rpx;
+        color: #8b93a4;
+      }
+    }
+  }
+  .submitbtnwrap {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 180rpx;
+    padding-top: 20rpx;
+    background: #ffffff;
+    box-sizing: border-box;
+    z-index: 10;
+    .submitbtn {
+      width: 600rpx;
+      height: 88rpx;
+      border-radius: 44rpx;
+      line-height: 88rpx;
+      text-align: center;
+      margin: 0 auto;
+      font-size: 32rpx;
+      background: #006aff;
+      color: #ffffff;
+    }
+    .cannotSubmit {
+      background: #99c3ff;
+    }
+  }
+}
+</style>
