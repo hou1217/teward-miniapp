@@ -537,10 +537,10 @@ export default {
       this.currentItem = e
       uni.showModal({
         title: '',
-        content: `您确定要取消运单的${this.cancelText(e)}吗?`,
+        content: `您确定要取消该运单的${e.orderTypeName || ''}吗?`,
         confirmText: '确认',
         cancelText: '取消',
-        cancelColor: '#333333',
+        cancelColor: '#999',
         confirmColor: '#006aff',
         success: res => {
           if (res.confirm) {
