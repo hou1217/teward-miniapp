@@ -3,6 +3,7 @@ import Vuex from 'vuex'
 // import createLogger from '../plugins/logger'
 import * as auth from './auth_modules'
 import * as data from './data_modules'
+import * as afterSales from './afterSales_modules'
 
 class Modules {
   constructor() {
@@ -24,6 +25,7 @@ class Modules {
 const modules = new Modules()
 modules.addModules(auth)
 modules.addModules(data)
+modules.addModules(afterSales)
 Vue.use(Vuex)
 const debug = process.env.NODE_ENV !== 'production'
 

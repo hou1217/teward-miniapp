@@ -1,5 +1,5 @@
 import CryptoJS from 'crypto-js'
-import { getToken, getUploadTokenApi, ZFSPARAMS, parseQualification } from '@/utils/service.js'
+import { getToken, getUploadTokenApi, ZFSPARAMS, parseQualification, getPrivateFileApi } from '@/utils/service.js'
 import { showTip, UUID, picRandomName } from '@/utils/util.js'
 
 export const imageRecognitionMixin = {
@@ -106,6 +106,98 @@ export const imageRecognitionMixin = {
           header,
           name: 'uploadfile',
           fileType: 'image',
+          formData: {
+            ...params
+          },
+          success(res) {
+            // console.log('----uploadFile0:', res)
+            const { status, result } = JSON.parse(res.data)
+            if (status) {
+              resolve(result)
+              // eslint-disable-next-line
+              return
+            }
+            resolve(false)
+          },
+          fail(err) {
+            resolve(false)
+          },
+          complete() {
+            uni.hideLoading()
+          }
+        })
+      })
+    },
+    getPrivateFile(params) {
+      const app_id = ZFSPARAMS.SDAppid
+      const param = {
+        ...params,
+        app_id
+      }
+      return new Promise((resolve, reject) => {
+        getPrivateFileApi(param)
+          .then(res => {
+            resolve(res)
+          })
+          .catch(() => {
+            resolve(false)
+          })
+      })
+    },
+    // 上传音视频
+    upLoadFileMedia(token, imgUrl) {
+      // const that = this
+      // eslint-disable-next-line
+      return new Promise(async resolve => {
+        uni.showLoading({
+          title: '上传中'
+        })
+        let ext = ''
+        const appid = ZFSPARAMS.SDAppid
+        const idx = imgUrl.lastIndexOf('.')
+        if (idx !== -1 && idx < imgUrl.length - 1) {
+          ext = imgUrl.substring(idx + 1, imgUrl.length)
+        }
+        if (ext !== 'mp3' && ext !== 'mp4' && ext !== 'audio' && ext !== 'video') {
+          showTip('只支持上传音视频')
+          resolve(false)
+          return
+        }
+        const filename = UUID() + picRandomName(32)
+        const upload_token = token
+        const nonce = CryptoJS.SHA1(new Date().getTime()).toString()
+        const timestamp = (new Date().getTime() / 1000).toFixed(0)
+        const signature = CryptoJS.SHA1([nonce, timestamp, upload_token].sort().join(''))
+          .toString()
+          .toUpperCase()
+        const params = {
+          ext,
+          filename,
+          upload_token,
+          timestamp,
+          nonce,
+          signature,
+          group: 'private',
+          // uploadfile: imgUrl,
+          appid
+        }
+        // console.log('----uploadFile2:', params)
+        const url = `${ZFSPARAMS.HostName}/UploadFile`
+        const xToken = await getToken()
+        const header = {
+          'X-Token': xToken
+        }
+        // // #ifdef MP-ALIPAY
+        // header['Content-Type'] = 'application/x-www-form-urlencoded'
+        // // #endif
+        // // #ifndef MP-ALIPAY
+        // header['Content-Type'] = 'multipart/form-data'
+        // // #endif
+        uni.uploadFile({
+          url,
+          filePath: imgUrl,
+          header,
+          name: 'uploadfile',
           formData: {
             ...params
           },

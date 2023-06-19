@@ -1,6 +1,7 @@
 const BASE_URL = '/pages'
 const PAGE_PACK = '/pagesPackage'
 const PAGE_ACTIVE = '/pagesActivity'
+const MY = '/my'
 
 // ==============> page 模块 <==============//
 export const HOME_INDEX = `${BASE_URL}/index/index` // 首页
@@ -14,7 +15,15 @@ export const REALNAMEPAGE = `${PAGE_PACK}/realNamePage/index` // 身份证、营
 
 export const CHARGERECORDS = `${PAGE_PACK}/center/page/buySheetHistory/index` // 充值记录
 export const CHARGEREDETAIL = `${PAGE_PACK}/payDetail/index` // 充值详情
-export const PIC_CUT = `${PAGE_PACK}/cutPic/index`  // 裁剪图片
+export const PIC_CUT = `${PAGE_PACK}/cutPic/index` // 裁剪图片
+export const ORDERWAY = `${PAGE_PACK}/orderWay/index` // 物流详情 运单轨迹
 
 // ==============> pagesActivity 模块 <==============//
 export const WALLETDEATIL = `${PAGE_ACTIVE}/walletDetail/index` // 钱包明细
+
+// ==============> my 模块 <==============//
+export const SALESDETAILS = `${MY}/afterSalesDetail/index` // 售后详情
+export const PREVIEWMEDIA = `${MY}/afterSalesDetail/previewMedia` // 售后详情音视频预览
+export const SALESLIST = `${MY}/afterSalesList/index` // 售后列表
+export const REPLYSITE = `${MY}/afterSalesDetail/replySite` // 回复网点
+export const MEDIA_PLAY = `${MY}/afterSalesDetail/mediaPlay` // 播放

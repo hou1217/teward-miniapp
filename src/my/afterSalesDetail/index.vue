@@ -1,0 +1,294 @@
+<template>
+  <view class="container">
+    <view class="container-top">
+      <view class="step">
+        <view v-for="(item, index) in taskSteps" :key="index" class="step-item">
+          <view v-if="index !== 0" class="step-line"></view>
+          <view class="item-active">
+            <view class="item-dot" :class="item.status ? 'item-dot-active' : ''"></view>
+            <view class="step-txt" :class="item.status ? 'step-txt-active' : ''">{{ item.taskName }}</view>
+          </view>
+        </view>
+      </view>
+
+      <view class="panel">
+        <view class="afterSalesInfo">
+          <view class="sales-type"
+            >售后类型：{{ afterSalesDetail.orderTypeName ? afterSalesDetail.orderTypeName : '-' }}</view
+          >
+          <view class="info">
+            <view class="item">
+              <view class="item-name">运单号:</view>
+              <view class="item-txt" @tap.stop="copyCode(afterSalesDetail.billCode)">
+                <view class="item-txt-code">{{ afterSalesDetail.billCode ? afterSalesDetail.billCode : '-' }}</view>
+                <image
+                  v-if="afterSalesDetail.billCode"
+                  class="copy-info"
+                  src="https://fscdn.zto.com/fs21/M02/19/E5/CgRRhGOOkdqAFIbPAAADrI_xIj0842.png"
+                ></image>
+              </view>
+            </view>
+            <view class="item itemTop">
+              <view class="item-name">发起时间:</view>
+              <view class="item-txt">{{ afterSalesDetail.createTime ? afterSalesDetail.createTime : '-' }}</view>
+            </view>
+            <view class="item itemTop">
+              <view class="item-name">发起人:</view>
+              <view class="item-txt">{{ afterSalesDetail.linkMan ? afterSalesDetail.linkMan : '-' }}</view>
+            </view>
+
+            <view class="item itemTop">
+              <view class="item-name">受理网点:</view>
+              <view class="item-txt">{{ afterSalesDetail.acceptSite ? afterSalesDetail.acceptSite : '-' }}</view>
+            </view>
+          </view>
+        </view>
+      </view>
+      <view class="panel">
+        <view class="afterSalesInfo">
+          <view class="sales-type">处理过程</view>
+          <view class="info">
+            <block v-if="processingList && processingList.length > 0">
+              <view v-for="(item, index) in processingList" :key="index" class="list">
+                <view v-if="index === 0" class="now">
+                  <image
+                    class="now-img"
+                    src="https://fscdn.zto.com/fs41/M03/5C/57/CgRRbWSJUJSARXWqAAAEspj3g6c017.png"
+                    mode=""
+                  />
+                </view>
+                <view v-else class="dot">
+                  <image
+                    class="dot-img"
+                    src="https://fscdn.zto.com/fs41/M07/CB/55/CgRReWSJUJSAYsL6AAAEcnq5pcs665.png"
+                    mode=""
+                  />
+                </view>
+                <view v-if="index !== processingList.length - 1" class="linkLine"></view>
+                <view v-if="index !== 0" class="topLine"></view>
+                <view class="information" :class="index === 0 ? 'information-active' : ''">
+                  <view class="time">{{ item.processingTime }}</view>
+                  <view class="txt">{{ item.handlingSpeech }}</view>
+                  <view v-if="item.pictureShowList && item.pictureShowList.length > 0" class="picture">
+                    <view
+                      v-for="(subitem, idex) in item.pictureShowList"
+                      :key="idex"
+                      class="pic-item"
+                      @tap.stop="skanPic(item.pictureShowList, idex)"
+                    >
+                      <image class="pic-item-img" :src="subitem" mode="" />
+                    </view>
+                  </view>
+                  <view v-if="Number(item.docCount) > 0" class="doc" @tap.stop="skanAudioOrVideo(item)">
+                    <image
+                      class="doc-left"
+                      src="https://fscdn.zto.com/fs41/M02/CB/D4/CgRReWSJctCABBHlAAANdLHSbIM205.png"
+                      mode=""
+                    />
+                    <view class="content">文件</view>
+                    <view class="doc-right">
+                      <span>{{ item.docCount }}</span>
+                      <image
+                        class="doc-arrow"
+                        src="https://fscdn.zto.com/fs41/M02/5C/DD/CgRRbWSJdEGAOz2kAAACX-R8BCg005.png"
+                        mode=""
+                      />
+                    </view>
+                  </view>
+                </view>
+              </view>
+            </block>
+          </view>
+        </view>
+      </view>
+    </view>
+    <footer-btns
+      ref="footerBtns"
+      :afterSalesDetail="afterSalesDetail"
+      @concelBack="concelBack"
+      @replySite="replySite"
+      @regainActive="regainActive"
+    ></footer-btns>
+    <!-- 授权弹窗 -->
+    <zto-wx-auth
+      :authVisible="authVisible"
+      :canIUseGetUserProfile="canIUseGetUserProfile"
+      @onCloseAuthPopup="onCloseAuthPopup"
+      @getUserProfile="getUserProfile"
+      @getUserInfo="getUserInfo"
+    ></zto-wx-auth>
+  </view>
+</template>
+<script>
+import dayjs from 'dayjs'
+import { mapMutations } from 'vuex'
+import footerBtns from './components/footerBtns/index'
+import { copyInfo } from '@/utils/util'
+import { commonMixin } from '@/utils/mixins/commonMixin'
+import { showWorkOrderDetailApi } from '@/utils/service'
+import { TASKSTEPS } from '@/constants/constants'
+import { imageRecognitionMixin } from '@/utils/mixins/imageRecognitionMixin'
+
+export default {
+  components: {
+    footerBtns
+  },
+  mixins: [commonMixin, imageRecognitionMixin],
+  data() {
+    return {
+      processingList: [],
+      taskSteps: TASKSTEPS,
+      billCode: '',
+      workCode: '',
+      isLogin: false,
+      afterSalesDetail: {}
+    }
+  },
+  onLoad(options) {
+    this.billCode = options.billCode || ''
+    this.workCode = options.workCode || ''
+  },
+  async onShow() {
+    // 查询登陆情况
+    const res = await this.queryHandleUserAuth()
+    this.isLogin = !!res
+    if (this.isLogin) {
+      await this.initDictData()
+      await this.handleMediaQuery()
+    }
+  },
+  methods: {
+    ...mapMutations(['SET_SALES_DETAIL', 'SET_PROCESSING_ITEM']),
+    // 获取字典相关数据
+    initDictData() {
+      const that = this
+      return new Promise((resolve, reject) => {
+        showWorkOrderDetailApi({ workCode: that.workCode })
+          .then(res => {
+            const result = res.result || {}
+
+            const status = ['third_created', 'third_processing', 'third_finished']
+            const idex = status.findIndex(item => item === result.orderStatusCode)
+            let taskSteps = that.taskSteps
+            taskSteps = taskSteps.map((element, index) => {
+              let status
+              if (index <= idex) {
+                status = 1
+              } else {
+                status = 0
+              }
+
+              return { ...element, status }
+            })
+            that.taskSteps = JSON.parse(JSON.stringify(taskSteps))
+
+            if (result.createTime) {
+              result.createTime = dayjs(result.createTime).format('YYYY-MM-DD HH:mm:ss')
+            }
+            let proList = result.processingProgressInfoList || []
+            proList = proList.map(item => {
+              item.processingTime = dayjs(item.processingTime).format('YYYY-MM-DD HH:mm:ss')
+              item.audioList = item.audioList || []
+              item.videoList = item.videoList || []
+              item.pictureList = item.pictureList || []
+              const pictureShowList = item.pictureList.filter(el => !!el)
+              const docCount = Number(item.audioList.length) + Number(item.videoList.length)
+
+              return { ...item, pictureShowList, docCount }
+            })
+            this.processingList = proList
+            result.orderTypeCode = result.orderType
+            this.afterSalesDetail = result
+            resolve(true)
+          })
+          .catch(err => {
+            resolve(true)
+          })
+      })
+    },
+    async handleMediaQuery() {
+      const that = this
+      const proList = this.processingList
+      const proListPromises = proList.map(async item => {
+        const files = item.pictureList.filter(el => !!el)
+        const audioFiles = item.audioList.filter(el => !!el)
+        const videoFiles = item.videoList.filter(el => !!el)
+        // 根据临时路径名字请求图片https
+        const promises = files.map(async els => {
+          const desp = await that.getPrivateFile({ file_name: els })
+          return desp.result ? desp.result : ''
+        })
+        const resp = await Promise.all(promises)
+
+        const pictureShowList = (resp || []).filter(el => !!el)
+        // 根据临时路径名字请求音频https
+        const autoPromises = audioFiles.map(async els => {
+          const desp = await that.getPrivateFile({ file_name: els })
+          return desp.result ? desp.result : ''
+        })
+        const audioResp = await Promise.all(autoPromises)
+
+        const audioShowList = (audioResp || []).filter(el => !!el)
+        // 根据临时路径名字请求视频https
+        const videoPromises = videoFiles.map(async els => {
+          const desp = await that.getPrivateFile({ file_name: els })
+          return desp.result ? desp.result : ''
+        })
+        const videoResp = await Promise.all(videoPromises)
+
+        const videoShowList = (videoResp || []).filter(el => !!el)
+
+        return { ...item, pictureShowList, audioShowList, videoShowList }
+      })
+
+      const proListResp = await Promise.all(proListPromises)
+      // console.log('------proList:', proListResp)
+      this.processingList = proListResp
+    },
+    concelBack() {},
+    replySite() {
+      if (!(this.afterSalesDetail.billCode && this.workCode)) return
+      const detail = JSON.parse(JSON.stringify(this.afterSalesDetail))
+      this.SET_SALES_DETAIL(detail)
+      uni.navigateTo({
+        url: `${this.$urls.REPLYSITE}?workCode=${this.workCode}&operateType=append`
+      })
+    },
+    regainActive() {
+      if (!(this.afterSalesDetail.billCode && this.workCode)) return
+      const detail = JSON.parse(JSON.stringify(this.afterSalesDetail))
+      this.SET_SALES_DETAIL(detail)
+      uni.navigateTo({
+        url: `${this.$urls.REPLYSITE}?workCode=${this.workCode}&operateType=restart`
+      })
+    },
+    // 复制单号
+    copyCode(waybill) {
+      if (!waybill) return
+      copyInfo(waybill).then(res => {
+        uni.setStorageSync('clipboardSuccess', true)
+      })
+    },
+    skanPic(arr, index) {
+      if (arr[index]) {
+        const imgArr = JSON.parse(JSON.stringify(arr))
+        uni.previewImage({
+          current: index,
+          urls: imgArr,
+          loop: false
+        })
+      }
+    },
+    skanAudioOrVideo(item) {
+      this.SET_PROCESSING_ITEM(JSON.parse(JSON.stringify(item)))
+      uni.navigateTo({
+        url: this.$urls.PREVIEWMEDIA
+      })
+    }
+  }
+}
+</script>
+<style lang="scss" scoped>
+@import '@/scss/themeVar.scss';
+@import './style.scss';
+</style>
