@@ -4,7 +4,7 @@ const { zcat } = require('./zcat.uni.min.js')
 
 const CONTENT_TYPE = 'application/x-www-form-urlencoded; charset=UTF-8'
 
-export const ENV = 'test'
+export const ENV = 'pro'
 
 export const baseUrl = {
   dev: 'https://kdgjxcx.gw-dev.ztosys.com',
@@ -263,7 +263,7 @@ export const invokeAuthenticate = (url, params, version) => {
     } else {
       params.header['X-Ca-Version'] = version
     }
-    if (url === `${baseUrl}/bindEorderAccount` || url === `${baseUrl}/loginWithAlipay` || url === `${baseUrl}/electronicRecharge/getAlipayWallet` || url === `${baseUrl}/createRechargeOrder` || url === `${baseUrl}/electronicRecharge/pageRechargeRecord` || url === `${baseUrl}/gainWorkOrderList` || url === `${baseUrl}/showWorkOrderDetail` || url === `${baseUrl}/workOrderAddComment`) {
+    if (url === `${baseUrl}/bindEorderAccount` || url === `${baseUrl}/loginWithAlipay` || url === `${baseUrl}/electronicRecharge/getAlipayWallet` || url === `${baseUrl}/createRechargeOrder` || url === `${baseUrl}/electronicRecharge/pageRechargeRecord` || url === `${baseUrl}/gainWorkOrderList` || url === `${baseUrl}/showWorkOrderDetail` || url === `${baseUrl}/workOrderAddComment` || url === `${baseUrl}/applyGroupManual`) {
       params.header['content-type'] = 'application/json;charset=UTF-8'
     }
   // #ifdef MP-WEIXIN
@@ -2263,4 +2263,16 @@ export const robotRecognizeMessageApi = params => {
 // 图片根据私有后缀名称转公有链接
 export const getPrivateFileApi = params => {
   return invokeAuthenticate(`${baseUrl}/getPrivateFile`, { data: params }, '1')
+}
+// 查询进入售后客服前的电子面单列表
+export const getElectronicList = params => {
+  return invokeAuthenticate(`${baseUrl}/getElectronicList`, { data: params }, '1')
+}
+// 申请售后客服前的电子面单列表
+export const applyGroupManual = params => {
+  return invokeAuthenticate(`${baseUrl}/applyGroupManual`, { data: params }, '1')
+}
+// 客服签名获取
+export const getWxKfLinkApi = params => {
+  return invokeAuthenticate(`${baseUrl}/wxCom/getWxKfLink`, { data: params }, '1')
 }
