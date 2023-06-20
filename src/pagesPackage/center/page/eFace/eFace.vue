@@ -98,11 +98,11 @@
     </view>
     <view v-if="active === 1" class="content-area">
       <view class="content">
-        <view class="info">
+        <view class="info" :class="options.companyId ? 'disabled' : ''">
           <text class="lable">快递公司</text>
           <view class="info-right">
             <picker
-              :disabled="(oldList && oldList.electronicAccount ? true : false) || shortLinkCode"
+              :disabled="options.companyId || shortLinkCode"
               class="companyPicker"
               range-key="expressName"
               :value="companyIndex"
@@ -125,20 +125,20 @@
           <!--                <input class="input" placeholder="请输入快递公司" placeholder-class="placeholder32" :value="list.expressName" disabled />
 			 -->
         </view>
-        <view v-if="form.expressNo === 'SF'" class="info">
+        <view v-if="form.expressNo === 'SF'" class="info" :class="options.companyId ? 'disabled' : ''">
           <text class="lable">月结号</text>
           <view class="info-right">
             <input
               v-model="form.companyId"
               :password="true"
               class="input"
-              :disabled="oldList && oldList.electronicAccount ? true : false"
+              :disabled="options.companyId"
               placeholder="请输入顺丰月结号"
               placeholder-class="placeholder32"
             />
           </view>
         </view>
-        <view v-else-if="form.expressNo === 'ZTO'" class="info">
+        <view v-else-if="form.expressNo === 'ZTO'" class="info" :class="options.companyId ? 'disabled' : ''">
           <view class="zto-left">
             <view class="zto-left-text">账号</view>
             <view class="zto-left-tips">
@@ -170,13 +170,13 @@
             />
           </view>
         </view>
-        <view v-else class="info">
+        <view v-else class="info" :class="options.companyId ? 'disabled' : ''">
           <text class="lable">面单账号</text>
           <view class="info-right">
             <input
               v-model="form.companyId"
               class="input"
-              :disabled="oldList && oldList.electronicAccount ? true : false"
+              :disabled="options.companyId"
               :placeholder="placeholderText"
               placeholder-class="placeholder32"
             />
@@ -431,6 +431,23 @@
         </picker-view>
       </view>
     </view>
+    <!-- 授权弹窗 -->
+    <van-popup
+      :show="authVisible"
+      custom-class="popup"
+      position="bottom"
+      @close="closeAuthPopup"
+      @click-overlay="closeAuthPopup"
+    >
+      <view class="authPrinterTotol">
+        <view class="closePopup" @tap="closeAuthPopup">x</view>
+        <view class="authText">欢迎使用中通快递管家</view>
+        <button class="authWxLogin" open-type="getUserInfo" lang="zh_CN" @getuserinfo="getUserInfo">
+          <image src="/static/images/wxIco.png" class="wxIco"></image>
+          <view>微信授权</view>
+        </button>
+      </view>
+    </van-popup>
   </view>
 </template>
 
@@ -451,14 +468,20 @@ import {
   bindEorderAccountApi,
   getSelfBindingElectronicSmsCodeApi,
   getSmsCodeCommonApi,
-  getSmsCodeCommonCurrentApi
+  getSmsCodeCommonCurrentApi,
+  wxGetUserInfo,
+  miniappLogin,
+  login,
+  wxLogin
 } from '../../../../utils/service.js'
 import regeneratorRuntime from '../../../../libs/regenerator'
 import { showToast, isBlank, isMobile } from '../../../../utils/util.js'
 import { list } from '../../../../service/data.js'
+import vanPopup from '@/components/popup/index.vue'
 
 const app = getApp()
 export default {
+  components: { vanPopup },
   data() {
     return {
       hasEfaceClass: false,
@@ -527,7 +550,9 @@ export default {
       source: '',
       crmCustomerCode: undefined, // 客户编码
       shortLinkCode: undefined, // 短链分享码
-      isShowTab: false
+      isShowTab: false,
+      authVisible: false,
+      options: {}
     }
   },
   watch: {
@@ -547,64 +572,24 @@ export default {
    * 生命周期函数--监听页面加载
    */
 
-  onLoad(options) {
-    this.getAccountPic()
-    this.getMobilePic()
+  async onLoad(options) {
     uni.setNavigationBarTitle({
       title: '绑定面单账号'
     })
     console.log(options)
+    this.options = options
     this.source = options.source || ''
-
-    if (options.eList) {
-      const eList = JSON.parse(options.eList)
-      const index = this.companyList.findIndex(item => item.expressNo === eList.expressCode)
-      if (index !== -1) {
-        this.companyIndex = index
-      }
-      const listData = {
-        expressName: eList.companyName,
-        expressNo: eList.expressCode,
-        companyId: eList.electronicAccount,
-        interSecrest: '********'
-      }
-      if (eList.expressCode === 'ZTO') {
-        listData.siteCode = eList.siteCode
-        this.siteCode = eList.siteCode
-        this.siteName = eList.siteName
-      }
-      this.setData({
-        oldList: eList,
-        form: listData
-      })
-      if (eList.expressCode === 'ST') {
-        this.form.siteName = eList.siteName
-      }
-      console.log(this.form)
-    }
-
-    /**
-     * 客户编码落地页shortLinkCode：短链code，crmCustomerCode：客户编码
-     */
-    this.shortLinkCode = options?.shortLinkCode
-    if (options?.crmCustomerCode) {
-      this.form.companyId = options?.crmCustomerCode
-      this.checkAccount()
-    }
-    if (!options?.shortLinkCode) {
-      this.getElectronicPatternApi()
-    }
-    this.isShowTab = true
-
-    if (options?.companyId) {
-      this.form.companyId = options?.companyId
-      this.checkAccount()
+    if (app.globalData.store.getters.mobile) {
+      await this.loadPage()
     }
   },
   /**
    * 生命周期函数--监听页面显示
    */
-  onShow() {
+  async onShow() {
+    const res = await this.handleUserAuth()
+    console.log('denglu=========', res)
+    if (!res) return
     const pages = getCurrentPages()
     const currPage = pages[pages.length - 1]
     if (currPage.data.changeMobile == undefined || currPage.data.changeMobile === '') {
