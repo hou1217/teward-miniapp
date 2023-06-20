@@ -572,6 +572,7 @@ export default {
       uni.showModal({
         title: `${this.cancelText(this.currentItem)}工单创建失败`,
         content: msg,
+        showCancel: false,
         confirmText: '我知道了',
         confirmColor: '#006aff',
         success: res => {}

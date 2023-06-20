@@ -41,14 +41,7 @@
       </view>
     </view>
 
-    <view
-      v-if="
-        ['return_to_sender', 'return_to_net_code', 'edit_delivery_address', 'modify_recipient_contact_number'].includes(
-          item.orderTypeCode
-        )
-      "
-      class="bottomView"
-    >
+    <view v-if="isCanIntercept(item)" class="bottomView">
       <view class="detail" @tap.stop="onCancelClick(item)"
         ><text>{{ cancelText(item) }}</text></view
       >
@@ -56,7 +49,7 @@
   </view>
 </template>
 <script>
-import { copyInfo } from '@/utils/util'
+import { copyInfo, showTip } from '@/utils/util'
 import { afterSalesCommon } from '@/my/mixins/afterSalesCommon'
 
 export default {
@@ -91,6 +84,12 @@ export default {
       this.$emit('skanDetail', this.item)
     },
     onCancelClick(e) {
+      // if (e.billStatus === 6) {
+      //   const txt = this.cancelText(e.orderTypeCode)
+      //   const tips = `运单已签收，不可${txt}`
+      //   showTip(tips)
+      //   return
+      // }
       this.$emit('onCancelClick', e)
     },
     jumpOrderway(item) {
