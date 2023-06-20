@@ -20,6 +20,15 @@ export const afterSalesCommon = {
         default:
           return ''
       }
+    },
+    isCanIntercept(item) {
+      const { orderTypeCode } = item
+      return !!(
+        orderTypeCode === 'return_to_sender' ||
+        orderTypeCode === 'return_to_net_code' ||
+        orderTypeCode === 'edit_delivery_address' ||
+        orderTypeCode === 'modify_recipient_contact_number'
+      )
     }
   }
 }

@@ -7,8 +7,8 @@ export const menu = {
     icon: '/static/pages/images/tuihui.png',
     title: '一键退回',
     detail: '',
-    url: '/my/createAfterSale/createAfterSale',
-    guideUrl: '/my/createAfterSale/createAfterSale',
+    url: '/my/createAfterSale/createAfterSale?afterSale=return',
+    guideUrl: '/my/createAfterSale/createAfterSale?afterSale=return',
     oldKey: 'olduser-back',
     eventId: 'home_express_return'
   },
@@ -20,8 +20,8 @@ export const menu = {
     icon: '/static/pages/images/changeAddress.png',
     title: '改地址/电话',
     detail: '',
-    url: '/my/createAfterSale/createAfterSale',
-    guideUrl: '/my/createAfterSale/createAfterSale',
+    url: '/my/createAfterSale/createAfterSale?afterSale=edit',
+    guideUrl: '/my/createAfterSale/createAfterSale?afterSale=edit',
     oldKey: 'changeAddress',
     eventId: 'changeAddress'
   },
@@ -33,8 +33,8 @@ export const menu = {
     icon: '/static/pages/images/cuijian.png',
     title: '催件',
     detail: '',
-    url: '/my/createAfterSale/createAfterSale',
-    guideUrl: '/my/createAfterSale/createAfterSale',
+    url: '/my/createAfterSale/createAfterSale?afterSale=reminder',
+    guideUrl: '/my/createAfterSale/createAfterSale?afterSale=reminder',
     oldKey: 'cuijian',
     eventId: 'cuijian'
   },
@@ -46,8 +46,8 @@ export const menu = {
     icon: '/static/pages/images/chaWeight.png',
     title: '查重',
     detail: '',
-    url: '/my/createAfterSale/createAfterSale',
-    guideUrl: '/my/createAfterSale/createAfterSale',
+    url: '/my/createAfterSale/createAfterSale?afterSale=check_goods_weight',
+    guideUrl: '/my/createAfterSale/createAfterSale?afterSale=check_goods_weight',
     oldKey: 'chaWeight',
     eventId: 'chaWeight'
   },
