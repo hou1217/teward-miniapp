@@ -154,6 +154,10 @@ export default {
     const res = await this.queryHandleUserAuth()
     this.isLogin = !!res
     if (this.isLogin) {
+      uni.showLoading({
+        title: '加载中...',
+        mask: true
+      })
       await this.initDictData()
       await this.handleMediaQuery()
     }
@@ -163,10 +167,6 @@ export default {
     // 获取字典相关数据
     initDictData() {
       const that = this
-      uni.showLoading({
-        title: '加载中...',
-        mask: true
-      })
       return new Promise((resolve, reject) => {
         showWorkOrderDetailApi({ workCode: that.workCode })
           .then(res => {
