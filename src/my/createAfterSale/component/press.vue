@@ -11,6 +11,7 @@
               placeholder="请输入运单号(仅支持单个运单号）"
               placeholder-class="placeHolderclass"
               @blur="onChangeBill"
+              @input="billCodeChange"
             />
           </view>
         </view>
@@ -34,6 +35,7 @@
               type="text"
               placeholder="请输入问题描述"
               placeholder-class="placeHolderclass"
+              @input="descriptionChange"
             />
           </view>
         </view>
@@ -63,8 +65,11 @@ export default {
   watch: {
     commonData: {
       handler(val) {
-        if (val?.billCode) this.subForm.billCode = val.billCode
-        this.subForm.linkManPhone = val.linkManPhone
+        if (val) {
+          for (const key in val) {
+            this.subForm[key] = val[key]
+          }
+        }
       },
       immediate: true
     }
@@ -81,8 +86,14 @@ export default {
         description: undefined
       }
     },
+    billCodeChange(e) {
+      this.$emit('upDateCommonData', { billCode: e.detail.value })
+    },
     linkManPhoneChange(e) {
-      this.$emit('upDatePhone', e.detail.value)
+      this.$emit('upDateCommonData', { linkManPhone: e.detail.value })
+    },
+    descriptionChange(e) {
+      this.$emit('upDateCommonData', { description: e.detail.value })
     }
   }
 }

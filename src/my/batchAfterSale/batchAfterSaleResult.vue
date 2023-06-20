@@ -169,7 +169,7 @@ export default {
               width: 100%;
               font-size: 26rpx;
               font-weight: normal;
-              line-height: 26rpx;
+              line-height: 32rpx;
               margin-top: 22rpx;
               color: #eb2a33;
             }

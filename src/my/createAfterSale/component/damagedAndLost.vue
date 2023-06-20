@@ -27,6 +27,7 @@
                 placeholder="请输入运单号(仅支持单个运单号）"
                 placeholder-class="placeHolderclass"
                 @blur="onChangeBill"
+                @input="billCodeChange"
               />
             </view>
           </view>
@@ -35,9 +36,10 @@
             <view class="checkinput">
               <input
                 v-model="subForm.claimAmount"
-                type="text"
+                type="number"
                 placeholder="请输入金额"
                 placeholder-class="placeHolderclass"
+                @input="claimAmountChange"
               />
               <text>元</text>
             </view>
@@ -62,6 +64,7 @@
                 type="text"
                 placeholder="请输入问题描述"
                 placeholder-class="placeHolderclass"
+                @input="descriptionChange"
               />
             </view>
           </view>
@@ -73,6 +76,7 @@
 
 <script>
 import { claimChildren } from '../orderTypeMap'
+import { fetchGoodsNameAndMoneyApi } from '@/utils/afterSaleApi'
 
 export default {
   name: 'damagedAndLost',
@@ -111,8 +115,11 @@ export default {
     },
     commonData: {
       handler(val) {
-        if (val?.billCode) this.subForm.billCode = val.billCode
-        this.subForm.linkManPhone = val.linkManPhone
+        if (val) {
+          for (const key in val) {
+            this.subForm[key] = val[key]
+          }
+        }
       },
       immediate: true
     }
@@ -126,6 +133,7 @@ export default {
     onChangeBill() {
       const { billCode, linkManPhone } = this.subForm
       this.$emit('billCodeChange', { billCode, linkManPhone })
+      this.claimChange()
     },
     init() {
       this.subForm = {
@@ -135,8 +143,58 @@ export default {
         description: undefined
       }
     },
+    async claimChange() {
+      const { status, result, message } = await fetchGoodsNameAndMoneyApi({
+        billCode: this.subForm.billCode
+      })
+      if (status) {
+        this.subForm.claimAmount = result?.paymentMoney
+      } else {
+        uni.showToast({
+          title: message,
+          icon: 'none'
+        })
+      }
+    },
+    billCodeChange(e) {
+      this.$emit('upDateCommonData', { billCode: e.detail.value })
+    },
     linkManPhoneChange(e) {
-      this.$emit('upDatePhone', e.detail.value)
+      this.$emit('upDateCommonData', { linkManPhone: e.detail.value })
+    },
+    descriptionChange(e) {
+      this.$emit('upDateCommonData', { description: e.detail.value })
+    },
+    claimAmountChange(e) {
+      const claimAmount = e.detail.value
+      // 数字校验
+      const isNum = /^\d+(\.\d+)?$/
+      if (!isNum.test(claimAmount)) {
+        uni.showToast({
+          title: '请输入数字',
+          icon: 'none'
+        })
+        return
+      }
+      if (Number(claimAmount) > 500000 || Number(claimAmount) <= 0) {
+        uni.showToast({
+          title: '期望理赔金额必须0~500000元范围内',
+          icon: 'none'
+        })
+        return
+      }
+      // 小数数值支持小数点后2位
+      const reg = /^\d+\.\d{0,2}$/
+      if (value.indexOf('.') !== -1) {
+        if (!reg.test(value)) {
+          uni.showToast({
+            title: '支持小数点后2位',
+            icon: 'none'
+          })
+          return
+        }
+      }
+      this.$emit('upDateCommonData', { claimAmount: e.detail.value })
     }
   }
 }
