@@ -123,9 +123,9 @@
 import dayjs from 'dayjs'
 import { mapMutations } from 'vuex'
 import footerBtns from './components/footerBtns/index'
-import { copyInfo } from '@/utils/util'
+import { copyInfo, showTip } from '@/utils/util'
 import { commonMixin } from '@/utils/mixins/commonMixin'
-import { showWorkOrderDetailApi } from '@/utils/service'
+import { showWorkOrderDetailApi, createWorkOrderApi } from '@/utils/service'
 import { TASKSTEPS } from '@/constants/constants'
 import { imageRecognitionMixin } from '@/utils/mixins/imageRecognitionMixin'
 
@@ -227,7 +227,51 @@ export default {
       // console.log('------proList:', proListResp)
       this.processingList = proListResp
     },
-    concelBack() {},
+    concelBack() {
+      uni.showModal({
+        title: '',
+        content: `您确定要取消该运单的${this.afterSalesDetail.orderTypeName || ''}吗?`,
+        confirmText: '确认',
+        cancelText: '取消',
+        cancelColor: '#999',
+        confirmColor: '#006aff',
+        success: res => {
+          if (res.confirm) {
+            this.createWorkOrder(this.afterSalesDetail)
+          }
+        }
+      })
+    },
+    createWorkOrder(row) {
+      createWorkOrderApi({
+        billCode: row.billCode,
+        orderType: row.orderTypeCode,
+        cancelStatus: 1
+      })
+        .then(async res => {
+          if (res.status) {
+            showTip('取消成功', '', 2000)
+            await this.initDictData()
+            await this.handleMediaQuery()
+            return
+          }
+          this.showModal(res)
+        })
+        .catch(err => {
+          this.showModal(err)
+        })
+    },
+    showModal(err) {
+      const msg = err.message || '网络异常，请稍后重试'
+      uni.showModal({
+        title: `${this.cancelText(this.afterSalesDetail)}工单创建失败`,
+        content: msg,
+        showCancel: false,
+        confirmText: '我知道了',
+        confirmColor: '#006aff',
+        success: res => {}
+      })
+    },
     replySite() {
       if (!(this.afterSalesDetail.billCode && this.workCode)) return
       const detail = JSON.parse(JSON.stringify(this.afterSalesDetail))
