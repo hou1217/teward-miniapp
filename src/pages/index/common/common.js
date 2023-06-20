@@ -44,7 +44,7 @@ export const menu = {
     mustLogin: true,
     checkNetwork: false,
     icon: 'https://fscdn.zto.com/fs41/M08/46/46/CgRRbWSAMEyAJkInAAAGS9flj9M078.png',
-    title: '售后群聊',
+    title: '智能售后',
     detail: '',
     url: '',
     guideUrl: '',
