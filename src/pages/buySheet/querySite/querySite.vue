@@ -108,7 +108,7 @@ export default {
         const sheetCheckedAccount = this.sheetCheckedAccount
         if (sheetCheckedAccount.eleNo) {
           const params = {
-            mobile: item.mobilePhone,
+            mobile: item.mobilePhone || '',
             siteCode: item.siteCode,
             sheetAccount: sheetCheckedAccount.eleNo
           }
