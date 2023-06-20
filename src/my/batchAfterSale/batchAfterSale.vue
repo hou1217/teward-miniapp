@@ -88,6 +88,7 @@ export default {
     // 发起售后
     async createWorkOrder(params) {
       console.log('params====>', params)
+      const that = this
       const { billCode, orderType } = params
       try {
         const { message, success, statusCode } = await createWorkOrderApi({ billCode, orderType })
@@ -103,16 +104,17 @@ export default {
           setTimeout(() => {
             this.showPropcess = false
             if (this.faildList.length > 0) {
+              that.analysisText = ''
               const successListStr = JSON.stringify(this.successList)
               const faildListStr = JSON.stringify(this.faildList)
               uni.navigateTo({
                 url: `/my/batchAfterSale/batchAfterSaleResult?successListStr=${successListStr}&faildListStr=${faildListStr}`
               })
-              this.analysisText = undefined
             } else {
+              that.analysisText = ''
               uni.showModal({
                 title: '发起成功',
-                content: `已成功发起${this.successList.length}条,可在售后列表查看`,
+                content: `已成功发起${that.successList.length}条,可在售后列表查看`,
                 success(res) {
                   if (res.confirm) {
                     uni.navigateTo({
@@ -123,7 +125,6 @@ export default {
                   }
                 }
               })
-              this.analysisText = undefined
             }
           }, 2000)
         } else {
