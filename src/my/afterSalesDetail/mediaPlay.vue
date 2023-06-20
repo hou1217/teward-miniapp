@@ -1,16 +1,6 @@
 <template>
   <view>
-    <view class="video">
-      <video
-        id="myVideo"
-        class="myVideo"
-        :src="src"
-        enable-danmu
-        danmu-btn
-        controls
-        @error="videoErrorCallback"
-      ></video>
-    </view>
+    <video id="myVideo" class="myVideo" :src="src" controls @error="videoErrorCallback"></video>
   </view>
 </template>
 <script>
@@ -20,16 +10,18 @@ export default {
   components: {},
   data() {
     return {
-      src: ''
+      src: '',
+      videoContext: null
     }
   },
   onLoad(options) {
     this.src = decodeURIComponent(options.src) || ''
     console.log('-----media:', this.src)
-    this.play()
   },
 
-  onReady(res) {},
+  onReady(res) {
+    this.play()
+  },
 
   onShow() {},
   methods: {
@@ -37,9 +29,17 @@ export default {
       // console.log('视频错误信息:')
       // console.log(e.target.errMsg)
     },
+
+    fullscreenchange(e) {
+      if (!e.detail.fullScreen) {
+        this.videoContext.stop()
+      }
+    },
     play() {
-      this.videoContext = uni.createVideoContext('myVideo')
-      this.videoContext.autoplay = true
+      this.videoContext = uni.createVideoContext('myVideo', this)
+      this.videoContext.requestFullScreen()
+      this.videoContext.hideStatusBar()
+      this.videoContext.play()
     }
   }
 }

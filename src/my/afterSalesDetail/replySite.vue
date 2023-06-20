@@ -39,7 +39,7 @@
             <view class="addsy" @tap.stop="addPic">
               <image
                 class="addsy-img"
-                src="https://fscdn.zto.com/fs8/M05/C5/10/CgRUnWOIReeACa4-AAAEhqnyEF8305.png"
+                src="https://fscdn.zto.com/fs41/M09/70/D3/CgRRbWSREamAOypoAAADPK53gic869.png"
                 mode=""
               />
             </view>
@@ -55,7 +55,7 @@
               <view class="pic-shan" @tap.stop="clearPic(index)">
                 <image
                   class="pic-clear"
-                  src="https://fscdn.zto.com/fs21/M02/6F/8D/CgRRhWOX1nuAYshoAAAG3uH-wv0076.png"
+                  src="https://fscdn.zto.com/fs41/M09/70/D3/CgRRbWSREamAOypoAAADPK53gic869.png"
                   mode=""
                 />
               </view>

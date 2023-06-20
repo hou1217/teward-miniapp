@@ -211,8 +211,6 @@ export default {
       const proList = this.processingList
       const proListPromises = proList.map(async item => {
         const files = item.pictureList.filter(el => !!el)
-        const audioFiles = item.audioList.filter(el => !!el)
-        const videoFiles = item.videoList.filter(el => !!el)
         // 根据临时路径名字请求图片https
         const promises = files.map(async els => {
           const desp = await that.getPrivateFile({ file_name: els })
@@ -221,24 +219,8 @@ export default {
         const resp = await Promise.all(promises)
 
         const pictureShowList = (resp || []).filter(el => !!el)
-        // 根据临时路径名字请求音频https
-        const autoPromises = audioFiles.map(async els => {
-          const desp = await that.getPrivateFile({ file_name: els })
-          return desp.result ? desp.result : ''
-        })
-        const audioResp = await Promise.all(autoPromises)
 
-        const audioShowList = (audioResp || []).filter(el => !!el)
-        // 根据临时路径名字请求视频https
-        const videoPromises = videoFiles.map(async els => {
-          const desp = await that.getPrivateFile({ file_name: els })
-          return desp.result ? desp.result : ''
-        })
-        const videoResp = await Promise.all(videoPromises)
-
-        const videoShowList = (videoResp || []).filter(el => !!el)
-
-        return { ...item, pictureShowList, audioShowList, videoShowList }
+        return { ...item, pictureShowList }
       })
 
       const proListResp = await Promise.all(proListPromises)
