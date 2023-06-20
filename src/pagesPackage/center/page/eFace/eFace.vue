@@ -744,7 +744,11 @@ export default {
       uni.hideLoading()
       if (res.status) {
         if (res.result && res.result.length > 0) {
-          this.active = 2
+          if (this.options.companyId) {
+            this.active = 1
+          } else {
+            this.active = 2
+          }
           res.result.forEach(item => {
             this.$set(item, 'checked', true)
           })
