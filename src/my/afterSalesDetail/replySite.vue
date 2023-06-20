@@ -148,6 +148,12 @@ export default {
   onLoad(options) {
     this.workCode = options.workCode || ''
     this.operateType = options.operateType || 'append'
+    if (this.operateType === 'restart') {
+      uni.setNavigationBarTitle({
+        title: '重新激活'
+      })
+      this.placeholder = `请输入重新激活的内容 （必填）...`
+    }
   },
   async onShow() {
     // 查询登陆情况
