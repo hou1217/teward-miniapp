@@ -198,7 +198,7 @@ export default {
     },
     // 面单手机号验证成功
     sheetCheckSuccess() {
-      this.checkSheet(this.sheetItem)
+      this.getPrice(this.sheetItem)
     },
     changeSiteName(e) {
       const value = e.target.value
