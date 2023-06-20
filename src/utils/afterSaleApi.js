@@ -28,3 +28,7 @@ export const getSiteInfoByBillCodesApi = params => {
 export const checkMerchantBillCodeWithBillInfoApi = params => {
   return invokeAuthenticate(`${baseUrl}/checkMerchantBillCodeWithBillInfo`, { data: params }, '1')
 }
+// 查询订单金额
+export const fetchGoodsNameAndMoneyApi = params => {
+  return invokeAuthenticate(`${baseUrl}/fetchGoodsNameAndMoney`, { data: params }, '1')
+}

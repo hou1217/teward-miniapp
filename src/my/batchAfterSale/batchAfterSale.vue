@@ -18,7 +18,7 @@
       <view v-if="analysisText" class="submitbtn" @click="robotRecognizeMessage">提交</view>
       <view v-else class="submitbtn cannotSubmit">提交</view>
     </view>
-    <process v-if="showPropcess" ref="process"></process>
+    <process ref="process" :showPropcess="showPropcess"></process>
   </view>
 </template>
 
@@ -53,6 +53,7 @@ export default {
       })
     },
     onProcess(cur, total) {
+      console.log('this.$refs.process', this.$refs.process)
       this.$refs.process.onProcess(cur, total)
     },
     // 解析运单号
@@ -107,26 +108,29 @@ export default {
               uni.navigateTo({
                 url: `/my/batchAfterSale/batchAfterSaleResult?successListStr=${successListStr}&faildListStr=${faildListStr}`
               })
+              this.analysisText = undefined
             } else {
               uni.showModal({
                 title: '发起成功',
                 content: `已成功发起${this.successList.length}条,可在售后列表查看`,
                 success(res) {
                   if (res.confirm) {
-                    console.log('用户点击确定')
+                    uni.navigateTo({
+                      url: `/my/afterSalesList/index`
+                    })
                   } else if (res.cancel) {
                     console.log('用户点击取消')
                   }
                 }
               })
+              this.analysisText = undefined
             }
           }, 2000)
         } else {
           this.createon()
         }
       } catch (error) {
-        this.createNum++
-        this.createon()
+        console.log('Error', error)
       }
     },
     // 微信 - 登录判断方法

@@ -38,6 +38,7 @@
                 placeholder="请输入运单号(仅支持单个运单号）"
                 placeholder-class="placeHolderclass"
                 @blur="onChangeBill"
+                @input="billCodeChange"
               />
             </view>
           </view>
@@ -49,6 +50,7 @@
                 placeholder-class="placeHolderclass"
                 type="text"
                 placeholder="请输入新的收件人姓名"
+                @input="newReceiverNameChange"
               />
             </view>
           </view>
@@ -60,6 +62,7 @@
                 placeholder-class="placeHolderclass"
                 type="text"
                 placeholder="请输入新的收件人手机号"
+                @input="newReceiverPhoneChange"
               />
             </view>
           </view>
@@ -80,6 +83,7 @@
                 placeholder-class="placeHolderclass"
                 type="text"
                 placeholder="请输入新的收件人详细地址"
+                @input="newReceiverAddressChange"
               />
             </view>
           </view>
@@ -103,6 +107,7 @@
                 placeholder-class="placeHolderclass"
                 type="text"
                 placeholder="请输入问题描述"
+                @input="descriptionChange"
               />
             </view>
           </view>
@@ -113,7 +118,7 @@
 </template>
 
 <script>
-import { analysisAddressApi } from '@/utils/afterSaleApi'
+import { analysisAddressApi, checkMerchantBillCodeWithBillInfoApi } from '@/utils/afterSaleApi'
 import { editChildren } from '../orderTypeMap'
 
 export default {
@@ -134,7 +139,6 @@ export default {
   },
   data() {
     return {
-      regioner: undefined,
       analisisText: '',
       editChildren,
       subForm: {
@@ -151,6 +155,14 @@ export default {
       curReturnType: undefined
     }
   },
+  computed: {
+    regioner() {
+      if (this.subForm.newReceiverProvince) {
+        return `${this.subForm.newReceiverProvince},${this.subForm.newReceiverCity},${this.subForm.newReceiverCounty}`
+      }
+      return undefined
+    }
+  },
   watch: {
     curType: {
       handler(val) {
@@ -160,8 +172,11 @@ export default {
     },
     commonData: {
       handler(val) {
-        if (val?.billCode) this.subForm.billCode = val.billCode
-        this.subForm.linkManPhone = val.linkManPhone
+        if (val) {
+          for (const key in val) {
+            this.subForm[key] = val[key]
+          }
+        }
       },
       immediate: true
     }
@@ -191,7 +206,6 @@ export default {
           this.subForm.newReceiverCity = city
           this.subForm.newReceiverCounty = district
           this.subForm.newReceiverAddress = address
-          this.regioner = `${province},${city},${district}`
         } else {
           uni.showToast({
             title: message,
@@ -206,11 +220,44 @@ export default {
       this.subForm.newReceiverProvince = province
       this.subForm.newReceiverCity = city
       this.subForm.newReceiverCounty = country
-      this.regioner = `${province},${city},${country}`
+
+      this.$emit('upDateCommonData', {
+        newReceiverProvince: province,
+        newReceiverCity: city,
+        newReceiverCounty: country
+      })
     },
     onChangeBill() {
-      const { billCode, linkManPhone } = this.subForm
-      this.$emit('billCodeChange', { billCode, linkManPhone })
+      const { billCode } = this.subForm
+      this.checkMerchantBillCodeWithBillInfo({ billCode })
+    },
+    async checkMerchantBillCodeWithBillInfo(params) {
+      const { status, result, message, statusCode } = await checkMerchantBillCodeWithBillInfoApi(params)
+      if (status) {
+        const { receiveName, receiveMobile } = result
+        this.subForm.newReceiverName = receiveName || ''
+        this.subForm.newReceiverPhone = receiveMobile || ''
+      } else if (!status && statusCode === 502) {
+        uni.showModal({
+          title: '当前运单对应的电子面单号暂未绑定，请绑定后重试',
+          cancelText: '取消',
+          confirmText: '去绑单',
+          success: res => {
+            if (res.confirm) {
+              uni.navigateTo({
+                url: `/pagesPackage/center/page/eFace/eFace?companyId=${result.elecId}`
+              })
+            } else {
+              console.log('用户取消了绑单')
+            }
+          }
+        })
+      } else {
+        uni.showToast({
+          title: message,
+          icon: 'none'
+        })
+      }
     },
     init() {
       this.subForm = {
@@ -225,8 +272,23 @@ export default {
         newReceiverPhone: undefined
       }
     },
+    newReceiverNameChange(e) {
+      this.$emit('upDateCommonData', { newReceiverName: e.detail.value })
+    },
+    newReceiverPhoneChange(e) {
+      this.$emit('upDateCommonData', { newReceiverPhone: e.detail.value })
+    },
+    newReceiverAddressChange(e) {
+      this.$emit('upDateCommonData', { newReceiverAddress: e.detail.value })
+    },
+    billCodeChange(e) {
+      this.$emit('upDateCommonData', { billCode: e.detail.value })
+    },
     linkManPhoneChange(e) {
-      this.$emit('upDatePhone', e.detail.value)
+      this.$emit('upDateCommonData', { linkManPhone: e.detail.value })
+    },
+    descriptionChange(e) {
+      this.$emit('upDateCommonData', { description: e.detail.value })
     }
   }
 }

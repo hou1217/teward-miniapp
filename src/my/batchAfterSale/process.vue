@@ -1,5 +1,5 @@
 <template>
-  <view class="processwraps">
+  <view v-if="showPropcess" class="processwraps">
     <view class="processinner">
       <view class="progress_box">
         <canvas class="progress_bg" canvas-id="canvasProgressbg"> </canvas>
@@ -16,6 +16,12 @@
 <script>
 export default {
   name: 'processwrap',
+  props: {
+    showPropcess: {
+      type: Boolean,
+      default: false
+    }
+  },
   data() {
     return {
       progress_txt: '0/0',

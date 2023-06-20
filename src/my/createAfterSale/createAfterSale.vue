@@ -23,7 +23,7 @@
       :returnTypeList="returnTypeList"
       :commonData="commonData"
       @billCodeChange="billCodeChange"
-      @upDatePhone="upDatePhone"
+      @upDateCommonData="upDateCommonData"
     ></reback>
     <!-- 催件、查重、签到未收到等 -->
     <press
@@ -31,7 +31,7 @@
       ref="reback"
       :commonData="commonData"
       @billCodeChange="billCodeChange"
-      @upDatePhone="upDatePhone"
+      @upDateCommonData="upDateCommonData"
     ></press>
     <!-- 修改地址和电话 -->
     <change-adress-or-phone
@@ -41,7 +41,7 @@
       :returnTypeList="returnTypeList"
       :commonData="commonData"
       @billCodeChange="billCodeChange"
-      @upDatePhone="upDatePhone"
+      @upDateCommonData="upDateCommonData"
     ></change-adress-or-phone>
     <!-- 破损少件 -->
     <damaged-and-lost
@@ -51,7 +51,7 @@
       :returnTypeList="returnTypeList"
       :commonData="commonData"
       @billCodeChange="billCodeChange"
-      @upDatePhone="upDatePhone"
+      @upDateCommonData="upDateCommonData"
     ></damaged-and-lost>
 
     <view class="submitbtnwrap">
@@ -126,8 +126,8 @@ export default {
     await this.getMerchantEnumMap()
     this.commonData.linkManPhone = app.globalData.store.getters.mobile
 
-    if (options?.saleType) {
-      const curSale = this.merchant_order_type.find(ele => ele.enumKey === options.saleType)
+    if (options?.afterSale) {
+      const curSale = this.merchant_order_type.find(ele => ele.enumKey === options.afterSale)
       if (curSale) this.onChangeOrderType(curSale)
     }
   },
@@ -237,10 +237,17 @@ export default {
       }
       if (
         editChildren.edit_delivery_address.enumKey === this.curReturnType &&
-        (!newReceiverProvince || !newReceiverCounty || !newReceiver)
+        (!newReceiverProvince || !newReceiverCounty || !newReceiverCounty)
       ) {
         uni.showToast({
           title: '请选择省市区',
+          icon: 'none'
+        })
+        return
+      }
+      if (editChildren.edit_delivery_address.enumKey === this.curReturnType && !newReceiverAddress) {
+        uni.showToast({
+          title: '请输入地址',
           icon: 'none'
         })
         return
@@ -273,10 +280,19 @@ export default {
         const { status, message } = await createWorkOrderApi(params)
         if (status) {
           uni.showToast({
-            title: message,
+            title: '发起成功',
             icon: 'none'
           })
           this.$refs.reback.init()
+          this.commonData = {
+            linkManPhone: app.globalData.store.getters.mobile,
+            billCode: undefined
+          }
+          setTimeout(() => {
+            uni.navigateTo({
+              url: `/my/afterSalesList/index`
+            })
+          }, 2000)
         } else {
           uni.showToast({
             title: message,
@@ -309,7 +325,7 @@ export default {
             }
           }
         })
-      } else {
+      } else if (!status) {
         uni.showToast({
           title: message,
           icon: 'none'
@@ -348,7 +364,6 @@ export default {
     },
     billCodeChange(data) {
       console.log('datat====>', data)
-      this.commonData = data
       this.checkMerchantBillCodeWithBillInfo({ billCode: data.billCode })
     },
     // 微信 - 登录判断方法
@@ -396,8 +411,8 @@ export default {
         }
       })
     },
-    upDatePhone(data) {
-      this.commonData.linkManPhone = data
+    upDateCommonData(data) {
+      this.commonData = { ...this.commonData, ...data }
     }
   }
 }
