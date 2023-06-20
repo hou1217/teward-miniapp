@@ -53,6 +53,7 @@
                 type="text"
                 placeholder="请输入发起人电话"
                 placeholder-class="placeHolderclass"
+                @input="linkManPhoneChange"
               />
             </view>
           </view>
@@ -78,7 +79,6 @@
 import { getSiteInfoByBillCodesApi } from '@/utils/afterSaleApi'
 import { returnChildren } from '../orderTypeMap'
 
-const app = getApp()
 export default {
   name: 'reback',
   props: {
@@ -102,7 +102,7 @@ export default {
         billCode: undefined,
         siteName: undefined,
         sendMan: undefined,
-        linkManPhone: app.globalData.store.getters.mobile,
+        linkManPhone: undefined,
         description: undefined
       },
       curReturnType: undefined
@@ -121,15 +121,10 @@ export default {
           this.subForm.billCode = val.billCode
           this.onChangeBill()
         }
+        this.subForm.linkManPhone = val.linkManPhone
       },
       immediate: true
     }
-  },
-  onShow() {
-    console.log('重新加载了')
-  },
-  onLoad() {
-    console.log('重新加载了2')
   },
   methods: {
     // 选择售后回退类型
@@ -142,7 +137,8 @@ export default {
       if (!this.subForm.billCode) {
         return
       }
-      this.$emit('billCodeChange', { billCode: this.subForm.billCode })
+      const { billCode, linkManPhone } = this.subForm
+      this.$emit('billCodeChange', { billCode, linkManPhone })
       try {
         const billCodes = this.subForm.billCode
         const orderType = this.curReturnType
@@ -169,9 +165,12 @@ export default {
         billCode: undefined,
         siteName: undefined,
         sendMan: undefined,
-        linkManPhone: app.globalData.store.getters.mobile,
+        linkManPhone: this.commonData.linkManPhone,
         description: undefined
       }
+    },
+    linkManPhoneChange(e) {
+      this.$emit('upDatePhone', e.detail.value)
     }
   }
 }

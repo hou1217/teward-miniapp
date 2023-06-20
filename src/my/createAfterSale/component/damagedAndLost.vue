@@ -50,6 +50,7 @@
                 type="text"
                 placeholder="请输入发起人电话"
                 placeholder-class="placeHolderclass"
+                @input="linkManPhoneChange"
               />
             </view>
           </view>
@@ -73,7 +74,6 @@
 <script>
 import { claimChildren } from '../orderTypeMap'
 
-const app = getApp()
 export default {
   name: 'damagedAndLost',
   props: {
@@ -96,7 +96,7 @@ export default {
       subForm: {
         billCode: undefined,
         claimAmount: '',
-        linkManPhone: app.globalData.store.getters.mobile,
+        linkManPhone: undefined,
         description: undefined
       },
       curReturnType: undefined
@@ -112,6 +112,7 @@ export default {
     commonData: {
       handler(val) {
         if (val?.billCode) this.subForm.billCode = val.billCode
+        this.subForm.linkManPhone = val.linkManPhone
       },
       immediate: true
     }
@@ -123,15 +124,19 @@ export default {
       this.curReturnType = enumKey
     },
     onChangeBill() {
-      this.$emit('billCodeChange', { billCode: this.subForm.billCode })
+      const { billCode, linkManPhone } = this.subForm
+      this.$emit('billCodeChange', { billCode, linkManPhone })
     },
     init() {
       this.subForm = {
         billCode: undefined,
         claimAmount: '',
-        linkManPhone: app.globalData.store.getters.mobile,
+        linkManPhone: this.commonData.linkManPhone,
         description: undefined
       }
+    },
+    linkManPhoneChange(e) {
+      this.$emit('upDatePhone', e.detail.value)
     }
   }
 }
