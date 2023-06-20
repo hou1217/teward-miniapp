@@ -815,11 +815,6 @@ export default {
           this.setData({
             siteList: res.result.siteInfoCOList || [],
             siteIndex: null,
-            // siteName: '',
-            // siteCode: '',
-            // 'form.siteCode': '',
-            // 'form.siteName': '',
-            'form.mobile': '',
             efaceList: res.result.sheetCoList || []
           })
           if (this.options.siteCode) {
@@ -829,6 +824,7 @@ export default {
             this.setData({
               siteName: siteInfo[0].siteName,
               siteCode: siteInfo[0].siteCode,
+              'form.mobile': siteInfo[0].contactNumber,
               'form.siteCode': siteInfo[0].siteCode,
               'form.siteName': siteInfo[0].siteName
             })
