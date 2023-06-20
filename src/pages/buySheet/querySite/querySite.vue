@@ -120,6 +120,7 @@ export default {
             if (item.mobilePhone) {
               this.sheetItem = item
               this.sheetItem.mobilePhone = item.mobilePhone
+              this.sheetItem.eleNo = sheetCheckedAccount.eleNo
               this.$refs.mobilePopup.open()
             } else {
               uni.showModal({
