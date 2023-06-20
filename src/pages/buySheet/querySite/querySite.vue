@@ -108,7 +108,7 @@ export default {
         const sheetCheckedAccount = this.sheetCheckedAccount
         if (sheetCheckedAccount.eleNo) {
           const params = {
-            mobile: sheetCheckedAccount.mobilePhone,
+            mobile: item.mobilePhone,
             siteCode: item.siteCode,
             sheetAccount: sheetCheckedAccount.eleNo
           }
@@ -117,9 +117,9 @@ export default {
           const res = await electronicAccountAuth(params)
           if (!res.status) {
             uni.hideLoading()
-            if (sheetCheckedAccount.mobilePhone) {
+            if (item.mobilePhone) {
               this.sheetItem = item
-              this.sheetItem.mobilePhone = sheetCheckedAccount.mobilePhone
+              this.sheetItem.mobilePhone = item.mobilePhone
               this.$refs.mobilePopup.open()
             } else {
               uni.showModal({
