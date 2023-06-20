@@ -23,9 +23,16 @@
       :returnTypeList="returnTypeList"
       :commonData="commonData"
       @billCodeChange="billCodeChange"
+      @upDatePhone="upDatePhone"
     ></reback>
     <!-- 催件、查重、签到未收到等 -->
-    <press v-if="isShowPressAndsoon" ref="reback" :commonData="commonData" @billCodeChange="billCodeChange"></press>
+    <press
+      v-if="isShowPressAndsoon"
+      ref="reback"
+      :commonData="commonData"
+      @billCodeChange="billCodeChange"
+      @upDatePhone="upDatePhone"
+    ></press>
     <!-- 修改地址和电话 -->
     <change-adress-or-phone
       v-if="curOrderType === editer.enumKey"
@@ -34,6 +41,7 @@
       :returnTypeList="returnTypeList"
       :commonData="commonData"
       @billCodeChange="billCodeChange"
+      @upDatePhone="upDatePhone"
     ></change-adress-or-phone>
     <!-- 破损少件 -->
     <damaged-and-lost
@@ -43,6 +51,7 @@
       :returnTypeList="returnTypeList"
       :commonData="commonData"
       @billCodeChange="billCodeChange"
+      @upDatePhone="upDatePhone"
     ></damaged-and-lost>
 
     <view class="submitbtnwrap">
@@ -91,7 +100,10 @@ export default {
       editer,
       claim,
       submitFlag: true,
-      commonData: {}
+      commonData: {
+        linkManPhone: app.globalData.store.getters.mobile,
+        billCode: undefined
+      }
     }
   },
   computed: {
@@ -107,9 +119,17 @@ export default {
       ].includes(this.curOrderType)
     }
   },
-  async onShow() {
+  onShow() {},
+  async onLoad(options) {
+    console.log('options===>', options)
     await this.needLoginWechat()
-    this.getMerchantEnumMap()
+    await this.getMerchantEnumMap()
+    this.commonData.linkManPhone = app.globalData.store.getters.mobile
+
+    if (options?.saleType) {
+      const curSale = this.merchant_order_type.find(ele => ele.enumKey === options.saleType)
+      if (curSale) this.onChangeOrderType(curSale)
+    }
   },
   methods: {
     onSubmit() {
@@ -327,8 +347,9 @@ export default {
       } catch (error) {}
     },
     billCodeChange(data) {
+      console.log('datat====>', data)
       this.commonData = data
-      this.checkMerchantBillCodeWithBillInfo(data)
+      this.checkMerchantBillCodeWithBillInfo({ billCode: data.billCode })
     },
     // 微信 - 登录判断方法
     needLoginWechat() {
@@ -374,6 +395,9 @@ export default {
           resolve(true)
         }
       })
+    },
+    upDatePhone(data) {
+      this.commonData.linkManPhone = data
     }
   }
 }

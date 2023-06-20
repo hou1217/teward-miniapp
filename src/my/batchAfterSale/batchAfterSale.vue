@@ -1,7 +1,7 @@
 <template>
   <view class="batchwrap">
     <view class="batchinner">
-      <view class="batchtitle">
+      <view class="batchtitle" @click="onExplain">
         <text>如何高效批量发起售后，快来看一看</text>
         <image src="https://fscdn.zto.com/fs21/M01/AC/8C/CgRRhWOGx0WAKcgwAAACZt_HDYE216.png"></image>
       </view>
@@ -47,6 +47,11 @@ export default {
     this.needLoginWechat()
   },
   methods: {
+    onExplain() {
+      uni.navigateTo({
+        url: '/my/batchAfterSale/saleExplain'
+      })
+    },
     onProcess(cur, total) {
       this.$refs.process.onProcess(cur, total)
     },
@@ -205,8 +210,8 @@ page {
         color: #576176;
       }
       image {
-        width: 30rpx;
-        height: 30rpx;
+        width: 36rpx;
+        height: 36rpx;
       }
     }
     .batchtext {
