@@ -184,10 +184,10 @@ export default {
         orderType: orderTypeParent,
         billCode,
         linkManPhone,
-        description
+        description: description || ''
       })
     },
-    submitClaim() {
+    async submitClaim() {
       const orderTypeParent = this.curOrderType
       const orderType = this.$refs.reback.curReturnType
       const { billCode, linkManPhone, description, claimAmount } = this.$refs.reback.subForm
@@ -198,12 +198,16 @@ export default {
         })
         return
       }
+      const isCanSubmit = await this.claimAmountChange(claimAmount)
+      console.log('isCanSubmit', isCanSubmit)
+      if (!isCanSubmit) return
+
       this.haddleSubmit({
         orderTypeParent,
         orderType,
         billCode,
         linkManPhone,
-        description,
+        description: description || '',
         claimAmount
       })
     },
@@ -257,7 +261,7 @@ export default {
         orderType,
         billCode,
         linkManPhone,
-        description,
+        description: description || '',
         newReceiverName,
         newReceiverPhone
       }
@@ -365,6 +369,36 @@ export default {
     billCodeChange(data) {
       console.log('datat====>', data)
       this.checkMerchantBillCodeWithBillInfo({ billCode: data.billCode })
+    },
+    claimAmountChange(claimAmount) {
+      // 数字校验
+      const isNum = /^\d+(\.\d+)?$/
+      if (!isNum.test(claimAmount)) {
+        uni.showToast({
+          title: '请输入数字',
+          icon: 'none'
+        })
+        return false
+      }
+      if (Number(claimAmount) > 500000 || Number(claimAmount) <= 0) {
+        uni.showToast({
+          title: '期望理赔金额必须0~500000元范围内',
+          icon: 'none'
+        })
+        return false
+      }
+      // 小数数值支持小数点后2位
+      const reg = /^\d+\.\d{0,2}$/
+      if (claimAmount.indexOf('.') !== -1) {
+        if (!reg.test(claimAmount)) {
+          uni.showToast({
+            title: '支持小数点后2位',
+            icon: 'none'
+          })
+          return false
+        }
+      }
+      return true
     },
     // 微信 - 登录判断方法
     needLoginWechat() {
