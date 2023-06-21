@@ -104,14 +104,14 @@ export const AFTERSALESTYPES = [
 ]
 
 export const AFTERSALESSTATUS = [
-  {
-    enumKey: 'third_created',
-    enumValue: '已创建',
-    id: 115,
-    name: '已创建',
-    status: 1,
-    selected: false
-  },
+  // {
+  //   enumKey: 'third_created',
+  //   enumValue: '已创建',
+  //   id: 115,
+  //   name: '已创建',
+  //   status: 1,
+  //   selected: false
+  // },
   {
     enumKey: 'third_processing',
     enumValue: '处理中',

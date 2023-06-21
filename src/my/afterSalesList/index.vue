@@ -30,12 +30,11 @@
               mode="aspectFit"
             />
           </view>
-          <view class="flexCenter">
+          <view class="flexCenter" @tap="onCodeScan">
             <image
               mode="widthFix"
               class="scanImage"
               src="https://fscdn.zto.com/fs21/M02/C6/24/CgRRhWOIFOuAVYJNAAAGwGbWk44107.png"
-              @tap="onCodeScan"
             ></image>
           </view>
         </view>
@@ -117,7 +116,7 @@ import ztoWxAuth from '@/components/zto-wx-auth/zto-wx-auth'
 import { createWorkOrderApi, getMerchantEnumMapApi, gainWorkOrderListApi } from '@/utils/service'
 import MescrollUni from '@/uni_modules/mescroll-uni/components/mescroll-uni/mescroll-uni.vue'
 import { filterEmoji, filterSpace } from '@/utils/regExps'
-import { showTip } from '@/utils/util'
+import { showTip, isNumber } from '@/utils/util'
 import tabList from './components/tabList/tabList.vue'
 import footerAfterSalesAdd from './components/footerAfterSalesAdd/index.vue'
 import { commonMixin } from '@/utils/mixins/commonMixin'
@@ -184,7 +183,8 @@ export default {
       isBottom: 130,
       platform: '',
       isLogin: false,
-      currentItem: null
+      currentItem: null,
+      isLoading: false
     }
   },
   watch: {},
@@ -344,7 +344,7 @@ export default {
       if (e === 0) {
         this.selectH = 228 * 2
       } else if (e === 1) {
-        this.selectH = 255 * 2
+        this.selectH = 195 * 2
       } else if (e === 2) {
         if (this.dateType === 'custom') {
           this.selectH = 477 * 2
@@ -483,6 +483,7 @@ export default {
           console.log('err: ', err)
         },
         success: res => {
+          console.log('res: ', res)
           if (res.errMsg != 'scanCode:ok') {
             return
           }
@@ -498,14 +499,10 @@ export default {
             uni.showModal({
               title: '提示',
               content: `无法识别扫描内容`,
-              cancelText: '取消',
-              confirmText: '查看介绍',
-              cancelColor: '#333333',
+              showCancel: false,
+              confirmText: '我知道了',
               confirmColor: '#006aff',
-              success(res) {
-                // if (res.confirm) {
-                // }
-              }
+              success(res) {}
             })
           }
         }
@@ -544,6 +541,8 @@ export default {
         confirmColor: '#006aff',
         success: res => {
           if (res.confirm) {
+            if (this.isLoading) return
+            this.isLoading = true
             this.createWorkOrder(e)
           }
         }
@@ -556,6 +555,7 @@ export default {
         cancelStatus: 1
       })
         .then(res => {
+          this.isLoading = false
           if (res.status) {
             showTip('取消成功', '', 2000)
             this.handleSearch()
@@ -564,6 +564,7 @@ export default {
           this.showModal(res)
         })
         .catch(err => {
+          this.isLoading = false
           this.showModal(err)
         })
     },

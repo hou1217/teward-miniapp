@@ -137,7 +137,9 @@ export default {
       isLogin: false,
       operateType: 'append', // append 回复网点 restart 重新激活
       upExts: ['jpg', 'jpeg', 'png', 'image'],
-      uploadErr: false
+      uploadErr: false,
+      isLoading: false,
+      isLoadingTwo: false
     }
   },
   computed: {
@@ -148,6 +150,12 @@ export default {
   onLoad(options) {
     this.workCode = options.workCode || ''
     this.operateType = options.operateType || 'append'
+    if (this.operateType === 'restart') {
+      uni.setNavigationBarTitle({
+        title: '重新激活'
+      })
+      this.placeholder = `请输入重新激活的内容 （必填）...`
+    }
   },
   async onShow() {
     // 查询登陆情况
@@ -316,15 +324,18 @@ export default {
         showTip('请输入回复网点的内容', '', 2000)
         return
       }
+      if (this.isLoading) return
       uni.showLoading({
         title: '加载中...',
         mask: true
       })
+      this.isLoading = true
       const { result: data } = await this.robotRecognizeMessage()
       if (data && data.length > 0) {
         const item = data.find(v => v.orderTypeCode)
         if (item && this.salesDetail.orderType !== item.orderTypeCode) {
           uni.hideLoading()
+          this.isLoading = false
           this.showModal(item)
         } else {
           this.comment()
@@ -344,19 +355,26 @@ export default {
         confirmColor: '#006aff',
         success: async res => {
           if (res.confirm) {
+            if (this.isLoadingTwo) return
+            this.isLoadingTwo = true
             try {
               await this.createWorkOrder(item)
               showTip('提交成功', '', 2000)
+              this.isLoadingTwo = false
               this.back()
             } catch (error) {
+              this.isLoadingTwo = false
               showTip(error.message || '网络异常，请稍后重试', '', 2000)
             }
           } else {
+            if (this.isLoadingTwo) return
+            this.isLoadingTwo = true
             try {
               await this.workOrderAddComment()
               showTip('提交成功', '', 2000)
               this.back()
             } catch (error) {
+              this.isLoadingTwo = false
               showTip(error.message || '网络异常，请稍后重试', '', 2000)
             }
           }
@@ -368,9 +386,11 @@ export default {
         await this.workOrderAddComment()
         showTip('提交成功', '', 2000)
         uni.hideLoading()
+        this.isLoading = false
         this.back()
       } catch (error) {
         uni.hideLoading()
+        this.isLoading = false
         showTip(error.message || '网络异常，请稍后重试', '', 2000)
       }
     },

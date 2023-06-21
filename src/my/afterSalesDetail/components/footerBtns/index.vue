@@ -19,6 +19,14 @@
           <text>重新激活</text>
         </view>
       </view>
+      <view v-if="status === 4" class="submit-box">
+        <view class="left-container" @click.stop="concelBack">
+          <text>{{ cancelText(afterSalesDetail) }}</text>
+        </view>
+        <view class="right-container" @click.stop="regainActive">
+          <text>重新激活</text>
+        </view>
+      </view>
     </view>
   </block>
 </template>
@@ -50,7 +58,12 @@ export default {
       if (afterSalesDetail.orderStatusCode !== 'third_finished' && !isFlag) {
         return 2
       }
-      if (afterSalesDetail.orderStatusCode === 'third_finished') return 3
+      if (afterSalesDetail.orderStatusCode === 'third_finished' && !isFlag) {
+        return 3
+      }
+      if (afterSalesDetail.orderStatusCode === 'third_finished' && isFlag) {
+        return 4
+      }
       return 1
     }
   },

@@ -141,7 +141,8 @@ export default {
       billCode: '',
       workCode: '',
       isLogin: false,
-      afterSalesDetail: {}
+      afterSalesDetail: {},
+      isLoading: false
     }
   },
   onLoad(options) {
@@ -153,6 +154,10 @@ export default {
     const res = await this.queryHandleUserAuth()
     this.isLogin = !!res
     if (this.isLogin) {
+      uni.showLoading({
+        title: '加载中...',
+        mask: true
+      })
       await this.initDictData()
       await this.handleMediaQuery()
     }
@@ -199,9 +204,11 @@ export default {
             this.processingList = proList
             result.orderTypeCode = result.orderType
             this.afterSalesDetail = result
+            uni.hideLoading()
             resolve(true)
           })
           .catch(err => {
+            uni.hideLoading()
             resolve(true)
           })
       })
@@ -237,6 +244,8 @@ export default {
         confirmColor: '#006aff',
         success: res => {
           if (res.confirm) {
+            if (this.isLoading) return
+            this.isLoading = true
             this.createWorkOrder(this.afterSalesDetail)
           }
         }
@@ -249,6 +258,7 @@ export default {
         cancelStatus: 1
       })
         .then(async res => {
+          this.isLoading = false
           if (res.status) {
             showTip('取消成功', '', 2000)
             await this.initDictData()
@@ -258,6 +268,7 @@ export default {
           this.showModal(res)
         })
         .catch(err => {
+          this.isLoading = false
           this.showModal(err)
         })
     },

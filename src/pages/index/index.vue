@@ -276,6 +276,7 @@ import { commonMixin } from '@/utils/mixins/commonMixin'
 import { isNumber, getQueryVariable } from '../../utils/util'
 import { normal, menu, quickList } from './common/common'
 import {
+  ENV,
   login,
   wxGetUserInfo,
   miniappLogin,
@@ -367,16 +368,7 @@ export default {
       isWitch: true,
       curBanner: 0,
       list: [quickList.quickSend, quickList.inviteOrders, quickList.sendCode, quickList.queryOde],
-      excusiveList: [
-        menu.tuihui,
-        menu.changeAddress,
-        menu.cuijian,
-        menu.chaWeight,
-        menu.mutilAfterSales,
-        menu.myAfterSales,
-        menu.wentijian,
-        menu.serviceWorker
-      ],
+      // excusiveList: [menu.wentijian, menu.tuihui, menu.xinxi, menu.serviceWorker],
       normalList: [normal.kuaidiyuan, normal.genzong, normal.zhangdan, normal.chakuaidi, normal.moban, normal.tifa],
       guidanceMask: false, // 引导封面
       stepSend: true, // 寄件引导
@@ -386,6 +378,29 @@ export default {
     }
   },
   computed: {
+    excusiveList() {
+      if (ENV === 'pro') {
+        return [
+          menu.tuihui,
+          menu.changeAddress,
+          menu.cuijian,
+          menu.chaWeight,
+          menu.mutilAfterSales,
+          menu.myAfterSales,
+          menu.wentijian,
+          menu.serviceWorker
+        ]
+      }
+      return [
+        menu.tuihui,
+        menu.changeAddress,
+        menu.cuijian,
+        menu.chaWeight,
+        menu.mutilAfterSales,
+        menu.myAfterSales,
+        menu.wentijian
+      ]
+    },
     // 是否已关注公众号
     isUnFollowAccount() {
       let show = false

@@ -24,6 +24,10 @@ export default {
   },
 
   onShow() {},
+  beforeDestroy() {
+    this.videoContext.stop()
+    this.videoContext = null
+  },
   methods: {
     videoErrorCallback(e) {
       // console.log('视频错误信息:')
