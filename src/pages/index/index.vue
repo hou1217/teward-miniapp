@@ -380,9 +380,26 @@ export default {
   computed: {
     excusiveList() {
       if (ENV === 'pro') {
-        return [menu.wentijian, menu.tuihui, menu.xinxi, menu.serviceWorker]
+        return [
+          menu.tuihui,
+          menu.changeAddress,
+          menu.cuijian,
+          menu.chaWeight,
+          menu.mutilAfterSales,
+          menu.myAfterSales,
+          menu.wentijian,
+          menu.serviceWorker
+        ]
       }
-      return [menu.wentijian, menu.tuihui, menu.xinxi]
+      return [
+        menu.tuihui,
+        menu.changeAddress,
+        menu.cuijian,
+        menu.chaWeight,
+        menu.mutilAfterSales,
+        menu.myAfterSales,
+        menu.wentijian
+      ]
     },
     // 是否已关注公众号
     isUnFollowAccount() {
