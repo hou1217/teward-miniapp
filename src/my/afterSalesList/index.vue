@@ -270,6 +270,7 @@ export default {
         delete params.endTime
         delete params.orderStatus
         delete params.orderSourceList
+        delete params.orderType
       }
 
       gainWorkOrderListApi(params)
