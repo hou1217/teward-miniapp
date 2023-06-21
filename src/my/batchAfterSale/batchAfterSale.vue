@@ -107,6 +107,9 @@ export default {
             this.showPropcess = false
             if (this.faildList.length > 0) {
               that.analysisText = ''
+              this.faildList.forEach(ele => {
+                that.analysisText = `${that.analysisText}${ele.billCode}${ele.orderTypeName}\n`
+              })
               const successListStr = JSON.stringify(this.successList)
               const faildListStr = JSON.stringify(this.faildList)
               uni.navigateTo({
