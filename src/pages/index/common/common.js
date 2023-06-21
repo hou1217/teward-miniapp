@@ -44,7 +44,7 @@ export const menu = {
     mustLogin: true,
     checkNetwork: false,
     icon: 'https://fscdn.zto.com/fs41/M07/E0/44/CgRReWSRMZyASEQPAAAINWaoWPA777.png',
-    title: '查重',
+    title: '查重量',
     detail: '',
     url: '/my/createAfterSale/createAfterSale?afterSale=check_goods_weight',
     guideUrl: '/my/createAfterSale/createAfterSale?afterSale=check_goods_weight',
