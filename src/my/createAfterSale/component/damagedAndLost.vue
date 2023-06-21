@@ -36,7 +36,7 @@
             <view class="checkinput">
               <input
                 v-model="subForm.claimAmount"
-                type="number"
+                type="text"
                 placeholder="请输入金额"
                 placeholder-class="placeHolderclass"
                 @input="claimAmountChange"
@@ -133,7 +133,7 @@ export default {
     onChangeBill() {
       const { billCode, linkManPhone } = this.subForm
       this.$emit('billCodeChange', { billCode, linkManPhone })
-      this.claimChange()
+      // this.claimChange()
     },
     init() {
       this.subForm = {
@@ -185,8 +185,8 @@ export default {
       }
       // 小数数值支持小数点后2位
       const reg = /^\d+\.\d{0,2}$/
-      if (value.indexOf('.') !== -1) {
-        if (!reg.test(value)) {
+      if (claimAmount.indexOf('.') !== -1) {
+        if (!reg.test(claimAmount)) {
           uni.showToast({
             title: '支持小数点后2位',
             icon: 'none'
