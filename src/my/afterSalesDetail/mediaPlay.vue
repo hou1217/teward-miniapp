@@ -41,21 +41,16 @@ export default {
     },
     play() {
       this.videoContext = uni.createVideoContext('myVideo', this)
-      this.videoContext.requestFullScreen()
-      this.videoContext.hideStatusBar()
       this.videoContext.play()
     }
   }
 }
 </script>
 <style lang="scss" scoped>
-.video {
+video {
   width: 100%;
-  height: 100%;
+  height: 600rpx;
   overflow: hidden;
-  display: flex;
-  align-items: center;
-  justify-content: center;
   .myVideo {
     margin: 0 auto;
   }
