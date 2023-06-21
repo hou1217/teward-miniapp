@@ -161,7 +161,7 @@
             <input
               v-model="form.companyId"
               class="input"
-              :disabled="(oldList && oldList.electronicAccount ? true : false) || shortLinkCode"
+              :disabled="options.companyId || shortLinkCode"
               placeholder="请输入面单账号或客户编码"
               placeholder-class="placeholder32"
               confirm-type="done"
@@ -616,6 +616,93 @@ export default {
     }
   },
   methods: {
+    async loadPage() {
+      this.getAccountPic()
+      this.getMobilePic()
+      this.mobile = app.globalData.store.getters.mobile
+      if (this.options.companyId) {
+        this.form.companyId = this.options?.companyId
+        await this.getSiteInfo()
+      }
+      /**
+       * 客户编码落地页shortLinkCode：短链code，crmCustomerCode：客户编码
+       */
+      this.shortLinkCode = this.options?.shortLinkCode
+      if (this.options?.crmCustomerCode) {
+        this.form.companyId = this.options?.crmCustomerCode
+        await this.checkAccount()
+      }
+      if (!this.options?.shortLinkCode) {
+        this.getElectronicPatternApi()
+      }
+      this.isShowTab = true
+    },
+    // 关闭授权弹窗
+    closeAuthPopup() {
+      this.setData({
+        authVisible: false
+      })
+    },
+    getUserInfo(e) {
+      if (e.detail.errMsg == 'getUserInfo:fail auth deny') {
+        uni.hideLoading()
+        this.closeAuthPopup()
+        // console.log('用户拒绝授权');
+        return
+      }
+
+      login().then(() => {
+        wxGetUserInfo().then(() => {
+          this.loadPage()
+        })
+        this.closeAuthPopup()
+      })
+    },
+    // 判断登录授权
+    handleUserAuth() {
+      if (!app.globalData.store.getters.mobile || !app.globalData.store.getters.userInfo) {
+        wxGetUserInfo().then(res => {
+          if (!res) {
+            this.setData({
+              authVisible: true
+            })
+            return false
+          }
+          console.log('wxGetUserInfo', res)
+          wxLogin()
+            .then(res => miniappLogin(res))
+            .then(res => {
+              console.log('miniappLogin', res)
+              if (!res) {
+                uni.showModal({
+                  title: '温馨提示',
+                  content: '登录后才可进行更多操作，请登录',
+                  cancelText: '暂不登录',
+                  confirmText: '立即登录',
+                  cancelColor: '#333333',
+                  confirmColor: '#0659EE',
+                  success(res) {
+                    uni.hideLoading()
+
+                    if (res.confirm) {
+                      uni.navigateTo({
+                        url: '/pages/authorization/authorization'
+                      })
+                    } else if (res.cancel) {
+                      //
+                    }
+                  }
+                })
+                return false
+              }
+              this.loadPage()
+              return true
+            })
+        })
+        return false
+      }
+      return true
+    },
     async getMobilePic() {
       const res = await getGraphicVerificationCodeCommonApi({
         type: 6
@@ -657,7 +744,11 @@ export default {
       uni.hideLoading()
       if (res.status) {
         if (res.result && res.result.length > 0) {
-          this.active = 2
+          if (this.options.companyId) {
+            this.active = 1
+          } else {
+            this.active = 2
+          }
           res.result.forEach(item => {
             this.$set(item, 'checked', true)
           })
@@ -668,6 +759,109 @@ export default {
           this.active = 1
           this.mobileEfaceList = []
         }
+      }
+    },
+    // 从其他页面带入网点code，查询网点并选择
+    async getSiteInfo() {
+      uni.showLoading({
+        title: '查询中...',
+        mask: true
+      })
+      const params = {
+        keyword: this.form.companyId
+      }
+      if (this.shortLinkCode) params.weakCheckMode = true
+      const res = await queryUnboundEorderAccountApi(params)
+      uni.hideLoading()
+      this.form.verImage = ''
+      this.form.code = ''
+      if (!res.status || res.message !== '成功') {
+        this.isCustomer = false
+        this.online = false
+        this.siteCode = ''
+        this.siteName = ''
+        this.form.siteCode = ''
+        this.form.siteName = ''
+        this.form.mobile = ''
+        this.siteIndex = 0
+        this.siteList = []
+        this.efaceList = []
+        uni.showToast({
+          title: res.message,
+          icon: 'none',
+          mask: true
+        })
+        return
+      }
+
+      if (!res.result) {
+        this.isCustomer = false
+        this.online = false
+        this.siteCode = ''
+        this.siteName = ''
+        this.form.siteCode = ''
+        this.form.siteName = ''
+        this.form.mobile = ''
+        this.siteIndex = 0
+        this.siteList = []
+        this.efaceList = []
+        return
+      }
+      this.isCustomer = !res.result.canSecretKeyAuth
+      this.online = res.result.online
+      this.typeActive = 1
+      if (res.result.canSecretKeyAuth) {
+        this.$nextTick(() => {
+          this.setData({
+            siteList: res.result.siteInfoCOList || [],
+            siteIndex: null,
+            efaceList: res.result.sheetCoList || []
+          })
+          if (this.options.siteCode) {
+            const siteInfo = this.siteList.filter(item => {
+              return item.siteCode === this.options.siteCode
+            })
+            this.setData({
+              siteName: siteInfo[0].siteName,
+              siteCode: siteInfo[0].siteCode,
+              'form.mobile': siteInfo[0].contactNumber,
+              'form.siteCode': siteInfo[0].siteCode,
+              'form.siteName': siteInfo[0].siteName
+            })
+          }
+        })
+      } else {
+        this.$nextTick(() => {
+          res.result.sheetCoList.forEach(i => {
+            this.$set(i, 'checked', true)
+          })
+          this.efaceAllSelected = true
+          this.hasSelectedList = res.result.sheetCoList.filter(i => i.checked)
+          this.sureSelectedList = this.hasSelectedList.map(item => {
+            return item.companyId
+          })
+          this.setData({
+            siteList: res.result.siteInfoCOList || [],
+            efaceList: res.result.sheetCoList
+          })
+          if (this.options.siteCode) {
+            const siteInfo = this.siteList.filter(item => {
+              return item.siteCode === this.options.siteCode
+            })
+            const siteIndex = this.siteList.findIndex(item => {
+              return item.siteCode === this.options.siteCode
+            })
+            this.setData({
+              siteIndex,
+              siteName: siteInfo[0].siteName,
+              siteCode: siteInfo[0].siteCode,
+              'form.siteCode': siteInfo[0].siteCode,
+              'form.siteName': siteInfo[0].siteName,
+              'form.mobile': siteInfo[0].contactNumber
+            })
+          }
+        })
+        this.$refs.efacePopup.open()
       }
     },
     async checkAccount() {
@@ -1098,9 +1292,16 @@ export default {
           }
 
           app.globalData.eFaceTamp = true
-          uni.navigateBack({
-            delta: 1
-          })
+          if (this.options?.fromPage === 'BATCH_SALE') {
+            uni.navigateBack({
+              delta: 2
+            })
+          } else {
+            uni.navigateBack({
+              delta: 1
+            })
+          }
+
           return
         }
         uni.showToast({
@@ -1936,9 +2137,12 @@ export default {
     }
   }
 }
-
+.info.disabled {
+  background-color: #e1e1e1;
+}
 .info:nth-child(1) {
   border-top: none;
+  border-radius: 24rpx 24rpx 0 0;
 }
 
 ::v-deep .placeholder32 {
