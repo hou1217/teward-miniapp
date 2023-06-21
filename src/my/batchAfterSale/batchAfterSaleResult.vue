@@ -60,7 +60,7 @@ export default {
   methods: {
     goBindSheet(item) {
       uni.navigateTo({
-        url: `/pagesPackage/center/page/eFace/eFace?companyId=${item.message}`
+        url: `/pagesPackage/center/page/eFace/eFace?companyId=${item.result}`
       })
     },
     onViewList() {

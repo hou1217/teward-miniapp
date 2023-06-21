@@ -91,14 +91,14 @@ export default {
       const that = this
       const { billCode, orderType } = params
       try {
-        const { message, success, statusCode } = await createWorkOrderApi({ billCode, orderType })
-        this.createNum++
-        this.showPropcess = true
+        const { message, success, result, statusCode } = await createWorkOrderApi({ billCode, orderType })
         if (success) {
           this.successList.push({ success, message, ...params })
         } else {
-          this.faildList.push({ success, message, statusCode, ...params })
+          this.faildList.push({ success, message, result, statusCode, ...params })
         }
+        this.createNum++
+        this.showPropcess = true
         this.onProcess(this.createNum, this.orderNoList.length)
         if (this.createNum >= this.orderNoList.length && this.createNum > 0) {
           setTimeout(() => {
@@ -114,6 +114,8 @@ export default {
               that.analysisText = ''
               uni.showModal({
                 title: '发起成功',
+                cancelText: '取消',
+                confirmText: '去查看',
                 content: `已成功发起${that.successList.length}条,可在售后列表查看`,
                 success(res) {
                   if (res.confirm) {
@@ -126,7 +128,7 @@ export default {
                 }
               })
             }
-          }, 2000)
+          }, 1000)
         } else {
           this.createon()
         }
