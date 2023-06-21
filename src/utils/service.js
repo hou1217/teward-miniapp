@@ -2276,3 +2276,13 @@ export const applyGroupManual = params => {
 export const getWxKfLinkApi = params => {
   return invokeAuthenticate(`${baseUrl}/wxCom/getWxKfLink`, { data: params }, '1')
 }
+
+// 小程序功能引导
+export const guideListMiniApi = params => {
+  return invokeAuthenticate(`${baseUrl}/guideListMini`, { data: params }, '1')
+}
+
+// 小程序功能引导保存
+export const guideSaveMiniApi = params => {
+  return invokeAuthenticate(`${baseUrl}/guideSaveMini`, { data: params }, '1')
+}

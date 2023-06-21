@@ -210,7 +210,7 @@
         </view>
       </view>
     </van-popup>
-    <!--    <van-popup :show="guidanceMask" custom-class="popup" position="center">-->
+    <!-- 新手引导 -->
     <view v-if="guidanceMask" class="guideVisible">
       <view
         v-if="stepSend"
@@ -254,10 +254,11 @@
           <image src="https://fscdn.zto.com/fs21/M03/A6/02/CgRRhGOupguAXyMaAAE3tGHuH9s057.png"></image>
         </view>
 
-        <view class="next-step" @tap="closeTool">我知道了</view>
+        <view class="next-step" @tap="closeGuidanceMask">我知道了</view>
       </view>
     </view>
-    <!--    </van-popup>-->
+    <!-- 公告弹框 -->
+    <notice-modal ref="noticeModal" :noticeMes="noticeMes" @hideModal="hideNoticeModal"></notice-modal>
   </view>
 </template>
 
@@ -270,6 +271,7 @@ import ztoCustomTop from '../../components/zto-custom-top/zto-custom-top'
 import ztoAdvertising from '../../components/zto-advertising/zto-advertising'
 import ztoDoubble from '../../components/zto-doubble/zto-doubble'
 import ztoElectBind from '../../components/zto-elect-bind/zto-elect-bind'
+import noticeModal from './components/noticeModal/noticeModal'
 import officialAccount from '../../components/official-accounts/official-accounts'
 import { getClientTitleBarInfo } from '@/config/defaultSkin'
 import { commonMixin } from '@/utils/mixins/commonMixin'
@@ -277,7 +279,6 @@ import { isNumber, getQueryVariable } from '../../utils/util'
 import { normal, menu, quickList } from './common/common'
 import {
   ENV,
-  login,
   wxGetUserInfo,
   miniappLogin,
   wxLogin,
@@ -288,18 +289,16 @@ import {
   getCustomerUserInfo,
   addShareAccount,
   miniVerifyAgentIsExist,
-  searchShevles,
   searchShevlesNew,
-  queryBanners,
   cloudPrintScan,
-  getToken,
   queryListAdInfo,
   reportAdEvent,
-  grayApi,
   getPropertiesFromApollo,
   judgeActivityValidityApi,
   getSendingCodeByUser,
-  getWxKfLinkApi
+  getWxKfLinkApi,
+  guideListMiniApi,
+  guideSaveMiniApi
 } from '../../utils/service'
 import { BleUtil } from '../../service/blePrinter'
 import { tryGoToNewBill } from '../../utils/newBill'
@@ -316,7 +315,8 @@ export default {
     vanPopup,
     officialAccount,
     excusive,
-    bannerList
+    bannerList,
+    noticeModal
   },
   mixins: [commonMixin],
   data() {
@@ -335,11 +335,7 @@ export default {
       swiper: [],
       // 其他功能
       noticeMes: [],
-      // 公告信息
-      showNoticeMes: false,
       // 是否显示公告信息（与noticeMes同时决定是否渲染，控制用户点击关闭）
-      // guideVisible: false,
-      // 新功能指导页面是否显示
       // 是否显示微信授权弹框
       autoplay: true,
       // banner 是否自动切换
@@ -374,7 +370,8 @@ export default {
       stepSend: true, // 寄件引导
       afterSale: false, // 售后引导
       commonTool: false, // 常用工具
-      isSendCodeClick: false
+      isSendCodeClick: false,
+      guideObj: {}
     }
   },
   computed: {
@@ -409,16 +406,6 @@ export default {
       // #endif
       return show
     }
-
-    // list() {
-    //   let list = []
-    //   const quickSend = quickList['quickSend']
-    //   const inviteOrders = quickList['inviteOrders']
-    //   const sendCode = quickList['sendCode']
-    //   const queryOde = quickList['queryOde']
-    //   list = [quickSend, inviteOrders, sendCode, queryOde]
-    //   return list
-    // }
   },
   /**
    * 生命周期函数--监听页面加载
@@ -488,6 +475,26 @@ export default {
       this.afterSale = false
       this.commonTool = false
       this.onHideGuide()
+      // 新手引导执行完 获取公告消息
+      this.getNotice()
+    },
+    hideNoticeModal() {
+      this.$refs.noticeModal.hide()
+      this.onCloseNoticeMessage()
+    },
+    // 关闭公告信息
+    onCloseNoticeMessage() {
+      recordNotice({
+        noticeId: this.noticeMes && this.noticeMes.length ? this.noticeMes[0].id : ''
+      })
+        .then(res => {})
+        .catch(err => {})
+    },
+    closeGuidanceMask() {
+      this.closeTool()
+      guideSaveMiniApi({ guideType: Object.keys(this.guideObj)[0] || 'aftersale' })
+        .then(res => {})
+        .catch(err => {})
     },
     goActivity() {
       app.globalData.zcatTrack('弹窗-商家节活动-点击')
@@ -497,7 +504,6 @@ export default {
     },
     closeActivityPopup() {
       this.activityVisible = false
-      // this.guidanceMask=true
       this.judgeMask()
     },
     async jump(e) {
@@ -610,9 +616,7 @@ export default {
           this.judgeMask()
         })
     },
-    /**
-     * 处理开放平台扫码结果
-     */
+    // 处理开放平台扫码结果
     onLoadScanLogin(options) {
       if (options.scanLogin) {
         uni.showToast({
@@ -672,17 +676,27 @@ export default {
     },
     // 判断弹框是否符合弹出条件
     judgeMask() {
-      const hiddenGuideIndex = uni.getStorageSync('hiddenGuideIndex') // 如果没值 // 如果没值，说明是第一次弹出，需要显示
-      // 未登录
-      if (!app.globalData.store.getters.mobile || !app.globalData.store.getters.userInfo) {
-      } else if (!hiddenGuideIndex || hiddenGuideIndex === false) {
-        this.setData({
-          guidanceMask: true
+      // 已登录
+      guideListMiniApi({})
+        .then(res => {
+          if (res.status) {
+            const result = res.result ? res.result : {}
+            if (result.aftersale) {
+              this.guideObj = result
+              this.$nextTick(() => {
+                this.guidanceMask = true
+                this.stepSend = true // 寄件引导
+                this.afterSale = false // 售后引导
+                this.commonTool = false // 常用工具
+              })
+              return
+            }
+          }
+          this.closeTool()
         })
-        this.stepSend = true // 寄件引导
-        this.afterSale = false // 售后引导
-        this.commonTool = false // 常用工具
-      }
+        .catch(err => {
+          this.closeTool()
+        })
     },
     /**
      * 隐藏新功能指导弹层
@@ -711,12 +725,8 @@ export default {
             ? `(${app.globalData.store.getters.userLastPrinter.deviceId.replace(/:/g, '').substr(-4)})`
             : ''
           : ''
-      }) // 获取公告消息
-
-      if (app.globalData.store.getters.mobile || app.globalData.store.getters.userInfo) {
-        this.getNotice()
-      } // 获取banner图
-
+      })
+      // 获取banner图
       this.queryBanners()
 
       app.globalData.tabbarIndex = 0
@@ -792,7 +802,6 @@ export default {
                     uni.navigateTo({
                       url: '/pages/index/page/scanPrompt/scanPrompt'
                     })
-                  } else if (res.cancel) {
                   }
                 }
               })
@@ -1034,38 +1043,7 @@ export default {
 
       this.reportAdEvent(item, 'click')
     },
-
-    /**
-     * 公告消息被点击
-     */
-    onCheckNotificeMessage() {
-      const that = this // 跳转到服务动态
-
-      uni.navigateTo({
-        url: '/pages/index/page/serverStatus/serverStatus',
-        success: e => {}
-      })
-    },
-
-    /**
-     * 关闭公告信息
-     */
-    onCloseNoticeMessage(e) {
-      this.setData({
-        showNoticeMes: false
-      })
-      console.log(e.currentTarget.dataset.item)
-      recordNotice({
-        noticeId: e.currentTarget.dataset.item.id
-      })
-        .then(res => {})
-        .catch(err => {})
-    },
-
-    /** 进阶工具 == 功能按钮被点击
-     *
-     * @param {int} index 功能按钮所在顺序
-     */
+    // 进阶工具 == 功能按钮被点击
     async onAdvanceItemTap(e) {
       const { mustLogin, url, guideUrl, oldKey, eventId } = e
       if (mustLogin) {
@@ -1165,9 +1143,7 @@ export default {
         options = this.options
       }
 
-      // if (!this.handleUserAuth()) {
-      //     return;
-      // } // 初始化页面，尝试唤起年度账单
+      // 初始化页面，尝试唤起年度账单
       console.log('options:', options)
       tryGoToNewBill()
       this.judgeActivityValidity()
@@ -1207,9 +1183,7 @@ export default {
         // uni.navigateTo({
         //     url: '/pages/orderWay/index?billCode=' + options.billCode + '&token=' + getToken()
         // });
-      } // 获取公告消息
-
-      this.getNotice()
+      }
     },
     // /**
     //  * 判断用户授权
@@ -1484,10 +1458,7 @@ export default {
         })
       })
     },
-
-    /**
-     * 获取公告信息
-     */
+    // 获取公告信息
     getNotice() {
       queryNotice({
         isValid: 1,
@@ -1495,13 +1466,9 @@ export default {
         type: 2
       })
         .then(res => {
-          console.log('获取公告信息成功', res)
-
-          if (res.status) {
-            this.setData({
-              noticeMes: res.list,
-              showNoticeMes: res.list.length > 0
-            })
+          if (res.status && res.list && res.list.length > 0) {
+            this.noticeMes = res.list
+            this.$refs.noticeModal.open()
           }
         })
         .catch(err => {
@@ -1542,59 +1509,6 @@ export default {
         }
       })
         .then(res => {
-          console.log('广告列表-------', res) // 模拟数据
-          // res = {
-          //   result: [{
-          //     "actionType": 0,
-          //     "adType": 1,
-          //     "adId": "160276",
-          //     "adSpaceCode": "kdgj_index_banner_1",
-          //     "adSize": "433x123",
-          //     "adInfo": [{
-          //       "envVersion": null,
-          //       "extraData": null,
-          //       "imageUrl": "https://fscdn.zto.com/fs21/M02/63/B9/CgRRhWGe5lmAPYjPAAD4ALn7Uqc329.jpg",
-          //       "appId": null,
-          //       "title": "快递管家年度账单",
-          //       "url": null
-          //     }],
-          //     "mediaCode": "zto_kdgj"
-          //   },
-          //   {
-          //     "actionType": 1,
-          //     "adType": 1,
-          //     "adId": "160275",
-          //     "adSpaceCode": "kdgj_index_banner_2",
-          //     "adSize": "433x123",
-          //     "adInfo": [{
-          //       "envVersion": null,
-          //       "extraData": null,
-          //       "imageUrl": "https://fscdn.zto.com/fs21/M00/63/A3/CgRRhWGe5hSAbx_rAADjKZNHqHQ834.jpg",
-          //       "appId": null,
-          //       "title": "商家开具发票",
-          //       "url": "https://yundadan.zto.com/settings/invoiceManager"
-          //     }],
-          //     "mediaCode": "zto_kdgj"
-          //   },
-          //   {
-          //     "actionType": 1,
-          //     "adType": 1,
-          //     "adId": "160128",
-          //     "adSpaceCode": "kdgj_index_banner_3",
-          //     "adSize": "433x123",
-          //     "adInfo": [{
-          //       "envVersion": null,
-          //       "extraData": null,
-          //       "imageUrl": "https://fscdn.zto.com/fs8/M02/C2/40/wKhBEGDukwCAf6mDAAE8ILjhafQ748.jpg",
-          //       "appId": null,
-          //       "title": "商家免单充值",
-          //       "url": "https://yundadan.zto.com/settings/sheet"
-          //     }],
-          //     "mediaCode": "zto_kdgj"
-          //   }
-          //   ]
-          // }
-
           this.setData({
             swiper: res.result
           })
@@ -1609,9 +1523,7 @@ export default {
         })
     },
 
-    /**
-     * 广告行为事件上报
-     */
+    // 广告行为事件上报
     reportAdEvent(item, eventType) {
       reportAdEvent({
         mediaCode: item.mediaCode || '',

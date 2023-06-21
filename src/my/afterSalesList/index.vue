@@ -164,8 +164,8 @@ export default {
         auto: false,
         textLoading: '加载中 ...', // 上拉加载中的文本
         textNoMore: '- 没有更多了 -', // 没有更多数据的提示文本
-        page: { num: 0, size: 5 }, // 默认值
-        noMoreSize: 3, // 如果列表已无数据,可设置列表的总数量要大于5条才显示无更多数据;
+        page: { num: 0, size: 2 }, // 默认值
+        noMoreSize: 1, // 如果列表已无数据,可设置列表的总数量要大于5条才显示无更多数据;
         // 列表第一页无任何数据时,显示的空布局
 
         toTop: {
@@ -270,6 +270,7 @@ export default {
         delete params.endTime
         delete params.orderStatus
         delete params.orderSourceList
+        delete params.orderType
       }
 
       gainWorkOrderListApi(params)
