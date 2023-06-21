@@ -82,6 +82,8 @@ export default {
       const orderNoList = this.orderNoList
       const { billCode, orderTypeCode, orderTypeName } = orderNoList[this.createNum]
       console.log(this.createNum, billCode, orderTypeCode, orderTypeName)
+      this.showPropcess = true
+      this.onProcess(this.createNum, this.orderNoList.length)
       const params = { billCode, orderType: orderTypeCode, orderTypeName }
       this.createWorkOrder(params)
     },
@@ -128,7 +130,7 @@ export default {
                 }
               })
             }
-          }, 1000)
+          }, 500)
         } else {
           this.createon()
         }
@@ -197,11 +199,15 @@ page {
   padding-bottom: 200rpx;
   box-sizing: border-box;
   .batchinner {
-    display: flex;
-    flex-direction: column;
+    position: relative;
     width: 100%;
     height: 100%;
+    padding-top: 80rpx;
+    box-sizing: border-box;
     .batchtitle {
+      position: absolute;
+      top: 0;
+      left: 0;
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -222,14 +228,15 @@ page {
       }
     }
     .batchtext {
+      position: relative;
       width: 100%;
-      height: auto;
+      height: 100%;
       border-radius: 24rpx;
       background: #ffffff;
       padding: 38rpx 28rpx;
       flex: 1 auto;
-      margin-top: -50rpx;
       box-sizing: border-box;
+      z-index: 10;
       textarea {
         width: 100%;
         height: 100%;

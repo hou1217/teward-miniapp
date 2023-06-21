@@ -278,6 +278,8 @@ export default {
       })
       try {
         const { status, message } = await createWorkOrderApi(params)
+        this.submitFlag = true
+        uni.hideLoading()
         if (status) {
           uni.showToast({
             title: '发起成功',
@@ -292,7 +294,7 @@ export default {
             uni.navigateTo({
               url: `/my/afterSalesList/index`
             })
-          }, 2000)
+          }, 300)
         } else {
           uni.showToast({
             title: message,
@@ -300,8 +302,6 @@ export default {
             duration: 3000
           })
         }
-        this.submitFlag = true
-        uni.hideLoading()
       } catch (error) {
         uni.hideLoading()
         this.submitFlag = true
