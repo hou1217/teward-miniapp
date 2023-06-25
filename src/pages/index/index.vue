@@ -1046,12 +1046,19 @@ export default {
     // 进阶工具 == 功能按钮被点击
     async onAdvanceItemTap(e) {
       const { mustLogin, url, guideUrl, oldKey, eventId } = e
+      console.log('mustLogin', mustLogin, url, eventId)
       if (mustLogin) {
+        console.log('mustLogin1')
         const res = await this.queryHandleUserAuth()
+        console.log('res1', res)
         if (res) {
+          console.log('res2', res)
           if (!url) {
+            console.log('url', url)
             // 打开客服窗口
+            console.log('menu.serviceWorker.eventId', menu.serviceWorker.eventId)
             if (eventId === menu.serviceWorker.eventId) {
+              console.log('eventId', eventId)
               this.openKefu()
             }
             return
@@ -1098,7 +1105,9 @@ export default {
     // },
     async openKefu() {
       let servicePath = uni.getStorageSync('servicePath')
+      console.log('servicePath', servicePath)
       if (!servicePath) {
+        console.log('!~servicePath', servicePath)
         try {
           const { status, message, result } = await getWxKfLinkApi({})
           if (status && result) {
