@@ -676,27 +676,29 @@ export default {
     },
     // 判断弹框是否符合弹出条件
     judgeMask() {
-      // 已登录
-      guideListMiniApi({})
-        .then(res => {
-          if (res.status) {
-            const result = res.result ? res.result : {}
-            if (result.aftersale) {
-              this.guideObj = result
-              this.$nextTick(() => {
-                this.guidanceMask = true
-                this.stepSend = true // 寄件引导
-                this.afterSale = false // 售后引导
-                this.commonTool = false // 常用工具
-              })
-              return
+      if (app.globalData.store.getters.mobile) {
+        // 已登录
+        guideListMiniApi({})
+          .then(res => {
+            if (res.status) {
+              const result = res.result ? res.result : {}
+              if (result.aftersale) {
+                this.guideObj = result
+                this.$nextTick(() => {
+                  this.guidanceMask = true
+                  this.stepSend = true // 寄件引导
+                  this.afterSale = false // 售后引导
+                  this.commonTool = false // 常用工具
+                })
+                return
+              }
             }
-          }
-          this.closeTool()
-        })
-        .catch(err => {
-          this.closeTool()
-        })
+            this.closeTool()
+          })
+          .catch(err => {
+            this.closeTool()
+          })
+      }
     },
     /**
      * 隐藏新功能指导弹层
