@@ -74,6 +74,7 @@
       @emptyclick="emptyclick"
     >
       <view v-if="Number(listData.length)" class="tab_list">
+        <view class="total">共{{ Number(listData.length) }}条</view>
         <view class="items_card">
           <block v-for="(item, index) in listData" :key="index">
             <charge-item
@@ -164,8 +165,8 @@ export default {
         auto: false,
         textLoading: '加载中 ...', // 上拉加载中的文本
         textNoMore: '- 没有更多了 -', // 没有更多数据的提示文本
-        page: { num: 0, size: 2 }, // 默认值
-        noMoreSize: 1, // 如果列表已无数据,可设置列表的总数量要大于5条才显示无更多数据;
+        page: { num: 0, size: 4 }, // 默认值
+        noMoreSize: 3, // 如果列表已无数据,可设置列表的总数量要大于5条才显示无更多数据;
         // 列表第一页无任何数据时,显示的空布局
 
         toTop: {
@@ -266,11 +267,11 @@ export default {
           showTip('最多查询20条运单')
         }
         params.billCode = billCode.slice(0, 20)
-        delete params.startTime
-        delete params.endTime
-        delete params.orderStatus
-        delete params.orderSourceList
-        delete params.orderType
+        // delete params.startTime
+        // delete params.endTime
+        // delete params.orderStatus
+        // delete params.orderSourceList
+        // delete params.orderType
       }
 
       gainWorkOrderListApi(params)

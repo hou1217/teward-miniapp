@@ -676,7 +676,7 @@ export default {
     },
     // 判断弹框是否符合弹出条件
     judgeMask() {
-      if (app.globalData.store.getters.mobile) {
+      if (getApp().globalData.store.getters.mobile) {
         // 已登录
         guideListMiniApi({})
           .then(res => {
@@ -730,7 +730,7 @@ export default {
       })
       // 获取banner图
       this.queryBanners()
-
+      this.judgeActivityValidity()
       app.globalData.tabbarIndex = 0
     },
 
@@ -1157,7 +1157,6 @@ export default {
       // 初始化页面，尝试唤起年度账单
       console.log('options:', options)
       tryGoToNewBill()
-      this.judgeActivityValidity()
       getApp().globalData.isScan = false
       console.log('options.q:', options.q)
       console.log('app.globalData.query.q:', app.globalData.query.q)
