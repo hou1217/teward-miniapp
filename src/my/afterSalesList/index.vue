@@ -74,7 +74,7 @@
       @emptyclick="emptyclick"
     >
       <view v-if="Number(listData.length)" class="tab_list">
-        <view class="total">共{{ Number(listData.length) }}条</view>
+        <view class="total">共{{ total }}条</view>
         <view class="items_card">
           <block v-for="(item, index) in listData" :key="index">
             <charge-item
@@ -185,7 +185,8 @@ export default {
       platform: '',
       isLogin: false,
       currentItem: null,
-      isLoading: false
+      isLoading: false,
+      total: 0
     }
   },
   watch: {},
@@ -296,6 +297,7 @@ export default {
             return { ...item }
           })
           // console.log('-----0:', list)
+          this.total = result.total
           setTimeout(() => {
             this.listData = content.concat(list)
             this.mescroll.endByPage(isArr ? list.length : 0, result.pageCount)
