@@ -41,7 +41,7 @@
       </view>
     </view>
 
-    <view v-if="isCanIntercept(item)" class="bottomView">
+    <view v-if="isCanIntercept(item) && item.orderStatusCode !== 'third_finished'" class="bottomView">
       <view class="detail" @tap.stop="onCancelClick(item)"
         ><text>{{ cancelText(item) }}</text></view
       >

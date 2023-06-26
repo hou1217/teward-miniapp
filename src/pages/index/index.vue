@@ -676,27 +676,29 @@ export default {
     },
     // 判断弹框是否符合弹出条件
     judgeMask() {
-      // 已登录
-      guideListMiniApi({})
-        .then(res => {
-          if (res.status) {
-            const result = res.result ? res.result : {}
-            if (result.aftersale) {
-              this.guideObj = result
-              this.$nextTick(() => {
-                this.guidanceMask = true
-                this.stepSend = true // 寄件引导
-                this.afterSale = false // 售后引导
-                this.commonTool = false // 常用工具
-              })
-              return
+      if (getApp().globalData.store.getters.mobile) {
+        // 已登录
+        guideListMiniApi({})
+          .then(res => {
+            if (res.status) {
+              const result = res.result ? res.result : {}
+              if (result.aftersale) {
+                this.guideObj = result
+                this.$nextTick(() => {
+                  this.guidanceMask = true
+                  this.stepSend = true // 寄件引导
+                  this.afterSale = false // 售后引导
+                  this.commonTool = false // 常用工具
+                })
+                return
+              }
             }
-          }
-          this.closeTool()
-        })
-        .catch(err => {
-          this.closeTool()
-        })
+            this.closeTool()
+          })
+          .catch(err => {
+            this.closeTool()
+          })
+      }
     },
     /**
      * 隐藏新功能指导弹层
@@ -728,7 +730,7 @@ export default {
       })
       // 获取banner图
       this.queryBanners()
-
+      this.judgeActivityValidity()
       app.globalData.tabbarIndex = 0
     },
 
@@ -1155,7 +1157,6 @@ export default {
       // 初始化页面，尝试唤起年度账单
       console.log('options:', options)
       tryGoToNewBill()
-      this.judgeActivityValidity()
       getApp().globalData.isScan = false
       console.log('options.q:', options.q)
       console.log('app.globalData.query.q:', app.globalData.query.q)

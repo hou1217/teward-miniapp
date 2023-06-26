@@ -74,6 +74,7 @@
       @emptyclick="emptyclick"
     >
       <view v-if="Number(listData.length)" class="tab_list">
+        <view class="total">共{{ total }}条</view>
         <view class="items_card">
           <block v-for="(item, index) in listData" :key="index">
             <charge-item
@@ -164,8 +165,8 @@ export default {
         auto: false,
         textLoading: '加载中 ...', // 上拉加载中的文本
         textNoMore: '- 没有更多了 -', // 没有更多数据的提示文本
-        page: { num: 0, size: 2 }, // 默认值
-        noMoreSize: 1, // 如果列表已无数据,可设置列表的总数量要大于5条才显示无更多数据;
+        page: { num: 0, size: 4 }, // 默认值
+        noMoreSize: 3, // 如果列表已无数据,可设置列表的总数量要大于5条才显示无更多数据;
         // 列表第一页无任何数据时,显示的空布局
 
         toTop: {
@@ -184,7 +185,8 @@ export default {
       platform: '',
       isLogin: false,
       currentItem: null,
-      isLoading: false
+      isLoading: false,
+      total: 0
     }
   },
   watch: {},
@@ -266,11 +268,11 @@ export default {
           showTip('最多查询20条运单')
         }
         params.billCode = billCode.slice(0, 20)
-        delete params.startTime
-        delete params.endTime
-        delete params.orderStatus
-        delete params.orderSourceList
-        delete params.orderType
+        // delete params.startTime
+        // delete params.endTime
+        // delete params.orderStatus
+        // delete params.orderSourceList
+        // delete params.orderType
       }
 
       gainWorkOrderListApi(params)
@@ -295,6 +297,7 @@ export default {
             return { ...item }
           })
           // console.log('-----0:', list)
+          this.total = result.total
           setTimeout(() => {
             this.listData = content.concat(list)
             this.mescroll.endByPage(isArr ? list.length : 0, result.pageCount)
