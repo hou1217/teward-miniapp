@@ -2286,3 +2286,7 @@ export const guideListMiniApi = params => {
 export const guideSaveMiniApi = params => {
   return invokeAuthenticate(`${baseUrl}/guideSaveMini`, { data: params }, '1')
 }
+
+export const queryNoticeUnreadApi = params => {
+  return invokeAuthenticate(`${baseUrl}/queryNoticeUnread`, { data: params }, '1')
+}
