@@ -173,7 +173,7 @@ export default {
         orderType,
         billCode,
         linkManPhone,
-        description
+        description: description || ''
       })
     },
     submitPress() {
@@ -240,7 +240,7 @@ export default {
         return
       }
       if (
-        editChildren.edit_delivery_address.enumKey === this.curReturnType &&
+        editChildren.edit_delivery_address.enumKey === orderType &&
         (!newReceiverProvince || !newReceiverCounty || !newReceiverCounty)
       ) {
         uni.showToast({
@@ -249,7 +249,7 @@ export default {
         })
         return
       }
-      if (editChildren.edit_delivery_address.enumKey === this.curReturnType && !newReceiverAddress) {
+      if (editChildren.edit_delivery_address.enumKey === orderType && !newReceiverAddress) {
         uni.showToast({
           title: '请输入地址',
           icon: 'none'

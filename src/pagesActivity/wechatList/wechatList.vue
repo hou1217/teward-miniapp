@@ -29,7 +29,8 @@ export default {
       applyList: [], // 可申请列表
       selectList: [], // 已经选择得列表
       hasApplyList: [], // 已经申请过的
-      allChecked: false
+      allChecked: false,
+      options: {}
     }
   },
   computed: {
@@ -37,7 +38,9 @@ export default {
       return this.selectList?.length <= 0
     }
   },
-  onLoad() {},
+  onLoad(options) {
+    if (options) this.options = options
+  },
   async onShow() {
     await this.needLoginWechat()
     this.getElectronicList()
@@ -56,6 +59,13 @@ export default {
           const { notApplyPartnerDTOList, partnerInfoDTOList } = result
           if (notApplyPartnerDTOList?.length > 0) {
             this.applyList = notApplyPartnerDTOList.map(ele => {
+              // 如果代入的有面单，自动选中
+              if (options?.companyId === ele.partnerId) {
+                return {
+                  ...ele,
+                  checked: true
+                }
+              }
               return {
                 ...ele,
                 checked: false
