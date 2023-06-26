@@ -479,7 +479,8 @@ export default {
       border-top: 1rpx solid #ededed;
       overflow: auto;
       .types-tabs-item {
-        width: 223rpx;
+        // width: 223rpx;
+        padding: 0 20rpx;
         height: 64rpx;
         border-radius: 100rpx;
         background: #f2f3f5;
@@ -489,13 +490,14 @@ export default {
         justify-content: center;
         color: #333333;
         margin-top: 10rpx;
+        margin-right: 20rpx;
         &.types-tabs-item-active {
           background: #eaf4ff;
           color: #006aff;
         }
-        &:not(:nth-child(3n + 1)) {
-          margin-left: 20rpx;
-        }
+        // &:not(:nth-child(3n + 1)) {
+        //   margin-left: 20rpx;
+        // }
       }
     }
 

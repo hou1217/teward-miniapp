@@ -298,10 +298,11 @@ import {
   getSendingCodeByUser,
   getWxKfLinkApi,
   guideListMiniApi,
-  guideSaveMiniApi
-} from '../../utils/service'
+  guideSaveMiniApi,
+  queryNoticeUnreadApi
+} from '@/utils/service'
 import { BleUtil } from '../../service/blePrinter'
-import { tryGoToNewBill } from '../../utils/newBill'
+import { tryGoToNewBill } from '@/utils/newBill'
 
 const app = getApp()
 const bleUtil = new BleUtil()
@@ -1470,7 +1471,7 @@ export default {
     },
     // 获取公告信息
     getNotice() {
-      queryNotice({
+      queryNoticeUnreadApi({
         isValid: 1,
         isEffective: 1,
         type: 2
