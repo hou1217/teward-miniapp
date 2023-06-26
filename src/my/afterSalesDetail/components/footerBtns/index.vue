@@ -58,12 +58,12 @@ export default {
       if (afterSalesDetail.orderStatusCode !== 'third_finished' && !isFlag) {
         return 2
       }
-      if (afterSalesDetail.orderStatusCode === 'third_finished') {
+      if (afterSalesDetail.orderStatusCode === 'third_finished' && !isFlag) {
         return 3
       }
-      // if (afterSalesDetail.orderStatusCode === 'third_finished' && isFlag) {
-      //   return 4
-      // }
+      if (afterSalesDetail.orderStatusCode === 'third_finished' && isFlag) {
+        return 4
+      }
       return 1
     }
   },
