@@ -232,6 +232,7 @@ page {
       background: #e6f0ff;
       padding: 0 38rpx 50rpx 28rpx;
       box-sizing: border-box;
+      border-radius: 24rpx 24rpx 0 0;
       text {
         font-size: 28rpx;
         font-weight: normal;
