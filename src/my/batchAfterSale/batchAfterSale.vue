@@ -8,7 +8,7 @@
       <view class="batchtext">
         <textarea
           v-model="analysisText"
-          placeholder="多个售后用“；”间隔或换行"
+          placeholder="多个运单用“，”或换行隔开，最多支持发起20个运单的售后诉求"
           placeholder-class="placeholderClass"
           maxlength="500"
         ></textarea>
@@ -25,6 +25,7 @@
 <script>
 import { robotRecognizeMessageApi, createWorkOrderApi } from '@/utils/afterSaleApi'
 import { wxGetUserInfo, wxLogin, miniappLogin } from '@/utils/service'
+import { debounce } from '../../utils/util'
 import Process from './process'
 
 const app = getApp()
@@ -57,7 +58,7 @@ export default {
       this.$refs.process.onProcess(cur, total)
     },
     // 解析运单号
-    async robotRecognizeMessage() {
+    robotRecognizeMessage: debounce(async function() {
       const that = this
       try {
         const { status, message, result } = await robotRecognizeMessageApi({ message: this.analysisText })
@@ -66,9 +67,21 @@ export default {
         this.faildList = []
         if (status) {
           if (result?.length > 0) {
+            if (result?.length > 20) {
+              uni.showToast({
+                title: '单次最多识别20个运单',
+                icon: 'none'
+              })
+              return
+            }
             this.orderNoList = result
             this.createNum = 0
             that.createon()
+          } else {
+            uni.showToast({
+              title: '没有识别到有效运单号',
+              icon: 'none'
+            })
           }
         } else {
           uni.showToast({
@@ -77,7 +90,7 @@ export default {
           })
         }
       } catch (error) {}
-    },
+    }, 500),
     createon() {
       const orderNoList = this.orderNoList
       const { billCode, orderTypeCode, orderTypeName } = orderNoList[this.createNum]
