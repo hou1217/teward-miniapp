@@ -11,7 +11,6 @@
               placeholder="请输入运单号(仅支持单个运单号）"
               placeholder-class="placeHolderclass"
               @blur="onChangeBill"
-              @input="billCodeChange"
             />
           </view>
         </view>
@@ -76,8 +75,12 @@ export default {
   },
   methods: {
     onChangeBill() {
+      if (!this.subForm?.billCode) {
+        return
+      }
       const { billCode, linkManPhone } = this.subForm
       this.$emit('billCodeChange', { billCode, linkManPhone })
+      this.billCodeChange(billCode)
     },
     init() {
       this.subForm = {
@@ -86,8 +89,8 @@ export default {
         description: undefined
       }
     },
-    billCodeChange(e) {
-      this.$emit('upDateCommonData', { billCode: e.detail.value })
+    billCodeChange(billCode) {
+      this.$emit('upDateCommonData', { billCode })
     },
     linkManPhoneChange(e) {
       this.$emit('upDateCommonData', { linkManPhone: e.detail.value })
