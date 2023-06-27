@@ -188,8 +188,8 @@ export default {
             that.uploadErr = true
             return
           }
-          if (res.size > 4 * 1024 * 1024) {
-            showTip(`音视频大小不能超过4M，请重新上传`)
+          if (res.size > 10 * 1024 * 1024) {
+            showTip(`音视频大小不能超过10M，请重新上传`)
             // 上传出错
             that.uploadErr = true
             return

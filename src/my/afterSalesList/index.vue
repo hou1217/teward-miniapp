@@ -224,11 +224,17 @@ export default {
     // 获取字典相关数据
     initDictData() {
       return new Promise((resolve, reject) => {
+        const orderType = this.afterSalesTypes.filter(item => item.selected).map(item => item.enumKey) || []
         getMerchantEnumMapApi({})
           .then(res => {
             const result = res.result || {}
             let arr = result.merchant_order_type || []
             arr = arr.map((element, index) => ({ ...element, name: element.enumValue, status: index, selected: false }))
+            arr.forEach(element => {
+              if (orderType.indexOf(item.enumKey) !== -1) {
+                element.selected = true
+              }
+            })
             this.afterSalesTypes = arr
             resolve(true)
           })
