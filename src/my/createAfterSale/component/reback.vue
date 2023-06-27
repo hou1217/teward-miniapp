@@ -117,11 +117,11 @@ export default {
       immediate: true
     },
     commonData: {
-      handler(val) {
+      handler(val, older) {
         for (const key in val) {
           this.subForm[key] = val[key]
         }
-        if (val?.billCode) {
+        if (val?.billCode !== older?.billCode) {
           this.subForm.billCode = val.billCode
           this.onChangeBill()
         }
