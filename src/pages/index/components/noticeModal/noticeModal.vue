@@ -54,6 +54,7 @@ export default {
   display: flex;
   flex-direction: column;
   align-items: center;
+  justify-content: flex-end;
   .notice {
     width: 580rpx;
     height: 512rpx;
@@ -63,12 +64,15 @@ export default {
     }
   }
   .close {
-    width: 58rpx;
-    height: 58rpx;
+    width: 60rpx;
+    height: 60rpx;
     margin-top: 43rpx;
+    display: flex;
+    align-items: center;
+    justify-content: center;
     .close-img {
-      width: 100%;
-      height: 100%;
+      width: 58rpx;
+      height: 58rpx;
     }
   }
 }

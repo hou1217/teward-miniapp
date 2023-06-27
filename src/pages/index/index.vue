@@ -360,13 +360,19 @@ export default {
       isShowAccount: true, // 展示关注公共号
       focusVisiable: true,
       qrcodeVisible: false,
-      quickList,
       skinFlag: '',
       isWitch: true,
       curBanner: 0,
       list: [quickList.quickSend, quickList.inviteOrders, quickList.sendCode, quickList.queryOde],
-      // excusiveList: [menu.wentijian, menu.tuihui, menu.xinxi, menu.serviceWorker],
-      normalList: [normal.kuaidiyuan, normal.genzong, normal.zhangdan, normal.chakuaidi, normal.moban, normal.tifa],
+      normalList: [
+        normal.buySheet,
+        normal.kuaidiyuan,
+        normal.genzong,
+        normal.zhangdan,
+        normal.chakuaidi,
+        normal.moban,
+        normal.tifa
+      ],
       guidanceMask: false, // 引导封面
       stepSend: true, // 寄件引导
       afterSale: false, // 售后引导
