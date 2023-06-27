@@ -480,7 +480,7 @@ export default {
       overflow: auto;
       .types-tabs-item {
         // width: 223rpx;
-        padding: 0 20rpx;
+        padding: 0 30rpx;
         height: 64rpx;
         border-radius: 100rpx;
         background: #f2f3f5;
@@ -491,6 +491,7 @@ export default {
         color: #333333;
         margin-top: 10rpx;
         margin-right: 20rpx;
+        font-size: 26rpx;
         &.types-tabs-item-active {
           background: #eaf4ff;
           color: #006aff;
@@ -509,7 +510,7 @@ export default {
       display: flex;
       align-items: center;
       justify-content: center;
-      margin-top: 20rpx;
+      // margin-top: 20rpx;
       overflow: hidden;
       .after-btns-some {
         width: 300rpx;

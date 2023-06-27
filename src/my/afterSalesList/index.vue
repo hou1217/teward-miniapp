@@ -181,7 +181,7 @@ export default {
       downOptions: {
         auto: false
       },
-      isBottom: 130,
+      isBottom: 112,
       platform: '',
       isLogin: false,
       currentItem: null,
@@ -354,7 +354,7 @@ export default {
       if (e === 0) {
         this.selectH = 228 * 2
       } else if (e === 1) {
-        this.selectH = 195 * 2
+        this.selectH = 185 * 2
       } else if (e === 2) {
         if (this.dateType === 'custom') {
           this.selectH = 477 * 2
