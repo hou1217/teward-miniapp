@@ -1139,6 +1139,7 @@ export default {
           console.log('success', JSON.stringify(res))
         },
         fail(err) {
+          console.log('-----err', JSON.stringify(res))
           uni.showToast({
             title: err.errMsg,
             icon: 'none'
