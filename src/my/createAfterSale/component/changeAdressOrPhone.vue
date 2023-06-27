@@ -38,7 +38,6 @@
                 placeholder="请输入运单号(仅支持单个运单号）"
                 placeholder-class="placeHolderclass"
                 @blur="onChangeBill"
-                @input="billCodeChange"
               />
             </view>
           </view>
@@ -190,6 +189,9 @@ export default {
     onChangeReturnType(item) {
       const { enumKey } = item
       this.curReturnType = enumKey
+      if (this.subForm?.billCode) {
+        this.onChangeBill()
+      }
     },
     // 解析地址
     async analysisAddress() {
@@ -232,8 +234,14 @@ export default {
       })
     },
     onChangeBill() {
+      if (!this.subForm?.billCode) {
+        return
+      }
       const { billCode } = this.subForm
-      this.checkMerchantBillCodeWithBillInfo({ billCode })
+      if (this.curReturnType === editChildren.edit_delivery_address.enumKey) {
+        this.checkMerchantBillCodeWithBillInfo({ billCode })
+      }
+      this.billCodeChange(billCode)
     },
     async checkMerchantBillCodeWithBillInfo(params) {
       const { status, result, message, statusCode } = await checkMerchantBillCodeWithBillInfoApi(params)
@@ -285,8 +293,8 @@ export default {
     newReceiverAddressChange(e) {
       this.$emit('upDateCommonData', { newReceiverAddress: e.detail.value })
     },
-    billCodeChange(e) {
-      this.$emit('upDateCommonData', { billCode: e.detail.value })
+    billCodeChange(billCode) {
+      this.$emit('upDateCommonData', { billCode })
     },
     linkManPhoneChange(e) {
       this.$emit('upDateCommonData', { linkManPhone: e.detail.value })

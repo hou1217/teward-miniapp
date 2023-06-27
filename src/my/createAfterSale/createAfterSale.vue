@@ -281,7 +281,7 @@ export default {
         mask: true
       })
       try {
-        const { status, message } = await createWorkOrderApi(params)
+        const { status, message, statusCode, result } = await createWorkOrderApi(params)
         this.submitFlag = true
         uni.hideLoading()
         if (status) {
@@ -292,13 +292,28 @@ export default {
           this.$refs.reback.init()
           this.commonData = {
             linkManPhone: app.globalData.store.getters.mobile,
-            billCode: undefined
+            billCode: ''
           }
           setTimeout(() => {
             uni.navigateTo({
               url: `/my/afterSalesList/index`
             })
           }, 300)
+        } else if (statusCode === 502) {
+          uni.showModal({
+            title: '当前运单对应的电子面单号暂未绑定，请绑定后重试',
+            cancelText: '取消',
+            confirmText: '去绑单',
+            success: res => {
+              if (res.confirm) {
+                uni.navigateTo({
+                  url: `/pagesPackage/center/page/eFace/eFace?companyId=${result}`
+                })
+              } else {
+                console.log('用户取消了绑单')
+              }
+            }
+          })
         } else {
           uni.showToast({
             title: message,

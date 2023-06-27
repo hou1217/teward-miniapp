@@ -42,7 +42,6 @@
                 placeholder="请输入运单号(仅支持单个运单号）"
                 placeholder-class="placeHolderclass"
                 @blur="onChangeBill"
-                @input="billCodeChange"
               />
             </view>
           </view>
@@ -138,11 +137,12 @@ export default {
       this.onChangeBill()
     },
     async onChangeBill() {
-      if (!this.subForm.billCode) {
+      if (!this.subForm?.billCode) {
         return
       }
       const { billCode, linkManPhone } = this.subForm
       this.$emit('billCodeChange', { billCode, linkManPhone })
+      this.billCodeChange(billCode)
       try {
         const billCodes = this.subForm.billCode
         const orderType = this.curReturnType
@@ -179,8 +179,8 @@ export default {
     descriptionChange(e) {
       this.$emit('upDateCommonData', { description: e.detail.value })
     },
-    billCodeChange(e) {
-      this.$emit('upDateCommonData', { billCode: e.detail.value })
+    billCodeChange(billCode) {
+      this.$emit('upDateCommonData', { billCode })
     }
   }
 }
