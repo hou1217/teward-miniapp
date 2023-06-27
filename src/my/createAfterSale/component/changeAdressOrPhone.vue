@@ -170,12 +170,12 @@ export default {
       immediate: true
     },
     commonData: {
-      handler(val) {
+      handler(val, older) {
         if (val) {
           for (const key in val) {
             this.subForm[key] = val[key]
           }
-          if (val?.billCode) {
+          if (val?.billCode !== older?.billCode) {
             this.subForm.billCode = val.billCode
             this.onChangeBill()
           }
@@ -265,6 +265,8 @@ export default {
           }
         })
       } else {
+        this.subForm.newReceiverName = ''
+        this.subForm.newReceiverPhone = ''
         uni.showToast({
           title: message,
           icon: 'none'
