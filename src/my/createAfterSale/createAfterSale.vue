@@ -503,6 +503,7 @@ export default {
         font-size: 28rpx;
         line-height: 40rpx;
         color: #232b3a;
+        font-weight: bold;
       }
     }
     .typelist {

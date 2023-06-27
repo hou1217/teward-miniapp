@@ -220,6 +220,7 @@ export default {
       font-size: 28rpx;
       line-height: 40rpx;
       color: #232b3a;
+      font-weight: bold;
     }
   }
   .typelist {
@@ -283,6 +284,7 @@ export default {
       textarea {
         width: 100%;
         height: 126rpx;
+        padding: 0;
       }
       .adressplaceholder {
         font-size: 28rpx;
@@ -319,7 +321,7 @@ export default {
         .checklabel {
           width: 172rpx;
           font-size: 28rpx;
-          line-height: 38rpx;
+          line-height: 48rpx;
           color: #232b3a;
         }
         .checklabelqiwang {
@@ -331,12 +333,12 @@ export default {
         }
         .checkinput {
           width: auto;
-          height: 38rpx;
+          height: 48rpx;
           flex: 1 auto;
           input {
             display: inline-block;
             width: 100%;
-            height: 38rpx;
+            height: 48rpx;
             font-size: 28rpx;
             color: #232b3a;
             border: 0;
@@ -379,6 +381,7 @@ export default {
         textarea {
           width: 100%;
           height: 160rpx;
+          padding: 0;
         }
       }
     }
