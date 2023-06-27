@@ -374,12 +374,13 @@ export default {
       stepSend: true, // 寄件引导
       afterSale: false, // 售后引导
       commonTool: false, // 常用工具
-      isSendCodeClick: false
+      isSendCodeClick: false,
+      openServiceFlag: 'false'
     }
   },
   computed: {
     excusiveList() {
-      if (ENV === 'pro') {
+      if (ENV === 'pro' && this.openServiceFlag === 'true') {
         return [menu.wentijian, menu.tuihui, menu.xinxi, menu.serviceWorker]
       }
       return [menu.wentijian, menu.tuihui, menu.xinxi]
@@ -430,6 +431,7 @@ export default {
     this.wxUser = uni.getStorageSync('shareUserInfo')
     this.onShowClone3389()
     this.getProperties()
+    this.getOpenService()
   },
   onShareAppMessage() {
     const title = ''
@@ -722,6 +724,15 @@ export default {
       }).then(res => {
         if (res.status) {
           this.skinFlag = res.result
+        }
+      })
+    },
+    getOpenService() {
+      getPropertiesFromApollo({
+        apolloKey: 'xcxgateway.openServiceFlag'
+      }).then(res => {
+        if (res.status) {
+          this.openServiceFlag = res.result
         }
       })
     },
