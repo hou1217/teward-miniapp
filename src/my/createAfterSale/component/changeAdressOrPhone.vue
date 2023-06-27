@@ -176,6 +176,10 @@ export default {
           for (const key in val) {
             this.subForm[key] = val[key]
           }
+          if (val?.billCode) {
+            this.subForm.billCode = val.billCode
+            this.onChangeBill()
+          }
         }
       },
       immediate: true

@@ -3,7 +3,7 @@
     <view class="batchinner">
       <view class="batchresultwrap">
         <view class="batchresult">
-          <view class="batchnum">
+          <view class="batchnum fontweight">
             <image src="https://fscdn.zto.com/fs41/M00/5F/E3/CgRRbWSKqXqAB9GdAAAJt8izMRk161.png"></image>
             <text>发起成功{{ successLen }}条</text>
           </view>
@@ -22,10 +22,10 @@
             <view v-if="item.statusCode === 502" class="bindsheet" @click="goBindSheet(item)">去绑定</view>
             <view class="errorinfos">
               <view class="orderno"
-                ><text>运单 {{ item.billCode }}</text></view
+                ><text>运单 {{ item.billCode || '暂未识别运单号' }}</text></view
               >
-              <view class="worktype">工单类型：{{ item.orderTypeName }}</view>
-              <view class="errors">失败原因：{{ item.message }}</view>
+              <view class="worktype">工单类型：{{ item.orderTypeName || '暂未识别诉求' }}</view>
+              <view class="errors">失败原因：{{ item.message || '' }}</view>
             </view>
           </view>
         </view>
@@ -105,6 +105,11 @@ export default {
           image {
             width: 32rpx;
             height: 32rpx;
+          }
+        }
+        .fontweight {
+          text {
+            font-weight: bold;
           }
         }
         .viewbtn {

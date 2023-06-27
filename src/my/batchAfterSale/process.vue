@@ -86,7 +86,7 @@ export default {
     transform: translate(-50%, -50%);
     width: 640rpx;
     height: 416rpx;
-    padding-top: 76rpx;
+    padding-top: 16rpx;
     border-radius: 16rpx;
     background: #ffffff;
     box-sizing: border-box;
@@ -110,7 +110,7 @@ export default {
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 65rpx 0;
+  padding: 65rpx 0 0;
   margin: 0 auto;
 }
 
