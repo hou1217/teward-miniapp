@@ -378,12 +378,13 @@ export default {
       afterSale: false, // 售后引导
       commonTool: false, // 常用工具
       isSendCodeClick: false,
-      guideObj: {}
+      guideObj: {},
+      openServiceFlag: 'false'
     }
   },
   computed: {
     excusiveList() {
-      if (ENV === 'pro') {
+      if (ENV === 'pro' && this.openServiceFlag === 'true') {
         return [
           menu.tuihui,
           menu.changeAddress,
@@ -441,6 +442,7 @@ export default {
     this.wxUser = uni.getStorageSync('shareUserInfo')
     this.onShowClone3389()
     this.getProperties()
+    this.getOpenService()
   },
   onShareAppMessage() {
     const title = ''
@@ -758,6 +760,15 @@ export default {
       }).then(res => {
         if (res.status) {
           this.skinFlag = res.result
+        }
+      })
+    },
+    getOpenService() {
+      getPropertiesFromApollo({
+        apolloKey: 'xcxgateway.openServiceFlag'
+      }).then(res => {
+        if (res.status) {
+          this.openServiceFlag = res.result
         }
       })
     },
