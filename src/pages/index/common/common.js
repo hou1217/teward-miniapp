@@ -61,6 +61,8 @@ export const menu = {
     detail: '',
     url: '/my/batchAfterSale/batchAfterSale',
     guideUrl: '/my/batchAfterSale/batchAfterSale',
+    right: true,
+    rightTips: 'https://fscdn.zto.com/fs41/M0B/86/FF/CgRRbWSafi-AIMwWAAAEjFviijE310.png',
     oldKey: 'mutilAfterSales',
     eventId: 'mutilAfterSales'
   },
@@ -106,6 +108,19 @@ export const menu = {
 }
 
 export const normal = {
+  buySheet: {
+    key: 'buySheet',
+    mtjkey: 'buySheet',
+    mustLogin: true,
+    checkNetwork: false,
+    icon: 'https://fscdn.zto.com/fs41/M05/87/00/CgRRbWSafpqAewi_AAAE7_o-Awc240.png',
+    title: '面单充值',
+    detail: '',
+    right: true,
+    rightTips: 'https://fscdn.zto.com/fs41/M0B/F5/FD/CgRReWSafi-AQwy2AAAEsx1bA00534.png',
+    url: '/pages/buySheet/buySheet',
+    eventId: 'home_buySheet'
+  },
   kuaidiyuan: {
     key: 'kuaidiyuan',
     mtjkey: 'kuaidiyuan',
