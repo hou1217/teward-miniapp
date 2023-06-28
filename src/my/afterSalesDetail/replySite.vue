@@ -627,10 +627,11 @@ export default {
         height: 30rpx;
         line-height: 30rpx;
         color: #999;
+        margin-top: 4rpx;
       }
     }
     .media-shan {
-      width: 40rpx;
+      width: 45rpx;
       height: 40rpx;
       display: flex;
       align-items: center;
