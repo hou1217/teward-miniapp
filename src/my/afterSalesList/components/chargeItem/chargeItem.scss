@@ -41,13 +41,21 @@
           display: flex;
           align-items: center;
         }
+        .copy {
+          width: 40rpx;
+          height: 30rpx;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+        }
         .copy-info {
           width: 20rpx;
           height: 20rpx;
-          margin-left: 12rpx;
+          // margin-left: 12rpx;
         }
         .item-txt-code {
           color: #006aff;
+          font-weight: 600;
         }
       }
       .ellipsis {
@@ -74,7 +82,7 @@
         margin-top: 20rpx;
         .circle {
           position: absolute;
-          width: 12px;
+          width: 9px;
           height: 80rpx;
           left: 28rpx;
           top: 24rpx;
@@ -83,8 +91,8 @@
           flex-direction: column;
           align-items: center;
           .circle-dot {
-            width: 12px;
-            height: 12px;
+            width: 9px;
+            height: 9px;
             border-radius: 50%;
             box-sizing: border-box;
             border: 1px solid #006AFF;
@@ -92,13 +100,15 @@
             &::before {
               position: absolute;
               content: '';
-              top: 50%;
-              left: 50%;
-              width:8px;
-              height: 8px;
-              transform: translate(-50%,-50%);
+              top: 1px;
+              left: 1px;
+              width:5px;
+              height: 5px;
+              box-sizing: border-box;
+              // transform: translate(-50%,-50%);
               border-radius: 50%;
               background: #006aff;
+              z-index: 1;
             }
           }
           .circle-line {
@@ -109,7 +119,7 @@
           }
         }
         .pre {
-          margin-left: 36rpx;
+          margin-left: 15px;
           .pre-txt {
             height: 34rpx;
             line-height: 34rpx;
@@ -137,6 +147,7 @@
       .topView-right-status {
         color: #006AFF;
         font-size: 28rpx;
+        margin-right: 8rpx;
       }
       .topView-right-arrow {
         width: 10rpx;

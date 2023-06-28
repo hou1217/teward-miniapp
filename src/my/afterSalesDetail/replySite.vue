@@ -83,6 +83,11 @@
               class="media-list-item"
               @tap.stop="preVideo(item, index)"
             >
+              <image
+                class="play-img"
+                src="https://fscdn.zto.com/fs41/M07/DF/D2/CgRReWSREaiAatNqAAAG_ivNGRA744.png"
+                mode=""
+              />
               <view class="content">
                 <view class="content-one">{{ `文件${index + 1}.${item.ext}` }}</view>
                 <view class="content-two">{{ item.size }}MB</view>
@@ -468,12 +473,12 @@ export default {
   border-radius: 20rpx;
   .code,
   .type {
-    height: 70rpx;
+    height: 110rpx;
     color: #333;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    font-size: 26rpx;
+    font-size: 28rpx;
     padding: 0 20rpx;
   }
   .code {
@@ -489,7 +494,7 @@ export default {
   position: relative;
 
   .currentWordNumber {
-    font-size: 20rpx;
+    font-size: 28rpx;
     color: #333;
     position: absolute;
     right: 20rpx;
@@ -508,7 +513,7 @@ export default {
     font-weight: 400;
     color: #333;
     line-height: 36rpx;
-    font-size: 26rpx;
+    font-size: 28rpx;
     font-family: PingFangSC-Regular, PingFang SC;
     width: 100%;
     height: 100%;
@@ -517,13 +522,14 @@ export default {
 
 .pic {
   background: #fff;
-  border-radius: 20rpx;
-  padding: 10rpx 0;
+  border-radius: 24rpx;
+  padding: 24rpx 0;
   .pic-title {
-    font-size: 26rpx;
-    height: 30rpx;
+    font-size: 28rpx;
+    height: 40rpx;
     line-height: 30rpx;
     padding: 0 30rpx;
+    font-weight: 500;
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -546,8 +552,8 @@ export default {
       align-items: center;
       justify-content: flex-end;
       .addsy-img {
-        width: 25rpx;
-        height: 25rpx;
+        width: 32rpx;
+        height: 32rpx;
       }
     }
   }
@@ -572,8 +578,8 @@ export default {
         z-index: 1;
       }
       .pic-shan {
-        width: 30rpx;
-        height: 30rpx;
+        width: 36rpx;
+        height: 36rpx;
         position: absolute;
         right: 0;
         top: 0;
@@ -582,8 +588,8 @@ export default {
         align-items: center;
         justify-items: center;
         .pic-clear {
-          width: 30rpx;
-          height: 30rpx;
+          width: 36rpx;
+          height: 36rpx;
         }
       }
     }
@@ -594,18 +600,24 @@ export default {
     .media-list-item {
       height: 80rpx;
       margin-top: 20rpx;
+      padding-left: 10rpx;
       display: flex;
       align-items: center;
       &:not(:nth-child(1)) {
         margin-top: 0;
       }
     }
+    .play-img {
+      width: 42rpx;
+      height: 53rpx;
+      margin-right: 10rpx;
+    }
     .content {
       flex: 1;
       display: flex;
       flex-direction: column;
       justify-content: center;
-      font-size: 26rpx;
+      font-size: 28rpx;
       .content-one {
         height: 30rpx;
         line-height: 30rpx;
@@ -624,8 +636,8 @@ export default {
       align-items: center;
       justify-items: center;
       .pic-clear {
-        width: 30rpx;
-        height: 30rpx;
+        width: 36rpx;
+        height: 36rpx;
       }
     }
   }

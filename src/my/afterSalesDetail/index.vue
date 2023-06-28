@@ -64,7 +64,8 @@
                     mode=""
                   />
                 </view>
-                <view v-if="index !== processingList.length - 1" class="linkLine"></view>
+                <!-- v-if="index !== processingList.length - 1" -->
+                <view class="linkLine"></view>
                 <view v-if="index !== 0" class="topLine"></view>
                 <view class="information" :class="index === 0 ? 'information-active' : ''">
                   <view class="time">{{ item.processingTime }}</view>
@@ -125,15 +126,16 @@ import { mapMutations } from 'vuex'
 import footerBtns from './components/footerBtns/index'
 import { copyInfo, showTip } from '@/utils/util'
 import { commonMixin } from '@/utils/mixins/commonMixin'
+import { imageRecognitionMixin } from '@/utils/mixins/imageRecognitionMixin'
 import { showWorkOrderDetailApi, createWorkOrderApi } from '@/utils/service'
 import { TASKSTEPS } from '@/constants/constants'
-import { imageRecognitionMixin } from '@/utils/mixins/imageRecognitionMixin'
+import { afterSalesCommon } from '@/my/mixins/afterSalesCommon'
 
 export default {
   components: {
     footerBtns
   },
-  mixins: [commonMixin, imageRecognitionMixin],
+  mixins: [commonMixin, afterSalesCommon, imageRecognitionMixin],
   data() {
     return {
       processingList: [],
@@ -142,7 +144,8 @@ export default {
       workCode: '',
       isLogin: false,
       afterSalesDetail: {},
-      isLoading: false
+      isLoading: false,
+      timeoutId: null
     }
   },
   onLoad(options) {
@@ -161,6 +164,10 @@ export default {
       await this.initDictData()
       await this.handleMediaQuery()
     }
+  },
+  beforeDestroy() {
+    clearTimeout(this.timeoutId)
+    this.timeoutId = null
   },
   methods: {
     ...mapMutations(['SET_SALES_DETAIL', 'SET_PROCESSING_ITEM']),
@@ -257,12 +264,15 @@ export default {
         orderType: row.orderTypeCode,
         cancelStatus: 1
       })
-        .then(async res => {
+        .then(res => {
           this.isLoading = false
           if (res.status) {
             showTip('取消成功', '', 2000)
-            await this.initDictData()
-            await this.handleMediaQuery()
+            clearTimeout(this.timeoutId)
+            this.timeoutId = setTimeout(async () => {
+              await this.initDictData()
+              await this.handleMediaQuery()
+            }, 2000)
             return
           }
           this.showModal(res)
@@ -274,8 +284,9 @@ export default {
     },
     showModal(err) {
       const msg = err.message || '网络异常，请稍后重试'
+      const titleMsg = this.cancelText(this.afterSalesDetail)
       uni.showModal({
-        title: `${this.cancelText(this.afterSalesDetail)}工单创建失败`,
+        title: `${titleMsg}工单创建失败`,
         content: msg,
         showCancel: false,
         confirmText: '我知道了',

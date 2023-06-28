@@ -26,7 +26,7 @@
           <view v-if="search" class="cancel-wrap" @tap="clearWaybill">
             <image
               class="close-img"
-              src="https://fscdn.zto.com/fs41/M02/E4/72/CgRReWPthl-ALSTGAAABK0V0xqc245.png"
+              src="https://fscdn.zto.com/fs41/M0B/89/19/CgRRbWSbgd6ABgZDAAACtC9SMbY631.png"
               mode="aspectFit"
             />
           </view>
@@ -37,6 +37,12 @@
               src="https://fscdn.zto.com/fs21/M02/C6/24/CgRRhWOIFOuAVYJNAAAGwGbWk44107.png"
             ></image>
           </view>
+        </view>
+        <view v-if="isFocus && search.length" class="focus-btn" @tap="handleSearch">
+          <text>查询</text>
+        </view>
+        <view v-if="isFocus && !search.length" class="focus-btn" @tap="cancelSearch">
+          <text>取消</text>
         </view>
       </view>
 
@@ -181,7 +187,7 @@ export default {
       downOptions: {
         auto: false
       },
-      isBottom: 130,
+      isBottom: 112,
       platform: '',
       isLogin: false,
       currentItem: null,
@@ -198,6 +204,10 @@ export default {
     const res = await this.queryHandleUserAuth()
     this.isLogin = !!res
     if (this.isLogin) {
+      uni.showLoading({
+        title: '加载中...',
+        mask: true
+      })
       await this.initDictData()
       setTimeout(() => {
         this.mescroll && this.mescroll.scrollTo(0)
@@ -304,12 +314,14 @@ export default {
           })
           // console.log('-----0:', list)
           this.total = result.total
+          uni.hideLoading()
           setTimeout(() => {
             this.listData = content.concat(list)
             this.mescroll.endByPage(isArr ? list.length : 0, result.pageCount)
           }, 500)
         })
         .catch(err => {
+          uni.hideLoading()
           this.mescroll.endByPage(0, 0)
         })
     },
@@ -326,6 +338,7 @@ export default {
       })
     },
     focus() {
+      this.hideDropdownList()
       this.isFocus = true
     },
     // 清空搜索运单条件
@@ -352,9 +365,9 @@ export default {
     switchTab(e) {
       this.activeIndex = e
       if (e === 0) {
-        this.selectH = 228 * 2
+        this.selectH = 210 * 2
       } else if (e === 1) {
-        this.selectH = 195 * 2
+        this.selectH = 185 * 2
       } else if (e === 2) {
         if (this.dateType === 'custom') {
           this.selectH = 477 * 2

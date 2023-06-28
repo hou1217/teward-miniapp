@@ -6,12 +6,12 @@
           <view class="item-name">运单号:</view>
           <view class="item-txt">
             <view class="item-txt-code" @tap.stop="jumpOrderway(item)">{{ item.billCode ? item.billCode : '-' }}</view>
-            <image
-              v-if="item.billCode"
-              class="copy-info"
-              src="https://fscdn.zto.com/fs21/M02/19/E5/CgRRhGOOkdqAFIbPAAADrI_xIj0842.png"
-              @tap.stop="copyCode(item.billCode)"
-            ></image>
+            <view v-if="item.billCode" class="copy" @tap.stop="copyCode(item.billCode)">
+              <image
+                class="copy-info"
+                src="https://fscdn.zto.com/fs21/M02/19/E5/CgRRhGOOkdqAFIbPAAADrI_xIj0842.png"
+              ></image>
+            </view>
           </view>
         </view>
 
