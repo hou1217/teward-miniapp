@@ -225,36 +225,37 @@ export default {
         newReceiverName,
         newReceiverPhone
       } = this.$refs.reback.subForm
-      if (!newReceiverName) {
-        uni.showToast({
-          title: '请输入新的收件人',
-          icon: 'none'
-        })
-        return
-      }
-      if (!newReceiverPhone) {
-        uni.showToast({
-          title: '请输入新的收件人手机号',
-          icon: 'none'
-        })
-        return
-      }
-      if (
-        editChildren.edit_delivery_address.enumKey === orderType &&
-        (!newReceiverProvince || !newReceiverCounty || !newReceiverCounty)
-      ) {
-        uni.showToast({
-          title: '请选择省市区',
-          icon: 'none'
-        })
-        return
-      }
-      if (editChildren.edit_delivery_address.enumKey === orderType && !newReceiverAddress) {
-        uni.showToast({
-          title: '请输入地址',
-          icon: 'none'
-        })
-        return
+
+      if (editChildren.edit_delivery_address.enumKey === orderType) {
+        if (!newReceiverProvince || !newReceiverCounty || !newReceiverCounty) {
+          uni.showToast({
+            title: '请选择省市区',
+            icon: 'none'
+          })
+          return
+        }
+        if (!newReceiverAddress) {
+          uni.showToast({
+            title: '请输入地址',
+            icon: 'none'
+          })
+          return
+        }
+      } else {
+        if (!newReceiverName) {
+          uni.showToast({
+            title: '请输入新的收件人',
+            icon: 'none'
+          })
+          return
+        }
+        if (!newReceiverPhone) {
+          uni.showToast({
+            title: '请输入新的收件人手机号',
+            icon: 'none'
+          })
+          return
+        }
       }
       let params = {
         orderTypeParent,

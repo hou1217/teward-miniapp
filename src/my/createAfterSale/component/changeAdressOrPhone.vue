@@ -49,6 +49,7 @@
                 placeholder-class="placeHolderclass"
                 type="text"
                 placeholder="请输入新的收件人姓名"
+                maxlength="50"
                 @input="newReceiverNameChange"
               />
             </view>
@@ -82,6 +83,7 @@
                 placeholder-class="placeHolderclass"
                 type="text"
                 placeholder="请输入新的收件人详细地址"
+                maxlength="300"
                 @input="newReceiverAddressChange"
               />
             </view>
@@ -106,6 +108,7 @@
                 placeholder-class="placeHolderclass"
                 type="text"
                 placeholder="请输入问题描述"
+                maxlength="500"
                 @input="descriptionChange"
               />
             </view>
