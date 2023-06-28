@@ -320,13 +320,13 @@ export default {
         height: 112rpx;
         border-bottom: 1rpx solid #e6e6e6;
         .checklabel {
-          width: 172rpx;
+          width: 192rpx;
           font-size: 28rpx;
           line-height: 48rpx;
           color: #232b3a;
         }
         .checklabelqiwang {
-          width: 332rpx;
+          width: 192rpx;
           font-size: 28rpx;
           text {
             color: #8b93a4;
@@ -352,18 +352,20 @@ export default {
         }
       }
       .jusbetten {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
+        // display: flex;
+        // justify-content: space-between;
+        // align-items: center;
         .checkinput {
           display: flex;
-          justify-content: flex-end;
+          justify-content: flex-start;
           align-items: center;
           input {
             width: 160rpx;
             margin-right: 12rpx;
-            text-align: right;
             padding-right: 20rpx;
+          }
+          text {
+            font-size: 28rpx;
           }
         }
       }

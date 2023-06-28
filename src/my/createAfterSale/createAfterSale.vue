@@ -242,21 +242,12 @@ export default {
           })
           return
         }
-      } else {
-        if (!newReceiverName) {
-          uni.showToast({
-            title: '请输入新的收件人',
-            icon: 'none'
-          })
-          return
-        }
-        if (!newReceiverPhone) {
-          uni.showToast({
-            title: '请输入新的收件人手机号',
-            icon: 'none'
-          })
-          return
-        }
+      } else if (!newReceiverPhone) {
+        uni.showToast({
+          title: '请输入新的收件人手机号',
+          icon: 'none'
+        })
+        return
       }
       if (newReceiverPhone && !newReceiverPhone.includes('****') && !isMobile(newReceiverPhone)) {
         uni.showToast({
