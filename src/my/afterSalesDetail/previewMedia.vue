@@ -122,8 +122,8 @@ export default {
     margin-top: 10rpx;
   }
   .item {
-    height: 70rpx;
-    line-height: 70rpx;
+    height: 110rpx;
+    line-height: 110rpx;
     // background: #ddd;
     margin-top: 20rpx;
     border-bottom: 1rpx solid #ededed;

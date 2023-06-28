@@ -120,8 +120,7 @@ export default {
       border: 2rpx solid #0659ee;
 
       font-size: 32rpx;
-      font-family: PingFangSC-Medium, PingFang SC;
-      font-weight: 500;
+      font-weight: 400;
       color: #0659ee;
       margin-right: 30rpx;
       display: flex;

@@ -70,7 +70,7 @@
       :page="pageName"
       :up="upOptions"
       :down="downOptions"
-      :top="159"
+      :top="180"
       :safearea="true"
       :showEmpty="false"
       :bottom="isBottom"
@@ -239,7 +239,14 @@ export default {
           .then(res => {
             const result = res.result || {}
             let arr = result.merchant_order_type || []
-            arr = arr.map((element, index) => ({ ...element, name: element.enumValue, status: index, selected: false }))
+            arr = arr.map((element, index) => {
+              if (item.enumKey === 'claim') {
+                element.name = '破损短少丢失'
+              } else {
+                element.name = element.enumValue
+              }
+              return { ...element, status: index, selected: false }
+            })
             arr.forEach(element => {
               if (orderType.indexOf(item.enumKey) !== -1) {
                 element.selected = true

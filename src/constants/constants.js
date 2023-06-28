@@ -88,9 +88,9 @@ export const AFTERSALESTYPES = [
     selected: false
   },
   {
-    name: '理赔-破损短少丢失',
+    name: '破损短少丢失',
     enumKey: 'claim',
-    enumValue: '理赔-破损短少丢失',
+    enumValue: '破损短少丢失',
     status: 7,
     selected: false
   },
