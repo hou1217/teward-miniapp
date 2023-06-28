@@ -605,25 +605,27 @@ export default {
       }
     },
     judgeActivityValidity() {
-      judgeActivityValidityApi({
-        channel: this.shareFrom || 'WX'
-      })
-        .then(res => {
-          if (res.status) {
-            if (res.result.status === 1) {
-              app.globalData.zcatTrack('弹窗-商家节活动-弹窗次数')
-              this.activityVisible = true
+      if (getApp().globalData.store.getters.mobile) {
+        judgeActivityValidityApi({
+          channel: this.shareFrom || 'WX'
+        })
+          .then(res => {
+            if (res.status) {
+              if (res.result.status === 1) {
+                app.globalData.zcatTrack('弹窗-商家节活动-弹窗次数')
+                this.activityVisible = true
+              } else {
+                this.activityVisible = false
+                this.judgeMask()
+              }
             } else {
-              this.activityVisible = false
               this.judgeMask()
             }
-          } else {
+          })
+          .catch(() => {
             this.judgeMask()
-          }
-        })
-        .catch(() => {
-          this.judgeMask()
-        })
+          })
+      }
     },
     // 处理开放平台扫码结果
     onLoadScanLogin(options) {
@@ -685,29 +687,27 @@ export default {
     },
     // 判断弹框是否符合弹出条件
     judgeMask() {
-      if (getApp().globalData.store.getters.mobile) {
-        // 已登录
-        guideListMiniApi({})
-          .then(res => {
-            if (res.status) {
-              const result = res.result ? res.result : {}
-              if (result.aftersale) {
-                this.guideObj = result
-                this.$nextTick(() => {
-                  this.guidanceMask = true
-                  this.stepSend = true // 寄件引导
-                  this.afterSale = false // 售后引导
-                  this.commonTool = false // 常用工具
-                })
-                return
-              }
+      // 已登录
+      guideListMiniApi({})
+        .then(res => {
+          if (res.status) {
+            const result = res.result ? res.result : {}
+            if (result.aftersale) {
+              this.guideObj = result
+              this.$nextTick(() => {
+                this.guidanceMask = true
+                this.stepSend = true // 寄件引导
+                this.afterSale = false // 售后引导
+                this.commonTool = false // 常用工具
+              })
+              return
             }
-            this.closeTool()
-          })
-          .catch(err => {
-            this.closeTool()
-          })
-      }
+          }
+          this.closeTool()
+        })
+        .catch(err => {
+          this.closeTool()
+        })
     },
     /**
      * 隐藏新功能指导弹层
@@ -1167,6 +1167,7 @@ export default {
       // 初始化页面，尝试唤起年度账单
       console.log('options:', options)
       tryGoToNewBill()
+      this.judgeActivityValidity()
       getApp().globalData.isScan = false
       console.log('options.q:', options.q)
       console.log('app.globalData.query.q:', app.globalData.query.q)
