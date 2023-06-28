@@ -93,20 +93,32 @@ export default {
     }, 500),
     createon() {
       const orderNoList = this.orderNoList
-      const { billCode, orderTypeCode, orderTypeName } = orderNoList[this.createNum]
-      console.log(this.createNum, billCode, orderTypeCode, orderTypeName)
+      const { billCode, orderTypeCode, orderTypeName, analysisAddressCO } = orderNoList[this.createNum]
+
       this.showPropcess = true
       this.onProcess(this.createNum, this.orderNoList.length)
-      const params = { billCode, orderType: orderTypeCode, orderTypeName }
+      const params = {
+        billCode,
+        orderType: orderTypeCode,
+        orderTypeName
+      }
+      if (analysisAddressCO) {
+        const { phone, name, address, province, city, district } = analysisAddressCO
+        params.newReceiverPhone = phone
+        params.newReceiverName = name
+        params.newReceiverProvince = province
+        params.newReceiverCity = city
+        params.newReceiverCounty = district
+        params.newReceiverAddress = address
+      }
       this.createWorkOrder(params)
     },
     // 发起售后
     async createWorkOrder(params) {
       console.log('params====>', params)
       const that = this
-      const { billCode, orderType } = params
       try {
-        const { message, success, result, statusCode } = await createWorkOrderApi({ billCode, orderType })
+        const { message, success, result, statusCode } = await createWorkOrderApi(params)
         if (success) {
           this.successList.push({ success, message, ...params })
         } else {
@@ -121,7 +133,7 @@ export default {
             if (this.faildList.length > 0) {
               that.analysisText = ''
               this.faildList.forEach(ele => {
-                that.analysisText = `${that.analysisText}${ele.billCode}${ele.orderTypeName}\n`
+                that.analysisText = `${that.analysisText}${ele.billCode}${ele.orderTypeName || ''}\n`
               })
               const successListStr = JSON.stringify(this.successList)
               const faildListStr = JSON.stringify(this.faildList)

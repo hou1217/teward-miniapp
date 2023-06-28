@@ -67,6 +67,7 @@ import Reback from './component/reback'
 import Press from './component/press'
 import { getMerchantEnumMapApi, createWorkOrderApi, checkMerchantBillCodeWithBillInfoApi } from '@/utils/afterSaleApi'
 import { wxGetUserInfo, wxLogin, miniappLogin } from '@/utils/service'
+import { isMobile } from '@/utils/util'
 import {
   returnType,
   reminder,
@@ -225,33 +226,41 @@ export default {
         newReceiverName,
         newReceiverPhone
       } = this.$refs.reback.subForm
-      if (!newReceiverName) {
-        uni.showToast({
-          title: '请输入新的收件人',
-          icon: 'none'
-        })
-        return
+
+      if (editChildren.edit_delivery_address.enumKey === orderType) {
+        if (!newReceiverProvince || !newReceiverCounty || !newReceiverCounty) {
+          uni.showToast({
+            title: '请选择省市区',
+            icon: 'none'
+          })
+          return
+        }
+        if (!newReceiverAddress) {
+          uni.showToast({
+            title: '请输入地址',
+            icon: 'none'
+          })
+          return
+        }
+      } else {
+        if (!newReceiverName) {
+          uni.showToast({
+            title: '请输入新的收件人',
+            icon: 'none'
+          })
+          return
+        }
+        if (!newReceiverPhone) {
+          uni.showToast({
+            title: '请输入新的收件人手机号',
+            icon: 'none'
+          })
+          return
+        }
       }
-      if (!newReceiverPhone) {
+      if (newReceiverPhone && !newReceiverPhone.includes('****') && !isMobile(newReceiverPhone)) {
         uni.showToast({
-          title: '请输入新的收件人手机号',
-          icon: 'none'
-        })
-        return
-      }
-      if (
-        editChildren.edit_delivery_address.enumKey === orderType &&
-        (!newReceiverProvince || !newReceiverCounty || !newReceiverCounty)
-      ) {
-        uni.showToast({
-          title: '请选择省市区',
-          icon: 'none'
-        })
-        return
-      }
-      if (editChildren.edit_delivery_address.enumKey === orderType && !newReceiverAddress) {
-        uni.showToast({
-          title: '请输入地址',
+          title: '手机号格式不正确',
           icon: 'none'
         })
         return
