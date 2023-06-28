@@ -63,6 +63,7 @@
                 type="text"
                 placeholder="请输入问题描述"
                 placeholder-class="placeHolderclass"
+                maxlength="500"
                 @input="descriptionChange"
               />
             </view>

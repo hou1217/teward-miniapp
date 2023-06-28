@@ -50,7 +50,7 @@
                 type="text"
                 placeholder="请输入新的收件人姓名"
                 maxlength="50"
-                @input="newReceiverNameChange"
+                @blur="newReceiverNameChange"
               />
             </view>
           </view>
@@ -62,7 +62,7 @@
                 placeholder-class="placeHolderclass"
                 type="text"
                 placeholder="请输入新的收件人手机号"
-                @input="newReceiverPhoneChange"
+                @blur="newReceiverPhoneChange"
               />
             </view>
           </view>
@@ -84,7 +84,7 @@
                 type="text"
                 placeholder="请输入新的收件人详细地址"
                 maxlength="300"
-                @input="newReceiverAddressChange"
+                @blur="newReceiverAddressChange"
               />
             </view>
           </view>
@@ -96,7 +96,7 @@
                 placeholder-class="placeHolderclass"
                 type="text"
                 placeholder="请输入发起人电话"
-                @input="linkManPhoneChange"
+                @blur="linkManPhoneChange"
               />
             </view>
           </view>
@@ -252,6 +252,7 @@ export default {
         const { receiveName, receiveMobile } = result
         this.subForm.newReceiverName = receiveName || ''
         this.subForm.newReceiverPhone = receiveMobile || ''
+        this.$emit('upDateCommonData', { newReceiverName: receiveName || '', newReceiverPhone: receiveMobile || '' })
       } else if (!status && statusCode === 502) {
         uni.showModal({
           title: '当前运单对应的电子面单号暂未绑定，请绑定后重试',
@@ -270,6 +271,7 @@ export default {
       } else {
         this.subForm.newReceiverName = ''
         this.subForm.newReceiverPhone = ''
+        this.$emit('upDateCommonData', { newReceiverName: '', receiveMobile: '' })
         uni.showToast({
           title: message,
           icon: 'none'

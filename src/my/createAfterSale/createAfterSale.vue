@@ -67,6 +67,7 @@ import Reback from './component/reback'
 import Press from './component/press'
 import { getMerchantEnumMapApi, createWorkOrderApi, checkMerchantBillCodeWithBillInfoApi } from '@/utils/afterSaleApi'
 import { wxGetUserInfo, wxLogin, miniappLogin } from '@/utils/service'
+import { isMobile } from '@/utils/util'
 import {
   returnType,
   reminder,
@@ -256,6 +257,13 @@ export default {
           })
           return
         }
+      }
+      if (newReceiverPhone && !newReceiverPhone.includes('****') && !isMobile(newReceiverPhone)) {
+        uni.showToast({
+          title: '手机号格式不正确',
+          icon: 'none'
+        })
+        return
       }
       let params = {
         orderTypeParent,
