@@ -64,7 +64,8 @@
                     mode=""
                   />
                 </view>
-                <view v-if="index !== processingList.length - 1" class="linkLine"></view>
+                <!-- v-if="index !== processingList.length - 1" -->
+                <view class="linkLine"></view>
                 <view v-if="index !== 0" class="topLine"></view>
                 <view class="information" :class="index === 0 ? 'information-active' : ''">
                   <view class="time">{{ item.processingTime }}</view>
@@ -125,6 +126,7 @@ import { mapMutations } from 'vuex'
 import footerBtns from './components/footerBtns/index'
 import { copyInfo, showTip } from '@/utils/util'
 import { commonMixin } from '@/utils/mixins/commonMixin'
+import { imageRecognitionMixin } from '@/utils/mixins/imageRecognitionMixin'
 import { showWorkOrderDetailApi, createWorkOrderApi } from '@/utils/service'
 import { TASKSTEPS } from '@/constants/constants'
 import { afterSalesCommon } from '@/my/mixins/afterSalesCommon'
@@ -133,7 +135,7 @@ export default {
   components: {
     footerBtns
   },
-  mixins: [commonMixin, afterSalesCommon],
+  mixins: [commonMixin, afterSalesCommon, imageRecognitionMixin],
   data() {
     return {
       processingList: [],
