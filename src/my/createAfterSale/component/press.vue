@@ -158,7 +158,7 @@ export default {
         .checklabel {
           width: 172rpx;
           font-size: 28rpx;
-          line-height: 38rpx;
+          line-height: 48rpx;
           color: #232b3a;
         }
         .checklabelqiwang {
@@ -170,12 +170,12 @@ export default {
         }
         .checkinput {
           width: auto;
-          height: 38rpx;
+          height: 48rpx;
           flex: 1 auto;
           input {
             display: inline-block;
             width: 100%;
-            height: 38rpx;
+            height: 48rpx;
             font-size: 28rpx;
             color: #232b3a;
             border: 0;
@@ -218,6 +218,7 @@ export default {
         textarea {
           width: 100%;
           height: 160rpx;
+          padding: 0;
         }
       }
     }

@@ -11,8 +11,14 @@ export default {
 </script>
 
 <style lang="scss" scoped>
+page {
+  width: 100%;
+  height: 100%;
+}
 .explainwrap {
   width: 100%;
+  height: 100%;
+  background: #2a92ff;
   image {
     display: block;
     width: 100%;
