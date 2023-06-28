@@ -1311,6 +1311,11 @@ export default {
             } else if (this.options?.fromPage === 'serviceWork') {
               // 微信群聊绑单过来的需要返回到客服窗口
               this.openKefu()
+            } else if (this.shortLinkCode) {
+              // 客户编码落地页来的，绑定成功后跳转首页
+              uni.switchTab({
+                url: '/pages/index/index'
+              })
             } else {
               uni.navigateBack({
                 delta: 1
@@ -1454,7 +1459,15 @@ export default {
               duration: 3000
             })
             setTimeout(() => {
-              if (this.shortLinkCode) {
+              if (this.options?.fromPage === 'BATCH_SALE') {
+                // 批量售后需要跳转到发起页面
+                uni.navigateBack({
+                  delta: 2
+                })
+              } else if (this.options?.fromPage === 'serviceWork') {
+                // 微信群聊绑单过来的需要返回到客服窗口
+                this.openKefu()
+              } else if (this.shortLinkCode) {
                 // 客户编码落地页来的，绑定成功后跳转首页
                 uni.switchTab({
                   url: '/pages/index/index'
@@ -1464,7 +1477,7 @@ export default {
                   delta: 1
                 })
               }
-            }, 1500)
+            }, 2000)
           } else {
             this.addFace(this.form)
           }

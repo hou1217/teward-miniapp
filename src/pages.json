@@ -1107,6 +1107,7 @@
         {
           "path": "batchAfterSale/batchAfterSale",
           "style": {
+            "enablePullDownRefresh": false,
             "navigationBarBackgroundColor": "#ffffff",
             "navigationBarTextStyle": "black",
             "navigationBarTitleText": "批量售后"
@@ -1115,6 +1116,7 @@
         {
           "path": "batchAfterSale/batchAfterSaleResult",
           "style": {
+            "enablePullDownRefresh": false,
             "navigationBarBackgroundColor": "#ffffff",
             "navigationBarTextStyle": "black",
             "navigationBarTitleText": "批量售后"
@@ -1123,6 +1125,7 @@
         {
           "path": "createAfterSale/createAfterSale",
           "style": {
+            "enablePullDownRefresh": false,
             "navigationBarBackgroundColor": "#ffffff",
             "navigationBarTextStyle": "black",
             "navigationBarTitleText": "发起售后"
