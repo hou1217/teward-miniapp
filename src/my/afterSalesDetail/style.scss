@@ -157,7 +157,7 @@
         height: 10rpx;
         width: 2rpx;
         background: #fff;
-        border-left: 1rpx dashed #d8d8d8;
+        border-left: 1rpx dashed #cdcdcd;
         z-index: 10;
       }
       .linkLine {
@@ -167,7 +167,7 @@
         bottom: 0;
         width: 2rpx;
         background: #fff;
-        border-left: 1rpx dashed #d8d8d8;
+        border-left: 1rpx dashed #cdcdcd;
         z-index: 10;
       }
 
@@ -177,11 +177,10 @@
         padding-bottom: 32rpx;
         font-family: PingFangSC-Regular, PingFang SC;
         font-weight: 400;
-        color: #909399;
+        color: #8B93A4;
         .time {
           height: 40rpx;
           line-height: 40rpx;
-          color: #909399;
         }
         .txt {
           line-height: 40rpx;
@@ -252,6 +251,13 @@
             width: 36rpx;
             height: 36rpx;
           }
+        }
+      }
+
+
+      &:last-child{
+        .information {
+          padding-bottom: 0;
         }
       }
     }

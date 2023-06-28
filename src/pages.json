@@ -1063,7 +1063,7 @@
           "path": "afterSalesList/index",
           "style": {
             "enablePullDownRefresh": false,
-            "navigationBarTitleText": "售后列表",
+            "navigationBarTitleText": "我的售后",
             "navigationBarTextStyle": "black",
             "navigationBarBackgroundColor": "#FFF"
           }

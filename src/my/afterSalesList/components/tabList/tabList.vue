@@ -479,8 +479,8 @@ export default {
       border-top: 1rpx solid #ededed;
       overflow: auto;
       .types-tabs-item {
-        // width: 223rpx;
-        padding: 0 30rpx;
+        width: 284rpx;
+        // padding: 0 30rpx;
         height: 64rpx;
         border-radius: 100rpx;
         background: #f2f3f5;
