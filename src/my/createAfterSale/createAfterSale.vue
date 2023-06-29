@@ -110,14 +110,16 @@ export default {
   computed: {
     // 催件、查重、签到未收到、签收证明、派件上门
     isShowPressAndsoon() {
-      return [
-        reminder.enumKey,
-        check_goods_weight.enumKey,
-        verify_receipt_non_received.enumKey,
-        customer_receives_back_order.enumKey,
-        dispatch_drop_in.enumKey,
-        customer_other_send_site.enumKey
-      ].includes(this.curOrderType)
+      return (
+        [
+          reminder.enumKey,
+          check_goods_weight.enumKey,
+          verify_receipt_non_received.enumKey,
+          customer_receives_back_order.enumKey,
+          dispatch_drop_in.enumKey,
+          customer_other_send_site.enumKey
+        ].includes(this.curOrderType) || !this.curOrderType
+      )
     }
   },
   onShow() {},

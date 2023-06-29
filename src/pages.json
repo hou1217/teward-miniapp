@@ -1134,6 +1134,7 @@
         {
           "path": "batchAfterSale/saleExplain",
           "style": {
+            "enablePullDownRefresh": false,
             "navigationBarBackgroundColor": "#ffffff",
             "navigationBarTextStyle": "black",
             "navigationBarTitleText": "批量售后"
