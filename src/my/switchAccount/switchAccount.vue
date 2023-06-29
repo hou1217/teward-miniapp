@@ -8,7 +8,9 @@
 import iAccount from '@/components/account/index'
 import { saveUserMiniApp, wechatAuthBind, login } from '../../utils/service'
 import { isMobile } from '../../utils/util'
+import utils from '@/utils/util'
 
+const app = getApp()
 export default {
   components: {
     iAccount
@@ -42,6 +44,9 @@ export default {
       })
         .then(res => {
           if (res.status) {
+            utils.reportEvent('register_uv_new_source', {
+              scene: app.globalData.scene
+            })
             login().then(() => {
               uni.hideLoading()
               uni.removeStorageSync('servicePath')
@@ -57,8 +62,8 @@ export default {
             })
           }
         })
-        .catch(() => {
-          console.info('获取微信手机号出错')
+        .catch(e => {
+          console.info('获取微信手机号出错', e)
           uni.hideLoading()
         })
     },
