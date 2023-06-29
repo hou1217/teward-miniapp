@@ -63,11 +63,11 @@ export default {
         success: res => {
           console.log(res)
           uni.setStorageSync('shareUserInfo', res.userInfo)
-          res => {
+        },
+          fail: res => {
             uni.setStorageSync('shareUserInfo', null)
             console.log(res)
           }
-        }
       })
       wechatAuthBind({
         sessionKey: '',
