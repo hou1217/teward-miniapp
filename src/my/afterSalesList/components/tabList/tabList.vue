@@ -267,16 +267,19 @@ export default {
         arr[i].selected = false
       }
       this.salesTypes = arr
-      this.$emit('typesReset', arr)
+      this.$emit('typesReset', { arr, selectStr: '售后类型' })
     },
     typesSure() {
       const arr = this.salesTypes
       let isSelected = false
+      let selectStr = ''
       for (let i = 0; i < arr.length; i++) {
         if (arr[i].selected) {
           isSelected = true
+          selectStr = `${selectStr + arr[i].name}、`
         }
       }
+      selectStr = selectStr.substring(0, selectStr.length - 1)
       if (!isSelected) {
         uni.showToast({
           title: '请选择售后类型',
@@ -285,7 +288,7 @@ export default {
         })
         return
       }
-      this.$emit('typesSure', arr)
+      this.$emit('typesSure', { arr, selectStr })
     },
     statusReset() {
       const arr = this.statusArr
@@ -293,16 +296,19 @@ export default {
         arr[i].selected = false
       }
       this.statusArr = arr
-      this.$emit('typesReset', arr)
+      this.$emit('typesReset', { arr, selectStr: '售后状态' })
     },
     statusSure() {
       const arr = this.statusArr
       let isSelected = false
+      let selectStr = ''
       for (let i = 0; i < arr.length; i++) {
         if (arr[i].selected) {
           isSelected = true
+          selectStr = `${selectStr + arr[i].name}、`
         }
       }
+      selectStr = selectStr.substring(0, selectStr.length - 1)
       if (!isSelected) {
         uni.showToast({
           title: '请选择售后类型',
@@ -311,7 +317,7 @@ export default {
         })
         return
       }
-      this.$emit('typesSure', arr)
+      this.$emit('typesSure', { arr, selectStr })
     },
     setTimeTab(type) {
       const arr = this.dateTypeList
@@ -413,7 +419,7 @@ export default {
     text-align: center;
     justify-content: center;
     .tab-one-txt {
-      max-width: 300rpx;
+      max-width: 200rpx;
       //超出隐藏
       overflow-x: hidden;
       //溢出显示
