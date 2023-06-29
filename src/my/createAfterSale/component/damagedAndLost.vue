@@ -271,7 +271,7 @@ export default {
     width: 100%;
     border-radius: 24rpx;
     background: #ffffff;
-    padding: 24rpx 28rpx;
+    padding: 0 28rpx 24rpx;
     margin-bottom: 20rpx;
     box-sizing: border-box;
 
@@ -320,13 +320,13 @@ export default {
         height: 112rpx;
         border-bottom: 1rpx solid #e6e6e6;
         .checklabel {
-          width: 172rpx;
+          width: 192rpx;
           font-size: 28rpx;
           line-height: 48rpx;
           color: #232b3a;
         }
         .checklabelqiwang {
-          width: 332rpx;
+          width: 192rpx;
           font-size: 28rpx;
           text {
             color: #8b93a4;
@@ -352,18 +352,20 @@ export default {
         }
       }
       .jusbetten {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
+        // display: flex;
+        // justify-content: space-between;
+        // align-items: center;
         .checkinput {
           display: flex;
-          justify-content: flex-end;
+          justify-content: flex-start;
           align-items: center;
           input {
             width: 160rpx;
             margin-right: 12rpx;
-            text-align: right;
             padding-right: 20rpx;
+          }
+          text {
+            font-size: 28rpx;
           }
         }
       }
@@ -379,10 +381,13 @@ export default {
             color: #8b93a4;
           }
         }
-        textarea {
+        .checkinput {
           width: 100%;
-          height: 160rpx;
-          padding: 0;
+          textarea {
+            width: 100%;
+            height: 160rpx;
+            padding: 0;
+          }
         }
       }
     }

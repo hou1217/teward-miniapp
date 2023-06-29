@@ -48,7 +48,7 @@
                 v-model="subForm.newReceiverName"
                 placeholder-class="placeHolderclass"
                 type="text"
-                placeholder="请输入新的收件人姓名"
+                placeholder="请输入新的收件人姓名（非必填） "
                 maxlength="50"
                 @blur="newReceiverNameChange"
               />
@@ -71,8 +71,12 @@
             <view class="checkinput">
               <picker :value="regioner" mode="region" @change="onAdressChange">
                 <view v-if="regioner" class="provincecity">{{ regioner }}</view>
-                <view v-else class="placeHolderclass">请选择省市区</view>
+                <view v-else class="placeHolderclass" style="line-height: 48rpx">请选择省市区</view>
               </picker>
+              <image
+                class="righticon"
+                src="https://fscdn.zto.com/fs41/M00/8C/B8/CgRRbWSc7fiALv_8AAABX9Pv6AQ376.png"
+              ></image>
             </view>
           </view>
           <view v-if="curReturnType === editChildren.edit_delivery_address.enumKey" class="checkitem">
@@ -437,6 +441,7 @@ export default {
           color: #232b3a;
         }
         .checkinput {
+          position: relative;
           width: auto;
           height: 48rpx;
           flex: 1 auto;
@@ -459,6 +464,13 @@ export default {
             font-size: 28rpx;
             color: #232b3a;
           }
+          .righticon {
+            position: absolute;
+            right: 0;
+            top: 6rpx;
+            width: 36rpx;
+            height: 36rpx;
+          }
         }
       }
       .checkitemtext {
@@ -473,10 +485,13 @@ export default {
             color: #8b93a4;
           }
         }
-        textarea {
+        .checkinput {
           width: 100%;
-          height: 160rpx;
-          padding: 0;
+          textarea {
+            width: 100%;
+            height: 160rpx;
+            padding: 0;
+          }
         }
       }
     }

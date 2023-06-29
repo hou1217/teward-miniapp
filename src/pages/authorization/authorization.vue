@@ -49,6 +49,8 @@ import { getPlatform } from '@/utils/compatible'
 import { tryGoToNewBill } from '../../utils/newBill'
 import { dto } from '@/utils/userDto.js'
 
+const utils = require('../../utils/util')
+
 const app = getApp()
 export default {
   data() {
@@ -166,7 +168,7 @@ export default {
         })
           .then(res => {
             if (res.status) {
-              uni.reportAnalytics('register_uv_new_source', {
+              utils.reportEvent('register_uv_new_source', {
                 scene: app.globalData.scene
               })
               login().then(() => {

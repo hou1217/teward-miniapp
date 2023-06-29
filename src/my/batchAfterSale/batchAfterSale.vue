@@ -10,7 +10,7 @@
           v-model="analysisText"
           placeholder="多个运单用“，”或换行隔开，最多支持发起20个运单的售后诉求"
           placeholder-class="placeholderClass"
-          maxlength="500"
+          maxlength="5000"
         ></textarea>
       </view>
     </view>

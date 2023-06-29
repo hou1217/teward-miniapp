@@ -110,14 +110,16 @@ export default {
   computed: {
     // 催件、查重、签到未收到、签收证明、派件上门
     isShowPressAndsoon() {
-      return [
-        reminder.enumKey,
-        check_goods_weight.enumKey,
-        verify_receipt_non_received.enumKey,
-        customer_receives_back_order.enumKey,
-        dispatch_drop_in.enumKey,
-        customer_other_send_site.enumKey
-      ].includes(this.curOrderType)
+      return (
+        [
+          reminder.enumKey,
+          check_goods_weight.enumKey,
+          verify_receipt_non_received.enumKey,
+          customer_receives_back_order.enumKey,
+          dispatch_drop_in.enumKey,
+          customer_other_send_site.enumKey
+        ].includes(this.curOrderType) || !this.curOrderType
+      )
     }
   },
   onShow() {},
@@ -242,21 +244,12 @@ export default {
           })
           return
         }
-      } else {
-        if (!newReceiverName) {
-          uni.showToast({
-            title: '请输入新的收件人',
-            icon: 'none'
-          })
-          return
-        }
-        if (!newReceiverPhone) {
-          uni.showToast({
-            title: '请输入新的收件人手机号',
-            icon: 'none'
-          })
-          return
-        }
+      } else if (!newReceiverPhone) {
+        uni.showToast({
+          title: '请输入新的收件人手机号',
+          icon: 'none'
+        })
+        return
       }
       if (newReceiverPhone && !newReceiverPhone.includes('****') && !isMobile(newReceiverPhone)) {
         uni.showToast({
@@ -484,6 +477,7 @@ export default {
   text-overflow: ellipsis;
   font-size: 28rpx;
   color: #8b93a4;
+  text-align: left;
 }
 .createwrap {
   width: 100%;

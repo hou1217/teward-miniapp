@@ -479,7 +479,7 @@ export default {
         const payPrice = this.getPayPrice()
         if (parseInt(this.numText) < payPrice.minBuyCount) {
           uni.showToast({
-            title: `充值数量最少不能低于${payPrice.minBuyCount}个`,
+            title: `购买数量不能低于${payPrice.minBuyCount}个，如需调整请联系网点处理`,
             icon: 'none',
             mask: true
           })
@@ -488,7 +488,7 @@ export default {
         }
         if (parseInt(this.numText) > payPrice.maxBuyCount) {
           uni.showToast({
-            title: `充值数量最多不能超过${payPrice.maxBuyCount}个`,
+            title: `今日购买额度剩余${payPrice.maxBuyCount}单，如需提高购买额度请联系网点处理`,
             icon: 'none',
             mask: true
           })

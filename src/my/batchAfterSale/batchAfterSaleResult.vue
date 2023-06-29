@@ -1,7 +1,7 @@
 <template>
   <view class="batchresultwraper">
     <view class="batchinner">
-      <view class="batchresultwrap">
+      <view v-if="successLen > 0" class="batchresultwrap">
         <view class="batchresult">
           <view class="batchnum fontweight">
             <image src="https://fscdn.zto.com/fs41/M00/5F/E3/CgRRbWSKqXqAB9GdAAAJt8izMRk161.png"></image>
@@ -14,7 +14,7 @@
         <view class="batchresult">
           <view class="batchnum">
             <image src="https://fscdn.zto.com/fs41/M0B/CE/E1/CgRReWSKqZKAVBZkAAAIsAY8GDw153.png"></image>
-            <text>发起失败{{ faildLen }}条</text>
+            <text class="faild">发起失败{{ faildLen }}条</text>
           </view>
         </view>
         <view class="errorlist">
@@ -101,10 +101,14 @@ export default {
             font-size: 32rpx;
             color: #232b3a;
             margin-left: 18rpx;
+            font-weight: bold;
           }
           image {
-            width: 32rpx;
-            height: 32rpx;
+            width: 36rpx;
+            height: 36rpx;
+          }
+          .faild {
+            font-weight: normal;
           }
         }
         .fontweight {
@@ -133,6 +137,7 @@ export default {
           box-sizing: border-box;
           &:nth-child(1) {
             border-top: 0;
+            padding-top: 0;
           }
           .bindsheet {
             position: absolute;
