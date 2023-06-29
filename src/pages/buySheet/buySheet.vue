@@ -453,18 +453,24 @@ export default {
       // 当前TAB的报价数据
       const payPrice = this.getPayPrice()
       if (parseInt(item) < payPrice.minBuyCount) {
-        uni.showToast({
-          title: `购买数量不能低于${payPrice.minBuyCount}个,如需调整请联系网点处理`,
-          icon: 'none',
-          mask: true
+        uni.showModal({
+          title: '提示',
+          content: `购买数量不能低于${payPrice.minBuyCount}个,如需调整请联系网点处理`,
+          showCancel: false,
+          confirmText: '我知道了',
+          confirmColor: '#006aff',
+          success(res) {}
         })
         return
       }
       if (parseInt(item) > payPrice.maxBuyCount) {
-        uni.showToast({
-          title: `今日购买额度剩余${payPrice.maxBuyCount}单，如需提高购买额度请联系网点处理`,
-          icon: 'none',
-          mask: true
+        uni.showModal({
+          title: '提示',
+          content: `今日购买额度剩余${payPrice.maxBuyCount}单，如需提高购买额度请联系网点处理`,
+          showCancel: false,
+          confirmText: '我知道了',
+          confirmColor: '#006aff',
+          success(res) {}
         })
         return
       }
@@ -478,19 +484,25 @@ export default {
         // 当前TAB的报价数据
         const payPrice = this.getPayPrice()
         if (parseInt(this.numText) < payPrice.minBuyCount) {
-          uni.showToast({
-            title: `购买数量不能低于${payPrice.minBuyCount}个，如需调整请联系网点处理`,
-            icon: 'none',
-            mask: true
+          uni.showModal({
+            title: '提示',
+            content: `购买数量不能低于${payPrice.minBuyCount}个，如需调整请联系网点处理`,
+            showCancel: false,
+            confirmText: '我知道了',
+            confirmColor: '#006aff',
+            success(res) {}
           })
           this.clearNumAndPrice()
           return
         }
         if (parseInt(this.numText) > payPrice.maxBuyCount) {
-          uni.showToast({
-            title: `今日购买额度剩余${payPrice.maxBuyCount}单，如需提高购买额度请联系网点处理`,
-            icon: 'none',
-            mask: true
+          uni.showModal({
+            title: '提示',
+            content: `今日购买额度剩余${payPrice.maxBuyCount}单，如需提高购买额度请联系网点处理`,
+            showCancel: false,
+            confirmText: '我知道了',
+            confirmColor: '#006aff',
+            success(res) {}
           })
           this.clearNumAndPrice()
           return
