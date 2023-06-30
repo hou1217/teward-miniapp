@@ -77,7 +77,7 @@ export default {
         .then(res => {
           if (res.status) {
             utils.reportEvent('register_uv_new_source', {
-              scene: app.globalData.scene
+              position: 'bindPhone-wechatAuthBind'
             })
             uni.hideLoading()
             this.flag = true
@@ -130,7 +130,7 @@ export default {
             .then(res => {
               if (res.status) {
                 utils.reportEvent('register_uv_new_source', {
-                  scene: app.globalData.scene
+                  position: 'bindPhone-saveUserMiniApp'
                 })
                 uni.hideLoading()
                 this.flag = true

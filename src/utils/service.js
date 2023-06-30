@@ -1,4 +1,5 @@
 import { dto } from '@/utils/userDto.js'
+import utils from '@/utils/util'
 
 const { zcat } = require('./zcat.uni.min.js')
 
@@ -172,6 +173,9 @@ function invokeAsync(url, params) {
             .then(resAlLogin => alipayLogin(resAlLogin))
             // #endif
             .then(async resMiniLogin => {
+              utils.reportEvent('login_relogin', {
+                code: res.data.statusCode
+              })
               if (!resMiniLogin) {
                 uni.showModal({
                   title: '温馨提示',
@@ -263,7 +267,7 @@ export const invokeAuthenticate = (url, params, version) => {
     } else {
       params.header['X-Ca-Version'] = version
     }
-    if (url === `${baseUrl}/bindEorderAccount` || url === `${baseUrl}/loginWithAlipay` || url === `${baseUrl}/electronicRecharge/getAlipayWallet` || url === `${baseUrl}/createRechargeOrder` || url === `${baseUrl}/electronicRecharge/pageRechargeRecord` || url === `${baseUrl}/gainWorkOrderList` || url === `${baseUrl}/showWorkOrderDetail` || url === `${baseUrl}/workOrderAddComment` || url === `${baseUrl}/applyGroupManual`) {
+    if (url === `${baseUrl}/bindEorderAccount` || url === `${baseUrl}/loginWithAlipay` || url === `${baseUrl}/electronicRecharge/getAlipayWallet` || url === `${baseUrl}/createRechargeOrder` || url === `${baseUrl}/electronicRecharge/pageRechargeRecord` || url === `${baseUrl}/gainWorkOrderList` || url === `${baseUrl}/showWorkOrderDetail` || url === `${baseUrl}/workOrderAddComment` || url === `${baseUrl}/applyGroupManual` || url === `${baseUrl}/robotRecognizeMessage`) {
       params.header['content-type'] = 'application/json;charset=UTF-8'
     }
   // #ifdef MP-WEIXIN

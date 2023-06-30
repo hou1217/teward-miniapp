@@ -169,7 +169,7 @@ export default {
           .then(res => {
             if (res.status) {
               utils.reportEvent('register_uv_new_source', {
-                scene: app.globalData.scene
+                position: 'author-wechatAuthBind'
               })
               login().then(() => {
                 console.log('lastPage---------23')
