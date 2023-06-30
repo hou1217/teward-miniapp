@@ -253,7 +253,7 @@ export default {
     width: 100%;
     border-radius: 24rpx;
     background: #ffffff;
-    padding: 24rpx 28rpx;
+    padding: 0 28rpx 24rpx;
     margin-bottom: 20rpx;
     box-sizing: border-box;
 
@@ -362,9 +362,16 @@ export default {
             color: #8b93a4;
           }
         }
-        textarea {
+        .checkinput {
           width: 100%;
-          height: 160rpx;
+          padding: 0;
+          margin: 0;
+          textarea {
+            width: 100%;
+            height: 160rpx;
+            padding: 0;
+            margin: 0;
+          }
         }
       }
     }

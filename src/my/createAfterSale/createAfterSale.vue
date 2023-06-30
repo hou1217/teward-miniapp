@@ -477,6 +477,7 @@ export default {
   text-overflow: ellipsis;
   font-size: 28rpx;
   color: #8b93a4;
+  text-align: left;
 }
 .createwrap {
   width: 100%;

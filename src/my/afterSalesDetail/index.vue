@@ -249,13 +249,35 @@ export default {
         cancelText: '取消',
         cancelColor: '#999',
         confirmColor: '#006aff',
-        success: res => {
+        success: async res => {
           if (res.confirm) {
             if (this.isLoading) return
             this.isLoading = true
-            this.createWorkOrder(this.afterSalesDetail)
+            const flag = await this.getNetWork()
+            if (flag) {
+              this.createWorkOrder(this.afterSalesDetail)
+            } else {
+              this.isLoading = false
+              this.showModal({})
+            }
           }
         }
+      })
+    },
+    getNetWork() {
+      return new Promise((resolve, reject) => {
+        uni.getNetworkType({
+          success(res) {
+            if (res.networkType !== 'none') {
+              resolve(true)
+              return
+            }
+            resolve(false)
+          },
+          fail(err) {
+            resolve(false)
+          }
+        })
       })
     },
     createWorkOrder(row) {

@@ -485,10 +485,13 @@ export default {
             color: #8b93a4;
           }
         }
-        textarea {
+        .checkinput {
           width: 100%;
-          height: 160rpx;
-          padding: 0;
+          textarea {
+            width: 100%;
+            height: 160rpx;
+            padding: 0;
+          }
         }
       }
     }

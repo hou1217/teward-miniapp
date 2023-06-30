@@ -49,6 +49,7 @@
       <tab-list
         :selectH="selectH"
         :stateName="stateName"
+        :afterSalesTypeName="afterSalesTypeName"
         :status="status"
         :afterSalesStatus="afterSalesStatus"
         :btnText="btnText"
@@ -151,6 +152,7 @@ export default {
       btnText: '近7天',
       dateType: 'last_week',
       stateName: '售后状态',
+      afterSalesTypeName: '售后类型',
       status: null,
       afterSalesStatus: AFTERSALESSTATUS,
       afterSalesTypes: AFTERSALESTYPES,
@@ -192,7 +194,8 @@ export default {
       isLogin: false,
       currentItem: null,
       isLoading: false,
-      total: 0
+      total: 0,
+      isFistLoading: true
     }
   },
   watch: {},
@@ -203,7 +206,7 @@ export default {
     // 查询登陆情况
     const res = await this.queryHandleUserAuth()
     this.isLogin = !!res
-    if (this.isLogin) {
+    if (this.isLogin && this.isFistLoading) {
       uni.showLoading({
         title: '加载中...',
         mask: true
@@ -212,7 +215,12 @@ export default {
       setTimeout(() => {
         this.mescroll && this.mescroll.scrollTo(0)
         this.mescroll && this.mescroll.triggerDownScroll()
+        this.isFistLoading = false
       }, 200)
+    } else if (this.isLogin && !this.isFistLoading) {
+      this.mescroll && this.mescroll.scrollTo(0)
+      this.pageNum = 1
+      this.getList()
     }
   },
   onUnload() {},
@@ -541,9 +549,11 @@ export default {
     typesReset(e) {
       this.$nextTick(() => {
         if (this.activeIndex === 0) {
-          this.afterSalesTypes = e
+          this.afterSalesTypes = e.arr
+          this.afterSalesTypeName = e.selectStr
         } else if (this.activeIndex === 1) {
-          this.afterSalesStatus = e
+          this.afterSalesStatus = e.arr
+          this.stateName = e.selectStr
         }
         this.selectH = 0
         this.handleSearch()
@@ -552,9 +562,11 @@ export default {
     typesSure(e) {
       this.$nextTick(() => {
         if (this.activeIndex === 0) {
-          this.afterSalesTypes = e
+          this.afterSalesTypes = e.arr
+          this.afterSalesTypeName = e.selectStr
         } else if (this.activeIndex === 1) {
-          this.afterSalesStatus = e
+          this.afterSalesStatus = e.arr
+          this.stateName = e.selectStr
         }
         this.selectH = 0
         this.handleSearch()
@@ -569,13 +581,35 @@ export default {
         cancelText: '取消',
         cancelColor: '#999',
         confirmColor: '#006aff',
-        success: res => {
+        success: async res => {
           if (res.confirm) {
             if (this.isLoading) return
             this.isLoading = true
-            this.createWorkOrder(e)
+            const flag = await this.getNetWork()
+            if (flag) {
+              this.createWorkOrder(e)
+            } else {
+              this.isLoading = false
+              this.showModal({})
+            }
           }
         }
+      })
+    },
+    getNetWork() {
+      return new Promise((resolve, reject) => {
+        uni.getNetworkType({
+          success(res) {
+            if (res.networkType !== 'none') {
+              resolve(true)
+              return
+            }
+            resolve(false)
+          },
+          fail(err) {
+            resolve(false)
+          }
+        })
       })
     },
     createWorkOrder(row) {
