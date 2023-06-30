@@ -1,0 +1,579 @@
+<template>
+  <view class="createwrap">
+    <view class="typewraps">
+      <view class="typetitle">
+        <view class="typeinline"></view>
+        <text>售后类型</text>
+      </view>
+      <view class="typelist">
+        <text
+          v-for="item in merchant_order_type"
+          :key="item.id"
+          :class="curOrderType === item.enumKey ? 'typeactive' : ''"
+          @click="onChangeOrderType(item)"
+          >{{ item.enumValue }}</text
+        >
+      </view>
+    </view>
+    <!-- 退回 -->
+    <reback
+      v-if="curOrderType === returnType.enumKey"
+      ref="reback"
+      :curType="curReturnType"
+      :returnTypeList="returnTypeList"
+      :commonData="commonData"
+      @billCodeChange="billCodeChange"
+      @upDateCommonData="upDateCommonData"
+    ></reback>
+    <!-- 催件、查重、签到未收到等 -->
+    <press
+      v-if="isShowPressAndsoon"
+      ref="reback"
+      :commonData="commonData"
+      @billCodeChange="billCodeChange"
+      @upDateCommonData="upDateCommonData"
+    ></press>
+    <!-- 修改地址和电话 -->
+    <change-adress-or-phone
+      v-if="curOrderType === editer.enumKey"
+      ref="reback"
+      :curType="curReturnType"
+      :returnTypeList="returnTypeList"
+      :commonData="commonData"
+      @billCodeChange="billCodeChange"
+      @upDateCommonData="upDateCommonData"
+    ></change-adress-or-phone>
+    <!-- 破损少件 -->
+    <damaged-and-lost
+      v-if="curOrderType === claim.enumKey"
+      ref="reback"
+      :curType="curReturnType"
+      :returnTypeList="returnTypeList"
+      :commonData="commonData"
+      @billCodeChange="billCodeChange"
+      @upDateCommonData="upDateCommonData"
+    ></damaged-and-lost>
+
+    <view class="submitbtnwrap">
+      <view class="submitbtn" @click="onSubmit">提交</view>
+    </view>
+  </view>
+</template>
+
+<script>
+import ChangeAdressOrPhone from './component/changeAdressOrPhone'
+import DamagedAndLost from './component/damagedAndLost'
+import Reback from './component/reback'
+import Press from './component/press'
+import { getMerchantEnumMapApi, createWorkOrderApi, checkMerchantBillCodeWithBillInfoApi } from '@/utils/afterSaleApi'
+import { wxGetUserInfo, wxLogin, miniappLogin } from '@/utils/service'
+import { isMobile } from '@/utils/util'
+import {
+  returnType,
+  reminder,
+  editer,
+  claim,
+  check_goods_weight,
+  verify_receipt_non_received,
+  customer_receives_back_order,
+  dispatch_drop_in,
+  customer_other_send_site,
+  editChildren
+} from './orderTypeMap'
+
+const app = getApp()
+export default {
+  name: 'createAfterSale',
+  components: {
+    ChangeAdressOrPhone,
+    DamagedAndLost,
+    Reback,
+    Press
+  },
+  data() {
+    return {
+      curOrderType: undefined, // 默认退回
+      merchant_order_type: [], // 售后类型
+      returnTypeList: [], // 退回类型
+      curReturnType: undefined, // 退回类型
+      returnType,
+      reminder,
+      editer,
+      claim,
+      submitFlag: true,
+      commonData: {
+        linkManPhone: app.globalData.store.getters.mobile,
+        billCode: undefined
+      }
+    }
+  },
+  computed: {
+    // 催件、查重、签到未收到、签收证明、派件上门
+    isShowPressAndsoon() {
+      return (
+        [
+          reminder.enumKey,
+          check_goods_weight.enumKey,
+          verify_receipt_non_received.enumKey,
+          customer_receives_back_order.enumKey,
+          dispatch_drop_in.enumKey,
+          customer_other_send_site.enumKey
+        ].includes(this.curOrderType) || !this.curOrderType
+      )
+    }
+  },
+  onShow() {},
+  async onLoad(options) {
+    console.log('options===>', options)
+    await this.needLoginWechat()
+    await this.getMerchantEnumMap()
+    this.commonData.linkManPhone = app.globalData.store.getters.mobile
+
+    if (options?.afterSale) {
+      const curSale = this.merchant_order_type.find(ele => ele.enumKey === options.afterSale)
+      if (curSale) this.onChangeOrderType(curSale)
+    }
+  },
+  methods: {
+    onSubmit() {
+      const orderTypeParent = this.curOrderType
+      const { billCode, linkManPhone } = this.$refs.reback.subForm
+      if (!billCode) {
+        uni.showToast({
+          title: '请输入运单号',
+          icon: 'none'
+        })
+        return
+      }
+      if (!linkManPhone) {
+        uni.showToast({
+          title: '请输入发起人手机号码',
+          icon: 'none'
+        })
+        return
+      }
+      if (orderTypeParent === returnType.enumKey) {
+        // 售后类型：退回操作
+        this.submitReback()
+      } else if (this.isShowPressAndsoon) {
+        // 售后类型：催件、查重、签到未收到、签收证明、派件上门
+        this.submitPress()
+      } else if (orderTypeParent === claim.enumKey) {
+        // 售后类型：损件
+        this.submitClaim()
+      } else if (orderTypeParent === editer.enumKey) {
+        // 售后类型：修改地址和电话
+        this.submitEditer()
+      }
+    },
+
+    submitReback() {
+      const orderTypeParent = this.curOrderType
+      const orderType = this.$refs.reback.curReturnType
+      const { billCode, linkManPhone, description } = this.$refs.reback.subForm
+      this.haddleSubmit({
+        orderTypeParent,
+        orderType,
+        billCode,
+        linkManPhone,
+        description: description || ''
+      })
+    },
+    submitPress() {
+      const orderTypeParent = this.curOrderType
+      const { billCode, linkManPhone, description } = this.$refs.reback.subForm
+      this.haddleSubmit({
+        orderTypeParent,
+        orderType: orderTypeParent,
+        billCode,
+        linkManPhone,
+        description: description || ''
+      })
+    },
+    async submitClaim() {
+      const orderTypeParent = this.curOrderType
+      const orderType = this.$refs.reback.curReturnType
+      const { billCode, linkManPhone, description, claimAmount } = this.$refs.reback.subForm
+      if (!claimAmount) {
+        uni.showToast({
+          title: '请输入期望理赔金额',
+          icon: 'none'
+        })
+        return
+      }
+      const isCanSubmit = await this.claimAmountChange(claimAmount)
+      console.log('isCanSubmit', isCanSubmit)
+      if (!isCanSubmit) return
+
+      this.haddleSubmit({
+        orderTypeParent,
+        orderType,
+        billCode,
+        linkManPhone,
+        description: description || '',
+        claimAmount
+      })
+    },
+    submitEditer() {
+      const orderTypeParent = this.curOrderType
+      const orderType = this.$refs.reback.curReturnType
+      const {
+        billCode,
+        linkManPhone,
+        description,
+        newReceiverProvince,
+        newReceiverCity,
+        newReceiverCounty,
+        newReceiverAddress,
+        newReceiverName,
+        newReceiverPhone
+      } = this.$refs.reback.subForm
+
+      if (editChildren.edit_delivery_address.enumKey === orderType) {
+        if (!newReceiverProvince || !newReceiverCounty || !newReceiverCounty) {
+          uni.showToast({
+            title: '请选择省市区',
+            icon: 'none'
+          })
+          return
+        }
+        if (!newReceiverAddress) {
+          uni.showToast({
+            title: '请输入地址',
+            icon: 'none'
+          })
+          return
+        }
+      } else if (!newReceiverPhone) {
+        uni.showToast({
+          title: '请输入新的收件人手机号',
+          icon: 'none'
+        })
+        return
+      }
+      if (newReceiverPhone && !newReceiverPhone.includes('****') && !isMobile(newReceiverPhone)) {
+        uni.showToast({
+          title: '手机号格式不正确',
+          icon: 'none'
+        })
+        return
+      }
+      let params = {
+        orderTypeParent,
+        orderType,
+        billCode,
+        linkManPhone,
+        description: description || '',
+        newReceiverName,
+        newReceiverPhone
+      }
+      // 修改类型为改地址，需要将省市区带给后端
+      if (orderType === editChildren.edit_delivery_address.enumKey) {
+        params = { ...params, newReceiverProvince, newReceiverCity, newReceiverCounty, newReceiverAddress }
+      }
+      this.haddleSubmit(params)
+    },
+    async haddleSubmit(params) {
+      if (!this.submitFlag) {
+        return
+      }
+      this.submitFlag = false
+      uni.showLoading({
+        title: '处理中...',
+        mask: true
+      })
+      try {
+        const { status, message, statusCode, result } = await createWorkOrderApi(params)
+        this.submitFlag = true
+        uni.hideLoading()
+        if (status) {
+          uni.showToast({
+            title: '发起成功',
+            icon: 'none'
+          })
+          this.$refs.reback.init()
+          this.commonData = {
+            linkManPhone: app.globalData.store.getters.mobile,
+            billCode: ''
+          }
+          setTimeout(() => {
+            uni.navigateTo({
+              url: `/my/afterSalesList/index`
+            })
+          }, 300)
+        } else if (statusCode === 502) {
+          uni.showModal({
+            title: '当前运单对应的电子面单号暂未绑定，请绑定后重试',
+            cancelText: '取消',
+            confirmText: '去绑单',
+            success: res => {
+              if (res.confirm) {
+                uni.navigateTo({
+                  url: `/pagesPackage/center/page/eFace/eFace?companyId=${result}`
+                })
+              } else {
+                console.log('用户取消了绑单')
+              }
+            }
+          })
+        } else {
+          uni.showToast({
+            title: message,
+            icon: 'none',
+            duration: 3000
+          })
+        }
+      } catch (error) {
+        uni.hideLoading()
+        this.submitFlag = true
+      }
+    },
+    // 查询面单号by运单号
+    async checkMerchantBillCodeWithBillInfo(params) {
+      const { status, result, message, statusCode } = await checkMerchantBillCodeWithBillInfoApi(params)
+      if (!status && statusCode === 502) {
+        uni.showModal({
+          title: '当前运单对应的电子面单号暂未绑定，请绑定后重试',
+          cancelText: '取消',
+          confirmText: '去绑单',
+          success: res => {
+            if (res.confirm) {
+              uni.navigateTo({
+                url: `/pagesPackage/center/page/eFace/eFace?companyId=${result.elecId}`
+              })
+            } else {
+              console.log('用户取消了绑单')
+            }
+          }
+        })
+      } else if (!status) {
+        uni.showToast({
+          title: message,
+          icon: 'none'
+        })
+      }
+    },
+    // 选择售后类型
+    onChangeOrderType(item) {
+      const { enumKey, children } = item
+      this.curOrderType = enumKey
+      this.returnTypeList = children || []
+      if (this.returnTypeList?.length > 0) {
+        this.curReturnType = this.returnTypeList[0].enumKey
+      }
+      // 切换售后类型时，如果有运单号，需要再次校验运单到信息是否绑单，回退类型时需要额外增加网点的查询
+      if (this.commonData?.billCode) {
+        if (enumKey !== returnType.enumKey) {
+          this.billCodeChange({ billCode: this.commonData.billCode })
+        }
+      }
+    },
+    // 获取所有售后分类
+    async getMerchantEnumMap() {
+      try {
+        const { status, message, result } = await getMerchantEnumMapApi({})
+        if (status) {
+          this.merchant_order_type = result?.merchant_order_type || []
+          this.returnTypeList = result?.merchant_order_type[0]?.children || []
+        } else {
+          uni.showToast({
+            title: message,
+            icon: 'none'
+          })
+        }
+      } catch (error) {}
+    },
+    billCodeChange(data) {
+      console.log('datat====>', data)
+      this.checkMerchantBillCodeWithBillInfo({ billCode: data.billCode })
+    },
+    claimAmountChange(claimAmount) {
+      // 数字校验
+      const isNum = /^\d+(\.\d+)?$/
+      if (!isNum.test(claimAmount)) {
+        uni.showToast({
+          title: '请输入数字',
+          icon: 'none'
+        })
+        return false
+      }
+      if (Number(claimAmount) > 500000 || Number(claimAmount) <= 0) {
+        uni.showToast({
+          title: '期望理赔金额必须0~500000元范围内',
+          icon: 'none'
+        })
+        return false
+      }
+      // 小数数值支持小数点后2位
+      const reg = /^\d+\.\d{0,2}$/
+      if (claimAmount.indexOf('.') !== -1) {
+        if (!reg.test(claimAmount)) {
+          uni.showToast({
+            title: '支持小数点后2位',
+            icon: 'none'
+          })
+          return false
+        }
+      }
+      return true
+    },
+    // 微信 - 登录判断方法
+    needLoginWechat() {
+      return new Promise(resolve => {
+        if (!app.globalData.store.getters.mobile || !app.globalData.store.getters.userInfo) {
+          wxGetUserInfo().then(res => {
+            if (!res) {
+              this.setData({
+                authVisible: true
+              })
+              return false
+            }
+            if (!app.globalData.store.getters.mobile || !app.globalData.store.getters.userInfo) {
+              wxLogin()
+                .then(res => miniappLogin(res))
+                .then(res => {
+                  if (!res) {
+                    uni.showModal({
+                      title: '温馨提示',
+                      content: '登录后才可进行更多操作，请登录',
+                      cancelText: '暂不登录',
+                      confirmText: '立即登录',
+                      cancelColor: '#333333',
+                      confirmColor: '#0659EE',
+                      success(res) {
+                        uni.hideLoading()
+                        if (res.confirm) {
+                          uni.navigateTo({
+                            url: '/pages/authorization/authorization'
+                          })
+                        }
+                      }
+                    })
+                    resolve(false)
+                  }
+                  resolve(true)
+                })
+            } else {
+              resolve(true)
+            }
+          })
+        } else {
+          resolve(true)
+        }
+      })
+    },
+    upDateCommonData(data) {
+      this.commonData = { ...this.commonData, ...data }
+    }
+  }
+}
+</script>
+
+<style lang="scss">
+.placeHolderclass {
+  width: 100%;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font-size: 28rpx;
+  color: #8b93a4;
+  text-align: left;
+}
+.createwrap {
+  width: 100%;
+  height: 100%;
+  padding: 20rpx;
+  padding-bottom: 200rpx;
+  box-sizing: border-box;
+  .typewraps {
+    width: 100%;
+    border-radius: 24rpx;
+    background: #ffffff;
+    padding: 24rpx 0;
+    margin-bottom: 20rpx;
+    .typetitle {
+      display: flex;
+      justify-content: flex-start;
+      align-items: center;
+      width: 100%;
+      .typeinline {
+        width: 8rpx;
+        height: 32rpx;
+        background: #006aff;
+        margin-right: 20rpx;
+      }
+      text {
+        font-size: 28rpx;
+        line-height: 40rpx;
+        color: #232b3a;
+        font-weight: bold;
+      }
+    }
+    .typelist {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-start;
+      align-items: center;
+      width: 100%;
+      margin-top: 24rpx;
+      text {
+        display: inline-block;
+        width: auto;
+        min-width: 200rpx;
+        padding: 0 20rpx;
+        line-height: 64rpx;
+        height: 64rpx;
+        border-radius: 32rpx;
+        text-align: center;
+        background: #f2f3f5;
+        font-size: 26rpx;
+        color: #232b3a;
+        margin-top: 28rpx;
+        margin-left: 28rpx;
+        box-sizing: border-box;
+        &:nth-child(3n) {
+          margin-right: 0;
+        }
+        &:nth-child(1) {
+          margin-top: 0;
+        }
+        &:nth-child(2) {
+          margin-top: 0;
+        }
+        &:nth-child(3) {
+          margin-top: 0;
+        }
+      }
+      .typeactive {
+        background: #e6f0ff;
+        color: #006aff;
+      }
+    }
+  }
+  .submitbtnwrap {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 180rpx;
+    padding-top: 20rpx;
+    background: #ffffff;
+    box-sizing: border-box;
+    z-index: 10;
+    .submitbtn {
+      width: 600rpx;
+      height: 88rpx;
+      border-radius: 44rpx;
+      line-height: 88rpx;
+      text-align: center;
+      margin: 0 auto;
+      font-size: 32rpx;
+      background: #006aff;
+      color: #ffffff;
+    }
+    .cannotSubmit {
+      background: #99c3ff;
+    }
+  }
+}
+</style>

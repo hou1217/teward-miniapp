@@ -472,7 +472,8 @@ import {
   wxGetUserInfo,
   miniappLogin,
   login,
-  wxLogin
+  wxLogin,
+  getWxKfLinkApi
 } from '../../../../utils/service.js'
 import regeneratorRuntime from '../../../../libs/regenerator'
 import { showToast, isBlank, isMobile } from '../../../../utils/util.js'
@@ -786,11 +787,15 @@ export default {
         this.siteIndex = 0
         this.siteList = []
         this.efaceList = []
-        uni.showToast({
-          title: res.message,
-          icon: 'none',
-          mask: true
-        })
+        setTimeout(() => {
+          uni.showToast({
+            title: res.message,
+            icon: 'none',
+            mask: true,
+            duration: 3000
+          })
+          console.log(res.message, 'message')
+        }, 1000)
         return
       }
 
@@ -1292,16 +1297,33 @@ export default {
           }
 
           app.globalData.eFaceTamp = true
-          uni.navigateBack({
-            delta: 1
+          uni.showToast({
+            title: res.message,
+            icon: 'none',
+            mask: true,
+            duration: 2000
           })
-          return
+          setTimeout(() => {
+            if (this.options?.fromPage === 'BATCH_SALE') {
+              // 批量售后需要跳转到发起页面
+              uni.navigateBack({
+                delta: 2
+              })
+            } else if (this.options?.fromPage === 'serviceWork') {
+              // 微信群聊绑单过来的需要返回到客服窗口
+              this.openKefu()
+            } else if (this.shortLinkCode) {
+              // 客户编码落地页来的，绑定成功后跳转首页
+              uni.switchTab({
+                url: '/pages/index/index'
+              })
+            } else {
+              uni.navigateBack({
+                delta: 1
+              })
+            }
+          }, 2000)
         }
-        uni.showToast({
-          title: res.message,
-          icon: 'none',
-          mask: true
-        })
       } else if (this.active === 1) {
         if (!list.companyId) {
           if (list.expressNo === 'SF') {
@@ -1438,7 +1460,15 @@ export default {
               duration: 3000
             })
             setTimeout(() => {
-              if (this.shortLinkCode) {
+              if (this.options?.fromPage === 'BATCH_SALE') {
+                // 批量售后需要跳转到发起页面
+                uni.navigateBack({
+                  delta: 2
+                })
+              } else if (this.options?.fromPage === 'serviceWork') {
+                // 微信群聊绑单过来的需要返回到客服窗口
+                this.openKefu()
+              } else if (this.shortLinkCode) {
                 // 客户编码落地页来的，绑定成功后跳转首页
                 uni.switchTab({
                   url: '/pages/index/index'
@@ -1448,7 +1478,7 @@ export default {
                   delta: 1
                 })
               }
-            }, 1500)
+            }, 2000)
           } else {
             this.addFace(this.form)
           }
@@ -1527,9 +1557,32 @@ export default {
         if (res.status) {
           app.globalData.zcatTrack('绑定客户编码', '账号绑定-密钥验证', '绑定成功')
           app.globalData.eFaceTamp = true
-          uni.navigateBack({
-            delta: 1
+          uni.showToast({
+            title: '绑定成功',
+            icon: 'none',
+            duration: 2000
           })
+          setTimeout(() => {
+            if (this.options?.fromPage === 'BATCH_SALE') {
+              // 批量售后需要跳转到发起页面
+              uni.navigateBack({
+                delta: 2
+              })
+            } else if (this.options?.fromPage === 'serviceWork') {
+              // 微信群聊绑单过来的需要返回到客服窗口
+              this.openKefu()
+            } else if (this.shortLinkCode) {
+              // 客户编码落地页来的，绑定成功后跳转首页
+              uni.switchTab({
+                url: '/pages/index/index'
+              })
+            } else {
+              uni.navigateBack({
+                delta: 1
+              })
+            }
+          }, 2000)
+
           return
         }
 
@@ -1636,6 +1689,44 @@ export default {
     inputinterSecret(e) {
       this.setData({
         'list.interSecrest': e.detail.value
+      })
+    },
+    async openKefu() {
+      let servicePath = uni.getStorageSync('servicePath')
+      if (!servicePath) {
+        try {
+          const { status, message, result } = await getWxKfLinkApi({})
+          if (status && result) {
+            servicePath = result
+            uni.setStorageSync('servicePath', result)
+          } else {
+            uni.showToast({
+              title: message,
+              icon: 'none'
+            })
+            return
+          }
+        } catch (error) {}
+      }
+      uni.openCustomerServiceChat({
+        // 客服信息
+        extInfo: {
+          url: servicePath // 客服链接 https://work.weixin.qq.com/xxxxxxxx
+        },
+        corpId: 'wwa73698b4cab77c40', // 企业ID wwed1ca4d3597eXXXX
+        showMessageCard: false, // 是否发送小程序气泡消息
+        sendMessageTitle: '查快递', // 气泡消息标题
+        sendMessagePath: 'pages/index/index.html', // 气泡消息小程序路径（一定要在小程序路径后面加上“.html”，如：pages/index/index.html）
+        sendMessageImg: '', // 气泡消息图片
+        success(res) {
+          console.log('success', JSON.stringify(res))
+        },
+        fail(err) {
+          uni.showToast({
+            title: err.errMsg,
+            icon: 'none'
+          })
+        }
       })
     }
   }

@@ -1,28 +1,17 @@
 <template>
   <view class="list">
-    <image class="list-bg"
-           src="https://fscdn.zto.com/fs8/M05/40/D2/CgRfYWOIPYGACA23AAA7HG2ygko916.png"></image>
+    <image class="list-bg" src="https://fscdn.zto.com/fs8/M05/40/D2/CgRfYWOIPYGACA23AAA7HG2ygko916.png"></image>
     <view class="list-con">
-      <view class="list-item"
-            v-for="(item,index) in list"
-            :key="index"
-            @click.stop="goJump(item)">
-        <image mode="widthFix"
-               class="list-item-img"
-               :src="item.imageUrl"></image>
-        <text class="list-item-title">{{item.title}}</text>
-        <image v-if="item.right"
-               mode="widthFix"
-               class="list-item-dot"
-               :src="item.rightTips"></image>
-
+      <view v-for="(item, index) in list" :key="index" class="list-item" @click.stop="goJump(item)">
+        <image mode="widthFix" class="list-item-img" :src="item.imageUrl"></image>
+        <text class="list-item-title">{{ item.title }}</text>
+        <image v-if="item.right" mode="widthFix" class="list-item-dot" :src="item.rightTips"></image>
       </view>
     </view>
   </view>
 </template>
 
 <script>
-
 export default {
   name: 'excusive',
   props: {
@@ -36,12 +25,9 @@ export default {
     }
   },
   data() {
-    return {
-
-    }
+    return {}
   },
-  computed: {
-  },
+  computed: {},
 
   created() {
     // 曝光大数据统计
@@ -64,11 +50,7 @@ export default {
   box-sizing: border-box;
   position: relative;
   border-radius: 24rpx;
-  background: linear-gradient(
-    90deg,
-    rgb(243, 238, 222) 0%,
-    rgb(247, 247, 247) 100%
-  );
+  background: linear-gradient(90deg, rgb(243, 238, 222) 0%, rgb(247, 247, 247) 100%);
   .list-bg {
     position: relative;
     height: 100%;

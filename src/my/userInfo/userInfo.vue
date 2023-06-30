@@ -182,7 +182,7 @@ export default {
         }
       },
       wxUser: {
-        avatarUrl: '/static/pages/images/icon_center_avatar@3x.png',
+        avatarUrl: 'https://fscdn.zto.com/fs41/M00/71/52/CgRRbWSRNeKATzYgAAAQnTyF8y0855.png',
         nickName: '微信用户'
       }
     }

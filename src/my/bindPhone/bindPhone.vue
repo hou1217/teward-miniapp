@@ -8,6 +8,8 @@
 import iAccount from '@/components/account/index'
 import { saveUserMiniApp, wechatAuthBind, login } from '../../utils/service'
 
+const utils = require('../../utils/util')
+
 const app = getApp()
 export default {
   components: {
@@ -28,8 +30,7 @@ export default {
   /**
    * 生命周期函数--监听页面初次渲染完成
    */
-  onReady() {
-  },
+  onReady() {},
   /**
    * 生命周期函数--监听页面显示
    */
@@ -75,8 +76,8 @@ export default {
       })
         .then(res => {
           if (res.status) {
-            uni.reportAnalytics('register_uv_new_source', {
-              scene: app.globalData.scene
+            utils.reportEvent('register_uv_new_source', {
+              position: 'bindPhone-wechatAuthBind'
             })
             uni.hideLoading()
             this.flag = true
@@ -128,8 +129,8 @@ export default {
           })
             .then(res => {
               if (res.status) {
-                uni.reportAnalytics('register_uv_new_source', {
-                  scene: app.globalData.scene
+                utils.reportEvent('register_uv_new_source', {
+                  position: 'bindPhone-saveUserMiniApp'
                 })
                 uni.hideLoading()
                 this.flag = true

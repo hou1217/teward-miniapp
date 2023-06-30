@@ -24,6 +24,7 @@ module.exports = {
     'vue/no-template-shadow': 'off',
     'no-nested-ternary': 0,
     camelcase: 'off',
+    'use-isnan': 2,
     'no-else-return': 2 // 如果if语句里面有return,后面不能跟else语句
   },
   // parser: "vue-eslint-parser",

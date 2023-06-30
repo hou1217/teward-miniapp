@@ -1,4 +1,5 @@
 import { dto } from '@/utils/userDto.js'
+import utils from '@/utils/util'
 
 const { zcat } = require('./zcat.uni.min.js')
 
@@ -172,6 +173,9 @@ function invokeAsync(url, params) {
             .then(resAlLogin => alipayLogin(resAlLogin))
             // #endif
             .then(async resMiniLogin => {
+              utils.reportEvent('login_relogin', {
+                code: res.data.statusCode
+              })
               if (!resMiniLogin) {
                 uni.showModal({
                   title: '温馨提示',
@@ -263,7 +267,7 @@ export const invokeAuthenticate = (url, params, version) => {
     } else {
       params.header['X-Ca-Version'] = version
     }
-    if (url === `${baseUrl}/bindEorderAccount` || url === `${baseUrl}/loginWithAlipay` || url === `${baseUrl}/electronicRecharge/getAlipayWallet` || url === `${baseUrl}/createRechargeOrder` || url === `${baseUrl}/electronicRecharge/pageRechargeRecord` || url === `${baseUrl}/applyGroupManual`) {
+    if (url === `${baseUrl}/bindEorderAccount` || url === `${baseUrl}/loginWithAlipay` || url === `${baseUrl}/electronicRecharge/getAlipayWallet` || url === `${baseUrl}/createRechargeOrder` || url === `${baseUrl}/electronicRecharge/pageRechargeRecord` || url === `${baseUrl}/gainWorkOrderList` || url === `${baseUrl}/showWorkOrderDetail` || url === `${baseUrl}/workOrderAddComment` || url === `${baseUrl}/applyGroupManual` || url === `${baseUrl}/robotRecognizeMessage`) {
       params.header['content-type'] = 'application/json;charset=UTF-8'
     }
   // #ifdef MP-WEIXIN
@@ -2230,6 +2234,40 @@ export const querySiteRechargedScene = params => {
 export const querySheetRechargeScene = params => {
   return invokeAuthenticate(`${baseUrl}/querySheetRechargeScene`, { data: params }, '1')
 }
+
+// 获取售后类型枚举 
+export const getMerchantEnumMapApi = params => {
+  return invokeAuthenticate(`${baseUrl}/getMerchantEnumMap`, { data: params }, '1')
+}
+
+// 获取售后列表
+export const gainWorkOrderListApi = params => {
+  return invokeAuthenticate(`${baseUrl}/gainWorkOrderList`, { data: params }, '1')
+}
+
+// 创建售后
+export const createWorkOrderApi = params => {
+  return invokeAuthenticate(`${baseUrl}/createWorkOrder`, { data: params }, '1')
+}
+
+// 售后详情
+export const showWorkOrderDetailApi = params => {
+  return invokeAuthenticate(`${baseUrl}/showWorkOrderDetail`, { data: params }, '1')
+}
+
+// 售后追加评论
+export const workOrderAddCommentApi = params => {
+  return invokeAuthenticate(`${baseUrl}/workOrderAddComment`, { data: params }, '1')
+}
+
+// 智能解析
+export const robotRecognizeMessageApi = params => {
+  return invokeAuthenticate(`${baseUrl}/robotRecognizeMessage`, { data: params }, '1')
+}
+// 图片根据私有后缀名称转公有链接
+export const getPrivateFileApi = params => {
+  return invokeAuthenticate(`${baseUrl}/getPrivateFile`, { data: params }, '1')
+}
 // 查询进入售后客服前的电子面单列表
 export const getElectronicList = params => {
   return invokeAuthenticate(`${baseUrl}/getElectronicList`, { data: params }, '1')
@@ -2241,4 +2279,18 @@ export const applyGroupManual = params => {
 // 客服签名获取
 export const getWxKfLinkApi = params => {
   return invokeAuthenticate(`${baseUrl}/wxCom/getWxKfLink`, { data: params }, '1')
+}
+
+// 小程序功能引导
+export const guideListMiniApi = params => {
+  return invokeAuthenticate(`${baseUrl}/guideListMini`, { data: params }, '1')
+}
+
+// 小程序功能引导保存
+export const guideSaveMiniApi = params => {
+  return invokeAuthenticate(`${baseUrl}/guideSaveMini`, { data: params }, '1')
+}
+
+export const queryNoticeUnreadApi = params => {
+  return invokeAuthenticate(`${baseUrl}/queryNoticeUnread`, { data: params }, '1')
 }
