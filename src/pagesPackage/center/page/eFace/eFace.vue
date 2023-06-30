@@ -472,7 +472,8 @@ import {
   wxGetUserInfo,
   miniappLogin,
   login,
-  wxLogin
+  wxLogin,
+  getWxKfLinkApi
 } from '../../../../utils/service.js'
 import regeneratorRuntime from '../../../../libs/regenerator'
 import { showToast, isBlank, isMobile } from '../../../../utils/util.js'
