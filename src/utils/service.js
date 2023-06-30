@@ -1,10 +1,11 @@
 import { dto } from '@/utils/userDto.js'
+import utils from '@/utils/util'
 
 const { zcat } = require('./zcat.uni.min.js')
 
 const CONTENT_TYPE = 'application/x-www-form-urlencoded; charset=UTF-8'
 
-export const ENV = 'test2'
+export const ENV = 'pre'
 
 export const baseUrl = {
   dev: 'https://kdgjxcx.gw-dev.ztosys.com',
@@ -172,6 +173,9 @@ function invokeAsync(url, params) {
             .then(resAlLogin => alipayLogin(resAlLogin))
             // #endif
             .then(async resMiniLogin => {
+              utils.reportEvent('login_relogin', {
+                code: res.data.statusCode
+              })
               if (!resMiniLogin) {
                 uni.showModal({
                   title: '温馨提示',

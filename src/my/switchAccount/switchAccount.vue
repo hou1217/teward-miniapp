@@ -45,7 +45,7 @@ export default {
         .then(res => {
           if (res.status) {
             utils.reportEvent('register_uv_new_source', {
-              scene: app.globalData.scene
+              position: 'switchAccount-wechatAuthBind'
             })
             login().then(() => {
               uni.hideLoading()
