@@ -1557,9 +1557,32 @@ export default {
         if (res.status) {
           app.globalData.zcatTrack('绑定客户编码', '账号绑定-密钥验证', '绑定成功')
           app.globalData.eFaceTamp = true
-          uni.navigateBack({
-            delta: 1
+          uni.showToast({
+            title: '绑定成功',
+            icon: 'none',
+            duration: 2000
           })
+          setTimeout(() => {
+            if (this.options?.fromPage === 'BATCH_SALE') {
+              // 批量售后需要跳转到发起页面
+              uni.navigateBack({
+                delta: 2
+              })
+            } else if (this.options?.fromPage === 'serviceWork') {
+              // 微信群聊绑单过来的需要返回到客服窗口
+              this.openKefu()
+            } else if (this.shortLinkCode) {
+              // 客户编码落地页来的，绑定成功后跳转首页
+              uni.switchTab({
+                url: '/pages/index/index'
+              })
+            } else {
+              uni.navigateBack({
+                delta: 1
+              })
+            }
+          }, 2000)
+
           return
         }
 
