@@ -376,7 +376,7 @@ export const menuList = [
     name: '我的/打印机管理/打印机设置'
   },
   {
-    url: 'pagesPackage/center/page/buySheetHistory/buySheetHistory',
+    url: 'pagesPackage/center/page/buySheetHistory/index',
     name: '我的/面单充值/购买面单/充值记录'
   },
   {
@@ -410,6 +410,38 @@ export const menuList = [
   {
     url: 'pagesPackage/customerBusinessCard/checkLinkCode/checkLinkCode',
     name: '客户名片信息/验证'
+  },
+  {
+    url: 'pagesPackage/myOrderList/index',
+    name: '我的订单'
+  },
+  {
+    url: 'pagesPackage/payDetail/index',
+    name: '充值详情'
+  },
+  {
+    url: 'pagesPackage/cutPic/index',
+    name: '图片裁剪'
+  },
+  {
+    url: 'my/afterSalesDetail/index',
+    name: '售后详情'
+  },
+  {
+    url: 'my/afterSalesList/index',
+    name: '我的售后'
+  },
+  {
+    url: 'my/afterSalesDetail/previewMedia',
+    name: '文件'
+  },
+  {
+    url: 'my/afterSalesDetail/replySite',
+    name: '回复网点'
+  },
+  {
+    url: 'my/afterSalesDetail/mediaPlay',
+    name: '音视频播放'
   }
 ]
 

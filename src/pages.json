@@ -1099,7 +1099,7 @@
           "path": "afterSalesDetail/mediaPlay",
           "style": {
             "enablePullDownRefresh": false,
-            "navigationBarTitleText": "",
+            "navigationBarTitleText": "音视频播放",
             "navigationBarTextStyle": "black",
             "navigationBarBackgroundColor": "#FFF"
           }
