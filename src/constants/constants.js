@@ -13,26 +13,137 @@ export const expressList = {
   BEST: '/static/images/com/icon_bsht@2x.png', // 百世汇通
   HTKY: '/static/images/com/icon_bsht@2x.png', // 百世汇通
   EMS: '/static/images/com/icon_ems@2x.png', // EMS
-  YZKDBG: '/static/images/com/icon_ems@2x.png',   // 邮政包裹 ok
-  POSTB: '/static/images/com/icon_ems@2x.png',     // 邮政小包 ok
-  YZPY: '/static/images/com/icon_ems@2x.png',     // 邮政包裹
+  YZKDBG: '/static/images/com/icon_ems@2x.png', // 邮政包裹 ok
+  POSTB: '/static/images/com/icon_ems@2x.png', // 邮政小包 ok
+  YZPY: '/static/images/com/icon_ems@2x.png', // 邮政包裹
 
   YT: '/static/images/com/icon_yt@2x.png', // 圆通快递
   YTO: '/static/images/com/icon_yt@2x.png', // 圆通快递
 
   TT: '/static/images/com/icon_tt@2x.png', // 天天快递
-  QFKD: '/static/images/com/icon_qf@2x.png',    // 全峰快递
-  GTO: '/static/images/com/icon_gt@2x.png',     // 国通快递
-  JT: '/static/images/com/icon_jt@2x.png',      // 极兔速递
-  YSKD: '/static/images/com/icon_uc@2x.png',     // 优速快递 
-  JD: '/static/images/com/icon_jd@2x.png',      // 京东快递 
-  DBWL: '/static/images/com/icon_db@2x.png',    // 德邦快递
-  KYSY: '/static/images/com/icon_ky@2x.png',     // 跨越速运
-  FWSY: '/static/images/com/icon_fw@2x.png',     // 丰网速运
-  SURE: '/static/images/com/icon_se@2x.png',     // 速尔快递
-  DNWL: '/static/images/com/icon_dn@2x.png',     // 丹鸟物流
-  SNWL: '/static/images/com/icon_sn@2x.png',     // 苏宁物流
-  ZYKD: '/static/images/com/icon_zy@2x.png',     // 众邮快递
-  YCKY: '/static/images/com/icon_yc@2x.png',     // 远成快运
-  XFWL: '/static/images/com/icon_xf@2x.png',     // 信丰物流
+  QFKD: '/static/images/com/icon_qf@2x.png', // 全峰快递
+  GTO: '/static/images/com/icon_gt@2x.png', // 国通快递
+  JT: '/static/images/com/icon_jt@2x.png', // 极兔速递
+  YSKD: '/static/images/com/icon_uc@2x.png', // 优速快递
+  JD: '/static/images/com/icon_jd@2x.png', // 京东快递
+  DBWL: '/static/images/com/icon_db@2x.png', // 德邦快递
+  KYSY: '/static/images/com/icon_ky@2x.png', // 跨越速运
+  FWSY: '/static/images/com/icon_fw@2x.png', // 丰网速运
+  SURE: '/static/images/com/icon_se@2x.png', // 速尔快递
+  DNWL: '/static/images/com/icon_dn@2x.png', // 丹鸟物流
+  SNWL: '/static/images/com/icon_sn@2x.png', // 苏宁物流
+  ZYKD: '/static/images/com/icon_zy@2x.png', // 众邮快递
+  YCKY: '/static/images/com/icon_yc@2x.png', // 远成快运
+  XFWL: '/static/images/com/icon_xf@2x.png' // 信丰物流
 }
+
+export const AFTERSALESTYPES = [
+  {
+    name: '退回',
+    enumKey: 'return',
+    enumValue: '退回',
+    status: 0,
+    selected: false
+  },
+  {
+    name: '催件',
+    enumKey: 'reminder',
+    enumValue: '催件',
+    status: 1,
+    selected: false
+  },
+  {
+    name: '改地址/电话',
+    enumKey: 'edit',
+    enumValue: '改地址/电话',
+    status: 2,
+    selected: false
+  },
+  {
+    name: '查重量',
+    enumKey: 'check_goods_weight',
+    enumValue: '查重量',
+    status: 3,
+    selected: false
+  },
+  {
+    name: '签收未收到',
+    enumKey: 'verify_receipt_non_received',
+    enumValue: '签收未收到',
+    status: 4,
+    selected: false
+  },
+  {
+    name: '签收证明',
+    enumKey: 'customer_receives_back_order',
+    enumValue: '签收证明',
+    status: 5,
+    selected: false
+  },
+  {
+    name: '派件上门',
+    enumKey: 'dispatch_drop_in',
+    enumValue: '派件上门',
+    status: 6,
+    selected: false
+  },
+  {
+    name: '破损短少丢失',
+    enumKey: 'claim',
+    enumValue: '破损短少丢失',
+    status: 7,
+    selected: false
+  },
+  {
+    name: '其他',
+    enumKey: 'customer_other_send_site',
+    enumValue: '其他',
+    status: 8,
+    selected: false
+  }
+]
+
+export const AFTERSALESSTATUS = [
+  // {
+  //   enumKey: 'third_created',
+  //   enumValue: '已创建',
+  //   id: 115,
+  //   name: '已创建',
+  //   status: 1,
+  //   selected: false
+  // },
+  {
+    enumKey: 'third_processing',
+    enumValue: '处理中',
+    id: 116,
+    name: '处理中',
+    status: 2,
+    selected: false
+  },
+  {
+    enumKey: 'third_finished',
+    enumValue: '已完结',
+    id: 117,
+    name: '已完结',
+    status: 3,
+    selected: false
+  }
+]
+
+export const TASKSTEPS = [
+  {
+    taskName: '已创建',
+    orderStatusCode: 'third_created',
+    status: 1
+  },
+  {
+    taskName: '处理中',
+    orderStatusCode: 'third_processing',
+    status: 0
+  },
+  {
+    taskName: '已完结',
+    orderStatusCode: 'third_finished',
+    status: 0
+  }
+]

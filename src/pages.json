@@ -1058,6 +1058,88 @@
           "style": {
             "navigationBarTitleText": "协议价格表"
           }
+        },
+        {
+          "path": "afterSalesList/index",
+          "style": {
+            "enablePullDownRefresh": false,
+            "navigationBarTitleText": "我的售后",
+            "navigationBarTextStyle": "black",
+            "navigationBarBackgroundColor": "#FFF"
+          }
+        },
+        {
+          "path": "afterSalesDetail/index",
+          "style": {
+            "enablePullDownRefresh": false,
+            "navigationBarTitleText": "售后详情",
+            "navigationBarTextStyle": "black",
+            "navigationBarBackgroundColor": "#FFF"
+          }
+        },
+        {
+          "path": "afterSalesDetail/previewMedia",
+          "style": {
+            "enablePullDownRefresh": false,
+            "navigationBarTitleText": "文件",
+            "navigationBarTextStyle": "black",
+            "navigationBarBackgroundColor": "#FFF"
+          }
+        },
+        {
+          "path": "afterSalesDetail/replySite",
+          "style": {
+            "enablePullDownRefresh": false,
+            "navigationBarTitleText": "回复网点",
+            "navigationBarTextStyle": "black",
+            "navigationBarBackgroundColor": "#FFF"
+          }
+        },
+        {
+          "path": "afterSalesDetail/mediaPlay",
+          "style": {
+            "enablePullDownRefresh": false,
+            "navigationBarTitleText": "",
+            "navigationBarTextStyle": "black",
+            "navigationBarBackgroundColor": "#FFF",
+            "navigationStyle": "custom"
+          }
+        },
+        {
+          "path": "batchAfterSale/batchAfterSale",
+          "style": {
+            "enablePullDownRefresh": false,
+            "navigationBarBackgroundColor": "#ffffff",
+            "navigationBarTextStyle": "black",
+            "navigationBarTitleText": "批量售后"
+          }
+        },
+        {
+          "path": "batchAfterSale/batchAfterSaleResult",
+          "style": {
+            "enablePullDownRefresh": false,
+            "navigationBarBackgroundColor": "#ffffff",
+            "navigationBarTextStyle": "black",
+            "navigationBarTitleText": "批量售后"
+          }
+        },
+        {
+          "path": "createAfterSale/createAfterSale",
+          "style": {
+            "enablePullDownRefresh": false,
+            "navigationBarBackgroundColor": "#ffffff",
+            "navigationBarTextStyle": "black",
+            "navigationBarTitleText": "发起售后"
+          }
+        },
+        {
+          "path": "batchAfterSale/saleExplain",
+          "style": {
+            "enablePullDownRefresh": false,
+            "navigationBarBackgroundColor": "#ffffff",
+            "navigationBarTextStyle": "black",
+            "navigationBarTitleText": "批量售后"
+          }
         }
       ]
     }

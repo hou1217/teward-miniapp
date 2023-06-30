@@ -1,23 +1,28 @@
 <template>
   <view class="excusive">
-    <view class="excusive-title"
-          v-if="title">{{title}}</view>
+    <view v-if="title" class="excusive-title">{{ title }}</view>
     <view class="excusive-list">
-      <view class="item"
-            v-for="(item,index) in excusiveList"
-            :key="index"
-            @click.stop="excusiveJump(item)">
-        <image mode="widthFix"
-               class="item-img"
-               :src="item.icon"></image>
-        <text class="item-title">{{item.title}}</text>
+      <view v-for="(item, index) in excusiveList" :key="index" class="item" @click.stop="excusiveJump(item)">
+        <image mode="widthFix" class="item-img" :src="item.icon"></image>
+        <text class="item-title">{{ item.title }}</text>
+        <image
+          v-if="item.right && item.key === 'mutilAfterSales'"
+          mode="widthFix"
+          class="list-item-dot"
+          :src="item.rightTips"
+        ></image>
+        <image
+          v-if="item.right && item.key === 'buySheet'"
+          mode="widthFix"
+          class="list-item-dot-two"
+          :src="item.rightTips"
+        ></image>
       </view>
     </view>
   </view>
 </template>
 
 <script>
-
 export default {
   name: 'excusive',
   props: {
@@ -31,12 +36,9 @@ export default {
     }
   },
   data() {
-    return {
-
-    }
+    return {}
   },
-  computed: {
-  },
+  computed: {},
 
   created() {
     // 曝光大数据统计
@@ -82,10 +84,11 @@ export default {
       flex-direction: column;
       align-items: center;
       margin-top: 20rpx;
-      width: 120rpx;
+      width: 140rpx;
       height: 110rpx;
+      position: relative;
       &:not(:nth-child(4n + 1)) {
-        margin-left: 58rpx;
+        margin-left: 31rpx;
       }
 
       .item-img {
@@ -100,6 +103,23 @@ export default {
         font-weight: 400;
         color: #333333;
         line-height: 33rpx;
+      }
+
+      .list-item-dot {
+        position: absolute;
+        width: 38rpx;
+        height: 36rpx;
+        z-index: 20;
+        top: -15rpx;
+        right: 5rpx;
+      }
+      .list-item-dot-two {
+        position: absolute;
+        width: 48rpx;
+        height: 36rpx;
+        z-index: 20;
+        top: -15rpx;
+        right: -4rpx;
       }
     }
   }
