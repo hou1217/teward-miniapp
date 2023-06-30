@@ -54,7 +54,6 @@ export default {
       })
     },
     onProcess(cur, total) {
-      console.log('this.$refs.process', this.$refs.process)
       this.$refs.process.onProcess(cur, total)
     },
     // 解析运单号
@@ -271,6 +270,7 @@ page {
         height: 100%;
         font-size: 28rpx;
         color: #232b3a;
+        white-space: pre-wrap;
       }
       .placeholderClass {
         font-size: 28rpx;
