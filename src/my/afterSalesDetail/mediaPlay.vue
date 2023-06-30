@@ -1,6 +1,9 @@
 <template>
-  <view>
+  <view class="con">
     <video id="myVideo" class="myVideo" :src="src" controls @error="videoErrorCallback"></video>
+    <view class="close" @tap="close">
+      <image class="close-img" src="https://fscdn.zto.com/fs41/M04/91/76/CgRRbWSeoMmAW5KQAAAF6zuJUbA667.png"></image>
+    </view>
   </view>
 </template>
 <script>
@@ -23,12 +26,19 @@ export default {
     this.play()
   },
 
-  onShow() {},
+  onShow() {
+    this.videoContext.requestFullScreen()
+  },
   beforeDestroy() {
     this.videoContext.stop()
     this.videoContext = null
   },
   methods: {
+    close() {
+      uni.navigateBack({
+        delta: 1
+      })
+    },
     videoErrorCallback(e) {
       // console.log('视频错误信息:')
       // console.log(e.target.errMsg)
@@ -47,12 +57,30 @@ export default {
 }
 </script>
 <style lang="scss" scoped>
+.con {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  box-sizing: border-box;
+}
 video {
-  width: 100%;
-  height: 600rpx;
+  width: 100vw;
+  height: 100vh;
   overflow: hidden;
   .myVideo {
     margin: 0 auto;
+  }
+}
+.close {
+  position: absolute;
+  width: 58rpx;
+  height: 58rpx;
+  left: 20rpx;
+  top: 40rpx;
+  z-index: 100;
+  .close-img {
+    width: 100%;
+    height: 100%;
   }
 }
 </style>

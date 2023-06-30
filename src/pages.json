@@ -1099,9 +1099,10 @@
           "path": "afterSalesDetail/mediaPlay",
           "style": {
             "enablePullDownRefresh": false,
-            "navigationBarTitleText": "音视频播放",
+            "navigationBarTitleText": "",
             "navigationBarTextStyle": "black",
-            "navigationBarBackgroundColor": "#FFF"
+            "navigationBarBackgroundColor": "#FFF",
+            "navigationStyle": "custom"
           }
         },
         {
