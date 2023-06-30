@@ -485,7 +485,7 @@ export default {
         const payPrice = this.getPayPrice()
         if (parseInt(this.numText) < payPrice.minBuyCount) {
           uni.showModal({
-            title: '提示',
+            title: '温馨提示',
             content: `购买数量不能低于${payPrice.minBuyCount}个，如需调整请联系网点处理`,
             showCancel: false,
             confirmText: '我知道了',
@@ -497,7 +497,7 @@ export default {
         }
         if (parseInt(this.numText) > payPrice.maxBuyCount) {
           uni.showModal({
-            title: '提示',
+            title: '温馨提示',
             content: `今日购买额度剩余${payPrice.maxBuyCount}单，如需提高购买额度请联系网点处理`,
             showCancel: false,
             confirmText: '我知道了',

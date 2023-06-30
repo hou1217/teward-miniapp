@@ -1117,6 +1117,7 @@ export default {
     //   // });
     // },
     async openKefu() {
+      app.globalData.zcatTrack('客服-点击客服-打开客服窗口')
       let servicePath = uni.getStorageSync('servicePath')
       if (!servicePath) {
         try {
