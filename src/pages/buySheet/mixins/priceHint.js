@@ -15,7 +15,7 @@ export default {
       telPhoneContent: null,
       reminderSiteBtn: [
         {
-          name: '取消',
+          name: '我知道了',
           event: 'cancel',
           first: true
         },
@@ -63,7 +63,7 @@ export default {
           this.imgUrl = ''
           this.title = ''
           this.contentType = ''
-          this.content = `网点未配置报价`
+          this.content = `当前电子面单账号暂未开通自助充值权限，无法继续充值，请联系网点配置`
           this.btnList = this.reminderSiteBtn
           this.$refs.hintDialog.open()
           break
