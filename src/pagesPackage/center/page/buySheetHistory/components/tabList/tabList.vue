@@ -8,6 +8,10 @@
       {{ timeName }}
       <view class="arrow" :class="activeIndex === 1 ? 'arrow-up' : ''"></view>
     </view>
+    <view class="tab-one" :class="activeIndex === 2 ? 'active-color' : ''" @tap="switchTab(2)">
+      <text class="tab-one-txt">{{ payName }}</text>
+      <view class="arrow" :class="activeIndex === 2 ? 'arrow-up' : ''"></view>
+    </view>
     <view
       class="tui-dropdownlist"
       :class="[selectH > 0 ? 'tui-dropdownlist-show' : '']"
@@ -29,14 +33,6 @@
             mode="aspectFit"
           />
         </view>
-        <!-- <view class="uni-date-changed uni-date-btn--ok">
-          <div class="regainPay" @click="resetStatus">
-            <text>重置</text>
-          </div>
-          <view class="uni-datetime-picker--btn" @click="confirmStatus">
-            <text>确定</text>
-          </view>
-        </view> -->
       </block>
       <block v-if="activeIndex === 1">
         <view class="option-list-inner">
@@ -60,6 +56,23 @@
             @reset="reset"
           />
         </block>
+      </block>
+      <block v-if="activeIndex === 2">
+        <view
+          v-for="(item, index) in payTypeArr"
+          :key="index"
+          class="tui-item"
+          :data-index="index"
+          @tap.stop="selectPayType"
+        >
+          <text class="tui-item-txt">{{ item.name }}</text>
+          <image
+            v-if="item.selected"
+            class="tui-item-img"
+            src="https://fscdn.zto.com/fs41/M09/8D/C1/CgRReWQRkzaAYfcTAAAHI10q32Y713.png"
+            mode="aspectFit"
+          />
+        </view>
       </block>
     </view>
   </view>
@@ -105,6 +118,13 @@ export default {
     status: {
       type: Number,
       default: null
+    },
+    payName: {
+      type: String,
+      default: '全部'
+    },
+    payType: {
+      type: String
     },
     range: {
       type: Array,
@@ -157,6 +177,26 @@ export default {
           selected: false
         }
       ],
+      payTypeArr: [
+        {
+          name: '全部',
+          payType: null,
+          settlementMode: '',
+          selected: true
+        },
+        {
+          name: '月结',
+          payType: 'offlineMonthly',
+          settlementMode: 'offlineMonthly',
+          selected: false
+        },
+        {
+          name: '现结',
+          payType: 'spot',
+          settlementMode: 'spot',
+          selected: false
+        }
+      ],
       dateTypeList: [
         {
           type: DATA_TYPE.TODAY,
@@ -202,30 +242,22 @@ export default {
     status(newVal) {
       // console.log('type---status0:', newVal)
       this.handleStatus(newVal)
+    },
+    payType(newVal) {
+      // console.log('type---status0:', newVal)
+      this.handlePayType(newVal)
     }
   },
   created() {
     // console.log('type---status1:', this.status)
     this.handleStatus(this.status)
+    this.handlePayType(this.payType)
     this.setTimeTab(this.type)
   },
   methods: {
     switchTab(e) {
       this.$emit('switchTab', e)
     },
-    // resetStatus() {
-    //   const selectH = 0
-    //   const arr = this.statusArr
-    //   for (let i = 0; i < arr.length; i++) {
-    //     arr[i].selected = false
-    //   }
-    //   this.statusArr = arr
-    //   this.$emit('selectStatus', { stateName: '', selectH, status: [] })
-    // },
-    // confirmStatus() {
-    //   const selectH = 0
-    //   this.$emit('selectStatus', { stateName: this.tempStateName, selectH, status: this.tempStatus })
-    // },
     selectStatus(e) {
       const index = e.currentTarget.dataset.index
       const arr = this.statusArr
@@ -242,6 +274,24 @@ export default {
       const stateName = arr[index].name
       const selectH = 0
       this.$emit('selectStatus', { stateName, selectH, status })
+    },
+    selectPayType(e) {
+      const index = e.currentTarget.dataset.index
+      const arr = this.payTypeArr
+      let payType = null
+      for (let i = 0; i < arr.length; i++) {
+        if (i === index) {
+          arr[i].selected = true
+          payType = arr[i].payType
+        } else {
+          arr[i].selected = false
+        }
+      }
+      this.payTypeArr = arr
+      const payName = arr[index].name
+      const selectH = 0
+      console.log('----payName:', payName)
+      this.$emit('selectPayType', { payName, selectH, payType })
     },
     switchTypeByUser(e) {
       switch (e) {
@@ -269,6 +319,17 @@ export default {
         }
       })
       this.statusArr = JSON.parse(JSON.stringify(arr))
+    },
+    handlePayType(newVal) {
+      const arr = this.payTypeArr
+      arr.forEach(element => {
+        if (element.payType === newVal) {
+          element.selected = true
+        } else {
+          element.selected = false
+        }
+      })
+      this.payTypeArr = JSON.parse(JSON.stringify(arr))
     },
     setTimeTab(type) {
       const arr = this.dateTypeList
