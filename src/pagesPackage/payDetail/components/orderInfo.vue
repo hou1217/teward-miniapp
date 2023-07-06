@@ -1,12 +1,42 @@
 <template>
   <view class="panel">
     <view class="box">
+      <view
+        class="payable-right"
+        :class="{ active: obj && obj.status === 1 }"
+        :style="{ background: obj.bgColor, color: obj.color }"
+        >{{ obj.statusStr }}</view
+      >
+      <!-- totalFee -->
       <view class="topsf">
         <view class="payable">
-          <text class="payable-left">应付金额</text>
-          <text class="payable-right" :class="{ active: obj && obj.status === 1 }">{{ obj.statusStr }}</text>
+          <text class="payable-left">购买数量</text>
         </view>
-        <view class="payStatus">{{ obj.totalFee ? obj.totalFee : '-' }}<span class="yuan">元</span></view>
+        <view class="payStatus">
+          <view class="count">{{ obj.quantity ? obj.quantity : '-' }}</view
+          ><view class="yuan">单</view>
+          <image
+            class="payStatus-img"
+            :class="isUnfold ? 'payStatus-img-active' : ''"
+            src="https://fscdn.zto.com/fs41/M09/9F/1E/CgRRbWSmGFyAILhVAAAEFNATysM110.png"
+            mode=""
+            @tap.stop="unfold"
+          />
+        </view>
+        <view v-if="isUnfold" class="fold">
+          <view class="fold-top">
+            <view class="price">单价：{{ obj.price ? obj.price : '-' }}元</view>
+            <view class="price">总金额：{{ obj.payFee ? obj.payFee : '-' }}元</view>
+            <view class="price">服务费：{{ obj.serviceFee ? obj.serviceFee : 0 }}元</view>
+          </view>
+          <view class="fold-bottom">
+            <view class="price"
+              >应付金额：{{ obj.totalFee ? obj.totalFee : 0 }}元&nbsp;{{ ''
+              }}<span>{{ obj.isSettlementMode ? '(月结)' : '(现结)' }}</span></view
+            >
+          </view>
+        </view>
+        <view class="space"></view>
       </view>
       <view class="title">充值信息</view>
       <view class="item itemTop">
@@ -38,26 +68,11 @@
         <view class="item-txt">{{ obj.eorderName ? obj.eorderName : '-' }}</view>
       </view>
       <view class="item itemTop">
-        <view class="item-name">面单单价:</view>
-        <view class="item-txt">{{ obj.price ? obj.price : '-' }}<span>元</span></view>
-      </view>
-      <view class="item itemTop">
-        <view class="item-name">购买数量:</view>
-        <view class="item-txt">{{ obj.quantity ? obj.quantity : '-' }}</view>
-      </view>
-      <view class="item itemTop">
-        <view class="item-name">面单金额:</view>
-        <view class="item-txt">{{ obj.payFee ? obj.payFee : '-' }}<span>元</span></view>
-      </view>
-      <view class="item itemTop">
-        <view class="item-name">服务费:</view>
-        <view class="item-txt"
-          >{{ obj.serviceFee || obj.serviceFee + '' === '0' ? obj.serviceFee : '-' }}<span>元</span></view
-        >
-      </view>
-      <view class="item itemTop">
         <view class="item-name">支付方式:</view>
-        <view class="item-txt">{{ obj.payName ? obj.payName : '-' }}</view>
+        <view class="item-txt">
+          <image class="logo" :src="readLogo(obj.payType)" mode="" />
+          <span>{{ obj.payName ? obj.payName : '-' }}</span>
+        </view>
       </view>
 
       <view class="title sdTop">订单信息</view>
@@ -92,6 +107,11 @@ export default {
       }
     }
   },
+  data() {
+    return {
+      isUnfold: false
+    }
+  },
   computed: {},
   methods: {
     // 复制单号
@@ -100,6 +120,51 @@ export default {
       copyInfo(waybill).then(res => {
         uni.setStorageSync('clipboardSuccess', true)
       })
+    },
+    readLogo(payType) {
+      let imgUrl = ''
+      switch (payType) {
+        case 1:
+        case 7:
+        case 8:
+        case 9:
+          // 支付宝支付
+          imgUrl = 'https://fscdn.zto.com/fs41/M03/0E/90/CgRReWSmT2iAC86cAAAERa2q8yI555.png'
+          break
+        case 2:
+          // 微信支付
+          imgUrl = 'https://fscdn.zto.com/fs41/M03/0E/90/CgRReWSmT2iAC86cAAAERa2q8yI555.png'
+          break
+        case 3:
+          // 企业网银支付
+          imgUrl = 'https://fscdn.zto.com/fs41/M03/0E/90/CgRReWSmT2iAC86cAAAERa2q8yI555.png'
+          break
+        case 4:
+          // 个人网银支付
+          imgUrl = 'https://fscdn.zto.com/fs41/M03/0E/90/CgRReWSmT2iAC86cAAAERa2q8yI555.png'
+          break
+        case 5:
+          // 线下银行卡转账
+          imgUrl = 'https://fscdn.zto.com/fs41/M03/0E/90/CgRReWSmT2iAC86cAAAERa2q8yI555.png'
+          break
+        case 10:
+        case 11:
+        case 12:
+          // 钱包支付
+          imgUrl = 'https://fscdn.zto.com/fs41/M03/0E/90/CgRReWSmT2iAC86cAAAERa2q8yI555.png'
+          break
+        case 13:
+          // 线下月结
+          imgUrl = 'https://fscdn.zto.com/fs41/M03/0E/90/CgRReWSmT2iAC86cAAAERa2q8yI555.png'
+          break
+        default:
+          imgUrl = 'https://fscdn.zto.com/fs41/M03/0E/90/CgRReWSmT2iAC86cAAAERa2q8yI555.png'
+          break
+      }
+      return imgUrl
+    },
+    unfold() {
+      this.isUnfold = !this.isUnfold
     }
   }
 }
@@ -115,13 +180,46 @@ export default {
   padding: 15px;
   display: flex;
   flex-direction: column;
+  position: relative;
   &.jiance {
     height: 218px;
     box-sizing: border-box;
     justify-content: center;
   }
+
+  .payable-right {
+    position: absolute;
+    width: 148rpx;
+    height: 58rpx;
+    line-height: 58rpx;
+    right: 0;
+    top: 0;
+    background: #f2f3f5;
+    color: #999999;
+    text-align: center;
+    font-size: 28rpx;
+    border-radius: 0 0 0 24rpx;
+    &.active {
+      color: #f5242d;
+      background: #fdeaeb;
+    }
+  }
   .topsf {
-    border-bottom: 1rpx dashed #ededed;
+    // border-bottom: 1rpx dashed #ededed;
+    position: relative;
+    &::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: -27rpx;
+      width: 777rpx;
+      height: 10rpx;
+      background-image: url('https://fscdn.zto.com/fs41/M03/0C/9E/CgRReWSlJriATtgZAAAR_78z1yw309.png');
+      background-position: center center;
+      background-size: 100% 100%;
+      z-index: 1;
+    }
+
     .payable {
       height: 40rpx;
       line-height: 40rpx;
@@ -132,29 +230,66 @@ export default {
       font-family: PingFangSC-Regular, PingFang SC;
       font-weight: 400;
       .payable-left {
-        color: #333333;
-      }
-      .payable-right {
-        color: #999999;
-        &.active {
-          color: #f5242d;
-        }
+        color: #999;
+        font-size: 26rpx;
       }
     }
     .payStatus {
-      margin: 12rpx 0 14rpx;
-      height: 73rpx;
-      font-size: 52rpx;
-      font-family: PingFangSC-Medium, PingFang SC;
-      font-weight: 500;
+      height: 60rpx;
       color: #333333;
-      line-height: 73rpx;
       display: flex;
-      align-items: center;
-      .yuan {
-        font-size: 36rpx;
-        margin-left: 16rpx;
+      align-items: flex-end;
+      margin-top: 16rpx;
+      .count {
+        font-family: PingFangSC-Medium, PingFang SC;
+        font-size: 52rpx;
+        font-weight: 500;
+        align-self: self-end;
       }
+      .yuan {
+        font-size: 28rpx;
+        margin-left: 16rpx;
+        font-weight: 400;
+      }
+      .payStatus-img {
+        width: 36rpx;
+        height: 36rpx;
+        margin-left: 28rpx;
+        transition: transform 0.5s ease;
+      }
+      .payStatus-img-active {
+        transform-origin: center;
+        transform: rotate(180deg);
+      }
+    }
+    .fold {
+      width: 694rpx;
+      height: 128rpx;
+      background: #f2f3f5;
+      font-size: 26rpx;
+      padding: 20rpx 24rpx;
+      box-sizing: border-box;
+      margin-top: 24rpx;
+      .fold-top {
+        display: flex;
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+        height: 34rpx;
+        color: #666;
+      }
+      .fold-bottom {
+        height: 34rpx;
+        display: flex;
+        flex-direction: row;
+        justify-content: flex-end;
+        align-items: center;
+        margin-top: 20rpx;
+        color: #333;
+      }
+    }
+    .space {
+      height: 45rpx;
     }
   }
   .title {
@@ -195,6 +330,10 @@ export default {
       height: 20rpx;
       margin-left: 12rpx;
     }
+  }
+  .logo {
+    width: 32rpx;
+    height: 32rpx;
   }
   .itemTop {
     margin-top: 10px;

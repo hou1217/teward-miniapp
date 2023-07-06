@@ -8,6 +8,9 @@
   border-radius: 24rpx;
 
   font-size: 30rpx;
+
+  position: relative;
+  overflow: hidden;
   // box-shadow: 0 0 14rpx 0 #d4dae5;
   .topView {
     width: 100%;
@@ -75,6 +78,20 @@
           color: #F5242D;
         }
       }
+    }
+    .settlement {
+      position: absolute;
+      width: 92rpx;
+      height: 36rpx;
+      left: 0;
+      top: 0;
+      z-index: 10;
+      line-height: 36rpx;
+      font-size: 22rpx;
+      text-align: center;
+      background: #E6F0FF;
+      color: #0659EE;
+      border-radius: 0 0 24rpx 0;
     }
   }
   .bottomView{

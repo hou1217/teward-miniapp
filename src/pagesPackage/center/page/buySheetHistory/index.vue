@@ -97,6 +97,7 @@
 <script>
 import dayjs from 'dayjs'
 import { getPlatform } from '@/utils/compatible'
+import { PAY_TYPE } from '@/constants/constants'
 import {
   pageRechargeRecordApi,
   cancelTradeOrderApi,
@@ -362,6 +363,11 @@ export default {
                 platformName = '星联'
                 break
             }
+
+            let isSettlementMode = false
+            if (item.settlementMode === PAY_TYPE.OFFLINEMONTHLY) {
+              isSettlementMode = true
+            }
             // 店铺名称-平台-电子面单账号
             const nameShow = `${[item.shopName, platformName, item.electronicAccount].filter(i => !!i).join('-')}`
             // 是否展示立即支付
@@ -376,7 +382,7 @@ export default {
               showPay = true
             }
 
-            return { ...item, nameShow, statusStr, showPay }
+            return { ...item, nameShow, statusStr, showPay, isSettlementMode }
           })
           // console.log('-----0:', list)
           setTimeout(() => {

@@ -104,7 +104,14 @@
           class="type-value"
           :class="{ gray: sheetType === 'account' ? !payPriceSite.unitPrice : !payPriceMobile.unitPrice }"
           >{{ (sheetType === 'account' ? payPriceSite.unitPrice : payPriceMobile.unitPrice) || '暂无单价'
-          }}{{ (sheetType === 'account' ? payPriceSite.unitPrice : payPriceMobile.unitPrice) ? '元' : '' }}</view
+          }}{{ (sheetType === 'account' ? payPriceSite.unitPrice : payPriceMobile.unitPrice) ? '元' : '' }}
+          {{
+            (sheetType === 'account'
+            ? payPriceSite.settlementMode
+            : payPriceMobile.settlementMode)
+              ? '(线下结算)'
+              : '(现结)'
+          }}</view
         >
       </view>
       <view
@@ -141,25 +148,30 @@
     </view>
     <view class="sheet-paytype">
       <view class="paytype-title">支付方式</view>
-      <view class="paytype-box">
-        <view
-          class="paytype-icon"
-          :class="[{ weixin: platfrom === 'weixin' }, { alipay: platfrom === 'alipay' }]"
-        ></view>
-        <view class="paytype-name">{{ platfrom === 'weixin' ? '微信支付' : '支付宝' }}</view>
-        <view v-if="platfrom === 'alipay'" class="paytype-hint">0手续费</view>
-        <view class="paytype-icon select" :class="{ radio: payTyper === 1 }" @click="onChangePayType(1)"></view>
+      <view v-if="isSettlementMode" class="paytype-box" @tap="settlementModeTwoConfirm">
+        <view class="paytype-icon settlementMode"></view>
+        <view class="paytype-name">线下结算</view>
+        <view class="paytype-icon select" :class="{ radio: payTyper === 13 }"></view>
       </view>
-      <view v-if="platfrom === 'weixin' && showWallet">
+      <block v-if="!isSettlementMode">
         <view class="paytype-box">
+          <view
+            class="paytype-icon"
+            :class="[{ weixin: platfrom === 'weixin' }, { alipay: platfrom === 'alipay' }]"
+          ></view>
+          <view class="paytype-name">{{ platfrom === 'weixin' ? '微信支付' : '支付宝' }}</view>
+          <view v-if="platfrom === 'alipay'" class="paytype-hint">0手续费</view>
+          <view class="paytype-icon select" :class="{ radio: payTyper === 1 }" @click="onChangePayType(1)"></view>
+        </view>
+        <view v-if="platfrom === 'weixin' && showWallet" class="paytype-box">
           <view class="paytype-icon wallet"></view>
           <view class="paytype-name">钱包支付（余额：{{ walletObj.totalMoney }}）</view>
           <view v-if="reduceMoney" class="paytype-name nomoney">余额不足</view>
           <view class="paytype-icon select" :class="{ radio: payTyper === 2 }" @click="onChangePayType(2)"></view>
         </view>
-      </view>
 
-      <view class="paytype-more">更多支付方式接入中...</view>
+        <view class="paytype-more">更多支付方式接入中...</view>
+      </block>
     </view>
     <view class="pay-history" @tap="toBuySheetHistory">充值记录</view>
     <view class="pay-agreement" @tap="agreementChecked = !agreementChecked">
@@ -218,6 +230,14 @@
       :item="item"
       @success="phoneCheckSuccess"
     ></mobile-verification>
+    <!-- 月结立即充值二次确认弹窗 -->
+    <settlementModeConfirm
+      ref="settlementModeConfirm"
+      :btnList="btnList"
+      :numChecked="numChecked"
+      @concel="concelSettlement"
+      @confirm="confirmSettlement"
+    ></settlementModeConfirm>
   </view>
 </template>
 
@@ -225,12 +245,14 @@
 import { SceneWallet } from 'ep-open-tool-mini'
 import { mapState, mapMutations } from 'vuex'
 import { getPlatform } from '@/utils/compatible'
+import { PAY_TYPE } from '@/constants/constants'
 import { isMobile, debounce } from '../../utils/util'
 import price from './components/price/price'
 import loginHint from './components/loginHint'
 import agreement from './components/agreement'
 import sheetListByMobile from './components/sheetListByMobile'
 import mobileVerification from './components/mobileVerification'
+import settlementModeConfirm from './components/settlementModeConfirm/settlementModeConfirm'
 import { showTip } from '@/utils/util'
 import {
   wxGetUserInfo,
@@ -256,7 +278,8 @@ export default {
     sheetListByMobile,
     price,
     loginHint,
-    mobileVerification
+    mobileVerification,
+    settlementModeConfirm
   },
   data() {
     return {
@@ -286,7 +309,18 @@ export default {
       from: '',
       isFirstLoad: true,
       orderNo: undefined,
-      authCode: ''
+      authCode: '',
+      btnList: [
+        {
+          name: '取消',
+          event: 'concel'
+        },
+        {
+          name: '确认',
+          event: 'confirm',
+          active: true
+        }
+      ]
     }
   },
   computed: {
@@ -303,6 +337,28 @@ export default {
       const amount = Number(totalFee)
       const walletMoney = Number(totalMoney)
       return walletMoney < amount && this.payTyper === 2
+    },
+    // 判断是月结支付方式
+    isSettlementMode() {
+      const { sheetType, payPriceSite, payPriceMobile } = this
+      let payPrice
+      if (sheetType === 'account') {
+        payPrice = payPriceSite
+      } else if (sheetType === 'mobile') {
+        payPrice = payPriceMobile
+      }
+      const flag = payPrice && payPrice.settlementMode === PAY_TYPE.OFFLINEMONTHLY
+      // if (flag) {
+      //   this.payTyper = 13
+      // }
+      return flag
+    }
+  },
+  watch:{
+    isSettlementMode(val){
+      if(val){
+        this.payTyper = 13
+      }
     }
   },
   onLoad(options) {
@@ -528,6 +584,10 @@ export default {
         // 1-支付宝支付，2-汇付-微信支付，3-汇付-企业网银支付，4-汇付-个人网银支付，5-汇付-线下银行卡转账，6-汇付-支付宝，7-支付宝-支付宝小程序支付，8-支付宝-支付宝H5支付，9-支付宝-app端支付，10-钱包-pc支付，11-钱包-小程序支付，12-钱包-app支付，13-线下月结' ;
         if (this.platfrom === 'alipay') {
           params.payType = 7
+        }
+
+        if (this.isSettlementMode) {
+          params.payType = 13
         }
         const res = await getPayFee(params)
         if (res.status && res.result) {
@@ -1152,6 +1212,15 @@ export default {
         }
         this.orderNo = undefined
       })
+    },
+    settlementModeTwoConfirm() {
+      this.$refs.settlementModeConfirm.open()
+    },
+    concelSettlement() {
+      this.$refs.settlementModeConfirm.close()
+    },
+    confirmSettlement() {
+      this.$refs.settlementModeConfirm.close()
     }
   }
 }

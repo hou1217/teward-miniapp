@@ -147,3 +147,8 @@ export const TASKSTEPS = [
     status: 0
   }
 ]
+
+export const PAY_TYPE = {
+  SPOT: 'spot', // 现付
+  OFFLINEMONTHLY: 'offlineMonthly' // 线下月结
+}
