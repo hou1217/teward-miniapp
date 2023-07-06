@@ -255,10 +255,12 @@ export const invokeAuthenticate = (url, params, version) => {
       clientsource: 'alipay'
       // #endif
     }
-    if (ENV === 'test2') {
-      params.header['x-dubbo-tag'] = 'fat2'
+    if (ENV === 'test') {
+      params.header['x-dubbo-tag'] = 'kdgjv31280fat'
+    }else if (ENV === 'test2') {
+      params.header['x-dubbo-tag'] = 'kdgjv31280fat'
     }else if (ENV === 'test3') {
-      params.header['x-dubbo-tag'] = 'fat3'
+      params.header['x-dubbo-tag'] = 'kdgjv31280fat'
     } else if (ENV === 'pre') {
       params.header['x-dubbo-tag'] = 'pre'
     }
@@ -292,11 +294,13 @@ function invokePermit(url, params, version) {
       clientsource: 'alipay'
       // #endif
     }
-    if (ENV === 'test2') {
-      params.header['x-dubbo-tag'] = 'fat2'
+    if (ENV === 'test') {
+      params.header['x-dubbo-tag'] = 'kdgjv31280fat'
+    } else if (ENV === 'test2') {
+      params.header['x-dubbo-tag'] = 'kdgjv31280fat'
     } else if (ENV === 'test3') {
-      params.header['x-dubbo-tag'] = 'fat3'
-    }else if (ENV === 'pre') {
+      params.header['x-dubbo-tag'] = 'kdgjv31280fat'
+    } else if (ENV === 'pre') {
       params.header['x-dubbo-tag'] = 'pre'
     }
     if (version) {
@@ -312,10 +316,12 @@ function invokePermitNoOpenid(url, params, _rm, version) {
     'content-type': CONTENT_TYPE,
     clientsource: 'miniApp'
   }
-  if (ENV === 'test2') {
-    params.header['x-dubbo-tag'] = 'fat2'
+  if (ENV === 'test') {
+    params.header['x-dubbo-tag'] = 'kdgjv31280fat'
+  } else if (ENV === 'test2') {
+    params.header['x-dubbo-tag'] = 'kdgjv31280fat'
   } else if (ENV === 'test3') {
-    params.header['x-dubbo-tag'] = 'fat3'
+    params.header['x-dubbo-tag'] = 'kdgjv31280fat'
   } else if (ENV === 'pre') {
     params.header['x-dubbo-tag'] = 'pre'
   }
