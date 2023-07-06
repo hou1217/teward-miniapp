@@ -348,15 +348,12 @@ export default {
         payPrice = payPriceMobile
       }
       const flag = payPrice && payPrice.settlementMode === PAY_TYPE.OFFLINEMONTHLY
-      // if (flag) {
-      //   this.payTyper = 13
-      // }
       return flag
     }
   },
-  watch:{
-    isSettlementMode(val){
-      if(val){
+  watch: {
+    isSettlementMode(val) {
+      if (val) {
         this.payTyper = 13
       }
     }
