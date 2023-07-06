@@ -281,7 +281,7 @@ export default {
         rangeTime = [temp, temp]
       }
       const status = this.status
-      const payType  = this.payType
+      const payType = this.payType
       const params = {
         channel: this.platform,
         pageSize: this.pageSize,
@@ -451,7 +451,7 @@ export default {
         } else {
           this.selectH = 44 * 2
         }
-      } else if (e === 2){
+      } else if (e === 2) {
         this.selectH = 168 * 2
       }
     },
@@ -469,7 +469,7 @@ export default {
         this.handleSearch()
       })
     },
-    selectPayType(e){
+    selectPayType(e) {
       this.$nextTick(() => {
         this.payName = e.payName
         this.payType = e.payType

@@ -177,25 +177,25 @@ export default {
           selected: false
         }
       ],
-      payTypeArr:[
+      payTypeArr: [
         {
           name: '全部',
           payType: null,
-          settlementMode:'',
+          settlementMode: '',
           selected: true
         },
         {
           name: '月结',
           payType: 'offlineMonthly',
-          settlementMode:'offlineMonthly',
+          settlementMode: 'offlineMonthly',
           selected: false
         },
         {
           name: '现结',
           payType: 'spot',
-          settlementMode:'spot',
+          settlementMode: 'spot',
           selected: false
-        },
+        }
       ],
       dateTypeList: [
         {
@@ -290,7 +290,7 @@ export default {
       this.payTypeArr = arr
       const payName = arr[index].name
       const selectH = 0
-      console.log('----payName:',payName)
+      console.log('----payName:', payName)
       this.$emit('selectPayType', { payName, selectH, payType })
     },
     switchTypeByUser(e) {
