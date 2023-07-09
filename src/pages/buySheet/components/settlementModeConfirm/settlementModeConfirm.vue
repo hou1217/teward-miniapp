@@ -6,7 +6,7 @@
           <image
             class="alert-img"
             src="https://fscdn.zto.com/fs8/M02/BA/6C/CgRfYWSkw7KAKKaZAAAI8ZHiDHI136.png"
-            mode=""
+            mode="aspectFit"
           />
           <view class="tips"
             >确认后，将在&nbsp;{{ '' }}<view class="one">1&nbsp;{{ '' }}</view

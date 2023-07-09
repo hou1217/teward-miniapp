@@ -290,7 +290,7 @@ export default {
         endTime: `${rangeTime[1]} 23:59:59`,
         timeType: 1,
         status,
-        payType
+        settlementMode:payType
       }
       if (this.search) {
         params.electronicAccount = this.search ? this.search : null

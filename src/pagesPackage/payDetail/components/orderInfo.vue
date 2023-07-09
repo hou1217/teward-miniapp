@@ -19,7 +19,7 @@
             class="payStatus-img"
             :class="isUnfold ? 'payStatus-img-active' : ''"
             src="https://fscdn.zto.com/fs41/M09/9F/1E/CgRRbWSmGFyAILhVAAAEFNATysM110.png"
-            mode=""
+            mode="aspectFit"
             @tap.stop="unfold"
           />
         </view>
@@ -70,7 +70,7 @@
       <view class="item itemTop">
         <view class="item-name">支付方式:</view>
         <view class="item-txt">
-          <image class="logo" :src="readLogo(obj.payType)" mode="" />
+          <image class="logo" :src="readLogo(obj.payType)" mode="aspectFit" />
           <span>{{ obj.payName ? obj.payName : '-' }}</span>
         </view>
       </view>
@@ -238,8 +238,13 @@ export default {
       height: 60rpx;
       color: #333333;
       display: flex;
+      // #ifdef MP-WEIXIN
       align-items: flex-end;
+      // #endif
       margin-top: 16rpx;
+      // #ifdef MP-ALIPAY
+      align-items: center;
+      // #endif
       .count {
         font-family: PingFangSC-Medium, PingFang SC;
         font-size: 52rpx;
