@@ -334,6 +334,13 @@
           "enablePullDownRefresh": false
         }
       },
+      {
+        "path": "center/page/eFaceAccount/eFaceAccount",
+        "style": {
+          "navigationBarBackgroundColor": "#fff",
+          "navigationBarTextStyle": "black"
+        }
+      },
 		  {
 		    "path": "center/page/changeMobile/changeMobile",
 		    "style": {
@@ -803,13 +810,6 @@
         },
         {
           "path": "center/page/shopMange/shopMange",
-          "style": {
-            "navigationBarBackgroundColor": "#fff",
-            "navigationBarTextStyle": "black"
-          }
-        },
-        {
-          "path": "center/page/eFaceAccount/eFaceAccount",
           "style": {
             "navigationBarBackgroundColor": "#fff",
             "navigationBarTextStyle": "black"

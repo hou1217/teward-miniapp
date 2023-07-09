@@ -1036,6 +1036,7 @@ export default {
       const that = this
       if (that.isPaying) return
       that.isPaying = true
+      uni.showLoading()
       const params = {
         sheetAccount: sheet.electronicAccount,
         siteCode: sheet.siteCode,
@@ -1062,6 +1063,7 @@ export default {
       }
       const res = await getPayPrice(params)
       this.isPaying = false
+      uni.hideLoading()
       if (res.status) {
         if (res && res.result && res.result.unitPrice) {
           // 储存选中网点
