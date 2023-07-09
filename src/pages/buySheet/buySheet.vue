@@ -24,7 +24,7 @@
                 <image
                   class="clear-img"
                   src="https://fscdn.zto.com/fs41/M02/E4/72/CgRReWPthl-ALSTGAAABK0V0xqc245.png"
-                  mode="aspectFit" 
+                  mode="aspectFit"
                 />
               </view>
               <image
@@ -49,7 +49,7 @@
                 <image
                   class="clear-img"
                   src="https://fscdn.zto.com/fs41/M02/E4/72/CgRReWPthl-ALSTGAAABK0V0xqc245.png"
-                  mode="aspectFit" 
+                  mode="aspectFit"
                 />
               </view>
               <image
