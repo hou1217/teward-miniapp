@@ -56,7 +56,7 @@ export default {
     showClose: {
       type: Boolean,
       default: true
-    },
+    }
   },
   data() {
     return {

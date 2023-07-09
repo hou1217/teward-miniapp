@@ -8,7 +8,10 @@
             src="https://fscdn.zto.com/fs8/M02/BA/6C/CgRfYWSkw7KAKKaZAAAI8ZHiDHI136.png"
             mode=""
           />
-          <view class="tips">确认后，将在&nbsp;{{""}}<view class="one">1&nbsp;{{""}}</view>分钟内为您充值到账</view>
+          <view class="tips"
+            >确认后，将在&nbsp;{{ '' }}<view class="one">1&nbsp;{{ '' }}</view
+            >分钟内为您充值到账</view
+          >
           <view class="tips2">具体费用请您与网点线下结算！</view>
           <view class="count">
             <view class="count-left">充值数量</view>
@@ -100,7 +103,7 @@ export default {
         font-family: Arial;
         font-weight: 400;
         font-size: 48rpx;
-        color: #F5242D;
+        color: #f5242d;
       }
     }
     .tips2 {

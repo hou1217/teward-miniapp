@@ -316,7 +316,7 @@ export default {
     },
     handlePayType(newVal) {
       const arr = this.payTypeArr
-      arr.forEach((element,index) => {
+      arr.forEach((element, index) => {
         if (`${element.payType}` === `${newVal}`) {
           element.selected = true
         } else {

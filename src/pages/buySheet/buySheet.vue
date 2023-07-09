@@ -107,8 +107,16 @@
           }}{{ (sheetType === 'account' ? payPriceSite.unitPrice : payPriceMobile.unitPrice) ? '元' : '' }}
           {{
             isSettlementMode
-              ? ((sheetType === 'account' ? payPriceSite.unitPrice : payPriceMobile.unitPrice) ? '(线下结算)' : '')
-              : ((sheetType === 'account' ? payPriceSite.unitPrice : payPriceMobile.unitPrice) ? '(现结)' : '')
+              ? (sheetType === 'account'
+                ? payPriceSite.unitPrice
+                : payPriceMobile.unitPrice)
+                ? '(线下结算)'
+                : ''
+              : (sheetType === 'account'
+                ? payPriceSite.unitPrice
+                : payPriceMobile.unitPrice)
+              ? '(现结)'
+              : ''
           }}</view
         >
       </view>
@@ -346,7 +354,7 @@ export default {
         payPrice = payPriceMobile
       }
       const flag = payPrice && payPrice.settlementMode === PAY_TYPE.OFFLINEMONTHLY
-      console.log('-----flag',flag)
+      console.log('-----flag', flag)
       return flag
     }
   },
@@ -897,8 +905,8 @@ export default {
       const orderRes = await createRechargeAppOrder(params)
       if (orderRes.status && orderRes.result) {
         uni.hideLoading()
-        if([201, 202].indexOf(orderRes.statusCode) !== -1){
-          console.log('-----201-202:',orderRes)
+        if ([201, 202].indexOf(orderRes.statusCode) !== -1) {
+          console.log('-----201-202:', orderRes)
           showTip(orderRes.message || '下单成功', '', 2000)
         }
         app.globalData.zcatTrack(this.authCode, orderRes.result, '线下月结下单')
@@ -916,8 +924,7 @@ export default {
             mask: true
           })
         }
-
-      }else {
+      } else {
         that.paySwitch = true
         uni.hideLoading()
         uni.showToast({
