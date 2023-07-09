@@ -20,13 +20,13 @@
               <view class="type-value-txt">{{
                 siteCheckedAccount.siteCode ? siteCheckedAccount.siteName : '请选择合作网点'
               }}</view>
-              <image
-                v-if="siteCheckedAccount.siteCode"
-                class="clear-img"
-                src="https://fscdn.zto.com/fs41/M02/E4/72/CgRReWPthl-ALSTGAAABK0V0xqc245.png"
-                mode="aspectFit"
-                @tap.stop="clearSite"
-              />
+              <view v-if="siteCheckedAccount.siteCode" class="shan" @tap.stop="clearSite">
+                <image
+                  class="clear-img"
+                  src="https://fscdn.zto.com/fs41/M02/E4/72/CgRReWPthl-ALSTGAAABK0V0xqc245.png"
+                  mode="aspectFit" 
+                />
+              </view>
               <image
                 class="arrow"
                 src="https://fscdn.zto.com/fs21/M00/9D/A8/CgRRhWQO5n2AQI6qAAACZt_HDYE595.png"
@@ -45,13 +45,13 @@
                     }${sheetCheckedAccount.eleNo || ''}`
                   : '请选择面单账号'
               }}</view>
-              <image
-                v-if="sheetCheckedAccount.eleNo"
-                class="clear-img"
-                src="https://fscdn.zto.com/fs41/M02/E4/72/CgRReWPthl-ALSTGAAABK0V0xqc245.png"
-                mode="aspectFit"
-                @tap.stop="clearEleNo"
-              />
+              <view v-if="sheetCheckedAccount.eleNo" class="shan" @tap.stop="clearEleNo">
+                <image
+                  class="clear-img"
+                  src="https://fscdn.zto.com/fs41/M02/E4/72/CgRReWPthl-ALSTGAAABK0V0xqc245.png"
+                  mode="aspectFit" 
+                />
+              </view>
               <image
                 class="arrow"
                 src="https://fscdn.zto.com/fs21/M00/9D/A8/CgRRhWQO5n2AQI6qAAACZt_HDYE595.png"
