@@ -315,6 +315,25 @@
     {
       "root": "pagesPackage",
       "pages": [
+      {
+        "path": "center/page/buySheetHistory/index",
+        "style": {
+          "navigationBarBackgroundColor": "#fff",
+          "navigationBarTextStyle": "black",
+          "navigationBarTitleText": "充值记录",
+          "enablePullDownRefresh": false,
+          "allowsBounceVertical": "NO"
+        }
+      },
+      {
+        "path": "payDetail/index",
+        "style": {
+          "navigationBarBackgroundColor": "#fff",
+          "navigationBarTextStyle": "black",
+          "navigationBarTitleText": "充值详情",
+          "enablePullDownRefresh": false
+        }
+      },
 		  {
 		    "path": "center/page/changeMobile/changeMobile",
 		    "style": {
@@ -899,25 +918,6 @@
             "enablePullDownRefresh": false,
             "navigationBarBackgroundColor": "#fff",
             "navigationBarTextStyle": "black"
-          }
-        },
-        {
-          "path": "center/page/buySheetHistory/index",
-          "style": {
-            "navigationBarBackgroundColor": "#fff",
-						"navigationBarTextStyle": "black",
-            "navigationBarTitleText": "充值记录",
-            "enablePullDownRefresh": false,
-            "allowsBounceVertical": "NO"
-          }
-        },
-        {
-          "path": "payDetail/index",
-          "style": {
-            "navigationBarBackgroundColor": "#fff",
-						"navigationBarTextStyle": "black",
-            "navigationBarTitleText": "充值详情",
-            "enablePullDownRefresh": false
           }
         },
         {

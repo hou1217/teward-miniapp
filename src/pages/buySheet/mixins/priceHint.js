@@ -15,7 +15,7 @@ export default {
       telPhoneContent: null,
       reminderSiteBtn: [
         {
-          name: '我知道了',
+          name: '取消',
           event: 'cancel',
           first: true
         },

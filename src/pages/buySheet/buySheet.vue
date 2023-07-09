@@ -106,11 +106,9 @@
           >{{ (sheetType === 'account' ? payPriceSite.unitPrice : payPriceMobile.unitPrice) || '暂无单价'
           }}{{ (sheetType === 'account' ? payPriceSite.unitPrice : payPriceMobile.unitPrice) ? '元' : '' }}
           {{
-            (sheetType === 'account'
-            ? payPriceSite.settlementMode
-            : payPriceMobile.settlementMode)
-              ? '(线下结算)'
-              : '(现结)'
+            isSettlementMode
+              ? ((sheetType === 'account' ? payPriceSite.unitPrice : payPriceMobile.unitPrice) ? '(线下结算)' : '')
+              : ((sheetType === 'account' ? payPriceSite.unitPrice : payPriceMobile.unitPrice) ? '(现结)' : '')
           }}</view
         >
       </view>
@@ -148,10 +146,10 @@
     </view>
     <view class="sheet-paytype">
       <view class="paytype-title">支付方式</view>
-      <view v-if="isSettlementMode" class="paytype-box" @tap="settlementModeTwoConfirm">
+      <view v-if="isSettlementMode" class="paytype-box">
         <view class="paytype-icon settlementMode"></view>
         <view class="paytype-name">线下结算</view>
-        <view class="paytype-icon select" :class="{ radio: payTyper === 13 }"></view>
+        <view class="paytype-icon select" :class="{ radio: true }"></view>
       </view>
       <block v-if="!isSettlementMode">
         <view class="paytype-box">
@@ -348,14 +346,8 @@ export default {
         payPrice = payPriceMobile
       }
       const flag = payPrice && payPrice.settlementMode === PAY_TYPE.OFFLINEMONTHLY
+      console.log('-----flag',flag)
       return flag
-    }
-  },
-  watch: {
-    isSettlementMode(val) {
-      if (val) {
-        this.payTyper = 13
-      }
     }
   },
   onLoad(options) {
@@ -412,7 +404,8 @@ export default {
         const priceObj = {
           unitPrice: result.unitPrice,
           maxBuyCount: result.maxBuyCount,
-          minBuyCount: result.minBuyCount
+          minBuyCount: result.minBuyCount,
+          settlementMode: result.settlementMode
         }
         // 储存选中网点
         this.SET_SITE_CHECKED_ACCOUNT(objSite)
@@ -590,7 +583,7 @@ export default {
         if (res.status && res.result) {
           const payPrice = this.getPayPrice()
           this.sheetAmount = res.result
-          this.sheetAmount.price = payPrice.unitPrice.toString()
+          this.sheetAmount.price = payPrice.unitPrice ? payPrice.unitPrice.toString() : null
           this.sheetAmount.qunantity = this.numChecked
         } else {
           uni.showToast({
@@ -874,6 +867,11 @@ export default {
       if (this.paySwitch) {
         this.paySwitch = false
         uni.showLoading()
+        if (this.isSettlementMode) {
+          uni.hideLoading()
+          this.settlementModeTwoConfirm()
+          return
+        }
         if (this.payTyper === 2) {
           this.onWalletPay()
           return
@@ -886,17 +884,54 @@ export default {
         }
       }
     },
+    // 下月结单
+    async onSettlementMode() {
+      const that = this
+      const sheetChecked = this.getSheetChecked()
+      const params = {
+        siteCode: sheetChecked.siteCode, // 网点code
+        electronicAccount: sheetChecked.eleNo, // 面单账号
+        price: this.sheetAmount.price, // 单价
+        qunantity: this.sheetAmount.qunantity // 充值数量
+      }
+      const orderRes = await createRechargeAppOrder(params)
+      if (orderRes.status && orderRes.result) {
+        uni.hideLoading()
+        if([201, 202].indexOf(orderRes.statusCode) !== -1){
+          console.log('-----201-202:',orderRes)
+          showTip(orderRes.message || '下单成功', '', 2000)
+        }
+        app.globalData.zcatTrack(this.authCode, orderRes.result, '线下月结下单')
+        const payRes = await toAppPay({ orderNo: orderRes.result, payType: 13 })
+        if (payRes.status) {
+          that.paySwitch = true
+          // 支付成功后清空页面数据
+          that.clearPageData()
+          that.toBuySheetHistory()
+        } else {
+          that.paySwitch = true
+          uni.showToast({
+            title: payRes.message,
+            icon: 'none',
+            mask: true
+          })
+        }
+
+      }else {
+        that.paySwitch = true
+        uni.hideLoading()
+        uni.showToast({
+          title: orderRes.message,
+          icon: 'none',
+          mask: true
+        })
+      }
+    },
     // 钱包 - 充值逻辑
     async onWalletPay() {
       const that = this
       const sheetChecked = this.getSheetChecked()
       const params = {
-        // payType: 11, // 1-支付宝, 2-汇付-微信支付,3-汇付-企业网银支付,4-汇付-个人网银支付,5-汇付-线下银行卡转账,6-汇付-支付宝，7-支付宝-支付宝小程序支付，8-支付宝-支付宝H5支付，9-支付宝-app端支付, 11-小程序-钱包支付
-        // shopName: sheetChecked.shopName, // 商户名称
-        // transFeePayerType: 1, // 服务费承担方
-        // totalFee: this.sheetAmount.totalFee, // 总费用
-        // serviceAmount: this.sheetAmount.serviceFee, // 服务费
-        // payFee: this.sheetAmount.payFee, // 面单费
         siteCode: sheetChecked.siteCode, // 网点code
         electronicAccount: sheetChecked.eleNo, // 面单账号
         price: this.sheetAmount.price, // 单价
@@ -1212,12 +1247,18 @@ export default {
     },
     settlementModeTwoConfirm() {
       this.$refs.settlementModeConfirm.open()
+      this.paySwitch = true
     },
     concelSettlement() {
       this.$refs.settlementModeConfirm.close()
     },
     confirmSettlement() {
       this.$refs.settlementModeConfirm.close()
+      if (this.paySwitch) {
+        this.paySwitch = false
+        uni.showLoading()
+        this.onSettlementMode()
+      }
     }
   }
 }
