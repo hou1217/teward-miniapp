@@ -315,6 +315,55 @@
     {
       "root": "pagesPackage",
       "pages": [
+      {
+        "path": "center/page/buySheetHistory/index",
+        "style": {
+          "navigationBarBackgroundColor": "#fff",
+          "navigationBarTextStyle": "black",
+          "navigationBarTitleText": "充值记录",
+          "enablePullDownRefresh": false,
+          "allowsBounceVertical": "NO"
+        }
+      },
+      {
+        "path": "payDetail/index",
+        "style": {
+          "navigationBarBackgroundColor": "#fff",
+          "navigationBarTextStyle": "black",
+          "navigationBarTitleText": "充值详情",
+          "enablePullDownRefresh": false
+        }
+      },
+      {
+        "path": "center/page/eFaceAccount/eFaceAccount",
+        "style": {
+          "navigationBarBackgroundColor": "#fff",
+          "navigationBarTextStyle": "black"
+        }
+      },
+      {
+        "path": "center/page/printerManagement/printerManagement",
+        "style": {
+          "navigationBarTitleText": "打印机管理",
+          "navigationBarBackgroundColor": "#fff",
+          "navigationBarTextStyle": "black",
+          "enablePullDownRefresh": false
+        }
+      },
+      {
+        "path": "center/page/cloud/cloudPrinterInstructions",
+        "style": {
+          "navigationBarTitleText": "中通快递管家说明",
+          "enablePullDownRefresh": false
+        }
+      },
+      {
+        "path": "center/page/addPrinter/addPrinter",
+        "style": {
+          "navigationBarTitleText": "添加蓝牙打印机",
+          "enablePullDownRefresh": false
+        }
+      },
 		  {
 		    "path": "center/page/changeMobile/changeMobile",
 		    "style": {
@@ -760,37 +809,7 @@
           }
         },
         {
-          "path": "center/page/printerManagement/printerManagement",
-          "style": {
-            "navigationBarTitleText": "打印机管理",
-            "navigationBarBackgroundColor": "#fff",
-            "navigationBarTextStyle": "black",
-            "enablePullDownRefresh": false
-          }
-        },
-        {
-          "path": "center/page/cloud/cloudPrinterInstructions",
-          "style": {
-            "navigationBarTitleText": "中通快递管家说明",
-            "enablePullDownRefresh": false
-          }
-        },
-        {
-          "path": "center/page/addPrinter/addPrinter",
-          "style": {
-            "navigationBarTitleText": "添加蓝牙打印机",
-            "enablePullDownRefresh": false
-          }
-        },
-        {
           "path": "center/page/shopMange/shopMange",
-          "style": {
-            "navigationBarBackgroundColor": "#fff",
-            "navigationBarTextStyle": "black"
-          }
-        },
-        {
-          "path": "center/page/eFaceAccount/eFaceAccount",
           "style": {
             "navigationBarBackgroundColor": "#fff",
             "navigationBarTextStyle": "black"
@@ -899,25 +918,6 @@
             "enablePullDownRefresh": false,
             "navigationBarBackgroundColor": "#fff",
             "navigationBarTextStyle": "black"
-          }
-        },
-        {
-          "path": "center/page/buySheetHistory/index",
-          "style": {
-            "navigationBarBackgroundColor": "#fff",
-						"navigationBarTextStyle": "black",
-            "navigationBarTitleText": "充值记录",
-            "enablePullDownRefresh": false,
-            "allowsBounceVertical": "NO"
-          }
-        },
-        {
-          "path": "payDetail/index",
-          "style": {
-            "navigationBarBackgroundColor": "#fff",
-						"navigationBarTextStyle": "black",
-            "navigationBarTitleText": "充值详情",
-            "enablePullDownRefresh": false
           }
         },
         {

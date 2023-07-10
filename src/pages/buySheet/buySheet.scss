@@ -40,11 +40,19 @@ body {
           }
         }
       }
-      .clear-img{
-        width: 21rpx;
-        height: 21rpx;
-        margin: 0 20rpx;
+      .shan {
+        width: 61rpx;
+        height: 52rpx;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        .clear-img{
+          width: 21rpx;
+          height: 21rpx;
+          // margin: 0 20rpx;
+        }
       }
+      
       .arrow {
         width: 36rpx;
         height: 36rpx;

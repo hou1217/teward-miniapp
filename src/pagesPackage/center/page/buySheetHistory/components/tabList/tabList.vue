@@ -124,7 +124,8 @@ export default {
       default: '全部'
     },
     payType: {
-      type: String
+      type: Object,
+      default: null
     },
     range: {
       type: Array,
@@ -226,30 +227,24 @@ export default {
   },
   computed: {
     timeName() {
-      // console.log('btnText:', this.btnText)
       return this.btnText
     }
   },
   watch: {
     type(newval) {
-      // console.log('type---newval:', newval)
       this.dateType = newval
     },
     range(newval) {
-      // console.log('范围选:', this.range)
       this.rangeValue = JSON.parse(JSON.stringify(newval))
     },
     status(newVal) {
-      // console.log('type---status0:', newVal)
       this.handleStatus(newVal)
     },
     payType(newVal) {
-      // console.log('type---status0:', newVal)
       this.handlePayType(newVal)
     }
   },
   created() {
-    // console.log('type---status1:', this.status)
     this.handleStatus(this.status)
     this.handlePayType(this.payType)
     this.setTimeTab(this.type)
@@ -290,7 +285,6 @@ export default {
       this.payTypeArr = arr
       const payName = arr[index].name
       const selectH = 0
-      console.log('----payName:', payName)
       this.$emit('selectPayType', { payName, selectH, payType })
     },
     switchTypeByUser(e) {
@@ -322,8 +316,8 @@ export default {
     },
     handlePayType(newVal) {
       const arr = this.payTypeArr
-      arr.forEach(element => {
-        if (element.payType === newVal) {
+      arr.forEach((element, index) => {
+        if (`${element.payType}` === `${newVal}`) {
           element.selected = true
         } else {
           element.selected = false

@@ -144,10 +144,6 @@ export default {
                 statusStr = ''
                 break
             }
-            let isSettlementMode = false
-            if (res.result.settlementMode === PAY_TYPE.OFFLINEMONTHLY) {
-              isSettlementMode = true
-            }
             // 是否展示立即支付
             let platform = ''
             let showPay = false
@@ -165,7 +161,6 @@ export default {
               platformName,
               statusStr,
               showPay,
-              isSettlementMode,
               bgColor,
               statusColor
             }
@@ -276,6 +271,8 @@ export default {
 <style lang="scss" scoped>
 .container {
   background: #fff;
+  width: 100vw;
+  height: 100vh;
   .send-main-container {
     width: 750rpx;
     padding-top: 0;

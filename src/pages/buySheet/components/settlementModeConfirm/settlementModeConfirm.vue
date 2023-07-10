@@ -1,14 +1,18 @@
 <template>
-  <send-popup ref="popup" :bgColor="bgColor" title="确认充值信息">
+  <send-popup ref="popup" :bgColor="bgColor" title=" " :showClose="false">
     <template slot="content">
       <view class="content">
         <view class="content-box">
           <image
             class="alert-img"
             src="https://fscdn.zto.com/fs8/M02/BA/6C/CgRfYWSkw7KAKKaZAAAI8ZHiDHI136.png"
-            mode=""
+            mode="aspectFit"
           />
-          <view class="tips">确认后将在1分钟内到账，具体费用 请您与网点线下结算！</view>
+          <view class="tips"
+            >确认后，将在&nbsp;{{ '' }}<view class="one">1&nbsp;{{ '' }}</view
+            >分钟内为您充值到账</view
+          >
+          <view class="tips2">具体费用请您与网点线下结算！</view>
           <view class="count">
             <view class="count-left">充值数量</view>
             <view class="count-right">{{ numChecked ? numChecked : '-' }} 单</view>
@@ -77,18 +81,37 @@ export default {
     align-items: center;
     .alert-img {
       display: inline-block;
-      width: 102rpx;
-      height: 102rpx;
-      margin-top: 69rpx;
+      width: 72rpx;
+      height: 72rpx;
+      // margin-top: 69rpx;
     }
     .tips {
-      width: 500rpx;
-      font-size: 32rpx;
-      line-height: 52rpx;
+      width: 750rpx;
+      font-size: 36rpx;
       font-weight: normal;
       margin-top: 26rpx;
       text-align: center;
-      color: #0659ee;
+      color: #333333;
+      font-weight: 500;
+
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      .one {
+        font-style: italic;
+        font-weight: bold;
+        font-family: Arial;
+        font-weight: 400;
+        font-size: 48rpx;
+        color: #f5242d;
+      }
+    }
+    .tips2 {
+      width: 700rpx;
+      font-weight: 400;
+      font-size: 32rpx;
+      text-align: center;
+      color: #666666;
     }
     .count {
       width: 100%;
