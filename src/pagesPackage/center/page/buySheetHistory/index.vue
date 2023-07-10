@@ -203,7 +203,7 @@ export default {
     this.platform = getPlatform()
   },
   async onShow() {
-    let second = 0
+    let second = 20
     if (this.platform === 'alipay') {
       second = 200
       await this.needLoginAlipay()
@@ -290,7 +290,7 @@ export default {
         endTime: `${rangeTime[1]} 23:59:59`,
         timeType: 1,
         status,
-        payType
+        settlementMode: payType
       }
       if (this.search) {
         params.electronicAccount = this.search ? this.search : null
@@ -371,13 +371,9 @@ export default {
                 break
             }
 
-            let isSettlementMode = false
-            if (item.settlementMode === PAY_TYPE.OFFLINEMONTHLY) {
-              isSettlementMode = true
-            }
             // 店铺名称-平台-电子面单账号
             const nameShow = `${[item.shopName, platformName, item.electronicAccount].filter(i => !!i).join('-')}`
-            // 是否展示立即支付
+            // 是否展示立即支付 payType 13 月结 展示标示
             let platform = ''
             let showPay = false
             if (item.payType === 7 || item.payType === 8 || item.payType === 9) {
@@ -389,7 +385,7 @@ export default {
               showPay = true
             }
 
-            return { ...item, nameShow, statusStr, showPay, isSettlementMode }
+            return { ...item, nameShow, statusStr, showPay }
           })
           // console.log('-----0:', list)
           setTimeout(() => {

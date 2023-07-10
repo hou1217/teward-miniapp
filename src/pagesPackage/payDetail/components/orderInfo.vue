@@ -19,7 +19,7 @@
             class="payStatus-img"
             :class="isUnfold ? 'payStatus-img-active' : ''"
             src="https://fscdn.zto.com/fs41/M09/9F/1E/CgRRbWSmGFyAILhVAAAEFNATysM110.png"
-            mode=""
+            mode="aspectFit"
             @tap.stop="unfold"
           />
         </view>
@@ -32,7 +32,7 @@
           <view class="fold-bottom">
             <view class="price"
               >应付金额：{{ obj.totalFee ? obj.totalFee : 0 }}元&nbsp;{{ ''
-              }}<span>{{ obj.isSettlementMode ? '(月结)' : '(现结)' }}</span></view
+              }}<span>{{ obj.payType === 13 ? '(月结)' : '(现结)' }}</span></view
             >
           </view>
         </view>
@@ -70,7 +70,7 @@
       <view class="item itemTop">
         <view class="item-name">支付方式:</view>
         <view class="item-txt">
-          <image class="logo" :src="readLogo(obj.payType)" mode="" />
+          <image class="logo" :src="readLogo(obj.payType)" mode="aspectFit" />
           <span>{{ obj.payName ? obj.payName : '-' }}</span>
         </view>
       </view>
@@ -109,7 +109,7 @@ export default {
   },
   data() {
     return {
-      isUnfold: false
+      isUnfold: true
     }
   },
   computed: {},
@@ -129,7 +129,7 @@ export default {
         case 8:
         case 9:
           // 支付宝支付
-          imgUrl = 'https://fscdn.zto.com/fs41/M03/0E/90/CgRReWSmT2iAC86cAAAERa2q8yI555.png'
+          imgUrl = 'https://fscdn.zto.com/fs41/M03/16/F2/CgRReWSrZVqANTriAAAGoh_c9w8471.png'
           break
         case 2:
           // 微信支付
@@ -137,28 +137,28 @@ export default {
           break
         case 3:
           // 企业网银支付
-          imgUrl = 'https://fscdn.zto.com/fs41/M03/0E/90/CgRReWSmT2iAC86cAAAERa2q8yI555.png'
+          imgUrl = 'https://fscdn.zto.com/fs41/M01/A7/F4/CgRRbWSrZVqAW3QkAAAGD_5LHMM185.png'
           break
         case 4:
           // 个人网银支付
-          imgUrl = 'https://fscdn.zto.com/fs41/M03/0E/90/CgRReWSmT2iAC86cAAAERa2q8yI555.png'
+          imgUrl = 'https://fscdn.zto.com/fs41/M00/16/F2/CgRReWSrZVmAAg6NAAAEoma8F-s917.png'
           break
         case 5:
           // 线下银行卡转账
-          imgUrl = 'https://fscdn.zto.com/fs41/M03/0E/90/CgRReWSmT2iAC86cAAAERa2q8yI555.png'
+          imgUrl = 'https://fscdn.zto.com/fs41/M03/A7/F4/CgRRbWSrZVqAUz0NAAAHa-0w7Iw813.png'
           break
         case 10:
         case 11:
         case 12:
           // 钱包支付
-          imgUrl = 'https://fscdn.zto.com/fs41/M03/0E/90/CgRReWSmT2iAC86cAAAERa2q8yI555.png'
+          imgUrl = 'https://fscdn.zto.com/fs41/M02/A7/F4/CgRRbWSrZVqAMX2eAAAD7q9PD68340.png'
           break
         case 13:
           // 线下月结
-          imgUrl = 'https://fscdn.zto.com/fs41/M03/0E/90/CgRReWSmT2iAC86cAAAERa2q8yI555.png'
+          imgUrl = 'https://fscdn.zto.com/fs41/M02/16/F2/CgRReWSrZVqAQ0PCAAAEmLjWOuA874.png'
           break
         default:
-          imgUrl = 'https://fscdn.zto.com/fs41/M03/0E/90/CgRReWSmT2iAC86cAAAERa2q8yI555.png'
+          imgUrl = 'https://fscdn.zto.com/fs41/M02/A7/F4/CgRRbWSrZVqAMX2eAAAD7q9PD68340.png'
           break
       }
       return imgUrl
@@ -238,8 +238,13 @@ export default {
       height: 60rpx;
       color: #333333;
       display: flex;
+      // #ifdef MP-WEIXIN
       align-items: flex-end;
+      // #endif
       margin-top: 16rpx;
+      // #ifdef MP-ALIPAY
+      align-items: center;
+      // #endif
       .count {
         font-family: PingFangSC-Medium, PingFang SC;
         font-size: 52rpx;
