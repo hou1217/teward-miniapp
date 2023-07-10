@@ -263,6 +263,7 @@
 </template>
 
 <script>
+const querystring = require('querystring')
 import funcItemGroup from '../components/funcItemGroup/index'
 import vanPopup from '../../components/popup/index'
 import excusive from '../../components/excusive/excusive'
@@ -301,7 +302,7 @@ import {
   guideSaveMiniApi,
   queryNoticeUnreadApi
 } from '@/utils/service'
-import { BleUtil } from '../../service/blePrinter'
+import { BleUtil } from '@/service/blePrinter'
 import { tryGoToNewBill } from '@/utils/newBill'
 
 const app = getApp()
@@ -1111,12 +1112,6 @@ export default {
         }
       }
     },
-    // onHideStopGuide() {
-    //   // uni.setStorageSync('hiddenStopGuideIndex', true);
-    //   // this.setData({
-    //   //   guideVisible: false
-    //   // });
-    // },
     async openKefu() {
       app.globalData.zcatTrack('客服-点击客服-打开客服窗口')
       let servicePath = uni.getStorageSync('servicePath')
@@ -1167,18 +1162,29 @@ export default {
       }
 
       // 初始化页面，尝试唤起年度账单
-      console.log('options:', options)
+      // console.log('options:', options)
       tryGoToNewBill()
       this.judgeActivityValidity()
       getApp().globalData.isScan = false
-      console.log('options.q:', options.q)
-      console.log('app.globalData.query.q:', app.globalData.query.q)
+      // console.log('options.q:', options.q)
+      // console.log('app.globalData.query.q:', app.globalData.query.q)
       if (options.q || app.globalData.query.q) {
-        // 普通二维码
-        const staffCode = getQueryVariable(decodeURIComponent(options.q || app.globalData.query.q), 'staffCode')
-        console.log('staffCode:', staffCode)
-        if (staffCode) {
-          this.jumpByStaffCode(staffCode)
+        const url = options.q || app.globalData.query.q
+        // 解析普通二维码  const staffCode = getQueryVariable(url, 'staffCode')
+        const queryStr = decodeURIComponent(url).split('?')[1]
+        if (!queryStr) {
+          return
+        }
+        const queryObj = querystring.decode(queryStr)
+        console.log('----扫码obj:', queryObj)
+        if (queryObj && queryObj.staffCode) {
+          this.jumpByStaffCode(queryObj.staffCode)
+        } else if (queryObj && queryObj.serviceWorker) {
+          // 扫码跳智能售后
+          this.onAdvanceItemTap({
+            mustLogin: true,
+            eventId: 'service_worker'
+          })
         }
       } else if (options.staffCode || app.globalData.query.staffCode) {
         // 中通助手跳转
@@ -1206,6 +1212,12 @@ export default {
         // uni.navigateTo({
         //     url: '/pages/orderWay/index?billCode=' + options.billCode + '&token=' + getToken()
         // });
+      } else if( options.serviceWorker || app.globalData.query.serviceWorker ){
+        // 点击外链接跳智能售后
+        this.onAdvanceItemTap({
+          mustLogin: true,
+          eventId: 'service_worker'
+        })
       }
     },
     // /**
@@ -1464,16 +1476,6 @@ export default {
           })
           return
         }
-
-        // if (res.result.order) {
-        //   uni.navigateTo({
-        //     url: `/pagesPackage/wechatSalesmen/pages/orderSuccess/orderSuccess?from=invite&orderLines=${encodeURIComponent(
-        //       JSON.stringify(res.result.orderLines)
-        //     )}&order=${encodeURIComponent(JSON.stringify(res.result.order))}&shevles=${encodeURIComponent(JSON.stringify(res.result.shevles))}`
-        //   });
-        //   return;
-        // }
-
         app.globalData.putPreloadData('share', Promise.resolve(res))
         app.globalData.query = {}
         uni.navigateTo({
