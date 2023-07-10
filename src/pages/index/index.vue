@@ -263,7 +263,6 @@
 </template>
 
 <script>
-const querystring = require('querystring')
 import funcItemGroup from '../components/funcItemGroup/index'
 import vanPopup from '../../components/popup/index'
 import excusive from '../../components/excusive/excusive'
@@ -304,6 +303,8 @@ import {
 } from '@/utils/service'
 import { BleUtil } from '@/service/blePrinter'
 import { tryGoToNewBill } from '@/utils/newBill'
+
+const querystring = require('querystring')
 
 const app = getApp()
 const bleUtil = new BleUtil()
@@ -1212,7 +1213,7 @@ export default {
         // uni.navigateTo({
         //     url: '/pages/orderWay/index?billCode=' + options.billCode + '&token=' + getToken()
         // });
-      } else if( options.serviceWorker || app.globalData.query.serviceWorker ){
+      } else if (options.serviceWorker || app.globalData.query.serviceWorker) {
         // 点击外链接跳智能售后
         this.onAdvanceItemTap({
           mustLogin: true,
