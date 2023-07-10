@@ -341,6 +341,29 @@
           "navigationBarTextStyle": "black"
         }
       },
+      {
+        "path": "center/page/printerManagement/printerManagement",
+        "style": {
+          "navigationBarTitleText": "打印机管理",
+          "navigationBarBackgroundColor": "#fff",
+          "navigationBarTextStyle": "black",
+          "enablePullDownRefresh": false
+        }
+      },
+      {
+        "path": "center/page/cloud/cloudPrinterInstructions",
+        "style": {
+          "navigationBarTitleText": "中通快递管家说明",
+          "enablePullDownRefresh": false
+        }
+      },
+      {
+        "path": "center/page/addPrinter/addPrinter",
+        "style": {
+          "navigationBarTitleText": "添加蓝牙打印机",
+          "enablePullDownRefresh": false
+        }
+      },
 		  {
 		    "path": "center/page/changeMobile/changeMobile",
 		    "style": {
@@ -783,29 +806,6 @@
             "navigationBarTitleText": "添加电商店铺",
             "navigationBarBackgroundColor": "#FFF",
             "navigationBarTextStyle": "black"
-          }
-        },
-        {
-          "path": "center/page/printerManagement/printerManagement",
-          "style": {
-            "navigationBarTitleText": "打印机管理",
-            "navigationBarBackgroundColor": "#fff",
-            "navigationBarTextStyle": "black",
-            "enablePullDownRefresh": false
-          }
-        },
-        {
-          "path": "center/page/cloud/cloudPrinterInstructions",
-          "style": {
-            "navigationBarTitleText": "中通快递管家说明",
-            "enablePullDownRefresh": false
-          }
-        },
-        {
-          "path": "center/page/addPrinter/addPrinter",
-          "style": {
-            "navigationBarTitleText": "添加蓝牙打印机",
-            "enablePullDownRefresh": false
           }
         },
         {

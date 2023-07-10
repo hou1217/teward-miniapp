@@ -384,7 +384,8 @@ export default {
   },
   computed: {
     excusiveList() {
-      if (ENV === 'pro' && this.openServiceFlag === 'true') {
+      // ENV === 'pro' && 
+      if (this.openServiceFlag === 'true') {
         return [
           menu.tuihui,
           menu.changeAddress,
