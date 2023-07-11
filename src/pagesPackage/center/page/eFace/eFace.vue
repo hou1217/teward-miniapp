@@ -448,7 +448,6 @@
         </button>
       </view>
     </van-popup>
-    <view @click="openKefu">8988989</view>
   </view>
 </template>
 
