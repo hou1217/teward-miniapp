@@ -48,8 +48,8 @@
 </template>
 
 <script>
-import { addOrUpdateReceiverAddess } from '../../utils/service';
-import { isBlank, isMobileOrTel, validateAddress } from '../../utils/util';
+import { addOrUpdateReceiverAddess } from '@/utils/service';
+import { isBlank, isMobileOrTel, validateAddress } from '@/utils/util';
 const app = getApp();
 export default {
     data() {

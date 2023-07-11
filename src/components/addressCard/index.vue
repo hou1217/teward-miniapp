@@ -190,8 +190,8 @@
 <script>
 import iIcon from '@/components/icon/index';
 import iPopup from '@/components/popup/index';
-import { isBlank } from '../../utils/util';
-import { getFavoriteGood } from '../../utils/service';
+import { isBlank } from '@/utils/util';
+import { getFavoriteGood } from '@/utils/service';
 export default {
     components: {
         iIcon,

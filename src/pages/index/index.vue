@@ -267,7 +267,7 @@
 
 <script>
 import funcItemGroup from '../components/funcItemGroup/index'
-import vanPopup from '../../components/popup/index'
+import vanPopup from '@/components/popup/index'
 import excusive from '../../components/excusive/excusive'
 import bannerList from './components/bannerList/bannerList'
 import ztoCustomTop from '../../components/zto-custom-top/zto-custom-top'
@@ -1210,9 +1210,6 @@ export default {
         uni.navigateTo({
           url: `/pages/queryOrderNum/queryOrderNum?billCode=${options.billCode}`
         })
-        // uni.navigateTo({
-        //     url: '/pages/orderWay/index?billCode=' + options.billCode + '&token=' + getToken()
-        // });
       } else if (options.serviceWorker || app.globalData.query.serviceWorker) {
         const channel = options.channel ? options.channel : app.globalData.query.channel
         // 点击外链接跳智能售后
@@ -1545,16 +1542,7 @@ export default {
         }
       })
         .then(res => {
-          // this.swiper = res.result
-          this.swiper = [
-            {
-              adInfo: [
-                {
-                  imageUrl: 'https://fscdn.zto.com/fs41/M03/A8/BA/CgRRbWSrwduAekRCAAAYMAGQnlM182.png'
-                }
-              ]
-            }
-          ]
+          this.swiper = res.result
 
           if (res.result && res.result.length > 0) {
             const item = res.result[0]

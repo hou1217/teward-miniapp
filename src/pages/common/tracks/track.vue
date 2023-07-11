@@ -39,9 +39,8 @@
 </template>
 
 <script>
-import { orderBillCodeTrack } from '../../../utils/service.js';
-import regeneratorRuntime from '../../../libs/regenerator';
-import { showToast } from '../../../utils/util.js';
+import { orderBillCodeTrack } from '@/utils/service.js';
+import { showToast } from '@/utils/util.js';
 export default {
     data() {
         return {

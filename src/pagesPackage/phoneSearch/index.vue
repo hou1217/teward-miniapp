@@ -268,7 +268,7 @@
 </template>
 
 <script>
-import vanPopup from '../../components/popup/index'
+import vanPopup from '@/components/popup/index'
 import timePicker from '../../components/time-picker/index'
 import { queryOrderNumMixin } from '@/pagesPackage/mixins/queryOrderNumMixin'
 import { getBills, login, wxGetUserInfo, wxLogin, miniappLogin } from '../../utils/service'

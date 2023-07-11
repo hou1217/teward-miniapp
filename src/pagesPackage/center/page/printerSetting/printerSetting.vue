@@ -59,12 +59,10 @@
 </template>
 
 <script>
-import vanPopup from '../../../../components/popup/index';
-// pages/printer-setting/printer-setting.js
-import { queryDeviceDeploy, deleteDeviceDeploy, updateDeviceLabel, queryMiniTemplates, cloudPrintScan } from '../../../../utils/service.js';
-import { isBlank } from '../../../../utils/util.js';
-import { BleUtil } from '../../../../service/blePrinter';
-import regeneratorRuntime from '../../../../libs/regenerator';
+import vanPopup from '@/components/popup/index';
+import {  deleteDeviceDeploy, updateDeviceLabel, queryMiniTemplates } from '@/utils/service.js';
+import { isBlank } from '@/utils/util.js';
+import { BleUtil } from '@/service/blePrinter';
 const bleUtil = new BleUtil();
 const app = getApp();
 export default {

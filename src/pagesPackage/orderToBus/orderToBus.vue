@@ -142,7 +142,7 @@
 </template>
 
 <script>
-import vanPopup from '../../components/popup/index';
+import vanPopup from '@/components/popup/index';
 import iPopup from '@/components/popup/index';
 import { addSendingCodeOrder, getSendingCodeInfo, wxGetUserInfo, login, miniappLogin, wxLogin} from '../../utils/service';
 const app = getApp();
@@ -573,7 +573,7 @@ export default {
 				return
 			}
 		    uni.navigateTo({
-		        url: '/pages/addressAnalysis/addressAnalysis'
+		        url: '/my/addressAnalysis/addressAnalysis'
 		    });
 		},
 

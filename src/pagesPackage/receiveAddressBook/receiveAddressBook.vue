@@ -147,7 +147,7 @@ import emptyAddress from '../../components/emptyAddressBook/emptyAddressBook'
 import searchBar from '../../components/search/search'
 import iAddress from '../../components/address/address'
 import iIcon from '../../components/icon/index'
-import vanPopup from '../../components/popup/index'
+import vanPopup from '@/components/popup/index'
 import {
   deleteAddressList,
   pageAddress,

@@ -91,7 +91,7 @@
 <script>
 import iIcon from '@/components/icon/index'
 import { isBlank, isMobile } from '@/utils/util'
-import { sendvericode, generateGraphicVerificationCode, pcHost } from '@/utils/service'
+import { sendvericode, generateGraphicVerificationCode } from '@/utils/service'
 
 const app = getApp()
 export default {

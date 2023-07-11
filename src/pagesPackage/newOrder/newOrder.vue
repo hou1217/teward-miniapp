@@ -616,7 +616,7 @@
 import iPopup from '@/components/popup/index'
 import iIcon from '@/components/icon/index'
 import iAddressCard from '@/components/addressCard/index'
-import vanPopup from '../../components/popup/index'
+import vanPopup from '@/components/popup/index'
 import printerList from '../../pages/components/printerList/printerList'
 import {
   addOrderMiniNew,
@@ -624,7 +624,6 @@ import {
   selectOrderInfoV2,
   parseAddress,
   setUserHobby,
-  getUserHobby,
   zztOrderNumberBat,
   printOrders,
   doPrint,
@@ -637,19 +636,15 @@ import {
   getCustomerUserInfo,
   getEorderSetting,
   cloudPrintScan,
-  queryShareAccount,
   getUserElectrialInfoMini
-} from '../../utils/service'
-import regeneratorRuntime from '../../libs/regenerator'
-import { isBlank, isMobile, isMobileOrTel, validateAddress, parseAddAddress, changeTel } from '../../utils/util'
-import { BleUtil } from '../../service/blePrinter.js'
-import { userSettingTemplage } from '../../utils/data_manager'
-import { arrayBufferToBase64 } from '../../polyfill/base64Binary'
+} from '@/utils/service'
+import { isBlank, isMobile, isMobileOrTel, validateAddress, parseAddAddress, changeTel } from '@/utils/util'
+import { BleUtil } from '@/service/blePrinter.js'
 
 const app = getApp()
 const helpUrl =
   'https://mp.weixin.qq.com/s?__biz=MzI4NTkzODEzMQ==&mid=2247485002&idx=1&sn=2bd10ed6bdda6f28a490b09bfa374281&chksm=ebe5def6dc9257e0f626008c2df7050e6f1c98b0659b63daeb7d3e679d76d8cfecc83a8ed7d5&token=1185554619&lang=zh_CN#rd'
-const utils = require('../../utils/util')
+const utils = require('@/utils/util')
 
 const bleUtil = new BleUtil()
 export default {
@@ -1990,7 +1985,7 @@ export default {
                 if (res.confirm) {
                   // 跳转到“实名认证”页面
                   uni.navigateTo({
-                    url: `/pages/realName/realName?from=newOrder&realList=${JSON.stringify(
+                    url: `/my/realName/realName?from=newOrder&realList=${JSON.stringify(
                       encodeURIComponent(realName)
                     )}`
                   })
@@ -2293,7 +2288,7 @@ export default {
 
                   if (res.confirm) {
                     uni.navigateTo({
-                      url: `/pages/orderRecord/index?orderIds=${JSON.stringify(orderIds)}`
+                      url: `/my/orderRecord/index?orderIds=${JSON.stringify(orderIds)}`
                     })
                   } else if (res.cancel) {
                     uni.switchTab({
@@ -2306,7 +2301,7 @@ export default {
           } else {
             uni.hideLoading()
             uni.navigateTo({
-              url: `/pages/orderRecord/index?orderIds=${JSON.stringify(orderIds)}`
+              url: `/my/orderRecord/index?orderIds=${JSON.stringify(orderIds)}`
             })
           } // 判断打印机长连接设置是否开启，如果未开启状态 打印完成断开蓝牙连接
 
@@ -3204,7 +3199,7 @@ export default {
      */
     toAddressAnalysis() {
       uni.navigateTo({
-        url: '/pages/addressAnalysis/addressAnalysis'
+        url: '/my/addressAnalysis/addressAnalysis'
       })
     },
 

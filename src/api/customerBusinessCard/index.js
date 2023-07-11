@@ -3,7 +3,7 @@
  * @Author dongxu1006
  * Created on 2023/1/30 9:25
  */
-import { baseUrl, invokeAuthenticate } from '../../utils/service'
+import { baseUrl, invokeAuthenticate } from '@/utils/service'
 
 /**
  * 获取客户名片电子面单信息

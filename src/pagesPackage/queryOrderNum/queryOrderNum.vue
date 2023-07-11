@@ -80,7 +80,7 @@
 // pages/deployFunctions/queryOrderNum.js
 import { isNumber, isMobile } from '../../utils/util.js';
 import { getTraceInfo } from '../../utils/service.js';
-import vanPopup from '../../components/popup/index';
+import vanPopup from '@/components/popup/index';
 export default {
   components: {
     vanPopup

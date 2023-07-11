@@ -53,7 +53,7 @@
 </template>
 
 <script>
-import vanPopup from '../../components/popup/index';
+import vanPopup from '@/components/popup/index';
 import { queryMiniTemplatesNew, getCustomerUserInfo, wxGetUserInfo, miniappLogin, login, wxLogin } from '../../utils/service';
 const app = getApp();
 export default {

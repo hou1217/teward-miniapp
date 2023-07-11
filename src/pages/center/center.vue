@@ -160,7 +160,7 @@
 </template>
 <script module="f" lang="wxs" src="../../utils/filter.wxs"></script>
 <script>
-import vanPopup from '../../components/popup/index'
+import vanPopup from '@/components/popup/index'
 import {
   getCustomerUserInfo,
   wxGetUserInfo,
@@ -567,7 +567,7 @@ export default {
      */
     toRealName() {
       uni.navigateTo({
-        url: '../realName/realName'
+        url: '/my/realName/realName'
       })
     },
 

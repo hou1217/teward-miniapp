@@ -1,4 +1,3 @@
-import regeneratorRuntime from '../libs/regenerator';
 import { queryAnsicodeUrl, queryUnicodeUrl } from '../utils/service.js';
 
 const utils = require('@/utils/util.js');

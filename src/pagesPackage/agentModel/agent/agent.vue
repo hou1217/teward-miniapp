@@ -145,10 +145,9 @@
 
 <script>
 import canvasdrawer from '@/components/canvasdrawer/canvasdrawer';
-import vanPopup from '../../../components/popup/index';
+import vanPopup from '@/components/popup/index';
 // pages/agent/agent.js
 import { wxGetUserInfo, wxLogin, miniappLogin, login, base64src, getMyAgentList, querySupplierInfo, updateSupplierAgentRelationship } from '../../../utils/service';
-import regeneratorRuntime from '../../../libs/regenerator';
 const app = getApp();
 export default {
     components: {

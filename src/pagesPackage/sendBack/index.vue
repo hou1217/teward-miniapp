@@ -92,12 +92,11 @@
 
 <script>
 import orderBill from '@/pages/components/billCode/index'
-import searchTime from '../../pages/components/searchTime/searchTime'
-import empty from '../../pages/components/empty/empty'
+import searchTime from '@/components/searchTime/searchTime'
+import empty from '@/components/empty/empty'
 import backInfo from '../../pages/components/backInfo/index'
-import { checkBillCode, addInterceptors, queryInterceptors, cancelInterceptors } from '../../utils/service'
-import { yearMonthDay } from '../../utils/util'
-import regeneratorRuntime from '../../libs/regenerator'
+import { checkBillCode, addInterceptors, queryInterceptors, cancelInterceptors } from '@/utils/service'
+import { yearMonthDay } from '@/utils/util'
 
 export default {
   components: {
@@ -512,7 +511,6 @@ export default {
       uni.navigateTo({
         url: `/pagesPackage/orderWay/index?billCode=${item.billCode}&expressNo=ZTO&phone=${item.sendMobile ||
           item.recMobile}`
-        // url: '/pages/orderWay/index?billCode=' + code
       })
     },
 

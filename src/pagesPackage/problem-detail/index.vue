@@ -97,14 +97,13 @@
         </van-popup>
     </block>
 </template>
-<script module="filter" lang="wxs" src="../../utils/filter.wxs"></script>
+<script module="filter" lang="wxs" src="@/utils/filter.wxs"></script>
 <script>
-import printDetail from '../../pages/components/printDetail/printDetail';
-import vanPopup from '../../components/popup/index';
-import regeneratorRuntime from '../../libs/regenerator';
-import { selectOrderInfo, queryProblemByBillCode, deleteOrder, replyProblem } from '../../utils/service';
-import wxbarcode from '../../components/barcode/index';
-const utils = require('../../utils/util');
+import printDetail from '../components/printDetail/printDetail';
+import vanPopup from '@/components/popup/index';
+import { selectOrderInfo, queryProblemByBillCode, replyProblem } from '@/utils/service';
+import wxbarcode from '@/components/barcode/index';
+const utils = require('@/utils/util');
 export default {
     components: {
         printDetail,

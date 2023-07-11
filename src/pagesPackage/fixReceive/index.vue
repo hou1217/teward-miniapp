@@ -226,20 +226,15 @@
 </template>
 
 <script>
-import searchTime from '../../pages/components/searchTime/searchTime'
-import vanPopup from '../../components/popup/index'
-import region from '../../components/region/region'
+import searchTime from '@/components/searchTime/searchTime'
+import vanPopup from '@/components/popup/index'
+import region from '@/components/region/region'
 import orderBill from '../../pages/components/billCode/index'
-import iIcon from '../../components/icon/index'
+import iIcon from '@/components/icon/index'
 import fixReceiveBtn from '../components/fixReceiveBtn/fixReceiveBtn'
-// pages/fixReceive/index.js
-import regeneratorRuntime from '../../libs/regenerator'
-import { parseAddress, addInterceptors, checkBillCode, queryUpdateAddressRecord } from '../../utils/service'
-import { isBlank, isMobileOrTel, isMobile, formatDate } from '../../utils/util'
-
-const utils = require('../../utils/util')
-
-const app = getApp()
+import { parseAddress, addInterceptors, checkBillCode, queryUpdateAddressRecord } from '@/utils/service'
+import { isBlank, isMobileOrTel, isMobile, formatDate } from '@/utils/util'
+const utils = require('@/utils/util')
 export default {
   components: {
     searchTime,
