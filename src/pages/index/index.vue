@@ -697,7 +697,7 @@ export default {
     // 判断弹框是否符合弹出条件
     async judgeMask() {
       const res = await this.guideList()
-      if (res.status && res.result) {
+      if (res.status && res.result && res.result[Object.keys(res.result)[0]]) {
         this.openGuid(res.result)
       } else {
         this.closeTool()
@@ -1267,7 +1267,7 @@ export default {
     async jumpServiceWorker(channel) {
       app.globalData.zcatTrack('小程序-智能售后', channel)
       const res = await this.guideList()
-      if (res.status && res.result) {
+      if (res.status && res.result && res.result[Object.keys(res.result)[0]]) {
         this.openGuid(res.result)
       } else {
         this.closeTool()
