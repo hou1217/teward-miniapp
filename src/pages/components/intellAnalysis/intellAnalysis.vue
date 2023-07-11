@@ -47,9 +47,8 @@
 </template>
 
 <script>
-import { parseAddress } from '../../../utils/service';
-import regeneratorRuntime from '../../../libs/regenerator';
-import { showToast, showModal } from '../../../utils/util';
+import { parseAddress } from '@/utils/service';
+import { showToast, showModal } from '@/utils/util';
 const app = getApp();
 export default {
     data() {

@@ -23,7 +23,7 @@
 
 <script>
 // pages/agreement-price/index.js
-import { getPriceSetting } from '../../utils/service';
+import { getPriceSetting } from '@/utils/service';
 export default {
     data() {
         return {

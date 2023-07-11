@@ -63,7 +63,7 @@
 </template>
 
 <script>
-import vanPopup from '../../components/popup/index'
+import vanPopup from '@/components/popup/index'
 import agreementCourierBtn from '../components/agreementCourierBtn/agreementCourierBtn'
 import {
   queryProtocolInfoList,

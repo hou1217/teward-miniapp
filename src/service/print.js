@@ -1,9 +1,7 @@
 const utils = require('../utils/util');
 
-import { queryDeviceDeploy, getStaffInfoByCode, printOrders, doPrint, reprintOrder, getCustomerUserInfo, rePrintMiniAppOrder } from '../utils/service';
-import regeneratorRuntime from '../libs/regenerator';
+import { queryDeviceDeploy, getStaffInfoByCode, printOrders, doPrint, getCustomerUserInfo, rePrintMiniAppOrder } from '../utils/service';
 import { BleUtil } from '@/service/blePrinter.js';
-import { userSettingTemplage } from '../utils/data_manager';
 const app = getApp();
 export default {
     data() {
@@ -555,7 +553,7 @@ export default {
 
                                 if (res.confirm) {
                                     uni.navigateTo({
-                                        url: '/pages/realName/realName?from=newOrder&realList=' + JSON.stringify(realName)
+                                        url: '/my/realName/realName?from=newOrder&realList=' + JSON.stringify(realName)
                                     });
                                 } else if (res.cancel) {
                                     uni.switchTab({
@@ -845,7 +843,7 @@ export default {
 
                                     if (res.confirm) {
                                         uni.navigateTo({
-                                            url: '/pages/orderRecord/index?orderIds=' + JSON.stringify(orderIds)
+                                            url: '/my/orderRecord/index?orderIds=' + JSON.stringify(orderIds)
                                         });
                                     } else if (res.cancel) {
                                         uni.switchTab({
@@ -863,7 +861,7 @@ export default {
 
                         uni.hideLoading();
                         uni.navigateTo({
-                            url: '/pages/orderRecord/index?orderIds=' + JSON.stringify(orderIds)
+                            url: '/my/orderRecord/index?orderIds=' + JSON.stringify(orderIds)
                         });
                     } //判断打印机长连接设置是否开启，如果未开启状态 打印完成断开蓝牙连接
 

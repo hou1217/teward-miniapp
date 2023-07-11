@@ -224,8 +224,7 @@
 import lotteryAlert from '../../startLottery/components/lotteryAlert/lotteryAlert'
 import receiverInfoFromPopup from '../../../pages/index/components/ReceiverInfoFormPopup'
 import submitSuccessPopup from '../../../pages/index/components/SubmitSuccessPopup'
-import vanPopup from '../../../components/popup/index'
-import { reject } from '../../../libs/promise'
+import vanPopup from '@/components/popup/index'
 import { debounce } from '@/utils/util'
 import {
   wxGetUserInfo,

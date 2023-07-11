@@ -1,6 +1,5 @@
 <script>
-import { loadUnicodeChr, loadAnsicodeChr, loadRegionData, loadSystemInfo } from 'utils/service'
-import { dto } from 'utils/userDto'
+import { loadUnicodeChr, loadAnsicodeChr, loadRegionData, loadSystemInfo } from './utils/service'
 import store from './store/store.js'
 import { formatName } from './utils/menu'
 

@@ -186,7 +186,7 @@
 </template>
 
 <script>
-import vanPopup from '../../components/popup/index'
+import vanPopup from '@/components/popup/index'
 import region from '../../components/region/region'
 import { list } from '../../service/data.js'
 import { canArriveMini } from '../../utils/service'

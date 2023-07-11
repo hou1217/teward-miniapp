@@ -74,10 +74,8 @@
 </template>
 
 <script>
-import regeneratorRuntime from '../../../libs/regenerator';
-import { getShopsData } from '../../../service/interface';
-import { yearMonthDay } from '../../../utils/util';
-const app = getApp();
+import { getShopsData } from '@/service/interface';
+import { yearMonthDay } from '@/utils/util';
 export default {
     data() {
         return {

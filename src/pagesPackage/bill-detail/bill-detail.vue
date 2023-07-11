@@ -36,12 +36,10 @@
 </template>
 
 <script>
-import printDetail from '../../pages/components/printDetail/printDetail';
-// pages/bill-detail/bill-detail.js
-import regeneratorRuntime from '../../libs/regenerator';
-import wxbarcode from '../../components/barcode/index';
-import { selectOrderInfoV2 } from '../../utils/service';
-const utils = require('../../utils/util');
+import printDetail from '../components/printDetail/printDetail';
+import wxbarcode from '@/components/barcode/index';
+import { selectOrderInfoV2 } from '@/utils/service';
+const utils = require('@/utils/util');
 export default {
     components: {
         printDetail

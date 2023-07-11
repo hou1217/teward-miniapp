@@ -89,20 +89,18 @@
 
 <script>
 import filter from '../../../../pages/components/filter/filter'
-import empty from '../../../../pages/components/empty/empty'
-import vanPopup from '../../../../components/popup/index'
+import empty from '@/components/empty/empty'
+import vanPopup from '@/components/popup/index'
 import {
   bbkQueryProductList,
-  bbkAddOrUpdateProduct,
   bbkDeleteProduct,
   wxGetUserInfo,
   miniappLogin,
   login,
   wxLogin
-} from '../../../../utils/service.js'
-import regeneratorRuntime from '../../../../libs/regenerator'
+} from '@/utils/service.js'
 
-const utils = require('../../../../utils/util.js')
+const utils = require('@/utils/util.js')
 
 const app = getApp()
 export default {

@@ -21,7 +21,7 @@
 </template>
 
 <script>
-	import vanPopup from '../../components/popup/index';
+	import vanPopup from '@/components/popup/index';
 	import iIcon from '@/components/icon/index';
 	export default {
 		components: {

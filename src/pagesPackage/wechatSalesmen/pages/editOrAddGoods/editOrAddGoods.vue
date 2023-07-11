@@ -49,12 +49,8 @@
 </template>
 
 <script>
-import { bbkAddOrUpdateProduct, uploadUrl } from '../../../../utils/service.js';
-import regeneratorRuntime from '../../../../libs/regenerator';
-
-const utils = require('../../../../utils/util.js');
-
-const app = getApp();
+import { bbkAddOrUpdateProduct, uploadUrl } from '@/utils/service.js';
+const utils = require('@/utils/util.js');
 export default {
     data() {
         return {

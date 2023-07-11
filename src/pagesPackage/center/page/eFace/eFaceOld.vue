@@ -110,10 +110,9 @@
 </template>
 
 <script>
-import { saveorUpdatelectronicInfo, queryElectronicSiteInfo, saveorUpdatelectronicInfoNew } from '../../../../utils/service.js';
-import regeneratorRuntime from '../../../../libs/regenerator';
-import { showToast } from '../../../../utils/util.js';
-import { list } from '../../../../service/data.js';
+import { queryElectronicSiteInfo, saveorUpdatelectronicInfoNew } from '@/utils/service.js';
+import { showToast } from '@/utils/util.js';
+import { list } from '@/service/data.js';
 const app = getApp();
 export default {
     data() {
