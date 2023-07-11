@@ -354,7 +354,7 @@ export default {
         payPrice = payPriceMobile
       }
       const flag = payPrice && payPrice.settlementMode === PAY_TYPE.OFFLINEMONTHLY
-      console.log('-----flag', flag)
+      // console.log('-----flag', flag)
       return flag
     }
   },
