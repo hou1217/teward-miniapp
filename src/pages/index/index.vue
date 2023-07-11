@@ -379,12 +379,12 @@ export default {
       commonTool: false, // 常用工具
       isSendCodeClick: false,
       guideObj: {},
-      openServiceFlag: 'false'
+      openServiceFlag: app.globalData.store.getters.grayMap && app.globalData.store.getters.grayMap.wetChatAfterSale
     }
   },
   computed: {
     excusiveList() {
-      if (ENV === 'pro' && this.openServiceFlag === 'true') {
+      if (app.globalData.store.getters.grayMap && app.globalData.store.getters.grayMap.wetChatAfterSale) {
         return [
           menu.tuihui,
           menu.changeAddress,
@@ -442,7 +442,7 @@ export default {
     this.wxUser = uni.getStorageSync('shareUserInfo')
     this.onShowClone3389()
     this.getProperties()
-    this.getOpenService()
+    // this.getOpenService()
   },
   onShareAppMessage() {
     const title = ''
