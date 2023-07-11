@@ -821,8 +821,15 @@ export default {
       })
     },
     // 立即充值
-    onPay() {
+    onPay: debounce(function() {
       app.globalData.zcatTrack('面单充值下单页', '提交按钮')
+      const flag = this.judgingConditions()
+      if (flag) {
+        // 判断条件成立
+        this.payTypePay()
+      }
+    }, 500),
+    judgingConditions() {
       const sheetChecked = this.getSheetChecked()
       if (!this.siteCheckedAccount.siteCode && this.sheetType === 'account') {
         uni.showToast({
@@ -830,7 +837,7 @@ export default {
           icon: 'none',
           mask: true
         })
-        return
+        return false
       }
       if (!this.realMobile && this.sheetType === 'mobile') {
         uni.showToast({
@@ -838,7 +845,7 @@ export default {
           icon: 'none',
           mask: true
         })
-        return
+        return false
       }
       if (!sheetChecked || !sheetChecked.eleNo) {
         uni.showToast({
@@ -846,23 +853,25 @@ export default {
           icon: 'none',
           mask: true
         })
-        return
+        return false
       }
+      // console.log('-----sheetAmount:',this.sheetAmount)
+      // console.log('-----qunantity:', this.sheetAmount && this.sheetAmount.qunantity)
       if (!this.sheetAmount || !this.sheetAmount.qunantity) {
         uni.showToast({
           title: '请输入充值数量',
           icon: 'none',
           mask: true
         })
-        return
+        return false
       }
-      if (this.payTyper === 2 && this.reduceMoney) {
+      if (!this.isSettlementMode && this.payTyper === 2 && this.reduceMoney) {
         uni.showToast({
           title: '钱包余额不足',
           icon: 'none',
           mask: true
         })
-        return
+        return false
       }
       if (!this.agreementChecked) {
         uni.showToast({
@@ -870,8 +879,11 @@ export default {
           icon: 'none',
           mask: true
         })
-        return
+        return false
       }
+      return true
+    },
+    payTypePay() {
       if (this.paySwitch) {
         this.paySwitch = false
         uni.showLoading()

@@ -221,8 +221,8 @@
           <image src="https://fscdn.zto.com/fs21/M03/A6/02/CgRRhGOupgSAYbWfAANJkGev690473.png"></image>
         </view>
         <view class="step-img-info">
-          <image src="https://fscdn.zto.com/fs21/M03/A5/63/CgRRhGOucumARcNLAACOH2AOjIg694.png"></image>
-          <view class="step-text">(1/3）分享功能已全面升级</view>
+          <image src="https://fscdn.zto.com/fs41/M06/17/AA/CgRReWSrvRiAdgIiAABV1GERKZ4364.png"></image>
+          <view class="step-text">(1/3）去寄件、查件，分享更便捷</view>
         </view>
         <view class="next-step" @tap="closeSend">下一步</view>
       </view>
@@ -232,11 +232,11 @@
         :style="[{ position: 'absolute', top: titleBarInfo.totalBarHeight + 608 + 'rpx', left: 20 + 'rpx' }]"
       >
         <view class="after-img">
-          <image src="https://fscdn.zto.com/fs21/M03/F2/01/CgRRhWO3veyAWdFbAAC04fcTuP0231.png"></image>
+          <image src="https://fscdn.zto.com/fs41/M04/A8/CF/CgRRbWSryAWAcXVCAABu_1FQTZ4013.png"></image>
         </view>
         <view class="after-img-info">
-          <image src="https://fscdn.zto.com/fs41/M0B/74/FE/CgRReWOucvGAABLvAACwEb8d7Rc683.png"></image>
-          <view class="after-text">(2/3）专属售后可以在这里使用</view>
+          <image src="https://fscdn.zto.com/fs41/M08/17/AB/CgRReWSrvW-AA9XaAABqaNIvQPE578.png"></image>
+          <view class="after-text">(2/3）专属售后模块，解决您的售后难题</view>
         </view>
         <view class="next-step" @tap="closeAfter">下一步</view>
       </view>
@@ -244,21 +244,24 @@
       <view
         v-if="commonTool"
         class="tool-box"
-        :style="[{ position: 'absolute', top: titleBarInfo.totalBarHeight + 700 + 'rpx', left: 20 + 'rpx' }]"
+        :style="[{ position: 'absolute', top: titleBarInfo.totalBarHeight + 790 + 'rpx', left: 20 + 'rpx' }]"
       >
         <view class="tool-img-info">
-          <image src="https://fscdn.zto.com/fs21/M02/A5/63/CgRRhGOucvmAEgBLAAC0ONDh1to726.png"></image>
-          <view class="tool-text">(3/3）常用工具可以在这里使用</view>
+          <image src="https://fscdn.zto.com/fs41/M09/A8/AD/CgRRbWSrvW-AWoCnAABNZ0VJsoA203.png"></image>
+          <view class="tool-text">
+            <view class="tool-text-one">（3/3）面单充值等常用工具</view>
+            <view class="tool-text-two">快去使用吧</view>
+          </view>
         </view>
         <view class="tool-img">
-          <image src="https://fscdn.zto.com/fs21/M03/A6/02/CgRRhGOupguAXyMaAAE3tGHuH9s057.png"></image>
+          <image src="https://fscdn.zto.com/fs41/M07/A8/A1/CgRRbWSruSqAPm8ZAABr5L9JaoQ535.png"></image>
         </view>
 
         <view class="next-step" @tap="closeGuidanceMask">我知道了</view>
       </view>
     </view>
     <!-- 公告弹框 -->
-    <notice-modal ref="noticeModal" :noticeMes="noticeMes" @hideModal="hideNoticeModal"></notice-modal>
+    <!-- <notice-modal ref="noticeModal" :noticeMes="noticeMes" @hideModal="hideNoticeModal"></notice-modal> -->
   </view>
 </template>
 
@@ -271,19 +274,16 @@ import ztoCustomTop from '../../components/zto-custom-top/zto-custom-top'
 import ztoAdvertising from '../../components/zto-advertising/zto-advertising'
 import ztoDoubble from '../../components/zto-doubble/zto-doubble'
 import ztoElectBind from '../../components/zto-elect-bind/zto-elect-bind'
-import noticeModal from './components/noticeModal/noticeModal'
+// import noticeModal from './components/noticeModal/noticeModal'
 import officialAccount from '../../components/official-accounts/official-accounts'
 import { getClientTitleBarInfo } from '@/config/defaultSkin'
 import { commonMixin } from '@/utils/mixins/commonMixin'
 import { isNumber, getQueryVariable } from '../../utils/util'
 import { normal, menu, quickList } from './common/common'
 import {
-  ENV,
   wxGetUserInfo,
   miniappLogin,
   wxLogin,
-  queryNotice,
-  recordNotice,
   queryProtocolInfo,
   getStaffInfoByCode,
   getCustomerUserInfo,
@@ -318,8 +318,8 @@ export default {
     vanPopup,
     officialAccount,
     excusive,
-    bannerList,
-    noticeModal
+    bannerList
+    // noticeModal
   },
   mixins: [commonMixin],
   data() {
@@ -381,7 +381,8 @@ export default {
       commonTool: false, // 常用工具
       isSendCodeClick: false,
       guideObj: {},
-      openServiceFlag: 'false'
+      openServiceFlag: 'false',
+      isFirstYearActivity: true
     }
   },
   computed: {
@@ -486,22 +487,26 @@ export default {
       this.stepSend = false
       this.afterSale = false
       this.commonTool = false
-      this.onHideGuide()
+      this.guidanceMask = false
       // 新手引导执行完 获取公告消息
-      this.getNotice()
+      // const res = this.getNotice()
+      // if (res.status && res.list && res.list.length > 0) {
+      //   this.noticeMes = res.list
+      //   this.$refs.noticeModal.open()
+      // }
     },
-    hideNoticeModal() {
-      this.$refs.noticeModal.hide()
-      this.onCloseNoticeMessage()
-    },
-    // 关闭公告信息
-    onCloseNoticeMessage() {
-      recordNotice({
-        noticeId: this.noticeMes && this.noticeMes.length ? this.noticeMes[0].id : ''
-      })
-        .then(res => {})
-        .catch(err => {})
-    },
+    // hideNoticeModal() {
+    //   this.$refs.noticeModal.hide()
+    //   this.onCloseNoticeMessage()
+    // },
+    // // 关闭公告信息
+    // onCloseNoticeMessage() {
+    //   recordNotice({
+    //     noticeId: this.noticeMes && this.noticeMes.length ? this.noticeMes[0].id : ''
+    //   })
+    //     .then(res => {})
+    //     .catch(err => {})
+    // },
     closeGuidanceMask() {
       this.closeTool()
       guideSaveMiniApi({ guideType: Object.keys(this.guideObj)[0] || 'aftersale' })
@@ -609,6 +614,7 @@ export default {
     },
     judgeActivityValidity() {
       if (getApp().globalData.store.getters.mobile) {
+        this.isFirstYearActivity = false
         judgeActivityValidityApi({
           channel: this.shareFrom || 'WX'
         })
@@ -689,39 +695,35 @@ export default {
       this.queryBanners()
     },
     // 判断弹框是否符合弹出条件
-    judgeMask() {
-      // 已登录
-      guideListMiniApi({})
-        .then(res => {
-          if (res.status) {
-            const result = res.result ? res.result : {}
-            if (result.aftersale) {
-              this.guideObj = result
-              this.$nextTick(() => {
-                this.guidanceMask = true
-                this.stepSend = true // 寄件引导
-                this.afterSale = false // 售后引导
-                this.commonTool = false // 常用工具
-              })
-              return
-            }
-          }
-          this.closeTool()
-        })
-        .catch(err => {
-          this.closeTool()
-        })
+    async judgeMask() {
+      const res = await this.guideList()
+      if (res.status && res.result) {
+        this.openGuid(res.result)
+      } else {
+        this.closeTool()
+      }
     },
-    /**
-     * 隐藏新功能指导弹层
-     */
-    onHideGuide() {
-      uni.setStorageSync('hiddenGuideIndex', true)
-      this.setData({
-        guidanceMask: false
+    guideList() {
+      return new Promise((resolve, reject) => {
+        // 已登录
+        guideListMiniApi({})
+          .then(res => {
+            resolve(res)
+          })
+          .catch(err => {
+            resolve(false)
+          })
       })
     },
-
+    openGuid(result) {
+      this.guideObj = result
+      this.$nextTick(() => {
+        this.guidanceMask = true
+        this.stepSend = true // 寄件引导
+        this.afterSale = false // 售后引导
+        this.commonTool = false // 常用工具
+      })
+    },
     /**
      * 生命周期函数--监听页面显示
      */
@@ -742,7 +744,9 @@ export default {
       })
       // 获取banner图
       this.queryBanners()
-      this.judgeActivityValidity()
+      if (this.isFirstYearActivity) {
+        this.judgeActivityValidity()
+      }
       app.globalData.tabbarIndex = 0
     },
 
@@ -1103,7 +1107,7 @@ export default {
      * @param {int} index 功能按钮所在顺序
      */
     async onOtherFuncItemTap(e) {
-      const { mustLogin, url, eventId } = e
+      const { mustLogin, url } = e
       if (mustLogin) {
         const res = await this.queryHandleUserAuth()
         if (res) {
@@ -1181,11 +1185,7 @@ export default {
         if (queryObj && queryObj.staffCode) {
           this.jumpByStaffCode(queryObj.staffCode)
         } else if (queryObj && queryObj.serviceWorker) {
-          // 扫码跳智能售后
-          this.onAdvanceItemTap({
-            mustLogin: true,
-            eventId: 'service_worker'
-          })
+          this.jumpServiceWorker(queryObj.channel)
         }
       } else if (options.staffCode || app.globalData.query.staffCode) {
         // 中通助手跳转
@@ -1214,11 +1214,9 @@ export default {
         //     url: '/pages/orderWay/index?billCode=' + options.billCode + '&token=' + getToken()
         // });
       } else if (options.serviceWorker || app.globalData.query.serviceWorker) {
+        const channel = options.channel ? options.channel : app.globalData.query.channel
         // 点击外链接跳智能售后
-        this.onAdvanceItemTap({
-          mustLogin: true,
-          eventId: 'service_worker'
-        })
+        this.jumpServiceWorker(channel)
       }
     },
     // /**
@@ -1269,7 +1267,20 @@ export default {
 
       return true
     },
-
+    async jumpServiceWorker(channel) {
+      app.globalData.zcatTrack('小程序-智能售后', channel)
+      const res = await this.guideList()
+      if (res.status && res.result) {
+        this.openGuid(res.result)
+      } else {
+        this.closeTool()
+        // 扫码跳智能售后
+        this.onAdvanceItemTap({
+          mustLogin: true,
+          eventId: 'service_worker'
+        })
+      }
+    },
     jumpByStaffCode(staffCode) {
       queryProtocolInfo({
         staffCode
@@ -1486,20 +1497,19 @@ export default {
     },
     // 获取公告信息
     getNotice() {
-      queryNoticeUnreadApi({
-        isValid: 1,
-        isEffective: 1,
-        type: 2
+      return new Promise((resolve, reject) => {
+        queryNoticeUnreadApi({
+          isValid: 1,
+          isEffective: 1,
+          type: 2
+        })
+          .then(res => {
+            resolve(res)
+          })
+          .catch(err => {
+            resolve(false)
+          })
       })
-        .then(res => {
-          if (res.status && res.list && res.list.length > 0) {
-            this.noticeMes = res.list
-            this.$refs.noticeModal.open()
-          }
-        })
-        .catch(err => {
-          console.error(err)
-        })
     },
 
     getMobile() {
@@ -1535,9 +1545,16 @@ export default {
         }
       })
         .then(res => {
-          this.setData({
-            swiper: res.result
-          })
+          // this.swiper = res.result
+          this.swiper = [
+            {
+              adInfo: [
+                {
+                  imageUrl: 'https://fscdn.zto.com/fs41/M03/A8/BA/CgRRbWSrwduAekRCAAAYMAGQnlM182.png'
+                }
+              ]
+            }
+          ]
 
           if (res.result && res.result.length > 0) {
             const item = res.result[0]

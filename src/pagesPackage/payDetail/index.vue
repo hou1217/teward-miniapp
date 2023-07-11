@@ -271,7 +271,7 @@ export default {
 <style lang="scss" scoped>
 .container {
   background: #fff;
-  width: 100vw;
+  width: 750rpx;
   height: 100vh;
   .send-main-container {
     width: 750rpx;

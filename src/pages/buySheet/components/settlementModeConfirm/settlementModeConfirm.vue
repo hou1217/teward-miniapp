@@ -15,7 +15,7 @@
           <view class="tips2">具体费用请您与网点线下结算！</view>
           <view class="count">
             <view class="count-left">充值数量</view>
-            <view class="count-right">{{ numChecked ? numChecked : '-' }} 单</view>
+            <view class="count-right">{{ numChecked ? numChecked : '-' }} <span>单</span></view>
           </view>
         </view>
         <view class="content-space"></view>
@@ -101,7 +101,7 @@ export default {
         font-style: italic;
         font-weight: bold;
         font-family: Arial;
-        font-weight: 400;
+        font-weight: 600;
         font-size: 48rpx;
         color: #f5242d;
       }
@@ -133,6 +133,12 @@ export default {
       .count-right {
         color: #333333;
         font-size: 36rpx;
+        font-weight: 500;
+        span {
+          font-weight: 400;
+          font-size: 28rpx;
+          margin-left: 16rpx;
+        }
       }
     }
   }
