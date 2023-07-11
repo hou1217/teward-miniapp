@@ -4,7 +4,7 @@
       <view
         class="payable-right"
         :class="{ active: obj && obj.status === 1 }"
-        :style="{ background: obj.bgColor, color: obj.color }"
+        :style="{ background: obj.bgColor, color: obj.statusColor }"
         >{{ obj.statusStr }}</view
       >
       <!-- totalFee -->
@@ -15,13 +15,14 @@
         <view class="payStatus">
           <view class="count">{{ obj.quantity ? obj.quantity : '-' }}</view
           ><view class="yuan">单</view>
-          <image
-            class="payStatus-img"
-            :class="isUnfold ? 'payStatus-img-active' : ''"
-            src="https://fscdn.zto.com/fs41/M09/9F/1E/CgRRbWSmGFyAILhVAAAEFNATysM110.png"
-            mode="aspectFit"
-            @tap.stop="unfold"
-          />
+          <view class="payStatus-arrow" @tap.stop="unfold">
+            <image
+              class="payStatus-img"
+              :class="isUnfold ? 'payStatus-img-active' : ''"
+              src="https://fscdn.zto.com/fs41/M09/9F/1E/CgRRbWSmGFyAILhVAAAEFNATysM110.png"
+              mode="aspectFit"
+            />
+          </view>
         </view>
         <view v-if="isUnfold" class="fold">
           <view class="fold-top">
@@ -46,7 +47,7 @@
           <image
             v-if="obj.electronicAccount"
             class="copy-info"
-            src="https://fscdn.zto.com/fs21/M02/19/E5/CgRRhGOOkdqAFIbPAAADrI_xIj0842.png"
+            src="https://fscdn.zto.com/fs41/M09/AA/3D/CgRRbWSst_-AFwlnAAACW5cAmMs403.png"
           ></image>
         </view>
       </view>
@@ -83,7 +84,7 @@
           <image
             v-if="obj.orderNo"
             class="copy-info"
-            src="https://fscdn.zto.com/fs21/M02/19/E5/CgRRhGOOkdqAFIbPAAADrI_xIj0842.png"
+            src="https://fscdn.zto.com/fs41/M09/AA/3D/CgRRbWSst_-AFwlnAAACW5cAmMs403.png"
           ></image>
         </view>
       </view>
@@ -155,7 +156,7 @@ export default {
           break
         case 13:
           // 线下月结
-          imgUrl = 'https://fscdn.zto.com/fs41/M02/16/F2/CgRReWSrZVqAQ0PCAAAEmLjWOuA874.png'
+          imgUrl = 'https://fscdn.zto.com/fs8/M04/3C/4A/CgRUnWSj9vuAJgymAAAEUYfqVIk746.png'
           break
         default:
           imgUrl = 'https://fscdn.zto.com/fs41/M02/A7/F4/CgRRbWSrZVqAMX2eAAAD7q9PD68340.png'
@@ -175,17 +176,17 @@ export default {
   background: #fff;
   // width: 355px;
   margin: 0 auto;
-  border-radius: 12px;
+  // border-radius: 12px;
   box-sizing: border-box;
-  padding: 15px;
+  padding: 32rpx;
   display: flex;
   flex-direction: column;
   position: relative;
-  &.jiance {
-    height: 218px;
-    box-sizing: border-box;
-    justify-content: center;
-  }
+  // &.jiance {
+  //   height: 218px;
+  //   box-sizing: border-box;
+  //   justify-content: center;
+  // }
 
   .payable-right {
     position: absolute;
@@ -221,14 +222,15 @@ export default {
     }
 
     .payable {
-      height: 40rpx;
-      line-height: 40rpx;
+      height: 34rpx;
+      line-height: 34rpx;
       display: flex;
       align-items: center;
       justify-content: space-between;
       font-size: 28rpx;
       font-family: PingFangSC-Regular, PingFang SC;
       font-weight: 400;
+      margin-top: 8rpx;
       .payable-left {
         color: #999;
         font-size: 26rpx;
@@ -256,10 +258,16 @@ export default {
         margin-left: 16rpx;
         font-weight: 400;
       }
+      .payStatus-arrow {
+        width: 92rpx;
+        height: 50rpx;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+      }
       .payStatus-img {
         width: 36rpx;
         height: 36rpx;
-        margin-left: 28rpx;
         transition: transform 0.5s ease;
       }
       .payStatus-img-active {
@@ -275,6 +283,7 @@ export default {
       padding: 20rpx 24rpx;
       box-sizing: border-box;
       margin-top: 24rpx;
+      border-radius: 8rpx;
       .fold-top {
         display: flex;
         flex-direction: row;
@@ -291,6 +300,12 @@ export default {
         align-items: center;
         margin-top: 20rpx;
         color: #333;
+        font-weight: 400;
+        .price {
+          span {
+            font-weight: 600;
+          }
+        }
       }
     }
     .space {
@@ -310,38 +325,39 @@ export default {
     }
   }
   .item {
-    font-size: 14px;
+    font-size: 28rpx;
     font-family: PingFangSC-Regular, PingFang SC;
     font-weight: 400;
     color: #606266;
     line-height: 20px;
-    margin-top: 15px;
+    margin-top: 15rpx;
     display: flex;
     flex-direction: row;
     align-items: center;
     .item-name {
       // width: 65px;
       margin-right: 10rpx;
-      height: 20px;
+      height: 36rpx;
     }
     .item-txt {
       flex: 1;
-      height: 20px;
+      height: 36rpx;
       display: flex;
       align-items: center;
     }
     .copy-info {
-      width: 20rpx;
-      height: 20rpx;
+      width: 28rpx;
+      height: 28rpx;
       margin-left: 12rpx;
     }
   }
   .logo {
     width: 32rpx;
     height: 32rpx;
+    margin-right: 10rpx;
   }
   .itemTop {
-    margin-top: 10px;
+    margin-top: 28rpx;
   }
 }
 </style>

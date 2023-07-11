@@ -387,7 +387,9 @@ filter: gray;
   .step-box{
     z-index: 100;
     .step-img{
-      left: 50rpx;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
       image{
         width:531rpx;
         height:186rpx;
@@ -397,8 +399,8 @@ filter: gray;
       position:relative;
       padding-left: 60rpx;
       image{
-        width:447rpx;
-        height:107rpx;
+        width:520rpx;
+        height:106rpx;
       }
       .step-text{
         font-size:28rpx;
@@ -427,13 +429,13 @@ filter: gray;
     .after-img{
       image{
         width:710rpx;
-        height:223rpx;
+        height:353rpx;
       }
     }
     .after-img-info{
       position: relative;
       image{
-        width:507rpx;
+        width:610rpx;
         height:111rpx;
       }
       .after-text{
@@ -469,8 +471,8 @@ filter: gray;
     .tool-img-info{
       position: relative;
       image{
-        width:507rpx;
-        height:111rpx;
+        width:463rpx;
+        height:146rpx;
       }
       .tool-text{
         font-size:28rpx;
@@ -478,6 +480,9 @@ filter: gray;
         position:absolute;
         top: 23rpx;
         left: 38rpx;
+        .tool-text-one {
+          margin-left: -15rpx;
+        }
       }
     }
     .next-step{
@@ -492,8 +497,8 @@ filter: gray;
       align-items: center;
       box-sizing: border-box;
       position:absolute;
-      top:10rpx;
-      right:0;
+      top:25rpx;
+      right:25rpx;
     }
   }
 
