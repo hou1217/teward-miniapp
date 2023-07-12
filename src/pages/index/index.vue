@@ -699,6 +699,7 @@ export default {
         this.openGuid(res.result)
       } else {
         this.closeTool()
+        // this.showGuideModal('去发起售后吧')
       }
     },
     guideList() {
@@ -1575,6 +1576,28 @@ export default {
     },
     joinMyHintClose() {
       this.isWitch = false
+    },
+    showGuideModal(content,cancelText,sureTitle) {
+      return new Promise((resolve) => {
+        uni.showModal({
+          title: '提示',
+          content: content,
+          cancelText: cancelText?cancelText:'取消',
+          confirmText: sureTitle?sureTitle:'确定',
+          confirmColor: '#0659EE',
+          cancelColor:'#999',
+          success: res => {
+            if (res.confirm) {
+              resolve(true)
+              return
+            }
+            resolve(false)
+          },
+          fail: () => {
+            resolve(false)
+          }
+        })
+      })
     }
   }
 }

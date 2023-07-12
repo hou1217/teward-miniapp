@@ -233,6 +233,21 @@
         }
       },
       {
+        "path": "newOrder/newOrder",
+        "style": {
+          "navigationBarTitleText": "寄快递",
+          "enablePullDownRefresh": false
+        }
+      },
+      {
+        "path": "newAddress/newAddress",
+        "style": {
+          "navigationBarBackgroundColor": "#3b95fa",
+          "navigationBarTextStyle": "white",
+          "enablePullDownRefresh": false
+        }
+      },
+      {
         "path": "payDetail/index",
         "style": {
           "navigationBarBackgroundColor": "#fff",
@@ -573,21 +588,6 @@
         {
           "path": "privacyPolicy/privacyPolicy",
           "style": {}
-        },
-        {
-          "path": "newAddress/newAddress",
-          "style": {
-            "navigationBarBackgroundColor": "#3b95fa",
-            "navigationBarTextStyle": "white",
-            "enablePullDownRefresh": false
-          }
-        },
-        {
-          "path": "newOrder/newOrder",
-          "style": {
-            "navigationBarTitleText": "寄快递",
-            "enablePullDownRefresh": false
-          }
         },
         {
           "path": "wechatSalesmen/salesmen",
