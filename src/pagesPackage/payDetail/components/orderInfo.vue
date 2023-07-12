@@ -33,7 +33,7 @@
           <view class="fold-bottom">
             <view class="price"
               >应付金额：{{ obj.totalFee ? obj.totalFee : 0 }}元&nbsp;{{ ''
-              }}<span>{{ obj.payType === 13 ? '(月结)' : '(现结)' }}</span></view
+              }}<span v-if="obj.payType === 13">(月结)</span></view
             >
           </view>
         </view>
