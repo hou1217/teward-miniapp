@@ -699,7 +699,7 @@ export default {
         this.openGuid(res.result)
       } else {
         this.closeTool()
-        // this.showGuideModal('去发起售后吧')
+        // await this.showGuideModal('去发起售后吧')
       }
     },
     guideList() {
@@ -1271,10 +1271,7 @@ export default {
       } else {
         this.closeTool()
         // 扫码跳智能售后
-        this.onAdvanceItemTap({
-          mustLogin: true,
-          eventId: 'service_worker'
-        })
+        await this.showGuideModal('去发起售后吧')
       }
     },
     jumpByStaffCode(staffCode) {
@@ -1588,6 +1585,11 @@ export default {
           cancelColor: '#999',
           success: res => {
             if (res.confirm) {
+              // 扫码跳智能售后
+              this.onAdvanceItemTap({
+                mustLogin: true,
+                eventId: 'service_worker'
+              })
               resolve(true)
               return
             }
