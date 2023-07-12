@@ -241,7 +241,7 @@ export default {
       color: #333333;
       display: flex;
       // #ifdef MP-WEIXIN
-      align-items: flex-end;
+      align-items: center;
       // #endif
       margin-top: 16rpx;
       // #ifdef MP-ALIPAY
@@ -251,7 +251,6 @@ export default {
         font-family: PingFangSC-Medium, PingFang SC;
         font-size: 52rpx;
         font-weight: 500;
-        align-self: self-end;
       }
       .yuan {
         font-size: 28rpx;
@@ -300,12 +299,12 @@ export default {
         align-items: center;
         margin-top: 20rpx;
         color: #333;
-        font-weight: 400;
-        .price {
-          span {
-            font-weight: 600;
-          }
-        }
+        font-weight: 600;
+        // .price {
+        //   span {
+        //     font-weight: 600;
+        //   }
+        // }
       }
     }
     .space {

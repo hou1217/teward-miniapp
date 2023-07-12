@@ -112,6 +112,7 @@ export default {
       font-size: 32rpx;
       text-align: center;
       color: #666666;
+      margin-top: 5rpx;
     }
     .count {
       width: 100%;
