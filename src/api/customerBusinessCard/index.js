@@ -82,3 +82,15 @@ export const getGraphicCodeApi = ({ type = 9 } = {}) => {
 export const hasUnboundSheetListApi = ({ keyword = '' } = {}) => {
   return invokeAuthenticate(`${baseUrl}/hasUnboundSheetList`, { data: { keyword } }, '1')
 }
+/**
+ * 根据客户码绑定所有面单
+ * @param shortLinkCode 短链，customerCode 客户编码
+ * @returns {Promise<unknown>}
+ */
+export const bindElectronicAccountByCustomerCodeApi = ({ shortLinkCode = '', customerCode = '' } = {}) => {
+  return invokeAuthenticate(
+    `${baseUrl}/bindElectronicAccountByCustomerCode`,
+    { data: { shortLinkCode, customerCode } },
+    '1'
+  )
+}

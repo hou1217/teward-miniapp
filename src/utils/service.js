@@ -259,7 +259,7 @@ export const invokeAuthenticate = (url, params, version) => {
     if (ENV === 'test') {
       params.header['x-dubbo-tag'] = TAG
     }else if (ENV === 'test3') {
-      params.header['x-dubbo-tag'] = 'kdgjv31280fat'
+      params.header['x-dubbo-tag'] = TAG
     } else if (ENV === 'pre') {
       params.header['x-dubbo-tag'] = 'pre'
     }
@@ -296,7 +296,7 @@ function invokePermit(url, params, version) {
     if (ENV === 'test') {
       params.header['x-dubbo-tag'] = TAG
     } else if (ENV === 'test3') {
-      params.header['x-dubbo-tag'] = 'kdgjv31280fat'
+      params.header['x-dubbo-tag'] = TAG
     } else if (ENV === 'pre') {
       params.header['x-dubbo-tag'] = 'pre'
     }
@@ -316,7 +316,7 @@ function invokePermitNoOpenid(url, params, _rm, version) {
   if (ENV === 'test') {
     params.header['x-dubbo-tag'] = TAG
   } else if (ENV === 'test3') {
-    params.header['x-dubbo-tag'] = 'kdgjv31280fat'
+    params.header['x-dubbo-tag'] = TAG
   } else if (ENV === 'pre') {
     params.header['x-dubbo-tag'] = 'pre'
   }
