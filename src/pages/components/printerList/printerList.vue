@@ -21,8 +21,7 @@
 <script>
 import iIcon from '@/components/icon/index';
 // pages/components/printerList/printerList.js
-import { BleUtil } from '../../../service/blePrinter';
-import regeneratorRuntime from '../../../libs/regenerator';
+import { BleUtil } from '@/service/blePrinter';
 const bleUtil = new BleUtil();
 var scanTimeout = null;
 export default {

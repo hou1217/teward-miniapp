@@ -66,7 +66,7 @@
     </view>
     <view class="bottom-wrap">
       <view class="link-wrap">
-        <view class="cell" @click="() => toLeaflet()">
+        <view class="cell" @click="() => toUse()">
           <view class="title">
             <view class="titleleft">
               <text class="titletext">快递管家（vip.zto.com）</text>
@@ -77,7 +77,7 @@
               />
             </view>
             <view class="titleright">
-              <text>去使用</text>
+              <text>绑单去使用</text>
               <image src="https://fscdn.zto.com/fs41/M0A/76/A6/CgRRbWP2zFqAVLgkAAABsPPbRQI374.png" mode="widthFix" />
             </view>
           </view>
@@ -163,7 +163,8 @@ import { copyValue } from '../../utils/util'
 import {
   queryCrmCustomerCardApi,
   queryCrmCustomerSecretApi,
-  queryOfflineSheetSecretApi
+  queryOfflineSheetSecretApi,
+  bindElectronicAccountByCustomerCodeApi
 } from '@/api/customerBusinessCard/index.js'
 
 const app = getApp()
@@ -285,6 +286,13 @@ export default {
         }`
       })
     },
+    toUse() {
+      app.globalData.zcatTrack('客户名片信息', '点击-快递管家入口')
+      uni.switchTab({
+        url: '/pages/index/index'
+      })
+      this.bindElectronicAccountByCustomerCode()
+    },
     toOpenPlatform() {
       if (!this.openPlatformUrl) return
       app.globalData.zcatTrack('客户名片信息', '点击-开放平台入口')
@@ -358,6 +366,22 @@ export default {
           })
         }
       })
+    },
+    // 自动绑定用户名下所有面单
+    async bindElectronicAccountByCustomerCode() {
+      const { status, message } = await bindElectronicAccountByCustomerCodeApi({
+        shortLinkCode: this.shortLinkCode,
+        customerCode: this.customerInfo.crmCustomerCode
+      })
+      if (status) {
+        console.log('全部绑定了')
+      } else {
+        uni.showToast({
+          title: message,
+          icon: 'none',
+          mask: true
+        })
+      }
     }
   }
 }
@@ -699,7 +723,7 @@ export default {
             align-items: center;
             max-width: 520rpx;
             .titletext {
-              font-size: 32rpx;
+              font-size: 28rpx;
               font-weight: bold;
               line-height: 45rpx;
               color: #333333;
@@ -716,7 +740,7 @@ export default {
             text {
               color: #333333;
               line-height: 32rpx;
-              font-size: 28rpx;
+              font-size: 26rpx;
             }
             image {
               width: 24rpx;

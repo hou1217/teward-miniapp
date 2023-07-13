@@ -58,12 +58,11 @@
 </template>
 
 <script>
-import searchTime from '../../pages/components/searchTime/searchTime';
-import empty from '../../pages/components/empty/empty';
-import vanPopup from '../../components/popup/index';
-import { myGoods, wxGetUserInfo, login, miniappLogin, wxLogin, searchShevles } from '../../utils/service';
-import regeneratorRuntime from '../../libs/regenerator';
-import { showToast } from '../../utils/util';
+import searchTime from '@/components/searchTime/searchTime';
+import empty from '@/components/empty/empty';
+import vanPopup from '@/components/popup/index';
+import { myGoods, wxGetUserInfo, login, miniappLogin, wxLogin, searchShevles } from '@/utils/service';
+import { showToast } from '@/utils/util';
 const app = getApp();
 export default {
 	components: {
@@ -237,7 +236,7 @@ export default {
 
 					if (item.printStatus === 3) {
 						uni.navigateTo({
-							url: '/pages/printingDetail/printingDetail?from=myBuys&list=' + encodeURIComponent(JSON.stringify(item))
+							url: '/pagesPackage/printingDetail/printingDetail?from=myBuys&list=' + encodeURIComponent(JSON.stringify(item))
 						});
 					}
 				}

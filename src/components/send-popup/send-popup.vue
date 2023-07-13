@@ -20,7 +20,7 @@
       <view class="popup-title">
         <view v-if="title" class="title">{{ title }}</view>
         <slot v-else name="title"></slot>
-        <view class="btn-close-wrap" @tap="handleClickClose">
+        <view v-if="showClose" class="btn-close-wrap" @tap="handleClickClose">
           <image
             src="https://fscdn.zto.com/fs41/M02/E4/72/CgRReWPthl-ALSTGAAABK0V0xqc245.png"
             class="btn-close-wrap-close"
@@ -52,6 +52,10 @@ export default {
     bgColor: {
       type: String,
       default: '#ffffff'
+    },
+    showClose: {
+      type: Boolean,
+      default: true
     }
   },
   data() {

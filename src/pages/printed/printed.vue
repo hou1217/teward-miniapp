@@ -40,29 +40,10 @@
 </template>
 
 <script>
-import searchTime from '../components/searchTime/searchTime'
-import empty from '../components/empty/empty'
+import searchTime from '@/components/searchTime/searchTime'
+import empty from '@/components/empty/empty'
 import print from '../components/print/print'
-import moreOperations from '../components/moreOperations/moreOperations'
-
-import {
-  selectPayOrderList,
-  sendOrders,
-  printOrders,
-  deleteOrder,
-  getMiniAppUserDeploy,
-  cloudPrintScan,
-  queryUserLastPrinter,
-  saveUserLastPrinter,
-  doPrint,
-  reprintOrder,
-  getToken
-} from '../../utils/service'
-import { BleUtil } from '../../service/blePrinter'
-import regeneratorRuntime from '../../libs/regenerator'
-
-const utils = require('../../utils/util')
-
+import moreOperations from '@/components/moreOperations/moreOperations'
 const app = getApp()
 export default {
   components: {
@@ -220,7 +201,7 @@ export default {
     // 订单详情
     detailEvent(e) {
       uni.navigateTo({
-        url: `../printedDetail/printedDetail?list=${encodeURIComponent(JSON.stringify(e.detail.list))}`
+        url: `/pagesPackage/printedDetail/printedDetail?list=${encodeURIComponent(JSON.stringify(e.detail.list))}`
       })
     },
 
@@ -270,9 +251,6 @@ export default {
 
     // 搜索框查询
     searchEvent(e) {
-      // wx.navigateTo({
-      //   url: '../searchPrinted/searchPrinted'
-      // })
       if (e.detail != undefined) {
         this.printing.setData({
           value: e.detail

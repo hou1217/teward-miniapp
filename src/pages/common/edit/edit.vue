@@ -61,12 +61,10 @@
 </template>
 
 <script>
-import region from '../../../components/region/region';
+import region from '@/components/region/region';
 import intell from '../../components/intellAnalysis/intellAnalysis';
-import { addOrUpdateReceiverAddess, addOrUpdateSenderAddess, getGPSAddress, updateOrder } from '../../../utils/service';
-import regeneratorRuntime from '../../../libs/regenerator';
-
-const utils = require('../../../utils/util');
+import { addOrUpdateReceiverAddess, addOrUpdateSenderAddess, getGPSAddress, updateOrder } from '@/utils/service';
+const utils = require('@/utils/util');
 
 const app = getApp();
 export default {

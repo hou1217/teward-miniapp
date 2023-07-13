@@ -43,12 +43,15 @@
         :selectH="selectH"
         :stateName="stateName"
         :status="status"
+        :payName="payName"
+        :payType="payType"
         :btnText="btnText"
         :type="dateType"
         :range="range"
         :activeIndex="activeIndex"
         @switchTab="switchTab"
         @selectStatus="selectStatus"
+        @selectPayType="selectPayType"
         @switchTypeByUser="switchTypeByUser"
         @hideDropdownList="hideDropdownList"
         @refreshFilterTime="refreshFilterTime"
@@ -97,6 +100,7 @@
 <script>
 import dayjs from 'dayjs'
 import { getPlatform } from '@/utils/compatible'
+import { PAY_TYPE } from '@/constants/constants'
 import {
   pageRechargeRecordApi,
   cancelTradeOrderApi,
@@ -139,8 +143,10 @@ export default {
       selectH: 0,
       btnText: '近7天',
       dateType: 'last_week',
-      stateName: '全部状态',
-      status: null,
+      stateName: '全部状态', // 状态
+      status: null, // 状态
+      payName: '全部', // 支付方式
+      payType: null, // 支付方式
       range: [
         dayjs(new Date())
           .add(-6, 'day')
@@ -197,7 +203,7 @@ export default {
     this.platform = getPlatform()
   },
   async onShow() {
-    let second = 0
+    let second = 20
     if (this.platform === 'alipay') {
       second = 200
       await this.needLoginAlipay()
@@ -275,6 +281,7 @@ export default {
         rangeTime = [temp, temp]
       }
       const status = this.status
+      const payType = this.payType
       const params = {
         channel: this.platform,
         pageSize: this.pageSize,
@@ -282,7 +289,8 @@ export default {
         startTime: `${rangeTime[0]} 00:00:00`,
         endTime: `${rangeTime[1]} 23:59:59`,
         timeType: 1,
-        status
+        status,
+        settlementMode: payType
       }
       if (this.search) {
         params.electronicAccount = this.search ? this.search : null
@@ -362,9 +370,10 @@ export default {
                 platformName = '星联'
                 break
             }
+
             // 店铺名称-平台-电子面单账号
             const nameShow = `${[item.shopName, platformName, item.electronicAccount].filter(i => !!i).join('-')}`
-            // 是否展示立即支付
+            // 是否展示立即支付 payType 13 月结 展示标示
             let platform = ''
             let showPay = false
             if (item.payType === 7 || item.payType === 8 || item.payType === 9) {
@@ -438,6 +447,8 @@ export default {
         } else {
           this.selectH = 44 * 2
         }
+      } else if (e === 2) {
+        this.selectH = 168 * 2
       }
     },
     // 点击阴影-下拉窗消失
@@ -450,6 +461,14 @@ export default {
       this.$nextTick(() => {
         this.stateName = e.stateName
         this.status = e.status
+        this.selectH = e.selectH
+        this.handleSearch()
+      })
+    },
+    selectPayType(e) {
+      this.$nextTick(() => {
+        this.payName = e.payName
+        this.payType = e.payType
         this.selectH = e.selectH
         this.handleSearch()
       })

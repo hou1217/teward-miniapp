@@ -128,11 +128,11 @@
     </van-popup>
   </block>
 </template>
-<script module="filter" lang="wxs" src="../../utils/filter.wxs"></script>
+<script module="filter" lang="wxs" src="@/utils/filter.wxs"></script>
 <script>
-import searchTime from '../../pages/components/searchTime/searchTime'
-import vanPopup from '../../components/popup/index'
-import iPopup from '../../components/popup/index'
+import searchTime from '@/components/searchTime/searchTime'
+import vanPopup from '@/components/popup/index'
+import iPopup from '@/components/popup/index'
 // pages/bill-management/bill-management.js
 import {
   GetProtocolDetailsByUser,
@@ -140,11 +140,10 @@ import {
   exportStatment,
   pollingExportStatus,
   setPriceRemind
-} from '../../utils/service'
-import { yearMonthDay, countDown } from '../../utils/util.js'
-import { dto } from '../../utils/userDto'
+} from '@/utils/service'
+import {  countDown } from '@/utils/util.js'
+import { dto } from '@/utils/userDto'
 const helpUrl = 'https://mp.weixin.qq.com/s/sh_LZkLbV4UvHR3Ch9xzqQ'
-import regeneratorRuntime from '../../libs/regenerator'
 var startPoint
 export default {
   components: {

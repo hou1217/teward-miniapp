@@ -34,7 +34,6 @@
 </template>
 
 <script>
-import { getRegionData } from '../../utils/service.js';
 export default {
     data() {
         return {

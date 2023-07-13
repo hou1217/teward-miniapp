@@ -51,12 +51,12 @@
 </template>
 
 <script>
-import searchTime from '../components/searchTime/searchTime'
-import empty from '../components/empty/empty'
+import searchTime from '@/components/searchTime/searchTime'
+import empty from '@/components/empty/empty'
 import print from '../components/print/print'
-import moreOperations from '../components/moreOperations/moreOperations'
-import { getUserHobby, getToken, getEorderSetting } from '../../utils/service'
-import { event } from '../../utils/util'
+import moreOperations from '@/components/moreOperations/moreOperations'
+import { getUserHobby } from '@/utils/service'
+import { event } from '@/utils/util'
 
 const app = getApp()
 export default {
@@ -203,7 +203,7 @@ export default {
       })
       uni.navigateTo({
         // “？”后面是拼接的参数，用于页面间数据传递
-        url: `../printingDetail/printingDetail?list=${encodeURIComponent(JSON.stringify(e.detail.list))}`
+        url: `/pagesPackage/printingDetail/printingDetail?list=${encodeURIComponent(JSON.stringify(e.detail.list))}`
       })
     },
 
@@ -234,9 +234,7 @@ export default {
     searchEvent(e) {
       if (!app.globalData.store.getters.mobile || !app.globalData.store.getters.userInfo) {
         return
-      } // wx.navigateTo({
-      //   url: '../searchPrinting/searchPrinting'
-      // })
+      }
 
       if (e.detail != undefined) {
         this.printing.setData({

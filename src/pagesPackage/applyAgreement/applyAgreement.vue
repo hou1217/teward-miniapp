@@ -240,10 +240,10 @@
     </van-popup>
   </block>
 </template>
-<script module="f" lang="wxs" src="../../utils/filter.wxs"></script>
+<script module="f" lang="wxs" src="@/utils/filter.wxs"></script>
 <script>
-import region from '../../components/region/region'
-import vanPopup from '../../components/popup/index'
+import region from '@/components/region/region'
+import vanPopup from '@/components/popup/index'
 import {
   parseAddress,
   applyProtocol,
@@ -252,8 +252,8 @@ import {
   miniappLogin,
   wxGetUserInfo,
   miniRealName
-} from '../../utils/service'
-import { encryptMobile, isIdCard, isBlank } from '../../utils/util'
+} from '@/utils/service'
+import {  isIdCard, isBlank } from '@/utils/util'
 const app = getApp()
 export default {
   components: {
@@ -905,14 +905,14 @@ export default {
               success(subRes) {
                 console.log('subRes', subRes)
                 uni.redirectTo({
-                  url: `/pages/applyResult/applyResult?staffCode=${that.staffCode}`
+                  url: `/my/applyResult/applyResult?staffCode=${that.staffCode}`
                 })
               },
 
               fail(subFailRes) {
                 console.log('subFailRes', subFailRes)
                 uni.redirectTo({
-                  url: `/pages/applyResult/applyResult?staffCode=${that.staffCode}`
+                  url: `/my/applyResult/applyResult?staffCode=${that.staffCode}`
                 })
               }
             })

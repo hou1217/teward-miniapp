@@ -72,18 +72,18 @@
         },
         {
           "name": "填写寄件人",
-          "pathName": "pages/orderRecord/index",
+          "pathName": "my/orderRecord/index",
           "query": ""
         },
         {
           "name": "实名认证",
-          "pathName": "pages/realName/realName",
+          "pathName": "my/realName/realName",
           "query": "",
           "scene": null
         },
         {
           "name": "打印成功",
-          "pathName": "pages/orderRecord/index",
+          "pathName": "my/orderRecord/index",
           "query": "",
           "scene": null
         },
@@ -107,7 +107,7 @@
         },
         {
           "name": "打印成功",
-          "pathName": "pages/orderRecord/index",
+          "pathName": "my/orderRecord/index",
           "query": "",
           "scene": null
         },
@@ -167,7 +167,7 @@
         },
         {
           "name": "账单管理",
-          "pathName": "pages/bill-management/bill-management",
+          "pathName": "pagesPackage/bill-management/bill-management",
           "query": "",
           "scene": null
         },

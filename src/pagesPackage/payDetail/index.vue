@@ -12,6 +12,7 @@
   </view>
 </template>
 <script>
+import { PAY_TYPE } from '@/constants/constants'
 import orderInfo from './components/orderInfo.vue'
 import orderFooterSubmit from './components/orderFooterSubmit.vue'
 import { cancelTradeOrderApi, electronicRechargeOrderDetailApi } from '@/utils/service'
@@ -98,40 +99,55 @@ export default {
             }
             const status = res.result.status
             let statusStr = ''
+            let bgColor = ''
+            let statusColor = ''
             switch (status) {
               case null:
                 statusStr = ''
                 break
               case 1:
                 statusStr = '待付款'
+                bgColor = '#FDEAEB'
+                statusColor = '#EB2A33'
                 break
               case 2:
                 statusStr = '待充号'
+                bgColor = '#FDEAEB'
+                statusColor = '#EB2A33'
                 break
               case 3:
                 statusStr = '已充号'
+                bgColor = '#EBF9E9'
+                statusColor = '#37C21B'
                 break
               case 4:
                 statusStr = '退款中'
+                bgColor = '#FFF5E6'
+                statusColor = '#FF9900'
                 break
               case 5:
                 statusStr = '已退款'
+                bgColor = '#F2F3F5'
+                statusColor = '#999'
                 break
               case 6:
                 statusStr = '已取消'
+                bgColor = '#F2F3F5'
+                statusColor = '#999'
                 break
               case 7:
                 statusStr = '已关闭'
+                bgColor = '#F2F3F5'
+                statusColor = '#999'
                 break
               default:
                 statusStr = ''
                 break
             }
-
             // 是否展示立即支付
             let platform = ''
             let showPay = false
-            if (res.result.payType === 7 || res.result.payType === 8 || res.result.payType === 9) {
+            if ([7, 8, 9].includes(res.result.payType)) {
               platform = 'alipay'
             } else if ([2, 10, 11, 12].includes(res.result.payType)) {
               platform = 'weixin'
@@ -144,7 +160,9 @@ export default {
               ...res.result,
               platformName,
               statusStr,
-              showPay
+              showPay,
+              bgColor,
+              statusColor
             }
           }
         })
@@ -250,4 +268,17 @@ export default {
   }
 }
 </script>
-<style></style>
+<style lang="scss" scoped>
+.container {
+  background: #fff;
+  width: 750rpx;
+  height: 100vh;
+  box-sizing: border-box;
+  overflow: hidden;
+  .send-main-container {
+    width: 750rpx;
+    padding-top: 0;
+    border-radius: 0;
+  }
+}
+</style>
