@@ -100,25 +100,19 @@
       <!-- 面单报价 -->
       <view class="sheet-type">
         <view class="type-title">面单单价</view>
-        <view
+        <view v-if="!isSettlementMode"
           class="type-value"
           :class="{ gray: sheetType === 'account' ? !payPriceSite.unitPrice : !payPriceMobile.unitPrice }"
           >{{ (sheetType === 'account' ? payPriceSite.unitPrice : payPriceMobile.unitPrice) || '暂无单价'
           }}{{ (sheetType === 'account' ? payPriceSite.unitPrice : payPriceMobile.unitPrice) ? '元' : '' }}
           {{
-            isSettlementMode
-              ? (sheetType === 'account'
-                ? payPriceSite.unitPrice
-                : payPriceMobile.unitPrice)
-                ? '(线下结算)'
-                : ''
-              : (sheetType === 'account'
+            (sheetType === 'account'
                 ? payPriceSite.unitPrice
                 : payPriceMobile.unitPrice)
               ? '(现结)'
-              : ''
-          }}</view
-        >
+              : '' 
+          }}</view>
+        <view v-if="isSettlementMode" class="type-value">线下结算</view>
       </view>
       <view
         class="sheet-type last linefeed"
@@ -190,8 +184,8 @@
     <view class="sheet-footer">
       <view class="sheet-amount" @tap="checkPrice">
         应付金额：
-        <view class="amount-text">{{ sheetAmount.totalFee || '-' }}</view>
-        <view class="amount-icon" :class="{ open: pricePopupSwitch }"></view>
+        <view class="amount-text">{{ !isSettlementMode ? sheetAmount.totalFee : '' || '-' }}</view>
+        <view v-if="!isSettlementMode" class="amount-icon" :class="{ open: pricePopupSwitch }"></view>
       </view>
       <view class="sheet-submit" @tap="onPay">立即充值</view>
     </view>
@@ -718,6 +712,9 @@ export default {
     },
     // 查看金额详情
     checkPrice() {
+      if(this.isSettlementMode){
+        return
+      }
       if (this.pricePopupSwitch) {
         this.$refs.pricePopup.close()
       } else {

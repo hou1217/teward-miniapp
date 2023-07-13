@@ -186,7 +186,7 @@ export default {
           selected: true
         },
         {
-          name: '月结',
+          name: '线下结算',
           payType: 'offlineMonthly',
           settlementMode: 'offlineMonthly',
           selected: false
