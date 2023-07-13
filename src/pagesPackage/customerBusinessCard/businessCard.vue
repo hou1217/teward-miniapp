@@ -66,7 +66,7 @@
     </view>
     <view class="bottom-wrap">
       <view class="link-wrap">
-        <view class="cell" @click="() => toLeaflet()">
+        <view class="cell" @click="() => toUse()">
           <view class="title">
             <view class="titleleft">
               <text class="titletext">快递管家（vip.zto.com）</text>
@@ -280,13 +280,16 @@ export default {
     },
     toLeaflet() {
       app.globalData.zcatTrack('客户名片信息', '点击-快递管家入口')
-      // uni.navigateTo({
-      //   url: `./leaflet?shortLinkCode=${encodeURIComponent(this.shortLinkCode)}&crmCustomerCode=${
-      //     this.customerInfo.crmCustomerCode
-      //   }`
-      // })
       uni.navigateTo({
-        url: `/pages/index/index`
+        url: `./leaflet?shortLinkCode=${encodeURIComponent(this.shortLinkCode)}&crmCustomerCode=${
+          this.customerInfo.crmCustomerCode
+        }`
+      })
+    },
+    toUse() {
+      app.globalData.zcatTrack('客户名片信息', '点击-快递管家入口')
+      uni.switchTab({
+        url: '/pages/index/index'
       })
       this.bindElectronicAccountByCustomerCode()
     },
