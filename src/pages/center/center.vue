@@ -156,6 +156,10 @@
         </view>
       </view>
     </van-popup>
+    <!-- <view>
+      <input v-model="shareCode" style="width: 100%;border:1px solid #cccccc" type="text" />
+      <button @click="goKefu">客户编码</button>
+    </view> -->
   </block>
 </template>
 <script module="f" lang="wxs" src="../../utils/filter.wxs"></script>
@@ -228,7 +232,8 @@ export default {
       shortLinkCode: undefined,
       showWallet: false,
       walletObj: {},
-      isShowYueAlert: false
+      isShowYueAlert: false,
+      shareCode: ''
     }
   },
   computed: {
@@ -262,6 +267,11 @@ export default {
     this.onShowClone3389()
   },
   methods: {
+    goKefu() {
+      uni.navigateTo({
+        url: `/pagesPackage/customerBusinessCard/checkLinkCode/checkLinkCode?shareCode=${this.shareCode}`
+      })
+    },
     onDown() {
       uni.navigateTo({
         url: `/pagesActivity/wechatList/wechatList`

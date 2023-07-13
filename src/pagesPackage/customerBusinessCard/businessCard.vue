@@ -77,7 +77,7 @@
               />
             </view>
             <view class="titleright">
-              <text>去使用</text>
+              <text>绑单去使用</text>
               <image src="https://fscdn.zto.com/fs41/M0A/76/A6/CgRRbWP2zFqAVLgkAAABsPPbRQI374.png" mode="widthFix" />
             </view>
           </view>
@@ -723,7 +723,7 @@ export default {
             align-items: center;
             max-width: 520rpx;
             .titletext {
-              font-size: 32rpx;
+              font-size: 28rpx;
               font-weight: bold;
               line-height: 45rpx;
               color: #333333;
@@ -740,7 +740,7 @@ export default {
             text {
               color: #333333;
               line-height: 32rpx;
-              font-size: 28rpx;
+              font-size: 26rpx;
             }
             image {
               width: 24rpx;
