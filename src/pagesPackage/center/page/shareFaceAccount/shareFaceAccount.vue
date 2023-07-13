@@ -71,7 +71,7 @@
 
 <script>
 import iPopup from '@/components/popup/index';
-import vanPopup from '../../../../components/popup/index';
+import vanPopup from '@/components/popup/index';
 // pages/center/page/shareFaceAccount/shareFaceAccount.js
 import { generateSheetshareCode, queryShareAccount, base64src, deleteShareAccount, updateShareUseUserRemark, deleteFaceShare, updateRemark } from '../../../../utils/service.js';
 const app = getApp()

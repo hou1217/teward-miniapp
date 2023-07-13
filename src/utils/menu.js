@@ -24,15 +24,15 @@ export const menuList = [
     name: '我的'
   },
   {
-    url: 'pages/order/order',
+    url: 'my/order/order',
     name: '首页/快件跟踪/我的快递'
   },
   {
-    url: 'pages/printingDetail/printingDetail',
+    url: 'pagesPackage/printingDetail/printingDetail',
     name: '待打印/订单详情'
   },
   {
-    url: 'pages/printedDetail/printedDetail',
+    url: 'pagesPackage/printedDetail/printedDetail',
     name: '已打印/订单详情'
   },
   {
@@ -40,11 +40,11 @@ export const menuList = [
     name: '我的/个人信息'
   },
   {
-    url: 'pages/realName/realName',
+    url: 'my/realName/realName',
     name: '我的/实名认证'
   },
   {
-    url: 'pages/realName/doc/doc',
+    url: 'my/realName/doc/doc',
     name: '《隐私政策协议》'
   },
   {
@@ -72,7 +72,7 @@ export const menuList = [
     name: '物流详情'
   },
   {
-    url: 'pages/addressAnalysis/addressAnalysis',
+    url: 'my/addressAnalysis/addressAnalysis',
     name: '新增-编辑地址/批量识别地址'
   },
   {
@@ -92,7 +92,7 @@ export const menuList = [
     name: '我的/切换账号'
   },
   {
-    url: 'pages/applyResult/applyResult',
+    url: 'my/applyResult/applyResult',
     name: '申请协议关系'
   },
   {
@@ -104,7 +104,7 @@ export const menuList = [
     name: '图片解析'
   },
   {
-    url: 'pages/orderRecord/index',
+    url: 'my/orderRecord/index',
     name: '打印/打印结果'
   },
   {
@@ -128,19 +128,19 @@ export const menuList = [
     name: '首页/账单管理/账单管理协议价格表'
   },
   {
-    url: 'pages/guide/bill-management/index',
+    url: 'my/guide/bill-management/index',
     name: '首页/账单管理'
   },
   {
-    url: 'pages/guide/change-info/index',
+    url: 'my/guide/change-info/index',
     name: '首页/改收件信息'
   },
   {
-    url: 'pages/guide/express-return/index',
+    url: 'my/guide/express-return/index',
     name: '首页/快递退回'
   },
   {
-    url: 'pages/guide/my-promble/index',
+    url: 'my/guide/my-promble/index',
     name: '首页/我的问题件'
   },
   {

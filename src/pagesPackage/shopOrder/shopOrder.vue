@@ -116,23 +116,18 @@
 </template>
 
 <script>
-import searchTime from '../../pages/components/searchTime/searchTime'
-import vanPopup from '../../components/popup/index'
+import searchTime from '@/components/searchTime/searchTime'
+import vanPopup from '@/components/popup/index'
 import {
   findWithCountParamsMini,
   wxGetUserInfo,
   wxLogin,
   miniappLogin,
-  getWeChatUserInfo,
   queryWayBillCountMini,
   getAbnormalDeploysMini
-} from '../../utils/service'
-import regeneratorRuntime from '../../libs/regenerator'
-import { showToast } from '../../utils/util'
+} from '@/utils/service'
 
 const app = getApp()
-const attentionUrl =
-  'https://mp.weixin.qq.com/s?__biz=MzI4NTkzODEzMQ==&mid=2247484113&idx=1&sn=087bdfcddbb7a16f25e42dd80354df14&chksm=ebe5da6ddc92537b167515d87f4e327cca86a0b201cfa3601e6120dfb419587640db5a16da23&token=1781815802&lang=zh_CN#rd'
 export default {
   components: {
     searchTime,
@@ -387,7 +382,7 @@ export default {
       })
       if (!this.handleUserAuth()) return false
       uni.navigateTo({
-        url: `/pages/order/order?current=${parseInt(e.currentTarget.id)}`
+        url: `/my/order/order?current=${parseInt(e.currentTarget.id)}`
       })
     },
 

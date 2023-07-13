@@ -53,10 +53,9 @@
 </template>
 
 <script>
-import vanPopup from '../../components/popup/index';
+import vanPopup from '@/components/popup/index';
 import iIcon from '@/components/icon/index';
-import { getAbnormalDeploysMini, addOrUpdateAbnormalDeployMini, wxGetUserInfo, login, miniappLogin, wxLogin } from '../../utils/service';
-const app = getApp();
+import { getAbnormalDeploysMini, addOrUpdateAbnormalDeployMini} from '@/utils/service';
 export default {
 	components: {
 		vanPopup,

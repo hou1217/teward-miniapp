@@ -453,31 +453,23 @@
 
 <script>
 import {
-  saveorUpdatelectronicInfo,
   queryElectronicSiteInfo,
   saveorUpdatelectronicInfoNew,
   queryUnboundEorderAccountApi,
   estimateBindingElectronicPatternApi,
   confirmPhoneBatchApi,
-  changePhoneBindingElectronicApi,
-  generateGraphicVerificationCode,
-  sendvericode,
   getGraphicCodeApi,
   getGraphicVerificationCodeCommonApi,
   sendElectronicBindingSmsApi,
   bindEorderAccountApi,
-  getSelfBindingElectronicSmsCodeApi,
-  getSmsCodeCommonApi,
   getSmsCodeCommonCurrentApi,
   wxGetUserInfo,
   miniappLogin,
   login,
   wxLogin,
   getWxKfLinkApi
-} from '../../../../utils/service.js'
-import regeneratorRuntime from '../../../../libs/regenerator'
-import { showToast, isBlank, isMobile } from '../../../../utils/util.js'
-import { list } from '../../../../service/data.js'
+} from '@/utils/service.js'
+import { list } from '@/service/data.js'
 import vanPopup from '@/components/popup/index.vue'
 
 const app = getApp()
@@ -1691,7 +1683,24 @@ export default {
         'list.interSecrest': e.detail.value
       })
     },
-    async openKefu() {
+    openKefu() {
+      const that = this
+      uni.showModal({
+        title: '提示',
+        content: `绑定成功，去继续发起售后吧`,
+        showCancel: false,
+        confirmText: '我知道了',
+        confirmColor: '#006aff',
+        success(res) {
+          if (res.confirm) {
+            that.openKefuApis()
+          } else {
+            console.log('用户取消了绑单')
+          }
+        }
+      })
+    },
+    async openKefuApis() {
       let servicePath = uni.getStorageSync('servicePath')
       if (!servicePath) {
         try {

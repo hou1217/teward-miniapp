@@ -1,5 +1,4 @@
-import { profileGetMiniAppShops, getGPSAddress } from '../utils/service';
-import regeneratorRuntime from '../libs/regenerator';
+import { profileGetMiniAppShops } from '../utils/service';
 import { showToast } from '../utils/util'; // 获取店铺列表
 
 export let getShopsData = async (param) => {

@@ -75,16 +75,15 @@
 
 <script>
 import iAddressCard from '@/components/addressCard/index'
-import vanPopup from '../../../../components/popup/index'
+import vanPopup from '@/components/popup/index'
 import shopList from '../../../components/shopList/shopList'
 import receiverInfo from '../../../components/receiverInfo/receiverInfo'
 import footerSubmit from '@/pagesPackage/components/footerSubmit/footerSubmit'
-import { bbkAddOrder, wxGetUserInfo, wxLogin, miniappLogin, login } from '../../../../utils/service.js'
-import regeneratorRuntime from '../../../../libs/regenerator'
-import { dto } from '../../../../utils/userDto'
+import { bbkAddOrder, wxGetUserInfo } from '@/utils/service.js'
+import { dto } from '@/utils/userDto'
 import { isAllFull } from '@/utils/validateInfo'
 
-const utils = require('../../../../utils/util.js')
+const utils = require('@/utils/util.js')
 
 const app = getApp()
 export default {
@@ -409,7 +408,7 @@ export default {
         return
       }
       uni.navigateTo({
-        url: '/pages/addressAnalysis/addressAnalysis'
+        url: '/my/addressAnalysis/addressAnalysis'
       })
     },
 

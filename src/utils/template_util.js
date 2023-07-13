@@ -1,7 +1,3 @@
-let data_manager = require('./data_manager.js');
-
-import { userSettingTemplage } from './data_manager.js'; // 判断用户设置的面单模版是不是星联
-
 function checkSavedStarTemplate() {
     let printTemplate = uni.getStorageSync('printTemplate');
 

@@ -40,7 +40,7 @@
           ></image>
         </view>
       </view>
-      <view class="user-info-cell" @click="goLink('/pages/realName/realName')">
+      <view class="user-info-cell" @click="goLink('/my/realName/realName')">
         <view class="cell-left">
           实名认证
         </view>
@@ -98,7 +98,7 @@
                     <i-icon type="enter" :size="30" color="#999" class="enter" />
                 </view>
             </i-cell>
-            <i-cell title="实名认证" url="/pages/realName/realName" isLink>
+            <i-cell title="实名认证" url="/my/realName/realName" isLink>
                 <view class="right-info" slot="footer">
                     <text :class="isRealName ? 'black-sub' : 'gray'">{{ isRealName ? '已实名' : '未实名' }}</text>
                     <i-icon type="enter" :size="30" color="#999" class="enter" />
