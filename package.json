@@ -134,14 +134,5 @@
     "endOfLine": "auto",
     "ignorePath": ".prettierignore",
     "trailingComma": "none"
-  },
-  "gitHooks": {
-    "pre-commit": "lint-staged",
-    "commit-msg": "commitlint --config .commitlintrc.js -e -V"
-  },
-  "lint-staged": {
-    "*.{js,vue}": [
-      "eslint --fix"
-    ]
   }
 }
