@@ -8,11 +8,11 @@
       </view>
       <!-- #ifdef MP-WEIXIN -->
       <button v-if="agree" class="authWxLogin" open-type="getPhoneNumber" @getphonenumber="getWxPhoneNumber">
-        <image src="/static/images/wxIco.png" class="wxIco"></image>
+        <!-- <image src="/static/images/wxIco.png" class="wxIco"></image> -->
         <view>手机号快捷登录</view>
       </button>
       <button v-else class="authWxLogin" @tap="checkAgree">
-        <image src="/static/images/wxIco.png" class="wxIco"></image>
+        <!-- <image src="/static/images/wxIco.png" class="wxIco"></image> -->
         <view>手机号快捷登录</view>
       </button>
       <!-- #endif -->
