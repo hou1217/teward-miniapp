@@ -156,10 +156,10 @@
         </view>
       </view>
     </van-popup>
-    <view v-if="isTest">
+    <!-- <view v-if="isTest">
       <input v-model="shareCode" style="width: 100%;border:1px solid #cccccc" type="text" />
       <button @click="goKefu">客户编码</button>
-    </view>
+    </view> -->
   </block>
 </template>
 <script module="f" lang="wxs" src="../../utils/filter.wxs"></script>
@@ -175,7 +175,7 @@ import {
   walletRegisterQueryApi
 } from '@/utils/service'
 import { menuList } from './data/data.js'
-import { ENV } from '@/utils/service'
+// import { ENV } from '@/utils/service'
 const app = getApp()
 
 export default {
@@ -240,10 +240,10 @@ export default {
     isShowWallet() {
       const { showWallet, needLogin } = this
       return !!(!needLogin && showWallet)
-    },
-    isTest() {
-      return ENV !== 'pro'
     }
+    // isTest() {
+    //   return ENV !== 'pro'
+    // }
   },
   /**
    * 生命周期函数--监听页面加载
