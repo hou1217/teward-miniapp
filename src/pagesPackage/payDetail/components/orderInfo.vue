@@ -26,18 +26,20 @@
         </view>
         <view v-if="isUnfold" class="fold">
           <view class="fold-top">
-            <view class="price">单价：{{ obj.payType !== 13 && obj.price ? obj.price : '-' }}<span v-if="obj.payType !== 13">元</span></view>
-            <view class="price">总金额：{{ obj.payType !== 13 && obj.payFee ? obj.payFee : '-' }}<span v-if="obj.payType !== 13">元</span></view>
+            <view class="price"
+              >单价：{{ obj.payType !== 13 && obj.price ? obj.price : '-'
+              }}<span v-if="obj.payType !== 13">元</span></view
+            >
+            <view class="price"
+              >总金额：{{ obj.payType !== 13 && obj.payFee ? obj.payFee : '-'
+              }}<span v-if="obj.payType !== 13">元</span></view
+            >
             <view v-if="obj.payType !== 13" class="price">服务费：{{ obj.serviceFee ? obj.serviceFee : 0 }}元</view>
             <view v-if="obj.payType === 13" class="price">服务费：-</view>
           </view>
           <view class="fold-bottom">
-            <view v-if="obj.payType !== 13" class="price"
-              >应付金额：{{ obj.totalFee ? obj.totalFee : 0 }}元</view
-            >
-            <view v-if="obj.payType === 13" class="price"
-              ><span v-if="obj.payType === 13">线下结算</span></view
-            >
+            <view v-if="obj.payType !== 13" class="price">应付金额：{{ obj.totalFee ? obj.totalFee : 0 }}元</view>
+            <view v-if="obj.payType === 13" class="price"><span v-if="obj.payType === 13">线下结算</span></view>
           </view>
         </view>
         <view class="space"></view>
