@@ -149,6 +149,7 @@ export default {
     }
   },
   onLoad(options) {
+    console.log('options', options)
     this.billCode = options.billCode || ''
     this.workCode = options.workCode || ''
   },

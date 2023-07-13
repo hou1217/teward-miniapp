@@ -199,7 +199,11 @@ export default {
     }
   },
   watch: {},
-  onLoad() {
+  onLoad(options) {
+    console.log('options', options)
+    if (options.search) {
+      this.search = options.search
+    }
     this.platform = getPlatform()
   },
   async onShow() {
