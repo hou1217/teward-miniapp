@@ -202,7 +202,7 @@ export default {
   onLoad(options) {
     console.log('options', options)
     if (options.search) {
-      this.search = search
+      this.search = options.search
     }
     this.platform = getPlatform()
   },
