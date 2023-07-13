@@ -241,7 +241,7 @@ export default {
       const { showWallet, needLogin } = this
       return !!(!needLogin && showWallet)
     },
-    isTest(){
+    isTest() {
       return ENV !== 'pro'
     }
   },
