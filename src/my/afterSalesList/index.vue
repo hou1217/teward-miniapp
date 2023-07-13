@@ -199,7 +199,8 @@ export default {
     }
   },
   watch: {},
-  onLoad() {
+  onLoad(options) {
+    console.log('options', options)
     this.platform = getPlatform()
   },
   async onShow() {
