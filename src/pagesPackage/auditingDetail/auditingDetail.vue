@@ -160,9 +160,9 @@ import {
   getCustomerUserInfo,
   terminateRelation,
   approveRemind
-} from '../../utils/service'
-import { makePhoneCall } from '../../utils/util.js'
-import vanPopup from '../../components/popup/index'
+} from '@/utils/service'
+import { makePhoneCall } from '@/utils/util.js'
+import vanPopup from '@/components/popup/index'
 
 const app = getApp()
 export default {
@@ -338,7 +338,7 @@ export default {
      */
     toUserInfo() {
       uni.navigateTo({
-        url: '/pages/realName/realName?from=auditing'
+        url: '/my/realName/realName?from=auditing'
       })
     },
 

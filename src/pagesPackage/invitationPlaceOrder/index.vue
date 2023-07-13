@@ -171,7 +171,7 @@
 <script>
 import iIcon from '@/components/icon/index';
 import iAddressCard from '../../components/addressCard/index';
-import vanPopup from '../../components/popup/index';
+import vanPopup from '@/components/popup/index';
 import canvasdrawer from '../../components/canvasdrawer/canvasdrawer';
 import singlePicker from '../../components/single-picker/index'
 // pages/invitationPlaceOrder/index.js
@@ -187,7 +187,6 @@ import {
   bbkAddOrUpdateProduct,
   getDefaultShopInfo
 } from '../../utils/service';
-import regeneratorRuntime from '../../libs/regenerator';
 const app = getApp()
 const utils = require('../../utils/util');
 

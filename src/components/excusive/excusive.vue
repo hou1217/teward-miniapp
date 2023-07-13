@@ -12,7 +12,7 @@
           :src="item.rightTips"
         ></image>
         <image
-          v-if="item.right && item.key === 'buySheet'"
+          v-if="item.right && (item.key === 'buySheet' || item.key === 'serviceWorker')"
           mode="widthFix"
           class="list-item-dot-two"
           :src="item.rightTips"

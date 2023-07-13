@@ -453,31 +453,23 @@
 
 <script>
 import {
-  saveorUpdatelectronicInfo,
   queryElectronicSiteInfo,
   saveorUpdatelectronicInfoNew,
   queryUnboundEorderAccountApi,
   estimateBindingElectronicPatternApi,
   confirmPhoneBatchApi,
-  changePhoneBindingElectronicApi,
-  generateGraphicVerificationCode,
-  sendvericode,
   getGraphicCodeApi,
   getGraphicVerificationCodeCommonApi,
   sendElectronicBindingSmsApi,
   bindEorderAccountApi,
-  getSelfBindingElectronicSmsCodeApi,
-  getSmsCodeCommonApi,
   getSmsCodeCommonCurrentApi,
   wxGetUserInfo,
   miniappLogin,
   login,
   wxLogin,
   getWxKfLinkApi
-} from '../../../../utils/service.js'
-import regeneratorRuntime from '../../../../libs/regenerator'
-import { showToast, isBlank, isMobile } from '../../../../utils/util.js'
-import { list } from '../../../../service/data.js'
+} from '@/utils/service.js'
+import { list } from '@/service/data.js'
 import vanPopup from '@/components/popup/index.vue'
 
 const app = getApp()

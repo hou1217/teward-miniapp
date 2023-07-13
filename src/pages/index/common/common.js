@@ -61,8 +61,8 @@ export const menu = {
     detail: '',
     url: '/my/batchAfterSale/batchAfterSale',
     guideUrl: '/my/batchAfterSale/batchAfterSale',
-    right: true,
-    rightTips: 'https://fscdn.zto.com/fs41/M0B/86/FF/CgRRbWSafi-AIMwWAAAEjFviijE310.png',
+    // right: true,
+    // rightTips: 'https://fscdn.zto.com/fs41/M0B/86/FF/CgRRbWSafi-AIMwWAAAEjFviijE310.png',
     oldKey: 'mutilAfterSales',
     eventId: 'mutilAfterSales'
   },
@@ -88,7 +88,7 @@ export const menu = {
     title: '问题件',
     detail: '',
     url: '/pagesPackage/my-problem/index',
-    guideUrl: '/pages/guide/my-promble/index',
+    guideUrl: '/my/guide/my-promble/index',
     oldKey: 'olduser-problem',
     eventId: 'home_my_promble'
   },
@@ -103,6 +103,8 @@ export const menu = {
     url: undefined,
     guideUrl: '',
     oldKey: '',
+    right: true,
+    rightTips: 'https://fscdn.zto.com/fs41/M0B/F5/FD/CgRReWSafi-AQwy2AAAEsx1bA00534.png',
     eventId: 'service_worker'
   }
 }
@@ -152,7 +154,7 @@ export const normal = {
     title: '账单管理',
     detail: '',
     url: '/pagesPackage/bill-management/bill-management',
-    guideUrl: '/pages/guide/bill-management/index',
+    guideUrl: '/my/guide/bill-management/index',
     oldKey: 'olduser-bill',
     eventId: 'home_bill_management'
   },

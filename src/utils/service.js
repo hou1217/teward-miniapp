@@ -5,8 +5,8 @@ const { zcat } = require('./zcat.uni.min.js')
 
 const CONTENT_TYPE = 'application/x-www-form-urlencoded; charset=UTF-8'
 
-export const ENV = 'pro'
-const TAG = 'kdgjv31310fat'
+export const ENV = 'test'
+const TAG = 'kdgjv31280fat'
 
 export const baseUrl = {
   dev: 'https://kdgjxcx.gw-dev.ztosys.com',
@@ -259,7 +259,7 @@ export const invokeAuthenticate = (url, params, version) => {
     if (ENV === 'test') {
       params.header['x-dubbo-tag'] = TAG
     }else if (ENV === 'test3') {
-      params.header['x-dubbo-tag'] = 'fat3'
+      params.header['x-dubbo-tag'] = TAG
     } else if (ENV === 'pre') {
       params.header['x-dubbo-tag'] = 'pre'
     }
@@ -296,8 +296,8 @@ function invokePermit(url, params, version) {
     if (ENV === 'test') {
       params.header['x-dubbo-tag'] = TAG
     } else if (ENV === 'test3') {
-      params.header['x-dubbo-tag'] = 'fat3'
-    }else if (ENV === 'pre') {
+      params.header['x-dubbo-tag'] = TAG
+    } else if (ENV === 'pre') {
       params.header['x-dubbo-tag'] = 'pre'
     }
     if (version) {
@@ -316,7 +316,7 @@ function invokePermitNoOpenid(url, params, _rm, version) {
   if (ENV === 'test') {
     params.header['x-dubbo-tag'] = TAG
   } else if (ENV === 'test3') {
-    params.header['x-dubbo-tag'] = 'fat3'
+    params.header['x-dubbo-tag'] = TAG
   } else if (ENV === 'pre') {
     params.header['x-dubbo-tag'] = 'pre'
   }

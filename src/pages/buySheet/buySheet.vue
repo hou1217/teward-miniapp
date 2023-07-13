@@ -20,13 +20,13 @@
               <view class="type-value-txt">{{
                 siteCheckedAccount.siteCode ? siteCheckedAccount.siteName : '请选择合作网点'
               }}</view>
-              <image
-                v-if="siteCheckedAccount.siteCode"
-                class="clear-img"
-                src="https://fscdn.zto.com/fs41/M02/E4/72/CgRReWPthl-ALSTGAAABK0V0xqc245.png"
-                mode="aspectFit"
-                @tap.stop="clearSite"
-              />
+              <view v-if="siteCheckedAccount.siteCode" class="shan" @tap.stop="clearSite">
+                <image
+                  class="clear-img"
+                  src="https://fscdn.zto.com/fs41/M02/E4/72/CgRReWPthl-ALSTGAAABK0V0xqc245.png"
+                  mode="aspectFit"
+                />
+              </view>
               <image
                 class="arrow"
                 src="https://fscdn.zto.com/fs21/M00/9D/A8/CgRRhWQO5n2AQI6qAAACZt_HDYE595.png"
@@ -45,13 +45,13 @@
                     }${sheetCheckedAccount.eleNo || ''}`
                   : '请选择面单账号'
               }}</view>
-              <image
-                v-if="sheetCheckedAccount.eleNo"
-                class="clear-img"
-                src="https://fscdn.zto.com/fs41/M02/E4/72/CgRReWPthl-ALSTGAAABK0V0xqc245.png"
-                mode="aspectFit"
-                @tap.stop="clearEleNo"
-              />
+              <view v-if="sheetCheckedAccount.eleNo" class="shan" @tap.stop="clearEleNo">
+                <image
+                  class="clear-img"
+                  src="https://fscdn.zto.com/fs41/M02/E4/72/CgRReWPthl-ALSTGAAABK0V0xqc245.png"
+                  mode="aspectFit"
+                />
+              </view>
               <image
                 class="arrow"
                 src="https://fscdn.zto.com/fs21/M00/9D/A8/CgRRhWQO5n2AQI6qAAACZt_HDYE595.png"
@@ -101,11 +101,14 @@
       <view class="sheet-type">
         <view class="type-title">面单单价</view>
         <view
+          v-if="!isSettlementMode"
           class="type-value"
           :class="{ gray: sheetType === 'account' ? !payPriceSite.unitPrice : !payPriceMobile.unitPrice }"
           >{{ (sheetType === 'account' ? payPriceSite.unitPrice : payPriceMobile.unitPrice) || '暂无单价'
-          }}{{ (sheetType === 'account' ? payPriceSite.unitPrice : payPriceMobile.unitPrice) ? '元' : '' }}</view
+          }}{{ (sheetType === 'account' ? payPriceSite.unitPrice : payPriceMobile.unitPrice) ? '元' : '' }}
+          {{ (sheetType === 'account' ? payPriceSite.unitPrice : payPriceMobile.unitPrice) ? '(现结)' : '' }}</view
         >
+        <view v-if="isSettlementMode" class="type-value">线下结算</view>
       </view>
       <view
         class="sheet-type last linefeed"
@@ -141,25 +144,30 @@
     </view>
     <view class="sheet-paytype">
       <view class="paytype-title">支付方式</view>
-      <view class="paytype-box">
-        <view
-          class="paytype-icon"
-          :class="[{ weixin: platfrom === 'weixin' }, { alipay: platfrom === 'alipay' }]"
-        ></view>
-        <view class="paytype-name">{{ platfrom === 'weixin' ? '微信支付' : '支付宝' }}</view>
-        <view v-if="platfrom === 'alipay'" class="paytype-hint">0手续费</view>
-        <view class="paytype-icon select" :class="{ radio: payTyper === 1 }" @click="onChangePayType(1)"></view>
+      <view v-if="isSettlementMode" class="paytype-box">
+        <view class="paytype-icon settlementMode"></view>
+        <view class="paytype-name">线下结算</view>
+        <view class="paytype-icon select" :class="{ radio: true }"></view>
       </view>
-      <view v-if="platfrom === 'weixin' && showWallet">
+      <block v-if="!isSettlementMode">
         <view class="paytype-box">
+          <view
+            class="paytype-icon"
+            :class="[{ weixin: platfrom === 'weixin' }, { alipay: platfrom === 'alipay' }]"
+          ></view>
+          <view class="paytype-name">{{ platfrom === 'weixin' ? '微信支付' : '支付宝' }}</view>
+          <view v-if="platfrom === 'alipay'" class="paytype-hint">0手续费</view>
+          <view class="paytype-icon select" :class="{ radio: payTyper === 1 }" @click="onChangePayType(1)"></view>
+        </view>
+        <view v-if="platfrom === 'weixin' && showWallet" class="paytype-box">
           <view class="paytype-icon wallet"></view>
           <view class="paytype-name">钱包支付（余额：{{ walletObj.totalMoney }}）</view>
           <view v-if="reduceMoney" class="paytype-name nomoney">余额不足</view>
           <view class="paytype-icon select" :class="{ radio: payTyper === 2 }" @click="onChangePayType(2)"></view>
         </view>
-      </view>
 
-      <view class="paytype-more">更多支付方式接入中...</view>
+        <view class="paytype-more">更多支付方式接入中...</view>
+      </block>
     </view>
     <view class="pay-history" @tap="toBuySheetHistory">充值记录</view>
     <view class="pay-agreement" @tap="agreementChecked = !agreementChecked">
@@ -172,8 +180,8 @@
     <view class="sheet-footer">
       <view class="sheet-amount" @tap="checkPrice">
         应付金额：
-        <view class="amount-text">{{ sheetAmount.totalFee || '-' }}</view>
-        <view class="amount-icon" :class="{ open: pricePopupSwitch }"></view>
+        <view class="amount-text">{{ !isSettlementMode ? sheetAmount.totalFee : '' || '-' }}</view>
+        <view v-if="!isSettlementMode" class="amount-icon" :class="{ open: pricePopupSwitch }"></view>
       </view>
       <view class="sheet-submit" @tap="onPay">立即充值</view>
     </view>
@@ -218,6 +226,14 @@
       :item="item"
       @success="phoneCheckSuccess"
     ></mobile-verification>
+    <!-- 月结立即充值二次确认弹窗 -->
+    <settlementModeConfirm
+      ref="settlementModeConfirm"
+      :btnList="btnList"
+      :numChecked="numChecked"
+      @concel="concelSettlement"
+      @confirm="confirmSettlement"
+    ></settlementModeConfirm>
   </view>
 </template>
 
@@ -225,12 +241,14 @@
 import { SceneWallet } from 'ep-open-tool-mini'
 import { mapState, mapMutations } from 'vuex'
 import { getPlatform } from '@/utils/compatible'
+import { PAY_TYPE } from '@/constants/constants'
 import { isMobile, debounce } from '../../utils/util'
 import price from './components/price/price'
 import loginHint from './components/loginHint'
 import agreement from './components/agreement'
 import sheetListByMobile from './components/sheetListByMobile'
 import mobileVerification from './components/mobileVerification'
+import settlementModeConfirm from './components/settlementModeConfirm/settlementModeConfirm'
 import { showTip } from '@/utils/util'
 import {
   wxGetUserInfo,
@@ -256,7 +274,8 @@ export default {
     sheetListByMobile,
     price,
     loginHint,
-    mobileVerification
+    mobileVerification,
+    settlementModeConfirm
   },
   data() {
     return {
@@ -286,7 +305,18 @@ export default {
       from: '',
       isFirstLoad: true,
       orderNo: undefined,
-      authCode: ''
+      authCode: '',
+      btnList: [
+        {
+          name: '取消',
+          event: 'concel'
+        },
+        {
+          name: '确认',
+          event: 'confirm',
+          active: true
+        }
+      ]
     }
   },
   computed: {
@@ -303,6 +333,19 @@ export default {
       const amount = Number(totalFee)
       const walletMoney = Number(totalMoney)
       return walletMoney < amount && this.payTyper === 2
+    },
+    // 判断是月结支付方式
+    isSettlementMode() {
+      const { sheetType, payPriceSite, payPriceMobile } = this
+      let payPrice
+      if (sheetType === 'account') {
+        payPrice = payPriceSite
+      } else if (sheetType === 'mobile') {
+        payPrice = payPriceMobile
+      }
+      const flag = payPrice && payPrice.settlementMode === PAY_TYPE.OFFLINEMONTHLY
+      // console.log('-----flag', flag)
+      return flag
     }
   },
   onLoad(options) {
@@ -359,7 +402,8 @@ export default {
         const priceObj = {
           unitPrice: result.unitPrice,
           maxBuyCount: result.maxBuyCount,
-          minBuyCount: result.minBuyCount
+          minBuyCount: result.minBuyCount,
+          settlementMode: result.settlementMode
         }
         // 储存选中网点
         this.SET_SITE_CHECKED_ACCOUNT(objSite)
@@ -525,15 +569,19 @@ export default {
           siteCode: sheetChecked.siteCode,
           quantity: this.numChecked
         }
-        // 1-支付宝, 2-汇付-微信支付,3-汇付-企业网银支付,4-汇付-个人网银支付,5-汇付-线下银行卡转账,6-汇付-支付宝，7-支付宝-支付宝小程序支付，8-支付宝-支付宝H5支付，9-支付宝-app端支付
+        // 1-支付宝支付，2-汇付-微信支付，3-汇付-企业网银支付，4-汇付-个人网银支付，5-汇付-线下银行卡转账，6-汇付-支付宝，7-支付宝-支付宝小程序支付，8-支付宝-支付宝H5支付，9-支付宝-app端支付，10-钱包-pc支付，11-钱包-小程序支付，12-钱包-app支付，13-线下月结' ;
         if (this.platfrom === 'alipay') {
           params.payType = 7
+        }
+
+        if (this.isSettlementMode) {
+          params.payType = 13
         }
         const res = await getPayFee(params)
         if (res.status && res.result) {
           const payPrice = this.getPayPrice()
           this.sheetAmount = res.result
-          this.sheetAmount.price = payPrice.unitPrice.toString()
+          this.sheetAmount.price = payPrice.unitPrice ? payPrice.unitPrice.toString() : null
           this.sheetAmount.qunantity = this.numChecked
         } else {
           uni.showToast({
@@ -660,6 +708,9 @@ export default {
     },
     // 查看金额详情
     checkPrice() {
+      if (this.isSettlementMode) {
+        return
+      }
       if (this.pricePopupSwitch) {
         this.$refs.pricePopup.close()
       } else {
@@ -763,8 +814,15 @@ export default {
       })
     },
     // 立即充值
-    onPay() {
+    onPay: debounce(function() {
       app.globalData.zcatTrack('面单充值下单页', '提交按钮')
+      const flag = this.judgingConditions()
+      if (flag) {
+        // 判断条件成立
+        this.payTypePay()
+      }
+    }, 500),
+    judgingConditions() {
       const sheetChecked = this.getSheetChecked()
       if (!this.siteCheckedAccount.siteCode && this.sheetType === 'account') {
         uni.showToast({
@@ -772,7 +830,7 @@ export default {
           icon: 'none',
           mask: true
         })
-        return
+        return false
       }
       if (!this.realMobile && this.sheetType === 'mobile') {
         uni.showToast({
@@ -780,7 +838,7 @@ export default {
           icon: 'none',
           mask: true
         })
-        return
+        return false
       }
       if (!sheetChecked || !sheetChecked.eleNo) {
         uni.showToast({
@@ -788,23 +846,25 @@ export default {
           icon: 'none',
           mask: true
         })
-        return
+        return false
       }
+      // console.log('-----sheetAmount:',this.sheetAmount)
+      // console.log('-----qunantity:', this.sheetAmount && this.sheetAmount.qunantity)
       if (!this.sheetAmount || !this.sheetAmount.qunantity) {
         uni.showToast({
           title: '请输入充值数量',
           icon: 'none',
           mask: true
         })
-        return
+        return false
       }
-      if (this.payTyper === 2 && this.reduceMoney) {
+      if (!this.isSettlementMode && this.payTyper === 2 && this.reduceMoney) {
         uni.showToast({
           title: '钱包余额不足',
           icon: 'none',
           mask: true
         })
-        return
+        return false
       }
       if (!this.agreementChecked) {
         uni.showToast({
@@ -812,11 +872,19 @@ export default {
           icon: 'none',
           mask: true
         })
-        return
+        return false
       }
+      return true
+    },
+    payTypePay() {
       if (this.paySwitch) {
         this.paySwitch = false
         uni.showLoading()
+        if (this.isSettlementMode) {
+          uni.hideLoading()
+          this.settlementModeTwoConfirm()
+          return
+        }
         if (this.payTyper === 2) {
           this.onWalletPay()
           return
@@ -829,17 +897,53 @@ export default {
         }
       }
     },
+    // 下月结单
+    async onSettlementMode() {
+      const that = this
+      const sheetChecked = this.getSheetChecked()
+      const params = {
+        siteCode: sheetChecked.siteCode, // 网点code
+        electronicAccount: sheetChecked.eleNo, // 面单账号
+        price: this.sheetAmount.price, // 单价
+        qunantity: this.sheetAmount.qunantity // 充值数量
+      }
+      const orderRes = await createRechargeAppOrder(params)
+      if (orderRes.status && orderRes.result) {
+        uni.hideLoading()
+        if ([201, 202].indexOf(orderRes.statusCode) !== -1) {
+          console.log('-----201-202:', orderRes)
+          showTip(orderRes.message || '下单成功', '', 2000)
+        }
+        app.globalData.zcatTrack(this.authCode, orderRes.result, '线下月结下单')
+        const payRes = await toAppPay({ orderNo: orderRes.result, payType: 13 })
+        if (payRes.status) {
+          that.paySwitch = true
+          // 支付成功后清空页面数据
+          that.clearPageData()
+          that.toBuySheetHistory()
+        } else {
+          that.paySwitch = true
+          uni.showToast({
+            title: payRes.message,
+            icon: 'none',
+            mask: true
+          })
+        }
+      } else {
+        that.paySwitch = true
+        uni.hideLoading()
+        uni.showToast({
+          title: orderRes.message,
+          icon: 'none',
+          mask: true
+        })
+      }
+    },
     // 钱包 - 充值逻辑
     async onWalletPay() {
       const that = this
       const sheetChecked = this.getSheetChecked()
       const params = {
-        // payType: 11, // 1-支付宝, 2-汇付-微信支付,3-汇付-企业网银支付,4-汇付-个人网银支付,5-汇付-线下银行卡转账,6-汇付-支付宝，7-支付宝-支付宝小程序支付，8-支付宝-支付宝H5支付，9-支付宝-app端支付, 11-小程序-钱包支付
-        // shopName: sheetChecked.shopName, // 商户名称
-        // transFeePayerType: 1, // 服务费承担方
-        // totalFee: this.sheetAmount.totalFee, // 总费用
-        // serviceAmount: this.sheetAmount.serviceFee, // 服务费
-        // payFee: this.sheetAmount.payFee, // 面单费
         siteCode: sheetChecked.siteCode, // 网点code
         electronicAccount: sheetChecked.eleNo, // 面单账号
         price: this.sheetAmount.price, // 单价
@@ -1152,6 +1256,21 @@ export default {
         }
         this.orderNo = undefined
       })
+    },
+    settlementModeTwoConfirm() {
+      this.$refs.settlementModeConfirm.open()
+      this.paySwitch = true
+    },
+    concelSettlement() {
+      this.$refs.settlementModeConfirm.close()
+    },
+    confirmSettlement() {
+      this.$refs.settlementModeConfirm.close()
+      if (this.paySwitch) {
+        this.paySwitch = false
+        uni.showLoading()
+        this.onSettlementMode()
+      }
     }
   }
 }

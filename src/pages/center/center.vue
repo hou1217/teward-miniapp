@@ -156,11 +156,15 @@
         </view>
       </view>
     </van-popup>
+    <!-- <view v-if="isTest">
+      <input v-model="shareCode" style="width: 100%;border:1px solid #cccccc" type="text" />
+      <button @click="goKefu">客户编码</button>
+    </view> -->
   </block>
 </template>
 <script module="f" lang="wxs" src="../../utils/filter.wxs"></script>
 <script>
-import vanPopup from '../../components/popup/index'
+import vanPopup from '@/components/popup/index'
 import {
   getCustomerUserInfo,
   wxGetUserInfo,
@@ -171,7 +175,7 @@ import {
   walletRegisterQueryApi
 } from '@/utils/service'
 import { menuList } from './data/data.js'
-import { showTip } from '@/utils/util.js'
+// import { ENV } from '@/utils/service'
 const app = getApp()
 
 export default {
@@ -228,7 +232,8 @@ export default {
       shortLinkCode: undefined,
       showWallet: false,
       walletObj: {},
-      isShowYueAlert: false
+      isShowYueAlert: false,
+      shareCode: ''
     }
   },
   computed: {
@@ -236,6 +241,9 @@ export default {
       const { showWallet, needLogin } = this
       return !!(!needLogin && showWallet)
     }
+    // isTest() {
+    //   return ENV !== 'pro'
+    // }
   },
   /**
    * 生命周期函数--监听页面加载
@@ -262,6 +270,11 @@ export default {
     this.onShowClone3389()
   },
   methods: {
+    goKefu() {
+      uni.navigateTo({
+        url: `/pagesPackage/customerBusinessCard/checkLinkCode/checkLinkCode?shareCode=${this.shareCode}`
+      })
+    },
     onDown() {
       uni.navigateTo({
         url: `/pagesActivity/wechatList/wechatList`
@@ -567,7 +580,7 @@ export default {
      */
     toRealName() {
       uni.navigateTo({
-        url: '../realName/realName'
+        url: '/my/realName/realName'
       })
     },
 

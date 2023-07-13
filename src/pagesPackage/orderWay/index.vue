@@ -120,7 +120,7 @@
 </template>
 
 <script>
-import vanPopup from '../../components/popup/index';
+import vanPopup from '@/components/popup/index';
 import {
   getTraceInfo,
   wxGetUserInfo,

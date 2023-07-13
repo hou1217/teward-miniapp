@@ -45,14 +45,12 @@
 </template>
 
 <script>
-import searchTime from '../../pages/components/searchTime/searchTime';
-import order from '../../pages/components/orderList/orderList';
-import empty from '../../pages/components/empty/empty';
-import vanPopup from '../../components/popup/index';
-import { findWithParamsMini, sendOrders, wxGetUserInfo, login, miniappLogin, wxLogin } from '../../utils/service';
-import regeneratorRuntime from '../../libs/regenerator';
-import utils from '../../utils/util';
-import { dto } from '../../utils/userDto';
+import searchTime from '@/components/searchTime/searchTime';
+import order from '@/components/orderList/orderList';
+import empty from '@/components/empty/empty';
+import vanPopup from '@/components/popup/index';
+import { findWithParamsMini, sendOrders, wxGetUserInfo, login, miniappLogin, wxLogin } from '@/utils/service';
+import utils from '@/utils/util';
 const app = getApp();
 export default {
     components: {

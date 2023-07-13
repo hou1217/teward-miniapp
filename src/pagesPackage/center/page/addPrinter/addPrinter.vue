@@ -45,10 +45,8 @@
 </template>
 
 <script>
-import { cloudPrintScan, queryUserLastPrinter, queryDeviceDeploy, getPrinterConfig } from '../../../../utils/service.js';
-import util from '../../../../utils/util.js';
-import { Printer, BleWrapper, BleUtil } from '../../../../service/blePrinter';
-import regeneratorRuntime from '../../../../libs/regenerator';
+import { cloudPrintScan, getPrinterConfig } from '@/utils/service.js';
+import { BleUtil } from '@/service/blePrinter';
 const app = getApp();
 export default {
     data() {

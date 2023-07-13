@@ -364,11 +364,9 @@
 
 <script>
 import { mapMutations } from 'vuex'
-import vanPopup from '../../../../components/popup/index'
+import vanPopup from '@/components/popup/index'
 import {
   getElectronicInfo,
-  getProtocolSatffElectronicInfo,
-  getProtocolSatffElectronicInfoNew,
   queryElectronicMiniAndAppApi,
   queryProtocolInfo,
   getStaffInfoByCode,
@@ -383,11 +381,10 @@ import {
   deleteShareAccount,
   getPayPrice,
   queryCurrentUserBindedSheet
-} from '../../../../utils/service.js'
-import hintDialog from '../../../../pages/buySheet/components/hintDialog'
-import regeneratorRuntime from '../../../../libs/regenerator'
-import { showToast, showModal, getQueryVariable } from '../../../../utils/util.js' // import { list } from '../../../../service/data.js'
-import priceHint from '../../../../pages/buySheet/mixins/priceHint.js'
+} from '@/utils/service.js'
+import hintDialog from '@/pages/buySheet/components/hintDialog'
+import { showToast,  getQueryVariable } from '@/utils/util.js' 
+import priceHint from '@/pages/buySheet/mixins/priceHint.js'
 
 const app = getApp()
 export default {
@@ -1036,6 +1033,7 @@ export default {
       const that = this
       if (that.isPaying) return
       that.isPaying = true
+      uni.showLoading()
       const params = {
         sheetAccount: sheet.electronicAccount,
         siteCode: sheet.siteCode,
@@ -1062,6 +1060,7 @@ export default {
       }
       const res = await getPayPrice(params)
       this.isPaying = false
+      uni.hideLoading()
       if (res.status) {
         if (res && res.result && res.result.unitPrice) {
           // 储存选中网点

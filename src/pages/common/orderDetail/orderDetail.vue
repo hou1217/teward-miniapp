@@ -156,8 +156,7 @@
 </template>
 
 <script>
-import { BleUtil } from '../../../service/blePrinter';
-import regeneratorRuntime from '../../../libs/regenerator';
+import { BleUtil } from '@/service/blePrinter';
 import {
 	selectOrderInfoV2,
 	printOrders,
@@ -168,12 +167,11 @@ import {
 	getJdOrderData,
 	signPddMethodMini,
 	pddReceiverAddress,
-	pddReceiverPhone,
 	pddReceiverName
-} from '../../../utils/service';
-import wxbarcode from '../../../components/barcode/index';
+} from '@/utils/service';
+import wxbarcode from '@/components/barcode/index';
 
-const utils = require('../../../utils/util');
+const utils = require('@/utils/util');
 
 const app = getApp();
 export default {

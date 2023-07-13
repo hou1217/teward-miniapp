@@ -129,20 +129,17 @@
 </template>
 
 <script>
-import vanPopup from '../../../../components/popup/index'
+import vanPopup from '@/components/popup/index'
 import {
   queryDeviceDeploy,
-  deleteDeviceDeploy,
   cloudPrintScan,
-  updateDeviceLabel,
   wxGetUserInfo,
   login,
   miniappLogin,
   wxLogin
-} from '../../../../utils/service.js'
-import { BleUtil } from '../../../../service/blePrinter'
-import { isBlank, getQueryVariable } from '../../../../utils/util.js'
-import regeneratorRuntime from '../../../../libs/regenerator'
+} from '@/utils/service.js'
+import { BleUtil } from '@/service/blePrinter'
+import {  getQueryVariable } from '@/utils/util.js'
 import bottomPrinter from '../../../components/bottomPrinter/bottomPrinter'
 
 const app = getApp()

@@ -812,31 +812,26 @@
 
 <script>
 import iIcon from '@/components/icon/index';
-import vanPopup from '../../../components/popup/index';
-const utils = require('../../../utils/util');
+import vanPopup from '@/components/popup/index';
+const utils = require('@/utils/util');
 
 import {
   selectOrderList,
-  GetProtocolDetailsByUser,
   zztOrderNumberBat,
   getUserElectrialInfoMini,
   getMailNo,
   checkPrintOrderMini,
   deleteOrder,
-  setUserHobby,
   wxGetUserInfo,
   miniappLogin,
   login,
   sumbitProxyOrder,
   getStaffInfoByCode,
   getCustomerUserInfo,
-  queryShareAccount,
   wxLogin,
   pageAddress
-} from '../../../utils/service';
-import { BleUtil } from '../../../service/blePrinter';
-import regeneratorRuntime from '../../../libs/regenerator';
-import printOrder from '../../../service/print';
+} from '@/utils/service';
+import printOrder from '@/service/print';
 const helpUrl =
   'https://mp.weixin.qq.com/s?__biz=MzI4NTkzODEzMQ==&mid=2247485002&idx=1&sn=2bd10ed6bdda6f28a490b09bfa374281&chksm=ebe5def6dc9257e0f626008c2df7050e6f1c98b0659b63daeb7d3e679d76d8cfecc83a8ed7d5&token=1185554619&lang=zh_CN#rd';
 const app = getApp();

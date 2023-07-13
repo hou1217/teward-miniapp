@@ -51,12 +51,10 @@
 
 <script>
 import filter from '../../../../pages/components/filter/filter';
-import empty from '../../../../pages/components/empty/empty';
-import { generateShevlesNo, bbkQueryProductList, addShevles, getDefaultSendAddress } from '../../../../utils/service.js';
-import regeneratorRuntime from '../../../../libs/regenerator';
-import { dto } from '../../../../utils/userDto';
+import empty from '@/components/empty/empty';
+import { generateShevlesNo, bbkQueryProductList, addShevles, getDefaultSendAddress } from '@/utils/service.js';
 
-const utils = require('../../../../utils/util.js');
+const utils = require('@/utils/util.js');
 
 const app = getApp();
 export default {

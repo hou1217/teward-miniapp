@@ -83,18 +83,16 @@
 </template>
 
 <script>
-import vanPopup from '../../../../components/popup/index'
+import vanPopup from '@/components/popup/index'
 import {
   profileGetMiniAppShops,
   wxGetUserInfo,
   login,
   miniappLogin,
   wxLogin,
-  getShopsBaseInfoApi,
-  onlineAuthShopApi
-} from '../../../../utils/service'
-import regeneratorRuntime from '../../../../libs/regenerator'
-import { showToast } from '../../../../utils/util'
+  getShopsBaseInfoApi
+} from '@/utils/service'
+import { showToast } from '@/utils/util'
 
 const app = getApp()
 const helpUrl =

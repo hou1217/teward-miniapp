@@ -40,11 +40,19 @@ body {
           }
         }
       }
-      .clear-img{
-        width: 21rpx;
-        height: 21rpx;
-        margin: 0 20rpx;
+      .shan {
+        width: 61rpx;
+        height: 52rpx;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        .clear-img{
+          width: 21rpx;
+          height: 21rpx;
+          // margin: 0 20rpx;
+        }
       }
+      
       .arrow {
         width: 36rpx;
         height: 36rpx;
@@ -197,6 +205,10 @@ body {
         }
         &.wallet{
           background: url("https://fscdn.zto.com/fs41/M00/FB/52/CgRReWQ-CKaAX6kqAAAIZvHX9t8623.png") no-repeat;
+          background-size: 40rpx;
+        }
+        &.settlementMode{
+          background: url("https://fscdn.zto.com/fs8/M04/3C/4A/CgRUnWSj9vuAJgymAAAEUYfqVIk746.png") no-repeat;
           background-size: 40rpx;
         }
         &.select{

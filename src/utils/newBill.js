@@ -1,7 +1,5 @@
 import { newBillOrigin } from './service.js';
 import dayjs from 'dayjs'
-// const moment = require('@/libs/moment.js');
-
 const app = getApp();
 
 const getUserName = () => {

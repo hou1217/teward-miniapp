@@ -3,7 +3,7 @@
  * @Author dongxu1006
  * Created on 2023/1/30 9:25
  */
-import { baseUrl, invokeAuthenticate } from '../../utils/service'
+import { baseUrl, invokeAuthenticate } from '@/utils/service'
 
 /**
  * 获取客户名片电子面单信息
@@ -81,4 +81,16 @@ export const getGraphicCodeApi = ({ type = 9 } = {}) => {
  */
 export const hasUnboundSheetListApi = ({ keyword = '' } = {}) => {
   return invokeAuthenticate(`${baseUrl}/hasUnboundSheetList`, { data: { keyword } }, '1')
+}
+/**
+ * 根据客户码绑定所有面单
+ * @param shortLinkCode 短链，customerCode 客户编码
+ * @returns {Promise<unknown>}
+ */
+export const bindElectronicAccountByCustomerCodeApi = ({ shortLinkCode = '', customerCode = '' } = {}) => {
+  return invokeAuthenticate(
+    `${baseUrl}/bindElectronicAccountByCustomerCode`,
+    { data: { shortLinkCode, customerCode } },
+    '1'
+  )
 }

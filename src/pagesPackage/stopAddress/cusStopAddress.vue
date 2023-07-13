@@ -96,12 +96,11 @@
 </template>
 
 <script>
-import vanPopup from '../../components/popup/index'
+import vanPopup from '@/components/popup/index'
 import regionWithHot from '../../components/region/regionWithHot.vue'
-import empty from '../../pages/components/empty/empty'
+import empty from '@/components/empty/empty'
 import {
   cannotArriveListMini,
-  cannotArriveLimitMini,
   exportMiniStopArea,
   getMiniFileUrl,
   wxGetUserInfo,
@@ -112,10 +111,6 @@ import {
 } from '../../utils/service'
 
 const app = getApp()
-// #ifdef MP-WEIXIN
-const plugin = requirePlugin('WechatSI')
-const manager = plugin.getRecordRecognitionManager()
-// #endif
 const utils = require('../../utils/util')
 
 export default {
