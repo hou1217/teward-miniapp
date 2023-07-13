@@ -417,6 +417,7 @@ export default {
   methods: {
     // 添加店铺
     addShop() {
+      getApp().globalData.zcatTrack('待打印', '添加店铺')
       if (!this.handleUserAuth()) {
         return
       }
@@ -549,6 +550,7 @@ export default {
 
     // 开始查询条件选择
     async onTime(e) {
+      getApp().globalData.zcatTrack('待打印', '筛选')
       if (!this.handleUserAuth()) {
         return
       }

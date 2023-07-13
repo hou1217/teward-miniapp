@@ -61,8 +61,8 @@ export const menu = {
     detail: '',
     url: '/my/batchAfterSale/batchAfterSale',
     guideUrl: '/my/batchAfterSale/batchAfterSale',
-    right: true,
-    rightTips: 'https://fscdn.zto.com/fs41/M0B/86/FF/CgRRbWSafi-AIMwWAAAEjFviijE310.png',
+    // right: true,
+    // rightTips: 'https://fscdn.zto.com/fs41/M0B/86/FF/CgRRbWSafi-AIMwWAAAEjFviijE310.png',
     oldKey: 'mutilAfterSales',
     eventId: 'mutilAfterSales'
   },
@@ -103,6 +103,8 @@ export const menu = {
     url: undefined,
     guideUrl: '',
     oldKey: '',
+    right: true,
+    rightTips: 'https://fscdn.zto.com/fs41/M0B/F5/FD/CgRReWSafi-AQwy2AAAEsx1bA00534.png',
     eventId: 'service_worker'
   }
 }
