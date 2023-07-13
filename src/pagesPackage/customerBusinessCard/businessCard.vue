@@ -163,7 +163,8 @@ import { copyValue } from '../../utils/util'
 import {
   queryCrmCustomerCardApi,
   queryCrmCustomerSecretApi,
-  queryOfflineSheetSecretApi
+  queryOfflineSheetSecretApi,
+  bindElectronicAccountByCustomerCodeApi
 } from '@/api/customerBusinessCard/index.js'
 
 const app = getApp()
@@ -279,11 +280,15 @@ export default {
     },
     toLeaflet() {
       app.globalData.zcatTrack('客户名片信息', '点击-快递管家入口')
+      // uni.navigateTo({
+      //   url: `./leaflet?shortLinkCode=${encodeURIComponent(this.shortLinkCode)}&crmCustomerCode=${
+      //     this.customerInfo.crmCustomerCode
+      //   }`
+      // })
       uni.navigateTo({
-        url: `./leaflet?shortLinkCode=${encodeURIComponent(this.shortLinkCode)}&crmCustomerCode=${
-          this.customerInfo.crmCustomerCode
-        }`
+        url: `/pages/index/index`
       })
+      this.bindElectronicAccountByCustomerCode()
     },
     toOpenPlatform() {
       if (!this.openPlatformUrl) return
@@ -358,6 +363,22 @@ export default {
           })
         }
       })
+    },
+    // 自动绑定用户名下所有面单
+    async bindElectronicAccountByCustomerCode() {
+      const { status, message } = await bindElectronicAccountByCustomerCodeApi({
+        shortLinkCode: this.shortLinkCode,
+        customerCode: this.customerInfo.crmCustomerCode
+      })
+      if (status) {
+        console.log('全部绑定了')
+      } else {
+        uni.showToast({
+          title: message,
+          icon: 'none',
+          mask: true
+        })
+      }
     }
   }
 }
