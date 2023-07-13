@@ -273,6 +273,8 @@ export default {
   background: #fff;
   width: 750rpx;
   height: 100vh;
+  box-sizing: border-box;
+  overflow: hidden;
   .send-main-container {
     width: 750rpx;
     padding-top: 0;
