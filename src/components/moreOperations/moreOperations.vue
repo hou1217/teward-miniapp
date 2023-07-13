@@ -689,6 +689,7 @@ import {
 } from '@/utils/service'
 import { BleUtil } from '@/service/blePrinter'
 import { checkStarTemplateAndUnNormalElectornic } from '@/utils/template_util'
+
 const app = getApp()
 export default {
   components: {
@@ -2391,7 +2392,7 @@ export default {
     },
 
     // 显示电子面单列表
-     showEfaceList() {
+    showEfaceList() {
       if (!this.canShow) {
         app.globalData.startPrinting = true
         this.onClose()
