@@ -1790,7 +1790,7 @@ export default {
                 if (res.confirm) {
                   that.onClose()
                   uni.navigateTo({
-                    url: '../index/page/banner/banner'
+                    url: '/pages/index/page/banner/banner'
                   })
                 } else if (res.cancel) {
                   that.onClose()
@@ -1810,7 +1810,7 @@ export default {
                 if (res.confirm) {
                   that.onClose()
                   uni.navigateTo({
-                    url: '../index/page/banner/banner'
+                    url: '/pages/index/page/banner/banner'
                   })
                 } else if (res.cancel) {
                   that.onClose()
@@ -2412,7 +2412,7 @@ export default {
     // 编辑快递
     handleEditExpress() {
       uni.navigateTo({
-        url: `../components/editExpress/editExpress?list=${JSON.stringify(this.list)}`
+        url: `/pages/components/editExpress/editExpress?list=${JSON.stringify(this.list)}`
       })
       this.onClose()
     },
