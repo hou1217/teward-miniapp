@@ -92,7 +92,7 @@
           ></view>
         </view>
       </view>
-      <view v-for="(outerItem, outerIndex) in menuList" :key="outerIndex" class="advancedTools">
+      <view v-for="(outerItem, outerIndex) in menuFunList" :key="outerIndex" class="advancedTools">
         <!-- 工具栏标题：常用工具&更多服务 -->
 
         <view class="title">{{ outerItem.title }}</view>
@@ -172,9 +172,10 @@ import {
   login,
   wxLogin,
   cancelUserBind,
-  walletRegisterQueryApi
+  walletRegisterQueryApi,
+  getPropertiesFromApollo
 } from '@/utils/service'
-import { menuList } from './data/data.js'
+import { menuList, menu } from './data/data.js'
 // import { ENV } from '@/utils/service'
 const app = getApp()
 
@@ -233,23 +234,73 @@ export default {
       showWallet: false,
       walletObj: {},
       isShowYueAlert: false,
-      shareCode: ''
+      shareCode: '',
+      openServiceFlag: false
     }
   },
   computed: {
     isShowWallet() {
       const { showWallet, needLogin } = this
       return !!(!needLogin && showWallet)
+    },
+    menuFunList() {
+      const { openServiceFlag } = this
+      if (openServiceFlag === 'true') {
+        return [
+          {
+            title: '常用服务',
+            subMenu: [
+              menu.tools_face_sheet,
+              menu.send_address,
+              menu.receive_address,
+              menu.home_template,
+              menu.tools_printer
+            ]
+          },
+          {
+            title: '更多服务',
+            subMenu: [
+              menu.center_chongzhi,
+              menu.shop_mange,
+              menu.tools_my_goods,
+              menu.tool_my_agent,
+              menu.reminder_settings,
+              menu.online_services
+            ]
+          }
+        ]
+      }
+      return [
+        {
+          title: '常用服务',
+          subMenu: [
+            menu.tools_face_sheet,
+            menu.send_address,
+            menu.receive_address,
+            menu.home_template,
+            menu.tools_printer
+          ]
+        },
+        {
+          title: '更多服务',
+          subMenu: [
+            menu.center_chongzhi,
+            menu.shop_mange,
+            menu.tools_my_goods,
+            menu.tool_my_agent,
+            menu.reminder_settings,
+            menu.services_feedback
+          ]
+        }
+      ]
     }
-    // isTest() {
-    //   return ENV !== 'pro'
-    // }
   },
   /**
    * 生命周期函数--监听页面加载
    */
   onLoad(options) {
     console.log(app.globalData.store.getters)
+    this.getOpenService()
   },
   /**
    * 生命周期函数--监听页面初次渲染完成
@@ -394,6 +445,15 @@ export default {
     yueAlert() {
       this.isShowYueAlert = !this.isShowYueAlert
     },
+    getOpenService() {
+      getPropertiesFromApollo({
+        apolloKey: 'xcxgateway.feedBackFlag'
+      }).then(res => {
+        if (res.status) {
+          this.openServiceFlag = res.result
+        }
+      })
+    },
     /**
      * 页面跳转
      */
@@ -403,6 +463,7 @@ export default {
       }
       this.isLoading = true
       const url = e.currentTarget.dataset.url
+      const eventid = e.currentTarget.dataset.eventid
       if (!url || !this.handleUserAuth()) {
         setTimeout(() => {
           this.isLoading = false
@@ -410,14 +471,7 @@ export default {
         return
       }
       this.isLoading = false
-      // uni.navigateTo({
-      // 	url: url
-      // });
       if (!uni.getStorageSync('shareUserInfo')) {
-        // 	uni.navigateTo({
-        // 		url: '/pagesPackage/center/page/nickAndPhoto/index'
-        // 	});
-        // 	return
         uni.getUserProfile({
           desc: '获取用户昵称和头像', // 声明获取用户个人信息后的用途，后续会展示在弹窗中，请谨慎填写
           success: res => {
@@ -426,13 +480,21 @@ export default {
               wxUser: res.userInfo
             })
             uni.setStorageSync('shareUserInfo', res.userInfo)
-            uni.navigateTo({
-              url: url
-            })
+            this.jumpRouterUrl(url, eventid)
           },
           fail: res => {
             console.log(res)
           }
+        })
+      } else {
+        this.jumpRouterUrl(url, eventid)
+      }
+    },
+    jumpRouterUrl(url, eventid) {
+      if (eventid === 'online_services') {
+        const h5Url = 'https://online.zto.com?configId=147be62c421f418abc96112dcdd04dae&pcType=clientDialog'
+        uni.navigateTo({
+          url: `${url}?url=${encodeURIComponent(h5Url)}`
         })
       } else {
         uni.navigateTo({
@@ -440,7 +502,6 @@ export default {
         })
       }
     },
-
     /**
      * 跳转到个人信息
      */
