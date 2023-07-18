@@ -178,41 +178,46 @@ export default {
       return new Promise((resolve, reject) => {
         showWorkOrderDetailApi({ workCode: that.workCode })
           .then(res => {
-            const result = res.result || {}
+            if (res.status) {
+              const result = res.result || {}
+              const status = ['third_created', 'third_processing', 'third_finished']
+              const idex = status.findIndex(item => item === result.orderStatusCode)
+              let taskSteps = that.taskSteps
+              taskSteps = taskSteps.map((element, index) => {
+                let status
+                if (index <= idex) {
+                  status = 1
+                } else {
+                  status = 0
+                }
 
-            const status = ['third_created', 'third_processing', 'third_finished']
-            const idex = status.findIndex(item => item === result.orderStatusCode)
-            let taskSteps = that.taskSteps
-            taskSteps = taskSteps.map((element, index) => {
-              let status
-              if (index <= idex) {
-                status = 1
-              } else {
-                status = 0
+                return { ...element, status }
+              })
+              that.taskSteps = JSON.parse(JSON.stringify(taskSteps))
+
+              if (result.createTime) {
+                result.createTime = dayjs(result.createTime).format('YYYY-MM-DD HH:mm:ss')
               }
+              let proList = result.processingProgressInfoList || []
+              proList = proList.map(item => {
+                item.processingTime = dayjs(item.processingTime).format('YYYY-MM-DD HH:mm:ss')
+                item.audioList = item.audioList || []
+                item.videoList = item.videoList || []
+                item.pictureList = item.pictureList || []
+                const pictureShowList = item.pictureList.filter(el => !!el)
+                const docCount = Number(item.audioList.length) + Number(item.videoList.length)
 
-              return { ...element, status }
-            })
-            that.taskSteps = JSON.parse(JSON.stringify(taskSteps))
-
-            if (result.createTime) {
-              result.createTime = dayjs(result.createTime).format('YYYY-MM-DD HH:mm:ss')
+                return { ...item, pictureShowList, docCount }
+              })
+              this.processingList = proList
+              result.orderTypeCode = result.orderType
+              this.afterSalesDetail = result
+              uni.hideLoading()
+              resolve(true)
+            } else {
+              uni.hideLoading()
+              showTip(res.message || '网络异常，请稍后重试', '', 2000)
             }
-            let proList = result.processingProgressInfoList || []
-            proList = proList.map(item => {
-              item.processingTime = dayjs(item.processingTime).format('YYYY-MM-DD HH:mm:ss')
-              item.audioList = item.audioList || []
-              item.videoList = item.videoList || []
-              item.pictureList = item.pictureList || []
-              const pictureShowList = item.pictureList.filter(el => !!el)
-              const docCount = Number(item.audioList.length) + Number(item.videoList.length)
-
-              return { ...item, pictureShowList, docCount }
-            })
-            this.processingList = proList
-            result.orderTypeCode = result.orderType
-            this.afterSalesDetail = result
-            uni.hideLoading()
             resolve(true)
           })
           .catch(err => {

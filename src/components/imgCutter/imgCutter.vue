@@ -195,8 +195,8 @@ export default {
           th = fh * scale
           const tx = (bw - tw) / 2
           const ty = (bh - th) / 2
-          const ax = tx - this.frame.left + (this.frame.left - this.image.left) * (1 - scale)
-          const ay = ty - this.frame.top + (this.frame.top - this.image.top) * (1 - scale)
+          // const ax = tx - this.frame.left + (this.frame.left - this.image.left) * (1 - scale)
+          // const ay = ty - this.frame.top + (this.frame.top - this.image.top) * (1 - scale)
           this.frame.width = tw
           this.frame.height = th
           this.frame.left = tx

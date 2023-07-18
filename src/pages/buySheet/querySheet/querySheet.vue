@@ -61,20 +61,19 @@
 
 <script>
 import { mapState, mapMutations } from 'vuex'
-import { debounce } from '../../../utils/util'
+import { PAY_TYPE } from '@/constants/constants'
+import { debounce } from '@/utils/util'
 import mobileVerification from '../components/mobileVerification'
 import hintDialog from '../components/hintDialog'
 import priceHint from '../mixins/priceHint.js'
 import { filterSpace } from '@/utils/regExps'
 import {
-  queryCurrentUserBindedSheet,
   querySheetByAccountOrShopName,
   querySiteRechargedScene,
   electronicAccountAuth,
   getPayPrice,
-  querySheetRechargeScene,
-  querySitesByName
-} from '../../../utils/service'
+  querySheetRechargeScene
+} from '@/utils/service'
 
 export default {
   components: { mobileVerification, hintDialog },
@@ -176,7 +175,13 @@ export default {
       }
       const res = await getPayPrice(params)
       if (res.status) {
-        if (res && res.result && res.result.unitPrice) {
+        if (
+          res &&
+          res.result &&
+          ((res.result.settlementMode === PAY_TYPE.OFFLINEMONTHLY &&
+            (res.result.unitPrice || res.result.unitPrice === 0)) ||
+            (res.result.settlementMode === PAY_TYPE.SPOT && res.result.unitPrice))
+        ) {
           // 储存选中面单
           this.SET_SHEET_CHECKED_ACCOUNT(sheet)
           // 储存报价数据
