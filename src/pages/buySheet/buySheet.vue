@@ -991,8 +991,8 @@ export default {
             mask: true
           })
         }
-      } else if (!orderRes.status && orderRes.statusCode === -100) {
-        that.inProgressOrder()
+      } else if (!orderRes.status && orderRes.statusCode === 501) {
+        that.inProgressOrder(orderRes.message)
       } else {
         that.paySwitch = true
         uni.hideLoading()
@@ -1020,8 +1020,8 @@ export default {
           url: `/pagesActivity/openCasher/openCasher?tradeNo=${orderRes.result}`
         })
         uni.hideLoading()
-      } else if (!orderRes.status && orderRes.statusCode === -100) {
-        that.inProgressOrder()
+      } else if (!orderRes.status && orderRes.statusCode === 501) {
+        that.inProgressOrder(orderRes.message)
       } else {
         uni.hideLoading()
         showTip(orderRes.message, '', 2000)
@@ -1084,8 +1084,8 @@ export default {
             mask: true
           })
         }
-      } else if (!orderRes.status && orderRes.statusCode === -100) {
-        that.inProgressOrder()
+      } else if (!orderRes.status && orderRes.statusCode === 501) {
+        that.inProgressOrder(orderRes.message)
       } else {
         that.paySwitch = true
         uni.hideLoading()
@@ -1180,8 +1180,8 @@ export default {
             mask: true
           })
         }
-      } else if (!orderRes.status && orderRes.statusCode === -100) {
-        that.inProgressOrder()
+      } else if (!orderRes.status && orderRes.statusCode === 501) {
+        that.inProgressOrder(orderRes.message)
       } else {
         that.paySwitch = true
         uni.hideLoading()
@@ -1342,13 +1342,13 @@ export default {
         this.onSettlementMode()
       }
     },
-    inProgressOrder() {
+    inProgressOrder(msg) {
       const that = this
       that.paySwitch = true
       uni.hideLoading()
       uni.showModal({
         title: '提示',
-        content: '您有一笔正在进行中的订单，请完成后再下单',
+        content: msg,
         cancelText: '取消',
         confirmText: '去完成',
         confirmColor: '#0659EE',
