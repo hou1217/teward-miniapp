@@ -364,6 +364,7 @@
 
 <script>
 import { mapMutations } from 'vuex'
+import { PAY_TYPE } from '@/constants/constants'
 import vanPopup from '@/components/popup/index'
 import {
   getElectronicInfo,
@@ -383,7 +384,7 @@ import {
   queryCurrentUserBindedSheet
 } from '@/utils/service.js'
 import hintDialog from '@/pages/buySheet/components/hintDialog'
-import { showToast,  getQueryVariable } from '@/utils/util.js' 
+import { showToast, getQueryVariable } from '@/utils/util.js'
 import priceHint from '@/pages/buySheet/mixins/priceHint.js'
 
 const app = getApp()
@@ -507,10 +508,8 @@ export default {
       })
     }
     this.source = options.source || ''
-
-    if (!app.globalData.store.getters.mobile || !app.globalData.store.getters.userInfo) {
-    }
-
+    // if (!app.globalData.store.getters.mobile || !app.globalData.store.getters.userInfo) {
+    // }
     // this.getProtocolSatffElectronicInfo();
     // this.queryShareAccount();
   },
@@ -658,7 +657,6 @@ export default {
                 that.getProtocolSatffElectronicInfo()
               })
             }
-          } else if (res.cancel) {
           }
         }
       })
@@ -731,7 +729,7 @@ export default {
 
     // 获取面单账号信息
     getProtocolSatffElectronicInfo() {
-      const that = this
+      // const that = this
       uni.showLoading({
         title: '加载中'
       })
@@ -1062,7 +1060,13 @@ export default {
       this.isPaying = false
       uni.hideLoading()
       if (res.status) {
-        if (res && res.result && res.result.unitPrice) {
+        if (
+          res &&
+          res.result &&
+          ((res.result.settlementMode === PAY_TYPE.OFFLINEMONTHLY &&
+            (res.result.unitPrice || res.result.unitPrice === 0)) ||
+            (res.result.settlementMode === PAY_TYPE.SPOT && res.result.unitPrice))
+        ) {
           // 储存选中网点
           const site = {
             siteName: filterSheet.siteName,

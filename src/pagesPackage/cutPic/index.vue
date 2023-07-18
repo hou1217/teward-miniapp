@@ -6,7 +6,7 @@
   </view>
 </template>
 <script>
-import imgCutter from '../components/imgCutter/imgCutter.vue'
+import imgCutter from '@/components/imgCutter/imgCutter.vue'
 
 export default {
   name: 'cut',
