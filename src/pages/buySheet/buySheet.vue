@@ -114,7 +114,15 @@
         class="sheet-type last linefeed"
         :class="{
           notclick:
-            (sheetType === 'account' ? !payPriceSite.unitPrice : !payPriceMobile.unitPrice) &&
+            (sheetType === 'account'
+              ? (payPriceSite.settlementMode === PAY_TYPE.OFFLINEMONTHLY &&
+                  !payPriceSite.unitPrice &&
+                  payPriceSite.unitPrice !== 0) ||
+                (payPriceSite.settlementMode === PAY_TYPE.SPOT && !payPriceSite.unitPrice)
+              : (payPriceMobile.settlementMode === PAY_TYPE.OFFLINEMONTHLY &&
+                  !payPriceMobile.unitPrice &&
+                  payPriceMobile.unitPrice !== 0) ||
+                (payPriceMobile.settlementMode === PAY_TYPE.SPOT && !payPriceMobile.unitPrice)) &&
             (sheetType === 'account' ? !sheetCheckedAccount.eleNo : !sheetCheckedByMobile.eleNo)
         }"
       >
@@ -133,7 +141,7 @@
               v-model="numText"
               type="number"
               class="num-input"
-              placeholder="请输入数量"
+              placeholder="请输入充值数量"
               @blur="changeNum"
               @input="clearNotNum"
             />
@@ -280,6 +288,7 @@ export default {
   data() {
     return {
       platfrom: getPlatform(),
+      PAY_TYPE,
       item: null, // 用于做手机号验证
       phone: '', // 输入的手机号
       loginStauts: false, // 是否登录
@@ -581,7 +590,7 @@ export default {
         if (res.status && res.result) {
           const payPrice = this.getPayPrice()
           this.sheetAmount = res.result
-          this.sheetAmount.price = payPrice.unitPrice ? payPrice.unitPrice.toString() : null
+          this.sheetAmount.price = payPrice.unitPrice || payPrice.unitPrice === 0 ? payPrice.unitPrice.toString() : null
           this.sheetAmount.qunantity = this.numChecked
         } else {
           uni.showToast({
@@ -821,10 +830,11 @@ export default {
         // 判断条件成立
         this.payTypePay()
       }
-    }, 500),
+    }, 100),
     judgingConditions() {
       const sheetChecked = this.getSheetChecked()
-      if (!this.siteCheckedAccount.siteCode && this.sheetType === 'account') {
+      const payPrice = this.getPayPrice()
+      if (this.sheetType === 'account' && !this.siteCheckedAccount.siteCode) {
         uni.showToast({
           title: '请选择合作网点',
           icon: 'none',
@@ -832,6 +842,23 @@ export default {
         })
         return false
       }
+      if (this.sheetType === 'mobile' && !this.phone) {
+        uni.showToast({
+          title: '请输入手机号',
+          icon: 'none',
+          mask: true
+        })
+        return false
+      }
+      if (this.sheetType === 'mobile' && !isMobile(this.phone)) {
+        uni.showToast({
+          title: '请输入正确的手机号',
+          icon: 'none',
+          mask: true
+        })
+        return false
+      }
+
       if (!this.realMobile && this.sheetType === 'mobile') {
         uni.showToast({
           title: '请选择合作网点',
@@ -846,6 +873,18 @@ export default {
           icon: 'none',
           mask: true
         })
+        return false
+      }
+      if (
+        (payPrice.settlementMode === PAY_TYPE.OFFLINEMONTHLY && !payPrice.unitPrice && payPrice.unitPrice !== 0) ||
+        (payPrice.settlementMode === PAY_TYPE.SPOT && !payPrice.unitPrice)
+      ) {
+        uni.showToast({
+          title: '报价不能为空，请重新选择电子面单获取报价',
+          icon: 'none',
+          mask: true
+        })
+        this.getAmount()
         return false
       }
       // console.log('-----sheetAmount:',this.sheetAmount)
@@ -868,7 +907,30 @@ export default {
       }
       if (!this.agreementChecked) {
         uni.showToast({
-          title: '请确认购买协议',
+          title: '请同意购买协议',
+          icon: 'none',
+          mask: true
+        })
+        return false
+      }
+
+      if (
+        !this.sheetAmount ||
+        (payPrice.settlementMode === PAY_TYPE.OFFLINEMONTHLY &&
+          !this.sheetAmount.totalFee &&
+          this.sheetAmount.totalFee !== 0) ||
+        (payPrice.settlementMode === PAY_TYPE.SPOT && !this.sheetAmount.totalFee)
+      ) {
+        uni.showToast({
+          title: '正在获取费用明细...',
+          icon: 'none',
+          mask: true
+        })
+        return false
+      }
+      if (this.sheetAmount.unitPrice !== payPrice.unitPrice) {
+        uni.showToast({
+          title: '页面太久未刷新，请刷新后重新下单',
           icon: 'none',
           mask: true
         })
@@ -929,6 +991,8 @@ export default {
             mask: true
           })
         }
+      } else if (!orderRes.status && orderRes.statusCode === 501) {
+        that.inProgressOrder(orderRes.message)
       } else {
         that.paySwitch = true
         uni.hideLoading()
@@ -956,6 +1020,8 @@ export default {
           url: `/pagesActivity/openCasher/openCasher?tradeNo=${orderRes.result}`
         })
         uni.hideLoading()
+      } else if (!orderRes.status && orderRes.statusCode === 501) {
+        that.inProgressOrder(orderRes.message)
       } else {
         uni.hideLoading()
         showTip(orderRes.message, '', 2000)
@@ -1018,6 +1084,8 @@ export default {
             mask: true
           })
         }
+      } else if (!orderRes.status && orderRes.statusCode === 501) {
+        that.inProgressOrder(orderRes.message)
       } else {
         that.paySwitch = true
         uni.hideLoading()
@@ -1112,6 +1180,8 @@ export default {
             mask: true
           })
         }
+      } else if (!orderRes.status && orderRes.statusCode === 501) {
+        that.inProgressOrder(orderRes.message)
       } else {
         that.paySwitch = true
         uni.hideLoading()
@@ -1271,6 +1341,24 @@ export default {
         uni.showLoading()
         this.onSettlementMode()
       }
+    },
+    inProgressOrder(msg) {
+      const that = this
+      that.paySwitch = true
+      uni.hideLoading()
+      uni.showModal({
+        title: '提示',
+        content: msg,
+        cancelText: '取消',
+        confirmText: '去完成',
+        confirmColor: '#0659EE',
+        cancelColor: '#999',
+        success: res => {
+          if (res.confirm) {
+            that.toBuySheetHistory()
+          }
+        }
+      })
     }
   }
 }

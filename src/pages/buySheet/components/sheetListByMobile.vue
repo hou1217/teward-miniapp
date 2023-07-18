@@ -46,6 +46,7 @@
 </template>
 <script>
 import { mapMutations } from 'vuex'
+import { PAY_TYPE } from '@/constants/constants'
 import uniPopup from '@/components/uni-popup/uni-popup'
 import hintDialog from './hintDialog'
 import priceHint from '../mixins/priceHint.js'
@@ -103,7 +104,13 @@ export default {
       }
       const res = await getPayPrice(params)
       if (res.status) {
-        if (res && res.result && res.result.unitPrice) {
+        if (
+          res &&
+          res.result &&
+          ((res.result.settlementMode === PAY_TYPE.OFFLINEMONTHLY &&
+            (res.result.unitPrice || res.result.unitPrice === 0)) ||
+            (res.result.settlementMode === PAY_TYPE.SPOT && res.result.unitPrice))
+        ) {
           // 储存面单数据
           this.SET_SHEET_CHECKED_BY_MOBILE(sheet)
           // 储存报价数据
