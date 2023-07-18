@@ -141,7 +141,7 @@
               v-model="numText"
               type="number"
               class="num-input"
-              placeholder="请输入数量"
+              placeholder="请输入充值数量"
               @blur="changeNum"
               @input="clearNotNum"
             />
