@@ -207,7 +207,7 @@ const isMobileOrTel = str => {
   return reg.exec(str)
 }
 const changeTel = str => {
-  if (str.length < 10) return str
+  if (!str || str.length < 10) return str
   if (str[0] === '0') {
     if (str[1] === '1' || str[1] === '2') {
       if (str[3] === '-') {
