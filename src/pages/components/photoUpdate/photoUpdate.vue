@@ -1,29 +1,47 @@
 <template>
-  <view v-if="src" class="img-cutter-wrap">
-    <view class="img-cutter-content">
-      <img-cutter :url="src" @submit="handleUploadFile"></img-cutter>
+  <block>
+    <!-- pages/components/photoUpdate/photoUpdate.wxml -->
+    <image-cropper
+      ref="imageCropperRef"
+      :limit_move="false"
+      :disable_rotate="false"
+      :width="width"
+      :height="height"
+      :imgSrc="src"
+      @load="cropperload"
+      @imageload="loadimage"
+    ></image-cropper>
+
+    <view class="photoUpdate">
+      <view class="btn" @tap="cancle">取消</view>
+      <view class="btn" @tap="setAngle">旋转</view>
+      <view class="btn" @tap="submit">确定</view>
     </view>
-  </view>
+  </block>
 </template>
 
 <script>
-import imgCutter from '@/components/imgCutter/imgCutter'
-import { parseAddressByImageNew } from '@/utils/service.js'
-import { isBlank, validateAddress, showTip } from '@/utils/util.js'
+import imageCropper from '../../../components/imageCropper/image-cropper'
+import { parseAddressByImage, parseAddressByImageNew } from '../../../utils/service.js'
+import { isBlank, validateAddress } from '../../../utils/util.js'
 import { imageRecognitionMixin } from '@/utils/mixins/imageRecognitionMixin'
+import { showTip } from '@/utils/util.js'
 
 export default {
   components: {
-    imgCutter
+    imageCropper
   },
   mixins: [imageRecognitionMixin],
   data() {
     return {
       src: '',
-      width: 250, // 宽度
+      width: 250,
 
-      height: 250, // 高度 // 旋转度数
+      // 宽度
+      height: 250,
 
+      // 高度
+      // 旋转度数
       photoDeg: 0,
 
       nameErrorTip: '',
@@ -39,6 +57,9 @@ export default {
     this.setData({
       src: options.src
     })
+    uni.showLoading({
+      title: '加载中'
+    })
   },
   methods: {
     /**
@@ -48,6 +69,7 @@ export default {
     cropperload(e) {
       console.log('cropper初始化完成')
     },
+
     /**
      * 图片加载事件
      * @param {*} e
@@ -58,6 +80,7 @@ export default {
 
       this.$refs.imageCropperRef.imgReset()
     },
+
     /**
      * 设置图片旋转
      */
@@ -68,28 +91,26 @@ export default {
       })
       this.$refs.imageCropperRef.setAngle(deg)
     },
-    handleUploadFile(args) {
-      // console.log('args===>', args)
-      const filePath = args.path
-      // console.log('----filePath:', filePath)
-      uni.showLoading({
-        title: '加载中...'
-      })
-      this.upLoadImage(filePath)
-    },
+
     /**
      * 确定
      * 换了新接口，新接口是先由前端上传到文件服务器，然后再把文件名字和appid作为入参调新接口
      * 新解析接口不需要base64图片，所以注释掉了2023年5月17日
      */
-
     submit() {
       this.$refs.imageCropperRef.getImg(res => {
-        // console.log('res===>', res) // const base64 = uni.getFileSystemManager().readFileSync(res.url, 'base64')
+        console.log('res===>', res)
+        // const base64 = uni.getFileSystemManager().readFileSync(res.url, 'base64')
         uni.showLoading({
           title: '加载中...'
         })
         this.upLoadImage(res.url)
+        // parseAddressByImage({
+        //   image: base64
+        // }).then(res => {
+        //   uni.hideLoading()
+        //   ....赋值逻辑同下
+        // })
       })
     },
     async upLoadImage(imgUrl) {
@@ -97,15 +118,12 @@ export default {
       const tokenRes = await that.getUploadToken()
       if (tokenRes && tokenRes.status) {
         const resp = await that.upLoadFile(tokenRes.result, imgUrl)
-        // const desp = await that.getPrivateFile({ file_name: resp.fileName })
-        // console.log('----desp0:', desp)
-        // console.log('----resp0:', resp)
         if (resp) {
           parseAddressByImageNew({ appId: this.appId, fileName: resp.fileName }).then(res => {
-            // console.log('----res0:', res)
             uni.hideLoading()
             if (res.status) {
               const lastPage = getCurrentPages()[getCurrentPages().length - 2]
+              let regionErrorTip
               const userInfo = {
                 name: res.result.name,
                 phone: res.result.phone,
@@ -114,13 +132,17 @@ export default {
                 district: res.result.district,
                 address: res.result.address.slice(0, 50)
               }
-              const regionErrorTip = validateAddress(res.result.province, res.result.city, res.result.district)
               lastPage.setData(
                 {
                   nameErrorTip: isBlank(res.result.name) ? '请输入姓名' : null,
                   phoneErrorTip: isBlank(res.result.phone) ? '请输入联系方式' : null,
-                  // eslint-disable-next-line
-                  regionErrorTip: regionErrorTip ? `请选择正确的${regionErrorTip}信息` : null,
+                  regionErrorTip: (regionErrorTip = validateAddress(
+                    res.result.province,
+                    res.result.city,
+                    res.result.district
+                  ))
+                    ? `请选择正确的${regionErrorTip}信息`
+                    : null,
                   address: lastPage.data.address ? { ...lastPage.data.address, ...userInfo } : null,
                   receiveInfo: lastPage.data.receiveInfo ? { ...lastPage.data.receiveInfo, ...userInfo } : null,
                   regionText:
@@ -159,6 +181,7 @@ export default {
         uni.hideLoading()
       }
     },
+
     /**
      * 取消
      */
@@ -170,22 +193,21 @@ export default {
   }
 }
 </script>
-<style lang="scss" scoped>
-page {
-  position: relative;
-  width: 100vw;
-  height: 100vh;
-  background: #f3f3f3;
+<style>
+.photoUpdate {
+  position: absolute;
+  z-index: 9999;
+  bottom: 0;
+  background: #000000;
+  color: #fff;
   font-size: 30rpx;
-  color: #666;
-}
-.img-cutter-wrap {
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
   width: 100%;
-  height: 100vh;
-  background: #000;
 }
-.img-cutter-content {
-  width: 100%;
-  height: calc(100vh - 140rpx);
+
+.btn {
+  padding: 20rpx 30rpx;
 }
 </style>
