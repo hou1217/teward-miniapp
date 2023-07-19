@@ -126,13 +126,7 @@
     },
     {
       "path": "pages/components/photoUpdate/photoUpdate",
-      "style": {
-        "enablePullDownRefresh": false,
-        "disableScroll": true,
-        "mp-alipay": {
-          "allowsBounceVertical": "NO"
-        }
-      }
+      "style": {}
     },
     {
       "path": "pages/index/page/serverStatus/serverStatus",
