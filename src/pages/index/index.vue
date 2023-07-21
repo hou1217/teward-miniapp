@@ -386,18 +386,6 @@ export default {
   },
   computed: {
     excusiveList() {
-      if (app.globalData.store.getters.grayMap && app.globalData.store.getters.grayMap.wetChatAfterSale) {
-        return [
-          menu.tuihui,
-          menu.changeAddress,
-          menu.cuijian,
-          menu.chaWeight,
-          menu.mutilAfterSales,
-          menu.myAfterSales,
-          menu.wentijian,
-          menu.serviceWorker
-        ]
-      }
       return [
         menu.tuihui,
         menu.changeAddress,
@@ -405,7 +393,8 @@ export default {
         menu.chaWeight,
         menu.mutilAfterSales,
         menu.myAfterSales,
-        menu.wentijian
+        menu.wentijian,
+        menu.serviceWorker
       ]
     },
     // 是否已关注公众号
