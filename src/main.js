@@ -12,10 +12,12 @@ import { ENV } from './utils/service'
 import { formatName } from './utils/menu'
 import AES from '@/js_sdk/ar-aes/ar-aes.js'
 import '@/static/iconfont/iconfont.css'
+import { handleUserLogin } from '@/utils/userLogin'
 
 Vue.prototype.AES = AES.AES
 Vue.prototype.$store = store
 Vue.prototype.$urls = urls
+Vue.prototype.$handleUserLogin = handleUserLogin
 const { ZCatUni, zcat } = require("./utils/zcat.uni.min.js")
 const REPORT_TO_TEST = true // 汇报到zcat测试环境, 只有在zcat生产环境没有的新功能时才是true
 /** 初始化zcat */
