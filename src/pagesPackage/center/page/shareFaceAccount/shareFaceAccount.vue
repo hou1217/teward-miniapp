@@ -211,9 +211,7 @@ export default {
       // 		sheetType: this.accountItem.electronicType
       // 	}
       // }
-      queryShareAccount({
-        shareSheetUseDto: JSON.stringify(params)
-      }).then(res => {
+      queryShareAccount(params).then(res => {
         if (res.status) {
           this.setData({
             shareAccountList: res.result
