@@ -94,7 +94,7 @@
           <scroll-view scroll-y="true" class="scroll-class">
             <view class="courier-list">
               <radio-group>
-                <view v-for="(item, index) in efaceList" :key="index">
+                <view v-for="(item, index) in efaceList" :key="index" @tap="radioChange(index)">
                   <view class="courier-column">
                     <view class="courier-column-left">
                       <image
@@ -157,7 +157,6 @@
                         style="transform:scale(0.8)"
                         :value="index"
                         :checked="index === selectEface"
-                        @tap="radioChange(index)"
                       />
                     </view>
                   </view>
@@ -1253,6 +1252,7 @@ export default {
       }
     },
     radioChange(index) {
+      console.log('index', index)
       this.daishouMoney = ''
       this.daofuMoney = ''
       this.baojiaMoney = ''
