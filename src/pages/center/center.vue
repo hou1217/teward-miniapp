@@ -160,6 +160,16 @@
       <input v-model="shareCode" style="width: 100%;border:1px solid #cccccc" type="text" />
       <button @click="goKefu">客户编码</button>
     </view> -->
+    <view v-if="isTestTag" class="tagValue">
+      <input
+        v-model="tagValue"
+        class="tagValue-box"
+        type="text"
+        placeholder="请输入tag值"
+        placeholder-style="text-align:left;color:#999;fontSize:26rpx"
+      />
+      <view class="tagValue-btn" @click="changeTagValue">修改多动态环境tag</view>
+    </view>
   </block>
 </template>
 <script module="f" lang="wxs" src="../../utils/filter.wxs"></script>
@@ -176,7 +186,9 @@ import {
   getPropertiesFromApollo
 } from '@/utils/service'
 import { menuList, menu } from './data/data.js'
-// import { ENV } from '@/utils/service'
+import { ENV } from '@/utils/service'
+import { showTip } from '@/utils/util'
+
 const app = getApp()
 
 export default {
@@ -235,7 +247,8 @@ export default {
       walletObj: {},
       isShowYueAlert: false,
       shareCode: '',
-      openServiceFlag: false
+      openServiceFlag: false,
+      tagValue: ''
     }
   },
   computed: {
@@ -293,6 +306,13 @@ export default {
           ]
         }
       ]
+    },
+    isTestTag() {
+      const isFlag = !!(ENV !== 'pro' && ENV !== 'pre')
+      if (isFlag) {
+        this.tagValue = uni.getStorageSync('TAGValue') || ''
+      }
+      return isFlag
     }
   },
   /**
@@ -677,6 +697,12 @@ export default {
       uni.navigateTo({
         url
       })
+    },
+    changeTagValue() {
+      if (this.tagValue) {
+        uni.setStorageSync('TAGValue', this.tagValue)
+        showTip('已保存请重新启动小程序', '', 2000)
+      }
     }
   }
 }
@@ -1112,5 +1138,31 @@ export default {
   display: block;
   margin: 0 auto;
   padding-bottom: 12rpx;
+}
+.tagValue {
+  display: flex;
+  padding-left: 20rpx;
+  margin-bottom: 200rpx;
+  .tagValue-box {
+    width: 710rpx;
+    height: 50rpx;
+    line-height: 50rpx;
+    border: 1rpx solid #ddd;
+    border-radius: 8rpx;
+    padding-left: 20rpx;
+  }
+  .tag-placeholder {
+    font-size: 26rpx;
+    color: #999;
+  }
+  .tagValue-btn {
+    width: 400rpx;
+    height: 50rpx;
+    line-height: 50rpx;
+    text-align: center;
+    font-size: 28rpx;
+    color: #fff;
+    background: #006aff;
+  }
 }
 </style>

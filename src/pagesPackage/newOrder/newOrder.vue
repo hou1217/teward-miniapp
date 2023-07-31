@@ -1985,9 +1985,7 @@ export default {
                 if (res.confirm) {
                   // 跳转到“实名认证”页面
                   uni.navigateTo({
-                    url: `/my/realName/realName?from=newOrder&realList=${JSON.stringify(
-                      encodeURIComponent(realName)
-                    )}`
+                    url: `/my/realName/realName?from=newOrder&realList=${JSON.stringify(encodeURIComponent(realName))}`
                   })
                 } else if (res.cancel) {
                   // 跳转到“待打印”页面
@@ -3599,7 +3597,7 @@ export default {
 
 .submit-bar {
   width: 690rpx;
-  height: 100rpx;
+  height: 130rpx;
   background: #fff;
   position: fixed;
   left: 0;
