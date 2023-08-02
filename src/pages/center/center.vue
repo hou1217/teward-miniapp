@@ -115,24 +115,6 @@
       </view>
     </view>
 
-    <!-- 授权弹窗 -->
-    <van-popup
-      :show="authVisible"
-      custom-class="popup"
-      position="bottom"
-      @touchmove.native.stop.prevent="touchmove"
-      @close="closeAuthPopup"
-      @click-overlay="closeAuthPopup"
-    >
-      <view class="authPrinterTotol">
-        <view class="closePopup" @tap="closeAuthPopup">x</view>
-        <view class="authText">欢迎使用中通快递管家</view>
-        <button class="authWxLogin" open-type="getUserInfo" lang="zh_CN" @getuserinfo="getUserInfo">
-          <image src="/static/images/wxIco.png" class="wxIco"></image>
-          <view>微信授权</view>
-        </button>
-      </view>
-    </van-popup>
     <!-- 二维码弹窗 -->
     <van-popup
       :show="qrcodeVisible"
@@ -210,9 +192,6 @@ export default {
 
       //是否有登陆手机号
       needLogin: false,
-
-      //是否需要登陆
-      authVisible: false,
 
       //是否授权
       // 完善信息tip 是否显示
@@ -535,7 +514,7 @@ export default {
       }
       this.isLoading = true
       const res = await this.$handleUserLogin()
-      if (res) {
+      if (!res) {
         setTimeout(() => {
           this.isLoading = false
         }, 1500)
@@ -575,63 +554,6 @@ export default {
     },
 
     /**
-     * 判断登录授权
-     */
-    //  handleUserAuth() {
-    //     wxGetUserInfo().then(res => {
-    //       console.log('res====>1', res)
-    //       if (!res) {
-    //         this.setData({
-    //           authVisible: true
-    //         })
-    //         return false
-    //       } else {
-    //         if (!app.globalData.store.getters.mobile || !app.globalData.store.getters.userInfo) {
-    //           wxLogin()
-    //             .then(res => {
-    //               miniappLogin(res)
-    //               console.log('res====>2', res)
-    //             })
-    //             .then(res => {
-    //               console.log('res====>3', res)
-    //               if (!res) {
-    //                 uni.showModal({
-    //                   title: '温馨提示',
-    //                   content: '登录后才可进行更多操作，请登录',
-    //                   cancelText: '暂不登录',
-    //                   confirmText: '立即登录',
-    //                   cancelColor: '#333333',
-    //                   confirmColor: '#0659EE',
-    //                   success: function(res) {
-    //                     uni.hideLoading()
-
-    //                     if (res.confirm) {
-    //                       uni.navigateTo({
-    //                         url: '/pages/authorization/authorization'
-    //                       })
-    //                     } else if (res.cancel) {
-    //                       //
-    //                     }
-    //                   }
-    //                 })
-    //                 return false
-    //               } else {
-    //                 this.setData({
-    //                   needLogin: true
-    //                 })
-    //                 return true
-    //               }
-    //             })
-    //         } else {
-    //           return true
-    //         }
-    //       }
-    //     })
-    //     return false
-    //   }
-    // },
-
-    /**
      * 获取用户信息
      */
     getUserInfo(e) {
@@ -651,15 +573,6 @@ export default {
           needLogin: true
         })
         this.closeAuthPopup() // 数据埋点
-      })
-    },
-
-    /**
-     * 关闭授权弹窗
-     */
-    closeAuthPopup: function() {
-      this.setData({
-        authVisible: false
       })
     },
 

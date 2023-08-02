@@ -1,5 +1,6 @@
 import { wxGetUserInfo, miniappLogin, wxLogin } from '@/utils/service'
 
+let handleFlag = true // 解决同时调用多次用户信息接口，避免重复弹窗
 const handleAlertLogin = () => {
   uni.showModal({
     title: '温馨提示',
@@ -15,6 +16,7 @@ const handleAlertLogin = () => {
           url: '/pages/authorization/authorization'
         })
       }
+      handleFlag = true
     }
   })
 }
@@ -22,8 +24,10 @@ const handleAlertLogin = () => {
  * isShowAlert: 静默登录不需要提示去登陆
  */
 export const handleUserLogin = async (isShowAlert = true) => {
+  console.log('handleFlag', handleFlag)
+  if (!handleFlag) return
+  handleFlag = false
   const app = getApp()
-  console.log('app', app)
   if (!app.globalData.store.getters.mobile) {
     try {
       // 是否授权
@@ -31,6 +35,7 @@ export const handleUserLogin = async (isShowAlert = true) => {
       console.log('wxUeserRes', wxUeserRes)
       if (!wxUeserRes) {
         if (isShowAlert) handleAlertLogin()
+        else handleFlag = true
         return false
       }
       // 获取登录凭证
@@ -46,6 +51,7 @@ export const handleUserLogin = async (isShowAlert = true) => {
       const alipayLoginRes = await alipayLogin(wxLoginRes)
       if (!alipayLoginRes) {
         if (isShowAlert) handleAlertLogin()
+        else handleFlag = true
         return false
       }
       // #endif
@@ -55,20 +61,25 @@ export const handleUserLogin = async (isShowAlert = true) => {
       const miniappLoginRes = await miniappLogin(wxLoginRes)
       if (!miniappLoginRes) {
         if (isShowAlert) handleAlertLogin()
+        else handleFlag = true
         return false
       }
       // #endif
       console.log('miniappLoginRes', miniappLoginRes)
       if (!miniappLoginRes) {
         if (isShowAlert) handleAlertLogin()
+        else handleFlag = true
         return false
       }
       return true
     } catch (error) {
       console.log(`Error: ${error}`)
       if (isShowAlert) handleAlertLogin()
+      else handleFlag = true
       return false
     }
   }
+
+  handleFlag = true
   return true
 }
