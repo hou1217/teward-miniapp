@@ -133,7 +133,7 @@
               <view class="courier-list">
                 <radio-group>
                   <view v-for="(item, index) in efaceList" :key="index">
-                    <view class="courier-column">
+                    <view class="courier-column" @tap="radioChange(index)">
                       <view class="courier-column-left">
                         <image
                           v-if="item.type === 'cainiao'"
@@ -202,7 +202,6 @@
                           color="#0659EE"
                           :value="index"
                           :checked="index === selectEface"
-                          @tap="radioChange(index)"
                         />
                       </view>
                     </view>
