@@ -1,0 +1,94 @@
+<!--未实名-->
+<template>
+  <view class="scan-code-recharge-unrealname-wrap">
+    <recharge-header :site-name="siteName" />
+    <view class="scan-code-recharge-unrealname-content">
+      <image src="https://fscdn.zto.com/fs21/M01/9E/A0/CgRRhGTLSDaAE3rUAABGVzMuQgo762.png" />
+      <view class="scan-code-recharge-unrealname-content__tips">
+        <view class="scan-code-recharge-unrealname-content__tips-item">当前电子面单账号暂未实名</view>
+        <view class="scan-code-recharge-unrealname-content__tips-item">请实名后充值</view>
+      </view>
+      <view class="scan-code-recharge-unrealname-content__submit" @click="onSubmit">去实名</view>
+    </view>
+  </view>
+</template>
+
+<script>
+import RechargeHeader from './components/header'
+
+const app = getApp()
+export default {
+  name: 'ScanCodeRechargeUnRealName',
+  components: { RechargeHeader },
+  data() {
+    return {
+      siteCode: '',
+      siteName: '',
+      shopName: '',
+      mobile: '',
+      sheetAccount: '',
+      customerName: ''
+    }
+  },
+  onLoad(options = {}) {
+    app.globalData.zcatTrack('面单充值分享二维码-实名验证', '浏览')
+    this.mobile = options.mobile || '13122926055'
+    this.siteName = options.siteName || ''
+    this.siteCode = options.siteCode || ''
+    this.siteCode = options.shopName || ''
+    this.siteCode = options.sheetAccount || ''
+    this.siteCode = options.customerName || ''
+  },
+  onUnload() {
+    this.isHasUnBound = true
+  },
+  methods: {
+    onSubmit() {
+      app.globalData.zcatTrack('面单充值分享二维码-实名验证', '去实名')
+      // todo
+    }
+  }
+}
+</script>
+
+<style scoped lang="scss">
+.scan-code-recharge-unrealname-wrap {
+  width: 100vw;
+  height: 100vh;
+  letter-spacing: 0px;
+  background-color: white;
+  .scan-code-recharge-unrealname-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    image {
+      width: 260rpx;
+      height: 260rpx;
+      margin-top: 118rpx;
+      margin-bottom: 32rpx;
+    }
+    .scan-code-recharge-unrealname-content__tips {
+      color: #1f2835;
+      font-size: 28rpx;
+      line-height: 46rpx;
+      .scan-code-recharge-unrealname-content__tips-item {
+        display: flex;
+        justify-content: center;
+      }
+    }
+    .scan-code-recharge-unrealname-content__submit {
+      margin-top: 92rpx;
+      width: 412rpx;
+      height: 92rpx;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: white;
+      font-size: 32rpx;
+      font-weight: 500;
+      background: #006aff;
+      border-radius: 46rpx;
+    }
+  }
+}
+</style>
