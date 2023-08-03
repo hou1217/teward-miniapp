@@ -1134,6 +1134,14 @@
             "backgroundColor": "#fff",
             "enablePullDownRefresh": false
           }
+        },
+        {
+          "path": "scanCode/scanCode",
+          "style": {
+            "navigationBarTitleText": "面单充值",
+            "backgroundColor": "#fff",
+            "enablePullDownRefresh": false
+          }
         }
       ]
     }
