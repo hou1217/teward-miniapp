@@ -20,22 +20,42 @@ export default {
     }
   },
   onLoad(query) {
+    let q = 'https://yundadan-im-extend.zto.com/toMiniApp?siteCode=666666&siteName=测试002&sheetCode=KS_738219846'
+
+    // #ifdef  MP-WEIXIN
     if (query?.q) {
-      const q = decodeURIComponent(query.q) // 获取到二维码原始链接内容
-      console.log('q', q)
-      const siteCode = this.getQueryString('siteCode', q)
-      const siteName = this.getQueryString('siteName', q)
-      const sheetCode = this.getQueryString('sheetCode', q)
-      this.siteCode = siteCode
-      this.siteName = siteName
-      this.sheetCode = sheetCode
-      const objSite = {
-        siteCode,
-        siteName
-      }
-      // 存储网点信息
-      this.SET_SITE_CHECKED_ACCOUNT(objSite)
+      q = decodeURIComponent(query.q) // 获取到二维码原始链接内容
     }
+    // #endif
+
+    // #ifdef MP-ALIPAY
+    if (app.globalData.qrCode) {
+      // 支付宝扫码而来
+      q = app.globalData.qrCode
+    }
+    // #endif
+
+    uni.showModal({
+      title: 'q',
+      content: q,
+      confirmText: '我知道了',
+      showCancel: false,
+      confirmColor: '#0659EE',
+      success(res) {}
+    })
+    console.log('q', q)
+    const siteCode = this.getQueryString('siteCode', q)
+    const siteName = this.getQueryString('siteName', q)
+    const sheetCode = this.getQueryString('sheetCode', q)
+    this.siteCode = siteCode
+    this.siteName = siteName
+    this.sheetCode = sheetCode
+    const objSite = {
+      siteCode,
+      siteName
+    }
+    // 存储网点信息
+    this.SET_SITE_CHECKED_ACCOUNT(objSite)
   },
   async onShow() {
     await this.needLogin()
@@ -73,15 +93,6 @@ export default {
           // 存储面单信息
           this.SET_SHEET_CHECKED_ACCOUNT(objEleNo)
         } else {
-          const objEleNo = {
-            shopName: 'ALan的店铺',
-            desc: '淘宝',
-            eleNo: '2212438681685',
-            siteCode: this.siteCode,
-            siteName: this.siteName
-          }
-          // 存储面单信息
-          this.SET_SHEET_CHECKED_ACCOUNT(objEleNo)
           uni.showToast({
             title: message,
             icon: 'none'
@@ -99,31 +110,38 @@ export default {
         const { status, result, message, statusCode } = await getPayPriceApi(params)
         if (status) {
           console.log('result', result)
-          if (statusCode === 116) {
-            console.log('未认证')
-          } else if ([110, 111, 112].includes(statusCode)) {
-            console.log(未配置报价)
-          } else if (statusCode === 113) {
-            console.log('未实名')
-          } else {
-            const { maxBuyCount, minBuyCount, settlementMode, unitPrice } = result
-            const priceObj = {
-              unitPrice,
-              maxBuyCount,
-              minBuyCount,
-              settlementMode
-            }
-            // 存储价格信息
-            this.SET_PAY_PRICE_SITE(priceObj)
-            uni.redirectTo({ url: '/pages/buySheet/buySheet?from=scanCode' })
+          const { maxBuyCount, minBuyCount, settlementMode, unitPrice } = result
+          const priceObj = {
+            unitPrice,
+            maxBuyCount,
+            minBuyCount,
+            settlementMode
           }
+          // 存储价格信息
+          this.SET_PAY_PRICE_SITE(priceObj)
+          uni.redirectTo({ url: '/pages/buySheet/buySheet?from=scanCode' })
+        } else if (statusCode === 116) {
+          console.log('未认证')
+        } else if ([110, 111, 112].includes(statusCode)) {
+          console.log('未配置报价')
+        } else if (statusCode === 113) {
+          console.log('未实名')
         } else {
           uni.showToast({
             title: message,
             icon: none
           })
         }
-      } catch (error) {}
+      } catch (error) {
+        uni.showModal({
+          title: 'result',
+          content: '797898989898',
+          confirmText: 'error',
+          showCancel: false,
+          confirmColor: '#0659EE',
+          success(res) {}
+        })
+      }
     },
     // 登录判断
     async needLogin() {
@@ -226,92 +244,4 @@ export default {
   }
 }
 </script>
-<style>
-/* pages/submitResult/index.wxss */
-
-.result_wap {
-  padding: 0 40rpx;
-  display: flex;
-  flex-flow: column;
-  align-items: center;
-  background-color: #fff;
-  height: 100vh;
-}
-
-.result_image {
-  width: 240rpx;
-  height: 160rpx;
-  margin-top: 176rpx;
-}
-
-.title {
-  color: #333333;
-  font-size: 34rpx;
-  margin-top: 80rpx;
-  text-align: center;
-  font-weight: bold;
-}
-
-.message {
-  color: #999999;
-  font-size: 28rpx;
-  margin-top: 23rpx;
-  text-align: center;
-}
-
-.errorMessage {
-  color: #ff8a00;
-  font-size: 28rpx;
-  margin-top: 23rpx;
-  text-align: center;
-}
-
-.message text {
-  font-size: 28rpx;
-}
-
-.successNum {
-  color: #0659ee;
-}
-
-.failNum {
-  color: #ff7e00;
-}
-
-.btn_bottom_fixed {
-  position: fixed;
-  bottom: 0;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  background: transparent;
-  /* border-top: 1px solid #d9d9d9; */
-  width: 100%;
-  height: 100rpx;
-}
-
-.btn_bottom_fixed > button {
-  width: 336rpx;
-  height: 80rpx;
-  line-height: 80rpx;
-  border: 0;
-  background-color: none;
-  border-radius: 10rpx;
-  font-size: 32rpx;
-}
-
-.btn_bottom_fixed > button:after {
-  border: none;
-}
-
-.btn_bottom_fixed > button:nth-child(1) {
-  background: #fff;
-  color: #0659ee;
-  border: 1px solid #0659ee;
-}
-
-.btn_bottom_fixed > button:nth-child(2) {
-  background-color: #0659ee;
-  color: #fff;
-}
-</style>
+<style></style>
