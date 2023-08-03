@@ -118,7 +118,7 @@ export default {
       color: white;
       font-size: 32rpx;
       font-weight: 500;
-      background: #006AFF;
+      background: #006aff;
       border-radius: 46rpx;
     }
   }

@@ -16,7 +16,8 @@ export default {
       siteCode: null,
       siteName: null,
       sheetCode: null,
-      loginStauts: false
+      loginStauts: false,
+      mobile: '18217553898'
     }
   },
   onLoad(query) {
@@ -121,11 +122,20 @@ export default {
           this.SET_PAY_PRICE_SITE(priceObj)
           uni.redirectTo({ url: '/pages/buySheet/buySheet?from=scanCode' })
         } else if (statusCode === 116) {
+          uni.navigateTo({
+            url: `/my/scanCodeRecharge/bind?siteCode=${this.siteCode}&siteName=${this.siteName}&sheetCode=${this.sheetCode}&mobile=${this.mobile}`
+          })
           console.log('未认证')
-        } else if ([110, 111, 112].includes(statusCode)) {
+        } else if ([110, 111, 112, 114].includes(statusCode)) {
           console.log('未配置报价')
+          uni.navigateTo({
+            url: '/my/scanCodeRecharge/unRechargeable'
+          })
         } else if (statusCode === 113) {
           console.log('未实名')
+          uni.navigateTo({
+            url: '/my/scanCodeRecharge/unRealName'
+          })
         } else {
           uni.showToast({
             title: message,
