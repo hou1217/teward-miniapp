@@ -16,11 +16,13 @@ export default {
       siteCode: null,
       siteName: null,
       sheetCode: null,
-      loginStauts: false,
       sheetDetail: {}
     }
   },
   onLoad(query) {
+    uni.showLoading({
+      title: '加载中'
+    })
     let q = 'https://yundadan-im-extend.zto.com/toMiniApp?siteCode=02100&siteName=测试002&sheetCode=ZTO1551681971471471'
 
     // #ifdef  MP-WEIXIN
@@ -51,15 +53,21 @@ export default {
     this.SET_SITE_CHECKED_ACCOUNT(objSite)
   },
   async onShow() {
-    await this.needLogin()
-    if (this.loginStauts) {
+    const loginRes = await this.$handleUserLogin()
+    if (loginRes) {
       if (this.sheetCode) {
         // 有面单账号需要校验面单账号，没有直接跳转过去充值
         try {
           await this.checkSheetCode()
           await this.getPrice()
-        } catch (error) {}
+          setTimeout(() => {
+            uni.hideLoading()
+          }, 500)
+        } catch (error) {
+          uni.hideLoading()
+        }
       } else {
+        uni.hideLoading()
         uni.redirectTo({ url: '/pages/buySheet/buySheet?from=scanCode' })
       }
     }
