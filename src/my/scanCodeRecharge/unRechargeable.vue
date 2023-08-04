@@ -30,19 +30,18 @@ export default {
       siteCode: '',
       siteName: '',
       shopName: '',
-      mobile: '',
-      sheetAccount: '',
-      customerName: ''
+      sheetCode: '',
+      customerName: '',
+      mobile: ''
     }
   },
   onLoad(options = {}) {
     app.globalData.zcatTrack('面单充值分享二维码-充值权限验证', '浏览')
-    this.mobile = options.mobile || '13122926055'
     this.siteName = options.siteName || ''
     this.siteCode = options.siteCode || ''
-    this.siteCode = options.shopName || ''
-    this.siteCode = options.sheetAccount || ''
-    this.siteCode = options.customerName || ''
+    this.shopName = options.shopName || ''
+    this.sheetCode = options.sheetCode || ''
+    this.customerName = options.customerName || ''
   },
   onUnload() {
     this.isHasUnBound = true
@@ -62,7 +61,7 @@ export default {
       remindConfigurePrice({
         shopName: this.shopName,
         siteCode: this.siteCode,
-        electronicAccount: this.sheetAccount,
+        electronicAccount: this.sheetCode,
         customerName: this.customerName
       })
         .then(() => {

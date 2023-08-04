@@ -17,11 +17,11 @@ export default {
       siteName: null,
       sheetCode: null,
       loginStauts: false,
-      mobile: '18217553898'
+      sheetDetail: {}
     }
   },
   onLoad(query) {
-    let q = 'https://yundadan-im-extend.zto.com/toMiniApp?siteCode=666666&siteName=测试002&sheetCode=KS_738219846'
+    let q = 'https://yundadan-im-extend.zto.com/toMiniApp?siteCode=02100&siteName=测试002&sheetCode=ZTO1551681971471471'
 
     // #ifdef  MP-WEIXIN
     if (query?.q) {
@@ -36,14 +36,6 @@ export default {
     }
     // #endif
 
-    uni.showModal({
-      title: 'q',
-      content: q,
-      confirmText: '我知道了',
-      showCancel: false,
-      confirmColor: '#0659EE',
-      success(res) {}
-    })
     console.log('q', q)
     const siteCode = this.getQueryString('siteCode', q)
     const siteName = this.getQueryString('siteName', q)
@@ -79,11 +71,12 @@ export default {
     async checkSheetCode() {
       try {
         const { status, message, result } = await getElectronicAccountDetailApi({
-          sheetAccount: this.sheetAccount,
+          sheetAccount: this.sheetCode,
           siteCode: this.siteCode
         })
         if (status && result) {
           console.log(result)
+          this.sheetDetail = result
           const objEleNo = {
             shopName: result.shopName,
             desc: result.desc,
@@ -122,19 +115,19 @@ export default {
           this.SET_PAY_PRICE_SITE(priceObj)
           uni.redirectTo({ url: '/pages/buySheet/buySheet?from=scanCode' })
         } else if (statusCode === 116) {
-          uni.navigateTo({
-            url: `/my/scanCodeRecharge/bind?siteCode=${this.siteCode}&siteName=${this.siteName}&sheetCode=${this.sheetCode}&mobile=${this.mobile}`
-          })
           console.log('未认证')
+          uni.navigateTo({
+            url: `/my/scanCodeRecharge/bind?siteCode=${this.siteCode}&siteName=${this.siteName}&sheetCode=${this.sheetCode}&mobile=${this.sheetDetail.mobilePhone}`
+          })
         } else if ([110, 111, 112, 114].includes(statusCode)) {
           console.log('未配置报价')
           uni.navigateTo({
-            url: '/my/scanCodeRecharge/unRechargeable'
+            url: `/my/scanCodeRecharge/unRechargeable?siteCode=${this.siteCode}&siteName=${this.siteName}&sheetCode=${this.sheetCode}&mobile=${this.sheetDetail.mobilePhone}&shopName=${this.mobile}`
           })
         } else if (statusCode === 113) {
           console.log('未实名')
           uni.navigateTo({
-            url: '/my/scanCodeRecharge/unRealName'
+            url: `/my/scanCodeRecharge/unRealName?siteCode=${this.siteCode}&siteName=${this.siteName}&sheetCode=${this.sheetCode}`
           })
         } else {
           uni.showToast({

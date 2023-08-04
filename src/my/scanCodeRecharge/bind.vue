@@ -58,7 +58,7 @@ export default {
     return {
       siteCode: '',
       siteName: '',
-      sheetAccount: '',
+      sheetCode: '',
       mobile: '',
       picId: '',
       imageCode: '',
@@ -77,10 +77,24 @@ export default {
   onLoad(options = {}) {
     app.globalData.zcatTrack('面单充值分享二维码-安全验证', '浏览')
     this.mobile = options.mobile || ''
-    this.sheetAccount = options.sheetAccount || ''
+    this.sheetCode = options.sheetCode || ''
     this.siteName = options.siteName || ''
     this.siteCode = options.siteCode || ''
     this.getVerImage()
+    if (!options.mobile || options.mobile === '') {
+      uni.showModal({
+        title:
+          '为保障您的信息安全，此处需要进行短信验证，请联系网点在【客户管理系统-客户面单管理】中补充联系人方式，以便验证',
+        confirmColor: '#0659EE',
+        confirmText: '我知道了',
+        showCancel: false,
+        success(res) {
+          if (res.confirm) {
+            console.log('点击了知道了')
+          }
+        }
+      })
+    }
   },
   onUnload() {},
   methods: {
@@ -135,7 +149,7 @@ export default {
         picId: this.picId,
         picCode: this.imageCode,
         siteCode: this.siteCode,
-        sheetAccount: this.sheetAccount
+        sheetAccount: this.sheetCode
       })
       uni.hideLoading()
       if (res.status) {
@@ -170,7 +184,7 @@ export default {
       checkSmsByEOrder({
         code: this.smsCode,
         siteCode: this.siteCode,
-        sheetAccount: this.sheetAccount
+        sheetAccount: this.sheetCode
       })
         .then(res => {
           if (res.status) {
@@ -183,7 +197,9 @@ export default {
               clearInterval(this.timer2)
               this.timer2 = undefined
             }
-            // todo 成功后的处理
+            uni.navigateBack({
+              delta: 1
+            })
           } else {
             uni.showToast({
               title: res.message,

@@ -24,20 +24,14 @@ export default {
     return {
       siteCode: '',
       siteName: '',
-      shopName: '',
-      mobile: '',
-      sheetAccount: '',
-      customerName: ''
+      sheetCode: ''
     }
   },
   onLoad(options = {}) {
     app.globalData.zcatTrack('面单充值分享二维码-实名验证', '浏览')
-    this.mobile = options.mobile || '13122926055'
     this.siteName = options.siteName || ''
     this.siteCode = options.siteCode || ''
-    this.siteCode = options.shopName || ''
-    this.siteCode = options.sheetAccount || ''
-    this.siteCode = options.customerName || ''
+    this.sheetCode = options.sheetCode || ''
   },
   onUnload() {
     this.isHasUnBound = true
@@ -45,7 +39,9 @@ export default {
   methods: {
     onSubmit() {
       app.globalData.zcatTrack('面单充值分享二维码-实名验证', '去实名')
-      // todo
+      uni.navigateTo({
+        url: `/pagesPackage/realNamePage/index?siteCode=${this.siteCode}&companyId=${this.sheetCode}`
+      })
     }
   }
 }
