@@ -46,7 +46,8 @@
 <script>
 import RechargeHeader from './components/header'
 import { getGraphicVerificationCodeCommon, sendSmsByEOrder, checkSmsByEOrder } from '@/utils/service'
-import { isBlank, isMobile } from '@/utils/util'
+import { isBlank } from '@/utils/util'
+import { qrcodeMixin } from '../mixins/qrcodeMixin'
 
 const app = getApp()
 export default {
@@ -54,6 +55,7 @@ export default {
   components: {
     RechargeHeader
   },
+  mixins: [qrcodeMixin],
   data() {
     return {
       siteCode: '',
@@ -122,15 +124,6 @@ export default {
         return
       }
 
-      if (!isMobile(this.mobile)) {
-        uni.showToast({
-          title: '手机号格式有误',
-          icon: 'none',
-          mask: true
-        })
-        return
-      }
-
       if (!this.imageCode) {
         uni.showToast({
           title: '请输入图片验证码',
@@ -187,7 +180,7 @@ export default {
         sheetAccount: this.sheetCode
       })
         .then(res => {
-          if (res.status) {
+          if (!res.status) {
             uni.showToast({
               title: '验证成功',
               icon: 'none',
@@ -197,9 +190,14 @@ export default {
               clearInterval(this.timer2)
               this.timer2 = undefined
             }
-            uni.navigateBack({
-              delta: 1
-            })
+            // this.getPrice()
+            // const q = `https://yundadan-im-extend.zto.com/toMiniApp?siteCode=${this.siteCode}&siteName=${this.siteName}&sheetCode=${this.sheetCode}`
+            // uni.navigateTo({
+            //   url: `/my/scanCode/scanCode?q=${encodeURIComponent(q)}`
+            // })
+            const pages = getCurrentPages()
+            const beforePage = pages[pages.length - 2]
+            beforePage.init()
           } else {
             uni.showToast({
               title: res.message,

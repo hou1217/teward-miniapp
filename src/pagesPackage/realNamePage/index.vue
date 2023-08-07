@@ -436,9 +436,15 @@ export default {
               submitTxt: '实名认证成功'
             }
             setTimeout(() => {
-              uni.navigateBack({
-                delta: 1
-              })
+              if (this.options?.fromPage === 'toMini') {
+                const pages = getCurrentPages()
+                const beforePage = pages[pages.length - 2]
+                beforePage.initGetPrice()
+              } else {
+                uni.navigateBack({
+                  delta: 1
+                })
+              }
             }, 600)
             return
           }

@@ -1,15 +1,22 @@
 <template>
-  <view></view>
+  <view class="loadingwrap">
+    <view class="loading">
+      <image src="https://fscdn.zto.com/fs41/M09/DC/A9/CgRRbWTLFqWAbCwkAAWzKcBVCr8244.gif" />
+      <view class="loadingtext">随充随用，面单余额实时到账</view>
+    </view>
+  </view>
 </template>
 
 <script>
 import { mapMutations } from 'vuex'
 import { wxGetUserInfo, wxLogin, miniappLogin, alipayLogin } from '../../utils/service'
 import { getPlatform } from '@/utils/compatible'
-import { getElectronicAccountDetailApi, getPayPriceApi } from '@/api/scanCodeApi/scanCodeApi'
+import { getElectronicAccountDetailApi } from '@/api/scanCodeApi/scanCodeApi'
+import { qrcodeMixin } from '../mixins/qrcodeMixin'
 
 const app = getApp()
 export default {
+  mixins: [qrcodeMixin],
   data() {
     return {
       platfrom: getPlatform(),
@@ -23,7 +30,7 @@ export default {
     uni.showLoading({
       title: '加载中'
     })
-    let q = 'https://yundadan-im-extend.zto.com/toMiniApp?siteCode=02100&siteName=测试002&sheetCode=ZTO1551681971471471'
+    let q = 'https://yundadan-im-extend.zto.com/toMiniApp?siteCode=02100&siteName=测试002&sheetCode=ZTO1551681967732029'
 
     // #ifdef  MP-WEIXIN
     if (query?.q) {
@@ -51,30 +58,33 @@ export default {
     }
     // 存储网点信息
     this.SET_SITE_CHECKED_ACCOUNT(objSite)
+
+    this.init()
   },
-  async onShow() {
-    const loginRes = await this.$handleUserLogin()
-    if (loginRes) {
-      if (this.sheetCode) {
-        // 有面单账号需要校验面单账号，没有直接跳转过去充值
-        try {
-          await this.checkSheetCode()
-          await this.getPrice()
-          setTimeout(() => {
-            uni.hideLoading()
-          }, 500)
-        } catch (error) {
-          uni.hideLoading()
-        }
-      } else {
-        uni.hideLoading()
-        uni.redirectTo({ url: '/pages/buySheet/buySheet?from=scanCode' })
-      }
-    }
+  onShow() {
+    console.log('onShow')
   },
 
   methods: {
     ...mapMutations(['SET_SITE_CHECKED_ACCOUNT', 'SET_SHEET_CHECKED_ACCOUNT', 'SET_PAY_PRICE_SITE']),
+    async init() {
+      const loginRes = await this.$handleUserLogin()
+      if (loginRes) {
+        if (this.sheetCode) {
+          // 有面单账号需要校验面单账号，没有直接跳转过去充值
+          try {
+            await this.checkSheetCode()
+            await this.getPrice()
+            uni.hideLoading()
+          } catch (error) {
+            uni.hideLoading()
+          }
+        } else {
+          uni.hideLoading()
+          uni.redirectTo({ url: '/pages/buySheet/buySheet?from=scanCode' })
+        }
+      }
+    },
     // 查询面单信息并存储下来
     async checkSheetCode() {
       try {
@@ -101,58 +111,6 @@ export default {
           })
         }
       } catch (error) {}
-    },
-    // 获取报价 返回110、111、112未配置报价；113：未实名，116未认证
-    async getPrice() {
-      const params = {
-        electronicAccount: this.sheetCode,
-        siteCode: this.siteCode
-      }
-      try {
-        const { status, result, message, statusCode } = await getPayPriceApi(params)
-        if (status) {
-          console.log('result', result)
-          const { maxBuyCount, minBuyCount, settlementMode, unitPrice } = result
-          const priceObj = {
-            unitPrice,
-            maxBuyCount,
-            minBuyCount,
-            settlementMode
-          }
-          // 存储价格信息
-          this.SET_PAY_PRICE_SITE(priceObj)
-          uni.redirectTo({ url: '/pages/buySheet/buySheet?from=scanCode' })
-        } else if (statusCode === 116) {
-          console.log('未认证')
-          uni.navigateTo({
-            url: `/my/scanCodeRecharge/bind?siteCode=${this.siteCode}&siteName=${this.siteName}&sheetCode=${this.sheetCode}&mobile=${this.sheetDetail.mobilePhone}`
-          })
-        } else if ([110, 111, 112, 114].includes(statusCode)) {
-          console.log('未配置报价')
-          uni.navigateTo({
-            url: `/my/scanCodeRecharge/unRechargeable?siteCode=${this.siteCode}&siteName=${this.siteName}&sheetCode=${this.sheetCode}&mobile=${this.sheetDetail.mobilePhone}&shopName=${this.mobile}`
-          })
-        } else if (statusCode === 113) {
-          console.log('未实名')
-          uni.navigateTo({
-            url: `/my/scanCodeRecharge/unRealName?siteCode=${this.siteCode}&siteName=${this.siteName}&sheetCode=${this.sheetCode}`
-          })
-        } else {
-          uni.showToast({
-            title: message,
-            icon: none
-          })
-        }
-      } catch (error) {
-        uni.showModal({
-          title: 'result',
-          content: '797898989898',
-          confirmText: 'error',
-          showCancel: false,
-          confirmColor: '#0659EE',
-          success(res) {}
-        })
-      }
     },
     // 登录判断
     async needLogin() {
@@ -255,4 +213,27 @@ export default {
   }
 }
 </script>
-<style></style>
+<style lang="scss">
+.loadingwrap {
+  width: 100%;
+  .loading {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    image {
+      display: block;
+      width: 320rpx;
+      height: 320rpx;
+      margin: 0 auto;
+    }
+    .loadingtext {
+      font-size: 28rpx;
+      font-weight: normal;
+      line-height: 46rpx;
+      text-align: center;
+      color: #1f2835;
+    }
+  }
+}
+</style>

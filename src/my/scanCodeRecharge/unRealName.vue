@@ -15,11 +15,13 @@
 
 <script>
 import RechargeHeader from './components/header'
+import { qrcodeMixin } from '../mixins/qrcodeMixin'
 
 const app = getApp()
 export default {
   name: 'ScanCodeRechargeUnRealName',
   components: { RechargeHeader },
+  mixins: [qrcodeMixin],
   data() {
     return {
       siteCode: '',
@@ -40,8 +42,11 @@ export default {
     onSubmit() {
       app.globalData.zcatTrack('面单充值分享二维码-实名验证', '去实名')
       uni.navigateTo({
-        url: `/pagesPackage/realNamePage/index?siteCode=${this.siteCode}&companyId=${this.sheetCode}`
+        url: `/pagesPackage/realNamePage/index?siteCode=${this.siteCode}&companyId=${this.sheetCode}&formPage=toMini`
       })
+    },
+    initGetPrice() {
+      this.getPrice()
     }
   }
 }
