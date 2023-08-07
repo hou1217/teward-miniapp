@@ -192,12 +192,12 @@ export default {
             }
             // this.getPrice()
             // const q = `https://yundadan-im-extend.zto.com/toMiniApp?siteCode=${this.siteCode}&siteName=${this.siteName}&sheetCode=${this.sheetCode}`
-            // uni.navigateTo({
-            //   url: `/my/scanCode/scanCode?q=${encodeURIComponent(q)}`
-            // })
-            const pages = getCurrentPages()
-            const beforePage = pages[pages.length - 2]
-            beforePage.init()
+            uni.navigateBack({
+              delta: 1
+            })
+            // const pages = getCurrentPages()
+            // const beforePage = pages[pages.length - 2]
+            // beforePage.init()
           } else {
             uni.showToast({
               title: res.message,
