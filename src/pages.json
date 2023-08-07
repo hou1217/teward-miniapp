@@ -1134,6 +1134,35 @@
             "backgroundColor": "#fff",
             "enablePullDownRefresh": false
           }
+        },
+        {
+          "path": "scanCode/scanCode",
+          "style": {
+            "navigationBarTitleText": "面单充值",
+            "backgroundColor": "#fff",
+            "enablePullDownRefresh": false
+          }
+        },
+        {
+          "path": "scanCodeRecharge/bind",
+          "style": {
+            "navigationBarTitleText": "中通快递管家",
+            "enablePullDownRefresh": false
+          }
+        },
+        {
+          "path": "scanCodeRecharge/unRealName",
+          "style": {
+            "navigationBarTitleText": "中通快递管家",
+            "enablePullDownRefresh": false
+          }
+        },
+        {
+          "path": "scanCodeRecharge/unRechargeable",
+          "style": {
+            "navigationBarTitleText": "中通快递管家",
+            "enablePullDownRefresh": false
+          }
         }
       ]
     }
