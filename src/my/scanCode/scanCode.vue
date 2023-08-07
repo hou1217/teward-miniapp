@@ -9,7 +9,6 @@
 
 <script>
 import { mapMutations } from 'vuex'
-import { wxGetUserInfo, wxLogin, miniappLogin, alipayLogin } from '../../utils/service'
 import { getPlatform } from '@/utils/compatible'
 import { getElectronicAccountDetailApi } from '@/api/scanCodeApi/scanCodeApi'
 import { qrcodeMixin } from '../mixins/qrcodeMixin'
@@ -30,7 +29,8 @@ export default {
     uni.showLoading({
       title: '加载中'
     })
-    let q = 'https://yundadan-im-extend.zto.com/toMiniApp?siteCode=02100&siteName=测试002&sheetCode=ZTO1551681967732029'
+    app.globalData.zcatTrack('面单充值分享二维码-扫码', '扫码进来次数')
+    let q = ''
 
     // #ifdef  MP-WEIXIN
     if (query?.q) {
@@ -46,6 +46,12 @@ export default {
     // #endif
 
     console.log('q', q)
+    if (!q) {
+      return
+    }
+    uni.showModal({
+      title: q
+    })
     const siteCode = this.getQueryString('siteCode', q)
     const siteName = this.getQueryString('siteName', q)
     const sheetCode = this.getQueryString('sheetCode', q)
@@ -58,11 +64,9 @@ export default {
     }
     // 存储网点信息
     this.SET_SITE_CHECKED_ACCOUNT(objSite)
-
-    this.init()
   },
   onShow() {
-    console.log('onShow')
+    this.init()
   },
 
   methods: {
@@ -80,6 +84,7 @@ export default {
             uni.hideLoading()
           }
         } else {
+          app.globalData.zcatTrack('面单充值分享二维码-扫码', '网点码进入充值')
           uni.hideLoading()
           uni.redirectTo({ url: '/pages/buySheet/buySheet?from=scanCode' })
         }
@@ -112,15 +117,6 @@ export default {
         }
       } catch (error) {}
     },
-    // 登录判断
-    async needLogin() {
-      if (this.platfrom === 'weixin') {
-        this.loginStauts = await this.needLoginWechat()
-      }
-      if (this.platfrom === 'alipay') {
-        this.loginStauts = await this.needLoginAlipay()
-      }
-    },
     getQueryString(name, httpUrl) {
       const reg = new RegExp(`(^|&)${name}=([^&]*)(&|$)`, 'i')
       const r = httpUrl.split('?')[1].match(reg)
@@ -129,86 +125,6 @@ export default {
         return decodeURI(r[2])
       }
       return null
-    },
-    // 微信 - 登录判断方法
-    needLoginWechat() {
-      return new Promise(resolve => {
-        if (!app.globalData.store.getters.mobile || !app.globalData.store.getters.userInfo) {
-          wxGetUserInfo().then(res => {
-            if (!res) {
-              this.setData({
-                authVisible: true
-              })
-              return false
-            }
-            if (!app.globalData.store.getters.mobile || !app.globalData.store.getters.userInfo) {
-              wxLogin()
-                .then(res => miniappLogin(res))
-                .then(res => {
-                  if (!res) {
-                    uni.showModal({
-                      title: '温馨提示',
-                      content: '登录后才可进行更多操作，请登录',
-                      cancelText: '暂不登录',
-                      confirmText: '立即登录',
-                      cancelColor: '#333333',
-                      confirmColor: '#0659EE',
-                      success(res) {
-                        uni.hideLoading()
-                        if (res.confirm) {
-                          uni.navigateTo({
-                            url: '/pages/authorization/authorization'
-                          })
-                        }
-                      }
-                    })
-                    resolve(false)
-                  }
-                  resolve(true)
-                })
-            } else {
-              resolve(true)
-            }
-          })
-        } else {
-          resolve(true)
-        }
-      })
-    },
-    // 支付宝 - 登录判断方法
-    needLoginAlipay() {
-      return new Promise(resolve => {
-        if (!app.globalData.store.getters.mobile) {
-          // 获取 auth_code （微信/支付宝通用）
-          wxLogin()
-            // code换取支付宝用户信息
-            .then(res => alipayLogin(res))
-            .then(res => {
-              if (!res) {
-                uni.showModal({
-                  title: '温馨提示',
-                  content: '登录后才可进行更多操作，请登录',
-                  cancelText: '暂不登录',
-                  confirmText: '立即登录',
-                  cancelColor: '#333333',
-                  confirmColor: '#0659EE',
-                  success(res) {
-                    uni.hideLoading()
-                    if (res.confirm) {
-                      uni.navigateTo({
-                        url: '/pages/authorization/authorization'
-                      })
-                    }
-                  }
-                })
-                resolve(false)
-              }
-              resolve(true)
-            })
-        } else {
-          resolve(true)
-        }
-      })
     }
   }
 }

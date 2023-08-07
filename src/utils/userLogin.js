@@ -1,4 +1,4 @@
-import { wxGetUserInfo, miniappLogin, wxLogin } from '@/utils/service'
+import { wxGetUserInfo, miniappLogin, wxLogin, alipayLogin } from '@/utils/service'
 
 let handleFlag = true // 解决同时调用多次用户信息接口，避免重复弹窗
 const handleAlertLogin = () => {
@@ -30,15 +30,17 @@ export const handleUserLogin = async (isShowAlert = true) => {
   if (!app.globalData.store.getters.mobile) {
     try {
       // 是否授权
+      // #ifdef MP-WEIXIN
       const wxUeserRes = await wxGetUserInfo()
       if (!wxUeserRes) {
         if (isShowAlert) handleAlertLogin()
         else handleFlag = true
         return false
       }
+      // #endif
+
       // 获取登录凭证
       const wxLoginRes = await wxLogin()
-      console.log('wxLoginRes', wxLoginRes)
       if (!wxLoginRes) {
         if (isShowAlert) handleAlertLogin()
         return false
@@ -62,12 +64,13 @@ export const handleUserLogin = async (isShowAlert = true) => {
         else handleFlag = true
         return false
       }
-      // #endif
       if (!miniappLoginRes) {
         if (isShowAlert) handleAlertLogin()
         else handleFlag = true
         return false
       }
+      // #endif
+      handleFlag = true
       return true
     } catch (error) {
       console.log(`Error: ${error}`)
