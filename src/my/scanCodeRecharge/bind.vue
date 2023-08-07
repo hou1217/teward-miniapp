@@ -180,7 +180,7 @@ export default {
         sheetAccount: this.sheetCode
       })
         .then(res => {
-          if (!res.status) {
+          if (res.status) {
             uni.showToast({
               title: '验证成功',
               icon: 'none',
@@ -190,14 +190,7 @@ export default {
               clearInterval(this.timer2)
               this.timer2 = undefined
             }
-            // this.getPrice()
-            // const q = `https://yundadan-im-extend.zto.com/toMiniApp?siteCode=${this.siteCode}&siteName=${this.siteName}&sheetCode=${this.sheetCode}`
-            uni.navigateBack({
-              delta: 1
-            })
-            // const pages = getCurrentPages()
-            // const beforePage = pages[pages.length - 2]
-            // beforePage.init()
+            this.getPrice()
           } else {
             uni.showToast({
               title: res.message,

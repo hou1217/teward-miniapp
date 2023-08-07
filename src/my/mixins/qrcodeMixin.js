@@ -1,6 +1,7 @@
 import { mapMutations } from 'vuex'
 import { getPayPriceApi } from '@/api/scanCodeApi/scanCodeApi'
 
+const app = getApp()
 export const qrcodeMixin = {
   data() {
     return {}
