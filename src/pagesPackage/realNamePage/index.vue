@@ -439,7 +439,7 @@ export default {
               if (this.options?.fromPage === 'toMini') {
                 const pages = getCurrentPages()
                 const beforePage = pages[pages.length - 2]
-                beforePage.initGetPrice()
+                beforePage.$vm.initGetPrice()
               } else {
                 uni.navigateBack({
                   delta: 1
