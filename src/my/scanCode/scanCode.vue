@@ -49,9 +49,7 @@ export default {
     if (!q) {
       return
     }
-    uni.showModal({
-      title: q
-    })
+
     const siteCode = this.getQueryString('siteCode', q)
     const siteName = this.getQueryString('siteName', q)
     const sheetCode = this.getQueryString('sheetCode', q)
