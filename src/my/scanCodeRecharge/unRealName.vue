@@ -42,7 +42,7 @@ export default {
     onSubmit() {
       app.globalData.zcatTrack('面单充值分享二维码-实名验证', '去实名')
       uni.navigateTo({
-        url: `/pagesPackage/realNamePage/index?siteCode=${this.siteCode}&companyId=${this.sheetCode}&formPage=toMini`
+        url: `/pagesPackage/realNamePage/index?siteCode=${this.siteCode}&companyId=${this.sheetCode}&fromPage=toMini`
       })
     },
     initGetPrice() {
