@@ -454,7 +454,13 @@ export default {
           }
 
           uni.hideLoading()
-          showTip(res.message || '网络错误，请稍后重试', '', 2000)
+          uni.showModal({
+            title: '提示',
+            content: res.message || '网络错误，请稍后重试',
+            confirmText: '我知道了',
+            showCancel: false,
+            success: res => {}
+          })
         })
         .catch(err => {
           uni.hideLoading()
