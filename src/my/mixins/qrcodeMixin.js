@@ -34,17 +34,17 @@ export const qrcodeMixin = {
         } else if (statusCode === 116) {
           console.log('未认证')
           uni.redirectTo({
-            url: `/my/scanCodeRecharge/bind?siteCode=${this.siteCode}&siteName=${this.siteName}&sheetCode=${this.sheetCode}&mobile=${this.sheetDetail.mobilePhone}&siteManagerMobile=${this.sheetDetail.siteManagerMobile}`
+            url: `/my/scanCodeRecharge/bind?siteCode=${this.siteCode}&siteName=${this.siteName}&sheetCode=${this.sheetCode}&mobile=${this.mobile}&shopName=${this.shopName}&siteManagerMobile=${this.siteManagerMobile}&customerName=${this.customerName}`
           })
         } else if ([110, 111, 112, 114].includes(statusCode)) {
           console.log('未配置报价')
           uni.redirectTo({
-            url: `/my/scanCodeRecharge/unRechargeable?siteCode=${this.siteCode}&siteName=${this.siteName}&sheetCode=${this.sheetCode}&mobile=${this.sheetDetail.mobilePhone}&shopName=${this.sheetDetail.shopName}&siteManagerMobile=${this.sheetDetail.siteManagerMobile}`
+            url: `/my/scanCodeRecharge/unRechargeable?siteCode=${this.siteCode}&siteName=${this.siteName}&sheetCode=${this.sheetCode}&mobile=${this.mobile}&shopName=${this.shopName}&siteManagerMobile=${this.siteManagerMobile}&customerName=${this.customerName}`
           })
         } else if (statusCode === 113) {
           console.log('未实名')
           uni.redirectTo({
-            url: `/my/scanCodeRecharge/unRealName?siteCode=${this.siteCode}&siteName=${this.siteName}&sheetCode=${this.sheetCode}`
+            url: `/my/scanCodeRecharge/unRealName?${this.siteCode}&siteName=${this.siteName}&sheetCode=${this.sheetCode}&mobile=${this.mobile}&shopName=${this.shopName}&siteManagerMobile=${this.siteManagerMobile}&customerName=${this.customerName}`
           })
         } else if (statusCode === 115) {
           console.log('不存在该电子面单')

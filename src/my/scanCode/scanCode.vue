@@ -22,7 +22,11 @@ export default {
       siteCode: null,
       siteName: null,
       sheetCode: null,
-      sheetDetail: {}
+      sheetDetail: {},
+      siteManagerMobile: '',
+      shopName: '',
+      mobile: '',
+      customerName: ''
     }
   },
   onLoad(query) {
@@ -98,6 +102,10 @@ export default {
         if (status && result) {
           console.log(result)
           this.sheetDetail = result
+          this.siteManagerMobile = result.siteManagerMobile
+          this.shopName = result.shopName
+          this.mobile = result.mobilePhone
+          this.customerName = result.customerName
           const objEleNo = {
             shopName: result.shopName,
             desc: result.desc,
