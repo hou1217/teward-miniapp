@@ -67,13 +67,31 @@ export default {
         electronicAccount: this.sheetCode,
         customerName: this.customerName
       })
-        .then(() => {
-          uni.showToast({
-            title: '已成功提醒网点配置',
-            icon: 'none',
-            mask: true,
-            duration: 3000
-          })
+        .then(res => {
+          if (res.status) {
+            if (res.result?.reminded) {
+              uni.showToast({
+                title: '已提醒过网点，您也可以拨打网点联系电话提醒配置。',
+                icon: 'none',
+                mask: true,
+                duration: 3000
+              })
+            } else {
+              uni.showToast({
+                title: '已成功提醒网点配置',
+                icon: 'none',
+                mask: true,
+                duration: 3000
+              })
+            }
+          } else {
+            uni.showToast({
+              title: res.message,
+              icon: 'none',
+              mask: true,
+              duration: 3000
+            })
+          }
         })
         .finally(() => {
           uni.hideLoading()
@@ -90,9 +108,14 @@ export default {
   letter-spacing: 0px;
   background-color: white;
   .scan-code-recharge-uneable-content {
+    position: relative;
     display: flex;
     flex-direction: column;
     align-items: center;
+    border-radius: 40rpx;
+    margin-top: -40rpx;
+    z-index: 2;
+    background: #ffffff;
     image {
       width: 260rpx;
       height: 260rpx;
@@ -112,7 +135,7 @@ export default {
       }
     }
     .scan-code-recharge-uneable-content__submit {
-      margin-top: 92rpx;
+      margin-top: 40rpx;
       width: 412rpx;
       height: 92rpx;
       display: flex;

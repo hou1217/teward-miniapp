@@ -28,8 +28,9 @@ export default {
 <style scoped lang="scss">
 .scan-code-recharge-header-wrap {
   width: 100vw;
-  height: 216rpx;
-  background: linear-gradient(234deg, #e6fffc 11%, #fbfdff 45%);
+  height: 256rpx;
+  background: url('https://fscdn.zto.com/fs41/M07/D8/E3/CgRRbWTIu1mAapuQAAEaE8nJaoI004.png') 50% 50% no-repeat;
+  background-size: 100% 100%;
   box-sizing: border-box;
   padding: 40rpx 40rpx 20rpx 20rpx;
   letter-spacing: 0;
@@ -43,7 +44,7 @@ export default {
     font-size: 28rpx;
     font-weight: normal;
     line-height: 42rpx;
-    color: #999DA3;
+    color: #999da3;
     box-sizing: border-box;
     padding-left: 20rpx;
   }

@@ -231,9 +231,14 @@ export default {
   letter-spacing: 0px;
   background-color: white;
   .scan-code-recharge-bind-content {
+    position: relative;
     width: 100%;
     box-sizing: border-box;
     padding: 0 40rpx;
+    border-radius: 40rpx;
+    margin-top: -40rpx;
+    z-index: 2;
+    background: #ffffff;
     .radius {
       overflow: hidden;
       border-radius: 46rpx;
@@ -258,7 +263,7 @@ export default {
       font-size: 34rpx;
       font-weight: 500;
       line-height: 41rpx;
-      margin-top: 80rpx;
+      padding-top: 80rpx;
       margin-bottom: 79rpx;
     }
     .scan-code-recharge-bind-content__item {

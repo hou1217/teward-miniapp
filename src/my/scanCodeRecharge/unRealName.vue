@@ -67,9 +67,14 @@ export default {
   letter-spacing: 0px;
   background-color: white;
   .scan-code-recharge-unrealname-content {
+    position: relative;
     display: flex;
     flex-direction: column;
     align-items: center;
+    border-radius: 40rpx;
+    margin-top: -40rpx;
+    z-index: 2;
+    background: #ffffff;
     image {
       width: 260rpx;
       height: 260rpx;
