@@ -232,6 +232,9 @@ export default {
         border: 2rpx solid #dcdfe6;
         padding: 0;
       }
+      input {
+        background: #f2f3f5;
+      }
     }
     .scan-code-recharge-bind-content__title {
       color: #006aff;
