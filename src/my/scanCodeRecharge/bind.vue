@@ -62,14 +62,16 @@ export default {
       siteName: '',
       sheetCode: '',
       mobile: '',
+      siteManagerMobile: '',
+      shopName: '',
+      customerName: '',
       picId: '',
       imageCode: '',
       smsCode: '',
       verImage: '',
       //
       time2: 60,
-      timer2: null,
-      siteManagerMobile: null
+      timer2: null
     }
   },
   computed: {
@@ -84,6 +86,8 @@ export default {
     this.siteName = options.siteName || ''
     this.siteCode = options.siteCode || ''
     this.siteManagerMobile = options.siteManagerMobile || ''
+    this.shopName = options.shopName || ''
+    this.customerName = options.customerName || ''
     this.getVerImage()
     const that = this
     if (!options.mobile || options.mobile === '') {
@@ -98,6 +102,11 @@ export default {
           if (res.confirm) {
             if (that.siteManagerMobile) {
               makePhoneCall(that.siteManagerMobile)
+            } else {
+              uni.showToast({
+                title: '未查询到网点联系电话，请您线下联系网点',
+                icon: 'none'
+              })
             }
           }
         }
@@ -196,7 +205,9 @@ export default {
               clearInterval(this.timer2)
               this.timer2 = undefined
             }
-            this.getPrice()
+            uni.navigateBack({
+              delta: 1
+            })
           } else {
             uni.showToast({
               title: res.message,

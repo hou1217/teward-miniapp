@@ -26,14 +26,22 @@ export default {
     return {
       siteCode: '',
       siteName: '',
-      sheetCode: ''
+      sheetCode: '',
+      mobile: '',
+      siteManagerMobile: '',
+      shopName: '',
+      customerName: ''
     }
   },
   onLoad(options = {}) {
     app.globalData.zcatTrack('面单充值分享二维码-实名验证', '浏览')
+    this.mobile = options.mobile || ''
+    this.sheetCode = options.sheetCode || ''
     this.siteName = options.siteName || ''
     this.siteCode = options.siteCode || ''
-    this.sheetCode = options.sheetCode || ''
+    this.siteManagerMobile = options.siteManagerMobile || ''
+    this.shopName = options.shopName || ''
+    this.customerName = options.customerName || ''
   },
   onUnload() {
     this.isHasUnBound = true

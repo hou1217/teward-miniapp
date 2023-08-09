@@ -31,12 +31,14 @@ export default {
       siteName: '',
       shopName: '',
       sheetCode: '',
+      mobile: '',
       customerName: '',
       siteManagerMobile: ''
     }
   },
   onLoad(options = {}) {
     app.globalData.zcatTrack('面单充值分享二维码-充值权限验证', '浏览')
+    this.mobile = options.mobile || ''
     this.siteName = options.siteName || ''
     this.siteCode = options.siteCode || ''
     this.shopName = options.shopName || ''
