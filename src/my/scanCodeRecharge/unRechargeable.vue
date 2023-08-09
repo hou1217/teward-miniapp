@@ -71,7 +71,8 @@ export default {
           uni.showToast({
             title: '已成功提醒网点配置',
             icon: 'none',
-            mask: true
+            mask: true,
+            duration: 3000
           })
         })
         .finally(() => {

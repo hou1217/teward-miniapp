@@ -34,7 +34,7 @@ export default {
       title: '加载中'
     })
     app.globalData.zcatTrack('面单充值分享二维码-扫码', '扫码进来次数')
-    let q = 'https://yundadan-im-extend.zto.com/toMiniApp?siteCode=02100&siteName=上海&sheetCode=ZTO81683869918368'
+    let q = 'https://yundadan-im-extend.zto.com/toMiniApp?siteCode=02100&siteName=上海&sheetCode=ZTO1551681969098152'
 
     // #ifdef  MP-WEIXIN
     if (query?.q) {
