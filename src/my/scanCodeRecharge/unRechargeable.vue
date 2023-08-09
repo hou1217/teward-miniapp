@@ -32,7 +32,7 @@ export default {
       shopName: '',
       sheetCode: '',
       customerName: '',
-      mobile: ''
+      siteManagerMobile: ''
     }
   },
   onLoad(options = {}) {
@@ -42,15 +42,16 @@ export default {
     this.shopName = options.shopName || ''
     this.sheetCode = options.sheetCode || ''
     this.customerName = options.customerName || ''
+    this.siteManagerMobile = options.siteManagerMobile || ''
   },
   onUnload() {
     this.isHasUnBound = true
   },
   methods: {
     onMobileClick() {
-      if (!this.mobile) return
+      if (!this.siteManagerMobile) return
       app.globalData.zcatTrack('面单充值分享二维码-充值权限验证', '电话点击')
-      makePhoneCall(this.mobile)
+      makePhoneCall(this.siteManagerMobile)
     },
     onSubmit() {
       app.globalData.zcatTrack('面单充值分享二维码-充值权限验证', '提醒网点配置报价')
