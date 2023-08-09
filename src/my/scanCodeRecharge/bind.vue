@@ -205,9 +205,7 @@ export default {
               clearInterval(this.timer2)
               this.timer2 = undefined
             }
-            uni.navigateBack({
-              delta: 1
-            })
+            this.getPrice()
           } else {
             uni.showToast({
               title: res.message,
