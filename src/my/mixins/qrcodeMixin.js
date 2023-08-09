@@ -33,7 +33,7 @@ export const qrcodeMixin = {
           uni.redirectTo({ url: '/pages/buySheet/buySheet?from=scanCode' })
         } else if (statusCode === 116) {
           console.log('未认证')
-          uni.navigateTo({
+          uni.redirectTo({
             url: `/my/scanCodeRecharge/bind?siteCode=${this.siteCode}&siteName=${this.siteName}&sheetCode=${this.sheetCode}&mobile=${this.sheetDetail.mobilePhone}`
           })
         } else if ([110, 111, 112, 114].includes(statusCode)) {
