@@ -46,7 +46,7 @@
 <script>
 import RechargeHeader from './components/header'
 import { getGraphicVerificationCodeCommon, sendSmsByEOrder, checkSmsByEOrder } from '@/utils/service'
-import { isBlank } from '@/utils/util'
+import { isBlank, makePhoneCall } from '@/utils/util'
 import { qrcodeMixin } from '../mixins/qrcodeMixin'
 
 const app = getApp()
@@ -68,7 +68,8 @@ export default {
       verImage: '',
       //
       time2: 60,
-      timer2: null
+      timer2: null,
+      siteManagerMobile: null
     }
   },
   computed: {
@@ -82,17 +83,22 @@ export default {
     this.sheetCode = options.sheetCode || ''
     this.siteName = options.siteName || ''
     this.siteCode = options.siteCode || ''
+    this.siteManagerMobile = options.siteManagerMobile || ''
     this.getVerImage()
+    const that = this
     if (!options.mobile || options.mobile === '') {
       uni.showModal({
-        title:
+        title: '温馨提示',
+        content:
           '为保障您的信息安全，此处需要进行短信验证，请联系网点在【客户管理系统-客户面单管理】中补充联系人方式，以便验证',
         confirmColor: '#0659EE',
-        confirmText: '我知道了',
+        confirmText: '联系网点',
         showCancel: false,
         success(res) {
           if (res.confirm) {
-            console.log('点击了知道了')
+            if (that.siteManagerMobile) {
+              makePhoneCall(that.siteManagerMobile)
+            }
           }
         }
       })
