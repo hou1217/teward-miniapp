@@ -39,7 +39,7 @@ export const qrcodeMixin = {
         } else if ([110, 111, 112, 114].includes(statusCode)) {
           console.log('未配置报价')
           uni.redirectTo({
-            url: `/my/scanCodeRecharge/unRechargeable?siteCode=${this.siteCode}&siteName=${this.siteName}&sheetCode=${this.sheetCode}&mobile=${this.sheetDetail.mobilePhone}&shopName=${this.mobile}`
+            url: `/my/scanCodeRecharge/unRechargeable?siteCode=${this.siteCode}&siteName=${this.siteName}&sheetCode=${this.sheetCode}&mobile=${this.sheetDetail.mobilePhone}&shopName=${this.sheetDetail.shopName}&siteManagerMobile=${this.sheetDetail.siteManagerMobile}`
           })
         } else if (statusCode === 113) {
           console.log('未实名')
