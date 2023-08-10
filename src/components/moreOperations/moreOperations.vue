@@ -684,7 +684,9 @@ import {
   sumbitProxyOrder,
   cancelProxyOrder,
   getCustomerUserInfo,
-  checkPrintOrderMini
+  checkPrintOrderMini,
+  queryUserPrintPrivacySettingApi,
+  setOrUpdateUserPrintPrivacySettingApi
 } from '@/utils/service'
 import { BleUtil } from '@/service/blePrinter'
 import { checkStarTemplateAndUnNormalElectornic } from '@/utils/template_util'
@@ -790,7 +792,13 @@ export default {
       state: {},
       efaceTipsVisible: false,
       canShowFaceBtn: true,
-      noClick: true
+      noClick: true,
+      safeteObj: {
+        senderNameEnFlag: false, // 寄件人用户名加密标识
+        senderPhoneEnFlag: false, // 寄件人手机号加密标识
+        receiverNameEnFlag: false, // 收件人用户名加密标识
+        receiverPhoneEnFlag: false // 收件人手机号加密标识
+      }
     }
   },
   watch: {
@@ -809,6 +817,48 @@ export default {
     this.state = app.globalData.store.getters
   },
   methods: {
+    // 获取用户隐私规则配置
+    async queryUserPrintPrivacySetting() {
+      const { status, result } = await queryUserPrintPrivacySettingApi({})
+      if (status && result) {
+        this.safeteObj = result
+        this.privateList = [
+          {
+            label: '寄件人电话加密',
+            value: 1,
+            checked: result.senderPhoneEnFlag
+          },
+          {
+            label: '收件人电话加密',
+            value: 2,
+            checked: result.receiverPhoneEnFlag
+          },
+          {
+            label: '寄件人姓名加密',
+            value: 3,
+            checked: result.senderNameEnFlag
+          },
+          {
+            label: '收件人姓名加密',
+            value: 4,
+            checked: result.receiverNameEnFlag
+          }
+        ]
+      }
+    },
+    // 保存隐私协议规则
+    async setOrUpdateUserPrintPrivacySetting() {
+      const [senderPhone, receiverPhone, senderName, receiverName] = this.privateList
+      const { status } = await setOrUpdateUserPrintPrivacySettingApi({
+        senderPhoneEnFlag: senderPhone.checked,
+        receiverPhoneEnFlag: receiverPhone.checked,
+        senderNameEnFlag: senderName.checked,
+        receiverNameEnFlag: receiverName.checked
+      })
+      if (status) {
+        console.log('保存成功')
+      }
+    },
     openEfaceTips() {
       this.efaceTipsVisible = true
     },
@@ -1108,6 +1158,8 @@ export default {
           showCancel: false
         })
       }
+
+      this.setOrUpdateUserPrintPrivacySetting()
     },
     goNext() {
       if (this.selectEface === null || this.selectEface === '') {
@@ -2014,6 +2066,8 @@ export default {
       } catch (e) {
         console.warn('获取面单', e)
       }
+
+      this.queryUserPrintPrivacySetting()
     },
 
     // 判断用户选中的模版是不是星联模版并且该电子面单是非普通电子面单

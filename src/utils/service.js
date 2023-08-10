@@ -5,7 +5,7 @@ const { zcat } = require('./zcat.uni.min.js')
 
 const CONTENT_TYPE = 'application/x-www-form-urlencoded; charset=UTF-8'
 
-export const ENV = 'pro'
+export const ENV = 'test'
 const TAG = uni.getStorageSync('TAGValue') || 'kdgjv31350fat'
 
 export const baseUrl = {
@@ -2294,4 +2294,12 @@ export const guideSaveMiniApi = params => {
 
 export const queryNoticeUnreadApi = params => {
   return invokeAuthenticate(`${baseUrl}/queryNoticeUnread`, { data: params }, '1')
+}
+// 获取隐私协议配置
+export const queryUserPrintPrivacySettingApi = params => {
+  return invokeAuthenticate(`${baseUrl}/queryUserPrintPrivacySetting`, { data: params }, '1')
+}
+// 保存隐私协议配置
+export const setOrUpdateUserPrintPrivacySettingApi = params => {
+  return invokeAuthenticate(`${baseUrl}/setOrUpdateUserPrintPrivacySetting`, { data: params }, '1')
 }
