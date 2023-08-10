@@ -55,6 +55,15 @@ export const qrcodeMixin = {
             showCancel: false,
             confirmColor: '#0659EE'
           })
+        } else if (statusCode === 117) {
+          console.log('面单账号已被禁用')
+          uni.showModal({
+            title: '提示',
+            content: '面单账号已被禁用，无法充值，具体请联系合作网点咨询',
+            confirmText: '我知道了',
+            showCancel: false,
+            confirmColor: '#0659EE'
+          })
         } else {
           uni.showToast({
             title: message,
