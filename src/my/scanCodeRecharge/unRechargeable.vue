@@ -96,7 +96,9 @@ export default {
           }
         })
         .finally(() => {
-          uni.hideLoading()
+          setTimeout(() => {
+            uni.hideLoading()
+          }, 3000)
         })
     }
   }
