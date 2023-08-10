@@ -33,7 +33,7 @@ export default {
     uni.showLoading({
       title: '加载中'
     })
-    app.globalData.zcatTrack('面单充值分享二维码-扫码', '扫码进来次数')
+    app.globalData.zcatTrack('面单充值分享二维码-扫码', '扫码进来总次数')
     let q = ''
 
     // #ifdef  MP-WEIXIN
@@ -86,7 +86,7 @@ export default {
             uni.hideLoading()
           }
         } else {
-          app.globalData.zcatTrack('面单充值分享二维码-扫码', '网点码进入充值')
+          app.globalData.zcatTrack('面单充值分享二维码-扫码', '网点码直接进入充值')
           uni.hideLoading()
           uni.redirectTo({ url: '/pages/buySheet/buySheet?from=scanCode' })
         }
