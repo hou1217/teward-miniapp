@@ -8,7 +8,7 @@
         <view class="scan-code-recharge-uneable-content__tips-item">当前电子面单账号暂未开通自助充值权限，</view>
         <view class="scan-code-recharge-uneable-content__tips-item">无法继续充值，请联系网点配置</view>
         <view class="scan-code-recharge-uneable-content__tips-item"
-          >您也可以电话联系网点：<view class="mobile" @click="onMobileClick">{{ siteManagerMobile }}</view></view
+          >您也可以电话联系网点：<view class="mobile" @click="onMobileClick">{{ siteManagerMobile || '' }}</view></view
         >
       </view>
       <view class="scan-code-recharge-uneable-content__submit" @click="onSubmit">提醒网点配置报价</view>
