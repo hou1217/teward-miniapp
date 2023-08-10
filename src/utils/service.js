@@ -5,7 +5,7 @@ const { zcat } = require('./zcat.uni.min.js')
 
 const CONTENT_TYPE = 'application/x-www-form-urlencoded; charset=UTF-8'
 
-export const ENV = 'test'
+export const ENV = 'pro'
 const TAG = 'kdgjv31533fat'
 
 export const baseUrl = {
