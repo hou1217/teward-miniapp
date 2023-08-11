@@ -849,15 +849,17 @@ export default {
     // 保存隐私协议规则
     async setOrUpdateUserPrintPrivacySetting() {
       const [senderPhone, receiverPhone, senderName, receiverName] = this.privateList
-      const { status } = await setOrUpdateUserPrintPrivacySettingApi({
-        senderPhoneEnFlag: senderPhone.checked,
-        receiverPhoneEnFlag: receiverPhone.checked,
-        senderNameEnFlag: senderName.checked,
-        receiverNameEnFlag: receiverName.checked
-      })
-      if (status) {
-        console.log('保存成功')
-      }
+      try {
+        const { status } = await setOrUpdateUserPrintPrivacySettingApi({
+          senderPhoneEnFlag: senderPhone.checked,
+          receiverPhoneEnFlag: receiverPhone.checked,
+          senderNameEnFlag: senderName.checked,
+          receiverNameEnFlag: receiverName.checked
+        })
+        if (status) {
+          console.log('保存成功')
+        }
+      } catch (error) {}
     },
     openEfaceTips() {
       this.efaceTipsVisible = true
@@ -1158,8 +1160,6 @@ export default {
           showCancel: false
         })
       }
-
-      this.setOrUpdateUserPrintPrivacySetting()
     },
     goNext() {
       if (this.selectEface === null || this.selectEface === '') {
@@ -2100,6 +2100,7 @@ export default {
       // console.log(this.efaceList);
       // console.log(this.selectEface);
       // console.log(this.privateList);
+      this.setOrUpdateUserPrintPrivacySetting()
       if (this.noClick) {
         this.noClick = false
         setTimeout(() => {
