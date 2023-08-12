@@ -16,7 +16,8 @@
       <view class="goods-title">物品数量：</view>
       <view class="wcount marginOne">
         <view class="baoguo">包裹数量</view>
-        <view class="count">
+        <view v-if="from === 'editExpress'" class="count">1<view class="dan">单</view></view>
+        <view v-else class="count">
           <zto-weight-input
             ref="orders"
             v-model="currentPackageCount"
@@ -40,9 +41,9 @@
         </view>
       </view>
     </view>
-    <view class="valueAdd">
+    <view v-if="isShowAddValue" class="valueAdd">
       <view class="valueAdd-title">增值服务：</view>
-      <view class="item firstItem">
+      <view v-if="isShowDaiItem" class="item firstItem">
         <view class="item-wrap">
           <view class="item-title">代收货款</view>
           <view v-if="isShowDaiSwitch" class="item-value">
@@ -64,7 +65,7 @@
           ></zto-number-input>
         </block>
       </view>
-      <view class="item">
+      <view v-if="isShowDaoItem" class="item">
         <view class="item-wrap">
           <view class="item-title">到付</view>
           <view v-if="isShowDaoSwitch" class="item-value">
@@ -87,7 +88,7 @@
           ></zto-number-input>
         </block>
       </view>
-      <view class="item">
+      <view v-if="isShowBaoItem" class="item">
         <view class="item-wrap">
           <view class="item-title">保价</view>
           <view v-if="isShowBaoSwitch" class="item-value">
@@ -127,6 +128,7 @@ export default {
   },
   data() {
     return {
+      from: '',
       index: null,
       address: {},
       currentGoodsType: 0,
@@ -166,17 +168,58 @@ export default {
     // 能选择保价
     isShowBaoSwitch() {
       return !this.isDaoFu
+    },
+    isShowAddValue() {
+      const { from } = this
+      if (from === 'editExpress') {
+        return this.address.collectionMoney || this.address.topayMoney || this.address.freightMoney
+      }
+      return true
+    },
+    isShowDaiItem() {
+      const { from } = this
+      if (from === 'editExpress') {
+        return !!this.address.collectionMoney
+      }
+      return true
+    },
+    isShowDaoItem() {
+      const { from } = this
+      if (from === 'editExpress') {
+        return !!this.address.topayMoney
+      }
+      return true
+    },
+    isShowBaoItem() {
+      const { from } = this
+      if (from === 'editExpress') {
+        return !!this.address.freightMoney
+      }
+      return true
     }
   },
   onLoad(options) {
+    this.from = options.from ? options.from : ''
     this.index = options.index ? options.index : null
-    const address = options.address ? JSON.parse(decodeURIComponent(options.address)) : {}
-    this.address = address
-    this.currentPackageCount = this.address.packageCount || 1
-    this.currentWeight = this.address.weight || 1
-    this.daishouMoney = this.address.daishouMoney || ''
-    this.daofuMoney = this.address.daofuMoney || ''
-    this.baojiaMoney = this.address.baojiaMoney || ''
+    if (this.from === 'editExpress') {
+      const address = options.address ? JSON.parse(decodeURIComponent(options.address)) : {}
+      address.goodsType = address.title
+      this.address = address
+      this.currentPackageCount = 1
+      const weight = this.address.weight || 1
+      this.currentWeight = weight / 1000 || 1
+      this.daishouMoney = this.address.collectionMoney || ''
+      this.daofuMoney = this.address.topayMoney || ''
+      this.baojiaMoney = this.address.freightMoney || ''
+    } else if (this.from === 'newOrder') {
+      const address = options.address ? JSON.parse(decodeURIComponent(options.address)) : {}
+      this.address = address
+      this.currentPackageCount = this.address.packageCount || 1
+      this.currentWeight = this.address.weight || 1
+      this.daishouMoney = this.address.daishouMoney || ''
+      this.daofuMoney = this.address.daofuMoney || ''
+      this.baojiaMoney = this.address.baojiaMoney || ''
+    }
 
     if (this.daofuMoney) {
       this.isDaiShou = false
@@ -336,20 +379,43 @@ export default {
         showTip('请输入物品类型', '', 2000)
         return
       }
+
+      if (
+        this.from === 'editExpress' &&
+        ((this.address.collectionMoney && !cod) ||
+          (this.address.freightMoney && !baojiaMoney) ||
+          (this.address.topayMoney && !daofuMoney))
+      ) {
+        showTip('编辑订单不能消除增值服务', '', 2000)
+        return
+      }
       const lastPage = getCurrentPages()[getCurrentPages().length - 2]
-      const address = {
-        index: this.index,
-        detail: {
+      if (this.from === 'editExpress') {
+        const address = {
+          weight: weight * 1000,
           daishouMoney: this.daishouMoney,
           baojiaMoney: this.baojiaMoney,
           daofuMoney: this.daofuMoney,
-          packageCount,
-          weight,
-          cod,
-          goodsType: goodsType === this.goodsTypeList.length - 1 ? otherGoodsType : this.goodsTypeList[goodsType].value
+          goodsType: goodsType === this.goodsTypeList.length - 1 ? otherGoodsType : this.goodsTypeList[goodsType].value,
+          packageCount
         }
+        lastPage.$vm.chooseGoodsInfo(address)
+      } else if (this.from === 'newOrder') {
+        const address = {
+          index: this.index,
+          detail: {
+            daishouMoney: this.daishouMoney,
+            baojiaMoney: this.baojiaMoney,
+            daofuMoney: this.daofuMoney,
+            packageCount,
+            weight,
+            cod,
+            goodsType:
+              goodsType === this.goodsTypeList.length - 1 ? otherGoodsType : this.goodsTypeList[goodsType].value
+          }
+        }
+        lastPage.$vm.chooseGoodsInfo(address)
       }
-      lastPage.$vm.chooseGoodsInfo(address)
       setTimeout(() => {
         uni.navigateBack({
           delta: 1

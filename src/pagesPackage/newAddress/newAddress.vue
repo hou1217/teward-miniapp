@@ -1046,10 +1046,7 @@ export default {
         'address.sendCity': this.address.city,
         'address.sendCounty': this.address.district,
         'address.sendMan': this.address.name,
-        'address.sendMobile':
-          app.globalData.store.getters.grayMap && app.globalData.store.getters.grayMap.grayForPhoneSplit
-            ? changeTel(this.address.phone)
-            : this.address.phone,
+        'address.sendMobile': this.address.phone,
         'address.sendProvince': this.address.province
       })
       uni.setStorageSync('firstNewAddress', 'not')
@@ -1079,10 +1076,7 @@ export default {
         'address.recCity': this.address.city,
         'address.recCounty': this.address.district,
         'address.recMan': this.address.name,
-        'address.recMobile':
-          app.globalData.store.getters.grayMap && app.globalData.store.getters.grayMap.grayForPhoneSplit
-            ? changeTel(this.address.phone)
-            : this.address.phone,
+        'address.recMobile': changeTel(this.address.phone),
         'address.recProvince': this.address.province
       })
       uni.navigateBack({

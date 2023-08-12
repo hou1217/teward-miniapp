@@ -4,10 +4,10 @@
     <cover-view v-if="before.length > 10" class="tip">粘贴地址超过10条，请删减后解析</cover-view>
     <view class="addr-textarea">
       <textarea
-        v-if="showTxt"
+        v-if="showTxt || (!showTxt && textareaValue)"
         v-model="textareaValue"
         class="textarea"
-        auto-focus
+        :focus="isFocus"
         maxlength="-1"
         :adjust-position="true"
         placeholder-class="textarea-place-holder"
@@ -15,7 +15,7 @@
         @input="onInput"
         @blur="onBlur"
       ></textarea>
-      <view v-if="!showTxt" class="textarea textarea-txt" @tap.stop="showTxt = true">
+      <view v-else class="textarea textarea-txt" @tap.stop="onFocusTap">
         <view class="placehold-text1">请贴贴/输入地址信息，多个地址用“；”隔开</view>
         <view class="placehold-text2"
           >如：张三 18589809876 上海市青浦区华南路126号3楼201；张三 18589809876 上海市青浦区华南路126号3楼201；</view
@@ -77,6 +77,7 @@ export default {
     return {
       textareaValue: '',
       showTxt: false,
+      isFocus: false,
       before: [],
       after: [],
       isSave: false,
@@ -100,18 +101,14 @@ export default {
    * 生命周期函数--监听页面初次渲染完成
    */
   onReady() {
-    // uni.getClipboardData({
-    //   success: res => {
-    //     this.setData(
-    //       {
-    //         textareaValue: res.data
-    //       },
-    //       () => {
-    //         this.split()
-    //       }
-    //     )
-    //   }
-    // })
+    uni.getClipboardData({
+      success: res => {
+        console.log('-----111:', res)
+        this.textareaValue = res.data
+        this.showTxt = true
+        this.split()
+      }
+    })
   },
   /**
    * 生命周期函数--监听页面显示
@@ -129,15 +126,8 @@ export default {
      * 监听地址输入
      */
     onInput(e) {
-      const textareaValue = e.detail.value
-      this.setData(
-        {
-          textareaValue
-        },
-        () => {
-          this.split()
-        }
-      )
+      this.textareaValue = e.detail.value
+      this.split()
     },
 
     /**
@@ -146,16 +136,12 @@ export default {
     split() {
       const reg = /[\;\；]/g
       const before = this.textareaValue.split(reg)
-
       for (let i = 0; i < before.length; i++) {
         if (isBlank(before[i])) {
           before.splice(i--, 1)
         }
       }
-
-      this.setData({
-        before
-      })
+      this.before = before
     },
 
     /**
@@ -301,8 +287,10 @@ export default {
       this.isSave = !this.isSave
     },
     onFocusTap() {
+      // console.log('----onFocusTap')
       setTimeout(() => {
-        this.showTxt = false
+        this.showTxt = true
+        this.isFocus = true
       }, 300)
     },
     onFocus(e) {
@@ -321,6 +309,9 @@ export default {
     },
 
     onBlur() {
+      // console.log('----onBlur')
+      this.showTxt = false
+      this.isFocus = false
       this.setData({
         keyboardHeight: 0
       })
@@ -437,7 +428,7 @@ page {
     left: 32rpx;
     top: 60rpx;
     color: $--color-text-disabled;
-    z-index: 100;
+    z-index: 1;
   }
   .placehold-text2 {
     position: absolute;
@@ -448,7 +439,7 @@ page {
     left: 32rpx;
     top: 124rpx;
     color: $--color-text-disabled;
-    z-index: 100;
+    z-index: 1;
   }
 }
 .space-empty {

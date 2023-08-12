@@ -19,10 +19,10 @@
             hover-class="hover"
             @tap="intellAnalysis"
           >
-            <text>解析</text>
-            <text v-if="before.length > 0">{{ before.length }}条</text>
+            <text>确认</text>
+            <!-- <text v-if="before.length > 0">{{ before.length }}条</text> -->
           </view>
-          <view v-else class="btn disable">解析</view>
+          <view v-else class="btn disable">确认</view>
         </view>
       </view>
     </view>
