@@ -22,20 +22,22 @@
       </view>
 
       <!-- 收 -->
-      <i-address-card
-        v-for="(item, index) in receive"
-        ref="receiveRef"
-        :key="index"
-        class="receive"
-        :logoText="!isReceiveOne ? '收' : index + 1"
-        :address.sync="item"
-        :dataIndex="index"
-        @info="toEditReceiveInfo"
-        @book="toReceiveAddressBook"
-        @delete="deleteReceive"
-        @remark="editRemark"
-        @confirm="chooseGoodsInfo"
-      ></i-address-card>
+      <block v-for="(item, index) in receive" :key="index">
+        <i-address-card
+          ref="receiveRef"
+          :key="index"
+          class="receive"
+          :logoText="!isReceiveOne ? '收' : index + 1"
+          :address="item"
+          :dataIndex="index"
+          @info="toEditReceiveInfo"
+          @book="toReceiveAddressBook"
+          @delete="deleteReceive"
+          @remark="editRemark"
+          @confirm="chooseGoodsInfo"
+          @showGoods="goObjectInfo"
+        ></i-address-card>
+      </block>
 
       <view class="add-receive-list">
         <view class="add-receive-single" @tap="toAddReceiveInfo">
@@ -109,7 +111,7 @@
       </van-popup>
 
       <!-- 直接打印弹框 -->
-      <i-popup
+      <van-popup
         borderStyle="border-radius: 22rpx 22rpx 0 0"
         :show="efaceShow"
         position="bottom"
@@ -260,9 +262,9 @@
             <button class="next-button" type="primary" @tap="goNext">下一步</button>
           </view>
         </view>
-      </i-popup>
+      </van-popup>
       <!-- 打印确认弹框 -->
-      <i-popup
+      <van-popup
         borderStyle="border-radius: 22rpx 22rpx 0 0"
         :show="nowPrintShow"
         position="bottom"
@@ -323,9 +325,9 @@
             </view>
           </scroll-view>
         </view>
-      </i-popup>
+      </van-popup>
       <!-- 提交给快递员打印弹窗 -->
-      <i-popup
+      <van-popup
         borderStyle="border-radius: 22rpx 22rpx 0 0"
         :show="courierShow"
         position="bottom"
@@ -408,10 +410,10 @@
             <button class="bottom-button" type="primary" @tap="submitOrderRequest('courier')">确认</button>
           </view>
         </view>
-      </i-popup>
+      </van-popup>
 
       <!-- 地址解析说明弹框 -->
-      <i-popup
+      <van-popup
         :show="explainVisible"
         custom-class="explain-popup-root"
         @close="closeExplain"
@@ -436,11 +438,11 @@
             <text class="text">输入多个地址需要使用分号“；”隔开。</text>
           </view>
         </view>
-      </i-popup>
+      </van-popup>
       <!-- 地址解析说明弹框 -->
 
       <!-- 粘贴板地址解析弹窗 -->
-      <i-popup
+      <van-popup
         :show="copyDialogVisible"
         custom-class="explain-popup-root"
         @close="handleCopyDialog"
@@ -492,12 +494,12 @@
             <view class="use" @tap="handCopyData">{{ useText }}</view>
           </view>
         </view>
-      </i-popup>
+      </van-popup>
       <!-- 粘贴板地址解析弹窗 -->
     </view>
 
     <!-- 提交给供货商 -->
-    <i-popup
+    <van-popup
       :show="supplierVisible"
       custom-class="popup"
       position="bottom"
@@ -525,7 +527,7 @@
         </view>
         <view class="submit-btn" @tap="submitOrderRequest('supplier')">确定</view>
       </view>
-    </i-popup>
+    </van-popup>
 
     <!-- 授权弹窗 -->
     <van-popup
@@ -613,7 +615,7 @@
 </template>
 
 <script>
-import iPopup from '@/components/popup/index'
+// import iPopup from '@/components/popup/index'
 import iIcon from '@/components/icon/index'
 import iAddressCard from '@/components/addressCard/index'
 import vanPopup from '@/components/popup/index'
@@ -649,7 +651,7 @@ const utils = require('@/utils/util')
 const bleUtil = new BleUtil()
 export default {
   components: {
-    iPopup,
+    // iPopup,
     iIcon,
     iAddressCard,
     vanPopup,
@@ -892,12 +894,10 @@ export default {
     const currPage = pages[pages.length - 1]
     if (!(currPage && currPage.data && currPage.data.receive)) {
     } else {
-      // console.log(this.receive)
       this.receive = currPage.data.receive
       this.$nextTick(() => {
         this.$set(this, 'receive', currPage.data.receive)
-        // this.receive = currPage.data.receive
-        // console.log(this.receive)
+        // this.receive = JSON.parse(JSON.stringify(currPage.data.receive))
       })
     }
     if (currPage.data.send == undefined || currPage.data.send == '' || currPage.data.send.name == undefined) {
@@ -1752,10 +1752,10 @@ export default {
         receive: []
       })
       const index = e.index
-      const packageCount = `receive[${index}].packageCount`
-      const goodsType = `receive[${index}].goodsType`
-      const weight = `receive[${index}].weight`
-      const cod = `receive[${index}].cod`
+      // const packageCount = `receive[${index}].packageCount`
+      // const goodsType = `receive[${index}].goodsType`
+      // const weight = `receive[${index}].weight`
+      // const cod = `receive[${index}].cod`
       rec[index].cod = e.detail.cod
       rec[index].weight = e.detail.weight
       rec[index].goodsType = e.detail.goodsType
@@ -1985,9 +1985,7 @@ export default {
                 if (res.confirm) {
                   // 跳转到“实名认证”页面
                   uni.navigateTo({
-                    url: `/my/realName/realName?from=newOrder&realList=${JSON.stringify(
-                      encodeURIComponent(realName)
-                    )}`
+                    url: `/my/realName/realName?from=newOrder&realList=${JSON.stringify(encodeURIComponent(realName))}`
                   })
                 } else if (res.cancel) {
                   // 跳转到“待打印”页面
@@ -3302,6 +3300,15 @@ export default {
 
     catchtouchmove() {
       console.log('占位：函数 catchtouchmove 未声明')
+    },
+    goObjectInfo(e) {
+      // 进入物品信息
+      const index = e.index
+      uni.navigateTo({
+        url: `/pagesPackage/objectInfo/objectInfo?from=newOrder&index=${index}&address=${encodeURIComponent(
+          JSON.stringify(this.receive[index])
+        )}`
+      })
     }
   }
 }

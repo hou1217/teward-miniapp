@@ -722,6 +722,46 @@ export default {
             delta: 1
           })
         }
+      } else if (this.mode === 10) {
+        const pages = getCurrentPages()
+        const prevPage = pages[pages.length - 2]
+        var address = {}
+        if (prevPage && prevPage.$vm && prevPage.$vm.address) {
+          address = {
+            ...prevPage.$vm.address
+          }
+        }
+        const checkedAddressList = this.checkedAddressList // 如果已有收件只有一个并且存在无效信息，那么替换信息为当前选中的第一个地址的信息
+        if (address && !this.validateAddress(address)) {
+          const temp = {
+            ...checkedAddressList[0],
+            goodsType: address.goodsType,
+            weight: address.weight,
+            packageCount: address.packageCount,
+            cod: address.cod,
+            remark: address.remark,
+            daishouMoney: address.daishouMoney,
+            baojiaMoney: address.baojiaMoney,
+            daofuMoney: address.daofuMoney
+          }
+
+          prevPage.setData({
+            address: temp
+          })
+          uni.navigateBack({
+            delta: 1
+          })
+        } else {
+          const temp = {
+            ...checkedAddressList[0]
+          }
+          prevPage.setData({
+            address: temp
+          })
+          uni.navigateBack({
+            delta: 1
+          })
+        }
       }
     },
 
@@ -1050,8 +1090,6 @@ export default {
 }
 </script>
 <style scoped>
-/* views/receiveAddressBook/receiveAddressBook.wxss */
-
 .search-bar {
   position: fixed;
   top: 0;

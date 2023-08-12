@@ -1,0 +1,475 @@
+<template>
+  <view class="container">
+    <view class="topLines"></view>
+    <view class="goods">
+      <view class="goods-title">物品类型：</view>
+      <goods-type-info
+        ref="goodsTypeInfo"
+        :currentGoodsType="currentGoodsType"
+        :currentGoodsValue="currentGoodsValue"
+        :otherGoodsType="otherGoodsType"
+        :otherGoodsTypeFocus="otherGoodsTypeFocus"
+        :goodsTypeList="goodsTypeList"
+        @onChangeGoodsType="onChangeGoodsType"
+        @onInputOtherGoodsType="onInputOtherGoodsType"
+      ></goods-type-info>
+      <view class="goods-title">物品数量：</view>
+      <view class="wcount marginOne">
+        <view class="baoguo">包裹数量</view>
+        <view class="count">
+          <zto-weight-input
+            ref="orders"
+            v-model="currentPackageCount"
+            :max="10"
+            :types="'order'"
+            @input="handleInput($event, 'order')"
+          ></zto-weight-input>
+          <view class="dan">单</view>
+        </view>
+      </view>
+      <view class="wcount marginTwo">
+        <view class="baoguo">重量</view>
+        <view class="count">
+          <zto-weight-input
+            ref="weight"
+            v-model="currentWeight"
+            :max="100"
+            @input="handleInput($event, 'weight')"
+          ></zto-weight-input>
+          <view class="dan">kg</view>
+        </view>
+      </view>
+    </view>
+    <view class="valueAdd">
+      <view class="valueAdd-title">增值服务：</view>
+      <view class="item firstItem">
+        <view class="item-wrap">
+          <view class="item-title">代收货款</view>
+          <view v-if="isShowDaiSwitch" class="item-value">
+            <zto-switch :checked="isDaiShou" @change="changeSwitch($event, 'daishou')"></zto-switch>
+          </view>
+          <view v-else class="item-value-txt">
+            代收货款不可与到付同时使用
+          </view>
+        </view>
+        <block v-if="isShowDaiSwitch && isDaiShou">
+          <zto-number-input
+            v-model="daishouMoney"
+            :types="'daishou'"
+            :title="'代收金额'"
+            :tips="'代收金额最多支持一万元'"
+            :errorTips="errorDaiTips"
+            :placeholdStr="'请输入1-10000（仅保留2位小数）'"
+            @input="getInput($event, 'daishou')"
+          ></zto-number-input>
+        </block>
+      </view>
+      <view class="item">
+        <view class="item-wrap">
+          <view class="item-title">到付</view>
+          <view v-if="isShowDaoSwitch" class="item-value">
+            <zto-switch :checked="isDaoFu" @change="changeSwitch($event, 'daofu')"></zto-switch>
+          </view>
+          <view v-else class="item-value-txt">
+            到付不可与代收货款、保价同时使用
+          </view>
+        </view>
+        <block v-if="isShowDaoSwitch && isDaoFu">
+          <zto-number-input
+            v-model="daofuMoney"
+            :types="'daofu'"
+            :title="'到付金额'"
+            :tips="'到付金额最多支持200元'"
+            :errorTips="errorDaoTips"
+            :placeholdStr="'请输入1-200（仅保留2位小数）'"
+            :max="200"
+            @input="getInput($event, 'daofu')"
+          ></zto-number-input>
+        </block>
+      </view>
+      <view class="item">
+        <view class="item-wrap">
+          <view class="item-title">保价</view>
+          <view v-if="isShowBaoSwitch" class="item-value">
+            <zto-switch :checked="isBaojia" @change="changeSwitch($event, 'baojia')"></zto-switch>
+          </view>
+          <view v-else class="item-value-txt">
+            保价不可与到付同时使用
+          </view>
+        </view>
+        <block v-if="isShowBaoSwitch && isBaojia">
+          <zto-number-input
+            v-model="baojiaMoney"
+            :types="'baojia'"
+            :title="'保价金额'"
+            :tips="'保价金额最多支持三万元'"
+            :errorTips="errorBaoTips"
+            :placeholdStr="'请输入1-30000的整数'"
+            :max="30000"
+            @input="getInput($event, 'baojia')"
+          ></zto-number-input>
+        </block>
+      </view>
+    </view>
+    <zto-submit-btn ref="submitSf" :disabled="!isSubmit" @submitBtn="submitBtn"></zto-submit-btn>
+  </view>
+</template>
+
+<script>
+import { getFavoriteGood } from '@/utils/service'
+import goodsTypeInfo from '../components/goodsTypeInfo/index.vue'
+import { showTip } from '@/utils/util'
+import { isEmpty } from '@/utils/lang'
+
+export default {
+  components: {
+    goodsTypeInfo
+  },
+  data() {
+    return {
+      index: null,
+      address: {},
+      currentGoodsType: 0,
+      currentGoodsValue: '',
+      otherGoodsType: '',
+      otherGoodsTypeFocus: false,
+      weight: 1,
+      goodsTypeList: [
+        {
+          value: '其他'
+        }
+      ],
+      currentPackageCount: 1,
+      currentWeight: 1,
+      isDaiShou: false,
+      isDaoFu: false,
+      isBaojia: false,
+      isSubmit: true,
+      daishouMoney: '',
+      daofuMoney: '',
+      baojiaMoney: '',
+      errorTips: '请填写增值服务信息，或取消对应服务',
+      errorDaiTips: '',
+      errorDaoTips: '',
+      errorBaoTips: ''
+    }
+  },
+  computed: {
+    // 能选择代收
+    isShowDaiSwitch() {
+      return !this.isDaoFu
+    },
+    // 能选择到付
+    isShowDaoSwitch() {
+      return !this.isDaiShou && !this.isBaojia
+    },
+    // 能选择保价
+    isShowBaoSwitch() {
+      return !this.isDaoFu
+    }
+  },
+  onLoad(options) {
+    this.index = options.index ? options.index : null
+    const address = options.address ? JSON.parse(decodeURIComponent(options.address)) : {}
+    this.address = address
+    this.currentPackageCount = this.address.packageCount || 1
+    this.currentWeight = this.address.weight || 1
+    this.daishouMoney = this.address.daishouMoney || ''
+    this.daofuMoney = this.address.daofuMoney || ''
+    this.baojiaMoney = this.address.baojiaMoney || ''
+
+    if (this.daofuMoney) {
+      this.isDaiShou = false
+      this.isBaojia = false
+      this.isDaoFu = true
+      this.daishouMoney = ''
+      this.baojiaMoney = ''
+    }
+
+    if (this.daishouMoney) {
+      this.isDaoFu = false
+      this.isDaiShou = true
+      this.daofuMoney = ''
+    }
+    if (this.baojiaMoney) {
+      this.isDaoFu = false
+      this.isBaojia = true
+      this.daofuMoney = ''
+    }
+
+    this.getGoods()
+  },
+  onShow() {},
+  methods: {
+    getGoods() {
+      getFavoriteGood({}).then(res => {
+        if (res.status) {
+          const list = res.result ? res.result : []
+          let isOther = false
+          list.forEach(element => {
+            if (element.value === '其他') {
+              isOther = true
+            }
+          })
+          if (!isOther) {
+            list.push(this.goodsTypeList[0])
+          }
+          this.goodsTypeList = list
+          let currentGoodsType
+          this.goodsTypeList.forEach((item, index) => {
+            if (this.address.goodsType === item.value) {
+              currentGoodsType = index
+            }
+          })
+          if (!currentGoodsType) {
+            currentGoodsType = 0
+          }
+          this.currentGoodsType = currentGoodsType
+          this.otherGoodsType = currentGoodsType === this.goodsTypeList.length - 1 ? this.address.goodsType : ''
+        }
+      })
+    },
+    onChangeGoodsType(e) {
+      const index = e.currentTarget.dataset.index
+      if (index === this.currentGoodsType) return
+      this.currentGoodsType = index
+      this.currentGoodsValue = this.goodsTypeList[index].value || ''
+      this.otherGoodsType = ''
+      this.otherGoodsTypeFocus = true
+    },
+    onInputOtherGoodsType(e) {
+      this.otherGoodsType = e.detail.value
+    },
+    handleInput(e, type) {
+      if (type === 'order') {
+        this.currentPackageCount = e
+      } else if (type === 'weight') {
+        this.currentWeight = e
+      }
+    },
+    changeSwitch(checked, type) {
+      if (type === 'daishou') {
+        this.isDaiShou = checked
+        if (!checked) {
+          this.daishouMoney = ''
+          this.errorDaiTips = ''
+        }
+      } else if (type === 'daofu') {
+        this.isDaoFu = checked
+        if (!checked) {
+          this.daofuMoney = ''
+          this.errorDaoTips = ''
+        }
+      } else if (type === 'baojia') {
+        this.isBaojia = checked
+        if (!checked) {
+          this.baojiaMoney = ''
+          this.errorBaoTips = ''
+        }
+      }
+    },
+    getInput(e, type) {
+      if (type === 'daishou') {
+        this.daishouMoney = e
+        if (e) {
+          this.errorDaiTips = ''
+        }
+      } else if (type === 'daofu') {
+        this.daofuMoney = e
+        if (e) {
+          this.errorDaoTips = ''
+        }
+      } else if (type === 'baojia') {
+        this.baojiaMoney = e
+        if (e) {
+          this.errorBaoTips = ''
+        }
+      }
+    },
+    submitBtn() {
+      const packageCount = this.currentPackageCount
+      const weight = this.currentWeight
+      const goodsType = this.currentGoodsType
+      const otherGoodsType = this.otherGoodsType
+
+      const cod = this.daishouMoney
+      const baojiaMoney = this.baojiaMoney
+      const daofuMoney = this.daofuMoney
+      if (!packageCount || packageCount < 1 || packageCount > 10) {
+        showTip('包裹件数需为1~10件', '', 2000)
+        return
+      }
+
+      if (!weight || weight <= 0 || weight > 100) {
+        showTip('重量需为1~100kg', '', 2000)
+        return
+      }
+
+      if (this.isDaiShou && !cod && cod !== 0) {
+        this.errorDaiTips = this.errorTips
+        return
+      }
+      if (this.isDaiShou && (cod || cod === 0) && (cod <= 0 || cod > 10000)) {
+        showTip('代收金额需为1~10000元', '', 2000)
+        return
+      }
+
+      if (this.isBaojia && !baojiaMoney && baojiaMoney !== 0) {
+        this.errorBaoTips = this.errorTips
+        return
+      }
+      if (this.isBaojia && (baojiaMoney || baojiaMoney === 0) && (baojiaMoney <= 0 || cod > 200)) {
+        showTip('保价金额需为1~30000元', '', 2000)
+        return
+      }
+
+      if (this.isDaoFu && !daofuMoney && daofuMoney !== 0) {
+        this.errorDaoTips = this.errorTips
+        return
+      }
+      if (this.isDaoFu && (daofuMoney || daofuMoney === 0) && (daofuMoney <= 0 || daofuMoney > 30000)) {
+        showTip('到付金额需为1~200元', '', 2000)
+        return
+      }
+
+      if (goodsType === this.goodsTypeList.length - 1 && isEmpty(otherGoodsType)) {
+        showTip('请输入物品类型', '', 2000)
+        return
+      }
+      const lastPage = getCurrentPages()[getCurrentPages().length - 2]
+      const address = {
+        index: this.index,
+        detail: {
+          daishouMoney: this.daishouMoney,
+          baojiaMoney: this.baojiaMoney,
+          daofuMoney: this.daofuMoney,
+          packageCount,
+          weight,
+          cod,
+          goodsType: goodsType === this.goodsTypeList.length - 1 ? otherGoodsType : this.goodsTypeList[goodsType].value
+        }
+      }
+      lastPage.$vm.chooseGoodsInfo(address)
+      setTimeout(() => {
+        uni.navigateBack({
+          delta: 1
+        })
+      }, 600)
+    }
+  }
+}
+</script>
+<style scoped lang="scss">
+@import '@/scss/themeVar.scss';
+.container {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+.topLines {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 750rpx;
+  border-top: 1px solid $--color-line-light;
+  height: 1px;
+  z-index: 999;
+}
+.goods {
+  width: 100%;
+  background: $--color-white;
+  height: auto;
+  padding: 0 32rpx;
+  overflow: hidden;
+  .goods-title {
+    margin-top: 48rpx;
+    font-weight: $--font-weight-600;
+    height: 40rpx;
+    line-height: 40rpx;
+    display: flex;
+    align-items: center;
+    letter-spacing: 0px;
+    color: $--color-text-primarys;
+  }
+  .wcount {
+    width: 684rpx;
+    height: 112rpx;
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    .baoguo {
+      color: $--color-text-secondarys;
+      font-size: 28rpx;
+    }
+    .count {
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+    }
+    .dan {
+      font-size: 28rpx;
+      color: $--color-text-primarys;
+      margin-left: 12rpx;
+    }
+    &.marginOne {
+      margin-top: 46rpx;
+      border-bottom: 1rpx solid $--color-line-light;
+    }
+  }
+}
+
+.valueAdd {
+  width: 100%;
+  height: 900rpx;
+  overflow: hidden;
+  background: $--color-white;
+  padding-top: 48rpx;
+  margin-top: 20rpx;
+  .valueAdd-title {
+    height: 40rpx;
+    padding-left: 32rpx;
+    font-size: 32rpx;
+    font-weight: 600;
+    line-height: 40rpx;
+    display: flex;
+    align-items: center;
+    letter-spacing: 0px;
+    color: $--color-text-primarys;
+  }
+  .item {
+    width: 100%;
+    min-height: 112rpx;
+    border-bottom: 1rpx solid $--color-line-light;
+    overflow: hidden;
+    .item-wrap {
+      width: 100%;
+      height: 112rpx;
+      font-size: 28rpx;
+      box-sizing: border-box;
+      padding: 0 32rpx;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+  }
+
+  .firstItem {
+    margin-top: 20rpx;
+  }
+  .item-value-txt {
+    height: 36rpx;
+    opacity: 1;
+    font-family: PingFang SC;
+    font-size: 28rpx;
+    font-weight: normal;
+    line-height: 36rpx;
+    text-align: right;
+    letter-spacing: 0px;
+    color: $--color-text-disabled;
+  }
+}
+</style>
