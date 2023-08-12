@@ -6,7 +6,7 @@ const { zcat } = require('./zcat.uni.min.js')
 const CONTENT_TYPE = 'application/x-www-form-urlencoded; charset=UTF-8'
 
 export const ENV = 'test'
-const TAG = 'kdgjv31533fat'
+const TAG = uni.getStorageSync('TAGValue') || 'kdgjv31533fat'
 
 export const baseUrl = {
   dev: 'https://kdgjxcx.gw-dev.ztosys.com',
@@ -268,7 +268,7 @@ export const invokeAuthenticate = (url, params, version) => {
     } else {
       params.header['X-Ca-Version'] = version
     }
-    if (url === `${baseUrl}/bindEorderAccount` || url === `${baseUrl}/loginWithAlipay` || url === `${baseUrl}/electronicRecharge/getAlipayWallet` || url === `${baseUrl}/createRechargeOrder` || url === `${baseUrl}/electronicRecharge/pageRechargeRecord` || url === `${baseUrl}/gainWorkOrderList` || url === `${baseUrl}/showWorkOrderDetail` || url === `${baseUrl}/workOrderAddComment` || url === `${baseUrl}/applyGroupManual` || url === `${baseUrl}/robotRecognizeMessage`) {
+    if (url === `${baseUrl}/bindEorderAccount` || url === `${baseUrl}/loginWithAlipay` || url === `${baseUrl}/electronicRecharge/getAlipayWallet` || url === `${baseUrl}/createRechargeOrder` || url === `${baseUrl}/electronicRecharge/pageRechargeRecord` || url === `${baseUrl}/gainWorkOrderList` || url === `${baseUrl}/showWorkOrderDetail` || url === `${baseUrl}/workOrderAddComment` || url === `${baseUrl}/applyGroupManual` || url === `${baseUrl}/robotRecognizeMessage` || url === `${baseUrl}/queryShareAccount`) {
       params.header['content-type'] = 'application/json;charset=UTF-8'
     }
   // #ifdef MP-WEIXIN
@@ -2294,4 +2294,12 @@ export const guideSaveMiniApi = params => {
 
 export const queryNoticeUnreadApi = params => {
   return invokeAuthenticate(`${baseUrl}/queryNoticeUnread`, { data: params }, '1')
+}
+// 获取隐私协议配置
+export const queryUserPrintPrivacySettingApi = params => {
+  return invokeAuthenticate(`${baseUrl}/queryUserPrintPrivacySetting`, { data: params }, '1')
+}
+// 保存隐私协议配置
+export const setOrUpdateUserPrintPrivacySettingApi = params => {
+  return invokeAuthenticate(`${baseUrl}/saveOrUpdateUserPrintPrivacySetting`, { data: params }, '1')
 }
