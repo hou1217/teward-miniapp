@@ -436,9 +436,15 @@ export default {
               submitTxt: '实名认证成功'
             }
             setTimeout(() => {
-              uni.navigateBack({
-                delta: 1
-              })
+              if (this.options?.fromPage === 'toMini') {
+                const pages = getCurrentPages()
+                const beforePage = pages[pages.length - 2]
+                beforePage.$vm.initGetPrice()
+              } else {
+                uni.navigateBack({
+                  delta: 1
+                })
+              }
             }, 600)
             return
           }
@@ -448,7 +454,13 @@ export default {
           }
 
           uni.hideLoading()
-          showTip(res.message || '网络错误，请稍后重试', '', 2000)
+          uni.showModal({
+            title: '提示',
+            content: res.message || '网络错误，请稍后重试',
+            confirmText: '我知道了',
+            showCancel: false,
+            success: res => {}
+          })
         })
         .catch(err => {
           uni.hideLoading()

@@ -325,7 +325,8 @@ export default {
           event: 'confirm',
           active: true
         }
-      ]
+      ],
+      options: {}
     }
   },
   computed: {
@@ -361,6 +362,7 @@ export default {
     this.from = options.from || 'center'
     app.globalData.zcatTrack('我的-面单充值', '面单充值')
     app.globalData.zcatTrack('电子面单列表页-充值', '充值按钮')
+    this.options = options
   },
   async onShow() {
     app.globalData.zcatTrack('面单充值下单页', '下单页')
