@@ -89,10 +89,14 @@ export default {
     }
   },
   watch: {
-    value(val) {
-      this.$nextTick(() => {
-        this.nameValue = val
-      })
+    value: {
+      handler(val) {
+        this.$nextTick(() => {
+          this.nameValue = val
+        })
+      },
+      immediate: true,
+      deep: true
     }
   },
   mounted() {
