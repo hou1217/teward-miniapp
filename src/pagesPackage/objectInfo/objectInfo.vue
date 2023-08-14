@@ -11,7 +11,7 @@
         :otherGoodsTypeFocus="otherGoodsTypeFocus"
         :goodsTypeList="goodsTypeList"
         @onChangeGoodsType="onChangeGoodsType"
-        @onInputOtherGoodsType="onInputOtherGoodsType"
+        @input="onInputOtherGoodsType"
       ></goods-type-info>
       <view class="goods-title">物品数量：</view>
       <view class="wcount marginOne">
@@ -281,7 +281,7 @@ export default {
       this.otherGoodsTypeFocus = true
     },
     onInputOtherGoodsType(e) {
-      this.otherGoodsType = e.detail.value
+      this.otherGoodsType = e
     },
     handleInput(e, type) {
       if (type === 'order') {
@@ -334,7 +334,6 @@ export default {
       const weight = this.currentWeight
       const goodsType = this.currentGoodsType
       const otherGoodsType = this.otherGoodsType
-
       const cod = this.daishouMoney
       const baojiaMoney = this.baojiaMoney
       const daofuMoney = this.daofuMoney
