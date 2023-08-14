@@ -33,7 +33,7 @@
             <zto-name-input
               ref="ztoNameInput"
               v-model="SAddress.phone"
-              :isFocusName="isFocusTel"
+              :isFocusName="!isFocusTel"
               :title="'手机号'"
               :maxlength="16"
               :inputType="'digit'"
