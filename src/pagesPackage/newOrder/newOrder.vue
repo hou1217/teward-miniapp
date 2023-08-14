@@ -641,6 +641,7 @@ import {
 } from '@/utils/service'
 import { isBlank, isMobile, isMobileOrTel, validateAddress, parseAddAddress, changeTel } from '@/utils/util'
 import { BleUtil } from '@/service/blePrinter.js'
+import { safeStateMixin } from '@/utils/mixins/safeStateMixin'
 
 const app = getApp()
 const helpUrl =
@@ -656,6 +657,7 @@ export default {
     vanPopup,
     printerList
   },
+  mixins: [safeStateMixin],
   data() {
     return {
       efaceTipsVisible: false,
@@ -1039,6 +1041,7 @@ export default {
       }
       this.efaceShow = false
       this.nowPrintShow = true
+      this.queryUserPrintPrivacySetting()
     },
     /**
      * 查询协议列表
@@ -3080,6 +3083,7 @@ export default {
               this.submitToCourier()
             } else if (type === 'print') {
               this.submitPrint()
+              this.setOrUpdateUserPrintPrivacySetting()
             } else if (type === 'supplier') {
               this.submitSupplierConfig()
             }
