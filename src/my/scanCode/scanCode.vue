@@ -30,9 +30,6 @@ export default {
     }
   },
   onLoad(query) {
-    uni.showLoading({
-      title: '加载中'
-    })
     app.globalData.zcatTrack('面单充值分享二维码-扫码', '扫码进来总次数')
     let q = ''
 
@@ -81,13 +78,9 @@ export default {
           try {
             await this.checkSheetCode()
             await this.getPrice()
-            uni.hideLoading()
-          } catch (error) {
-            uni.hideLoading()
-          }
+          } catch (error) {}
         } else {
           app.globalData.zcatTrack('面单充值分享二维码-扫码', '网点码直接进入充值')
-          uni.hideLoading()
           uni.redirectTo({ url: '/pages/buySheet/buySheet?from=scanCode' })
         }
       }
@@ -116,10 +109,7 @@ export default {
           // 存储面单信息
           this.SET_SHEET_CHECKED_ACCOUNT(objEleNo)
         } else {
-          uni.showToast({
-            title: message,
-            icon: 'none'
-          })
+          console.log(message)
         }
       } catch (error) {}
     },
@@ -141,7 +131,7 @@ export default {
   .loading {
     position: absolute;
     left: 50%;
-    top: 65%;
+    top: 50%;
     transform: translate(-50%, -50%);
     image {
       display: block;
