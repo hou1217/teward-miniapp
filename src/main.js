@@ -13,7 +13,6 @@ import { formatName } from './utils/menu'
 import AES from '@/js_sdk/ar-aes/ar-aes.js'
 import {handleUserLogin} from '@/utils/userLogin'
 import '@/static/iconfont/iconfont.css'
-import { handleUserLogin } from '@/utils/userLogin'
 
 Vue.prototype.AES = AES.AES
 Vue.prototype.$store = store

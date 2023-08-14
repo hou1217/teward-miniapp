@@ -6,8 +6,8 @@ const { zcat } = require('./zcat.uni.min.js')
  
 const CONTENT_TYPE = 'application/x-www-form-urlencoded; charset=UTF-8'
 
-export const ENV = 'pro'
-const TAG = 'kdgjv31533fat'
+export const ENV = 'test'
+const TAG = uni.getStorageSync('TAGValue') || 'kdgjv31350fat'
 
 export const baseUrl = {
   dev: 'https://kdgjxcx.gw-dev.ztosys.com',
@@ -167,35 +167,7 @@ function invokeAsync(url, params) {
         if (res.data && (res.data.statusCode === 'S208' || res.data.statusCode === 'S209')) {
           console.log(res.data,'208了------------------')
           uni.hideLoading()
-          // wxLogin()
-          //   // #ifdef MP-WEIXIN
-          //   .then(resWxLogin => miniappLogin(resWxLogin))
-          //   // #endif
-          //   // #ifdef MP-ALIPAY
-          //   .then(resAlLogin => alipayLogin(resAlLogin))
-          //   // #endif
-          //   .then(async resMiniLogin => {
-          //     utils.reportEvent('login_relogin', {
-          //       code: res.data.statusCode
-          //     })
-          //     if (!resMiniLogin) {
-          //       uni.showModal({
-          //         title: '温馨提示',
-          //         content: '登录后才可进行更多操作，请登录',
-          //         cancelText: '暂不登录',
-          //         confirmText: '立即登录',
-          //         cancelColor: '#333333',
-          //         confirmColor: '#0659EE',
-          //         success(res) {
-          //           if (res.confirm) {
-          //             uni.navigateTo({ url: '/pages/authorization/authorization' })
-          //           }
-          //         }
-          //       })
-          //       return false
-          //     }
-          //     resolve(res.data)
-          //   })
+          
           const loginRes = await handleUserLogin()
           if(loginRes) resolve(res.data)
         } else {
