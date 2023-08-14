@@ -30,9 +30,9 @@
             ></zto-name-input>
           </template>
           <template v-if="true">
-            <!-- <zto-name-input
+            <zto-name-input
               ref="ztoNameInput"
-              v-model="address.phone"
+              v-model="SAddress.phone"
               :isFocusName="isFocusTel"
               :title="'手机号'"
               :maxlength="16"
@@ -43,38 +43,7 @@
               @clearName="clearPhone"
               @input="inputTel"
               @blur="blurTel"
-            ></zto-name-input> -->
-            <view class="form-item">
-              <view class="item-wrap">
-                <view class="label">手机号</view>
-                <view class="ibox name-box">
-                  <input
-                    v-if="isFocusTel"
-                    v-model="address.phone"
-                    name="editName"
-                    class="ibox-cont name input"
-                    type="text"
-                    :placeholder="'请输入手机号码或0开头固话'"
-                    :maxlength="16"
-                    :placeholder-style="'color: #C2C4C8;font-weight: normal;font-size: 28rpx;'"
-                    :focus="isFocusTel"
-                    @input="inputTel"
-                    @blur="blurTel"
-                  />
-                  <view
-                    v-else
-                    name="editName"
-                    :class="['ibox-cont', { 'placeholder-style': !address.phone }]"
-                    @tap="tapInputTel"
-                    >{{ address.phone || '请输入手机号码或0开头固话' }}
-                  </view>
-                </view>
-                <view v-if="isFocusTel && address.phone" class="clear-box clear-name" @click.stop="clearName">
-                  <view class="icon-edit-close"></view>
-                </view>
-              </view>
-              <view v-if="errMsgObj.errTel" name="errName" class="err-message">{{ errMsgObj.errTel }} </view>
-            </view>
+            ></zto-name-input>
           </template>
           <view class="address-wrap">
             <view class="address-left">
@@ -233,6 +202,7 @@ export default {
         sendMobile: '',
         sendProvince: ''
       },
+      SAddress: {},
       // 是否第一次填写寄件人地址
       isFirst: false, // 省市区选择器的值
       regionText: '请选择省-市-区', // 用户输入的智能填写
@@ -274,12 +244,18 @@ export default {
         return false
       }
       return true
-    },
-    SAddress() {
-      const { address } = this
-      const addressa = JSON.parse(JSON.stringify(address))
-      console.log('------address:', address)
-      return addressa
+    }
+  },
+  watch: {
+    address: {
+      handler(val) {
+        // console.log('------address:', val)
+        this.$nextTick(() => {
+          this.SAddress = JSON.parse(JSON.stringify(val))
+        })
+      },
+      immediate: true,
+      deep: true
     }
   },
   onLoad(options) {
@@ -621,14 +597,18 @@ export default {
       }, 300)
     },
     inputTel: debounce(function(e) {
-      const tel = this.address.phone
+      const tel = e
       const phoneStr = filterSpaceAll(tel).replace(/[^0-9-]/g, '')
-      console.log('-----inputTel:', phoneStr)
+      // console.log('-----inputTel:', phoneStr)
       this.address = {
         ...this.address,
         phone: phoneStr
       }
-      this.address = JSON.parse(JSON.stringify(this.address))
+      this.SAddress = {
+        ...this.SAddress,
+        phone: phoneStr
+      }
+      this.SAddress = JSON.parse(JSON.stringify(this.address))
 
       this.isClearAble()
       this.validateTel()
@@ -647,26 +627,24 @@ export default {
       setTimeout(() => {
         this.isFocusTel = false
       }, 200)
-    }, // 校验表单-电话
+    },
+    // 校验表单-电话
     validateTel() {
       const { phone } = this.address
       let errTel
       if (!phone) {
-        // console.log('----000')
         errTel = '请填写手机号'
         this.errMsgObj = {
           ...this.errMsgObj,
           errTel
         }
       } else if (!isMobileOrTelS(phone)) {
-        // console.log('----111')
         errTel = '手机号格式有误'
         this.errMsgObj = {
           ...this.errMsgObj,
           errTel
         }
       } else {
-        // console.log('----222', isMobileOrTelS(phone))
         this.errMsgObj = {
           ...this.errMsgObj,
           errTel: null
@@ -690,9 +668,18 @@ export default {
       }
     }, // 清空电话
     clearPhone() {
-      this.setData({
-        'address.phone': null
-      })
+      this.address = {
+        ...this.address,
+        phone: null
+      }
+      this.SAddress = {
+        ...this.SAddress,
+        phone: null
+      }
+      this.SAddress = JSON.parse(JSON.stringify(this.address))
+      // this.setData({
+      //   'address.phone': null
+      // })
     }, // 是否保存地址簿
     switchSave() {
       // 如果是第一次填写寄件人地址，强制设置为默认寄件地址
