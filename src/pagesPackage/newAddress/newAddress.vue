@@ -21,7 +21,7 @@
               :isFocusName="isFocusName"
               :title="'姓名'"
               :maxlength="16"
-              :placeholdStr="'请填写姓名'"
+              :placeholdStr="'请输入姓名'"
               :errName="errMsgObj.errName"
               @tapInputName="tapInputName"
               @clearName="clearName"
@@ -30,19 +30,51 @@
             ></zto-name-input>
           </template>
           <template v-if="true">
-            <zto-name-input
+            <!-- <zto-name-input
               ref="ztoNameInput"
-              v-model="SAddress.phone"
+              v-model="address.phone"
               :isFocusName="isFocusTel"
               :title="'手机号'"
               :maxlength="16"
-              :placeholdStr="'请填写手机号码或0开头固话'"
+              :inputType="'text'"
+              :placeholdStr="'请输入手机号码或0开头固话'"
               :errName="errMsgObj.errTel"
               @tapInputName="tapInputTel"
               @clearName="clearPhone"
               @input="inputTel"
               @blur="blurTel"
-            ></zto-name-input>
+            ></zto-name-input> -->
+            <view class="form-item">
+              <view class="item-wrap">
+                <view class="label">手机号</view>
+                <view class="ibox name-box">
+                  <input
+                    v-if="isFocusTel"
+                    v-model="address.phone"
+                    name="editName"
+                    class="ibox-cont name input"
+                    type="text"
+                    :placeholder="'请输入手机号码或0开头固话'"
+                    :maxlength="16"
+                    :placeholder-style="'color: #C2C4C8;font-weight: normal;font-size: 28rpx;'"
+                    :focus="isFocusTel"
+                    @input="inputTel"
+                    @blur="blurTel"
+                  />
+                  <view
+                    v-else
+                    name="editName"
+                    :class="['ibox-cont', { 'placeholder-style': !address.phone }]"
+                    @tap="tapInputTel"
+                    >{{ address.phone || '请输入手机号码或0开头固话' }}
+                  </view>
+                </view>
+                <view v-if="isFocusTel && address.phone" class="clear-box clear-name" @click.stop="clearName">
+                  <view class="icon-edit-close"></view>
+                </view>
+              </view>
+              <view v-if="errMsgObj.errTel" name="errName" class="err-message">{{ errMsgObj.errTel }} </view>
+            </view>
           </template>
           <view class="address-wrap">
             <view class="address-left">
@@ -133,6 +165,7 @@ import {
   debounce,
   isBlank,
   isMobileOrTelS,
+  isMobileOrTel,
   isMobile,
   validateAddress,
   parseAddAddress,
@@ -244,7 +277,9 @@ export default {
     },
     SAddress() {
       const { address } = this
-      return JSON.parse(JSON.stringify(address))
+      const addressa = JSON.parse(JSON.stringify(address))
+      console.log('------address:', address)
+      return addressa
     }
   },
   onLoad(options) {
@@ -586,11 +621,15 @@ export default {
       }, 300)
     },
     inputTel: debounce(function(e) {
-      const phoneStr = filterSpaceAll(e).replace(/[^0-9-]/g, '')
+      const tel = this.address.phone
+      const phoneStr = filterSpaceAll(tel).replace(/[^0-9-]/g, '')
+      console.log('-----inputTel:', phoneStr)
       this.address = {
         ...this.address,
         phone: phoneStr
       }
+      this.address = JSON.parse(JSON.stringify(this.address))
+
       this.isClearAble()
       this.validateTel()
     }, 100),
@@ -613,18 +652,21 @@ export default {
       const { phone } = this.address
       let errTel
       if (!phone) {
+        // console.log('----000')
         errTel = '请填写手机号'
         this.errMsgObj = {
           ...this.errMsgObj,
           errTel
         }
       } else if (!isMobileOrTelS(phone)) {
+        // console.log('----111')
         errTel = '手机号格式有误'
         this.errMsgObj = {
           ...this.errMsgObj,
           errTel
         }
       } else {
+        // console.log('----222', isMobileOrTelS(phone))
         this.errMsgObj = {
           ...this.errMsgObj,
           errTel: null
@@ -764,8 +806,13 @@ export default {
     },
     submitBtn() {
       // 登录
+      this.blurTel()
       this.validateForm()
       const { errName, errTel, errRegion, errAddress } = this.errMsgObj
+      if (errTel) {
+        showTip(errTel, '', 2000)
+        return
+      }
       if (!(errName || errTel || errRegion || errAddress)) {
         const validateRes = validateAddress(this.address.province, this.address.city, this.address.district)
         if (validateRes !== '') {

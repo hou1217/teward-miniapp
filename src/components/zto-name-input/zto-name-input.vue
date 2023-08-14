@@ -90,7 +90,9 @@ export default {
   },
   watch: {
     value(val) {
-      this.nameValue = val
+      this.$nextTick(() => {
+        this.nameValue = val
+      })
     }
   },
   mounted() {

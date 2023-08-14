@@ -211,7 +211,11 @@ const isTelS = str => {
 
 // 固话 || 手机 正则
 const isMobileOrTelS = str => {
-  let res
+  // console.log('----isMobile0:', str)
+  let res = false
+  // console.log('----isMobile:', isMobile(str))
+  // console.log('----isTelS:', isTelS(str))
+
   if (isMobile(str) || isTelS(str)) {
     res = true
   }
