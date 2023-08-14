@@ -1,4 +1,4 @@
-import { wxGetUserInfo, miniappLogin, wxLogin } from '@/utils/service'
+import { wxGetUserInfo, miniappLogin, wxLogin, alipayLogin } from '@/utils/service'
 
 let handleFlag = true // 解决同时调用多次用户信息接口，避免重复弹窗
 const handleAlertLogin = () => {
@@ -24,23 +24,23 @@ const handleAlertLogin = () => {
  * isShowAlert: 静默登录不需要提示去登陆
  */
 export const handleUserLogin = async (isShowAlert = true) => {
-  console.log('handleFlag', handleFlag)
   if (!handleFlag) return
   handleFlag = false
   const app = getApp()
   if (!app.globalData.store.getters.mobile) {
     try {
       // 是否授权
+      // #ifdef MP-WEIXIN
       const wxUeserRes = await wxGetUserInfo()
-      console.log('wxUeserRes', wxUeserRes)
       if (!wxUeserRes) {
         if (isShowAlert) handleAlertLogin()
         else handleFlag = true
         return false
       }
+      // #endif
+
       // 获取登录凭证
       const wxLoginRes = await wxLogin()
-      console.log('wxLoginRes', wxLoginRes)
       if (!wxLoginRes) {
         if (isShowAlert) handleAlertLogin()
         return false
@@ -64,13 +64,13 @@ export const handleUserLogin = async (isShowAlert = true) => {
         else handleFlag = true
         return false
       }
-      // #endif
-      console.log('miniappLoginRes', miniappLoginRes)
       if (!miniappLoginRes) {
         if (isShowAlert) handleAlertLogin()
         else handleFlag = true
         return false
       }
+      // #endif
+      handleFlag = true
       return true
     } catch (error) {
       console.log(`Error: ${error}`)

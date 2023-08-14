@@ -807,6 +807,11 @@ export default {
               uni.navigateTo({
                 url: `/pagesPackage/queryOrderNum/queryOrderNum?billCode=${url}`
               })
+            } else if (url.indexOf('toMiniApp') != -1) {
+              // 扫普通二维码进来识别->跳转中间页做校验
+              uni.navigateTo({
+                url: `/my/scanCode/scanCode?q=${encodeURIComponent(res.result)}`
+              })
             } else {
               uni.showModal({
                 title: '提示',
