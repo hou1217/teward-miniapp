@@ -469,7 +469,7 @@ export default {
           dist,
           city,
           prov,
-          goodsType: JSON.stringify(goodsTypeList),
+          goodsType: goodsTypeList,
           appId: this.appId,
           ...rest
         }
@@ -489,7 +489,7 @@ export default {
           dist,
           city,
           prov,
-          goodsType: JSON.stringify(goodsTypeList),
+          goodsType: goodsTypeList,
           appId: this.appId,
           ...rest
         }

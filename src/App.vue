@@ -20,6 +20,14 @@ export default {
     // #endif
     loadRegionData() // 判断是否支持蓝牙
     loadSystemInfo(this)
+
+    // #ifdef MP-ALIPAY
+    if (obj.query?.qrCode) {
+      const qrCode = decodeURIComponent(obj.query.qrCode)
+      console.log('qrCode', qrCode)
+      this.globalData.qrCode = qrCode
+    }
+    // #endif
   },
   onShow() {
     this.$zcat.trackEvent('热启动')
@@ -34,6 +42,11 @@ export default {
      * 进入小程序的场景值
      */
     scene: null,
+
+    /**
+     * 进入小程序的二维码值
+     */
+    qrCode: null,
 
     /**
      * 是否利用扫一扫
