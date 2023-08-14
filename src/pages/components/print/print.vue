@@ -1,83 +1,56 @@
 <template>
-  <view class="hasTotal"
-        :class="[lists.length > 0 ? 'hasTotal' : '', print && printAll >= 1 ? 'container' : '']">
+  <view class="hasTotal" :class="[lists.length > 0 ? 'hasTotal' : '', print && printAll >= 1 ? 'container' : '']">
     <view class="tips">淘宝与其他订单不能同时展示，请筛选淘宝店铺</view>
-    <view class="noLoginBox"
-          v-if="isLogin">
-      <image src="/static/images/login_bck_ico.png"
-             class="loginBckIco"></image>
+    <view class="noLoginBox" v-if="isLogin">
+      <image src="/static/images/login_bck_ico.png" class="loginBckIco"></image>
       <view class="loginText">请登录后查看订单详情</view>
-      <button class="btn240"
-              type="primary"
-              @tap="handleUserAuth">登录</button>
+      <button class="btn240" type="primary" @tap="handleUserAuth">登录</button>
     </view>
-    <view class="listCount"
-          v-if="total > 0">共{{ total }}单</view>
-    <view class="info"
-          v-for="(item, index) in lists"
-          :key="index">
+    <view class="listCount" v-if="total > 0">共{{ total }}单</view>
+    <view class="info" v-for="(item, index) in lists" :key="index">
       <view :class="'send_box ' + (!print ? 'print_send_box' : '')">
-        <view class="icon-box1"
-              v-if="print"
-              :data-ind="index"
-              @tap.stop.prevent="onSelect(item, index)">
-          <icon class="icon"
-                type="circle"
-                size="18"
-                v-if="!checked[index]"></icon>
-          <icon class="icon"
-                type="success"
-                size="18"
-                color="#0f92f4"
-                v-if="checked[index]"></icon>
+        <view class="icon-box1" v-if="print" :data-ind="index" @tap.stop.prevent="onSelect(item, index)">
+          <icon class="icon" type="circle" size="18" v-if="!checked[index]"></icon>
+          <icon class="icon" type="success" size="18" color="#0f92f4" v-if="checked[index]"></icon>
         </view>
 
         <!-- 待打印 -->
-        <view v-if="print"
-              class="order_time">{{ item.orderdate }}</view>
+        <view v-if="print" class="order_time">{{ item.orderdate }}</view>
         <!-- 已打印 -->
-        <view v-else
-              class="order_time">打印：{{ item.printDate }} ({{ item.printCount }} 次)</view>
+        <view v-else class="order_time">打印：{{ item.printDate }} ({{ item.printCount }} 次)</view>
 
-        <view class="send_name"
-              v-if="item.senderNickName && item.plateFormID!== '淘宝订单'">
+        <view class="send_name" v-if="item.senderNickName && item.plateFormID !== '淘宝订单'">
           <text>来自：</text>
-          <image :src="item.sendHeadPic"
-                 class="nickNamePic"></image>
+          <image :src="item.sendHeadPic" class="nickNamePic"></image>
           <text>{{ item.senderNickName }}</text>
         </view>
-        <view class="plateFormID"
-              v-if="item.plateFormID !== '线下订单'">{{ item.plateFormID }}</view>
+        <view class="plateFormID" v-if="item.plateFormID !== '线下订单'">{{ item.plateFormID }}</view>
         <!-- <view class='send_name' wx:else>寄：{{item.sendMan}}</view> -->
       </view>
-      <view class="express_billcode"
-            v-if="item.billInfo"
-            :data-value="item.billInfo.billCode"
-            @tap.stop.prevent="copyValue(item.billInfo.billCode)">
+      <view
+        class="express_billcode"
+        v-if="item.billInfo"
+        :data-value="item.billInfo.billCode"
+        @tap.stop.prevent="copyValue(item.billInfo.billCode)"
+      >
         <view class="express_billcode-left">
-          <image :src="expressList[item.billInfo.expressNo || 'ZTO']"
-                 class="express-image"></image>
+          <image :src="expressList[item.billInfo.expressNo || 'ZTO']" class="express-image"></image>
           <text>运单号：{{ item.billInfo.billCode }}</text>
           <text class="copy-img"></text>
         </view>
-        <view class="express_billcode-right"
-              v-if="print">已取号</view>
-        <view class="express_billcode-right"
-              v-if="!print && item.blProb === 1">问题件</view>
-        <view class="express_billcode-right"
-              v-if="!print && item.billStatus === 1 && item.orderStatus === 2">待发货</view>
-        <view class="express_billcode-right"
-              v-if="!print && item.billStatus === 1 && item.orderStatus === 3">待揽收</view>
-        <view class="express_billcode-right"
-              v-if="!print && item.billStatus === 2">运输中</view>
-        <view class="express_billcode-right"
-              v-if="!print && item.billStatus === 3">已签收</view>
+        <view class="express_billcode-right" v-if="print">已取号</view>
+        <view class="express_billcode-right" v-if="!print && item.blProb === 1">问题件</view>
+        <view class="express_billcode-right" v-if="!print && item.billStatus === 1 && item.orderStatus === 2"
+          >待发货</view
+        >
+        <view class="express_billcode-right" v-if="!print && item.billStatus === 1 && item.orderStatus === 3"
+          >待揽收</view
+        >
+        <view class="express_billcode-right" v-if="!print && item.billStatus === 2">运输中</view>
+        <view class="express_billcode-right" v-if="!print && item.billStatus === 3">已签收</view>
       </view>
-      <view class="content-box"
-            :data-ind="index"
-            @tap.stop.prevent="onDetail">
-        <image class="rec_img"
-               src="/static/pages/images/shou.png"></image>
+      <view class="content-box" :data-ind="index" @tap.stop.prevent="onDetail">
+        <image class="rec_img" src="/static/pages/images/shou.png"></image>
         <view style="padding-left: 20rpx;width: calc(100% - 60rpx);">
           <view class="rec_name">
             <text class="text">{{ !item.recMan ? '' : item.recMan }}</text>
@@ -86,17 +59,15 @@
           <view class="rec_addr">
             <view>{{ item.recProvince }}-{{ item.receivCity }}-{{ item.receivCounty }}{{ item.receivAddress }}</view>
           </view>
-          <view class="increment-list"
-                v-if="item.billInfo && item.billInfo.billCode">
-            <view class="increment-column"
-                  v-for="item2 in item.billInfo.billIncrementDtoList"
-                  :key="item2.id">{{getIncrement2(item2)}}</view>
+          <view class="increment-list" v-if="item.billInfo && item.billInfo.billCode">
+            <view class="increment-column" v-for="item2 in item.billInfo.billIncrementDtoList" :key="item2.id">{{
+              getIncrement2(item2)
+            }}</view>
           </view>
-          <view class="increment-list"
-                v-else>
-            <view class="increment-column"
-                  v-for="item2 in item.orderIncrementList"
-                  :key="item2.id">{{getIncrement(item2)}}</view>
+          <view class="increment-list" v-else>
+            <view class="increment-column" v-for="item2 in item.orderIncrementList" :key="item2.id">{{
+              getIncrement(item2)
+            }}</view>
           </view>
         </view>
         <!-- 已打印 -->
@@ -112,98 +83,107 @@
       </view>
 
       <view class="orderItemBottom">
-        <view v-if="(print || (!print && !(item.plateFormID === 'miniapp' && item.platStatus === '0')))"
-              class="rec_more">
-          <image class="rec_more_image" v-if="item.platStatus !== '0' && item.plateFormId !== 'TaoBao'"
-                 :data-ind="index"
-                 :data-submit="item.platStatus === '0' || item.platStatus === '1' || item.platStatus === '88'"
-                 @tap.stop.prevent="onMore"
-                 src="/static/images/more_point.png"></image>
+        <view v-if="print || (!print && !(item.plateFormID === 'miniapp' && item.platStatus === '0'))" class="rec_more">
+          <image
+            class="rec_more_image"
+            v-if="item.platStatus !== '0' && item.plateFormId !== 'TaoBao'"
+            :data-ind="index"
+            :data-submit="item.platStatus === '0' || item.platStatus === '1' || item.platStatus === '88'"
+            @tap.stop.prevent="onMore"
+            src="/static/images/more_point.png"
+          ></image>
         </view>
         <view class="orderItemOperation">
-          <button class="hobbyOperationBtn"
-                  v-if="
-							print &&
-								!item.billCode &&
-								canShowFaceBtn &&
-								item.platStatus !== '0' &&
-								item.platStatus != '1' &&
-								item.agentStatus !== 1 &&
-								item.agentStatus !== 3 &&
-								item.agentStatus !== 10 && item.plateFormId !== 'TaoBao'
-						"
-                  @tap="showGetEface(item, index)">
+          <button
+            class="hobbyOperationBtn"
+            v-if="
+              print &&
+                !item.billCode &&
+                canShowFaceBtn &&
+                item.platStatus !== '0' &&
+                item.platStatus != '1' &&
+                item.agentStatus !== 1 &&
+                item.agentStatus !== 3 &&
+                item.agentStatus !== 10 &&
+                item.plateFormId !== 'TaoBao'
+            "
+            @tap="showGetEface(item, index)"
+          >
             获取面单
           </button>
-          <button class="hobbyOperationBtn"
-                  v-else-if="print && item.platStatus !== '0' && item.platStatus != '1' && item.agentStatus !== 1 && item.agentStatus !== 3 && item.agentStatus !== 10 && item.plateFormId !== 'TaoBao'"
-                  :data-ind="index"
-                  @tap="submitCourierPrint">
+          <button
+            class="hobbyOperationBtn"
+            v-else-if="
+              print &&
+                item.platStatus !== '0' &&
+                item.platStatus != '1' &&
+                item.agentStatus !== 1 &&
+                item.agentStatus !== 3 &&
+                item.agentStatus !== 10 &&
+                item.plateFormId !== 'TaoBao'
+            "
+            :data-ind="index"
+            @tap="submitCourierPrint"
+          >
             提交给快递员
           </button>
           <!-- 待打印 -->
-          <view v-if="print && item.platStatus === '0'"
-                class="rec_expressor">已提交给快递员</view>
-          <view v-if="print && (item.agentStatus === 1 || item.agentStatus === 3)"
-                class="rec_expressor">已提交给供货商</view>
-          <view v-if="print && item.agentStatus === 10"
-                class="rec_expressor">{{ '已被:' + item.proxyName + '撤回' }}</view>
-          <button type="primary"
-                  v-if="print && item.platStatus !== '0' && item.agentStatus !== 1 && item.agentStatus !== 3 && item.agentStatus !== 10"
-                  class="orderOperationBtn"
-                  :data-ind="index"
-                  @tap="singlePrint(item, index)">
+          <view v-if="print && item.platStatus === '0'" class="rec_expressor">已提交给快递员</view>
+          <view v-if="print && (item.agentStatus === 1 || item.agentStatus === 3)" class="rec_expressor"
+            >已提交给供货商</view
+          >
+          <view v-if="print && item.agentStatus === 10" class="rec_expressor">{{
+            '已被:' + item.proxyName + '撤回'
+          }}</view>
+          <button
+            type="primary"
+            v-if="
+              print &&
+                item.platStatus !== '0' &&
+                item.agentStatus !== 1 &&
+                item.agentStatus !== 3 &&
+                item.agentStatus !== 10
+            "
+            class="orderOperationBtn"
+            :data-ind="index"
+            @tap="singlePrint(item, index)"
+          >
             直接打印
           </button>
-          <button v-if="!print && item.billCode"
-                  class="shareButton"
-                  open-type="share"
-                  :data-text="item">分享</button>
-          <view class="look_express"
-                v-if="!print"
-                :data-ind="index"
-                @tap.stop.prevent="onExpress">查看物流</view>
+          <button v-if="!print && item.billCode" class="shareButton" open-type="share" :data-text="item">分享</button>
+          <view class="look_express" v-if="!print" :data-ind="index" @tap.stop.prevent="onExpress">查看物流</view>
         </view>
       </view>
     </view>
     <view v-if="lists.length !== 0">
-      <view class="loadOver"
-            v-if="loadOver">数据已加载完全</view>
-      <view class="loadOver"
-            v-if="!loadOver">上拉加载更多...</view>
+      <view class="loadOver" v-if="loadOver">数据已加载完全</view>
+      <view class="loadOver" v-if="!loadOver">上拉加载更多...</view>
     </view>
 
-    <view class="btn-bottom"
-          v-if="print && printAll >= 1">
+    <view class="btn-bottom" v-if="print && printAll >= 1">
       <view class="all_box">
-        <view class="all"
-              @tap="onSelectAll">
+        <view class="all" @tap="onSelectAll">
           <view class="icon-box2">
-            <icon class="icon_all"
-                  type="circle"
-                  size="18"
-                  v-if="lists.length == 0 || printAll != lists.length - status"></icon>
-            <icon class="icon_all"
-                  type="success"
-                  size="18"
-                  color="#0f92f4"
-                  v-else></icon>
+            <icon
+              class="icon_all"
+              type="circle"
+              size="18"
+              v-if="lists.length == 0 || printAll != lists.length - status"
+            ></icon>
+            <icon class="icon_all" type="success" size="18" color="#0f92f4" v-else></icon>
           </view>
           <text>全选</text>
         </view>
 
         <view class="noAll">
-          <text class="isAll"
-                v-if="printAll !== 0">({{ printAll }})</text>
+          <text class="isAll" v-if="printAll !== 0">({{ printAll }})</text>
         </view>
       </view>
 
       <view class="hobby">
-        <view @tap="openHobby"
-              class="hobbyBox">
+        <view @tap="openHobby" class="hobbyBox">
           <text>打印设置</text>
-          <image class="image"
-                 src="/static/pages/images/arrow-top.png"></image>
+          <image class="image" src="/static/pages/images/arrow-top.png"></image>
         </view>
         <!-- <view class="hobbyGuide hobbyBox" bindtap='openHobby' hidden="{{hobbyMaskShow}}">
         <text>打印设置</text>
@@ -218,33 +198,18 @@
       </view>
 
       <view v-if="showSubmitCourier === '1'">
-        <button class="btn240"
-                type="default"
-                v-if="!printAll">提交给快递员</button>
-        <button class="btn240"
-                type="primary"
-                v-if="printAll"
-                @tap="submitCourierPrint">提交给快递员</button>
+        <button class="btn240" type="default" v-if="!printAll">提交给快递员</button>
+        <button class="btn240" type="primary" v-if="printAll" @tap="submitCourierPrint">提交给快递员</button>
       </view>
 
       <view v-if="showSubmitCourier === '0'">
-        <button class="btn240"
-                type="default"
-                v-if="!printAll">直接打印</button>
-        <button class="btn240"
-                type="primary"
-                v-if="printAll"
-                @tap="handlePrintOrder">直接打印</button>
+        <button class="btn240" type="default" v-if="!printAll">直接打印</button>
+        <button class="btn240" type="primary" v-if="printAll" @tap="handlePrintOrder">直接打印</button>
       </view>
 
       <view v-if="showSubmitCourier === '3'">
-        <button class="btn240"
-                type="default"
-                v-if="!printAll">提交给供货商</button>
-        <button class="btn240"
-                type="primary"
-                v-if="printAll"
-                @tap="handleSupplierPrintOrder">提交给供货商</button>
+        <button class="btn240" type="default" v-if="!printAll">提交给供货商</button>
+        <button class="btn240" type="primary" v-if="printAll" @tap="handleSupplierPrintOrder">提交给供货商</button>
       </view>
       <!-- <view class="btnBottomMask" hidden="{{hobbyMaskShow}}"></view> -->
     </view>
@@ -261,27 +226,24 @@
             </view>
         </van-popup> -->
     <!-- 单号源说明弹窗 -->
-    <van-popup borderStyle='border-radius: 22rpx 22rpx 0 0'
-               :show="efaceTipsVisible"
-               borderClass="pop-bottom-border-radius"
-               customClass="pop-important"
-               custom-class="popup"
-               position="bottom"
-               @touchmove.native.stop.prevent="touchmove"
-               @close="closeEfaceTips"
-               @click-overlay="closeEfaceTips">
+    <van-popup
+      borderStyle="border-radius: 22rpx 22rpx 0 0"
+      :show="efaceTipsVisible"
+      borderClass="pop-bottom-border-radius"
+      customClass="pop-important"
+      custom-class="popup"
+      position="bottom"
+      @touchmove.native.stop.prevent="touchmove"
+      @close="closeEfaceTips"
+      @click-overlay="closeEfaceTips"
+    >
       <view class="eface-tips">
         <view class="title">
           <text>单号源</text>
-          <i-icon type="close"
-                  color="#333"
-                  :size="40"
-                  class="close"
-                  @tap.native.stop.prevent="closeEfaceTips" />
+          <i-icon type="close" color="#333" :size="40" class="close" @tap.native.stop.prevent="closeEfaceTips" />
         </view>
         <view class="eface-content">
-          <scroll-view scroll-y="true"
-                       class="eface-scroll">
+          <scroll-view scroll-y="true" class="eface-scroll">
             <view class="eface-content-text">
               一、单号源是什么？有哪些类型？
             </view>
@@ -295,434 +257,510 @@
               快递管家支持多家物流公司打单发货，如中通快递、顺丰快递、申通快递、圆通快递、韵达快递、EMS、宅急送、百世快递等等。
             </view>
             <view class="eface-content-text">三、中通电子面单支持哪些服务</view>
-            <view class="eface-content-text">1、标快：适合时效和服务要求较高的客户，我们对运输时效有承诺、派前联系客户确定派送方式、若需理赔可急速解决</view>
+            <view class="eface-content-text"
+              >1、标快：适合时效和服务要求较高的客户，我们对运输时效有承诺、派前联系客户确定派送方式、若需理赔可急速解决</view
+            >
             <view class="eface-content-text">2、特快：适合对时效要求极高的客户，包裹走航空线路，最快可实现当日达</view>
-            <view class="eface-content-text">3、代收：适合买卖双方需要担保方的情况，中通代您向客户收取货款，可选择1天或3天自动回款到您的账户，回款状态和账目实时可查，打消买卖双方的交易顾虑</view>
+            <view class="eface-content-text"
+              >3、代收：适合买卖双方需要担保方的情况，中通代您向客户收取货款，可选择1天或3天自动回款到您的账户，回款状态和账目实时可查，打消买卖双方的交易顾虑</view
+            >
             <view class="eface-content-text">4、保价：适合价格较高，对安全性要求较高的客户，我们承诺保丢报损</view>
             <view class="eface-content-text">5、到付：适合买家承担物流费费用的场景</view>
-            <view class="eface-content-text">6、尊享：适合服务要求较高的客户，派前联系客户确定派送方式、售后服务优先保障</view>
-            <view class="eface-content-text">7、签单返还：适合文件等资料签收并返回的场景，保障往返运输的时效以及包裹的安全</view>
-            <view class="eface-content-text">更多服务介绍，可以在登录快递管家网点端https://yundadan.zto.com ，在基础设置-电子面单-增值服务申请 中可以看到详情的服务介绍，并支持在线申请权限。后面小程序也将支持增值权限申请，敬请关注。</view>
+            <view class="eface-content-text"
+              >6、尊享：适合服务要求较高的客户，派前联系客户确定派送方式、售后服务优先保障</view
+            >
+            <view class="eface-content-text"
+              >7、签单返还：适合文件等资料签收并返回的场景，保障往返运输的时效以及包裹的安全</view
+            >
+            <view class="eface-content-text"
+              >更多服务介绍，可以在登录快递管家网点端https://yundadan.zto.com ，在基础设置-电子面单-增值服务申请
+              中可以看到详情的服务介绍，并支持在线申请权限。后面小程序也将支持增值权限申请，敬请关注。</view
+            >
           </scroll-view>
         </view>
       </view>
     </van-popup>
     <!-- 电子面单弹框 -->
-    <van-popup borderStyle='border-radius: 22rpx 22rpx 0 0'
-               :show="efaceShow"
-               position="bottom"
-               @close="closeEfaceShow"
-               @touchmove.native.stop.prevent="catchtouchmove"
-               custom-class="explain-popup-root">
+    <van-popup
+      borderStyle="border-radius: 22rpx 22rpx 0 0"
+      :show="efaceShow"
+      position="bottom"
+      @close="closeEfaceShow"
+      @touchmove.native.stop.prevent="catchtouchmove"
+      custom-class="explain-popup-root"
+    >
       <view class="courierConfig">
         <view class="title">
           <text>获取面单</text>
 
-          <i-icon type="close"
-                  color="#333"
-                  :size="40"
-                  class="close"
-                  @tap.native.stop.prevent="closeEfaceShow" />
+          <i-icon type="close" color="#333" :size="40" class="close" @tap.native.stop.prevent="closeEfaceShow" />
         </view>
-        <view class="courier-text"
-              @tap="openEfaceTips">
+        <view class="courier-text" @tap="openEfaceTips">
           <text>单号源</text>
-          <image src="/static/images/wenhao@2x.png"
-                 class="help-image"></image>
+          <image src="/static/images/wenhao@2x.png" class="help-image"></image>
         </view>
         <view class="courier-box">
-          <scroll-view scroll-y="true"
-                       class="scroll-class">
+          <scroll-view scroll-y="true" class="scroll-class">
             <view class="courier-list">
               <radio-group>
-                <view v-for="(item, index) in efaceList"
-                      :key="index">
-                  <view class="courier-column">
+                <view v-for="(item, index) in efaceList" :key="index">
+                  <view class="courier-column" @tap="radioChange(index)">
                     <view class="courier-column-left">
-                      <image v-if="item.type==='cainiao'"
-                             class="courier-iamge"
-                             src="/static/images/cainiao@2x.png"></image>
-                      <image v-else-if="item.type==='xie'"
-                             class="courier-iamge"
-                             src="/static/images/xie@2x.png"></image>
-                      <image v-else-if="item.type==='pu'"
-                             class="courier-iamge"
-                             src="/static/images/pu@2x.png"></image>
+                      <image
+                        v-if="item.type === 'cainiao'"
+                        class="courier-iamge"
+                        src="/static/images/cainiao@2x.png"
+                      ></image>
+                      <image
+                        v-else-if="item.type === 'xie'"
+                        class="courier-iamge"
+                        src="/static/images/xie@2x.png"
+                      ></image>
+                      <image
+                        v-else-if="item.type === 'pu'"
+                        class="courier-iamge"
+                        src="/static/images/pu@2x.png"
+                      ></image>
                       <view class="courier-info">
                         <view class="courier-name">
-                          <text class="eface-name"
-                                v-if="item.type==='pu' || item.type==='cainiao'">{{item.expressName}}<text v-if="item.siteName">-{{item.siteName}}</text></text>
-                          <text class="eface-name"
-                                v-if="item.type==='xie'">{{item.staffName}}<text v-if="item.staffSitename">-{{item.staffSitename}}</text></text>
-                          <image class="share-image"
-                                 v-if="item.shareFlag"
-                                 src="/static/images/xiang@2x.png"></image>
+                          <text class="eface-name" v-if="item.type === 'pu' || item.type === 'cainiao'"
+                            >{{ item.expressName }}<text v-if="item.siteName">-{{ item.siteName }}</text></text
+                          >
+                          <text class="eface-name" v-if="item.type === 'xie'"
+                            >{{ item.staffName }}<text v-if="item.staffSitename">-{{ item.staffSitename }}</text></text
+                          >
+                          <image class="share-image" v-if="item.shareFlag" src="/static/images/xiang@2x.png"></image>
                         </view>
-                        <view class="courier-id"
-                              v-if="item.type==='pu'">{{item.companyId}}</view>
-                        <view class="courier-id"
-                              v-else-if="item.type==='xie'">{{item.staffCode}}</view>
-                        <view class="courier-id"
-                              v-else-if="item.type==='cainiao'">{{item.shopName}}</view>
-                        <view class="eface-money"
-                              v-if="item.type==='cainiao'">余额：{{item.segmentInfo.sheetAmount===null || item.segmentInfo.sheetAmount===undefined ? '-' : item.segmentInfo.sheetAmount}}</view>
-                        <view class="eface-money"
-                              v-else-if="item.type==='pu'">余额：
-                          {{item.electronicCount===null || item.electronicCount===undefined ? '-' : item.electronicCount}}
+                        <view class="courier-id" v-if="item.type === 'pu'">{{ item.companyId }}</view>
+                        <view class="courier-id" v-else-if="item.type === 'xie'">{{ item.staffCode }}</view>
+                        <view class="courier-id" v-else-if="item.type === 'cainiao'">{{ item.shopName }}</view>
+                        <view class="eface-money" v-if="item.type === 'cainiao'"
+                          >余额：{{
+                            item.segmentInfo.sheetAmount === null || item.segmentInfo.sheetAmount === undefined
+                              ? '-'
+                              : item.segmentInfo.sheetAmount
+                          }}</view
+                        >
+                        <view class="eface-money" v-else-if="item.type === 'pu'"
+                          >余额：
+                          {{
+                            item.electronicCount === null || item.electronicCount === undefined
+                              ? '-'
+                              : item.electronicCount
+                          }}
                         </view>
-                        <view class="eface-money"
-                              v-else-if="item.type==='xie'">每日额度：
-                          {{ item.dayLimitCount === -1 ? '无限额' : (item.dayLimitCount || 0) + ' (剩余 : ' + (item.dayAvailableCount || 0) + ')' }}
+                        <view class="eface-money" v-else-if="item.type === 'xie'"
+                          >每日额度：
+                          {{
+                            item.dayLimitCount === -1
+                              ? '无限额'
+                              : (item.dayLimitCount || 0) + ' (剩余 : ' + (item.dayAvailableCount || 0) + ')'
+                          }}
                         </view>
-
                       </view>
                     </view>
                     <view class="courier-column-right">
-                      <radio style="transform:scale(0.8)"
-                             color="#0659EE"
-                             :value="index"
-                             :checked="index === selectEface"
-                             @tap="radioChange(index)" />
+                      <radio
+                        style="transform:scale(0.8)"
+                        color="#0659EE"
+                        :value="index"
+                        :checked="index === selectEface"
+                      />
                     </view>
                   </view>
-                  <view class="increment-info"
-                        v-if="index === selectEface && (item.expressNo === 'SF')">
+                  <view class="increment-info" v-if="index === selectEface && item.expressNo === 'SF'">
                     <view class="increment-info-column">
                       <view class="increment-info-column-left">月结（未勾选时默认其它支付方式，可直接打单）</view>
-                      <switch :checked="item.selectType"
-                              style="transform:scale(0.8)"
-                              color="#0659EE"
-                              @change="event => selectTypeChange(event, item, index)" />
+                      <switch
+                        :checked="item.selectType"
+                        style="transform:scale(0.8)"
+                        color="#0659EE"
+                        @change="event => selectTypeChange(event, item, index)"
+                      />
                     </view>
                   </view>
-                  <view class="increment-info"
-                        v-if="index === selectEface  && item && item.segmentInfo && item.segmentInfo.serviceInfos && item.segmentInfo.serviceInfos.length > 0">
-                    <view class="increment-info-title">增值服务<view class="trangle"></view>
-                    </view>
-                    <view class="increment-list"
-                          v-if="isPlateForm">
-                      <view v-for="(item3, index3) in item.segmentInfo.serviceInfos"
-                            :key="index3">
-                        <view class="increment-column"
-                              v-if="item3.serviceType === 12"
-                              @tap.stop="showPop('daishou', item3)">
+                  <view
+                    class="increment-info"
+                    v-if="
+                      index === selectEface &&
+                        item &&
+                        item.segmentInfo &&
+                        item.segmentInfo.serviceInfos &&
+                        item.segmentInfo.serviceInfos.length > 0
+                    "
+                  >
+                    <view class="increment-info-title">增值服务<view class="trangle"></view> </view>
+                    <view class="increment-list" v-if="isPlateForm">
+                      <view v-for="(item3, index3) in item.segmentInfo.serviceInfos" :key="index3">
+                        <view
+                          class="increment-column"
+                          v-if="item3.serviceType === 12"
+                          @tap.stop="showPop('daishou', item3)"
+                        >
                           <view class="increment-column-info">
                             <view class="increment-column-left">代收货款</view>
                             <view class="increment-column-right">
-                              <text :class="daofuMoney || !item3.power ? 'placeholder' : daishouMoney ? '' : 'placeholder'">
-                                {{ daofuMoney || !item3.power ? '不可选' : daishouMoney ? daishouMoney : '代收货款金额' }}
+                              <text
+                                :class="daofuMoney || !item3.power ? 'placeholder' : daishouMoney ? '' : 'placeholder'"
+                              >
+                                {{
+                                  daofuMoney || !item3.power ? '不可选' : daishouMoney ? daishouMoney : '代收货款金额'
+                                }}
                               </text>
-                              <uni-icons type="right"
-                                         color="#999999"
-                                         size="15"></uni-icons>
+                              <uni-icons type="right" color="#999999" size="15"></uni-icons>
                             </view>
                           </view>
-                          <view class="increment-column-tips"
-                                v-if="daofuMoney">代收货款与到付不能同时存在</view>
+                          <view class="increment-column-tips" v-if="daofuMoney">代收货款与到付不能同时存在</view>
                         </view>
-                        <view class="increment-column"
-                              v-if="item3.serviceType === 13"
-                              @tap.stop="showPop('daofu', item3)">
+                        <view
+                          class="increment-column"
+                          v-if="item3.serviceType === 13"
+                          @tap.stop="showPop('daofu', item3)"
+                        >
                           <view class="increment-column-info">
                             <view class="increment-column-left">到付</view>
                             <view class="increment-column-right">
-                              <text :class="daishouMoney || baojiaMoney || !item3.power ? 'placeholder' : daofuMoney ? '' : 'placeholder'">
-                                {{ daishouMoney || baojiaMoney || !item3.power ? '不可选' : daofuMoney ? daofuMoney : '到付金额' }}
+                              <text
+                                :class="
+                                  daishouMoney || baojiaMoney || !item3.power
+                                    ? 'placeholder'
+                                    : daofuMoney
+                                    ? ''
+                                    : 'placeholder'
+                                "
+                              >
+                                {{
+                                  daishouMoney || baojiaMoney || !item3.power
+                                    ? '不可选'
+                                    : daofuMoney
+                                    ? daofuMoney
+                                    : '到付金额'
+                                }}
                               </text>
                               <!-- <text>{{daofuMoney ? daofuMoney : '到付金额'}}</text> -->
-                              <uni-icons type="right"
-                                         color="#999999"
-                                         size="15"></uni-icons>
+                              <uni-icons type="right" color="#999999" size="15"></uni-icons>
                             </view>
                           </view>
-                          <view class="increment-column-tips"
-                                v-if="daishouMoney || baojiaMoney">到付与代收货款、保价不能同时存在</view>
+                          <view class="increment-column-tips" v-if="daishouMoney || baojiaMoney"
+                            >到付与代收货款、保价不能同时存在</view
+                          >
                         </view>
-                        <view class="increment-column"
-                              v-if="item3.serviceType === 14"
-                              @tap.stop="showPop('baojia', item3)">
+                        <view
+                          class="increment-column"
+                          v-if="item3.serviceType === 14"
+                          @tap.stop="showPop('baojia', item3)"
+                        >
                           <view class="increment-column-info">
                             <view class="increment-column-left">保价</view>
                             <view class="increment-column-right">
-                              <text :class="daofuMoney || !item3.power ? 'placeholder' : baojiaMoney ? '' : 'placeholder'">
+                              <text
+                                :class="daofuMoney || !item3.power ? 'placeholder' : baojiaMoney ? '' : 'placeholder'"
+                              >
                                 {{ daofuMoney || !item3.power ? '不可选' : baojiaMoney ? baojiaMoney : '保价金额' }}
                               </text>
                               <!-- <text>保价金额</text> -->
-                              <uni-icons type="right"
-                                         color="#999999"
-                                         size="15"></uni-icons>
+                              <uni-icons type="right" color="#999999" size="15"></uni-icons>
                             </view>
                           </view>
-                          <view class="increment-column-tips"
-                                v-if="daofuMoney">保价与到付不能同时存在</view>
+                          <view class="increment-column-tips" v-if="daofuMoney">保价与到付不能同时存在</view>
                         </view>
                       </view>
-
                     </view>
-                    <view class="increment-info-column"
-                          v-if="item2.serviceType === 10 ||item2.serviceType === 11 ||item2.serviceType === 0 ||item2.serviceType === 15 || item2.serviceType === 26"
-                          v-for="(item2, index2) in item.segmentInfo.serviceInfos"
-                          :key="index2">
+                    <view
+                      class="increment-info-column"
+                      v-if="
+                        item2.serviceType === 10 ||
+                          item2.serviceType === 11 ||
+                          item2.serviceType === 0 ||
+                          item2.serviceType === 15 ||
+                          item2.serviceType === 26
+                      "
+                      v-for="(item2, index2) in item.segmentInfo.serviceInfos"
+                      :key="index2"
+                    >
                       <view class="increment-info-column-left">{{ item2.serviceName }}</view>
-                      <view class="no-permission-text"
-                            v-if="!item2.power">无权限</view>
-                      <switch v-else
-                              :checked="item.isSelected"
-                              style="transform:scale(0.8)"
-                              color="#0659EE"
-                              @change="event => incrementChange(event, item2, index2)" />
+                      <view class="no-permission-text" v-if="!item2.power">无权限</view>
+                      <switch
+                        v-else
+                        :checked="item.isSelected"
+                        style="transform:scale(0.8)"
+                        color="#0659EE"
+                        @change="event => incrementChange(event, item2, index2)"
+                      />
                     </view>
                   </view>
                 </view>
-
               </radio-group>
             </view>
           </scroll-view>
-
         </view>
-<!--        ****************************************************************************-->
+        <!--        ****************************************************************************-->
         <view class="bottom-btn-box">
-          <button v-if="getEface"
-                  class="next-button"
-                  type="primary"
-                  @tap="submitGetEface">确认</button>
-          <button v-else
-                  class="next-button"
-                  type="primary"
-                  @tap="goNext">下一步</button>
+          <button v-if="getEface" class="next-button" type="primary" @tap="submitGetEface">确认</button>
+          <button v-else class="next-button" type="primary" @tap="goNext">下一步</button>
         </view>
       </view>
     </van-popup>
-    <van-popup :show="incrementVisible"
-               borderClass="pop-border-radius"
-               customClass="pop-important"
-               position="center"
-               @touchmove.native.stop.prevent="onTouchMove"
-               @close="closeIncrementPop">
+    <van-popup
+      :show="incrementVisible"
+      borderClass="pop-border-radius"
+      customClass="pop-important"
+      position="center"
+      @touchmove.native.stop.prevent="onTouchMove"
+      @close="closeIncrementPop"
+    >
       <view class="increment-money-pop">
-        <view class="increment-money-header">{{ type === 'daishou' ? '代收' : type === 'baojia' ? '保价' : type === 'daofu' ? '到付' : '' }}</view>
+        <view class="increment-money-header">{{
+          type === 'daishou' ? '代收' : type === 'baojia' ? '保价' : type === 'daofu' ? '到付' : ''
+        }}</view>
         <!-- 				<image class="close-btn" @tap.stop="onClosePhone" src="/pagesPackage/static/image/shanchu@2x.png"></image> -->
         <view class="increment-money-input-volumn">
           <view class="increment-money-box">
-            <input class="increment-money-input"
-                   placeholder-class="placeholder32"
-                   type="digit"
-                   v-model.trim="money"
-                   :placeholder="incrementPlaceholder" />
+            <input
+              class="increment-money-input"
+              placeholder-class="placeholder32"
+              type="digit"
+              v-model.trim="money"
+              :placeholder="incrementPlaceholder"
+            />
             <view class="increment-money-unit">元</view>
           </view>
           <view class="increment-tips">
-            {{ type === 'daishou' ? '代收金额最多支持一万元' : type === 'baojia' ? '保价金额最多支持三万元' : type === 'daofu' ? '到付金额最多支持200元' : '' }}
+            {{
+              type === 'daishou'
+                ? '代收金额最多支持一万元'
+                : type === 'baojia'
+                ? '保价金额最多支持三万元'
+                : type === 'daofu'
+                ? '到付金额最多支持200元'
+                : ''
+            }}
           </view>
         </view>
 
         <view class="bottom-btn">
-          <view class="cancel-btn"
-                v-if="(type === 'daishou' && daishouMoney) || (type === 'baojia' && baojiaMoney) || (type === 'daofu' && daofuMoney)"
-                @tap="clearIncrementPop">
+          <view
+            class="cancel-btn"
+            v-if="
+              (type === 'daishou' && daishouMoney) ||
+                (type === 'baojia' && baojiaMoney) ||
+                (type === 'daofu' && daofuMoney)
+            "
+            @tap="clearIncrementPop"
+          >
             {{ type === 'daishou' ? '取消代收' : type === 'baojia' ? '取消保价' : type === 'daofu' ? '取消到付' : '' }}
           </view>
-          <view class="cancel-btn"
-                v-else
-                @tap="closeIncrementPop">取消</view>
-          <view class="confirm-btn"
-                @tap="sureIncrementPop">确认</view>
+          <view class="cancel-btn" v-else @tap="closeIncrementPop">取消</view>
+          <view class="confirm-btn" @tap="sureIncrementPop">确认</view>
         </view>
       </view>
     </van-popup>
     <!-- 打印确认弹框 -->
-    <van-popup borderStyle='border-radius: 22rpx 22rpx 0 0'
-               :show="nowPrintShow"
-               position="bottom"
-               @close="closePrintShow"
-               @touchmove.native.stop.prevent="catchtouchmove"
-               custom-class="explain-popup-root">
+    <van-popup
+      borderStyle="border-radius: 22rpx 22rpx 0 0"
+      :show="nowPrintShow"
+      position="bottom"
+      @close="closePrintShow"
+      @touchmove.native.stop.prevent="catchtouchmove"
+      custom-class="explain-popup-root"
+    >
       <view class="courierConfig">
-        <scroll-view scroll-y="true"
-                     style="max-height: 100vh">
+        <scroll-view scroll-y="true" style="max-height: 100vh">
           <view class="title">
             <text>打印确认</text>
 
-            <i-icon type="close"
-                    color="#333"
-                    :size="40"
-                    class="close"
-                    @tap.native.stop.prevent="closePrintShow" />
+            <i-icon type="close" color="#333" :size="40" class="close" @tap.native.stop.prevent="closePrintShow" />
           </view>
           <view class="courier-text"><text>打印机设置</text></view>
           <view class="print-box">
             <view class="print-column">
               <view class="print-column-left">
-                <image class="print-image"
-                       src="/static/images/print.png"></image>
-                <view class="print-name"
-                      v-if="!state.userLastPrinter">快去设置您的打印设备吧</view>
-                <view class="print-name"
-                      v-else>{{ state.userLastPrinter.flag == '0' ? '蓝' : '云' }}{{ ' ' }}{{ state.userLastPrinter.deviceLabel }}</view>
+                <image class="print-image" src="/static/images/print.png"></image>
+                <view class="print-name" v-if="!state.userLastPrinter">快去设置您的打印设备吧</view>
+                <view class="print-name" v-else
+                  >{{ state.userLastPrinter.flag == '0' ? '蓝' : '云' }}{{ ' '
+                  }}{{ state.userLastPrinter.deviceLabel }}</view
+                >
               </view>
-              <view class="print-column-right"
-                    @tap="printSelect">
+              <view class="print-column-right" @tap="printSelect">
                 <view>{{ state.connectedPrinter ? '已连接' : '去连接' }}</view>
-                <uni-icons type="right"
-                           color="#999999"
-                           size="15"></uni-icons>
+                <uni-icons type="right" color="#999999" size="15"></uni-icons>
               </view>
             </view>
-            <view class="print-column"
-                  @tap="goTemplate">
+            <view class="print-column" @tap="goTemplate">
               <view class="print-column-left">
                 <view class="print-name">选择打印模版</view>
               </view>
               <view class="print-column-right">
-                <view>{{state.printTemplate ? state.printTemplate.sheetModeChinese : '76*130 一联单'}}</view>
-                <uni-icons type="right"
-                           color="#999999"
-                           size="15"></uni-icons>
+                <view>{{ state.printTemplate ? state.printTemplate.sheetModeChinese : '76*130 一联单' }}</view>
+                <uni-icons type="right" color="#999999" size="15"></uni-icons>
               </view>
             </view>
             <view class="private-info">
-              <view class="private-info-title">隐私服务<view class="trangle"></view>
-              </view>
-              <view class="private-info-column"
-                    v-for="(item, index) in privateList"
-                    :key="index">
+              <view class="private-info-title">隐私服务<view class="trangle"></view> </view>
+              <view class="private-info-column" v-for="(item, index) in privateList" :key="index">
                 <view class="private-info-column-left">{{ item.label }}</view>
-                <switch style="transform:scale(0.8)"
-                        color="#0659EE"
-                        :checked="item.checked"
-                        @change="event => incrementPrivatyChange(event, item, index)" />
+                <switch
+                  style="transform:scale(0.8)"
+                  color="#0659EE"
+                  :checked="item.checked"
+                  @change="event => incrementPrivatyChange(event, item, index)"
+                />
               </view>
             </view>
           </view>
           <view class="bottom-print-btn-box">
-            <button class="print-pre-button"
-                    type="default"
-                    plain="true"
-                    @tap="goPreview">上一步</button>
-            <button class="print-button"
-                    type="primary"
-                    @tap="handleBatchPrintOrder">立即打印</button>
+            <button class="print-pre-button" type="default" plain="true" @tap="goPreview">上一步</button>
+            <button class="print-button" type="primary" @tap="handleBatchPrintOrder">立即打印</button>
           </view>
         </scroll-view>
       </view>
     </van-popup>
     <!-- 提交给快递员打印弹窗 -->
-    <van-popup borderStyle='border-radius: 22rpx 22rpx 0 0'
-               :show="courierVisible"
-               position="bottom"
-               @close="closeCourier"
-               @touchmove.native.stop.prevent="catchtouchmove"
-               custom-class="explain-popup-root">
+    <van-popup
+      borderStyle="border-radius: 22rpx 22rpx 0 0"
+      :show="courierVisible"
+      position="bottom"
+      @close="closeCourier"
+      @touchmove.native.stop.prevent="catchtouchmove"
+      custom-class="explain-popup-root"
+    >
       <view class="courierConfig">
         <view class="title">
           <text>提交给快递员</text>
-          <i-icon type="close"
-                  color="#333"
-                  :size="40"
-                  class="close"
-                  @tap.native.stop.prevent="closeCourier" />
+          <i-icon type="close" color="#333" :size="40" class="close" @tap.native.stop.prevent="closeCourier" />
         </view>
         <view class="courier-text">业务员</view>
         <view class="courier-box">
-          <scroll-view scroll-y="true"
-                       class="scroll-class">
+          <scroll-view scroll-y="true" class="scroll-class">
             <view class="courier-list">
               <radio-group>
-                <view v-for="(item, index) in courierList"
-                      :key="item.staffCode">
+                <view v-for="(item, index) in courierList" :key="item.staffCode">
                   <view class="courier-column">
                     <view class="courier-column-left">
-                      <image class="courier-iamge"
-                             src="/static/images/tx@2x.png"></image>
+                      <image class="courier-iamge" src="/static/images/tx@2x.png"></image>
                       <view class="courier-info">
                         <view class="courier-name">{{ item.staffName }}</view>
                         <view class="courier-id">{{ item.staffCode }}</view>
                       </view>
                     </view>
                     <view class="courier-column-right">
-                      <radio style="transform:scale(0.8)"
-                             color="#0659EE"
-                             :value="index"
-                             :checked="index === selectCourier"
-                             @tap="radioCourierChange(index)" />
+                      <radio
+                        style="transform:scale(0.8)"
+                        color="#0659EE"
+                        :value="index"
+                        :checked="index === selectCourier"
+                        @tap="radioCourierChange(index)"
+                      />
                     </view>
                   </view>
-                  <view class="increment-info"
-                        v-if="index === selectCourier && item && item.segmentInfo && item.segmentInfo.serviceInfos && item.segmentInfo.serviceInfos.length > 0">
-                    <view class="increment-info-title">增值服务<view class="trangle"></view>
-                    </view>
-                    <view class="increment-list"
-                          v-if="isPlateForm">
-                      <view v-for="(item3, index3) in item.segmentInfo.serviceInfos"
-                            :key="index3">
-                        <view class="increment-column"
-                              v-if="item3.serviceType === 12"
-                              @tap.stop="showPop('daishou', item3)">
+                  <view
+                    class="increment-info"
+                    v-if="
+                      index === selectCourier &&
+                        item &&
+                        item.segmentInfo &&
+                        item.segmentInfo.serviceInfos &&
+                        item.segmentInfo.serviceInfos.length > 0
+                    "
+                  >
+                    <view class="increment-info-title">增值服务<view class="trangle"></view> </view>
+                    <view class="increment-list" v-if="isPlateForm">
+                      <view v-for="(item3, index3) in item.segmentInfo.serviceInfos" :key="index3">
+                        <view
+                          class="increment-column"
+                          v-if="item3.serviceType === 12"
+                          @tap.stop="showPop('daishou', item3)"
+                        >
                           <view class="increment-column-info">
                             <view class="increment-column-left">代收货款</view>
                             <view class="increment-column-right">
-                              <text :class="daofuMoney || !item3.power ? 'placeholder' : daishouMoney ? '' : 'placeholder'">
-                                {{ daofuMoney || !item3.power ? '不可选' : daishouMoney ? daishouMoney : '代收货款金额' }}
+                              <text
+                                :class="daofuMoney || !item3.power ? 'placeholder' : daishouMoney ? '' : 'placeholder'"
+                              >
+                                {{
+                                  daofuMoney || !item3.power ? '不可选' : daishouMoney ? daishouMoney : '代收货款金额'
+                                }}
                               </text>
-                              <uni-icons type="right"
-                                         color="#999999"
-                                         size="15"></uni-icons>
+                              <uni-icons type="right" color="#999999" size="15"></uni-icons>
                             </view>
                           </view>
-                          <view class="increment-column-tips"
-                                v-if="daofuMoney">代收货款与到付不能同时存在</view>
+                          <view class="increment-column-tips" v-if="daofuMoney">代收货款与到付不能同时存在</view>
                         </view>
-                        <view class="increment-column"
-                              v-if="item3.serviceType === 13"
-                              @tap.stop="showPop('daofu', item3)">
+                        <view
+                          class="increment-column"
+                          v-if="item3.serviceType === 13"
+                          @tap.stop="showPop('daofu', item3)"
+                        >
                           <view class="increment-column-info">
                             <view class="increment-column-left">到付</view>
                             <view class="increment-column-right">
-                              <text :class="daishouMoney || baojiaMoney || !item3.power ? 'placeholder' : daofuMoney ? '' : 'placeholder'">
-                                {{ daishouMoney || baojiaMoney || !item3.power ? '不可选' : daofuMoney ? daofuMoney : '到付金额' }}
+                              <text
+                                :class="
+                                  daishouMoney || baojiaMoney || !item3.power
+                                    ? 'placeholder'
+                                    : daofuMoney
+                                    ? ''
+                                    : 'placeholder'
+                                "
+                              >
+                                {{
+                                  daishouMoney || baojiaMoney || !item3.power
+                                    ? '不可选'
+                                    : daofuMoney
+                                    ? daofuMoney
+                                    : '到付金额'
+                                }}
                               </text>
                               <!-- <text>{{daofuMoney ? daofuMoney : '到付金额'}}</text> -->
-                              <uni-icons type="right"
-                                         color="#999999"
-                                         size="15"></uni-icons>
+                              <uni-icons type="right" color="#999999" size="15"></uni-icons>
                             </view>
                           </view>
-                          <view class="increment-column-tips"
-                                v-if="daishouMoney || baojiaMoney">到付与代收货款、保价不能同时存在</view>
+                          <view class="increment-column-tips" v-if="daishouMoney || baojiaMoney"
+                            >到付与代收货款、保价不能同时存在</view
+                          >
                         </view>
-                        <view class="increment-column"
-                              v-if="item3.serviceType === 14"
-                              @tap.stop="showPop('baojia', item3)">
+                        <view
+                          class="increment-column"
+                          v-if="item3.serviceType === 14"
+                          @tap.stop="showPop('baojia', item3)"
+                        >
                           <view class="increment-column-info">
                             <view class="increment-column-left">保价</view>
                             <view class="increment-column-right">
-                              <text :class="daofuMoney || !item3.power ? 'placeholder' : baojiaMoney ? '' : 'placeholder'">
+                              <text
+                                :class="daofuMoney || !item3.power ? 'placeholder' : baojiaMoney ? '' : 'placeholder'"
+                              >
                                 {{ daofuMoney || !item3.power ? '不可选' : baojiaMoney ? baojiaMoney : '保价金额' }}
                               </text>
                               <!-- <text>保价金额</text> -->
-                              <uni-icons type="right"
-                                         color="#999999"
-                                         size="15"></uni-icons>
+                              <uni-icons type="right" color="#999999" size="15"></uni-icons>
                             </view>
                           </view>
-                          <view class="increment-column-tips"
-                                v-if="daofuMoney">保价与到付不能同时存在</view>
+                          <view class="increment-column-tips" v-if="daofuMoney">保价与到付不能同时存在</view>
                         </view>
                       </view>
-
                     </view>
-                    <view class="increment-info-column"
-                          v-if="item2.serviceType === 10 ||item2.serviceType === 11 ||item2.serviceType === 0 ||item2.serviceType === 15"
-                          v-for="(item2, index2) in item.segmentInfo.serviceInfos"
-                          :key="index2">
+                    <view
+                      class="increment-info-column"
+                      v-if="
+                        item2.serviceType === 10 ||
+                          item2.serviceType === 11 ||
+                          item2.serviceType === 0 ||
+                          item2.serviceType === 15
+                      "
+                      v-for="(item2, index2) in item.segmentInfo.serviceInfos"
+                      :key="index2"
+                    >
                       <view class="increment-info-column-left">{{ item2.serviceName }}</view>
-                      <view class="no-permission-text"
-                            v-if="!item2.power">无权限</view>
-                      <switch v-else
-                              :checked="item.isSelected"
-                              style="transform:scale(0.8)"
-                              color="#0659EE"
-                              @change="event => incrementCourierChange(event, item2, index2)" />
+                      <view class="no-permission-text" v-if="!item2.power">无权限</view>
+                      <switch
+                        v-else
+                        :checked="item.isSelected"
+                        style="transform:scale(0.8)"
+                        color="#0659EE"
+                        @change="event => incrementCourierChange(event, item2, index2)"
+                      />
                     </view>
                   </view>
                 </view>
@@ -730,19 +768,21 @@
             </view>
           </scroll-view>
         </view>
-        <view class="bottom-btn-box"><button class="bottom-button"
-                  type="primary"
-                  @tap="isSelectSubmitCourier">确认</button></view>
+        <view class="bottom-btn-box"
+          ><button class="bottom-button" type="primary" @tap="isSelectSubmitCourier">确认</button></view
+        >
       </view>
     </van-popup>
 
     <!-- 偏好设置弹窗 -->
-    <van-popup :show="hobbyVisible"
-               custom-class="popup"
-               position="bottom"
-               @touchmove.native.stop.prevent="touchmove"
-               @close="closeHobby"
-               @click-overlay="closeHobby">
+    <van-popup
+      :show="hobbyVisible"
+      custom-class="popup"
+      position="bottom"
+      @touchmove.native.stop.prevent="touchmove"
+      @close="closeHobby"
+      @click-overlay="closeHobby"
+    >
       <view class="PrinterTotol">
         <text class="PrinterTotolText" @tap="directPrint">直接打印</text>
         <text class="PrinterTotolText" @tap="submitToCourier">提交给快递员</text>
@@ -752,68 +792,61 @@
     </van-popup>
 
     <!-- 授权弹窗 -->
-    <van-popup :show="authVisible"
-               custom-class="popup"
-               position="bottom"
-               @touchmove.native.stop.prevent="touchmove"
-               @close="closeAuthPopup"
-               @click-overlay="closeAuthPopup">
+    <van-popup
+      :show="authVisible"
+      custom-class="popup"
+      position="bottom"
+      @touchmove.native.stop.prevent="touchmove"
+      @close="closeAuthPopup"
+      @click-overlay="closeAuthPopup"
+    >
       <view class="authPrinterTotol">
-        <view class="closePopup"
-              @tap="closeAuthPopup">x</view>
+        <view class="closePopup" @tap="closeAuthPopup">x</view>
         <view class="authText">欢迎使用中通快递管家</view>
-        <button class="authWxLogin"
-                open-type="getUserInfo"
-                @getuserinfo="getUserInfo"
-                lang="zh_CN">
-          <image src="/static/images/wxIco.png"
-                 class="wxIco"></image>
+        <button class="authWxLogin" open-type="getUserInfo" @getuserinfo="getUserInfo" lang="zh_CN">
+          <image src="/static/images/wxIco.png" class="wxIco"></image>
           <view>微信授权</view>
         </button>
       </view>
     </van-popup>
 
     <!-- 提交给供货商 -->
-    <van-popup :show="supplierVisible"
-               custom-class="popup"
-               position="bottom"
-               @touchmove.native.stop.prevent="touchmove"
-               @close="closeSupplierPopup"
-               @click-overlay="closeSupplierPopup">
+    <van-popup
+      :show="supplierVisible"
+      custom-class="popup"
+      position="bottom"
+      @touchmove.native.stop.prevent="touchmove"
+      @close="closeSupplierPopup"
+      @click-overlay="closeSupplierPopup"
+    >
       <view class="printConfig">
         <view class="title">
           <text>供货商设置</text>
-          <i-icon type="close"
-                  color="#333"
-                  :size="40"
-                  class="close"
-                  @tap.native.stop.prevent="closeSupplierPopup" />
+          <i-icon type="close" color="#333" :size="40" class="close" @tap.native.stop.prevent="closeSupplierPopup" />
         </view>
-        <view class="configlist"
-              @tap="selectSupplier">
+        <view class="configlist" @tap="selectSupplier">
           <text>供货商</text>
           <view class="printValue">
             <text :class="supplierItem.userName || supplierItem.wxNickname ? 'courierColor' : ''">
-              {{ !supplierItem ? '请选择供货商' : (supplierItem.userName || supplierItem.wxNickname || '') + ' ' + supplierItem.companyName }}
+              {{
+                !supplierItem
+                  ? '请选择供货商'
+                  : (supplierItem.userName || supplierItem.wxNickname || '') + ' ' + supplierItem.companyName
+              }}
             </text>
-            <i-icon type="enter"
-                    :size="40"
-                    color="#999"
-                    style="display: flex" />
+            <i-icon type="enter" :size="40" color="#999" style="display: flex" />
           </view>
         </view>
-        <view class="submit-btn"
-              data-str="courier"
-              @tap="submitSupplierConfig">确定</view>
+        <view class="submit-btn" data-str="courier" @tap="submitSupplierConfig">确定</view>
       </view>
     </van-popup>
   </view>
 </template>
 
 <script>
-import iIcon from '@/components/icon/index';
-import vanPopup from '@/components/popup/index';
-const utils = require('@/utils/util');
+import iIcon from '@/components/icon/index'
+import vanPopup from '@/components/popup/index'
+const utils = require('@/utils/util')
 
 import {
   selectOrderList,
@@ -830,11 +863,11 @@ import {
   getCustomerUserInfo,
   wxLogin,
   pageAddress
-} from '@/utils/service';
-import printOrder from '@/service/print';
+} from '@/utils/service'
+import printOrder from '@/service/print'
 const helpUrl =
-  'https://mp.weixin.qq.com/s?__biz=MzI4NTkzODEzMQ==&mid=2247485002&idx=1&sn=2bd10ed6bdda6f28a490b09bfa374281&chksm=ebe5def6dc9257e0f626008c2df7050e6f1c98b0659b63daeb7d3e679d76d8cfecc83a8ed7d5&token=1185554619&lang=zh_CN#rd';
-const app = getApp();
+  'https://mp.weixin.qq.com/s?__biz=MzI4NTkzODEzMQ==&mid=2247485002&idx=1&sn=2bd10ed6bdda6f28a490b09bfa374281&chksm=ebe5def6dc9257e0f626008c2df7050e6f1c98b0659b63daeb7d3e679d76d8cfecc83a8ed7d5&token=1185554619&lang=zh_CN#rd'
+const app = getApp()
 export default {
   components: {
     iIcon,
@@ -1068,26 +1101,26 @@ export default {
         EMS: '/static/images/com/icon_ems@2x.png',
         YT: '/static/images/com/icon_yt@2x.png',
         YTO: '/static/images/com/icon_yt@2x.png',
-        JD:'https://fscdn.zto.com/fs21/M00/FF/5C/CgRRhWO-bPqAM8lIAAA4iD78zQM133.png',
-        JT:'https://fscdn.zto.com/fs21/M02/FF/5C/CgRRhWO-bPKAZ6F7AAAXIqFXmCI936.png',
-        TT:'https://fscdn.zto.com/fs21/M01/C4/10/CgRRhGO-bRaAbnHVAAAgxfKqVlE810.png',
-        DBWL:'https://fscdn.zto.com/fs21/M00/C4/17/CgRRhGO-bpuAQjxeAAAfgT7jrw8553.png',
-        DNWL:'https://fscdn.zto.com/fs21/M01/FF/5B/CgRRhWO-bL-AD1DKAAAgvRNSlWs150.png',
-        FWSY:'https://fscdn.zto.com/fs21/M02/C4/18/CgRRhGO-bumAG9O9AAAo1cDZT6w722.png',
-        KYSY:'https://fscdn.zto.com/fs21/M00/C4/10/CgRRhGO-bQCAAqhbAAAz-48-E6w987.png',
-        SNWL:'https://fscdn.zto.com/fs41/M06/2C/71/CgRReWO-bQ6AerChAAAqwCsYM2c266.png',
-        SURE:'https://fscdn.zto.com/fs41/M0A/2C/67/CgRReWO-bQSAG0IKAAAooaN9ib8531.png',
-        XFWL:'https://fscdn.zto.com/fs21/M02/C4/10/CgRRhGO-bR6AasP6AAAiXduF6Sw366.png',
-        YCKY:'https://fscdn.zto.com/fs41/M05/2C/84/CgRReWO-bSKAJcLWAAAidan5Rgg932.png',
-        YSKD:'https://fscdn.zto.com/fs41/M0A/2C/7C/CgRReWO-bRqAMzLQAAAoyonZTZA004.png',
-        ZYKD:'https://fscdn.zto.com/fs21/M00/FF/5D/CgRRhWO-bTeAZztNAAAwEEpP180600.png',
-        ZTOLL:'https://fscdn.zto.com/fs21/M00/FF/81/CgRRhWO-dbCASRGWAAAqE_uOEOA446.png',
-        YZKDBG:'https://fscdn.zto.com/fs41/M0B/2C/90/CgRReWO-bS6Aa2KCAAAjn84qbPs964.png'
+        JD: 'https://fscdn.zto.com/fs21/M00/FF/5C/CgRRhWO-bPqAM8lIAAA4iD78zQM133.png',
+        JT: 'https://fscdn.zto.com/fs21/M02/FF/5C/CgRRhWO-bPKAZ6F7AAAXIqFXmCI936.png',
+        TT: 'https://fscdn.zto.com/fs21/M01/C4/10/CgRRhGO-bRaAbnHVAAAgxfKqVlE810.png',
+        DBWL: 'https://fscdn.zto.com/fs21/M00/C4/17/CgRRhGO-bpuAQjxeAAAfgT7jrw8553.png',
+        DNWL: 'https://fscdn.zto.com/fs21/M01/FF/5B/CgRRhWO-bL-AD1DKAAAgvRNSlWs150.png',
+        FWSY: 'https://fscdn.zto.com/fs21/M02/C4/18/CgRRhGO-bumAG9O9AAAo1cDZT6w722.png',
+        KYSY: 'https://fscdn.zto.com/fs21/M00/C4/10/CgRRhGO-bQCAAqhbAAAz-48-E6w987.png',
+        SNWL: 'https://fscdn.zto.com/fs41/M06/2C/71/CgRReWO-bQ6AerChAAAqwCsYM2c266.png',
+        SURE: 'https://fscdn.zto.com/fs41/M0A/2C/67/CgRReWO-bQSAG0IKAAAooaN9ib8531.png',
+        XFWL: 'https://fscdn.zto.com/fs21/M02/C4/10/CgRRhGO-bR6AasP6AAAiXduF6Sw366.png',
+        YCKY: 'https://fscdn.zto.com/fs41/M05/2C/84/CgRReWO-bSKAJcLWAAAidan5Rgg932.png',
+        YSKD: 'https://fscdn.zto.com/fs41/M0A/2C/7C/CgRReWO-bRqAMzLQAAAoyonZTZA004.png',
+        ZYKD: 'https://fscdn.zto.com/fs21/M00/FF/5D/CgRRhWO-bTeAZztNAAAwEEpP180600.png',
+        ZTOLL: 'https://fscdn.zto.com/fs21/M00/FF/81/CgRRhWO-dbCASRGWAAAqE_uOEOA446.png',
+        YZKDBG: 'https://fscdn.zto.com/fs41/M0B/2C/90/CgRReWO-bS6Aa2KCAAAjn84qbPs964.png'
       },
       localIp: '',
-      choicePhoneList: [],//已选手机号
-      popType:''//弹框类型
-    };
+      choicePhoneList: [], //已选手机号
+      popType: '' //弹框类型
+    }
   },
   mixins: [printOrder],
   props: {
@@ -1125,7 +1158,7 @@ export default {
     }
   },
   mounted() {
-    this.getEfaceList();
+    this.getEfaceList()
     this.state = app.globalData.store.getters
   },
   methods: {
@@ -1152,11 +1185,11 @@ export default {
           title: '提示',
           content: '请连接打印机后再打印',
           showCancel: false
-        });
+        })
         return false
       }
       this.nowPrintShow = false
-      this.executePrint(false);
+      this.executePrint(false)
     },
     handleSureReprintOrder(e) {
       this.efaceList = e.detail.efaceList
@@ -1164,10 +1197,10 @@ export default {
       this.privateList = e.detail.privateList
       if (this.selectIndex || this.selectIndex === 0) {
         // 打印
-        this.executePrint(true, this.selectIndex);
+        this.executePrint(true, this.selectIndex)
       } else {
         // 打印
-        this.executePrint(false);
+        this.executePrint(false)
       }
     },
     handleSurePrintOrder(e) {
@@ -1179,23 +1212,22 @@ export default {
       this.daofuMoney = e.detail.daofuMoney
       if (this.selectIndex || this.selectIndex === 0) {
         // 打印
-        this.executePrint(true, this.selectIndex);
+        this.executePrint(true, this.selectIndex)
       } else {
         // 打印
-        this.executePrint(false);
+        this.executePrint(false)
       }
     },
     /**
      * 打印机选择
      */
-    printSelect: function () {
+    printSelect: function() {
       // 进入打印机管理页面
       uni.navigateTo({
         url: `/pagesPackage/center/page/printerManagement/printerManagement?from=newOrder`
-      });
+      })
     },
     async showGetEface(item, index) {
-
       this.efaceList = []
       this.selectIndex = index
       this.baojiaMoney = ''
@@ -1207,7 +1239,6 @@ export default {
         orderList: JSON.stringify(ids)
       })
       if (resCheck.status) {
-
       } else {
         uni.showModal({
           title: '提示',
@@ -1215,8 +1246,8 @@ export default {
           showCancel: false,
           cancelColor: '#333333',
           confirmColor: '#0659EE'
-        });
-        return;
+        })
+        return
       }
       // const shareAccount = await queryShareAccount({
       //     shareSheetUseDto: JSON.stringify({
@@ -1234,18 +1265,18 @@ export default {
       if (resCheck.result && resCheck.result.expressNo) {
         params.expressNo = resCheck.result.expressNo
       }
-	  console.log('item', item)
-	  const platformIdList = [item.plateFormId]
-	  params.platformIdList = JSON.stringify(platformIdList)
+      console.log('item', item)
+      const platformIdList = [item.plateFormId]
+      params.platformIdList = JSON.stringify(platformIdList)
       const res = await getUserElectrialInfoMini({
         callChannel: 'miniApp',
         ...params
-      });
+      })
       // const res = await getUserElectrialInfoMini({
       // 	eorderType: resCheck.result ? resCheck.result.eorderType ? resCheck.result.eorderType : '' : '',
       // 	expressNo: resCheck.result ? resCheck.result.expressNo ? resCheck.result.expressNo : '' : ''
       // })
-      uni.hideLoading();
+      uni.hideLoading()
       if (res.status) {
         // const shareFace =  shareFaceList.filter(item => { return item.sheetType === 1}).map(i => {
         // 	return {...i, type: 'puShare'}
@@ -1254,15 +1285,15 @@ export default {
         // 	return {...i, type: 'xieShare'}
         // })
         const offlineSheetInfoList = res.result.offlineSheetInfoList.map(item => {
-          return { ...item, type: 'pu' };
-        });
+          return { ...item, type: 'pu' }
+        })
         const customerProtocolInfos = res.result.customerProtocolInfos.map(item => {
-          return { ...item, type: 'xie' };
-        });
+          return { ...item, type: 'xie' }
+        })
         const taoBaoSheetInfoResponse = res.result.taoBaoSheetInfoResponse.taoBaoSheetInfo4PrintVOS.map(item => {
-          return { ...item, type: 'cainiao' };
-        });
-        this.efaceList = [...offlineSheetInfoList, ...customerProtocolInfos, ...taoBaoSheetInfoResponse];
+          return { ...item, type: 'cainiao' }
+        })
+        this.efaceList = [...offlineSheetInfoList, ...customerProtocolInfos, ...taoBaoSheetInfoResponse]
         if (!this.efaceList || this.efaceList.length === 0) {
           uni.showModal({
             title: '提示',
@@ -1276,32 +1307,31 @@ export default {
               if (res.confirm) {
                 uni.navigateTo({
                   url: `/pagesPackage/center/page/eFaceAccount/eFaceAccount`
-                });
+                })
               } else if (res.cancel) {
                 uni.navigateTo({
                   url: `/pagesPackage/staffList/staffList`
-                });
+                })
               }
             }
-          });
-          return false;
+          })
+          return false
         }
-        this.getEface = true;
-        this.efaceShow = true;
-        this.popType='getExpress'
+        this.getEface = true
+        this.efaceShow = true
+        this.popType = 'getExpress'
         if (this.lists[index].plateFormID !== '线下订单') {
-          this.isPlateForm = true;
+          this.isPlateForm = true
         } else {
-          this.isPlateForm = false;
+          this.isPlateForm = false
         }
       } else {
         uni.showToast({
           title: res.message,
           icon: 'none',
           mask: true
-        });
+        })
       }
-
     },
     //确认
     async submitGetEface() {
@@ -1314,57 +1344,65 @@ export default {
         return false
       }
 
-      const orderIds = [this.lists[this.selectIndex].id];
+      const orderIds = [this.lists[this.selectIndex].id]
       const privacyList = this.privateList
         .filter(item => {
-          return item.checked;
+          return item.checked
         })
-        .map(item => item.value);
+        .map(item => item.value)
 
       if (this.selectEface === null || this.selectEface === '') {
         uni.showToast({
           title: '请选择电子面单',
           icon: 'none',
           mask: true
-        });
-        return;
+        })
+        return
       }
-      const serviceInfos = this.efaceList[this.selectEface] && this.efaceList[this.selectEface].segmentInfo ? this.efaceList[this.selectEface].segmentInfo.serviceInfos || [] : []
-      const selectedService = serviceInfos.filter(i => { return i.isSelected }).map(j => j.serviceType)
+      const serviceInfos =
+        this.efaceList[this.selectEface] && this.efaceList[this.selectEface].segmentInfo
+          ? this.efaceList[this.selectEface].segmentInfo.serviceInfos || []
+          : []
+      const selectedService = serviceInfos
+        .filter(i => {
+          return i.isSelected
+        })
+        .map(j => j.serviceType)
       // 如果是获取面单则无需校验，如果是底部打印则进行密钥签收校验
-      let choicePhoneList=uni.getStorageSync('choicePhoneList')
+      let choicePhoneList = uni.getStorageSync('choicePhoneList')
       // 底部打印
-      if(selectedService.includes(26)){
-        if(this.popType==='direct'){
+      if (selectedService.includes(26)) {
+        if (this.popType === 'direct') {
           //先进行密钥签收判断，再进行手机号校验
-          for(let i=0;i<choicePhoneList.length;i++){
-            if(!choicePhoneList[i]){
+          for (let i = 0; i < choicePhoneList.length; i++) {
+            if (!choicePhoneList[i]) {
               uni.showToast({
                 title: '密钥签收服务要求收件人手机号不能为空',
                 mask: true,
                 icon: 'none'
-              });
-              return;
+              })
+              return
             }
-
           }
-        }// 获取面单
-        else if(this.popType==='getExpress') {
-          let phoneNum=this.lists[this.selectIndex].recMobile
-          if(!phoneNum) {
+        } // 获取面单
+        else if (this.popType === 'getExpress') {
+          let phoneNum = this.lists[this.selectIndex].recMobile
+          if (!phoneNum) {
             uni.showToast({
               title: '密钥签收服务要求收件人手机号不能为空',
               mask: true,
               icon: 'none'
-            });
-            return;
+            })
+            return
           }
         }
       }
 
-
-
-      if ((selectedService.includes(10) && selectedService.includes(11)) || (selectedService.includes(0) && selectedService.includes(11)) || (selectedService.includes(10) && selectedService.includes(0))) {
+      if (
+        (selectedService.includes(10) && selectedService.includes(11)) ||
+        (selectedService.includes(0) && selectedService.includes(11)) ||
+        (selectedService.includes(10) && selectedService.includes(0))
+      ) {
         uni.showModal({
           title: '提示',
           content: '尊享，标快和特快互斥，只能选择一种增值进行打印',
@@ -1376,11 +1414,11 @@ export default {
             } else if (res.cancel) {
             }
           }
-        });
+        })
         return false
       }
-      uni.showLoading();
-      const eface = this.efaceList[this.selectEface];
+      uni.showLoading()
+      const eface = this.efaceList[this.selectEface]
       // const appreciationList = this.efaceList[this.selectEface].segmentInfo.serviceInfos.filter(item => {
       // 	return item.isSelected;
       // });
@@ -1443,7 +1481,7 @@ export default {
             serviceName: item.serviceName,
             serviceType: item.serviceType,
             apperciationParmValue: this.daishouMoney,
-            apperciationParmType: null,
+            apperciationParmType: null
           })
         } else if (item.serviceType === 13 && this.daofuMoney) {
           appreciationList.push({
@@ -1477,17 +1515,22 @@ export default {
         expressNo: eface.expressCode || eface.expressNo || 'ZTO',
         appreciationParmInfos: JSON.stringify(appreciationList),
         tbSheetInfo: JSON.stringify(tbSheetInfo),
-        staffCode: (eface.type === 'xie') ? eface.staffCode || eface.shareSheetAccount : '',
-        offLineSheetId: (eface.type === 'pu') ? eface.companyId : eface.type === 'cainiao' ? eface.id : '',
-        eOrderType: (eface.type === 'pu') ? 1 : eface.type === 'cainiao' ? 2 : (eface.type === 'xie') ? 4 : '',
-        shareId: (eface.shareFlag) ? eface.type === "pu" ? eface.electronicId : eface.id : null,
+        staffCode: eface.type === 'xie' ? eface.staffCode || eface.shareSheetAccount : '',
+        offLineSheetId: eface.type === 'pu' ? eface.companyId : eface.type === 'cainiao' ? eface.id : '',
+        eOrderType: eface.type === 'pu' ? 1 : eface.type === 'cainiao' ? 2 : eface.type === 'xie' ? 4 : '',
+        shareId: eface.shareFlag ? (eface.type === 'pu' ? eface.electronicId : eface.id) : null,
         version: '4',
         shareSheetType: eface.shareFrom || '',
         takeSiteName: eface.siteName || '',
         takeSiteCode: eface.siteCode || '',
-        payType: (eface.expressNo === 'SF' || eface.expressNo === 'EMS' || eface.expressNo === 'ZJS') ? eface.selectType ? 3 : 1 : 3
-      };
-      const res = await getMailNo(param);
+        payType:
+          eface.expressNo === 'SF' || eface.expressNo === 'EMS' || eface.expressNo === 'ZJS'
+            ? eface.selectType
+              ? 3
+              : 1
+            : 3
+      }
+      const res = await getMailNo(param)
       uni.hideLoading()
       if (res.status) {
         this.efaceShow = false
@@ -1500,7 +1543,7 @@ export default {
               confirmText: '去实名',
               cancelColor: '#333333',
               confirmColor: '#0659EE',
-              success: function (res) {
+              success: function(res) {
                 if (res.confirm) {
                   app.globalData.putPreloadData(
                     'apply',
@@ -1512,34 +1555,33 @@ export default {
                       }),
                       getCustomerUserInfo()
                     ])
-                  );
-                  app.globalData.query = {};
+                  )
+                  app.globalData.query = {}
                   uni.navigateTo({
                     url: `/pagesPackage/applyAgreement/applyAgreement?staffCode=${item.expressCode}&from=realName`
-                  });
+                  })
                 } else if (res.cancel) {
                 }
               }
-            });
-            return;
+            })
+            return
           }
 
           uni.showModal({
             title: '提示',
             content: res.result.errorList[0].message,
             showCancel: false
-          });
+          })
         } else {
           uni.showModal({
             title: '提示',
             content: '获取面单成功',
             showCancel: false
-          });
+          })
           this.$emit('refresh', {
             detail: ''
-          });
+          })
         }
-
       } else {
         if (res.message.indexOf('未实名') > -1) {
           uni.showModal({
@@ -1549,7 +1591,7 @@ export default {
             confirmText: '去实名',
             cancelColor: '#333333',
             confirmColor: '#0659EE',
-            success: function (res) {
+            success: function(res) {
               if (res.confirm) {
                 app.globalData.putPreloadData(
                   'apply',
@@ -1561,23 +1603,23 @@ export default {
                     }),
                     getCustomerUserInfo()
                   ])
-                );
-                app.globalData.query = {};
+                )
+                app.globalData.query = {}
                 uni.navigateTo({
                   url: `/pagesPackage/applyAgreement/applyAgreement?staffCode=${item.expressCode}&from=realName`
-                });
+                })
               } else if (res.cancel) {
               }
             }
-          });
-          return;
+          })
+          return
         }
 
         uni.showModal({
           title: '提示',
           content: res.message,
           showCancel: false
-        });
+        })
       }
       // this.getEface = false;
     },
@@ -1588,43 +1630,53 @@ export default {
           title: '请选择电子面单',
           icon: 'none',
           mask: true
-        });
-        return;
+        })
+        return
       }
-      const serviceInfos = this.efaceList[this.selectEface] && this.efaceList[this.selectEface].segmentInfo ? this.efaceList[this.selectEface].segmentInfo.serviceInfos || [] : []
-      const selectedService = serviceInfos.filter(i => { return i.isSelected }).map(j => j.serviceType)
+      const serviceInfos =
+        this.efaceList[this.selectEface] && this.efaceList[this.selectEface].segmentInfo
+          ? this.efaceList[this.selectEface].segmentInfo.serviceInfos || []
+          : []
+      const selectedService = serviceInfos
+        .filter(i => {
+          return i.isSelected
+        })
+        .map(j => j.serviceType)
       // 如果是获取面单则无需校验，如果是底部打印则进行密钥签收校验
-      let choicePhoneList=uni.getStorageSync('choicePhoneList')
+      let choicePhoneList = uni.getStorageSync('choicePhoneList')
       // 底部打印
-      if(selectedService.includes(26)){
-        if(this.popType==='direct'){
+      if (selectedService.includes(26)) {
+        if (this.popType === 'direct') {
           //先进行密钥签收判断，再进行手机号校验
-          for(let i=0;i<choicePhoneList.length;i++){
-            if(!choicePhoneList[i]){
+          for (let i = 0; i < choicePhoneList.length; i++) {
+            if (!choicePhoneList[i]) {
               uni.showToast({
                 title: '密钥签收服务要求收件人手机号不能为空',
                 mask: true,
                 icon: 'none'
-              });
-              return;
+              })
+              return
             }
-
           }
-        }// 获取面单
-        else if(this.popType==='getExpress') {
-          let phoneNum=this.lists[this.selectIndex].recMobile
-          if(!phoneNum) {
+        } // 获取面单
+        else if (this.popType === 'getExpress') {
+          let phoneNum = this.lists[this.selectIndex].recMobile
+          if (!phoneNum) {
             uni.showToast({
               title: '密钥签收服务要求收件人手机号不能为空',
               mask: true,
               icon: 'none'
-            });
-            return;
+            })
+            return
           }
         }
       }
 
-      if ((selectedService.includes(10) && selectedService.includes(11)) || (selectedService.includes(0) && selectedService.includes(11)) || (selectedService.includes(10) && selectedService.includes(0))) {
+      if (
+        (selectedService.includes(10) && selectedService.includes(11)) ||
+        (selectedService.includes(0) && selectedService.includes(11)) ||
+        (selectedService.includes(10) && selectedService.includes(0))
+      ) {
         uni.showModal({
           title: '提示',
           content: '尊享，标快和特快互斥，只能选择一种增值进行打印',
@@ -1636,21 +1688,21 @@ export default {
             } else if (res.cancel) {
             }
           }
-        });
+        })
         return false
       }
-      this.efaceShow = false;
-      this.nowPrintShow = true;
+      this.efaceShow = false
+      this.nowPrintShow = true
     },
     clearIncrementPop() {
       if (this.type === 'daishou') {
-        this.daishouMoney = '';
+        this.daishouMoney = ''
       } else if (this.type === 'daofu') {
-        this.daofuMoney = '';
+        this.daofuMoney = ''
       } else if (this.type === 'baojia') {
-        this.baojiaMoney = '';
+        this.baojiaMoney = ''
       }
-      this.closeIncrementPop();
+      this.closeIncrementPop()
     },
     sureIncrementPop() {
       if (this.type === 'daishou') {
@@ -1659,69 +1711,73 @@ export default {
             title: '代收金额需为1~10000元',
             icon: 'none',
             mask: true
-          });
-          return;
+          })
+          return
         }
-        this.daishouMoney = this.money;
+        this.daishouMoney = this.money
       } else if (this.type === 'daofu') {
         if (parseFloat(this.money) < 1 || parseFloat(this.money) > 200) {
           uni.showToast({
             title: '到付金额需为1~200元',
             icon: 'none',
             mask: true
-          });
-          return;
+          })
+          return
         }
-        this.daofuMoney = this.money;
+        this.daofuMoney = this.money
       } else if (this.type === 'baojia') {
         if (parseFloat(this.money) < 1 || parseFloat(this.money) > 30000) {
           uni.showToast({
             title: '保价金额需为1~30000元',
             icon: 'none',
             mask: true
-          });
-          return;
+          })
+          return
         }
-        this.baojiaMoney = this.money;
+        this.baojiaMoney = this.money
       }
-      this.closeIncrementPop();
+      this.closeIncrementPop()
       // console.log('baojiaMoney:', this.baojiaMoney)
       // console.log('daofuMoney:', this.daofuMoney)
       // console.log('daishouMoney:', this.daishouMoney)
     },
     showPop(type, item) {
-      this.type = type;
-      if (!item.power || ((type === 'daishou' || type === 'baojia') && this.daofuMoney) || (type === 'daofu' && (this.daishouMoney || this.baojiaMoney))) {
-        return;
+      this.type = type
+      if (
+        !item.power ||
+        ((type === 'daishou' || type === 'baojia') && this.daofuMoney) ||
+        (type === 'daofu' && (this.daishouMoney || this.baojiaMoney))
+      ) {
+        return
       }
-      this.incrementVisible = true;
+      this.incrementVisible = true
       if (type === 'daishou') {
-        this.money = this.daishouMoney;
-        this.incrementPlaceholder = '请输入1-10000（仅保留2位小数）';
+        this.money = this.daishouMoney
+        this.incrementPlaceholder = '请输入1-10000（仅保留2位小数）'
       } else if (type === 'daofu') {
-        this.money = this.daofuMoney;
-        this.incrementPlaceholder = '请输入1-200（仅保留2位小数）';
+        this.money = this.daofuMoney
+        this.incrementPlaceholder = '请输入1-200（仅保留2位小数）'
       } else if (type === 'baojia') {
-        this.money = this.baojiaMoney;
-        this.incrementPlaceholder = '请输入1-30000之间的整数';
+        this.money = this.baojiaMoney
+        this.incrementPlaceholder = '请输入1-30000之间的整数'
       }
     },
     closeIncrementPop() {
-      this.money = '';
-      this.incrementVisible = false;
+      this.money = ''
+      this.incrementVisible = false
     },
     getIncrement(item) {
       if (item.increType === 1 || item.increType === 3 || item.increType === 6) {
-        return this.incrementList[item.increType] + '¥' + item.money;
+        return this.incrementList[item.increType] + '¥' + item.money
       } else {
-        return this.incrementList[item.increType];
+        return this.incrementList[item.increType]
       }
     },
     getIncrement2(item) {
       if (item.increType === 12 || item.increType === 13 || item.increType === 14) {
-        return this.incrementList2[item.increType] + '¥' + item.increValue;
+        return this.incrementList2[item.increType] + '¥' + item.increValue
       } else {
-        return this.incrementList2[item.increType];
+        return this.incrementList2[item.increType]
       }
     },
     radioCourierChange(index) {
@@ -1729,9 +1785,9 @@ export default {
       this.daofuMoney = ''
       this.baojiaMoney = ''
       if (this.selectCourier === index) {
-        this.selectCourier = null;
+        this.selectCourier = null
       } else {
-        this.selectCourier = index;
+        this.selectCourier = index
       }
     },
     radioChange(index) {
@@ -1739,9 +1795,9 @@ export default {
       this.daofuMoney = ''
       this.baojiaMoney = ''
       if (this.selectEface === index) {
-        this.selectEface = null;
+        this.selectEface = null
       } else {
-        this.selectEface = index;
+        this.selectEface = index
       }
       this.privateList = [
         {
@@ -1764,24 +1820,32 @@ export default {
           value: 4,
           checked: false
         }
-      ];
+      ]
     },
     incrementPrivatyChange(e, item, index) {
       this.$nextTick(() => {
-        this.$set(item, 'checked', e.detail.value);
-        this.privateList[index] = item;
+        this.$set(item, 'checked', e.detail.value)
+        this.privateList[index] = item
         // console.log(this.privateList);
-      });
+      })
     },
     incrementCourierChange(e, item, index) {
       this.$nextTick(() => {
-        this.$set(item, 'isSelected', e.detail.value);
+        this.$set(item, 'isSelected', e.detail.value)
         let objs = this.courierList[this.selectCourier]
         objs = objs ? objs : {}
-        objs.segmentInfo.serviceInfos[index] = item;
-        const selectedService = objs.segmentInfo.serviceInfos.filter(i => { return i.isSelected }).map(j => j.serviceType)
+        objs.segmentInfo.serviceInfos[index] = item
+        const selectedService = objs.segmentInfo.serviceInfos
+          .filter(i => {
+            return i.isSelected
+          })
+          .map(j => j.serviceType)
         // console.log(selectedService)
-        if ((selectedService.includes(10) && selectedService.includes(11)) || (selectedService.includes(0) && selectedService.includes(11)) || (selectedService.includes(10) && selectedService.includes(0))) {
+        if (
+          (selectedService.includes(10) && selectedService.includes(11)) ||
+          (selectedService.includes(0) && selectedService.includes(11)) ||
+          (selectedService.includes(10) && selectedService.includes(0))
+        ) {
           uni.showModal({
             title: '提示',
             content: '尊享，标快和特快互斥，只能选择一种增值进行打印',
@@ -1793,9 +1857,9 @@ export default {
               } else if (res.cancel) {
               }
             }
-          });
+          })
         }
-      });
+      })
     },
     selectTypeChange(e, item, index) {
       this.$nextTick(() => {
@@ -1806,13 +1870,21 @@ export default {
     },
     incrementChange(e, item, index) {
       this.$nextTick(() => {
-        this.$set(item, 'isSelected', e.detail.value);
+        this.$set(item, 'isSelected', e.detail.value)
         let objs = this.efaceList[this.selectEface]
         objs = objs ? objs : {}
-        objs.segmentInfo.serviceInfos[index] = item;
-        const selectedService = objs.segmentInfo.serviceInfos.filter(i => { return i.isSelected }).map(j => j.serviceType)
+        objs.segmentInfo.serviceInfos[index] = item
+        const selectedService = objs.segmentInfo.serviceInfos
+          .filter(i => {
+            return i.isSelected
+          })
+          .map(j => j.serviceType)
         // console.log(selectedService)
-        if ((selectedService.includes(10) && selectedService.includes(11)) || (selectedService.includes(0) && selectedService.includes(11)) || (selectedService.includes(10) && selectedService.includes(0))) {
+        if (
+          (selectedService.includes(10) && selectedService.includes(11)) ||
+          (selectedService.includes(0) && selectedService.includes(11)) ||
+          (selectedService.includes(10) && selectedService.includes(0))
+        ) {
           uni.showModal({
             title: '提示',
             content: '尊享，标快和特快互斥，只能选择一种增值进行打印',
@@ -1824,35 +1896,35 @@ export default {
               } else if (res.cancel) {
               }
             }
-          });
+          })
         }
-      });
+      })
     },
     handleSupplierShow() {
-      this.closePrintConfig();
+      this.closePrintConfig()
       this.setData({
         supplierVisible: !this.supplierVisible
-      });
+      })
     },
     goTemplate() {
       // 进入模板管理页面
       uni.navigateTo({
         url: '/pagesPackage/sheetTemplate/sheetTemplate?from=print'
-      });
+      })
     },
     closeEfaceShow() {
-      this.efaceShow = false;
-      this.getEface = false;
+      this.efaceShow = false
+      this.getEface = false
     },
     goPreview() {
-      this.efaceShow = true;
-      this.nowPrintShow = false;
+      this.efaceShow = true
+      this.nowPrintShow = false
     },
 
     /**
      * 查询协议列表
      */
-    getEfaceList: async function () {
+    getEfaceList: async function() {
       // const shareAccount = await queryShareAccount({
       //     shareSheetUseDto: JSON.stringify({
       // 		useUserId: app.globalData.store.getters.userId
@@ -1865,7 +1937,7 @@ export default {
       const res = await getUserElectrialInfoMini({
         callChannel: 'miniApp'
       })
-      uni.hideLoading();
+      uni.hideLoading()
       if (res.status) {
         // const shareFace =  shareFaceList.filter(item => { return item.sheetType === 1}).map(i => {
         // 	return {...i, type: 'puShare'}
@@ -1874,14 +1946,14 @@ export default {
         // 	return {...i, type: 'xieShare'}
         // })
         const offlineSheetInfoList = res.result.offlineSheetInfoList.map(item => {
-          return { ...item, type: 'pu' };
-        });
+          return { ...item, type: 'pu' }
+        })
         const customerProtocolInfos = res.result.customerProtocolInfos.map(item => {
-          return { ...item, type: 'xie' };
-        });
+          return { ...item, type: 'xie' }
+        })
         const taoBaoSheetInfoResponse = res.result.taoBaoSheetInfoResponse.taoBaoSheetInfo4PrintVOS.map(item => {
-          return { ...item, type: 'cainiao' };
-        });
+          return { ...item, type: 'cainiao' }
+        })
         const eface = [...offlineSheetInfoList, ...customerProtocolInfos, ...taoBaoSheetInfoResponse]
         if (eface.length > 0) {
           this.canShowFaceBtn = true
@@ -1899,34 +1971,34 @@ export default {
         content: '订单已被锁，在电脑端解锁后方可操作',
         showCancel: false,
         confirmColor: '#0659EE'
-      });
+      })
     },
 
     // 订单来源
-    formatOrder: function (e) {
-      let orderFrom = '';
+    formatOrder: function(e) {
+      let orderFrom = ''
 
       if (!e) {
-        return '';
+        return ''
       }
 
       this.orderFromOptions.forEach(item => {
         if (item.value === e) {
-          orderFrom = item.label + '订单';
+          orderFrom = item.label + '订单'
         }
-      });
-      return orderFrom;
+      })
+      return orderFrom
     },
 
     // 判断登录授权
-    handleUserAuth: function () {
+    handleUserAuth: function() {
       if (!app.globalData.store.getters.userInfo || !app.globalData.store.getters.mobile) {
         wxGetUserInfo().then(res => {
           if (!res) {
             this.setData({
               authVisible: true
-            });
-            return false;
+            })
+            return false
           } else {
             if (!app.globalData.store.getters.mobile) {
               wxLogin()
@@ -1940,127 +2012,127 @@ export default {
                       confirmText: '立即登录',
                       cancelColor: '#333333',
                       confirmColor: '#0659EE',
-                      success: function (res) {
-                        uni.hideLoading();
+                      success: function(res) {
+                        uni.hideLoading()
 
                         if (res.confirm) {
                           uni.navigateTo({
                             url: '/pages/authorization/authorization'
-                          });
+                          })
                         } else if (res.cancel) {
                           //
                         }
                       }
-                    });
-                    return false;
+                    })
+                    return false
                   } else {
                     this.setData({
                       isLogin: true
-                    });
-                    return true;
+                    })
+                    return true
                   }
-                });
+                })
             } else {
-              return true;
+              return true
             }
           }
-        });
-        return false;
+        })
+        return false
       }
 
-      return true;
+      return true
     },
 
-    getUserInfo: function (e) {
+    getUserInfo: function(e) {
       if (e.detail.errMsg == 'getUserInfo:fail auth deny') {
-        uni.hideLoading();
-        this.closeAuthPopup();
+        uni.hideLoading()
+        this.closeAuthPopup()
         // console.log('用户拒绝授权');
-        return;
+        return
       }
 
       login().then(() => {
         wxGetUserInfo().then(() => {
-          this.$emit('refreshLogin');
-        });
-        this.closeAuthPopup();
-      });
+          this.$emit('refreshLogin')
+        })
+        this.closeAuthPopup()
+      })
     },
 
     // 关闭供货商弹窗
-    closeSupplierPopup: function () {
+    closeSupplierPopup: function() {
       this.setData({
         supplierVisible: false
-      });
+      })
     },
 
     // 关闭授权弹窗
-    closeAuthPopup: function () {
+    closeAuthPopup: function() {
       this.setData({
         authVisible: false
-      });
+      })
     },
 
     // 关闭偏好指引
-    closeHobbyGuide: function () {
+    closeHobbyGuide: function() {
       this.setData({
         hobbyMaskShow: true
-      });
+      })
       uni.setStorage({
         key: 'hobby',
         data: true
-      });
+      })
     },
 
     // 打开快递员选择
-    openCourier: function () {
+    openCourier: function() {
       this.setData({
         courierVisible: true
-      });
+      })
     },
 
     // 关闭快递员选择
-    closeCourier: function () {
-      this.daishouMoney = '';
-      this.daofuMoney = '';
-      this.baojiaMoney = '';
+    closeCourier: function() {
+      this.daishouMoney = ''
+      this.daofuMoney = ''
+      this.baojiaMoney = ''
       this.setData({
         courierVisible: false
-      });
+      })
     },
 
     //MEIYU
     // 确认提交给供货商
-    submitSupplierConfig: async function () {
+    submitSupplierConfig: async function() {
       if (!this.supplierItem) {
         uni.showToast({
           title: '请选择供货商',
           icon: 'none',
           mask: true
-        });
-        return;
+        })
+        return
       }
 
-      this.closeSupplierPopup();
-      let checkedOrder = [];
-      let successCount = 0;
-      let failCount = 0;
-      let agentOrderCount = 0;
-      let courierOrderCount = 0;
-      let that = this;
+      this.closeSupplierPopup()
+      let checkedOrder = []
+      let successCount = 0
+      let failCount = 0
+      let agentOrderCount = 0
+      let courierOrderCount = 0
+      let that = this
       this.checked.map((item, index) => {
         if (item) {
           if (this.lists[index].agentStatus === 1 || this.lists[index].agentStatus === 3) {
-            agentOrderCount++;
+            agentOrderCount++
           } else {
-            checkedOrder.push(this.lists[index]);
+            checkedOrder.push(this.lists[index])
           }
 
           if (this.lists[index].platStatus === '0') {
-            courierOrderCount++;
+            courierOrderCount++
           }
         }
-      });
+      })
       // console.log(checkedOrder);
 
       if (courierOrderCount > 0) {
@@ -2071,8 +2143,8 @@ export default {
           showCancel: false,
           cancelColor: '#333333',
           confirmColor: '#0659EE'
-        });
-        return;
+        })
+        return
       }
 
       if (this.printAll === agentOrderCount) {
@@ -2083,8 +2155,8 @@ export default {
           showCancel: false,
           cancelColor: '#333333',
           confirmColor: '#0659EE'
-        });
-        return;
+        })
+        return
       }
 
       const bb = checkedOrder.map(async (item, index) => {
@@ -2097,67 +2169,68 @@ export default {
           }).then(res => {
             if (res.status) {
               // console.log(res);
-              successCount += 1;
+              successCount += 1
             } else {
-              failCount += 1;
+              failCount += 1
             }
-          });
+          })
         }
-      });
-      await Promise.all(bb);
-      this.closeSupplierPopup();
-      this.dataInitialization();
-      this.selectNoPrintOrderList(); //提交成功落地页
+      })
+      await Promise.all(bb)
+      this.closeSupplierPopup()
+      this.dataInitialization()
+      this.selectNoPrintOrderList() //提交成功落地页
 
-      const url = `/my/submitResult/index?navigationTitle=提交给供货商&title=订单已提交到供货商&successNum=${successCount}&failNum=${failCount + agentOrderCount}`;
+      const url = `/my/submitResult/index?navigationTitle=提交给供货商&title=订单已提交到供货商&successNum=${successCount}&failNum=${failCount +
+        agentOrderCount}`
       uni.navigateTo({
         url: agentOrderCount > 0 ? url + '&errorMessage=已提交给供货商的订单不可再次提交给供货商' : url
-      });
+      })
     },
 
     // 提交给供货商
-    handleSupplierPrintOrder: function () {
+    handleSupplierPrintOrder: function() {
       this.setData({
         supplierVisible: true
-      });
+      })
     },
 
     // 选择供货商
-    selectSupplier: function () {
+    selectSupplier: function() {
       uni.navigateTo({
         url: `/pagesPackage/agentModel/mySupplier/mySupplier`
-      });
+      })
     },
 
     // 提交给快递员打印
-    submitCourierPrint: function (e) {
-      const index = parseInt(e.currentTarget.dataset.ind);
+    submitCourierPrint: function(e) {
+      const index = parseInt(e.currentTarget.dataset.ind)
       const plate = []
       if (index || index === 0) {
         if (this.lists[index].plateFormID !== '线下订单') {
-          this.isPlateForm = true;
+          this.isPlateForm = true
         } else {
-          this.isPlateForm = false;
+          this.isPlateForm = false
         }
         this.setData({
           isDirectSubmitCourier: true,
           courierIndex: index
-        });
+        })
       } else {
         this.checked.map((item, index) => {
           if (item) {
-            plate.push(this.lists[index].plateFormID);
+            plate.push(this.lists[index].plateFormID)
           }
-        });
+        })
         const plateList = Array.from(new Set(plate))
         if (plateList.length === 1) {
           if (plateList[0] !== '线下订单') {
-            this.isPlateForm = true;
+            this.isPlateForm = true
           } else {
-            this.isPlateForm = false;
+            this.isPlateForm = false
           }
         } else {
-          this.isPlateForm = false;
+          this.isPlateForm = false
         }
         // if (this.lists[index].plateFormID !== '线下订单') {
         // 	this.isPlateForm = true;
@@ -2165,10 +2238,10 @@ export default {
         // 	this.isPlateForm = false;
         // }
       }
-      var that = this;
-      this.protocolDetailsByUserValid().then(function (res) {
+      var that = this
+      this.protocolDetailsByUserValid().then(function(res) {
         if (res) {
-          that.openCourier();
+          that.openCourier()
           // if (that.courierlist.length === 1) {
           // 	that.onSelectedCourierlist({
           // 		currentTarget: {
@@ -2181,11 +2254,9 @@ export default {
           // 	that.openCourier();
           // }
         }
-      });
+      })
     },
     async singlePrint(item, index) {
-
-
       // let choiceIndex=[]
       // if(this.checked && this.checked.length > 0){
       //   this.checked.map((item,index)=>{
@@ -2223,7 +2294,7 @@ export default {
             title: addressRes.message,
             icon: 'none',
             mask: true
-          });
+          })
           return
         }
         if (addressRes.list.length === 0) {
@@ -2238,13 +2309,12 @@ export default {
               if (res.confirm) {
                 uni.navigateTo({
                   url: `/pagesPackage/sendAddressBook/sendAddressBook`
-                });
+                })
               } else if (res.cancel) {
-
               }
             }
-          });
-          return false;
+          })
+          return false
         } else if (addressRes.list.length > 1) {
           if (!addressRes.list[0].isdefault) {
             uni.showModal({
@@ -2258,13 +2328,12 @@ export default {
                 if (res.confirm) {
                   uni.navigateTo({
                     url: `/pagesPackage/sendAddressBook/sendAddressBook`
-                  });
+                  })
                 } else if (res.cancel) {
-
                 }
               }
-            });
-            return false;
+            })
+            return false
           }
         }
       }
@@ -2273,44 +2342,43 @@ export default {
       } else {
         this.printOrder(true, index)
       }
-
     },
     // item直接打印
-    handlePrintOrder: async function (e) {
-		this.getEface = false
-      let plate = [];
-      let express = [];
+    handlePrintOrder: async function(e) {
+      this.getEface = false
+      let plate = []
+      let express = []
       const ids = []
-      let agentOrder = []; // 直接打印
+      let agentOrder = [] // 直接打印
       let courierOrder = []
       let plateFormId = ''
-	  let platformIdList = []
+      let platformIdList = []
       if (this.printAll > 10) {
         uni.showModal({
           title: '提示',
           content: '一次最多可批量打印10单',
           cancelColor: '#333333',
           confirmColor: '#0659EE'
-        });
-        return;
+        })
+        return
       }
 
       // 到付订单数组
       this.checked.map((item, index) => {
         if (item) {
           plateFormId = this.lists[index].plateFormId
-		  platformIdList.push(this.lists[index].plateFormId)
+          platformIdList.push(this.lists[index].plateFormId)
           ids.push(this.lists[index].id)
-          express.push(this.lists[index].expressNo);
-          plate.push(this.lists[index].plateFormID);
+          express.push(this.lists[index].expressNo)
+          plate.push(this.lists[index].plateFormID)
           if (this.lists[index].agentStatus === 1 || this.lists[index].agentStatus === 3) {
-            agentOrder.push(this.lists[index]);
+            agentOrder.push(this.lists[index])
           }
           if (this.lists[index].platStatus === '0') {
             courierOrder.push(this.lists[index])
           }
         }
-      });
+      })
       if (courierOrder.length > 0) {
         uni.showModal({
           title: '提示',
@@ -2318,8 +2386,8 @@ export default {
           showCancel: false,
           cancelColor: '#333333',
           confirmColor: '#0659EE'
-        });
-        return;
+        })
+        return
       }
       if (agentOrder.length > 0) {
         uni.showModal({
@@ -2328,8 +2396,8 @@ export default {
           showCancel: false,
           cancelColor: '#333333',
           confirmColor: '#0659EE'
-        });
-        return;
+        })
+        return
       }
       // express = Array.from(new Set(express));
       // plate = Array.from(new Set(plate));
@@ -2360,7 +2428,6 @@ export default {
           orderList: JSON.stringify(ids)
         })
         if (resCheck.status) {
-
         } else {
           uni.hideLoading()
           uni.showModal({
@@ -2369,8 +2436,8 @@ export default {
             showCancel: false,
             cancelColor: '#333333',
             confirmColor: '#0659EE'
-          });
-          return;
+          })
+          return
         }
       }
 
@@ -2399,12 +2466,12 @@ export default {
         } else {
           params.platformId = plateFormId
         }
-		console.log('platformIdList', platformIdList)
-		params.platformIdList = JSON.stringify(platformIdList)
+        console.log('platformIdList', platformIdList)
+        params.platformIdList = JSON.stringify(platformIdList)
         const res = await getUserElectrialInfoMini({
           callChannel: 'miniApp',
           ...params
-        });
+        })
         // const res = await getUserElectrialInfoMini({
         // 	eorderType: resCheck.result ? resCheck.result.eorderType ? resCheck.result.eorderType : '' : '',
         // 	expressNo: resCheck.result ? resCheck.result.expressNo ? resCheck.result.expressNo : '' : ''
@@ -2418,15 +2485,15 @@ export default {
           // 	return {...i, type: 'xieShare'}
           // })
           const offlineSheetInfoList = res.result.offlineSheetInfoList.map(item => {
-            return { ...item, type: 'pu' };
-          });
+            return { ...item, type: 'pu' }
+          })
           const customerProtocolInfos = res.result.customerProtocolInfos.map(item => {
-            return { ...item, type: 'xie' };
-          });
+            return { ...item, type: 'xie' }
+          })
           const taoBaoSheetInfoResponse = res.result.taoBaoSheetInfoResponse.taoBaoSheetInfo4PrintVOS.map(item => {
-            return { ...item, type: 'cainiao' };
-          });
-          const efaceList = [...offlineSheetInfoList, ...customerProtocolInfos, ...taoBaoSheetInfoResponse];
+            return { ...item, type: 'cainiao' }
+          })
+          const efaceList = [...offlineSheetInfoList, ...customerProtocolInfos, ...taoBaoSheetInfoResponse]
           if (efaceList.length === 0) {
             uni.showModal({
               title: '提示',
@@ -2440,34 +2507,34 @@ export default {
                 if (res.confirm) {
                   uni.navigateTo({
                     url: `/pagesPackage/center/page/eFaceAccount/eFaceAccount`
-                  });
+                  })
                 } else if (res.cancel) {
                   uni.navigateTo({
                     url: `/pagesPackage/staffList/staffList`
-                  });
+                  })
                 }
               }
-            });
-            return false;
+            })
+            return false
           }
-          this.efaceList = efaceList;
+          this.efaceList = efaceList
           if (plate.length === 1) {
             if (plate[0] === '线下订单') {
-              this.isPlateForm = false;
+              this.isPlateForm = false
             } else {
-              this.isPlateForm = true;
+              this.isPlateForm = true
             }
           } else if (plate.length > 1) {
-            this.isPlateForm = false;
+            this.isPlateForm = false
           }
           this.efaceShow = true
-          this.popType='direct'
+          this.popType = 'direct'
         } else {
           uni.showToast({
             title: res.message,
             icon: 'none',
             mask: true
-          });
+          })
         }
       } catch (e) {
         uni.hideLoading()
@@ -2487,29 +2554,29 @@ export default {
     },
 
     // 打开偏好设置弹窗（打印设置事件）
-    openHobby: function () {
+    openHobby: function() {
       this.setData({
         hobbyVisible: true,
         hobbyMaskShow: true
-      });
+      })
     },
 
     /**
      * 关闭偏好设置弹框
      */
-    closeHobby: function () {
+    closeHobby: function() {
       this.setData({
         hobbyVisible: false
-      });
+      })
     },
 
     // 直接打印
-    directPrint: function () {
-      var that = this;
+    directPrint: function() {
+      var that = this
       that.setData({
         showSubmitCourier: '0'
-      });
-      that.closeHobby();
+      })
+      that.closeHobby()
       // let params = {
       // 	mode: '0',
       // 	preferenceValue: '0'
@@ -2525,12 +2592,12 @@ export default {
     },
 
     // 偏好设置提交给供货商
-    submitSupplierHobbySet: function () {
-      var that = this;
+    submitSupplierHobbySet: function() {
+      var that = this
       that.setData({
         showSubmitCourier: '3'
-      });
-      that.closeHobby();
+      })
+      that.closeHobby()
       // let params = {
       // 	mode: '0',
       // 	preferenceValue: '3'
@@ -2546,7 +2613,7 @@ export default {
     },
 
     // 批量提交给快递员
-    onBatSubmit: async function (arr, agentOrderCount) {
+    onBatSubmit: async function(arr, agentOrderCount) {
       if (arr.length > 20) {
         uni.showModal({
           title: '提示',
@@ -2554,7 +2621,7 @@ export default {
           showCancel: false,
           cancelColor: '#333333',
           confirmColor: '#0659EE'
-        });
+        })
       }
       uni.showLoading()
       const res = await zztOrderNumberBat({
@@ -2562,25 +2629,25 @@ export default {
           orderNumbersVO: arr
         }),
         version: '3'
-      });
+      })
       uni.hideLoading()
       if (res.status) {
-        let errMessage = '订单提交成功' + res.result.successCount + '条，失败' + res.result.failCount + '条';
+        let errMessage = '订单提交成功' + res.result.successCount + '条，失败' + res.result.failCount + '条'
         let params = {
           title: '提示',
           showCancel: false,
           cancelColor: '#333333',
           confirmColor: '#0659EE'
-        };
+        }
 
         if (Number(res.result.failCount) > 0) {
           if (res.result.failList[0].message.indexOf('面单余额已用完') === -1) {
-            errMessage += '\n原因:' + res.result.failList[0].message;
+            errMessage += '\n原因:' + res.result.failList[0].message
           } else {
-            errMessage = res.result.failList[0].message;
-            params.cancelText = '拨打电话';
-            params.cancelColor = '#333333';
-            params.showCancel = true;
+            errMessage = res.result.failList[0].message
+            params.cancelText = '拨打电话'
+            params.cancelColor = '#333333'
+            params.showCancel = true
 
             params.success = modalRes => {
               if (modalRes.confirm) {
@@ -2588,30 +2655,30 @@ export default {
               } else if (modalRes.cancel) {
                 uni.makePhoneCall({
                   phoneNumber: res.result.failList[0].staffMobile
-                });
+                })
               }
-            };
+            }
           }
 
-          params.content = errMessage;
-          uni.showModal(params);
+          params.content = errMessage
+          uni.showModal(params)
         } else {
           //提交成功落地页
-          const url = `/my/submitResult/index?navigationTitle=提交结果&title=订单已提交到快递员&successNum=${res.result.successCount}&failNum=${parseInt(
-            res.result.failCount
-          ) + agentOrderCount}`;
+          const url = `/my/submitResult/index?navigationTitle=提交结果&title=订单已提交到快递员&successNum=${
+            res.result.successCount
+          }&failNum=${parseInt(res.result.failCount) + agentOrderCount}`
           uni.navigateTo({
             url: agentOrderCount > 0 ? url + '&errorMessage=已提交给供货商的订单不可提再交给快递员' : url
-          });
+          })
         }
 
         this.setData({
           isDirectSubmitCourier: false,
           courierIndex: null
-        }); // 刷新页面
+        }) // 刷新页面
         // this.triggerEvent('refresh', '')
 
-        this.onPullDownRefreshEvent();
+        this.onPullDownRefreshEvent()
       } else {
         if (res.message.indexOf('未实名') > -1) {
           uni.showModal({
@@ -2622,7 +2689,7 @@ export default {
             confirmText: '去实名',
             cancelColor: '#333333',
             confirmColor: '#0659EE',
-            success: function (res) {
+            success: function(res) {
               if (res.confirm) {
                 app.globalData.putPreloadData(
                   'apply',
@@ -2634,16 +2701,16 @@ export default {
                     }),
                     getCustomerUserInfo()
                   ])
-                );
-                app.globalData.query = {};
+                )
+                app.globalData.query = {}
                 uni.navigateTo({
                   url: `/pagesPackage/applyAgreement/applyAgreement?staffCode=${arr[0].empCode}&from=realName`
-                });
+                })
               } else if (res.cancel) {
               }
             }
-          });
-          return;
+          })
+          return
         }
 
         uni.showModal({
@@ -2652,23 +2719,25 @@ export default {
           showCancel: false,
           cancelColor: '#333333',
           confirmColor: '#0659EE'
-        });
+        })
       }
     },
 
     // 选择快递员
-    isSelectSubmitCourier: function (e) {
+    isSelectSubmitCourier: function(e) {
       this.courierVisible = false
       try {
-        const arr = [];
-        var agentOrderCount = 0; // 已提交给供货商的订单数量
+        const arr = []
+        var agentOrderCount = 0 // 已提交给供货商的订单数量
 
-        const courierConfig = this.courierList[this.selectCourier];
+        const courierConfig = this.courierList[this.selectCourier]
         // const appreciationList = this.courierList[this.selectCourier].segmentInfo.serviceInfos.filter(item => {
         // 	return item.isSelected;
         // });
         const appreciationList = []
-        const serviceInfos = this.courierList[this.selectCourier].segmentInfo ? this.courierList[this.selectCourier].segmentInfo.serviceInfos || [] : []
+        const serviceInfos = this.courierList[this.selectCourier].segmentInfo
+          ? this.courierList[this.selectCourier].segmentInfo.serviceInfos || []
+          : []
         serviceInfos.forEach(item => {
           if (item.serviceType === 12 && this.daishouMoney) {
             appreciationList.push({
@@ -2676,7 +2745,7 @@ export default {
               serviceName: item.serviceName,
               serviceType: item.serviceType,
               apperciationParmValue: this.daishouMoney,
-              apperciationParmType: null,
+              apperciationParmType: null
             })
           } else if (item.serviceType === 13 && this.daofuMoney) {
             appreciationList.push({
@@ -2684,7 +2753,7 @@ export default {
               serviceName: item.serviceName,
               serviceType: item.serviceType,
               apperciationParmValue: this.daofuMoney,
-              apperciationParmType: null,
+              apperciationParmType: null
             })
           } else if (item.serviceType === 14 && this.baojiaMoney) {
             appreciationList.push({
@@ -2692,7 +2761,7 @@ export default {
               serviceName: item.serviceName,
               serviceType: item.serviceType,
               apperciationParmValue: this.baojiaMoney,
-              apperciationParmType: null,
+              apperciationParmType: null
             })
           } else if (item.isSelected) {
             appreciationList.push({
@@ -2700,7 +2769,7 @@ export default {
               serviceName: item.serviceName,
               serviceType: item.serviceType,
               apperciationParmValue: null,
-              apperciationParmType: null,
+              apperciationParmType: null
             })
           }
         })
@@ -2712,17 +2781,17 @@ export default {
             staffName: courierConfig.staffName,
             appreciationParmInfos: appreciationList,
             status: '0'
-          });
+          })
         } else {
-          let plate = [];
-          let express = [];
+          let plate = []
+          let express = []
           this.checked.map((item, index) => {
             if (item) {
               if (this.lists[index].agentStatus === 1 || this.lists[index].agentStatus === 3) {
-                agentOrderCount++;
+                agentOrderCount++
               } else if (this.lists[index].platStatus !== '0' && this.lists[index].platStatus !== '1') {
-                express.push(this.lists[index].expressNo);
-                plate.push(this.lists[index].plateFormID);
+                express.push(this.lists[index].expressNo)
+                plate.push(this.lists[index].plateFormID)
                 arr.push({
                   orderNumber: this.lists[index].tid,
                   payType: courierConfig.payType ? courierConfig.payType.toString() : '3',
@@ -2730,12 +2799,12 @@ export default {
                   staffName: courierConfig.staffName,
                   appreciationParmInfos: appreciationList,
                   status: '0'
-                });
+                })
               }
             }
-          });
-          express = Array.from(new Set(express));
-          plate = Array.from(new Set(plate));
+          })
+          express = Array.from(new Set(express))
+          plate = Array.from(new Set(plate))
           if (express.length > 1) {
             uni.showModal({
               title: '提示',
@@ -2743,8 +2812,8 @@ export default {
               showCancel: false,
               cancelColor: '#333333',
               confirmColor: '#0659EE'
-            });
-            return;
+            })
+            return
           }
           // if (plate.lenth === 1) {
           // 	if (plate[0] === '线下订单') {
@@ -2758,7 +2827,7 @@ export default {
         }
 
         if (this.printAll === arr.length || this.isDirectSubmitCourier) {
-          this.onBatSubmit(arr, agentOrderCount);
+          this.onBatSubmit(arr, agentOrderCount)
         } else {
           if (this.printAll === agentOrderCount) {
             uni.showModal({
@@ -2767,23 +2836,24 @@ export default {
               showCancel: false,
               cancelColor: '#333333',
               confirmColor: '#0659EE'
-            });
-            return;
+            })
+            return
           }
 
           uni.showModal({
             title: '提示',
-            content: arr.length == 0 ? '选择的订单已经提交给业务员' : '部分订单已提交给快递员，仅将未操作的订单提交给快递员',
+            content:
+              arr.length == 0 ? '选择的订单已经提交给业务员' : '部分订单已提交给快递员，仅将未操作的订单提交给快递员',
             cancelColor: '#333333',
             confirmColor: '#0659EE',
             success: async resp => {
               if (resp.confirm && arr.length != 0) {
-                this.onBatSubmit(arr, agentOrderCount);
+                this.onBatSubmit(arr, agentOrderCount)
               } else if (resp.cancel) {
                 // console.log('用户点击取消')
               }
             }
-          });
+          })
         }
       } catch (e) {
         // console.warn('提交给快递员', e);
@@ -2791,12 +2861,12 @@ export default {
     },
 
     // 协议快递员的状态判断
-    protocolDetailsByUserValid: async function () {
-      var that = this;
+    protocolDetailsByUserValid: async function() {
+      var that = this
       this.courierList = []
       const res = await getUserElectrialInfoMini({
         callChannel: 'miniApp'
-      });
+      })
 
       if (res.status) {
         if (res.result.customerProtocolInfos.length === 0) {
@@ -2809,18 +2879,18 @@ export default {
 
             success(res) {
               if (res.confirm) {
-                that.closeHobby();
+                that.closeHobby()
                 uni.navigateTo({
                   url: `/pages/index/page/h5view/h5view?url=${encodeURIComponent(helpUrl)}`
-                });
+                })
               } else if (res.cancel) {
-                that.closeHobby();
+                that.closeHobby()
               }
             }
-          });
-          return false;
+          })
+          return false
         }
-		if (res.result.customerProtocolInfos.length === 1 && res.result.customerProtocolInfos[0].shareFlag) {
+        if (res.result.customerProtocolInfos.length === 1 && res.result.customerProtocolInfos[0].shareFlag) {
           uni.showModal({
             title: '提示',
             content: '你还没有与快递员建立协议关系，无法进行【提交给快递员】设置。如何与快递员建立协议关系？',
@@ -2830,16 +2900,16 @@ export default {
 
             success(res) {
               if (res.confirm) {
-                that.closeHobby();
+                that.closeHobby()
                 uni.navigateTo({
                   url: `/pages/index/page/h5view/h5view?url=${encodeURIComponent(helpUrl)}`
-                });
+                })
               } else if (res.cancel) {
-                that.closeHobby();
+                that.closeHobby()
               }
             }
-          });
-          return false;
+          })
+          return false
         }
         if (res.result.customerProtocolInfos.length >= 1) {
           if (res.result.customerProtocolInfos[0].status === 0) {
@@ -2852,36 +2922,40 @@ export default {
 
               success(res) {
                 if (res.confirm) {
-                  that.closeHobby();
+                  that.closeHobby()
                   uni.navigateTo({
                     url: '/pagesPackage/staffList/staffList'
-                  });
+                  })
                 } else if (res.cancel) {
-                  that.closeHobby();
+                  that.closeHobby()
                 }
               }
-            });
-            return false;
-          } else if (res.result.customerProtocolInfos[0].status === 2 || res.result.customerProtocolInfos[0].status === 3) {
+            })
+            return false
+          } else if (
+            res.result.customerProtocolInfos[0].status === 2 ||
+            res.result.customerProtocolInfos[0].status === 3
+          ) {
             uni.showModal({
               title: '提示',
-              content: '你发起与快递员协议申请审核未通过/已终止合作，无法进行【提交给快递员】设置。是否去去查看申请详情？',
+              content:
+                '你发起与快递员协议申请审核未通过/已终止合作，无法进行【提交给快递员】设置。是否去去查看申请详情？',
               confirmText: '去查看',
               cancelColor: '#333333',
               confirmColor: '#0659EE',
 
               success(res) {
                 if (res.confirm) {
-                  that.closeHobby();
+                  that.closeHobby()
                   uni.navigateTo({
                     url: '/pagesPackage/staffList/staffList'
-                  });
+                  })
                 } else if (res.cancel) {
-                  that.closeHobby();
+                  that.closeHobby()
                 }
               }
-            });
-            return false;
+            })
+            return false
           }
 
           // const courierlist = [];
@@ -2891,33 +2965,34 @@ export default {
           // 	}
           // });
           this.setData({
-            courierList: res.result.customerProtocolInfos.filter(i => { return !i.shareFlag })
-          });
-          return true;
+            courierList: res.result.customerProtocolInfos.filter(i => {
+              return !i.shareFlag
+            })
+          })
+          return true
         }
       } else {
-
       }
     },
 
     // 提交给快递员
-    submitToCourier: function () {
-      var that = this;
+    submitToCourier: function() {
+      var that = this
 
       try {
         that.setData({
           showSubmitCourier: '1'
-        });
-        that.closeHobby();
+        })
+        that.closeHobby()
       } catch (e) {
         // console.warn('获取快递员列表', e);
       }
     },
 
     // 更多
-    onMore: function (e) {
-      const val = e.currentTarget.dataset;
-      const list = this.lists[val.ind];
+    onMore: function(e) {
+      const val = e.currentTarget.dataset
+      const list = this.lists[val.ind]
       this.selectIndex = val.ind
       this.$emit('more', {
         detail: {
@@ -2928,31 +3003,31 @@ export default {
           list: list,
           canShowFaceBtn: this.canShowFaceBtn
         }
-      });
+      })
     },
 
     //获取打印发货订单列表
-    selectNoPrintOrderList: async function () {
+    selectNoPrintOrderList: async function() {
       if (!app.globalData.store.getters.mobile || !app.globalData.store.getters.userInfo) {
-        return;
+        return
       } // 判断数据是否加载完全
 
       if (this.currentTotal >= this.total) {
-        return;
+        return
       }
-      const that = this;
-	 //  if (wx.getLocalIPAddress) {
-		// wx.getLocalIPAddress({
-		//   success(res) {
-		//     console.log('getLocalIPAddress', res)
-		//     that.localIp = res.localip
-		//   }
-		// })
-	 //  }
+      const that = this
+      //  if (wx.getLocalIPAddress) {
+      // wx.getLocalIPAddress({
+      //   success(res) {
+      //     console.log('getLocalIPAddress', res)
+      //     that.localIp = res.localip
+      //   }
+      // })
+      //  }
       uni.showLoading({
         title: '加载中...',
         mask: true
-      });
+      })
       const param = {
         userId: 1,
         // ip: that.localIp,
@@ -2967,53 +3042,53 @@ export default {
         printStatus: this.print ? 1 : 3,
         // 待打印 1；已打印 3
         agentType: this.proxyStatus
-      };
+      }
       // console.log('查询参数param：', param);
       // console.log(this.print);
       // console.log(this.printAll);
       try {
-        const res = await selectOrderList(param);
+        const res = await selectOrderList(param)
 
         if (res.status) {
-          let array = res.list;
-          const shopIds = this.shopIdList;
-          let len = this.length;
+          let array = res.list
+          const shopIds = this.shopIdList
+          let len = this.length
           array.forEach((item, i) => {
-            array[i].plateFormId = array[i].plateFormID;
-            array[i].plateFormID = that.formatOrder(array[i].plateFormID);
-            const j = shopIds.indexOf(item.shopId);
-            item.isTouchMove = false;
+            array[i].plateFormId = array[i].plateFormID
+            array[i].plateFormID = that.formatOrder(array[i].plateFormID)
+            const j = shopIds.indexOf(item.shopId)
+            item.isTouchMove = false
 
             if (j >= 0) {
-              item.shopName = this.shopList[j];
+              item.shopName = this.shopList[j]
             }
 
             if (item.billStatus === 1 && item.orderStatus !== 3) {
-              len = ++len;
+              len = ++len
             } else {
-              len = len;
+              len = len
             }
-          });
+          })
           that.setData({
             length: len,
             currentTotal: this.currentTotal === -1 ? 0 : this.currentTotal
-          });
+          })
           that.setData({
             total: res.total,
             lists: this.lists.concat(array),
             currentTotal: this.currentTotal + array.length,
             loadOver: this.currentTotal + array.length >= res.total ? true : false
-          });
+          })
           this.$emit('empty', {
             detail: res.total === 0 ? false : true
-          });
-          uni.hideLoading();
-          uni.stopPullDownRefresh();
-          return;
+          })
+          uni.hideLoading()
+          uni.stopPullDownRefresh()
+          return
         }
 
-        uni.hideLoading();
-        uni.stopPullDownRefresh();
+        uni.hideLoading()
+        uni.stopPullDownRefresh()
         uni.showModal({
           title: '提示',
           content: res.message,
@@ -3025,21 +3100,21 @@ export default {
               if (r.confirm) {
                 uni.navigateTo({
                   url: '/pagesPackage/sendAddressBook/sendAddressBook'
-                });
+                })
               }
             }
           }
-        });
+        })
       } catch (e) {
-        uni.hideLoading();
-        uni.stopPullDownRefresh();
+        uni.hideLoading()
+        uni.stopPullDownRefresh()
         // console.warn('获取待发货订单列表失败：', e);
       }
     },
 
     // 时间范围查询
-    timeRangeEvent: function (e) {
-      const value = e.detail;
+    timeRangeEvent: function(e) {
+      const value = e.detail
       // console.log(value);
       this.setData({
         beforeDate: value.beforeDate,
@@ -3048,160 +3123,158 @@ export default {
         shopName: value.shopName,
         platformId: value.platformId,
         proxyStatus: value.proxyStatus
-      });
+      })
 
       if (!value.search) {
-        this.dataInitialization();
-        this.selectNoPrintOrderList();
+        this.dataInitialization()
+        this.selectNoPrintOrderList()
       }
     },
 
     // 取消订单
-    deleteEvent: async function (ids) {
-      const that = this;
+    deleteEvent: async function(ids) {
+      const that = this
 
       try {
         let res = await deleteOrder({
           orderIds: JSON.stringify(ids)
-        });
+        })
 
         if (res.status) {
           uni.showToast({
             title: '删除成功!',
             icon: 'none',
             mask: true
-          });
-          that.dataInitialization();
+          })
+          that.dataInitialization()
           setTimeout(() => {
-            that.selectNoPrintOrderList();
-          }, 1100);
-          return;
+            that.selectNoPrintOrderList()
+          }, 1100)
+          return
         }
 
         uni.showToast({
           title: res.message,
           icon: 'none',
           mask: true
-        });
+        })
       } catch (e) {
-        console.warn('删除失败：', e);
+        console.warn('删除失败：', e)
       }
     },
 
     //页面相关事件处理函数--监听用户下拉动作
-    onPullDownRefreshEvent: function () {
-      this.dataInitialization();
-      this.selectNoPrintOrderList();
+    onPullDownRefreshEvent: function() {
+      this.dataInitialization()
+      this.selectNoPrintOrderList()
     },
 
     // 页面上拉触底事件的处理函数
-    onReachBottomEvent: function () {
+    onReachBottomEvent: function() {
       this.setData({
         currentPage: this.currentPage + 1
-      });
-      this.selectNoPrintOrderList();
+      })
+      this.selectNoPrintOrderList()
     },
 
     // 查看详情
-    onDetail: function (e) {
+    onDetail: function(e) {
       this.$emit('detail', {
         detail: {
           list: this.lists[e.currentTarget.dataset.ind]
         }
-      });
+      })
     },
 
     // 选择一项
-    onSelect: function (item, index) {
-
+    onSelect: function(item, index) {
       // const index = parseInt(e.currentTarget.dataset.ind);
-      const _data = this;
-      const count = _data.checked[index] ? _data.printAll - 1 : _data.printAll + 1;
-      this.checked[index] = _data.checked[index] ? false : true;
+      const _data = this
+      const count = _data.checked[index] ? _data.printAll - 1 : _data.printAll + 1
+      this.checked[index] = _data.checked[index] ? false : true
 
       this.setData({
         printAll: count
-      });
+      })
 
-
-      let choiceIndex=[]
-      if(this.checked && this.checked.length > 0){
-        this.checked.map((item,index)=>{
-          if(item){
+      let choiceIndex = []
+      if (this.checked && this.checked.length > 0) {
+        this.checked.map((item, index) => {
+          if (item) {
             choiceIndex.push(index)
           }
         })
       }
-      let choicePhoneList=[]
-      for (let i=0; i<this.lists.length; i++){
-        for (let j=0; j<choiceIndex.length; j++){
-          if(i===choiceIndex[j]){
+      let choicePhoneList = []
+      for (let i = 0; i < this.lists.length; i++) {
+        for (let j = 0; j < choiceIndex.length; j++) {
+          if (i === choiceIndex[j]) {
             choicePhoneList.push(this.lists[i].recMobile)
           }
         }
       }
-      uni.setStorageSync('choicePhoneList',choicePhoneList);
+      uni.setStorageSync('choicePhoneList', choicePhoneList)
     },
 
     // 全选
-    onSelectAll: function () {
+    onSelectAll: function() {
       if (this.isSelect) {
-        return;
+        return
       }
 
       this.setData({
         isSelect: true
-      });
-      const _data = this;
-      const array = _data.lists;
-      let bool = 0;
+      })
+      const _data = this
+      const array = _data.lists
+      let bool = 0
 
       _data.checked.some((item, i) => {
         if (item) {
-          bool++;
+          bool++
         }
-      });
+      })
 
-      let idList = [];
-      let checkedList = [];
-      let isCheck = bool === array.length ? false : true;
+      let idList = []
+      let checkedList = []
+      let isCheck = bool === array.length ? false : true
       array.map((item, i) => {
         if (!_data.checked[i]) {
-          idList[i] = item.id;
+          idList[i] = item.id
         } else {
-          idList[i] = '';
+          idList[i] = ''
         }
 
-        checkedList[i] = isCheck;
-      });
+        checkedList[i] = isCheck
+      })
       this.setData({
         isSelect: false,
         ['id']: idList,
         ['checked']: checkedList,
         printAll: bool === array.length ? 0 : array.length
-      });
+      })
     },
 
     // 查看物流
-    onExpress: function (e) {
-      const index = parseInt(e.currentTarget.dataset.ind);
-      const list = this.lists[index];
+    onExpress: function(e) {
+      const index = parseInt(e.currentTarget.dataset.ind)
+      const list = this.lists[index]
       const info = {
         tid: list.tid,
         shopId: list.shopId,
         billCode: list.billCode,
         expressNo: list.expressNo,
         expressName: list.expressName
-      };
+      }
       this.$emit('express', {
         detail: {
           info: list
         }
-      });
+      })
     },
 
     //数据初始化
-    dataInitialization: function () {
+    dataInitialization: function() {
       this.setData({
         length: 0,
         lists: [],
@@ -3210,16 +3283,16 @@ export default {
         currentTotal: -1,
         checked: [],
         printAll: 0
-      });
+      })
     },
 
     // 阻止滑动
-    catchtouchmove: function () {
-      return;
+    catchtouchmove: function() {
+      return
     },
 
     copyValue(value) {
-      utils.copyValue(value);
+      utils.copyValue(value)
       // console.log('占位：函数 copyValue 未声明');
     },
 
@@ -3229,20 +3302,20 @@ export default {
   },
   watch: {
     showSubmitCourier: {
-      handler: function (newValue, oldValue) {
+      handler: function(newValue, oldValue) {
         this.setData({
           showSubmitCourier: newValue
-        });
+        })
       },
 
       immediate: true
     },
 
     list: {
-      handler: function (newValue, oldValue) {
+      handler: function(newValue, oldValue) {
         this.setData({
           list: newValue
-        });
+        })
       },
 
       immediate: true,
@@ -3250,30 +3323,30 @@ export default {
     },
 
     repeat: {
-      handler: function (newValue, oldValue) {
+      handler: function(newValue, oldValue) {
         this.setData({
           repeat: newValue
-        });
+        })
       },
 
       immediate: true
     },
 
     isLogin: {
-      handler: function (newValue, oldValue) {
+      handler: function(newValue, oldValue) {
         this.setData({
           isLogin: newValue
-        });
+        })
       },
 
       immediate: true
     },
 
     supplierItem: {
-      handler: function (newValue, oldValue) {
+      handler: function(newValue, oldValue) {
         this.setData({
           supplierItem: newValue
-        });
+        })
       },
 
       immediate: true,
@@ -3281,16 +3354,16 @@ export default {
     },
 
     searchValue: {
-      handler: function (newValue, oldValue) {
+      handler: function(newValue, oldValue) {
         this.setData({
           value: newValue
-        });
+        })
       },
 
       immediate: true
     }
   }
-};
+}
 </script>
 <style scoped lang="scss">
 .tips {
@@ -4250,7 +4323,6 @@ export default {
   font-size: 15px;
 }
 
-
 .authPrinterTotol {
   width: 100%;
   /* margin: 0 auto 10px; */
@@ -4485,7 +4557,7 @@ export default {
 
 .copy-img::before {
   position: absolute;
-  content: "";
+  content: '';
   top: 0;
   left: 0;
   width: 17rpx;
@@ -4496,7 +4568,7 @@ export default {
 
 .copy-img::after {
   position: absolute;
-  content: "";
+  content: '';
   top: 6rpx;
   left: 6rpx;
   width: 16rpx;

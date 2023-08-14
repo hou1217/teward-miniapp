@@ -1,3 +1,9 @@
+import { isEmpty } from '@/utils/lang'
+
+const formatNumber = n => {
+  n = n.toString()
+  return n[1] ? n : `0${n}`
+}
 const formatTime = date => {
   const year = date.getFullYear()
   const month = date.getMonth() + 1
@@ -71,12 +77,8 @@ const formatName = name => {
         .splice(0, 2)
         .join('')}···`
     : name
-} // 日期为个位数时在其前加‘0’
-
-const formatNumber = n => {
-  n = n.toString()
-  return n[1] ? n : `0${n}`
 }
+// 日期为个位数时在其前加‘0’
 const parseAddAddress = address => {
   const list = uni.getStorageSync('region')
   const proviceIndex = list.findIndex(item => item.text === address.province)
@@ -196,9 +198,24 @@ const isNotBlank = str => {
 }
 
 const isMobile = str => {
-  const tmp = /^[1][3-9]\d{9}$|^([6|9])\d{7}$|^[0][9]\d{8}$|^[6]([8|6])\d{5}$/
+  const tmp = /^[1][3-9]\d{9}$/
   const reg = new RegExp(tmp, 'g')
   return reg.exec(str)
+}
+
+const isTelS = str => {
+  const tmp = /^0\d{2,3}-?\d{7,8}$/
+  const reg = new RegExp(tmp, 'g')
+  return reg.exec(str)
+}
+
+// 固话 || 手机 正则
+const isMobileOrTelS = str => {
+  let res
+  if (isMobile(str) || isTelS(str)) {
+    res = true
+  }
+  return res
 }
 
 const isMobileOrTel = str => {
@@ -610,7 +627,34 @@ function keepTwoDecimalFull(num) {
   return s_x
 }
 
+// 验证该地址是否属于港澳台
+const checkProvinceGangAoTai = info => {
+  if (!info || !info.province) {
+    return false
+  }
+
+  const list = ['香港', '澳门', '澳門', '台湾', '台灣']
+  for (let i = 0; i < list.length; i++) {
+    if (info.province.indexOf(list[i]) > -1) {
+      return true
+    }
+  }
+  return false
+}
+
+// 信息是否有【不校验完整】
+const isHasInfo = val => {
+  let res = false
+  if (!isEmpty(val)) {
+    if (val.name || val.phone || val.province || val.city || val.district || val.address) {
+      res = true
+    }
+  }
+  return res
+}
+
 module.exports = {
+  formatNumber,
   formatTime,
   formatDate,
   price,
@@ -623,6 +667,7 @@ module.exports = {
   isBlank,
   isNotBlank,
   isMobile,
+  isTelS,
   isMobileOrTel,
   isDecimal2,
   isIdCard,
@@ -650,5 +695,8 @@ module.exports = {
   picRandomName,
   icertificateNum,
   idCardValide,
-  keepTwoDecimalFull
+  keepTwoDecimalFull,
+  isMobileOrTelS,
+  checkProvinceGangAoTai,
+  isHasInfo
 }
