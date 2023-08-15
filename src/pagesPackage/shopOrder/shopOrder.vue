@@ -118,16 +118,8 @@
 <script>
 import searchTime from '@/components/searchTime/searchTime'
 import vanPopup from '@/components/popup/index'
-import {
-  findWithCountParamsMini,
-  wxGetUserInfo,
-  wxLogin,
-  miniappLogin,
-  queryWayBillCountMini,
-  getAbnormalDeploysMini
-} from '@/utils/service'
+import { findWithCountParamsMini, wxGetUserInfo, queryWayBillCountMini, getAbnormalDeploysMini } from '@/utils/service'
 
-const app = getApp()
 export default {
   components: {
     searchTime,

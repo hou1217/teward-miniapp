@@ -6,39 +6,40 @@
         <view class="name-phone">
           <!-- 寄/收件人姓名 -->
           <view class="name">
-            <text v-if="nameErrorTip"
-                  class="error-label">{{ nameErrorTip }}</text>
-            <text v-else-if="address.name || nameLabel"
-                  class="float-label">{{ mode == 1 || mode == 4 || mode == 6 ? '寄件人姓名' : '收件人姓名' }}</text>
-            <input :value="address.name"
-                   :placeholder="mode == 1 || mode == 4 || mode == 6 ? '寄件人姓名' : '收件人姓名'"
-                   maxlength="16"
-                   placeholder-class="input-place-holder"
-                   @input="listenName"
-                   type="text"
-                   confirm-type="done" />
+            <text v-if="nameErrorTip" class="error-label">{{ nameErrorTip }}</text>
+            <text v-else-if="address.name || nameLabel" class="float-label">{{
+              mode == 1 || mode == 4 || mode == 6 ? '寄件人姓名' : '收件人姓名'
+            }}</text>
+            <input
+              :value="address.name"
+              :placeholder="mode == 1 || mode == 4 || mode == 6 ? '寄件人姓名' : '收件人姓名'"
+              maxlength="16"
+              placeholder-class="input-place-holder"
+              type="text"
+              confirm-type="done"
+              @input="listenName"
+            />
           </view>
           <!-- 分割线 -->
           <view class="vertical-line"></view>
           <!-- 电话 -->
           <view class="phoneBox">
             <view class="phone">
-              <text v-if="phoneErrorTip"
-                    class="error-label">{{ phoneErrorTip }}</text>
-              <text v-else-if="address.phone || phoneLabel"
-                    class="float-label">手机或者0开头的固话</text>
-              <input type="text"
-                     placeholder="手机或者0开头的固话"
-                     :value="address.phone"
-                     placeholder-class="input-place-holder"
-                     @input="listenPhone"
-                     @blur="onBlurPhone"
-                     confirm-type="done" />
+              <text v-if="phoneErrorTip" class="error-label">{{ phoneErrorTip }}</text>
+              <text v-else-if="address.phone || phoneLabel" class="float-label">手机或者0开头的固话</text>
+              <input
+                type="text"
+                placeholder="手机或者0开头的固话"
+                :value="address.phone"
+                placeholder-class="input-place-holder"
+                confirm-type="done"
+                @input="listenPhone"
+                @blur="onBlurPhone"
+              />
             </view>
             <!-- 获取通讯录图标 -->
             <view @tap="getWxAddress">
-              <image src="/static/pages/images/look.png"
-                     class="wxAddress"></image>
+              <image src="/static/pages/images/look.png" class="wxAddress"></image>
             </view>
           </view>
         </view>
@@ -50,17 +51,15 @@
 
         <!-- 省市区选择 -->
         <view class="location">
-          <view class="address"
-                @tap="getRegionData">
-            <text v-if="regionErrorTip"
-                  class="error-label">{{ regionErrorTip }}</text>
-            <text v-else-if="address.province && address.city && address.district"
-                  class="float-label">省-市-区</text>
-            <text :class="address.province && address.city && address.district ? '' : 'input-place-holder'">{{ regionText }}</text>
+          <view class="address" @tap="getRegionData">
+            <text v-if="regionErrorTip" class="error-label">{{ regionErrorTip }}</text>
+            <text v-else-if="address.province && address.city && address.district" class="float-label">省-市-区</text>
+            <text :class="address.province && address.city && address.district ? '' : 'input-place-holder'">{{
+              regionText
+            }}</text>
           </view>
           <!-- 打开地图选择位置图标 -->
-          <view class="gps"
-                @tap="locationAddress">
+          <view class="gps" @tap="locationAddress">
             <image src="/static/pages/images/position.png" />
           </view>
         </view>
@@ -73,38 +72,36 @@
         <!-- 详细地址 -->
         <view class="full-address">
           <view>
-            <text v-if="address.address || addressLabel"
-                  class="float-label">详细地址</text>
-            <textarea placeholder="详细地址"
-                      v-model="address.address"
-                      maxlength="50"
-                      @input="listenAddress"
-                      placeholder-class="input-place-holder"
-                      type="text"
-                      style="height: 120rpx !important;"
-                      confirm-type="done" />
+            <text v-if="address.address || addressLabel" class="float-label">详细地址</text>
+            <textarea
+              v-model="address.address"
+              placeholder="详细地址"
+              maxlength="50"
+              placeholder-class="input-place-holder"
+              type="text"
+              style="height: 120rpx !important;"
+              confirm-type="done"
+              @input="listenAddress"
+            />
           </view>
         </view>
         <!-- 详细地址 -->
 
         <!-- 水平居右分割线 -->
-        <view class="horizontal-line"
-              v-if="mode == 1 || mode == 2 || mode == 3 || mode == 4 || mode == 6"></view>
+        <view v-if="mode == 1 || mode == 2 || mode == 3 || mode == 4 || mode == 6" class="horizontal-line"></view>
         <!-- 水平居右分割线 -->
 
         <!-- 是否保存到地址簿 -->
-        <view class="save-address"
-              :style="'justify-content: ' + (!isLogin ? 'flex-end' : 'space-between')"
-              v-if="mode == 1 || mode == 2 || mode == 3 || mode == 4 || mode == 6">
-          <view @tap="changeSaveAddressStatus"
-                v-if="isLogin">
-            <radio :checked="saveAddress"
-                   color="#0659EE"
-                   style="transform: scale(0.6)"></radio>
+        <view
+          v-if="mode == 1 || mode == 2 || mode == 3 || mode == 4 || mode == 6"
+          class="save-address"
+          :style="'justify-content: ' + (!isLogin ? 'flex-end' : 'space-between')"
+        >
+          <view v-if="isLogin" @tap="changeSaveAddressStatus">
+            <radio :checked="saveAddress" color="#0659EE" style="transform: scale(0.6)"></radio>
             <text>{{ (mode == 1 && !isFirst) || mode == 2 || mode == 3 ? '保存到地址簿' : '设为默认寄件人' }}</text>
           </view>
-          <text class="clear-data"
-                @tap="clearData">清空当前信息</text>
+          <text class="clear-data" @tap="clearData">清空当前信息</text>
         </view>
         <!-- 是否保存到地址簿 -->
       </view>
@@ -113,38 +110,31 @@
       <view class="intelligent-fill">
         <!-- 没有待解析文本时的UI -->
         <view class="block">
-          <view class="photoUpdateBox"
-                v-if="!intellAddress"
-                @tap="photoUpload">
-            <image class="photoUpdate"
-                   src="/static/pages/images/photoUpdate.png"></image>
+          <view v-if="!intellAddress" class="photoUpdateBox" @tap="photoUpload">
+            <image class="photoUpdate" src="/static/pages/images/photoUpdate.png"></image>
             <view>图片解析</view>
           </view>
-          <textarea :style="'width: ' + (intellAddress ? 650 : 500) + 'rpx;'"
-                    v-model="intellAddress"
-                    class="address"
-                    placeholder="请粘贴文本，如：张三，15312345688，湖北省武汉市汉江区新区123号"
-                    placeholder-class="address-place-holder"
-                    cursor-spacing="130"
-                    :show-confirm-bar="false"
-                    maxlength="-1"
-                    v-if="!(explainVisible || regionVisible)"
-                    show-confirm-bar />
-          <view v-else
-                :style="'width: ' + (intellAddress ? 555 : 628) + 'rpx;'"
-                class="address"></view>
+          <textarea
+            v-if="!(explainVisible || regionVisible)"
+            v-model="intellAddress"
+            :style="'width: ' + (intellAddress ? 650 : 500) + 'rpx;'"
+            class="address"
+            placeholder="请粘贴文本，如：张三，15312345688，湖北省武汉市汉江区新区123号"
+            placeholder-class="address-place-holder"
+            cursor-spacing="130"
+            :show-confirm-bar="false"
+            maxlength="-1"
+            show-confirm-bar
+          />
+          <view v-else :style="'width: ' + (intellAddress ? 555 : 628) + 'rpx;'" class="address"></view>
         </view>
         <!-- 有待解析文本时的UI -->
         <block v-if="intellAddress">
           <view class="jieXiBottom">
-            <image class="photoUpdate"
-                   src="/static/pages/images/photoUpdate.png"
-                   @tap="photoUpload"></image>
+            <image class="photoUpdate" src="/static/pages/images/photoUpdate.png" @tap="photoUpload"></image>
             <view>
-              <text @tap="clearIntellAddress"
-                    class="clear">清空</text>
-              <view class="jieXiBtn"
-                    @tap="intellAnalysis">解析</view>
+              <text class="clear" @tap="clearIntellAddress">清空</text>
+              <view class="jieXiBtn" @tap="intellAnalysis">解析</view>
             </view>
           </view>
         </block>
@@ -152,53 +142,43 @@
       <!-- 智能填写 -->
 
       <!-- 智能填写说明 -->
-      <view class="intelligent-fill-explain"
-            @tap="openExplain">
-        <i-icon type="feedback"
-                :size="34"
-                color="#999999"
-                style="display: flex" />
+      <view class="intelligent-fill-explain" @tap="openExplain">
+        <i-icon type="feedback" :size="34" color="#999999" style="display: flex" />
         <text>地址识别说明和示例</text>
       </view>
       <!-- 智能填写说明 -->
 
       <!-- 底部固定确认栏 -->
       <view class="submit-bar">
-        <view v-if="canConfirm"
-              class="submit-btn"
-              @tap="confirmAddress">确认</view>
-        <view v-else
-              class="disable submit-btn">确认</view>
+        <view v-if="canConfirm" class="submit-btn" @tap="confirmAddress">确认</view>
+        <view v-else class="disable submit-btn">确认</view>
       </view>
       <!-- 底部固定确认栏 -->
 
       <!-- 省-市-区选择弹框 -->
-      <region ref="regionRef"
-              :region-txt="regionText"
-              @confirmDate="confirmRegion"
-              @cancel="cancelRegion"></region>
+      <region ref="regionRef" :region-txt="regionText" @confirmDate="confirmRegion" @cancel="cancelRegion"></region>
       <!-- 省市区选择 -->
 
       <!-- 地址解析说明弹框 -->
-      <van-popup :show="explainVisible"
-                 @close="closeExplain"
-                 @touchmove.native.stop.prevent="touchmove"
-                 custom-class="explain-popup-root">
+      <van-popup
+        :show="explainVisible"
+        custom-class="explain-popup-root"
+        @close="closeExplain"
+        @touchmove.native.stop.prevent="touchmove"
+      >
         <view class="explain-popup">
           <text class="title">地址识别说明和示例</text>
-          <image src="/static/pages/images/close1.png"
-                 class="close"
-                 @tap="closeExplain" />
+          <image src="/static/pages/images/close1.png" class="close" @tap="closeExplain" />
           <view class="explain-info">
             <text class="label">1</text>
             <text class="text">复制地址信息到系统粘贴板中</text>
           </view>
-          <image src="https://fscdn.zto.com/fs1/M01/F8/64/wKhBFV3TgvWAB66RAABInz_tfzA531.png"
-                 class="address-explain" />
-          <view class="explain-info"
-                style="margin-bottom: 55rpx">
+          <image src="https://fscdn.zto.com/fs1/M01/F8/64/wKhBFV3TgvWAB66RAABInz_tfzA531.png" class="address-explain" />
+          <view class="explain-info" style="margin-bottom: 55rpx">
             <text class="label">2</text>
-            <text class="text">打开中通快递管家小程序，在寄快递和新建地址时，粘贴到输入框会自动识别地址，无需再手动输入。</text>
+            <text class="text"
+              >打开中通快递管家小程序，在寄快递和新建地址时，粘贴到输入框会自动识别地址，无需再手动输入。</text
+            >
           </view>
           <view class="explain-info">
             <text class="label">3</text>
@@ -210,22 +190,19 @@
     </view>
 
     <!-- 引导用户给予微信用户信息授权弹窗 -->
-    <van-popup :show="authVisible"
-               custom-class="popup"
-               position="bottom"
-               @touchmove.native.stop.prevent="touchmove"
-               @close="closeAuthPopup"
-               @click-overlay="closeAuthPopup">
+    <van-popup
+      :show="authVisible"
+      custom-class="popup"
+      position="bottom"
+      @touchmove.native.stop.prevent="touchmove"
+      @close="closeAuthPopup"
+      @click-overlay="closeAuthPopup"
+    >
       <view class="PrinterTotol">
-        <view class="closePopup"
-              @tap="closeAuthPopup">x</view>
+        <view class="closePopup" @tap="closeAuthPopup">x</view>
         <view class="authText">欢迎使用中通快递管家</view>
-        <button class="authWxLogin"
-                open-type="getUserInfo"
-                @getuserinfo="getUserInfo"
-                lang="zh_CN">
-          <image src="/static/images/wxIco.png"
-                 class="wxIco"></image>
+        <button class="authWxLogin" open-type="getUserInfo" lang="zh_CN" @getuserinfo="getUserInfo">
+          <image src="/static/images/wxIco.png" class="wxIco"></image>
           <view>微信授权</view>
         </button>
       </view>
@@ -234,11 +211,12 @@
 </template>
 
 <script>
-import vanPopup from '@/components/popup/index';
-import region from '../../components/region/region';
-import iIcon from '@/components/icon/index';
-import { addOrUpdateAddress, parseAddress, login, miniappLogin, wxGetUserInfo } from '../../utils/service';
-import { isBlank, isMobileOrTel, isMobile, validateAddress, parseAddAddress, changeTel } from '../../utils/util';
+import vanPopup from '@/components/popup/index'
+import region from '../../components/region/region'
+import iIcon from '@/components/icon/index'
+import { addOrUpdateAddress, parseAddress, login } from '../../utils/service'
+import { isBlank, isMobileOrTel, isMobile, validateAddress, parseAddAddress, changeTel } from '../../utils/util'
+
 const app = getApp()
 export default {
   components: {
@@ -348,12 +326,12 @@ export default {
       nameLabel: '',
       phoneLabel: '',
       addressLabel: ''
-    };
+    }
   },
   /**
    * 生命周期函数--监听页面加载
    */
-  onLoad: function (options) {
+  onLoad(options) {
     this.setData(
       {
         mode: parseInt(options.mode),
@@ -364,99 +342,102 @@ export default {
         addressType: parseInt(options.addressType)
       },
       () => {
-        const mode = this.mode;
+        const mode = this.mode
         console.log(this.mode)
-        const address = this.address; // 设置标题
+        const address = this.address // 设置标题
 
         switch (mode) {
           case 1:
             uni.setNavigationBarTitle({
               title: '填写寄件人'
-            });
+            })
             this.setData({
               saveAddress: this.isFirst
-            });
-            break;
+            })
+            break
 
           case 2:
             uni.setNavigationBarTitle({
               title: '编辑收件人'
-            });
-            break;
+            })
+            break
 
           case 3:
             uni.setNavigationBarTitle({
               title: '添加收件人'
-            });
+            })
 
             if (this.intellAddress) {
-              this.intellAnalysis();
+              this.intellAnalysis()
             }
 
-            break;
+            break
 
           case 4:
             uni.setNavigationBarTitle({
               title: '新建寄件人地址'
-            });
-            break;
+            })
+            break
 
           case 5:
             uni.setNavigationBarTitle({
               title: '新建收件人地址'
-            });
-            break;
+            })
+            break
 
           case 6:
             uni.setNavigationBarTitle({
               title: '编辑寄件人地址'
-            });
+            })
             this.setData({
               saveAddress: this.address.isDefault
-            });
-            break;
+            })
+            break
 
           case 7:
             uni.setNavigationBarTitle({
               title: '编辑收件人地址'
-            });
-            break;
+            })
+            break
 
           case 8:
             uni.setNavigationBarTitle({
               title: '核对地址'
-            });
+            })
 
             if (this.intellAddress) {
-              this.intellAnalysis();
+              this.intellAnalysis()
             }
 
-            break;
+            break
 
           case 9:
             uni.setNavigationBarTitle({
               title: '编辑寄件人地址'
-            });
-            break;
+            })
+            break
 
           default:
-            break;
+            break
         } // 获取 region 组件
 
         // this.region = this.$mp.page.selectComponent('#region'); // 初始化 regionText 的值
 
         this.setData({
-          regionText: address.province && address.city && address.district ? `${address.province}-${address.city}-${address.district}` : '请选择省-市-区'
-        });
+          regionText:
+            address.province && address.city && address.district
+              ? `${address.province}-${address.city}-${address.district}`
+              : '请选择省-市-区'
+        })
       }
-    );
+    )
   },
   /**
    * 生命周期函数--监听页面显示
    */
-  onShow: function () {
-    let pages = getCurrentPages();
-    let currPage = pages[pages.length - 1];
+  onShow() {
+    const pages = getCurrentPages()
+    const currPage = pages[pages.length - 1]
     if (currPage.data.receiveInfo == undefined || currPage.data.receiveInfo == '') {
     } else {
       this.receiveInfo = currPage.data.receiveInfo
@@ -485,17 +466,17 @@ export default {
     } else {
       this.regionErrorTip = currPage.data.regionErrorTip
     }
-    this.validateCanConfirm();
+    this.validateCanConfirm()
     this.setData({
-      isLogin: !app.globalData.store.getters.userInfo ? false : app.globalData.store.getters.mobile ? true : false
-    });
+      isLogin: !app.globalData.store.getters.userInfo ? false : !!app.globalData.store.getters.mobile
+    })
     console.log(this.isLogin)
   },
   methods: {
     /**
      * 图片解析
      */
-    photoUpload: function () {
+    photoUpload() {
       uni.chooseImage({
         count: 1,
         // 默认9
@@ -505,29 +486,34 @@ export default {
 
         // 可以指定来源是相册还是相机，默认二者都有
         success(res) {
-          const src = res.tempFilePaths[0];
+          const src = res.tempFilePaths[0]
           uni.navigateTo({
-            url: '/pages/components/photoUpdate/photoUpdate?src=' + src
-          });
+            url: `/pages/components/photoUpdate/photoUpdate?src=${src}`
+          })
         }
-      });
+      })
     },
 
     /**
      * 获取微信用户收获地址
      */
-    getWxAddress: function () {
-      var that = this; //小程序自带收货地址
+    getWxAddress() {
+      var that = this // 小程序自带收货地址
 
       uni.chooseAddress({
-        success: function (res) {
-          let data = res;
+        success(res) {
+          const data = res
 
-          if (data.provinceName === '上海市' || data.provinceName === '北京市' || data.provinceName === '天津市' || data.provinceName === '重庆市') {
-            data.provinceName = data.provinceName.substring(0, 2);
+          if (
+            data.provinceName === '上海市' ||
+            data.provinceName === '北京市' ||
+            data.provinceName === '天津市' ||
+            data.provinceName === '重庆市'
+          ) {
+            data.provinceName = data.provinceName.substring(0, 2)
           }
 
-          console.log(data); //定义地址信息
+          console.log(data) // 定义地址信息
 
           var addressInfo = {
             name: data.userName,
@@ -536,121 +522,123 @@ export default {
             city: data.cityName,
             district: data.countyName,
             address: data.detailInfo
-          }; //setData一下地址
+          } // setData一下地址
 
           that.setData({
             address: addressInfo,
-            regionText: data.provinceName + '-' + data.cityName + '-' + data.countyName
-          });
+            regionText: `${data.provinceName}-${data.cityName}-${data.countyName}`
+          })
         }
-      });
+      })
     },
 
     /**
      * 监听姓名输入
      */
-    listenName: function (e) {
+    listenName(e) {
       this.setData(
         {
-          ['address.name']: e.detail.value,
+          'address.name': e.detail.value,
           nameErrorTip: !isBlank(e.detail.value) ? null : this.nameErrorTip
         },
         () => {
-          this.validateCanConfirm();
+          this.validateCanConfirm()
         }
-      );
+      )
     },
 
     /**
      * 监听电话输入
      */
-    listenPhone: function (e) {
-      var tmp = e.detail.value.replace(/[^0-9-\*]/g, '');
+    listenPhone(e) {
+      var tmp = e.detail.value.replace(/[^0-9-\*]/g, '')
       this.setData(
         {
-          ['address.phone']: tmp,
+          'address.phone': tmp,
           phoneErrorTip: !isBlank(tmp) ? null : this.phoneErrorTip
         },
         () => {
-          this.validateCanConfirm();
+          this.validateCanConfirm()
           this.setData({
-            ['address.phone']: app.globalData.store.getters.grayMap && app.globalData.store.getters.grayMap.grayForPhoneSplit ? changeTel(tmp) : tmp,
+            'address.phone':
+              app.globalData.store.getters.grayMap && app.globalData.store.getters.grayMap.grayForPhoneSplit
+                ? changeTel(tmp)
+                : tmp
           })
-
         }
-      );
+      )
     },
 
     /**
      * 手机/电话输入完成框失去焦点后的回调
      */
-    onBlurPhone: function (e) {
-      var phone = e.detail.value.replace(/\D/g, '');
-      var tmp = /^[1][3-9]\d{9}$/;
-      var reg = new RegExp(tmp, 'g');
+    onBlurPhone(e) {
+      var phone = e.detail.value.replace(/\D/g, '')
+      var tmp = /^[1][3-9]\d{9}$/
+      var reg = new RegExp(tmp, 'g')
 
       if (reg.exec(phone)) {
         this.setData({
-          ['address.phone']: phone
-        });
+          'address.phone': phone
+        })
       }
     },
 
     /**
      * 选择省市区
      */
-    getRegionData: function () {
-      this.$refs.regionRef.showRegion();
+    getRegionData() {
+      this.$refs.regionRef.showRegion()
       this.setData({
         regionVisible: true
-      });
+      })
     },
 
     /**
      * 确定省市区选择
      */
-    confirmRegion: function () {
-      const region = this.$refs.regionRef.$data;
-      const province = region.provinceList[region.regionIndex[0]]['text'];
-      const city = region.cityList[region.regionIndex[1]]['text'];
-      const district = region.districtList[region.regionIndex[2]] ? region.districtList[region.regionIndex[2]]['text'] : '';
+    confirmRegion() {
+      const region = this.$refs.regionRef.$data
+      const province = region.provinceList[region.regionIndex[0]].text
+      const city = region.cityList[region.regionIndex[1]].text
+      const district = region.districtList[region.regionIndex[2]] ? region.districtList[region.regionIndex[2]].text : ''
       this.setData(
         {
           regionText: `${province}-${city}-${district}`,
-          ['address.province']: province,
-          ['address.city']: city,
-          ['address.district']: district,
+          'address.province': province,
+          'address.city': city,
+          'address.district': district,
           regionErrorTip: null
         },
         () => {
-          this.$refs.regionRef.hideRegion();
-          this.validateCanConfirm();
+          this.$refs.regionRef.hideRegion()
+          this.validateCanConfirm()
         }
-      );
+      )
     },
 
     /**
      * 取消省市区选择
      */
-    cancelRegion: function () {
+    cancelRegion() {
       setTimeout(() => {
         this.setData({
           regionVisible: false
-        });
-      }, 100);
+        })
+      }, 100)
     },
 
     /**
      * 打开地图选择位置x
      */
-    locationAddress: function () {
+    locationAddress() {
       uni.chooseLocation({
-        success: (res) => {
+        success: res => {
           parseAddress({
             address: res.address
           })
-            .then((res) => {
-              const address = res.result[0].address;
+            .then(res => {
+              const address = res.result[0].address
               parseAddAddress(address)
               this.$refs.regionRef.updateRegion()
               // this.$nextTick(() => {
@@ -664,64 +652,68 @@ export default {
               // 		this.validateCanConfirm();
               // 		this.$forceUpdate()
               // })
-              let regionErrorTip;
+              let regionErrorTip
               this.setData(
                 {
-                  regionErrorTip: (regionErrorTip = validateAddress(address.province, address.city, address.county)) ? `请选择正确的${regionErrorTip}信息` : null,
-                  regionText: address.province && address.city && address.county ? `${address.province}-${address.city}-${address.county}` : '请选择省-市-区',
-                  ['address.province']: address.province,
-                  ['address.city']: address.city,
-                  ['address.district']: address.county,
-                  ['address.address']: address.detail
+                  regionErrorTip: (regionErrorTip = validateAddress(address.province, address.city, address.county))
+                    ? `请选择正确的${regionErrorTip}信息`
+                    : null,
+                  regionText:
+                    address.province && address.city && address.county
+                      ? `${address.province}-${address.city}-${address.county}`
+                      : '请选择省-市-区',
+                  'address.province': address.province,
+                  'address.city': address.city,
+                  'address.district': address.county,
+                  'address.address': address.detail
                 },
                 () => {
-                  this.validateCanConfirm();
-
+                  this.validateCanConfirm()
                 }
-              );
+              )
             })
-            .catch((err) => {
+            .catch(err => {
               uni.showToast({
                 title: '定位失败，请重试',
                 icon: 'none',
                 mask: true
-              });
-              console.warn('智能解析失败', err);
-            });
+              })
+              console.warn('智能解析失败', err)
+            })
         }
-      });
+      })
     },
 
     /**
      * 监听详细地址输入
      */
-    listenAddress: function (e) {
+    listenAddress(e) {
       this.setData(
         {
-          ['address.address']: e.detail.value
+          'address.address': e.detail.value
         },
         () => {
-          this.validateCanConfirm();
+          this.validateCanConfirm()
         }
-      );
+      )
     },
 
     /**
      * 监听智能解析输入
      */
-    listenIntellAddress: function (e) {
+    listenIntellAddress(e) {
       this.setData({
         intellAddress: e.detail.value
-      });
+      })
     },
 
     /**
      * 清空智能填写
      */
-    clearIntellAddress: function () {
+    clearIntellAddress() {
       this.setData({
         intellAddress: ''
-      });
+      })
       this.$forceUpdate()
       console.log(this.intellAddress)
     },
@@ -729,84 +721,89 @@ export default {
     /**
      * 智能解析
      */
-    intellAnalysis: function () {
-      const reg = /[\;\；]/g;
-      let before = this.intellAddress.split(reg);
+    intellAnalysis() {
+      const reg = /[\;\；]/g
+      const before = this.intellAddress.split(reg)
 
       for (let i = 0; i < before.length; i++) {
         if (isBlank(before[i])) {
-          before.splice(i--, 1);
+          before.splice(i--, 1)
         }
       }
 
       const param = {
         address: before.join(';')
-      };
+      }
       parseAddress(param)
-        .then((res) => {
+        .then(res => {
           if (res.status) {
-            const temp = res.result[0];
+            const temp = res.result[0]
             parseAddAddress(temp.address)
             this.$refs.regionRef.updateRegion()
-            let address = this.address;
-            address.name = temp.name || address.name;
-            address.phone = temp.phone || address.phone;
-            address.province = temp.address && temp.address.province ? temp.address.province : address.province;
-            address.city = temp.address && temp.address.city ? temp.address.city : address.city;
-            address.district = temp.address && temp.address.county ? temp.address.county : address.district;
-            address.address = temp.address && temp.address.detail ? temp.address.detail.slice(0, 50) : address.address;
+            const address = this.address
+            address.name = temp.name || address.name
+            address.phone = temp.phone || address.phone
+            address.province = temp.address && temp.address.province ? temp.address.province : address.province
+            address.city = temp.address && temp.address.city ? temp.address.city : address.city
+            address.district = temp.address && temp.address.county ? temp.address.county : address.district
+            address.address = temp.address && temp.address.detail ? temp.address.detail.slice(0, 50) : address.address
 
-            let regionErrorTip;
+            let regionErrorTip
             this.setData(
               {
                 nameErrorTip: isBlank(address.name) ? '请输入姓名' : null,
                 phoneErrorTip: isBlank(address.phone) ? '请输入联系方式' : null,
-                regionErrorTip: (regionErrorTip = validateAddress(address.province, address.city, address.district)) ? `请选择正确的${regionErrorTip}信息` : null,
-                address: address,
-                regionText: address.province && address.city && address.district ? `${address.province}-${address.city}-${address.district}` : '请选择省-市-区'
+                regionErrorTip: (regionErrorTip = validateAddress(address.province, address.city, address.district))
+                  ? `请选择正确的${regionErrorTip}信息`
+                  : null,
+                address,
+                regionText:
+                  address.province && address.city && address.district
+                    ? `${address.province}-${address.city}-${address.district}`
+                    : '请选择省-市-区'
               },
               () => {
-                this.validateCanConfirm();
+                this.validateCanConfirm()
               }
-            );
+            )
           } else {
             uni.showToast({
               title: '智能解析失败，请重试',
               icon: 'none',
               mask: true
-            });
+            })
           }
         })
-        .catch((e) => {
-          console.warn(`智能解析失败：${e}`);
-        });
+        .catch(e => {
+          console.warn(`智能解析失败：${e}`)
+        })
     },
 
     /**
      * 打开地址解析说明
      */
-    openExplain: function () {
+    openExplain() {
       this.setData({
         explainVisible: true
-      });
+      })
     },
 
     /**
      * 关闭地址解析说明
      */
-    closeExplain: function () {
+    closeExplain() {
       this.setData({
         explainVisible: false
-      });
+      })
     },
 
     /**
      * 切换是否保存地址簿
      */
-    changeSaveAddressStatus: function () {
+    changeSaveAddressStatus() {
       // 如果是第一次填写寄件人地址，强制设置为默认寄件地址
       if (this.mode == 1 && this.isFirst) {
-        return;
+        return
       }
       // 如果已经是默认寄件人，则不能取消默认状态，只能由另一个寄件人地址覆盖
 
@@ -816,130 +813,97 @@ export default {
 
       this.setData({
         saveAddress: !this.saveAddress
-      });
+      })
     },
 
     /**
      * 获取微信用户授权后的回调
      */
-    getUserInfo: function (e) {
+    getUserInfo(e) {
       if (e.detail.errMsg == 'getUserInfo:fail auth deny') {
-        uni.hideLoading();
-        this.closeAuthPopup();
-        console.log('用户拒绝授权');
-        return;
+        uni.hideLoading()
+        this.closeAuthPopup()
+        console.log('用户拒绝授权')
+        return
       }
-      login();
-      this.closeAuthPopup();
+      login()
+      this.closeAuthPopup()
     },
 
     // 关闭授权弹窗
-    closeAuthPopup: function () {
+    closeAuthPopup() {
       this.setData({
         authVisible: false
-      });
+      })
     },
 
     /**
      * 确认地址信息
      */
-    confirmAddress: function () {
-      if (!app.globalData.store.getters || !app.globalData.store.getters.userInfo) {
-        wxGetUserInfo().then((res) => {
-          if (!res) {
-            this.setData({
-              authVisible: true
-            });
-            return;
-          } else {
-            miniappLogin().then((res) => {
-              if (!res) {
-                uni.showModal({
-                  title: '温馨提示',
-                  content: '登录后才可进行更多操作，请登录',
-                  cancelText: '暂不登录',
-                  confirmText: '立即登录',
-                  cancelColor: '#333333',
-                  confirmColor: '#0659EE',
-                  success: function (res) {
-                    uni.hideLoading();
-
-                    if (res.confirm) {
-                      uni.navigateTo({
-                        url: '/pages/authorization/authorization'
-                      });
-                    } else if (res.cancel) {
-                      //
-                    }
-                  }
-                });
-                return;
-              }
-            });
-          }
-        });
-      }
+    async confirmAddress() {
+      const loginRes = await this.$handleUserLogin()
+      if (!loginRes) return
 
       if (!this.validateAddressConfirm(this.address)) {
-        return;
+        return
       }
 
-      const validateRes = validateAddress(this.address.province, this.address.city, this.address.district);
+      const validateRes = validateAddress(this.address.province, this.address.city, this.address.district)
 
       if (validateRes !== '') {
         uni.showToast({
           title: `请选择正确的${validateRes}信息`,
           icon: 'none'
-        });
-        return;
+        })
+        return
       }
 
-      uni.showLoading();
+      uni.showLoading()
 
       if (this.addressType) {
-        this.sendCodeAddress(this.addressType);
+        this.sendCodeAddress(this.addressType)
       } else {
         switch (this.mode) {
           case 1:
-            this.mode1();
-            break;
+            this.mode1()
+            break
 
           case 2:
-            this.mode2();
-            break;
+            this.mode2()
+            break
 
           case 3:
-            this.mode3();
-            break;
+            this.mode3()
+            break
 
           case 4:
-            this.mode4();
-            break;
+            this.mode4()
+            break
 
           case 5:
-            this.mode5();
-            break;
+            this.mode5()
+            break
 
           case 6:
-            this.mode6();
-            break;
+            this.mode6()
+            break
 
           case 7:
-            this.mode7();
-            break;
+            this.mode7()
+            break
 
           case 8:
-            this.mode8();
-            break;
+            this.mode8()
+            break
 
           case 9:
-            this.mode9();
-            break;
+            this.mode9()
+            break
           case 10:
-            this.mode10();
-            break;
+            this.mode10()
+            break
           default:
-            break;
+            break
         }
       }
     },
@@ -948,9 +912,9 @@ export default {
      * 寄件码地址处理
      */
     sendCodeAddress(addressType) {
-      let lastPage = getCurrentPages()[getCurrentPages().length - 2];
-      console.log(this.address);
-      const { province, city, district, address, name, phone } = { ...this.address };
+      const lastPage = getCurrentPages()[getCurrentPages().length - 2]
+      console.log(this.address)
+      const { province, city, district, address, name, phone } = { ...this.address }
 
       if (addressType === 1 || addressType === 2) {
         lastPage.setData({
@@ -963,7 +927,7 @@ export default {
             sendName: name,
             sendMobile: phone
           }
-        });
+        })
       }
 
       if (addressType === 3 || addressType === 4) {
@@ -977,160 +941,166 @@ export default {
             receiveName: name,
             receiveMobile: phone
           }
-        });
+        })
       }
-			// 寄件地址多选编辑
-			if (addressType === 5) {
-				let receive = lastPage.data.receive
-				const {index,...adressRest} = this.address
-				receive[index] = adressRest
-					lastPage.setData({
-							receive: receive
-					})
-			}
+      // 寄件地址多选编辑
+      if (addressType === 5) {
+        const receive = lastPage.data.receive
+        const { index, ...adressRest } = this.address
+        receive[index] = adressRest
+        lastPage.setData({
+          receive
+        })
+      }
 
       uni.navigateBack({
         delta: 1
-      });
+      })
     },
 
     /**
      * 编辑寄件人
      */
     async mode1() {
-      let lastPage = getCurrentPages()[getCurrentPages().length - 2];
+      const lastPage = getCurrentPages()[getCurrentPages().length - 2]
 
       if (this.address.id) {
-        delete this.address.id;
+        delete this.address.id
       }
 
       if (this.saveAddress) {
-        const res = await this.saveSendAddress(this.isFirst ? this.saveAddress : false);
+        const res = await this.saveSendAddress(this.isFirst ? this.saveAddress : false)
 
         if (!res) {
-          return;
+          return
         }
       }
 
       lastPage.setData({
         send: this.address
-      });
-      uni.setStorageSync('invitationOrderSend', this.address);
-      uni.setStorageSync('firstNewAddress', 'not');
+      })
+      uni.setStorageSync('invitationOrderSend', this.address)
+      uni.setStorageSync('firstNewAddress', 'not')
       uni.navigateBack({
         delta: 1
-      });
+      })
     },
 
     /**
      * 编辑订单中的编辑寄件人
      */
     async mode10() {
-      let lastPage = getCurrentPages()[getCurrentPages().length - 2];
+      const lastPage = getCurrentPages()[getCurrentPages().length - 2]
 
       if (this.address.id) {
-        delete this.address.id;
+        delete this.address.id
       }
 
       if (this.saveAddress) {
-        const res = await this.saveReceiveAddress();
+        const res = await this.saveReceiveAddress()
 
         if (!res) {
-          return;
+          return
         }
       }
 
       lastPage.setData({
-        ['address.recAddress']: this.address.address,
-        ['address.recCity']: this.address.city,
-        ['address.recCounty']: this.address.district,
-        ['address.recMan']: this.address.name,
-        ['address.recMobile']: app.globalData.store.getters.grayMap && app.globalData.store.getters.grayMap.grayForPhoneSplit ? changeTel(this.address.phone) : this.address.phone,
-        ['address.recProvince']: this.address.province
-      });
+        'address.recAddress': this.address.address,
+        'address.recCity': this.address.city,
+        'address.recCounty': this.address.district,
+        'address.recMan': this.address.name,
+        'address.recMobile':
+          app.globalData.store.getters.grayMap && app.globalData.store.getters.grayMap.grayForPhoneSplit
+            ? changeTel(this.address.phone)
+            : this.address.phone,
+        'address.recProvince': this.address.province
+      })
       uni.navigateBack({
         delta: 1
-      });
+      })
     },
     /**
-             * 编辑订单中的编辑寄件人
-             */
+     * 编辑订单中的编辑寄件人
+     */
     async mode9() {
-      let lastPage = getCurrentPages()[getCurrentPages().length - 2];
+      const lastPage = getCurrentPages()[getCurrentPages().length - 2]
 
       if (this.address.id) {
-        delete this.address.id;
+        delete this.address.id
       }
 
       if (this.saveAddress) {
-        const res = await this.saveSendAddress(this.isFirst ? this.saveAddress : false);
+        const res = await this.saveSendAddress(this.isFirst ? this.saveAddress : false)
 
         if (!res) {
-          return;
+          return
         }
       }
 
       lastPage.setData({
-        ['address.sendAddress']: this.address.address,
-        ['address.sendCity']: this.address.city,
-        ['address.sendCounty']: this.address.district,
-        ['address.sendMan']: this.address.name,
-        ['address.sendMobile']: app.globalData.store.getters.grayMap && app.globalData.store.getters.grayMap.grayForPhoneSplit ? changeTel(this.address.phone) : this.address.phone,
-        ['address.sendProvince']: this.address.province
-      });
-      uni.setStorageSync('firstNewAddress', 'not');
+        'address.sendAddress': this.address.address,
+        'address.sendCity': this.address.city,
+        'address.sendCounty': this.address.district,
+        'address.sendMan': this.address.name,
+        'address.sendMobile':
+          app.globalData.store.getters.grayMap && app.globalData.store.getters.grayMap.grayForPhoneSplit
+            ? changeTel(this.address.phone)
+            : this.address.phone,
+        'address.sendProvince': this.address.province
+      })
+      uni.setStorageSync('firstNewAddress', 'not')
       uni.navigateBack({
         delta: 1
-      });
+      })
     },
     // 清空当前信息
     clearData() {
       this.setData({
         address: {}
-      });
+      })
     },
 
     /**
      * 编辑收件人
      */
     async mode2() {
-      let lastPage = getCurrentPages()[getCurrentPages().length - 2];
+      const lastPage = getCurrentPages()[getCurrentPages().length - 2]
 
       if (this.address.id) {
-        delete this.address.id;
+        delete this.address.id
       }
 
       if (this.saveAddress) {
-        const res = await this.saveReceiveAddress();
+        const res = await this.saveReceiveAddress()
 
         if (!res) {
-          return;
+          return
         }
       }
 
       if (this.index === 'copy') {
-        let receive = lastPage.data.receive;
-        const data = { ...this.address, goodsType: '生活用品', packageCount: 1, weight: 1, remark: '' };
+        let receive = lastPage.data.receive
+        const data = { ...this.address, goodsType: '生活用品', packageCount: 1, weight: 1, remark: '' }
 
         if (receive[0].name) {
-          receive.push(data);
+          receive.push(data)
         } else {
-          receive = [data];
+          receive = [data]
         }
 
         lastPage.setData({
-          receive: receive
-        });
+          receive
+        })
         uni.setStorageSync('newOrderRecieve', receive)
       } else {
-        let lastReceive = lastPage.data.receive;
+        const lastReceive = lastPage.data.receive
         lastPage.setData({
-          ['receive[' + this.index + ']']: {
+          [`receive[${this.index}]`]: {
             ...this.address,
             goodsType: lastReceive.goodsType || '生活用品',
             packageCount: lastReceive.packageCount || 1,
             weight: lastReceive.weight || 1,
-            remark: lastReceive.remark || '',
+            remark: lastReceive.remark || ''
           }
         })
         // lastReceive[this.index] = {
@@ -1145,29 +1115,29 @@ export default {
 
       uni.navigateBack({
         delta: 1
-      });
+      })
     },
 
     /**
      * 添加收件人
      */
     async mode3() {
-      let lastPage = getCurrentPages()[getCurrentPages().length - 2];
-      let address = this.address;
-      address.goodsType = '生活用品';
-      address.weight = 1;
-      address.packageCount = 1;
-      address.remark = ''; // 保存到收件人地址簿
+      const lastPage = getCurrentPages()[getCurrentPages().length - 2]
+      const address = this.address
+      address.goodsType = '生活用品'
+      address.weight = 1
+      address.packageCount = 1
+      address.remark = '' // 保存到收件人地址簿
 
       if (this.saveAddress) {
-        const res = await this.saveReceiveAddress();
+        const res = await this.saveReceiveAddress()
 
         if (!res) {
-          return;
+          return
         }
       }
 
-      let receive = lastPage.data.receive;
+      let receive = lastPage.data.receive
       if (receive.length === 1) {
         const remark = receive[0].remark
         receive = this.validateNull(receive)
@@ -1179,92 +1149,92 @@ export default {
       }
       receive.push(address)
       lastPage.setData({
-        receive: receive
-      });
+        receive
+      })
       uni.setStorageSync('newOrderRecieve', receive)
       uni.navigateBack({
         delta: 1
-      });
+      })
     },
 
     /**
      * 新建寄件人地址簿
      */
     async mode4() {
-      const res = await this.saveSendAddress(this.saveAddress);
+      const res = await this.saveSendAddress(this.saveAddress)
 
       if (!res) {
-        return;
+        return
       }
 
       uni.navigateBack({
         delta: 1
-      });
+      })
     },
 
     /**
      * 新建收件人地址簿
      */
     async mode5() {
-      const res = await this.saveReceiveAddress();
+      const res = await this.saveReceiveAddress()
 
       if (!res) {
-        return;
+        return
       }
 
       uni.navigateBack({
         delta: 1
-      });
+      })
     },
 
     /**
      * 编辑寄件人地址簿
      */
     async mode6() {
-      const res = await this.updateSendAddress();
+      const res = await this.updateSendAddress()
 
       if (!res) {
-        return;
+        return
       }
 
       uni.navigateBack({
         delta: 1
-      });
+      })
     },
 
     /**
      * 编辑收件人地址簿
      */
     async mode7() {
-      const res = await this.updateReceiveAddress();
+      const res = await this.updateReceiveAddress()
 
       if (!res) {
-        return;
+        return
       }
 
       uni.navigateBack({
         delta: 1
-      });
+      })
     },
 
     /**
      * 智能填写编辑
      */
     mode8() {
-      let lastPage = getCurrentPages()[getCurrentPages().length - 2];
+      const lastPage = getCurrentPages()[getCurrentPages().length - 2]
       lastPage.setData({
-        ['before[' + this.index + ']']: this.intellAddress,
-        ['after[' + this.index + ']']: this.address
+        [`before[${this.index}]`]: this.intellAddress,
+        [`after[${this.index}]`]: this.address
       })
       uni.navigateBack({
         delta: 1
-      });
+      })
     },
 
     /**
      * 保存地址到寄件人地址簿
      */
-    saveSendAddress: async function (isDefault) {
+    async saveSendAddress(isDefault) {
       const res = await addOrUpdateAddress({
         type: 1,
         name: this.address.name,
@@ -1276,24 +1246,24 @@ export default {
         detail: this.address.address,
         isdefault: isDefault ? 1 : 0,
         isEffective: 1
-      });
+      })
 
       if (!res.status) {
         uni.showToast({
           title: res.message,
           icon: 'none',
           mask: true
-        });
-        return false;
+        })
+        return false
       }
 
-      return true;
+      return true
     },
 
     /**
      * 保存地址到收件人地址簿
      */
-    saveReceiveAddress: async function () {
+    async saveReceiveAddress() {
       const res = await addOrUpdateAddress({
         type: 2,
         name: this.address.name,
@@ -1303,7 +1273,7 @@ export default {
         city: this.address.city,
         country: this.address.district,
         detail: this.address.address,
-        isdefault: 0,
+        isdefault: 0
         // isdefault: isDefault ? 1 : 0,
         // receiveName: this.address.name,
         // receiveMobilePhone: app.globalData.store.getters.grayMap && app.globalData.store.getters.grayMap.grayForPhoneSplit ? changeTel(this.address.phone) : this.address.phone,
@@ -1311,24 +1281,24 @@ export default {
         // receivesenderCity: this.address.city,
         // receivsenderCountry: this.address.district,
         // receivesenderAddr: this.address.address
-      });
+      })
 
       if (!res.status) {
         uni.showToast({
           title: res.message,
           icon: 'none',
           mask: true
-        });
-        return false;
+        })
+        return false
       }
 
-      return true;
+      return true
     },
 
     /**
      * 更新寄件人地址簿
      */
-    updateSendAddress: async function () {
+    async updateSendAddress() {
       const res = await addOrUpdateAddress({
         id: this.address.id,
         type: 1,
@@ -1348,24 +1318,24 @@ export default {
         // senderAddr: this.address.address,
         // isDefault: this.saveAddress ? 1 : 0,
         // isEffective: 1
-      });
+      })
 
       if (!res.status) {
         uni.showToast({
           title: res.message,
           icon: 'none',
           mask: true
-        });
-        return false;
+        })
+        return false
       }
 
-      return true;
+      return true
     },
 
     /**
      * 更新收件人地址簿
      */
-    updateReceiveAddress: async function () {
+    async updateReceiveAddress() {
       const res = await addOrUpdateAddress({
         id: this.address.id,
         type: 2,
@@ -1376,38 +1346,38 @@ export default {
         city: this.address.city,
         country: this.address.district,
         detail: this.address.address,
-        isdefault: 0,
+        isdefault: 0
         // receiveName: this.address.name,
         // receiveMobilePhone: app.globalData.store.getters.grayMap && app.globalData.store.getters.grayMap.grayForPhoneSplit ? changeTel(this.address.phone) : this.address.phone,
         // receiveProvince: this.address.province,
         // receivesenderCity: this.address.city,
         // receivsenderCountry: this.address.district,
         // receivesenderAddr: this.address.address
-      });
+      })
 
       if (!res.status) {
         uni.showToast({
           title: res.message,
           icon: 'none',
           mask: true
-        });
-        return false;
+        })
+        return false
       }
 
-      return true;
+      return true
     },
 
     /**
      * 提交时校验地址信息
      */
-    validateAddressConfirm: function (address) {
+    validateAddressConfirm(address) {
       if (isBlank(address.name)) {
         uni.showToast({
           title: '姓名不能为空',
           icon: 'none',
           mask: true
-        });
-        return false;
+        })
+        return false
       }
 
       if (isBlank(address.phone)) {
@@ -1415,8 +1385,8 @@ export default {
           title: '联系电话不能为空',
           icon: 'none',
           mask: true
-        });
-        return false;
+        })
+        return false
       }
 
       if (isBlank(address.province) || isBlank(address.city) || isBlank(address.district)) {
@@ -1424,8 +1394,8 @@ export default {
           title: '省市区信息不完整',
           icon: 'none',
           mask: true
-        });
-        return false;
+        })
+        return false
       }
 
       if (isBlank(address.address)) {
@@ -1433,8 +1403,8 @@ export default {
           title: '详细地址不能为空',
           icon: 'none',
           mask: true
-        });
-        return false;
+        })
+        return false
       }
 
       if (!isMobileOrTel(address.phone)) {
@@ -1442,77 +1412,77 @@ export default {
           title: '联系电话格式有误',
           icon: 'none',
           mask: true
-        });
-        return false;
+        })
+        return false
       }
 
       if (address.address.length < 4 || address.address.length > 50) {
-        console.log(address.address.length);
+        console.log(address.address.length)
         uni.showToast({
           title: '详细地址必须在4-50个汉字之间',
           icon: 'none',
           mask: true
-        });
-        return false;
+        })
+        return false
       }
 
-      return true;
+      return true
     },
 
     /**
      * 输入时动态校验
      */
-    validateAddress: function (address) {
+    validateAddress(address) {
       if (isBlank(address.name)) {
-        return false;
+        return false
       }
 
       if (isBlank(address.phone)) {
-        return false;
+        return false
       }
 
       if (isBlank(address.province) || isBlank(address.city) || isBlank(address.district)) {
-        return false;
+        return false
       }
 
       if (isBlank(address.address)) {
-        return false;
+        return false
       }
 
-      return true;
+      return true
     },
 
     /**
      * 校验是否可以确认
      */
-    validateCanConfirm: function () {
+    validateCanConfirm() {
       this.$forceUpdate()
       if (this.validateAddress(this.address)) {
         this.setData({
           canConfirm: true
-        });
+        })
       } else {
         this.setData({
           canConfirm: false
-        });
+        })
       }
     },
 
-    validateNull: function (receive) {
+    validateNull(receive) {
       for (let i = 0; i < receive.length; i++) {
-        const flag = this.validateAddress(receive[i]);
+        const flag = this.validateAddress(receive[i])
 
         if (!flag) {
-          receive.splice(i--, 1);
+          receive.splice(i--, 1)
         }
       }
 
-      return receive;
+      return receive
     },
 
-    touchmove: function () { }
+    touchmove() {}
   }
-};
+}
 </script>
 <style scoped lang="scss">
 .wrapper {
@@ -1779,7 +1749,7 @@ export default {
 
 .jieXiBtn {
   display: inline-block;
-  background: #0659EE;
+  background: #0659ee;
   border-radius: 10rpx;
   color: #fff;
   font-size: 28rpx;
@@ -1797,7 +1767,7 @@ export default {
 }
 
 .save-address .clear-data {
-  color: #0659EE;
+  color: #0659ee;
 }
 
 .save-address text {
@@ -1820,7 +1790,7 @@ export default {
 .submit-bar .submit-btn {
   width: 600rpx;
   height: 80rpx;
-  background: #0659EE;
+  background: #0659ee;
   border-radius: 10rpx;
   color: #fff;
   font-size: 32rpx;
@@ -1876,7 +1846,7 @@ export default {
   width: 36rpx;
   height: 36rpx;
   border-radius: 50%;
-  background: #0659EE;
+  background: #0659ee;
   margin-left: 40rpx;
   margin-right: 20rpx;
   color: #fff;

@@ -229,8 +229,6 @@ import { debounce } from '@/utils/util'
 import {
   wxGetUserInfo,
   login,
-  miniappLogin,
-  wxLogin,
   activityDetailApi,
   lotteryHelpApi,
   judgeActivityValidityApi,
@@ -564,7 +562,7 @@ export default {
       }
     },
     onCheckStatus: debounce(async function() {
-      this.isLogin = await this.handleUserAuth()
+      this.isLogin = await this.$handleUserLogin()
       console.log('isLogin', this.isLogin)
       if (!this.isLogin) return false
       if (this.errCode === 509) {
@@ -580,7 +578,7 @@ export default {
       await this.checkEface()
     }, 1500),
     async onShowMethod() {
-      this.isLogin = await this.handleUserAuth()
+      this.isLogin = await this.$handleUserLogin()
       console.log('isLogin', this.isLogin)
       if (!this.isLogin) return false
       await this.recordActivitySource()
@@ -654,49 +652,6 @@ export default {
     closeEfacePopup() {
       this.efaceVisible = false
     },
-    async handleUserAuth() {
-      if (!app.globalData.store.getters || !app.globalData.store.getters.mobile) {
-        await wxGetUserInfo().then(async res => {
-          if (!res) {
-            this.setData({
-              authVisible: true
-            })
-            return false
-          }
-          await wxLogin()
-            .then(res => miniappLogin(res))
-            .then(res => {
-              console.log('res', res)
-              if (!res) {
-                uni.showModal({
-                  title: '温馨提示',
-                  content: '登录后才可进行更多操作，请登录',
-                  cancelText: '暂不登录',
-                  confirmText: '立即登录',
-                  cancelColor: '#333333',
-                  confirmColor: '#0659EE',
-                  success(res) {
-                    uni.hideLoading()
-
-                    if (res.confirm) {
-                      uni.navigateTo({
-                        url: '/pages/authorization/authorization'
-                      })
-                    } else if (res.cancel) {
-                      //
-                    }
-                  }
-                })
-                return false
-              }
-              return true
-            })
-        })
-      } else {
-        return true
-      }
-    },
-
     getUserInfo(e) {
       if (e.detail.errMsg == 'getUserInfo:fail auth deny') {
         uni.hideLoading()

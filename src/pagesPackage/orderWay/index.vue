@@ -1,93 +1,87 @@
 <template>
-
   <view class="express-detail">
-    <map style="width: 750rpx; height: 50vh;"
-         :latitude="latitude"
-         :longitude="longitude"
-         :scale="scale"
-         :markers="markers"
-         :include-points="points"
-         :polyline="polyline"
-         :rotate="0">
+    <map
+      style="width: 750rpx; height: 50vh;"
+      :latitude="latitude"
+      :longitude="longitude"
+      :scale="scale"
+      :markers="markers"
+      :include-points="points"
+      :polyline="polyline"
+      :rotate="0"
+    >
     </map>
-    <view class="express-company"
-          v-if="expressInfo">
+    <view v-if="expressInfo" class="express-company">
       <view class="express-company-column">
         <view class="express-company-column-left">
-          <image :src="expressList[options.expressNo]"
-                 class="express-company-image"></image>
+          <image :src="expressList[options.expressNo]" class="express-company-image"></image>
           <view class="express-status-info">
-            <view class="express-status hasExpress"
-                  v-if="!expressNull">{{expressInfo.traces[0].scanType}}</view>
-            <view class="express-status"
-                  v-else><text style="color: #0659EE;padding-right: 20rpx;">待揽收</text>暂无物流详情</view>
-            <view class="express-name">快递公司：{{expressNameList[options.expressNo] || ''}}</view>
+            <view v-if="!expressNull" class="express-status hasExpress">{{ expressInfo.traces[0].scanType }}</view>
+            <view v-else class="express-status"
+              ><text style="color: #0659EE;padding-right: 20rpx;">待揽收</text>暂无物流详情</view
+            >
+            <view class="express-name">快递公司：{{ expressNameList[options.expressNo] || '' }}</view>
           </view>
         </view>
         <view class="express-company-column-right">
-          <button class="share-btn"
-                  :plain="true"
-                  open-type="share">
-            <image src="../static/image/share.png"
-                   class="share-image"></image>
+          <button class="share-btn" :plain="true" open-type="share">
+            <image src="../static/image/share.png" class="share-image"></image>
             <text class="share-text">分享</text>
           </button>
         </view>
       </view>
     </view>
-    <view v-if="expressInfo"
-          class="express-info"
-          :class="showMore ? 'all' : ''"
-          @touchend="moveEnd"
-          @touchstart="moveStart">
-      <view class="express-info-header"
-            v-if="!showMore">
-        <view class="express-info-expressNo"
-              @tap.stop="copyValue(options.billCode)">
-          <text class="expressNo">运单号：{{options.billCode || ''}}</text>
-          <image class="copy"
-                 src="/static/images/express/copy.png"></image>
+    <view
+      v-if="expressInfo"
+      class="express-info"
+      :class="showMore ? 'all' : ''"
+      @touchend="moveEnd"
+      @touchstart="moveStart"
+    >
+      <view v-if="!showMore" class="express-info-header">
+        <view class="express-info-expressNo" @tap.stop="copyValue(options.billCode)">
+          <text class="expressNo">运单号：{{ options.billCode || '' }}</text>
+          <image class="copy" src="/static/images/express/copy.png"></image>
         </view>
       </view>
-      <view class="express-address"
-            v-if="!showMore && expressInfo.receiverAddress && expressInfo.senderAddress">
-        <text class="express-address-text">{{expressInfo.senderAddress.city}}</text>
-        <image class="express-address-image"
-               src="/pagesPackage/static/image/arrow@2x.png"></image>
-        <text class="express-address-text">{{expressInfo.receiverAddress.city}}</text>
+      <view v-if="!showMore && expressInfo.receiverAddress && expressInfo.senderAddress" class="express-address">
+        <text class="express-address-text">{{ expressInfo.senderAddress.city }}</text>
+        <image class="express-address-image" src="/pagesPackage/static/image/arrow@2x.png"></image>
+        <text class="express-address-text">{{ expressInfo.receiverAddress.city }}</text>
       </view>
-      <scroll-view class="scroll-detail"
-                   :scroll-y="true"
-                   :upper-threshold="0"
-                   @scroll.stop="detailScroll"
-                   @scrolltolower.stop="detailLower"
-                   @scrolltoupper.stop="hiddenMoreDetail">
-        <view class="express-info-detail"
-              ref="expressInfoDetail">
-          <view class="express-info-detail-null"
-                v-if="expressNull">
-            <image class="null-image"
-                   src="/pagesPackage/static/image/kong_wcp@2x.png"></image>
+      <scroll-view
+        class="scroll-detail"
+        :scroll-y="true"
+        :upper-threshold="0"
+        @scroll.stop="detailScroll"
+        @scrolltolower.stop="detailLower"
+        @scrolltoupper.stop="hiddenMoreDetail"
+      >
+        <view ref="expressInfoDetail" class="express-info-detail">
+          <view v-if="expressNull" class="express-info-detail-null">
+            <image class="null-image" src="/pagesPackage/static/image/kong_wcp@2x.png"></image>
             <view class="null-text">暂无物流详情</view>
           </view>
-          <view class="express-info-detail-column"
-                :class="index===0 ? 'active' : ''"
-                v-else
-                v-for="(item, index) in expressInfo.traces"
-                :key="index">
-            <view class="express-info-detail-time">{{item.scanDate}}</view>
+          <view
+            v-for="(item, index) in expressInfo.traces"
+            v-else
+            :key="index"
+            class="express-info-detail-column"
+            :class="index === 0 ? 'active' : ''"
+          >
+            <view class="express-info-detail-time">{{ item.scanDate }}</view>
             <view class="express-info-detail-content">
               <view class="express-info-detail-icon">
-                <image v-if="getExpressImage(item, index)"
-                       class="express-info-detail-image"
-                       :src="getExpressImage(item, index)"></image>
-                <view v-else
-                      class="point"
-                      :class="index===0 ? 'active' : ''"></view>
+                <image
+                  v-if="getExpressImage(item, index)"
+                  class="express-info-detail-image"
+                  :src="getExpressImage(item, index)"
+                ></image>
+                <view v-else class="point" :class="index === 0 ? 'active' : ''"></view>
               </view>
               <view class="express-info-detail-content">
-                <view class="express-info-detail-status">{{item.scanType}}</view>
-                <view class="express-info-detail-desc">{{item.desc}}</view>
+                <view class="express-info-detail-status">{{ item.scanType }}</view>
+                <view class="express-info-detail-desc">{{ item.desc }}</view>
               </view>
             </view>
           </view>
@@ -95,45 +89,35 @@
       </scroll-view>
     </view>
     <!-- 授权弹窗 -->
-    <van-popup :show="authVisible"
-               custom-class="popup"
-               position="bottom"
-               @touchmove.native.stop.prevent="touchmove"
-               @close="closeAuthPopup"
-               @click-overlay="closeAuthPopup">
+    <van-popup
+      :show="authVisible"
+      custom-class="popup"
+      position="bottom"
+      @touchmove.native.stop.prevent="touchmove"
+      @close="closeAuthPopup"
+      @click-overlay="closeAuthPopup"
+    >
       <view class="authPrinterTotol">
-        <view class="closePopup"
-              @tap="closeAuthPopup">x</view>
+        <view class="closePopup" @tap="closeAuthPopup">x</view>
         <view class="authText">欢迎使用中通快递管家</view>
-        <button class="authWxLogin"
-                open-type="getUserInfo"
-                @getuserinfo="getUserInfo"
-                lang="zh_CN">
-          <image src="/static/images/wxIco.png"
-                 class="wxIco"></image>
+        <button class="authWxLogin" open-type="getUserInfo" lang="zh_CN" @getuserinfo="getUserInfo">
+          <image src="/static/images/wxIco.png" class="wxIco"></image>
           <view>微信授权</view>
         </button>
       </view>
     </van-popup>
-
   </view>
 </template>
 
 <script>
-import vanPopup from '@/components/popup/index';
-import {
-  getTraceInfo,
-  wxGetUserInfo,
-  miniappLogin,
-  login,
-  wxLogin
-} from '../../utils/service';
-const utils = require('../../utils/util');
-const QQMapWX = require('../../utils/qqmap-wx-jssdk.min.js');
+import vanPopup from '@/components/popup/index'
+import { getTraceInfo, wxGetUserInfo, login } from '../../utils/service'
 
-const app = getApp()
-//地图自动缩放
-const autoScale = (mapData) => {
+const utils = require('../../utils/util')
+const QQMapWX = require('../../utils/qqmap-wx-jssdk.min.js')
+
+// 地图自动缩放
+const autoScale = mapData => {
   console.log(mapData)
   var retScale = 10
   var distance = mapData.result.routes[0].distance
@@ -173,6 +157,9 @@ const autoScale = (mapData) => {
   return retScale
 }
 export default {
+  components: {
+    vanPopup
+  },
   data() {
     return {
       authVisible: false,
@@ -189,51 +176,51 @@ export default {
         EMS: '/pagesPackage/static/image/eface/icon_ems@2x.png',
         YT: '/pagesPackage/static/image/eface/icon_yt@2x.png',
         YTO: '/pagesPackage/static/image/eface/icon_yt@2x.png',
-        JD:'https://fscdn.zto.com/fs21/M03/FF/36/CgRRhWO-YtWAJTq8AAAyq2q__GI624.png',
-        JT:'https://fscdn.zto.com/fs41/M07/26/2C/CgRReWO-Yw-AY9OYAAAWxVFmVeA333.png',
-        TT:'https://fscdn.zto.com/fs41/M04/26/3B/CgRReWO-Yy6AH5hVAAAfFYCjO-U850.png',
-        DBWL:'https://fscdn.zto.com/fs41/M0A/D1/CA/CgRRbWO-YvaALLnSAAAecV8tTKo253.png',
-        DNWL:'https://fscdn.zto.com/fs21/M01/C3/EA/CgRRhGO-Yv-AKCFNAAAg3o9xPcI151.png',
-        FWSY:'https://fscdn.zto.com/fs21/M00/C3/EA/CgRRhGO-YweANyrOAAAivnHwCqs091.png',
-        KYSY:'https://fscdn.zto.com/fs41/M06/D1/DA/CgRRbWO-YxaAJ-KGAAAnaa6WAf4254.png',
-        SNWL:'https://fscdn.zto.com/fs21/M03/C3/EA/CgRRhGO-YyaAPThcAAAqSzk7MMc002.png',
-        SURE:'https://fscdn.zto.com/fs41/M06/D1/DE/CgRRbWO-Yx-ACKQqAAAm81NpJcE148.png',
-        XFWL:'https://fscdn.zto.com/fs21/M01/C3/EA/CgRRhGO-YzeACjCGAAAfdkWt0UY148.png',
-        YCKY:'https://fscdn.zto.com/fs21/M00/C3/EA/CgRRhGO-Yz-ALmhKAAAeVmDe1oc180.png',
-        YSKD:'https://fscdn.zto.com/fs41/M00/26/46/CgRReWO-Y0eALPTDAAAqg2-NGx4601.png',
-        ZYKD:'https://fscdn.zto.com/fs21/M01/FF/37/CgRRhWO-Y1yAH_ohAAAnKPBBBMI352.png',
-        ZTOLL:'https://fscdn.zto.com/fs21/M02/FF/37/CgRRhWO-Y1aAXeu_AAAoX-Z3kUQ320.png',
-        YZKDBG:'https://fscdn.zto.com/fs41/M0A/D1/F4/CgRRbWO-Y06AEyT9AAAkypJ5Uts092.png'
+        JD: 'https://fscdn.zto.com/fs21/M03/FF/36/CgRRhWO-YtWAJTq8AAAyq2q__GI624.png',
+        JT: 'https://fscdn.zto.com/fs41/M07/26/2C/CgRReWO-Yw-AY9OYAAAWxVFmVeA333.png',
+        TT: 'https://fscdn.zto.com/fs41/M04/26/3B/CgRReWO-Yy6AH5hVAAAfFYCjO-U850.png',
+        DBWL: 'https://fscdn.zto.com/fs41/M0A/D1/CA/CgRRbWO-YvaALLnSAAAecV8tTKo253.png',
+        DNWL: 'https://fscdn.zto.com/fs21/M01/C3/EA/CgRRhGO-Yv-AKCFNAAAg3o9xPcI151.png',
+        FWSY: 'https://fscdn.zto.com/fs21/M00/C3/EA/CgRRhGO-YweANyrOAAAivnHwCqs091.png',
+        KYSY: 'https://fscdn.zto.com/fs41/M06/D1/DA/CgRRbWO-YxaAJ-KGAAAnaa6WAf4254.png',
+        SNWL: 'https://fscdn.zto.com/fs21/M03/C3/EA/CgRRhGO-YyaAPThcAAAqSzk7MMc002.png',
+        SURE: 'https://fscdn.zto.com/fs41/M06/D1/DE/CgRRbWO-Yx-ACKQqAAAm81NpJcE148.png',
+        XFWL: 'https://fscdn.zto.com/fs21/M01/C3/EA/CgRRhGO-YzeACjCGAAAfdkWt0UY148.png',
+        YCKY: 'https://fscdn.zto.com/fs21/M00/C3/EA/CgRRhGO-Yz-ALmhKAAAeVmDe1oc180.png',
+        YSKD: 'https://fscdn.zto.com/fs41/M00/26/46/CgRReWO-Y0eALPTDAAAqg2-NGx4601.png',
+        ZYKD: 'https://fscdn.zto.com/fs21/M01/FF/37/CgRRhWO-Y1yAH_ohAAAnKPBBBMI352.png',
+        ZTOLL: 'https://fscdn.zto.com/fs21/M02/FF/37/CgRRhWO-Y1aAXeu_AAAoX-Z3kUQ320.png',
+        YZKDBG: 'https://fscdn.zto.com/fs41/M0A/D1/F4/CgRRbWO-Y06AEyT9AAAkypJ5Uts092.png'
       },
       expressNameList: {
-        JD:'京东快递',
-        JT:'极兔速递',
-        SF:'顺丰快递',
-        ST:'申通快递',
-        TT:'天天快递',
-        YD:'韵达快递',
-        YT:'圆通快递',
-        EMS:'EMS',
-        GTO:'国通快递',
-        STO:'申通快递',
-        YTO:'圆通快递',
-        ZJS:'宅急送',
-        ZTO:'中通快递',
-        BEST:'百世快递',
-        DBWL:'德邦快递',
-        DNWL:'丹鸟物流',
-        FWSY:'丰网速运',
-        KYSY:'跨越速运',
-        SNWL:'苏宁物流',
-        SURE:'速尔快递',
-        XFWL:'信丰物流',
-        YCKY:'远成快运',
-        YSKD:'优速快递',
-        ZYKD:'众邮快递',
-        ZTOLL:'中通冷链',
-        YZKDBG:'邮政快递包裹'
+        JD: '京东快递',
+        JT: '极兔速递',
+        SF: '顺丰快递',
+        ST: '申通快递',
+        TT: '天天快递',
+        YD: '韵达快递',
+        YT: '圆通快递',
+        EMS: 'EMS',
+        GTO: '国通快递',
+        STO: '申通快递',
+        YTO: '圆通快递',
+        ZJS: '宅急送',
+        ZTO: '中通快递',
+        BEST: '百世快递',
+        DBWL: '德邦快递',
+        DNWL: '丹鸟物流',
+        FWSY: '丰网速运',
+        KYSY: '跨越速运',
+        SNWL: '苏宁物流',
+        SURE: '速尔快递',
+        XFWL: '信丰物流',
+        YCKY: '远成快运',
+        YSKD: '优速快递',
+        ZYKD: '众邮快递',
+        ZTOLL: '中通冷链',
+        YZKDBG: '邮政快递包裹'
       },
-      //本机环境
+      // 本机环境
       uniqueId: '',
       billCode: '',
       url: '',
@@ -253,17 +240,14 @@ export default {
       latitude: '',
       longitude: '',
       startY: ''
-    };
-  },
-  components: {
-    vanPopup
+    }
   },
   /**
    * 生命周期函数--监听页面加载
    */
-  onLoad: function (options) {
+  onLoad(options) {
     this.options = options
-    console.log('------orderWay options------', options);
+    console.log('------orderWay options------', options)
     // this.buildMakerAndLine({
     // 	receiverAddress: {
     // 	    area: "昆山市",
@@ -292,38 +276,33 @@ export default {
     // 	billCode: ""
     // })
   },
-  onShow: function () {
-    this.handleUserAuth()
-    // if (this.handleUserAuth()) {
-    // 	this.getTrace()
-    // }
+  async onShow() {
+    const loginRes = await this.$handleUserLogin()
+    if (!loginRes) return
+    this.getTrace()
   },
   onShareAppMessage(ops) {
-
-    let url = '/pagesPackage/orderWay/index?billCode=' + this.options.billCode + '&expressNo=' + this.options.expressNo + '&phone=' + this.options.phone;
+    const url = `/pagesPackage/orderWay/index?billCode=${this.options.billCode}&expressNo=${this.options.expressNo}&phone=${this.options.phone}`
     return {
       title: `运单号：${this.options.billCode}`,
       path: url,
       imageUrl: 'https://fscdn.zto.com/fs8/M01/65/A7/CgRUnWOX7fOAUDk-AAoVvl2Kyn8844.png',
-      success: function (res) {
-        console.log('res', res);
+      success(res) {
+        console.log('res', res)
       }
-    };
+    }
   },
   /**
    * 生命周期函数--监听页面隐藏
    */
-  onHide: function () { },
+  onHide() {},
   /**
    * 生命周期函数--监听页面卸载
    */
-  onUnload: function () { },
+  onUnload() {},
   methods: {
-    touchmove(e) {
-
-    },
-    detailScroll(e) {
-    },
+    touchmove(e) {},
+    detailScroll(e) {},
     moveStart(e) {
       this.startY = e.changedTouches[0].clientY
     },
@@ -332,154 +311,92 @@ export default {
       if (this.startY - e.changedTouches[0].clientY > 20) {
         this.showMore = true
       } else if (e.changedTouches[0].clientY - this.startY > 20) {
-        uni.createSelectorQuery().in(this).select('.express-info-detail').boundingClientRect(data => {
-          console.log("得到布局位置信息" + JSON.stringify(data));
-          console.log("节点离页面顶部的距离为" + data.top);
-          if (data.top === 1) {
-            this.showMore = false
-            return
-          }
-        }).exec();
-      }
-    },
-    /**
-     * 判断登录授权
-     */
-    handleUserAuth: function () {
-      let that = this
-      if (!app.globalData.store.getters.mobile || !app.globalData.store.getters.userInfo) {
-        wxGetUserInfo().then((res) => {
-          if (!res) {
-            this.setData({
-              authVisible: true
-            });
-            return false;
-          } else {
-            if (!app.globalData.store.getters.mobile || !app.globalData.store.getters.userInfo) {
-              wxLogin()
-                .then((res) => miniappLogin(res))
-                .then((res) => {
-                  console.log(res);
-
-                  if (!res) {
-                    uni.showModal({
-                      title: '温馨提示',
-                      content: '登录后才可进行更多操作，请登录',
-                      cancelText: '暂不登录',
-                      confirmText: '立即登录',
-                      cancelColor: '#333333',
-                      confirmColor: '#0659EE',
-                      success: function (res) {
-                        uni.hideLoading();
-
-                        if (res.confirm) {
-                          uni.navigateTo({
-                            url: '/pages/authorization/authorization'
-                          });
-                        } else if (res.cancel) {
-                          //
-                        }
-                      }
-                    });
-                    return false;
-                  } else {
-                    // this.setData({
-                    //   needLogin: true
-                    // })
-                    console.log(app.globalData.store.getters);
-                    that.getTrace()
-                    return true;
-                  }
-                });
-            } else {
-              that.getTrace()
-              return true;
+        uni
+          .createSelectorQuery()
+          .in(this)
+          .select('.express-info-detail')
+          .boundingClientRect(data => {
+            console.log(`得到布局位置信息${JSON.stringify(data)}`)
+            console.log(`节点离页面顶部的距离为${data.top}`)
+            if (data.top === 1) {
+              this.showMore = false
             }
-          }
-        });
-        return false;
+          })
+          .exec()
       }
-      that.getTrace()
-      return true;
     },
 
     /**
      * 获取用户信息
      */
-    getUserInfo: function (e) {
+    getUserInfo(e) {
       if (e.detail.errMsg == 'getUserInfo:fail auth deny') {
-        uni.hideLoading();
-        this.closeAuthPopup();
-        console.log('用户拒绝授权');
-        return;
-      } //登录
+        uni.hideLoading()
+        this.closeAuthPopup()
+        console.log('用户拒绝授权')
+        return
+      } // 登录
 
       login().then(() => {
-        this.onShowClone3389({});
+        this.onShowClone3389({})
         wxGetUserInfo().then(() => {
-          this.onShowClone3389({});
-        });
-        this.closeAuthPopup(); // 数据埋点
-      });
+          this.onShowClone3389({})
+        })
+        this.closeAuthPopup() // 数据埋点
+      })
     },
 
     /**
      * 关闭授权弹窗
      */
-    closeAuthPopup: function () {
+    closeAuthPopup() {
       this.setData({
         authVisible: false
-      });
+      })
     },
     getExpressImage(item, index) {
       if (item.scanType === '待揽收') {
         if (index === 0) {
           return '/pagesPackage/static/image/icon_yilanshou@2x.png'
-        } else {
-          return '/pagesPackage/static/image/yilanjian@2x.png'
         }
+        return '/pagesPackage/static/image/yilanjian@2x.png'
       }
       if (item.scanType === '运输中' || item.scanType === '退件-运输中') {
         if (index === 0) {
           return '/pagesPackage/static/image/icon_yunshuz@2x.png'
-        } else {
-          return '/pagesPackage/static/image/icon_qs_28@2x.png'
         }
+        return '/pagesPackage/static/image/icon_qs_28@2x.png'
       }
       if (item.scanType === '派件中') {
         if (index === 0) {
           return '/pagesPackage/static/image/paisongz@2x.png'
-        } else {
-          return '/pagesPackage/static/image/icon_ps@2x.png'
         }
+        return '/pagesPackage/static/image/icon_ps@2x.png'
       }
       if (item.scanType === '待取件') {
         if (index === 0) {
           return '/pagesPackage/static/image/daiqujian@2x.png'
-        } else {
-          return '/pagesPackage/static/image/daiqujian_gry@2x.png'
         }
+        return '/pagesPackage/static/image/daiqujian_gry@2x.png'
       }
       if (item.scanType === '已签收' || item.scanType === '退件-已签收') {
         if (index === 0) {
           return '/pagesPackage/static/image/yiqianshou@2x.png'
-        } else {
-          return '/pagesPackage/static/image/yiqianshou_gry@2x.png'
         }
+        return '/pagesPackage/static/image/yiqianshou_gry@2x.png'
       }
       return false
     },
     async getTrace() {
-      uni.showLoading();
+      uni.showLoading()
       const res = await getTraceInfo({
         billCode: this.options.billCode,
         expressNo: this.options.expressNo,
         phone: this.options.phone
       })
-      uni.hideLoading();
+      uni.hideLoading()
       if (res.status) {
         const express = { ...res.result }
-
 
         if (!res.result.traces || (res.result.traces && res.result.traces.length === 0)) {
           this.expressNull = true
@@ -501,7 +418,7 @@ export default {
           title: res.message,
           icon: 'none',
           mask: true
-        });
+        })
       }
     },
     detailLower(e) {
@@ -522,11 +439,10 @@ export default {
       } else {
         this.showMore = false
       }
-
     },
     copyValue(value) {
-      utils.copyValue(value);
-      console.log('占位：函数 copyValue 未声明');
+      utils.copyValue(value)
+      console.log('占位：函数 copyValue 未声明')
     },
     buildMakerAndLine2(mapData) {
       if (!mapData.senderAddress) return
@@ -537,34 +453,37 @@ export default {
       // 实例化API核心类
       var qqmapsdk = new QQMapWX({
         key: 'PXRBZ-7OARQ-Y7X54-GTARQ-DBCDS-WLFP3' // 必填
-      });
+      })
 
-      var that = this;
-      //调用地址解析接口
+      var that = this
+      // 调用地址解析接口
       qqmapsdk.geocoder({
-        //获取表单传入地址
-        address: senderAddress, //地址参数，例：固定地址，address: '北京市海淀区彩和坊路海淀西大街74号'
-        success: function (res) { //成功后的回调
-          var res = res.result;
-          var latitude = res.location.lat;
-          var longitude = res.location.lng;
+        // 获取表单传入地址
+        address: senderAddress, // 地址参数，例：固定地址，address: '北京市海淀区彩和坊路海淀西大街74号'
+        success(res) {
+          // 成功后的回调
+          var res = res.result
+          var latitude = res.location.lat
+          var longitude = res.location.lng
 
-          //根据地址解析在地图上标记解析地址位置
-          that.setData({ // 获取返回结果，放到markers及poi中，并在地图展示
+          // 根据地址解析在地图上标记解析地址位置
+          that.setData({
+            // 获取返回结果，放到markers及poi中，并在地图展示
             startPoint: {
-              latitude: latitude,
-              longitude: longitude
-            },
-          });
+              latitude,
+              longitude
+            }
+          })
           markers.push({
             id: 0,
             title: res.title,
-            latitude: latitude,
-            longitude: longitude,
-            iconPath: 'https://libs.zto.cn/app/ztzs/imgs/smApp-img/icon_wd.png', //图标路径
+            latitude,
+            longitude,
+            iconPath: 'https://libs.zto.cn/app/ztzs/imgs/smApp-img/icon_wd.png', // 图标路径
             width: 29,
             height: 29,
-            callout: { //可根据需求是否展示经纬度
+            callout: {
+              // 可根据需求是否展示经纬度
               content: mapData.senderAddress.city,
               fontSize: 14,
               color: '#ffffff',
@@ -574,42 +493,53 @@ export default {
               display: 'ALWAYS'
             }
           })
-          var nowAddress = mapData.traces[0].address.prov + mapData.traces[0].address.city + mapData.traces[0].address.area
-          var receiverAddress = mapData.receiverAddress ? mapData.receiverAddress.prov + mapData.receiverAddress.city + mapData.receiverAddress.area : ''
-          if (!mapData.traces[0].address.prov || !mapData.traces[0].address.city || nowAddress === senderAddress || nowAddress === receiverAddress) {
+          var nowAddress =
+            mapData.traces[0].address.prov + mapData.traces[0].address.city + mapData.traces[0].address.area
+          var receiverAddress = mapData.receiverAddress
+            ? mapData.receiverAddress.prov + mapData.receiverAddress.city + mapData.receiverAddress.area
+            : ''
+          if (
+            !mapData.traces[0].address.prov ||
+            !mapData.traces[0].address.city ||
+            nowAddress === senderAddress ||
+            nowAddress === receiverAddress
+          ) {
             if (!mapData.receiverAddress) {
               that.setData({
-                latitude: latitude,
-                longitude: longitude,
-                markers: markers
+                latitude,
+                longitude,
+                markers
               })
               return false
             }
-            //调用地址解析接口
+            // 调用地址解析接口
             qqmapsdk.geocoder({
-              //获取表单传入地址
-              address: receiverAddress, //地址参数，例：固定地址，address: '北京市海淀区彩和坊路海淀西大街74号'
-              success: function (resp) { //成功后的回调
-                var resp = resp.result;
-                var latitude = resp.location.lat;
-                var longitude = resp.location.lng;
+              // 获取表单传入地址
+              address: receiverAddress, // 地址参数，例：固定地址，address: '北京市海淀区彩和坊路海淀西大街74号'
+              success(resp) {
+                // 成功后的回调
+                var resp = resp.result
+                var latitude = resp.location.lat
+                var longitude = resp.location.lng
 
-                //根据地址解析在地图上标记解析地址位置
-                that.setData({ // 获取返回结果，放到markers及poi中，并在地图展示
+                // 根据地址解析在地图上标记解析地址位置
+                that.setData({
+                  // 获取返回结果，放到markers及poi中，并在地图展示
                   endPoint: {
-                    latitude: latitude,
-                    longitude: longitude
-                  },
-                });
+                    latitude,
+                    longitude
+                  }
+                })
                 markers.push({
                   id: 1,
                   title: resp.title,
-                  latitude: latitude,
-                  longitude: longitude,
-                  iconPath: 'https://libs.zto.cn/app/ztzs/imgs/smApp-img/icon_wd.png', //图标路径
+                  latitude,
+                  longitude,
+                  iconPath: 'https://libs.zto.cn/app/ztzs/imgs/smApp-img/icon_wd.png', // 图标路径
                   width: 29,
                   height: 29,
-                  callout: { //可根据需求是否展示经纬度
+                  callout: {
+                    // 可根据需求是否展示经纬度
                     content: mapData.receiverAddress.city,
                     fontSize: 14,
                     color: '#ffffff',
@@ -620,8 +550,8 @@ export default {
                   }
                 })
                 qqmapsdk.direction({
-                  mode: 'driving', //可选值：'driving'（驾车）、'walking'（步行）、'bicycling'（骑行），不填默认：'driving',可不填
-                  //from参数不填默认当前地址
+                  mode: 'driving', // 可选值：'driving'（驾车）、'walking'（步行）、'bicycling'（骑行），不填默认：'driving',可不填
+                  // from参数不填默认当前地址
                   from: {
                     latitude: that.startPoint.latitude,
                     longitude: that.startPoint.longitude
@@ -630,75 +560,85 @@ export default {
                     latitude: that.endPoint.latitude,
                     longitude: that.endPoint.longitude
                   },
-                  success: function (response) {
-                    var ret = response;
+                  success(response) {
+                    var ret = response
                     console.log(ret.result.routes[0].polyline)
-                    var coors = ret.result.routes[0].polyline,
-                      pl = [];
-                    //坐标解压（返回的点串坐标，通过前向差分进行压缩）
-                    var kr = 1000000;
+                    var coors = ret.result.routes[0].polyline
+                    var pl = []
+                    // 坐标解压（返回的点串坐标，通过前向差分进行压缩）
+                    var kr = 1000000
                     for (var i = 2; i < coors.length; i++) {
-                      coors[i] = Number(coors[i - 2]) + Number(coors[i]) / kr;
+                      coors[i] = Number(coors[i - 2]) + Number(coors[i]) / kr
                     }
-                    //将解压后的坐标放入点串数组pl中
+                    // 将解压后的坐标放入点串数组pl中
                     for (var i = 0; i < coors.length; i += 2) {
                       pl.push({
                         latitude: coors[i],
                         longitude: coors[i + 1]
                       })
                     }
-                    //设置polyline属性，将路线显示出来,将解压坐标第一个数据作为起点
+                    // 设置polyline属性，将路线显示出来,将解压坐标第一个数据作为起点
                     that.setData({
                       latitude: pl[0].latitude,
                       longitude: pl[0].longitude,
-                      polyline: [{
-                        points: pl,
-                        color: !mapData.traces[0].address.prov || !mapData.traces[0].address.city || nowAddress === senderAddress ? '#BDBDBD' : '#027AFF',
-                        width: 4
-                      }],
+                      polyline: [
+                        {
+                          points: pl,
+                          color:
+                            !mapData.traces[0].address.prov ||
+                            !mapData.traces[0].address.city ||
+                            nowAddress === senderAddress
+                              ? '#BDBDBD'
+                              : '#027AFF',
+                          width: 4
+                        }
+                      ],
                       startPoint: that.startPoint,
                       endPoint: that.endPoint,
                       // includePoints: {
                       //   padding: [100],
                       //   points: pl
                       // },
-                      markers: markers,
+                      markers,
                       scale: autoScale(response)
                     })
                   }
-                });
+                })
               }
             })
           } else {
-            //调用地址解析接口
+            // 调用地址解析接口
             qqmapsdk.geocoder({
-              //获取表单传入地址
-              address: nowAddress, //地址参数，例：固定地址，address: '北京市海淀区彩和坊路海淀西大街74号'
-              success: function (resp) { //成功后的回调
-                var resp = resp.result;
-                var latitude = resp.location.lat;
-                var longitude = resp.location.lng;
+              // 获取表单传入地址
+              address: nowAddress, // 地址参数，例：固定地址，address: '北京市海淀区彩和坊路海淀西大街74号'
+              success(resp) {
+                // 成功后的回调
+                var resp = resp.result
+                var latitude = resp.location.lat
+                var longitude = resp.location.lng
 
-                //根据地址解析在地图上标记解析地址位置
-                that.setData({ // 获取返回结果，放到markers及poi中，并在地图展示
+                // 根据地址解析在地图上标记解析地址位置
+                that.setData({
+                  // 获取返回结果，放到markers及poi中，并在地图展示
                   endPoint: {
-                    latitude: latitude,
-                    longitude: longitude
+                    latitude,
+                    longitude
                   },
                   startPoint2: {
-                    latitude: latitude,
-                    longitude: longitude
+                    latitude,
+                    longitude
                   }
-                });
+                })
                 markers.push({
                   id: 1,
                   title: resp.title,
-                  latitude: latitude,
-                  longitude: longitude,
-                  iconPath: 'https://libs.zto.cn/app/ztzs/imgs/smApp-img/icon_wd.png', //图标路径
+                  latitude,
+                  longitude,
+                  iconPath: 'https://libs.zto.cn/app/ztzs/imgs/smApp-img/icon_wd.png', // 图标路径
                   width: 29,
                   height: 29,
-                  callout: { //可根据需求是否展示经纬度
+                  callout: {
+                    // 可根据需求是否展示经纬度
                     content: mapData.traces[0].address.city,
                     fontSize: 14,
                     color: '#ffffff',
@@ -709,8 +649,8 @@ export default {
                   }
                 })
                 qqmapsdk.direction({
-                  mode: 'driving', //可选值：'driving'（驾车）、'walking'（步行）、'bicycling'（骑行），不填默认：'driving',可不填
-                  //from参数不填默认当前地址
+                  mode: 'driving', // 可选值：'driving'（驾车）、'walking'（步行）、'bicycling'（骑行），不填默认：'driving',可不填
+                  // from参数不填默认当前地址
                   from: {
                     latitude: that.startPoint.latitude,
                     longitude: that.startPoint.longitude
@@ -719,16 +659,16 @@ export default {
                     latitude: that.endPoint.latitude,
                     longitude: that.endPoint.longitude
                   },
-                  success: function (response) {
-                    var ret = response;
-                    var coors = ret.result.routes[0].polyline,
-                      pl = [];
-                    //坐标解压（返回的点串坐标，通过前向差分进行压缩）
-                    var kr = 1000000;
+                  success(response) {
+                    var ret = response
+                    var coors = ret.result.routes[0].polyline
+                    var pl = []
+                    // 坐标解压（返回的点串坐标，通过前向差分进行压缩）
+                    var kr = 1000000
                     for (var i = 2; i < coors.length; i++) {
-                      coors[i] = Number(coors[i - 2]) + Number(coors[i]) / kr;
+                      coors[i] = Number(coors[i - 2]) + Number(coors[i]) / kr
                     }
-                    //将解压后的坐标放入点串数组pl中
+                    // 将解压后的坐标放入点串数组pl中
                     for (var i = 0; i < coors.length; i += 2) {
                       pl.push({
                         latitude: coors[i],
@@ -736,52 +676,57 @@ export default {
                       })
                     }
 
-                    //设置polyline属性，将路线显示出来,将解压坐标第一个数据作为起点
+                    // 设置polyline属性，将路线显示出来,将解压坐标第一个数据作为起点
                     that.setData({
                       latitude: pl[0].latitude,
                       longitude: pl[0].longitude,
-                      polyline: [{
-                        points: pl,
-                        color: '#027AFF',
-                        width: 4
-                      }],
+                      polyline: [
+                        {
+                          points: pl,
+                          color: '#027AFF',
+                          width: 4
+                        }
+                      ],
                       startPoint: that.startPoint,
                       endPoint: that.endPoint,
                       // includePoints: {
                       //   padding: [100],
                       //   points: pl
                       // },
-                      markers: markers,
+                      markers,
                       scale: autoScale(response)
                     })
                     if (!mapData.receiverAddress) {
                       return
                     }
-                    //调用地址解析接口
+                    // 调用地址解析接口
                     qqmapsdk.geocoder({
-                      //获取表单传入地址
-                      address: receiverAddress, //地址参数，例：固定地址，address: '北京市海淀区彩和坊路海淀西大街74号'
-                      success: function (resp) { //成功后的回调
-                        var resp = resp.result;
-                        var latitude = resp.location.lat;
-                        var longitude = resp.location.lng;
+                      // 获取表单传入地址
+                      address: receiverAddress, // 地址参数，例：固定地址，address: '北京市海淀区彩和坊路海淀西大街74号'
+                      success(resp) {
+                        // 成功后的回调
+                        var resp = resp.result
+                        var latitude = resp.location.lat
+                        var longitude = resp.location.lng
 
-                        //根据地址解析在地图上标记解析地址位置
-                        that.setData({ // 获取返回结果，放到markers及poi中，并在地图展示
+                        // 根据地址解析在地图上标记解析地址位置
+                        that.setData({
+                          // 获取返回结果，放到markers及poi中，并在地图展示
                           endPoint2: {
-                            latitude: latitude,
-                            longitude: longitude
-                          },
-                        });
+                            latitude,
+                            longitude
+                          }
+                        })
                         markers.push({
                           id: 2,
                           title: resp.title,
-                          latitude: latitude,
-                          longitude: longitude,
-                          iconPath: 'https://libs.zto.cn/app/ztzs/imgs/smApp-img/icon_wd.png', //图标路径
+                          latitude,
+                          longitude,
+                          iconPath: 'https://libs.zto.cn/app/ztzs/imgs/smApp-img/icon_wd.png', // 图标路径
                           width: 29,
                           height: 29,
-                          callout: { //可根据需求是否展示经纬度
+                          callout: {
+                            // 可根据需求是否展示经纬度
                             content: mapData.receiverAddress.city,
                             fontSize: 14,
                             color: '#ffffff',
@@ -792,8 +737,8 @@ export default {
                           }
                         })
                         qqmapsdk.direction({
-                          mode: 'driving', //可选值：'driving'（驾车）、'walking'（步行）、'bicycling'（骑行），不填默认：'driving',可不填
-                          //from参数不填默认当前地址
+                          mode: 'driving', // 可选值：'driving'（驾车）、'walking'（步行）、'bicycling'（骑行），不填默认：'driving',可不填
+                          // from参数不填默认当前地址
                           from: {
                             latitude: that.startPoint2.latitude,
                             longitude: that.startPoint2.longitude
@@ -802,16 +747,16 @@ export default {
                             latitude: that.endPoint2.latitude,
                             longitude: that.endPoint2.longitude
                           },
-                          success: function (response) {
-                            var ret = response;
-                            var coors = ret.result.routes[0].polyline,
-                              pl = [];
-                            //坐标解压（返回的点串坐标，通过前向差分进行压缩）
-                            var kr = 1000000;
+                          success(response) {
+                            var ret = response
+                            var coors = ret.result.routes[0].polyline
+                            var pl = []
+                            // 坐标解压（返回的点串坐标，通过前向差分进行压缩）
+                            var kr = 1000000
                             for (var i = 2; i < coors.length; i++) {
-                              coors[i] = Number(coors[i - 2]) + Number(coors[i]) / kr;
+                              coors[i] = Number(coors[i - 2]) + Number(coors[i]) / kr
                             }
-                            //将解压后的坐标放入点串数组pl中
+                            // 将解压后的坐标放入点串数组pl中
                             for (var i = 0; i < coors.length; i += 2) {
                               pl.push({
                                 latitude: coors[i],
@@ -823,7 +768,7 @@ export default {
                               color: '#BDBDBD',
                               width: 4
                             })
-                            //设置polyline属性，将路线显示出来,将解压坐标第一个数据作为起点
+                            // 设置polyline属性，将路线显示出来,将解压坐标第一个数据作为起点
                             that.setData({
                               latitude: pl[0].latitude,
                               longitude: pl[0].longitude,
@@ -834,19 +779,18 @@ export default {
                               //   padding: [100],
                               //   points: pl
                               // },
-                              markers: markers,
+                              markers,
                               scale: autoScale(response)
                             })
                           }
-                        });
+                        })
                       }
                     })
                   }
-                });
+                })
               }
             })
           }
-
         }
       })
     },
@@ -859,34 +803,37 @@ export default {
       // 实例化API核心类
       var qqmapsdk = new QQMapWX({
         key: 'PXRBZ-7OARQ-Y7X54-GTARQ-DBCDS-WLFP3' // 必填
-      });
+      })
 
-      var that = this;
-      //调用地址解析接口
+      var that = this
+      // 调用地址解析接口
       qqmapsdk.geocoder({
-        //获取表单传入地址
-        address: senderAddress, //地址参数，例：固定地址，address: '北京市海淀区彩和坊路海淀西大街74号'
-        success: function (res) { //成功后的回调
-          var res = res.result;
-          var latitude = res.location.lat;
-          var longitude = res.location.lng;
+        // 获取表单传入地址
+        address: senderAddress, // 地址参数，例：固定地址，address: '北京市海淀区彩和坊路海淀西大街74号'
+        success(res) {
+          // 成功后的回调
+          var res = res.result
+          var latitude = res.location.lat
+          var longitude = res.location.lng
 
-          //根据地址解析在地图上标记解析地址位置
-          that.setData({ // 获取返回结果，放到markers及poi中，并在地图展示
+          // 根据地址解析在地图上标记解析地址位置
+          that.setData({
+            // 获取返回结果，放到markers及poi中，并在地图展示
             startPoint: {
-              latitude: latitude,
-              longitude: longitude
-            },
-          });
+              latitude,
+              longitude
+            }
+          })
           markers.push({
             id: 0,
             title: res.title,
-            latitude: latitude,
-            longitude: longitude,
-            iconPath: 'https://libs.zto.cn/app/ztzs/imgs/smApp-img/icon_wd.png', //图标路径
+            latitude,
+            longitude,
+            iconPath: 'https://libs.zto.cn/app/ztzs/imgs/smApp-img/icon_wd.png', // 图标路径
             width: 29,
             height: 29,
-            callout: { //可根据需求是否展示经纬度
+            callout: {
+              // 可根据需求是否展示经纬度
               content: mapData.senderAddress.city,
               fontSize: 14,
               color: '#ffffff',
@@ -898,39 +845,43 @@ export default {
           })
           if (!mapData.receiverAddress) {
             that.setData({
-              latitude: latitude,
-              longitude: longitude,
-              markers: markers
+              latitude,
+              longitude,
+              markers
             })
             return false
           }
-          var receiverAddress = mapData.receiverAddress.prov + mapData.receiverAddress.city + mapData.receiverAddress.area
+          var receiverAddress =
+            mapData.receiverAddress.prov + mapData.receiverAddress.city + mapData.receiverAddress.area
 
-          //调用地址解析接口
+          // 调用地址解析接口
           qqmapsdk.geocoder({
-            //获取表单传入地址
-            address: receiverAddress, //地址参数，例：固定地址，address: '北京市海淀区彩和坊路海淀西大街74号'
-            success: function (resp) { //成功后的回调
-              var resp = resp.result;
-              var latitude = resp.location.lat;
-              var longitude = resp.location.lng;
+            // 获取表单传入地址
+            address: receiverAddress, // 地址参数，例：固定地址，address: '北京市海淀区彩和坊路海淀西大街74号'
+            success(resp) {
+              // 成功后的回调
+              var resp = resp.result
+              var latitude = resp.location.lat
+              var longitude = resp.location.lng
 
-              //根据地址解析在地图上标记解析地址位置
-              that.setData({ // 获取返回结果，放到markers及poi中，并在地图展示
+              // 根据地址解析在地图上标记解析地址位置
+              that.setData({
+                // 获取返回结果，放到markers及poi中，并在地图展示
                 endPoint: {
-                  latitude: latitude,
-                  longitude: longitude
-                },
-              });
+                  latitude,
+                  longitude
+                }
+              })
               markers.push({
                 id: 1,
                 title: resp.title,
-                latitude: latitude,
-                longitude: longitude,
-                iconPath: 'https://libs.zto.cn/app/ztzs/imgs/smApp-img/icon_wd.png', //图标路径
+                latitude,
+                longitude,
+                iconPath: 'https://libs.zto.cn/app/ztzs/imgs/smApp-img/icon_wd.png', // 图标路径
                 width: 29,
                 height: 29,
-                callout: { //可根据需求是否展示经纬度
+                callout: {
+                  // 可根据需求是否展示经纬度
                   content: mapData.receiverAddress.city,
                   fontSize: 14,
                   color: '#ffffff',
@@ -941,8 +892,8 @@ export default {
                 }
               })
               qqmapsdk.direction({
-                mode: 'driving', //可选值：'driving'（驾车）、'walking'（步行）、'bicycling'（骑行），不填默认：'driving',可不填
-                //from参数不填默认当前地址
+                mode: 'driving', // 可选值：'driving'（驾车）、'walking'（步行）、'bicycling'（骑行），不填默认：'driving',可不填
+                // from参数不填默认当前地址
                 from: {
                   latitude: that.startPoint.latitude,
                   longitude: that.startPoint.longitude
@@ -951,49 +902,51 @@ export default {
                   latitude: that.endPoint.latitude,
                   longitude: that.endPoint.longitude
                 },
-                success: function (response) {
-                  var ret = response;
-                  var coors = ret.result.routes[0].polyline,
-                    pl = [];
-                  //坐标解压（返回的点串坐标，通过前向差分进行压缩）
-                  var kr = 1000000;
+                success(response) {
+                  var ret = response
+                  var coors = ret.result.routes[0].polyline
+                  var pl = []
+                  // 坐标解压（返回的点串坐标，通过前向差分进行压缩）
+                  var kr = 1000000
                   for (var i = 2; i < coors.length; i++) {
-                    coors[i] = Number(coors[i - 2]) + Number(coors[i]) / kr;
+                    coors[i] = Number(coors[i - 2]) + Number(coors[i]) / kr
                   }
-                  //将解压后的坐标放入点串数组pl中
+                  // 将解压后的坐标放入点串数组pl中
                   for (var i = 0; i < coors.length; i += 2) {
                     pl.push({
                       latitude: coors[i],
                       longitude: coors[i + 1]
                     })
                   }
-                  //设置polyline属性，将路线显示出来,将解压坐标第一个数据作为起点
+                  // 设置polyline属性，将路线显示出来,将解压坐标第一个数据作为起点
                   that.setData({
                     latitude: pl[0].latitude,
                     longitude: pl[0].longitude,
-                    polyline: [{
-                      points: pl,
-                      color: mapData.traces && mapData.traces[0].scanType === '已签收' ? '#027AFF' : '#BDBDBD',
-                      width: 4
-                    }],
+                    polyline: [
+                      {
+                        points: pl,
+                        color: mapData.traces && mapData.traces[0].scanType === '已签收' ? '#027AFF' : '#BDBDBD',
+                        width: 4
+                      }
+                    ],
                     startPoint: that.startPoint,
                     endPoint: that.endPoint,
                     // includePoints: {
                     //   padding: [100],
                     //   points: pl
                     // },
-                    markers: markers,
+                    markers,
                     scale: autoScale(response)
                   })
                 }
-              });
+              })
             }
           })
         }
       })
     }
   }
-};
+}
 </script>
 <style lang="scss" scoped>
 .express-info {
@@ -1078,7 +1031,7 @@ export default {
             background-color: #bdbdbd;
             border-radius: 50%;
             &.active {
-              background-color: #0659EE;
+              background-color: #0659ee;
             }
           }
           .express-info-detail-image {
@@ -1130,11 +1083,7 @@ export default {
       display: flex;
       align-items: center;
       padding: 30rpx 40rpx;
-      background: linear-gradient(
-        275deg,
-        rgba(168, 210, 242, 0.32) 0%,
-        rgba(255, 255, 255, 0.3) 100%
-      );
+      background: linear-gradient(275deg, rgba(168, 210, 242, 0.32) 0%, rgba(255, 255, 255, 0.3) 100%);
       .expressNo {
         font-size: 24rpx;
         font-weight: 400;
@@ -1192,7 +1141,7 @@ export default {
           font-weight: 500;
           color: #333333;
           &.hasExpress {
-            color: #0659EE;
+            color: #0659ee;
           }
         }
         .express-name {
