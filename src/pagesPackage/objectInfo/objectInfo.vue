@@ -150,7 +150,6 @@ export default {
       daishouMoney: '',
       daofuMoney: '',
       baojiaMoney: '',
-      errorTips: '请填写增值服务信息，或取消对应服务',
       errorDaiTips: '',
       errorDaoTips: '',
       errorBaoTips: ''
@@ -348,7 +347,7 @@ export default {
       }
 
       if (this.isDaiShou && !cod && cod !== 0) {
-        this.errorDaiTips = this.errorTips
+        this.errorDaiTips = '请填写代收金额'
         return
       }
       if (this.isDaiShou && (cod || cod === 0) && (cod <= 0 || cod > 10000)) {
@@ -357,7 +356,7 @@ export default {
       }
 
       if (this.isBaojia && !baojiaMoney && baojiaMoney !== 0) {
-        this.errorBaoTips = this.errorTips
+        this.errorBaoTips = '请填写保价金额'
         return
       }
       if (this.isBaojia && (baojiaMoney || baojiaMoney === 0) && (baojiaMoney <= 0 || cod > 200)) {
@@ -366,7 +365,7 @@ export default {
       }
 
       if (this.isDaoFu && !daofuMoney && daofuMoney !== 0) {
-        this.errorDaoTips = this.errorTips
+        this.errorDaoTips = '请填写到付金额'
         return
       }
       if (this.isDaoFu && (daofuMoney || daofuMoney === 0) && (daofuMoney <= 0 || daofuMoney > 30000)) {
