@@ -36,6 +36,7 @@ export default {
     // #ifdef  MP-WEIXIN
     if (query?.q) {
       q = decodeURIComponent(query.q) // 获取到二维码原始链接内容
+      app.globalData.zcatTrack('面单充值分享二维码-扫码', '微信扫码进来总次数')
     }
     // #endif
 
@@ -43,6 +44,7 @@ export default {
     if (app.globalData.qrCode) {
       // 支付宝扫码而来
       q = app.globalData.qrCode
+      app.globalData.zcatTrack('面单充值分享二维码-扫码', '支付宝扫码进来总次数')
     }
     // #endif
 
@@ -81,7 +83,7 @@ export default {
           } catch (error) {}
         } else {
           app.globalData.zcatTrack('面单充值分享二维码-扫码', '网点码直接进入充值')
-          uni.redirectTo({ url: '/pages/buySheet/buySheet?from=scanCode' })
+          uni.redirectTo({ url: '/pages/buySheet/buySheet?from=scanCode&customer=2' })
         }
       }
     },
