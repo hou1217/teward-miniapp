@@ -91,8 +91,14 @@ export default {
     }
   },
   watch: {
-    value(val) {
-      this.analysisAddress = val
+    value: {
+      handler(val) {
+        this.$nextTick(() => {
+          this.analysisAddress = val
+        })
+      },
+      immediate: true,
+      deep: true
     }
   },
   mounted() {},

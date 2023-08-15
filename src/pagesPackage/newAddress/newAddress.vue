@@ -376,7 +376,7 @@ export default {
         success(res) {
           const src = res.tempFilePaths[0]
           uni.navigateTo({
-            url: `/pages/components/photoUpdate/photoUpdate?src=${src}`
+            url: `/pages/components/photoUpdate/photoUpdate?from=newAddress&src=${src}`
           })
         }
       })
@@ -790,6 +790,14 @@ export default {
       this.blurAddress() // 地址 失焦
       this.validateTel() // 电话
       this.validateRegion() // 省市区
+    },
+    getCutPicInfo(e) {
+      this.address = {
+        ...this.address,
+        ...e.userInfo
+      }
+      this.regionText = e.regionText
+      this.intellAddress = e.intellAddress
     },
     submitBtn() {
       // 登录
