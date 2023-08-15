@@ -737,12 +737,14 @@ export default {
     },
     // 登录判断
     async needLogin() {
-      if (this.platfrom === 'weixin') {
-        this.loginStauts = await this.needLoginWechat()
-      }
-      if (this.platfrom === 'alipay') {
-        this.loginStauts = await this.needLoginAlipay()
-      }
+      // if (this.platfrom === 'weixin') {
+      //   this.loginStauts = await this.needLoginWechat()
+      // }
+      // if (this.platfrom === 'alipay') {
+      //   this.loginStauts = await this.needLoginAlipay()
+      // }
+      const loginRes = await this.$handleUserLogin()
+      this.loginStauts = loginRes
     },
     // 微信 - 登录判断方法
     needLoginWechat() {

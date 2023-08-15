@@ -174,32 +174,13 @@ function invokeAsync(url, params) {
           resolve(res.data)
         }
       },
-      fail(err) {
+      fail: async (err) => {
         // #ifdef MP-ALIPAY
         if (err.data && (err.data.statusCode === 'S208' || err.data.statusCode === 'S209')) {
           console.log('------------------invokeAsync1:',err)
           uni.hideLoading()
-          wxLogin()
-            .then(resAlLogin => alipayLogin(resAlLogin))
-            .then(async resMiniLogin => {
-              if (!resMiniLogin) {
-                uni.showModal({
-                  title: '温馨提示',
-                  content: '登录后才可进行更多操作，请登录',
-                  cancelText: '暂不登录',
-                  confirmText: '立即登录',
-                  cancelColor: '#333333',
-                  confirmColor: '#0659EE',
-                  success(res) {
-                    if (res.confirm) {
-                      uni.navigateTo({ url: '/pages/authorization/authorization' })
-                    }
-                  }
-                })
-                return false
-              }
-              resolve(err.data)
-            })
+          const loginRes = await handleUserLogin()
+          if(loginRes) resolve(err.data)
         }
         // #endif
         reject(err)

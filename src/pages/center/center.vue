@@ -160,7 +160,6 @@ import vanPopup from '@/components/popup/index'
 import {
   getCustomerUserInfo,
   wxGetUserInfo,
-  miniappLogin,
   login,
   wxLogin,
   cancelUserBind,

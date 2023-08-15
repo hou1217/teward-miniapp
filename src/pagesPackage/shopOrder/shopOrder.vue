@@ -209,8 +209,9 @@ export default {
   /**
    * 生命周期函数--监听页面显示
    */
-  onShow(e) {
-    if (!this.handleUserAuth()) return false
+  async onShow(e) {
+    const loginRes = await this.$handleUserLogin()
+    if (!loginRes) return
     this.getAbnormalDays()
     this.$refs.searchTimeRef.searchBlock({
       curr: 1
@@ -224,25 +225,27 @@ export default {
   /**
    * 页面相关事件处理函数--监听用户下拉动作
    */
-  onPullDownRefresh() {
+  async onPullDownRefresh() {
     uni.stopPullDownRefresh()
-    if (!this.handleUserAuth()) return false
+    const loginRes = await this.$handleUserLogin()
+    if (!loginRes) return
     this.getAbnormalDays()
     this.queryVariousIndices()
     this.countMiniProblemInfo()
   },
   methods: {
-    goAbnormalSetting() {
-      if (!this.handleUserAuth()) return false
+    async goAbnormalSetting() {
+      const loginRes = await this.$handleUserLogin()
+      if (!loginRes) return
       uni.navigateTo({
         url: `/pagesPackage/abnormal/abnormalSettings`
       })
     },
     // 小程序端异常配置查询
-    getAbnormalDays() {
-      if (!this.handleUserAuth()) {
-        return
-      }
+    async getAbnormalDays() {
+      const loginRes = await this.$handleUserLogin()
+      if (!loginRes) return
+
       getAbnormalDeploysMini({
         deployTypes: JSON.stringify([1, 2])
       }).then(res => {
@@ -296,51 +299,9 @@ export default {
     //   })
     // },
     // 判断登录授权
-    handleUserAuth() {
-      if (!app.globalData.store.getters || !app.globalData.store.getters.mobile) {
-        wxGetUserInfo().then(res => {
-          if (!res) {
-            this.setData({
-              authVisible: true
-            })
-            return false
-          }
-          if (!app.globalData.store.getters || !app.globalData.store.getters.mobile) {
-            wxLogin()
-              .then(res => miniappLogin(res))
-              .then(res => {
-                if (!res) {
-                  uni.showModal({
-                    title: '温馨提示',
-                    content: '登录后才可进行更多操作，请登录',
-                    cancelText: '暂不登录',
-                    confirmText: '立即登录',
-                    cancelColor: '#333333',
-                    confirmColor: '#0659EE',
-                    success(res) {
-                      uni.hideLoading()
-
-                      if (res.confirm) {
-                        uni.navigateTo({
-                          url: '/pages/authorization/authorization'
-                        })
-                      } else if (res.cancel) {
-                        //
-                      }
-                    }
-                  })
-                  return false
-                }
-                return true
-              })
-          } else {
-            return true
-          }
-        })
-        return false
-      }
-
-      return true
+    async handleUserAuth() {
+      const loginRes = await this.$handleUserLogin()
+      return loginRes
     },
     getUserInfo(e) {
       if (e.detail.errMsg == 'getUserInfo:fail auth deny') {
@@ -370,7 +331,7 @@ export default {
       console.log('占位：函数 touchmove 未声明')
     },
     // 快件跟踪
-    onTrack(e) {
+    async onTrack(e) {
       const eventId = ['waiting_collection', 'in_transit', 'logistics_signed']
       const temp = this.$refs.searchTimeRef.$data
       uni.setStorageSync('searchTime', {
@@ -380,14 +341,15 @@ export default {
         shopId: temp.shopId,
         shopName: temp.shopName
       })
-      if (!this.handleUserAuth()) return false
+      const loginRes = await this.$handleUserLogin()
+      if (!loginRes) return
       uni.navigateTo({
         url: `/my/order/order?current=${parseInt(e.currentTarget.id)}`
       })
     },
 
     // 异常订单
-    onAbnormal(e) {
+    async onAbnormal(e) {
       const eventId = ['overdue_delivery', 'overdue_collection', 'overdue_no_signed']
       const temp = this.$refs.searchTimeRef.$data
       uni.setStorageSync('searchTime', {
@@ -397,7 +359,8 @@ export default {
         shopId: temp.shopId,
         shopName: temp.shopName
       })
-      if (!this.handleUserAuth()) return false
+      const loginRes = await this.$handleUserLogin()
+      if (!loginRes) return
       uni.navigateTo({
         url: `/pagesPackage/abnormal/abnormal?current=${parseInt(e.currentTarget.id)}`
       })
@@ -428,7 +391,7 @@ export default {
     },
 
     // 时间范围查询
-    timeRangeEvent() {
+    async timeRangeEvent() {
       const temp = this.$refs.searchTimeRef.$data
       this.setData({
         beforeDate: temp.date.before,
@@ -436,18 +399,16 @@ export default {
         shopId: temp.shopId,
         shopName: temp.shopName
       })
-      if (!this.handleUserAuth()) {
-        return
-      }
+      const loginRes = await this.$handleUserLogin()
+      if (!loginRes) return
       this.queryVariousIndices()
       this.countMiniProblemInfo()
     },
 
     // 统计问题件数量
-    countMiniProblemInfo() {
-      if (!this.handleUserAuth()) {
-        return
-      }
+    async scountMiniProblemInfo() {
+      const loginRes = await this.$handleUserLogin()
+      if (!loginRes) return
       const param = {
         shopIds: JSON.stringify(this.shopId),
         querydate: JSON.stringify([this.beforeDate, this.afterDate])
@@ -469,9 +430,8 @@ export default {
 
     // 查询各个状态总量
     async queryVariousIndices() {
-      if (!this.handleUserAuth()) {
-        return
-      }
+      const loginRes = await this.$handleUserLogin()
+      if (!loginRes) return
 
       uni.showLoading({
         title: '加载中...',
@@ -520,13 +480,12 @@ export default {
     },
 
     // 搜索框查询
-    searchEvent(e) {
+    async searchEvent(e) {
       this.setData({
         searchValue: e.detail
       })
-      if (!this.handleUserAuth()) {
-        return
-      }
+      const loginRes = await this.$handleUserLogin()
+      if (!loginRes) return
       this.queryVariousIndices()
       this.countMiniProblemInfo()
     },
