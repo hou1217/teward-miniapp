@@ -359,10 +359,14 @@ export default {
     }
   },
   onLoad(options) {
+    console.log('options', options)
     this.from = options.from || 'center'
     app.globalData.zcatTrack('我的-面单充值', '面单充值')
     app.globalData.zcatTrack('电子面单列表页-充值', '充值按钮')
     this.options = options
+    if (options?.customer) {
+      app.globalData.zcatTrack('扫码-面单充值页', this.platfrom, options.customer)
+    }
   },
   async onShow() {
     app.globalData.zcatTrack('面单充值下单页', '下单页')
@@ -958,6 +962,9 @@ export default {
         }
         if (this.platfrom === 'alipay') {
           this.onPayAlipay()
+        }
+        if (this.options?.customer) {
+          app.globalData.zcatTrack('扫码-面单充值页', this.platfrom, this.options.customer)
         }
       }
     },
