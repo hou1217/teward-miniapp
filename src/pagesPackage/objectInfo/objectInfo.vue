@@ -348,6 +348,9 @@ export default {
 
       if (this.isDaiShou && !cod && cod !== 0) {
         this.errorDaiTips = '请填写代收金额'
+        if (this.isBaojia && !baojiaMoney && baojiaMoney !== 0) {
+          this.errorBaoTips = '请填写保价金额'
+        }
         return
       }
       if (this.isDaiShou && (cod || cod === 0) && (cod <= 0 || cod > 10000)) {
