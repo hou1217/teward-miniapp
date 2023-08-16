@@ -128,8 +128,11 @@ export default {
         text-align: center;
       }
     }
+    .success-tips {
+      margin-top: 30rpx;
+    }
     .err-tips {
-      margin-bottom: 20rpx;
+      margin-bottom: 30rpx;
       .tips-top {
         background: rgba(255, 153, 0, 0.1);
         color: #ff9900;
