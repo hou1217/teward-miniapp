@@ -271,7 +271,7 @@
 import vanPopup from '@/components/popup/index'
 import timePicker from '../../components/time-picker/index'
 import { queryOrderNumMixin } from '@/pagesPackage/mixins/queryOrderNumMixin'
-import { getBills, login, wxGetUserInfo, wxLogin, miniappLogin } from '../../utils/service'
+import { getBills, login, wxGetUserInfo } from '../../utils/service'
 import { formatDate, mGetDate, isNumber } from '../../utils/util'
 
 const utils = require('../../utils/util')
@@ -512,8 +512,9 @@ export default {
         url: '/pagesPackage/shopOrder/shopOrder'
       })
     },
-    handleToLogin() {
-      if (this.handleUserAuth()) {
+    async handleToLogin() {
+      const loginRes = await this.$handleUserLogin()
+      if (loginRes) {
         this.isLogin = !app.globalData.store.getters.userInfo ? true : !app.globalData.store.getters.mobile
         this.searchOrderList()
       }
@@ -746,13 +747,9 @@ export default {
     },
 
     // 查询订单
-    searchOrderList() {
-      if (!app.globalData.store.getters.mobile || !app.globalData.store.getters.userInfo) {
-        return
-      }
-      // if (!this.handleUserAuth()) {
-      // 	return;
-      // }
+    async searchOrderList() {
+      const loginRes = await this.$handleUserLogin()
+      if (!loginRes) return
 
       uni.showLoading()
       const params = {
@@ -875,54 +872,9 @@ export default {
     },
 
     // 判断登录授权
-    handleUserAuth() {
-      if (!app.globalData.store.getters || !app.globalData.store.getters.mobile) {
-        wxGetUserInfo().then(res => {
-          if (!res) {
-            this.setData({
-              authVisible: true
-            })
-            return false
-          }
-          if (!app.globalData.store.getters.mobile) {
-            wxLogin()
-              .then(res => miniappLogin(res))
-              .then(res => {
-                if (!res) {
-                  uni.showModal({
-                    title: '温馨提示',
-                    content: '登录后才可进行更多操作，请登录',
-                    cancelText: '暂不登录',
-                    confirmText: '立即登录',
-                    cancelColor: '#333333',
-                    confirmColor: '#0659EE',
-                    success(res) {
-                      uni.hideLoading()
-
-                      if (res.confirm) {
-                        uni.navigateTo({
-                          url: '/pages/authorization/authorization'
-                        })
-                      } else if (res.cancel) {
-                        //
-                      }
-                    }
-                  })
-                  return false
-                }
-                this.setData({
-                  isLogin: true
-                })
-                return true
-              })
-          } else {
-            return true
-          }
-        })
-        return false
-      }
-
-      return true
+    async handleUserAuth() {
+      const loginRes = await this.$handleUserLogin()
+      return loginRes
     },
 
     getUserInfo(e) {

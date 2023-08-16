@@ -259,10 +259,7 @@ import mobileVerification from './components/mobileVerification'
 import settlementModeConfirm from './components/settlementModeConfirm/settlementModeConfirm'
 import { showTip } from '@/utils/util'
 import {
-  wxGetUserInfo,
   wxLogin,
-  miniappLogin,
-  alipayLogin,
   getPayFee,
   phoneAuth,
   querySheetByMobile,
@@ -325,7 +322,8 @@ export default {
           event: 'confirm',
           active: true
         }
-      ]
+      ],
+      options: {}
     }
   },
   computed: {
@@ -361,6 +359,7 @@ export default {
     this.from = options.from || 'center'
     app.globalData.zcatTrack('我的-面单充值', '面单充值')
     app.globalData.zcatTrack('电子面单列表页-充值', '充值按钮')
+    this.options = options
   },
   async onShow() {
     app.globalData.zcatTrack('面单充值下单页', '下单页')
@@ -735,92 +734,14 @@ export default {
     },
     // 登录判断
     async needLogin() {
-      if (this.platfrom === 'weixin') {
-        this.loginStauts = await this.needLoginWechat()
-      }
-      if (this.platfrom === 'alipay') {
-        this.loginStauts = await this.needLoginAlipay()
-      }
-    },
-    // 微信 - 登录判断方法
-    needLoginWechat() {
-      return new Promise(resolve => {
-        if (!app.globalData.store.getters.mobile || !app.globalData.store.getters.userInfo) {
-          wxGetUserInfo().then(res => {
-            if (!res) {
-              this.setData({
-                authVisible: true
-              })
-              return false
-            }
-            if (!app.globalData.store.getters.mobile || !app.globalData.store.getters.userInfo) {
-              wxLogin()
-                .then(res => miniappLogin(res))
-                .then(res => {
-                  if (!res) {
-                    uni.showModal({
-                      title: '温馨提示',
-                      content: '登录后才可进行更多操作，请登录',
-                      cancelText: '暂不登录',
-                      confirmText: '立即登录',
-                      cancelColor: '#333333',
-                      confirmColor: '#0659EE',
-                      success(res) {
-                        uni.hideLoading()
-                        if (res.confirm) {
-                          uni.navigateTo({
-                            url: '/pages/authorization/authorization'
-                          })
-                        }
-                      }
-                    })
-                    resolve(false)
-                  }
-                  resolve(true)
-                })
-            } else {
-              resolve(true)
-            }
-          })
-        } else {
-          resolve(true)
-        }
-      })
-    },
-    // 支付宝 - 登录判断方法
-    needLoginAlipay() {
-      return new Promise(resolve => {
-        if (!app.globalData.store.getters.mobile) {
-          // 获取 auth_code （微信/支付宝通用）
-          wxLogin()
-            // code换取支付宝用户信息
-            .then(res => alipayLogin(res))
-            .then(res => {
-              if (!res) {
-                uni.showModal({
-                  title: '温馨提示',
-                  content: '登录后才可进行更多操作，请登录',
-                  cancelText: '暂不登录',
-                  confirmText: '立即登录',
-                  cancelColor: '#333333',
-                  confirmColor: '#0659EE',
-                  success(res) {
-                    uni.hideLoading()
-                    if (res.confirm) {
-                      uni.navigateTo({
-                        url: '/pages/authorization/authorization'
-                      })
-                    }
-                  }
-                })
-                resolve(false)
-              }
-              resolve(true)
-            })
-        } else {
-          resolve(true)
-        }
-      })
+      // if (this.platfrom === 'weixin') {
+      //   this.loginStauts = await this.needLoginWechat()
+      // }
+      // if (this.platfrom === 'alipay') {
+      //   this.loginStauts = await this.needLoginAlipay()
+      // }
+      const loginRes = await this.$handleUserLogin()
+      this.loginStauts = loginRes
     },
     // 立即充值
     onPay: debounce(function() {
