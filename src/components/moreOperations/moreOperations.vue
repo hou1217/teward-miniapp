@@ -2084,7 +2084,6 @@ export default {
     },
     // 原单重打
     onRepeat(e) {
-      console.log(e)
       if (e && e.repeat) {
         this.repeat_print = e.repeat
       }
@@ -2103,6 +2102,7 @@ export default {
       //     animation_cancel: false,
       //     cancel_show: true
       // });
+      this.queryUserPrintPrivacySetting()
     },
 
     // 电子面单列表选择
