@@ -1698,6 +1698,7 @@ export default {
       }
       this.efaceShow = false
       this.nowPrintShow = true
+      this.queryUserPrintPrivacySetting()
     },
     clearIncrementPop() {
       if (this.type === 'daishou') {
@@ -2556,6 +2557,7 @@ export default {
       // 	// 打印
       // 	this.printOrder(false);
       // }
+      this.queryUserPrintPrivacySetting()
     },
 
     // 打开偏好设置弹窗（打印设置事件）

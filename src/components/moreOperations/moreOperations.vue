@@ -1165,6 +1165,8 @@ export default {
       }
       this.efaceShow = false
       this.nowPrintShow = true
+      console.log('9090909-----')
+      this.queryUserPrintPrivacySetting()
     },
     clearIncrementPop() {
       if (this.type === 'daishou') {
