@@ -31,8 +31,8 @@ See [Configuration Reference](https://cli.vuejs.org/config/).
 ### 注意事项
 
 ```
-管家小号小程序
-1. 全局切换appid：wxfc9b372e215fef80
+管家2号小程序
+1. 全局切换appid：wx7786d6a843a21486
 2. 设置test: https://kdgjfat.zt-express.com
 3. 设置test2: https://kdgjfat.zt-express.com
 目前只支持 设置
