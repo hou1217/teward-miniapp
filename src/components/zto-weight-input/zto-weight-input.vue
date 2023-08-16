@@ -111,14 +111,23 @@ export default {
     handleInput(e) {
       let val = e.detail.value
       if (this.types === 'weight') {
-        // 将.和数字以外的文本全部删除
-        val = val.replace(/[^\.\d]/g, '')
-        // 只能出现一位小数点，且保留一位小数
-        val = val.replace(/([^\.]*\.[^\.]?).*/, '$1')
-        // 开始的0位于0-9前面，需要删除
-        val = val.replace(/^0+(?=[0-9])/, '')
-        // 小数点开始需要在前面补0
-        val = val.replace(/^\./, '0.')
+        val = val
+          .replace(/[^\d.]/g, '') // 清除“数字”和“.”以外的字符
+          .replace(/\.{2,}/g, '.') // 只保留第一个. 清除多余的
+          .replace(/^\./g, '') // 保证第一个为数字而不是.
+          .replace('.', '$#$')
+          .replace(/\./g, '')
+          .replace('$#$', '.')
+        if (val.indexOf('.') < 0 && val !== '') {
+          // 以上已经过滤，此处控制的是如果没有小数点，首位不能为类似于 01、02的金额
+          val = `${parseFloat(val)}`
+        } else if (val.indexOf('.') >= 0) {
+          val = val.replace(/^()*(\d+)\.(\d\d).*$/, '$1$2.$3') // 只能输入两个小数
+        }
+        if (val > this.max) {
+          val = this.max
+          showTip('重量需为大于0小于等于100kg', '', 2000)
+        }
       } else if (this.types === 'order') {
         // 将.和数字以外的文本全部删除
         val = val.replace(/[^\d]/g, '')

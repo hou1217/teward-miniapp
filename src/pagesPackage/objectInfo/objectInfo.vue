@@ -342,7 +342,7 @@ export default {
       }
 
       if (!weight || weight <= 0 || weight > 100) {
-        showTip('重量需为1~100kg', '', 2000)
+        showTip('重量需为大于0小于等于100kg', '', 2000)
         return
       }
 

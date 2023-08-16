@@ -94,7 +94,7 @@
               ><template slot="location">
                 <image
                   class="local-right-img"
-                  style="width:32rpx;height:32rpx;"
+                  style="width:32rpx;height:32rpx;margin-top:8rpx"
                   src="https://fscdn.zto.com/fs41/M07/F9/3C/CgRRbWTcfZGAEPp0AAANDCdMmE4737.png"
                 ></image>
               </template>
@@ -445,6 +445,7 @@ export default {
                 : '请选择省-市-区'
             // 效验
             this.validateForm()
+            this.isClearAble()
             showTip('识别成功', '', 2000)
           } else {
             showTip('智能解析失败，请重试', '', 2000)
@@ -839,7 +840,7 @@ export default {
       this.validateForm()
       const { errName, errTel, errRegion, errAddress } = this.errMsgObj
       if (errTel) {
-        showTip(errTel, '', 2000)
+        // showTip(errTel, '', 2000)
         return
       }
       if (!(errName || errTel || errRegion || errAddress)) {
