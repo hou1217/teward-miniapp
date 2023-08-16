@@ -950,10 +950,13 @@ export default {
       if (this.address.id) {
         delete this.address.id
       }
-      const res = await this.saveSendAddress(true)
-      if (!res) {
-        return
+      if(this.saveAddress){
+        const res = await this.saveSendAddress(true)
+        if (!res) {
+          return
+        }
       }
+      
       lastPage.setData({
         send: this.address
       })
@@ -968,10 +971,13 @@ export default {
       if (this.address.id) {
         delete this.address.id
       }
-      const res = await this.saveReceiveAddress()
-      if (!res) {
-        return
+      if(this.saveAddress){
+        const res = await this.saveReceiveAddress()
+        if (!res) {
+          return
+        }
       }
+      
       if (this.index === 'copy') {
         let receive = lastPage.data.receive
         const data = { ...this.address, goodsType: '生活用品', packageCount: 1, weight: 1, remark: '' }
@@ -1011,11 +1017,13 @@ export default {
       address.weight = 1
       address.packageCount = 1
       address.remark = '' // 保存到收件人地址簿
-
-      const res = await this.saveReceiveAddress()
-      if (!res) {
-        return
+      if(this.saveAddress){
+        const res = await this.saveReceiveAddress()
+        if (!res) {
+          return
+        }
       }
+      
 
       let receive = lastPage.data.receive
       if (receive.length === 1) {
@@ -1130,9 +1138,11 @@ export default {
       if (this.address.id) {
         delete this.address.id
       }
-      const res = await this.saveReceiveAddress()
-      if (!res) {
-        return
+      if(this.saveAddress){
+        const res = await this.saveReceiveAddress()
+        if (!res) {
+          return
+        }
       }
 
       lastPage.setData({
