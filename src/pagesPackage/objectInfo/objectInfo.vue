@@ -452,7 +452,7 @@ export default {
   padding: 0 32rpx;
   overflow: hidden;
   .goods-title {
-    margin-top: 48rpx;
+    margin-top: 24rpx;
     font-weight: $--font-weight-600;
     height: 40rpx;
     line-height: 40rpx;
@@ -484,7 +484,7 @@ export default {
       margin-left: 12rpx;
     }
     &.marginOne {
-      margin-top: 46rpx;
+      margin-top: 24rpx;
       border-bottom: 1rpx solid $--color-line-light;
     }
   }
@@ -495,7 +495,7 @@ export default {
   height: 900rpx;
   overflow: hidden;
   background: $--color-white;
-  padding-top: 48rpx;
+  padding-top: 24rpx;
   margin-top: 20rpx;
   .valueAdd-title {
     height: 40rpx;

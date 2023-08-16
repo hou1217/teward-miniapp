@@ -1,11 +1,11 @@
 <template>
   <view class="form-item">
     <view class="item-wrap item-wrap-sp">
-      <view class="info">{{ isSender ? '寄件人信息:' : '收件人信息:' }} </view>
+      <view class="info">{{ isSender ? '寄件人信息' : '收件人信息' }} </view>
       <view v-if="isShowBook" class="info-book" @tap="getWxAddress">
         <image
           class="info-book-img"
-          src="https://fscdn.zto.com/fs41/M02/4A/08/CgRReWTKCduAPw-HAAADhWgPpq4747.png"
+          src="https://fscdn.zto.com/fs41/M06/67/D6/CgRReWTcfZGAJpIAAAAIj_q8Byg794.png"
           mode=""
         />
         <view class="book-txt">地址簿</view>

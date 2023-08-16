@@ -35,7 +35,7 @@
             <view name="btnPicAnalysis" class="btn-img" @tap="picAnalysis">
               <image
                 class="btn-img-icon"
-                src="https://fscdn.zto.com/fs41/M01/4A/08/CgRReWTKCduAZO26AAADyHkJLN0992.png"
+                src="https://fscdn.zto.com/fs41/M05/67/D6/CgRReWTcfZGAItAEAAALaoXwMPs988.png"
                 mode=""
               />
               <text>图片识别</text>

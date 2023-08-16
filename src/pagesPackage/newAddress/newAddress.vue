@@ -95,7 +95,7 @@
                 <image
                   class="local-right-img"
                   style="width:32rpx;height:32rpx;"
-                  src="https://fscdn.zto.com/fs41/M01/DB/0A/CgRRbWTKCdqAfmfVAAAEqzHKFkM564.png"
+                  src="https://fscdn.zto.com/fs41/M07/F9/3C/CgRRbWTcfZGAEPp0AAANDCdMmE4737.png"
                 ></image>
               </template>
             </zto-name-input>
