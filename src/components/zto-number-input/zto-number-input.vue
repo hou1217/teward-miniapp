@@ -132,13 +132,13 @@ export default {
     position: absolute;
     content: '';
     right: 60rpx;
-    top: -12rpx;
+    top: -38rpx;
     width: 0;
     height: 0;
-    border-bottom: 7rpx solid $--bg-blue;
-    border-top: 7rpx solid transparent;
-    border-left: 14rpx solid transparent;
-    border-right: 14rpx solid transparent;
+    border-bottom: 22rpx solid $--bg-blue;
+    border-top: 22rpx solid transparent;
+    border-left: 13rpx solid transparent;
+    border-right: 13rpx solid transparent;
     opacity: 1;
   }
   .input-box {

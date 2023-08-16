@@ -4,7 +4,7 @@
       <zto-radio :checked="saveAddress" :disabled="isDisabled" />
       <text class="text">{{ !isSender ? '保存到地址簿' : '设为默认寄件人' }} </text>
     </view>
-    <view class="clear-btn" :class="{ disabled: !isClear }" @tap="clearData">清空</view>
+    <view class="clear-btn"  @tap="clearData">清空</view>
   </view>
 </template>
 <script>
