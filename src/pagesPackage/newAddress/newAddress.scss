@@ -162,6 +162,7 @@
     display: flex;
     justify-content: space-between;
     align-items: flex-start;
+    border-bottom: 1rpx solid $--color-line-light;
     .address-left {
       flex: 1;
       .form-item:last-child {
@@ -193,7 +194,7 @@
 
   .err-message {
     width: 400rpx;
-    font-size: 20rpx;
+    font-size: 24rpx;
     color: $--color-danger;
     height: 30rpx;
     line-height: 30rpx;

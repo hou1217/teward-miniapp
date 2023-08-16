@@ -2,9 +2,9 @@
   <block>
     <view class="send-footer-submit" catchtouchmove="true">
       <view class="submit-box">
-        <view :class="'default ' + (isSave ? '_default' : '')" @tap="onSave">
-          <icon v-if="isSave" type="success" size="15" color="#006AFF"></icon>
-          <icon v-else type="circle" size="15"></icon>
+        <!-- (isSave ? '_default' : '') -->
+        <view :class="'default '" @tap="onSave">
+          <zto-radio :checked="isSave" />
           <view class="default-text">
             <text>保存到地址簿</text>
           </view>
@@ -105,6 +105,8 @@ export default {
     .default {
       display: flex;
       align-items: center;
+      font-size: 28rpx;
+      color: #5c626c;
     }
 
     ._default {

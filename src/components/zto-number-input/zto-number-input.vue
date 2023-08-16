@@ -125,7 +125,7 @@ export default {
   width: 100%;
   height: 112rpx;
   box-sizing: border-box;
-  background: $--color-fill-weak;
+  background: $--bg-blue;
   padding: 32rpx;
   position: relative;
   &::before {
@@ -135,7 +135,7 @@ export default {
     top: -12rpx;
     width: 0;
     height: 0;
-    border-bottom: 7rpx solid $--color-fill-weak;
+    border-bottom: 7rpx solid $--bg-blue;
     border-top: 7rpx solid transparent;
     border-left: 14rpx solid transparent;
     border-right: 14rpx solid transparent;
@@ -148,7 +148,7 @@ export default {
       width: 176rpx;
       height: 36rpx;
       font-size: 28rpx;
-      color: #576176;
+      color: #5c626c;
       span {
         color: $--color-border-danger;
       }

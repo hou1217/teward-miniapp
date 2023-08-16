@@ -1,5 +1,5 @@
 <template>
-  <send-popup ref="popup" :bgColor="bgColor" title="批量识别示例">
+  <send-popup ref="popup" :bgColor="bgColor" :isMh="true" title="批量识别示例">
     <template slot="content">
       <view class="content">
         <view class="content-box">
@@ -95,7 +95,7 @@ export default {
       border-radius: 16rpx;
       background: #ffffff;
       margin-top: 0 auto;
-      margin-top: 32rpx;
+      margin-top: 20rpx;
       padding-bottom: 20rpx;
       display: flex;
       align-items: center;

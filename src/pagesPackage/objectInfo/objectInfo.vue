@@ -2,7 +2,7 @@
   <view class="container">
     <view class="topLines"></view>
     <view class="goods">
-      <view class="goods-title">物品类型：</view>
+      <view class="goods-title">物品类型</view>
       <goods-type-info
         ref="goodsTypeInfo"
         :currentGoodsType="currentGoodsType"
@@ -13,7 +13,7 @@
         @onChangeGoodsType="onChangeGoodsType"
         @input="onInputOtherGoodsType"
       ></goods-type-info>
-      <view class="goods-title">物品数量：</view>
+      <view class="goods-title">物品数量</view>
       <view class="wcount marginOne">
         <view class="baoguo">包裹数量</view>
         <view v-if="from === 'editExpress'" class="count">1<view class="dan">单</view></view>
@@ -42,7 +42,7 @@
       </view>
     </view>
     <view v-if="isShowAddValue" class="valueAdd">
-      <view class="valueAdd-title">增值服务：</view>
+      <view class="valueAdd-title">增值服务</view>
       <view v-if="isShowDaiItem" class="item firstItem">
         <view class="item-wrap">
           <view class="item-title">代收货款</view>
@@ -434,6 +434,7 @@ export default {
   height: 100%;
   box-sizing: border-box;
   overflow: hidden;
+  background: $--bg-blue;
 }
 .topLines {
   position: fixed;
@@ -512,6 +513,10 @@ export default {
     min-height: 112rpx;
     border-bottom: 1rpx solid $--color-line-light;
     overflow: hidden;
+    .item-title {
+      font-size: 28rpx;
+      color: $--color-text-secondarys;
+    }
     .item-wrap {
       width: 100%;
       height: 112rpx;

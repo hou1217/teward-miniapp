@@ -13,7 +13,12 @@
         ></analysis>
 
         <view class="form-items-wrap">
-          <item-top ref="itemTop" :isSender="isSender" @getWxAddress="getAddress('wechat')"></item-top>
+          <item-top
+            ref="itemTop"
+            :isSender="isSender"
+            :isShowBook="isShowBook"
+            @getWxAddress="getAddress('wechat')"
+          ></item-top>
           <template v-if="true">
             <zto-name-input
               ref="ztoNameInput"
@@ -89,7 +94,7 @@
               ><template slot="location">
                 <image
                   class="local-right-img"
-                  style="width:28rpx;height:28rpx;"
+                  style="width:32rpx;height:32rpx;"
                   src="https://fscdn.zto.com/fs41/M01/DB/0A/CgRRbWTKCdqAfmfVAAAEqzHKFkM564.png"
                 ></image>
               </template>
@@ -99,6 +104,7 @@
             ref="saveOrClear"
             :mode="mode"
             :isFirst="isFirst"
+            :isSender="isSender"
             :isClear="isClear"
             :isDisabled="isDisabled"
             :saveAddress="saveAddress"
@@ -108,7 +114,8 @@
         </view>
       </view>
     </view>
-    <zto-submit-btn ref="submitBtns" :disabled="!canClickConfirm" @submitBtn="submitBtn"></zto-submit-btn>
+    <!-- :disabled="!canClickConfirm" -->
+    <zto-submit-btn ref="submitBtns" :disabled="false" @submitBtn="submitBtn"></zto-submit-btn>
     <!-- 省-市-区选择弹框 -->
     <region ref="regionRef" :region-txt="regionText" @confirmDate="confirmRegion" @cancel="cancelRegion"></region>
     <!-- 授权弹窗 -->
@@ -244,6 +251,11 @@ export default {
         return false
       }
       return true
+    },
+    isShowBook() {
+      const { mode } = this
+
+      return mode !== 5 && mode !== 7 && mode !== 4 && mode !== 6
     }
   },
   watch: {
@@ -251,6 +263,10 @@ export default {
       handler(val) {
         // console.log('------address:', val)
         this.$nextTick(() => {
+          if (!val) {
+            this.SAddress = {}
+            return
+          }
           this.SAddress = JSON.parse(JSON.stringify(val))
         })
       },
@@ -799,6 +815,12 @@ export default {
       this.regionText = e.regionText
       this.intellAddress = e.intellAddress
     },
+    getReceiverInfo(e) {
+      this.address = {
+        ...this.address,
+        ...e
+      }
+    },
     submitBtn() {
       // 登录
       this.blurTel()
@@ -916,11 +938,9 @@ export default {
       if (this.address.id) {
         delete this.address.id
       }
-      if (this.saveAddress) {
-        const res = await this.saveSendAddress(this.isFirst ? this.saveAddress : false)
-        if (!res) {
-          return
-        }
+      const res = await this.saveSendAddress(true)
+      if (!res) {
+        return
       }
       lastPage.setData({
         send: this.address
@@ -936,11 +956,9 @@ export default {
       if (this.address.id) {
         delete this.address.id
       }
-      if (this.saveAddress) {
-        const res = await this.saveReceiveAddress()
-        if (!res) {
-          return
-        }
+      const res = await this.saveReceiveAddress()
+      if (!res) {
+        return
       }
       if (this.index === 'copy') {
         let receive = lastPage.data.receive
@@ -972,7 +990,8 @@ export default {
       uni.navigateBack({
         delta: 1
       })
-    }, // 添加收件人
+    },
+    // 添加收件人
     async mode3() {
       const lastPage = getCurrentPages()[getCurrentPages().length - 2]
       const address = this.address
@@ -981,11 +1000,9 @@ export default {
       address.packageCount = 1
       address.remark = '' // 保存到收件人地址簿
 
-      if (this.saveAddress) {
-        const res = await this.saveReceiveAddress()
-        if (!res) {
-          return
-        }
+      const res = await this.saveReceiveAddress()
+      if (!res) {
+        return
       }
 
       let receive = lastPage.data.receive
@@ -1006,10 +1023,10 @@ export default {
       uni.navigateBack({
         delta: 1
       })
-    }, // 新建寄件人地址簿
-
+    },
+    // 新建寄件人地址簿
     async mode4() {
-      const res = await this.saveSendAddress(this.saveAddress)
+      const res = await this.saveSendAddress(true)
 
       if (!res) {
         return
@@ -1018,8 +1035,8 @@ export default {
       uni.navigateBack({
         delta: 1
       })
-    }, // 新建收件人地址簿
-
+    },
+    // 新建收件人地址簿
     async mode5() {
       const res = await this.saveReceiveAddress()
 
@@ -1030,8 +1047,8 @@ export default {
       uni.navigateBack({
         delta: 1
       })
-    }, // 编辑寄件人地址簿
-
+    },
+    // 编辑寄件人地址簿
     async mode6() {
       const res = await this.updateSendAddress()
 
@@ -1054,8 +1071,8 @@ export default {
       uni.navigateBack({
         delta: 1
       })
-    }, // 智能填写编辑
-
+    },
+    // 智能填写编辑
     mode8() {
       const lastPage = getCurrentPages()[getCurrentPages().length - 2]
       lastPage.setData({
@@ -1066,9 +1083,8 @@ export default {
         delta: 1
       })
     },
-    /**
-     * 编辑订单中的编辑寄件人
-     */ async mode9() {
+    // 编辑订单中的编辑寄件人
+    async mode9() {
       const lastPage = getCurrentPages()[getCurrentPages().length - 2]
 
       if (this.address.id) {
@@ -1076,7 +1092,7 @@ export default {
       }
 
       if (this.saveAddress) {
-        const res = await this.saveSendAddress(this.isFirst ? this.saveAddress : false)
+        const res = await this.saveSendAddress(true)
 
         if (!res) {
           return
@@ -1096,21 +1112,15 @@ export default {
         delta: 1
       })
     },
-    /**
-     * 编辑订单中的编辑寄件人
-     */ async mode10() {
+    // 编辑订单中的编辑寄件人
+    async mode10() {
       const lastPage = getCurrentPages()[getCurrentPages().length - 2]
-
       if (this.address.id) {
         delete this.address.id
       }
-
-      if (this.saveAddress) {
-        const res = await this.saveReceiveAddress()
-
-        if (!res) {
-          return
-        }
+      const res = await this.saveReceiveAddress()
+      if (!res) {
+        return
       }
 
       lastPage.setData({
@@ -1124,8 +1134,8 @@ export default {
       uni.navigateBack({
         delta: 1
       })
-    }, // 保存地址到寄件人地址簿
-
+    },
+    // 保存地址到寄件人地址簿
     async saveSendAddress(isDefault) {
       const { name, phone, province, city, district, address } = this.address
       const res = await addOrUpdateAddress({
@@ -1166,8 +1176,8 @@ export default {
       }
 
       return true
-    }, // 更新寄件人地址簿
-
+    },
+    // 更新寄件人地址簿
     async updateSendAddress() {
       const res = await addOrUpdateAddress({
         id: this.address.id,
@@ -1179,7 +1189,7 @@ export default {
         city: this.address.city,
         country: this.address.district,
         detail: this.address.address,
-        isdefault: this.saveAddress ? 1 : 0
+        isdefault: 1
       })
 
       if (!res.status) {
@@ -1187,8 +1197,8 @@ export default {
         return false
       }
       return true
-    }, // 更新收件人地址簿
-
+    },
+    // 更新收件人地址簿
     async updateReceiveAddress() {
       const res = await addOrUpdateAddress({
         id: this.address.id,

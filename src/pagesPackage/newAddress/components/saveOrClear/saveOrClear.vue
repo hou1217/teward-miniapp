@@ -2,9 +2,7 @@
   <view class="check-btn-line">
     <view class="check-wrap" @tap="switchSave">
       <zto-radio :checked="saveAddress" :disabled="isDisabled" />
-      <text class="text"
-        >{{ (mode == 1 && !isFirst) || mode == 2 || mode == 3 ? '保存到地址簿' : '设为默认寄件人' }}
-      </text>
+      <text class="text">{{ !isSender ? '保存到地址簿' : '设为默认寄件人' }} </text>
     </view>
     <view class="clear-btn" :class="{ disabled: !isClear }" @tap="clearData">清空</view>
   </view>
@@ -19,6 +17,10 @@ export default {
       type: Number
     },
     isFirst: {
+      type: Boolean,
+      default: false
+    },
+    isSender: {
       type: Boolean,
       default: false
     },
@@ -69,7 +71,7 @@ export default {
 
     .text {
       margin-left: 10rpx;
-      font-size: 24rpx;
+      font-size: 28rpx;
       color: #666;
     }
   }
@@ -77,7 +79,7 @@ export default {
     width: 127rpx;
     height: 36rpx;
     text-align: center;
-    font-size: 26rpx;
+    font-size: 28rpx;
     color: $--color-primary;
     &.disabled {
       opacity: 0.5;
