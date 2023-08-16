@@ -2,84 +2,224 @@
 $--color-white: #fff !default;
 /*黑色*/
 $--color-black: #000 !default;
-/*主题色*/
-$--color-primary: #0279FF !default;
-/*辅助色*/
-$--color-secondary: #ff9515 !default;
-// $--sub-color: #ff9515 !default;
-/*点缀色*/
-$--color-adorn: #fff !default;
-/*提示色*/
-$--color-success: #6bdc46 !default;
-$--color-warning: #ff8c00 !default;
-$--color-warning-light: #ff9515 !default;
-$--color-warning-lighter: #fff1e0 !default;
-$--color-danger: #ff5e5e !default;
+/*主题色 常规*/
+$--color-primary: #006aff !default;
+/*浅色/白底悬浮/tag*/
+$--color-fill-weak: #E6F0FF !default;
+/*未选/禁用*/
+$--color-fill-unselected: #B3D2FF !default;
+/*悬浮*/
+$--color-fill-hover: #006aff !default;
+/*点击/按压*/
+$--color-fill-press: #006aff !default;
+
+
+/*功能色*/
+
+/*成功色*/
+$--color-success: #37c21b !default;
+/*成功色-press*/
+$--color-success-press: #278813 !default;
+/*成功色-hover*/
+$--color-success-hover: #73d45f !default;
+/*成功色-tag-press*/
+$--color-success-tag-press: #9BE18D !default;
+/*成功色-tag-hover*/
+$--color-success-tag-hover: #C3EDBB !default;
+/*成功色-tag*/
+$--color-success-tag: #EBF9E8 !default;
+
+/*警示色*/
+$--color-warning: #FF9900 !default;
+/*警示色-press*/
+$--color-warning-press: #B26B00 !default;
+/*警示色-hover*/
+$--color-warning-hover: #FFB84D !default;
+/*警示色-tag-press*/
+$--color-warning-tag-press: #FFCC80 !default;
+/*警示色-tag-hover*/
+$--color-warning-tag-hover: #FFE0B2 !default;
+/*警示色-tag*/
+$--color-warning-tag: #FFF5E6 !default;
+
+
+/*错误色*/
+$--color-danger: #EB2A33 !default;
+/*错误色-press*/
+$--color-danger-press: #A41D24 !default;
+/*错误色-hover*/
+$--color-danger-hover: #F16A70 !default;
+/*错误色-tag-press*/
+$--color-danger-tag-press: #F59499 !default;
+/*错误色-tag-hover*/
+$--color-danger-tag-hover: #F9BFC2 !default;
+/*错误色-tag*/
+$--color-danger-tag: #FDEAEB !default;
 $--color-info: #f2f2f2 !default;
 
-/*衍生色*/
-$--color-primary-light: mix($--color-white, $--color-primary, 80%) !default;
-$--color-secondary-light: mix($--color-white, $--color-secondary, 80%) !default;
-$--color-adorn-light: mix($--color-white, $--color-adorn, 80%) !default;
-$--color-success-light: mix($--color-white, $--color-success, 80%) !default;
-// $--color-warning-light: mix($--color-white, $--color-warning, 80%) !default;
-$--color-danger-light: mix($--color-white, $--color-danger, 80%) !default;
-$--color-info-light: mix($--color-white, $--color-info, 80%) !default;
 
-$--color-primary-lighter: mix($--color-white, $--color-primary, 90%) !default;
-$--color-secondary-lighter: mix(
-	$--color-white,
-	$--color-secondary,
-	90%
-) !default;
-$--color-adorn-lighter: mix($--color-white, $--color-adorn, 90%) !default;
-$--color-success-lighter: mix($--color-white, $--color-success, 90%) !default;
-// $--color-warning-lighter: mix($--color-white, $--color-warning, 90%) !default;
-$--color-danger-lighter: mix($--color-white, $--color-danger, 90%) !default;
-$--color-info-lighter: mix($--color-white, $--color-info, 90%) !default;
+/*拓展色*/
+$--color-purple: #7433FF !default;
+/*拓展色-press*/
+$--color-purple-press: #5124B2 !default;
+/*拓展色-hover*/
+$--color-purple-hover: #9E70FF !default;
+/*拓展色-tag-press*/
+$--color-purple-tag-press: #B999FF !default;
+/*拓展色-tag-hover*/
+$--color-purple-tag-hover: #D5C2FF !default;
+/*拓展色-tag*/
+$--color-purple-tag: #F1EBFF !default;
+
+/*链接色*/
+
+/*悬浮*/
+$--color-link-hover: #4D96FF !default;
+/*常规*/
+$--color-link-primary: #006AFF !default;
+/*点击/按压*/
+$--color-link-press: #0049B2 !default;
 
 /*文字颜色*/
-$--color-text-regular: #666 !default;
+
+/*特级文本色*/
+$--color-text-super: #000A19 !default;
+/*常规文本、文字按钮*/
+$--color-text-primarys: #1F2835 !default;
+/*次要/二级文本*/
+$--color-text-secondarys: #5C626C !default;
+/*三级文本/引用文字*/
+$--color-text-placeholder:  #999DA3 !default;
+/*不可用文字*/
+$--color-text-disabled: #C2C4C8 !default;
 $--color-text-primary: #333 !default;
 $--color-text-secondary: #999 !default;
-$--color-text-tip: #ccc !default;
-$--color-text-disable: #bbb !default;
+
+/*边框色*/
+
+/*浅色*/
+$--color-border-light: #E0E1E3 !default;
+/*常规*/
+$--color-border-primary: #006AFF !default;
+/*悬浮*/
+$--color-border-hover: #4D96FF !default;
+/*点击/按压*/
+$--color-border-press:  #0049B2 !default;
+/*报错*/
+$--color-border-danger: #EB2A33 !default;
+
+/*分割线色*/
+
+/*浅色*/
+$--color-line-light: #F5F5F6 !default;
+/*常规*/
+$--color-line-primary: #EBECED !default;
+/*深色*/
+$--color-line-strong: #D6D8DA !default;
+
+/*背景色*/
+
+/*白色背景色*/
+$--bg-white: #FFFFFF !default;
+/*浅蓝色背景色（卡片间）*/
+$--bg-blue: #F5F8FC !default;
+/*常规容器背景*/
+$--bg-primary: #F2F3F5 !default;
+/*禁用容器背景*/
+$--bg-disabled: #FAFAFA !default;
+
+
+/*按钮色*/
+
+/*未选/禁用*/
+$--color-button-primary-disabled: #B3D2FF !default;
+/*悬浮*/
+$--color-button-primary-hover:  #4D96FF !default;
+/*常规*/
+$--color-button-primary: #006AFF !default;
+/*点击/按压*/
+$--color-button-primary-press: #0049B2 !default;
+/*次级线框按钮*/
+$--color-button-secondary: #E0E1E3 !default;
+/*弱文字按钮*/
+$--color-button-weak:  #1F2835 !default;
+
 
 /*字体大小*/
-$--font-size-regular: 14rpx !default;
-$--font-size-small: 13rpx !default;
-$--font-size-large: 18rpx !default;
-$--font-line-height-primary: 24rpx !default;
 
-/*边框*/
-$--border-width-base: 1px !default;
-$--border-style-base: solid !default;
-$--border-color-base: #e6e6e6 !default;
-$--border-color-light: #efefef !default;
-$--border-color-lighter: #ebeef5 !default;
-$--border-color-extra-light: #f2f6fc !default;
-$--border-base: $--border-width-base $--border-style-base $--border-color-base !default;
+/*辅助文案/次要文案*/
+$--font-size-sm: 24rpx !default;
+/*正文-常规*/
+$--font-size-primary: 28rpx !default;
+/*标题-小*/
+$--font-size-title-sm: 32rpx !default;
+/*标题-中*/
+$--font-size-title-primary: 36rpx !default;
+/*标题-大*/
+$--font-size-title-lg: 40rpx !default;
+
+
+/*字重*/
+
+/*细体*/
+$--font-weight-300: 300 !default;
+/*常规*/
+$--font-weight-400: 400 !default;
+/*中等（半粗）*/
+$--font-weight-500: 500 !default;
+/*加粗*/
+$--font-weight-600: 600 !default;
 
 /*圆角*/
-$--border-radius-base: 4rpx !default;
-$--border-radius-small: 2rpx !default;
-$--border-radius-circle: 100% !default;
 
-/*背景*/
-$--color-background-primary: #f2f4f7 !default;
-$--color-background-secondary: #f3f7ff !default;
-$--color-background-adorn: #fff4f4 !default;
-$--color-background-danger: #fc6062 !default;
-$--color-background-danger-lighter: #fff9f9 !default;
-$--color-background-white: #ffffff !default;
+/*直角*/
+$--border-radius-none: 0rpx !default;
+/*圆角-小*/
+$--border-radius-sm: 12rpx !default;
+/*圆角-常规*/
+$--border-radius-primary: 24rpx !default;
+/*圆角-全圆角*/
+$--border-radius-lg: 50% !default;
+
+/*边框粗细*/
+
+/*无边框*/
+$--border-none: 0rpx !default;
+/*边框-小*/
+$--border-1: 1rpx !default;
+/*边框-常规*/
+$--border-2: 2rpx !default;
+/*边框-粗*/
+$--border-3: 3rpx !default;
+
+/*投影*/
+
+/*阴影-超小*/
+$--shadow-xs: 0px 1rpx 4rpx 0px rgba(0, 10, 25, 0.08) !default;
+/*阴影-小*/
+$--shadow-sm: 0px 4rpx 16rpx 0px rgba(0, 10, 25, 0.08) !default;
+/*阴影-中*/
+$--shadow-md: 0px 8rpx 24rpx 0px rgba(0, 10, 25, 0.12) !default;
+/*阴影-大*/
+$--shadow-lg: 0px 12rpx 32rpx 0px rgba(0, 10, 25, 0.16) !default;
+
+/*间距*/
+
+/*内间距-基础*/
+$--padding-base: 8rpx !default;
+/*内间距-超小*/
+$--padding-xs: 16rpx !default;
+/*内间距-小*/
+$--padding-sm: 24rpx !default;
+/*内间距-中*/
+$--padding-md: 32rpx !default;
+/*内间距-大*/
+$--padding-lg: 48rpx !default;
+/*内间距-超大*/
+$--padding-xl: 64rpx !default;
+
+
 $--color-background-seven: #f7f7f7 !default;
-$--color-background-third: #f3f3f3 !default;
-
-/*阴影*/
-$--box-shadow-base: 0 2rpx 4rpx rgba(0, 0, 0, 0.12), 0 0 6px rgba(0, 0, 0, 0.04) !default;
-$--box-shadow-dark: 0 2rpx 4rpx rgba(0, 0, 0, 0.12), 0 0 6px rgba(0, 0, 0, 0.12) !default;
-$--box-shadow-light: 0 2rpx 12rpx 0 rgba(0, 0, 0, 0.1) !default;
-
 
 $--send-footer-height: 112rpx !default;
 $--send-button-height: 84rpx !default;

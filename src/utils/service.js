@@ -6,7 +6,7 @@ const { zcat } = require('./zcat.uni.min.js')
 const CONTENT_TYPE = 'application/x-www-form-urlencoded; charset=UTF-8'
 
 export const ENV = 'pro'
-const TAG = 'kdgjv31533fat'
+const TAG = uni.getStorageSync('TAGValue') || 'kdgjv31510fat'
 
 export const baseUrl = {
   dev: 'https://kdgjxcx.gw-dev.ztosys.com',
@@ -164,7 +164,7 @@ function invokeAsync(url, params) {
       ...params,
       success(res) {
         if (res.data && (res.data.statusCode === 'S208' || res.data.statusCode === 'S209')) {
-          console.log(res.data,'208了------------------')
+          console.log(res.data, '208了------------------')
           uni.hideLoading()
           wxLogin()
             // #ifdef MP-WEIXIN
@@ -202,7 +202,7 @@ function invokeAsync(url, params) {
       fail(err) {
         // #ifdef MP-ALIPAY
         if (err.data && (err.data.statusCode === 'S208' || err.data.statusCode === 'S209')) {
-          console.log('------------------invokeAsync1:',err)
+          console.log('------------------invokeAsync1:', err)
           uni.hideLoading()
           wxLogin()
             .then(resAlLogin => alipayLogin(resAlLogin))
@@ -245,7 +245,7 @@ export const invokeAuthenticate = (url, params, version) => {
   // #ifdef MP-WEIXIN
   if (userDto && userDto.openid && userDto.openid != undefined && userDto.openid != 'undefined') {
     params.data.openid = userDto.openid
-  // #endif
+    // #endif
     params.header = {
       'content-type': CONTENT_TYPE,
       'X-Token': userDto.xToken,
@@ -258,7 +258,7 @@ export const invokeAuthenticate = (url, params, version) => {
     }
     if (ENV === 'test') {
       params.header['x-dubbo-tag'] = TAG
-    }else if (ENV === 'test3') {
+    } else if (ENV === 'test3') {
       params.header['x-dubbo-tag'] = TAG
     } else if (ENV === 'pre') {
       params.header['x-dubbo-tag'] = 'pre'
@@ -271,7 +271,7 @@ export const invokeAuthenticate = (url, params, version) => {
     if (url === `${baseUrl}/bindEorderAccount` || url === `${baseUrl}/loginWithAlipay` || url === `${baseUrl}/electronicRecharge/getAlipayWallet` || url === `${baseUrl}/createRechargeOrder` || url === `${baseUrl}/electronicRecharge/pageRechargeRecord` || url === `${baseUrl}/gainWorkOrderList` || url === `${baseUrl}/showWorkOrderDetail` || url === `${baseUrl}/workOrderAddComment` || url === `${baseUrl}/applyGroupManual` || url === `${baseUrl}/robotRecognizeMessage` || url === `${baseUrl}/queryShareAccount` || url === `${baseUrl}/addApplySheet`) {
       params.header['content-type'] = 'application/json;charset=UTF-8'
     }
-  // #ifdef MP-WEIXIN
+    // #ifdef MP-WEIXIN
   }
   // #endif
   return invokeAsync(url, params)
@@ -323,7 +323,7 @@ function invokePermitNoOpenid(url, params, _rm, version) {
   if (version) {
     params.header['X-Ca-Version'] = version
   }
-  console.log(url,'3')
+  console.log(url, '3')
   return invokeAsync(url, params)
 } // 获取级联数据
 
@@ -365,7 +365,7 @@ const FILE_BASE_NAME = 'tmp_base64src' // 自定义文件名
  * @param {Function} cb
  */
 
-export const base64src = function(base64data, cb) {
+export const base64src = function (base64data, cb) {
   // 变量的解构赋值。正则表达式获取数据、格式
   const [, format, bodyData] = /data:image\/(\w+);base64,(.*)/.exec(base64data) || []
 
@@ -625,8 +625,8 @@ export const deleteElectronicInfo = params => {
 
 export const deleteElectronicInfoNew = params => {
   return invokeAuthenticate(`${baseUrl}/delElectronic`, { data: params }, '1')
-} 
- // 删除电子面单
+}
+// 删除电子面单
 export const unbindElectronicAccount = params => {
   return invokeAuthenticate(`${baseUrl}/unbindElectronicAccount`, { data: params }, '1')
 }
@@ -951,11 +951,11 @@ export const editOrder = params => {
 
 export const parseAddressByImage = params => {
   return invokeAuthenticate(`${baseUrl}/parseAddressByImage`, { data: params })
-} 
+}
 // 图片智能解析new
 export const parseAddressByImageNew = params => {
-  return invokeAuthenticate(`${baseUrl}/parseAddressByImageNew`, { data: params },'1')
-} 
+  return invokeAuthenticate(`${baseUrl}/parseAddressByImageNew`, { data: params }, '1')
+}
 // -------------------------------------------------- 新建订单模块 end ---------------------------------------------------
 // --------------------------------------------------- 登录模块 start ---------------------------------------------------
 // 获取微信用户信息
@@ -965,7 +965,7 @@ export const wxGetUserInfo = () => {
     // 获取用户授权列表
     uni.getSetting({
       success: res => {
-        console.log(res,'用户授权列表')
+        console.log(res, '用户授权列表')
         // 判断是否已经授权获取用户信息
         if (res.authSetting['scope.userInfo']) {
           // 获取用户信息
@@ -1003,7 +1003,7 @@ export const wxGetUserInfo = () => {
 export const wxLogin = () => {
   return new Promise((resolve, reject) => {
     uni.login({
-      scopes:'auth_user',
+      scopes: 'auth_user',
       success: res => {
         console.log('获取登录凭证成功', res)
         resolve(res)
@@ -1024,7 +1024,7 @@ export const miniappLogin = params => {
   return new Promise((resolve, reject) => {
     invokePermitNoOpenid(`${baseUrl}/miniappLogin`, { data: params }, '', '3')
       .then(async res => {
-        console.log(res,'微信用户信息')
+        console.log(res, '微信用户信息')
         if (res.status) {
           zcat.setUserInfo({
             userId: res.result.userId, // 用户唯一标识
@@ -2294,4 +2294,12 @@ export const guideSaveMiniApi = params => {
 
 export const queryNoticeUnreadApi = params => {
   return invokeAuthenticate(`${baseUrl}/queryNoticeUnread`, { data: params }, '1')
+}
+// 获取隐私协议配置
+export const queryUserPrintPrivacySettingApi = params => {
+  return invokeAuthenticate(`${baseUrl}/queryUserPrintPrivacySetting`, { data: params }, '1')
+}
+// 保存隐私协议配置
+export const setOrUpdateUserPrintPrivacySettingApi = params => {
+  return invokeAuthenticate(`${baseUrl}/saveOrUpdateUserPrintPrivacySetting`, { data: params }, '1')
 }

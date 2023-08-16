@@ -846,6 +846,7 @@
 <script>
 import iIcon from '@/components/icon/index'
 import vanPopup from '@/components/popup/index'
+import { safeStateMixin } from '@/utils/mixins/safeStateMixin'
 const utils = require('@/utils/util')
 
 import {
@@ -873,6 +874,7 @@ export default {
     iIcon,
     vanPopup
   },
+  mixins: [safeStateMixin],
   data() {
     return {
       empty: 'https://fscdn.zto.com/fs1/M03/F8/64/wKhBFV3TgvWAfBTQAAA_DHcZ_gU690.png',
@@ -1190,6 +1192,8 @@ export default {
       }
       this.nowPrintShow = false
       this.executePrint(false)
+      this.setOrUpdateUserPrintPrivacySetting()
+
     },
     handleSureReprintOrder(e) {
       this.efaceList = e.detail.efaceList
@@ -1202,6 +1206,7 @@ export default {
         // 打印
         this.executePrint(false)
       }
+      this.queryUserPrintPrivacySetting()
     },
     handleSurePrintOrder(e) {
       this.efaceList = e.detail.efaceList
@@ -1693,6 +1698,7 @@ export default {
       }
       this.efaceShow = false
       this.nowPrintShow = true
+      this.queryUserPrintPrivacySetting()
     },
     clearIncrementPop() {
       if (this.type === 'daishou') {
@@ -2551,6 +2557,7 @@ export default {
       // 	// 打印
       // 	this.printOrder(false);
       // }
+      this.queryUserPrintPrivacySetting()
     },
 
     // 打开偏好设置弹窗（打印设置事件）

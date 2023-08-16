@@ -242,9 +242,19 @@
       {
         "path": "newAddress/newAddress",
         "style": {
-          "navigationBarBackgroundColor": "#3b95fa",
-          "navigationBarTextStyle": "white",
-          "enablePullDownRefresh": false
+          "enablePullDownRefresh": false,
+          "navigationBarTitleText": "",
+          "navigationBarTextStyle": "black",
+          "navigationBarBackgroundColor": "#F5F8FC"
+        }
+      },
+      {
+        "path": "objectInfo/objectInfo",
+        "style": {
+          "enablePullDownRefresh": false,
+          "navigationBarTitleText": "选择物品信息",
+          "navigationBarTextStyle": "black",
+          "navigationBarBackgroundColor": "#FFF"
         }
       },
       {
@@ -1081,11 +1091,10 @@
         {
           "path": "addressAnalysis/addressAnalysis",
           "style": {
-            "navigationBarBackgroundColor": "#3b95fa",
-            "navigationBarTextStyle": "white",
-            "navigationBarTitleText": "智能填写",
-            "backgroundColor": "#fff",
             "enablePullDownRefresh": false,
+            "navigationBarTextStyle": "black",
+            "navigationBarBackgroundColor": "#F5F8FC",
+            "navigationBarTitleText": "批量识别地址",
             "disableScroll": true
           }
         },

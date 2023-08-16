@@ -30,7 +30,7 @@ export const qrcodeMixin = {
           // 存储价格信息
           this.SET_PAY_PRICE_SITE(priceObj)
           app.globalData.zcatTrack('面单充值分享二维码-扫码', '商家码直接进入充值')
-          uni.redirectTo({ url: '/pages/buySheet/buySheet?from=scanCode' })
+          uni.redirectTo({ url: '/pages/buySheet/buySheet?from=scanCode&customer=1' })
         } else if (statusCode === 116) {
           console.log('未认证')
           uni.redirectTo({
