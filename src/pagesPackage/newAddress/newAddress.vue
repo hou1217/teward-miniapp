@@ -216,7 +216,8 @@ export default {
       intellAddress: '', // 是否保存到地址簿
       saveAddress: false, // 寄件码下单地址类型 1 是添加寄件地址 2 是编辑寄件地址 3是添加收件地址 4是编辑收件地址
       addressType: null,
-      isLogin: false
+      isLogin: false,
+      isFirstSure: true
       // 姓名错误提示
       // nameErrorTip: null,
       // 手机号错误提示
@@ -438,7 +439,10 @@ export default {
               ...this.address,
               ...address
             }
-            this.regionText = province && city && district ? `${province}-${city}-${district}` : '请选择省-市-区'
+            this.regionText =
+              temp.address.province && temp.address.city && temp.address.county
+                ? `${temp.address.province}-${temp.address.city}-${temp.address.county}`
+                : '请选择省-市-区'
             // 效验
             this.validateForm()
             showTip('识别成功', '', 2000)
@@ -589,6 +593,7 @@ export default {
     },
     // 校验表单-姓名
     validateName() {
+      if (this.isFirstSure) return
       const { name } = this.address
       let errName
       if (!name) {
@@ -646,6 +651,7 @@ export default {
     },
     // 校验表单-电话
     validateTel() {
+      if (this.isFirstSure) return
       const { phone } = this.address
       let errTel
       if (!phone) {
@@ -668,6 +674,7 @@ export default {
       }
     }, // 校验表单-省市区
     validateRegion() {
+      if (this.isFirstSure) return
       const { province, city, district } = this.address
       let errRegion
       if (!province || city === '市' || !city || !district || district === '区') {
@@ -776,6 +783,7 @@ export default {
       })
     }, // 校验表单-地址详情
     validateDetailAddress() {
+      if (this.isFirstSure) return
       const { address } = this.address
       const matchAddress = address && address.match(/[\u2E80-\uFE4F]/g)
       let errAddress
@@ -790,6 +798,7 @@ export default {
         ...this.errMsgObj,
         errAddress
       }
+      console.log('-----1111:', this.errMsgObj)
     },
     showRegion() {
       this.$refs.regionRef.showRegion()
@@ -802,10 +811,12 @@ export default {
       }
     }, // 校验表单
     validateForm() {
-      this.blurName() // 姓名 失焦 正则
-      this.blurAddress() // 地址 失焦
-      this.validateTel() // 电话
-      this.validateRegion() // 省市区
+      if (!this.isFirstSure) {
+        this.blurName() // 姓名 失焦 正则
+        this.blurAddress() // 地址 失焦
+        this.validateTel() // 电话
+        this.validateRegion() // 省市区
+      }
     },
     getCutPicInfo(e) {
       this.address = {
@@ -822,6 +833,7 @@ export default {
       }
     },
     submitBtn() {
+      this.isFirstSure = false
       // 登录
       this.blurTel()
       this.validateForm()
