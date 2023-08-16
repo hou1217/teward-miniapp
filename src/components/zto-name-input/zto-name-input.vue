@@ -270,7 +270,7 @@ export default {
 }
 .err-message {
   width: 400rpx;
-  font-size: 20rpx;
+  font-size: 24rpx;
   color: $--color-danger;
   height: 30rpx;
   line-height: 30rpx;

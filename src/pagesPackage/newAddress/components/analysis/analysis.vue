@@ -195,7 +195,7 @@ export default {
     /* textarea */
     .analysis-wrap-textarea {
       width: 100%;
-      height: 120rpx;
+      height: 90rpx;
       box-sizing: border-box;
       font-size: 28rpx;
       line-height: 36rpx;
@@ -209,7 +209,7 @@ export default {
     }
 
     .placeholder {
-      height: 120rpx;
+      height: 90rpx;
       color: $--color-text-disabled !important;
       font-size: 28rpx;
       line-height: 36rpx;
@@ -235,14 +235,14 @@ export default {
           width: 160rpx;
           height: 50rpx;
           box-sizing: border-box;
-          font-size: 24rpx;
+          font-size: 28rpx;
           color: $--color-text-secondarys;
           display: flex;
           align-items: center;
 
           .btn-img-icon {
-            width: 24rpx;
-            height: 24rpx;
+            width: 28rpx;
+            height: 28rpx;
             margin-right: 8rpx;
           }
 
@@ -264,13 +264,13 @@ export default {
           display: flex;
           justify-content: center;
           align-items: center;
-          font-size: 26rpx;
+          font-size: 28rpx;
           color: $--color-primary;
         }
         .analysis-btn {
-          width: 164rpx;
+          width: 152rpx;
           height: 56rpx;
-          font-size: 26rpx;
+          font-size: 28rpx;
           box-sizing: border-box;
           border: 2rpx solid $--color-border-light;
           color: $--color-button-weak;

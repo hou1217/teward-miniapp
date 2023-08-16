@@ -2,7 +2,7 @@
   <view class="form-item">
     <view class="item-wrap item-wrap-sp">
       <view class="info">{{ isSender ? '寄件人信息:' : '收件人信息:' }} </view>
-      <view class="info-book" @tap="getWxAddress">
+      <view v-if="isShowBook" class="info-book" @tap="getWxAddress">
         <image
           class="info-book-img"
           src="https://fscdn.zto.com/fs41/M02/4A/08/CgRReWTKCduAPw-HAAADhWgPpq4747.png"
@@ -21,6 +21,10 @@ export default {
     isSender: {
       type: Boolean,
       default: false
+    },
+    isShowBook: {
+      type: Boolean,
+      default: true
     }
   },
   data() {
@@ -41,7 +45,17 @@ export default {
 .form-item {
   box-sizing: border-box;
   min-height: 111rpx;
-  border-bottom: 1rpx solid $--color-line-light;
+  position: relative;
+  &::after {
+    position: absolute;
+    content: '';
+    left: -28rpx;
+    right: 0;
+    bottom: 0;
+    height: 1rpx;
+    background: $--color-line-light;
+    z-index: 10;
+  }
 
   .item-wrap {
     display: flex;

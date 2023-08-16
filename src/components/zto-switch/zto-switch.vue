@@ -38,11 +38,11 @@ export default {
 @import '@/scss/themeVar.scss';
 
 .zto-switch {
-  width: 72rpx;
-  height: 44rpx;
+  width: 80rpx;
+  height: 48rpx;
   position: relative;
   border: 2rpx solid #d8d8d8;
-  border-radius: 44rpx;
+  border-radius: 31rpx;
   transition: background 0.3s ease-in-out;
   background: #d8d8d8;
   box-sizing: border-box;
@@ -50,9 +50,9 @@ export default {
   .dot {
     position: absolute;
     left: 4rpx;
-    top: 3rpx;
-    width: 36rpx;
-    height: 36rpx;
+    top: 2rpx;
+    width: 40rpx;
+    height: 40rpx;
     background: #fff;
     box-shadow: 0 5rpx 3rpx 0 rgba(0, 0, 0, 0.1), 0 1rpx 0 0 rgba(98, 98, 98, 0.12), 0 4rpx 13rpx 0 rgba(0, 0, 0, 0.18);
     transition: left 0.3s ease-in-out;

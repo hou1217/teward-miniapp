@@ -28,6 +28,7 @@
       ref="submitAnalysisBtns"
       :isSave="isSave"
       :before="before"
+      :textareaValue="textareaValue"
       @onSave="onSave"
       @onEmpty="onEmpty"
       @intellAnalysis="intellAnalysis"
