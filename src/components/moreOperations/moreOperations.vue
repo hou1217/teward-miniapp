@@ -173,7 +173,10 @@
                   </view>
                   <view
                     v-if="
-                      index === selectEface && item.segmentInfo.serviceInfos && item.segmentInfo.serviceInfos.length > 0
+                      index === selectEface &&
+                        item.segmentInfo &&
+                        item.segmentInfo.serviceInfos &&
+                        item.segmentInfo.serviceInfos.length > 0
                     "
                     class="increment-info"
                   >
