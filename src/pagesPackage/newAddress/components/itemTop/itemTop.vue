@@ -78,11 +78,11 @@ export default {
         align-items: center;
         justify-content: flex-end;
         .info-book-img {
-          width: 24rpx;
-          height: 24rpx;
+          width: 28rpx;
+          height: 28rpx;
         }
         .book-txt {
-          font-size: 26rpx;
+          font-size: 28rpx;
           color: $--color-text-secondarys;
           margin-left: 4rpx;
         }

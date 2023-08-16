@@ -21,7 +21,7 @@
         </view>
       </view>
       <view
-        v-if="isShowClose && isFocusName && nameValue"
+        v-if="isShowClose && nameValue"
         class="clear-box clear-name"
         :class="$slots.location ? 'clear-name-other' : ''"
         @click.stop="clearName"

@@ -68,10 +68,10 @@
       <!-- 智能填写 -->
 
       <!-- 智能填写说明 -->
-      <view class="intelligent-fill-explain" @tap="openExplain">
+      <!--<view class="intelligent-fill-explain" @tap="openExplain">
         <i-icon type="feedback" :size="34" color="#999999" style="display: flex" />
         <text>地址识别说明和示例</text>
-      </view>
+      </view> -->
       <!-- 智能填写说明 -->
 
       <!-- 底部固定提交栏 -->
