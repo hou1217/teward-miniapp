@@ -838,8 +838,9 @@ export default {
       // 登录
       this.blurTel()
       this.validateForm()
+      this.validateDetailAddress()
       const { errName, errTel, errRegion, errAddress } = this.errMsgObj
-      if (errTel) {
+      if (errName || errTel ||  errRegion || errAddress) {
         // showTip(errTel, '', 2000)
         return
       }
