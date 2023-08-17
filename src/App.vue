@@ -24,8 +24,8 @@ export default {
     // #ifdef MP-ALIPAY
     if (obj.query?.qrCode) {
       const qrCode = decodeURIComponent(obj.query.qrCode)
-      console.log('qrCode', qrCode)
       this.globalData.qrCode = qrCode
+      this.globalData.zcatTrack('面单充值分享二维码-扫码', '支付宝扫码启动')
     }
     // #endif
   },

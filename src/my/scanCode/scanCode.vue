@@ -30,7 +30,8 @@ export default {
     }
   },
   onLoad(query) {
-    app.globalData.zcatTrack('面单充值分享二维码-扫码', '扫码进来总次数')
+    const qer = JSON.stringify(query)
+    app.globalData.zcatTrack('面单充值分享二维码-扫码', '扫码进来总次数', qer)
     let q = ''
 
     // #ifdef  MP-WEIXIN

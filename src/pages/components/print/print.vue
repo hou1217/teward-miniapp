@@ -873,7 +873,7 @@ export default {
     iIcon,
     vanPopup
   },
-  mixins: [safeStateMixin],
+  mixins: [safeStateMixin, printOrder],
   data() {
     return {
       empty: 'https://fscdn.zto.com/fs1/M03/F8/64/wKhBFV3TgvWAfBTQAAA_DHcZ_gU690.png',
@@ -1123,7 +1123,6 @@ export default {
       popType: '' //弹框类型
     }
   },
-  mixins: [printOrder],
   props: {
     print: {
       type: Boolean,
