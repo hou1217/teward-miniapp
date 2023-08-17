@@ -1,6 +1,5 @@
 <template>
   <block>
-    <!-- pages/components/photoUpdate/photoUpdate.wxml -->
     <image-cropper
       ref="imageCropperRef"
       :limit_move="false"
@@ -35,6 +34,7 @@ export default {
   data() {
     return {
       src: '',
+      from: '',
       width: 250,
 
       // 宽度
@@ -54,9 +54,8 @@ export default {
     }
   },
   onLoad(options) {
-    this.setData({
-      src: options.src
-    })
+    this.src = options.src || ''
+    this.from = options.from || ''
     uni.showLoading({
       title: '加载中'
     })
@@ -123,7 +122,6 @@ export default {
             uni.hideLoading()
             if (res.status) {
               const lastPage = getCurrentPages()[getCurrentPages().length - 2]
-              let regionErrorTip
               const userInfo = {
                 name: res.result.name,
                 phone: res.result.phone,
@@ -132,36 +130,39 @@ export default {
                 district: res.result.district,
                 address: res.result.address.slice(0, 50)
               }
-              lastPage.setData(
-                {
-                  nameErrorTip: isBlank(res.result.name) ? '请输入姓名' : null,
-                  phoneErrorTip: isBlank(res.result.phone) ? '请输入联系方式' : null,
-                  regionErrorTip: (regionErrorTip = validateAddress(
-                    res.result.province,
-                    res.result.city,
-                    res.result.district
-                  ))
-                    ? `请选择正确的${regionErrorTip}信息`
-                    : null,
-                  address: lastPage.data.address ? { ...lastPage.data.address, ...userInfo } : null,
-                  receiveInfo: lastPage.data.receiveInfo ? { ...lastPage.data.receiveInfo, ...userInfo } : null,
+              if (this.from === 'newAddress') {
+                const detail = {
+                  userInfo,
                   regionText:
                     res.result.province && res.result.city && res.result.district
                       ? `${res.result.province}-${res.result.city}-${res.result.district}`
                       : '请选择省-市-区',
                   intellAddress: res.result.ocrResult
-                },
-                () => {
-                  // lastPage.validateCanConfirm()
                 }
-              )
-              if (lastPage.data.stopForm) {
-                lastPage.setData({
-                  'stopForm.address': lastPage.data.stopForm.address
-                    ? `${lastPage.data.stopForm.address};${res.result.ocrResult}`
-                    : `${res.result.ocrResult}`
-                })
+                lastPage.$vm.getCutPicInfo(detail)
+              } else {
+                lastPage.setData(
+                  {
+                    address: lastPage.data.address ? { ...lastPage.data.address, ...userInfo } : null,
+                    regionText:
+                      res.result.province && res.result.city && res.result.district
+                        ? `${res.result.province}-${res.result.city}-${res.result.district}`
+                        : '请选择省-市-区',
+                    intellAddress: res.result.ocrResult
+                  },
+                  () => {
+                    // lastPage.validateCanConfirm()
+                  }
+                )
+                if (lastPage.data.stopForm) {
+                  lastPage.setData({
+                    'stopForm.address': lastPage.data.stopForm.address
+                      ? `${lastPage.data.stopForm.address};${res.result.ocrResult}`
+                      : `${res.result.ocrResult}`
+                  })
+                }
               }
+
               uni.navigateBack({
                 delta: 1
               })

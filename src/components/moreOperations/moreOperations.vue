@@ -173,7 +173,10 @@
                   </view>
                   <view
                     v-if="
-                      index === selectEface && item.segmentInfo.serviceInfos && item.segmentInfo.serviceInfos.length > 0
+                      index === selectEface &&
+                        item.segmentInfo &&
+                        item.segmentInfo.serviceInfos &&
+                        item.segmentInfo.serviceInfos.length > 0
                     "
                     class="increment-info"
                   >
@@ -688,6 +691,7 @@ import {
 } from '@/utils/service'
 import { BleUtil } from '@/service/blePrinter'
 import { checkStarTemplateAndUnNormalElectornic } from '@/utils/template_util'
+import { safeStateMixin } from '@/utils/mixins/safeStateMixin'
 
 const app = getApp()
 export default {
@@ -695,6 +699,7 @@ export default {
     iIcon,
     vanPopup
   },
+  mixins: [safeStateMixin],
   props: {
     supplierItem: {
       type: Object,
@@ -1160,6 +1165,8 @@ export default {
       }
       this.efaceShow = false
       this.nowPrintShow = true
+      console.log('9090909-----')
+      this.queryUserPrintPrivacySetting()
     },
     clearIncrementPop() {
       if (this.type === 'daishou') {
@@ -2014,6 +2021,8 @@ export default {
       } catch (e) {
         console.warn('获取面单', e)
       }
+
+      this.queryUserPrintPrivacySetting()
     },
 
     // 判断用户选中的模版是不是星联模版并且该电子面单是非普通电子面单
@@ -2073,10 +2082,10 @@ export default {
           daofuMoney: this.daofuMoney
         }
       })
+      this.setOrUpdateUserPrintPrivacySetting()
     },
     // 原单重打
     onRepeat(e) {
-      console.log(e)
       if (e && e.repeat) {
         this.repeat_print = e.repeat
       }
@@ -2095,6 +2104,7 @@ export default {
       //     animation_cancel: false,
       //     cancel_show: true
       // });
+      this.queryUserPrintPrivacySetting()
     },
 
     // 电子面单列表选择

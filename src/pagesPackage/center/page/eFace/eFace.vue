@@ -1660,41 +1660,39 @@ export default {
     },
     async openKefuApis() {
       let servicePath = uni.getStorageSync('servicePath')
-      if (!servicePath) {
-        try {
-          const { status, message, result } = await getWxKfLinkApi({})
-          if (status && result) {
-            servicePath = result
-            uni.setStorageSync('servicePath', result)
-          } else {
-            uni.showToast({
-              title: message,
-              icon: 'none'
-            })
-            return
-          }
-        } catch (error) {}
-      }
-      uni.openCustomerServiceChat({
-        // 客服信息
-        extInfo: {
-          url: servicePath // 客服链接 https://work.weixin.qq.com/xxxxxxxx
-        },
-        corpId: 'wwa73698b4cab77c40', // 企业ID wwed1ca4d3597eXXXX
-        showMessageCard: false, // 是否发送小程序气泡消息
-        sendMessageTitle: '查快递', // 气泡消息标题
-        sendMessagePath: 'pages/index/index.html', // 气泡消息小程序路径（一定要在小程序路径后面加上“.html”，如：pages/index/index.html）
-        sendMessageImg: '', // 气泡消息图片
-        success(res) {
-          console.log('success', JSON.stringify(res))
-        },
-        fail(err) {
+      try {
+        const { status, message, result } = await getWxKfLinkApi({})
+        if (status && result) {
+          servicePath = result
+          uni.setStorageSync('servicePath', result)
+          uni.openCustomerServiceChat({
+            // 客服信息
+            extInfo: {
+              url: servicePath // 客服链接 https://work.weixin.qq.com/xxxxxxxx
+            },
+            corpId: 'wwa73698b4cab77c40', // 企业ID wwed1ca4d3597eXXXX
+            showMessageCard: false, // 是否发送小程序气泡消息
+            sendMessageTitle: '查快递', // 气泡消息标题
+            sendMessagePath: 'pages/index/index.html', // 气泡消息小程序路径（一定要在小程序路径后面加上“.html”，如：pages/index/index.html）
+            sendMessageImg: '', // 气泡消息图片
+            success(res) {
+              console.log('success', JSON.stringify(res))
+            },
+            fail(err) {
+              console.log('-----err', JSON.stringify(err))
+              uni.showToast({
+                title: err.errMsg,
+                icon: 'none'
+              })
+            }
+          })
+        } else {
           uni.showToast({
-            title: err.errMsg,
+            title: message,
             icon: 'none'
           })
         }
-      })
+      } catch (error) {}
     }
   }
 }

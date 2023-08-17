@@ -517,6 +517,11 @@ export default {
         })
       } else if (this.mode === 9) {
         lastPage.$vm.sendAdress = item
+      } else if (this.mode === 10) {
+        lastPage.setData({
+          address: item
+        })
+        uni.setStorageSync('invitationOrderSend', item)
       }
 
       uni.navigateBack({

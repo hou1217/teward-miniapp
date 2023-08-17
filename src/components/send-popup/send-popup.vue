@@ -17,7 +17,7 @@
       catchtouchmove="true"
       @touchmove.stop.prevent
     >
-      <view class="popup-title">
+      <view class="popup-title" :class="{ 'popup-title-mh': isMh }">
         <view v-if="title" class="title">{{ title }}</view>
         <slot v-else name="title"></slot>
         <view v-if="showClose" class="btn-close-wrap" @tap="handleClickClose">
@@ -56,6 +56,10 @@ export default {
     showClose: {
       type: Boolean,
       default: true
+    },
+    isMh: {
+      type: Boolean,
+      default: false
     }
   },
   data() {
@@ -183,7 +187,9 @@ export default {
     justify-content: center;
     align-items: center;
     position: relative;
-
+    &.popup-title-mh {
+      height: 92rpx;
+    }
     .title {
       display: flex;
       justify-content: center;
