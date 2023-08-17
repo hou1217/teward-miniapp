@@ -1,12 +1,13 @@
 import { dto } from '@/utils/userDto.js'
 import utils from '@/utils/util'
+import { handleUserLogin } from '@/utils/userLogin'
 
 const { zcat } = require('./zcat.uni.min.js')
-
+ 
 const CONTENT_TYPE = 'application/x-www-form-urlencoded; charset=UTF-8'
 
-export const ENV = 'pro'
-const TAG = uni.getStorageSync('TAGValue') || 'kdgjv31690fat'
+export const ENV = 'test'
+const TAG = uni.getStorageSync('TAGValue') || 'kdgjv31510fat'
 
 export const baseUrl = {
   dev: 'https://kdgjxcx.gw-dev.ztosys.com',
@@ -162,69 +163,24 @@ function invokeAsync(url, params) {
     const context = {
       url,
       ...params,
-      success(res) {
+      success: async (res) => {
         if (res.data && (res.data.statusCode === 'S208' || res.data.statusCode === 'S209')) {
           console.log(res.data, '208了------------------')
           uni.hideLoading()
-          wxLogin()
-            // #ifdef MP-WEIXIN
-            .then(resWxLogin => miniappLogin(resWxLogin))
-            // #endif
-            // #ifdef MP-ALIPAY
-            .then(resAlLogin => alipayLogin(resAlLogin))
-            // #endif
-            .then(async resMiniLogin => {
-              utils.reportEvent('login_relogin', {
-                code: res.data.statusCode
-              })
-              if (!resMiniLogin) {
-                uni.showModal({
-                  title: '温馨提示',
-                  content: '登录后才可进行更多操作，请登录',
-                  cancelText: '暂不登录',
-                  confirmText: '立即登录',
-                  cancelColor: '#333333',
-                  confirmColor: '#0659EE',
-                  success(res) {
-                    if (res.confirm) {
-                      uni.navigateTo({ url: '/pages/authorization/authorization' })
-                    }
-                  }
-                })
-                return false
-              }
-              resolve(res.data)
-            })
+          
+          const loginRes = await handleUserLogin()
+          if(loginRes) resolve(res.data)
         } else {
           resolve(res.data)
         }
       },
-      fail(err) {
+      fail: async (err) => {
         // #ifdef MP-ALIPAY
         if (err.data && (err.data.statusCode === 'S208' || err.data.statusCode === 'S209')) {
           console.log('------------------invokeAsync1:', err)
           uni.hideLoading()
-          wxLogin()
-            .then(resAlLogin => alipayLogin(resAlLogin))
-            .then(async resMiniLogin => {
-              if (!resMiniLogin) {
-                uni.showModal({
-                  title: '温馨提示',
-                  content: '登录后才可进行更多操作，请登录',
-                  cancelText: '暂不登录',
-                  confirmText: '立即登录',
-                  cancelColor: '#333333',
-                  confirmColor: '#0659EE',
-                  success(res) {
-                    if (res.confirm) {
-                      uni.navigateTo({ url: '/pages/authorization/authorization' })
-                    }
-                  }
-                })
-                return false
-              }
-              resolve(err.data)
-            })
+          const loginRes = await handleUserLogin()
+          if(loginRes) resolve(err.data)
         }
         // #endif
         reject(err)

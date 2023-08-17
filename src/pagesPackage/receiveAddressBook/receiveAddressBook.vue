@@ -158,9 +158,7 @@ import {
   syncWeChatAddress,
   getCaptchaImage,
   wxGetUserInfo,
-  miniappLogin,
-  login,
-  wxLogin
+  login
 } from '../../utils/service.js'
 import { isBlank, isMobile, isMobileOrTel, changeTel } from '../../utils/util'
 
@@ -454,10 +452,9 @@ export default {
     /**
      * 新建收件人地址
      */
-    newAddress() {
-      if (!this.handleUserAuth()) {
-        return
-      }
+    async newAddress() {
+      const loginRes = await this.$handleUserLogin()
+      if (!loginRes) return
 
       uni.navigateTo({
         url: `/pagesPackage/newAddress/newAddress?mode=5`
@@ -465,48 +462,9 @@ export default {
     },
 
     // 判断登录授权
-    handleUserAuth() {
-      if (!app.globalData.store.getters.mobile || !app.globalData.store.getters.userInfo) {
-        wxGetUserInfo().then(res => {
-          if (!res) {
-            this.setData({
-              authVisible: true
-            })
-            return false
-          }
-          wxLogin()
-            .then(res => miniappLogin(res))
-            .then(res => {
-              if (!res) {
-                uni.showModal({
-                  title: '温馨提示',
-                  content: '登录后才可进行更多操作，请登录',
-                  cancelText: '暂不登录',
-                  confirmText: '立即登录',
-                  cancelColor: '#333333',
-                  confirmColor: '#0659EE',
-                  success(res) {
-                    uni.hideLoading()
-
-                    if (res.confirm) {
-                      uni.navigateTo({
-                        url: '/pages/authorization/authorization'
-                      })
-                    } else if (res.cancel) {
-                      //
-                    }
-                  }
-                })
-                return false
-              }
-
-              return true
-            })
-        })
-        return false
-      }
-
-      return true
+    async handleUserAuth() {
+      const loginRes = await this.$handleUserLogin()
+      return loginRes
     },
 
     getUserInfo(e) {
@@ -535,10 +493,9 @@ export default {
     /**
      * 编辑收件人地址
      */
-    editAddress(item) {
-      if (!this.handleUserAuth()) {
-        return
-      }
+    async editAddress(item) {
+      const loginRes = await this.$handleUserLogin()
+      if (!loginRes) return
 
       // const item = e.currentTarget.dataset.item;
       uni.navigateTo({
@@ -549,10 +506,9 @@ export default {
     /**
      * 选中一个收件人地址
      */
-    checkAddress(item, e) {
-      if (!this.handleUserAuth()) {
-        return
-      }
+    async checkAddress(item, e) {
+      const loginRes = await this.$handleUserLogin()
+      if (!loginRes) return
 
       if (this.mode == 2) {
         this.editAddress(item)
@@ -640,10 +596,9 @@ export default {
     /**
      * 删除收件人地址
      */
-    deleteAddress(item) {
-      if (!this.handleUserAuth()) {
-        return
-      }
+    async deleteAddress(item) {
+      const loginRes = await this.$handleUserLogin()
+      if (!loginRes) return
 
       // const item = e.currentTarget.dataset.item; // 删除
 
@@ -669,10 +624,9 @@ export default {
     /**
      * 确认选中的收件人地址
      */
-    onConfirm() {
-      if (!this.handleUserAuth()) {
-        return
-      }
+    async onConfirm() {
+      const loginRes = await this.$handleUserLogin()
+      if (!loginRes) return
 
       if (this.mode === 1) {
         uni.showLoading() // 获取“寄快递”页面的已有收件数量
@@ -830,10 +784,9 @@ export default {
     },
 
     // 点击更换图片验证码图片
-    changeCodeImage() {
-      if (!this.handleUserAuth()) {
-        return
-      }
+    async changeCodeImage() {
+      const loginRes = await this.$handleUserLogin()
+      if (!loginRes) return
 
       getCaptchaImage().then(res => {
         if (res.status) {
@@ -854,10 +807,9 @@ export default {
     /**
      * 获取验证码
      */
-    getCaptcha() {
-      if (!this.handleUserAuth()) {
-        return
-      }
+    async getCaptcha() {
+      const loginRes = await this.$handleUserLogin()
+      if (!loginRes) return
 
       const mobile = this.mobile
       const captchaCode = this.captchaCode
@@ -927,10 +879,9 @@ export default {
     /**
      * 确认开始同步地址簿
      */
-    confirmSyncAddress() {
-      if (!this.handleUserAuth()) {
-        return
-      } // 手机号
+    async confirmSyncAddress() {
+      const loginRes = await this.$handleUserLogin()
+      if (!loginRes) return
 
       const mobile = this.mobile // 短信验证码
 

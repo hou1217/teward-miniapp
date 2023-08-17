@@ -91,14 +91,7 @@
 import filter from '../../../../pages/components/filter/filter'
 import empty from '@/components/empty/empty'
 import vanPopup from '@/components/popup/index'
-import {
-  bbkQueryProductList,
-  bbkDeleteProduct,
-  wxGetUserInfo,
-  miniappLogin,
-  login,
-  wxLogin
-} from '@/utils/service.js'
+import { bbkQueryProductList, bbkDeleteProduct, wxGetUserInfo, login } from '@/utils/service.js'
 
 const utils = require('@/utils/util.js')
 
@@ -150,24 +143,22 @@ export default {
   /**
    * 页面相关事件处理函数--监听用户下拉动作
    */
-  onPullDownRefresh() {
-    if (!this.handleUserAuth()) {
-      return
-    }
+  async onPullDownRefresh() {
+    const loginRes = await this.$handleUserLogin()
+    if (!loginRes) return
 
     this.reloadData()
   },
   /**
    * 页面上拉触底事件的处理函数
    */
-  onReachBottom() {
+  async onReachBottom() {
     this.setData({
       pageNumber: this.pageNumber + 1
     })
 
-    if (!this.handleUserAuth()) {
-      return
-    }
+    const loginRes = await this.$handleUserLogin()
+    if (!loginRes) return
 
     this.bbkQueryProductList()
   },
@@ -191,48 +182,9 @@ export default {
     },
 
     // 判断登录授权
-    handleUserAuth() {
-      if (!app.globalData.store.getters || !app.globalData.store.getters.userInfo) {
-        wxGetUserInfo().then(res => {
-          if (!res) {
-            this.setData({
-              authVisible: true
-            })
-            return false
-          }
-          wxLogin()
-            .then(res => miniappLogin(res))
-            .then(res => {
-              if (!res) {
-                uni.showModal({
-                  title: '温馨提示',
-                  content: '登录后才可进行更多操作，请登录',
-                  cancelText: '暂不登录',
-                  confirmText: '立即登录',
-                  cancelColor: '#333333',
-                  confirmColor: '#0659EE',
-                  success(res) {
-                    uni.hideLoading()
-
-                    if (res.confirm) {
-                      uni.navigateTo({
-                        url: '/pages/authorization/authorization'
-                      })
-                    } else if (res.cancel) {
-                      //
-                    }
-                  }
-                })
-                return false
-              }
-
-              return true
-            })
-        })
-        return false
-      }
-
-      return true
+    async handleUserAuth() {
+      const loginRes = await this.$handleUserLogin()
+      return loginRes
     },
 
     getUserInfo(e) {
@@ -259,10 +211,9 @@ export default {
     },
 
     // 确认添加商品
-    handleSubmitShop() {
-      if (!this.handleUserAuth()) {
-        return
-      }
+    async handleSubmitShop() {
+      const loginRes = await this.$handleUserLogin()
+      if (!loginRes) return
 
       if (this.whereFrom === 'invitation') {
         const lastPage = getCurrentPages()[getCurrentPages().length - 2]
@@ -356,10 +307,9 @@ export default {
     /**
      * 查询
      */
-    searchEvent(e) {
-      if (!this.handleUserAuth()) {
-        return
-      }
+    async searchEvent(e) {
+      const loginRes = await this.$handleUserLogin()
+      if (!loginRes) return
       this.setData({
         extention: e.detail
       })
@@ -390,10 +340,9 @@ export default {
     /**
      * 我的商品-新增/编辑
      */
-    addFunc(e) {
-      if (!this.handleUserAuth()) {
-        return
-      }
+    async addFunc(e) {
+      const loginRes = await this.$handleUserLogin()
+      if (!loginRes) return
 
       setTimeout(function() {
         uni.navigateTo({

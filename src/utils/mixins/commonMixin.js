@@ -10,6 +10,7 @@ export const commonMixin = {
   computed: {},
   onLoad() {
     if (uni.getUserProfile) {
+      console.log('uni.getUserProfile', uni.getUserProfile)
       this.canIUseGetUserProfile = true
     }
   },

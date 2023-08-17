@@ -244,16 +244,8 @@
 <script>
 import region from '@/components/region/region'
 import vanPopup from '@/components/popup/index'
-import {
-  parseAddress,
-  applyProtocol,
-  login,
-  wxLogin,
-  miniappLogin,
-  wxGetUserInfo,
-  miniRealName
-} from '@/utils/service'
-import {  isIdCard, isBlank } from '@/utils/util'
+import { parseAddress, applyProtocol, login, wxGetUserInfo, miniRealName } from '@/utils/service'
+import { isIdCard, isBlank } from '@/utils/util'
 const app = getApp()
 export default {
   components: {
@@ -390,12 +382,9 @@ export default {
   /**
    * 生命周期函数--监听页面显示
    */
-  onShow: function() {
-    console.log('onshow')
-
-    if (!this.handleUserAuth()) {
-      return
-    }
+  async onShow() {
+    const loginRes = await this.$handleUserLogin()
+    if (!loginRes) return
 
     if (this.options) {
       this.init(this.options)
@@ -527,49 +516,9 @@ export default {
     },
 
     // 判断登录授权
-    handleUserAuth: function() {
-      if (!app.globalData.store.getters.mobile || !app.globalData.store.getters.userInfo) {
-        wxGetUserInfo().then(res => {
-          if (!res) {
-            this.setData({
-              authVisible: true
-            })
-            return false
-          } else {
-            wxLogin()
-              .then(res => miniappLogin(res))
-              .then(res => {
-                if (!res) {
-                  uni.showModal({
-                    title: '温馨提示',
-                    content: '登录后才可进行更多操作，请登录',
-                    cancelText: '暂不登录',
-                    confirmText: '立即登录',
-                    cancelColor: '#333333',
-                    confirmColor: '#0659EE',
-                    success: function(res) {
-                      uni.hideLoading()
-
-                      if (res.confirm) {
-                        uni.navigateTo({
-                          url: '/pages/authorization/authorization'
-                        })
-                      } else if (res.cancel) {
-                        //
-                      }
-                    }
-                  })
-                  return false
-                }
-
-                return true
-              })
-          }
-        })
-        return false
-      }
-
-      return true
+    async handleUserAuth() {
+      const loginRes = await this.$handleUserLogin()
+      return loginRes
     },
 
     getUserInfo: function(e) {
@@ -598,10 +547,9 @@ export default {
     /**
      * 跳转到业务员详情页面
      */
-    toStaffDetail: function() {
-      if (!this.handleUserAuth()) {
-        return
-      }
+    async toStaffDetail() {
+      const loginRes = await this.$handleUserLogin()
+      if (!loginRes) return
 
       uni.navigateTo({
         url: `/my/staffDetail/staffDetail?staffCode=${encodeURIComponent(
@@ -768,10 +716,9 @@ export default {
     /**
      * 申请协议
      */
-    applyProtocol: function(e) {
-      if (!this.handleUserAuth()) {
-        return
-      }
+    async applyProtocol(e) {
+      const loginRes = await this.$handleUserLogin()
+      if (!loginRes) return
 
       if (!this.agree) {
         uni.showToast({

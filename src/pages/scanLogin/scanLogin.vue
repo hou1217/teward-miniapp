@@ -3,13 +3,7 @@
 </template>
 
 <script>
-import {
-  wxGetUserInfo,
-  wxLogin,
-  miniappLogin,
-  scanQrcode,
-  authQrcode,
-} from '../../utils/service'
+import { wxGetUserInfo, wxLogin, miniappLogin, scanQrcode, authQrcode } from '../../utils/service'
 
 import { parseScene } from '../../utils/util'
 
@@ -18,18 +12,18 @@ export default {
   data() {
     return {
       mobile: '',
-      status: 0,
+      status: 0
     }
   },
-  onLoad: async function (options) {
+  onLoad(options) {
     const scene = decodeURIComponent(options.scene)
     const query = parseScene(scene)
     uni.showLoading({
-      mask: true,
+      mask: true
     })
     if (!query.f || !query.t) {
       return uni.reLaunch({
-        url: '/pages/index/index?scanLogin=二维码参数错误',
+        url: '/pages/index/index?scanLogin=二维码参数错误'
       })
     }
     if (this.status === 0) {
@@ -44,23 +38,23 @@ export default {
     if (!mobile) {
       wxGetUserInfo()
       wxLogin()
-        .then((res) => miniappLogin(res))
-        .then((res) => {
+        .then(res => miniappLogin(res))
+        .then(res => {
           if (res) {
             this.mobile = getApp().globalData.store.getters.mobile
             this.authQrcode(query)
           } else {
             this.status = 1
             uni.navigateTo({
-              url: `/pages/authorization/authorization?from=scan&scene=${options.scene}`,
+              url: `/pages/authorization/authorization?from=scan&scene=${options.scene}`
             })
           }
           // this.init(options)
         })
-        .catch((error) => {
+        .catch(error => {
           console.log(error)
           uni.reLaunch({
-            url: '/pages/index/index?scanLogin=登录失败，请重试',
+            url: '/pages/index/index?scanLogin=登录失败，请重试'
           })
         })
     } else {
@@ -68,10 +62,10 @@ export default {
       this.authQrcode(query)
     }
   },
-  onShow: function () {
+  onShow() {
     if (this.status === 1) {
       uni.reLaunch({
-        url: '/pages/index/index',
+        url: '/pages/index/index'
       })
     }
   },
@@ -80,7 +74,7 @@ export default {
       const { status, message } = await authQrcode({
         from: query.f,
         oToken: query.t
-      }).catch((e) => {
+      }).catch(e => {
         console.log('authQrcode', e)
         return {
           status: false,
@@ -88,10 +82,10 @@ export default {
         }
       })
       uni.reLaunch({
-        url: `/pages/index/index?scanLogin=${status ? '中通开放平台授权登录成功' : message}`,
+        url: `/pages/index/index?scanLogin=${status ? '中通开放平台授权登录成功' : message}`
       })
-    },
-  },
+    }
+  }
 }
 </script>
 

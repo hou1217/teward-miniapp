@@ -63,10 +63,9 @@ import submitAnalysisBtn from '../components/submitAnalysisBtn/index.vue'
 import analysisTips from '../components/analysisTips/analysisTips'
 import analysisTipsUp from '../components/analysisTipsUp/analysisTipsUp'
 
-import { parseAddress, wxGetUserInfo, miniappLogin, login, wxLogin } from '@/utils/service'
+import { parseAddress, wxGetUserInfo, login } from '@/utils/service'
 import { isBlank, validateAddress } from '@/utils/util'
 
-const app = getApp()
 export default {
   components: {
     vanPopup,
@@ -153,48 +152,9 @@ export default {
       this.before = []
     },
 
-    handleUserAuth() {
-      if (!app.globalData.store.getters.mobile || !app.globalData.store.getters.userInfo) {
-        wxGetUserInfo().then(res => {
-          if (!res) {
-            this.setData({
-              authVisible: true
-            })
-            return false
-          }
-          wxLogin()
-            .then(res => miniappLogin(res))
-            .then(res => {
-              if (!res) {
-                uni.showModal({
-                  title: '温馨提示',
-                  content: '登录后才可进行更多操作，请登录',
-                  cancelText: '暂不登录',
-                  confirmText: '立即登录',
-                  cancelColor: '#333333',
-                  confirmColor: '#0659EE',
-                  success(res) {
-                    uni.hideLoading()
-
-                    if (res.confirm) {
-                      uni.navigateTo({
-                        url: '/pages/authorization/authorization'
-                      })
-                    } else if (res.cancel) {
-                      //
-                    }
-                  }
-                })
-                return false
-              }
-
-              return true
-            })
-        })
-        return false
-      }
-
-      return true
+    async handleUserAuth() {
+      const loginRes = await this.$handleUserLogin()
+      return loginRes
     },
 
     getUserInfo(e) {
@@ -213,10 +173,9 @@ export default {
     /**
      * 智能解析
      */
-    intellAnalysis() {
-      if (!this.handleUserAuth()) {
-        return
-      }
+    async intellAnalysis() {
+      const loginRes = await this.$handleUserLogin()
+      if (!loginRes) return
 
       uni.showLoading({
         title: '处理中...',

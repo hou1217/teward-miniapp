@@ -281,9 +281,6 @@ import { commonMixin } from '@/utils/mixins/commonMixin'
 import { isNumber, getQueryVariable } from '../../utils/util'
 import { normal, menu, quickList } from './common/common'
 import {
-  wxGetUserInfo,
-  miniappLogin,
-  wxLogin,
   queryProtocolInfo,
   getStaffInfoByCode,
   getCustomerUserInfo,
@@ -514,7 +511,7 @@ export default {
       const that = this
       const { mustLogin, url, eventId, title } = e
       if (mustLogin) {
-        const res = await that.queryHandleUserAuth()
+        const res = await that.$handleUserLogin()
         if (res) {
           app.globalData.zcatTrack(title)
           // this.$zcat.trackEvent('点击', '首页', '快速寄件')
@@ -592,7 +589,7 @@ export default {
       this.qrcodeVisible = true
     },
     async bindTemplate() {
-      const res = await this.queryHandleUserAuth()
+      const res = await this.$handleUserLogin()
       if (res) {
         uni.navigateTo({
           url: '/pagesPackage/sheetTemplate/sheetTemplate?from=print'
@@ -636,7 +633,7 @@ export default {
     /**
      * 生命周期函数--监听页面加载
      */
-    onLoadClone3389(options) {
+    async onLoadClone3389(options) {
       // 状态共享。 加载上次使用的打印机信息
       const userLastPrinter = uni.getStorageSync('userLastPrinter')
       console.log('userLastPrinter: ', userLastPrinter)
@@ -657,28 +654,11 @@ export default {
           options
         })
       } // 如果没有手机号或者用户信息，需要获取用户微信信息以及登录
-
-      if (!app.globalData.store.getters.mobile || !app.globalData.store.getters.userInfo) {
-        wxGetUserInfo()
-        wxLogin()
-          .then(res => miniappLogin(res))
-          .then(res => {
-            this.init(options)
-          })
-          .catch(error => {
-            uni.showModal({
-              title: '提示',
-              content: '登录失败，请重试',
-              showCancel: false,
-              cancelColor: '#333333',
-              confirmColor: '#0659EE',
-              success: res => {}
-            })
-          })
-      } else {
+      const loginRes = await this.$handleUserLogin(false)
+      if (loginRes) {
         this.init(options)
-      } // 获取banner图
-
+      }
+      // 获取banner图
       this.queryBanners()
     },
     // 判断弹框是否符合弹出条件
@@ -742,7 +722,7 @@ export default {
      * 快递单号查询假搜索框被点击
      */
     async onCodeSearch() {
-      const res = await this.queryHandleUserAuth()
+      const res = await this.$handleUserLogin()
       if (res) {
         uni.navigateTo({
           url: '/pagesPackage/queryOrderNum/queryOrderNum'
@@ -771,7 +751,7 @@ export default {
      * 扫一扫
      */
     async onCodeScan() {
-      const resp = await this.queryHandleUserAuth()
+      const resp = await this.$handleUserLogin()
       if (resp) {
         uni.scanCode({
           fail: err => {
@@ -890,7 +870,7 @@ export default {
      * 打印机管理被点击
      */
     async bindPrinter() {
-      const res = await this.queryHandleUserAuth()
+      const res = await this.$handleUserLogin()
       if (res) {
         uni.navigateTo({
           url: '/pagesPackage/center/page/printerManagement/printerManagement'
@@ -902,7 +882,7 @@ export default {
      * 蓝牙打印机设备连接
      */
     async onConnectDevice() {
-      const res = await this.queryHandleUserAuth()
+      const res = await this.$dhandleUserLogin()
       if (res) {
         // 待连接设备
         const printer = app.globalData.store.getters.userLastPrinter // 没有待连接设备
@@ -1023,7 +1003,7 @@ export default {
     /**
      * Banner图被点击
      */
-    jumpToAdDetail(e) {
+    async jumpToAdDetail(e) {
       console.log(e)
       const item = e.currentTarget.dataset.item
 
@@ -1046,15 +1026,13 @@ export default {
         })
       } else if (item.adInfo[0].title === '快递管家年度账单') {
         // 如果未登录，提示登录
-        if (!this.handleUserAuth()) {
-          return
-        }
+        const loginRes = await this.handleUserAuth()
+        if (!loginRes) return
         tryGoToNewBill(true)
       } else if (item.adInfo[0].title === '商家节运营活动') {
         // 如果未登录，提示登录
-        if (!this.handleUserAuth()) {
-          return
-        }
+        const loginRes = await this.handleUserAuth()
+        if (!loginRes) return
         app.globalData.zcatTrack('banner-商家节活动')
         uni.navigateTo({
           url: '/pagesActivity/activity/prizeDraw/index'
@@ -1067,7 +1045,7 @@ export default {
     async onAdvanceItemTap(e) {
       const { mustLogin, url, guideUrl, oldKey, eventId } = e
       if (mustLogin) {
-        const res = await this.queryHandleUserAuth()
+        const res = await this.$handleUserLogin()
         if (res) {
           if (!url) {
             // 打开客服窗口
@@ -1102,7 +1080,7 @@ export default {
     async onOtherFuncItemTap(e) {
       const { mustLogin, url } = e
       if (mustLogin) {
-        const res = await this.queryHandleUserAuth()
+        const res = await this.$handleUserLogin()
         if (res) {
           uni.navigateTo({
             url
@@ -1209,50 +1187,12 @@ export default {
     // /**
     //  * 判断用户授权
     //  */
-    handleUserAuth() {
-      if (!app.globalData.store.getters.mobile || !app.globalData.store.getters.userInfo) {
-        wxGetUserInfo().then(res => {
-          if (!res) {
-            this.setData({
-              authVisible: true
-            })
-            return false
-          }
-          wxLogin()
-            .then(res => miniappLogin(res))
-            .then(res => {
-              // debugger
-              if (!res) {
-                uni.showModal({
-                  title: '温馨提示',
-                  content: '登录后才可进行更多操作，请登录',
-                  cancelText: '暂不登录',
-                  confirmText: '立即登录',
-                  cancelColor: '#333333',
-                  confirmColor: '#0659EE',
-                  success(res) {
-                    uni.hideLoading()
-
-                    if (res.confirm) {
-                      uni.navigateTo({
-                        url: '/pages/authorization/authorization'
-                      })
-                    }
-                  }
-                })
-                return false
-              } // debugger
-              // 初始化页面，尝试唤起年度账单
-
-              tryGoToNewBill()
-              return true
-            })
-        })
-        console.log('fase-----')
-        return false
+    async handleUserAuth() {
+      const loginRes = await this.$handleUserLogin()
+      if (loginRes) {
+        tryGoToNewBill()
       }
-
-      return true
+      return loginRes
     },
     async jumpServiceWorker(channel) {
       app.globalData.zcatTrack('小程序-智能售后', channel)
@@ -1325,10 +1265,9 @@ export default {
           })
         },
         // 扫共享面单账号处理
-        sheetsharecode: () => {
-          if (!this.handleUserAuth()) {
-            return
-          }
+        sheetsharecode: async () => {
+          const loginRes = await this.handleUserAuth()
+          if (!loginRes) return
           // 添加共享电子面单账号
           if (!this.wxUser) {
             uni.showModal({
@@ -1406,10 +1345,9 @@ export default {
           }
         },
         // 代理管理分享处理
-        2: () => {
-          if (!this.handleUserAuth()) {
-            return
-          }
+        2: async () => {
+          const loginRes = await this.handleUserAuth()
+          if (!loginRes) return
           miniVerifyAgentIsExist({
             agentRequest: JSON.stringify({
               code: obj.code,

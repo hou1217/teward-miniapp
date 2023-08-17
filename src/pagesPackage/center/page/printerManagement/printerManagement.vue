@@ -130,16 +130,9 @@
 
 <script>
 import vanPopup from '@/components/popup/index'
-import {
-  queryDeviceDeploy,
-  cloudPrintScan,
-  wxGetUserInfo,
-  login,
-  miniappLogin,
-  wxLogin
-} from '@/utils/service.js'
+import { queryDeviceDeploy, cloudPrintScan, wxGetUserInfo, login } from '@/utils/service.js'
 import { BleUtil } from '@/service/blePrinter'
-import {  getQueryVariable } from '@/utils/util.js'
+import { getQueryVariable } from '@/utils/util.js'
 import bottomPrinter from '../../../components/bottomPrinter/bottomPrinter'
 
 const app = getApp()
@@ -255,48 +248,9 @@ export default {
       this.getPrinterList()
     },
 
-    handleUserAuth() {
-      if (!app.globalData.store.getters.mobile || !app.globalData.store.getters.userInfo) {
-        wxGetUserInfo().then(res => {
-          if (!res) {
-            this.setData({
-              authVisible: true
-            })
-            return false
-          }
-          wxLogin()
-            .then(res => miniappLogin(res))
-            .then(res => {
-              if (!res) {
-                uni.showModal({
-                  title: '温馨提示',
-                  content: '登录后才可进行更多操作，请登录',
-                  cancelText: '暂不登录',
-                  confirmText: '立即登录',
-                  cancelColor: '#333333',
-                  confirmColor: '#0659EE',
-                  success(res) {
-                    uni.hideLoading()
-
-                    if (res.confirm) {
-                      uni.navigateTo({
-                        url: '/pages/authorization/authorization'
-                      })
-                    } else if (res.cancel) {
-                      //
-                    }
-                  }
-                })
-                return false
-              }
-
-              return true
-            })
-        })
-        return false
-      }
-
-      return true
+    async handleUserAuth() {
+      const loginRes = await this.$handleUserLogin()
+      return loginRes
     },
 
     getUserInfo(e) {
@@ -448,10 +402,8 @@ export default {
      * 连接打印机
      */
     async linkPrinter(e) {
-      if (!this.handleUserAuth()) {
-        return
-      }
-
+      const loginRes = await this.$handleUserLogin()
+      if (!loginRes) return
       const printer = (e.currentTarget && e.currentTarget.dataset.item) || e
 
       if (
@@ -548,11 +500,11 @@ export default {
     /**
      * 获取后台存储的已添加的打印机列表，并显示连接状态
      */
-    getPrinterList() {
-      if (!this.handleUserAuth()) {
-        return
-      } // 查询已添加的打印机列表
+    async getPrinterList() {
+      const loginRes = await this.$handleUserLogin()
+      if (!loginRes) return
 
+      // 查询已添加的打印机列表
       queryDeviceDeploy({}).then(
         res => {
           if (res.status) {
@@ -688,10 +640,9 @@ export default {
     /**
      * 跳转添加蓝牙打印机
      */
-    jumpAddBluetoothPrinter() {
-      if (!this.handleUserAuth()) {
-        return
-      }
+    async jumpAddBluetoothPrinter() {
+      const loginRes = await this.$handleUserLogin()
+      if (!loginRes) return
 
       uni.navigateTo({
         url: '../addPrinter/addPrinter'
@@ -742,10 +693,10 @@ export default {
     /**
      * 扫码添加云打印机
      */
-    scanCodeToAddCloudPrinter() {
-      if (!this.handleUserAuth()) {
-        return
-      } // 调用微信扫码接口
+    async scanCodeToAddCloudPrinter() {
+      const loginRes = await this.$handleUserLogin()
+      if (!loginRes) return
+      // 调用微信扫码接口
 
       uni.scanCode({
         success: res => {
