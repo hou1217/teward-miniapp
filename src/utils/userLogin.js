@@ -1,7 +1,7 @@
 import { wxGetUserInfo, miniappLogin, wxLogin, alipayLogin } from '@/utils/service'
 
 let handleFlag = true // 解决同时调用多次用户信息接口，避免重复弹窗
-const handleAlertLogin = () => {
+const handleAlertLogin = (cancelUrl = null) => {
   uni.showModal({
     title: '温馨提示',
     content: '登录后才可进行更多操作，请登录',
@@ -15,15 +15,21 @@ const handleAlertLogin = () => {
         uni.navigateTo({
           url: '/pages/authorization/authorization'
         })
+      } else if (res.cancel) {
+        if (cancelUrl)
+          uni.navigateTo({
+            url: cancelUrl
+          })
       }
+
       handleFlag = true
     }
   })
 }
 /**
- * isShowAlert: 静默登录不需要提示去登陆
+ * isShowAlert: 静默登录不需要提示去登陆,cancelUrl:点击取消后跳转的页面路径
  */
-export const handleUserLogin = async (isShowAlert = true) => {
+export const handleUserLogin = async (isShowAlert = true, cancelUrl = null) => {
   console.log('handleFlag', handleFlag)
   console.log('isShowAlert', isShowAlert)
   if (!handleFlag) return
@@ -36,7 +42,7 @@ export const handleUserLogin = async (isShowAlert = true) => {
       const wxUeserRes = await wxGetUserInfo()
       if (!wxUeserRes) {
         if (isShowAlert) {
-          handleAlertLogin()
+          handleAlertLogin(cancelUrl)
         } else {
           handleFlag = true
         }
@@ -48,7 +54,7 @@ export const handleUserLogin = async (isShowAlert = true) => {
       const wxLoginRes = await wxLogin()
       if (!wxLoginRes) {
         if (isShowAlert) {
-          handleAlertLogin()
+          handleAlertLogin(cancelUrl)
         } else {
           handleFlag = true
         }
@@ -60,7 +66,7 @@ export const handleUserLogin = async (isShowAlert = true) => {
       const alipayLoginRes = await alipayLogin(wxLoginRes)
       if (!alipayLoginRes) {
         if (isShowAlert) {
-          handleAlertLogin()
+          handleAlertLogin(cancelUrl)
         } else {
           handleFlag = true
         }
@@ -73,7 +79,7 @@ export const handleUserLogin = async (isShowAlert = true) => {
       const miniappLoginRes = await miniappLogin(wxLoginRes)
       if (!miniappLoginRes) {
         if (isShowAlert) {
-          handleAlertLogin()
+          handleAlertLogin(cancelUrl)
         } else {
           handleFlag = true
         }
@@ -83,7 +89,7 @@ export const handleUserLogin = async (isShowAlert = true) => {
     } catch (error) {
       console.log(`Error: ${error}`)
       if (isShowAlert) {
-        handleAlertLogin()
+        handleAlertLogin(cancelUrl)
       } else {
         handleFlag = true
       }
