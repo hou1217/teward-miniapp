@@ -63,7 +63,7 @@ import submitAnalysisBtn from '../components/submitAnalysisBtn/index.vue'
 import analysisTips from '../components/analysisTips/analysisTips'
 import analysisTipsUp from '../components/analysisTipsUp/analysisTipsUp'
 
-import { parseAddress, wxGetUserInfo, miniappLogin, login, wxLogin } from '@/utils/service'
+import { parseAddress, wxGetUserInfo, login } from '@/utils/service'
 import { isBlank, validateAddress } from '@/utils/util'
 
 export default {
