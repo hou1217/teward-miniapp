@@ -30,15 +30,13 @@ export default {
     }
   },
   onLoad(query) {
-    uni.showLoading({
-      title: '加载中'
-    })
     app.globalData.zcatTrack('面单充值分享二维码-扫码', '扫码进来总次数')
     let q = ''
 
     // #ifdef  MP-WEIXIN
     if (query?.q) {
       q = decodeURIComponent(query.q) // 获取到二维码原始链接内容
+      app.globalData.zcatTrack('面单充值分享二维码-扫码', '微信扫码进来总次数')
     }
     // #endif
 
@@ -46,6 +44,7 @@ export default {
     if (app.globalData.qrCode) {
       // 支付宝扫码而来
       q = app.globalData.qrCode
+      app.globalData.zcatTrack('面单充值分享二维码-扫码', '支付宝扫码进来总次数')
     }
     // #endif
 
@@ -81,14 +80,10 @@ export default {
           try {
             await this.checkSheetCode()
             await this.getPrice()
-            uni.hideLoading()
-          } catch (error) {
-            uni.hideLoading()
-          }
+          } catch (error) {}
         } else {
           app.globalData.zcatTrack('面单充值分享二维码-扫码', '网点码直接进入充值')
-          uni.hideLoading()
-          uni.redirectTo({ url: '/pages/buySheet/buySheet?from=scanCode' })
+          uni.redirectTo({ url: '/pages/buySheet/buySheet?from=scanCode&customer=2' })
         }
       }
     },
@@ -116,10 +111,7 @@ export default {
           // 存储面单信息
           this.SET_SHEET_CHECKED_ACCOUNT(objEleNo)
         } else {
-          uni.showToast({
-            title: message,
-            icon: 'none'
-          })
+          console.log(message)
         }
       } catch (error) {}
     },
@@ -141,7 +133,7 @@ export default {
   .loading {
     position: absolute;
     left: 50%;
-    top: 65%;
+    top: 50%;
     transform: translate(-50%, -50%);
     image {
       display: block;

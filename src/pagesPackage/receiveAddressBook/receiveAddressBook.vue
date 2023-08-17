@@ -66,7 +66,7 @@
     <view v-if="checkedAddressList.length > 0 && isFirst" class="spring spring-tip">可添加多个收件人</view>
 
     <!-- 底部功能按钮 -->
-    <view v-if="mode != 8 && mode != 9" class="new">
+    <view v-if="mode != 8 && mode != 9 && mode != 10" class="new">
       <!-- 如果没有勾选的收件人地址，则显示“新建收件人地址”按钮 -->
       <view v-if="checkedAddressList.length <= 0" class="btn new-btn" @tap="newAddress">新建收件人地址</view>
       <!-- 如果有勾选的收件人地址。则显示“确定”按钮 -->
@@ -248,7 +248,7 @@ export default {
    * 监听页面加载
    */
   onLoad(options) {
-    console.log(options)
+    // console.log(options)
     this.setData({
       isLogin: !app.globalData.store.getters.userInfo ? true : !app.globalData.store.getters.mobile,
       isFirst: !uni.getStorageSync('firstReceiveAddressBook'),
@@ -560,6 +560,22 @@ export default {
         })
         return
       }
+      if (this.mode === 10) {
+        const lastPage = getCurrentPages()[getCurrentPages().length - 2]
+        const address = {
+          name: item.name,
+          phone: item.phone,
+          province: item.province,
+          city: item.city,
+          district: item.district,
+          address: item.address
+        }
+        lastPage.$vm.getReceiverInfo(address)
+        uni.navigateBack({
+          delta: 1
+        })
+        return
+      }
 
       if (checked) {
         checkedAddressList.push(item)
@@ -677,6 +693,48 @@ export default {
           })
         }
       }
+
+      // else if (this.mode === 10) {
+      //   const pages = getCurrentPages()
+      //   const prevPage = pages[pages.length - 2]
+      //   var address = {}
+      //   if (prevPage && prevPage.$vm && prevPage.$vm.address) {
+      //     address = {
+      //       ...prevPage.$vm.address
+      //     }
+      //   }
+      //   const checkedAddressList = this.checkedAddressList // 如果已有收件只有一个并且存在无效信息，那么替换信息为当前选中的第一个地址的信息
+      //   if (address && !this.validateAddress(address)) {
+      //     const temp = {
+      //       ...checkedAddressList[0],
+      //       goodsType: address.goodsType,
+      //       weight: address.weight,
+      //       packageCount: address.packageCount,
+      //       cod: address.cod,
+      //       remark: address.remark,
+      //       daishouMoney: address.daishouMoney,
+      //       baojiaMoney: address.baojiaMoney,
+      //       daofuMoney: address.daofuMoney
+      //     }
+
+      //     prevPage.setData({
+      //       address: temp
+      //     })
+      //     uni.navigateBack({
+      //       delta: 1
+      //     })
+      //   } else {
+      //     const temp = {
+      //       ...checkedAddressList[0]
+      //     }
+      //     prevPage.setData({
+      //       address: temp
+      //     })
+      //     uni.navigateBack({
+      //       delta: 1
+      //     })
+      //   }
+      // }
     },
 
     /**
@@ -1001,8 +1059,6 @@ export default {
 }
 </script>
 <style scoped>
-/* views/receiveAddressBook/receiveAddressBook.wxss */
-
 .search-bar {
   position: fixed;
   top: 0;
