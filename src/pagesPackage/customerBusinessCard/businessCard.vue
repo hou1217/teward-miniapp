@@ -528,7 +528,7 @@ export default {
     },
     handleConfirm() {
       this.$refs.dialog.close()
-      uni.switchTab({
+      uni.reLaunch({
         url: '/pages/index/index?from=businessCard'
       })
     }

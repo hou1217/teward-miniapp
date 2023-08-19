@@ -417,6 +417,7 @@ export default {
    * 生命周期函数--监听页面加载
    */
   onLoad(options) {
+    console.log('----options:', options)
     this.wxUser = uni.getStorageSync('shareUserInfo')
     this.onLoadScanLogin(options)
     this.onLoadClone3389(options)
@@ -645,7 +646,6 @@ export default {
         userLastPrinter,
         connectedPrinter: app.globalData.store.getters.connectedPrinter || false
       }
-
       // 从其它页面传递来的参数
       if (JSON.stringify(options) !== '{}') {
         this.setData({
@@ -701,6 +701,7 @@ export default {
       this.guideObj = result
       this.$nextTick(() => {
         this.guidanceMask = true
+        console.log('-----openGuid:', this.isFromBusinessCard)
         if (this.isFromBusinessCard) {
           this.stepSend = false
           this.afterSale = true
