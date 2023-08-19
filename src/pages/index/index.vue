@@ -417,7 +417,7 @@ export default {
    * 生命周期函数--监听页面加载
    */
   onLoad(options) {
-    console.log('----options:',options)
+    console.log('----options:', options)
     this.wxUser = uni.getStorageSync('shareUserInfo')
     this.onLoadScanLogin(options)
     this.onLoadClone3389(options)
@@ -701,7 +701,7 @@ export default {
       this.guideObj = result
       this.$nextTick(() => {
         this.guidanceMask = true
-        console.log('-----openGuid:',this.isFromBusinessCard)
+        console.log('-----openGuid:', this.isFromBusinessCard)
         if (this.isFromBusinessCard) {
           this.stepSend = false
           this.afterSale = true

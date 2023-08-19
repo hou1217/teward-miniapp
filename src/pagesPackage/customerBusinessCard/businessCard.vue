@@ -529,7 +529,7 @@ export default {
     handleConfirm() {
       this.$refs.dialog.close()
       uni.reLaunch({
-        url: '/pages/index/index?from=businessCard',
+        url: '/pages/index/index?from=businessCard'
       })
     }
   }
