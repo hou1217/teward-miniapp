@@ -74,7 +74,7 @@ export default {
         current: this.currentPage
       })
       if (status) {
-        const resultTemp = result ? result : {}
+        const resultTemp = result || {}
         if (this.currentPage === 1) {
           this.searchList = resultTemp.list
         } else {
