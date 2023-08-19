@@ -63,7 +63,7 @@ export default {
   },
   watch: {
     checked(val) {
-      console.log('----val:', val)
+      // console.log('----val:', val)
     }
   },
   methods: {

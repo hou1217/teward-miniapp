@@ -24,6 +24,7 @@
 </template>
 
 <script>
+import { isObject, isArray } from '@/utils/lang'
 export default {
     data() {
         return {
@@ -50,13 +51,26 @@ export default {
     beforeMount: function () {
         const regionList = uni.getStorageSync('region');
 
-        if (regionList && regionList.length > 0) {
+        if (regionList && Array.isArray(regionList) && regionList.length > 0) {
             this.setData({
-                regionList: uni.getStorageSync('region'),
-                cityList: regionList[0].children,
-                districtList: regionList[0].children[0].children,
+                regionList,
                 regionIndex: [0, 0, 0]
             });
+            const listOne = regionList[0]
+            if( listOne && isObject(listOne) && listOne.children && Array.isArray(listOne.children)){
+                this.setData({
+                    cityList: listOne.children
+                });
+                if(listOne.children.length > 0) {
+                   const listTwo =  listOne.children[0]
+                   if( listTwo && isObject(listTwo) && listTwo.children && Array.isArray(listTwo.children)){
+                        this.setData({
+                            districtList:listTwo.children
+                        });
+                   }
+                }
+                
+            }
         }
 
         uni.getSystemInfo({
@@ -87,16 +101,30 @@ export default {
             const val = e.detail.value;
 
             if (this.regionIndex[0] !== val[0]) {
-                this.setData({
-                    cityList: regionList[val[0]].children,
-                    districtList: regionList[val[0]].children[0].children,
-                    regionIndex: [val[0], 0, 0]
-                });
+                const objReg = regionList[val[0]]
+                if(objReg && isObject(objReg) && objReg.children && Array.isArray(objReg.children)){
+                    this.setData({
+                        cityList: objReg.children,
+                        regionIndex: [val[0], 0, 0]
+                    });
+                    const objRegTwo =  objReg.children
+                    if(objRegTwo.length > 0 && isObject(objRegTwo[0]) && objRegTwo[0] && Array.isArray(objRegTwo[0].children)) {
+                        this.setData({
+                            districtList: objRegTwo[0].children
+                        });
+                    }
+                    
+                }
+                
             } else if (this.regionIndex[1] !== val[1]) {
-                this.setData({
-                    districtList: regionList[val[0]].children[val[1]].children,
-                    regionIndex: [val[0], val[1], 0]
-                });
+                const objd = regionList[val[0]]
+                if (objd && objd.children && Array.isArray(objd.children) && objd.children.length > 0 && objd.children[val[1]] && objd.children[val[1]].children && Array.isArray(objd.children[val[1]].children)) {
+                    this.setData({
+                        districtList: objd.children[val[1]].children,
+                        regionIndex: [val[0], val[1], 0]
+                    });
+                }
+                
             } else {
                 this.setData({
                     regionIndex: [val[0], val[1], val[2]]
@@ -117,6 +145,24 @@ export default {
                     districtList: regionList[0]['children'][0]['children'],
                     regionIndex: [0, 0, 0]
                 });
+                if (regionList && Array.isArray(regionList)){
+                    this.setData({
+                        flag: true,
+                        provinceList: regionList,
+                    });
+                    if(regionList.length > 0 && isObject(regionList[0]) &&  regionList[0]['children'] && Array.isArray(regionList[0]['children'])){
+                        const childrenOne = regionList[0]['children']
+                        this.setData({
+                            cityList: childrenOne,
+                            regionIndex: [0, 0, 0]
+                        });
+                        if(childrenOne.length > 0 && isObject(childrenOne[0]) && childrenOne[0]['children'] && Array.isArray(regionList[0]['children'])) {
+                            this.setData({
+                                districtList: childrenOne[0]['children']
+                            });
+                        }
+                    }
+                }
             } else {
                 this.initRegion(this.regionTxt);
                 this.setData({

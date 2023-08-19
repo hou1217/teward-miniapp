@@ -242,6 +242,9 @@ export default {
 	    }
 	},
 	methods: {
+		catchtouchmove(){
+			console.log('占位：函数 catchtouchmove 未声明')
+		},
 		openExplain() {
 		  this.$nextTick(() => {
 		    this.explainVisible = true
