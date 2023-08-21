@@ -74,12 +74,13 @@ export default {
         current: this.currentPage
       })
       if (status) {
+        const resultTemp = result || {}
         if (this.currentPage === 1) {
-          this.searchList = result.list
+          this.searchList = resultTemp.list
         } else {
-          this.searchList = [...this.searchList, ...result.list]
+          this.searchList = [...this.searchList, ...resultTemp.list]
         }
-        this.total = result.total
+        this.total = resultTemp.total
       } else {
         uni.showToast(message)
       }
