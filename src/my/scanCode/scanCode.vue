@@ -47,6 +47,11 @@ export default {
       q = app.globalData.qrCode
       app.globalData.zcatTrack('面单充值分享二维码-扫码', '支付宝扫码进来总次数')
     }
+    const queryTest = my.getLaunchOptionsSync()?.query
+    if (queryTest?.siteCode && queryTest?.siteName) {
+      app.globalData.zcatTrack('短链唤起支付宝小程序充值', '浏览')
+      q = `https://yundadan-im-extend.zto.com/toMiniApp?siteCode=${queryTest.siteCode}&siteName=${queryTest.siteName}&sheetCode=${queryTest.sheetCode}`
+    }
     // #endif
 
     console.log('q', q)
@@ -68,7 +73,7 @@ export default {
     this.SET_SITE_CHECKED_ACCOUNT(objSite)
   },
   onShow() {
-    this.init()
+    // this.init()
   },
 
   methods: {
