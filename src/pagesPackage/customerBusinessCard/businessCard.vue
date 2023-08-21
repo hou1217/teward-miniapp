@@ -497,27 +497,10 @@ export default {
       })
     },
     getCustomerCard() {
-      return new Promise((resolve, reject) => {
-        if (this.customerCard) {
-          resolve(true)
-          return
-        }
-        getPropertiesFromApollo({
-          apolloKey: 'xcxgateway.customerCard'
-        })
-          .then(res => {
-            if (res.status) {
-              this.customerCard = res.result
-              resolve(res.result)
-              return
-            }
-            this.customerCard = true
-            resolve(true)
-          })
-          .catch(err => {
-            resolve(false)
-          })
-      })
+      const grayMap = app.globalData.store.getters.grayMap
+      console.log('-----grayMap:',grayMap)
+      const flag = grayMap && grayMap.customerCard ? grayMap.customerCard : false
+      return flag
     },
     close() {
       this.$refs.dialog.close()
