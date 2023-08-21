@@ -334,7 +334,7 @@ export default {
     },
     toUse() {
       app.globalData.zcatTrack('客户名片信息', '点击-快递管家入口')
-      if (this.customerCard) {
+      if (this.getCustomerCard()) {
         if (this.isFirstAutoBindErr) {
           this.getNewAutoBindElectronic()
         } else {
@@ -436,7 +436,7 @@ export default {
       }
     },
     async getNewAutoBindElectronic() {
-      const customcard = await this.getCustomerCard()
+      const customcard = this.getCustomerCard()
       if (customcard) {
         await this.getCustomerCardMobile()
         const flag = await this.autoBindElectronicAccountByCustomerCode()
@@ -453,6 +453,7 @@ export default {
         })
           .then(res => {
             if (res.status) {
+              this.isFirstAutoBindErr = false
               resolve(true)
               return
             }
@@ -500,6 +501,7 @@ export default {
       const grayMap = app.globalData.store.getters.grayMap
       console.log('-----grayMap:',grayMap)
       const flag = grayMap && grayMap.customerCard ? grayMap.customerCard : false
+      this.customerCard = flag
       return flag
     },
     close() {
