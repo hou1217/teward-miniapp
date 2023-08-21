@@ -1,7 +1,7 @@
 <template>
   <view class="business-card-wrap">
     <view class="tiptext"
-      >您还可将网点发放的二维码分享给您的客服同事，验证通过后您的客服将无需依赖网点，可自助处理快递售后问题</view
+      >{{customerCard ? '您还可将网点发放的二维码分享给您的客服同事，验证通过后您的客服将无需依赖网点，可自助处理快递售后问题' : '推荐使用【客户密钥】一键绑定面单账号（仅快递管家）'}}</view
     >
     <view class="customcard">
       <image
@@ -78,13 +78,18 @@
                 mode="widthFix"
               />
             </view>
-            <view class="go-scale">
+            <view v-if="customerCard" class="go-scale">
               <text>去售后</text>
               <image
                 style="width:11rpx;height:19rpx;margin-left:12rpx;"
                 src="https://fscdn.zto.com/fs41/M0B/6A/72/CgRReWTd7rmAdYSbAAAA5qwQyvQ320.png"
               />
             </view>
+            <view v-else class="titleright">
+              <text>绑单去使用</text>
+              <image src="https://fscdn.zto.com/fs41/M0A/76/A6/CgRRbWP2zFqAVLgkAAABsPPbRQI374.png" mode="widthFix" />
+            </view>
+
           </view>
           <view class="decttext">中通商家一站式服务平台</view>
           <view class="tablist">
@@ -188,7 +193,11 @@
 
 <script>
 import { copyValue } from '../../utils/util'
-import { getPropertiesFromApollo } from '@/utils/service'
+import { 
+   wxGetUserInfo,
+   wxLogin,
+   miniappLogin 
+} from '@/utils/service'
 import {
   queryCrmCustomerCardApi,
   queryCrmCustomerSecretApi,
@@ -197,12 +206,12 @@ import {
   autoBindElectronicAccountByCustomerCodeApi,
   getCustomerCardMobileApi
 } from '@/api/customerBusinessCard/index.js'
-import { commonMixin } from '@/utils/mixins/commonMixin'
+// import { commonMixin } from '@/utils/mixins/commonMixin'
 
 const app = getApp()
 export default {
   name: 'businessCard',
-  mixins: [commonMixin],
+  // mixins: [commonMixin],
   data() {
     return {
       // 短链code, 依赖外部传入
@@ -242,7 +251,8 @@ export default {
       ],
       getPhoneListStr: '',
       customerCard: false,
-      isFirstAutoBindErr: false
+      isFirstAutoBindErr: false,
+      loginStauts: false, // 是否登录
     }
   },
   computed: {
@@ -259,7 +269,8 @@ export default {
     this.queryCrmCustomerCard()
   },
   async onShow() {
-    const res = await this.queryHandleUserAuth()
+    const res = await this.needLoginWechat()
+    this.loginStauts = res
     if (res) {
       this.getNewAutoBindElectronic()
     }
@@ -274,6 +285,51 @@ export default {
     }
   },
   methods: {
+    // 微信 - 登录判断方法
+    needLoginWechat() {
+      return new Promise(resolve => {
+        if (!app.globalData.store.getters.mobile || !app.globalData.store.getters.userInfo) {
+          wxGetUserInfo().then(res => {
+            if (!res) {
+              this.setData({
+                authVisible: true
+              })
+              return false
+            }
+            if (!app.globalData.store.getters.mobile || !app.globalData.store.getters.userInfo) {
+              wxLogin()
+                .then(res => miniappLogin(res))
+                .then(res => {
+                  if (!res) {
+                    uni.showModal({
+                      title: '温馨提示',
+                      content: '登录后才可进行更多操作，请登录',
+                      cancelText: '暂不登录',
+                      confirmText: '立即登录',
+                      cancelColor: '#333333',
+                      confirmColor: '#0659EE',
+                      success(res) {
+                        uni.hideLoading()
+                        if (res.confirm) {
+                          uni.navigateTo({
+                            url: '/pages/authorization/authorization'
+                          })
+                        }
+                      }
+                    })
+                    resolve(false)
+                  }
+                  resolve(true)
+                })
+            } else {
+              resolve(true)
+            }
+          })
+        } else {
+          resolve(true)
+        }
+      })
+    },
     copyValue(content) {
       copyValue(content)
     },
