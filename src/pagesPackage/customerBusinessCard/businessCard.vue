@@ -540,9 +540,9 @@ export default {
                 resolve(true)
                 return
               }
-              let getPhoneListStr = '【'
+              let getPhoneListStr = ''
               result.forEach(element => {
-                getPhoneListStr += `${element}】`
+                getPhoneListStr += `【${element}】`
               })
               that.getPhoneListStr = getPhoneListStr
             }
