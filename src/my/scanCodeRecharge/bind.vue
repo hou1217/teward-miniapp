@@ -71,7 +71,8 @@ export default {
       verImage: '',
       //
       time2: 60,
-      timer2: null
+      timer2: null,
+      rechargeScene: ''
     }
   },
   computed: {
@@ -88,6 +89,7 @@ export default {
     this.siteManagerMobile = options.siteManagerMobile || ''
     this.shopName = options.shopName || ''
     this.customerName = options.customerName || ''
+    this.rechargeScene = options.rechargeScene || ''
     this.getVerImage()
     const that = this
     if (!options.mobile || options.mobile === '') {

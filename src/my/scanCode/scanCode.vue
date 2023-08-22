@@ -26,7 +26,8 @@ export default {
       siteManagerMobile: '',
       shopName: '',
       mobile: '',
-      customerName: ''
+      customerName: '',
+      rechargeScene: 'qrCode' // qrCode 二维码充值，sms 短信充值
     }
   },
   onLoad(query) {
@@ -51,6 +52,7 @@ export default {
     if (queryTest?.siteCode && queryTest?.siteName) {
       app.globalData.zcatTrack('短链唤起支付宝小程序充值', '浏览')
       q = `https://yundadan-im-extend.zto.com/toMiniApp?siteCode=${queryTest.siteCode}&siteName=${queryTest.siteName}&sheetCode=${queryTest.sheetCode}`
+      this.rechargeScene = 'sms'
     }
     // #endif
 

@@ -35,7 +35,8 @@ export default {
       sheetCode: '',
       mobile: '',
       customerName: '',
-      siteManagerMobile: ''
+      siteManagerMobile: '',
+      rechargeScene: ''
     }
   },
   onLoad(options = {}) {
@@ -47,6 +48,7 @@ export default {
     this.sheetCode = options.sheetCode || ''
     this.customerName = options.customerName || ''
     this.siteManagerMobile = options.siteManagerMobile || ''
+    this.rechargeScene = options.rechargeScene || ''
   },
   onUnload() {
     this.isHasUnBound = true
