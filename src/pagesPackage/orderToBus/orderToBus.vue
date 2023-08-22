@@ -182,7 +182,6 @@ import vanPopup from '@/components/popup/index'
 import iPopup from '@/components/popup/index'
 import { addSendingCodeOrder, getSendingCodeInfo, login } from '../../utils/service'
 
-const app = getApp()
 export default {
   components: {
     vanPopup,
@@ -288,6 +287,9 @@ export default {
     }
   },
   methods: {
+    catchtouchmove() {
+      console.log('占位：函数 catchtouchmove 未声明')
+    },
     openExplain() {
       this.$nextTick(() => {
         this.explainVisible = true
@@ -324,7 +326,7 @@ export default {
     },
 
     async handleUserAuth() {
-      const loginRes = await this.$handleUserLogin()
+      const loginRes = await this.$handleAlertLogin()
       return loginRes
     },
 
@@ -332,7 +334,7 @@ export default {
      * 跳转到寄件地址薄
      */
     async toSendAddressBook() {
-      const loginRes = await this.$handleUserLogin()
+      const loginRes = await this.$handleAlertLogin()
       if (!loginRes) return
 
       uni.navigateTo({
@@ -344,7 +346,7 @@ export default {
      * 跳转到收件地址薄
      */
     async toReceviceAddressBook() {
-      const loginRes = await this.$handleUserLogin()
+      const loginRes = await this.$handleAlertLogin()
       if (!loginRes) return
 
       uni.navigateTo({
@@ -366,7 +368,7 @@ export default {
      * 寄件码寄件 下单
      */
     async addSendingCodeOrder() {
-      const loginRes = await this.$handleUserLogin()
+      const loginRes = await this.$handleAlertLogin()
       if (!loginRes) return
       if (this.wxUser) {
         this.sureOrder()

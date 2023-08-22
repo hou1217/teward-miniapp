@@ -49,31 +49,7 @@
           <text class="add-receive-mul-text">批量识别地址</text>
         </view>
       </view>
-      <!-- 添加收件人按钮 -->
-      <!--            <view class="add-receive" @tap="toAddReceiveInfo" v-if="receive[receive.length - 1].name && receive.length < 10">
-                <text>添加收件人</text>
-            </view> -->
-      <!-- 添加收件人按钮 -->
-
-      <!-- 智能填写 -->
-      <!--            <view @tap="toAddressAnalysis" :class="'intelligent-fill  '+(!receive[receive.length - 1].name || receive.length ? 'intelligent-fill-top-space' : '')">
-                <view class="title">
-                    <view>
-                        批量粘贴解析地址信息
-                        <text>（最多10条）</text>
-                    </view>
-                    <i-icon type="enter" :size="40" color="#999" style="display: flex" />
-                </view>
-            </view> -->
-      <!-- 智能填写 -->
-
-      <!-- 智能填写说明 -->
-      <!--<view class="intelligent-fill-explain" @tap="openExplain">
-        <i-icon type="feedback" :size="34" color="#999999" style="display: flex" />
-        <text>地址识别说明和示例</text>
-      </view> -->
-      <!-- 智能填写说明 -->
-
+      <view class="space-empty"></view>
       <!-- 底部固定提交栏 -->
       <view class="submit-bar">
         <view class="submit-bar-config" @tap="handlePrintConfig">
@@ -3566,6 +3542,11 @@ export default {
   align-items: center;
 }
 
+.space-empty {
+  width: 100%;
+  height: 190rpx;
+  background: transparent;
+}
 .submit-bar {
   width: 690rpx;
   height: 130rpx;

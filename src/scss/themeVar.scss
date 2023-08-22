@@ -93,6 +93,7 @@ $--color-text-placeholder:  #999DA3 !default;
 /*不可用文字*/
 $--color-text-disabled: #C2C4C8 !default;
 $--color-text-primary: #333 !default;
+$--color-text-light: #666 !default;
 $--color-text-secondary: #999 !default;
 
 /*边框色*/
@@ -176,6 +177,8 @@ $--font-weight-600: 600 !default;
 $--border-radius-none: 0rpx !default;
 /*圆角-小*/
 $--border-radius-sm: 12rpx !default;
+/*圆角-中*/
+$--border-radius-md: 16rpx !default;
 /*圆角-常规*/
 $--border-radius-primary: 24rpx !default;
 /*圆角-全圆角*/

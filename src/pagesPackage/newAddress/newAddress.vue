@@ -376,6 +376,7 @@ export default {
       }
       if (currPage.data.address && currPage.data.address.name) {
         this.address = { ...currPage.data.address }
+        this.SAddress = JSON.parse(JSON.stringify(this.address))
       }
     },
     // fix: 支付宝小程序启用小程序基础库2.0编译时，textarea不触发blur事件
@@ -994,14 +995,16 @@ export default {
         })
         uni.setStorageSync('newOrderRecieve', receive)
       } else {
-        const lastReceive = lastPage.data.receive
+        let lastReceive = lastPage.data.receive
+        lastReceive = lastReceive || [{}]
+        const address = lastReceive[this.index] || {}
         lastPage.setData({
           [`receive[${this.index}]`]: {
             ...this.address,
-            goodsType: lastReceive.goodsType || '生活用品',
-            packageCount: lastReceive.packageCount || 1,
-            weight: lastReceive.weight || 1,
-            remark: lastReceive.remark || ''
+            goodsType: address.goodsType || '生活用品',
+            packageCount: address.packageCount || 1,
+            weight: address.weight || 1,
+            remark: address.remark || ''
           }
         })
         uni.setStorageSync('newOrderRecieve', lastReceive)
@@ -1014,7 +1017,7 @@ export default {
     // 添加收件人
     async mode3() {
       const lastPage = getCurrentPages()[getCurrentPages().length - 2]
-      const address = this.address
+      const address = this.address || {}
       address.goodsType = '生活用品'
       address.weight = 1
       address.packageCount = 1
