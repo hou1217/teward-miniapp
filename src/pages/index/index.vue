@@ -238,7 +238,7 @@
           <image src="https://fscdn.zto.com/fs41/M08/17/AB/CgRReWSrvW-AA9XaAABqaNIvQPE578.png"></image>
           <view class="after-text">(2/3）专属售后模块，解决您的售后难题</view>
         </view>
-        <view class="next-step" @tap="closeAfter">下一步</view>
+        <view class="next-step" @tap="closeAfter">{{ isFromBusinessCard ? '我知道了' : '下一步' }}</view>
       </view>
 
       <view
@@ -401,12 +401,20 @@ export default {
       show = true && this.isShowAccount
       // #endif
       return show
+    },
+    isFromBusinessCard() {
+      const { options } = this
+      if (options && options.from === 'businessCard') {
+        return true
+      }
+      return false
     }
   },
   /**
    * 生命周期函数--监听页面加载
    */
   onLoad(options) {
+    console.log('----options:', options)
     this.wxUser = uni.getStorageSync('shareUserInfo')
     this.onLoadScanLogin(options)
     this.onLoadClone3389(options)
@@ -463,8 +471,14 @@ export default {
     // 关闭售后说明
     closeAfter() {
       this.stepSend = false
-      this.afterSale = false
-      this.commonTool = true
+      if (this.isFromBusinessCard) {
+        this.afterSale = false
+        this.commonTool = false
+        this.closeGuidanceMask()
+      } else {
+        this.afterSale = false
+        this.commonTool = true
+      }
     },
     // 关闭遮罩
     closeTool() {
@@ -472,25 +486,7 @@ export default {
       this.afterSale = false
       this.commonTool = false
       this.guidanceMask = false
-      // 新手引导执行完 获取公告消息
-      // const res = this.getNotice()
-      // if (res.status && res.list && res.list.length > 0) {
-      //   this.noticeMes = res.list
-      //   this.$refs.noticeModal.open()
-      // }
     },
-    // hideNoticeModal() {
-    //   this.$refs.noticeModal.hide()
-    //   this.onCloseNoticeMessage()
-    // },
-    // // 关闭公告信息
-    // onCloseNoticeMessage() {
-    //   recordNotice({
-    //     noticeId: this.noticeMes && this.noticeMes.length ? this.noticeMes[0].id : ''
-    //   })
-    //     .then(res => {})
-    //     .catch(err => {})
-    // },
     closeGuidanceMask() {
       this.closeTool()
       guideSaveMiniApi({ guideType: Object.keys(this.guideObj)[0] || 'aftersale' })
@@ -647,7 +643,6 @@ export default {
         userLastPrinter,
         connectedPrinter: app.globalData.store.getters.connectedPrinter || false
       }
-
       // 从其它页面传递来的参数
       if (JSON.stringify(options) !== '{}') {
         this.setData({
@@ -668,7 +663,6 @@ export default {
         this.openGuid(res.result)
       } else {
         this.closeTool()
-        // await this.showGuideModal('去发起售后吧')
       }
     },
     guideList() {
@@ -687,8 +681,14 @@ export default {
       this.guideObj = result
       this.$nextTick(() => {
         this.guidanceMask = true
-        this.stepSend = true // 寄件引导
-        this.afterSale = false // 售后引导
+        console.log('-----openGuid:', this.isFromBusinessCard)
+        if (this.isFromBusinessCard) {
+          this.stepSend = false
+          this.afterSale = true
+        } else {
+          this.stepSend = true // 寄件引导
+          this.afterSale = false // 售后引导
+        }
         this.commonTool = false // 常用工具
       })
     },

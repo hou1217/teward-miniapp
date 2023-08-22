@@ -180,7 +180,14 @@
 <script>
 import vanPopup from '@/components/popup/index'
 import iPopup from '@/components/popup/index'
-import { addSendingCodeOrder, getSendingCodeInfo, login } from '../../utils/service'
+import {
+  addSendingCodeOrder,
+  getSendingCodeInfo,
+  wxGetUserInfo,
+  login,
+  miniappLogin,
+  wxLogin
+} from '../../utils/service'
 
 const app = getApp()
 export default {
@@ -288,6 +295,9 @@ export default {
     }
   },
   methods: {
+    catchtouchmove() {
+      console.log('占位：函数 catchtouchmove 未声明')
+    },
     openExplain() {
       this.$nextTick(() => {
         this.explainVisible = true
@@ -323,17 +333,57 @@ export default {
       })
     },
 
-    async handleUserAuth() {
-      const loginRes = await this.$handleUserLogin()
-      return loginRes
+    handleUserAuth() {
+      if (!app.globalData.store.getters || !app.globalData.store.getters.userInfo) {
+        wxGetUserInfo().then(res => {
+          if (!res) {
+            this.setData({
+              authVisible: true
+            })
+            return false
+          }
+          wxLogin()
+            .then(res => miniappLogin(res))
+            .then(res => {
+              if (!res) {
+                uni.showModal({
+                  title: '温馨提示',
+                  content: '登录后才可进行更多操作，请登录',
+                  cancelText: '暂不登录',
+                  confirmText: '立即登录',
+                  cancelColor: '#333333',
+                  confirmColor: '#0659EE',
+                  success(res) {
+                    uni.hideLoading()
+
+                    if (res.confirm) {
+                      uni.navigateTo({
+                        url: '/pages/authorization/authorization'
+                      })
+                    } else if (res.cancel) {
+                      //
+                    }
+                  }
+                })
+                return false
+              }
+
+              return true
+            })
+        })
+        return false
+      }
+
+      return true
     },
 
     /**
      * 跳转到寄件地址薄
      */
-    async toSendAddressBook() {
-      const loginRes = await this.$handleUserLogin()
-      if (!loginRes) return
+    toSendAddressBook() {
+      if (!this.handleUserAuth()) {
+        return
+      }
 
       uni.navigateTo({
         url: '/pagesPackage/sendAddressBook/sendAddressBook?mode=8'
@@ -343,9 +393,10 @@ export default {
     /**
      * 跳转到收件地址薄
      */
-    async toReceviceAddressBook() {
-      const loginRes = await this.$handleUserLogin()
-      if (!loginRes) return
+    toReceviceAddressBook() {
+      if (!this.handleUserAuth()) {
+        return
+      }
 
       uni.navigateTo({
         url: '/pagesPackage/receiveAddressBook/receiveAddressBook?mode=1'
@@ -365,9 +416,10 @@ export default {
     /**
      * 寄件码寄件 下单
      */
-    async addSendingCodeOrder() {
-      const loginRes = await this.$handleUserLogin()
-      if (!loginRes) return
+    addSendingCodeOrder() {
+      if (!this.handleUserAuth()) {
+        return
+      }
       if (this.wxUser) {
         this.sureOrder()
       } else {

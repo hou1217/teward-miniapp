@@ -130,37 +130,25 @@ export default {
                 district: res.result.district,
                 address: res.result.address.slice(0, 50)
               }
-              if (this.from === 'newAddress') {
-                const detail = {
-                  userInfo,
+              lastPage.setData(
+                {
+                  address: lastPage.data.address ? { ...lastPage.data.address, ...userInfo } : {},
                   regionText:
                     res.result.province && res.result.city && res.result.district
                       ? `${res.result.province}-${res.result.city}-${res.result.district}`
                       : '请选择省-市-区',
                   intellAddress: res.result.ocrResult
+                },
+                () => {
+                  // lastPage.validateCanConfirm()
                 }
-                lastPage.$vm.getCutPicInfo(detail)
-              } else {
-                lastPage.setData(
-                  {
-                    address: lastPage.data.address ? { ...lastPage.data.address, ...userInfo } : null,
-                    regionText:
-                      res.result.province && res.result.city && res.result.district
-                        ? `${res.result.province}-${res.result.city}-${res.result.district}`
-                        : '请选择省-市-区',
-                    intellAddress: res.result.ocrResult
-                  },
-                  () => {
-                    // lastPage.validateCanConfirm()
-                  }
-                )
-                if (lastPage.data.stopForm) {
-                  lastPage.setData({
-                    'stopForm.address': lastPage.data.stopForm.address
-                      ? `${lastPage.data.stopForm.address};${res.result.ocrResult}`
-                      : `${res.result.ocrResult}`
-                  })
-                }
+              )
+              if (lastPage.data.stopForm) {
+                lastPage.setData({
+                  'stopForm.address': lastPage.data.stopForm.address
+                    ? `${lastPage.data.stopForm.address};${res.result.ocrResult}`
+                    : `${res.result.ocrResult}`
+                })
               }
 
               uni.navigateBack({
