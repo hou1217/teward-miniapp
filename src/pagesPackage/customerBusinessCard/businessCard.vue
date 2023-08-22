@@ -266,9 +266,9 @@ export default {
     this.queryCrmCustomerCard()
   },
   async onShow() {
-    const res = await this.needLoginWechat()
-    this.loginStauts = res
-    if (res) {
+    const loginRes = await this.$handleAlertLogin()
+    this.loginStauts = loginRes
+    if (loginRes) {
       this.getNewAutoBindElectronic()
     }
   },
