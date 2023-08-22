@@ -94,3 +94,11 @@ export const bindElectronicAccountByCustomerCodeApi = ({ shortLinkCode = '', cus
     '1'
   )
 }
+// 自动绑定面单
+export const autoBindElectronicAccountByCustomerCodeApi = params => {
+  return invokeAuthenticate(`${baseUrl}/autoBindElectronicAccountByCustomerCode`, { data: params }, '1')
+}
+// 查询绑定用户手机号
+export const getCustomerCardMobileApi = params => {
+  return invokeAuthenticate(`${baseUrl}/getCustomerCardMobile`, { data: params }, '1')
+}
