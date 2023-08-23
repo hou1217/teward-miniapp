@@ -26,16 +26,26 @@ const handleAlertLogin = (cancelUrl = null) => {
     }
   })
 }
+// 登陆页面不需要提示登录弹层
+const isForbitPage = () => {
+  const pages = getCurrentPages()
+  const currentPage = pages[pages.length - 1]
+  if (currentPage?.route) {
+    const forbitPage = ['pages/authorization/authorization'].includes(currentPage.route)
+    return forbitPage
+  }
+  return false
+}
 /**
- * isShowAlert: 静默登录不需要提示去登陆,cancelUrl:点击取消后跳转的页面路径
+ * showAlert: 静默登录不需要提示去登陆,cancelUrl:点击取消后跳转的页面路径
  */
-export const handleUserLogin = async (isShowAlert = true, cancelUrl = null) => {
-  console.log('handleFlag', handleFlag)
-  console.log('isShowAlert', isShowAlert)
+export const handleUserLogin = async (showAlert = true, cancelUrl = null) => {
   if (!handleFlag) return
   handleFlag = false
   const app = getApp()
   if (!app.globalData.store.getters.mobile) {
+    const forbitPage = await isForbitPage()
+    const isShowAlert = !forbitPage && showAlert
     try {
       // 是否授权
       // #ifdef MP-WEIXIN
