@@ -168,8 +168,8 @@ function invokeAsync(url, params) {
           console.log(res.data, '208了------------------')
           uni.hideLoading()
           
-          const loginRes = await handleUserLogin()
-          if(loginRes) resolve(res.data)
+          await handleUserLogin()
+          resolve(res.data)
         } else {
           resolve(res.data)
         }
@@ -179,8 +179,8 @@ function invokeAsync(url, params) {
         if (err.data && (err.data.statusCode === 'S208' || err.data.statusCode === 'S209')) {
           console.log('------------------invokeAsync1:', err)
           uni.hideLoading()
-          const loginRes = await handleUserLogin()
-          if(loginRes) resolve(err.data)
+          await handleUserLogin()
+          resolve(err.data)
         }
         // #endif
         reject(err)
