@@ -105,8 +105,6 @@ import {
   getMiniFileUrl,
   wxGetUserInfo,
   login,
-  miniappLogin,
-  wxLogin,
   limitAddressExportMaxCount
 } from '../../utils/service'
 
@@ -146,11 +144,11 @@ export default {
       authVisible: false
     }
   },
-  mounted() {
-    console.log('mounted')
-    if (!this.handleUserAuth()) return false
-    // console.log('this.handleUserAuth()', this.handleUserAuth())
+  async mounted() {
+    const loginRes = await this.$handleUserLogin()
+    if (!loginRes) return
     this.getList()
+    // console.log('this.handleUserAuth()', this.handleUserAuth())
   },
   /**
    * 生命周期函数--监听页面加载
@@ -161,50 +159,9 @@ export default {
     this.getList()
   },
   methods: {
-    handleUserAuth() {
-      console.log('app.globalData.store.getters', app.globalData.store.getters)
-      if (!app.globalData.store.getters.mobile) {
-        wxGetUserInfo().then(res => {
-          if (!res) {
-            this.setData({
-              authVisible: true
-            })
-            return false
-          }
-          wxLogin()
-            .then(res => miniappLogin(res))
-            .then(res => {
-              console.log('miniappLogin', res)
-              if (!res) {
-                uni.showModal({
-                  title: '温馨提示',
-                  content: '登录后才可进行更多操作，请登录',
-                  cancelText: '暂不登录',
-                  confirmText: '立即登录',
-                  cancelColor: '#333333',
-                  confirmColor: '#0659EE',
-                  success(res) {
-                    uni.hideLoading()
-
-                    if (res.confirm) {
-                      uni.navigateTo({
-                        url: '/pages/authorization/authorization'
-                      })
-                    } else if (res.cancel) {
-                      //
-                    }
-                  }
-                })
-                return false
-              }
-              this.getList()
-              return true
-            })
-        })
-        return false
-      }
-
-      return true
+    async handleUserAuth() {
+      const loginRes = await this.$handleUserLogin()
+      return loginRes
     },
     // 关闭授权弹窗
     closeAuthPopup() {
@@ -230,7 +187,8 @@ export default {
     },
     async downloadNew() {
       utils.reportEvent('stop_address_download', {})
-      if (!this.handleUserAuth()) return false
+      const loginRes = await this.$handleUserLogin()
+      if (!loginRes) return
       const result = await limitAddressExportMaxCount({})
       if (!result.status) {
         uni.showToast({

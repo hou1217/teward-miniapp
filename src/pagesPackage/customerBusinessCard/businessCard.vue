@@ -1,8 +1,10 @@
 <template>
   <view class="business-card-wrap">
-    <view class="tiptext"
-      >{{customerCard ? '您还可将网点发放的二维码分享给您的客服同事，验证通过后您的客服将无需依赖网点，可自助处理快递售后问题' : '推荐使用【客户密钥】一键绑定面单账号（仅快递管家）'}}</view
-    >
+    <view class="tiptext">{{
+      customerCard
+        ? '您还可将网点发放的二维码分享给您的客服同事，验证通过后您的客服将无需依赖网点，可自助处理快递售后问题'
+        : '推荐使用【客户密钥】一键绑定面单账号（仅快递管家）'
+    }}</view>
     <view class="customcard">
       <image
         class="cardicon"
@@ -89,7 +91,6 @@
               <text>绑单去使用</text>
               <image src="https://fscdn.zto.com/fs41/M0A/76/A6/CgRRbWP2zFqAVLgkAAABsPPbRQI374.png" mode="widthFix" />
             </view>
-
           </view>
           <view class="decttext">中通商家一站式服务平台</view>
           <view class="tablist">
@@ -193,11 +194,7 @@
 
 <script>
 import { copyValue } from '../../utils/util'
-import { 
-   wxGetUserInfo,
-   wxLogin,
-   miniappLogin 
-} from '@/utils/service'
+import { wxGetUserInfo, wxLogin, miniappLogin } from '@/utils/service'
 import {
   queryCrmCustomerCardApi,
   queryCrmCustomerSecretApi,
@@ -252,7 +249,7 @@ export default {
       getPhoneListStr: '',
       customerCard: false,
       isFirstAutoBindErr: false,
-      loginStauts: false, // 是否登录
+      loginStauts: false // 是否登录
     }
   },
   computed: {
@@ -269,9 +266,9 @@ export default {
     this.queryCrmCustomerCard()
   },
   async onShow() {
-    const res = await this.needLoginWechat()
-    this.loginStauts = res
-    if (res) {
+    const loginRes = await this.$handleAlertLogin()
+    this.loginStauts = loginRes
+    if (loginRes) {
       this.getNewAutoBindElectronic()
     }
   },
@@ -555,7 +552,7 @@ export default {
     },
     getCustomerCard() {
       const grayMap = app.globalData.store.getters.grayMap
-      console.log('-----grayMap:',grayMap)
+      console.log('-----grayMap:', grayMap)
       const flag = grayMap && grayMap.customerCard ? grayMap.customerCard : false
       this.customerCard = flag
       return flag
