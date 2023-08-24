@@ -472,6 +472,7 @@ export default {
     closeAfter() {
       this.stepSend = false
       if (this.isFromBusinessCard) {
+        app.globalData.zcatTrack('小程序首页', '引导蒙层', '专属售后我知道了')
         this.afterSale = false
         this.commonTool = false
         this.closeGuidanceMask()
