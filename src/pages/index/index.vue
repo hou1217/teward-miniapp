@@ -1149,7 +1149,7 @@ export default {
           return
         }
         const queryObj = querystring.decode(queryStr)
-        console.log('----扫码obj:', queryObj)
+        // console.log('----扫码obj:', queryObj)
         if (queryObj && queryObj.staffCode) {
           this.jumpByStaffCode(queryObj.staffCode)
         } else if (queryObj && queryObj.serviceWorker) {
@@ -1197,8 +1197,14 @@ export default {
     async jumpServiceWorker(channel) {
       app.globalData.zcatTrack('小程序-智能售后', channel)
       const res = await this.guideList()
-      if (res.status && res.result && res.result[Object.keys(res.result)[0]]) {
+      if (res.status && res.result && res.result[Object.keys(res.result)[0]] && channel !== 'scanSaleAfterLogin') {
         this.openGuid(res.result)
+      } else if (channel === 'scanSaleAfterLogin') {
+        // 扫码跳智能售后
+        this.onAdvanceItemTap({
+          mustLogin: true,
+          eventId: 'service_worker'
+        })
       } else {
         this.closeTool()
         // 扫码跳智能售后
