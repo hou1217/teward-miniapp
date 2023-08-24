@@ -266,6 +266,7 @@ export default {
     this.queryCrmCustomerCard()
   },
   async onShow() {
+    app.globalData.zcatTrack('客户名片信息', '显示')
     const loginRes = await this.$handleUserLogin()
     this.loginStauts = loginRes
     if (loginRes) {
@@ -561,10 +562,12 @@ export default {
       this.$refs.dialog.close()
     },
     handleCancel() {
+      app.globalData.zcatTrack('客户名片信息', '自动绑定弹窗', '取消')
       this.$refs.dialog.close()
       // this.$emit('dealConfirm', {})
     },
     handleConfirm() {
+      app.globalData.zcatTrack('客户名片信息', '自动绑定弹窗', '去售后')
       this.$refs.dialog.close()
       uni.reLaunch({
         url: '/pages/index/index?from=businessCard'
