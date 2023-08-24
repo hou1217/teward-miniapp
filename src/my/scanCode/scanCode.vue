@@ -75,7 +75,7 @@ export default {
     this.SET_SITE_CHECKED_ACCOUNT(objSite)
   },
   onShow() {
-    // this.init()
+    this.init()
   },
 
   methods: {
