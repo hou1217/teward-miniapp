@@ -672,6 +672,8 @@ class BleUtil {
 
         if (isIOS) {
             console.log('调用了打印 IOS 系统订单');
+            // const buffer = uni.base64ToArrayBuffer(order.printCPCLToBase64);
+            // await me.bleWrapper.writeBLECharacteristicValue(target.deviceId, target.serviceId, target.characteristic ? target.characteristic.write: null, buffer);
             let cpclList = await me.createCPCLList(order);
             cpclList.forEach(async function (instructSet) {
                 const buffer = uni.base64ToArrayBuffer(instructSet);
@@ -680,9 +682,12 @@ class BleUtil {
             utils.event.trigger('changeRepeatTag');
         } else {
             console.log('调用了打印Andriod系统订单');
+            console.log('调用了打印Andriod系统订单 order===', order);
             let cpclList = await me.buildCPCLListForAndroid(order);
+            console.log('cpclList======', cpclList)
             cpclList.forEach(async (item) => {
                 const buffer = uni.base64ToArrayBuffer(item);
+                console.log('cpclList buffer======', buffer)
                 await this.bleWrapper.writeBLECharacteristicValue(target.deviceId, target.serviceId, target.characteristic ? target.characteristic.write : null, buffer);
             });
             utils.event.trigger('changeRepeatTag');
@@ -954,23 +959,23 @@ class BleUtil {
             for (var i = 0; i < orderList.length; i++) {
                 let order = orderList[i]; // let instructs = this.createCPCLString(order)
 
-                let instructs = order.cpcl;
-                let instructStr = await strUnicode2Ansi(instructs);
-                console.log('instructStr', instructStr.length);
+                let instructs = order.printCPCLToBase64;
+                // let instructStr = await strUnicode2Ansi(instructs);
+                console.log('instructs', instructs.length);
 
-                while (instructStr.length > 20) {
-                    instructOrders.push(instructStr.substr(0, 20));
-                    instructStr = instructStr.substring(20, instructStr.length);
+                while (instructs.length > 64) {
+                    instructOrders.push(instructs.substr(0, 64));
+                    instructs = instructs.substring(64, instructs.length);
                 }
-
-                instructOrders.push(instructStr);
+                instructOrders.push(instructs);
             }
+        console.log('instructOrders', instructOrders.length);
+            return instructOrders
 
-            console.log('instructOrders', instructOrders.length);
-            return instructOrders.map((instructSet, index) => {
-                const result = encode64(instructSet);
-                return result;
-            });
+            // return instructOrders.map((instructSet, index) => {
+            //     const result = encode64(instructSet);
+            //     return result;
+            // });
         }
 
 
@@ -978,15 +983,14 @@ class BleUtil {
         let lstResult = [];
         console.log('order', order); // let strCPCL = this.createCPCLString(order);
 
-        let strCPCL = order.cpcl;
-        let strAnsi = await strUnicode2Ansi(strCPCL);
-        let strResult = encode64(strAnsi);
-        while (strResult.length > 100) {
-            lstResult.push(strResult.substr(0, 100));
-            strResult = strResult.substring(100, strResult.length);
+        let strCPCL = order.printCPCLToBase64;
+        // let strAnsi = await strUnicode2Ansi(strCPCL);
+        // let strResult = encode64(strAnsi);
+        while (strCPCL.length > 100) {
+            lstResult.push(strCPCL.substr(0, 100));
+            strCPCL = strCPCL.substring(100, strCPCL.length);
         }
-
-        lstResult.push(strResult);
+        lstResult.push(strCPCL);
         console.log('lstResult', lstResult.length);
         return lstResult;
     }
