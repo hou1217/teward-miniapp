@@ -326,7 +326,7 @@ export default {
     },
 
     async handleUserAuth() {
-      const loginRes = await this.$handleAlertLogin()
+      const loginRes = await this.$handleUserLogin()
       return loginRes
     },
 
@@ -334,7 +334,7 @@ export default {
      * 跳转到寄件地址薄
      */
     async toSendAddressBook() {
-      const loginRes = await this.$handleAlertLogin()
+      const loginRes = await this.$handleUserLogin()
       if (!loginRes) return
 
       uni.navigateTo({
@@ -346,7 +346,7 @@ export default {
      * 跳转到收件地址薄
      */
     async toReceviceAddressBook() {
-      const loginRes = await this.$handleAlertLogin()
+      const loginRes = await this.$handleUserLogin()
       if (!loginRes) return
 
       uni.navigateTo({
@@ -368,7 +368,7 @@ export default {
      * 寄件码寄件 下单
      */
     async addSendingCodeOrder() {
-      const loginRes = await this.$handleAlertLogin()
+      const loginRes = await this.$handleUserLogin()
       if (!loginRes) return
       if (this.wxUser) {
         this.sureOrder()
