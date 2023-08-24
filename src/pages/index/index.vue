@@ -882,7 +882,7 @@ export default {
      * 蓝牙打印机设备连接
      */
     async onConnectDevice() {
-      const res = await this.$dhandleUserLogin()
+      const res = await this.$handleUserLogin()
       if (res) {
         // 待连接设备
         const printer = app.globalData.store.getters.userLastPrinter // 没有待连接设备
