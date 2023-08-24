@@ -3,6 +3,7 @@ const cloud = require('wx-server-sdk')
 
 cloud.init({
   env: 'cloud1-9g7zurn14e4b3648'
+  // env: 'kdgj-miniapp-eh-7gp8bvli7b367524' // 管家小号
 })
 
 // 云函数入口函数

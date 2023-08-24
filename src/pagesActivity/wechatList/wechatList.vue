@@ -14,11 +14,10 @@
 </template>
 
 <script>
-import { getElectronicList, wxGetUserInfo, wxLogin, miniappLogin, applyGroupManual } from '@/utils/service'
+import { getElectronicList, applyGroupManual } from '@/utils/service'
 import HasApply from './hasApply'
 import CanAlpply from './canApply'
 
-const app = getApp()
 export default {
   components: {
     HasApply,
@@ -42,8 +41,10 @@ export default {
     if (options) this.options = options
   },
   async onShow() {
-    await this.needLoginWechat()
-    this.getElectronicList()
+    const loginRes = await this.$handleUserLogin()
+    if (loginRes) {
+      this.getElectronicList()
+    }
   },
   methods: {
     onBindSheet() {
@@ -148,51 +149,6 @@ export default {
         })
         this.selectList = []
       }
-    },
-    // 微信 - 登录判断方法
-    needLoginWechat() {
-      return new Promise(resolve => {
-        if (!app.globalData.store.getters.mobile || !app.globalData.store.getters.userInfo) {
-          wxGetUserInfo().then(res => {
-            if (!res) {
-              this.setData({
-                authVisible: true
-              })
-              return false
-            }
-            if (!app.globalData.store.getters.mobile || !app.globalData.store.getters.userInfo) {
-              wxLogin()
-                .then(res => miniappLogin(res))
-                .then(res => {
-                  if (!res) {
-                    uni.showModal({
-                      title: '温馨提示',
-                      content: '登录后才可进行更多操作，请登录',
-                      cancelText: '暂不登录',
-                      confirmText: '立即登录',
-                      cancelColor: '#333333',
-                      confirmColor: '#0659EE',
-                      success(res) {
-                        uni.hideLoading()
-                        if (res.confirm) {
-                          uni.navigateTo({
-                            url: '/pages/authorization/authorization'
-                          })
-                        }
-                      }
-                    })
-                    resolve(false)
-                  }
-                  resolve(true)
-                })
-            } else {
-              resolve(true)
-            }
-          })
-        } else {
-          resolve(true)
-        }
-      })
     }
   }
 }

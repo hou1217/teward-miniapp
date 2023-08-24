@@ -857,7 +857,6 @@ import {
   checkPrintOrderMini,
   deleteOrder,
   wxGetUserInfo,
-  miniappLogin,
   login,
   sumbitProxyOrder,
   getStaffInfoByCode,
@@ -1158,8 +1157,11 @@ export default {
       default: ''
     }
   },
-  mounted() {
-    this.getEfaceList()
+  async mounted() {
+    const loginRes = await this.$handleUserLogin(false)
+    if (loginRes) {
+      this.getEfaceList()
+    }
     this.state = app.globalData.store.getters
   },
   methods: {
@@ -1996,56 +1998,9 @@ export default {
     },
 
     // 判断登录授权
-    handleUserAuth: function() {
-      if (!app.globalData.store.getters.userInfo || !app.globalData.store.getters.mobile) {
-        wxGetUserInfo().then(res => {
-          if (!res) {
-            this.setData({
-              authVisible: true
-            })
-            return false
-          } else {
-            if (!app.globalData.store.getters.mobile) {
-              wxLogin()
-                .then(res => miniappLogin(res))
-                .then(res => {
-                  if (!res) {
-                    uni.showModal({
-                      title: '温馨提示',
-                      content: '登录后才可进行更多操作，请登录',
-                      cancelText: '暂不登录',
-                      confirmText: '立即登录',
-                      cancelColor: '#333333',
-                      confirmColor: '#0659EE',
-                      success: function(res) {
-                        uni.hideLoading()
-
-                        if (res.confirm) {
-                          uni.navigateTo({
-                            url: '/pages/authorization/authorization'
-                          })
-                        } else if (res.cancel) {
-                          //
-                        }
-                      }
-                    })
-                    return false
-                  } else {
-                    this.setData({
-                      isLogin: true
-                    })
-                    return true
-                  }
-                })
-            } else {
-              return true
-            }
-          }
-        })
-        return false
-      }
-
-      return true
+    async handleUserAuth() {
+      const loginRes = await this.$handleUserLogin()
+      if (!loginRes) return
     },
 
     getUserInfo: function(e) {

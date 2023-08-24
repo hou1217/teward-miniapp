@@ -29,7 +29,6 @@ import Uneffectiveness from './uneffectiveness'
 import CheckMobile from './checkMobile'
 import CheckError from './checkError'
 import { queryLinkStateAndCrmGrantApi } from '@/api/customerBusinessCard/index.js'
-import { wxLogin, wxGetUserInfo, miniappLogin } from '@/utils/service.js'
 import { commonMixin } from '@/utils/mixins/commonMixin'
 import ztoWxAuth from '@/components/zto-wx-auth/zto-wx-auth'
 
@@ -104,23 +103,9 @@ export default {
         this.siteInfoCO = result?.siteInfoCO
       }
     },
-    handleUserAuth() {
-      if (!app.globalData.store.getters.mobile) {
-        wxGetUserInfo().then(res => {
-          if (!res) {
-            return false
-          }
-          wxLogin()
-            .then(res => miniappLogin(res))
-            .then(res => {
-              if (!res) {
-                return false
-              }
-            })
-        })
-        return false
-      }
-      return true
+    async handleUserAuth() {
+      const loginRes = await this.$handleUserLogin()
+      return loginRes
     },
     // 关闭授权弹窗
     closeAuthPopup() {
