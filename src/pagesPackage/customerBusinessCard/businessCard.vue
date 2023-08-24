@@ -266,7 +266,7 @@ export default {
     this.queryCrmCustomerCard()
   },
   async onShow() {
-    const loginRes = await this.$handleAlertLogin()
+    const loginRes = await this.$handleUserLogin()
     this.loginStauts = loginRes
     if (loginRes) {
       this.getNewAutoBindElectronic()
