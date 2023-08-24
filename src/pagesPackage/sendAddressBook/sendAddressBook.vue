@@ -95,9 +95,7 @@ import {
   getSenderAddess,
   addOrUpdateSenderAddess,
   wxGetUserInfo,
-  miniappLogin,
-  login,
-  wxLogin
+  login
 } from '../../utils/service'
 import { formatName, changeTel } from '../../utils/util'
 
@@ -381,10 +379,9 @@ export default {
     /**
      * 新建寄件人地址
      */
-    newAddress() {
-      if (!this.handleUserAuth()) {
-        return
-      }
+    async newAddress() {
+      const loginRes = await this.$handleUserLogin()
+      if (!loginRes) return
 
       uni.navigateTo({
         url: `/pagesPackage/newAddress/newAddress?mode=4`
@@ -392,48 +389,9 @@ export default {
     },
 
     // 判断登录授权
-    handleUserAuth() {
-      if (!app.globalData.store.getters.mobile || !app.globalData.store.getters.userInfo) {
-        wxGetUserInfo().then(res => {
-          if (!res) {
-            this.setData({
-              authVisible: true
-            })
-            return false
-          }
-          wxLogin()
-            .then(res => miniappLogin(res))
-            .then(res => {
-              if (!res) {
-                uni.showModal({
-                  title: '温馨提示',
-                  content: '登录后才可进行更多操作，请登录',
-                  cancelText: '暂不登录',
-                  confirmText: '立即登录',
-                  cancelColor: '#333333',
-                  confirmColor: '#0699EE',
-                  success(res) {
-                    uni.hideLoading()
-
-                    if (res.confirm) {
-                      uni.navigateTo({
-                        url: '/pages/authorization/authorization'
-                      })
-                    } else if (res.cancel) {
-                      //
-                    }
-                  }
-                })
-                return false
-              }
-
-              return true
-            })
-        })
-        return false
-      }
-
-      return true
+    async handleUserAuth() {
+      const loginRes = await this.$handleUserLogin()
+      return loginRes
     },
 
     getUserInfo(e) {
@@ -462,12 +420,11 @@ export default {
     /**
      * 编辑寄件人地址
      */
-    editAddress(item) {
+    async editAddress(item) {
       console.log(this.checkedAddress)
       console.log(item)
-      if (!this.handleUserAuth()) {
-        return
-      }
+      const loginRes = await this.$handleUserLogin()
+      if (!loginRes) return
 
       // const item = e.currentTarget.dataset.item;
       uni.navigateTo({
@@ -478,10 +435,9 @@ export default {
     /**
      * 选中一个寄件人地址
      */
-    checkAddress(item) {
-      if (!this.handleUserAuth()) {
-        return
-      }
+    async checkAddress(item) {
+      const loginRes = await this.$handleUserLogin()
+      if (!loginRes) return
 
       if (this.mode == 2) {
         this.editAddress(item)
@@ -576,10 +532,9 @@ export default {
     /**
      * 删除寄件人地址
      */
-    deleteAddress(item) {
-      if (!this.handleUserAuth()) {
-        return
-      }
+    async deleteAddress(item) {
+      const loginRes = await this.$handleUserLogin()
+      if (!loginRes) return
 
       // const item = e.currentTarget.dataset.item;
 
@@ -614,10 +569,9 @@ export default {
     /**
      * 删除当前选中地址
      */
-    deleteCheckedAddress(item) {
-      if (!this.handleUserAuth()) {
-        return
-      }
+    async deleteCheckedAddress(item) {
+      const loginRes = await this.$handleUserLogin()
+      if (!loginRes) return
 
       // const item = e.currentTarget.dataset.item;
 

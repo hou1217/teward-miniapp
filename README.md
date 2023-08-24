@@ -45,4 +45,12 @@ x-dubbo-tag:fat3
 3. 设置test2: https://kdgjxcx.gw-test.ztosys.com
 ENV = 'test'/'test2'
 
+管家2号小程序
+1. 全局切换appid：wx7786d6a843a21486
+2. 设置test: https://kdgjfat.zt-express.com
+3. 设置test2: https://kdgjfat.zt-express.com
+目前只支持 设置
+ENV = 'test2'
+x-dubbo-tag:fat3
+
 ```
