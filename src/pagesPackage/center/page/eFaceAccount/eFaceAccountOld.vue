@@ -468,28 +468,17 @@ export default {
       agreementCourierList: [],
 
       // 协议快递员电子面单列表
-      branchAccountList: [],
-
-      // 线下电子面单列表
+      branchAccountList: [], // 线下电子面单列表
       accountVisible: false,
 
-      agreementCourierCount: 0,
-
-      // 协议快递员的数量
-      branchAccountCount: 0,
-
-      // 网点账号的数量
-      from: '',
-
-      shareAccountList: [],
-
-      // 共享电子面单列表
+      agreementCourierCount: 0, // 协议快递员的数量
+      branchAccountCount: 0, // 网点账号的数量
+      shareAccountList: [], // 共享电子面单列表
       shareAccountCount: 0,
 
       faceAccount: {},
       authVisible: false,
       platformElectronicList: [],
-      source: '',
       myAccount: 0,
       otherUserShareList: {
         onLines: [],
@@ -722,6 +711,7 @@ export default {
     // 获取面单账号信息
     getProtocolSatffElectronicInfo() {
       // const that = this
+      console.log('old getProtocolSatffElectronicInfo=========')
       uni.showLoading({
         title: '加载中'
       })

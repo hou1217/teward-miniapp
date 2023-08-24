@@ -19,8 +19,8 @@ export default {
   data() {
     return {
       isNew: app.globalData.store.getters.grayMap && app.globalData.store.getters.grayMap.eFaceAccountNew,
-      from: '',
-      source: ''
+      from: null,
+      source: null
     }
   },
   /**
@@ -32,9 +32,7 @@ export default {
     })
 
     if (options.from) {
-      this.setData({
-        from: options.from
-      })
+      this.from = options.from
     }
     this.source = options.source || ''
   },
@@ -42,86 +40,8 @@ export default {
    * 生命周期函数--监听页面显示
    */
   onShow() {
-    this.onShowClone3389()
   },
   methods: {
-    /**
-     * 生命周期函数--监听页面显示
-     */
-    onShowClone3389() {
-      // this.searchData(app.globalData.eFaceTamp);
-      if (!app.globalData.store.getters.mobile || !app.globalData.store.getters.userInfo) {
-        this.handleUserAuth()
-      }
-    },
-
-    // 判断登录授权
-    handleUserAuth() {
-      if (!app.globalData.store.getters.mobile || !app.globalData.store.getters.userInfo) {
-        wxGetUserInfo().then(res => {
-          if (!res) {
-            this.setData({
-              authVisible: true
-            })
-            return false
-          }
-          wxLogin()
-            .then(res => miniappLogin(res))
-            .then(res => {
-              if (!res) {
-                uni.showModal({
-                  title: '温馨提示',
-                  content: '登录后才可进行更多操作，请登录',
-                  cancelText: '暂不登录',
-                  confirmText: '立即登录',
-                  cancelColor: '#333333',
-                  confirmColor: '#0659EE',
-                  success(res) {
-                    uni.hideLoading()
-
-                    if (res.confirm) {
-                      uni.navigateTo({
-                        url: '/pages/authorization/authorization'
-                      })
-                    } else if (res.cancel) {
-                      //
-                    }
-                  }
-                })
-                return false
-              }
-
-              return true
-            })
-        })
-        return false
-      }
-
-      return true
-    },
-
-    getUserInfo(e) {
-      if (e.detail.errMsg == 'getUserInfo:fail auth deny') {
-        uni.hideLoading()
-        this.closeAuthPopup()
-        // console.log('用户拒绝授权');
-        return
-      }
-
-      login().then(() => {
-        wxGetUserInfo().then(() => {
-          this.onShowClone3389({})
-        })
-        this.closeAuthPopup()
-      })
-    },
-
-    // 关闭授权弹窗
-    closeAuthPopup() {
-      this.setData({
-        authVisible: false
-      })
-    }
   }
 }
 </script>

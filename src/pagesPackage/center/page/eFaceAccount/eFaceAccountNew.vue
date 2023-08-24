@@ -98,7 +98,7 @@
             </view>
           </view>
         </view>
-        <view class="has-more">
+        <view class="has-more" v-if="otherUserShareList.length < shareAccountCount">
           <p class="has-more-text">查看更多</p>
           <image
             class="has-more-image"
@@ -296,7 +296,7 @@
             </view>
           </view>
         </view>
-        <view class="has-more">
+        <view v-if="ownList.length < myAccount" class="has-more">
           <p class="has-more-text">查看更多</p>
           <image
             class="has-more-image"
@@ -397,12 +397,24 @@ import hintDialog from '@/pages/buySheet/components/hintDialog'
 import { showToast, getQueryVariable } from '@/utils/util.js'
 import priceHint from '@/pages/buySheet/mixins/priceHint.js'
 import { pageElectronicMiniAndAppApi, queryElectronicMiniAndAppPageFirstApi } from '@/utils/efaceApi.js'
+import { string } from 'mockjs/src/mock/random/basic'
+import { object } from '@dcloudio/vue-cli-plugin-uni/packages/postcss/tags'
 
 const app = getApp()
 export default {
   components: {
     vanPopup,
     hintDialog
+  },
+  props: {
+    from: {
+      type: string,
+      default: ''
+    },
+    source: {
+      type: string,
+      default: ''
+    }
   },
   mixins: [priceHint],
   data() {
@@ -465,31 +477,18 @@ export default {
         YZKDBG: 'https://fscdn.zto.com/fs41/M0B/2C/90/CgRReWO-bS6Aa2KCAAAjn84qbPs964.png'
       },
       list: [],
-      agreementCourierList: [],
-
-      // 协议快递员电子面单列表
-      branchAccountList: [],
-
-      // 线下电子面单列表
+      agreementCourierList: [], // 协议快递员电子面单列表
+      branchAccountList: [], // 线下电子面单列表
       accountVisible: false,
 
-      agreementCourierCount: 0,
-
-      // 协议快递员的数量
-      branchAccountCount: 0,
-
-      // 网点账号的数量
-      from: '',
-
-      shareAccountList: [],
-
-      // 共享电子面单列表
+      agreementCourierCount: 0, // 协议快递员的数量
+      branchAccountCount: 0, // 网点账号的数量
+      shareAccountList: [], // 共享电子面单列表
       shareAccountCount: 0,
 
       faceAccount: {},
       authVisible: false,
       platformElectronicList: [],
-      source: '',
       myAccount: 0,
       otherUserShareList: {
         onLines: [],
@@ -506,25 +505,6 @@ export default {
     }
   },
   /**
-   * 生命周期函数--监听页面加载
-   */
-  onLoad(options) {
-    uni.setNavigationBarTitle({
-      title: '电子面单账号管理'
-    })
-
-    if (options.from) {
-      this.setData({
-        from: options.from
-      })
-    }
-    this.source = options.source || ''
-    // if (!app.globalData.store.getters.mobile || !app.globalData.store.getters.userInfo) {
-    // }
-    // this.getProtocolSatffElectronicInfo();
-    // this.queryShareAccount();
-  },
-  /**
    * 页面相关事件处理函数--监听用户下拉动作
    */
   onPullDownRefresh() {
@@ -539,7 +519,7 @@ export default {
   /**
    * 生命周期函数--监听页面显示
    */
-  onShow() {
+  beforeMount() {
     this.onShowClone3389()
   },
   methods: {
@@ -741,6 +721,7 @@ export default {
     // 获取面单账号信息
     getProtocolSatffElectronicInfo() {
       // const that = this
+      console.log('new getProtocolSatffElectronicInfo=========')
       uni.showLoading({
         title: '加载中'
       })
@@ -754,22 +735,8 @@ export default {
             this.otherUserShareList.onLines = data.result?.otherUserShareList?.onLines || []
             this.otherUserShareList.offLines = data.result?.otherUserShareList?.offLines || []
             this.shareAccountCount = data.result?.otherUserShareList?.total || 0
-            // this.otherUserShareList.protocols = data.result.otherUserShareList.protocols || []
-            // this.shareAccountCount =
-            //   this.otherUserShareList.onLines.length +
-            //   this.otherUserShareList.offLines.length +
-            //   this.otherUserShareList.protocols.length
-            // this.ownList.onLines = data.result.ownList.onLines || []
-            // this.ownList.offLines = data.result.ownList.offLines || []
             this.ownList = data.result?.ownList?.list || []
             this.myAccount = data.result?.ownList?.total || 0
-            // this.ownList.protocols = data.result.ownList.protocols || []
-            // this.myAccount = this.ownList.protocols.length + this.ownList.offLines.length
-            // this.ownList.onLines.forEach(item => {
-            //   this.myAccount += item.electronicList.length
-            // })
-
-            // console.log('this.ownList.onLines', this.ownList.onLines)
           })
         }
       })
