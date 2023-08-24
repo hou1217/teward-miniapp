@@ -143,6 +143,7 @@ export default {
       }, 1000)
     },
     async onSubmit() {
+      getApp().globalData.zcatTrack('客户名片信息-分享码验证', '提交')
       if (!this.authCode) {
         uni.showToast({
           title: '请输入短信验证码',
