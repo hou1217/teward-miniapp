@@ -398,7 +398,7 @@ export default {
     },
 
     // 统计问题件数量
-    async scountMiniProblemInfo() {
+    async countMiniProblemInfo() {
       const loginRes = await this.$handleUserLogin()
       if (!loginRes) return
       const param = {
