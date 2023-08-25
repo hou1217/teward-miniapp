@@ -119,6 +119,8 @@ export default {
           // 存储面单信息
           this.SET_SHEET_CHECKED_ACCOUNT(objEleNo)
 
+          this.siteCode = result.siteCode
+          this.siteName = result.siteName
           const objSite = {
             siteCode: result.siteCode,
             siteName: result.siteName
