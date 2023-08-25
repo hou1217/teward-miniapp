@@ -49,31 +49,7 @@
           <text class="add-receive-mul-text">批量识别地址</text>
         </view>
       </view>
-      <!-- 添加收件人按钮 -->
-      <!--            <view class="add-receive" @tap="toAddReceiveInfo" v-if="receive[receive.length - 1].name && receive.length < 10">
-                <text>添加收件人</text>
-            </view> -->
-      <!-- 添加收件人按钮 -->
-
-      <!-- 智能填写 -->
-      <!--            <view @tap="toAddressAnalysis" :class="'intelligent-fill  '+(!receive[receive.length - 1].name || receive.length ? 'intelligent-fill-top-space' : '')">
-                <view class="title">
-                    <view>
-                        批量粘贴解析地址信息
-                        <text>（最多10条）</text>
-                    </view>
-                    <i-icon type="enter" :size="40" color="#999" style="display: flex" />
-                </view>
-            </view> -->
-      <!-- 智能填写 -->
-
-      <!-- 智能填写说明 -->
-      <!--<view class="intelligent-fill-explain" @tap="openExplain">
-        <i-icon type="feedback" :size="34" color="#999999" style="display: flex" />
-        <text>地址识别说明和示例</text>
-      </view> -->
-      <!-- 智能填写说明 -->
-
+      <view class="space-empty"></view>
       <!-- 底部固定提交栏 -->
       <view class="submit-bar">
         <view class="submit-bar-config" @tap="handlePrintConfig">
@@ -630,8 +606,6 @@ import {
   doPrint,
   wxGetUserInfo,
   login,
-  miniappLogin,
-  wxLogin,
   sumbitProxyOrder,
   getStaffInfoByCode,
   getCustomerUserInfo,
@@ -1047,7 +1021,8 @@ export default {
      * 查询协议列表
      */
     async getEfaceList() {
-      if (!this.handleUserAuth()) {
+      const loginRes = await this.$handleUserLogin()
+      if (!loginRes) {
         return
       }
       uni.showLoading({
@@ -1251,8 +1226,9 @@ export default {
     /**
      * 跳转到寄件人地址簿页面
      */
-    toSendAddressBook() {
-      if (!this.handleUserAuth()) {
+    async toSendAddressBook() {
+      const loginRes = await this.$handleUserLogin()
+      if (!loginRes) {
         return
       }
 
@@ -1554,8 +1530,9 @@ export default {
     },
 
     // 打印设置开关
-    handlePrintConfig() {
-      if (!this.handleUserAuth()) {
+    async handlePrintConfig() {
+      const loginRes = await this.$handleUserLogin()
+      if (!loginRes) {
         return
       }
 
@@ -2072,6 +2049,7 @@ export default {
               }
               const order = {
                 cpcl: thisPrintParam.printCPCL || null,
+                printCPCLToBase64: thisPrintParam.printCPCLToBase64 || null,
                 billCode: contents[0].data.waybillCode,
                 orderType: JSON.stringify(titleArr),
                 showBillCode: contents[0].data.showBillCode,
@@ -2644,7 +2622,8 @@ export default {
      * @param 触发改事件的信息对象
      */
     async submitOrder(e) {
-      if (!this.handleUserAuth()) {
+      const loginRes = await this.$handleUserLogin()
+      if (!loginRes) {
         return
       }
 
@@ -3204,55 +3183,12 @@ export default {
       })
     },
 
-    handleUserAuth() {
-      if (!app.globalData.store.getters.mobile || !app.globalData.store.getters.userInfo) {
-        wxGetUserInfo().then(res => {
-          if (!res) {
-            this.setData({
-              authVisible: true
-            })
-            return false
-          }
-          wxLogin()
-            .then(res => miniappLogin(res))
-            .then(res => {
-              if (!res) {
-                uni.showModal({
-                  title: '温馨提示',
-                  content: '登录后才可进行更多操作，请登录',
-                  cancelText: '暂不登录',
-                  confirmText: '立即登录',
-                  cancelColor: '#333333',
-                  confirmColor: '#0659EE',
-                  success(res) {
-                    uni.hideLoading()
-
-                    if (res.confirm) {
-                      uni.navigateTo({
-                        url: '/pages/authorization/authorization'
-                      })
-                    } else if (res.cancel) {
-                      //
-                    }
-                  }
-                })
-                return false
-              }
-
-              return true
-            })
-        })
-        return false
-      }
-
-      return true
-    },
-
     /**
      * 跳转到收件人地址簿页面
      */
-    toReceiveAddressBook() {
-      if (!this.handleUserAuth()) {
+    async toReceiveAddressBook() {
+      const loginRes = await this.$handleUserLogin()
+      if (!loginRes) {
         return
       }
 
@@ -3607,6 +3543,11 @@ export default {
   align-items: center;
 }
 
+.space-empty {
+  width: 100%;
+  height: 190rpx;
+  background: transparent;
+}
 .submit-bar {
   width: 690rpx;
   height: 130rpx;

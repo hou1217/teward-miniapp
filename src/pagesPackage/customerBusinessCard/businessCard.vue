@@ -1,6 +1,10 @@
 <template>
   <view class="business-card-wrap">
-    <view class="tiptext">推荐使用【客户密钥】一键绑定面单账号（仅快递管家）</view>
+    <view class="tiptext">{{
+      customerCard
+        ? '您还可将网点发放的二维码分享给您的客服同事，验证通过后您的客服将无需依赖网点，可自助处理快递售后问题'
+        : '推荐使用【客户密钥】一键绑定面单账号（仅快递管家）'
+    }}</view>
     <view class="customcard">
       <image
         class="cardicon"
@@ -76,7 +80,14 @@
                 mode="widthFix"
               />
             </view>
-            <view class="titleright">
+            <view v-if="customerCard" class="go-scale">
+              <text>去售后</text>
+              <image
+                style="width:11rpx;height:19rpx;margin-left:12rpx;"
+                src="https://fscdn.zto.com/fs41/M0B/6A/72/CgRReWTd7rmAdYSbAAAA5qwQyvQ320.png"
+              />
+            </view>
+            <view v-else class="titleright">
               <text>绑单去使用</text>
               <image src="https://fscdn.zto.com/fs41/M0A/76/A6/CgRRbWP2zFqAVLgkAAABsPPbRQI374.png" mode="widthFix" />
             </view>
@@ -155,21 +166,49 @@
         <view class="btns" @click="() => copyValue(popupInfo.secret)">复制密钥</view>
       </view>
     </uni-popup>
+    <zto-dialog
+      ref="dialog"
+      :maskClick="true"
+      :isShowTitle="false"
+      :btnList="btnList"
+      @cancel="handleCancel"
+      @confirm="handleConfirm"
+    >
+      <view slot="content" class="info">
+        <view class="title-one">
+          本次分享的所有面单账号已成功绑定至 快递管家账号：
+        </view>
+        <view class="title-two"> {{ getPhoneListStr }}上，快去体验自助售后吧。 </view>
+      </view>
+    </zto-dialog>
+    <!-- 授权弹窗 -->
+    <zto-wx-auth
+      :authVisible="authVisible"
+      :canIUseGetUserProfile="canIUseGetUserProfile"
+      @onCloseAuthPopup="onCloseAuthPopup"
+      @getUserProfile="getUserProfile"
+      @getUserInfo="getUserInfo"
+    ></zto-wx-auth>
   </view>
 </template>
 
 <script>
 import { copyValue } from '../../utils/util'
+import { wxGetUserInfo, wxLogin, miniappLogin } from '@/utils/service'
 import {
   queryCrmCustomerCardApi,
   queryCrmCustomerSecretApi,
   queryOfflineSheetSecretApi,
-  bindElectronicAccountByCustomerCodeApi
+  bindElectronicAccountByCustomerCodeApi,
+  autoBindElectronicAccountByCustomerCodeApi,
+  getCustomerCardMobileApi
 } from '@/api/customerBusinessCard/index.js'
+// import { commonMixin } from '@/utils/mixins/commonMixin'
 
 const app = getApp()
 export default {
   name: 'businessCard',
+  // mixins: [commonMixin],
   data() {
     return {
       // 短链code, 依赖外部传入
@@ -202,7 +241,15 @@ export default {
         secret: ''
       },
       firstPages: [],
-      num: 3
+      num: 3,
+      btnList: [
+        { text: '取消', event: 'cancel' },
+        { text: '去售后', event: 'confirm' }
+      ],
+      getPhoneListStr: '',
+      customerCard: false,
+      isFirstAutoBindErr: false,
+      loginStauts: false // 是否登录
     }
   },
   computed: {
@@ -218,6 +265,14 @@ export default {
     this.shortLinkCode = decodeURIComponent(options.shortLinkCode || '')
     this.queryCrmCustomerCard()
   },
+  async onShow() {
+    app.globalData.zcatTrack('客户名片信息', '显示')
+    const loginRes = await this.$handleUserLogin()
+    this.loginStauts = loginRes
+    if (loginRes) {
+      this.getNewAutoBindElectronic()
+    }
+  },
   onShareAppMessage(ops) {
     const url = `/pagesPackage/customerBusinessCard/checkLinkCode?shortLinkCode=${encodeURIComponent(
       this.shortLinkCode
@@ -228,6 +283,51 @@ export default {
     }
   },
   methods: {
+    // 微信 - 登录判断方法
+    needLoginWechat() {
+      return new Promise(resolve => {
+        if (!app.globalData.store.getters.mobile || !app.globalData.store.getters.userInfo) {
+          wxGetUserInfo().then(res => {
+            if (!res) {
+              this.setData({
+                authVisible: true
+              })
+              return false
+            }
+            if (!app.globalData.store.getters.mobile || !app.globalData.store.getters.userInfo) {
+              wxLogin()
+                .then(res => miniappLogin(res))
+                .then(res => {
+                  if (!res) {
+                    uni.showModal({
+                      title: '温馨提示',
+                      content: '登录后才可进行更多操作，请登录',
+                      cancelText: '暂不登录',
+                      confirmText: '立即登录',
+                      cancelColor: '#333333',
+                      confirmColor: '#0659EE',
+                      success(res) {
+                        uni.hideLoading()
+                        if (res.confirm) {
+                          uni.navigateTo({
+                            url: '/pages/authorization/authorization'
+                          })
+                        }
+                      }
+                    })
+                    resolve(false)
+                  }
+                  resolve(true)
+                })
+            } else {
+              resolve(true)
+            }
+          })
+        } else {
+          resolve(true)
+        }
+      })
+    },
     copyValue(content) {
       copyValue(content)
     },
@@ -288,9 +388,15 @@ export default {
     },
     toUse() {
       app.globalData.zcatTrack('客户名片信息', '点击-快递管家入口')
-      uni.switchTab({
-        url: '/pages/index/index'
-      })
+      if (this.getCustomerCard()) {
+        if (this.isFirstAutoBindErr) {
+          this.getNewAutoBindElectronic()
+        } else {
+          this.handleConfirm()
+        }
+        return
+      }
+      this.handleConfirm()
       this.bindElectronicAccountByCustomerCode()
     },
     toOpenPlatform() {
@@ -382,23 +488,107 @@ export default {
           mask: true
         })
       }
+    },
+    async getNewAutoBindElectronic() {
+      const customcard = this.getCustomerCard()
+      if (customcard) {
+        await this.getCustomerCardMobile()
+        const flag = await this.autoBindElectronicAccountByCustomerCode()
+        if (flag) {
+          this.$refs.dialog.open()
+        }
+      }
+    },
+    autoBindElectronicAccountByCustomerCode() {
+      // const that = this
+      return new Promise((resolve, reject) => {
+        autoBindElectronicAccountByCustomerCodeApi({
+          shortLinkCode: this.shortLinkCode
+        })
+          .then(res => {
+            if (res.status) {
+              this.isFirstAutoBindErr = false
+              resolve(true)
+              return
+            }
+            this.isFirstAutoBindErr = true
+            uni.showToast({
+              title: res.message || '网络异常，请稍后重试',
+              icon: 'none',
+              mask: true
+            })
+            resolve(false)
+          })
+          .catch(err => {
+            this.isFirstAutoBindErr = true
+            resolve(false)
+          })
+      })
+    },
+    getCustomerCardMobile() {
+      const that = this
+      return new Promise((resolve, reject) => {
+        getCustomerCardMobileApi({
+          shortLinkCode: this.shortLinkCode
+        })
+          .then(res => {
+            if (res.status) {
+              const result = res.result && Array.isArray(res.result) ? res.result : []
+              if (result.length === 0) {
+                resolve(true)
+                return
+              }
+              let getPhoneListStr = ''
+              result.forEach(element => {
+                getPhoneListStr += `【${element}】`
+              })
+              that.getPhoneListStr = getPhoneListStr
+            }
+            resolve(true)
+          })
+          .catch(err => {
+            resolve(true)
+          })
+      })
+    },
+    getCustomerCard() {
+      const grayMap = app.globalData.store.getters.grayMap
+      console.log('-----grayMap:', grayMap)
+      const flag = grayMap && grayMap.customerCard ? grayMap.customerCard : false
+      this.customerCard = flag
+      return flag
+    },
+    close() {
+      this.$refs.dialog.close()
+    },
+    handleCancel() {
+      app.globalData.zcatTrack('客户名片信息', '自动绑定弹窗', '取消')
+      this.$refs.dialog.close()
+      // this.$emit('dealConfirm', {})
+    },
+    handleConfirm() {
+      app.globalData.zcatTrack('客户名片信息', '自动绑定弹窗', '去售后')
+      this.$refs.dialog.close()
+      uni.reLaunch({
+        url: '/pages/index/index?from=businessCard'
+      })
     }
   }
 }
 </script>
 
 <style scoped lang="scss">
+@import '@/scss/themeVar.scss';
 .business-card-wrap {
   width: 100%;
   padding-bottom: 34rpx;
   .tiptext {
     width: 100%;
-    height: 60rpx;
-    line-height: 60rpx;
+    padding: 14rpx 20rpx 22rpx;
+    line-height: 29rpx;
     background: #e5eeff;
     color: #0659ee;
     font-size: 24rpx;
-    padding-left: 20rpx;
     box-sizing: border-box;
   }
   .customcard {
@@ -864,6 +1054,34 @@ export default {
       line-height: 88rpx;
       text-align: center;
     }
+  }
+}
+
+.go-scale {
+  width: 148rpx;
+  height: 50.38rpx;
+  border-radius: 1024rpx;
+  opacity: 1;
+  background: #0279ff;
+  font-size: 28rpx;
+  color: #fff;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.info {
+  .title-one,
+  .title-two {
+    font-size: 30rpx;
+    color: $--color-text-primarys;
+    line-height: 40rpx;
+    text-align: center;
+  }
+  .title-one {
+    margin-top: 30rpx;
+  }
+  .title-two {
+    margin-bottom: 40rpx;
   }
 }
 </style>

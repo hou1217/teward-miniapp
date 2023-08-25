@@ -115,24 +115,6 @@
       </view>
     </view>
 
-    <!-- 授权弹窗 -->
-    <van-popup
-      :show="authVisible"
-      custom-class="popup"
-      position="bottom"
-      @touchmove.native.stop.prevent="touchmove"
-      @close="closeAuthPopup"
-      @click-overlay="closeAuthPopup"
-    >
-      <view class="authPrinterTotol">
-        <view class="closePopup" @tap="closeAuthPopup">x</view>
-        <view class="authText">欢迎使用中通快递管家</view>
-        <button class="authWxLogin" open-type="getUserInfo" lang="zh_CN" @getuserinfo="getUserInfo">
-          <image src="/static/images/wxIco.png" class="wxIco"></image>
-          <view>微信授权</view>
-        </button>
-      </view>
-    </van-popup>
     <!-- 二维码弹窗 -->
     <van-popup
       :show="qrcodeVisible"
@@ -156,7 +138,7 @@
         </view>
       </view>
     </van-popup>
-    <!-- <view v-if="isTest">
+    <!-- <view v-if="true">
       <input v-model="shareCode" style="width: 100%;border:1px solid #cccccc" type="text" />
       <button @click="goKefu">客户编码</button>
     </view> -->
@@ -178,7 +160,6 @@ import vanPopup from '@/components/popup/index'
 import {
   getCustomerUserInfo,
   wxGetUserInfo,
-  miniappLogin,
   login,
   wxLogin,
   cancelUserBind,
@@ -210,9 +191,6 @@ export default {
 
       //是否有登陆手机号
       needLogin: false,
-
-      //是否需要登陆
-      authVisible: false,
 
       //是否授权
       // 完善信息tip 是否显示
@@ -356,12 +334,14 @@ export default {
         url: `/pagesPackage/center/page/eFaceAccount/eFaceAccount`
       })
     },
-    goNickAndPhoto() {
+    async goNickAndPhoto() {
+      console.log('this.isLoading()', this.isLoading)
       if (this.isLoading) {
         return
       }
       this.isLoading = true
-      if (!this.handleUserAuth()) {
+      const res = await this.$handleUserLogin()
+      if (!res) {
         setTimeout(() => {
           this.isLoading = false
         }, 1500)
@@ -477,14 +457,15 @@ export default {
     /**
      * 页面跳转
      */
-    onNavigate(e) {
+    async onNavigate(e) {
       if (this.isLoading) {
         return
       }
       this.isLoading = true
       const url = e.currentTarget.dataset.url
       const eventid = e.currentTarget.dataset.eventid
-      if (!url || !this.handleUserAuth()) {
+      const res = await this.$handleUserLogin()
+      if (!url || !res) {
         setTimeout(() => {
           this.isLoading = false
         }, 1500)
@@ -525,12 +506,14 @@ export default {
     /**
      * 跳转到个人信息
      */
-    toUserInfo() {
+    async toUserInfo() {
+      console.log('跳转个人信息')
       if (this.isLoading) {
         return
       }
       this.isLoading = true
-      if (!this.handleUserAuth()) {
+      const res = await this.$handleUserLogin()
+      if (!res) {
         setTimeout(() => {
           this.isLoading = false
         }, 1500)
@@ -570,61 +553,6 @@ export default {
     },
 
     /**
-     * 判断登录授权
-     */
-    handleUserAuth() {
-      if (!app.globalData.store.getters.mobile || !app.globalData.store.getters.userInfo) {
-        wxGetUserInfo().then(res => {
-          if (!res) {
-            this.setData({
-              authVisible: true
-            })
-            return false
-          } else {
-            if (!app.globalData.store.getters.mobile || !app.globalData.store.getters.userInfo) {
-              wxLogin()
-                .then(res => miniappLogin(res))
-                .then(res => {
-                  if (!res) {
-                    uni.showModal({
-                      title: '温馨提示',
-                      content: '登录后才可进行更多操作，请登录',
-                      cancelText: '暂不登录',
-                      confirmText: '立即登录',
-                      cancelColor: '#333333',
-                      confirmColor: '#0659EE',
-                      success: function(res) {
-                        uni.hideLoading()
-
-                        if (res.confirm) {
-                          uni.navigateTo({
-                            url: '/pages/authorization/authorization'
-                          })
-                        } else if (res.cancel) {
-                          //
-                        }
-                      }
-                    })
-                    return false
-                  } else {
-                    this.setData({
-                      needLogin: true
-                    })
-                    return true
-                  }
-                })
-            } else {
-              return true
-            }
-          }
-        })
-        return false
-      }
-
-      return true
-    },
-
-    /**
      * 获取用户信息
      */
     getUserInfo(e) {
@@ -644,15 +572,6 @@ export default {
           needLogin: true
         })
         this.closeAuthPopup() // 数据埋点
-      })
-    },
-
-    /**
-     * 关闭授权弹窗
-     */
-    closeAuthPopup: function() {
-      this.setData({
-        authVisible: false
       })
     },
 

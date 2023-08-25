@@ -84,14 +84,7 @@
 
 <script>
 import vanPopup from '@/components/popup/index'
-import {
-  profileGetMiniAppShops,
-  wxGetUserInfo,
-  login,
-  miniappLogin,
-  wxLogin,
-  getShopsBaseInfoApi
-} from '@/utils/service'
+import { profileGetMiniAppShops, wxGetUserInfo, login, getShopsBaseInfoApi } from '@/utils/service'
 import { showToast } from '@/utils/util'
 
 const app = getApp()
@@ -218,48 +211,9 @@ export default {
     },
 
     // 判断授权
-    handleUserAuth() {
-      if (!app.globalData.store.getters.mobile || !app.globalData.store.getters.userInfo) {
-        wxGetUserInfo().then(res => {
-          if (!res) {
-            this.setData({
-              authVisible: true
-            })
-            return false
-          }
-          wxLogin()
-            .then(res => miniappLogin(res))
-            .then(res => {
-              if (!res) {
-                uni.showModal({
-                  title: '温馨提示',
-                  content: '登录后才可进行更多操作，请登录',
-                  cancelText: '暂不登录',
-                  confirmText: '立即登录',
-                  cancelColor: '#333333',
-                  confirmColor: '#0659EE',
-                  success(res) {
-                    uni.hideLoading()
-
-                    if (res.confirm) {
-                      uni.navigateTo({
-                        url: '/pages/authorization/authorization'
-                      })
-                    } else if (res.cancel) {
-                      //
-                    }
-                  }
-                })
-                return false
-              }
-
-              return true
-            })
-        })
-        return false
-      }
-
-      return true
+    async handleUserAuth() {
+      const loginRes = await this.$handleUserLogin()
+      return loginRes
     },
 
     getUserInfo(e) {
@@ -289,9 +243,8 @@ export default {
      * 搜索店铺列表
      */
     async searchData() {
-      if (!this.handleUserAuth()) {
-        return
-      }
+      const loginRes = await this.$handleUserLogin()
+      if (!loginRes) return
 
       if (this.currentTotal >= this.total) {
         return
@@ -371,10 +324,9 @@ export default {
     },
 
     // 添加店铺
-    addShop() {
-      if (!this.handleUserAuth()) {
-        return
-      }
+    async addShop() {
+      const loginRes = await this.$handleUserLogin()
+      if (!loginRes) return
 
       uni.navigateTo({
         url: '/pagesPackage/center/page/addShop/addShop'

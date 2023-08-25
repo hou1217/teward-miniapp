@@ -5,8 +5,8 @@ const { zcat } = require('./zcat.uni.min.js')
 
 const CONTENT_TYPE = 'application/x-www-form-urlencoded; charset=UTF-8'
 
-export const ENV = 'pro'
-const TAG = uni.getStorageSync('TAGValue') || 'kdgjv31690fat'
+export const ENV = 'test'
+const TAG = uni.getStorageSync('TAGValue') || 'kdgjv31600fat'
 
 export const baseUrl = {
   dev: 'https://kdgjxcx.gw-dev.ztosys.com',
@@ -2303,3 +2303,4 @@ export const queryUserPrintPrivacySettingApi = params => {
 export const setOrUpdateUserPrintPrivacySettingApi = params => {
   return invokeAuthenticate(`${baseUrl}/saveOrUpdateUserPrintPrivacySetting`, { data: params }, '1')
 }
+

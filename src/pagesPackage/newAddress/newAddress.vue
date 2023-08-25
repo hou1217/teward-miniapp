@@ -376,6 +376,7 @@ export default {
       }
       if (currPage.data.address && currPage.data.address.name) {
         this.address = { ...currPage.data.address }
+        this.SAddress = JSON.parse(JSON.stringify(this.address))
       }
     },
     // fix: 支付宝小程序启用小程序基础库2.0编译时，textarea不触发blur事件
@@ -840,7 +841,7 @@ export default {
       this.validateForm()
       this.validateDetailAddress()
       const { errName, errTel, errRegion, errAddress } = this.errMsgObj
-      if (errName || errTel ||  errRegion || errAddress) {
+      if (errName || errTel || errRegion || errAddress) {
         // showTip(errTel, '', 2000)
         return
       }
@@ -952,13 +953,13 @@ export default {
       if (this.address.id) {
         delete this.address.id
       }
-      if(this.saveAddress){
+      if (this.saveAddress) {
         const res = await this.saveSendAddress(true)
         if (!res) {
           return
         }
       }
-      
+
       lastPage.setData({
         send: this.address
       })
@@ -973,13 +974,13 @@ export default {
       if (this.address.id) {
         delete this.address.id
       }
-      if(this.saveAddress){
+      if (this.saveAddress) {
         const res = await this.saveReceiveAddress()
         if (!res) {
           return
         }
       }
-      
+
       if (this.index === 'copy') {
         let receive = lastPage.data.receive
         const data = { ...this.address, goodsType: '生活用品', packageCount: 1, weight: 1, remark: '' }
@@ -994,14 +995,16 @@ export default {
         })
         uni.setStorageSync('newOrderRecieve', receive)
       } else {
-        const lastReceive = lastPage.data.receive
+        let lastReceive = lastPage.data.receive
+        lastReceive = lastReceive || [{}]
+        const address = lastReceive[this.index] || {}
         lastPage.setData({
           [`receive[${this.index}]`]: {
             ...this.address,
-            goodsType: lastReceive.goodsType || '生活用品',
-            packageCount: lastReceive.packageCount || 1,
-            weight: lastReceive.weight || 1,
-            remark: lastReceive.remark || ''
+            goodsType: address.goodsType || '生活用品',
+            packageCount: address.packageCount || 1,
+            weight: address.weight || 1,
+            remark: address.remark || ''
           }
         })
         uni.setStorageSync('newOrderRecieve', lastReceive)
@@ -1014,18 +1017,17 @@ export default {
     // 添加收件人
     async mode3() {
       const lastPage = getCurrentPages()[getCurrentPages().length - 2]
-      const address = this.address
+      const address = this.address || {}
       address.goodsType = '生活用品'
       address.weight = 1
       address.packageCount = 1
       address.remark = '' // 保存到收件人地址簿
-      if(this.saveAddress){
+      if (this.saveAddress) {
         const res = await this.saveReceiveAddress()
         if (!res) {
           return
         }
       }
-      
 
       let receive = lastPage.data.receive
       if (receive.length === 1) {
@@ -1140,7 +1142,7 @@ export default {
       if (this.address.id) {
         delete this.address.id
       }
-      if(this.saveAddress){
+      if (this.saveAddress) {
         const res = await this.saveReceiveAddress()
         if (!res) {
           return

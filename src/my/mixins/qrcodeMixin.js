@@ -14,7 +14,8 @@ export const qrcodeMixin = {
     async getPrice() {
       const params = {
         electronicAccount: this.sheetCode,
-        siteCode: this.siteCode
+        siteCode: this.siteCode,
+        rechargeScene: this.rechargeScene
       }
       try {
         const { status, result, message, statusCode } = await getPayPriceApi(params)
@@ -34,17 +35,17 @@ export const qrcodeMixin = {
         } else if (statusCode === 116) {
           console.log('未认证')
           uni.redirectTo({
-            url: `/my/scanCodeRecharge/bind?siteCode=${this.siteCode}&siteName=${this.siteName}&sheetCode=${this.sheetCode}&mobile=${this.mobile}&shopName=${this.shopName}&siteManagerMobile=${this.siteManagerMobile}&customerName=${this.customerName}`
+            url: `/my/scanCodeRecharge/bind?siteCode=${this.siteCode}&siteName=${this.siteName}&sheetCode=${this.sheetCode}&mobile=${this.mobile}&shopName=${this.shopName}&siteManagerMobile=${this.siteManagerMobile}&customerName=${this.customerName}&rechargeScene=${this.rechargeScene}`
           })
         } else if ([110, 111, 112, 114].includes(statusCode)) {
           console.log('未配置报价')
           uni.redirectTo({
-            url: `/my/scanCodeRecharge/unRechargeable?siteCode=${this.siteCode}&siteName=${this.siteName}&sheetCode=${this.sheetCode}&mobile=${this.mobile}&shopName=${this.shopName}&siteManagerMobile=${this.siteManagerMobile}&customerName=${this.customerName}`
+            url: `/my/scanCodeRecharge/unRechargeable?siteCode=${this.siteCode}&siteName=${this.siteName}&sheetCode=${this.sheetCode}&mobile=${this.mobile}&shopName=${this.shopName}&siteManagerMobile=${this.siteManagerMobile}&customerName=${this.customerName}&rechargeScene=${this.rechargeScene}`
           })
         } else if (statusCode === 113) {
           console.log('未实名')
           uni.redirectTo({
-            url: `/my/scanCodeRecharge/unRealName?siteCode=${this.siteCode}&siteName=${this.siteName}&sheetCode=${this.sheetCode}&mobile=${this.mobile}&shopName=${this.shopName}&siteManagerMobile=${this.siteManagerMobile}&customerName=${this.customerName}`
+            url: `/my/scanCodeRecharge/unRealName?siteCode=${this.siteCode}&siteName=${this.siteName}&sheetCode=${this.sheetCode}&mobile=${this.mobile}&shopName=${this.shopName}&siteManagerMobile=${this.siteManagerMobile}&customerName=${this.customerName}&rechargeScene=${this.rechargeScene}`
           })
         } else if (statusCode === 115) {
           console.log('不存在该电子面单')

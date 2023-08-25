@@ -301,7 +301,8 @@ export default {
           this.printing.onPullDownRefreshEvent()
         }
       }
-
+      const loginRes = this.$handleUserLogin(false)
+      if (!loginRes) return
       getUserHobby({
         mode: '0'
       }).then(res => {

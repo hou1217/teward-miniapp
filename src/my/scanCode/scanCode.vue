@@ -26,7 +26,8 @@ export default {
       siteManagerMobile: '',
       shopName: '',
       mobile: '',
-      customerName: ''
+      customerName: '',
+      rechargeScene: 'qrCode' // qrCode 二维码充值，sms 短信充值
     }
   },
   onLoad(query) {
@@ -50,7 +51,8 @@ export default {
     const queryTest = my.getLaunchOptionsSync()?.query
     if (queryTest?.siteCode && queryTest?.siteName) {
       app.globalData.zcatTrack('短链唤起支付宝小程序充值', '浏览')
-      q = `https://yundadan-im-extend.zto.com/toMiniApp?siteCode=${queryTest.siteCode}&siteName=${queryTest.siteName}&sheetCode=${queryTest.sheetCode}`
+      q = `https://yundadan-im-extend.zto.com/toMiniApp?siteCode=${queryTest.siteCode}&siteName=null&sheetCode=${queryTest.sheetCode}`
+      this.rechargeScene = 'sms'
     }
     // #endif
 
@@ -73,7 +75,7 @@ export default {
     this.SET_SITE_CHECKED_ACCOUNT(objSite)
   },
   onShow() {
-    // this.init()
+    this.init()
   },
 
   methods: {
@@ -116,6 +118,13 @@ export default {
           }
           // 存储面单信息
           this.SET_SHEET_CHECKED_ACCOUNT(objEleNo)
+
+          const objSite = {
+            siteCode: result.siteCode,
+            siteName: result.siteName
+          }
+          // 存储网点信息
+          this.SET_SITE_CHECKED_ACCOUNT(objSite)
         } else {
           console.log(message)
         }
