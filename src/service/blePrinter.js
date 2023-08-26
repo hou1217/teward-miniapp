@@ -366,7 +366,7 @@ class BleUtil {
       const devices = res.devices
       devices.forEach(async function(device) {
         const name = device.name
-        if (name != undefined && name.length > 0) {
+        if (name && name.length > 0) {
           let supportFlag = false
           app.globalData.supportPrinters.forEach(function(e) {
             if (name.indexOf(e) >= 0) {
@@ -470,7 +470,7 @@ class BleUtil {
         devices.forEach(function(device) {
           const name = device.name
 
-          if (name != undefined && name.length > 0) {
+          if (name && name.length > 0) {
             let supportFlag = false
             app.globalData.supportPrinters.forEach(function(e) {
               if (name.indexOf(e) >= 0) {
@@ -561,12 +561,12 @@ class BleUtil {
                   notifyCharacter = await res.characteristics.filter(char => char.properties.notify)
                   console.log('支持 write 的特征值', whiteCharacter)
 
-                  if (whiteCharacter.length > 0) {
+                  if (whiteCharacter && whiteCharacter.length > 0) {
                     await that.closeBL()
                     printer.serviceId = serviceId
                     printer.characteristic.write = whiteCharacter[whiteCharacter.length - 1].uuid
 
-                    if (notifyCharacter.length > 0) {
+                    if (notifyCharacter && notifyCharacter.length > 0) {
                       printer.characteristic.notify = notifyCharacter[notifyCharacter.length - 1].uuid
                       that.notifyBLECharacteristicValueChange(
                         printer.deviceId,
@@ -726,11 +726,11 @@ class BleUtil {
     for (var i = 0; i < orderList.length; i++) {
       const order = orderList[i] // 收件人地址处理
 
-      let firstRecAddr = order.recAddress
+      let firstRecAddr = order.recAddress || ''
       let secondRecAddr = ''
       let thirdRecAddr = ''
 
-      if (firstRecAddr != undefined) {
+      if (firstRecAddr) {
         console.log('firstRecAddr  000', firstRecAddr)
 
         if (firstRecAddr.length > 50) {
@@ -753,15 +753,15 @@ class BleUtil {
         }
       }
 
-      order.firstRecAddr = firstRecAddr
-      order.secondRecAddr = secondRecAddr
-      order.thirdRecAddr = thirdRecAddr // 发件人地址处理
+      order.firstRecAddr = firstRecAddr || ''
+      order.secondRecAddr = secondRecAddr || ''
+      order.thirdRecAddr = thirdRecAddr || '' // 发件人地址处理
 
-      let firstSendAddr = order.sendAddress
+      let firstSendAddr = order.sendAddress || ''
       let secondSendAddr = ''
       let thirdSendAddr = ''
 
-      if (firstSendAddr != undefined) {
+      if (firstSendAddr) {
         if (firstSendAddr.length > 50) {
           firstSendAddr = firstSendAddr.substr(0, 50)
         }
@@ -777,15 +777,15 @@ class BleUtil {
         }
       }
 
-      order.firstSendAddr = firstSendAddr
-      order.secondSendAddr = secondSendAddr
-      order.thirdSendAddr = thirdSendAddr // 商品信息处理
+      order.firstSendAddr = firstSendAddr || ''
+      order.secondSendAddr = secondSendAddr || ''
+      order.thirdSendAddr = thirdSendAddr || '' // 商品信息处理
 
-      let firstGoodsName = order.goods
+      let firstGoodsName = order.goods || ''
       let secondGoodsName = ''
       let thirdGoodsName = ''
 
-      if (firstGoodsName != undefined) {
+      if (firstGoodsName) {
         if (firstGoodsName.length > 20) {
           firstGoodsName = firstGoodsName.substr(0, 20)
         }
@@ -801,10 +801,10 @@ class BleUtil {
         }
       } // 备注处理
 
-      let firstBuyerRemark = order.buyerRemark
+      let firstBuyerRemark = order.buyerRemark || ''
       let secondBuyerRemark = ''
 
-      if (firstBuyerRemark != undefined) {
+      if (firstBuyerRemark) {
         if (firstBuyerRemark.length > 26) {
           firstBuyerRemark = firstBuyerRemark.substr(0, 26)
         }
@@ -815,7 +815,7 @@ class BleUtil {
         }
       } // 运单号
 
-      const billCode = order.billCode
+      const billCode = order.billCode || ''
       let instructs =
         '! 0 560 560 1600 1\nGAP-SENSE\nLINE 0 96 560 96 1\nLINE 0 256 560 256 1\nLINE 0 336 560 336 1\nLINE 0 400 560 400 1\nLINE 0 520 560 520 1\nLINE 0 624 560 624 1\nLINE 64 400 64 768 1\nLINE 280 336 280 400 1\nLINE 280 624 280 768 1\n'
 
@@ -857,7 +857,9 @@ class BleUtil {
       console.log('instructs', instructs.length)
       let instructStr = await strUnicode2Ansi(instructs)
       console.log('instructStr', instructStr.length)
-
+      if (!instructStr) {
+        instructStr = ''
+      }
       while (instructStr.length > 20) {
         instructOrders.push(instructStr.substr(0, 20))
         instructStr = instructStr.substring(20, instructStr.length)
@@ -881,7 +883,7 @@ class BleUtil {
     for (var i = 0; i < orderList.length; i++) {
       const order = orderList[i] // let instructs = this.createCPCLString(order)
 
-      let instructs = order.printCPCLToBase64
+      let instructs = order.printCPCLToBase64 || ''
       // let instructStr = await strUnicode2Ansi(instructs);
       console.log('instructs', instructs.length)
 
@@ -904,7 +906,7 @@ class BleUtil {
     const lstResult = []
     console.log('order', order) // let strCPCL = this.createCPCLString(order);
 
-    let strCPCL = order.printCPCLToBase64
+    let strCPCL = order.printCPCLToBase64 || ''
     // let strAnsi = await strUnicode2Ansi(strCPCL);
     // let strResult = encode64(strAnsi);
     while (strCPCL.length > 100) {
@@ -918,12 +920,12 @@ class BleUtil {
 
   createCPCLString(order) {
     // 收件人地址处理
-    let firstRecAddr = order.recAddress
+    let firstRecAddr = order.recAddress || ''
     let secondRecAddr = ''
     let thirdRecAddr = ''
     console.log('firstRecAddr  ', firstRecAddr)
 
-    if (firstRecAddr != undefined) {
+    if (firstRecAddr) {
       if (firstRecAddr.length > 50) {
         firstRecAddr = firstRecAddr.substr(0, 50)
         console.log('firstRecAddr  000', firstRecAddr)
@@ -944,15 +946,15 @@ class BleUtil {
       }
     }
 
-    order.firstRecAddr = firstRecAddr
-    order.secondRecAddr = secondRecAddr
-    order.thirdRecAddr = thirdRecAddr // 发件人地址处理
+    order.firstRecAddr = firstRecAddr || ''
+    order.secondRecAddr = secondRecAddr || ''
+    order.thirdRecAddr = thirdRecAddr || '' // 发件人地址处理
 
-    let firstSendAddr = order.sendAddress
+    let firstSendAddr = order.sendAddress || ''
     let secondSendAddr = ''
     let thirdSendAddr = ''
 
-    if (firstSendAddr != undefined) {
+    if (firstSendAddr) {
       if (firstSendAddr.length > 50) {
         firstSendAddr = firstSendAddr.substr(0, 50)
       }
@@ -968,15 +970,15 @@ class BleUtil {
       }
     }
 
-    order.firstSendAddr = firstSendAddr
-    order.secondSendAddr = secondSendAddr
-    order.thirdSendAddr = thirdSendAddr // 商品信息处理
+    order.firstSendAddr = firstSendAddr || ''
+    order.secondSendAddr = secondSendAddr || ''
+    order.thirdSendAddr = thirdSendAddr || '' // 商品信息处理
 
-    let firstGoodsName = order.goods
+    let firstGoodsName = order.goods || ''
     let secondGoodsName = ''
     let thirdGoodsName = ''
 
-    if (firstGoodsName != undefined) {
+    if (firstGoodsName) {
       if (firstGoodsName.length > 20) {
         firstGoodsName = firstGoodsName.substr(0, 20)
       }
@@ -992,10 +994,10 @@ class BleUtil {
       }
     } // 备注处理
 
-    let firstBuyerRemark = order.buyerRemark
+    let firstBuyerRemark = order.buyerRemark || ''
     let secondBuyerRemark = ''
 
-    if (firstBuyerRemark != undefined) {
+    if (firstBuyerRemark) {
       if (firstBuyerRemark.length > 26) {
         firstBuyerRemark = firstBuyerRemark.substr(0, 26)
       }
@@ -1006,7 +1008,7 @@ class BleUtil {
       }
     } // 运单号
 
-    const billCode = order.billCode
+    const billCode = order.billCode || ''
     const me = this
     let instructs = `! 0 560 560 1600 1\n`
     instructs += `GAP-SENSE\n`
