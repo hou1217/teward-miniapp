@@ -502,12 +502,13 @@ export default {
         share: 1,
         own: 1
       },
-      shopIdTotal: {}
+      shopIdTotal: {},
+      myAccountPage: 0
     }
   },
   computed: {
     isShowAccountMore() {
-      return this.ownList.length < this.myAccount
+      return this.ownList.length < this.myAccountPage
     },
     isShowShareMore() {
       return this.otherUserShareList.length < this.shareAccountCount
@@ -797,6 +798,7 @@ export default {
             })
             this.ownList = newList
             this.myAccount = data.result?.ownList?.total || 0
+            this.myAccountPage = data.result?.ownList?.totalPage || 0
           })
         }
       })
