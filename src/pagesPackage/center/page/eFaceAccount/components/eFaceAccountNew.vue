@@ -20,7 +20,7 @@
           <text>（{{ shareAccountCount }}）</text>
           <text class="applyhistory" @tap="onGoHistory">申请记录</text>
         </view>
-        <view v-for="(item, index) in otherUserShareList.offLines" :key="index" class="listBox">
+        <view v-for="(item, index) in otherUserShareList" :key="index" class="listBox">
           <view v-if="item.electronicType === 1" class="list">
             <view class="account-header">
               <view class="account-header-left">
@@ -98,7 +98,7 @@
             </view>
           </view>
         </view>
-        <view class="has-more" v-if="otherUserShareList.length < shareAccountCount">
+        <view v-if="isShowShareMore" class="has-more" @tap="loadMore('share', '')">
           <p class="has-more-text">查看更多</p>
           <image
             class="has-more-image"
@@ -236,6 +236,7 @@
               </view>
             </view>
             <view
+              v-if="item.electronicList && item.electronicList.length > 0"
               v-for="(item2, index2) in item.electronicList"
               :key="index2"
               class="account-content-info"
@@ -294,9 +295,16 @@
                 </button>
               </view>
             </view>
+            <view v-if="item.electronicList && item.electronicList.length > 0 && item.electronicList.length < shopIdTotal[item.shopId]" class="has-more" @tap="loadMore('shop', item)">
+              <p class="has-more-text">查看更多</p>
+              <image
+                class="has-more-image"
+                src="https://fscdn.zto.com/fs41/M05/05/F8/CgRRbWTkaLaARRP0AAABvyBbe8Y726.png"
+              ></image>
+            </view>
           </view>
         </view>
-        <view v-if="ownList.length < myAccount" class="has-more">
+        <view v-if="isShowAccountMore" class="has-more" @tap="loadMore('own', '')">
           <p class="has-more-text">查看更多</p>
           <image
             class="has-more-image"
@@ -375,10 +383,9 @@
 <script>
 import { mapMutations } from 'vuex'
 import { PAY_TYPE } from '@/constants/constants'
-import vanPopup from '@/components/popup/index'
+import vanPopup from '@/components/popup/index.vue'
 import {
   getElectronicInfo,
-  queryElectronicMiniAndAppApi,
   queryProtocolInfo,
   getStaffInfoByCode,
   getCustomerUserInfo,
@@ -388,17 +395,14 @@ import {
   miniappLogin,
   login,
   wxLogin,
-  queryShareAccount,
   deleteShareAccount,
   getPayPrice,
   queryCurrentUserBindedSheet
 } from '@/utils/service.js'
-import hintDialog from '@/pages/buySheet/components/hintDialog'
+import hintDialog from '@/pages/buySheet/components/hintDialog.vue'
 import { showToast, getQueryVariable } from '@/utils/util.js'
 import priceHint from '@/pages/buySheet/mixins/priceHint.js'
-import { pageElectronicMiniAndAppApi, queryElectronicMiniAndAppPageFirstApi } from '@/utils/efaceApi.js'
-import { string } from 'mockjs/src/mock/random/basic'
-import { object } from '@dcloudio/vue-cli-plugin-uni/packages/postcss/tags'
+import { pageOwnElectronicMiniAndAppApi, queryElectronicPageFirstApi, pageElectronicMiniAndAppApi } from '@/utils/efaceApi.js'
 
 const app = getApp()
 export default {
@@ -406,17 +410,17 @@ export default {
     vanPopup,
     hintDialog
   },
+  mixins: [priceHint],
   props: {
     from: {
-      type: string,
+      type: String,
       default: ''
     },
     source: {
-      type: string,
+      type: String,
       default: ''
     }
   },
-  mixins: [priceHint],
   data() {
     return {
       expressNameList: {
@@ -490,31 +494,24 @@ export default {
       authVisible: false,
       platformElectronicList: [],
       myAccount: 0,
-      otherUserShareList: {
-        onLines: [],
-        offLines: [],
-        protocols: []
-      },
-      ownList: {
-        onLines: [],
-        offLines: [],
-        protocols: []
-      },
+      otherUserShareList: [],
+      ownList: [],
       sheetItem: {}, // 需要验证的面单信息
-      isPaying: false
+      isPaying: false,
+      pageIndex: {
+        share: 1,
+        own: 1
+      },
+      shopIdTotal: {}
     }
   },
-  /**
-   * 页面相关事件处理函数--监听用户下拉动作
-   */
-  onPullDownRefresh() {
-    if (!app.globalData.store.getters.mobile || !app.globalData.store.getters.userInfo) {
-      return
+  computed: {
+    isShowAccountMore() {
+      return this.ownList.length < this.myAccount
+    },
+    isShowShareMore() {
+      return this.otherUserShareList.length < this.shareAccountCount
     }
-
-    this.getProtocolSatffElectronicInfo()
-    // this.queryShareAccount();
-    uni.stopPullDownRefresh()
   },
   /**
    * 生命周期函数--监听页面显示
@@ -524,6 +521,77 @@ export default {
   },
   methods: {
     ...mapMutations(['SET_SITE_CHECKED_ACCOUNT', 'SET_SHEET_CHECKED_ACCOUNT', 'SET_PAY_PRICE_SITE']),
+    loadMore(type, item) {
+      console.log('loadMore(type, item)', type ,item)
+      const params = {}
+      params.pageSize = 10
+      if (type === 'own') {
+        params.current = this.pageIndex.own + 1
+        pageOwnElectronicMiniAndAppApi(params).then(res => {
+          if (res.status) {
+            this.pageIndex.own++
+            this.$nextTick(() => {
+              const ownList = res.result?.own || []
+              console.log('loadMore ownList=========', ownList)
+              ownList.forEach(item => {
+                const object = item.offLine || item.online
+                this.ownList.push(object)
+                if (item.online) {
+                  this.shopIdTotal[item.online.shopId] = item.online.total
+                  console.log('loadMore this.shopIdTotal[item.shopId]=========', this.shopIdTotal[item.online.shopId])
+                }
+              })
+              console.log('loadMore this.shopIdTotal=========', this.shopIdTotal)
+              console.log('loadMore this.ownList=========', this.ownList)
+            })
+          } else {
+            uni.showToast({
+              title: res.message,
+              icon: 'none',
+              mask: true
+            })
+          }
+        })
+      } else {
+        if (item) {
+          console.log(' this.pageIndex=======', this.pageIndex)
+          console.log('item.shopId=======', item.shopId)
+          params.shopId = item.shopId
+          if (!this.pageIndex[item.shopId]) {
+            this.pageIndex[item.shopId] = 1
+          }
+          params.current = this.pageIndex[item.shopId] + 1
+        } else {
+          params.current = this.pageIndex.share + 1
+        }
+        pageElectronicMiniAndAppApi(params).then(res => {
+          if (res.status) {
+            if (res.list.length === 0) return
+            if (item) {
+              const list = [...item.electronicList, ...res.list]
+              this.$nextTick(() => {
+                this.pageIndex[item.shopId]++
+                this.$set(item, 'electronicList', list)
+                console.log(item)
+                console.log(this.ownList)
+              })
+            } else {
+              this.$nextTick(() => {
+                this.pageIndex.share++
+                this.otherUserShareList = [...this.otherUserShareList, res.list]
+                console.log(this.otherUserShareList)
+              })
+            }
+          } else {
+            uni.showToast({
+              title: res.message,
+              icon: 'none',
+              mask: true
+            })
+          }
+        })
+      }
+    },
     onGoHistory() {
       uni.navigateTo({
         url: '/pagesPackage/applyFaceSheet/applyFaceHistory/applyFaceHistory'
@@ -541,23 +609,6 @@ export default {
 
       this.getProtocolSatffElectronicInfo()
       // this.queryShareAccount();
-    },
-
-    // 根据分享人id或者使用人id查询共享账号
-    queryShareAccount() {
-      const params = {
-        useUserId: app.globalData.store.getters.userId
-      }
-      queryShareAccount({
-        shareSheetUseDto: JSON.stringify(params)
-      }).then(res => {
-        if (res.status) {
-          this.setData({
-            shareAccountList: res.result,
-            shareAccountCount: res.result.length
-          })
-        }
-      })
     },
 
     // 解绑电子面单账号
@@ -725,17 +776,26 @@ export default {
       uni.showLoading({
         title: '加载中'
       })
-      queryElectronicMiniAndAppPageFirstApi({
+      queryElectronicPageFirstApi({
         channel: 'miniApp'
       }).then(data => {
         uni.hideLoading()
         console.log(data)
         if (data.status) {
           this.$nextTick(() => {
-            this.otherUserShareList.onLines = data.result?.otherUserShareList?.onLines || []
-            this.otherUserShareList.offLines = data.result?.otherUserShareList?.offLines || []
+            this.otherUserShareList = data.result?.otherUserShareList?.list || []
+            // this.otherUserShareList.offLines = data.result?.otherUserShareList?.offline || []
             this.shareAccountCount = data.result?.otherUserShareList?.total || 0
-            this.ownList = data.result?.ownList?.list || []
+            const ownList = data.result?.ownList?.own || []
+            const newList = []
+            ownList.forEach(item => {
+              const object = item.offLine || item.online
+              newList.push(object)
+              if (item.online) {
+                this.shopIdTotal[item.shopId] = item.total
+              }
+            })
+            this.ownList = newList
             this.myAccount = data.result?.ownList?.total || 0
           })
         }
@@ -1036,6 +1096,7 @@ export default {
   display: flex;
   align-items: center;
   justify-content: center;
+  padding-bottom: 30rpx;
   .has-more-text {
     font-size: 28rpx;
     text-align: center;

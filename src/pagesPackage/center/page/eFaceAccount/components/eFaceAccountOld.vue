@@ -364,9 +364,8 @@
 
 <script>
 import { mapMutations } from 'vuex'
-import { string } from 'mockjs/src/mock/random/basic'
 import { PAY_TYPE } from '@/constants/constants'
-import vanPopup from '@/components/popup/index'
+import vanPopup from '@/components/popup/index.vue'
 import {
   getElectronicInfo,
   queryElectronicMiniAndAppApi,
@@ -384,7 +383,7 @@ import {
   getPayPrice,
   queryCurrentUserBindedSheet
 } from '@/utils/service.js'
-import hintDialog from '@/pages/buySheet/components/hintDialog'
+import hintDialog from '@/pages/buySheet/components/hintDialog.vue'
 import { showToast, getQueryVariable } from '@/utils/util.js'
 import priceHint from '@/pages/buySheet/mixins/priceHint.js'
 
@@ -397,11 +396,11 @@ export default {
   mixins: [priceHint],
   props: {
     from: {
-      type: string,
+      type: String,
       default: ''
     },
     source: {
-      type: string,
+      type: String,
       default: ''
     }
   },
@@ -497,15 +496,15 @@ export default {
   /**
    * 页面相关事件处理函数--监听用户下拉动作
    */
-  onPullDownRefresh() {
-    if (!app.globalData.store.getters.mobile || !app.globalData.store.getters.userInfo) {
-      return
-    }
-
-    this.getProtocolSatffElectronicInfo()
-    // this.queryShareAccount();
-    uni.stopPullDownRefresh()
-  },
+  // onPullDownRefresh() {
+  //   if (!app.globalData.store.getters.mobile || !app.globalData.store.getters.userInfo) {
+  //     return
+  //   }
+  //
+  //   this.getProtocolSatffElectronicInfo()
+  //   // this.queryShareAccount();
+  //   uni.stopPullDownRefresh()
+  // },
   /**
    * 生命周期函数--监听页面显示
    */
