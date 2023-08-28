@@ -15,8 +15,8 @@ export default {
   },
   data() {
     return {
-      isNew: app.globalData.store.getters.grayMap && app.globalData.store.getters.grayMap.pageElectronicMiniAndAppGray,
-      // isNew: true,
+      // isNew: app.globalData.store.getters.grayMap && app.globalData.store.getters.grayMap.pageElectronicMiniAndAppGray,
+      isNew: true,
       from: null,
       source: null
     }
@@ -52,5 +52,4 @@ export default {
   methods: {}
 }
 </script>
-<style lang="scss" scoped>
-</style>
+<style lang="scss" scoped></style>
