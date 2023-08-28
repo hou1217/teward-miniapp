@@ -21,7 +21,7 @@
           <text class="applyhistory" @tap="onGoHistory">申请记录</text>
         </view>
         <view v-for="(item, index) in otherUserShareList.offLines" :key="index" class="listBox">
-          <view v-if="item.electronicType === 1" class="list">
+          <view class="list">
             <view class="account-header">
               <view class="account-header-left">
                 <image class="account-type-icon" src="/pagesPackage/static/image/eface/pu.png"> </image>
@@ -59,7 +59,9 @@
               <view class="account-bottom-right"></view>
             </view>
           </view>
-          <view v-if="item.electronicType === 4" class="list">
+        </view>
+        <view v-for="(item, index) in otherUserShareList.protocols" :key="index" class="listBox">
+          <view class="list">
             <view class="account-header">
               <view class="account-header-left">
                 <image class="account-type-icon" src="/pagesPackage/static/image/eface/xie.png"> </image>
@@ -98,16 +100,6 @@
             </view>
           </view>
         </view>
-        <view class="has-more">
-          <p class="has-more-text">查看更多</p>
-          <image
-            class="has-more-image"
-            src="https://fscdn.zto.com/fs41/M05/05/F8/CgRRbWTkaLaARRP0AAABvyBbe8Y726.png"
-          ></image>
-        </view>
-        <!--        <view v-for="(item, index) in otherUserShareList.protocols" :key="index" class="listBox">-->
-        <!--          -->
-        <!--        </view>-->
       </view>
 
       <view v-if="myAccount" class="branch-account-list">
@@ -116,8 +108,8 @@
           <text>({{ myAccount }})</text>
           <text v-if="!shareAccountCount" class="applyhistory" @tap="onGoHistory">申请记录</text>
         </view>
-        <view v-for="(item, index) in ownList" :key="index" class="listBox">
-          <view v-if="item.electronicType === 4" class="list" data-type="agreementCourier" :data-item="item">
+        <view v-for="(item, index) in ownList.protocols" :key="index" class="listBox">
+          <view class="list" data-type="agreementCourier" :data-item="item">
             <view class="account-header">
               <view class="account-header-left">
                 <image class="account-type-icon" src="/pagesPackage/static/image/eface/xie.png"></image>
@@ -155,7 +147,10 @@
               </view>
             </view>
           </view>
-          <view v-else-if="item.electronicType === 1" class="list" data-type="branchAccount" :data-item="item">
+        </view>
+
+        <view v-for="(item, index) in ownList.offLines" :key="index" class="listBox">
+          <view class="list" data-type="branchAccount" :data-item="item">
             <view class="account-header">
               <view class="account-header-left">
                 <image class="account-type-icon" src="/pagesPackage/static/image/eface/pu.png"></image>
@@ -216,7 +211,9 @@
               </view>
             </view>
           </view>
-          <view v-else class="list" data-type="branchAccount">
+        </view>
+        <view v-for="(item, index) in ownList.onLines" :key="index" class="listBox">
+          <view class="list" data-type="branchAccount">
             <view class="account-header">
               <view class="account-header-left">
                 <view class="account-header-box">
@@ -296,13 +293,6 @@
             </view>
           </view>
         </view>
-        <view class="has-more">
-          <p class="has-more-text">查看更多</p>
-          <image
-            class="has-more-image"
-            src="https://fscdn.zto.com/fs41/M05/05/F8/CgRRbWTkaLaARRP0AAABvyBbe8Y726.png"
-          ></image>
-        </view>
       </view>
     </view>
     <view class="btnBox">
@@ -375,7 +365,7 @@
 <script>
 import { mapMutations } from 'vuex'
 import { PAY_TYPE } from '@/constants/constants'
-import vanPopup from '@/components/popup/index'
+import vanPopup from '@/components/popup/index.vue'
 import {
   getElectronicInfo,
   queryElectronicMiniAndAppApi,
@@ -393,10 +383,9 @@ import {
   getPayPrice,
   queryCurrentUserBindedSheet
 } from '@/utils/service.js'
-import hintDialog from '@/pages/buySheet/components/hintDialog'
+import hintDialog from '@/pages/buySheet/components/hintDialog.vue'
 import { showToast, getQueryVariable } from '@/utils/util.js'
 import priceHint from '@/pages/buySheet/mixins/priceHint.js'
-import { pageElectronicMiniAndAppApi, queryElectronicMiniAndAppPageFirstApi } from '@/utils/efaceApi.js'
 
 const app = getApp()
 export default {
@@ -405,6 +394,16 @@ export default {
     hintDialog
   },
   mixins: [priceHint],
+  props: {
+    from: {
+      type: String,
+      default: ''
+    },
+    source: {
+      type: String,
+      default: ''
+    }
+  },
   data() {
     return {
       expressNameList: {
@@ -468,28 +467,17 @@ export default {
       agreementCourierList: [],
 
       // 协议快递员电子面单列表
-      branchAccountList: [],
-
-      // 线下电子面单列表
+      branchAccountList: [], // 线下电子面单列表
       accountVisible: false,
 
-      agreementCourierCount: 0,
-
-      // 协议快递员的数量
-      branchAccountCount: 0,
-
-      // 网点账号的数量
-      from: '',
-
-      shareAccountList: [],
-
-      // 共享电子面单列表
+      agreementCourierCount: 0, // 协议快递员的数量
+      branchAccountCount: 0, // 网点账号的数量
+      shareAccountList: [], // 共享电子面单列表
       shareAccountCount: 0,
 
       faceAccount: {},
       authVisible: false,
       platformElectronicList: [],
-      source: '',
       myAccount: 0,
       otherUserShareList: {
         onLines: [],
@@ -506,40 +494,21 @@ export default {
     }
   },
   /**
-   * 生命周期函数--监听页面加载
-   */
-  onLoad(options) {
-    uni.setNavigationBarTitle({
-      title: '电子面单账号管理'
-    })
-
-    if (options.from) {
-      this.setData({
-        from: options.from
-      })
-    }
-    this.source = options.source || ''
-    // if (!app.globalData.store.getters.mobile || !app.globalData.store.getters.userInfo) {
-    // }
-    // this.getProtocolSatffElectronicInfo();
-    // this.queryShareAccount();
-  },
-  /**
    * 页面相关事件处理函数--监听用户下拉动作
    */
-  onPullDownRefresh() {
-    if (!app.globalData.store.getters.mobile || !app.globalData.store.getters.userInfo) {
-      return
-    }
-
-    this.getProtocolSatffElectronicInfo()
-    // this.queryShareAccount();
-    uni.stopPullDownRefresh()
-  },
+  // onPullDownRefresh() {
+  //   if (!app.globalData.store.getters.mobile || !app.globalData.store.getters.userInfo) {
+  //     return
+  //   }
+  //
+  //   this.getProtocolSatffElectronicInfo()
+  //   // this.queryShareAccount();
+  //   uni.stopPullDownRefresh()
+  // },
   /**
    * 生命周期函数--监听页面显示
    */
-  onShow() {
+  mounted() {
     this.onShowClone3389()
   },
   methods: {
@@ -741,36 +710,77 @@ export default {
     // 获取面单账号信息
     getProtocolSatffElectronicInfo() {
       // const that = this
+      console.log('old getProtocolSatffElectronicInfo=========')
       uni.showLoading({
         title: '加载中'
       })
-      queryElectronicMiniAndAppPageFirstApi({
+      queryElectronicMiniAndAppApi({
         channel: 'miniApp'
       }).then(data => {
         uni.hideLoading()
-        console.log(data)
         if (data.status) {
           this.$nextTick(() => {
-            this.otherUserShareList.onLines = data.result?.otherUserShareList?.onLines || []
-            this.otherUserShareList.offLines = data.result?.otherUserShareList?.offLines || []
-            this.shareAccountCount = data.result?.otherUserShareList?.total || 0
-            // this.otherUserShareList.protocols = data.result.otherUserShareList.protocols || []
-            // this.shareAccountCount =
-            //   this.otherUserShareList.onLines.length +
-            //   this.otherUserShareList.offLines.length +
-            //   this.otherUserShareList.protocols.length
-            // this.ownList.onLines = data.result.ownList.onLines || []
-            // this.ownList.offLines = data.result.ownList.offLines || []
-            this.ownList = data.result?.ownList?.list || []
-            this.myAccount = data.result?.ownList?.total || 0
-            // this.ownList.protocols = data.result.ownList.protocols || []
-            // this.myAccount = this.ownList.protocols.length + this.ownList.offLines.length
-            // this.ownList.onLines.forEach(item => {
-            //   this.myAccount += item.electronicList.length
-            // })
+            this.otherUserShareList.onLines = data.result.otherUserShareList.onLines || []
+            this.otherUserShareList.offLines = data.result.otherUserShareList.offLines || []
+            this.otherUserShareList.protocols = data.result.otherUserShareList.protocols || []
+            this.shareAccountCount =
+              this.otherUserShareList.onLines.length +
+              this.otherUserShareList.offLines.length +
+              this.otherUserShareList.protocols.length
+            this.ownList.onLines = data.result.ownList.onLines || []
+            this.ownList.offLines = data.result.ownList.offLines || []
+            this.ownList.protocols = data.result.ownList.protocols || []
+            this.myAccount = this.ownList.protocols.length + this.ownList.offLines.length
+            this.ownList.onLines.forEach(item => {
+              this.myAccount += item.electronicList.length
+            })
 
             // console.log('this.ownList.onLines', this.ownList.onLines)
           })
+
+          // let agreementCourierCount = 0;
+          // const agreementCourierList = [];
+          // const branchAccountList = [];
+          // const shareAccountList = []
+          // let shareAccountCount = 0
+          // let branchAccountCount = 0;
+          // if (!data.result) return
+          // if (data.result.sheetInfoResponseList && data.result.sheetInfoResponseList.length >
+          // 	0) {
+          // 	data.result.sheetInfoResponseList.map(function(item) {
+          // 		if (item.shareFrom === 1 || item.shareFrom === 2) {
+          // 			shareAccountCount += 1;
+          // 			shareAccountList.push(item)
+          // 		} else {
+          // 			if (item.electronicType === 0 || item.electronicType === 4) {
+          // 				agreementCourierCount += 1;
+          // 				agreementCourierList.push(item);
+          // 			}
+
+          // 			if (item.electronicType === 1) {
+          // 				branchAccountCount += 1;
+          // 				branchAccountList.push(item);
+          // 			}
+          // 		}
+          // 	});
+          // }
+          // that.setData({
+          // 	list: data.result.sheetInfoResponseList,
+          // 	platformElectronicList: data.result.platformElectronic || [],
+          // 	branchAccountCount: branchAccountCount,
+          // 	agreementCourierCount: agreementCourierCount,
+          // 	agreementCourierList: agreementCourierList,
+          // 	branchAccountList: branchAccountList,
+          // 	shareAccountList: shareAccountList,
+          // 	shareAccountCount: shareAccountCount
+          // });
+          // let agreeLength = agreementCourierList && agreementCourierList.length > 0 ?
+          // 	agreementCourierList.length : 0
+          // let branchLength = branchAccountList && branchAccountList.length > 0 ?
+          // 	branchAccountList.length : 0
+          // let platLength = that.platformElectronicList && that.platformElectronicList.length >
+          // 	0 ? that.platformElectronicList.length : 0
+          // that.myAccount = agreeLength + branchLength + platLength
         }
       })
     },
@@ -1065,21 +1075,7 @@ export default {
 .borderNone {
   border: none !important;
 }
-.has-more {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  .has-more-text {
-    font-size: 28rpx;
-    text-align: center;
-    color: #999da3;
-  }
-  .has-more-image {
-    width: 32rpx;
-    height: 32rpx;
-    padding-left: 6rpx;
-  }
-}
+
 .container {
   position: relative;
   padding-bottom: 140rpx;

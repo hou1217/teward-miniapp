@@ -2,7 +2,7 @@ import { dto } from '@/utils/userDto.js'
 import { handleUserLogin } from '@/utils/userLogin'
 
 const { zcat } = require('./zcat.uni.min.js')
- 
+
 const CONTENT_TYPE = 'application/x-www-form-urlencoded; charset=UTF-8'
 
 export const ENV = 'test'
@@ -166,9 +166,9 @@ function invokeAsync(url, params) {
         if (res.data && (res.data.statusCode === 'S208' || res.data.statusCode === 'S209')) {
           console.log(res.data, '208了------------------')
           uni.hideLoading()
-          
-          await handleUserLogin()
-          resolve(res.data)
+
+          const loginRes = await handleUserLogin()
+          if(loginRes) resolve(res.data)
         } else {
           resolve(res.data)
         }
@@ -178,8 +178,8 @@ function invokeAsync(url, params) {
         if (err.data && (err.data.statusCode === 'S208' || err.data.statusCode === 'S209')) {
           console.log('------------------invokeAsync1:', err)
           uni.hideLoading()
-          await handleUserLogin()
-          resolve(err.data)
+          const loginRes = await handleUserLogin()
+          if(loginRes) resolve(err.data)
         }
         // #endif
         reject(err)
