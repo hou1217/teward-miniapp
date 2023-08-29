@@ -540,37 +540,131 @@ export default {
   },
   methods: {
     ...mapMutations(['SET_SITE_CHECKED_ACCOUNT', 'SET_SHEET_CHECKED_ACCOUNT', 'SET_PAY_PRICE_SITE']),
+    // 获取面单账号信息
+    async getProtocolSatffElectronicInfo() {
+      this.isFirstClick = true
+      this.pageIndex = {
+        share: 1,
+        own: 1
+      }
+      uni.showLoading({
+        title: '加载中'
+      })
+      await this.getShareOrOnlineList({ current: this.pageIndex.share, pageSize: 10 }, '')
+      await this.getOwnList({
+        current: this.pageIndex.own,
+        pageSize: 10
+      })
+      uni.hideLoading()
+      // queryElectronicPageFirstApi({
+      //   channel: 'miniApp'
+      // }).then(data => {
+      //   uni.hideLoading()
+      //   console.log(data)
+      //   if (data.status) {
+      //     this.$nextTick(() => {
+      //       this.isFirstShareList = data.result?.otherUserShareList?.list || []
+      //       if (this.isFirstShareList.length > 2) {
+      //         this.otherUserShareList = this.isFirstShareList.slice(0, 2)
+      //       } else {
+      //         this.otherUserShareList = data.result?.otherUserShareList?.list || []
+      //       }
+      //       // this.otherUserShareList.offLines = data.result?.otherUserShareList?.offline || []
+      //       this.shareAccountCount = data.result?.otherUserShareList?.total || 0
+      //       const ownList = data.result?.ownList?.own || []
+      //       const newList = []
+      //       ownList.forEach(item => {
+      //         const object = item.offLine || item.online
+      //         newList.push(object)
+      //         if (item.online) {
+      //           this.shopIdTotal[item.shopId] = item.total
+      //         }
+      //       })
+      //       this.ownList = newList
+      //       this.myAccount = data.result?.ownList?.total || 0
+      //       this.myAccountPage = data.result?.ownList?.totalPage || 0
+      //     })
+      //   }
+      // })
+    },
+    getShareOrOnlineList(params, item) {
+      pageElectronicMiniAndAppApi(params).then(res => {
+        if (res.status) {
+          if (res.list.length === 0) return
+          if (item) {
+            const list = [...item.electronicList, ...res.list]
+            this.$nextTick(() => {
+              this.pageIndex[item.shopId]++
+              this.$set(item, 'electronicList', list)
+              console.log(item)
+              console.log(this.ownList)
+            })
+          } else {
+            this.$nextTick(() => {
+              if (params.current !== 1) this.pageIndex.share++
+              if (this.isFirstClick) {
+                this.isFirstShareList = res.list || []
+                if (this.isFirstShareList.length > 2) {
+                  this.otherUserShareList = this.isFirstShareList.slice(0, 2)
+                } else {
+                  this.otherUserShareList = res.list || []
+                }
+              } else {
+                this.otherUserShareList = [...this.otherUserShareList, res.list]
+              }
+              this.shareAccountCount = res.total || 0
+              console.log(this.otherUserShareList)
+              console.log(this.shareAccountCount)
+            })
+          }
+        } else {
+          uni.showToast({
+            title: res.message,
+            icon: 'none',
+            mask: true
+          })
+        }
+      })
+    },
+    getOwnList(params) {
+      pageOwnElectronicMiniAndAppApi(params).then(res => {
+        if (res.status) {
+          this.$nextTick(() => {
+            const ownList = res.result?.own || []
+            const list = []
+            console.log('loadMore ownList=========', ownList)
+            ownList.forEach(item => {
+              const object = item.offLine || item.online
+              list.push(object)
+              if (item.online) {
+                this.shopIdTotal[item.online.shopId] = item.online.total
+              }
+            })
+            if (params.current !== 1) {
+              this.pageIndex.own++
+              this.ownList = [...this.ownList, ...list]
+            } else {
+              this.ownList = [...list]
+              this.myAccount = res.result?.total || 0
+              this.myAccountPage = res.result?.totalPage || 0
+            }
+          })
+        } else {
+          uni.showToast({
+            title: res.message,
+            icon: 'none',
+            mask: true
+          })
+        }
+      })
+    },
     loadMore(type, item) {
       console.log('loadMore(type, item)', type, item)
       const params = {}
       params.pageSize = 10
       if (type === 'own') {
         params.current = this.pageIndex.own + 1
-        pageOwnElectronicMiniAndAppApi(params).then(res => {
-          if (res.status) {
-            this.pageIndex.own++
-            this.$nextTick(() => {
-              const ownList = res.result?.own || []
-              console.log('loadMore ownList=========', ownList)
-              ownList.forEach(item => {
-                const object = item.offLine || item.online
-                this.ownList.push(object)
-                if (item.online) {
-                  this.shopIdTotal[item.online.shopId] = item.online.total
-                  console.log('loadMore this.shopIdTotal[item.shopId]=========', this.shopIdTotal[item.online.shopId])
-                }
-              })
-              console.log('loadMore this.shopIdTotal=========', this.shopIdTotal)
-              console.log('loadMore this.ownList=========', this.ownList)
-            })
-          } else {
-            uni.showToast({
-              title: res.message,
-              icon: 'none',
-              mask: true
-            })
-          }
-        })
+        this.getOwnList(params)
       } else {
         if (item) {
           console.log(' this.pageIndex=======', this.pageIndex)
@@ -588,32 +682,7 @@ export default {
           }
           params.current = this.pageIndex.share + 1
         }
-        pageElectronicMiniAndAppApi(params).then(res => {
-          if (res.status) {
-            if (res.list.length === 0) return
-            if (item) {
-              const list = [...item.electronicList, ...res.list]
-              this.$nextTick(() => {
-                this.pageIndex[item.shopId]++
-                this.$set(item, 'electronicList', list)
-                console.log(item)
-                console.log(this.ownList)
-              })
-            } else {
-              this.$nextTick(() => {
-                this.pageIndex.share++
-                this.otherUserShareList = [...this.otherUserShareList, res.list]
-                console.log(this.otherUserShareList)
-              })
-            }
-          } else {
-            uni.showToast({
-              title: res.message,
-              icon: 'none',
-              mask: true
-            })
-          }
-        })
+        this.getShareOrOnlineList(params, item)
       }
     },
     onGoHistory() {
@@ -792,49 +861,6 @@ export default {
         url: `../shareFaceAccount/shareFaceAccount?accountItem=${JSON.stringify(item)}`
       })
     },
-
-    // 获取面单账号信息
-    getProtocolSatffElectronicInfo() {
-      this.isFirstClick = true
-      this.pageIndex = {
-        share: 1,
-        own: 1
-      }
-      uni.showLoading({
-        title: '加载中'
-      })
-      queryElectronicPageFirstApi({
-        channel: 'miniApp'
-      }).then(data => {
-        uni.hideLoading()
-        console.log(data)
-        if (data.status) {
-          this.$nextTick(() => {
-            this.isFirstShareList = data.result?.otherUserShareList?.list || []
-            if (this.isFirstShareList.length > 2) {
-              this.otherUserShareList = this.isFirstShareList.slice(0, 2)
-            } else {
-              this.otherUserShareList = data.result?.otherUserShareList?.list || []
-            }
-            // this.otherUserShareList.offLines = data.result?.otherUserShareList?.offline || []
-            this.shareAccountCount = data.result?.otherUserShareList?.total || 0
-            const ownList = data.result?.ownList?.own || []
-            const newList = []
-            ownList.forEach(item => {
-              const object = item.offLine || item.online
-              newList.push(object)
-              if (item.online) {
-                this.shopIdTotal[item.shopId] = item.total
-              }
-            })
-            this.ownList = newList
-            this.myAccount = data.result?.ownList?.total || 0
-            this.myAccountPage = data.result?.ownList?.totalPage || 0
-          })
-        }
-      })
-    },
-
     async searchData(eFaceTamp) {
       const param = {}
       uni.showLoading({

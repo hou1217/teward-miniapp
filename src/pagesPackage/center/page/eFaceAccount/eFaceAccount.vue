@@ -15,8 +15,8 @@ export default {
   },
   data() {
     return {
-      // isNew: app.globalData.store.getters.grayMap && app.globalData.store.getters.grayMap.pageElectronicMiniAndAppGray,
-      isNew: true,
+      isNew: app.globalData.store.getters.grayMap && app.globalData.store.getters.grayMap.pageElectronicMiniAndAppGray,
+      // isNew: false,
       from: null,
       source: null
     }
