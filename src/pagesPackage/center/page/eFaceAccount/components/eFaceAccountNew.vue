@@ -55,7 +55,9 @@
               </view>
             </view>
             <view class="account-bottom">
-              <view class="account-bottom-left">共享自“{{ item.shareFromUserName ? item.shareFromUserName : '微信用户' }}”的电子面单</view>
+              <view class="account-bottom-left"
+                >共享自“{{ item.shareFromUserName ? item.shareFromUserName : '微信用户' }}”的电子面单</view
+              >
               <view class="account-bottom-right"></view>
             </view>
           </view>
@@ -94,7 +96,9 @@
               </view>
             </view>
             <view class="account-bottom">
-              <view class="account-bottom-left">共享自“{{ item.shareFromUserName ? item.shareFromUserName : '微信用户' }}”的电子面单</view>
+              <view class="account-bottom-left"
+                >共享自“{{ item.shareFromUserName ? item.shareFromUserName : '微信用户' }}”的电子面单</view
+              >
             </view>
           </view>
         </view>
@@ -236,8 +240,8 @@
               </view>
             </view>
             <view
-              v-if="item.electronicList && item.electronicList.length > 0"
               v-for="(item2, index2) in item.electronicList"
+              v-if="item.electronicList && item.electronicList.length > 0"
               :key="index2"
               class="account-content-info"
               :class="[
@@ -295,7 +299,15 @@
                 </button>
               </view>
             </view>
-            <view v-if="item.electronicList && item.electronicList.length > 0 && item.electronicList.length < shopIdTotal[item.shopId]" class="has-more" @tap="loadMore('shop', item)">
+            <view
+              v-if="
+                item.electronicList &&
+                  item.electronicList.length > 0 &&
+                  item.electronicList.length < shopIdTotal[item.shopId]
+              "
+              class="has-more"
+              @tap="loadMore('shop', item)"
+            >
               <p class="has-more-text">查看更多</p>
               <image
                 class="has-more-image"
@@ -402,7 +414,11 @@ import {
 import hintDialog from '@/pages/buySheet/components/hintDialog.vue'
 import { showToast, getQueryVariable } from '@/utils/util.js'
 import priceHint from '@/pages/buySheet/mixins/priceHint.js'
-import { pageOwnElectronicMiniAndAppApi, queryElectronicPageFirstApi, pageElectronicMiniAndAppApi } from '@/utils/efaceApi.js'
+import {
+  pageOwnElectronicMiniAndAppApi,
+  queryElectronicPageFirstApi,
+  pageElectronicMiniAndAppApi
+} from '@/utils/efaceApi.js'
 
 const app = getApp()
 export default {
@@ -423,6 +439,8 @@ export default {
   },
   data() {
     return {
+      isFirstClick: true,
+      isFirstShareList: [],
       expressNameList: {
         JD: '京东快递',
         JT: '极兔速递',
@@ -523,7 +541,7 @@ export default {
   methods: {
     ...mapMutations(['SET_SITE_CHECKED_ACCOUNT', 'SET_SHEET_CHECKED_ACCOUNT', 'SET_PAY_PRICE_SITE']),
     loadMore(type, item) {
-      console.log('loadMore(type, item)', type ,item)
+      console.log('loadMore(type, item)', type, item)
       const params = {}
       params.pageSize = 10
       if (type === 'own') {
@@ -563,6 +581,11 @@ export default {
           }
           params.current = this.pageIndex[item.shopId] + 1
         } else {
+          if (this.isFirstClick) {
+            this.otherUserShareList = [...this.isFirstShareList]
+            this.isFirstClick = false
+            return
+          }
           params.current = this.pageIndex.share + 1
         }
         pageElectronicMiniAndAppApi(params).then(res => {
@@ -772,8 +795,11 @@ export default {
 
     // 获取面单账号信息
     getProtocolSatffElectronicInfo() {
-      // const that = this
-      console.log('new getProtocolSatffElectronicInfo=========')
+      this.isFirstClick = true
+      this.pageIndex = {
+        share: 1,
+        own: 1
+      }
       uni.showLoading({
         title: '加载中'
       })
@@ -784,7 +810,12 @@ export default {
         console.log(data)
         if (data.status) {
           this.$nextTick(() => {
-            this.otherUserShareList = data.result?.otherUserShareList?.list || []
+            this.isFirstShareList = data.result?.otherUserShareList?.list || []
+            if (this.isFirstShareList.length > 2) {
+              this.otherUserShareList = this.isFirstShareList.slice(0, 2)
+            } else {
+              this.otherUserShareList = data.result?.otherUserShareList?.list || []
+            }
             // this.otherUserShareList.offLines = data.result?.otherUserShareList?.offline || []
             this.shareAccountCount = data.result?.otherUserShareList?.total || 0
             const ownList = data.result?.ownList?.own || []
