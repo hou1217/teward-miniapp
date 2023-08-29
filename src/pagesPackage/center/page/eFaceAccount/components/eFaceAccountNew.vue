@@ -55,7 +55,7 @@
               </view>
             </view>
             <view class="account-bottom">
-              <view class="account-bottom-left">共享自“{{ item.shareFromUserName }}”的电子面单</view>
+              <view class="account-bottom-left">共享自“{{ item.shareFromUserName ? item.shareFromUserName : '微信用户' }}”的电子面单</view>
               <view class="account-bottom-right"></view>
             </view>
           </view>
@@ -94,7 +94,7 @@
               </view>
             </view>
             <view class="account-bottom">
-              <view class="account-bottom-left">共享自“{{ item.shareFromUserName }}”的电子面单</view>
+              <view class="account-bottom-left">共享自“{{ item.shareFromUserName ? item.shareFromUserName : '微信用户' }}”的电子面单</view>
             </view>
           </view>
         </view>
@@ -113,7 +113,7 @@
       <view v-if="myAccount" class="branch-account-list">
         <view class="title">
           <text>我的账号</text>
-          <text>({{ myAccount }})</text>
+          <text>（{{ myAccount }}）</text>
           <text v-if="!shareAccountCount" class="applyhistory" @tap="onGoHistory">申请记录</text>
         </view>
         <view v-for="(item, index) in ownList" :key="index" class="listBox">
