@@ -91,7 +91,9 @@ export default {
           } catch (error) {}
         } else {
           app.globalData.zcatTrack('面单充值分享二维码-扫码', '网点码直接进入充值')
-          uni.redirectTo({ url: '/pages/buySheet/buySheet?from=scanCode&customer=2' })
+          uni.redirectTo({
+            url: `/pages/buySheet/buySheet?from=scanCode&customer=2&rechargeScene=${this.rechargeScene}`
+          })
         }
       }
     },
