@@ -2052,6 +2052,7 @@ export default {
               }
               const order = {
                 cpcl: thisPrintParam.printCPCL || null,
+                printCPCLToBase64: thisPrintParam.printCPCLToBase64 || null,
                 billCode: contents[0].data.waybillCode,
                 orderType: JSON.stringify(titleArr),
                 showBillCode: contents[0].data.showBillCode,

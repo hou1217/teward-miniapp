@@ -56,6 +56,7 @@ export default {
     if (options?.shareCode) this.shortLinkCode = decodeURIComponent(options.shareCode).replace(/^\s+|\s+$/g, '')
   },
   async onShow() {
+    app.globalData.zcatTrack('客户名片信息-分享码验证', '显示')
     const res = await this.queryHandleUserAuth()
     if (res) {
       this.queryLinkStateAndCrmGrant()

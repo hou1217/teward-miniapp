@@ -469,6 +469,7 @@ export default {
     closeAfter() {
       this.stepSend = false
       if (this.isFromBusinessCard) {
+        app.globalData.zcatTrack('小程序首页', '引导蒙层', '专属售后我知道了')
         this.afterSale = false
         this.commonTool = false
         this.closeGuidanceMask()
@@ -879,7 +880,7 @@ export default {
      * 蓝牙打印机设备连接
      */
     async onConnectDevice() {
-      const res = await this.$dhandleUserLogin()
+      const res = await this.$handleUserLogin()
       if (res) {
         // 待连接设备
         const printer = app.globalData.store.getters.userLastPrinter // 没有待连接设备
