@@ -3,7 +3,7 @@
     <!-- 无协议快递员 -->
 
     <view v-if="haveCourier === false" class="no-price no-courier">
-      <image src="/static/images/noprice.png"></image>
+      <image src="https://fscdn.zto.com/fs41/M01/81/15/CgRReWTsCk2ARnvwAAASyfzvteE064.png"></image>
       <view class="des">{{ noCourier.tips }}</view>
       <view class="remind-btn" :data-url="noCourier.url" @tap="jumpPage">{{ noCourier.butcontaint }}</view>
     </view>
@@ -91,20 +91,20 @@
           </view>
         </view>
         <view v-else :class="'bill-list,no-price,' + (showTips ? '' : 'mt202')">
-          <image src="/static/images/noprice.png"></image>
+          <image src="https://fscdn.zto.com/fs41/M01/81/15/CgRReWTsCk2ARnvwAAASyfzvteE064.png"></image>
           <view>暂无相关账单数据</view>
         </view>
       </view>
       <view v-if="priceSetted === false">
         <view :class="'bill-list,no-price,' + (showTips ? '' : 'mt202')">
           <view v-if="!remindStatus">
-            <image src="/static/images/noprice.png"></image>
+            <image src="https://fscdn.zto.com/fs41/M01/81/15/CgRReWTsCk2ARnvwAAASyfzvteE064.png"></image>
             <view>您绑定的协议快递员未设置报价，</view>
             <view>无法显示账单数据</view>
             <view class="remind-btn" @tap="remindCourier">提醒快递员设置报价</view>
           </view>
           <view v-else>
-            <image src="/static/images/notice.png"></image>
+            <image src="https://fscdn.zto.com/fs41/M04/81/17/CgRReWTsCteAYOnHAAAWmbLXVyU690.png"></image>
             <!-- <view>已提醒，可联系快递员<text class="phone" bindtap="callUp" data-phone="{{staffMobile}}">{{staffMobile}}</text></view> -->
             <view>已提醒，{{ countDownTime }}后可再次提醒</view>
             <view>业务员设置报价后次日生效</view>
@@ -141,7 +141,7 @@ import {
   pollingExportStatus,
   setPriceRemind
 } from '@/utils/service'
-import {  countDown } from '@/utils/util.js'
+import { countDown } from '@/utils/util.js'
 import { dto } from '@/utils/userDto'
 const helpUrl = 'https://mp.weixin.qq.com/s/sh_LZkLbV4UvHR3Ch9xzqQ'
 var startPoint

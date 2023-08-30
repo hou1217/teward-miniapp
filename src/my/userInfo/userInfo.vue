@@ -86,38 +86,6 @@
     <view class="bottom-btn login-out" @tap="cancelUserBindHandle">
       退出登录
     </view>
-    <!-- <i-cell-group wux-class="content">
-			<i-cell title="昵称">
-			    <view class="right-info" slot="footer">
-			        <text class="black-sub">{{wxUser.nickName}}</text>
-			    </view>
-			</i-cell>
-            <i-cell title="手机号" url="/my/switchMobile/switchMobile" isLink>
-                <view class="right-info" slot="footer">
-                    <text class="black-sub">{{ f.encryptMobile($state.mobile) }}</text>
-                    <i-icon type="enter" :size="30" color="#999" class="enter" />
-                </view>
-            </i-cell>
-            <i-cell title="实名认证" url="/my/realName/realName" isLink>
-                <view class="right-info" slot="footer">
-                    <text :class="isRealName ? 'black-sub' : 'gray'">{{ isRealName ? '已实名' : '未实名' }}</text>
-                    <i-icon type="enter" :size="30" color="#999" class="enter" />
-                </view>
-            </i-cell>
-            <i-cell title="店铺/公司名称" @click="showShopName">
-                <view class="right-info" slot="footer">
-                    <text :class="'shopName ' + (shopName ? 'black-sub' : 'gray')">{{ shopName ? shopName : '未设置' }}</text>
-                    <i-icon type="enter" :size="30" color="#999" class="enter" />
-                </view>
-            </i-cell>
-            <i-cell title="我的身份" url="/pagesPackage/center/page/identity/identity" isLink>
-                <view class="right-info" slot="footer">
-                    <text :class="'identify ' + (identify ? 'black-sub' : 'gray')">{{ identify ? identify : '未设置' }}</text>
-                    <i-icon type="enter" :size="30" color="#999" class="enter" />
-                </view>
-            </i-cell>
-        </i-cell-group> -->
-
     <i-popup
       :show="shopNameVisible"
       :custom-class="
@@ -154,8 +122,6 @@
 <script module="f" lang="wxs" src="../../utils/filter.wxs"></script>
 <script>
 import iPopup from '@/components/popup/index'
-import iCellGroup from '@/components/cellGroup/index'
-import iCell from '@/components/cell/index'
 import iIcon from '@/components/icon/index'
 import { getCustomerUserInfo, updateCustomerShopInfo, cancelUserBind } from '../../utils/service'
 import { isBlank } from '../../utils/util'
@@ -163,8 +129,6 @@ const app = getApp()
 export default {
   components: {
     iPopup,
-    iCellGroup,
-    iCell,
     iIcon
   },
   data() {

@@ -182,7 +182,10 @@
         </view>
 
         <view v-if="isLogin" class="noLoginBox">
-          <image src="/static/images/login_bck_ico.png" class="loginBckIco"></image>
+          <image
+            src="https://fscdn.zto.com/fs41/M05/80/F9/CgRReWTr_jKAJHb6AAAQuqV2jTM034.png"
+            class="loginBckIco"
+          ></image>
           <view class="loginText">请登录后查看订单详情</view>
           <button class="btn240" type="primary" @tap="handleToLogin">登录</button>
         </view>

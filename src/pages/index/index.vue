@@ -121,7 +121,10 @@
     >
       <view class="qrcodePop">
         <view class="qrcodeClosePopup" @tap="closeQrcodeAuthPopup">
-          <image style="width: 46rpx; height: 46rpx" src="/static/pages/images/shanchu@2x.png"></image>
+          <image
+            style="width: 46rpx; height: 46rpx"
+            src="https://fscdn.zto.com/fs41/M08/14/B0/CgRRbWTtSAqAKbu2AAAON9gJNGw082.png"
+          ></image>
         </view>
         <view class="qrcode-area">
           <view class="qrcodeText">长按识别并关注<br />中通快递管家公众号</view>
@@ -260,13 +263,10 @@
         <view class="next-step" @tap="closeGuidanceMask">我知道了</view>
       </view>
     </view>
-    <!-- 公告弹框 -->
-    <!-- <notice-modal ref="noticeModal" :noticeMes="noticeMes" @hideModal="hideNoticeModal"></notice-modal> -->
   </view>
 </template>
 
 <script>
-import funcItemGroup from '../components/funcItemGroup/index'
 import vanPopup from '@/components/popup/index'
 import excusive from '../../components/excusive/excusive'
 import bannerList from './components/bannerList/bannerList'
@@ -274,7 +274,6 @@ import ztoCustomTop from '../../components/zto-custom-top/zto-custom-top'
 import ztoAdvertising from '../../components/zto-advertising/zto-advertising'
 import ztoDoubble from '../../components/zto-doubble/zto-doubble'
 import ztoElectBind from '../../components/zto-elect-bind/zto-elect-bind'
-// import noticeModal from './components/noticeModal/noticeModal'
 import officialAccount from '../../components/official-accounts/official-accounts'
 import { getClientTitleBarInfo } from '@/config/defaultSkin'
 import { commonMixin } from '@/utils/mixins/commonMixin'
@@ -311,12 +310,10 @@ export default {
     ztoAdvertising,
     ztoDoubble,
     ztoElectBind,
-    funcItemGroup,
     vanPopup,
     officialAccount,
     excusive,
     bannerList
-    // noticeModal
   },
   mixins: [commonMixin],
   data() {
@@ -648,7 +645,8 @@ export default {
         this.setData({
           options
         })
-      } // 如果没有手机号或者用户信息，需要获取用户微信信息以及登录
+      }
+      // 如果没有手机号或者用户信息，需要获取用户微信信息以及登录
       const loginRes = await this.$handleUserLogin(false)
       if (loginRes) {
         this.init(options)
@@ -681,7 +679,6 @@ export default {
       this.guideObj = result
       this.$nextTick(() => {
         this.guidanceMask = true
-        console.log('-----openGuid:', this.isFromBusinessCard)
         if (this.isFromBusinessCard) {
           this.stepSend = false
           this.afterSale = true
@@ -1197,8 +1194,14 @@ export default {
     async jumpServiceWorker(channel) {
       app.globalData.zcatTrack('小程序-智能售后', channel)
       const res = await this.guideList()
-      if (res.status && res.result && res.result[Object.keys(res.result)[0]]) {
+      if (res.status && res.result && res.result[Object.keys(res.result)[0]] && channel !== 'scanSaleAfterLogin') {
         this.openGuid(res.result)
+      } else if (channel === 'scanSaleAfterLogin') {
+        // 扫码跳智能售后
+        this.onAdvanceItemTap({
+          mustLogin: true,
+          eventId: 'service_worker'
+        })
       } else {
         this.closeTool()
         // 扫码跳智能售后
