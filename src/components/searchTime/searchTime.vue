@@ -158,7 +158,7 @@
                   <image
                     v-else-if="item.paltformId === 'OpenKDGJ'"
                     mode="aspectFit"
-                    src="/static/pages/images/kaifang-shop.png"
+                    src="https://fscdn.zto.com/fs41/M0A/14/A8/CgRRbWTtRCiAcLLoAAAJ7paixo0047.png"
                     class="shop-icon"
                   ></image>
                   <image v-else mode="aspectFit" :src="item.shopLogoForApp" class="shop-icon"></image>

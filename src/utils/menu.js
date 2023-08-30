@@ -60,15 +60,11 @@ export const menuList = [
     name: '首页/协议快递员/协议快递员详情'
   },
   {
-    url: 'pages/common/edit/edit',
-    name: '首页/快件跟踪/订单编辑'
-  },
-  {
-    url: 'pages/common/orderDetail/orderDetail',
+    url: 'my/common/orderDetail/orderDetail',
     name: '首页/快件跟踪/订单详情'
   },
   {
-    url: 'pages/common/tracks/track',
+    url: 'my/common/tracks/track',
     name: '物流详情'
   },
   {
@@ -96,7 +92,7 @@ export const menuList = [
     name: '申请协议关系'
   },
   {
-    url: 'pages/components/editExpress/editExpress',
+    url: 'pagesPackage/editExpress/editExpress',
     name: '待打印/编辑快递'
   },
   {

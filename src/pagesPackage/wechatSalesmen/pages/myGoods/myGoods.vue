@@ -88,7 +88,7 @@
 </template>
 
 <script>
-import filter from '../../../../pages/components/filter/filter'
+import filter from '../../../components/filter/filter'
 import empty from '@/components/empty/empty'
 import vanPopup from '@/components/popup/index'
 import { bbkQueryProductList, bbkDeleteProduct, wxGetUserInfo, login } from '@/utils/service.js'

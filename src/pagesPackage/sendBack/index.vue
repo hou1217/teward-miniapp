@@ -538,8 +538,6 @@ export default {
 }
 </script>
 <style lang="scss" scoped>
-/* pages/sendBack/index.wxss */
-
 .sendBackNav {
   position: fixed;
   left: 0;
