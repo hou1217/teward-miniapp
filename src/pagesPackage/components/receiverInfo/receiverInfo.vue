@@ -1,104 +1,91 @@
 <template>
   <view class="con">
-    <view class="con-count"
-          v-if="receiverLength>1">
-      <view class="con-count-left">共{{receiverLength}}个收件人</view>
-      <view class="con-count-right"
-            @tap="onClickAddressBook">地址簿</view>
-      <!-- <image class="line"
-             src="/static/images/icon_jiantou2.png"></image> -->
+    <view v-if="receiverLength > 1" class="con-count">
+      <view class="con-count-left">共{{ receiverLength }}个收件人</view>
+      <view class="con-count-right" @tap="onClickAddressBook">地址簿</view>
     </view>
-    <view class="box"
-          :class="receiverLength>1?'box-cornor':''">
-      <view class="item"
-            v-for="(item,index) in dataList"
-            :key="index">
+    <view class="box" :class="receiverLength > 1 ? 'box-cornor' : ''">
+      <view v-for="(item, index) in dataList" :key="index" class="item">
         <view class="item-address">
-          <view class="icon">{{sourceType==='receiver'?'收':'寄'}}</view>
-          <view class="receiver"
-                @tap.stop="onClickAddress(index)">
-            <view class="per"
-                  v-if="item.name||item.phone">
-              <view class="name">{{item.name?item.name:''}}</view>
-              <view class="phone">{{item.phone?item.phone:''}}</view>
+          <view class="icon">{{ sourceType === 'receiver' ? '收' : '寄' }}</view>
+          <view class="receiver" @tap.stop="onClickAddress(index)">
+            <view v-if="item.name || item.phone" class="per">
+              <view class="name">{{ item.name ? item.name : '' }}</view>
+              <view class="phone">{{ item.phone ? item.phone : '' }}</view>
             </view>
-            <view class="per"
-                  v-else>
+            <view v-else class="per">
               <view class="per-holderplace">填写收件地址</view>
             </view>
             <view class="detail">
-              <view class="info">{{address(item)?address(item):'点击输入/粘贴地址填写'}}</view>
+              <view class="info">{{ address(item) ? address(item) : '点击输入/粘贴地址填写' }}</view>
             </view>
           </view>
-          <view class="arrow"
-                v-if="receiverLength>1">
-            <image class="arrow-img"
-                   src="/static/images/icon_jiantou2.png"></image>
+          <view v-if="receiverLength > 1" class="arrow">
+            <image
+              class="arrow-img"
+              src="https://fscdn.zto.com/fs41/M06/80/EC/CgRReWTr-HSAGDcgAAAB6kj8HL0609.png"
+            ></image>
           </view>
           <view class="addressBook">
-            <view class="addressBook-txt"
-                  v-if="receiverLength<=1"
-                  @tap.stop="onClickAddressBook">地址簿</view>
-            <image class="addressBook-del"
-                   v-else
-                   src="/static/images/shanchu2.png"
-                   @tap.stop="onClickDelete(index)"></image>
+            <view v-if="receiverLength <= 1" class="addressBook-txt" @tap.stop="onClickAddressBook">地址簿</view>
+            <image
+              v-else
+              class="addressBook-del"
+              src="https://fscdn.zto.com/fs41/M09/81/1D/CgRReWTsDUmAXaihAAAG_RdIdMA056.png"
+              @tap.stop="onClickDelete(index)"
+            ></image>
           </view>
         </view>
         <view class="item-input">
-          <input class="item-input-remark"
-                 placeholder="备注：留言给对方"
-                 placeholder-class="remark-placeholder"
-                 maxlength="15"
-                 :value="item.remark"
-                 @input="onInputRemark($event,index)"
-                 type="text"
-                 confirm-type="done" />
+          <input
+            class="item-input-remark"
+            placeholder="备注：留言给对方"
+            placeholder-class="remark-placeholder"
+            maxlength="15"
+            :value="item.remark"
+            type="text"
+            confirm-type="done"
+            @input="onInputRemark($event, index)"
+          />
         </view>
       </view>
     </view>
     <view class="add">
-      <view class="add-left"
-            @click.stop="addReceiver">
+      <view class="add-left" @click.stop="addReceiver">
         <image src="/pagesPackage/static/image/newOrder/tianjia@2x.png"></image>
         <span>添加收件人</span>
       </view>
-      <view class="add-right"
-            @click.stop="recorgonize">
+      <view class="add-right" @click.stop="recorgonize">
         <view class="line"></view>
-        <image src="/static/images/pil_shibie.png"></image>
+        <image src="https://fscdn.zto.com/fs41/M01/81/17/CgRReWTsCxSACjdcAAAGdssWajQ136.png"></image>
         <span>批量识别地址</span>
       </view>
     </view>
-    <view class="tips"
-          @tap="openExplain">
-      <image src="/pagesPackage/static/image/tishi@2x.png"
-             class="tips-icon"></image>
+    <view class="tips" @tap="openExplain">
+      <image src="/pagesPackage/static/image/tishi@2x.png" class="tips-icon"></image>
       <span>地址识别说明和示例</span>
     </view>
 
     <!-- 地址解析说明弹框 -->
-    <i-popup :show="explainVisible"
-             @close="closeExplain"
-             @touchmove.prevent="catchtouchmove"
-             custom-class="explain-popup-root">
+    <i-popup
+      :show="explainVisible"
+      custom-class="explain-popup-root"
+      @close="closeExplain"
+      @touchmove.prevent="catchtouchmove"
+    >
       <view class="explain-popup">
         <text class="title">地址识别说明和示例</text>
-        <i-icon type="close"
-                color="#333"
-                :size="40"
-                class="close"
-                @tap.prevent="closeExplain" />
+        <i-icon type="close" color="#333" :size="40" class="close" @tap.prevent="closeExplain" />
         <view class="explain-info">
           <text class="label">1</text>
           <text class="text">复制地址信息到系统粘贴板中</text>
         </view>
-        <image src="https://fscdn.zto.com/fs1/M01/F8/64/wKhBFV3TgvWAB66RAABInz_tfzA531.png"
-               class="address-explain" />
-        <view class="explain-info"
-              style="margin-bottom: 55rpx">
+        <image src="https://fscdn.zto.com/fs1/M01/F8/64/wKhBFV3TgvWAB66RAABInz_tfzA531.png" class="address-explain" />
+        <view class="explain-info" style="margin-bottom: 55rpx">
           <text class="label">2</text>
-          <text class="text">打开中通快递管家小程序，在寄快递和新建地址时，粘贴到输入框会自动识别地址，无需再手动输入。</text>
+          <text class="text"
+            >打开中通快递管家小程序，在寄快递和新建地址时，粘贴到输入框会自动识别地址，无需再手动输入。</text
+          >
         </view>
         <view class="explain-info">
           <text class="label">3</text>
@@ -110,14 +97,16 @@
 </template>
 
 <script>
+import { concatAddress } from '@/utils/util'
+import iPopup from '@/components/popup/index'
+
 const initObj = {
   goodsType: '生活用品',
   packageCount: 1,
   weight: 1,
   remark: ''
 }
-import { concatAddress } from '@/utils/util'
-import iPopup from '@/components/popup/index';
+
 export default {
   name: 'receiverInfo',
   components: {
@@ -178,9 +167,7 @@ export default {
         this.explainVisible = false
       })
     },
-    catchtouchmove() {
-
-    },
+    catchtouchmove() {},
     address(item) {
       return concatAddress(item)
     },
@@ -199,13 +186,13 @@ export default {
     onClickAddress(index) {
       this.$emit('info', {
         index
-      });
+      })
     },
     onInputRemark(e, index) {
       this.$emit('remark', { e, index })
     },
     onClickAddressBook() {
-      this.$emit('book');
+      this.$emit('book')
     },
     onClickDelete(index) {
       this.$emit('delete', {
@@ -292,7 +279,7 @@ export default {
     background: #fff;
     &::before {
       position: absolute;
-      content: "";
+      content: '';
       width: 22rpx;
       height: 22rpx;
       background: #f3f3f3;
@@ -303,7 +290,7 @@ export default {
     }
     &::after {
       position: absolute;
-      content: "";
+      content: '';
       width: 22rpx;
       height: 22rpx;
       background: #f3f3f3;

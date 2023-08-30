@@ -63,7 +63,7 @@
 </template>
 
 <script>
-import canvasdrawer from '@/components/canvasdrawer/canvasdrawer'
+import canvasdrawer from '../components/canvasdrawer/canvasdrawer'
 import {
   getSendingCodeByUser,
   generateSendingCode,

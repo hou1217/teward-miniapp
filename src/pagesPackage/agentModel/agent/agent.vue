@@ -106,12 +106,12 @@
         <view class="invitationPrinterTotolTitle">选择邀请方式</view>
         <view class="invatationBox">
           <button class="shareBtn" @tap="sharePoster">
-            <image src="/static/images/poster.png" class="poster"></image>
+            <image src="https://fscdn.zto.com/fs41/M04/81/18/CgRReWTsC4WAE-eRAAAGP-eaq7c231.png" class="poster"></image>
             <view class="invitationTotolText">分享海报</view>
           </button>
 
           <button open-type="share" class="shareBtn">
-            <image src="/static/images/invatationLink.png" class="poster"></image>
+            <image src="https://fscdn.zto.com/fs41/M04/12/5E/CgRRbWTr_YeAYZ1UAAAFyWlShbY163.png" class="poster"></image>
             <view class="invitationTotolText">分享链接</view>
           </button>
         </view>
@@ -167,7 +167,7 @@
 </template>
 
 <script>
-import canvasdrawer from '@/components/canvasdrawer/canvasdrawer'
+import canvasdrawer from '../../components/canvasdrawer/canvasdrawer'
 import vanPopup from '@/components/popup/index'
 // pages/agent/agent.js
 import {
