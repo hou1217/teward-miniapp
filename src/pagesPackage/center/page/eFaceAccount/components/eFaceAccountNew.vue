@@ -120,202 +120,209 @@
           <text>（{{ myAccount }}）</text>
           <text v-if="!shareAccountCount" class="applyhistory" @tap="onGoHistory">申请记录</text>
         </view>
-        <view v-for="(item, index) in ownList" :key="index" class="listBox">
-          <view v-if="item.electronicType === 4" class="list" data-type="agreementCourier" :data-item="item">
-            <view class="account-header">
-              <view class="account-header-left">
-                <image class="account-type-icon" src="/pagesPackage/static/image/eface/xie.png"></image>
-                <view class="account-type-text">协议快递员</view>
-              </view>
-              <view class="account-header-right"> </view>
-            </view>
-            <view class="account-content-info">
-              <image class="account-icon" :src="item.expressIconUrl"></image>
-              <view class="account-content">
-                <view class="account-company"
-                  >{{ item.expressName }}<text v-if="item.siteName">·{{ item.siteName }}</text></view
-                >
-                <view class="account-detail">
-                  <view class="account-box">
-                    <view class="account-companyId">账号：{{ item.electronicAccount || '无' }}</view>
-                    <view v-if="item.electronicStatusStr" class="cooperation">
-                      <view class="teamwork" :class="[item.electronicStatusStr === '合作中' ? '' : 'forbidden']">
-                        {{ item.electronicStatusStr }}
-                      </view>
-                    </view>
-                  </view>
-                  <view class="account-count">
-                    {{ item.electronicAmountStr }}
-                  </view>
+        <uni-list class="account-list" :border="false">
+          <view v-for="(item, index) in ownList" :key="index" class="listBox">
+            <view v-if="item.electronicType === 4" class="list" data-type="agreementCourier" :data-item="item">
+              <view class="account-header">
+                <view class="account-header-left">
+                  <image class="account-type-icon" src="/pagesPackage/static/image/eface/xie.png"></image>
+                  <view class="account-type-text">协议快递员</view>
                 </view>
+                <view class="account-header-right"> </view>
               </view>
-            </view>
-            <view class="account-bottom">
-              <view class="account-bottom-left"></view>
-              <view class="account-bottom-right">
-                <button class="account-btn" type="default" plain="true" @tap.stop.prevent="toAccountManagement(item)">
-                  共享管理({{ item.shareUserCount }})
-                </button>
-              </view>
-            </view>
-          </view>
-          <view v-else-if="item.electronicType === 1" class="list" data-type="branchAccount" :data-item="item">
-            <view class="account-header">
-              <view class="account-header-left">
-                <image class="account-type-icon" src="/pagesPackage/static/image/eface/pu.png"></image>
-                <view class="account-type-text">普通电子面单</view>
-              </view>
-              <view class="account-header-right">
-                <image
-                  v-if="item.shareFrom === 3"
-                  class="auth-type-icon"
-                  src="https://fscdn.zto.com/fs41/M09/D3/1E/CgRReWPBRFGAZUOKAAANs4uIAcU809.png"
-                >
-                </image>
-              </view>
-            </view>
-            <view class="account-content-info">
-              <image class="account-icon" :src="item.expressIconUrl"></image>
-              <view class="account-content">
-                <view class="account-company"
-                  >{{ item.expressName }}<text v-if="item.siteName">·{{ item.siteName }}</text></view
-                >
-                <view class="account-detail">
-                  <view class="account-box">
-                    <view class="account-companyId">账号：{{ item.electronicAccount || '无' }}</view>
-                    <view v-if="item.electronicStatusStr" class="cooperation">
-                      <view class="teamwork" :class="[item.electronicStatusStr === '启用' ? '' : 'forbidden']">
-                        {{ item.electronicStatusStr }}
-                      </view>
-                    </view>
-                  </view>
-                  <view class="account-count">{{ item.electronicAmountStr }} </view>
-                </view>
-              </view>
-            </view>
-            <view v-if="item.shareFrom !== 3" class="account-bottom">
-              <view class="account-bottom-left"></view>
-              <view class="account-bottom-right">
-                <button class="account-btn" type="default" plain="true" @tap.stop.prevent="deleteAccount(item, false)">
-                  解绑
-                </button>
-                <button
-                  v-if="item.expressCode === 'ZTO' || (item.shareUserCount > 0 && item.expressCode !== 'ZTO')"
-                  class="account-btn"
-                  type="default"
-                  plain="true"
-                  @tap.stop.prevent="toAccountManagement(item)"
-                >
-                  共享管理({{ item.shareUserCount }})
-                </button>
-                <button
-                  v-if="item.expressCode === 'ZTO' && item.electronicStatusStr === '启用'"
-                  class="account-btn"
-                  type="default"
-                  plain="true"
-                  @tap.stop.prevent="toPaySheet(item)"
-                >
-                  充值
-                </button>
-              </view>
-            </view>
-          </view>
-          <view v-else class="list" data-type="branchAccount">
-            <view class="account-header">
-              <view class="account-header-left">
-                <view class="account-header-box">
-                  <image class="account-type-icon" :src="item.platformIconUrl"> </image>
-                  <view class="account-type-text"
-                    >{{ item.platformName }}{{ item.shopName ? '·' + item.shopName : '' }}</view
+              <view class="account-content-info">
+                <image class="account-icon" :src="item.expressIconUrl"></image>
+                <view class="account-content">
+                  <view class="account-company"
+                    >{{ item.expressName }}<text v-if="item.siteName">·{{ item.siteName }}</text></view
                   >
-                </view>
-              </view>
-              <view class="account-header-right">
-                <image
-                  v-if="item.electronicList[0].shareFrom === 3"
-                  class="auth-type-icon"
-                  src="https://fscdn.zto.com/fs41/M09/D3/1E/CgRReWPBRFGAZUOKAAANs4uIAcU809.png"
-                >
-                </image>
-              </view>
-            </view>
-            <view
-              v-for="(item2, index2) in item.electronicList"
-              v-if="item.electronicList && item.electronicList.length > 0"
-              :key="index2"
-              class="account-content-info"
-              :class="[
-                index2 === item.electronicList.length - 1 ? 'borderNone' : '',
-                item2.expressCode === 'ZTO' && item2.electronicStatusStr === '启用' ? 'pb' : ''
-              ]"
-            >
-              <image class="account-icon" :src="item2.expressIconUrl"></image>
-              <view class="account-content">
-                <view class="account-company"
-                  >{{ item2.expressName }}<text v-if="item2.siteName">·{{ item2.siteName }}</text></view
-                >
-                <view class="account-detail">
-                  <view class="account-box">
-                    <view class="account-companyId">账号：{{ item2.electronicAccount || '无' }}</view>
-                    <view v-if="item2.electronicStatusStr" class="cooperation">
-                      <view
-                        v-if="
-                          (item2.electronicType === 2 ||
-                            item2.electronicType === 3 ||
-                            item2.electronicType === 5 ||
-                            item2.electronicType === 6 ||
-                            item2.electronicType === 7) &&
-                            item2.electronicStatusStr !== null
-                        "
-                        class="teamwork"
-                        :class="[item2.electronicStatusStr === '启用' ? '' : 'forbidden']"
-                      >
-                        {{ item2.electronicStatusStr }}
-                      </view>
-                      <view
-                        v-if="
-                          (item2.electronicType === 0 || item2.electronicType === 4) &&
-                            item2.electronicStatusStr !== null
-                        "
-                        class="teamwork"
-                        :class="[item2.electronicStatusStr === '合作中' ? '' : 'forbidden']"
-                      >
-                        {{ item2.electronicStatusStr }}
+                  <view class="account-detail">
+                    <view class="account-box">
+                      <view class="account-companyId">账号：{{ item.electronicAccount || '无' }}</view>
+                      <view v-if="item.electronicStatusStr" class="cooperation">
+                        <view class="teamwork" :class="[item.electronicStatusStr === '合作中' ? '' : 'forbidden']">
+                          {{ item.electronicStatusStr }}
+                        </view>
                       </view>
                     </view>
+                    <view class="account-count">
+                      {{ item.electronicAmountStr }}
+                    </view>
                   </view>
-                  <view class="account-count">{{ item2.electronicAmountStr }} </view>
                 </view>
               </view>
-              <view class="btn-box-right">
-                <button
-                  v-if="item2.expressCode === 'ZTO' && item2.electronicStatusStr === '启用'"
-                  class="account-btn"
-                  type="default"
-                  plain="true"
-                  @tap.stop.prevent="toPaySheet(item2)"
-                >
-                  充值
-                </button>
+              <view class="account-bottom">
+                <view class="account-bottom-left"></view>
+                <view class="account-bottom-right">
+                  <button class="account-btn" type="default" plain="true" @tap.stop.prevent="toAccountManagement(item)">
+                    共享管理({{ item.shareUserCount }})
+                  </button>
+                </view>
               </view>
             </view>
-            <view
-              v-if="
-                item.electronicList &&
-                  item.electronicList.length > 0 &&
-                  item.electronicList.length < shopIdTotal[item.shopId]
-              "
-              class="has-more"
-              @tap="loadMore('shop', item)"
-            >
-              <p class="has-more-text">查看更多</p>
-              <image
-                class="has-more-image"
-                src="https://fscdn.zto.com/fs41/M05/05/F8/CgRRbWTkaLaARRP0AAABvyBbe8Y726.png"
-              ></image>
+            <view v-else-if="item.electronicType === 1" class="list" data-type="branchAccount" :data-item="item">
+              <view class="account-header">
+                <view class="account-header-left">
+                  <image class="account-type-icon" src="/pagesPackage/static/image/eface/pu.png"></image>
+                  <view class="account-type-text">普通电子面单</view>
+                </view>
+                <view class="account-header-right">
+                  <image
+                    v-if="item.shareFrom === 3"
+                    class="auth-type-icon"
+                    src="https://fscdn.zto.com/fs41/M09/D3/1E/CgRReWPBRFGAZUOKAAANs4uIAcU809.png"
+                  >
+                  </image>
+                </view>
+              </view>
+              <view class="account-content-info">
+                <image class="account-icon" :src="item.expressIconUrl"></image>
+                <view class="account-content">
+                  <view class="account-company"
+                    >{{ item.expressName }}<text v-if="item.siteName">·{{ item.siteName }}</text></view
+                  >
+                  <view class="account-detail">
+                    <view class="account-box">
+                      <view class="account-companyId">账号：{{ item.electronicAccount || '无' }}</view>
+                      <view v-if="item.electronicStatusStr" class="cooperation">
+                        <view class="teamwork" :class="[item.electronicStatusStr === '启用' ? '' : 'forbidden']">
+                          {{ item.electronicStatusStr }}
+                        </view>
+                      </view>
+                    </view>
+                    <view class="account-count">{{ item.electronicAmountStr }} </view>
+                  </view>
+                </view>
+              </view>
+              <view v-if="item.shareFrom !== 3" class="account-bottom">
+                <view class="account-bottom-left"></view>
+                <view class="account-bottom-right">
+                  <button
+                    class="account-btn"
+                    type="default"
+                    plain="true"
+                    @tap.stop.prevent="deleteAccount(item, false)"
+                  >
+                    解绑
+                  </button>
+                  <button
+                    v-if="item.expressCode === 'ZTO' || (item.shareUserCount > 0 && item.expressCode !== 'ZTO')"
+                    class="account-btn"
+                    type="default"
+                    plain="true"
+                    @tap.stop.prevent="toAccountManagement(item)"
+                  >
+                    共享管理({{ item.shareUserCount }})
+                  </button>
+                  <button
+                    v-if="item.expressCode === 'ZTO' && item.electronicStatusStr === '启用'"
+                    class="account-btn"
+                    type="default"
+                    plain="true"
+                    @tap.stop.prevent="toPaySheet(item)"
+                  >
+                    充值
+                  </button>
+                </view>
+              </view>
+            </view>
+            <view v-else class="list" data-type="branchAccount">
+              <view class="account-header">
+                <view class="account-header-left">
+                  <view class="account-header-box">
+                    <image class="account-type-icon" :src="item.platformIconUrl"> </image>
+                    <view class="account-type-text"
+                      >{{ item.platformName }}{{ item.shopName ? '·' + item.shopName : '' }}</view
+                    >
+                  </view>
+                </view>
+                <view class="account-header-right">
+                  <image
+                    v-if="item.electronicList[0].shareFrom === 3"
+                    class="auth-type-icon"
+                    src="https://fscdn.zto.com/fs41/M09/D3/1E/CgRReWPBRFGAZUOKAAANs4uIAcU809.png"
+                  >
+                  </image>
+                </view>
+              </view>
+              <view
+                v-for="(item2, index2) in item.electronicList"
+                v-if="item.electronicList && item.electronicList.length > 0"
+                :key="index2"
+                class="account-content-info"
+                :class="[
+                  index2 === item.electronicList.length - 1 ? 'borderNone' : '',
+                  item2.expressCode === 'ZTO' && item2.electronicStatusStr === '启用' ? 'pb' : ''
+                ]"
+              >
+                <image class="account-icon" :src="item2.expressIconUrl"></image>
+                <view class="account-content">
+                  <view class="account-company"
+                    >{{ item2.expressName }}<text v-if="item2.siteName">·{{ item2.siteName }}</text></view
+                  >
+                  <view class="account-detail">
+                    <view class="account-box">
+                      <view class="account-companyId">账号：{{ item2.electronicAccount || '无' }}</view>
+                      <view v-if="item2.electronicStatusStr" class="cooperation">
+                        <view
+                          v-if="
+                            (item2.electronicType === 2 ||
+                              item2.electronicType === 3 ||
+                              item2.electronicType === 5 ||
+                              item2.electronicType === 6 ||
+                              item2.electronicType === 7) &&
+                              item2.electronicStatusStr !== null
+                          "
+                          class="teamwork"
+                          :class="[item2.electronicStatusStr === '启用' ? '' : 'forbidden']"
+                        >
+                          {{ item2.electronicStatusStr }}
+                        </view>
+                        <view
+                          v-if="
+                            (item2.electronicType === 0 || item2.electronicType === 4) &&
+                              item2.electronicStatusStr !== null
+                          "
+                          class="teamwork"
+                          :class="[item2.electronicStatusStr === '合作中' ? '' : 'forbidden']"
+                        >
+                          {{ item2.electronicStatusStr }}
+                        </view>
+                      </view>
+                    </view>
+                    <view class="account-count">{{ item2.electronicAmountStr }} </view>
+                  </view>
+                </view>
+                <view class="btn-box-right">
+                  <button
+                    v-if="item2.expressCode === 'ZTO' && item2.electronicStatusStr === '启用'"
+                    class="account-btn"
+                    type="default"
+                    plain="true"
+                    @tap.stop.prevent="toPaySheet(item2)"
+                  >
+                    充值
+                  </button>
+                </view>
+              </view>
+              <view
+                v-if="
+                  item.electronicList &&
+                    item.electronicList.length > 0 &&
+                    item.electronicList.length < shopIdTotal[item.shopId]
+                "
+                class="has-more"
+                @tap="loadMore('shop', item)"
+              >
+                <p class="has-more-text">查看更多</p>
+                <image
+                  class="has-more-image"
+                  src="https://fscdn.zto.com/fs41/M05/05/F8/CgRRbWTkaLaARRP0AAABvyBbe8Y726.png"
+                ></image>
+              </view>
             </view>
           </view>
-        </view>
+        </uni-list>
         <view v-if="isShowAccountMore" class="has-more" @tap="loadMore('own', '')">
           <p class="has-more-text">查看更多</p>
           <image
@@ -556,43 +563,18 @@ export default {
         pageSize: 10
       })
       uni.hideLoading()
-      // queryElectronicPageFirstApi({
-      //   channel: 'miniApp'
-      // }).then(data => {
-      //   uni.hideLoading()
-      //   console.log(data)
-      //   if (data.status) {
-      //     this.$nextTick(() => {
-      //       this.isFirstShareList = data.result?.otherUserShareList?.list || []
-      //       if (this.isFirstShareList.length > 2) {
-      //         this.otherUserShareList = this.isFirstShareList.slice(0, 2)
-      //       } else {
-      //         this.otherUserShareList = data.result?.otherUserShareList?.list || []
-      //       }
-      //       // this.otherUserShareList.offLines = data.result?.otherUserShareList?.offline || []
-      //       this.shareAccountCount = data.result?.otherUserShareList?.total || 0
-      //       const ownList = data.result?.ownList?.own || []
-      //       const newList = []
-      //       ownList.forEach(item => {
-      //         const object = item.offLine || item.online
-      //         newList.push(object)
-      //         if (item.online) {
-      //           this.shopIdTotal[item.shopId] = item.total
-      //         }
-      //       })
-      //       this.ownList = newList
-      //       this.myAccount = data.result?.ownList?.total || 0
-      //       this.myAccountPage = data.result?.ownList?.totalPage || 0
-      //     })
-      //   }
-      // })
     },
     getShareOrOnlineList(params, item) {
       pageElectronicMiniAndAppApi(params).then(res => {
         if (res.status) {
           if (res.list.length === 0) return
           if (item) {
-            const list = [...item.electronicList, ...res.list]
+            let list = []
+            if (params.current === 1) {
+              list = [...res.list]
+            } else {
+              list = [...item.electronicList, ...res.list]
+            }
             this.$nextTick(() => {
               this.pageIndex[item.shopId]++
               this.$set(item, 'electronicList', list)
@@ -648,6 +630,7 @@ export default {
               this.myAccount = res.result?.total || 0
               this.myAccountPage = res.result?.totalPage || 0
             }
+            console.log('this.ownList.length', this.ownList.length)
           })
         } else {
           uni.showToast({
@@ -670,8 +653,8 @@ export default {
           console.log(' this.pageIndex=======', this.pageIndex)
           console.log('item.shopId=======', item.shopId)
           params.shopId = item.shopId
-          if (!this.pageIndex[item.shopId]) {
-            this.pageIndex[item.shopId] = 1
+          if (this.pageIndex[item.shopId] === null || this.pageIndex[item.shopId] === undefined) {
+            this.pageIndex[item.shopId] = 0
           }
           params.current = this.pageIndex[item.shopId] + 1
         } else {
@@ -1252,7 +1235,6 @@ export default {
   height: 44rpx;
   z-index: 1;
 }
-
 .agreement-courier-list .title,
 .branch-account-list .title {
   color: #333333;
