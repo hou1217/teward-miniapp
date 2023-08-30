@@ -150,12 +150,18 @@
         <view class="grayBackground">
           <view class="invatationBox">
             <button class="shareBtn" @tap="sharePoster">
-              <image src="/static/images/poster.png" class="poster"></image>
+              <image
+                src="https://fscdn.zto.com/fs41/M04/81/18/CgRReWTsC4WAE-eRAAAGP-eaq7c231.png"
+                class="poster"
+              ></image>
               <view class="invitationTotolText">分享海报邀请</view>
             </button>
 
             <button open-type="share" class="shareBtn">
-              <image src="/static/images/invatationLink.png" class="poster"></image>
+              <image
+                src="https://fscdn.zto.com/fs41/M04/12/5E/CgRRbWTr_YeAYZ1UAAAFyWlShbY163.png"
+                class="poster"
+              ></image>
               <view class="invitationTotolText">分享链接邀请</view>
             </button>
           </view>
@@ -169,10 +175,10 @@
 
 <script>
 import iIcon from '@/components/icon/index'
-import iAddressCard from '../../components/addressCard/index'
+import iAddressCard from '../components/addressCard/index'
 import vanPopup from '@/components/popup/index'
-import canvasdrawer from '../../components/canvasdrawer/canvasdrawer'
-import singlePicker from '../../components/single-picker/index'
+import canvasdrawer from '../components/canvasdrawer/canvasdrawer'
+import singlePicker from '../components/single-picker/index'
 // pages/invitationPlaceOrder/index.js
 import {
   getDefaultSendAddress,

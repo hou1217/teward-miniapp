@@ -49,7 +49,11 @@
                   @input="listenInputValue"
                 />
               </view>
-              <image src="/static/pages/images/look.png" class="wxAddress" @tap="getWxAddress"></image>
+              <image
+                src="https://fscdn.zto.com/fs41/M01/83/45/CgRReWTtRieAM73JAAAHyGR7T5U600.png"
+                class="wxAddress"
+                @tap="getWxAddress"
+              ></image>
             </view>
           </view>
           <!-- 省市区 -->
@@ -139,7 +143,7 @@
         ></searchTime>
 
         <view v-if="receiveInfoList.length === 0" class="noReceiveList">
-          <image src="/static/images/noprice.png"></image>
+          <image src="https://fscdn.zto.com/fs41/M01/81/15/CgRReWTsCk2ARnvwAAASyfzvteE064.png"></image>
           <view>还没有修改记录</view>
         </view>
 
@@ -234,7 +238,9 @@ import iIcon from '@/components/icon/index'
 import fixReceiveBtn from '../components/fixReceiveBtn/fixReceiveBtn'
 import { parseAddress, addInterceptors, checkBillCode, queryUpdateAddressRecord } from '@/utils/service'
 import { isBlank, isMobileOrTel, isMobile, formatDate } from '@/utils/util'
+
 const utils = require('@/utils/util')
+
 export default {
   components: {
     searchTime,

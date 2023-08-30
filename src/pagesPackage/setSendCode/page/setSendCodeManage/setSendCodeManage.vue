@@ -57,7 +57,7 @@
 <script>
 import iPopup from '@/components/popup/index'
 import iIcon from '@/components/icon/index'
-import iAddressCard from '@/components/addressCard/index'
+import iAddressCard from '../../../components/addressCard/index'
 
 export default {
   components: {
