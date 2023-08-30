@@ -55,8 +55,11 @@
               </view>
             </view>
             <view class="account-bottom">
-              <view class="account-bottom-left"
-                >共享自“{{ item.shareFromUserName ? item.shareFromUserName : '微信用户' }}”的电子面单</view
+              <view v-if="item.shareFromUserName" class="account-bottom-left"
+                >共享自“{{ item.shareFromUserName }}”的电子面单</view
+              >
+              <view v-else class="account-bottom-left"
+              >共享自他人的电子面单</view
               >
               <view class="account-bottom-right"></view>
             </view>
@@ -96,8 +99,11 @@
               </view>
             </view>
             <view class="account-bottom">
-              <view class="account-bottom-left"
-                >共享自“{{ item.shareFromUserName ? item.shareFromUserName : '微信用户' }}”的电子面单</view
+              <view v-if="item.shareFromUserName" class="account-bottom-left"
+              >共享自“{{ item.shareFromUserName }}”的电子面单</view
+              >
+              <view v-else class="account-bottom-left"
+              >共享自他人的电子面单</view
               >
             </view>
           </view>
