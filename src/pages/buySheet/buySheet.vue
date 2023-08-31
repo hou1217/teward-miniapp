@@ -323,7 +323,8 @@ export default {
           active: true
         }
       ],
-      options: {}
+      options: {},
+      rechargeScene: '' // 二维码或短链进来充值
     }
   },
   computed: {
@@ -363,6 +364,7 @@ export default {
     this.options = options
     if (options?.customer) {
       app.globalData.zcatTrack('扫码-面单充值页', this.platfrom, options.customer)
+      this.rechargeScene = options?.rechargeScene || ''
     }
   },
   async onShow() {
@@ -386,6 +388,7 @@ export default {
   onUnload() {
     this.clearPageData()
     this.orderNo = undefined
+    this.rechargeScene = ''
   },
   onShareAppMessage() {},
   methods: {
@@ -606,6 +609,7 @@ export default {
     },
     // 跳转选择合作网点页面
     toQuerySite: debounce(function() {
+      this.rechargeScene = ''
       const eleNo = this.sheetCheckedAccount.eleNo || ''
       uni.navigateTo({
         url: `/pages/buySheet/querySite/querySite?eleNo=${eleNo}`
@@ -613,6 +617,7 @@ export default {
     }, 300),
     // 跳转选择电子面单页面
     toQuerySheet: debounce(function() {
+      this.rechargeScene = ''
       const siteCode = this.siteCheckedAccount.siteCode || ''
       uni.navigateTo({
         url: `/pages/buySheet/querySheet/querySheet?siteCode=${siteCode}`
@@ -895,7 +900,8 @@ export default {
         siteCode: sheetChecked.siteCode, // 网点code
         electronicAccount: sheetChecked.eleNo, // 面单账号
         price: this.sheetAmount.price, // 单价
-        qunantity: this.sheetAmount.qunantity // 充值数量
+        qunantity: this.sheetAmount.qunantity, // 充值数量
+        rechargeScene: this.rechargeScene
       }
       const orderRes = await createRechargeAppOrder(params)
       if (orderRes.status && orderRes.result) {
@@ -939,7 +945,8 @@ export default {
         siteCode: sheetChecked.siteCode, // 网点code
         electronicAccount: sheetChecked.eleNo, // 面单账号
         price: this.sheetAmount.price, // 单价
-        qunantity: this.sheetAmount.qunantity // 充值数量
+        qunantity: this.sheetAmount.qunantity, // 充值数量
+        rechargeScene: this.rechargeScene
       }
       const orderRes = await createRechargeAppOrder(params)
       if (orderRes.status && orderRes.result) {
@@ -970,7 +977,8 @@ export default {
         siteCode: sheetChecked.siteCode, // 网点code
         electronicAccount: sheetChecked.eleNo, // 面单账号
         price: this.sheetAmount.price, // 单价
-        qunantity: this.sheetAmount.qunantity // 充值数量
+        qunantity: this.sheetAmount.qunantity, // 充值数量
+        rechargeScene: this.rechargeScene
       }
       const orderRes = await createRechargeAppOrder(params)
       if (orderRes.status && orderRes.result) {
@@ -1061,7 +1069,8 @@ export default {
         siteCode: sheetChecked.siteCode, // 网点code
         electronicAccount: sheetChecked.eleNo, // 面单账号
         price: this.sheetAmount.price.toString(), // 单价
-        qunantity: this.sheetAmount.qunantity // 充值数量
+        qunantity: this.sheetAmount.qunantity, // 充值数量
+        rechargeScene: this.rechargeScene
       }
       const orderRes = await createRechargeAppOrder(params)
       if (orderRes.status && orderRes.result) {
