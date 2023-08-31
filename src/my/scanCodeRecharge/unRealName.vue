@@ -30,7 +30,8 @@ export default {
       mobile: '',
       siteManagerMobile: '',
       shopName: '',
-      customerName: ''
+      customerName: '',
+      rechargeScene: ''
     }
   },
   onLoad(options = {}) {
@@ -42,6 +43,7 @@ export default {
     this.siteManagerMobile = options.siteManagerMobile || ''
     this.shopName = options.shopName || ''
     this.customerName = options.customerName || ''
+    this.rechargeScene = options.rechargeScene || ''
   },
   onUnload() {
     this.isHasUnBound = true
