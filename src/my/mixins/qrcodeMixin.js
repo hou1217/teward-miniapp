@@ -14,7 +14,8 @@ export const qrcodeMixin = {
     async getPrice() {
       const params = {
         electronicAccount: this.sheetCode,
-        siteCode: this.siteCode
+        siteCode: this.siteCode,
+        rechargeScene: this.rechargeScene
       }
       try {
         const { status, result, message, statusCode } = await getPayPriceApi(params)
@@ -30,21 +31,23 @@ export const qrcodeMixin = {
           // 存储价格信息
           this.SET_PAY_PRICE_SITE(priceObj)
           app.globalData.zcatTrack('面单充值分享二维码-扫码', '商家码直接进入充值')
-          uni.redirectTo({ url: '/pages/buySheet/buySheet?from=scanCode&customer=1' })
+          uni.redirectTo({
+            url: `/pages/buySheet/buySheet?from=scanCode&customer=1&rechargeScene=${this.rechargeScene}`
+          })
         } else if (statusCode === 116) {
           console.log('未认证')
           uni.redirectTo({
-            url: `/my/scanCodeRecharge/bind?siteCode=${this.siteCode}&siteName=${this.siteName}&sheetCode=${this.sheetCode}&mobile=${this.mobile}&shopName=${this.shopName}&siteManagerMobile=${this.siteManagerMobile}&customerName=${this.customerName}`
+            url: `/my/scanCodeRecharge/bind?siteCode=${this.siteCode}&siteName=${this.siteName}&sheetCode=${this.sheetCode}&mobile=${this.mobile}&shopName=${this.shopName}&siteManagerMobile=${this.siteManagerMobile}&customerName=${this.customerName}&rechargeScene=${this.rechargeScene}`
           })
         } else if ([110, 111, 112, 114].includes(statusCode)) {
           console.log('未配置报价')
           uni.redirectTo({
-            url: `/my/scanCodeRecharge/unRechargeable?siteCode=${this.siteCode}&siteName=${this.siteName}&sheetCode=${this.sheetCode}&mobile=${this.mobile}&shopName=${this.shopName}&siteManagerMobile=${this.siteManagerMobile}&customerName=${this.customerName}`
+            url: `/my/scanCodeRecharge/unRechargeable?siteCode=${this.siteCode}&siteName=${this.siteName}&sheetCode=${this.sheetCode}&mobile=${this.mobile}&shopName=${this.shopName}&siteManagerMobile=${this.siteManagerMobile}&customerName=${this.customerName}&rechargeScene=${this.rechargeScene}`
           })
         } else if (statusCode === 113) {
           console.log('未实名')
           uni.redirectTo({
-            url: `/my/scanCodeRecharge/unRealName?siteCode=${this.siteCode}&siteName=${this.siteName}&sheetCode=${this.sheetCode}&mobile=${this.mobile}&shopName=${this.shopName}&siteManagerMobile=${this.siteManagerMobile}&customerName=${this.customerName}`
+            url: `/my/scanCodeRecharge/unRealName?siteCode=${this.siteCode}&siteName=${this.siteName}&sheetCode=${this.sheetCode}&mobile=${this.mobile}&shopName=${this.shopName}&siteManagerMobile=${this.siteManagerMobile}&customerName=${this.customerName}&rechargeScene=${this.rechargeScene}`
           })
         } else if (statusCode === 115) {
           console.log('不存在该电子面单')

@@ -4,9 +4,10 @@ import { handleUserLogin } from '@/utils/userLogin'
 const { zcat } = require('./zcat.uni.min.js')
 
 const CONTENT_TYPE = 'application/x-www-form-urlencoded; charset=UTF-8'
+import { handleUserLogin } from '@/utils/userLogin'
 
 export const ENV = 'test'
-const TAG = uni.getStorageSync('TAGValue') || 'kdgjv31610fat'
+const TAG = uni.getStorageSync('TAGValue') || 'kdgjv31611fat'
 
 export const baseUrl = {
   dev: 'https://kdgjxcx.gw-dev.ztosys.com',
@@ -168,7 +169,12 @@ function invokeAsync(url, params) {
           uni.hideLoading()
 
           const loginRes = await handleUserLogin()
-          if(loginRes) resolve(res.data)
+          if(loginRes){
+            utils.reportEvent('login_relogin', {
+              code: res.data.statusCode
+            })
+          }
+          resolve(res.data)
         } else {
           resolve(res.data)
         }
@@ -179,7 +185,12 @@ function invokeAsync(url, params) {
           console.log('------------------invokeAsync1:', err)
           uni.hideLoading()
           const loginRes = await handleUserLogin()
-          if(loginRes) resolve(err.data)
+          if(loginRes){
+            utils.reportEvent('login_relogin', {
+              code: err.data.statusCode
+            })
+          }
+          resolve(err.data)
         }
         // #endif
         reject(err)
