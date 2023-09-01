@@ -115,7 +115,7 @@
             class="has-more-image"
             src="https://fscdn.zto.com/fs41/M05/05/F8/CgRRbWTkaLaARRP0AAABvyBbe8Y726.png"
           ></image>
-          <uni-icons v-if="isLoad.share" type="loop" size="20" color="#999da3"></uni-icons>
+          <uni-icons v-if="isLoad.share" type="loop" size="16" color="#999da3"></uni-icons>
           <p v-if="isLoad.share" class="has-more-text">正在加载中...</p>
         </view>
         <!--        <view v-for="(item, index) in otherUserShareList.protocols" :key="index" class="listBox">-->
@@ -329,7 +329,7 @@
                   class="has-more-image"
                   src="https://fscdn.zto.com/fs41/M05/05/F8/CgRRbWTkaLaARRP0AAABvyBbe8Y726.png"
                 ></image>
-                <uni-icons v-if="isLoad.shop" type="loop" size="20" color="#999da3"></uni-icons>
+                <uni-icons v-if="isLoad.shop" type="loop" size="16" color="#999da3"></uni-icons>
                 <p v-if="isLoad.shop" class="has-more-text">正在加载中...</p>
               </view>
             </view>
@@ -342,7 +342,7 @@
             class="has-more-image"
             src="https://fscdn.zto.com/fs41/M05/05/F8/CgRRbWTkaLaARRP0AAABvyBbe8Y726.png"
           ></image>
-          <uni-icons v-if="isLoad.own" type="loop" size="20" color="#999da3"></uni-icons>
+          <uni-icons v-if="isLoad.own" type="loop" size="16" color="#999da3"></uni-icons>
           <p v-if="isLoad.own" class="has-more-text">正在加载中...</p>
         </view>
       </view>
@@ -441,12 +441,10 @@ import {
   queryElectronicPageFirstApi,
   pageElectronicMiniAndAppApi
 } from '@/utils/efaceApi.js'
-import UniIcons from '@/uni_modules/uni-icons/components/uni-icons/uni-icons.vue'
 
 const app = getApp()
 export default {
   components: {
-    UniIcons,
     vanPopup,
     hintDialog
   },
