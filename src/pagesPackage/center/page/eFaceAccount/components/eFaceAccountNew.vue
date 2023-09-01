@@ -109,11 +109,14 @@
           </view>
         </view>
         <view v-if="isShowShareMore" class="has-more" @tap="loadMore('share', '')">
-          <p class="has-more-text">查看更多</p>
+          <p v-if="!isLoad.share" class="has-more-text">查看更多</p>
           <image
+            v-if="!isLoad.share"
             class="has-more-image"
             src="https://fscdn.zto.com/fs41/M05/05/F8/CgRRbWTkaLaARRP0AAABvyBbe8Y726.png"
           ></image>
+          <uni-icons v-if="isLoad.share" type="loop" size="20" color="#999da3"></uni-icons>
+          <p v-if="isLoad.share" class="has-more-text">正在加载中...</p>
         </view>
         <!--        <view v-for="(item, index) in otherUserShareList.protocols" :key="index" class="listBox">-->
         <!--          -->
@@ -320,21 +323,27 @@
                 class="has-more"
                 @tap="loadMore('shop', item)"
               >
-                <p class="has-more-text">查看更多</p>
+                <p v-if="!isLoad.shop" class="has-more-text">查看更多</p>
                 <image
+                  v-if="!isLoad.shop"
                   class="has-more-image"
                   src="https://fscdn.zto.com/fs41/M05/05/F8/CgRRbWTkaLaARRP0AAABvyBbe8Y726.png"
                 ></image>
+                <uni-icons v-if="isLoad.shop" type="loop" size="20" color="#999da3"></uni-icons>
+                <p v-if="isLoad.shop" class="has-more-text">正在加载中...</p>
               </view>
             </view>
           </view>
         </uni-list>
         <view v-if="isShowAccountMore" class="has-more" @tap="loadMore('own', '')">
-          <p class="has-more-text">查看更多</p>
+          <p v-if="!isLoad.own" class="has-more-text">查看更多</p>
           <image
+            v-if="!isLoad.own"
             class="has-more-image"
             src="https://fscdn.zto.com/fs41/M05/05/F8/CgRRbWTkaLaARRP0AAABvyBbe8Y726.png"
           ></image>
+          <uni-icons v-if="isLoad.own" type="loop" size="20" color="#999da3"></uni-icons>
+          <p v-if="isLoad.own" class="has-more-text">正在加载中...</p>
         </view>
       </view>
     </view>
@@ -432,10 +441,12 @@ import {
   queryElectronicPageFirstApi,
   pageElectronicMiniAndAppApi
 } from '@/utils/efaceApi.js'
+import UniIcons from '@/uni_modules/uni-icons/components/uni-icons/uni-icons.vue'
 
 const app = getApp()
 export default {
   components: {
+    UniIcons,
     vanPopup,
     hintDialog
   },
@@ -452,6 +463,11 @@ export default {
   },
   data() {
     return {
+      isLoad: {
+        share: false,
+        own: false,
+        shop: false
+      },
       isFirstClick: true,
       isFirstShareList: [],
       expressNameList: {
@@ -612,6 +628,13 @@ export default {
             mask: true
           })
         }
+      }).finally(() => {
+        if (item) {
+          this.isLoad.shop = false
+        } else {
+          this.isLoad.share = false
+        }
+
       })
     },
     getOwnList(params) {
@@ -645,6 +668,8 @@ export default {
             mask: true
           })
         }
+      }).finally(() => {
+        this.isLoad.own = false
       })
     },
     loadMore(type, item) {
@@ -652,12 +677,16 @@ export default {
       const params = {}
       params.pageSize = 10
       if (type === 'own') {
+        if (this.isLoad.own) return
+        this.isLoad.own = true
         params.current = this.pageIndex.own + 1
         this.getOwnList(params)
       } else {
         if (item) {
           console.log(' this.pageIndex=======', this.pageIndex)
           console.log('item.shopId=======', item.shopId)
+          if (this.isLoad.shop) return
+          this.isLoad.shop = true
           params.shopId = item.shopId
           if (this.pageIndex[item.shopId] === null || this.pageIndex[item.shopId] === undefined) {
             this.pageIndex[item.shopId] = 0
@@ -669,6 +698,8 @@ export default {
             this.isFirstClick = false
             return
           }
+          if (this.isLoad.share) return
+          this.isLoad.share = true
           params.current = this.pageIndex.share + 1
         }
         this.getShareOrOnlineList(params, item)
