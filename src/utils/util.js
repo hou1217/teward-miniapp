@@ -221,7 +221,7 @@ const isMobileOrTelS = str => {
   if (isMobile(str) || isTelS(str)) {
     res = true
   }
-  if(isVirtualTelS(str)){
+  if (isVirtualTelS(str)) {
     res = true
   }
   return res
