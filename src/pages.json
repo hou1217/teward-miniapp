@@ -524,15 +524,6 @@
           }
         },
         {
-          "path": "fixReceive/index",
-          "style": {
-            "navigationBarBackgroundColor": "#fff",
-            "navigationBarTextStyle": "black",
-            "navigationBarTitleText": "改收件信息",
-            "enablePullDownRefresh": true
-          }
-        },
-        {
           "path": "applyAgreement/doc/doc",
           "style": {
             "navigationBarTitleText": "《中通电子面单服务协议》",
@@ -1116,14 +1107,6 @@
           "path": "guide/bill-management/index",
           "style": {
             "navigationBarTitleText": "账单管理",
-            "backgroundColor": "#fff",
-            "enablePullDownRefresh": false
-          }
-        },
-        {
-          "path": "guide/change-info/index",
-          "style": {
-            "navigationBarTitleText": "改收件信息",
             "backgroundColor": "#fff",
             "enablePullDownRefresh": false
           }

@@ -132,10 +132,6 @@ export const menuList = [
     name: '首页/账单管理'
   },
   {
-    url: 'my/guide/change-info/index',
-    name: '首页/改收件信息'
-  },
-  {
     url: 'my/guide/express-return/index',
     name: '首页/快递退回'
   },
@@ -226,10 +222,6 @@ export const menuList = [
   {
     url: 'pagesPackage/orderToBus/orderToBus',
     name: '我的/扫寄件码/下单给他'
-  },
-  {
-    url: 'pagesPackage/fixReceive/index',
-    name: '首页/改收件信息'
   },
   {
     url: 'pagesPackage/applyAgreement/doc/doc',

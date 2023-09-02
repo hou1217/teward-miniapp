@@ -209,10 +209,19 @@ const isTelS = str => {
   return reg.exec(str)
 }
 
+const isVirtualTelS = str => {
+  const tmp = /^[1][3-9]\d{9}-?\d{4}$/
+  const reg = new RegExp(tmp, 'g')
+  return reg.exec(str)
+}
+
 // 固话 || 手机 正则
 const isMobileOrTelS = str => {
   let res = false
   if (isMobile(str) || isTelS(str)) {
+    res = true
+  }
+  if(isVirtualTelS(str)){
     res = true
   }
   return res
@@ -667,6 +676,7 @@ module.exports = {
   isBlank,
   isNotBlank,
   isMobile,
+  isVirtualTelS,
   isTelS,
   isMobileOrTel,
   isDecimal2,
