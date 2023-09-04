@@ -1,31 +1,16 @@
 <template>
   <view class="orderList">
-    <scroll-view class="scroll-view"
-                 :scroll-y="true">
-      <view class="info-box"
-            v-for="(item, index) in list"
-            :key="index">
-        <view class="info"
-              :data-index="index">
-          <view class="title"
-                v-if="isAllowSelect"
-                :data-index="index"
-                @tap.stop.prevent="selectFunc">
-            <icon class="icon"
-                  type="circle"
-                  size="15"
-                  v-if="!checkedList[index]"></icon>
-            <icon class="icon"
-                  type="success"
-                  size="15"
-                  color="#0f92f4"
-                  v-else></icon>
-            <text class="header-left">下单时间：{{ item.orderDate}}</text>
+    <scroll-view class="scroll-view" :scroll-y="true">
+      <view v-for="(item, index) in list" :key="index" class="info-box">
+        <view class="info" :data-index="index">
+          <view v-if="isAllowSelect" class="title" :data-index="index" @tap.stop.prevent="selectFunc">
+            <icon v-if="!checkedList[index]" class="icon" type="circle" size="15"></icon>
+            <icon v-else class="icon" type="success" size="15" color="#0f92f4"></icon>
+            <text class="header-left">下单时间：{{ item.orderDate }}</text>
             <!-- 					<text class="header-right">{{ item.sendMan ? '寄：' + item.sendMan : '' }}</text> -->
           </view>
-          <view class="title"
-                v-else>
-            <text class="header-left">下单时间：{{ item.orderDate}}</text>
+          <view v-else class="title">
+            <text class="header-left">下单时间：{{ item.orderDate }}</text>
             <!-- 					<text class="header-right">{{ item.sendMan ? '寄：' + item.sendMan : '' }}</text> -->
           </view>
           <view class="x-line"></view>
@@ -62,78 +47,85 @@
 								</view> -->
             <!-- 					<view class="logo">收</view> -->
             <view class="rec-info">
-              <view class="bill-info"
-                    :data-index="index"
-                    @tap.stop.prevent="orderCopy">
-                <image class="ztoLogo"
-                       :src="getExpressImage(item.expressNo)"></image>
+              <view class="bill-info" :data-index="index" @tap.stop.prevent="orderCopy">
+                <image class="ztoLogo" :src="getExpressImage(item.expressNo)"></image>
                 <view class="bill-code">运单号：{{ item.billCode ? item.billCode : '' }}</view>
                 <view class="copy-img"></view>
               </view>
               <view class="status-box">
-                {{item.status === 1 ? '待揽收' : item.status === 2 ? '运输中' :item.status === 1 ? '已签收' : ''}}
+                {{ item.status === 1 ? '待揽收' : item.status === 2 ? '运输中' : item.status === 1 ? '已签收' : '' }}
               </view>
-
             </view>
           </view>
-          <view class="shopName">店铺名称：{{item.shopName}}</view>
-          <view class="plateFrom">订单来源：{{item.ordersource === 1 ? '线上订单' : '线下订单'}}</view>
+          <view class="shopName">店铺名称：{{ item.shopName }}</view>
+          <view class="plateFrom">订单来源：{{ item.ordersource === 1 ? '线上订单' : '线下订单' }}</view>
           <view class="x-line"></view>
           <view class="orderState">
             <view class="operationBtn">
-              <view class="share-btn"
-                    @tap="onDetail(item)">查看订单</view>
+              <view class="share-btn" @tap="onDetail(item)">查看订单</view>
               <!-- 						<button class="share-btn" open-type="share" :data-item="item">分享</button> -->
-              <view class="share-btn"
-                    @tap="onTrack(item)">查看物流</view>
+              <view class="share-btn" @tap="onTrack(item)">查看物流</view>
             </view>
           </view>
         </view>
       </view>
     </scroll-view>
 
-    <view class="bottom"
-          v-if="isAllowSelect">
+    <view v-if="isAllowSelect" class="bottom">
       <view class="bottom_left">
         <view class="bottom_icon">
-          <icon class="icon"
-                type="circle"
-                size="15"
-                v-if="!isSelectedAll"
-                @tap="onAllselect"></icon>
-          <icon class="icon"
-                type="success"
-                size="15"
-                color="#0f92f4"
-                v-else
-                @tap="onAllselect"></icon>
-          <view class="noAll"
-                v-if="!isSelectedAll"
-                @tap="onAllselect">全选 合计：{{ cntSelected }}条</view>
-          <view class="isAll"
-                v-else
-                @tap="onAllselect">全选 合计：{{ cntSelected }}条</view>
+          <icon v-if="!isSelectedAll" class="icon" type="circle" size="15" @tap="onAllselect"></icon>
+          <icon v-else class="icon" type="success" size="15" color="#0f92f4" @tap="onAllselect"></icon>
+          <view v-if="!isSelectedAll" class="noAll" @tap="onAllselect">全选 合计：{{ cntSelected }}条</view>
+          <view v-else class="isAll" @tap="onAllselect">全选 合计：{{ cntSelected }}条</view>
         </view>
       </view>
-      <button class="btn240"
-              type="default"
-              v-if="!cntSelected">{{ bottonValue }}</button>
-      <button class="btn240"
-              type="primary"
-              v-else
-              @tap="onDeliver">{{ bottonValue }}</button>
+      <button v-if="!cntSelected" class="btn240" type="default">{{ bottonValue }}</button>
+      <button v-else class="btn240" type="primary" @tap="onDeliver">{{ bottonValue }}</button>
     </view>
     <block v-if="list.length >= 0">
-      <view class="loadOver"
-            v-if="!loadOver">上拉加载更多...</view>
-      <view class="loadOver"
-            v-if="loadOver">数据已加载完全</view>
+      <view v-if="!loadOver" class="loadOver">上拉加载更多...</view>
+      <view v-if="loadOver" class="loadOver">数据已加载完全</view>
     </block>
   </view>
 </template>
 
 <script>
 export default {
+  props: {
+    list: {
+      type: Array,
+      default: () => []
+    },
+    goods: {
+      type: Array,
+      default: () => []
+    },
+    loadOver: {
+      type: Boolean,
+      default: false
+    },
+    isShowDetail: {
+      type: Boolean,
+      default: true
+    },
+    isShowTrack: {
+      type: Boolean,
+      default: false
+    },
+    isAllowSelect: {
+      type: Boolean,
+      default: false
+    },
+    isSelectAllPriority: {
+      type: Boolean,
+      default: true
+    },
+    bottonValue: {
+      type: String,
+      default: '按钮'
+    }
+  },
   data() {
     return {
       orderFromOptions: [
@@ -211,105 +203,68 @@ export default {
         BEST: '/static/images/com/icon_bsht@2x.png',
         EMS: '/static/images/com/icon_ems@2x.png',
         YT: '/static/images/com/icon_yt@2x.png',
-        JD:'https://fscdn.zto.com/fs21/M00/FF/5C/CgRRhWO-bPqAM8lIAAA4iD78zQM133.png',
-        JT:'https://fscdn.zto.com/fs21/M02/FF/5C/CgRRhWO-bPKAZ6F7AAAXIqFXmCI936.png',
-        TT:'https://fscdn.zto.com/fs21/M01/C4/10/CgRRhGO-bRaAbnHVAAAgxfKqVlE810.png',
-        DBWL:'https://fscdn.zto.com/fs21/M00/C4/17/CgRRhGO-bpuAQjxeAAAfgT7jrw8553.png',
-        DNWL:'https://fscdn.zto.com/fs21/M01/FF/5B/CgRRhWO-bL-AD1DKAAAgvRNSlWs150.png',
-        FWSY:'https://fscdn.zto.com/fs21/M02/C4/18/CgRRhGO-bumAG9O9AAAo1cDZT6w722.png',
-        KYSY:'https://fscdn.zto.com/fs21/M00/C4/10/CgRRhGO-bQCAAqhbAAAz-48-E6w987.png',
-        SNWL:'https://fscdn.zto.com/fs41/M06/2C/71/CgRReWO-bQ6AerChAAAqwCsYM2c266.png',
-        SURE:'https://fscdn.zto.com/fs41/M0A/2C/67/CgRReWO-bQSAG0IKAAAooaN9ib8531.png',
-        XFWL:'https://fscdn.zto.com/fs21/M02/C4/10/CgRRhGO-bR6AasP6AAAiXduF6Sw366.png',
-        YCKY:'https://fscdn.zto.com/fs41/M05/2C/84/CgRReWO-bSKAJcLWAAAidan5Rgg932.png',
-        YSKD:'https://fscdn.zto.com/fs41/M0A/2C/7C/CgRReWO-bRqAMzLQAAAoyonZTZA004.png',
-        ZYKD:'https://fscdn.zto.com/fs21/M00/FF/5D/CgRRhWO-bTeAZztNAAAwEEpP180600.png',
-        ZTOLL:'https://fscdn.zto.com/fs21/M00/FF/81/CgRRhWO-dbCASRGWAAAqE_uOEOA446.png',
-        YZKDBG:'https://fscdn.zto.com/fs41/M0B/2C/90/CgRReWO-bS6Aa2KCAAAjn84qbPs964.png'
-
-
-
+        JD: 'https://fscdn.zto.com/fs21/M00/FF/5C/CgRRhWO-bPqAM8lIAAA4iD78zQM133.png',
+        JT: 'https://fscdn.zto.com/fs21/M02/FF/5C/CgRRhWO-bPKAZ6F7AAAXIqFXmCI936.png',
+        TT: 'https://fscdn.zto.com/fs21/M01/C4/10/CgRRhGO-bRaAbnHVAAAgxfKqVlE810.png',
+        DBWL: 'https://fscdn.zto.com/fs21/M00/C4/17/CgRRhGO-bpuAQjxeAAAfgT7jrw8553.png',
+        DNWL: 'https://fscdn.zto.com/fs21/M01/FF/5B/CgRRhWO-bL-AD1DKAAAgvRNSlWs150.png',
+        FWSY: 'https://fscdn.zto.com/fs21/M02/C4/18/CgRRhGO-bumAG9O9AAAo1cDZT6w722.png',
+        KYSY: 'https://fscdn.zto.com/fs21/M00/C4/10/CgRRhGO-bQCAAqhbAAAz-48-E6w987.png',
+        SNWL: 'https://fscdn.zto.com/fs41/M06/2C/71/CgRReWO-bQ6AerChAAAqwCsYM2c266.png',
+        SURE: 'https://fscdn.zto.com/fs41/M0A/2C/67/CgRReWO-bQSAG0IKAAAooaN9ib8531.png',
+        XFWL: 'https://fscdn.zto.com/fs21/M02/C4/10/CgRRhGO-bR6AasP6AAAiXduF6Sw366.png',
+        YCKY: 'https://fscdn.zto.com/fs41/M05/2C/84/CgRReWO-bSKAJcLWAAAidan5Rgg932.png',
+        YSKD: 'https://fscdn.zto.com/fs41/M0A/2C/7C/CgRReWO-bRqAMzLQAAAoyonZTZA004.png',
+        ZYKD: 'https://fscdn.zto.com/fs21/M00/FF/5D/CgRRhWO-bTeAZztNAAAwEEpP180600.png',
+        ZTOLL: 'https://fscdn.zto.com/fs21/M00/FF/81/CgRRhWO-dbCASRGWAAAqE_uOEOA446.png',
+        YZKDBG: 'https://fscdn.zto.com/fs41/M0B/2C/90/CgRReWO-bS6Aa2KCAAAjn84qbPs964.png'
       },
       checkedList: [],
       cntSelected: 0,
       isSelectedAll: false,
       isSelecting: false,
-      selectedIds: [] //选中行订单idlist
-    };
-  },
-  props: {
-    list: {
-      type: Array,
-      default: () => ([])
-    },
-    goods: {
-      type: Array,
-      default: () => []
-    },
-    loadOver: {
-      type: Boolean,
-      default: false
-    },
-    isShowDetail: {
-      type: Boolean,
-      default: true
-    },
-    isShowTrack: {
-      type: Boolean,
-      default: false
-    },
-    isAllowSelect: {
-      type: Boolean,
-      default: false
-    },
-    isSelectAllPriority: {
-      type: Boolean,
-      default: true
-    },
-    bottonValue: {
-      type: String,
-      default: '按钮'
+      selectedIds: [] // 选中行订单idlist
     }
   },
   // 生命周期函数，可以为函数，或一个在methods段中定义的方法名
-  beforeMount: function () { },
-  moved: function () { },
-  destroyed: function () { },
+  beforeMount() {},
+  moved() {},
+  destroyed() {},
   methods: {
     // 订单来源
-    formatOrder: function (e) {
-      let orderFrom = '';
+    formatOrder(e) {
+      let orderFrom = ''
       if (!e) {
-        return '';
+        return ''
       }
-      this.orderFromOptions.forEach((item) => {
+      this.orderFromOptions.forEach(item => {
         if (item.value === e) {
-          orderFrom = item.label + '订单';
+          orderFrom = `${item.label}订单`
         }
-      });
-      return orderFrom;
+      })
+      return orderFrom
     },
     getExpressImage(expressNo) {
-      return this.expressList[expressNo];
+      return this.expressList[expressNo]
     },
     // 订单详情
-    onDetail: function (e) {
+    onDetail(e) {
       if (e.platformId === 'TaoBao') {
         uni.showToast({
           title: '因平台信息安全要求，请前往电脑端查看',
           mask: true,
           icon: 'none',
           duration: 2000
-        });
+        })
       } else {
-        const info = this.createInfo(e);
+        const info = this.createInfo(e)
         uni.navigateTo({
-          url: '/pages/common/orderDetail/orderDetail?isOrder=true&info=' + info
-        });
+          url: `/my/common/orderDetail/orderDetail?isOrder=true&info=${info}`
+        })
       }
     },
     // 查看物流
-    onTrack: function (item) {
+    onTrack(item) {
       // let info = this.createInfo(e);
 
       // if (typeof info !== 'object') {
@@ -318,114 +273,116 @@ export default {
 
       if (item.billCode) {
         uni.navigateTo({
-          url: '/pagesPackage/orderWay/index?billCode=' + item.billCode + '&expressNo=' + item.expressNo + '&phone=' + (item.sendcMobile || item.recMobile)
-        });
+          url: `/pagesPackage/orderWay/index?billCode=${item.billCode}&expressNo=${
+            item.expressNo
+          }&phone=${item.sendcMobile || item.recMobile}`
+        })
       }
     },
     // 订单信息做成
-    createInfo: function (list) {
+    createInfo(list) {
       // const index = parseInt(e.currentTarget.dataset.index);
       // const list = this.list[index];
-      let info = {
+      const info = {
         id: list.orderId,
         shopId: list.shopId,
         billCode: list.billCode,
         expressNo: list.expressNo,
         expressName: list.expressName
-      };
-      return JSON.stringify(info);
+      }
+      return JSON.stringify(info)
     },
     // 订单选择
-    selectFunc: function (e) {
+    selectFunc(e) {
       if (this.isSelecting) {
-        return;
+        return
       }
 
       this.setData({
         isSelecting: true
-      });
-      const index = parseInt(e.currentTarget.dataset.index);
-      const count = this.checkedList[index] ? this.cntSelected - 1 : this.cntSelected + 1;
-      this.checkedList[index] = this.checkedList[index] ? false : true;
+      })
+      const index = parseInt(e.currentTarget.dataset.index)
+      const count = this.checkedList[index] ? this.cntSelected - 1 : this.cntSelected + 1
+      this.checkedList[index] = !this.checkedList[index]
       this.setData({
         cntSelected: count,
-        isSelectedAll: count == this.list.length ? true : false,
+        isSelectedAll: count == this.list.length,
         isSelecting: false
-      });
+      })
     },
     // 单号复制
-    orderCopy: function (e) {
-      const index = parseInt(e.currentTarget.dataset.index);
+    orderCopy(e) {
+      const index = parseInt(e.currentTarget.dataset.index)
       uni.setClipboardData({
         data: this.list[index].billCode,
 
-        success(res) { }
-      });
+        success(res) {}
+      })
     },
-    onAllselect: function () {
+    onAllselect() {
       if (this.isSelecting) {
-        return;
+        return
       }
 
       this.setData({
         isSelecting: true
-      });
-      const array = this.list;
-      const flg = this.isSelectAllPriority;
-      const length = array.length;
-      const total = this.cntSelected;
-      var list = this.checkedList;
-      var cntNew = 0;
+      })
+      const array = this.list
+      const flg = this.isSelectAllPriority
+      const length = array.length
+      const total = this.cntSelected
+      var list = this.checkedList
+      var cntNew = 0
       array.forEach((item, i) => {
         if (flg || (item.billStatus === 1 && item.orderStatus !== 3)) {
           if (total < length || !total) {
-            list[i] = true;
-            ++cntNew;
+            list[i] = true
+            ++cntNew
           } else {
-            list[i] = false;
+            list[i] = false
           }
         }
-      });
+      })
       this.setData({
-        isSelectedAll: cntNew < length ? false : true,
+        isSelectedAll: !(cntNew < length),
         checkedList: list,
         isSelecting: false,
         cntSelected: cntNew
-      });
+      })
     },
-    onDeliver: function () {
-      this.selectRowChange();
-      var myEventOption = {};
+    onDeliver() {
+      this.selectRowChange()
+      var myEventOption = {}
       this.$emit(
         'bottonEvent',
         {
           detail: this.selectedIds
         },
         myEventOption
-      );
+      )
     },
 
-    //打印时给提示
+    // 打印时给提示
     selectRowChange() {
-      const that = this;
-      var array = that.list;
-      var checkedList = that.checkedList; //选中行、取消选中行处理
+      const that = this
+      var array = that.list
+      var checkedList = that.checkedList // 选中行、取消选中行处理
 
       that.setData({
         selectedIds: []
-      });
-      var newSelectedIds = new Array();
+      })
+      var newSelectedIds = new Array()
       checkedList.forEach((item, i) => {
         if (item) {
-          newSelectedIds.push(array[i].orderId);
+          newSelectedIds.push(array[i].orderId)
         }
-      });
+      })
       this.setData({
         selectedIds: newSelectedIds
-      });
+      })
     }
   }
-};
+}
 </script>
 <style scoped lang="scss">
 .ztoLogo {
@@ -629,7 +586,7 @@ icon {
 
 .copy-img::before {
   position: absolute;
-  content: "";
+  content: '';
   top: 0;
   left: 0;
   width: 17rpx;
@@ -640,7 +597,7 @@ icon {
 
 .copy-img::after {
   position: absolute;
-  content: "";
+  content: '';
   top: 6rpx;
   left: 6rpx;
   width: 16rpx;

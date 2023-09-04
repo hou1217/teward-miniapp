@@ -12,7 +12,10 @@
     <view class="container">
       <!-- <view class='prompt'>温馨提示：已发货订单可在“查件-我收的”中查看物流信息</view> -->
       <view v-if="isLogin" class="noLoginBox">
-        <image src="/static/images/login_bck_ico.png" class="loginBckIco"></image>
+        <image
+          src="https://fscdn.zto.com/fs41/M05/80/F9/CgRReWTr_jKAJHb6AAAQuqV2jTM034.png"
+          class="loginBckIco"
+        ></image>
         <view class="loginText">请登录后查看订单详情</view>
         <button class="btn240" type="primary" @tap="handleUserAuth">登录</button>
       </view>
@@ -28,7 +31,11 @@
           <image
             class="img"
             mode="aspectFit"
-            :src="tamp.image === 'null' || !tamp.image ? '/static/pages/images/noneImage.jpg' : tamp.image"
+            :src="
+              tamp.image === 'null' || !tamp.image
+                ? 'https://fscdn.zto.com/fs41/M04/14/AE/CgRRbWTtRy2AQ-Q3AAAOLGauxgM447.jpg'
+                : tamp.image
+            "
           ></image>
 
           <view class="info">{{ tamp.productName }}</view>
@@ -307,7 +314,7 @@ export default {
         expressName: list.expressName
       }
       info = JSON.stringify(info)
-      val = `/pages/common/tracks/track?info=${info}`
+      val = `/my/common/tracks/track?info=${info}`
     },
 
     // 查看物流
@@ -323,7 +330,7 @@ export default {
       console.log(info)
       info = JSON.stringify(info)
       uni.navigateTo({
-        url: `/pages/common/tracks/track?info=${info}`
+        url: `/my/common/tracks/track?info=${info}`
       })
     },
 

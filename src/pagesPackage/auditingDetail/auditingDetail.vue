@@ -2,12 +2,12 @@
   <block v-if="statusCode !== null">
     <view v-if="statusCode === 1">
       <view class="staff-info">
-        <image class="staff-bg" src="/static/pages/images/staff-bg.png" />
+        <image class="staff-bg" src="https://fscdn.zto.com/fs41/M04/14/B3/CgRRbWTtSSqAVfQ2AAAF_lrdRtI401.png" />
         <view class="avatar-name">
-          <image class="avatar-big" src="/static/pages/images/staff-big.png" />
+          <image class="avatar-big" src="https://fscdn.zto.com/fs41/M01/83/4D/CgRReWTtSV2AGZhrAAALXn_iPVQ653.png" />
           <text class="name">{{ staffName }}</text>
         </view>
-        <image class="cooperation" src="/static/pages/images/cooperation.png" />
+        <image class="cooperation" src="https://fscdn.zto.com/fs41/M04/83/3B/CgRReWTtQWuAAFNGAAAJog4lb0U065.png" />
       </view>
 
       <view class="content">
@@ -38,21 +38,21 @@
       <view class="status">
         <!-- 等待通过 -->
         <block v-if="statusCode === 0">
-          <image class="status-icon" src="/static/pages/images/wait.png" />
+          <image class="status-icon" src="https://fscdn.zto.com/fs41/M05/83/4E/CgRReWTtSi-ATGUGAAAI2JYnuUA480.png" />
           <text class="status-text">等待通过</text>
         </block>
         <!-- 等待通过 -->
 
         <!-- 终止合作 -->
         <block v-else-if="statusCode === 2">
-          <image class="status-icon" src="/static/pages/images/warning.png" />
+          <image class="status-icon" src="https://fscdn.zto.com/fs41/M00/83/4F/CgRReWTtSmeANhSXAAAJUI2mpr0643.png" />
           <text class="status-text">终止合作</text>
         </block>
         <!-- 终止合作 -->
 
         <!-- 申请失败 -->
         <block v-else-if="statusCode === 3">
-          <image class="status-icon" src="/static/pages/images/fail.png" />
+          <image class="status-icon" src="https://fscdn.zto.com/fs41/M08/14/A4/CgRRbWTtQlaAGohZAAALY9ALioY540.png" />
           <text class="status-text">申请失败</text>
         </block>
         <!-- 申请失败 -->
@@ -62,7 +62,7 @@
       <view class="x-line"></view>
       <view class="cell click" style="height: 94rpx" @tap.stop.prevent="toStaffDetail">
         <view class="value">
-          <image class="avatar" src="/static/pages/images/staff.png" />
+          <image class="avatar" src="https://fscdn.zto.com/fs41/M09/14/B3/CgRRbWTtSZCADa8wAAAJifr_WB8346.png" />
           <text>{{ staffName }}</text>
         </view>
         <image class="arrow" src="/static/pages/images/right-arrow.png" />
@@ -155,12 +155,7 @@
 </template>
 
 <script>
-import {
-  queryProtocolInfo,
-  getCustomerUserInfo,
-  terminateRelation,
-  approveRemind
-} from '@/utils/service'
+import { queryProtocolInfo, getCustomerUserInfo, terminateRelation, approveRemind } from '@/utils/service'
 import { makePhoneCall } from '@/utils/util.js'
 import vanPopup from '@/components/popup/index'
 

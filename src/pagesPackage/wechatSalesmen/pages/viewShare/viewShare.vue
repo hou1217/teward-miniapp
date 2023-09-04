@@ -74,7 +74,7 @@
 </template>
 
 <script>
-import iAddressCard from '@/components/addressCard/index'
+import iAddressCard from '../../../components/addressCard/index'
 import vanPopup from '@/components/popup/index'
 import shopList from '../../../components/shopList/shopList'
 import receiverInfo from '../../../components/receiverInfo/receiverInfo'

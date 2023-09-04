@@ -143,7 +143,10 @@
     >
       <view class="qrcodePop">
         <view class="qrcodeClosePopup" @tap="closeQrcodeAuthPopup">
-          <image style="width: 46rpx; height: 46rpx" src="/static/pages/images/shanchu@2x.png"></image>
+          <image
+            style="width: 46rpx; height: 46rpx"
+            src="https://fscdn.zto.com/fs41/M08/14/B0/CgRRbWTtSAqAKbu2AAAON9gJNGw082.png"
+          ></image>
         </view>
         <view class="qrcode-area">
           <view class="qrcodeText">长按识别并关注<br />中通快递管家公众号</view>
@@ -159,7 +162,7 @@
 </template>
 
 <script>
-import officialAccount from '@/components/official-accountsgray/official-accountsgray'
+import officialAccount from '../../components/official-accountsgray/official-accountsgray'
 import vanPopup from '@/components/popup/index'
 import { queryApplyFaceDetail } from '@/api/applyFaceSheet/applyFaceSheet.api.js'
 

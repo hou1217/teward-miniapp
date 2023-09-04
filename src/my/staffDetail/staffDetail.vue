@@ -1,9 +1,9 @@
 <template>
   <block>
     <view class="staff-info">
-      <image class="staff-bg" src="/static/pages/images/staff-bg.png" />
+      <image class="staff-bg" src="https://fscdn.zto.com/fs41/M04/14/B3/CgRRbWTtSSqAVfQ2AAAF_lrdRtI401.png" />
       <view class="avatar-name">
-        <image class="avatar-big" src="/static/pages/images/staff-big.png" />
+        <image class="avatar-big" src="https://fscdn.zto.com/fs41/M01/83/4D/CgRReWTtSV2AGZhrAAALXn_iPVQ653.png" />
         <text class="name">{{ staffName }}</text>
       </view>
     </view>
