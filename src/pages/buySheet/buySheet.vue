@@ -164,7 +164,7 @@
             :class="[{ weixin: platfrom === 'weixin' }, { alipay: platfrom === 'alipay' }]"
           ></view>
           <view class="paytype-name">{{ platfrom === 'weixin' ? '微信支付' : '支付宝' }}</view>
-          <view v-if="platfrom === 'alipay'" class="paytype-hint">0手续费</view>
+          <view v-if="platfrom === 'alipay'" class="paytype-hint">推荐</view>
           <view class="paytype-icon select" :class="{ radio: payTyper === 1 }" @click="onChangePayType(1)"></view>
         </view>
         <view v-if="platfrom === 'weixin' && showWallet" class="paytype-box">

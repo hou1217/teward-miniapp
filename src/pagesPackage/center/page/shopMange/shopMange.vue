@@ -116,16 +116,16 @@ export default {
         // Pdd: 'https://fscdn.zto.com/fs8/M03/DC/43/CgRfYWMr0DGAMW0lAAATNhYyHTY978.png',
         // YouZan: 'https://fscdn.zto.com/fs8/M02/1F/3C/CgRfYWOGx0aAE3NmAAAR5PGqkKE207.png',
         // Gome: 'https://fscdn.zto.com/fs21/M01/AC/8C/CgRRhWOGx0aAV0WzAAAvhjMF1wo303.png',
-        // Yhd: '/static/pages/images/yihaodian-shop.png',
+        // Yhd: 'https://fscdn.zto.com/fs41/M07/83/4F/CgRReWTtSpaAP9UsAAAHRFDRDiI428.png',
         // JuanPi: 'https://fscdn.zto.com/fs8/M04/1F/3C/CgRfYWOGx0WAOQ15AAAszEFt-6I059.png',
-        // MoGuJie: '/static/pages/images/mogujie-shop.png',
+        // MoGuJie: 'https://fscdn.zto.com/fs41/M01/14/AD/CgRRbWTtRsSAM7TqAAAI8UKMJuM960.png',
         // MeiLiShuo: '/static/pages/images/meilishuo-shop.png',
-        // YouLiang: '/static/pages/images/youliang-shop.png',
-        // Zhe800: '/static/pages/images/zhe800-shop.png',
+        // YouLiang: 'https://fscdn.zto.com/fs41/M01/14/B6/CgRRbWTtSryAJoN8AAAJwjXGEp0418.png',
+        // Zhe800: 'https://fscdn.zto.com/fs41/M09/83/50/CgRReWTtSvuAXqryAAAJ85jGbAY654.png',
         // BeiBei: 'https://fscdn.zto.com/fs21/M00/AC/8C/CgRRhWOGx0WASNEgAAA0VtrR5Z8381.png',
-        // DangDang: '/static/pages/images/dangdang-shop.png',
-        OpenKDGJ: '/static/pages/images/kaifang-shop.png'
-        // selfAdd: '/static/pages/images/kaifang-shop.png',
+        // DangDang: 'https://fscdn.zto.com/fs41/M05/14/A3/CgRRbWTtQfmAI9rpAAAHekg1zhs957.png',
+        OpenKDGJ: 'https://fscdn.zto.com/fs41/M0A/14/A8/CgRRbWTtRCiAcLLoAAAJ7paixo0047.png'
+        // selfAdd: 'https://fscdn.zto.com/fs41/M0A/14/A8/CgRRbWTtRCiAcLLoAAAJ7paixo0047.png',
         // LuBan: 'https://fscdn.zto.com/fs21/M00/0E/20/CgRRhWMr0DGAduieAAANt8VlYo8109.png',
         // KuaiShou: 'https://fscdn.zto.com/fs8/M05/46/AB/CgRRcWMr0DCASbstAAAM5ny-e7M204.png'
       },

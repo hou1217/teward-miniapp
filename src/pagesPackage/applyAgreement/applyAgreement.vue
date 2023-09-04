@@ -9,7 +9,7 @@
         </view>
         <view class="cell click" @tap.stop.prevent="toStaffDetail">
           <view class="staff-info">
-            <image class="staff-avatar" src="/static/pages/images/staff.png" />
+            <image class="staff-avatar" src="https://fscdn.zto.com/fs41/M09/14/B3/CgRRbWTtSZCADa8wAAAJifr_WB8346.png" />
             <text class="">{{ staffName }}</text>
           </view>
           <image class="arrow" src="/static/pages/images/right-arrow.png" />

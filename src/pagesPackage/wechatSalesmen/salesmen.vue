@@ -6,7 +6,7 @@
         <view class="top-title">我的商品</view>
       </button>
       <button class="item open_type" @tap.stop.prevent="onShareOrder">
-        <image class="img1" src="/static/pages/images/share.png"></image>
+        <image class="img1" src="https://fscdn.zto.com/fs41/M06/18/3E/CgRRbWTvEZyARQ56AAAD7V71Ne0432.png"></image>
         <view class="top-title">分享下单</view>
       </button>
     </view>
@@ -16,7 +16,7 @@
         :class="'shopping-title open_type ' + (currentTab === 0 ? 'tab-title-curr' : '')"
         @tap.stop.prevent="titleFunc"
       >
-        <image class="img2" src="/static/pages/images/confirming.png"></image>
+        <image class="img2" src="https://fscdn.zto.com/fs41/M07/83/3B/CgRReWTtQR6AQkRcAAAHMeeUFmc091.png"></image>
         待处理订单
       </button>
       <button
@@ -24,7 +24,7 @@
         :class="'shopping-title open_type ' + (currentTab === 1 ? 'tab-title-curr' : '')"
         @tap.stop.prevent="titleFunc"
       >
-        <image class="img2" src="/static/pages/images/confirmed.png"></image>
+        <image class="img2" src="https://fscdn.zto.com/fs41/M05/14/A1/CgRRbWTtQUCAWCM9AAAHLjswags383.png"></image>
         已处理订单
       </button>
     </view>

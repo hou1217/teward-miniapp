@@ -54,7 +54,7 @@
 
     <!-- 未登录模块 -->
     <view v-if="isLogin" class="noLoginBox">
-      <image src="/static/images/login_bck_ico.png" class="loginBckIco"></image>
+      <image src="https://fscdn.zto.com/fs41/M05/80/F9/CgRReWTr_jKAJHb6AAAQuqV2jTM034.png" class="loginBckIco"></image>
       <view class="loginText">请登录后查看详情</view>
       <button class="btn240" type="primary" @tap="handleUserAuth">登录</button>
     </view>
@@ -85,8 +85,8 @@
 </template>
 
 <script>
-import emptyAddress from '../../components/emptyAddressBook/emptyAddressBook'
-import searchBar from '../../components/search/search'
+import emptyAddress from '../components/emptyAddressBook/emptyAddressBook'
+import searchBar from '../components/search/search'
 import iAddress from '../../components/address/address'
 import vanPopup from '@/components/popup/index'
 import {
