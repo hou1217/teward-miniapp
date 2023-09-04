@@ -1,13 +1,19 @@
 import { dto } from '@/utils/userDto.js'
-import utils from '@/utils/util'
+import { handleUserLogin } from '@/utils/userLogin'
 
 const { zcat } = require('./zcat.uni.min.js')
 
 const CONTENT_TYPE = 'application/x-www-form-urlencoded; charset=UTF-8'
+<<<<<<< HEAD
 import { handleUserLogin } from '@/utils/userLogin'
 
 export const ENV = 'pro'
 const TAG = uni.getStorageSync('TAGValue') || 'kdgjv31700fat'
+=======
+
+export const ENV = 'test'
+const TAG = uni.getStorageSync('TAGValue') || 'kdgjv31610fat'
+>>>>>>> master
 
 export const baseUrl = {
   dev: 'https://kdgjxcx.gw-dev.ztosys.com',
