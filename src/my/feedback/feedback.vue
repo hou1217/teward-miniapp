@@ -20,8 +20,8 @@
 </template>
 
 <script>
-import iCellGroup from '../../components/cellGroup/index'
-import iCell from '../../components/cell/index'
+import iCellGroup from '../components/cellGroup/index'
+import iCell from '../components/cell/index'
 import iIcon from '../../components/icon/index'
 // my/feedback/feedback.js
 export default {

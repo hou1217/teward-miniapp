@@ -223,7 +223,7 @@ export default {
 </script>
 <style lang="scss">
 @import 'scss/send.scss';
-@import 'scss/z-zto.scss';
+// @import 'scss/z-zto.scss';
 page {
   background: #f3f3f3;
 }

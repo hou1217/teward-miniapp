@@ -250,7 +250,7 @@ export default {
     // 编辑快递
     editOrder() {
       uni.navigateTo({
-        url: `/pages/components/editExpress/editExpress?list=${JSON.stringify(this.orderInfo)}`
+        url: `/pagesPackage/editExpress/editExpress?list=${JSON.stringify(this.orderInfo)}`
       })
     },
 

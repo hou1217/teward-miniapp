@@ -88,7 +88,10 @@
         </view>
         <view class="courier-text" @tap="openEfaceTips">
           <text>单号源</text>
-          <image src="/static/images/wenhao@2x.png" class="help-image"></image>
+          <image
+            src="https://fscdn.zto.com/fs41/M0B/12/94/CgRRbWTsFN6AKEtxAAAGoumuHDk486.png"
+            class="help-image"
+          ></image>
         </view>
         <view class="courier-box">
           <scroll-view scroll-y="true" class="scroll-class">
@@ -100,17 +103,17 @@
                       <image
                         v-if="item.type === 'cainiao'"
                         class="courier-iamge"
-                        src="/static/images/cainiao@2x.png"
+                        src="https://fscdn.zto.com/fs41/M03/12/95/CgRRbWTsFWqAOjybAAAQcwC5d3k457.png"
                       ></image>
                       <image
                         v-else-if="item.type === 'xie'"
                         class="courier-iamge"
-                        src="/static/images/xie@2x.png"
+                        src="https://fscdn.zto.com/fs41/M08/12/94/CgRRbWTsFSiAHaJAAAAJo01s6Lg959.png"
                       ></image>
                       <image
                         v-else-if="item.type === 'pu'"
                         class="courier-iamge"
-                        src="/static/images/pu@2x.png"
+                        src="https://fscdn.zto.com/fs41/M08/12/83/CgRRbWTsDQaAOt_CAAAHmeHdrxY194.png"
                       ></image>
                       <view class="courier-info">
                         <view class="courier-name">
@@ -365,7 +368,10 @@
           <view class="print-box">
             <view class="print-column">
               <view class="print-column-left">
-                <image class="print-image" src="/static/images/print.png"></image>
+                <image
+                  class="print-image"
+                  src="https://fscdn.zto.com/fs41/M07/81/1B/CgRReWTsDF6AScIbAAALN_jy5xU041.png"
+                ></image>
                 <view v-if="!state.userLastPrinter" class="print-name">快去设置您的打印设备吧</view>
                 <view v-else class="print-name"
                   >{{ state.userLastPrinter.flag == '0' ? '蓝' : '云' }}{{ ' '
@@ -443,7 +449,10 @@
                 <view v-for="(item, index) in courierList" :key="item.staffCode">
                   <view class="courier-column">
                     <view class="courier-column-left">
-                      <image class="courier-iamge" src="/static/images/tx@2x.png"></image>
+                      <image
+                        class="courier-iamge"
+                        src="https://fscdn.zto.com/fs41/M05/81/2D/CgRReWTsFJuACJhoAAAVwhulb8w776.png"
+                      ></image>
                       <view class="courier-info">
                         <view class="courier-name">{{ item.staffName }}</view>
                         <view class="courier-id">{{ item.staffCode }}</view>
@@ -2423,7 +2432,7 @@ export default {
     // 编辑快递
     handleEditExpress() {
       uni.navigateTo({
-        url: `/pages/components/editExpress/editExpress?list=${JSON.stringify(this.list)}`
+        url: `/pagesPackage/editExpress/editExpress?list=${JSON.stringify(this.list)}`
       })
       this.onClose()
     },

@@ -19,7 +19,7 @@
       @tap.stop.prevent="toAuditingDetail"
     >
       <view class="info">
-        <image class="avatar" src="/static/pages/images/staff.png" />
+        <image class="avatar" src="https://fscdn.zto.com/fs41/M09/14/B3/CgRRbWTtSZCADa8wAAAJifr_WB8346.png" />
         <view class="base-info">
           <text class="name">{{ item.staffName + '(' + item.staffCode + ')' }}</text>
           <text class="name">{{ '快递公司：' + item.companyName }}</text>

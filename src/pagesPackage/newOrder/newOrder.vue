@@ -103,7 +103,10 @@
           </view>
           <view class="courier-text" @tap="openEfaceTips">
             <text>单号源</text>
-            <image src="/static/images/wenhao@2x.png" class="help-image"></image>
+            <image
+              src="https://fscdn.zto.com/fs41/M0B/12/94/CgRRbWTsFN6AKEtxAAAGoumuHDk486.png"
+              class="help-image"
+            ></image>
             <!-- 						<uni-icons type="help" size="15"></uni-icons> -->
           </view>
           <view class="courier-box">
@@ -592,9 +595,9 @@
 <script>
 // import iPopup from '@/components/popup/index'
 import iIcon from '@/components/icon/index'
-import iAddressCard from '@/components/addressCard/index'
+import iAddressCard from '../components/addressCard/index'
 import vanPopup from '@/components/popup/index'
-import printerList from '../../pages/components/printerList/printerList'
+import printerList from '../components/printerList/printerList'
 import {
   addOrderMiniNew,
   getDefaultSendAddress,
@@ -613,7 +616,7 @@ import {
   cloudPrintScan,
   getUserElectrialInfoMini
 } from '@/utils/service'
-import { isBlank, isMobile, isMobileOrTel, validateAddress, parseAddAddress, changeTel } from '@/utils/util'
+import { isBlank, isMobile, isMobileOrTelAndVirtualTel, validateAddress, parseAddAddress, changeTel } from '@/utils/util'
 import { BleUtil } from '@/service/blePrinter.js'
 import { safeStateMixin } from '@/utils/mixins/safeStateMixin'
 
@@ -1595,7 +1598,7 @@ export default {
                   })
                 }
 
-                if (!isMobile(temp.phone) && !isMobileOrTel(temp.phone)) {
+                if (!isMobile(temp.phone) && !isMobileOrTelAndVirtualTel(temp.phone)) {
                   this.setData({
                     errorCopyPhone: true,
                     useText: '完善信息'
@@ -1614,7 +1617,7 @@ export default {
 
                 if (
                   validateAddress(address.province, address.city, address.county) === '' &&
-                  (isMobile(item.phone) || isMobileOrTel(item.phone)) &&
+                  (isMobile(item.phone) || isMobileOrTelAndVirtualTel(item.phone)) &&
                   !isBlank(temp.name) &&
                   !isBlank(temp.address) &&
                   temp.address.length > 4 &&

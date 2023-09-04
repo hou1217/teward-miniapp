@@ -1086,8 +1086,8 @@ export default {
                     let second_atan_old =
                         (180 / Math.PI) *
                         Math.atan2(
-                            this.touch_img_relative[1].y ? this.touch_img_relative[1].y : 0,
-                            this.touch_img_relative[1].x ? this.touch_img_relative[1].x : 0
+                            this.touch_img_relative && this.touch_img_relative.length > 1 && this.touch_img_relative[1].y ? this.touch_img_relative[1].y : 0,
+                            this.touch_img_relative && this.touch_img_relative.length > 1 && this.touch_img_relative[1].x ? this.touch_img_relative[1].x : 0
                         ); //当前旋转的角度
 
                     let first_deg = first_atan - first_atan_old;

@@ -200,7 +200,7 @@ export const quickList = {
     mustLogin: true,
     detail: '',
     url: '/pagesPackage/newOrder/newOrder',
-    imageUrl: '/static/pages/images/jijian.png',
+    imageUrl: 'https://fscdn.zto.com/fs41/M00/14/9E/CgRRbWTtP0yADDTqAAAMCpJv3lI380.png',
     right: true,
     rightTips: 'https://fscdn.zto.com/fs8/M02/FB/82/CgRRcWOWj32AQcrtAAAMF_XEBqY825.png',
     eventId: 'home_quick_send'
@@ -211,7 +211,7 @@ export const quickList = {
     title: '邀请下单',
     detail: '',
     url: '/pagesPackage/invitationPlaceOrder/index',
-    imageUrl: '/static/pages/images/yaoqing.png',
+    imageUrl: 'https://fscdn.zto.com/fs41/M06/14/9D/CgRRbWTtPwOATcToAAALjsn2yOw365.png',
     eventId: 'home_invite_orders'
   },
   sendCode: {
@@ -219,7 +219,7 @@ export const quickList = {
     mustLogin: true,
     title: '寄件码',
     detail: '',
-    imageUrl: '/static/pages/images/jijianma.png',
+    imageUrl: 'https://fscdn.zto.com/fs41/M04/83/37/CgRReWTtPtiANGxZAAAM8WWaoQs477.png',
     url: '/pagesPackage/setSendCode/setSendCode',
     eventId: 'send_code'
   },
@@ -228,7 +228,7 @@ export const quickList = {
     title: '查件码',
     mustLogin: true,
     detail: '',
-    imageUrl: '/static/pages/images/chajianma.png',
+    imageUrl: 'https://fscdn.zto.com/fs41/M04/81/5C/CgRReWTsK6KAVXQSAAAKn3TtIAE540.png',
     url: '/pagesPackage/queryCode/queryCode',
     eventId: 'query_ode'
   }
