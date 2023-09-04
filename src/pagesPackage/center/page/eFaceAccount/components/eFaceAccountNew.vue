@@ -58,9 +58,7 @@
               <view v-if="item.shareFromUserName" class="account-bottom-left"
                 >共享自“{{ item.shareFromUserName }}”的电子面单</view
               >
-              <view v-else class="account-bottom-left"
-              >共享自他人的电子面单</view
-              >
+              <view v-else class="account-bottom-left">共享自他人的电子面单</view>
               <view class="account-bottom-right"></view>
             </view>
           </view>
@@ -100,11 +98,9 @@
             </view>
             <view class="account-bottom">
               <view v-if="item.shareFromUserName" class="account-bottom-left"
-              >共享自“{{ item.shareFromUserName }}”的电子面单</view
+                >共享自“{{ item.shareFromUserName }}”的电子面单</view
               >
-              <view v-else class="account-bottom-left"
-              >共享自他人的电子面单</view
-              >
+              <view v-else class="account-bottom-left">共享自他人的电子面单</view>
             </view>
           </view>
         </view>
@@ -585,90 +581,93 @@ export default {
       uni.hideLoading()
     },
     getShareOrOnlineList(params, item) {
-      pageElectronicMiniAndAppApi(params).then(res => {
-        if (res.status) {
-          if (res.list.length === 0) return
-          if (item) {
-            let list = []
-            if (params.current === 1) {
-              list = [...res.list]
-            } else {
-              list = [...item.electronicList, ...res.list]
-            }
-            this.$nextTick(() => {
-              this.pageIndex[item.shopId]++
-              this.$set(item, 'electronicList', list)
-              console.log(item)
-              console.log(this.ownList)
-            })
-          } else {
-            this.$nextTick(() => {
-              if (params.current !== 1) this.pageIndex.share++
-              if (this.isFirstClick) {
-                this.isFirstShareList = res.list || []
-                if (this.isFirstShareList.length > 2) {
-                  this.otherUserShareList = this.isFirstShareList.slice(0, 2)
-                } else {
-                  this.otherUserShareList = res.list || []
-                }
+      pageElectronicMiniAndAppApi(params)
+        .then(res => {
+          if (res.status) {
+            if (res.list.length === 0) return
+            if (item) {
+              let list = []
+              if (params.current === 1) {
+                list = [...res.list]
               } else {
-                this.otherUserShareList = [...this.otherUserShareList, res.list]
+                list = [...item.electronicList, ...res.list]
               }
-              this.shareAccountCount = res.total || 0
-              console.log(this.otherUserShareList)
-              console.log(this.shareAccountCount)
+              this.$nextTick(() => {
+                this.pageIndex[item.shopId]++
+                this.$set(item, 'electronicList', list)
+                console.log(item)
+                console.log(this.ownList)
+              })
+            } else {
+              this.$nextTick(() => {
+                if (params.current !== 1) this.pageIndex.share++
+                if (this.isFirstClick) {
+                  this.isFirstShareList = res.list || []
+                  if (this.isFirstShareList.length > 2) {
+                    this.otherUserShareList = this.isFirstShareList.slice(0, 2)
+                  } else {
+                    this.otherUserShareList = res.list || []
+                  }
+                } else {
+                  this.otherUserShareList = [...this.otherUserShareList, res.list]
+                }
+                this.shareAccountCount = res.total || 0
+                console.log(this.otherUserShareList)
+                console.log(this.shareAccountCount)
+              })
+            }
+          } else {
+            uni.showToast({
+              title: res.message,
+              icon: 'none',
+              mask: true
             })
           }
-        } else {
-          uni.showToast({
-            title: res.message,
-            icon: 'none',
-            mask: true
-          })
-        }
-      }).finally(() => {
-        if (item) {
-          this.isLoad.shop = false
-        } else {
-          this.isLoad.share = false
-        }
-
-      })
+        })
+        .finally(() => {
+          if (item) {
+            this.isLoad.shop = false
+          } else {
+            this.isLoad.share = false
+          }
+        })
     },
     getOwnList(params) {
-      pageOwnElectronicMiniAndAppApi(params).then(res => {
-        if (res.status) {
-          this.$nextTick(() => {
-            const ownList = res.result?.own || []
-            const list = []
-            console.log('loadMore ownList=========', ownList)
-            ownList.forEach(item => {
-              const object = item.offLine || item.online
-              list.push(object)
-              if (item.online) {
-                this.shopIdTotal[item.online.shopId] = item.online.total
+      pageOwnElectronicMiniAndAppApi(params)
+        .then(res => {
+          if (res.status) {
+            this.$nextTick(() => {
+              const ownList = res.result?.own || []
+              const list = []
+              console.log('loadMore ownList=========', ownList)
+              ownList.forEach(item => {
+                const object = item.offLine || item.online
+                list.push(object)
+                if (item.online) {
+                  this.shopIdTotal[item.online.shopId] = item.online.total
+                }
+              })
+              if (params.current !== 1) {
+                this.pageIndex.own++
+                this.ownList = [...this.ownList, ...list]
+              } else {
+                this.ownList = [...list]
+                this.myAccount = res.result?.total || 0
+                this.myAccountPage = res.result?.totalPage || 0
               }
+              console.log('this.ownList.length', this.ownList.length)
             })
-            if (params.current !== 1) {
-              this.pageIndex.own++
-              this.ownList = [...this.ownList, ...list]
-            } else {
-              this.ownList = [...list]
-              this.myAccount = res.result?.total || 0
-              this.myAccountPage = res.result?.totalPage || 0
-            }
-            console.log('this.ownList.length', this.ownList.length)
-          })
-        } else {
-          uni.showToast({
-            title: res.message,
-            icon: 'none',
-            mask: true
-          })
-        }
-      }).finally(() => {
-        this.isLoad.own = false
-      })
+          } else {
+            uni.showToast({
+              title: res.message,
+              icon: 'none',
+              mask: true
+            })
+          }
+        })
+        .finally(() => {
+          this.isLoad.own = false
+        })
     },
     loadMore(type, item) {
       console.log('loadMore(type, item)', type, item)
