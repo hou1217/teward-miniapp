@@ -16,7 +16,7 @@
         <view class="addAgentPrompt wordWrap">他人扫码即可加入代理，可提交订单给你打印发货</view>
         <image src="https://fscdn.zto.com/fs8/M05/D1/96/wKhBD14XJ-CAeIVSAABcZLkltVk690.png"></image>
         <view class="noSettingPrompt">暂未设置，请去中通快递管家网页版</view>
-        <view class="website">yundadan.zto.com</view>
+        <view class="website">vip.zto.com</view>
       </view>
 
       <view v-if="QRCode && selectedNav === 1 && myAgentList.length === 0 && !listLoading" class="QRCodeBox">
