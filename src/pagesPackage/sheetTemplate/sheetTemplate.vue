@@ -13,6 +13,7 @@
         <view class="tab-text">{{ item.sheetModeChinese }}</view>
       </view>
     </view>
+    <yayun-alert></yayun-alert>
     <view class="title">快递模版</view>
     <view class="templateBox">
       <view class="template-list">
@@ -69,13 +70,15 @@
 </template>
 
 <script>
+import yayunAlert from '@/components/yayunAlert/yayunAlert'
 import vanPopup from '@/components/popup/index'
 import { queryMiniTemplatesNew, getCustomerUserInfo, wxGetUserInfo, login } from '../../utils/service'
 
 const app = getApp()
 export default {
   components: {
-    vanPopup
+    vanPopup,
+    yayunAlert
   },
   data() {
     return {
