@@ -1,6 +1,6 @@
 <template>
   <view class="hasTotal" :class="[lists.length > 0 ? 'hasTotal' : '', print && printAll >= 1 ? 'container' : '']">
-    <view v-if="platformId !== 'TaoBao' && yayunAlertText">
+    <view v-if="platformId === 'TaoBao' && yayunAlertText">
       <yayun-alert></yayun-alert>
     </view>
     <view class="tips" v-else>淘宝与其他订单不能同时展示，请筛选淘宝店铺</view>
