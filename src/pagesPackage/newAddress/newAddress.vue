@@ -1051,7 +1051,7 @@ export default {
     },
     // 新建寄件人地址簿
     async mode4() {
-      const res = await this.saveSendAddress(true)
+      const res = await this.saveSendAddress(this.saveAddress)
 
       if (!res) {
         return
@@ -1168,8 +1168,8 @@ export default {
       const res = await addOrUpdateAddress({
         type: 1,
         name,
-        phone: isMobile(phone)||isVirtualTelS(phone) ? '' : changeTel(phone),
-        mobile: isMobile(phone)||isVirtualTelS(phone) ? phone : '',
+        phone: isMobile(phone) || isVirtualTelS(phone) ? '' : changeTel(phone),
+        mobile: isMobile(phone) || isVirtualTelS(phone) ? phone : '',
         province,
         city,
         country: district,
@@ -1188,8 +1188,8 @@ export default {
       const res = await addOrUpdateAddress({
         type: 2,
         name: this.address.name,
-        phone: isMobile(this.address.phone)||isVirtualTelS(this.address.phone) ? '' : changeTel(this.address.phone),
-        mobile: isMobile(this.address.phone)||isVirtualTelS(this.address.phone) ? this.address.phone : '',
+        phone: isMobile(this.address.phone) || isVirtualTelS(this.address.phone) ? '' : changeTel(this.address.phone),
+        mobile: isMobile(this.address.phone) || isVirtualTelS(this.address.phone) ? this.address.phone : '',
         province: this.address.province,
         city: this.address.city,
         country: this.address.district,
@@ -1210,8 +1210,8 @@ export default {
         id: this.address.id,
         type: 1,
         name: this.address.name,
-        phone: isMobile(this.address.phone)||isVirtualTelS(this.address.phone) ? '' : changeTel(this.address.phone),
-        mobile: isMobile(this.address.phone)||isVirtualTelS(this.address.phone) ? this.address.phone : '',
+        phone: isMobile(this.address.phone) || isVirtualTelS(this.address.phone) ? '' : changeTel(this.address.phone),
+        mobile: isMobile(this.address.phone) || isVirtualTelS(this.address.phone) ? this.address.phone : '',
         province: this.address.province,
         city: this.address.city,
         country: this.address.district,
@@ -1231,8 +1231,8 @@ export default {
         id: this.address.id,
         type: 2,
         name: this.address.name,
-        phone: isMobile(this.address.phone)||isVirtualTelS(this.address.phone) ? '' : changeTel(this.address.phone),
-        mobile: isMobile(this.address.phone)||isVirtualTelS(this.address.phone) ? this.address.phone : '',
+        phone: isMobile(this.address.phone) || isVirtualTelS(this.address.phone) ? '' : changeTel(this.address.phone),
+        mobile: isMobile(this.address.phone) || isVirtualTelS(this.address.phone) ? this.address.phone : '',
         province: this.address.province,
         city: this.address.city,
         country: this.address.district,
