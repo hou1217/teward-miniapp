@@ -244,7 +244,6 @@ const isMobileOrTelAndVirtualTel = str => {
   return res
 }
 
-
 const changeTel = str => {
   if (!str || str.length < 10) return str
   if (str[0] === '0') {
