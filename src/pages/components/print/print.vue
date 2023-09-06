@@ -305,6 +305,7 @@
             class="help-image"
           ></image>
         </view>
+        <yayun-alert></yayun-alert>
         <view class="courier-box">
           <scroll-view scroll-y="true" class="scroll-class">
             <view class="courier-list">

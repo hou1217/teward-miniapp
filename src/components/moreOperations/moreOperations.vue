@@ -93,6 +93,7 @@
             class="help-image"
           ></image>
         </view>
+        <yayun-alert></yayun-alert>
         <view class="courier-box">
           <scroll-view scroll-y="true" class="scroll-class">
             <view class="courier-list">
@@ -685,6 +686,7 @@
 <script>
 import iIcon from '@/components/icon/index'
 import vanPopup from '@/components/popup/index'
+import yayunAlert from '@/components/yayunAlert/yayunAlert'
 
 import {
   deleteOrder,
@@ -706,7 +708,8 @@ const app = getApp()
 export default {
   components: {
     iIcon,
-    vanPopup
+    vanPopup,
+    yayunAlert
   },
   mixins: [safeStateMixin],
   props: {
