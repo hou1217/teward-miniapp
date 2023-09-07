@@ -618,7 +618,16 @@ import {
   cloudPrintScan,
   getUserElectrialInfoMini
 } from '@/utils/service'
-import { isBlank, isMobile, isMobileOrTel, validateAddress, parseAddAddress, changeTel, copyValue } from '@/utils/util'
+import {
+  isBlank,
+  isMobile,
+  isMobileOrTel,
+  isMobileOrTelAndVirtualTel,
+  validateAddress,
+  parseAddAddress,
+  changeTel,
+  copyValue
+} from '@/utils/util'
 import { BleUtil } from '@/service/blePrinter.js'
 import { safeStateMixin } from '@/utils/mixins/safeStateMixin'
 
@@ -1601,7 +1610,7 @@ export default {
                   })
                 }
 
-                if (!isMobile(temp.phone) && !isMobileOrTel(temp.phone)) {
+                if (!isMobile(temp.phone) && !isMobileOrTelAndVirtualTel(temp.phone)) {
                   this.setData({
                     errorCopyPhone: true,
                     useText: '完善信息'
@@ -1620,7 +1629,7 @@ export default {
 
                 if (
                   validateAddress(address.province, address.city, address.county) === '' &&
-                  (isMobile(item.phone) || isMobileOrTel(item.phone)) &&
+                  (isMobile(item.phone) || isMobileOrTelAndVirtualTel(item.phone)) &&
                   !isBlank(temp.name) &&
                   !isBlank(temp.address) &&
                   temp.address.length > 4 &&
