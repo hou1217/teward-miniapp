@@ -256,7 +256,7 @@
 import iIcon from '@/components/icon/index'
 import iPopup from '@/components/popup/index'
 import region from '@/components/region/region'
-import { isBlank, isMobileOrTel, validateAddress, changeTel } from '@/utils/util'
+import { isBlank, isMobileOrTelAndVirtualTel, validateAddress, changeTel } from '@/utils/util'
 import { selectOrderInfoV2, editMiniOrder, parseAddress } from '@/utils/service'
 
 const app = getApp()
@@ -948,7 +948,7 @@ export default {
         return
       }
 
-      if (this.phoneErrorTip || !isMobileOrTel(address.recMobile || address.recPhone)) {
+      if (this.phoneErrorTip || !isMobileOrTelAndVirtualTel(address.recMobile || address.recPhone)) {
         uni.showToast({
           title: '请核对收件人手机号',
           icon: 'none',
