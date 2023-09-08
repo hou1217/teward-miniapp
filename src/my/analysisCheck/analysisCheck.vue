@@ -49,7 +49,7 @@
 
 <script>
 import { addOrUpdateReceiverAddess } from '@/utils/service';
-import { isBlank, isMobileOrTel, validateAddress } from '@/utils/util';
+import { isBlank, isMobileOrTelAndVirtualTel, validateAddress } from '@/utils/util';
 const app = getApp();
 export default {
     data() {
@@ -251,7 +251,7 @@ export default {
                 return false;
             }
 
-            if (!isMobileOrTel(address.phone)) {
+            if (!isMobileOrTelAndVirtualTel(address.phone)) {
                 return false;
             }
 
