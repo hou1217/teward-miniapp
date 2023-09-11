@@ -1,18 +1,21 @@
 <template>
   <block>
     <i-account confirmText="绑定" @getphonenumber="getPhoneNumber" @confirm="bindPhone" />
+    <privacy-pop></privacy-pop>
   </block>
 </template>
 
 <script>
 import iAccount from '@/components/account/index'
 import { saveUserMiniApp, wechatAuthBind } from '@/utils/service'
+import PrivacyPop from '@/components/privacyPop/privacyPopup.vue'
 
 const utils = require('@/utils/util')
 
 export default {
   components: {
-    iAccount
+    iAccount,
+    PrivacyPop
   },
   data() {
     return {
