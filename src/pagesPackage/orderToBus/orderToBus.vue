@@ -174,6 +174,7 @@
         </view>
       </view>
     </i-popup>
+    <privacy-pop></privacy-pop>
   </block>
 </template>
 
@@ -181,9 +182,11 @@
 import vanPopup from '@/components/popup/index'
 import iPopup from '@/components/popup/index'
 import { addSendingCodeOrder, getSendingCodeInfo, login } from '../../utils/service'
+import PrivacyPop from '@/components/privacyPop/privacyPopup.vue'
 
 export default {
   components: {
+    PrivacyPop,
     vanPopup,
     iPopup
   },
@@ -373,19 +376,17 @@ export default {
       if (this.wxUser) {
         this.sureOrder()
       } else {
-        uni.getUserProfile({
-          desc: '获取用户昵称和头像', // 声明获取用户个人信息后的用途，后续会展示在弹窗中，请谨慎填写
-          success: res => {
-            console.log(res)
-            this.wxUser = res.userInfo
-            uni.setStorageSync('shareUserInfo', res.userInfo)
-            this.sureOrder()
-          },
-          fail: res => {
-            uni.setStorageSync('shareUserInfo', null)
-            console.log(res)
-          }
+        uni.setStorageSync('shareUserInfo', {
+          avatarUrl:
+            'https://thirdwx.qlogo.cn/mmopen/vi_32/POgEwh4mIHO4nibH0KlMECNjjGxQUq24ZEaGT4poC6icRiccVGKSyXwibcPq4BWmiaIGuG1icwxaQX6grC9VemZoJ8rg/132',
+          nickname: '微信用户'
         })
+        this.wxUser = {
+          avatarUrl:
+            'https://thirdwx.qlogo.cn/mmopen/vi_32/POgEwh4mIHO4nibH0KlMECNjjGxQUq24ZEaGT4poC6icRiccVGKSyXwibcPq4BWmiaIGuG1icwxaQX6grC9VemZoJ8rg/132',
+          nickname: '微信用户'
+        }
+        this.sureOrder()
       }
     },
     sureOrder() {

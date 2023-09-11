@@ -253,13 +253,13 @@ export default {
   onLoad(options) {
     // console.log(options)
     this.setData({
-      isLogin: !app.globalData.store.getters.userInfo ? true : !app.globalData.store.getters.mobile,
+      isLogin: !app.globalData.store.getters.mobile,
       isFirst: !uni.getStorageSync('firstReceiveAddressBook'),
       mode: options.mode ? parseInt(options.mode) : 2,
       mobile: app.globalData.mobile ? app.globalData.mobile : ''
     })
 
-    if (!app.globalData.store.getters.mobile || !app.globalData.store.getters.userInfo) {
+    if (!app.globalData.store.getters.mobile) {
       return
     }
 
@@ -277,7 +277,7 @@ export default {
   onPullDownRefresh() {
     uni.stopPullDownRefresh()
 
-    if (!app.globalData.store.getters.mobile || !app.globalData.store.getters.userInfo) {
+    if (!app.globalData.store.getters.mobile) {
       return
     }
 
@@ -291,7 +291,7 @@ export default {
       return
     }
 
-    if (!app.globalData.store.getters.mobile || !app.globalData.store.getters.userInfo) {
+    if (!app.globalData.store.getters.mobile) {
       return
     }
 
@@ -311,10 +311,10 @@ export default {
           pageSize: 30,
           checkedAddressList: [],
           addressList: [],
-          isLogin: !app.globalData.store.getters.userInfo ? true : !app.globalData.store.getters.mobile
+          isLogin: !app.globalData.store.getters.mobile
         },
         () => {
-          if (!app.globalData.store.getters.mobile || !app.globalData.store.getters.userInfo) {
+          if (!app.globalData.store.getters.mobile) {
             return
           } // 获取收件人地址簿
 
@@ -337,7 +337,7 @@ export default {
           addressList: []
         },
         () => {
-          if (!app.globalData.store.getters.mobile || !app.globalData.store.getters.userInfo) {
+          if (!app.globalData.store.getters.mobile) {
             return
           }
 
@@ -1012,7 +1012,7 @@ export default {
         mobile: ''
       })
 
-      if (!app.globalData.store.getters.mobile || !app.globalData.store.getters.userInfo) {
+      if (!app.globalData.store.getters.mobile) {
         return
       }
 

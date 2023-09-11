@@ -590,6 +590,7 @@
     >
       <printerList v-if="printerListVisible" @close="onClosePrinterList" @linkPrinter="onLinkPrinter"></printerList>
     </van-popup>
+    <privacy-pop></privacy-pop>
   </block>
 </template>
 
@@ -621,6 +622,7 @@ import {
 import { isBlank, isMobile, isMobileOrTel, validateAddress, parseAddAddress, changeTel, copyValue } from '@/utils/util'
 import { BleUtil } from '@/service/blePrinter.js'
 import { safeStateMixin } from '@/utils/mixins/safeStateMixin'
+import PrivacyPop from '@/components/privacyPop/privacyPopup.vue'
 
 const app = getApp()
 const helpUrl =
@@ -630,6 +632,7 @@ const utils = require('@/utils/util')
 const bleUtil = new BleUtil()
 export default {
   components: {
+    PrivacyPop,
     // iPopup,
     iIcon,
     iAddressCard,
@@ -783,7 +786,7 @@ export default {
    * 生命周期函数--监听页面加载
    */
   onLoad(options) {
-    if (!app.globalData.store.getters.mobile || !app.globalData.store.getters.userInfo) {
+    if (!app.globalData.store.getters.mobile) {
       return
     }
     this.getEfaceList()
@@ -1203,7 +1206,7 @@ export default {
      * 生命周期函数--监听页面显示
      */
     onShowClone3389() {
-      if (!app.globalData.store.getters.mobile || !app.globalData.store.getters.userInfo) {
+      if (!app.globalData.store.getters.mobile) {
         return
       }
       // this.send = uni.getStorageSync('invitationOrderSend');
@@ -1549,8 +1552,10 @@ export default {
 
     // 用户进入当前页的粘贴板提示
     handleCopyShow() {
+      console.log('handleCopyShow')
       uni.getClipboardData({
         success: copyText => {
+          console.log('copyText', copyText)
           if (
             (copyText.data === uni.getStorageSync('copyData') && uni.getStorageSync('isUseCopyData')) ||
             !copyText.data
@@ -1643,6 +1648,9 @@ export default {
               }
             }
           })
+        },
+        fail: err => {
+          console.log(err)
         }
       })
     },

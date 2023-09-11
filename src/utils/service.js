@@ -6,8 +6,8 @@ const { zcat } = require('./zcat.uni.min.js')
 
 const CONTENT_TYPE = 'application/x-www-form-urlencoded; charset=UTF-8'
 
-export const ENV = 'pro'
-const TAG = uni.getStorageSync('TAGValue') || 'kdgjv31890fat'
+export const ENV = 'test'
+const TAG = uni.getStorageSync('TAGValue') || 'kdgjv31910fat'
 
 export const baseUrl = {
   dev: 'https://kdgjxcx.gw-dev.ztosys.com',
@@ -935,23 +935,7 @@ export const wxGetUserInfo = () => {
         // 判断是否已经授权获取用户信息
         if (res.authSetting['scope.userInfo']) {
           // 获取用户信息
-          uni.getUserInfo({
-            withCredentials: false,
-            lang: 'zh_CN',
-            success: res => {
-              // console.log('获取用户信息成功', res)
-
-              if (getApp().globalData.store) {
-                getApp().globalData.store.dispatch('setState', { userInfo: res.userInfo })
-              }
-
-              resolve(true)
-            },
-            fail: err => {
-              console.log('获取用户信息失败，跳转到授权页面', err)
-              resolve(false)
-            }
-          })
+          resolve(true)
         } else {
           console.log('无权获取用户信息，跳转到授权页面', res)
           resolve(false)

@@ -170,6 +170,7 @@
         <view class="cancelPop" @tap="closeInvitationPopup">取消</view>
       </view>
     </van-popup>
+    <privacy-pop></privacy-pop>
   </block>
 </template>
 
@@ -190,12 +191,14 @@ import {
   bbkAddOrUpdateProduct,
   getDefaultShopInfo
 } from '../../utils/service'
+import PrivacyPop from '@/components/privacyPop/privacyPopup.vue'
 
 const app = getApp()
 const utils = require('../../utils/util')
 
 export default {
   components: {
+    PrivacyPop,
     iAddressCard,
     vanPopup,
     canvasdrawer,
@@ -241,7 +244,7 @@ export default {
    * 生命周期函数--监听页面加载
    */
   onLoad(options) {
-    if (!app.globalData.store.getters || !app.globalData.store.getters.userInfo) {
+    if (!app.globalData.store.getters || !app.globalData.store.getters.mobile) {
       return
     }
 
@@ -399,7 +402,16 @@ export default {
      */
     onShowClone3389() {
       this.getShareCode()
+      console.log('shareUserInfo', uni.getStorageSync('shareUserInfo'))
+      if (!uni.getStorageSync('shareUserInfo')) {
+        uni.setStorageSync('shareUserInfo', {
+          avatarUrl:
+            'https://thirdwx.qlogo.cn/mmopen/vi_32/POgEwh4mIHO4nibH0KlMECNjjGxQUq24ZEaGT4poC6icRiccVGKSyXwibcPq4BWmiaIGuG1icwxaQX6grC9VemZoJ8rg/132',
+          nickName: '微信用户'
+        })
+      }
       this.userInfo = uni.getStorageSync('shareUserInfo')
+      console.log(this.userInfo)
     },
 
     // 分享海报邀请
@@ -432,7 +444,7 @@ export default {
           idList.push(shopData.result)
         }
       } // 发送用户创建分享记录
-
+      console.log('userInfo', that.userInfo)
       addShevles({
         shopId: that.shopInfo.shopId,
         shevlesCode: that.shevlesCode,

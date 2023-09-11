@@ -13,12 +13,15 @@
 		</view>
 		
 		<view class="save-btn" @tap="save">保存</view>
+    <privacy-pop></privacy-pop>
 	</view>
 </template>
 
 <script>
 	import { uploadUrl } from '../../../../utils/service.js';
+  import PrivacyPop from '@/components/privacyPop/privacyPopup.vue'
 	export default {
+    components: { PrivacyPop },
 		data() {
 			return {
 				wxUser: {

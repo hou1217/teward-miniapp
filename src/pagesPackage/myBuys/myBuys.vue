@@ -152,7 +152,7 @@ export default {
       title: '我的购买'
     })
     this.setData({
-      isLogin: !app.globalData.store.getters.userInfo ? true : !app.globalData.store.getters.mobile
+      isLogin: !app.globalData.store.getters.mobile
     })
   },
   onShow() {
@@ -177,7 +177,7 @@ export default {
   methods: {
     async onShowClone3389() {
       this.setData({
-        isLogin: !app.globalData.store.getters.userInfo ? true : !app.globalData.store.getters.mobile
+        isLogin: !app.globalData.store.getters.mobile
       })
 
       const loginRes = await this.$handleUserLogin()

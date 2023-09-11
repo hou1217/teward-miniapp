@@ -126,6 +126,7 @@
       @getUserProfile="getUserProfile"
       @getUserInfo="getUserInfo"
     ></zto-wx-auth>
+    <privacy-pop></privacy-pop>
   </view>
 </template>
 <script>
@@ -152,10 +153,12 @@ import {
 import { addOrUpdateAddress, parseAddress } from '@/utils/service'
 import { filterSpace, filterSpaceAll, filterEmoji } from '@/utils/regExps'
 import { isAllFullS } from '@/utils/validateInfo'
+import PrivacyPop from '@/components/privacyPop/privacyPopup.vue'
 
 export default {
   name: 'newAddress',
   components: {
+    PrivacyPop,
     analysis,
     itemTop,
     region,
