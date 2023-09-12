@@ -163,6 +163,7 @@
         </button>
       </view>
     </van-popup>
+    <privacy-pop></privacy-pop>
   </block>
 </template>
 
@@ -178,15 +179,18 @@ import {
   querySupplierInfo,
   updateSupplierAgentRelationship
 } from '../../../utils/service'
+import PrivacyPop from '@/components/privacyPop/privacyPopup.vue'
 
 const app = getApp()
 export default {
   components: {
+    PrivacyPop,
     canvasdrawer,
     vanPopup
   },
   data() {
     return {
+      wxUser: {},
       selectedNav: 1,
 
       // 导航菜单，1：我的代理，2：我的供货商
@@ -241,7 +245,19 @@ export default {
   async onShow() {
     const loginRes = await this.$handleUserLogin()
     if (!loginRes) return
-
+    this.wxUser = uni.getStorageSync('shareUserInfo')
+    if (!this.wxUser) {
+      uni.setStorageSync('shareUserInfo', {
+        avatarUrl:
+          'https://fscdn.zto.com/fs21/M02/49/68/CgRRhGOYLPOAcnGPAAAN75Th1oo411.png',
+        nickName: '微信用户'
+      })
+      this.wxUser = {
+        avatarUrl:
+          'https://fscdn.zto.com/fs21/M02/49/68/CgRRhGOYLPOAcnGPAAAN75Th1oo411.png',
+        nickName: '微信用户'
+      }
+    }
     this.setData({
       mySupplierList: [],
       // 我的供货商列表数据
@@ -316,7 +332,7 @@ export default {
    */
   onShareAppMessage() {
     return {
-      title: `${app.globalData.store.getters.userInfo.nickName}邀请你加入代理，订单可提交他`,
+      title: `${this.wxUser.nickName}邀请你加入代理，订单可提交他`,
       imageUrl: this.QRCode,
       path: `/pages/index/index?scene=code:${this.qrCodeCode};type:2`
     }
@@ -461,7 +477,7 @@ export default {
             },
             {
               type: 'image',
-              url: app.globalData.store.getters.userInfo.avatarUrl,
+              url: this.wxUser.avatarUrl,
               top: 20,
               left: 20,
               width: 44,
@@ -469,7 +485,7 @@ export default {
             },
             {
               type: 'text',
-              content: `${app.globalData.store.getters.userInfo.nickName}(微信昵称)`,
+              content: `${this.wxUser.nickName}(微信昵称)`,
               fontSize: 14,
               color: '#333',
               textAlign: 'left',
