@@ -162,8 +162,7 @@
     <privacy-pop></privacy-pop>
   </block>
 </template>
-<script module='f' lang='wxs' src='../../utils/filter.wxs'>
-</script>
+<script module="f" lang="wxs" src="../../utils/filter.wxs"></script>
 <script>
 import vanPopup from '@/components/popup/index'
 import PrivacyPop from '@/components/privacyPop/privacyPopup.vue'
@@ -463,7 +462,7 @@ export default {
         uni.setStorageSync('shareUserInfo', {
           avatarUrl:
             'https://thirdwx.qlogo.cn/mmopen/vi_32/POgEwh4mIHO4nibH0KlMECNjjGxQUq24ZEaGT4poC6icRiccVGKSyXwibcPq4BWmiaIGuG1icwxaQX6grC9VemZoJ8rg/132',
-          nickname: '微信用户'
+          nickName: '微信用户'
         })
       }
       this.jumpRouterUrl(url, eventid)

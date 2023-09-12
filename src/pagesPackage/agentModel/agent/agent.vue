@@ -246,15 +246,14 @@ export default {
     const loginRes = await this.$handleUserLogin()
     if (!loginRes) return
     this.wxUser = uni.getStorageSync('shareUserInfo')
+    console.log('onShow', this.wxUser)
     if (!this.wxUser) {
       uni.setStorageSync('shareUserInfo', {
-        avatarUrl:
-          'https://fscdn.zto.com/fs21/M02/49/68/CgRRhGOYLPOAcnGPAAAN75Th1oo411.png',
+        avatarUrl: 'https://fscdn.zto.com/fs21/M02/49/68/CgRRhGOYLPOAcnGPAAAN75Th1oo411.png',
         nickName: '微信用户'
       })
       this.wxUser = {
-        avatarUrl:
-          'https://fscdn.zto.com/fs21/M02/49/68/CgRRhGOYLPOAcnGPAAAN75Th1oo411.png',
+        avatarUrl: 'https://fscdn.zto.com/fs21/M02/49/68/CgRRhGOYLPOAcnGPAAAN75Th1oo411.png',
         nickName: '微信用户'
       }
     }
@@ -331,6 +330,7 @@ export default {
    * 用户点击右上角分享
    */
   onShareAppMessage() {
+    console.log(this.wxUser)
     return {
       title: `${this.wxUser.nickName}邀请你加入代理，订单可提交他`,
       imageUrl: this.QRCode,
