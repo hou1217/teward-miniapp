@@ -29,7 +29,7 @@ export const wxPay = {
               return
             }
             uni.hideLoading()
-            resolve({ flag: false, message: payRes.message || '网络异常，请稍后重试' })
+            resolve({ flag: false, statusCode: payRes.statusCode, message: payRes.message || '网络异常，请稍后重试' })
           })
           .catch(err => {
             uni.hideLoading()
