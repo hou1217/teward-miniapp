@@ -112,6 +112,7 @@
       @getUserProfile="getUserProfile"
       @getUserInfo="getUserInfo"
     ></zto-wx-auth>
+    <privacy-pop></privacy-pop>
   </view>
 </template>
 
@@ -129,11 +130,13 @@ import tabList from './components/tabList/tabList.vue'
 import footerAfterSalesAdd from './components/footerAfterSalesAdd/index.vue'
 import { commonMixin } from '@/utils/mixins/commonMixin'
 import { afterSalesCommon } from '@/my/mixins/afterSalesCommon'
+import PrivacyPop from '@/components/privacyPop/privacyPopup.vue'
 
 // 配置信息
 const app = getApp()
 export default {
   components: {
+    PrivacyPop,
     tabList,
     MescrollUni,
     footerAfterSalesAdd,

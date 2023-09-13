@@ -61,14 +61,17 @@
       温馨提示：
       {{ shopInfo.jumpPageDesc }}
     </view>
+    <privacy-pop></privacy-pop>
   </view>
 </template>
 
 <script>
 import { setJuanPiKey, getShopsBaseInfoApi } from '../../../../utils/service'
+import PrivacyPop from '@/components/privacyPop/privacyPopup.vue'
 
 const app = getApp()
 export default {
+  components: { PrivacyPop },
   data() {
     return {
       shopInfo: {},

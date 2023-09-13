@@ -152,6 +152,7 @@
         <!-- 公司省市区选择 -->
         <region id="companyRegion" ref="companyRegionRef" :region-txt="region" @confirmDate="confirmCompanyRegion" />
         <!-- 公司省市区选择 -->
+      <privacy-pop></privacy-pop>
     </block>
 </template>
 
@@ -160,10 +161,13 @@ import region from '../../../components/region/region';
 // pagesPackage/agentModel/applyAgent/applyAgent.js
 import { parseAddress, addSupplierAgentRelationship, miniUpdateAgentInfo, getCustomerUserInfo } from '../../../utils/service';
 import { isBlank, isMobileOrTel, validateAddress } from '../../../utils/util';
+import PrivacyPop from '@/components/privacyPop/privacyPopup.vue'
+
 const app = getApp();
 export default {
     components: {
-        region
+        region,
+      PrivacyPop
     },
     data() {
         return {

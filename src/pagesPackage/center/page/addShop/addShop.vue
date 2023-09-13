@@ -21,14 +21,19 @@
         <image class="arrow" src="https://fscdn.zto.com/fs21/M01/AC/8C/CgRRhWOGx0WAKcgwAAACZt_HDYE216.png"> </image>
       </view>
     </view>
+    <privacy-pop></privacy-pop>
   </view>
 </template>
 
 <script>
 // pagesPackage/center/page/addShop/addShop.js
 import { getShopsBaseInfoApi } from '../../../../utils/service'
+import PrivacyPop from '@/components/privacyPop/privacyPopup.vue'
 
 export default {
+  components: {
+    PrivacyPop
+  },
   data() {
     return {
       shopList: [

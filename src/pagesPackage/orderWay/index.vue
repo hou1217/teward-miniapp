@@ -106,12 +106,14 @@
         </button>
       </view>
     </van-popup>
+    <privacy-pop></privacy-pop>
   </view>
 </template>
 
 <script>
 import vanPopup from '@/components/popup/index'
 import { getTraceInfo, wxGetUserInfo, login } from '../../utils/service'
+import PrivacyPop from '@/components/privacyPop/privacyPopup.vue'
 
 const utils = require('../../utils/util')
 const QQMapWX = require('../../utils/qqmap-wx-jssdk.min.js')
@@ -158,6 +160,7 @@ const autoScale = mapData => {
 }
 export default {
   components: {
+    PrivacyPop,
     vanPopup
   },
   data() {

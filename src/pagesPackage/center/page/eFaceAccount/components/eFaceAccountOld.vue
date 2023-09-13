@@ -523,7 +523,7 @@ export default {
      */
     onShowClone3389() {
       // this.searchData(app.globalData.eFaceTamp);
-      if (!app.globalData.store.getters.mobile || !app.globalData.store.getters.userInfo) {
+      if (!app.globalData.store.getters.mobile) {
         this.handleUserAuth()
         return
       }

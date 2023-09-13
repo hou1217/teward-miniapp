@@ -45,13 +45,16 @@
         <view class="save">
             <view class="save-btn" @tap.stop.prevent="uploadFile">保存</view>
         </view>
+      <privacy-pop></privacy-pop>
     </view>
 </template>
 
 <script>
 import { bbkAddOrUpdateProduct, uploadUrl } from '@/utils/service.js';
+import PrivacyPop from '@/components/privacyPop/privacyPopup.vue'
 const utils = require('@/utils/util.js');
 export default {
+  components: { PrivacyPop },
     data() {
         return {
             list: {
