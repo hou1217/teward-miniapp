@@ -159,11 +159,14 @@
       />
       <view class="tagValue-btn" @click="changeTagValue">修改多动态环境tag</view>
     </view>
+    <privacy-pop></privacy-pop>
   </block>
 </template>
 <script module="f" lang="wxs" src="../../utils/filter.wxs"></script>
 <script>
 import vanPopup from '@/components/popup/index'
+import PrivacyPop from '@/components/privacyPop/privacyPopup.vue'
+
 import {
   getCustomerUserInfo,
   wxGetUserInfo,
@@ -181,7 +184,8 @@ const app = getApp()
 
 export default {
   components: {
-    vanPopup
+    vanPopup,
+    PrivacyPop
   },
   data() {
     return {
@@ -455,23 +459,13 @@ export default {
       }
       this.isLoading = false
       if (!uni.getStorageSync('shareUserInfo')) {
-        uni.getUserProfile({
-          desc: '获取用户昵称和头像', // 声明获取用户个人信息后的用途，后续会展示在弹窗中，请谨慎填写
-          success: res => {
-            console.log(res)
-            this.setData({
-              wxUser: res.userInfo
-            })
-            uni.setStorageSync('shareUserInfo', res.userInfo)
-            this.jumpRouterUrl(url, eventid)
-          },
-          fail: res => {
-            console.log(res)
-          }
+        uni.setStorageSync('shareUserInfo', {
+          avatarUrl:
+            'https://thirdwx.qlogo.cn/mmopen/vi_32/POgEwh4mIHO4nibH0KlMECNjjGxQUq24ZEaGT4poC6icRiccVGKSyXwibcPq4BWmiaIGuG1icwxaQX6grC9VemZoJ8rg/132',
+          nickName: '微信用户'
         })
-      } else {
-        this.jumpRouterUrl(url, eventid)
       }
+      this.jumpRouterUrl(url, eventid)
     },
     jumpRouterUrl(url, eventid) {
       if (eventid === 'online_services') {
@@ -506,32 +500,6 @@ export default {
       uni.navigateTo({
         url: '/my/userInfo/userInfo'
       })
-      // if (!uni.getStorageSync('shareUserInfo')) {
-      // 	uni.navigateTo({
-      // 		url: '/pagesPackage/center/page/nickAndPhoto/index'
-      // 	});
-      // 	return
-      // 	// uni.getUserProfile({
-      // 	// 	desc: '获取用户昵称和头像', // 声明获取用户个人信息后的用途，后续会展示在弹窗中，请谨慎填写
-      // 	// 	success: (res) => {
-      // 	// 		console.log(res)
-      // 	// 		this.setData({
-      // 	// 			wxUser: res.userInfo
-      // 	// 		});
-      // 	// 		uni.setStorageSync('shareUserInfo', res.userInfo)
-      // 	// 		uni.navigateTo({
-      // 	// 			url: '/my/userInfo/userInfo'
-      // 	// 		});
-      // 	// 	},
-      // 	// 	fail: (res) => {
-      // 	// 		console.log(res)
-      // 	// 	}
-      // 	// })
-      // } else {
-      // 	uni.navigateTo({
-      // 		url: '/my/userInfo/userInfo'
-      // 	});
-      // }
     },
 
     /**

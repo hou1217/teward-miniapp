@@ -40,6 +40,7 @@
     ></moreOperations>
     <!-- 数据为空时 -->
     <empty v-if="!isLogin" :is-empty="isEmpty"></empty>
+    <privacy-pop></privacy-pop>
   </view>
 
   <!--
@@ -55,12 +56,13 @@ import searchTime from '@/components/searchTime/searchTime'
 import empty from '@/components/empty/empty'
 import print from '../components/print/print'
 import moreOperations from '@/components/moreOperations/moreOperations'
+import PrivacyPop from '@/components/privacyPop/privacyPopup.vue'
 import { getUserHobby } from '@/utils/service'
 import { event } from '@/utils/util'
-
 const app = getApp()
 export default {
   components: {
+    PrivacyPop,
     searchTime,
     empty,
     print,
@@ -102,11 +104,11 @@ export default {
     this.searchTime = this.$refs.searchTime
     // console.log(app.globalData.store.getters.userInfo);
     this.setData({
-      isLogin: !app.globalData.store.getters.userInfo ? true : !app.globalData.store.getters.mobile,
+      isLogin: !app.globalData.store.getters.mobile,
       hobbyMaskShow: uni.getStorageSync('hobby')
     })
 
-    if (!app.globalData.store.getters.mobile || !app.globalData.store.getters.userInfo) {
+    if (!app.globalData.store.getters.mobile) {
       return
     }
     uni.setStorageSync('choicePhoneList', [])
@@ -130,7 +132,7 @@ export default {
       curr: 3
     })
     this.setData({
-      isLogin: !app.globalData.store.getters.userInfo ? true : !app.globalData.store.getters.mobile
+      isLogin: !app.globalData.store.getters.mobile
     })
     uni.removeStorageSync('newOrder')
   },
@@ -144,7 +146,7 @@ export default {
    * 页面相关事件处理函数--监听用户下拉动作
    */
   onPullDownRefresh() {
-    if (!app.globalData.store.getters.mobile || !app.globalData.store.getters.userInfo) {
+    if (!app.globalData.store.getters.mobile) {
       return
     }
 
@@ -232,7 +234,7 @@ export default {
 
     // 搜索框查询
     searchEvent(e) {
-      if (!app.globalData.store.getters.mobile || !app.globalData.store.getters.userInfo) {
+      if (!app.globalData.store.getters.mobile) {
         return
       }
 
@@ -271,7 +273,7 @@ export default {
     },
 
     onShowLoad() {
-      const isLogin = !app.globalData.store.getters.userInfo ? true : !app.globalData.store.getters.mobile
+      const isLogin = !app.globalData.store.getters.mobile
 
       if (this.isLogin != isLogin) {
         this.refreshEvent()
@@ -294,7 +296,7 @@ export default {
             curr: 3
           })
         } else {
-          if (!app.globalData.store.getters.mobile || !app.globalData.store.getters.userInfo) {
+          if (!app.globalData.store.getters.mobile) {
             return
           }
 
@@ -314,7 +316,7 @@ export default {
         }
       })
       this.setData({
-        isLogin: !app.globalData.store.getters.userInfo ? true : !app.globalData.store.getters.mobile,
+        isLogin: !app.globalData.store.getters.mobile,
         refreshFlag: false
       })
 

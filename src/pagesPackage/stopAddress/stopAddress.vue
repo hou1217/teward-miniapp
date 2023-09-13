@@ -182,6 +182,7 @@
         </view>
       </van-popup>
     </view>
+    <privacy-pop></privacy-pop>
   </view>
 </template>
 
@@ -191,6 +192,7 @@ import region from '../../components/region/region'
 import { list } from '../../service/data.js'
 import { canArriveMini } from '../../utils/service'
 import cusStopAddress from './cusStopAddress'
+import PrivacyPop from '@/components/privacyPop/privacyPopup.vue'
 
 const app = getApp()
 // #ifdef MP-WEIXIN
@@ -201,6 +203,7 @@ const utils = require('../../utils/util')
 
 export default {
   components: {
+    PrivacyPop,
     vanPopup,
     region,
     cusStopAddress
