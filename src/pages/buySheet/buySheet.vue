@@ -110,6 +110,10 @@
         >
         <view v-if="isSettlementMode" class="type-value">线下结算</view>
       </view>
+      <view v-if="contractSubject" class="sheet-type">
+        <view class="type-title">合同主体</view>
+        <view class="type-value">{{contractSubject}}</view>
+      </view>
       <view
         class="sheet-type last linefeed"
         :class="{
@@ -284,6 +288,7 @@ export default {
   },
   data() {
     return {
+      contractSubject: '',
       platfrom: getPlatform(),
       PAY_TYPE,
       item: null, // 用于做手机号验证
@@ -374,6 +379,9 @@ export default {
     if (this.loginStauts) {
       if (this.from === 'center' && this.isFirstLoad) {
         this.getDefaultHistory()
+      } else {
+        const payPrice = this.getPayPrice()
+        this.contractSubject = payPrice.contractSubject
       }
       this.walletRegisterQuery()
       this.getNumList()
@@ -407,6 +415,7 @@ export default {
           siteCode: result.siteCode,
           siteName: result.siteName
         }
+        this.contractSubject = result.contractSubject
         const objEleNo = {
           shopName: result.shopName,
           desc: result.desc,
@@ -843,7 +852,24 @@ export default {
         })
         return false
       }
-
+      // #ifdef MP-WEIXIN
+      if (this.contractSubject && this.payTyper === 1) {
+        uni.showToast({
+          title: '当前仅支持支付宝支付，其他支付渠道优化中',
+          icon: 'none',
+          mask: true
+        })
+        return
+      }
+      // #endif
+      if (this.contractSubject && this.payTyper === 2) {
+        uni.showToast({
+          title: '当前仅支持支付宝支付，其他支付渠道优化中',
+          icon: 'none',
+          mask: true
+        })
+        return
+      }
       if (
         !this.sheetAmount ||
         (payPrice.settlementMode === PAY_TYPE.OFFLINEMONTHLY &&
@@ -1160,9 +1186,14 @@ export default {
     },
     // 跳转代扣签约页面
     toPaySignCenter(walletRes) {
+      const signUrl = SceneWallet.getSignUrl({
+        bizScene: 'INNER_SCENE_WALLET',
+        bindToken: walletRes.result.walletBindToken,
+        returnUrl: walletRes.result.withHoldSignUrl
+      })
       my.paySignCenter({
-        signStr: walletRes.result.withHoldSignUrl,
-        success: res => {
+        signStr: signUrl,
+        success: result => {
           switch (result.resultStatus) {
             case '7000':
               uni.showToast({
