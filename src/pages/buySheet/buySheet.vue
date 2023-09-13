@@ -953,6 +953,15 @@ export default {
         }
       } else if (!orderRes.status && orderRes.statusCode === 501) {
         that.inProgressOrder(orderRes.message)
+      } else if (!orderRes.status && orderRes.statusCode === 118) {
+        uni.showModal({
+          title: '温馨提示',
+          content: orderRes.message,
+          showCancel: false,
+          confirmText: '我知道了',
+          confirmColor: '#006aff',
+          success(res) {}
+        })
       } else {
         that.paySwitch = true
         uni.hideLoading()
@@ -983,6 +992,15 @@ export default {
         uni.hideLoading()
       } else if (!orderRes.status && orderRes.statusCode === 501) {
         that.inProgressOrder(orderRes.message)
+      } else if (!orderRes.status && orderRes.statusCode === 118) {
+        uni.showModal({
+          title: '温馨提示',
+          content: orderRes.message,
+          showCancel: false,
+          confirmText: '我知道了',
+          confirmColor: '#006aff',
+          success(res) {}
+        })
       } else {
         uni.hideLoading()
         showTip(orderRes.message, '', 2000)
@@ -1048,6 +1066,15 @@ export default {
         }
       } else if (!orderRes.status && orderRes.statusCode === 501) {
         that.inProgressOrder(orderRes.message)
+      } else if (!orderRes.status && orderRes.statusCode === 118) {
+        uni.showModal({
+          title: '温馨提示',
+          content: orderRes.message,
+          showCancel: false,
+          confirmText: '我知道了',
+          confirmColor: '#006aff',
+          success(res) {}
+        })
       } else {
         that.paySwitch = true
         uni.hideLoading()
