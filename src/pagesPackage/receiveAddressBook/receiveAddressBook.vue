@@ -163,7 +163,7 @@ import {
   wxGetUserInfo,
   login
 } from '../../utils/service.js'
-import { isBlank, isMobile, isMobileOrTel, changeTel } from '../../utils/util'
+import { isBlank, isMobile, isMobileOrTelAndVirtualTel, changeTel } from '../../utils/util'
 
 const app = getApp()
 export default {
@@ -1048,7 +1048,7 @@ export default {
         return false
       }
 
-      if (!isMobileOrTel(address.phone)) {
+      if (!isMobileOrTelAndVirtualTel(address.phone)) {
         return false
       }
 

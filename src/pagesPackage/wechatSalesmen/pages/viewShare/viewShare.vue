@@ -81,7 +81,7 @@ import receiverInfo from '../../../components/receiverInfo/receiverInfo'
 import footerSubmit from '@/pagesPackage/components/footerSubmit/footerSubmit'
 import { bbkAddOrder, wxGetUserInfo } from '@/utils/service.js'
 import { dto } from '@/utils/userDto'
-import { isAllFull } from '@/utils/validateInfo'
+import { isAllFullS } from '@/utils/validateInfo'
 
 const utils = require('@/utils/util.js')
 
@@ -431,7 +431,7 @@ export default {
       const receive = this.receive
       for (let i = 0; i < receive.length; i++) {
         const obj = receive[i]
-        if (!isAllFull(obj)) {
+        if (!isAllFullS(obj)) {
           return false
         }
       }
