@@ -79,6 +79,7 @@
         </button>
       </view>
     </van-popup>
+    <privacy-pop></privacy-pop>
   </block>
 </template>
 
@@ -86,13 +87,15 @@
 import vanPopup from '@/components/popup/index'
 import { profileGetMiniAppShops, wxGetUserInfo, login, getShopsBaseInfoApi } from '@/utils/service'
 import { showToast } from '@/utils/util'
+import PrivacyPop from '@/components/privacyPop/privacyPopup.vue'
 
 const app = getApp()
 const helpUrl =
   'https://mp.weixin.qq.com/s?__biz=MzI4NTkzODEzMQ==&mid=2247484001&idx=1&sn=86e5b07af6d27f14492bc38cd9b1299f&chksm=ebe5dadddc9253cb06e181d8bcf4e719b597aff3ede5a69c8b151145851be7759a98eafb94df&token=607191495&lang=zh_CN#rd'
 export default {
   components: {
-    vanPopup
+    vanPopup,
+    PrivacyPop
   },
   data() {
     return {

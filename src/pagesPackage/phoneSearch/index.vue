@@ -267,6 +267,7 @@
         </view>
       </view>
     </van-popup>
+    <privacy-pop></privacy-pop>
   </block>
 </template>
 
@@ -276,12 +277,14 @@ import timePicker from '../../components/time-picker/index'
 import { queryOrderNumMixin } from '@/pagesPackage/mixins/queryOrderNumMixin'
 import { getBills, login, wxGetUserInfo } from '../../utils/service'
 import { formatDate, mGetDate, isNumber } from '../../utils/util'
+import PrivacyPop from '@/components/privacyPop/privacyPopup.vue'
 
 const utils = require('../../utils/util')
 
 const app = getApp()
 export default {
   components: {
+    PrivacyPop,
     timePicker,
     vanPopup
   },
@@ -375,11 +378,13 @@ export default {
     }
 
     const isShowPrompt = uni.getStorageSync('isShowPrompt')
+    console.log("app.globalData.store.getters.mobile", app.globalData.store.getters.mobile)
     this.setData({
-      isLogin: !app.globalData.store.getters.userInfo ? true : !app.globalData.store.getters.mobile,
+      isLogin: !app.globalData.store.getters.mobile,
       date: formatDate(new Date(), '-', 'month'),
       isShowPrompt: !isShowPrompt
     })
+    console.log("isLogin", this.isLogin)
     this.navSelected = options.navSelected ? JSON.parse(options.navSelected) : 1
     setTimeout(() => {
       if (this.navSelected === 1) {
@@ -406,7 +411,7 @@ export default {
       this.allHistoryList = uni.getStorageSync('historyList') || {}
 
       that.setData({
-        isLogin: !getApp().globalData.store.getters.userInfo ? true : !getApp().globalData.store.getters.mobile,
+        isLogin: !getApp().globalData.store.getters.mobile,
         historyList: this.allHistoryList[this.openId] || []
       })
     } catch (e) {
@@ -518,7 +523,7 @@ export default {
     async handleToLogin() {
       const loginRes = await this.$handleUserLogin()
       if (loginRes) {
-        this.isLogin = !app.globalData.store.getters.userInfo ? true : !app.globalData.store.getters.mobile
+        this.isLogin = !app.globalData.store.getters.mobile
         this.searchOrderList()
       }
     },

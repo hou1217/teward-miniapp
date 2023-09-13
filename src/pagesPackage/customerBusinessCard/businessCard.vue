@@ -286,7 +286,7 @@ export default {
     // 微信 - 登录判断方法
     needLoginWechat() {
       return new Promise(resolve => {
-        if (!app.globalData.store.getters.mobile || !app.globalData.store.getters.userInfo) {
+        if (!app.globalData.store.getters.mobile) {
           wxGetUserInfo().then(res => {
             if (!res) {
               this.setData({
@@ -294,7 +294,7 @@ export default {
               })
               return false
             }
-            if (!app.globalData.store.getters.mobile || !app.globalData.store.getters.userInfo) {
+            if (!app.globalData.store.getters.mobile) {
               wxLogin()
                 .then(res => miniappLogin(res))
                 .then(res => {
