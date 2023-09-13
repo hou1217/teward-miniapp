@@ -61,12 +61,15 @@
       <button @tap.stop.prevent="alreadyPrint">查看订单</button>
       <button @tap.stop.prevent="againSend">继续寄件</button>
     </view>
+    <privacy-pop></privacy-pop>
   </view>
 </template>
 
 <script>
 import { selectOrderInfos } from '@/utils/service';
+import PrivacyPop from '@/components/privacyPop/privacyPopup.vue'
 export default {
+  components: { PrivacyPop },
   data() {
     return {
       toView: 'red',

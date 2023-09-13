@@ -712,7 +712,7 @@ export default {
      */
     onShowClone3389() {
       // this.searchData(app.globalData.eFaceTamp);
-      if (!app.globalData.store.getters.mobile || !app.globalData.store.getters.userInfo) {
+      if (!app.globalData.store.getters.mobile) {
         this.handleUserAuth()
         return
       }
@@ -987,7 +987,7 @@ export default {
 
     // 判断登录授权
     handleUserAuth() {
-      if (!app.globalData.store.getters.mobile || !app.globalData.store.getters.userInfo) {
+      if (!app.globalData.store.getters.mobile) {
         wxGetUserInfo().then(res => {
           if (!res) {
             this.setData({
