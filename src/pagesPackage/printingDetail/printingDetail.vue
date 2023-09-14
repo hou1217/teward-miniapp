@@ -40,6 +40,7 @@
       @refresh="refreshEvent"
       @print="printDetail"
     ></moreOperations>
+    <privacy-pop></privacy-pop>
   </view>
 </template>
 
@@ -49,11 +50,13 @@ import printDetail from '../components/printDetail/printDetail'
 import { selectOrderInfoV2, cancelProxyOrder } from '@/utils/service'
 import wxbarcode from '@/components/barcode/index'
 import { event } from '@/utils/util'
+import PrivacyPop from '@/components/privacyPop/privacyPopup.vue'
 
 const utils = require('@/utils/util')
 
 export default {
   components: {
+    PrivacyPop,
     moreOperations,
     printDetail
   },

@@ -125,6 +125,7 @@
         </button>
       </view>
     </van-popup>
+    <privacy-pop></privacy-pop>
   </block>
 </template>
 
@@ -134,12 +135,14 @@ import { queryDeviceDeploy, cloudPrintScan, wxGetUserInfo, login } from '@/utils
 import { BleUtil } from '@/service/blePrinter'
 import { getQueryVariable } from '@/utils/util.js'
 import bottomPrinter from '../../../components/bottomPrinter/bottomPrinter'
+import PrivacyPop from '@/components/privacyPop/privacyPopup.vue'
 
 const app = getApp()
 var scanTimeout = null
 const bleUtil = new BleUtil()
 export default {
   components: {
+    PrivacyPop,
     vanPopup,
     bottomPrinter
   },
@@ -202,7 +205,7 @@ export default {
       keepAlived: app.globalData.store.getters.keepAlived
     })
 
-    if (!app.globalData.store.getters.mobile || !app.globalData.store.getters.userInfo) {
+    if (!app.globalData.store.getters.mobile) {
       return
     }
 
@@ -241,7 +244,7 @@ export default {
     onShowClone3389() {
       this.refreshUserLasePrinter()
 
-      if (!app.globalData.store.getters.mobile || !app.globalData.store.getters.userInfo) {
+      if (!app.globalData.store.getters.mobile) {
         return
       }
 

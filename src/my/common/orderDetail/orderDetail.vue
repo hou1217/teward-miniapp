@@ -188,6 +188,7 @@
                 <text v-if="list.collectionMoney > 0">{{ list.collectionMoney ? list.collectionMoney : '' }}元</text>
             </view> -->
     </view>
+    <privacy-pop></privacy-pop>
   </view>
 </template>
 
@@ -206,11 +207,13 @@ import {
   pddReceiverName
 } from '@/utils/service'
 import wxbarcode from '@/components/barcode/index'
+import PrivacyPop from '@/components/privacyPop/privacyPopup.vue'
 
 const utils = require('@/utils/util')
 
 const app = getApp()
 export default {
+  components: { PrivacyPop },
   data() {
     return {
       reel: '/static/pages/images/reel.png',

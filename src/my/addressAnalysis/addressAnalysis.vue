@@ -54,6 +54,7 @@
       </view>
     </van-popup>
     <analysisTipsUp ref="analysisTipsUp" :btnList="btnList"></analysisTipsUp>
+    <privacy-pop></privacy-pop>
   </view>
 </template>
 
@@ -65,9 +66,11 @@ import analysisTipsUp from '../components/analysisTipsUp/analysisTipsUp'
 
 import { parseAddress, wxGetUserInfo, login } from '@/utils/service'
 import { isBlank, validateAddress } from '@/utils/util'
+import PrivacyPop from '@/components/privacyPop/privacyPopup.vue'
 
 export default {
   components: {
+    PrivacyPop,
     vanPopup,
     analysisTips,
     analysisTipsUp,

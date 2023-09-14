@@ -55,7 +55,7 @@ export const commonMixin = {
     queryHandleUserAuth() {
       return new Promise((resolve, reject) => {
         const app = getApp()
-        if (!app.globalData.store.getters.mobile || !app.globalData.store.getters.userInfo) {
+        if (!app.globalData.store.getters.mobile) {
           const des = this.queryLogin()
           resolve(des)
           return

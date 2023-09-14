@@ -118,6 +118,7 @@
       @getUserProfile="getUserProfile"
       @getUserInfo="getUserInfo"
     ></zto-wx-auth>
+    <privacy-pop></privacy-pop>
   </view>
 </template>
 <script>
@@ -130,9 +131,11 @@ import { imageRecognitionMixin } from '@/utils/mixins/imageRecognitionMixin'
 import { showWorkOrderDetailApi, createWorkOrderApi } from '@/utils/service'
 import { TASKSTEPS } from '@/constants/constants'
 import { afterSalesCommon } from '@/my/mixins/afterSalesCommon'
+import PrivacyPop from '@/components/privacyPop/privacyPopup.vue'
 
 export default {
   components: {
+    PrivacyPop,
     footerBtns
   },
   mixins: [commonMixin, afterSalesCommon, imageRecognitionMixin],

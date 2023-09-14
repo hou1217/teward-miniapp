@@ -126,13 +126,17 @@
         </view>
       </view>
     </van-popup>
+    <privacy-pop></privacy-pop>
   </block>
 </template>
-<script module="filter" lang="wxs" src="@/utils/filter.wxs"></script>
+<script module='filter' lang='wxs' src='@/utils/filter.wxs'>
+</script>
 <script>
 import searchTime from '@/components/searchTime/searchTime'
 import vanPopup from '@/components/popup/index'
 import iPopup from '@/components/popup/index'
+import PrivacyPop from '@/components/privacyPop/privacyPopup.vue'
+
 // pages/bill-management/bill-management.js
 import {
   GetProtocolDetailsByUser,
@@ -147,6 +151,7 @@ const helpUrl = 'https://mp.weixin.qq.com/s/sh_LZkLbV4UvHR3Ch9xzqQ'
 var startPoint
 export default {
   components: {
+    PrivacyPop,
     searchTime,
     vanPopup,
     iPopup

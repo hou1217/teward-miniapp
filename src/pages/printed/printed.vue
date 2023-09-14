@@ -36,6 +36,7 @@
     ></moreOperations>
     <!-- 数据为空时 -->
     <empty v-if="!isLogin" :is-empty="isEmpty"></empty>
+    <privacy-pop></privacy-pop>
   </view>
 </template>
 
@@ -44,9 +45,11 @@ import searchTime from '@/components/searchTime/searchTime'
 import empty from '@/components/empty/empty'
 import print from '../components/print/print'
 import moreOperations from '@/components/moreOperations/moreOperations'
+import PrivacyPop from '@/components/privacyPop/privacyPopup.vue'
 const app = getApp()
 export default {
   components: {
+    PrivacyPop,
     searchTime,
     empty,
     print,
@@ -81,18 +84,18 @@ export default {
     }
 
     this.setData({
-      isLogin: !app.globalData.store.getters.userInfo ? true : !app.globalData.store.getters.mobile
+      isLogin: !app.globalData.store.getters.mobile
     })
   },
   // 生命周期函数--监听页面加载
   onLoad(options) {
     this.setData({
-      isLogin: !app.globalData.store.getters.userInfo ? true : !app.globalData.store.getters.mobile
+      isLogin: !app.globalData.store.getters.mobile
     })
   },
   onShow() {
     // 每次点击进行数据刷新
-    const isLogin = !app.globalData.store.getters.userInfo ? true : !app.globalData.store.getters.mobile
+    const isLogin = !app.globalData.store.getters.mobile
 
     if (this.isLogin != isLogin) {
       this.refreshList()
