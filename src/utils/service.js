@@ -8,7 +8,7 @@ const CONTENT_TYPE = 'application/x-www-form-urlencoded; charset=UTF-8'
 
 export const ENV = 'test'
 
-const TAG = uni.getStorageSync('TAGValue') || 'kdgjv31850dev'
+const TAG = uni.getStorageSync('TAGValue') || 'kdgjv31850fat'
 
 export const baseUrl = {
   dev: 'https://kdgjxcx.gw-dev.ztosys.com',
