@@ -62,6 +62,7 @@
         </button>
       </view>
     </van-popup>
+    <privacy-pop></privacy-pop>
   </block>
 </template>
 
@@ -71,10 +72,12 @@ import order from '@/components/orderList/orderList'
 import vanPopup from '@/components/popup/index'
 import empty from '@/components/empty/empty'
 import { searchMini, wxGetUserInfo, login } from '@/utils/service'
+import PrivacyPop from '@/components/privacyPop/privacyPopup.vue'
 
 const app = getApp()
 export default {
   components: {
+    PrivacyPop,
     searchTime,
     order,
     vanPopup,

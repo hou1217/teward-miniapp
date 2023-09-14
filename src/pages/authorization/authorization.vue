@@ -40,6 +40,7 @@
         ><text @tap.stop.prevent="openAgreement">、《隐私政策协议》</text></view
       >
     </view>
+    <privacy-pop></privacy-pop>
   </view>
 </template>
 
@@ -48,11 +49,13 @@ import { login, wechatAuthBind, wxGetUserInfo, loginWithAlipay, pcHost } from '.
 import { getPlatform } from '@/utils/compatible'
 import { tryGoToNewBill } from '../../utils/newBill'
 import { dto } from '@/utils/userDto.js'
+import PrivacyPop from '@/components/privacyPop/privacyPopup'
 
 const utils = require('../../utils/util')
 
 const app = getApp()
 export default {
+  components: { PrivacyPop },
   data() {
     return {
       platfrom: getPlatform(),

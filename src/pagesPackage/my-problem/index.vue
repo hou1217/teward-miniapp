@@ -109,17 +109,22 @@
         @confirm="complete"
       ></textarea>
     </van-popup>
+    <privacy-pop></privacy-pop>
   </block>
 </template>
-<script module="filter" lang="wxs" src="@/utils/filter.wxs"></script>
+<script module='filter' lang='wxs' src='@/utils/filter.wxs'>
+</script>
 <script>
 import vanPopup from '@/components/popup/index'
 import empty from '@/components/empty/empty'
 import searchTime from '@/components/searchTime/searchTime'
 import { getProblemOrders, replyProblem, countMiniProblemInfo } from '@/utils/service.js'
 import { formatDate } from '@/utils/util'
+import PrivacyPop from '@/components/privacyPop/privacyPopup.vue'
+
 export default {
   components: {
+    PrivacyPop,
     vanPopup,
     empty,
     searchTime

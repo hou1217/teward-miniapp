@@ -57,13 +57,16 @@
 			<view class="applytext">备注：{{localOrderDetail.remark || '无'}}</view>
 			<view class="applytext">提交时间：{{localOrderDetail.orderDate | dateFormatter('YYYY-MM-DD HH:mm:ss')}}</view>
 		</view>
+    <privacy-pop></privacy-pop>
 	</view>
 </template>
 
 <script>
 	import { copyValue } from '../../utils/util'
 	import { expressList } from '@/constants/constants.js'
+  import PrivacyPop from '@/components/privacyPop/privacyPopup.vue'
 	export default {
+    components: { PrivacyPop },
 		props:{
 			orderDetail:{
 				type: Object,

@@ -56,6 +56,7 @@
     </view>
 
     <canvasdrawer :painting="painting" @getImage="eventGetImage" />
+    <privacy-pop></privacy-pop>
     <!-- <view style="position: fixed;top: 60rpx;left: 0;z-index: 999;width: 100%;display: flex;">
             <input type="text" style="border: 2rpx solid blue;background: #f7b2e5;width: 80%;" v-model="shareCode"><text style="margin-left: 20rpx;" @tap="goRealName()">GO</text>
         </view> -->
@@ -71,6 +72,7 @@ import {
   getSendingCodeForSet,
   sendCodeStatus
 } from '../../utils/service'
+import PrivacyPop from '@/components/privacyPop/privacyPopup.vue'
 
 const app = getApp()
 const helpUrl =
@@ -78,6 +80,7 @@ const helpUrl =
 let timeCompute = 0
 export default {
   components: {
+    PrivacyPop,
     canvasdrawer
   },
   data() {
