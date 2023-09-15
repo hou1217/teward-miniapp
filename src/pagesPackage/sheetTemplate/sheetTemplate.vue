@@ -66,6 +66,7 @@
         </button>
       </view>
     </van-popup>
+    <privacy-pop></privacy-pop>
   </view>
 </template>
 
@@ -73,12 +74,14 @@
 import yayunAlert from '@/components/yayunAlert/yayunAlert'
 import vanPopup from '@/components/popup/index'
 import { queryMiniTemplatesNew, getCustomerUserInfo, wxGetUserInfo, login } from '../../utils/service'
+import PrivacyPop from '@/components/privacyPop/privacyPopup.vue'
 
 const app = getApp()
 export default {
   components: {
     vanPopup,
-    yayunAlert
+    yayunAlert,
+    PrivacyPop
   },
   data() {
     return {
