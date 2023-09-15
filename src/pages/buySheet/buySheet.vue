@@ -859,7 +859,7 @@ export default {
           icon: 'none',
           mask: true
         })
-        return
+        return false
       }
       // #endif
       if (this.contractSubject && this.payTyper === 2) {
@@ -868,7 +868,7 @@ export default {
           icon: 'none',
           mask: true
         })
-        return
+        return false
       }
       if (
         !this.sheetAmount ||
@@ -954,6 +954,7 @@ export default {
       } else if (!orderRes.status && orderRes.statusCode === 501) {
         that.inProgressOrder(orderRes.message)
       } else if (!orderRes.status && orderRes.statusCode === 118) {
+        that.paySwitch = true
         uni.showModal({
           title: '温馨提示',
           content: orderRes.message,
@@ -993,6 +994,7 @@ export default {
       } else if (!orderRes.status && orderRes.statusCode === 501) {
         that.inProgressOrder(orderRes.message)
       } else if (!orderRes.status && orderRes.statusCode === 118) {
+        that.paySwitch = true
         uni.showModal({
           title: '温馨提示',
           content: orderRes.message,
@@ -1067,6 +1069,7 @@ export default {
       } else if (!orderRes.status && orderRes.statusCode === 501) {
         that.inProgressOrder(orderRes.message)
       } else if (!orderRes.status && orderRes.statusCode === 118) {
+        that.paySwitch = true
         uni.showModal({
           title: '温馨提示',
           content: orderRes.message,
@@ -1173,6 +1176,7 @@ export default {
       } else if (!orderRes.status && orderRes.statusCode === 501) {
         that.inProgressOrder(orderRes.message)
       } else if (!orderRes.status && orderRes.statusCode === 118) {
+        that.paySwitch = true
         uni.showModal({
           title: '温馨提示',
           content: orderRes.message,
