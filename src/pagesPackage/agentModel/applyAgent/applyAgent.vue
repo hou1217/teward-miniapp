@@ -18,7 +18,7 @@
               <text>姓名</text>
             </view>
             <view class="formCon">
-              <input :value="name" data-type="name" @input="handleInputValue" maxlength="10" placeholder="请输入姓名" />
+              <input :value="name" data-type="name" maxlength="10" placeholder="请输入姓名" @input="handleInputValue" />
             </view>
           </view>
 
@@ -28,7 +28,7 @@
               <text>手机</text>
             </view>
             <view class="formCon">
-              <input :value="phone" data-type="phone" @input="handleInputValue" placeholder="请输入手机号" />
+              <input :value="phone" data-type="phone" placeholder="请输入手机号" @input="handleInputValue" />
             </view>
           </view>
 
@@ -38,10 +38,22 @@
               <text>证件类型</text>
             </view>
             <view class="formCon">
-              <picker mode="selector" :range="papers" range-key="name" :value="papersIndex" @change.stop.prevent="selectPaper">
+              <picker
+                mode="selector"
+                :range="papers"
+                range-key="name"
+                :value="papersIndex"
+                @change.stop.prevent="selectPaper"
+              >
                 <view class="cell">
                   <view class="field">
-                    <input class="input" disabled placeholder-class="place-holder" placeholder="请选择证件类型" :value="papers[papersIndex].name" />
+                    <input
+                      class="input"
+                      disabled
+                      placeholder-class="place-holder"
+                      placeholder="请选择证件类型"
+                      :value="papers[papersIndex].name"
+                    />
                   </view>
                   <image class="arrow" src="/static/pages/images/right-arrow.png" />
                 </view>
@@ -55,7 +67,12 @@
               <text>证件号码</text>
             </view>
             <view class="formCon">
-              <input :value="paperNumber" data-type="paperNumber" @input="handleInputValue" placeholder="请输入证件号码" />
+              <input
+                :value="paperNumber"
+                data-type="paperNumber"
+                placeholder="请输入证件号码"
+                @input="handleInputValue"
+              />
             </view>
           </view>
 
@@ -66,7 +83,13 @@
             </view>
             <view class="formCon">
               <view class="cell">
-                <input disabled @tap.stop.prevent="selectRegion" placeholder-class="place-holder" placeholder="请选择省-市-区" :value="region" />
+                <input
+                  disabled
+                  placeholder-class="place-holder"
+                  placeholder="请选择省-市-区"
+                  :value="region"
+                  @tap.stop.prevent="selectRegion"
+                />
                 <image class="location" src="/static/pages/images/position.png" @tap.stop.prevent="location" />
               </view>
             </view>
@@ -78,7 +101,7 @@
               <text>详细地址</text>
             </view>
             <view class="formCon">
-              <input :value="address" data-type="address" @input="handleInputValue" placeholder="请输入详细地址" />
+              <input :value="address" data-type="address" placeholder="请输入详细地址" @input="handleInputValue" />
             </view>
           </view>
         </view>
@@ -88,14 +111,24 @@
           <view class="formItem">
             <view class="lable">公司名称</view>
             <view class="formCon">
-              <input :value="companyName" data-type="companyName" @input="handleInputValue" placeholder="请输入公司名称" />
+              <input
+                :value="companyName"
+                data-type="companyName"
+                placeholder="请输入公司名称"
+                @input="handleInputValue"
+              />
             </view>
           </view>
 
           <view class="formItem">
             <view class="lable">公司电话</view>
             <view class="formCon">
-              <input :value="companyPhone" data-type="companyPhone" @input="handleInputValue" placeholder="请输入公司电话" />
+              <input
+                :value="companyPhone"
+                data-type="companyPhone"
+                placeholder="请输入公司电话"
+                @input="handleInputValue"
+              />
             </view>
           </view>
 
@@ -103,7 +136,13 @@
             <view class="lable">公司地址</view>
             <view class="formCon">
               <view class="cell">
-                <input disabled @tap.stop.prevent="selectCompanyRegion" placeholder-class="place-holder" placeholder="请选择省-市-区" :value="companyRegion" />
+                <input
+                  disabled
+                  placeholder-class="place-holder"
+                  placeholder="请选择省-市-区"
+                  :value="companyRegion"
+                  @tap.stop.prevent="selectCompanyRegion"
+                />
                 <image class="location" src="/static/pages/images/position.png" @tap.stop.prevent="companyLocation" />
               </view>
             </view>
@@ -112,14 +151,24 @@
           <view class="formItem">
             <view class="lable">详细地址</view>
             <view class="formCon">
-              <input :value="companyAddress" data-type="companyAddress" @input="handleInputValue" placeholder="请输入详细地址" />
+              <input
+                :value="companyAddress"
+                data-type="companyAddress"
+                placeholder="请输入详细地址"
+                @input="handleInputValue"
+              />
             </view>
           </view>
 
           <view class="formItem">
             <view class="lable">备注</view>
             <view class="formCon">
-              <input :value="companyRemarks" data-type="companyRemarks" @input="handleInputValue" placeholder="请输入备注" />
+              <input
+                :value="companyRemarks"
+                data-type="companyRemarks"
+                placeholder="请输入备注"
+                @input="handleInputValue"
+              />
             </view>
           </view>
         </view>
@@ -134,7 +183,7 @@
         <view class="applySuccess">
           <image src="/static/images/express/success.png"></image>
           <view class="successText">{{ isEdit ? '修改成功' : '申请成功' }}</view>
-          <view class="successPrompt wordWrap" v-if="!isEdit">
+          <view v-if="!isEdit" class="successPrompt wordWrap">
             <text>恭喜您，代理关系已合作，您可以将订单提交给供货商</text>
             <text class="blurColor">{{ supplierName }}</text>
             <text>打印了</text>
@@ -157,13 +206,18 @@
 </template>
 
 <script>
-import region from '../../../components/region/region';
+import region from '../../../components/region/region'
 // pagesPackage/agentModel/applyAgent/applyAgent.js
-import { parseAddress, addSupplierAgentRelationship, miniUpdateAgentInfo, getCustomerUserInfo } from '../../../utils/service';
-import { isBlank, isMobileOrTel, validateAddress } from '../../../utils/util';
+import {
+  parseAddress,
+  addSupplierAgentRelationship,
+  miniUpdateAgentInfo,
+  getCustomerUserInfo
+} from '../../../utils/service'
+import { isBlank, isMobileOrTel, validateAddress } from '../../../utils/util'
 import PrivacyPop from '@/components/privacyPop/privacyPopup.vue'
 
-const app = getApp();
+const app = getApp()
 export default {
   components: {
     region,
@@ -252,12 +306,12 @@ export default {
       // 是否编辑
       supplierName: '',
       relationId: '' // 关系id
-    };
+    }
   },
   /**
    * 生命周期函数--监听页面加载
    */
-  onLoad: function (options) {
+  onLoad(options) {
     // 获取 region 组件
     // this.region = this.$mp.page.selectComponent('#region');
     // this.companyRegion = this.$mp.page.selectComponent('#companyRegion');
@@ -272,12 +326,12 @@ export default {
       this.setData({
         qrCode: options.qrCode,
         supplierName: options.supplierName
-      });
+      })
     }
 
     if (options.agentInfoVo) {
-      const agentInfoVo = JSON.parse(options.agentInfoVo);
-      const relationId = options.relationId;
+      const agentInfoVo = JSON.parse(options.agentInfoVo)
+      const relationId = options.relationId
       this.setData({
         papersIndex: agentInfoVo.idType - 1,
         // 证件类型
@@ -307,13 +361,13 @@ export default {
         companyRemarks: agentInfoVo.remark || '',
         // 公司备注
         isEdit: true,
-        relationId: relationId // 关系id
-      });
+        relationId // 关系id
+      })
     } else {
-      let that = this;
-      getCustomerUserInfo().then((res) => {
+      const that = this
+      getCustomerUserInfo().then(res => {
         if (res.status) {
-          const resData = res.result;
+          const resData = res.result
 
           if (resData.realName) {
             that.setData({
@@ -325,7 +379,10 @@ export default {
               // 手机号
               paperNumber: '',
               // 证件号码
-              region: resData.prov && resData.city && resData.country ? `${resData.prov}-${resData.city}-${resData.country}` : '请选择省-市-区',
+              region:
+                resData.prov && resData.city && resData.country
+                  ? `${resData.prov}-${resData.city}-${resData.country}`
+                  : '请选择省-市-区',
               // 省市区 联系地址
               province: resData.prov || '',
               // 省
@@ -334,35 +391,35 @@ export default {
               district: resData.country || '',
               // 区
               address: resData.address // 详细地址
-            });
+            })
           }
         }
-      });
+      })
     }
   },
   /**
    * 生命周期函数--监听页面显示
    */
-  onShow: function () {},
+  onShow() {},
   methods: {
     // 进入中通快递管家
-    toIndexPage: function () {
+    toIndexPage() {
       uni.switchTab({
         url: '/pages/index/index'
-      });
+      })
     },
 
     // 提交代理申请
     sumbmitApplyAgent() {
-      let data = this;
-      let regionErrorTip = validateAddress(data.province, data.city, data.district);
+      const data = this
+      const regionErrorTip = validateAddress(data.province, data.city, data.district)
       if (isBlank(data.name)) {
         uni.showToast({
           title: '请输入姓名',
           icon: 'none',
           mask: true
-        });
-        return;
+        })
+        return
       }
 
       if (!isMobileOrTel(data.phone)) {
@@ -370,8 +427,8 @@ export default {
           title: '手机号格式有误',
           icon: 'none',
           mask: true
-        });
-        return;
+        })
+        return
       }
 
       if (isBlank(data.paperNumber)) {
@@ -379,8 +436,8 @@ export default {
           title: '请输入证件号码',
           icon: 'none',
           mask: true
-        });
-        return;
+        })
+        return
       }
 
       if (regionErrorTip) {
@@ -388,8 +445,8 @@ export default {
           title: `请选择正确的联系地址信息`,
           icon: 'none',
           mask: true
-        });
-        return;
+        })
+        return
       }
 
       if (data.address.length < 4 || data.address.length > 50) {
@@ -397,8 +454,8 @@ export default {
           title: '详细地址必须在4-50个汉字之间',
           icon: 'none',
           mask: true
-        });
-        return;
+        })
+        return
       }
 
       if (data.companyPhone && !isMobileOrTel(data.companyPhone)) {
@@ -406,8 +463,8 @@ export default {
           title: '公司电话格式有误',
           icon: 'none',
           mask: true
-        });
-        return;
+        })
+        return
       }
 
       if (data.companyAddress && (data.companyAddress.length < 4 || data.companyAddress.length > 50)) {
@@ -415,20 +472,20 @@ export default {
           title: '公司详细地址必须在4-50个汉字之间',
           icon: 'none',
           mask: true
-        });
-        return;
+        })
+        return
       }
 
       if (this.isEdit) {
-        this.editSupplierAgentRelationship();
+        this.editSupplierAgentRelationship()
       } else {
-        this.addSupplierAgentRelationship();
+        this.addSupplierAgentRelationship()
       }
     },
 
     // 编辑代理代理关系
-    editSupplierAgentRelationship: function () {
-      let pageData = this;
+    editSupplierAgentRelationship() {
+      const pageData = this
       miniUpdateAgentInfo({
         supplierAgentRelationshipDto: JSON.stringify({
           id: pageData.relationId,
@@ -450,24 +507,24 @@ export default {
           wxAvatar: pageData.wxUser.avatarUrl,
           wxNickname: pageData.wxUser.nickName
         })
-      }).then((res) => {
+      }).then(res => {
         if (res.status) {
           this.setData({
             isSuccess: true
-          });
+          })
         } else {
           uni.showToast({
             title: res.message,
             icon: 'none',
             mask: true
-          });
+          })
         }
-      });
+      })
     },
 
     // 建立代理关系
-    addSupplierAgentRelationship: function () {
-      let pageData = this;
+    addSupplierAgentRelationship() {
+      const pageData = this
       addSupplierAgentRelationship({
         supplierAgentRelationshipDto: JSON.stringify({
           code: pageData.qrCode,
@@ -489,154 +546,158 @@ export default {
           wxAvatar: pageData.$store.getters.userInfo.avatarUrl,
           wxNickname: pageData.$store.getters.userInfo.nickName
         })
-      }).then((res) => {
+      }).then(res => {
         if (res.status) {
           this.setData({
             isSuccess: true
-          });
+          })
+        } else if (res.statusCode === 1111) {
+          uni.showModal({
+            title: '提交失败',
+            content: `代理申请人和供货商不可为同一人，请他人代理二维码申请`,
+            showCancel: false,
+            cancelColor: '#333333',
+            confirmColor: '#0659EE',
+            success: res => {
+              // this.onLoad(options)
+            }
+          })
         } else {
-          if (res.statusCode === 1111) {
-            uni.showModal({
-              title: '提交失败',
-              content: `代理申请人和供货商不可为同一人，请他人代理二维码申请`,
-              showCancel: false,
-              cancelColor: '#333333',
-              confirmColor: '#0659EE',
-              success: (res) => {
-                // this.onLoad(options)
-              }
-            });
-          } else {
-            uni.showToast({
-              title: res.message,
-              icon: 'none',
-              mask: true
-            });
-          }
+          uni.showToast({
+            title: res.message,
+            icon: 'none',
+            mask: true
+          })
         }
-      });
+      })
     },
 
     // 输入框值的修改
     handleInputValue(e) {
-      let type = e.currentTarget.dataset.type;
-      this[type] = e.detail.value;
+      const type = e.currentTarget.dataset.type
+      this[type] = e.detail.value
     },
 
     /**
      * 选择证件类型
      */
-    selectPaper: function (e) {
+    selectPaper(e) {
       this.setData({
         papersIndex: e.detail.value
-      });
+      })
     },
 
     /**
      * 选择省市区
      */
-    selectRegion: function (e) {
-      this.$refs.regionRef.showRegion();
+    selectRegion(e) {
+      this.$refs.regionRef.showRegion()
     },
 
     /**
      * 选择省市区
      */
-    selectCompanyRegion: function (e) {
-      this.$refs.companyRegionRef.showRegion();
+    selectCompanyRegion(e) {
+      this.$refs.companyRegionRef.showRegion()
     },
 
     /**
      * 定位
      */
-    location: function (e) {
+    location(e) {
       uni.chooseLocation({
-        success: (res) => {
+        success: res => {
           parseAddress({
             address: res.address
           })
-            .then((res) => {
-              const address = res.result[0].address;
+            .then(res => {
+              const address = res.result[0].address
               this.setData({
-                region: address.province && address.city && address.county ? `${address.province}-${address.city}-${address.county}` : '请选择省-市-区',
+                region:
+                  address.province && address.city && address.county
+                    ? `${address.province}-${address.city}-${address.county}`
+                    : '请选择省-市-区',
                 province: address.province,
                 city: address.city,
                 district: address.county,
                 address: address.detail
-              });
+              })
             })
-            .catch((err) => {
+            .catch(err => {
               uni.showToast({
                 title: '定位失败，请重试',
                 icon: 'none',
                 mask: true
-              });
-              console.warn('智能解析失败', err);
-            });
+              })
+              console.warn('智能解析失败', err)
+            })
         }
-      });
+      })
     },
 
     /**
      * 公司定位
      */
-    companyLocation: function (e) {
+    companyLocation(e) {
       uni.chooseLocation({
-        success: (res) => {
+        success: res => {
           parseAddress({
             address: res.address
           })
-            .then((res) => {
-              const address = res.result[0].address;
+            .then(res => {
+              const address = res.result[0].address
               this.setData({
-                companyRegion: address.province && address.city && address.county ? `${address.province}-${address.city}-${address.county}` : '请选择省-市-区',
+                companyRegion:
+                  address.province && address.city && address.county
+                    ? `${address.province}-${address.city}-${address.county}`
+                    : '请选择省-市-区',
                 companyProvince: address.province,
                 companyCity: address.city,
                 companyDistrict: address.county,
                 companyAddress: address.detail
-              });
+              })
             })
-            .catch((err) => {
+            .catch(err => {
               uni.showToast({
                 title: '定位失败，请重试',
                 icon: 'none',
                 mask: true
-              });
-              console.warn('智能解析失败', err);
-            });
+              })
+              console.warn('智能解析失败', err)
+            })
         }
-      });
+      })
     },
 
     /**
      * 确定省市区选择
      */
-    confirmRegion: function (e) {
-      const region = this.$refs.regionRef.$data;
-      const province = region.provinceList[region.regionIndex[0]]['text'];
-      const city = region.cityList[region.regionIndex[1]]['text'];
-      const district = region.districtList[region.regionIndex[2]] ? region.districtList[region.regionIndex[2]]['text'] : '';
+    confirmRegion(e) {
+      const region = this.$refs.regionRef.$data
+      const province = region.provinceList[region.regionIndex[0]].text
+      const city = region.cityList[region.regionIndex[1]].text
+      const district = region.districtList[region.regionIndex[2]] ? region.districtList[region.regionIndex[2]].text : ''
       this.setData(
         {
           region: `${province}-${city}-${district}`,
-          province: province,
-          city: city,
-          district: district
+          province,
+          city,
+          district
         },
         () => {
-          this.$refs.regionRef.hideRegion();
+          this.$refs.regionRef.hideRegion()
         }
-      );
+      )
     },
 
     /**
      * 确定公司省市区选择
      */
-    confirmCompanyRegion: function (e) {
-      const region = this.$refs.companyRegionRef.$data;
-      const province = region.provinceList[region.regionIndex[0]]['text'];
-      const city = region.cityList[region.regionIndex[1]]['text'];
-      const district = region.districtList[region.regionIndex[2]] ? region.districtList[region.regionIndex[2]]['text'] : '';
+    confirmCompanyRegion(e) {
+      const region = this.$refs.companyRegionRef.$data
+      const province = region.provinceList[region.regionIndex[0]].text
+      const city = region.cityList[region.regionIndex[1]].text
+      const district = region.districtList[region.regionIndex[2]] ? region.districtList[region.regionIndex[2]].text : ''
       this.setData(
         {
           companyRegion: `${province}-${city}-${district}`,
@@ -645,12 +706,12 @@ export default {
           companyDistrict: district
         },
         () => {
-          this.$refs.companyRegionRef.hideRegion();
+          this.$refs.companyRegionRef.hideRegion()
         }
-      );
+      )
     }
   }
-};
+}
 </script>
 <style>
 /* pagesPackage/agentModel/applyAgent/applyAgent.wxss */
@@ -712,7 +773,7 @@ export default {
 }
 
 .submitBtn {
-  background: #0659EE;
+  background: #0659ee;
   color: #fff;
   font-size: 32rpx;
   height: 88rpx;
@@ -748,7 +809,7 @@ export default {
 }
 
 .blurColor {
-  color: #0659EE;
+  color: #0659ee;
 }
 
 .successBtn {
@@ -756,8 +817,8 @@ export default {
   height: 80rpx;
   text-align: center;
   font-size: 32rpx;
-  color: #0659EE;
-  border: 2rpx solid #0659EE;
+  color: #0659ee;
+  border: 2rpx solid #0659ee;
   border-radius: 10rpx;
   margin: 0 auto;
   line-height: 80rpx;
