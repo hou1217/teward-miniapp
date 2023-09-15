@@ -85,6 +85,7 @@
     <!-- 同意协议 -->
 
     <view class="btn-big fc-white fs-32" @tap.stop.prevent="onConfirm">{{ confirmText }}</view>
+    <privacy-pop></privacy-pop>
   </block>
 </template>
 
@@ -92,10 +93,12 @@
 import iIcon from '@/components/icon/index'
 import { isBlank, isMobile } from '@/utils/util'
 import { sendvericode, generateGraphicVerificationCode } from '@/utils/service'
+import PrivacyPop from '@/components/privacyPop/privacyPopup.vue'
 
 const app = getApp()
 export default {
   components: {
+    PrivacyPop,
     iIcon
   },
   /**
