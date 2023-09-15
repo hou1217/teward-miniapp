@@ -543,8 +543,8 @@ export default {
           companyCounty: pageData.companyDistrict,
           companyAddress: pageData.companyAddress,
           remark: pageData.companyRemarks,
-          wxAvatar: pageData.$store.getters.userInfo.avatarUrl,
-          wxNickname: pageData.$store.getters.userInfo.nickName
+          wxAvatar: pageData.wxUser.avatarUrl,
+          wxNickname: pageData.wxUser.nickName
         })
       }).then(res => {
         if (res.status) {
