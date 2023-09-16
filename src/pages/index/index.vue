@@ -519,20 +519,13 @@ export default {
             if (that.isSendCodeClick) return
             this.isSendCodeClick = true
             if (!uni.getStorageSync('shareUserInfo')) {
-              uni.getUserProfile({
-                desc: '获取用户昵称和头像', // 声明获取用户个人信息后的用途，后续会展示在弹窗中，请谨慎填写
-                success(res) {
-                  uni.setStorageSync('shareUserInfo', res.userInfo)
-                  that.handleSXCode(url)
-                },
-                fail: res => {
-                  console.log(res)
-                  that.isSendCodeClick = false
-                }
+              uni.setStorageSync('shareUserInfo', {
+                avatarUrl:
+                  'https://fscdn.zto.com/fs21/M02/49/68/CgRRhGOYLPOAcnGPAAAN75Th1oo411.png',
+                nickName: '微信用户'
               })
-            } else {
-              that.handleSXCode(url)
             }
+            that.handleSXCode(url)
           } else {
             uni.navigateTo({
               url
@@ -1274,79 +1267,39 @@ export default {
           if (!loginRes) return
           // 添加共享电子面单账号
           if (!this.wxUser) {
-            uni.showModal({
-              title: '温馨提示',
-              content: `您还没有授权获取微信名称和头像`,
-              showCancel: false,
-              confirmText: '去授权',
-              confirmColor: '#0659EE',
-              success: res => {
-                if (res.confirm) {
-                  uni.getUserProfile({
-                    desc: '获取用户昵称和头像', // 声明获取用户个人信息后的用途，后续会展示在弹窗中，请谨慎填写
-                    success: resUser => {
-                      console.log(resUser)
-                      that.wxUser = resUser.userInfo
-                      uni.setStorageSync('shareUserInfo', resUser.userInfo)
-                      addShareAccount({
-                        shareSheetUseDto: JSON.stringify({
-                          sheetCode: obj.id,
-                          useUserId: app.globalData.store.getters.userId.toString(),
-                          useNickName: that.wxUser.nickName,
-                          usePhotoUrl: that.wxUser.avatarUrl
-                        })
-                      }).then(resStatus => {
-                        if (resStatus.status) {
-                          uni.showToast({
-                            title: '分享面单绑定成功！',
-                            icon: 'none',
-                            mask: true
-                          })
-                        } else {
-                          uni.showToast({
-                            title: resStatus.message,
-                            icon: 'none',
-                            mask: true
-                          })
-                        }
-                      })
-                    },
-                    fail: resUser => {
-                      uni.showToast({
-                        title: '分享面单绑定失败！',
-                        icon: 'none',
-                        mask: true
-                      })
-                      console.log(resUser)
-                    }
-                  })
-                }
-              }
+            uni.setStorageSync('shareUserInfo', {
+              avatarUrl:
+                'https://fscdn.zto.com/fs21/M02/49/68/CgRRhGOYLPOAcnGPAAAN75Th1oo411.png',
+              nickName: '微信用户'
             })
-          } else {
-            addShareAccount({
-              shareSheetUseDto: JSON.stringify({
-                qrCodeId: obj.id,
-                useUserId: app.globalData.store.getters.userId.toString(),
-                useNickName: that.wxUser.nickName,
-                usePhotoUrl: that.wxUser.avatarUrl
-              })
-            }).then(res => {
-              if (res.status) {
-                uni.showToast({
-                  title: '分享面单绑定成功！',
-                  icon: 'none',
-                  mask: true
-                })
-              } else {
-                uni.showToast({
-                  title: res.message,
-                  icon: 'none',
-                  mask: true
-                })
-              }
-            })
+            that.wxUser = {
+              avatarUrl:
+                'https://fscdn.zto.com/fs21/M02/49/68/CgRRhGOYLPOAcnGPAAAN75Th1oo411.png',
+              nickName: '微信用户'
+            }
           }
+          addShareAccount({
+            shareSheetUseDto: JSON.stringify({
+              qrCodeId: obj.id,
+              useUserId: app.globalData.store.getters.userId.toString(),
+              useNickName: that.wxUser.nickName,
+              usePhotoUrl: that.wxUser.avatarUrl
+            })
+          }).then(res => {
+            if (res.status) {
+              uni.showToast({
+                title: '分享面单绑定成功！',
+                icon: 'none',
+                mask: true
+              })
+            } else {
+              uni.showToast({
+                title: res.message,
+                icon: 'none',
+                mask: true
+              })
+            }
+          })
         },
         // 代理管理分享处理
         2: async () => {

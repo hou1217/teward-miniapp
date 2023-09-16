@@ -450,7 +450,7 @@ export default {
       }
     },
     onSearch() {
-      if (!app.globalData.store.getters.mobile || !app.globalData.store.getters.userInfo) {
+      if (!app.globalData.store.getters.mobile) {
         return
       }
 
@@ -593,7 +593,7 @@ export default {
 
     // 完成
     onTrue_Filter() {
-      if (!app.globalData.store.getters.mobile || !app.globalData.store.getters.userInfo) {
+      if (!app.globalData.store.getters.mobile) {
         return
       }
       if (

@@ -226,6 +226,7 @@
         </view>
       </view>
     </van-popup>
+    <privacy-pop></privacy-pop>
   </block>
 </template>
 
@@ -238,11 +239,13 @@ import iIcon from '@/components/icon/index'
 import fixReceiveBtn from '../components/fixReceiveBtn/fixReceiveBtn'
 import { parseAddress, addInterceptors, checkBillCode, queryUpdateAddressRecord } from '@/utils/service'
 import { isBlank, isMobileOrTel, isMobile, formatDate } from '@/utils/util'
+import PrivacyPop from '@/components/privacyPop/privacyPopup.vue'
 
 const utils = require('@/utils/util')
 
 export default {
   components: {
+    PrivacyPop,
     searchTime,
     vanPopup,
     region,

@@ -862,7 +862,6 @@ import yayunAlert from '@/components/yayunAlert/yayunAlert'
 import vanPopup from '@/components/popup/index'
 import { safeStateMixin } from '@/utils/mixins/safeStateMixin'
 const utils = require('@/utils/util')
-import { copyValue } from '@/utils/util'
 
 import {
   selectOrderList,
@@ -1182,6 +1181,7 @@ export default {
     }
     this.state = app.globalData.store.getters
     this.showYayun()
+
   },
   methods: {
     showYayun(value) {
@@ -2998,7 +2998,7 @@ export default {
 
     //获取打印发货订单列表
     selectNoPrintOrderList: async function() {
-      if (!app.globalData.store.getters.mobile || !app.globalData.store.getters.userInfo) {
+      if (!app.globalData.store.getters.mobile) {
         return
       } // 判断数据是否加载完全
 

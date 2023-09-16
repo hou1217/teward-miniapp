@@ -9,6 +9,7 @@ import { copyValue } from '@/utils/util'
 import { getPropertiesFromApollo } from '@/utils/service'
 
 export default {
+  components: {},
   data() {
     return {
       alertText: ''

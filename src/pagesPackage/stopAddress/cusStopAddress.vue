@@ -92,6 +92,7 @@
         </button>
       </view>
     </van-popup>
+    <privacy-pop></privacy-pop>
   </view>
 </template>
 
@@ -107,12 +108,14 @@ import {
   login,
   limitAddressExportMaxCount
 } from '../../utils/service'
+import PrivacyPop from '@/components/privacyPop/privacyPopup.vue'
 
 const app = getApp()
 const utils = require('../../utils/util')
 
 export default {
   components: {
+    PrivacyPop,
     vanPopup,
     regionWithHot,
     empty

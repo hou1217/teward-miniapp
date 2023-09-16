@@ -214,7 +214,7 @@ export default {
 
     // 登录判断
     handleUserAuth() {
-      if (!app.globalData.store.getters.userInfo) {
+      if (!app.globalData.store.getters.mobile) {
         wxGetUserInfo().then(res => {
           if (!res) {
             this.setData({
