@@ -317,7 +317,7 @@ export default {
         }
       })
 
-      if (!app.globalData.store.getters || !app.globalData.store.getters.userInfo) {
+      if (!app.globalData.store.getters || !app.globalData.store.getters.mobile) {
         return
       }
 

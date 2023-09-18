@@ -113,6 +113,7 @@
       @getUserProfile="getUserProfile"
       @getUserInfo="getUserInfo"
     ></zto-wx-auth>
+    <privacy-pop></privacy-pop>
   </view>
 </template>
 <script>
@@ -122,9 +123,11 @@ import { showTip, keepTwoDecimalFull } from '@/utils/util'
 import { commonMixin } from '@/utils/mixins/commonMixin'
 import { imageRecognitionMixin } from '@/utils/mixins/imageRecognitionMixin'
 import { createWorkOrderApi, workOrderAddCommentApi, robotRecognizeMessageApi } from '@/utils/service'
+import PrivacyPop from '@/components/privacyPop/privacyPopup.vue'
 
 export default {
   components: {
+    PrivacyPop,
     footerSubmit
   },
   mixins: [commonMixin, imageRecognitionMixin],

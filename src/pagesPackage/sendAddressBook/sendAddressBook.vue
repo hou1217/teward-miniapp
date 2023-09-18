@@ -160,7 +160,7 @@ export default {
   onLoad(options) {
     console.log(options)
     this.setData({
-      isLogin: !app.globalData.store.getters.userInfo ? true : !app.globalData.store.getters.mobile,
+      isLogin: !app.globalData.store.getters.mobile,
       address: options.address ? JSON.parse(decodeURIComponent(options.address)) : {},
       mode: options.mode ? parseInt(options.mode) : 2
     })
@@ -181,7 +181,7 @@ export default {
         nameOrMobileOrAddress: ''
       },
       () => {
-        if (!app.globalData.store.getters.mobile || !app.globalData.store.getters.userInfo) {
+        if (!app.globalData.store.getters.mobile) {
           return
         }
 
@@ -196,13 +196,14 @@ export default {
      * 生命周期函数--监听页面显示
      */
     onShowClone3389() {
+      console.log(app.globalData.store.getters.mobile)
       this.setData(
         {
           nameOrMobileOrAddress: '',
-          isLogin: !app.globalData.store.getters.userInfo ? true : !app.globalData.store.getters.mobile
+          isLogin: !app.globalData.store.getters.mobile
         },
         () => {
-          if (!app.globalData.store.getters.mobile || !app.globalData.store.getters.userInfo) {
+          if (!app.globalData.store.getters.mobile) {
             return
           }
 
@@ -313,7 +314,7 @@ export default {
           nameOrMobileOrAddress: e.detail.value
         },
         () => {
-          if (!app.globalData.store.getters.mobile || !app.globalData.store.getters.userInfo) {
+          if (!app.globalData.store.getters.mobile) {
             return
           }
 

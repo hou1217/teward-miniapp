@@ -18,18 +18,21 @@
     </view>
 
     <canvasdrawer :painting="painting" @getImage="eventGetImage" />
+    <privacy-pop></privacy-pop>
   </block>
 </template>
 
 <script>
 import canvasdrawer from '../components/canvasdrawer/canvasdrawer'
 import { getSendingCodeByUser, generateSendingCode, base64src, getSendingCodeInfo } from '../../utils/service'
+import PrivacyPop from '@/components/privacyPop/privacyPopup.vue'
 
 const app = getApp()
 const helpUrl = 'https://mp.weixin.qq.com/s/7GVz3Aes_GGkGiw8-HE8-g'
 const timeCompute = 0
 export default {
   components: {
+    PrivacyPop,
     canvasdrawer
   },
   data() {
