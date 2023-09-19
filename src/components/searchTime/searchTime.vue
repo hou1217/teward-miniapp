@@ -448,6 +448,8 @@ export default {
         this.date.before = e.range.after
         this.date.after = e.range.before
       }
+      this.curr = -1
+      console.log('this.curr', this.curr)
     },
     onSearch() {
       if (!app.globalData.store.getters.mobile) {
@@ -513,20 +515,20 @@ export default {
         shopList: list.shopList,
         shopIdList: list.shopIdList
       })
-      if (this.shopList.length === 0) {
-        if (this.paltformId === 'TaoBao') {
-          this.$nextTick(() => {
-            this.shopList.forEach((item, i) => {
-              if (this.shopId[0] !== item.shopId) {
-                this.$set(item, 'disabled', true)
-              } else {
-                this.$set(item, 'disabled', false)
-              }
-            })
-            console.log('this.shopList:', this.shopList)
-          })
-        }
-      }
+      // if (this.shopList.length === 0) {
+      //   if (this.paltformId === 'TaoBao') {
+      //     this.$nextTick(() => {
+      //       this.shopList.forEach((item, i) => {
+      //         if (this.shopId[0] !== item.shopId) {
+      //           this.$set(item, 'disabled', true)
+      //         } else {
+      //           this.$set(item, 'disabled', false)
+      //         }
+      //       })
+      //       console.log('this.shopList:', this.shopList)
+      //     })
+      //   }
+      // }
 
       if (this.shopList.length === 1) {
         this.setData({
@@ -557,21 +559,21 @@ export default {
         this.curr_shop = []
         this.shopName = []
         this.shopId = []
-        if (this.paltformId === 'TaoBao') {
-          this.$nextTick(() => {
-            this.shopList.forEach((item, i) => {
-              if (shopId[0] !== item.shopId) {
-                this.$set(item, 'disabled', true)
-              } else {
-                this.curr_shop.push(i)
-                this.shopName.push(this.shopList[i].shopName)
-                this.shopId.push(this.shopIdList[i])
-                this.$set(item, 'disabled', false)
-              }
-            })
-            console.log('this.shopList:', this.shopList)
-          })
-        } else {
+        // if (this.paltformId === 'TaoBao') {
+        //   this.$nextTick(() => {
+        //     this.shopList.forEach((item, i) => {
+        //       if (shopId[0] !== item.shopId) {
+        //         this.$set(item, 'disabled', true)
+        //       } else {
+        //         this.curr_shop.push(i)
+        //         this.shopName.push(this.shopList[i].shopName)
+        //         this.shopId.push(this.shopIdList[i])
+        //         this.$set(item, 'disabled', false)
+        //       }
+        //     })
+        //     console.log('this.shopList:', this.shopList)
+        //   })
+        // } else {
           for (let j = 0; j < shopId.length; j++) {
             for (let i = 0; i < this.shopIdList.length; i++) {
               if (this.shopIdList[i] === shopId[j]) {
@@ -587,7 +589,7 @@ export default {
               }
             }
           }
-        }
+        // }
       }
     },
 
@@ -609,6 +611,7 @@ export default {
         })
         return
       }
+      console.log('this.paltformId', this.paltformId)
       this.$emit('timeRange', {
         detail: {
           beforeDate: this.date.before,
@@ -632,13 +635,13 @@ export default {
         const i = this.curr_shop.findIndex(j => {
           return j === index
         })
-        if (this.shopList[index].paltformId === 'TaoBao') {
-          this.$nextTick(() => {
-            this.shopList.forEach(item => {
-              this.$set(item, 'disabled', false)
-            })
-          })
-        }
+        // if (this.shopList[index].paltformId === 'TaoBao') {
+        //   this.$nextTick(() => {
+        //     this.shopList.forEach(item => {
+        //       this.$set(item, 'disabled', false)
+        //     })
+        //   })
+        // }
         console.log('i', i)
         this.curr_shop.splice(i, 1)
         this.shopId.splice(i, 1)
@@ -652,66 +655,66 @@ export default {
       } else {
         console.log(e) // 选中
 
-        if (this.shopList[index].paltformId === 'TaoBao') {
-          this.curr_shop = []
-          this.paltformId = this.shopList[index].paltformId
-          if (this.shopList[index].subscriptionExpireFlag) {
-            uni.showModal({
-              title: '温馨提示',
-              content: `您的店铺【${this.shopList[index].shopName}】订购已过期，为了不影响订单同步等正常操作，请及时在淘宝服务市场续订（复制链接，在浏览器打开）`,
-              showCancel: false,
-              cancelColor: '#333333',
-              cancelText: '我知道了',
-              confirmColor: '#0659EE',
-              confirmText: '复制授权链接',
-              success: async res => {
-                if (res.confirm) {
-                  uni.setClipboardData({
-                    data: this.shopList[index].subscriptionUrl
-                  })
-                } else if (res.cancel) {
-                  // console.log('用户点击取消')
-                }
-              }
-            })
-          } else if (this.shopList[index].authorizationExpireFlag) {
-            uni.showModal({
-              title: '温馨提示',
-              content: `您的店铺【${this.shopList[index].shopName}】授权已过期，为了不影响订单同步等正常操作，请及时授权（复制链接，在浏览器打开）`,
-              showCancel: false,
-              cancelColor: '#333333',
-              cancelText: '我知道了',
-              confirmColor: '#0659EE',
-              confirmText: '复制授权链接',
-              success: async res => {
-                if (res.confirm) {
-                  uni.setClipboardData({
-                    data: this.shopList[index].authorizationUrl
-                  })
-                } else if (res.cancel) {
-                  // console.log('用户点击取消')
-                }
-              }
-            })
-          }
-          this.shopName = []
-          this.shopId = []
+        // if (this.shopList[index].paltformId === 'TaoBao') {
+        //   this.curr_shop = []
+        //   this.paltformId = this.shopList[index].paltformId
+        //   if (this.shopList[index].subscriptionExpireFlag) {
+        //     uni.showModal({
+        //       title: '温馨提示',
+        //       content: `您的店铺【${this.shopList[index].shopName}】订购已过期，为了不影响订单同步等正常操作，请及时在淘宝服务市场续订（复制链接，在浏览器打开）`,
+        //       showCancel: false,
+        //       cancelColor: '#333333',
+        //       cancelText: '我知道了',
+        //       confirmColor: '#0659EE',
+        //       confirmText: '复制授权链接',
+        //       success: async res => {
+        //         if (res.confirm) {
+        //           uni.setClipboardData({
+        //             data: this.shopList[index].subscriptionUrl
+        //           })
+        //         } else if (res.cancel) {
+        //           // console.log('用户点击取消')
+        //         }
+        //       }
+        //     })
+        //   } else if (this.shopList[index].authorizationExpireFlag) {
+        //     uni.showModal({
+        //       title: '温馨提示',
+        //       content: `您的店铺【${this.shopList[index].shopName}】授权已过期，为了不影响订单同步等正常操作，请及时授权（复制链接，在浏览器打开）`,
+        //       showCancel: false,
+        //       cancelColor: '#333333',
+        //       cancelText: '我知道了',
+        //       confirmColor: '#0659EE',
+        //       confirmText: '复制授权链接',
+        //       success: async res => {
+        //         if (res.confirm) {
+        //           uni.setClipboardData({
+        //             data: this.shopList[index].authorizationUrl
+        //           })
+        //         } else if (res.cancel) {
+        //           // console.log('用户点击取消')
+        //         }
+        //       }
+        //     })
+        //   }
+        //   this.shopName = []
+        //   this.shopId = []
+        //   this.shopName.push(this.shopList[index].shopName)
+        //   this.shopId.push(this.shopIdList[index])
+        //   this.curr_shop.push(index)
+        //   this.$nextTick(() => {
+        //     this.shopList.forEach((item, i) => {
+        //       console.log(item, i)
+        //       if (index !== i) {
+        //         this.$set(item, 'disabled', true)
+        //       }
+        //     })
+        //   })
+        // } else {
+          this.curr_shop.push(index)
           this.shopName.push(this.shopList[index].shopName)
           this.shopId.push(this.shopIdList[index])
-          this.curr_shop.push(index)
-          this.$nextTick(() => {
-            this.shopList.forEach((item, i) => {
-              console.log(item, i)
-              if (index !== i) {
-                this.$set(item, 'disabled', true)
-              }
-            })
-          })
-        } else {
-          this.curr_shop.push(index)
-          this.shopName.push(this.shopList[index].shopName)
-          this.shopId.push(this.shopIdList[index])
-        }
+        // }
 
         // this.setData({
         //     curr_shop: index,
