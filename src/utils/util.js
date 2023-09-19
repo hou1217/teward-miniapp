@@ -203,6 +203,13 @@ const isMobile = str => {
   return reg.exec(str)
 }
 
+// 是否是手机号, 可支持虚拟号
+const isMobileOrVirtual = str => {
+  const tmp = /^[1][3-9]\d{9}(-\d{4})?$/ // 正则比isMobile里多了(-\d{4})?
+  const reg = new RegExp(tmp, 'g')
+  return reg.exec(str)
+}
+
 const isTelS = str => {
   const tmp = /^0\d{2,3}-?\d{7,8}$/
   const reg = new RegExp(tmp, 'g')
@@ -688,6 +695,7 @@ module.exports = {
   isBlank,
   isNotBlank,
   isMobile,
+  isMobileOrVirtual,
   isVirtualTelS,
   isTelS,
   isMobileOrTel,

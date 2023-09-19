@@ -2187,7 +2187,7 @@ export const querySheetRechargeScene = params => {
   return invokeAuthenticate(`${baseUrl}/querySheetRechargeScene`, { data: params }, '1')
 }
 
-// 获取售后类型枚举 
+// 获取售后类型枚举
 export const getMerchantEnumMapApi = params => {
   return invokeAuthenticate(`${baseUrl}/getMerchantEnumMap`, { data: params }, '1')
 }

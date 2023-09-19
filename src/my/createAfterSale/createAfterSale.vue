@@ -65,8 +65,8 @@ import ChangeAdressOrPhone from './component/changeAdressOrPhone'
 import DamagedAndLost from './component/damagedAndLost'
 import Reback from './component/reback'
 import Press from './component/press'
-import { getMerchantEnumMapApi, createWorkOrderApi, checkMerchantBillCodeWithBillInfoApi } from '@/utils/afterSaleApi'
-import { isMobile } from '@/utils/util'
+import { getMerchantEnumMapApi, createWorkOrderApi, checkMerchantBillCodeWithBillInfoApi, validPhoneApi } from '@/utils/afterSaleApi'
+import { isMobileOrVirtual, isMobile } from '@/utils/util'
 import {
   returnType,
   reminder,
@@ -250,27 +250,51 @@ export default {
         })
         return
       }
-      if (newReceiverPhone && !newReceiverPhone.includes('****') && !isMobile(newReceiverPhone)) {
+      if (newReceiverPhone && !newReceiverPhone.includes('****') && !isMobileOrVirtual(newReceiverPhone)) {
         uni.showToast({
           title: '手机号格式不正确',
           icon: 'none'
         })
         return
       }
-      let params = {
-        orderTypeParent,
-        orderType,
-        billCode,
-        linkManPhone,
-        description: description || '',
-        newReceiverName,
-        newReceiverPhone
+      const func = () => {
+        let params = {
+          orderTypeParent,
+          orderType,
+          billCode,
+          linkManPhone,
+          description: description || '',
+          newReceiverName,
+          newReceiverPhone
+        }
+        // 修改类型为改地址，需要将省市区带给后端
+        if (orderType === editChildren.edit_delivery_address.enumKey) {
+          params = { ...params, newReceiverProvince, newReceiverCity, newReceiverCounty, newReceiverAddress }
+        }
+        this.haddleSubmit(params)
       }
-      // 修改类型为改地址，需要将省市区带给后端
-      if (orderType === editChildren.edit_delivery_address.enumKey) {
-        params = { ...params, newReceiverProvince, newReceiverCity, newReceiverCounty, newReceiverAddress }
+      if (isMobile(newReceiverPhone)) {
+        // 如果是手机号, 需要调用后台接口判断是否为虚拟号
+        uni.showLoading({
+          title: '处理中...',
+          mask: true
+        })
+        validPhoneApi({ phone: newReceiverPhone }).then(res => {
+          uni.hideLoading()
+          if (res.status) {
+            func()
+          } else {
+            uni.showToast({
+              title: res.message || '手机号验证失败',
+              icon: 'none'
+            })
+          }
+        }).catch(err => {
+          uni.hideLoading()
+        })
+      } else {
+        func()
       }
-      this.haddleSubmit(params)
     },
     async haddleSubmit(params) {
       if (!this.submitFlag) {
