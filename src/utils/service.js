@@ -1,13 +1,15 @@
 import { dto } from '@/utils/userDto.js'
 import utils from '@/utils/util'
 import { handleUserLogin } from '@/utils/userLogin'
+import { request, getUUID } from '@/utils/request'
 
 const { zcat } = require('./zcat.uni.min.js')
 
 const CONTENT_TYPE = 'application/x-www-form-urlencoded; charset=UTF-8'
 
-export const ENV = 'pro'
-const TAG = uni.getStorageSync('TAGValue') || 'kdgjv31950fat'
+export const ENV = 'test'
+
+const TAG = uni.getStorageSync('TAGValue') || 'kdgjv31820fat'
 
 export const baseUrl = {
   dev: 'https://kdgjxcx.gw-dev.ztosys.com',
@@ -160,44 +162,50 @@ export const pcHost = {
 
 function invokeAsync(url, params) {
   return new Promise((resolve, reject) => {
-    const context = {
-      url,
-      ...params,
-      success: async (res) => {
-        if (res.data && (res.data.statusCode === 'S208' || res.data.statusCode === 'S209')) {
-          console.log(res.data, '208了------------------')
-          uni.hideLoading()
-
-          const loginRes = await handleUserLogin()
-          if(loginRes){
-            utils.reportEvent('login_relogin', {
-              code: res.data.statusCode
-            })
+    request(url, params).then(res => {
+      resolve(res.data)
+    }).catch(err => {
+      const isRefrehToken = url.endsWith('/refreshTokenNew') // 是刷新token
+      const isReRquest = (params.header || {})['origin-request-unique-identification'] // 是重新请求
+      if ((err.statusCode === 401 || err.status === 401) && !isRefrehToken && !isReRquest) {
+        refreshToken().then(res2 => {
+          if (!res2.status || !res2.success) {
+            // 刷新token未成功, 需要抛异常出去, 弹出重新登录弹框
+            throw new Error(res2)
+          } else {
+            const result = res2.result || {}
+            const userDto = dto.getUserDto || {}
+            dto.setUserDto = {
+              ...userDto,
+              xToken: result.token
+            }
+            if (!params.header) params.header = {}
+            params.header['origin-request-unique-identification'] = getUUID()
+            params.header['X-Token'] = result.token
+            return invokeAsync(url, params)
           }
-          resolve(res.data)
-        } else {
-          resolve(res.data)
-        }
-      },
-      fail: async (err) => {
-        // #ifdef MP-ALIPAY
-        if (err.data && (err.data.statusCode === 'S208' || err.data.statusCode === 'S209')) {
-          console.log('------------------invokeAsync1:', err)
+        }).then(res2 => {
+          resolve(res2)
+        }).catch(err => {
           uni.hideLoading()
-          const loginRes = await handleUserLogin()
-          if(loginRes){
-            utils.reportEvent('login_relogin', {
-              code: err.data.statusCode
-            })
-          }
-          resolve(err.data)
-        }
-        // #endif
+          uni.showModal({
+            title: '温馨提示',
+            content: '登录后才可进行更多操作，请登录',
+            cancelText: '暂不登录',
+            confirmText: '立即登录',
+            cancelColor: '#333333',
+            confirmColor: '#0659EE',
+            success(res) {
+              if (res.confirm) {
+                uni.navigateTo({ url: '/pages/authorization/authorization' })
+              }
+            }
+          })
+        })
+      } else {
         reject(err)
       }
-    }
-    // console.log('[wx.request] ', url, params)
-    uni.request(context)
+    })
   })
 }
 
@@ -2186,7 +2194,7 @@ export const querySheetRechargeScene = params => {
   return invokeAuthenticate(`${baseUrl}/querySheetRechargeScene`, { data: params }, '1')
 }
 
-// 获取售后类型枚举 
+// 获取售后类型枚举
 export const getMerchantEnumMapApi = params => {
   return invokeAuthenticate(`${baseUrl}/getMerchantEnumMap`, { data: params }, '1')
 }
@@ -2252,5 +2260,24 @@ export const queryUserPrintPrivacySettingApi = params => {
 // 保存隐私协议配置
 export const setOrUpdateUserPrintPrivacySettingApi = params => {
   return invokeAuthenticate(`${baseUrl}/saveOrUpdateUserPrintPrivacySetting`, { data: params }, '1')
+}
+
+/**
+ * 刷新token
+ * @param params
+ * @return {Promise<unknown>}
+ */
+export const refreshToken = () => {
+  const userDto = dto.getUserDto
+  const params = {
+    data: {
+      token: userDto.xToken,
+      refreshChannel: 'MiniApp'
+    }
+  }
+  // #ifdef MP-ALIPAY
+  params.data.refreshChannel = 'ALIPAY'
+  // #endif
+  return invokeAuthenticate(`${baseUrl}/refreshTokenNew`, params, '1')
 }
 
