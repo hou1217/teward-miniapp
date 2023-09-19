@@ -65,9 +65,14 @@ export const alipayPay = {
     },
     // 跳转代扣签约页面
     toPaySignCenter(walletRes) {
+      const signUrl = SceneWallet.getSignUrl({
+        bizScene: 'INNER_SCENE_WALLET',
+        bindToken: walletRes.result.walletBindToken,
+        returnUrl: walletRes.result.withHoldSignUrl
+      })
       my.paySignCenter({
-        signStr: walletRes.result.withHoldSignUrl,
-        success: res => {
+        signStr: signUrl,
+        success: result => {
           // console.log('----toPaySignCenter0:', res)
           // const result = JSON.stringify(res)
           switch (result.resultStatus) {
@@ -121,7 +126,7 @@ export const alipayPay = {
               return
             }
             uni.hideLoading()
-            resolve({ flag: false, message: payRes.message || '网络异常，请稍后重试' })
+            resolve({ flag: false, statusCode: payRes.statusCode, message: payRes.message || '网络异常，请稍后重试' })
           })
           .catch(err => {
             uni.hideLoading()
