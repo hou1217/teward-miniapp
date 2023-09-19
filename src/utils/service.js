@@ -7,7 +7,8 @@ const { zcat } = require('./zcat.uni.min.js')
 const CONTENT_TYPE = 'application/x-www-form-urlencoded; charset=UTF-8'
 
 export const ENV = 'test'
-const TAG = uni.getStorageSync('TAGValue') || 'kdgjv31920fat'
+
+const TAG = uni.getStorageSync('TAGValue') || 'kdgjv31850fat'
 
 export const baseUrl = {
   dev: 'https://kdgjxcx.gw-dev.ztosys.com',
@@ -2186,7 +2187,7 @@ export const querySheetRechargeScene = params => {
   return invokeAuthenticate(`${baseUrl}/querySheetRechargeScene`, { data: params }, '1')
 }
 
-// 获取售后类型枚举 
+// 获取售后类型枚举
 export const getMerchantEnumMapApi = params => {
   return invokeAuthenticate(`${baseUrl}/getMerchantEnumMap`, { data: params }, '1')
 }
