@@ -362,7 +362,7 @@ export default {
         this.errorBaoTips = '请填写保价金额'
         return
       }
-      if (this.isBaojia && (baojiaMoney || baojiaMoney === 0) && (baojiaMoney <= 0 || cod > 200)) {
+      if (this.isBaojia && (baojiaMoney || baojiaMoney === 0) && (baojiaMoney <= 0 || baojiaMoney > 30000)) {
         showTip('保价金额需为1~30000元', '', 2000)
         return
       }
@@ -371,7 +371,7 @@ export default {
         this.errorDaoTips = '请填写到付金额'
         return
       }
-      if (this.isDaoFu && (daofuMoney || daofuMoney === 0) && (daofuMoney <= 0 || daofuMoney > 30000)) {
+      if (this.isDaoFu && (daofuMoney || daofuMoney === 0) && (daofuMoney <= 0 || daofuMoney > 200)) {
         showTip('到付金额需为1~200元', '', 2000)
         return
       }
