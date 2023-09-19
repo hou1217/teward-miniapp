@@ -710,11 +710,11 @@ export default {
     /**
      * 生命周期函数--监听页面显示
      */
-    onShowClone3389() {
+    async onShowClone3389() {
       // this.searchData(app.globalData.eFaceTamp);
       if (!app.globalData.store.getters.mobile) {
-        this.handleUserAuth()
-        return
+        const loginRes = await this.$handleUserLogin()
+        if (!loginRes) return
       }
 
       this.getProtocolSatffElectronicInfo()
@@ -924,10 +924,9 @@ export default {
     },
 
     // 快递网点账号绑定
-    efaceFunc() {
-      if (!this.handleUserAuth()) {
-        return
-      }
+    async efaceFunc() {
+      const loginRes = await this.$handleUserLogin()
+      if (!loginRes) return
       const efaceList = ''
       // this.handleAccountPopup();
       uni.navigateTo({
@@ -936,10 +935,9 @@ export default {
     },
 
     // 电子面单新增弹窗控制
-    handleAccountPopup() {
-      if (!this.handleUserAuth()) {
-        return
-      }
+    async handleAccountPopup() {
+      const loginRes = await this.$handleUserLogin()
+      if (!loginRes) return
 
       this.setData({
         accountVisible: !this.accountVisible
@@ -947,10 +945,9 @@ export default {
     },
 
     // 绑定协议快递员
-    bindingAgreementCourier() {
-      if (!this.handleUserAuth()) {
-        return
-      }
+    async bindingAgreementCourier() {
+      const loginRes = await this.$handleUserLogin()
+      if (!loginRes) return
       // this.handleAccountPopup();
       uni.showModal({
         title: '温馨提示',
@@ -986,48 +983,9 @@ export default {
     },
 
     // 判断登录授权
-    handleUserAuth() {
-      if (!app.globalData.store.getters.mobile) {
-        wxGetUserInfo().then(res => {
-          if (!res) {
-            this.setData({
-              authVisible: true
-            })
-            return false
-          }
-          wxLogin()
-            .then(res => miniappLogin(res))
-            .then(res => {
-              if (!res) {
-                uni.showModal({
-                  title: '温馨提示',
-                  content: '登录后才可进行更多操作，请登录',
-                  cancelText: '暂不登录',
-                  confirmText: '立即登录',
-                  cancelColor: '#333333',
-                  confirmColor: '#0659EE',
-                  success(res) {
-                    uni.hideLoading()
-
-                    if (res.confirm) {
-                      uni.navigateTo({
-                        url: '/pages/authorization/authorization'
-                      })
-                    } else if (res.cancel) {
-                      //
-                    }
-                  }
-                })
-                return false
-              }
-
-              return true
-            })
-        })
-        return false
-      }
-
-      return true
+    async handleUserAuth() {
+      const loginRes = await this.$handleUserLogin()
+      return loginRes
     },
 
     getUserInfo(e) {

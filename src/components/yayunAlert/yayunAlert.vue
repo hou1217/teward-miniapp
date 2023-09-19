@@ -1,17 +1,15 @@
 <template>
   <view v-if="alertText" class="taobaoDownLine" @click="copyValueFun('https://vip.zto.com')">
     {{ alertText }}
-    <privacy-pop></privacy-pop>
   </view>
 </template>
 
 <script>
 import { copyValue } from '@/utils/util'
 import { getPropertiesFromApollo } from '@/utils/service'
-import PrivacyPop from '@/components/privacyPop/privacyPopup.vue'
 
 export default {
-  components: { PrivacyPop },
+  components: {},
   data() {
     return {
       alertText: ''
