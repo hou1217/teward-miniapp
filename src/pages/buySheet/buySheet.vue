@@ -1242,8 +1242,7 @@ export default {
       // 跳转场景钱包端签约页面
       SceneWallet.goToSign({
         bizScene: 'INNER_SCENE_WALLET',
-        bindToken: walletRes.result.walletBindToken,
-        returnUrl: walletRes.result.withHoldSignUrl
+        bindToken: walletRes.result.walletBindToken
       })
     },
     // 跳转代扣签约页面
