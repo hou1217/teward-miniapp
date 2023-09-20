@@ -505,12 +505,19 @@ export default {
         }
       }
       this.sheetType = type
+      console.log('sheetType', this.sheetType)
+      const payPrice = this.getPayPrice()
+      console.log('payPrice', payPrice)
+      this.contractSubject = payPrice.contractSubject || ''
+      console.log('contractSubject', payPrice.contractSubject)
     },
     // 清空数量和应付金额
     clearNumAndPrice() {
       this.sheetAmount = null
       this.numChecked = null
       this.numText = ''
+      const payPrice = this.getPayPrice()
+      this.contractSubject = payPrice.contractSubject || ''
     },
     // 弹出购买协议
     agreementOpen() {
@@ -607,6 +614,7 @@ export default {
           this.sheetAmount = res.result
           this.sheetAmount.price = payPrice.unitPrice || payPrice.unitPrice === 0 ? payPrice.unitPrice.toString() : null
           this.sheetAmount.qunantity = this.numChecked
+          this.contractSubject = payPrice.contractSubject
         } else {
           uni.showToast({
             title: res.message,
@@ -773,6 +781,7 @@ export default {
     judgingConditions() {
       const sheetChecked = this.getSheetChecked()
       const payPrice = this.getPayPrice()
+      this.contractSubject = payPrice.contractSubject
       if (this.sheetType === 'account' && !this.siteCheckedAccount.siteCode) {
         uni.showToast({
           title: '请选择合作网点',
