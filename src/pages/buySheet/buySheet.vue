@@ -112,7 +112,7 @@
       </view>
       <view v-if="contractSubject" class="sheet-type">
         <view class="type-title">合同主体</view>
-        <view class="type-value">{{contractSubject}}</view>
+        <view class="type-value">{{ contractSubject }}</view>
       </view>
       <view
         class="sheet-type last linefeed"
@@ -1217,22 +1217,18 @@ export default {
     },
     // 跳转场景钱包端签约页面
     toSceneWallet(walletRes) {
+      console.log('-----toSceneWallet:', walletRes.result.walletBindToken)
+      // returnUrl: walletRes.result.withHoldSignUrl
       // 跳转场景钱包端签约页面
       SceneWallet.goToSign({
         bizScene: 'INNER_SCENE_WALLET',
-        bindToken: walletRes.result.walletBindToken,
-        returnUrl: walletRes.result.withHoldSignUrl
+        bindToken: walletRes.result.walletBindToken
       })
     },
     // 跳转代扣签约页面
     toPaySignCenter(walletRes) {
-      const signUrl = SceneWallet.getSignUrl({
-        bizScene: 'INNER_SCENE_WALLET',
-        bindToken: walletRes.result.walletBindToken,
-        returnUrl: walletRes.result.withHoldSignUrl
-      })
       my.paySignCenter({
-        signStr: signUrl,
+        signStr: walletRes.result.withHoldSignUrl,
         success: result => {
           switch (result.resultStatus) {
             case '7000':
