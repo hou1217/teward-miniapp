@@ -436,7 +436,6 @@ export default {
         // 储存选中面单
         this.SET_SHEET_CHECKED_ACCOUNT(objEleNo)
         this.SET_PAY_PRICE_SITE(priceObj)
-        console.log(this.getPayPrice())
       }
     },
     onChangePayType(type = 1) {
@@ -508,11 +507,8 @@ export default {
         }
       }
       this.sheetType = type
-      console.log('sheetType', this.sheetType)
       const payPrice = this.getPayPrice()
-      console.log('payPrice', payPrice)
       this.contractSubject = payPrice.contractSubject || ''
-      console.log('contractSubject', payPrice.contractSubject)
     },
     // 清空数量和应付金额
     clearNumAndPrice() {
@@ -709,12 +705,8 @@ export default {
         } else {
           this.sheetListByMobile = []
           this.clearMobileChecked()
-          console.log('searchSheetByMobile======')
-          console.log('sheetType', this.sheetType)
           const payPrice = this.getPayPrice()
-          console.log('payPrice', payPrice)
           this.contractSubject = payPrice.contractSubject || ''
-          console.log('contractSubject', payPrice.contractSubject)
         }
         this.pageTotal = 0
         this.notMore = true
@@ -1303,11 +1295,13 @@ export default {
       this.SET_SITE_CHECKED_ACCOUNT({})
       this.SET_PAY_PRICE_SITE({})
       this.clearNumAndPrice()
+      this.updateContractSubject()
     },
     clearEleNo() {
       this.SET_SHEET_CHECKED_ACCOUNT({})
       this.SET_PAY_PRICE_SITE({})
       this.clearNumAndPrice()
+      this.updateContractSubject()
     },
     // 销毁页面时，清空数据
     clearPageData() {
