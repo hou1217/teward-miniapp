@@ -110,6 +110,10 @@
         >
         <view v-if="isSettlementMode" class="type-value">线下结算</view>
       </view>
+      <view v-if="contractSubject" class="sheet-type">
+        <view class="type-title">合同主体</view>
+        <view class="type-value">{{ contractSubject }}</view>
+      </view>
       <view
         class="sheet-type last linefeed"
         :class="{
@@ -215,6 +219,7 @@
       :sheetListByMobileFirstLoad="sheetListByMobileFirstLoad"
       @searchSheetNext="searchSheetNext"
       @checkPhone="checkPhone"
+      @updateContractSubject="updateContractSubject"
       @clearNumAndPrice="clearNumAndPrice"
     ></sheet-list-by-mobile>
     <!-- 费用明细弹窗 -->
@@ -284,6 +289,7 @@ export default {
   },
   data() {
     return {
+      contractSubject: '',
       platfrom: getPlatform(),
       PAY_TYPE,
       item: null, // 用于做手机号验证
@@ -374,6 +380,9 @@ export default {
     if (this.loginStauts) {
       if (this.from === 'center' && this.isFirstLoad) {
         this.getDefaultHistory()
+      } else {
+        const payPrice = this.getPayPrice()
+        this.contractSubject = payPrice.contractSubject
       }
       this.walletRegisterQuery()
       this.getNumList()
@@ -407,6 +416,7 @@ export default {
           siteCode: result.siteCode,
           siteName: result.siteName
         }
+        this.contractSubject = result.contractSubject
         const objEleNo = {
           shopName: result.shopName,
           desc: result.desc,
@@ -418,7 +428,8 @@ export default {
           unitPrice: result.unitPrice,
           maxBuyCount: result.maxBuyCount,
           minBuyCount: result.minBuyCount,
-          settlementMode: result.settlementMode
+          settlementMode: result.settlementMode,
+          contractSubject: result.contractSubject
         }
         // 储存选中网点
         this.SET_SITE_CHECKED_ACCOUNT(objSite)
@@ -496,12 +507,18 @@ export default {
         }
       }
       this.sheetType = type
+      const payPrice = this.getPayPrice()
+      this.contractSubject = payPrice.contractSubject || ''
     },
     // 清空数量和应付金额
     clearNumAndPrice() {
       this.sheetAmount = null
       this.numChecked = null
       this.numText = ''
+    },
+    updateContractSubject() {
+      const payPrice = this.getPayPrice()
+      this.contractSubject = payPrice.contractSubject || ''
     },
     // 弹出购买协议
     agreementOpen() {
@@ -598,6 +615,7 @@ export default {
           this.sheetAmount = res.result
           this.sheetAmount.price = payPrice.unitPrice || payPrice.unitPrice === 0 ? payPrice.unitPrice.toString() : null
           this.sheetAmount.qunantity = this.numChecked
+          this.contractSubject = payPrice.contractSubject
         } else {
           uni.showToast({
             title: res.message,
@@ -687,6 +705,8 @@ export default {
         } else {
           this.sheetListByMobile = []
           this.clearMobileChecked()
+          const payPrice = this.getPayPrice()
+          this.contractSubject = payPrice.contractSubject || ''
         }
         this.pageTotal = 0
         this.notMore = true
@@ -764,6 +784,7 @@ export default {
     judgingConditions() {
       const sheetChecked = this.getSheetChecked()
       const payPrice = this.getPayPrice()
+      this.contractSubject = payPrice.contractSubject
       if (this.sheetType === 'account' && !this.siteCheckedAccount.siteCode) {
         uni.showToast({
           title: '请选择合作网点',
@@ -843,7 +864,24 @@ export default {
         })
         return false
       }
-
+      // #ifdef MP-WEIXIN
+      if (this.contractSubject && this.payTyper === 1) {
+        uni.showToast({
+          title: '当前仅支持支付宝支付，其他支付渠道优化中',
+          icon: 'none',
+          mask: true
+        })
+        return false
+      }
+      // #endif
+      if (this.contractSubject && this.payTyper === 2) {
+        uni.showToast({
+          title: '当前仅支持支付宝支付，其他支付渠道优化中',
+          icon: 'none',
+          mask: true
+        })
+        return false
+      }
       if (
         !this.sheetAmount ||
         (payPrice.settlementMode === PAY_TYPE.OFFLINEMONTHLY &&
@@ -927,6 +965,16 @@ export default {
         }
       } else if (!orderRes.status && orderRes.statusCode === 501) {
         that.inProgressOrder(orderRes.message)
+      } else if (!orderRes.status && orderRes.statusCode === 118) {
+        that.paySwitch = true
+        uni.showModal({
+          title: '温馨提示',
+          content: orderRes.message,
+          showCancel: false,
+          confirmText: '我知道了',
+          confirmColor: '#006aff',
+          success(res) {}
+        })
       } else {
         that.paySwitch = true
         uni.hideLoading()
@@ -957,6 +1005,16 @@ export default {
         uni.hideLoading()
       } else if (!orderRes.status && orderRes.statusCode === 501) {
         that.inProgressOrder(orderRes.message)
+      } else if (!orderRes.status && orderRes.statusCode === 118) {
+        that.paySwitch = true
+        uni.showModal({
+          title: '温馨提示',
+          content: orderRes.message,
+          showCancel: false,
+          confirmText: '我知道了',
+          confirmColor: '#006aff',
+          success(res) {}
+        })
       } else {
         uni.hideLoading()
         showTip(orderRes.message, '', 2000)
@@ -1022,6 +1080,16 @@ export default {
         }
       } else if (!orderRes.status && orderRes.statusCode === 501) {
         that.inProgressOrder(orderRes.message)
+      } else if (!orderRes.status && orderRes.statusCode === 118) {
+        that.paySwitch = true
+        uni.showModal({
+          title: '温馨提示',
+          content: orderRes.message,
+          showCancel: false,
+          confirmText: '我知道了',
+          confirmColor: '#006aff',
+          success(res) {}
+        })
       } else {
         that.paySwitch = true
         uni.hideLoading()
@@ -1119,6 +1187,16 @@ export default {
         }
       } else if (!orderRes.status && orderRes.statusCode === 501) {
         that.inProgressOrder(orderRes.message)
+      } else if (!orderRes.status && orderRes.statusCode === 118) {
+        that.paySwitch = true
+        uni.showModal({
+          title: '温馨提示',
+          content: orderRes.message,
+          showCancel: false,
+          confirmText: '我知道了',
+          confirmColor: '#006aff',
+          success(res) {}
+        })
       } else {
         that.paySwitch = true
         uni.hideLoading()
@@ -1151,18 +1229,20 @@ export default {
     },
     // 跳转场景钱包端签约页面
     toSceneWallet(walletRes) {
+      console.log('-----toSceneWallet:', walletRes.result.walletBindToken)
+      // returnUrl: walletRes.result.withHoldSignUrl
       // 跳转场景钱包端签约页面
       SceneWallet.goToSign({
         bizScene: 'INNER_SCENE_WALLET',
-        bindToken: walletRes.result.walletBindToken,
-        returnUrl: walletRes.result.withHoldSignUrl
+        bindToken: walletRes.result.walletBindToken
       })
     },
     // 跳转代扣签约页面
     toPaySignCenter(walletRes) {
+      console.log('----toPaySignCenter:', walletRes)
       my.paySignCenter({
         signStr: walletRes.result.withHoldSignUrl,
-        success: res => {
+        success: result => {
           switch (result.resultStatus) {
             case '7000':
               uni.showToast({
@@ -1215,11 +1295,13 @@ export default {
       this.SET_SITE_CHECKED_ACCOUNT({})
       this.SET_PAY_PRICE_SITE({})
       this.clearNumAndPrice()
+      this.updateContractSubject()
     },
     clearEleNo() {
       this.SET_SHEET_CHECKED_ACCOUNT({})
       this.SET_PAY_PRICE_SITE({})
       this.clearNumAndPrice()
+      this.updateContractSubject()
     },
     // 销毁页面时，清空数据
     clearPageData() {

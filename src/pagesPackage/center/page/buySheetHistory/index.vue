@@ -638,6 +638,15 @@ export default {
         const result = await this.onCharge(e.orderNo)
         if (result.flag) {
           this.handleSearch()
+        } else if (result.statusCode && result.statusCode === 118) {
+          uni.showModal({
+            title: '温馨提示',
+            content: result.message,
+            showCancel: false,
+            confirmText: '我知道了',
+            confirmColor: '#006aff',
+            success(res) {}
+          })
         } else {
           showTip(result.message || '网络异常，请稍后重试', '', 2000)
         }
@@ -649,6 +658,15 @@ export default {
           const result = await this.onCharge(e.orderNo)
           if (result.flag) {
             this.handleSearch()
+          } else if (result.statusCode && result.statusCode === 118) {
+            uni.showModal({
+              title: '温馨提示',
+              content: result.message,
+              showCancel: false,
+              confirmText: '我知道了',
+              confirmColor: '#006aff',
+              success(res) {}
+            })
           } else {
             showTip(result.message || '网络异常，请稍后重试', '', 2000)
           }

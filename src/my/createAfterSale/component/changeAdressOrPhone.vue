@@ -124,8 +124,9 @@
 </template>
 
 <script>
-import { analysisAddressApi, checkMerchantBillCodeWithBillInfoApi } from '@/utils/afterSaleApi'
+import { analysisAddressApi, checkMerchantBillCodeWithBillInfoApi, validPhoneApi } from '@/utils/afterSaleApi'
 import { editChildren } from '../orderTypeMap'
+import { isMobile } from '@/utils/util'
 
 export default {
   name: 'changeAdressOrPhone',
@@ -219,6 +220,9 @@ export default {
           this.subForm.newReceiverCity = city
           this.subForm.newReceiverCounty = district
           this.subForm.newReceiverAddress = address
+          if (phone) {
+            this.queryValidPhone(phone)
+          }
         } else {
           uni.showToast({
             title: message,
@@ -299,7 +303,27 @@ export default {
       this.$emit('upDateCommonData', { newReceiverName: e.detail.value })
     },
     newReceiverPhoneChange(e) {
-      this.$emit('upDateCommonData', { newReceiverPhone: e.detail.value })
+      const newReceiverPhone = e.detail.value
+      this.$emit('upDateCommonData', { newReceiverPhone })
+      this.queryValidPhone(newReceiverPhone)
+    },
+    queryValidPhone(newReceiverPhone) {
+      if (isMobile(newReceiverPhone)) {
+        // 如果是手机号, 需要调用后台接口判断是否为虚拟号
+        validPhoneApi({ phone: newReceiverPhone })
+          .then(res => {
+            if (!res.status) {
+              uni.showToast({
+                title: res.message || '手机号验证失败',
+                icon: 'none',
+                duration: 3000
+              })
+            }
+          })
+          .catch(err => {
+            uni.hideLoading()
+          })
+      }
     },
     newReceiverAddressChange(e) {
       this.$emit('upDateCommonData', { newReceiverAddress: e.detail.value })

@@ -1,13 +1,13 @@
 import STORAGE_KEY from '@/constants/storageKey'
 import { defaultSkinData } from '@/config/defaultSkin'
+
 function getLocalSkinData() {
   try {
     const skinData = uni.getStorageSync(STORAGE_KEY.SKIN_DATA)
     if (skinData && skinData.detail) {
       return skinData
-    } else {
-      return defaultSkinData
     }
+    return defaultSkinData
   } catch (err) {
     return defaultSkinData
   }
@@ -29,7 +29,8 @@ const Types = {
   SET_KEEP_ALIVED: 'keepAlived',
   SET_X_TOKEN: 'xToken',
   SET_PRINT_TEMPLATE: 'printTemplate',
-  SET_SKIN_DATA: 'set_skin_data'
+  SET_SKIN_DATA: 'set_skin_data',
+  SET_AUTH_CODE: 'authCode'
 }
 
 const state = {
@@ -46,7 +47,8 @@ const state = {
   bindShopSwitch: true,
   printTemplate: null,
   keepAlived: uni.getStorageSync('keepAlived') ? uni.getStorageSync('keepAlived').keepAlived : true,
-  set_skin_data: getLocalSkinData()
+  set_skin_data: getLocalSkinData(),
+  authCode: null
 }
 const getters = {
   grayMap: state => state.grayMap,
@@ -62,7 +64,8 @@ const getters = {
   bindShopSwitch: state => state.bindShopSwitch,
   keepAlived: state => state.keepAlived,
   printTemplate: state => state.printTemplate,
-  set_skin_data: state => state.set_skin_data
+  set_skin_data: state => state.set_skin_data,
+  authCode: state => state.authCode
 }
 const actions = {
   // 获取用户信息
@@ -87,7 +90,8 @@ const actions = {
     commit(Types.SET_BIND_SHOP_SWITCH, null)
     commit(Types.SET_KEEP_ALIVED, null)
     commit(Types.SET_SKIN_DATA, null)
-  },
+    commit(Types.SET_AUTH_CODE, null)
+  }
 }
 const mutations = {
   [Types.SET_PRINT_TEMPLATE]: (state, params) => {
@@ -134,6 +138,9 @@ const mutations = {
   },
   [Types.SET_SKIN_DATA]: (state, params) => {
     state.set_skin_data = params
+  },
+  [Types.SET_AUTH_CODE]: (state, params) => {
+    state.authCode = params
   }
 }
 export default {
