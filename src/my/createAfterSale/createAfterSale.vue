@@ -65,7 +65,12 @@ import ChangeAdressOrPhone from './component/changeAdressOrPhone'
 import DamagedAndLost from './component/damagedAndLost'
 import Reback from './component/reback'
 import Press from './component/press'
-import { getMerchantEnumMapApi, createWorkOrderApi, checkMerchantBillCodeWithBillInfoApi, validPhoneApi } from '@/utils/afterSaleApi'
+import {
+  getMerchantEnumMapApi,
+  createWorkOrderApi,
+  checkMerchantBillCodeWithBillInfoApi,
+  validPhoneApi
+} from '@/utils/afterSaleApi'
 import { isMobileOrVirtual, isMobile } from '@/utils/util'
 import {
   returnType,
@@ -279,19 +284,21 @@ export default {
           title: '处理中...',
           mask: true
         })
-        validPhoneApi({ phone: newReceiverPhone }).then(res => {
-          uni.hideLoading()
-          if (res.status) {
-            func()
-          } else {
-            uni.showToast({
-              title: res.message || '手机号验证失败',
-              icon: 'none'
-            })
-          }
-        }).catch(err => {
-          uni.hideLoading()
-        })
+        validPhoneApi({ phone: newReceiverPhone })
+          .then(res => {
+            uni.hideLoading()
+            if (res.status) {
+              func()
+            } else {
+              uni.showToast({
+                title: res.message || '手机号验证失败',
+                icon: 'none'
+              })
+            }
+          })
+          .catch(err => {
+            uni.hideLoading()
+          })
       } else {
         func()
       }
