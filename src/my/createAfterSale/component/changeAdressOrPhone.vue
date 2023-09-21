@@ -220,6 +220,9 @@ export default {
           this.subForm.newReceiverCity = city
           this.subForm.newReceiverCounty = district
           this.subForm.newReceiverAddress = address
+          if (phone) {
+            this.queryValidPhone(phone)
+          }
         } else {
           uni.showToast({
             title: message,
@@ -302,6 +305,9 @@ export default {
     newReceiverPhoneChange(e) {
       const newReceiverPhone = e.detail.value
       this.$emit('upDateCommonData', { newReceiverPhone })
+      this.queryValidPhone(newReceiverPhone)
+    },
+    queryValidPhone(newReceiverPhone) {
       if (isMobile(newReceiverPhone)) {
         // 如果是手机号, 需要调用后台接口判断是否为虚拟号
         validPhoneApi({ phone: newReceiverPhone })
