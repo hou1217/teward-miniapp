@@ -97,7 +97,18 @@ export const pddUrlDecrypt = {
   dev: 'https://kdgjpdd.zt-express.com',
   mock: 'https://kdgjpdd.zt-express.com',
   pre: 'https://kdgjpdd.zt-express.com'
-}[ENV] // 年度账单H5域名
+}[ENV] 
+export const alipaySecretUrl = {
+  pro: 'https://honest.zt-express.com/zfbUser',
+  test: 'https://contract-approval-h5.test.ztosys.com/zfbUser',
+  test2: 'https://contract-approval-h5.test.ztosys.com/zfbUser',
+  test3: 'https://contract-approval-h5.test.ztosys.com/zfbUser',
+  dev: 'https://contract-approval-h5.test.ztosys.com/zfbUser',
+  mock: 'https://contract-approval-h5.test.ztosys.com/zfbUser',
+  pre: 'https://contract-approval-h5.test.ztosys.com/zfbUser'
+}[ENV]
+
+// 年度账单H5域名
 
 export const ZFSPARAMS = {
   pro: {
@@ -1095,7 +1106,8 @@ export const alipayLogin = params => {
             getApp().globalData.store.dispatch('setState', {
               userId: res.result.userId,
               xToken: res.result.xToken,
-              alipayUserInfo: res.result.alipayUserInfo
+              alipayUserInfo: res.result.alipayUserInfo,
+              authCode:params && params.authCode ? params.authCode :''
             })
             resolve(false)
           } else {
@@ -1122,7 +1134,8 @@ export const alipayLogin = params => {
               userId: res.result.userId,
               xToken: res.result.xToken,
               alipayUserInfo: res.result.alipayUserInfo,
-              mobile: res.result.phone
+              mobile: res.result.phone,
+              authCode:params && params.authCode ? params.authCode :''
             })
             // 手机号缓存
             let accountList = uni.getStorageSync('accountList')

@@ -80,6 +80,12 @@
           <span>{{ obj.payName ? obj.payName : '-' }}</span>
         </view>
       </view>
+      <view v-if="obj.contractSubject" class="item itemTop">
+        <view class="item-name">合同主体:</view>
+        <view class="item-txt">
+          <span>{{ obj.contractSubject ? obj.contractSubject : '-' }}</span>
+        </view>
+      </view>
 
       <view class="title sdTop">订单信息</view>
       <view class="item itemTop">
@@ -337,7 +343,7 @@ export default {
     margin-top: 15rpx;
     display: flex;
     flex-direction: row;
-    align-items: center;
+    align-items: baseline;
     .item-name {
       // width: 65px;
       margin-right: 10rpx;
