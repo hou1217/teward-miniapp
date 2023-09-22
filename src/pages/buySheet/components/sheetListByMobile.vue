@@ -115,6 +115,7 @@ export default {
           this.SET_SHEET_CHECKED_BY_MOBILE(sheet)
           // 储存报价数据
           this.SET_PAY_PRICE_MOBILE(res.result)
+          this.$emit('updateContractSubject')
           // 通知页面清空应付金额和数量
           this.$emit('clearNumAndPrice')
           this.close()

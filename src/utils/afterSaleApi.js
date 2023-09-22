@@ -32,3 +32,11 @@ export const checkMerchantBillCodeWithBillInfoApi = params => {
 export const fetchGoodsNameAndMoneyApi = params => {
   return invokeAuthenticate(`${baseUrl}/fetchGoodsNameAndMoney`, { data: params }, '1')
 }
+
+/**
+ * 判断是否为虚拟号
+ * @param params
+ */
+export const validPhoneApi = params => {
+  return invokeAuthenticate(`${baseUrl}/validPhone`, { data: params }, '1')
+}

@@ -1,29 +1,21 @@
 <template>
   <view>
     <web-view v-if="isShow" :src="scene" @message="postMessage"></web-view>
-    <!-- 授权弹窗 -->
-    <zto-wx-auth
-      :authVisible="authVisible"
-      :canIUseGetUserProfile="canIUseGetUserProfile"
-      @onCloseAuthPopup="onCloseAuthPopup"
-      @getUserProfile="getUserProfile"
-      @getUserInfo="getUserInfo"
-    ></zto-wx-auth>
   </view>
 </template>
 
 <script>
-import { getToken } from '@/utils/service'
+import { alipaySecretUrl, getToken } from '@/utils/service'
 import { h5Count } from '@/utils/util'
-import { commonMixin } from '@/utils/mixins/commonMixin'
-import ztoWxAuth from '../../components/zto-wx-auth/zto-wx-auth'
+// import { commonMixin } from '@/utils/mixins/commonMixin'
+// import ztoWxAuth from '../../components/zto-wx-auth/zto-wx-auth'
 
 export default {
   name: 'ztoopen', // 商家服务开发平台H5
-  components: {
-    ztoWxAuth
-  },
-  mixins: [commonMixin],
+  // components: {
+  //   ztoWxAuth
+  // },
+  // mixins: [commonMixin],
   data() {
     return {
       pageName: 'ztoopen',
@@ -34,7 +26,8 @@ export default {
       loadUrl: 'https://open-h5.zt-express.com/', // 正式环境
       shareMessageData: null,
       activityVisible: false,
-      isFirstLoad: true
+      isFirstLoad: true,
+      alipayUrl: alipaySecretUrl
     }
   },
   onShareAppMessage() {
@@ -55,17 +48,30 @@ export default {
   },
   async onLoad(options) {
     // console.log('----openH5View:', options)
+    // #ifdef MP-ALIPAY
+    uni.hideShareMenu()
+    // #endif
     this.options = options
     // 查询登陆情况
-    const res = await this.queryHandleUserAuth()
-    this.isShow = !!res
-    if (res) {
-      this.applyUrl(this.options)
+    const loginRes = await this.$handleUserLogin()
+    this.isShow = !!loginRes
+    if (loginRes) {
+      if (this.options.id || this.options.secret) {
+        const res = await this.alipayLogin()
+        this.loadSecretUrl(this.options, res.authCode)
+      } else {
+        this.applyUrl(this.options)
+      }
     }
   },
-  onShow() {
+  async onShow() {
     if (!this.isFirstLoad) {
-      this.applyUrl(this.options)
+      if (this.options.id || this.options.secret) {
+        const res = await this.alipayLogin()
+        this.loadSecretUrl(this.options, res.authCode)
+      } else {
+        this.applyUrl(this.options)
+      }
     }
     this.isFirstLoad = false
   },
@@ -101,6 +107,44 @@ export default {
       that.scene = url
       console.log('----handle share url:', url)
       that.isShow = true
+    },
+    loadSecretUrl(options, authCode) {
+      const that = this
+      let url
+      // const app = getApp()
+      // const authCode = app.globalData.store.getters.authCode
+      if (options && options.secret) {
+        url =
+          this.alipayUrl.indexOf('?') !== -1
+            ? `${this.alipayUrl}secret=${options.secret}&id=${options.id}&type=${
+                options.type
+              }&alipayAuthCode=${authCode}&${h5Count()}`
+            : `${this.alipayUrl}?secret=${options.secret}&id=${options.id}&type=${
+                options.type
+              }&alipayAuthCode=${authCode}&${h5Count()}`
+      } else {
+        url = `${this.alipayUrl}?secret=${options.secret}&id=${options.id}&type=${
+          options.type
+        }&alipayAuthCode=${authCode}&${h5Count()}`
+      }
+      that.scene = url
+      console.log('----handle share url1:', url)
+      that.isShow = true
+    },
+    alipayLogin() {
+      return new Promise((resolve, reject) => {
+        uni.login({
+          scopes: 'auth_user',
+          success: res => {
+            console.log('获取登录凭证成功', res)
+            resolve(res)
+          },
+          fail: err => {
+            console.log('获取登录凭证失败', err)
+            reject(false)
+          }
+        })
+      })
     },
     // 获取分享内容
     postMessage(e) {
