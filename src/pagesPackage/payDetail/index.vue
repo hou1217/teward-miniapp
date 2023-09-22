@@ -93,6 +93,9 @@ export default {
               case 7:
                 platformName = '快手'
                 break
+              case 8:
+                platformName = '视频号'
+                break
               case 74:
                 platformName = '星联'
                 break
