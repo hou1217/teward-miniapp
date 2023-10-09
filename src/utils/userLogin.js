@@ -21,12 +21,12 @@ const handleAlertLogin = (cancelUrl = null) => {
             url: cancelUrl
           })
       }
-
       handleFlag = true
     }
   })
 }
 // 登陆页面不需要提示登录弹层
+// eslint-disable-next-line no-unused-vars
 const isForbitPage = () => {
   const pages = getCurrentPages()
   const currentPage = pages[pages.length - 1]
@@ -37,25 +37,24 @@ const isForbitPage = () => {
   return false
 }
 /**
- * showAlert: 静默登录不需要提示去登陆,cancelUrl:点击取消后跳转的页面路径
+ * showAlert: 直接提示去登陆,不去静默登录
+ * cancelUrl:点击取消后跳转的页面路径
  */
 export const handleUserLogin = async (showAlert = true, cancelUrl = null) => {
   if (!handleFlag) return
   handleFlag = false
   const app = getApp()
   if (!app.globalData.store.getters.mobile) {
-    const forbitPage = await isForbitPage()
-    const isShowAlert = !forbitPage && showAlert
+    if (showAlert) {
+      handleAlertLogin(cancelUrl)
+      return false
+    }
     try {
       // 是否授权
       // #ifdef MP-WEIXIN
       const wxUeserRes = await wxGetUserInfo()
       if (!wxUeserRes) {
-        if (isShowAlert) {
-          handleAlertLogin(cancelUrl)
-        } else {
-          handleFlag = true
-        }
+        handleFlag = true
         return false
       }
       // #endif
@@ -63,11 +62,7 @@ export const handleUserLogin = async (showAlert = true, cancelUrl = null) => {
       // 获取登录凭证
       const wxLoginRes = await wxLogin()
       if (!wxLoginRes) {
-        if (isShowAlert) {
-          handleAlertLogin(cancelUrl)
-        } else {
-          handleFlag = true
-        }
+        handleFlag = true
         return false
       }
 
@@ -75,11 +70,7 @@ export const handleUserLogin = async (showAlert = true, cancelUrl = null) => {
       // #ifdef MP-ALIPAY
       const alipayLoginRes = await alipayLogin(wxLoginRes)
       if (!alipayLoginRes) {
-        if (isShowAlert) {
-          handleAlertLogin(cancelUrl)
-        } else {
-          handleFlag = true
-        }
+        handleFlag = true
         return false
       }
       // #endif
@@ -88,21 +79,13 @@ export const handleUserLogin = async (showAlert = true, cancelUrl = null) => {
       // #ifdef MP-WEIXIN
       const miniappLoginRes = await miniappLogin(wxLoginRes)
       if (!miniappLoginRes) {
-        if (isShowAlert) {
-          handleAlertLogin(cancelUrl)
-        } else {
-          handleFlag = true
-        }
+        handleFlag = true
         return false
       }
       // #endif
     } catch (error) {
       console.log(`Error: ${error}`)
-      if (isShowAlert) {
-        handleAlertLogin(cancelUrl)
-      } else {
-        handleFlag = true
-      }
+      handleFlag = true
       return false
     }
   }
