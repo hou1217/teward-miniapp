@@ -440,9 +440,7 @@ import {
   deleteElectronicInfo,
   unbindElectronicAccount,
   wxGetUserInfo,
-  miniappLogin,
   login,
-  wxLogin,
   deleteShareAccount,
   getPayPrice,
   queryCurrentUserBindedSheet
