@@ -11,6 +11,7 @@ const handleAlertLogin = (cancelUrl = null) => {
     confirmColor: '#0659EE',
     success(res) {
       uni.hideLoading()
+      handleFlag = true
       if (res.confirm) {
         uni.navigateTo({
           url: '/pages/authorization/authorization'
@@ -21,7 +22,6 @@ const handleAlertLogin = (cancelUrl = null) => {
             url: cancelUrl
           })
       }
-      handleFlag = true
     }
   })
 }

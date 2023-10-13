@@ -131,7 +131,7 @@
             style="height: calc(100vh - 250rpx)"
             @scroll="handleScroll"
           >
-            <view class="mosowe-invented-wrap" :style="{ height: itemHeight * ownList.length + moreHeight + 'px' }">
+            <view class="mosowe-invented-wrap" :style="{ height: itemHeight + 'px' }">
               <view class="mosowe-invented-content" :style="{ transform: 'translateY(' + offsetY + 'px)' }">
                 <view v-for="(item, index) in showList" :key="index" class="mosowe-invented-item listBox">
                   <view v-if="item.electronicType === 4" class="list">
@@ -332,7 +332,7 @@
                           item.electronicList.length < shopIdTotal[item.shopId]
                       "
                       class="has-more"
-                      @tap="loadMore('shop', item)"
+                      @tap="loadMore('shop', item, index)"
                     >
                       <p v-if="!isLoad.shop" class="has-more-text">查看更多</p>
                       <image
@@ -474,8 +474,10 @@ export default {
   data() {
     return {
       moreHeight: 0,
+      startIndex: 0,
       showList: [], // 展示的数据列表
       boxHeight: 0, // 组件可视区高度
+      itemHeights: [],
       itemHeight: 0, // 每条数据高度，计算第一条数据的高度，以第一条数据高度为主
       offsetY: 0,
       cacheNum: 20,
@@ -567,7 +569,8 @@ export default {
         own: 1
       },
       shopIdTotal: {},
-      myAccountPage: 0
+      myAccountPage: 0,
+      isScroll: false
     }
   },
   computed: {
@@ -593,33 +596,106 @@ export default {
   },
   methods: {
     ...mapMutations(['SET_SITE_CHECKED_ACCOUNT', 'SET_SHEET_CHECKED_ACCOUNT', 'SET_PAY_PRICE_SITE']),
-    init() {
+    getPosition(scrollTop) {
+
+    },
+    async handleScroll(e) {
+      const scrollTop = Math.floor(e.detail.scrollTop)
+      const startIndex = this.itemHeights.findIndex(e => {
+        return e > scrollTop
+      })
+      this.startIndex = startIndex
+      console.log('scrollTop====', scrollTop)
+      console.log('this.itemHeights', this.itemHeights)
+      console.log('this.itemHeights', this.itemHeights[startIndex])
+      console.log('startIndex====', startIndex)
+      this.setShowList(startIndex)
+      await this.$nextTick()
+      if (startIndex > 0) {
+        this.offsetY = (scrollTop - (scrollTop - this.itemHeights[startIndex - 1])) || 0
+      } else {
+        this.offsetY = 0
+      }
+      // if (e.detail.deltaY > 0) {
+      //   this.setShowList(startIndex)
+      //   await this.$nextTick()
+      //   if (startIndex > 0) {
+      //     this.offsetY = (scrollTop - (scrollTop - this.itemHeights[startIndex - 1])) || 0
+      //   } else {
+      //     this.offsetY = 0
+      //   }
+      // } else {
+      //   if (startIndex > 0) {
+      //     this.offsetY = (scrollTop - (scrollTop - this.itemHeights[startIndex - 1])) || 0
+      //   } else {
+      //     this.offsetY = 0
+      //   }
+      //   this.setShowList(startIndex)
+      // }
+    },
+    changeItem(item, index) {
+      const allListIndex = this.ownList.findIndex(e => e.shopId === item.shopId)
+      const originHeight = this.itemHeights[allListIndex] - this.itemHeights[allListIndex - 1]
       this.$nextTick(() => {
-        this.setShowList(0)
+        setTimeout(() => {
+          const query = uni.createSelectorQuery().in(this)
+          query
+            .select('.mosowe-invented-list')
+            .boundingClientRect(res => {
+              this.boxHeight = Math.floor(res?.height) || 0
+            })
+            .selectAll('.mosowe-invented-item')
+            .boundingClientRect(res => {
+              console.log('changeItem', res)
+              const itemHeights = res.map(dom => dom.height + 15)
+              const reduceHeight = itemHeights[index] - originHeight
+              const newItemHeight = this.itemHeights.map((e, i) => {
+                if (i < allListIndex) {
+                  return e
+                }
+                return e + reduceHeight
+              })
+              this.itemHeight += reduceHeight
+              this.itemHeights = Array.from(new Set(newItemHeight))
+              console.log('this.itemHeights=============', this.itemHeights)
+            })
+            .exec()
+        }, 100)
+      })
+    },
+    init(flag) {
+      this.$nextTick(() => {
+        if (flag) {
+          this.setShowList(0)
+        } else {
+          this.setShowList(this.startIndex)
+        }
         let t = setTimeout(() => {
           clearTimeout(t)
           t = null
           const query = uni.createSelectorQuery().in(this)
-          let height = 0
           query
             .select('.mosowe-invented-list')
             .boundingClientRect(res => {
-              console.log('mosowe-invented-list', res)
               this.boxHeight = Math.floor(res?.height) || 0
-              console.log('this.boxHeight', this.boxHeight)
             })
             .selectAll('.mosowe-invented-item')
             .boundingClientRect(res => {
-              console.log('mosowe-invented-item', res)
-              res.forEach(item => {
-                height += (Math.floor(item?.height) || 0) + 15
-              })
-              this.itemHeight = height / res.length
-              console.log('this.itemHeight', this.itemHeight)
+              const itemHeights = res.map(dom => dom.height + 15)
+              this.itemHeight = itemHeights.reduce((prev, curr) => {
+                if (flag) {
+                  this.itemHeights.push(prev + curr)
+                } else {
+                  console.log('this.offsetY', this.offsetY)
+                  this.itemHeights.push(this.offsetY + prev + curr)
+                }
+                return prev + curr
+              }, 0) + this.offsetY
+              this.itemHeights = Array.from(new Set(this.itemHeights))
             })
             .select('.account-has-more')
             .boundingClientRect(res => {
-              this.moreHeight += (Math.floor(res?.height) || 0) - 35
+              this.moreHeight += Math.floor(res?.height) || 0
             })
             .exec()
         }, 100)
@@ -642,7 +718,8 @@ export default {
       })
       uni.hideLoading()
     },
-    getShareOrOnlineList(params, item) {
+    getShareOrOnlineList(params, item, index) {
+      console.log('getShareOrOnlineList==========', params, item, index)
       pageElectronicMiniAndAppApi(params)
         .then(res => {
           if (res.status) {
@@ -657,7 +734,7 @@ export default {
               this.$nextTick(() => {
                 this.pageIndex[item.shopId]++
                 this.$set(item, 'electronicList', list)
-                this.init()
+                this.changeItem(item, index)
                 console.log(item)
                 console.log(this.ownList)
               })
@@ -696,6 +773,7 @@ export default {
         })
     },
     getOwnList(params) {
+      this.moreClick = true
       pageOwnElectronicMiniAndAppApi(params)
         .then(res => {
           if (res.status) {
@@ -715,13 +793,14 @@ export default {
                 this.ownList = [...this.ownList, ...list]
                 console.log('this.pageIndex.own', this.pageIndex.own)
                 console.log(this.ownList)
-
+                this.init(false)
               } else {
                 this.ownList = [...list]
                 this.myAccount = res.result?.total || 0
                 this.myAccountPage = res.result?.totalPage || 0
+                this.init(true)
               }
-              this.init()
+
               // console.log(this.$refs.search)
               // this.$refs.list.initDataSources(this.ownList)
               console.log('this.ownList.length', this.ownList.length)
@@ -736,9 +815,12 @@ export default {
         })
         .finally(() => {
           this.isLoad.own = false
+          setTimeout(() => {
+            this.moreClick = false
+          }, 1000)
         })
     },
-    loadMore(type, item) {
+    loadMore(type, item, index) {
       console.log('loadMore(type, item)', type, item)
       const params = {}
       params.pageSize = 10
@@ -768,29 +850,11 @@ export default {
           this.isLoad.share = true
           params.current = this.pageIndex.share + 1
         }
-        this.getShareOrOnlineList(params, item)
+        this.getShareOrOnlineList(params, item, index)
       }
     },
-    handleScroll(e) {
-      const scrollTop = Math.floor(e.detail.scrollTop)
-      if (scrollTop - (scrollTop % this.itemHeight) > 35) {
-        this.offsetY = scrollTop - (scrollTop % this.itemHeight) - 35
-      } else {
-        this.offsetY = scrollTop - (scrollTop % this.itemHeight)
-      }
-      console.log('offsetY', this.offsetY)
-      const startIndex = Math.floor(scrollTop / this.itemHeight)
-      console.log('startIndex', startIndex)
-      // if (startIndex > this.cacheNum) {
-      //   this.offsetY -= this.cacheNum * this.itemHeight
-      //   startIndex -= this.cacheNum
-      //   console.log('offsetY =====', this.offsetY)
-      //   console.log('startIndex =====', startIndex)
-      // }
-      this.setShowList(startIndex)
-    },
+
     setShowList(startIndex) {
-      console.log(this.ownList)
       this.showList = this.ownList.slice(startIndex, startIndex + this.cacheNum)
     },
     onGoHistory() {
