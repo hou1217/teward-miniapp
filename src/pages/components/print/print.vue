@@ -2342,10 +2342,10 @@ export default {
       let courierOrder = []
       let plateFormId = ''
       let platformIdList = []
-      if (this.printAll > 10) {
+      if (this.printAll > this.batchPrintNum) {
         uni.showModal({
           title: '提示',
-          content: '一次最多可批量打印10单',
+          content: `一次最多可批量打印${this.batchPrintNum}单`,
           cancelColor: '#333333',
           confirmColor: '#0659EE'
         })
