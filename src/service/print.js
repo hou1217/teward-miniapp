@@ -20,9 +20,10 @@ export default {
     this.queryBatchPrintOfMount()
   },
   methods: {
+    // 批批量打印单次数量限制
     queryBatchPrintOfMount() {
       getPropertiesFromApollo({
-        apolloKey: 'miniAppBatchPirntNum'
+        apolloKey: 'xcxgateway.miniAppBatchPirntNum'
       }).then(res => {
         if (res.status) {
           this.batchPrintNum = Number(res.result) || 10
