@@ -592,13 +592,16 @@ export default {
       margin-left: 28rpx;
       width: 32rpx;
       height: 32rpx;
-      // #ifdef MP-WEIXIN
-      margin-bottom: 7rpx;
-      // #endif
+      position: relative;
 
       .search-img {
-        width: 100%;
-        height: 100%;
+        position: absolute;
+        width: 32rpx;
+        height: 32rpx;
+        left: 50%;
+        top: 50%;
+        transform: translate(-50%, -50%);
+        z-index: 1;
       }
     }
 
