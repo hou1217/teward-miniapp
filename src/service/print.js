@@ -22,7 +22,7 @@ export default {
   methods: {
     queryBatchPrintOfMount() {
       getPropertiesFromApollo({
-        apolloKey: 'xcxgateway. miniAppBatchPirntNum'
+        apolloKey: 'xcxgateway.miniAppBatchPirntNum'
       }).then(res => {
         if (res.status) {
           this.batchPrintNum = Number(res.result) || 10
