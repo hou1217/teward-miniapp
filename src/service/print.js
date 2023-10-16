@@ -23,7 +23,7 @@ export default {
     // 批批量打印单次数量限制
     queryBatchPrintOfMount() {
       getPropertiesFromApollo({
-        apolloKey: 'xcxgateway.miniAppBatchPirntNum'
+        apolloKey: 'xcxgateway.miniAppBatchPrintNum'
       }).then(res => {
         if (res.status) {
           this.batchPrintNum = Number(res.result) || 10
