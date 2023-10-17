@@ -68,8 +68,8 @@
                 <view class="linkLine"></view>
                 <view v-if="index !== 0" class="topLine"></view>
                 <view class="information" :class="index === 0 ? 'information-active' : ''">
+                  <view class="txt"><view v-if="item.handleNodeName" class="flag">{{ item.handleNodeName }}</view>{{ item.handlingSpeech }}</view>
                   <view class="time">{{ item.processingTime }}</view>
-                  <view class="txt">{{ item.handlingSpeech }}</view>
                   <view v-if="item.pictureShowList && item.pictureShowList.length > 0" class="picture">
                     <view
                       v-for="(subitem, idex) in item.pictureShowList"
