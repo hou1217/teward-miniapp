@@ -769,7 +769,7 @@ export default {
       // if (this.platfrom === 'alipay') {
       //   this.loginStauts = await this.needLoginAlipay()
       // }
-      const loginRes = await this.$handleUserLogin()
+      const loginRes = await this.$handleUserLogin(false)
       this.loginStauts = loginRes
     },
     // 立即充值
