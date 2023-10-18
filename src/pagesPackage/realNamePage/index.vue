@@ -212,7 +212,7 @@ export default {
   async onLoad(options) {
     this.options = options
     // #ifdef MP-WEIXIN
-    await this.queryHandleUserAuth()
+    await this.$handleUserLogin()
     // #endif
   },
   /**

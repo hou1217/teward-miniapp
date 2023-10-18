@@ -1,6 +1,6 @@
 const utils = require('../utils/util');
 
-import { queryDeviceDeploy, getStaffInfoByCode, printOrders, doPrint, getCustomerUserInfo, rePrintMiniAppOrder } from '../utils/service';
+import { queryDeviceDeploy, getStaffInfoByCode, printOrders, doPrint, getCustomerUserInfo, rePrintMiniAppOrder, getPropertiesFromApollo } from '../utils/service';
 import { BleUtil } from '@/service/blePrinter.js';
 const app = getApp();
 export default {
@@ -11,21 +11,35 @@ export default {
         expressName: ''
       },
 
-      isPrint: false
+      isPrint: false,
+      batchPrintNum: 10
     };
   },
   props: {},
+  mounted() {
+    this.queryBatchPrintOfMount()
+  },
   methods: {
+    // 批批量打印单次数量限制
+    queryBatchPrintOfMount() {
+      getPropertiesFromApollo({
+        apolloKey: 'xcxgateway.miniAppBatchPrintNum'
+      }).then(res => {
+        if (res.status) {
+          this.batchPrintNum = Number(res.result) || 10
+        }
+      })
+    },
     // 打印方法
     // isDirectPrint： 是否单个直接打印
     // directIndex：打印的订单在数组中的索引
     // 注：Beahvior被引入后可以使用引入者的公共属性、方法
     printOrder: async function (isDirectPrint, directIndex) {
       // 判断待打印订单总数
-      if (this.printAll > 10) {
+      if (this.printAll > this.batchPrintNum) {
         uni.showModal({
           title: '提示',
-          content: '一次最多可批量打印10单',
+          content: `一次最多可批量打印1${this.batchPrintNum}单`,
           cancelColor: '#333333',
           confirmColor: '#3B95FA'
         });

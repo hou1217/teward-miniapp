@@ -23,7 +23,7 @@ const REPORT_TO_TEST = true // 汇报到zcat测试环境, 只有在zcat生产环
 /** 初始化zcat */
 // console.log(ENV,'当前环境')
 Vue.use(ZCatUni, {
-  appKey: REPORT_TO_TEST || ENV === 'pro' ? 'exsteward-miniApp' : 'exsteward-miniApp-test',
+  appKey: REPORT_TO_TEST || ENV === 'pro' ? 'exsteward-uniapp' : 'exsteward-uniapp-test',
   isProd: !REPORT_TO_TEST || ENV === 'pro' ? true : false,
   beforeReport(task, next) {
     const { url, reportType, appKey, api, uid, extra } = task;
