@@ -251,7 +251,7 @@
               一、单号源是什么？有哪些类型？
             </view>
             <view class="eface-content-text">
-              单号源是商家和物流公司合作的电子面单账号，向商家提供的打单发货所需要的面单服务。目前快递管家小程序支持单号源包括普通电子面单、协议快递员、菜鸟电子面单。您也可以登录快递管家网页端https://vip.zto.com，享受更多如抖音、京东、快手等电子面单服务
+              单号源是商家和物流公司合作的电子面单账号，向商家提供的打单发货所需要的面单服务。目前快递管家小程序支持单号源包括普通电子面单、协议快递员。您也可以登录快递管家网页端https://vip.zto.com，享受更多如淘宝、抖音、京东、快手等电子面单服务
             </view>
             <view class="eface-content-text">
               二、支持哪些物流公司的电子面单？
@@ -2342,10 +2342,10 @@ export default {
       let courierOrder = []
       let plateFormId = ''
       let platformIdList = []
-      if (this.printAll > 10) {
+      if (this.printAll > this.batchPrintNum) {
         uni.showModal({
           title: '提示',
-          content: '一次最多可批量打印10单',
+          content: `一次最多可批量打印${this.batchPrintNum}单`,
           cancelColor: '#333333',
           confirmColor: '#0659EE'
         })
