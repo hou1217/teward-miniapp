@@ -82,7 +82,7 @@ export default {
   methods: {
     // 微信授权成功返回重新查询登陆情况
     async reloadData() {
-      const res = await this.queryHandleUserAuth()
+      const res = await this.$handleUserLogin()
       this.isShow = !!res
     },
     applyUrl(options) {
