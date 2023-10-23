@@ -1,26 +1,25 @@
 <template>
   <view class="container">
-    <image class="img-size"
-           :src="backgroundUrl"
-           mode="widthFix"></image>
-    <lff-barrage ref="lffBarrage"
-                 :maxTop="100"></lff-barrage>
+    <image class="img-size" :src="backgroundUrl" mode="widthFix"></image>
+    <lff-barrage ref="lffBarrage" :maxTop="100"></lff-barrage>
     <view class="pai">
       <!-- <image class="pai-img"
              src="https://fscdn.zto.com/fs41/M08/8C/21/CgRRbWOsGmOAHaUdAATmE4GqAdA551.png"></image> -->
-      <almost-lottery :lottery-size="lotteryConfig.lotterySize"
-                      :action-size="lotteryConfig.actionSize"
-                      :ring-count="2"
-                      :duration="1"
-                      :img-circled="true"
-                      :canvasCached="true"
-                      :prize-list="prizeList"
-                      :prize-index="prizeIndex"
-                      @reset-index="prizeIndex = -1"
-                      @draw-start="lottery"
-                      @draw-end="handleDrawEnd"
-                      @finish="handleDrawFinish"
-                      v-if="prizeList.length"></almost-lottery>
+      <almost-lottery
+        v-if="prizeList.length"
+        :lottery-size="lotteryConfig.lotterySize"
+        :action-size="lotteryConfig.actionSize"
+        :ring-count="2"
+        :duration="1"
+        :img-circled="true"
+        :canvasCached="true"
+        :prize-list="prizeList"
+        :prize-index="prizeIndex"
+        @reset-index="prizeIndex = -1"
+        @draw-start="lottery"
+        @draw-end="handleDrawEnd"
+        @finish="handleDrawFinish"
+      ></almost-lottery>
     </view>
 
     <!-- <view class="lottery">
@@ -28,46 +27,47 @@
              src="https://fscdn.zto.com/fs21/M00/89/6C/CgRRhGOigqKAXwxjAAD1Kh4VovE196.png"></image>
     </view> -->
     <view class="rule">
-      <image class="rule-img"
-             src="https://fscdn.zto.com/fs41/M0A/8C/44/CgRRbWOsGtWABdEjAADXo4JnnYw397.png"></image>
+      <image class="rule-img" src="https://fscdn.zto.com/fs41/M0A/8C/44/CgRRbWOsGtWABdEjAADXo4JnnYw397.png"></image>
     </view>
     <!-- 中奖 -->
-    <lottery-alert ref="lotteryAlert"
-                   imgWidth="561"
-                   imgHeight="740"
-                   :gift="gift"
-                   alertType="1"
-                   :bgImgUrl="bgImgUrl"
-                   :awardImgUrl="awardImgUrl"
-                   :btnImgList="btnImgList"
-                   @cancel="cancelDs"
-                   @addReceive="addReceive"></lottery-alert>
+    <lottery-alert
+      ref="lotteryAlert"
+      imgWidth="561"
+      imgHeight="740"
+      :gift="gift"
+      alertType="1"
+      :bgImgUrl="bgImgUrl"
+      :awardImgUrl="awardImgUrl"
+      :btnImgList="btnImgList"
+      @cancel="cancelDs"
+      @addReceive="addReceive"
+    ></lottery-alert>
     <!-- 未抽奖 -->
-    <lottery-alert ref="lotteryAlertTwo"
-                   imgWidth="643"
-                   imgHeight="600"
-                   alertType="2"
-                   :bgImgUrl="bgImgUrlTwo"
-                   :btnImgList="btnImgListTwo"
-                   @cancel="cancelDs"></lottery-alert>
-    <receiver-info-from-popup :visible.sync="receiverVisible"
-                              @success="successMethod" />
-    <submit-success-popup :visible.sync="successV"
-                          @ensure="ensure" />
-
+    <lottery-alert
+      ref="lotteryAlertTwo"
+      imgWidth="643"
+      imgHeight="600"
+      alertType="2"
+      :bgImgUrl="bgImgUrlTwo"
+      :btnImgList="btnImgListTwo"
+      @cancel="cancelDs"
+    ></lottery-alert>
+    <receiver-info-from-popup :visible.sync="receiverVisible" @success="successMethod" />
+    <submit-success-popup :visible.sync="successV" @ensure="ensure" />
   </view>
 </template>
 
 <script>
-import { startLottery, lotteryUserList } from '@/utils/service.js';
-import lotteryAlert from './components/lotteryAlert/lotteryAlert';
-import lffBarrage from '../components/lff-barrage/lff-barrage';
+import { startLottery, lotteryUserList } from '@/utils/service.js'
+import lotteryAlert from './components/lotteryAlert/lotteryAlert'
+import lffBarrage from '../components/lff-barrage/lff-barrage'
 import { commonMixin } from '@/utils/mixins/commonMixin'
 import { debounce } from '@/utils/util'
 import receiverInfoFromPopup from '../../pages/index/components/ReceiverInfoFormPopup'
 import submitSuccessPopup from '../../pages/index/components/SubmitSuccessPopup'
 import AlmostLottery from '../components/almost-lottery/almost-lottery.vue'
 import { clearCacheFile, clearStore } from '../components/almost-lottery/almost-utils.js'
+
 const app = getApp()
 export default {
   components: {
@@ -105,13 +105,15 @@ export default {
           event: 'addReceive'
         }
       ],
-      btnImgListTwo: [{
-        img: 'https://fscdn.zto.com/fs8/M00/B5/F2/CgRfYWOi0waAThoeAAAYnHYF0jo676.png',
-        width: 292,
-        height: 68,
-        left: 0,
-        event: 'cancel'
-      }],
+      btnImgListTwo: [
+        {
+          img: 'https://fscdn.zto.com/fs8/M00/B5/F2/CgRfYWOi0waAThoeAAAYnHYF0jo676.png',
+          width: 292,
+          height: 68,
+          left: 0,
+          event: 'cancel'
+        }
+      ],
       list: [],
       addIndex: 0,
       timeoutId: null,
@@ -126,20 +128,17 @@ export default {
         lotterySize: 600,
         // 抽奖按钮的尺寸，单位rpx
         actionSize: 200
-      },
+      }
     }
   },
   onLoad(options) {
     uni.hideShareMenu()
     this.colrdo()
-
   },
-  async onShow() {
-
+  onShow() {
     this.getPrizeList()
   },
-  computed: {
-  },
+  computed: {},
   onUnload() {
     clearInterval(this.intervalId)
     clearTimeout(this.timeoutId)
@@ -156,11 +155,11 @@ export default {
       })
     },
     async colrdo() {
-      const isLogin = await this.queryHandleUserAuth()
+      const isLogin = await this.$handleUserLogin()
       console.log('-----colrdo-login:', isLogin)
       if (isLogin) {
         lotteryUserList({})
-          .then((res) => {
+          .then(res => {
             console.log('----lotteryUserList:', res)
             if (res.status) {
               const result = res.result ? res.result : []
@@ -175,10 +174,8 @@ export default {
               }
             }
           })
-          .catch((err) => {
-          })
+          .catch(err => {})
       }
-
     },
     async done() {
       for (let i = 0; i < this.list.length; i++) {
@@ -186,19 +183,18 @@ export default {
         // console.log('--------1:', msg)
         this.$refs.lffBarrage.add({ item: msg })
         await this.fun('wait')
-        this.addIndex += 1;
+        this.addIndex += 1
       }
     },
     fun(prop) {
       return new Promise(resolve => {
         clearTimeout(this.timeoutId)
-        this.timeoutId = setTimeout(() =>
-          resolve(`done ${prop}`), 1500)
+        this.timeoutId = setTimeout(() => resolve(`done ${prop}`), 1500)
       })
     },
-    lottery: debounce(async function () {
+    lottery: debounce(async function() {
       app.globalData.zcatTrack('抽奖页-点击【开始抽奖】')
-      const isLogin = await this.queryHandleUserAuth()
+      const isLogin = await this.$handleUserLogin()
       console.log('-----isLogin:', isLogin)
       if (isLogin) {
         if (this.isLoadingLottery) {
@@ -206,19 +202,19 @@ export default {
         }
         this.isLoadingLottery = true
         startLottery({})
-          .then((res) => {
+          .then(res => {
             console.log('----startLottery:', res)
             if (res.status) {
               const result = res.result ? res.result : {}
               if (result.win) {
                 this.gift = result.awardName ? result.awardName : '鼠标套装'
                 this.awardImgUrl = result.awardImgUrl ? result.awardImgUrl : ''
-                let list = [...this.prizeList]
+                const list = [...this.prizeList]
                 const prize = list.filter(item => item.prizeName === this.gift)
 
                 // 拿到后端返回的 prizeId 后，开始循环比对得出那个中奖的数据
                 for (let i = 0; i < list.length; i++) {
-                  let item = list[i]
+                  const item = list[i]
                   if (item.prizeId === prize[0].prizeId) {
                     // 中奖下标
                     this.prizeIndex = i
@@ -244,7 +240,7 @@ export default {
               this.isLoadingLottery = false
             }, 1000)
           })
-          .catch((err) => {
+          .catch(err => {
             this.prizeIndex = 7
             clearTimeout(this.timeoutTwoId)
             this.timeoutTwoId = setTimeout(() => {
@@ -268,21 +264,71 @@ export default {
       this.successV = true
     },
     // 获取奖品列表
-    async getPrizeList() {
-      this.prizeList = [{ prizeId: 1, prizeName: '打印机', prizeStock: 1000, prizeWeight: 200, prizeImage: 'https://fscdn.zto.com/fs41/M08/CA/BC/CgRRbWOtXPiAW49-AAAM3Yel6us937.png' },
-      { prizeId: 2, prizeName: '卡车玩偶', prizeStock: 1000, prizeWeight: 50, prizeImage: 'https://fscdn.zto.com/fs41/M03/CA/BC/CgRRbWOtXPiAJZSaAAAbkqQKt6o972.png' },
-      { prizeId: 3, prizeName: '打印机', prizeStock: 1000, prizeWeight: 80, prizeImage: 'https://fscdn.zto.com/fs41/M08/CA/BC/CgRRbWOtXPiAW49-AAAM3Yel6us937.png' },
-      { prizeId: 4, prizeName: '键鼠套装', prizeStock: 1000, prizeWeight: 10, prizeImage: 'https://fscdn.zto.com/fs41/M0B/4A/48/CgRReWOtXPiARl4ZAAAREaRc6qc728.png' },
-      { prizeId: 5, prizeName: '卡车玩偶', prizeStock: 1000, prizeWeight: 3000, prizeImage: 'https://fscdn.zto.com/fs41/M03/CA/BC/CgRRbWOtXPiAJZSaAAAbkqQKt6o972.png' },
-      { prizeId: 6, prizeName: '键鼠套装', prizeStock: 1000, prizeWeight: 120, prizeImage: 'https://fscdn.zto.com/fs41/M0B/4A/48/CgRReWOtXPiARl4ZAAAREaRc6qc728.png' },
-      { prizeId: 7, prizeName: '谢谢参与', prizeStock: 1000, prizeWeight: 10000, prizeImage: 'https://fscdn.zto.com/fs41/M0B/CA/BC/CgRRbWOtXPiAd4t1AAAQKm5N3zE307.png' },
-      { prizeId: 8, prizeName: '谢谢参与', prizeStock: 1000, prizeWeight: 3000, prizeImage: 'https://fscdn.zto.com/fs41/M0B/CA/BC/CgRRbWOtXPiAd4t1AAAQKm5N3zE307.png' }]
+    getPrizeList() {
+      this.prizeList = [
+        {
+          prizeId: 1,
+          prizeName: '打印机',
+          prizeStock: 1000,
+          prizeWeight: 200,
+          prizeImage: 'https://fscdn.zto.com/fs41/M08/CA/BC/CgRRbWOtXPiAW49-AAAM3Yel6us937.png'
+        },
+        {
+          prizeId: 2,
+          prizeName: '卡车玩偶',
+          prizeStock: 1000,
+          prizeWeight: 50,
+          prizeImage: 'https://fscdn.zto.com/fs41/M03/CA/BC/CgRRbWOtXPiAJZSaAAAbkqQKt6o972.png'
+        },
+        {
+          prizeId: 3,
+          prizeName: '打印机',
+          prizeStock: 1000,
+          prizeWeight: 80,
+          prizeImage: 'https://fscdn.zto.com/fs41/M08/CA/BC/CgRRbWOtXPiAW49-AAAM3Yel6us937.png'
+        },
+        {
+          prizeId: 4,
+          prizeName: '键鼠套装',
+          prizeStock: 1000,
+          prizeWeight: 10,
+          prizeImage: 'https://fscdn.zto.com/fs41/M0B/4A/48/CgRReWOtXPiARl4ZAAAREaRc6qc728.png'
+        },
+        {
+          prizeId: 5,
+          prizeName: '卡车玩偶',
+          prizeStock: 1000,
+          prizeWeight: 3000,
+          prizeImage: 'https://fscdn.zto.com/fs41/M03/CA/BC/CgRRbWOtXPiAJZSaAAAbkqQKt6o972.png'
+        },
+        {
+          prizeId: 6,
+          prizeName: '键鼠套装',
+          prizeStock: 1000,
+          prizeWeight: 120,
+          prizeImage: 'https://fscdn.zto.com/fs41/M0B/4A/48/CgRReWOtXPiARl4ZAAAREaRc6qc728.png'
+        },
+        {
+          prizeId: 7,
+          prizeName: '谢谢参与',
+          prizeStock: 1000,
+          prizeWeight: 10000,
+          prizeImage: 'https://fscdn.zto.com/fs41/M0B/CA/BC/CgRRbWOtXPiAd4t1AAAQKm5N3zE307.png'
+        },
+        {
+          prizeId: 8,
+          prizeName: '谢谢参与',
+          prizeStock: 1000,
+          prizeWeight: 3000,
+          prizeImage: 'https://fscdn.zto.com/fs41/M0B/CA/BC/CgRRbWOtXPiAd4t1AAAQKm5N3zE307.png'
+        }
+      ]
     },
     // 本次抽奖结束
     handleDrawEnd() {
       // console.log('旋转结束，执行拿到结果后到逻辑')
       // 旋转结束后，开始处理拿到结果后的逻辑
-      let prizeName = this.prizeList[this.prizeIndex].prizeName
+      const prizeName = this.prizeList[this.prizeIndex].prizeName
       if (prizeName === '谢谢参与') {
         this.$refs.lotteryAlertTwo.open()
       } else {
@@ -298,5 +344,5 @@ export default {
 </script>
 
 <style lang="scss" scoped>
-@import "./style.scss";
+@import './style.scss';
 </style>

@@ -194,7 +194,6 @@
 
 <script>
 import { copyValue } from '../../utils/util'
-import { wxGetUserInfo, wxLogin, miniappLogin } from '@/utils/service'
 import {
   queryCrmCustomerCardApi,
   queryCrmCustomerSecretApi,
@@ -203,7 +202,6 @@ import {
   autoBindElectronicAccountByCustomerCodeApi,
   getCustomerCardMobileApi
 } from '@/api/customerBusinessCard/index.js'
-// import { commonMixin } from '@/utils/mixins/commonMixin'
 
 const app = getApp()
 export default {
@@ -283,51 +281,6 @@ export default {
     }
   },
   methods: {
-    // 微信 - 登录判断方法
-    needLoginWechat() {
-      return new Promise(resolve => {
-        if (!app.globalData.store.getters.mobile) {
-          wxGetUserInfo().then(res => {
-            if (!res) {
-              this.setData({
-                authVisible: true
-              })
-              return false
-            }
-            if (!app.globalData.store.getters.mobile) {
-              wxLogin()
-                .then(res => miniappLogin(res))
-                .then(res => {
-                  if (!res) {
-                    uni.showModal({
-                      title: '温馨提示',
-                      content: '登录后才可进行更多操作，请登录',
-                      cancelText: '暂不登录',
-                      confirmText: '立即登录',
-                      cancelColor: '#333333',
-                      confirmColor: '#0659EE',
-                      success(res) {
-                        uni.hideLoading()
-                        if (res.confirm) {
-                          uni.navigateTo({
-                            url: '/pages/authorization/authorization'
-                          })
-                        }
-                      }
-                    })
-                    resolve(false)
-                  }
-                  resolve(true)
-                })
-            } else {
-              resolve(true)
-            }
-          })
-        } else {
-          resolve(true)
-        }
-      })
-    },
     copyValue(content) {
       copyValue(content)
     },
