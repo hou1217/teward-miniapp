@@ -635,7 +635,7 @@ export default {
         uni.showLoading() // 获取“寄快递”页面的已有收件数量
 
         const lastPage = getCurrentPages()[getCurrentPages().length - 2]
-        const receives = lastPage.data.receive
+        const receives = lastPage.data.receive || []
         const checkedAddressList = this.checkedAddressList // 如果已有收件只有一个并且存在无效信息，那么替换信息为当前选中的第一个地址的信息
 
         if (receives.length === 1 && !this.validateAddress(receives[0])) {

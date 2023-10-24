@@ -406,7 +406,8 @@ export default {
     // 智能解析
     intellAnalysis() {
       const reg = /[\;\；]/g
-      const before = this.intellAddress.split(reg)
+      let before = this.intellAddress.split(reg)
+      before = before && Array.isArray(before) ? before : []
       for (let i = 0; i < before.length; i++) {
         if (isBlank(before[i])) {
           before.splice(i--, 1)
@@ -1034,7 +1035,7 @@ export default {
       }
 
       let receive = lastPage.data.receive
-      if (receive.length === 1) {
+      if (receive && Array.isArray(receive) && receive.length === 1) {
         const remark = receive[0].remark
         receive = this.validateNull(receive)
         if (receive.length === 0 && remark) {
@@ -1251,13 +1252,16 @@ export default {
       return true
     },
     validateNull(receive) {
-      for (let i = 0; i < receive.length; i++) {
-        const flag = isAllFullS(receive[i])
-        if (!flag) {
-          receive.splice(i--, 1)
+      if (receive && Array.isArray(receive)) {
+        for (let i = 0; i < receive.length; i++) {
+          const flag = isAllFullS(receive[i])
+          if (!flag) {
+            receive.splice(i--, 1)
+          }
         }
+        return receive
       }
-      return receive
+      return []
     }
   }
 }

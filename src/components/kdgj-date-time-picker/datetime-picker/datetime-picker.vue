@@ -489,7 +489,16 @@ export default {
           this.tempRange.startTime = startTime
           this.tempRange.endTime = endTime
         }
-        this.confirmRangeChange()
+        if (before && after) {
+          this.confirmRangeChange()
+        } else {
+          uni.showToast({
+            title: '请选择开始结束时间',
+            icon: 'none',
+            mask: true
+          })
+          return
+        }
       } else {
         if (this.hasTime) {
           this.singleVal = `${e.fulldate} ${e.time}`

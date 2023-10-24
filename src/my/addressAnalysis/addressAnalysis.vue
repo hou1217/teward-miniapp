@@ -256,20 +256,6 @@ export default {
         this.isFocus = true
       }, 300)
     },
-    onFocus(e) {
-      this.setData({
-        keyboardHeight: e.detail.height
-      })
-      uni
-        .createSelectorQuery()
-        .select('.addr-textarea')
-        .boundingClientRect()
-        .exec(res => {
-          this.setData({
-            height: `calc(${res[0].height}px - 60rpx)`
-          })
-        })
-    },
 
     onBlur() {
       // console.log('----onBlur')
@@ -278,15 +264,15 @@ export default {
       this.setData({
         keyboardHeight: 0
       })
-      uni
-        .createSelectorQuery()
-        .select('.addr-textarea')
-        .boundingClientRect()
-        .exec(res => {
-          this.setData({
-            height: `calc(${res[0].height}px - 60rpx)`
-          })
-        })
+      // uni
+      //   .createSelectorQuery()
+      //   .select('.addr-textarea')
+      //   .boundingClientRect()
+      //   .exec(res => {
+      //     this.setData({
+      //       height: `calc(${res[0].height}px - 60rpx)`
+      //     })
+      //   })
     },
     tipsUp() {
       this.$refs.analysisTipsUp.open()
