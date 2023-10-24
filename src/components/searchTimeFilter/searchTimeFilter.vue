@@ -38,7 +38,7 @@
       </view>
     </view>
 
-    <view class="tab" @touchmove.stop.prevent="clear">
+    <view class="tab">
       <view
         v-for="item in dateTypeList"
         :key="item.type"
@@ -467,10 +467,6 @@ export default {
       const list = await getShopsData('')
       this.shopList = list.shopList
       this.shopIdList = list.shopIdList
-      if (this.shopList.length === 1) {
-        this.shopName = this.shopList[0]
-        this.shopId = this.shopIdList[0]
-      }
 
       const filterObj = this.filterObj
       filterObj.selectH = 397 * 2
@@ -496,18 +492,20 @@ export default {
         const i = this.curr_shop.findIndex(j => {
           return j === index
         })
-        // console.log('i', i)
+        console.log('i', i)
         this.curr_shop.splice(i, 1)
         this.shopId.splice(i, 1)
         this.shopName.splice(i, 1)
         this.paltformId = ''
       } else {
-        // console.log(e) // 选中
+        console.log(e) // 选中
         this.curr_shop.push(index)
         this.shopName.push(this.shopList[index].shopName)
         this.shopId.push(this.shopIdList[index])
       }
-      // console.log('curr_shop:', this.curr_shop)
+      console.log('curr_shop:', this.curr_shop)
+      console.log('shopId:', this.shopId)
+      console.log('shopName:', this.shopName)
     },
     // 关联信息选择
     searchAgentInfo(e) {
