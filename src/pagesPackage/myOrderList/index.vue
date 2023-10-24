@@ -170,7 +170,7 @@ export default {
     uni.hideShareMenu()
   },
   async onShow() {
-    const isLogin = await this.queryHandleUserAuth()
+    const isLogin = await this.$handleUserLogin()
     if (isLogin) {
       this.titleClick(this.currentIndex)
     }

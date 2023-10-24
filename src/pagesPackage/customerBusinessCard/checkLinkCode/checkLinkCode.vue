@@ -57,7 +57,7 @@ export default {
   },
   async onShow() {
     app.globalData.zcatTrack('客户名片信息-分享码验证', '显示')
-    const res = await this.queryHandleUserAuth()
+    const res = await this.$handleUserLogin()
     if (res) {
       this.queryLinkStateAndCrmGrant()
     }

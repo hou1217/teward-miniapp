@@ -296,7 +296,7 @@ export default {
   },
   async onShow() {
     // 查询登陆情况
-    const res = await this.queryHandleUserAuth()
+    const res = await this.$handleUserLogin()
     this.isLogin = !!res
 
     this.getCurrentData() // 检验
