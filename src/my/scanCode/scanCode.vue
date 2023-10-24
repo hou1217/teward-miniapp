@@ -81,7 +81,7 @@ export default {
   methods: {
     ...mapMutations(['SET_SITE_CHECKED_ACCOUNT', 'SET_SHEET_CHECKED_ACCOUNT', 'SET_PAY_PRICE_SITE']),
     async init() {
-      const loginRes = await this.$handleUserLogin()
+      const loginRes = await this.$handleUserLogin(false)
       if (loginRes) {
         if (this.sheetCode) {
           // 有面单账号需要校验面单账号，没有直接跳转过去充值
@@ -95,6 +95,22 @@ export default {
             url: `/pages/buySheet/buySheet?from=scanCode&customer=2&rechargeScene=${this.rechargeScene}`
           })
         }
+      } else {
+        uni.showModal({
+          title: '温馨提示',
+          content: '登录后才可进行更多操作，请登录',
+          cancelText: '暂不登录',
+          confirmText: '立即登录',
+          cancelColor: '#333333',
+          confirmColor: '#0659EE',
+          success(res) {
+            if (res.confirm) {
+              uni.navigateTo({
+                url: '/pages/authorization/authorization'
+              })
+            }
+          }
+        })
       }
     },
     // 查询面单信息并存储下来

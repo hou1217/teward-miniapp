@@ -7,9 +7,9 @@ const { zcat } = require('./zcat.uni.min.js')
 
 const CONTENT_TYPE = 'application/x-www-form-urlencoded; charset=UTF-8'
 
-export const ENV = 'pro'
+export const ENV = 'test'
 
-const TAG = uni.getStorageSync('TAGValue') || 'kdgjv31822fat'
+const TAG = uni.getStorageSync('TAGValue') || 'kdgjv32150fat'
 
 export const baseUrl = {
   dev: 'https://kdgjxcx.gw-dev.ztosys.com',
@@ -97,7 +97,7 @@ export const pddUrlDecrypt = {
   dev: 'https://kdgjpdd.zt-express.com',
   mock: 'https://kdgjpdd.zt-express.com',
   pre: 'https://kdgjpdd.zt-express.com'
-}[ENV] 
+}[ENV]
 export const alipaySecretUrl = {
   pro: 'https://honest.zt-express.com/zfbUser',
   test: 'https://contract-approval-h5.test.ztosys.com/zfbUser',
