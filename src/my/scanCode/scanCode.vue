@@ -50,8 +50,6 @@ export default {
     }
 
     const queryTest = my.getEnterOptionsSync()?.query
-    console.log('my.getLaunchOptionsSync', my.getLaunchOptionsSync())
-    console.log('my.getEnterOptionsSync', my.getEnterOptionsSync())
     if (queryTest?.siteCode && queryTest?.sheetCode) {
       app.globalData.zcatTrack('短链唤起支付宝小程序充值', '浏览')
       q = `https://yundadan-im-extend.zto.com/toMiniApp?siteCode=${queryTest.siteCode}&siteName=null&sheetCode=${queryTest.sheetCode}`
