@@ -57,9 +57,25 @@ export default {
   },
   async onShow() {
     app.globalData.zcatTrack('客户名片信息-分享码验证', '显示')
-    const res = await this.$handleUserLogin()
+    const res = await this.$handleUserLogin(false)
     if (res) {
       this.queryLinkStateAndCrmGrant()
+    } else {
+      uni.showModal({
+        title: '温馨提示',
+        content: '登录后才可进行更多操作，请登录',
+        cancelText: '暂不登录',
+        confirmText: '立即登录',
+        cancelColor: '#333333',
+        confirmColor: '#0659EE',
+        success(res) {
+          if (res.confirm) {
+            uni.navigateTo({
+              url: '/pages/authorization/authorization'
+            })
+          }
+        }
+      })
     }
     // if (await this.handleUserAuth()) {
     //   this.queryLinkStateAndCrmGrant()
