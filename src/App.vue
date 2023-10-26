@@ -29,7 +29,8 @@ export default {
     }
     // #endif
   },
-  onShow() {
+  onShow(options) {
+    console.log('热启动', options)
     this.$zcat.trackEvent('热启动')
   },
   globalData: {
