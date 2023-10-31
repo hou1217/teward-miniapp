@@ -8,11 +8,7 @@
     <view class="topView">
       <view class="topView-left">
         <view class="topView-left-name">
-          <image
-            class="plateIcon"
-            src="https://fscdn.zto.com/fs41/M0A/A7/E8/CgRRbWU4fbeAZ0tGAAB8Iehfw9A552.png"
-            mode=""
-          />
+          <image class="plateIcon" :src="item.platformLogo" mode="" />
           <view class="name">{{ item.nameShow }}</view>
         </view>
         <view class="time">{{ item.orderDate }}</view>

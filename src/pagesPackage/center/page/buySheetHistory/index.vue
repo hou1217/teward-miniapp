@@ -387,7 +387,7 @@ export default {
                 platformName = '星联'
                 break
             }
-
+            const platformLogo = this.getPlatformLogo(item.eorderType)
             // 店铺名称-平台-电子面单账号
             const nameShow = `${[item.shopName, platformName, item.electronicAccount].filter(i => !!i).join('-')}`
             // 是否展示立即支付 payType 13 月结 展示标示
@@ -402,7 +402,7 @@ export default {
               showPay = true
             }
 
-            return { ...item, nameShow, statusStr, showPay }
+            return { ...item, nameShow, statusStr, showPay, platformLogo }
           })
           // console.log('-----0:', list)
           setTimeout(() => {
