@@ -1,8 +1,20 @@
+<!--
+ * @Descripttion: 
+ * @Author: huahongbo
+ * @Date: 2023-10-24 10:55:25
+-->
 <template>
   <view class="record-item" @tap="skanDetail">
     <view class="topView">
       <view class="topView-left">
-        <view class="topView-left-name">{{ item.nameShow }}</view>
+        <view class="topView-left-name">
+          <image
+            class="plateIcon"
+            src="https://fscdn.zto.com/fs41/M0A/A7/E8/CgRRbWU4fbeAZ0tGAAB8Iehfw9A552.png"
+            mode=""
+          />
+          <view class="name">{{ item.nameShow }}</view>
+        </view>
         <view class="time">{{ item.orderDate }}</view>
       </view>
       <view class="topView-right">

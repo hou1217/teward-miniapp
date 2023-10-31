@@ -1,3 +1,8 @@
+/*
+ * @Descripttion:
+ * @Author: huahongbo
+ * @Date: 2023-10-24 10:55:25
+ */
 import { remindConfigurePrice } from '@/utils/service'
 import { getElectronicAccountDetailApi } from '@/api/scanCodeApi/scanCodeApi'
 import { showTip } from '@/utils/util'
@@ -166,9 +171,9 @@ export default {
     itemClick(e) {
       const that = this
       const index = e.index
-      console.log('---itemClick:', index)
+      // console.log('---itemClick:', index)
       if (index === 0) {
-        console.log('----this.hintSheetItem:', this.hintSheetItem)
+        // console.log('----this.hintSheetItem:', this.hintSheetItem)
         if (this.hintSheetItem.reminded) {
           that.closeActionSheet()
         } else {
@@ -210,9 +215,12 @@ export default {
               resolve(res.result)
               return
             }
+            that.siteManagerMobile = ''
+            showTip(res.message || '网络异常，请稍后重试', '', 2000)
             resolve(false)
           })
           .catch(err => {
+            that.siteManagerMobile = ''
             showTip(err.message || '网络异常，请稍后重试', '', 2000)
             resolve(false)
           })

@@ -1,10 +1,7 @@
 <template>
   <view class="container">
     <view class="send-main-container">
-      <view v-if="orderDetail && orderDetail.status === 1 && daoTime" class="count-time">
-        <text>{{ daoTime }}</text>
-        <text>后订单自动关闭</text>
-      </view>
+      <head-time ref="headTime" :orderDetail="orderDetail" :isSwitch="isSwitch" @reloadData="reloadData"></head-time>
       <order-info :obj="orderDetail"></order-info>
     </view>
     <order-footer-submit
@@ -16,9 +13,9 @@
   </view>
 </template>
 <script>
-import dayjs from 'dayjs'
 import { PAY_TYPE } from '@/constants/constants'
 import orderInfo from './components/orderInfo.vue'
+import headTime from './components/headTime.vue'
 import orderFooterSubmit from './components/orderFooterSubmit.vue'
 import { cancelTradeOrderApi, electronicRechargeOrderDetailApi } from '@/utils/service'
 import { showTip } from '@/utils/util'
@@ -28,6 +25,7 @@ import { getPlatform } from '@/utils/compatible'
 
 export default {
   components: {
+    headTime,
     orderInfo,
     orderFooterSubmit
   },
@@ -48,8 +46,7 @@ export default {
       platform: '',
       isPaying: false,
       orderNoCall: undefined,
-      timer: null,
-      daoTime: null
+      isSwitch: null
     }
   },
   onLoad(options) {
@@ -70,53 +67,11 @@ export default {
   onUnload() {
     this.orderNoCall = undefined
   },
-  beforeDestroy() {
-    clearInterval(this.timer)
-  },
   methods: {
-    startTimeData() {
-      const that = this
-      clearInterval(this.timer)
-      that.timer = setInterval(() => {
-        if (this.daoTime === '') {
-          that.timeUp()
-          this.detail()
-          return
-        }
-        that.countDown()
-      }, 1000)
-    },
-    timeUp() {
-      clearInterval(this.timer)
-      this.daoTime = ''
-    },
-    countDown() {
-      const lastTime = this.orderDetail.lastTime || 0
-      const lastDate = dayjs(lastTime)
-      const currentDate = dayjs(new Date())
-      const chaTime = lastDate.diff(currentDate)
-      if (chaTime > 0) {
-        this.daoTime = this.formatDuring(chaTime)
-      } else {
-        this.timeUp()
-      }
-    },
-    formatDuring(mss) {
-      // var days = parseInt(mss / (1000 * 60 * 60 * 24))
-      let hours = parseInt((mss % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60))
-      if (hours < 10) {
-        hours = `0${hours}`
-      }
-      let minutes = parseInt((mss % (1000 * 60 * 60)) / (1000 * 60))
-      if (minutes < 10) {
-        minutes = `0${minutes}`
-      }
-      let seconds = parseInt((mss % (1000 * 60)) / 1000)
-      if (seconds < 10) {
-        seconds = `0${seconds}`
-      }
-      const time = `${hours}:${minutes}:${seconds}`
-      return time
+    reloadData() {
+      console.log('-----66:')
+      this.isSwitch = ''
+      this.detail()
     },
     detail() {
       electronicRechargeOrderDetailApi({
@@ -221,7 +176,9 @@ export default {
               bgColor,
               statusColor
             }
-            this.startTimeData()
+            if (this.orderDetail.status === 1 && this.isSwitch !== '') {
+              this.$refs.headTime.startTimeData()
+            }
           }
         })
         .catch(err => {

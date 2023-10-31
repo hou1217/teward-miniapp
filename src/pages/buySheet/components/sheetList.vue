@@ -11,9 +11,10 @@
         </view>
         <image class="arrow" src="https://fscdn.zto.com/fs21/M00/9D/A8/CgRRhWQO5n2AQI6qAAACZt_HDYE595.png" mode="" />
       </view>
-      <view v-if="notMore" class="not-more">{{
-        Number(sheetList.length) ? '搜索要充值的店铺/面单账号' : '暂无匹配的面单账号'
-      }}</view>
+      <view v-if="notMore" class="not-more">
+        <view>没找到你的面单？</view>
+        <view> 请检查店铺名称是否正确，或重新通过面单账号+服务网点的方式查找，或联系网点确认店铺名称录入是否有误</view>
+      </view>
     </view>
     <!-- 搜索未匹配 -->
     <view v-if="firstLoad === false && dataType === 'query' && Number(sheetList.length) === 0" class="result-list">
@@ -76,7 +77,7 @@ export default {
     font-size: 28rpx;
     line-height: 40rpx;
     color: #1f2835;
-    border-bottom: 1rpx solid #ededed;
+    border-bottom: 1rpx solid #f5f5f6;
 
     display: flex;
     align-items: center;
@@ -123,11 +124,15 @@ export default {
     }
   }
   .not-more {
+    width: 616rpx;
+    margin: 0 auto;
     padding: 20rpx 0;
     text-align: center;
-    font-size: 24rpx;
-    line-height: 40rpx;
+    line-height: 36rpx;
     color: #999;
+    font-family: PingFang SC;
+    font-size: 24rpx;
+    color: #999da3;
   }
 }
 </style>

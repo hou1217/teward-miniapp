@@ -723,32 +723,7 @@ export default {
       const sheetChecked = this.getSheetChecked()
       const payPrice = this.getPayPrice()
       this.contractSubject = payPrice.contractSubject
-      if (this.sheetType === 'account' && !this.siteCheckedAccount.siteCode) {
-        uni.showToast({
-          title: '请选择合作网点',
-          icon: 'none',
-          mask: true
-        })
-        return false
-      }
-      if (this.sheetType === 'mobile' && !this.phone) {
-        uni.showToast({
-          title: '请输入手机号',
-          icon: 'none',
-          mask: true
-        })
-        return false
-      }
-      if (this.sheetType === 'mobile' && !isMobile(this.phone)) {
-        uni.showToast({
-          title: '请输入正确的手机号',
-          icon: 'none',
-          mask: true
-        })
-        return false
-      }
-
-      if (!this.realMobile && this.sheetType === 'mobile') {
+      if (this.sheetType === 'account' && !sheetChecked.siteCode) {
         uni.showToast({
           title: '请选择合作网点',
           icon: 'none',
@@ -758,12 +733,22 @@ export default {
       }
       if (!sheetChecked || !sheetChecked.eleNo) {
         uni.showToast({
-          title: '请选择要充值的店铺/面单账号',
+          title: '请选择要充值的面单账号',
           icon: 'none',
           mask: true
         })
         return false
       }
+
+      if (!sheetChecked || !sheetChecked.shopName) {
+        uni.showToast({
+          title: '请选择要充值的店铺',
+          icon: 'none',
+          mask: true
+        })
+        return false
+      }
+
       if (
         (payPrice.settlementMode === PAY_TYPE.OFFLINEMONTHLY && !payPrice.unitPrice && payPrice.unitPrice !== 0) ||
         (payPrice.settlementMode === PAY_TYPE.SPOT && !payPrice.unitPrice)

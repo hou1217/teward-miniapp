@@ -735,7 +735,7 @@ export default {
     // 获取报价
     async getPrice(sheet) {
       const params = {
-        electronicAccount: sheet.eleNo,
+        electronicAccount: sheet.electronicAccount,
         siteCode: sheet.siteCode
       }
       uni.showLoading()
@@ -748,8 +748,12 @@ export default {
             (res.result.unitPrice || res.result.unitPrice === 0)) ||
             (res.result.settlementMode === PAY_TYPE.SPOT && res.result.unitPrice))
         ) {
+          const item = {
+            ...sheet,
+            eleNo: sheet.electronicAccount || ''
+          }
           // 储存选中面单
-          this.SET_SHEET_CHECKED_ACCOUNT(sheet)
+          this.SET_SHEET_CHECKED_ACCOUNT(item)
           // 储存报价数据
           this.SET_PAY_PRICE_SITE(res.result)
           this.checkSheetSwitch = true

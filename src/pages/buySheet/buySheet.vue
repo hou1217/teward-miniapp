@@ -60,6 +60,8 @@
       @click="itemClick"
       @cancel="closeActionSheet"
     ></zto-action-sheet>
+    <!-- 登录提示 -->
+    <login-hint :pro="pageName" :loginStauts="loginStauts"></login-hint>
   </view>
 </template>
 
@@ -71,13 +73,15 @@ import mobileVerification from './components/mobileVerification'
 import hintDialog from './components/hintDialog'
 import searchTabs from './components/searchTabs'
 import sheetList from './components/sheetList'
+import loginHint from './components/loginHint'
+
 import priceHint from '@/utils/mixins/priceHint.js'
 import { filterSpace } from '@/utils/regExps'
 import { getPayPrice } from '@/utils/service'
 import { queryRechargeElectronicAccountListApi } from '@/api/sheetRecharge/index'
 
 export default {
-  components: { searchTabs, mobileVerification, hintDialog, sheetList },
+  components: { searchTabs, mobileVerification, hintDialog, sheetList, loginHint },
   mixins: [priceHint],
   data() {
     return {
@@ -99,7 +103,9 @@ export default {
       firstLoad: true, // 页面首次加载（首次加载不展示 - 没有更多数据）
       checkSheetSwitch: true, // 面单选择防抖开关
       timeId: null,
-      verifyType: 'sheet'
+      verifyType: 'sheet',
+      loginStauts: true, // 是否登录
+      isFirstLoad: true
     }
   },
   computed: {
@@ -107,9 +113,19 @@ export default {
       sheetCheckedAccount: state => state.buySheet.sheetCheckedAccount // 选中的合作网点
     })
   },
-  onLoad(options) {
+  async onLoad(options) {
     this.siteCode = options.siteCode || ''
-    this.getUserBindList('start')
+    const loginRes = await this.$handleUserLogin(false)
+    if (loginRes) {
+      this.getUserBindList('start')
+    }
+    this.loginStauts = loginRes
+  },
+  onShow() {
+    if (!this.loginStauts && !this.isFirstLoad) {
+      this.$handleUserLogin(false)
+    }
+    this.isFirstLoad = false
   },
   beforeDestroy() {
     clearTimeout(this.timeId)
@@ -147,7 +163,11 @@ export default {
           this.SET_PAY_PRICE_SITE(res.result)
           this.checkSheetSwitch = true
           uni.navigateTo({
-            url: `${this.$urls.CREATEORDER}?from=${this.pageName}`
+            url: `${this.$urls.CREATEORDER}?from=${this.pageName}`,
+            success(res) {
+              const keywords = this.objModel.keyword
+              uni.setStorageSync('buySheetSearchWord', keywords)
+            }
           })
         }
         this.checkSheetSwitch = true
@@ -169,6 +189,7 @@ export default {
         ...data
       }
       this.objModel = JSON.parse(JSON.stringify(objModel))
+      if (!this.loginStauts) return
       if (this.objModel.currentIndex === 0) {
         this.handlerValue(this.objModel.keyword)
       }
@@ -176,6 +197,7 @@ export default {
     // 获取用户最近充值过的、已绑定电子面单
     async getUserBindList(type) {
       const that = this
+      that.firstLoad = true
       if (type === 'start') {
         uni.showLoading()
         this.clearData()
