@@ -179,14 +179,24 @@
         font-weight: 400;
         color: #999;
         .time {
+          margin: 16rpx 0 0;
           height: 40rpx;
           line-height: 40rpx;
         }
         .txt {
           line-height: 40rpx;
-          margin: 16rpx 0 0;
           color: #666;
           font-weight: normal;
+          .flag {
+            display: inline-block;
+            background-color: #e6f0ff;
+            color: #006aff;
+            border-radius: 8rpx;
+            font-size: 22rpx;
+            line-height: 26rpx;
+            padding: 4rpx 10rpx;
+            margin-right: 10rpx;
+          }
         }
         &.information-active {
           .txt {
@@ -195,8 +205,8 @@
           }
         }
       }
-      
-      
+
+
       .picture {
         display: flex;
         flex-wrap: wrap;

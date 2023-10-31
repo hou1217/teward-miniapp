@@ -224,8 +224,8 @@ export default {
         this.mescroll && this.mescroll.triggerDownScroll()
         this.isFistLoading = false
       }, 200)
-    } else if (this.isLogin && !this.isFistLoading) {
-      this.mescroll && this.mescroll.scrollTo(0)
+      // } else if (this.isLogin && !this.isFistLoading) {
+      //   this.mescroll && this.mescroll.scrollTo(0)
       this.pageNum = 1
       this.getList()
     }
