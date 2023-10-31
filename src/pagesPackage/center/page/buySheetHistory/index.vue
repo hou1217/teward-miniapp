@@ -81,6 +81,7 @@
               @skanDetail="skanDetail"
               @concelOrder="concelOrder"
               @pay="pay"
+              @regainPay="regainPay"
             ></charge-item>
           </block>
         </view>
@@ -94,11 +95,19 @@
       :class="[selectH > 0 ? 'tui-mask-show' : '']"
       @tap.stop="hideDropdownList"
     ></view>
+    <!-- 手机号验证 -->
+    <mobile-verification
+      ref="mobilePopup"
+      type="sheet"
+      :item="hintSheetItem"
+      @success="sheetCheckSuccess"
+    ></mobile-verification>
   </view>
 </template>
 
 <script>
 import dayjs from 'dayjs'
+import { mapMutations } from 'vuex'
 import { getPlatform } from '@/utils/compatible'
 import { PAY_TYPE } from '@/constants/constants'
 import {
@@ -106,16 +115,20 @@ import {
   cancelTradeOrderApi,
   wxLogin,
   alipayLogin,
-  electronicRechargeOrderDetailApi
+  electronicRechargeOrderDetailApi,
+  getPayPrice
 } from '@/utils/service'
 import MescrollUni from '@/uni_modules/mescroll-uni/components/mescroll-uni/mescroll-uni.vue'
 import { filterEmoji, filterSpace } from '@/utils/regExps'
-import { showTip } from '@/utils/util'
+import { showTip, debounce } from '@/utils/util'
 import { wxPay } from '@/pagesPackage/mixins/wxPay'
 import { alipayPay } from '@/pagesPackage/mixins/alipayPay'
 import tabList from './components/tabList/tabList.vue'
 import chargeItem from './components/chargeItem/chargeItem'
 import listEmpty from './components/listEmpty/listEmpty'
+import mobileVerification from './components/mobileVerification'
+import priceHint from '@/utils/mixins/priceHint.js'
+
 // 配置信息
 const app = getApp()
 export default {
@@ -123,9 +136,11 @@ export default {
     tabList,
     MescrollUni,
     chargeItem,
-    listEmpty
+    listEmpty,
+    mobileVerification
   },
   mixins: [
+    priceHint,
     // #ifdef MP-WEIXIN
     wxPay,
     // #endif
@@ -184,7 +199,8 @@ export default {
       platform: '',
       deleteItem: null,
       isPaying: false,
-      orderNo: undefined
+      orderNo: undefined,
+      checkSheetSwitch: true // 面单选择防抖开关
     }
   },
   watch: {},
@@ -221,6 +237,7 @@ export default {
     this.orderNo = undefined
   },
   methods: {
+    ...mapMutations(['SET_SHEET_CHECKED_ACCOUNT', 'SET_PAY_PRICE_SITE']),
     // 初始方法
     initData(mescroll) {
       this.mescroll = mescroll
@@ -703,6 +720,56 @@ export default {
         this.getList()
         this.orderNo = undefined
       })
+    },
+    regainPay(item) {
+      const that = this
+      if (!that.checkSheetSwitch) return
+      that.checkSheetSwitch = false
+      this.checkSheetOther(item)
+    },
+    checkSheetOther: debounce(function(item) {
+      const that = this
+      // 触发获取报价
+      that.getPrice(item)
+    }, 200),
+    // 获取报价
+    async getPrice(sheet) {
+      const params = {
+        electronicAccount: sheet.eleNo,
+        siteCode: sheet.siteCode
+      }
+      uni.showLoading()
+      const res = await getPayPrice(params)
+      if (res.status) {
+        if (
+          res &&
+          res.result &&
+          ((res.result.settlementMode === PAY_TYPE.OFFLINEMONTHLY &&
+            (res.result.unitPrice || res.result.unitPrice === 0)) ||
+            (res.result.settlementMode === PAY_TYPE.SPOT && res.result.unitPrice))
+        ) {
+          // 储存选中面单
+          this.SET_SHEET_CHECKED_ACCOUNT(sheet)
+          // 储存报价数据
+          this.SET_PAY_PRICE_SITE(res.result)
+          this.checkSheetSwitch = true
+          uni.navigateTo({
+            url: `${this.$urls.CREATEORDER}?from=${this.pageName}`
+          })
+        }
+        this.checkSheetSwitch = true
+        uni.hideLoading()
+      } else {
+        sheet.eleNo = sheet.electronicAccount || ''
+        // 处理错误code弹窗（方法在mixins:priceHint）
+        this.openDialog(res.statusCode, sheet, true)
+        uni.hideLoading()
+        this.checkSheetSwitch = true
+      }
+    },
+    // 面单手机号验证成功
+    sheetCheckSuccess() {
+      this.checkSheetOther(this.hintSheetItem)
     }
   }
 }

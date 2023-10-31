@@ -7,9 +7,9 @@ const { zcat } = require('./zcat.uni.min.js')
 
 const CONTENT_TYPE = 'application/x-www-form-urlencoded; charset=UTF-8'
 
-export const ENV = 'pro'
+export const ENV = 'test'
 
-const TAG = uni.getStorageSync('TAGValue') || 'kdgjv31822fat'
+const TAG = uni.getStorageSync('TAGValue') || 'kdgjv32280dev'
 
 export const baseUrl = {
   dev: 'https://kdgjxcx.gw-dev.ztosys.com',
@@ -2090,11 +2090,6 @@ export const queryCurrentUserBindedSheet = params => {
 export const querySitesByName = params => {
   // return invokeAuthenticate(`https://zbase.dev.ztosys.com/_index/mock/prd6g9zgn/querySitesByName`, { data: params }, '1')
   return invokeAuthenticate(`${baseUrl}/querySitesByName`, { data: params }, '1')
-}
-// 面单模糊查询
-export const querySheetByAccountOrShopName = params => {
-  // return invokeAuthenticate(`https://zbase.dev.ztosys.com/_index/mock/prd6g9zgn/querySheetByAccountOrShopName`, { data: params }, '1')
-  return invokeAuthenticate(`${baseUrl}/querySheetByAccountOrShopName`, { data: params }, '1')
 }
 // 面单权限认证
 export const electronicAccountAuth = params => {
