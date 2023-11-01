@@ -120,7 +120,7 @@ export default {
         if (resp) {
           parseAddressByImageNew({ appId: this.appId, fileName: resp.fileName }).then(res => {
             uni.hideLoading()
-            if (res.status) {
+            if (res.status && res.result) {
               const lastPage = getCurrentPages()[getCurrentPages().length - 2]
               const userInfo = {
                 name: res.result.name,
@@ -133,7 +133,7 @@ export default {
               if (lastPage) {
                 lastPage.setData(
                   {
-                    address: lastPage.data.address ? { ...lastPage.data.address, ...userInfo } : {},
+                    address: lastPage.data && lastPage.data.address ? { ...lastPage.data.address, ...userInfo } : {},
                     regionText:
                       res.result.province && res.result.city && res.result.district
                         ? `${res.result.province}-${res.result.city}-${res.result.district}`
