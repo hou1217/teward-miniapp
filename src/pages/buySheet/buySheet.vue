@@ -98,7 +98,7 @@ export default {
       scrollTop: 0, // 滚动条位置
       pageTotal: 0, // 总页数
       pageIndex: 1, // 当前页码
-      pageSize: 50, // 每页数据量
+      pageSize: 10, // 每页数据量
       notMore: false, // 没有更多数据
       firstLoad: true, // 页面首次加载（首次加载不展示 - 没有更多数据）
       checkSheetSwitch: true, // 面单选择防抖开关
