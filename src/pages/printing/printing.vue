@@ -100,6 +100,7 @@ export default {
         selectH: 0,
         btnText: '近31天',
         dateType: 'last_month',
+        preDateType: 'last_month',
         range: [
           dayjs(today)
             .add(-30, 'day')
