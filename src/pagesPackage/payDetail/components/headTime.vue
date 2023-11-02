@@ -59,9 +59,9 @@ export default {
     },
     countDown() {
       const lastTime = this.orderDetail.lastTime || 0
-      const lastDate = dayjs(lastTime)
-      const currentDate = dayjs(new Date())
-      let chaTime = lastDate.diff(currentDate) || 0
+      const lastDate = new Date(lastTime.replace(/-/g, '/')).getTime()
+      const currentDate = new Date().getTime()
+      let chaTime = lastDate - currentDate || 0
       // console.log('-----33:', chaTime)
       if (chaTime > 0) {
         if (chaTime > 15 * 60 * 1000) {
