@@ -262,6 +262,46 @@ export const invokeAuthenticate = (url, params, version) => {
   return invokeAsync(url, params)
 }
 
+// 设置content-type: 'application/json;charset=UTF-8' 默认
+export const invokeAuthenticateMore = (url, params, version) => {
+  const userDto = dto.getUserDto
+  // #ifdef MP-WEIXIN
+  params.data.unionid = userDto.unionid
+  // #endif
+  params.method = 'POST'
+
+  // #ifdef MP-WEIXIN
+  if (userDto && userDto.openid && userDto.openid != undefined && userDto.openid != 'undefined') {
+    params.data.openid = userDto.openid
+    // #endif
+    params.header = {
+      'content-type': 'application/json;charset=UTF-8',
+      'X-Token': userDto.xToken,
+      // #ifdef MP-WEIXIN
+      clientsource: 'miniApp',
+      // #endif
+      // #ifdef MP-ALIPAY
+      clientsource: 'alipay'
+      // #endif
+    }
+    if (ENV === 'test') {
+      params.header['x-dubbo-tag'] = TAG
+    } else if (ENV === 'test3') {
+      params.header['x-dubbo-tag'] = TAG
+    } else if (ENV === 'pre') {
+      params.header['x-dubbo-tag'] = 'pre'
+    }
+    if (!version) {
+      params.header['X-Ca-Version'] = '2'
+    } else {
+      params.header['X-Ca-Version'] = version
+    }
+    // #ifdef MP-WEIXIN
+  }
+  // #endif
+  return invokeAsync(url, params)
+}
+
 function invokePermit(url, params, version) {
   const userDto = dto.getUserDto
 
