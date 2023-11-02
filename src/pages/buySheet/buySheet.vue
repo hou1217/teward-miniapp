@@ -7,7 +7,7 @@
       @input="changeModel"
     ></search-tabs>
     <mescroll-uni
-      ref="mescrollRef"
+      ref="mescrollRefTwo"
       :page="pageName"
       :up="upOptions"
       :down="downOptions"
@@ -282,6 +282,15 @@ export default {
         uni.hideLoading()
         that.firstLoad = false
         showTip(res.message || '网络异常，请稍后重试', '', 2000)
+
+        if (res.statusCode === 116) {
+          this.sheetItem = {
+            mobilePhone: this.objModel.keyword
+          }
+          this.verifyType = 'mobile'
+          this.$refs.mobilePopup.open()
+        }
+        showTip(res.message || '网络异常，请稍后重试', '', 2000)
         this.mescroll.endByPage(0, 0)
       }
     },
@@ -314,7 +323,8 @@ export default {
       } else {
         that.dataType = 'user'
       }
-      that.getUserBindList()
+      this.mescroll && this.mescroll.scrollTo(0)
+      this.mescroll && this.mescroll.triggerDownScroll()
     },
     // 通过搜索关键字查面单
     async seachSheet(type) {
@@ -423,22 +433,22 @@ export default {
 @import './buySheet.scss';
 </style>
 <style lang="scss">
-mescroll-uni {
-  background: #fff;
-  .mescroll-uni-warp {
-    background: #fff;
-    .mescroll-uni-fixed {
-      background: #fff !important;
-    }
-    .mescroll-uni {
-      background: #fff;
-    }
-    scroll-view {
-      background: #fff;
-    }
-  }
-  .mescroll-wxs-content {
-    background: #fff !important;
-  }
-}
+// mescroll-uni {
+//   background: #fff;
+//   .mescroll-uni-warp {
+//     background: #fff;
+//   }
+//   .mescroll-uni-fixed {
+//     background: #fff !important;
+//   }
+//   .mescroll-uni {
+//     background: #fff;
+//   }
+//   scroll-view {
+//     background: #fff;
+//   }
+//   .mescroll-wxs-content {
+//     background: #fff !important;
+//   }
+// }
 </style>
