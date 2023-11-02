@@ -247,7 +247,7 @@ export default {
         this.notMore = false
       }
       const params = {
-        keyword: this.objModel.keyword || null,
+        keyword: this.objModel.keyword || '',
         current: this.pageIndex,
         pageSize: this.pageSize
       }
