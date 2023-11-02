@@ -6,12 +6,19 @@
       @toBuySheetHistory="toBuySheetHistory"
       @input="changeModel"
     ></search-tabs>
-    <scroll-view
-      :scroll-y="true"
-      :scroll-top="scrollTop"
-      class="query-result"
-      @scroll="scroll"
-      @scrolltolower="searchSheetNext"
+    <mescroll-uni
+      ref="mescrollRef"
+      :page="pageName"
+      :up="upOptions"
+      :down="downOptions"
+      :top="220"
+      :safearea="true"
+      :showEmpty="false"
+      :bottom="isBottom"
+      @init="initData"
+      @up="upCallback"
+      @down="downCallback"
+      @emptyclick="emptyclick"
     >
       <sheet-list
         ref="sheetList"
@@ -21,7 +28,7 @@
         :notMore="notMore"
         @checkSheetOther="checkSheetOther"
       ></sheet-list>
-    </scroll-view>
+    </mescroll-uni>
     <!-- 手机号验证 -->
     <mobile-verification
       ref="mobilePopup"
@@ -66,6 +73,7 @@
 
 <script>
 import { mapState, mapMutations } from 'vuex'
+import MescrollUni from '@/uni_modules/mescroll-uni/components/mescroll-uni/mescroll-uni.vue'
 import { PAY_TYPE } from '@/constants/constants'
 import { debounce, showTip } from '@/utils/util'
 import mobileVerification from './components/mobileVerification'
@@ -80,7 +88,7 @@ import { getPayPrice } from '@/utils/service'
 import { queryRechargeElectronicAccountListApi } from '@/api/sheetRecharge/index'
 
 export default {
-  components: { searchTabs, mobileVerification, hintDialog, sheetList, loginHint },
+  components: { searchTabs, MescrollUni, mobileVerification, hintDialog, sheetList, loginHint },
   mixins: [priceHint],
   data() {
     return {
@@ -103,7 +111,32 @@ export default {
       timeId: null,
       verifyType: 'sheet',
       loginStauts: true, // 是否登录
-      isFirstLoad: true
+      isFirstLoad: true,
+
+      //  上拉加载配置
+      mescroll: null,
+      upOptions: {
+        auto: false,
+        textLoading: '加载中 ...', // 上拉加载中的文本
+        textNoMore: ' ', // 没有更多数据的提示文本
+        page: { num: 0, size: 10 }, // 默认值
+        noMoreSize: 6, // 如果列表已无数据,可设置列表的总数量要大于5条才显示无更多数据;
+        // 列表第一页无任何数据时,显示的空布局
+        bgColor: '#fff',
+        toTop: {
+          // 回到顶部按钮,需配置src才显示
+          bottom: 200, // 到底部的距离
+          safearea: false
+        },
+        empty: {
+          use: false // 是否启用
+        }
+      },
+      downOptions: {
+        auto: false,
+        bgColor: '#fff'
+      },
+      isBottom: 0
     }
   },
   computed: {
@@ -131,6 +164,22 @@ export default {
   },
   methods: {
     ...mapMutations(['SET_SITE_CHECKED_ACCOUNT', 'SET_SHEET_CHECKED_ACCOUNT', 'SET_PAY_PRICE_SITE']),
+    // 初始方法
+    initData(mescroll) {
+      this.mescroll = mescroll
+    },
+    // 上拉加载回调
+    upCallback(page) {
+      console.log('-----page-num:', page.num)
+      console.log('-----page-size:', page.size)
+      this.pageIndex = page.num
+      this.pageSize = page.size
+      this.getUserBindList()
+    },
+    // 下拉刷新回调
+    downCallback() {
+      this.mescroll.resetUpScroll()
+    },
     checkSheetOther: debounce(function(item) {
       const that = this
       if (that.checkSheetSwitch) {
@@ -190,49 +239,50 @@ export default {
       }
     },
     // 获取用户最近充值过的、已绑定电子面单
-    async getUserBindList(type) {
+    async getUserBindList() {
       const that = this
-      that.firstLoad = true
-      if (type === 'start') {
+
+      if (this.pageIndex === 1) {
         uni.showLoading()
-        this.clearData()
+        that.firstLoad = true
+        this.notMore = false
       }
       const params = {
+        keyword: this.objModel.keyword || null,
         current: this.pageIndex,
         pageSize: this.pageSize
       }
+
       const res = await queryRechargeElectronicAccountListApi(params)
-      that.firstLoad = false
-      uni.hideLoading()
+
       if (res.status) {
         let list = res.list && res.list.length ? res.list : []
-        if (list && list.length) {
-          list = list.map(element => {
-            const platformLogo = that.getPlatformLogo(element.eleSheetType)
-            element.shopAndSiteName = `${element.shopName || ''}-${element.siteName || ''}`
-            return { ...element, platformLogo }
-          })
-          // console.log('----list0:', list)
-          if (type === 'add') {
-            that.sheetList = that.sheetList.concat(list)
-          } else {
-            that.sheetList = list
-          }
-          that.pageTotal = Math.ceil(res.total / that.pageSize)
-          if (that.pageIndex >= that.pageTotal) {
+        let content = this.sheetList
+        if (this.pageIndex === 1) {
+          content = []
+        }
+        list = list.map(element => {
+          const platformLogo = that.getPlatformLogo(element.eleSheetType)
+          element.shopAndSiteName = `${element.shopName || ''}-${element.siteName || ''}`
+          return { ...element, platformLogo }
+        })
+        const totalPage = Math.ceil(res.total / that.pageSize)
+        console.log('----totalPage:', totalPage)
+        console.log('----pageIndex:', this.pageIndex)
+        setTimeout(() => {
+          uni.hideLoading()
+          that.firstLoad = false
+          if (totalPage <= this.pageIndex) {
             that.notMore = true
           }
-        } else {
-          if (type === 'add') {
-            that.sheetList = that.sheetList.concat([])
-          } else {
-            that.sheetList = []
-          }
-          that.pageTotal = 0
-          that.notMore = true
-        }
+          that.sheetList = content.concat(list)
+          that.mescroll.endByPage(this.pageSize, totalPage)
+        }, 200)
       } else {
+        uni.hideLoading()
+        that.firstLoad = false
         showTip(res.message || '网络异常，请稍后重试', '', 2000)
+        this.mescroll.endByPage(0, 0)
       }
     },
     handlerValue(value) {
@@ -244,21 +294,27 @@ export default {
       this.$nextTick(() => {
         // 表情空格过滤
         this.objModel.keyword = filterSpace(value)
-        clearTimeout(that.timeId)
+
         if (isEmpty) {
           return
         }
+
+        clearTimeout(that.timeId)
         that.timeId = setTimeout(() => {
-          if (that.objModel.keyword && that.objModel.keyword.length > 0) {
-            that.seachSheet('start')
-          } else {
-            that.dataType = 'user'
-            that.sheetList = []
-            that.clearData()
-            that.getUserBindList('start')
-          }
+          that.switchQuery()
         }, 10)
       })
+    },
+    switchQuery() {
+      const that = this
+      this.pageIndex = 1
+      that.sheetList = []
+      if (that.objModel.keyword && that.objModel.keyword.length > 0) {
+        this.dataType = 'query'
+      } else {
+        that.dataType = 'user'
+      }
+      that.getUserBindList()
     },
     // 通过搜索关键字查面单
     async seachSheet(type) {
@@ -266,7 +322,7 @@ export default {
       if (type === 'start') {
         this.clearData()
       }
-      this.dataType = 'query'
+
       const params = {
         keyword: this.objModel.keyword,
         current: this.pageIndex,
@@ -365,4 +421,24 @@ export default {
 </script>
 <style lang="scss" scoped>
 @import './buySheet.scss';
+</style>
+<style lang="scss">
+mescroll-uni {
+  background: #fff;
+  .mescroll-uni-warp {
+    background: #fff;
+    .mescroll-uni-fixed {
+      background: #fff !important;
+    }
+    .mescroll-uni {
+      background: #fff;
+    }
+    scroll-view {
+      background: #fff;
+    }
+  }
+  .mescroll-wxs-content {
+    background: #fff !important;
+  }
+}
 </style>
