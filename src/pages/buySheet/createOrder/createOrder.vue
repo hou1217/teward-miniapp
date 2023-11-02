@@ -702,8 +702,12 @@ export default {
     // 跳转充值记录
     toBuySheetHistory() {
       const lastPage = getCurrentPages()[getCurrentPages().length - 2]
-      // console.log('-----lastPage:', lastPage)
-      if (lastPage && lastPage.route === 'pagesPackage/center/page/buySheetHistory/index') {
+      console.log('-----lastPage:', lastPage)
+      if (
+        lastPage &&
+        (lastPage.route === 'pagesPackage/center/page/buySheetHistory/index' ||
+          (lastPage.$page && lastPage.$page.fullPath === '/pagesPackage/center/page/buySheetHistory/index'))
+      ) {
         uni.navigateBack({
           delta: 1
         })
