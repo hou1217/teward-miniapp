@@ -282,6 +282,15 @@ export default {
         uni.hideLoading()
         that.firstLoad = false
         showTip(res.message || '网络异常，请稍后重试', '', 2000)
+
+        if (res.statusCode === 116) {
+          this.sheetItem = {
+            mobilePhone: this.objModel.keyword
+          }
+          this.verifyType = 'mobile'
+          this.$refs.mobilePopup.open()
+        }
+        showTip(res.message || '网络异常，请稍后重试', '', 2000)
         this.mescroll.endByPage(0, 0)
       }
     },
