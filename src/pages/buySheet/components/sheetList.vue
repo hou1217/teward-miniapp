@@ -3,13 +3,17 @@
     <view v-if="Number(sheetList.length)" class="result-list">
       <view v-for="(item, index) in sheetList" :key="index" class="result-item" @tap="checkSheetOther(item)">
         <view class="platform-logo">
-          <image class="platform-logo-img" :src="item.platformLogo" mode="" />
+          <image class="platform-logo-img" :src="item.platformLogo" mode="scaleToFill" />
         </view>
         <view class="content">
           <view class="content-title">{{ item.shopAndSiteName }}</view>
           <view class="content-de">{{ item.eleNo }}</view>
         </view>
-        <image class="arrow" src="https://fscdn.zto.com/fs21/M00/9D/A8/CgRRhWQO5n2AQI6qAAACZt_HDYE595.png" mode="" />
+        <image
+          class="arrow"
+          src="https://fscdn.zto.com/fs21/M00/9D/A8/CgRRhWQO5n2AQI6qAAACZt_HDYE595.png"
+          mode="scaleToFill"
+        />
       </view>
       <view v-if="notMore" class="not-more">
         <view>没找到你的面单？</view>

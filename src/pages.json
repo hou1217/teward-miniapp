@@ -4,10 +4,11 @@
     {
       "path": "pages/buySheet/buySheet",
       "style": {
-        "enablePullDownRefresh": false,
         "navigationBarBackgroundColor": "#ffffff",
         "navigationBarTextStyle": "black",
-        "navigationBarTitleText": "面单充值"
+        "navigationBarTitleText": "面单充值",
+        "enablePullDownRefresh": false,
+          "allowsBounceVertical": "NO"
       }
     },
     // #endif
@@ -37,10 +38,11 @@
     {
       "path": "pages/buySheet/buySheet",
       "style": {
-        "enablePullDownRefresh": false,
         "navigationBarBackgroundColor": "#ffffff",
         "navigationBarTextStyle": "black",
-        "navigationBarTitleText": "面单充值"
+        "navigationBarTitleText": "面单充值",
+        "enablePullDownRefresh": false,
+          "allowsBounceVertical": "NO"
       }
     },
     // #endif

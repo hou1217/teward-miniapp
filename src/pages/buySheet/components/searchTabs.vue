@@ -13,7 +13,7 @@
         <image
           class="title-right-img"
           src="https://fscdn.zto.com/fs41/M06/A6/15/CgRRbWU3hleADX5mAAAC_xp1yig990.png"
-          mode=""
+          mode="scaleToFill"
         />
         <text>充值记录</text>
       </view>
@@ -117,7 +117,7 @@ export default {
   padding: 10rpx 32rpx;
   background: #fff;
   border-top: 1rpx solid #eee;
-  position: relative;
+  position: fixed;
   z-index: 2;
 
   .title {
