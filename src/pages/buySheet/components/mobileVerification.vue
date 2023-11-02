@@ -29,7 +29,7 @@ import {
   smsCheck,
   sendSmsByEOrder,
   checkSmsByEOrder
-} from '../../../utils/service'
+} from '@/utils/service'
 
 export default {
   props: {

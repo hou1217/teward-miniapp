@@ -1,0 +1,235 @@
+<template>
+  <view class="query-header">
+    <view class="title">
+      <view class="title-sel" :class="0 == currentIndex ? 'title-sel-selected' : ''" @tap.stop="titleClick(0)">
+        <text>普通充值</text>
+        <view v-if="currentIndex == 0" class="line-style"></view>
+      </view>
+      <view class="title-sel second" :class="1 == currentIndex ? 'title-sel-selected' : ''" @tap.stop="titleClick(1)">
+        <text>批量充值</text>
+        <view v-if="currentIndex == 1" class="line-style"></view>
+      </view>
+      <view class="title-right" @tap="toBuySheetHistory">
+        <image
+          class="title-right-img"
+          src="https://fscdn.zto.com/fs41/M06/A6/15/CgRRbWU3hleADX5mAAAC_xp1yig990.png"
+          mode=""
+        />
+        <text>充值记录</text>
+      </view>
+    </view>
+    <view class="query-box">
+      <input
+        v-model="nameValue"
+        type="text"
+        class="query-input"
+        placeholder="请输入店铺名称/电子面单账号/手机号"
+        @input="seachSheetChange"
+        @confirm="handleSearch"
+      />
+      <view v-if="nameValue" class="cancel-wrap" @tap="clearWaybill">
+        <image
+          class="close-img"
+          src="https://fscdn.zto.com/fs41/M08/A6/2F/CgRRbWU3jNyAQB8WAAADnSvfjI0877.png"
+          mode="aspectFit"
+        />
+      </view>
+    </view>
+  </view>
+</template>
+
+<script>
+export default {
+  name: 'searchTabs',
+  components: {},
+  model: {
+    prop: 'value',
+    event: 'input'
+  },
+  props: {
+    // eslint-disable-next-line
+    value: {
+      type: Object,
+      default() {
+        return {}
+      }
+    }
+  },
+  data() {
+    return {
+      nameValue: '',
+      currentIndex: 0
+    }
+  },
+  watch: {
+    value: {
+      handler(val) {
+        this.$nextTick(() => {
+          this.nameValue = val.keyword
+          this.currentIndex = val.currentIndex
+        })
+      },
+      immediate: true,
+      deep: true
+    }
+  },
+  onLoad() {},
+  onShow() {},
+  methods: {
+    titleClick(index) {
+      const objModel = {
+        keyword: this.nameValue,
+        currentIndex: index
+      }
+      this.$emit('input', objModel)
+    },
+    toBuySheetHistory() {
+      this.$emit('toBuySheetHistory')
+    },
+    seachSheetChange(e) {
+      const val = e.target.value
+      // console.log('-----seachSheetChange:', val)
+      const objModel = {
+        keyword: val,
+        currentIndex: this.currentIndex
+      }
+      this.$emit('input', objModel)
+    },
+    handleSearch() {
+      const objModel = {
+        keyword: this.nameValue,
+        currentIndex: this.currentIndex
+      }
+      this.$emit('input', objModel)
+    },
+    clearWaybill() {
+      const objModel = {
+        keyword: '',
+        currentIndex: this.currentIndex
+      }
+      this.$emit('input', objModel)
+    }
+  }
+}
+</script>
+<style lang="scss" scoped>
+.query-header {
+  padding: 10rpx 32rpx;
+  background: #fff;
+  border-top: 1rpx solid #eee;
+  position: relative;
+  z-index: 2;
+
+  .title {
+    width: 100%;
+    height: 88rpx;
+    line-height: 88rpx;
+    background: #fff;
+    display: flex;
+    align-items: center;
+    position: relative;
+    // border-bottom: 1rpx solid #eee;
+    &::before {
+      content: '';
+      position: absolute;
+      left: -32rpx;
+      right: -32rpx;
+      bottom: 0;
+      height: 1rpx;
+      background: #eee;
+    }
+    .title-sel {
+      color: #5c626c;
+      font-size: 28rpx;
+      flex-direction: column;
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      // width: 130rpx;
+
+      .line-style {
+        background: white;
+        height: 6rpx;
+        width: 40rpx;
+        position: relative;
+        margin-top: 10rpx;
+      }
+      &.second {
+        margin-left: 82rpx;
+      }
+    }
+    .title-sel-selected {
+      color: #006aff;
+      font-size: 28rpx;
+      font-family: PingFangSC-Medium, PingFang SC;
+      font-weight: 500;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      position: relative;
+      .line-style {
+        background: #006aff;
+        position: absolute;
+        bottom: 11rpx;
+        width: 54rpx;
+        height: 6rpx;
+      }
+    }
+
+    .title-right {
+      position: absolute;
+      right: 10rpx;
+      top: 0;
+      width: 200rpx;
+      height: 80rpx;
+      color: #5c626c;
+      font-size: 28rpx;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      .title-right-img {
+        width: 28rpx;
+        height: 28rpx;
+        margin-right: 10rpx;
+      }
+    }
+  }
+
+  .query-box {
+    display: flex;
+    align-items: center;
+    width: 686rpx;
+    height: 92rpx;
+    line-height: 92rpx;
+    background: #f3f3f3;
+    padding: 0 0 0 28rpx;
+    box-sizing: border-box;
+    margin: 0 auto;
+    margin-top: 19rpx;
+    background: #f2f3f5;
+    border-radius: 8rpx;
+    .query-input {
+      flex: 1;
+      font-size: 28rpx;
+      padding: 0;
+      margin: 0;
+      background: transparent;
+    }
+
+    .cancel-wrap {
+      position: relative;
+      width: 80rpx;
+      height: 92rpx;
+
+      .close-img {
+        position: absolute;
+        width: 32rpx;
+        height: 32rpx;
+        left: 50%;
+        top: 50%;
+        transform: translate(-50%, -50%);
+      }
+    }
+  }
+}
+</style>

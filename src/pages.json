@@ -45,21 +45,12 @@
     },
     // #endif
     {
-      "path": "pages/buySheet/querySite/querySite",
+      "path": "pages/buySheet/createOrder/createOrder",
       "style": {
         "enablePullDownRefresh": false,
         "navigationBarBackgroundColor": "#ffffff",
         "navigationBarTextStyle": "black",
-        "navigationBarTitleText": "选择合作网点"
-      }
-    },
-    {
-      "path": "pages/buySheet/querySheet/querySheet",
-      "style": {
-        "enablePullDownRefresh": false,
-        "navigationBarBackgroundColor": "#ffffff",
-        "navigationBarTextStyle": "black",
-        "navigationBarTitleText": "选择面单账号"
+        "navigationBarTitleText": "面单充值"
       }
     },
     {

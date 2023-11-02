@@ -2,7 +2,8 @@
   <block>
     <view v-if="!netError" class="tab_empty" :style="{ paddingTop: paddingTop + 'rpx', background: bgColor }">
       <icon class="icon-empty"></icon>
-      <view class="text">{{ emptyText }}</view>
+      <view class="text" :style="{ color: titleColor }">{{ emptyText }}</view>
+      <view v-if="detailEmptyText" class="text-de">{{ detailEmptyText }}</view>
     </view>
     <view v-if="netError" class="tab_empty" :style="{ paddingTop: paddingTop + 'rpx' }">
       <icon class="icon-net-error"></icon>
@@ -25,6 +26,10 @@ export default {
       type: String,
       default: ''
     },
+    detailEmptyText: {
+      type: String,
+      default: ''
+    },
     netErrText: {
       type: String,
       default: '网络异常'
@@ -33,6 +38,10 @@ export default {
     paddingTop: {
       type: Number,
       default: 178
+    },
+    titleColor: {
+      type: String,
+      default: ''
     },
     bgColor: {
       type: String,
@@ -86,6 +95,16 @@ export default {
     text-align: center;
     line-height: 80rpx;
     margin-top: 40rpx;
+  }
+  .text-de {
+    width: 616rpx;
+    font-family: PingFang SC;
+    font-size: 24rpx;
+    font-weight: 400;
+    line-height: 36rpx;
+    text-align: center;
+    color: #999da3;
+    margin-top: 24rpx;
   }
 }
 </style>

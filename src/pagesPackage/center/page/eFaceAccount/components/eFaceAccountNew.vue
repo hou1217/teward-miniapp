@@ -2,7 +2,7 @@
   <view class="container">
     <view class="faceAccountList">
       <view v-if="myAccount === 0 && shareAccountCount === 0" class="applyhiswrap"
-      ><text class="applyhistory" @tap="onGoHistory">申请记录</text></view
+        ><text class="applyhistory" @tap="onGoHistory">申请记录</text></view
       >
       <view v-if="myAccount === 0 && shareAccountCount === 0" class="no-face-account">您还未添加面单账号 </view>
 
@@ -56,7 +56,7 @@
             </view>
             <view class="account-bottom">
               <view v-if="item.shareFromUserName" class="account-bottom-left"
-              >共享自“{{ item.shareFromUserName }}”的电子面单</view
+                >共享自“{{ item.shareFromUserName }}”的电子面单</view
               >
               <view v-else class="account-bottom-left">共享自他人的电子面单</view>
               <view class="account-bottom-right"></view>
@@ -98,7 +98,7 @@
             </view>
             <view class="account-bottom">
               <view v-if="item.shareFromUserName" class="account-bottom-left"
-              >共享自“{{ item.shareFromUserName }}”的电子面单</view
+                >共享自“{{ item.shareFromUserName }}”的电子面单</view
               >
               <view v-else class="account-bottom-left">共享自他人的电子面单</view>
             </view>
@@ -126,11 +126,7 @@
           <text v-if="!shareAccountCount" class="applyhistory" @tap="onGoHistory">申请记录</text>
         </view>
         <view class="mosowe-invented-list">
-          <scroll-view
-            scroll-y
-            style="height: calc(100vh - 250rpx)"
-            @scroll="handleScroll"
-          >
+          <scroll-view scroll-y style="height: calc(100vh - 250rpx)" @scroll="handleScroll">
             <view class="mosowe-invented-wrap" :style="{ height: itemHeight + 'px' }">
               <view class="mosowe-invented-content" :style="{ transform: 'translateY(' + offsetY + 'px)' }">
                 <view v-for="(item, index) in showList" :key="index" class="mosowe-invented-item listBox">
@@ -199,7 +195,7 @@
                       <image class="account-icon" :src="item.expressIconUrl"></image>
                       <view class="account-content">
                         <view class="account-company"
-                        >{{ item.expressName }}<text v-if="item.siteName">·{{ item.siteName }}</text></view
+                          >{{ item.expressName }}<text v-if="item.siteName">·{{ item.siteName }}</text></view
                         >
                         <view class="account-detail">
                           <view class="account-box">
@@ -252,7 +248,7 @@
                         <view class="account-header-box">
                           <image class="account-type-icon" :src="item.platformIconUrl"> </image>
                           <view class="account-type-text"
-                          >{{ item.platformName }}{{ item.shopName ? '·' + item.shopName : '' }}</view
+                            >{{ item.platformName }}{{ item.shopName ? '·' + item.shopName : '' }}</view
                           >
                         </view>
                       </view>
@@ -278,7 +274,7 @@
                       <image class="account-icon" :src="item2.expressIconUrl"></image>
                       <view class="account-content">
                         <view class="account-company"
-                        >{{ item2.expressName }}<text v-if="item2.siteName">·{{ item2.siteName }}</text></view
+                          >{{ item2.expressName }}<text v-if="item2.siteName">·{{ item2.siteName }}</text></view
                         >
                         <view class="account-detail">
                           <view class="account-box">
@@ -447,7 +443,7 @@ import {
 } from '@/utils/service.js'
 import hintDialog from '@/pages/buySheet/components/hintDialog.vue'
 import { showToast, getQueryVariable } from '@/utils/util.js'
-import priceHint from '@/pages/buySheet/mixins/priceHint.js'
+import priceHint from '@/utils/mixins/priceHint.js'
 import {
   pageOwnElectronicMiniAndAppApi,
   queryElectronicPageFirstApi,
@@ -596,9 +592,7 @@ export default {
   },
   methods: {
     ...mapMutations(['SET_SITE_CHECKED_ACCOUNT', 'SET_SHEET_CHECKED_ACCOUNT', 'SET_PAY_PRICE_SITE']),
-    getPosition(scrollTop) {
-
-    },
+    getPosition(scrollTop) {},
     async handleScroll(e) {
       const scrollTop = Math.floor(e.detail.scrollTop)
       const startIndex = this.itemHeights.findIndex(e => {
@@ -612,7 +606,7 @@ export default {
       this.setShowList(startIndex)
       await this.$nextTick()
       if (startIndex > 0) {
-        this.offsetY = (scrollTop - (scrollTop - this.itemHeights[startIndex - 1])) || 0
+        this.offsetY = scrollTop - (scrollTop - this.itemHeights[startIndex - 1]) || 0
       } else {
         this.offsetY = 0
       }
@@ -682,15 +676,16 @@ export default {
             .selectAll('.mosowe-invented-item')
             .boundingClientRect(res => {
               const itemHeights = res.map(dom => dom.height + 15)
-              this.itemHeight = itemHeights.reduce((prev, curr) => {
-                if (flag) {
-                  this.itemHeights.push(prev + curr)
-                } else {
-                  console.log('this.offsetY', this.offsetY)
-                  this.itemHeights.push(this.offsetY + prev + curr)
-                }
-                return prev + curr
-              }, 0) + this.offsetY
+              this.itemHeight =
+                itemHeights.reduce((prev, curr) => {
+                  if (flag) {
+                    this.itemHeights.push(prev + curr)
+                  } else {
+                    console.log('this.offsetY', this.offsetY)
+                    this.itemHeights.push(this.offsetY + prev + curr)
+                  }
+                  return prev + curr
+                }, 0) + this.offsetY
               this.itemHeights = Array.from(new Set(this.itemHeights))
             })
             .select('.account-has-more')
@@ -1252,7 +1247,7 @@ export default {
           res &&
           res.result &&
           ((res.result.settlementMode === PAY_TYPE.OFFLINEMONTHLY &&
-              (res.result.unitPrice || res.result.unitPrice === 0)) ||
+            (res.result.unitPrice || res.result.unitPrice === 0)) ||
             (res.result.settlementMode === PAY_TYPE.SPOT && res.result.unitPrice))
         ) {
           // 储存选中网点
@@ -1267,7 +1262,7 @@ export default {
           this.SET_PAY_PRICE_SITE(res.result)
           // console.log('跳转充值页面')
           uni.navigateTo({
-            url: `${this.$urls.BUYSHEET}?from=eFaceAccount`
+            url: `${this.$urls.CREATEORDER}?from=eFaceAccount`
           })
         }
       } else {
