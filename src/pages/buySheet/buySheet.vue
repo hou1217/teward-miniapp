@@ -90,7 +90,6 @@ export default {
         keyword: '', // 输入的关键字
         currentIndex: 0 // tab 存在值
       },
-      siteCode: '', // 网点编号
       sheetList: [],
       sheetItem: {}, // 需要验证的面单信息
       oldScrollTop: 0,
@@ -113,7 +112,8 @@ export default {
     })
   },
   async onLoad(options) {
-    this.siteCode = options.siteCode || ''
+    console.log('options0:', options)
+    this.options = options
     const loginRes = await this.$handleUserLogin(false)
     if (loginRes) {
       this.getUserBindList('start')
