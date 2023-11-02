@@ -194,9 +194,10 @@ export default {
       }
       const res = await remindConfigurePrice(params)
       if (res.status && res.result) {
-        this.siteManagerMobile = res.result.siteManagerMobile
+        this.siteManagerMobile = res.result.siteManagerMobile || ''
         this.closeActionSheet()
-        showTip('提醒成功，预计24小时回复', '', 2000)
+        const tips = `已提醒网点配置，您也可以电话联系网点${this.siteManagerMobile}`
+        showTip(tips, '', 2000)
       } else {
         showTip(res.message || '网络异常，请稍后重试', '', 2000)
       }

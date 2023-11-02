@@ -320,7 +320,13 @@ export default {
       } else {
         const payPrice = this.getPayPrice()
         console.log('-----payPrice:', payPrice)
-        this.contractSubject = payPrice.contractSubject
+        if (payPrice.quantity) {
+          this.numText = payPrice.quantity
+          this.changeNum()
+        }
+        if (payPrice.contractSubject) {
+          this.contractSubject = payPrice.contractSubject
+        }
       }
       this.walletRegisterQuery()
       this.getNumList()

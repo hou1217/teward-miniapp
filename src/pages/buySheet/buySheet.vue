@@ -32,7 +32,6 @@
     <!-- 提示类弹窗 -->
     <hint-dialog
       ref="hintDialog"
-      :dialogSwitch="dialogSwitch"
       :title="title"
       :contentType="contentType"
       :content="content"
@@ -163,11 +162,7 @@ export default {
           this.SET_PAY_PRICE_SITE(res.result)
           this.checkSheetSwitch = true
           uni.navigateTo({
-            url: `${this.$urls.CREATEORDER}?from=${this.pageName}`,
-            success(res) {
-              const keywords = this.objModel.keyword
-              uni.setStorageSync('buySheetSearchWord', keywords)
-            }
+            url: `${this.$urls.CREATEORDER}?from=${this.pageName}`
           })
         }
         this.checkSheetSwitch = true

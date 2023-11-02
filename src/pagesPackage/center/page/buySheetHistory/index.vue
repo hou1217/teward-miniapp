@@ -102,6 +102,37 @@
       :item="hintSheetItem"
       @success="sheetCheckSuccess"
     ></mobile-verification>
+
+    <!-- 提示类弹窗 -->
+    <hint-dialog
+      ref="hintDialog"
+      :title="title"
+      :contentType="contentType"
+      :content="content"
+      :telPhoneContent="telPhoneContent"
+      :btnList="btnList"
+      :imgUrl="imgUrl"
+      :imgWidth="imgWidth"
+      :imgHeight="imgHeight"
+      @toRealName="toRealName"
+      @reminderSite="reminderSite"
+      @contactSite="contactSite"
+      @cancel="cancel"
+    ></hint-dialog>
+
+    <zto-action-sheet
+      ref="actionSheet"
+      :show="showActionSheet"
+      :tips="tips"
+      :item-list="itemList"
+      :mask-closable="maskClosable"
+      :color="color"
+      :borderRadius="borderRadius"
+      :size="size"
+      :is-cancel="isCancel"
+      @click="itemClick"
+      @cancel="closeActionSheet"
+    ></zto-action-sheet>
   </view>
 </template>
 
@@ -126,6 +157,7 @@ import { alipayPay } from '@/pagesPackage/mixins/alipayPay'
 import tabList from './components/tabList/tabList.vue'
 import chargeItem from './components/chargeItem/chargeItem'
 import listEmpty from './components/listEmpty/listEmpty'
+import hintDialog from './components/hintDialog'
 import mobileVerification from './components/mobileVerification'
 import priceHint from '@/utils/mixins/priceHint.js'
 
@@ -137,7 +169,8 @@ export default {
     MescrollUni,
     chargeItem,
     listEmpty,
-    mobileVerification
+    mobileVerification,
+    hintDialog
   },
   mixins: [
     priceHint,
@@ -740,7 +773,7 @@ export default {
       }
       uni.showLoading()
       const res = await getPayPrice(params)
-      if (res.status) {
+      if (res.status && res.result) {
         if (
           res &&
           res.result &&
@@ -754,8 +787,10 @@ export default {
           }
           // 储存选中面单
           this.SET_SHEET_CHECKED_ACCOUNT(item)
+          const priceItem = res.result
+          priceItem.quantity = sheet.quantity
           // 储存报价数据
-          this.SET_PAY_PRICE_SITE(res.result)
+          this.SET_PAY_PRICE_SITE(priceItem)
           this.checkSheetSwitch = true
           uni.navigateTo({
             url: `${this.$urls.CREATEORDER}?from=${this.pageName}`

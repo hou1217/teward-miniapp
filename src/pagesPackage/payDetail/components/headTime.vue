@@ -30,14 +30,14 @@ export default {
   computed: {},
   watch: {
     orderDetail(newVal, oldVal) {
-      console.log('---newVal.status:', newVal.status)
+      // console.log('---newVal.status:', newVal.status)
       if (newVal.status !== 1) {
         this.timeUp()
       }
     }
   },
   beforeDestroy() {
-    console.log('-----beforeDestroy0:')
+    // console.log('-----beforeDestroy0:')
     clearInterval(this.timer)
   },
   methods: {
@@ -62,7 +62,7 @@ export default {
       const lastDate = dayjs(lastTime)
       const currentDate = dayjs(new Date())
       let chaTime = lastDate.diff(currentDate) || 0
-      console.log('-----33:', chaTime)
+      // console.log('-----33:', chaTime)
       if (chaTime > 0) {
         if (chaTime > 15 * 60 * 1000) {
           chaTime = 15 * 60 * 1000
