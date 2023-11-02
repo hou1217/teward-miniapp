@@ -8,7 +8,7 @@
     <view class="topView">
       <view class="topView-left">
         <view class="topView-left-name">
-          <image class="plateIcon" :src="item.platformLogo" mode="" />
+          <image class="plateIcon" :src="item.platformLogo" mode="scaleToFill" />
           <view class="name">{{ item.nameShow }}</view>
         </view>
         <view class="time">{{ item.orderDate }}</view>
