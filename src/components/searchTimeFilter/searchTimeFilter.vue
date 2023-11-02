@@ -60,11 +60,13 @@
       </view>
 
       <view class="filter" @tap="filterChoice">
-        <view class="image_text" :class="activeIndex === 2 ? 'image_text_active' : ''">筛选</view>
+        <view class="image_text" :class="curr_shop.length > 0 || proxyStatus !== '' ? 'image_text_active' : ''"
+          >筛选</view
+        >
         <image
           class="image_arrow"
           :src="
-            activeIndex === 2
+            curr_shop.length > 0 || proxyStatus !== ''
               ? 'https://fscdn.zto.com/fs41/M03/F7/4F/CgRReWUonIGASdMhAAABjcc0Cao205.png'
               : 'https://fscdn.zto.com/fs41/M06/88/B6/CgRRbWUonIGANt0AAAAByuOLzbc638.png'
           "
@@ -114,6 +116,13 @@
                   class="shop-icon"
                 ></image>
                 <image
+                  v-else-if="!item.shopLogoForApp"
+                  mode="aspectFit"
+                  style="width:32rpx;height:32rpx;"
+                  src="https://fscdn.zto.com/fs21/M03/A4/9F/CgRRhGOJWxaAMZVrAAAOpe0JM74458.png"
+                  class="shop-icon"
+                ></image>
+                <image
                   v-else
                   mode="aspectFit"
                   style="width:32rpx;height:32rpx;"
@@ -148,7 +157,7 @@
 
             <view class="space-empty"></view>
             <view class="filter-bottom">
-              <view class="concel-btn" @tap="concelFilter"><span>取消</span></view>
+              <view class="concel-btn" @tap="concelFilter"><span>重置</span></view>
               <view class="sure-btn" @tap="sureFilter"><span>确认</span></view>
             </view>
           </view>
@@ -346,12 +355,14 @@ export default {
     },
 
     switchTypeByUser(e) {
-      if (e !== DATA_TYPE.CUSTOMER && e === this.dateType) return
+      if (this.activeIndex === 1 && e !== DATA_TYPE.CUSTOMER && e === this.dateType) return
       const obj = this.typeFilter(e, this.rangeValue, this.selectH)
-      // console.log('-----switchTypeByUser:', obj)
+      console.log('-----switchTypeByUser:', obj)
       const date = JSON.parse(JSON.stringify(obj.date))
       const filterObj = this.filterObj
+      filterObj.preDateType = filterObj.dateType
       filterObj.dateType = e
+
       filterObj.range = date
       filterObj.selectH = obj.selectH
       filterObj.btnText = obj.text
@@ -492,20 +503,20 @@ export default {
         const i = this.curr_shop.findIndex(j => {
           return j === index
         })
-        console.log('i', i)
+        // console.log('i', i)
         this.curr_shop.splice(i, 1)
         this.shopId.splice(i, 1)
         this.shopName.splice(i, 1)
         this.paltformId = ''
       } else {
-        console.log(e) // 选中
+        // console.log(e) // 选中
         this.curr_shop.push(index)
         this.shopName.push(this.shopList[index].shopName)
         this.shopId.push(this.shopIdList[index])
       }
-      console.log('curr_shop:', this.curr_shop)
-      console.log('shopId:', this.shopId)
-      console.log('shopName:', this.shopName)
+      // console.log('curr_shop:', this.curr_shop)
+      // console.log('shopId:', this.shopId)
+      // console.log('shopName:', this.shopName)
     },
     // 关联信息选择
     searchAgentInfo(e) {
@@ -539,7 +550,38 @@ export default {
     // 点击阴影-下拉窗消失
     hideDropdownList() {
       const filterObj = this.filterObj
+      if (this.activeIndex === 1) {
+        const obj = this.typeFilter(filterObj.preDateType, this.rangeValue, this.selectH)
+        const date = JSON.parse(JSON.stringify(obj.date))
+        switch (filterObj.preDateType) {
+          case DATA_TYPE.TODAY:
+            filterObj.dateType = DATA_TYPE.TODAY
+            filterObj.range = date
+            filterObj.selectH = 0
+            filterObj.btnText = obj.text
+            break
+          case DATA_TYPE.LAST_WEEK:
+            filterObj.dateType = DATA_TYPE.LAST_WEEK
+            filterObj.range = date
+            filterObj.selectH = 0
+            filterObj.btnText = obj.text
+            break
+          case DATA_TYPE.LAST_MONTH:
+            filterObj.dateType = DATA_TYPE.LAST_MONTH
+            filterObj.range = date
+            filterObj.selectH = 0
+            filterObj.btnText = obj.text
+            break
+          case DATA_TYPE.CUSTOMER:
+            filterObj.dateType = DATA_TYPE.CUSTOMER
+            filterObj.selectH = 0
+            filterObj.btnText = obj.text
+            break
+        }
+        filterObj.activeIndex = 1
+      }
       filterObj.selectH = 0
+      // console.log('---filterObj:', filterObj)
       this.$emit('input', filterObj)
     },
     timeChuan(obj) {
@@ -693,6 +735,7 @@ export default {
     color: #576176;
     padding-right: 7rpx;
     position: relative;
+    margin-left: 20rpx;
     &::before {
       content: '';
       position: absolute;
@@ -750,7 +793,7 @@ export default {
   .dianpu-list {
     display: flex;
     flex-wrap: wrap;
-    padding: 32rpx 32rpx 0;
+    padding: 24rpx 32rpx 0;
     .dianpu-item {
       width: 331rpx;
       height: 62rpx;
@@ -793,7 +836,7 @@ export default {
   }
   .relate-list {
     display: flex;
-    padding: 32rpx 32rpx 0;
+    padding: 24rpx 32rpx 32rpx;
     justify-content: space-between;
     font-family: PingFang SC;
     font-size: 26rpx;
