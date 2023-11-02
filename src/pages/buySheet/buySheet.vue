@@ -171,7 +171,6 @@ export default {
     // 上拉加载回调
     upCallback(page) {
       console.log('-----page-num:', page.num)
-      console.log('-----page-size:', page.size)
       this.pageIndex = page.num
       this.pageSize = page.size
       this.getUserBindList()
@@ -267,8 +266,7 @@ export default {
           return { ...element, platformLogo }
         })
         const totalPage = Math.ceil(res.total / that.pageSize)
-        console.log('----totalPage:', totalPage)
-        console.log('----pageIndex:', this.pageIndex)
+        console.log('----isNext:', totalPage <= this.pageIndex)
         setTimeout(() => {
           uni.hideLoading()
           that.firstLoad = false
@@ -316,105 +314,106 @@ export default {
     },
     switchQuery() {
       const that = this
-      this.pageIndex = 1
+      that.pageIndex = 1
       that.sheetList = []
       if (that.objModel.keyword && that.objModel.keyword.length > 0) {
-        this.dataType = 'query'
+        that.dataType = 'query'
       } else {
         that.dataType = 'user'
       }
-      this.mescroll && this.mescroll.scrollTo(0)
-      this.mescroll && this.mescroll.triggerDownScroll()
+      that.mescroll && that.mescroll.scrollTo(0)
+      that.mescroll && that.mescroll.triggerDownScroll()
     },
-    // 通过搜索关键字查面单
-    async seachSheet(type) {
-      const that = this
-      if (type === 'start') {
-        this.clearData()
-      }
+    // // 通过搜索关键字查面单
+    // async seachSheet(type) {
+    //   const that = this
+    //   if (type === 'start') {
+    //     this.clearData()
+    //   }
 
-      const params = {
-        keyword: this.objModel.keyword,
-        current: this.pageIndex,
-        pageSize: this.pageSize
-      }
-      const res = await queryRechargeElectronicAccountListApi(params)
-      if (res.status) {
-        let list = res.list && res.list.length ? res.list : []
-        if (list && list.length) {
-          list = list.map(element => {
-            const platformLogo = this.getPlatformLogo(element.eleSheetType)
-            element.shopAndSiteName = `${element.shopName || ''}-${element.siteName || ''}`
-            return { ...element, platformLogo }
-          })
-          // console.log('----list1:', list)
-          if (type === 'add') {
-            that.sheetList = that.sheetList.concat(list)
-          } else {
-            this.sheetList = list
-          }
-          this.pageTotal = Math.ceil(res.total / this.pageSize)
-          if (this.pageIndex === this.pageTotal) {
-            this.notMore = true
-          }
-        } else {
-          if (type === 'add') {
-            const that = this
-            that.sheetList = that.sheetList.concat([])
-          } else {
-            this.sheetList = []
-          }
-          this.pageTotal = 0
-          this.notMore = true
-        }
-      } else {
-        if (res.statusCode === 116) {
-          this.sheetItem = {
-            mobilePhone: this.objModel.keyword
-          }
-          this.verifyType = 'mobile'
-          this.$refs.mobilePopup.open()
-        }
-        showTip(res.message || '网络异常，请稍后重试', '', 2000)
-      }
-    },
+    //   const params = {
+    //     keyword: this.objModel.keyword,
+    //     current: this.pageIndex,
+    //     pageSize: this.pageSize
+    //   }
+    //   const res = await queryRechargeElectronicAccountListApi(params)
+    //   if (res.status) {
+    //     let list = res.list && res.list.length ? res.list : []
+    //     if (list && list.length) {
+    //       list = list.map(element => {
+    //         const platformLogo = this.getPlatformLogo(element.eleSheetType)
+    //         element.shopAndSiteName = `${element.shopName || ''}-${element.siteName || ''}`
+    //         return { ...element, platformLogo }
+    //       })
+    //       // console.log('----list1:', list)
+    //       if (type === 'add') {
+    //         that.sheetList = that.sheetList.concat(list)
+    //       } else {
+    //         this.sheetList = list
+    //       }
+    //       this.pageTotal = Math.ceil(res.total / this.pageSize)
+    //       if (this.pageIndex === this.pageTotal) {
+    //         this.notMore = true
+    //       }
+    //     } else {
+    //       if (type === 'add') {
+    //         const that = this
+    //         that.sheetList = that.sheetList.concat([])
+    //       } else {
+    //         this.sheetList = []
+    //       }
+    //       this.pageTotal = 0
+    //       this.notMore = true
+    //     }
+    //   } else {
+    //     if (res.statusCode === 116) {
+    //       this.sheetItem = {
+    //         mobilePhone: this.objModel.keyword
+    //       }
+    //       this.verifyType = 'mobile'
+    //       this.$refs.mobilePopup.open()
+    //     }
+    //     showTip(res.message || '网络异常，请稍后重试', '', 2000)
+    //   }
+    // },
+    // 模糊查询合作网点 - 触底加载
+    // searchSheetNext() {
+    //   if (!this.notMore) {
+    //     this.pageIndex += 1
+    //     if (this.pageIndex <= this.pageTotal) {
+    //       if (this.dataType === 'query') {
+    //         this.seachSheet('add')
+    //       } else if (this.dataType === 'user') {
+    //         this.getUserBindList('add')
+    //       }
+    //     }
+    //   }
+    // },
+    // 数据重置
+    // clearData() {
+    //   this.pageIndex = 1
+    //   this.pageTotal = 0
+    //   this.notMore = false
+    //   this.goTop()
+    // },
+    // scroll(e) {
+    //   this.oldScrollTop = e.detail.scrollTop
+    // },
+    // goTop() {
+    //   // 解决view层不同步的问题
+    //   this.scrollTop = this.oldScrollTop
+    //   this.$nextTick(function() {
+    //     this.scrollTop = 0
+    //   })
+    // },
+
     // 面单手机号验证成功
     sheetCheckSuccess() {
       if (this.verifyType === 'sheet') {
         this.checkSheetOther(this.sheetItem)
       } else if (this.verifyType === 'mobile') {
-        this.seachSheet('start')
+        this.switchQuery()
       }
-    },
-    // 模糊查询合作网点 - 触底加载
-    searchSheetNext() {
-      if (!this.notMore) {
-        this.pageIndex += 1
-        if (this.pageIndex <= this.pageTotal) {
-          if (this.dataType === 'query') {
-            this.seachSheet('add')
-          } else if (this.dataType === 'user') {
-            this.getUserBindList('add')
-          }
-        }
-      }
-    },
-    // 数据重置
-    clearData() {
-      this.pageIndex = 1
-      this.pageTotal = 0
-      this.notMore = false
-      this.goTop()
-    },
-    scroll(e) {
-      this.oldScrollTop = e.detail.scrollTop
-    },
-    goTop() {
-      // 解决view层不同步的问题
-      this.scrollTop = this.oldScrollTop
-      this.$nextTick(function() {
-        this.scrollTop = 0
-      })
     },
     titleClick(index) {
       if (this.currentIndex === index) return
