@@ -303,6 +303,7 @@ export default {
           }
           this.$nextTick(() => {
             this.objModel = JSON.parse(JSON.stringify(objModel))
+            uni.hideKeyboard()
             this.$refs.mobilePopup.open()
           })
         }
