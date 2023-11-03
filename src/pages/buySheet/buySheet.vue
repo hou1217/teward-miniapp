@@ -60,7 +60,6 @@
       :item-list="itemList"
       :mask-closable="maskClosable"
       :color="color"
-      :borderRadius="borderRadius"
       :size="size"
       :is-cancel="isCancel"
       @click="itemClick"
@@ -75,7 +74,7 @@
 import { mapState, mapMutations } from 'vuex'
 import MescrollUni from '@/uni_modules/mescroll-uni/components/mescroll-uni/mescroll-uni.vue'
 import { PAY_TYPE } from '@/constants/constants'
-import { debounce, showTip } from '@/utils/util'
+import { showTip } from '@/utils/util'
 import mobileVerification from './components/mobileVerification'
 import hintDialog from './components/hintDialog'
 import searchTabs from './components/searchTabs'
@@ -94,7 +93,9 @@ export default {
     return {
       pageName: 'buySheet',
       dataType: 'user', // 数据源：用户绑定的面单 or 关键字搜索的面单
+      isFocus: false,
       objModel: {
+        isFocus: false,
         keyword: '', // 输入的关键字
         currentIndex: 0 // tab 存在值
       },
@@ -147,6 +148,14 @@ export default {
   async onLoad(options) {
     console.log('options0:', options)
     this.options = options
+    clearTimeout(this.timeId)
+    this.timeId = setTimeout(() => {
+      const objModel = {
+        ...this.objModel,
+        isFocus: true
+      }
+      this.objModel = JSON.parse(JSON.stringify(objModel))
+    }, 2000)
     const loginRes = await this.$handleUserLogin(false)
     if (loginRes) {
       this.getUserBindList('start')
@@ -157,6 +166,7 @@ export default {
     if (!this.loginStauts && !this.isFirstLoad) {
       this.$handleUserLogin(false)
     }
+
     this.isFirstLoad = false
   },
   beforeDestroy() {
@@ -179,13 +189,15 @@ export default {
     downCallback() {
       this.mescroll.resetUpScroll()
     },
-    checkSheetOther: debounce(function(item) {
+    checkSheetOther(item) {
       const that = this
-      if (that.checkSheetSwitch) {
-        // 触发获取报价
-        that.getPrice(item)
+      if (!that.checkSheetSwitch) {
+        return
       }
-    }, 200),
+      that.checkSheetSwitch = false
+      // 触发获取报价
+      that.getPrice(item)
+    },
 
     // 获取报价
     async getPrice(sheet) {
@@ -242,7 +254,7 @@ export default {
       const that = this
 
       if (this.pageIndex === 1) {
-        uni.showLoading()
+        // uni.showLoading()
         that.firstLoad = true
         this.notMore = false
       }
@@ -279,14 +291,20 @@ export default {
       } else {
         uni.hideLoading()
         that.firstLoad = false
-        showTip(res.message || '网络异常，请稍后重试', '', 2000)
 
         if (res.statusCode === 116) {
           this.sheetItem = {
             mobilePhone: this.objModel.keyword
           }
           this.verifyType = 'mobile'
-          this.$refs.mobilePopup.open()
+          const objModel = {
+            ...this.objModel,
+            isFocus: false
+          }
+          this.$nextTick(() => {
+            this.objModel = JSON.parse(JSON.stringify(objModel))
+            this.$refs.mobilePopup.open()
+          })
         }
         showTip(res.message || '网络异常，请稍后重试', '', 2000)
         this.mescroll.endByPage(0, 0)

@@ -127,7 +127,6 @@
       :item-list="itemList"
       :mask-closable="maskClosable"
       :color="color"
-      :borderRadius="borderRadius"
       :size="size"
       :is-cancel="isCancel"
       @click="itemClick"

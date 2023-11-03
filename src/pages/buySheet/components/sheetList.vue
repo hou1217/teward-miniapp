@@ -15,9 +15,12 @@
           mode="scaleToFill"
         />
       </view>
-      <view v-if="notMore" class="not-more">
+      <view v-if="dataType === 'query' && notMore" class="not-more">
         <view>没找到你的面单？</view>
         <view> 请检查店铺名称/电子面单账号/手机号是否正确，若仍无法查询请联系合作网点咨询具体信息</view>
+      </view>
+      <view v-if="dataType === 'user' && notMore" class="not-more">
+        <view>-暂无更多-</view>
       </view>
     </view>
     <!-- 搜索未匹配 -->
@@ -130,7 +133,7 @@ export default {
   .not-more {
     width: 616rpx;
     margin: 0 auto;
-    padding: 20rpx 0;
+    padding: 32rpx 0 0;
     text-align: center;
     line-height: 36rpx;
     color: #999;

@@ -67,7 +67,7 @@
             type="number"
             class="num-input"
             placeholder="请输入充值数量"
-            placeholder-style="color:#C2C4C8;font-weight:400;font-size:28rpx;line-height: 32rpx;"
+            placeholder-style="color:#C2C4C8;font-weight:400;font-size:36rpx;line-height: 36rpx;"
             @blur="changeNum"
             @input="clearNotNum"
           />
@@ -116,22 +116,28 @@
           <view class="paytype-icon select" :class="{ radio: payTyper === 2 }" @click="onChangePayType(2)"></view>
         </view>
 
-        <view class="paytype-more">更多支付方式接入中...</view>
+        <!-- <view class="paytype-more">更多支付方式接入中...</view> -->
       </block>
     </view>
-    <view class="pay-history" @tap="toBuySheetHistory">充值记录</view>
+    <!-- <view class="pay-history" @tap="toBuySheetHistory">充值记录</view> -->
+    <view class="space-empty"></view>
     <view class="pay-agreement" @tap="agreementChecked = !agreementChecked">
       <view class="agreement-icon" :class="{ checked: agreementChecked }"></view>
       <view class="agreement-text">
-        我已阅读并同意
-        <view class="agreement-title" @tap.stop="agreementOpen">《购买协议》</view>
+        我已阅读并同意《<text class="agreement-title" @tap.stop="agreementOpen">购买协议</text>》
       </view>
     </view>
     <view class="sheet-footer">
-      <view class="sheet-amount" @tap="checkPrice">
-        应付金额：
-        <view class="amount-text">{{ !isSettlementMode ? sheetAmount.totalFee : '' || '-' }}</view>
-        <view v-if="!isSettlementMode" class="amount-icon" :class="{ open: pricePopupSwitch }"></view>
+      <view class="sheet-left">
+        <!-- @tap="checkPrice" -->
+        <view class="sheet-amount">
+          应付金额：
+          <view class="amount-text">{{ !isSettlementMode ? sheetAmount.totalFee : '' || '-' }}</view>
+          <!-- <view v-if="!isSettlementMode" class="amount-icon" :class="{ open: pricePopupSwitch }"></view> -->
+        </view>
+        <view v-if="sheetAmount && sheetAmount.serviceFee" class="sheet-service">
+          含{{ sheetAmount.serviceFee }}元手续费
+        </view>
       </view>
       <view class="sheet-submit" @tap="onPay">提交</view>
     </view>
@@ -319,7 +325,6 @@ export default {
         this.getDefaultHistory()
       } else {
         const payPrice = this.getPayPrice()
-        console.log('-----payPrice:', payPrice)
         if (payPrice.quantity) {
           this.numText = payPrice.quantity
           this.changeNum()
@@ -494,7 +499,7 @@ export default {
         })
         return
       }
-      this.numText = ''
+      this.numText = item
       this.numChecked = item
       this.getAmount()
     },
