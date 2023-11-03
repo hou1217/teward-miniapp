@@ -325,7 +325,7 @@ export default {
         this.getDefaultHistory()
       } else {
         const payPrice = this.getPayPrice()
-        if (payPrice.quantity) {
+        if (this.isFirstLoad && payPrice.quantity) {
           this.numText = payPrice.quantity
           this.changeNum()
         }
