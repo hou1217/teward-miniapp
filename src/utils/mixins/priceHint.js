@@ -89,7 +89,7 @@ export default {
           this.$refs.hintDialog.open()
           break
         case 116:
-          this.$refs.mobilePopup.open()
+          this.showVertifyPhone()
           break
         case 119:
           this.noSheetBindMobile()
@@ -102,6 +102,19 @@ export default {
           })
           break
       }
+    },
+    async showVertifyPhone() {
+      if (this.isNewReminderSite) {
+        const res = await this.newConnectSitePhone(this.hintSheetItem)
+        // console.log('----res:', res)
+        if (res) {
+          this.hintSheetItem = {
+            ...this.hintSheetItem,
+            mobilePhone: res.mobilePhone
+          }
+        }
+      }
+      this.$refs.mobilePopup.open()
     },
     async showReminderSite() {
       if (this.isNewReminderSite) {
@@ -124,7 +137,7 @@ export default {
             color: '#006aff'
           })
         }
-        const maskClosable = false
+        const maskClosable = true
         const tips = `面单“${this.hintSheetItem.eleNo}”暂未配置面单价格，请提醒网点及时配置，或电话联系网点配置`
         const color = '#1F2835'
         const size = 28

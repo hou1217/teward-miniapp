@@ -1,15 +1,7 @@
 <template>
   <view>
-    <view
-      class="tui-actionsheet-class tui-actionsheet"
-      :class="[show ? 'tui-actionsheet-show' : '']"
-      :style="{ borderRadius: borderRadius + 'rpx' }"
-    >
-      <view
-        v-if="tips"
-        class="tui-tips"
-        :style="{ fontSize: size + 'rpx', color: color, borderRadius: borderRadius + 'rpx' }"
-      >
+    <view class="tui-actionsheet-class tui-actionsheet" :class="[show ? 'tui-actionsheet-show' : '']">
+      <view v-if="tips" class="tui-tips" :style="{ fontSize: size + 'rpx', color: color }">
         {{ tips }}
       </view>
       <view :class="[isCancel ? 'tui-operate-box' : '']">
@@ -84,10 +76,6 @@ export default {
     isCancel: {
       type: Boolean,
       default: true
-    },
-    borderRadius: {
-      type: String,
-      default: ''
     }
   },
   methods: {
@@ -109,7 +97,7 @@ export default {
 }
 </script>
 
-<style>
+<style lang="scss" scoped>
 .tui-actionsheet {
   width: 100%;
   position: fixed;
@@ -121,8 +109,10 @@ export default {
   transform: translate3d(0, 100%, 0);
   transform-origin: center;
   transition: all 0.3s ease-in-out;
-  background: #eaeaec;
+  background: #f3f3f3;
   min-height: 100rpx;
+  border-radius: 20rpx 20rpx 0 0;
+  overflow: hidden;
 }
 
 .tui-actionsheet-show {
@@ -132,7 +122,7 @@ export default {
 
 .tui-tips {
   width: 100%;
-  padding: 30rpx 60rpx;
+  padding: 30rpx 65rpx;
   box-sizing: border-box;
   text-align: center;
   background: #fff;
@@ -159,22 +149,32 @@ export default {
 
   font-size: 32rpx;
   font-weight: 500;
+  &::before {
+    content: '';
+    width: 100%;
+    border-top: 1rpx solid #ddd;
+    position: absolute;
+    top: 0;
+    left: 0;
+    -webkit-transform: scaleY(0.5);
+    transform: scaleY(0.5);
+  }
 }
 
 .tui-btn-last {
   padding-bottom: env(safe-area-inset-bottom);
 }
 
-.tui-actionsheet-divider::before {
-  content: '';
-  width: 100%;
-  border-top: 1rpx solid #d9d9d9;
-  position: absolute;
-  top: 0;
-  left: 0;
-  -webkit-transform: scaleY(0.5);
-  transform: scaleY(0.5);
-}
+// .tui-actionsheet-divider::before {
+//   content: '';
+//   width: 100%;
+//   border-top: 1rpx solid #f3f3f3;
+//   position: absolute;
+//   top: 0;
+//   left: 0;
+//   -webkit-transform: scaleY(0.5);
+//   transform: scaleY(0.5);
+// }
 
 .tui-actionsheet-cancel {
   color: #1f2835;

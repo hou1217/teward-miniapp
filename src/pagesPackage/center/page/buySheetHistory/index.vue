@@ -99,7 +99,7 @@
     <mobile-verification
       ref="mobilePopup"
       type="sheet"
-      :item="sheetItem"
+      :item="hintSheetItem"
       @success="sheetCheckSuccess"
     ></mobile-verification>
 
@@ -127,7 +127,6 @@
       :item-list="itemList"
       :mask-closable="maskClosable"
       :color="color"
-      :borderRadius="borderRadius"
       :size="size"
       :is-cancel="isCancel"
       @click="itemClick"
@@ -233,8 +232,7 @@ export default {
       deleteItem: null,
       isPaying: false,
       orderNo: undefined,
-      checkSheetSwitch: true, // 面单选择防抖开关
-      sheetItem: {} // 需要验证的面单信息
+      checkSheetSwitch: true // 面单选择防抖开关
     }
   },
   watch: {},
@@ -801,9 +799,6 @@ export default {
         uni.hideLoading()
       } else {
         sheet.eleNo = sheet.electronicAccount || ''
-        if (res.statusCode === 116) {
-          this.sheetItem = sheet
-        }
         // 处理错误code弹窗（方法在mixins:priceHint）
         this.openDialog(res.statusCode, sheet, true)
         uni.hideLoading()
@@ -812,7 +807,7 @@ export default {
     },
     // 面单手机号验证成功
     sheetCheckSuccess() {
-      this.checkSheetOther(this.sheetItem)
+      this.checkSheetOther(this.hintSheetItem)
     }
   }
 }

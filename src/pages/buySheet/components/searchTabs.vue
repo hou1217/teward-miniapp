@@ -24,6 +24,8 @@
         type="text"
         class="query-input"
         placeholder="请输入店铺名称/电子面单账号/手机号"
+        :focus="isFocus"
+        @blur="blur"
         @input="seachSheetChange"
         @confirm="handleSearch"
       />
@@ -58,15 +60,18 @@ export default {
   data() {
     return {
       nameValue: '',
-      currentIndex: 0
+      currentIndex: 0,
+      isFocus: false
     }
   },
   watch: {
     value: {
       handler(val) {
+        console.log('-----val:', val)
         this.$nextTick(() => {
           this.nameValue = val.keyword
           this.currentIndex = val.currentIndex
+          this.isFocus = val.isFocus
         })
       },
       immediate: true,
@@ -95,10 +100,17 @@ export default {
       }
       this.$emit('input', objModel)
     },
+    blur() {
+      this.$nextTick(() => {
+        this.isFocus = false
+        this.handleSearch()
+      })
+    },
     handleSearch() {
       const objModel = {
         keyword: this.nameValue,
-        currentIndex: this.currentIndex
+        currentIndex: this.currentIndex,
+        isFocus: this.isFocus
       }
       this.$emit('input', objModel)
     },

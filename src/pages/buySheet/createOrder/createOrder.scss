@@ -14,12 +14,12 @@ body {
       justify-content: left;
       padding: 30rpx;
       box-sizing: border-box;
-      border-bottom: 1rpx solid #ededed;
+      border-bottom: 1rpx solid #F8f8f8;
       .type-title {
         width: 180rpx;
         font-size: 28rpx;
         line-height: 50rpx;
-        color: #5C626C;
+        color: #1F2835;
       }
       .type-list {
         flex: 1;
@@ -128,13 +128,13 @@ body {
         padding: 60rpx 0 8rpx;
         .num-item {
           width: 151rpx;
-          height: 52rpx;
-          line-height: 52rpx;
+          height: 60rpx;
+          line-height: 60rpx;
           background: #F2F3F5;
           color: #1F2835;
           font-size: 28rpx;
           text-align: center;
-          border-radius: 26rpx;
+          border-radius: 30rpx;
           &.checked {
             color: #0659EE;
             background: #EAF1FB;
@@ -170,6 +170,7 @@ body {
       font-size: 28rpx;
       line-height: 52rpx;
       font-weight: 500;
+      color: #1F2835;
       // margin-bottom: 10rpx;
     }
     .paytype-box {
@@ -272,6 +273,9 @@ body {
     background-size: 36rpx;
     margin-bottom: 280rpx;
   }
+  .space-empty {
+    height: 300rpx;
+  }
   .pay-agreement {
     display: flex;
     align-items: center;
@@ -299,10 +303,9 @@ body {
       display: flex;
       font-size: 24rpx;
       line-height: 24rpx;
-      color: #999;
+      color: #999DA3;
       .agreement-title {
-        color: #0659EE;
-        margin-left: 10rpx;
+        color: #006AFF;
       }
     }
   }
@@ -320,32 +323,47 @@ body {
     left: 0;
     bottom: 0;
     z-index: 10;
-    .sheet-amount {
+    .sheet-left  {
+      height: 88rpx;
       display: flex;
-      align-items: center;
-      font-size: 28rpx;
-      color: #333;
-      padding-right: 40rpx;
-      .amount-text {
-        font-size: 44rpx;
-        font-weight: bold;
-      }
-      .amount-icon{
-        width: 36rpx;
-        height: 36rpx;
-        background: url("https://fscdn.zto.com/fs21/M00/A6/08/CgRRhWQRbi2Aa0bHAAACUxt92zY493.png") no-repeat right center;
-        background-size: 36rpx;
-        transition: all .3s;
-        &.open{
-          transform: rotate(180deg);
+      flex-direction: column;
+      justify-content: center;
+      .sheet-amount {
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        font-size: 28rpx;
+        color: #1F2835;
+        font-weight: 400;
+        padding-right: 40rpx;
+        .amount-text {
+          font-weight: bold;
+          font-size: 36rpx;
+          color: #1F2835;
+        }
+        .amount-icon{
+          width: 36rpx;
+          height: 36rpx;
+          background: url("https://fscdn.zto.com/fs21/M00/A6/08/CgRRhWQRbi2Aa0bHAAACUxt92zY493.png") no-repeat right center;
+          background-size: 36rpx;
+          transition: all .3s;
+          &.open{
+            transform: rotate(180deg);
+          }
         }
       }
+      .sheet-service {
+        font-size: 28rpx;
+        color: #999DA3;
+      }
     }
+    
     .sheet-submit {
-      width: 340rpx;
+      width: 200rpx;
       height: 88rpx;
       line-height: 88rpx;
       font-size: 32rpx;
+      font-weight: 500;
       background: #0659EE;
       border-radius: 44rpx;
       color: #fff;

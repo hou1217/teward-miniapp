@@ -215,6 +215,7 @@ export default {
     margin-left: -315rpx;
     margin-top: -340rpx;
     border-radius: 16rpx;
+    overflow: hidden;
     .content-box {
       padding: 40rpx 60rpx;
       box-sizing: border-box;
