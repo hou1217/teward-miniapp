@@ -8,12 +8,12 @@
       @input="changeModel"
     ></search-tabs>
     <mescroll-uni
-      ref="mescrollRefTwo"
+      ref="mescrollRef"
       :page="pageName"
       :up="upOptions"
       :down="downOptions"
       :top="220"
-      :safearea="true"
+      :safearea="false"
       :showEmpty="false"
       :bottom="isBottom"
       @init="initData"
@@ -74,6 +74,7 @@
 <script>
 import { mapState, mapMutations } from 'vuex'
 import MescrollUni from '@/uni_modules/mescroll-uni/components/mescroll-uni/mescroll-uni.vue'
+// import MescrollMixin from '@/uni_modules/mescroll-uni/components/mescroll-uni/mescroll-mixins.js'
 import { PAY_TYPE } from '@/constants/constants'
 import { showTip } from '@/utils/util'
 import mobileVerification from './components/mobileVerification'
@@ -119,9 +120,9 @@ export default {
       upOptions: {
         auto: false,
         textLoading: '加载中 ...', // 上拉加载中的文本
-        textNoMore: ' ', // 没有更多数据的提示文本
+        textNoMore: '', // 没有更多数据的提示文本
         page: { num: 0, size: 10 }, // 默认值
-        noMoreSize: 6, // 如果列表已无数据,可设置列表的总数量要大于5条才显示无更多数据;
+        noMoreSize: 8, // 如果列表已无数据,可设置列表的总数量要大于5条才显示无更多数据;
         // 列表第一页无任何数据时,显示的空布局
         bgColor: '#fff',
         toTop: {
@@ -155,7 +156,7 @@ export default {
         isFocus: true
       }
       this.objModel = JSON.parse(JSON.stringify(objModel))
-    }, 2000)
+    }, 1000)
     const loginRes = await this.$handleUserLogin(false)
     if (loginRes) {
       this.getUserBindList()
@@ -191,6 +192,7 @@ export default {
     },
     checkSheetOther(item) {
       const that = this
+      console.log('----sheet-1:', item)
       if (!that.checkSheetSwitch) {
         return
       }
@@ -201,6 +203,7 @@ export default {
 
     // 获取报价
     async getPrice(sheet) {
+      console.log('----sheet0:', sheet)
       const that = this
       const params = {
         electronicAccount: sheet.eleNo,
@@ -286,7 +289,6 @@ export default {
           return { ...element, platformLogo }
         })
         const totalPage = Math.ceil(res.total / that.pageSize)
-        // console.log('----isNext:', totalPage <= this.pageIndex)
         setTimeout(() => {
           uni.hideLoading()
           that.firstLoad = false
@@ -294,10 +296,10 @@ export default {
             that.notMore = true
           }
           that.sheetList = content.concat(list)
-          that.mescroll.endByPage(this.pageSize, totalPage)
+          this.mescroll.endByPage(this.pageSize, totalPage)
         }, 200)
       } else {
-        uni.hideLoading()
+        // uni.hideLoading()
         that.firstLoad = false
 
         if (res.statusCode === 116) {
@@ -336,7 +338,7 @@ export default {
         clearTimeout(that.timeId)
         that.timeId = setTimeout(() => {
           that.switchQuery()
-        }, 10)
+        }, 0)
       })
     },
     switchQuery() {
@@ -348,7 +350,7 @@ export default {
       } else {
         that.dataType = 'user'
       }
-      that.getUserBindList()
+      this.mescroll.resetUpScroll()
     },
 
     // 面单手机号验证成功

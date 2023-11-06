@@ -21,14 +21,14 @@
     box-sizing: border-box;
     padding: 0 28rpx;
     .topView-left{
-      width: 450rpx;
+      flex-grow:1;
+      flex-shrink:0;
       height: 100%;
       display: flex;
       flex-direction: column;
       justify-content: center;
 
       .topView-left-name {
-        max-width: 445rpx;
         height: 34rpx;
         font-size: 28rpx;
         font-family: PingFangSC-Medium, PingFang SC;
@@ -67,19 +67,19 @@
       }
     }
     .topView-right {
-      flex: 1;
+      flex-shrink:1;
       height: 100%;
       display: flex;
       flex-direction: column;
       justify-content: center;
       align-items: flex-end;
       .money  {
-        height: 45rpx;
+        height: 34rpx;
         font-size: 28rpx;
         font-family: PingFangSC-Medium, PingFang SC;
         font-weight: 500;
         color: #333333;
-        line-height: 45rpx;
+        line-height: 34rpx;
       }
       .status {
         height: 37rpx;
@@ -88,7 +88,7 @@
         font-weight: 400;
         color: #999999;
         line-height: 37rpx;
-        margin-top: 16rpx;
+        margin-top: 18rpx;
         &.active {
           color: #F5242D;
         }

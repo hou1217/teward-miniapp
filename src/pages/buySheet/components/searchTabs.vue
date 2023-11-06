@@ -69,7 +69,7 @@ export default {
   watch: {
     value: {
       handler(val) {
-        console.log('-----val:', val)
+        // console.log('-----val:', val)
         this.$nextTick(() => {
           this.nameValue = val.keyword
           this.currentIndex = val.currentIndex
@@ -84,6 +84,7 @@ export default {
   onShow() {},
   methods: {
     titleClick(index) {
+      if (this.currentIndex === index) return
       const objModel = {
         keyword: this.nameValue,
         currentIndex: index
@@ -113,10 +114,14 @@ export default {
       this.$emit('focusInput', objModel)
     },
     blur() {
-      this.$nextTick(() => {
-        this.isFocus = false
-        this.handleSearch()
-      })
+      this.$nextTick(() => {})
+      this.isFocus = false
+      const objModel = {
+        keyword: this.nameValue,
+        currentIndex: this.currentIndex,
+        isFocus: this.isFocus
+      }
+      this.$emit('focusInput', objModel)
     },
     handleSearch() {
       const objModel = {

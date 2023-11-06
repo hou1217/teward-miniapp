@@ -122,7 +122,7 @@ export default {
 
 .tui-tips {
   width: 100%;
-  padding: 30rpx 65rpx;
+  padding: 30rpx 32rpx;
   box-sizing: border-box;
   text-align: center;
   background: #fff;
@@ -148,7 +148,7 @@ export default {
   position: relative;
 
   font-size: 32rpx;
-  font-weight: 500;
+  font-weight: 600;
   &::before {
     content: '';
     width: 100%;
@@ -179,7 +179,7 @@ export default {
 .tui-actionsheet-cancel {
   color: #1f2835;
   font-size: 32rpx;
-  font-weight: 500;
+  font-weight: 400;
   padding-bottom: env(safe-area-inset-bottom);
 }
 
