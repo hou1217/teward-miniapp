@@ -90,7 +90,6 @@ body {
         line-height: 52rpx;
         font-size: 36rpx;
         color: #1F2835;
-        background: cyan;
         input {
           margin: 0;
           padding: 0;
@@ -103,7 +102,6 @@ body {
           border: 0;
           padding: 0;
           font-weight: 500;
-          background: blue;
         }
 
         .cancel-wrap {
@@ -378,6 +376,12 @@ body {
       text-align: center;
     }
   }
+}
+
+.customPlaceholder {
+  color: #C2C4C8;
+  font-weight: 400;
+  font-size: 36rpx;
 }
 .placeholderClass{
   color: #999;

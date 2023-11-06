@@ -158,7 +158,6 @@ export default {
     }, 2000)
     const loginRes = await this.$handleUserLogin(false)
     if (loginRes) {
-      console.log('-----11:')
       this.getUserBindList()
     }
     this.loginStauts = loginRes
@@ -181,7 +180,7 @@ export default {
     },
     // 上拉加载回调
     upCallback(page) {
-      console.log('-----page-num:', page.num)
+      // console.log('-----page-num:', page.num)
       this.pageIndex = page.num
       this.pageSize = page.size
       this.getUserBindList()
@@ -287,7 +286,7 @@ export default {
           return { ...element, platformLogo }
         })
         const totalPage = Math.ceil(res.total / that.pageSize)
-        console.log('----isNext:', totalPage <= this.pageIndex)
+        // console.log('----isNext:', totalPage <= this.pageIndex)
         setTimeout(() => {
           uni.hideLoading()
           that.firstLoad = false
@@ -321,7 +320,6 @@ export default {
       }
     },
     handlerValue(value) {
-      console.log('---33')
       const that = this
       let isEmpty = false
       if (value && (value[0] === ' ' || value[value.length - 1] === ' ')) {
@@ -342,7 +340,6 @@ export default {
       })
     },
     switchQuery() {
-      console.log('---22')
       const that = this
       that.pageIndex = 1
       that.sheetList = []
