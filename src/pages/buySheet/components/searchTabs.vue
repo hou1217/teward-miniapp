@@ -25,6 +25,8 @@
         class="query-input"
         placeholder="请输入店铺名称/电子面单账号/手机号"
         :focus="isFocus"
+        placeholder-style="customPlaceholder"
+        @focus="focus"
         @blur="blur"
         @input="seachSheetChange"
         @confirm="handleSearch"
@@ -100,6 +102,16 @@ export default {
       }
       this.$emit('input', objModel)
     },
+    focus() {
+      this.$nextTick(() => {})
+      this.isFocus = true
+      const objModel = {
+        keyword: this.nameValue,
+        currentIndex: this.currentIndex,
+        isFocus: this.isFocus
+      }
+      this.$emit('focusInput', objModel)
+    },
     blur() {
       this.$nextTick(() => {
         this.isFocus = false
@@ -125,6 +137,11 @@ export default {
 }
 </script>
 <style lang="scss" scoped>
+.customPlaceholder {
+  color: #999da3;
+  font-weight: 400;
+  font-size: 28rpx;
+}
 .query-header {
   padding: 10rpx 32rpx;
   background: #fff;
@@ -141,18 +158,19 @@ export default {
     align-items: center;
     position: relative;
     // border-bottom: 1rpx solid #eee;
-    &::before {
-      content: '';
-      position: absolute;
-      left: -32rpx;
-      right: -32rpx;
-      bottom: 0;
-      height: 1rpx;
-      background: #eee;
-    }
+    // &::before {
+    //   content: '';
+    //   position: absolute;
+    //   left: -32rpx;
+    //   right: -32rpx;
+    //   bottom: 0;
+    //   height: 1rpx;
+    //   background: #eee;
+    // }
     .title-sel {
       color: #5c626c;
       font-size: 28rpx;
+      font-weight: 500;
       flex-direction: column;
       display: flex;
       align-items: center;
@@ -165,6 +183,8 @@ export default {
         width: 40rpx;
         position: relative;
         margin-top: 10rpx;
+        border-radius: 6rpx 0 6rpx 0;
+        overflow: hidden;
       }
       &.second {
         margin-left: 82rpx;
@@ -226,6 +246,7 @@ export default {
       padding: 0;
       margin: 0;
       background: transparent;
+      color: #1f2835;
     }
 
     .cancel-wrap {

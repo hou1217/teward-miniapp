@@ -83,19 +83,27 @@ body {
       }
 
       .num-input-box {
+        width: 100%;
         display: flex;
-        height: 36rpx;
-        line-height: 36rpx;
+        align-items: center;
+        height: 52rpx;
+        line-height: 52rpx;
         font-size: 36rpx;
         color: #1F2835;
+        background: cyan;
+        input {
+          margin: 0;
+          padding: 0;
+        }
         .num-input {
           flex: 1;
-          height: 36rpx;
+          height: 52rpx;
           font-size: 36rpx;
-          line-height: 36rpx;
+          line-height: 52rpx;
           border: 0;
           padding: 0;
           font-weight: 500;
+          background: blue;
         }
 
         .cancel-wrap {
