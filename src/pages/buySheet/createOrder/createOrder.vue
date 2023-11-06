@@ -62,12 +62,12 @@
         <view class="type-title">充值数量</view>
 
         <view class="num-input-box">
+          <!-- placeholder-style="color:#C2C4C8;font-weight:400;font-size:36rpx;line-height: 36rpx;" -->
           <input
             v-model="numText"
             type="number"
             class="num-input"
             placeholder="请输入充值数量"
-            placeholder-style="color:#C2C4C8;font-weight:400;font-size:36rpx;line-height: 36rpx;"
             @blur="changeNum"
             @input="clearNotNum"
           />

@@ -4,6 +4,7 @@
       ref="searchTabs"
       v-model="objModel"
       @toBuySheetHistory="toBuySheetHistory"
+      @focusInput="focusInput"
       @input="changeModel"
     ></search-tabs>
     <mescroll-uni
@@ -93,7 +94,6 @@ export default {
     return {
       pageName: 'buySheet',
       dataType: 'user', // 数据源：用户绑定的面单 or 关键字搜索的面单
-      isFocus: false,
       objModel: {
         isFocus: false,
         keyword: '', // 输入的关键字
@@ -158,7 +158,8 @@ export default {
     }, 2000)
     const loginRes = await this.$handleUserLogin(false)
     if (loginRes) {
-      this.getUserBindList('start')
+      console.log('-----11:')
+      this.getUserBindList()
     }
     this.loginStauts = loginRes
   },
@@ -238,12 +239,20 @@ export default {
         that.checkSheetSwitch = true
       }
     },
-    changeModel(data) {
+    focusInput(data) {
+      this.updateModel(data)
+    },
+    updateModel(data) {
       const objModel = {
         ...this.objModel,
         ...data
       }
-      this.objModel = JSON.parse(JSON.stringify(objModel))
+      this.$nextTick(() => {
+        this.objModel = JSON.parse(JSON.stringify(objModel))
+      })
+    },
+    changeModel(data) {
+      this.updateModel(data)
       if (!this.loginStauts) return
       if (this.objModel.currentIndex === 0) {
         this.handlerValue(this.objModel.keyword)
@@ -303,6 +312,7 @@ export default {
           }
           this.$nextTick(() => {
             this.objModel = JSON.parse(JSON.stringify(objModel))
+            uni.hideKeyboard()
             this.$refs.mobilePopup.open()
           })
         }
@@ -311,6 +321,7 @@ export default {
       }
     },
     handlerValue(value) {
+      console.log('---33')
       const that = this
       let isEmpty = false
       if (value && (value[0] === ' ' || value[value.length - 1] === ' ')) {
@@ -331,6 +342,7 @@ export default {
       })
     },
     switchQuery() {
+      console.log('---22')
       const that = this
       that.pageIndex = 1
       that.sheetList = []
@@ -339,91 +351,8 @@ export default {
       } else {
         that.dataType = 'user'
       }
-      that.mescroll && that.mescroll.scrollTo(0)
-      that.mescroll && that.mescroll.triggerDownScroll()
+      that.getUserBindList()
     },
-    // // 通过搜索关键字查面单
-    // async seachSheet(type) {
-    //   const that = this
-    //   if (type === 'start') {
-    //     this.clearData()
-    //   }
-
-    //   const params = {
-    //     keyword: this.objModel.keyword,
-    //     current: this.pageIndex,
-    //     pageSize: this.pageSize
-    //   }
-    //   const res = await queryRechargeElectronicAccountListApi(params)
-    //   if (res.status) {
-    //     let list = res.list && res.list.length ? res.list : []
-    //     if (list && list.length) {
-    //       list = list.map(element => {
-    //         const platformLogo = this.getPlatformLogo(element.eleSheetType)
-    //         element.shopAndSiteName = `${element.shopName || ''}-${element.siteName || ''}`
-    //         return { ...element, platformLogo }
-    //       })
-    //       // console.log('----list1:', list)
-    //       if (type === 'add') {
-    //         that.sheetList = that.sheetList.concat(list)
-    //       } else {
-    //         this.sheetList = list
-    //       }
-    //       this.pageTotal = Math.ceil(res.total / this.pageSize)
-    //       if (this.pageIndex === this.pageTotal) {
-    //         this.notMore = true
-    //       }
-    //     } else {
-    //       if (type === 'add') {
-    //         const that = this
-    //         that.sheetList = that.sheetList.concat([])
-    //       } else {
-    //         this.sheetList = []
-    //       }
-    //       this.pageTotal = 0
-    //       this.notMore = true
-    //     }
-    //   } else {
-    //     if (res.statusCode === 116) {
-    //       this.sheetItem = {
-    //         mobilePhone: this.objModel.keyword
-    //       }
-    //       this.verifyType = 'mobile'
-    //       this.$refs.mobilePopup.open()
-    //     }
-    //     showTip(res.message || '网络异常，请稍后重试', '', 2000)
-    //   }
-    // },
-    // 模糊查询合作网点 - 触底加载
-    // searchSheetNext() {
-    //   if (!this.notMore) {
-    //     this.pageIndex += 1
-    //     if (this.pageIndex <= this.pageTotal) {
-    //       if (this.dataType === 'query') {
-    //         this.seachSheet('add')
-    //       } else if (this.dataType === 'user') {
-    //         this.getUserBindList('add')
-    //       }
-    //     }
-    //   }
-    // },
-    // 数据重置
-    // clearData() {
-    //   this.pageIndex = 1
-    //   this.pageTotal = 0
-    //   this.notMore = false
-    //   this.goTop()
-    // },
-    // scroll(e) {
-    //   this.oldScrollTop = e.detail.scrollTop
-    // },
-    // goTop() {
-    //   // 解决view层不同步的问题
-    //   this.scrollTop = this.oldScrollTop
-    //   this.$nextTick(function() {
-    //     this.scrollTop = 0
-    //   })
-    // },
 
     // 面单手机号验证成功
     sheetCheckSuccess() {
