@@ -29,7 +29,7 @@
         :bgColor="'#fff'"
         :titleColor="'#1F2835'"
         emptyText="未找到匹配结果"
-        detailEmptyText="请检查店铺名称是否正确，或重新通过面单账号+服务网点的方式查找，或联系网点确认店铺名称录入是否有误"
+        detailEmptyText="请检查店铺名称/电子面单账号/手机号是否正确，若仍无法查询请联系合作网点咨询具体信息"
       ></zto-list-empty>
     </view>
     <!-- 没有绑定面单、没有充值过新手指引 -->
