@@ -121,7 +121,7 @@
     </view>
     <!-- <view class="pay-history" @tap="toBuySheetHistory">充值记录</view> -->
     <view class="space-empty"></view>
-    <view class="pay-agreement" @tap="agreementChecked = !agreementChecked">
+    <view class="pay-agreement" @tap="choiceAgreement">
       <view class="agreement-icon" :class="{ checked: agreementChecked }"></view>
       <view class="agreement-text">
         我已阅读并同意《<text class="agreement-title" @tap.stop="agreementOpen">购买协议</text>》
@@ -144,14 +144,7 @@
     <!-- 登录提示 -->
     <login-hint :loginStauts="loginStauts"></login-hint>
     <!-- 购买协议 -->
-    <agreement
-      ref="agreement"
-      @agreeAgreement="
-        () => {
-          agreementChecked = true
-        }
-      "
-    ></agreement>
+    <agreement ref="agreement" @agreeAgreement="agreeAgreement"></agreement>
     <!-- 手机查面单号 - 选择弹窗 -->
     <sheet-list-by-mobile
       ref="sheetListPopup"
@@ -273,7 +266,9 @@ export default {
         }
       ],
       options: {},
-      rechargeScene: '' // 二维码或短链进来充值
+      rechargeScene: '', // 二维码或短链进来充值
+      deviceId: '', // 设备id
+      loginMobile: '' // 登录的手机号
     }
   },
   computed: {
@@ -341,6 +336,7 @@ export default {
       this.paySwitch = true
 
       this.isFirstLoad = false
+      this.queryDevice()
     }
   },
   onUnload() {
@@ -357,6 +353,37 @@ export default {
       'SET_PAY_PRICE_SITE',
       'SET_PAY_PRICE_MOBILE'
     ]),
+    queryDevice() {
+      if (!this.deviceId) {
+        const info = uni.getSystemInfoSync()
+        if (info && info.deviceId) {
+          this.deviceId = info.deviceId || ''
+        }
+        const loginMobile = getApp().globalData.store.getters.mobile || ''
+        this.loginMobile = loginMobile
+        const code = this.deviceId + this.loginMobile
+        const buyAgreementCode = uni.getStorageSync('BUYAGREEMENT') || ''
+        if (buyAgreementCode === code) {
+          this.agreementChecked = true
+        } else {
+          this.agreementChecked = false
+        }
+      }
+    },
+    choiceAgreement() {
+      this.agreementChecked = !this.agreementChecked
+      if (this.agreementChecked) {
+        const code = this.deviceId + this.loginMobile
+        uni.setStorageSync('BUYAGREEMENT', code)
+      } else {
+        uni.setStorageSync('BUYAGREEMENT', '')
+      }
+    },
+    agreeAgreement() {
+      this.agreementChecked = true
+      const code = this.deviceId + this.loginMobile
+      uni.setStorageSync('BUYAGREEMENT', code)
+    },
     async getDefaultHistory() {
       const res = await getDefaultElectronicAccountRechargeScene({})
       if (res && res.status && res.result) {
@@ -725,12 +752,6 @@ export default {
     },
     // 登录判断
     async needLogin() {
-      // if (this.platfrom === 'weixin') {
-      //   this.loginStauts = await this.needLoginWechat()
-      // }
-      // if (this.platfrom === 'alipay') {
-      //   this.loginStauts = await this.needLoginAlipay()
-      // }
       const loginRes = await this.$handleUserLogin(false)
       this.loginStauts = loginRes
     },
