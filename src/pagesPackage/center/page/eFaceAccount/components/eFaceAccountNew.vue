@@ -1279,7 +1279,6 @@ export default {
           })
         }
       } else {
-        filterSheet.eleNo = filterSheet.electronicAccount || ''
         // 处理错误code弹窗（方法在mixins:priceHint）
         this.openDialog(res.statusCode, filterSheet, true)
       }
