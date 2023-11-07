@@ -123,18 +123,21 @@ export default {
         const itemList = [
           {
             text: '拨打网点电话',
-            color: '#006aff'
+            color: '#006aff',
+            fontWeight: 600
           }
         ]
         if (this.hintSheetItem.reminded) {
           itemList.unshift({
             text: '已提醒网点，预计24小时回复',
-            color: '#C2C4C8'
+            color: '#C2C4C8',
+            fontWeight: 600
           })
         } else {
           itemList.unshift({
             text: '提醒网点配置',
-            color: '#006aff'
+            color: '#006aff',
+            fontWeight: 600
           })
         }
         const maskClosable = true

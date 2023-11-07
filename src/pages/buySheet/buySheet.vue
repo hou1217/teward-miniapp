@@ -301,7 +301,7 @@ export default {
       } else {
         // uni.hideLoading()
         that.firstLoad = false
-
+        this.mescroll.endByPage(0, 0)
         if (res.statusCode === 116) {
           this.sheetItem = {
             mobilePhone: this.objModel.keyword
@@ -316,9 +316,9 @@ export default {
             this.objModel = JSON.parse(JSON.stringify(objModel))
             this.$refs.mobilePopup.open()
           })
+          return
         }
         showTip(res.message || '网络异常，请稍后重试', '', 2000)
-        this.mescroll.endByPage(0, 0)
       }
     },
     handlerValue(value) {
