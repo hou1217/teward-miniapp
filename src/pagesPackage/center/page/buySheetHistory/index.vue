@@ -232,7 +232,8 @@ export default {
       deleteItem: null,
       isPaying: false,
       orderNo: undefined,
-      checkSheetSwitch: true // 面单选择防抖开关
+      checkSheetSwitch: true, // 面单选择防抖开关
+      isFirstLoad: true
     }
   },
   watch: {},
@@ -251,22 +252,20 @@ export default {
     this.platform = getPlatform()
   },
   async onShow() {
-    // let second = 20
     if (this.platform === 'alipay') {
-      // second = 200
       await this.needLoginAlipay()
     }
     this.mescroll && this.mescroll.scrollTo(0)
     this.pageNum = 1
+    if (this.isFirstLoad) {
+      uni.showLoading()
+    }
     this.getList()
-    // setTimeout(() => {
-    //   this.mescroll && this.mescroll.scrollTo(0)
-    //   this.mescroll && this.mescroll.triggerDownScroll()
-    // }, second)
 
     if (this.orderNo) {
       this.queryDetail()
     }
+    this.isFirstLoad = false
   },
   onUnload() {
     this.orderNo = undefined
@@ -351,6 +350,7 @@ export default {
       // console.log('----params:', params)
       pageRechargeRecordApi(params)
         .then(res => {
+          uni.hideLoading()
           if (!res.status && res.statusCode === 300) {
             showTip('网络错误，请刷新重试', '', 2000)
             return
@@ -446,6 +446,7 @@ export default {
           }, 500)
         })
         .catch(err => {
+          uni.hideLoading()
           console.log('-------er:', err)
           if (err && (err.statusCode === '300' || err.statusCode === 300)) {
             showTip('网络错误，请刷新重试', '', 2000)

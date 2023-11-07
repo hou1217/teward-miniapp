@@ -12,7 +12,7 @@
             hover-class="tui-actionsheet-hover"
             :hover-stay-time="150"
             :data-index="index"
-            :style="{ color: item.color || '#1a1a1a' }"
+            :style="{ color: item.color || '#1a1a1a', fontWeight: item.fontWeight || 500 }"
             @tap="handleClickItem"
             >{{ item.text }}</view
           >
@@ -148,7 +148,7 @@ export default {
   position: relative;
 
   font-size: 32rpx;
-  font-weight: 600;
+  font-weight: 500;
   &::before {
     content: '';
     width: 100%;
