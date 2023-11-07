@@ -170,56 +170,80 @@ export const pcHost = {
   test3: 'https://yundadan2.test.ztosys.com',
   pre: 'https://yundadan.zto.com'
 }[ENV]
-
+const tokenUpdateing = false
+const needRefreshRequestArray = []
 function invokeAsync(url, params) {
   return new Promise((resolve, reject) => {
     request(url, params).then(res => {
       resolve(res.data)
     }).catch(err => {
+
       const isRefrehToken = url.endsWith('/refreshTokenNew') // 是刷新token
       const isReRquest = (params.header || {})['origin-request-unique-identification'] // 是重新请求
-      if ((err.statusCode === 401 || err.status === 401) && !isRefrehToken && !isReRquest) {
-        refreshToken().then(res2 => {
-          if (!res2.status || !res2.success) {
-            // 刷新token未成功, 需要抛异常出去, 弹出重新登录弹框
-            throw new Error(res2)
-          } else {
-            const result = res2.result || {}
-            const userDto = dto.getUserDto || {}
-            dto.setUserDto = {
-              ...userDto,
-              xToken: result.token
-            }
-            if (!params.header) params.header = {}
-            params.header['origin-request-unique-identification'] = getUUID()
-            params.header['X-Token'] = result.token
-            return invokeAsync(url, params)
-          }
-        }).then(res2 => {
-          resolve(res2)
-        }).catch(err => {
-          uni.hideLoading()
-          uni.showModal({
-            title: '温馨提示',
-            content: '登录后才可进行更多操作，请登录',
-            cancelText: '暂不登录',
-            confirmText: '立即登录',
-            cancelColor: '#333333',
-            confirmColor: '#0659EE',
-            success(res) {
-              if (res.confirm) {
-                uni.navigateTo({ url: '/pages/authorization/authorization' })
+      if((err.statusCode === 401 || err.status === 401) && !isRefrehToken && !isReRquest) {
+        if(tokenUpdateing){ // token 正在刷新，存到请求数组中
+          needRefreshRequestArray.push({url, params})
+        } else {
+          tokenUpdateing = true
+          needRefreshRequestArray = []
+            refreshToken().then(res2 => {
+              if (!res2.status || !res2.success) {
+                // 刷新token未成功, 需要抛异常出去, 弹出重新登录弹框
+                throw new Error(res2)
+              } else {
+                const result = res2.result || {}
+                const userDto = dto.getUserDto || {}
+                dto.setUserDto = {
+                  ...userDto,
+                  xToken: result.token
+                }
+                
+                if(needRefreshRequestArray?.length>0){ // 请求中有待重新请求的，遍历请求且清除请求队列
+                  needRefreshRequestArray.forEach((item,index) =>{
+                    const params = {...item.params}
+                    if (!params.header) params.header = {}
+                    params.header['origin-request-unique-identification'] = getUUID()
+                    params.header['X-Token'] = result.token
+                    repeatRequest(item.url, params)
+                  })
+                }
+                needRefreshRequestArray = []
+
+                if (!params.header) item.params.header = {}
+                params.header['origin-request-unique-identification'] = getUUID()
+                params.header['X-Token'] = result.token
+                return invokeAsync(url, params)
               }
-            }
-          })
-        })
+            }).then(res2 => {
+              resolve(res2)
+            }).catch(err => {
+              uni.hideLoading()
+              uni.showModal({
+                title: '温馨提示',
+                content: '登录后才可进行更多操作，请登录',
+                cancelText: '暂不登录',
+                confirmText: '立即登录',
+                cancelColor: '#333333',
+                confirmColor: '#0659EE',
+                success(res) {
+                  if (res.confirm) {
+                    uni.navigateTo({ url: '/pages/authorization/authorization' })
+                  }
+                }
+              })
+            })
+        }
+       
       } else {
         reject(err)
       }
+      
     })
   })
 }
-
+const repeatRequest = (url,params) =>{
+  return invokeAsync(url, params)
+}
 export const invokeAuthenticate = (url, params, version) => {
   const userDto = dto.getUserDto
   // #ifdef MP-WEIXIN
