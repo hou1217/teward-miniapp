@@ -8,7 +8,6 @@
       @input="changeModel"
     ></search-tabs>
     <mescroll-uni
-      v-if="!(dataType === 'user' && sheetList === [])"
       ref="mescrollRef"
       :page="pageName"
       :up="upOptions"
@@ -299,10 +298,8 @@ export default {
             that.notMore = true
           }
           if (this.dataType === 'user') {
-            that.sheetList = []
-            this.mescroll.endByPage(0, 0)
-            // that.sheetList = content.concat(list)
-            // this.mescroll.endByPage(this.pageSize, totalPage)
+            that.sheetList = content.concat(list)
+            this.mescroll.endByPage(this.pageSize, totalPage)
           } else {
             that.sheetList = content.concat(list)
             this.mescroll.endByPage(this.pageSize, totalPage)
