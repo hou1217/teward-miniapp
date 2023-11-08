@@ -252,15 +252,19 @@ export default {
     this.platform = getPlatform()
   },
   async onShow() {
-    if (this.platform === 'alipay') {
-      await this.needLoginAlipay()
-    }
-    this.mescroll && this.mescroll.scrollTo(0)
     this.pageNum = 1
-    if (this.isFirstLoad) {
-      uni.showLoading()
+    this.mescroll && this.mescroll.scrollTo(0)
+    const loginRes = await this.$handleUserLogin(false)
+    if (loginRes) {
+      if (this.isFirstLoad) {
+        uni.showLoading()
+        setTimeout(() => {
+          this.mescroll && this.mescroll.triggerDownScroll()
+        }, 200)
+      } else {
+        this.getList()
+      }
     }
-    this.getList()
 
     if (this.orderNo) {
       this.queryDetail()
