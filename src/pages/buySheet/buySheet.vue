@@ -8,6 +8,7 @@
       @input="changeModel"
     ></search-tabs>
     <mescroll-uni
+      v-if="!(dataType === 'user' && sheetList === [])"
       ref="mescrollRef"
       :page="pageName"
       :up="upOptions"
@@ -30,6 +31,9 @@
         @checkSheetOther="checkSheetOther"
       ></sheet-list>
     </mescroll-uni>
+    <view v-if="firstLoad === false && dataType === 'user' && Number(sheetList.length) === 0" class="result-empty">
+      <guide-con-other ref="guideConOther"></guide-con-other>
+    </view>
     <!-- 手机号验证 -->
     <mobile-verification
       ref="mobilePopup"
@@ -74,7 +78,6 @@
 <script>
 import { mapState, mapMutations } from 'vuex'
 import MescrollUni from '@/uni_modules/mescroll-uni/components/mescroll-uni/mescroll-uni.vue'
-// import MescrollMixin from '@/uni_modules/mescroll-uni/components/mescroll-uni/mescroll-mixins.js'
 import { PAY_TYPE } from '@/constants/constants'
 import { showTip } from '@/utils/util'
 import mobileVerification from './components/mobileVerification'
@@ -82,14 +85,14 @@ import hintDialog from './components/hintDialog'
 import searchTabs from './components/searchTabs'
 import sheetList from './components/sheetList'
 import loginHint from './components/loginHint'
-
+import guideConOther from './components/guideConOther'
 import priceHint from '@/utils/mixins/priceHint.js'
 import { filterSpace } from '@/utils/regExps'
 import { getPayPrice } from '@/utils/service'
 import { queryRechargeElectronicAccountListApi } from '@/api/sheetRecharge/index'
 
 export default {
-  components: { searchTabs, MescrollUni, mobileVerification, hintDialog, sheetList, loginHint },
+  components: { searchTabs, MescrollUni, mobileVerification, hintDialog, sheetList, loginHint, guideConOther },
   mixins: [priceHint],
   data() {
     return {
@@ -295,8 +298,15 @@ export default {
           if (totalPage <= this.pageIndex) {
             that.notMore = true
           }
-          that.sheetList = content.concat(list)
-          this.mescroll.endByPage(this.pageSize, totalPage)
+          if (this.dataType === 'user') {
+            that.sheetList = []
+            this.mescroll.endByPage(0, 0)
+            // that.sheetList = content.concat(list)
+            // this.mescroll.endByPage(this.pageSize, totalPage)
+          } else {
+            that.sheetList = content.concat(list)
+            this.mescroll.endByPage(this.pageSize, totalPage)
+          }
         }, 200)
       } else {
         // uni.hideLoading()

@@ -26,20 +26,15 @@
         detailEmptyText="请检查店铺名称/电子面单账号/手机号是否正确，若仍无法查询请联系合作网点咨询具体信息"
       ></zto-list-empty>
     </view>
-    <!-- 没有绑定面单、没有充值过新手指引 -->
-    <view v-if="firstLoad === false && dataType === 'user' && Number(sheetList.length) === 0" class="result-list">
-      <guide-con ref="guideCon"></guide-con>
-    </view>
   </block>
 </template>
 
 <script>
-import guideCon from './guideCon'
 import sheetItem from './sheetItem'
 
 export default {
   name: 'sheetList',
-  components: { guideCon, sheetItem },
+  components: { sheetItem },
   props: {
     sheetList: {
       type: Array,
@@ -73,7 +68,7 @@ export default {
 <style lang="scss" scoped>
 .result-list {
   background: #fff;
-  margin-bottom: calc(env(safe-area-inset-bottom));
+  // margin-bottom: calc(env(safe-area-inset-bottom));
   .not-more {
     width: 616rpx;
     margin: 0 auto;
