@@ -320,12 +320,14 @@ export default {
         this.getDefaultHistory()
       } else {
         const payPrice = this.getPayPrice()
-        if (this.isFirstLoad && payPrice.quantity) {
-          this.numText = payPrice.quantity
-          this.changeNum()
-        }
-        if (payPrice.contractSubject) {
-          this.contractSubject = payPrice.contractSubject
+        if (this.isFirstLoad) {
+          if (payPrice.quantity) {
+            this.numText = payPrice.quantity
+            this.changeNum()
+          }
+          if (payPrice.contractSubject) {
+            this.contractSubject = payPrice.contractSubject
+          }
         }
       }
       this.walletRegisterQuery()
@@ -1279,6 +1281,7 @@ export default {
       this.SET_PAY_PRICE_SITE({})
       this.SET_PAY_PRICE_MOBILE({})
       this.clearNumAndPrice()
+      this.contractSubject = ''
     },
     // 销毁手机号查单数据
     clearMobileChecked() {
