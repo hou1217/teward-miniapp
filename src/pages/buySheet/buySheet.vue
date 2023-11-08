@@ -108,7 +108,7 @@ export default {
       scrollTop: 0, // 滚动条位置
       pageTotal: 0, // 总页数
       pageIndex: 1, // 当前页码
-      pageSize: 10, // 每页数据量
+      pageSize: 12, // 每页数据量
       notMore: false, // 没有更多数据
       firstLoad: true, // 页面首次加载（首次加载不展示 - 没有更多数据）
       checkSheetSwitch: true, // 面单选择防抖开关
@@ -123,7 +123,7 @@ export default {
         auto: false,
         textLoading: '加载中 ...', // 上拉加载中的文本
         textNoMore: '', // 没有更多数据的提示文本
-        page: { num: 0, size: 10 }, // 默认值
+        page: { num: 0, size: 12 }, // 默认值
         noMoreSize: 8, // 如果列表已无数据,可设置列表的总数量要大于5条才显示无更多数据;
         // 列表第一页无任何数据时,显示的空布局
         bgColor: '#fff',
@@ -148,7 +148,7 @@ export default {
       sheetCheckedAccount: state => state.buySheet.sheetCheckedAccount // 选中的合作网点
     })
   },
-  async onLoad(options) {
+  onLoad(options) {
     console.log('options0:', options)
     this.options = options
     clearTimeout(this.timeId)
@@ -159,17 +159,17 @@ export default {
       }
       this.objModel = JSON.parse(JSON.stringify(objModel))
     }, 1000)
+  },
+  async onShow() {
     const loginRes = await this.$handleUserLogin(false)
-    if (loginRes) {
-      this.getUserBindList()
+    if (loginRes && this.isFirstLoad) {
+      uni.showLoading()
+      setTimeout(() => {
+        this.mescroll && this.mescroll.scrollTo(0)
+        this.mescroll && this.mescroll.triggerDownScroll()
+      }, 200)
     }
     this.loginStauts = loginRes
-  },
-  onShow() {
-    if (!this.loginStauts && !this.isFirstLoad) {
-      this.$handleUserLogin(false)
-    }
-
     this.isFirstLoad = false
   },
   beforeDestroy() {
@@ -297,13 +297,8 @@ export default {
           if (totalPage <= this.pageIndex) {
             that.notMore = true
           }
-          if (this.dataType === 'user') {
-            that.sheetList = content.concat(list)
-            this.mescroll.endByPage(this.pageSize, totalPage)
-          } else {
-            that.sheetList = content.concat(list)
-            this.mescroll.endByPage(this.pageSize, totalPage)
-          }
+          that.sheetList = content.concat(list)
+          this.mescroll.endByPage(this.pageSize, totalPage)
         }, 200)
       } else {
         // uni.hideLoading()
