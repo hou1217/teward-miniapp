@@ -212,7 +212,7 @@ export default {
       if (res.status && res.result) {
         this.siteManagerMobile = res.result.siteManagerMobile || ''
         this.closeActionSheet()
-        const tips = `已提醒网点配置，您也可以电话联系网点${this.siteManagerMobile}`
+        const tips = `已提醒网点配置，网点联系电话${this.siteManagerMobile}`
         showTip(tips, '', 2000)
       } else {
         showTip(res.message || '网络异常，请稍后重试', '', 2000)
