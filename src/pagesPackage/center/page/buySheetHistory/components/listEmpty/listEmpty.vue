@@ -1,3 +1,8 @@
+<!--
+ * @Descripttion: 
+ * @Author: huahongbo
+ * @Date: 2023-10-24 10:55:25
+-->
 <template>
   <block>
     <view v-if="!netError" class="tab_empty" :style="{ paddingTop: paddingTop + 'rpx' }">
@@ -56,9 +61,10 @@ export default {
 
   .icon-empty {
     display: inline-block;
-    width: 200rpx;
-    height: 200rpx;
-    background: url(https://fscdn.zto.com/fs21/M00/35/6A/CgRRhGFNaWKADJcoAACmLfaOt1w378.png) center center no-repeat;
+    width: 260rpx;
+    height: 260rpx;
+    // background: url(https://fscdn.zto.com/fs21/M00/35/6A/CgRRhGFNaWKADJcoAACmLfaOt1w378.png) center center no-repeat;
+    background: url(https://fscdn.zto.com/fs41/M07/D1/0C/CgRRbWVMj96AQI69AAA9yGte6RY665.png) center center no-repeat;
     background-size: 100% 100%;
   }
 

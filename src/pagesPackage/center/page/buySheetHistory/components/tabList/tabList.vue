@@ -113,7 +113,7 @@ export default {
     },
     stateName: {
       type: String,
-      default: '全部状态'
+      default: '充值状态'
     },
     status: {
       type: Number,
@@ -121,7 +121,7 @@ export default {
     },
     payName: {
       type: String,
-      default: '全部'
+      default: '结算方式'
     },
     payType: {
       type: Object,
