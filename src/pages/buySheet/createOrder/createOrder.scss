@@ -258,6 +258,9 @@ body {
           background: #e5e5e5;
         }
       }
+      &.line {
+        border-top: 1rpx solid #f8f8f8;
+      }
     }
     .paytype-more {
       border-top: 1rpx solid #ededed;

@@ -109,7 +109,7 @@
           <view v-if="platfrom === 'alipay'" class="paytype-hint">推荐</view>
           <view class="paytype-icon select" :class="{ radio: payTyper === 1 }" @click="onChangePayType(1)"></view>
         </view>
-        <view v-if="platfrom === 'weixin' && showWallet" class="paytype-box">
+        <view v-if="platfrom === 'weixin' && showWallet" class="paytype-box line">
           <view class="paytype-icon wallet"></view>
           <view class="paytype-name">钱包支付（余额：{{ walletObj.totalMoney }}）</view>
           <view v-if="reduceMoney" class="paytype-name nomoney">余额不足</view>
