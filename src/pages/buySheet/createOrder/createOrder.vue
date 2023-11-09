@@ -748,9 +748,15 @@ export default {
         })
         return
       }
-      uni.navigateTo({
-        url: this.$urls.CHARGERECORDS
+
+      uni.navigateBack({
+        delta: 1
       })
+      setTimeout(() => {
+        uni.navigateTo({
+          url: this.$urls.CHARGERECORDS
+        })
+      }, 800)
     },
     // 登录判断
     async needLogin() {
