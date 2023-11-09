@@ -87,7 +87,7 @@
         </view>
       </view>
       <view v-else class="tab_list">
-        <list-empty emptyText="暂无充值记录"></list-empty>
+        <list-empty emptyText="您充值的记录会显示在这里哦~"></list-empty>
       </view>
     </mescroll-uni>
     <view
@@ -190,9 +190,9 @@ export default {
       selectH: 0,
       btnText: '近7天',
       dateType: 'last_week',
-      stateName: '全部状态', // 状态
+      stateName: '充值状态', // 状态
       status: null, // 状态
-      payName: '全部', // 支付方式
+      payName: '结算方式', // 支付方式
       payType: null, // 支付方式
       range: [
         dayjs(new Date())
