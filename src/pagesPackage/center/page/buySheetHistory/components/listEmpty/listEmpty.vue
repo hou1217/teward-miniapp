@@ -56,9 +56,8 @@ export default {
   align-items: center;
   justify-content: center;
   font-size: 28rpx;
-  color: #999;
   line-height: 28rpx;
-
+  color: #1f2835;
   .icon-empty {
     display: inline-block;
     width: 260rpx;
