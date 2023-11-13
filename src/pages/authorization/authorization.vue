@@ -189,13 +189,15 @@ export default {
                   }
                 })
                 const lastPage = getCurrentPages()[getCurrentPages().length - 2]
-                lastPage.onLoad(
-                  this.options.from === 'scan' || this.options.from === 'ztoopen'
-                    ? {
-                        scene: this.options.scene
-                      }
-                    : {}
-                )
+                if (lastPage) {
+                  lastPage.onLoad(
+                    this.options.from === 'scan' || this.options.from === 'ztoopen'
+                      ? {
+                          scene: this.options.scene
+                        }
+                      : {}
+                  )
+                }
               })
             } else {
               uni.showToast({
@@ -278,13 +280,15 @@ export default {
         }
       })
       const lastPage = getCurrentPages()[getCurrentPages().length - 2]
-      lastPage.onLoad(
-        this.options.from === 'scan' || this.options.from === 'ztoopen'
-          ? {
-              scene: this.options.scene
-            }
-          : {}
-      )
+      if (lastPage) {
+        lastPage.onLoad(
+          this.options.from === 'scan' || this.options.from === 'ztoopen'
+            ? {
+                scene: this.options.scene
+              }
+            : {}
+        )
+      }
     },
 
     bindPhonePage() {

@@ -428,6 +428,7 @@ export default {
     },
     // 自定义-确定
     refreshFilterTime(val) {
+      if (!val) return
       const obj = this.typeFilter(val.type, val.e, val.selectH)
       // console.log('----obj:', obj)
       this.$nextTick(() => {

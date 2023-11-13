@@ -124,7 +124,7 @@ export default {
               }&alipayAuthCode=${authCode}&${h5Count()}`
       } else {
         url = `${this.alipayUrl}?secret=${options.secret}&id=${options.id}&type=${
-          options.type
+          options?.type
         }&alipayAuthCode=${authCode}&${h5Count()}`
       }
       that.scene = url
