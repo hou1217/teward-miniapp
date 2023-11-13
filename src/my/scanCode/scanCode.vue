@@ -48,7 +48,8 @@ export default {
       q = app.globalData.qrCode
       app.globalData.zcatTrack('面单充值分享二维码-扫码', '支付宝扫码进来总次数')
     }
-    const queryTest = my.getLaunchOptionsSync()?.query
+
+    const queryTest = my.getEnterOptionsSync()?.query
     if (queryTest?.siteCode && queryTest?.sheetCode) {
       app.globalData.zcatTrack('短链唤起支付宝小程序充值', '浏览')
       q = `https://yundadan-im-extend.zto.com/toMiniApp?siteCode=${queryTest.siteCode}&siteName=null&sheetCode=${queryTest.sheetCode}`
@@ -81,7 +82,7 @@ export default {
   methods: {
     ...mapMutations(['SET_SITE_CHECKED_ACCOUNT', 'SET_SHEET_CHECKED_ACCOUNT', 'SET_PAY_PRICE_SITE']),
     async init() {
-      const loginRes = await this.$handleUserLogin()
+      const loginRes = await this.$handleUserLogin(false)
       if (loginRes) {
         if (this.sheetCode) {
           // 有面单账号需要校验面单账号，没有直接跳转过去充值
@@ -95,6 +96,22 @@ export default {
             url: `/pages/buySheet/buySheet?from=scanCode&customer=2&rechargeScene=${this.rechargeScene}`
           })
         }
+      } else {
+        uni.showModal({
+          title: '温馨提示',
+          content: '登录后才可进行更多操作，请登录',
+          cancelText: '暂不登录',
+          confirmText: '立即登录',
+          cancelColor: '#333333',
+          confirmColor: '#0659EE',
+          success(res) {
+            if (res.confirm) {
+              uni.navigateTo({
+                url: '/pages/authorization/authorization'
+              })
+            }
+          }
+        })
       }
     },
     // 查询面单信息并存储下来

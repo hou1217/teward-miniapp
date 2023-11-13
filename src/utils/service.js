@@ -97,7 +97,7 @@ export const pddUrlDecrypt = {
   dev: 'https://kdgjpdd.zt-express.com',
   mock: 'https://kdgjpdd.zt-express.com',
   pre: 'https://kdgjpdd.zt-express.com'
-}[ENV] 
+}[ENV]
 export const alipaySecretUrl = {
   pro: 'https://honest.zt-express.com/zfbUser',
   test: 'https://contract-approval-h5.test.ztosys.com/zfbUser',
