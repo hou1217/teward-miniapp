@@ -171,21 +171,20 @@ export const pcHost = {
   pre: 'https://yundadan.zto.com'
 }[ENV]
 const tokenUpdateing = false
-const needRefreshRequestArray = []
+const needRefreshRequestArray = {}
 function invokeAsync(url, params) {
   return new Promise((resolve, reject) => {
     request(url, params).then(res => {
       resolve(res.data)
     }).catch(err => {
-
       const isRefrehToken = url.endsWith('/refreshTokenNew') // 是刷新token
       const isReRquest = (params.header || {})['origin-request-unique-identification'] // 是重新请求
       if((err.statusCode === 401 || err.status === 401) && !isRefrehToken && !isReRquest) {
-        if(tokenUpdateing){ // token 正在刷新，存到请求数组中
-          needRefreshRequestArray.push({url, params})
+        if(tokenUpdateing){ // token 正在刷新，存到请求队列中
+          const key = getUUID()
+          needRefreshRequestArray[key] = { resolve, reject, url, params }
         } else {
-          tokenUpdateing = true
-          needRefreshRequestArray = []
+            tokenUpdateing = true
             refreshToken().then(res2 => {
               if (!res2.status || !res2.success) {
                 // 刷新token未成功, 需要抛异常出去, 弹出重新登录弹框
@@ -198,17 +197,17 @@ function invokeAsync(url, params) {
                   xToken: result.token
                 }
                 
-                if(needRefreshRequestArray?.length>0){ // 请求中有待重新请求的，遍历请求且清除请求队列
-                  needRefreshRequestArray.forEach((item,index) =>{
-                    const params = {...item.params}
-                    if (!params.header) params.header = {}
-                    params.header['origin-request-unique-identification'] = getUUID()
-                    params.header['X-Token'] = result.token
-                    repeatRequest(item.url, params)
+                // 请求中有待重新请求的，遍历请求且清除请求队列
+                setTimeout(()=>{
+                  Object.keys(needRefreshRequestArray).forEach(key =>{
+                    const item = needRefreshRequestArray[key] || {}
+                    const { url, params, resolve, reject } = item
+                    invokeAsync(url, params).then(resolve).catch(reject)
                   })
-                }
-                needRefreshRequestArray = []
+                  needRefreshRequestArray = {}
+                },1000)
 
+                tokenUpdateing = false
                 if (!params.header) item.params.header = {}
                 params.header['origin-request-unique-identification'] = getUUID()
                 params.header['X-Token'] = result.token
