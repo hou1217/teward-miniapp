@@ -28,7 +28,7 @@
             src="/static/pages/images/arrow-b.png"
             class="arrow"
             :style="spread ? 'transform:rotate(180deg);' : ''"
-            @tap="spread"
+            @tap="spreadS"
           />
         </view>
         <!-- 当前选中的收件人姓名 -->
@@ -748,7 +748,7 @@ export default {
         spread: !this.spread
       })
     },
-
+    spreadS() {},
     /**
      * 点击同步地址簿
      */

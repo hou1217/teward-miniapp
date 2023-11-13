@@ -444,7 +444,7 @@ export default {
           taobaoAppreciationName: '',
           taoBaoAppreciationParmInfos: []
         }
-        if (eface.type === 'cainiao') {
+        if (eface?.type === 'cainiao') {
           // const increment = this.efaceList[this.selectEface].segmentInfo.serviceInfos.filter(item => {
           // 	return item.isSelected;
           // });
@@ -525,9 +525,9 @@ export default {
           privacyList: JSON.stringify(privacyList),
           appreciationParmInfos: JSON.stringify(appreciationList),
           tbSheetInfo: JSON.stringify(tbSheetInfo),
-          staffCode: eface.type === 'xie' ? eface.staffCode : '',
-          offLineSheetId: eface.type === 'pu' ? eface.companyId : eface.type === 'cainiao' ? eface.id : '',
-          eOrderType: eface.type === 'pu' ? 1 : eface.type === 'cainiao' ? 2 : eface.type === 'xie' ? 4 : '',
+          staffCode: eface?.type === 'xie' ? eface.staffCode : '',
+          offLineSheetId: eface?.type === 'pu' ? eface.companyId : eface?.type === 'cainiao' ? eface.id : '',
+          eOrderType: eface?.type === 'pu' ? 1 : eface?.type === 'cainiao' ? 2 : eface?.type === 'xie' ? 4 : '',
           deviceId:
             app.globalData.store.getters.userLastPrinter.flag == 0
               ? null
@@ -542,7 +542,7 @@ export default {
             app.globalData.store.getters.userLastPrinter.name ||
             app.globalData.store.getters.userLastPrinter.deviceLabel ||
             null,
-          shareId: eface.shareFlag ? (eface.type === 'pu' ? eface.electronicId : eface.id) : null,
+          shareId: eface.shareFlag ? (eface?.type === 'pu' ? eface.electronicId : eface.id) : null,
           version: '4',
           shareSheetType: eface.shareFrom || '',
           takeSiteName: eface.siteName || '',

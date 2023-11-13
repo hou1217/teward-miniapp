@@ -492,7 +492,7 @@ export default {
         personalRealName({
           request: JSON.stringify({
             name: item.name,
-            typeOfId: this.papers[item.papersIndex].type,
+            typeOfId: this.papers[item.papersIndex]?.type,
             numberOfId: item.numberOfId,
             mobileNumber: item.mobileNumber,
             phone: '',
@@ -556,7 +556,7 @@ export default {
       updateCustomerUserInfo({
         request: JSON.stringify({
           realName: item.name,
-          certificateType: this.papers[item.papersIndex].type,
+          certificateType: this.papers[item.papersIndex]?.type,
           certificateId: item.isRealName ? null : item.numberOfId,
           prov: item.province,
           city: item.city,
