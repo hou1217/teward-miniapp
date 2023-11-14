@@ -145,10 +145,10 @@
         </view>
       </view>
     </van-popup>
-    <view v-if="true">
+    <!-- <view v-if="true">
       <input v-model="shareCode" style="width: 100%;border:1px solid #cccccc" type="text" />
       <button @click="goKefu">客户编码</button>
-    </view>
+    </view> -->
     <view v-if="isTestTag" class="tagValue">
       <input
         v-model="tagValue"
