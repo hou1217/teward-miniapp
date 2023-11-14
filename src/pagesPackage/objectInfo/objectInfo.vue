@@ -391,32 +391,36 @@ export default {
         return
       }
       const lastPage = getCurrentPages()[getCurrentPages().length - 2]
-      if (this.from === 'editExpress') {
-        const address = {
-          weight: weight * 1000,
-          daishouMoney: this.daishouMoney,
-          baojiaMoney: this.baojiaMoney,
-          daofuMoney: this.daofuMoney,
-          goodsType: goodsType === this.goodsTypeList.length - 1 ? otherGoodsType : this.goodsTypeList[goodsType].value,
-          packageCount
-        }
-        lastPage.$vm.chooseGoodsInfo(address)
-      } else if (this.from === 'newOrder') {
-        const address = {
-          index: this.index,
-          detail: {
+      if (lastPage) {
+        if (this.from === 'editExpress') {
+          const address = {
+            weight: weight * 1000,
             daishouMoney: this.daishouMoney,
             baojiaMoney: this.baojiaMoney,
             daofuMoney: this.daofuMoney,
-            packageCount,
-            weight,
-            cod,
             goodsType:
-              goodsType === this.goodsTypeList.length - 1 ? otherGoodsType : this.goodsTypeList[goodsType].value
+              goodsType === this.goodsTypeList.length - 1 ? otherGoodsType : this.goodsTypeList[goodsType].value,
+            packageCount
           }
+          lastPage.$vm.chooseGoodsInfo(address)
+        } else if (this.from === 'newOrder') {
+          const address = {
+            index: this.index,
+            detail: {
+              daishouMoney: this.daishouMoney,
+              baojiaMoney: this.baojiaMoney,
+              daofuMoney: this.daofuMoney,
+              packageCount,
+              weight,
+              cod,
+              goodsType:
+                goodsType === this.goodsTypeList.length - 1 ? otherGoodsType : this.goodsTypeList[goodsType].value
+            }
+          }
+          lastPage.$vm.chooseGoodsInfo(address)
         }
-        lastPage.$vm.chooseGoodsInfo(address)
       }
+
       setTimeout(() => {
         uni.navigateBack({
           delta: 1

@@ -3,7 +3,7 @@
     <view v-if="yayunAlertText">
       <yayun-alert></yayun-alert>
     </view>
-<!--    <view class="tips" v-else>淘宝与其他订单不能同时展示，请筛选淘宝店铺</view>-->
+    <!--    <view class="tips" v-else>淘宝与其他订单不能同时展示，请筛选淘宝店铺</view>-->
     <view class="noLoginBox" v-if="isLogin">
       <image src="https://fscdn.zto.com/fs41/M05/80/F9/CgRReWTr_jKAJHb6AAAQuqV2jTM034.png" class="loginBckIco"></image>
       <view class="loginText">请登录后查看订单详情</view>
@@ -1181,7 +1181,6 @@ export default {
     }
     this.state = app.globalData.store.getters
     this.showYayun()
-
   },
   methods: {
     showYayun(value) {
@@ -1486,7 +1485,7 @@ export default {
         taobaoAppreciationName: '',
         taoBaoAppreciationParmInfos: []
       }
-      if (eface.type === 'cainiao') {
+      if (eface && eface.type === 'cainiao') {
         // const increment = this.efaceList[this.selectEface].segmentInfo.serviceInfos.filter(item => {
         // 	return item.isSelected;
         // });
@@ -1550,10 +1549,10 @@ export default {
         expressNo: eface.expressCode || eface.expressNo || 'ZTO',
         appreciationParmInfos: JSON.stringify(appreciationList),
         tbSheetInfo: JSON.stringify(tbSheetInfo),
-        staffCode: eface.type === 'xie' ? eface.staffCode || eface.shareSheetAccount : '',
-        offLineSheetId: eface.type === 'pu' ? eface.companyId : eface.type === 'cainiao' ? eface.id : '',
-        eOrderType: eface.type === 'pu' ? 1 : eface.type === 'cainiao' ? 2 : eface.type === 'xie' ? 4 : '',
-        shareId: eface.shareFlag ? (eface.type === 'pu' ? eface.electronicId : eface.id) : null,
+        staffCode: eface?.type === 'xie' ? eface.staffCode || eface.shareSheetAccount : '',
+        offLineSheetId: eface?.type === 'pu' ? eface.companyId : eface?.type === 'cainiao' ? eface.id : '',
+        eOrderType: eface?.type === 'pu' ? 1 : eface?.type === 'cainiao' ? 2 : eface?.type === 'xie' ? 4 : '',
+        shareId: eface.shareFlag ? (eface?.type === 'pu' ? eface.electronicId : eface.id) : null,
         version: '4',
         shareSheetType: eface.shareFrom || '',
         takeSiteName: eface.siteName || '',
