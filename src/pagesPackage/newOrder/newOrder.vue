@@ -285,7 +285,10 @@
                   <uni-icons type="right" color="#999999" size="15"></uni-icons>
                 </view>
               </view>
-              <view v-if="efaceList[selectEface].type !== 'cainiao'" class="private-info">
+              <view
+                v-if="efaceList && efaceList[selectEface] && efaceList[selectEface].type !== 'cainiao'"
+                class="private-info"
+              >
                 <view class="private-info-title">隐私服务<view class="trangle"></view></view>
                 <view v-for="(item, index) in privateList" :key="index" class="private-info-column">
                   <view class="private-info-column-left">{{ item.label }}</view>
@@ -1753,30 +1756,23 @@ export default {
       this.setData({
         receive: []
       })
-      const index = e.index
-      // const packageCount = `receive[${index}].packageCount`
-      // const goodsType = `receive[${index}].goodsType`
-      // const weight = `receive[${index}].weight`
-      // const cod = `receive[${index}].cod`
-      rec[index].cod = e.detail.cod
-      rec[index].weight = e.detail.weight
-      rec[index].goodsType = e.detail.goodsType
-      rec[index].packageCount = e.detail.packageCount
-      rec[index].daishouMoney = e.detail.daishouMoney
-      rec[index].baojiaMoney = e.detail.baojiaMoney
-      rec[index].daofuMoney = e.detail.daofuMoney
-      this.$nextTick(() => {
-        this.setData({
-          receive: rec
+      let index = e.index || 0
+      index = Number(index)
+      if (rec && Array.isArray(rec) && Number(rec.length) > index) {
+        rec[index].cod = e.detail.cod
+        rec[index].weight = e.detail.weight
+        rec[index].goodsType = e.detail.goodsType
+        rec[index].packageCount = e.detail.packageCount
+        rec[index].daishouMoney = e.detail.daishouMoney
+        rec[index].baojiaMoney = e.detail.baojiaMoney
+        rec[index].daofuMoney = e.detail.daofuMoney
+        this.$nextTick(() => {
+          this.setData({
+            receive: rec
+          })
         })
-      })
-      // this.$forceUpdate()
-      // this.$set(this.receive[index], 'cod', e.detail.cod)
-      // this.$set(this.receive[index], 'weight', e.detail.weight)
-      // this.$set(this.receive[index], 'goodsType', e.detail.goodsType)
-      // this.$set(this.receive[index], 'packageCount', e.detail.packageCount)
-      // this.$refs.receiveRef[index].refreshData(this.receive[index])
-      console.log(this.receive)
+      }
+      // console.log(this.receive)
     },
 
     /**
@@ -1824,7 +1820,7 @@ export default {
         taobaoAppreciationName: '',
         taoBaoAppreciationParmInfos: []
       }
-      if (eface.type === 'cainiao') {
+      if (eface?.type === 'cainiao') {
         // const increment = this.efaceList[this.selectEface].segmentInfo.serviceInfos.filter(item => {
         // 	return item.isSelected;
         // });
@@ -1920,9 +1916,9 @@ export default {
         privacyList: JSON.stringify(privacyList),
         appreciationParmInfos: JSON.stringify(appreciationList),
         tbSheetInfo: JSON.stringify(tbSheetInfo),
-        staffCode: eface.type === 'xie' ? eface.staffCode : '',
-        offLineSheetId: eface.type === 'pu' ? eface.companyId : eface.type === 'cainiao' ? eface.id : '',
-        eOrderType: eface.type === 'pu' ? 1 : eface.type === 'cainiao' ? 2 : eface.type === 'xie' ? 4 : '',
+        staffCode: eface?.type === 'xie' ? eface.staffCode : '',
+        offLineSheetId: eface?.type === 'pu' ? eface.companyId : eface?.type === 'cainiao' ? eface.id : '',
+        eOrderType: eface?.type === 'pu' ? 1 : eface?.type === 'cainiao' ? 2 : eface?.type === 'xie' ? 4 : '',
         deviceId:
           app.globalData.store.getters.userLastPrinter.flag == 0
             ? null
@@ -1937,7 +1933,7 @@ export default {
           app.globalData.store.getters.userLastPrinter.name ||
           app.globalData.store.getters.userLastPrinter.deviceLabel ||
           null,
-        shareId: eface.shareFlag ? (eface.type === 'pu' ? eface.electronicId : eface.id) : null,
+        shareId: eface.shareFlag ? (eface?.type === 'pu' ? eface.electronicId : eface.id) : null,
         version: '4',
         shareSheetType: eface.shareFrom || '',
         takeSiteName: eface.siteName || '',

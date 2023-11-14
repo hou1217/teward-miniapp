@@ -66,14 +66,14 @@
       "path": "pages/printing/printing",
       "style": {
         "navigationBarTitleText": "待打印",
-        "navigationBarBackgroundColor": "#0659EE"
+        "navigationBarBackgroundColor": "#006aff"
       }
     },
     {
       "path": "pages/printed/printed",
       "style": {
         "navigationBarTitleText": "已打印",
-        "navigationBarBackgroundColor": "#0659EE"
+        "navigationBarBackgroundColor": "#006aff"
       }
     },
     {

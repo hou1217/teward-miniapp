@@ -71,7 +71,8 @@ export default {
       const prevPage = pages[pages.length - 2]
       prevPage.$vm.upLoadImage(this.imageKey, this.phoneSrc)
       uni.navigateBack()
-    }
+    },
+    error() {}
   }
 }
 </script>

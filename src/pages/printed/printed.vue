@@ -1,14 +1,13 @@
 <template>
   <view>
-    <searchTime
-      id="searchTime"
-      ref="searchTime"
-      :searchJump="false"
-      :search="true"
-      :time="true"
+    <search-time-filter
+      id="searchTimeFilter"
+      ref="searchTimeFilter"
+      v-model="filterObj"
       @timeRange="timeRangeEvent"
-      @searchValue="searchEvent"
-    ></searchTime>
+      @handleSearch="searchEvent"
+      @input="changeSearch"
+    ></search-time-filter>
     <print
       id="printing"
       ref="printing"
@@ -41,16 +40,19 @@
 </template>
 
 <script>
-import searchTime from '@/components/searchTime/searchTime'
+import dayjs from 'dayjs'
+import searchTimeFilter from '@/components/searchTimeFilter/searchTimeFilter'
 import empty from '@/components/empty/empty'
 import print from '../components/print/print'
 import moreOperations from '@/components/moreOperations/moreOperations'
 import PrivacyPop from '@/components/privacyPop/privacyPopup.vue'
+
+const today = new Date()
 const app = getApp()
 export default {
   components: {
     PrivacyPop,
-    searchTime,
+    searchTimeFilter,
     empty,
     print,
     moreOperations
@@ -69,19 +71,31 @@ export default {
       beforeDate: '',
       afterDate: '',
       shopName: '',
-      shopId: ''
+      shopId: '',
+      filterObj: {
+        isFocus: false,
+        search: '',
+        activeIndex: 1,
+        selectH: 0,
+        btnText: '近31天',
+        dateType: 'last_month',
+        range: [
+          dayjs(today)
+            .add(-30, 'day')
+            .format('YYYY-MM-DD'),
+          dayjs(today).format('YYYY-MM-DD')
+        ]
+      }
     }
   },
   onReady() {
     // 获得组件
     this.moreOperations = this.$refs.moreOperations
     this.printing = this.$refs.printing
-    this.searchTime = this.$refs.searchTime
-    const searchTime = uni.getStorageSync('searchTime')
-
-    if (searchTime) {
-      this.searchTime.searchBlock(searchTime.curr)
-    }
+    this.searchTime = this.$refs.searchTimeFilter
+    this.searchTime.timeChuan({
+      date: this.filterObj.range
+    })
 
     this.setData({
       isLogin: !app.globalData.store.getters.mobile
@@ -171,29 +185,16 @@ export default {
       path: shareObj.path
     }
   },
-  // /**
-  //  * 用户点击右上角分享
-  //  */
-  // onShareAppMessage: function (ops) {
-  //     let url = '';
-
-  //     if (ops.from === 'button') {
-  //         let billCode = ops.target.dataset.text; // 来自页面内转发按钮
-
-  //         console.log('ops.target', ops.target);
-  //         url = '/pages/index/index?billCode=' + billCode;
-  //     }
-
-  //     return {
-  //         title: '您好，您有一个新快递～',
-  //         path: url,
-  //         imageUrl: 'https://fscdn.zto.com/fs21/M01/C1/31/CgRRhWORtkGAI_4EAACZH5e-SiY080.png',
-  //         success: function (res) {
-  //             console.log('res', res);
-  //         }
-  //     };
-  // },
   methods: {
+    changeSearch(e) {
+      this.filterObj = {
+        ...this.filterObj,
+        ...e
+      }
+      this.$nextTick(() => {
+        this.filterObj = JSON.parse(JSON.stringify(this.filterObj))
+      })
+    },
     // 刷新列表
     refreshList() {
       this.printing = this.$refs.printing
@@ -254,11 +255,12 @@ export default {
 
     // 搜索框查询
     searchEvent(e) {
-      if (e.detail != undefined) {
-        this.printing.setData({
-          value: e.detail
-        })
+      if (!app.globalData.store.getters.mobile) {
+        return
       }
+      this.printing.setData({
+        value: this.filterObj.search
+      })
 
       this.printing.dataInitialization()
       this.printing.selectNoPrintOrderList()
@@ -282,12 +284,4 @@ export default {
   }
 }
 </script>
-<style>
-#searchTime {
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  z-index: 2;
-}
-</style>
+<style></style>

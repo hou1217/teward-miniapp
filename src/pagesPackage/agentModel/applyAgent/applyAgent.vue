@@ -491,7 +491,7 @@ export default {
           id: pageData.relationId,
           agentName: pageData.name,
           mobile: pageData.phone,
-          idType: this.papers[pageData.papersIndex].type,
+          idType: this.papers[pageData.papersIndex]?.type,
           idNumber: pageData.paperNumber,
           contactProvince: pageData.province,
           contactCity: pageData.city,

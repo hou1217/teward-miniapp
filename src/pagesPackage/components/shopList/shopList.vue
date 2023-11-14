@@ -1,17 +1,20 @@
 <template>
   <view class="shop">
     <view class="shop-title">商品信息</view>
-    <view class="shop-list"
-          v-if="list&&list.length>0">
-      <view class="item"
-            v-for="(item, index) in list"
-            :key="index">
+    <view v-if="list && list.length > 0" class="shop-list">
+      <view v-for="(item, index) in list" :key="index" class="item">
         <view class="img-box">
-          <image mode="aspectFit"
-                 class="img"
-                 :src="item.productImage === 'null' || !item.productImage ? 'https://fscdn.zto.com/fs21/M02/86/68/CgRRhGORuIaAbUJ3AAAj7Stq35g286.png' : item.productImage"
-                 :data-src="item.productImage"
-                 @tap="showShopImage"></image>
+          <image
+            mode="aspectFit"
+            class="img"
+            :src="
+              item.productImage === 'null' || !item.productImage
+                ? 'https://fscdn.zto.com/fs21/M02/86/68/CgRRhGORuIaAbUJ3AAAj7Stq35g286.png'
+                : item.productImage
+            "
+            :data-src="item.productImage"
+            @tap="showShopImage"
+          ></image>
         </view>
 
         <view class="info">
@@ -23,17 +26,14 @@
         </view>
       </view>
     </view>
-    <view class="shop-list"
-          v-else>
-      <image class="empty-img"
-             src="https://fscdn.zto.com/fs8/M03/20/0D/CgRRcWN65nqAXnJ5AABufN9XOnw068.png"></image>
+    <view v-else class="shop-list">
+      <image class="empty-img" src="https://fscdn.zto.com/fs8/M03/20/0D/CgRRcWN65nqAXnJ5AABufN9XOnw068.png"></image>
       <text class="empty-tips">暂无商品</text>
     </view>
   </view>
 </template>
 
 <script>
-
 export default {
   name: 'excusive',
   props: {
@@ -47,17 +47,24 @@ export default {
     }
   },
   data() {
-    return {
-
-    }
+    return {}
   },
-  computed: {
-  },
+  computed: {},
 
   created() {
     // 曝光大数据统计
   },
   methods: {
+    showShopImage(e) {
+      const current = e.currentTarget.dataset.src
+      if (current) {
+        uni.previewImage({
+          current,
+          // 当前显示图片的http链接
+          urls: [current] // 需要预览的图片http链接列表
+        })
+      }
+    },
     goJump(e) {
       this.$emit('goJump', e)
     },
