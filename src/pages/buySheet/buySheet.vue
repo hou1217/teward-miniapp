@@ -301,7 +301,7 @@ export default {
           this.mescroll.endByPage(this.pageSize, totalPage)
         }, 200)
       } else {
-        // uni.hideLoading()
+        uni.hideLoading()
         that.firstLoad = false
         this.mescroll.endByPage(0, 0)
         if (res.statusCode === 116) {
