@@ -151,14 +151,14 @@ export default {
   onLoad(options) {
     console.log('options0:', options)
     this.options = options
-    clearTimeout(this.timeId)
-    this.timeId = setTimeout(() => {
-      const objModel = {
-        ...this.objModel,
-        isFocus: true
-      }
-      this.objModel = JSON.parse(JSON.stringify(objModel))
-    }, 1000)
+    // clearTimeout(this.timeId)
+    // this.timeId = setTimeout(() => {
+    //   const objModel = {
+    //     ...this.objModel,
+    //     isFocus: true
+    //   }
+    //   this.objModel = JSON.parse(JSON.stringify(objModel))
+    // }, 1000)
   },
   async onShow() {
     const loginRes = await this.$handleUserLogin(false)
