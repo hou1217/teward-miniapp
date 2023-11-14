@@ -1210,14 +1210,20 @@ export default {
       // 跳转场景钱包端签约页面
       SceneWallet.goToSign({
         bizScene: 'INNER_SCENE_WALLET',
-        bindToken: walletRes.result.walletBindToken
+        bindToken: walletRes.result.walletBindToken,
+        returnUrl: walletRes.result.withHoldSignUrl
       })
     },
     // 跳转代扣签约页面
     toPaySignCenter(walletRes) {
       console.log('----toPaySignCenter:', walletRes)
+      const signUrl = SceneWallet.getSignUrl({
+        bizScene: 'INNER_SCENE_WALLET',
+        bindToken: walletRes.result.walletBindToken,
+        returnUrl: walletRes.result.withHoldSignUrl
+      })
       my.paySignCenter({
-        signStr: walletRes.result.withHoldSignUrl,
+        signStr: signUrl,
         success: result => {
           switch (result.resultStatus) {
             case '7000':
