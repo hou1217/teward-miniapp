@@ -367,20 +367,18 @@ export default {
       }
     },
     getCurrentData() {
-      const pages = getCurrentPages()
-      const currPage = pages[pages.length - 1]
-      // if (currPage.data.receiveInfo) {
-      //   this.receiveInfo = currPage.data.receiveInfo
-      // }
-      if (currPage.data.regionText) {
-        this.regionText = currPage.data.regionText
-      }
-      if (currPage.data.intellAddress) {
-        this.intellAddress = currPage.data.intellAddress
-      }
-      if (currPage.data.address && currPage.data.address.name) {
-        this.address = { ...currPage.data.address }
-        this.SAddress = JSON.parse(JSON.stringify(this.address))
+      const currPage = getCurrentPages()[getCurrentPages().length - 1]
+      if (currPage && currPage.data) {
+        if (currPage.data.regionText) {
+          this.regionText = currPage.data.regionText
+        }
+        if (currPage.data.intellAddress) {
+          this.intellAddress = currPage.data.intellAddress
+        }
+        if (currPage.data.address && currPage.data.address.name) {
+          this.address = { ...currPage.data.address }
+          this.SAddress = JSON.parse(JSON.stringify(this.address))
+        }
       }
     },
     // fix: 支付宝小程序启用小程序基础库2.0编译时，textarea不触发blur事件
@@ -406,7 +404,8 @@ export default {
     // 智能解析
     intellAnalysis() {
       const reg = /[\;\；]/g
-      const before = this.intellAddress.split(reg)
+      let before = this.intellAddress.split(reg)
+      before = before && Array.isArray(before) ? before : []
       for (let i = 0; i < before.length; i++) {
         if (isBlank(before[i])) {
           before.splice(i--, 1)
@@ -909,43 +908,45 @@ export default {
     }, // 寄件码地址处理
     sendCodeAddress(addressType) {
       const lastPage = getCurrentPages()[getCurrentPages().length - 2]
-      console.log(this.address)
-      const { province, city, district, address, name, phone } = { ...this.address }
+      // console.log(this.address)
+      if (lastPage) {
+        const { province, city, district, address, name, phone } = { ...this.address }
+        if (addressType === 1 || addressType === 2) {
+          lastPage.setData({
+            hasSendAddress: true,
+            sendAddress: {
+              sendProv: province,
+              sendCity: city,
+              sendCountry: district,
+              sendAddress: address,
+              sendName: name,
+              sendMobile: phone
+            }
+          })
+        }
 
-      if (addressType === 1 || addressType === 2) {
-        lastPage.setData({
-          hasSendAddress: true,
-          sendAddress: {
-            sendProv: province,
-            sendCity: city,
-            sendCountry: district,
-            sendAddress: address,
-            sendName: name,
-            sendMobile: phone
-          }
-        })
-      }
-
-      if (addressType === 3 || addressType === 4) {
-        lastPage.setData({
-          hasReceiveAddress: true,
-          receiveAddress: {
-            receiveProv: province,
-            receiveCity: city,
-            receiveCountry: district,
-            receiveAddress: address,
-            receiveName: name,
-            receiveMobile: phone
-          }
-        })
-      } // 寄件地址多选编辑
-      if (addressType === 5) {
-        const receive = lastPage.data.receive
-        const { index, ...adressRest } = this.address
-        receive[index] = adressRest
-        lastPage.setData({
-          receive
-        })
+        if (addressType === 3 || addressType === 4) {
+          lastPage.setData({
+            hasReceiveAddress: true,
+            receiveAddress: {
+              receiveProv: province,
+              receiveCity: city,
+              receiveCountry: district,
+              receiveAddress: address,
+              receiveName: name,
+              receiveMobile: phone
+            }
+          })
+        } // 寄件地址多选编辑
+        if (addressType === 5) {
+          const receive =
+            lastPage.data && lastPage.data.receive && Array.isArray(lastPage.data) ? lastPage.data.receive : []
+          const { index, ...adressRest } = this.address
+          receive[index] = adressRest
+          lastPage.setData({
+            receive
+          })
+        }
       }
 
       uni.navigateBack({
@@ -1032,22 +1033,25 @@ export default {
           return
         }
       }
-
-      let receive = lastPage.data.receive
-      if (receive.length === 1) {
-        const remark = receive[0].remark
-        receive = this.validateNull(receive)
-        if (receive.length === 0 && remark) {
-          address.remark = remark
+      if (lastPage) {
+        let receive =
+          lastPage.data && lastPage.data.receive && Array.isArray(lastPage.data.receive) ? lastPage.data.receive : []
+        if (receive && Array.isArray(receive) && receive.length === 1) {
+          const remark = receive[0].remark
+          receive = this.validateNull(receive)
+          if (receive.length === 0 && remark) {
+            address.remark = remark
+          }
+        } else {
+          receive = this.validateNull(receive)
         }
-      } else {
-        receive = this.validateNull(receive)
+        receive.push(address)
+        lastPage.setData({
+          receive
+        })
+        uni.setStorageSync('newOrderRecieve', receive)
       }
-      receive.push(address)
-      lastPage.setData({
-        receive
-      })
-      uni.setStorageSync('newOrderRecieve', receive)
+
       uni.navigateBack({
         delta: 1
       })
@@ -1103,10 +1107,13 @@ export default {
     // 智能填写编辑
     mode8() {
       const lastPage = getCurrentPages()[getCurrentPages().length - 2]
-      lastPage.setData({
-        [`before[${this.index}]`]: this.intellAddress,
-        [`after[${this.index}]`]: this.address
-      })
+      if (lastPage) {
+        lastPage.setData({
+          [`before[${this.index}]`]: this.intellAddress,
+          [`after[${this.index}]`]: this.address
+        })
+      }
+
       uni.navigateBack({
         delta: 1
       })
@@ -1115,27 +1122,29 @@ export default {
     async mode9() {
       const lastPage = getCurrentPages()[getCurrentPages().length - 2]
 
-      if (this.address.id) {
-        delete this.address.id
-      }
-
-      if (this.saveAddress) {
-        const res = await this.saveSendAddress(true)
-
-        if (!res) {
-          return
+      if (lastPage) {
+        if (this.address.id) {
+          delete this.address.id
         }
-      }
 
-      lastPage.setData({
-        'address.sendAddress': this.address.address,
-        'address.sendCity': this.address.city,
-        'address.sendCounty': this.address.district,
-        'address.sendMan': this.address.name,
-        'address.sendMobile': this.address.phone,
-        'address.sendProvince': this.address.province
-      })
-      uni.setStorageSync('firstNewAddress', 'not')
+        if (this.saveAddress) {
+          const res = await this.saveSendAddress(true)
+
+          if (!res) {
+            return
+          }
+        }
+
+        lastPage.setData({
+          'address.sendAddress': this.address.address,
+          'address.sendCity': this.address.city,
+          'address.sendCounty': this.address.district,
+          'address.sendMan': this.address.name,
+          'address.sendMobile': this.address.phone,
+          'address.sendProvince': this.address.province
+        })
+        uni.setStorageSync('firstNewAddress', 'not')
+      }
       uni.navigateBack({
         delta: 1
       })
@@ -1143,24 +1152,26 @@ export default {
     // 编辑订单中的编辑寄件人
     async mode10() {
       const lastPage = getCurrentPages()[getCurrentPages().length - 2]
-      if (this.address.id) {
-        delete this.address.id
-      }
-      if (this.saveAddress) {
-        const res = await this.saveReceiveAddress()
-        if (!res) {
-          return
+      if (lastPage) {
+        if (this.address.id) {
+          delete this.address.id
         }
-      }
+        if (this.saveAddress) {
+          const res = await this.saveReceiveAddress()
+          if (!res) {
+            return
+          }
+        }
 
-      lastPage.setData({
-        'address.recAddress': this.address.address,
-        'address.recCity': this.address.city,
-        'address.recCounty': this.address.district,
-        'address.recMan': this.address.name,
-        'address.recMobile': changeTel(this.address.phone),
-        'address.recProvince': this.address.province
-      })
+        lastPage.setData({
+          'address.recAddress': this.address.address,
+          'address.recCity': this.address.city,
+          'address.recCounty': this.address.district,
+          'address.recMan': this.address.name,
+          'address.recMobile': changeTel(this.address.phone),
+          'address.recProvince': this.address.province
+        })
+      }
       uni.navigateBack({
         delta: 1
       })
@@ -1251,13 +1262,16 @@ export default {
       return true
     },
     validateNull(receive) {
-      for (let i = 0; i < receive.length; i++) {
-        const flag = isAllFullS(receive[i])
-        if (!flag) {
-          receive.splice(i--, 1)
+      if (receive && Array.isArray(receive)) {
+        for (let i = 0; i < receive.length; i++) {
+          const flag = isAllFullS(receive[i])
+          if (!flag) {
+            receive.splice(i--, 1)
+          }
         }
+        return receive
       }
-      return receive
+      return []
     }
   }
 }

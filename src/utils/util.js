@@ -336,7 +336,8 @@ const getQueryVariable = (url, variable) => {
  */
 
 const validateAddress = (province, city, district) => {
-  const region = uni.getStorageSync('region')
+  let region = uni.getStorageSync('region')
+  region = region && Array.isArray(region) ? region : []
   const provinceRes = region.find(item => item.text === province)
 
   if (!provinceRes) {

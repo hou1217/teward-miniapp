@@ -393,7 +393,7 @@
             </view>
             <view
               v-if="
-                (!list.billInfo && efaceList[selectEface].type !== 'cainiao') ||
+                (!list.billInfo && efaceList && efaceList[selectEface] && efaceList[selectEface].type !== 'cainiao') ||
                   (list.billInfo && (list.billInfo.eorderType === 1 || list.billInfo.eorderType === 4))
               "
               class="private-info"
@@ -926,7 +926,7 @@ export default {
         taobaoAppreciationName: '',
         taoBaoAppreciationParmInfos: []
       }
-      if (eface.type === 'cainiao') {
+      if (eface && eface.type === 'cainiao') {
         // const increment = this.efaceList[this.selectEface].segmentInfo.serviceInfos.filter(item => {
         // 	return item.isSelected;
         // });
@@ -1019,10 +1019,18 @@ export default {
         expressNo: eface.expressCode || eface.expressNo || 'ZTO',
         appreciationParmInfos: JSON.stringify(appreciationList),
         tbSheetInfo: JSON.stringify(tbSheetInfo),
-        staffCode: eface.type === 'xie' ? eface.staffCode || eface.shareSheetAccount : '',
-        offLineSheetId: eface.type === 'pu' ? eface.companyId : eface.type === 'cainiao' ? eface.id : '',
-        eOrderType: eface.type === 'pu' ? 1 : eface.type === 'cainiao' ? 2 : eface.type === 'xie' ? 4 : '',
-        shareId: eface.shareFlag ? (eface.type === 'pu' ? eface.electronicId : eface.id) : null,
+        staffCode: eface && eface.type === 'xie' ? eface.staffCode || eface.shareSheetAccount : '',
+        offLineSheetId:
+          eface && eface.type === 'pu' ? eface.companyId : eface && eface.type === 'cainiao' ? eface.id : '',
+        eOrderType:
+          eface && eface.type === 'pu'
+            ? 1
+            : eface && eface.type === 'cainiao'
+            ? 2
+            : eface && eface.type === 'xie'
+            ? 4
+            : '',
+        shareId: eface.shareFlag ? (eface && eface.type === 'pu' ? eface.electronicId : eface.id) : null,
         version: '4',
         shareSheetType: eface.shareFrom || '',
         takeSiteName: eface.siteName || '',

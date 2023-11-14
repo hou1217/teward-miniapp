@@ -84,7 +84,7 @@ export default {
       const imageList = []
 
       for (let i = 0; i < views.length; i++) {
-        if (views[i].type === 'image') {
+        if (views[i]?.type === 'image') {
           imageList.push(this.getImageInfo(views[i].url))
         }
       }
@@ -127,10 +127,10 @@ export default {
       console.log(tempFileList)
 
       for (let i = 0, imageIndex = 0; i < views.length; i++) {
-        if (views[i].type === 'image') {
+        if (views[i]?.type === 'image') {
           this.drawImage({ ...views[i], url: tempFileList[imageIndex] })
           imageIndex++
-        } else if (views[i].type === 'text') {
+        } else if (views[i]?.type === 'text') {
           if (!this.ctx.measureText) {
             uni.showModal({
               title: '提示',
@@ -144,7 +144,7 @@ export default {
             return
           }
           this.drawText(views[i])
-        } else if (views[i].type === 'rect') {
+        } else if (views[i]?.type === 'rect') {
           this.drawRect(views[i])
         }
       }

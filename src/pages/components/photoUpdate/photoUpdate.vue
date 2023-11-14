@@ -120,7 +120,7 @@ export default {
         if (resp) {
           parseAddressByImageNew({ appId: this.appId, fileName: resp.fileName }).then(res => {
             uni.hideLoading()
-            if (res.status) {
+            if (res.status && res.result) {
               const lastPage = getCurrentPages()[getCurrentPages().length - 2]
               const userInfo = {
                 name: res.result.name,
@@ -130,20 +130,22 @@ export default {
                 district: res.result.district,
                 address: res.result.address.slice(0, 50)
               }
-              lastPage.setData(
-                {
-                  address: lastPage.data.address ? { ...lastPage.data.address, ...userInfo } : {},
-                  regionText:
-                    res.result.province && res.result.city && res.result.district
-                      ? `${res.result.province}-${res.result.city}-${res.result.district}`
-                      : '请选择省-市-区',
-                  intellAddress: res.result.ocrResult
-                },
-                () => {
-                  // lastPage.validateCanConfirm()
-                }
-              )
-              if (lastPage.data.stopForm) {
+              if (lastPage) {
+                lastPage.setData(
+                  {
+                    address: lastPage.data && lastPage.data.address ? { ...lastPage.data.address, ...userInfo } : {},
+                    regionText:
+                      res.result.province && res.result.city && res.result.district
+                        ? `${res.result.province}-${res.result.city}-${res.result.district}`
+                        : '请选择省-市-区',
+                    intellAddress: res.result.ocrResult
+                  },
+                  () => {
+                    // lastPage.validateCanConfirm()
+                  }
+                )
+              }
+              if (lastPage && lastPage.data && lastPage.data.stopForm) {
                 lastPage.setData({
                   'stopForm.address': lastPage.data.stopForm.address
                     ? `${lastPage.data.stopForm.address};${res.result.ocrResult}`

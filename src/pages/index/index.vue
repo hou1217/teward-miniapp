@@ -520,8 +520,7 @@ export default {
             this.isSendCodeClick = true
             if (!uni.getStorageSync('shareUserInfo')) {
               uni.setStorageSync('shareUserInfo', {
-                avatarUrl:
-                  'https://fscdn.zto.com/fs21/M02/49/68/CgRRhGOYLPOAcnGPAAAN75Th1oo411.png',
+                avatarUrl: 'https://fscdn.zto.com/fs21/M02/49/68/CgRRhGOYLPOAcnGPAAAN75Th1oo411.png',
                 nickName: '微信用户'
               })
             }
@@ -1268,13 +1267,11 @@ export default {
           // 添加共享电子面单账号
           if (!this.wxUser) {
             uni.setStorageSync('shareUserInfo', {
-              avatarUrl:
-                'https://fscdn.zto.com/fs21/M02/49/68/CgRRhGOYLPOAcnGPAAAN75Th1oo411.png',
+              avatarUrl: 'https://fscdn.zto.com/fs21/M02/49/68/CgRRhGOYLPOAcnGPAAAN75Th1oo411.png',
               nickName: '微信用户'
             })
             that.wxUser = {
-              avatarUrl:
-                'https://fscdn.zto.com/fs21/M02/49/68/CgRRhGOYLPOAcnGPAAAN75Th1oo411.png',
+              avatarUrl: 'https://fscdn.zto.com/fs21/M02/49/68/CgRRhGOYLPOAcnGPAAAN75Th1oo411.png',
               nickName: '微信用户'
             }
           }
@@ -1347,8 +1344,11 @@ export default {
         const arr = newScene[i].split(':')
         obj[arr[0]] = arr[1]
       }
-
-      handleType[obj.type]()
+      const cusType = obj?.type || ''
+      if (!cusType) return
+      if (handleType[cusType]) {
+        handleType[cusType]()
+      }
     },
 
     /** 通过邀请下单页面分享进入该页面处理

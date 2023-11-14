@@ -1,15 +1,13 @@
 <template>
   <view>
-    <searchTime
-      id="searchTime"
-      ref="searchTime"
-      :searchJump="false"
-      :search="true"
-      :time="true"
+    <search-time-filter
+      id="searchTimeFilter"
+      ref="searchTimeFilter"
+      v-model="filterObj"
       @timeRange="timeRangeEvent"
-      @cancelSearch="searchEvent"
-      @searchValue="searchEvent"
-    ></searchTime>
+      @handleSearch="searchEvent"
+      @input="changeSearch"
+    ></search-time-filter>
     <print
       id="printing"
       ref="printing"
@@ -52,18 +50,21 @@
 </template>
 
 <script>
-import searchTime from '@/components/searchTime/searchTime'
+import dayjs from 'dayjs'
+import searchTimeFilter from '@/components/searchTimeFilter/searchTimeFilter'
 import empty from '@/components/empty/empty'
 import print from '../components/print/print'
 import moreOperations from '@/components/moreOperations/moreOperations'
 import PrivacyPop from '@/components/privacyPop/privacyPopup.vue'
 import { getUserHobby } from '@/utils/service'
 import { event } from '@/utils/util'
+
+const today = new Date()
 const app = getApp()
 export default {
   components: {
     PrivacyPop,
-    searchTime,
+    searchTimeFilter,
     empty,
     print,
     moreOperations
@@ -91,7 +92,22 @@ export default {
       value: '',
       recMobile: '', // 收件人手机号
       recPhone: '', // 收件人固话,
-      hasChecked: []
+      hasChecked: [],
+      filterObj: {
+        isFocus: false,
+        search: '',
+        activeIndex: 1,
+        selectH: 0,
+        btnText: '近31天',
+        dateType: 'last_month',
+        preDateType: 'last_month',
+        range: [
+          dayjs(today)
+            .add(-30, 'day')
+            .format('YYYY-MM-DD'),
+          dayjs(today).format('YYYY-MM-DD')
+        ]
+      }
     }
   },
   onLoad(options) {
@@ -101,7 +117,7 @@ export default {
 
     this.moreOperations = this.$refs.moreOperations
     this.printing = this.$refs.printing
-    this.searchTime = this.$refs.searchTime
+    this.searchTime = this.$refs.searchTimeFilter
     // console.log(app.globalData.store.getters.userInfo);
     this.setData({
       isLogin: !app.globalData.store.getters.mobile,
@@ -128,9 +144,13 @@ export default {
   },
   onReady() {
     this.refreshFlag = false
-    this.searchTime.searchBlock({
-      curr: 3
+    // 暂时屏蔽
+    this.searchTime.timeChuan({
+      date: this.filterObj.range
     })
+    // this.searchTime.searchBlock({
+    //   curr: 3
+    // })
     this.setData({
       isLogin: !app.globalData.store.getters.mobile
     })
@@ -181,6 +201,16 @@ export default {
     }
   },
   methods: {
+    changeSearch(e) {
+      // console.log('-----changeSearch:', e)
+      this.filterObj = {
+        ...this.filterObj,
+        ...e
+      }
+      this.$nextTick(() => {
+        this.filterObj = JSON.parse(JSON.stringify(this.filterObj))
+      })
+    },
     hasBillPrintEvent() {
       this.moreOperations.onRepeat({
         repeat: true
@@ -237,13 +267,9 @@ export default {
       if (!app.globalData.store.getters.mobile) {
         return
       }
-
-      if (e.detail != undefined) {
-        this.printing.setData({
-          value: e.detail
-        })
-      }
-
+      this.printing.setData({
+        value: this.filterObj.search
+      })
       this.printing.dataInitialization()
       this.printing.selectNoPrintOrderList()
     },
@@ -284,16 +310,18 @@ export default {
       if (!this.refreshFlag) {
         // 每次点击进行数据刷新
         if (uni.getStorageSync('newOrder')) {
-          this.searchTime.searchBlock({
-            curr: 3
+          // 暂时屏蔽
+          this.searchTime.timeChuan({
+            date: this.filterObj.range
           })
           uni.removeStorageSync('newOrder')
           return
         }
 
         if (uni.getStorageSync('shopId')) {
-          this.searchTime.searchBlock({
-            curr: 3
+          // 暂时屏蔽
+          this.searchTime.timeChuan({
+            date: this.filterObj.range
           })
         } else {
           if (!app.globalData.store.getters.mobile) {
@@ -329,12 +357,4 @@ export default {
   }
 }
 </script>
-<style>
-#searchTime {
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  z-index: 99;
-}
-</style>
+<style></style>
