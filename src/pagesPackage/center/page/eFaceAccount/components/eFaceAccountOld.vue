@@ -383,7 +383,7 @@ import {
 } from '@/utils/service.js'
 import hintDialog from '@/pages/buySheet/components/hintDialog.vue'
 import { showToast, getQueryVariable } from '@/utils/util.js'
-import priceHint from '@/pages/buySheet/mixins/priceHint.js'
+import priceHint from '@/utils/mixins/priceHint.js'
 
 const app = getApp()
 export default {
@@ -1016,7 +1016,7 @@ export default {
           this.SET_PAY_PRICE_SITE(res.result)
           // console.log('跳转充值页面')
           uni.navigateTo({
-            url: `${this.$urls.BUYSHEET}?from=eFaceAccount`
+            url: `${this.$urls.CREATEORDER}?from=eFaceAccount`
           })
         }
       } else {

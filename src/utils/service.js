@@ -7,9 +7,9 @@ const { zcat } = require('./zcat.uni.min.js')
 
 const CONTENT_TYPE = 'application/x-www-form-urlencoded; charset=UTF-8'
 
-export const ENV = 'pro'
+export const ENV = 'test'
 
-const TAG = uni.getStorageSync('TAGValue') || 'kdgjv31790fat'
+const TAG = uni.getStorageSync('TAGValue') || 'kdgjv32280fat'
 
 export const baseUrl = {
   dev: 'https://kdgjxcx.gw-dev.ztosys.com',
@@ -255,6 +255,46 @@ export const invokeAuthenticate = (url, params, version) => {
     }
     if (url === `${baseUrl}/bindEorderAccount` || url === `${baseUrl}/loginWithAlipay` || url === `${baseUrl}/electronicRecharge/getAlipayWallet` || url === `${baseUrl}/createRechargeOrder` || url === `${baseUrl}/electronicRecharge/pageRechargeRecord` || url === `${baseUrl}/gainWorkOrderList` || url === `${baseUrl}/showWorkOrderDetail` || url === `${baseUrl}/workOrderAddComment` || url === `${baseUrl}/applyGroupManual` || url === `${baseUrl}/robotRecognizeMessage` || url === `${baseUrl}/queryShareAccount` || url === `${baseUrl}/addApplySheet`) {
       params.header['content-type'] = 'application/json;charset=UTF-8'
+    }
+    // #ifdef MP-WEIXIN
+  }
+  // #endif
+  return invokeAsync(url, params)
+}
+
+// 设置content-type: 'application/json;charset=UTF-8' 默认
+export const invokeAuthenticateMore = (url, params, version) => {
+  const userDto = dto.getUserDto
+  // #ifdef MP-WEIXIN
+  params.data.unionid = userDto.unionid
+  // #endif
+  params.method = 'POST'
+
+  // #ifdef MP-WEIXIN
+  if (userDto && userDto.openid && userDto.openid != undefined && userDto.openid != 'undefined') {
+    params.data.openid = userDto.openid
+    // #endif
+    params.header = {
+      'content-type': 'application/json;charset=UTF-8',
+      'X-Token': userDto.xToken,
+      // #ifdef MP-WEIXIN
+      clientsource: 'miniApp',
+      // #endif
+      // #ifdef MP-ALIPAY
+      clientsource: 'alipay'
+      // #endif
+    }
+    if (ENV === 'test') {
+      params.header['x-dubbo-tag'] = TAG
+    } else if (ENV === 'test3') {
+      params.header['x-dubbo-tag'] = TAG
+    } else if (ENV === 'pre') {
+      params.header['x-dubbo-tag'] = 'pre'
+    }
+    if (!version) {
+      params.header['X-Ca-Version'] = '2'
+    } else {
+      params.header['X-Ca-Version'] = version
     }
     // #ifdef MP-WEIXIN
   }
@@ -2090,11 +2130,6 @@ export const queryCurrentUserBindedSheet = params => {
 export const querySitesByName = params => {
   // return invokeAuthenticate(`https://zbase.dev.ztosys.com/_index/mock/prd6g9zgn/querySitesByName`, { data: params }, '1')
   return invokeAuthenticate(`${baseUrl}/querySitesByName`, { data: params }, '1')
-}
-// 面单模糊查询
-export const querySheetByAccountOrShopName = params => {
-  // return invokeAuthenticate(`https://zbase.dev.ztosys.com/_index/mock/prd6g9zgn/querySheetByAccountOrShopName`, { data: params }, '1')
-  return invokeAuthenticate(`${baseUrl}/querySheetByAccountOrShopName`, { data: params }, '1')
 }
 // 面单权限认证
 export const electronicAccountAuth = params => {

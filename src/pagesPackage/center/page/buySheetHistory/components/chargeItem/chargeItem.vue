@@ -1,8 +1,16 @@
+<!--
+ * @Descripttion: 
+ * @Author: huahongbo
+ * @Date: 2023-10-24 10:55:25
+-->
 <template>
   <view class="record-item" @tap="skanDetail">
     <view class="topView">
       <view class="topView-left">
-        <view class="topView-left-name">{{ item.nameShow }}</view>
+        <view class="topView-left-name">
+          <image class="plateIcon" :src="item.platformLogo" mode="scaleToFill" />
+          <view class="name">{{ item.nameShow }}</view>
+        </view>
         <view class="time">{{ item.orderDate }}</view>
       </view>
       <view class="topView-right">
@@ -16,6 +24,7 @@
       <view class="detail" @tap.stop="skanDetail"><text>查看详情</text></view>
       <view v-if="item.status === 1" class="concel" @tap.stop="concelOrder"><text>取消订单</text></view>
       <view v-if="item.showPay && item.status === 1" class="pay" @tap.stop="pay"><text>立即支付</text></view>
+      <view v-if="item.status !== 1" class="pay" @tap.stop="regainPay"><text>再次充值</text></view>
     </view>
   </view>
 </template>
@@ -70,6 +79,9 @@ export default {
     },
     pay() {
       this.$emit('pay', this.item)
+    },
+    regainPay() {
+      this.$emit('regainPay', this.item)
     }
   }
 }

@@ -1,0 +1,341 @@
+/*
+ * @Descripttion:
+ * @Author: huahongbo
+ * @Date: 2023-10-24 10:55:25
+ */
+import { remindConfigurePrice } from '@/utils/service'
+import { getElectronicAccountDetailApi } from '@/api/scanCodeApi/scanCodeApi'
+import { showTip } from '@/utils/util'
+
+export default {
+  data() {
+    return {
+      hintSheetItem: null,
+      imgUrl: '',
+      imgWidth: '80',
+      imgHeight: '80',
+      title: '',
+      content: '',
+      contentType: '',
+      btnList: null, // 按钮配置
+      siteManagerMobile: null, // 网点电话
+      telPhoneContent: null,
+      reminderSiteBtn: [
+        {
+          name: '取消',
+          event: 'cancel',
+          first: true
+        },
+        {
+          name: '提醒网点配置',
+          event: 'reminderSite',
+          active: true
+        }
+      ],
+      realNameBtn: [
+        {
+          name: '取消',
+          event: 'cancel',
+          first: true
+        },
+        {
+          name: '去实名',
+          event: 'toRealName',
+          active: true
+        }
+      ],
+      reminderResultBtn: [
+        {
+          name: '联系网点',
+          event: 'contactSite',
+          first: true,
+          active: true
+        },
+        {
+          name: '我知道了',
+          event: 'cancel'
+        }
+      ],
+
+      showActionSheet: false,
+      maskClosable: true,
+      tips: '',
+      itemList: [],
+      color: '#9a9a9a',
+      size: 26,
+      isCancel: true,
+      borderRadius: '20',
+      isNewReminderSite: false
+    }
+  },
+  methods: {
+    // 启动弹窗
+    openDialog(statusCode, sheet, isNewReminderSite = false) {
+      this.hintSheetItem = sheet
+      this.isNewReminderSite = isNewReminderSite
+      switch (statusCode) {
+        case 110:
+        case 111:
+        case 112:
+        case 114:
+          this.showReminderSite()
+          break
+        case 113:
+          this.imgUrl = ''
+          this.title = ''
+          this.contentType = ''
+          this.content = `电子面单未实名，请实名后充值`
+          this.btnList = this.realNameBtn
+          this.$refs.hintDialog.open()
+          break
+        case 116:
+          this.showVertifyPhone()
+          break
+        case 119:
+          this.noSheetBindMobile()
+          break
+        default:
+          uni.showToast({
+            title: '面单单价获取失败',
+            icon: 'none',
+            mask: true
+          })
+          break
+      }
+    },
+    async showVertifyPhone() {
+      if (this.isNewReminderSite) {
+        const res = await this.newConnectSitePhone(this.hintSheetItem)
+        // console.log('----res:', res)
+        if (res) {
+          this.hintSheetItem = {
+            ...this.hintSheetItem,
+            mobilePhone: res.mobilePhone
+          }
+        }
+      }
+      this.$refs.mobilePopup.open()
+    },
+    async showReminderSite() {
+      if (this.isNewReminderSite) {
+        const res = await this.newConnectSitePhone(this.hintSheetItem)
+        this.hintSheetItem.reminded = res.reminded
+        const itemList = [
+          {
+            text: '拨打网点电话',
+            color: '#006aff',
+            fontWeight: 600
+          }
+        ]
+        if (this.hintSheetItem.reminded) {
+          itemList.unshift({
+            text: '已提醒网点，预计24小时回复',
+            color: '#C2C4C8',
+            fontWeight: 600
+          })
+        } else {
+          itemList.unshift({
+            text: '提醒网点配置',
+            color: '#006aff',
+            fontWeight: 600
+          })
+        }
+        const maskClosable = true
+        const tips = `面单“${this.hintSheetItem.eleNo}”暂未配置面单价格，请提醒网点及时配置，或电话联系网点配置`
+        const color = '#1F2835'
+        const size = 28
+        const isCancel = true
+        setTimeout(() => {
+          this.showActionSheet = true
+          this.itemList = itemList
+          this.maskClosable = maskClosable
+          this.tips = tips
+          this.color = color
+          this.size = size
+          this.isCancel = isCancel
+        }, 0)
+      } else {
+        this.imgUrl = ''
+        this.title = ''
+        this.contentType = ''
+        this.content = `当前电子面单账号暂未开通自助充值权限，无法继续充值，请联系网点配置`
+        this.btnList = this.reminderSiteBtn
+        this.$refs.hintDialog.open()
+      }
+    },
+
+    noSheetBindMobile() {
+      const that = this
+      uni.showModal({
+        title: '暂无法充值',
+        content: '当前面单暂未绑定手机号，无法继续充值。若要继续请先联系网点配置当前面单的手机号',
+        confirmColor: '#006aff',
+        confirmText: '联系网点',
+        cancelText: '取消',
+        cancelColor: '#1F2835',
+        success: async res => {
+          if (res.confirm) {
+            await that.newConnectSitePhone(that.hintSheetItem)
+            that.contactSite()
+          }
+        }
+      })
+    },
+    closeActionSheet() {
+      this.showActionSheet = false
+    },
+    itemClick(e) {
+      const that = this
+      const index = e.index
+      // console.log('---itemClick:', index)
+      if (index === 0) {
+        // console.log('----this.hintSheetItem:', this.hintSheetItem)
+        if (this.hintSheetItem.reminded) {
+          that.closeActionSheet()
+        } else {
+          that.newReminderSite(0)
+        }
+      } else if (index === 1) {
+        that.closeActionSheet()
+        that.contactSite()
+      }
+    },
+    // 提醒网点配置报价，获取网点电话
+    async newReminderSite() {
+      const params = {
+        shopName: this.hintSheetItem.shopName,
+        siteCode: this.hintSheetItem.siteCode,
+        electronicAccount: this.hintSheetItem.eleNo,
+        customerName: this.hintSheetItem.customerName
+      }
+      const res = await remindConfigurePrice(params)
+      if (res.status && res.result) {
+        this.siteManagerMobile = res.result.siteManagerMobile || ''
+        this.closeActionSheet()
+        const tips = `已提醒网点配置，网点联系电话${this.siteManagerMobile}`
+        showTip(tips, '', 2000)
+      } else {
+        showTip(res.message || '网络异常，请稍后重试', '', 2000)
+      }
+    },
+    // 联系网点电话
+    newConnectSitePhone(item) {
+      const that = this
+      return new Promise((resolve, reject) => {
+        getElectronicAccountDetailApi({
+          sheetAccount: item.eleNo,
+          siteCode: item.siteCode
+        })
+          .then(res => {
+            if (res.status && res.result) {
+              that.siteManagerMobile = res.result.siteManagerMobile || ''
+              resolve(res.result)
+              return
+            }
+            that.siteManagerMobile = ''
+            showTip(res.message || '网络异常，请稍后重试', '', 2000)
+            resolve(false)
+          })
+          .catch(err => {
+            that.siteManagerMobile = ''
+            showTip(err.message || '网络异常，请稍后重试', '', 2000)
+            resolve(false)
+          })
+      })
+    },
+    // 关闭弹窗
+    cancel() {
+      this.$refs.hintDialog.close()
+    },
+    // 去实名
+    toRealName() {
+      const url = this.$urls.REALNAMEPAGE
+      this.cancel()
+      uni.navigateTo({
+        url: `${url}?siteCode=${this.hintSheetItem.siteCode}&companyId=${this.hintSheetItem.eleNo}`
+      })
+    },
+    // 联系网点
+    contactSite() {
+      if (this.siteManagerMobile) {
+        uni.makePhoneCall({
+          phoneNumber: this.siteManagerMobile
+        })
+      } else {
+        this.cancel()
+      }
+    },
+    // 提醒网点
+    async reminderSite() {
+      const params = {
+        shopName: this.hintSheetItem.shopName,
+        siteCode: this.hintSheetItem.siteCode,
+        electronicAccount: this.hintSheetItem.eleNo,
+        customerName: this.hintSheetItem.customerName
+      }
+      const res = await remindConfigurePrice(params)
+      if (res.status) {
+        this.cancel()
+        this.imgUrl = 'https://fscdn.zto.com/fs41/M01/A1/CE/CgRReWQZiHSAAo1WAAAaRsyaoEM007.png'
+        this.title = '提醒成功'
+        this.contentType = 'telPhone'
+        this.telPhoneContent = {
+          start: '已提醒网点配置，您也可以电话联系网点',
+          end: '进行咨询',
+          mobile: res.result.siteManagerMobile
+        }
+        this.btnList = this.reminderResultBtn
+        this.$refs.hintDialog.open()
+        this.siteManagerMobile = res.result.siteManagerMobile
+      } else {
+        uni.showToast({
+          title: '提醒失败，请重试！',
+          icon: 'none',
+          mask: true
+        })
+      }
+    },
+    getPlatformLogo(e) {
+      let platformLogo = ''
+      switch (Number(e)) {
+        case 1:
+          // 中通线下
+          platformLogo = 'https://fscdn.zto.com/fs41/M06/16/86/CgRReWU4fbeAUcK0AABI63AxZUM552.png'
+          break
+        case 2:
+          // 淘宝
+          platformLogo = 'https://fscdn.zto.com/fs41/M0A/A7/E8/CgRRbWU4fbeAZ0tGAAB8Iehfw9A552.png'
+          break
+        case 3:
+          // 京东
+          platformLogo = 'https://fscdn.zto.com/fs41/M09/A7/E8/CgRRbWU4fYuACHQ9AABbQTmHNRU776.png'
+          break
+        case 4:
+          // 协议快递员
+          platformLogo = 'https://fscdn.zto.com/fs41/M08/16/85/CgRReWU4fYuAIjXNAABdX6cNw4Y462.png'
+          break
+        case 5:
+          // 拼多多
+          platformLogo = 'https://fscdn.zto.com/fs41/M07/16/85/CgRReWU4fYuAAaDnAAC5QGNcj_g062.png'
+          break
+        case 6:
+          // 抖音
+          platformLogo = 'https://fscdn.zto.com/fs41/M05/16/85/CgRReWU4fYqAOe2OAABoyxFppgQ144.png'
+          break
+        case 7:
+          // 快手
+          platformLogo = 'https://fscdn.zto.com/fs41/M06/16/85/CgRReWU4fYuAT7QuAAB3jYaSO8o082.png'
+          break
+        case 8:
+          // 视频号
+          platformLogo = 'https://fscdn.zto.com/fs41/M0B/A7/E8/CgRRbWU4fYuANAVHAAB4ILHAvpo647.png'
+          break
+        case 74:
+          // 星联
+          platformLogo = 'https://fscdn.zto.com/fs41/M00/A7/E8/CgRRbWU4fYuAY5bMAADrLipIlS4016.png'
+          break
+      }
+      return platformLogo
+    }
+  }
+}

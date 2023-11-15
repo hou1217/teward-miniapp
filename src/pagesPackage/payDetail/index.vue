@@ -1,6 +1,7 @@
 <template>
   <view class="container">
     <view class="send-main-container">
+      <head-time ref="headTime" :orderDetail="orderDetail" :isSwitch="isSwitch" @reloadData="reloadData"></head-time>
       <order-info :obj="orderDetail"></order-info>
     </view>
     <order-footer-submit
@@ -14,6 +15,7 @@
 <script>
 import { PAY_TYPE } from '@/constants/constants'
 import orderInfo from './components/orderInfo.vue'
+import headTime from './components/headTime.vue'
 import orderFooterSubmit from './components/orderFooterSubmit.vue'
 import { cancelTradeOrderApi, electronicRechargeOrderDetailApi } from '@/utils/service'
 import { showTip } from '@/utils/util'
@@ -23,6 +25,7 @@ import { getPlatform } from '@/utils/compatible'
 
 export default {
   components: {
+    headTime,
     orderInfo,
     orderFooterSubmit
   },
@@ -42,7 +45,8 @@ export default {
       isFirst: true,
       platform: '',
       isPaying: false,
-      orderNoCall: undefined
+      orderNoCall: undefined,
+      isSwitch: null
     }
   },
   onLoad(options) {
@@ -64,6 +68,11 @@ export default {
     this.orderNoCall = undefined
   },
   methods: {
+    reloadData() {
+      console.log('-----66:')
+      this.isSwitch = ''
+      this.detail()
+    },
     detail() {
       electronicRechargeOrderDetailApi({
         orderNo: this.orderNo
@@ -166,6 +175,9 @@ export default {
               showPay,
               bgColor,
               statusColor
+            }
+            if (this.orderDetail.status === 1 && this.isSwitch !== '') {
+              this.$refs.headTime.startTimeData()
             }
           }
         })
@@ -275,13 +287,41 @@ export default {
 .container {
   background: #fff;
   width: 750rpx;
-  height: 100vh;
+  min-height: 100vh;
   box-sizing: border-box;
   overflow: hidden;
   .send-main-container {
     width: 750rpx;
     padding-top: 0;
     border-radius: 0;
+    .count-time {
+      width: 750rpx;
+      height: 60rpx;
+      background: #fdeaeb;
+      font-family: PingFang SC;
+      font-size: 28rpx;
+      line-height: 60rpx;
+      text-align: center;
+      color: #1f2835;
+      animation: animate-stripes 0.25s linear 0s 1;
+    }
+  }
+}
+@keyframes animate-stripes {
+  0% {
+    height: 0;
+  }
+  25% {
+    height: 15rpx;
+  }
+  50% {
+    height: 30rpx;
+  }
+  75% {
+    height: 45rpx;
+  }
+  100% {
+    height: 60rpx;
   }
 }
 </style>

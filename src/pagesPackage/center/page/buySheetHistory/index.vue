@@ -81,12 +81,13 @@
               @skanDetail="skanDetail"
               @concelOrder="concelOrder"
               @pay="pay"
+              @regainPay="regainPay"
             ></charge-item>
           </block>
         </view>
       </view>
       <view v-else class="tab_list">
-        <list-empty emptyText="暂无充值记录"></list-empty>
+        <list-empty emptyText="您充值的记录会显示在这里哦~"></list-empty>
       </view>
     </mescroll-uni>
     <view
@@ -94,11 +95,49 @@
       :class="[selectH > 0 ? 'tui-mask-show' : '']"
       @tap.stop="hideDropdownList"
     ></view>
+    <!-- 手机号验证 -->
+    <mobile-verification
+      ref="mobilePopup"
+      type="sheet"
+      :item="hintSheetItem"
+      @success="sheetCheckSuccess"
+    ></mobile-verification>
+
+    <!-- 提示类弹窗 -->
+    <hint-dialog
+      ref="hintDialog"
+      :title="title"
+      :contentType="contentType"
+      :content="content"
+      :telPhoneContent="telPhoneContent"
+      :btnList="btnList"
+      :imgUrl="imgUrl"
+      :imgWidth="imgWidth"
+      :imgHeight="imgHeight"
+      @toRealName="toRealName"
+      @reminderSite="reminderSite"
+      @contactSite="contactSite"
+      @cancel="cancel"
+    ></hint-dialog>
+
+    <zto-action-sheet
+      ref="actionSheet"
+      :show="showActionSheet"
+      :tips="tips"
+      :item-list="itemList"
+      :mask-closable="maskClosable"
+      :color="color"
+      :size="size"
+      :is-cancel="isCancel"
+      @click="itemClick"
+      @cancel="closeActionSheet"
+    ></zto-action-sheet>
   </view>
 </template>
 
 <script>
 import dayjs from 'dayjs'
+import { mapMutations } from 'vuex'
 import { getPlatform } from '@/utils/compatible'
 import { PAY_TYPE } from '@/constants/constants'
 import {
@@ -106,16 +145,21 @@ import {
   cancelTradeOrderApi,
   wxLogin,
   alipayLogin,
-  electronicRechargeOrderDetailApi
+  electronicRechargeOrderDetailApi,
+  getPayPrice
 } from '@/utils/service'
 import MescrollUni from '@/uni_modules/mescroll-uni/components/mescroll-uni/mescroll-uni.vue'
 import { filterEmoji, filterSpace } from '@/utils/regExps'
-import { showTip } from '@/utils/util'
+import { showTip, debounce } from '@/utils/util'
 import { wxPay } from '@/pagesPackage/mixins/wxPay'
 import { alipayPay } from '@/pagesPackage/mixins/alipayPay'
 import tabList from './components/tabList/tabList.vue'
 import chargeItem from './components/chargeItem/chargeItem'
 import listEmpty from './components/listEmpty/listEmpty'
+import hintDialog from './components/hintDialog'
+import mobileVerification from './components/mobileVerification'
+import priceHint from '@/utils/mixins/priceHint.js'
+
 // 配置信息
 const app = getApp()
 export default {
@@ -123,9 +167,12 @@ export default {
     tabList,
     MescrollUni,
     chargeItem,
-    listEmpty
+    listEmpty,
+    mobileVerification,
+    hintDialog
   },
   mixins: [
+    priceHint,
     // #ifdef MP-WEIXIN
     wxPay,
     // #endif
@@ -143,9 +190,9 @@ export default {
       selectH: 0,
       btnText: '近7天',
       dateType: 'last_week',
-      stateName: '全部状态', // 状态
+      stateName: '充值状态', // 状态
       status: null, // 状态
-      payName: '全部', // 支付方式
+      payName: '结算方式', // 支付方式
       payType: null, // 支付方式
       range: [
         dayjs(new Date())
@@ -184,7 +231,9 @@ export default {
       platform: '',
       deleteItem: null,
       isPaying: false,
-      orderNo: undefined
+      orderNo: undefined,
+      checkSheetSwitch: true, // 面单选择防抖开关
+      isFirstLoad: true
     }
   },
   watch: {},
@@ -203,24 +252,30 @@ export default {
     this.platform = getPlatform()
   },
   async onShow() {
-    let second = 20
-    if (this.platform === 'alipay') {
-      second = 200
-      await this.needLoginAlipay()
+    this.pageNum = 1
+    this.mescroll && this.mescroll.scrollTo(0)
+    const loginRes = await this.$handleUserLogin(false)
+    if (loginRes) {
+      if (this.isFirstLoad) {
+        uni.showLoading()
+        setTimeout(() => {
+          this.mescroll && this.mescroll.triggerDownScroll()
+        }, 200)
+      } else {
+        this.getList()
+      }
     }
-    setTimeout(() => {
-      this.mescroll && this.mescroll.scrollTo(0)
-      this.mescroll && this.mescroll.triggerDownScroll()
-    }, second)
 
     if (this.orderNo) {
       this.queryDetail()
     }
+    this.isFirstLoad = false
   },
   onUnload() {
     this.orderNo = undefined
   },
   methods: {
+    ...mapMutations(['SET_SHEET_CHECKED_ACCOUNT', 'SET_PAY_PRICE_SITE']),
     // 初始方法
     initData(mescroll) {
       this.mescroll = mescroll
@@ -299,6 +354,7 @@ export default {
       // console.log('----params:', params)
       pageRechargeRecordApi(params)
         .then(res => {
+          uni.hideLoading()
           if (!res.status && res.statusCode === 300) {
             showTip('网络错误，请刷新重试', '', 2000)
             return
@@ -370,7 +426,7 @@ export default {
                 platformName = '星联'
                 break
             }
-
+            const platformLogo = this.getPlatformLogo(item.eorderType)
             // 店铺名称-平台-电子面单账号
             const nameShow = `${[item.shopName, platformName, item.electronicAccount].filter(i => !!i).join('-')}`
             // 是否展示立即支付 payType 13 月结 展示标示
@@ -385,7 +441,7 @@ export default {
               showPay = true
             }
 
-            return { ...item, nameShow, statusStr, showPay }
+            return { ...item, nameShow, statusStr, showPay, platformLogo }
           })
           // console.log('-----0:', list)
           setTimeout(() => {
@@ -394,6 +450,7 @@ export default {
           }, 500)
         })
         .catch(err => {
+          uni.hideLoading()
           console.log('-------er:', err)
           if (err && (err.statusCode === '300' || err.statusCode === 300)) {
             showTip('网络错误，请刷新重试', '', 2000)
@@ -703,6 +760,62 @@ export default {
         this.getList()
         this.orderNo = undefined
       })
+    },
+    regainPay(item) {
+      const that = this
+      if (!that.checkSheetSwitch) return
+      that.checkSheetSwitch = false
+      this.checkSheetOther(item)
+    },
+    checkSheetOther: debounce(function(item) {
+      const that = this
+      // 触发获取报价
+      that.getPrice(item)
+    }, 200),
+    // 获取报价
+    async getPrice(sheet) {
+      const params = {
+        electronicAccount: sheet.electronicAccount,
+        siteCode: sheet.siteCode
+      }
+      uni.showLoading()
+      const res = await getPayPrice(params)
+      if (res.status && res.result) {
+        if (
+          res &&
+          res.result &&
+          ((res.result.settlementMode === PAY_TYPE.OFFLINEMONTHLY &&
+            (res.result.unitPrice || res.result.unitPrice === 0)) ||
+            (res.result.settlementMode === PAY_TYPE.SPOT && res.result.unitPrice))
+        ) {
+          const item = {
+            ...sheet,
+            eleNo: sheet.electronicAccount || ''
+          }
+          // 储存选中面单
+          this.SET_SHEET_CHECKED_ACCOUNT(item)
+          const priceItem = res.result
+          priceItem.quantity = sheet.quantity
+          // 储存报价数据
+          this.SET_PAY_PRICE_SITE(priceItem)
+          this.checkSheetSwitch = true
+          uni.navigateTo({
+            url: `${this.$urls.CREATEORDER}?from=${this.pageName}`
+          })
+        }
+        this.checkSheetSwitch = true
+        uni.hideLoading()
+      } else {
+        sheet.eleNo = sheet.electronicAccount || ''
+        // 处理错误code弹窗（方法在mixins:priceHint）
+        this.openDialog(res.statusCode, sheet, true)
+        uni.hideLoading()
+        this.checkSheetSwitch = true
+      }
+    },
+    // 面单手机号验证成功
+    sheetCheckSuccess() {
+      this.checkSheetOther(this.hintSheetItem)
     }
   }
 }

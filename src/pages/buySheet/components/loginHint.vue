@@ -1,5 +1,5 @@
 <template>
-  <view v-if="loginStauts === false" class="login-hint">
+  <view v-if="loginStauts === false" class="login-hint" :class="isNotXuanFu ? 'login-hint-noxuan' : ''">
     <view class="login-hint-title">随用随充，实时到账</view>
     <view class="login-hint-btn" @tap="toLogin">立即登录</view>
   </view>
@@ -10,10 +10,19 @@ export default {
     loginStauts: {
       type: Boolean,
       default: null
+    },
+    pro: {
+      type: String,
+      default: ''
     }
   },
   data() {
     return {}
+  },
+  computed: {
+    isNotXuanFu() {
+      return this.pro === 'buySheet'
+    }
   },
   methods: {
     // 跳转登录页面
@@ -42,6 +51,9 @@ export default {
   left: 20rpx;
   bottom: calc(148rpx + env(safe-area-inset-bottom));
   z-index: 999;
+  &.login-hint-noxuan {
+    bottom: calc(80rpx + env(safe-area-inset-bottom));
+  }
   .login-hint-title {
     margin-left: 40rpx;
   }

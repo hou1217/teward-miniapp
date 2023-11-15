@@ -1,3 +1,8 @@
+/*
+ * @Descripttion:
+ * @Author: huahongbo
+ * @Date: 2023-10-24 10:55:25
+ */
 export function getClientTitleBarInfo() {
   try {
     const info = uni.getSystemInfoSync()

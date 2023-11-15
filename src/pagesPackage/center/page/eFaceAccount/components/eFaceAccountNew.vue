@@ -403,7 +403,7 @@
     <mobile-verification
       ref="mobilePopup"
       type="sheet"
-      :item="sheetItem"
+      :item="hintSheetItem"
       @success="sheetCheckSuccess"
     ></mobile-verification>
     <hint-dialog
@@ -421,6 +421,19 @@
       @contactSite="contactSite"
       @cancel="cancel"
     ></hint-dialog>
+
+    <zto-action-sheet
+      ref="actionSheet"
+      :show="showActionSheet"
+      :tips="tips"
+      :item-list="itemList"
+      :mask-closable="maskClosable"
+      :color="color"
+      :size="size"
+      :is-cancel="isCancel"
+      @click="itemClick"
+      @cancel="closeActionSheet"
+    ></zto-action-sheet>
   </view>
 </template>
 
@@ -443,7 +456,7 @@ import {
 } from '@/utils/service.js'
 import hintDialog from '@/pages/buySheet/components/hintDialog.vue'
 import { showToast, getQueryVariable } from '@/utils/util.js'
-import priceHint from '@/pages/buySheet/mixins/priceHint.js'
+import priceHint from '@/utils/mixins/priceHint.js'
 import {
   pageOwnElectronicMiniAndAppApi,
   queryElectronicPageFirstApi,
@@ -1251,24 +1264,28 @@ export default {
             (res.result.settlementMode === PAY_TYPE.SPOT && res.result.unitPrice))
         ) {
           // 储存选中网点
-          const site = {
-            siteName: filterSheet.siteName,
-            siteCode: filterSheet.siteCode
-          }
-          this.SET_SITE_CHECKED_ACCOUNT(site)
+          // const site = {
+          //   siteName: filterSheet.siteName,
+          //   siteCode: filterSheet.siteCode
+          // }
+          // this.SET_SITE_CHECKED_ACCOUNT(site)
           // 储存选中面单
           this.SET_SHEET_CHECKED_ACCOUNT(filterSheet)
           // 储存报价数据
           this.SET_PAY_PRICE_SITE(res.result)
           // console.log('跳转充值页面')
           uni.navigateTo({
-            url: `${this.$urls.BUYSHEET}?from=eFaceAccount`
+            url: `${this.$urls.CREATEORDER}?from=eFaceAccount`
           })
         }
       } else {
         // 处理错误code弹窗（方法在mixins:priceHint）
-        this.openDialog(res.statusCode, filterSheet)
+        this.openDialog(res.statusCode, filterSheet, true)
       }
+    },
+    // 面单手机号验证成功
+    sheetCheckSuccess() {
+      this.toPaySheet(this.hintSheetItem)
     }
   }
 }
