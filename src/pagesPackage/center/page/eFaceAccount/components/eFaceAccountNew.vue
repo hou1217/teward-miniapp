@@ -2,7 +2,7 @@
   <view class="container">
     <view class="faceAccountList">
       <view v-if="myAccount === 0 && shareAccountCount === 0" class="applyhiswrap"
-      ><text class="applyhistory" @tap="onGoHistory">申请记录</text></view
+        ><text class="applyhistory" @tap="onGoHistory">申请记录</text></view
       >
       <view v-if="myAccount === 0 && shareAccountCount === 0" class="no-face-account">您还未添加面单账号 </view>
 
@@ -56,7 +56,7 @@
             </view>
             <view class="account-bottom">
               <view v-if="item.shareFromUserName" class="account-bottom-left"
-              >共享自“{{ item.shareFromUserName }}”的电子面单</view
+                >共享自“{{ item.shareFromUserName }}”的电子面单</view
               >
               <view v-else class="account-bottom-left">共享自他人的电子面单</view>
               <view class="account-bottom-right"></view>
@@ -98,7 +98,7 @@
             </view>
             <view class="account-bottom">
               <view v-if="item.shareFromUserName" class="account-bottom-left"
-              >共享自“{{ item.shareFromUserName }}”的电子面单</view
+                >共享自“{{ item.shareFromUserName }}”的电子面单</view
               >
               <view v-else class="account-bottom-left">共享自他人的电子面单</view>
             </view>
@@ -142,7 +142,7 @@
                       <image class="account-icon" :src="item.expressIconUrl"></image>
                       <view class="account-content">
                         <view class="account-company"
-                        >{{ item.expressName }}<text v-if="item.siteName">·{{ item.siteName }}</text></view
+                          >{{ item.expressName }}<text v-if="item.siteName">·{{ item.siteName }}</text></view
                         >
                         <view class="account-detail">
                           <view class="account-box">
@@ -195,7 +195,7 @@
                       <image class="account-icon" :src="item.expressIconUrl"></image>
                       <view class="account-content">
                         <view class="account-company"
-                        >{{ item.expressName }}<text v-if="item.siteName">·{{ item.siteName }}</text></view
+                          >{{ item.expressName }}<text v-if="item.siteName">·{{ item.siteName }}</text></view
                         >
                         <view class="account-detail">
                           <view class="account-box">
@@ -248,7 +248,7 @@
                         <view class="account-header-box">
                           <image class="account-type-icon" :src="item.platformIconUrl"> </image>
                           <view class="account-type-text"
-                          >{{ item.platformName }}{{ item.shopName ? '·' + item.shopName : '' }}</view
+                            >{{ item.platformName }}{{ item.shopName ? '·' + item.shopName : '' }}</view
                           >
                         </view>
                       </view>
@@ -274,7 +274,7 @@
                       <image class="account-icon" :src="item2.expressIconUrl"></image>
                       <view class="account-content">
                         <view class="account-company"
-                        >{{ item2.expressName }}<text v-if="item2.siteName">·{{ item2.siteName }}</text></view
+                          >{{ item2.expressName }}<text v-if="item2.siteName">·{{ item2.siteName }}</text></view
                         >
                         <view class="account-detail">
                           <view class="account-box">
@@ -1244,7 +1244,7 @@ export default {
           res &&
           res.result &&
           ((res.result.settlementMode === PAY_TYPE.OFFLINEMONTHLY &&
-              (res.result.unitPrice || res.result.unitPrice === 0)) ||
+            (res.result.unitPrice || res.result.unitPrice === 0)) ||
             (res.result.settlementMode === PAY_TYPE.SPOT && res.result.unitPrice))
         ) {
           // 储存选中网点
