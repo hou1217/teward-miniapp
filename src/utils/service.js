@@ -179,7 +179,17 @@ function invokeAsync(url, params) {
     }).catch(err => {
       const isRefrehToken = url.endsWith('/refreshTokenNew') // 是刷新token
       const isReRquest = (params.header || {})['origin-request-unique-identification'] // 是重新请求
+      const questToken =  params.header['X-Token']
+      const userDto = dto.getUserDto // 本地Xtoken
       if((err.statusCode === 401 || err.status === 401) && !isRefrehToken && !isReRquest) {
+
+        // 当前请求token和本地存储的token不一致时，说明是token已经刷新过了，可直接再次补发请求
+        if(questToken !== userDto.xToken){
+            if (!params.header) item.params.header = {}
+            params.header['origin-request-unique-identification'] = getUUID()
+            params.header['X-Token'] = result.token
+            return invokeAsync(url, params)
+        }
         if(tokenUpdateing){ // token 正在刷新，存到请求队列中
           const key = getUUID()
           needRefreshRequestArray[key] = { resolve, reject, url, params }
@@ -198,16 +208,14 @@ function invokeAsync(url, params) {
                 }
                 
                 // 请求中有待重新请求的，遍历请求且清除请求队列
-                setTimeout(()=>{
-                  Object.keys(needRefreshRequestArray).forEach(key =>{
-                    const item = needRefreshRequestArray[key] || {}
-                    const { url, params, resolve, reject } = item
-                    invokeAsync(url, params).then(resolve).catch(reject)
-                  })
-                  needRefreshRequestArray = {}
-                },1000)
-
+                Object.keys(needRefreshRequestArray).forEach(key =>{
+                  const item = needRefreshRequestArray[key] || {}
+                  const { url, params, resolve, reject } = item
+                  invokeAsync(url, params).then(resolve).catch(reject)
+                })
+                needRefreshRequestArray = {}
                 tokenUpdateing = false
+
                 if (!params.header) item.params.header = {}
                 params.header['origin-request-unique-identification'] = getUUID()
                 params.header['X-Token'] = result.token
