@@ -2,7 +2,7 @@
   <view class="container">
     <view class="faceAccountList">
       <view v-if="myAccount === 0 && shareAccountCount === 0" class="applyhiswrap"
-        ><text class="applyhistory" @tap="onGoHistory">申请记录</text></view
+      ><text class="applyhistory" @tap="onGoHistory">申请记录</text></view
       >
       <view v-if="myAccount === 0 && shareAccountCount === 0" class="no-face-account">您还未添加面单账号 </view>
 
@@ -56,7 +56,7 @@
             </view>
             <view class="account-bottom">
               <view v-if="item.shareFromUserName" class="account-bottom-left"
-                >共享自“{{ item.shareFromUserName }}”的电子面单</view
+              >共享自“{{ item.shareFromUserName }}”的电子面单</view
               >
               <view v-else class="account-bottom-left">共享自他人的电子面单</view>
               <view class="account-bottom-right"></view>
@@ -98,7 +98,7 @@
             </view>
             <view class="account-bottom">
               <view v-if="item.shareFromUserName" class="account-bottom-left"
-                >共享自“{{ item.shareFromUserName }}”的电子面单</view
+              >共享自“{{ item.shareFromUserName }}”的电子面单</view
               >
               <view v-else class="account-bottom-left">共享自他人的电子面单</view>
             </view>
@@ -126,12 +126,7 @@
           <text v-if="!shareAccountCount" class="applyhistory" @tap="onGoHistory">申请记录</text>
         </view>
         <view class="mosowe-invented-list">
-          <scroll-view
-            scroll-y
-            style="height: calc(100vh - 250rpx)"
-            :scroll-top="scrollTopPosition"
-            @scroll="handleScroll"
-          >
+          <scroll-view scroll-y style="height: calc(100vh - 250rpx)" @scroll="handleScroll">
             <view class="mosowe-invented-wrap" :style="{ height: itemHeight + 'px' }">
               <view class="mosowe-invented-content" :style="{ transform: 'translateY(' + offsetY + 'px)' }">
                 <view v-for="(item, index) in showList" :key="index" class="mosowe-invented-item listBox">
@@ -147,7 +142,7 @@
                       <image class="account-icon" :src="item.expressIconUrl"></image>
                       <view class="account-content">
                         <view class="account-company"
-                          >{{ item.expressName }}<text v-if="item.siteName">·{{ item.siteName }}</text></view
+                        >{{ item.expressName }}<text v-if="item.siteName">·{{ item.siteName }}</text></view
                         >
                         <view class="account-detail">
                           <view class="account-box">
@@ -200,7 +195,7 @@
                       <image class="account-icon" :src="item.expressIconUrl"></image>
                       <view class="account-content">
                         <view class="account-company"
-                          >{{ item.expressName }}<text v-if="item.siteName">·{{ item.siteName }}</text></view
+                        >{{ item.expressName }}<text v-if="item.siteName">·{{ item.siteName }}</text></view
                         >
                         <view class="account-detail">
                           <view class="account-box">
@@ -253,7 +248,7 @@
                         <view class="account-header-box">
                           <image class="account-type-icon" :src="item.platformIconUrl"> </image>
                           <view class="account-type-text"
-                            >{{ item.platformName }}{{ item.shopName ? '·' + item.shopName : '' }}</view
+                          >{{ item.platformName }}{{ item.shopName ? '·' + item.shopName : '' }}</view
                           >
                         </view>
                       </view>
@@ -279,7 +274,7 @@
                       <image class="account-icon" :src="item2.expressIconUrl"></image>
                       <view class="account-content">
                         <view class="account-company"
-                          >{{ item2.expressName }}<text v-if="item2.siteName">·{{ item2.siteName }}</text></view
+                        >{{ item2.expressName }}<text v-if="item2.siteName">·{{ item2.siteName }}</text></view
                         >
                         <view class="account-detail">
                           <view class="account-box">
@@ -408,7 +403,7 @@
     <mobile-verification
       ref="mobilePopup"
       type="sheet"
-      :item="sheetItem"
+      :item="hintSheetItem"
       @success="sheetCheckSuccess"
     ></mobile-verification>
     <hint-dialog
@@ -426,6 +421,19 @@
       @contactSite="contactSite"
       @cancel="cancel"
     ></hint-dialog>
+
+    <zto-action-sheet
+      ref="actionSheet"
+      :show="showActionSheet"
+      :tips="tips"
+      :item-list="itemList"
+      :mask-closable="maskClosable"
+      :color="color"
+      :size="size"
+      :is-cancel="isCancel"
+      @click="itemClick"
+      @cancel="closeActionSheet"
+    ></zto-action-sheet>
   </view>
 </template>
 
@@ -607,11 +615,6 @@ export default {
       })
       this.startIndex = startIndex
       this.lastScrollPosition = scrollTop
-      console.log('scrollTop====', scrollTop)
-      console.log('scrollTop====', this.lastScrollPosition)
-      console.log('this.itemHeights', this.itemHeights)
-      console.log('this.itemHeights', this.itemHeights[startIndex])
-      console.log('startIndex====', startIndex)
       this.setShowList(startIndex)
       await this.$nextTick()
       if (startIndex > 0) {
@@ -619,29 +622,6 @@ export default {
       } else {
         this.offsetY = 0
       }
-
-      // if (startIndex > 0) {
-      //   this.offsetY = (scrollTop - (scrollTop - this.itemHeights[startIndex - 1])) || 0
-      // } else {
-      //   this.offsetY = 0
-      // }
-      console.log('this.offsetY=====', this.offsetY)
-      // if (e.detail.deltaY > 0) {
-      //   this.setShowList(startIndex)
-      //   await this.$nextTick()
-      //   if (startIndex > 0) {
-      //     this.offsetY = (scrollTop - (scrollTop - this.itemHeights[startIndex - 1])) || 0
-      //   } else {
-      //     this.offsetY = 0
-      //   }
-      // } else {
-      //   if (startIndex > 0) {
-      //     this.offsetY = (scrollTop - (scrollTop - this.itemHeights[startIndex - 1])) || 0
-      //   } else {
-      //     this.offsetY = 0
-      //   }
-      //   this.setShowList(startIndex)
-      // }
     },
     changeItem(item, index) {
       const allListIndex = this.ownList.findIndex(e => e.shopId === item.shopId)
@@ -693,7 +673,6 @@ export default {
             .selectAll('.mosowe-invented-item')
             .boundingClientRect(res => {
               const itemHeights = res.map(dom => dom.height + 15)
-              console.log('itemHeights--------------', itemHeights)
               this.itemHeight =
                 itemHeights.reduce((prev, curr) => {
                   if (flag) {
@@ -704,7 +683,6 @@ export default {
                   }
                   return prev + curr
                 }, 0) + this.offsetY
-              console.log('this.itemHeight--------', this.itemHeight)
               this.itemHeights = Array.from(new Set(this.itemHeights))
             })
             .select('.account-has-more')
@@ -1266,28 +1244,32 @@ export default {
           res &&
           res.result &&
           ((res.result.settlementMode === PAY_TYPE.OFFLINEMONTHLY &&
-            (res.result.unitPrice || res.result.unitPrice === 0)) ||
+              (res.result.unitPrice || res.result.unitPrice === 0)) ||
             (res.result.settlementMode === PAY_TYPE.SPOT && res.result.unitPrice))
         ) {
           // 储存选中网点
-          const site = {
-            siteName: filterSheet.siteName,
-            siteCode: filterSheet.siteCode
-          }
-          this.SET_SITE_CHECKED_ACCOUNT(site)
+          // const site = {
+          //   siteName: filterSheet.siteName,
+          //   siteCode: filterSheet.siteCode
+          // }
+          // this.SET_SITE_CHECKED_ACCOUNT(site)
           // 储存选中面单
           this.SET_SHEET_CHECKED_ACCOUNT(filterSheet)
           // 储存报价数据
           this.SET_PAY_PRICE_SITE(res.result)
           // console.log('跳转充值页面')
           uni.navigateTo({
-            url: `${this.$urls.BUYSHEET}?from=eFaceAccount`
+            url: `${this.$urls.CREATEORDER}?from=eFaceAccount`
           })
         }
       } else {
         // 处理错误code弹窗（方法在mixins:priceHint）
-        this.openDialog(res.statusCode, filterSheet)
+        this.openDialog(res.statusCode, filterSheet, true)
       }
+    },
+    // 面单手机号验证成功
+    sheetCheckSuccess() {
+      this.toPaySheet(this.hintSheetItem)
     }
   }
 }
