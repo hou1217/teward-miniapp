@@ -126,7 +126,12 @@
           <text v-if="!shareAccountCount" class="applyhistory" @tap="onGoHistory">申请记录</text>
         </view>
         <view class="mosowe-invented-list">
-          <scroll-view scroll-y style="height: calc(100vh - 250rpx)" @scroll="handleScroll">
+          <scroll-view
+            scroll-y
+            style="height: calc(100vh - 250rpx)"
+            :scroll-top="scrollTopPosition"
+            @scroll="handleScroll"
+          >
             <view class="mosowe-invented-wrap" :style="{ height: itemHeight + 'px' }">
               <view class="mosowe-invented-content" :style="{ transform: 'translateY(' + offsetY + 'px)' }">
                 <view v-for="(item, index) in showList" :key="index" class="mosowe-invented-item listBox">
@@ -403,7 +408,7 @@
     <mobile-verification
       ref="mobilePopup"
       type="sheet"
-      :item="hintSheetItem"
+      :item="sheetItem"
       @success="sheetCheckSuccess"
     ></mobile-verification>
     <hint-dialog
@@ -421,19 +426,6 @@
       @contactSite="contactSite"
       @cancel="cancel"
     ></hint-dialog>
-
-    <zto-action-sheet
-      ref="actionSheet"
-      :show="showActionSheet"
-      :tips="tips"
-      :item-list="itemList"
-      :mask-closable="maskClosable"
-      :color="color"
-      :size="size"
-      :is-cancel="isCancel"
-      @click="itemClick"
-      @cancel="closeActionSheet"
-    ></zto-action-sheet>
   </view>
 </template>
 
@@ -456,7 +448,7 @@ import {
 } from '@/utils/service.js'
 import hintDialog from '@/pages/buySheet/components/hintDialog.vue'
 import { showToast, getQueryVariable } from '@/utils/util.js'
-import priceHint from '@/utils/mixins/priceHint.js'
+import priceHint from '@/pages/buySheet/mixins/priceHint.js'
 import {
   pageOwnElectronicMiniAndAppApi,
   queryElectronicPageFirstApi,
@@ -482,6 +474,8 @@ export default {
   },
   data() {
     return {
+      scrollTopPosition: 0,
+      lastScrollPosition: 0,
       moreHeight: 0,
       startIndex: 0,
       showList: [], // 展示的数据列表
@@ -612,7 +606,9 @@ export default {
         return e > scrollTop
       })
       this.startIndex = startIndex
+      this.lastScrollPosition = scrollTop
       console.log('scrollTop====', scrollTop)
+      console.log('scrollTop====', this.lastScrollPosition)
       console.log('this.itemHeights', this.itemHeights)
       console.log('this.itemHeights', this.itemHeights[startIndex])
       console.log('startIndex====', startIndex)
@@ -623,6 +619,13 @@ export default {
       } else {
         this.offsetY = 0
       }
+
+      // if (startIndex > 0) {
+      //   this.offsetY = (scrollTop - (scrollTop - this.itemHeights[startIndex - 1])) || 0
+      // } else {
+      //   this.offsetY = 0
+      // }
+      console.log('this.offsetY=====', this.offsetY)
       // if (e.detail.deltaY > 0) {
       //   this.setShowList(startIndex)
       //   await this.$nextTick()
@@ -653,7 +656,6 @@ export default {
             })
             .selectAll('.mosowe-invented-item')
             .boundingClientRect(res => {
-              console.log('changeItem', res)
               const itemHeights = res.map(dom => dom.height + 15)
               const reduceHeight = itemHeights[index] - originHeight
               const newItemHeight = this.itemHeights.map((e, i) => {
@@ -664,7 +666,6 @@ export default {
               })
               this.itemHeight += reduceHeight
               this.itemHeights = Array.from(new Set(newItemHeight))
-              console.log('this.itemHeights=============', this.itemHeights)
             })
             .exec()
         }, 100)
@@ -674,6 +675,9 @@ export default {
       this.$nextTick(() => {
         if (flag) {
           this.setShowList(0)
+          this.itemHeights = []
+          this.scrollTopPosition = 0
+          this.offsetY = 0
         } else {
           this.setShowList(this.startIndex)
         }
@@ -689,6 +693,7 @@ export default {
             .selectAll('.mosowe-invented-item')
             .boundingClientRect(res => {
               const itemHeights = res.map(dom => dom.height + 15)
+              console.log('itemHeights--------------', itemHeights)
               this.itemHeight =
                 itemHeights.reduce((prev, curr) => {
                   if (flag) {
@@ -699,6 +704,7 @@ export default {
                   }
                   return prev + curr
                 }, 0) + this.offsetY
+              console.log('this.itemHeight--------', this.itemHeight)
               this.itemHeights = Array.from(new Set(this.itemHeights))
             })
             .select('.account-has-more')
@@ -1264,28 +1270,24 @@ export default {
             (res.result.settlementMode === PAY_TYPE.SPOT && res.result.unitPrice))
         ) {
           // 储存选中网点
-          // const site = {
-          //   siteName: filterSheet.siteName,
-          //   siteCode: filterSheet.siteCode
-          // }
-          // this.SET_SITE_CHECKED_ACCOUNT(site)
+          const site = {
+            siteName: filterSheet.siteName,
+            siteCode: filterSheet.siteCode
+          }
+          this.SET_SITE_CHECKED_ACCOUNT(site)
           // 储存选中面单
           this.SET_SHEET_CHECKED_ACCOUNT(filterSheet)
           // 储存报价数据
           this.SET_PAY_PRICE_SITE(res.result)
           // console.log('跳转充值页面')
           uni.navigateTo({
-            url: `${this.$urls.CREATEORDER}?from=eFaceAccount`
+            url: `${this.$urls.BUYSHEET}?from=eFaceAccount`
           })
         }
       } else {
         // 处理错误code弹窗（方法在mixins:priceHint）
-        this.openDialog(res.statusCode, filterSheet, true)
+        this.openDialog(res.statusCode, filterSheet)
       }
-    },
-    // 面单手机号验证成功
-    sheetCheckSuccess() {
-      this.toPaySheet(this.hintSheetItem)
     }
   }
 }

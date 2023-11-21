@@ -19,7 +19,6 @@ export default {
         expressNo: '',
         expressName: ''
       },
-
       isPrint: false,
       batchPrintNum: 10
     }
@@ -444,7 +443,7 @@ export default {
           taobaoAppreciationName: '',
           taoBaoAppreciationParmInfos: []
         }
-        if (eface?.type === 'cainiao') {
+        if (eface.type === 'cainiao') {
           // const increment = this.efaceList[this.selectEface].segmentInfo.serviceInfos.filter(item => {
           // 	return item.isSelected;
           // });
@@ -525,9 +524,9 @@ export default {
           privacyList: JSON.stringify(privacyList),
           appreciationParmInfos: JSON.stringify(appreciationList),
           tbSheetInfo: JSON.stringify(tbSheetInfo),
-          staffCode: eface?.type === 'xie' ? eface.staffCode : '',
-          offLineSheetId: eface?.type === 'pu' ? eface.companyId : eface?.type === 'cainiao' ? eface.id : '',
-          eOrderType: eface?.type === 'pu' ? 1 : eface?.type === 'cainiao' ? 2 : eface?.type === 'xie' ? 4 : '',
+          staffCode: eface.type === 'xie' ? eface.staffCode : '',
+          offLineSheetId: eface.type === 'pu' ? eface.companyId : eface.type === 'cainiao' ? eface.id : '',
+          eOrderType: eface.type === 'pu' ? 1 : eface.type === 'cainiao' ? 2 : eface.type === 'xie' ? 4 : '',
           deviceId:
             app.globalData.store.getters.userLastPrinter.flag == 0
               ? null
@@ -542,7 +541,7 @@ export default {
             app.globalData.store.getters.userLastPrinter.name ||
             app.globalData.store.getters.userLastPrinter.deviceLabel ||
             null,
-          shareId: eface.shareFlag ? (eface?.type === 'pu' ? eface.electronicId : eface.id) : null,
+          shareId: eface.shareFlag ? (eface.type === 'pu' ? eface.electronicId : eface.id) : null,
           version: '4',
           shareSheetType: eface.shareFrom || '',
           takeSiteName: eface.siteName || '',
@@ -782,39 +781,97 @@ export default {
                   time = app.globalData.store.getters.grayMap.bluePrintFrontFrequenceTime
                 }
                 console.log('打印间隔：', time)
+                uni.showLoading({
+                  title: '打印中...',
+                  mask: true
+                })
                 if (isIOS) {
                   const ble = new BleUtil()
 
                   try {
                     if (!time) {
-                      await ble.print(order, isIOS)
-                      printSuccess++
+                      const printResult = await ble.print(order, isIOS)
+                      if (printResult) {
+                        printSuccess++
+                      } else {
+                        uni.hideLoading()
+                        uni.showToast({
+                          title: '打印失败',
+                          icon: 'none',
+                          mask: true
+                        })
+                        return false
+                      }
                     } else {
                       setTimeout(async () => {
-                        await ble.print(order, isIOS)
-                        printSuccess++
+                        const printResult = await ble.print(order, isIOS)
+                        if (printResult) {
+                          printSuccess++
+                        } else {
+                          uni.hideLoading()
+                          uni.showToast({
+                            title: '打印失败',
+                            icon: 'none',
+                            mask: true
+                          })
+                          return false
+                        }
                       }, time)
                     }
                   } catch (e) {
                     console.warn(e)
+                    uni.hideLoading()
+                    uni.showToast({
+                      title: '打印失败',
+                      icon: 'none',
+                      mask: true
+                    })
+                    return false
                   }
                 } else {
                   try {
                     if (!time) {
                       const ble = new BleUtil()
                       // andriodList.push(order);
-                      await ble.print([order], isIOS)
-                      printSuccess++
+                      const printResult = await ble.print([order], isIOS)
+                      if (printResult) {
+                        printSuccess++
+                      } else {
+                        uni.hideLoading()
+                        uni.showToast({
+                          title: '打印失败',
+                          icon: 'none',
+                          mask: true
+                        })
+                        return false
+                      }
                     } else {
                       setTimeout(async () => {
                         const ble = new BleUtil()
                         // andriodList.push(order);
-                        await ble.print([order], isIOS)
-                        printSuccess++
+                        const printResult = await ble.print([order], isIOS)
+                        if (printResult) {
+                          printSuccess++
+                        } else {
+                          uni.hideLoading()
+                          uni.showToast({
+                            title: '打印失败',
+                            icon: 'none',
+                            mask: true
+                          })
+                          return false
+                        }
                       }, time)
                     }
                   } catch (e) {
                     console.warn(e)
+                    uni.hideLoading()
+                    uni.showToast({
+                      title: '打印失败',
+                      icon: 'none',
+                      mask: true
+                    })
+                    return false
                   }
                 }
               }
