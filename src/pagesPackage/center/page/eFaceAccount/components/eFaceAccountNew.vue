@@ -448,7 +448,7 @@ import {
 } from '@/utils/service.js'
 import hintDialog from '@/pages/buySheet/components/hintDialog.vue'
 import { showToast, getQueryVariable } from '@/utils/util.js'
-import priceHint from '@/pages/buySheet/mixins/priceHint.js'
+import priceHint from '@/utils/mixins/priceHint.js'
 import {
   pageOwnElectronicMiniAndAppApi,
   queryElectronicPageFirstApi,
