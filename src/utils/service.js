@@ -1,6 +1,5 @@
 import { dto } from '@/utils/userDto.js'
 import utils from '@/utils/util'
-import { handleUserLogin } from '@/utils/userLogin'
 import { request, getUUID } from '@/utils/request'
 
 const { zcat } = require('./zcat.uni.min.js')
@@ -181,13 +180,10 @@ function invokeAsync(url, params) {
       const isReRquest = (params.header || {})['origin-request-unique-identification'] // 是重新请求
       const questToken =  params.header['X-Token']
       const userDto = dto.getUserDto // 本地Xtoken
-      console.log('url',url)
-      console.log('err',err)
+      
       if((err.statusCode === 401 || err.status === 401) && !isRefrehToken && !isReRquest) {
 
         // 当前请求token和本地存储的token不一致时，说明是token已经刷新过了，可直接再次补发请求
-        console.log('questToken',questToken)
-        console.log('userDto.xToken',userDto.xToken)
         if(questToken !== userDto.xToken){
             if (!params.header) item.params.header = {}
             params.header['origin-request-unique-identification'] = getUUID()
@@ -198,8 +194,6 @@ function invokeAsync(url, params) {
           const key = getUUID()
           needRefreshRequestArray[key] = { resolve, reject, url, params }
         } else {
-            const key = getUUID()
-            needRefreshRequestArray[key] = { resolve, reject, url, params }
             tokenUpdateing = true
             refreshToken().then(res2 => {
               if (!res2.status || !res2.success) {
@@ -213,22 +207,23 @@ function invokeAsync(url, params) {
                   xToken: result.token
                 }
                 
-                console.log('needRefreshRequestArray',needRefreshRequestArray)
                 // 请求中有待重新请求的，遍历请求且清除请求队列
-                if(Object.keys(needRefreshRequestArray).length>0){
-                  Object.keys(needRefreshRequestArray).forEach(key =>{
-                    const item = needRefreshRequestArray[key] || {}
-                    const { url, params, resolve, reject } = item
-                    const nowParams = params
-                    if (!nowParams.header) nowParams.header = {}
-                    nowParams.header['origin-request-unique-identification'] = getUUID()
-                    nowParams.header['X-Token'] = result.token
-                    invokeAsync(url, nowParams).then(resolve).catch(reject)
-                  })
-                }
-                needRefreshRequestArray = {}
-                tokenUpdateing = false
-                console.log('tokenUpdateing',tokenUpdateing)
+                setTimeout(() => {
+                    if(Object.keys(needRefreshRequestArray).length>0){
+                      Object.keys(needRefreshRequestArray).forEach(key =>{
+                        const item = needRefreshRequestArray[key] || {}
+                        const { url, params, resolve, reject } = item
+                        const nowParams = params
+                        if (!nowParams.header) nowParams.header = {}
+                        nowParams.header['origin-request-unique-identification'] = getUUID()
+                        nowParams.header['X-Token'] = result.token
+                        invokeAsync(url, nowParams).then(resolve).catch(reject)
+                      })
+                    }
+                    needRefreshRequestArray = {}
+                    tokenUpdateing = false
+                }, 200);
+                
                 if (!params.header) params.header = {}
                 params.header['origin-request-unique-identification'] = getUUID()
                 params.header['X-Token'] = result.token
@@ -237,7 +232,6 @@ function invokeAsync(url, params) {
             }).then(res2 => {
               resolve(res2)
             }).catch(err => {
-              console.log('errppp',err)
               uni.hideLoading()
               uni.showModal({
                 title: '温馨提示',
