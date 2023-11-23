@@ -1,219 +1,6 @@
-import { queryAnsicodeUrl, queryUnicodeUrl } from '../utils/service.js'
-
 const utils = require('@/utils/util.js')
 
 const app = getApp() // UnicodeAnsi.js文件
-// 把Unicode转成Ansi和把Ansi转换成Unicode
-
-const UnicodeChr = () => {
-  return new Promise((resolve, reject) => {
-    if (!app.globalData.unicodeChrData) {
-      queryUnicodeUrl()
-        .then(url => {
-          uni.request({
-            url: url || '',
-            success(res) {
-              console.log('加载远端UnicodeChr成功:', res)
-              app.globalData.unicodeChrData = res.data
-              resolve(app.globalData.unicodeChrData)
-            },
-            fail(res) {
-              console.log('加载远端UnicodeChr失败:', res)
-              resolve('')
-            }
-          })
-        })
-        .catch(err => {
-          resolve('')
-        })
-    } else {
-      resolve(app.globalData.unicodeChrData)
-    }
-  })
-}
-
-const AnsicodeChr = () => {
-  return new Promise((resolve, reject) => {
-    if (!app.globalData.ansicodeChrData) {
-      queryAnsicodeUrl()
-        .then(url => {
-          uni.request({
-            url: url || '',
-            success(res) {
-              console.log('加载远端AnsicodeChr成功:', res)
-              app.globalData.ansicodeChrData = res.data
-              resolve(app.globalData.ansicodeChrData || '')
-            },
-            fail(res) {
-              console.log('加载远端AnsicodeChr失败:', res)
-              resolve('')
-            }
-          })
-        })
-        .catch(err => {
-          resolve('')
-        })
-    } else {
-      resolve(app.globalData.ansicodeChrData)
-    }
-  })
-}
-
-const UnicodeToAnsi = async chrCode => {
-  var chrHex = chrCode.toString(16)
-  chrHex = `000${chrHex.toUpperCase()}`
-  chrHex = chrHex.substr(chrHex.length - 4)
-  var unicodeChr = await UnicodeChr()
-  var i = unicodeChr.indexOf(chrHex)
-
-  if (i != -1) {
-    var ansicodeChr = await AnsicodeChr()
-    chrHex = ansicodeChr.substr(i, 4)
-  }
-
-  return parseInt(chrHex, 16)
-}
-
-const AnsiToUnicode = async chrCode => {
-  var chrHex = chrCode.toString(16)
-  chrHex = `000${chrHex.toUpperCase()}`
-  chrHex = chrHex.substr(chrHex.length - 4)
-  var ansicodeChr = await AnsicodeChr()
-  var i = ansicodeChr.indexOf(chrHex)
-
-  if (i != -1) {
-    var unicodeChr = await UnicodeChr()
-    chrHex = unicodeChr.substr(i, 4)
-  }
-
-  return parseInt(chrHex, 16)
-} // 将Unicode编码的字符串，转换成Ansi编码的字符串
-
-const strUnicode2Ansi = async asContents => {
-  if (!asContents) {
-    return ''
-  }
-
-  var len1 = asContents.length
-  var temp = ''
-  for (var i = 0; i < len1; i++) {
-    var varasc = asContents.charCodeAt(i)
-    if (varasc < 0) varasc += 65536
-    if (varasc > 127) varasc = await UnicodeToAnsi(varasc)
-
-    if (varasc > 255) {
-      var varlow = varasc & 65280
-      varlow >>= 8
-      var varhigh = varasc & 255
-      temp += String.fromCharCode(varlow) + String.fromCharCode(varhigh)
-    } else {
-      temp += String.fromCharCode(varasc)
-    }
-  }
-  return temp
-} // 将Ansi编码的字符串，转换成Unicode编码的字符串
-
-const strAnsi2Unicode = async asContents => {
-  var len1 = asContents.length
-  var temp = ''
-  var chrcode
-
-  for (var i = 0; i < len1; i++) {
-    var varasc = asContents.charCodeAt(i)
-
-    if (varasc > 127) {
-      chrcode = await AnsiToUnicode((varasc << 8) + asContents.charCodeAt(++i))
-    } else {
-      chrcode = varasc
-    }
-
-    temp += String.fromCharCode(chrcode)
-  }
-
-  return temp
-} // 将Ansi编码的字符串进行Base64编码
-
-function encode64(input) {
-  var keyStr = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/='
-  var output = ''
-  var chr1
-  var chr2
-  var chr3 = ''
-  var enc1
-  var enc2
-  var enc3
-  var enc4 = ''
-  var i = 0
-
-  do {
-    chr1 = input.charCodeAt(i++)
-    chr2 = input.charCodeAt(i++)
-    chr3 = input.charCodeAt(i++)
-    enc1 = chr1 >> 2
-    enc2 = ((chr1 & 3) << 4) | (chr2 >> 4)
-    enc3 = ((chr2 & 15) << 2) | (chr3 >> 6)
-    enc4 = chr3 & 63
-
-    if (isNaN(chr2)) {
-      enc3 = enc4 = 64
-    } else if (isNaN(chr3)) {
-      enc4 = 64
-    }
-
-    output = output + keyStr.charAt(enc1) + keyStr.charAt(enc2) + keyStr.charAt(enc3) + keyStr.charAt(enc4)
-    chr1 = chr2 = chr3 = ''
-    enc1 = enc2 = enc3 = enc4 = ''
-  } while (i < input.length)
-
-  return output
-} // 将Base64编码字符串转换成Ansi编码的字符串
-
-function decode64(input) {
-  var keyStr = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/='
-  var output = ''
-  var chr1
-  var chr2
-  var chr3 = ''
-  var enc1
-  var enc2
-  var enc3
-  var enc4 = ''
-  var i = 0
-
-  if (input.length % 4 != 0) {
-    return ''
-  }
-
-  var base64test = /[^A-Za-z0-9\+\/\=]/g
-
-  if (base64test.exec(input)) {
-    return ''
-  }
-
-  do {
-    enc1 = keyStr.indexOf(input.charAt(i++))
-    enc2 = keyStr.indexOf(input.charAt(i++))
-    enc3 = keyStr.indexOf(input.charAt(i++))
-    enc4 = keyStr.indexOf(input.charAt(i++))
-    chr1 = (enc1 << 2) | (enc2 >> 4)
-    chr2 = ((enc2 & 15) << 4) | (enc3 >> 2)
-    chr3 = ((enc3 & 3) << 6) | enc4
-    output += String.fromCharCode(chr1)
-
-    if (enc3 != 64) {
-      output += String.fromCharCode(chr2)
-    }
-
-    if (enc4 != 64) {
-      output += String.fromCharCode(chr3)
-    }
-
-    chr1 = chr2 = chr3 = ''
-    enc1 = enc2 = enc3 = enc4 = ''
-  } while (i < input.length)
-
-  return output
-}
 
 class Printer {
   deviceId = null
@@ -425,17 +212,7 @@ class BleUtil {
         }
       }
     } // 先关闭适配器
-    // let isIOS = false;
-    //
-    // if (app.globalData.userSystem.indexOf('IOS') >= 0) {
-    //     isIOS = true;
-    // }
-    // if (!isIOS) {
-    // 	await this.bleWrapper.closeBluetoothAdapter();
-    // 	console.log('closeBluetoothAdapter end=======')
-    // }
     await this.bleWrapper.closeBluetoothAdapter()
-    // console.log('closeBluetoothAdapter end=======')
     // 初始化蓝牙模块
     await this.bleWrapper
       .openBluetoothAdapter()
@@ -678,9 +455,7 @@ class BleUtil {
 
   async print(order, isIOS, printer) {
     console.log(order, '打印数据') // return
-
     const target = printer || app.globalData.store.getters.connectedPrinter
-
     if (target == null) {
       return
     }
@@ -689,190 +464,54 @@ class BleUtil {
 
     if (isIOS) {
       console.log('调用了打印 IOS 系统订单')
-      // const buffer = uni.base64ToArrayBuffer(order.printCPCLToBase64);
-      // await me.bleWrapper.writeBLECharacteristicValue(target.deviceId, target.serviceId, target.characteristic ? target.characteristic.write: null, buffer);
       const cpclList = await me.createCPCLList(order)
-      cpclList.forEach(async function(instructSet) {
-        const buffer = uni.base64ToArrayBuffer(instructSet)
-        await me.bleWrapper.writeBLECharacteristicValue(
-          target.deviceId,
-          target.serviceId,
-          target.characteristic ? target.characteristic.write : null,
-          buffer
-        )
+      for (let i = 0, l = cpclList.length; i < l; i++) {
+        const buffer = uni.base64ToArrayBuffer(cpclList[i])
+        const sendResult = await me.sendBufferToDeviceWithRetry(buffer, target)
+        if (!sendResult) {
+          return false
+        }
+      }
+      return true
+    }
+    console.log('调用了打印Andriod系统订单')
+    const cpclList = await me.buildCPCLListForAndroid(order)
+    for (let i = 0, l = cpclList.length; i < l; i++) {
+      const buffer = uni.base64ToArrayBuffer(cpclList[i])
+      const sendResult = await me.sendBufferToDeviceWithRetry(buffer, target)
+      if (!sendResult) {
+        return false
+      }
+    }
+    return true
+  }
+
+  /**
+   * 将数据发送到蓝牙设备,会重复三次
+   */
+  async sendBufferToDeviceWithRetry(buffer, target) {
+    let times = 3
+    if (!buffer.byteLength) {
+      return new Promise(resolve => {
+        setTimeout(() => {
+          resolve(true)
+        }, 1000)
       })
-      utils.event.trigger('changeRepeatTag')
-    } else {
-      console.log('调用了打印Andriod系统订单')
-      const cpclList = await me.buildCPCLListForAndroid(order)
-      cpclList.forEach(async item => {
-        const buffer = uni.base64ToArrayBuffer(item)
+    }
+    while (times > 0) {
+      try {
         await this.bleWrapper.writeBLECharacteristicValue(
           target.deviceId,
           target.serviceId,
           target.characteristic ? target.characteristic.write : null,
           buffer
         )
-      })
-      utils.event.trigger('changeRepeatTag')
+        return true
+      } catch (e) {
+        times--
+      }
     }
-  }
-
-  async buildCPCLStringForAndroid(orderList) {
-    console.log('orderList', orderList)
-    const me = this
-    var instructOrders = []
-
-    for (var i = 0; i < orderList.length; i++) {
-      const order = orderList[i] // 收件人地址处理
-
-      let firstRecAddr = order.recAddress || ''
-      let secondRecAddr = ''
-      let thirdRecAddr = ''
-
-      if (firstRecAddr) {
-        console.log('firstRecAddr  000', firstRecAddr)
-
-        if (firstRecAddr.length > 50) {
-          firstRecAddr = firstRecAddr.substr(0, 50)
-          console.log('firstRecAddr  111', firstRecAddr)
-        }
-
-        if (firstRecAddr.length > 18) {
-          secondRecAddr = firstRecAddr.substr(17, firstRecAddr.length - 16)
-          console.log('secondRecAddr  333', secondRecAddr)
-          firstRecAddr = firstRecAddr.substr(0, 17)
-          console.log('firstRecAddr  444', firstRecAddr)
-        }
-
-        if (secondRecAddr.length > 18) {
-          thirdRecAddr = secondRecAddr.substr(17, secondRecAddr.length - 16)
-          console.log('thirdRecAddr  555', thirdRecAddr)
-          secondRecAddr = secondRecAddr.substr(0, 17)
-          console.log('secondRecAddr  666', secondRecAddr)
-        }
-      }
-
-      order.firstRecAddr = firstRecAddr || ''
-      order.secondRecAddr = secondRecAddr || ''
-      order.thirdRecAddr = thirdRecAddr || '' // 发件人地址处理
-
-      let firstSendAddr = order.sendAddress || ''
-      let secondSendAddr = ''
-      let thirdSendAddr = ''
-
-      if (firstSendAddr) {
-        if (firstSendAddr.length > 50) {
-          firstSendAddr = firstSendAddr.substr(0, 50)
-        }
-
-        if (firstSendAddr.length > 18) {
-          secondSendAddr = firstSendAddr.substr(17, firstSendAddr.length - 16)
-          firstSendAddr = firstSendAddr.substr(0, 17)
-        }
-
-        if (secondSendAddr.length > 18) {
-          thirdSendAddr = secondSendAddr.substr(17, secondSendAddr.length - 16)
-          secondSendAddr = secondSendAddr.substr(0, 17)
-        }
-      }
-
-      order.firstSendAddr = firstSendAddr || ''
-      order.secondSendAddr = secondSendAddr || ''
-      order.thirdSendAddr = thirdSendAddr || '' // 商品信息处理
-
-      let firstGoodsName = order.goods || ''
-      let secondGoodsName = ''
-      let thirdGoodsName = ''
-
-      if (firstGoodsName) {
-        if (firstGoodsName.length > 20) {
-          firstGoodsName = firstGoodsName.substr(0, 20)
-        }
-
-        if (firstGoodsName.length > 8) {
-          secondGoodsName = firstGoodsName.substr(7, firstGoodsName.length - 6)
-          firstGoodsName = firstGoodsName.substr(0, 7)
-        }
-
-        if (secondGoodsName.length > 8) {
-          thirdGoodsName = secondGoodsName.substr(7, secondGoodsName.length - 6)
-          secondGoodsName = secondGoodsName.substr(0, 7)
-        }
-      } // 备注处理
-
-      let firstBuyerRemark = order.buyerRemark || ''
-      let secondBuyerRemark = ''
-
-      if (firstBuyerRemark) {
-        if (firstBuyerRemark.length > 26) {
-          firstBuyerRemark = firstBuyerRemark.substr(0, 26)
-        }
-
-        if (firstBuyerRemark.length > 14) {
-          secondBuyerRemark = firstBuyerRemark.substr(13, firstBuyerRemark.length)
-          firstBuyerRemark = firstBuyerRemark.substr(0, 13)
-        }
-      } // 运单号
-
-      const billCode = order.billCode || ''
-      let instructs =
-        '! 0 560 560 1600 1\nGAP-SENSE\nLINE 0 96 560 96 1\nLINE 0 256 560 256 1\nLINE 0 336 560 336 1\nLINE 0 400 560 400 1\nLINE 0 520 560 520 1\nLINE 0 624 560 624 1\nLINE 64 400 64 768 1\nLINE 280 336 280 400 1\nLINE 280 624 280 768 1\n'
-
-      if (order.collectionMoney) {
-        instructs = `${instructs}SETMAG 3 4\nSETBOLD 0\nT 55 0 193 8 代收:￥${order.collectionMoney}\nINVERSE-LINE 193 8 559 8 63\n`
-      } else {
-        instructs = `${instructs}SETMAG 2 2\nSETBOLD 0\nT 55 0 260 8 ${order.orderType}\n`
-      }
-
-      instructs = `${instructs}SETMAG 1 1\nSETBOLD 0\nT 24 0 120 72 ${order.tid}`
-
-      if (order.orderType == undefined || order.orderType.indexOf('普通订单') < 0) {
-        instructs += '\nINVERSE-LINE 260 8 559 8 46'
-      } // 12位运单号
-
-      if (billCode.length == 12) {
-        instructs = `${instructs}\nSETMAG 2 2\nSETBOLD 0\nT 40 0 118 210 ${order.showBillCode}`
-      } else if (billCode.length == 14) {
-        // 14位
-        instructs = `${instructs}\nSETMAG 2 2\nSETBOLD 0\nT 40 0 84 210 ${order.showBillCode}`
-      } else {
-        // 16位
-        instructs = `${instructs}\nSETMAG 2 2\nSETBOLD 0\nT 40 0 54 210 ${order.showBillCode}`
-      }
-
-      instructs = `${instructs}\nSETMAG 1 1\nSETMAG 2 2\nSETBOLD 1\nT 40 0 118 272 ${order.bigPen} \nSETMAG 1 1\nSETMAG 2 2\nSETBOLD 0\nT 55 0 12 345 ${order.packgeName} \nSETMAG 1 1\nSETBOLD 1\nT 24 0 360 356 ${order.printDate} \nSETBOLD 0\nT 24 0 20 412 收\nSETBOLD 0\nT 24 0 20 436 件\nSETBOLD 0\nT 24 0 20 460 信\nSETBOLD 0\nT 24 0 20 484 息\nSETBOLD 1\nT 24 0 76 424 ${order.recMan} \nSETBOLD 1\nT 24 0 280 424 ${order.recPhone} \nSETBOLD 1\nT 24 0 76 453 ${order.firstRecAddr} \nSETBOLD 1\nT 24 0 76 477 ${order.secondRecAddr}\nSETBOLD 1\nT 24 0 76 501 ${order.thirdRecAddr} \nSETBOLD 0\nT 24 0 20 524 寄\nSETBOLD 0\nT 24 0 20 548 件\nSETBOLD 0\nT 24 0 20 572 信\nSETBOLD 0\nT 24 0 20 596 息\nSETBOLD 0\nT 20 0 72 536 ${order.sendMan}\nSETBOLD 0\nT 20 0 280 536 ${order.sendPhone} \nSETBOLD 0\nT 20 0 72 566 ${order.firstSendAddr} \nSETBOLD 0\nT 20 0 72 586 ${order.secondSendAddr} \nSETBOLD 0\nT 20 0 72 606 ${order.thirdSendAddr} \nSETBOLD 0\nT 24 0 20 688 服\nSETBOLD 0\nT 24 0 20 712 务\nSETBOLD 0\nT 55 0 76 654 内容品名：\nSETBOLD 0\nT 55 0 150 654 ${order.goods} \nSETBOLD 0\nT 55 0 76 678 计费重量：${order.weight}（kg）\nSETBOLD 0\nT 55 0 76 702 声明价值：￥\nSETBOLD 0\nT 55 0 76 726 代收金额：￥${order.collectionMoney}\nSETBOLD 0\nT 24 0 304 636 签收人/ 签收时间\nSETBOLD 1\nT 32 0 440 720 已验视` // 12位运单号
-
-      if (billCode.length == 12) {
-        instructs = `${instructs}\nBARCODE 128 3 1 90 80 112 ${billCode}`
-      } else if (billCode.length == 14) {
-        // 14位
-        instructs = `${instructs}\nBARCODE 128 3 1 90 64 112 ${billCode}`
-      } else {
-        // 16位
-        instructs = `${instructs}\nBARCODE 128 3 1 90 38 112 ${billCode}`
-      }
-
-      instructs = `${instructs}\nLINE 0 904 560 904 1\nLINE 0 972 560 972 1\nLINE 0 1092 560 1092 1\nLINE 0 1120 560 1120 1\nLINE 280 904 280 1092 1\nLINE 224 1092 224 1168 1\nLINE 336 1092 336 1168 1\nLINE 448 1092 448 1168 1\nSETBOLD 0\nT 55 0 58 955 ${order.showBillCode}\nSETBOLD 0\nT 55 0 288 928 ${order.tid} \nSETBOLD 0\nT 55 0 8 982 收件方信息\nSETBOLD 0\nT 55 0 8 1003 ${order.recMan}${order.recPhone} \nSETBOLD 0\nT 55 0 8 1024 ${order.firstRecAddr} \nSETBOLD 0\nT 55 0 8 1040 ${order.secondRecAddr} \nSETBOLD 0\nT 55 0 8 1056 ${order.thirdRecAddr} \nSETBOLD 0\nT 55 0 288 982 寄件方信息\nSETBOLD 0\nT 55 0 288 1003 ${order.sendMan}${order.sendPhone} \nSETBOLD 0\nT 55 0 288 1024 ${order.firstSendAddr} \nSETBOLD 0\nT 55 0 288 1040 ${order.secondSendAddr} \nSETBOLD 0\nT 55 0 288 1056 ${order.thirdSendAddr} \nSETBOLD 0\nT 55 0 80 1098 备注\nSETBOLD 0\nT 55 0 8 1138 ${firstBuyerRemark} \nSETBOLD 0\nT 55 0 8 1154 ${secondBuyerRemark} \nSETBOLD 0\nT 55 0 234 1098 计费重量(kg) \nSETBOLD 0\nT 55 0 240 1138 ${order.weight}\nSETBOLD 0\nT 55 0 346 1098 声明价值(￥) \nSETBOLD 0\nT 55 0 458 1098 代收金额(￥) \nSETBOLD 0\nT 55 0 464 1138 ${order.collectionMoney}\nSETBOLD 0\nSETBOLD 0\nSETBOLD 0\nBARCODE 128 1 1 40 8 910 ${billCode}\nLINE 0 1272 560 1272 1\nLINE 0 1392 560 1392 1\nLINE 0 1440 560 1440 1\nLINE 0 1508 560 1508 1\nLINE 280 1168 280 1392 1\nLINE 112 1392 112 1508 1\nLINE 224 1392 224 1508 1\nLINE 336 1392 336 1508 1\nLINE 448 1392 448 1508 1\nLINE 280 1508 280 1600 1\nSETBOLD 0\nT 55 0 40 1246 ${order.showBillCode}\nSETBOLD 0\nT 55 0 8 1280 收件方信息\nSETBOLD 0\nT 55 0 8 1304 ${order.recMan}${order.recPhone} \nSETBOLD 0\nT 55 0 8 1328 ${order.firstRecAddr} \nSETBOLD 0\nT 55 0 8 1344 ${order.secondRecAddr} \nSETBOLD 0\nT 55 0 8 1360 ${order.thirdRecAddr} \nSETBOLD 0\nT 55 0 288 1280 寄件方信息\nSETBOLD 0\nT 55 0 288 1304 ${order.sendMan}${order.sendPhone} \nSETBOLD 0\nT 55 0 288 1328 ${order.firstSendAddr} \nSETBOLD 0\nT 55 0 288 1344 ${order.secondSendAddr} \nSETBOLD 0\nT 55 0 288 1360 ${order.thirdSendAddr} \nSETBOLD 0\n  T 55 0 20 1408 内容品名\nSETBOLD 0\nT 55 0 8 1448 ${firstGoodsName} \nSETBOLD 0\nT 55 0 8 1464 ${secondGoodsName} \nSETBOLD 0\nT 55 0 8 1480 ${thirdGoodsName} \nSETBOLD 0\nT 55 0 122 1408 计费重量(kg) \nSETBOLD 0\nT 55 0 128 1448 ${order.weight}\nSETBOLD 0\nT 55 0 234 1408 声明价值(￥) \nSETBOLD 0\nT 55 0 346 1408 代收金额(￥) \nSETBOLD 0\nT 55 0 352 1448 ${order.collectionMoney}\nSETBOLD 0\nT 55 0 458 1408 运费(￥) \nSETBOLD 0\nSETBOLD 0\nSETBOLD 0\nSETBOLD 0\nSETBOLD 0\nSETBOLD 0\nT 55 0 8 1518 打印时间\nSETBOLD 0\nT 55 0 8 1542 ${order.printTime} \nSETBOLD 0\nT 55 0 288 1518 快递员签名/ 签名时间\nSETBOLD 0\nT 55 0 412 1552        月       日\nBARCODE 128 1 1 60 8 1184 ${billCode}\nFORM\nPRINT\n`
-      console.log('instructs', instructs.length)
-      let instructStr = await strUnicode2Ansi(instructs)
-      console.log('instructStr', instructStr.length)
-      if (!instructStr) {
-        instructStr = ''
-      }
-      while (instructStr.length > 20) {
-        instructOrders.push(instructStr.substr(0, 20))
-        instructStr = instructStr.substring(20, instructStr.length)
-      }
-
-      instructOrders.push(instructStr)
-    }
-
-    console.log('instructOrders', instructOrders.length)
-    return instructOrders.map((instructSet, index) => {
-      const result = encode64(instructSet)
-      return result
-    })
+    return false
   }
 
   async buildCPCLListForAndroid(orderList) {
@@ -895,20 +534,13 @@ class BleUtil {
     }
     console.log('instructOrders', instructOrders.length)
     return instructOrders
-
-    // return instructOrders.map((instructSet, index) => {
-    //     const result = encode64(instructSet);
-    //     return result;
-    // });
   }
 
   async createCPCLList(order) {
     const lstResult = []
-    console.log('order', order) // let strCPCL = this.createCPCLString(order);
+    console.log('order', order)
 
     let strCPCL = order.printCPCLToBase64 || ''
-    // let strAnsi = await strUnicode2Ansi(strCPCL);
-    // let strResult = encode64(strAnsi);
     while (strCPCL.length > 100) {
       lstResult.push(strCPCL.substr(0, 100))
       strCPCL = strCPCL.substring(100, strCPCL.length)
@@ -916,343 +548,6 @@ class BleUtil {
     lstResult.push(strCPCL)
     console.log('lstResult', lstResult.length)
     return lstResult
-  }
-
-  createCPCLString(order) {
-    // 收件人地址处理
-    let firstRecAddr = order.recAddress || ''
-    let secondRecAddr = ''
-    let thirdRecAddr = ''
-    console.log('firstRecAddr  ', firstRecAddr)
-
-    if (firstRecAddr) {
-      if (firstRecAddr.length > 50) {
-        firstRecAddr = firstRecAddr.substr(0, 50)
-        console.log('firstRecAddr  000', firstRecAddr)
-      }
-
-      if (firstRecAddr.length > 18) {
-        secondRecAddr = firstRecAddr.substr(17, firstRecAddr.length - 16)
-        console.log('secondRecAddr  111', secondRecAddr)
-        firstRecAddr = firstRecAddr.substr(0, 17)
-        console.log('firstRecAddr  222', firstRecAddr)
-      }
-
-      if (secondRecAddr.length > 18) {
-        thirdRecAddr = secondRecAddr.substr(17, secondRecAddr.length - 16)
-        console.log('thirdRecAddr  333', thirdRecAddr)
-        secondRecAddr = secondRecAddr.substr(0, 17)
-        console.log('secondRecAddr  444', secondRecAddr)
-      }
-    }
-
-    order.firstRecAddr = firstRecAddr || ''
-    order.secondRecAddr = secondRecAddr || ''
-    order.thirdRecAddr = thirdRecAddr || '' // 发件人地址处理
-
-    let firstSendAddr = order.sendAddress || ''
-    let secondSendAddr = ''
-    let thirdSendAddr = ''
-
-    if (firstSendAddr) {
-      if (firstSendAddr.length > 50) {
-        firstSendAddr = firstSendAddr.substr(0, 50)
-      }
-
-      if (firstSendAddr.length > 18) {
-        secondSendAddr = firstSendAddr.substr(17, firstSendAddr.length - 16)
-        firstSendAddr = firstSendAddr.substr(0, 17)
-      }
-
-      if (secondSendAddr.length > 18) {
-        thirdSendAddr = secondSendAddr.substr(17, secondSendAddr.length - 16)
-        secondSendAddr = secondSendAddr.substr(0, 17)
-      }
-    }
-
-    order.firstSendAddr = firstSendAddr || ''
-    order.secondSendAddr = secondSendAddr || ''
-    order.thirdSendAddr = thirdSendAddr || '' // 商品信息处理
-
-    let firstGoodsName = order.goods || ''
-    let secondGoodsName = ''
-    let thirdGoodsName = ''
-
-    if (firstGoodsName) {
-      if (firstGoodsName.length > 20) {
-        firstGoodsName = firstGoodsName.substr(0, 20)
-      }
-
-      if (firstGoodsName.length > 8) {
-        secondGoodsName = firstGoodsName.substr(7, firstGoodsName.length - 6)
-        firstGoodsName = firstGoodsName.substr(0, 7)
-      }
-
-      if (secondGoodsName.length > 8) {
-        thirdGoodsName = secondGoodsName.substr(7, secondGoodsName.length - 6)
-        secondGoodsName = secondGoodsName.substr(0, 7)
-      }
-    } // 备注处理
-
-    let firstBuyerRemark = order.buyerRemark || ''
-    let secondBuyerRemark = ''
-
-    if (firstBuyerRemark) {
-      if (firstBuyerRemark.length > 26) {
-        firstBuyerRemark = firstBuyerRemark.substr(0, 26)
-      }
-
-      if (firstBuyerRemark.length > 14) {
-        secondBuyerRemark = firstBuyerRemark.substr(13, firstBuyerRemark.length)
-        firstBuyerRemark = firstBuyerRemark.substr(0, 13)
-      }
-    } // 运单号
-
-    const billCode = order.billCode || ''
-    const me = this
-    let instructs = `! 0 560 560 1600 1\n`
-    instructs += `GAP-SENSE\n`
-    instructs += `LINE 0 96 560 96 1\n`
-    instructs += `LINE 0 256 560 256 1\n`
-    instructs += `LINE 0 336 560 336 1\n`
-    instructs += `LINE 0 400 560 400 1\n`
-    instructs += `LINE 0 520 560 520 1\n`
-    instructs += `LINE 0 624 560 624 1\n`
-    instructs += `LINE 64 400 64 768 1\n`
-    instructs += `LINE 280 336 280 400 1\n`
-    instructs += `LINE 280 624 280 768 1\n`
-
-    if (order.collectionMoney) {
-      instructs += `SETMAG 3 4\n`
-      instructs += `SETBOLD 0\n`
-      instructs += `T 55 0 193 8 代收:￥${order.collectionMoney}\n`
-      instructs += `INVERSE-LINE 193 8 559 8 63\n`
-    } else if (order.orderType == undefined || order.orderType.indexOf('普通订单') < 0) {
-      instructs += `SETMAG 3 4\n`
-      instructs += `SETBOLD 0\n`
-      instructs += `T 55 0 260 8 ${order.orderType}\n`
-      instructs += `INVERSE-LINE 260 8 559 8 63\n`
-    } else {
-      instructs += `SETMAG 2 2\n`
-      instructs += `SETBOLD 0\n`
-      instructs += `T 55 0 260 8 ${order.orderType}\n`
-    }
-
-    instructs += `SETMAG 1 1\n`
-    instructs += `SETBOLD 0\n`
-    instructs += `T 24 0 120 72 ${order.tid}\n` // 12位运单号
-
-    if (billCode.length == 12) {
-      instructs += `SETMAG 2 2\n`
-      instructs += `SETBOLD 0\n`
-      instructs += `T 40 0 118 210 ${order.showBillCode}\n`
-    } else if (billCode.length == 14) {
-      // 14位
-      instructs += `SETMAG 2 2\n`
-      instructs += `SETBOLD 0\n`
-      instructs += `T 40 0 84 210 ${order.showBillCode}\n`
-    } else {
-      // 16位
-      instructs += `SETMAG 2 2\n`
-      instructs += `SETBOLD 0\n`
-      instructs += `T 40 0 54 210 ${order.showBillCode}\n`
-    } // instructs += `SETMAG 1 1\n`;
-
-    instructs += `SETMAG 2 2\n`
-    instructs += `SETBOLD 1\n`
-    instructs += `T 40 0 118 272 ${order.bigPen}\n` // instructs += `SETMAG 1 1\n`;
-
-    instructs += `SETMAG 2 2\n`
-    instructs += `SETBOLD 0\n`
-    instructs += `T 55 0 12 345 ${order.packgeName}\n`
-    instructs += `SETMAG 1 1\n`
-    instructs += `SETBOLD 1\n`
-    instructs += `T 24 0 360 356 ${order.printDate}\n`
-    instructs += `SETBOLD 0\n`
-    instructs += `T 24 0 20 412 收\n`
-    instructs += `SETBOLD 0\n`
-    instructs += `T 24 0 20 436 件\n`
-    instructs += `SETBOLD 0\n`
-    instructs += `T 24 0 20 460 信\n`
-    instructs += `SETBOLD 0\n`
-    instructs += `T 24 0 20 484 息\n`
-    instructs += `SETBOLD 1\n`
-    instructs += `T 24 0 76 424 ${order.recMan}\n`
-    instructs += `SETBOLD 1\n`
-    instructs += `T 24 0 280 424 ${order.recPhone}\n`
-    instructs += `SETBOLD 1\n`
-    instructs += `T 24 0 76 453 ${order.firstRecAddr}\n`
-    instructs += `SETBOLD 1\n`
-    instructs += `T 24 0 76 477 ${order.secondRecAddr}\n`
-    instructs += `SETBOLD 1\n`
-    instructs += `T 24 0 76 501 ${order.thirdRecAddr}\n`
-    instructs += `SETBOLD 0\n`
-    instructs += `T 24 0 20 524 寄\n`
-    instructs += `SETBOLD 0\n`
-    instructs += `T 24 0 20 548 件\n`
-    instructs += `SETBOLD 0\n`
-    instructs += `T 24 0 20 572 信\n`
-    instructs += `SETBOLD 0\n`
-    instructs += `T 24 0 20 596 息\n`
-    instructs += `SETBOLD 0\n`
-    instructs += `T 20 0 72 536 ${order.sendMan}\n`
-    instructs += `SETBOLD 0\n`
-    instructs += `T 20 0 280 536 ${order.sendPhone}\n`
-    instructs += `SETBOLD 0\n`
-    instructs += `T 20 0 72 566 ${order.firstSendAddr}\n`
-    instructs += `SETBOLD 0\n`
-    instructs += `T 20 0 72 586 ${order.secondSendAddr}\n`
-    instructs += `SETBOLD 0\n`
-    instructs += `T 20 0 72 606 ${order.thirdSendAddr}\n`
-    instructs += `SETBOLD 0\n`
-    instructs += `T 24 0 20 688 服\n`
-    instructs += `SETBOLD 0\n`
-    instructs += `T 24 0 20 712 务\n`
-    instructs += `SETBOLD 0\n`
-    instructs += `T 55 0 76 654 内容品名：\n`
-    instructs += `SETBOLD 0\n`
-    instructs += `T 55 0 146 654 ${order.goods} \n`
-    instructs += `SETBOLD 0\n`
-    instructs += `T 55 0 76 678 计费重量：${order.weight}（kg）\n`
-    instructs += `SETBOLD 0\n`
-    instructs += `T 55 0 76 702 声明价值：￥\n`
-    instructs += `SETBOLD 0\n`
-    instructs += `T 55 0 76 726 代收金额：￥${order.collectionMoney}\n`
-    instructs += `SETBOLD 0\n`
-    instructs += `T 24 0 304 636 签收人/签收时间\n`
-    instructs += `SETBOLD 1\n`
-    instructs += `T 32 0 440 720 已验视\n` // 12位运单号
-
-    if (billCode.length == 12) {
-      instructs += `BARCODE 128 3 1 90 80 112 ${billCode}\n`
-    } else if (billCode.length == 14) {
-      // 14位
-      instructs += `BARCODE 128 3 1 90 64 112 ${billCode}\n`
-    } else {
-      // 16位
-      instructs += `BARCODE 128 3 1 90 38 112 ${billCode}\n`
-    }
-
-    instructs += `LINE 0 904 560 904 1\n`
-    instructs += `LINE 0 972 560 972 1\n`
-    instructs += `LINE 0 1092 560 1092 1\n`
-    instructs += `LINE 0 1120 560 1120 1\n`
-    instructs += `LINE 280 904 280 1092 1\n`
-    instructs += `LINE 224 1092 224 1168 1\n`
-    instructs += `LINE 336 1092 336 1168 1\n`
-    instructs += `LINE 448 1092 448 1168 1\n`
-    instructs += `SETBOLD 0\n`
-    instructs += `T 55 0 58 955 ${order.showBillCode}\n`
-    instructs += `SETBOLD 0\n`
-    instructs += `T 55 0 288 928 ${order.tid}\n`
-    instructs += `SETBOLD 0\n`
-    instructs += `T 55 0 8 982 收件方信息\n`
-    instructs += `SETBOLD 0\n`
-    instructs += `T 55 0 8 1003 ${order.recMan} ${order.recPhone}\n`
-    instructs += `SETBOLD 0\n`
-    instructs += `T 55 0 8 1024 ${order.firstRecAddr}\n`
-    instructs += `SETBOLD 0\n`
-    instructs += `T 55 0 8 1040 ${order.secondRecAddr}\n`
-    instructs += `T 55 0 8 1056 ${order.thirdRecAddr}\n`
-    instructs += `SETBOLD 0\n`
-    instructs += `T 55 0 288 982 寄件方信息\n`
-    instructs += `SETBOLD 0\n`
-    instructs += `T 55 0 288 1003 ${order.sendMan} ${order.sendPhone}\n`
-    instructs += `SETBOLD 0\n`
-    instructs += `T 55 0 288 1024 ${order.firstSendAddr}\n`
-    instructs += `SETBOLD 0\n`
-    instructs += `T 55 0 288 1040 ${order.secondSendAddr}\n`
-    instructs += `SETBOLD 0\n`
-    instructs += `T 55 0 288 1056 ${order.thirdSendAddr}\n`
-    instructs += `SETBOLD 0\n`
-    instructs += `T 55 0 80 1098 备注\n`
-    instructs += `SETBOLD 0\n`
-    instructs += `T 55 0 8 1138 ${firstBuyerRemark}\n`
-    instructs += `SETBOLD 0\n`
-    instructs += `T 55 0 8 1154 ${secondBuyerRemark}\n`
-    instructs += `SETBOLD 0\n`
-    instructs += `T 55 0 234 1098 计费重量(kg) \n`
-    instructs += `SETBOLD 0\n`
-    instructs += `T 55 0 240 1138 ${order.weight} \n`
-    instructs += `SETBOLD 0\n`
-    instructs += `T 55 0 346 1098 声明价值(￥)\n`
-    instructs += `SETBOLD 0\n`
-    instructs += `T 55 0 458 1098 代收金额(￥) \n`
-    instructs += `SETBOLD 0\n`
-    instructs += `T 55 0 464 1138 ${order.collectionMoney} \n` // instructs += `SETBOLD 0\n`;
-    // instructs += `SETBOLD 0\n`;
-
-    instructs += `SETBOLD 0\n`
-    instructs += `BARCODE 128 1 1 40 8 910 ${billCode}\n`
-    instructs += `LINE 0 1272 560 1272 1\n`
-    instructs += `LINE 0 1392 560 1392 1\n`
-    instructs += `LINE 0 1440 560 1440 1\n`
-    instructs += `LINE 0 1508 560 1508 1\n`
-    instructs += `LINE 280 1168 280 1392 1\n`
-    instructs += `LINE 112 1392 112 1508 1\n`
-    instructs += `LINE 224 1392 224 1508 1\n`
-    instructs += `LINE 336 1392 336 1508 1\n`
-    instructs += `LINE 448 1392 448 1508 1\n`
-    instructs += `LINE 280 1508 280 1600 1\n`
-    instructs += `SETBOLD 0\n`
-    instructs += `T 55 0 40 1246 ${order.showBillCode}\n`
-    instructs += `SETBOLD 0\n`
-    instructs += `T 55 0 8 1280 收件方信息\n`
-    instructs += `SETBOLD 0\n`
-    instructs += `T 55 0 8 1304 ${order.recMan} ${order.recPhone}\n`
-    instructs += `SETBOLD 0\n`
-    instructs += `T 55 0 8 1328 ${order.firstRecAddr}\n`
-    instructs += `SETBOLD 0\n`
-    instructs += `T 55 0 8 1344 ${order.secondRecAddr}\n`
-    instructs += `SETBOLD 0\n`
-    instructs += `T 55 0 8 1360 ${order.thirdRecAddr}\n`
-    instructs += `SETBOLD 0\n`
-    instructs += `T 55 0 288 1280 寄件方信息\n`
-    instructs += `SETBOLD 0\n`
-    instructs += `T 55 0 288 1304 ${order.sendMan} ${order.sendPhone}\n`
-    instructs += `SETBOLD 0\n`
-    instructs += `T 55 0 288 1328 ${order.firstSendAddr}\n`
-    instructs += `SETBOLD 0\n`
-    instructs += `T 55 0 288 1344 ${order.secondSendAddr}\n`
-    instructs += `SETBOLD 0\n`
-    instructs += `T 55 0 288 1360 ${order.thirdSendAddr}\n`
-    instructs += `SETBOLD 0\n`
-    instructs += `T 55 0 20 1408 内容品名\n`
-    instructs += `SETBOLD 0\n`
-    instructs += `T 55 0 8 1448 ${firstGoodsName}\n`
-    instructs += `SETBOLD 0\n`
-    instructs += `T 55 0 8 1464 ${secondGoodsName} \n`
-    instructs += `SETBOLD 0\n`
-    instructs += `T 55 0 8 1480 ${thirdGoodsName}\n`
-    instructs += `SETBOLD 0\n`
-    instructs += `T 55 0 122 1408 计费重量(kg) \n`
-    instructs += `SETBOLD 0\n`
-    instructs += `T 55 0 128 1448 ${order.weight} \n`
-    instructs += `SETBOLD 0\n`
-    instructs += `T 55 0 234 1408 声明价值(￥)\n`
-    instructs += `SETBOLD 0\n`
-    instructs += `T 55 0 346 1408 代收金额(￥) \n`
-    instructs += `SETBOLD 0\n`
-    instructs += `T 55 0 352 1448 ${order.collectionMoney} \n`
-    instructs += `SETBOLD 0\n`
-    instructs += `T 55 0 458 1408 运费(￥)\n` // instructs += `SETBOLD 0\n`;
-    // instructs += `SETBOLD 0\n`;
-    // instructs += `SETBOLD 0\n`;
-    // instructs += `SETBOLD 0\n`;
-    // instructs += `SETBOLD 0\n`;
-
-    instructs += `SETBOLD 0\n`
-    instructs += `T 55 0 8 1518 打印时间\n`
-    instructs += `SETBOLD 0\n`
-    instructs += `T 55 0 8 1542 ${order.printTime}\n`
-    instructs += `SETBOLD 0\n`
-    instructs += `T 55 0 288 1518 快递员签名/签名时间\n`
-    instructs += `SETBOLD 0\n`
-    instructs += `T 55 0 412 1552        月       日\n`
-    instructs += `BARCODE 128 1 1 60 8 1184 ${billCode}\n`
-    instructs += `FORM\n`
-    instructs += `PRINT\n`
-    return instructs
   }
 }
 

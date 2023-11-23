@@ -15,8 +15,8 @@ export default {
     this.globalData.query = obj.query
     this.globalData.scene = obj.scene // 订单信息转指令所需要code
     // #ifdef  MP-WEIXIN
-    loadUnicodeChr(1)
-    loadAnsicodeChr(1) // 加载省-市-区基础数据
+    // loadUnicodeChr(1)
+    // loadAnsicodeChr(1) // 加载省-市-区基础数据
     // #endif
     loadRegionData() // 判断是否支持蓝牙
     loadSystemInfo(this)
