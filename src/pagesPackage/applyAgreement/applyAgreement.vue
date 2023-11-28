@@ -277,59 +277,57 @@ export default {
        */
       papers: [
         {
-          pattern:
-            '(^[1-9]\\d{5}(18|19|([23]\\d))\\d{2}((0[1-9])|(10|11|12))(([0-2][1-9])|10|20|30|31)\\d{3}[0-9Xx]$)|(^[1-9]\\d{5}\\d{2}((0[1-9])|(10|11|12))(([0-2][1-9])|10|20|30|31)\\d{2}$)',
+          pattern: '(^\\d{15}$)|(^\\d{18}$)|(^\\d{17}(\\d|X|x)$)',
           value: '01',
           title: '居民身份证'
         },
         {
-          pattern:
-            '(^[1-9]\\d{5}(18|19|([23]\\d))\\d{2}((0[1-9])|(10|11|12))(([0-2][1-9])|10|20|30|31)\\d{3}[0-9Xx]$)|(^[1-9]\\d{5}\\d{2}((0[1-9])|(10|11|12))(([0-2][1-9])|10|20|30|31)\\d{2}$)',
+          pattern: '(^\\d{15}$)|(^\\d{18}$)|(^\\d{17}(\\d|X|x)$)',
           value: '02',
           title: '临时居民身份证'
         },
         {
-          pattern: '(^[a-zA-Z0-9]{3,21}$)',
+          pattern: '(^\\d{15}$)|(^\\d{18}$)|(^\\d{17}(\\d|X|x)$)',
           value: '03',
           title: '户口薄'
         },
         {
-          pattern: '(^[EeKkGgDdSsPpHh]\\d{8}$)|(^(([Ee][a-fA-F])|([DdSsPp][Ee])|([Kk][Jj])|([Mm][Aa])|(1[45]))\\d{7}$)',
+          pattern: '^[a-zA-Z]\\d{7,8}$',
           value: '04',
           title: '中国公民护照'
         },
         {
-          pattern: '(^[a-zA-Z0-9]{2,9}$)',
+          pattern: '^[a-zA-Z0-9]{2,9}$',
           value: '05',
           title: '外国公民护照'
         },
         {
-          pattern: '(^[\\u4E00-\\u9FA5](字第)([0-9a-zA-Z]{4,8})(号?)$)',
+          pattern: '(^\\d{15}$)|(^\\d{18}$)|(^\\d{17}(\\d|X|x)$)',
           value: '06',
           title: '中国人民解放军军人身份证件'
         },
         {
-          pattern: '(^[\\u4E00-\\u9FA5](字第)([0-9a-zA-Z]{4,8})(号?)$)',
+          pattern: '(^\\d{15}$)|(^\\d{18}$)|(^\\d{17}(\\d|X|x)$)',
           value: '07',
           title: '中国人民武装警察身份证件'
         },
         {
-          pattern: '(^(H|h|M|m)\\d{8,10}$)',
+          pattern: '^(H|h|M|m)\\d{8,10}$',
           value: '08',
           title: '港澳居民来往内地通行证'
         },
         {
-          pattern: '(^\\d{8}$)',
+          pattern: '^\\d{8}$',
           value: '09',
           title: '台湾居民来往大陆通行证'
         },
         {
-          pattern: '(^8[123]0000(?:19|20)\\d{2}(?:0[1-9]|1[0-2])(?:0[1-9]|[12]\\d|3[01])\\d{3}[\\dX]$)',
+          pattern: '(^\\d{15}$)|(^\\d{18}$)|(^\\d{17}(\\d|X|x)$)',
           value: '10',
           title: '港澳台居住证'
         },
         {
-          pattern: '(^9(\\d{5})(\\d{4})(\\d{2})(\\d{2})(\\d{3})([0-9]|X|x)$)',
+          pattern: '9(\\d{5})(\\d{4})(\\d{2})(\\d{2})(\\d{3})([0-9]|X|x)',
           value: '11',
           title: '外国人永久居留身份证'
         }
@@ -388,10 +386,6 @@ export default {
   },
   computed: {
     nameMaxLength() {
-      // const { papersIndex } = this
-      // if (papersIndex === 8) {
-      //   return 32
-      // }
       return 32
     }
   },
@@ -557,7 +551,7 @@ export default {
           if (res.status) {
             const result = res.result && Array.isArray(res.result) ? res.result : []
             if (result.length > 0) {
-              // this.papers = result
+              this.papers = result
             }
           }
         })
