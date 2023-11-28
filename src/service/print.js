@@ -782,39 +782,97 @@ export default {
                   time = app.globalData.store.getters.grayMap.bluePrintFrontFrequenceTime
                 }
                 console.log('打印间隔：', time)
+                uni.showLoading({
+                  title: '打印中...',
+                  mask: true
+                })
                 if (isIOS) {
                   const ble = new BleUtil()
 
                   try {
                     if (!time) {
-                      await ble.print(order, isIOS)
-                      printSuccess++
+                      const printResult = await ble.print(order, isIOS)
+                      if (printResult) {
+                        printSuccess++
+                      } else {
+                        uni.hideLoading()
+                        uni.showToast({
+                          title: '打印失败',
+                          icon: 'none',
+                          mask: true
+                        })
+                        return false
+                      }
                     } else {
                       setTimeout(async () => {
-                        await ble.print(order, isIOS)
-                        printSuccess++
+                        const printResult = await ble.print(order, isIOS)
+                        if (printResult) {
+                          printSuccess++
+                        } else {
+                          uni.hideLoading()
+                          uni.showToast({
+                            title: '打印失败',
+                            icon: 'none',
+                            mask: true
+                          })
+                          return false
+                        }
                       }, time)
                     }
                   } catch (e) {
                     console.warn(e)
+                    uni.hideLoading()
+                    uni.showToast({
+                      title: '打印失败',
+                      icon: 'none',
+                      mask: true
+                    })
+                    return false
                   }
                 } else {
                   try {
                     if (!time) {
                       const ble = new BleUtil()
                       // andriodList.push(order);
-                      await ble.print([order], isIOS)
-                      printSuccess++
+                      const printResult = await ble.print([order], isIOS)
+                      if (printResult) {
+                        printSuccess++
+                      } else {
+                        uni.hideLoading()
+                        uni.showToast({
+                          title: '打印失败',
+                          icon: 'none',
+                          mask: true
+                        })
+                        return false
+                      }
                     } else {
                       setTimeout(async () => {
                         const ble = new BleUtil()
                         // andriodList.push(order);
-                        await ble.print([order], isIOS)
-                        printSuccess++
+                        const printResult = await ble.print([order], isIOS)
+                        if (printResult) {
+                          printSuccess++
+                        } else {
+                          uni.hideLoading()
+                          uni.showToast({
+                            title: '打印失败',
+                            icon: 'none',
+                            mask: true
+                          })
+                          return false
+                        }
                       }, time)
                     }
                   } catch (e) {
                     console.warn(e)
+                    uni.hideLoading()
+                    uni.showToast({
+                      title: '打印失败',
+                      icon: 'none',
+                      mask: true
+                    })
+                    return false
                   }
                 }
               }
@@ -988,8 +1046,7 @@ export default {
         if (res.message.indexOf('未实名') > -1) {
           uni.showModal({
             title: '温馨提示',
-            content: `您的实名信息已失效，请重新
-填写实名信息`,
+            content: `您的实名信息已失效，请重新填写实名信息`,
             cancelText: '取消',
             confirmText: '去实名',
             cancelColor: '#333333',

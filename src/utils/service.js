@@ -1,15 +1,14 @@
 import { dto } from '@/utils/userDto.js'
 import utils from '@/utils/util'
-import { handleUserLogin } from '@/utils/userLogin'
 import { request, getUUID } from '@/utils/request'
 
 const { zcat } = require('./zcat.uni.min.js')
 
 const CONTENT_TYPE = 'application/x-www-form-urlencoded; charset=UTF-8'
 
-export const ENV = 'test'
+export const ENV = 'pro'
 
-const TAG = uni.getStorageSync('TAGValue') || 'kdgjv32280fat'
+const TAG = uni.getStorageSync('TAGValue') || 'kdgjv32450fat'
 
 export const baseUrl = {
   dev: 'https://kdgjxcx.gw-dev.ztosys.com',
@@ -170,7 +169,8 @@ export const pcHost = {
   test3: 'https://yundadan2.test.ztosys.com',
   pre: 'https://yundadan.zto.com'
 }[ENV]
-
+let tokenUpdateing = false
+let needRefreshRequestArray = {}
 function invokeAsync(url, params) {
   return new Promise((resolve, reject) => {
     request(url, params).then(res => {
@@ -178,48 +178,87 @@ function invokeAsync(url, params) {
     }).catch(err => {
       const isRefrehToken = url.endsWith('/refreshTokenNew') // 是刷新token
       const isReRquest = (params.header || {})['origin-request-unique-identification'] // 是重新请求
-      if ((err.statusCode === 401 || err.status === 401) && !isRefrehToken && !isReRquest) {
-        refreshToken().then(res2 => {
-          if (!res2.status || !res2.success) {
-            // 刷新token未成功, 需要抛异常出去, 弹出重新登录弹框
-            throw new Error(res2)
-          } else {
-            const result = res2.result || {}
-            const userDto = dto.getUserDto || {}
-            dto.setUserDto = {
-              ...userDto,
-              xToken: result.token
-            }
-            if (!params.header) params.header = {}
+      const questToken =  params.header['X-Token']
+      const userDto = dto.getUserDto // 本地Xtoken
+      
+      if((err.statusCode === 401 || err.status === 401) && !isRefrehToken && !isReRquest) {
+
+        // 当前请求token和本地存储的token不一致时，说明是token已经刷新过了，可直接再次补发请求
+        if(questToken !== userDto.xToken){
+            if (!params.header) item.params.header = {}
             params.header['origin-request-unique-identification'] = getUUID()
-            params.header['X-Token'] = result.token
+            params.header['X-Token'] = userDto.xToken
             return invokeAsync(url, params)
-          }
-        }).then(res2 => {
-          resolve(res2)
-        }).catch(err => {
-          uni.hideLoading()
-          uni.showModal({
-            title: '温馨提示',
-            content: '登录后才可进行更多操作，请登录',
-            cancelText: '暂不登录',
-            confirmText: '立即登录',
-            cancelColor: '#333333',
-            confirmColor: '#0659EE',
-            success(res) {
-              if (res.confirm) {
-                uni.navigateTo({ url: '/pages/authorization/authorization' })
+        }
+        if(tokenUpdateing){ // token 正在刷新，存到请求队列中
+          const key = getUUID()
+          needRefreshRequestArray[key] = { resolve, reject, url, params }
+        } else {
+            tokenUpdateing = true
+            refreshToken().then(res2 => {
+              if (!res2.status || !res2.success) {
+                // 刷新token未成功, 需要抛异常出去, 弹出重新登录弹框
+                throw new Error(res2)
+              } else {
+                const result = res2.result || {}
+                const userDto = dto.getUserDto || {}
+                dto.setUserDto = {
+                  ...userDto,
+                  xToken: result.token
+                }
+                
+                // 请求中有待重新请求的，遍历请求且清除请求队列
+                setTimeout(() => {
+                    if(Object.keys(needRefreshRequestArray).length>0){
+                      Object.keys(needRefreshRequestArray).forEach(key =>{
+                        const item = needRefreshRequestArray[key] || {}
+                        const { url, params, resolve, reject } = item
+                        const nowParams = params
+                        if (!nowParams.header) nowParams.header = {}
+                        nowParams.header['origin-request-unique-identification'] = getUUID()
+                        nowParams.header['X-Token'] = result.token
+                        invokeAsync(url, nowParams).then(resolve).catch(reject)
+                      })
+                    }
+                    needRefreshRequestArray = {}
+                    tokenUpdateing = false
+                }, 200);
+                
+                if (!params.header) params.header = {}
+                params.header['origin-request-unique-identification'] = getUUID()
+                params.header['X-Token'] = result.token
+                return invokeAsync(url, params)
               }
-            }
-          })
-        })
+            }).then(res2 => {
+              resolve(res2)
+            }).catch(err => {
+              uni.hideLoading()
+              uni.showModal({
+                title: '温馨提示',
+                content: '登录后才可进行更多操作，请登录',
+                cancelText: '暂不登录',
+                confirmText: '立即登录',
+                cancelColor: '#333333',
+                confirmColor: '#0659EE',
+                success(res) {
+                  if (res.confirm) {
+                    uni.navigateTo({ url: '/pages/authorization/authorization' })
+                  }
+                }
+              })
+            })
+        }
+       
       } else {
         reject(err)
       }
+      
     })
   })
 }
-
+const repeatRequest = (url,params) =>{
+  return invokeAsync(url, params)
+}
 export const invokeAuthenticate = (url, params, version) => {
   const userDto = dto.getUserDto
   // #ifdef MP-WEIXIN
