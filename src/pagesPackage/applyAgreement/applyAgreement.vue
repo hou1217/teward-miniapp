@@ -92,7 +92,7 @@
             <input
               class="input"
               type="idcard"
-              maxlength="18"
+              maxlength="32"
               :value="credentialsNumber"
               :disabled="options.from === 'realName' ? false : isRealName && !again"
               placeholder-class="place-holder"
