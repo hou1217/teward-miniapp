@@ -795,7 +795,7 @@ export default {
         return
       }
 
-      // 9港澳台居住证、其他证件类型 索引除了7和10
+      // 9港澳台居住证、其他证件类型 索引除了4和10
       if ([0, 1, 2, 3, 5, 6, 7, 8, 9].indexOf(Number(this.papersIndex)) !== -1 && !chineseDian(this.customerName)) {
         showTip('姓名仅允许输入“中文”和“ · ”')
         return
