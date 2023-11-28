@@ -1,8 +1,14 @@
 <template>
   <view class="loadingwrap">
-    <view class="loading">
+    <view v-if="loginStauts" class="loading">
       <image src="https://fscdn.zto.com/fs41/M09/DC/A9/CgRRbWTLFqWAbCwkAAWzKcBVCr8244.gif" />
       <view class="loadingtext">随充随用，面单余额实时到账</view>
+    </view>
+    <view v-if="!loginStauts" class="login">
+      <image class="login-img" src="https://fscdn.zto.com/fs41/M08/E8/D3/CgRRbWVXDo-AFo0KAABRSkspoPg508.png" />
+      <view class="login-txt">您当前尚未登录</view>
+      <view class="login-txt-two">登录后才能使用面单充值哦~</view>
+      <view class="login-btn" @tap="toLogin">登录</view>
     </view>
   </view>
 </template>
@@ -27,7 +33,8 @@ export default {
       shopName: '',
       mobile: '',
       customerName: '',
-      rechargeScene: 'qrCode' // qrCode 二维码充值，sms 短信充值
+      rechargeScene: 'qrCode', // qrCode 二维码充值，sms 短信充值
+      loginStauts: true // 是否登录
     }
   },
   onLoad(query) {
@@ -83,6 +90,7 @@ export default {
     ...mapMutations(['SET_SITE_CHECKED_ACCOUNT', 'SET_SHEET_CHECKED_ACCOUNT', 'SET_PAY_PRICE_SITE']),
     async init() {
       const loginRes = await this.$handleUserLogin(false)
+      this.loginStauts = loginRes
       if (loginRes) {
         if (this.sheetCode) {
           // 有面单账号需要校验面单账号，没有直接跳转过去充值
@@ -159,6 +167,12 @@ export default {
         return decodeURI(r[2])
       }
       return null
+    },
+    // 跳转登录页面
+    toLogin() {
+      uni.navigateTo({
+        url: '/pages/authorization/authorization'
+      })
     }
   }
 }
@@ -167,10 +181,11 @@ export default {
 .loadingwrap {
   width: 100%;
   .loading {
-    position: absolute;
-    left: 50%;
-    top: 50%;
-    transform: translate(-50%, -50%);
+    // position: absolute;
+    // left: 50%;
+    // top: 50%;
+    // transform: translate(-50%, -50%);
+    padding-top: 204rpx;
     image {
       display: block;
       width: 320rpx;
@@ -183,6 +198,39 @@ export default {
       line-height: 46rpx;
       text-align: center;
       color: #1f2835;
+    }
+  }
+  .login {
+    padding-top: 204rpx;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    .login-img {
+      width: 220rpx;
+      height: 220rpx;
+    }
+    .login-txt {
+      margin-top: 32rpx;
+      text-align: center;
+      font-size: 28rpx;
+    }
+    .login-txt-two {
+      margin-top: 10rpx;
+      text-align: center;
+      font-size: 28rpx;
+    }
+    .login-btn {
+      width: 250rpx;
+      height: 88rpx;
+      box-sizing: border-box;
+      border-radius: 44rpx;
+      background: #006aff;
+      margin-top: 48rpx;
+      text-align: center;
+      line-height: 88rpx;
+      color: #fff;
+      font-size: 32rpx;
+      font-weight: 500;
     }
   }
 }

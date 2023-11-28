@@ -482,6 +482,8 @@ export default {
   },
   data() {
     return {
+      scrollTopPosition: 0,
+      lastScrollPosition: 0,
       moreHeight: 0,
       startIndex: 0,
       showList: [], // 展示的数据列表
@@ -612,10 +614,7 @@ export default {
         return e > scrollTop
       })
       this.startIndex = startIndex
-      console.log('scrollTop====', scrollTop)
-      console.log('this.itemHeights', this.itemHeights)
-      console.log('this.itemHeights', this.itemHeights[startIndex])
-      console.log('startIndex====', startIndex)
+      this.lastScrollPosition = scrollTop
       this.setShowList(startIndex)
       await this.$nextTick()
       if (startIndex > 0) {
@@ -623,22 +622,6 @@ export default {
       } else {
         this.offsetY = 0
       }
-      // if (e.detail.deltaY > 0) {
-      //   this.setShowList(startIndex)
-      //   await this.$nextTick()
-      //   if (startIndex > 0) {
-      //     this.offsetY = (scrollTop - (scrollTop - this.itemHeights[startIndex - 1])) || 0
-      //   } else {
-      //     this.offsetY = 0
-      //   }
-      // } else {
-      //   if (startIndex > 0) {
-      //     this.offsetY = (scrollTop - (scrollTop - this.itemHeights[startIndex - 1])) || 0
-      //   } else {
-      //     this.offsetY = 0
-      //   }
-      //   this.setShowList(startIndex)
-      // }
     },
     changeItem(item, index) {
       const allListIndex = this.ownList.findIndex(e => e.shopId === item.shopId)
@@ -653,7 +636,6 @@ export default {
             })
             .selectAll('.mosowe-invented-item')
             .boundingClientRect(res => {
-              console.log('changeItem', res)
               const itemHeights = res.map(dom => dom.height + 15)
               const reduceHeight = itemHeights[index] - originHeight
               const newItemHeight = this.itemHeights.map((e, i) => {
@@ -664,7 +646,6 @@ export default {
               })
               this.itemHeight += reduceHeight
               this.itemHeights = Array.from(new Set(newItemHeight))
-              console.log('this.itemHeights=============', this.itemHeights)
             })
             .exec()
         }, 100)
@@ -674,6 +655,9 @@ export default {
       this.$nextTick(() => {
         if (flag) {
           this.setShowList(0)
+          this.itemHeights = []
+          this.scrollTopPosition = 0
+          this.offsetY = 0
         } else {
           this.setShowList(this.startIndex)
         }
