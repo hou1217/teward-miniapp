@@ -178,7 +178,7 @@ function invokeAsync(url, params) {
     }).catch(err => {
       const isRefrehToken = url.endsWith('/refreshTokenNew') // 是刷新token
       const isReRquest = (params.header || {})['origin-request-unique-identification'] // 是重新请求
-      const questToken =  params.header['X-Token']
+      const questToken =  (params.header || {})['X-Token']
       const userDto = dto.getUserDto // 本地Xtoken
       
       if((err.statusCode === 401 || err.status === 401) && !isRefrehToken && !isReRquest) {
