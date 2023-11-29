@@ -292,34 +292,34 @@ export default {
           title: '户口薄'
         },
         {
-          pattern: '^[a-zA-Z]\\d{7,8}$',
-          value: '04',
-          title: '中国公民护照'
-        },
-        {
-          pattern: '^[a-zA-Z0-9]{2,9}$',
-          value: '05',
-          title: '外国公民护照'
-        },
-        {
           pattern: '(^\\d{15}$)|(^\\d{18}$)|(^\\d{17}(\\d|X|x)$)',
-          value: '06',
+          value: '04',
           title: '中国人民解放军军人身份证件'
         },
         {
           pattern: '(^\\d{15}$)|(^\\d{18}$)|(^\\d{17}(\\d|X|x)$)',
-          value: '07',
+          value: '05',
           title: '中国人民武装警察身份证件'
         },
         {
           pattern: '^(H|h|M|m)\\d{8,10}$',
-          value: '08',
+          value: '06',
           title: '港澳居民来往内地通行证'
         },
         {
           pattern: '^\\d{8}$',
-          value: '09',
+          value: '07',
           title: '台湾居民来往大陆通行证'
+        },
+        {
+          pattern: '^[a-zA-Z0-9]{2,9}$',
+          value: '08',
+          title: '外国公民护照'
+        },
+        {
+          pattern: '^[a-zA-Z]\\d{7,8}$',
+          value: '09',
+          title: '中国公民护照'
         },
         {
           pattern: '(^\\d{15}$)|(^\\d{18}$)|(^\\d{17}(\\d|X|x)$)',
@@ -689,13 +689,13 @@ export default {
     listenCustomerName(e) {
       // console.log('----listenCustomerName:', e.detail.value)
       let val = filterSpaceAll(e.detail.value)
-      if (this.papersIndex == 4) {
+      if (this.papersIndex == 7) {
         // 外国公民护照
       } else if (this.papersIndex == 10) {
         // 外国人永久居留身份证
       } else {
         // 9 港澳台居住证、其他证件类型
-        val = val.replace(/[^[\u4e00-\u9fa5.]/g, '')
+        // val = val.replace(/[^[\u4e00-\u9fa5.]/g, '')
       }
       this.$nextTick(() => {
         this.customerName = val
@@ -796,10 +796,10 @@ export default {
       }
 
       // 9港澳台居住证、其他证件类型 索引除了4和10
-      if ([0, 1, 2, 3, 5, 6, 7, 8, 9].indexOf(Number(this.papersIndex)) !== -1 && !chineseDian(this.customerName)) {
-        showTip('姓名仅允许输入“中文”和“ · ”')
-        return
-      }
+      // if ([0, 1, 2, 3, 4, 5, 6, 8, 9].indexOf(Number(this.papersIndex)) !== -1 && !chineseDian(this.customerName)) {
+      //   showTip('姓名仅允许输入“中文”和“ · ”')
+      //   return
+      // }
 
       if (!isMobile(this.userMobile)) {
         showTip('请输入正确的手机号码', '', 2000)
