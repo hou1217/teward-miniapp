@@ -248,7 +248,7 @@ import region from '@/components/region/region'
 import vanPopup from '@/components/popup/index'
 import { parseAddress, applyProtocol, login, wxGetUserInfo, miniRealName } from '@/utils/service'
 import { isIdCard, isBlank, showTip, isMobile } from '@/utils/util'
-import { filterSpaceAll, chineseDian } from '@/utils/regExps'
+import { filterSpaceAll, filterSpace, chineseDian } from '@/utils/regExps'
 import { isEmpty } from '@/utils/lang'
 import { queryDocumentConfigInfoApi } from '@/api/sheetRecharge'
 const app = getApp()
@@ -688,7 +688,7 @@ export default {
      */
     listenCustomerName(e) {
       // console.log('----listenCustomerName:', e.detail.value)
-      let val = filterSpaceAll(e.detail.value)
+      let val = filterSpace(e.detail.value)
       if (this.papersIndex == 7) {
         // 外国公民护照
       } else if (this.papersIndex == 10) {
