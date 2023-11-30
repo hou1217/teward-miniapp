@@ -48,16 +48,19 @@
 
       <tab-list
         :selectH="selectH"
+        :status="status"
         :stateName="stateName"
         :afterSalesTypeName="afterSalesTypeName"
-        :status="status"
         :afterSalesStatus="afterSalesStatus"
+        :channelType="channelType"
+        :channelName="channelName"
         :btnText="btnText"
         :type="dateType"
         :afterSalesTypes="afterSalesTypes"
         :range="range"
         :activeIndex="activeIndex"
         @switchTab="switchTab"
+        @selectChannel="selectChannel"
         @switchTypeByUser="switchTypeByUser"
         @hideDropdownList="hideDropdownList"
         @refreshFilterTime="refreshFilterTime"
@@ -159,6 +162,8 @@ export default {
       status: null,
       afterSalesStatus: AFTERSALESSTATUS,
       afterSalesTypes: AFTERSALESTYPES,
+      channelType: null,
+      channelName: '发起渠道',
       range: [
         dayjs(new Date())
           .add(-6, 'day')
@@ -286,7 +291,14 @@ export default {
       }
       const orderStatus = this.afterSalesStatus.filter(item => item.selected).map(item => item.enumKey)
       const orderType = this.afterSalesTypes.filter(item => item.selected).map(item => item.enumKey)
-
+      let orderSourceList = []
+      if (!this.channelType) {
+        orderSourceList = []
+      } else if (this.channelType === 1) {
+        orderSourceList.push('merchant_operation')
+      } else if (this.channelType === 2) {
+        orderSourceList.push('site_operation')
+      }
       const params = {
         pageSize: this.pageSize,
         pageNum: this.pageNum,
@@ -294,7 +306,7 @@ export default {
         endTime: `${rangeTime[1]}`.replace(/-/g, ''),
         orderStatus,
         orderType,
-        orderSourceList: []
+        orderSourceList
       }
       if (this.search) {
         const billCode = this.search
@@ -396,6 +408,8 @@ export default {
         } else {
           this.selectH = 44 * 2
         }
+      } else if (e === 3) {
+        this.selectH = 175 * 2
       }
     },
     // 点击阴影-下拉窗消失
@@ -412,6 +426,15 @@ export default {
     //     this.handleSearch()
     //   })
     // },
+    // 选择状态
+    selectChannel(e) {
+      this.$nextTick(() => {
+        this.channelName = e.channelName
+        this.channelType = e.channel
+        this.selectH = e.selectH
+        this.handleSearch()
+      })
+    },
     // 切换时间类型
     switchTypeByUser(type) {
       const obj = this.typeFilter(type, this.range, this.selectH)

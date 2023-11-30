@@ -12,6 +12,10 @@
       {{ timeName }}
       <view class="arrow" :class="activeIndex === 2 ? 'arrow-up' : ''"></view>
     </view>
+    <view class="tab-two" :class="activeIndex === 3 ? 'active-color' : ''" @tap="switchTab(3)">
+      {{ channelName }}
+      <view class="arrow" :class="activeIndex === 3 ? 'arrow-up' : ''"></view>
+    </view>
     <view
       class="tui-dropdownlist"
       :class="[selectH > 0 ? 'tui-dropdownlist-show' : '']"
@@ -81,6 +85,23 @@
           />
         </block>
       </block>
+      <block v-if="activeIndex === 3">
+        <view
+          v-for="(item, index) in channelArr"
+          :key="index"
+          class="tui-item"
+          :data-index="index"
+          @tap.stop="selectChannel"
+        >
+          <text class="tui-item-txt">{{ item.name }}</text>
+          <image
+            v-if="item.selected"
+            class="tui-item-img"
+            src="https://fscdn.zto.com/fs41/M09/8D/C1/CgRReWQRkzaAYfcTAAAHI10q32Y713.png"
+            mode="aspectFit"
+          />
+        </view>
+      </block>
     </view>
   </view>
 </template>
@@ -145,6 +166,14 @@ export default {
     afterSalesStatus: {
       type: Array,
       default: () => []
+    },
+    channelType: {
+      type: String,
+      default: null
+    },
+    channelName: {
+      type: String,
+      default: '发起渠道'
     }
   },
   data() {
@@ -153,6 +182,23 @@ export default {
       DATA_TYPE,
       salesTypes: [],
       statusArr: [],
+      channelArr: [
+        {
+          name: '全部',
+          channel: null,
+          selected: true
+        },
+        {
+          name: '商家发起',
+          channel: 1,
+          selected: false
+        },
+        {
+          name: '网点发起',
+          channel: 2,
+          selected: false
+        }
+      ],
       dateTypeList: [
         {
           type: DATA_TYPE.TODAY,
@@ -200,12 +246,16 @@ export default {
     },
     afterSalesStatus(newVal) {
       this.statusArr = JSON.parse(JSON.stringify(newVal))
+    },
+    channelType(newVal) {
+      this.handleChannel(newVal)
     }
   },
   created() {
     // console.log('type---status1:', this.status)
     this.salesTypes = JSON.parse(JSON.stringify(this.afterSalesTypes))
     this.statusArr = JSON.parse(JSON.stringify(this.afterSalesStatus))
+    this.handleChannel(this.channelType)
     this.setTimeTab(this.type)
   },
   methods: {
@@ -234,6 +284,34 @@ export default {
         }
       }
       this.statusArr = arr
+    },
+    selectChannel(e) {
+      const index = e.currentTarget.dataset.index
+      const arr = this.channelArr
+      let channel = null
+      for (let i = 0; i < arr.length; i++) {
+        if (i === index) {
+          arr[i].selected = true
+          channel = arr[i].channel
+        } else {
+          arr[i].selected = false
+        }
+      }
+      this.channelArr = arr
+      const channelName = arr[index].name
+      const selectH = 0
+      this.$emit('selectChannel', { channelName, selectH, channel })
+    },
+    handleChannel(newVal) {
+      const arr = this.channelArr
+      arr.forEach(element => {
+        if (Number(element.channel) === Number(newVal)) {
+          element.selected = true
+        } else {
+          element.selected = false
+        }
+      })
+      this.channelArr = JSON.parse(JSON.stringify(arr))
     },
     switchTypeByUser(e) {
       switch (e) {
