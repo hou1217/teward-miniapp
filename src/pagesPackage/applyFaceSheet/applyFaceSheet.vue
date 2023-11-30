@@ -93,7 +93,7 @@
           <view class="item-inner-wrap flex">
             <view class="item__label">联系人姓名</view>
             <view class="item__content">
-              <input v-model="formModel.customerName" maxlength="32" class="uni-input" placeholder="请输入联系人姓名" />
+              <input v-model="formModel.customerName" maxlength="12" class="uni-input" placeholder="请输入联系人姓名" />
             </view>
           </view>
 
