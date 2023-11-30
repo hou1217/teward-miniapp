@@ -46,11 +46,11 @@
         <view class="cell">
           <view class="field">
             <text class="label">手机号码</text>
+            <!-- :disabled="options.from === 'realName' ? false : true" -->
             <input
               v-model="userMobile"
               class="input"
               type="number"
-              :disabled="options.from === 'realName' ? false : true"
               maxlength="11"
               placeholder-class="place-holder"
               placeholder="请输入手机号码"
