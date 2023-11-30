@@ -705,9 +705,10 @@ export default {
     /**
      * 监听证件号码输入
      */
-    listenCredentialsNumber: function(e) {
-      this.setData({
-        credentialsNumber: e.detail.value
+    listenCredentialsNumber(e) {
+      let val = filterSpaceAll(e.detail.value)
+      this.$nextTick(() => {
+        this.credentialsNumber = val
       })
     },
 
