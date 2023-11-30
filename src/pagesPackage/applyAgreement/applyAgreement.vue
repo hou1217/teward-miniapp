@@ -29,10 +29,11 @@
           <view class="field">
             <text class="label">姓名</text>
             <input
+              v-model="customerName"
+              type="text"
               class="input"
               :disabled="options.from === 'realName' ? false : isRealName && !again"
-              maxlength="10"
-              :value="customerName"
+              :maxlength="nameMaxLength"
               placeholder-class="place-holder"
               placeholder="请输入真实姓名"
               @input="listenCustomerName"
@@ -46,14 +47,14 @@
           <view class="field">
             <text class="label">手机号码</text>
             <input
+              v-model="userMobile"
               class="input"
               type="number"
               :disabled="options.from === 'realName' ? false : true"
-              :value="userMobile"
-              maxlength="12"
+              maxlength="11"
               placeholder-class="place-holder"
               placeholder="请输入手机号码"
-              @tap="handleUserAuth"
+              @input="handlePhone"
             />
           </view>
         </view>
@@ -91,7 +92,7 @@
             <input
               class="input"
               type="idcard"
-              maxlength="18"
+              maxlength="32"
               :value="credentialsNumber"
               :disabled="options.from === 'realName' ? false : isRealName && !again"
               placeholder-class="place-holder"
@@ -124,10 +125,11 @@
           <view class="field">
             <text class="label">详细地址</text>
             <input
+              v-model="address"
               class="input"
+              maxlength="96"
               placeholder-class="place-holder"
               placeholder="请输入详细地址"
-              :value="address"
               @input="listenAddress"
             />
           </view>
@@ -245,7 +247,10 @@
 import region from '@/components/region/region'
 import vanPopup from '@/components/popup/index'
 import { parseAddress, applyProtocol, login, wxGetUserInfo, miniRealName } from '@/utils/service'
-import { isIdCard, isBlank } from '@/utils/util'
+import { isIdCard, isBlank, showTip, isMobile } from '@/utils/util'
+import { filterSpaceAll, filterSpace, chineseDian } from '@/utils/regExps'
+import { isEmpty } from '@/utils/lang'
+import { queryDocumentConfigInfoApi } from '@/api/sheetRecharge'
 const app = getApp()
 export default {
   components: {
@@ -272,40 +277,59 @@ export default {
        */
       papers: [
         {
+          pattern: '(^\\d{15}$)|(^\\d{18}$)|(^\\d{17}(\\d|X|x)$)',
           value: '01',
           title: '居民身份证'
         },
         {
+          pattern: '(^\\d{15}$)|(^\\d{18}$)|(^\\d{17}(\\d|X|x)$)',
           value: '02',
           title: '临时居民身份证'
         },
         {
+          pattern: '(^\\d{15}$)|(^\\d{18}$)|(^\\d{17}(\\d|X|x)$)',
           value: '03',
-          title: '户口簿'
+          title: '户口薄'
         },
         {
+          pattern: '(^\\d{15}$)|(^\\d{18}$)|(^\\d{17}(\\d|X|x)$)',
           value: '04',
-          title: '中国公民护照'
+          title: '中国人民解放军军人身份证件'
         },
         {
+          pattern: '(^\\d{15}$)|(^\\d{18}$)|(^\\d{17}(\\d|X|x)$)',
           value: '05',
+          title: '中国人民武装警察身份证件'
+        },
+        {
+          pattern: '^(H|h|M|m)\\d{8,10}$',
+          value: '06',
+          title: '港澳居民来往内地通行证'
+        },
+        {
+          pattern: '^\\d{8}$',
+          value: '07',
+          title: '台湾居民来往大陆通行证'
+        },
+        {
+          pattern: '^[a-zA-Z0-9]{2,9}$',
+          value: '08',
           title: '外国公民护照'
         },
         {
-          value: '06',
-          title: '军人证'
-        },
-        {
-          value: '07',
-          title: '武装警察证'
-        },
-        {
-          value: '08',
-          title: '港澳通行证'
-        },
-        {
+          pattern: '^[a-zA-Z]\\d{7,8}$',
           value: '09',
-          title: '台湾通行证'
+          title: '中国公民护照'
+        },
+        {
+          pattern: '(^\\d{15}$)|(^\\d{18}$)|(^\\d{17}(\\d|X|x)$)',
+          value: '10',
+          title: '港澳台居住证'
+        },
+        {
+          pattern: '9(\\d{5})(\\d{4})(\\d{2})(\\d{2})(\\d{3})([0-9]|X|x)',
+          value: '11',
+          title: '外国人永久居留身份证'
         }
       ],
 
@@ -360,6 +384,11 @@ export default {
       source: ''
     }
   },
+  computed: {
+    nameMaxLength() {
+      return 32
+    }
+  },
   /**
    * 生命周期函数--监听页面加载
    */
@@ -371,6 +400,7 @@ export default {
       userMobile: app.globalData.store.getters.mobile
     })
     this.source = options.source || ''
+    this.queryDocumentConfigInfo()
     if (options.from === 'realName') {
       uni.setNavigationBarTitle({
         title: '协议关系实名'
@@ -515,6 +545,26 @@ export default {
       }
     },
 
+    queryDocumentConfigInfo() {
+      queryDocumentConfigInfoApi({})
+        .then(res => {
+          if (res.status) {
+            const result = res.result && Array.isArray(res.result) ? res.result : []
+            if (result.length > 0) {
+              this.papers = result
+            }
+          }
+        })
+        .catch(err => {})
+    },
+
+    handlePhone(e) {
+      let val = filterSpaceAll(e.detail.value)
+      val = val.replace(/[^\d]/g, '')
+      this.$nextTick(() => {
+        this.userMobile = val
+      })
+    },
     // 判断登录授权
     async handleUserAuth() {
       const loginRes = await this.$handleUserLogin()
@@ -636,9 +686,19 @@ export default {
     /**
      * 监听客户姓名输入
      */
-    listenCustomerName: function(e) {
-      this.setData({
-        customerName: e.detail.value
+    listenCustomerName(e) {
+      // console.log('----listenCustomerName:', e.detail.value)
+      let val = filterSpace(e.detail.value)
+      if (this.papersIndex == 7) {
+        // 外国公民护照
+      } else if (this.papersIndex == 10) {
+        // 外国人永久居留身份证
+      } else {
+        // 9 港澳台居住证、其他证件类型
+        // val = val.replace(/[^[\u4e00-\u9fa5.]/g, '')
+      }
+      this.$nextTick(() => {
+        this.customerName = val
       })
     },
 
@@ -662,9 +722,10 @@ export default {
     /**
      * 监听详细地址输入
      */
-    listenAddress: function(e) {
-      this.setData({
-        address: e.detail.value
+    listenAddress(e) {
+      let val = filterSpaceAll(e.detail.value)
+      this.$nextTick(() => {
+        this.address = val
       })
     },
 
@@ -721,62 +782,100 @@ export default {
       if (!loginRes) return
 
       if (!this.agree) {
-        uni.showToast({
-          title: '请先同意《中通电子面单服务协议》',
-          icon: 'none',
-          mask: true
-        })
+        showTip('请先同意《中通电子面单服务协议》', '', 2000)
+        return
+      }
+      if (isBlank(this.customerName)) {
+        showTip('姓名长度为1~32位', '', 2000)
         return
       }
 
-      if (this.papersIndex == null || this.papersIndex > 8 || this.papersIndex < 0) {
-        uni.showToast({
-          title: '请选择证件类型',
-          icon: 'none',
-          mask: true
-        })
+      if (isEmpty(this.userMobile)) {
+        showTip('请输入手机号', '', 2000)
         return
       }
+
+      // 9港澳台居住证、其他证件类型 索引除了4和10
+      // if ([0, 1, 2, 3, 4, 5, 6, 8, 9].indexOf(Number(this.papersIndex)) !== -1 && !chineseDian(this.customerName)) {
+      //   showTip('姓名仅允许输入“中文”和“ · ”')
+      //   return
+      // }
+
+      if (!isMobile(this.userMobile)) {
+        showTip('请输入正确的手机号码', '', 2000)
+        return
+      }
+      console.log('-----this.papersIndex:', this.papersIndex)
+
+      if (
+        this.papersIndex === null ||
+        this.papersIndex === '' ||
+        this.papersIndex === 'undefined' ||
+        this.papersIndex > 10 ||
+        this.papersIndex < 0
+      ) {
+        showTip('请重新选择证件类型', '', 2000)
+        return
+      }
+
+      if (isEmpty(this.credentialsNumber)) {
+        showTip('请输入正确的证件号码', '', 2000)
+        return
+      }
+
+      const item = this.papers[this.papersIndex]
+      if (this.options.from === 'realName') {
+        const item = this.papers[this.papersIndex]
+        const zes = item.pattern
+        const reg = new RegExp(zes, 'gi')
+        const credFlag = reg.exec(this.credentialsNumber)
+        if (!credFlag) {
+          showTip('证件号校验失败', '', 2000)
+          return
+        }
+      } else {
+        console.log('------5:')
+        if (!(!this.again && this.isRealName)) {
+          const item = this.papers[this.papersIndex]
+          console.log('------55:', item)
+          // // 可以编辑的证件号
+          const zes = item.pattern
+          console.log('------66:', zes)
+          const reg = new RegExp(zes, 'gi')
+          console.log('------6:', reg)
+          const credFlag = reg.exec(this.credentialsNumber)
+          console.log('------666:', credFlag)
+          if (!credFlag) {
+            console.log('------7:')
+            showTip('证件号校验失败', '', 2000)
+            return
+          }
+        }
+      }
+
+      if (isEmpty(this.address)) {
+        showTip('详细地址长度为1~96位', '', 2000)
+        return
+      }
+      console.log('------8:')
+      // if (this.papersIndex == 0 && this.credentialsNumber.indexOf('*') == -1) {
+      //   if (!isIdCard(this.credentialsNumber)) {
+      //     showTip('身份证号码格式有误', '', 2000)
+      //     return
+      //   }
+      // }
 
       if (
         (this.amountsIndex == null || this.amountsIndex > 4 || this.amountsIndex < 0) &&
         this.options.from !== 'realName'
       ) {
-        uni.showToast({
-          title: '请选择日均件量',
-          icon: 'none',
-          mask: true
-        })
+        showTip('请选择日均件量', '', 2000)
         return
       }
 
       if ((this.waysIndex == null || this.waysIndex > 1 || this.waysIndex < 0) && this.options.from !== 'realName') {
-        uni.showToast({
-          title: '请选择结算方式',
-          icon: 'none',
-          mask: true
-        })
+        showTip('请选择结算方式', '', 2000)
         return
-      }
-
-      if (isBlank(this.credentialsNumber)) {
-        uni.showToast({
-          title: '请输入正确的证件号码',
-          icon: 'none',
-          mask: true
-        })
-        return
-      }
-
-      if (this.papersIndex == 0 && this.credentialsNumber.indexOf('*') == -1) {
-        if (!isIdCard(this.credentialsNumber)) {
-          uni.showToast({
-            title: '身份证号码格式有误',
-            icon: 'none',
-            mask: true
-          })
-          return
-        }
       }
 
       uni.showLoading({
@@ -843,9 +942,10 @@ export default {
         })
       })
         .then(res => {
+          uni.hideLoading()
           if (res.status) {
             let that = this
-            uni.hideLoading()
+
             uni.requestSubscribeMessage({
               tmplIds: ['qZWEs8GIvsozCrgfXfdrKV1EqgWwZuKtbzv3YKXwbi4'],
 

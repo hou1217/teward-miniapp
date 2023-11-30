@@ -1,3 +1,8 @@
+/*
+ * @Descripttion:
+ * @Author: huahongbo
+ * @Date: 2023-10-24 10:55:25
+ */
 // 去除首尾空格
 const filterSpace = str => {
   const reg = /(^\s*)|(\s*$)/g
@@ -46,6 +51,15 @@ const removeChinese = strValue => {
   return ''
 }
 
+// 仅允许输入“中文”和“ · ”
+const chineseDian = event => {
+  const reg = /^([\u4e00-\u9fa5]|[.])*$/
+  if (reg.test(event)) {
+    return true
+  }
+  return false
+}
+
 export {
   filterNoNumber, // 过滤数字之外的值
   filterSpace, // 去除首尾空格
@@ -53,5 +67,6 @@ export {
   filterSpecialSymbol, // 过滤特殊符号
   filterEmoji, // 过滤emoji表情
   getChinese, // 只提取汉字
-  removeChinese // 去掉汉字
+  removeChinese, // 去掉汉字
+  chineseDian
 }
