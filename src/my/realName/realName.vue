@@ -15,7 +15,7 @@
                 class="input"
                 :disabled="item.isRealName"
                 :data-index="index"
-                maxlength="10"
+                maxlength="32"
                 placeholder-class="place-holder"
                 placeholder="请输入真实姓名"
               />

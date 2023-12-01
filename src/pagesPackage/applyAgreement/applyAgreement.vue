@@ -91,7 +91,7 @@
             <text class="label">证件号码</text>
             <input
               class="input"
-              type="idcard"
+              type="text"
               maxlength="32"
               :value="credentialsNumber"
               :disabled="options.from === 'realName' ? false : isRealName && !again"
