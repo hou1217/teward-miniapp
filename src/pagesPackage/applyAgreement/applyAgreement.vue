@@ -826,7 +826,6 @@ export default {
 
       const item = this.papers[this.papersIndex]
       if (this.options.from === 'realName') {
-        const item = this.papers[this.papersIndex]
         const zes = item.pattern
         const reg = new RegExp(zes, 'gi')
         const credFlag = reg.exec(this.credentialsNumber)
@@ -835,19 +834,12 @@ export default {
           return
         }
       } else {
-        console.log('------5:')
         if (!(!this.again && this.isRealName)) {
-          const item = this.papers[this.papersIndex]
-          console.log('------55:', item)
           // // 可以编辑的证件号
           const zes = item.pattern
-          console.log('------66:', zes)
           const reg = new RegExp(zes, 'gi')
-          console.log('------6:', reg)
           const credFlag = reg.exec(this.credentialsNumber)
-          console.log('------666:', credFlag)
           if (!credFlag) {
-            console.log('------7:')
             showTip('证件号校验失败', '', 2000)
             return
           }
@@ -858,7 +850,6 @@ export default {
         showTip('详细地址长度为1~96位', '', 2000)
         return
       }
-      console.log('------8:')
       // if (this.papersIndex == 0 && this.credentialsNumber.indexOf('*') == -1) {
       //   if (!isIdCard(this.credentialsNumber)) {
       //     showTip('身份证号码格式有误', '', 2000)

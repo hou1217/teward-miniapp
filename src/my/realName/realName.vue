@@ -73,8 +73,8 @@
                 class="input"
                 :disabled="item.isRealName"
                 :data-index="index"
-                type="idcard"
-                maxlength="18"
+                type="text"
+                maxlength="32"
                 placeholder-class="place-holder"
                 placeholder="请输入证件号码"
               />
@@ -119,7 +119,7 @@
                 class="input"
                 placeholder-class="place-holder"
                 :data-index="index"
-                maxlength="50"
+                maxlength="96"
                 placeholder="请输入详细地址"
               />
             </view>
@@ -155,7 +155,8 @@
 import region from '@/components/region/region'
 import { queryDocumentConfigInfoApi } from '@/api/sheetRecharge'
 import { getCustomerUserInfo, updateCustomerUserInfo, parseAddress, personalRealName } from '@/utils/service'
-import { isIdCard } from '@/utils/util.js'
+import { isBlank, showTip } from '@/utils/util.js'
+import { isEmpty } from '@/utils/lang'
 import PrivacyPop from '@/components/privacyPop/privacyPopup.vue'
 
 const app = getApp()
@@ -484,37 +485,50 @@ export default {
       // console.log(e.currentTarget.dataset.item);
 
       if (!this.agree) {
-        uni.showToast({
-          title: '请先同意《隐私权政策》',
-          icon: 'none',
-          mask: true
-        })
+        showTip('请先同意《隐私权政策》', '', 2000)
         return
       }
-
-      // const item = e.currentTarget.dataset.item;
-      // const index = e.currentTarget.dataset.index;
+      if (isBlank(item.name)) {
+        showTip('姓名长度为1~32位', '', 2000)
+        return
+      }
       let realList = this.realList
 
-      if (item.papersIndex == null || item.papersIndex > 8 || item.papersIndex < 0) {
-        uni.showToast({
-          title: '请选择证件类型',
-          icon: 'none',
-          mask: true
-        })
+      if (
+        item.papersIndex == null ||
+        item.papersIndex === '' ||
+        item.papersIndex === 'undefined' ||
+        item.papersIndex > 10 ||
+        item.papersIndex < 0
+      ) {
+        showTip('请选择证件类型', '', 2000)
         return
       }
 
-      if (item.papersIndex == 0 && !item.isRealName) {
-        if (!isIdCard(item.numberOfId)) {
-          uni.showToast({
-            title: '身份证号码格式有误',
-            icon: 'none',
-            mask: true
-          })
-          return
-        }
+      const cardItem = this.papers[this.papersIndex]
+      const zes = cardItem.pattern
+      const reg = new RegExp(zes, 'gi')
+      const credFlag = reg.exec(item.numberOfId)
+      if (!credFlag) {
+        showTip('证件号校验失败', '', 2000)
+        return
       }
+
+      if (isEmpty(item.address)) {
+        showTip('详细地址长度为1~96位', '', 2000)
+        return
+      }
+
+      // if (item.papersIndex == 0 && !item.isRealName) {
+      //   if (!isIdCard(item.numberOfId)) {
+      //     uni.showToast({
+      //       title: '身份证号码格式有误',
+      //       icon: 'none',
+      //       mask: true
+      //     })
+      //     return
+      //   }
+      // }
 
       uni.showLoading({
         title: '处理中...',
@@ -562,11 +576,11 @@ export default {
 
                     if (res.confirm) {
                       uni.switchTab({
-                        url: '../printing/printing'
+                        url: '/pages/printing/printing'
                       })
                     } else if (res.cancel) {
                       uni.switchTab({
-                        url: '../index/index'
+                        url: '/pages/index/index'
                       })
                     }
                   }
