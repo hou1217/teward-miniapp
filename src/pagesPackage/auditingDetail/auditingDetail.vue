@@ -70,12 +70,12 @@
     </view>
 
     <view class="content">
-      <view class="cell click" @tap.stop.prevent="toUserInfo">
-        <text class="label">申请人</text>
-        <view class="value">
-          <text>{{ customerName }}</text>
-          <image class="arrow" src="/static/pages/images/right-arrow.png" />
+      <view class="cell click shenqingren" @tap.stop.prevent="toUserInfo">
+        <view class="label labelW">申请人</view>
+        <view class="value valueEllipsis">
+          <view class="valueEllipsis-txt">{{ customerName }}</view>
         </view>
+        <image class="arrow" src="/static/pages/images/right-arrow.png" />
       </view>
 
       <view class="cell">
@@ -580,6 +580,9 @@ export default {
   height: 88rpx;
   padding: 0 30rpx;
   background: #fff;
+  &.shenqingren {
+    justify-content: none;
+  }
 }
 
 .cell .label {
@@ -587,13 +590,33 @@ export default {
   align-items: center;
   font-size: 30rpx;
   color: #666;
+  &.labelW {
+    width: 110rpx;
+    flex-shrink: 0;
+  }
 }
 
 .cell .value {
+  line-height: 30rpx;
   display: flex;
   align-items: center;
   font-size: 30rpx;
   color: #000;
+  &.valueEllipsis {
+    flex: 1;
+    height: 60rpx; /* 设置两行的高度 */
+    overflow: hidden; /* 隐藏超出高度的内容 */
+    .valueEllipsis-txt {
+      width: 100%;
+      // height: 100%; /* 设置两行的高度 */
+      overflow: hidden; /* 隐藏超出高度的内容 */
+      display: -webkit-box; /* 使用弹性盒子布局 */
+      -webkit-box-orient: vertical; /* 设置为垂直方向排列 */
+      -webkit-line-clamp: 2; /* 指定显示的行数 */
+      text-overflow: ellipsis; /* 显示省略号 */
+      text-align: right;
+    }
+  }
 }
 
 .arrow {
