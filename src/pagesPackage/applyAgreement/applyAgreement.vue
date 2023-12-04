@@ -46,9 +46,9 @@
         <view class="cell">
           <view class="field">
             <text class="label">手机号码</text>
-            <!-- :disabled="options.from === 'realName' ? false : true" -->
             <input
               v-model="userMobile"
+              :disabled="options.from === 'realName' ? false : true"
               class="input"
               type="number"
               maxlength="11"
