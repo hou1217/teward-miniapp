@@ -120,7 +120,6 @@
       <view class="version"> 版本号 : {{ version }} </view>
     </view>
 
-
     <!-- 二维码弹窗 -->
     <van-popup
       :show="qrcodeVisible"
@@ -164,8 +163,7 @@
     <privacy-pop></privacy-pop>
   </block>
 </template>
-<script module='f' lang='wxs' src='../../utils/filter.wxs'>
-</script>
+<script module="f" lang="wxs" src="../../utils/filter.wxs"></script>
 <script>
 import vanPopup from '@/components/popup/index'
 import PrivacyPop from '@/components/privacyPop/privacyPopup.vue'
