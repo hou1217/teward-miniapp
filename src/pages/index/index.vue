@@ -102,9 +102,11 @@
       </view>
       <excusive :excusiveList="excusiveList" title="专属售后" @excusiveJump="onAdvanceItemTap"></excusive>
       <excusive :excusiveList="normalList" title="常用工具" @excusiveJump="onOtherFuncItemTap"></excusive>
+      <view class="version">
+        版本号 : {{ version }}
+      </view>
       <view class="empty"></view>
     </view>
-
     <!--#ifdef MP-WEIXIN-->
     <!-- 关注公众号插件 -->
     <view v-if="isUnFollowAccount" class="official-account-wrap">
@@ -243,7 +245,6 @@
         </view>
         <view class="next-step" @tap="closeAfter">{{ isFromBusinessCard ? '我知道了' : '下一步' }}</view>
       </view>
-
       <view
         v-if="commonTool"
         class="tool-box"
@@ -295,7 +296,8 @@ import {
   getWxKfLinkApi,
   guideListMiniApi,
   guideSaveMiniApi,
-  queryNoticeUnreadApi
+  queryNoticeUnreadApi,
+  version
 } from '@/utils/service'
 import { BleUtil } from '@/service/blePrinter'
 import { tryGoToNewBill } from '@/utils/newBill'
@@ -318,6 +320,7 @@ export default {
   mixins: [commonMixin],
   data() {
     return {
+      version,
       activityVisible: false,
       pageName: 'home',
       // guideStopVisible: false,
