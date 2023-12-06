@@ -465,25 +465,28 @@ class BleUtil {
     if (isIOS) {
       console.log('调用了打印 IOS 系统订单')
       const cpclList = await me.createCPCLList(order)
-      for (let i = 0, l = cpclList.length; i < l; i++) {
-        const buffer = uni.base64ToArrayBuffer(cpclList[i])
-        const sendResult = await me.sendBufferToDeviceWithRetry(buffer, target)
-        if (!sendResult) {
-          return false
-        }
-      }
-      return true
+      cpclList.forEach(async function(instructSet) {
+        const buffer = uni.base64ToArrayBuffer(instructSet)
+        await me.bleWrapper.writeBLECharacteristicValue(
+          target.deviceId,
+          target.serviceId,
+          target.characteristic ? target.characteristic.write : null,
+          buffer
+        )
+      })
+    } else {
+      console.log('调用了打印Andriod系统订单')
+      const cpclList = await me.buildCPCLListForAndroid(order)
+      cpclList.forEach(async item => {
+        const buffer = uni.base64ToArrayBuffer(item)
+        await this.bleWrapper.writeBLECharacteristicValue(
+          target.deviceId,
+          target.serviceId,
+          target.characteristic ? target.characteristic.write : null,
+          buffer
+        )
+      })
     }
-    console.log('调用了打印Andriod系统订单')
-    const cpclList = await me.buildCPCLListForAndroid(order)
-    for (let i = 0, l = cpclList.length; i < l; i++) {
-      const buffer = uni.base64ToArrayBuffer(cpclList[i])
-      const sendResult = await me.sendBufferToDeviceWithRetry(buffer, target)
-      if (!sendResult) {
-        return false
-      }
-    }
-    return true
   }
 
   /**

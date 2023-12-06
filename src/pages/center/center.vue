@@ -117,6 +117,7 @@
           </view>
         </view>
       </view>
+      <view class="version"> 版本号 : {{ version }} </view>
     </view>
 
     <!-- 二维码弹窗 -->
@@ -177,7 +178,7 @@ import {
   getPropertiesFromApollo
 } from '@/utils/service'
 import { menuList, menu } from './data/data.js'
-import { ENV } from '@/utils/service'
+import { ENV, version } from '@/utils/service'
 import { showTip } from '@/utils/util'
 
 const app = getApp()
@@ -189,6 +190,7 @@ export default {
   },
   data() {
     return {
+      version,
       closed: false,
       focusVisiable: true,
       qrcodeVisible: false,
@@ -577,6 +579,12 @@ export default {
 }
 </script>
 <style lang="scss" scoped>
+.version {
+  padding-top: 20rpx;
+  text-align: center;
+  color: #999999;
+  font-size: 28rpx;
+}
 .qrcodePop {
   position: relative;
   padding-top: 60rpx;
