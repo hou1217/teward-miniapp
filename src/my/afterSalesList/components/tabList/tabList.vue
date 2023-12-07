@@ -233,6 +233,13 @@ export default {
     }
   },
   watch: {
+    afterSalesTypes: {
+      handler(newValue, oldValue) {
+        this.salesTypes = JSON.parse(JSON.stringify(newValue))
+      },
+      immediate: true,
+      deep: true
+    },
     type(newval) {
       // console.log('type---newval:', newval)
       this.dateType = newval
@@ -240,10 +247,6 @@ export default {
     range(newval) {
       // console.log('范围选:', this.range)
       this.rangeValue = JSON.parse(JSON.stringify(newval))
-    },
-    afterSalesTypes(newVal) {
-      console.log('type---afterSalesTypes0:', newVal)
-      this.salesTypes = JSON.parse(JSON.stringify(newVal))
     },
     afterSalesStatus(newVal) {
       this.statusArr = JSON.parse(JSON.stringify(newVal))
@@ -253,7 +256,6 @@ export default {
     }
   },
   created() {
-    console.log('type---afterSalesTypes:', this.afterSalesTypes)
     this.salesTypes = JSON.parse(JSON.stringify(this.afterSalesTypes))
     this.statusArr = JSON.parse(JSON.stringify(this.afterSalesStatus))
     this.handleChannel(this.channelType)
