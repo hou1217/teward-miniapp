@@ -242,6 +242,7 @@ export default {
       this.rangeValue = JSON.parse(JSON.stringify(newval))
     },
     afterSalesTypes(newVal) {
+      console.log('type---afterSalesTypes0:', newVal)
       this.salesTypes = JSON.parse(JSON.stringify(newVal))
     },
     afterSalesStatus(newVal) {
@@ -252,7 +253,7 @@ export default {
     }
   },
   created() {
-    // console.log('type---status1:', this.status)
+    console.log('type---afterSalesTypes:', this.afterSalesTypes)
     this.salesTypes = JSON.parse(JSON.stringify(this.afterSalesTypes))
     this.statusArr = JSON.parse(JSON.stringify(this.afterSalesStatus))
     this.handleChannel(this.channelType)
