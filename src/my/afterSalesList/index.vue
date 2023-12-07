@@ -223,7 +223,7 @@ export default {
         title: '加载中...',
         mask: true
       })
-      await this.initDictData()
+      // await this.initDictData()
       setTimeout(() => {
         this.mescroll && this.mescroll.scrollTo(0)
         this.mescroll && this.mescroll.triggerDownScroll()
@@ -260,7 +260,7 @@ export default {
             const result = res.result || {}
             let arr = result.merchant_order_type || []
             arr = arr.map((element, index) => {
-              if (item.enumKey === 'claim') {
+              if (element.enumKey === 'claim') {
                 element.name = '破损短少丢失'
               } else {
                 element.name = element.enumValue
@@ -268,7 +268,7 @@ export default {
               return { ...element, status: index, selected: false }
             })
             arr.forEach(element => {
-              if (orderType.indexOf(item.enumKey) !== -1) {
+              if (orderType.indexOf(element.enumKey) !== -1) {
                 element.selected = true
               }
             })
