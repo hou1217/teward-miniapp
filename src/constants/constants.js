@@ -95,12 +95,19 @@ export const AFTERSALESTYPES = [
     selected: false
   },
   {
-    name: '其他',
-    enumKey: 'customer_other_send_site',
-    enumValue: '其他',
+    name: '获取取件码',
+    enumKey: 'get_pick_up_code',
+    enumValue: '获取取件码',
     status: 8,
     selected: false
   }
+  // {
+  //   name: '其他',
+  //   enumKey: 'customer_other_send_site',
+  //   enumValue: '其他',
+  //   status: 8,
+  //   selected: false
+  // }
 ]
 
 export const AFTERSALESSTATUS = [
