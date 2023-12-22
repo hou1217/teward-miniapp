@@ -30,6 +30,10 @@ export const claim = {
   enumKey: 'claim',
   enumValue: '理赔-破损短少丢失'
 }
+export const get_pick_up_code = {
+  enumKey: 'get-pick-up-code',
+  enumValue: '获取取件码'
+}
 export const customer_other_send_site = {
   enumKey: 'customer_other_send_site',
   enumValue: '其他'
@@ -43,6 +47,7 @@ export const orderTypeMap = {
   customer_receives_back_order,
   dispatch_drop_in,
   claim,
+  get_pick_up_code,
   customer_other_send_site
 }
 
