@@ -82,7 +82,8 @@ import {
   customer_receives_back_order,
   dispatch_drop_in,
   customer_other_send_site,
-  editChildren
+  editChildren,
+  get_pick_up_code
 } from './orderTypeMap'
 
 const app = getApp()
@@ -112,7 +113,7 @@ export default {
     }
   },
   computed: {
-    // 催件、查重、签到未收到、签收证明、派件上门
+    // 催件、查重、签到未收到、签收证明、派件上门、获取取件码
     isShowPressAndsoon() {
       return (
         [
@@ -121,7 +122,8 @@ export default {
           verify_receipt_non_received.enumKey,
           customer_receives_back_order.enumKey,
           dispatch_drop_in.enumKey,
-          customer_other_send_site.enumKey
+          customer_other_send_site.enumKey,
+          get_pick_up_code.enumKey
         ].includes(this.curOrderType) || !this.curOrderType
       )
     }

@@ -753,10 +753,11 @@ export default {
      * 点击同步地址簿
      */
     syncAddress() {
-      this.setData({
-        syncAddressVisible: true,
-        captcha: ''
-      })
+      // this.setData({
+      //   syncAddressVisible: true,
+      //   captcha: ''
+      // })
+      this.confirmSyncAddress()
     },
 
     /**
@@ -890,32 +891,32 @@ export default {
 
       const captcha = this.captcha
 
-      if (isBlank(mobile)) {
-        uni.showToast({
-          title: '请输入手机号',
-          icon: 'none',
-          mask: true
-        })
-        return
-      }
+      // if (isBlank(mobile)) {
+      //   uni.showToast({
+      //     title: '请输入手机号',
+      //     icon: 'none',
+      //     mask: true
+      //   })
+      //   return
+      // }
 
-      if (!isMobile(mobile)) {
-        uni.showToast({
-          title: '手机号格式有误',
-          icon: 'none',
-          mask: true
-        })
-        return
-      }
+      // if (!isMobile(mobile)) {
+      //   uni.showToast({
+      //     title: '手机号格式有误',
+      //     icon: 'none',
+      //     mask: true
+      //   })
+      //   return
+      // }
 
-      if (isBlank(captcha)) {
-        uni.showToast({
-          title: '请输入验证码',
-          icon: 'none',
-          mask: true
-        })
-        return
-      }
+      // if (isBlank(captcha)) {
+      //   uni.showToast({
+      //     title: '请输入验证码',
+      //     icon: 'none',
+      //     mask: true
+      //   })
+      //   return
+      // }
 
       loginOrRegisterBySmsVerifyCode(mobile, captcha)
         .then(res => {
