@@ -1,0 +1,776 @@
+<!--
+ * @Descripttion: 
+ * @Author: huahongbo
+ * @Date: 2023-12-19 10:11:00
+-->
+<template>
+  <view class="sheet">
+    <view class="sheet-form">
+      <view class="common-item">
+        <view class="common-item-left">本次面单充值相同数量</view>
+        <view class="common-item-right">
+          <zto-switch :checked="isCommonCountSwitch" @change="changeSwitch"></zto-switch>
+        </view>
+      </view>
+      <view v-if="isCommonCountSwitch" class="sheet-type">
+        <view class="num-input-box">
+          <view class="type-title">充值数量</view>
+          <input
+            v-model="numText"
+            type="number"
+            class="num-input"
+            placeholder="请输入充值数量"
+            placeholder-style="color:#C2C4C8;font-weight:400;font-size:28rpx;"
+            @blur="changeNum(10)"
+            @input="clearNotNum($event, 10)"
+          />
+          <view v-if="numText" class="cancel-wrap" @tap="clearWaybill(10)">
+            <image
+              class="close-img"
+              src="https://fscdn.zto.com/fs41/M08/A6/2F/CgRRbWU3jNyAQB8WAAADnSvfjI0877.png"
+              mode="aspectFit"
+            />
+          </view>
+          <view class="num-unit">单</view>
+        </view>
+        <view class="num-list">
+          <view
+            v-for="(item, index) in numList"
+            :key="index"
+            class="num-item"
+            :class="{ checked: numChecked === item }"
+            @tap="checkNum(item, 10)"
+            >{{ item }}单
+          </view>
+        </view>
+      </view>
+    </view>
+    <view v-for="(item, index) in mulSheetCheckedAccountArr" :key="index" class="sheet-form">
+      <view class="item-hang">
+        <view class="platform-logo">
+          <image class="platform-logo-img" :src="item.platformLogo" mode="scaleToFill" />
+        </view>
+        <view class="type-value">
+          <view class="type-value-width facesheettext">{{ item.eleShopAndSiteName }}</view>
+        </view>
+        <image
+          style="width:28rpx;height:28rpx;"
+          src="https://fscdn.zto.com/pubucket/dfs1407360564386406401/named/e514a6046f2b4dd599503a5f0b61d8c9.png"
+          mode="aspectFit"
+          @click="deleteSheetItem(index)"
+        />
+      </view>
+      <view v-if="item.contractSubject" class="item-hang line">
+        <view class="item-hang-title">合同主体</view>
+        <view class="type-value">
+          <view class="type-value-he facesheettext">{{ item.contractSubject }}</view>
+        </view>
+      </view>
+      <view class="num-input-box">
+        <view class="type-title">充值数量</view>
+        <input
+          v-model="item.numText"
+          type="number"
+          class="num-input"
+          placeholder="请输入充值数量"
+          placeholder-style="color:#C2C4C8;font-weight:400;font-size:28rpx;"
+          @blur="changeNum(index)"
+          @input="clearNotNum($event, index)"
+        />
+        <view v-if="item.numText" class="cancel-wrap" @tap="clearWaybill(index)">
+          <image
+            class="close-img"
+            src="https://fscdn.zto.com/fs41/M08/A6/2F/CgRRbWU3jNyAQB8WAAADnSvfjI0877.png"
+            mode="aspectFit"
+          />
+        </view>
+        <view class="num-unit">单</view>
+        <view class="num-tips">{{ item.errorTips }}</view>
+      </view>
+      <view class="item-price">
+        <view v-if="item.settlementMode === PAY_TYPE.SPOT" class="unit">¥{{ item.unitPrice }}/单</view>
+        <view v-else class="unit">暂无单价</view>
+        <view class="total">合计</view>
+        <view class="money">¥{{ item.totalFee || item.totalFee === 0 ? item.totalFee : '-' }}</view>
+      </view>
+    </view>
+    <view class="sheet-paytype">
+      <view class="paytype-title">支付方式</view>
+      <view v-if="isSettlementMode" class="paytype-box">
+        <view class="paytype-icon settlementMode"></view>
+        <view class="paytype-name">线下结算</view>
+        <view class="paytype-icon select" :class="{ radio: true }"></view>
+      </view>
+      <view v-if="!isSettlementMode" class="paytype-box">
+        <view class="paytype-icon alipay"></view>
+        <view class="paytype-name">支付宝</view>
+        <view class="paytype-hint">0手续费</view>
+        <view class="paytype-icon select" :class="{ radio: payTyper === 1 }"></view>
+      </view>
+    </view>
+    <view class="space-empty"></view>
+    <view class="pay-agreement" @tap="choiceAgreement">
+      <view class="agreement-icon" :class="{ checked: agreementChecked }"></view>
+      <view class="agreement-text">
+        我已阅读并同意《<text class="agreement-title" @tap.stop="agreementOpen">购买协议</text>》
+      </view>
+    </view>
+    <view class="sheet-footer">
+      <view class="sheet-left">
+        <view class="sheet-amount">
+          应付总金额
+          <view class="amount-text">¥{{ (!isSettlementMode ? sheetAmount.totalFee : '') || '-' }}</view>
+        </view>
+        <view v-if="sheetAmount && sheetAmount.serviceFee" class="sheet-service">
+          含{{ sheetAmount.serviceFee }}元手续费
+        </view>
+      </view>
+      <view class="sheet-submit" @tap="onPay">提交</view>
+    </view>
+    <!-- 购买协议 -->
+    <agreement ref="agreement" @agreeAgreement="agreeAgreement"></agreement>
+    <!-- 月结立即充值二次确认弹窗 -->
+    <settlementModeConfirm
+      ref="settlementModeConfirm"
+      :btnList="btnList"
+      :numChecked="1000"
+      @concel="concelSettlement"
+      @confirm="confirmSettlement"
+    ></settlementModeConfirm>
+  </view>
+</template>
+
+<script>
+import { SceneWallet } from 'ep-open-tool-mini'
+import { mapState, mapMutations } from 'vuex'
+import { getPlatform } from '@/utils/compatible'
+import { PAY_TYPE } from '@/constants/constants'
+import price from '../components/price/price'
+import loginHint from '../components/loginHint'
+import agreement from '../components/agreement'
+import settlementModeConfirm from '../components/settlementModeConfirm/settlementModeConfirm'
+import sheetListByMobile from '../components/sheetListByMobile'
+import mobileVerification from '../components/mobileVerification'
+import { showTip, isMobile, debounce } from '@/utils/util'
+import { getPropertiesFromApollo, wxLogin, getAlipayWallet, toAppPay } from '@/utils/service'
+import { listPayFeeApi, batchCreateRechargeOrderApi } from '@/api/sheetRecharge/index'
+// 配置信息
+const app = getApp()
+export default {
+  components: {
+    agreement,
+    settlementModeConfirm
+  },
+  data() {
+    return {
+      contractSubject: '',
+      platfrom: getPlatform(),
+      PAY_TYPE,
+      isCommonCountSwitch: false,
+      numList: [20, 500, 1000, 5000], // 充值单位
+      numChecked: null, // 选中的充值单位
+      payTyper: 1, // 支付方式 1是微信/支付宝，2是钱包
+      sheetAmount: {}, // 应付金额
+      agreementChecked: false, // 协议状态
+      deviceId: '', // 设备id
+      loginMobile: '', // 登录的手机号
+      options: {},
+      from: '',
+      numText: '', // 输入的充值单位
+      paySwitch: true, // 支付防抖开关
+      authCode: '',
+      btnList: [
+        {
+          name: '取消',
+          event: 'concel'
+        },
+        {
+          name: '确认',
+          event: 'confirm',
+          active: true
+        }
+      ]
+    }
+  },
+  computed: {
+    ...mapState({
+      mulSheetCheckedAccount: state => state.buySheet.mulSheetCheckedAccount, // 批量选中的电子面单
+      mulPayPriceSite: state => state.buySheet.mulPayPriceSite // 批量面单单价
+    }),
+    // 判断是月结支付方式
+    isSettlementMode() {
+      const { mulPayPriceSite } = this
+      const flag =
+        mulPayPriceSite && mulPayPriceSite.length && mulPayPriceSite[0].settlementMode === PAY_TYPE.OFFLINEMONTHLY
+      return flag
+    },
+    mulPayPriceSiteArr() {
+      const { mulPayPriceSite } = this
+      return JSON.parse(JSON.stringify(mulPayPriceSite))
+    },
+    mulSheetCheckedAccountArr() {
+      const { mulSheetCheckedAccount } = this
+      return JSON.parse(JSON.stringify(mulSheetCheckedAccount))
+    }
+  },
+  onLoad(options) {
+    console.log('options', options)
+    this.from = options.from || 'center'
+    app.globalData.zcatTrack('批量充值下单页', '面单充值')
+    this.options = options
+  },
+  async onShow() {
+    app.globalData.zcatTrack('批量充值下单页', '下单页')
+    // 判断是否登录
+    await this.needLogin()
+    if (this.loginStauts) {
+      this.getNumList()
+      this.queryDevice()
+    }
+  },
+  onUnload() {},
+  onShareAppMessage() {},
+  methods: {
+    ...mapMutations(['SET_MUL_SHEET_CHECKED_ACCOUNT', 'SET_MUL_PAY_PRICE_SITE']),
+    // 登录判断
+    async needLogin() {
+      const loginRes = await this.$handleUserLogin(false)
+      this.loginStauts = loginRes
+    },
+    changeSwitch() {
+      this.isCommonCountSwitch = !this.isCommonCountSwitch
+    },
+    getNumList() {
+      getPropertiesFromApollo({
+        apolloKey: 'xcxgateway.electronicRechargeQuantityOption'
+      }).then(res => {
+        if (res.status) {
+          const numList = []
+          const list = JSON.parse(res.result)
+          for (let i = 0; i < list.length; i++) {
+            numList.push(list[i].value)
+          }
+          this.numList = numList
+        }
+      })
+    },
+    // 选中充值单位
+    checkNum(value) {
+      this.$nextTick(() => {
+        this.numChecked = value
+        this.numText = value
+      })
+      this.mulSheetCheckedAccountArr.forEach((item, index) => {
+        let errorTips = ''
+        let numText = ''
+        if (parseInt(value) < item.minBuyCount) {
+          errorTips = `今日购买额度最少${item.minBuyCount}单`
+          numText = ''
+        } else if (parseInt(value) > item.maxBuyCount) {
+          errorTips = `今日购买额度剩余${item.maxBuyCount}单`
+          numText = ''
+        } else {
+          numText = value
+        }
+        Object.assign(item, {
+          ...item,
+          numText,
+          errorTips
+        })
+      })
+    },
+    changeNum(index) {
+      if (index === 10) {
+      } else {
+        let errorTips = ''
+        let numText = ''
+        const mulSheetCheckedAccountArr = this.mulSheetCheckedAccountArr
+        const item = mulSheetCheckedAccountArr[index]
+        if (item.numText) {
+          if (parseInt(item.numText) < item.minBuyCount) {
+            errorTips = `今日购买额度最少${item.minBuyCount}单`
+            numText = ''
+          }
+          if (parseInt(item.numText) > item.maxBuyCount) {
+            errorTips = `今日购买额度剩余${item.maxBuyCount}单`
+            numText = ''
+          }
+          numText = parseInt(item.numText)
+        } else {
+          errorTips = ''
+        }
+        item.numText = numText
+        item.errorTips = errorTips
+        const arr = JSON.parse(JSON.stringify(mulSheetCheckedAccountArr))
+        this.SET_MUL_SHEET_CHECKED_ACCOUNT(arr)
+      }
+      this.getAmount()
+    },
+    clearNotNum(e, index) {
+      const numText = e.detail.value
+      if (index === 10) {
+        this.$nextTick(() => {
+          this.numChecked = null
+          this.numText = numText.replace(/[^0-9]/gi, '')
+        })
+        this.mulSheetCheckedAccountArr.forEach((item, index) => {
+          Object.assign(item, {
+            ...item,
+            numText
+          })
+        })
+      } else {
+        const mulAccountArr = this.mulSheetCheckedAccountArr
+        mulAccountArr[index].numText = numText.replace(/[^0-9]/gi, '')
+        const arr = JSON.parse(JSON.stringify(mulAccountArr))
+        this.SET_MUL_SHEET_CHECKED_ACCOUNT(arr)
+      }
+    },
+    clearWaybill(index) {
+      if (index === 10) {
+        this.numText = ''
+        this.numChecked = null
+      } else {
+        const mulAccountArr = this.mulSheetCheckedAccountArr
+        mulAccountArr[index].numText = ''
+        const arr = JSON.parse(JSON.stringify(mulAccountArr))
+        this.SET_MUL_SHEET_CHECKED_ACCOUNT(arr)
+        this.changeNum(index)
+      }
+    },
+    // 获取应付金额
+    async getAmount() {
+      const rechargeFeeList = this.mulSheetCheckedAccountArr.map(item => {
+        return {
+          electronicAccount: item.eleNo,
+          siteCode: item.siteCode,
+          quantity: item.numText || Number(item.numText) === 0 ? item.numText.toString() : ''
+        }
+      })
+
+      const params = {
+        payType: this.isSettlementMode ? 13 : 7,
+        rechargeFeeList
+      }
+      const res = await listPayFeeApi(params)
+      res.status = true
+      res.result = {
+        totalFee: 1000,
+        electronicRechargeFee: [
+          {
+            unitPrice: 1.5,
+            quantity: 100,
+            payFee: 10,
+            originalServiceFee: 5,
+            serviceFee: 0.1,
+            totalFee: 11,
+            transFeePayerType: 12
+          },
+          {
+            unitPrice: 1.6,
+            quantity: 101,
+            payFee: 10,
+            originalServiceFee: 5,
+            serviceFee: 0.1,
+            totalFee: 12,
+            transFeePayerType: 12
+          }
+        ]
+      }
+      if (res.status && res.result) {
+        const result = res.result
+        const electronicRechargeFee = result.electronicRechargeFee || []
+        this.sheetAmount = result
+        this.mulSheetCheckedAccountArr.forEach((item, index) => {
+          Object.assign(item, {
+            ...item,
+            unitPriceNew: electronicRechargeFee[index].unitPrice || null,
+            quantity: electronicRechargeFee[index].quantity || '',
+            payFee: electronicRechargeFee[index].payFee || '',
+            originalServiceFee: electronicRechargeFee[index].originalServiceFee || '',
+            serviceFee: electronicRechargeFee[index].serviceFee || '',
+            totalFee: electronicRechargeFee[index].totalFee || '',
+            transFeePayerType: electronicRechargeFee[index].transFeePayerType || ''
+          })
+        })
+      } else {
+        showTip(res.message || '网络异常，请稍后重试')
+      }
+    },
+    queryDevice() {
+      if (!this.deviceId) {
+        const info = uni.getSystemInfoSync()
+        if (info && info.deviceId) {
+          this.deviceId = info.deviceId || ''
+        }
+        const loginMobile = getApp().globalData.store.getters.mobile || ''
+        this.loginMobile = loginMobile
+        const code = this.deviceId + this.loginMobile
+        const buyAgreementCode = uni.getStorageSync('BUYAGREEMENT') || ''
+        if (buyAgreementCode === code) {
+          this.agreementChecked = true
+        } else {
+          this.agreementChecked = false
+        }
+      }
+    },
+    choiceAgreement() {
+      this.agreementChecked = !this.agreementChecked
+      if (this.agreementChecked) {
+        const code = this.deviceId + this.loginMobile
+        uni.setStorageSync('BUYAGREEMENT', code)
+      } else {
+        uni.setStorageSync('BUYAGREEMENT', '')
+      }
+    },
+    agreeAgreement() {
+      this.agreementChecked = true
+      const code = this.deviceId + this.loginMobile
+      uni.setStorageSync('BUYAGREEMENT', code)
+    },
+    // 弹出购买协议
+    agreementOpen() {
+      this.$refs.agreement.open()
+    },
+    deleteSheetItem(index) {
+      const mulSheetCheckedAccountArr = this.mulSheetCheckedAccountArr
+      const mulPayPriceSiteArr = this.mulPayPriceSiteArr
+      mulSheetCheckedAccountArr.splice(index, 1)
+      mulPayPriceSiteArr.splice(index, 1)
+      const arr = JSON.parse(JSON.stringify(mulSheetCheckedAccountArr))
+      const payPrices = JSON.parse(JSON.stringify(mulPayPriceSiteArr))
+      this.SET_MUL_SHEET_CHECKED_ACCOUNT(arr)
+      this.SET_MUL_PAY_PRICE_SITE(payPrices)
+    },
+    // 立即充值判断条件
+    judgingConditions() {
+      let flag = true
+      let msg = ''
+      for (let index = 0; index < this.mulSheetCheckedAccountArr.length; index++) {
+        const element = this.mulSheetCheckedAccountArr[index]
+        if (!element.siteCode) {
+          msg = '请选择合作网点'
+          flag = false
+          break
+        }
+        if (!element || !element.eleNo) {
+          msg = '请选择要充值的面单账号'
+          flag = false
+          break
+        }
+        if (!element.shopName) {
+          msg = '请选择要充值的店铺'
+          flag = false
+          break
+        }
+
+        if (
+          (element.settlementMode === PAY_TYPE.OFFLINEMONTHLY && !element.unitPrice && element.unitPrice !== 0) ||
+          (element.settlementMode === PAY_TYPE.SPOT && !element.unitPrice)
+        ) {
+          msg = '报价不能为空，请重新选择电子面单获取报价'
+          flag = false
+          break
+        }
+
+        if (!this.sheetAmount || !element.qunantity) {
+          msg = '请输入充值数量'
+          flag = false
+          break
+        }
+
+        if (element.unitPrice !== element.unitPriceNew || element.qunantity !== element.numText) {
+          msg = '页面太久未刷新，请返回上一页重新下单'
+          flag = false
+          break
+        }
+      }
+
+      if (!this.agreementChecked) {
+        msg = '请同意购买协议'
+        flag = false
+      }
+
+      if (
+        !this.sheetAmount ||
+        (this.isSettlementMode === PAY_TYPE.OFFLINEMONTHLY &&
+          !this.sheetAmount.totalFee &&
+          this.sheetAmount.totalFee !== 0) ||
+        (this.isSettlementMode === PAY_TYPE.SPOT && !this.sheetAmount.totalFee)
+      ) {
+        msg = '正在获取费用明细...'
+        flag = false
+      }
+      showTip(msg, '', 2000)
+      return flag
+    },
+    // 验证支付宝钱包和代扣状态，并跳转
+    walletCheck(walletRes) {
+      let checked = true
+      // 未开通钱包 && 未开通代扣
+      if (!walletRes.result.walletStatusOpened && !walletRes.result.withHoldStatusOpened) {
+        checked = false
+        this.toSceneWallet(walletRes)
+      }
+      // 未开通钱包 &&  已开通代扣（非常规场景）
+      if (!walletRes.result.walletStatusOpened && walletRes.result.withHoldStatusOpened) {
+        checked = false
+        this.toSceneWallet(walletRes)
+      }
+      // 已开通钱包 && 未开通代扣
+      if (walletRes.result.walletStatusOpened && !walletRes.result.withHoldStatusOpened) {
+        checked = false
+        this.toPaySignCenter(walletRes)
+      }
+      return checked
+    },
+    // 跳转场景钱包端签约页面
+    toSceneWallet(walletRes) {
+      console.log('-----toSceneWallet:', walletRes.result.walletBindToken)
+      // returnUrl: walletRes.result.withHoldSignUrl
+      // 跳转场景钱包端签约页面
+      SceneWallet.goToSign({
+        bizScene: 'INNER_SCENE_WALLET',
+        bindToken: walletRes.result.walletBindToken
+      })
+    },
+    // 跳转代扣签约页面
+    toPaySignCenter(walletRes) {
+      console.log('----toPaySignCenter:', walletRes)
+      my.paySignCenter({
+        signStr: walletRes.result.withHoldSignUrl,
+        success: result => {
+          switch (result.resultStatus) {
+            case '7000':
+              showTip('开通成功！', '', 2000)
+              break
+            case '6001':
+            case '6002':
+            case '7002':
+              showTip('开通失败，请重试！', '', 2000)
+              break
+          }
+        },
+        fail: () => {
+          showTip('开通失败，请重试！', '', 2000)
+        }
+      })
+    },
+    // 立即充值
+    onPay: debounce(function() {
+      app.globalData.zcatTrack('批量充值下单页', '提交按钮')
+      const flag = this.judgingConditions()
+      if (flag) {
+        // 判断条件成立
+        this.payTypePay()
+      }
+    }, 100),
+    payTypePay() {
+      if (this.paySwitch) {
+        this.paySwitch = false
+        uni.showLoading()
+        if (this.isSettlementMode) {
+          uni.hideLoading()
+          this.settlementModeTwoConfirm()
+        }
+
+        if (this.platfrom === 'alipay') {
+          this.onPayAlipay()
+        }
+      }
+    },
+    // 下月结单
+    async onSettlementMode() {
+      const that = this
+      const rechargeElectronicAccountList = this.mulSheetCheckedAccountArr.map(item => {
+        return {
+          electronicAccount: item.eleNo, // 电子面单账号
+          siteCode: item.siteCode, // 网点code
+          quantity: item.quantity.toString(), // 数量
+          price: item.price.toString() // 单价
+        }
+      })
+      const orderRes = await batchCreateRechargeOrderApi({ rechargeElectronicAccountList })
+      if (orderRes.status && orderRes.result) {
+        uni.hideLoading()
+        if ([201, 202].indexOf(orderRes.statusCode) !== -1) {
+          showTip(orderRes.message || '下单成功', '', 2000)
+        }
+        app.globalData.zcatTrack('线下月结批量下业务单', item.eleNo, orderRes.result)
+        const payRes = await toAppPay({ orderNo: orderRes.result, payType: 13 })
+        if (payRes.status) {
+          that.paySwitch = true
+          that.toBuySheetHistory()
+        } else {
+          that.paySwitch = true
+          showTip(payRes.message, '', 2000)
+        }
+      } else if (!orderRes.status && orderRes.statusCode === 501) {
+        that.inProgressOrder(orderRes.message)
+      } else if (!orderRes.status && orderRes.statusCode === 118) {
+        uni.hideLoading()
+        that.paySwitch = true
+        uni.showModal({
+          title: '温馨提示',
+          content: orderRes.message,
+          showCancel: false,
+          confirmText: '我知道了',
+          confirmColor: '#006aff',
+          success(res) {}
+        })
+      } else {
+        that.paySwitch = true
+        uni.hideLoading()
+        showTip(orderRes.message, '', 2000)
+      }
+    },
+    // 支付宝 - 充值逻辑
+    onPayAlipay() {
+      const that = this
+      // 判断是否开通钱包和代扣
+      wxLogin().then(async res => {
+        const walletRes = await getAlipayWallet({ channel: 'alipayMiniProgram', authCode: res.authCode })
+        if (walletRes.result) {
+          this.authCode = res.authCode
+          const checked = await that.walletCheck(walletRes)
+          if (!checked) {
+            that.paySwitch = true
+            uni.hideLoading()
+            return
+          }
+          // 支付
+          that.alipayApi()
+        } else {
+          uni.hideLoading()
+          showTip('网络错误，请刷新重试', '', 2000)
+          that.paySwitch = true
+        }
+      })
+    },
+    // 支付宝 - 支付API
+    async alipayApi() {
+      const that = this
+      const rechargeElectronicAccountList = this.mulSheetCheckedAccountArr.map(item => {
+        return {
+          electronicAccount: item.eleNo, // 电子面单账号
+          siteCode: item.siteCode, // 网点code
+          quantity: item.quantity, // 数量
+          price: item.price.toString() // 单价
+        }
+      })
+      const params = {
+        rechargeElectronicAccountList
+      }
+      const orderRes = await batchCreateRechargeOrderApi(params)
+      if (orderRes.status && orderRes.result) {
+        app.globalData.zcatTrack('支付宝小程序批量下业务单', this.authCode, orderRes.result)
+        const payRes = await toAppPay({ orderNo: orderRes.result, payType: 7 })
+        if (payRes.status && payRes.result) {
+          app.globalData.zcatTrack('支付宝小程序批量下交易单', this.authCode, payRes.result.nonceStr)
+          // #ifdef MP-ALIPAY
+          my.tradePay({
+            orderStr: payRes.result.nonceStr,
+            success: res => {
+              that.paySwitch = true
+              uni.hideLoading()
+              if (res.resultCode === '9000') {
+                showTip('支付成功', '', 2000)
+              } else {
+                showTip('支付失败，请重试', '', 2000)
+              }
+              that.toBuySheetHistory()
+            },
+            fail: err => {
+              that.paySwitch = true
+              uni.hideLoading()
+              showTip('支付失败，请重试', '', 2000)
+              that.toBuySheetHistory()
+            }
+          })
+          // #endif
+        } else {
+          that.paySwitch = true
+          uni.hideLoading()
+          showTip(payRes.message, '', 2000)
+        }
+      } else if (!orderRes.status && orderRes.statusCode === 501) {
+        that.inProgressOrder(orderRes.message)
+      } else if (!orderRes.status && orderRes.statusCode === 118) {
+        that.paySwitch = true
+        uni.showModal({
+          title: '温馨提示',
+          content: orderRes.message,
+          showCancel: false,
+          confirmText: '我知道了',
+          confirmColor: '#006aff',
+          success(res) {}
+        })
+      } else {
+        that.paySwitch = true
+        uni.hideLoading()
+        showTip(orderRes.message, '', 2000)
+      }
+    },
+    inProgressOrder(msg) {
+      const that = this
+      that.paySwitch = true
+      uni.hideLoading()
+      uni.showModal({
+        title: '提示',
+        content: msg,
+        cancelText: '取消',
+        confirmText: '去完成',
+        confirmColor: '#0659EE',
+        cancelColor: '#999',
+        success: res => {
+          if (res.confirm) {
+            that.toBuySheetHistory()
+          }
+        }
+      })
+    },
+    // 跳转充值记录
+    toBuySheetHistory() {
+      const lastPage = getCurrentPages()[getCurrentPages().length - 2]
+      if (
+        lastPage &&
+        (lastPage.route === 'pagesPackage/center/page/buySheetHistory/index' ||
+          (lastPage.$page && lastPage.$page.fullPath === '/pagesPackage/center/page/buySheetHistory/index'))
+      ) {
+        uni.navigateBack({
+          delta: 1
+        })
+        return
+      }
+
+      uni.navigateBack({
+        delta: 1
+      })
+      setTimeout(() => {
+        uni.navigateTo({
+          url: this.$urls.CHARGERECORDS
+        })
+      }, 800)
+    },
+    // 二次确认月结弹窗
+    settlementModeTwoConfirm() {
+      this.$refs.settlementModeConfirm.open()
+      this.paySwitch = true
+    },
+    concelSettlement() {
+      this.$refs.settlementModeConfirm.close()
+    },
+    confirmSettlement() {
+      this.$refs.settlementModeConfirm.close()
+      if (this.paySwitch) {
+        this.paySwitch = false
+        uni.showLoading()
+        this.onSettlementMode()
+      }
+    }
+  }
+}
+</script>
+<style lang="scss" scoped>
+@import './mulCreateOrder.scss';
+</style>

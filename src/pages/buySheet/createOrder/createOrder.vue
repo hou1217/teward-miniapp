@@ -115,8 +115,6 @@
           <view v-if="reduceMoney" class="paytype-name nomoney">余额不足</view>
           <view class="paytype-icon select" :class="{ radio: payTyper === 2 }" @click="onChangePayType(2)"></view>
         </view>
-
-        <!-- <view class="paytype-more">更多支付方式接入中...</view> -->
       </block>
     </view>
     <!-- <view class="pay-history" @tap="toBuySheetHistory">充值记录</view> -->

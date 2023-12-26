@@ -103,6 +103,10 @@
         <view class="item-name">下单时间:</view>
         <view class="item-txt">{{ obj.orderDate ? obj.orderDate : '-' }}</view>
       </view>
+      <view v-if="obj.rechargeSceneStr" class="item">
+        <view class="item-name">充值方式:</view>
+        <view class="item-txt">{{ obj.rechargeSceneStr ? obj.rechargeSceneStr : '-' }}</view>
+      </view>
     </view>
   </view>
 </template>

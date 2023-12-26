@@ -5,10 +5,12 @@
         <text>普通充值</text>
         <view v-if="currentIndex == 0" class="line-style"></view>
       </view>
-      <!-- <view class="title-sel second" :class="1 == currentIndex ? 'title-sel-selected' : ''" @tap.stop="titleClick(1)">
+      <!-- #ifdef MP-ALIPAY -->
+      <view class="title-sel second" :class="1 == currentIndex ? 'title-sel-selected' : ''" @tap.stop="titleClick(1)">
         <text>批量充值</text>
         <view v-if="currentIndex == 1" class="line-style"></view>
-      </view> -->
+      </view>
+      <!-- #endif -->
       <view class="title-right" @tap="toBuySheetHistory">
         <image
           class="title-right-img"

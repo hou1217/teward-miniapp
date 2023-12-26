@@ -120,6 +120,18 @@
       @cancel="cancel"
     ></hint-dialog>
 
+    <zto-dialog
+      ref="dialogPayMulConfirm"
+      :content="mulAlertStr"
+      :contPosition="'center'"
+      :maskClick="true"
+      :isShowTitle="false"
+      :btnList="payTypeBtnList"
+      @concelMul="concelMul"
+      @confirmMul="confirmMul"
+    >
+    </zto-dialog>
+
     <zto-action-sheet
       ref="actionSheet"
       :show="showActionSheet"
@@ -211,7 +223,7 @@ export default {
         auto: false,
         textLoading: '加载中 ...', // 上拉加载中的文本
         textNoMore: '- 没有更多了 -', // 没有更多数据的提示文本
-        page: { num: 0, size: 5 }, // 默认值
+        page: { num: 0, size: 10 }, // 默认值
         noMoreSize: 3, // 如果列表已无数据,可设置列表的总数量要大于5条才显示无更多数据;
         // 列表第一页无任何数据时,显示的空布局
 
@@ -233,7 +245,21 @@ export default {
       isPaying: false,
       orderNo: undefined,
       checkSheetSwitch: true, // 面单选择防抖开关
-      isFirstLoad: true
+      isFirstLoad: true,
+      mulAlertStr: '',
+      payTypeBtnList: [
+        {
+          text: '取消',
+          event: 'concelMul'
+        },
+        {
+          text: '确认',
+          event: 'confirmMul',
+          active: true
+        }
+      ],
+      currentItem: {},
+      mulAlertType: 1 // 1 批量支付宝支付 2 批量取消
     }
   },
   watch: {},
@@ -636,24 +662,32 @@ export default {
     skanDetail(e) {
       if (!(e && e.orderNo)) return
       uni.navigateTo({
-        url: `${this.$urls.CHARGEREDETAIL}?orderNo=${e.orderNo}`
+        url: `${this.$urls.CHARGEREDETAIL}?parentOrderNo=${e.parentOrderNo || ''}&orderNo=${e.orderNo ||
+          ''}&tradeNo=${e.tradeNo || ''}&rechargeScene=${e.rechargeScene}`
       })
     },
     // 取消订单
     concelOrder(e) {
       if (!(e && e.orderNo)) return
-      uni.showModal({
-        title: '提示',
-        content: '您确定要取消订单吗?',
-        confirmText: '确认',
-        cancelText: '取消',
-        success: res => {
-          if (res.confirm) {
-            this.deleteItem = e
-            this.concelDeOrder()
+      if (e.rechargeScene === 'batch') {
+        this.mulAlertStr = `当前订单为批量订单，确认取消订单后，同一批次订单将会一并取消`
+        this.mulAlertType = 2
+        this.deleteItem = e
+        this.$refs.dialogPayMulConfirm.open()
+      } else {
+        uni.showModal({
+          title: '提示',
+          content: '您确定要取消订单吗?',
+          confirmText: '确认',
+          cancelText: '取消',
+          success: res => {
+            if (res.confirm) {
+              this.deleteItem = e
+              this.concelDeOrder()
+            }
           }
-        }
-      })
+        })
+      }
     },
 
     async concelDeOrder() {
@@ -709,29 +743,51 @@ export default {
         }
         this.isPaying = false
       } else if (this.platform === 'alipay') {
-        // 支付宝
-        try {
-          await this.onPayAlipay()
-          const result = await this.onCharge(e.orderNo)
-          if (result.flag) {
-            this.handleSearch()
-          } else if (result.statusCode && result.statusCode === 118) {
-            uni.showModal({
-              title: '温馨提示',
-              content: result.message,
-              showCancel: false,
-              confirmText: '我知道了',
-              confirmColor: '#006aff',
-              success(res) {}
-            })
-          } else {
-            showTip(result.message || '网络异常，请稍后重试', '', 2000)
-          }
+        if (e.rechargeScene === 'batch') {
           this.isPaying = false
-        } catch (error) {
-          this.isPaying = false
-          // showToast('支付失败', '', 2000)
+          // 批量
+          this.mulAlertStr = `当前订单为批量订单，继续支付将会合并同一批次订单一并支付，合计${e.totalFee}元`
+          this.mulAlertType = 1
+          this.currentItem = e
+          this.$refs.dialogPayMulConfirm.open()
+        } else {
+          this.alipayToPay(e)
         }
+      }
+    },
+    async alipayToPay(e) {
+      // 支付宝
+      try {
+        await this.onPayAlipay()
+        const result = await this.onCharge(e.orderNo)
+        if (result.flag) {
+          this.handleSearch()
+        } else if (result.statusCode && result.statusCode === 118) {
+          uni.showModal({
+            title: '温馨提示',
+            content: result.message,
+            showCancel: false,
+            confirmText: '我知道了',
+            confirmColor: '#006aff',
+            success(res) {}
+          })
+        } else {
+          showTip(result.message || '网络异常，请稍后重试', '', 2000)
+        }
+        this.isPaying = false
+      } catch (error) {
+        this.isPaying = false
+        // showToast('支付失败', '', 2000)
+      }
+    },
+    concelMul() {
+      this.$refs.dialogPayMulConfirm.close()
+    },
+    confirmMul() {
+      if (this.mulAlertType === 1) {
+        this.alipayToPay(this.currentItem)
+      } else {
+        this.concelDeOrder()
       }
     },
     // 查询支付是否成功

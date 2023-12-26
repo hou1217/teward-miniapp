@@ -62,6 +62,15 @@
       }
     },
     {
+      "path": "pages/buySheet/mulCreateOrder/mulCreateOrder",
+      "style": {
+        "enablePullDownRefresh": false,
+        "navigationBarBackgroundColor": "#ffffff",
+        "navigationBarTextStyle": "black",
+        "navigationBarTitleText": "面单充值"
+      }
+    },
+    {
       "path": "pages/printing/printing",
       "style": {
         "navigationBarTitleText": "待打印",

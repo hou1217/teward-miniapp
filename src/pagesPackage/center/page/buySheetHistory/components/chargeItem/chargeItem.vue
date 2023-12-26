@@ -11,7 +11,10 @@
           <image class="plateIcon" :src="item.platformLogo" mode="scaleToFill" />
           <view class="name">{{ item.nameShow }}</view>
         </view>
-        <view class="time">{{ item.orderDate }}</view>
+        <view class="time">
+          {{ item.orderDate }}
+          <span v-if="item.rechargeScene === 'batch'"><span class="time-mul-line">|</span>批量</span>
+        </view>
       </view>
       <view class="topView-right">
         <view v-if="item.payType !== 13" class="money">{{ item.totalFee }}<span>元</span></view>
@@ -24,7 +27,9 @@
       <view class="detail" @tap.stop="skanDetail"><text>查看详情</text></view>
       <view v-if="item.status === 1" class="concel" @tap.stop="concelOrder"><text>取消订单</text></view>
       <view v-if="item.showPay && item.status === 1" class="pay" @tap.stop="pay"><text>立即支付</text></view>
-      <view v-if="item.status !== 1" class="pay" @tap.stop="regainPay"><text>再次充值</text></view>
+      <view v-if="item.status !== 1 && item.rechargeScene !== 'batch'" class="pay" @tap.stop="regainPay"
+        ><text>再次充值</text></view
+      >
     </view>
   </view>
 </template>
