@@ -647,7 +647,8 @@ export default {
       createWorkOrderApi({
         billCode: row.billCode,
         orderType: row.orderTypeCode,
-        cancelStatus: 1
+        cancelStatus: 1,
+        workCode: row.workCode
       })
         .then(res => {
           this.isLoading = false
