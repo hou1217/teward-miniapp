@@ -998,7 +998,7 @@ export default {
       //     console.warn('登录 C 端失败', err)
       //   })
       syncWeChatAddress({
-        request: JSON.stringify({ token: '' })
+        request: JSON.stringify({ token: '123456' })
       })
         .then(res => {
           if (res.status) {
