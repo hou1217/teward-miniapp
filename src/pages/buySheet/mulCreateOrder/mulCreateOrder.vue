@@ -264,10 +264,10 @@ export default {
         let errorTips = ''
         let numText = ''
         if (parseInt(value) < item.minBuyCount) {
-          errorTips = `今日购买额度最少${item.minBuyCount}单`
+          errorTips = `购买数量不能低于${item.minBuyCount}单`
           numText = ''
         } else if (parseInt(value) > item.maxBuyCount) {
-          errorTips = `今日购买额度剩余${item.maxBuyCount}单`
+          errorTips = `购买数量不能高于${item.maxBuyCount}单`
           numText = ''
         } else {
           numText = value
@@ -288,11 +288,11 @@ export default {
         const item = mulSheetCheckedAccountArr[index]
         if (item.numText) {
           if (parseInt(item.numText) < item.minBuyCount) {
-            errorTips = `今日购买额度最少${item.minBuyCount}单`
+            errorTips = `购买数量不能低于${item.minBuyCount}单`
             numText = ''
           }
           if (parseInt(item.numText) > item.maxBuyCount) {
-            errorTips = `今日购买额度剩余${item.maxBuyCount}单`
+            errorTips = `购买数量不能高于${item.maxBuyCount}单`
             numText = ''
           }
           numText = parseInt(item.numText)
