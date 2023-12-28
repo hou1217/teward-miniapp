@@ -281,6 +281,9 @@ export default {
     },
     changeNum(index) {
       if (index === 10) {
+        if (!this.checkErrorTip()) {
+          this.getAmount()
+        }
       } else {
         let errorTips = ''
         let numText = ''
@@ -303,8 +306,38 @@ export default {
         item.errorTips = errorTips
         const arr = JSON.parse(JSON.stringify(mulSheetCheckedAccountArr))
         this.SET_MUL_SHEET_CHECKED_ACCOUNT(arr)
+        if (!errorTips) {
+          this.getAmount()
+        }
       }
-      this.getAmount()
+    },
+    checkErrorTip() {
+      let isError = false
+      const mulSheetCheckedAccountArr = this.mulSheetCheckedAccountArr
+      mulSheetCheckedAccountArr.forEach((item, idex) => {
+        let errorTips = ''
+        let numText = ''
+        if (item.numText) {
+          if (parseInt(item.numText) < item.minBuyCount) {
+            errorTips = `购买数量不能低于${item.minBuyCount}单`
+            numText = ''
+            isError = true
+          }
+          if (parseInt(item.numText) > item.maxBuyCount) {
+            errorTips = `购买数量不能高于${item.maxBuyCount}单`
+            numText = ''
+            isError = true
+          }
+          numText = parseInt(item.numText)
+        } else {
+          errorTips = ''
+        }
+        item.numText = numText
+        item.errorTips = errorTips
+      })
+      const arr = JSON.parse(JSON.stringify(mulSheetCheckedAccountArr))
+      this.SET_MUL_SHEET_CHECKED_ACCOUNT(arr)
+      return isError
     },
     clearNotNum(e, index) {
       const numText = e.detail.value
@@ -322,6 +355,7 @@ export default {
       } else {
         const mulAccountArr = this.mulSheetCheckedAccountArr
         mulAccountArr[index].numText = numText.replace(/[^0-9]/gi, '')
+        mulAccountArr[index].errorTips = ''
         const arr = JSON.parse(JSON.stringify(mulAccountArr))
         this.SET_MUL_SHEET_CHECKED_ACCOUNT(arr)
       }
@@ -353,30 +387,6 @@ export default {
         rechargeFeeList
       }
       const res = await listPayFeeApi(params)
-      res.status = true
-      res.result = {
-        totalFee: 1000,
-        electronicRechargeFee: [
-          {
-            unitPrice: 1.5,
-            quantity: 100,
-            payFee: 10,
-            originalServiceFee: 5,
-            serviceFee: 0.1,
-            totalFee: 11,
-            transFeePayerType: 12
-          },
-          {
-            unitPrice: 1.6,
-            quantity: 101,
-            payFee: 10,
-            originalServiceFee: 5,
-            serviceFee: 0.1,
-            totalFee: 12,
-            transFeePayerType: 12
-          }
-        ]
-      }
       if (res.status && res.result) {
         const result = res.result
         const electronicRechargeFee = result.electronicRechargeFee || []
@@ -394,6 +404,7 @@ export default {
           })
         })
       } else {
+        this.sheetAmount = {}
         showTip(res.message || '网络异常，请稍后重试')
       }
     },
@@ -446,6 +457,10 @@ export default {
     judgingConditions() {
       let flag = true
       let msg = ''
+      // 核对全面面单是否符合最大最小值
+      if (this.checkErrorTip()) {
+        return false
+      }
       for (let index = 0; index < this.mulSheetCheckedAccountArr.length; index++) {
         const element = this.mulSheetCheckedAccountArr[index]
         if (!element.siteCode) {
@@ -463,6 +478,15 @@ export default {
           flag = false
           break
         }
+        if (element.errorTips) {
+          flag = false
+          break
+        }
+        if (!element.numText) {
+          msg = '请输入充值数量'
+          flag = false
+          break
+        }
 
         if (
           (element.settlementMode === PAY_TYPE.OFFLINEMONTHLY && !element.unitPrice && element.unitPrice !== 0) ||
@@ -473,13 +497,7 @@ export default {
           break
         }
 
-        if (!this.sheetAmount || !element.qunantity) {
-          msg = '请输入充值数量'
-          flag = false
-          break
-        }
-
-        if (element.unitPrice !== element.unitPriceNew || element.qunantity !== element.numText) {
+        if (element.unitPrice !== element.unitPriceNew) {
           msg = '页面太久未刷新，请返回上一页重新下单'
           flag = false
           break
@@ -490,7 +508,6 @@ export default {
         msg = '请同意购买协议'
         flag = false
       }
-
       if (
         !this.sheetAmount ||
         (this.isSettlementMode === PAY_TYPE.OFFLINEMONTHLY &&
@@ -501,7 +518,10 @@ export default {
         msg = '正在获取费用明细...'
         flag = false
       }
-      showTip(msg, '', 2000)
+      console.log('-----flag:', flag)
+      if (!flag) {
+        showTip(msg, '', 2000)
+      }
       return flag
     },
     // 验证支付宝钱包和代扣状态，并跳转
@@ -564,7 +584,7 @@ export default {
         // 判断条件成立
         this.payTypePay()
       }
-    }, 100),
+    }, 300),
     payTypePay() {
       if (this.paySwitch) {
         this.paySwitch = false
@@ -572,6 +592,7 @@ export default {
         if (this.isSettlementMode) {
           uni.hideLoading()
           this.settlementModeTwoConfirm()
+          return
         }
 
         if (this.platfrom === 'alipay') {
@@ -586,8 +607,8 @@ export default {
         return {
           electronicAccount: item.eleNo, // 电子面单账号
           siteCode: item.siteCode, // 网点code
-          quantity: item.quantity.toString(), // 数量
-          price: item.price.toString() // 单价
+          quantity: item.numText ? Number(item.numText) : null, // 数量
+          price: item.unitPrice || item.unitPrice === 0 ? item.unitPrice.toString() : null // 单价
         }
       })
       const orderRes = await batchCreateRechargeOrderApi({ rechargeElectronicAccountList })
@@ -636,7 +657,6 @@ export default {
           if (!checked) {
             that.paySwitch = true
             uni.hideLoading()
-            return
           }
           // 支付
           that.alipayApi()
@@ -654,8 +674,8 @@ export default {
         return {
           electronicAccount: item.eleNo, // 电子面单账号
           siteCode: item.siteCode, // 网点code
-          quantity: item.quantity, // 数量
-          price: item.price.toString() // 单价
+          quantity: item.numText ? Number(item.numText) : null, // 数量
+          price: item.unitPrice ? item.unitPrice.toString() : null // 单价
         }
       })
       const params = {

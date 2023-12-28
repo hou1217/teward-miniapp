@@ -37,7 +37,7 @@ export default {
       default: () => []
     },
     numChecked: {
-      type: String,
+      type: [String, Number],
       default: ''
     }
   },

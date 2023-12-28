@@ -289,6 +289,7 @@ export default {
       } else if (item.tabIndex === 1) {
         if (!item.isSelect && this.selectMulList.length >= 10) {
           showTip('最多支持10个面单账号批量充值')
+          return
         }
         if (!item.isSelect) {
           // 未选中的面单点击请求报价
@@ -330,32 +331,16 @@ export default {
                 isSame = false
               }
             })
-            if (isSame) {
+            if (result.settlementMode === PAY_TYPE.OFFLINEMONTHLY && isSame) {
+              that.handlerMulPayPriceAndSheet(result, index, item)
+            } else if (result.settlementMode === PAY_TYPE.SPOT && isSame) {
               // 如果充值类型相同 再判断是否是市场部合同经络面单
               if (result.contractSubject) {
                 const mulPayPrice = JSON.parse(JSON.stringify(that.mulPayPrice))
                 mulPayPrice.push(result)
                 const isCommonMark = that.markAccountJudgeCommon(mulPayPrice)
                 if ((isCommonMark && isCommonMark.length) || that.mulPayPrice.length === 0) {
-                  result.eleShopAndSiteName = [item.shopName, item.siteName, item.eleNo].filter(el => !!el).join('-')
-                  // 未选中的面单点击储存报价数据
-                  that.mulPayPrice.push(result)
-                  // 未选中的面单点击储存到选中数组中
-                  this.sheetList.forEach((item, idex) => {
-                    if (idex === index) {
-                      Object.assign(item, {
-                        ...item,
-                        contractSubject: result.contractSubject,
-                        settlementMode: result.settlementMode,
-                        unitPrice: result.unitPrice || '',
-                        numText: '',
-                        maxBuyCount: result.maxBuyCount,
-                        minBuyCount: result.minBuyCount,
-                        errorTips: ''
-                      })
-                    }
-                  })
-                  that.checkoutMulSheet(item, index)
+                  that.handlerMulPayPriceAndSheet(result, index, item)
                 } else {
                   // 弹窗提示
                   that.$refs.dialogPayType.open()
@@ -367,27 +352,7 @@ export default {
                   that.$refs.dialogPayType.open()
                   return
                 }
-
-                result.eleShopAndSiteName = [item.shopName, item.siteName, item.eleNo].filter(el => !!el).join('-')
-                // 未选中的面单点击储存报价数据
-                that.mulPayPrice.push(result)
-                this.sheetList.forEach((item, idex) => {
-                  if (idex === index) {
-                    Object.assign(item, {
-                      ...item,
-                      contractSubject: false,
-                      settlementMode: result.settlementMode,
-                      unitPrice: result.unitPrice || '',
-                      numText: '',
-                      maxBuyCount: result.maxBuyCount,
-                      minBuyCount: result.minBuyCount,
-                      errorTips: ''
-                    })
-                  }
-                })
-
-                // 未选中的面单点击储存到选中数组中
-                that.checkoutMulSheet(item, index)
+                that.handlerMulPayPriceAndSheet(result, index, item)
               }
             } else {
               // 弹窗提示
@@ -405,6 +370,30 @@ export default {
       } catch (error) {
         showTip('网络异常，请稍后重试')
       }
+    },
+    // 处理eleShopAndSiteName、mulPayPrice、sheetList
+    handlerMulPayPriceAndSheet(result, index, item) {
+      const that = this
+      result.eleShopAndSiteName = [item.shopName, item.siteName, item.eleNo].filter(el => !!el).join('-')
+      // 未选中的面单点击储存报价数据
+      that.mulPayPrice.push(result)
+      that.sheetList.forEach((subitem, idex) => {
+        if (idex === index) {
+          Object.assign(subitem, {
+            ...subitem,
+            contractSubject: result.contractSubject || false,
+            settlementMode: result.settlementMode,
+            unitPrice: result.unitPrice || '',
+            numText: '',
+            maxBuyCount: result.maxBuyCount,
+            minBuyCount: result.minBuyCount,
+            errorTips: ''
+          })
+        }
+      })
+
+      // 未选中的面单点击储存到选中数组中
+      that.checkoutMulSheet(item, index)
     },
     checkoutMulSheet(item, index) {
       this.$set(this.sheetList[index], 'isSelect', !item.isSelect)

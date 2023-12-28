@@ -18,13 +18,13 @@
       v-if="checked"
       class="right-white"
       src="https://fscdn.zto.com/fs41/M01/4B/A8/CgRReWTLFyOARJowAAADN3udAQ4982.png"
-      mode=""
+      mode="aspectFit"
     />
     <image
       v-if="!checked && isShowGrayHook"
       class="right-gray"
       src="https://fscdn.zto.com/fs41/M0A/4B/A8/CgRReWTLFzGAftm2AAACrD-FEeg941.png"
-      mode=""
+      mode="aspectFit"
     />
   </view>
 </template>
