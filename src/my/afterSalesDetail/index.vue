@@ -297,7 +297,7 @@ export default {
         billCode: row.billCode,
         orderType: row.orderTypeCode,
         cancelStatus: 1,
-        workCode: row.workCode
+        workCode: this.workCode
       })
         .then(res => {
           this.isLoading = false
