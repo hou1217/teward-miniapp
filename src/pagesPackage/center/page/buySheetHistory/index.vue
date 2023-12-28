@@ -160,6 +160,7 @@ import {
   electronicRechargeOrderDetailApi,
   getPayPrice
 } from '@/utils/service'
+import { listOrderDetailApi } from '@/api/sheetRecharge/index'
 import MescrollUni from '@/uni_modules/mescroll-uni/components/mescroll-uni/mescroll-uni.vue'
 import { filterEmoji, filterSpace } from '@/utils/regExps'
 import { showTip, debounce } from '@/utils/util'
@@ -663,7 +664,7 @@ export default {
       if (!(e && e.orderNo)) return
       uni.navigateTo({
         url: `${this.$urls.CHARGEREDETAIL}?parentOrderNo=${e.parentOrderNo || ''}&orderNo=${e.orderNo ||
-          ''}&tradeNo=${e.tradeNo || ''}&rechargeScene=${e.rechargeScene}`
+          ''}&subOrderNo=${e.subOrderNo || ''}&tradeNo=${e.tradeNo || ''}&rechargeScene=${e.rechargeScene}`
       })
     },
     // 取消订单
@@ -745,15 +746,37 @@ export default {
       } else if (this.platform === 'alipay') {
         if (e.rechargeScene === 'batch') {
           this.isPaying = false
-          // 批量
-          this.mulAlertStr = `当前订单为批量订单，继续支付将会合并同一批次订单一并支付，合计${e.totalFee}元`
-          this.mulAlertType = 1
-          this.currentItem = e
-          this.$refs.dialogPayMulConfirm.open()
+          try {
+            const { status, result = {} } = await this.listOrderDetail(e)
+            if (status) {
+              // 批量
+              this.mulAlertStr = `当前订单为批量订单，继续支付将会合并同一批次订单一并支付，合计${result.totalFee}元`
+              this.mulAlertType = 1
+              this.currentItem = e
+              this.$refs.dialogPayMulConfirm.open()
+            }
+          } catch (error) {
+            showTip(error.message || '网络异常，请稍后重试', '', 2000)
+          }
         } else {
           this.alipayToPay(e)
         }
       }
+    },
+    // 获取总费用
+    listOrderDetail(e) {
+      const params = {
+        orderNo: e.orderNo
+      }
+      return new Promise((resolve, reject) => {
+        listOrderDetailApi(params)
+          .then(res => {
+            resolve(res)
+          })
+          .catch(err => {
+            reject(err)
+          })
+      })
     },
     async alipayToPay(e) {
       // 支付宝

@@ -86,7 +86,7 @@
     <zto-dialog
       ref="dialogPayType"
       :title="'与已选面单结算方式不同'"
-      :content="'批量充值仅支持结算方式相同的面单进行充值，该面单与已选面单结算方式不同，无法同批次充值'"
+      :content="contentTips"
       :contPosition="'left'"
       :maskClick="true"
       :btnList="payTypeBtnList"
@@ -191,7 +191,8 @@ export default {
       ],
       payTypeBtnList: [{ text: '我知道了', event: 'cancel' }],
       mulPayPrice: [],
-      mulSheetArr: []
+      mulSheetArr: [],
+      contentTips: '批量充值仅支持结算方式相同的面单进行充值，该面单与已选面单结算方式不同，无法同批次充值'
     }
   },
   computed: {
@@ -340,14 +341,21 @@ export default {
                 mulPayPrice.push(result)
                 const isCommonMark = that.markAccountJudgeCommon(mulPayPrice)
                 if ((isCommonMark && isCommonMark.length) || that.mulPayPrice.length === 0) {
+                  // 月结/现结 都是市场部的并且至少有一个相同的支付宝账号 or 之前没有选中第一次添加市场部
                   that.handlerMulPayPriceAndSheet(result, index, item)
                 } else {
+                  if (result.settlementMode === PAY_TYPE.OFFLINEMONTHLY) {
+                    that.contentTips = '批量充值仅支持同类型的面单进行充值，该面单与已选面单类型不同，无法同批次充值'
+                  } else {
+                    that.contentTips = '该面单与已选面单支付宝付款账号不相同，无法同批次充值'
+                  }
                   // 弹窗提示
                   that.$refs.dialogPayType.open()
                 }
               } else {
                 // 要判断mulPayPrice中第一个或者没有选中时是非市场部面单
                 if (that.mulPayPrice.length && that.mulPayPrice[0].contractSubject) {
+                  that.contentTips = '批量充值仅支持同类型的面单进行充值，该面单与已选面单类型不同，无法同批次充值'
                   // 弹窗提示
                   that.$refs.dialogPayType.open()
                   return
@@ -355,6 +363,7 @@ export default {
                 that.handlerMulPayPriceAndSheet(result, index, item)
               }
             } else {
+              that.contentTips = '批量充值仅支持同类型的面单进行充值，该面单与已选面单类型不同，无法同批次充值'
               // 弹窗提示
               this.$refs.dialogPayType.open()
             }

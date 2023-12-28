@@ -132,8 +132,10 @@
     <!-- 月结立即充值二次确认弹窗 -->
     <settlementModeConfirm
       ref="settlementModeConfirm"
+      :pro="'mul'"
       :btnList="btnList"
-      :numChecked="1000"
+      :numChecked="totalChargeCount"
+      :totalSheetCount="totalSheetCount"
       @concel="concelSettlement"
       @confirm="confirmSettlement"
     ></settlementModeConfirm>
@@ -179,6 +181,8 @@ export default {
       numText: '', // 输入的充值单位
       paySwitch: true, // 支付防抖开关
       authCode: '',
+      totalChargeCount: 0,
+      totalSheetCount: 0,
       btnList: [
         {
           name: '取消',
@@ -281,7 +285,8 @@ export default {
     },
     changeNum(index) {
       if (index === 10) {
-        if (!this.checkErrorTip()) {
+        const flag = this.checkErrorTip()
+        if (!flag) {
           this.getAmount()
         }
       } else {
@@ -374,14 +379,20 @@ export default {
     },
     // 获取应付金额
     async getAmount() {
+      let isHasQuantity = true
       const rechargeFeeList = this.mulSheetCheckedAccountArr.map(item => {
+        if (!item.numText) {
+          isHasQuantity = false
+        }
         return {
           electronicAccount: item.eleNo,
           siteCode: item.siteCode,
           quantity: item.numText || Number(item.numText) === 0 ? item.numText.toString() : ''
         }
       })
-
+      if (!isHasQuantity) {
+        return
+      }
       const params = {
         payType: this.isSettlementMode ? 13 : 7,
         rechargeFeeList
@@ -395,6 +406,7 @@ export default {
           Object.assign(item, {
             ...item,
             unitPriceNew: electronicRechargeFee[index].unitPrice || null,
+            unitPrice: electronicRechargeFee[index].unitPrice || null,
             quantity: electronicRechargeFee[index].quantity || '',
             payFee: electronicRechargeFee[index].payFee || '',
             originalServiceFee: electronicRechargeFee[index].originalServiceFee || '',
@@ -496,12 +508,11 @@ export default {
           flag = false
           break
         }
-
-        if (element.unitPrice !== element.unitPriceNew) {
-          msg = '页面太久未刷新，请返回上一页重新下单'
-          flag = false
-          break
-        }
+        // if (element.unitPrice !== element.unitPriceNew) {
+        //   msg = '页面太久未刷新，请返回上一页重新下单'
+        //   flag = false
+        //   break
+        // }
       }
 
       if (!this.agreementChecked) {
@@ -518,7 +529,6 @@ export default {
         msg = '正在获取费用明细...'
         flag = false
       }
-      console.log('-----flag:', flag)
       if (!flag) {
         showTip(msg, '', 2000)
       }
@@ -774,6 +784,12 @@ export default {
     },
     // 二次确认月结弹窗
     settlementModeTwoConfirm() {
+      let numTextTotal = 0
+      this.mulSheetCheckedAccountArr.forEach(item => {
+        numTextTotal += Number(item.numText)
+      })
+      this.totalChargeCount = numTextTotal
+      this.totalSheetCount = Number(this.mulSheetCheckedAccountArr.length)
       this.$refs.settlementModeConfirm.open()
       this.paySwitch = true
     },

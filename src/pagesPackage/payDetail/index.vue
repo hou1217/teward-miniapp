@@ -30,6 +30,7 @@ import orderInfo from './components/orderInfo.vue'
 import headTime from './components/headTime.vue'
 import orderFooterSubmit from './components/orderFooterSubmit.vue'
 import { cancelTradeOrderApi, electronicRechargeOrderDetailApi } from '@/utils/service'
+import { listOrderDetailApi } from '@/api/sheetRecharge/index'
 import { showTip } from '@/utils/util'
 import { wxPay } from '@/pagesPackage/mixins/wxPay'
 import { alipayPay } from '@/pagesPackage/mixins/alipayPay'
@@ -73,12 +74,14 @@ export default {
           active: true
         }
       ],
-      mulAlertType: 1 // 1 批量支付宝支付 2 批量取消
+      mulAlertType: 1, // 1 批量支付宝支付 2 批量取消
+      subOrderNo: ''
     }
   },
   onLoad(options) {
     this.orderNo = options && options.orderNo ? options.orderNo : ''
     this.rechargeScene = options && options.rechargeScene ? options.rechargeScene : ''
+    this.subOrderNo = options && options.subOrderNo ? options.subOrderNo : ''
     this.platform = getPlatform()
     this.detail()
   },
@@ -103,7 +106,7 @@ export default {
     },
     detail() {
       electronicRechargeOrderDetailApi({
-        orderNo: this.orderNo
+        subOrderNo: this.subOrderNo
       })
         .then(res => {
           if (res && res.status && res.result) {
@@ -277,7 +280,7 @@ export default {
       }
     },
     async pay() {
-      const { orderNo, payType, totalFee } = this.orderDetail
+      const { orderNo, payType } = this.orderDetail
       if (!orderNo) return
       if (this.isPaying) return
       this.isPaying = true
@@ -287,7 +290,7 @@ export default {
           uni.navigateTo({
             url: `/pagesActivity/openCasher/openCasher?tradeNo=${orderNo}`
           })
-          this.orderNoCall = this.orderNo
+          this.orderNoCall = this.subOrderNo
           this.isPaying = false
           return
         }
@@ -302,14 +305,36 @@ export default {
       } else if (this.platform === 'alipay') {
         if (this.rechargeScene === 'batch') {
           this.isPaying = false
-          // 批量
-          this.mulAlertStr = `当前订单为批量订单，继续支付将会合并同一批次订单一并支付，合计${totalFee}元`
-          this.mulAlertType = 1
-          this.$refs.dialogPayMulConfirm.open()
+          try {
+            const { status, result = {} } = await this.listOrderDetail()
+            if (status) {
+              // 批量
+              this.mulAlertStr = `当前订单为批量订单，继续支付将会合并同一批次订单一并支付，合计${result.totalFee}元`
+              this.mulAlertType = 1
+              this.$refs.dialogPayMulConfirm.open()
+            }
+          } catch (error) {
+            showTip(error.message || '网络异常，请稍后重试', '', 2000)
+          }
         } else {
           this.alipayToPay()
         }
       }
+    },
+    // 获取总费用
+    listOrderDetail() {
+      const params = {
+        orderNo: this.orderNo
+      }
+      return new Promise((resolve, reject) => {
+        listOrderDetailApi(params)
+          .then(res => {
+            resolve(res)
+          })
+          .catch(err => {
+            reject(err)
+          })
+      })
     },
     async alipayToPay() {
       // 支付宝
@@ -330,7 +355,7 @@ export default {
     // 查询支付是否成功
     queryDetail() {
       electronicRechargeOrderDetailApi({
-        orderNo: this.orderNoCall
+        subOrderNo: this.orderNoCall
       }).then(res => {
         const { status, result } = res
         /**
