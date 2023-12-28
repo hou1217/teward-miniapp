@@ -369,12 +369,29 @@ export default {
       if (index === 10) {
         this.numText = ''
         this.numChecked = null
+        this.mulSheetCheckedAccountArr.forEach((item, index) => {
+          Object.assign(item, {
+            ...item,
+            numText: ''
+          })
+        })
+        this.getAmount()
       } else {
-        const mulAccountArr = this.mulSheetCheckedAccountArr
-        mulAccountArr[index].numText = ''
-        const arr = JSON.parse(JSON.stringify(mulAccountArr))
-        this.SET_MUL_SHEET_CHECKED_ACCOUNT(arr)
-        this.changeNum(index)
+        this.mulSheetCheckedAccountArr.forEach((item, idex) => {
+          if (idex === index) {
+            Object.assign(item, {
+              ...item,
+              numText: ''
+            })
+          }
+        })
+
+        this.getAmount()
+        // const mulAccountArr = this.mulSheetCheckedAccountArr
+        // mulAccountArr[index].numText = ''
+        // const arr = JSON.parse(JSON.stringify(mulAccountArr))
+        // this.SET_MUL_SHEET_CHECKED_ACCOUNT(arr)
+        // this.changeNum(index)
       }
     },
     // 获取应付金额
@@ -391,6 +408,7 @@ export default {
         }
       })
       if (!isHasQuantity) {
+        this.sheetAmount = {}
         return
       }
       const params = {
