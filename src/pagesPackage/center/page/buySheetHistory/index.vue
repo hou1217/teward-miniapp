@@ -661,7 +661,7 @@ export default {
     },
     // 查看详情
     skanDetail(e) {
-      if (!(e && e.orderNo)) return
+      // if (!(e && e.orderNo)) return
       uni.navigateTo({
         url: `${this.$urls.CHARGEREDETAIL}?parentOrderNo=${e.parentOrderNo || ''}&orderNo=${e.orderNo ||
           ''}&subOrderNo=${e.subOrderNo || ''}&tradeNo=${e.tradeNo || ''}&rechargeScene=${e.rechargeScene}`
