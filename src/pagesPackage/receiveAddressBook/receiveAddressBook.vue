@@ -753,10 +753,11 @@ export default {
      * 点击同步地址簿
      */
     syncAddress() {
-      this.setData({
-        syncAddressVisible: true,
-        captcha: ''
-      })
+      // this.setData({
+      //   syncAddressVisible: true,
+      //   captcha: ''
+      // })
+      this.confirmSyncAddress()
     },
 
     /**
@@ -890,111 +891,170 @@ export default {
 
       const captcha = this.captcha
 
-      if (isBlank(mobile)) {
-        uni.showToast({
-          title: '请输入手机号',
-          icon: 'none',
-          mask: true
-        })
-        return
-      }
+      // if (isBlank(mobile)) {
+      //   uni.showToast({
+      //     title: '请输入手机号',
+      //     icon: 'none',
+      //     mask: true
+      //   })
+      //   return
+      // }
 
-      if (!isMobile(mobile)) {
-        uni.showToast({
-          title: '手机号格式有误',
-          icon: 'none',
-          mask: true
-        })
-        return
-      }
+      // if (!isMobile(mobile)) {
+      //   uni.showToast({
+      //     title: '手机号格式有误',
+      //     icon: 'none',
+      //     mask: true
+      //   })
+      //   return
+      // }
 
-      if (isBlank(captcha)) {
-        uni.showToast({
-          title: '请输入验证码',
-          icon: 'none',
-          mask: true
-        })
-        return
-      }
+      // if (isBlank(captcha)) {
+      //   uni.showToast({
+      //     title: '请输入验证码',
+      //     icon: 'none',
+      //     mask: true
+      //   })
+      //   return
+      // }
 
-      loginOrRegisterBySmsVerifyCode(mobile, captcha)
+      // loginOrRegisterBySmsVerifyCode(mobile, captcha)
+      //   .then(res => {
+      //     if (res.status) {
+      //       this.setData({
+      //         synching: true
+      //       }) // 同步地址簿
+
+      //       syncWeChatAddress({
+      //         request: JSON.stringify({
+      //           token: res.result.token
+      //         })
+      //       })
+      //         .then(res => {
+      //           if (res.status) {
+      //             uni.showModal({
+      //               title: '提示',
+      //               content: `成功同步 ${res.result} 条地址！`,
+      //               showCancel: false,
+      //               cancelColor: '#333333',
+      //               confirmColor: '#0659EE'
+      //             }) // 初始化查询条件
+
+      //             this.changeCodeImage()
+      //             this.setData(
+      //               {
+      //                 nameOrMobileOrAddress: '',
+      //                 pageNumber: 1,
+      //                 pageCount: 1,
+      //                 pageSize: 30,
+      //                 checkedAddressList: [],
+      //                 addressList: [],
+      //                 syncAddressVisible: false,
+      //                 synching: false,
+      //                 captchaCode: '',
+      //                 // 图片验证码
+      //                 captchaCodeId: '',
+      //                 // 图片验证码的id
+      //                 captcha: '',
+      //                 mobile: ''
+      //               },
+      //               () => {
+      //                 // 获取收件人地址簿
+      //                 this.getReceiveAddress()
+      //               }
+      //             )
+      //           } else {
+      //             uni.showToast({
+      //               title: res.message,
+      //               icon: 'none',
+      //               mask: true
+      //             })
+      //             this.setData({
+      //               synching: false
+      //             })
+      //           }
+      //         })
+      //         .catch(err => {
+      //           this.changeCodeImage()
+      //           this.setData({
+      //             captchaCode: '',
+      //             // 图片验证码
+      //             captchaCodeId: '',
+      //             // 图片验证码的id
+      //             captcha: '',
+      //             mobile: ''
+      //           })
+      //           console.warn('同步地址簿出错', err)
+      //         })
+      //     } else {
+      //       uni.showToast({
+      //         title: res.message,
+      //         icon: 'none',
+      //         mask: true
+      //       })
+      //     }
+      //   })
+      //   .catch(err => {
+      //     console.warn('登录 C 端失败', err)
+      //   })
+      syncWeChatAddress({
+        request: JSON.stringify({ token: '123456' })
+      })
         .then(res => {
           if (res.status) {
-            this.setData({
-              synching: true
-            }) // 同步地址簿
+            uni.showModal({
+              title: '提示',
+              content: `成功同步 ${res.result} 条地址！`,
+              showCancel: false,
+              cancelColor: '#333333',
+              confirmColor: '#0659EE'
+            }) // 初始化查询条件
 
-            syncWeChatAddress({
-              request: JSON.stringify({
-                token: res.result.token
-              })
-            })
-              .then(res => {
-                if (res.status) {
-                  uni.showModal({
-                    title: '提示',
-                    content: `成功同步 ${res.result} 条地址！`,
-                    showCancel: false,
-                    cancelColor: '#333333',
-                    confirmColor: '#0659EE'
-                  }) // 初始化查询条件
-
-                  this.changeCodeImage()
-                  this.setData(
-                    {
-                      nameOrMobileOrAddress: '',
-                      pageNumber: 1,
-                      pageCount: 1,
-                      pageSize: 30,
-                      checkedAddressList: [],
-                      addressList: [],
-                      syncAddressVisible: false,
-                      synching: false,
-                      captchaCode: '',
-                      // 图片验证码
-                      captchaCodeId: '',
-                      // 图片验证码的id
-                      captcha: '',
-                      mobile: ''
-                    },
-                    () => {
-                      // 获取收件人地址簿
-                      this.getReceiveAddress()
-                    }
-                  )
-                } else {
-                  uni.showToast({
-                    title: res.message,
-                    icon: 'none',
-                    mask: true
-                  })
-                  this.setData({
-                    synching: false
-                  })
-                }
-              })
-              .catch(err => {
-                this.changeCodeImage()
-                this.setData({
-                  captchaCode: '',
-                  // 图片验证码
-                  captchaCodeId: '',
-                  // 图片验证码的id
-                  captcha: '',
-                  mobile: ''
-                })
-                console.warn('同步地址簿出错', err)
-              })
+            this.changeCodeImage()
+            this.setData(
+              {
+                nameOrMobileOrAddress: '',
+                pageNumber: 1,
+                pageCount: 1,
+                pageSize: 30,
+                checkedAddressList: [],
+                addressList: [],
+                syncAddressVisible: false,
+                synching: false,
+                captchaCode: '',
+                // 图片验证码
+                captchaCodeId: '',
+                // 图片验证码的id
+                captcha: '',
+                mobile: ''
+              },
+              () => {
+                // 获取收件人地址簿
+                this.getReceiveAddress()
+              }
+            )
           } else {
             uni.showToast({
               title: res.message,
               icon: 'none',
               mask: true
             })
+            this.setData({
+              synching: false
+            })
           }
         })
         .catch(err => {
-          console.warn('登录 C 端失败', err)
+          this.changeCodeImage()
+          this.setData({
+            captchaCode: '',
+            // 图片验证码
+            captchaCodeId: '',
+            // 图片验证码的id
+            captcha: '',
+            mobile: ''
+          })
+          console.warn('同步地址簿出错', err)
         })
     },
 
