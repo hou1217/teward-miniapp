@@ -38,7 +38,8 @@
       v-if="isShowFooterCount"
       ref="footerCountSteps"
       :selectMulList="selectMulList"
-      @next="nextStep"
+      @confirmSteps="confirmSteps"
+      @steps="steps"
     ></footer-count-steps>
     <!-- 手机号验证 -->
     <mobile-verification
@@ -85,7 +86,7 @@
     ></confirm-select-elect>
     <zto-dialog
       ref="dialogPayType"
-      :title="'与已选面单结算方式不同'"
+      :title="titleTips"
       :content="contentTips"
       :contPosition="'left'"
       :maskClick="true"
@@ -192,6 +193,7 @@ export default {
       payTypeBtnList: [{ text: '我知道了', event: 'cancel' }],
       mulPayPrice: [],
       mulSheetArr: [],
+      titleTips: '与已选面单结算方式不同',
       contentTips: '批量充值仅支持结算方式相同的面单进行充值，该面单与已选面单结算方式不同，无法同批次充值'
     }
   },
@@ -344,9 +346,11 @@ export default {
                   // 月结/现结 都是市场部的并且至少有一个相同的支付宝账号 or 之前没有选中第一次添加市场部
                   that.handlerMulPayPriceAndSheet(result, index, item)
                 } else {
-                  if (result.settlementMode === PAY_TYPE.OFFLINEMONTHLY) {
+                  if (that.mulPayPrice.length && !that.mulPayPrice[0].contractSubject) {
+                    that.titleTips = '市场部账号与普通电子面单'
                     that.contentTips = '批量充值仅支持同类型的面单进行充值，该面单与已选面单类型不同，无法同批次充值'
                   } else {
+                    that.titleTips = '与已选面单支付宝账号不同'
                     that.contentTips = '该面单与已选面单支付宝付款账号不相同，无法同批次充值'
                   }
                   // 弹窗提示
@@ -355,6 +359,7 @@ export default {
               } else {
                 // 要判断mulPayPrice中第一个或者没有选中时是非市场部面单
                 if (that.mulPayPrice.length && that.mulPayPrice[0].contractSubject) {
+                  that.titleTips = '市场部账号与普通电子面单'
                   that.contentTips = '批量充值仅支持同类型的面单进行充值，该面单与已选面单类型不同，无法同批次充值'
                   // 弹窗提示
                   that.$refs.dialogPayType.open()
@@ -363,7 +368,9 @@ export default {
                 that.handlerMulPayPriceAndSheet(result, index, item)
               }
             } else {
-              that.contentTips = '批量充值仅支持同类型的面单进行充值，该面单与已选面单类型不同，无法同批次充值'
+              that.titleTips = '与已选面单结算方式不同'
+              that.contentTips =
+                '批量充值仅支持结算方式相同的面单进行充值，该面单与已选面单结算方式不同，无法同批次充值'
               // 弹窗提示
               this.$refs.dialogPayType.open()
             }
@@ -575,8 +582,18 @@ export default {
         url: this.$urls.CHARGERECORDS
       })
     },
-    nextStep() {
+    confirmSteps() {
       this.$refs.confirmSelectElect.open()
+    },
+    steps() {
+      // 储存选中面单
+      const arr = JSON.parse(JSON.stringify(this.selectMulList))
+      const payPrices = JSON.parse(JSON.stringify(this.mulPayPrice))
+      this.SET_MUL_SHEET_CHECKED_ACCOUNT(arr)
+      this.SET_MUL_PAY_PRICE_SITE(payPrices)
+      uni.navigateTo({
+        url: this.$urls.MULCREATEORDER
+      })
     },
     regainSelectSheet(item) {
       // 已选中的面单从报价数组中去除当前点击面单的报价信息

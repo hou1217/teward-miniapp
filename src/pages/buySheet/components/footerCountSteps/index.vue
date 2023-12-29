@@ -7,7 +7,7 @@
   <block>
     <view class="send-footer-submit" catchtouchmove="true">
       <view class="submit-box">
-        <div class="total-count" :class="totalCount ? 'total-count-active' : ''">
+        <div class="total-count" :class="totalCount ? 'total-count-active' : ''" @click.stop="addAfterSales">
           已选{{ totalCount }}
           <image
             v-if="totalCount > 0"
@@ -16,7 +16,7 @@
             mode=""
           />
         </div>
-        <view class="right-container" :class="totalCount === 0 ? 'disabled' : ''" @click.stop="addAfterSales">
+        <view class="right-container" :class="totalCount === 0 ? 'disabled' : ''" @click.stop="steps">
           <text class="txt">下一步</text>
         </view>
       </view>
@@ -47,7 +47,11 @@ export default {
   methods: {
     addAfterSales() {
       if (!this.totalCount) return
-      this.$emit('next')
+      this.$emit('confirmSteps')
+    },
+    steps() {
+      if (!this.totalCount) return
+      this.$emit('steps')
     }
   }
 }
