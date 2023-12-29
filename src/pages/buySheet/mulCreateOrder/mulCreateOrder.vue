@@ -39,7 +39,7 @@
             :key="index"
             class="num-item"
             :class="{ checked: numChecked === item }"
-            @tap="checkNum(item, 10)"
+            @tap="checkNum(item)"
             >{{ item }}单
           </view>
         </view>
@@ -57,7 +57,7 @@
           style="width:28rpx;height:28rpx;"
           src="https://fscdn.zto.com/pubucket/dfs1407360564386406401/named/e514a6046f2b4dd599503a5f0b61d8c9.png"
           mode="aspectFit"
-          @click="deleteSheetItem(index)"
+          @click="deleteSheetItem(item, index)"
         />
       </view>
       <view v-if="item.contractSubject" class="item-hang line">
@@ -260,10 +260,8 @@ export default {
     },
     // 选中充值单位
     checkNum(value) {
-      this.$nextTick(() => {
-        this.numChecked = value
-        this.numText = value
-      })
+      this.numChecked = value
+      this.numText = value
       this.mulSheetCheckedAccountArr.forEach((item, index) => {
         let errorTips = ''
         let numText = ''
@@ -282,6 +280,8 @@ export default {
           errorTips
         })
       })
+
+      this.getAmount()
     },
     changeNum(index) {
       if (index === 10) {
@@ -473,7 +473,7 @@ export default {
     agreementOpen() {
       this.$refs.agreement.open()
     },
-    deleteSheetItem(index) {
+    deleteSheetItem(item, index) {
       const mulSheetCheckedAccountArr = this.mulSheetCheckedAccountArr
       const mulPayPriceSiteArr = this.mulPayPriceSiteArr
       mulSheetCheckedAccountArr.splice(index, 1)
@@ -482,11 +482,23 @@ export default {
       const payPrices = JSON.parse(JSON.stringify(mulPayPriceSiteArr))
       this.SET_MUL_SHEET_CHECKED_ACCOUNT(arr)
       this.SET_MUL_PAY_PRICE_SITE(payPrices)
+      // console.log('----lastPage00:', this.mulSheetCheckedAccountArr)
+      this.getAmount()
+      const lastPage = getCurrentPages()[getCurrentPages().length - 2]
+      // console.log('----lastPage0:', lastPage)
+      if (lastPage) {
+        // console.log('----lastPage1:')
+        lastPage.$vm && lastPage.$vm.regainSelectSheet(item)
+      }
     },
     // 立即充值判断条件
     judgingConditions() {
       let flag = true
       let msg = ''
+      if (this.mulSheetCheckedAccountArr.length === 0) {
+        showTip('电子面单1-10个', '', 2000)
+        return false
+      }
       // 核对全面面单是否符合最大最小值
       if (this.checkErrorTip()) {
         return false
