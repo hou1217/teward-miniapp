@@ -5,14 +5,11 @@
 -->
 <template>
   <view>
-    <web-view class="sdf" :src="url" @message="postMessage"></web-view>
+    <web-view :src="url" @message="postMessage"></web-view>
   </view>
 </template>
 
 <script>
-import { getClientTitleBarInfo } from '@/config/defaultSkin'
-
-const app = getApp()
 export default {
   components: {},
   data() {
