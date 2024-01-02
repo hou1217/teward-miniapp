@@ -380,6 +380,10 @@ export const menuList = [
     name: '商家节活动页面'
   },
   {
+    url: 'pagesActivity/activity/yearActivity/index',
+    name: '商家节活动页面'
+  },
+  {
     url: 'pagesActivity/startLottery/index',
     name: '商家节抽奖页面'
   },

@@ -1,3 +1,8 @@
+/*
+ * @Descripttion:
+ * @Author: huahongbo
+ * @Date: 2024-01-02 09:19:18
+ */
 const BASE_URL = '/pages'
 const PAGE_PACK = '/pagesPackage'
 const PAGE_ACTIVE = '/pagesActivity'
@@ -21,6 +26,7 @@ export const ORDERWAY = `${PAGE_PACK}/orderWay/index` // 物流详情 运单轨�
 
 // ==============> pagesActivity 模块 <==============//
 export const WALLETDEATIL = `${PAGE_ACTIVE}/walletDetail/index` // 钱包明细
+export const YEARACTIVITY = `${PAGE_ACTIVE}/yearActivity/index` // 过年商家活动
 
 // ==============> my 模块 <==============//
 export const CREATE_AFTER_SALE = `${MY}/createAfterSale/createAfterSale` // 发起售后
