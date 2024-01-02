@@ -657,7 +657,7 @@ export default {
         if ([201, 202].indexOf(orderRes.statusCode) !== -1) {
           showTip(orderRes.message || '下单成功', '', 2000)
         }
-        app.globalData.zcatTrack('线下月结批量下业务单', item.eleNo, orderRes.result)
+        app.globalData.zcatTrack('线下月结批量下业务单', orderRes.result)
         const payRes = await toAppPay({ orderNo: orderRes.result, payType: 13 })
         if (payRes.status) {
           that.paySwitch = true
@@ -680,6 +680,7 @@ export default {
           success(res) {}
         })
       } else {
+        console.log('---33')
         that.paySwitch = true
         uni.hideLoading()
         showTip(orderRes.message, '', 2000)
