@@ -1,5 +1,11 @@
 <template>
   <view class="sheet">
+    <zto-year-activity-banner
+      :pro="pageName"
+      :isVisible="isActivityWitch"
+      @closed="closedBanner"
+      @goLottery="goLottery"
+    ></zto-year-activity-banner>
     <view class="sheet-form">
       <view class="sheet-form-list">
         <view class="sheet-form-item">
@@ -199,6 +205,7 @@ import sheetListByMobile from '../components/sheetListByMobile'
 import mobileVerification from '../components/mobileVerification'
 import settlementModeConfirm from '../components/settlementModeConfirm/settlementModeConfirm'
 import { showTip, isMobile, debounce } from '@/utils/util'
+import { yearActivitySwitch } from '@/utils/mixins/yearActivitySwitch'
 import {
   wxLogin,
   getPayFee,
@@ -223,8 +230,11 @@ export default {
     mobileVerification,
     settlementModeConfirm
   },
+  mixins: [yearActivitySwitch],
   data() {
     return {
+      pageName: 'createOrder',
+      isActivityWitch: true,
       contractSubject: '',
       platfrom: getPlatform(),
       PAY_TYPE,
@@ -316,6 +326,10 @@ export default {
     // 判断是否登录
     await this.needLogin()
     if (this.loginStauts) {
+      if (this.isFirstLoad) {
+        await this.getActivityBase()
+      }
+
       if (this.from === 'center' && this.isFirstLoad) {
         this.getDefaultHistory()
       } else {
@@ -1359,6 +1373,17 @@ export default {
     clearWaybill() {
       this.numText = ''
       this.changeNum()
+    },
+    closedBanner() {
+      this.$nextTick(() => {
+        this.isActivityWitch = !this.isActivityWitch
+      })
+    },
+    goLottery() {
+      if (!this.loginStauts) return
+      uni.navigateTo({
+        url: this.$urls.YEARACTIVITY
+      })
     }
   }
 }

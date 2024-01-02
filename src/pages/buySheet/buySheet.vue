@@ -7,15 +7,13 @@
       @focusInput="focusInput"
       @input="changeModel"
     ></search-tabs>
-    <view class="startLottery" @tap.stop="goYearActivity">
-      <text>去抽奖页</text>
-    </view>
+
     <mescroll-uni
       ref="mescrollRef"
       :page="pageName"
       :up="upOptions"
       :down="downOptions"
-      :top="280"
+      :top="220"
       :safearea="false"
       :showEmpty="false"
       :bottom="isBottom"
@@ -24,6 +22,12 @@
       @down="downCallback"
       @emptyclick="emptyclick"
     >
+      <zto-year-activity-banner
+        :pro="pageName"
+        :isVisible="isActivityWitch"
+        @closed="closedBanner"
+        @goLottery="goLottery"
+      ></zto-year-activity-banner>
       <sheet-list
         ref="sheetList"
         :dataType="dataType"
@@ -91,11 +95,12 @@ import guideConOther from './components/guideConOther'
 import priceHint from '@/utils/mixins/priceHint.js'
 import { filterSpace } from '@/utils/regExps'
 import { getPayPrice } from '@/utils/service'
+import { yearActivitySwitch } from '@/utils/mixins/yearActivitySwitch'
 import { queryRechargeElectronicAccountListApi } from '@/api/sheetRecharge/index'
 
 export default {
   components: { searchTabs, MescrollUni, mobileVerification, hintDialog, sheetList, loginHint, guideConOther },
-  mixins: [priceHint],
+  mixins: [priceHint, yearActivitySwitch],
   data() {
     return {
       pageName: 'buySheet',
@@ -143,7 +148,8 @@ export default {
         auto: false,
         bgColor: '#fff'
       },
-      isBottom: 0
+      isBottom: 0,
+      isActivityWitch: true
     }
   },
   computed: {
@@ -166,6 +172,7 @@ export default {
   async onShow() {
     const loginRes = await this.$handleUserLogin(false)
     if (loginRes && this.isFirstLoad) {
+      await this.getActivityBase()
       uni.showLoading()
       setTimeout(() => {
         this.mescroll && this.mescroll.scrollTo(0)
@@ -376,7 +383,12 @@ export default {
         url: this.$urls.CHARGERECORDS
       })
     },
-    goYearActivity() {
+    closedBanner() {
+      this.$nextTick(() => {
+        this.isActivityWitch = !this.isActivityWitch
+      })
+    },
+    goLottery() {
       if (!this.loginStauts) return
       uni.navigateTo({
         url: this.$urls.YEARACTIVITY
