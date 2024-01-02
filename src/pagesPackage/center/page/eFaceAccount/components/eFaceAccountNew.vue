@@ -359,8 +359,8 @@
     </view>
     <view class="btnBox">
       <view class="btn-list">
-<!--        <button class="cai-niao-btn" type="default" plain="true" @tap="goCaiNiaoSheet">菜鸟面单授权</button>-->
-<!--        <button class="courier-btn" type="default" plain="true" @tap="bindingAgreementCourier">添加协议快递员</button>-->
+        <!--        <button class="cai-niao-btn" type="default" plain="true" @tap="goCaiNiaoSheet">菜鸟面单授权</button>-->
+        <!--        <button class="courier-btn" type="default" plain="true" @tap="bindingAgreementCourier">添加协议快递员</button>-->
         <button class="eface-btn" type="primary" @tap="handleAccountPopup">新增面单账号</button>
       </view>
     </view>
@@ -374,7 +374,7 @@
       @click-overlay="handleAccountPopup"
     >
       <view class="PrinterTotol">
-        <view class='PrinterTotolBtn'>
+        <view class="PrinterTotolBtn">
           <text @tap.stop.prevent="efaceFunc">绑定网点面单</text>
           <text @tap.stop.prevent="bindingAgreementCourier">绑定协议快递员面单</text>
           <text @tap.stop.prevent="goCaiNiaoSheet">绑定菜鸟面单(非店铺)</text>
@@ -1624,7 +1624,7 @@ export default {
 
 .PrinterTotol {
   width: 100%;
-  background-color: #F3F3F3;
+  background-color: #f3f3f3;
   border-radius: 20rpx;
   .PrinterTotolBtn {
     margin-bottom: 20rpx;
@@ -1635,7 +1635,7 @@ export default {
   }
   text {
     display: block;
-    color: #1F2835;
+    color: #1f2835;
     border-bottom: 1px solid #d9d9d9;
     padding: 38rpx 0;
     text-align: center;
