@@ -14,5 +14,17 @@
   }
 }
 
+.startLottery {
+  position: fixed;
+  width: 750rpx;
+  height: 60rpx;
+  background-color: #f8f8f8;
+  z-index: 2;
+  top: 220rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
 	
 
