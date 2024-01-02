@@ -862,6 +862,15 @@
           }
         },
         {
+          "path": "yearActivity/index",
+          "style": {
+            "navigationBarTitleText": "",
+            "enablePullDownRefresh": false,
+            "navigationBarBackgroundColor": "#fff",
+            "navigationBarTextStyle": "black"
+          }
+        },
+        {
           "path": "openCasher/openCasher",
           "style": {
             "navigationBarBackgroundColor": "#fff",

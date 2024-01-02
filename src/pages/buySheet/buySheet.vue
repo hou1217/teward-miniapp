@@ -7,12 +7,15 @@
       @focusInput="focusInput"
       @input="changeModel"
     ></search-tabs>
+    <view class="startLottery" @tap.stop="goYearActivity">
+      <text>去抽奖页</text>
+    </view>
     <mescroll-uni
       ref="mescrollRef"
       :page="pageName"
       :up="upOptions"
       :down="downOptions"
-      :top="220"
+      :top="280"
       :safearea="false"
       :showEmpty="false"
       :bottom="isBottom"
@@ -372,6 +375,12 @@ export default {
       uni.navigateTo({
         url: this.$urls.CHARGERECORDS
       })
+    },
+    goYearActivity() {
+      if (!this.loginStauts) return
+      uni.navigateTo({
+        url: this.$urls.YEARACTIVITY
+      })
     }
   }
 }
@@ -379,23 +388,4 @@ export default {
 <style lang="scss" scoped>
 @import './buySheet.scss';
 </style>
-<style lang="scss">
-// mescroll-uni {
-//   background: #fff;
-//   .mescroll-uni-warp {
-//     background: #fff;
-//   }
-//   .mescroll-uni-fixed {
-//     background: #fff !important;
-//   }
-//   .mescroll-uni {
-//     background: #fff;
-//   }
-//   scroll-view {
-//     background: #fff;
-//   }
-//   .mescroll-wxs-content {
-//     background: #fff !important;
-//   }
-// }
-</style>
+<style lang="scss"></style>
