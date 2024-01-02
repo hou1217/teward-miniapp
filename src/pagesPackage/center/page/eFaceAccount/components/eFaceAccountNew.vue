@@ -359,8 +359,9 @@
     </view>
     <view class="btnBox">
       <view class="btn-list">
-        <button class="courier-btn" type="default" plain="true" @tap="bindingAgreementCourier">添加协议快递员</button>
-        <button class="eface-btn" type="primary" @tap="efaceFunc">新增网点面单</button>
+        <!--        <button class="cai-niao-btn" type="default" plain="true" @tap="goCaiNiaoSheet">菜鸟面单授权</button>-->
+        <!--        <button class="courier-btn" type="default" plain="true" @tap="bindingAgreementCourier">添加协议快递员</button>-->
+        <button class="eface-btn" type="primary" @tap="handleAccountPopup">新增面单账号</button>
       </view>
     </view>
 
@@ -373,11 +374,14 @@
       @click-overlay="handleAccountPopup"
     >
       <view class="PrinterTotol">
-        <text @tap.stop.prevent="bindingAgreementCourier">协议快递员</text>
-        <text @tap.stop.prevent="efaceFunc">快递网点账号</text>
-      </view>
-      <view class="PrinterTotol">
-        <text @tap.stop.prevent="handleAccountPopup">取消</text>
+        <view class="PrinterTotolBtn">
+          <text @tap.stop.prevent="efaceFunc">绑定网点面单</text>
+          <text @tap.stop.prevent="bindingAgreementCourier">绑定协议快递员面单</text>
+          <text @tap.stop.prevent="goCaiNiaoSheet">绑定菜鸟面单(非店铺)</text>
+        </view>
+        <view class="PrinterTotolCancel">
+          <text @tap.stop.prevent="handleAccountPopup">取消</text>
+        </view>
       </view>
     </van-popup>
 
@@ -462,6 +466,7 @@ import {
   queryElectronicPageFirstApi,
   pageElectronicMiniAndAppApi
 } from '@/utils/efaceApi.js'
+import { dto } from '@/utils/userDto.js'
 
 const app = getApp()
 export default {
@@ -607,6 +612,23 @@ export default {
   },
   methods: {
     ...mapMutations(['SET_SITE_CHECKED_ACCOUNT', 'SET_SHEET_CHECKED_ACCOUNT', 'SET_PAY_PRICE_SITE']),
+    goCaiNiaoSheet() {
+      const userDto = dto.getUserDto // 本地Xtoken
+      const redirectUrl = encodeURIComponent('https://vip.zto.com/authResultH5?platformId=CaiNiaoLink')
+      const url = `https://kdgjv32561fat-exsteward-dme.test.ztosys.com/authH5?token=${userDto.xToken}&redirectUrl=${redirectUrl}`
+      uni.setClipboardData({
+        data: url,
+        success: () => {
+          uni.showModal({
+            title: '复制成功，请将链接粘贴到浏览器打开',
+            content: url,
+            showCancel: false,
+            confirmColor: '#0659EE',
+            confirmText: '确定'
+          })
+        }
+      })
+    },
     getPosition(scrollTop) {},
     async handleScroll(e) {
       const scrollTop = Math.floor(e.detail.scrollTop)
@@ -1331,11 +1353,22 @@ export default {
     display: flex;
     align-items: center;
     justify-content: space-between;
-
-    .courier-btn {
-      width: 335rpx;
+    .cai-niao-btn {
+      width: 200rpx;
       height: 80rpx;
-      font-size: 34rpx;
+      font-size: 28rpx;
+      font-weight: 400;
+      color: #0659ee;
+      padding: 0;
+      margin: 0;
+      line-height: 74rpx;
+      border-radius: 8rpx;
+      border: 1rpx solid #0659ee;
+    }
+    .courier-btn {
+      width: 220rpx;
+      height: 80rpx;
+      font-size: 28rpx;
       font-weight: 400;
       color: #0659ee;
       padding: 0;
@@ -1346,15 +1379,15 @@ export default {
     }
 
     .eface-btn {
-      width: 335rpx;
-      font-size: 34rpx;
-      height: 80rpx;
+      width: 650rpx;
+      font-size: 32rpx;
+      height: 88rpx;
       font-weight: 400;
       color: #ffffff;
       padding: 0;
       margin: 0;
-      line-height: 74rpx;
-      border-radius: 8rpx;
+      line-height: 84rpx;
+      border-radius: 44rpx;
     }
   }
 }
@@ -1590,26 +1623,30 @@ export default {
 }
 
 .PrinterTotol {
-  width: 90%;
-  margin: 10px auto;
-  background-color: #fff;
-  border-radius: 10px;
-}
-
-.PrinterTotol > text {
-  display: block;
-  border-bottom: 1px solid #d9d9d9;
-  padding: 15px 0;
-  text-align: center;
-  font-size: 15px;
-}
-
-.PrinterTotol > text:active {
-  opacity: 0.7;
-}
-
-.PrinterTotol > text:last-child {
-  border-bottom: 0px;
+  width: 100%;
+  background-color: #f3f3f3;
+  border-radius: 20rpx;
+  .PrinterTotolBtn {
+    margin-bottom: 20rpx;
+    background-color: #fff;
+  }
+  .PrinterTotolCancel {
+    background-color: #fff;
+  }
+  text {
+    display: block;
+    color: #1f2835;
+    border-bottom: 1px solid #d9d9d9;
+    padding: 38rpx 0;
+    text-align: center;
+    font-size: 28rpx;
+    &:active {
+      opacity: 0.7;
+    }
+    &:last-child {
+      border-bottom: 0px;
+    }
+  }
 }
 
 .authPrinterTotol {
