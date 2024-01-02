@@ -614,8 +614,10 @@ export default {
     ...mapMutations(['SET_SITE_CHECKED_ACCOUNT', 'SET_SHEET_CHECKED_ACCOUNT', 'SET_PAY_PRICE_SITE']),
     goCaiNiaoSheet() {
       const userDto = dto.getUserDto // 本地Xtoken
-      const redirectUrl = encodeURIComponent('https://vip.zto.com/authResultH5?platformId=CaiNiaoLink')
-      const url = `https://kdgjv32561fat-exsteward-dme.test.ztosys.com/authH5?token=${userDto.xToken}&redirectUrl=${redirectUrl}`
+      const redirectUrl = encodeURIComponent(
+        'https://base-exsteward-dme.test.ztosys.com/authResultH5?platformId=CaiNiaoLink'
+      )
+      const url = `https://base-exsteward-dme.test.ztosys.com/authH5?token=${userDto.xToken}&redirectUrl=${redirectUrl}`
       uni.setClipboardData({
         data: url,
         success: () => {
@@ -624,7 +626,7 @@ export default {
             content: url,
             showCancel: false,
             confirmColor: '#0659EE',
-            confirmText: '确定'
+            confirmText: '我知道了'
           })
         }
       })
