@@ -1082,8 +1082,7 @@ export default {
     },
     // 编辑寄件人地址簿
     async mode6() {
-      const res = await this.updateSendAddress()
-
+      const res = await this.updateSendAddress(this.saveAddress)
       if (!res) {
         return
       }
@@ -1219,7 +1218,7 @@ export default {
       return true
     },
     // 更新寄件人地址簿
-    async updateSendAddress() {
+    async updateSendAddress(isdefault) {
       const res = await addOrUpdateAddress({
         id: this.address.id,
         type: 1,
@@ -1230,7 +1229,7 @@ export default {
         city: this.address.city,
         country: this.address.district,
         detail: this.address.address,
-        isdefault: 1
+        isdefault: isdefault ? 1 : 0
       })
 
       if (!res.status) {
