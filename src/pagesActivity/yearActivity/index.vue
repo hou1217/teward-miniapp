@@ -28,9 +28,9 @@ export default {
   },
   onShareAppMessage() {
     return {
-      title: '商家活动',
+      title: '商家节活动',
       path: `${this.$urls.YEARACTIVITY}?scene=${encodeURIComponent(this.loadUrl)}`,
-      imageUrl: 'https://fscdn.zto.com/fs41/M03/20/99/CgRReWPaIcSAL2cEAAk27ev6TEg949.png'
+      imageUrl: 'https://fscdn.zto.com/pubucket/dfs1407360564386406401/named/d546b4ebbdab4eefbe9329821cc3a4e7.png'
     }
   },
   async onLoad(options) {
