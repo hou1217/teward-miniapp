@@ -485,7 +485,7 @@ export default {
     goLottery() {
       if (!this.isLogin) return
       uni.navigateTo({
-        url: this.$urls.YEARACTIVITY
+        url: `${this.$urls.YEARACTIVITY}?source=2`
       })
     }
   }

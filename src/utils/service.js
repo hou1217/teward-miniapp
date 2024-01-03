@@ -108,6 +108,16 @@ export const alipaySecretUrl = {
   pre: 'https://contract-approval-h5.test.ztosys.com/zfbUser'
 }[ENV]
 
+export const yearShareUrl = {
+  pro: 'https://yundadan-im-extend.zto.com/business-festival/index',
+  test: `https://${TAG}-exsteward-im-extend-dme.test.ztosys.com/business-festival/index`,
+  test2: `https://${TAG}-exsteward-im-extend-dme.test.ztosys.com/business-festival/index`,
+  test3: `https://${TAG}-exsteward-im-extend-dme.test.ztosys.com/business-festival/index`,
+  dev: `https://${TAG}-exsteward-im-extend-dme.test.ztosys.com/business-festival/index`,
+  mock: `https://${TAG}-exsteward-im-extend-dme.test.ztosys.com/business-festival/index`,
+  pre: 'https://yundadan-im-extend.zto.com/business-festival/index'
+}[ENV]
+
 // 年度账单H5域名
 
 export const ZFSPARAMS = {

@@ -43,6 +43,12 @@
       mode="aspectFit"
       @tap.stop="closed"
     ></image>
+    <image
+      class="xing"
+      src="https://fscdn.zto.com/pubucket/dfs1407360564386406401/named/ff86da05201846958937d40d625bcb9c.png"
+      mode="aspectFit"
+      @tap.stop="goLottery"
+    ></image>
   </view>
 </template>
 
@@ -175,6 +181,15 @@ export default {
     height: 40rpx;
     right: 0;
     top: 0;
+    z-index: 1;
+  }
+  .xing {
+    position: absolute;
+    width: 131rpx;
+    height: 132rpx;
+    right: 100rpx;
+    top: 50%;
+    transform: translateY(-50%);
     z-index: 1;
   }
 }
