@@ -5,29 +5,75 @@
 -->
 <template>
   <view>
-    <web-view :src="url" @message="postMessage"></web-view>
+    <web-view v-if="isShow" :src="scene" @message="postMessage"></web-view>
   </view>
 </template>
 
 <script>
+import { yearShareUrl, getToken } from '@/utils/service'
+import { h5Count } from '@/utils/util'
+
 export default {
   components: {},
   data() {
     return {
       pageName: 'yearActivity',
-      url: 'https://kdgjv32850dev-exsteward-im-extend-dme.test.ztosys.com/business-festival/index?source=2',
+      loadUrl: yearShareUrl,
       isShow: false,
-      shareMessageData: null
+      scene: '',
+      shareMessageData: null,
+      isFirstLoad: true,
+      options: null
     }
   },
-  onLoad(options) {
-    this.isShow = true
-    if (options.url) {
-      this.url = decodeURIComponent(options.url)
+  onShareAppMessage() {
+    return {
+      title: '商家活动',
+      path: `${this.$urls.YEARACTIVITY}?scene=${encodeURIComponent(this.loadUrl)}`,
+      imageUrl: 'https://fscdn.zto.com/fs41/M03/20/99/CgRReWPaIcSAL2cEAAk27ev6TEg949.png'
     }
   },
-  onShow() {},
+  async onLoad(options) {
+    // #ifdef MP-ALIPAY
+    uni.hideShareMenu()
+    // #endif
+    this.options = options
+    // 查询登陆情况
+    const loginRes = await this.$handleUserLogin(true)
+    this.isShow = !!loginRes
+    if (loginRes) {
+      this.applyUrl(this.options)
+    }
+  },
+  async onShow() {
+    if (!this.isFirstLoad) {
+      // 查询登陆情况
+      const loginRes = await this.$handleUserLogin(true)
+      this.isShow = !!loginRes
+      if (loginRes) {
+        this.applyUrl(this.options)
+      }
+    }
+    this.isFirstLoad = false
+  },
   methods: {
+    applyUrl(options) {
+      const that = this
+      let url
+      if (options && options.scene) {
+        const urlSrc = decodeURIComponent(options.scene)
+        url =
+          urlSrc.indexOf('?') !== -1
+            ? urlSrc.indexOf('source') !== -1
+              ? `${urlSrc}token=${getToken()}&${h5Count()}`
+              : `${urlSrc}token=${getToken()}&source=2&${h5Count()}`
+            : `${urlSrc}?token=${getToken()}&source=2&${h5Count()}`
+      } else {
+        url = `${this.loadUrl}?token=${getToken()}&source=2&${h5Count()}`
+      }
+      that.scene = url
+      that.isShow = true
+    },
     // 获取分享内容
     postMessage(e) {
       console.log('----获取分享内容:', e)

@@ -1382,7 +1382,7 @@ export default {
     goLottery() {
       if (!this.loginStauts) return
       uni.navigateTo({
-        url: this.$urls.YEARACTIVITY
+        url: `${this.$urls.YEARACTIVITY}?source=2`
       })
     }
   }
