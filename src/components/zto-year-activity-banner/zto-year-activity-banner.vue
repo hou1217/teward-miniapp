@@ -79,10 +79,10 @@ export default {
     middleDetail() {
       const { pro } = this
       if (pro === 'buySheet') {
-        return '完成首次充值、单笔充值数量3000 以上即可获得1-7次的抽奖数'
+        return '完成首次充值、单笔充值数量3000以上即可获得1-7次的抽奖数'
       }
       if (pro === 'createOrder') {
-        return '3000元≤单笔充值＜5000元 充值次数+1 5000元≤单笔充值＜10000元 充值次数+3 单笔充值≥10000元 充值次数+7'
+        return '3000元＜单笔充值≤6000元 充值次数+1 6000元＜单笔充值≤10000元 充值次数+3 单笔充值＞10000元 充值次数+7'
       }
       if (pro === 'afterSalesList' || pro === 'createAfterSale') {
         return '每日在非售后群聊的管家渠道发起售后'
