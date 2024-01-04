@@ -615,9 +615,9 @@ export default {
     goCaiNiaoSheet() {
       const userDto = dto.getUserDto // 本地Xtoken
       const redirectUrl = encodeURIComponent(
-        'https://base-exsteward-dme.test.ztosys.com/authResultH5?platformId=CaiNiaoLink'
+        'https://kdgjv32561fat-exsteward-dme.test.ztosys.com/authResultH5?platformId=CaiNiaoLink'
       )
-      const url = `https://base-exsteward-dme.test.ztosys.com/authH5?token=${userDto.xToken}&redirectUrl=${redirectUrl}`
+      const url = `https://kdgjv32561fat-exsteward-dme.test.ztosys.com/authH5?token=${userDto.xToken}&redirectUrl=${redirectUrl}`
       uni.setClipboardData({
         data: url,
         success: () => {
