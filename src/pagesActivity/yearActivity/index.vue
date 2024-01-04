@@ -28,7 +28,7 @@ export default {
   },
   onShareAppMessage() {
     return {
-      title: '商家节活动',
+      title: '中通快递管家第二届商家节活动，豪礼相赠',
       path: `${this.$urls.YEARACTIVITY}?scene=${encodeURIComponent(this.loadUrl)}`,
       imageUrl: 'https://fscdn.zto.com/pubucket/dfs1407360564386406401/named/d546b4ebbdab4eefbe9329821cc3a4e7.png'
     }
