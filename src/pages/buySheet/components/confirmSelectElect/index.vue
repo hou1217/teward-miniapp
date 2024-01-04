@@ -104,7 +104,7 @@ export default {
     flex-direction: column;
     align-items: center;
     background: #fff;
-    max-height: 764rpx;
+    height: 764rpx;
     overflow-y: scroll;
   }
   .content-space {

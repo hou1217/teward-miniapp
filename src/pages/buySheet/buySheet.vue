@@ -610,9 +610,10 @@ export default {
         }
       })
       this.selectMulList = selectMulList
-      if (selectMulList.length <= 0) {
-        this.$refs.confirmSelectElect.close()
-      }
+      showTips('删除成功', '', 2000)
+      // if (selectMulList.length <= 0) {
+      //   this.$refs.confirmSelectElect.close()
+      // }
     },
     concelSelectedElect() {
       this.$refs.confirmSelectElect.close()

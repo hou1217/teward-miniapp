@@ -13,7 +13,7 @@
             v-if="totalCount > 0"
             class="total-count-img"
             src="https://fscdn.zto.com/pubucket/dfs1407360564386406401/named/6dbdec752fb44a86a4255a892128b8a7.png"
-            mode=""
+            mode="aspectFit"
           />
         </div>
         <view class="right-container" :class="totalCount === 0 ? 'disabled' : ''" @click.stop="steps">
@@ -34,15 +34,21 @@ export default {
     }
   },
   data() {
-    return {}
-  },
-  computed: {
-    totalCount() {
-      const { selectMulList } = this
-      return selectMulList.length
+    return {
+      totalCount: 0
     }
   },
+  computed: {},
+  watch: {
+    selectMulList: {
+      handler(newValue, oldValue) {
+        this.totalCount = Number(newValue.length)
+      },
 
+      immediate: true,
+      deep: true
+    }
+  },
   mounted() {},
   methods: {
     addAfterSales() {
@@ -61,12 +67,16 @@ export default {
 @import '@/scss/themeVar.scss';
 .send-footer-submit {
   width: 100%;
-  height: $--send-footer-height;
-  z-index: 50;
+  // height: $--send-footer-height;
+  z-index: 10;
   background: #fff;
   position: fixed;
+  padding-top: 20rpx;
   bottom: 0;
-  padding-bottom: env(safe-area-inset-bottom);
+  // padding-bottom: 20rpx;
+  // padding-bottom: env(safe-area-inset-bottom);
+  // padding-bottom: constant(safe-area-inset-bottom);
+  padding-bottom: calc(20rpx + env(safe-area-inset-bottom));
   display: flex;
 
   &::before {

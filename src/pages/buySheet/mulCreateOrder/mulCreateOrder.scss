@@ -16,7 +16,7 @@
       position: absolute;
       width: 480rpx;
       height: 36rpx;
-      left: 200rpx;
+      left: 204rpx;
       bottom: 0;
       font-size: 24rpx;
       font-weight: 400;
@@ -32,7 +32,7 @@
       margin: 0;
       padding: 0;
     }
-    .num-input {
+    .num-input, .num-input-other {
       flex: 1;
       height: 36rpx;
       font-size: 28rpx;
@@ -41,6 +41,9 @@
       padding: 0;
       color: #1F2835;
       font-weight: 400;
+    }
+    .num-input-other {
+      font-weight: 500;
     }
 
     .cancel-wrap {
@@ -387,4 +390,17 @@
   overflow: hidden;
   white-space: nowrap;
   text-overflow: ellipsis;
+}
+
+.outDiv {
+  animation-name: fadeOut; /* 引用名称为fadeOut的动画 */
+  animation-duration: 0.25s; /* 持续时间为3秒 */
+  animation-fill-mode: forwards; /* 保持动画结束状态 */
+}
+/* 定义动画 */
+@keyframes fadeOut {
+  /* 初始状态为完全不透明 */
+  0% { opacity: 1; } 
+  /* 最后状态为完全透明并且display属性设置为none（让元素从页面上移除）*/
+  100% { opacity: 0; display: none; } 
 }

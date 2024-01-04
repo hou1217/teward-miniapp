@@ -71,9 +71,9 @@
         <input
           v-model="item.numText"
           type="number"
-          class="num-input"
+          class="num-input-other"
           placeholder="请输入充值数量"
-          placeholder-style="color:#C2C4C8;font-weight:400;font-size:28rpx;"
+          placeholder-style="color:#C2C4C8;font-weight:400;font-size:32rpx;"
           @blur="changeNum(index)"
           @input="clearNotNum($event, index)"
         />
@@ -147,13 +147,9 @@ import { SceneWallet } from 'ep-open-tool-mini'
 import { mapState, mapMutations } from 'vuex'
 import { getPlatform } from '@/utils/compatible'
 import { PAY_TYPE } from '@/constants/constants'
-import price from '../components/price/price'
-import loginHint from '../components/loginHint'
 import agreement from '../components/agreement'
 import settlementModeConfirm from '../components/settlementModeConfirm/settlementModeConfirm'
-import sheetListByMobile from '../components/sheetListByMobile'
-import mobileVerification from '../components/mobileVerification'
-import { showTip, isMobile, debounce } from '@/utils/util'
+import { showTip, debounce } from '@/utils/util'
 import { getPropertiesFromApollo, wxLogin, getAlipayWallet, toAppPay } from '@/utils/service'
 import { listPayFeeApi, batchCreateRechargeOrderApi } from '@/api/sheetRecharge/index'
 // 配置信息
@@ -267,12 +263,12 @@ export default {
         let numText = ''
         if (parseInt(value) < item.minBuyCount) {
           errorTips = `购买数量不能低于${item.minBuyCount}单`
-          numText = ''
+          numText = parseInt(value)
         } else if (parseInt(value) > item.maxBuyCount) {
           errorTips = `购买数量不能高于${item.maxBuyCount}单`
-          numText = ''
+          numText = parseInt(value)
         } else {
-          numText = value
+          numText = parseInt(value)
         }
         Object.assign(item, {
           ...item,
@@ -297,11 +293,11 @@ export default {
         if (item.numText) {
           if (parseInt(item.numText) < item.minBuyCount) {
             errorTips = `购买数量不能低于${item.minBuyCount}单`
-            numText = ''
+            numText = parseInt(item.numText)
           }
           if (parseInt(item.numText) > item.maxBuyCount) {
             errorTips = `购买数量不能高于${item.maxBuyCount}单`
-            numText = ''
+            numText = parseInt(item.numText)
           }
           numText = parseInt(item.numText)
         } else {
@@ -325,12 +321,12 @@ export default {
         if (item.numText) {
           if (parseInt(item.numText) < item.minBuyCount) {
             errorTips = `购买数量不能低于${item.minBuyCount}单`
-            numText = ''
+            numText = parseInt(item.numText)
             isError = true
           }
           if (parseInt(item.numText) > item.maxBuyCount) {
             errorTips = `购买数量不能高于${item.maxBuyCount}单`
-            numText = ''
+            numText = parseInt(item.numText)
             isError = true
           }
           numText = parseInt(item.numText)
@@ -398,7 +394,7 @@ export default {
     async getAmount() {
       let isHasQuantity = true
       const rechargeFeeList = this.mulSheetCheckedAccountArr.map(item => {
-        if (!item.numText) {
+        if (!item.numText || item.errorTips) {
           isHasQuantity = false
         }
         return {
