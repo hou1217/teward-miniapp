@@ -16,7 +16,7 @@ export const yearActivitySwitch = {
   methods: {
     getActivityBase() {
       return new Promise((resolve, reject) => {
-        getActivityBaseApi({})
+        getActivityBaseApi({ activityId: 3 })
           .then(res => {
             if (res.status && res.result) {
               const result = res.result ? res.result : {}

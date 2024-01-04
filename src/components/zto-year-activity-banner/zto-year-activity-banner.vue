@@ -30,8 +30,15 @@
         src="https://fscdn.zto.com/pubucket/dfs1407360564386406401/named/973348bbbb1847e58630eea40342c664.png"
         mode="aspectFit"
       />
-      <view class="middle-bottom" :class="source === 'createOrder' ? 'middle-bottom-w' : ''">
+      <view
+        v-if="source !== 'createOrder'"
+        class="middle-bottom"
+        :class="source === 'createOrder' ? 'middle-bottom-w' : ''"
+      >
         {{ middleDetail }}
+      </view>
+      <view v-else class="middle-bottom" :class="source === 'createOrder' ? 'middle-bottom-w' : ''">
+        3000元＜单笔充值≤6000元充值次数+1<br />6000元＜单笔充值≤10000元 充值次数+3<br />单笔充值＞10000元 充值次数+7
       </view>
     </view>
     <view class="btn-bg" @tap.stop="goLottery">
@@ -82,7 +89,7 @@ export default {
         return '完成首次充值、单笔充值数量3000以上即可获得1-7次的抽奖数'
       }
       if (pro === 'createOrder') {
-        return '3000元＜单笔充值≤6000元 充值次数+1 6000元＜单笔充值≤10000元 充值次数+3 单笔充值＞10000元 充值次数+7'
+        return `3000元＜单笔充值≤6000元 充值次数+1 6000元＜单笔充值≤10000元 充值次数+3 单笔充值＞10000元 充值次数+7`
       }
       if (pro === 'afterSalesList' || pro === 'createAfterSale') {
         return '每日在非售后群聊的管家渠道发起售后'
