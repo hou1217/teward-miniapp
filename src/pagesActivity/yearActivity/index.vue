@@ -23,7 +23,8 @@ export default {
       scene: '',
       shareMessageData: null,
       isFirstLoad: true,
-      options: null
+      options: null,
+      timeoutId: null
     }
   },
   onShareAppMessage() {
@@ -34,6 +35,7 @@ export default {
     }
   },
   async onLoad(options) {
+    uni.showLoading()
     // #ifdef MP-ALIPAY
     uni.hideShareMenu()
     // #endif
@@ -55,6 +57,13 @@ export default {
       }
     }
     this.isFirstLoad = false
+    clearTimeout(this.timeoutId)
+    this.timeoutId = setTimeout(() => {
+      uni.hideLoading()
+    }, 1000)
+  },
+  beforeDestroy() {
+    clearTimeout(this.timeoutId)
   },
   methods: {
     applyUrl(options) {
