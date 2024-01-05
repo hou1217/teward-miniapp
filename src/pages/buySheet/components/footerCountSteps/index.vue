@@ -25,6 +25,8 @@
 </template>
 
 <script>
+import { showTip } from '@/utils/util'
+
 export default {
   name: 'footerAfterSalesAdd',
   props: {
@@ -56,7 +58,10 @@ export default {
       this.$emit('confirmSteps')
     },
     steps() {
-      if (!this.totalCount) return
+      if (!this.totalCount) {
+        showTip('请选择充值的面单', '', 2000)
+        return
+      }
       this.$emit('steps')
     }
   }
