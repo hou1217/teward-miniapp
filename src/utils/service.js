@@ -1198,19 +1198,19 @@ export const alipayLogin = params => {
               mobile: res.result.phone
             }
             // 灰度机制
-            // const resGrayMap = await grayApi({
-            //   FuncNames: ['all'],
-            //   userId: res.result.userId,
-            //   userName: res.result.username
-            // })
-            // let grayMap = {}
-            // if (resGrayMap.status) {
-            //   if (resGrayMap.result && resGrayMap.result.grayMap) {
-            //     grayMap = resGrayMap.result.grayMap
-            //   }
-            // }
+            const resGrayMap = await grayApi({
+              FuncNames: ['all'],
+              userId: res.result.userId,
+              userName: res.result.username
+            })
+            let grayMap = {}
+            if (resGrayMap.status) {
+              if (resGrayMap.result && resGrayMap.result.grayMap) {
+                grayMap = resGrayMap.result.grayMap
+              }
+            }
             getApp().globalData.store.dispatch('setState', {
-              // grayMap,
+              grayMap,
               userId: res.result.userId,
               xToken: res.result.xToken,
               alipayUserInfo: res.result.alipayUserInfo,
