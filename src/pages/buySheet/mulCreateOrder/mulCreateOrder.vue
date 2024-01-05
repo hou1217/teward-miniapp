@@ -504,7 +504,7 @@ export default {
       let flag = true
       let msg = ''
       if (this.mulSheetCheckedAccountArr.length === 0) {
-        showTip('电子面单1-10个', '', 2000)
+        showTip('请先选择要充值的面单账号', '', 2000)
         return false
       }
       // 核对全面面单是否符合最大最小值

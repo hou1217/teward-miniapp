@@ -290,7 +290,7 @@ export default {
           uni.navigateTo({
             url: `/pagesActivity/openCasher/openCasher?tradeNo=${orderNo}`
           })
-          this.orderNoCall = this.subOrderNo
+          this.orderNoCall = this.orderNo
           this.isPaying = false
           return
         }
@@ -355,7 +355,7 @@ export default {
     // 查询支付是否成功
     queryDetail() {
       electronicRechargeOrderDetailApi({
-        subOrderNo: this.orderNoCall
+        orderNo: this.orderNoCall
       }).then(res => {
         const { status, result } = res
         /**
