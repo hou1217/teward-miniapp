@@ -403,7 +403,7 @@ export default {
           quantity: item.numText || Number(item.numText) === 0 ? item.numText.toString() : ''
         }
       })
-      if (!isHasQuantity) {
+      if (!isHasQuantity || !this.mulSheetCheckedAccountArr || !this.mulSheetCheckedAccountArr.length) {
         this.sheetAmount = {}
         return
       }
