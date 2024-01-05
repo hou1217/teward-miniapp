@@ -1021,9 +1021,10 @@ export default {
         // 如果未登录，提示登录
         const loginRes = await this.handleUserAuth()
         if (!loginRes) return
+
         app.globalData.zcatTrack('banner-商家节活动')
         uni.navigateTo({
-          url: '/pagesActivity/activity/prizeDraw/index'
+          url: `${this.$urls.YEARACTIVITY}?source=2`
         })
       }
 

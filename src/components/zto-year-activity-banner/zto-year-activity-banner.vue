@@ -60,6 +60,7 @@
 </template>
 
 <script>
+const app = getApp()
 export default {
   props: {
     pro: {
@@ -97,12 +98,17 @@ export default {
       return ''
     }
   },
-  created() {},
+  created() {
+    const tips = `year-activity-banner-${this.source}`
+    app.globalData.zcatTrack(tips)
+  },
   methods: {
     closed() {
       this.$emit('closed')
     },
     goLottery() {
+      const tips = `year-activity-banner-click-${this.source}`
+      app.globalData.zcatTrack(tips)
       this.$emit('goLottery')
     }
   }

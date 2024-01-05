@@ -13,6 +13,7 @@
 import { yearShareUrl, getToken } from '@/utils/service'
 import { h5Count } from '@/utils/util'
 
+const app = getApp()
 export default {
   components: {},
   data() {
@@ -28,6 +29,7 @@ export default {
     }
   },
   onShareAppMessage() {
+    app.globalData.zcatTrack('弹窗-商家节活动-分享次数')
     return {
       title: '中通快递管家第二届商家节活动，豪礼相赠',
       path: `${this.$urls.YEARACTIVITY}?scene=${encodeURIComponent(this.loadUrl)}`,
@@ -40,11 +42,20 @@ export default {
     uni.hideShareMenu()
     // #endif
     this.options = options
+
     // 查询登陆情况
     const loginRes = await this.$handleUserLogin(true)
     this.isShow = !!loginRes
     if (loginRes) {
       this.applyUrl(this.options)
+    }
+    if (options && options.scene) {
+      app.globalData.zcatTrack('弹窗-商家节活动-分享打开')
+      if (loginRes) {
+        app.globalData.zcatTrack('弹窗-商家节活动-已登陆分享打开')
+      } else {
+        app.globalData.zcatTrack('弹窗-商家节活动-未登录分享打开')
+      }
     }
   },
   async onShow() {
