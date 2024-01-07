@@ -21,6 +21,7 @@
             class="num-input"
             placeholder="请输入充值数量"
             placeholder-style="color:#C2C4C8;font-weight:400;font-size:28rpx;"
+            @focus="inputFocus(10)"
             @blur="changeNum(10)"
             @input="clearNotNum($event, 10)"
           />
@@ -74,6 +75,7 @@
           class="num-input-other"
           placeholder="请输入充值数量"
           placeholder-style="color:#C2C4C8;font-weight:400;font-size:32rpx;"
+          @focus="inputFocus(index)"
           @blur="changeNum(index)"
           @input="clearNotNum($event, index)"
         />
@@ -109,13 +111,13 @@
       </view>
     </view>
     <view class="space-empty"></view>
-    <view class="pay-agreement" @tap="choiceAgreement">
+    <view v-if="!isInputFocus" class="pay-agreement" @tap="choiceAgreement">
       <view class="agreement-icon" :class="{ checked: agreementChecked }"></view>
       <view class="agreement-text">
         我已阅读并同意《<text class="agreement-title" @tap.stop="agreementOpen">购买协议</text>》
       </view>
     </view>
-    <view class="sheet-footer">
+    <view v-if="!isInputFocus" class="sheet-footer">
       <view class="sheet-left">
         <view class="sheet-amount">
           应付总金额
@@ -179,6 +181,7 @@ export default {
       authCode: '',
       totalChargeCount: 0,
       totalSheetCount: 0,
+      isInputFocus: false,
       btnList: [
         {
           name: '取消',
@@ -280,6 +283,10 @@ export default {
       this.getAmount()
     },
     changeNum(index) {
+      // #ifdef  MP-ALIPAY
+      this.isInputFocus = false
+      // #endif
+
       if (index === 10) {
         const flag = this.checkErrorTip()
         if (!flag) {
@@ -339,6 +346,11 @@ export default {
       const arr = JSON.parse(JSON.stringify(mulSheetCheckedAccountArr))
       this.SET_MUL_SHEET_CHECKED_ACCOUNT(arr)
       return isError
+    },
+    inputFocus() {
+      // #ifdef  MP-ALIPAY
+      this.isInputFocus = true
+      // #endif
     },
     clearNotNum(e, index) {
       const numText = e.detail.value
@@ -492,7 +504,7 @@ export default {
       let flag = true
       let msg = ''
       if (this.mulSheetCheckedAccountArr.length === 0) {
-        showTip('电子面单1-10个', '', 2000)
+        showTip('请先选择要充值的面单账号', '', 2000)
         return false
       }
       // 核对全面面单是否符合最大最小值
