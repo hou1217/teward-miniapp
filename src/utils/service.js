@@ -11,6 +11,12 @@ export const version = 'V3.261.0'
 
 const TAG = uni.getStorageSync('TAGValue') || 'kdgjv32610fat'
 
+export const pageUrl = {
+  dev: 'https://base-exsteward-dme.test.ztosys.com',
+  // test: 'https://kdgj2.test.ztosys.com',
+  test: 'https://base-exsteward-dme.test.ztosys.com',
+  pro: 'https://vip.zto.com'
+}[ENV]
 export const baseUrl = {
   dev: 'https://kdgjxcx.gw-dev.ztosys.com',
   // test: 'https://kdgj2.test.ztosys.com',
