@@ -425,9 +425,8 @@ export default {
           selectMulList.push(element)
         }
       })
-      this.$nextTick(() => {
-        this.selectMulList = selectMulList
-      })
+      this.selectMulList = this.selectMulList.concat(selectMulList)
+      this.selectMulList = this.removeDuplicate(this.selectMulList)
     },
     // 判断是否是同一市场部支付宝账号
     markAccountJudgeCommon(mulPayPrice) {
