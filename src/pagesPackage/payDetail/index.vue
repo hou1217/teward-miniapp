@@ -10,6 +10,18 @@
       @concelOrders="concelOrders"
       @orderPay="pay"
     ></order-footer-submit>
+
+    <zto-dialog
+      ref="dialogPayMulConfirm"
+      :content="mulAlertStr"
+      :contPosition="'center'"
+      :maskClick="true"
+      :isShowTitle="false"
+      :btnList="payTypeBtnList"
+      @concelMul="concelMul"
+      @confirmMul="confirmMul"
+    >
+    </zto-dialog>
   </view>
 </template>
 <script>
@@ -18,6 +30,7 @@ import orderInfo from './components/orderInfo.vue'
 import headTime from './components/headTime.vue'
 import orderFooterSubmit from './components/orderFooterSubmit.vue'
 import { cancelTradeOrderApi, electronicRechargeOrderDetailApi } from '@/utils/service'
+import { listOrderDetailApi } from '@/api/sheetRecharge/index'
 import { showTip } from '@/utils/util'
 import { wxPay } from '@/pagesPackage/mixins/wxPay'
 import { alipayPay } from '@/pagesPackage/mixins/alipayPay'
@@ -46,11 +59,29 @@ export default {
       platform: '',
       isPaying: false,
       orderNoCall: undefined,
-      isSwitch: null
+      isSwitch: null,
+      deleteItem: {},
+      rechargeScene: '',
+      mulAlertStr: '',
+      payTypeBtnList: [
+        {
+          text: '取消',
+          event: 'concelMul'
+        },
+        {
+          text: '确认',
+          event: 'confirmMul',
+          active: true
+        }
+      ],
+      mulAlertType: 1, // 1 批量支付宝支付 2 批量取消
+      subOrderNo: ''
     }
   },
   onLoad(options) {
     this.orderNo = options && options.orderNo ? options.orderNo : ''
+    this.rechargeScene = options && options.rechargeScene ? options.rechargeScene : ''
+    this.subOrderNo = options && options.subOrderNo ? options.subOrderNo : ''
     this.platform = getPlatform()
     this.detail()
   },
@@ -75,7 +106,7 @@ export default {
     },
     detail() {
       electronicRechargeOrderDetailApi({
-        orderNo: this.orderNo
+        subOrderNo: this.subOrderNo
       })
         .then(res => {
           if (res && res.status && res.result) {
@@ -109,6 +140,23 @@ export default {
                 platformName = '星联'
                 break
             }
+
+            let rechargeSceneStr = ''
+            switch (res.result.rechargeScene) {
+              case 'ordinary':
+                rechargeSceneStr = '普通充值'
+                break
+              case 'qrCode':
+                rechargeSceneStr = '二维码充值'
+                break
+              case 'sms':
+                rechargeSceneStr = '短信充值'
+                break
+              case 'batch':
+                rechargeSceneStr = '批量充值'
+                break
+            }
+
             const status = res.result.status
             let statusStr = ''
             let bgColor = ''
@@ -171,6 +219,7 @@ export default {
               ...this.orderDetail,
               ...res.result,
               platformName,
+              rechargeSceneStr,
               statusStr,
               showPay,
               bgColor,
@@ -186,17 +235,23 @@ export default {
         })
     },
     concelOrders() {
-      uni.showModal({
-        title: '提示',
-        content: '您确定要取消订单吗?',
-        confirmText: '确认',
-        cancelText: '取消',
-        success: res => {
-          if (res.confirm) {
-            this.concelDeOrder()
+      if (this.rechargeScene === 'batch') {
+        this.mulAlertStr = `当前订单为批量订单，确认取消订单后，同一批次订单将会一并取消`
+        this.mulAlertType = 2
+        this.$refs.dialogPayMulConfirm.open()
+      } else {
+        uni.showModal({
+          title: '提示',
+          content: '您确定要取消订单吗?',
+          confirmText: '确认',
+          cancelText: '取消',
+          success: res => {
+            if (res.confirm) {
+              this.concelDeOrder()
+            }
           }
-        }
-      })
+        })
+      }
     },
     async concelDeOrder() {
       try {
@@ -212,6 +267,16 @@ export default {
         }
       } catch (err) {
         showTip(err.message || '网络异常，请稍后重试', '', 2000)
+      }
+    },
+    concelMul() {
+      this.$refs.dialogPayMulConfirm.close()
+    },
+    confirmMul() {
+      if (this.mulAlertType === 1) {
+        this.alipayToPay()
+      } else {
+        this.concelDeOrder()
       }
     },
     async pay() {
@@ -238,20 +303,53 @@ export default {
         }
         this.isPaying = false
       } else if (this.platform === 'alipay') {
-        // 支付宝
-        try {
-          await this.onPayAlipay()
-          const result = await this.onCharge(orderNo)
-          if (result.flag) {
-            this.detail()
-          } else {
-            showTip(result.message || '网络异常，请稍后重试', '', 2000)
+        if (this.rechargeScene === 'batch') {
+          this.isPaying = false
+          try {
+            const { status, result = {} } = await this.listOrderDetail()
+            if (status) {
+              // 批量
+              this.mulAlertStr = `当前订单为批量订单，继续支付将会合并同一批次订单一并支付，合计${result.totalFee}元`
+              this.mulAlertType = 1
+              this.$refs.dialogPayMulConfirm.open()
+            }
+          } catch (error) {
+            showTip(error.message || '网络异常，请稍后重试', '', 2000)
           }
-          this.isPaying = false
-        } catch (error) {
-          // showToast('支付失败', '', 2000)
-          this.isPaying = false
+        } else {
+          this.alipayToPay()
         }
+      }
+    },
+    // 获取总费用
+    listOrderDetail() {
+      const params = {
+        orderNo: this.orderNo
+      }
+      return new Promise((resolve, reject) => {
+        listOrderDetailApi(params)
+          .then(res => {
+            resolve(res)
+          })
+          .catch(err => {
+            reject(err)
+          })
+      })
+    },
+    async alipayToPay() {
+      // 支付宝
+      try {
+        await this.onPayAlipay()
+        const result = await this.onCharge(this.orderNo)
+        if (result.flag) {
+          this.detail()
+        } else {
+          showTip(result.message || '网络异常，请稍后重试', '', 2000)
+        }
+        this.isPaying = false
+      } catch (error) {
+        // showToast('支付失败', '', 2000)
+        this.isPaying = false
       }
     },
     // 查询支付是否成功

@@ -1209,8 +1209,12 @@ export default {
         detail: this.address.address,
         isdefault: 0
       })
-
       if (!res.status) {
+        if (this.mode === 2) {
+          // 编辑收件人 产品让不拦截 后端暂不修改
+
+          return true
+        }
         showTip(res.message || '网络异常，请稍后重试', '', 2000)
         return false
       }

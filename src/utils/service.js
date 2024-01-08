@@ -7,9 +7,9 @@ const { zcat } = require('./zcat.uni.min.js')
 const CONTENT_TYPE = 'application/x-www-form-urlencoded; charset=UTF-8'
 
 export const ENV = 'pro'
-export const version = 'V3.256.1'
+export const version = 'V3.261.0'
 
-const TAG = uni.getStorageSync('TAGValue') || 'kdgjv32561fat'
+const TAG = uni.getStorageSync('TAGValue') || 'kdgjv32610fat'
 
 export const pageUrl = {
   dev: 'https://base-exsteward-dme.test.ztosys.com',
@@ -1204,19 +1204,19 @@ export const alipayLogin = params => {
               mobile: res.result.phone
             }
             // 灰度机制
-            // const resGrayMap = await grayApi({
-            //   FuncNames: ['all'],
-            //   userId: res.result.userId,
-            //   userName: res.result.username
-            // })
-            // let grayMap = {}
-            // if (resGrayMap.status) {
-            //   if (resGrayMap.result && resGrayMap.result.grayMap) {
-            //     grayMap = resGrayMap.result.grayMap
-            //   }
-            // }
+            const resGrayMap = await grayApi({
+              FuncNames: ['all'],
+              userId: res.result.userId,
+              userName: res.result.username
+            })
+            let grayMap = {}
+            if (resGrayMap.status) {
+              if (resGrayMap.result && resGrayMap.result.grayMap) {
+                grayMap = resGrayMap.result.grayMap
+              }
+            }
             getApp().globalData.store.dispatch('setState', {
-              // grayMap,
+              grayMap,
               userId: res.result.userId,
               xToken: res.result.xToken,
               alipayUserInfo: res.result.alipayUserInfo,

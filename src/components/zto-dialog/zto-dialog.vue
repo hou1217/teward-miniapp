@@ -19,7 +19,7 @@
       <!-- 内容 可自定义插槽内容 -->
       <view class="content" :class="{ 'content-other': !isShowTitle && !isShowIcon }">
         <view v-if="content" class="text" :style="{ 'text-align': contPosition }">{{ content }}</view>
-        <slot v-else name="content"></slot>
+        <slot v-else name="content" :style="{ 'text-align': contPosition }"></slot>
       </view>
       <!-- 页脚 可自定义页脚 -->
       <view v-if="btnList && btnList.length > 0" class="footer">
@@ -44,7 +44,7 @@ export default {
   props: {
     title: {
       type: String,
-      default: '提示'
+      default: ''
     },
     // eslint-disable-next-line
     content: {
