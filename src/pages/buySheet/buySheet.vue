@@ -117,6 +117,7 @@ import { filterSpace } from '@/utils/regExps'
 import { getPayPrice } from '@/utils/service'
 import { queryRechargeElectronicAccountListApi } from '@/api/sheetRecharge/index'
 
+const app = getApp()
 export default {
   components: {
     searchTabs,
@@ -137,7 +138,8 @@ export default {
       objModel: {
         isFocus: false,
         keyword: '', // 输入的关键字
-        currentIndex: 0 // tab 存在值
+        currentIndex: 0, // tab 存在值
+        showMul: false
       },
       sheetList: [],
       sheetItem: {}, // 需要验证的面单信息
@@ -219,6 +221,10 @@ export default {
     const loginRes = await this.$handleUserLogin(false)
     if (loginRes && this.isFirstLoad) {
       uni.showLoading()
+      this.objModel = {
+        ...this.objModel,
+        showMul: app.globalData.store.getters.grayMap && app.globalData.store.getters.grayMap.batchRecharge
+      }
       setTimeout(() => {
         this.mescroll && this.mescroll.scrollTo(0)
         this.mescroll && this.mescroll.triggerDownScroll()
