@@ -1,7 +1,7 @@
 .sheet {
   padding: 20rpx;
   .num-input-box {
-    border-top: 1rpx solid #F8f8f8;
+    border-top: 1rpx solid #f5f5f6;
     width: 100%;
     padding: 0 24rpx;
     display: flex;
@@ -93,7 +93,7 @@
         justify-content: space-between;
         padding: 38rpx 24rpx;
         box-sizing: border-box;
-        border-top: 1rpx solid #F8f8f8;
+        border-top: 1rpx solid #f5f5f6;
         .num-item {
           width: 151rpx;
           height: 60rpx;
@@ -129,7 +129,7 @@
         }
       }
       &.line {
-        border-top: 1rpx solid #F8f8f8;
+        border-top: 1rpx solid #f5f5f6;
       }
       .item-hang-title {
         width: 180rpx;
@@ -159,7 +159,7 @@
     }
 
     .item-price {
-      border-top: 1rpx solid #F8f8f8;
+      border-top: 1rpx solid #f5f5f6;
       padding-right: 24rpx;
       height: 102rpx;
       width: 100%;
@@ -271,7 +271,7 @@
         }
       }
       &.line {
-        border-top: 1rpx solid #f8f8f8;
+        border-top: 1rpx solid #f5f5f6;
       }
     }
     .paytype-more {
