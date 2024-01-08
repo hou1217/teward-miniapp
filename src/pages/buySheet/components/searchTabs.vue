@@ -81,7 +81,7 @@ export default {
           this.nameValue = val.keyword
           this.currentIndex = val.currentIndex
           this.isFocus = val.isFocus
-          this.isShowMul = val.showMul
+          this.isShowMul = true
         })
       },
       immediate: true,
