@@ -409,7 +409,7 @@ export default {
             ...subitem,
             contractSubject: result.contractSubject || false,
             settlementMode: result.settlementMode,
-            unitPrice: result.unitPrice || '',
+            unitPrice: result.unitPrice,
             numText: '',
             maxBuyCount: result.maxBuyCount,
             minBuyCount: result.minBuyCount,

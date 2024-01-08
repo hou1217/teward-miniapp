@@ -433,8 +433,8 @@ export default {
         this.mulSheetCheckedAccountArr.forEach((item, index) => {
           Object.assign(item, {
             ...item,
-            unitPriceNew: electronicRechargeFee[index].unitPrice || null,
-            unitPrice: electronicRechargeFee[index].unitPrice || null,
+            unitPriceNew: electronicRechargeFee[index].unitPrice,
+            unitPrice: electronicRechargeFee[index].unitPrice,
             quantity: electronicRechargeFee[index].quantity || '',
             payFee: electronicRechargeFee[index].payFee || '',
             originalServiceFee: electronicRechargeFee[index].originalServiceFee || '',
@@ -551,7 +551,6 @@ export default {
           flag = false
           break
         }
-
         if (
           (element.settlementMode === PAY_TYPE.OFFLINEMONTHLY && !(element.unitPrice || element.unitPrice === 0)) ||
           (element.settlementMode === PAY_TYPE.SPOT && !element.unitPrice)
