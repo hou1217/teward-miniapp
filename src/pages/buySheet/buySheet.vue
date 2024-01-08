@@ -475,8 +475,10 @@ export default {
         // uni.showLoading()
         that.firstLoad = true
         this.notMore = false
-        this.selectMulList = []
-        this.mulPayPrice = []
+        if (this.objModel.currentIndex !== 1) {
+          this.selectMulList = []
+          this.mulPayPrice = []
+        }
       }
       const params = {
         keyword: this.objModel.keyword || '',
@@ -582,10 +584,24 @@ export default {
         url: this.$urls.CHARGERECORDS
       })
     },
+    removeDuplicate(arr) {
+      const newArr = []
+      arr.forEach(item => {
+        const obj = newArr.find(subitem => item.eleShopAndSiteName === subitem.eleShopAndSiteName)
+        if (!obj || obj.length === 0) {
+          newArr.push(item)
+        }
+      })
+      return newArr
+    },
     confirmSteps() {
+      this.mulPayPrice = this.removeDuplicate(this.mulPayPrice)
+      this.selectMulList = this.removeDuplicate(this.selectMulList)
       this.$refs.confirmSelectElect.open()
     },
     steps() {
+      this.mulPayPrice = this.removeDuplicate(this.mulPayPrice)
+      this.selectMulList = this.removeDuplicate(this.selectMulList)
       // 储存选中面单
       const arr = JSON.parse(JSON.stringify(this.selectMulList))
       const payPrices = JSON.parse(JSON.stringify(this.mulPayPrice))
@@ -614,6 +630,16 @@ export default {
       // if (selectMulList.length <= 0) {
       //   this.$refs.confirmSelectElect.close()
       // }
+    },
+    clearSelectSheet() {
+      this.mulPayPrice = []
+      this.selectMulList = []
+      this.sheetList.forEach((item, index) => {
+        Object.assign(item, {
+          ...item,
+          isSelect: false
+        })
+      })
     },
     concelSelectedElect() {
       this.$refs.confirmSelectElect.close()
