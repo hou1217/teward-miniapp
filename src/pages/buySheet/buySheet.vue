@@ -471,63 +471,71 @@ export default {
     async getUserBindList() {
       const that = this
 
-      if (this.pageIndex === 1) {
+      if (that.pageIndex === 1) {
         // uni.showLoading()
         that.firstLoad = true
-        this.notMore = false
-        if (this.objModel.currentIndex !== 1) {
-          this.selectMulList = []
-          this.mulPayPrice = []
+        that.notMore = false
+        if (that.objModel.currentIndex !== 1) {
+          that.selectMulList = []
+          that.mulPayPrice = []
         }
       }
       const params = {
-        keyword: this.objModel.keyword || '',
-        current: this.pageIndex,
-        pageSize: this.pageSize
+        keyword: that.objModel.keyword || '',
+        current: that.pageIndex,
+        pageSize: that.pageSize
       }
 
       const res = await queryRechargeElectronicAccountListApi(params)
 
       if (res.status) {
         let list = res.list && res.list.length ? res.list : []
-        let content = this.sheetList
-        if (this.pageIndex === 1) {
+        let content = that.sheetList
+        if (that.pageIndex === 1) {
           content = []
         }
         list = list.map(element => {
           const platformLogo = that.getPlatformLogo(element.eleSheetType)
           element.shopAndSiteName = `${element.shopName || ''}-${element.siteName || ''}`
           element.eleShopAndSiteName = [element.shopName, element.siteName, element.eleNo].filter(el => !!el).join('-')
+          const idex = this.selectMulList.findIndex(
+            subitem => element.eleShopAndSiteName === subitem.eleShopAndSiteName
+          )
+          if (idex >= 0) {
+            element.isSelect = true
+          } else {
+            element.isSelect = false
+          }
 
-          return { ...element, platformLogo, tabIndex: this.objModel.currentIndex, isSelect: false }
+          return { ...element, platformLogo, tabIndex: this.objModel.currentIndex }
         })
         const totalPage = Math.ceil(res.total / that.pageSize)
         setTimeout(() => {
           uni.hideLoading()
           that.firstLoad = false
-          if (totalPage <= this.pageIndex) {
+          if (totalPage <= that.pageIndex) {
             that.notMore = true
           }
           that.sheetList = content.concat(list)
-          this.mescroll.endByPage(this.pageSize, totalPage)
+          that.mescroll.endByPage(that.pageSize, totalPage)
         }, 200)
       } else {
         uni.hideLoading()
         that.firstLoad = false
-        this.mescroll.endByPage(0, 0)
+        that.mescroll.endByPage(0, 0)
         if (res.statusCode === 116) {
-          this.sheetItem = {
-            mobilePhone: this.objModel.keyword
+          that.sheetItem = {
+            mobilePhone: that.objModel.keyword
           }
-          this.verifyType = 'mobile'
+          that.verifyType = 'mobile'
           const objModel = {
-            ...this.objModel,
+            ...that.objModel,
             isFocus: false
           }
           uni.hideKeyboard()
-          this.$nextTick(() => {
-            this.objModel = JSON.parse(JSON.stringify(objModel))
-            this.$refs.mobilePopup.open()
+          that.$nextTick(() => {
+            that.objModel = JSON.parse(JSON.stringify(objModel))
+            that.$refs.mobilePopup.open()
           })
           return
         }
@@ -618,10 +626,13 @@ export default {
         this.mulPayPrice.splice(idex, 1)
       }
       const index = this.sheetList.findIndex(el => el.eleShopAndSiteName === item.eleShopAndSiteName)
-      this.$set(this.sheetList[index], 'isSelect', false)
+      if (index >= 0) {
+        this.$set(this.sheetList[index], 'isSelect', false)
+      }
+
       const selectMulList = []
-      this.sheetList.forEach(element => {
-        if (element.isSelect) {
+      this.selectMulList.forEach(element => {
+        if (element.eleShopAndSiteName !== item.eleShopAndSiteName) {
           selectMulList.push(element)
         }
       })
