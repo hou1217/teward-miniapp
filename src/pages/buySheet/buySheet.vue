@@ -398,7 +398,11 @@ export default {
       const that = this
       result.eleShopAndSiteName = [item.shopName, item.siteName, item.eleNo].filter(el => !!el).join('-')
       // 未选中的面单点击储存报价数据
-      that.mulPayPrice.push(result)
+      const idex = this.mulPayPrice.findIndex(el => el.eleShopAndSiteName === result.eleShopAndSiteName)
+      if (idex < 0) {
+        that.mulPayPrice.push(result)
+      }
+
       that.sheetList.forEach((subitem, idex) => {
         if (idex === index) {
           Object.assign(subitem, {
@@ -419,13 +423,16 @@ export default {
     },
     checkoutMulSheet(item, index) {
       this.$set(this.sheetList[index], 'isSelect', !item.isSelect)
-      const selectMulList = []
       this.sheetList.forEach(element => {
-        if (element.isSelect) {
-          selectMulList.push(element)
+        const idex = this.selectMulList.findIndex(subitem => element.eleShopAndSiteName === subitem.eleShopAndSiteName)
+        if (idex >= 0) {
+          if (!element.isSelect) {
+            this.selectMulList.splice(idex, 1)
+          }
+        } else if (idex < 0 && element.isSelect) {
+          this.selectMulList.push(element)
         }
       })
-      this.selectMulList = this.selectMulList.concat(selectMulList)
       this.selectMulList = this.removeDuplicate(this.selectMulList)
     },
     // 判断是否是同一市场部支付宝账号
