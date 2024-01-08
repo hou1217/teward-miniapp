@@ -553,7 +553,7 @@ export default {
         }
 
         if (
-          (element.settlementMode === PAY_TYPE.OFFLINEMONTHLY && !element.unitPrice && element.unitPrice !== 0) ||
+          (element.settlementMode === PAY_TYPE.OFFLINEMONTHLY && !(element.unitPrice || element.unitPrice === 0)) ||
           (element.settlementMode === PAY_TYPE.SPOT && !element.unitPrice)
         ) {
           msg = '报价不能为空，请重新选择电子面单获取报价'
