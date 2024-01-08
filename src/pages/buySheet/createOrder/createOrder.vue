@@ -66,6 +66,7 @@
             v-model="numText"
             type="number"
             class="num-input"
+            maxlength="10"
             placeholder="请输入充值数量"
             placeholder-style="color:#C2C4C8;font-weight:400;font-size:36rpx;"
             @focus="inputFocus"

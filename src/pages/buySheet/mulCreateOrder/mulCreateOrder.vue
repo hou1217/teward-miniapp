@@ -19,6 +19,7 @@
             v-model="numText"
             type="number"
             class="num-input"
+            maxlength="10"
             placeholder="请输入充值数量"
             placeholder-style="color:#C2C4C8;font-weight:400;font-size:28rpx;"
             @focus="inputFocus(10)"
@@ -73,6 +74,7 @@
           v-model="item.numText"
           type="number"
           class="num-input-other"
+          maxlength="10"
           placeholder="请输入充值数量"
           placeholder-style="color:#C2C4C8;font-weight:400;font-size:32rpx;"
           @focus="inputFocus(index)"
@@ -499,6 +501,18 @@ export default {
         lastPage.$vm && lastPage.$vm.regainSelectSheet(item)
       }
     },
+    // 清空列表
+    clearSheetList() {
+      this.SET_MUL_SHEET_CHECKED_ACCOUNT([])
+      this.SET_MUL_PAY_PRICE_SITE([])
+      this.getAmount()
+      const lastPage = getCurrentPages()[getCurrentPages().length - 2]
+      // console.log('----lastPage0:', lastPage)
+      if (lastPage) {
+        // console.log('----lastPage1:')
+        lastPage.$vm && lastPage.$vm.clearSelectSheet()
+      }
+    },
     // 立即充值判断条件
     judgingConditions() {
       let flag = true
@@ -669,6 +683,7 @@ export default {
         const payRes = await toAppPay({ orderNo: orderRes.result, payType: 13 })
         if (payRes.status) {
           that.paySwitch = true
+          that.clearSheetList()
           that.toBuySheetHistory()
         } else {
           that.paySwitch = true
@@ -747,12 +762,14 @@ export default {
               } else {
                 showTip('支付失败，请重试', '', 2000)
               }
+              that.clearSheetList()
               that.toBuySheetHistory()
             },
             fail: err => {
               that.paySwitch = true
               uni.hideLoading()
               showTip('支付失败，请重试', '', 2000)
+              that.clearSheetList()
               that.toBuySheetHistory()
             }
           })
@@ -793,6 +810,7 @@ export default {
         cancelColor: '#999',
         success: res => {
           if (res.confirm) {
+            that.clearSheetList()
             that.toBuySheetHistory()
           }
         }
