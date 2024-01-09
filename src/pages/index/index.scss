@@ -12,20 +12,24 @@ filter: gray;
 		position: absolute;
 		top: 0;
 		right: 0;
+    z-index: 1001;
 	}
 	.activity-area {
 		text-align: center;
+    position: relative;
 	}
 	.activity-image {
 		width: 600rpx;
-		height: 600rpx;
+		height: 748rpx;
 
 	}
 	.join-image {
-		width: 419rpx;
-		height: 115rpx;
-		position: relative;
-		top: -30rpx;
+		width: 486rpx;
+		height: 94rpx;
+		position: absolute;
+    bottom: 94rpx;
+    left: 50%;
+    transform: translateX(-50%);
 	}
 }
 .home-wrap {

@@ -183,7 +183,7 @@
     <!-- 活动弹窗 -->
     <van-popup
       :show="activityVisible"
-      borderStyle="top: 50%;"
+      borderStyle="top: 55%;"
       custom-class="popup"
       position="center"
       @touchmove.prevent="touchmove"
@@ -191,22 +191,22 @@
       @click-overlay="closeActivityPopup"
     >
       <view class="activityPop">
-        <view class="activityClosePopup" @tap="closeActivityPopup">
+        <view class="activityClosePopup" @tap.stop="closeActivityPopup">
           <image
             style="width: 39rpx; height: 39rpx"
-            src="https://fscdn.zto.com/fs8/M04/E2/93/CgRRcWOgN5eAQsKwAAAkwL_PMic659.png"
+            src="https://fscdn.zto.com/pubucket/dfs1407360564386406401/named/3beb64cb260d47c08965d16107e25278.png"
           ></image>
         </view>
         <view class="activity-area">
           <image
             mode="scaleToFill"
             class="activity-image"
-            src="https://fscdn.zto.com/fs8/M04/EF/58/CgRRcWOhU1aAExc7ABsZiW-Wt0s121.png"
+            src="https://fscdn.zto.com/pubucket/dfs1407360564386406401/named/661a9f69394344b68c1aae9a714d2e3b.png"
           ></image>
           <image
             mode="scaleToFill"
             class="join-image"
-            src="https://fscdn.zto.com/fs21/M03/53/26/CgRRhGOhU1WAUiLBAAEk53Yn9gY752.png"
+            src="https://fscdn.zto.com/pubucket/dfs1407360564386406401/named/18c88ae262cf4caf8a32db3c9cef7dea.png"
             @tap="goActivity"
           ></image>
         </view>
