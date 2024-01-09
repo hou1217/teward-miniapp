@@ -91,7 +91,7 @@
       <view class="item itemTop">
         <view class="item-name">订单编号:</view>
         <view class="item-txt" @tap.stop="copyCode(obj.orderNo)">
-          <view class="item-txt-code">{{ obj.orderNo ? obj.orderNo : '-' }}</view>
+          <view class="item-txt-code">{{ obj.subOrderNo ? obj.subOrderNo : obj.orderNo ? obj.orderNo : '-' }}</view>
           <image
             v-if="obj.orderNo"
             class="copy-info"
@@ -102,6 +102,10 @@
       <view v-if="obj.orderDate" class="item">
         <view class="item-name">下单时间:</view>
         <view class="item-txt">{{ obj.orderDate ? obj.orderDate : '-' }}</view>
+      </view>
+      <view v-if="obj.rechargeSceneStr" class="item">
+        <view class="item-name">充值方式:</view>
+        <view class="item-txt">{{ obj.rechargeSceneStr ? obj.rechargeSceneStr : '-' }}</view>
       </view>
     </view>
   </view>

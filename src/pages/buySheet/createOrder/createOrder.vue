@@ -72,8 +72,10 @@
             v-model="numText"
             type="number"
             class="num-input"
+            maxlength="10"
             placeholder="请输入充值数量"
             placeholder-style="color:#C2C4C8;font-weight:400;font-size:36rpx;"
+            @focus="inputFocus"
             @blur="changeNum"
             @input="clearNotNum"
           />
@@ -121,19 +123,17 @@
           <view v-if="reduceMoney" class="paytype-name nomoney">余额不足</view>
           <view class="paytype-icon select" :class="{ radio: payTyper === 2 }" @click="onChangePayType(2)"></view>
         </view>
-
-        <!-- <view class="paytype-more">更多支付方式接入中...</view> -->
       </block>
     </view>
     <!-- <view class="pay-history" @tap="toBuySheetHistory">充值记录</view> -->
     <view class="space-empty"></view>
-    <view class="pay-agreement" @tap="choiceAgreement">
+    <view v-if="!isInputFocus" class="pay-agreement" @tap="choiceAgreement">
       <view class="agreement-icon" :class="{ checked: agreementChecked }"></view>
       <view class="agreement-text">
         我已阅读并同意《<text class="agreement-title" @tap.stop="agreementOpen">购买协议</text>》
       </view>
     </view>
-    <view class="sheet-footer">
+    <view v-if="!isInputFocus" class="sheet-footer">
       <view class="sheet-left">
         <!-- @tap="checkPrice" -->
         <view class="sheet-amount">
@@ -278,7 +278,8 @@ export default {
       options: {},
       rechargeScene: '', // 二维码或短链进来充值
       deviceId: '', // 设备id
-      loginMobile: '' // 登录的手机号
+      loginMobile: '', // 登录的手机号
+      isInputFocus: false
     }
   },
   computed: {
@@ -477,6 +478,11 @@ export default {
         }
       })
     },
+    inputFocus() {
+      // #ifdef  MP-ALIPAY
+      this.isInputFocus = true
+      // #endif
+    },
     clearNotNum(e) {
       const numText = e.detail.value
       this.$nextTick(() => {
@@ -549,6 +555,9 @@ export default {
     },
     // 输入充值单位
     changeNum() {
+      // #ifdef  MP-ALIPAY
+      this.isInputFocus = false
+      // #endif
       if (this.numText) {
         // 当前TAB的报价数据
         const payPrice = this.getPayPrice()

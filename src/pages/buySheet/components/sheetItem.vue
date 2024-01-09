@@ -13,10 +13,22 @@
       <view class="content-de">{{ item.eleNo }}</view>
     </view>
     <image
+      v-if="item.tabIndex === 0"
       class="arrow"
       src="https://fscdn.zto.com/fs21/M00/9D/A8/CgRRhWQO5n2AQI6qAAACZt_HDYE595.png"
       mode="scaleToFill"
     />
+    <view v-if="item.tabIndex === 1 && !source" class="yuan">
+      <zto-radio :checked="item.isSelect" :size="'middle'" />
+    </view>
+    <view v-if="item.tabIndex === 1 && source === 'selectedAlert'" class="clear" @click.stop="deleteSheet(item)">
+      <image
+        class="clear-img"
+        style="width:28rpx;height:28rpx;"
+        src="https://fscdn.zto.com/pubucket/dfs1407360564386406401/named/e514a6046f2b4dd599503a5f0b61d8c9.png"
+        mode="aspectFit"
+      />
+    </view>
   </view>
 </template>
 
@@ -24,6 +36,10 @@
 export default {
   name: 'sheetItem',
   props: {
+    source: {
+      type: String,
+      default: ''
+    },
     item: {
       type: Object,
       default() {
@@ -38,14 +54,20 @@ export default {
   onShow() {},
   methods: {
     checkSheetOther(item) {
+      if (this.source === 'selectedAlert') return
       this.$emit('checkSheetOther', item)
+    },
+    deleteSheet(item) {
+      this.$emit('deleteSheet', item)
     }
   }
 }
 </script>
 <style lang="scss" scoped>
 .result-item {
+  width: 750rpx;
   padding: 24rpx 32rpx;
+  box-sizing: border-box;
   font-size: 28rpx;
   line-height: 40rpx;
   color: #1f2835;
@@ -93,6 +115,21 @@ export default {
     display: inline-block;
     width: 36rpx;
     height: 36rpx;
+  }
+  .yuan {
+    font-size: 32rpx;
+    color: #999da3;
+  }
+  .clear {
+    width: 40rpx;
+    height: 40rpx;
+    position: relative;
+    .clear-img {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+    }
   }
 }
 </style>

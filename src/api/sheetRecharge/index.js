@@ -17,3 +17,18 @@ export const queryDocumentConfigInfoApi = params => {
 export const getActivityBaseApi = params => {
   return invokeAuthenticateMore(`${baseUrl}/activity/getActivityBase`, { data: params }, '1')
 }
+
+// 获取电子面单充值单费用列表
+export const listPayFeeApi = params => {
+  return invokeAuthenticateMore(`${baseUrl}/electronicRecharge/listPayFee`, { data: params }, '1')
+}
+
+// 批量创建业务订单
+export const batchCreateRechargeOrderApi = params => {
+  return invokeAuthenticateMore(`${baseUrl}/batchCreateRechargeOrder`, { data: params }, '1')
+}
+
+// 查询电子面单充值明细
+export const listOrderDetailApi = params => {
+  return invokeAuthenticateMore(`${baseUrl}/electronicRecharge/listOrderDetail`, { data: params }, '1')
+}

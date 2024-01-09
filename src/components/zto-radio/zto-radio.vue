@@ -3,7 +3,11 @@
     class="zto-radio"
     :class="{ checked: checked, disabled: disabled, 'no-border': checkedNoBorder }"
     :style="[
-      size == 'small' ? { width: '22rpx', height: '22rpx', borderRadius: '22rpx' } : null,
+      size == 'small'
+        ? { width: '22rpx', height: '22rpx', borderRadius: '22rpx' }
+        : size == 'middle'
+        ? { width: '32rpx', height: '32rpx', borderRadius: '16rpx' }
+        : null,
       primaryColorBorder ? { borderColor: '#0279FF' } : null,
       defaultBdColor ? { borderColor: defaultBdColor } : null,
       defaultBgColor && !checked ? { backgroundColor: defaultBgColor } : null
@@ -14,13 +18,13 @@
       v-if="checked"
       class="right-white"
       src="https://fscdn.zto.com/fs41/M01/4B/A8/CgRReWTLFyOARJowAAADN3udAQ4982.png"
-      mode=""
+      mode="aspectFit"
     />
     <image
       v-if="!checked && isShowGrayHook"
       class="right-gray"
       src="https://fscdn.zto.com/fs41/M0A/4B/A8/CgRReWTLFzGAftm2AAACrD-FEeg941.png"
-      mode=""
+      mode="aspectFit"
     />
   </view>
 </template>

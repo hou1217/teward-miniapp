@@ -5,10 +5,17 @@
         <text>普通充值</text>
         <view v-if="currentIndex == 0" class="line-style"></view>
       </view>
-      <!-- <view class="title-sel second" :class="1 == currentIndex ? 'title-sel-selected' : ''" @tap.stop="titleClick(1)">
+      <!-- #ifdef MP-ALIPAY -->
+      <view
+        v-if="isShowMul"
+        class="title-sel second"
+        :class="1 == currentIndex ? 'title-sel-selected' : ''"
+        @tap.stop="titleClick(1)"
+      >
         <text>批量充值</text>
         <view v-if="currentIndex == 1" class="line-style"></view>
-      </view> -->
+      </view>
+      <!-- #endif -->
       <view class="title-right" @tap="toBuySheetHistory">
         <image
           class="title-right-img"
@@ -61,6 +68,7 @@ export default {
   },
   data() {
     return {
+      isShowMul: false,
       nameValue: '',
       currentIndex: 0,
       isFocus: false
@@ -69,19 +77,18 @@ export default {
   watch: {
     value: {
       handler(val) {
-        // console.log('-----val:', val)
         this.$nextTick(() => {
           this.nameValue = val.keyword
           this.currentIndex = val.currentIndex
           this.isFocus = val.isFocus
+          this.isShowMul = val.showMul
         })
       },
       immediate: true,
       deep: true
     }
   },
-  onLoad() {},
-  onShow() {},
+  created() {},
   methods: {
     titleClick(index) {
       if (this.currentIndex === index) return
