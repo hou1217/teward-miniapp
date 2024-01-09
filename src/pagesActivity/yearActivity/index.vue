@@ -48,6 +48,8 @@ export default {
     this.isShow = !!loginRes
     if (loginRes) {
       this.applyUrl(this.options)
+    } else {
+      uni.hideLoading()
     }
     if (options && options.scene) {
       app.globalData.zcatTrack('弹窗-商家节活动-分享打开')
