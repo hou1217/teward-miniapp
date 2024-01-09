@@ -20,7 +20,6 @@ export const yearActivitySwitch = {
           .then(res => {
             if (res.status && res.result) {
               const result = res.result ? res.result : {}
-              // result.isActivating = true
               this.isActivityWitch = !!result.isActivating
               resolve(true)
               return

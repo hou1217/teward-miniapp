@@ -4,7 +4,7 @@
  * @Date: 2023-12-29 15:13:15
 -->
 <template>
-  <view v-if="isVisible" class="banner" :class="isHasBottom ? 'banner-padding-bottom' : ''">
+  <view v-if="isVisible && mfaGray" class="banner" :class="isHasBottom ? 'banner-padding-bottom' : ''">
     <image
       v-if="source !== 'createOrder'"
       class="leftIcon"
@@ -21,7 +21,7 @@
       <image
         v-if="source === 'createOrder'"
         class="middle-title-two"
-        src="https://fscdn.zto.com/pubucket/dfs1407360564386406401/named/246c008e30744de5afc6eeaccfe9352b.png"
+        src="https://fscdn.zto.com/pubucket/dfs1407360564386406401/named/443b5076547e47ef93717e75cb59381f.png"
         mode="aspectFit"
       />
       <image
@@ -30,15 +30,11 @@
         src="https://fscdn.zto.com/pubucket/dfs1407360564386406401/named/973348bbbb1847e58630eea40342c664.png"
         mode="aspectFit"
       />
-      <view
-        v-if="source !== 'createOrder'"
-        class="middle-bottom"
-        :class="source === 'createOrder' ? 'middle-bottom-w' : ''"
-      >
+      <view v-if="source !== 'createOrder'" class="middle-bottom">
         {{ middleDetail }}
       </view>
       <view v-else class="middle-bottom" :class="source === 'createOrder' ? 'middle-bottom-w' : ''">
-        3000元＜单笔充值≤6000元充值次数+1<br />6000元＜单笔充值≤10000元 充值次数+3<br />单笔充值＞10000元 充值次数+7
+        3000元＜单笔充值≤6000元，抽奖次数＋1；<br />6000元＜单笔充值≤10000元；抽奖次数＋3；<br />单笔充值＞10000元，抽奖次数＋7！
       </view>
     </view>
     <view class="btn-bg" @tap.stop="goLottery">
@@ -73,7 +69,9 @@ export default {
     }
   },
   data() {
-    return {}
+    return {
+      mfaGray: false
+    }
   },
   computed: {
     isHasBottom() {
@@ -87,13 +85,13 @@ export default {
     middleDetail() {
       const { pro } = this
       if (pro === 'buySheet') {
-        return '完成首次充值、单笔充值数量3000以上即可获得1-7次的抽奖数'
+        return '首次线上充值、单面单单笔充值实付金额＞3000元，单笔最高可获得8次抽奖机会！'
       }
       if (pro === 'createOrder') {
-        return `3000元＜单笔充值≤6000元 充值次数+1 6000元＜单笔充值≤10000元 充值次数+3 单笔充值＞10000元 充值次数+7`
+        return `3000元＜单笔充值≤6000元，抽奖次数＋1；6000元＜单笔充值≤10000元；抽奖次数＋3；单笔充值＞10000元，抽奖次数＋7！`
       }
       if (pro === 'afterSalesList' || pro === 'createAfterSale') {
-        return '每日在非售后群聊的管家渠道发起售后'
+        return '每日在非售后群聊的任一管家渠道发起售后,可获得1次抽奖机会'
       }
       return ''
     }
@@ -101,6 +99,13 @@ export default {
   created() {
     const tips = `year-activity-banner-${this.source}`
     app.globalData.zcatTrack(tips)
+  },
+  mounted() {
+    this.mfaGray =
+      app.globalData &&
+      app.globalData.store &&
+      app.globalData.store.getters.grayMap &&
+      app.globalData.store.getters.grayMap.mfaGray
   },
   methods: {
     closed() {
@@ -150,8 +155,9 @@ export default {
       margin-left: -6rpx;
     }
     .middle-title-two {
-      width: 404rpx;
-      height: 45rpx;
+      width: 426rpx;
+      height: 62rpx;
+      margin-left: -10rpx;
     }
     .middle-title-three {
       width: 286rpx;
@@ -167,7 +173,8 @@ export default {
       font-size: 24rpx;
       color: #ffebc2;
       &.middle-bottom-w {
-        width: 480rpx;
+        width: 500rpx;
+        margin-top: -6rpx;
       }
     }
   }
