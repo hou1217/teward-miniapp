@@ -58,7 +58,7 @@
               <text v-if="!state.userLastPrinter">请设置您的打印机</text>
               <!-- 有连接设备记录 -->
               <text v-else
-                >{{ state.userLastPrinter.flag === '0' ? '蓝' : '云' }}{{ ' ' }}{{ state.userLastPrinter.deviceLabel
+                >{{ state.userLastPrinter.flag === 0 ? '蓝' : '云' }}{{ ' ' }}{{ state.userLastPrinter.deviceLabel
                 }}{{ printerMac }}</text
               >
             </view>
@@ -965,7 +965,6 @@ export default {
           console.log(res)
 
           if (res.status) {
-            this.getPrinterList()
           } else {
             uni.showToast({
               title: res.message,

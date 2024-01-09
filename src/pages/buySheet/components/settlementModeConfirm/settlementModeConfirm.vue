@@ -14,8 +14,12 @@
           >
           <view class="tips2">具体费用请您与网点线下结算！</view>
           <view class="count">
-            <view class="count-left">充值数量</view>
+            <view class="count-left">充值<span v-if="pro === 'mul'">总</span>数量</view>
             <view class="count-right">{{ numChecked ? numChecked : '-' }} <span>单</span></view>
+          </view>
+          <view v-if="pro === 'mul'" class="count countnotfirst">
+            <view class="count-left">充值面单账号数</view>
+            <view class="count-right">{{ totalSheetCount ? totalSheetCount : '-' }} <span>个</span></view>
           </view>
         </view>
         <view class="content-space"></view>
@@ -32,12 +36,20 @@
 <script>
 export default {
   props: {
+    pro: {
+      type: String,
+      default: ''
+    },
     btnList: {
       type: Array,
       default: () => []
     },
     numChecked: {
-      type: String,
+      type: [String, Number],
+      default: ''
+    },
+    totalSheetCount: {
+      type: [String, Number],
       default: ''
     }
   },
@@ -127,6 +139,9 @@ export default {
       flex-direction: row;
       align-items: center;
       justify-content: space-between;
+      &.countnotfirst {
+        margin-top: 0;
+      }
       .count-left {
         font-size: 28rpx;
         color: #666666;

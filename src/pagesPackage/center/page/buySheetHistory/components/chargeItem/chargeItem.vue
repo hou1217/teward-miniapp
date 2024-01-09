@@ -11,7 +11,10 @@
           <image class="plateIcon" :src="item.platformLogo" mode="scaleToFill" />
           <view class="name">{{ item.nameShow }}</view>
         </view>
-        <view class="time">{{ item.orderDate }}</view>
+        <view class="time">
+          {{ item.orderDate }}
+          <span v-if="item.rechargeScene === 'batch'"><span class="time-mul-line">|</span>批量</span>
+        </view>
       </view>
       <view class="topView-right">
         <view v-if="item.payType !== 13" class="money">{{ item.totalFee }}<span>元</span></view>

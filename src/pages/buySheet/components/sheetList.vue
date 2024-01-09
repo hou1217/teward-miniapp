@@ -6,7 +6,7 @@
 <template>
   <view v-if="Number(sheetList.length)" class="result-list">
     <block v-for="(item, index) in sheetList" :key="index">
-      <sheet-item ref="sheetItem" :item="item" @checkSheetOther="checkSheetOther"></sheet-item>
+      <sheet-item ref="sheetItem" :item="item" @checkSheetOther="checkSheetOther($event, index)"></sheet-item>
     </block>
     <view v-if="dataType === 'query' && notMore" class="not-more">
       <view>没找到你的面单？</view>
@@ -46,6 +46,10 @@ export default {
       type: String,
       default: ''
     },
+    tabIndex: {
+      type: Number,
+      default: -1
+    },
     notMore: {
       type: Boolean,
       default: false
@@ -57,8 +61,8 @@ export default {
   onLoad() {},
   onShow() {},
   methods: {
-    checkSheetOther(item) {
-      this.$emit('checkSheetOther', item)
+    checkSheetOther(item, index) {
+      this.$emit('checkSheetOther', item, index)
     }
   }
 }
