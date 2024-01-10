@@ -182,7 +182,7 @@
     ></zto-elect-bind>
     <!-- 活动弹窗 -->
     <van-popup
-      :show="activityVisible"
+      :show="activityVisible && mfaGray"
       borderStyle="top: 55%;"
       custom-class="popup"
       position="center"
@@ -373,7 +373,8 @@ export default {
       commonTool: false, // 常用工具
       isSendCodeClick: false,
       guideObj: {},
-      isFirstYearActivity: true
+      isFirstYearActivity: true,
+      mfaGray: false
     }
   },
   computed: {
@@ -430,6 +431,12 @@ export default {
       app.globalData.store.getters.set_skin_data &&
       app.globalData.store.getters.set_skin_data.titleBarInfo
     this.titleBarInfo = titleBarInfo && titleBarInfo.totalBarHeight >= 44 ? titleBarInfo : getClientTitleBarInfo()
+    this.mfaGray =
+      app.globalData &&
+      app.globalData.store &&
+      app.globalData.store.getters &&
+      app.globalData.store.getters.grayMap &&
+      app.globalData.store.getters.grayMap.mfaGray
     this.wxUser = uni.getStorageSync('shareUserInfo')
     this.onShowClone3389()
     this.getProperties()
