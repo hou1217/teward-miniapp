@@ -288,13 +288,13 @@ import {
   queryListAdInfo,
   reportAdEvent,
   getPropertiesFromApollo,
-  judgeActivityValidityApi,
   getSendingCodeByUser,
   getWxKfLinkApi,
   guideListMiniApi,
   guideSaveMiniApi,
   queryNoticeUnreadApi
 } from '@/utils/service'
+import { getActivityBaseApi } from '@/api/sheetRecharge'
 import { BleUtil } from '@/service/blePrinter'
 import { tryGoToNewBill } from '@/utils/newBill'
 
@@ -584,12 +584,13 @@ export default {
     judgeActivityValidity() {
       if (getApp().globalData.store.getters.mobile) {
         this.isFirstYearActivity = false
-        judgeActivityValidityApi({
-          channel: this.shareFrom || 'WX'
+        getActivityBaseApi({
+          activityId: 3
         })
           .then(res => {
             if (res.status) {
-              if (res.result.status === 1) {
+              res.result.isActivating = false
+              if (res.result && res.result.isActivating) {
                 app.globalData.zcatTrack('弹窗-商家节活动-弹窗次数')
                 this.mfaGray =
                   app.globalData &&
