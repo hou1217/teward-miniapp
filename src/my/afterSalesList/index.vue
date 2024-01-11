@@ -83,6 +83,12 @@
       @down="downCallback"
       @emptyclick="emptyclick"
     >
+      <zto-year-activity-banner
+        :pro="pageName"
+        :isVisible="isActivityWitch"
+        @closed="closedBanner"
+        @goLottery="goLottery"
+      ></zto-year-activity-banner>
       <view v-if="Number(listData.length)" class="tab_list">
         <view class="total">共{{ total }}条</view>
         <view class="items_card">
@@ -132,11 +138,10 @@ import { showTip, isNumber } from '@/utils/util'
 import tabList from './components/tabList/tabList.vue'
 import footerAfterSalesAdd from './components/footerAfterSalesAdd/index.vue'
 import { commonMixin } from '@/utils/mixins/commonMixin'
+import { yearActivitySwitch } from '@/utils/mixins/yearActivitySwitch'
 import { afterSalesCommon } from '@/my/mixins/afterSalesCommon'
 import PrivacyPop from '@/components/privacyPop/privacyPopup.vue'
 
-// 配置信息
-const app = getApp()
 export default {
   components: {
     PrivacyPop,
@@ -146,7 +151,7 @@ export default {
     chargeItem,
     ztoWxAuth
   },
-  mixins: [commonMixin, afterSalesCommon],
+  mixins: [commonMixin, afterSalesCommon, yearActivitySwitch],
   props: {},
   data() {
     return {
@@ -203,7 +208,8 @@ export default {
       currentItem: null,
       isLoading: false,
       total: 0,
-      isFistLoading: true
+      isFistLoading: true,
+      isActivityWitch: false
     }
   },
   watch: {},
@@ -219,6 +225,7 @@ export default {
     const res = await this.$handleUserLogin()
     this.isLogin = !!res
     if (this.isLogin && this.isFistLoading) {
+      await this.getActivityBase()
       uni.showLoading({
         title: '加载中...',
         mask: true
@@ -678,6 +685,17 @@ export default {
     addAfterSales() {
       uni.navigateTo({
         url: this.$urls.CREATE_AFTER_SALE
+      })
+    },
+    closedBanner() {
+      this.$nextTick(() => {
+        this.isActivityWitch = !this.isActivityWitch
+      })
+    },
+    goLottery() {
+      if (!this.isLogin) return
+      uni.navigateTo({
+        url: `${this.$urls.YEARACTIVITY}?source=2`
       })
     }
   }

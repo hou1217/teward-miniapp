@@ -1,0 +1,109 @@
+<!--
+ * @Descripttion: 
+ * @Author: huahongbo
+ * @Date: 2023-12-29 15:13:16
+-->
+<template>
+  <view>
+    <web-view v-if="isShow" :src="scene" @message="postMessage"></web-view>
+  </view>
+</template>
+
+<script>
+import { yearShareUrl, getToken } from '@/utils/service'
+import { h5Count } from '@/utils/util'
+
+const app = getApp()
+export default {
+  components: {},
+  data() {
+    return {
+      pageName: 'yearActivity',
+      loadUrl: yearShareUrl,
+      isShow: false,
+      scene: '',
+      shareMessageData: null,
+      isFirstLoad: true,
+      options: null,
+      timeoutId: null
+    }
+  },
+  onShareAppMessage() {
+    app.globalData.zcatTrack('弹窗-商家节活动-分享次数')
+    return {
+      title: '中通快递管家第二届商家节活动，豪礼相赠',
+      path: `${this.$urls.YEARACTIVITY}?scene=${encodeURIComponent(this.loadUrl)}`,
+      imageUrl: 'https://fscdn.zto.com/pubucket/dfs1407360564386406401/named/d546b4ebbdab4eefbe9329821cc3a4e7.png'
+    }
+  },
+  async onLoad(options) {
+    uni.showLoading()
+    // #ifdef MP-ALIPAY
+    uni.hideShareMenu()
+    // #endif
+    this.options = options
+
+    // 查询登陆情况
+    const loginRes = await this.$handleUserLogin(true)
+    this.isShow = !!loginRes
+    if (loginRes) {
+      this.applyUrl(this.options)
+    } else {
+      uni.hideLoading()
+    }
+    if (options && options.scene) {
+      app.globalData.zcatTrack('弹窗-商家节活动-分享打开')
+      if (loginRes) {
+        app.globalData.zcatTrack('弹窗-商家节活动-已登陆分享打开')
+      } else {
+        app.globalData.zcatTrack('弹窗-商家节活动-未登录分享打开')
+      }
+    }
+  },
+  async onShow() {
+    if (!this.isFirstLoad) {
+      // 查询登陆情况
+      const loginRes = await this.$handleUserLogin(true)
+      this.isShow = !!loginRes
+      if (loginRes) {
+        this.applyUrl(this.options)
+      }
+    }
+    this.isFirstLoad = false
+    clearTimeout(this.timeoutId)
+    this.timeoutId = setTimeout(() => {
+      uni.hideLoading()
+    }, 1000)
+  },
+  beforeDestroy() {
+    clearTimeout(this.timeoutId)
+  },
+  methods: {
+    applyUrl(options) {
+      const that = this
+      let url
+      if (options && options.scene) {
+        const urlSrc = decodeURIComponent(options.scene)
+        url =
+          urlSrc.indexOf('?') !== -1
+            ? urlSrc.indexOf('source') !== -1
+              ? `${urlSrc}token=${getToken()}&${h5Count()}`
+              : `${urlSrc}token=${getToken()}&source=2&${h5Count()}`
+            : `${urlSrc}?token=${getToken()}&source=2&${h5Count()}`
+      } else {
+        url = `${this.loadUrl}?token=${getToken()}&source=2&${h5Count()}`
+      }
+      that.scene = url
+      that.isShow = true
+    },
+    // 获取分享内容
+    postMessage(e) {
+      console.log('----获取分享内容:', e)
+      this.shareMessageData = e.detail.data[0]
+    }
+  }
+}
+</script>
+<style lang="scss" scoped>
+@import './style.scss';
+</style>

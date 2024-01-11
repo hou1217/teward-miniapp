@@ -372,11 +372,19 @@ export const menuList = [
     name: '我的/面单充值/购买面单'
   },
   {
+    url: 'pages/buySheet/createOrder/createOrder',
+    name: '我的/面单充值/购买面单/下单页'
+  },
+  {
     url: 'pagesPackage/center/page/connectedHelp/connectedHelp',
     name: '我的/打印机管理/连接帮助'
   },
   {
     url: 'pagesActivity/activity/prizeDraw/index',
+    name: '商家节活动页面'
+  },
+  {
+    url: 'pagesActivity/yearActivity/index',
     name: '商家节活动页面'
   },
   {
@@ -410,6 +418,10 @@ export const menuList = [
   {
     url: 'pagesPackage/cutPic/index',
     name: '图片裁剪'
+  },
+  {
+    url: 'my/createAfterSale/createAfterSale',
+    name: '发起售后'
   },
   {
     url: 'my/afterSalesDetail/index',

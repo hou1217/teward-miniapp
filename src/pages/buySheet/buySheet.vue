@@ -7,6 +7,7 @@
       @focusInput="focusInput"
       @input="changeModel"
     ></search-tabs>
+
     <mescroll-uni
       ref="mescrollRef"
       :page="pageName"
@@ -21,6 +22,12 @@
       @down="downCallback"
       @emptyclick="emptyclick"
     >
+      <zto-year-activity-banner
+        :pro="pageName"
+        :isVisible="isActivityWitch"
+        @closed="closedBanner"
+        @goLottery="goLottery"
+      ></zto-year-activity-banner>
       <sheet-list
         ref="sheetList"
         :dataType="dataType"
@@ -115,6 +122,7 @@ import confirmSelectElect from './components/confirmSelectElect'
 import priceHint from '@/utils/mixins/priceHint.js'
 import { filterSpace } from '@/utils/regExps'
 import { getPayPrice } from '@/utils/service'
+import { yearActivitySwitch } from '@/utils/mixins/yearActivitySwitch'
 import { queryRechargeElectronicAccountListApi } from '@/api/sheetRecharge/index'
 
 const app = getApp()
@@ -130,7 +138,7 @@ export default {
     footerCountSteps,
     confirmSelectElect
   },
-  mixins: [priceHint],
+  mixins: [priceHint, yearActivitySwitch],
   data() {
     return {
       pageName: 'buySheet',
@@ -180,6 +188,7 @@ export default {
         bgColor: '#fff'
       },
       isBottom: 0,
+      isActivityWitch: true,
       selectMulList: [],
       buttonList: [
         {
@@ -220,6 +229,7 @@ export default {
   async onShow() {
     const loginRes = await this.$handleUserLogin(false)
     if (loginRes && this.isFirstLoad) {
+      await this.getActivityBase()
       uni.showLoading()
       this.objModel = {
         ...this.objModel,
@@ -602,6 +612,17 @@ export default {
     toBuySheetHistory() {
       uni.navigateTo({
         url: this.$urls.CHARGERECORDS
+      })
+    },
+    closedBanner() {
+      this.$nextTick(() => {
+        this.isActivityWitch = !this.isActivityWitch
+      })
+    },
+    goLottery() {
+      if (!this.loginStauts) return
+      uni.navigateTo({
+        url: `${this.$urls.YEARACTIVITY}?source=2`
       })
     },
     removeDuplicate(arr) {
