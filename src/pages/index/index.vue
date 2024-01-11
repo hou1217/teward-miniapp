@@ -589,7 +589,6 @@ export default {
         })
           .then(res => {
             if (res.status) {
-              res.result.isActivating = false
               if (res.result && res.result.isActivating) {
                 app.globalData.zcatTrack('弹窗-商家节活动-弹窗次数')
                 this.mfaGray =
