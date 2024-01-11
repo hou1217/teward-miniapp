@@ -431,12 +431,6 @@ export default {
       app.globalData.store.getters.set_skin_data &&
       app.globalData.store.getters.set_skin_data.titleBarInfo
     this.titleBarInfo = titleBarInfo && titleBarInfo.totalBarHeight >= 44 ? titleBarInfo : getClientTitleBarInfo()
-    this.mfaGray =
-      app.globalData &&
-      app.globalData.store &&
-      app.globalData.store.getters &&
-      app.globalData.store.getters.grayMap &&
-      app.globalData.store.getters.grayMap.mfaGray
     this.wxUser = uni.getStorageSync('shareUserInfo')
     this.onShowClone3389()
     this.getProperties()
@@ -597,6 +591,12 @@ export default {
             if (res.status) {
               if (res.result.status === 1) {
                 app.globalData.zcatTrack('弹窗-商家节活动-弹窗次数')
+                this.mfaGray =
+                  app.globalData &&
+                  app.globalData.store &&
+                  app.globalData.store.getters &&
+                  app.globalData.store.getters.grayMap &&
+                  app.globalData.store.getters.grayMap.mfaGray
                 this.activityVisible = true
               } else {
                 this.activityVisible = false
