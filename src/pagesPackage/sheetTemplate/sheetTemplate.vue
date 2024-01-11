@@ -222,11 +222,9 @@ export default {
     },
     choiceTab(item, index) {
       app.globalData.store.dispatch('setState', {
-        printTemplate: {
-          sheetMode: this.templateArray[index].sheetMode,
-          sheetModeChinese: this.templateArray[index].sheetModeChinese
-        }
+        printTemplate: item
       })
+      uni.setStorageSync('selectedTemplate', item)
       if (this.from === 'print') {
         const lastPage = getCurrentPages()[getCurrentPages().length - 2]
         lastPage.setData({
