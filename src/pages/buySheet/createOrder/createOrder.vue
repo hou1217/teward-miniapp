@@ -1390,6 +1390,17 @@ export default {
     },
     goLottery() {
       if (!this.loginStauts) return
+      const lastPage = getCurrentPages()[getCurrentPages().length - 2]
+      if (
+        lastPage &&
+        (lastPage.route === 'pagesActivity/yearActivity/index' ||
+          (lastPage.$page && lastPage.$page.fullPath === '/pagesActivity/yearActivity/index'))
+      ) {
+        uni.navigateBack({
+          delta: 1
+        })
+        return
+      }
       uni.navigateTo({
         url: `${this.$urls.YEARACTIVITY}?source=2`
       })
