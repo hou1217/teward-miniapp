@@ -38,15 +38,12 @@
       <!-- 面单报价 -->
       <view class="sheet-type">
         <view class="type-title">面单单价</view>
-        <view
-          v-if="!isSettlementMode"
-          class="type-value"
-          :class="{ gray: sheetType === 'account' ? !payPriceSite.unitPrice : !payPriceMobile.unitPrice }"
-          >{{ (sheetType === 'account' ? payPriceSite.unitPrice : payPriceMobile.unitPrice) || '暂无单价'
-          }}{{ (sheetType === 'account' ? payPriceSite.unitPrice : payPriceMobile.unitPrice) ? '元' : '' }}
-          {{ (sheetType === 'account' ? payPriceSite.unitPrice : payPriceMobile.unitPrice) ? '(现结)' : '' }}</view
+        <view v-if="!isSettlementMode" class="type-value" :class="{ gray: !payPriceSite.unitPrice }"
+          >¥{{ payPriceSite.unitPrice ? payPriceSite.unitPrice : '-' }} (现结)</view
         >
-        <view v-if="isSettlementMode" class="type-value">线下结算</view>
+        <view v-if="isSettlementMode" class="type-value">
+          ¥{{ payPriceSite.unitPrice || payPriceSite.unitPrice === 0 ? payPriceSite.unitPrice : '-' }} (线下结算)
+        </view>
       </view>
       <view
         class="sheet-type last linefeed"
@@ -132,7 +129,10 @@
         <!-- @tap="checkPrice" -->
         <view class="sheet-amount">
           应付金额：
-          <view class="amount-text">{{ !isSettlementMode ? sheetAmount.totalFee : '' || '-' }}</view>
+          <view v-if="!isSettlementMode" class="amount-text">{{ sheetAmount.totalFee || '-' }}元</view>
+          <view v-else class="amount-text"
+            >{{ sheetAmount.totalFee || sheetAmount.totalFee === 0 ? sheetAmount.totalFee : '-' }}元 (线下结算)</view
+          >
           <!-- <view v-if="!isSettlementMode" class="amount-icon" :class="{ open: pricePopupSwitch }"></view> -->
         </view>
         <view v-if="sheetAmount && sheetAmount.serviceFee" class="sheet-service">
