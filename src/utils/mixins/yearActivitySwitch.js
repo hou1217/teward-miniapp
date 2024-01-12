@@ -5,10 +5,12 @@
  */
 import { getActivityBaseApi } from '@/api/sheetRecharge'
 
+const app = getApp()
 export const yearActivitySwitch = {
   data() {
     return {
-      isActivityWitch: false
+      isActivityWitch: false,
+      mfaGray: false
     }
   },
   computed: {},
@@ -21,12 +23,20 @@ export const yearActivitySwitch = {
             if (res.status && res.result) {
               const result = res.result ? res.result : {}
               this.isActivityWitch = !!result.isActivating
+
+              this.mfaGray =
+                app.globalData &&
+                app.globalData.store &&
+                app.globalData.store.getters.grayMap &&
+                app.globalData.store.getters.grayMap.mfaGray
               resolve(true)
               return
             }
+            this.isActivityWitch = false
             resolve(false)
           })
           .catch(err => {
+            this.isActivityWitch = false
             resolve(false)
           })
       })

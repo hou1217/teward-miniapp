@@ -4,7 +4,15 @@
  * @Date: 2023-12-29 15:13:15
 -->
 <template>
-  <view v-if="isVisible && mfaGray" class="banner" :class="isHasBottom ? 'banner-padding-bottom' : ''">
+  <view
+    v-if="isVisible && mfaGray"
+    class="banner"
+    :class="{
+      'banner-padding-bottom': isHasBottom,
+      topH: source === 'afterSalesList',
+      topTwoH: source === 'createAfterSale' || source === 'createOrder'
+    }"
+  >
     <image
       v-if="source !== 'createOrder'"
       class="leftIcon"
@@ -66,12 +74,14 @@ export default {
     isVisible: {
       type: Boolean,
       default: false
+    },
+    mfaGray: {
+      type: Boolean,
+      default: false
     }
   },
   data() {
-    return {
-      mfaGray: false
-    }
+    return {}
   },
   computed: {
     isHasBottom() {
@@ -100,13 +110,7 @@ export default {
     const tips = `year-activity-banner-${this.source}`
     app.globalData.zcatTrack(tips)
   },
-  mounted() {
-    this.mfaGray =
-      app.globalData &&
-      app.globalData.store &&
-      app.globalData.store.getters.grayMap &&
-      app.globalData.store.getters.grayMap.mfaGray
-  },
+  mounted() {},
   methods: {
     closed() {
       this.$emit('closed')
@@ -121,16 +125,26 @@ export default {
 </script>
 <style lang="scss" scoped>
 .banner {
-  position: relative;
+  position: fixed;
   width: 702rpx;
   height: 178rpx;
   box-sizing: border-box;
   display: flex;
   align-items: center;
-  margin: 0 auto;
+  // margin: 0 auto;
+  top: 220rpx;
+  left: 50%;
+  transform: translateX(-50%);
   background: linear-gradient(0deg, #ffa86e 0%, #ff3c3d 100%);
   border-radius: 16rpx;
   overflow: hidden;
+  z-index: 2;
+  &.topH {
+    top: 180rpx;
+  }
+  &.topTwoH {
+    top: 0;
+  }
   &.banner-padding-bottom {
     margin-bottom: 20rpx;
   }

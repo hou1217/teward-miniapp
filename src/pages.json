@@ -876,7 +876,12 @@
             "navigationBarTitleText": "",
             "enablePullDownRefresh": false,
             "navigationBarBackgroundColor": "#fff",
-            "navigationBarTextStyle": "black"
+            "navigationBarTextStyle": "black",
+            "disableScroll": true,
+            "allowsBounceVertical": "NO",
+            "app-plus": {
+              "bounce": "none"
+            }
           }
         },
         {

@@ -1,8 +1,9 @@
 <template>
-  <view class="createwrap">
+  <view class="createwrap" :class="isActivityWitch && mfaGray ? 'createwrappad' : ''">
     <zto-year-activity-banner
       :pro="pageName"
       :isVisible="isActivityWitch"
+      :mfaGray="mfaGray"
       @closed="closedBanner"
       @goLottery="goLottery"
     ></zto-year-activity-banner>
@@ -119,7 +120,6 @@ export default {
         linkManPhone: app.globalData.store.getters.mobile,
         billCode: undefined
       },
-      isActivityWitch: true,
       isFirstLoad: true,
       isLogin: false
     }
@@ -508,6 +508,9 @@ export default {
   padding: 20rpx;
   padding-bottom: 200rpx;
   box-sizing: border-box;
+  &.createwrappad {
+    padding-top: 200rpx;
+  }
   .typewraps {
     width: 100%;
     border-radius: 24rpx;
