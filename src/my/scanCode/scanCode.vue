@@ -18,6 +18,7 @@ import { mapMutations } from 'vuex'
 import { getPlatform } from '@/utils/compatible'
 import { getElectronicAccountDetailApi } from '@/api/scanCodeApi/scanCodeApi'
 import { qrcodeMixin } from '../mixins/qrcodeMixin'
+import { showTip } from '@/utils/util'
 
 const app = getApp()
 export default {
@@ -34,7 +35,8 @@ export default {
       mobile: '',
       customerName: '',
       rechargeScene: 'qrCode', // qrCode 二维码充值，sms 短信充值
-      loginStauts: true // 是否登录
+      loginStauts: true, // 是否登录
+      marketingSite: false // 市场部扫码进来的如果true只允许支付宝扫码去充值页，其他留在当前页
     }
   },
   onLoad(query) {
@@ -72,9 +74,11 @@ export default {
     const siteCode = this.getQueryString('siteCode', q)
     const siteName = this.getQueryString('siteName', q)
     const sheetCode = this.getQueryString('sheetCode', q)
+    const marketingSite = this.getQueryString('marketingSite', q)
     this.siteCode = siteCode
     this.siteName = siteName
     this.sheetCode = sheetCode
+    this.marketingSite = marketingSite
     const objSite = {
       siteCode,
       siteName
@@ -94,6 +98,10 @@ export default {
       if (loginRes) {
         if (this.sheetCode) {
           // 有面单账号需要校验面单账号，没有直接跳转过去充值
+          if (this.platfrom === 'weixin' && this.marketingSite) {
+            showTip('不支持该途径充值', '', 2000)
+            return
+          }
           try {
             await this.checkSheetCode()
             await this.getPrice()
