@@ -1,8 +1,9 @@
 <template>
-  <view class="sheet">
+  <view class="sheet" :class="isActivityWitch && mfaGray ? 'createwrappad' : ''">
     <zto-year-activity-banner
       :pro="pageName"
       :isVisible="isActivityWitch"
+      :mfaGray="mfaGray"
       @closed="closedBanner"
       @goLottery="goLottery"
     ></zto-year-activity-banner>
@@ -234,7 +235,6 @@ export default {
   data() {
     return {
       pageName: 'createOrder',
-      isActivityWitch: true,
       contractSubject: '',
       platfrom: getPlatform(),
       PAY_TYPE,

@@ -7,13 +7,19 @@
       @focusInput="focusInput"
       @input="changeModel"
     ></search-tabs>
-
+    <zto-year-activity-banner
+      :pro="pageName"
+      :isVisible="isActivityWitch"
+      :mfaGray="mfaGray"
+      @closed="closedBanner"
+      @goLottery="goLottery"
+    ></zto-year-activity-banner>
     <mescroll-uni
       ref="mescrollRef"
       :page="pageName"
       :up="upOptions"
       :down="downOptions"
-      :top="220"
+      :top="topH"
       :safearea="false"
       :showEmpty="false"
       :bottom="isBottom"
@@ -22,12 +28,6 @@
       @down="downCallback"
       @emptyclick="emptyclick"
     >
-      <zto-year-activity-banner
-        :pro="pageName"
-        :isVisible="isActivityWitch"
-        @closed="closedBanner"
-        @goLottery="goLottery"
-      ></zto-year-activity-banner>
       <sheet-list
         ref="sheetList"
         :dataType="dataType"
@@ -188,7 +188,6 @@ export default {
         bgColor: '#fff'
       },
       isBottom: 0,
-      isActivityWitch: true,
       selectMulList: [],
       buttonList: [
         {
@@ -205,7 +204,8 @@ export default {
       mulPayPrice: [],
       mulSheetArr: [],
       titleTips: '与已选面单结算方式不同',
-      contentTips: '批量充值仅支持结算方式相同的面单进行充值，该面单与已选面单结算方式不同，无法同批次充值'
+      contentTips: '批量充值仅支持结算方式相同的面单进行充值，该面单与已选面单结算方式不同，无法同批次充值',
+      topH: 220
     }
   },
   computed: {
@@ -230,6 +230,11 @@ export default {
     const loginRes = await this.$handleUserLogin(false)
     if (loginRes && this.isFirstLoad) {
       await this.getActivityBase()
+      if (this.mfaGray && this.isActivityWitch) {
+        this.topH = 398
+      } else {
+        this.topH = 220
+      }
       uni.showLoading()
       this.objModel = {
         ...this.objModel,
@@ -616,6 +621,7 @@ export default {
     },
     closedBanner() {
       this.$nextTick(() => {
+        this.topH = 220
         this.isActivityWitch = !this.isActivityWitch
       })
     },

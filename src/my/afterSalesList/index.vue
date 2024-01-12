@@ -69,12 +69,19 @@
         @typesSure="typesSure"
       ></tab-list>
     </view>
+    <zto-year-activity-banner
+      :pro="pageName"
+      :isVisible="isActivityWitch"
+      :mfaGray="mfaGray"
+      @closed="closedBanner"
+      @goLottery="goLottery"
+    ></zto-year-activity-banner>
     <mescroll-uni
       ref="mescrollRef"
       :page="pageName"
       :up="upOptions"
       :down="downOptions"
-      :top="180"
+      :top="topH"
       :safearea="true"
       :showEmpty="false"
       :bottom="isBottom"
@@ -83,12 +90,6 @@
       @down="downCallback"
       @emptyclick="emptyclick"
     >
-      <zto-year-activity-banner
-        :pro="pageName"
-        :isVisible="isActivityWitch"
-        @closed="closedBanner"
-        @goLottery="goLottery"
-      ></zto-year-activity-banner>
       <view v-if="Number(listData.length)" class="tab_list">
         <view class="total">共{{ total }}条</view>
         <view class="items_card">
@@ -209,7 +210,7 @@ export default {
       isLoading: false,
       total: 0,
       isFistLoading: true,
-      isActivityWitch: false
+      topH: 180
     }
   },
   watch: {},
@@ -226,6 +227,11 @@ export default {
     this.isLogin = !!res
     if (this.isLogin && this.isFistLoading) {
       await this.getActivityBase()
+      if (this.mfaGray && this.isActivityWitch) {
+        this.topH = 360
+      } else {
+        this.topH = 180
+      }
       uni.showLoading({
         title: '加载中...',
         mask: true
@@ -689,6 +695,7 @@ export default {
     },
     closedBanner() {
       this.$nextTick(() => {
+        this.topH = 180
         this.isActivityWitch = !this.isActivityWitch
       })
     },
