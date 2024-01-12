@@ -90,7 +90,7 @@
       <view class="title sdTop">订单信息</view>
       <view class="item itemTop">
         <view class="item-name">订单编号:</view>
-        <view class="item-txt" @tap.stop="copyCode(obj.orderNo)">
+        <view class="item-txt" @tap.stop="copyCode(obj.subOrderNo)">
           <view class="item-txt-code">{{ obj.subOrderNo ? obj.subOrderNo : obj.orderNo ? obj.orderNo : '-' }}</view>
           <image
             v-if="obj.orderNo"
