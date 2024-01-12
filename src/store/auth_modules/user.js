@@ -45,7 +45,7 @@ const state = {
   userName: null,
   userId: null,
   bindShopSwitch: true,
-  printTemplate: null,
+  printTemplate: uni.getStorageSync('selectedTemplate') || null,
   keepAlived: uni.getStorageSync('keepAlived') ? uni.getStorageSync('keepAlived').keepAlived : true,
   set_skin_data: getLocalSkinData(),
   authCode: null
