@@ -92,8 +92,10 @@
         <view class="num-tips">{{ item.errorTips }}</view>
       </view>
       <view class="item-price">
-        <view v-if="item.settlementMode === PAY_TYPE.SPOT" class="unit">¥{{ item.unitPrice }}/单</view>
-        <view v-else class="unit">¥{{ item.unitPrice || item.unitPrice === 0 ? item.unitPrice : '-' }}/单</view>
+        <view v-if="item.settlementMode === PAY_TYPE.SPOT" class="unit"
+          >{{ item.unitPrice ? item.unitPrice : '-' }}元/单</view
+        >
+        <view v-else class="unit">{{ item.unitPrice || item.unitPrice === 0 ? item.unitPrice : '-' }}元/单</view>
         <view class="total">合计</view>
         <view v-if="item.settlementMode === PAY_TYPE.SPOT" class="money"
           >¥{{ item.totalFee ? item.totalFee : '-' }}</view
@@ -441,12 +443,12 @@ export default {
             ...item,
             unitPriceNew: electronicRechargeFee[index].unitPrice,
             unitPrice: electronicRechargeFee[index].unitPrice,
-            quantity: electronicRechargeFee[index].quantity || '',
-            payFee: electronicRechargeFee[index].payFee || '',
-            originalServiceFee: electronicRechargeFee[index].originalServiceFee || '',
-            serviceFee: electronicRechargeFee[index].serviceFee || '',
-            totalFee: electronicRechargeFee[index].totalFee || '',
-            transFeePayerType: electronicRechargeFee[index].transFeePayerType || ''
+            quantity: electronicRechargeFee[index].quantity,
+            payFee: electronicRechargeFee[index].payFee,
+            originalServiceFee: electronicRechargeFee[index].originalServiceFee,
+            serviceFee: electronicRechargeFee[index].serviceFee,
+            totalFee: electronicRechargeFee[index].totalFee,
+            transFeePayerType: electronicRechargeFee[index].transFeePayerType
           })
         })
       } else {
