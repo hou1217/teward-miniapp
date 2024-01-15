@@ -6,10 +6,10 @@ const { zcat } = require('./zcat.uni.min.js')
 
 const CONTENT_TYPE = 'application/x-www-form-urlencoded; charset=UTF-8'
 
-export const ENV = 'test'
-export const version = 'V3.295.0'
+export const ENV = 'pro'
+export const version = 'V3.285.0'
 
-const TAG = uni.getStorageSync('TAGValue') || 'kdgjv32950fat'
+const TAG = uni.getStorageSync('TAGValue') || 'base'
 
 export const pageUrl = {
   dev: 'https://base-exsteward-dme.test.ztosys.com',
@@ -21,6 +21,7 @@ export const baseUrl = {
   dev: 'https://kdgjxcx.gw-dev.ztosys.com',
   // test: 'https://kdgj2.test.ztosys.com',
   test: 'https://kdgjxcx.gw-test.ztosys.com',
+  base: 'https://kdgjxcx.gw-test.ztosys.com',
   test2: 'https://kdgjxcx.gw-test.ztosys.com',
   test3: 'https://kdgjfat.zt-express.com',
   pro: 'https://yddapp.zto.com',
@@ -30,6 +31,7 @@ export const baseUrl = {
 const userCenterCaptchaImageUrl = {
   dev: 'https://mapi-test.zt-express.com',
   test: 'https://mapi-test.zt-express.com',
+  base: 'https://mapi-test.zt-express.com',
   test2: 'https://mapi-test.zt-express.com',
   pro: 'https://mapi.zto.com',
   mock: 'http://yapi.dev.ztosys.com/mock/2334',
@@ -38,6 +40,7 @@ const userCenterCaptchaImageUrl = {
 const userCenterUrl = {
   dev: 'https://collapsar-test.zt-express.com',
   test: 'https://collapsar-test.zt-express.com',
+  base: 'https://collapsar-test.zt-express.com',
   test2: 'https://collapsar-test.zt-express.com',
   test3: 'https://collapsar-test.zt-express.com',
   pro: 'https://hdgateway.zto.com',
@@ -47,6 +50,7 @@ const userCenterUrl = {
 const buriedPointUrl = {
   dev: 'http://10.9.44.74:8080',
   test: 'http://10.9.44.74:8080',
+  base: 'http://10.9.44.74:8080',
   test2: 'http://10.9.44.74:8080',
   test3: 'http://10.9.44.74:8080',
   pro: 'https://bpgateway.zto.com',
@@ -58,6 +62,7 @@ export const wayBillUrl = {
   dev: 'https://eprint.zto.com/billTrack/index.html',
   pro: 'https://eprint.zto.com/billTrack/index.html',
   test: 'https://eprint.zto.com/billTrack/index.html',
+  base: 'https://eprint.zto.com/billTrack/index.html',
   test2: 'https://eprint.zto.com/billTrack/index.html',
   test3: 'https://eprint.zto.com/billTrack/index.html',
   mock: 'http://yapi.dev.ztosys.com/mock/2334',
@@ -67,6 +72,7 @@ export const uploadUrl = {
   dev: 'https://keeper.zto.com',
   pro: 'https://keeper.zto.com',
   // test: 'https://kdgj-fat1.zto.com',
+  base: 'https://ksgj.test.ztosys.com',
   test: 'https://ksgj.test.ztosys.com',
   test2: 'https://kdgj2.test.ztosys.com',
   test3: 'https://kdgj-fat2.zto.com',
@@ -76,6 +82,7 @@ export const uploadUrl = {
 
 export const adBaseUrl = {
   pro: 'https://ad-putting.gw.zt-express.com',
+  base: 'https://ad-putting.gw-test.ztosys.com',
   test: 'https://ad-putting.gw-test.ztosys.com',
   test2: 'https://ad-putting.gw-test.ztosys.com',
   test3: 'https://ad-putting.gw-test.ztosys.com',
@@ -86,6 +93,7 @@ export const adBaseUrl = {
 
 export const newBillOrigin = {
   pro: 'https://steward-new-bill.zto.com',
+  base: 'https://steward-new-bill.test.ztosys.com',
   test: 'https://steward-new-bill.test.ztosys.com',
   test2: 'https://steward-new-bill.test.ztosys.com',
   test3: 'https://steward-new-bill.test.ztosys.com',
@@ -97,6 +105,7 @@ export const newBillOrigin = {
 export const pddUrlDecrypt = {
   pro: 'https://kdgjpdd.zt-express.com',
   // test: 'https://ksgj.test.ztosys.com',
+  base: 'https://kdgjpdd.zt-express.com',
   test: 'https://kdgjpdd.zt-express.com',
   test2: 'https://kdgjpdd.zt-express.com',
   test3: 'https://kdgjpdd.zt-express.com',
@@ -106,12 +115,24 @@ export const pddUrlDecrypt = {
 }[ENV]
 export const alipaySecretUrl = {
   pro: 'https://honest.zt-express.com/zfbUser',
+  base: 'https://contract-approval-h5.test.ztosys.com/zfbUser',
   test: 'https://contract-approval-h5.test.ztosys.com/zfbUser',
   test2: 'https://contract-approval-h5.test.ztosys.com/zfbUser',
   test3: 'https://contract-approval-h5.test.ztosys.com/zfbUser',
   dev: 'https://contract-approval-h5.test.ztosys.com/zfbUser',
   mock: 'https://contract-approval-h5.test.ztosys.com/zfbUser',
   pre: 'https://contract-approval-h5.test.ztosys.com/zfbUser'
+}[ENV]
+
+export const yearShareUrl = {
+  pro: 'https://yundadan-im-extend.zto.com/business-festival/index',
+  base: `https://${TAG}-exsteward-im-extend-dme.test.ztosys.com/business-festival/index`,
+  test: `https://${TAG}-exsteward-im-extend-dme.test.ztosys.com/business-festival/index`,
+  test2: `https://${TAG}-exsteward-im-extend-dme.test.ztosys.com/business-festival/index`,
+  test3: `https://${TAG}-exsteward-im-extend-dme.test.ztosys.com/business-festival/index`,
+  dev: `https://${TAG}-exsteward-im-extend-dme.test.ztosys.com/business-festival/index`,
+  mock: `https://${TAG}-exsteward-im-extend-dme.test.ztosys.com/business-festival/index`,
+  pre: 'https://yundadan-im-extend.zto.com/business-festival/index'
 }[ENV]
 
 // 年度账单H5域名
