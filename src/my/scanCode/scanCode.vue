@@ -98,7 +98,7 @@ export default {
       if (loginRes) {
         if (this.sheetCode) {
           // 有面单账号需要校验面单账号，没有直接跳转过去充值
-          if (this.platfrom === 'weixin' && this.marketingSite) {
+          if (this.platfrom === 'weixin' && (this.marketingSite === true || this.marketingSite === 'true')) {
             showTip('请使用支付宝、中通快递APP扫码充值', '', 2000)
             return
           }
