@@ -65,7 +65,7 @@ export default {
       // 查询登陆情况
       const loginRes = await this.$handleUserLogin(true)
       this.isShow = !!loginRes
-      if (loginRes) {
+      if (loginRes && !this.scene) {
         this.applyUrl(this.options)
       }
     }
