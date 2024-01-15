@@ -99,7 +99,7 @@ export default {
         if (this.sheetCode) {
           // 有面单账号需要校验面单账号，没有直接跳转过去充值
           if (this.platfrom === 'weixin' && this.marketingSite) {
-            showTip('不支持该途径充值', '', 2000)
+            showTip('请使用支付宝、中通快递APP扫码充值', '', 2000)
             return
           }
           try {
