@@ -374,7 +374,8 @@ export default {
       isSendCodeClick: false,
       guideObj: {},
       isFirstYearActivity: true,
-      mfaGray: false
+      mfaGray: false,
+      isFirstQueryLogin: true
     }
   },
   computed: {
@@ -424,7 +425,7 @@ export default {
   /**
    * 生命周期函数--监听页面显示
    */
-  onShow() {
+  async onShow() {
     const titleBarInfo =
       app.globalData.store &&
       app.globalData.store.getters &&
@@ -434,6 +435,19 @@ export default {
     this.wxUser = uni.getStorageSync('shareUserInfo')
     this.onShowClone3389()
     this.getProperties()
+    // 如果没有手机号或者用户信息，需要获取用户微信信息以及登录
+    if (!this.isFirstQueryLogin) {
+      const loginRes = await this.$handleUserLogin()
+      if (loginRes) {
+        this.mfaGray =
+          app.globalData &&
+          app.globalData.store &&
+          app.globalData.store.getters &&
+          app.globalData.store.getters.grayMap &&
+          app.globalData.store.getters.grayMap.mfaGray
+      }
+    }
+    this.isFirstQueryLogin = false
     // this.getOpenService()
   },
   onShareAppMessage() {
@@ -490,11 +504,15 @@ export default {
         .then(res => {})
         .catch(err => {})
     },
-    goActivity() {
+    async goActivity() {
       app.globalData.zcatTrack('弹窗-商家节活动-点击')
-      uni.navigateTo({
-        url: `${this.$urls.YEARACTIVITY}?source=2`
-      })
+      const res = await this.$handleUserLogin()
+      if (res) {
+        this.activityVisible = false
+        uni.navigateTo({
+          url: `${this.$urls.YEARACTIVITY}?source=2`
+        })
+      }
     },
     closeActivityPopup() {
       this.activityVisible = false
@@ -591,12 +609,6 @@ export default {
             if (res.status) {
               if (res.result && res.result.isActivating) {
                 app.globalData.zcatTrack('弹窗-商家节活动-弹窗次数')
-                this.mfaGray =
-                  app.globalData &&
-                  app.globalData.store &&
-                  app.globalData.store.getters &&
-                  app.globalData.store.getters.grayMap &&
-                  app.globalData.store.getters.grayMap.mfaGray
                 this.activityVisible = true
               } else {
                 this.activityVisible = false
@@ -647,6 +659,12 @@ export default {
       // 如果没有手机号或者用户信息，需要获取用户微信信息以及登录
       const loginRes = await this.$handleUserLogin(false)
       if (loginRes) {
+        this.mfaGray =
+          app.globalData &&
+          app.globalData.store &&
+          app.globalData.store.getters &&
+          app.globalData.store.getters.grayMap &&
+          app.globalData.store.getters.grayMap.mfaGray
         this.init(options)
       }
       // 获取banner图
