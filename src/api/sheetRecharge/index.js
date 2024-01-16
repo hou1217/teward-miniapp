@@ -13,6 +13,10 @@ export const queryRechargeElectronicAccountListApi = params => {
 export const queryDocumentConfigInfoApi = params => {
   return invokeAuthenticateMore(`${baseUrl}/queryDocumentConfigInfo`, { data: params }, '1')
 }
+// 获取活动基本信息
+export const getActivityBaseApi = params => {
+  return invokeAuthenticateMore(`${baseUrl}/activity/getActivityBase`, { data: params }, '1')
+}
 
 // 获取电子面单充值单费用列表
 export const listPayFeeApi = params => {

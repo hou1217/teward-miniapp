@@ -871,6 +871,20 @@
           }
         },
         {
+          "path": "yearActivity/index",
+          "style": {
+            "navigationBarTitleText": "",
+            "enablePullDownRefresh": false,
+            "navigationBarBackgroundColor": "#fff",
+            "navigationBarTextStyle": "black"
+            // "disableScroll": true,
+            // "allowsBounceVertical": "NO",
+            // "app-plus": {
+            //   "bounce": "none"
+            // }
+          }
+        },
+        {
           "path": "openCasher/openCasher",
           "style": {
             "navigationBarBackgroundColor": "#fff",
