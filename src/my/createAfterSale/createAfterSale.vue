@@ -1,5 +1,12 @@
 <template>
-  <view class="createwrap">
+  <view class="createwrap" :class="isActivityWitch && mfaGray ? 'createwrappad' : ''">
+    <zto-year-activity-banner
+      :pro="pageName"
+      :isVisible="isActivityWitch"
+      :mfaGray="mfaGray"
+      @closed="closedBanner"
+      @goLottery="goLottery"
+    ></zto-year-activity-banner>
     <view class="typewraps">
       <view class="typetitle">
         <view class="typeinline"></view>
@@ -65,6 +72,7 @@ import ChangeAdressOrPhone from './component/changeAdressOrPhone'
 import DamagedAndLost from './component/damagedAndLost'
 import Reback from './component/reback'
 import Press from './component/press'
+import { yearActivitySwitch } from '@/utils/mixins/yearActivitySwitch'
 import {
   getMerchantEnumMapApi,
   createWorkOrderApi,
@@ -95,8 +103,10 @@ export default {
     Reback,
     Press
   },
+  mixins: [yearActivitySwitch],
   data() {
     return {
+      pageName: 'createAfterSale',
       curOrderType: undefined, // 默认退回
       merchant_order_type: [], // 售后类型
       returnTypeList: [], // 退回类型
@@ -109,7 +119,9 @@ export default {
       commonData: {
         linkManPhone: app.globalData.store.getters.mobile,
         billCode: undefined
-      }
+      },
+      isFirstLoad: true,
+      isLogin: false
     }
   },
   computed: {
@@ -128,7 +140,15 @@ export default {
       )
     }
   },
-  onShow() {},
+  async onShow() {
+    // 查询登陆情况
+    const res = await this.$handleUserLogin()
+    this.isLogin = !!res
+    if (this.isLogin && this.isFirstLoad) {
+      await this.getActivityBase()
+      this.isFirstLoad = false
+    }
+  },
   async onLoad(options) {
     console.log('options===>', options)
     await this.needLoginWechat()
@@ -456,6 +476,28 @@ export default {
     },
     upDateCommonData(data) {
       this.commonData = { ...this.commonData, ...data }
+    },
+    closedBanner() {
+      this.$nextTick(() => {
+        this.isActivityWitch = !this.isActivityWitch
+      })
+    },
+    goLottery() {
+      if (!this.isLogin) return
+      const lastPage = getCurrentPages()[getCurrentPages().length - 2]
+      if (
+        lastPage &&
+        (lastPage.route === 'pagesActivity/yearActivity/index' ||
+          (lastPage.$page && lastPage.$page.fullPath === '/pagesActivity/yearActivity/index'))
+      ) {
+        uni.navigateBack({
+          delta: 1
+        })
+        return
+      }
+      uni.navigateTo({
+        url: `${this.$urls.YEARACTIVITY}?source=2`
+      })
     }
   }
 }
@@ -477,6 +519,9 @@ export default {
   padding: 20rpx;
   padding-bottom: 200rpx;
   box-sizing: border-box;
+  &.createwrappad {
+    padding-top: 200rpx;
+  }
   .typewraps {
     width: 100%;
     border-radius: 24rpx;

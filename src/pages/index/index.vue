@@ -182,8 +182,8 @@
     ></zto-elect-bind>
     <!-- 活动弹窗 -->
     <van-popup
-      :show="activityVisible"
-      borderStyle="top: 50%;"
+      :show="activityVisible && mfaGray"
+      borderStyle="top: 55%;"
       custom-class="popup"
       position="center"
       @touchmove.prevent="touchmove"
@@ -191,22 +191,22 @@
       @click-overlay="closeActivityPopup"
     >
       <view class="activityPop">
-        <view class="activityClosePopup" @tap="closeActivityPopup">
+        <view class="activityClosePopup" @tap.stop="closeActivityPopup">
           <image
             style="width: 39rpx; height: 39rpx"
-            src="https://fscdn.zto.com/fs8/M04/E2/93/CgRRcWOgN5eAQsKwAAAkwL_PMic659.png"
+            src="https://fscdn.zto.com/pubucket/dfs1407360564386406401/named/3beb64cb260d47c08965d16107e25278.png"
           ></image>
         </view>
         <view class="activity-area">
           <image
             mode="scaleToFill"
             class="activity-image"
-            src="https://fscdn.zto.com/fs8/M04/EF/58/CgRRcWOhU1aAExc7ABsZiW-Wt0s121.png"
+            src="https://fscdn.zto.com/pubucket/dfs1407360564386406401/named/661a9f69394344b68c1aae9a714d2e3b.png"
           ></image>
           <image
             mode="scaleToFill"
             class="join-image"
-            src="https://fscdn.zto.com/fs21/M03/53/26/CgRRhGOhU1WAUiLBAAEk53Yn9gY752.png"
+            src="https://fscdn.zto.com/pubucket/dfs1407360564386406401/named/18c88ae262cf4caf8a32db3c9cef7dea.png"
             @tap="goActivity"
           ></image>
         </view>
@@ -288,13 +288,13 @@ import {
   queryListAdInfo,
   reportAdEvent,
   getPropertiesFromApollo,
-  judgeActivityValidityApi,
   getSendingCodeByUser,
   getWxKfLinkApi,
   guideListMiniApi,
   guideSaveMiniApi,
   queryNoticeUnreadApi
 } from '@/utils/service'
+import { getActivityBaseApi } from '@/api/sheetRecharge'
 import { BleUtil } from '@/service/blePrinter'
 import { tryGoToNewBill } from '@/utils/newBill'
 
@@ -373,7 +373,8 @@ export default {
       commonTool: false, // 常用工具
       isSendCodeClick: false,
       guideObj: {},
-      isFirstYearActivity: true
+      isFirstYearActivity: true,
+      mfaGray: false
     }
   },
   computed: {
@@ -492,7 +493,7 @@ export default {
     goActivity() {
       app.globalData.zcatTrack('弹窗-商家节活动-点击')
       uni.navigateTo({
-        url: '/pagesActivity/activity/prizeDraw/index'
+        url: `${this.$urls.YEARACTIVITY}?source=2`
       })
     },
     closeActivityPopup() {
@@ -583,13 +584,19 @@ export default {
     judgeActivityValidity() {
       if (getApp().globalData.store.getters.mobile) {
         this.isFirstYearActivity = false
-        judgeActivityValidityApi({
-          channel: this.shareFrom || 'WX'
+        getActivityBaseApi({
+          activityId: 3
         })
           .then(res => {
             if (res.status) {
-              if (res.result.status === 1) {
+              if (res.result && res.result.isActivating) {
                 app.globalData.zcatTrack('弹窗-商家节活动-弹窗次数')
+                this.mfaGray =
+                  app.globalData &&
+                  app.globalData.store &&
+                  app.globalData.store.getters &&
+                  app.globalData.store.getters.grayMap &&
+                  app.globalData.store.getters.grayMap.mfaGray
                 this.activityVisible = true
               } else {
                 this.activityVisible = false
@@ -1020,9 +1027,10 @@ export default {
         // 如果未登录，提示登录
         const loginRes = await this.handleUserAuth()
         if (!loginRes) return
+
         app.globalData.zcatTrack('banner-商家节活动')
         uni.navigateTo({
-          url: '/pagesActivity/activity/prizeDraw/index'
+          url: `${this.$urls.YEARACTIVITY}?source=2`
         })
       }
 

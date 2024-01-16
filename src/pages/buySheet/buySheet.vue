@@ -7,12 +7,19 @@
       @focusInput="focusInput"
       @input="changeModel"
     ></search-tabs>
+    <zto-year-activity-banner
+      :pro="pageName"
+      :isVisible="isActivityWitch"
+      :mfaGray="mfaGray"
+      @closed="closedBanner"
+      @goLottery="goLottery"
+    ></zto-year-activity-banner>
     <mescroll-uni
       ref="mescrollRef"
       :page="pageName"
       :up="upOptions"
       :down="downOptions"
-      :top="220"
+      :top="topH"
       :safearea="false"
       :showEmpty="false"
       :bottom="isBottom"
@@ -115,6 +122,7 @@ import confirmSelectElect from './components/confirmSelectElect'
 import priceHint from '@/utils/mixins/priceHint.js'
 import { filterSpace } from '@/utils/regExps'
 import { getPayPrice } from '@/utils/service'
+import { yearActivitySwitch } from '@/utils/mixins/yearActivitySwitch'
 import { queryRechargeElectronicAccountListApi } from '@/api/sheetRecharge/index'
 
 const app = getApp()
@@ -130,7 +138,7 @@ export default {
     footerCountSteps,
     confirmSelectElect
   },
-  mixins: [priceHint],
+  mixins: [priceHint, yearActivitySwitch],
   data() {
     return {
       pageName: 'buySheet',
@@ -196,7 +204,8 @@ export default {
       mulPayPrice: [],
       mulSheetArr: [],
       titleTips: '与已选面单结算方式不同',
-      contentTips: '批量充值仅支持结算方式相同的面单进行充值，该面单与已选面单结算方式不同，无法同批次充值'
+      contentTips: '批量充值仅支持结算方式相同的面单进行充值，该面单与已选面单结算方式不同，无法同批次充值',
+      topH: 220
     }
   },
   computed: {
@@ -220,6 +229,12 @@ export default {
   async onShow() {
     const loginRes = await this.$handleUserLogin(false)
     if (loginRes && this.isFirstLoad) {
+      await this.getActivityBase()
+      if (this.mfaGray && this.isActivityWitch) {
+        this.topH = 398
+      } else {
+        this.topH = 220
+      }
       uni.showLoading()
       this.objModel = {
         ...this.objModel,
@@ -602,6 +617,29 @@ export default {
     toBuySheetHistory() {
       uni.navigateTo({
         url: this.$urls.CHARGERECORDS
+      })
+    },
+    closedBanner() {
+      this.$nextTick(() => {
+        this.topH = 220
+        this.isActivityWitch = !this.isActivityWitch
+      })
+    },
+    goLottery() {
+      if (!this.loginStauts) return
+      const lastPage = getCurrentPages()[getCurrentPages().length - 2]
+      if (
+        lastPage &&
+        (lastPage.route === 'pagesActivity/yearActivity/index' ||
+          (lastPage.$page && lastPage.$page.fullPath === '/pagesActivity/yearActivity/index'))
+      ) {
+        uni.navigateBack({
+          delta: 1
+        })
+        return
+      }
+      uni.navigateTo({
+        url: `${this.$urls.YEARACTIVITY}?source=2`
       })
     },
     removeDuplicate(arr) {
