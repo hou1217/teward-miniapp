@@ -58,6 +58,10 @@ export default {
       } else {
         app.globalData.zcatTrack('弹窗-商家节活动-未登录分享打开')
       }
+      if (options.from) {
+        // from=1,短信通知，2，掌中通首页-弹窗，3，掌中通客户页banner，4，宝盒-开屏，5，宝盒咨询页banner
+        app.globalData.zcatTrack('商家节活动-跳转小程序来源', options.from)
+      }
     }
   },
   async onShow() {
