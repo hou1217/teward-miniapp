@@ -614,9 +614,7 @@ export default {
     ...mapMutations(['SET_SITE_CHECKED_ACCOUNT', 'SET_SHEET_CHECKED_ACCOUNT', 'SET_PAY_PRICE_SITE']),
     goCaiNiaoSheet() {
       const userDto = dto.getUserDto // 本地Xtoken
-      const redirectUrl = encodeURIComponent(
-        'https://vip.zto.com/authResultH5?platformId=CaiNiaoLink'
-      )
+      const redirectUrl = encodeURIComponent('https://vip.zto.com/authResultH5?platformId=CaiNiaoLink')
       const url = `https://vip.zto.com/authH5?token=${userDto.xToken}&redirectUrl=${redirectUrl}`
       uni.setClipboardData({
         data: url,
@@ -765,7 +763,7 @@ export default {
                     this.otherUserShareList = res.list || []
                   }
                 } else {
-                  this.otherUserShareList = [...this.otherUserShareList, res.list]
+                  this.otherUserShareList = [...this.otherUserShareList, ...res.list]
                 }
                 this.shareAccountCount = res.total || 0
                 console.log(this.otherUserShareList)
