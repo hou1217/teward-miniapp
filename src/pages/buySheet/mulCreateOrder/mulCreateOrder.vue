@@ -92,10 +92,15 @@
         <view class="num-tips">{{ item.errorTips }}</view>
       </view>
       <view class="item-price">
-        <view v-if="item.settlementMode === PAY_TYPE.SPOT" class="unit">¥{{ item.unitPrice }}/单</view>
-        <view v-else class="unit">暂无单价</view>
+        <view v-if="item.settlementMode === PAY_TYPE.SPOT" class="unit"
+          >{{ item.unitPrice ? item.unitPrice : '-' }}元/单</view
+        >
+        <view v-else class="unit">{{ item.unitPrice || item.unitPrice === 0 ? item.unitPrice : '-' }}元/单</view>
         <view class="total">合计</view>
-        <view class="money">¥{{ item.totalFee || item.totalFee === 0 ? item.totalFee : '-' }}</view>
+        <view v-if="item.settlementMode === PAY_TYPE.SPOT" class="money"
+          >¥{{ item.totalFee ? item.totalFee : '-' }}</view
+        >
+        <view v-else class="money">¥{{ item.totalFee || item.totalFee === 0 ? item.totalFee : '-' }}</view>
       </view>
     </view>
     <view class="sheet-paytype">
@@ -123,7 +128,10 @@
       <view class="sheet-left">
         <view class="sheet-amount">
           应付总金额
-          <view class="amount-text">¥{{ (!isSettlementMode ? sheetAmount.totalFee : '') || '-' }}</view>
+          <view v-if="!isSettlementMode" class="amount-text">¥{{ sheetAmount.totalFee || '-' }}</view>
+          <view v-else class="amount-text"
+            >¥{{ sheetAmount.totalFee || sheetAmount.totalFee === 0 ? sheetAmount.totalFee : '-' }} (线下结算)</view
+          >
         </view>
         <view v-if="sheetAmount && sheetAmount.serviceFee" class="sheet-service">
           含{{ sheetAmount.serviceFee }}元手续费
@@ -435,12 +443,12 @@ export default {
             ...item,
             unitPriceNew: electronicRechargeFee[index].unitPrice,
             unitPrice: electronicRechargeFee[index].unitPrice,
-            quantity: electronicRechargeFee[index].quantity || '',
-            payFee: electronicRechargeFee[index].payFee || '',
-            originalServiceFee: electronicRechargeFee[index].originalServiceFee || '',
-            serviceFee: electronicRechargeFee[index].serviceFee || '',
-            totalFee: electronicRechargeFee[index].totalFee || '',
-            transFeePayerType: electronicRechargeFee[index].transFeePayerType || ''
+            quantity: electronicRechargeFee[index].quantity,
+            payFee: electronicRechargeFee[index].payFee,
+            originalServiceFee: electronicRechargeFee[index].originalServiceFee,
+            serviceFee: electronicRechargeFee[index].serviceFee,
+            totalFee: electronicRechargeFee[index].totalFee,
+            transFeePayerType: electronicRechargeFee[index].transFeePayerType
           })
         })
       } else {

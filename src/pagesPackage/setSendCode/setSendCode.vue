@@ -198,6 +198,7 @@ export default {
             if (res.confirm) {
               // 选择立即设置 进入寄件码地址薄
               self.setSendMes()
+              app.globalData.zcatTrack('寄件码-设置寄件信息', '立即设置')
             }
           }
         })
@@ -212,6 +213,7 @@ export default {
         success: res => {
           if (res.confirm) {
             that.updateCodeStatus()
+            app.globalData.zcatTrack('寄件码-接单状态', that.codeSendState)
           }
         }
       })
