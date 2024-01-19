@@ -92,8 +92,8 @@ const parseAddAddress = address => {
           value: address.cityId,
           children: [
             {
-              text: address.county,
-              value: address.countyId
+              text: address.district,
+              value: address.districtId
             }
           ]
         }

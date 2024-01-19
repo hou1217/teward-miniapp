@@ -257,7 +257,8 @@ import iIcon from '@/components/icon/index'
 import iPopup from '@/components/popup/index'
 import region from '@/components/region/region'
 import { isBlank, isMobileOrTelAndVirtualTel, validateAddress, changeTel } from '@/utils/util'
-import { selectOrderInfoV2, editMiniOrder, parseAddress } from '@/utils/service'
+import { selectOrderInfoV2, editMiniOrder } from '@/utils/service'
+import { batchAnalysisAddressEnhancedApi } from '@/api/address'
 
 const app = getApp()
 export default {
@@ -529,30 +530,32 @@ export default {
     locationAddress() {
       uni.chooseLocation({
         success: res => {
-          parseAddress({
-            address: res.address
+          batchAnalysisAddressEnhancedApi({
+            text: res.address
           })
             .then(res => {
-              const address = res.result[0].address
-              let regionErrorTip
-              this.setData(
-                {
-                  regionErrorTip: (regionErrorTip = validateAddress(address.province, address.city, address.county))
-                    ? `请选择正确的${regionErrorTip}信息`
-                    : null,
-                  region:
-                    address.province && address.city && address.county
-                      ? `${address.province}-${address.city}-${address.county}`
-                      : '请选择省-市-区',
-                  'address.recProvince': address.province,
-                  'address.recCity': address.city,
-                  'address.recCounty': address.county,
-                  'address.recAddress': address.detail
-                },
-                () => {
-                  this.validateCanConfirm()
-                }
-              )
+              if (res.status && res.result && Array.isArray(res.result) && res.result.length > 0) {
+                const temp = res.result[0]
+                let regionErrorTip
+                this.setData(
+                  {
+                    regionErrorTip: (regionErrorTip = validateAddress(temp.province, temp.city, temp.district))
+                      ? `请选择正确的${regionErrorTip}信息`
+                      : null,
+                    region:
+                      temp.province && temp.city && temp.district
+                        ? `${temp.province}-${temp.city}-${temp.district}`
+                        : '请选择省-市-区',
+                    'address.recProvince': temp.province,
+                    'address.recCity': temp.city,
+                    'address.recCounty': temp.district,
+                    'address.recAddress': temp.address
+                  },
+                  () => {
+                    this.validateCanConfirm()
+                  }
+                )
+              }
             })
             .catch(err => {
               uni.showToast({

@@ -64,7 +64,8 @@ import submitAnalysisBtn from '../components/submitAnalysisBtn/index.vue'
 import analysisTips from '../components/analysisTips/analysisTips'
 import analysisTipsUp from '../components/analysisTipsUp/analysisTipsUp'
 
-import { parseAddress, wxGetUserInfo, login } from '@/utils/service'
+import { wxGetUserInfo, login } from '@/utils/service'
+import { batchAnalysisAddressEnhancedApi } from '@/api/address'
 import { isBlank, validateAddress } from '@/utils/util'
 import PrivacyPop from '@/components/privacyPop/privacyPopup.vue'
 
@@ -185,9 +186,9 @@ export default {
         mask: true
       })
       const param = {
-        address: this.before.join(';')
+        text: this.before.join(';')
       }
-      parseAddress(param)
+      batchAnalysisAddressEnhancedApi(param)
         .then(res => {
           if (res.status) {
             const array = res.result
@@ -196,14 +197,14 @@ export default {
               const temp = {
                 name: item.name,
                 phone: item.phone,
-                province: item.address.province,
-                city: item.address.city,
-                district: item.address.county,
-                address: item.address.detail,
+                province: item.province,
+                city: item.city,
+                district: item.district,
+                address: item.address,
                 isDefault: this.isSave
               }
 
-              if (validateAddress(item.address.province, item.address.city, item.address.county) !== '') {
+              if (validateAddress(item.province, item.city, item.district) !== '') {
                 temp.province = ''
                 temp.city = ''
                 temp.district = ''
