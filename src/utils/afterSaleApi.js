@@ -1,3 +1,8 @@
+/*
+ * @Descripttion:
+ * @Author: huahongbo
+ * @Date: 2023-12-29 15:13:16
+ */
 import { baseUrl, invokeAuthenticate } from './service'
 
 // 识别运单号
@@ -16,7 +21,8 @@ export const getMerchantEnumMapApi = params => {
 
 // 解析地址
 export const analysisAddressApi = params => {
-  return invokeAuthenticate(`${baseUrl}/analysisAddress`, { data: params }, '1')
+  params.aftersale = 1
+  return invokeAuthenticate(`${baseUrl}/batchAnalysisAddressEnhanced`, { data: params }, '1')
 }
 
 // 查询网点信息或寄件人信息by运单号

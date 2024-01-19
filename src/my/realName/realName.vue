@@ -154,7 +154,8 @@
 <script>
 import region from '@/components/region/region'
 import { queryDocumentConfigInfoApi } from '@/api/sheetRecharge'
-import { getCustomerUserInfo, updateCustomerUserInfo, parseAddress, personalRealName } from '@/utils/service'
+import { getCustomerUserInfo, updateCustomerUserInfo, personalRealName } from '@/utils/service'
+import { batchAnalysisAddressEnhancedApi } from '@/api/address'
 import { isBlank, showTip } from '@/utils/util.js'
 import { isEmpty } from '@/utils/lang'
 import PrivacyPop from '@/components/privacyPop/privacyPopup.vue'
@@ -391,26 +392,28 @@ export default {
       // const index = e.currentTarget.dataset.index;
       uni.chooseLocation({
         success: res => {
-          parseAddress({
-            address: res.address
+          batchAnalysisAddressEnhancedApi({
+            text: res.address
           })
             .then(res => {
-              const address = res.result[0].address
-              console.log(address)
+              if (res.status && res.result && Array.isArray(res.result) && res.result.length > 0) {
+                const temp = res.result[0]
+                console.log(temp)
 
-              if (address.province && address.city && address.county) {
-                realList[index].region = `${address.province}-${address.city}-${address.county}`
-              } else {
-                realList[index].region = '请选择省-市-区'
+                if (temp.province && temp.city && temp.district) {
+                  realList[index].region = `${temp.province}-${temp.city}-${temp.district}`
+                } else {
+                  realList[index].region = '请选择省-市-区'
+                }
+
+                realList[index].province = temp.province
+                realList[index].city = temp.city
+                realList[index].district = temp.district
+                realList[index].address = temp.address
+                this.setData({
+                  realList: realList
+                })
               }
-
-              realList[index].province = address.province
-              realList[index].city = address.city
-              realList[index].district = address.county
-              realList[index].address = address.detail
-              this.setData({
-                realList: realList
-              })
             })
             .catch(err => {
               uni.showToast({

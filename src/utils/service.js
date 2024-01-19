@@ -6,10 +6,10 @@ const { zcat } = require('./zcat.uni.min.js')
 
 const CONTENT_TYPE = 'application/x-www-form-urlencoded; charset=UTF-8'
 
-export const ENV = 'pro'
-export const version = 'V3.285.2'
+export const ENV = 'test'
+export const version = 'V3.297.0'
 
-const TAG = uni.getStorageSync('TAGValue') || 'kdgjv32950fat'
+const TAG = uni.getStorageSync('TAGValue') || 'kdgjv32970fat'
 
 export const pageUrl = {
   dev: 'https://base-exsteward-dme.test.ztosys.com',
@@ -945,9 +945,11 @@ export const addOrder = params => {
   return invokeAuthenticate(`${baseUrl}/addOrder`, { data: params })
 } // 智能解析
 
-export const parseAddress = params => {
-  return invokeAuthenticate(`${baseUrl}/parseAddress`, { data: params })
-} // 获取寄件人地址簿
+// export const parseAddress = params => {
+//   params.order = 2
+//   return invokeAuthenticate(`${baseUrl}/batchAnalysisAddressEnhanced`, { data: params })
+// } 
+// 获取寄件人地址簿
 
 export const getSenderAddess = params => {
   return invokeAuthenticate(`${baseUrl}/getSenderAddess`, { data: params })
