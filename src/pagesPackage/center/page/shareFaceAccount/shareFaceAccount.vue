@@ -191,12 +191,14 @@ export default {
   methods: {
     // 查询分享面单信息列表
     queryShareAccount() {
+      console.log('查询分享面单信息列表', this.accountItem)
       const params = {
         shareUserId: app.globalData.store.getters.userId,
         sheetCode: this.accountItem.electronicAccount,
         sheetType: this.accountItem.electronicType === 4 ? 0 : this.accountItem.electronicType,
         sheetId: this.accountItem.electronicId,
-        siteCode: this.accountItem.siteCode
+        siteCode: this.accountItem.siteCode,
+        expressNo: this.accountItem.expressNo
       }
       // if (this.accountItem.electronicType === 0 || this.accountItem.electronicType === 4) {
       // 	params = {
@@ -407,16 +409,19 @@ export default {
     // 生成分享面单小程序码
     generateSheetshareCode(accountItem) {
       const that = this
+      console.log('生成分享面单小程序码', accountItem)
       generateSheetshareCode({
-        request: JSON.stringify({
-          shareUserID: app.globalData.store.getters.userId.toString(),
-          shareNickName: this.wxUser.nickName,
-          sharePhotoUrl: this.wxUser.avatarUrl,
-          sheetType: accountItem.electronicType === 4 ? '0' : accountItem.electronicType.toString(),
-          sheetCode: accountItem.electronicAccount,
-          sheetId: accountItem.electronicId,
-          siteCode: accountItem.siteCode
-        })
+        shareUserID: app.globalData.store.getters.userId.toString(),
+        shareNickName: this.wxUser.nickName,
+        sharePhotoUrl: this.wxUser.avatarUrl,
+        sheetType: accountItem.electronicType === 4 ? '0' : accountItem.electronicType.toString(),
+        sheetCode: accountItem.electronicAccount,
+        sheetId: accountItem.electronicId,
+        siteCode: accountItem.siteCode,
+        expressNo: accountItem.expressNo,
+        shopId: accountItem.shopId,
+        vendorCode: accountItem.vendorCode,
+        electronicType: accountItem.electronicType
       }).then(res => {
         if (res.status) {
           let base64Data = `data:image/png;base64,${res.result.wechatCode}`
