@@ -1,23 +1,22 @@
 <template>
-  <view class="container"
-        v-if="JSON.stringify(orderInfo) !== '{}'">
-    <view class="content_box"
-          v-if="!(print && ( lists[0].plateFormId === 'TaoBao' || lists[0].plateFormId === 'Vdian'))">
-      <image class="img"
-             src="/static/pages/images/ji.png"></image>
+  <view v-if="JSON.stringify(orderInfo) !== '{}'"
+        class="container">
+    <view
+      v-if="!(print && ( lists[0].plateFormId === 'TaoBao' || lists[0].plateFormId === 'Vdian'))"
+          class="content_box">
+      <image class="img" src="/static/pages/images/ji.png"></image>
       <view class="content">
         <text class="name">{{ orderInfo.sendMan }}</text>
         <text class="mobile">{{ orderInfo.sendMobile ? orderInfo.sendMobile : orderInfo.sendPhone }}</text>
-        <view class="area"
-              v-if="orderInfo.sendProvince">
+        <view v-if="orderInfo.sendProvince"
+              class="area">
           {{ orderInfo.sendProvince }}-{{ orderInfo.sendCity }}-{{ orderInfo.sendCounty }}
         </view>
         <view class="addr">{{ orderInfo.sendAddress }}</view>
       </view>
     </view>
     <view class="content_box">
-      <image class="img"
-             src="/static/pages/images/shou.png"></image>
+      <image class="img" src="/static/pages/images/shou.png"></image>
       <view class="content">
         <text class="name">{{ orderInfo.recMan }}</text>
         <text class="mobile">{{ orderInfo.recMobile ? orderInfo.recMobile : orderInfo.recPhone }}</text>
@@ -27,16 +26,15 @@
 					<image v-else src="/static/images/icon_kai@2x.png" class="eyes-image" @tap="hiddenInfo('rec')">
 					</image>
 				</view> -->
-        <view class="area"
-              v-if="orderInfo.recProvince">
+        <view v-if="orderInfo.recProvince"
+              class="area">
           {{ orderInfo.recProvince }}-{{ orderInfo.recCity }}-{{ orderInfo.recCounty }}
         </view>
         <view class="addr">{{ orderInfo.recAddress }}</view>
       </view>
     </view>
     <view class="content_box1">
-      <view v-for="(item, index) in goodsInfo"
-            :key="index">
+      <view v-for="(item, index) in goodsInfo" :key="index">
         <view class="item">
           <text class="_label">内容品名：</text>
           <text class="item_addr">{{ item.title }}</text>
@@ -75,25 +73,26 @@
       </view>
       <view>
         <text class="label">快递服务：</text>
-        <text class="addr"
-              v-if="billInfo && billInfo.billCode">
-          <text style="padding-right: 20rpx;"
-                v-for="item in billInfo.billIncrementDtoList"
-                :key="item.increType">{{getIncrement2(item)}}</text>
+        <text v-if="billInfo && billInfo.billCode"
+              class="addr">
+          <text v-for="item in billInfo.billIncrementDtoList"
+                :key="item.increType"
+                style="padding-right: 20rpx;">{{getIncrement2(item)}}</text>
         </text>
-        <text class="addr"
-              v-else>
-          <text style="padding-right: 20rpx;"
-                v-for="item in orderIncrementList"
-                :key="item.increType">{{getIncrement(item)}}</text>
+        <text v-else
+              class="addr">
+          <text v-for="item in orderIncrementList"
+                :key="item.increType"
+                style="padding-right: 20rpx;">{{getIncrement(item)}}</text>
         </text>
       </view>
     </view>
     <view class="content_box1">
       <view>
         <text class="label">订单号：</text>
-        <text class="addr"
-              @tap="copyOrderId(orderInfo.tid)">{{ orderInfo.tid ? orderInfo.tid : '' }}<text class="copy-img"></text></text>
+        <text class="addr" @tap="copyOrderId(orderInfo.tid)"
+          >{{ orderInfo.tid ? orderInfo.tid : '' }}<text class="copy-img"></text
+        ></text>
       </view>
       <view v-if="orderInfo.expressName">
         <text class="label">物流公司：</text>
@@ -121,13 +120,13 @@
       </view>
       <view>
         <text class="label">下单时间：</text>
-        <text class="addr">{{ orderInfo.orderdate|formatDateChange }}</text>
+        <text class="addr">{{ orderInfo.orderdate | formatDateChange }}</text>
       </view>
 
       <!-- 已打印订单详情 -->
       <view v-if="!print">
         <text class="label">打印时间：</text>
-        <text class="addr">{{ orderInfo.printdate|formatDateChange }}</text>
+        <text class="addr">{{ orderInfo.printdate | formatDateChange }}</text>
         <!--                <view class="print_time">
                     <view class="addr" v-for="(item, index) in subList.printDateTime" :key="index">{{ item }}</view>
                 </view> -->
@@ -141,153 +140,113 @@
         <text class="label">订单状态：</text>
         <text class="addr">
           {{
-                        orderInfo.orderStatus === 1
-                            ? '代付款'
-                            : orderInfo.orderStatus === 2
-                            ? '已付款'
-                            : orderInfo.orderStatus === 3
-                            ? '已发货'
-                            : orderInfo.orderStatus === 4
-                            ? '已收货'
-                            : orderInfo.orderStatus === 5
-                            ? '订单完成'
-                            : orderInfo.orderStatus === 6
-                            ? '订单关闭'
-                            : '其他'
-                    }}
+            orderInfo.orderStatus === 1
+              ? '代付款'
+              : orderInfo.orderStatus === 2
+              ? '已付款'
+              : orderInfo.orderStatus === 3
+              ? '已发货'
+              : orderInfo.orderStatus === 4
+              ? '已收货'
+              : orderInfo.orderStatus === 5
+              ? '订单完成'
+              : orderInfo.orderStatus === 6
+              ? '订单关闭'
+              : '其他'
+          }}
         </text>
       </view>
       <view>
         <text class="label">订单来源：</text>
-        <text class="addr"
-              v-if="orderInfo.orderChannel == 3">微商订单</text>
-        <text v-else
-              class="addr">{{ orderInfo.platformId }}</text>
+        <text v-if="orderInfo.orderChannel == 3"
+              class="addr">微商订单</text>
+        <text v-else class="addr">{{ orderInfo.platformId }}</text>
       </view>
     </view>
     <view v-if="buttonShow">
-      <view v-if="print"
-            :class="from !== 'myBuys' ? 'bottom' : ''">
-        <view class="more"
-              @tap.stop.prevent="onMore"
-              v-if="lists[0].plateFormId !== 'TaoBao' && lists[0].platStatus !== '0' && from !== 'myBuys' && orderInfo.agentStatus !== 1 && orderInfo.agentStatus !== 3">
+      <view v-if="print" :class="from !== 'myBuys' ? 'bottom' : ''">
+        <view
+          v-if="lists[0].plateFormId !== 'TaoBao' && lists[0].platStatus !== '0' && from !== 'myBuys' && orderInfo.agentStatus !== 1 && orderInfo.agentStatus !== 3"
+          class="more"
+              @tap.stop.prevent="onMore">
           <image class="moreImage" src="/static/images/more_point.png"></image>
         </view>
         <view class="bottomRight">
-          <view class="white"
-                v-if="lists[0].plateFormId !== 'TaoBao' && orderInfo.platformId === '线下订单' && lists[0].agentStatus !== 1 && lists[0].agentStatus !== 3 && orderInfo.printStatus !== '3' && from !== 'myBuys' && orderInfo.status != '1' && orderInfo.status !== '0' && orderInfo.agentStatus !== 10"
-                @tap="editOrder">
+          <view
+            v-if="lists[0].plateFormId !== 'TaoBao' && orderInfo.platformId === '线下订单' && lists[0].agentStatus !== 1 && lists[0].agentStatus !== 3 && orderInfo.printStatus !== '3' && from !== 'myBuys' && orderInfo.status != '1' && orderInfo.status !== '0' && orderInfo.agentStatus !== 10"
+                class="white"
+            "
+            @tap="editOrder"
+          >
             编辑快递
           </view>
-          <view v-if="
-                            !(lists[0].platStatus === '0' || lists[0].platStatus === '1') &&
-                            from !== 'myBuys' &&
-                            lists[0].agentStatus !== 1 &&
-                            lists[0].agentStatus !== 3 &&
-                            orderInfo.agentStatus !== 10 && lists[0].plateFormId !== 'TaoBao'
-                        "
-                class="white"
-                @tap.stop.prevent="onSubmit">
+          <view
+            v-if="
+              !(lists[0].platStatus === '0' || lists[0].platStatus === '1') &&
+                from !== 'myBuys' &&
+                lists[0].agentStatus !== 1 &&
+                lists[0].agentStatus !== 3 &&
+                orderInfo.agentStatus !== 10 &&
+                lists[0].plateFormId !== 'TaoBao'
+            "
+            class="white"
+            @tap.stop.prevent="onSubmit"
+          >
             提交给快递员
           </view>
           <!-- <view wx:if="{{lists[0].plateFormID === 'miniapp' && lists[0].platStatus === '0'}}" class='default'>打印</view> -->
-          <view class="primary"
-                v-if="lists[0].platStatus !== '0' && from !== 'myBuys' && orderInfo.agentStatus !== 1 && orderInfo.agentStatus !== 3 && orderInfo.agentStatus !== 10"
-                @tap.stop.prevent="handlePrintOrder">
+          <view
+            v-if="lists[0].platStatus !== '0' && from !== 'myBuys' && orderInfo.agentStatus !== 1 && orderInfo.agentStatus !== 3 && orderInfo.agentStatus !== 10"
+                class="primary"
+            "
+            @tap.stop.prevent="handlePrintOrder"
+          >
             打印
           </view>
-          <view v-if="(orderInfo.agentStatus === 1 || orderInfo.agentStatus === 3) && from !== 'myBuys' && lists[0].plateFormId !== 'TaoBao'"
-                class="white"
-                @tap.stop.prevent="cancelProxyOrder">
+          <view
+            v-if="
+              (orderInfo.agentStatus === 1 || orderInfo.agentStatus === 3) &&
+                from !== 'myBuys' &&
+                lists[0].plateFormId !== 'TaoBao'
+            "
+            class="white"
+            @tap.stop.prevent="cancelProxyOrder"
+          >
             撤回订单
           </view>
         </view>
       </view>
 
       <!-- 已打印订单详情 -->
-      <view v-if="!print"
-            class="bottom">
-        <view class="white"
-              v-if="lists[0].plateFormId !== 'TaoBao'"
+      <view v-if="!print" class="bottom">
+        <view v-if="lists[0].plateFormId !== 'TaoBao'"
+              class="white"
               @tap.stop.prevent="onResend">再寄一单</view>
-        <view class="white"
-              @tap.stop.prevent="handleReprintOrder">原单重打</view>
-        <view class="primary"
-              @tap.stop.prevent="onExpress">查看物流</view>
+        <view class="white" @tap.stop.prevent="handleReprintOrder">原单重打</view>
+        <view class="primary" @tap.stop.prevent="onExpress">查看物流</view>
       </view>
     </view>
   </view>
 </template>
 
 <script>
+import dayjs from 'dayjs'
 import {
   pageAddress
 } from '@/utils/service';
 import printOrder from '@/service/print';
-import dayjs from 'dayjs'
-const utils = require('@/utils/util');
+
+const utils = require('@/utils/util')
 // const app = getApp();
 export default {
-  data() {
-    return {
-      decrypt: {
-        rec: false,
-        recAddress: false,
-        send: false,
-        sendAddress: false
-      },
-      decryptList: {},
-      noDecryptList: {},
-      lists: [],
-      repeat: false,
-      printAll: 1,
-      checked: [true],
-      orderList: false,
-      options: {
-        number: true,
-        prefix: true,
-        color: 'black',
-        debug: false,
-
-        onValid() { },
-
-        onInvalid() { },
-
-        onSuccess() { },
-
-        onError() { }
-      },
-      incrementList: {
-        1: '代收',
-        3: '到付',
-        6: '保价'
-      },
-      incrementList2: {
-        0: '尊享',
-        1: '优鲜送',
-        2: '星联',
-        3: '当日达',
-        4: '星联同城',
-        5: '星联文件',
-        7: '冷链尊享',
-        8: '冷链优鲜送',
-        9: 'VIP尊享',
-        10: '标快',
-        11: '特快',
-        12: '代收',
-        13: '到付',
-        14: '保价',
-        15: '签单返还',
-        26: '密钥签收'
-      },
-      efaceList: [],
-      selectEface: '',
-      privateList: [],
-      daishouMoney: '',
-      baojiaMoney: '',
-      daofuMoney: '',
-      localIp: ''
-    };
+  filters: {
+    formatDateChange(date) {
+      if (!date) {
+        return ''
+      }
+      const time = dayjs(date).format('YYYY-MM-DD HH:mm:ss')
+      return time
+    }
   },
   mixins: [printOrder],
   props: {
@@ -328,13 +287,87 @@ export default {
       default: true
     }
   },
-  filters: {
-    formatDateChange(date) {
-      if (!date) {
-        return ''
-      }
-      const time = dayjs(date).format('YYYY-MM-DD HH:mm:ss')
-      return time
+  data() {
+    return {
+      decrypt: {
+        rec: false,
+        recAddress: false,
+        send: false,
+        sendAddress: false
+      },
+      decryptList: {},
+      noDecryptList: {},
+      lists: [],
+      repeat: false,
+      printAll: 1,
+      checked: [true],
+      orderList: false,
+      options: {
+        number: true,
+        prefix: true,
+        color: 'black',
+        debug: false,
+
+        onValid() { },
+
+        onInvalid() { },
+
+        onSuccess() { },
+
+        onError() { }
+      },
+      incrementList: {
+        1: '代收',
+        3: '到付',
+        6: '保价'
+      },
+      incrementList2: {
+        0: '中通标快',
+        1: '优鲜送',
+        2: '星联',
+        3: '当日达',
+        4: '星联同城',
+        5: '星联文件',
+        7: '冷链尊享',
+        8: '冷链优鲜送',
+        9: 'VIP尊享',
+        10: '中通好快',
+        11: '中通飞快',
+        12: '代收',
+        13: '到付',
+        14: '保价',
+        15: '签单返还',
+        26: '密钥签收'
+      },
+      efaceList: [],
+      selectEface: '',
+      privateList: [],
+      daishouMoney: '',
+      baojiaMoney: '',
+      daofuMoney: '',
+      localIp: ''
+    };
+  },
+  watch: {
+    print: {
+      handler (newValue, oldValue) {
+        this.setData({
+          repeat: !newValue
+        });
+      },
+
+      immediate: true
+    },
+
+    list: {
+      handler (newValue, oldValue) {
+        this.setData({
+          lists: newValue || [{}]
+        });
+      },
+
+      immediate: true,
+      deep: true
     }
   },
   mounted: () => {
@@ -365,20 +398,20 @@ export default {
     },
     getIncrement(item) {
       if (item.increType === 1 || item.increType === 3 || item.increType === 6) {
-        return this.incrementList[item.increType] + '(金额：' + item.money + '）';
-      } else {
+        return `${this.incrementList[item.increType]  }(金额：${  item.money  }）`;
+      } 
         return this.incrementList[item.increType];
-      }
+      
     },
     getIncrement2(item) {
       if (item.increType === 12 || item.increType === 13 || item.increType === 14) {
-        return this.incrementList2[item.increType] + '(金额：' + item.increValue + '）';
-      } else {
+        return `${this.incrementList2[item.increType]  }(金额：${  item.increValue  }）`;
+      } 
         return this.incrementList2[item.increType];
-      }
+      
     },
     // 更多操作
-    onMore: function (e) {
+    onMore (e) {
       console.log(this.from);
       this.$emit('more', {
         detail: {
@@ -386,7 +419,7 @@ export default {
         }
       });
     },
-    editOrder: function () {
+    editOrder () {
       this.$emit('edit');
     },
     async handlePrintOrder() {
@@ -426,7 +459,7 @@ export default {
 					}
 				});
 				return false;
-			} else if (addressRes.list.length > 1) {
+			} if (addressRes.list.length > 1) {
 				if (!addressRes.list[0].isdefault) {
 					uni.showModal({
 						title: '提示',
@@ -455,53 +488,31 @@ export default {
         this.printOrder(false);
       }
     },
-    handleReprintOrder: function () {
+    handleReprintOrder () {
       this.$emit('rePrinter', {
         detail: ''
       });
     },
     // 查看物流
-    onExpress: function () {
+    onExpress () {
       this.$emit('express');
     },
     // 提交给快递员
-    onSubmit: function () {
+    onSubmit () {
       this.$emit('submit', {
         detail: ''
       });
     },
     // 再寄一单
-    onResend: function () {
+    onResend () {
       this.$emit('resend');
     },
     // 撤回订单
-    cancelProxyOrder: function () {
+    cancelProxyOrder () {
       this.$emit('cancelProxyOrder');
     }
-  },
-  watch: {
-    print: {
-      handler: function (newValue, oldValue) {
-        this.setData({
-          repeat: !newValue
-        });
-      },
-
-      immediate: true
-    },
-
-    list: {
-      handler: function (newValue, oldValue) {
-        this.setData({
-          lists: newValue || [{}]
-        });
-      },
-
-      immediate: true,
-      deep: true
-    }
   }
-};
+}
 </script>
 <style>
 .container {
@@ -759,7 +770,7 @@ export default {
 
 .copy-img::before {
   position: absolute;
-  content: "";
+  content: '';
   top: 0;
   left: 0;
   width: 17rpx;
@@ -770,7 +781,7 @@ export default {
 
 .copy-img::after {
   position: absolute;
-  content: "";
+  content: '';
   top: 6rpx;
   left: 6rpx;
   width: 16rpx;
