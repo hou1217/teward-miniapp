@@ -198,7 +198,7 @@ export default {
         sheetType: this.accountItem.electronicType === 4 ? 0 : this.accountItem.electronicType,
         sheetId: this.accountItem.electronicId,
         siteCode: this.accountItem.siteCode,
-        expressNo: this.accountItem.expressNo
+        expressNo: this.accountItem.expressCode
       }
       // if (this.accountItem.electronicType === 0 || this.accountItem.electronicType === 4) {
       // 	params = {
@@ -418,9 +418,8 @@ export default {
         sheetCode: accountItem.electronicAccount,
         sheetId: accountItem.electronicId,
         siteCode: accountItem.siteCode,
-        expressNo: accountItem.expressNo,
+        expressNo: accountItem.expressCode,
         shopId: accountItem.shopId,
-        vendorCode: accountItem.vendorCode,
         electronicType: accountItem.electronicType
       }).then(res => {
         if (res.status) {
