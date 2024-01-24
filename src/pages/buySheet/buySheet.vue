@@ -124,6 +124,7 @@ import { filterSpace } from '@/utils/regExps'
 import { getPayPrice } from '@/utils/service'
 import { yearActivitySwitch } from '@/utils/mixins/yearActivitySwitch'
 import { queryRechargeElectronicAccountListApi } from '@/api/sheetRecharge/index'
+import { getPlatform } from '@/utils/compatible'
 
 const app = getApp()
 export default {
@@ -142,6 +143,7 @@ export default {
   data() {
     return {
       pageName: 'buySheet',
+      platfrom: getPlatform(),
       dataType: 'user', // 数据源：用户绑定的面单 or 关键字搜索的面单
       objModel: {
         isFocus: false,
@@ -230,6 +232,9 @@ export default {
     const loginRes = await this.$handleUserLogin(false)
     if (loginRes && this.isFirstLoad) {
       await this.getActivityBase()
+      if (this.platfrom === 'alipay') {
+        this.isActivityWitch = false
+      }
       if (this.mfaGray && this.isActivityWitch) {
         this.topH = 398
       } else {
