@@ -329,9 +329,6 @@ export default {
     if (this.loginStauts) {
       if (this.isFirstLoad) {
         await this.getActivityBase()
-        if (this.platfrom === 'alipay') {
-          this.isActivityWitch = false
-        }
       }
 
       if (this.from === 'center' && this.isFirstLoad) {
