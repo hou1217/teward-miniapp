@@ -459,6 +459,7 @@ import {
   queryCurrentUserBindedSheet
 } from '@/utils/service.js'
 import hintDialog from '@/pages/buySheet/components/hintDialog.vue'
+import mobileVerification from '@/pages/buySheet/components/mobileVerification.vue'
 import { showToast, getQueryVariable } from '@/utils/util.js'
 import priceHint from '@/utils/mixins/priceHint.js'
 import {
@@ -472,7 +473,8 @@ const app = getApp()
 export default {
   components: {
     vanPopup,
-    hintDialog
+    hintDialog,
+    mobileVerification
   },
   mixins: [priceHint],
   props: {
@@ -586,7 +588,8 @@ export default {
       },
       shopIdTotal: {},
       myAccountPage: 0,
-      isScroll: false
+      isScroll: false,
+      timeoutId: null
     }
   },
   computed: {
@@ -609,6 +612,10 @@ export default {
   beforeMount() {},
   mounted() {
     this.onShowClone3389()
+  },
+  beforeDestroy() {
+    clearTimeout(this.timeoutId)
+    this.timeoutId = null
   },
   methods: {
     ...mapMutations(['SET_SITE_CHECKED_ACCOUNT', 'SET_SHEET_CHECKED_ACCOUNT', 'SET_PAY_PRICE_SITE']),
@@ -933,7 +940,10 @@ export default {
                   })
                 }
 
-                that.getProtocolSatffElectronicInfo()
+                clearTimeout(that.timeoutId)
+                that.timeoutId = setTimeout(() => {
+                  that.getProtocolSatffElectronicInfo()
+                }, 1500)
               })
             } else if (app.globalData.store.getters.grayMap && app.globalData.store.getters.grayMap.miniElectronic) {
               unbindElectronicAccount({
@@ -954,8 +964,10 @@ export default {
                     mask: true
                   })
                 }
-
-                that.getProtocolSatffElectronicInfo()
+                clearTimeout(that.timeoutId)
+                that.timeoutId = setTimeout(() => {
+                  that.getProtocolSatffElectronicInfo()
+                }, 1500)
               })
             } else {
               deleteElectronicInfo({
@@ -976,7 +988,10 @@ export default {
                   })
                 }
 
-                that.getProtocolSatffElectronicInfo()
+                clearTimeout(that.timeoutId)
+                that.timeoutId = setTimeout(() => {
+                  that.getProtocolSatffElectronicInfo()
+                }, 1500)
               })
             }
           }

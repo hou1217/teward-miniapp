@@ -70,7 +70,7 @@
     "@dcloudio/uni-quickapp-webview": "2.0.2-3090920231225001",
     "@dcloudio/uni-stacktracey": "2.0.2-3090920231225001",
     "@dcloudio/uni-stat": "2.0.2-3090920231225001",
-    "@vue/shared": "3.4.14",
+    "@vue/shared": "3.4.15",
     "core-js": "^3.6.5",
     "crypto-js": "^4.0.0",
     "dayjs": "^1.11.7",
