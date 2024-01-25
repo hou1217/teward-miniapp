@@ -237,7 +237,8 @@ import region from '@/components/region/region'
 import orderBill from '../../pages/components/billCode/index'
 import iIcon from '@/components/icon/index'
 import fixReceiveBtn from '../components/fixReceiveBtn/fixReceiveBtn'
-import { parseAddress, addInterceptors, checkBillCode, queryUpdateAddressRecord } from '@/utils/service'
+import { addInterceptors, checkBillCode, queryUpdateAddressRecord } from '@/utils/service'
+import { batchAnalysisAddressEnhancedApi } from '@/api/address'
 import { isBlank, isMobileOrTel, isMobile, formatDate } from '@/utils/util'
 import PrivacyPop from '@/components/privacyPop/privacyPopup.vue'
 
@@ -642,19 +643,19 @@ export default {
       }
 
       const param = {
-        address: before.join(';')
+        text: before.join(';')
       }
-      parseAddress(param)
+      batchAnalysisAddressEnhancedApi(param)
         .then(res => {
-          if (res.status) {
+          if (res.status && res.result && Array.isArray(res.result) && res.result.length > 0) {
             const temp = res.result[0]
             const address = this.receiveInfo
             address.name = temp.name || address.name
             address.phone = temp.phone || address.phone
-            address.province = temp.address.province || address.province
-            address.city = temp.address.city || address.city
-            address.district = temp.address.county || address.district
-            address.address = temp.address.detail.slice(0, 50) || address.address
+            address.province = temp.province || address.province
+            address.city = temp.city || address.city
+            address.district = temp.district || address.district
+            address.address = temp.address.slice(0, 50) || address.address
             this.setData(
               {
                 receiveInfo: address,
@@ -782,26 +783,28 @@ export default {
       uni.chooseLocation({
         success: res => {
           console.log(res)
-          parseAddress({
-            address: res.address
+          batchAnalysisAddressEnhancedApi({
+            text: res.address
           })
             .then(res => {
-              const address = res.result[0].address
-              this.setData(
-                {
-                  regionText:
-                    address.province && address.city && address.county
-                      ? `${address.province}-${address.city}-${address.county}`
-                      : '请选择省-市-区',
-                  'receiveInfo.province': address.province,
-                  'receiveInfo.city': address.city,
-                  'receiveInfo.district': address.county,
-                  'receiveInfo.address': address.detail
-                },
-                () => {
-                  this.validateCanConfirm()
-                }
-              )
+              if (res.status && res.result && Array.isArray(res.result) && res.result.length > 0) {
+                const temp = res.result[0]
+                this.setData(
+                  {
+                    regionText:
+                      temp.province && temp.city && temp.district
+                        ? `${temp.province}-${temp.city}-${temp.district}`
+                        : '请选择省-市-区',
+                    'receiveInfo.province': temp.province,
+                    'receiveInfo.city': temp.city,
+                    'receiveInfo.district': temp.district,
+                    'receiveInfo.address': temp.address
+                  },
+                  () => {
+                    this.validateCanConfirm()
+                  }
+                )
+              }
             })
             .catch(err => {
               uni.showToast({

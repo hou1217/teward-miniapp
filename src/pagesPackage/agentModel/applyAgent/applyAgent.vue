@@ -208,12 +208,8 @@
 <script>
 import region from '../../../components/region/region'
 // pagesPackage/agentModel/applyAgent/applyAgent.js
-import {
-  parseAddress,
-  addSupplierAgentRelationship,
-  miniUpdateAgentInfo,
-  getCustomerUserInfo
-} from '../../../utils/service'
+import { addSupplierAgentRelationship, miniUpdateAgentInfo, getCustomerUserInfo } from '../../../utils/service'
+import { batchAnalysisAddressEnhancedApi } from '@/api/address'
 import { isBlank, isMobileOrTel, validateAddress } from '../../../utils/util'
 import PrivacyPop from '@/components/privacyPop/privacyPopup.vue'
 
@@ -607,21 +603,23 @@ export default {
     location(e) {
       uni.chooseLocation({
         success: res => {
-          parseAddress({
-            address: res.address
+          batchAnalysisAddressEnhancedApi({
+            text: res.address
           })
             .then(res => {
-              const address = res.result[0].address
-              this.setData({
-                region:
-                  address.province && address.city && address.county
-                    ? `${address.province}-${address.city}-${address.county}`
-                    : '请选择省-市-区',
-                province: address.province,
-                city: address.city,
-                district: address.county,
-                address: address.detail
-              })
+              if (res.status && res.result && Array.isArray(res.result) && res.result.length > 0) {
+                const temp = res.result[0]
+                this.setData({
+                  region:
+                    temp.province && temp.city && temp.district
+                      ? `${temp.province}-${temp.city}-${temp.district}`
+                      : '请选择省-市-区',
+                  province: temp.province,
+                  city: temp.city,
+                  district: temp.district,
+                  address: temp.address
+                })
+              }
             })
             .catch(err => {
               uni.showToast({
@@ -641,21 +639,23 @@ export default {
     companyLocation(e) {
       uni.chooseLocation({
         success: res => {
-          parseAddress({
-            address: res.address
+          batchAnalysisAddressEnhancedApi({
+            text: res.address
           })
             .then(res => {
-              const address = res.result[0].address
-              this.setData({
-                companyRegion:
-                  address.province && address.city && address.county
-                    ? `${address.province}-${address.city}-${address.county}`
-                    : '请选择省-市-区',
-                companyProvince: address.province,
-                companyCity: address.city,
-                companyDistrict: address.county,
-                companyAddress: address.detail
-              })
+              if (res.status && res.result && Array.isArray(res.result) && res.result.length > 0) {
+                const temp = res.result[0]
+                this.setData({
+                  companyRegion:
+                    temp.province && temp.city && temp.district
+                      ? `${temp.province}-${temp.city}-${temp.district}`
+                      : '请选择省-市-区',
+                  companyProvince: temp.province,
+                  companyCity: temp.city,
+                  companyDistrict: temp.district,
+                  companyAddress: temp.address
+                })
+              }
             })
             .catch(err => {
               uni.showToast({
