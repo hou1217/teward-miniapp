@@ -6,7 +6,7 @@ const { zcat } = require('./zcat.uni.min.js')
 
 const CONTENT_TYPE = 'application/x-www-form-urlencoded; charset=UTF-8'
 
-export const ENV = 'pro'
+export const ENV = 'test'
 export const version = 'V3.256.2'
 
 const TAG = uni.getStorageSync('TAGValue') || 'kdgjv325620fat'
@@ -948,7 +948,7 @@ export const addOrder = params => {
 // export const parseAddress = params => {
 //   params.order = 2
 //   return invokeAuthenticate(`${baseUrl}/batchAnalysisAddressEnhanced`, { data: params })
-// } 
+// }
 // 获取寄件人地址簿
 
 export const getSenderAddess = params => {
