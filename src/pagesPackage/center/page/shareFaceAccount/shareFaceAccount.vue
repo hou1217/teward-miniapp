@@ -233,7 +233,7 @@ export default {
       this.setData({
         moreOptionsState: false,
         useRemarkVisible: !this.useRemarkVisible,
-        useRemark: ''
+        useRemark: this.listItem?.useRemark || ''
       })
     },
 
