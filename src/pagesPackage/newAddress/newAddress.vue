@@ -151,7 +151,8 @@ import {
   isHasInfo,
   showTip
 } from '@/utils/util'
-import { addOrUpdateAddress, parseAddress } from '@/utils/service'
+import { addOrUpdateAddress } from '@/utils/service'
+import { batchAnalysisAddressEnhancedApi } from '@/api/address'
 import { filterSpace, filterSpaceAll, filterEmoji } from '@/utils/regExps'
 import { isAllFullS } from '@/utils/validateInfo'
 import PrivacyPop from '@/components/privacyPop/privacyPopup.vue'
@@ -412,13 +413,13 @@ export default {
         }
       }
       const param = {
-        address: before.join(';')
+        text: before.join(';')
       }
-      parseAddress(param)
+      batchAnalysisAddressEnhancedApi(param)
         .then(res => {
-          if (res.status) {
+          if (res.status && res.result && Array.isArray(res.result) && res.result.length > 0) {
             const temp = res.result[0]
-            parseAddAddress(temp.address)
+            parseAddAddress(temp)
             this.$refs.regionRef.updateRegion() // const address = this.address
             const address = {}
             if (temp.name) {
@@ -427,25 +428,25 @@ export default {
             if (temp.phone) {
               address.phone = temp.phone
             }
-            if (temp.address && temp.address.province) {
-              address.province = temp.address.province
+            if (temp.province) {
+              address.province = temp.province
             }
-            if (temp.address && temp.address.city) {
-              address.city = temp.address.city
+            if (temp.city) {
+              address.city = temp.city
             }
-            if (temp.address && temp.address.county) {
-              address.district = temp.address.county
+            if (temp.district) {
+              address.district = temp.district
             }
-            if (temp.address && temp.address.detail) {
-              address.address = temp.address.detail.slice(0, 50)
+            if (temp.address) {
+              address.address = temp.address.slice(0, 50)
             }
             this.address = {
               ...this.address,
               ...address
             }
             this.regionText =
-              temp.address.province && temp.address.city && temp.address.county
-                ? `${temp.address.province}-${temp.address.city}-${temp.address.county}`
+              temp.province && temp.city && temp.district
+                ? `${temp.province}-${temp.city}-${temp.district}`
                 : '请选择省-市-区'
             // 效验
             this.validateForm()
@@ -481,25 +482,27 @@ export default {
     locationAddress() {
       uni.chooseLocation({
         success: res => {
-          parseAddress({
-            address: res.address
+          batchAnalysisAddressEnhancedApi({
+            text: res.address
           })
             .then(res => {
-              const address = res.result[0].address
-              parseAddAddress(address)
-              this.$refs.regionRef.updateRegion()
-              this.address = {
-                ...this.address,
-                province: address.province,
-                city: address.city,
-                district: address.county,
-                address: address.detail
+              if (res.status && res.result && Array.isArray(res.result) && res.result.length > 0) {
+                const temp = res.result[0]
+                parseAddAddress(temp)
+                this.$refs.regionRef.updateRegion()
+                this.address = {
+                  ...this.address,
+                  province: temp.province,
+                  city: temp.city,
+                  district: temp.district,
+                  address: temp.address
+                }
+                this.regionText =
+                  temp.province && temp.city && temp.district
+                    ? `${temp.province}-${temp.city}-${temp.district}`
+                    : '请选择省-市-区'
+                this.validateForm()
               }
-              this.regionText =
-                address.province && address.city && address.county
-                  ? `${address.province}-${address.city}-${address.county}`
-                  : '请选择省-市-区'
-              this.validateForm()
             })
             .catch(err => {
               showTip('定位失败，请重试', '', 2000)
