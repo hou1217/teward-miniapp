@@ -1,15 +1,14 @@
 <template>
-  <view v-if="JSON.stringify(orderInfo) !== '{}'"
-        class="container">
+  <view v-if="JSON.stringify(orderInfo) !== '{}'" class="container">
     <view
-      v-if="!(print && ( lists[0].plateFormId === 'TaoBao' || lists[0].plateFormId === 'Vdian'))"
-          class="content_box">
+      v-if="!(print && (lists[0].plateFormId === 'TaoBao' || lists[0].plateFormId === 'Vdian'))"
+      class="content_box"
+    >
       <image class="img" src="/static/pages/images/ji.png"></image>
       <view class="content">
         <text class="name">{{ orderInfo.sendMan }}</text>
         <text class="mobile">{{ orderInfo.sendMobile ? orderInfo.sendMobile : orderInfo.sendPhone }}</text>
-        <view v-if="orderInfo.sendProvince"
-              class="area">
+        <view v-if="orderInfo.sendProvince" class="area">
           {{ orderInfo.sendProvince }}-{{ orderInfo.sendCity }}-{{ orderInfo.sendCounty }}
         </view>
         <view class="addr">{{ orderInfo.sendAddress }}</view>
@@ -26,8 +25,7 @@
 					<image v-else src="/static/images/icon_kai@2x.png" class="eyes-image" @tap="hiddenInfo('rec')">
 					</image>
 				</view> -->
-        <view v-if="orderInfo.recProvince"
-              class="area">
+        <view v-if="orderInfo.recProvince" class="area">
           {{ orderInfo.recProvince }}-{{ orderInfo.recCity }}-{{ orderInfo.recCounty }}
         </view>
         <view class="addr">{{ orderInfo.recAddress }}</view>
@@ -73,17 +71,15 @@
       </view>
       <view>
         <text class="label">快递服务：</text>
-        <text v-if="billInfo && billInfo.billCode"
-              class="addr">
-          <text v-for="item in billInfo.billIncrementDtoList"
-                :key="item.increType"
-                style="padding-right: 20rpx;">{{getIncrement2(item)}}</text>
+        <text v-if="billInfo && billInfo.billCode" class="addr">
+          <text v-for="item in billInfo.billIncrementDtoList" :key="item.increType" style="padding-right: 20rpx;">{{
+            getIncrement2(item)
+          }}</text>
         </text>
-        <text v-else
-              class="addr">
-          <text v-for="item in orderIncrementList"
-                :key="item.increType"
-                style="padding-right: 20rpx;">{{getIncrement(item)}}</text>
+        <text v-else class="addr">
+          <text v-for="item in orderIncrementList" :key="item.increType" style="padding-right: 20rpx;">{{
+            getIncrement(item)
+          }}</text>
         </text>
       </view>
     </view>
@@ -158,24 +154,39 @@
       </view>
       <view>
         <text class="label">订单来源：</text>
-        <text v-if="orderInfo.orderChannel == 3"
-              class="addr">微商订单</text>
+        <text v-if="orderInfo.orderChannel == 3" class="addr">微商订单</text>
         <text v-else class="addr">{{ orderInfo.platformId }}</text>
       </view>
     </view>
     <view v-if="buttonShow">
       <view v-if="print" :class="from !== 'myBuys' ? 'bottom' : ''">
         <view
-          v-if="lists[0].plateFormId !== 'TaoBao' && lists[0].platStatus !== '0' && from !== 'myBuys' && orderInfo.agentStatus !== 1 && orderInfo.agentStatus !== 3"
+          v-if="
+            lists[0].plateFormId !== 'TaoBao' &&
+              lists[0].platStatus !== '0' &&
+              from !== 'myBuys' &&
+              orderInfo.agentStatus !== 1 &&
+              orderInfo.agentStatus !== 3
+          "
           class="more"
-              @tap.stop.prevent="onMore">
+          @tap.stop.prevent="onMore"
+        >
           <image class="moreImage" src="/static/images/more_point.png"></image>
         </view>
         <view class="bottomRight">
           <view
-            v-if="lists[0].plateFormId !== 'TaoBao' && orderInfo.platformId === '线下订单' && lists[0].agentStatus !== 1 && lists[0].agentStatus !== 3 && orderInfo.printStatus !== '3' && from !== 'myBuys' && orderInfo.status != '1' && orderInfo.status !== '0' && orderInfo.agentStatus !== 10"
-                class="white"
+            v-if="
+              lists[0].plateFormId !== 'TaoBao' &&
+                orderInfo.platformId === '线下订单' &&
+                lists[0].agentStatus !== 1 &&
+                lists[0].agentStatus !== 3 &&
+                orderInfo.printStatus !== '3' &&
+                from !== 'myBuys' &&
+                orderInfo.status != '1' &&
+                orderInfo.status !== '0' &&
+                orderInfo.agentStatus !== 10
             "
+            class="white"
             @tap="editOrder"
           >
             编辑快递
@@ -196,9 +207,14 @@
           </view>
           <!-- <view wx:if="{{lists[0].plateFormID === 'miniapp' && lists[0].platStatus === '0'}}" class='default'>打印</view> -->
           <view
-            v-if="lists[0].platStatus !== '0' && from !== 'myBuys' && orderInfo.agentStatus !== 1 && orderInfo.agentStatus !== 3 && orderInfo.agentStatus !== 10"
-                class="primary"
+            v-if="
+              lists[0].platStatus !== '0' &&
+                from !== 'myBuys' &&
+                orderInfo.agentStatus !== 1 &&
+                orderInfo.agentStatus !== 3 &&
+                orderInfo.agentStatus !== 10
             "
+            class="primary"
             @tap.stop.prevent="handlePrintOrder"
           >
             打印
@@ -219,9 +235,7 @@
 
       <!-- 已打印订单详情 -->
       <view v-if="!print" class="bottom">
-        <view v-if="lists[0].plateFormId !== 'TaoBao'"
-              class="white"
-              @tap.stop.prevent="onResend">再寄一单</view>
+        <view v-if="lists[0].plateFormId !== 'TaoBao'" class="white" @tap.stop.prevent="onResend">再寄一单</view>
         <view class="white" @tap.stop.prevent="handleReprintOrder">原单重打</view>
         <view class="primary" @tap.stop.prevent="onExpress">查看物流</view>
       </view>
@@ -231,10 +245,8 @@
 
 <script>
 import dayjs from 'dayjs'
-import {
-  pageAddress
-} from '@/utils/service';
-import printOrder from '@/service/print';
+import { pageAddress } from '@/utils/service'
+import printOrder from '@/service/print'
 
 const utils = require('@/utils/util')
 // const app = getApp();
@@ -308,13 +320,13 @@ export default {
         color: 'black',
         debug: false,
 
-        onValid() { },
+        onValid() {},
 
-        onInvalid() { },
+        onInvalid() {},
 
-        onSuccess() { },
+        onSuccess() {},
 
-        onError() { }
+        onError() {}
       },
       incrementList: {
         1: '代收',
@@ -346,33 +358,31 @@ export default {
       baojiaMoney: '',
       daofuMoney: '',
       localIp: ''
-    };
+    }
   },
   watch: {
     print: {
-      handler (newValue, oldValue) {
+      handler(newValue, oldValue) {
         this.setData({
           repeat: !newValue
-        });
+        })
       },
 
       immediate: true
     },
 
     list: {
-      handler (newValue, oldValue) {
+      handler(newValue, oldValue) {
         this.setData({
           lists: newValue || [{}]
-        });
+        })
       },
 
       immediate: true,
       deep: true
     }
   },
-  mounted: () => {
-
-  },
+  mounted: () => {},
 
   methods: {
     copyOrderId(value) {
@@ -384,7 +394,7 @@ export default {
       this.efaceList = e.detail.efaceList
       this.selectEface = e.detail.selectEface
       this.privateList = e.detail.privateList
-      this.executePrint(false);
+      this.executePrint(false)
     },
     handleSurePrint(e) {
       console.log(e)
@@ -394,122 +404,119 @@ export default {
       this.daishouMoney = e.detail.daishouMoney
       this.baojiaMoney = e.detail.baojiaMoney
       this.daofuMoney = e.detail.daofuMoney
-      this.executePrint(false);
+      this.executePrint(false)
     },
     getIncrement(item) {
       if (item.increType === 1 || item.increType === 3 || item.increType === 6) {
-        return `${this.incrementList[item.increType]  }(金额：${  item.money  }）`;
-      } 
-        return this.incrementList[item.increType];
-      
+        return `${this.incrementList[item.increType]}(金额：${item.money}）`
+      }
+      return this.incrementList[item.increType]
     },
     getIncrement2(item) {
       if (item.increType === 12 || item.increType === 13 || item.increType === 14) {
-        return `${this.incrementList2[item.increType]  }(金额：${  item.increValue  }）`;
-      } 
-        return this.incrementList2[item.increType];
-      
+        return `${this.incrementList2[item.increType]}(金额：${item.increValue}）`
+      }
+      return this.incrementList2[item.increType]
     },
     // 更多操作
-    onMore (e) {
-      console.log(this.from);
+    onMore(e) {
+      console.log(this.from)
       this.$emit('more', {
         detail: {
           canShowFaceBtn: false
         }
-      });
+      })
     },
-    editOrder () {
-      this.$emit('edit');
+    editOrder() {
+      this.$emit('edit')
     },
     async handlePrintOrder() {
-		console.log(this.lists[0].plateFormId)
-		if (this.lists[0].plateFormId === 'TaoBao') {
-			const addressRes = await pageAddress({
-				type: 1,
-				keyword: '',
-				pageSize: 10,
-				current: 1
-			})
-			console.log('addressRes', addressRes)
-			if (!addressRes.status) {
-				uni.showToast({
-					title: addressRes.message,
-					icon: 'none',
-					mask: true
-				});
-				return
-			}
-			if (addressRes.list.length === 0) {
-				uni.showModal({
-					title: '提示',
-					content: '当前账号没有发件人，请先去维护发件人',
-					confirmText: '去维护',
-					cancelText: '取消',
-					cancelColor: '#333333',
-					confirmColor: '#0659EE',
-					success(res) {
-						if (res.confirm) {
-							uni.navigateTo({
-								url: `/pagesPackage/sendAddressBook/sendAddressBook`
-							});
-						} else if (res.cancel) {
-
-						}
-					}
-				});
-				return false;
-			} if (addressRes.list.length > 1) {
-				if (!addressRes.list[0].isdefault) {
-					uni.showModal({
-						title: '提示',
-						content: '当前账号没有默认发件人',
-						confirmText: '去设置',
-						cancelText: '取消',
-						cancelColor: '#333333',
-						confirmColor: '#0659EE',
-						success(res) {
-							if (res.confirm) {
-								uni.navigateTo({
-									url: `/pagesPackage/sendAddressBook/sendAddressBook`
-								});
-							} else if (res.cancel) {
-
-							}
-						}
-					});
-					return false;
-				}
-			}
-		}
+      console.log(this.lists[0].plateFormId)
+      if (this.lists[0].plateFormId === 'TaoBao') {
+        const addressRes = await pageAddress({
+          type: 1,
+          keyword: '',
+          pageSize: 10,
+          current: 1
+        })
+        console.log('addressRes', addressRes)
+        if (!addressRes.status) {
+          uni.showToast({
+            title: addressRes.message,
+            icon: 'none',
+            mask: true
+          })
+          return
+        }
+        if (addressRes.list.length === 0) {
+          uni.showModal({
+            title: '提示',
+            content: '当前账号没有发件人，请先去维护发件人',
+            confirmText: '去维护',
+            cancelText: '取消',
+            cancelColor: '#333333',
+            confirmColor: '#0659EE',
+            success(res) {
+              if (res.confirm) {
+                uni.navigateTo({
+                  url: `/pagesPackage/sendAddressBook/sendAddressBook`
+                })
+              } else if (res.cancel) {
+              }
+            }
+          })
+          return false
+        }
+        if (addressRes.list.length > 1) {
+          if (!addressRes.list[0].isdefault) {
+            uni.showModal({
+              title: '提示',
+              content: '当前账号没有默认发件人',
+              confirmText: '去设置',
+              cancelText: '取消',
+              cancelColor: '#333333',
+              confirmColor: '#0659EE',
+              success(res) {
+                if (res.confirm) {
+                  uni.navigateTo({
+                    url: `/pagesPackage/sendAddressBook/sendAddressBook`
+                  })
+                } else if (res.cancel) {
+                }
+              }
+            })
+            return false
+          }
+        }
+      }
       if (this.billInfo.billCode) {
         this.$emit('hasBillPrint')
       } else {
-        this.printOrder(false);
+        this.printOrder(false)
       }
     },
-    handleReprintOrder () {
+    handleReprintOrder() {
       this.$emit('rePrinter', {
         detail: ''
-      });
+      })
     },
     // 查看物流
-    onExpress () {
-      this.$emit('express');
+    onExpress() {
+      this.$emit('express')
     },
     // 提交给快递员
-    onSubmit () {
+    onSubmit() {
       this.$emit('submit', {
         detail: ''
-      });
+      })
     },
     // 再寄一单
-    onResend () {
-      this.$emit('resend');
+    onResend() {
+      this.$emit('resend')
     },
     // 撤回订单
-    cancelProxyOrder () {
-      this.$emit('cancelProxyOrder');
+    cancelProxyOrder() {
+      this.$emit('cancelProxyOrder')
     }
   }
 }
