@@ -7,6 +7,6 @@ import { baseUrl, invokeAuthenticateMore } from '@/utils/service'
 
 // 地址解析
 export const batchAnalysisAddressEnhancedApi = params => {
-  params.order = 2
+  params.grayKey = 'order'
   return invokeAuthenticateMore(`${baseUrl}/batchAnalysisAddressEnhanced`, { data: params }, '1')
 }

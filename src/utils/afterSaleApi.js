@@ -21,7 +21,7 @@ export const getMerchantEnumMapApi = params => {
 
 // 解析地址
 export const analysisAddressApi = params => {
-  params.aftersale = 1
+  params.grayKey = 'aftersale'
   return invokeAuthenticate(`${baseUrl}/batchAnalysisAddressEnhanced`, { data: params }, '1')
 }
 
