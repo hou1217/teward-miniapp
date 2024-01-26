@@ -9,7 +9,7 @@ const CONTENT_TYPE = 'application/x-www-form-urlencoded; charset=UTF-8'
 export const ENV = 'pro'
 export const version = 'V3.256.2'
 
-const TAG = uni.getStorageSync('TAGValue') || 'kdgjv32562fat'
+const TAG = uni.getStorageSync('TAGValue') || 'kdgjv325620fat'
 
 export const pageUrl = {
   dev: 'https://base-exsteward-dme.test.ztosys.com',
@@ -208,7 +208,7 @@ function invokeAsync(url, params) {
       const isReRquest = (params.header || {})['origin-request-unique-identification'] // 是重新请求
       const questToken =  (params.header || {})['X-Token']
       const userDto = dto.getUserDto // 本地Xtoken
-      
+
       if((err.statusCode === 401 || err.status === 401) && !isRefrehToken && !isReRquest) {
 
         // 当前请求token和本地存储的token不一致时，说明是token已经刷新过了，可直接再次补发请求
@@ -234,7 +234,7 @@ function invokeAsync(url, params) {
                   ...userDto,
                   xToken: result.token
                 }
-                
+
                 // 请求中有待重新请求的，遍历请求且清除请求队列
                 setTimeout(() => {
                     if(Object.keys(needRefreshRequestArray).length>0){
@@ -251,7 +251,7 @@ function invokeAsync(url, params) {
                     needRefreshRequestArray = {}
                     tokenUpdateing = false
                 }, 200);
-                
+
                 if (!params.header) params.header = {}
                 params.header['origin-request-unique-identification'] = getUUID()
                 params.header['X-Token'] = result.token
@@ -276,11 +276,11 @@ function invokeAsync(url, params) {
               })
             })
         }
-       
+
       } else {
         reject(err)
       }
-      
+
     })
   })
 }
@@ -948,7 +948,7 @@ export const addOrder = params => {
 // export const parseAddress = params => {
 //   params.order = 2
 //   return invokeAuthenticate(`${baseUrl}/batchAnalysisAddressEnhanced`, { data: params })
-// } 
+// }
 // 获取寄件人地址簿
 
 export const getSenderAddess = params => {
@@ -1348,7 +1348,7 @@ export const queryShareAccount = params => {
 } // 生成分享面单小程序码
 
 export const generateSheetshareCode = params => {
-  return invokeAuthenticate(`${baseUrl}/generateSheetshareCode`, { data: params }, '1')
+  return invokeAuthenticateMore(`${baseUrl}/generateSheetshareCode`, { data: params }, '1')
 } // 绑定分享面单的关系 addShareAccount
 
 export const addShareAccount = params => {

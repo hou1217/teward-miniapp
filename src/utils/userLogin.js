@@ -50,6 +50,7 @@ export const handleUserLogin = async (showAlert = true, cancelUrl = null) => {
       return false
     }
     try {
+      console.log('----00')
       // 是否授权
       // #ifdef MP-WEIXIN
       const wxUeserRes = await wxGetUserInfo()
@@ -58,7 +59,7 @@ export const handleUserLogin = async (showAlert = true, cancelUrl = null) => {
         return false
       }
       // #endif
-
+      console.log('----11')
       // 获取登录凭证
       const wxLoginRes = await wxLogin()
       if (!wxLoginRes) {
@@ -66,6 +67,7 @@ export const handleUserLogin = async (showAlert = true, cancelUrl = null) => {
         return false
       }
 
+      console.log('----22')
       // 支付宝登录
       // #ifdef MP-ALIPAY
       const alipayLoginRes = await alipayLogin(wxLoginRes)
@@ -74,7 +76,7 @@ export const handleUserLogin = async (showAlert = true, cancelUrl = null) => {
         return false
       }
       // #endif
-
+      console.log('----33')
       // 微信登录获取用户信息
       // #ifdef MP-WEIXIN
       const miniappLoginRes = await miniappLogin(wxLoginRes)
