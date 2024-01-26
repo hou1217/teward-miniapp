@@ -61,7 +61,7 @@
         <input
           type="text"
           placeholder="请输入备注信息"
-          maxlength="20"
+          maxlength="15"
           :value="useRemark"
           @input="handleUseRemarkInput"
         />
