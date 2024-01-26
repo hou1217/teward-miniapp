@@ -610,7 +610,6 @@ import {
   addOrderMiniNew,
   getDefaultSendAddress,
   selectOrderInfoV2,
-  parseAddress,
   setUserHobby,
   zztOrderNumberBat,
   printOrders,
@@ -624,6 +623,7 @@ import {
   cloudPrintScan,
   getUserElectrialInfoMini
 } from '@/utils/service'
+import { batchAnalysisAddressEnhancedApi } from '@/api/address'
 import {
   isBlank,
   isMobile,
@@ -1577,16 +1577,16 @@ export default {
             return
           }
 
-          parseAddress({
-            address: copyText.data
+          batchAnalysisAddressEnhancedApi({
+            text: copyText.data
           }).then(res => {
             if (res.status) {
               const result = res.result && Array.isArray(res.result) ? res.result : []
               if (result.length > 0) {
                 const item = result[0] ? result[0] : {}
-                const address = item.address ? item.address : {}
-                parseAddAddress(address)
-                if (!(address && address.province && address.city && address.county)) {
+                // const address = item.address ? item.address : {}
+                parseAddAddress(item)
+                if (!(item && item.province && item.city && item.district)) {
                   return
                 }
 
@@ -1596,17 +1596,17 @@ export default {
                     app.globalData.store.getters.grayMap && app.globalData.store.getters.grayMap.grayForPhoneSplit
                       ? changeTel(item.phone)
                       : item.phone,
-                  province: address.province,
-                  city: address.city,
-                  district: address.county,
-                  address: address.detail,
+                  province: item.province,
+                  city: item.city,
+                  district: item.district,
+                  address: item.address,
                   goodsType: '生活用品',
                   packageCount: 1,
                   weight: 1,
                   remark: ''
                 }
 
-                if (validateAddress(address.province, address.city, address.county) !== '') {
+                if (validateAddress(item.province, item.city, item.district) !== '') {
                   temp.province = ''
                   temp.city = ''
                   temp.district = ''
@@ -1638,7 +1638,7 @@ export default {
                 }
 
                 if (
-                  validateAddress(address.province, address.city, address.county) === '' &&
+                  validateAddress(item.province, item.city, item.district) === '' &&
                   (isMobile(item.phone) || isMobileOrTelAndVirtualTel(item.phone)) &&
                   !isBlank(temp.name) &&
                   !isBlank(temp.address) &&

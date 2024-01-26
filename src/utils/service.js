@@ -945,9 +945,11 @@ export const addOrder = params => {
   return invokeAuthenticate(`${baseUrl}/addOrder`, { data: params })
 } // 智能解析
 
-export const parseAddress = params => {
-  return invokeAuthenticate(`${baseUrl}/parseAddress`, { data: params })
-} // 获取寄件人地址簿
+// export const parseAddress = params => {
+//   params.order = 2
+//   return invokeAuthenticate(`${baseUrl}/batchAnalysisAddressEnhanced`, { data: params })
+// } 
+// 获取寄件人地址簿
 
 export const getSenderAddess = params => {
   return invokeAuthenticate(`${baseUrl}/getSenderAddess`, { data: params })
