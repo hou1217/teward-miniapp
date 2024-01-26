@@ -211,9 +211,10 @@ export default {
         return
       }
       try {
-        const { status, message, result } = await analysisAddressApi({ address: this.analisisText })
-        if (status && result) {
-          const { name, phone, province, city, district, address } = result
+        const { status, message, result } = await analysisAddressApi({ text: this.analisisText })
+        if (status && result && Array.isArray(result) && result.length > 0) {
+          const temp = result[0] ? result[0] : {}
+          const { name, phone, province, city, district, address } = temp
           this.subForm.newReceiverName = name
           this.subForm.newReceiverPhone = phone
           this.subForm.newReceiverProvince = province

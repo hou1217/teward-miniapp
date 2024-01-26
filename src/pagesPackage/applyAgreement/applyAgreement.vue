@@ -246,7 +246,8 @@
 <script>
 import region from '@/components/region/region'
 import vanPopup from '@/components/popup/index'
-import { parseAddress, applyProtocol, login, wxGetUserInfo, miniRealName } from '@/utils/service'
+import { applyProtocol, login, wxGetUserInfo, miniRealName } from '@/utils/service'
+import { batchAnalysisAddressEnhancedApi } from '@/api/address'
 import { isIdCard, isBlank, showTip, isMobile } from '@/utils/util'
 import { filterSpaceAll, filterSpace, chineseDian } from '@/utils/regExps'
 import { isEmpty } from '@/utils/lang'
@@ -655,21 +656,23 @@ export default {
     location: function() {
       uni.chooseLocation({
         success: res => {
-          parseAddress({
-            address: res.address
+          batchAnalysisAddressEnhancedApi({
+            text: res.address
           })
             .then(res => {
-              const address = res.result[0].address
-              this.setData({
-                region:
-                  address.province && address.city && address.county
-                    ? `${address.province}-${address.city}-${address.county}`
-                    : '请选择省-市-区',
-                province: address.province,
-                city: address.city,
-                district: address.county,
-                address: address.detail
-              })
+              if (res.status && res.result && Array.isArray(res.result) && res.result.length > 0) {
+                const temp = res.result[0]
+                this.setData({
+                  region:
+                    temp.province && temp.city && temp.district
+                      ? `${temp.province}-${temp.city}-${temp.district}`
+                      : '请选择省-市-区',
+                  province: temp.province,
+                  city: temp.city,
+                  district: temp.district,
+                  address: temp.address
+                })
+              }
             })
             .catch(err => {
               uni.showToast({
