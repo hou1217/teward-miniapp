@@ -1,7 +1,7 @@
 import { wxGetUserInfo, miniappLogin, wxLogin, alipayLogin } from '@/utils/service'
 
 let handleFlag = true // 解决同时调用多次用户信息接口，避免重复弹窗
-const handleAlertLogin = (cancelUrl = null) => {
+export const handleAlertLogin = (cancelUrl = null) => {
   uni.showModal({
     title: '温馨提示',
     content: '登录后才可进行更多操作，请登录',
