@@ -11,6 +11,7 @@
 
 <script>
 import { yearShareUrl, getToken } from '@/utils/service'
+import { handleAlertLogin } from '@/utils/userLogin'
 import { h5Count } from '@/utils/util'
 
 const app = getApp()
@@ -44,11 +45,12 @@ export default {
     this.options = options
 
     // 查询登陆情况
-    const loginRes = await this.$handleUserLogin(true)
+    const loginRes = await this.$handleUserLogin(false)
     this.isShow = !!loginRes
     if (loginRes) {
       this.applyUrl(this.options)
     } else {
+      handleAlertLogin()
       uni.hideLoading()
     }
     if (options && options.scene) {
@@ -67,10 +69,12 @@ export default {
   async onShow() {
     if (!this.isFirstLoad) {
       // 查询登陆情况
-      const loginRes = await this.$handleUserLogin(true)
+      const loginRes = await this.$handleUserLogin(false)
       this.isShow = !!loginRes
       if (loginRes && !this.scene) {
         this.applyUrl(this.options)
+      } else if (!loginRes) {
+        handleAlertLogin()
       }
     }
     this.isFirstLoad = false

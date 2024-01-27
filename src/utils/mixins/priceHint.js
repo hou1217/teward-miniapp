@@ -114,7 +114,7 @@ export default {
           }
         }
       }
-      this.$refs.mobilePopup.open()
+      this.$refs.mobilePopup && this.$refs.mobilePopup.open()
     },
     async showReminderSite() {
       if (this.isNewReminderSite) {

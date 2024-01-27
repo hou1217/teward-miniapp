@@ -1,6 +1,10 @@
+<!--
+ * @Descripttion: 
+ * @Author: huahongbo
+ * @Date: 2023-12-29 15:13:16
+-->
 <template>
-  <e-face-account-new v-if="isNew" ref="eFaceAccount" :from="from" :source="source"></e-face-account-new>
-  <e-face-account-old v-else ref="eFaceAccount" :from="from" :source="source"></e-face-account-old>
+  <e-face-account-new ref="eFaceAccount" :from="from" :source="source"></e-face-account-new>
 </template>
 
 <script>
@@ -15,7 +19,7 @@ export default {
   },
   data() {
     return {
-      isNew: app.globalData.store.getters.grayMap && app.globalData.store.getters.grayMap.pageElectronicMiniAndAppGray,
+      // isNew: app.globalData.store.getters.grayMap && app.globalData.store.getters.grayMap.pageElectronicMiniAndAppGray,
       // isNew: false,
       from: null,
       source: null

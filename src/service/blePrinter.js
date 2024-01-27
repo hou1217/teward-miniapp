@@ -292,7 +292,7 @@ class BleUtil {
     })
   }
 
-  createBLEConnection(printer) {
+  createBLEConnection(printer, mtu = 300) {
     return new Promise((resolve, reject) => {
       const that = this
       uni.showLoading({
@@ -304,6 +304,16 @@ class BleUtil {
         deviceId: printer.deviceId,
         success(res) {
           console.log('创建连接的结果', res)
+          uni.setBLEMTU({
+            deviceId: printer.deviceId,
+            mtu,
+            success(MTURes) {
+              console.log('setBLEMTU success', MTURes)
+            },
+            fail(MTURes) {
+              console.log('setBLEMTU fail', MTURes)
+            }
+          })
           uni.getBLEDeviceServices({
             deviceId: printer.deviceId,
             async success(res) {
