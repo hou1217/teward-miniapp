@@ -6,8 +6,8 @@ const { zcat } = require('./zcat.uni.min.js')
 
 const CONTENT_TYPE = 'application/x-www-form-urlencoded; charset=UTF-8'
 
-export const ENV = 'pro'
-export const version = 'V3.256.2'
+export const ENV = 'test'
+export const version = 'V3.309.0'
 
 const TAG = uni.getStorageSync('TAGValue') || 'kdgjv325620fat'
 
