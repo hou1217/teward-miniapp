@@ -260,7 +260,6 @@ export default {
     })
 
     if (!app.globalData.store.getters.mobile) {
-      return
     }
 
     // this.changeCodeImage()
@@ -1073,7 +1072,6 @@ export default {
       })
 
       if (!app.globalData.store.getters.mobile) {
-        return
       }
 
       // this.changeCodeImage()
