@@ -195,7 +195,7 @@ export default {
     /* textarea */
     .analysis-wrap-textarea {
       width: 100%;
-      height: 90rpx;
+      height: 180rpx;
       box-sizing: border-box;
       font-size: 28rpx;
       line-height: 36rpx;
@@ -209,7 +209,7 @@ export default {
     }
 
     .placeholder {
-      height: 90rpx;
+      height: 180rpx;
       color: $--color-text-disabled !important;
       font-size: 28rpx;
       line-height: 36rpx;
