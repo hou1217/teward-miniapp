@@ -68,11 +68,13 @@
 </template>
 
 <script>
+import dayjs from 'dayjs'
 import ChangeAdressOrPhone from './component/changeAdressOrPhone'
 import DamagedAndLost from './component/damagedAndLost'
 import Reback from './component/reback'
 import Press from './component/press'
 import { yearActivitySwitch } from '@/utils/mixins/yearActivitySwitch'
+import { getPropertiesFromApollo } from '@/utils/service'
 import {
   getMerchantEnumMapApi,
   createWorkOrderApi,
@@ -91,7 +93,8 @@ import {
   dispatch_drop_in,
   customer_other_send_site,
   editChildren,
-  get_pick_up_code
+  get_pick_up_code,
+  holidayTimes
 } from './orderTypeMap'
 
 const app = getApp()
@@ -121,7 +124,8 @@ export default {
         billCode: undefined
       },
       isFirstLoad: true,
-      isLogin: false
+      isLogin: false,
+      holidayTimes
     }
   },
   computed: {
@@ -141,6 +145,8 @@ export default {
     }
   },
   async onShow() {
+    // 获取并不能理赔-丢失时间范围
+    this.geOptions()
     // 查询登陆情况
     const res = await this.$handleUserLogin()
     this.isLogin = !!res
@@ -216,7 +222,44 @@ export default {
         description: description || ''
       })
     },
+    // 获取极速理赔是否可支持
+    geOptions() {
+      getPropertiesFromApollo({
+        apolloKey: 'xcxgateway.fastClaimUnsupportDate'
+      }).then(res => {
+        if (res.status) {
+          this.holidayTimes = JSON.parse(res.result) || []
+        } else {
+          this.holidayTimes = []
+        }
+      })
+    },
+    isInTimeRange(start, end) {
+      if (!start || !end) {
+        return false
+      }
+      const startTime = dayjs(start).valueOf()
+      const sysTime = dayjs(end).valueOf()
+      const currentDate = dayjs(new Date()).valueOf()
+      return currentDate >= startTime && currentDate <= sysTime
+    },
+    // // 判断是否需要提示不支持技术理赔
+    checkFastClaimUnsupportDate(type) {
+      if (type !== 'claim_loss') {
+        // 不是理赔的，不做处理
+        return false
+      }
+      const foundData = this.holidayTimes.find(data => {
+        const item = this.isInTimeRange(data.start, data.end)
+        return item
+      })
+      if (!foundData) {
+        return false
+      }
+      return foundData
+    },
     async submitClaim() {
+      const that = this
       const orderTypeParent = this.curOrderType
       const orderType = this.$refs.reback.curReturnType
       const { billCode, linkManPhone, description, claimAmount } = this.$refs.reback.subForm
@@ -231,14 +274,38 @@ export default {
       console.log('isCanSubmit', isCanSubmit)
       if (!isCanSubmit) return
 
-      this.haddleSubmit({
-        orderTypeParent,
-        orderType,
-        billCode,
-        linkManPhone,
-        description: description || '',
-        claimAmount
-      })
+      // 理赔丢失
+      const flag = this.checkFastClaimUnsupportDate(orderType)
+      if (!flag) {
+        that.haddleSubmit({
+          orderTypeParent,
+          orderType,
+          billCode,
+          linkManPhone,
+          description: description || '',
+          claimAmount
+        })
+      } else {
+        uni.showModal({
+          content: flag.message || '不能享有极速理赔,是否继续提交？',
+          cancelText: '取消',
+          confirmText: '确认提交',
+          cancelColor: '#999',
+          confirmColor: '#006aff',
+          success(res) {
+            if (res.confirm) {
+              that.haddleSubmit({
+                orderTypeParent,
+                orderType,
+                billCode,
+                linkManPhone,
+                description: description || '',
+                claimAmount
+              })
+            }
+          }
+        })
+      }
     },
     submitEditer() {
       const orderTypeParent = this.curOrderType

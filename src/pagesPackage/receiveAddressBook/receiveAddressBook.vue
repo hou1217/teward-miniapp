@@ -260,10 +260,9 @@ export default {
     })
 
     if (!app.globalData.store.getters.mobile) {
-      return
     }
 
-    this.changeCodeImage()
+    // this.changeCodeImage()
   },
   /**
    * 监听页面显示
@@ -1010,7 +1009,7 @@ export default {
               confirmColor: '#0659EE'
             }) // 初始化查询条件
 
-            this.changeCodeImage()
+            // this.changeCodeImage()
             this.setData(
               {
                 nameOrMobileOrAddress: '',
@@ -1045,7 +1044,7 @@ export default {
           }
         })
         .catch(err => {
-          this.changeCodeImage()
+          // this.changeCodeImage()
           this.setData({
             captchaCode: '',
             // 图片验证码
@@ -1073,10 +1072,9 @@ export default {
       })
 
       if (!app.globalData.store.getters.mobile) {
-        return
       }
 
-      this.changeCodeImage()
+      // this.changeCodeImage()
     },
 
     /**
