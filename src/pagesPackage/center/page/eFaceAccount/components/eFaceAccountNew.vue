@@ -62,7 +62,7 @@
               <view class="account-bottom-right"></view>
             </view>
           </view>
-          <view v-if="item.electronicType === 4" class="list">
+          <view v-else-if="item.electronicType === 4" class="list">
             <view class="account-header">
               <view class="account-header-left">
                 <image class="account-type-icon" src="/pagesPackage/static/image/eface/xie.png"> </image>
@@ -101,6 +101,47 @@
                 >共享自“{{ item.shareFromUserName }}”的电子面单</view
               >
               <view v-else class="account-bottom-left">共享自他人的电子面单</view>
+            </view>
+          </view>
+          <view v-else class="list">
+            <view class="account-header">
+              <view class="account-header-left">
+                <image class="account-type-icon" :src="item.platformIconUrl"> </image>
+                <view class="account-type-text">{{item.platformName}}</view>
+              </view>
+              <view class="account-header-right">
+                <image
+                        v-if="item.shareFrom === 3"
+                        class="auth-type-icon"
+                        src="https://fscdn.zto.com/fs41/M09/D3/1E/CgRReWPBRFGAZUOKAAANs4uIAcU809.png"
+                >
+                </image>
+              </view>
+            </view>
+            <view class="account-content-info">
+              <image class="account-icon" :src="item.expressIconUrl"></image>
+              <view class="account-content">
+                <view class="account-company">{{ item.expressName }}</view>
+                <view class="account-detail">
+                  <view class="account-box">
+                    <view class="account-companyId">账号：{{ item.electronicAccount || '无' }}</view>
+                    <view v-if="item.electronicStatusStr" class="cooperation">
+                      <view class="teamwork" :class="[item.electronicStatusStr === '启用' ? '' : 'forbidden']">
+                        {{ item.electronicStatusStr === '启用' ? '启用' : '禁用' }}
+                      </view>
+                    </view>
+                  </view>
+
+                  <view class="account-count">{{ item.electronicAmountStr }} </view>
+                </view>
+              </view>
+            </view>
+            <view class="account-bottom">
+              <view v-if="item.shareFromUserName" class="account-bottom-left"
+              >共享自“{{ item.shareFromUserName }}”的电子面单</view
+              >
+              <view v-else class="account-bottom-left">共享自他人的电子面单</view>
+              <view class="account-bottom-right"></view>
             </view>
           </view>
         </view>
