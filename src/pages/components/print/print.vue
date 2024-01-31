@@ -261,16 +261,18 @@
             </view>
             <view class="eface-content-text">三、中通电子面单支持哪些服务</view>
             <view class="eface-content-text"
-              >1、标快：适合时效和服务要求较高的客户，我们对运输时效有承诺、派前联系客户确定派送方式、若需理赔可急速解决</view
+              >1、中通好快：在指定服务范围和寄递时间内收寄，实行标准定价，提供时效承诺，加以“时效保障”、“标准服务”、“快速理赔”为支撑为客户提供“稳定、安全、可靠”的高品质、门到门快递服务</view
             >
-            <view class="eface-content-text">2、特快：适合对时效要求极高的客户，包裹走航空线路，最快可实现当日达</view>
+            <view class="eface-content-text"
+              >2、中通飞快：在指定服务范围和寄递时间内收寄，由总部统一配置可开通线路的航空资源，加以“时效保障”、“标准服务”、“快速理赔”为支撑，建立起针对中高端客户市场标准时效快递产品</view
+            >
             <view class="eface-content-text"
               >3、代收：适合买卖双方需要担保方的情况，中通代您向客户收取货款，可选择1天或3天自动回款到您的账户，回款状态和账目实时可查，打消买卖双方的交易顾虑</view
             >
             <view class="eface-content-text">4、保价：适合价格较高，对安全性要求较高的客户，我们承诺保丢报损</view>
             <view class="eface-content-text">5、到付：适合买家承担物流费费用的场景</view>
             <view class="eface-content-text"
-              >6、尊享：适合服务要求较高的客户，派前联系客户确定派送方式、售后服务优先保障</view
+              >6、中通标快：针对中高端客户提供的派前电联、主动售后等多项高品质服务的增值服务产品</view
             >
             <view class="eface-content-text"
               >7、签单返还：适合文件等资料签收并返回的场景，保障往返运输的时效以及包裹的安全</view
@@ -1074,7 +1076,7 @@ export default {
         6: '保价'
       },
       incrementList2: {
-        0: '尊享',
+        0: '中通标快',
         1: '优鲜送',
         2: '星联',
         3: '当日达',
@@ -1083,8 +1085,8 @@ export default {
         7: '冷链尊享',
         8: '冷链优鲜送',
         9: 'VIP尊享',
-        10: '标快',
-        11: '特快',
+        10: '中通好快',
+        11: '中通飞快',
         12: '代收',
         13: '到付',
         14: '保价',
@@ -1439,7 +1441,7 @@ export default {
       ) {
         uni.showModal({
           title: '提示',
-          content: '尊享，标快和特快互斥，只能选择一种增值进行打印',
+          content: '中通标快，中通好快和中通飞快互斥，只能选择一种增值进行打印',
           confirmText: '我知道了',
           showCancel: false,
           confirmColor: '#0659EE',
@@ -1713,7 +1715,7 @@ export default {
       ) {
         uni.showModal({
           title: '提示',
-          content: '尊享，标快和特快互斥，只能选择一种增值进行打印',
+          content: '中通标快，中通好快和中通飞快互斥，只能选择一种增值进行打印',
           confirmText: '我知道了',
           showCancel: false,
           confirmColor: '#0659EE',
@@ -1883,7 +1885,7 @@ export default {
         ) {
           uni.showModal({
             title: '提示',
-            content: '尊享，标快和特快互斥，只能选择一种增值进行打印',
+            content: '中通标快，中通好快和中通飞快互斥，只能选择一种增值进行打印',
             confirmText: '我知道了',
             showCancel: false,
             confirmColor: '#0659EE',
@@ -1922,7 +1924,7 @@ export default {
         ) {
           uni.showModal({
             title: '提示',
-            content: '尊享，标快和特快互斥，只能选择一种增值进行打印',
+            content: '中通标快，中通好快和中通飞快互斥，只能选择一种增值进行打印',
             confirmText: '我知道了',
             showCancel: false,
             confirmColor: '#0659EE',
