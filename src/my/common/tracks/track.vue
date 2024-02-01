@@ -116,7 +116,7 @@ export default {
               'list.order': array === null ? '' : array.billCode,
               lists: array === null ? [] : array.traces
             })
-            const list = this.lists
+            const list = this.lists || []
             list.forEach((item, i) => {
               if (item.scanDate) {
                 this.lists[i].hour = item.scanDate.slice(11, 16)

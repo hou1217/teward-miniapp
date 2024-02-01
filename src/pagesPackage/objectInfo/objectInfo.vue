@@ -258,7 +258,8 @@ export default {
           }
           this.goodsTypeList = list
           let currentGoodsType
-          this.goodsTypeList.forEach((item, index) => {
+          const goodsTypeList = this.goodsTypeList || []
+          goodsTypeList.forEach((item, index) => {
             if (this.address.goodsType === item.value) {
               currentGoodsType = index
             }
@@ -267,7 +268,7 @@ export default {
             currentGoodsType = 0
           }
           this.currentGoodsType = currentGoodsType
-          this.otherGoodsType = currentGoodsType === this.goodsTypeList.length - 1 ? this.address.goodsType : ''
+          this.otherGoodsType = currentGoodsType === goodsTypeList.length - 1 ? this.address.goodsType : ''
         }
       })
     },

@@ -268,7 +268,8 @@ export default {
     copyAddress() {
       utils.reportEvent('stop_address_copy', {})
       let value = ''
-      this.resultList.forEach(item => {
+      const resultList = this.resultList || []
+      resultList.forEach(item => {
         value += `${item.province}\t${item.city}\t${item.county}\t${item.street}\r\n`
       })
       utils.copyValue(value)
@@ -283,7 +284,8 @@ export default {
       // 	this.collapseValue = []
       // 	return false
       // }
-      this.resultList.forEach(item => {
+      const resultList = this.resultList || []
+      resultList.forEach(item => {
         if (item.province) {
           if (prolist[item.province]) {
             prolist[item.province].push(item)

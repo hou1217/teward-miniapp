@@ -182,11 +182,12 @@ export default {
     getShopList() {
       getShopsBaseInfoApi({}).then(res => {
         if (res.status) {
-          res.result.forEach(item => {
+          const result = res.result || []
+          result.forEach(item => {
             this.shopLogo[item.paltformId] = item.shopLogoForApp
           })
           console.log(this.shopLogo)
-          this.shopList = res.result
+          this.shopList = result
         } else {
           uni.showToast({
             title: res.message,
@@ -267,7 +268,7 @@ export default {
 
       try {
         if (res.status) {
-          const list = res.list
+          const list = res.list || []
           list.forEach((item, index) => {
             const nowDate = Date.parse(new Date())
             const overDate = Date.parse(item.overDate ? new Date(item.overDate.replace(/-/g, '/')) : null)
