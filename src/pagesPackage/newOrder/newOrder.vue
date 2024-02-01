@@ -1822,7 +1822,7 @@ export default {
         taobaoAppreciationName: '',
         taoBaoAppreciationParmInfos: []
       }
-      if (eface?.type === 'cainiao') {
+      if (eface && eface.type === 'cainiao') {
         // const increment = this.efaceList[this.selectEface].segmentInfo.serviceInfos.filter(item => {
         // 	return item.isSelected;
         // });
@@ -1911,15 +1911,15 @@ export default {
       }
       const param = {
         orderIds: JSON.stringify(orderIds),
-        expressNo: eface.expressCode || eface.expressNo || 'ZTO',
+        expressNo: eface?.expressCode || eface?.expressNo || 'ZTO',
         sheetMode: app.globalData.store.getters.printTemplate
           ? app.globalData.store.getters.printTemplate.sheetMode
           : 'PRINT_SHEET',
         privacyList: JSON.stringify(privacyList),
         appreciationParmInfos: JSON.stringify(appreciationList),
         tbSheetInfo: JSON.stringify(tbSheetInfo),
-        staffCode: eface?.type === 'xie' ? eface.staffCode : '',
-        offLineSheetId: eface?.type === 'pu' ? eface.companyId : eface?.type === 'cainiao' ? eface.id : '',
+        staffCode: eface?.type === 'xie' ? eface?.staffCode : '',
+        offLineSheetId: eface?.type === 'pu' ? eface?.companyId : eface?.type === 'cainiao' ? eface?.id : '',
         eOrderType: eface?.type === 'pu' ? 1 : eface?.type === 'cainiao' ? 2 : eface?.type === 'xie' ? 4 : '',
         deviceId:
           app.globalData.store.getters.userLastPrinter.flag == 0
@@ -1935,14 +1935,14 @@ export default {
           app.globalData.store.getters.userLastPrinter.name ||
           app.globalData.store.getters.userLastPrinter.deviceLabel ||
           null,
-        shareId: eface.shareFlag ? (eface?.type === 'pu' ? eface.electronicId : eface.id) : null,
+        shareId: eface?.shareFlag ? (eface?.type === 'pu' ? eface?.electronicId : eface?.id) : null,
         version: '4',
-        shareSheetType: eface.shareFrom || '',
-        takeSiteName: eface.siteName || '',
-        takeSiteCode: eface.siteCode || '',
+        shareSheetType: eface?.shareFrom || '',
+        takeSiteName: eface?.siteName || '',
+        takeSiteCode: eface?.siteCode || '',
         payType:
-          eface.expressNo === 'SF' || eface.expressNo === 'EMS' || eface.expressNo === 'ZJS'
-            ? eface.selectType
+          eface?.expressNo === 'SF' || eface?.expressNo === 'EMS' || eface?.expressNo === 'ZJS'
+            ? eface?.selectType
               ? 3
               : 1
             : 3
@@ -1959,13 +1959,14 @@ export default {
 
           if (
             app.globalData.store.getters.userLastPrinter.flag != 0 &&
+            res.result &&
             res.result.realNameList &&
             Array.isArray(res.result.realNameList) &&
             res.result.realNameList.length > 0
           ) {
             console.log('进入realNameList')
             const realName = []
-            const list = res.result.realNameList
+            const list = res.result.realNameList || []
             list.forEach((item, index) => {
               realName.push(item)
             })

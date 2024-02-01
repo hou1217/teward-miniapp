@@ -288,7 +288,9 @@ export default {
     },
     subList: {
       type: Object,
-      default: () => []
+      default() {
+        return {}
+      }
     },
     from: {
       type: String,

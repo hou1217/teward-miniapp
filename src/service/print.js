@@ -444,7 +444,7 @@ export default {
           taobaoAppreciationName: '',
           taoBaoAppreciationParmInfos: []
         }
-        if (eface?.type === 'cainiao') {
+        if (eface && eface.type === 'cainiao') {
           // const increment = this.efaceList[this.selectEface].segmentInfo.serviceInfos.filter(item => {
           // 	return item.isSelected;
           // });
@@ -518,15 +518,15 @@ export default {
         param = {
           orderIds: JSON.stringify(orderIds),
           platformId,
-          expressNo: eface.expressCode || eface.expressNo || 'ZTO',
+          expressNo: eface?.expressCode || eface?.expressNo || 'ZTO',
           sheetMode: app.globalData.store.getters.printTemplate
             ? app.globalData.store.getters.printTemplate.sheetMode
             : 'PRINT_SHEET',
           privacyList: JSON.stringify(privacyList),
           appreciationParmInfos: JSON.stringify(appreciationList),
           tbSheetInfo: JSON.stringify(tbSheetInfo),
-          staffCode: eface?.type === 'xie' ? eface.staffCode : '',
-          offLineSheetId: eface?.type === 'pu' ? eface.companyId : eface?.type === 'cainiao' ? eface.id : '',
+          staffCode: eface?.type === 'xie' ? eface?.staffCode : '',
+          offLineSheetId: eface?.type === 'pu' ? eface?.companyId : eface?.type === 'cainiao' ? eface?.id : '',
           eOrderType: eface?.type === 'pu' ? 1 : eface?.type === 'cainiao' ? 2 : eface?.type === 'xie' ? 4 : '',
           deviceId:
             app.globalData.store.getters.userLastPrinter.flag == 0
@@ -612,7 +612,7 @@ export default {
           ) {
             console.log('进入realNameList')
             const realName = []
-            const list = res.result.realNameList
+            const list = res.result.realNameList || []
             list.forEach((item, index) => {
               realName.push(item)
             })
