@@ -118,8 +118,14 @@ export default {
             })
             const list = this.lists
             list.forEach((item, i) => {
-              this.lists[i].hour = item.scanDate.slice(11, 16)
-              this.lists[i].day = item.scanDate.slice(5, 10)
+              if (item.scanDate) {
+                this.lists[i].hour = item.scanDate.slice(11, 16)
+                this.lists[i].day = item.scanDate.slice(5, 10)
+              } else {
+                this.lists[i].hour = ''
+                this.lists[i].day = ''
+              }
+
               this.lists[i].desc = item.desc
             })
           }
