@@ -366,12 +366,12 @@ export default {
     selectRowChange() {
       const that = this
       var array = that.list
-      var checkedList = that.checkedList // 选中行、取消选中行处理
+      var checkedList = that.checkedList || [] // 选中行、取消选中行处理
 
       that.setData({
         selectedIds: []
       })
-      var newSelectedIds = new Array()
+      var newSelectedIds = []
       checkedList.forEach((item, i) => {
         if (item) {
           newSelectedIds.push(array[i].orderId)
