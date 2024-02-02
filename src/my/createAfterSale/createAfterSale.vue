@@ -652,7 +652,7 @@ export default {
         that.$nextTick(() => {
           that.isDamagedAndLostFocus = false
         })
-        that.showError()
+        that.showError(error)
       }
     },
     showError(error) {
