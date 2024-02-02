@@ -347,7 +347,7 @@ export default {
       ) {
         // 弹窗类：需要给到用户二次弹窗确认（不能发起极速理赔，但可继续发起普通理赔）
         this.contentTips = this.tempValideBillCodeObj.result.fastClaimMessage.messageDesc
-        if (this.tempValideBillCodeObj.result.fastClaimMessage.set_collection_account === 'set_collection_account') {
+        if (this.tempValideBillCodeObj.result.fastClaimMessage.messageCode === 'set_collection_account') {
           this.$refs.dialogAccountsType.open()
         } else {
           this.$refs.dialogValideType.open()
