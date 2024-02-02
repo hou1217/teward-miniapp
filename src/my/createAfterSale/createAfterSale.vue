@@ -90,7 +90,14 @@
         <view class="title-one">
           {{ contentTips }}
         </view>
-        <view class="title-two"> 网址：vip.zto.com </view>
+        <view class="title-two">
+          网址：vip.zto.com
+          <image
+            class="copy-info"
+            src="https://fscdn.zto.com/fs41/M09/AA/3D/CgRRbWSst_-AFwlnAAACW5cAmMs403.png"
+            @tap.stop="handleConfirmCopy"
+          ></image>
+        </view>
       </view>
     </zto-dialog>
   </view>
@@ -836,6 +843,14 @@ export default {
   }
   .title-two {
     margin-bottom: 40rpx;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    .copy-info {
+      width: 28rpx;
+      height: 28rpx;
+      margin-left: 12rpx;
+    }
   }
 }
 </style>
