@@ -83,7 +83,7 @@
       :maskClick="true"
       :isShowTitle="false"
       :btnList="btnList"
-      @cancel="valideTypeBtnConcel"
+      @confirms="valideTypeBtnConcel"
       @confirm="handleConfirmCopy"
     >
       <view slot="content" class="info">
@@ -94,7 +94,7 @@
           网址：vip.zto.com
           <image
             class="copy-info"
-            src="https://fscdn.zto.com/fs41/M09/AA/3D/CgRRbWSst_-AFwlnAAACW5cAmMs403.png"
+            src="https://fscdn.zto.com/fs41/M0A/09/58/CgRRbWW8hnuAUT1TAAAEdiEsao8746.png"
             @tap.stop="handleConfirmCopy"
           ></image>
         </view>
@@ -169,11 +169,12 @@ export default {
         { text: '确认提交', event: 'confirm' }
       ],
       btnList: [
-        { text: '取消', event: 'cancel' },
+        { text: '确认提交', event: 'confirms' },
         { text: '去PC端设置', event: 'confirm' }
       ],
       contentTips: '',
-      isDamagedAndLostFocus: false
+      isDamagedAndLostFocus: false,
+      grayForFastClaimValid: false
     }
   },
   computed: {
@@ -198,9 +199,17 @@ export default {
     // 查询登陆情况
     const res = await this.$handleUserLogin()
     this.isLogin = !!res
-    if (this.isLogin && this.isFirstLoad) {
-      await this.getActivityBase()
-      this.isFirstLoad = false
+    if (this.isLogin) {
+      this.grayForFastClaimValid =
+        app.globalData &&
+        app.globalData.store &&
+        app.globalData.store.getters &&
+        app.globalData.store.getters.grayMap &&
+        app.globalData.store.getters.grayMap.grayForFastClaimValid
+      if (this.isFirstLoad) {
+        await this.getActivityBase()
+        this.isFirstLoad = false
+      }
     }
   },
   async onLoad(options) {
@@ -332,7 +341,7 @@ export default {
       console.log('isCanSubmit', isCanSubmit)
       // 表单不符合条件拦截提示
       if (!isCanSubmit) return
-      if (orderType === 'claim_loss' && !this.tempValideBillCodeObj.status) {
+      if (this.grayForFastClaimValid && orderType === 'claim_loss' && !this.tempValideBillCodeObj.status) {
         console.log('----456:', this.tempValideBillCodeObj)
         // 不能理赔的输入单号时就要校验弹窗 拦截提交
         showTip(this.tempValideBillCodeObj.message || '网络异常，请稍后重试')
@@ -340,6 +349,7 @@ export default {
       }
       console.log('----this.tempValideBillCodeObj:', this.tempValideBillCodeObj)
       if (
+        this.grayForFastClaimValid &&
         orderType === 'claim_loss' &&
         this.tempValideBillCodeObj &&
         this.tempValideBillCodeObj.result &&
@@ -696,6 +706,7 @@ export default {
     valideTypeBtnConcel() {
       this.$refs.dialogValideType.close()
       this.$refs.dialogAccountsType.close()
+      this.confirrmValideTypeBtn()
     },
     confirrmValideTypeBtn() {
       const that = this
