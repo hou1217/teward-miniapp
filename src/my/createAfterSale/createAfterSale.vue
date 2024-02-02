@@ -83,7 +83,7 @@
       :maskClick="true"
       :isShowTitle="false"
       :btnList="btnList"
-      @confirms="valideTypeBtnConcel"
+      @confirms="valideTypeBtnConcels"
       @confirm="handleConfirmCopy"
     >
       <view slot="content" class="info">
@@ -704,6 +704,10 @@ export default {
       })
     },
     valideTypeBtnConcel() {
+      this.$refs.dialogValideType.close()
+      this.$refs.dialogAccountsType.close()
+    },
+    valideTypeBtnConcels() {
       this.$refs.dialogValideType.close()
       this.$refs.dialogAccountsType.close()
       this.confirrmValideTypeBtn()
