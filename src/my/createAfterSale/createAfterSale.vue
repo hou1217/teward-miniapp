@@ -90,7 +90,14 @@
         <view class="title-one">
           {{ contentTips }}
         </view>
-        <view class="title-two"> 网址：vip.zto.com </view>
+        <view class="title-two">
+          网址：vip.zto.com
+          <image
+            class="copy-info"
+            src="https://fscdn.zto.com/fs41/M09/AA/3D/CgRRbWSst_-AFwlnAAACW5cAmMs403.png"
+            @tap.stop="handleConfirmCopy"
+          ></image>
+        </view>
       </view>
     </zto-dialog>
   </view>
@@ -340,7 +347,7 @@ export default {
       ) {
         // 弹窗类：需要给到用户二次弹窗确认（不能发起极速理赔，但可继续发起普通理赔）
         this.contentTips = this.tempValideBillCodeObj.result.fastClaimMessage.messageDesc
-        if (this.tempValideBillCodeObj.result.fastClaimMessage.set_collection_account === 'set_collection_account') {
+        if (this.tempValideBillCodeObj.result.fastClaimMessage.messageCode === 'set_collection_account') {
           this.$refs.dialogAccountsType.open()
         } else {
           this.$refs.dialogValideType.open()
@@ -836,6 +843,14 @@ export default {
   }
   .title-two {
     margin-bottom: 40rpx;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    .copy-info {
+      width: 28rpx;
+      height: 28rpx;
+      margin-left: 12rpx;
+    }
   }
 }
 </style>
