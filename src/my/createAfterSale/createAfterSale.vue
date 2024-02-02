@@ -63,7 +63,7 @@
       @upDateCommonData="upDateCommonData"
     ></damaged-and-lost>
 
-    <view class="submitbtnwrap">
+    <view v-if="!isDamagedAndLostFocus" class="submitbtnwrap">
       <view class="submitbtn" @click="onSubmit">提交</view>
     </view>
 
@@ -250,7 +250,7 @@ export default {
         this.submitPress()
       } else if (orderTypeParent === claim.enumKey) {
         // 售后类型：损件
-        if (orderType === 'claim_loss') {
+        if (this.grayForFastClaimValid && orderType === 'claim_loss') {
           this.onDebounceSubmit()
         } else {
           this.submitClaim()
@@ -264,7 +264,7 @@ export default {
     onDebounceSubmit: debounce(function() {
       // 售后类型：损件
       this.submitClaim()
-    }, 700),
+    }, 300),
 
     submitReback() {
       const orderTypeParent = this.curOrderType
@@ -330,6 +330,17 @@ export default {
       const orderTypeParent = this.curOrderType
       const orderType = this.$refs.reback.curReturnType
       const { billCode, linkManPhone, description, claimAmount } = this.$refs.reback.subForm
+      if (orderTypeParent === 'claim' && orderType === 'claim_loss' && this.grayForFastClaimValid) {
+        const params = {
+          billCode,
+          orderType: 'claim_loss'
+        }
+        const res = await this.checkMerchantBillCodeWithBillInfoTwo(params)
+        if (!res.status) {
+          that.showError(res)
+          return
+        }
+      }
       if (!claimAmount) {
         uni.showToast({
           title: '请输入期望理赔金额',
@@ -341,12 +352,12 @@ export default {
       console.log('isCanSubmit', isCanSubmit)
       // 表单不符合条件拦截提示
       if (!isCanSubmit) return
-      if (this.grayForFastClaimValid && orderType === 'claim_loss' && !this.tempValideBillCodeObj.status) {
-        console.log('----456:', this.tempValideBillCodeObj)
-        // 不能理赔的输入单号时就要校验弹窗 拦截提交
-        showTip(this.tempValideBillCodeObj.message || '网络异常，请稍后重试')
-        return
-      }
+      // if (this.grayForFastClaimValid && orderType === 'claim_loss' && !this.tempValideBillCodeObj.status) {
+      //   console.log('----456:', this.tempValideBillCodeObj)
+      //   // 不能理赔的输入单号时就要校验弹窗 拦截提交
+      //   showTip(this.tempValideBillCodeObj.message || '网络异常，请稍后重试')
+      //   return
+      // }
       console.log('----this.tempValideBillCodeObj:', this.tempValideBillCodeObj)
       if (
         this.grayForFastClaimValid &&
@@ -559,6 +570,24 @@ export default {
           })
       })
     },
+    checkMerchantBillCodeWithBillInfoTwo(params) {
+      return new Promise((resolve, reject) => {
+        checkMerchantBillCodeWithBillInfoApi(params)
+          .then(res => {
+            this.tempValideBillCodeObj = res
+            if (res.status) {
+              resolve(res)
+              return
+            }
+            console.log('----5678:', res)
+            resolve(res)
+          })
+          .catch(err => {
+            this.tempValideBillCodeObj = err
+            resolve(err)
+          })
+      })
+    },
     // 选择售后类型
     onChangeOrderType(item) {
       const { enumKey, children } = item
@@ -596,51 +625,54 @@ export default {
     },
     async billCodeChange(data) {
       console.log('datat====>', data)
-
+      const that = this
       const params = {
         billCode: data.billCode
       }
       let isClaim_loss = false
-      const orderTypeParent = this.curOrderType
-      const orderType = this.$refs.reback?.curReturnType
+      const orderTypeParent = that.curOrderType
+      const orderType = that.$refs.reback?.curReturnType
       if (orderTypeParent === 'claim' && orderType === 'claim_loss') {
         params.orderType = 'claim_loss'
         isClaim_loss = true
-        this.isClaim_loss = isClaim_loss
+        that.isClaim_loss = isClaim_loss
       } else {
-        this.isClaim_loss = false
+        that.isClaim_loss = false
       }
       try {
         uni.showLoading()
-        await this.checkMerchantBillCodeWithBillInfo(params)
+        await that.checkMerchantBillCodeWithBillInfo(params)
         uni.hideLoading()
-        this.$nextTick(() => {
-          this.isDamagedAndLostFocus = false
+        that.$nextTick(() => {
+          that.isDamagedAndLostFocus = false
         })
       } catch (error) {
         console.log('345====>', error)
         uni.hideLoading()
-        this.$nextTick(() => {
-          this.isDamagedAndLostFocus = false
+        that.$nextTick(() => {
+          that.isDamagedAndLostFocus = false
         })
-        if (!isClaim_loss && error.statusCode === 502) {
-          uni.showModal({
-            title: '当前运单对应的电子面单号暂未绑定，请绑定后重试',
-            cancelText: '取消',
-            confirmText: '去绑单',
-            success: res => {
-              if (res.confirm) {
-                uni.navigateTo({
-                  url: `/pagesPackage/center/page/eFace/eFace?companyId=${error.result?.elecId}`
-                })
-              } else {
-                console.log('用户取消了绑单')
-              }
+        that.showError()
+      }
+    },
+    showError(error) {
+      if (error.statusCode === 502) {
+        uni.showModal({
+          title: '当前运单对应的电子面单号暂未绑定，请绑定后重试',
+          cancelText: '取消',
+          confirmText: '去绑单',
+          success: res => {
+            if (res.confirm) {
+              uni.navigateTo({
+                url: `/pagesPackage/center/page/eFace/eFace?companyId=${error.result?.elecId}`
+              })
+            } else {
+              console.log('用户取消了绑单')
             }
-          })
-        } else {
-          showTip(error.message || '网络异常，请稍后重试')
-        }
+          }
+        })
+      } else {
+        showTip(error.message || '网络异常，请稍后重试')
       }
     },
     claimAmountChange(claimAmount) {
