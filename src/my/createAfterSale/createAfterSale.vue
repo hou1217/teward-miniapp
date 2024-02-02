@@ -78,6 +78,21 @@
       @confirm="confirrmValideTypeBtn"
     >
     </zto-dialog>
+    <zto-dialog
+      ref="dialogAccountsType"
+      :maskClick="true"
+      :isShowTitle="false"
+      :btnList="btnList"
+      @cancel="valideTypeBtnConcel"
+      @confirm="handleConfirmCopy"
+    >
+      <view slot="content" class="info">
+        <view class="title-one">
+          {{ contentTips }}
+        </view>
+        <view class="title-two"> 网址：vip.zto.com </view>
+      </view>
+    </zto-dialog>
   </view>
 </template>
 
@@ -89,7 +104,7 @@ import Reback from './component/reback'
 import Press from './component/press'
 import { yearActivitySwitch } from '@/utils/mixins/yearActivitySwitch'
 import { getPropertiesFromApollo } from '@/utils/service'
-import { showTip, isMobileOrVirtual, isMobile, debounce } from '@/utils/util'
+import { showTip, isMobileOrVirtual, isMobile, debounce, copyInfo } from '@/utils/util'
 import {
   getMerchantEnumMapApi,
   createWorkOrderApi,
@@ -145,6 +160,10 @@ export default {
       valideTypeBtnList: [
         { text: '取消', event: 'cancel' },
         { text: '确认提交', event: 'confirm' }
+      ],
+      btnList: [
+        { text: '取消', event: 'cancel' },
+        { text: '去PC端设置', event: 'confirm' }
       ],
       contentTips: '',
       isDamagedAndLostFocus: false
@@ -664,6 +683,7 @@ export default {
     },
     valideTypeBtnConcel() {
       this.$refs.dialogValideType.close()
+      this.$refs.dialogAccountsType.close()
     },
     confirrmValideTypeBtn() {
       const that = this
@@ -677,6 +697,12 @@ export default {
         linkManPhone,
         description: description || '',
         claimAmount
+      })
+    },
+    handleConfirmCopy() {
+      if (!waybill) return
+      copyInfo(waybill).then(res => {
+        uni.setStorageSync('clipboardSuccess', true)
       })
     }
   }
@@ -791,6 +817,21 @@ export default {
     .cannotSubmit {
       background: #99c3ff;
     }
+  }
+}
+.info {
+  .title-one,
+  .title-two {
+    font-size: 30rpx;
+    color: #1f2835;
+    line-height: 40rpx;
+    text-align: center;
+  }
+  .title-one {
+    margin-top: 30rpx;
+  }
+  .title-two {
+    margin-bottom: 40rpx;
   }
 }
 </style>
