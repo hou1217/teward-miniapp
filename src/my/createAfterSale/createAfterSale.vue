@@ -72,7 +72,6 @@
       ref="dialogValideType"
       :isShowTitle="false"
       :content="contentTips"
-      :contPosition="'left'"
       :maskClick="true"
       :btnList="valideTypeBtnList"
       @cancel="valideTypeBtnConcel"
