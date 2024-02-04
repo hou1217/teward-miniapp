@@ -107,13 +107,13 @@
             <view class="account-header">
               <view class="account-header-left">
                 <image class="account-type-icon" :src="item.platformIconUrl"> </image>
-                <view class="account-type-text">{{item.platformName}}</view>
+                <view class="account-type-text">{{ item.platformName }}</view>
               </view>
               <view class="account-header-right">
                 <image
-                        v-if="item.shareFrom === 3"
-                        class="auth-type-icon"
-                        src="https://fscdn.zto.com/fs41/M09/D3/1E/CgRReWPBRFGAZUOKAAANs4uIAcU809.png"
+                  v-if="item.shareFrom === 3"
+                  class="auth-type-icon"
+                  src="https://fscdn.zto.com/fs41/M09/D3/1E/CgRReWPBRFGAZUOKAAANs4uIAcU809.png"
                 >
                 </image>
               </view>
@@ -138,7 +138,7 @@
             </view>
             <view class="account-bottom">
               <view v-if="item.shareFromUserName" class="account-bottom-left"
-              >共享自“{{ item.shareFromUserName }}”的电子面单</view
+                >共享自“{{ item.shareFromUserName }}”的电子面单</view
               >
               <view v-else class="account-bottom-left">共享自他人的电子面单</view>
               <view class="account-bottom-right"></view>
@@ -839,8 +839,9 @@ export default {
       pageOwnElectronicMiniAndAppApi(params)
         .then(res => {
           if (res.status) {
+            const result = res.result || {}
             this.$nextTick(() => {
-              const ownList = res.result?.own || []
+              const ownList = result.own || []
               const list = []
               console.log('loadMore ownList=========', ownList)
               ownList.forEach(item => {
@@ -858,8 +859,8 @@ export default {
                 this.init(false)
               } else {
                 this.ownList = [...list]
-                this.myAccount = res.result?.total || 0
-                this.myAccountPage = res.result?.totalPage || 0
+                this.myAccount = result.total || 0
+                this.myAccountPage = result.totalPage || 0
                 this.init(true)
               }
 
@@ -1126,7 +1127,7 @@ export default {
         app.globalData.electronicInfoGetDTOList = electronicInfoGetDTOList
 
         if (undefined !== electronicInfoGetDTOList && electronicInfoGetDTOList !== null) {
-          const list = this.list
+          const list = this.list || []
           list.forEach((item, i) => {
             electronicInfoGetDTOList.forEach((temp, j) => {
               if (item.ztoExpressNo == temp.ztoExpressNo) {

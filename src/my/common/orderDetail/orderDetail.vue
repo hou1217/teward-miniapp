@@ -592,7 +592,7 @@ export default {
             tid = this.list.childTid
           }
           const pddSign = await signPddMethodMini({
-            zBody: this.list.shopId.slice(4) + tid
+            zBody: this.list.shopId ? this.list.shopId.slice(4) : `${tid}`
           })
           let request_id = ''
           if (pddSign.status) {
@@ -601,7 +601,7 @@ export default {
           const res = await pddReceiverName({
             order_sn: tid,
             request_id,
-            page_table_id: this.list.shopId.slice(4)
+            page_table_id: this.list.shopId ? this.list.shopId.slice(4) : ''
           })
           if (res.error_msg) {
             uni.showToast({
@@ -637,7 +637,7 @@ export default {
           tid = this.list.childTid
         }
         const pddSign = await signPddMethodMini({
-          zBody: this.list.shopId.slice(4) + tid
+          zBody: this.list.shopId ? this.list.shopId.slice(4) : `${tid}`
         })
         if (pddSign.status) {
           request_id = pddSign.result
@@ -645,7 +645,7 @@ export default {
         const res = await pddReceiverAddress({
           order_sn: tid,
           request_id,
-          page_table_id: this.list.shopId.slice(4)
+          page_table_id: this.list.shopId ? this.list.shopId.slice(4) : ''
         })
         if (res.error_msg) {
           uni.showToast({

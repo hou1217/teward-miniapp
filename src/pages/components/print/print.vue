@@ -1548,7 +1548,7 @@ export default {
       let param = {
         orderIds: JSON.stringify(orderIds),
         payType: eface.payType ? eface.payType.toString() : '3',
-        expressNo: eface.expressCode || eface.expressNo || 'ZTO',
+        expressNo: eface?.expressCode || eface?.expressNo || 'ZTO',
         appreciationParmInfos: JSON.stringify(appreciationList),
         tbSheetInfo: JSON.stringify(tbSheetInfo),
         staffCode: eface?.type === 'xie' ? eface.staffCode || eface.shareSheetAccount : '',
@@ -1586,7 +1586,7 @@ export default {
                     Promise.all([
                       getStaffInfoByCode({
                         request: JSON.stringify({
-                          staffCode: item.expressCode
+                          staffCode: eface.expressCode
                         })
                       }),
                       getCustomerUserInfo()
@@ -1594,7 +1594,7 @@ export default {
                   )
                   app.globalData.query = {}
                   uni.navigateTo({
-                    url: `/pagesPackage/applyAgreement/applyAgreement?staffCode=${item.expressCode}&from=realName`
+                    url: `/pagesPackage/applyAgreement/applyAgreement?staffCode=${eface.expressCode}&from=realName`
                   })
                 } else if (res.cancel) {
                 }
@@ -1634,7 +1634,7 @@ export default {
                   Promise.all([
                     getStaffInfoByCode({
                       request: JSON.stringify({
-                        staffCode: item.expressCode
+                        staffCode: eface.expressCode
                       })
                     }),
                     getCustomerUserInfo()
@@ -1642,7 +1642,7 @@ export default {
                 )
                 app.globalData.query = {}
                 uni.navigateTo({
-                  url: `/pagesPackage/applyAgreement/applyAgreement?staffCode=${item.expressCode}&from=realName`
+                  url: `/pagesPackage/applyAgreement/applyAgreement?staffCode=${eface.expressCode}&from=realName`
                 })
               } else if (res.cancel) {
               }

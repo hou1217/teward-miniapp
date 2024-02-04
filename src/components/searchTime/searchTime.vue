@@ -510,10 +510,13 @@ export default {
       const loginRes = await this.$handleUserLogin()
       if (!loginRes) return
       console.log(this.shopVisible)
-      const list = await getShopsData('')
+      let list = await getShopsData('')
+      if (!list) {
+        list = {}
+      }
       this.setData({
-        shopList: list.shopList,
-        shopIdList: list.shopIdList
+        shopList: list.shopList || [],
+        shopIdList: list.shopIdList || []
       })
       // if (this.shopList.length === 0) {
       //   if (this.paltformId === 'TaoBao') {
@@ -574,21 +577,21 @@ export default {
         //     console.log('this.shopList:', this.shopList)
         //   })
         // } else {
-          for (let j = 0; j < shopId.length; j++) {
-            for (let i = 0; i < this.shopIdList.length; i++) {
-              if (this.shopIdList[i] === shopId[j]) {
-                this.curr_shop.push(i)
-                this.shopName.push(this.shopList[i].shopName)
-                this.shopId.push(this.shopIdList[i])
-                // this.setData({
-                //     curr_shop: i,
-                //     shopName: this.shopList[i],
-                //     shopId: this.shopIdList[i]
-                // });
-                break
-              }
+        for (let j = 0; j < shopId.length; j++) {
+          for (let i = 0; i < this.shopIdList.length; i++) {
+            if (this.shopIdList[i] === shopId[j]) {
+              this.curr_shop.push(i)
+              this.shopName.push(this.shopList[i].shopName)
+              this.shopId.push(this.shopIdList[i])
+              // this.setData({
+              //     curr_shop: i,
+              //     shopName: this.shopList[i],
+              //     shopId: this.shopIdList[i]
+              // });
+              break
             }
           }
+        }
         // }
       }
     },
@@ -711,9 +714,9 @@ export default {
         //     })
         //   })
         // } else {
-          this.curr_shop.push(index)
-          this.shopName.push(this.shopList[index].shopName)
-          this.shopId.push(this.shopIdList[index])
+        this.curr_shop.push(index)
+        this.shopName.push(this.shopList[index].shopName)
+        this.shopId.push(this.shopIdList[index])
         // }
 
         // this.setData({
