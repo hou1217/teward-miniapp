@@ -765,7 +765,8 @@ export default {
       this.isCustomer = !res.result.canSecretKeyAuth
       this.online = res.result.online
       this.typeActive = 1
-      if (res.result.canSecretKeyAuth) {
+      const result = res.result || {}
+      if (result.canSecretKeyAuth) {
         this.$nextTick(() => {
           this.setData({
             siteList: res.result.siteInfoCOList || [],
@@ -787,17 +788,18 @@ export default {
         })
       } else {
         this.$nextTick(() => {
-          res.result.sheetCoList.forEach(i => {
+          const sheetCoList = result.sheetCoList || []
+          sheetCoList.forEach(i => {
             this.$set(i, 'checked', true)
           })
           this.efaceAllSelected = true
-          this.hasSelectedList = res.result.sheetCoList.filter(i => i.checked)
+          this.hasSelectedList = sheetCoList.filter(i => i.checked)
           this.sureSelectedList = this.hasSelectedList.map(item => {
             return item.companyId
           })
           this.setData({
-            siteList: res.result.siteInfoCOList || [],
-            efaceList: res.result.sheetCoList
+            siteList: result.siteInfoCOList || [],
+            efaceList: sheetCoList
           })
           if (this.options.siteCode) {
             const siteInfo = this.siteList.filter(item => {
@@ -883,39 +885,41 @@ export default {
       this.isCustomer = !res.result.canSecretKeyAuth
       this.online = res.result.online
       this.typeActive = 1
-      if (res.result.canSecretKeyAuth) {
+      const result = res.result || {}
+      if (result.canSecretKeyAuth) {
         this.$nextTick(() => {
           this.setData({
-            siteList: res.result.siteInfoCOList || [],
+            siteList: result.siteInfoCOList || [],
             siteIndex: null,
             siteName: '',
             siteCode: '',
             'form.siteCode': '',
             'form.siteName': '',
             'form.mobile': '',
-            efaceList: res.result.sheetCoList || []
+            efaceList: result.sheetCoList || []
           })
         })
         this.showTk = true
       } else {
         this.$nextTick(() => {
-          res.result.sheetCoList.forEach(i => {
+          const sheetCoList = result.sheetCoList || []
+          sheetCoList.forEach(i => {
             this.$set(i, 'checked', true)
           })
           this.efaceAllSelected = true
-          this.hasSelectedList = res.result.sheetCoList.filter(i => i.checked)
+          this.hasSelectedList = sheetCoList.filter(i => i.checked)
           this.sureSelectedList = this.hasSelectedList.map(item => {
             return item.companyId
           })
           this.setData({
             siteList: res.result.siteInfoCOList || [],
             siteIndex: 0,
-            siteName: res.result.siteInfoCOList[0].siteName,
-            siteCode: res.result.siteInfoCOList[0].siteCode,
-            'form.siteCode': res.result.siteInfoCOList[0].siteCode,
-            'form.mobile': res.result.siteInfoCOList[0].contactNumber,
-            'form.siteName': res.result.siteInfoCOList[0].siteName,
-            efaceList: res.result.sheetCoList
+            siteName: result.siteInfoCOList[0].siteName,
+            siteCode: result.siteInfoCOList[0].siteCode,
+            'form.siteCode': result.siteInfoCOList[0].siteCode,
+            'form.mobile': result.siteInfoCOList[0].contactNumber,
+            'form.siteName': result.siteInfoCOList[0].siteName,
+            efaceList: result.sheetCoList
           })
         })
         this.$refs.efacePopup.open()
@@ -962,38 +966,40 @@ export default {
       this.$refs.efacePopup.close()
     },
     allOption() {
+      const efaceList = this.efaceList || []
       if (this.efaceAllSelected) {
         this.hasSelectedList = []
-        this.efaceList.forEach(item => {
+        efaceList.forEach(item => {
           item.checked = false
         })
       } else {
-        this.efaceList.forEach(item => {
+        efaceList.forEach(item => {
           item.checked = true
         })
-        this.hasSelectedList = [...this.efaceList]
+        this.hasSelectedList = [...efaceList]
       }
       this.efaceAllSelected = !this.efaceAllSelected
-      console.log('this.efaceList', this.efaceList)
+      console.log('this.efaceList', efaceList)
       console.log('this.hasSelectedList', this.hasSelectedList)
     },
     mobileAllChange() {
+      const mobileEfaceList = this.mobileEfaceList || []
       this.$nextTick(() => {
         if (this.mobileEfaceAllSelected) {
           this.mobileHasSelectedList = []
-          this.mobileEfaceList.forEach(item => {
+          mobileEfaceList.forEach(item => {
             this.$set(item, 'checked', false)
             // item.checked = false
           })
         } else {
-          this.mobileEfaceList.forEach(item => {
+          mobileEfaceList.forEach(item => {
             this.$set(item, 'checked', true)
             // item.checked = true
           })
-          this.mobileHasSelectedList = [...this.mobileEfaceList]
+          this.mobileHasSelectedList = [...mobileEfaceList]
         }
         this.mobileEfaceAllSelected = !this.mobileEfaceAllSelected
-        console.log('this.mobileEfaceList', this.mobileEfaceList)
+        console.log('this.mobileEfaceList', mobileEfaceList)
         console.log('this.mobileHasSelectedList', this.mobileHasSelectedList)
         this.$forceUpdate()
       })

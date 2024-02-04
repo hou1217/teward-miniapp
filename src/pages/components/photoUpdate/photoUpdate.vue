@@ -121,14 +121,19 @@ export default {
           parseAddressByImageNew({ appId: this.appId, fileName: resp.fileName }).then(res => {
             uni.hideLoading()
             if (res.status && res.result) {
+              const result = res.result || {}
               const lastPage = getCurrentPages()[getCurrentPages().length - 2]
               const userInfo = {
-                name: res.result.name,
-                phone: res.result.phone,
-                province: res.result.province,
-                city: res.result.city,
-                district: res.result.district,
-                address: res.result.address.slice(0, 50)
+                name: result.name,
+                phone: result.phone,
+                province: result.province,
+                city: result.city,
+                district: result.district
+              }
+              if (result.address) {
+                userInfo.address = result.address.slice(0, 50)
+              } else {
+                userInfo.address = ''
               }
               if (lastPage) {
                 lastPage.setData(

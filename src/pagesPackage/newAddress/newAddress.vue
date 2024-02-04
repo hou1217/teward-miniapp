@@ -368,7 +368,9 @@ export default {
       }
     },
     getCurrentData() {
-      const currPage = getCurrentPages()[getCurrentPages().length - 1]
+      const pages = getCurrentPages()
+      const currPage = pages[pages.length - 1]
+
       if (currPage && currPage.data) {
         if (currPage.data.regionText) {
           this.regionText = currPage.data.regionText
@@ -789,17 +791,17 @@ export default {
       this.setData({
         'address.address': null
       })
-    }, // 校验表单-地址详情
+    },
+    // 校验表单-地址详情
     validateDetailAddress() {
       if (this.isFirstSure) return
       const { address } = this.address
-      const matchAddress = address && address.match(/[\u2E80-\uFE4F]/g)
       let errAddress
       if (!address) {
         errAddress = '请填写详细地址'
-      } else if (!matchAddress || (matchAddress && matchAddress.length < 4)) {
+      } else if (!address || !address.match(/[\u2E80-\uFE4F]/g) || address.match(/[\u2E80-\uFE4F]/g).length < 4) {
         errAddress = '详细地址至少输入4个汉字'
-      } else if (matchAddress && matchAddress.length > 50) {
+      } else if (address && address.match(/[\u2E80-\uFE4F]/g).length > 50) {
         errAddress = '详细地址不能超过50位字符'
       }
       this.errMsgObj = {
@@ -910,8 +912,9 @@ export default {
       }
     }, // 寄件码地址处理
     sendCodeAddress(addressType) {
-      const lastPage = getCurrentPages()[getCurrentPages().length - 2]
-      // console.log(this.address)
+      const pages = getCurrentPages()
+      const lastPage = pages[pages.length - 2]
+
       if (lastPage) {
         const { province, city, district, address, name, phone } = { ...this.address }
         if (addressType === 1 || addressType === 2) {
@@ -957,7 +960,9 @@ export default {
       })
     }, // 编辑寄件人
     async mode1() {
-      const lastPage = getCurrentPages()[getCurrentPages().length - 2]
+      const pages = getCurrentPages()
+      const lastPage = pages[pages.length - 2]
+
       if (this.address.id) {
         delete this.address.id
       }
@@ -967,10 +972,12 @@ export default {
           return
         }
       }
+      if (lastPage) {
+        lastPage.setData({
+          send: this.address
+        })
+      }
 
-      lastPage.setData({
-        send: this.address
-      })
       uni.setStorageSync('invitationOrderSend', this.address)
       uni.setStorageSync('firstNewAddress', 'not')
       uni.navigateBack({
@@ -978,7 +985,9 @@ export default {
       })
     }, // 编辑收件人
     async mode2() {
-      const lastPage = getCurrentPages()[getCurrentPages().length - 2]
+      const pages = getCurrentPages()
+      const lastPage = pages[pages.length - 2]
+
       if (this.address.id) {
         delete this.address.id
       }
@@ -988,7 +997,12 @@ export default {
           return
         }
       }
-
+      if (!lastPage || !lastPage.data || !lastPage.data.receive) {
+        uni.navigateBack({
+          delta: 1
+        })
+        return
+      }
       if (this.index === 'copy') {
         let receive = lastPage.data.receive
         const data = { ...this.address, goodsType: '生活用品', packageCount: 1, weight: 1, remark: '' }
@@ -1024,7 +1038,9 @@ export default {
     },
     // 添加收件人
     async mode3() {
-      const lastPage = getCurrentPages()[getCurrentPages().length - 2]
+      const pages = getCurrentPages()
+      const lastPage = pages[pages.length - 2]
+
       const address = this.address || {}
       address.goodsType = '生活用品'
       address.weight = 1
@@ -1108,7 +1124,9 @@ export default {
     },
     // 智能填写编辑
     mode8() {
-      const lastPage = getCurrentPages()[getCurrentPages().length - 2]
+      const pages = getCurrentPages()
+      const lastPage = pages[pages.length - 2]
+
       if (lastPage) {
         lastPage.setData({
           [`before[${this.index}]`]: this.intellAddress,
@@ -1122,8 +1140,8 @@ export default {
     },
     // 编辑订单中的编辑寄件人
     async mode9() {
-      const lastPage = getCurrentPages()[getCurrentPages().length - 2]
-
+      const pages = getCurrentPages()
+      const lastPage = pages[pages.length - 2]
       if (lastPage) {
         if (this.address.id) {
           delete this.address.id
@@ -1153,7 +1171,8 @@ export default {
     },
     // 编辑订单中的编辑寄件人
     async mode10() {
-      const lastPage = getCurrentPages()[getCurrentPages().length - 2]
+      const pages = getCurrentPages()
+      const lastPage = pages[pages.length - 2]
       if (lastPage) {
         if (this.address.id) {
           delete this.address.id

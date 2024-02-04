@@ -655,7 +655,10 @@ export default {
             address.province = temp.province || address.province
             address.city = temp.city || address.city
             address.district = temp.district || address.district
-            address.address = temp.address.slice(0, 50) || address.address
+            if (temp.address) {
+              address.address = temp.address.slice(0, 50)
+            }
+
             this.setData(
               {
                 receiveInfo: address,
