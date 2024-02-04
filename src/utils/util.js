@@ -577,7 +577,7 @@ const h5Count = () => {
 }
 
 const parseScene = function(querystring) {
-  const list = querystring.split(';')
+  const list = querystring.split(';') || []
   const ret = {}
 
   list.forEach(function(item) {
