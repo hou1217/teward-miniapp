@@ -101,6 +101,10 @@ export default {
     isDamagedAndLostFocus: {
       type: Boolean,
       default: false
+    },
+    grayForFastClaimValid: {
+      type: Boolean,
+      default: false
     }
   },
   data() {
@@ -138,6 +142,9 @@ export default {
     onChangeReturnType(item) {
       const { enumKey } = item
       this.curReturnType = enumKey
+      if (this.grayForFastClaimValid) {
+        this.onChangeBill()
+      }
     },
     onChangeBill() {
       if (!this.subForm?.billCode) {

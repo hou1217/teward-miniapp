@@ -54,6 +54,7 @@
     <damaged-and-lost
       v-if="curOrderType === claim.enumKey"
       ref="reback"
+      :grayForFastClaimValid="grayForFastClaimValid"
       :curType="curReturnType"
       :returnTypeList="returnTypeList"
       :commonData="commonData"
