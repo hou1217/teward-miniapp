@@ -26,6 +26,9 @@
                 type="text"
                 placeholder="请输入运单号(仅支持单个运单号）"
                 placeholder-class="placeHolderclass"
+                :focus="isDamagedAndLostFocus"
+                maxlength="25"
+                @focus="damagedAndLostFocus"
                 @blur="onChangeBill"
               />
             </view>
@@ -37,6 +40,7 @@
                 v-model="subForm.claimAmount"
                 type="text"
                 placeholder="请输入金额"
+                maxlength="20"
                 placeholder-class="placeHolderclass"
                 @input="claimAmountChange"
               />
@@ -50,6 +54,7 @@
                 v-model="subForm.linkManPhone"
                 type="text"
                 placeholder="请输入发起人电话"
+                maxlength="20"
                 placeholder-class="placeHolderclass"
                 @input="linkManPhoneChange"
               />
@@ -92,6 +97,10 @@ export default {
     commonData: {
       type: Object,
       default: () => {}
+    },
+    isDamagedAndLostFocus: {
+      type: Boolean,
+      default: false
     }
   },
   data() {
@@ -138,6 +147,9 @@ export default {
       this.$emit('billCodeChange', { billCode, linkManPhone })
       // this.claimChange()
       this.billCodeChange(billCode)
+    },
+    damagedAndLostFocus() {
+      this.$emit('damagedAndLostFocus')
     },
     init() {
       this.subForm = {

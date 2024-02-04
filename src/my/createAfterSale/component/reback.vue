@@ -39,6 +39,7 @@
               <input
                 v-model="subForm.billCode"
                 type="text"
+                maxlength="25"
                 placeholder="请输入运单号(仅支持单个运单号）"
                 placeholder-class="placeHolderclass"
                 @blur="onChangeBill"
@@ -51,6 +52,7 @@
               <input
                 v-model="subForm.linkManPhone"
                 type="text"
+                maxlength="20"
                 placeholder="请输入发起人电话"
                 placeholder-class="placeHolderclass"
                 @input="linkManPhoneChange"

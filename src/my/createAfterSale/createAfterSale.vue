@@ -57,13 +57,49 @@
       :curType="curReturnType"
       :returnTypeList="returnTypeList"
       :commonData="commonData"
+      :isDamagedAndLostFocus="isDamagedAndLostFocus"
+      @damagedAndLostFocus="damagedAndLostFocus"
       @billCodeChange="billCodeChange"
       @upDateCommonData="upDateCommonData"
     ></damaged-and-lost>
 
-    <view class="submitbtnwrap">
+    <view v-if="!isDamagedAndLostFocus" class="submitbtnwrap">
       <view class="submitbtn" @click="onSubmit">提交</view>
     </view>
+
+    <zto-dialog
+      ref="dialogValideType"
+      :isShowTitle="false"
+      :content="contentTips"
+      :contPosition="'left'"
+      :maskClick="true"
+      :btnList="valideTypeBtnList"
+      @cancel="valideTypeBtnConcel"
+      @confirm="confirrmValideTypeBtn"
+    >
+    </zto-dialog>
+    <zto-dialog
+      ref="dialogAccountsType"
+      :maskClick="true"
+      :isShowTitle="false"
+      :btnList="btnList"
+      @confirms="valideTypeBtnConcels"
+      @confirm="handleConfirmCopy"
+    >
+      <view slot="content" class="info">
+        <view class="title-one">
+          {{ contentTips }}
+        </view>
+        <view class="title-two">
+          网址：vip.zto.com
+          <image
+            class="copy-info"
+            src="https://fscdn.zto.com/fs41/M0A/09/58/CgRRbWW8hnuAUT1TAAAEdiEsao8746.png"
+            @tap.stop="handleConfirmCopy"
+          ></image>
+        </view>
+      </view>
+    </zto-dialog>
   </view>
 </template>
 
@@ -75,13 +111,13 @@ import Reback from './component/reback'
 import Press from './component/press'
 import { yearActivitySwitch } from '@/utils/mixins/yearActivitySwitch'
 import { getPropertiesFromApollo } from '@/utils/service'
+import { showTip, isMobileOrVirtual, isMobile, debounce, copyInfo } from '@/utils/util'
 import {
   getMerchantEnumMapApi,
   createWorkOrderApi,
   checkMerchantBillCodeWithBillInfoApi,
   validPhoneApi
 } from '@/utils/afterSaleApi'
-import { isMobileOrVirtual, isMobile } from '@/utils/util'
 import {
   returnType,
   reminder,
@@ -125,7 +161,20 @@ export default {
       },
       isFirstLoad: true,
       isLogin: false,
-      holidayTimes
+      holidayTimes,
+      isClaim_loss: false, // 判断是理赔-丢失
+      tempValideBillCodeObj: {}, // 前置校验运单号信息对象
+      valideTypeBtnList: [
+        { text: '取消', event: 'cancel' },
+        { text: '确认提交', event: 'confirm' }
+      ],
+      btnList: [
+        { text: '确认提交', event: 'confirms' },
+        { text: '去PC端设置', event: 'confirm' }
+      ],
+      contentTips: '',
+      isDamagedAndLostFocus: false,
+      grayForFastClaimValid: false
     }
   },
   computed: {
@@ -150,9 +199,17 @@ export default {
     // 查询登陆情况
     const res = await this.$handleUserLogin()
     this.isLogin = !!res
-    if (this.isLogin && this.isFirstLoad) {
-      await this.getActivityBase()
-      this.isFirstLoad = false
+    if (this.isLogin) {
+      this.grayForFastClaimValid =
+        app.globalData &&
+        app.globalData.store &&
+        app.globalData.store.getters &&
+        app.globalData.store.getters.grayMap &&
+        app.globalData.store.getters.grayMap.grayForFastClaimValid
+      if (this.isFirstLoad) {
+        await this.getActivityBase()
+        this.isFirstLoad = false
+      }
     }
   },
   async onLoad(options) {
@@ -169,6 +226,7 @@ export default {
   methods: {
     onSubmit() {
       const orderTypeParent = this.curOrderType
+      const orderType = this.$refs.reback.curReturnType
       const { billCode, linkManPhone } = this.$refs.reback.subForm
       if (!billCode) {
         uni.showToast({
@@ -192,12 +250,21 @@ export default {
         this.submitPress()
       } else if (orderTypeParent === claim.enumKey) {
         // 售后类型：损件
-        this.submitClaim()
+        if (this.grayForFastClaimValid && orderType === 'claim_loss') {
+          this.onDebounceSubmit()
+        } else {
+          this.submitClaim()
+        }
       } else if (orderTypeParent === editer.enumKey) {
         // 售后类型：修改地址和电话
         this.submitEditer()
       }
     },
+    // 防抖
+    onDebounceSubmit: debounce(function() {
+      // 售后类型：损件
+      this.submitClaim()
+    }, 300),
 
     submitReback() {
       const orderTypeParent = this.curOrderType
@@ -263,6 +330,17 @@ export default {
       const orderTypeParent = this.curOrderType
       const orderType = this.$refs.reback.curReturnType
       const { billCode, linkManPhone, description, claimAmount } = this.$refs.reback.subForm
+      if (orderTypeParent === 'claim' && orderType === 'claim_loss' && this.grayForFastClaimValid) {
+        const params = {
+          billCode,
+          orderType: 'claim_loss'
+        }
+        const res = await this.checkMerchantBillCodeWithBillInfoTwo(params)
+        if (!res.status) {
+          that.showError(res)
+          return
+        }
+      }
       if (!claimAmount) {
         uni.showToast({
           title: '请输入期望理赔金额',
@@ -272,7 +350,32 @@ export default {
       }
       const isCanSubmit = await this.claimAmountChange(claimAmount)
       console.log('isCanSubmit', isCanSubmit)
+      // 表单不符合条件拦截提示
       if (!isCanSubmit) return
+      // if (this.grayForFastClaimValid && orderType === 'claim_loss' && !this.tempValideBillCodeObj.status) {
+      //   console.log('----456:', this.tempValideBillCodeObj)
+      //   // 不能理赔的输入单号时就要校验弹窗 拦截提交
+      //   showTip(this.tempValideBillCodeObj.message || '网络异常，请稍后重试')
+      //   return
+      // }
+      console.log('----this.tempValideBillCodeObj:', this.tempValideBillCodeObj)
+      if (
+        this.grayForFastClaimValid &&
+        orderType === 'claim_loss' &&
+        this.tempValideBillCodeObj &&
+        this.tempValideBillCodeObj.result &&
+        this.tempValideBillCodeObj.result.fastClaimMessage
+      ) {
+        // 弹窗类：需要给到用户二次弹窗确认（不能发起极速理赔，但可继续发起普通理赔）
+        this.contentTips = this.tempValideBillCodeObj.result.fastClaimMessage.messageDesc
+        if (this.tempValideBillCodeObj.result.fastClaimMessage.messageCode === 'set_collection_account') {
+          this.$refs.dialogAccountsType.open()
+        } else {
+          this.$refs.dialogValideType.open()
+        }
+
+        return
+      }
 
       // 理赔丢失
       const flag = this.checkFastClaimUnsupportDate(orderType)
@@ -447,30 +550,43 @@ export default {
         this.submitFlag = true
       }
     },
+
     // 查询面单号by运单号
-    async checkMerchantBillCodeWithBillInfo(params) {
-      const { status, result, message, statusCode } = await checkMerchantBillCodeWithBillInfoApi(params)
-      if (!status && statusCode === 502) {
-        uni.showModal({
-          title: '当前运单对应的电子面单号暂未绑定，请绑定后重试',
-          cancelText: '取消',
-          confirmText: '去绑单',
-          success: res => {
-            if (res.confirm) {
-              uni.navigateTo({
-                url: `/pagesPackage/center/page/eFace/eFace?companyId=${result.elecId}`
-              })
-            } else {
-              console.log('用户取消了绑单')
+    checkMerchantBillCodeWithBillInfo(params) {
+      return new Promise((resolve, reject) => {
+        checkMerchantBillCodeWithBillInfoApi(params)
+          .then(res => {
+            this.tempValideBillCodeObj = res
+            if (res.status) {
+              resolve(res)
+              return
             }
-          }
-        })
-      } else if (!status) {
-        uni.showToast({
-          title: message,
-          icon: 'none'
-        })
-      }
+            console.log('----567:', res)
+            reject(res)
+          })
+          .catch(err => {
+            this.tempValideBillCodeObj = err
+            reject(err)
+          })
+      })
+    },
+    checkMerchantBillCodeWithBillInfoTwo(params) {
+      return new Promise((resolve, reject) => {
+        checkMerchantBillCodeWithBillInfoApi(params)
+          .then(res => {
+            this.tempValideBillCodeObj = res
+            if (res.status) {
+              resolve(res)
+              return
+            }
+            console.log('----5678:', res)
+            resolve(res)
+          })
+          .catch(err => {
+            this.tempValideBillCodeObj = err
+            resolve(err)
+          })
+      })
     },
     // 选择售后类型
     onChangeOrderType(item) {
@@ -502,9 +618,62 @@ export default {
         }
       } catch (error) {}
     },
-    billCodeChange(data) {
+    damagedAndLostFocus() {
+      this.$nextTick(() => {
+        this.isDamagedAndLostFocus = true
+      })
+    },
+    async billCodeChange(data) {
       console.log('datat====>', data)
-      this.checkMerchantBillCodeWithBillInfo({ billCode: data.billCode })
+      const that = this
+      const params = {
+        billCode: data.billCode
+      }
+      let isClaim_loss = false
+      const orderTypeParent = that.curOrderType
+      const orderType = that.$refs.reback?.curReturnType
+      if (orderTypeParent === 'claim' && orderType === 'claim_loss') {
+        params.orderType = 'claim_loss'
+        isClaim_loss = true
+        that.isClaim_loss = isClaim_loss
+      } else {
+        that.isClaim_loss = false
+      }
+      try {
+        uni.showLoading()
+        await that.checkMerchantBillCodeWithBillInfo(params)
+        uni.hideLoading()
+        that.$nextTick(() => {
+          that.isDamagedAndLostFocus = false
+        })
+      } catch (error) {
+        console.log('345====>', error)
+        uni.hideLoading()
+        that.$nextTick(() => {
+          that.isDamagedAndLostFocus = false
+        })
+        that.showError(error)
+      }
+    },
+    showError(error) {
+      if (error.statusCode === 502) {
+        uni.showModal({
+          title: '当前运单对应的电子面单号暂未绑定，请绑定后重试',
+          cancelText: '取消',
+          confirmText: '去绑单',
+          success: res => {
+            if (res.confirm) {
+              uni.navigateTo({
+                url: `/pagesPackage/center/page/eFace/eFace?companyId=${error.result?.elecId}`
+              })
+            } else {
+              console.log('用户取消了绑单')
+            }
+          }
+        })
+      } else {
+        showTip(error.message || '网络异常，请稍后重试')
+      }
     },
     claimAmountChange(claimAmount) {
       // 数字校验
@@ -564,6 +733,34 @@ export default {
       }
       uni.navigateTo({
         url: `${this.$urls.YEARACTIVITY}?source=2`
+      })
+    },
+    valideTypeBtnConcel() {
+      this.$refs.dialogValideType.close()
+      this.$refs.dialogAccountsType.close()
+    },
+    valideTypeBtnConcels() {
+      this.$refs.dialogValideType.close()
+      this.$refs.dialogAccountsType.close()
+      this.confirrmValideTypeBtn()
+    },
+    confirrmValideTypeBtn() {
+      const that = this
+      const orderTypeParent = this.curOrderType
+      const orderType = this.$refs.reback.curReturnType
+      const { billCode, linkManPhone, description, claimAmount } = this.$refs.reback.subForm
+      that.haddleSubmit({
+        orderTypeParent,
+        orderType,
+        billCode,
+        linkManPhone,
+        description: description || '',
+        claimAmount
+      })
+    },
+    handleConfirmCopy() {
+      copyInfo('https://vip.zto.com').then(res => {
+        uni.setStorageSync('clipboardSuccess', true)
       })
     }
   }
@@ -677,6 +874,29 @@ export default {
     }
     .cannotSubmit {
       background: #99c3ff;
+    }
+  }
+}
+.info {
+  .title-one,
+  .title-two {
+    font-size: 30rpx;
+    color: #1f2835;
+    line-height: 40rpx;
+    text-align: center;
+  }
+  .title-one {
+    margin-top: 30rpx;
+  }
+  .title-two {
+    margin-bottom: 40rpx;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    .copy-info {
+      width: 28rpx;
+      height: 28rpx;
+      margin-left: 12rpx;
     }
   }
 }

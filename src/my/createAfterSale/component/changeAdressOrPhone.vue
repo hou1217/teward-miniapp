@@ -22,6 +22,7 @@
             v-model="analisisText"
             placeholder-class="placeHolderclass"
             placeholder="输入或粘贴需要修改的地址信息，示例：张三 18790498302 上海市青浦区华新镇华南路33号"
+            maxlength="500"
           ></textarea>
           <view class="checkbtn" @click="analysisAddress">
             <text v-if="analisisText" class="active">识别</text>
@@ -35,6 +36,7 @@
               <input
                 v-model="subForm.billCode"
                 type="text"
+                maxlength="25"
                 placeholder="请输入运单号(仅支持单个运单号）"
                 placeholder-class="placeHolderclass"
                 @blur="onChangeBill"
@@ -61,6 +63,7 @@
                 v-model="subForm.newReceiverPhone"
                 placeholder-class="placeHolderclass"
                 type="text"
+                maxlength="20"
                 placeholder="请输入新的收件人手机号"
                 @blur="newReceiverPhoneChange"
               />
@@ -99,6 +102,7 @@
                 v-model="subForm.linkManPhone"
                 placeholder-class="placeHolderclass"
                 type="text"
+                maxlength="20"
                 placeholder="请输入发起人电话"
                 @blur="linkManPhoneChange"
               />
