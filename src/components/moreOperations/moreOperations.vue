@@ -1032,7 +1032,7 @@ export default {
             : eface && eface.type === 'xie'
             ? 4
             : '',
-        shareId: eface.shareFlag ? (eface && eface.type === 'pu' ? eface.electronicId : eface.id) : null,
+        shareId: eface && eface.shareFlag ? (eface && eface.type === 'pu' ? eface.electronicId : eface.id) : null,
         version: '4',
         shareSheetType: eface.shareFrom || '',
         takeSiteName: eface.siteName || '',
@@ -1900,7 +1900,7 @@ export default {
             // });
             this.setData({
               courierList: res.result.customerProtocolInfos.filter(i => {
-                return !i.shareFlag
+                return !(i && i.shareFlag)
               })
             })
             this.setData({
