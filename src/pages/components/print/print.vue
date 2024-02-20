@@ -1554,7 +1554,7 @@ export default {
         staffCode: eface?.type === 'xie' ? eface.staffCode || eface.shareSheetAccount : '',
         offLineSheetId: eface?.type === 'pu' ? eface.companyId : eface?.type === 'cainiao' ? eface.id : '',
         eOrderType: eface?.type === 'pu' ? 1 : eface?.type === 'cainiao' ? 2 : eface?.type === 'xie' ? 4 : '',
-        shareId: eface.shareFlag ? (eface?.type === 'pu' ? eface.electronicId : eface.id) : null,
+        shareId: eface?.shareFlag ? (eface?.type === 'pu' ? eface.electronicId : eface.id) : null,
         version: '4',
         shareSheetType: eface.shareFrom || '',
         takeSiteName: eface.siteName || '',
@@ -2957,7 +2957,7 @@ export default {
           // });
           this.setData({
             courierList: res.result.customerProtocolInfos.filter(i => {
-              return !i.shareFlag
+              return !(i && i.shareFlag)
             })
           })
           return true

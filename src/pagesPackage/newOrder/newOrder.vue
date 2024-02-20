@@ -1086,7 +1086,7 @@ export default {
             this.efaceList = [...offlineSheetInfoList, ...customerProtocolInfos, ...taoBaoSheetInfoResponse]
             this.courierList = [
               ...res.result.customerProtocolInfos.filter(i => {
-                return !i.shareFlag
+                return !(i && i.shareFlag)
               })
             ]
           } else {
@@ -1441,7 +1441,7 @@ export default {
           if (res.status) {
             this.courierList = [
               ...res.result.customerProtocolInfos.filter(i => {
-                return !i.shareFlag
+                return !(i && i.shareFlag)
               })
             ]
             if (this.courierList.length === 0) {
@@ -2697,7 +2697,7 @@ export default {
             if (res.status) {
               this.courierList = [
                 ...res.result.customerProtocolInfos.filter(i => {
-                  return !i.shareFlag
+                  return !(i && i.shareFlag)
                 })
               ]
               if (this.courierList.length === 0) {

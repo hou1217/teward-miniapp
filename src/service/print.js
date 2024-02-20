@@ -542,7 +542,7 @@ export default {
             app.globalData.store.getters.userLastPrinter.name ||
             app.globalData.store.getters.userLastPrinter.deviceLabel ||
             null,
-          shareId: eface.shareFlag ? (eface?.type === 'pu' ? eface.electronicId : eface.id) : null,
+          shareId: eface?.shareFlag ? (eface?.type === 'pu' ? eface.electronicId : eface.id) : null,
           version: '4',
           shareSheetType: eface.shareFrom || '',
           takeSiteName: eface.siteName || '',
