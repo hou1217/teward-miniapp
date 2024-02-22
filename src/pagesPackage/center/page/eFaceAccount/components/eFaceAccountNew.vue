@@ -50,7 +50,24 @@
                     </view>
                   </view>
 
-                  <view class="account-count">{{ item.electronicAmountStr }} </view>
+                  <view class="account-count">
+                    <span>{{ item.electronicAmountStr }}</span>
+                    <zto-tooltip
+                      v-if="item.shareFrom === 1 && item.electronicStatusStr !== '启用'"
+                      ref="tooltip3"
+                      class="account-count-wen"
+                      :content="item.contentRight"
+                      placement="top-end"
+                      :visible.sync="item.isShangRight"
+                    >
+                      <image
+                        class="account-count-img"
+                        src="https://fscdn.zto.com/fs41/M0B/12/94/CgRRbWTsFN6AKEtxAAAGoumuHDk486.png"
+                        mode="aspectFit"
+                        @tap.stop="shareTips(item)"
+                      ></image>
+                    </zto-tooltip>
+                  </view>
                 </view>
               </view>
             </view>
@@ -91,7 +108,22 @@
                     </view>
                   </view>
                   <view class="account-count">
-                    {{ item.electronicAmountStr }}
+                    <span>{{ item.electronicAmountStr }}</span>
+                    <zto-tooltip
+                      v-if="item.shareFrom === 1 && item.electronicStatusStr !== '启用'"
+                      ref="tooltip3"
+                      class="account-count-wen"
+                      :content="item.contentRight"
+                      placement="top-end"
+                      :visible.sync="item.isShangRight"
+                    >
+                      <image
+                        class="account-count-img"
+                        src="https://fscdn.zto.com/fs41/M0B/12/94/CgRRbWTsFN6AKEtxAAAGoumuHDk486.png"
+                        mode="aspectFit"
+                        @tap.stop="shareTips(item)"
+                      ></image>
+                    </zto-tooltip>
                   </view>
                 </view>
               </view>
@@ -132,7 +164,24 @@
                     </view>
                   </view>
 
-                  <view class="account-count">{{ item.electronicAmountStr }} </view>
+                  <view class="account-count">
+                    <span>{{ item.electronicAmountStr }}</span>
+                    <zto-tooltip
+                      v-if="item.shareFrom === 1 && item.electronicStatusStr !== '启用'"
+                      ref="tooltip3"
+                      class="account-count-wen"
+                      :content="item.contentRight"
+                      placement="top-end"
+                      :visible.sync="item.isShangRight"
+                    >
+                      <image
+                        class="account-count-img"
+                        src="https://fscdn.zto.com/fs41/M0B/12/94/CgRRbWTsFN6AKEtxAAAGoumuHDk486.png"
+                        mode="aspectFit"
+                        @tap.stop="shareTips(item)"
+                      ></image>
+                    </zto-tooltip>
+                  </view>
                 </view>
               </view>
             </view>
@@ -499,6 +548,7 @@ import {
   getPayPrice,
   queryCurrentUserBindedSheet
 } from '@/utils/service.js'
+import { getShareElectronicAccountAmountApi } from '@/api/sheetListManage/index'
 import hintDialog from '@/pages/buySheet/components/hintDialog.vue'
 import mobileVerification from '@/pages/buySheet/components/mobileVerification.vue'
 import { showToast, getQueryVariable } from '@/utils/util.js'
@@ -647,6 +697,8 @@ export default {
       return this.cacheNum
     }
   },
+  /* 就是👇这句 记得加上 ❗️❗️ */
+  options: { styleIsolation: 'shared' },
   /**
    * 生命周期函数--监听页面显示
    */
@@ -1349,11 +1401,58 @@ export default {
     // 面单手机号验证成功
     sheetCheckSuccess() {
       this.toPaySheet(this.hintSheetItem)
+    },
+
+    shareTips(item) {
+      // const that = this
+      if (item.isShangRight) {
+        item.isShangRight = false
+        return
+      }
+      uni.showLoading()
+      const params = {
+        electronicAccount: item.electronicAccount || '',
+        expressNo: item.expressCode || '',
+        siteCode: item.siteCode || '',
+        eorderType: item.electronicType
+      }
+      getShareElectronicAccountAmountApi(params)
+        .then(res => {
+          uni.hideLoading()
+          if (res.status && res.result) {
+            item.contentRight = res.result.tip || ''
+            item.isShangRight = !!item.contentRight
+          } else {
+            uni.showToast({
+              title: res.message,
+              icon: 'none',
+              mask: true
+            })
+          }
+        })
+        .catch(err => {
+          uni.hideLoading()
+          uni.showToast({
+            title: err.message,
+            icon: 'none',
+            mask: true
+          })
+        })
     }
   }
 }
 </script>
 <style lang="scss" scoped>
+.account-count-wen {
+  ::v-deep .zb-tooltip {
+    .zb_tooltip__popper {
+      width: auto !important;
+      font-size: 12px !important;
+      width: 250px !important;
+      white-space: normal !important;
+    }
+  }
+}
 .borderNone {
   border: none !important;
 }
@@ -1617,8 +1716,16 @@ export default {
           font-weight: 400;
           color: #333333;
           display: flex;
-          flex-direction: column;
+          flex-direction: row;
           align-items: center;
+          justify-content: flex-end;
+        }
+
+        .account-count-img {
+          width: 28rpx;
+          height: 28rpx;
+          margin-left: 4rpx;
+          margin-bottom: -2px;
         }
 
         .account-box {

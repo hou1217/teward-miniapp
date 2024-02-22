@@ -339,6 +339,21 @@
                             >{{ item.staffName }}<text v-if="item.staffSitename">-{{ item.staffSitename }}</text></text
                           >
                           <image class="share-image" v-if="item.shareFlag" src="/static/images/xiang@2x.png"></image>
+                          <zto-tooltip
+                            v-if="item.shareFlag"
+                            ref="tooltip3"
+                            class="account-count-wen"
+                            :content="item.contentRight"
+                            placement="top-end"
+                            :visible.sync="item.isShangRight"
+                          >
+                            <image
+                              class="account-count-img"
+                              src="https://fscdn.zto.com/fs41/M0B/12/94/CgRRbWTsFN6AKEtxAAAGoumuHDk486.png"
+                              mode="aspectFit"
+                              @tap.stop="shareTips(item)"
+                            ></image>
+                          </zto-tooltip>
                         </view>
                         <view class="courier-id" v-if="item.type === 'pu'">{{ item.companyId }}</view>
                         <view class="courier-id" v-else-if="item.type === 'xie'">{{ item.staffCode }}</view>
@@ -881,6 +896,7 @@ import {
   pageAddress,
   getPropertiesFromApollo
 } from '@/utils/service'
+import { getShareElectronicAccountAmountApi } from '@/api/sheetListManage/index'
 import printOrder from '@/service/print'
 const helpUrl =
   'https://mp.weixin.qq.com/s?__biz=MzI4NTkzODEzMQ==&mid=2247485002&idx=1&sn=2bd10ed6bdda6f28a490b09bfa374281&chksm=ebe5def6dc9257e0f626008c2df7050e6f1c98b0659b63daeb7d3e679d76d8cfecc83a8ed7d5&token=1185554619&lang=zh_CN#rd'
@@ -3289,6 +3305,42 @@ export default {
 
     touchmove() {
       // console.log('占位：函数 touchmove 未声明');
+    },
+    shareTips(item) {
+      // const that = this
+      if (item.isShangRight) {
+        item.isShangRight = false
+        return
+      }
+      uni.showLoading()
+      const params = {
+        electronicAccount: item.companyId || '',
+        expressNo: item.expressNo || '',
+        siteCode: item.siteCode || '',
+        eorderType: item.sheetType
+      }
+      getShareElectronicAccountAmountApi(params)
+        .then(res => {
+          uni.hideLoading()
+          if (res.status && res.result) {
+            item.contentRight = res.result.tip || ''
+            item.isShangRight = !!item.contentRight
+          } else {
+            uni.showToast({
+              title: res.message,
+              icon: 'none',
+              mask: true
+            })
+          }
+        })
+        .catch(err => {
+          uni.hideLoading()
+          uni.showToast({
+            title: err.message,
+            icon: 'none',
+            mask: true
+          })
+        })
     }
   },
   watch: {
@@ -3357,6 +3409,22 @@ export default {
 }
 </script>
 <style scoped lang="scss">
+.account-count-wen {
+  ::v-deep .zb-tooltip {
+    .zb_tooltip__popper {
+      width: auto !important;
+      font-size: 12px !important;
+      width: 250px !important;
+      white-space: normal !important;
+    }
+  }
+}
+.account-count-img {
+  width: 28rpx;
+  height: 28rpx;
+  margin-left: 8rpx;
+  margin-bottom: -2px;
+}
 .tips {
   background-color: rgba(250, 173, 20, 0.1);
   padding: 14rpx 20rpx;
