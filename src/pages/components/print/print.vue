@@ -294,7 +294,7 @@
       @touchmove.native.stop.prevent="catchtouchmove"
       custom-class="explain-popup-root"
     >
-      <view class="courierConfig">
+      <view class="courierConfig" @tap="blurTooltip">
         <view class="title">
           <text>获取面单</text>
 
@@ -3294,7 +3294,7 @@ export default {
     },
 
     // 阻止滑动
-    catchtouchmove: function() {
+    catchtouchmove() {
       return
     },
 
@@ -3305,6 +3305,11 @@ export default {
 
     touchmove() {
       // console.log('占位：函数 touchmove 未声明');
+    },
+    blurTooltip() {
+      this.efaceList.forEach(element => {
+        this.$set(element, 'isShangRight', false)
+      })
     },
     shareTips(item) {
       // const that = this

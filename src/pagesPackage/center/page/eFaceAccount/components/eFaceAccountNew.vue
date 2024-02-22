@@ -1,5 +1,5 @@
 <template>
-  <view class="container">
+  <view class="container" @tap="blurTooltip">
     <view class="faceAccountList">
       <view v-if="myAccount === 0 && shareAccountCount === 0" class="applyhiswrap"
         ><text class="applyhistory" @tap="onGoHistory">申请记录</text></view
@@ -53,7 +53,12 @@
                   <view class="account-count">
                     <span>{{ item.electronicAmountStr }}</span>
                     <zto-tooltip
-                      v-if="item.shareFrom === 1 && item.electronicStatusStr !== '启用'"
+                      v-if="
+                        item.shareFrom === 1 &&
+                          item.electronicStatusStr === '启用' &&
+                          item.shareStatus !== 2 &&
+                          item.authorizeStatus !== 3
+                      "
                       ref="tooltip3"
                       class="account-count-wen"
                       :content="item.contentRight"
@@ -110,7 +115,12 @@
                   <view class="account-count">
                     <span>{{ item.electronicAmountStr }}</span>
                     <zto-tooltip
-                      v-if="item.shareFrom === 1 && item.electronicStatusStr !== '启用'"
+                      v-if="
+                        item.shareFrom === 1 &&
+                          item.electronicStatusStr === '合作中' &&
+                          item.shareStatus !== 2 &&
+                          item.authorizeStatus !== 3
+                      "
                       ref="tooltip3"
                       class="account-count-wen"
                       :content="item.contentRight"
@@ -167,7 +177,12 @@
                   <view class="account-count">
                     <span>{{ item.electronicAmountStr }}</span>
                     <zto-tooltip
-                      v-if="item.shareFrom === 1 && item.electronicStatusStr !== '启用'"
+                      v-if="
+                        item.shareFrom === 1 &&
+                          item.electronicStatusStr === '启用' &&
+                          item.shareStatus !== 2 &&
+                          item.authorizeStatus !== 3
+                      "
                       ref="tooltip3"
                       class="account-count-wen"
                       :content="item.contentRight"
@@ -1402,7 +1417,11 @@ export default {
     sheetCheckSuccess() {
       this.toPaySheet(this.hintSheetItem)
     },
-
+    blurTooltip() {
+      this.otherUserShareList.forEach(element => {
+        this.$set(element, 'isShangRight', false)
+      })
+    },
     shareTips(item) {
       // const that = this
       if (item.isShangRight) {
