@@ -36,7 +36,7 @@
 // pagesPackage/center/page/eFaceUseList/eFaceUseList.js
 import { queryShareSheetNum, queryMiniShareSheetNumApi } from '../../../../utils/service.js'
 import { yearMonthDay } from '../../../../utils/util.js'
-
+const app = getApp()
 export default {
   data() {
     return {
@@ -127,7 +127,7 @@ export default {
       queryMiniShareSheetNumApi({
         time: this.date,
         sheetCode: this.shareUserItem.sheetCode,
-        useUserId: this.shareUserItem.useUserId
+        useUserId: app.globalData.store.getters.userId
       }).then(res => {
         if (res.status) {
           let useCount = 0
