@@ -282,6 +282,8 @@ import {
   getStaffInfoByCode,
   getCustomerUserInfo,
   addShareAccount,
+  getSheetShareInfoApi,
+  shareElectronicAccountApi,
   miniVerifyAgentIsExist,
   searchShevlesNew,
   cloudPrintScan,
@@ -1298,19 +1300,38 @@ export default {
               nickName: '微信用户'
             }
           }
-          addShareAccount({
-            shareSheetUseDto: JSON.stringify({
-              qrCodeId: obj.id,
-              useUserId: app.globalData.store.getters.userId.toString(),
-              useNickName: that.wxUser.nickName,
-              usePhotoUrl: that.wxUser.avatarUrl
-            })
+          // 查询信息
+          getSheetShareInfoApi({
+            encryptId: obj.id
           }).then(res => {
             if (res.status) {
-              uni.showToast({
-                title: '分享面单绑定成功！',
-                icon: 'none',
-                mask: true
+              const result = res.result
+              shareElectronicAccountApi({
+                shareType: 2,
+                useNickName: that.wxUser.nickName,
+                usePhotoUrl: that.wxUser.avatarUrl,
+                shareAccount: result.shareUserId,
+                electronicAccount: result.sheetCode,
+                vendorCode: result.vendorCode,
+                expressNo: result.expressNo,
+                shopId: result.shopId,
+                siteCode: result.siteCode,
+                siteName: result.siteName,
+                eorderType: result.electronicType
+              }).then(res2 => {
+                if (res2.status) {
+                  uni.showToast({
+                    title: '分享面单绑定成功！',
+                    icon: 'none',
+                    mask: true
+                  })
+                } else {
+                  uni.showToast({
+                    title: res2.message,
+                    icon: 'none',
+                    mask: true
+                  })
+                }
               })
             } else {
               uni.showToast({
