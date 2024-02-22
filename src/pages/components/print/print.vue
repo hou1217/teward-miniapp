@@ -3343,6 +3343,8 @@ export default {
         })
     }
   },
+  /* 就是👇这句 记得加上 ❗️❗️ */
+  options: { styleIsolation: 'shared' },
   watch: {
     showSubmitCourier: {
       handler: function(newValue, oldValue) {
@@ -3414,7 +3416,7 @@ export default {
     .zb_tooltip__popper {
       width: auto !important;
       font-size: 12px !important;
-      width: 250px !important;
+      width: 170px !important;
       white-space: normal !important;
     }
   }
