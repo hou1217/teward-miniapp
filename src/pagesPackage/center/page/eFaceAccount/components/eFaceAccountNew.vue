@@ -267,7 +267,7 @@
                         </view>
                       </view>
                     </view>
-                    <view class="account-bottom">
+                    <view v-if="item.showShare" class="account-bottom">
                       <view class="account-bottom-left"></view>
                       <view class="account-bottom-right">
                         <button
@@ -327,7 +327,7 @@
                           解绑
                         </button>
                         <button
-                          v-if="item.expressCode === 'ZTO' || (item.shareUserCount > 0 && item.expressCode !== 'ZTO')"
+                          v-if="item.showShare"
                           class="account-btn"
                           type="default"
                           plain="true"
@@ -560,6 +560,7 @@ import {
   wxGetUserInfo,
   login,
   deleteShareAccount,
+  deleteElectronicInfoNew,
   getPayPrice,
   queryCurrentUserBindedSheet
 } from '@/utils/service.js'
@@ -1029,80 +1030,31 @@ export default {
 
         success(res) {
           if (res.confirm) {
-            if (item.id) {
-              deleteShareAccount({
-                shareSheetUseDto: JSON.stringify({
-                  id: item.id.toString()
+            deleteElectronicInfoNew({
+              vendorCode: item.vendorCode,
+              shopId: item.shopCode,
+              sheetAccount: item.electronicAccount,
+              siteCode: item.siteCode,
+              expressCode: item.expressCode
+            }).then(res => {
+              if (res.status) {
+                uni.showToast({
+                  title: '解绑成功！',
+                  icon: 'none',
+                  mask: true
                 })
-              }).then(res => {
-                if (res.status) {
-                  uni.showToast({
-                    title: '解绑成功！',
-                    icon: 'none',
-                    mask: true
-                  })
-                } else {
-                  uni.showToast({
-                    title: res.message,
-                    icon: 'none',
-                    mask: true
-                  })
-                }
-
-                clearTimeout(that.timeoutId)
-                that.timeoutId = setTimeout(() => {
-                  that.getProtocolSatffElectronicInfo()
-                }, 1500)
-              })
-            } else if (app.globalData.store.getters.grayMap && app.globalData.store.getters.grayMap.miniElectronic) {
-              unbindElectronicAccount({
-                // sheetAccount: item.electronicAccount,
-                // expressCode: item.expressCode
-                electronicId: item.electronicId
-              }).then(res => {
-                if (res.status) {
-                  uni.showToast({
-                    title: '解绑成功！',
-                    icon: 'none',
-                    mask: true
-                  })
-                } else {
-                  uni.showToast({
-                    title: res.message,
-                    icon: 'none',
-                    mask: true
-                  })
-                }
-                clearTimeout(that.timeoutId)
-                that.timeoutId = setTimeout(() => {
-                  that.getProtocolSatffElectronicInfo()
-                }, 1500)
-              })
-            } else {
-              deleteElectronicInfo({
-                sheetAccount: item.electronicAccount,
-                expressCode: item.expressCode
-              }).then(res => {
-                if (res.status) {
-                  uni.showToast({
-                    title: '解绑成功！',
-                    icon: 'none',
-                    mask: true
-                  })
-                } else {
-                  uni.showToast({
-                    title: res.message,
-                    icon: 'none',
-                    mask: true
-                  })
-                }
-
-                clearTimeout(that.timeoutId)
-                that.timeoutId = setTimeout(() => {
-                  that.getProtocolSatffElectronicInfo()
-                }, 1500)
-              })
-            }
+              } else {
+                uni.showToast({
+                  title: res.message,
+                  icon: 'none',
+                  mask: true
+                })
+              }
+              clearTimeout(that.timeoutId)
+              that.timeoutId = setTimeout(() => {
+                that.getProtocolSatffElectronicInfo()
+              }, 1500)
+            })
           }
         }
       })

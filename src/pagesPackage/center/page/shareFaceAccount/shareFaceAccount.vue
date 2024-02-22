@@ -100,6 +100,7 @@ import vanPopup from '@/components/popup/index'
 import {
   generateSheetshareCode,
   queryShareAccount,
+  queryShareAccountListApi,
   base64src,
   deleteShareAccount,
   updateShareUseUserRemark,
@@ -193,12 +194,13 @@ export default {
     queryShareAccount() {
       console.log('查询分享面单信息列表', this.accountItem)
       const params = {
-        shareUserId: app.globalData.store.getters.userId,
-        sheetCode: this.accountItem.electronicAccount,
-        sheetType: this.accountItem.electronicType === 4 ? 0 : this.accountItem.electronicType,
+        electricCode: this.accountItem.electronicAccount,
+        eleSheetType: this.accountItem.electronicType === 4 ? 0 : this.accountItem.electronicType,
         sheetId: this.accountItem.electronicId,
         siteCode: this.accountItem.siteCode,
-        expressNo: this.accountItem.expressCode
+        expressNo: this.accountItem.expressCode,
+        shopId: this.accountItem.shopCode,
+        vendorCode: this.accountItem.vendorCode
       }
       // if (this.accountItem.electronicType === 0 || this.accountItem.electronicType === 4) {
       // 	params = {
@@ -213,7 +215,7 @@ export default {
       // 		sheetType: this.accountItem.electronicType
       // 	}
       // }
-      queryShareAccount(params).then(res => {
+      queryShareAccountListApi(params).then(res => {
         if (res.status) {
           this.setData({
             shareAccountList: res.result
@@ -418,6 +420,7 @@ export default {
         sheetCode: accountItem.electronicAccount,
         sheetId: accountItem.electronicId,
         siteCode: accountItem.siteCode,
+        siteName: accountItem.siteName,
         expressNo: accountItem.expressCode,
         shopId: accountItem.shopId,
         electronicType: accountItem.electronicType
