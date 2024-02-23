@@ -1380,6 +1380,7 @@ export default {
         item.isShangRight = false
         return
       }
+      this.blurTooltip()
       uni.showLoading()
       const params = {
         electronicAccount: item.electronicAccount || '',
