@@ -128,7 +128,7 @@ export default {
       queryMiniShareSheetNumApi({
         time: this.date,
         sheetCode: this.shareUserItem.sheetCode,
-        useUserId: app.globalData.store.getters.userId
+        useUserId: this.shareUserItem.useUserId
       }).then(res => {
         if (res.status) {
           let useCount = 0
