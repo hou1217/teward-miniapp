@@ -1310,7 +1310,7 @@ export default {
                 shareType: 2,
                 useNickName: that.wxUser.nickName,
                 usePhotoUrl: that.wxUser.avatarUrl,
-                shareAccount: result.shareUserId,
+                shareAccount: result.shareAccount,
                 electronicAccount: result.sheetCode,
                 vendorCode: result.vendorCode,
                 expressNo: result.expressNo,
