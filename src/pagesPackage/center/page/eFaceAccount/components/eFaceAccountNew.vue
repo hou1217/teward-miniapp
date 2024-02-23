@@ -267,7 +267,7 @@
                         </view>
                       </view>
                     </view>
-                    <view v-if="item.showShare" class="account-bottom">
+                    <view class="account-bottom">
                       <view class="account-bottom-left"></view>
                       <view class="account-bottom-right">
                         <button
@@ -327,7 +327,7 @@
                           解绑
                         </button>
                         <button
-                          v-if="item.showShare"
+                          v-if="item.expressCode === 'ZTO' || (item.shareUserCount > 0 && item.expressCode !== 'ZTO')"
                           class="account-btn"
                           type="default"
                           plain="true"
