@@ -425,7 +425,7 @@
                           充值
                         </button>
                         <button
-                          v-if="item.platFromId === 'CaiNiaoLink'"
+                          v-if="item2.platformId === 'CaiNiaoLink'"
                           class="account-btn"
                           type="default"
                           plain="true"
