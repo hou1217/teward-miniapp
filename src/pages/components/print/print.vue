@@ -314,7 +314,8 @@
               <radio-group>
                 <view v-for="(item, index) in efaceList" :key="index">
                   <view class="courier-column" @tap="radioChange(index)">
-                    <view class="courier-column-left">
+                    <view class="courier-column-left"
+                      >
                       <image
                         v-if="item.type === 'cainiao'"
                         class="courier-iamge"
@@ -358,14 +359,15 @@
                         <view class="courier-id" v-if="item.type === 'pu'">{{ item.companyId }}</view>
                         <view class="courier-id" v-else-if="item.type === 'xie'">{{ item.staffCode }}</view>
                         <view class="courier-id" v-else-if="item.type === 'cainiao'">{{ item.shopName }}</view>
-                        <view class="eface-money" v-if="item.type === 'cainiao'"
+                        <view class="eface-money" v-if="item.shareFrom === 2">无限额</view>
+                        <view class="eface-money" v-else-if="item.shareFrom !== 2 && item.type === 'cainiao'"
                           >余额：{{
                             item.segmentInfo.sheetAmount === null || item.segmentInfo.sheetAmount === undefined
                               ? '-'
                               : item.segmentInfo.sheetAmount
                           }}</view
                         >
-                        <view class="eface-money" v-else-if="item.type === 'pu'"
+                        <view class="eface-money" v-else-if="item.shareFrom !== 2 && item.type === 'pu'"
                           >余额：
                           {{
                             item.electronicCount === null || item.electronicCount === undefined
@@ -373,7 +375,7 @@
                               : item.electronicCount
                           }}
                         </view>
-                        <view class="eface-money" v-else-if="item.type === 'xie'"
+                        <view class="eface-money" v-else-if="item.shareFrom !== 2 && item.type === 'xie'"
                           >每日额度：
                           {{
                             item.dayLimitCount === -1
@@ -3322,7 +3324,9 @@ export default {
         electronicAccount: item.companyId || '',
         expressNo: item.expressNo || '',
         siteCode: item.siteCode || '',
-        eorderType: item.sheetType
+        eorderType: item.sheetType,
+        vendorCode: item.vendorCode,
+        shopId: item.shopCode
       }
       getShareElectronicAccountAmountApi(params)
         .then(res => {
