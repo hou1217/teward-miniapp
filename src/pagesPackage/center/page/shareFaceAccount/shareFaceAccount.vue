@@ -195,7 +195,7 @@ export default {
       console.log('查询分享面单信息列表', this.accountItem)
       const params = {
         electricCode: this.accountItem.electronicAccount,
-        eleSheetType: this.accountItem.electronicType === 4 ? 0 : this.accountItem.electronicType,
+        eleSheetType: this.accountItem.electronicType,
         sheetId: this.accountItem.electronicId,
         siteCode: this.accountItem.siteCode,
         expressNo: this.accountItem.expressCode,
