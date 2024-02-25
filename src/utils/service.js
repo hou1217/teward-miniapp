@@ -1382,7 +1382,7 @@ export const getSheetShareInfoApi = params => {
 } 
 // 分享面单关系
 export const shareElectronicAccountApi = params => {
-  return invokeAuthenticate(`${baseUrl}/shareElectronicAccount`, { data: params },'1')
+  return invokeAuthenticate(`${baseUrl}/miniShareElectronicAccount`, { data: params },'1')
 }
 // 根据用户ID查询对应的协议详细信息
 

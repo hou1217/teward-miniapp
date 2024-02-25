@@ -424,6 +424,15 @@
                         >
                           充值
                         </button>
+                        <button
+                          v-if="item2.platformId === 'CaiNiaoLink'"
+                          class="account-btn"
+                          type="default"
+                          plain="true"
+                          @tap.stop.prevent="deleteAccount(item, false)"
+                        >
+                          解绑
+                        </button>
                       </view>
                     </view>
                     <view
