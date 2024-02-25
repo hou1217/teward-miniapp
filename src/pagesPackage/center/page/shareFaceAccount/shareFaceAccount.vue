@@ -129,7 +129,7 @@ export default {
       // 分享二维码弹窗状态控制
       accountItem: null,
       // 分享面单的数据
-      listItem: null,
+      listItem: {},
       // 更多操作的操作对象
       useRemark: '',
       // 备注信息
@@ -196,7 +196,7 @@ export default {
       console.log('查询分享面单信息列表', this.accountItem)
       const params = {
         electricCode: this.accountItem.electronicAccount,
-        eleSheetType: this.accountItem.electronicType === 4 ? 0 : this.accountItem.electronicType,
+        eleSheetType: this.accountItem.electronicType,
         sheetId: this.accountItem.electronicId,
         siteCode: this.accountItem.siteCode,
         expressNo: this.accountItem.expressCode,
@@ -316,7 +316,7 @@ export default {
 
         success(res) {
           if (res.confirm) {
-            const listItem = this.listItem
+            const listItem = that.listItem
             changeShareStatusApi({
               operateType: 3,
               shareAccount: listItem.useNickName,
@@ -379,18 +379,11 @@ export default {
     closemoreOptions(item) {
       if (!this.moreOptionsState) {
         // let item = e.currentTarget.dataset.item;
-        this.setData({
-          listItem: item
-        })
+        this.listItem = item
       } else {
-        this.setData({
-          listItem: null
-        })
+        this.listItem = {}
       }
-
-      this.setData({
-        moreOptionsState: !this.moreOptionsState
-      })
+      this.moreOptionsState = !this.moreOptionsState
     },
 
     // 生成分享面单小程序码
