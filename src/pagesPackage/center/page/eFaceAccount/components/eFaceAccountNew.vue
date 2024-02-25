@@ -1395,7 +1395,9 @@ export default {
         electronicAccount: item.electronicAccount || '',
         expressNo: item.expressCode || '',
         siteCode: item.siteCode || '',
-        eorderType: item.electronicType
+        eorderType: item.electronicType,
+        vendorCode: item.vendorCode,
+        shopId: item.shopCode
       }
       getShareElectronicAccountAmountApi(params)
         .then(res => {
