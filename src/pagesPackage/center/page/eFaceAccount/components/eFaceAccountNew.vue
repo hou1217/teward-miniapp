@@ -276,7 +276,7 @@
                           plain="true"
                           @tap.stop.prevent="toAccountManagement(item)"
                         >
-                          共享管理({{ item.shareUserCount }})
+                          共享管理({{ item.shareUserCount||0 }})
                         </button>
                       </view>
                     </view>
@@ -333,7 +333,7 @@
                           plain="true"
                           @tap.stop.prevent="toAccountManagement(item)"
                         >
-                          共享管理({{ item.shareUserCount }})
+                          共享管理({{ item.shareUserCount || 0 }})
                         </button>
                         <button
                           v-if="item.expressCode === 'ZTO' && item.electronicStatusStr === '启用'"
