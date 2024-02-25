@@ -327,6 +327,7 @@ export const invokeAuthenticate = (url, params, version) => {
     || url === `${baseUrl}/pageMiniShareSheetRecord`
     || url === `${baseUrl}/getSheetShareInfo`
     || url === `${baseUrl}/shareElectronicAccount`
+    || url === `${baseUrl}/changeShareStatus`
     ) {
       params.header['content-type'] = 'application/json;charset=UTF-8'
     }
