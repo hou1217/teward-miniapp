@@ -1351,7 +1351,7 @@ export const deleteShareAccount = params => {
  * @param params
  */
  export const changeShareStatusApi = params =>{
- return invokeAuthenticate(`${baseUrl}/changeShareStatus`, { data: params }) 
+ return invokeAuthenticate(`${baseUrl}/changeShareStatus`, { data: params },'1') 
  }
 // 修改分享人的备注
 
