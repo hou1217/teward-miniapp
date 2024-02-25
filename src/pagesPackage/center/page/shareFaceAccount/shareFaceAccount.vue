@@ -103,6 +103,7 @@ import {
   queryShareAccountListApi,
   base64src,
   deleteShareAccount,
+  changeShareStatusApi,
   updateShareUseUserRemark,
   deleteFaceShare,
   updateRemark
@@ -315,51 +316,35 @@ export default {
 
         success(res) {
           if (res.confirm) {
-            if (that.listItem.shareFrom === 2) {
-              deleteShareAccount({
-                shareSheetUseDto: JSON.stringify({
-                  id: that.listItem.id.toString()
+            const listItem = this.listItem
+            changeShareStatusApi({
+              operateType: 3,
+              shareAccount: listItem.useNickName,
+              electronicAccount: listItem.sheetCode,
+              vendorCode: listItem.vendorCode,
+              expressNo: listItem.expressNo,
+              shopId: listItem.shopId,
+              siteCode: listItem.siteCode,
+              eorderType: listItem.eorderType,
+              originalShareType: listItem.shareFrom
+            }).then(res => {
+              if (res.status) {
+                uni.showToast({
+                  title: '停止共享成功！',
+                  icon: 'none',
+                  mask: true
                 })
-              }).then(res => {
-                if (res.status) {
-                  uni.showToast({
-                    title: '停止共享成功！',
-                    icon: 'none',
-                    mask: true
-                  })
-                  that.closemoreOptions()
-                } else {
-                  uni.showToast({
-                    title: res.message,
-                    icon: 'none',
-                    mask: true
-                  })
-                }
+                that.closemoreOptions()
+              } else {
+                uni.showToast({
+                  title: res.message,
+                  icon: 'none',
+                  mask: true
+                })
+              }
 
-                that.queryShareAccount()
-              })
-            } else {
-              deleteFaceShare({
-                id: that.listItem.id
-              }).then(res => {
-                if (res.status) {
-                  uni.showToast({
-                    title: '停止共享成功！',
-                    icon: 'none',
-                    mask: true
-                  })
-                  that.closemoreOptions()
-                } else {
-                  uni.showToast({
-                    title: res.message,
-                    icon: 'none',
-                    mask: true
-                  })
-                }
-
-                that.queryShareAccount()
-              })
-            }
+              that.queryShareAccount()
+            })
           } else if (res.cancel) {
             // console.log('用户点击取消')
           }

@@ -1345,7 +1345,15 @@ export const queryMiniShareSheetNumApi = params => {
 
 export const deleteShareAccount = params => {
   return invokeAuthenticate(`${baseUrl}/deleteShareAccount`, { data: params })
-} // 修改分享人的备注
+} 
+/**
+ * 修改面单共享状态
+ * @param params
+ */
+ export const changeShareStatusApi = params =>{
+ return invokeAuthenticate(`${baseUrl}/changeShareStatus`, { data: params }) 
+ }
+// 修改分享人的备注
 
 export const updateShareUseUserRemark = params => {
   return invokeAuthenticate(`${baseUrl}/updateShareUseUserRemark`, { data: params })
