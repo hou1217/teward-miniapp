@@ -314,8 +314,7 @@
               <radio-group>
                 <view v-for="(item, index) in efaceList" :key="index">
                   <view class="courier-column" @tap="radioChange(index)">
-                    <view class="courier-column-left"
-                      >
+                    <view class="courier-column-left">
                       <image
                         v-if="item.type === 'cainiao'"
                         class="courier-iamge"
@@ -3319,6 +3318,7 @@ export default {
         item.isShangRight = false
         return
       }
+      this.blurTooltip()
       uni.showLoading()
       const params = {
         electronicAccount: item.companyId || '',
