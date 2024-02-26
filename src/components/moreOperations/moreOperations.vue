@@ -867,6 +867,14 @@ export default {
       } else {
         return false
       }
+      if (this.selectEface === null || this.selectEface === '') {
+        uni.showToast({
+          title: '请选择电子面单',
+          icon: 'none',
+          mask: true
+        })
+        return
+      }
       const serviceInfos =
         this.efaceList[this.selectEface].segmentInfo && this.efaceList[this.selectEface].segmentInfo
           ? this.efaceList[this.selectEface].segmentInfo.serviceInfos || []
@@ -929,14 +937,6 @@ export default {
         taoBaoAppreciationParmInfos: []
       }
       if (eface && eface.type === 'cainiao') {
-        // const increment = this.efaceList[this.selectEface].segmentInfo.serviceInfos.filter(item => {
-        // 	return item.isSelected;
-        // });
-        // const incrementList = increment.map(item => {
-        // 	return {
-
-        // 	}
-        // })
         tbSheetInfo = {
           expressCode: eface.expressCode,
           sendProv: eface.shipInfos[0].sendProv,
@@ -987,34 +987,6 @@ export default {
         }
       })
 
-      // const printTemplate = await userSettingTemplage.getTemplate();
-      // const that = this;
-      // console.log('printTemplate: --- ', printTemplate); // 如果接口加载失败并且用户没有选择电子面单的情况下，电子面单类型是未知的
-      // // ‘electronicType’是后端是新增的字段，如果是之前没有设置过，则服务端默认返回-1
-
-      // const electronicType = this.faceAccount ? this.faceAccount.electronicType : -1; // 如果是星联面单模版并且电子面单账号是非普通电子面单，则提示用户
-
-      // if (((printTemplate && printTemplate.templateName) || '').indexOf('星联') > 0 && electronicType === 0) {
-      //     uni.showToast({
-      //         title: '非普通电子面单无法使用星联模板，请更换打印模板',
-      //         icon: 'none',
-      //         duration: 4000
-      //     });
-      //     return;
-      // }
-      // const request = JSON.stringify({
-      // 	orderIds: orderIds,
-      // 	payType: eface.payType ? eface.payType.toString() : '3',
-      // 	expressNo: eface.expressNo || 'ZTO',
-      // 	appreciationParmInfos: app.globalData.store.getters.userLastPrinter.flag == 2 ? appreciationList : '',
-      // 	tbSheetInfo: eface.type === 'cainiao' ? eface : '',
-      // 	staffCode: eface.type === 'xie' ? eface.staffCode : '',
-      // 	offLineSheetId: eface.type === 'pu' ? eface.companyId : eface.type === 'cainiao' ? eface.id : '',
-      // 	eOrderType: eface.type === 'pu' ? 1 : eface.type === 'cainiao' ? 2 : eface.type === 'xie' ? 4 : '',
-      // 	shareId: eface.shareId || null,
-      // 	version: '4'
-      // });
-
       const param = {
         orderIds: JSON.stringify(orderIds),
         // payType: eface.payType ? eface.payType.toString() : '3',
@@ -1034,12 +1006,12 @@ export default {
             : '',
         shareId: eface && eface.shareFlag ? (eface && eface.type === 'pu' ? eface.electronicId : eface.id) : null,
         version: '4',
-        shareSheetType: eface.shareFrom || '',
-        takeSiteName: eface.siteName || '',
-        takeSiteCode: eface.siteCode || '',
+        shareSheetType: eface?.shareFrom || '',
+        takeSiteName: eface?.siteName || '',
+        takeSiteCode: eface?.siteCode || '',
         payType:
-          eface.expressNo === 'SF' || eface.expressNo === 'EMS' || eface.expressNo === 'ZJS'
-            ? eface.selectType
+          eface?.expressNo === 'SF' || eface?.expressNo === 'EMS' || eface?.expressNo === 'ZJS'
+            ? eface?.selectType
               ? 3
               : 1
             : 3
