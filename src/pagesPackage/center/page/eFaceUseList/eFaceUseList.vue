@@ -112,7 +112,7 @@ export default {
         useUserId: this.shareUserItem.useUserId,
         shareSheetRecordNum: item.shareSheetRecordNum,
         siteCode: item.siteCode,
-        vendorCode: item.vendor,
+        vendorCode: item.vendorCode,
         shopId: item.shopId,
         eleSheetType: item.eleSheetType
       }
@@ -127,8 +127,13 @@ export default {
     queryShareSheetNum() {
       queryMiniShareSheetNumApi({
         time: this.date,
+        eleSheetType: this.shareUserItem.eleSheetType,
         sheetCode: this.shareUserItem.sheetCode,
-        useUserId: this.shareUserItem.useUserId
+        shopId: this.shareUserItem.shopId,
+        siteCode: this.shareUserItem.siteCode,
+        vendorCode: this.shareUserItem.vendorCode,
+        useUserId: this.shareUserItem.useUserId,
+        expressNo: this.shareUserItem.expressNo
       }).then(res => {
         if (res.status) {
           let useCount = 0

@@ -328,6 +328,7 @@ export const invokeAuthenticate = (url, params, version) => {
     || url === `${baseUrl}/getSheetShareInfo`
     || url === `${baseUrl}/shareElectronicAccount`
     || url === `${baseUrl}/changeShareStatus`
+    || url === `${baseUrl}/modifyShareRelation`
     ) {
       params.header['content-type'] = 'application/json;charset=UTF-8'
     }
@@ -1358,7 +1359,12 @@ export const deleteShareAccount = params => {
 
 export const updateShareUseUserRemark = params => {
   return invokeAuthenticate(`${baseUrl}/updateShareUseUserRemark`, { data: params })
-} // 查询共享面单使用记录
+} 
+// 修改分享人的备注-new
+export const modifyShareRelationApi = params => {
+  return invokeAuthenticate(`${baseUrl}/modifyShareRelation`, { data: params },1)
+}
+// 查询共享面单使用记录
 
 export const queryShareSheetRecord = params => {
   return invokeAuthenticate(`${baseUrl}/queryShareSheetRecord`, { data: params })
