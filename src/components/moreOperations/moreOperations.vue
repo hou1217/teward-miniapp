@@ -80,7 +80,7 @@
       @close="closeEfaceShow"
       @touchmove.native.stop.prevent="catchtouchmove"
     >
-      <view class="courierConfig">
+      <view class="courierConfig" @tap="blurTooltip">
         <view class="title">
           <text>获取面单</text>
 
@@ -125,11 +125,27 @@
                             >{{ item.staffName }}<text v-if="item.staffSitename">-{{ item.staffSitename }}</text></text
                           >
                           <image v-if="item.shareFlag" class="share-image" src="/static/images/xiang@2x.png"></image>
+                          <zto-tooltip
+                            v-if="item.shareFlag"
+                            ref="tooltip3"
+                            class="account-count-wen"
+                            :content="item.contentRight"
+                            :placement="index === 0 ? 'bottom' : 'top'"
+                            :visible.sync="item.isShangRight"
+                          >
+                            <image
+                              class="account-count-img"
+                              src="https://fscdn.zto.com/fs41/M0B/12/94/CgRRbWTsFN6AKEtxAAAGoumuHDk486.png"
+                              mode="aspectFit"
+                              @tap.stop="shareTips(item)"
+                            ></image>
+                          </zto-tooltip>
                         </view>
                         <view v-if="item.type === 'pu'" class="courier-id">{{ item.companyId }}</view>
                         <view v-else-if="item.type === 'xie'" class="courier-id">{{ item.staffCode }}</view>
                         <view v-else-if="item.type === 'cainiao'" class="courier-id">{{ item.shopName }}</view>
-                        <view v-if="item.type === 'cainiao'" class="eface-money"
+                        <view v-if="item.shareFrom === 2" class="eface-money">无限额</view>
+                        <view v-else-if="item.shareFrom !== 2 && item.type === 'cainiao'" class="eface-money"
                           >余额：{{
                             item.segmentInfo.sheetAmount === null || item.segmentInfo.sheetAmount === undefined
                               ? '-'
@@ -137,7 +153,7 @@
                           }}</view
                         >
 
-                        <view v-else-if="item.type === 'pu'" class="eface-money"
+                        <view v-else-if="item.shareFrom !== 2 && item.type === 'pu'" class="eface-money"
                           >余额：
                           {{
                             item.electronicCount === null || item.electronicCount === undefined
@@ -145,7 +161,7 @@
                               : item.electronicCount
                           }}
                         </view>
-                        <view v-else-if="item.type === 'xie'" class="eface-money"
+                        <view v-else-if="item.shareFrom !== 2 && item.type === 'xie'" class="eface-money"
                           >每日额度：
                           {{
                             item.dayLimitCount === -1
@@ -702,6 +718,7 @@ import {
   getCustomerUserInfo,
   checkPrintOrderMini
 } from '@/utils/service'
+import { getShareElectronicAccountAmountApi } from '@/api/sheetListManage/index'
 import { BleUtil } from '@/service/blePrinter'
 import { checkStarTemplateAndUnNormalElectornic } from '@/utils/template_util'
 import { safeStateMixin } from '@/utils/mixins/safeStateMixin'
@@ -812,6 +829,8 @@ export default {
       noClick: true
     }
   },
+  /* 就是👇这句 记得加上 ❗️❗️ */
+  options: { styleIsolation: 'shared' },
   watch: {
     supplierItem: {
       handler(newValue, oldValue) {
@@ -2428,11 +2447,71 @@ export default {
 
     touchmove() {
       console.log('占位：函数 touchmove 未声明')
+    },
+    blurTooltip() {
+      this.efaceList.forEach(element => {
+        this.$set(element, 'isShangRight', false)
+      })
+    },
+    shareTips(item) {
+      // const that = this
+      if (item.isShangRight) {
+        item.isShangRight = false
+        return
+      }
+      this.blurTooltip()
+      uni.showLoading()
+      const params = {
+        electronicAccount: item.companyId || '',
+        expressNo: item.expressNo || '',
+        siteCode: item.siteCode || '',
+        eorderType: item.sheetType,
+        vendorCode: item.vendorCode,
+        shopId: item.shopCode
+      }
+      getShareElectronicAccountAmountApi(params)
+        .then(res => {
+          uni.hideLoading()
+          if (res.status && res.result) {
+            item.contentRight = res.result.tip || ''
+            item.isShangRight = !!item.contentRight
+          } else {
+            uni.showToast({
+              title: res.message,
+              icon: 'none',
+              mask: true
+            })
+          }
+        })
+        .catch(err => {
+          uni.hideLoading()
+          uni.showToast({
+            title: err.message,
+            icon: 'none',
+            mask: true
+          })
+        })
     }
   }
 }
 </script>
 <style lang="scss" scoped>
+.account-count-wen {
+  ::v-deep .zb-tooltip {
+    .zb_tooltip__popper {
+      width: auto !important;
+      font-size: 12px !important;
+      width: 170px !important;
+      white-space: normal !important;
+    }
+  }
+}
+.account-count-img {
+  width: 28rpx;
+  height: 28rpx;
+  margin-left: 8rpx;
+  margin-bottom: -2px;
+}
 .arrow {
   background: #0659ee;
   height: 28rpx;
