@@ -83,7 +83,7 @@
     >
       <view class="PrinterTotol">
         <text @tap="toUseList">面单使用记录</text>
-        <text @tap="handleUseRemarVisible">设置备注名</text>
+        <text @tap="handleUseRemarVisibleTwo">设置备注名</text>
         <text class="delete" @tap="deleteShareAccount">删除共享关系</text>
       </view>
       <view class="PrinterTotol">
@@ -99,13 +99,10 @@ import vanPopup from '@/components/popup/index'
 // pages/center/page/shareFaceAccount/shareFaceAccount.js
 import {
   generateSheetshareCode,
-  queryShareAccount,
   queryShareAccountListApi,
   base64src,
-  deleteShareAccount,
   changeShareStatusApi,
   updateShareUseUserRemark,
-  deleteFaceShare,
   updateRemark
 } from '../../../../utils/service.js'
 
@@ -233,11 +230,14 @@ export default {
 
     // 控制修改备注弹窗
     handleUseRemarVisible() {
-      this.setData({
-        moreOptionsState: false,
-        useRemarkVisible: !this.useRemarkVisible,
-        useRemark: this.listItem?.useRemark || ''
-      })
+      this.moreOptionsState = false
+      this.useRemarkVisible = !this.useRemarkVisible
+      this.useRemark = ''
+    },
+    handleUseRemarVisibleTwo() {
+      this.moreOptionsState = false
+      this.useRemarkVisible = !this.useRemarkVisible
+      this.useRemark = this.listItem?.useRemark || ''
     },
 
     // 备注input框值的监控
@@ -309,7 +309,7 @@ export default {
       const that = this
       uni.showModal({
         title: '温馨提示',
-        content: '确认停止共享账号信息吗？',
+        content: '确认删除共享账号信息吗？',
         confirmText: '删除',
         cancelColor: '#333333',
         confirmColor: '#0659EE',
@@ -330,7 +330,7 @@ export default {
             }).then(res => {
               if (res.status) {
                 uni.showToast({
-                  title: '停止共享成功！',
+                  title: '删除共享成功！',
                   icon: 'none',
                   mask: true
                 })
@@ -367,9 +367,7 @@ export default {
 
     // 跳转面单使用记录页面
     toUseList() {
-      this.setData({
-        moreOptionsState: false
-      })
+      this.moreOptionsState = false
       uni.navigateTo({
         url: `/pagesPackage/center/page/eFaceUseList/eFaceUseList?shareUserItem=${JSON.stringify(this.listItem)}`
       })
@@ -377,12 +375,13 @@ export default {
 
     // 关闭更多操作弹窗
     closemoreOptions(item) {
-      if (!this.moreOptionsState) {
-        // let item = e.currentTarget.dataset.item;
-        this.listItem = item
-      } else {
-        this.listItem = {}
-      }
+      // if (!this.moreOptionsState) {
+      //   // let item = e.currentTarget.dataset.item;
+
+      // } else {
+      //   this.listItem = {}
+      // }
+      this.listItem = item
       this.moreOptionsState = !this.moreOptionsState
     },
 
