@@ -344,7 +344,7 @@
                             ref="tooltip3"
                             class="account-count-wen"
                             :content="item.contentRight"
-                            placement="top"
+                            :placement="index === 0 ? 'bottom' : 'top'"
                             :visible.sync="item.isShangRight"
                           >
                             <image
