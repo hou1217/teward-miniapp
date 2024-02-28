@@ -102,8 +102,7 @@ import {
   queryShareAccountListApi,
   base64src,
   changeShareStatusApi,
-  updateShareUseUserRemark,
-  updateRemark
+  modifyShareRelationApi
 } from '../../../../utils/service.js'
 
 const app = getApp()
@@ -257,51 +256,35 @@ export default {
         })
         return
       }
-      if (this.listItem.shareFrom === 2) {
-        updateShareUseUserRemark({
-          shareSheetUseDto: JSON.stringify({
-            id: this.listItem.id,
-            useRemark: this.useRemark
+      const listItem = this.listItem
+      modifyShareRelationApi({
+        shareAccount: listItem.useNickName,
+        electronicAccount: listItem.sheetCode,
+        vendorCode: listItem.vendorCode,
+        expressNo: listItem.expressNo,
+        shopId: listItem.shopId,
+        siteCode: listItem.siteCode,
+        eorderType: listItem.eorderType,
+        originalShareType: listItem.shareFrom,
+        shareType: listItem.shareFrom,
+        remark: this.useRemark
+      }).then(res => {
+        if (res.status) {
+          uni.showToast({
+            title: '修改备注成功',
+            icon: 'none',
+            mask: true
           })
-        }).then(res => {
-          if (res.status) {
-            uni.showToast({
-              title: '修改备注成功',
-              icon: 'none',
-              mask: true
-            })
-            this.handleUseRemarVisible()
-            this.queryShareAccount()
-          } else {
-            uni.showToast({
-              title: res.message,
-              icon: 'none',
-              mask: true
-            })
-          }
-        })
-      } else {
-        updateRemark({
-          id: this.listItem.id,
-          remark: this.useRemark
-        }).then(res => {
-          if (res.status) {
-            uni.showToast({
-              title: '修改备注成功',
-              icon: 'none',
-              mask: true
-            })
-            this.handleUseRemarVisible()
-            this.queryShareAccount()
-          } else {
-            uni.showToast({
-              title: res.message,
-              icon: 'none',
-              mask: true
-            })
-          }
-        })
-      }
+          this.handleUseRemarVisible()
+          this.queryShareAccount()
+        } else {
+          uni.showToast({
+            title: res.message,
+            icon: 'none',
+            mask: true
+          })
+        }
+      })
     },
 
     // 移除共享账号
