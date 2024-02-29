@@ -3321,10 +3321,10 @@ export default {
       this.blurTooltip()
       uni.showLoading()
       const params = {
-        electronicAccount: item.companyId || '',
-        expressNo: item.expressNo || '',
-        siteCode: item.siteCode || '',
-        eorderType: item.sheetType,
+        electronicAccount: item.type === 'xie' ? item.staffCode : item.companyId || '',
+        expressNo: item.type === 'xie' ? 'ZTO' : item.expressNo || '',
+        siteCode: item.type === 'xie' ? null : item.siteCode || '',
+        eorderType: item.type === 'xie' ? 4 : item.sheetType,
         vendorCode: item.vendorCode,
         shopId: item.shopCode
       }
