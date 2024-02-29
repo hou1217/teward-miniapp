@@ -1370,7 +1370,7 @@ export const queryShareSheetRecord = params => {
 } 
 // 查询共享面单使用记录-new
 export const pageMiniShareSheetRecordApi = params => {
-  return invokeAuthenticate(`${baseUrl}/pageMiniShareSheetRecord`, { data: params })
+  return invokeAuthenticate(`${baseUrl}/pageMiniShareSheetRecord`, { data: params },1)
 } 
 // 根据分享人id或者使用人id查询共享账号
 
