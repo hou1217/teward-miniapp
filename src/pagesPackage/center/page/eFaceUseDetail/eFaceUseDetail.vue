@@ -84,8 +84,8 @@ export default {
       const params = { ...this.detailParams, current: this.page, pageSize: 20 }
       pageMiniShareSheetRecordApi(params).then(res => {
         if (res.status) {
-          if(res.list?.lenght>0){
-            this.detailList = [...this.detailList,...res.list]
+          if (res.list?.lenght > 0) {
+            this.detailList = [...this.detailList, ...res.list]
           }
         } else {
           uni.showToast({
