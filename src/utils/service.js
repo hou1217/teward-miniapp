@@ -6,7 +6,7 @@ const { zcat } = require('./zcat.uni.min.js')
 
 const CONTENT_TYPE = 'application/x-www-form-urlencoded; charset=UTF-8'
 
-export const ENV = 'pro'
+export const ENV = 'test'
 export const version = 'V3.315.0'
 
 const TAG = uni.getStorageSync('TAGValue') || 'kdgjv33150fat'
@@ -1180,6 +1180,7 @@ export const miniappLogin = params => {
             }
 
             uni.setStorageSync('accountList', accountList)
+            uni.setStorageSync('loginInfos',res.result)
             resolve(true)
           }
         } else {
