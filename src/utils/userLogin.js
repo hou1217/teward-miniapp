@@ -147,4 +147,3 @@ export const handleUserLogin = async (showAlert = true, cancelUrl = null) => {
   handleFlag = true
   return true
 }
-
