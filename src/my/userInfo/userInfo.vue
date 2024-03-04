@@ -124,7 +124,7 @@
 import iPopup from '@/components/popup/index'
 import iIcon from '@/components/icon/index'
 import { getCustomerUserInfo, updateCustomerShopInfo, cancelUserBind } from '../../utils/service'
-import { isBlank } from '../../utils/util'
+import { isBlank, event } from '@/utils/util'
 const app = getApp()
 export default {
   components: {
@@ -232,6 +232,7 @@ export default {
           uni.setStorageSync('historyList', history)
           uni.setStorageSync('region', region)
           console.log(uni.getStorageSync('historyList'))
+          event.trigger('RESETFILTER')
           // app.globalData.store.dispatch('setState', { ...app.globalData.store.getters, mobile: '' });
           setTimeout(() => {
             uni.switchTab({

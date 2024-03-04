@@ -331,7 +331,7 @@
                         src="https://fscdn.zto.com/fs41/M08/12/83/CgRRbWTsDQaAOt_CAAAHmeHdrxY194.png"
                       ></image>
                       <view class="courier-info">
-                        <view class="courier-name">
+                        <view class="courier-name" @tap.stop="shareTips(item)">
                           <text class="eface-name" v-if="item.type === 'pu' || item.type === 'cainiao'"
                             >{{ item.expressName }}<text v-if="item.siteName">-{{ item.siteName }}</text></text
                           >
@@ -344,7 +344,7 @@
                             ref="tooltip3"
                             class="account-count-wen"
                             :content="item.contentRight"
-                            :placement="index === 0 ? 'bottom' : 'top'"
+                            :placement="index === 0 || index === 1 ? 'bottom' : 'top'"
                             :visible.sync="item.isShangRight"
                           >
                             <image
@@ -3319,6 +3319,9 @@ export default {
         return
       }
       this.blurTooltip()
+      if (!item.shareFlag) {
+        return
+      }
       uni.showLoading()
       const params = {
         electronicAccount: item.type === 'xie' ? item.staffCode : item.companyId || '',
