@@ -103,7 +103,8 @@ import {
   base64src,
   changeShareStatusApi,
   modifyShareRelationApi
-} from '../../../../utils/service.js'
+} from '@/utils/service.js'
+import { modifyMiniShareRemarkApi } from '@/api/sheetListManage/index'
 
 const app = getApp()
 export default {
@@ -257,17 +258,16 @@ export default {
         return
       }
       const listItem = this.listItem
-      modifyShareRelationApi({
-        shareAccount: listItem.useNickName,
+      modifyMiniShareRemarkApi({
         electronicAccount: listItem.sheetCode,
         vendorCode: listItem.vendorCode,
         expressNo: listItem.expressNo,
         shopId: listItem.shopId,
         siteCode: listItem.siteCode,
         eorderType: listItem.eorderType,
-        originalShareType: listItem.shareFrom,
         shareType: listItem.shareFrom,
-        remark: this.useRemark
+        remark: this.useRemark,
+        useUserId: listItem.useUserId
       }).then(res => {
         if (res.status) {
           uni.showToast({
