@@ -1188,6 +1188,7 @@ export const miniappLogin = params => {
             }
 
             uni.setStorageSync('accountList', accountList)
+            uni.setStorageSync('loginInfos',res.result)
             resolve(true)
           }
         } else {
