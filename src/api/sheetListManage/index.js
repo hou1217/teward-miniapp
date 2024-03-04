@@ -9,3 +9,8 @@ import { baseUrl, invokeAuthenticateMore } from '@/utils/service'
 export const getShareElectronicAccountAmountApi = params => {
   return invokeAuthenticateMore(`${baseUrl}/getShareElectronicAccountAmount`, { data: params }, '1')
 }
+
+// 修改小程序分享备注
+export const modifyMiniShareRemarkApi = params => {
+  return invokeAuthenticateMore(`${baseUrl}/modifyMiniShareRemark`, { data: params }, 1)
+}
