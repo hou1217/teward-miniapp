@@ -2557,6 +2557,10 @@ export default {
       })
     },
     async saveOrder() {
+      uni.showLoading({
+        title: '保存订单',
+        mask: true
+      })
       const senderInfo = {
         sendMan: this.send.name,
         sendMobile:
@@ -2597,7 +2601,7 @@ export default {
       this.setData({
         orderDataIsUse: true
       })
-
+      uni.hideLoading()
       if (res.status) {
         uni.setStorageSync('newOrder', 'true') // 订单列表(订单id、code)
 
