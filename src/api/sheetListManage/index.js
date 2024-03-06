@@ -12,5 +12,9 @@ export const getShareElectronicAccountAmountApi = params => {
 
 // 修改小程序分享备注
 export const modifyMiniShareRemarkApi = params => {
-  return invokeAuthenticateMore(`${baseUrl}/modifyMiniShareRemark`, { data: params }, 1)
+  return invokeAuthenticateMore(`${baseUrl}/modifyMiniShareRemark`, { data: params }, '1')
+}
+// 解绑
+export const delElectronicApi = params => {
+  return invokeAuthenticateMore(`${baseUrl}/delElectronic`, { data: params }, '1')
 }
