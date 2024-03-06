@@ -573,7 +573,7 @@ import {
   getPayPrice,
   queryCurrentUserBindedSheet
 } from '@/utils/service.js'
-import { getShareElectronicAccountAmountApi } from '@/api/sheetListManage/index'
+import { getShareElectronicAccountAmountApi, delElectronicApi } from '@/api/sheetListManage/index'
 import hintDialog from '@/pages/buySheet/components/hintDialog.vue'
 import mobileVerification from '@/pages/buySheet/components/mobileVerification.vue'
 import { showToast, getQueryVariable } from '@/utils/util.js'
@@ -1039,7 +1039,7 @@ export default {
 
         success(res) {
           if (res.confirm) {
-            deleteElectronicInfoNew({
+            delElectronicApi({
               vendorCode: item.vendorCode,
               shopId: item.shopCode,
               sheetAccount: item.electronicAccount,
