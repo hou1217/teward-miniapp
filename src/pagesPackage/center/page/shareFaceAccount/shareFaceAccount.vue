@@ -83,7 +83,7 @@
     >
       <view class="PrinterTotol">
         <text @tap="toUseList">面单使用记录</text>
-        <text @tap="handleUseRemarVisible">设置备注名</text>
+        <text @tap="handleUseRemarVisibleTwo">设置备注名</text>
         <text class="delete" @tap="deleteShareAccount">删除共享关系</text>
       </view>
       <view class="PrinterTotol">
@@ -99,13 +99,12 @@ import vanPopup from '@/components/popup/index'
 // pages/center/page/shareFaceAccount/shareFaceAccount.js
 import {
   generateSheetshareCode,
-  queryShareAccount,
+  queryShareAccountListApi,
   base64src,
-  deleteShareAccount,
-  updateShareUseUserRemark,
-  deleteFaceShare,
-  updateRemark
-} from '../../../../utils/service.js'
+  changeShareStatusApi,
+  modifyShareRelationApi
+} from '@/utils/service.js'
+import { modifyMiniShareRemarkApi } from '@/api/sheetListManage/index'
 
 const app = getApp()
 export default {
@@ -127,7 +126,7 @@ export default {
       // 分享二维码弹窗状态控制
       accountItem: null,
       // 分享面单的数据
-      listItem: null,
+      listItem: {},
       // 更多操作的操作对象
       useRemark: '',
       // 备注信息
@@ -193,12 +192,13 @@ export default {
     queryShareAccount() {
       console.log('查询分享面单信息列表', this.accountItem)
       const params = {
-        shareUserId: app.globalData.store.getters.userId,
-        sheetCode: this.accountItem.electronicAccount,
-        sheetType: this.accountItem.electronicType === 4 ? 0 : this.accountItem.electronicType,
+        electricCode: this.accountItem.electronicAccount,
+        eleSheetType: this.accountItem.electronicType,
         sheetId: this.accountItem.electronicId,
         siteCode: this.accountItem.siteCode,
-        expressNo: this.accountItem.expressCode
+        expressNo: this.accountItem.expressCode,
+        shopId: this.accountItem.shopCode,
+        vendorCode: this.accountItem.vendorCode
       }
       // if (this.accountItem.electronicType === 0 || this.accountItem.electronicType === 4) {
       // 	params = {
@@ -213,7 +213,7 @@ export default {
       // 		sheetType: this.accountItem.electronicType
       // 	}
       // }
-      queryShareAccount(params).then(res => {
+      queryShareAccountListApi(params).then(res => {
         if (res.status) {
           this.setData({
             shareAccountList: res.result
@@ -230,11 +230,14 @@ export default {
 
     // 控制修改备注弹窗
     handleUseRemarVisible() {
-      this.setData({
-        moreOptionsState: false,
-        useRemarkVisible: !this.useRemarkVisible,
-        useRemark: this.listItem?.useRemark || ''
-      })
+      this.moreOptionsState = false
+      this.useRemarkVisible = !this.useRemarkVisible
+      this.useRemark = ''
+    },
+    handleUseRemarVisibleTwo() {
+      this.moreOptionsState = false
+      this.useRemarkVisible = !this.useRemarkVisible
+      this.useRemark = this.listItem?.useRemark || ''
     },
 
     // 备注input框值的监控
@@ -254,51 +257,34 @@ export default {
         })
         return
       }
-      if (this.listItem.shareFrom === 2) {
-        updateShareUseUserRemark({
-          shareSheetUseDto: JSON.stringify({
-            id: this.listItem.id,
-            useRemark: this.useRemark
+      const listItem = this.listItem
+      modifyMiniShareRemarkApi({
+        electronicAccount: listItem.sheetCode,
+        vendorCode: listItem.vendorCode,
+        expressNo: listItem.expressNo,
+        shopId: listItem.shopId,
+        siteCode: listItem.siteCode,
+        eorderType: listItem.eorderType,
+        shareType: listItem.shareFrom,
+        remark: this.useRemark,
+        useUserId: listItem.useUserId
+      }).then(res => {
+        if (res.status) {
+          uni.showToast({
+            title: '修改备注成功',
+            icon: 'none',
+            mask: true
           })
-        }).then(res => {
-          if (res.status) {
-            uni.showToast({
-              title: '修改备注成功',
-              icon: 'none',
-              mask: true
-            })
-            this.handleUseRemarVisible()
-            this.queryShareAccount()
-          } else {
-            uni.showToast({
-              title: res.message,
-              icon: 'none',
-              mask: true
-            })
-          }
-        })
-      } else {
-        updateRemark({
-          id: this.listItem.id,
-          remark: this.useRemark
-        }).then(res => {
-          if (res.status) {
-            uni.showToast({
-              title: '修改备注成功',
-              icon: 'none',
-              mask: true
-            })
-            this.handleUseRemarVisible()
-            this.queryShareAccount()
-          } else {
-            uni.showToast({
-              title: res.message,
-              icon: 'none',
-              mask: true
-            })
-          }
-        })
-      }
+          this.handleUseRemarVisible()
+          this.queryShareAccount()
+        } else {
+          uni.showToast({
+            title: res.message,
+            icon: 'none',
+            mask: true
+          })
+        }
+      })
     },
 
     // 移除共享账号
@@ -306,58 +292,42 @@ export default {
       const that = this
       uni.showModal({
         title: '温馨提示',
-        content: '确认停止共享账号信息吗？',
+        content: '确认删除共享账号信息吗？',
         confirmText: '删除',
         cancelColor: '#333333',
         confirmColor: '#0659EE',
 
         success(res) {
           if (res.confirm) {
-            if (that.listItem.shareFrom === 2) {
-              deleteShareAccount({
-                shareSheetUseDto: JSON.stringify({
-                  id: that.listItem.id.toString()
+            const listItem = that.listItem
+            changeShareStatusApi({
+              operateType: 3,
+              shareAccount: listItem.useNickName,
+              electronicAccount: listItem.sheetCode,
+              vendorCode: listItem.vendorCode,
+              expressNo: listItem.expressNo,
+              shopId: listItem.shopId,
+              siteCode: listItem.siteCode,
+              eorderType: listItem.eorderType,
+              originalShareType: listItem.shareFrom
+            }).then(res => {
+              if (res.status) {
+                uni.showToast({
+                  title: '删除共享成功！',
+                  icon: 'none',
+                  mask: true
                 })
-              }).then(res => {
-                if (res.status) {
-                  uni.showToast({
-                    title: '停止共享成功！',
-                    icon: 'none',
-                    mask: true
-                  })
-                  that.closemoreOptions()
-                } else {
-                  uni.showToast({
-                    title: res.message,
-                    icon: 'none',
-                    mask: true
-                  })
-                }
+                that.closemoreOptions()
+              } else {
+                uni.showToast({
+                  title: res.message,
+                  icon: 'none',
+                  mask: true
+                })
+              }
 
-                that.queryShareAccount()
-              })
-            } else {
-              deleteFaceShare({
-                id: that.listItem.id
-              }).then(res => {
-                if (res.status) {
-                  uni.showToast({
-                    title: '停止共享成功！',
-                    icon: 'none',
-                    mask: true
-                  })
-                  that.closemoreOptions()
-                } else {
-                  uni.showToast({
-                    title: res.message,
-                    icon: 'none',
-                    mask: true
-                  })
-                }
-
-                that.queryShareAccount()
-              })
-            }
+              that.queryShareAccount()
+            })
           } else if (res.cancel) {
             // console.log('用户点击取消')
           }
@@ -380,9 +350,7 @@ export default {
 
     // 跳转面单使用记录页面
     toUseList() {
-      this.setData({
-        moreOptionsState: false
-      })
+      this.moreOptionsState = false
       uni.navigateTo({
         url: `/pagesPackage/center/page/eFaceUseList/eFaceUseList?shareUserItem=${JSON.stringify(this.listItem)}`
       })
@@ -390,20 +358,14 @@ export default {
 
     // 关闭更多操作弹窗
     closemoreOptions(item) {
-      if (!this.moreOptionsState) {
-        // let item = e.currentTarget.dataset.item;
-        this.setData({
-          listItem: item
-        })
-      } else {
-        this.setData({
-          listItem: null
-        })
-      }
+      // if (!this.moreOptionsState) {
+      //   // let item = e.currentTarget.dataset.item;
 
-      this.setData({
-        moreOptionsState: !this.moreOptionsState
-      })
+      // } else {
+      //   this.listItem = {}
+      // }
+      this.listItem = item
+      this.moreOptionsState = !this.moreOptionsState
     },
 
     // 生成分享面单小程序码
@@ -418,6 +380,7 @@ export default {
         sheetCode: accountItem.electronicAccount,
         sheetId: accountItem.electronicId,
         siteCode: accountItem.siteCode,
+        siteName: accountItem.siteName,
         expressNo: accountItem.expressCode,
         shopId: accountItem.shopId,
         electronicType: accountItem.electronicType

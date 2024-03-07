@@ -112,6 +112,7 @@ export default {
   },
   onLoad(options) {
     event.on('REFRESH-PRINTING', this.setRefreshFlag) // 获得组件
+    event.on('RESETFILTER', this.resetFilter) // 清空删选
 
     // console.log('printing-onLoad-------'); // 获取组件。组件间的通信是： 源组件event -> js -> 目标组件（函数）
 
@@ -353,6 +354,9 @@ export default {
 
     faceEvent() {
       // console.log('占位：函数 faceEvent 未声明');
+    },
+    resetFilter() {
+      this.$refs.searchTimeFilter && this.$refs.searchTimeFilter.concelFilter()
     }
   }
 }

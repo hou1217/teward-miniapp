@@ -95,7 +95,7 @@
         @close="closeEfaceShow"
         @touchmove.native.stop.prevent="catchtouchmove"
       >
-        <view class="courierConfig">
+        <view class="courierConfig" @tap="blurTooltip">
           <view class="title">
             <text>获取面单</text>
 
@@ -133,7 +133,7 @@
                           src="/pagesPackage/static/image/eface/pu@2x.png"
                         ></image>
                         <view class="courier-info">
-                          <view class="courier-name">
+                          <view class="courier-name" @tap.stop="shareTips(item)">
                             <text v-if="item.type === 'pu' || item.type === 'cainiao'" class="eface-name"
                               >{{ item.expressName }}<text v-if="item.siteName">-{{ item.siteName }}</text></text
                             >
@@ -146,13 +146,27 @@
                               class="share-image"
                               src="/pagesPackage/static/image/newOrder/xiang@2x.png"
                             ></image>
+                            <zto-tooltip
+                              v-if="item.shareFlag"
+                              ref="tooltip3"
+                              class="account-count-wen"
+                              :content="item.contentRight"
+                              :placement="index === 0 || index === 1 ? 'bottom' : 'top'"
+                              :visible.sync="item.isShangRight"
+                            >
+                              <image
+                                class="account-count-img"
+                                src="https://fscdn.zto.com/fs41/M0B/12/94/CgRRbWTsFN6AKEtxAAAGoumuHDk486.png"
+                                mode="aspectFit"
+                                @tap.stop="shareTips(item)"
+                              ></image>
+                            </zto-tooltip>
                           </view>
                           <view v-if="item.type === 'pu'" class="courier-id">{{ item.companyId }}</view>
                           <view v-else-if="item.type === 'xie'" class="courier-id">{{ item.staffCode }}</view>
                           <view v-else-if="item.type === 'cainiao'" class="courier-id">{{ item.shopName }}</view>
-                          <!--													<view class="eface-money" v-if="item.type==='cainiao'">余额：{{item.segmentInfo.sheetAmount}}</view>-->
-                          <!--													<view class="eface-money" v-else-if="item.type==='pu'">余额：{{item.electronicCount}}</view>-->
-                          <view v-if="item.type === 'cainiao'" class="eface-money"
+                          <view v-if="item.shareFrom === 2" class="eface-money">无限额</view>
+                          <view v-else-if="item.shareFrom !== 2 && item.type === 'cainiao'" class="eface-money"
                             >余额：{{
                               item.segmentInfo.sheetAmount === null || item.segmentInfo.sheetAmount === undefined
                                 ? '-'
@@ -160,7 +174,7 @@
                             }}</view
                           >
 
-                          <view v-else-if="item.type === 'pu'" class="eface-money"
+                          <view v-else-if="item.shareFrom !== 2 && item.type === 'pu'" class="eface-money"
                             >余额：
                             {{
                               item.electronicCount === null || item.electronicCount === undefined
@@ -168,7 +182,7 @@
                                 : item.electronicCount
                             }}
                           </view>
-                          <view v-else-if="item.type === 'xie'" class="eface-money"
+                          <view v-else-if="item.shareFrom !== 2 && item.type === 'xie'" class="eface-money"
                             >每日额度：
                             {{
                               item.dayLimitCount === -1
@@ -623,6 +637,7 @@ import {
   cloudPrintScan,
   getUserElectrialInfoMini
 } from '@/utils/service'
+import { getShareElectronicAccountAmountApi } from '@/api/sheetListManage/index'
 import { batchAnalysisAddressEnhancedApi } from '@/api/address'
 import {
   isBlank,
@@ -2542,6 +2557,10 @@ export default {
       })
     },
     async saveOrder() {
+      uni.showLoading({
+        title: '保存订单',
+        mask: true
+      })
       const senderInfo = {
         sendMan: this.send.name,
         sendMobile:
@@ -2582,7 +2601,7 @@ export default {
       this.setData({
         orderDataIsUse: true
       })
-
+      uni.hideLoading()
       if (res.status) {
         uni.setStorageSync('newOrder', 'true') // 订单列表(订单id、code)
 
@@ -3270,11 +3289,74 @@ export default {
           JSON.stringify(this.receive[index])
         )}`
       })
+    },
+    blurTooltip() {
+      this.efaceList.forEach(element => {
+        this.$set(element, 'isShangRight', false)
+      })
+    },
+    shareTips(item) {
+      // const that = this
+      if (item.isShangRight) {
+        item.isShangRight = false
+        return
+      }
+      this.blurTooltip()
+      if (!item.shareFlag) {
+        return
+      }
+      uni.showLoading()
+      const params = {
+        electronicAccount: item.type === 'xie' ? item.staffCode : item.companyId || '',
+        expressNo: item.type === 'xie' ? 'ZTO' : item.expressNo || '',
+        siteCode: item.type === 'xie' ? null : item.siteCode || '',
+        eorderType: item.type === 'xie' ? 4 : item.sheetType,
+        vendorCode: item.vendorCode,
+        shopId: item.shopCode
+      }
+      getShareElectronicAccountAmountApi(params)
+        .then(res => {
+          uni.hideLoading()
+          if (res.status && res.result) {
+            item.contentRight = res.result.tip || ''
+            item.isShangRight = !!item.contentRight
+          } else {
+            uni.showToast({
+              title: res.message,
+              icon: 'none',
+              mask: true
+            })
+          }
+        })
+        .catch(err => {
+          uni.hideLoading()
+          uni.showToast({
+            title: err.message,
+            icon: 'none',
+            mask: true
+          })
+        })
     }
   }
 }
 </script>
 <style lang="scss" scoped>
+.account-count-wen {
+  ::v-deep .zb-tooltip {
+    .zb_tooltip__popper {
+      width: auto !important;
+      font-size: 12px !important;
+      width: 170px !important;
+      white-space: normal !important;
+    }
+  }
+}
+.account-count-img {
+  width: 28rpx;
+  height: 28rpx;
+  margin-left: 8rpx;
+  margin-bottom: -2px;
+}
 .scroll-class {
   height: 700rpx;
 }

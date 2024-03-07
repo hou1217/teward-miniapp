@@ -7,8 +7,7 @@
 <script>
 import iAccount from '@/components/account/index'
 import { saveUserMiniApp, wechatAuthBind, login } from '../../utils/service'
-import { isMobile } from '../../utils/util'
-import utils from '@/utils/util'
+import utils, { isMobile, event } from '@/utils/util'
 
 const app = getApp()
 export default {
@@ -47,6 +46,7 @@ export default {
             utils.reportEvent('register_uv_new_source', {
               position: 'switchAccount-wechatAuthBind'
             })
+            event.trigger('RESETFILTER')
             login().then(() => {
               uni.hideLoading()
               uni.removeStorageSync('servicePath')
@@ -93,6 +93,7 @@ export default {
       })
         .then(res => {
           if (res.status) {
+            event.trigger('RESETFILTER')
             login().then(() => {
               uni.hideLoading()
               uni.removeStorageSync('servicePath')

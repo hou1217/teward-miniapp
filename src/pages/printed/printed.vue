@@ -46,6 +46,7 @@ import empty from '@/components/empty/empty'
 import print from '../components/print/print'
 import moreOperations from '@/components/moreOperations/moreOperations'
 import PrivacyPop from '@/components/privacyPop/privacyPopup.vue'
+import { event } from '@/utils/util'
 
 const today = new Date()
 const app = getApp()
@@ -106,6 +107,7 @@ export default {
     this.setData({
       isLogin: !app.globalData.store.getters.mobile
     })
+    event.on('RESETFILTER', this.resetFilter) // 清空删选
   },
   onShow() {
     // 每次点击进行数据刷新
@@ -280,6 +282,9 @@ export default {
       } else {
         this.moreOperations.onPrinterLink(e)
       }
+    },
+    resetFilter() {
+      this.$refs.searchTimeFilter && this.$refs.searchTimeFilter.concelFilter()
     }
   }
 }

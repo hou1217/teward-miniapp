@@ -80,7 +80,7 @@
       @close="closeEfaceShow"
       @touchmove.native.stop.prevent="catchtouchmove"
     >
-      <view class="courierConfig">
+      <view class="courierConfig" @tap="blurTooltip">
         <view class="title">
           <text>获取面单</text>
 
@@ -117,7 +117,7 @@
                         src="https://fscdn.zto.com/fs41/M08/12/83/CgRRbWTsDQaAOt_CAAAHmeHdrxY194.png"
                       ></image>
                       <view class="courier-info">
-                        <view class="courier-name">
+                        <view class="courier-name" @tap.stop="shareTips(item)">
                           <text v-if="item.type === 'pu' || item.type === 'cainiao'" class="eface-name"
                             >{{ item.expressName }}<text v-if="item.siteName">-{{ item.siteName }}</text></text
                           >
@@ -125,11 +125,27 @@
                             >{{ item.staffName }}<text v-if="item.staffSitename">-{{ item.staffSitename }}</text></text
                           >
                           <image v-if="item.shareFlag" class="share-image" src="/static/images/xiang@2x.png"></image>
+                          <zto-tooltip
+                            v-if="item.shareFlag"
+                            ref="tooltip3"
+                            class="account-count-wen"
+                            :content="item.contentRight"
+                            :placement="index === 0 || index === 1 ? 'bottom' : 'top'"
+                            :visible.sync="item.isShangRight"
+                          >
+                            <image
+                              class="account-count-img"
+                              src="https://fscdn.zto.com/fs41/M0B/12/94/CgRRbWTsFN6AKEtxAAAGoumuHDk486.png"
+                              mode="aspectFit"
+                              @tap.stop="shareTips(item)"
+                            ></image>
+                          </zto-tooltip>
                         </view>
                         <view v-if="item.type === 'pu'" class="courier-id">{{ item.companyId }}</view>
                         <view v-else-if="item.type === 'xie'" class="courier-id">{{ item.staffCode }}</view>
                         <view v-else-if="item.type === 'cainiao'" class="courier-id">{{ item.shopName }}</view>
-                        <view v-if="item.type === 'cainiao'" class="eface-money"
+                        <view v-if="item.shareFrom === 2" class="eface-money">无限额</view>
+                        <view v-else-if="item.shareFrom !== 2 && item.type === 'cainiao'" class="eface-money"
                           >余额：{{
                             item.segmentInfo.sheetAmount === null || item.segmentInfo.sheetAmount === undefined
                               ? '-'
@@ -137,7 +153,7 @@
                           }}</view
                         >
 
-                        <view v-else-if="item.type === 'pu'" class="eface-money"
+                        <view v-else-if="item.shareFrom !== 2 && item.type === 'pu'" class="eface-money"
                           >余额：
                           {{
                             item.electronicCount === null || item.electronicCount === undefined
@@ -145,7 +161,7 @@
                               : item.electronicCount
                           }}
                         </view>
-                        <view v-else-if="item.type === 'xie'" class="eface-money"
+                        <view v-else-if="item.shareFrom !== 2 && item.type === 'xie'" class="eface-money"
                           >每日额度：
                           {{
                             item.dayLimitCount === -1
@@ -702,6 +718,7 @@ import {
   getCustomerUserInfo,
   checkPrintOrderMini
 } from '@/utils/service'
+import { getShareElectronicAccountAmountApi } from '@/api/sheetListManage/index'
 import { BleUtil } from '@/service/blePrinter'
 import { checkStarTemplateAndUnNormalElectornic } from '@/utils/template_util'
 import { safeStateMixin } from '@/utils/mixins/safeStateMixin'
@@ -812,6 +829,8 @@ export default {
       noClick: true
     }
   },
+  /* 就是👇这句 记得加上 ❗️❗️ */
+  options: { styleIsolation: 'shared' },
   watch: {
     supplierItem: {
       handler(newValue, oldValue) {
@@ -866,6 +885,14 @@ export default {
         }, 2000)
       } else {
         return false
+      }
+      if (this.selectEface === null || this.selectEface === '') {
+        uni.showToast({
+          title: '请选择电子面单',
+          icon: 'none',
+          mask: true
+        })
+        return
       }
       const serviceInfos =
         this.efaceList[this.selectEface].segmentInfo && this.efaceList[this.selectEface].segmentInfo
@@ -929,14 +956,6 @@ export default {
         taoBaoAppreciationParmInfos: []
       }
       if (eface && eface.type === 'cainiao') {
-        // const increment = this.efaceList[this.selectEface].segmentInfo.serviceInfos.filter(item => {
-        // 	return item.isSelected;
-        // });
-        // const incrementList = increment.map(item => {
-        // 	return {
-
-        // 	}
-        // })
         tbSheetInfo = {
           expressCode: eface.expressCode,
           sendProv: eface.shipInfos[0].sendProv,
@@ -987,34 +1006,6 @@ export default {
         }
       })
 
-      // const printTemplate = await userSettingTemplage.getTemplate();
-      // const that = this;
-      // console.log('printTemplate: --- ', printTemplate); // 如果接口加载失败并且用户没有选择电子面单的情况下，电子面单类型是未知的
-      // // ‘electronicType’是后端是新增的字段，如果是之前没有设置过，则服务端默认返回-1
-
-      // const electronicType = this.faceAccount ? this.faceAccount.electronicType : -1; // 如果是星联面单模版并且电子面单账号是非普通电子面单，则提示用户
-
-      // if (((printTemplate && printTemplate.templateName) || '').indexOf('星联') > 0 && electronicType === 0) {
-      //     uni.showToast({
-      //         title: '非普通电子面单无法使用星联模板，请更换打印模板',
-      //         icon: 'none',
-      //         duration: 4000
-      //     });
-      //     return;
-      // }
-      // const request = JSON.stringify({
-      // 	orderIds: orderIds,
-      // 	payType: eface.payType ? eface.payType.toString() : '3',
-      // 	expressNo: eface.expressNo || 'ZTO',
-      // 	appreciationParmInfos: app.globalData.store.getters.userLastPrinter.flag == 2 ? appreciationList : '',
-      // 	tbSheetInfo: eface.type === 'cainiao' ? eface : '',
-      // 	staffCode: eface.type === 'xie' ? eface.staffCode : '',
-      // 	offLineSheetId: eface.type === 'pu' ? eface.companyId : eface.type === 'cainiao' ? eface.id : '',
-      // 	eOrderType: eface.type === 'pu' ? 1 : eface.type === 'cainiao' ? 2 : eface.type === 'xie' ? 4 : '',
-      // 	shareId: eface.shareId || null,
-      // 	version: '4'
-      // });
-
       const param = {
         orderIds: JSON.stringify(orderIds),
         // payType: eface.payType ? eface.payType.toString() : '3',
@@ -1034,12 +1025,12 @@ export default {
             : '',
         shareId: eface && eface.shareFlag ? (eface && eface.type === 'pu' ? eface.electronicId : eface.id) : null,
         version: '4',
-        shareSheetType: eface.shareFrom || '',
-        takeSiteName: eface.siteName || '',
-        takeSiteCode: eface.siteCode || '',
+        shareSheetType: eface?.shareFrom || '',
+        takeSiteName: eface?.siteName || '',
+        takeSiteCode: eface?.siteCode || '',
         payType:
-          eface.expressNo === 'SF' || eface.expressNo === 'EMS' || eface.expressNo === 'ZJS'
-            ? eface.selectType
+          eface?.expressNo === 'SF' || eface?.expressNo === 'EMS' || eface?.expressNo === 'ZJS'
+            ? eface?.selectType
               ? 3
               : 1
             : 3
@@ -2456,11 +2447,74 @@ export default {
 
     touchmove() {
       console.log('占位：函数 touchmove 未声明')
+    },
+    blurTooltip() {
+      this.efaceList.forEach(element => {
+        this.$set(element, 'isShangRight', false)
+      })
+    },
+    shareTips(item) {
+      // const that = this
+      if (item.isShangRight) {
+        item.isShangRight = false
+        return
+      }
+      this.blurTooltip()
+      if (!item.shareFlag) {
+        return
+      }
+      uni.showLoading()
+      const params = {
+        electronicAccount: item.type === 'xie' ? item.staffCode : item.companyId || '',
+        expressNo: item.type === 'xie' ? 'ZTO' : item.expressNo || '',
+        siteCode: item.type === 'xie' ? null : item.siteCode || '',
+        eorderType: item.type === 'xie' ? 4 : item.sheetType,
+        vendorCode: item.vendorCode,
+        shopId: item.shopCode
+      }
+      getShareElectronicAccountAmountApi(params)
+        .then(res => {
+          uni.hideLoading()
+          if (res.status && res.result) {
+            item.contentRight = res.result.tip || ''
+            item.isShangRight = !!item.contentRight
+          } else {
+            uni.showToast({
+              title: res.message,
+              icon: 'none',
+              mask: true
+            })
+          }
+        })
+        .catch(err => {
+          uni.hideLoading()
+          uni.showToast({
+            title: err.message,
+            icon: 'none',
+            mask: true
+          })
+        })
     }
   }
 }
 </script>
 <style lang="scss" scoped>
+.account-count-wen {
+  ::v-deep .zb-tooltip {
+    .zb_tooltip__popper {
+      width: auto !important;
+      font-size: 12px !important;
+      width: 170px !important;
+      white-space: normal !important;
+    }
+  }
+}
+.account-count-img {
+  width: 28rpx;
+  height: 28rpx;
+  margin-left: 8rpx;
+  margin-bottom: -2px;
+}
 .arrow {
   background: #0659ee;
   height: 28rpx;

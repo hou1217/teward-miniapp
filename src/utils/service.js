@@ -7,9 +7,9 @@ const { zcat } = require('./zcat.uni.min.js')
 const CONTENT_TYPE = 'application/x-www-form-urlencoded; charset=UTF-8'
 
 export const ENV = 'pro'
-export const version = 'V3.315.0'
+export const version = 'V3.318.0'
 
-const TAG = uni.getStorageSync('TAGValue') || 'kdgjv33150fat'
+const TAG = uni.getStorageSync('TAGValue') || 'kdgjv33180fat'
 
 export const pageUrl = {
   dev: 'https://base-exsteward-dme.test.ztosys.com',
@@ -320,7 +320,15 @@ export const invokeAuthenticate = (url, params, version) => {
     } else {
       params.header['X-Ca-Version'] = version
     }
-    if (url === `${baseUrl}/bindEorderAccount` || url === `${baseUrl}/loginWithAlipay` || url === `${baseUrl}/electronicRecharge/getAlipayWallet` || url === `${baseUrl}/createRechargeOrder` || url === `${baseUrl}/electronicRecharge/pageRechargeRecord` || url === `${baseUrl}/gainWorkOrderList` || url === `${baseUrl}/showWorkOrderDetail` || url === `${baseUrl}/workOrderAddComment` || url === `${baseUrl}/applyGroupManual` || url === `${baseUrl}/robotRecognizeMessage` || url === `${baseUrl}/queryShareAccount` || url === `${baseUrl}/addApplySheet`) {
+    if (url === `${baseUrl}/bindEorderAccount` || url === `${baseUrl}/loginWithAlipay` || url === `${baseUrl}/electronicRecharge/getAlipayWallet` || url === `${baseUrl}/createRechargeOrder` || url === `${baseUrl}/electronicRecharge/pageRechargeRecord` || url === `${baseUrl}/gainWorkOrderList` || url === `${baseUrl}/showWorkOrderDetail` || url === `${baseUrl}/workOrderAddComment` || url === `${baseUrl}/applyGroupManual` || url === `${baseUrl}/robotRecognizeMessage` || url === `${baseUrl}/queryShareAccount` 
+    || url === `${baseUrl}/addApplySheet`
+    || url === `${baseUrl}/queryShareAccountList`
+    || url === `${baseUrl}/queryMiniShareSheetNum`
+    || url === `${baseUrl}/pageMiniShareSheetRecord`
+    || url === `${baseUrl}/getSheetShareInfo`
+    || url === `${baseUrl}/shareElectronicAccount`
+    || url === `${baseUrl}/changeShareStatus`
+    ) {
       params.header['content-type'] = 'application/json;charset=UTF-8'
     }
     // #ifdef MP-WEIXIN
@@ -1180,6 +1188,7 @@ export const miniappLogin = params => {
             }
 
             uni.setStorageSync('accountList', accountList)
+            uni.setStorageSync('loginInfos',res.result)
             resolve(true)
           }
         } else {
@@ -1325,35 +1334,72 @@ export const getProtocolSatffElectronicInfo = params => {
 
 export const getProtocolSatffElectronicInfoNew = params => {
   return invokeAuthenticate(`${baseUrl}/queryElectronic`, { data: params }, '1')
-} // 统计共享电子面单使用次数
-
+} 
+// 统计共享电子面单使用次数
 export const queryShareSheetNum = params => {
   return invokeAuthenticate(`${baseUrl}/queryShareSheetNum`, { data: params })
-} // 移除共享账号
+}
+// 统计共享电子面单使用次数-new
+export const queryMiniShareSheetNumApi = params => {
+  return invokeAuthenticate(`${baseUrl}/queryMiniShareSheetNum`, { data: params },'1')
+}
+// 移除共享账号
 
 export const deleteShareAccount = params => {
   return invokeAuthenticate(`${baseUrl}/deleteShareAccount`, { data: params })
-} // 修改分享人的备注
+} 
+/**
+ * 修改面单共享状态
+ * @param params
+ */
+ export const changeShareStatusApi = params =>{
+ return invokeAuthenticate(`${baseUrl}/changeShareStatus`, { data: params },'1') 
+ }
+// 修改分享人的备注
 
 export const updateShareUseUserRemark = params => {
   return invokeAuthenticate(`${baseUrl}/updateShareUseUserRemark`, { data: params })
-} // 查询共享面单使用记录
+} 
+// 修改分享人的备注-new
+export const modifyShareRelationApi = params => {
+  return invokeAuthenticateMore(`${baseUrl}/modifyShareRelation`, { data: params },1)
+}
+// 查询共享面单使用记录
 
 export const queryShareSheetRecord = params => {
   return invokeAuthenticate(`${baseUrl}/queryShareSheetRecord`, { data: params })
-} // 根据分享人id或者使用人id查询共享账号
+} 
+// 查询共享面单使用记录-new
+export const pageMiniShareSheetRecordApi = params => {
+  return invokeAuthenticate(`${baseUrl}/pageMiniShareSheetRecord`, { data: params },1)
+} 
+// 根据分享人id或者使用人id查询共享账号
 
 export const queryShareAccount = params => {
   return invokeAuthenticate(`${baseUrl}/queryShareAccount`, { data: params })
-} // 生成分享面单小程序码
+} 
+//根据分享人id查询共享账号-new
+export const queryShareAccountListApi = params => {
+  return invokeAuthenticate(`${baseUrl}/queryShareAccountList`, { data: params },'1')
+} 
+// 生成分享面单小程序码
 
 export const generateSheetshareCode = params => {
   return invokeAuthenticateMore(`${baseUrl}/generateSheetshareCode`, { data: params }, '1')
-} // 绑定分享面单的关系 addShareAccount
-
+} 
+// 绑定分享面单的关系 addShareAccount
 export const addShareAccount = params => {
   return invokeAuthenticate(`${baseUrl}/addShareAccount`, { data: params })
-} // 根据用户ID查询对应的协议详细信息
+} 
+// 根据二维码id获取小程序码具体内容
+export const getSheetShareInfoApi = params => {
+  return invokeAuthenticate(`${baseUrl}/getSheetShareInfo`, { data: params },'1')
+} 
+// 分享面单关系
+export const shareElectronicAccountApi = params => {
+  return invokeAuthenticate(`${baseUrl}/miniShareElectronicAccount`, { data: params },'1')
+}
+// 根据用户ID查询对应的协议详细信息
 
 export const GetProtocolDetailsByUser = params => {
   return invokeAuthenticate(`${baseUrl}/GetProtocolDetailsByUser`, { data: params })

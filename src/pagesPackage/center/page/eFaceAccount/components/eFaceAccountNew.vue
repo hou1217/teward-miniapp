@@ -1,5 +1,5 @@
 <template>
-  <view class="container">
+  <view class="container" @tap="blurTooltip">
     <view class="faceAccountList">
       <view v-if="myAccount === 0 && shareAccountCount === 0" class="applyhiswrap"
         ><text class="applyhistory" @tap="onGoHistory">申请记录</text></view
@@ -50,7 +50,29 @@
                     </view>
                   </view>
 
-                  <view class="account-count">{{ item.electronicAmountStr }} </view>
+                  <view class="account-count">
+                    <span>{{ item.electronicAmountStr }}</span>
+                    <zto-tooltip
+                      v-if="
+                        item.shareFrom === 1 &&
+                          item.electronicStatusStr === '启用' &&
+                          item.shareStatus !== 2 &&
+                          item.authorizeStatus !== 3
+                      "
+                      ref="tooltip3"
+                      class="account-count-wen"
+                      :content="item.contentRight"
+                      placement="top-end"
+                      :visible.sync="item.isShangRight"
+                    >
+                      <image
+                        class="account-count-img"
+                        src="https://fscdn.zto.com/fs41/M0B/12/94/CgRRbWTsFN6AKEtxAAAGoumuHDk486.png"
+                        mode="aspectFit"
+                        @tap.stop="shareTips(item)"
+                      ></image>
+                    </zto-tooltip>
+                  </view>
                 </view>
               </view>
             </view>
@@ -91,7 +113,27 @@
                     </view>
                   </view>
                   <view class="account-count">
-                    {{ item.electronicAmountStr }}
+                    <span>{{ item.electronicAmountStr }}</span>
+                    <zto-tooltip
+                      v-if="
+                        item.shareFrom === 1 &&
+                          item.electronicStatusStr === '合作中' &&
+                          item.shareStatus !== 2 &&
+                          item.authorizeStatus !== 3
+                      "
+                      ref="tooltip3"
+                      class="account-count-wen"
+                      :content="item.contentRight"
+                      placement="top-end"
+                      :visible.sync="item.isShangRight"
+                    >
+                      <image
+                        class="account-count-img"
+                        src="https://fscdn.zto.com/fs41/M0B/12/94/CgRRbWTsFN6AKEtxAAAGoumuHDk486.png"
+                        mode="aspectFit"
+                        @tap.stop="shareTips(item)"
+                      ></image>
+                    </zto-tooltip>
                   </view>
                 </view>
               </view>
@@ -132,7 +174,29 @@
                     </view>
                   </view>
 
-                  <view class="account-count">{{ item.electronicAmountStr }} </view>
+                  <view class="account-count">
+                    <span>{{ item.electronicAmountStr }}</span>
+                    <zto-tooltip
+                      v-if="
+                        item.shareFrom === 1 &&
+                          item.electronicStatusStr === '启用' &&
+                          item.shareStatus !== 2 &&
+                          item.authorizeStatus !== 3
+                      "
+                      ref="tooltip3"
+                      class="account-count-wen"
+                      :content="item.contentRight"
+                      placement="top-end"
+                      :visible.sync="item.isShangRight"
+                    >
+                      <image
+                        class="account-count-img"
+                        src="https://fscdn.zto.com/fs41/M0B/12/94/CgRRbWTsFN6AKEtxAAAGoumuHDk486.png"
+                        mode="aspectFit"
+                        @tap.stop="shareTips(item)"
+                      ></image>
+                    </zto-tooltip>
+                  </view>
                 </view>
               </view>
             </view>
@@ -212,7 +276,7 @@
                           plain="true"
                           @tap.stop.prevent="toAccountManagement(item)"
                         >
-                          共享管理({{ item.shareUserCount }})
+                          共享管理({{ item.shareUserCount || 0 }})
                         </button>
                       </view>
                     </view>
@@ -269,7 +333,7 @@
                           plain="true"
                           @tap.stop.prevent="toAccountManagement(item)"
                         >
-                          共享管理({{ item.shareUserCount }})
+                          共享管理({{ item.shareUserCount || 0 }})
                         </button>
                         <button
                           v-if="item.expressCode === 'ZTO' && item.electronicStatusStr === '启用'"
@@ -359,6 +423,15 @@
                           @tap.stop.prevent="toPaySheet(item2)"
                         >
                           充值
+                        </button>
+                        <button
+                          v-if="item2.platformId === 'CaiNiaoLink'"
+                          class="account-btn"
+                          type="default"
+                          plain="true"
+                          @tap.stop.prevent="deleteAccount(item, false)"
+                        >
+                          解绑
                         </button>
                       </view>
                     </view>
@@ -496,9 +569,11 @@ import {
   wxGetUserInfo,
   login,
   deleteShareAccount,
+  deleteElectronicInfoNew,
   getPayPrice,
   queryCurrentUserBindedSheet
 } from '@/utils/service.js'
+import { getShareElectronicAccountAmountApi, delElectronicApi } from '@/api/sheetListManage/index'
 import hintDialog from '@/pages/buySheet/components/hintDialog.vue'
 import mobileVerification from '@/pages/buySheet/components/mobileVerification.vue'
 import { showToast, getQueryVariable } from '@/utils/util.js'
@@ -647,6 +722,8 @@ export default {
       return this.cacheNum
     }
   },
+  /* 就是👇这句 记得加上 ❗️❗️ */
+  options: { styleIsolation: 'shared' },
   /**
    * 生命周期函数--监听页面显示
    */
@@ -948,9 +1025,9 @@ export default {
       let str = '确定解绑电子面单账号信息吗？'
 
       if (isShare) {
-        str = `确认解绑该共享账号？解绑后，\r\n您将无法使用共享账号`
+        str = `确认解绑该共享账号？解绑后，您将无法使用共享账号`
       } else {
-        str = `确认解绑账号网点账号信息？解绑\r\n后，他人将无法使用共享账号`
+        str = `确认解绑网点账号信息？解绑后，他人将无法使用共享账号`
       }
 
       uni.showModal({
@@ -962,80 +1039,31 @@ export default {
 
         success(res) {
           if (res.confirm) {
-            if (item.id) {
-              deleteShareAccount({
-                shareSheetUseDto: JSON.stringify({
-                  id: item.id.toString()
+            delElectronicApi({
+              vendorCode: item.vendorCode,
+              shopId: item.shopCode,
+              sheetAccount: item.electronicAccount,
+              siteCode: item.siteCode,
+              expressCode: item.expressCode
+            }).then(res => {
+              if (res.status) {
+                uni.showToast({
+                  title: '解绑成功！',
+                  icon: 'none',
+                  mask: true
                 })
-              }).then(res => {
-                if (res.status) {
-                  uni.showToast({
-                    title: '解绑成功！',
-                    icon: 'none',
-                    mask: true
-                  })
-                } else {
-                  uni.showToast({
-                    title: res.message,
-                    icon: 'none',
-                    mask: true
-                  })
-                }
-
-                clearTimeout(that.timeoutId)
-                that.timeoutId = setTimeout(() => {
-                  that.getProtocolSatffElectronicInfo()
-                }, 1500)
-              })
-            } else if (app.globalData.store.getters.grayMap && app.globalData.store.getters.grayMap.miniElectronic) {
-              unbindElectronicAccount({
-                // sheetAccount: item.electronicAccount,
-                // expressCode: item.expressCode
-                electronicId: item.electronicId
-              }).then(res => {
-                if (res.status) {
-                  uni.showToast({
-                    title: '解绑成功！',
-                    icon: 'none',
-                    mask: true
-                  })
-                } else {
-                  uni.showToast({
-                    title: res.message,
-                    icon: 'none',
-                    mask: true
-                  })
-                }
-                clearTimeout(that.timeoutId)
-                that.timeoutId = setTimeout(() => {
-                  that.getProtocolSatffElectronicInfo()
-                }, 1500)
-              })
-            } else {
-              deleteElectronicInfo({
-                sheetAccount: item.electronicAccount,
-                expressCode: item.expressCode
-              }).then(res => {
-                if (res.status) {
-                  uni.showToast({
-                    title: '解绑成功！',
-                    icon: 'none',
-                    mask: true
-                  })
-                } else {
-                  uni.showToast({
-                    title: res.message,
-                    icon: 'none',
-                    mask: true
-                  })
-                }
-
-                clearTimeout(that.timeoutId)
-                that.timeoutId = setTimeout(() => {
-                  that.getProtocolSatffElectronicInfo()
-                }, 1500)
-              })
-            }
+              } else {
+                uni.showToast({
+                  title: res.message,
+                  icon: 'none',
+                  mask: true
+                })
+              }
+              clearTimeout(that.timeoutId)
+              that.timeoutId = setTimeout(() => {
+                that.getProtocolSatffElectronicInfo()
+              }, 1500)
+            })
           }
         }
       })
@@ -1349,11 +1377,65 @@ export default {
     // 面单手机号验证成功
     sheetCheckSuccess() {
       this.toPaySheet(this.hintSheetItem)
+    },
+    blurTooltip() {
+      this.otherUserShareList.forEach(element => {
+        this.$set(element, 'isShangRight', false)
+      })
+    },
+    shareTips(item) {
+      // const that = this
+      if (item.isShangRight) {
+        item.isShangRight = false
+        return
+      }
+      this.blurTooltip()
+      uni.showLoading()
+      const params = {
+        electronicAccount: item.electronicAccount || '',
+        expressNo: item.expressCode || '',
+        siteCode: item.siteCode || '',
+        eorderType: item.electronicType,
+        vendorCode: item.vendorCode,
+        shopId: item.shopCode
+      }
+      getShareElectronicAccountAmountApi(params)
+        .then(res => {
+          uni.hideLoading()
+          if (res.status && res.result) {
+            item.contentRight = res.result.tip || ''
+            item.isShangRight = !!item.contentRight
+          } else {
+            uni.showToast({
+              title: res.message,
+              icon: 'none',
+              mask: true
+            })
+          }
+        })
+        .catch(err => {
+          uni.hideLoading()
+          uni.showToast({
+            title: err.message,
+            icon: 'none',
+            mask: true
+          })
+        })
     }
   }
 }
 </script>
 <style lang="scss" scoped>
+.account-count-wen {
+  ::v-deep .zb-tooltip {
+    .zb_tooltip__popper {
+      width: auto !important;
+      font-size: 12px !important;
+      width: 250px !important;
+      white-space: normal !important;
+    }
+  }
+}
 .borderNone {
   border: none !important;
 }
@@ -1617,8 +1699,16 @@ export default {
           font-weight: 400;
           color: #333333;
           display: flex;
-          flex-direction: column;
+          flex-direction: row;
           align-items: center;
+          justify-content: flex-end;
+        }
+
+        .account-count-img {
+          width: 28rpx;
+          height: 28rpx;
+          margin-left: 4rpx;
+          margin-bottom: -2px;
         }
 
         .account-box {
