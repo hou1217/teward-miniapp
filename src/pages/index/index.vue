@@ -425,7 +425,6 @@ export default {
       app.globalData.store.getters.set_skin_data &&
       app.globalData.store.getters.set_skin_data.titleBarInfo
     this.titleBarInfo = titleBarInfo && titleBarInfo.totalBarHeight >= 44 ? titleBarInfo : getClientTitleBarInfo()
-
   },
   /**
    * 生命周期函数--监听页面显示
@@ -1539,8 +1538,8 @@ export default {
     // 获取关注公众号状态
     async getWeChatUserInfo() {
       try {
-        const {status,result} = await getWeChatUserInfo({})
-        if(status && result){
+        const { status, result } = await getWeChatUserInfo({})
+        if (status && result) {
           this.showTips = false
         } else {
           this.showTips = true
@@ -1548,7 +1547,6 @@ export default {
       } catch (error) {
         this.showTips = true
       }
-      
     }
   }
 }
