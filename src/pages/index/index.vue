@@ -294,7 +294,8 @@ import {
   getWxKfLinkApi,
   guideListMiniApi,
   guideSaveMiniApi,
-  queryNoticeUnreadApi
+  queryNoticeUnreadApi,
+  getWeChatUserInfo
 } from '@/utils/service'
 import { getActivityBaseApi } from '@/api/sheetRecharge'
 import { BleUtil } from '@/service/blePrinter'
@@ -377,7 +378,8 @@ export default {
       guideObj: {},
       isFirstYearActivity: true,
       mfaGray: false,
-      isFirstQueryLogin: true
+      isFirstQueryLogin: true,
+      showTips: false // 是否关注公众号了
     }
   },
   computed: {
@@ -397,7 +399,7 @@ export default {
     isUnFollowAccount() {
       let show = false
       // #ifdef MP-WEIXIN
-      show = true && this.isShowAccount
+      show = this.showTips && this.isShowAccount
       // #endif
       return show
     },
@@ -668,6 +670,7 @@ export default {
           app.globalData.store.getters.grayMap &&
           app.globalData.store.getters.grayMap.mfaGray
         this.init(options)
+        this.getWeChatUserInfo()
       }
       // 获取banner图
       this.queryBanners()
@@ -1530,6 +1533,20 @@ export default {
           }
         })
       })
+    },
+
+    // 获取关注公众号状态
+    async getWeChatUserInfo() {
+      try {
+        const { status, result } = await getWeChatUserInfo({})
+        if (status && result) {
+          this.showTips = false
+        } else {
+          this.showTips = true
+        }
+      } catch (error) {
+        this.showTips = true
+      }
     }
   }
 }
