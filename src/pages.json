@@ -1174,8 +1174,16 @@
           }
         },
         {
-          "path": "common/tracks/track",
+          "path": "shopVersion/index",
           "style": {
+            "navigationBarTitleText": "绑定门店",
+            "enablePullDownRefresh": false
+          }
+        },
+        {
+          "path": "shopVersion/shopVersionList",
+          "style": {
+            "navigationBarTitleText": "门店信息",
             "enablePullDownRefresh": false
           }
         }
