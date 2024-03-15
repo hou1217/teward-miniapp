@@ -707,7 +707,6 @@ import vanPopup from '@/components/popup/index'
 import yayunAlert from '@/components/yayunAlert/yayunAlert'
 
 import {
-  deleteOrder,
   zztOrderNumberBat,
   getUserElectrialInfoMini,
   ZZTOrderNumber,
@@ -718,6 +717,7 @@ import {
   getCustomerUserInfo,
   checkPrintOrderMini
 } from '@/utils/service'
+import { storeOrderDeleteApi } from '@/api/shortVersion'
 import { getShareElectronicAccountAmountApi } from '@/api/sheetListManage/index'
 import { BleUtil } from '@/service/blePrinter'
 import { checkStarTemplateAndUnNormalElectornic } from '@/utils/template_util'
@@ -1488,8 +1488,8 @@ export default {
         async success(res) {
           if (res.confirm) {
             try {
-              const res = await deleteOrder({
-                orderIds: JSON.stringify(ids)
+              const res = await storeOrderDeleteApi({
+                kdgjOrderIdList: ids
               })
 
               if (res.status) {
@@ -1657,7 +1657,7 @@ export default {
             orders: JSON.stringify({
               orderNumbersVO: arr
             }),
-            version: '3'
+            version: '4'
           })
           uni.hideLoading()
           if (res.status) {

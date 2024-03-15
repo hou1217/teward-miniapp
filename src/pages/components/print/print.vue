@@ -887,7 +887,6 @@ import {
   getUserElectrialInfoMini,
   getMailNo,
   checkPrintOrderMini,
-  deleteOrder,
   wxGetUserInfo,
   login,
   sumbitProxyOrder,
@@ -897,6 +896,7 @@ import {
   pageAddress,
   getPropertiesFromApollo
 } from '@/utils/service'
+import { queryStoreOrderMiniListApi, storeOrderDeleteApi } from '@/api/shortVersion'
 import { getShareElectronicAccountAmountApi } from '@/api/sheetListManage/index'
 import printOrder from '@/service/print'
 const helpUrl =
@@ -2655,7 +2655,7 @@ export default {
         orders: JSON.stringify({
           orderNumbersVO: arr
         }),
-        version: '3'
+        version: '4'
       })
       uni.hideLoading()
       if (res.status) {
@@ -3163,8 +3163,8 @@ export default {
       const that = this
 
       try {
-        let res = await deleteOrder({
-          orderIds: JSON.stringify(ids)
+        let res = await storeOrderDeleteApi({
+          kdgjOrderIdList: ids
         })
 
         if (res.status) {

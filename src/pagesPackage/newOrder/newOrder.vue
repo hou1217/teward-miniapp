@@ -2419,7 +2419,7 @@ export default {
         orders: JSON.stringify({
           orderNumbersVO: arr
         }),
-        version: '3'
+        version: '4'
       }).then(res => {
         this.courierShow = false
         if (res.status) {

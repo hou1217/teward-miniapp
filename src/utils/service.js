@@ -1950,7 +1950,7 @@ export const selectOrderInfoV2 = params => {
 }
 // 小程序打印效验
 export const checkPrintOrderMini = params => {
-  return invokeAuthenticate(`${baseUrl}/checkPrintOrderMini`, { data: params }, '1')
+  return invokeAuthenticate(`${baseUrl}/checkPrintOrderMini`, { data: params }, '2')
 }
 
 // 活动查询
