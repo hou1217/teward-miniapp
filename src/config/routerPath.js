@@ -36,3 +36,5 @@ export const PREVIEWMEDIA = `${MY}/afterSalesDetail/previewMedia` // 售后详�
 export const SALESLIST = `${MY}/afterSalesList/index` // 售后列表
 export const REPLYSITE = `${MY}/afterSalesDetail/replySite` // 回复网点
 export const MEDIA_PLAY = `${MY}/afterSalesDetail/mediaPlay` // 播放
+export const SHOP_BIND = `${MY}/shopVersion/index` // 门店绑定
+export const SHOP_BIND_LIST = `${MY}/shopVersion/shopVersionList` // 门店列表
