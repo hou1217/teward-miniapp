@@ -82,7 +82,7 @@ import vanPopup from '@/components/popup/index'
 import ztoListEmpty from '../../components/zto-list-empty/zto-list-empty'
 import inviteOrderItem from './components/inviteOrderItem/inviteOrderItem'
 import { debounce } from '@/utils/util'
-import { sendCodeOrderList,bbkOrderList } from '@/utils/service'
+import { sendCodeOrderList, bbkOrderList } from '@/utils/service'
 import { queryInviteOrderListApi } from '@/api/shortVersion'
 import { commonMixin } from '@/utils/mixins/commonMixin'
 
@@ -236,8 +236,8 @@ export default {
     },
     // 待发货的接口 type类型：1-寄件码;2-邀请码
     listMySendOrderInterFace() {
-      const params = { current: this.pageNum, pageSize: this.pageSize, sendFlag: false, type: 2}
-      if(this.options.from === 'setcode') params.type = 1
+      const params = { current: this.pageNum, pageSize: this.pageSize, sendFlag: false, type: 2 }
+      if (this.options.from === 'setcode') params.type = 1
       queryInviteOrderListApi(params)
         .then(res => {
           this.inviteList(res, 'unDeliver', 0)
@@ -249,8 +249,8 @@ export default {
     },
     // 已发货接口
     listMyReceiveOrder() {
-      const params = { current: this.pageNum, pageSize: this.pageSize, sendFlag: true,type: 2 }
-      if(this.options.from === 'setcode') params.type = 1
+      const params = { current: this.pageNum, pageSize: this.pageSize, sendFlag: true, type: 2 }
+      if (this.options.from === 'setcode') params.type = 1
       queryInviteOrderListApi(params)
         .then(res => {
           this.inviteList(res, 'deliver', 1)
