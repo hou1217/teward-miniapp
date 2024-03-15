@@ -897,6 +897,7 @@ import {
   pageAddress,
   getPropertiesFromApollo
 } from '@/utils/service'
+import { queryStoreOrderMiniListApi } from '@/api/shortVersion'
 import { getShareElectronicAccountAmountApi } from '@/api/sheetListManage/index'
 import printOrder from '@/service/print'
 const helpUrl =
@@ -3041,22 +3042,18 @@ export default {
         // ip: that.localIp,
         shopIds: JSON.stringify(this.shopId),
         platformId: this.platformId,
-        queryParam: this.value,
+        miniKeyWord: this.value,
         startTime: this.beforeDate,
         endTime: this.afterDate,
-        pageNumber: this.currentPage,
+        pageNum: this.currentPage,
         pageSize: 10,
         orderStatus: null,
         printStatus: this.print ? 1 : 3,
         // 待打印 1；已打印 3
         agentType: this.proxyStatus
       }
-      // console.log('查询参数param：', param);
-      // console.log(this.print);
-      // console.log(this.printAll);
       try {
-        const res = await selectOrderList(param)
-
+        const res = await queryStoreOrderMiniListApi(param)
         if (res.status) {
           let array = res.list
           const shopIds = this.shopIdList
