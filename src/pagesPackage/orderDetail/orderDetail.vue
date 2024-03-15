@@ -7,7 +7,7 @@
 
 <script>
 	import { copyValue } from'../../utils/util'
-  import { sendCodeOrderInfoApi, inviteOrdersInfoApi, phoneEncryptOrDecryptApi } from '@/api/shortVersion'
+	import { bbkOrderDetail, sendCodeOrderDetail, phoneDesensitization } from '../../utils/service'
 	import ApplyOrderDetail from './applyOrderDetail'
 	import SendCodeOrderDetail from './sendCodeOrderDetail'
 	
@@ -50,7 +50,7 @@
 		methods:{
 			// 邀请下单订单详情
 			async getApplyOrderDetail(){
-				const { status,result, message } = await inviteOrdersInfoApi({kdgjOrderId: this.orderCode})
+				const { status,result, message } = await bbkOrderDetail({tid: this.orderCode})
 				if(status) {
 					this.orderDetail = result || {}
 				} else {
@@ -63,17 +63,15 @@
 			},
 			// 寄件码下单订单详情
 			async getSendCodeOrderDetail(){
-        try {
-          const { status, result, message } = await sendCodeOrderInfoApi({kdgjOrderId: this.orderCode})
-          if(status) {
-            this.orderDetail = result
-          } else {
-            uni.showToast({
-              title: message,
-              icon: 'none',
-            })
-          }
-        } catch (error) {}
+				const { status, result, message } = await sendCodeOrderDetail({tid: this.orderCode})
+				if(status) {
+					this.orderDetail = result
+				} else {
+					uni.showToast({
+						title: message,
+						icon: 'none',
+					})
+				}
 				uni.hideLoading()
 			},
 			copyValue(value) {
@@ -83,7 +81,7 @@
 			// 信息脱敏
 			async phoneDesensitization(prams){
 				const {apiType,operateType, phoneType} = prams
-				const {status, result} = await phoneEncryptOrDecryptApi({oid: this.orderCode, apiType, operateType, phoneType})
+				const {status, result} = await phoneDesensitization({tid: this.orderCode, apiType, operateType, phoneType})
 				if(status) {
 					if(phoneType === 1) {
 						this.$set(this.orderDetail,'sendMobile',result)
