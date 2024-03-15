@@ -979,7 +979,7 @@ export default {
         return false
       }
       const receiveObj = {
-        receiver:{
+        receiver: {
           name: address.recMan,
           phone: address.recMobile || address.recPhone,
           province: address.recProvince,
@@ -998,8 +998,7 @@ export default {
         province: address.sendProvince,
         city: address.sendCity,
         district: address.sendCounty,
-        address: address.sendAddress,
-
+        address: address.sendAddress
       }
       const params = {
         receive: receiveObj,
