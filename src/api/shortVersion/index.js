@@ -10,7 +10,7 @@ import { baseUrl, invokeAuthenticateMore } from '@/utils/service'
  * 从被邀请页-我的订单列表-极速版
  * @param params
  */
-export const queryInviteOrderListApi = params => {
+ export const queryInviteOrderListApi = params => {
   return invokeAuthenticateMore(`${baseUrl}/queryInviteOrderList`, { data: params }, '1')
 }
 
@@ -18,7 +18,7 @@ export const queryInviteOrderListApi = params => {
  * 订单详情-寄件码订单-极速版
  * @param params
  */
-export const sendCodeOrderInfoApi = params => {
+ export const sendCodeOrderInfoApi = params => {
   return invokeAuthenticateMore(`${baseUrl}/sendCodeOrderInfo`, { data: params }, '1')
 }
 
@@ -26,7 +26,7 @@ export const sendCodeOrderInfoApi = params => {
  * 订单详情-邀请码订单-极速版
  * @param params
  */
-export const inviteOrdersInfoApi = params => {
+ export const inviteOrdersInfoApi = params => {
   return invokeAuthenticateMore(`${baseUrl}/inviteOrdersInfo`, { data: params }, '1')
 }
 
@@ -35,7 +35,7 @@ export const inviteOrdersInfoApi = params => {
  * @param params
  */
 
-export const phoneEncryptOrDecryptApi = params => {
+ export const phoneEncryptOrDecryptApi = params => {
   return invokeAuthenticateMore(`${baseUrl}/phoneEncryptOrDecrypt`, { data: params }, '1')
 }
 
