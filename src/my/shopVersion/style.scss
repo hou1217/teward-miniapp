@@ -158,6 +158,54 @@
 
     
     
+    .message {
+      display: flex;
+      align-items: center;
+      padding: 0 20rpx 0 32rpx;
+      box-sizing: border-box;
+      justify-content: space-around;
+      border-bottom: 1rpx solid #F5F5F6;
+      ::v-deep {
+        .form-item {
+          // flex: 1 !important;
+          padding: 0 !important;
+          border: none !important;
+        }
+        
+        .item-wrap {
+          .name-box {
+            width: 350rpx !important;
+            .ibox-cont {
+              width: 240rpx !important;
+            }
+          }
+        }
+      }
+      .message-left {
+        flex: 1;
+        box-sizing: border-box;
+        overflow: hidden;
+      }
+      .message-right {
+        width: 200rpx;
+        height: 60rpx;
+        background: #EEEEEE;
+        position: relative;
+        &.messageBtn {
+          color: #006aff;
+          font-family: PingFang SC;
+          font-size: 28rpx;
+          font-weight: normal;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          background: transparent !important;
+          &.disabled {
+            // opacity: 0.6;
+          }
+        }
+      }
+    }
 
     &.list-box {
       width: 100%;
