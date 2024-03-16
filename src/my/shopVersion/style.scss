@@ -30,6 +30,76 @@
       }
       
     }
+    .name {
+      position: relative;
+      border-top: 1rpx solid #F5F5F6;
+      .name-list {
+        position: absolute;
+        width: 532rpx;
+        left: 186rpx;
+        top: 101rpx;
+        opacity: 1;
+        background: #FFFFFF;
+        box-shadow: 0px 4px 16px 0px rgba(0, 10, 25, 0.08);
+        z-index: 999;
+        border-radius: 8rpx;
+        .item {
+          width: 100%;
+          height: 100rpx;
+          box-sizing: border-box;
+          display: flex;
+          align-items: center;
+          border-top: 1rpx solid #F5F5F6;
+          padding-left: 32rpx;
+          color: #5C626C;
+          font-size: 28rpx;
+          font-weight: 400;
+        }
+        .item:nth-child(1) {
+          border-top: none;
+        }
+      }
+    }
+    .phone {
+      display: flex;
+      align-items: center;
+      padding: 0 20rpx 0 32rpx;
+      box-sizing: border-box;
+      border-bottom: 1rpx solid #F5F5F6;
+      justify-content: space-around;
+      ::v-deep {
+        .form-item {
+          // flex: 1 !important;
+          padding: 0 !important;
+          border: none !important;
+        }
+        
+        .item-wrap {
+          .name-box {
+            width: 350rpx !important;
+            .ibox-cont {
+              width: 290rpx !important;
+            }
+          }
+        }
+      }
+      .phone-left {
+        flex: 1;
+        box-sizing: border-box;
+        overflow: hidden;
+      }
+      .phone-right {
+        width: 140rpx;
+        background: transparent;
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        .phone-right-icon {
+          width: 44rpx;
+          height: 44rpx;
+        }
+      }
+    }
     .pic {
       display: flex;
       align-items: center;
@@ -61,6 +131,15 @@
         width: 160rpx;
         height: 60rpx;
         background: #EEEEEE;
+        position: relative;
+        .pic-right-icon {
+          position: absolute;
+          height: 100%;
+          width: 100%;
+          left: 50%;
+          top: 50%;
+          transform: translate(-50%,-50%);
+        }
         &.messageBtn {
           color: #006aff;
           font-family: PingFang SC;
@@ -70,10 +149,63 @@
           align-items: center;
           justify-content: center;
           background: transparent !important;
+          &.disabled {
+            // opacity: 0.6;
+          }
         }
       }
     }
+
     
+    
+    .message {
+      display: flex;
+      align-items: center;
+      padding: 0 20rpx 0 32rpx;
+      box-sizing: border-box;
+      justify-content: space-around;
+      border-bottom: 1rpx solid #F5F5F6;
+      ::v-deep {
+        .form-item {
+          // flex: 1 !important;
+          padding: 0 !important;
+          border: none !important;
+        }
+        
+        .item-wrap {
+          .name-box {
+            width: 350rpx !important;
+            .ibox-cont {
+              width: 240rpx !important;
+            }
+          }
+        }
+      }
+      .message-left {
+        flex: 1;
+        box-sizing: border-box;
+        overflow: hidden;
+      }
+      .message-right {
+        width: 200rpx;
+        height: 60rpx;
+        background: #EEEEEE;
+        position: relative;
+        &.messageBtn {
+          color: #006aff;
+          font-family: PingFang SC;
+          font-size: 28rpx;
+          font-weight: normal;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          background: transparent !important;
+          &.disabled {
+            // opacity: 0.6;
+          }
+        }
+      }
+    }
 
     &.list-box {
       width: 100%;
@@ -104,6 +236,12 @@
           height: 44rpx;
           color: #1F2835;
           margin-top: 32rpx;
+          width: 600rpx;
+          box-sizing: border-box;
+          text-align: center;
+          white-space: nowrap;
+          text-overflow: ellipsis;
+          overflow: hidden;
         }
         .shop-item-phone {
           font-family: PingFang SC;
