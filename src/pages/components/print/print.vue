@@ -1280,112 +1280,119 @@ export default {
         url: `/pagesPackage/center/page/printerManagement/printerManagement?from=newOrder`
       })
     },
-    async showGetEface(item, index) {
-      this.efaceList = []
-      this.selectIndex = index
-      this.baojiaMoney = ''
-      this.daishouMoney = ''
-      this.daofuMoney = ''
-      const ids = [item.id]
-      uni.showLoading()
-      const resCheck = await checkPrintOrderMini({
-        orderList: JSON.stringify(ids)
+    showGetEface(item, index) {
+      this.$emit('openEface', {
+        data: [item],
+        isGetMail: true,
+        isBatchPrint: false
       })
-      if (resCheck.status) {
-      } else {
-        uni.showModal({
-          title: '提示',
-          content: resCheck.message,
-          showCancel: false,
-          cancelColor: '#333333',
-          confirmColor: '#0659EE'
-        })
-        return
-      }
-      // const shareAccount = await queryShareAccount({
-      //     shareSheetUseDto: JSON.stringify({
-      // 		useUserId: app.globalData.store.getters.userId
-      // 	})
-      // });
-      // let shareFaceList = [];
-      // if (shareAccount.status) {
-      //     shareFaceList = shareAccount.result || [];
-      // }
-      let params = {}
-      if (resCheck.result && resCheck.result.eorderType) {
-        params.eorderType = resCheck.result.eorderType
-      }
-      if (resCheck.result && resCheck.result.expressNo) {
-        params.expressNo = resCheck.result.expressNo
-      }
-      console.log('item', item)
-      const platformIdList = [item.plateFormId]
-      params.platformIdList = JSON.stringify(platformIdList)
-      const res = await getUserElectrialInfoMini({
-        callChannel: 'miniApp',
-        ...params
-      })
-      // const res = await getUserElectrialInfoMini({
-      // 	eorderType: resCheck.result ? resCheck.result.eorderType ? resCheck.result.eorderType : '' : '',
-      // 	expressNo: resCheck.result ? resCheck.result.expressNo ? resCheck.result.expressNo : '' : ''
-      // })
-      uni.hideLoading()
-      if (res.status) {
-        // const shareFace =  shareFaceList.filter(item => { return item.sheetType === 1}).map(i => {
-        // 	return {...i, type: 'puShare'}
-        // })
-        // const courierShare =  shareFaceList.filter(item => { return item.sheetType !== 1}).map(i => {
-        // 	return {...i, type: 'xieShare'}
-        // })
-        const offlineSheetInfoList = res.result.offlineSheetInfoList.map(item => {
-          return { ...item, type: 'pu' }
-        })
-        const customerProtocolInfos = res.result.customerProtocolInfos.map(item => {
-          return { ...item, type: 'xie' }
-        })
-        const taoBaoSheetInfoResponse = res.result.taoBaoSheetInfoResponse.taoBaoSheetInfo4PrintVOS.map(item => {
-          return { ...item, type: 'cainiao' }
-        })
-        this.efaceList = [...offlineSheetInfoList, ...customerProtocolInfos, ...taoBaoSheetInfoResponse]
-        if (!this.efaceList || this.efaceList.length === 0) {
-          uni.showModal({
-            title: '提示',
-            content: '您还没有可以使用的中通快递电子面单账号，请先设置电子面单账号',
-            confirmText: '新增网点',
-            cancelText: '添快递员',
-            cancelColor: '#333333',
-            confirmColor: '#0659EE',
-
-            success(res) {
-              if (res.confirm) {
-                uni.navigateTo({
-                  url: `/pagesPackage/center/page/eFaceAccount/eFaceAccount`
-                })
-              } else if (res.cancel) {
-                uni.navigateTo({
-                  url: `/pagesPackage/staffList/staffList`
-                })
-              }
-            }
-          })
-          return false
-        }
-        this.getEface = true
-        this.efaceShow = true
-        this.popType = 'getExpress'
-        if (this.lists[index].plateFormID !== '线下订单') {
-          this.isPlateForm = true
-        } else {
-          this.isPlateForm = false
-        }
-      } else {
-        uni.showToast({
-          title: res.message,
-          icon: 'none',
-          mask: true
-        })
-      }
     },
+    // async showGetEface(item, index) {
+    //   this.efaceList = []
+    //   this.selectIndex = index
+    //   this.baojiaMoney = ''
+    //   this.daishouMoney = ''
+    //   this.daofuMoney = ''
+    //   const ids = [item.id]
+    //   uni.showLoading()
+    //   const resCheck = await checkPrintOrderMini({
+    //     orderList: JSON.stringify(ids)
+    //   })
+    //   if (resCheck.status) {
+    //   } else {
+    //     uni.showModal({
+    //       title: '提示',
+    //       content: resCheck.message,
+    //       showCancel: false,
+    //       cancelColor: '#333333',
+    //       confirmColor: '#0659EE'
+    //     })
+    //     return
+    //   }
+    //   // const shareAccount = await queryShareAccount({
+    //   //     shareSheetUseDto: JSON.stringify({
+    //   // 		useUserId: app.globalData.store.getters.userId
+    //   // 	})
+    //   // });
+    //   // let shareFaceList = [];
+    //   // if (shareAccount.status) {
+    //   //     shareFaceList = shareAccount.result || [];
+    //   // }
+    //   let params = {}
+    //   if (resCheck.result && resCheck.result.eorderType) {
+    //     params.eorderType = resCheck.result.eorderType
+    //   }
+    //   if (resCheck.result && resCheck.result.expressNo) {
+    //     params.expressNo = resCheck.result.expressNo
+    //   }
+    //   console.log('item', item)
+    //   const platformIdList = [item.plateFormId]
+    //   params.platformIdList = JSON.stringify(platformIdList)
+    //   const res = await getUserElectrialInfoMini({
+    //     callChannel: 'miniApp',
+    //     ...params
+    //   })
+    //   // const res = await getUserElectrialInfoMini({
+    //   // 	eorderType: resCheck.result ? resCheck.result.eorderType ? resCheck.result.eorderType : '' : '',
+    //   // 	expressNo: resCheck.result ? resCheck.result.expressNo ? resCheck.result.expressNo : '' : ''
+    //   // })
+    //   uni.hideLoading()
+    //   if (res.status) {
+    //     // const shareFace =  shareFaceList.filter(item => { return item.sheetType === 1}).map(i => {
+    //     // 	return {...i, type: 'puShare'}
+    //     // })
+    //     // const courierShare =  shareFaceList.filter(item => { return item.sheetType !== 1}).map(i => {
+    //     // 	return {...i, type: 'xieShare'}
+    //     // })
+    //     const offlineSheetInfoList = res.result.offlineSheetInfoList.map(item => {
+    //       return { ...item, type: 'pu' }
+    //     })
+    //     const customerProtocolInfos = res.result.customerProtocolInfos.map(item => {
+    //       return { ...item, type: 'xie' }
+    //     })
+    //     const taoBaoSheetInfoResponse = res.result.taoBaoSheetInfoResponse.taoBaoSheetInfo4PrintVOS.map(item => {
+    //       return { ...item, type: 'cainiao' }
+    //     })
+    //     this.efaceList = [...offlineSheetInfoList, ...customerProtocolInfos, ...taoBaoSheetInfoResponse]
+    //     if (!this.efaceList || this.efaceList.length === 0) {
+    //       uni.showModal({
+    //         title: '提示',
+    //         content: '您还没有可以使用的中通快递电子面单账号，请先设置电子面单账号',
+    //         confirmText: '新增网点',
+    //         cancelText: '添快递员',
+    //         cancelColor: '#333333',
+    //         confirmColor: '#0659EE',
+    //
+    //         success(res) {
+    //           if (res.confirm) {
+    //             uni.navigateTo({
+    //               url: `/pagesPackage/center/page/eFaceAccount/eFaceAccount`
+    //             })
+    //           } else if (res.cancel) {
+    //             uni.navigateTo({
+    //               url: `/pagesPackage/staffList/staffList`
+    //             })
+    //           }
+    //         }
+    //       })
+    //       return false
+    //     }
+    //     this.getEface = true
+    //     this.efaceShow = true
+    //     this.popType = 'getExpress'
+    //     if (this.lists[index].plateFormID !== '线下订单') {
+    //       this.isPlateForm = true
+    //     } else {
+    //       this.isPlateForm = false
+    //     }
+    //   } else {
+    //     uni.showToast({
+    //       title: res.message,
+    //       icon: 'none',
+    //       mask: true
+    //     })
+    //   }
+    // },
     //确认
     async submitGetEface() {
       if (this.noClick) {
@@ -1505,14 +1512,6 @@ export default {
         taoBaoAppreciationParmInfos: []
       }
       if (eface && eface.type === 'cainiao') {
-        // const increment = this.efaceList[this.selectEface].segmentInfo.serviceInfos.filter(item => {
-        // 	return item.isSelected;
-        // });
-        // const incrementList = increment.map(item => {
-        // 	return {
-
-        // 	}
-        // })
         tbSheetInfo = {
           expressCode: eface.expressCode,
           sendProv: eface.shipInfos[0].sendProv,
@@ -2213,20 +2212,28 @@ export default {
     submitCourierPrint: function(e) {
       const index = parseInt(e.currentTarget.dataset.ind)
       const plate = []
+      const list = []
       if (index || index === 0) {
         if (this.lists[index].plateFormID !== '线下订单') {
           this.isPlateForm = true
         } else {
           this.isPlateForm = false
         }
-        this.setData({
-          isDirectSubmitCourier: true,
-          courierIndex: index
+        this.$emit('openEface', {
+          data: this.lists,
+          isGetMail: false,
+          isBatchPrint: false,
+          isCourier: true
         })
+        // this.setData({
+        //   isDirectSubmitCourier: true,
+        //   courierIndex: index
+        // })
       } else {
         this.checked.map((item, index) => {
           if (item) {
             plate.push(this.lists[index].plateFormID)
+            list.push(item)
           }
         })
         const plateList = Array.from(new Set(plate))
@@ -2239,29 +2246,35 @@ export default {
         } else {
           this.isPlateForm = false
         }
+        this.$emit('openEface', {
+          data: list,
+          isGetMail: false,
+          isBatchPrint: true,
+          isCourier: true
+        })
         // if (this.lists[index].plateFormID !== '线下订单') {
         // 	this.isPlateForm = true;
         // } else {
         // 	this.isPlateForm = false;
         // }
       }
-      var that = this
-      this.protocolDetailsByUserValid().then(function(res) {
-        if (res) {
-          that.openCourier()
-          // if (that.courierlist.length === 1) {
-          // 	that.onSelectedCourierlist({
-          // 		currentTarget: {
-          // 			dataset: {
-          // 				item: that.courierlist[0]
-          // 			}
-          // 		}
-          // 	});
-          // } else {
-          // 	that.openCourier();
-          // }
-        }
-      })
+      // var that = this
+      // this.protocolDetailsByUserValid().then(function(res) {
+      //   if (res) {
+      //     that.openCourier()
+      //     // if (that.courierlist.length === 1) {
+      //     // 	that.onSelectedCourierlist({
+      //     // 		currentTarget: {
+      //     // 			dataset: {
+      //     // 				item: that.courierlist[0]
+      //     // 			}
+      //     // 		}
+      //     // 	});
+      //     // } else {
+      //     // 	that.openCourier();
+      //     // }
+      //   }
+      // })
     },
     async singlePrint(item, index) {
       // let choiceIndex=[]
@@ -2344,11 +2357,11 @@ export default {
           }
         }
       }
-      if (item.billCode) {
-        this.$emit('hasBillPrint')
-      } else {
-        this.printOrder(true, index)
-      }
+      this.$emit('openEface', {
+        data: [item],
+        isGetMail: false,
+        isBatchPrint: false
+      })
     },
     // item直接打印
     handlePrintOrder: async function(e) {
@@ -2356,6 +2369,7 @@ export default {
       let plate = []
       let express = []
       const ids = []
+      const printData = []
       let agentOrder = [] // 直接打印
       let courierOrder = []
       let plateFormId = ''
@@ -2378,6 +2392,7 @@ export default {
           ids.push(this.lists[index].id)
           express.push(this.lists[index].expressNo)
           plate.push(this.lists[index].plateFormID)
+          printData.push(this.lists[index])
           if (this.lists[index].agentStatus === 1 || this.lists[index].agentStatus === 3) {
             agentOrder.push(this.lists[index])
           }
@@ -2447,106 +2462,110 @@ export default {
           return
         }
       }
-
-      try {
-        this.efaceList = []
-        this.daishouMoney = ''
-        this.baojiaMoney = ''
-        this.daofuMoney = ''
-        // const shareAccount = await queryShareAccount({
-        //     shareSheetUseDto: JSON.stringify({
-        // 		useUserId: app.globalData.store.getters.userId
-        // 	})
-        // });
-        // let shareFaceList = [];
-        // if (shareAccount.status) {
-        //     shareFaceList = shareAccount.result || [];
-        // }
-        let params = {}
-        if (plateFormId !== 'TaoBao') {
-          if (resCheck.result && resCheck.result.eorderType) {
-            params.eorderType = resCheck.result.eorderType
-          }
-          if (resCheck.result && resCheck.result.expressNo) {
-            params.expressNo = resCheck.result.expressNo
-          }
-        } else {
-          params.platformId = plateFormId
-        }
-        console.log('platformIdList', platformIdList)
-        params.platformIdList = JSON.stringify(platformIdList)
-        const res = await getUserElectrialInfoMini({
-          callChannel: 'miniApp',
-          ...params
-        })
-        // const res = await getUserElectrialInfoMini({
-        // 	eorderType: resCheck.result ? resCheck.result.eorderType ? resCheck.result.eorderType : '' : '',
-        // 	expressNo: resCheck.result ? resCheck.result.expressNo ? resCheck.result.expressNo : '' : ''
-        // });
-        uni.hideLoading()
-        if (res.status) {
-          // const shareFace =  shareFaceList.filter(item => { return item.sheetType === 1}).map(i => {
-          // 	return {...i, type: 'puShare'}
-          // })
-          // const courierShare =  shareFaceList.filter(item => { return item.sheetType !== 1}).map(i => {
-          // 	return {...i, type: 'xieShare'}
-          // })
-          const offlineSheetInfoList = res.result.offlineSheetInfoList.map(item => {
-            return { ...item, type: 'pu' }
-          })
-          const customerProtocolInfos = res.result.customerProtocolInfos.map(item => {
-            return { ...item, type: 'xie' }
-          })
-          const taoBaoSheetInfoResponse = res.result.taoBaoSheetInfoResponse.taoBaoSheetInfo4PrintVOS.map(item => {
-            return { ...item, type: 'cainiao' }
-          })
-          const efaceList = [...offlineSheetInfoList, ...customerProtocolInfos, ...taoBaoSheetInfoResponse]
-          if (efaceList.length === 0) {
-            uni.showModal({
-              title: '提示',
-              content: '您还没有可以使用的中通快递电子面单账号，请先设置电子面单账号',
-              confirmText: '新增网点',
-              cancelText: '添快递员',
-              cancelColor: '#333333',
-              confirmColor: '#0659EE',
-
-              success(res) {
-                if (res.confirm) {
-                  uni.navigateTo({
-                    url: `/pagesPackage/center/page/eFaceAccount/eFaceAccount`
-                  })
-                } else if (res.cancel) {
-                  uni.navigateTo({
-                    url: `/pagesPackage/staffList/staffList`
-                  })
-                }
-              }
-            })
-            return false
-          }
-          this.efaceList = efaceList
-          if (plate.length === 1) {
-            if (plate[0] === '线下订单') {
-              this.isPlateForm = false
-            } else {
-              this.isPlateForm = true
-            }
-          } else if (plate.length > 1) {
-            this.isPlateForm = false
-          }
-          this.efaceShow = true
-          this.popType = 'direct'
-        } else {
-          uni.showToast({
-            title: res.message,
-            icon: 'none',
-            mask: true
-          })
-        }
-      } catch (e) {
-        uni.hideLoading()
-        // console.warn('获取面单', e);
-      }
+      this.$emit('openEface', {
+        data: printData,
+        isGetMail: false,
+        isBatchPrint: true
+      })
+      // try {
+      //   this.efaceList = []
+      //   this.daishouMoney = ''
+      //   this.baojiaMoney = ''
+      //   this.daofuMoney = ''
+      //   // const shareAccount = await queryShareAccount({
+      //   //     shareSheetUseDto: JSON.stringify({
+      //   // 		useUserId: app.globalData.store.getters.userId
+      //   // 	})
+      //   // });
+      //   // let shareFaceList = [];
+      //   // if (shareAccount.status) {
+      //   //     shareFaceList = shareAccount.result || [];
+      //   // }
+      //   let params = {}
+      //   if (plateFormId !== 'TaoBao') {
+      //     if (resCheck.result && resCheck.result.eorderType) {
+      //       params.eorderType = resCheck.result.eorderType
+      //     }
+      //     if (resCheck.result && resCheck.result.expressNo) {
+      //       params.expressNo = resCheck.result.expressNo
+      //     }
+      //   } else {
+      //     params.platformId = plateFormId
+      //   }
+      //   console.log('platformIdList', platformIdList)
+      //   params.platformIdList = JSON.stringify(platformIdList)
+      //   const res = await getUserElectrialInfoMini({
+      //     callChannel: 'miniApp',
+      //     ...params
+      //   })
+      //   // const res = await getUserElectrialInfoMini({
+      //   // 	eorderType: resCheck.result ? resCheck.result.eorderType ? resCheck.result.eorderType : '' : '',
+      //   // 	expressNo: resCheck.result ? resCheck.result.expressNo ? resCheck.result.expressNo : '' : ''
+      //   // });
+      //   uni.hideLoading()
+      //   if (res.status) {
+      //     // const shareFace =  shareFaceList.filter(item => { return item.sheetType === 1}).map(i => {
+      //     // 	return {...i, type: 'puShare'}
+      //     // })
+      //     // const courierShare =  shareFaceList.filter(item => { return item.sheetType !== 1}).map(i => {
+      //     // 	return {...i, type: 'xieShare'}
+      //     // })
+      //     const offlineSheetInfoList = res.result.offlineSheetInfoList.map(item => {
+      //       return { ...item, type: 'pu' }
+      //     })
+      //     const customerProtocolInfos = res.result.customerProtocolInfos.map(item => {
+      //       return { ...item, type: 'xie' }
+      //     })
+      //     const taoBaoSheetInfoResponse = res.result.taoBaoSheetInfoResponse.taoBaoSheetInfo4PrintVOS.map(item => {
+      //       return { ...item, type: 'cainiao' }
+      //     })
+      //     const efaceList = [...offlineSheetInfoList, ...customerProtocolInfos, ...taoBaoSheetInfoResponse]
+      //     if (efaceList.length === 0) {
+      //       uni.showModal({
+      //         title: '提示',
+      //         content: '您还没有可以使用的中通快递电子面单账号，请先设置电子面单账号',
+      //         confirmText: '新增网点',
+      //         cancelText: '添快递员',
+      //         cancelColor: '#333333',
+      //         confirmColor: '#0659EE',
+      //
+      //         success(res) {
+      //           if (res.confirm) {
+      //             uni.navigateTo({
+      //               url: `/pagesPackage/center/page/eFaceAccount/eFaceAccount`
+      //             })
+      //           } else if (res.cancel) {
+      //             uni.navigateTo({
+      //               url: `/pagesPackage/staffList/staffList`
+      //             })
+      //           }
+      //         }
+      //       })
+      //       return false
+      //     }
+      //     this.efaceList = efaceList
+      //     if (plate.length === 1) {
+      //       if (plate[0] === '线下订单') {
+      //         this.isPlateForm = false
+      //       } else {
+      //         this.isPlateForm = true
+      //       }
+      //     } else if (plate.length > 1) {
+      //       this.isPlateForm = false
+      //     }
+      //     this.efaceShow = true
+      //     this.popType = 'direct'
+      //   } else {
+      //     uni.showToast({
+      //       title: res.message,
+      //       icon: 'none',
+      //       mask: true
+      //     })
+      //   }
+      // } catch (e) {
+      //   uni.hideLoading()
+      //   // console.warn('获取面单', e);
+      // }
 
       // const index = parseInt(e.currentTarget.dataset.ind);
       // // const item = this.lists[index];

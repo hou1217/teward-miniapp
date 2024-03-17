@@ -1,0 +1,404 @@
+<template>
+  <send-popup
+    ref="selectSheet"
+    class="select-sheet-pop"
+    title="选择电子面单"
+    :showClose="true"
+    :isMh="true"
+    :zIndex="110"
+    :hasTitleLine="true"
+    @close="close"
+  >
+    <template slot="content">
+      <view class="content">
+        <scroll-view scroll-y="true" class="scroll-class" @scrolltoupper="refreshList" @scrolltolower="loadMore">
+          <view class="courier-list">
+            <radio-group>
+              <view v-for="(item, index) in efaceList" :key="index">
+                <view class="courier-column" @tap="radioChange(index)">
+                  <view class="courier-column-left">
+                    <image
+                      v-if="item.platformType === 2"
+                      class="courier-iamge"
+                      src="https://fscdn.zto.com/fs41/M03/12/95/CgRRbWTsFWqAOjybAAAQcwC5d3k457.png"
+                    ></image>
+                    <image
+                      v-else-if="item.platformType === 4"
+                      class="courier-iamge"
+                      src="https://fscdn.zto.com/fs41/M08/12/94/CgRRbWTsFSiAHaJAAAAJo01s6Lg959.png"
+                    ></image>
+                    <image
+                      v-else-if="item.platformType === 5"
+                      class="courier-iamge"
+                      src="https://fscdn.zto.com/fs41/M08/12/94/CgRRbWTsFSiAHaJAAAAJo01s6Lg959.png"
+                    ></image>
+                    <image
+                      v-else-if="item.platformType === 1"
+                      class="courier-iamge"
+                      src="https://fscdn.zto.com/fs41/M08/12/83/CgRRbWTsDQaAOt_CAAAHmeHdrxY194.png"
+                    ></image>
+                    <view class="courier-info">
+                      <view class="courier-name">
+                        <text class="eface-name"
+                          >{{ item.expressName }}<text v-if="item.siteName">-{{ item.siteName }}</text></text
+                        >
+                        <!--                        <text class="eface-name" v-if="item.type === 'xie'"-->
+                        <!--                          >{{ item.staffName }}<text v-if="item.staffSitename">-{{ item.staffSitename }}</text></text-->
+                        <!--                        >-->
+                        <image
+                          v-if="item.shareFrom === 2 || item.shareFrom === 1"
+                          class="share-image"
+                          src="/static/images/xiang@2x.png"
+                        ></image>
+                        <!--                        <zto-tooltip-->
+                        <!--                          v-if="item.shareFlag"-->
+                        <!--                          ref="tooltip3"-->
+                        <!--                          class="account-count-wen"-->
+                        <!--                          :content="item.contentRight"-->
+                        <!--                          :placement="index === 0 || index === 1 ? 'bottom' : 'top'"-->
+                        <!--                          :visible.sync="item.isShangRight"-->
+                        <!--                        >-->
+                        <!--                          <image-->
+                        <!--                            class="account-count-img"-->
+                        <!--                            src="https://fscdn.zto.com/fs41/M0B/12/94/CgRRbWTsFN6AKEtxAAAGoumuHDk486.png"-->
+                        <!--                            mode="aspectFit"-->
+                        <!--                            @tap.stop="shareTips(item)"-->
+                        <!--                          ></image>-->
+                        <!--                        </zto-tooltip>-->
+                      </view>
+                      <view v-if="item.platformType === 1" class="courier-id">{{ item.electronicAccount }}</view>
+                      <view v-else-if="item.platformType === 4" class="courier-id">{{ item.electronicAccount }}</view>
+                      <view v-else-if="item.platformType === 2 || item.platformType === 5" class="courier-id">{{
+                        item.shopName
+                      }}</view>
+                      <view v-if="item.shareFrom === 2" class="eface-money">无限额</view>
+                      <view
+                        v-else-if="
+                          item.shareFrom !== 2 &&
+                            (item.platformType === 1 || item.platformType === 2 || item.platformType === 5)
+                        "
+                        class="eface-money"
+                        >{{ getSheetAmount(item) }}</view
+                      >
+                      <!--                      <view class="eface-money" v-else-if="item.shareFrom !== 2 && item.platformType === 1"-->
+                      <!--                        >余额：-->
+                      <!--                        {{-->
+                      <!--                          item.electronicCount === null || item.electronicCount === undefined-->
+                      <!--                            ? '-'-->
+                      <!--                            : item.electronicCount-->
+                      <!--                        }}-->
+                      <!--                      </view>-->
+                      <view v-else-if="item.shareFrom !== 2 && item.platformType === 4" class="eface-money"
+                        >每日额度：
+                        {{
+                          item.dayLimitCount === -1
+                            ? '无限额'
+                            : (item.dayLimitCount || 0) + ' (剩余 : ' + (item.dayAvailableCount || 0) + ')'
+                        }}
+                      </view>
+                    </view>
+                  </view>
+                  <view class="courier-column-right">
+                    <radio
+                      style="transform:scale(0.8)"
+                      color="#0659EE"
+                      :value="index"
+                      :checked="index === selectEface"
+                    />
+                  </view>
+                </view>
+              </view>
+            </radio-group>
+          </view>
+        </scroll-view>
+      </view>
+    </template>
+  </send-popup>
+</template>
+<script>
+// import { checkPrintOrderMini, getUserElectrialInfoMini } from '@/utils/service'
+// import { getShareElectronicAccountAmountApi } from '@/api/sheetListManage'
+import { queryEleNoForPrintApi } from '@/api/print/print'
+
+const app = getApp()
+export default {
+  props: {
+    pro: {
+      type: String,
+      default: ''
+    },
+    isCourier: {
+      type: Boolean,
+      default: false
+    },
+    printData: {
+      type: Array,
+      default: () => []
+    }
+  },
+  data() {
+    return {
+      selectEface: '',
+      efaceList: [],
+      pageSize: 10,
+      current: 1,
+      total: 0
+    }
+  },
+  computed: {},
+  mounted() {
+    this.open()
+  },
+  methods: {
+    getSheetAmount(item) {
+      console.log(item)
+      const segmentInfo = item.segmentInfos?.find(i => i.sheetType === 'NORMAL')
+      console.log('segmentInfo', segmentInfo)
+      return `余额：${segmentInfo && segmentInfo.sheetAmount ? segmentInfo.sheetAmount : '-'}`
+    },
+    // blurTooltip() {
+    //   this.efaceList.forEach(element => {
+    //     this.$set(element, 'isShangRight', false)
+    //   })
+    // },
+    // shareTips(item) {
+    //   // const that = this
+    //   if (item.isShangRight) {
+    //     item.isShangRight = false
+    //     return
+    //   }
+    //   this.blurTooltip()
+    //   if (!item.shareFlag) {
+    //     return
+    //   }
+    //   uni.showLoading()
+    //   const params = {
+    //     electronicAccount: item.electronicAccount,
+    //     expressNo: item.expressNo,
+    //     siteCode: item.siteCode,
+    //     eorderType: item.platformType,
+    //     vendorCode: item.vendorCode,
+    //     shopId: item.shopId
+    //   }
+    //   getShareElectronicAccountAmountApi(params)
+    //     .then(res => {
+    //       uni.hideLoading()
+    //       if (res.status && res.result) {
+    //         item.contentRight = res.result.tip || ''
+    //         item.isShangRight = !!item.contentRight
+    //       } else {
+    //         uni.showToast({
+    //           title: res.message,
+    //           icon: 'none',
+    //           mask: true
+    //         })
+    //       }
+    //     })
+    //     .catch(err => {
+    //       uni.hideLoading()
+    //       uni.showToast({
+    //         title: err.message,
+    //         icon: 'none',
+    //         mask: true
+    //       })
+    //     })
+    // },
+    open() {
+      console.log('this.printData=======', this.printData)
+      this.$nextTick(() => {
+        this.getEfaceList()
+        this.$refs.selectSheet.open()
+      })
+    },
+    close() {
+      this.$nextTick(() => {
+        this.$emit('close')
+      })
+    },
+    radioChange(index) {
+      this.selectEface = index
+      const selectEface = this.efaceList[this.selectEface]
+      this.$emit('change', selectEface)
+      this.close()
+      // this.privateList = [
+      //   {
+      //     label: '寄件人电话加密',
+      //     value: 1,
+      //     checked: false
+      //   },
+      //   {
+      //     label: '收件人电话加密',
+      //     value: 2,
+      //     checked: false
+      //   },
+      //   {
+      //     label: '寄件人姓名加密',
+      //     value: 3,
+      //     checked: false
+      //   },
+      //   {
+      //     label: '收件人姓名加密',
+      //     value: 4,
+      //     checked: false
+      //   }
+      // ]
+    },
+    // 下拉刷新
+    refreshList() {
+      this.current = 1
+      this.getEfaceList()
+    },
+    loadMore() {
+      if (this.efaceList.length >= this.total) return
+      this.current++
+      this.getEfaceList()
+    },
+    /**
+     * 查询协议列表
+     */
+    async getEfaceList() {
+      uni.showLoading()
+      const res = await queryEleNoForPrintApi({
+        pageSize: this.pageSize,
+        current: this.current,
+        platformType: this.isCourier ? 4 : null,
+        platformId: 'LocalStore'
+      })
+      uni.hideLoading()
+      if (res.status) {
+        this.total = res.total
+        if (this.current === 1) {
+          this.efaceList = res.list || []
+        } else {
+          this.efaceList = this.efaceList.concat(res.list || [])
+        }
+        console.log('this.efaceList=====', this.efaceList)
+        if ((!this.efaceList || this.efaceList.length === 0) && this.current === 1) {
+          this.close()
+          if (this.isCourier) {
+            uni.showModal({
+              title: '提示',
+              content: '您还没有可以使用的中通快递电子面单账号，请先设置电子面单账号',
+              confirmText: '新增网点',
+              cancelText: '添快递员',
+              cancelColor: '#333333',
+              confirmColor: '#0659EE',
+              success(res) {
+                if (res.confirm) {
+                  uni.navigateTo({
+                    url: `/pagesPackage/center/page/eFaceAccount/eFaceAccount`
+                  })
+                } else if (res.cancel) {
+                  uni.navigateTo({
+                    url: `/pagesPackage/staffList/staffList`
+                  })
+                }
+              }
+            })
+          } else {
+            uni.showModal({
+              title: '提示',
+              content: '你还没有与快递员建立协议关系，无法进行【提交给快递员】设置。如何与快递员建立协议关系？',
+              confirmText: '操作指南',
+              cancelColor: '#333333',
+              confirmColor: '#0659EE',
+              success(res) {
+                if (res.confirm) {
+                  uni.navigateTo({
+                    url: `/pages/index/page/h5view/h5view?url=${encodeURIComponent(helpUrl)}`
+                  })
+                }
+              }
+            })
+          }
+          return false
+        }
+      } else {
+        if (this.current !== 1) {
+          this.current--
+        }
+        uni.showToast({
+          title: res.message,
+          icon: 'none',
+          mask: true
+        })
+      }
+    }
+  }
+}
+</script>
+
+<style scoped lang="scss">
+.account-count-wen {
+  margin-left: 10rpx;
+  ::v-deep .zb-tooltip {
+    .zb_tooltip__popper {
+      width: auto !important;
+      font-size: 12px !important;
+      width: 170px !important;
+      white-space: normal !important;
+    }
+  }
+}
+.account-count-img {
+  width: 28rpx;
+  height: 28rpx;
+  margin-left: 8rpx;
+  margin-bottom: -2px;
+}
+.tips {
+  background-color: rgba(250, 173, 20, 0.1);
+  padding: 14rpx 20rpx;
+  color: #faad14;
+  font-size: 24rpx;
+}
+.scroll-class {
+  height: 50vh;
+}
+
+.courier-list {
+  .courier-column {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20rpx 30rpx;
+    background-color: #ffffff;
+    border-bottom: 1rpx solid #e4e7ed;
+    .courier-column-left {
+      display: flex;
+      align-items: center;
+      .courier-iamge {
+        width: 64rpx;
+        height: 64rpx;
+      }
+      .courier-info {
+        padding-left: 20rpx;
+        .courier-name {
+          display: flex;
+          align-items: center;
+          font-size: 28rpx;
+          font-weight: 500;
+          color: #333333;
+          .share-image {
+            margin-left: 14rpx;
+            width: 30rpx;
+            height: 30rpx;
+          }
+        }
+        .courier-id {
+          font-size: 26rpx;
+          padding-top: 14rpx;
+          font-weight: 400;
+          color: #999999;
+        }
+        .eface-money {
+          font-size: 26rpx;
+          padding-top: 14rpx;
+          font-weight: 400;
+          color: #999999;
+        }
+      }
+    }
+  }
+}
+</style>
