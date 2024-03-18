@@ -53,3 +53,8 @@ export const storeOrderUpdateApi = params => {
 export const storeOrderDeleteApi = params => {
   return invokeAuthenticateMore(`${baseUrl}/storeOrder/delete`, { data: params }, '1')
 }
+
+// 拉取运单号-极速版
+export const getBillCodeAheadApi = params => {
+  return invokeAuthenticateMore(`${baseUrl}/getBillCodeAhead`, { data: params }, '5')
+}

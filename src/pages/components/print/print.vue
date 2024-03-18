@@ -896,7 +896,7 @@ import {
   pageAddress,
   getPropertiesFromApollo
 } from '@/utils/service'
-import { queryStoreOrderMiniListApi, storeOrderDeleteApi } from '@/api/shortVersion'
+import { queryStoreOrderMiniListApi, storeOrderDeleteApi,getBillCodeAheadApi } from '@/api/shortVersion'
 import { getShareElectronicAccountAmountApi } from '@/api/sheetListManage/index'
 import printOrder from '@/service/print'
 const helpUrl =
@@ -1562,19 +1562,29 @@ export default {
         }
       })
       let param = {
-        orderIds: JSON.stringify(orderIds),
-        payType: eface.payType ? eface.payType.toString() : '3',
-        expressNo: eface?.expressCode || eface?.expressNo || 'ZTO',
-        appreciationParmInfos: JSON.stringify(appreciationList),
-        tbSheetInfo: JSON.stringify(tbSheetInfo),
+        orderIds: orderIds,
+        electronicAccount:{
+          provinceName: eface.shipInfos[0].sendProv,
+          cityName: eface.shipInfos[0].sendCity,
+          countryName: eface.shipInfos[0].sendCountry,
+          address: eface.shipInfos[0].sendAddress,
+          shopId: eface.shopId,
+          vendorCode: eface.vendorCode,
+          vendorName: eface.vendorName,
+          expressNo: eface?.expressCode || eface?.expressNo || 'ZTO',
+          siteCode: eface.siteCode,
+          siteName: eface.siteName,
+          electronicAccountId: eface.electronicAccountId,
+          electronicAccountType: eface.electronicAccountType,
+          shareFrom: eface.shareFrom,
+          shareId: eface?.shareFlag ? (eface?.type === 'pu' ? eface.electronicId : eface.id) : null,
+          sheetType: eface.sheetType
+        },
+        appreciationParmInfos: appreciationList,
         staffCode: eface?.type === 'xie' ? eface.staffCode || eface.shareSheetAccount : '',
         offLineSheetId: eface?.type === 'pu' ? eface.companyId : eface?.type === 'cainiao' ? eface.id : '',
         eOrderType: eface?.type === 'pu' ? 1 : eface?.type === 'cainiao' ? 2 : eface?.type === 'xie' ? 4 : '',
-        shareId: eface?.shareFlag ? (eface?.type === 'pu' ? eface.electronicId : eface.id) : null,
         version: '4',
-        shareSheetType: eface.shareFrom || '',
-        takeSiteName: eface.siteName || '',
-        takeSiteCode: eface.siteCode || '',
         payType:
           eface.expressNo === 'SF' || eface.expressNo === 'EMS' || eface.expressNo === 'ZJS'
             ? eface.selectType
@@ -1582,7 +1592,7 @@ export default {
               : 1
             : 3
       }
-      const res = await getMailNo(param)
+      const res = await getBillCodeAheadApi(param)
       uni.hideLoading()
       if (res.status) {
         this.efaceShow = false
@@ -3058,7 +3068,7 @@ export default {
       const param = {
         userId: 1,
         // ip: that.localIp,
-        shopIds: JSON.stringify(this.shopId),
+        shopIds: this.shopId,
         platformId: this.platformId,
         queryParam: this.value,
         startTime: this.beforeDate,
