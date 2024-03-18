@@ -3066,11 +3066,9 @@ export default {
         mask: true
       })
       const param = {
-        userId: 1,
-        // ip: that.localIp,
         shopIds: this.shopId,
         platformId: this.platformId,
-        queryParam: this.value,
+        miniKeyWord: this.value,
         startTime: this.beforeDate,
         endTime: this.afterDate,
         pageNumber: this.currentPage,
@@ -3084,7 +3082,7 @@ export default {
       // console.log(this.print);
       // console.log(this.printAll);
       try {
-        const res = await selectOrderList(param)
+        const res = await queryStoreOrderMiniListApi(param)
 
         if (res.status) {
           let array = res.result.list
