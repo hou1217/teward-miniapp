@@ -18,7 +18,7 @@
         </view>
 
         <!-- 待打印 -->
-        <view v-if="print" class="order_time">{{ item.orderdate }}</view>
+        <view v-if="print" class="order_time">{{ item.platformOrderDate }}</view>
         <!-- 已打印 -->
         <view v-else class="order_time">打印：{{ item.printDate }} ({{ item.printCount }} 次)</view>
 
@@ -56,11 +56,11 @@
         <image class="rec_img" src="/static/pages/images/shou.png"></image>
         <view style="padding-left: 20rpx;width: calc(100% - 60rpx);">
           <view class="rec_name">
-            <text class="text">{{ !item.recMan ? '' : item.recMan }}</text>
-            <text>{{ !item.recMobile ? (!item.recPhone ? '' : item.recPhone) : item.recMobile }}</text>
+            <text class="text">{{ !item.receiver.recMan ? '' : item.receiver.recMan }}</text>
+            <text>{{ !item.receiver.recMobile ? (!item.receiver.recPhone ? '' : item.receiver.recPhone) : item.receiver.recMobile }}</text>
           </view>
           <view class="rec_addr">
-            <view>{{ item.recProvince }}-{{ item.receivCity }}-{{ item.receivCounty }}{{ item.receivAddress }}</view>
+            <view>{{ item.receiver.recProvince }}-{{ item.receiver.recCity }}-{{ item.receiver.recCounty }}{{ item.receiver.recAddress }}</view>
           </view>
           <view class="increment-list" v-if="item.billInfo && item.billInfo.billCode">
             <view class="increment-column" v-for="item2 in item.billInfo.billIncrementDtoList" :key="item2.id">{{
@@ -3087,7 +3087,7 @@ export default {
         const res = await selectOrderList(param)
 
         if (res.status) {
-          let array = res.list
+          let array = res.result.list
           const shopIds = this.shopIdList
           let len = this.length
           array.forEach((item, i) => {
@@ -3111,13 +3111,13 @@ export default {
             currentTotal: this.currentTotal === -1 ? 0 : this.currentTotal
           })
           that.setData({
-            total: res.total,
+            total: res.result.total,
             lists: this.lists.concat(array),
             currentTotal: this.currentTotal + array.length,
-            loadOver: this.currentTotal + array.length >= res.total ? true : false
+            loadOver: this.currentTotal + array.length >= res.result.total ? true : false
           })
           this.$emit('empty', {
-            detail: res.total === 0 ? false : true
+            detail: res.result.total === 0 ? false : true
           })
           uni.hideLoading()
           uni.stopPullDownRefresh()
