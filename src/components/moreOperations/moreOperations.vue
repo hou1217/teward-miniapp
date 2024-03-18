@@ -12,7 +12,7 @@
                 list.agentStatus !== 10 &&
                 list.agentStatus !== 1 &&
                 list.agentStatus !== 3 &&
-                list.plateFormID === '线下订单'
+                list.plateFormId === 'localOffline'
             "
             class="cont"
             @tap.stop.prevent="handleEditExpress"
@@ -201,7 +201,7 @@
                     class="increment-info"
                   >
                     <view class="increment-info-title">增值服务<view class="trangle"></view></view>
-                    <view v-if="list.plateFormID !== '线下订单'" class="increment-list">
+                    <view v-if="list.plateFormId !== 'localOffline'" class="increment-list">
                       <view v-for="(item3, index3) in item.segmentInfo.serviceInfos" :key="index3">
                         <view
                           v-if="item3.serviceType === 12"
@@ -494,7 +494,7 @@
                     class="increment-info"
                   >
                     <view class="increment-info-title">增值服务<view class="trangle"></view></view>
-                    <view v-if="list.plateFormID !== '线下订单'" class="increment-list">
+                    <view v-if="list.plateFormId !== 'localOffline'" class="increment-list">
                       <view v-for="(item3, index3) in item.segmentInfo.serviceInfos" :key="index3">
                         <view
                           v-if="item3.serviceType === 12"
@@ -1476,7 +1476,7 @@ export default {
     // 取消订单
     onDelete() {
       const that = this
-      const ids = [this.list.id]
+      const ids = [this.list.kdgjOrderId]
       uni.showModal({
         title: '提示',
         content: '是否确认删除该订单?',
@@ -1547,7 +1547,7 @@ export default {
             cancelProxyOrder({
               // orderNo: that.list.id
               cancelOrderRequest: JSON.stringify({
-                id: that.list.id,
+                id: that.list.kdgjOrderId,
                 reason: '买家取消订单了'
               })
             }).then(res => {
@@ -1927,11 +1927,6 @@ export default {
         this.list = { ...e.data[0] }
         console.log(this.list)
         this.$forceUpdate()
-        console.log(this.list.plateFormID)
-        console.log(this.list.plateFormId)
-        // this.setData({
-        // 	list: e.data[0]
-        // });
       }
       const ids = [this.list.id]
       let resCheck = {}
