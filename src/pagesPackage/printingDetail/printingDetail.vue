@@ -327,7 +327,7 @@ export default {
       console.log('list数据：', this.list[0])
       try {
         const res = await selectOrderInfoV2({
-          id: list.id || list.id,
+          id: list.kdgjOrderId,
           shopId: list.shopId,
           plateFormID: list.plateFormID
         })
