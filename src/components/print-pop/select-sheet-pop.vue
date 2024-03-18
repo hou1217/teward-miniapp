@@ -15,7 +15,11 @@
           <view class="courier-list">
             <radio-group>
               <view v-for="(item, index) in efaceList" :key="index">
-                <view class="courier-column" @tap="radioChange(index)">
+                <view
+                  class="courier-column"
+                  :class="isNormalSheet(item) ? '' : 'isForbidden'"
+                  @tap="radioChange(index, item)"
+                >
                   <view class="courier-column-left">
                     <image
                       v-if="item.platformType === 2"
@@ -50,56 +54,62 @@
                           class="share-image"
                           src="/static/images/xiang@2x.png"
                         ></image>
-                        <!--                        <zto-tooltip-->
-                        <!--                          v-if="item.shareFlag"-->
-                        <!--                          ref="tooltip3"-->
-                        <!--                          class="account-count-wen"-->
-                        <!--                          :content="item.contentRight"-->
-                        <!--                          :placement="index === 0 || index === 1 ? 'bottom' : 'top'"-->
-                        <!--                          :visible.sync="item.isShangRight"-->
-                        <!--                        >-->
-                        <!--                          <image-->
-                        <!--                            class="account-count-img"-->
-                        <!--                            src="https://fscdn.zto.com/fs41/M0B/12/94/CgRRbWTsFN6AKEtxAAAGoumuHDk486.png"-->
-                        <!--                            mode="aspectFit"-->
-                        <!--                            @tap.stop="shareTips(item)"-->
-                        <!--                          ></image>-->
-                        <!--                        </zto-tooltip>-->
                       </view>
                       <view v-if="item.platformType === 1" class="courier-id">{{ item.electronicAccount }}</view>
                       <view v-else-if="item.platformType === 4" class="courier-id">{{ item.electronicAccount }}</view>
                       <view v-else-if="item.platformType === 2 || item.platformType === 5" class="courier-id">{{
                         item.shopName
                       }}</view>
-                      <view v-if="item.shareFrom === 2" class="eface-money">无限额</view>
-                      <view
-                        v-else-if="
-                          item.shareFrom !== 2 &&
-                            (item.platformType === 1 || item.platformType === 2 || item.platformType === 5)
-                        "
-                        class="eface-money"
-                        >{{ getSheetAmount(item) }}</view
-                      >
-                      <!--                      <view class="eface-money" v-else-if="item.shareFrom !== 2 && item.platformType === 1"-->
-                      <!--                        >余额：-->
-                      <!--                        {{-->
-                      <!--                          item.electronicCount === null || item.electronicCount === undefined-->
-                      <!--                            ? '-'-->
-                      <!--                            : item.electronicCount-->
-                      <!--                        }}-->
-                      <!--                      </view>-->
-                      <view v-else-if="item.shareFrom !== 2 && item.platformType === 4" class="eface-money"
-                        >每日额度：
-                        {{
-                          item.dayLimitCount === -1
-                            ? '无限额'
-                            : (item.dayLimitCount || 0) + ' (剩余 : ' + (item.dayAvailableCount || 0) + ')'
-                        }}
+                      <view class="money-and-tips">
+                        <view v-if="item.shareFrom === 2" class="eface-money">无限额</view>
+                        <view
+                          v-else-if="
+                            item.shareFrom !== 2 &&
+                              (item.platformType === 1 || item.platformType === 2 || item.platformType === 5)
+                          "
+                          class="eface-money"
+                          >{{ getSheetAmount(item) }}</view
+                        >
+                        <!--                      <view class="eface-money" v-else-if="item.shareFrom !== 2 && item.platformType === 1"-->
+                        <!--                        >余额：-->
+                        <!--                        {{-->
+                        <!--                          item.electronicCount === null || item.electronicCount === undefined-->
+                        <!--                            ? '-'-->
+                        <!--                            : item.electronicCount-->
+                        <!--                        }}-->
+                        <!--                      </view>-->
+                        <view v-else-if="item.shareFrom !== 2 && item.platformType === 4" class="eface-money"
+                          >每日额度：
+                          {{
+                            item.dayLimitCount === -1
+                              ? '无限额'
+                              : (item.dayLimitCount || 0) + ' (剩余 : ' + (item.dayAvailableCount || 0) + ')'
+                          }}
+                        </view>
+                        <zto-tooltip
+                          v-if="item.shareFrom === 1 || item.shareFrom === 2"
+                          ref="tooltip3"
+                          class="account-count-wen"
+                          :content="item.contentRight"
+                          :placement="index === 0 || index === 1 ? 'bottom' : 'top'"
+                          :visible.sync="item.isShangRight"
+                        >
+                          <image
+                            class="account-count-img"
+                            src="https://fscdn.zto.com/fs41/M0B/12/94/CgRRbWTsFN6AKEtxAAAGoumuHDk486.png"
+                            mode="aspectFit"
+                            @tap.stop="shareTips(item)"
+                          ></image>
+                        </zto-tooltip>
                       </view>
                     </view>
                   </view>
                   <view class="courier-column-right">
+                    <p v-if="!isNormalSheet(item)">
+                      {{ getMarkStatusText(item) }}
+                    </p>
                     <radio
+                      v-else
                       style="transform:scale(0.8)"
                       color="#0659EE"
                       :value="index"
@@ -117,8 +127,9 @@
 </template>
 <script>
 // import { checkPrintOrderMini, getUserElectrialInfoMini } from '@/utils/service'
-// import { getShareElectronicAccountAmountApi } from '@/api/sheetListManage'
+import { getShareElectronicAccountAmountApi } from '@/api/sheetListManage'
 import { queryEleNoForPrintApi } from '@/api/print/print'
+import { showTip } from '@/utils/util'
 
 const app = getApp()
 export default {
@@ -150,59 +161,98 @@ export default {
     this.open()
   },
   methods: {
+    isNormalSheet(item) {
+      const sheetAmount = item.segmentInfos?.find(i => i.sheetType === 'NORMAL')?.sheetAmount || null
+      if (
+        item.markStatus === 3 ||
+        item.markStatus === 4 ||
+        item.markStatus === 5 ||
+        item.markStatus === 6 ||
+        (item.markStatus === 2 && sheetAmount !== null && sheetAmount === 0)
+      ) {
+        return false
+      }
+      return true
+    },
+    getMarkStatusText(item) {
+      let text = ''
+      if (!this.isNormalSheet(item)) {
+        switch (item.markStatus) {
+          case 2:
+            text = '禁用'
+            break
+          case 3:
+            text = '终止合作'
+            break
+          case 4:
+            text = '未授权'
+            break
+          case 5:
+            text = '授权过期'
+            break
+          case 6:
+            text = '停止共享'
+            break
+          default:
+            text = ''
+            break
+        }
+      }
+      return text
+    },
     getSheetAmount(item) {
       console.log(item)
       const segmentInfo = item.segmentInfos?.find(i => i.sheetType === 'NORMAL')
       console.log('segmentInfo', segmentInfo)
       return `余额：${segmentInfo && segmentInfo.sheetAmount ? segmentInfo.sheetAmount : '-'}`
     },
-    // blurTooltip() {
-    //   this.efaceList.forEach(element => {
-    //     this.$set(element, 'isShangRight', false)
-    //   })
-    // },
-    // shareTips(item) {
-    //   // const that = this
-    //   if (item.isShangRight) {
-    //     item.isShangRight = false
-    //     return
-    //   }
-    //   this.blurTooltip()
-    //   if (!item.shareFlag) {
-    //     return
-    //   }
-    //   uni.showLoading()
-    //   const params = {
-    //     electronicAccount: item.electronicAccount,
-    //     expressNo: item.expressNo,
-    //     siteCode: item.siteCode,
-    //     eorderType: item.platformType,
-    //     vendorCode: item.vendorCode,
-    //     shopId: item.shopId
-    //   }
-    //   getShareElectronicAccountAmountApi(params)
-    //     .then(res => {
-    //       uni.hideLoading()
-    //       if (res.status && res.result) {
-    //         item.contentRight = res.result.tip || ''
-    //         item.isShangRight = !!item.contentRight
-    //       } else {
-    //         uni.showToast({
-    //           title: res.message,
-    //           icon: 'none',
-    //           mask: true
-    //         })
-    //       }
-    //     })
-    //     .catch(err => {
-    //       uni.hideLoading()
-    //       uni.showToast({
-    //         title: err.message,
-    //         icon: 'none',
-    //         mask: true
-    //       })
-    //     })
-    // },
+    blurTooltip() {
+      this.efaceList.forEach(element => {
+        this.$set(element, 'isShangRight', false)
+      })
+    },
+    shareTips(item) {
+      // const that = this
+      if (item.isShangRight) {
+        item.isShangRight = false
+        return
+      }
+      this.blurTooltip()
+      if (item.shareFrom !== 1 && item.shareFrom !== 2) {
+        return
+      }
+      uni.showLoading()
+      const params = {
+        electronicAccount: item.electronicAccount,
+        expressNo: item.expressNo,
+        siteCode: item.siteCode,
+        eorderType: item.platformType,
+        vendorCode: item.vendorCode,
+        shopId: item.shopId
+      }
+      getShareElectronicAccountAmountApi(params)
+        .then(res => {
+          uni.hideLoading()
+          if (res.status && res.result) {
+            item.contentRight = res.result.tip || ''
+            item.isShangRight = !!item.contentRight
+          } else {
+            uni.showToast({
+              title: res.message,
+              icon: 'none',
+              mask: true
+            })
+          }
+        })
+        .catch(err => {
+          uni.hideLoading()
+          uni.showToast({
+            title: err.message,
+            icon: 'none',
+            mask: true
+          })
+        })
+    },
     open() {
       console.log('this.printData=======', this.printData)
       this.$nextTick(() => {
@@ -215,7 +265,28 @@ export default {
         this.$emit('close')
       })
     },
-    radioChange(index) {
+    radioChange(index, item) {
+      const sheetAmount = item.segmentInfos?.find(i => i.sheetType === 'NORMAL')?.sheetAmount || null
+      if (item.markStatus === 2 && sheetAmount !== null && sheetAmount === 0) {
+        showTip('该面单已被网点禁用，请联系网点开启')
+        return false
+      }
+      if (item.markStatus === 3) {
+        showTip('该协议面单已被终止合作，可联系快递员再次开启')
+        return false
+      }
+      if (item.markStatus === 4) {
+        showTip('该面单未授权，请授权后使用')
+        return false
+      }
+      if (item.markStatus === 5) {
+        showTip('该面单授权已过期，请授权后使用')
+        return false
+      }
+      if (item.markStatus === 6) {
+        showTip('该面单已被停止共享，可联系共享人开启')
+        return false
+      }
       this.selectEface = index
       const selectEface = this.efaceList[this.selectEface]
       this.$emit('change', selectEface)
@@ -364,6 +435,12 @@ export default {
     padding: 20rpx 30rpx;
     background-color: #ffffff;
     border-bottom: 1rpx solid #e4e7ed;
+    &.isForbidden {
+      background-color: #fafafa;
+      .courier-name {
+        color: #1f2835;
+      }
+    }
     .courier-column-left {
       display: flex;
       align-items: center;
@@ -389,13 +466,17 @@ export default {
           font-size: 26rpx;
           padding-top: 14rpx;
           font-weight: 400;
-          color: #999999;
+          color: #999da3;
+        }
+        .money-and-tips {
+          display: flex;
+          align-items: center;
         }
         .eface-money {
           font-size: 26rpx;
           padding-top: 14rpx;
           font-weight: 400;
-          color: #999999;
+          color: #999da3;
         }
       }
     }

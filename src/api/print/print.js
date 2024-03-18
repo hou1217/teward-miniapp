@@ -12,3 +12,7 @@ export const queryEleNoForPrintApi = params => {
 export const queryServiceForPrintApi = params => {
   return invokeAuthenticateMore(`${baseUrl}/queryServiceForPrint`, { data: params }, '1')
 }
+// 获取运单号
+export const getBillCodeAheadApi = params => {
+  return invokeAuthenticateMore(`${baseUrl}/getBillCodeAhead`, { data: params }, '1')
+}

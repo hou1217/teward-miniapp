@@ -19,9 +19,9 @@
               :title="'到付金额'"
               :tips="'到付金额最多支持200元'"
               :errorTips="errorDaoTips"
-              :placeholdStr="'请输入1-200（仅保留2位小数）'"
+              :placeholdStr="'请输入2-200（仅保留2位小数）'"
               :max="200"
-              @input="getInput($event, item.serviceCode)"
+              @input="getInput($event, item.serviceType)"
             ></zto-number-input>
           </block>
         </view>
@@ -42,13 +42,13 @@
               :title="'代收金额'"
               :tips="'代收金额最多支持一万元'"
               :errorTips="errorDaiTips"
-              :placeholdStr="'请输入1-10000（仅保留2位小数）'"
-              @input="getInput($event, item.serviceCode)"
+              :placeholdStr="'请输入2-10000（仅保留2位小数）'"
+              @input="getInput($event, item.serviceType)"
             ></zto-number-input>
           </block>
         </view>
 
-        <view v-else-if="isShowBaoItem" class="item">
+        <view v-else-if="isShowBaoItem(item)" class="item">
           <view class="item-wrap">
             <view class="item-title">保价</view>
             <view v-if="isShowBaoSwitch" class="item-value">
@@ -65,9 +65,9 @@
               :title="'保价金额'"
               :tips="'保价金额最多支持三万元'"
               :errorTips="errorBaoTips"
-              :placeholdStr="'请输入1-30000的整数'"
+              :placeholdStr="'请输入2-30000的整数'"
               :max="30000"
-              @input="getInput($event, item.serviceCode)"
+              @input="getInput($event, item.serviceType)"
             ></zto-number-input>
           </block>
         </view>
@@ -89,11 +89,13 @@
 <script>
 import { SERVICE_TYPE } from '@/constants/constants'
 import { queryServiceForPrintApi } from '@/api/print/print'
+import { showTip } from '@/utils/util'
 
 const app = getApp()
 export default {
   data() {
     return {
+      isBatch: false,
       selectIncrements: null,
       selectSheet: null,
       platformIds: [],
@@ -112,6 +114,7 @@ export default {
   },
   computed: {
     isOnlineOrder() {
+      console.log('isOnlineOrder=====', this.platformIds)
       if (this.platformIds.length === 1) {
         return !['LocalOffline', 'LocalStore'].includes(this.platformIds)
       }
@@ -143,15 +146,13 @@ export default {
   },
   onShow() {},
   onLoad(options) {
-    this.platformIds = options?.platId || []
-    // this.selectIncrements = JSON.parse(options.increment)
+    this.platformIds = JSON.parse(options?.platId) || []
+    this.isBatch = JSON.parse(options?.isBatch) || false
+    this.selectIncrements = JSON.parse(options.increment)
     this.selectSheet = JSON.parse(options.selectSheet)
     console.log('selectSheet=====', this.selectSheet)
     this.queryServiceForPrint()
     console.log('selectIncrements=====', this.selectIncrements)
-    // const incrementLists = this.selectSheet?.segmentInfo?.serviceInfos?.filter(item => item.power) || []
-    // this.incrementList = JSON.parse(JSON.stringify(incrementLists))
-    // this.setDefault(this.selectIncrements)
   },
   methods: {
     queryServiceForPrint() {
@@ -169,7 +170,16 @@ export default {
       })
         .then(res => {
           if (res.status) {
-            this.incrementList = res.result || []
+            if (this.isBatch) {
+              this.incrementList = (res.result || []).filter(
+                i =>
+                  i.serviceType !== SERVICE_TYPE.DAI_SHOU &&
+                  i.serviceType !== SERVICE_TYPE.DAO_FU &&
+                  i.serviceType !== SERVICE_TYPE.BAO_JIA
+              )
+            } else {
+              this.incrementList = res.result || []
+            }
           } else {
             uni.showToast({
               title: res.message,
@@ -204,12 +214,50 @@ export default {
         })
         return false
       }
+      if (this.isDaiShou && !this.daishouMoney && this.daishouMoney !== 0) {
+        this.errorDaiTips = '请填写代收金额'
+        return
+      }
+      if (
+        this.isDaiShou &&
+        (this.daishouMoney || this.daishouMoney === 0) &&
+        (this.daishouMoney < 2 || this.daishouMoney > 10000)
+      ) {
+        showTip('代收金额需为2~10000元', '', 2000)
+        return
+      }
+
+      if (this.isBaojia && !this.baojiaMoney && this.baojiaMoney !== 0) {
+        this.errorBaoTips = '请填写保价金额'
+        return
+      }
+      if (
+        this.isBaojia &&
+        (this.baojiaMoney || this.baojiaMoney === 0) &&
+        (this.baojiaMoney < 2 || this.baojiaMoney > 30000)
+      ) {
+        showTip('保价金额需为2~30000元', '', 2000)
+        return
+      }
+
+      if (this.isDaoFu && !this.daofuMoney && this.daofuMoney !== 0) {
+        this.errorDaoTips = '请填写到付金额'
+        return
+      }
+      if (
+        this.isDaoFu &&
+        (this.daofuMoney || this.daofuMoney === 0) &&
+        (this.daofuMoney < 2 || this.daofuMoney > 200)
+      ) {
+        showTip('到付金额需为2~200元', '', 2000)
+        return
+      }
       this.incrementList.forEach(item => {
-        if (item.serviceCode === 'collectionService') {
+        if (item.serviceType === SERVICE_TYPE.DAI_SHOU) {
           item.inputMoney = this.daishouMoney || ''
-        } else if (item.serviceCode === 'codService') {
+        } else if (item.serviceType === SERVICE_TYPE.DAO_FU) {
           item.inputMoney = this.daofuMoney || ''
-        } else if (item.serviceCode === 'insurancePriceService') {
+        } else if (item.serviceType === SERVICE_TYPE.BAO_JIA) {
           item.inputMoney = this.baojiaMoney || ''
         }
       })
@@ -221,17 +269,17 @@ export default {
         delta: 1
       })
     },
-    setDefault(selectIncrements) {
-      console.log('selectIncrements=====', selectIncrements)
+    setDefault() {
+      console.log('selectIncrements=====', this.selectIncrements)
       this.$nextTick(() => {
         this.incrementList.forEach(item => {
-          selectIncrements.forEach(i => {
-            if (i.serviceCode === item.serviceCode) {
-              if (item.serviceCode === 'collectionService') {
+          this.selectIncrements.forEach(i => {
+            if (i.serviceType === item.serviceType) {
+              if (item.serviceType === SERVICE_TYPE.DAI_SHOU) {
                 this.daishouMoney = i.inputMoney || ''
-              } else if (item.serviceCode === 'codService') {
+              } else if (item.serviceType === SERVICE_TYPE.DAO_FU) {
                 this.daofuMoney = i.inputMoney || ''
-              } else if (item.serviceCode === 'insurancePriceService') {
+              } else if (item.serviceType === SERVICE_TYPE.BAO_JIA) {
                 this.baojiaMoney = i.inputMoney || ''
               }
               this.$set(item, 'isChecked', i.isChecked)
@@ -270,11 +318,10 @@ export default {
           this.errorBaoTips = ''
         }
       }
-      this.$set(data, 'isChecked', checked)
-      // this.$nextTick(() => {
-      //   this.$set(data, 'isChecked', checked)
-      //   console.log(app.globalData.store.getters)
-      // })
+      // this.$set(data, 'isChecked', checked)
+      this.$nextTick(() => {
+        this.$set(data, 'isChecked', checked)
+      })
     },
     getInput(e, type) {
       if (type === SERVICE_TYPE.DAI_SHOU) {

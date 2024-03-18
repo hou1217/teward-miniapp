@@ -1781,6 +1781,7 @@ export default {
 
     // 提交给快递员
     onSubmitToExpressor(e) {
+      this.onClose()
       this.$emit('print', {
         data: [this.list],
         isRepeat: false,
@@ -2097,6 +2098,7 @@ export default {
     // 原单重打
     onRepeat(e) {
       console.log('onRepeat==========', this.list)
+      this.onClose()
       this.$emit('print', {
         data: [this.list],
         isRepeat: true,

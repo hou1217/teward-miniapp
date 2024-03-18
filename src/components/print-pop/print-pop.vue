@@ -111,15 +111,19 @@ import { safeStateMixin } from '@/utils/mixins/safeStateMixin'
 import printOrder from '@/service/print'
 import selectSheetPop from "@/components/print-pop/select-sheet-pop.vue";
 import selectAddressPop from "@/components/print-pop/select-address-pop.vue";
-import { queryShopElectronicAccountSendAddressApi, queryEleNoForPrintApi } from '@/api/print/print'
+import {
+  queryShopElectronicAccountSendAddressApi,
+  queryEleNoForPrintApi,
+  getBillCodeAheadApi,
+  queryServiceForPrintApi
+} from "@/api/print/print";
 import { E_ORDER_TYPE, SERVICE_TYPE } from '@/constants/constants'
 import {
   checkPrintOrderMini,
   doPrint,
   getCustomerUserInfo,
-  getMailNo,
   getStaffInfoByCode,
-  printOrders, rePrintMiniAppOrder
+  printOrders, rePrintMiniAppOrder, zztOrderNumberBat
 } from "@/utils/service";
 import utils from "@/utils/util";
 import { BleUtil } from "@/service/blePrinter";
@@ -183,6 +187,8 @@ export default {
       selectAddressPopVisible: false,
       selectAddressIndex: 0,
       selectIncrements: [],
+      sheetAllIncrement: [],
+      orderIncrementInfos: [],
       sendList: [],
       selectSheetPopVisible: false,
       title: '打印面单',
@@ -217,11 +223,11 @@ export default {
       if (!this.selectIncrements) return ''
       let str = ''
       this.selectIncrements.filter(i => i.isChecked).forEach(item => {
-        if (item.serviceCode === 'collectionService') {
+        if (item.serviceType === SERVICE_TYPE.DAI_SHOU) {
           str += `代收${item.inputMoney}元 `
-        } else if (item.serviceCode === 'codService') {
+        } else if (item.serviceType === SERVICE_TYPE.DAO_FU) {
           str += `到付${item.inputMoney}元 `
-        } else if (item.serviceCode === 'insurancePriceService') {
+        } else if (item.serviceType === SERVICE_TYPE.BAO_JIA) {
           str += `保价${item.inputMoney}元 `
         } else {
           str += `${item.serviceName  } `
@@ -269,11 +275,39 @@ export default {
     this.open()
   },
   methods: {
+    queryServiceForPrint() {
+      if (!this.selectSheet) return []
+      queryServiceForPrintApi({
+        shareFrom: this.selectSheet.shareFrom,
+        vendorCode: this.selectSheet.vendorCode,
+        shopId: this.selectSheet.shopId,
+        platformType: this.selectSheet.platformType,
+        expressNo: this.selectSheet.expressNo,
+        siteCode: this.selectSheet.siteCode,
+        electronicAccount: this.selectSheet.electronicAccount,
+        platformId: 'LocalStore'
+      })
+        .then(res => {
+          if (res.status) {
+            this.sheetAllIncrement = res.result || []
+            this.setDefault()
+          } else {
+            uni.showToast({
+              title: res.message,
+              icon: 'none',
+              mask: true
+            })
+          }
+        })
+        .finally(() => {
+          uni.hideLoading()
+        })
+    },
     async getSheet() {
       uni.showLoading()
       const ids = []
       this.printData.forEach(item => {
-        ids.push(item.id)
+        ids.push(item.kdgjOrderId)
       })
       if (!this.isCourier) {
         const resCheck = await checkPrintOrderMini({
@@ -301,6 +335,7 @@ export default {
         if (res.status) {
           if (res.list && res.list.length > 0) {
             this.selectSheet = res.list[0]
+            this.queryServiceForPrint()
             console.log('isOnline================', this.isOnline)
             if (this.isOnline) {
               this.loadSenders()
@@ -355,10 +390,10 @@ export default {
     goIncrement() {
       const plateIds = this.printData.map(item => item.platformId)
       const platId = Array.from(new Set(plateIds))
-      const increment = JSON.stringify(this.selectIncrement)
+      const increment = JSON.stringify(this.selectIncrements)
       const selectSheet = JSON.stringify(this.selectSheet)
       uni.navigateTo({
-        url: `/my/orderIncrement/orderIncrement?platId=${platId}&selectSheet=${selectSheet}`
+        url: `/my/orderIncrement/orderIncrement?platId=${JSON.stringify(platId)}&isBatch=${JSON.stringify(this.isBatchPrint)}&increment=${increment}&selectSheet=${selectSheet}`
       })
     },
     async loadSenders() {
@@ -424,10 +459,11 @@ export default {
       this.selectSheet = sheet
       if (this.isOnline) {
         this.loadSenders()
-        this.selectIncrements = null
-        app.globalData.store.dispatch('setState', { selectIncrement: null })
-        uni.setStorageSync('selectIncrement', null)
       }
+      this.queryServiceForPrint()
+      // this.selectIncrements = null
+      app.globalData.store.dispatch('setState', { selectIncrement: null })
+      uni.setStorageSync('selectIncrement', null)
       console.log('this.selectSheet ======', this.selectSheet )
     },
     goSelectSheet() {
@@ -454,6 +490,21 @@ export default {
         url: '/pagesPackage/sheetTemplate/sheetTemplate?from=print'
       })
     },
+    setDefault() {
+      if (!this.selectSheet || !this.sheetAllIncrement) return null
+      const arr = []
+        this.sheetAllIncrement.forEach(item => {
+          this.orderIncrementInfos.forEach(i => {
+            if (i.incrementType === item.serviceType) {
+              if ([SERVICE_TYPE.DAI_SHOU, SERVICE_TYPE.DAO_FU, SERVICE_TYPE.BAO_JIA].includes(item.serviceType) ) {
+                item.inputMoney = i.incrementValue
+              }
+              arr.push(item)
+            }
+          })
+        })
+      this.selectIncrements = [...arr]
+    },
     open(e) {
       this.$nextTick(async () => {
         console.log(this.isRepeat)
@@ -463,7 +514,8 @@ export default {
         if (this.isBatchPrint || this.isRepeat) {
           this.selectIncrements = null
         } else {
-          this.selectIncrements = this.printData[0]?.orderIncrementInfos || []
+          this.orderIncrementInfos = this.printData[0]?.orderIncrementInfos || this.selectIncrement
+          this.setDefault()
         }
         // this.selectAddress = this.state.selectAddress || null
         // this.selectIncrements = this.state.selectIncrement || null
@@ -493,15 +545,169 @@ export default {
           return
         }
       }
-      if (item.event === 'print') {
-        this.printAllOrder()
-      } else if (item.event === 'getMail') {
+      if (this.isGetMail) {
         this.getMailInfo('getMail')
+      } else if (this.isCourier) {
+        this.sendToCourier()
+      } else {
+        this.printAllOrder()
       }
-      this.close()
       if (item && item.event) {
         this.$emit(item.event)
       }
+    },
+    sendToCourier() {
+      if (!this.selectSheet) {
+        uni.showToast({
+          title: '请选择业务员',
+          icon: 'none',
+          mask: true
+        })
+        return
+      }
+      // 参数拼接（包含快递员信息、订单信息）
+      const orderIds = []
+      console.log(this.selectIncrements)
+      // const appreciationList = this.courierList[this.selectCourier].segmentInfo.serviceInfos.filter(item => { return item.isSelected })
+      const appreciationList = []
+      // const selectedService = this.courierList[this.selectCourier].segmentInfo.serviceInfos.filter(i => { return i.isSelected }).map(j => j.serviceType)
+      this.selectIncrements.forEach(item => {
+        if ([SERVICE_TYPE.DAI_SHOU, SERVICE_TYPE.BAO_JIA, SERVICE_TYPE.DAO_FU].includes(item.serviceType) && item.inputMoney) {
+          appreciationList.push({
+            serviceCode: item.serviceCode,
+            serviceName: item.serviceName,
+            serviceType: item.serviceType,
+            appreciationParamValue: item.inputMoney || '',
+            appreciationParamType: null
+          })
+        } else {
+          if (item.isChecked) {
+            appreciationList.push({
+              serviceCode: item.serviceCode,
+              serviceName: item.serviceName,
+              serviceType: item.serviceType,
+              appreciationParamValue: null,
+              appreciationParamType: null
+            })
+          }
+        }
+      })
+      console.log(appreciationList)
+      this.printData.forEach(item => {
+        orderIds.push(item.kdgjOrderId)
+      }) // 生成掌中通运单
+
+      zztOrderNumberBat({
+        appreciationParmInfos: JSON.stringify(appreciationList),
+        empCode: this.selectSheet.electronicAccount,
+        orderIds: JSON.stringify(orderIds),
+        payType: this.selectSheet.payType ? this.selectSheet.payType.toString() : '3',
+        version: '4',
+        status: '0'
+      }).then(res => {
+        if (res.status) {
+          let errMessage = `订单提交成功${res.result.successCount}条，失败${res.result.failCount}条`
+          const params = {
+            title: '提示',
+            content: errMessage,
+            cancelText: '继续寄件',
+            confirmText: '查看订单',
+            cancelColor: '#333333',
+            confirmColor: '#0659EE',
+            success: res => {
+              if (res.confirm) {
+                uni.switchTab({
+                  url: '/pages/printing/printing'
+                })
+              } else if (res.cancel) {
+                this.setData({
+                  canSubmit: false
+                })
+              }
+            }
+          }
+
+          if (Number(res.result.successCount) === 0) {
+            if (res.result.failList[0].message.indexOf('面单余额已用完') === -1) {
+              errMessage += `\n原因:${res.result.failList[0].message}`
+            } else {
+              errMessage = res.result.failList[0].message
+              params.cancelText = '拨打电话'
+              params.cancelColor = '#333333'
+              params.confirmText = '查看订单'
+              params.confirmColor = '#0659EE'
+              params.showCancel = true
+
+              params.success = modalRes => {
+                if (modalRes.confirm) {
+                  uni.switchTab({
+                    url: '/pages/printing/printing'
+                  })
+                } else if (modalRes.cancel) {
+                  uni.makePhoneCall({
+                    phoneNumber: res.result.failList[0].staffMobile
+                  })
+                }
+              }
+            }
+
+            params.content = errMessage
+            uni.showModal(params)
+          } else {
+            uni.hideLoading()
+            // 提交成功落地页
+            uni.navigateTo({
+              url: `/my/submitResult/index?navigationTitle=提交结果&title=订单已提交到快递员&successNum=${res.result.successCount}&failNum=${res.result.failCount}`
+            })
+          }
+          uni.hideLoading()
+        } else {
+          uni.hideLoading()
+          if (res.message.indexOf('未实名') > -1) {
+            uni.showModal({
+              title: '温馨提示',
+              content: `您的实名信息已失效，请重新
+填写实名信息`,
+              cancelText: '取消',
+              confirmText: '去实名',
+              cancelColor: '#333333',
+              confirmColor: '#0659EE',
+              success(res) {
+                uni.hideLoading()
+
+                if (res.confirm) {
+                  // 跳转到“申请协议关系”页面
+                  app.globalData.putPreloadData(
+                    'apply',
+                    Promise.all([
+                      getStaffInfoByCode({
+                        request: JSON.stringify({
+                          staffCode: arr[0].empCode
+                        })
+                      }),
+                      getCustomerUserInfo()
+                    ])
+                  )
+                  app.globalData.query = {}
+                  uni.navigateTo({
+                    url: `/pagesPackage/applyAgreement/applyAgreement?staffCode=${arr[0].empCode}&from=realName`
+                  })
+                } else if (res.cancel) {
+                }
+              }
+            })
+            return
+          }
+
+          uni.showModal({
+            title: '提示',
+            content: res.message,
+            showCancel: false,
+            cancelColor: '#333333',
+            confirmColor: '#0659EE'
+          })
+        }
+      })
     },
     async printAllOrder() {
       if (!app.globalData.store.getters.userLastPrinter || !app.globalData.store.getters.connectedPrinter) {
@@ -1144,10 +1350,24 @@ export default {
       const choicePhoneList = uni.getStorageSync('choicePhoneList')
       // 底部打印
       if (selectedService.includes(26)) {
-        if (popType === 'print') {
-          // 先进行密钥签收判断，再进行手机号校验
-          for (let i = 0; i < choicePhoneList.length; i++) {
-            if (!choicePhoneList[i]) {
+        const selectS = this.selectIncrements?.find(j => j.serviceType === 26 )
+        if (selectS.isChecked) {
+          if (popType === 'print') {
+            // 先进行密钥签收判断，再进行手机号校验
+            for (let i = 0; i < choicePhoneList.length; i++) {
+              if (!choicePhoneList[i]) {
+                uni.showToast({
+                  title: '密钥签收服务要求收件人手机号不能为空',
+                  mask: true,
+                  icon: 'none'
+                })
+                return
+              }
+            }
+          } // 获取面单
+          else if (popType === 'getMail') {
+            const phoneNum = this.printData[0].recMobile
+            if (!phoneNum) {
               uni.showToast({
                 title: '密钥签收服务要求收件人手机号不能为空',
                 mask: true,
@@ -1156,48 +1376,23 @@ export default {
               return
             }
           }
-        } // 获取面单
-        else if (popType === 'getMail') {
-          const phoneNum = this.printData[0].recMobile
-          if (!phoneNum) {
-            uni.showToast({
-              title: '密钥签收服务要求收件人手机号不能为空',
-              mask: true,
-              icon: 'none'
-            })
-            return
-          }
         }
       }
       const eface = this.selectSheet
       const appreciationList = []
-      let tbSheetInfo = {
-        expressCode: '',
-        sendProv: '',
-        sendCity: '',
-        sendCountry: '',
-        sendAddress: '',
-        siteCode: '',
-        shopId: '',
-        sheetType: '',
-        taobaoAppreciationCode: '',
-        taobaoAppreciationName: '',
-        taoBaoAppreciationParmInfos: []
-      }
-      if (eface && eface.platformType === 2) {
-        tbSheetInfo = {
-          expressCode: eface.expressCode,
-          sendProv: eface.shipInfos[0].sendProv,
-          sendCity: eface.shipInfos[0].sendCity,
-          sendCountry: eface.shipInfos[0].sendCountry,
-          sendAddress: eface.shipInfos[0].sendAddress,
-          siteCode: eface.siteCode,
-          shopId: eface.shopId,
-          sheetType: eface.segmentInfo.sheetType,
-          taobaoAppreciationCode: '',
-          taobaoAppreciationName: '',
-          taoBaoAppreciationParmInfos: []
-        }
+      const electronicAccount = {
+        shopId: eface.shopId,
+        vendorCode: eface.vendorCode,
+        expressNo: eface.expressNo,
+        siteCode: eface.siteCode,
+        siteName: eface.siteName,
+        electronicAccountId: eface.electronicAccount,
+        electronicAccountType: eface.platformType,
+        shareFrom: eface.shareFrom,
+        shareId: eface.shareId || '',
+        sheetType: eface.sheetType || '',
+        customerCode: eface.customerCode || '',
+        brandCode: eface.brandCode || ''
       }
       this.selectIncrements.forEach(item => {
         if ([SERVICE_TYPE.DAI_SHOU, SERVICE_TYPE.BAO_JIA, SERVICE_TYPE.DAO_FU].includes(item.serviceType) && item.inputMoney) {
@@ -1205,33 +1400,27 @@ export default {
             serviceCode: item.serviceCode,
             serviceName: item.serviceName,
             serviceType: item.serviceType,
-            apperciationParmValue: item.inputMoney,
+            apperciationParmValue: item.inputMoney || '',
             apperciationParmType: null
           })
         } else {
-          appreciationList.push({
-            serviceCode: item.serviceCode,
-            serviceName: item.serviceName,
-            serviceType: item.serviceType,
-            apperciationParmValue: null,
-            apperciationParmType: null
-          })
+          if (item.isChecked) {
+            appreciationList.push({
+              serviceCode: item.serviceCode,
+              serviceName: item.serviceName,
+              serviceType: item.serviceType,
+              apperciationParmValue: null,
+              apperciationParmType: null
+            })
+          }
         }
       })
       const param = {
-        orderIds: JSON.stringify(orderIds),
-        payType: eface.payType ? eface.payType.toString() : '3',
-        expressNo: eface?.expressCode || eface?.expressNo || 'ZTO',
-        appreciationParmInfos: JSON.stringify(appreciationList),
-        tbSheetInfo: JSON.stringify(tbSheetInfo),
-        staffCode: eface?.type === 'xie' ? eface.staffCode || eface.shareSheetAccount : '',
-        offLineSheetId: eface?.type === 'pu' ? eface.companyId : eface?.type === 'cainiao' ? eface.id : '',
-        eOrderType: eface?.type === 'pu' ? 1 : eface?.type === 'cainiao' ? 2 : eface?.type === 'xie' ? 4 : '',
-        shareId: eface?.shareFlag ? (eface?.type === 'pu' ? eface.electronicId : eface.id) : null,
-        version: '4',
-        shareSheetType: eface.shareFrom || '',
-        takeSiteName: eface.siteName || '',
-        takeSiteCode: eface.siteCode || '',
+        electronicAccount,
+        orderIds,
+        expressNo: eface?.expressNo,
+        appreciationParamInfos: appreciationList,
+        orderPlatformId: 'LocalStore',
         payType:
           eface.expressNo === 'SF' || eface.expressNo === 'EMS' || eface.expressNo === 'ZJS'
             ? eface.selectType
@@ -1239,10 +1428,9 @@ export default {
               : 1
             : 3
       }
-      const res = await getMailNo(param)
+      const res = await getBillCodeAheadApi(param)
       uni.hideLoading()
       if (res.status) {
-        this.efaceShow = false
         if (res.result.errorList.length > 0) {
           if (res.result.errorList[0].message.indexOf('未实名') > -1) {
             uni.showModal({
@@ -1417,12 +1605,12 @@ export default {
         }
       }
       .column-right {
-        width: 44rpx;
+        min-width: 44rpx;
         display: flex;
         align-items: center;
         justify-content: flex-end;
         &.has-content {
-          width: 150rpx;
+          min-width: 150rpx;
         }
         .right-text {
           color: #999da3;

@@ -57,10 +57,19 @@
         <view style="padding-left: 20rpx;width: calc(100% - 60rpx);">
           <view class="rec_name">
             <text class="text">{{ !item.receiver.recMan ? '' : item.receiver.recMan }}</text>
-            <text>{{ !item.receiver.recMobile ? (!item.receiver.recPhone ? '' : item.receiver.recPhone) : item.receiver.recMobile }}</text>
+            <text>{{
+              !item.receiver.recMobile
+                ? !item.receiver.recPhone
+                  ? ''
+                  : item.receiver.recPhone
+                : item.receiver.recMobile
+            }}</text>
           </view>
           <view class="rec_addr">
-            <view>{{ item.receiver.recProvince }}-{{ item.receiver.recCity }}-{{ item.receiver.recCounty }}{{ item.receiver.recAddress }}</view>
+            <view
+              >{{ item.receiver.recProvince }}-{{ item.receiver.recCity }}-{{ item.receiver.recCounty
+              }}{{ item.receiver.recAddress }}</view
+            >
           </view>
           <view class="increment-list" v-if="item.billInfo && item.billInfo.billCode">
             <view class="increment-column" v-for="item2 in item.billInfo.billIncrementDtoList" :key="item2.id">{{
@@ -896,7 +905,7 @@ import {
   pageAddress,
   getPropertiesFromApollo
 } from '@/utils/service'
-import { queryStoreOrderMiniListApi, storeOrderDeleteApi,getBillCodeAheadApi } from '@/api/shortVersion'
+import { queryStoreOrderMiniListApi, storeOrderDeleteApi, getBillCodeAheadApi } from '@/api/shortVersion'
 import { getShareElectronicAccountAmountApi } from '@/api/sheetListManage/index'
 import printOrder from '@/service/print'
 const helpUrl =
@@ -1563,7 +1572,7 @@ export default {
       })
       let param = {
         orderIds: orderIds,
-        electronicAccount:{
+        electronicAccount: {
           provinceName: eface.shipInfos[0].sendProv,
           cityName: eface.shipInfos[0].sendCity,
           countryName: eface.shipInfos[0].sendCountry,
@@ -3070,8 +3079,8 @@ export default {
         platformId: this.platformId,
         miniKeyWord: this.value,
         startDate: this.beforeDate,
-        endDate : this.afterDate,
-        pageNumber: this.currentPage,
+        endDate: this.afterDate,
+        pageNum: this.currentPage,
         pageSize: 10,
         orderStatus: null,
         printStatus: this.print ? 1 : 3,
