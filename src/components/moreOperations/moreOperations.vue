@@ -12,7 +12,7 @@
                 list.agentStatus !== 10 &&
                 list.agentStatus !== 1 &&
                 list.agentStatus !== 3 &&
-                list.plateFormId === 'localOffline'
+                list.plateFormId === 'LocalOffline'
             "
             class="cont"
             @tap.stop.prevent="handleEditExpress"
@@ -201,7 +201,7 @@
                     class="increment-info"
                   >
                     <view class="increment-info-title">增值服务<view class="trangle"></view></view>
-                    <view v-if="list.plateFormId !== 'localOffline'" class="increment-list">
+                    <view v-if="list.plateFormId !== 'LocalOffline'" class="increment-list">
                       <view v-for="(item3, index3) in item.segmentInfo.serviceInfos" :key="index3">
                         <view
                           v-if="item3.serviceType === 12"
@@ -494,7 +494,7 @@
                     class="increment-info"
                   >
                     <view class="increment-info-title">增值服务<view class="trangle"></view></view>
-                    <view v-if="list.plateFormId !== 'localOffline'" class="increment-list">
+                    <view v-if="list.plateFormId !== 'LocalOffline'" class="increment-list">
                       <view v-for="(item3, index3) in item.segmentInfo.serviceInfos" :key="index3">
                         <view
                           v-if="item3.serviceType === 12"
