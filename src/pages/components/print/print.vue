@@ -2252,9 +2252,10 @@ export default {
         this.checked.map((item, index) => {
           if (item) {
             plate.push(this.lists[index].plateFormID)
-            list.push(item)
+            list.push(this.lists[index])
           }
         })
+        console.log('list===========', list)
         const plateList = Array.from(new Set(plate))
         if (plateList.length === 1) {
           if (plateList[0] !== '线下订单') {
@@ -2265,6 +2266,7 @@ export default {
         } else {
           this.isPlateForm = false
         }
+        console.log('list=====', list)
         this.$emit('openEface', {
           data: list,
           isGetMail: false,
@@ -2596,7 +2598,7 @@ export default {
       // 	// 打印
       // 	this.printOrder(false);
       // }
-      this.queryUserPrintPrivacySetting()
+      // this.queryUserPrintPrivacySetting()
     },
 
     // 打开偏好设置弹窗（打印设置事件）

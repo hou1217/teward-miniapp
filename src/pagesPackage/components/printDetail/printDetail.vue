@@ -517,8 +517,12 @@ export default {
     },
     // 提交给快递员
     onSubmit() {
-      this.$emit('submit', {
-        detail: ''
+      this.$emit('openEface', {
+        data: this.lists,
+        isGetMail: false,
+        isRepeat: false,
+        isBatchPrint: false,
+        isCourier: true
       })
     },
     // 再寄一单
