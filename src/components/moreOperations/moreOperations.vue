@@ -995,7 +995,7 @@ export default {
       const param = {
         orderIds: JSON.stringify(orderIds),
         appreciationParmInfos: appreciationList,
-        electronicAccount:{
+        electronicAccount: {
           expressNo: eface?.expressCode || eface?.expressNo || 'ZTO',
           shareId: eface && eface.shareFlag ? (eface && eface.type === 'pu' ? eface.electronicId : eface.id) : null,
           siteCode: eface.siteCode,
@@ -1006,7 +1006,7 @@ export default {
           cityName: eface.shipInfos[0].sendCity,
           countryName: eface.shipInfos[0].sendCountry,
           address: eface.shipInfos[0].sendAddress,
-          shareFrom:eface?.shareFrom,
+          shareFrom: eface?.shareFrom,
           shareId: item.id || null
         },
         staffCode: eface && eface.type === 'xie' ? eface.staffCode || eface.shareSheetAccount : '',
@@ -1020,7 +1020,7 @@ export default {
             : eface && eface.type === 'xie'
             ? 4
             : '',
-       
+
         version: '5',
         shareSheetType: eface?.shareFrom || '',
         payType:
@@ -2161,23 +2161,23 @@ export default {
         const list = this.list
         const request = {
           orderIds: [list.tid],
-          electronicAccount:{
+          electronicAccount: {
             provinceName: item.provinceName,
             cityName: item.cityName,
             countryName: item.countryName,
             address: item.address,
             shopId: item.shopId,
-            vendorCode:item.vendorCode,
+            vendorCode: item.vendorCode,
             vendorName: item.vendorName,
             siteCode: item.siteCode,
             siteName: item.siteName,
             shareFrom: item.shareFrom,
             sheetType: item.sheetType,
             electronicAccountId: item.electronicAccount || item.shareSheetAccount,
-            electronicAccountType:`${item.electronicType}` || `${item.sheetType}`,
+            electronicAccountType: `${item.electronicType}` || `${item.sheetType}`,
             expressNo: item.expressCode,
             exressName: item.electronicName,
-            shareId: item.id || null,
+            shareId: item.id || null
           },
           version: '5 '
         }
