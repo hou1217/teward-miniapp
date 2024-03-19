@@ -131,7 +131,6 @@ import { getShareElectronicAccountAmountApi } from '@/api/sheetListManage'
 import { queryEleNoForPrintApi } from '@/api/print/print'
 import { showTip } from '@/utils/util'
 
-const app = getApp()
 export default {
   props: {
     pro: {
@@ -331,6 +330,7 @@ export default {
         pageSize: this.pageSize,
         current: this.current,
         platformType: this.isCourier ? 4 : null,
+        excludeShare: this.isCourier ? false : null,
         platformId: 'LocalStore'
       })
       uni.hideLoading()
