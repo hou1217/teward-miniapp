@@ -67,10 +67,7 @@
               <view class="column-text" :class="{ 'has-select': state.userLastPrinter }">
                 {{
                   state.userLastPrinter
-                    ? (state.userLastPrinter.flag === 0 ? '蓝' : '云') +
-                      ' ' +
-                      state.userLastPrinter.flag +
-                      state.userLastPrinter.deviceLabel
+                    ? (state.userLastPrinter.flag === 0 ? '蓝' : '云') + ' ' + state.userLastPrinter.deviceLabel
                     : '请选择打印机'
                 }}
               </view>
@@ -791,8 +788,6 @@ export default {
       if (this.repeat) {
         param = {
           orderIds,
-          shopIds,
-          orderPlatformId: platformId,
           sheetMode: app.globalData.store.getters.printTemplate
             ? app.globalData.store.getters.printTemplate.sheetMode
             : 'PRINT_SHEET',
@@ -806,17 +801,15 @@ export default {
             app.globalData.store.getters.userLastPrinter.flag === 2
               ? app.globalData.store.getters.userLastPrinter.qrcodeId
               : '',
-          userNickName: app.globalData.store.getters.userName,
           printer:
             app.globalData.store.getters.userLastPrinter.name ||
             app.globalData.store.getters.userLastPrinter.deviceLabel ||
-            null
+            null,
+          printChannelType: 1
         }
       } else if (this.printData.length === 1 && this.printData[0].billInfo) {
         param = {
           orderIds,
-          shopIds,
-          orderPlatformId: platformId,
           sheetMode: app.globalData.store.getters.printTemplate
             ? app.globalData.store.getters.printTemplate.sheetMode
             : 'PRINT_SHEET',
@@ -833,23 +826,15 @@ export default {
           printer:
             app.globalData.store.getters.userLastPrinter.name ||
             app.globalData.store.getters.userLastPrinter.deviceLabel ||
-            null
+            null,
+          printChannelType: 1
         }
       } else {
         let payType = 3
         const electronicAccount = {
-          shopId: eface.shopId,
-          vendorCode: eface.vendorCode,
-          expressNo: eface.expressNo,
-          siteCode: eface.siteCode,
-          siteName: eface.siteName,
+          ...eface,
           electronicAccountId: eface.electronicAccount,
-          electronicAccountType: eface.platformType,
-          shareFrom: eface.shareFrom,
-          shareId: eface.shareId || null,
-          sheetType: eface.sheetType || null,
-          customerCode: eface.customerCode || null,
-          brandCode: eface.brandCode || null
+          electronicAccountType: eface.platformType
         }
         this.selectIncrements.forEach(item => {
           if (
@@ -874,13 +859,15 @@ export default {
               payType = 3
             }
           } else {
-            appreciationList.push({
-              serviceCode: item.serviceCode,
-              serviceName: item.serviceName,
-              serviceType: item.serviceType,
-              apperciationParmValue: null,
-              apperciationParmType: null
-            })
+            if (item.isChecked) {
+              appreciationList.push({
+                serviceCode: item.serviceCode,
+                serviceName: item.serviceName,
+                serviceType: item.serviceType,
+                apperciationParmValue: null,
+                apperciationParmType: null
+              })
+            }
           }
         })
         let supportFlag = false
@@ -917,7 +904,7 @@ export default {
         const choicePhoneList = uni.getStorageSync('choicePhoneList')
         // const selectedService = this.selectIncrements?.map(j => j.serviceType) || []
         const selectS = this.selectIncrements?.find(j => j.serviceType === 26)
-        if (selectS.isChecked) {
+        if (selectS && selectS.isChecked) {
           for (let i = 0; i < choicePhoneList.length; i++) {
             if (!choicePhoneList[i]) {
               uni.showToast({
@@ -931,28 +918,35 @@ export default {
         }
         param = {
           orderIds,
-          shopIds,
           electronicAccount,
-          orderPlatformId: platformId,
-          sheetMode: app.globalData.store.getters.printTemplate
-            ? app.globalData.store.getters.printTemplate.sheetMode
-            : 'PRINT_SHEET',
           privacyList,
-          appreciationParmInfos: appreciationList,
-          deviceId:
-            app.globalData.store.getters.userLastPrinter.flag === 0
-              ? null
-              : app.globalData.store.getters.userLastPrinter.deviceId,
-          pFlag: app.globalData.store.getters.userLastPrinter.flag,
-          qrcodeId:
-            app.globalData.store.getters.userLastPrinter.flag === 2
-              ? app.globalData.store.getters.userLastPrinter.qrcodeId
-              : '',
+          appreciationParamInfos: appreciationList,
           printer:
             app.globalData.store.getters.userLastPrinter.name ||
             app.globalData.store.getters.userLastPrinter.deviceLabel ||
             null,
-          payType
+          miniProgramPrintCO: {
+            deviceId:
+              app.globalData.store.getters.userLastPrinter.flag === 0
+                ? null
+                : app.globalData.store.getters.userLastPrinter.deviceId,
+            pFlag: app.globalData.store.getters.userLastPrinter.flag,
+            qrcodeId:
+              app.globalData.store.getters.userLastPrinter.flag === 2
+                ? app.globalData.store.getters.userLastPrinter.qrcodeId
+                : '',
+            printerName:
+              app.globalData.store.getters.userLastPrinter.name ||
+              app.globalData.store.getters.userLastPrinter.deviceLabel ||
+              null,
+            printChannelType: 1,
+            sheetMode: app.globalData.store.getters.printTemplate
+              ? app.globalData.store.getters.printTemplate.sheetMode
+              : 'PRINT_SHEET',
+            payType
+          },
+          sendId: this.selectAddress ? this.selectAddress.id : '',
+          printChannel: app.globalData.store.getters.userLastPrinter.flag === 0 ? 10 : 12
         }
       }
       // flag为‘0’标识蓝牙打印机，否则为云打印
@@ -961,11 +955,11 @@ export default {
       const res =
         app.globalData.store.getters.userLastPrinter.flag === 0
           ? this.isRepeat
-            ? await bluetoothRePrintApi(param)
-            : await bluetoothPrintApi(param)
+            ? await bluetoothRePrintApi({ choosePrintCO: param })
+            : await bluetoothPrintApi({ choosePrintCO: param })
           : !this.isRepeat
-          ? await cloudPrintApi(param)
-          : await cloudPrintRePrintApi(param)
+          ? await cloudPrintApi({ choosePrintCO: param })
+          : await cloudPrintRePrintApi({ choosePrintCO: param })
       console.log('打印返回:', res)
       try {
         this.nowPrintShow = false
@@ -1290,7 +1284,7 @@ export default {
       // 底部打印
       if (selectedService.includes(26)) {
         const selectS = this.selectIncrements?.find(j => j.serviceType === 26)
-        if (selectS.isChecked) {
+        if (selectS && selectS.isChecked) {
           if (popType === 'print') {
             // 先进行密钥签收判断，再进行手机号校验
             for (let i = 0; i < choicePhoneList.length; i++) {
