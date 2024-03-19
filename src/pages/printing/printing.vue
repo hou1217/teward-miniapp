@@ -36,6 +36,19 @@
       @setRefreshFlag="setRefreshFlag"
       @print="sendPrint"
     ></moreOperations>
+    <print-pop
+      v-if="printPopVisible"
+      ref="printPop"
+      :btnList="btnList"
+      :print-data="printData"
+      :selectIncrement="selectIncrement"
+      :isRepeat="isRepeat"
+      :isBatchPrint="isBatchPrint"
+      :isGetMail="isGetMail"
+      :is-courier="isCourier"
+      :isSafeArea="false"
+      @close="closePrintPop"
+    ></print-pop>
     <!-- 数据为空时 -->
     <empty v-if="!isLogin" :is-empty="isEmpty"></empty>
     <privacy-pop></privacy-pop>
@@ -58,6 +71,7 @@ import moreOperations from '@/components/moreOperations/moreOperations'
 import PrivacyPop from '@/components/privacyPop/privacyPopup.vue'
 import { getUserHobby } from '@/utils/service'
 import { event } from '@/utils/util'
+import printPop from '@/components/print-pop/print-pop'
 
 const today = new Date()
 const app = getApp()
@@ -67,11 +81,26 @@ export default {
     searchTimeFilter,
     empty,
     print,
-    moreOperations
+    moreOperations,
+    printPop
   },
   // 生命周期函数--监听页面加载
   data() {
     return {
+      isCourier: false,
+      selectIncrement: null,
+      printPopVisible: false,
+      printData: [],
+      isGetMail: false,
+      isRepeat: false,
+      isBatchPrint: false,
+      btnList: [
+        {
+          name: '立即打印',
+          event: 'print',
+          active: true
+        }
+      ],
       isEmpty: true,
 
       // 列表数据为空时显示提示信息
@@ -115,7 +144,6 @@ export default {
     event.on('RESETFILTER', this.resetFilter) // 清空删选
 
     // console.log('printing-onLoad-------'); // 获取组件。组件间的通信是： 源组件event -> js -> 目标组件（函数）
-
     this.moreOperations = this.$refs.moreOperations
     this.printing = this.$refs.printing
     this.searchTime = this.$refs.searchTimeFilter
@@ -131,6 +159,8 @@ export default {
     uni.setStorageSync('choicePhoneList', [])
   },
   onShow() {
+    this.selectIncrement = app.globalData.store.getters.selectIncrement || []
+    console.log('onShow this.selectIncrement======', this.selectIncrement)
     const pages = getCurrentPages()
     const currPage = pages[pages.length - 1]
     if (currPage.data.supplierItem == undefined || currPage.data.supplierItem == '') {
@@ -202,6 +232,9 @@ export default {
     }
   },
   methods: {
+    closePrintPop() {
+      this.printPopVisible = false
+    },
     changeSearch(e) {
       // console.log('-----changeSearch:', e)
       this.filterObj = {
@@ -218,7 +251,31 @@ export default {
       })
     },
     sendPrint(e) {
-      this.printing.handleSurePrintOrder(e)
+      console.log(e)
+      if (e.isCourier) {
+        this.btnList = [
+          {
+            name: '确认',
+            event: 'courier',
+            active: true
+          }
+        ]
+      } else {
+        this.btnList = [
+          {
+            name: '立即打印',
+            event: 'print',
+            active: true
+          }
+        ]
+      }
+      this.printData = e.data
+      this.isGetMail = e.isGetMail || false
+      this.isBatchPrint = e.isBatchPrint || false
+      this.isRepeat = e.isRepeat || false
+      this.isCourier = e.isCourier || false
+      this.printPopVisible = true
+      // this.printing.handleSurePrintOrder(e)
     },
     // 进入页面刷新控制
     setRefreshFlag(e) {
@@ -284,10 +341,37 @@ export default {
 
     // 弹出电子面单账户
     openEfaceEvent(e) {
-      this.moreOperations.onGetFaceList({
-        print_select_eface: true,
-        data: e
-      })
+      console.log(e)
+      if (e.isCourier) {
+        this.btnList = [
+          {
+            name: '确认',
+            event: 'courier',
+            active: true
+          }
+        ]
+      } else {
+        this.btnList = [
+          {
+            name: '立即打印',
+            event: 'print',
+            active: true
+          }
+        ]
+      }
+      this.printData = e.data
+      this.isGetMail = e.isGetMail || false
+      this.isBatchPrint = e.isBatchPrint || false
+      this.isRepeat = e.isRepeat || false
+      this.isCourier = e.isCourier || false
+      this.printPopVisible = true
+      // this.$refs.printPop.open({
+      //   data: e
+      // })
+      // this.moreOperations.onGetFaceList({
+      //   print_select_eface: true,
+      //   data: e
+      // })
     },
 
     // 弹出打印机列表

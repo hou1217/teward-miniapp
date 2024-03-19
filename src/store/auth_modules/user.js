@@ -22,6 +22,9 @@ const Types = {
   SET_OPEN_ID: 'openID',
   SET_UNION_ID: 'unionID',
   SET_USER_LAST_PRINTER: 'userLastPrinter',
+  SET_SELECT_SHEET: 'selectSheet',
+  SET_SELECT_ADDRESS: 'selectAddress',
+  SET_SELECT_INCREMENT: 'selectIncrement',
   SET_CONNECTED_PRINTER: 'connectedPrinter',
   SET_USER_NAME: 'userName',
   SET_USER_ID: 'userId',
@@ -41,6 +44,9 @@ const state = {
   openID: null,
   unionID: null,
   userLastPrinter: uni.getStorageSync('userLastPrinter') ? uni.getStorageSync('userLastPrinter') : null,
+  selectSheet: uni.getStorageSync('selectSheet') ? uni.getStorageSync('selectSheet') : null,
+  selectAddress: uni.getStorageSync('selectAddress') ? uni.getStorageSync('selectAddress') : null,
+  selectIncrement: uni.getStorageSync('selectIncrement') ? uni.getStorageSync('selectIncrement') : null,
   connectedPrinter: null,
   userName: null,
   userId: null,
@@ -58,6 +64,9 @@ const getters = {
   openID: state => state.openID,
   unionID: state => state.unionID,
   userLastPrinter: state => state.userLastPrinter,
+  selectSheet: state => state.selectSheet,
+  selectAddress: state => state.selectAddress,
+  selectIncrement: state => state.selectIncrement,
   connectedPrinter: state => state.connectedPrinter,
   userName: state => state.userName,
   userId: state => state.userId,
@@ -120,6 +129,15 @@ const mutations = {
   },
   [Types.SET_USER_LAST_PRINTER]: (state, params) => {
     state.userLastPrinter = params
+  },
+  [Types.SET_SELECT_SHEET]: (state, params) => {
+    state.selectSheet = params
+  },
+  [Types.SET_SELECT_ADDRESS]: (state, params) => {
+    state.selectAddress = params
+  },
+  [Types.SET_SELECT_INCREMENT]: (state, params) => {
+    state.selectIncrement = params
   },
   [Types.SET_CONNECTED_PRINTER]: (state, params) => {
     state.connectedPrinter = params

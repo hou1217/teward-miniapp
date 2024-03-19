@@ -12,7 +12,7 @@
                 list.agentStatus !== 10 &&
                 list.agentStatus !== 1 &&
                 list.agentStatus !== 3 &&
-                list.plateFormID === '线下订单'
+                list.plateFormId === 'LocalOffline'
             "
             class="cont"
             @tap.stop.prevent="handleEditExpress"
@@ -201,7 +201,7 @@
                     class="increment-info"
                   >
                     <view class="increment-info-title">增值服务<view class="trangle"></view></view>
-                    <view v-if="list.plateFormID !== '线下订单'" class="increment-list">
+                    <view v-if="list.plateFormId !== 'LocalOffline'" class="increment-list">
                       <view v-for="(item3, index3) in item.segmentInfo.serviceInfos" :key="index3">
                         <view
                           v-if="item3.serviceType === 12"
@@ -494,7 +494,7 @@
                     class="increment-info"
                   >
                     <view class="increment-info-title">增值服务<view class="trangle"></view></view>
-                    <view v-if="list.plateFormID !== '线下订单'" class="increment-list">
+                    <view v-if="list.plateFormId !== 'LocalOffline'" class="increment-list">
                       <view v-for="(item3, index3) in item.segmentInfo.serviceInfos" :key="index3">
                         <view
                           v-if="item3.serviceType === 12"
@@ -707,17 +707,16 @@ import vanPopup from '@/components/popup/index'
 import yayunAlert from '@/components/yayunAlert/yayunAlert'
 
 import {
-  deleteOrder,
   zztOrderNumberBat,
   getUserElectrialInfoMini,
   ZZTOrderNumber,
-  getMailNo,
   getStaffInfoByCode,
   sumbitProxyOrder,
   cancelProxyOrder,
   getCustomerUserInfo,
   checkPrintOrderMini
 } from '@/utils/service'
+import { storeOrderDeleteApi, getBillCodeAheadApi } from '@/api/shortVersion'
 import { getShareElectronicAccountAmountApi } from '@/api/sheetListManage/index'
 import { BleUtil } from '@/service/blePrinter'
 import { checkStarTemplateAndUnNormalElectornic } from '@/utils/template_util'
@@ -942,19 +941,6 @@ export default {
       // 	return item.isSelected;
       // });
       const appreciationList = []
-      let tbSheetInfo = {
-        expressCode: '',
-        sendProv: '',
-        sendCity: '',
-        sendCountry: '',
-        sendAddress: '',
-        siteCode: '',
-        shopId: '',
-        sheetType: '',
-        taobaoAppreciationCode: '',
-        taobaoAppreciationName: '',
-        taoBaoAppreciationParmInfos: []
-      }
       if (eface && eface.type === 'cainiao') {
         tbSheetInfo = {
           expressCode: eface.expressCode,
@@ -1008,10 +994,21 @@ export default {
 
       const param = {
         orderIds: JSON.stringify(orderIds),
-        // payType: eface.payType ? eface.payType.toString() : '3',
-        expressNo: eface?.expressCode || eface?.expressNo || 'ZTO',
-        appreciationParmInfos: JSON.stringify(appreciationList),
-        tbSheetInfo: JSON.stringify(tbSheetInfo),
+        appreciationParmInfos: appreciationList,
+        electronicAccount: {
+          expressNo: eface?.expressCode || eface?.expressNo || 'ZTO',
+          shareId: eface && eface.shareFlag ? (eface && eface.type === 'pu' ? eface.electronicId : eface.id) : null,
+          siteCode: eface.siteCode,
+          siteName: eface?.siteName || '',
+          shopId: eface.shopId,
+          sheetType: eface.segmentInfo.sheetType,
+          provinceName: eface.shipInfos[0].sendProv,
+          cityName: eface.shipInfos[0].sendCity,
+          countryName: eface.shipInfos[0].sendCountry,
+          address: eface.shipInfos[0].sendAddress,
+          shareFrom: eface?.shareFrom,
+          shareId: item.id || null
+        },
         staffCode: eface && eface.type === 'xie' ? eface.staffCode || eface.shareSheetAccount : '',
         offLineSheetId:
           eface && eface.type === 'pu' ? eface.companyId : eface && eface.type === 'cainiao' ? eface.id : '',
@@ -1023,11 +1020,9 @@ export default {
             : eface && eface.type === 'xie'
             ? 4
             : '',
-        shareId: eface && eface.shareFlag ? (eface && eface.type === 'pu' ? eface.electronicId : eface.id) : null,
-        version: '4',
+
+        version: '5',
         shareSheetType: eface?.shareFrom || '',
-        takeSiteName: eface?.siteName || '',
-        takeSiteCode: eface?.siteCode || '',
         payType:
           eface?.expressNo === 'SF' || eface?.expressNo === 'EMS' || eface?.expressNo === 'ZJS'
             ? eface?.selectType
@@ -1035,7 +1030,7 @@ export default {
               : 1
             : 3
       }
-      const res = await getMailNo(param)
+      const res = await getBillCodeAheadApi(param)
       uni.hideLoading()
       this.efaceShow = false
       if (res.status) {
@@ -1481,15 +1476,15 @@ export default {
     // 取消订单
     onDelete() {
       const that = this
-      const ids = [this.list.id]
+      const ids = [this.list.kdgjOrderId]
       uni.showModal({
         title: '提示',
         content: '是否确认删除该订单?',
         async success(res) {
           if (res.confirm) {
             try {
-              const res = await deleteOrder({
-                orderIds: JSON.stringify(ids)
+              const res = await storeOrderDeleteApi({
+                kdgjOrderIdList: ids
               })
 
               if (res.status) {
@@ -1552,7 +1547,7 @@ export default {
             cancelProxyOrder({
               // orderNo: that.list.id
               cancelOrderRequest: JSON.stringify({
-                id: that.list.id,
+                id: that.list.kdgjOrderId,
                 reason: '买家取消订单了'
               })
             }).then(res => {
@@ -1657,7 +1652,7 @@ export default {
             orders: JSON.stringify({
               orderNumbersVO: arr
             }),
-            version: '3'
+            version: '4'
           })
           uni.hideLoading()
           if (res.status) {
@@ -1785,127 +1780,135 @@ export default {
     },
 
     // 提交给快递员
-    async onSubmitToExpressor(e) {
-      if (e.list) {
-        this.setData({
-          list: e.list
-        })
-      }
-
-      var that = this
-      this.courierList = []
-      try {
-        const res = await getUserElectrialInfoMini({
-          callChannel: 'miniApp'
-        })
-
-        if (res.status) {
-          if (res.result.customerProtocolInfos.length === 0) {
-            uni.showModal({
-              title: '提示',
-              content: '你还没有与快递员建立协议关系，无法进行【提交给快递员】设置。如何与快递员建立协议关系？',
-              confirmText: '操作指南',
-              confirmColor: '#0659EE',
-
-              success(res) {
-                if (res.confirm) {
-                  that.onClose()
-                  uni.navigateTo({
-                    url: '/pages/index/page/banner/banner'
-                  })
-                } else if (res.cancel) {
-                  that.onClose()
-                }
-              }
-            })
-            return false
-          }
-          if (res.result.customerProtocolInfos.length === 1 && res.result.customerProtocolInfos[0].shareFlag) {
-            uni.showModal({
-              title: '提示',
-              content: '你还没有与快递员建立协议关系，无法进行【提交给快递员】设置。如何与快递员建立协议关系？',
-              confirmText: '操作指南',
-              confirmColor: '#0659EE',
-
-              success(res) {
-                if (res.confirm) {
-                  that.onClose()
-                  uni.navigateTo({
-                    url: '/pages/index/page/banner/banner'
-                  })
-                } else if (res.cancel) {
-                  that.onClose()
-                }
-              }
-            })
-            return false
-          }
-          if (res.result.customerProtocolInfos.length >= 1) {
-            if (res.result.customerProtocolInfos[0].status === 0) {
-              uni.showModal({
-                title: '提示',
-                content: '你发起与快递员协议申请正处于审核状态，无法进行【提交给快递员】设置。是否去提醒快递员审核？',
-                confirmText: '去提醒',
-                confirmColor: '#0659EE',
-
-                success(res) {
-                  if (res.confirm) {
-                    that.onClose()
-                    uni.navigateTo({
-                      url: '/pagesPackage/staffList/staffList'
-                    })
-                  } else if (res.cancel) {
-                    that.onClose()
-                  }
-                }
-              })
-              return false
-            }
-            if (res.result.customerProtocolInfos[0].status === 2 || res.result.customerProtocolInfos[0].status === 3) {
-              uni.showModal({
-                title: '提示',
-                content:
-                  '你发起与快递员协议申请审核未通过/已终止合作，无法进行【提交给快递员】设置。是否去去查看申请详情？',
-                confirmText: '去查看',
-                confirmColor: '#0659EE',
-
-                success(res) {
-                  if (res.confirm) {
-                    that.onClose()
-                    uni.navigateTo({
-                      url: '/pagesPackage/staffList/staffList'
-                    })
-                  } else if (res.cancel) {
-                    that.onClose()
-                  }
-                }
-              })
-              return false
-            }
-
-            // const courierlist = [];
-            // res.result.map((item, index) => {
-            // 	if (item.status === 1) {
-            // 		courierlist.push(item);
-            // 	}
-            // });
-            this.setData({
-              courierList: res.result.customerProtocolInfos.filter(i => {
-                return !(i && i.shareFlag)
-              })
-            })
-            this.setData({
-              cancel_show: false,
-              animation_cancel: false,
-              courierVisible: true
-            })
-
-            return true
-          }
-        }
-      } catch (e) {
-        console.warn('获取快递员列表', e)
-      }
+    onSubmitToExpressor(e) {
+      this.onClose()
+      this.$emit('print', {
+        data: [this.list],
+        isRepeat: false,
+        isGetMail: false,
+        isBatchPrint: false,
+        isCourier: true
+      })
+      // if (e.list) {
+      //   this.setData({
+      //     list: e.list
+      //   })
+      // }
+      //
+      // var that = this
+      // this.courierList = []
+      // try {
+      //   const res = await getUserElectrialInfoMini({
+      //     callChannel: 'miniApp'
+      //   })
+      //
+      //   if (res.status) {
+      //     if (res.result.customerProtocolInfos.length === 0) {
+      //       uni.showModal({
+      //         title: '提示',
+      //         content: '你还没有与快递员建立协议关系，无法进行【提交给快递员】设置。如何与快递员建立协议关系？',
+      //         confirmText: '操作指南',
+      //         confirmColor: '#0659EE',
+      //
+      //         success(res) {
+      //           if (res.confirm) {
+      //             that.onClose()
+      //             uni.navigateTo({
+      //               url: '/pages/index/page/banner/banner'
+      //             })
+      //           } else if (res.cancel) {
+      //             that.onClose()
+      //           }
+      //         }
+      //       })
+      //       return false
+      //     }
+      //     if (res.result.customerProtocolInfos.length === 1 && res.result.customerProtocolInfos[0].shareFlag) {
+      //       uni.showModal({
+      //         title: '提示',
+      //         content: '你还没有与快递员建立协议关系，无法进行【提交给快递员】设置。如何与快递员建立协议关系？',
+      //         confirmText: '操作指南',
+      //         confirmColor: '#0659EE',
+      //
+      //         success(res) {
+      //           if (res.confirm) {
+      //             that.onClose()
+      //             uni.navigateTo({
+      //               url: '/pages/index/page/banner/banner'
+      //             })
+      //           } else if (res.cancel) {
+      //             that.onClose()
+      //           }
+      //         }
+      //       })
+      //       return false
+      //     }
+      //     if (res.result.customerProtocolInfos.length >= 1) {
+      //       if (res.result.customerProtocolInfos[0].status === 0) {
+      //         uni.showModal({
+      //           title: '提示',
+      //           content: '你发起与快递员协议申请正处于审核状态，无法进行【提交给快递员】设置。是否去提醒快递员审核？',
+      //           confirmText: '去提醒',
+      //           confirmColor: '#0659EE',
+      //
+      //           success(res) {
+      //             if (res.confirm) {
+      //               that.onClose()
+      //               uni.navigateTo({
+      //                 url: '/pagesPackage/staffList/staffList'
+      //               })
+      //             } else if (res.cancel) {
+      //               that.onClose()
+      //             }
+      //           }
+      //         })
+      //         return false
+      //       }
+      //       if (res.result.customerProtocolInfos[0].status === 2 || res.result.customerProtocolInfos[0].status === 3) {
+      //         uni.showModal({
+      //           title: '提示',
+      //           content:
+      //             '你发起与快递员协议申请审核未通过/已终止合作，无法进行【提交给快递员】设置。是否去去查看申请详情？',
+      //           confirmText: '去查看',
+      //           confirmColor: '#0659EE',
+      //
+      //           success(res) {
+      //             if (res.confirm) {
+      //               that.onClose()
+      //               uni.navigateTo({
+      //                 url: '/pagesPackage/staffList/staffList'
+      //               })
+      //             } else if (res.cancel) {
+      //               that.onClose()
+      //             }
+      //           }
+      //         })
+      //         return false
+      //       }
+      //
+      //       // const courierlist = [];
+      //       // res.result.map((item, index) => {
+      //       // 	if (item.status === 1) {
+      //       // 		courierlist.push(item);
+      //       // 	}
+      //       // });
+      //       this.setData({
+      //         courierList: res.result.customerProtocolInfos.filter(i => {
+      //           return !(i && i.shareFlag)
+      //         })
+      //       })
+      //       this.setData({
+      //         cancel_show: false,
+      //         animation_cancel: false,
+      //         courierVisible: true
+      //       })
+      //
+      //       return true
+      //     }
+      //   }
+      // } catch (e) {
+      //   console.warn('获取快递员列表', e)
+      // }
     },
 
     onGetBillCode() {
@@ -1925,11 +1928,6 @@ export default {
         this.list = { ...e.data[0] }
         console.log(this.list)
         this.$forceUpdate()
-        console.log(this.list.plateFormID)
-        console.log(this.list.plateFormId)
-        // this.setData({
-        // 	list: e.data[0]
-        // });
       }
       const ids = [this.list.id]
       let resCheck = {}
@@ -2099,15 +2097,23 @@ export default {
     },
     // 原单重打
     onRepeat(e) {
-      if (e && e.repeat) {
-        this.repeat_print = e.repeat
-      }
-      if (e && e.list) {
-        this.list = e.list[0]
-      }
-      this.animation_cancel = false
-      this.cancel_show = true
-      this.nowPrintShow = true
+      console.log('onRepeat==========', this.list)
+      this.onClose()
+      this.$emit('print', {
+        data: [this.list],
+        isRepeat: true,
+        isGetMail: false,
+        isBatchPrint: false
+      })
+      // if (e && e.repeat) {
+      //   this.repeat_print = e.repeat
+      // }
+      // if (e && e.list) {
+      //   this.list = e.list[0]
+      // }
+      // this.animation_cancel = false
+      // this.cancel_show = true
+      // this.nowPrintShow = true
       // this.$emit('repeat', {
       //     detail: {
       //         currentId: this.current_id
@@ -2117,7 +2123,7 @@ export default {
       //     animation_cancel: false,
       //     cancel_show: true
       // });
-      this.queryUserPrintPrivacySetting()
+      // this.queryUserPrintPrivacySetting()
     },
 
     // 电子面单列表选择
@@ -2150,19 +2156,29 @@ export default {
     async getBillCode(item) {
       try {
         const list = this.list
-        const request = JSON.stringify({
-          orderCode: list.tid,
-          electronicAccount: item.electronicAccount || item.shareSheetAccount,
-          electronicType: `${item.electronicType}` || `${item.sheetType}`,
-          expressCode: item.expressCode,
-          exressName: item.electronicName,
-          shareId: item.id || null,
-          version:
-            app.globalData.store.getters.grayMap && app.globalData.store.getters.grayMap.miniElectronic ? '3' : '2'
-        })
-        const res = await getMailNo({
-          request
-        })
+        const request = {
+          orderIds: [list.tid],
+          electronicAccount: {
+            provinceName: item.provinceName,
+            cityName: item.cityName,
+            countryName: item.countryName,
+            address: item.address,
+            shopId: item.shopId,
+            vendorCode: item.vendorCode,
+            vendorName: item.vendorName,
+            siteCode: item.siteCode,
+            siteName: item.siteName,
+            shareFrom: item.shareFrom,
+            sheetType: item.sheetType,
+            electronicAccountId: item.electronicAccount || item.shareSheetAccount,
+            electronicAccountType: `${item.electronicType}` || `${item.sheetType}`,
+            expressNo: item.expressCode,
+            exressName: item.electronicName,
+            shareId: item.id || null
+          },
+          version: '5 '
+        }
+        const res = await getBillCodeAheadApi(request)
 
         if (res.status) {
           if (res.result.errorList.length > 0) {

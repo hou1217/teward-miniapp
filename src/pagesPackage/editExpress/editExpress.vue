@@ -257,8 +257,9 @@ import iIcon from '@/components/icon/index'
 import iPopup from '@/components/popup/index'
 import region from '@/components/region/region'
 import { isBlank, isMobileOrTelAndVirtualTel, validateAddress, changeTel } from '@/utils/util'
-import { selectOrderInfoV2, editMiniOrder } from '@/utils/service'
+import { selectOrderInfoV2 } from '@/utils/service'
 import { batchAnalysisAddressEnhancedApi } from '@/api/address'
+import { storeOrderUpdateApi } from '@/api/shortVersion'
 
 const app = getApp()
 export default {
@@ -977,28 +978,34 @@ export default {
         })
         return false
       }
-
-      editMiniOrder({
-        id: address.id,
-        sendMan: address.sendMan,
-        sendPhone: address.sendMobile || address.sendPhone,
-        sendProvince: address.sendProvince,
-        sendCity: address.sendCity,
-        sendCounty: address.sendCounty,
-        sendAddress: address.sendAddress,
-        recMan: address.recMan,
-        recPhone: address.recMobile || address.recPhone,
-        recProvince: address.recProvince,
-        recCity: address.recCity,
-        recCounty: address.recCounty,
-        recAddress: address.recAddress,
-        goodsType: address.title,
+      const receiveObj = {
+        receiver: {
+          name: address.recMan,
+          phone: address.recMobile || address.recPhone,
+          province: address.recProvince,
+          city: address.recCity,
+          district: address.recCounty,
+          address: address.recAddress,
+          goodsList: address.goodsList
+        },
         remark: address.sellerMessage,
         weight: address.weight,
-        collectionMoney: address.collectionMoney ? parseFloat(address.collectionMoney) : 0,
-        freightMoney: address.freightMoney ? parseFloat(address.freightMoney) : 0,
-        topayMoney: address.topayMoney ? parseFloat(address.topayMoney) : 0
-      }).then(res => {
+        goodsList: address.goodsList
+      }
+      const senderObj = {
+        name: address.sendMan,
+        phone: address.sendMobile || address.sendPhone,
+        province: address.sendProvince,
+        city: address.sendCity,
+        district: address.sendCounty,
+        address: address.sendAddress
+      }
+      const params = {
+        receive: receiveObj,
+        sender: senderObj,
+        kdgjOrderId: address.kdgjOrderId
+      }
+      storeOrderUpdateApi(params).then(res => {
         if (res.status) {
           uni.navigateBack({
             delta: 1

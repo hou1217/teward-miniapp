@@ -908,6 +908,15 @@
       "root": "my",
       "pages": [
         {
+          "path": "orderIncrement/orderIncrement",
+          "style": {
+            "enablePullDownRefresh": false,
+            "navigationBarTitleText": "增值服务",
+            "navigationBarTextStyle": "black",
+            "navigationBarBackgroundColor": "#FFF"
+          }
+        },
+        {
           "path": "feedback/feedback",
           "style": {
             "enablePullDownRefresh": false,

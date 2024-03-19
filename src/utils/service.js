@@ -9,7 +9,7 @@ const CONTENT_TYPE = 'application/x-www-form-urlencoded; charset=UTF-8'
 export const ENV = 'test'
 export const version = 'V3.351.0'
 
-const TAG = uni.getStorageSync('TAGValue') || 'kdgjv33180fat'
+const TAG = uni.getStorageSync('TAGValue') || 'kdgjv33510dev'
 
 export const pageUrl = {
   dev: 'https://base-exsteward-dme.test.ztosys.com',
@@ -1934,7 +1934,7 @@ export const savaOrUpdateMiniTemplateFields = params => {
 }
 // 小程序取号接口
 export const getBillCodeAhead = params => {
-  return invokeAuthenticate(`${baseUrl}/getBillCodeAhead`, { data: params }, '1')
+  return invokeAuthenticate(`${baseUrl}/getBillCodeAhead`, { data: params }, '5')
 }
 // 小程序电子面单
 export const queryElectronicMini = params => {
@@ -1950,7 +1950,7 @@ export const selectOrderInfoV2 = params => {
 }
 // 小程序打印效验
 export const checkPrintOrderMini = params => {
-  return invokeAuthenticate(`${baseUrl}/checkPrintOrderMini`, { data: params }, '1')
+  return invokeAuthenticate(`${baseUrl}/checkPrintOrderMini`, { data: params }, '2')
 }
 
 // 活动查询

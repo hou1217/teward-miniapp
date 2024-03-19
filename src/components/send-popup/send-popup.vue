@@ -13,11 +13,15 @@
       v-if="isShow"
       class="popup-container"
       :class="[animateFlag ? 'slide-up' : 'slide-down']"
-      :style="[zIndex ? { zIndex: zIndex } : null, { background: bgColor }]"
+      :style="[
+        zIndex ? { zIndex: zIndex } : null,
+        { background: bgColor },
+        isSafeArea ? { paddingBottom: 'env(safe-area-inset-bottom)' } : null
+      ]"
       catchtouchmove="true"
       @touchmove.stop.prevent
     >
-      <view class="popup-title" :class="{ 'popup-title-mh': isMh }">
+      <view class="popup-title" :class="{ 'popup-title-mh': isMh, 'popup-title-bl': hasTitleLine }">
         <view v-if="title" class="title">{{ title }}</view>
         <slot v-else name="title"></slot>
         <view v-if="showClose" class="btn-close-wrap" @tap="handleClickClose">
@@ -60,6 +64,14 @@ export default {
     isMh: {
       type: Boolean,
       default: false
+    },
+    hasTitleLine: {
+      type: Boolean,
+      default: false
+    },
+    isSafeArea: {
+      type: Boolean,
+      default: true
     }
   },
   data() {
@@ -82,15 +94,18 @@ export default {
       if (this.timer) {
         clearTimeout(this.timer)
       }
+      console.log('send-pop close======')
       this.timer = setTimeout(() => {
         this.isShow = false
         this.$emit('close')
       }, 200)
     },
     handleClickMask() {
+      console.log('handleClickMask============')
       this.close()
     },
     handleClickClose() {
+      console.log('handleClickClose============')
       this.close()
     }
   }
@@ -167,7 +182,6 @@ export default {
   left: 0;
   right: 0;
   bottom: 0;
-  padding-bottom: env(safe-area-inset-bottom);
   border-top-left-radius: $--popup-border-radius;
   border-top-right-radius: $--popup-border-radius;
   transform: translateY(100%);
@@ -189,6 +203,9 @@ export default {
     position: relative;
     &.popup-title-mh {
       height: 92rpx;
+    }
+    &.popup-title-bl {
+      border-bottom: 2rpx solid #e4e7ed;
     }
     .title {
       display: flex;
