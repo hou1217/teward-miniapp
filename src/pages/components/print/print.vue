@@ -1573,12 +1573,12 @@ export default {
         eOrderType: eface?.type === 'pu' ? 1 : eface?.type === 'cainiao' ? 2 : eface?.type === 'xie' ? 4 : '',
         shareId: eface?.shareFlag ? (eface?.type === 'pu' ? eface.electronicId : eface.id) : null,
         version: '4',
-        shareSheetType: eface.shareFrom || '',
-        takeSiteName: eface.siteName || '',
-        takeSiteCode: eface.siteCode || '',
+        shareSheetType: eface && eface.shareFrom ? eface.shareFrom : '',
+        takeSiteName: eface && eface.siteName ? eface.siteName : '',
+        takeSiteCode: eface && eface.siteCode ? eface.siteCode : '',
         payType:
-          eface.expressNo === 'SF' || eface.expressNo === 'EMS' || eface.expressNo === 'ZJS'
-            ? eface.selectType
+          eface?.expressNo === 'SF' || eface?.expressNo === 'EMS' || eface?.expressNo === 'ZJS'
+            ? eface?.selectType
               ? 3
               : 1
             : 3
@@ -1603,7 +1603,7 @@ export default {
                     Promise.all([
                       getStaffInfoByCode({
                         request: JSON.stringify({
-                          staffCode: eface.expressCode
+                          staffCode: eface?.expressCode
                         })
                       }),
                       getCustomerUserInfo()
@@ -1611,7 +1611,7 @@ export default {
                   )
                   app.globalData.query = {}
                   uni.navigateTo({
-                    url: `/pagesPackage/applyAgreement/applyAgreement?staffCode=${eface.expressCode}&from=realName`
+                    url: `/pagesPackage/applyAgreement/applyAgreement?staffCode=${eface?.expressCode}&from=realName`
                   })
                 } else if (res.cancel) {
                 }

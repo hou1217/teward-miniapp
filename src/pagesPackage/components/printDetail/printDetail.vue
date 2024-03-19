@@ -1,7 +1,9 @@
 <template>
   <view v-if="JSON.stringify(orderInfo) !== '{}'" class="container">
     <view
-      v-if="!(print && (lists[0].plateFormId === 'TaoBao' || lists[0].plateFormId === 'Vdian'))"
+      v-if="
+        !(print && lists && lists.length > 0 && (lists[0].plateFormId === 'TaoBao' || lists[0].plateFormId === 'Vdian'))
+      "
       class="content_box"
     >
       <image class="img" src="/static/pages/images/ji.png"></image>
@@ -162,7 +164,9 @@
       <view v-if="print" :class="from !== 'myBuys' ? 'bottom' : ''">
         <view
           v-if="
-            lists[0].plateFormId !== 'TaoBao' &&
+            lists &&
+              lists.length > 0 &&
+              lists[0].plateFormId !== 'TaoBao' &&
               lists[0].platStatus !== '0' &&
               from !== 'myBuys' &&
               orderInfo.agentStatus !== 1 &&
@@ -176,7 +180,9 @@
         <view class="bottomRight">
           <view
             v-if="
-              lists[0].plateFormId !== 'TaoBao' &&
+              lists &&
+                lists.length > 0 &&
+                lists[0].plateFormId !== 'TaoBao' &&
                 orderInfo.platformId === '线下订单' &&
                 lists[0].agentStatus !== 1 &&
                 lists[0].agentStatus !== 3 &&
@@ -193,6 +199,8 @@
           </view>
           <view
             v-if="
+              lists &&
+                lists.length > 0 &&
               !(lists[0].platStatus === '0' || lists[0].platStatus === '1') &&
                 from !== 'myBuys' &&
                 lists[0].agentStatus !== 1 &&
@@ -208,6 +216,8 @@
           <!-- <view wx:if="{{lists[0].plateFormID === 'miniapp' && lists[0].platStatus === '0'}}" class='default'>打印</view> -->
           <view
             v-if="
+            lists &&
+                lists.length > 0 &&
               lists[0].platStatus !== '0' &&
                 from !== 'myBuys' &&
                 orderInfo.agentStatus !== 1 &&
@@ -235,7 +245,7 @@
 
       <!-- 已打印订单详情 -->
       <view v-if="!print" class="bottom">
-        <view v-if="lists[0].plateFormId !== 'TaoBao'" class="white" @tap.stop.prevent="onResend">再寄一单</view>
+        <view v-if="lists && lists.length > 0 && lists[0].plateFormId !== 'TaoBao'" class="white" @tap.stop.prevent="onResend">再寄一单</view>
         <view class="white" @tap.stop.prevent="handleReprintOrder">原单重打</view>
         <view class="primary" @tap.stop.prevent="onExpress">查看物流</view>
       </view>
@@ -434,7 +444,7 @@ export default {
     },
     async handlePrintOrder() {
       console.log(this.lists[0].plateFormId)
-      if (this.lists[0].plateFormId === 'TaoBao') {
+      if (lists && lists.length > 0 && this.lists[0].plateFormId === 'TaoBao') {
         const addressRes = await pageAddress({
           type: 1,
           keyword: '',

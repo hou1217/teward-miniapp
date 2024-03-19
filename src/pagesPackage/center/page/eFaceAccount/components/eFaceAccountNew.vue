@@ -359,7 +359,11 @@
                       </view>
                       <view class="account-header-right">
                         <image
-                          v-if="item.electronicList[0].shareFrom === 3"
+                          v-if="
+                            item.electronicList &&
+                              item.electronicList.length > 0 &&
+                              item.electronicList[0].shareFrom === 3
+                          "
                           class="auth-type-icon"
                           src="https://fscdn.zto.com/fs41/M09/D3/1E/CgRReWPBRFGAZUOKAAANs4uIAcU809.png"
                         >

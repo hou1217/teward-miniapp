@@ -938,6 +938,7 @@ export default {
       uni.showLoading()
       const orderIds = [this.list.id]
       const eface = this.efaceList[this.selectEface]
+      if (eface === undefined || eface === null || eface === '') return
       // const appreciationList = this.efaceList[this.selectEface].segmentInfo.serviceInfos.filter(item => {
       // 	return item.isSelected;
       // });
@@ -1025,7 +1026,7 @@ export default {
             : '',
         shareId: eface && eface.shareFlag ? (eface && eface.type === 'pu' ? eface.electronicId : eface.id) : null,
         version: '4',
-        shareSheetType: eface?.shareFrom || '',
+        shareSheetType: eface && eface.shareFrom ? eface.shareFrom : '',
         takeSiteName: eface?.siteName || '',
         takeSiteCode: eface?.siteCode || '',
         payType:
@@ -1921,8 +1922,9 @@ export default {
       this.baojiaMoney = ''
       this.daofuMoney = ''
       this.efaceList = []
-      if (e.data) {
-        this.list = { ...e.data[0] }
+      if (e.data && Array.isArray(e.data) && e.data.length > 0) {
+        const obj = e.data[0]
+        this.list = obj || {}
         console.log(this.list)
         this.$forceUpdate()
         console.log(this.list.plateFormID)
@@ -1931,7 +1933,10 @@ export default {
         // 	list: e.data[0]
         // });
       }
-      const ids = [this.list.id]
+      let ids = []
+      if (this.list.id) {
+        ids = [this.list.id]
+      }
       let resCheck = {}
       if (this.list.plateFormId !== 'TaoBao') {
         resCheck = await checkPrintOrderMini({
