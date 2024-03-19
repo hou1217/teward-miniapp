@@ -201,7 +201,7 @@
             v-if="
               lists &&
                 lists.length > 0 &&
-              !(lists[0].platStatus === '0' || lists[0].platStatus === '1') &&
+                !(lists[0].platStatus === '0' || lists[0].platStatus === '1') &&
                 from !== 'myBuys' &&
                 lists[0].agentStatus !== 1 &&
                 lists[0].agentStatus !== 3 &&
@@ -216,9 +216,9 @@
           <!-- <view wx:if="{{lists[0].plateFormID === 'miniapp' && lists[0].platStatus === '0'}}" class='default'>打印</view> -->
           <view
             v-if="
-            lists &&
+              lists &&
                 lists.length > 0 &&
-              lists[0].platStatus !== '0' &&
+                lists[0].platStatus !== '0' &&
                 from !== 'myBuys' &&
                 orderInfo.agentStatus !== 1 &&
                 orderInfo.agentStatus !== 3 &&
@@ -245,7 +245,12 @@
 
       <!-- 已打印订单详情 -->
       <view v-if="!print" class="bottom">
-        <view v-if="lists && lists.length > 0 && lists[0].plateFormId !== 'TaoBao'" class="white" @tap.stop.prevent="onResend">再寄一单</view>
+        <view
+          v-if="lists && lists.length > 0 && lists[0].plateFormId !== 'TaoBao'"
+          class="white"
+          @tap.stop.prevent="onResend"
+          >再寄一单</view
+        >
         <view class="white" @tap.stop.prevent="handleReprintOrder">原单重打</view>
         <view class="primary" @tap.stop.prevent="onExpress">查看物流</view>
       </view>
