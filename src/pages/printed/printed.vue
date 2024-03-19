@@ -44,6 +44,7 @@
       :isGetMail="isGetMail"
       :isSafeArea="false"
       @close="closePrintPop"
+      @refresh="refreshEvent"
     ></print-pop>
     <!-- 数据为空时 -->
     <empty v-if="!isLogin" :is-empty="isEmpty"></empty>

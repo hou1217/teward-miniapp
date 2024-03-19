@@ -20,7 +20,7 @@
         <!-- 待打印 -->
         <view v-if="print" class="order_time">{{ item.platformOrderDate }}</view>
         <!-- 已打印 -->
-        <view v-else class="order_time">打印：{{ item.printDate }} ({{ item.printCount }} 次)</view>
+        <view v-else class="order_time">打印：{{ item.printDate }} ({{ item.printCounts }} 次)</view>
 
         <view class="send_name" v-if="item.senderNickName && item.plateFormID !== '淘宝订单'">
           <text>来自：</text>
@@ -43,14 +43,22 @@
         </view>
         <view class="express_billcode-right" v-if="print">已取号</view>
         <view class="express_billcode-right" v-if="!print && item.blProb === 1">问题件</view>
-        <view class="express_billcode-right" v-if="!print && item.billStatus === 1 && item.orderStatus === 2"
+        <view
+          class="express_billcode-right"
+          v-if="!print && item.billInfo && item.billInfo.billStatus === 1 && item.orderStatus === 2"
           >待发货</view
         >
-        <view class="express_billcode-right" v-if="!print && item.billStatus === 1 && item.orderStatus === 3"
+        <view
+          class="express_billcode-right"
+          v-if="!print && item.billInfo && item.billInfo.billStatus === 1 && item.orderStatus === 3"
           >待揽收</view
         >
-        <view class="express_billcode-right" v-if="!print && item.billStatus === 2">运输中</view>
-        <view class="express_billcode-right" v-if="!print && item.billStatus === 3">已签收</view>
+        <view class="express_billcode-right" v-if="!print && item.billInfo && item.billInfo.billStatus === 2"
+          >运输中</view
+        >
+        <view class="express_billcode-right" v-if="!print && item.billInfo && item.billInfo.billStatus === 3"
+          >已签收</view
+        >
       </view>
       <view class="content-box" :data-ind="index" @tap.stop.prevent="onDetail">
         <image class="rec_img" src="/static/pages/images/shou.png"></image>

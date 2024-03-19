@@ -567,8 +567,6 @@ export default {
           this.orderIncrementInfos = this.printData[0]?.orderIncrementInfos || this.selectIncrement
           this.setDefault()
         }
-        // this.selectAddress = this.state.selectAddress || null
-        // this.selectIncrements = this.state.selectIncrement || null
         if (!this.isGetMail && !this.isCourier) {
           this.queryUserPrintPrivacySetting()
         }
@@ -785,7 +783,8 @@ export default {
       const appreciationList = []
       const platformId = this.printData[0].platformId
       let param = {}
-      if (this.repeat) {
+      console.log('this.isRepeat====', this.isRepeat)
+      if (this.isRepeat) {
         param = {
           orderIds,
           sheetMode: app.globalData.store.getters.printTemplate
@@ -805,8 +804,28 @@ export default {
             app.globalData.store.getters.userLastPrinter.name ||
             app.globalData.store.getters.userLastPrinter.deviceLabel ||
             null,
-          printChannelType: 1
+          printChannelType: 1,
+          miniProgramPrintCO: {
+            deviceId:
+              app.globalData.store.getters.userLastPrinter.flag === 0
+                ? null
+                : app.globalData.store.getters.userLastPrinter.deviceId,
+            pFlag: app.globalData.store.getters.userLastPrinter.flag,
+            qrcodeId:
+              app.globalData.store.getters.userLastPrinter.flag === 2
+                ? app.globalData.store.getters.userLastPrinter.qrcodeId
+                : '',
+            printerName:
+              app.globalData.store.getters.userLastPrinter.name ||
+              app.globalData.store.getters.userLastPrinter.deviceLabel ||
+              null,
+            printChannelType: 1,
+            sheetMode: app.globalData.store.getters.printTemplate
+              ? app.globalData.store.getters.printTemplate.sheetMode
+              : 'PRINT_SHEET'
+          }
         }
+        console.log('this.isRepeat param====', param)
       } else if (this.printData.length === 1 && this.printData[0].billInfo) {
         param = {
           orderIds,
@@ -827,7 +846,26 @@ export default {
             app.globalData.store.getters.userLastPrinter.name ||
             app.globalData.store.getters.userLastPrinter.deviceLabel ||
             null,
-          printChannelType: 1
+          printChannelType: 1,
+          miniProgramPrintCO: {
+            deviceId:
+              app.globalData.store.getters.userLastPrinter.flag === 0
+                ? null
+                : app.globalData.store.getters.userLastPrinter.deviceId,
+            pFlag: app.globalData.store.getters.userLastPrinter.flag,
+            qrcodeId:
+              app.globalData.store.getters.userLastPrinter.flag === 2
+                ? app.globalData.store.getters.userLastPrinter.qrcodeId
+                : '',
+            printerName:
+              app.globalData.store.getters.userLastPrinter.name ||
+              app.globalData.store.getters.userLastPrinter.deviceLabel ||
+              null,
+            printChannelType: 1,
+            sheetMode: app.globalData.store.getters.printTemplate
+              ? app.globalData.store.getters.printTemplate.sheetMode
+              : 'PRINT_SHEET'
+          }
         }
       } else {
         let payType = 3
@@ -955,11 +993,11 @@ export default {
       const res =
         app.globalData.store.getters.userLastPrinter.flag === 0
           ? this.isRepeat
-            ? await bluetoothRePrintApi({ choosePrintCO: param })
+            ? await bluetoothRePrintApi(param)
             : await bluetoothPrintApi({ choosePrintCO: param })
           : !this.isRepeat
           ? await cloudPrintApi({ choosePrintCO: param })
-          : await cloudPrintRePrintApi({ choosePrintCO: param })
+          : await cloudPrintRePrintApi(param)
       console.log('打印返回:', res)
       try {
         this.nowPrintShow = false
@@ -1019,8 +1057,8 @@ export default {
 
           if (printResult !== undefined && printResult !== '' && printResult !== null) {
             const printList =
-              printResult.printEntityList && Array.isArray(printResult.printEntityList)
-                ? printResult.printEntityList
+              printResult.miniProgramPrintDTO && Array.isArray(printResult.miniProgramPrintDTO)
+                ? printResult.miniProgramPrintDTO
                 : []
 
             for (let i = 0; i < printList.length; i++) {
@@ -1081,8 +1119,8 @@ export default {
           const errorCount = errList && Array.isArray(errList) ? errList.length : []
           let errMsg = '' // 判断是否连接云打印
 
-          if (printResult.successOrdersNum > 0 && app.globalData.store.getters.userLastPrinter.flag === 0) {
-            msg = `打印成功${printResult.successOrdersNum}条，失败${printResult.failOrdersNum}条`
+          if (printResult.sendSuccessOrderList.length > 0 && app.globalData.store.getters.userLastPrinter.flag === 0) {
+            msg = `打印成功${printResult.sendSuccessOrderList.length}条，失败${errorCount}条`
           } else {
             if (errorCount > 0) {
               // 云打印设备离线 提醒
@@ -1119,11 +1157,11 @@ export default {
             if (errMsg) {
               errMsg = `\n原因:${errMsg}`
             }
-            msg = `打印成功${printResult.successOrdersNum}条，失败${printResult.failOrdersNum}条${errMsg}`
+            msg = `打印成功${printResult.sendSuccessOrderList.length}条，失败${errorCount}条${errMsg}`
           }
 
           if (errorCount > 0) {
-            if (printResult.successOrdersNum === 0) {
+            if (printResult.sendSuccessOrderList.successOrdersNum === 0) {
               const params = {
                 title: '提示',
                 content: msg,
@@ -1191,13 +1229,15 @@ export default {
             uni.navigateTo({
               url: `/my/orderRecord/index?orderIds=${JSON.stringify(orderIds)}`
             })
+            this.close()
+            this.$emit('refresh')
           } // 判断打印机长连接设置是否开启，如果未开启状态 打印完成断开蓝牙连接
 
           if (!app.globalData.store.getters.keepAlived) {
             setTimeout(() => {
               console.log('断开打印机。。。。。。')
               bleUtil.closeBL()
-            }, 6000 * printResult.successOrdersNum)
+            }, 6000 * printResult.sendSuccessOrderList.length)
           } // 事件监听蓝牙打印
 
           utils.event.on('changeRepeatTag', () => {
@@ -1234,7 +1274,7 @@ export default {
                   Promise.all([
                     getStaffInfoByCode({
                       request: JSON.stringify({
-                        staffCode: this.faceAccount.sheetAccount
+                        staffCode: this.selectSheet.electronicAccount
                       })
                     }),
                     getCustomerUserInfo()
@@ -1242,7 +1282,7 @@ export default {
                 )
                 app.globalData.query = {}
                 uni.navigateTo({
-                  url: `/pagesPackage/applyAgreement/applyAgreement?staffCode=${this.faceAccount.sheetAccount}&from=realName`
+                  url: `/pagesPackage/applyAgreement/applyAgreement?staffCode=${this.selectSheet.electronicAccount}&from=realName`
                 })
               }
             }
