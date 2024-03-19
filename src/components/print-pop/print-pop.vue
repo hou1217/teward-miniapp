@@ -805,25 +805,7 @@ export default {
             app.globalData.store.getters.userLastPrinter.deviceLabel ||
             null,
           printChannelType: 1,
-          miniProgramPrintCO: {
-            deviceId:
-              app.globalData.store.getters.userLastPrinter.flag === 0
-                ? null
-                : app.globalData.store.getters.userLastPrinter.deviceId,
-            pFlag: app.globalData.store.getters.userLastPrinter.flag,
-            qrcodeId:
-              app.globalData.store.getters.userLastPrinter.flag === 2
-                ? app.globalData.store.getters.userLastPrinter.qrcodeId
-                : '',
-            printerName:
-              app.globalData.store.getters.userLastPrinter.name ||
-              app.globalData.store.getters.userLastPrinter.deviceLabel ||
-              null,
-            printChannelType: 1,
-            sheetMode: app.globalData.store.getters.printTemplate
-              ? app.globalData.store.getters.printTemplate.sheetMode
-              : 'PRINT_SHEET'
-          }
+          printChannel: app.globalData.store.getters.userLastPrinter.flag === 0 ? 10 : 12
         }
         console.log('this.isRepeat param====', param)
       } else if (this.printData.length === 1 && this.printData[0].billInfo) {
@@ -883,8 +865,8 @@ export default {
               serviceCode: item.serviceCode,
               serviceName: item.serviceName,
               serviceType: item.serviceType,
-              apperciationParmValue: item.inputMoney,
-              apperciationParmType: null
+              appreciationParamValue: item.inputMoney,
+              appreciationParamType: null
             })
           } else if (item.serviceType === 999) {
             if (eface.expressNo === 'SF' || eface.expressNo === 'EMS' || eface.expressNo === 'ZJS') {
@@ -902,8 +884,8 @@ export default {
                 serviceCode: item.serviceCode,
                 serviceName: item.serviceName,
                 serviceType: item.serviceType,
-                apperciationParmValue: null,
-                apperciationParmType: null
+                appreciationParamValue: null,
+                appreciationParamType: null
               })
             }
           }
