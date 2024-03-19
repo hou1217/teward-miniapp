@@ -12,7 +12,7 @@
                 list.agentStatus !== 10 &&
                 list.agentStatus !== 1 &&
                 list.agentStatus !== 3 &&
-                list.plateFormId === 'LocalOffline'
+                (list.platformId === 'LocalOffline' || list.platformId === 'LocalStore')
             "
             class="cont"
             @tap.stop.prevent="handleEditExpress"
@@ -50,7 +50,7 @@
             >删除订单</view
           >
           <view
-            v-if="(list.agentStatus === 0 || list.agentStatus === 2) && !get_face"
+            v-if="(list.agentStatus === 0 || list.agentStatus === 2) && !get_face && list.platformId !== 'LocalStore'"
             class="cont"
             @tap="submitSupplier"
             >提交给供货商</view

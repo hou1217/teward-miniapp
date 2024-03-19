@@ -49,7 +49,7 @@
               <view class="column-text" :class="{ 'has-select': state.userLastPrinter }">
                 {{
                   state.userLastPrinter
-                    ? (state.userLastPrinter.flag === '0' ? '蓝' : '云') + ' ' + state.userLastPrinter.deviceLabel
+                    ? (state.userLastPrinter.flag === 0 ? '蓝' : '云') + ' ' + state.userLastPrinter.flag + state.userLastPrinter.deviceLabel
                     : '请选择打印机'
                 }}
               </view>
@@ -115,7 +115,11 @@ import {
   queryShopElectronicAccountSendAddressApi,
   queryEleNoForPrintApi,
   getBillCodeAheadApi,
-  queryServiceForPrintApi
+  queryServiceForPrintApi,
+  bluetoothPrintApi,
+  bluetoothRePrintApi,
+  cloudPrintApi,
+  cloudPrintRePrintApi
 } from "@/api/print/print";
 import { E_ORDER_TYPE, SERVICE_TYPE } from '@/constants/constants'
 import {
@@ -233,6 +237,7 @@ export default {
           str += `${item.serviceName  } `
         }
       })
+      console.log('getObjectInfo===', str)
       return str
     },
     state() {
@@ -491,23 +496,29 @@ export default {
       })
     },
     setDefault() {
+      console.log('setDefault==============', this.selectSheet)
+      console.log('setDefault==============', this.sheetAllIncrement)
+      console.log('setDefault orderIncrementInfos==============', this.orderIncrementInfos)
       if (!this.selectSheet || !this.sheetAllIncrement) return null
       const arr = []
         this.sheetAllIncrement.forEach(item => {
           this.orderIncrementInfos.forEach(i => {
-            if (i.incrementType === item.serviceType) {
+            if (i.serviceType === item.serviceType) {
               if ([SERVICE_TYPE.DAI_SHOU, SERVICE_TYPE.DAO_FU, SERVICE_TYPE.BAO_JIA].includes(item.serviceType) ) {
-                item.inputMoney = i.incrementValue
+                item.inputMoney = i.inputMoney
               }
               arr.push(item)
             }
           })
         })
-      this.selectIncrements = [...arr]
+      this.$nextTick(() => {
+        this.selectIncrements = [...arr]
+        console.log('setDefault selectIncrements==============', this.selectIncrements)
+      })
     },
     open(e) {
       this.$nextTick(async () => {
-        console.log(this.isRepeat)
+        console.log(this.state.userLastPrinter)
         if (!this.isRepeat) {
           await this.getSheet()
         }
@@ -606,6 +617,7 @@ export default {
         status: '0'
       }).then(res => {
         if (res.status) {
+          this.close()
           let errMessage = `订单提交成功${res.result.successCount}条，失败${res.result.failCount}条`
           const params = {
             title: '提示',
@@ -661,6 +673,7 @@ export default {
             })
           }
           uni.hideLoading()
+          this.$emit('refresh')
         } else {
           uni.hideLoading()
           if (res.message.indexOf('未实名') > -1) {
@@ -710,6 +723,7 @@ export default {
       })
     },
     async printAllOrder() {
+      console.log('this.printData====', this.printData)
       if (!app.globalData.store.getters.userLastPrinter || !app.globalData.store.getters.connectedPrinter) {
         uni.showModal({
           title: '提示',
@@ -719,7 +733,10 @@ export default {
         return false
       }
       const orderIds = this.printData.map(item => {
-        return item.id
+        return item.kdgjOrderId
+      })
+      const shopIds = this.printData.map(item => {
+        return item.shopId
       })
       const privacyList = this.privateList
         .filter(item => {
@@ -728,90 +745,71 @@ export default {
         .map(item => item.value)
       const eface = this.selectSheet
       const appreciationList = []
-      const platformId = this.printData[0].plateFormId
+      const platformId = this.printData[0].platformId
       let param = {}
       if (this.repeat) {
         param = {
-          orderIds: JSON.stringify(orderIds),
-          platformId,
+          orderIds,
+          shopIds,
+          orderPlatformId: platformId,
           sheetMode: app.globalData.store.getters.printTemplate
             ? app.globalData.store.getters.printTemplate.sheetMode
             : 'PRINT_SHEET',
-          privacyList: JSON.stringify(privacyList),
+          privacyList,
           deviceId:
-            app.globalData.store.getters.userLastPrinter.flag == 0
+            app.globalData.store.getters.userLastPrinter.flag === 0
               ? null
               : app.globalData.store.getters.userLastPrinter.deviceId,
           pFlag: app.globalData.store.getters.userLastPrinter.flag,
           qrcodeId:
-            app.globalData.store.getters.userLastPrinter.flag == 2
+            app.globalData.store.getters.userLastPrinter.flag === 2
               ? app.globalData.store.getters.userLastPrinter.qrcodeId
               : '',
           userNickName: app.globalData.store.getters.userName,
-          printerName:
+          printer:
             app.globalData.store.getters.userLastPrinter.name ||
             app.globalData.store.getters.userLastPrinter.deviceLabel ||
             null
         }
-      } else if (this.printData[0].billInfo) {
+      } else if (this.printData.length === 1 && this.printData[0].billInfo) {
         param = {
-          orderIds: JSON.stringify(orderIds),
-          platformId,
-          expressNo: this.printData[0].billInfo.expressNo || 'ZTO',
-          offLineSheetId: this.printData[0].billInfo.companyId,
-          eOrderType: this.printData[0].billInfo.eorderType,
+          orderIds,
+          shopIds,
+          orderPlatformId: platformId,
           sheetMode: app.globalData.store.getters.printTemplate
             ? app.globalData.store.getters.printTemplate.sheetMode
             : 'PRINT_SHEET',
-          privacyList: JSON.stringify(privacyList),
+          privacyList,
           deviceId:
-            app.globalData.store.getters.userLastPrinter.flag == 0
+            app.globalData.store.getters.userLastPrinter.flag === 0
               ? null
               : app.globalData.store.getters.userLastPrinter.deviceId,
           pFlag: app.globalData.store.getters.userLastPrinter.flag,
           qrcodeId:
-            app.globalData.store.getters.userLastPrinter.flag == 2
+            app.globalData.store.getters.userLastPrinter.flag === 2
               ? app.globalData.store.getters.userLastPrinter.qrcodeId
               : '',
-          userNickName: app.globalData.store.getters.userName,
-          printerName:
+          printer:
             app.globalData.store.getters.userLastPrinter.name ||
             app.globalData.store.getters.userLastPrinter.deviceLabel ||
-            null,
-          version: '4'
+            null
         }
       } else {
-        let tbSheetInfo = {
-          expressCode: '',
-          sendProv: '',
-          sendCity: '',
-          sendCountry: '',
-          sendAddress: '',
-          siteCode: '',
-          shopId: '',
-          sheetType: '',
-          taobaoAppreciationCode: '',
-          taobaoAppreciationName: '',
-          taoBaoAppreciationParmInfos: []
+        let payType = 3
+        const electronicAccount = {
+          shopId: eface.shopId,
+          vendorCode: eface.vendorCode,
+          expressNo: eface.expressNo,
+          siteCode: eface.siteCode,
+          siteName: eface.siteName,
+          electronicAccountId: eface.electronicAccount,
+          electronicAccountType: eface.platformType,
+          shareFrom: eface.shareFrom,
+          shareId: eface.shareId || null,
+          sheetType: eface.sheetType || null,
+          customerCode: eface.customerCode || null,
+          brandCode: eface.brandCode || null
         }
-        if (eface && eface.platformType === 2) {
-          tbSheetInfo = {
-            expressCode: eface.expressCode,
-            sendProv: eface.shipInfos[0].sendProv,
-            sendCity: eface.shipInfos[0].sendCity,
-            sendCountry: eface.shipInfos[0].sendCountry,
-            sendAddress: eface.shipInfos[0].sendAddress,
-            siteCode: eface.siteCode,
-            shopId: eface.shopId,
-            sheetType: eface.segmentInfo.sheetType,
-            taobaoAppreciationCode: '',
-            taobaoAppreciationName: '',
-            taoBaoAppreciationParmInfos: []
-          }
-        }
-        // const serviceInfos = eface.segmentInfos
-        //   ? this.efaceList[this.selectEface].segmentInfo.serviceInfos || []
-        //   : []
         this.selectIncrements.forEach(item => {
           if ([SERVICE_TYPE.DAI_SHOU, SERVICE_TYPE.BAO_JIA, SERVICE_TYPE.DAO_FU].includes(item.serviceType) && item.inputMoney) {
             appreciationList.push({
@@ -821,6 +819,16 @@ export default {
               apperciationParmValue: item.inputMoney,
               apperciationParmType: null
             })
+          } else if (item.serviceType === 999) {
+            if (eface.expressNo === 'SF' || eface.expressNo === 'EMS' || eface.expressNo === 'ZJS') {
+              if (item.isChecked) {
+                payType = 3
+              } else {
+                payType = 1
+              }
+            } else {
+              payType = 3
+            }
           } else {
             appreciationList.push({
               serviceCode: item.serviceCode,
@@ -864,24 +872,11 @@ export default {
           }
         }
         const choicePhoneList = uni.getStorageSync('choicePhoneList')
-        const selectedService = this.selectIncrements?.map(j => j.serviceType) || []
-        if (selectedService.includes(26)) {
-          if (popType === 'print') {
-            // 先进行密钥签收判断，再进行手机号校验
-            for (let i = 0; i < choicePhoneList.length; i++) {
-              if (!choicePhoneList[i]) {
-                uni.showToast({
-                  title: '密钥签收服务要求收件人手机号不能为空',
-                  mask: true,
-                  icon: 'none'
-                })
-                return
-              }
-            }
-          } // 获取面单
-          else if (popType === 'getMail') {
-            const phoneNum = this.printData[0].recMobile
-            if (!phoneNum) {
+        // const selectedService = this.selectIncrements?.map(j => j.serviceType) || []
+        const selectS = this.selectIncrements?.find(j => j.serviceType === 26 )
+        if (selectS.isChecked) {
+          for (let i = 0; i < choicePhoneList.length; i++) {
+            if (!choicePhoneList[i]) {
               uni.showToast({
                 title: '密钥签收服务要求收件人手机号不能为空',
                 mask: true,
@@ -892,63 +887,49 @@ export default {
           }
         }
         param = {
-          orderIds: JSON.stringify(orderIds),
-          expressNo: eface?.expressCode || eface?.expressNo || 'ZTO',
+          orderIds,
+          shopIds,
+          electronicAccount,
+          orderPlatformId: platformId,
           sheetMode: app.globalData.store.getters.printTemplate
             ? app.globalData.store.getters.printTemplate.sheetMode
             : 'PRINT_SHEET',
-          privacyList: JSON.stringify(privacyList),
-          appreciationParmInfos: JSON.stringify(appreciationList),
-          tbSheetInfo: JSON.stringify(tbSheetInfo),
-          staffCode: eface?.platformType === 4 ? eface?.electronicAccount : '',
-          offLineSheetId: eface?.platformType === 1 ? eface?.electronicAccount : eface?.platformType === 2 ? eface?.id : '',
-          eOrderType: eface?.platformType,
+          privacyList: privacyList,
+          appreciationParmInfos: appreciationList,
           deviceId:
-            app.globalData.store.getters.userLastPrinter.flag == 0
+            app.globalData.store.getters.userLastPrinter.flag === 0
               ? null
               : app.globalData.store.getters.userLastPrinter.deviceId,
           pFlag: app.globalData.store.getters.userLastPrinter.flag,
           qrcodeId:
-            app.globalData.store.getters.userLastPrinter.flag == 2
+            app.globalData.store.getters.userLastPrinter.flag === 2
               ? app.globalData.store.getters.userLastPrinter.qrcodeId
               : '',
-          userNickName: app.globalData.store.getters.userName,
-          printerName:
+          printer:
             app.globalData.store.getters.userLastPrinter.name ||
             app.globalData.store.getters.userLastPrinter.deviceLabel ||
             null,
-          shareId: eface?.shareFrom === 1 || eface?.shareFrom === 2 ? eface.shareId : null,
-          version: '4',
-          shareSheetType: eface?.shareFrom || '',
-          takeSiteName: eface?.siteName || '',
-          takeSiteCode: eface?.siteCode || '',
-          payType:
-            eface?.expressNo === 'SF' || eface?.expressNo === 'EMS' || eface?.expressNo === 'ZJS'
-              ? eface?.selectType
-                ? 3
-                : 1
-              : 3
+          payType
         }
       }
       // flag为‘0’标识蓝牙打印机，否则为云打印
       // 如果是云打印，把数据提交给后端，后端返回结果，整个打印流程就结束了
       // 如果是蓝牙打印，前端把打印数据发送给服务端，服务端生成相应的CPCL指令，前端根据指令调用打印机打印
       const res =
-        app.globalData.store.getters.userLastPrinter.flag == 0
+        app.globalData.store.getters.userLastPrinter.flag === 0
           ? this.isRepeat
-            ? await rePrintMiniAppOrder(param)
-            : await printOrders(param)
+            ? await bluetoothRePrintApi(param)
+            : await bluetoothPrintApi(param)
           : !this.isRepeat
-            ? await doPrint(param)
-            : await rePrintMiniAppOrder(param)
+            ? await cloudPrintApi(param)
+            : await cloudPrintRePrintApi(param)
       console.log('打印返回:', res)
       try {
         this.nowPrintShow = false
         if (res.status) {
           const printResult = res.result // 云打印结果处理
-
           if (
-            app.globalData.store.getters.userLastPrinter.flag != 0 &&
+            app.globalData.store.getters.userLastPrinter.flag !== 0 &&
             res.result &&
             res.result.realNameList &&
             Array.isArray(res.result.realNameList) &&
@@ -1009,91 +990,9 @@ export default {
 
             for (let i = 0; i < printList.length; i++) {
               const thisPrintParam = printList[i] // 打印区域内容
-
-              const contents = thisPrintParam.contents
-              const current = new Date()
-              const titleArr = []
-              const titles = contents[0].data.shippingOptions || []
-              titles.forEach(item => {
-                let title = ''
-                if (item.title === '到付') {
-                  title = `${item.title}：${item.toPayMoney}`
-                  titleArr.push(title)
-                }
-                if (item.title === '代收') {
-                  title = `${item.title}：${item.collectionMoney}`
-                  titleArr.push(title)
-                }
-                if (item.title === '保价') {
-                  title = `${item.title}：${item.freightMoney}`
-                  titleArr.push(title)
-                }
-              })
-              // if (title === '到付' || title === '代收' || title === '保价') {
-              //     title = title + '：' + contents[0].data.shippingOption.services.codAmount;
-              // }
-
-              const sender = contents[0].data.sender || {
-                address: {
-                  city: null,
-                  detail: null,
-                  district: null,
-                  province: null,
-                  town: null
-                },
-                company: null,
-                mobile: null,
-                name: null,
-                phone: null
-              }
-              const rec = contents[0].data.recipient || {
-                address: {
-                  city: null,
-                  detail: null,
-                  district: null,
-                  province: null,
-                  town: null
-                },
-                company: null,
-                mobile: null,
-                name: null,
-                phone: null
-              }
               const order = {
                 cpcl: thisPrintParam.printCPCL || null,
-                printCPCLToBase64: thisPrintParam.printCPCLToBase64 || null,
-                billCode: contents[0].data.waybillCode,
-                orderType: JSON.stringify(titleArr),
-                showBillCode: contents[0].data.showBillCode,
-                goods: contents[1] && contents[1].data.order ? contents[1].data.order.goodsTitleAndNum : null,
-                sellerRemark:
-                  contents[1] && contents[1].data.order && contents[1].data.order.sellerRemark
-                    ? contents[1].data.order.sellerRemark
-                    : '',
-                tid: contents[1] && contents[1].data.order ? contents[1].data.order.tid : null,
-                bigPen: contents[0].data.routingInfo ? contents[0].data.routingInfo.routeCode : null,
-                packgeName:
-                  contents[0].data.routingInfo && contents[0].data.routingInfo.consolidation
-                    ? contents[0].data.routingInfo.consolidation.name
-                    : '',
-                printDate: utils.formatDate(current, '-', 'date'),
-                recMan: rec.name || '',
-                recPhone: contents[0].data.recipient
-                  ? rec.mobile == null
-                    ? rec.phone.replace(/♥/g, '*')
-                    : rec.mobile.replace(/♥/g, '*')
-                  : null,
-                recAddress: rec.address.province + rec.address.city + rec.address.district + rec.address.detail,
-                sendMan: sender.name || '',
-                sendPhone: contents[0].data.sender ? (sender.mobile == null ? sender.phone : sender.mobile) : '',
-                sendAddress:
-                  sender.address.province + sender.address.city + sender.address.district + sender.address.detail,
-                printTime: utils.formatDate(current, '-', 'time'),
-                weight:
-                  contents[0].data.order && contents[0].data.order.weight ? contents[0].data.order.weight / 1000 : '',
-                collectionMoney: contents[0].data.order ? contents[0].data.order.collectionMoney : '',
-                freightMoney: contents[0].data.order ? contents[0].data.order.freightMoney : '',
-                topayMoney: contents[0].data.order ? contents[0].data.order.topayMoney : ''
+                printCPCLToBase64: thisPrintParam.printCPCLToBase64 || null
               }
               console.log('发送给打印机的参数：', order)
               let time = 0
@@ -1147,7 +1046,7 @@ export default {
           const errorCount = errList && Array.isArray(errList) ? errList.length : []
           let errMsg = '' // 判断是否连接云打印
 
-          if (printResult.successOrdersNum > 0 && app.globalData.store.getters.userLastPrinter.flag == 0) {
+          if (printResult.successOrdersNum > 0 && app.globalData.store.getters.userLastPrinter.flag === 0) {
             msg = `打印成功${printResult.successOrdersNum}条，失败${printResult.failOrdersNum}条`
           } else {
             if (errorCount > 0) {
@@ -1270,7 +1169,7 @@ export default {
             uni.hideLoading()
           }) // 如果云打印不要监听时间,初始化repeatTag,隐藏loading
 
-          if (app.globalData.store.getters.userLastPrinter.flag != 0) {
+          if (app.globalData.store.getters.userLastPrinter.flag !== 0) {
             uni.hideLoading()
           }
 
@@ -1344,7 +1243,7 @@ export default {
       uni.hideLoading()
     },
     async getMailInfo(popType) {
-      const orderIds = this.printData.map(item => item.id) || []
+      const orderIds = this.printData.map(item => item.kdgjOrderId) || []
       const selectedService = this.selectIncrements?.map(j => j.serviceType) || []
       // 如果是获取面单则无需校验，如果是底部打印则进行密钥签收校验
       const choicePhoneList = uni.getStorageSync('choicePhoneList')
@@ -1379,6 +1278,7 @@ export default {
         }
       }
       const eface = this.selectSheet
+      let payType = 3
       const appreciationList = []
       const electronicAccount = {
         shopId: eface.shopId,
@@ -1389,10 +1289,10 @@ export default {
         electronicAccountId: eface.electronicAccount,
         electronicAccountType: eface.platformType,
         shareFrom: eface.shareFrom,
-        shareId: eface.shareId || '',
-        sheetType: eface.sheetType || '',
-        customerCode: eface.customerCode || '',
-        brandCode: eface.brandCode || ''
+        shareId: eface.shareId || null,
+        sheetType: eface.sheetType || null,
+        customerCode: eface.customerCode || null,
+        brandCode: eface.brandCode || null
       }
       this.selectIncrements.forEach(item => {
         if ([SERVICE_TYPE.DAI_SHOU, SERVICE_TYPE.BAO_JIA, SERVICE_TYPE.DAO_FU].includes(item.serviceType) && item.inputMoney) {
@@ -1400,17 +1300,27 @@ export default {
             serviceCode: item.serviceCode,
             serviceName: item.serviceName,
             serviceType: item.serviceType,
-            apperciationParmValue: item.inputMoney || '',
-            apperciationParmType: null
+            appreciationParamValue: item.inputMoney || '',
+            appreciationParamType: null
           })
+        } else if (item.serviceType === 999) {
+          if (eface.expressNo === 'SF' || eface.expressNo === 'EMS' || eface.expressNo === 'ZJS') {
+            if (item.isChecked) {
+              payType = 3
+            } else {
+              payType = 1
+            }
+          } else {
+            payType = 3
+          }
         } else {
           if (item.isChecked) {
             appreciationList.push({
               serviceCode: item.serviceCode,
               serviceName: item.serviceName,
               serviceType: item.serviceType,
-              apperciationParmValue: null,
-              apperciationParmType: null
+              appreciationParamValue: null,
+              appreciationParamType: null
             })
           }
         }
@@ -1418,15 +1328,11 @@ export default {
       const param = {
         electronicAccount,
         orderIds,
+        senderId: this.selectAddress ? this.selectAddress.id : '',
         expressNo: eface?.expressNo,
         appreciationParamInfos: appreciationList,
         orderPlatformId: 'LocalStore',
-        payType:
-          eface.expressNo === 'SF' || eface.expressNo === 'EMS' || eface.expressNo === 'ZJS'
-            ? eface.selectType
-              ? 3
-              : 1
-            : 3
+        payType
       }
       const res = await getBillCodeAheadApi(param)
       uni.hideLoading()
@@ -1475,9 +1381,8 @@ export default {
             content: '获取面单成功',
             showCancel: false
           })
-          this.$emit('refresh', {
-            detail: ''
-          })
+          this.close()
+          this.$emit('refresh')
         }
       } else {
         if (res.message.indexOf('未实名') > -1) {

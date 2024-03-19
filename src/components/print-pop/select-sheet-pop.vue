@@ -34,7 +34,7 @@
                     <image
                       v-else-if="item.platformType === 5"
                       class="courier-iamge"
-                      src="https://fscdn.zto.com/fs41/M08/12/94/CgRRbWTsFSiAHaJAAAAJo01s6Lg959.png"
+                      src="https://fscdn.zto.com/fs21/M02/B9/92/CgRRhGO5ao6AIY45AAAif3DqRWM268.png"
                     ></image>
                     <image
                       v-else-if="item.platformType === 1"
@@ -201,9 +201,7 @@ export default {
       return text
     },
     getSheetAmount(item) {
-      console.log(item)
       const segmentInfo = item.segmentInfos?.find(i => i.sheetType === 'NORMAL')
-      console.log('segmentInfo', segmentInfo)
       return `余额：${segmentInfo && segmentInfo.sheetAmount ? segmentInfo.sheetAmount : '-'}`
     },
     blurTooltip() {
