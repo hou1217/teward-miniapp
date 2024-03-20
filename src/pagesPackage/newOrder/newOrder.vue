@@ -78,7 +78,12 @@
           <view class="PrinterTotol">
             <text v-if="hobbyText !== '直接打印'" @tap="handleNowPrint">直接打印</text>
             <text v-if="hobbyText !== '提交给快递员打印'" @tap="handleCourierShow">提交给快递员打印</text>
-            <text v-if="hobbyText !== '提交给供货商'" data-str="supplier" @tap="handleSupplierShow">提交给供货商</text>
+            <text
+              v-if="hobbyText !== '提交给供货商' && !isShopeVersionUser"
+              data-str="supplier"
+              @tap="handleSupplierShow"
+              >提交给供货商</text
+            >
           </view>
           <view class="PrinterTotol close-btn">
             <text class="cancel" @tap.stop.prevent="handlePrintConfig">取消</text>
@@ -666,6 +671,7 @@ import {
 import { BleUtil } from '@/service/blePrinter.js'
 import { safeStateMixin } from '@/utils/mixins/safeStateMixin'
 import PrivacyPop from '@/components/privacyPop/privacyPopup.vue'
+import { mapState } from 'vuex'
 
 const app = getApp()
 const helpUrl =
@@ -835,6 +841,10 @@ export default {
     }
   },
   computed: {
+    ...mapState({
+      isShopeVersionUser: state => state.shopVersion.isShopeVersionUser,
+      boundStores: state => state.shopVersion.boundStores
+    }),
     isReceiveOne() {
       const receive = this.receive && Array.isArray(this.receive) ? this.receive : []
       return receive.length > 1

@@ -228,8 +228,10 @@
       </view>
 
       <view v-if="showSubmitCourier === '3'">
-        <button class="btn240" type="default" v-if="!printAll">提交给供货商</button>
-        <button class="btn240" type="primary" v-if="printAll" @tap="handleSupplierPrintOrder">提交给供货商</button>
+        <button class="btn240" type="default" v-if="!printAll && !isShopVersionOrder">提交给供货商</button>
+        <button class="btn240" type="primary" v-if="printAll && !isShopVersionOrder" @tap="handleSupplierPrintOrder">
+          提交给供货商
+        </button>
       </view>
       <!-- <view class="btnBottomMask" hidden="{{hobbyMaskShow}}"></view> -->
     </view>
@@ -834,7 +836,7 @@
       <view class="PrinterTotol">
         <text class="PrinterTotolText" @tap="directPrint">直接打印</text>
         <text class="PrinterTotolText" @tap="submitToCourier">提交给快递员</text>
-        <text class="PrinterTotolText" @tap="submitSupplierHobbySet">提交给供货商</text>
+        <text class="PrinterTotolText" v-if="!isShopVersionOrder" @tap="submitSupplierHobbySet">提交给供货商</text>
       </view>
       <view class="PrinterTotol"><text class="PrinterTotolText" @tap.stop.prevent="closeHobby">取消</text></view>
     </van-popup>
@@ -928,6 +930,7 @@ export default {
   mixins: [safeStateMixin, printOrder],
   data() {
     return {
+      isShopVersionOrder: false,
       empty: 'https://fscdn.zto.com/fs1/M03/F8/64/wKhBFV3TgvWAfBTQAAA_DHcZ_gU690.png',
       printImg: '/static/pages/images/print.png',
       time: '/static/pages/images/time.png',
@@ -2613,6 +2616,14 @@ export default {
 
     // 打开偏好设置弹窗（打印设置事件）
     openHobby: function() {
+      const list = []
+      this.checked.map((item, index) => {
+        if (item) {
+          list.push(this.lists[index])
+        }
+      })
+      this.isShopVersionOrder = list.map(i => i.platformId).includes('LocalStore')
+      console.log('this.isShopVersionOrder', this.isShopVersionOrder)
       this.setData({
         hobbyVisible: true,
         hobbyMaskShow: true
