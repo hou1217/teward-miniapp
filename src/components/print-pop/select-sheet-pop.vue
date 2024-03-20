@@ -105,7 +105,7 @@
                     </view>
                   </view>
                   <view class="courier-column-right">
-                    <p v-if="!isNormalSheet(item)">
+                    <p v-if="!isNormalSheet(item)" class="forbidden-text">
                       {{ getMarkStatusText(item) }}
                     </p>
                     <radio
@@ -330,7 +330,7 @@ export default {
         pageSize: this.pageSize,
         current: this.current,
         platformType: this.isCourier ? 4 : null,
-        excludeShare: this.isCourier ? false : null,
+        excludeShare: this.isCourier,
         platformId: 'LocalStore'
       })
       uni.hideLoading()
@@ -437,6 +437,12 @@ export default {
       background-color: #fafafa;
       .courier-name {
         color: #1f2835;
+      }
+    }
+    .courier-column-right {
+      .forbidden-text {
+        color: #c2c4c8;
+        font-size: 28rpx;
       }
     }
     .courier-column-left {

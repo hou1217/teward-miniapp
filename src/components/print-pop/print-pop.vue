@@ -49,7 +49,10 @@
                 ></image>
               </view>
             </view>
-            <view v-if="!isRepeat && !(!isBatchPrint && printData[0].billCode)" class="column">
+            <view
+              v-if="!isRepeat && !(!isBatchPrint && printData[0].billCode) && sheetAllIncrement.length > 0"
+              class="column"
+            >
               <view class="column-left">增值服务</view>
               <view class="column-text" :class="{ 'has-select': selectIncrements }">
                 {{ selectIncrements ? getObjectInfo : '请选择增值服务' }}
@@ -381,7 +384,7 @@ export default {
         current: 1,
         pageSize: 10,
         platformType: this.isCourier ? 4 : null,
-        excludeShare: this.isCourier ? false : null,
+        excludeShare: this.isCourier,
         platformId: 'LocalStore'
       })
         .then(res => {
@@ -588,6 +591,7 @@ export default {
     open(e) {
       this.$nextTick(async () => {
         console.log(this.state.userLastPrinter)
+        console.log('open this.printData===========', this.printData)
         if (!this.isRepeat) {
           await this.getSheet()
         }
@@ -1198,7 +1202,7 @@ export default {
           }
 
           if (errorCount > 0) {
-            if (printResult.sendSuccessOrderList.successOrdersNum === 0) {
+            if (printResult.sendSuccessOrderList.length === 0) {
               const params = {
                 title: '提示',
                 content: msg,
@@ -1284,7 +1288,8 @@ export default {
           if (app.globalData.store.getters.userLastPrinter.flag !== 0) {
             uni.hideLoading()
           }
-
+          this.close()
+          this.$emit('refresh')
           return
         } // 返回false,根据message内容判断(目前两种情况:1.云打印设备离线 2.发件人手机号未实名),提示不同弹窗
 
