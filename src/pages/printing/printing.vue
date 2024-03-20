@@ -349,7 +349,7 @@ export default {
         this.btnList = [
           {
             name: '确认',
-            event: 'courier',
+            event: 'print',
             active: true
           }
         ]

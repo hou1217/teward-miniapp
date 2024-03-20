@@ -2603,6 +2603,13 @@ export default {
           this.isBatchPrint = false
           this.isRepeat = false
           this.isCourier = false
+          this.btnList = [
+            {
+              name: '立即打印',
+              event: 'print',
+              active: true
+            }
+          ]
           this.printPopVisible = true
         } else if (type === 'courier') {
           this.printData = [...res.result]
@@ -2610,6 +2617,13 @@ export default {
           this.isBatchPrint = false
           this.isRepeat = false
           this.isCourier = true
+          this.btnList = [
+            {
+              name: '确认',
+              event: 'print',
+              active: true
+            }
+          ]
           this.printPopVisible = true
         } else {
           this.setData(
