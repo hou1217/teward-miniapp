@@ -552,6 +552,20 @@ export default {
       console.log('setDefault==============', this.selectSheet)
       console.log('setDefault==============', this.sheetAllIncrement)
       console.log('setDefault orderIncrementInfos==============', this.orderIncrementInfos)
+      // const selectedService = this.incrementList?.filter(i => i.isChecked).map(j => j.serviceType) || []
+      // const service = this.incrementList?.filter(item => selectedService.includes(item.serviceType))
+      // // 当前选中增值的所有互斥
+      // return service.map(item => item.exclusiveServiceType || []).flat()
+      const exclusiveServiceType = []
+      this.sheetAllIncrement.forEach(item => {
+        this.orderIncrementInfos.forEach(i => {
+          if (i && i.serviceType === item.serviceType) {
+            exclusiveServiceType.push(item.exclusiveServiceType)
+          }
+        })
+      })
+      const exclusiveService = exclusiveServiceType.flat()
+      console.log('exclusiveService=========', exclusiveService)
       if (!this.selectSheet || !this.sheetAllIncrement) return null
       const arr = []
       this.sheetAllIncrement.forEach(item => {
@@ -559,9 +573,11 @@ export default {
           if (i && i.serviceType === item.serviceType) {
             if ([SERVICE_TYPE.DAI_SHOU, SERVICE_TYPE.DAO_FU, SERVICE_TYPE.BAO_JIA].includes(item.serviceType)) {
               item.inputMoney = i.inputMoney
+              item.isChecked = i.isChecked
             }
           }
         })
+        item.isChecked = exclusiveService.includes(item.serviceType) ? false : item.isChecked
         arr.push(item)
       })
       this.$nextTick(() => {
@@ -582,19 +598,22 @@ export default {
             if (item.incrementType === '1') {
               return {
                 serviceType: SERVICE_TYPE.DAI_SHOU,
-                inputMoney: item.incrementValue
+                inputMoney: item.incrementValue,
+                isChecked: true
               }
             }
             if (item.incrementType === '3') {
               return {
                 serviceType: SERVICE_TYPE.DAO_FU,
-                inputMoney: item.incrementValue
+                inputMoney: item.incrementValue,
+                isChecked: true
               }
             }
             if (item.incrementType === '6') {
               return {
                 serviceType: SERVICE_TYPE.BAO_JIA,
-                inputMoney: item.incrementValue
+                inputMoney: item.incrementValue,
+                isChecked: true
               }
             }
             return null
