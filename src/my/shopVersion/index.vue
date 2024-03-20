@@ -331,6 +331,7 @@ export default {
     },
     storeValidator() {
       if (this.isFirstSure) return
+      console.log('----storeValidator:', this.shopObj)
       if (!this.shopObj.storeUniqueCode || !this.shopObj.name) {
         this.$set(this.errMsgObj, 'errName', '请输入门店编码')
         return
@@ -343,6 +344,7 @@ export default {
       if (!store.canBeBound) {
         this.$set(this.errMsgObj, 'errName', store.canNotBoundReason || '请输入正确的门店编码')
       }
+      this.$set(this.errMsgObj, 'errName', null)
     },
     getStoreListByStoreCode(code) {
       // code不存在, 或者code里包含（, 不查接口
@@ -453,12 +455,14 @@ export default {
       if (!phone) {
         errTel = '请填写手机号'
         this.$set(this.errMsgObj, 'errTel', errTel)
-      } else if (!isMobileOrTelS(phone)) {
+        return
+      }
+      if (!isMobileOrTelS(phone)) {
         errTel = '手机号格式有误'
         this.$set(this.errMsgObj, 'errTel', errTel)
-      } else {
-        this.$set(this.errMsgObj, 'errTel', null)
+        return
       }
+      this.$set(this.errMsgObj, 'errTel', null)
     },
     // 校验表单-图形验证码
     tapInputPic() {
@@ -492,9 +496,9 @@ export default {
       if (!picValide) {
         errPicValide = '请输入图形验证码'
         this.$set(this.errMsgObj, 'errPicValide', errPicValide)
-      } else {
-        this.$set(this.errMsgObj, 'errPicValide', null)
+        return
       }
+      this.$set(this.errMsgObj, 'errPicValide', null)
     },
 
     // 校验表单-短信验证码
@@ -532,9 +536,9 @@ export default {
       if (!messageValide) {
         errMessageValide = '请输入短信验证码'
         this.$set(this.errMsgObj, 'errMessageValide', errMessageValide)
-      } else {
-        this.$set(this.errMsgObj, 'errMessageValide', null)
+        return
       }
+      this.$set(this.errMsgObj, 'errMessageValide', null)
     },
     // 更换手机号
     reSelectPhone() {
