@@ -2598,14 +2598,14 @@ export default {
           }
         ])
         if (type === 'print') {
-          this.printData = [res.result]
+          this.printData = [...res.result]
           this.isGetMail = false
           this.isBatchPrint = false
           this.isRepeat = false
           this.isCourier = false
           this.printPopVisible = true
         } else if (type === 'courier') {
-          this.printData = [res.result]
+          this.printData = [...res.result]
           this.isGetMail = false
           this.isBatchPrint = false
           this.isRepeat = false
