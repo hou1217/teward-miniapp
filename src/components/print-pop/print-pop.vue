@@ -326,7 +326,21 @@ export default {
       })
         .then(res => {
           if (res.status) {
-            this.sheetAllIncrement = res.result || []
+            const result = res.result || []
+            const sheetAllIncrement = []
+            result.forEach(item => {
+              // eslint-disable-next-line no-unused-expressions
+              this.selectIncrements?.forEach(i => {
+                if (i.serviceType === item.serviceType) {
+                  if ([SERVICE_TYPE.DAI_SHOU, SERVICE_TYPE.DAO_FU, SERVICE_TYPE.BAO_JIA].includes(item.serviceType)) {
+                    item.inputMoney = i.inputMoney
+                  }
+                  item.isChecked = i.isChecked
+                }
+              })
+              sheetAllIncrement.push(item)
+            })
+            this.sheetAllIncrement = [...sheetAllIncrement]
             this.setDefault()
           } else {
             uni.showToast({
@@ -538,17 +552,33 @@ export default {
       console.log('setDefault==============', this.selectSheet)
       console.log('setDefault==============', this.sheetAllIncrement)
       console.log('setDefault orderIncrementInfos==============', this.orderIncrementInfos)
+      // const selectedService = this.incrementList?.filter(i => i.isChecked).map(j => j.serviceType) || []
+      // const service = this.incrementList?.filter(item => selectedService.includes(item.serviceType))
+      // // 当前选中增值的所有互斥
+      // return service.map(item => item.exclusiveServiceType || []).flat()
+      const exclusiveServiceType = []
+      this.sheetAllIncrement.forEach(item => {
+        this.orderIncrementInfos.forEach(i => {
+          if (i && i.serviceType === item.serviceType) {
+            exclusiveServiceType.push(item.exclusiveServiceType)
+          }
+        })
+      })
+      const exclusiveService = exclusiveServiceType.flat()
+      console.log('exclusiveService=========', exclusiveService)
       if (!this.selectSheet || !this.sheetAllIncrement) return null
       const arr = []
       this.sheetAllIncrement.forEach(item => {
         this.orderIncrementInfos.forEach(i => {
-          if (i.serviceType === item.serviceType) {
+          if (i && i.serviceType === item.serviceType) {
             if ([SERVICE_TYPE.DAI_SHOU, SERVICE_TYPE.DAO_FU, SERVICE_TYPE.BAO_JIA].includes(item.serviceType)) {
               item.inputMoney = i.inputMoney
+              item.isChecked = i.isChecked
             }
-            arr.push(item)
           }
         })
+        item.isChecked = exclusiveService.includes(item.serviceType) ? false : item.isChecked
+        arr.push(item)
       })
       this.$nextTick(() => {
         this.selectIncrements = [...arr]
@@ -564,7 +594,31 @@ export default {
         if (this.isBatchPrint || this.isRepeat) {
           this.selectIncrements = null
         } else {
-          this.orderIncrementInfos = this.printData[0]?.orderIncrementInfos || this.selectIncrement
+          const orderIncrementList = (this.printData[0]?.orderIncrementInfos || []).map(item => {
+            if (item.incrementType === '1') {
+              return {
+                serviceType: SERVICE_TYPE.DAI_SHOU,
+                inputMoney: item.incrementValue,
+                isChecked: true
+              }
+            }
+            if (item.incrementType === '3') {
+              return {
+                serviceType: SERVICE_TYPE.DAO_FU,
+                inputMoney: item.incrementValue,
+                isChecked: true
+              }
+            }
+            if (item.incrementType === '6') {
+              return {
+                serviceType: SERVICE_TYPE.BAO_JIA,
+                inputMoney: item.incrementValue,
+                isChecked: true
+              }
+            }
+            return null
+          })
+          this.orderIncrementInfos = orderIncrementList || this.selectIncrement
           this.setDefault()
         }
         if (!this.isGetMail && !this.isCourier) {
@@ -619,7 +673,8 @@ export default {
       // const appreciationList = this.courierList[this.selectCourier].segmentInfo.serviceInfos.filter(item => { return item.isSelected })
       const appreciationList = []
       // const selectedService = this.courierList[this.selectCourier].segmentInfo.serviceInfos.filter(i => { return i.isSelected }).map(j => j.serviceType)
-      this.selectIncrements.forEach(item => {
+      // eslint-disable-next-line no-unused-expressions
+      this.selectIncrements?.forEach(item => {
         if (
           [SERVICE_TYPE.DAI_SHOU, SERVICE_TYPE.BAO_JIA, SERVICE_TYPE.DAO_FU].includes(item.serviceType) &&
           item.inputMoney
@@ -811,6 +866,7 @@ export default {
       } else if (this.printData.length === 1 && this.printData[0].billInfo) {
         param = {
           orderIds,
+          printChannel: app.globalData.store.getters.userLastPrinter.flag === 0 ? 10 : 12,
           sheetMode: app.globalData.store.getters.printTemplate
             ? app.globalData.store.getters.printTemplate.sheetMode
             : 'PRINT_SHEET',
@@ -856,7 +912,8 @@ export default {
           electronicAccountId: eface.electronicAccount,
           electronicAccountType: eface.platformType
         }
-        this.selectIncrements.forEach(item => {
+        // eslint-disable-next-line no-unused-expressions
+        this.selectIncrements?.forEach(item => {
           if (
             [SERVICE_TYPE.DAI_SHOU, SERVICE_TYPE.BAO_JIA, SERVICE_TYPE.DAO_FU].includes(item.serviceType) &&
             item.inputMoney
@@ -878,16 +935,14 @@ export default {
             } else {
               payType = 3
             }
-          } else {
-            if (item.isChecked) {
-              appreciationList.push({
-                serviceCode: item.serviceCode,
-                serviceName: item.serviceName,
-                serviceType: item.serviceType,
-                appreciationParamValue: null,
-                appreciationParamType: null
-              })
-            }
+          } else if (item.isChecked) {
+            appreciationList.push({
+              serviceCode: item.serviceCode,
+              serviceName: item.serviceName,
+              serviceType: item.serviceType,
+              appreciationParamValue: null,
+              appreciationParamType: null
+            })
           }
         })
         let supportFlag = false
@@ -1290,7 +1345,8 @@ export default {
             uni.hideLoading()
           }
         }) // 打印结束 释放按钮
-
+        this.close()
+        this.$emit('refresh')
         app.globalData.isPrintOk = false
       } catch (e) {
         console.warn('调用打印接口失败：', e)

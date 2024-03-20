@@ -83,7 +83,11 @@
           <view class="item-wrap">
             <view class="item-title">{{ item.serviceName }}</view>
             <view class="item-value">
-              <zto-switch :checked="item.isChecked" @change="changeSwitch($event, item.serviceType, item)"></zto-switch>
+              <zto-switch
+                :checked="item.isChecked"
+                :is-disabled="calExclusionService.includes(item.serviceType)"
+                @change="changeSwitch($event, item.serviceType, item)"
+              ></zto-switch>
             </view>
           </view>
         </view>
@@ -121,6 +125,14 @@ export default {
     }
   },
   computed: {
+    // 互斥的增值
+    calExclusionService() {
+      // 当前选中的增值
+      const selectedService = this.incrementList?.filter(i => i.isChecked).map(j => j.serviceType) || []
+      const service = this.incrementList?.filter(item => selectedService.includes(item.serviceType))
+      // 当前选中增值的所有互斥
+      return service.map(item => item.exclusiveServiceType || []).flat()
+    },
     isOnlineOrder() {
       console.log('isOnlineOrder=====', this.platformIds)
       if (this.platformIds.length === 1) {
@@ -188,13 +200,13 @@ export default {
             } else {
               this.incrementList = res.result || []
             }
-            if (['SF', 'ZJS', 'EMS'].includes(this.selectSheet.expressNo)) {
-              this.incrementList.push({
-                serviceCode: 'month',
-                serviceName: '月结（未勾选时默认其它支付方式，可直接打单）',
-                serviceType: 999
-              })
-            }
+            // if (['SF', 'ZJS', 'EMS'].includes(this.selectSheet.expressNo)) {
+            //   this.incrementList.push({
+            //     serviceCode: 'month',
+            //     serviceName: '月结（未勾选时默认其它支付方式，可直接打单）',
+            //     serviceType: 999
+            //   })
+            // }
             this.setDefault()
           } else {
             uni.showToast({

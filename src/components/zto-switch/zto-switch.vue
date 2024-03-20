@@ -28,6 +28,7 @@ export default {
   },
   methods: {
     handleClick() {
+      if (this.isDisabled) return
       this.$emit('change', !this.checked)
     }
   }
