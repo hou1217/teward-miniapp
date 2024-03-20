@@ -246,13 +246,19 @@ export default {
       this.isFistLoading = false
     },
     refreshImageVerify() {
+      this.hidePopper = true
       getGraphicCodeApi({ type: 15 }).then(res => {
-        this.imageVerify.image = res.result.image
-        this.imageVerify.picId = res.result.picId
+        if (res.status) {
+          this.imageVerify.image = res.result.image
+          this.imageVerify.picId = res.result.picId
+          return
+        }
+        showTip(res.message || '网络异常，请稍后重试', '', 2000)
       })
     },
     onSendSmsCode() {
       const that = this
+      this.hidePopper = true
       if (this.smsVerify.disabled) return
       new Promise((resolve, reject) => {
         clearTimeout(this.timeoutId)
@@ -275,16 +281,20 @@ export default {
             storeUniqueCode: this.shopObj.storeUniqueCode
           })
         )
-        .then(() => {
-          that.smsVerify.text = `${that.smsVerify.time}s后重新发送`
-          that.smsVerify.disabled = true
-          that.smsVerify.interval = setInterval(() => {
-            that.smsVerify.time--
+        .then(res => {
+          if (res.status) {
             that.smsVerify.text = `${that.smsVerify.time}s后重新发送`
-            if (that.smsVerify.time === 0) {
-              that.resetSmsVerify()
-            }
-          }, 1000)
+            that.smsVerify.disabled = true
+            that.smsVerify.interval = setInterval(() => {
+              that.smsVerify.time--
+              that.smsVerify.text = `${that.smsVerify.time}s后重新发送`
+              if (that.smsVerify.time === 0) {
+                that.resetSmsVerify()
+              }
+            }, 1000)
+          } else {
+            showTip(res.message || '网络异常，请稍后重试', '', 2000)
+          }
         })
         .catch(e => {})
     },
@@ -322,14 +332,14 @@ export default {
       this.$set(this.shopObj, 'phoneId', val)
       this.$set(this.shopObj, 'phone', phone)
     },
-    storeSelectChange(val, name) {
+    storeSelectChange(val, name, isTips = false) {
       this.$set(this.shopObj, 'storeUniqueCode', val)
       this.$set(this.shopObj, 'name', name)
       // 触发校验 门店编码是否正确
-      this.storeValidator()
+      this.storeValidator(isTips)
       this.getMobileList()
     },
-    storeValidator() {
+    storeValidator(isTips = false) {
       if (this.isFirstSure) return
       console.log('----storeValidator:', this.shopObj)
       if (!this.shopObj.storeUniqueCode || !this.shopObj.name) {
@@ -337,18 +347,29 @@ export default {
         return
       }
       const store = (this.storeList || []).find(item => item.storeUniqueCode === this.shopObj.storeUniqueCode)
+      console.log('----storeValidator-store:', store)
       if (!store) {
         this.$set(this.errMsgObj, 'errName', '请输入正确的门店编码')
+        if (isTips) {
+          showTip('请输入正确的门店编码', '', 2000)
+        }
         return
       }
       if (!store.canBeBound) {
         this.$set(this.errMsgObj, 'errName', store.canNotBoundReason || '请输入正确的门店编码')
+        if (isTips) {
+          showTip(store.canNotBoundReason || '请输入正确的门店编码', '', 2000)
+        }
+        return
       }
       this.$set(this.errMsgObj, 'errName', null)
     },
     getStoreListByStoreCode(code) {
       // code不存在, 或者code里包含（, 不查接口
-      if (!code || code.indexOf('（') !== -1 || code.indexOf(':') !== -1) return
+      if (!code || code.indexOf('（') !== -1 || code.indexOf(':') !== -1) {
+        this.$set(this.errMsgObj, 'errName', '请输入正确的门店编码')
+        return
+      }
       uni.showLoading()
       listStoreByStoreCodeApi({ storeCode: code }).then(ret => {
         uni.hideLoading()
@@ -359,6 +380,9 @@ export default {
           }))
           if (this.storeList.length > 1) {
             // 查出数量大于1个, 弹出下拉, 让用户选择
+            // 如果只有1个, 默认选中
+            const store = this.storeList[0]
+            this.storeSelectChange(store.storeUniqueCode, store.label, true)
             setTimeout(() => {
               // 打开提示蒙层
               this.hidePopper = false
@@ -372,7 +396,7 @@ export default {
               val = store.storeUniqueCode
               name = store.label
             }
-            this.storeSelectChange(val, name)
+            this.storeSelectChange(val, name, true)
           }
         } else {
           this.storeSelectChange('', '')
@@ -423,6 +447,7 @@ export default {
     },
     // 校验表单-电话
     tapInputTel() {
+      this.hidePopper = true
       this.storeValidator()
       if (this.mobileList.length > 1) {
         this.reSelectPhone()
@@ -439,6 +464,7 @@ export default {
     }, 100),
     // 校验表单-电话
     blurTel() {
+      this.hidePopper = true
       const tel = this.shopObj.phone
       const phoneStr = filterSpaceAll(tel).replace(/[^0-9-]/g, '')
       this.$set(this.shopObj, 'phone', phoneStr)
@@ -466,6 +492,7 @@ export default {
     },
     // 校验表单-图形验证码
     tapInputPic() {
+      this.hidePopper = true
       this.storeValidator()
       this.validateTel()
       setTimeout(() => {
@@ -479,6 +506,7 @@ export default {
     }, 100),
     // 校验表单-图形验证码
     blurPic() {
+      this.hidePopper = true
       const picValide = this.shopObj.picValide
       if (picValide) {
         this.$set(this.shopObj, 'picValide', picValide)
@@ -503,6 +531,7 @@ export default {
 
     // 校验表单-短信验证码
     tapInputMessage() {
+      this.hidePopper = true
       // 触发校验 门店编码是否正确
       this.storeValidator()
       this.validateTel()
@@ -520,6 +549,7 @@ export default {
     }, 100),
     // 校验表单-短信验证码
     blurMessage() {
+      this.hidePopper = true
       const messageValide = this.shopObj.messageValide
       const messageValue = filterSpaceAll(messageValide).replace(/[^0-9]/g, '')
       this.$set(this.shopObj, 'messageValide', messageValue)
@@ -542,6 +572,7 @@ export default {
     },
     // 更换手机号
     reSelectPhone() {
+      this.hidePopper = true
       this.showActionSheet = true
     },
     valideTypeBtnConcels() {
@@ -568,6 +599,7 @@ export default {
     },
     submit() {
       const that = this
+      this.hidePopper = true
       if (that.isSubmiting) return
       that.isSubmiting = true
       // 最终校验
@@ -594,9 +626,16 @@ export default {
           !errMessageValide
         )
       ) {
+        console.log('----submit拦截：', that.shopObj)
         that.isSubmiting = false
         return
       }
+      console.log('----submit通过：', that.shopObj)
+      console.log('----submit通过1：', {
+        smsCode: that.shopObj.messageValide,
+        storeUniqueCode: that.shopObj.storeUniqueCode,
+        phoneId: that.shopObj.phoneId
+      })
       // 校验完成
       const func = that.isReBinding ? rebindStoreApi : bindStoreApi
       func({
@@ -607,7 +646,8 @@ export default {
         .then(res => {
           if (res.status) {
             setTimeout(() => {
-              showTip('绑定成功', '', 2000)
+              const msg = that.isReBinding ? '换绑成功' : '绑定成功'
+              showTip(msg, '', 2000)
               that.isSubmiting = false
               uni.navigateTo({
                 url: that.$urls.SHOP_BIND_LIST
@@ -616,7 +656,7 @@ export default {
           } else {
             this.submitFailTitle = res.message || '网络异常，请稍后重试'
             this.$refs.dialogSubmitType.open()
-            // showTip(res.message || '网络异常，请稍后重试', '', 2000)
+            showTip(res.message || '网络异常，请稍后重试', '', 2000)
             that.isSubmiting = false
           }
         })
