@@ -329,7 +329,8 @@ export default {
             const result = res.result || []
             const sheetAllIncrement = []
             result.forEach(item => {
-              this.selectIncrements.forEach(i => {
+              // eslint-disable-next-line no-unused-expressions
+              this.selectIncrements?.forEach(i => {
                 if (i.serviceType === item.serviceType) {
                   if ([SERVICE_TYPE.DAI_SHOU, SERVICE_TYPE.DAO_FU, SERVICE_TYPE.BAO_JIA].includes(item.serviceType)) {
                     item.inputMoney = i.inputMoney
@@ -583,12 +584,14 @@ export default {
                 serviceType: SERVICE_TYPE.DAI_SHOU,
                 inputMoney: item.incrementValue
               }
-            } else if (item.incrementType === '3') {
+            }
+            if (item.incrementType === '3') {
               return {
                 serviceType: SERVICE_TYPE.DAO_FU,
                 inputMoney: item.incrementValue
               }
-            } else if (item.incrementType === '6') {
+            }
+            if (item.incrementType === '6') {
               return {
                 serviceType: SERVICE_TYPE.BAO_JIA,
                 inputMoney: item.incrementValue
@@ -651,7 +654,8 @@ export default {
       // const appreciationList = this.courierList[this.selectCourier].segmentInfo.serviceInfos.filter(item => { return item.isSelected })
       const appreciationList = []
       // const selectedService = this.courierList[this.selectCourier].segmentInfo.serviceInfos.filter(i => { return i.isSelected }).map(j => j.serviceType)
-      this.selectIncrements.forEach(item => {
+      // eslint-disable-next-line no-unused-expressions
+      this.selectIncrements?.forEach(item => {
         if (
           [SERVICE_TYPE.DAI_SHOU, SERVICE_TYPE.BAO_JIA, SERVICE_TYPE.DAO_FU].includes(item.serviceType) &&
           item.inputMoney
@@ -889,7 +893,8 @@ export default {
           electronicAccountId: eface.electronicAccount,
           electronicAccountType: eface.platformType
         }
-        this.selectIncrements.forEach(item => {
+        // eslint-disable-next-line no-unused-expressions
+        this.selectIncrements?.forEach(item => {
           if (
             [SERVICE_TYPE.DAI_SHOU, SERVICE_TYPE.BAO_JIA, SERVICE_TYPE.DAO_FU].includes(item.serviceType) &&
             item.inputMoney
@@ -911,16 +916,14 @@ export default {
             } else {
               payType = 3
             }
-          } else {
-            if (item.isChecked) {
-              appreciationList.push({
-                serviceCode: item.serviceCode,
-                serviceName: item.serviceName,
-                serviceType: item.serviceType,
-                appreciationParamValue: null,
-                appreciationParamType: null
-              })
-            }
+          } else if (item.isChecked) {
+            appreciationList.push({
+              serviceCode: item.serviceCode,
+              serviceName: item.serviceName,
+              serviceType: item.serviceType,
+              appreciationParamValue: null,
+              appreciationParamType: null
+            })
           }
         })
         let supportFlag = false
@@ -1323,7 +1326,8 @@ export default {
             uni.hideLoading()
           }
         }) // 打印结束 释放按钮
-
+        this.close()
+        this.$emit('refresh')
         app.globalData.isPrintOk = false
       } catch (e) {
         console.warn('调用打印接口失败：', e)
