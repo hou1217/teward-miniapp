@@ -1,6 +1,14 @@
 <template>
   <view class="container">
     <view class="valueAdd">
+      <!--      <view v-if="isShowMonth" class="item">-->
+      <!--        <view class="item-wrap">-->
+      <!--          <view class="item-title">月结（未勾选时默认其它支付方式，可直接打单）</view>-->
+      <!--          <view class="item-value">-->
+      <!--            <zto-switch :checked="selectType" @change="selectTypeChange($event)"></zto-switch>-->
+      <!--          </view>-->
+      <!--        </view>-->
+      <!--      </view>-->
       <template v-for="item in incrementList">
         <view v-if="isShowDaoItem(item)" class="item">
           <view class="item-wrap">
@@ -180,6 +188,14 @@ export default {
             } else {
               this.incrementList = res.result || []
             }
+            if (['SF', 'ZJS', 'EMS'].includes(this.selectSheet.expressNo)) {
+              this.incrementList.push({
+                serviceCode: 'month',
+                serviceName: '月结（未勾选时默认其它支付方式，可直接打单）',
+                serviceType: 999
+              })
+            }
+            this.setDefault()
           } else {
             uni.showToast({
               title: res.message,
@@ -274,15 +290,18 @@ export default {
       this.$nextTick(() => {
         this.incrementList.forEach(item => {
           this.selectIncrements.forEach(i => {
-            if (i.serviceType === item.serviceType) {
+            if (i.serviceType === item.serviceType && i.isChecked) {
               if (item.serviceType === SERVICE_TYPE.DAI_SHOU) {
                 this.daishouMoney = i.inputMoney || ''
-              } else if (item.serviceType === SERVICE_TYPE.DAO_FU) {
+                this.isDaiShou = true
+              } else if (item.serviceType === SERVICE_TYPE.DAO_FU && i.isChecked) {
                 this.daofuMoney = i.inputMoney || ''
-              } else if (item.serviceType === SERVICE_TYPE.BAO_JIA) {
+                this.isDaoFu = true
+              } else if (item.serviceType === SERVICE_TYPE.BAO_JIA && i.isChecked) {
                 this.baojiaMoney = i.inputMoney || ''
+                this.isBaojia = true
               }
-              this.$set(item, 'isChecked', i.isChecked)
+              this.$set(item, 'isChecked', i.isChecked || false)
             }
           })
         })

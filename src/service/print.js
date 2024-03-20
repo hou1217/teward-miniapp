@@ -429,6 +429,7 @@ export default {
         }
       } else {
         const eface = this.efaceList[this.selectEface]
+        if (eface === undefined || eface === null || eface === '') return
         // const appreciationList = this.efaceList[this.selectEface].segmentInfo.serviceInfos.filter(item => { return item.isSelected })
         const appreciationList = []
         let tbSheetInfo = {
@@ -544,12 +545,12 @@ export default {
             null,
           shareId: eface?.shareFlag ? (eface?.type === 'pu' ? eface.electronicId : eface.id) : null,
           version: '4',
-          shareSheetType: eface.shareFrom || '',
-          takeSiteName: eface.siteName || '',
-          takeSiteCode: eface.siteCode || '',
+          shareSheetType: eface && eface.shareFrom ? eface.shareFrom : '',
+          takeSiteName: eface && eface.siteName ? eface.siteName : '',
+          takeSiteCode: eface && eface.siteCode ? eface.siteCode : '',
           payType:
-            eface.expressNo === 'SF' || eface.expressNo === 'EMS' || eface.expressNo === 'ZJS'
-              ? eface.selectType
+            eface?.expressNo === 'SF' || eface?.expressNo === 'EMS' || eface?.expressNo === 'ZJS'
+              ? eface?.selectType
                 ? 3
                 : 1
               : 3

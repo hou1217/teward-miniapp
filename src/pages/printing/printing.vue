@@ -48,6 +48,7 @@
       :is-courier="isCourier"
       :isSafeArea="false"
       @close="closePrintPop"
+      @refresh="refreshEvent"
     ></print-pop>
     <!-- 数据为空时 -->
     <empty v-if="!isLogin" :is-empty="isEmpty"></empty>
@@ -156,9 +157,11 @@ export default {
     if (!app.globalData.store.getters.mobile) {
       return
     }
+    this.printing.onPullDownRefreshEvent()
     uni.setStorageSync('choicePhoneList', [])
   },
   onShow() {
+    this.selectIncrement = []
     this.selectIncrement = app.globalData.store.getters.selectIncrement || []
     console.log('onShow this.selectIncrement======', this.selectIncrement)
     const pages = getCurrentPages()
@@ -413,7 +416,7 @@ export default {
             return
           }
 
-          this.printing.onPullDownRefreshEvent()
+          // this.printing.onPullDownRefreshEvent()
         }
       }
       const loginRes = this.$handleUserLogin(false)

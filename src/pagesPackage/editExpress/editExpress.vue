@@ -340,7 +340,8 @@ export default {
       money: '',
       incrementVisible: false,
       type: '',
-      incrementPlaceholder: ''
+      incrementPlaceholder: '',
+      listItem: {}
     }
   },
   /**
@@ -348,7 +349,7 @@ export default {
    */
   onLoad(options) {
     const address = JSON.parse(options.list) // 获取 region 组件
-
+    this.listItem = address
     // this.region = this.$mp.page.selectComponent('#region');
     this.getOrderDetail(address)
   },
@@ -456,7 +457,7 @@ export default {
     async getOrderDetail(list) {
       try {
         const res = await selectOrderInfoV2({
-          id: list.id,
+          id: list.kdgjOrderId,
           shopId: list.shopId
         })
 
@@ -985,12 +986,17 @@ export default {
           province: address.recProvince,
           city: address.recCity,
           district: address.recCounty,
-          address: address.recAddress,
-          goodsList: address.goodsList
+          address: address.recAddress
         },
         remark: address.sellerMessage,
-        weight: address.weight,
-        goodsList: address.goodsList
+        weight: address.weight / 1000,
+        goodsList: [
+          {
+            name: address.title,
+            detail: this.listItem.goodInfos?.[0].skuPropertiesName,
+            num: address.num
+          }
+        ]
       }
       const senderObj = {
         name: address.sendMan,
@@ -1003,7 +1009,7 @@ export default {
       const params = {
         receive: receiveObj,
         sender: senderObj,
-        kdgjOrderId: address.kdgjOrderId
+        kdgjOrderId: address.orderId
       }
       storeOrderUpdateApi(params).then(res => {
         if (res.status) {

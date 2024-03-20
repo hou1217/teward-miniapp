@@ -14,5 +14,21 @@ export const queryServiceForPrintApi = params => {
 }
 // 获取运单号
 export const getBillCodeAheadApi = params => {
-  return invokeAuthenticateMore(`${baseUrl}/getBillCodeAhead`, { data: params }, '1')
+  return invokeAuthenticateMore(`${baseUrl}/getBillCodeAhead`, { data: params }, '5')
+}
+// 小程序蓝牙选择打印
+export const bluetoothPrintApi = params => {
+  return invokeAuthenticateMore(`${baseUrl}/bluetoothPrint`, { data: params }, '1')
+}
+// 小程序蓝牙原单重打打印
+export const bluetoothRePrintApi = params => {
+  return invokeAuthenticateMore(`${baseUrl}/bluetoothRePrint`, { data: params }, '1')
+}
+// 小程序云打印选择打印
+export const cloudPrintApi = params => {
+  return invokeAuthenticateMore(`${baseUrl}/cloudPrint`, { data: params }, '1')
+}
+// 小程序云打印原单重打
+export const cloudPrintRePrintApi = params => {
+  return invokeAuthenticateMore(`${baseUrl}/cloudPrintRePrint`, { data: params }, '1')
 }

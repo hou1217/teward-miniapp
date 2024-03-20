@@ -12,7 +12,7 @@
                 list.agentStatus !== 10 &&
                 list.agentStatus !== 1 &&
                 list.agentStatus !== 3 &&
-                list.plateFormId === 'LocalOffline'
+                (list.platformId === 'LocalOffline' || list.platformId === 'LocalStore')
             "
             class="cont"
             @tap.stop.prevent="handleEditExpress"
@@ -50,7 +50,7 @@
             >删除订单</view
           >
           <view
-            v-if="(list.agentStatus === 0 || list.agentStatus === 2) && !get_face"
+            v-if="(list.agentStatus === 0 || list.agentStatus === 2) && !get_face && list.platformId !== 'LocalStore'"
             class="cont"
             @tap="submitSupplier"
             >提交给供货商</view
@@ -941,6 +941,19 @@ export default {
       // 	return item.isSelected;
       // });
       const appreciationList = []
+      let tbSheetInfo = {
+        expressCode: '',
+        sendProv: '',
+        sendCity: '',
+        sendCountry: '',
+        sendAddress: '',
+        siteCode: '',
+        shopId: '',
+        sheetType: '',
+        taobaoAppreciationCode: '',
+        taobaoAppreciationName: '',
+        taoBaoAppreciationParmInfos: []
+      }
       if (eface && eface.type === 'cainiao') {
         tbSheetInfo = {
           expressCode: eface.expressCode,
@@ -994,21 +1007,10 @@ export default {
 
       const param = {
         orderIds: JSON.stringify(orderIds),
-        appreciationParmInfos: appreciationList,
-        electronicAccount: {
-          expressNo: eface?.expressCode || eface?.expressNo || 'ZTO',
-          shareId: eface && eface.shareFlag ? (eface && eface.type === 'pu' ? eface.electronicId : eface.id) : null,
-          siteCode: eface.siteCode,
-          siteName: eface?.siteName || '',
-          shopId: eface.shopId,
-          sheetType: eface.segmentInfo.sheetType,
-          provinceName: eface.shipInfos[0].sendProv,
-          cityName: eface.shipInfos[0].sendCity,
-          countryName: eface.shipInfos[0].sendCountry,
-          address: eface.shipInfos[0].sendAddress,
-          shareFrom: eface?.shareFrom,
-          shareId: item.id || null
-        },
+        // payType: eface.payType ? eface.payType.toString() : '3',
+        expressNo: eface?.expressCode || eface?.expressNo || 'ZTO',
+        appreciationParmInfos: JSON.stringify(appreciationList),
+        tbSheetInfo: JSON.stringify(tbSheetInfo),
         staffCode: eface && eface.type === 'xie' ? eface.staffCode || eface.shareSheetAccount : '',
         offLineSheetId:
           eface && eface.type === 'pu' ? eface.companyId : eface && eface.type === 'cainiao' ? eface.id : '',
@@ -1020,9 +1022,11 @@ export default {
             : eface && eface.type === 'xie'
             ? 4
             : '',
-
-        version: '5',
+        shareId: eface && eface.shareFlag ? (eface && eface.type === 'pu' ? eface.electronicId : eface.id) : null,
+        version: '4',
         shareSheetType: eface?.shareFrom || '',
+        takeSiteName: eface?.siteName || '',
+        takeSiteCode: eface?.siteCode || '',
         payType:
           eface?.expressNo === 'SF' || eface?.expressNo === 'EMS' || eface?.expressNo === 'ZJS'
             ? eface?.selectType
@@ -1030,7 +1034,7 @@ export default {
               : 1
             : 3
       }
-      const res = await getBillCodeAheadApi(param)
+      const res = await getMailNo(param)
       uni.hideLoading()
       this.efaceShow = false
       if (res.status) {
@@ -2156,29 +2160,19 @@ export default {
     async getBillCode(item) {
       try {
         const list = this.list
-        const request = {
-          orderIds: [list.tid],
-          electronicAccount: {
-            provinceName: item.provinceName,
-            cityName: item.cityName,
-            countryName: item.countryName,
-            address: item.address,
-            shopId: item.shopId,
-            vendorCode: item.vendorCode,
-            vendorName: item.vendorName,
-            siteCode: item.siteCode,
-            siteName: item.siteName,
-            shareFrom: item.shareFrom,
-            sheetType: item.sheetType,
-            electronicAccountId: item.electronicAccount || item.shareSheetAccount,
-            electronicAccountType: `${item.electronicType}` || `${item.sheetType}`,
-            expressNo: item.expressCode,
-            exressName: item.electronicName,
-            shareId: item.id || null
-          },
-          version: '5 '
-        }
-        const res = await getBillCodeAheadApi(request)
+        const request = JSON.stringify({
+          orderCode: list.tid,
+          electronicAccount: item.electronicAccount || item.shareSheetAccount,
+          electronicType: `${item.electronicType}` || `${item.sheetType}`,
+          expressCode: item.expressCode,
+          exressName: item.electronicName,
+          shareId: item.id || null,
+          version:
+            app.globalData.store.getters.grayMap && app.globalData.store.getters.grayMap.miniElectronic ? '3' : '2'
+        })
+        const res = await getMailNo({
+          request
+        })
 
         if (res.status) {
           if (res.result.errorList.length > 0) {
