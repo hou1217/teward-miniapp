@@ -188,13 +188,13 @@ export default {
             } else {
               this.incrementList = res.result || []
             }
-            if (['SF', 'ZJS', 'EMS'].includes(this.selectSheet.expressNo)) {
-              this.incrementList.push({
-                serviceCode: 'month',
-                serviceName: '月结（未勾选时默认其它支付方式，可直接打单）',
-                serviceType: 999
-              })
-            }
+            // if (['SF', 'ZJS', 'EMS'].includes(this.selectSheet.expressNo)) {
+            //   this.incrementList.push({
+            //     serviceCode: 'month',
+            //     serviceName: '月结（未勾选时默认其它支付方式，可直接打单）',
+            //     serviceType: 999
+            //   })
+            // }
             this.setDefault()
           } else {
             uni.showToast({

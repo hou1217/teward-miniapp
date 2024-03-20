@@ -326,7 +326,20 @@ export default {
       })
         .then(res => {
           if (res.status) {
-            this.sheetAllIncrement = res.result || []
+            const result = res.result || []
+            const sheetAllIncrement = []
+            result.forEach(item => {
+              this.selectIncrements.forEach(i => {
+                if (i.serviceType === item.serviceType) {
+                  if ([SERVICE_TYPE.DAI_SHOU, SERVICE_TYPE.DAO_FU, SERVICE_TYPE.BAO_JIA].includes(item.serviceType)) {
+                    item.inputMoney = i.inputMoney
+                  }
+                  item.isChecked = i.isChecked
+                }
+              })
+              sheetAllIncrement.push(item)
+            })
+            this.sheetAllIncrement = [...sheetAllIncrement]
             this.setDefault()
           } else {
             uni.showToast({
@@ -542,13 +555,13 @@ export default {
       const arr = []
       this.sheetAllIncrement.forEach(item => {
         this.orderIncrementInfos.forEach(i => {
-          if (i.serviceType === item.serviceType) {
+          if (i && i.serviceType === item.serviceType) {
             if ([SERVICE_TYPE.DAI_SHOU, SERVICE_TYPE.DAO_FU, SERVICE_TYPE.BAO_JIA].includes(item.serviceType)) {
               item.inputMoney = i.inputMoney
             }
-            arr.push(item)
           }
         })
+        arr.push(item)
       })
       this.$nextTick(() => {
         this.selectIncrements = [...arr]
@@ -564,7 +577,26 @@ export default {
         if (this.isBatchPrint || this.isRepeat) {
           this.selectIncrements = null
         } else {
-          this.orderIncrementInfos = this.printData[0]?.orderIncrementInfos || this.selectIncrement
+          const orderIncrementList = (this.printData[0]?.orderIncrementInfos || []).map(item => {
+            if (item.incrementType === '1') {
+              return {
+                serviceType: SERVICE_TYPE.DAI_SHOU,
+                inputMoney: item.incrementValue
+              }
+            } else if (item.incrementType === '3') {
+              return {
+                serviceType: SERVICE_TYPE.DAO_FU,
+                inputMoney: item.incrementValue
+              }
+            } else if (item.incrementType === '6') {
+              return {
+                serviceType: SERVICE_TYPE.BAO_JIA,
+                inputMoney: item.incrementValue
+              }
+            }
+            return null
+          })
+          this.orderIncrementInfos = orderIncrementList || this.selectIncrement
           this.setDefault()
         }
         if (!this.isGetMail && !this.isCourier) {
@@ -811,6 +843,7 @@ export default {
       } else if (this.printData.length === 1 && this.printData[0].billInfo) {
         param = {
           orderIds,
+          printChannel: app.globalData.store.getters.userLastPrinter.flag === 0 ? 10 : 12,
           sheetMode: app.globalData.store.getters.printTemplate
             ? app.globalData.store.getters.printTemplate.sheetMode
             : 'PRINT_SHEET',
