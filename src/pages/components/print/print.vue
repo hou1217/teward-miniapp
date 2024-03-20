@@ -20,7 +20,7 @@
         <!-- 待打印 -->
         <view v-if="print" class="order_time">{{ item.platformOrderDate }}</view>
         <!-- 已打印 -->
-        <view v-else class="order_time">打印：{{ item.printDate }} ({{ item.printCount }} 次)</view>
+        <view v-else class="order_time">打印：{{ item.printDate }} ({{ item.printCounts }} 次)</view>
 
         <view class="send_name" v-if="item.senderNickName && item.plateFormID !== '淘宝订单'">
           <text>来自：</text>
@@ -43,14 +43,22 @@
         </view>
         <view class="express_billcode-right" v-if="print">已取号</view>
         <view class="express_billcode-right" v-if="!print && item.blProb === 1">问题件</view>
-        <view class="express_billcode-right" v-if="!print && item.billStatus === 1 && item.orderStatus === 2"
+        <view
+          class="express_billcode-right"
+          v-if="!print && item.billInfo && item.billInfo.billStatus === 1 && item.orderStatus === 2"
           >待发货</view
         >
-        <view class="express_billcode-right" v-if="!print && item.billStatus === 1 && item.orderStatus === 3"
+        <view
+          class="express_billcode-right"
+          v-if="!print && item.billInfo && item.billInfo.billStatus === 1 && item.orderStatus === 3"
           >待揽收</view
         >
-        <view class="express_billcode-right" v-if="!print && item.billStatus === 2">运输中</view>
-        <view class="express_billcode-right" v-if="!print && item.billStatus === 3">已签收</view>
+        <view class="express_billcode-right" v-if="!print && item.billInfo && item.billInfo.billStatus === 2"
+          >运输中</view
+        >
+        <view class="express_billcode-right" v-if="!print && item.billInfo && item.billInfo.billStatus === 3"
+          >已签收</view
+        >
       </view>
       <view class="content-box" :data-ind="index" @tap.stop.prevent="onDetail">
         <image class="rec_img" src="/static/pages/images/shou.png"></image>
@@ -72,12 +80,12 @@
             >
           </view>
           <view class="increment-list" v-if="item.billInfo && item.billInfo.billCode">
-            <view class="increment-column" v-for="item2 in item.billInfo.billIncrementDtoList" :key="item2.id">{{
+            <view class="increment-column" v-for="item2 in item.billIncrementInfos" :key="item2.incrementType">{{
               getIncrement2(item2)
             }}</view>
           </view>
           <view class="increment-list" v-else>
-            <view class="increment-column" v-for="item2 in item.orderIncrementList" :key="item2.id">{{
+            <view class="increment-column" v-for="item2 in item.orderIncrementInfos" :key="item2.incrementType">{{
               getIncrement(item2)
             }}</view>
           </view>
@@ -95,10 +103,10 @@
       </view>
 
       <view class="orderItemBottom">
-        <view v-if="print || (!print && !(item.plateFormID === 'miniapp' && item.platStatus === '0'))" class="rec_more">
+        <view v-if="print || (!print && !(item.platformId === 'miniapp' && item.platStatus === '0'))" class="rec_more">
           <image
             class="rec_more_image"
-            v-if="item.platStatus !== '0' && item.plateFormId !== 'TaoBao'"
+            v-if="item.platStatus !== '0' && item.platformId !== 'TaoBao'"
             :data-ind="index"
             :data-submit="item.platStatus === '0' || item.platStatus === '1' || item.platStatus === '88'"
             @tap.stop.prevent="onMore"
@@ -117,7 +125,7 @@
                 item.agentStatus !== 1 &&
                 item.agentStatus !== 3 &&
                 item.agentStatus !== 10 &&
-                item.plateFormId !== 'TaoBao'
+                item.platformId !== 'TaoBao'
             "
             @tap="showGetEface(item, index)"
           >
@@ -132,7 +140,7 @@
                 item.agentStatus !== 1 &&
                 item.agentStatus !== 3 &&
                 item.agentStatus !== 10 &&
-                item.plateFormId !== 'TaoBao'
+                item.platformId !== 'TaoBao'
             "
             :data-ind="index"
             @tap="submitCourierPrint"
@@ -1839,17 +1847,19 @@ export default {
       this.incrementVisible = false
     },
     getIncrement(item) {
-      if (item.increType === 1 || item.increType === 3 || item.increType === 6) {
-        return this.incrementList[item.increType] + '¥' + item.money
+      const incrementType = JSON.parse(item.incrementType)
+      if (incrementType === 1 || incrementType === 3 || incrementType === 6) {
+        return this.incrementList[incrementType] + '¥' + item.incrementValue
       } else {
-        return this.incrementList[item.increType]
+        return this.incrementList[incrementType]
       }
     },
     getIncrement2(item) {
-      if (item.increType === 12 || item.increType === 13 || item.increType === 14) {
-        return this.incrementList2[item.increType] + '¥' + item.increValue
+      const incrementType = JSON.parse(item.incrementType)
+      if (incrementType === 12 || incrementType === 13 || incrementType === 14) {
+        return this.incrementList2[incrementType] + '¥' + item.incrementValue
       } else {
-        return this.incrementList2[item.increType]
+        return this.incrementList2[incrementType]
       }
     },
     radioCourierChange(index) {
@@ -2464,25 +2474,25 @@ export default {
       // 	});
       // 	return;
       // }
-      uni.showLoading()
-      let resCheck = {}
-      if (plateFormId !== 'TaoBao') {
-        resCheck = await checkPrintOrderMini({
-          orderList: JSON.stringify(ids)
-        })
-        if (resCheck.status) {
-        } else {
-          uni.hideLoading()
-          uni.showModal({
-            title: '提示',
-            content: resCheck.message,
-            showCancel: false,
-            cancelColor: '#333333',
-            confirmColor: '#0659EE'
-          })
-          return
-        }
-      }
+      // uni.showLoading()
+      // let resCheck = {}
+      // if (plateFormId !== 'TaoBao') {
+      //   resCheck = await checkPrintOrderMini({
+      //     orderList: JSON.stringify(ids)
+      //   })
+      //   if (resCheck.status) {
+      //   } else {
+      //     uni.hideLoading()
+      //     uni.showModal({
+      //       title: '提示',
+      //       content: resCheck.message,
+      //       showCancel: false,
+      //       cancelColor: '#333333',
+      //       confirmColor: '#0659EE'
+      //     })
+      //     return
+      //   }
+      // }
       this.$emit('openEface', {
         data: printData,
         isGetMail: false,
@@ -3100,8 +3110,8 @@ export default {
           const shopIds = this.shopIdList
           let len = this.length
           array.forEach((item, i) => {
-            array[i].plateFormId = array[i].plateFormID
-            array[i].plateFormID = that.formatOrder(array[i].plateFormID)
+            array[i].plateFormId = array[i].platformId
+            array[i].plateFormID = that.formatOrder(array[i].platformId)
             const j = shopIds.indexOf(item.shopId)
             item.isTouchMove = false
 
