@@ -9,7 +9,7 @@
       <div v-for="(item, index) in storeList" :key="index" class="shop-item">
         <image
           class="top-img"
-          src="https://fscdn.zto.com/fs41/M0A/29/C3/CgRRbWXy4teARQoBAAAWgDAUlWg390.png"
+          src="https://fscdn.zto.com/fs41/M00/E2/5F/CgRReWX38g6AUasAAAAH-lbq2wM270.png"
           mode="aspectFit"
         />
         <div class="shop-item-eco">{{ item.storeName }} {{ item.storeUniqueCode }}</div>
