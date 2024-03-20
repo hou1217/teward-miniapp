@@ -218,7 +218,8 @@ export default {
       color: '#8B93A4',
       size: 28,
       maskClosable: true,
-      isSubmiting: false
+      isSubmiting: false,
+      isEditoringName: false
     }
   },
   watch: {},
@@ -367,9 +368,10 @@ export default {
     getStoreListByStoreCode(code) {
       // code不存在, 或者code里包含（, 不查接口
       if (!code || code.indexOf('（') !== -1 || code.indexOf(':') !== -1) {
-        this.$set(this.errMsgObj, 'errName', '请输入正确的门店编码')
+        // this.$set(this.errMsgObj, 'errName', '请输入正确的门店编码')
         return
       }
+
       uni.showLoading()
       listStoreByStoreCodeApi({ storeCode: code }).then(ret => {
         uni.hideLoading()
@@ -421,6 +423,7 @@ export default {
     // 校验表单-门店编码
     tapInputName() {
       setTimeout(() => {
+        this.isEditoringName = true
         this.isFocusName = true
       }, 300)
     },
@@ -439,7 +442,10 @@ export default {
         this.$set(this.shopObj, 'name', name)
       }
       // 获取storeUniqueCode
+      // if (this.isEditoringName) {
+      // }
       this.getStoreListByStoreCode(name)
+
       this.hidePopper = true
       setTimeout(() => {
         this.isFocusName = false
