@@ -831,7 +831,7 @@ export default {
       if (this.isRepeat) {
         param = {
           orderIds,
-          platformId: 'LocalStoreApp',
+          orderPlatformId: 'LocalStoreApp',
           sheetMode: app.globalData.store.getters.printTemplate
             ? app.globalData.store.getters.printTemplate.sheetMode
             : 'PRINT_SHEET',
@@ -856,7 +856,7 @@ export default {
       } else if (this.printData.length === 1 && this.printData[0].billInfo) {
         param = {
           orderIds,
-          platformId: 'LocalStoreApp',
+          orderPlatformId: 'LocalStoreApp',
           printChannel: app.globalData.store.getters.userLastPrinter.flag === 0 ? 10 : 12,
           sheetMode: app.globalData.store.getters.printTemplate
             ? app.globalData.store.getters.printTemplate.sheetMode
@@ -986,7 +986,7 @@ export default {
           orderIds,
           electronicAccount,
           privacyList,
-          platformId: 'LocalStoreApp',
+          orderPlatformId: 'LocalStoreApp',
           appreciationParamInfos: appreciationList,
           printer:
             app.globalData.store.getters.userLastPrinter.name ||
@@ -1428,8 +1428,7 @@ export default {
         senderId: this.selectAddress ? this.selectAddress.id : '',
         expressNo: eface?.expressNo,
         appreciationParamInfos: appreciationList,
-        orderPlatformId: 'LocalStore',
-        platformId: 'LocalStoreApp',
+        orderPlatformId: 'LocalStoreApp',
         payType
       }
       const res = await getBillCodeAheadApi(param)

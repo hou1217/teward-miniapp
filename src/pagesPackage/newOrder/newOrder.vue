@@ -1286,6 +1286,7 @@ export default {
       // })
       this.state = this.$store.getters
       this.selectIncrement = this.$store.getters.selectIncrement || []
+      console.log('this.selectIncrement====================', this.selectIncrement)
       this.handleCopyShow()
       this.setData({
         canSubmit: this.validateOrderInfo()
