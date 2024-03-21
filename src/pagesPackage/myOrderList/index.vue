@@ -82,7 +82,7 @@ import vanPopup from '@/components/popup/index'
 import ztoListEmpty from '../../components/zto-list-empty/zto-list-empty'
 import inviteOrderItem from './components/inviteOrderItem/inviteOrderItem'
 import { debounce } from '@/utils/util'
-import { bbkOrderList, sendCodeOrderList } from '@/utils/service'
+import { queryInviteOrderListApi } from '@/api/shortVersion'
 import { commonMixin } from '@/utils/mixins/commonMixin'
 
 const app = getApp()
@@ -233,52 +233,33 @@ export default {
         this.listMyReceiveOrder()
       }
     },
-    // 待发货的接口
+    // 待发货的接口 type类型：1-寄件码;2-邀请码
     listMySendOrderInterFace() {
-      const params = { pageNumber: this.pageNum, pageSize: this.pageSize, sendFlag: false }
-      if (this.options.from === 'invite') {
-        bbkOrderList(params)
-          .then(res => {
-            this.inviteList(res, 'unDeliver', 0)
-          })
-          .catch(err => {
-            this.isLoading = false
-            this.mescroll.endByPage(0, 0)
-          })
-      } else if (this.options.from === 'setcode') {
-        sendCodeOrderList(params)
-          .then(res => {
-            this.inviteList(res, 'unDeliver', 0)
-          })
-          .catch(err => {
-            this.isLoading = false
-            this.mescroll.endByPage(0, 0)
-          })
-      }
+      const params = { current: this.pageNum, pageSize: this.pageSize, sendFlag: false, type: 2 }
+      if (this.options.from === 'setcode') params.type = 1
+      queryInviteOrderListApi(params)
+        .then(res => {
+          this.inviteList(res, 'unDeliver', 0)
+        })
+        .catch(err => {
+          this.isLoading = false
+          this.mescroll.endByPage(0, 0)
+        })
     },
     // 已发货接口
     listMyReceiveOrder() {
-      const params = { pageNumber: this.pageNum, pageSize: this.pageSize, sendFlag: true }
-      if (this.options.from === 'invite') {
-        bbkOrderList(params)
-          .then(res => {
-            this.inviteList(res, 'deliver', 1)
-          })
-          .catch(err => {
-            this.isLoading = false
-            this.mescroll.endByPage(0, 0)
-          })
-      } else if (this.options.from === 'setcode') {
-        sendCodeOrderList(params)
-          .then(res => {
-            this.inviteList(res, 'deliver', 1)
-          })
-          .catch(err => {
-            this.isLoading = false
-            this.mescroll.endByPage(0, 0)
-          })
-      }
+      const params = { current: this.pageNum, pageSize: this.pageSize, sendFlag: true, type: 2 }
+      if (this.options.from === 'setcode') params.type = 1
+      queryInviteOrderListApi(params)
+        .then(res => {
+          this.inviteList(res, 'deliver', 1)
+        })
+        .catch(err => {
+          this.isLoading = false
+          this.mescroll.endByPage(0, 0)
+        })
     },
+
     inviteList(res, type, currentIndex) {
       let content
       if (currentIndex === 0) {
@@ -294,7 +275,7 @@ export default {
       if (this.options.from === 'invite') {
         list = result.list && Array.isArray(result.list) ? result.list : []
       } else if (this.options.from === 'setcode') {
-        list = result.inviteOrders && Array.isArray(result.inviteOrders) ? result.inviteOrders : []
+        list = result.list && Array.isArray(result.list) ? result.list : []
       }
 
       list = list.map(item => {
@@ -304,10 +285,10 @@ export default {
         if (item.sendDate) {
           item.sendDate = dayjs(item.sendDate).format('MM-DD HH:mm:ss')
         }
-        const senderCity = item.sendCity
-        const senderName = item.sendMan
-        const receiverCity = item.recCity
-        const receiverName = item.recMan
+        const senderCity = item.sender.sendCity
+        const senderName = item.sender.sendMan
+        const receiverCity = item.receiver.recCity
+        const receiverName = item.receiver.recMan
         const invitePerson = item.buyerNickName
         const wChatPhoto = item.wChatPhoto
         return { ...item, senderCity, senderName, receiverCity, receiverName, invitePerson, wChatPhoto, type }
@@ -332,7 +313,7 @@ export default {
 
     orderDetail(item) {
       const url = `${this.$urls.INVITE_ORDER_DEATIL}?from=${this.options.from ? this.options.from : ''}&&orderCode=${
-        item.tid ? item.tid : ''
+        item.kdgjOrderId ? item.kdgjOrderId : ''
       }&billCode=${item.billCode ? item.billCode : ''}`
       console.log('-----orderDetail:', url)
       uni.navigateTo({

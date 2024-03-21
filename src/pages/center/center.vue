@@ -102,9 +102,7 @@
             v-for="(innerItem, innerIndex) in outerItem.subMenu"
             :key="innerIndex"
             class="sub-menu-item"
-            :data-url="innerItem.url"
-            :data-eventid="innerItem.eventId"
-            @tap.stop.prevent="onNavigate"
+            @tap.stop.prevent="onNavigate(innerItem)"
           >
             <image :src="innerItem.image" />
 
@@ -165,6 +163,7 @@
 </template>
 <script module="f" lang="wxs" src="../../utils/filter.wxs"></script>
 <script>
+import { mapState, mapActions, mapMutations } from 'vuex'
 import vanPopup from '@/components/popup/index'
 import PrivacyPop from '@/components/privacyPop/privacyPopup.vue'
 
@@ -243,6 +242,10 @@ export default {
     }
   },
   computed: {
+    ...mapState({
+      isShopeVersionUser: state => state.shopVersion.isShopeVersionUser,
+      boundStores: state => state.shopVersion.boundStores
+    }),
     isShowWallet() {
       const { showWallet, needLogin } = this
       return !!(!needLogin && showWallet)
@@ -268,7 +271,8 @@ export default {
             menu.tool_my_agent,
             menu.reminder_settings,
             menu.services_feedback,
-            menu.online_services
+            menu.online_services,
+            menu.shopVersion
           ]
         }
       ]
@@ -307,6 +311,8 @@ export default {
     this.onShowClone3389()
   },
   methods: {
+    ...mapMutations(['SET_IS_SHOP_VERSION_USER', 'SET_BOUND_STORES']),
+    ...mapActions(['GETBOUNDSTORE']),
     goKefu() {
       uni.navigateTo({
         url: `/pagesPackage/customerBusinessCard/checkLinkCode/checkLinkCode?shareCode=${this.shareCode}`
@@ -380,12 +386,14 @@ export default {
             const isRealName = res.result.realName
             const shopName = res.result.shopName //身份标签是否存在&&是否实名
 
-            const tags = res.result.tags && isRealName
-            this.setData({
-              hasMobile: app.globalData.store.getters.mobile,
-              isRealName: isRealName,
-              tipsShow: this.closed ? false : !isRealName || !tags
+            const tags = res.result.tags
+            this.$nextTick(() => {
+              this.hasMobile = app.globalData.store.getters.mobile
+              this.isRealName = isRealName
+              this.tipsShow = this.closed ? false : !isRealName || !tags
             })
+            this.SET_IS_SHOP_VERSION_USER(!!(tags === 9 || tags === '9') && isRealName)
+            console.log(this.isShopeVersionUser)
             console.log(this.tipsShow)
           } else {
             uni.showToast({
@@ -450,8 +458,8 @@ export default {
         return
       }
       this.isLoading = true
-      const url = e.currentTarget.dataset.url
-      const eventid = e.currentTarget.dataset.eventid
+      const url = e.url
+      const eventId = e.eventId
       const res = await this.$handleUserLogin()
       if (!url || !res) {
         setTimeout(() => {
@@ -467,10 +475,14 @@ export default {
           nickName: '微信用户'
         })
       }
-      this.jumpRouterUrl(url, eventid)
+      if (eventId === 'shopVersion') {
+        this.getShopVersionInfo(e)
+      } else {
+        this.jumpRouterUrl(url, eventId)
+      }
     },
-    jumpRouterUrl(url, eventid) {
-      if (eventid === 'online_services') {
+    jumpRouterUrl(url, eventId) {
+      if (eventId === 'online_services') {
         const h5Url = 'https://online.zto.com?configId=147be62c421f418abc96112dcdd04dae&pcType=clientDialog'
         uni.navigateTo({
           url: `${url}?url=${encodeURIComponent(h5Url)}`
@@ -480,6 +492,33 @@ export default {
           url: url
         })
       }
+    },
+    // 获取门店版信息
+    getShopVersionInfo(e) {
+      this.GETBOUNDSTORE({})
+        .then(des => {
+          console.log('----shopsInfo:', des)
+          if (des.status) {
+            const result = des.result || {}
+            const stores = result.hasBoundStore ? result.boundStoreList : undefined
+            // console.log('----shopsInfo11:', stores)
+            this.SET_BOUND_STORES(stores)
+            const url = e.url
+            const twoUrl = e.twoUrl
+            if (stores && stores.length > 0) {
+              uni.navigateTo({
+                url: twoUrl
+              })
+            } else {
+              uni.navigateTo({
+                url: url
+              })
+            }
+          }
+        })
+        .catch(err => {
+          console.log('----shopsInfo-err:', err)
+        })
     },
     /**
      * 跳转到个人信息

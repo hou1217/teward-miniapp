@@ -908,6 +908,15 @@
       "root": "my",
       "pages": [
         {
+          "path": "orderIncrement/orderIncrement",
+          "style": {
+            "enablePullDownRefresh": false,
+            "navigationBarTitleText": "增值服务",
+            "navigationBarTextStyle": "black",
+            "navigationBarBackgroundColor": "#FFF"
+          }
+        },
+        {
           "path": "feedback/feedback",
           "style": {
             "enablePullDownRefresh": false,
@@ -1174,8 +1183,16 @@
           }
         },
         {
-          "path": "common/tracks/track",
+          "path": "shopVersion/index",
           "style": {
+            "navigationBarTitleText": "绑定门店",
+            "enablePullDownRefresh": false
+          }
+        },
+        {
+          "path": "shopVersion/shopVersionList",
+          "style": {
+            "navigationBarTitleText": "门店信息",
             "enablePullDownRefresh": false
           }
         }

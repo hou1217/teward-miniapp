@@ -33,6 +33,19 @@
       @refresh="refreshEvent"
       @print="repeatEvent"
     ></moreOperations>
+    <print-pop
+      v-if="printPopVisible"
+      ref="printPop"
+      :btnList="btnList"
+      :print-data="printData"
+      :selectIncrement="selectIncrement"
+      :isRepeat="isRepeat"
+      :isBatchPrint="isBatchPrint"
+      :isGetMail="isGetMail"
+      :isSafeArea="false"
+      @close="closePrintPop"
+      @refresh="refreshEvent"
+    ></print-pop>
     <!-- 数据为空时 -->
     <empty v-if="!isLogin" :is-empty="isEmpty"></empty>
     <privacy-pop></privacy-pop>
@@ -47,11 +60,13 @@ import print from '../components/print/print'
 import moreOperations from '@/components/moreOperations/moreOperations'
 import PrivacyPop from '@/components/privacyPop/privacyPopup.vue'
 import { event } from '@/utils/util'
+import printPop from '@/components/print-pop/print-pop.vue'
 
 const today = new Date()
 const app = getApp()
 export default {
   components: {
+    printPop,
     PrivacyPop,
     searchTimeFilter,
     empty,
@@ -60,6 +75,19 @@ export default {
   },
   data() {
     return {
+      btnList: [
+        {
+          name: '立即打印',
+          event: 'print',
+          active: true
+        }
+      ],
+      selectIncrement: null,
+      printPopVisible: false,
+      printData: [],
+      isGetMail: false,
+      isRepeat: false,
+      isBatchPrint: false,
       isEmpty: true,
 
       // 列表数据为空时显示提示信息
@@ -119,7 +147,7 @@ export default {
         isLogin
       })
     }
-
+    this.selectIncrement = app.globalData.store.getters.selectIncrement || []
     if (app.globalData.tabbarIndex != 2) {
       this.refreshList()
     }
@@ -188,6 +216,9 @@ export default {
     }
   },
   methods: {
+    closePrintPop() {
+      this.printPopVisible = false
+    },
     changeSearch(e) {
       this.filterObj = {
         ...this.filterObj,
@@ -240,8 +271,13 @@ export default {
 
     // 原单重打
     repeatEvent(e) {
-      console.log('当前id', e.detail)
-      this.printing.handleSureReprintOrder(e)
+      console.log(e)
+      this.printData = e.data
+      this.isGetMail = e.isGetMail || false
+      this.isBatchPrint = e.isBatchPrint || false
+      this.isRepeat = e.isRepeat || false
+      this.printPopVisible = true
+      // this.printing.handleSureReprintOrder(e)
     },
 
     // 取消订单

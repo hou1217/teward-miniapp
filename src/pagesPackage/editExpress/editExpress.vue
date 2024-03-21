@@ -257,8 +257,9 @@ import iIcon from '@/components/icon/index'
 import iPopup from '@/components/popup/index'
 import region from '@/components/region/region'
 import { isBlank, isMobileOrTelAndVirtualTel, validateAddress, changeTel } from '@/utils/util'
-import { selectOrderInfoV2, editMiniOrder } from '@/utils/service'
+import { selectOrderInfoV2 } from '@/utils/service'
 import { batchAnalysisAddressEnhancedApi } from '@/api/address'
+import { storeOrderUpdateApi } from '@/api/shortVersion'
 
 const app = getApp()
 export default {
@@ -339,7 +340,8 @@ export default {
       money: '',
       incrementVisible: false,
       type: '',
-      incrementPlaceholder: ''
+      incrementPlaceholder: '',
+      listItem: {}
     }
   },
   /**
@@ -347,7 +349,7 @@ export default {
    */
   onLoad(options) {
     const address = JSON.parse(options.list) // 获取 region 组件
-
+    this.listItem = address
     // this.region = this.$mp.page.selectComponent('#region');
     this.getOrderDetail(address)
   },
@@ -455,7 +457,7 @@ export default {
     async getOrderDetail(list) {
       try {
         const res = await selectOrderInfoV2({
-          id: list.id,
+          id: list.kdgjOrderId,
           shopId: list.shopId
         })
 
@@ -977,29 +979,49 @@ export default {
         })
         return false
       }
-
-      editMiniOrder({
-        id: address.id,
-        sendMan: address.sendMan,
-        sendPhone: address.sendMobile || address.sendPhone,
-        sendProvince: address.sendProvince,
-        sendCity: address.sendCity,
-        sendCounty: address.sendCounty,
-        sendAddress: address.sendAddress,
-        recMan: address.recMan,
-        recPhone: address.recMobile || address.recPhone,
-        recProvince: address.recProvince,
-        recCity: address.recCity,
-        recCounty: address.recCounty,
-        recAddress: address.recAddress,
-        goodsType: address.title,
+      const increment = {
+        collectionMoney: address.collectionMoney || null, // 代收金额
+        topayMoney: address.topayMoney || null, // 到付金额
+        freightMoney: address.freightMoney || null // 报价金额
+      }
+      const receiveObj = {
+        receiver: {
+          name: address.recMan,
+          phone: address.recMobile || address.recPhone,
+          province: address.recProvince,
+          city: address.recCity,
+          district: address.recCounty,
+          address: address.recAddress
+        },
         remark: address.sellerMessage,
-        weight: address.weight,
-        collectionMoney: address.collectionMoney ? parseFloat(address.collectionMoney) : 0,
-        freightMoney: address.freightMoney ? parseFloat(address.freightMoney) : 0,
-        topayMoney: address.topayMoney ? parseFloat(address.topayMoney) : 0
-      }).then(res => {
+        weight: address.weight / 1000,
+        goodsList: [
+          {
+            name: address.title,
+            detail: this.listItem.goodInfos?.[0].skuPropertiesName,
+            num: address.num
+          }
+        ],
+        increment
+      }
+      const senderObj = {
+        name: address.sendMan,
+        phone: address.sendMobile || address.sendPhone,
+        province: address.sendProvince,
+        city: address.sendCity,
+        district: address.sendCounty,
+        address: address.sendAddress
+      }
+      const params = {
+        receive: receiveObj,
+        sender: senderObj,
+        kdgjOrderId: address.orderId
+      }
+      storeOrderUpdateApi(params).then(res => {
         if (res.status) {
+          const pages = getCurrentPages()
+          const prevPage = pages[pages.length - 2]
+          prevPage.$vm.refreshEvent()
           uni.navigateBack({
             delta: 1
           })

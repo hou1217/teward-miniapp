@@ -105,7 +105,7 @@
             :title="'保价金额'"
             :tips="'保价金额最多支持三万元'"
             :errorTips="errorBaoTips"
-            :placeholdStr="'请输入1-30000的整数'"
+            :placeholdStr="'请输入2-30000的整数'"
             :max="30000"
             @input="getInput($event, 'baojia')"
           ></zto-number-input>
@@ -363,8 +363,8 @@ export default {
         this.errorBaoTips = '请填写保价金额'
         return
       }
-      if (this.isBaojia && (baojiaMoney || baojiaMoney === 0) && (baojiaMoney < 1 || baojiaMoney > 30000)) {
-        showTip('保价金额需为1~30000元', '', 2000)
+      if (this.isBaojia && (baojiaMoney || baojiaMoney === 0) && (baojiaMoney < 2 || baojiaMoney > 30000)) {
+        showTip('保价金额需为2~30000元', '', 2000)
         return
       }
 

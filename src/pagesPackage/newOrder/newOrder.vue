@@ -59,7 +59,7 @@
         <view class="submit-bar-btn">
           <view v-if="canSubmit" class="hobby-btn" @tap="submitOrder">{{ hobbyText }}</view>
           <view v-else class="disable hobby-btn">{{ hobbyText }}</view>
-          <view v-if="canSubmit" class="submit-btn" @tap="saveOrder">保存订单</view>
+          <view v-if="canSubmit" class="submit-btn" @tap="saveOrder('save')">保存订单</view>
           <view v-else class="disable submit-btn">保存订单</view>
         </view>
       </view>
@@ -78,7 +78,12 @@
           <view class="PrinterTotol">
             <text v-if="hobbyText !== '直接打印'" @tap="handleNowPrint">直接打印</text>
             <text v-if="hobbyText !== '提交给快递员打印'" @tap="handleCourierShow">提交给快递员打印</text>
-            <text v-if="hobbyText !== '提交给供货商'" data-str="supplier" @tap="handleSupplierShow">提交给供货商</text>
+            <text
+              v-if="hobbyText !== '提交给供货商' && !isShopeVersionUser"
+              data-str="supplier"
+              @tap="handleSupplierShow"
+              >提交给供货商</text
+            >
           </view>
           <view class="PrinterTotol close-btn">
             <text class="cancel" @tap.stop.prevent="handlePrintConfig">取消</text>
@@ -610,11 +615,25 @@
       <printerList v-if="printerListVisible" @close="onClosePrinterList" @linkPrinter="onLinkPrinter"></printerList>
     </van-popup>
     <privacy-pop></privacy-pop>
+    <print-pop
+      v-if="printPopVisible"
+      ref="printPop"
+      :btnList="btnList"
+      :print-data="printData"
+      :selectIncrement="selectIncrement"
+      :isRepeat="isRepeat"
+      :isBatchPrint="isBatchPrint"
+      :isGetMail="isGetMail"
+      :isCourier="isCourier"
+      :isSafeArea="true"
+      @close="closePrintPop"
+    ></print-pop>
   </block>
 </template>
 
 <script>
 // import iPopup from '@/components/popup/index'
+import printPop from '@/components/print-pop/print-pop'
 import yayunAlert from '@/components/yayunAlert/yayunAlert'
 import iIcon from '@/components/icon/index'
 import iAddressCard from '../components/addressCard/index'
@@ -634,8 +653,7 @@ import {
   getStaffInfoByCode,
   getCustomerUserInfo,
   getEorderSetting,
-  cloudPrintScan,
-  getUserElectrialInfoMini
+  cloudPrintScan
 } from '@/utils/service'
 import { getShareElectronicAccountAmountApi } from '@/api/sheetListManage/index'
 import { batchAnalysisAddressEnhancedApi } from '@/api/address'
@@ -652,6 +670,8 @@ import {
 import { BleUtil } from '@/service/blePrinter.js'
 import { safeStateMixin } from '@/utils/mixins/safeStateMixin'
 import PrivacyPop from '@/components/privacyPop/privacyPopup.vue'
+import { queryEleNoForPrintApi } from '@/api/print/print'
+import { mapMutations } from 'vuex'
 
 const app = getApp()
 const helpUrl =
@@ -667,11 +687,27 @@ export default {
     iAddressCard,
     vanPopup,
     printerList,
-    yayunAlert
+    yayunAlert,
+    printPop
   },
   mixins: [safeStateMixin],
   data() {
     return {
+      isShopeVersionUser: false,
+      isCourier: false,
+      btnList: [
+        {
+          name: '立即打印',
+          event: 'print',
+          active: true
+        }
+      ],
+      selectIncrement: null,
+      printPopVisible: false,
+      printData: [],
+      isGetMail: false,
+      isRepeat: false,
+      isBatchPrint: false,
       efaceTipsVisible: false,
       send: {},
 
@@ -818,6 +854,7 @@ export default {
     if (!app.globalData.store.getters.mobile) {
       return
     }
+    this.getCustomerUserInfoQuery()
     this.getEfaceList()
     if (options.info) {
       // 打印详情页面点击再寄一单进入该页面
@@ -847,33 +884,6 @@ export default {
           })
         }
       }) // 获取用户上次打印偏好设置
-
-      // getUserHobby({
-      //     mode: '1'
-      // }).then((res) => {
-      //     if (res.status) {
-      //         console.log(res);
-      //         const hobbyObj = {
-      //             0: '直接打印',
-      //             1: '提交给快递员打印',
-      //             3: '提交给供货商'
-      //         };
-      //         this.setData({
-      //             faceAccount: {
-      //                 sheetAccount: res.result.sheetAccount,
-      //                 electronicType: res.result.electronicType === 0 ? 4 : res.result.electronicType,
-      //                 sheetCompany: res.result.sheetCompany,
-      //                 shareId: res.result.shareId || null
-      //             },
-      //             courierItem: {
-      //                 staffName: res.result.staffName,
-      //                 staffCode: res.result.staffCode,
-      //                 payType: res.result.payType
-      //             },
-      //             hobbyText: hobbyObj[res.result.preferenceValue]
-      //         });
-      //     }
-      // }); // 判断是否有未打单的数据，如果有则显示
 
       const orderData = uni.getStorageSync('orderData')
 
@@ -966,6 +976,31 @@ export default {
     }
   },
   methods: {
+    ...mapMutations(['SET_IS_SHOP_VERSION_USER']),
+    getCustomerUserInfoQuery() {
+      getCustomerUserInfo()
+        .then(res => {
+          if (res.status) {
+            const isRealName = res.result.realName
+            const tags = res.result.tags
+            this.SET_IS_SHOP_VERSION_USER(!!(tags === 9 || tags === '9') && isRealName)
+            this.isShopeVersionUser = !!(tags === 9 || tags === '9') && isRealName
+            console.log(this.isShopeVersionUser)
+          } else {
+            uni.showToast({
+              title: res.message,
+              icon: 'none',
+              mask: true
+            })
+          }
+        })
+        .catch(err => {
+          console.warn('查询用户基础资料失败', err)
+        })
+    },
+    closePrintPop() {
+      this.printPopVisible = false
+    },
     openEfaceTips() {
       this.efaceTipsVisible = true
     },
@@ -1076,34 +1111,40 @@ export default {
       //          if (shareAccount.status) {
       //              shareFaceList = shareAccount.result || [];
       //          }
-
-      getUserElectrialInfoMini({
-        callChannel: 'miniApp'
+      queryEleNoForPrintApi({
+        pageSize: this.pageSize,
+        current: this.current,
+        platformType: 4,
+        excludeShare: true,
+        platformId: 'LocalStore'
       })
         .then(res => {
           uni.hideLoading()
           if (res.status) {
-            // const shareFace =  shareFaceList.filter(item => { return item.sheetType === 1}).map(i => {
-            // 	return {...i, type: 'puShare'}
-            // })
-            // const courierShare =  shareFaceList.filter(item => { return item.sheetType !== 1}).map(i => {
-            // 	return {...i, type: 'xieShare'}
-            // })
-            const offlineSheetInfoList = res.result.offlineSheetInfoList.map(item => {
-              return { ...item, type: 'pu' }
+            this.courierList = res.list
+          } else {
+            uni.showToast({
+              title: res.message,
+              icon: 'none',
+              mask: true
             })
-            const customerProtocolInfos = res.result.customerProtocolInfos.map(item => {
-              return { ...item, type: 'xie' }
-            })
-            const taoBaoSheetInfoResponse = res.result.taoBaoSheetInfoResponse.taoBaoSheetInfo4PrintVOS.map(item => {
-              return { ...item, type: 'cainiao' }
-            })
-            this.efaceList = [...offlineSheetInfoList, ...customerProtocolInfos, ...taoBaoSheetInfoResponse]
-            this.courierList = [
-              ...res.result.customerProtocolInfos.filter(i => {
-                return !(i && i.shareFlag)
-              })
-            ]
+          }
+        })
+        .catch(err => {
+          uni.hideLoading()
+          console.warn('查询电子面单列表出错', err)
+        })
+      queryEleNoForPrintApi({
+        pageSize: this.pageSize,
+        current: this.current,
+        platformType: null,
+        excludeShare: false,
+        platformId: 'LocalStore'
+      })
+        .then(res => {
+          uni.hideLoading()
+          if (res.status) {
+            this.efaceList = res.list
           } else {
             uni.showToast({
               title: res.message,
@@ -1244,7 +1285,8 @@ export default {
       // 	console.log(this.receive)
       // })
       this.state = this.$store.getters
-
+      this.selectIncrement = this.$store.getters.selectIncrement || []
+      console.log('this.selectIncrement====================', this.selectIncrement)
       this.handleCopyShow()
       this.setData({
         canSubmit: this.validateOrderInfo()
@@ -1442,57 +1484,58 @@ export default {
 
     // 快递员弹窗开关
     handleCourierShow() {
-      this.closePrintConfig()
-      uni.showLoading({
-        title: '加载中',
-        mask: true
-      })
-      this.courierList = []
-      getUserElectrialInfoMini({
-        callChannel: 'miniApp'
-      })
-        .then(res => {
-          uni.hideLoading()
-          if (res.status) {
-            this.courierList = [
-              ...res.result.customerProtocolInfos.filter(i => {
-                return !(i && i.shareFlag)
-              })
-            ]
-            if (this.courierList.length === 0) {
-              uni.showModal({
-                title: '提示',
-                content: '你还没有与快递员建立协议关系，无法进行【提交给快递员】设置。如何与快递员建立协议关系？',
-                confirmText: '操作指南',
-                cancelColor: '#333333',
-                confirmColor: '#0659EE',
-
-                success(res) {
-                  if (res.confirm) {
-                    uni.navigateTo({
-                      url: `/pages/index/page/h5view/h5view?url=${encodeURIComponent(helpUrl)}`
-                    })
-                  } else if (res.cancel) {
-                  }
-                }
-              })
-              return false
-            }
-            this.setData({
-              courierShow: !this.courierShow
-            })
-          } else {
-            uni.showToast({
-              title: res.message,
-              icon: 'none',
-              mask: true
-            })
-          }
-        })
-        .catch(err => {
-          uni.hideLoading()
-          console.warn('查询协议快递员列表出错', err)
-        })
+      this.saveOrder('courier')
+      // this.closePrintConfig()
+      // uni.showLoading({
+      //   title: '加载中',
+      //   mask: true
+      // })
+      // this.courierList = []
+      // getUserElectrialInfoMini({
+      //   callChannel: 'miniApp'
+      // })
+      //   .then(res => {
+      //     uni.hideLoading()
+      //     if (res.status) {
+      //       this.courierList = [
+      //         ...res.result.customerProtocolInfos.filter(i => {
+      //           return !(i && i.shareFlag)
+      //         })
+      //       ]
+      //       if (this.courierList.length === 0) {
+      //         uni.showModal({
+      //           title: '提示',
+      //           content: '你还没有与快递员建立协议关系，无法进行【提交给快递员】设置。如何与快递员建立协议关系？',
+      //           confirmText: '操作指南',
+      //           cancelColor: '#333333',
+      //           confirmColor: '#0659EE',
+      //
+      //           success(res) {
+      //             if (res.confirm) {
+      //               uni.navigateTo({
+      //                 url: `/pages/index/page/h5view/h5view?url=${encodeURIComponent(helpUrl)}`
+      //               })
+      //             } else if (res.cancel) {
+      //             }
+      //           }
+      //         })
+      //         return false
+      //       }
+      //       this.setData({
+      //         courierShow: !this.courierShow
+      //       })
+      //     } else {
+      //       uni.showToast({
+      //         title: res.message,
+      //         icon: 'none',
+      //         mask: true
+      //       })
+      //     }
+      //   })
+      //   .catch(err => {
+      //     uni.hideLoading()
+      //     console.warn('查询协议快递员列表出错', err)
+      //   })
     },
 
     // 关闭快递员弹窗
@@ -2119,27 +2162,6 @@ export default {
                 collectionMoney: contents[0].data.order ? contents[0].data.order.collectionMoney : '',
                 freightMoney: contents[0].data.order ? contents[0].data.order.freightMoney : '',
                 topayMoney: contents[0].data.order ? contents[0].data.order.topayMoney : ''
-                //                            cpcl: thisPrintParam.printCPCL || null,
-                //                            billCode: contents[0].data.waybillCode,
-                //                            orderType: JSON.stringify(titleArr),
-                //                            showBillCode: contents[0].data.showBillCode,
-                //                            goods: contents[1].data.order ? contents[1].data.order.goodsTitleAndNum : null,
-                //                            sellerRemark: contents[1].data.order && contents[1].data.order.sellerRemark ? contents[1].data.order.sellerRemark : '',
-                //                            tid: contents[1].data.order ? contents[1].data.order.tid : null,
-                //                            bigPen: contents[0].data.routingInfo.routeCode,
-                //                            packgeName: contents[0].data.routingInfo.consolidation.name || '',
-                //                            printDate: utils.formatDate(current, '-', 'date'),
-                //                            recMan: rec.name,
-                //                            recPhone: rec.mobile == null ? rec.phone.replace(/♥/g, '*') : rec.mobile.replace(/♥/g, '*'),
-                //                            recAddress: rec.address.province + rec.address.city + rec.address.district + rec.address.detail,
-                //                            sendMan: sender.name,
-                //                            sendPhone: sender.mobile == null ? sender.phone : sender.mobile,
-                //                            sendAddress: sender.address.province + sender.address.city + sender.address.district + sender.address.detail,
-                //                            printTime: utils.formatDate(current, '-', 'time'),
-                //                            weight: contents[0].data.order && contents[0].data.order.weight ? contents[0].data.order.weight / 1000 : '',
-                //                            collectionMoney: contents[0].data.order ? contents[0].data.order.collectionMoney : '',
-                // freightMoney: contents[0].data.order ? contents[0].data.order.freightMoney : '',
-                // topayMoney: contents[0].data.order ? contents[0].data.order.topayMoney : ''
               }
               console.log('发送给打印机的参数：', order)
               let time = 0
@@ -2185,23 +2207,8 @@ export default {
                   console.warn(e)
                 }
               }
-              // if (isIOS) {
-              //     try {
-              //         await bleUtil.print(order, isIOS);
-              //         printSuccess++;
-              //     } catch (e) {
-              //         console.warn(e);
-              //     }
-              // } else {
-              //     andriodList.push(order);
-              // }
             }
           } // 打印安卓订单
-
-          // if (!isIOS && andriodList.length > 0) {
-          //     printSuccess = andriodList.length;
-          //     bleUtil.print(andriodList, isIOS);
-          // }
 
           let msg = '打印失败'
           const errList = printResult.errorList && Array.isArray(printResult.errorList) ? printResult.errorList : []
@@ -2449,7 +2456,7 @@ export default {
         orders: JSON.stringify({
           orderNumbersVO: arr
         }),
-        version: '3'
+        version: '4'
       }).then(res => {
         this.courierShow = false
         if (res.status) {
@@ -2556,7 +2563,7 @@ export default {
         }
       })
     },
-    async saveOrder() {
+    async saveOrder(type) {
       uni.showLoading({
         title: '保存订单',
         mask: true
@@ -2617,39 +2624,69 @@ export default {
             remark: ''
           }
         ])
-        this.setData(
-          {
-            submitResult: [],
-            canSubmit: false,
-            receive: [
-              {
-                goodsType: '生活用品',
-                packageCount: 1,
-                weight: 1,
-                remark: ''
-              }
-            ]
-          },
-          () => {
-            uni.showModal({
-              title: '',
-              content: res.message,
-              cancelText: '立即查看',
-              confirmText: '继续下单',
-              cancelColor: '#333333',
-              confirmColor: '#0659EE',
-              success: res => {
-                if (res.confirm) {
-                  //
-                } else if (res.cancel) {
-                  uni.switchTab({
-                    url: '/pages/printing/printing'
-                  })
+        if (type === 'print') {
+          this.printData = [...res.result]
+          this.isGetMail = false
+          this.isBatchPrint = false
+          this.isRepeat = false
+          this.isCourier = false
+          this.btnList = [
+            {
+              name: '立即打印',
+              event: 'print',
+              active: true
+            }
+          ]
+          this.printPopVisible = true
+        } else if (type === 'courier') {
+          this.printData = [...res.result]
+          this.isGetMail = false
+          this.isBatchPrint = false
+          this.isRepeat = false
+          this.isCourier = true
+          this.btnList = [
+            {
+              name: '确认',
+              event: 'print',
+              active: true
+            }
+          ]
+          this.printPopVisible = true
+        } else {
+          this.setData(
+            {
+              submitResult: [],
+              canSubmit: false,
+              receive: [
+                {
+                  goodsType: '生活用品',
+                  packageCount: 1,
+                  weight: 1,
+                  remark: ''
                 }
-              }
-            })
-          }
-        )
+              ]
+            },
+            () => {
+              uni.showModal({
+                title: '',
+                content: res.message,
+                cancelText: '立即查看',
+                confirmText: '继续下单',
+                cancelColor: '#333333',
+                confirmColor: '#0659EE',
+                success: res => {
+                  if (res.confirm) {
+                    //
+                  } else if (res.cancel) {
+                    uni.switchTab({
+                      url: '/pages/printing/printing'
+                    })
+                  }
+                }
+              })
+            }
+          )
+        }
       } else {
         uni.showToast({
           title: res.message,
@@ -2667,11 +2704,6 @@ export default {
       if (!loginRes) {
         return
       }
-
-      // uni.showLoading({
-      //     title: '处理中',
-      //     mask: true
-      // });
       // 底部固定栏右边按钮文本，也是触发该事件的按钮文本
 
       const title = this.hobbyText
@@ -2699,79 +2731,59 @@ export default {
             }
           })
         } else {
-          this.efaceShow = true
+          this.saveOrder('print')
         }
       }
       if (title === '提交给快递员打印') {
-        uni.showLoading({
-          title: '加载中',
-          mask: true
-        })
-        this.courierList = []
-        getUserElectrialInfoMini({
-          callChannel: 'miniApp'
-        })
-          .then(res => {
-            uni.hideLoading()
-            if (res.status) {
-              this.courierList = [
-                ...res.result.customerProtocolInfos.filter(i => {
-                  return !(i && i.shareFlag)
-                })
-              ]
-              if (this.courierList.length === 0) {
-                uni.showModal({
-                  title: '提示',
-                  content: '你还没有与快递员建立协议关系，无法进行【提交给快递员】设置。如何与快递员建立协议关系？',
-                  confirmText: '操作指南',
-                  cancelColor: '#333333',
-                  confirmColor: '#0659EE',
-
-                  success(res) {
-                    if (res.confirm) {
-                      uni.navigateTo({
-                        url: `/pages/index/page/h5view/h5view?url=${encodeURIComponent(helpUrl)}`
-                      })
-                    } else if (res.cancel) {
-                    }
-                  }
-                })
-                return false
-              }
-              this.courierShow = true
-            } else {
-              uni.showToast({
-                title: res.message,
-                icon: 'none',
-                mask: true
-              })
-            }
-          })
-          .catch(err => {
-            uni.hideLoading()
-            console.warn('查询协议快递员列表出错', err)
-          })
-        // if (this.courierList.length === 0) {
-        // 	uni.showModal({
-        // 		title: '提示',
-        // 		content: '你还没有与快递员建立协议关系，无法进行【提交给快递员】设置。如何与快递员建立协议关系？',
-        // 		confirmText: '操作指南',
-        // 		cancelColor: '#333333',
-        // 		confirmColor: '#0659EE',
-
-        // 		success(res) {
-        // 			if (res.confirm) {
-        // 				uni.navigateTo({
-        // 					url: `/pages/index/page/h5view/h5view?url=${encodeURIComponent(helpUrl)}`
-        // 				});
-        // 			} else if (res.cancel) {
-        // 			}
-        // 		}
-        // 	});
-        // 	return false;
-        // } else {
-        // 	this.courierShow = true
-        // }
+        this.saveOrder('courier')
+        // uni.showLoading({
+        //   title: '加载中',
+        //   mask: true
+        // })
+        // this.courierList = []
+        // getUserElectrialInfoMini({
+        //   callChannel: 'miniApp'
+        // })
+        //   .then(res => {
+        //     uni.hideLoading()
+        //     if (res.status) {
+        //       this.courierList = [
+        //         ...res.result.customerProtocolInfos.filter(i => {
+        //           return !(i && i.shareFlag)
+        //         })
+        //       ]
+        //       if (this.courierList.length === 0) {
+        //         uni.showModal({
+        //           title: '提示',
+        //           content: '你还没有与快递员建立协议关系，无法进行【提交给快递员】设置。如何与快递员建立协议关系？',
+        //           confirmText: '操作指南',
+        //           cancelColor: '#333333',
+        //           confirmColor: '#0659EE',
+        //
+        //           success(res) {
+        //             if (res.confirm) {
+        //               uni.navigateTo({
+        //                 url: `/pages/index/page/h5view/h5view?url=${encodeURIComponent(helpUrl)}`
+        //               })
+        //             } else if (res.cancel) {
+        //             }
+        //           }
+        //         })
+        //         return false
+        //       }
+        //       this.courierShow = true
+        //     } else {
+        //       uni.showToast({
+        //         title: res.message,
+        //         icon: 'none',
+        //         mask: true
+        //       })
+        //     }
+        //   })
+        //   .catch(err => {
+        //     uni.hideLoading()
+        //     console.warn('查询协议快递员列表出错', err)
+        //   })
       }
       if (title === '提交给供货商') {
         uni.hideLoading()
