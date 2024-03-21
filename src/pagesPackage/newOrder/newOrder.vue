@@ -1121,7 +1121,7 @@ export default {
         .then(res => {
           uni.hideLoading()
           if (res.status) {
-            this.courierList = res.result
+            this.courierList = res.list
           } else {
             uni.showToast({
               title: res.message,
@@ -1144,7 +1144,7 @@ export default {
         .then(res => {
           uni.hideLoading()
           if (res.status) {
-            this.efaceList = res.result
+            this.efaceList = res.list
           } else {
             uni.showToast({
               title: res.message,
@@ -1286,6 +1286,7 @@ export default {
       // })
       this.state = this.$store.getters
       this.selectIncrement = this.$store.getters.selectIncrement || []
+      console.log('this.selectIncrement====================', this.selectIncrement)
       this.handleCopyShow()
       this.setData({
         canSubmit: this.validateOrderInfo()

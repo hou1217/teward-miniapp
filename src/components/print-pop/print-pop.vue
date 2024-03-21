@@ -291,14 +291,14 @@ export default {
         this.selectSheet.shareFrom !== 2 &&
         (this.selectSheet.platformType === 2 || this.selectSheet.platformType === 5)
       )
-        return segmentInfo?.sheetAmount || '-'
+        return segmentInfo?.sheetAmount ? `余${segmentInfo?.sheetAmount}` : '-'
       if (this.selectSheet.shareFrom !== 2 && this.selectSheet.platformType === 1)
-        return segmentInfo?.sheetAmount || '-'
+        return segmentInfo?.sheetAmount ? `余${segmentInfo?.sheetAmount}` : '-'
       if (this.selectSheet.shareFrom !== 2 && this.selectSheet.platformType === 4) {
         if (this.selectSheet.dayLimitCount === -1) {
           return '无限额'
         }
-        return this.selectSheet.dayAvailableCount || 0
+        return this.selectSheet.dayAvailableCount ? `余${this.selectSheet.dayAvailableCount}` : 0
       }
       return ''
     }
@@ -327,7 +327,7 @@ export default {
         expressNo: this.selectSheet.expressNo,
         siteCode: this.selectSheet.siteCode,
         electronicAccount: this.selectSheet.electronicAccount,
-        platformId: 'LocalStore'
+        platformId: 'LocalStoreApp'
       })
         .then(res => {
           if (res.status) {
@@ -387,7 +387,7 @@ export default {
         pageSize: 10,
         platformType: this.isCourier ? 4 : null,
         excludeShare: this.isCourier,
-        platformId: 'LocalStore'
+        platformId: 'LocalStoreApp'
       })
         .then(res => {
           if (res.status) {
@@ -831,6 +831,7 @@ export default {
       if (this.isRepeat) {
         param = {
           orderIds,
+          orderPlatformId: 'LocalStoreApp',
           sheetMode: app.globalData.store.getters.printTemplate
             ? app.globalData.store.getters.printTemplate.sheetMode
             : 'PRINT_SHEET',
@@ -855,6 +856,7 @@ export default {
       } else if (this.printData.length === 1 && this.printData[0].billInfo) {
         param = {
           orderIds,
+          orderPlatformId: 'LocalStoreApp',
           printChannel: app.globalData.store.getters.userLastPrinter.flag === 0 ? 10 : 12,
           sheetMode: app.globalData.store.getters.printTemplate
             ? app.globalData.store.getters.printTemplate.sheetMode
@@ -984,6 +986,7 @@ export default {
           orderIds,
           electronicAccount,
           privacyList,
+          orderPlatformId: 'LocalStoreApp',
           appreciationParamInfos: appreciationList,
           printer:
             app.globalData.store.getters.userLastPrinter.name ||
@@ -1009,7 +1012,7 @@ export default {
               : 'PRINT_SHEET',
             payType
           },
-          sendId: this.selectAddress ? this.selectAddress.id : '',
+          senderId: this.selectAddress ? this.selectAddress.id : '',
           printChannel: app.globalData.store.getters.userLastPrinter.flag === 0 ? 10 : 12
         }
       }
@@ -1383,18 +1386,9 @@ export default {
       let payType = 3
       const appreciationList = []
       const electronicAccount = {
-        shopId: eface.shopId,
-        vendorCode: eface.vendorCode,
-        expressNo: eface.expressNo,
-        siteCode: eface.siteCode,
-        siteName: eface.siteName,
+        ...eface,
         electronicAccountId: eface.electronicAccount,
-        electronicAccountType: eface.platformType,
-        shareFrom: eface.shareFrom,
-        shareId: eface.shareId || null,
-        sheetType: eface.sheetType || null,
-        customerCode: eface.customerCode || null,
-        brandCode: eface.brandCode || null
+        electronicAccountType: eface.platformType
       }
       this.selectIncrements.forEach(item => {
         if (
@@ -1434,7 +1428,7 @@ export default {
         senderId: this.selectAddress ? this.selectAddress.id : '',
         expressNo: eface?.expressNo,
         appreciationParamInfos: appreciationList,
-        orderPlatformId: 'LocalStore',
+        orderPlatformId: 'LocalStoreApp',
         payType
       }
       const res = await getBillCodeAheadApi(param)
