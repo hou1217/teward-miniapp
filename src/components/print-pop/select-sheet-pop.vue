@@ -22,9 +22,14 @@
                 >
                   <view class="courier-column-left">
                     <image
-                      v-if="item.platformType === 2"
+                      v-if="item.platformType === 2 && item.shopId.indexOf('CaiNiaoLink') < 0"
                       class="courier-iamge"
                       src="https://fscdn.zto.com/fs41/M03/12/95/CgRRbWTsFWqAOjybAAAQcwC5d3k457.png"
+                    ></image>
+                    <image
+                      v-if="item.platformType === 2 && item.shopId.indexOf('CaiNiaoLink') > 0"
+                      class="courier-iamge"
+                      src=""
                     ></image>
                     <image
                       v-else-if="item.platformType === 4"

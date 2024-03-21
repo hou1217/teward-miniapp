@@ -232,7 +232,7 @@ export default {
 
       try {
         const res = await selectOrderInfoV2({
-          id: list[0].id,
+          id: list[0].kdgjOrderId,
           shopId: list[0].shopId
         })
         console.log(res, 123456)
