@@ -142,8 +142,7 @@
                 item.agentStatus !== 10 &&
                 item.platformId !== 'TaoBao'
             "
-            :data-ind="index"
-            @tap="submitCourierPrint"
+            @tap="submitCourierPrint(item)"
           >
             提交给快递员
           </button>
@@ -1851,10 +1850,10 @@ export default {
     },
     getIncrement(item) {
       const incrementType = JSON.parse(item.incrementType)
-      if (incrementType === 1 || incrementType === 3 || incrementType === 6) {
-        return this.incrementList[incrementType] + '¥' + item.incrementValue
+      if (incrementType === 12 || incrementType === 14 || incrementType === 13) {
+        return this.incrementList2[incrementType] + '¥' + item.incrementValue
       } else {
-        return this.incrementList[incrementType]
+        return this.incrementList2[incrementType]
       }
     },
     getIncrement2(item) {
@@ -2241,18 +2240,12 @@ export default {
     },
 
     // 提交给快递员打印
-    submitCourierPrint: function(e) {
-      const index = parseInt(e.currentTarget.dataset.ind)
-      const plate = []
+    submitCourierPrint(item) {
+      // const plate = []
       const list = []
-      if (index || index === 0) {
-        if (this.lists[index].plateFormID !== '线下订单') {
-          this.isPlateForm = true
-        } else {
-          this.isPlateForm = false
-        }
+      if (item) {
         this.$emit('openEface', {
-          data: this.lists,
+          data: [item],
           isGetMail: false,
           isBatchPrint: false,
           isCourier: true
@@ -2264,21 +2257,21 @@ export default {
       } else {
         this.checked.map((item, index) => {
           if (item) {
-            plate.push(this.lists[index].plateFormID)
+            // plate.push(this.lists[index].plateFormID)
             list.push(this.lists[index])
           }
         })
-        console.log('list===========', list)
-        const plateList = Array.from(new Set(plate))
-        if (plateList.length === 1) {
-          if (plateList[0] !== '线下订单') {
-            this.isPlateForm = true
-          } else {
-            this.isPlateForm = false
-          }
-        } else {
-          this.isPlateForm = false
-        }
+        // console.log('list===========', list)
+        // const plateList = Array.from(new Set(plate))
+        // if (plateList.length === 1) {
+        //   if (plateList[0] !== '线下订单') {
+        //     this.isPlateForm = true
+        //   } else {
+        //     this.isPlateForm = false
+        //   }
+        // } else {
+        //   this.isPlateForm = false
+        // }
         console.log('list=====', list)
         this.$emit('openEface', {
           data: list,
