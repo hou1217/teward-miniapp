@@ -327,7 +327,7 @@ export default {
         expressNo: this.selectSheet.expressNo,
         siteCode: this.selectSheet.siteCode,
         electronicAccount: this.selectSheet.electronicAccount,
-        platformId: 'LocalStore'
+        platformId: 'LocalStoreApp'
       })
         .then(res => {
           if (res.status) {
@@ -387,7 +387,7 @@ export default {
         pageSize: 10,
         platformType: this.isCourier ? 4 : null,
         excludeShare: this.isCourier,
-        platformId: 'LocalStore'
+        platformId: 'LocalStoreApp'
       })
         .then(res => {
           if (res.status) {
@@ -831,6 +831,7 @@ export default {
       if (this.isRepeat) {
         param = {
           orderIds,
+          platformId: 'LocalStoreApp',
           sheetMode: app.globalData.store.getters.printTemplate
             ? app.globalData.store.getters.printTemplate.sheetMode
             : 'PRINT_SHEET',
@@ -855,6 +856,7 @@ export default {
       } else if (this.printData.length === 1 && this.printData[0].billInfo) {
         param = {
           orderIds,
+          platformId: 'LocalStoreApp',
           printChannel: app.globalData.store.getters.userLastPrinter.flag === 0 ? 10 : 12,
           sheetMode: app.globalData.store.getters.printTemplate
             ? app.globalData.store.getters.printTemplate.sheetMode
@@ -984,6 +986,7 @@ export default {
           orderIds,
           electronicAccount,
           privacyList,
+          platformId: 'LocalStoreApp',
           appreciationParamInfos: appreciationList,
           printer:
             app.globalData.store.getters.userLastPrinter.name ||
@@ -1383,18 +1386,9 @@ export default {
       let payType = 3
       const appreciationList = []
       const electronicAccount = {
-        shopId: eface.shopId,
-        vendorCode: eface.vendorCode,
-        expressNo: eface.expressNo,
-        siteCode: eface.siteCode,
-        siteName: eface.siteName,
+        ...eface,
         electronicAccountId: eface.electronicAccount,
-        electronicAccountType: eface.platformType,
-        shareFrom: eface.shareFrom,
-        shareId: eface.shareId || null,
-        sheetType: eface.sheetType || null,
-        customerCode: eface.customerCode || null,
-        brandCode: eface.brandCode || null
+        electronicAccountType: eface.platformType
       }
       this.selectIncrements.forEach(item => {
         if (
@@ -1435,6 +1429,7 @@ export default {
         expressNo: eface?.expressNo,
         appreciationParamInfos: appreciationList,
         orderPlatformId: 'LocalStore',
+        platformId: 'LocalStoreApp',
         payType
       }
       const res = await getBillCodeAheadApi(param)

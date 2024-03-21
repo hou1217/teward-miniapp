@@ -331,7 +331,7 @@ export default {
         current: this.current,
         platformType: this.isCourier ? 4 : null,
         excludeShare: this.isCourier,
-        platformId: 'LocalStore'
+        platformId: 'LocalStoreApp'
       })
       uni.hideLoading()
       if (res.status) {
