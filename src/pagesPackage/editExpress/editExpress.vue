@@ -979,6 +979,11 @@ export default {
         })
         return false
       }
+      const increment = {
+        collectionMoney: address.collectionMoney || null, // 代收金额
+        topayMoney: address.topayMoney || null, // 到付金额
+        freightMoney: address.freightMoney || null // 报价金额
+      }
       const receiveObj = {
         receiver: {
           name: address.recMan,
@@ -996,7 +1001,8 @@ export default {
             detail: this.listItem.goodInfos?.[0].skuPropertiesName,
             num: address.num
           }
-        ]
+        ],
+        increment
       }
       const senderObj = {
         name: address.sendMan,
@@ -1013,6 +1019,9 @@ export default {
       }
       storeOrderUpdateApi(params).then(res => {
         if (res.status) {
+          const pages = getCurrentPages()
+          const prevPage = pages[pages.length - 2]
+          prevPage.$vm.refreshEvent()
           uni.navigateBack({
             delta: 1
           })

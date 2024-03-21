@@ -13,7 +13,7 @@
       <template slot="content">
         <view class="content">
           <scroll-view scroll-y="true" class="form">
-            <view v-if="!isRepeat && !(!isBatchPrint && printData[0].billCode)" class="column">
+            <view v-if="!isRepeat && !(printData.length === 1 && printData[0].billCode && !isCourier)" class="column">
               <view class="column-left">{{ isCourier ? '业务员' : '电子面单' }}</view>
               <view class="column-text" :class="{ 'has-select': selectSheet }">
                 {{
@@ -75,7 +75,9 @@
                 }}
               </view>
               <view class="column-right has-content" @tap="printSelect">
-                <p class="right-text">{{ state.connectedPrinter ? '已连接' : '去连接' }}</p>
+                <view class="right-text" :class="{ 'dis-connect': !state.userLastPrinter }">
+                  <view class="point"></view>{{ state.connectedPrinter ? '已连接' : '去连接' }}
+                </view>
                 <image
                   class="right-icon"
                   mode="aspectFit"
@@ -599,28 +601,11 @@ export default {
           this.selectIncrements = null
         } else {
           const orderIncrementList = (this.printData[0]?.orderIncrementInfos || []).map(item => {
-            if (item.incrementType === '1') {
-              return {
-                serviceType: SERVICE_TYPE.DAI_SHOU,
-                inputMoney: item.incrementValue,
-                isChecked: true
-              }
+            return {
+              serviceType: JSON.parse(item.incrementType),
+              inputMoney: item.incrementValue,
+              isChecked: true
             }
-            if (item.incrementType === '3') {
-              return {
-                serviceType: SERVICE_TYPE.DAO_FU,
-                inputMoney: item.incrementValue,
-                isChecked: true
-              }
-            }
-            if (item.incrementType === '6') {
-              return {
-                serviceType: SERVICE_TYPE.BAO_JIA,
-                inputMoney: item.incrementValue,
-                isChecked: true
-              }
-            }
-            return null
           })
           this.orderIncrementInfos = orderIncrementList || this.selectIncrement
           this.setDefault()
@@ -1634,8 +1619,20 @@ export default {
           min-width: 150rpx;
         }
         .right-text {
-          color: #999da3;
           font-size: 28rpx;
+          color: #999da3;
+          display: flex;
+          align-items: center;
+          &.dis-connect {
+            color: #eb2a33;
+          }
+          .point {
+            margin-right: 8rpx;
+            width: 16rpx;
+            height: 16rpx;
+            background: #eb2a33;
+            border-radius: 50%;
+          }
         }
         .right-icon {
           width: 44rpx;
