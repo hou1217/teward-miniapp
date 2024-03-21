@@ -291,14 +291,15 @@ export default {
         this.selectSheet.shareFrom !== 2 &&
         (this.selectSheet.platformType === 2 || this.selectSheet.platformType === 5)
       )
-        return segmentInfo?.sheetAmount || '-'
+        return segmentInfo?.sheetAmount ? `余${segmentInfo?.sheetAmount}` : '-'
       if (this.selectSheet.shareFrom !== 2 && this.selectSheet.platformType === 1)
-        return segmentInfo?.sheetAmount || '-'
+        return segmentInfo?.sheetAmount ? `余${segmentInfo?.sheetAmount}` : '-'
       if (this.selectSheet.shareFrom !== 2 && this.selectSheet.platformType === 4) {
         if (this.selectSheet.dayLimitCount === -1) {
           return '无限额'
         }
-        return this.selectSheet.dayAvailableCount || 0
+        m
+        return this.selectSheet.dayAvailableCount ? `余${this.selectSheet.dayAvailableCount}` : 0
       }
       return ''
     }
@@ -1009,7 +1010,7 @@ export default {
               : 'PRINT_SHEET',
             payType
           },
-          sendId: this.selectAddress ? this.selectAddress.id : '',
+          senderId: this.selectAddress ? this.selectAddress.id : '',
           printChannel: app.globalData.store.getters.userLastPrinter.flag === 0 ? 10 : 12
         }
       }

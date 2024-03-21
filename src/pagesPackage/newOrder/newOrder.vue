@@ -1121,7 +1121,7 @@ export default {
         .then(res => {
           uni.hideLoading()
           if (res.status) {
-            this.courierList = res.result
+            this.courierList = res.list
           } else {
             uni.showToast({
               title: res.message,
@@ -1144,7 +1144,7 @@ export default {
         .then(res => {
           uni.hideLoading()
           if (res.status) {
-            this.efaceList = res.result
+            this.efaceList = res.list
           } else {
             uni.showToast({
               title: res.message,
