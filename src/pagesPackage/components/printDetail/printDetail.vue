@@ -449,7 +449,7 @@ export default {
     },
     async handlePrintOrder() {
       console.log(this.lists[0].plateFormId)
-      if (lists && lists.length > 0 && this.lists[0].plateFormId === 'TaoBao') {
+      if (this.lists && this.lists.length > 0 && this.lists[0].plateFormId === 'TaoBao') {
         const addressRes = await pageAddress({
           type: 1,
           keyword: '',
