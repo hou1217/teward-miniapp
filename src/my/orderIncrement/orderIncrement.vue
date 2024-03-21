@@ -27,7 +27,7 @@
               :title="'到付金额'"
               :tips="'到付金额最多支持200元'"
               :errorTips="errorDaoTips"
-              :placeholdStr="'请输入2-200（仅保留2位小数）'"
+              :placeholdStr="'请输入1-200（仅保留2位小数）'"
               :max="200"
               @input="getInput($event, item.serviceType)"
             ></zto-number-input>
@@ -50,7 +50,7 @@
               :title="'代收金额'"
               :tips="'代收金额最多支持一万元'"
               :errorTips="errorDaiTips"
-              :placeholdStr="'请输入2-10000（仅保留2位小数）'"
+              :placeholdStr="'请输入1-10000（仅保留2位小数）'"
               @input="getInput($event, item.serviceType)"
             ></zto-number-input>
           </block>
@@ -249,9 +249,9 @@ export default {
       if (
         this.isDaiShou &&
         (this.daishouMoney || this.daishouMoney === 0) &&
-        (this.daishouMoney < 2 || this.daishouMoney > 10000)
+        (this.daishouMoney < 1 || this.daishouMoney > 10000)
       ) {
-        showTip('代收金额需为2~10000元', '', 2000)
+        showTip('代收金额需为1~10000元', '', 2000)
         return
       }
 
@@ -275,9 +275,9 @@ export default {
       if (
         this.isDaoFu &&
         (this.daofuMoney || this.daofuMoney === 0) &&
-        (this.daofuMoney < 2 || this.daofuMoney > 200)
+        (this.daofuMoney < 1 || this.daofuMoney > 200)
       ) {
-        showTip('到付金额需为2~200元', '', 2000)
+        showTip('到付金额需为1~200元', '', 2000)
         return
       }
       this.incrementList.forEach(item => {

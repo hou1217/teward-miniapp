@@ -386,13 +386,14 @@ export default {
             const isRealName = res.result.realName
             const shopName = res.result.shopName //身份标签是否存在&&是否实名
 
-            const tags = res.result.tags && isRealName
+            const tags = res.result.tags
             this.$nextTick(() => {
               this.hasMobile = app.globalData.store.getters.mobile
               this.isRealName = isRealName
               this.tipsShow = this.closed ? false : !isRealName || !tags
             })
-            this.SET_IS_SHOP_VERSION_USER(!!(tags === 9 || tags === '9'))
+            this.SET_IS_SHOP_VERSION_USER(!!(tags === 9 || tags === '9') && isRealName)
+            console.log(this.isShopeVersionUser)
             console.log(this.tipsShow)
           } else {
             uni.showToast({
