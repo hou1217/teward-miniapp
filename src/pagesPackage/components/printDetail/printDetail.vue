@@ -137,7 +137,7 @@
         <text class="addr">
           {{
             orderInfo.orderStatus === 1
-              ? '代付款'
+              ? '待付款'
               : orderInfo.orderStatus === 2
               ? '已付款'
               : orderInfo.orderStatus === 3
