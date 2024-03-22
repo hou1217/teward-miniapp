@@ -76,8 +76,9 @@
                 }}
               </view>
               <view class="column-right has-content" @tap="printSelect">
-                <view class="right-text" :class="{ 'dis-connect': !state.userLastPrinter }">
-                  <view class="point"></view>{{ state.connectedPrinter ? '已连接' : '去连接' }}
+                <view class="right-text" :class="{ 'dis-connect': !state.connectedPrinter }">
+                  <view class="point" :class="{ 'dis-connect-point': !state.connectedPrinter }"></view
+                  >{{ state.connectedPrinter ? '已连接' : '去连接' }}
                 </view>
                 <image
                   class="right-icon"
@@ -604,6 +605,7 @@ export default {
         } else {
           const orderIncrementList = (this.printData[0]?.orderIncrementInfos || []).map(item => {
             return {
+              serviceName: item.incrementName,
               serviceType: JSON.parse(item.incrementType),
               inputMoney: item.incrementValue,
               isChecked: true
@@ -637,6 +639,20 @@ export default {
           })
           return
         }
+      }
+      console.log('setDefault==============', this.sheetAllIncrement)
+      console.log('setDefault orderIncrementInfos==============', this.orderIncrementInfos)
+      // const orderServiceType = this.orderIncrementInfos.map(item => item.serviceType) || []
+      const allServiceType = this.sheetAllIncrement.map(item => item.serviceType) || []
+      const failedIncrement = this.orderIncrementInfos.filter(i => !allServiceType.includes(i.serviceType))
+      console.log(failedIncrement)
+      if (failedIncrement.length > 0) {
+        uni.showToast({
+          title: `该面单不支持${failedIncrement.map(i => i.serviceName).join(',')}增值服务,请重新选择面单打印。`,
+          icon: 'none',
+          mask: true
+        })
+        return
       }
       if (this.isGetMail) {
         this.getMailInfo('getMail')
@@ -1626,8 +1642,11 @@ export default {
             margin-right: 8rpx;
             width: 16rpx;
             height: 16rpx;
-            background: #eb2a33;
+            background: #37c21b;
             border-radius: 50%;
+            &.dis-connect-point {
+              background: #eb2a33;
+            }
           }
         }
         .right-icon {
