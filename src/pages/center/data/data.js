@@ -104,7 +104,7 @@ export const menu = {
     key: 'home_template',
     image: 'https://fscdn.zto.com/fs21/M01/91/D4/CgRRhGOIRP-AARH_AAASBoYQPB0678.png',
     url: '/pagesPackage/sheetTemplate/sheetTemplate',
-    name: '打印模板',
+    name: '打印模版',
     eventId: 'home_template'
   },
   tools_printer: {

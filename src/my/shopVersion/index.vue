@@ -407,8 +407,11 @@ export default {
       })
     },
     clearName() {
-      this.$set(this.shopObj, 'name', null)
-      this.$set(this.shopObj, 'storeUniqueCode', null)
+      this.hidePopper = true
+      this.storeSelectChange('', '')
+      this.clearPhone()
+      this.clearPic()
+      this.clearMessage()
     },
     clearPhone() {
       this.$set(this.shopObj, 'phone', null)
