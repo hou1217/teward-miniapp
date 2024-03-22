@@ -217,7 +217,7 @@ export default {
     }
   },
   onShow() {
-    this.selectIncrement = app.globalData.store.getters.selectIncrement || []
+    this.selectIncrement = uni.getStorageSync('selectIncrement') || []
   },
   methods: {
     closePrintPop() {

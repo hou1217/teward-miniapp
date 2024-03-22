@@ -315,7 +315,7 @@ export default {
 
     // 加载页面
     async get_page_data(submitted) {
-      this.selectIncrement = app.globalData.store.getters.selectIncrement || []
+      this.selectIncrement = uni.getStorageSync('selectIncrement') || []
       // 提交给协议快递员成功后隐藏提交按钮
       if (submitted) {
         this.setData({

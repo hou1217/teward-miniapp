@@ -1285,7 +1285,7 @@ export default {
       // 	console.log(this.receive)
       // })
       this.state = this.$store.getters
-      this.selectIncrement = this.$store.getters.selectIncrement || []
+      this.selectIncrement = uni.getStorageSync('selectIncrement') || []
       console.log('this.selectIncrement====================', this.selectIncrement)
       this.handleCopyShow()
       this.setData({

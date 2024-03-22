@@ -18,8 +18,9 @@
               <view class="column-text" :class="{ 'has-select': selectSheet }">
                 {{
                   selectSheet
-                    ? `${selectSheet.expressName}-${selectSheet.siteName ||
-                        selectSheet.shopName}-${selectSheet.electronicAccount || selectSheet.vendorCode}`
+                    ? `${selectSheet.expressName}${selectSheet.siteName || selectSheet.shopName ? '-' : ''}${
+                        selectSheet.siteName || selectSheet.shopName ? selectSheet.siteName || selectSheet.shopName : ''
+                      }-${selectSheet.electronicAccount || selectSheet.vendorCode}`
                     : '请选择电子面单'
                 }}
               </view>
@@ -333,6 +334,7 @@ export default {
           if (res.status) {
             const result = res.result || []
             const sheetAllIncrement = []
+            console.log('queryServiceForPrint this.selectIncrements====', this.selectIncrements)
             result.forEach(item => {
               // eslint-disable-next-line no-unused-expressions
               this.selectIncrements?.forEach(i => {
