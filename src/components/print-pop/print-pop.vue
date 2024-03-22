@@ -1013,7 +1013,7 @@ export default {
               }
             }
           } else {
-            const phoneNum = this.printData[0].recMobile
+            const phoneNum = this.printData[0].receiver?.recMobile
             if (!phoneNum) {
               uni.showToast({
                 title: '密钥签收服务要求收件人手机号不能为空',
@@ -1412,7 +1412,7 @@ export default {
             }
           } // 获取面单
           else if (popType === 'getMail') {
-            const phoneNum = this.printData[0].recMobile
+            const phoneNum = this.printData[0].receiver?.recMobile
             if (!phoneNum) {
               uni.showToast({
                 title: '密钥签收服务要求收件人手机号不能为空',
