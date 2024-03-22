@@ -18,8 +18,9 @@
               <view class="column-text" :class="{ 'has-select': selectSheet }">
                 {{
                   selectSheet
-                    ? `${selectSheet.expressName}-${selectSheet.siteName ||
-                        selectSheet.shopName}-${selectSheet.electronicAccount || selectSheet.vendorCode}`
+                    ? `${selectSheet.expressName}${selectSheet.siteName || selectSheet.shopName ? '-' : ''}${
+                        selectSheet.siteName || selectSheet.shopName ? selectSheet.siteName || selectSheet.shopName : ''
+                      }-${selectSheet.electronicAccount || selectSheet.vendorCode}`
                     : '请选择电子面单'
                 }}
               </view>
