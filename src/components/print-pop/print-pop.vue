@@ -989,8 +989,20 @@ export default {
         // const selectedService = this.selectIncrements?.map(j => j.serviceType) || []
         const selectS = this.selectIncrements?.find(j => j.serviceType === 26)
         if (selectS && selectS.isChecked) {
-          for (let i = 0; i < choicePhoneList.length; i++) {
-            if (!choicePhoneList[i]) {
+          if (this.isBatchPrint) {
+            for (let i = 0; i < choicePhoneList.length; i++) {
+              if (!choicePhoneList[i]) {
+                uni.showToast({
+                  title: '密钥签收服务要求收件人手机号不能为空',
+                  mask: true,
+                  icon: 'none'
+                })
+                return
+              }
+            }
+          } else {
+            const phoneNum = this.printData[0].recMobile
+            if (!phoneNum) {
               uni.showToast({
                 title: '密钥签收服务要求收件人手机号不能为空',
                 mask: true,
