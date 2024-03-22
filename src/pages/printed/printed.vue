@@ -147,7 +147,7 @@ export default {
         isLogin
       })
     }
-    this.selectIncrement = app.globalData.store.getters.selectIncrement || []
+    this.selectIncrement = uni.getStorageSync('selectIncrement') || []
     if (app.globalData.tabbarIndex != 2) {
       this.refreshList()
     }

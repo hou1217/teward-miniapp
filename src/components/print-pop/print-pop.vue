@@ -333,6 +333,7 @@ export default {
           if (res.status) {
             const result = res.result || []
             const sheetAllIncrement = []
+            console.log('queryServiceForPrint this.selectIncrements====', this.selectIncrements)
             result.forEach(item => {
               // eslint-disable-next-line no-unused-expressions
               this.selectIncrements?.forEach(i => {

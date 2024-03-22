@@ -161,8 +161,8 @@ export default {
     uni.setStorageSync('choicePhoneList', [])
   },
   onShow() {
-    this.selectIncrement = []
-    this.selectIncrement = app.globalData.store.getters.selectIncrement || []
+    // this.selectIncrement = []
+    this.selectIncrement = uni.getStorageSync('selectIncrement') || []
     console.log('onShow this.selectIncrement======', this.selectIncrement)
     const pages = getCurrentPages()
     const currPage = pages[pages.length - 1]
