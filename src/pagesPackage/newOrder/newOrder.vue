@@ -653,8 +653,7 @@ import {
   getStaffInfoByCode,
   getCustomerUserInfo,
   getEorderSetting,
-  cloudPrintScan,
-  getUserElectrialInfoMini
+  cloudPrintScan
 } from '@/utils/service'
 import { getShareElectronicAccountAmountApi } from '@/api/sheetListManage/index'
 import { batchAnalysisAddressEnhancedApi } from '@/api/address'
@@ -671,7 +670,8 @@ import {
 import { BleUtil } from '@/service/blePrinter.js'
 import { safeStateMixin } from '@/utils/mixins/safeStateMixin'
 import PrivacyPop from '@/components/privacyPop/privacyPopup.vue'
-import { mapState } from 'vuex'
+import { queryEleNoForPrintApi } from '@/api/print/print'
+import { mapMutations } from 'vuex'
 
 const app = getApp()
 const helpUrl =
@@ -693,6 +693,7 @@ export default {
   mixins: [safeStateMixin],
   data() {
     return {
+      isShopeVersionUser: false,
       isCourier: false,
       btnList: [
         {
@@ -841,10 +842,6 @@ export default {
     }
   },
   computed: {
-    ...mapState({
-      isShopeVersionUser: state => state.shopVersion.isShopeVersionUser,
-      boundStores: state => state.shopVersion.boundStores
-    }),
     isReceiveOne() {
       const receive = this.receive && Array.isArray(this.receive) ? this.receive : []
       return receive.length > 1
@@ -857,6 +854,7 @@ export default {
     if (!app.globalData.store.getters.mobile) {
       return
     }
+    this.getCustomerUserInfoQuery()
     this.getEfaceList()
     if (options.info) {
       // 打印详情页面点击再寄一单进入该页面
@@ -978,6 +976,28 @@ export default {
     }
   },
   methods: {
+    ...mapMutations(['SET_IS_SHOP_VERSION_USER']),
+    getCustomerUserInfoQuery() {
+      getCustomerUserInfo()
+        .then(res => {
+          if (res.status) {
+            const isRealName = res.result.realName
+            const tags = res.result.tags
+            this.SET_IS_SHOP_VERSION_USER(!!(tags === 9 || tags === '9') && isRealName)
+            this.isShopeVersionUser = !!(tags === 9 || tags === '9') && isRealName
+            console.log(this.isShopeVersionUser)
+          } else {
+            uni.showToast({
+              title: res.message,
+              icon: 'none',
+              mask: true
+            })
+          }
+        })
+        .catch(err => {
+          console.warn('查询用户基础资料失败', err)
+        })
+    },
     closePrintPop() {
       this.printPopVisible = false
     },
@@ -1091,34 +1111,40 @@ export default {
       //          if (shareAccount.status) {
       //              shareFaceList = shareAccount.result || [];
       //          }
-
-      getUserElectrialInfoMini({
-        callChannel: 'miniApp'
+      queryEleNoForPrintApi({
+        pageSize: this.pageSize,
+        current: this.current,
+        platformType: 4,
+        excludeShare: true,
+        platformId: 'LocalStore'
       })
         .then(res => {
           uni.hideLoading()
           if (res.status) {
-            // const shareFace =  shareFaceList.filter(item => { return item.sheetType === 1}).map(i => {
-            // 	return {...i, type: 'puShare'}
-            // })
-            // const courierShare =  shareFaceList.filter(item => { return item.sheetType !== 1}).map(i => {
-            // 	return {...i, type: 'xieShare'}
-            // })
-            const offlineSheetInfoList = res.result.offlineSheetInfoList.map(item => {
-              return { ...item, type: 'pu' }
+            this.courierList = res.list
+          } else {
+            uni.showToast({
+              title: res.message,
+              icon: 'none',
+              mask: true
             })
-            const customerProtocolInfos = res.result.customerProtocolInfos.map(item => {
-              return { ...item, type: 'xie' }
-            })
-            const taoBaoSheetInfoResponse = res.result.taoBaoSheetInfoResponse.taoBaoSheetInfo4PrintVOS.map(item => {
-              return { ...item, type: 'cainiao' }
-            })
-            this.efaceList = [...offlineSheetInfoList, ...customerProtocolInfos, ...taoBaoSheetInfoResponse]
-            this.courierList = [
-              ...res.result.customerProtocolInfos.filter(i => {
-                return !(i && i.shareFlag)
-              })
-            ]
+          }
+        })
+        .catch(err => {
+          uni.hideLoading()
+          console.warn('查询电子面单列表出错', err)
+        })
+      queryEleNoForPrintApi({
+        pageSize: this.pageSize,
+        current: this.current,
+        platformType: null,
+        excludeShare: false,
+        platformId: 'LocalStore'
+      })
+        .then(res => {
+          uni.hideLoading()
+          if (res.status) {
+            this.efaceList = res.list
           } else {
             uni.showToast({
               title: res.message,
@@ -1259,7 +1285,8 @@ export default {
       // 	console.log(this.receive)
       // })
       this.state = this.$store.getters
-      this.selectIncrement = this.$store.getters.selectIncrement || []
+      this.selectIncrement = uni.getStorageSync('selectIncrement') || []
+      console.log('this.selectIncrement====================', this.selectIncrement)
       this.handleCopyShow()
       this.setData({
         canSubmit: this.validateOrderInfo()

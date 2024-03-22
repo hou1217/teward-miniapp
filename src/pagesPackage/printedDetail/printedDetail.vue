@@ -217,7 +217,7 @@ export default {
     }
   },
   onShow() {
-    this.selectIncrement = app.globalData.store.getters.selectIncrement || []
+    this.selectIncrement = uni.getStorageSync('selectIncrement') || []
   },
   methods: {
     closePrintPop() {
@@ -232,7 +232,7 @@ export default {
 
       try {
         const res = await selectOrderInfoV2({
-          id: list[0].id,
+          id: list[0].kdgjOrderId,
           shopId: list[0].shopId
         })
         console.log(res, 123456)

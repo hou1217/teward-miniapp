@@ -60,7 +60,7 @@
             :title="'代收金额'"
             :tips="'代收金额最多支持一万元'"
             :errorTips="errorDaiTips"
-            :placeholdStr="'请输入2-10000（仅保留2位小数）'"
+            :placeholdStr="'1<代收金额(￥)≤10000，小数点后2位'"
             @input="getInput($event, 'daishou')"
           ></zto-number-input>
         </block>
@@ -82,7 +82,7 @@
             :title="'到付金额'"
             :tips="'到付金额最多支持200元'"
             :errorTips="errorDaoTips"
-            :placeholdStr="'请输入2-200（仅保留2位小数）'"
+            :placeholdStr="'1<到付金额(￥)≤200，小数点后2位'"
             :max="200"
             @input="getInput($event, 'daofu')"
           ></zto-number-input>
@@ -105,7 +105,7 @@
             :title="'保价金额'"
             :tips="'保价金额最多支持三万元'"
             :errorTips="errorBaoTips"
-            :placeholdStr="'请输入2-30000的整数'"
+            :placeholdStr="'1<保价金额(￥)≤30000，仅支持整数'"
             :max="30000"
             @input="getInput($event, 'baojia')"
           ></zto-number-input>
@@ -354,8 +354,8 @@ export default {
         }
         return
       }
-      if (this.isDaiShou && (cod || cod === 0) && (cod < 2 || cod > 10000)) {
-        showTip('代收金额需为2~10000元', '', 2000)
+      if (this.isDaiShou && (cod || cod === 0) && (cod <= 1 || cod > 10000)) {
+        showTip('1<代收金额(￥)≤10000，小数点后2位', '', 2000)
         return
       }
 
@@ -363,8 +363,8 @@ export default {
         this.errorBaoTips = '请填写保价金额'
         return
       }
-      if (this.isBaojia && (baojiaMoney || baojiaMoney === 0) && (baojiaMoney < 2 || baojiaMoney > 30000)) {
-        showTip('保价金额需为2~30000元', '', 2000)
+      if (this.isBaojia && (baojiaMoney || baojiaMoney === 0) && (baojiaMoney <= 1 || baojiaMoney > 30000)) {
+        showTip('1<保价金额(￥)≤30000，仅支持整数', '', 2000)
         return
       }
 
@@ -372,8 +372,8 @@ export default {
         this.errorDaoTips = '请填写到付金额'
         return
       }
-      if (this.isDaoFu && (daofuMoney || daofuMoney === 0) && (daofuMoney < 2 || daofuMoney > 200)) {
-        showTip('到付金额需为2~200元', '', 2000)
+      if (this.isDaoFu && (daofuMoney || daofuMoney === 0) && (daofuMoney <= 1 || daofuMoney > 200)) {
+        showTip('1<到付金额(￥)≤200，小数点后2位', '', 2000)
         return
       }
 
