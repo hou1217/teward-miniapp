@@ -94,7 +94,7 @@
                         <zto-tooltip
                           v-if="item.shareFrom === 1 || item.shareFrom === 2"
                           ref="tooltip3"
-                          class="account-count-wen"
+                          class="account-count-wen-pop"
                           :content="item.contentRight"
                           :placement="index === 0 || index === 1 ? 'bottom' : 'top'"
                           :visible.sync="item.isShangRight"
@@ -401,7 +401,6 @@ export default {
   }
 }
 </script>
-
 <style scoped lang="scss">
 .account-count-wen {
   margin-left: 10rpx;
@@ -480,10 +479,10 @@ export default {
         .money-and-tips {
           display: flex;
           align-items: center;
+          padding-top: 14rpx;
         }
         .eface-money {
           font-size: 26rpx;
-          padding-top: 14rpx;
           font-weight: 400;
           color: #999da3;
         }

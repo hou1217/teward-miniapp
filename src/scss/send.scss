@@ -54,3 +54,14 @@
     z-index: 1999 !important;
   }
 }
+.account-count-wen-pop {
+  margin-left: 10rpx;
+  .zb-tooltip {
+    .zb_tooltip__popper {
+      width: auto !important;
+      font-size: 12px !important;
+      width: 170px !important;
+      white-space: normal !important;
+    }
+  }
+}
