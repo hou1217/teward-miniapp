@@ -259,15 +259,15 @@ export default {
           this.goodsTypeList = list
           let currentGoodsType = -1
           const goodsTypeList = this.goodsTypeList || []
-          console.log('goodsTypeList',goodsTypeList,this.address.goodsType)
+          console.log('goodsTypeList', goodsTypeList, this.address.goodsType)
           goodsTypeList.forEach((item, index) => {
             if (this.address.goodsType === item.value) {
               currentGoodsType = index
             }
           })
           if (currentGoodsType < 0) {
-            if(this.address.goodsType){
-               currentGoodsType = goodsTypeList.length - 1
+            if (this.address.goodsType) {
+              currentGoodsType = goodsTypeList.length - 1
               this.otherGoodsTypeFocus = true
               this.currentGoodsValue = '其他'
             } else {

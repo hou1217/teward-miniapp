@@ -67,7 +67,7 @@ export default {
     }
   },
   computed: {
-    calOtherGoodsType(){
+    calOtherGoodsType() {
       return this.otherGoodsType
     }
   },
@@ -75,8 +75,8 @@ export default {
     value(val) {
       this.otherValue = val
     },
-    calOtherGoodsType:{
-      handler(val){
+    calOtherGoodsType: {
+      handler(val) {
         this.otherValue = val
       },
       immediate: true
