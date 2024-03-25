@@ -635,7 +635,7 @@ export default {
         this.$emit('close')
       })
     },
-    triggerEvent(item) {
+    triggerEvent: utils.debounce(function(item) {
       console.log('this.isRepeat', this.isRepeat)
       if (!this.isRepeat || !this.printData[0].billInfo) {
         if (!this.selectSheet) {
@@ -671,7 +671,7 @@ export default {
       if (item && item.event) {
         this.$emit(item.event)
       }
-    },
+    }, 500),
     sendToCourier() {
       if (!this.selectSheet) {
         uni.showToast({
