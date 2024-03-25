@@ -3269,11 +3269,12 @@ export default {
       for (let i = 0; i < this.lists.length; i++) {
         for (let j = 0; j < choiceIndex.length; j++) {
           if (i === choiceIndex[j]) {
-            choicePhoneList.push(this.lists[i].recMobile)
+            choicePhoneList.push(this.lists[i].receiver?.recMobile)
           }
         }
       }
       uni.setStorageSync('choicePhoneList', choicePhoneList)
+      console.log(uni.getStorageSync('choicePhoneList'))
     },
 
     // 全选

@@ -2,7 +2,7 @@
   <send-popup
     ref="selectSheet"
     class="select-sheet-pop"
-    title="选择电子面单"
+    :title="isCourier ? '选择业务员' : '选择电子面单'"
     :showClose="true"
     :isMh="true"
     :zIndex="110"
