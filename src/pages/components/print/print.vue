@@ -81,7 +81,7 @@
           </view>
           <view class="increment-list" v-if="item.billInfo && item.billInfo.billCode">
             <view class="increment-column" v-for="item2 in item.billIncrementInfos" :key="item2.incrementType">{{
-              getIncrement2(item2)
+              getIncrement(item2)
             }}</view>
           </view>
           <view class="increment-list" v-else>
@@ -1849,14 +1849,6 @@ export default {
       this.incrementVisible = false
     },
     getIncrement(item) {
-      const incrementType = Number(item.incrementType)
-      if (incrementType === 1 || incrementType === 3 || incrementType === 6) {
-        return item.incrementName + '¥' + item.incrementValue
-      } else {
-        return item.incrementName
-      }
-    },
-    getIncrement2(item) {
       const incrementType = Number(item.incrementType)
       if (incrementType === 12 || incrementType === 13 || incrementType === 14) {
         return item.incrementName + '¥' + item.incrementValue
