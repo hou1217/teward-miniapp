@@ -998,7 +998,7 @@ export default {
         goodsList: [
           {
             name: address.title,
-            detail: this.listItem.goodInfos?.[0].skuPropertiesName,
+            detail: this.listItem.goodInfos?.[0]?.skuPropertiesName,
             num: address.num
           }
         ],
