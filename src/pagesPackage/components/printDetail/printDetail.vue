@@ -130,7 +130,7 @@
 
       <view>
         <text class="label">店铺名称：</text>
-        <text class="addr">{{ subList.shopName }}</text>
+        <text class="addr">{{ subList.shopName || '' }}</text>
       </view>
       <view>
         <text class="label">订单状态：</text>

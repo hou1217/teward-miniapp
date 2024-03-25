@@ -130,7 +130,7 @@
         <view class="title-one">
           如还有疑问，可拨打电话
         </view>
-        <view class="title-two">
+        <view class="title-two" @tap.stop="handleMobile('021-31185738')">
           021-31185738
         </view>
       </view>
@@ -294,6 +294,7 @@ export default {
               }
             }, 1000)
           } else {
+            this.refreshImageVerify()
             showTip(res.message || '网络异常，请稍后重试', '', 2000)
           }
         })
@@ -606,6 +607,14 @@ export default {
       that.validateTel()
       that.closeActionSheet()
     },
+    // 拨打电话
+    handleMobile(mobile) {
+      uni.makePhoneCall({
+        phoneNumber: mobile,
+        success() {},
+        fail() {}
+      })
+    },
     submit() {
       const that = this
       this.hidePopper = true
@@ -665,7 +674,7 @@ export default {
           } else {
             this.submitFailTitle = res.message || '网络异常，请稍后重试'
             this.$refs.dialogSubmitType.open()
-            showTip(res.message || '网络异常，请稍后重试', '', 2000)
+            // showTip(res.message || '网络异常，请稍后重试', '', 2000)
             that.isSubmiting = false
           }
         })
