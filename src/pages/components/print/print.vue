@@ -81,7 +81,7 @@
           </view>
           <view class="increment-list" v-if="item.billInfo && item.billInfo.billCode">
             <view class="increment-column" v-for="item2 in item.billIncrementInfos" :key="item2.incrementType">{{
-              getIncrement2(item2)
+              getIncrement(item2)
             }}</view>
           </view>
           <view class="increment-list" v-else>
@@ -1849,19 +1849,11 @@ export default {
       this.incrementVisible = false
     },
     getIncrement(item) {
-      const incrementType = JSON.parse(item.incrementType)
-      if (incrementType === 12 || incrementType === 14 || incrementType === 13) {
-        return this.incrementList2[incrementType] + '¥' + item.incrementValue
-      } else {
-        return this.incrementList2[incrementType]
-      }
-    },
-    getIncrement2(item) {
-      const incrementType = JSON.parse(item.incrementType)
+      const incrementType = Number(item.incrementType)
       if (incrementType === 12 || incrementType === 13 || incrementType === 14) {
-        return this.incrementList2[incrementType] + '¥' + item.incrementValue
+        return item.incrementName + '¥' + item.incrementValue
       } else {
-        return this.incrementList2[incrementType]
+        return item.incrementName
       }
     },
     radioCourierChange(index) {
