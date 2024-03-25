@@ -1849,19 +1849,19 @@ export default {
       this.incrementVisible = false
     },
     getIncrement(item) {
-      const incrementType = JSON.parse(item.incrementType)
-      if (incrementType === 12 || incrementType === 14 || incrementType === 13) {
-        return this.incrementList2[incrementType] + '¥' + item.incrementValue
+      const incrementType = Number(item.incrementType)
+      if (incrementType === 1 || incrementType === 3 || incrementType === 6) {
+        return item.incrementName + '¥' + item.incrementValue
       } else {
-        return this.incrementList2[incrementType]
+        return item.incrementName
       }
     },
     getIncrement2(item) {
-      const incrementType = JSON.parse(item.incrementType)
+      const incrementType = Number(item.incrementType)
       if (incrementType === 12 || incrementType === 13 || incrementType === 14) {
-        return this.incrementList2[incrementType] + '¥' + item.incrementValue
+        return item.incrementName + '¥' + item.incrementValue
       } else {
-        return this.incrementList2[incrementType]
+        return item.incrementName
       }
     },
     radioCourierChange(index) {
