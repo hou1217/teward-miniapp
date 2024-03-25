@@ -13,7 +13,11 @@
       <template slot="content">
         <view class="content">
           <scroll-view scroll-y="true" class="form">
-            <view v-if="!isRepeat && !(printData.length === 1 && printData[0].billCode && !isCourier)" class="column">
+            <view
+              v-if="!isRepeat && !(printData.length === 1 && printData[0].billCode && !isCourier)"
+              class="column"
+              @tap="goSelectSheet"
+            >
               <view class="column-left">{{ isCourier ? '业务员' : '电子面单' }}</view>
               <view class="column-text" :class="{ 'has-select': selectSheet }">
                 {{
@@ -21,10 +25,12 @@
                     ? `${selectSheet.expressName}${selectSheet.siteName || selectSheet.shopName ? '-' : ''}${
                         selectSheet.siteName || selectSheet.shopName ? selectSheet.siteName || selectSheet.shopName : ''
                       }-${selectSheet.electronicAccount || selectSheet.vendorCode}`
+                    : isCourier
+                    ? '请选择业务员'
                     : '请选择电子面单'
                 }}
               </view>
-              <view class="column-right has-content" @tap="goSelectSheet">
+              <view class="column-right has-content">
                 <p class="right-text">{{ electronicCount }}</p>
                 <image
                   class="right-icon"
@@ -33,7 +39,7 @@
                 ></image>
               </view>
             </view>
-            <view v-if="isOnline" class="column">
+            <view v-if="isOnline" class="column" @tap="goSelectAddress">
               <view class="column-left">发件地址</view>
               <view class="column-text" :class="{ 'has-select': selectAddress }">
                 {{
@@ -42,7 +48,7 @@
                     : '请选择发件地址'
                 }}
               </view>
-              <view v-if="sendList.length > 1" class="column-right" @tap="goSelectAddress">
+              <view v-if="sendList.length > 1" class="column-right">
                 <image
                   class="right-icon"
                   mode="aspectFit"
@@ -53,12 +59,13 @@
             <view
               v-if="!isRepeat && !(!isBatchPrint && printData[0].billCode) && sheetAllIncrement.length > 0"
               class="column"
+              @tap="goIncrement"
             >
               <view class="column-left">增值服务</view>
               <view class="column-text" :class="{ 'has-select': selectIncrements }">
                 {{ selectIncrements ? getObjectInfo : '请选择增值服务' }}
               </view>
-              <view class="column-right" @tap="goIncrement">
+              <view class="column-right">
                 <image
                   class="right-icon"
                   mode="aspectFit"
@@ -66,7 +73,7 @@
                 ></image>
               </view>
             </view>
-            <view v-if="!isGetMail && !isCourier" class="column">
+            <view v-if="!isGetMail && !isCourier" class="column" @tap="printSelect">
               <view class="column-left">打印机</view>
               <view class="column-text" :class="{ 'has-select': state.userLastPrinter }">
                 {{
@@ -75,9 +82,10 @@
                     : '请选择打印机'
                 }}
               </view>
-              <view class="column-right has-content" @tap="printSelect">
-                <view class="right-text" :class="{ 'dis-connect': !state.userLastPrinter }">
-                  <view class="point"></view>{{ state.connectedPrinter ? '已连接' : '去连接' }}
+              <view class="column-right has-content">
+                <view class="right-text" :class="{ 'dis-connect': !state.connectedPrinter }">
+                  <view class="point" :class="{ 'dis-connect-point': !state.connectedPrinter }"></view
+                  >{{ state.connectedPrinter ? '已连接' : '去连接' }}
                 </view>
                 <image
                   class="right-icon"
@@ -604,6 +612,7 @@ export default {
         } else {
           const orderIncrementList = (this.printData[0]?.orderIncrementInfos || []).map(item => {
             return {
+              serviceName: item.incrementName,
               serviceType: JSON.parse(item.incrementType),
               inputMoney: item.incrementValue,
               isChecked: true
@@ -626,7 +635,7 @@ export default {
         this.$emit('close')
       })
     },
-    triggerEvent(item) {
+    triggerEvent: utils.debounce(function(item) {
       console.log('this.isRepeat', this.isRepeat)
       if (!this.isRepeat || !this.printData[0].billInfo) {
         if (!this.selectSheet) {
@@ -638,6 +647,20 @@ export default {
           return
         }
       }
+      console.log('setDefault==============', this.sheetAllIncrement)
+      console.log('setDefault orderIncrementInfos==============', this.orderIncrementInfos)
+      // const orderServiceType = this.orderIncrementInfos.map(item => item.serviceType) || []
+      const allServiceType = this.sheetAllIncrement.map(item => item.serviceType) || []
+      const failedIncrement = this.orderIncrementInfos.filter(i => !allServiceType.includes(i.serviceType))
+      console.log(failedIncrement)
+      if (failedIncrement.length > 0) {
+        uni.showToast({
+          title: `该面单不支持${failedIncrement.map(i => i.serviceName).join(',')}增值服务,请重新选择面单打印。`,
+          icon: 'none',
+          mask: true
+        })
+        return
+      }
       if (this.isGetMail) {
         this.getMailInfo('getMail')
       } else if (this.isCourier) {
@@ -648,7 +671,7 @@ export default {
       if (item && item.event) {
         this.$emit(item.event)
       }
-    },
+    }, 500),
     sendToCourier() {
       if (!this.selectSheet) {
         uni.showToast({
@@ -691,7 +714,7 @@ export default {
       this.printData.forEach(item => {
         orderIds.push(item.kdgjOrderId)
       }) // 生成掌中通运单
-
+      uni.showLoading()
       zztOrderNumberBat({
         appreciationParmInfos: JSON.stringify(appreciationList),
         empCode: this.selectSheet.electronicAccount,
@@ -699,110 +722,114 @@ export default {
         payType: this.selectSheet.payType ? this.selectSheet.payType.toString() : '3',
         version: '4',
         status: '0'
-      }).then(res => {
-        if (res.status) {
-          this.close()
-          let errMessage = `订单提交成功${res.result.successCount}条，失败${res.result.failCount}条`
-          const params = {
-            title: '提示',
-            content: errMessage,
-            cancelText: '继续寄件',
-            confirmText: '查看订单',
-            cancelColor: '#333333',
-            confirmColor: '#0659EE',
-            success: res => {
-              if (res.confirm) {
-                uni.switchTab({
-                  url: '/pages/printing/printing'
-                })
-              } else if (res.cancel) {
-                this.setData({
-                  canSubmit: false
-                })
-              }
-            }
-          }
-
-          if (Number(res.result.successCount) === 0) {
-            if (res.result.failList[0].message.indexOf('面单余额已用完') === -1) {
-              errMessage += `\n原因:${res.result.failList[0].message}`
-            } else {
-              errMessage = res.result.failList[0].message
-              params.cancelText = '拨打电话'
-              params.cancelColor = '#333333'
-              params.confirmText = '查看订单'
-              params.confirmColor = '#0659EE'
-              params.showCancel = true
-
-              params.success = modalRes => {
-                if (modalRes.confirm) {
+      })
+        .then(res => {
+          if (res.status) {
+            this.close()
+            let errMessage = `订单提交成功${res.result.successCount}条，失败${res.result.failCount}条`
+            const params = {
+              title: '提示',
+              content: errMessage,
+              cancelText: '继续寄件',
+              confirmText: '查看订单',
+              cancelColor: '#333333',
+              confirmColor: '#0659EE',
+              success: res => {
+                if (res.confirm) {
                   uni.switchTab({
                     url: '/pages/printing/printing'
                   })
-                } else if (modalRes.cancel) {
-                  uni.makePhoneCall({
-                    phoneNumber: res.result.failList[0].staffMobile
+                } else if (res.cancel) {
+                  this.setData({
+                    canSubmit: false
                   })
                 }
               }
             }
 
-            params.content = errMessage
-            uni.showModal(params)
-          } else {
-            uni.hideLoading()
-            // 提交成功落地页
-            uni.navigateTo({
-              url: `/my/submitResult/index?navigationTitle=提交结果&title=订单已提交到快递员&successNum=${res.result.successCount}&failNum=${res.result.failCount}`
-            })
-          }
-          uni.hideLoading()
-          this.$emit('refresh')
-        } else {
-          uni.hideLoading()
-          if (res.message.indexOf('未实名') > -1) {
-            uni.showModal({
-              title: '温馨提示',
-              content: `您的实名信息已失效，请重新
-填写实名信息`,
-              cancelText: '取消',
-              confirmText: '去实名',
-              cancelColor: '#333333',
-              confirmColor: '#0659EE',
-              success(res) {
-                uni.hideLoading()
+            if (Number(res.result.successCount) === 0) {
+              if (res.result.failList[0].message.indexOf('面单余额已用完') === -1) {
+                errMessage += `\n原因:${res.result.failList[0].message}`
+              } else {
+                errMessage = res.result.failList[0].message
+                params.cancelText = '拨打电话'
+                params.cancelColor = '#333333'
+                params.confirmText = '查看订单'
+                params.confirmColor = '#0659EE'
+                params.showCancel = true
 
-                if (res.confirm) {
-                  // 跳转到“申请协议关系”页面
-                  app.globalData.putPreloadData(
-                    'apply',
-                    Promise.all([
-                      getStaffInfoByCode({
-                        request: JSON.stringify({
-                          staffCode: arr[0].empCode
-                        })
-                      }),
-                      getCustomerUserInfo()
-                    ])
-                  )
-                  app.globalData.query = {}
-                  uni.navigateTo({
-                    url: `/pagesPackage/applyAgreement/applyAgreement?staffCode=${arr[0].empCode}&from=realName`
-                  })
+                params.success = modalRes => {
+                  if (modalRes.confirm) {
+                    uni.switchTab({
+                      url: '/pages/printing/printing'
+                    })
+                  } else if (modalRes.cancel) {
+                    uni.makePhoneCall({
+                      phoneNumber: res.result.failList[0].staffMobile
+                    })
+                  }
                 }
               }
+
+              params.content = errMessage
+              uni.showModal(params)
+            } else {
+              uni.hideLoading()
+              // 提交成功落地页
+              uni.navigateTo({
+                url: `/my/submitResult/index?navigationTitle=提交结果&title=订单已提交到快递员&successNum=${res.result.successCount}&failNum=${res.result.failCount}`
+              })
+            }
+            uni.hideLoading()
+            this.$emit('refresh')
+          } else {
+            uni.hideLoading()
+            if (res.message.indexOf('未实名') > -1) {
+              uni.showModal({
+                title: '温馨提示',
+                content: `您的实名信息已失效，请重新
+填写实名信息`,
+                cancelText: '取消',
+                confirmText: '去实名',
+                cancelColor: '#333333',
+                confirmColor: '#0659EE',
+                success(res) {
+                  uni.hideLoading()
+
+                  if (res.confirm) {
+                    // 跳转到“申请协议关系”页面
+                    app.globalData.putPreloadData(
+                      'apply',
+                      Promise.all([
+                        getStaffInfoByCode({
+                          request: JSON.stringify({
+                            staffCode: arr[0].empCode
+                          })
+                        }),
+                        getCustomerUserInfo()
+                      ])
+                    )
+                    app.globalData.query = {}
+                    uni.navigateTo({
+                      url: `/pagesPackage/applyAgreement/applyAgreement?staffCode=${arr[0].empCode}&from=realName`
+                    })
+                  }
+                }
+              })
+              return
+            }
+            uni.showModal({
+              title: '提示',
+              content: res.message,
+              showCancel: false,
+              cancelColor: '#333333',
+              confirmColor: '#0659EE'
             })
-            return
           }
-          uni.showModal({
-            title: '提示',
-            content: res.message,
-            showCancel: false,
-            cancelColor: '#333333',
-            confirmColor: '#0659EE'
-          })
-        }
-      })
+        })
+        .finally(() => {
+          uni.hideLoading()
+        })
     },
     async printAllOrder() {
       console.log('this.printData====', this.printData)
@@ -970,11 +997,24 @@ export default {
           }
         }
         const choicePhoneList = uni.getStorageSync('choicePhoneList')
+        console.log('choicePhoneList===========', choicePhoneList)
         // const selectedService = this.selectIncrements?.map(j => j.serviceType) || []
         const selectS = this.selectIncrements?.find(j => j.serviceType === 26)
         if (selectS && selectS.isChecked) {
-          for (let i = 0; i < choicePhoneList.length; i++) {
-            if (!choicePhoneList[i]) {
+          if (this.isBatchPrint) {
+            for (let i = 0; i < choicePhoneList.length; i++) {
+              if (!choicePhoneList[i]) {
+                uni.showToast({
+                  title: '密钥签收服务要求收件人手机号不能为空',
+                  mask: true,
+                  icon: 'none'
+                })
+                return
+              }
+            }
+          } else {
+            const phoneNum = this.printData[0].receiver?.recMobile
+            if (!phoneNum) {
               uni.showToast({
                 title: '密钥签收服务要求收件人手机号不能为空',
                 mask: true,
@@ -1018,6 +1058,7 @@ export default {
           printChannel: app.globalData.store.getters.userLastPrinter.flag === 0 ? 10 : 12
         }
       }
+      uni.showLoading()
       // flag为‘0’标识蓝牙打印机，否则为云打印
       // 如果是云打印，把数据提交给后端，后端返回结果，整个打印流程就结束了
       // 如果是蓝牙打印，前端把打印数据发送给服务端，服务端生成相应的CPCL指令，前端根据指令调用打印机打印
@@ -1031,7 +1072,6 @@ export default {
           : await cloudPrintRePrintApi(param)
       console.log('打印返回:', res)
       try {
-        this.nowPrintShow = false
         if (res.status) {
           const printResult = res.result // 云打印结果处理
           if (
@@ -1372,7 +1412,7 @@ export default {
             }
           } // 获取面单
           else if (popType === 'getMail') {
-            const phoneNum = this.printData[0].recMobile
+            const phoneNum = this.printData[0].receiver?.recMobile
             if (!phoneNum) {
               uni.showToast({
                 title: '密钥签收服务要求收件人手机号不能为空',
@@ -1433,6 +1473,7 @@ export default {
         orderPlatformId: 'LocalStoreApp',
         payType
       }
+      uni.showLoading()
       const res = await getBillCodeAheadApi(param)
       uni.hideLoading()
       if (res.status) {
@@ -1626,8 +1667,11 @@ export default {
             margin-right: 8rpx;
             width: 16rpx;
             height: 16rpx;
-            background: #eb2a33;
+            background: #37c21b;
             border-radius: 50%;
+            &.dis-connect-point {
+              background: #eb2a33;
+            }
           }
         }
         .right-icon {

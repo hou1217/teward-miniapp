@@ -2,7 +2,7 @@
   <send-popup
     ref="selectSheet"
     class="select-sheet-pop"
-    title="选择电子面单"
+    :title="isCourier ? '选择业务员' : '选择电子面单'"
     :showClose="true"
     :isMh="true"
     :zIndex="110"
@@ -22,14 +22,14 @@
                 >
                   <view class="courier-column-left">
                     <image
-                      v-if="item.platformType === 2 && item.shopId.indexOf('CaiNiaoLink') < 0"
+                      v-if="item.platformType === 2 && item.shopId.indexOf('CaiNiaoLink') <= -1"
                       class="courier-iamge"
                       src="https://fscdn.zto.com/fs41/M03/12/95/CgRRbWTsFWqAOjybAAAQcwC5d3k457.png"
                     ></image>
                     <image
-                      v-if="item.platformType === 2 && item.shopId.indexOf('CaiNiaoLink') > 0"
+                      v-if="item.platformType === 2 && item.shopId.indexOf('CaiNiaoLink') > -1"
                       class="courier-iamge"
-                      src=""
+                      src="https://fscdn.zto.com/fs8/M03/56/01/CgRUnWYBK9aAINqoAAAMbSnlk0E262.png"
                     ></image>
                     <image
                       v-else-if="item.platformType === 4"
@@ -63,7 +63,7 @@
                       <view v-if="item.platformType === 1" class="courier-id">{{ item.electronicAccount }}</view>
                       <view v-else-if="item.platformType === 4" class="courier-id">{{ item.electronicAccount }}</view>
                       <view v-else-if="item.platformType === 2 || item.platformType === 5" class="courier-id">{{
-                        item.shopName
+                        item.shopName || item.electronicAccount
                       }}</view>
                       <view class="money-and-tips">
                         <view v-if="item.shareFrom === 2" class="eface-money">无限额</view>

@@ -130,14 +130,14 @@
 
       <view>
         <text class="label">店铺名称：</text>
-        <text class="addr">{{ subList.shopName }}</text>
+        <text class="addr">{{ subList.shopName || '' }}</text>
       </view>
       <view>
         <text class="label">订单状态：</text>
         <text class="addr">
           {{
             orderInfo.orderStatus === 1
-              ? '代付款'
+              ? '待付款'
               : orderInfo.orderStatus === 2
               ? '已付款'
               : orderInfo.orderStatus === 3

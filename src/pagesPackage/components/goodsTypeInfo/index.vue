@@ -66,10 +66,20 @@ export default {
       otherValue: ''
     }
   },
-  computed: {},
+  computed: {
+    calOtherGoodsType() {
+      return this.otherGoodsType
+    }
+  },
   watch: {
     value(val) {
       this.otherValue = val
+    },
+    calOtherGoodsType: {
+      handler(val) {
+        this.otherValue = val
+      },
+      immediate: true
     }
   },
 
