@@ -459,6 +459,9 @@ export default {
     copyValue(value) {
       utils.copyValue(value)
       console.log('占位：函数 copyValue 未声明')
+    },
+    refreshData() {
+      this.get_page_data()
     }
   }
 }
