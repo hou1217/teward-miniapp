@@ -157,7 +157,7 @@ export default {
     if (!loginRes) {
       return
     }
-    this.printing.onPullDownRefreshEvent()
+    // this.printing.onPullDownRefreshEvent()
     uni.setStorageSync('choicePhoneList', [])
   },
   onShow() {
@@ -435,7 +435,7 @@ export default {
             return
           }
 
-          // this.printing.onPullDownRefreshEvent()
+          this.printing.onPullDownRefreshEvent()
         }
       }
       const loginRes = this.$handleUserLogin(false)

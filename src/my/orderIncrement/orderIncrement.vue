@@ -182,6 +182,12 @@ export default {
     // }
   },
   onShow() {},
+  onUnload() {
+    const lastPage = getCurrentPages()[getCurrentPages().length - 2]
+    lastPage.setData({
+      refreshFlag: true
+    })
+  },
   onLoad(options) {
     this.platformIds = JSON.parse(options?.platId) || []
     this.isBatch = JSON.parse(options?.isBatch) || false
@@ -325,6 +331,10 @@ export default {
       uni.setStorageSync('selectIncrement', this.incrementList)
       app.globalData.store.dispatch('setState', { selectIncrement: this.incrementList })
       console.log(app.globalData.store.getters.selectIncrement)
+      const lastPage = getCurrentPages()[getCurrentPages().length - 2]
+      lastPage.setData({
+        refreshFlag: true
+      })
       uni.navigateBack({
         delta: 1
       })
