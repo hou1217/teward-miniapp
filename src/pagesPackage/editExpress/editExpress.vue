@@ -1022,7 +1022,7 @@ export default {
         if (res.status) {
           const pages = getCurrentPages()
           const prevPage = pages[pages.length - 2]
-          prevPage.$vm.refreshEvent()
+          prevPage.$vm.refreshData()
           uni.navigateBack({
             delta: 1
           })

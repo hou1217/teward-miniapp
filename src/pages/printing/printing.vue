@@ -140,7 +140,7 @@ export default {
       }
     }
   },
-  onLoad(options) {
+  async onLoad(options) {
     event.on('REFRESH-PRINTING', this.setRefreshFlag) // 获得组件
     event.on('RESETFILTER', this.resetFilter) // 清空删选
 
@@ -153,8 +153,8 @@ export default {
       isLogin: !app.globalData.store.getters.mobile,
       hobbyMaskShow: uni.getStorageSync('hobby')
     })
-
-    if (!app.globalData.store.getters.mobile) {
+    const loginRes = await this.$handleUserLogin(false)
+    if (!loginRes) {
       return
     }
     this.printing.onPullDownRefreshEvent()
@@ -325,7 +325,10 @@ export default {
       this.printing.dataInitialization()
       this.printing.selectNoPrintOrderList()
     },
-
+    refreshData() {
+      this.printing.dataInitialization()
+      this.printing.selectNoPrintOrderList()
+    },
     // 时间范围查询
     timeRangeEvent(e) {
       this.printing.timeRangeEvent(e)

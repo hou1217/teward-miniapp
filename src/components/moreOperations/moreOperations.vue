@@ -2059,7 +2059,7 @@ export default {
     // 再寄一单
     onResend(e) {
       uni.navigateTo({
-        url: `/pagesPackage/newOrder/newOrder?info=${JSON.stringify(this.list)}`
+        url: `/pagesPackage/newOrder/newOrder?info=${JSON.stringify({ id: this.list.kdgjOrderId, ...this.list })}`
       })
       this.setData({
         animation_cancel: false,
