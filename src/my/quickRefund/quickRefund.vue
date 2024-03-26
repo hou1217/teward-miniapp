@@ -23,21 +23,16 @@
           </view>
         </view>
       </view>
-      <view class="formwrap">
-        
-      </view>
+      <view class="formwrap"> </view>
     </view>
   </view>
 </template>
 
 <script>
-
 export default {
-  components: {
-  },
+  components: {},
   data() {
-    return {
-    }
+    return {}
   },
   /**
    * 生命周期函数--监听页面加载
@@ -53,44 +48,42 @@ export default {
    * 生命周期函数--监听页面显示
    */
   onShow() {},
-  onUnload() {
-  },
-  methods: {
-  }
+  onUnload() {},
+  methods: {}
 }
 </script>
 <style lang="scss" scoped>
-.quickwrap{
+.quickwrap {
   width: 100%;
-  .quickbody{
+  .quickbody {
     width: 100%;
     padding: 0 24rpx;
     box-sizing: border-box;
   }
-  .quickaction{
+  .quickaction {
     width: 100%;
     background: #ffffff;
     border-radius: 9rpx;
-    padding: 32rpx 24rpx; 
+    padding: 32rpx 24rpx;
     box-sizing: border-box;
-    .quicktitle{
+    .quicktitle {
       width: 100%;
       text-align: center;
       font-size: 28rpx;
       line-height: 42rpx;
-      color: #5C626C;
+      color: #5c626c;
     }
-    .quickcontent{
+    .quickcontent {
       display: flex;
       justify-content: space-between;
       align-items: center;
       width: 100%;
       margin-top: 24rpx;
-      .quickone{
+      .quickone {
         position: relative;
         width: 23%;
         text-align: center;
-        &::after{
+        &::after {
           content: '';
           position: absolute;
           right: 0;
@@ -98,23 +91,23 @@ export default {
           margin-top: -15rpx;
           width: 3rpx;
           height: 30rpx;
-          background: #EBECED;
+          background: #ebeced;
         }
-        &:nth-child(3){
+        &:nth-child(3) {
           width: 30%;
         }
-        .quickonename{
+        .quickonename {
           width: 100%;
           font-size: 28rpx;
           font-weight: bold;
           line-height: 32px;
-          color: #1F2835;
+          color: #1f2835;
         }
-        .quickonetext{
+        .quickonetext {
           font-size: 20rpx;
           line-height: 32rpx;
           margin-top: 12rpx;
-          color: #1F2835;
+          color: #1f2835;
         }
       }
     }
