@@ -3,7 +3,7 @@
     <send-popup
       ref="popup"
       class="print-pop"
-      :title="isCourier ? '提交快递员' : '打印面单'"
+      :title="isGetMail ? '获取面单' : isCourier ? '提交快递员' : '打印面单'"
       :isSafeArea="isSafeArea"
       :showClose="true"
       :isMh="true"
@@ -95,7 +95,7 @@
               </view>
             </view>
             <view v-if="!isGetMail && !isCourier" class="column" @tap="goTemplate">
-              <view class="column-left">打印模版</view>
+              <view class="column-left">打印模板</view>
               <view class="column-text" :class="{ 'has-select': state.printTemplate }">
                 {{ state.printTemplate ? state.printTemplate.sheetModeChinese : '76*130 一联单' }}
               </view>
@@ -671,7 +671,7 @@ export default {
       if (item && item.event) {
         this.$emit(item.event)
       }
-    }, 500),
+    }, 1000),
     sendToCourier() {
       if (!this.selectSheet) {
         uni.showToast({
@@ -683,6 +683,7 @@ export default {
       }
       // 参数拼接（包含快递员信息、订单信息）
       const orderIds = []
+      let express = []
       console.log(this.selectIncrements)
       // const appreciationList = this.courierList[this.selectCourier].segmentInfo.serviceInfos.filter(item => { return item.isSelected })
       const appreciationList = []
@@ -712,8 +713,47 @@ export default {
       })
       console.log(appreciationList)
       this.printData.forEach(item => {
-        orderIds.push(item.kdgjOrderId)
-      }) // 生成掌中通运单
+        if (item.platStatus !== '0' && item.platStatus !== '1') {
+          orderIds.push(item.kdgjOrderId)
+          express.push(item.expressNo)
+        }
+      })
+      express = Array.from(new Set(express))
+      if (express.length > 1) {
+        uni.showModal({
+          title: '提示',
+          content: '请选择相同物流公司的订单进行批量操作',
+          showCancel: false,
+          cancelColor: '#333333',
+          confirmColor: '#0659EE'
+        })
+        return
+      }
+      console.log('this.printData.length====', this.printData.length)
+      console.log('orderIds.length====', orderIds.length)
+      if (this.printData.length !== orderIds.length) {
+        uni.showModal({
+          title: '提示',
+          content:
+            orderIds.length === 0
+              ? '选择的订单已经提交给业务员'
+              : '部分订单已提交给快递员，仅将未操作的订单提交给快递员',
+          cancelColor: '#333333',
+          confirmColor: '#0659EE',
+          success: resp => {
+            if (resp.confirm && orderIds.length !== 0) {
+              this.onBatSubmitCourier(appreciationList, orderIds)
+            } else if (resp.cancel) {
+              // console.log('用户点击取消')
+            }
+          }
+        })
+        return
+      }
+      this.onBatSubmitCourier(appreciationList, orderIds)
+    },
+    onBatSubmitCourier(appreciationList, orderIds) {
+      // 生成掌中通运单
       uni.showLoading()
       zztOrderNumberBat({
         appreciationParmInfos: JSON.stringify(appreciationList),
@@ -811,7 +851,7 @@ export default {
                     )
                     app.globalData.query = {}
                     uni.navigateTo({
-                      url: `/pagesPackage/applyAgreement/applyAgreement?staffCode=${arr[0].empCode}&from=realName`
+                      url: `/pagesPackage/applyAgreement/applyAgreement?staffCode=${this.selectSheet.electronicAccount}&from=realName`
                     })
                   }
                 }
@@ -841,6 +881,10 @@ export default {
         })
         return false
       }
+      uni.showLoading({
+        title: '打印中...',
+        mask: true
+      })
       const orderIds = this.printData.map(item => {
         return item.kdgjOrderId
       })
@@ -978,6 +1022,7 @@ export default {
             }
           })
           if (!supportFlag) {
+            uni.hideLoading()
             uni.showModal({
               title: '温馨提示',
               content: '该打印机不兼容，请连接适配打印机进行打印',
@@ -1004,6 +1049,7 @@ export default {
           if (this.isBatchPrint) {
             for (let i = 0; i < choicePhoneList.length; i++) {
               if (!choicePhoneList[i]) {
+                uni.hideLoading()
                 uni.showToast({
                   title: '密钥签收服务要求收件人手机号不能为空',
                   mask: true,
@@ -1013,6 +1059,7 @@ export default {
               }
             }
           } else {
+            uni.hideLoading()
             const phoneNum = this.printData[0].receiver?.recMobile
             if (!phoneNum) {
               uni.showToast({
@@ -1058,7 +1105,7 @@ export default {
           printChannel: app.globalData.store.getters.userLastPrinter.flag === 0 ? 10 : 12
         }
       }
-      uni.showLoading()
+
       // flag为‘0’标识蓝牙打印机，否则为云打印
       // 如果是云打印，把数据提交给后端，后端返回结果，整个打印流程就结束了
       // 如果是蓝牙打印，前端把打印数据发送给服务端，服务端生成相应的CPCL指令，前端根据指令调用打印机打印
@@ -1071,6 +1118,7 @@ export default {
           ? await cloudPrintApi({ choosePrintCO: param })
           : await cloudPrintRePrintApi(param)
       console.log('打印返回:', res)
+      uni.hideLoading()
       try {
         if (res.status) {
           const printResult = res.result // 云打印结果处理

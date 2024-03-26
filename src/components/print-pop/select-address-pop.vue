@@ -2,7 +2,7 @@
   <send-popup
     ref="selectAddress"
     class="select-address-pop"
-    title="选择电子面单"
+    title="选择发件地址"
     :showClose="true"
     :isMh="true"
     :zIndex="110"

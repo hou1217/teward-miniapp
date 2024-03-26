@@ -218,7 +218,7 @@
 
       <view v-if="showSubmitCourier === '1'">
         <button class="btn240" type="default" v-if="!printAll">提交给快递员</button>
-        <button class="btn240" type="primary" v-if="printAll" @tap="submitCourierPrint">提交给快递员</button>
+        <button class="btn240" type="primary" v-if="printAll" @tap="submitCourierPrint('')">提交给快递员</button>
       </view>
 
       <view v-if="showSubmitCourier === '0'">
