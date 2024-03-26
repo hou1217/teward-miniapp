@@ -720,6 +720,7 @@ export default {
       })
       express = Array.from(new Set(express))
       if (express.length > 1) {
+        uni.hideLoading()
         uni.showModal({
           title: '提示',
           content: '请选择相同物流公司的订单进行批量操作',
@@ -753,8 +754,11 @@ export default {
       this.onBatSubmitCourier(appreciationList, orderIds)
     },
     onBatSubmitCourier(appreciationList, orderIds) {
+      uni.showLoading({
+        title: '提交中...',
+        mask: true
+      })
       // 生成掌中通运单
-      uni.showLoading()
       zztOrderNumberBat({
         appreciationParmInfos: JSON.stringify(appreciationList),
         empCode: this.selectSheet.electronicAccount,
