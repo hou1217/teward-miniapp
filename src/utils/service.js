@@ -9,7 +9,7 @@ const CONTENT_TYPE = 'application/x-www-form-urlencoded; charset=UTF-8'
 export const ENV = 'test'
 export const version = 'V3.351.0'
 
-const TAG = uni.getStorageSync('TAGValue') || 'kdgjv33510dev'
+const TAG = uni.getStorageSync('TAGValue') || 'kdgjv33510fat'
 
 export const pageUrl = {
   dev: 'https://base-exsteward-dme.test.ztosys.com',
@@ -1326,6 +1326,10 @@ export const wechatSwitchMobile = params => {
   return invokeAuthenticate(`${baseUrl}/wechatAuthChange`, { data: params })
 } // 获取用户基本信息
 
+export const getCustomerUserInfoV2 = () => {
+  return invokeAuthenticate(`${baseUrl}/GetCustomerUserInfo`, { data: {} }, '2')
+}
+// 获取用户基本信息 V3
 export const getCustomerUserInfo = () => {
   return invokeAuthenticate(`${baseUrl}/GetCustomerUserInfo`, { data: {} }, '3')
 }

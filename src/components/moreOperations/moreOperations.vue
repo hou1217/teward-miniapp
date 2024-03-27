@@ -1916,9 +1916,17 @@ export default {
     },
 
     onGetBillCode() {
-      this.onGetFaceList({
-        print_select_eface: false
+      this.onClose()
+      this.$emit('print', {
+        data: [this.list],
+        isRepeat: false,
+        isGetMail: true,
+        isCourier: false,
+        isBatchPrint: false
       })
+      // this.onGetFaceList({
+      //   print_select_eface: false
+      // })
     },
 
     // 获取电子面单
