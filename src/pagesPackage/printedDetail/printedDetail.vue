@@ -384,7 +384,7 @@ export default {
       const info = this.list[0] // 获取订单的唯一标识符和订单所在的店铺的唯一标识符
 
       const param = {
-        id: info.id,
+        id: info.kdgjOrderId,
         shopId: info.shopId
       } // 进入“寄快递”页面，并把订单信息传参
 
