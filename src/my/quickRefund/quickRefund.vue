@@ -49,7 +49,10 @@
           <view class="accounttext">
             <view v-if="false" class="accountUser">
               <view class="accountinner">
-                <image src="https://fscdn.zto.com/fs41/M0B/12/94/CgRRbWTsFN6AKEtxAAAGoumuHDk486.png" class="help-image" />
+                <image
+                  src="https://fscdn.zto.com/fs41/M0B/12/94/CgRRbWTsFN6AKEtxAAAGoumuHDk486.png"
+                  class="help-image"
+                />
                 <text>吕晓路（支付宝）</text>
               </view>
               <view class="accontalert">若需要修改，请到快递管家电脑端调整</view>
@@ -68,15 +71,15 @@ export default {
   components: {},
   data() {
     return {
-      refundObj:{
+      refundObj: {
         billCode: '',
         goodsInfo: ''
       },
-      errMsgObj:{
+      errMsgObj: {
         errBillCode: '',
-        errGoodsInfo:''
+        errGoodsInfo: ''
       },
-      focusObj:{
+      focusObj: {
         isFocusBillCode: false,
         isFocusGoodsInfo: false
       }
@@ -98,25 +101,23 @@ export default {
   onShow() {},
   onUnload() {},
   methods: {
-    onBlurBillCode(){
-
-    },
+    onBlurBillCode() {},
     tapInputFoucs(key) {
-      this.$set(this.focusObj,key,true)
+      this.$set(this.focusObj, key, true)
     },
     clearInput(key) {
       this.$set(this.refundObj, key, null)
-    },
+    }
   }
 }
 </script>
 <style lang="scss">
-.quickwrap{
-  .name-box{
-    width: auto!important;
+.quickwrap {
+  .name-box {
+    width: auto !important;
     flex: 1;
-    .ibox-cont{
-      width: 100%!important;
+    .ibox-cont {
+      width: 100% !important;
     }
   }
 }
@@ -152,9 +153,10 @@ export default {
         position: relative;
         width: 23%;
         text-align: center;
-        &.moreaction{
-          .quickonename,.quickonetext{
-            color: #C2C4C8;
+        &.moreaction {
+          .quickonename,
+          .quickonetext {
+            color: #c2c4c8;
           }
         }
         &::after {
@@ -170,7 +172,7 @@ export default {
         &:nth-child(3) {
           width: 30%;
         }
-        &:nth-last-child(1){
+        &:nth-last-child(1) {
           &::after {
             height: 0;
           }
@@ -191,27 +193,27 @@ export default {
       }
     }
   }
-  .formwrap{
+  .formwrap {
     width: 100%;
     background: #ffffff;
     margin-top: 20rpx;
     padding: 0 24rpx;
     border-radius: 9rpx;
     box-sizing: border-box;
-    .account{
+    .account {
       display: flex;
       align-items: flex-start;
       position: relative;
-      .accountname{
+      .accountname {
         padding: 34rpx 0;
         height: 42rpx;
         line-height: 42rpx;
         width: 176rpx;
         font-size: 28rpx;
-        color: #5C626C;
+        color: #5c626c;
         margin-right: 10rpx;
       }
-      .accounttext{
+      .accounttext {
         width: auto;
         flex: 1;
         padding: 34rpx 0;
@@ -219,48 +221,48 @@ export default {
         font-size: 28rpx;
         line-height: 42rpx;
         font-weight: normal;
-        color: #1F2835;
+        color: #1f2835;
         box-sizing: border-box;
-        .accountUser{
+        .accountUser {
           width: 100%;
-          .accountinner{
+          .accountinner {
             width: 100%;
             display: flex;
             align-items: center;
-            image{
+            image {
               width: 38rpx;
               height: 38rpx;
               margin-right: 10rpx;
             }
-            text{
+            text {
               font-size: 28rpx;
-              color: #1F2835;
+              color: #1f2835;
             }
           }
-          .accontalert{
+          .accontalert {
             width: 100%;
             font-size: 24rpx;
             line-height: 32rpx;
-            color: #C2C4C8;
+            color: #c2c4c8;
             margin-top: 5rpx;
           }
         }
-        .noAccount{
+        .noAccount {
           width: 100%;
           font-size: 28rpx;
-          color: #C2C4C8;
+          color: #c2c4c8;
         }
       }
     }
   }
-  .noOptions{
+  .noOptions {
     width: 100%;
     font-size: 24rpx;
     line-height: 32rpx;
-    color: #FF9900;
+    color: #ff9900;
     margin-top: 20rpx;
-    text{
-      color: #006AFF;
+    text {
+      color: #006aff;
       margin-left: 4rpx;
     }
   }
