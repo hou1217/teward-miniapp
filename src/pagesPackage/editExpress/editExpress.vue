@@ -981,9 +981,9 @@ export default {
         return false
       }
       const increment = {
-        collectionMoney: address.collectionMoney || null, // 代收金额
-        topayMoney: address.topayMoney || null, // 到付金额
-        freightMoney: String(address.freightMoney) || null // 报价金额
+        collectionMoney: address.collectionMoney ? address.collectionMoney.toString() : null, // 代收金额
+        topayMoney: address.topayMoney ? address.topayMoney.toString() : null, // 到付金额
+        freightMoney: address.freightMoney ? address.freightMoney.toString() : null // 报价金额
       }
       const receiveObj = {
         receiver: {
