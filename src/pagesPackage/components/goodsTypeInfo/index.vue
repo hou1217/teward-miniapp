@@ -13,7 +13,7 @@
       </view>
     </view>
     <input
-      v-if="currentGoodsValue === '其他'"
+      v-show="currentGoodsValue === '其他'"
       v-model="otherValue"
       class="goods-type-input"
       maxlength="25"
@@ -37,9 +37,9 @@ export default {
   },
   props: {
     // eslint-disable-next-line
-    value: {
-      type: [String, Number]
-    },
+    // value: {
+    //   type: [String, Number]
+    // },
     otherGoodsTypeFocus: {
       type: Boolean,
       default: true
@@ -84,7 +84,7 @@ export default {
   },
 
   mounted() {
-    this.otherValue = this.value
+    // this.otherValue = this.value
   },
   methods: {
     onChangeGoodsType(e) {

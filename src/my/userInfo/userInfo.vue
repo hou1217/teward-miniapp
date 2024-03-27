@@ -136,7 +136,7 @@
 import iPopup from '@/components/popup/index'
 import iIcon from '@/components/icon/index'
 import { mapActions, mapMutations } from 'vuex'
-import { getCustomerUserInfo, updateCustomerShopInfo, cancelUserBind } from '../../utils/service'
+import { getCustomerUserInfoV2, updateCustomerShopInfo, cancelUserBind } from '../../utils/service'
 import { isBlank, event } from '@/utils/util'
 const app = getApp()
 export default {
@@ -182,7 +182,7 @@ export default {
       return
     }
 
-    getCustomerUserInfo()
+    getCustomerUserInfoV2()
       .then(res => {
         if (res.status) {
           const isRealName = res.result.realName

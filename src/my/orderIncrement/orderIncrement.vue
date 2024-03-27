@@ -14,10 +14,14 @@
           <view class="item-wrap">
             <view class="item-title">到付</view>
             <view v-if="isShowDaoSwitch" class="item-value">
-              <zto-switch :checked="isDaoFu" @change="changeSwitch($event, item.serviceType, item)"></zto-switch>
+              <zto-switch
+                :checked="isDaoFu"
+                :is-disabled="calExclusionService.includes(item.serviceType)"
+                @change="changeSwitch($event, item.serviceType, item)"
+              ></zto-switch>
             </view>
             <view v-else class="item-value-txt">
-              到付不可与代收货款、保价同时使用
+              到付不可与代收货款、保价、签单返还同时使用
             </view>
           </view>
           <block v-if="isShowDaoSwitch && isDaoFu">
@@ -37,7 +41,11 @@
           <view class="item-wrap">
             <view class="item-title">代收货款</view>
             <view v-if="isShowDaiSwitch" class="item-value">
-              <zto-switch :checked="isDaiShou" @change="changeSwitch($event, item.serviceType, item)"></zto-switch>
+              <zto-switch
+                :checked="isDaiShou"
+                :is-disabled="calExclusionService.includes(item.serviceType)"
+                @change="changeSwitch($event, item.serviceType, item)"
+              ></zto-switch>
             </view>
             <view v-else class="item-value-txt">
               代收货款不可与到付同时使用
@@ -60,7 +68,11 @@
           <view class="item-wrap">
             <view class="item-title">保价</view>
             <view v-if="isShowBaoSwitch" class="item-value">
-              <zto-switch :checked="isBaojia" @change="changeSwitch($event, item.serviceType, item)"></zto-switch>
+              <zto-switch
+                :checked="isBaojia"
+                :is-disabled="calExclusionService.includes(item.serviceType)"
+                @change="changeSwitch($event, item.serviceType, item)"
+              ></zto-switch>
             </view>
             <view v-else class="item-value-txt">
               保价不可与到付同时使用
@@ -82,13 +94,14 @@
         <view v-else class="item">
           <view class="item-wrap">
             <view class="item-title">{{ item.serviceName }}</view>
-            <view class="item-value">
+            <view v-if="!calExclusionService.includes(item.serviceType)" class="item-value">
               <zto-switch
                 :checked="item.isChecked"
                 :is-disabled="calExclusionService.includes(item.serviceType)"
                 @change="changeSwitch($event, item.serviceType, item)"
               ></zto-switch>
             </view>
+            <view v-else class="disabled-text">{{ showDisabledTips(item) }}</view>
           </view>
         </view>
       </template>
@@ -125,6 +138,10 @@ export default {
     }
   },
   computed: {
+    // 选中的增值
+    calSelectService() {
+      return this.incrementList?.filter(i => i.isChecked).map(j => j.serviceType) || []
+    },
     // 互斥的增值
     calExclusionService() {
       // 当前选中的增值
@@ -148,7 +165,7 @@ export default {
     },
     // 能选择到付
     isShowDaoSwitch() {
-      return !this.isDaiShou && !this.isBaojia
+      return !this.isDaiShou && !this.isBaojia && !this.calSelectService.includes(SERVICE_TYPE.QIAN_DAN_FAN_HUAN)
     },
     // 能选择保价
     isShowBaoSwitch() {
@@ -165,6 +182,12 @@ export default {
     // }
   },
   onShow() {},
+  onUnload() {
+    const lastPage = getCurrentPages()[getCurrentPages().length - 2]
+    lastPage.setData({
+      refreshFlag: true
+    })
+  },
   onLoad(options) {
     this.platformIds = JSON.parse(options?.platId) || []
     this.isBatch = JSON.parse(options?.isBatch) || false
@@ -175,6 +198,21 @@ export default {
     console.log('selectIncrements=====', this.selectIncrements)
   },
   methods: {
+    showDisabledTips(item) {
+      let msg = ''
+      if ([SERVICE_TYPE.BIAO_KUAI, SERVICE_TYPE.TE_KUAI, SERVICE_TYPE.ZUN_XIANG].includes(item.serviceType)) {
+        msg = '中通好快/标快 /飞快不可同时使用'
+      } else if ([SERVICE_TYPE.DAI_SHOU].includes(item.serviceType)) {
+        msg = '代收货款不可与到付同时使用'
+      } else if ([SERVICE_TYPE.DAO_FU].includes(item.serviceType)) {
+        msg = '到付不可与代收货款、保价、签单返还同时使用'
+      } else if ([SERVICE_TYPE.BAO_JIA].includes(item.serviceType)) {
+        msg = '保价不可与到付同时使用'
+      } else if ([SERVICE_TYPE.QIAN_DAN_FAN_HUAN].includes(item.serviceType)) {
+        msg = '签单返还不可与到付同时使用'
+      }
+      return msg
+    },
     queryServiceForPrint() {
       if (!this.selectSheet) return []
       uni.showLoading()
@@ -293,6 +331,10 @@ export default {
       uni.setStorageSync('selectIncrement', this.incrementList)
       app.globalData.store.dispatch('setState', { selectIncrement: this.incrementList })
       console.log(app.globalData.store.getters.selectIncrement)
+      const lastPage = getCurrentPages()[getCurrentPages().length - 2]
+      lastPage.setData({
+        refreshFlag: true
+      })
       uni.navigateBack({
         delta: 1
       })
@@ -428,12 +470,15 @@ export default {
       .item-wrap {
         width: 100%;
         height: 112rpx;
-        font-size: 28rpx;
+        font-size: 24rpx;
         box-sizing: border-box;
         padding: 0 32rpx;
         display: flex;
         align-items: center;
         justify-content: space-between;
+        .disabled-text {
+          color: #c2c4c8;
+        }
       }
     }
 
@@ -444,7 +489,7 @@ export default {
       height: 36rpx;
       opacity: 1;
       font-family: PingFang SC;
-      font-size: 28rpx;
+      font-size: 24rpx;
       font-weight: normal;
       line-height: 36rpx;
       text-align: right;

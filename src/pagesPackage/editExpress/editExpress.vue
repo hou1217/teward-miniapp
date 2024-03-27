@@ -348,6 +348,7 @@ export default {
    * 生命周期函数--监听页面加载
    */
   onLoad(options) {
+    console.log('options.list', options.list)
     const address = JSON.parse(options.list) // 获取 region 组件
     this.listItem = address
     // this.region = this.$mp.page.selectComponent('#region');
@@ -982,7 +983,7 @@ export default {
       const increment = {
         collectionMoney: address.collectionMoney || null, // 代收金额
         topayMoney: address.topayMoney || null, // 到付金额
-        freightMoney: address.freightMoney || null // 报价金额
+        freightMoney: String(address.freightMoney) || null // 报价金额
       }
       const receiveObj = {
         receiver: {
@@ -1021,7 +1022,7 @@ export default {
         if (res.status) {
           const pages = getCurrentPages()
           const prevPage = pages[pages.length - 2]
-          prevPage.$vm.refreshEvent()
+          prevPage.$vm.refreshData()
           uni.navigateBack({
             delta: 1
           })

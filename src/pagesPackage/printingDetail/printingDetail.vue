@@ -223,6 +223,12 @@ export default {
     this.get_page_data()
   },
   onShow() {
+    const pages = getCurrentPages()
+    const currPage = pages[pages.length - 1]
+    if (currPage.data.supplierItem == undefined || currPage.data.supplierItem == '') {
+    } else {
+      this.supplierItem = currPage.data.supplierItem
+    }
     this.get_page_data()
   },
   methods: {
@@ -244,6 +250,14 @@ export default {
           {
             name: '确认',
             event: 'courier',
+            active: true
+          }
+        ]
+      } else if (e.isGetMail) {
+        this.btnList = [
+          {
+            name: '立即取号',
+            event: 'print',
             active: true
           }
         ]
@@ -309,7 +323,10 @@ export default {
     // 编辑快递
     editOrder() {
       uni.navigateTo({
-        url: `/pagesPackage/editExpress/editExpress?list=${JSON.stringify(this.orderInfo)}`
+        url: `/pagesPackage/editExpress/editExpress?list=${JSON.stringify({
+          kdgjOrderId: this.orderInfo.id,
+          ...this.orderInfo
+        })}`
       })
     },
 
@@ -423,6 +440,14 @@ export default {
             active: true
           }
         ]
+      } else if (e.isGetMail) {
+        this.btnList = [
+          {
+            name: '立即取号',
+            event: 'print',
+            active: true
+          }
+        ]
       } else {
         this.btnList = [
           {
@@ -456,6 +481,9 @@ export default {
     copyValue(value) {
       utils.copyValue(value)
       console.log('占位：函数 copyValue 未声明')
+    },
+    refreshData() {
+      this.get_page_data()
     }
   }
 }

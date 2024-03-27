@@ -935,7 +935,7 @@ export default {
         return false
       }
       uni.showLoading()
-      const orderIds = [this.list.id]
+      const orderIds = [this.list.kdgjOrderId]
       const eface = this.efaceList[this.selectEface]
       // const appreciationList = this.efaceList[this.selectEface].segmentInfo.serviceInfos.filter(item => {
       // 	return item.isSelected;
@@ -1392,7 +1392,7 @@ export default {
       uni.showLoading()
       sumbitProxyOrder({
         submitOrderRequest: JSON.stringify({
-          id: this.list.id,
+          id: this.list.kdgjOrderId,
           relationId: this.supplierItem.id
         })
       }).then(res => {
@@ -1916,9 +1916,17 @@ export default {
     },
 
     onGetBillCode() {
-      this.onGetFaceList({
-        print_select_eface: false
+      this.onClose()
+      this.$emit('print', {
+        data: [this.list],
+        isRepeat: false,
+        isGetMail: true,
+        isCourier: false,
+        isBatchPrint: false
       })
+      // this.onGetFaceList({
+      //   print_select_eface: false
+      // })
     },
 
     // 获取电子面单
@@ -1933,7 +1941,7 @@ export default {
         console.log(this.list)
         this.$forceUpdate()
       }
-      const ids = [this.list.id]
+      const ids = [this.list.kdgjOrderId]
       let resCheck = {}
       if (this.list.plateFormId !== 'TaoBao') {
         resCheck = await checkPrintOrderMini({
@@ -2059,7 +2067,7 @@ export default {
     // 再寄一单
     onResend(e) {
       uni.navigateTo({
-        url: `/pagesPackage/newOrder/newOrder?info=${JSON.stringify(this.list)}`
+        url: `/pagesPackage/newOrder/newOrder?info=${JSON.stringify({ id: this.list.kdgjOrderId, ...this.list })}`
       })
       this.setData({
         animation_cancel: false,

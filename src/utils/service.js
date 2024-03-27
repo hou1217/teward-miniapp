@@ -1326,6 +1326,10 @@ export const wechatSwitchMobile = params => {
   return invokeAuthenticate(`${baseUrl}/wechatAuthChange`, { data: params })
 } // 获取用户基本信息
 
+export const getCustomerUserInfoV2 = () => {
+  return invokeAuthenticate(`${baseUrl}/GetCustomerUserInfo`, { data: {} }, '2')
+}
+// 获取用户基本信息 V3
 export const getCustomerUserInfo = () => {
   return invokeAuthenticate(`${baseUrl}/GetCustomerUserInfo`, { data: {} }, '3')
 }
