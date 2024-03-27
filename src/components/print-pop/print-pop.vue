@@ -484,6 +484,20 @@ export default {
         this.senderLoading = true
         try {
           const res = await queryShopElectronicAccountSendAddressApi(params)
+          console.log('queryShopElectronicAccountSendAddressApi====', res)
+          if (!res.status) {
+            uni.showToast({
+              title: res.message,
+              icon: 'none',
+              mask: true
+            })
+            this.sendList = []
+            this.selectAddressIndex = 0
+            this.selectAddress = null
+            app.globalData.store.dispatch('setState', { selectAddress: null })
+            uni.setStorageSync('selectAddress', null)
+            return
+          }
           const list = res.result ? res.result.senderAddressList || [] : []
           this.sendList = list.map(item => {
             return {
@@ -502,6 +516,7 @@ export default {
           console.log('this.sendList', this.sendList)
           // this.sendList = res.list || []
         } catch (e) {
+          console.log('queryShopElectronicAccountSendAddressApi catch====', e)
         } finally {
           this.senderLoading = false
         }
