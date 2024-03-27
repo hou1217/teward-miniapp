@@ -162,13 +162,13 @@ export const menu = {
     url: '/pages/index/page/h5view/h5view',
     name: '在线客服',
     eventId: 'online_services'
-  },
-  shopVersion: {
-    key: 'shopVersion',
-    image: 'https://fscdn.zto.com/fs41/M0A/8E/A2/CgRReWXyhluAXTNFAAAGg121oPc722.png',
-    url: '/my/shopVersion/index',
-    twoUrl: '/my/shopVersion/shopVersionList',
-    name: '绑定门店',
-    eventId: 'shopVersion'
   }
+  // shopVersion: {
+  //   key: 'shopVersion',
+  //   image: 'https://fscdn.zto.com/fs41/M0A/8E/A2/CgRReWXyhluAXTNFAAAGg121oPc722.png',
+  //   url: '/my/shopVersion/index',
+  //   twoUrl: '/my/shopVersion/shopVersionList',
+  //   name: '绑定门店',
+  //   eventId: 'shopVersion'
+  // }
 }

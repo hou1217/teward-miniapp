@@ -79,6 +79,18 @@
           ></image>
         </view>
       </view>
+      <view class="user-info-cell" @click="getShopVersionInfo">
+        <view class="cell-left">
+          绑定门店
+        </view>
+        <view class="right-info">
+          <image
+            class="right-icon"
+            mode="aspectFit"
+            src="https://fscdn.zto.com/fs21/M01/AC/8C/CgRRhWOGx0WAKcgwAAACZt_HDYE216.png"
+          ></image>
+        </view>
+      </view>
     </view>
     <view class="bottom-btn change-account" @tap="switchAccount">
       切换账号
@@ -123,6 +135,7 @@
 <script>
 import iPopup from '@/components/popup/index'
 import iIcon from '@/components/icon/index'
+import { mapActions, mapMutations } from 'vuex'
 import { getCustomerUserInfo, updateCustomerShopInfo, cancelUserBind } from '../../utils/service'
 import { isBlank, event } from '@/utils/util'
 const app = getApp()
@@ -195,6 +208,8 @@ export default {
       })
   },
   methods: {
+    ...mapMutations(['SET_IS_SHOP_VERSION_USER', 'SET_BOUND_STORES']),
+    ...mapActions(['GETBOUNDSTORE']),
     goNickAndPhoto() {
       uni.navigateTo({
         url: '/pagesPackage/center/page/nickAndPhoto/index'
@@ -338,6 +353,27 @@ export default {
       uni.navigateTo({
         url: '/pagesPackage/center/page/identity/identity'
       })
+    },
+    // 获取门店版信息
+    getShopVersionInfo() {
+      this.GETBOUNDSTORE({})
+        .then(des => {
+          if (des.status) {
+            const result = des.result || {}
+            const stores = result.hasBoundStore ? result.boundStoreList : undefined
+            this.SET_BOUND_STORES(stores)
+            if (stores && stores.length > 0) {
+              uni.navigateTo({
+                url: '/my/shopVersion/shopVersionList'
+              })
+            } else {
+              uni.navigateTo({
+                url: '/my/shopVersion/index'
+              })
+            }
+          }
+        })
+        .catch(err => {})
     }
   }
 }
