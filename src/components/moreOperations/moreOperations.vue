@@ -935,7 +935,7 @@ export default {
         return false
       }
       uni.showLoading()
-      const orderIds = [this.list.id]
+      const orderIds = [this.list.kdgjOrderId]
       const eface = this.efaceList[this.selectEface]
       // const appreciationList = this.efaceList[this.selectEface].segmentInfo.serviceInfos.filter(item => {
       // 	return item.isSelected;
@@ -1933,7 +1933,7 @@ export default {
         console.log(this.list)
         this.$forceUpdate()
       }
-      const ids = [this.list.id]
+      const ids = [this.list.kdgjOrderId]
       let resCheck = {}
       if (this.list.plateFormId !== 'TaoBao') {
         resCheck = await checkPrintOrderMini({

@@ -484,6 +484,20 @@ export default {
         this.senderLoading = true
         try {
           const res = await queryShopElectronicAccountSendAddressApi(params)
+          console.log('queryShopElectronicAccountSendAddressApi====', res)
+          if (!res.status) {
+            uni.showToast({
+              title: res.message,
+              icon: 'none',
+              mask: true
+            })
+            this.sendList = []
+            this.selectAddressIndex = 0
+            this.selectAddress = null
+            app.globalData.store.dispatch('setState', { selectAddress: null })
+            uni.setStorageSync('selectAddress', null)
+            return
+          }
           const list = res.result ? res.result.senderAddressList || [] : []
           this.sendList = list.map(item => {
             return {
@@ -502,6 +516,7 @@ export default {
           console.log('this.sendList', this.sendList)
           // this.sendList = res.list || []
         } catch (e) {
+          console.log('queryShopElectronicAccountSendAddressApi catch====', e)
         } finally {
           this.senderLoading = false
         }
@@ -689,28 +704,30 @@ export default {
       const appreciationList = []
       // const selectedService = this.courierList[this.selectCourier].segmentInfo.serviceInfos.filter(i => { return i.isSelected }).map(j => j.serviceType)
       // eslint-disable-next-line no-unused-expressions
-      this.selectIncrements?.forEach(item => {
-        if (
-          [SERVICE_TYPE.DAI_SHOU, SERVICE_TYPE.BAO_JIA, SERVICE_TYPE.DAO_FU].includes(item.serviceType) &&
-          item.inputMoney
-        ) {
-          appreciationList.push({
-            serviceCode: item.serviceCode,
-            serviceName: item.serviceName,
-            serviceType: item.serviceType,
-            appreciationParamValue: item.inputMoney || '',
-            appreciationParamType: null
-          })
-        } else if (item.isChecked) {
-          appreciationList.push({
-            serviceCode: item.serviceCode,
-            serviceName: item.serviceName,
-            serviceType: item.serviceType,
-            appreciationParamValue: null,
-            appreciationParamType: null
-          })
-        }
-      })
+      this.selectIncrements
+        ?.filter(i => i.isChecked)
+        .forEach(item => {
+          if (
+            [SERVICE_TYPE.DAI_SHOU, SERVICE_TYPE.BAO_JIA, SERVICE_TYPE.DAO_FU].includes(item.serviceType) &&
+            item.inputMoney
+          ) {
+            appreciationList.push({
+              serviceCode: item.serviceCode,
+              serviceName: item.serviceName,
+              serviceType: item.serviceType,
+              appreciationParamValue: item.inputMoney ? item.inputMoney.toString() : '',
+              appreciationParamType: null
+            })
+          } else if (item.isChecked) {
+            appreciationList.push({
+              serviceCode: item.serviceCode,
+              serviceName: item.serviceName,
+              serviceType: item.serviceType,
+              appreciationParamValue: null,
+              appreciationParamType: null
+            })
+          }
+        })
       console.log(appreciationList)
       this.printData.forEach(item => {
         if (item.platStatus !== '0' && item.platStatus !== '1') {
@@ -981,38 +998,40 @@ export default {
           electronicAccountType: eface.platformType
         }
         // eslint-disable-next-line no-unused-expressions
-        this.selectIncrements?.forEach(item => {
-          if (
-            [SERVICE_TYPE.DAI_SHOU, SERVICE_TYPE.BAO_JIA, SERVICE_TYPE.DAO_FU].includes(item.serviceType) &&
-            item.inputMoney
-          ) {
-            appreciationList.push({
-              serviceCode: item.serviceCode,
-              serviceName: item.serviceName,
-              serviceType: item.serviceType,
-              appreciationParamValue: item.inputMoney,
-              appreciationParamType: null
-            })
-          } else if (item.serviceType === 999) {
-            if (eface.expressNo === 'SF' || eface.expressNo === 'EMS' || eface.expressNo === 'ZJS') {
-              if (item.isChecked) {
-                payType = 3
+        this.selectIncrements
+          ?.filter(i => i.isChecked)
+          .forEach(item => {
+            if (
+              [SERVICE_TYPE.DAI_SHOU, SERVICE_TYPE.BAO_JIA, SERVICE_TYPE.DAO_FU].includes(item.serviceType) &&
+              item.inputMoney
+            ) {
+              appreciationList.push({
+                serviceCode: item.serviceCode,
+                serviceName: item.serviceName,
+                serviceType: item.serviceType,
+                appreciationParamValue: item.inputMoney ? item.inputMoney.toString() : '',
+                appreciationParamType: null
+              })
+            } else if (item.serviceType === 999) {
+              if (eface.expressNo === 'SF' || eface.expressNo === 'EMS' || eface.expressNo === 'ZJS') {
+                if (item.isChecked) {
+                  payType = 3
+                } else {
+                  payType = 1
+                }
               } else {
-                payType = 1
+                payType = 3
               }
-            } else {
-              payType = 3
+            } else if (item.isChecked) {
+              appreciationList.push({
+                serviceCode: item.serviceCode,
+                serviceName: item.serviceName,
+                serviceType: item.serviceType,
+                appreciationParamValue: null,
+                appreciationParamType: null
+              })
             }
-          } else if (item.isChecked) {
-            appreciationList.push({
-              serviceCode: item.serviceCode,
-              serviceName: item.serviceName,
-              serviceType: item.serviceType,
-              appreciationParamValue: null,
-              appreciationParamType: null
-            })
-          }
-        })
+          })
         let supportFlag = false
         const name =
           app.globalData.store.getters.userLastPrinter.name || app.globalData.store.getters.userLastPrinter.deviceLabel
@@ -1484,38 +1503,40 @@ export default {
         electronicAccountId: eface.electronicAccount,
         electronicAccountType: eface.platformType
       }
-      this.selectIncrements.forEach(item => {
-        if (
-          [SERVICE_TYPE.DAI_SHOU, SERVICE_TYPE.BAO_JIA, SERVICE_TYPE.DAO_FU].includes(item.serviceType) &&
-          item.inputMoney
-        ) {
-          appreciationList.push({
-            serviceCode: item.serviceCode,
-            serviceName: item.serviceName,
-            serviceType: item.serviceType,
-            appreciationParamValue: item.inputMoney || '',
-            appreciationParamType: null
-          })
-        } else if (item.serviceType === 999) {
-          if (eface.expressNo === 'SF' || eface.expressNo === 'EMS' || eface.expressNo === 'ZJS') {
-            if (item.isChecked) {
-              payType = 3
+      this.selectIncrements
+        .filter(i => i.isChecked)
+        .forEach(item => {
+          if (
+            [SERVICE_TYPE.DAI_SHOU, SERVICE_TYPE.BAO_JIA, SERVICE_TYPE.DAO_FU].includes(item.serviceType) &&
+            item.inputMoney
+          ) {
+            appreciationList.push({
+              serviceCode: item.serviceCode,
+              serviceName: item.serviceName,
+              serviceType: item.serviceType,
+              appreciationParamValue: item.inputMoney ? item.inputMoney.toString() : '',
+              appreciationParamType: null
+            })
+          } else if (item.serviceType === 999) {
+            if (eface.expressNo === 'SF' || eface.expressNo === 'EMS' || eface.expressNo === 'ZJS') {
+              if (item.isChecked) {
+                payType = 3
+              } else {
+                payType = 1
+              }
             } else {
-              payType = 1
+              payType = 3
             }
-          } else {
-            payType = 3
+          } else if (item.isChecked) {
+            appreciationList.push({
+              serviceCode: item.serviceCode,
+              serviceName: item.serviceName,
+              serviceType: item.serviceType,
+              appreciationParamValue: null,
+              appreciationParamType: null
+            })
           }
-        } else if (item.isChecked) {
-          appreciationList.push({
-            serviceCode: item.serviceCode,
-            serviceName: item.serviceName,
-            serviceType: item.serviceType,
-            appreciationParamValue: null,
-            appreciationParamType: null
-          })
-        }
-      })
+        })
       const param = {
         electronicAccount,
         orderIds,

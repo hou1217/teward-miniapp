@@ -166,13 +166,12 @@ export default {
   },
   methods: {
     isNormalSheet(item) {
-      const sheetAmount = item.segmentInfos?.find(i => i.sheetType === 'NORMAL')?.sheetAmount || null
       if (
         item.markStatus === 3 ||
         item.markStatus === 4 ||
         item.markStatus === 5 ||
         item.markStatus === 6 ||
-        (item.markStatus === 2 && sheetAmount !== null && sheetAmount === 0)
+        item.markStatus === 2
       ) {
         return false
       }
@@ -268,8 +267,7 @@ export default {
       })
     },
     radioChange(index, item) {
-      const sheetAmount = item.segmentInfos?.find(i => i.sheetType === 'NORMAL')?.sheetAmount || null
-      if (item.markStatus === 2 && sheetAmount !== null && sheetAmount === 0) {
+      if (item.markStatus === 2) {
         showTip('该面单已被网点禁用，请联系网点开启')
         return false
       }
