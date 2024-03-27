@@ -6,7 +6,7 @@
         scrollable
         color="#006AFF"
         backgroundColor="#E6F0FF"
-        text="uni-app 版正式发布，开发一次，同时发布iOS、Android、H5、微信小程序、支付宝小程序、百度小程序、头条小程序等7大平台。"
+        text="极速理赔优势：48h反馈处理结果，结果包含：极速理赔..."
       />
     </view>
     <view class="quickbody">
@@ -44,39 +44,24 @@
           @clearName="clearInput('billCode')"
           @blur="onBlurBillCode"
         ></zto-name-input>
-        <zto-name-input
-          ref="ztoNameInput"
-          v-model.trim="refundObj.goodsInfo"
-          :isFocusName="focusObj.isFocusGoodsInfo"
-          :title="'商品信息'"
-          :placeholdStr="'填写运单号根据店铺授权自动带出'"
-          :errName="errMsgObj.errGoodsInfo"
-        ></zto-name-input>
-        <view class="account">
-          <view class="accountname">收款账户</view>
-          <view class="accounttext">
-            <view v-if="false" class="accountUser">
-              <view class="accountinner">
-                <image
-                  src="https://fscdn.zto.com/fs41/M0B/12/94/CgRRbWTsFN6AKEtxAAAGoumuHDk486.png"
-                  class="help-image"
-                />
-                <text>吕晓路（支付宝）</text>
-              </view>
-              <view class="accontalert">若需要修改，请到快递管家电脑端调整</view>
-            </view>
-            <view v-else class="noAccount">暂未配置，请到快递管家电脑端设置</view>
-          </view>
-        </view>
+        <quick-form v-if="false" :refundObj="refundObj" :errMsgObj="errMsgObj"></quick-form>
+        <normal-form v-else :refundObj="refundObj" :errMsgObj="errMsgObj"></normal-form>
       </view>
       <view class="noOptions">网点未做支付宝打款配置，可能无法赔付到该账户，请催促网点配置 <text>联系网点</text></view>
+    </view>
+    <view class="submit">
+      <zto-submit-btn ref="submitBtns" :disabled="false" btnText="发起普通理赔" @submitBtn="onSubmit"></zto-submit-btn>
     </view>
   </view>
 </template>
 
 <script>
+import UniNoticeBar from '@/uni_modules/uni-notice-bar/components/uni-notice-bar/uni-notice-bar.vue'
+import QuickForm from './quickForm.vue'
+import NormalForm from './normalForm.vue'
+
 export default {
-  components: {},
+  components: { UniNoticeBar, QuickForm, NormalForm },
   data() {
     return {
       refundObj: {
@@ -115,7 +100,8 @@ export default {
     },
     clearInput(key) {
       this.$set(this.refundObj, key, null)
-    }
+    },
+    onSubmit() {}
   }
 }
 </script>
