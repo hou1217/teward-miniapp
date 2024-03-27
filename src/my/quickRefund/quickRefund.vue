@@ -133,7 +133,7 @@ export default {
 <style lang="scss" scoped>
 .quickwrap {
   width: 100%;
-  .quickhead{
+  .quickhead {
     width: 100%;
   }
   .quickbody {
