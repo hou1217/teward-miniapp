@@ -2192,7 +2192,7 @@ export default {
         if (item) {
           await sumbitProxyOrder({
             submitOrderRequest: JSON.stringify({
-              id: item.id,
+              id: item.kdgjOrderId,
               relationId: this.supplierItem.id
             })
           }).then(res => {

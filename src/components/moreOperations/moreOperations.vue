@@ -1392,7 +1392,7 @@ export default {
       uni.showLoading()
       sumbitProxyOrder({
         submitOrderRequest: JSON.stringify({
-          id: this.list.id,
+          id: this.list.kdgjOrderId,
           relationId: this.supplierItem.id
         })
       }).then(res => {

@@ -223,6 +223,12 @@ export default {
     this.get_page_data()
   },
   onShow() {
+    const pages = getCurrentPages()
+    const currPage = pages[pages.length - 1]
+    if (currPage.data.supplierItem == undefined || currPage.data.supplierItem == '') {
+    } else {
+      this.supplierItem = currPage.data.supplierItem
+    }
     this.get_page_data()
   },
   methods: {
