@@ -19,7 +19,18 @@
       <view class="tips2" @tap.stop="copyCode('https://vip.zto.com/customPrint/v4/shop-version/print?tab=add')"
         >点击复制 vip.zto.com</view
       >
-      <div class="bing-shop" @tap.stop="switchOtherShop"><span>换绑其他门店</span></div>
+      <div class="bing-shop">
+        <div
+          class="bing-shop-left"
+          :class="storeList.length > 0 ? 'bing-shop-left-active' : ''"
+          @tap.stop="unbindStore"
+        >
+          <span>解绑</span>
+        </div>
+        <div class="bing-shop-right" @tap.stop="switchOtherShop">
+          <span>换绑其他门店</span>
+        </div>
+      </div>
     </view>
   </view>
 </template>
@@ -27,6 +38,7 @@
 <script>
 import { mapActions } from 'vuex'
 import { copyInfo, showTip } from '@/utils/util'
+import { unbindStoreApi } from '@/api/shopVersion/index'
 
 export default {
   components: {},
@@ -62,7 +74,6 @@ export default {
     getShopVersionInfo() {
       this.GETBOUNDSTORE({})
         .then(des => {
-          console.log('----shopsInfo:', des)
           if (des.status) {
             const result = des.result || {}
             const stores = result.hasBoundStore ? result.boundStoreList : undefined
@@ -91,6 +102,37 @@ export default {
       if (!waybill) return
       copyInfo(waybill, '复制成功，请到电脑端粘贴打开').then(res => {
         uni.setStorageSync('clipboardSuccess', true)
+      })
+    },
+    unbindStore() {
+      let storeUniqueCode = ''
+      if (this.storeList && this.storeList.length > 0) {
+        storeUniqueCode = this.storeList[0].storeUniqueCode
+      }
+      if (!storeUniqueCode) return
+      uni.showModal({
+        title: '提示',
+        content: `您确定要解绑该门店吗?`,
+        cancelText: '取消',
+        confirmText: '解绑',
+        cancelColor: '#333',
+        confirmColor: '#006aff',
+        success(res) {
+          if (res.confirm) {
+            unbindStoreApi({ storeUniqueCode }).then(res => {
+              if (res.status) {
+                showTip('解绑成功', '', 2000)
+                setTimeout(() => {
+                  uni.navigateBack({
+                    delta: 1
+                  })
+                }, 600)
+              } else {
+                showTip(res.message || '网络异常，请稍后重试', '', 2000)
+              }
+            })
+          }
+        }
       })
     }
   }

@@ -40,3 +40,8 @@ export const rebindStoreApi = params => {
 export const sendBindingSmsCodeApi = params => {
   return invokeAuthenticateMore(`${baseUrl}/storeBinding/sendBindingSmsCode`, { data: params }, '1')
 }
+
+// 解绑门店
+export const unbindStoreApi = params => {
+  return invokeAuthenticateMore(`${baseUrl}/storeBinding/unbindStore`, { data: params }, '1')
+}
