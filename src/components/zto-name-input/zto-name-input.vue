@@ -1,7 +1,9 @@
 <template>
   <view class="form-item">
     <view class="item-wrap">
-      <view class="label">{{ title }}</view>
+      <view class="label" :style="[{ width: lableWidth }]"
+        >{{ title }}<text v-if="required" class="required">*</text></view
+      >
       <view class="ibox name-box">
         <input
           v-if="isFocusName"
@@ -81,6 +83,14 @@ export default {
     inputType: {
       type: String,
       default: 'text'
+    },
+    required: {
+      type: Boolean,
+      default: false
+    },
+    lableWidth: {
+      type: String,
+      default: '176rpx'
     }
   },
   data() {
@@ -147,6 +157,10 @@ export default {
       font-size: 28rpx;
       color: $--color-text-secondarys;
       margin-right: 10rpx;
+      .required {
+        color: #eb2a33;
+        margin-left: 4rpx;
+      }
     }
 
     .ibox {

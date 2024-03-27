@@ -44,13 +44,13 @@
           @clearName="clearInput('billCode')"
           @blur="onBlurBillCode"
         ></zto-name-input>
-        <quick-form v-if="false" :refundObj="refundObj" :errMsgObj="errMsgObj"></quick-form>
-        <normal-form v-else :refundObj="refundObj" :errMsgObj="errMsgObj"></normal-form>
+        <quick-form v-if="false" ref="quickForm" :refundObj="refundObj" :errMsgObj="errMsgObj"></quick-form>
+        <normal-form v-else ref="normalForm" :refundObj="refundObj" :errMsgObj="errMsgObj"></normal-form>
       </view>
       <view class="noOptions">网点未做支付宝打款配置，可能无法赔付到该账户，请催促网点配置 <text>联系网点</text></view>
     </view>
     <view class="submit">
-      <zto-submit-btn ref="submitBtns" :disabled="false" btnText="发起普通理赔" @submitBtn="onSubmit"></zto-submit-btn>
+      <zto-submit-btn :disabled="false" btnText="发起普通理赔" @submitBtn="onSubmit"></zto-submit-btn>
     </view>
   </view>
 </template>
@@ -75,7 +75,8 @@ export default {
       focusObj: {
         isFocusBillCode: false,
         isFocusGoodsInfo: false
-      }
+      },
+      isQuickBill: true
     }
   },
   /**
@@ -101,12 +102,16 @@ export default {
     clearInput(key) {
       this.$set(this.refundObj, key, null)
     },
-    onSubmit() {}
+    onSubmit() {
+      const norFormParam = this.$refs.normalForm.refundObj
+      console.log('norFormParam', norFormParam)
+    }
   }
 }
 </script>
 <style lang="scss">
 .quickwrap {
+  padding-bottom: 196rpx;
   .name-box {
     width: auto !important;
     flex: 1;
