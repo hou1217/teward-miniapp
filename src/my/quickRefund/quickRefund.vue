@@ -1,6 +1,14 @@
 <template>
   <view class="quickwrap">
-    <view class="quickhead"></view>
+    <view class="quickhead">
+      <uni-notice-bar
+        show-icon
+        scrollable
+        color="#006AFF"
+        backgroundColor="#E6F0FF"
+        text="uni-app 版正式发布，开发一次，同时发布iOS、Android、H5、微信小程序、支付宝小程序、百度小程序、头条小程序等7大平台。"
+      />
+    </view>
     <view class="quickbody">
       <view class="quickaction">
         <view class="quicktitle">使用场景</view>
@@ -125,9 +133,13 @@ export default {
 <style lang="scss" scoped>
 .quickwrap {
   width: 100%;
+  .quickhead{
+    width: 100%;
+  }
   .quickbody {
     width: 100%;
     padding: 0 24rpx;
+    margin-top: 20rpx;
     box-sizing: border-box;
   }
   .quickaction {
