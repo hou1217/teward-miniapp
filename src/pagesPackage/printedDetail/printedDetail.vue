@@ -305,6 +305,14 @@ export default {
             active: true
           }
         ]
+      } else if (e.isGetMail) {
+        this.btnList = [
+          {
+            name: '立即取号',
+            event: 'print',
+            active: true
+          }
+        ]
       } else {
         this.btnList = [
           {
@@ -332,6 +340,14 @@ export default {
           {
             name: '确认',
             event: 'courier',
+            active: true
+          }
+        ]
+      } else if (e.isGetMail) {
+        this.btnList = [
+          {
+            name: '立即取号',
+            event: 'print',
             active: true
           }
         ]
