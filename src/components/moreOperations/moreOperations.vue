@@ -401,7 +401,7 @@
               </view>
             </view>
             <view class="print-column" @tap="goTemplate">
-              <view class="print-column-left"><view class="print-name">选择打印模版</view></view>
+              <view class="print-column-left"><view class="print-name">选择打印模板</view></view>
               <view class="print-column-right">
                 <view>{{ state.printTemplate ? state.printTemplate.sheetModeChinese : '76*130 一联单' }}</view>
                 <uni-icons type="right" color="#999999" size="15"></uni-icons>
@@ -2048,7 +2048,7 @@ export default {
       this.queryUserPrintPrivacySetting()
     },
 
-    // 判断用户选中的模版是不是星联模版并且该电子面单是非普通电子面单
+    // 判断用户选中的模板是不是星联模板并且该电子面单是非普通电子面单
     templateNotMatchElectorinc(elecOrder) {
       const notMatch = checkStarTemplateAndUnNormalElectornic(elecOrder)
 
