@@ -2253,6 +2253,23 @@ export default {
             list.push(this.lists[index])
           }
         })
+        const incrementList = []
+        list.forEach(item => {
+          if (item.orderIncrementInfos && item.orderIncrementInfos.length > 0) {
+            incrementList.push(item.orderIncrementInfos)
+          }
+        })
+        console.log('incrementList=====================', incrementList)
+        if (incrementList.length > 0) {
+          uni.showModal({
+            title: '提示',
+            content: '有增值的订单不可以批量提交给协议快递员，请重新选择订单',
+            showCancel: false,
+            cancelColor: '#333333',
+            confirmColor: '#0659EE'
+          })
+          return
+        }
         // console.log('list===========', list)
         // const plateList = Array.from(new Set(plate))
         // if (plateList.length === 1) {
@@ -2393,6 +2410,7 @@ export default {
       let courierOrder = []
       let plateFormId = ''
       let platformIdList = []
+      const incrementList = []
       if (this.printAll > this.batchPrintNum) {
         uni.showModal({
           title: '提示',
@@ -2408,6 +2426,9 @@ export default {
         if (item) {
           plateFormId = this.lists[index].plateFormId
           platformIdList.push(this.lists[index].plateFormId)
+          if (this.lists[index].orderIncrementInfos && this.lists[index].orderIncrementInfos.length > 0) {
+            incrementList.push(this.lists[index].orderIncrementInfos)
+          }
           ids.push(this.lists[index].id)
           express.push(this.lists[index].expressNo)
           plate.push(this.lists[index].plateFormID)
@@ -2420,6 +2441,17 @@ export default {
           }
         }
       })
+      console.log('incrementList=====================', incrementList)
+      if (incrementList.length > 0) {
+        uni.showModal({
+          title: '提示',
+          content: '有增值的订单不可以批量打印，请重新选择订单',
+          showCancel: false,
+          cancelColor: '#333333',
+          confirmColor: '#0659EE'
+        })
+        return
+      }
       if (courierOrder.length > 0) {
         uni.showModal({
           title: '提示',
