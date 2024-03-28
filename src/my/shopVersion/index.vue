@@ -332,7 +332,11 @@ export default {
     },
     phoneSelectChange(val, phone) {
       this.$set(this.shopObj, 'phoneId', val)
-      this.$set(this.shopObj, 'phone', phone)
+      let phoneVal = phone
+      if (phone && phone.length >= 7) {
+        phoneVal = `${phone.slice(0, 3)}****${phone.slice(phone.length - 4, phone.length)}`
+      }
+      this.$set(this.shopObj, 'phone', phoneVal)
     },
     storeSelectChange(val, name, isTips = false) {
       this.$set(this.shopObj, 'storeUniqueCode', val)
@@ -493,11 +497,11 @@ export default {
         this.$set(this.errMsgObj, 'errTel', errTel)
         return
       }
-      if (!isMobileOrTelS(phone)) {
-        errTel = '手机号格式有误'
-        this.$set(this.errMsgObj, 'errTel', errTel)
-        return
-      }
+      // if (!isMobileOrTelS(phone)) {
+      //   errTel = '手机号格式有误'
+      //   this.$set(this.errMsgObj, 'errTel', errTel)
+      //   return
+      // }
       this.$set(this.errMsgObj, 'errTel', null)
     },
     // 校验表单-图形验证码
@@ -601,7 +605,11 @@ export default {
       } else {
         item = that.mobileList[0]
       }
-      that.$set(that.shopObj, 'phone', item.phone)
+      let phoneVal = item.phone
+      if (item.phone && item.phone.length >= 7) {
+        phoneVal = `${item.phone.slice(0, 3)}****${item.phone.slice(item.phone.length - 4, item.phone.length)}`
+      }
+      that.$set(that.shopObj, 'phone', phoneVal)
       that.$set(that.shopObj, 'phoneId', item.phoneId)
       // 校验手机号
       that.validateTel()
