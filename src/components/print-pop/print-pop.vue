@@ -489,7 +489,8 @@ export default {
             uni.showToast({
               title: res.message,
               icon: 'none',
-              mask: true
+              mask: true,
+              duration: 2000
             })
             this.sendList = []
             this.selectAddressIndex = 0
