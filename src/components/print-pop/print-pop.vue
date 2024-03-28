@@ -700,6 +700,7 @@ export default {
       // 参数拼接（包含快递员信息、订单信息）
       const orderIds = []
       let express = []
+      let agentOrder = []
       console.log(this.selectIncrements)
       // const appreciationList = this.courierList[this.selectCourier].segmentInfo.serviceInfos.filter(item => { return item.isSelected })
       const appreciationList = []
@@ -731,7 +732,9 @@ export default {
         })
       console.log(appreciationList)
       this.printData.forEach(item => {
-        if (item.platStatus !== '0' && item.platStatus !== '1') {
+        if (item.agentStatus === 1 || item.agentStatus === 3) {
+          agentOrder.push(item)
+        } else if (item.platStatus !== '0' && item.platStatus !== '1') {
           orderIds.push(item.kdgjOrderId)
           express.push(item.expressNo)
         }
@@ -750,6 +753,16 @@ export default {
       }
       console.log('this.printData.length====', this.printData.length)
       console.log('orderIds.length====', orderIds.length)
+      if (this.printData.length === agentOrder.length) {
+        uni.showModal({
+          title: '提示',
+          content: '您的订单已提交给供货商，不可提交给快递员',
+          showCancel: false,
+          cancelColor: '#333333',
+          confirmColor: '#0659EE'
+        })
+        return
+      }
       if (this.printData.length !== orderIds.length) {
         uni.showModal({
           title: '提示',
