@@ -2068,8 +2068,9 @@ export default {
 
     // 判断登录授权
     async handleUserAuth() {
-      const loginRes = await this.$handleUserLogin()
-      if (!loginRes) return
+      uni.navigateTo({
+        url: '/pages/authorization/authorization'
+      })
     },
 
     getUserInfo: function(e) {
