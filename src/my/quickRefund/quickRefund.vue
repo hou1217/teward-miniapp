@@ -45,7 +45,7 @@
           @blur="onBlurBillCode"
         ></zto-name-input>
         <quick-form v-if="false" ref="quickForm" :refundObj="refundObj" :errMsgObj="errMsgObj"></quick-form>
-        <normal-form v-else ref="normalForm" :refundObj="refundObj" :errMsgObj="errMsgObj"></normal-form>
+        <normal-form v-else ref="normalForm" :refundObj="refundObj" :errMsgObj.sync="errMsgObj"></normal-form>
       </view>
       <view class="noOptions">网点未做支付宝打款配置，可能无法赔付到该账户，请催促网点配置 <text>联系网点</text></view>
     </view>
@@ -59,6 +59,8 @@
 import UniNoticeBar from '@/uni_modules/uni-notice-bar/components/uni-notice-bar/uni-notice-bar.vue'
 import QuickForm from './quickForm.vue'
 import NormalForm from './normalForm.vue'
+import {checkMerchantBillCodeWithBillInfoApi} from '@/utils/afterSaleApi'
+import { showTip, isMobileOrVirtual, isMobile, debounce, copyInfo } from '@/utils/util'
 
 export default {
   components: { UniNoticeBar, QuickForm, NormalForm },
@@ -69,33 +71,63 @@ export default {
         goodsInfo: ''
       },
       errMsgObj: {
-        errBillCode: '',
-        errGoodsInfo: ''
+        errBillCode: null,
+        errGoodsInfo: null,
+        errPhone: null,
+        errRefundMoney: null
       },
       focusObj: {
         isFocusBillCode: false,
         isFocusGoodsInfo: false
       },
-      isQuickBill: true
+      billInfos: {}
     }
   },
-  /**
-   * 生命周期函数--监听页面加载
-   */
-  onLoad(options) {
-    this.options = options
-  },
-  /**
-   * 生命周期函数--监听页面初次渲染完成
-   */
+  onLoad() {},
   onReady() {},
-  /**
-   * 生命周期函数--监听页面显示
-   */
   onShow() {},
   onUnload() {},
   methods: {
-    onBlurBillCode() {},
+    async onBlurBillCode() {
+       const params = {
+        billCode: this.refundObj.billCode,
+        orderType: 'claim_loss'
+      }
+      uni.showLoading()
+      try {
+        const {status,result,message} = await checkMerchantBillCodeWithBillInfoApi(params)
+        if(status){
+            this.billInfos = result
+        } else {
+          this.$set(this.errMsgObj,'errBillCode',message)
+        }
+      } catch (error) {
+        console.log('error',error)
+        this.showError(error)
+      }
+      uni.hideLoading()
+      this.$set(this.focusObj,'isFocusBillCode',false)
+    },
+    showError(error) {
+      if (error.statusCode === 502) {
+        uni.showModal({
+          title: '当前运单对应的电子面单号暂未绑定，请绑定后重试',
+          cancelText: '取消',
+          confirmText: '去绑单',
+          success: res => {
+            if (res.confirm) {
+              uni.navigateTo({
+                url: `/pagesPackage/center/page/eFace/eFace?companyId=${error.result?.elecId}`
+              })
+            } else {
+              console.log('用户取消了绑单')
+            }
+          }
+        })
+      } else {
+        this.$set(this.errMsgObj,'errBillCode',error.message)
+      }
+    },
     tapInputFoucs(key) {
       this.$set(this.focusObj, key, true)
     },
@@ -103,8 +135,11 @@ export default {
       this.$set(this.refundObj, key, null)
     },
     onSubmit() {
-      const norFormParam = this.$refs.normalForm.refundObj
+      const norForm = this.$refs.normalForm
+      const norFormParam = norForm.refundObj
       console.log('norFormParam', norFormParam)
+      const validateRes = norForm.validate()
+      console.log('校验',validateRes)
     }
   }
 }
