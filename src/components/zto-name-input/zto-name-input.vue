@@ -37,7 +37,9 @@
         <slot name="arrow"></slot>
       </view>
     </view>
-    <view v-if="errName" name="errName" class="err-message" :style="[{'padding-left': lableWidth}]">{{ errName }} </view>
+    <view v-if="errName" name="errName" class="err-message" :style="[{ 'padding-left': lableWidth }]"
+      >{{ errName }}
+    </view>
   </view>
 </template>
 

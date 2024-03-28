@@ -59,7 +59,7 @@
 import UniNoticeBar from '@/uni_modules/uni-notice-bar/components/uni-notice-bar/uni-notice-bar.vue'
 import QuickForm from './quickForm.vue'
 import NormalForm from './normalForm.vue'
-import {checkMerchantBillCodeWithBillInfoApi} from '@/utils/afterSaleApi'
+import { checkMerchantBillCodeWithBillInfoApi } from '@/utils/afterSaleApi'
 import { showTip, isMobileOrVirtual, isMobile, debounce, copyInfo } from '@/utils/util'
 
 export default {
@@ -89,24 +89,24 @@ export default {
   onUnload() {},
   methods: {
     async onBlurBillCode() {
-       const params = {
+      const params = {
         billCode: this.refundObj.billCode,
         orderType: 'claim_loss'
       }
       uni.showLoading()
       try {
-        const {status,result,message} = await checkMerchantBillCodeWithBillInfoApi(params)
-        if(status){
-            this.billInfos = result
+        const { status, result, message } = await checkMerchantBillCodeWithBillInfoApi(params)
+        if (status) {
+          this.billInfos = result
         } else {
-          this.$set(this.errMsgObj,'errBillCode',message)
+          this.$set(this.errMsgObj, 'errBillCode', message)
         }
       } catch (error) {
-        console.log('error',error)
+        console.log('error', error)
         this.showError(error)
       }
       uni.hideLoading()
-      this.$set(this.focusObj,'isFocusBillCode',false)
+      this.$set(this.focusObj, 'isFocusBillCode', false)
     },
     showError(error) {
       if (error.statusCode === 502) {
@@ -125,7 +125,7 @@ export default {
           }
         })
       } else {
-        this.$set(this.errMsgObj,'errBillCode',error.message)
+        this.$set(this.errMsgObj, 'errBillCode', error.message)
       }
     },
     tapInputFoucs(key) {
@@ -139,7 +139,7 @@ export default {
       const norFormParam = norForm.refundObj
       console.log('norFormParam', norFormParam)
       const validateRes = norForm.validate()
-      console.log('校验',validateRes)
+      console.log('校验', validateRes)
     }
   }
 }

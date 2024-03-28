@@ -27,7 +27,7 @@ export default {
     addAfterSales() {
       this.$emit('addAfterSales')
     },
-    addFastRefund(){
+    addFastRefund() {
       this.$emit('addFastRefund')
     }
   }
@@ -78,7 +78,7 @@ export default {
       align-items: center;
       justify-content: center;
       box-sizing: border-box;
-      &.containerFast{
+      &.containerFast {
         background: #ffffff;
         border: 2rpx solid #0659ee;
         color: #0659ee;

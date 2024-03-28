@@ -107,7 +107,11 @@
         <zto-list-empty emptyText="暂无数据"></zto-list-empty>
       </view>
     </mescroll-uni>
-    <footerAfterSalesAdd ref="footerAfterSalesAdd" @addAfterSales="addAfterSales" @addFastRefund="addFastRefund"></footerAfterSalesAdd>
+    <footerAfterSalesAdd
+      ref="footerAfterSalesAdd"
+      @addAfterSales="addAfterSales"
+      @addFastRefund="addFastRefund"
+    ></footerAfterSalesAdd>
     <view
       class="tui-dropdownlist-mask"
       :class="[selectH > 0 ? 'tui-mask-show' : '']"
@@ -693,7 +697,7 @@ export default {
         url: this.$urls.CREATE_AFTER_SALE
       })
     },
-    addFastRefund(){
+    addFastRefund() {
       uni.navigateTo({
         url: '/my/quickRefund/quickRefund'
       })
