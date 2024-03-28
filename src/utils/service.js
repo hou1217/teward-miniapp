@@ -801,7 +801,7 @@ export const sendvericode = params => {
   return invokeAuthenticate(`${baseUrl}/userSendvericode`, { data: params }, '3')
 }
 /**
- * 获取面单模版列表
+ * 获取面单模板列表
  *
  * @example
  * const result = await queryMiniTemplates()
@@ -1940,7 +1940,7 @@ export const zztOrderNumberBatWithIncrements = params => {
 export const addOrderMiniNew = params => {
   return invokeAuthenticate(`${baseUrl}/addOrderMiniNew`, { data: params }, '1')
 }
-// 获取小程序打印模版自定义配置
+// 获取小程序打印模板自定义配置
 export const getMiniTemplateFields = params => {
   return invokeAuthenticate(`${baseUrl}/getMiniTemplateFields`, { data: params }, '1')
 }

@@ -531,7 +531,7 @@
           "path": "editTemplate/editTemplate",
           "style": {
             "enablePullDownRefresh": false,
-            "navigationBarTitleText": "编辑模版"
+            "navigationBarTitleText": "编辑模板"
           }
         },
         {

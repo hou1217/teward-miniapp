@@ -297,7 +297,7 @@
               </view>
               <view class="print-column" @tap="goTemplate">
                 <view class="print-column-left">
-                  <view class="print-name">选择打印模版</view>
+                  <view class="print-name">选择打印模板</view>
                 </view>
                 <view class="print-column-right">
                   <view>{{ state.printTemplate ? state.printTemplate.sheetModeChinese : '76*130 一联单' }}</view>
@@ -803,7 +803,7 @@ export default {
       // 用户设置状态，用来控制点击“打印设置”操作表的功能列表
       printTemplate: null,
 
-      // 打印模版
+      // 打印模板
       // 打印机列表弹窗
       printerListVisible: false,
 
@@ -1924,7 +1924,7 @@ export default {
       // console.log('printTemplate: --- ', printTemplate); // 如果接口加载失败并且用户没有选择电子面单的情况下，电子面单类型是未知的
       // // ‘electronicType’是后端是新增的字段，如果是之前没有设置过，则服务端默认返回-1
 
-      // const electronicType = this.faceAccount ? this.faceAccount.electronicType : -1; // 如果是星联面单模版并且电子面单账号是非普通电子面单，则提示用户
+      // const electronicType = this.faceAccount ? this.faceAccount.electronicType : -1; // 如果是星联面单模板并且电子面单账号是非普通电子面单，则提示用户
 
       // if (((printTemplate && printTemplate.templateName) || '').indexOf('星联') > 0 && electronicType === 0) {
       //     uni.showToast({
