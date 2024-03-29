@@ -228,16 +228,17 @@ export default {
       })
         .then(res => {
           if (res.status) {
-            if (this.isBatch) {
-              this.incrementList = (res.result || []).filter(
-                i =>
-                  i.serviceType !== SERVICE_TYPE.DAI_SHOU &&
-                  i.serviceType !== SERVICE_TYPE.DAO_FU &&
-                  i.serviceType !== SERVICE_TYPE.BAO_JIA
-              )
-            } else {
-              this.incrementList = res.result || []
-            }
+            // if (this.isBatch) {
+            //   this.incrementList = (res.result || []).filter(
+            //     i =>
+            //       i.serviceType !== SERVICE_TYPE.DAI_SHOU &&
+            //       i.serviceType !== SERVICE_TYPE.DAO_FU &&
+            //       i.serviceType !== SERVICE_TYPE.BAO_JIA
+            //   )
+            // } else {
+            //   this.incrementList = res.result || []
+            // }
+            this.incrementList = res.result || []
             // if (['SF', 'ZJS', 'EMS'].includes(this.selectSheet.expressNo)) {
             //   this.incrementList.push({
             //     serviceCode: 'month',
