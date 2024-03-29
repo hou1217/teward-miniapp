@@ -1,113 +1,116 @@
 <template>
-  <view class="container">
-    <view class="valueAdd">
-      <!--      <view v-if="isShowMonth" class="item">-->
-      <!--        <view class="item-wrap">-->
-      <!--          <view class="item-title">月结（未勾选时默认其它支付方式，可直接打单）</view>-->
-      <!--          <view class="item-value">-->
-      <!--            <zto-switch :checked="selectType" @change="selectTypeChange($event)"></zto-switch>-->
-      <!--          </view>-->
-      <!--        </view>-->
-      <!--      </view>-->
-      <template v-for="item in incrementList">
-        <view v-if="isShowDaoItem(item)" class="item">
-          <view class="item-wrap">
-            <view class="item-title">到付</view>
-            <view v-if="isShowDaoSwitch" class="item-value">
-              <zto-switch
-                :checked="isDaoFu"
-                :is-disabled="calExclusionService.includes(item.serviceType)"
-                @change="changeSwitch($event, item.serviceType, item)"
-              ></zto-switch>
+  <view>
+    <view class="tips">批量打印会以勾选的增值为准，若不勾选则以下单的增值为准</view>
+    <view class="container">
+      <view class="valueAdd">
+        <!--      <view v-if="isShowMonth" class="item">-->
+        <!--        <view class="item-wrap">-->
+        <!--          <view class="item-title">月结（未勾选时默认其它支付方式，可直接打单）</view>-->
+        <!--          <view class="item-value">-->
+        <!--            <zto-switch :checked="selectType" @change="selectTypeChange($event)"></zto-switch>-->
+        <!--          </view>-->
+        <!--        </view>-->
+        <!--      </view>-->
+        <template v-for="item in incrementList">
+          <view v-if="isShowDaoItem(item)" class="item">
+            <view class="item-wrap">
+              <view class="item-title">到付</view>
+              <view v-if="isShowDaoSwitch" class="item-value">
+                <zto-switch
+                  :checked="isDaoFu"
+                  :is-disabled="calExclusionService.includes(item.serviceType)"
+                  @change="changeSwitch($event, item.serviceType, item)"
+                ></zto-switch>
+              </view>
+              <view v-else class="item-value-txt">
+                到付不可与代收货款、保价、签单返还同时使用
+              </view>
             </view>
-            <view v-else class="item-value-txt">
-              到付不可与代收货款、保价、签单返还同时使用
-            </view>
+            <block v-if="isShowDaoSwitch && isDaoFu">
+              <zto-number-input
+                v-model="daofuMoney"
+                :types="'daofu'"
+                :title="'到付金额'"
+                :tips="'到付金额最多支持200元'"
+                :errorTips="errorDaoTips"
+                :placeholdStr="'1<到付金额(￥)≤200，小数点后2位'"
+                :max="200"
+                @input="getInput($event, item.serviceType)"
+              ></zto-number-input>
+            </block>
           </view>
-          <block v-if="isShowDaoSwitch && isDaoFu">
-            <zto-number-input
-              v-model="daofuMoney"
-              :types="'daofu'"
-              :title="'到付金额'"
-              :tips="'到付金额最多支持200元'"
-              :errorTips="errorDaoTips"
-              :placeholdStr="'1<到付金额(￥)≤200，小数点后2位'"
-              :max="200"
-              @input="getInput($event, item.serviceType)"
-            ></zto-number-input>
-          </block>
-        </view>
-        <view v-else-if="isShowDaiItem(item)" class="item">
-          <view class="item-wrap">
-            <view class="item-title">代收货款</view>
-            <view v-if="isShowDaiSwitch" class="item-value">
-              <zto-switch
-                :checked="isDaiShou"
-                :is-disabled="calExclusionService.includes(item.serviceType)"
-                @change="changeSwitch($event, item.serviceType, item)"
-              ></zto-switch>
+          <view v-else-if="isShowDaiItem(item)" class="item">
+            <view class="item-wrap">
+              <view class="item-title">代收货款</view>
+              <view v-if="isShowDaiSwitch" class="item-value">
+                <zto-switch
+                  :checked="isDaiShou"
+                  :is-disabled="calExclusionService.includes(item.serviceType)"
+                  @change="changeSwitch($event, item.serviceType, item)"
+                ></zto-switch>
+              </view>
+              <view v-else class="item-value-txt">
+                代收货款不可与到付同时使用
+              </view>
             </view>
-            <view v-else class="item-value-txt">
-              代收货款不可与到付同时使用
-            </view>
+            <block v-if="isShowDaiSwitch && isDaiShou">
+              <zto-number-input
+                v-model="daishouMoney"
+                :types="'daishou'"
+                :title="'代收金额'"
+                :tips="'代收金额最多支持一万元'"
+                :errorTips="errorDaiTips"
+                :placeholdStr="'1<代收金额(￥)≤10000，小数点后2位'"
+                @input="getInput($event, item.serviceType)"
+              ></zto-number-input>
+            </block>
           </view>
-          <block v-if="isShowDaiSwitch && isDaiShou">
-            <zto-number-input
-              v-model="daishouMoney"
-              :types="'daishou'"
-              :title="'代收金额'"
-              :tips="'代收金额最多支持一万元'"
-              :errorTips="errorDaiTips"
-              :placeholdStr="'1<代收金额(￥)≤10000，小数点后2位'"
-              @input="getInput($event, item.serviceType)"
-            ></zto-number-input>
-          </block>
-        </view>
 
-        <view v-else-if="isShowBaoItem(item)" class="item">
-          <view class="item-wrap">
-            <view class="item-title">保价</view>
-            <view v-if="isShowBaoSwitch" class="item-value">
-              <zto-switch
-                :checked="isBaojia"
-                :is-disabled="calExclusionService.includes(item.serviceType)"
-                @change="changeSwitch($event, item.serviceType, item)"
-              ></zto-switch>
+          <view v-else-if="isShowBaoItem(item)" class="item">
+            <view class="item-wrap">
+              <view class="item-title">保价</view>
+              <view v-if="isShowBaoSwitch" class="item-value">
+                <zto-switch
+                  :checked="isBaojia"
+                  :is-disabled="calExclusionService.includes(item.serviceType)"
+                  @change="changeSwitch($event, item.serviceType, item)"
+                ></zto-switch>
+              </view>
+              <view v-else class="item-value-txt">
+                保价不可与到付同时使用
+              </view>
             </view>
-            <view v-else class="item-value-txt">
-              保价不可与到付同时使用
+            <block v-if="isShowBaoSwitch && isBaojia">
+              <zto-number-input
+                v-model="baojiaMoney"
+                :types="'baojia'"
+                :title="'保价金额'"
+                :tips="'保价金额最多支持三万元'"
+                :errorTips="errorBaoTips"
+                :placeholdStr="'1<保价金额(￥)≤30000，仅支持整数'"
+                :max="30000"
+                @input="getInput($event, item.serviceType)"
+              ></zto-number-input>
+            </block>
+          </view>
+          <view v-else class="item">
+            <view class="item-wrap">
+              <view class="item-title">{{ item.serviceName }}</view>
+              <view v-if="!calExclusionService.includes(item.serviceType)" class="item-value">
+                <zto-switch
+                  :checked="item.isChecked"
+                  :is-disabled="calExclusionService.includes(item.serviceType)"
+                  @change="changeSwitch($event, item.serviceType, item)"
+                ></zto-switch>
+              </view>
+              <view v-else class="disabled-text">{{ showDisabledTips(item) }}</view>
             </view>
           </view>
-          <block v-if="isShowBaoSwitch && isBaojia">
-            <zto-number-input
-              v-model="baojiaMoney"
-              :types="'baojia'"
-              :title="'保价金额'"
-              :tips="'保价金额最多支持三万元'"
-              :errorTips="errorBaoTips"
-              :placeholdStr="'1<保价金额(￥)≤30000，仅支持整数'"
-              :max="30000"
-              @input="getInput($event, item.serviceType)"
-            ></zto-number-input>
-          </block>
-        </view>
-        <view v-else class="item">
-          <view class="item-wrap">
-            <view class="item-title">{{ item.serviceName }}</view>
-            <view v-if="!calExclusionService.includes(item.serviceType)" class="item-value">
-              <zto-switch
-                :checked="item.isChecked"
-                :is-disabled="calExclusionService.includes(item.serviceType)"
-                @change="changeSwitch($event, item.serviceType, item)"
-              ></zto-switch>
-            </view>
-            <view v-else class="disabled-text">{{ showDisabledTips(item) }}</view>
-          </view>
-        </view>
-      </template>
-    </view>
-    <view class="bottom-btn">
-      <view class="sure-btn" @tap="sureSelect">确认</view>
+        </template>
+      </view>
+      <view class="bottom-btn">
+        <view class="sure-btn" @tap="sureSelect">确认</view>
+      </view>
     </view>
   </view>
 </template>
@@ -228,16 +231,17 @@ export default {
       })
         .then(res => {
           if (res.status) {
-            if (this.isBatch) {
-              this.incrementList = (res.result || []).filter(
-                i =>
-                  i.serviceType !== SERVICE_TYPE.DAI_SHOU &&
-                  i.serviceType !== SERVICE_TYPE.DAO_FU &&
-                  i.serviceType !== SERVICE_TYPE.BAO_JIA
-              )
-            } else {
-              this.incrementList = res.result || []
-            }
+            // if (this.isBatch) {
+            //   this.incrementList = (res.result || []).filter(
+            //     i =>
+            //       i.serviceType !== SERVICE_TYPE.DAI_SHOU &&
+            //       i.serviceType !== SERVICE_TYPE.DAO_FU &&
+            //       i.serviceType !== SERVICE_TYPE.BAO_JIA
+            //   )
+            // } else {
+            //   this.incrementList = res.result || []
+            // }
+            this.incrementList = res.result || []
             // if (['SF', 'ZJS', 'EMS'].includes(this.selectSheet.expressNo)) {
             //   this.incrementList.push({
             //     serviceCode: 'month',
@@ -420,9 +424,17 @@ export default {
 
 <style scoped lang="scss">
 @import '@/scss/themeVar.scss';
+.tips {
+  font-size: 24rpx;
+  color: #faad14;
+  padding: 20rpx;
+  box-sizing: border-box;
+  line-height: 32rpx;
+  background-color: rgba(250, 173, 20, 0.1);
+}
 .container {
   width: 100%;
-  height: 100vh;
+  height: calc(100vh - 72rpx);
   background-color: $--color-white;
   display: flex;
   justify-content: space-between;
