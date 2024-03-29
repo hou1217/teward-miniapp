@@ -18,6 +18,7 @@
             :maxlength="100"
             :placeholdStr="'请输入门店编码'"
             :errName="errMsgObj.errName"
+            :isShowClose="false"
             @tapInputName="tapInputName"
             @clearName="clearName"
             @input="inputName"
@@ -407,7 +408,7 @@ export default {
           }
         } else {
           this.storeSelectChange('', '')
-          showTip(res.message || '网络异常，请稍后重试', '', 2000)
+          showTip(ret.message || '网络异常，请稍后重试', '', 2000)
         }
       })
     },
