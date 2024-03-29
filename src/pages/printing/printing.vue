@@ -154,6 +154,7 @@ export default {
       hobbyMaskShow: uni.getStorageSync('hobby')
     })
     const loginRes = await this.$handleUserLogin(false)
+    this.isLogin = !loginRes
     if (!loginRes) {
       return
     }
