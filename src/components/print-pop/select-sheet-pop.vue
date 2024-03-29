@@ -22,12 +22,12 @@
                 >
                   <view class="courier-column-left">
                     <image
-                      v-if="item.platformType === 2 && item.shopId.indexOf('CaiNiaoLink') <= -1"
+                      v-if="item.platformType === 2 && (!item.shopId || item.shopId.indexOf('CaiNiaoLink') <= -1)"
                       class="courier-iamge"
                       src="https://fscdn.zto.com/fs41/M03/12/95/CgRRbWTsFWqAOjybAAAQcwC5d3k457.png"
                     ></image>
                     <image
-                      v-if="item.platformType === 2 && item.shopId.indexOf('CaiNiaoLink') > -1"
+                      v-if="item.platformType === 2 && item.shopId && item.shopId.indexOf('CaiNiaoLink') > -1"
                       class="courier-iamge"
                       src="https://fscdn.zto.com/fs8/M03/56/01/CgRUnWYBK9aAINqoAAAMbSnlk0E262.png"
                     ></image>
