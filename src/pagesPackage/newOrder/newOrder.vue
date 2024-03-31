@@ -2627,7 +2627,7 @@ export default {
         if (type === 'print') {
           this.printData = [...res.result]
           this.isGetMail = false
-          this.isBatchPrint = false
+          this.isBatchPrint = res.result && res.result.length > 1
           this.isRepeat = false
           this.isCourier = false
           this.btnList = [
@@ -2641,7 +2641,7 @@ export default {
         } else if (type === 'courier') {
           this.printData = [...res.result]
           this.isGetMail = false
-          this.isBatchPrint = false
+          this.isBatchPrint = res.result && res.result.length > 1
           this.isRepeat = false
           this.isCourier = true
           this.btnList = [
