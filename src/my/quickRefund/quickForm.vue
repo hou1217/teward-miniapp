@@ -11,10 +11,10 @@
     <view class="account">
       <view class="accountname">收款账户</view>
       <view class="accounttext">
-        <view v-if="false" class="accountUser">
+        <view v-if="collectionAccount && collectionAccount.nickName" class="accountUser">
           <view class="accountinner">
-            <image src="https://fscdn.zto.com/fs41/M0B/12/94/CgRRbWTsFN6AKEtxAAAGoumuHDk486.png" class="help-image" />
-            <text>吕晓路（支付宝）</text>
+            <image :src="collectionAccount.avatar" class="help-image" />
+            <text>{{ collectionAccount.nickName }}（支付宝）</text>
           </view>
           <view class="accontalert">若需要修改，请到快递管家电脑端调整</view>
         </view>
@@ -32,6 +32,10 @@ export default {
       default: () => {}
     },
     errMsgObj: {
+      type: Object,
+      default: () => {}
+    },
+    collectionAccount: {
       type: Object,
       default: () => {}
     }

@@ -18,7 +18,7 @@
             <view class="quickonetext">理赔类型</view>
           </view>
           <view class="quickone">
-            <view class="quickonename">≤200</view>
+            <view class="quickonename">≤{{ maxRefund }}</view>
             <view class="quickonetext">理赔金额</view>
           </view>
           <view class="quickone">
@@ -44,13 +44,20 @@
           @clearName="clearInput('billCode')"
           @blur="onBlurBillCode"
         ></zto-name-input>
-        <quick-form v-if="false" ref="quickForm" :refundObj="refundObj" :errMsgObj="errMsgObj"></quick-form>
+        <quick-form
+          v-if="true"
+          ref="quickForm"
+          :refundObj="refundObj"
+          :errMsgObj="errMsgObj"
+          :collectionAccount="collectionAccount"
+        ></quick-form>
         <normal-form v-else ref="normalForm" :refundObj="refundObj" :errMsgObj.sync="errMsgObj"></normal-form>
       </view>
       <view class="noOptions">网点未做支付宝打款配置，可能无法赔付到该账户，请催促网点配置 <text>联系网点</text></view>
     </view>
     <view class="submit">
-      <zto-submit-btn :disabled="false" btnText="发起普通理赔" @submitBtn="onSubmit"></zto-submit-btn>
+      <zto-submit-btn :disabled="false" btnText="提交" @submitBtn="onSubmitQuickRefund"></zto-submit-btn>
+      <zto-submit-btn :disabled="false" btnText="发起普通理赔" @submitBtn="onSubmitNorRefund"></zto-submit-btn>
     </view>
   </view>
 </template>
@@ -60,6 +67,13 @@ import UniNoticeBar from '@/uni_modules/uni-notice-bar/components/uni-notice-bar
 import QuickForm from './quickForm.vue'
 import NormalForm from './normalForm.vue'
 import { checkMerchantBillCodeWithBillInfoApi } from '@/utils/afterSaleApi'
+import {
+  createOnlineClaimsApi,
+  createWorkOrderApi,
+  fetchGoodsNameAndMoneyApi,
+  getFastClaimQuotaApi,
+  checkCollectionAccountApi
+} from '@/api/quickRefund/quickRefund'
 import { showTip, isMobileOrVirtual, isMobile, debounce, copyInfo } from '@/utils/util'
 
 export default {
@@ -80,15 +94,25 @@ export default {
         isFocusBillCode: false,
         isFocusGoodsInfo: false
       },
-      billInfos: {}
+      billInfos: {},
+      maxRefund: 200,
+      collectionAccount: {}
     }
   },
-  onLoad() {},
+  onLoad() {
+    this.queryFastClaimQuota()
+    this.queryCollectionAccount()
+  },
   onReady() {},
   onShow() {},
   onUnload() {},
   methods: {
     async onBlurBillCode() {
+      this.checkBillCode()
+      this.queryGoodsInfo()
+    },
+    // 校验运单号
+    async checkBillCode() {
       const params = {
         billCode: this.refundObj.billCode,
         orderType: 'claim_loss'
@@ -134,12 +158,101 @@ export default {
     clearInput(key) {
       this.$set(this.refundObj, key, null)
     },
-    onSubmit() {
+    // 极速理赔创建工单
+    async onSubmitQuickRefund() {
+      const { claimMode } = this.billInfos
+      if (claimMode !== 2) {
+        this.todoCase()
+        return
+      }
+      const quickRefund = this.refundObj
+      try {
+        const { status, message } = await createOnlineClaimsApi({
+          billCode: quickRefund.billCode,
+          claimsType: 'claim_loss',
+          claimsDescription: quickRefund.goodsInfo
+        })
+        if (status) {
+          uni.showToast({
+            title: '发起成功',
+            icon: 'none'
+          })
+        } else {
+          uni.showToast({
+            title: message,
+            icon: 'none'
+          })
+        }
+      } catch (error) {}
+    },
+    // 普通理赔创建工单
+    async onSubmitNorRefund() {
       const norForm = this.$refs.normalForm
       const norFormParam = norForm.refundObj
       console.log('norFormParam', norFormParam)
       const validateRes = norForm.validate()
       console.log('校验', validateRes)
+      if (validateRes) {
+        try {
+          const { status, message } = await createWorkOrderApi({
+            ...norFormParam,
+            billCode: this.refundObj.billCode,
+            orderType: 'claim_loss'
+          })
+          if (status) {
+            uni.showToast({
+              title: '发起成功',
+              icon: 'none'
+            })
+            setTimeout(() => {
+              uni.navigateTo({
+                url: `/my/afterSalesList/index`
+              })
+            }, 300)
+          }
+        } catch (error) {}
+      }
+    },
+    todoCase() {
+      const { claimMode, fastClaimMessage } = this.billInfos
+      uni.showModal({
+        content: '中通标快，中通好快和中通飞快互斥，只能选择一种增值进行打印',
+        confirmText: '我知道了',
+        showCancel: false,
+        confirmColor: '#0659EE',
+        success(res) {
+          if (res.confirm) {
+          } else if (res.cancel) {
+          }
+        }
+      })
+    },
+    // 物品信息查询
+    async queryGoodsInfo() {
+      const { status, result } = await fetchGoodsNameAndMoneyApi({
+        billCode: this.refundObj.billCode
+      })
+      if ((status, result)) {
+        this.refundObj.goodsInfo = `实收金额${result?.paymentMoney}元、内物品名“${result?.name}”`
+      }
+    },
+    // 极速理赔上线金额
+    async queryFastClaimQuota() {
+      try {
+        const { status, result } = await getFastClaimQuotaApi({})
+        if ((status, result)) {
+          this.maxRefund = result || '200'
+        }
+      } catch (err) {}
+    },
+    // 极速理赔收款账户
+    async queryCollectionAccount() {
+      try {
+        const { status, result } = await checkCollectionAccountApi({})
+        if (status && result) {
+          this.collectionAccount = result
+        }
+      } catch (error) {}
     }
   }
 }
