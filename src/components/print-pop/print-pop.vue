@@ -916,6 +916,16 @@ export default {
         })
         return false
       }
+      if (this.isOnline) {
+        if (!this.selectAddress || (this.selectAddress && !this.selectAddress.senderId)) {
+          uni.showModal({
+            title: '提示',
+            content: '线上电子面单必须选择寄件人地址才可打印',
+            showCancel: false
+          })
+          return false
+        }
+      }
       uni.showLoading({
         title: '打印中...',
         mask: true
