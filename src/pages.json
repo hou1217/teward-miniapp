@@ -1185,6 +1185,8 @@
         {
           "path": "shopVersion/index",
           "style": {
+            "navigationBarBackgroundColor": "#ffffff",
+            "navigationBarTextStyle": "black",
             "navigationBarTitleText": "绑定门店",
             "enablePullDownRefresh": false
           }
@@ -1192,6 +1194,8 @@
         {
           "path": "shopVersion/shopVersionList",
           "style": {
+            "navigationBarBackgroundColor": "#ffffff",
+            "navigationBarTextStyle": "black",
             "navigationBarTitleText": "门店信息",
             "enablePullDownRefresh": false
           }

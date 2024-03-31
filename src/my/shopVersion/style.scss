@@ -174,7 +174,7 @@
         
         .item-wrap {
           .name-box {
-            width: 350rpx !important;
+            width: 312rpx !important;
             .ibox-cont {
               width: 240rpx !important;
             }
@@ -233,13 +233,14 @@
           font-family: PingFang SC;
           font-size: 36rpx;
           font-weight: 500;
-          height: 44rpx;
+          // height: 44rpx;
+          line-height: 36rpx;
           color: #1F2835;
           margin-top: 32rpx;
           width: 600rpx;
           box-sizing: border-box;
           text-align: center;
-          white-space: nowrap;
+          // white-space: nowrap;
           text-overflow: ellipsis;
           overflow: hidden;
         }
@@ -303,6 +304,7 @@
         line-height: 36rpx;
         margin-top: 20rpx;
         text-align: center;
+        color: #999DA3;
       }
       .tips2 {
         font-family: PingFang SC;
