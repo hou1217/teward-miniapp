@@ -2286,7 +2286,7 @@ export default {
         this.$emit('openEface', {
           data: list,
           isGetMail: false,
-          isBatchPrint: true,
+          isBatchPrint: this.checked && this.checked.length > 1,
           isCourier: true
         })
         // if (this.lists[index].plateFormID !== '线下订单') {
@@ -2517,7 +2517,7 @@ export default {
       this.$emit('openEface', {
         data: printData,
         isGetMail: false,
-        isBatchPrint: true
+        isBatchPrint: this.checked && this.checked.length > 1
       })
       // try {
       //   this.efaceList = []
