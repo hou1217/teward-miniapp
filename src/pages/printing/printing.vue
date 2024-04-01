@@ -167,10 +167,11 @@ export default {
     console.log('onShow this.selectIncrement======', this.selectIncrement)
     const pages = getCurrentPages()
     const currPage = pages[pages.length - 1]
-    if (currPage.data.supplierItem == undefined || currPage.data.supplierItem == '') {
-    } else {
-      this.supplierItem = currPage.data.supplierItem
-    }
+    // if (currPage.data.supplierItem == undefined || currPage.data.supplierItem == '') {
+    // } else {
+    //   this.supplierItem = currPage.data.supplierItem
+    // }
+    this.supplierItem = uni.getStorageSync('selectedSupplier') || null
     if (currPage.data.refreshFlag == undefined || currPage.data.refreshFlag == '') {
     } else {
       this.refreshFlag = currPage.data.refreshFlag
