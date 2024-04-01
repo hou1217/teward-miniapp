@@ -441,7 +441,7 @@ export default {
   }
   .bottom-btn {
     padding: 20rpx 30rpx 20rpx 30rpx;
-    border-top: 1rpx solid #e4e7ed;
+    border-top: 1rpx solid #ebeced;
     padding-bottom: env(safe-area-inset-bottom);
     .sure-btn {
       margin-bottom: 20rpx;

@@ -434,7 +434,7 @@ export default {
     justify-content: space-between;
     padding: 20rpx 30rpx;
     background-color: #ffffff;
-    border-bottom: 1rpx solid #e4e7ed;
+    border-bottom: 1rpx solid #ebeced;
     &.isForbidden {
       background-color: #fafafa;
       .courier-name {
