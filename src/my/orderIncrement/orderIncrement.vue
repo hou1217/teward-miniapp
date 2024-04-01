@@ -364,13 +364,13 @@ export default {
       })
     },
     isShowDaoItem(item) {
-      return item.serviceType === SERVICE_TYPE.DAO_FU && this.isOnlineOrder
+      return item.serviceType === SERVICE_TYPE.DAO_FU
     },
     isShowBaoItem(item) {
-      return item.serviceType === SERVICE_TYPE.BAO_JIA && this.isOnlineOrder
+      return item.serviceType === SERVICE_TYPE.BAO_JIA
     },
     isShowDaiItem(item) {
-      return item.serviceType === SERVICE_TYPE.DAI_SHOU && this.isOnlineOrder
+      return item.serviceType === SERVICE_TYPE.DAI_SHOU
     },
     changeSwitch(checked, type, data) {
       if (type === SERVICE_TYPE.DAI_SHOU) {
