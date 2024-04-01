@@ -358,15 +358,19 @@ export default {
             this.sheetAllIncrement = [...sheetAllIncrement]
             this.setDefault()
           } else {
-            uni.showToast({
-              title: res.message,
-              icon: 'none',
-              mask: true
-            })
+            if (!this.isOnline) {
+              uni.showToast({
+                title: res.message,
+                icon: 'none',
+                mask: true
+              })
+            }
           }
         })
         .finally(() => {
-          uni.hideLoading()
+          uni.hideLoading({
+            noConflict: true
+          })
         })
     },
     async getSheet() {
@@ -481,16 +485,16 @@ export default {
           siteCode: this.selectSheet.siteCode,
           userId: this.selectSheet.userId
         }
-        this.senderLoading = true
         try {
           const res = await queryShopElectronicAccountSendAddressApi(params)
           console.log('queryShopElectronicAccountSendAddressApi====', res)
           if (!res.status) {
-            uni.showToast({
-              title: res.message,
-              icon: 'none',
-              mask: true,
-              duration: 2000
+            uni.showModal({
+              title: '提示',
+              content: res.message,
+              showCancel: false,
+              cancelColor: '#333333',
+              confirmColor: '#0659EE'
             })
             this.sendList = []
             this.selectAddressIndex = 0
@@ -518,8 +522,6 @@ export default {
           // this.sendList = res.list || []
         } catch (e) {
           console.log('queryShopElectronicAccountSendAddressApi catch====', e)
-        } finally {
-          this.senderLoading = false
         }
       } else {
         this.sendList = []
@@ -530,7 +532,7 @@ export default {
       }
     },
     goSelectAddress() {
-      this.selectAddressPopVisible = true
+      if (this.sendList.length > 1) this.selectAddressPopVisible = true
     },
     closeAddressPop() {
       this.selectAddressPopVisible = false
@@ -917,7 +919,7 @@ export default {
         return false
       }
       if (this.isOnline && !this.isRepeat && !(this.printData.length === 1 && this.printData[0].billInfo)) {
-        if (!this.selectAddress || (this.selectAddress && !this.selectAddress.senderId)) {
+        if (!this.selectAddress || (this.selectAddress && !this.selectAddress.id)) {
           uni.showModal({
             title: '提示',
             content: '线上电子面单必须选择寄件人地址才可打印',
@@ -1716,7 +1718,7 @@ export default {
             font-size: 28rpx;
             text-align: center;
             margin-top: 20rpx;
-            padding: 8rpx 0;
+            padding: 16rpx 0;
             position: relative;
             &.select {
               background: #e6f0ff;
