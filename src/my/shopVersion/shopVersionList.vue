@@ -19,18 +19,13 @@
       <view class="tips2" @tap.stop="copyCode('https://vip.zto.com/customPrint/v4/shop-version/print?tab=add')"
         >点击复制 vip.zto.com</view
       >
-      <div class="bing-shop">
-        <div
-          class="bing-shop-left"
-          :class="storeList.length > 0 ? 'bing-shop-left-active' : ''"
-          @tap.stop="unbindStore"
-        >
-          <span>解绑</span>
-        </div>
+      <div class="bing-shop" @tap.stop="switchOtherShop"><span>换绑其他门店</span></div>
+      <div class="bing-shop unbing-shop" @tap.stop="unbindStore"><span>解绑</span></div>
+      <!-- <div class="bing-shop">
         <div class="bing-shop-right" @tap.stop="switchOtherShop">
           <span>换绑其他门店</span>
         </div>
-      </div>
+      </div> -->
     </view>
   </view>
 </template>
