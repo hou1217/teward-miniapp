@@ -1,9 +1,7 @@
 <template>
   <view v-if="JSON.stringify(orderInfo) !== '{}'" class="container">
     <view
-      v-if="
-        !(print && lists && lists.length > 0 && (lists[0].plateFormId === 'TaoBao' || lists[0].plateFormId === 'Vdian'))
-      "
+      v-if="!(print && (lists[0].plateFormId === 'TaoBao' || lists[0].plateFormId === 'Vdian'))"
       class="content_box"
     >
       <image class="img" src="/static/pages/images/ji.png"></image>
@@ -132,14 +130,14 @@
 
       <view>
         <text class="label">店铺名称：</text>
-        <text class="addr">{{ subList.shopName }}</text>
+        <text class="addr">{{ subList.shopName || '' }}</text>
       </view>
       <view>
         <text class="label">订单状态：</text>
         <text class="addr">
           {{
             orderInfo.orderStatus === 1
-              ? '代付款'
+              ? '待付款'
               : orderInfo.orderStatus === 2
               ? '已付款'
               : orderInfo.orderStatus === 3
@@ -164,9 +162,7 @@
       <view v-if="print" :class="from !== 'myBuys' ? 'bottom' : ''">
         <view
           v-if="
-            lists &&
-              lists.length > 0 &&
-              lists[0].plateFormId !== 'TaoBao' &&
+            lists[0].plateFormId !== 'TaoBao' &&
               lists[0].platStatus !== '0' &&
               from !== 'myBuys' &&
               orderInfo.agentStatus !== 1 &&
@@ -180,9 +176,7 @@
         <view class="bottomRight">
           <view
             v-if="
-              lists &&
-                lists.length > 0 &&
-                lists[0].plateFormId !== 'TaoBao' &&
+              lists[0].plateFormId !== 'TaoBao' &&
                 orderInfo.platformId === '线下订单' &&
                 lists[0].agentStatus !== 1 &&
                 lists[0].agentStatus !== 3 &&
@@ -199,9 +193,7 @@
           </view>
           <view
             v-if="
-              lists &&
-                lists.length > 0 &&
-                !(lists[0].platStatus === '0' || lists[0].platStatus === '1') &&
+              !(lists[0].platStatus === '0' || lists[0].platStatus === '1') &&
                 from !== 'myBuys' &&
                 lists[0].agentStatus !== 1 &&
                 lists[0].agentStatus !== 3 &&
@@ -216,9 +208,7 @@
           <!-- <view wx:if="{{lists[0].plateFormID === 'miniapp' && lists[0].platStatus === '0'}}" class='default'>打印</view> -->
           <view
             v-if="
-              lists &&
-                lists.length > 0 &&
-                lists[0].platStatus !== '0' &&
+              lists[0].platStatus !== '0' &&
                 from !== 'myBuys' &&
                 orderInfo.agentStatus !== 1 &&
                 orderInfo.agentStatus !== 3 &&
@@ -245,12 +235,7 @@
 
       <!-- 已打印订单详情 -->
       <view v-if="!print" class="bottom">
-        <view
-          v-if="lists && lists.length > 0 && lists[0].plateFormId !== 'TaoBao'"
-          class="white"
-          @tap.stop.prevent="onResend"
-          >再寄一单</view
-        >
+        <view v-if="lists[0].plateFormId !== 'TaoBao'" class="white" @tap.stop.prevent="onResend">再寄一单</view>
         <view class="white" @tap.stop.prevent="handleReprintOrder">原单重打</view>
         <view class="primary" @tap.stop.prevent="onExpress">查看物流</view>
       </view>
@@ -447,74 +432,83 @@ export default {
     editOrder() {
       this.$emit('edit')
     },
-    async handlePrintOrder() {
-      console.log(this.lists[0].plateFormId)
-      if (this.lists && this.lists.length > 0 && this.lists[0].plateFormId === 'TaoBao') {
-        const addressRes = await pageAddress({
-          type: 1,
-          keyword: '',
-          pageSize: 10,
-          current: 1
-        })
-        console.log('addressRes', addressRes)
-        if (!addressRes.status) {
-          uni.showToast({
-            title: addressRes.message,
-            icon: 'none',
-            mask: true
-          })
-          return
-        }
-        if (addressRes.list.length === 0) {
-          uni.showModal({
-            title: '提示',
-            content: '当前账号没有发件人，请先去维护发件人',
-            confirmText: '去维护',
-            cancelText: '取消',
-            cancelColor: '#333333',
-            confirmColor: '#0659EE',
-            success(res) {
-              if (res.confirm) {
-                uni.navigateTo({
-                  url: `/pagesPackage/sendAddressBook/sendAddressBook`
-                })
-              } else if (res.cancel) {
-              }
-            }
-          })
-          return false
-        }
-        if (addressRes.list.length > 1) {
-          if (!addressRes.list[0].isdefault) {
-            uni.showModal({
-              title: '提示',
-              content: '当前账号没有默认发件人',
-              confirmText: '去设置',
-              cancelText: '取消',
-              cancelColor: '#333333',
-              confirmColor: '#0659EE',
-              success(res) {
-                if (res.confirm) {
-                  uni.navigateTo({
-                    url: `/pagesPackage/sendAddressBook/sendAddressBook`
-                  })
-                } else if (res.cancel) {
-                }
-              }
-            })
-            return false
-          }
-        }
-      }
-      if (this.billInfo.billCode) {
-        this.$emit('hasBillPrint')
-      } else {
-        this.printOrder(false)
-      }
+    handlePrintOrder() {
+      // console.log(this.lists[0].plateFormId)
+      // if (this.lists[0].plateFormId === 'TaoBao') {
+      //   const addressRes = await pageAddress({
+      //     type: 1,
+      //     keyword: '',
+      //     pageSize: 10,
+      //     current: 1
+      //   })
+      //   console.log('addressRes', addressRes)
+      //   if (!addressRes.status) {
+      //     uni.showToast({
+      //       title: addressRes.message,
+      //       icon: 'none',
+      //       mask: true
+      //     })
+      //     return
+      //   }
+      //   if (addressRes.list.length === 0) {
+      //     uni.showModal({
+      //       title: '提示',
+      //       content: '当前账号没有发件人，请先去维护发件人',
+      //       confirmText: '去维护',
+      //       cancelText: '取消',
+      //       cancelColor: '#333333',
+      //       confirmColor: '#0659EE',
+      //       success(res) {
+      //         if (res.confirm) {
+      //           uni.navigateTo({
+      //             url: `/pagesPackage/sendAddressBook/sendAddressBook`
+      //           })
+      //         } else if (res.cancel) {
+      //         }
+      //       }
+      //     })
+      //     return false
+      //   }
+      //   if (addressRes.list.length > 1) {
+      //     if (!addressRes.list[0].isdefault) {
+      //       uni.showModal({
+      //         title: '提示',
+      //         content: '当前账号没有默认发件人',
+      //         confirmText: '去设置',
+      //         cancelText: '取消',
+      //         cancelColor: '#333333',
+      //         confirmColor: '#0659EE',
+      //         success(res) {
+      //           if (res.confirm) {
+      //             uni.navigateTo({
+      //               url: `/pagesPackage/sendAddressBook/sendAddressBook`
+      //             })
+      //           } else if (res.cancel) {
+      //           }
+      //         }
+      //       })
+      //       return false
+      //     }
+      //   }
+      // }
+      this.$emit('openEface', {
+        data: this.lists,
+        isGetMail: false,
+        isRepeat: false,
+        isBatchPrint: false
+      })
+      // if (this.billInfo.billCode) {
+      //   this.$emit('hasBillPrint')
+      // } else {
+      //   this.printOrder(false)
+      // }
     },
     handleReprintOrder() {
       this.$emit('rePrinter', {
-        detail: ''
+        data: this.lists,
+        isGetMail: false,
+        isRepeat: true,
+        isBatchPrint: false
       })
     },
     // 查看物流
@@ -523,8 +517,12 @@ export default {
     },
     // 提交给快递员
     onSubmit() {
-      this.$emit('submit', {
-        detail: ''
+      this.$emit('openEface', {
+        data: this.lists,
+        isGetMail: false,
+        isRepeat: false,
+        isBatchPrint: false,
+        isCourier: true
       })
     },
     // 再寄一单
