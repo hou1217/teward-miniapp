@@ -916,7 +916,7 @@ export default {
         })
         return false
       }
-      if (this.isOnline) {
+      if (this.isOnline && !this.isRepeat && !(this.printData.length === 1 && this.printData[0].billInfo)) {
         if (!this.selectAddress || (this.selectAddress && !this.selectAddress.senderId)) {
           uni.showModal({
             title: '提示',
