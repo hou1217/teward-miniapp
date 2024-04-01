@@ -449,7 +449,7 @@ export default {
     }
     .courier-column-left {
       display: flex;
-      align-items: center;
+      align-items: flex-start;
       .courier-iamge {
         width: 64rpx;
         height: 64rpx;

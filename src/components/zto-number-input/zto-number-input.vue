@@ -1,7 +1,7 @@
 <template>
   <view class="item-input-box">
     <view class="input-box">
-      <view class="input-title">{{ title }}<span>*</span></view>
+      <view v-if="title" class="input-title">{{ title }}<span>*</span></view>
       <input
         v-model="inputValue"
         class="input-m"
@@ -13,7 +13,7 @@
       />
       <view class="yuan">元</view>
     </view>
-    <view v-if="errorTips" class="err-tips">{{ errorTips }}</view>
+    <view v-if="errorTips" class="err-tips" :class="title ? '' : 'no-title'">{{ errorTips }}</view>
     <!-- <view class="input-tips">{{ tips }}</view> -->
   </view>
 </template>
@@ -174,6 +174,9 @@ export default {
     bottom: 0;
     z-index: 10;
     color: $--color-danger;
+    &.no-title {
+      left: 35rpx;
+    }
   }
   .input-tips {
     color: $--color-text-disabled;
