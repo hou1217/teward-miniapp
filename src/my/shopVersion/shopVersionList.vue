@@ -15,7 +15,7 @@
         <div class="shop-item-eco">{{ item.storeName }} {{ item.storeUniqueCode }}</div>
         <div class="shop-item-phone">{{ item.storeOwnerMobile }}</div>
       </div>
-      <view class="tips1">门店相关订单可到电脑端“快递管家极速版”中查看</view>
+      <view class="tips1">门店相关订单也可到电脑端“快递管家极速版”中查看</view>
       <view class="tips2" @tap.stop="copyCode('https://vip.zto.com/customPrint/v4/shop-version/print?tab=add')"
         >点击复制 vip.zto.com</view
       >
