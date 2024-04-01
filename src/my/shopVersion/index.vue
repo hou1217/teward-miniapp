@@ -672,9 +672,11 @@ export default {
       })
         .then(res => {
           if (res.status) {
+            const msg = that.isReBinding ? '换绑成功' : '绑定成功'
             setTimeout(() => {
-              const msg = that.isReBinding ? '换绑成功' : '绑定成功'
               showTip(msg, '', 2000)
+            }, 1000)
+            setTimeout(() => {
               that.isSubmiting = false
               uni.navigateTo({
                 url: that.$urls.SHOP_BIND_LIST
