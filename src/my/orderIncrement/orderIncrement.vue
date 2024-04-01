@@ -30,7 +30,6 @@
               <zto-number-input
                 v-model="daofuMoney"
                 :types="'daofu'"
-                :title="'到付金额'"
                 :tips="'到付金额最多支持200元'"
                 :errorTips="errorDaoTips"
                 :placeholdStr="'1<到付金额(￥)≤200，小数点后2位'"
@@ -57,7 +56,6 @@
               <zto-number-input
                 v-model="daishouMoney"
                 :types="'daishou'"
-                :title="'代收金额'"
                 :tips="'代收金额最多支持一万元'"
                 :errorTips="errorDaiTips"
                 :placeholdStr="'1<代收金额(￥)≤10000，小数点后2位'"
@@ -84,7 +82,6 @@
               <zto-number-input
                 v-model="baojiaMoney"
                 :types="'baojia'"
-                :title="'保价金额'"
                 :tips="'保价金额最多支持三万元'"
                 :errorTips="errorBaoTips"
                 :placeholdStr="'1<保价金额(￥)≤30000，仅支持整数'"
@@ -444,7 +441,7 @@ export default {
   }
   .bottom-btn {
     padding: 20rpx 30rpx 20rpx 30rpx;
-    border-top: 1rpx solid #e4e7ed;
+    border-top: 1rpx solid #ebeced;
     padding-bottom: env(safe-area-inset-bottom);
     .sure-btn {
       margin-bottom: 20rpx;
