@@ -72,7 +72,7 @@
         <text class="addr">{{ orderInfo.buyerMessage ? orderInfo.buyerMessage : '' }}</text>
       </view>
       <view>
-        <text class="label">快递服务：</text>
+        <text class="label">物流服务：</text>
         <text v-if="billInfo && billInfo.billCode" class="addr">
           <text v-for="item in billInfo.billIncrementDtoList" :key="item.increType" style="padding-right: 20rpx;">{{
             getIncrement2(item)
