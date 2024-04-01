@@ -916,6 +916,16 @@ export default {
         })
         return false
       }
+      if (this.isOnline && !this.isRepeat && !(this.printData.length === 1 && this.printData[0].billInfo)) {
+        if (!this.selectAddress || (this.selectAddress && !this.selectAddress.senderId)) {
+          uni.showModal({
+            title: '提示',
+            content: '线上电子面单必须选择寄件人地址才可打印',
+            showCancel: false
+          })
+          return false
+        }
+      }
       uni.showLoading({
         title: '打印中...',
         mask: true
@@ -1275,8 +1285,8 @@ export default {
           const errorCount = errList && Array.isArray(errList) ? errList.length : []
           let errMsg = '' // 判断是否连接云打印
 
-          if (printResult.sendSuccessOrderList.length > 0 && app.globalData.store.getters.userLastPrinter.flag === 0) {
-            msg = `打印成功${printResult.sendSuccessOrderList.length}条，失败${errorCount}条`
+          if (printResult.printEntityList.length > 0 && app.globalData.store.getters.userLastPrinter.flag === 0) {
+            msg = `打印成功${printResult.printEntityList.length}条，失败${errorCount}条`
           } else {
             if (errorCount > 0) {
               // 云打印设备离线 提醒
@@ -1313,11 +1323,11 @@ export default {
             if (errMsg) {
               errMsg = `\n原因:${errMsg}`
             }
-            msg = `打印成功${printResult.sendSuccessOrderList.length}条，失败${errorCount}条${errMsg}`
+            msg = `打印成功${printResult.printEntityList.length}条，失败${errorCount}条${errMsg}`
           }
 
           if (errorCount > 0) {
-            if (printResult.sendSuccessOrderList.length === 0) {
+            if (printResult.printEntityList.length === 0) {
               const params = {
                 title: '提示',
                 content: msg,
@@ -1393,7 +1403,7 @@ export default {
             setTimeout(() => {
               console.log('断开打印机。。。。。。')
               bleUtil.closeBL()
-            }, 6000 * printResult.sendSuccessOrderList.length)
+            }, 6000 * printResult.printEntityList.length)
           } // 事件监听蓝牙打印
 
           utils.event.on('changeRepeatTag', () => {

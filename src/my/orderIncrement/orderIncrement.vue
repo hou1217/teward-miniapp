@@ -1,7 +1,7 @@
 <template>
   <view>
-    <view class="tips">批量打印会以勾选的增值为准，若不勾选则以下单的增值为准</view>
-    <view class="container">
+    <view v-if="isBatch" class="tips">批量打印会以勾选的增值为准，若不勾选则以下单的增值为准</view>
+    <view class="container" :class="isBatch ? 'isBatch' : ''">
       <view class="valueAdd">
         <!--      <view v-if="isShowMonth" class="item">-->
         <!--        <view class="item-wrap">-->
@@ -434,11 +434,14 @@ export default {
 }
 .container {
   width: 100%;
-  height: calc(100vh - 72rpx);
+  height: 100vh;
   background-color: $--color-white;
   display: flex;
   justify-content: space-between;
   flex-direction: column;
+  &.isBatch {
+    height: calc(100vh - 72rpx);
+  }
   .bottom-btn {
     padding: 20rpx 30rpx 20rpx 30rpx;
     border-top: 1rpx solid #e4e7ed;
