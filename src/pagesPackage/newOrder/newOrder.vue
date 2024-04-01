@@ -937,14 +937,15 @@ export default {
     } else {
       this.faceAccount = currPage.data.faceAccount
     }
-    if (currPage.data.supplierItem == undefined || currPage.data.supplierItem == '') {
-    } else {
-      this.supplierItem = currPage.data.supplierItem
-    }
-    if (currPage.data.courierItem == undefined || currPage.data.courierItem == '') {
-    } else {
-      this.courierItem = currPage.data.courierItem
-    }
+    this.supplierItem = uni.getStorageSync('selectedSupplier') || null
+    // if (currPage.data.supplierItem == undefined || currPage.data.supplierItem == '') {
+    // } else {
+    //   this.supplierItem = currPage.data.supplierItem
+    // }
+    // if (currPage.data.courierItem == undefined || currPage.data.courierItem == '') {
+    // } else {
+    //   this.courierItem = currPage.data.courierItem
+    // }
     // this.faceAccount = uni.getStorageSync('selectedAccount')
     // this.supplierItem =uni.getStorageSync('selectedSupplier')
     // this.courierItem =uni.getStorageSync('selectedCourier')
