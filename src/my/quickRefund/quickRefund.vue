@@ -162,7 +162,7 @@ export default {
     async onSubmitQuickRefund() {
       const { claimMode } = this.billInfos
       if (claimMode !== 2) {
-        this.todoCase()
+        this.alertForFastClaim()
         return
       }
       const quickRefund = this.refundObj
@@ -213,19 +213,102 @@ export default {
         } catch (error) {}
       }
     },
-    todoCase() {
+    alertForFastClaim() {
       const { claimMode, fastClaimMessage } = this.billInfos
-      uni.showModal({
-        content: '中通标快，中通好快和中通飞快互斥，只能选择一种增值进行打印',
-        confirmText: '我知道了',
-        showCancel: false,
-        confirmColor: '#0659EE',
-        success(res) {
-          if (res.confirm) {
-          } else if (res.cancel) {
+      const { messageCode, messageDesc } = fastClaimMessage
+      if (messageCode === 'online_shop_authorization' || messageCode === 'urgent_work_order') {
+        // 线上店铺授权和催处理
+        uni.showModal({
+          content: messageDesc,
+          confirmText: '催处理',
+          cancelText: '取消',
+          confirmColor: '#0659EE',
+          success(res) {
+            if (res.confirm) {
+            } else if (res.cancel) {
+            }
           }
+        })
+        return
+      }
+      if (messageCode === 'show_work_order') {
+        // 查看工单详情
+        uni.showModal({
+          content: messageDesc,
+          confirmText: '查看详情',
+          cancelText: '取消',
+          confirmColor: '#0659EE',
+          success(res) {
+            if (res.confirm) {
+            } else if (res.cancel) {
+            }
+          }
+        })
+        return
+      }
+      if (messageCode === 'show_signed_record') {
+        // 查看签收依据
+        uni.showModal({
+          content: messageDesc,
+          confirmText: '查看签收依据',
+          cancelText: '我知道了',
+          confirmColor: '#0659EE',
+          success(res) {
+            if (res.confirm) {
+            } else if (res.cancel) {
+            }
+          }
+        })
+        return
+      }
+      if (messageCode === 'show_problem_info' || messageCode === 'show_advice_note') {
+        // 查看问题件详情
+        uni.showModal({
+          content: messageDesc,
+          confirmText: '我知道了',
+          showCancel: false,
+          confirmColor: '#0659EE',
+          success(res) {
+            if (res.confirm) {
+            } else if (res.cancel) {
+            }
+          }
+        })
+        return
+      }
+      // 支持普通理赔
+      if (claimMode === 0) {
+        if (!workCode) {
+          uni.showModal({
+            content: messageDesc,
+            confirmText: '发起普通理赔',
+            cancelTetx: '取消',
+            confirmColor: '#0659EE',
+            success(res) {
+              if (res.confirm) {
+              } else if (res.cancel) {
+              }
+            }
+          })
+        } else {
+          uni.showModal({
+            content: messageDesc,
+            confirmText: '查看详情',
+            cancelTetx: '取消',
+            confirmColor: '#0659EE',
+            success(res) {
+              if (res.confirm) {
+              } else if (res.cancel) {
+              }
+            }
+          })
         }
-      })
+        return
+      }
+      // 不支持理赔
+      if (claimMode === 2) {
+        // ZToast.show(messageDesc)
+      }
     },
     // 物品信息查询
     async queryGoodsInfo() {
