@@ -24,27 +24,27 @@
                     <image
                       v-if="item.platformType === 2 && (!item.shopId || item.shopId.indexOf('CaiNiaoLink') <= -1)"
                       class="courier-iamge"
-                      src="https://fscdn.zto.com/fs41/M03/12/95/CgRRbWTsFWqAOjybAAAQcwC5d3k457.png"
+                      src="https://fscdn.zto.com/fs41/M04/41/96/CgRReWYKJaiANzRmAAAcz2T-l9A018.png"
                     ></image>
                     <image
                       v-if="item.platformType === 2 && item.shopId && item.shopId.indexOf('CaiNiaoLink') > -1"
                       class="courier-iamge"
-                      src="https://fscdn.zto.com/fs8/M03/56/01/CgRUnWYBK9aAINqoAAAMbSnlk0E262.png"
+                      src="https://fscdn.zto.com/fs41/M0A/D3/34/CgRRbWYKJbuAaR5lAAATTywLJoU372.png"
                     ></image>
                     <image
                       v-else-if="item.platformType === 4"
                       class="courier-iamge"
-                      src="https://fscdn.zto.com/fs41/M08/12/94/CgRRbWTsFSiAHaJAAAAJo01s6Lg959.png"
+                      src="https://fscdn.zto.com/fs8/M02/91/FC/CgRUnWYKJemAYgHYAAASdIp-Do8205.png"
                     ></image>
                     <image
                       v-else-if="item.platformType === 5"
                       class="courier-iamge"
-                      src="https://fscdn.zto.com/fs21/M02/B9/92/CgRRhGO5ao6AIY45AAAif3DqRWM268.png"
+                      src="https://fscdn.zto.com/fs41/M00/D3/31/CgRRbWYKJa-ABrcbAAAt3lOnHjg518.png"
                     ></image>
                     <image
                       v-else-if="item.platformType === 1"
                       class="courier-iamge"
-                      src="https://fscdn.zto.com/fs41/M08/12/83/CgRRbWTsDQaAOt_CAAAHmeHdrxY194.png"
+                      src="https://fscdn.zto.com/fs41/M0A/41/7F/CgRReWYKJUqABTDAAAAQFtlAo3k341.png"
                     ></image>
                     <view class="courier-info">
                       <view class="courier-name">
@@ -57,7 +57,7 @@
                         <image
                           v-if="item.shareFrom === 2 || item.shareFrom === 1"
                           class="share-image"
-                          src="/static/images/xiang@2x.png"
+                          src="https://fscdn.zto.com/fs8/M01/91/F8/CgRUnWYKJcGACFhkAAAEVXYC0Zw866.png"
                         ></image>
                       </view>
                       <view v-if="item.platformType === 1" class="courier-id">{{ item.electronicAccount }}</view>
@@ -434,7 +434,7 @@ export default {
     justify-content: space-between;
     padding: 20rpx 30rpx;
     background-color: #ffffff;
-    border-bottom: 1rpx solid #e4e7ed;
+    border-bottom: 1rpx solid #ebeced;
     &.isForbidden {
       background-color: #fafafa;
       .courier-name {

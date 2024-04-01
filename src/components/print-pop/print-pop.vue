@@ -1682,7 +1682,7 @@ export default {
       padding: 38rpx 31rpx 38rpx 31rpx;
       display: flex;
       align-items: center;
-      border-bottom: 1rpx solid #e4e7ed;
+      border-bottom: 1rpx solid #ebeced;
       &.wrap {
         display: block;
         .column-select-list {
