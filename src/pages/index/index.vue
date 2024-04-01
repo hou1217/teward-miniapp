@@ -441,7 +441,7 @@ export default {
     this.getProperties()
     // 如果没有手机号或者用户信息，需要获取用户微信信息以及登录
     if (!this.isFirstQueryLogin) {
-      const loginRes = await this.$handleUserLogin()
+      const loginRes = await this.$handleUserLogin(false)
       if (loginRes) {
         this.mfaGray =
           app.globalData &&
