@@ -278,11 +278,9 @@ export default {
             str += `${item.serviceName} `
           }
         })
-      console.log('getObjectInfo===', str)
       return str
     },
     state() {
-      console.log('app.globalData.store.getters', app.globalData.store.getters)
       return app.globalData.store.getters || {}
     },
     isOnline() {
@@ -291,7 +289,6 @@ export default {
       return ![E_ORDER_TYPE.PROTOCAL, E_ORDER_TYPE.NORMAL].includes(this.selectSheet.platformType)
     },
     electronicCount() {
-      console.log('electronicCount======', this.selectSheet)
       if (!this.selectSheet) return
       const segmentInfo = this.selectSheet.segmentInfos?.find(i => i.sheetType === 'NORMAL')
       if (!this.selectSheet) return ''
@@ -342,7 +339,6 @@ export default {
           if (res.status) {
             const result = res.result || []
             const sheetAllIncrement = []
-            console.log('queryServiceForPrint this.selectIncrements====', this.selectIncrements)
             result.forEach(item => {
               // eslint-disable-next-line no-unused-expressions
               this.selectIncrements?.forEach(i => {
@@ -395,7 +391,6 @@ export default {
           return
         }
       }
-      console.log('this.isCourier===', this.isCourier)
       queryEleNoForPrintApi({
         current: 1,
         pageSize: 10,
@@ -410,7 +405,6 @@ export default {
                 this.selectSheet = res.list[0]
               }
               this.queryServiceForPrint()
-              console.log('isOnline================', this.isOnline)
               if (this.isOnline) {
                 this.loadSenders()
               }
@@ -474,7 +468,6 @@ export default {
       })
     },
     async loadSenders() {
-      console.log('this.selectSheet', this.selectSheet)
       if (!this.selectSheet) return
       if (![E_ORDER_TYPE.PROTOCAL, E_ORDER_TYPE.NORMAL].includes(this.selectSheet.platformType)) {
         const params = {
@@ -487,7 +480,6 @@ export default {
         }
         try {
           const res = await queryShopElectronicAccountSendAddressApi(params)
-          console.log('queryShopElectronicAccountSendAddressApi====', res)
           if (!res.status) {
             uni.showModal({
               title: '提示',
@@ -518,7 +510,6 @@ export default {
           })
           this.selectAddressIndex = 0
           this.selectAddress = this.sendList[0]
-          console.log('this.sendList', this.sendList)
           // this.sendList = res.list || []
         } catch (e) {
           console.log('queryShopElectronicAccountSendAddressApi catch====', e)
@@ -555,7 +546,6 @@ export default {
       // this.selectIncrements = null
       app.globalData.store.dispatch('setState', { selectIncrement: null })
       uni.setStorageSync('selectIncrement', null)
-      console.log('this.selectSheet ======', this.selectSheet)
     },
     goSelectSheet() {
       this.selectSheetPopVisible = true
@@ -582,13 +572,7 @@ export default {
       })
     },
     setDefault() {
-      console.log('setDefault==============', this.selectSheet)
-      console.log('setDefault==============', this.sheetAllIncrement)
-      console.log('setDefault orderIncrementInfos==============', this.orderIncrementInfos)
-      // const selectedService = this.incrementList?.filter(i => i.isChecked).map(j => j.serviceType) || []
-      // const service = this.incrementList?.filter(item => selectedService.includes(item.serviceType))
-      // // 当前选中增值的所有互斥
-      // return service.map(item => item.exclusiveServiceType || []).flat()
+      // 当前选中增值的所有互斥
       const exclusiveServiceType = []
       this.sheetAllIncrement.forEach(item => {
         this.orderIncrementInfos.forEach(i => {
@@ -598,7 +582,6 @@ export default {
         })
       })
       const exclusiveService = exclusiveServiceType.flat()
-      console.log('exclusiveService=========', exclusiveService)
       if (!this.selectSheet || !this.sheetAllIncrement) return null
       const arr = []
       this.sheetAllIncrement.forEach(item => {
@@ -615,13 +598,10 @@ export default {
       })
       this.$nextTick(() => {
         this.selectIncrements = [...arr]
-        console.log('setDefault selectIncrements==============', this.selectIncrements)
       })
     },
     open(e) {
       this.$nextTick(async () => {
-        console.log(this.state.userLastPrinter)
-        console.log('open this.printData===========', this.printData)
         if (!this.isRepeat) {
           await this.getSheet()
         }
@@ -642,9 +622,6 @@ export default {
         if (!this.isGetMail && !this.isCourier) {
           this.queryUserPrintPrivacySetting()
         }
-        console.log('this.state mounted====', this.state)
-        console.log('this.selectSheet mounted====', this.selectSheet)
-        console.log('this.selectIncrement mounted====', this.selectIncrements)
         this.$refs.popup.open()
       })
     },
@@ -654,7 +631,6 @@ export default {
       })
     },
     triggerEvent: utils.debounce(function(item) {
-      console.log('this.isRepeat', this.isRepeat)
       if (!this.isRepeat || !this.printData[0].billInfo) {
         if (!this.selectSheet) {
           uni.showToast({
@@ -665,12 +641,9 @@ export default {
           return
         }
       }
-      console.log('setDefault==============', this.sheetAllIncrement)
-      console.log('setDefault orderIncrementInfos==============', this.orderIncrementInfos)
-      // const orderServiceType = this.orderIncrementInfos.map(item => item.serviceType) || []
+
       const allServiceType = this.sheetAllIncrement.map(item => item.serviceType) || []
       const failedIncrement = this.orderIncrementInfos.filter(i => !allServiceType.includes(i.serviceType))
-      console.log(failedIncrement)
       if (failedIncrement.length > 0) {
         uni.showToast({
           title: `该面单不支持${failedIncrement.map(i => i.serviceName).join(',')}增值服务,请重新选择面单打印。`,
@@ -703,8 +676,6 @@ export default {
       const orderIds = []
       let express = []
       let agentOrder = []
-      console.log(this.selectIncrements)
-      // const appreciationList = this.courierList[this.selectCourier].segmentInfo.serviceInfos.filter(item => { return item.isSelected })
       const appreciationList = []
       // const selectedService = this.courierList[this.selectCourier].segmentInfo.serviceInfos.filter(i => { return i.isSelected }).map(j => j.serviceType)
       // eslint-disable-next-line no-unused-expressions
@@ -732,7 +703,6 @@ export default {
             })
           }
         })
-      console.log(appreciationList)
       this.printData.forEach(item => {
         if (item.agentStatus === 1 || item.agentStatus === 3) {
           agentOrder.push(item)
@@ -909,7 +879,6 @@ export default {
         })
     },
     async printAllOrder() {
-      console.log('this.printData====', this.printData)
       if (!app.globalData.store.getters.userLastPrinter || !app.globalData.store.getters.connectedPrinter) {
         uni.showModal({
           title: '提示',
@@ -947,7 +916,6 @@ export default {
       const appreciationList = []
       const platformId = this.printData[0].platformId
       let param = {}
-      console.log('this.isRepeat====', this.isRepeat)
       if (this.isRepeat) {
         param = {
           orderIds,
@@ -1167,6 +1135,7 @@ export default {
           ? await cloudPrintApi({ choosePrintCO: param })
           : await cloudPrintRePrintApi(param)
       console.log('打印返回:', res)
+      this.setOrUpdateUserPrintPrivacySetting()
       uni.hideLoading()
       try {
         if (res.status) {
