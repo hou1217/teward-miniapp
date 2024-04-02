@@ -62,19 +62,6 @@ export const menuList = [
         name: '我的代理',
         eventId: 'tool_my_agent'
       },
-
-      //          {
-      //              image: '/static/pages/images/icon_center_mailing_code@3x.png',
-      //              url: '/pagesPackage/setSendCode/setSendCode',
-      //              name: '寄件码',
-      //              eventId: 'send_code'
-      //          },
-      //          {
-      //              image: '/static/pages/images/icon_center_search_code@3x.png',
-      //              url: '/pagesPackage/queryCode/queryCode',
-      //              name: '查件码',
-      //              eventId: 'query_ode'
-      //          },
       {
         image: 'https://fscdn.zto.com/fs21/M03/91/D4/CgRRhGOIRP6AHWjEAAARfO-XlWs944.png',
         url: '/my/reminder-settings/reminder-settings',
@@ -171,9 +158,17 @@ export const menu = {
   },
   online_services: {
     key: 'online_services',
-    image: 'https://fscdn.zto.com/fs21/M01/91/D4/CgRRhGOIRP6AcqBxAAAPPjHCs7s863.png',
+    image: 'https://fscdn.zto.com/fs41/M0B/8E/A2/CgRReWXyhluAMmGQAAAGJOTKSX8577.png',
     url: '/pages/index/page/h5view/h5view',
     name: '在线客服',
     eventId: 'online_services'
   }
+  // shopVersion: {
+  //   key: 'shopVersion',
+  //   image: 'https://fscdn.zto.com/fs41/M0A/8E/A2/CgRReWXyhluAXTNFAAAGg121oPc722.png',
+  //   url: '/my/shopVersion/index',
+  //   twoUrl: '/my/shopVersion/shopVersionList',
+  //   name: '绑定门店',
+  //   eventId: 'shopVersion'
+  // }
 }

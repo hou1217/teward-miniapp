@@ -40,6 +40,19 @@
       @refresh="refreshEvent"
       @print="printDetail"
     ></moreOperations>
+    <print-pop
+      v-if="printPopVisible"
+      ref="printPop"
+      :btnList="btnList"
+      :print-data="printData"
+      :selectIncrement="selectIncrement"
+      :isRepeat="isRepeat"
+      :isBatchPrint="isBatchPrint"
+      :isGetMail="isGetMail"
+      :isSafeArea="true"
+      :is-courier="isCourier"
+      @close="closePrintPop"
+    ></print-pop>
     <privacy-pop></privacy-pop>
   </view>
 </template>
@@ -51,17 +64,34 @@ import { selectOrderInfoV2, cancelProxyOrder } from '@/utils/service'
 import wxbarcode from '@/components/barcode/index'
 import { event } from '@/utils/util'
 import PrivacyPop from '@/components/privacyPop/privacyPopup.vue'
+import printPop from '@/components/print-pop/print-pop.vue'
 
 const utils = require('@/utils/util')
 
+const app = getApp()
 export default {
   components: {
+    printPop,
     PrivacyPop,
     moreOperations,
     printDetail
   },
   data() {
     return {
+      isCourier: false,
+      btnList: [
+        {
+          name: '立即打印',
+          event: 'print',
+          active: true
+        }
+      ],
+      selectIncrement: null,
+      printPopVisible: false,
+      printData: [],
+      isGetMail: false,
+      isRepeat: false,
+      isBatchPrint: false,
       orderIncrementList: [],
       width: 424,
       height: 70,
@@ -193,9 +223,19 @@ export default {
     this.get_page_data()
   },
   onShow() {
+    // const pages = getCurrentPages()
+    // const currPage = pages[pages.length - 1]
+    // if (currPage.data.supplierItem == undefined || currPage.data.supplierItem == '') {
+    // } else {
+    //   this.supplierItem = currPage.data.supplierItem
+    // }
+    this.supplierItem = uni.getStorageSync('selectedSupplier') || null
     this.get_page_data()
   },
   methods: {
+    closePrintPop() {
+      this.printPopVisible = false
+    },
     formatDateChange(date) {
       return utils.formatTime(new Date(date))
     },
@@ -205,7 +245,38 @@ export default {
       })
     },
     printDetail(e) {
-      this.$refs.printDetail.handleSurePrint(e)
+      console.log(e)
+      if (e.isCourier) {
+        this.btnList = [
+          {
+            name: '确认',
+            event: 'courier',
+            active: true
+          }
+        ]
+      } else if (e.isGetMail) {
+        this.btnList = [
+          {
+            name: '立即取号',
+            event: 'print',
+            active: true
+          }
+        ]
+      } else {
+        this.btnList = [
+          {
+            name: '立即打印',
+            event: 'print',
+            active: true
+          }
+        ]
+      }
+      this.printData = e.data
+      this.isGetMail = e.isGetMail || false
+      this.isBatchPrint = e.isBatchPrint || false
+      this.isRepeat = e.isRepeat || false
+      this.printPopVisible = true
+      // this.$refs.printDetail.handleSurePrint(e)
     },
     // 撤回订单
     cancelProxyOrder() {
@@ -253,12 +324,16 @@ export default {
     // 编辑快递
     editOrder() {
       uni.navigateTo({
-        url: `/pagesPackage/editExpress/editExpress?list=${JSON.stringify(this.orderInfo)}`
+        url: `/pagesPackage/editExpress/editExpress?list=${JSON.stringify({
+          kdgjOrderId: this.orderInfo.id,
+          ...this.orderInfo
+        })}`
       })
     },
 
     // 加载页面
     async get_page_data(submitted) {
+      this.selectIncrement = uni.getStorageSync('selectIncrement') || []
       // 提交给协议快递员成功后隐藏提交按钮
       if (submitted) {
         this.setData({
@@ -270,7 +345,7 @@ export default {
       console.log('list数据：', this.list[0])
       try {
         const res = await selectOrderInfoV2({
-          id: list.id || list.id,
+          id: list.kdgjOrderId,
           shopId: list.shopId,
           plateFormID: list.plateFormID
         })
@@ -278,7 +353,7 @@ export default {
         if (res.status) {
           const orderInfo = res.result.orderInfo
           orderInfo.platformId = this.formatOrder(orderInfo.platformId)
-          orderInfo.shopName = res.result.shopName
+          orderInfo.shopName = res.result.shopName || ''
           this.setData(
             {
               billInfo: res.result.billInfo || {},
@@ -356,11 +431,43 @@ export default {
     },
 
     // 弹出电子面单账户
-    openEfaceEvent(list) {
-      this.$refs.moreOperationsRef.onGetFaceList({
-        print_select_eface: true,
-        data: list
-      })
+    openEfaceEvent(e) {
+      console.log(e)
+      if (e.isCourier) {
+        this.btnList = [
+          {
+            name: '确认',
+            event: 'courier',
+            active: true
+          }
+        ]
+      } else if (e.isGetMail) {
+        this.btnList = [
+          {
+            name: '立即取号',
+            event: 'print',
+            active: true
+          }
+        ]
+      } else {
+        this.btnList = [
+          {
+            name: '立即打印',
+            event: 'print',
+            active: true
+          }
+        ]
+      }
+      this.printData = e.data
+      this.isGetMail = e.isGetMail || false
+      this.isBatchPrint = e.isBatchPrint || false
+      this.isRepeat = e.isRepeat || false
+      this.isCourier = e.isCourier || false
+      this.printPopVisible = true
+      // this.$refs.moreOperationsRef.onGetFaceList({
+      //   print_select_eface: true,
+      //   data: list
+      // })
     },
 
     // 弹出打印机列表
@@ -375,6 +482,9 @@ export default {
     copyValue(value) {
       utils.copyValue(value)
       console.log('占位：函数 copyValue 未声明')
+    },
+    refreshData() {
+      this.get_page_data()
     }
   }
 }

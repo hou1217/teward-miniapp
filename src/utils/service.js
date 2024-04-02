@@ -6,10 +6,10 @@ const { zcat } = require('./zcat.uni.min.js')
 
 const CONTENT_TYPE = 'application/x-www-form-urlencoded; charset=UTF-8'
 
-export const ENV = 'pro'
-export const version = 'V3.357.0'
+export const ENV = 'test'
+export const version = 'V3.351.0'
 
-const TAG = uni.getStorageSync('TAGValue') || 'kdgjv33570fat'
+const TAG = uni.getStorageSync('TAGValue') || 'kdgjv33510fat'
 
 export const pageUrl = {
   dev: 'https://base-exsteward-dme.test.ztosys.com',
@@ -801,7 +801,7 @@ export const sendvericode = params => {
   return invokeAuthenticate(`${baseUrl}/userSendvericode`, { data: params }, '3')
 }
 /**
- * 获取面单模版列表
+ * 获取面单模板列表
  *
  * @example
  * const result = await queryMiniTemplates()
@@ -1326,8 +1326,12 @@ export const wechatSwitchMobile = params => {
   return invokeAuthenticate(`${baseUrl}/wechatAuthChange`, { data: params })
 } // 获取用户基本信息
 
+export const getCustomerUserInfoV2 = () => {
+  return invokeAuthenticate(`${baseUrl}/GetCustomerUserInfo`, { data: {} }, '2')
+}
+// 获取用户基本信息 V3
 export const getCustomerUserInfo = () => {
-  return invokeAuthenticate(`${baseUrl}/GetCustomerUserInfo`, { data: {} })
+  return invokeAuthenticate(`${baseUrl}/GetCustomerUserInfo`, { data: {} }, '3')
 }
 // 终止合作
 export const terminateRelation = params => {
@@ -1936,7 +1940,7 @@ export const zztOrderNumberBatWithIncrements = params => {
 export const addOrderMiniNew = params => {
   return invokeAuthenticate(`${baseUrl}/addOrderMiniNew`, { data: params }, '1')
 }
-// 获取小程序打印模版自定义配置
+// 获取小程序打印模板自定义配置
 export const getMiniTemplateFields = params => {
   return invokeAuthenticate(`${baseUrl}/getMiniTemplateFields`, { data: params }, '1')
 }
@@ -1950,7 +1954,7 @@ export const savaOrUpdateMiniTemplateFields = params => {
 }
 // 小程序取号接口
 export const getBillCodeAhead = params => {
-  return invokeAuthenticate(`${baseUrl}/getBillCodeAhead`, { data: params }, '1')
+  return invokeAuthenticate(`${baseUrl}/getBillCodeAhead`, { data: params }, '5')
 }
 // 小程序电子面单
 export const queryElectronicMini = params => {
@@ -1966,7 +1970,7 @@ export const selectOrderInfoV2 = params => {
 }
 // 小程序打印效验
 export const checkPrintOrderMini = params => {
-  return invokeAuthenticate(`${baseUrl}/checkPrintOrderMini`, { data: params }, '1')
+  return invokeAuthenticate(`${baseUrl}/checkPrintOrderMini`, { data: params }, '2')
 }
 
 // 活动查询

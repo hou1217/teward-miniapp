@@ -301,7 +301,7 @@ export default {
           confirmColor: '#3B95FA'
         })
         return
-      } // 获取用户设置的面单模版
+      } // 获取用户设置的面单模板
       console.log('privateList:', this.privateList)
       const privacyList = this.privateList
         .filter(item => {

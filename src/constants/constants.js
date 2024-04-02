@@ -159,3 +159,44 @@ export const PAY_TYPE = {
   SPOT: 'spot', // 现付
   OFFLINEMONTHLY: 'offlineMonthly' // 线下月结
 }
+// 电子面单类型
+export const E_ORDER_TYPE = {
+  NORMAL: 1,
+  CN: 2,
+  JD: 3,
+  PROTOCAL: 4,
+  PDD: 5,
+  DOU_YIN: 6,
+  KUAI_SHOU: 7,
+  XING_LIAN: 74,
+  SHI_PIN_HAO: 8,
+  XIAO_HONG_SHU: 9
+}
+// 增值服务类型
+export const SERVICE_TYPE = {
+  ZUN_XIANG: 0,
+  YOU_XIAN_SONG: 1,
+  XING_LIAN: 2,
+  DANG_RI_DA: 3,
+  XING_LIAN_TONG_CHENG: 4,
+  XING_LIAN_WEN_JIAN: 5,
+  LENG_LIAN_ZUN_XIANG: 7,
+  LENG_LIAN_YOU_XIAN_SONG: 8,
+  VIP_ZUN_XIANG: 9,
+  BIAO_KUAI: 10,
+  TE_KUAI: 11,
+  DAI_SHOU: 12,
+  DAO_FU: 13,
+  BAO_JIA: 14,
+  QIAN_DAN_FAN_HUAN: 15,
+  YIN_SI: 16,
+  T1_COLLECTION: 18,
+  T3_COLLECTION: 19,
+  DOUYIN_YZD: 20, // 抖音音尊达
+  SVC_CHILL: 21,
+  SVC_SIGN_TYPE: 22,
+  SVC_PAYMENT_TYPE: 23,
+  SVC_DELIVERY_TYPE: 24,
+  SVC_PRODUCT_TYPE: 25,
+  SER_SIGN_CODE: 26 // 密钥签收
+}

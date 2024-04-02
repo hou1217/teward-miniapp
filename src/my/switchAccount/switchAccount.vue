@@ -50,6 +50,7 @@ export default {
             login().then(() => {
               uni.hideLoading()
               uni.removeStorageSync('servicePath')
+              uni.removeStorageSync('selectedSupplier')
               uni.navigateBack({
                 delta: 1
               })
@@ -96,6 +97,7 @@ export default {
             event.trigger('RESETFILTER')
             login().then(() => {
               uni.hideLoading()
+              uni.removeStorageSync('selectedSupplier')
               uni.removeStorageSync('servicePath')
               uni.navigateBack({
                 delta: 1

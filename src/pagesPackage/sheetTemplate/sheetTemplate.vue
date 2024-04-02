@@ -14,7 +14,7 @@
       </view>
     </view>
     <yayun-alert></yayun-alert>
-    <view class="title">快递模版</view>
+    <view class="title">快递模板</view>
     <view class="templateBox">
       <view class="template-list">
         <view v-for="(item2, index2) in templateList" :key="item2.templateId" class="template-list-column">
