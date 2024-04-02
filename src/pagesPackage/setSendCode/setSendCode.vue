@@ -149,7 +149,7 @@ export default {
     }
 
     // 去了地址本页面后没有选择地址，回来后需要再次校验
-    if (this.isBackCheck) this.checkHadAdress()
+    // if (this.isBackCheck) this.checkHadAdress()
     this.isBackCheck = true
   },
   onUnload() {
@@ -488,7 +488,7 @@ export default {
                 })
               }
               this.codeSendState = status === 1
-              this.checkHadAdress()
+              // this.checkHadAdress()
             }
           } else {
             uni.showToast({

@@ -272,7 +272,7 @@ export default {
       district: '',
       address: '',
       shopName: '',
-
+      oldCredentialsNumber: '',
       /**
        * 证件类型
        */
@@ -466,7 +466,8 @@ export default {
             address: res[1].result.address,
             region: `${res[1].result.prov}-${res[1].result.city}-${res[1].result.country}`,
             papersIndex: parseInt(res[1].result.certificateType) - 1,
-            credentialsNumber: res[1].result.certificateId
+            credentialsNumber: res[1].result.certificateId,
+            oldCredentialsNumber: res[1].result.certificateId
           })
         })
       } else {
@@ -497,14 +498,14 @@ export default {
 
           console.log(res)
 
-          if (res[1].result.isRealName) {
+          if (res[1].result.realName) {
             this.setData({
               staffCode: staffCode,
               again: again,
               staffName: res[0].result.staffName,
               staffMobile: res[0].result.staffMobille,
               staffSiteName: res[0].result.siteName,
-              isRealName: res[1].result.isRealName,
+              isRealName: res[1].result.realName,
               shopName: res[1].result.shopName,
               customerName: res[1].result.name,
               province: res[1].result.prov,
@@ -513,7 +514,8 @@ export default {
               address: res[1].result.address,
               region: `${res[1].result.prov}-${res[1].result.city}-${res[1].result.country}`,
               papersIndex: parseInt(res[1].result.certificateType) - 1,
-              credentialsNumber: res[1].result.certificateId
+              credentialsNumber: res[1].result.certificateId,
+              oldCredentialsNumber: res[1].result.certificateId
             })
           } else if (options.from === 'realName') {
             this.setData({
@@ -539,7 +541,7 @@ export default {
               staffName: res[0].result.staffName,
               staffMobile: res[0].result.staffMobille,
               staffSiteName: res[0].result.siteName,
-              isRealName: res[1].result.isRealName
+              isRealName: res[1].result.realName
             })
           }
         })
@@ -838,13 +840,15 @@ export default {
         }
       } else {
         if (!(!this.again && this.isRealName)) {
-          // // 可以编辑的证件号
-          const zes = item.pattern
-          const reg = new RegExp(zes, 'gi')
-          const credFlag = reg.exec(this.credentialsNumber)
-          if (!credFlag) {
-            showTip('证件号校验失败', '', 2000)
-            return
+          if (this.oldCredentialsNumber !== this.credentialsNumber) {
+            // // 可以编辑的证件号
+            const zes = item.pattern
+            const reg = new RegExp(zes, 'gi')
+            const credFlag = reg.exec(this.credentialsNumber)
+            if (!credFlag) {
+              showTip('证件号校验失败', '', 2000)
+              return
+            }
           }
         }
       }
