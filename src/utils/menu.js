@@ -229,7 +229,7 @@ export const menuList = [
   },
   {
     url: 'pagesPackage/editTemplate/editTemplate',
-    name: '首页/面单模板/编辑模版'
+    name: '首页/面单模板/编辑模板'
   },
   {
     url: 'pagesPackage/sheetTemplate/sheetTemplate',

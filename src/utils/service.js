@@ -201,90 +201,95 @@ let tokenUpdateing = false
 let needRefreshRequestArray = {}
 function invokeAsync(url, params) {
   return new Promise((resolve, reject) => {
-    request(url, params).then(res => {
-      resolve(res.data)
-    }).catch(err => {
-      const isRefrehToken = url.endsWith('/refreshTokenNew') // 是刷新token
-      const isReRquest = (params.header || {})['origin-request-unique-identification'] // 是重新请求
-      const questToken =  (params.header || {})['X-Token']
-      const userDto = dto.getUserDto // 本地Xtoken
+    request(url, params)
+      .then(res => {
+        resolve(res.data)
+      })
+      .catch(err => {
+        const isRefrehToken = url.endsWith('/refreshTokenNew') // 是刷新token
+        const isReRquest = (params.header || {})['origin-request-unique-identification'] // 是重新请求
+        const questToken = (params.header || {})['X-Token']
+        const userDto = dto.getUserDto // 本地Xtoken
 
-      if((err.statusCode === 401 || err.status === 401) && !isRefrehToken && !isReRquest) {
-
-        // 当前请求token和本地存储的token不一致时，说明是token已经刷新过了，可直接再次补发请求
-        if(questToken !== userDto.xToken){
+        if ((err.statusCode === 401 || err.status === 401) && !isRefrehToken && !isReRquest) {
+          // 当前请求token和本地存储的token不一致时，说明是token已经刷新过了，可直接再次补发请求
+          if (questToken !== userDto.xToken) {
             if (!params.header) item.params.header = {}
             params.header['origin-request-unique-identification'] = getUUID()
             params.header['X-Token'] = userDto.xToken
             return invokeAsync(url, params)
-        }
-        if(tokenUpdateing){ // token 正在刷新，存到请求队列中
-          const key = getUUID()
-          needRefreshRequestArray[key] = { resolve, reject, url, params }
-        } else {
+          }
+          if (tokenUpdateing) {
+            // token 正在刷新，存到请求队列中
+            const key = getUUID()
+            needRefreshRequestArray[key] = { resolve, reject, url, params }
+          } else {
             tokenUpdateing = true
-            refreshToken().then(res2 => {
-              if (!res2.status || !res2.success) {
-                // 刷新token未成功, 需要抛异常出去, 弹出重新登录弹框
-                throw new Error(res2)
-              } else {
-                const result = res2.result || {}
-                const userDto = dto.getUserDto || {}
-                dto.setUserDto = {
-                  ...userDto,
-                  xToken: result.token
-                }
+            refreshToken()
+              .then(res2 => {
+                if (!res2.status || !res2.success) {
+                  // 刷新token未成功, 需要抛异常出去, 弹出重新登录弹框
+                  throw new Error(res2)
+                } else {
+                  const result = res2.result || {}
+                  const userDto = dto.getUserDto || {}
+                  dto.setUserDto = {
+                    ...userDto,
+                    xToken: result.token
+                  }
 
-                // 请求中有待重新请求的，遍历请求且清除请求队列
-                setTimeout(() => {
-                    if(Object.keys(needRefreshRequestArray).length>0){
-                      Object.keys(needRefreshRequestArray).forEach(key =>{
+                  // 请求中有待重新请求的，遍历请求且清除请求队列
+                  setTimeout(() => {
+                    if (Object.keys(needRefreshRequestArray).length > 0) {
+                      Object.keys(needRefreshRequestArray).forEach(key => {
                         const item = needRefreshRequestArray[key] || {}
                         const { url, params, resolve, reject } = item
                         const nowParams = params
                         if (!nowParams.header) nowParams.header = {}
                         nowParams.header['origin-request-unique-identification'] = getUUID()
                         nowParams.header['X-Token'] = result.token
-                        invokeAsync(url, nowParams).then(resolve).catch(reject)
+                        invokeAsync(url, nowParams)
+                          .then(resolve)
+                          .catch(reject)
                       })
                     }
                     needRefreshRequestArray = {}
                     tokenUpdateing = false
-                }, 200);
+                  }, 200)
 
-                if (!params.header) params.header = {}
-                params.header['origin-request-unique-identification'] = getUUID()
-                params.header['X-Token'] = result.token
-                return invokeAsync(url, params)
-              }
-            }).then(res2 => {
-              resolve(res2)
-            }).catch(err => {
-              uni.hideLoading()
-              uni.showModal({
-                title: '温馨提示',
-                content: '登录后才可进行更多操作，请登录',
-                cancelText: '暂不登录',
-                confirmText: '立即登录',
-                cancelColor: '#333333',
-                confirmColor: '#0659EE',
-                success(res) {
-                  if (res.confirm) {
-                    uni.navigateTo({ url: '/pages/authorization/authorization' })
-                  }
+                  if (!params.header) params.header = {}
+                  params.header['origin-request-unique-identification'] = getUUID()
+                  params.header['X-Token'] = result.token
+                  return invokeAsync(url, params)
                 }
               })
-            })
+              .then(res2 => {
+                resolve(res2)
+              })
+              .catch(err => {
+                uni.hideLoading()
+                uni.showModal({
+                  title: '温馨提示',
+                  content: '登录后才可进行更多操作，请登录',
+                  cancelText: '暂不登录',
+                  confirmText: '立即登录',
+                  cancelColor: '#333333',
+                  confirmColor: '#0659EE',
+                  success(res) {
+                    if (res.confirm) {
+                      uni.navigateTo({ url: '/pages/authorization/authorization' })
+                    }
+                  }
+                })
+              })
+          }
+        } else {
+          reject(err)
         }
-
-      } else {
-        reject(err)
-      }
-
-    })
+      })
   })
 }
-const repeatRequest = (url,params) =>{
+const repeatRequest = (url, params) => {
   return invokeAsync(url, params)
 }
 export const invokeAuthenticate = (url, params, version) => {
@@ -320,14 +325,25 @@ export const invokeAuthenticate = (url, params, version) => {
     } else {
       params.header['X-Ca-Version'] = version
     }
-    if (url === `${baseUrl}/bindEorderAccount` || url === `${baseUrl}/loginWithAlipay` || url === `${baseUrl}/electronicRecharge/getAlipayWallet` || url === `${baseUrl}/createRechargeOrder` || url === `${baseUrl}/electronicRecharge/pageRechargeRecord` || url === `${baseUrl}/gainWorkOrderList` || url === `${baseUrl}/showWorkOrderDetail` || url === `${baseUrl}/workOrderAddComment` || url === `${baseUrl}/applyGroupManual` || url === `${baseUrl}/robotRecognizeMessage` || url === `${baseUrl}/queryShareAccount` 
-    || url === `${baseUrl}/addApplySheet`
-    || url === `${baseUrl}/queryShareAccountList`
-    || url === `${baseUrl}/queryMiniShareSheetNum`
-    || url === `${baseUrl}/pageMiniShareSheetRecord`
-    || url === `${baseUrl}/getSheetShareInfo`
-    || url === `${baseUrl}/shareElectronicAccount`
-    || url === `${baseUrl}/changeShareStatus`
+    if (
+      url === `${baseUrl}/bindEorderAccount` ||
+      url === `${baseUrl}/loginWithAlipay` ||
+      url === `${baseUrl}/electronicRecharge/getAlipayWallet` ||
+      url === `${baseUrl}/createRechargeOrder` ||
+      url === `${baseUrl}/electronicRecharge/pageRechargeRecord` ||
+      url === `${baseUrl}/gainWorkOrderList` ||
+      url === `${baseUrl}/showWorkOrderDetail` ||
+      url === `${baseUrl}/workOrderAddComment` ||
+      url === `${baseUrl}/applyGroupManual` ||
+      url === `${baseUrl}/robotRecognizeMessage` ||
+      url === `${baseUrl}/queryShareAccount` ||
+      url === `${baseUrl}/addApplySheet` ||
+      url === `${baseUrl}/queryShareAccountList` ||
+      url === `${baseUrl}/queryMiniShareSheetNum` ||
+      url === `${baseUrl}/pageMiniShareSheetRecord` ||
+      url === `${baseUrl}/getSheetShareInfo` ||
+      url === `${baseUrl}/shareElectronicAccount` ||
+      url === `${baseUrl}/changeShareStatus`
     ) {
       params.header['content-type'] = 'application/json;charset=UTF-8'
     }
@@ -465,7 +481,7 @@ const FILE_BASE_NAME = 'tmp_base64src' // 自定义文件名
  * @param {Function} cb
  */
 
-export const base64src = function (base64data, cb) {
+export const base64src = function(base64data, cb) {
   // 变量的解构赋值。正则表达式获取数据、格式
   const [, format, bodyData] = /data:image\/(\w+);base64,(.*)/.exec(base64data) || []
 
@@ -785,7 +801,7 @@ export const sendvericode = params => {
   return invokeAuthenticate(`${baseUrl}/userSendvericode`, { data: params }, '3')
 }
 /**
- * 获取面单模版列表
+ * 获取面单模板列表
  *
  * @example
  * const result = await queryMiniTemplates()
@@ -1188,7 +1204,7 @@ export const miniappLogin = params => {
             }
 
             uni.setStorageSync('accountList', accountList)
-            uni.setStorageSync('loginInfos',res.result)
+            uni.setStorageSync('loginInfos', res.result)
             resolve(true)
           }
         } else {
@@ -1225,7 +1241,7 @@ export const alipayLogin = params => {
               userId: res.result.userId,
               xToken: res.result.xToken,
               alipayUserInfo: res.result.alipayUserInfo,
-              authCode:params && params.authCode ? params.authCode :''
+              authCode: params && params.authCode ? params.authCode : ''
             })
             resolve(false)
           } else {
@@ -1253,7 +1269,7 @@ export const alipayLogin = params => {
               xToken: res.result.xToken,
               alipayUserInfo: res.result.alipayUserInfo,
               mobile: res.result.phone,
-              authCode:params && params.authCode ? params.authCode :''
+              authCode: params && params.authCode ? params.authCode : ''
             })
             // 手机号缓存
             let accountList = uni.getStorageSync('accountList')
@@ -1310,8 +1326,12 @@ export const wechatSwitchMobile = params => {
   return invokeAuthenticate(`${baseUrl}/wechatAuthChange`, { data: params })
 } // 获取用户基本信息
 
+export const getCustomerUserInfoV2 = () => {
+  return invokeAuthenticate(`${baseUrl}/GetCustomerUserInfo`, { data: {} }, '2')
+}
+// 获取用户基本信息 V3
 export const getCustomerUserInfo = () => {
-  return invokeAuthenticate(`${baseUrl}/GetCustomerUserInfo`, { data: {} })
+  return invokeAuthenticate(`${baseUrl}/GetCustomerUserInfo`, { data: {} }, '3')
 }
 // 终止合作
 export const terminateRelation = params => {
@@ -1334,70 +1354,70 @@ export const getProtocolSatffElectronicInfo = params => {
 
 export const getProtocolSatffElectronicInfoNew = params => {
   return invokeAuthenticate(`${baseUrl}/queryElectronic`, { data: params }, '1')
-} 
+}
 // 统计共享电子面单使用次数
 export const queryShareSheetNum = params => {
   return invokeAuthenticate(`${baseUrl}/queryShareSheetNum`, { data: params })
 }
 // 统计共享电子面单使用次数-new
 export const queryMiniShareSheetNumApi = params => {
-  return invokeAuthenticate(`${baseUrl}/queryMiniShareSheetNum`, { data: params },'1')
+  return invokeAuthenticate(`${baseUrl}/queryMiniShareSheetNum`, { data: params }, '1')
 }
 // 移除共享账号
 
 export const deleteShareAccount = params => {
   return invokeAuthenticate(`${baseUrl}/deleteShareAccount`, { data: params })
-} 
+}
 /**
  * 修改面单共享状态
  * @param params
  */
- export const changeShareStatusApi = params =>{
- return invokeAuthenticate(`${baseUrl}/changeShareStatus`, { data: params },'1') 
- }
+export const changeShareStatusApi = params => {
+  return invokeAuthenticate(`${baseUrl}/changeShareStatus`, { data: params }, '1')
+}
 // 修改分享人的备注
 
 export const updateShareUseUserRemark = params => {
   return invokeAuthenticate(`${baseUrl}/updateShareUseUserRemark`, { data: params })
-} 
+}
 // 修改分享人的备注-new
 export const modifyShareRelationApi = params => {
-  return invokeAuthenticateMore(`${baseUrl}/modifyShareRelation`, { data: params },1)
+  return invokeAuthenticateMore(`${baseUrl}/modifyShareRelation`, { data: params }, 1)
 }
 // 查询共享面单使用记录
 
 export const queryShareSheetRecord = params => {
   return invokeAuthenticate(`${baseUrl}/queryShareSheetRecord`, { data: params })
-} 
+}
 // 查询共享面单使用记录-new
 export const pageMiniShareSheetRecordApi = params => {
-  return invokeAuthenticate(`${baseUrl}/pageMiniShareSheetRecord`, { data: params },1)
-} 
+  return invokeAuthenticate(`${baseUrl}/pageMiniShareSheetRecord`, { data: params }, 1)
+}
 // 根据分享人id或者使用人id查询共享账号
 
 export const queryShareAccount = params => {
   return invokeAuthenticate(`${baseUrl}/queryShareAccount`, { data: params })
-} 
+}
 //根据分享人id查询共享账号-new
 export const queryShareAccountListApi = params => {
-  return invokeAuthenticate(`${baseUrl}/queryShareAccountList`, { data: params },'1')
-} 
+  return invokeAuthenticate(`${baseUrl}/queryShareAccountList`, { data: params }, '1')
+}
 // 生成分享面单小程序码
 
 export const generateSheetshareCode = params => {
   return invokeAuthenticateMore(`${baseUrl}/generateSheetshareCode`, { data: params }, '1')
-} 
+}
 // 绑定分享面单的关系 addShareAccount
 export const addShareAccount = params => {
   return invokeAuthenticate(`${baseUrl}/addShareAccount`, { data: params })
-} 
+}
 // 根据二维码id获取小程序码具体内容
 export const getSheetShareInfoApi = params => {
-  return invokeAuthenticate(`${baseUrl}/getSheetShareInfo`, { data: params },'1')
-} 
+  return invokeAuthenticate(`${baseUrl}/getSheetShareInfo`, { data: params }, '1')
+}
 // 分享面单关系
 export const shareElectronicAccountApi = params => {
-  return invokeAuthenticate(`${baseUrl}/miniShareElectronicAccount`, { data: params },'1')
+  return invokeAuthenticate(`${baseUrl}/miniShareElectronicAccount`, { data: params }, '1')
 }
 // 根据用户ID查询对应的协议详细信息
 
@@ -1920,7 +1940,7 @@ export const zztOrderNumberBatWithIncrements = params => {
 export const addOrderMiniNew = params => {
   return invokeAuthenticate(`${baseUrl}/addOrderMiniNew`, { data: params }, '1')
 }
-// 获取小程序打印模版自定义配置
+// 获取小程序打印模板自定义配置
 export const getMiniTemplateFields = params => {
   return invokeAuthenticate(`${baseUrl}/getMiniTemplateFields`, { data: params }, '1')
 }
@@ -1934,7 +1954,7 @@ export const savaOrUpdateMiniTemplateFields = params => {
 }
 // 小程序取号接口
 export const getBillCodeAhead = params => {
-  return invokeAuthenticate(`${baseUrl}/getBillCodeAhead`, { data: params }, '1')
+  return invokeAuthenticate(`${baseUrl}/getBillCodeAhead`, { data: params }, '5')
 }
 // 小程序电子面单
 export const queryElectronicMini = params => {
@@ -1950,7 +1970,7 @@ export const selectOrderInfoV2 = params => {
 }
 // 小程序打印效验
 export const checkPrintOrderMini = params => {
-  return invokeAuthenticate(`${baseUrl}/checkPrintOrderMini`, { data: params }, '1')
+  return invokeAuthenticate(`${baseUrl}/checkPrintOrderMini`, { data: params }, '2')
 }
 
 // 活动查询
@@ -2226,7 +2246,6 @@ export const newRealNameCust = params => {
   return invokeAuthenticate(`${baseUrl}/newRealName`, { data: params }, '1')
 }
 
-
 // 钱包开通查询
 export const walletRegisterQueryApi = params => {
   return invokeAuthenticate(`${baseUrl}/wallet/moveRegisterQuery`, { data: params }, '1')
@@ -2443,4 +2462,3 @@ export const refreshToken = () => {
   // #endif
   return invokeAuthenticate(`${baseUrl}/refreshTokenNew`, params, '1')
 }
-
