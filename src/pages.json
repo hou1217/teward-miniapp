@@ -531,7 +531,7 @@
           "path": "editTemplate/editTemplate",
           "style": {
             "enablePullDownRefresh": false,
-            "navigationBarTitleText": "编辑模版"
+            "navigationBarTitleText": "编辑模板"
           }
         },
         {
@@ -908,6 +908,15 @@
       "root": "my",
       "pages": [
         {
+          "path": "orderIncrement/orderIncrement",
+          "style": {
+            "enablePullDownRefresh": false,
+            "navigationBarTitleText": "增值服务",
+            "navigationBarTextStyle": "black",
+            "navigationBarBackgroundColor": "#FFF"
+          }
+        },
+        {
           "path": "feedback/feedback",
           "style": {
             "enablePullDownRefresh": false,
@@ -1174,8 +1183,20 @@
           }
         },
         {
-          "path": "common/tracks/track",
+          "path": "shopVersion/index",
           "style": {
+            "navigationBarBackgroundColor": "#ffffff",
+            "navigationBarTextStyle": "black",
+            "navigationBarTitleText": "绑定门店",
+            "enablePullDownRefresh": false
+          }
+        },
+        {
+          "path": "shopVersion/shopVersionList",
+          "style": {
+            "navigationBarBackgroundColor": "#ffffff",
+            "navigationBarTextStyle": "black",
+            "navigationBarTitleText": "门店信息",
             "enablePullDownRefresh": false
           }
         }

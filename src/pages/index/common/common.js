@@ -175,7 +175,7 @@ export const normal = {
     mustLogin: true,
     checkNetwork: false,
     icon: 'https://fscdn.zto.com/fs41/M09/71/50/CgRRbWSRNRmAOI0VAAADa44jJeQ494.png',
-    title: '面单模版',
+    title: '面单模板',
     detail: '',
     url: '/pagesPackage/sheetTemplate/sheetTemplate',
     eventId: 'home_template'

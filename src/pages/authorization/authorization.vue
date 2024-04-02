@@ -178,6 +178,7 @@ export default {
               login().then(() => {
                 console.log('lastPage---------23')
                 wxGetUserInfo()
+                uni.removeStorageSync('selectedSupplier')
                 uni.hideLoading()
                 uni.navigateBack({
                   delta: -1,
@@ -294,9 +295,11 @@ export default {
     bindPhonePage() {
       const from = this.options.from
       const scene = this.options.scene
+      const action = this.options.action
       const fr = from === 'scan' || from === 'ztoopen' ? `?from=${from}` : ''
       const sc = scene ? `&scene=${scene}` : ''
-      const url = `/my/bindPhone/bindPhone${fr}${sc}`
+      const ac = action ? `?action=${action}` : ''
+      const url = `/my/bindPhone/bindPhone${fr}${sc}${ac}`
       uni.navigateTo({
         url
       })
