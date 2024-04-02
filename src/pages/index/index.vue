@@ -678,12 +678,10 @@ export default {
           app.globalData.store.getters.grayMap.mfaGray
         this.init(options)
         this.getWeChatUserInfo()
-      } else {
-        if (options.action === 'openKeFu') {
-          uni.navigateTo({
-            url: '/pages/authorization/authorization?action=openKeFu'
-          })
-        }
+      } else if (options.action === 'openKeFu') {
+        uni.navigateTo({
+          url: '/pages/authorization/authorization?action=openKeFu'
+        })
       }
       // 获取banner图
       this.queryBanners()
