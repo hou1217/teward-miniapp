@@ -15,8 +15,8 @@
         </view>
       </view>
 
-      <!-- 设置模版 -->
-      <!--            <view class="containerTitle">使用模版</view>
+      <!-- 设置模板 -->
+      <!--            <view class="containerTitle">使用模板</view>
 
             <view class="container-view" v-for="(item, index) in templateArray" :key="index">
                 <view class="item" @tap="setTemplate" :data-item="item" :data-index="index">
@@ -134,7 +134,7 @@ export default {
   onShareAppMessage() {},
   methods: {
     /**
-     * 设置打印模版
+     * 设置打印模板
      */
     setTemplate(e) {
       const printTemplate = e.currentTarget.dataset.item
@@ -145,7 +145,7 @@ export default {
     },
 
     /**
-     * 获取打印模版
+     * 获取打印模板
      */
     getTemplate() {
       queryMiniTemplates({})

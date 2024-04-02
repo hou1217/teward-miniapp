@@ -178,6 +178,7 @@ export default {
               login().then(() => {
                 console.log('lastPage---------23')
                 wxGetUserInfo()
+                uni.removeStorageSync('selectedSupplier')
                 uni.hideLoading()
                 uni.navigateBack({
                   delta: -1,
