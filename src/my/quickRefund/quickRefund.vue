@@ -53,7 +53,9 @@
         ></quick-form>
         <normal-form v-else ref="normalForm" :refundObj="refundObj" :errMsgObj.sync="errMsgObj"></normal-form>
       </view>
-      <view v-if="isAlertSite" class="noOptions">网点未做支付宝打款配置，可能无法赔付到该账户，请催促网点配置 <text @click="onCallPhone">联系网点</text></view>
+      <view v-if="isAlertSite" class="noOptions"
+        >网点未做支付宝打款配置，可能无法赔付到该账户，请催促网点配置 <text @click="onCallPhone">联系网点</text></view
+      >
     </view>
     <view class="submit">
       <zto-submit-btn
@@ -277,9 +279,11 @@ export default {
           }
         })
         return false
-      } 
+      }
 
-      if (['ing_has_crm_and_has_account','set_collection_account','ing_not_crm_and_has_account'].includes(messageCode)) {
+      if (
+        ['ing_has_crm_and_has_account', 'set_collection_account', 'ing_not_crm_and_has_account'].includes(messageCode)
+      ) {
         // 设置收款账户
         uni.showModal({
           content: messageDesc,
@@ -293,7 +297,7 @@ export default {
           }
         })
         return false
-      } 
+      }
 
       if (messageCode === 'online_shop_authorization' || messageCode === 'urgent_work_order') {
         // 线上店铺授权和催处理
@@ -318,7 +322,7 @@ export default {
           }
         })
         return false
-      } 
+      }
 
       if (messageCode === 'show_signed_record') {
         // 查看签收依据
@@ -334,7 +338,7 @@ export default {
           }
         })
         return false
-      } 
+      }
 
       if (messageCode === 'show_problem_info' || messageCode === 'show_advice_note') {
         // 查看问题件详情
@@ -345,9 +349,9 @@ export default {
           confirmColor: '#0659EE'
         })
         return false
-      } 
+      }
 
-      if (['need_set_collection_account','crm_site_unauthorized'].includes(messageCode)) {
+      if (['need_set_collection_account', 'crm_site_unauthorized'].includes(messageCode)) {
         // 网点未做支付宝打款配置，可能无法赔付到该账户，请催促网点配置
         this.isAlertSite = true
         return false
@@ -361,7 +365,7 @@ export default {
             confirmText: '普通理赔',
             cancelText: '取消',
             confirmColor: '#0659EE',
-            success:res =>{
+            success: res => {
               if (res.confirm) {
                 that.isFastRefund = false
               }
@@ -441,8 +445,8 @@ export default {
       } catch (error) {}
     },
     // 拨打电话
-    onCallPhone(phoneNumber){
-      uni.makePhoneCall({phoneNumber})
+    onCallPhone(phoneNumber) {
+      uni.makePhoneCall({ phoneNumber })
     }
   }
 }
