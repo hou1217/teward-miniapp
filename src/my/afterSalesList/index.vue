@@ -207,7 +207,7 @@ export default {
       downOptions: {
         auto: false
       },
-      isBottom: 112,
+      isBottom: 200,
       platform: '',
       isLogin: false,
       currentItem: null,

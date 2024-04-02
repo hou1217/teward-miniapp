@@ -33,3 +33,7 @@ export const getFastClaimQuotaApi = params => {
 export const checkCollectionAccountApi = params => {
   return invokeAuthenticateMore(`${baseUrl}/checkCollectionAccount`, { data: params }, '1')
 }
+// 催处理
+export const urgentWorkOrderApi = params => {
+  return invokeAuthenticateMore(`${baseUrl}/urgentWorkOrder`, { data: params }, '1')
+}

@@ -45,7 +45,7 @@
           @blur="onBlurBillCode"
         ></zto-name-input>
         <quick-form
-          v-if="true"
+          v-if="isFastRefund"
           ref="quickForm"
           :refundObj="refundObj"
           :errMsgObj="errMsgObj"
@@ -56,9 +56,23 @@
       <view class="noOptions">网点未做支付宝打款配置，可能无法赔付到该账户，请催促网点配置 <text>联系网点</text></view>
     </view>
     <view class="submit">
-      <zto-submit-btn :disabled="false" btnText="提交" @submitBtn="onSubmitQuickRefund"></zto-submit-btn>
-      <zto-submit-btn :disabled="false" btnText="发起普通理赔" @submitBtn="onSubmitNorRefund"></zto-submit-btn>
+      <zto-submit-btn
+        v-if="isFastRefund"
+        :disabled="false"
+        btnText="提交"
+        @submitBtn="onSubmitQuickRefund"
+      ></zto-submit-btn>
+      <zto-submit-btn v-else :disabled="false" btnText="发起普通理赔" @submitBtn="onSubmitNorRefund"></zto-submit-btn>
     </view>
+    <zto-dialog
+      ref="threeBtn"
+      content="发起理赔"
+      :btnList="btnList"
+      :isShowTitle="false"
+      @handleViewDetail="handleViewDetail"
+      @handleDealWidth="handleDealWidth"
+      @handleCancel="handleCancel"
+    ></zto-dialog>
   </view>
 </template>
 
@@ -72,9 +86,9 @@ import {
   createWorkOrderApi,
   fetchGoodsNameAndMoneyApi,
   getFastClaimQuotaApi,
-  checkCollectionAccountApi
+  checkCollectionAccountApi,
+  urgentWorkOrderApi
 } from '@/api/quickRefund/quickRefund'
-import { showTip, isMobileOrVirtual, isMobile, debounce, copyInfo } from '@/utils/util'
 
 export default {
   components: { UniNoticeBar, QuickForm, NormalForm },
@@ -96,7 +110,13 @@ export default {
       },
       billInfos: {},
       maxRefund: 200,
-      collectionAccount: {}
+      collectionAccount: {},
+      isFastRefund: true, // 是否是极速
+      btnList: [
+        { text: '催处理', event: 'handleDealWidth' },
+        { text: '查看详情', event: 'handleViewDetail' },
+        { text: '取消', event: 'handleCancel' }
+      ]
     }
   },
   onLoad() {
@@ -107,7 +127,7 @@ export default {
   onShow() {},
   onUnload() {},
   methods: {
-    async onBlurBillCode() {
+    onBlurBillCode() {
       this.checkBillCode()
       this.queryGoodsInfo()
     },
@@ -115,7 +135,8 @@ export default {
     async checkBillCode() {
       const params = {
         billCode: this.refundObj.billCode,
-        orderType: 'claim_loss'
+        orderType: 'claim_loss',
+        applyType: '1'
       }
       uni.showLoading()
       try {
@@ -127,6 +148,7 @@ export default {
         }
       } catch (error) {
         console.log('error', error)
+        this.$set(this.errMsgObj, 'errBillCode', error.message)
         this.showError(error)
       }
       uni.hideLoading()
@@ -158,10 +180,19 @@ export default {
     clearInput(key) {
       this.$set(this.refundObj, key, null)
     },
+    handleViewDetail() {
+      this.goDetail()
+    },
+    handleCancel() {
+      console.log('取消了')
+    },
+    handleDealWidth() {
+      this.handleCallDealWith()
+    },
     // 极速理赔创建工单
     async onSubmitQuickRefund() {
       const { claimMode } = this.billInfos
-      if (claimMode !== 2) {
+      if (claimMode !== 1) {
         this.alertForFastClaim()
         return
       }
@@ -209,29 +240,58 @@ export default {
                 url: `/my/afterSalesList/index`
               })
             }, 300)
+          } else {
+            uni.showToast({
+              title: message,
+              icon: 'none'
+            })
           }
         } catch (error) {}
       }
     },
     alertForFastClaim() {
       const { claimMode, fastClaimMessage } = this.billInfos
-      const { messageCode, messageDesc } = fastClaimMessage
-      if (messageCode === 'online_shop_authorization' || messageCode === 'urgent_work_order') {
-        // 线上店铺授权和催处理
+      const { messageCode, messageDesc, workCode } = fastClaimMessage
+      const that = this
+      if (messageCode === 'has_reply_problem_can_see') {
         uni.showModal({
           content: messageDesc,
-          confirmText: '催处理',
+          confirmText: '发起普通理赔',
           cancelText: '取消',
           confirmColor: '#0659EE',
           success(res) {
             if (res.confirm) {
-            } else if (res.cancel) {
+              that.isFastRefund = false
             }
           }
         })
         return
       }
-      if (messageCode === 'show_work_order') {
+      if (messageCode === 'set_collection_account' || messageCode === 'ing_not_crm_and_has_account') {
+        // 设置收款账户
+        uni.showModal({
+          content: messageDesc,
+          confirmText: '查看详情',
+          cancelText: '我知道了',
+          confirmColor: '#0659EE',
+          success(res) {
+            if (res.confirm) {
+              that.goDetail()
+            }
+          }
+        })
+        return
+      }
+      if (messageCode === 'online_shop_authorization' || messageCode === 'urgent_work_order') {
+        // 线上店铺授权和催处理
+        that.$refs.threeBtn.open()
+        return
+      }
+      if (
+        messageCode === 'show_work_order' ||
+        messageCode === 'verify_with_site' ||
+        messageCode === 'has_crm_and_has_account'
+      ) {
         // 查看工单详情
         uni.showModal({
           content: messageDesc,
@@ -240,13 +300,14 @@ export default {
           confirmColor: '#0659EE',
           success(res) {
             if (res.confirm) {
-            } else if (res.cancel) {
+              that.goDetail()
             }
           }
         })
         return
       }
       if (messageCode === 'show_signed_record') {
+        console.log('show_signed_record')
         // 查看签收依据
         uni.showModal({
           content: messageDesc,
@@ -255,7 +316,7 @@ export default {
           confirmColor: '#0659EE',
           success(res) {
             if (res.confirm) {
-            } else if (res.cancel) {
+              that.goDetail()
             }
           }
         })
@@ -267,12 +328,7 @@ export default {
           content: messageDesc,
           confirmText: '我知道了',
           showCancel: false,
-          confirmColor: '#0659EE',
-          success(res) {
-            if (res.confirm) {
-            } else if (res.cancel) {
-            }
-          }
+          confirmColor: '#0659EE'
         })
         return
       }
@@ -286,7 +342,7 @@ export default {
             confirmColor: '#0659EE',
             success(res) {
               if (res.confirm) {
-              } else if (res.cancel) {
+                that.isFastRefund = false
               }
             }
           })
@@ -298,7 +354,7 @@ export default {
             confirmColor: '#0659EE',
             success(res) {
               if (res.confirm) {
-              } else if (res.cancel) {
+                that.goDetail()
               }
             }
           })
@@ -307,8 +363,30 @@ export default {
       }
       // 不支持理赔
       if (claimMode === 2) {
-        // ZToast.show(messageDesc)
+        uni.showToast(messageDesc)
       }
+    },
+    // 查看订单详情
+    goDetail() {
+      const { workCode, billCode } = this.billInfos.fastClaimMessage
+      uni.navigateTo({
+        url: `/my/afterSalesDetail/index?billCode=${billCode}&workCode=${workCode}`
+      })
+    },
+    // 催处理
+    async handleCallDealWith() {
+      try {
+        const { workCode, billCode, incidentId } = this.billInfos.fastClaimMessage
+        const { status, message } = await urgentWorkOrderApi({ workCode, billCode, incidentId })
+        if (status) {
+          uni.showToast({
+            title: '已经催处理了',
+            icon: 'none'
+          })
+        } else {
+          uni.showToast(message)
+        }
+      } catch (error) {}
     },
     // 物品信息查询
     async queryGoodsInfo() {
