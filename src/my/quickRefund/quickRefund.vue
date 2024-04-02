@@ -354,7 +354,7 @@ export default {
       if (['need_set_collection_account', 'crm_site_unauthorized'].includes(messageCode)) {
         // 网点未做支付宝打款配置，可能无法赔付到该账户，请催促网点配置
         this.isAlertSite = true
-        return false
+        return true
       }
       // 支持普通理赔
       if (Number(claimMode) === 0) {
