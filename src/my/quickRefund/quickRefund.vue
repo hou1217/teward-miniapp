@@ -128,6 +128,7 @@ export default {
   onUnload() {},
   methods: {
     onBlurBillCode() {
+      this.$set(this.errMsgObj, 'errBillCode', '')
       this.checkBillCode()
       this.queryGoodsInfo()
     },
@@ -192,10 +193,8 @@ export default {
     // 极速理赔创建工单
     async onSubmitQuickRefund() {
       const { claimMode } = this.billInfos
-      if (claimMode !== 1) {
-        this.alertForFastClaim()
-        return
-      }
+      const isClaim = this.alertForFastClaim()
+      if(!isClaim) return
       const quickRefund = this.refundObj
       try {
         const { status, message } = await createOnlineClaimsApi({
@@ -226,7 +225,11 @@ export default {
       if (validateRes) {
         try {
           const { status, message } = await createWorkOrderApi({
-            ...norFormParam,
+            pictureList:norFormParam.imageArray,
+            itemName: norFormParam.goodsInfo,
+            claimAmount: norFormParam.refundMoney,
+            description: norFormParam.description,
+            linkManPhone: norFormParam.phone,
             billCode: this.refundObj.billCode,
             orderType: 'claim_loss'
           })
@@ -265,9 +268,10 @@ export default {
             }
           }
         })
-        return
+        return false
       }
       if (messageCode === 'set_collection_account' || messageCode === 'ing_not_crm_and_has_account') {
+        console.log('set_collection_account')
         // 设置收款账户
         uni.showModal({
           content: messageDesc,
@@ -280,12 +284,12 @@ export default {
             }
           }
         })
-        return
+        return false
       }
       if (messageCode === 'online_shop_authorization' || messageCode === 'urgent_work_order') {
         // 线上店铺授权和催处理
         that.$refs.threeBtn.open()
-        return
+        return false
       }
       if (
         messageCode === 'show_work_order' ||
@@ -304,7 +308,7 @@ export default {
             }
           }
         })
-        return
+        return false
       }
       if (messageCode === 'show_signed_record') {
         console.log('show_signed_record')
@@ -320,7 +324,7 @@ export default {
             }
           }
         })
-        return
+        return false
       }
       if (messageCode === 'show_problem_info' || messageCode === 'show_advice_note') {
         // 查看问题件详情
@@ -330,7 +334,7 @@ export default {
           showCancel: false,
           confirmColor: '#0659EE'
         })
-        return
+        return false
       }
       // 支持普通理赔
       if (claimMode === 0) {
@@ -359,12 +363,14 @@ export default {
             }
           })
         }
-        return
+        return false
       }
       // 不支持理赔
       if (claimMode === 2) {
-        uni.showToast(messageDesc)
+        this.$set(this.errMsgObj, 'errBillCode',messageDesc)
+        return false
       }
+      return true
     },
     // 查看订单详情
     goDetail() {

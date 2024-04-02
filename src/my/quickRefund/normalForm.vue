@@ -48,29 +48,31 @@
     </view>
     <view class="checkitemtext">
       <view class="checktitler">证明材料<text>（价值证明；快件破损、短少图片；丢失证明）</text></view>
-      <view class="value">
-        <image v-if="refundObj.image" class="closeImg" src="/static/pages/images/cancel.png" @tap="deleteImage"></image>
-        <image
-          v-if="refundObj.image"
-          class="img"
-          :src="refundObj.image"
-          mode="aspectFit"
-          @tap.stop.prevent="handleChooseImage"
-        />
-        <image
-          v-if="!refundObj.image"
-          class="img"
-          src="/static/pages/images/add_photo.png"
-          mode="aspectFit"
-          @tap.stop.prevent="handleChooseImage"
-        />
+      <view class="imagewrap">
+        <view v-for="(image,index) in refundObj.imageArray" :key="index" class="imagevalue">
+          <image class="closeImg" src="/static/pages/images/cancel.png" @tap="onDeleteImage(index)"></image>
+          <image
+            class="img"
+            :src="image.tempPath"
+            mode="aspectFit"
+          />
+        </view>
+         <view v-if="refundObj.imageArray&&refundObj.imageArray.length<4" class="imagevalue">
+          <image
+            class="img"
+            src="/static/pages/images/add_photo.png"
+            mode="aspectFit"
+            @tap.stop.prevent="handleChooseImage"
+          />
+        </view>
       </view>
     </view>
   </view>
 </template>
 
 <script>
-import { isMobileOrTelS } from '@/utils/util'
+import { isMobileOrTelS,showTip } from '@/utils/util'
+import { imageRecognitionMixin } from '@/utils/mixins/imageRecognitionMixin'
 
 export default {
   props: {
@@ -79,6 +81,7 @@ export default {
       default: () => {}
     }
   },
+  mixins: [imageRecognitionMixin],
   data() {
     return {
       refundObj: {
@@ -86,14 +89,13 @@ export default {
         goodsInfo: '',
         phone: '',
         description: '',
-        image: ''
+        imageArray: []
       },
       focusObj: {
         isFocusRefundMoney: false,
         isFocusGoodsInfo: false,
         isFocusPhone: false
-      },
-      uploadImgUrl: ''
+      }
     }
   },
   /**
@@ -172,81 +174,25 @@ export default {
       const phone = this.validatePhone()
       return fundMoney && goodsInfo && phone
     },
-    uploadFile() {
-      const tempFilePaths = this.tempFilePaths
+    async upLoadImage(imgUrl) {
+      console.log('imgUrl',imgUrl)
       const that = this
-      uni.uploadFile({
-        url: `${uploadUrl}/product/newUploadWechatFile`,
-        filePath: tempFilePaths[0],
-        name: 'file',
-        formData: {
-          appkey: 'yddProduct',
-          time: new Date().getTime()
-        },
-        success(res) {
-          if (res.data.indexOf('status') < 0) {
-            uni.showModal({
-              title: '上传失败',
-              content: '上传文件失败,请稍后重试',
-              showCancel: false,
-              confirmText: '确定',
-              cancelColor: '#333333',
-              confirmColor: '#0659EE'
-            })
-            return
-          }
-
-          const data = JSON.parse(res.data)
-
-          if (data.status) {
-            console.log('上传文件success', res, res.data)
-
-            if (res.data.indexOf('5242880') > 0) {
-              uni.showModal({
-                title: '提示',
-                content: '请上传不超过5M的图片',
-                showCancel: false,
-                confirmText: '确定',
-                cancelColor: '#333333',
-                confirmColor: '#0659EE'
-              })
-              return
-            } // 获取当前上传的图片路径
-
-            const url = JSON.parse(res.data).result
-            console.log('上传文件的路径', url)
-            that.setData({
-              uploadImgUrl: url,
-              'list.image': url
-            })
-            that.uploadImgUrl = url
-            that.refundObj.image = url
-          } else {
-            uni.showModal({
-              title: '上传失败',
-              content: '上传文件失败,请稍后重试',
-              showCancel: false,
-              confirmText: '确定',
-              cancelColor: '#333333',
-              confirmColor: '#0659EE'
+      const tokenRes = await that.getUploadToken()
+      if (tokenRes && tokenRes.status) {
+        const resp = await that.upLoadFile(tokenRes.result, imgUrl)
+        if (resp.fileName) {
+          const desp = await that.getPrivateFile({ file_name: resp.fileName })
+          if (desp.status && desp.result) {
+            that.refundObj.imageArray.push({
+              name: resp.fileName,
+              tempPath: imgUrl,
+              path: desp.result
             })
           }
-        },
-        fail(res) {
-          console.log('上传文件fail', res)
-          uni.showModal({
-            title: '上传失败',
-            content: '上传文件失败,请稍后重试',
-            showCancel: false,
-            confirmText: '确定',
-            cancelColor: '#333333',
-            confirmColor: '#0659EE'
-          })
-        },
-        complete(res) {
-          console.log('上传文件complete', res)
+        } else {
+          showTip('上传失败，请重新上传')
         }
-      })
+      }
     },
 
     /**
@@ -272,11 +218,19 @@ export default {
         success(res) {
           // 返回选定照片的本地文件路径列表，tempFilePath可以作为img标签的src属性显示图片
           console.log('接收的文件', res)
-          const tempFilePaths = res.tempFilePaths
-          that.tempFilePaths = tempFilePaths
-          that.refundObj.image = tempFilePaths[0]
+          if(res.tempFilePaths&&res.tempFilePaths.length>0){
+            const tempFilePath = res.tempFilePaths[0]
+            that.upLoadImage(tempFilePath)
+          } else {
+            showTip('选择图片失败，请稍后重试')
+          }
+          
         }
       })
+    },
+    // 删除图片
+    onDeleteImage(index){
+      this.refundObj.imageArray.splice(index,1)
     }
   }
 }
@@ -317,18 +271,30 @@ export default {
       }
     }
   }
+  .imagewrap{
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    width: 100%;
+    padding: 10rpx 0 20rpx;
+  }
+  .imagevalue{
+    position: relative;
+    width: 120rpx;
+    height: 120rpx;
+    margin-right: 18rpx;
+  }
   .closeImg {
-    width: 44rpx;
-    height: 44rpx;
+    width: 32rpx;
+    height: 32rpx;
     position: absolute;
-    top: -18rpx;
-    left: 90rpx;
-    z-index: 99;
+    top: -10rpx;
+    right: -10rpx;
   }
 
   .img {
-    width: 120rpx;
-    height: 120rpx;
+    width: 100%;
+    height: 100%;
   }
 }
 </style>
