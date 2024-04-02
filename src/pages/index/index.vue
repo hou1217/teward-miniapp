@@ -440,7 +440,7 @@ export default {
     this.wxUser = uni.getStorageSync('shareUserInfo')
     this.onShowClone3389()
     this.getProperties()
-    if (!this.hasOpenKeFu) {
+    if (!this.hasOpenKeFu && this.options.action === 'openKeFu') {
       const loginResult = await this.$handleUserLogin(false)
       if (loginResult) {
         this.openKefu()
@@ -1166,7 +1166,7 @@ export default {
       }
 
       // 初始化页面，尝试唤起年度账单
-      // console.log('options:', options)
+      console.log('options:', options)
       tryGoToNewBill()
       this.judgeActivityValidity()
       getApp().globalData.isScan = false
