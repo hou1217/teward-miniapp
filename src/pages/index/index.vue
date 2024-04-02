@@ -319,6 +319,7 @@ export default {
   mixins: [commonMixin],
   data() {
     return {
+      hasOpenKeFu: false,
       activityVisible: false,
       pageName: 'home',
       // guideStopVisible: false,
@@ -439,6 +440,12 @@ export default {
     this.wxUser = uni.getStorageSync('shareUserInfo')
     this.onShowClone3389()
     this.getProperties()
+    if (!this.hasOpenKeFu && this.options.action === 'openKeFu') {
+      const loginResult = await this.$handleUserLogin(false)
+      if (loginResult) {
+        this.openKefu()
+      }
+    }
     // 如果没有手机号或者用户信息，需要获取用户微信信息以及登录
     if (!this.isFirstQueryLogin) {
       const loginRes = await this.$handleUserLogin(false)
@@ -671,6 +678,10 @@ export default {
           app.globalData.store.getters.grayMap.mfaGray
         this.init(options)
         this.getWeChatUserInfo()
+      } else if (options.action === 'openKeFu') {
+        uni.navigateTo({
+          url: '/pages/authorization/authorization?action=openKeFu'
+        })
       }
       // 获取banner图
       this.queryBanners()
@@ -1153,13 +1164,16 @@ export default {
       }
 
       // 初始化页面，尝试唤起年度账单
-      // console.log('options:', options)
+      console.log('options:', options)
       tryGoToNewBill()
       this.judgeActivityValidity()
       getApp().globalData.isScan = false
       // console.log('options.q:', options.q)
       // console.log('app.globalData.query.q:', app.globalData.query.q)
-      if (options.q || app.globalData.query.q) {
+      if (options.action === 'openKeFu') {
+        this.openKefu()
+        this.hasOpenKeFu = true
+      } else if (options.q || app.globalData.query.q) {
         const url = options.q || app.globalData.query.q
         // 解析普通二维码  const staffCode = getQueryVariable(url, 'staffCode')
         const queryStr = decodeURIComponent(url).split('?')[1]

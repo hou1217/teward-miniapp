@@ -295,9 +295,11 @@ export default {
     bindPhonePage() {
       const from = this.options.from
       const scene = this.options.scene
+      const action = this.options.action
       const fr = from === 'scan' || from === 'ztoopen' ? `?from=${from}` : ''
       const sc = scene ? `&scene=${scene}` : ''
-      const url = `/my/bindPhone/bindPhone${fr}${sc}`
+      const ac = action ? `?action=${action}` : ''
+      const url = `/my/bindPhone/bindPhone${fr}${sc}${ac}`
       uni.navigateTo({
         url
       })
