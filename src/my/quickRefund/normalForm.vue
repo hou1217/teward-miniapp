@@ -49,15 +49,11 @@
     <view class="checkitemtext">
       <view class="checktitler">证明材料<text>（价值证明；快件破损、短少图片；丢失证明）</text></view>
       <view class="imagewrap">
-        <view v-for="(image,index) in refundObj.imageArray" :key="index" class="imagevalue">
+        <view v-for="(image, index) in refundObj.imageArray" :key="index" class="imagevalue">
           <image class="closeImg" src="/static/pages/images/cancel.png" @tap="onDeleteImage(index)"></image>
-          <image
-            class="img"
-            :src="image.tempPath"
-            mode="aspectFit"
-          />
+          <image class="img" :src="image.tempPath" mode="aspectFit" />
         </view>
-         <view v-if="refundObj.imageArray&&refundObj.imageArray.length<4" class="imagevalue">
+        <view v-if="refundObj.imageArray && refundObj.imageArray.length < 4" class="imagevalue">
           <image
             class="img"
             src="/static/pages/images/add_photo.png"
@@ -71,17 +67,17 @@
 </template>
 
 <script>
-import { isMobileOrTelS,showTip } from '@/utils/util'
+import { isMobileOrTelS, showTip } from '@/utils/util'
 import { imageRecognitionMixin } from '@/utils/mixins/imageRecognitionMixin'
 
 export default {
+  mixins: [imageRecognitionMixin],
   props: {
     errMsgObj: {
       type: Object,
       default: () => {}
     }
   },
-  mixins: [imageRecognitionMixin],
   data() {
     return {
       refundObj: {
@@ -175,7 +171,7 @@ export default {
       return fundMoney && goodsInfo && phone
     },
     async upLoadImage(imgUrl) {
-      console.log('imgUrl',imgUrl)
+      console.log('imgUrl', imgUrl)
       const that = this
       const tokenRes = await that.getUploadToken()
       if (tokenRes && tokenRes.status) {
@@ -218,19 +214,18 @@ export default {
         success(res) {
           // 返回选定照片的本地文件路径列表，tempFilePath可以作为img标签的src属性显示图片
           console.log('接收的文件', res)
-          if(res.tempFilePaths&&res.tempFilePaths.length>0){
+          if (res.tempFilePaths && res.tempFilePaths.length > 0) {
             const tempFilePath = res.tempFilePaths[0]
             that.upLoadImage(tempFilePath)
           } else {
             showTip('选择图片失败，请稍后重试')
           }
-          
         }
       })
     },
     // 删除图片
-    onDeleteImage(index){
-      this.refundObj.imageArray.splice(index,1)
+    onDeleteImage(index) {
+      this.refundObj.imageArray.splice(index, 1)
     }
   }
 }
@@ -271,14 +266,14 @@ export default {
       }
     }
   }
-  .imagewrap{
+  .imagewrap {
     display: flex;
     justify-content: flex-start;
     align-items: center;
     width: 100%;
     padding: 10rpx 0 20rpx;
   }
-  .imagevalue{
+  .imagevalue {
     position: relative;
     width: 120rpx;
     height: 120rpx;

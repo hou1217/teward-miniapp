@@ -194,7 +194,7 @@ export default {
     async onSubmitQuickRefund() {
       const { claimMode } = this.billInfos
       const isClaim = this.alertForFastClaim()
-      if(!isClaim) return
+      if (!isClaim) return
       const quickRefund = this.refundObj
       try {
         const { status, message } = await createOnlineClaimsApi({
@@ -225,7 +225,7 @@ export default {
       if (validateRes) {
         try {
           const { status, message } = await createWorkOrderApi({
-            pictureList:norFormParam.imageArray,
+            pictureList: norFormParam.imageArray,
             itemName: norFormParam.goodsInfo,
             claimAmount: norFormParam.refundMoney,
             description: norFormParam.description,
@@ -367,7 +367,7 @@ export default {
       }
       // 不支持理赔
       if (claimMode === 2) {
-        this.$set(this.errMsgObj, 'errBillCode',messageDesc)
+        this.$set(this.errMsgObj, 'errBillCode', messageDesc)
         return false
       }
       return true
