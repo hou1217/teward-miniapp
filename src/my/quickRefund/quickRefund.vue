@@ -53,7 +53,7 @@
         ></quick-form>
         <normal-form v-else ref="normalForm" :refundObj="refundObj" :errMsgObj.sync="errMsgObj"></normal-form>
       </view>
-      <view class="noOptions">网点未做支付宝打款配置，可能无法赔付到该账户，请催促网点配置 <text>联系网点</text></view>
+      <view v-if="isAlertSite" class="noOptions">网点未做支付宝打款配置，可能无法赔付到该账户，请催促网点配置 <text @click="onCallPhone">联系网点</text></view>
     </view>
     <view class="submit">
       <zto-submit-btn
@@ -112,6 +112,7 @@ export default {
       maxRefund: 200,
       collectionAccount: {},
       isFastRefund: true, // 是否是极速
+      isAlertSite: false, // 是否需要联系网点
       btnList: [
         { text: '催处理', event: 'handleDealWidth' },
         { text: '查看详情', event: 'handleViewDetail' },
@@ -207,6 +208,11 @@ export default {
             title: '发起成功',
             icon: 'none'
           })
+          setTimeout(() => {
+            uni.navigateTo({
+              url: `/my/afterSalesList/index`
+            })
+          }, 300)
         } else {
           uni.showToast({
             title: message,
@@ -253,13 +259,15 @@ export default {
       }
     },
     alertForFastClaim() {
+      this.isAlertSite = false
+      this.isFastRefund = true
       const { claimMode, fastClaimMessage } = this.billInfos
       const { messageCode, messageDesc, workCode } = fastClaimMessage
       const that = this
       if (messageCode === 'has_reply_problem_can_see') {
-        uni.showModal({
+        wx.showModal({
           content: messageDesc,
-          confirmText: '发起普通理赔',
+          confirmText: '普通理赔',
           cancelText: '取消',
           confirmColor: '#0659EE',
           success(res) {
@@ -269,9 +277,9 @@ export default {
           }
         })
         return false
-      }
-      if (messageCode === 'set_collection_account' || messageCode === 'ing_not_crm_and_has_account') {
-        console.log('set_collection_account')
+      } 
+
+      if (['ing_has_crm_and_has_account','set_collection_account','ing_not_crm_and_has_account'].includes(messageCode)) {
         // 设置收款账户
         uni.showModal({
           content: messageDesc,
@@ -285,7 +293,8 @@ export default {
           }
         })
         return false
-      }
+      } 
+
       if (messageCode === 'online_shop_authorization' || messageCode === 'urgent_work_order') {
         // 线上店铺授权和催处理
         that.$refs.threeBtn.open()
@@ -309,13 +318,13 @@ export default {
           }
         })
         return false
-      }
+      } 
+
       if (messageCode === 'show_signed_record') {
-        console.log('show_signed_record')
         // 查看签收依据
         uni.showModal({
           content: messageDesc,
-          confirmText: '查看签收依据',
+          confirmText: '签收依据',
           cancelText: '我知道了',
           confirmColor: '#0659EE',
           success(res) {
@@ -325,7 +334,8 @@ export default {
           }
         })
         return false
-      }
+      } 
+
       if (messageCode === 'show_problem_info' || messageCode === 'show_advice_note') {
         // 查看问题件详情
         uni.showModal({
@@ -335,16 +345,23 @@ export default {
           confirmColor: '#0659EE'
         })
         return false
+      } 
+
+      if (['need_set_collection_account','crm_site_unauthorized'].includes(messageCode)) {
+        // 网点未做支付宝打款配置，可能无法赔付到该账户，请催促网点配置
+        this.isAlertSite = true
+        return false
       }
       // 支持普通理赔
-      if (claimMode === 0) {
+      if (Number(claimMode) === 0) {
         if (!workCode) {
           uni.showModal({
+            title: '提示',
             content: messageDesc,
-            confirmText: '发起普通理赔',
-            cancelTetx: '取消',
+            confirmText: '普通理赔',
+            cancelText: '取消',
             confirmColor: '#0659EE',
-            success(res) {
+            success:res =>{
               if (res.confirm) {
                 that.isFastRefund = false
               }
@@ -354,7 +371,7 @@ export default {
           uni.showModal({
             content: messageDesc,
             confirmText: '查看详情',
-            cancelTetx: '取消',
+            cancelText: '取消',
             confirmColor: '#0659EE',
             success(res) {
               if (res.confirm) {
@@ -366,7 +383,7 @@ export default {
         return false
       }
       // 不支持理赔
-      if (claimMode === 2) {
+      if (Number(claimMode) === 2) {
         this.$set(this.errMsgObj, 'errBillCode', messageDesc)
         return false
       }
@@ -401,6 +418,8 @@ export default {
       })
       if ((status, result)) {
         this.refundObj.goodsInfo = `实收金额${result?.paymentMoney}元、内物品名“${result?.name}”`
+      } else {
+        this.refundObj.goodsInfo = ''
       }
     },
     // 极速理赔上线金额
@@ -420,6 +439,10 @@ export default {
           this.collectionAccount = result
         }
       } catch (error) {}
+    },
+    // 拨打电话
+    onCallPhone(phoneNumber){
+      uni.makePhoneCall({phoneNumber})
     }
   }
 }
