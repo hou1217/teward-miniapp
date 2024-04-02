@@ -80,7 +80,7 @@ export default {
             })
             uni.hideLoading()
             this.flag = true
-            if (this.options.from === 'scan' || this.options.from === 'ztoopen') {
+            if (this.options.from === 'scan' || this.options.from === 'ztoopen' || this.options.action === 'openKeFu') {
               uni.navigateBack({
                 delta: -2
               })
