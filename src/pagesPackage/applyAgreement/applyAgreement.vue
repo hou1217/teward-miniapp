@@ -94,7 +94,6 @@
               type="text"
               maxlength="32"
               :value="credentialsNumber"
-              :disabled="options.from === 'realName' ? false : isRealName && !again"
               placeholder-class="place-holder"
               placeholder="请输入证件号码"
               @input="listenCredentialsNumber"
@@ -466,8 +465,7 @@ export default {
             address: res[1].result.address,
             region: `${res[1].result.prov}-${res[1].result.city}-${res[1].result.country}`,
             papersIndex: parseInt(res[1].result.certificateType) - 1,
-            credentialsNumber: res[1].result.certificateId,
-            oldCredentialsNumber: res[1].result.certificateId
+            credentialsNumber: ''
           })
         })
       } else {
@@ -514,8 +512,7 @@ export default {
               address: res[1].result.address,
               region: `${res[1].result.prov}-${res[1].result.city}-${res[1].result.country}`,
               papersIndex: parseInt(res[1].result.certificateType) - 1,
-              credentialsNumber: res[1].result.certificateId,
-              oldCredentialsNumber: res[1].result.certificateId
+              credentialsNumber: ''
             })
           } else if (options.from === 'realName') {
             this.setData({
@@ -840,15 +837,13 @@ export default {
         }
       } else {
         if (!(!this.again && this.isRealName)) {
-          if (this.oldCredentialsNumber !== this.credentialsNumber) {
-            // // 可以编辑的证件号
-            const zes = item.pattern
-            const reg = new RegExp(zes, 'gi')
-            const credFlag = reg.exec(this.credentialsNumber)
-            if (!credFlag) {
-              showTip('证件号校验失败', '', 2000)
-              return
-            }
+          // // 可以编辑的证件号
+          const zes = item.pattern
+          const reg = new RegExp(zes, 'gi')
+          const credFlag = reg.exec(this.credentialsNumber)
+          if (!credFlag) {
+            showTip('证件号校验失败', '', 2000)
+            return
           }
         }
       }
