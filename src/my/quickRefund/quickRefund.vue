@@ -147,8 +147,8 @@ export default {
         const { status, result, message } = await checkMerchantBillCodeWithBillInfoApi(params)
         if (status) {
           this.billInfos = result
-          if(result&&result.fastClaimMessage){
-            const {messageCode} = result.fastClaimMessage
+          if (result && result.fastClaimMessage) {
+            const { messageCode } = result.fastClaimMessage
             if (['need_set_collection_account', 'crm_site_unauthorized'].includes(messageCode)) {
               // 网点未做支付宝打款配置，可能无法赔付到该账户，请催促网点配置
               this.isAlertSite = true
