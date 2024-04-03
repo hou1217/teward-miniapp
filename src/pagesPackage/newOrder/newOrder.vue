@@ -633,6 +633,7 @@
 
 <script>
 // import iPopup from '@/components/popup/index'
+import { mapMutations } from 'vuex'
 import printPop from '@/components/print-pop/print-pop'
 import yayunAlert from '@/components/yayunAlert/yayunAlert'
 import iIcon from '@/components/icon/index'
@@ -671,7 +672,6 @@ import { BleUtil } from '@/service/blePrinter.js'
 import { safeStateMixin } from '@/utils/mixins/safeStateMixin'
 import PrivacyPop from '@/components/privacyPop/privacyPopup.vue'
 import { queryEleNoForPrintApi } from '@/api/print/print'
-import { mapMutations } from 'vuex'
 
 const app = getApp()
 const helpUrl =

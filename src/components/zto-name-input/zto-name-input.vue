@@ -1,7 +1,9 @@
 <template>
   <view class="form-item">
     <view class="item-wrap">
-      <view class="label">{{ title }}</view>
+      <view class="label" :style="[{ width: lableWidth }]"
+        >{{ title }}<text v-if="required" class="required">*</text></view
+      >
       <view class="ibox name-box">
         <input
           v-if="isFocusName"
@@ -35,7 +37,9 @@
         <slot name="arrow"></slot>
       </view>
     </view>
-    <view v-if="errName" name="errName" class="err-message">{{ errName }} </view>
+    <view v-if="errName" name="errName" class="err-message" :style="[{ 'padding-left': lableWidth }]"
+      >{{ errName }}
+    </view>
   </view>
 </template>
 
@@ -81,6 +85,14 @@ export default {
     inputType: {
       type: String,
       default: 'text'
+    },
+    required: {
+      type: Boolean,
+      default: false
+    },
+    lableWidth: {
+      type: String,
+      default: '176rpx'
     }
   },
   data() {
@@ -143,10 +155,15 @@ export default {
       padding: 34rpx 0;
       height: 42rpx;
       line-height: 42rpx;
-      width: 176rpx;
+      width: 186rpx;
       font-size: 28rpx;
       color: $--color-text-secondarys;
-      margin-right: 10rpx;
+      padding-right: 10rpx;
+      box-sizing: border-box;
+      .required {
+        color: #eb2a33;
+        margin-left: 4rpx;
+      }
     }
 
     .ibox {
