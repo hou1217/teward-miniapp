@@ -921,10 +921,7 @@ export default {
           customerName: this.customerName,
           customerMobile: app.globalData.store.getters.mobile,
           credentialsType: this.papers[this.papersIndex].value,
-          credentialsNumber:
-            (!this.again && this.isRealName) || this.credentialsNumber.indexOf('*') != -1
-              ? null
-              : this.credentialsNumber,
+          credentialsNumber: this.credentialsNumber,
           province: this.province,
           city: this.city,
           district: this.district,
