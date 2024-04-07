@@ -600,7 +600,7 @@ export default {
     },
     open(e) {
       this.$nextTick(async () => {
-        if (!this.isRepeat) {
+        if (!this.isRepeat && !(this.printData.length === 1 && this.printData[0].billInfo)) {
           await this.getSheet()
         }
         if (this.isBatchPrint || this.isRepeat) {
@@ -629,7 +629,7 @@ export default {
       })
     },
     triggerEvent: utils.debounce(function(item) {
-      if (!this.isRepeat || !this.printData[0].billInfo) {
+      if (!this.isRepeat && !(this.printData.length === 1 && this.printData[0].billInfo)) {
         if (!this.selectSheet) {
           uni.showToast({
             title: '请选择电子面单',
