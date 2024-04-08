@@ -7,8 +7,9 @@
       :title="'商品信息'"
       :placeholdStr="'填写运单号根据店铺授权自动带出'"
       :errName="errMsgObj.errGoodsInfo"
+      :isShowClose="false"
     ></zto-name-input>
-    <view class="account">
+    <view v-if="showAccount" class="account">
       <view class="accountname">收款账户</view>
       <view class="accounttext">
         <view v-if="collectionAccount && collectionAccount.nickName" class="accountUser">
@@ -38,6 +39,10 @@ export default {
     collectionAccount: {
       type: Object,
       default: () => {}
+    },
+    showAccount: {
+      type: Boolean,
+      default: false
     }
   },
   data() {
