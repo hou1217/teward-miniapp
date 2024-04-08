@@ -1199,6 +1199,15 @@
             "navigationBarTitleText": "门店信息",
             "enablePullDownRefresh": false
           }
+        },
+        {
+          "path": "quickRefund/quickRefund",
+          "style": {
+            "navigationBarBackgroundColor": "#ffffff",
+            "navigationBarTextStyle": "black",
+            "navigationBarTitleText": "极速理赔",
+            "enablePullDownRefresh": false
+          }
         }
       ]
     }

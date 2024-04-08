@@ -14,7 +14,8 @@
       <view class="panel">
         <view class="afterSalesInfo">
           <view class="sales-type"
-            >售后类型：{{ afterSalesDetail.orderTypeName ? afterSalesDetail.orderTypeName : '-' }}</view
+            >售后类型：{{ afterSalesDetail.orderTypeName ? afterSalesDetail.orderTypeName : '-'
+            }}<text v-if="afterSalesDetail.fastClaimFlag" class="quickLabel">极速理赔</text></view
           >
           <view class="info">
             <view class="item">
