@@ -353,14 +353,12 @@ export default {
             })
             this.sheetAllIncrement = [...sheetAllIncrement]
             this.setDefault()
-          } else {
-            if (!this.isOnline) {
-              uni.showToast({
-                title: res.message,
-                icon: 'none',
-                mask: true
-              })
-            }
+          } else if (!this.isOnline) {
+            uni.showToast({
+              title: res.message,
+              icon: 'none',
+              mask: true
+            })
           }
         })
         .finally(() => {
@@ -440,7 +438,7 @@ export default {
                   success(res) {
                     if (res.confirm) {
                       uni.navigateTo({
-                        url: `/pages/index/page/h5view/h5view?url=${encodeURIComponent(helpUrl)}`
+                        url: `/pages/index/page/h5view/h5view?url=${encodeURIComponent(utils.helpUrl)}`
                       })
                     }
                   }
@@ -675,7 +673,7 @@ export default {
       // 参数拼接（包含快递员信息、订单信息）
       const orderIds = []
       let express = []
-      let agentOrder = []
+      const agentOrder = []
       const appreciationList = []
       // const selectedService = this.courierList[this.selectCourier].segmentInfo.serviceInfos.filter(i => { return i.isSelected }).map(j => j.serviceType)
       // eslint-disable-next-line no-unused-expressions
