@@ -438,7 +438,7 @@ export default {
                   success(res) {
                     if (res.confirm) {
                       uni.navigateTo({
-                        url: `/pages/index/page/h5view/h5view?url=${encodeURIComponent(helpUrl)}`
+                        url: `/pages/index/page/h5view/h5view?url=${encodeURIComponent(utils.helpUrl)}`
                       })
                     }
                   }
