@@ -522,6 +522,9 @@ export default {
       width: 100% !important;
     }
   }
+  .err-message {
+    width: 100%;
+  }
 }
 </style>
 <style lang="scss" scoped>
