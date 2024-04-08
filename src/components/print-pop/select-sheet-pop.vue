@@ -134,7 +134,7 @@
 // import { checkPrintOrderMini, getUserElectrialInfoMini } from '@/utils/service'
 import { getShareElectronicAccountAmountApi } from '@/api/sheetListManage'
 import { queryEleNoForPrintApi } from '@/api/print/print'
-import { showTip } from '@/utils/util'
+import { showTip, helpUrl } from '@/utils/util'
 
 export default {
   props: {
