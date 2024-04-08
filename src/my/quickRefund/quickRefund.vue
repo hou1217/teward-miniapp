@@ -50,6 +50,7 @@
           ref="quickForm"
           :refundObj="refundObj"
           :errMsgObj="errMsgObj"
+          :showAccount="showAccount"
           :collectionAccount="collectionAccount"
         ></quick-form>
         <normal-form v-else ref="normalForm" :refundObj="refundObj" :errMsgObj.sync="errMsgObj"></normal-form>
@@ -116,6 +117,7 @@ export default {
       collectionAccount: {},
       isFastRefund: true, // 是否是极速
       isAlertSite: false, // 是否需要联系网点
+      showAccount: false,
       btnList: [
         { text: '催处理', event: 'handleDealWidth' },
         { text: '查看详情', event: 'handleViewDetail' },
@@ -148,7 +150,7 @@ export default {
       }
       uni.showLoading()
       try {
-        const { status, result, message } = await checkMerchantBillCodeWithBillInfoApi(params)
+        const { status, result, message, statusCode, elecId } = await checkMerchantBillCodeWithBillInfoApi(params)
         if (status) {
           this.billInfos = result
           if (result && result.fastClaimMessage) {
@@ -161,15 +163,14 @@ export default {
               // 网点未做支付宝打款配置，可能无法赔付到该账户，请催促网点配置
               this.isAlertSite = true
             }
+            this.showAccount = true
           }
+        } else if (statusCode === 502) {
+          this.showError({ statusCode, elecId })
         } else {
           this.$set(this.errMsgObj, 'errBillCode', message)
         }
-      } catch (error) {
-        console.log('error', error)
-        this.$set(this.errMsgObj, 'errBillCode', error.message)
-        this.showError(error)
-      }
+      } catch (error) {}
       uni.hideLoading()
       this.$set(this.focusObj, 'isFocusBillCode', false)
     },
@@ -182,7 +183,7 @@ export default {
           success: res => {
             if (res.confirm) {
               uni.navigateTo({
-                url: `/pagesPackage/center/page/eFace/eFace?companyId=${error.result?.elecId}`
+                url: `/pagesPackage/center/page/eFace/eFace?companyId=${error?.elecId}`
               })
             } else {
               console.log('用户取消了绑单')
