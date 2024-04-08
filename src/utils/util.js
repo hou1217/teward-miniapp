@@ -681,6 +681,8 @@ const isHasInfo = val => {
   }
   return res
 }
+const helpUrl =
+  'https://mp.weixin.qq.com/s?__biz=MzI4NTkzODEzMQ==&mid=2247485002&idx=1&sn=2bd10ed6bdda6f28a490b09bfa374281&chksm=ebe5def6dc9257e0f626008c2df7050e6f1c98b0659b63daeb7d3e679d76d8cfecc83a8ed7d5&token=1185554619&lang=zh_CN#rd'
 
 module.exports = {
   formatNumber,
@@ -730,5 +732,6 @@ module.exports = {
   keepTwoDecimalFull,
   isMobileOrTelS,
   checkProvinceGangAoTai,
-  isHasInfo
+  isHasInfo,
+  helpUrl
 }

@@ -633,6 +633,7 @@
 
 <script>
 // import iPopup from '@/components/popup/index'
+import { mapMutations } from 'vuex'
 import printPop from '@/components/print-pop/print-pop'
 import yayunAlert from '@/components/yayunAlert/yayunAlert'
 import iIcon from '@/components/icon/index'
@@ -671,7 +672,6 @@ import { BleUtil } from '@/service/blePrinter.js'
 import { safeStateMixin } from '@/utils/mixins/safeStateMixin'
 import PrivacyPop from '@/components/privacyPop/privacyPopup.vue'
 import { queryEleNoForPrintApi } from '@/api/print/print'
-import { mapMutations } from 'vuex'
 
 const app = getApp()
 const helpUrl =
@@ -2638,6 +2638,18 @@ export default {
               active: true
             }
           ]
+          this.setData({
+            submitResult: [],
+            canSubmit: false,
+            receive: [
+              {
+                goodsType: '生活用品',
+                packageCount: 1,
+                weight: 1,
+                remark: ''
+              }
+            ]
+          })
           this.printPopVisible = true
         } else if (type === 'courier') {
           this.printData = [...res.result]
@@ -2652,6 +2664,18 @@ export default {
               active: true
             }
           ]
+          this.setData({
+            submitResult: [],
+            canSubmit: false,
+            receive: [
+              {
+                goodsType: '生活用品',
+                packageCount: 1,
+                weight: 1,
+                remark: ''
+              }
+            ]
+          })
           this.printPopVisible = true
         } else {
           this.setData(
