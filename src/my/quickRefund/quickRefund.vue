@@ -91,7 +91,8 @@ import {
   fetchGoodsNameAndMoneyApi,
   getFastClaimQuotaApi,
   checkCollectionAccountApi,
-  urgentWorkOrderApi
+  urgentWorkOrderApi,
+  siteSiteInfoApi
 } from '@/api/quickRefund/quickRefund'
 
 export default {
@@ -116,14 +117,36 @@ export default {
       maxRefund: 200,
       collectionAccount: {},
       isFastRefund: true, // 是否是极速
-      isAlertSite: false, // 是否需要联系网点
-      showAccount: false,
       btnList: [
         { text: '催处理', event: 'handleDealWidth' },
         { text: '查看详情', event: 'handleViewDetail' },
         { text: '取消', event: 'handleCancel' }
-      ]
+      ],
+      siteInfos:{}
     }
+  },
+  computed:{
+    isAlertSite(){
+      if(this.billInfos?.fastClaimMessage){
+         const { messageCode } =  this.billInfos?.fastClaimMessage
+        if (messageCode&&['need_set_collection_account', 'crm_site_unauthorized'].includes(messageCode)) {
+            // 网点未做支付宝打款配置，可能无法赔付到该账户，请催促网点配置
+            this.querySiteSiteInfo()
+            return true
+        }
+      }
+      return false
+    },
+    showAccount(){
+      if(this.billInfos?.fastClaimMessage){
+        const { messageCode } = this.billInfos?.fastClaimMessage
+        if (messageCode&&['need_set_collection_account', 'crm_site_unauthorized','sign_set_collection_account','sign_set_collection_account'].includes(messageCode)) {
+            return true
+        }
+      }
+      return false
+    }
+    
   },
   onLoad() {
     this.queryFastClaimQuota()
@@ -153,18 +176,6 @@ export default {
         const { status, result, message, statusCode, elecId } = await checkMerchantBillCodeWithBillInfoApi(params)
         if (status) {
           this.billInfos = result
-          if (result && result.fastClaimMessage) {
-            const { messageCode } = result.fastClaimMessage
-            if (
-              ['need_set_collection_account', 'crm_site_unauthorized', 'sign_set_collection_account'].includes(
-                messageCode
-              )
-            ) {
-              // 网点未做支付宝打款配置，可能无法赔付到该账户，请催促网点配置
-              this.isAlertSite = true
-            }
-            this.showAccount = true
-          }
         } else if (statusCode === 502) {
           this.showError({ statusCode, elecId })
         } else {
@@ -254,10 +265,14 @@ export default {
       const validBillCode = this.validBillCode()
       const validateRes = norForm.validate()
       console.log('校验', validateRes)
+      let mediaResourceList = []
+      if(norFormParam.imageArray&&norFormParam.imageArray.length>0){
+        mediaResourceList = norFormParam.imageArray.map(ele => ele.name)
+      }
       if (validBillCode && validateRes) {
         try {
           const { status, message } = await createWorkOrderApi({
-            pictureList: norFormParam.imageArray,
+            mediaResourceList,
             itemName: norFormParam.goodsInfo,
             claimAmount: norFormParam.refundMoney,
             description: norFormParam.description,
@@ -464,8 +479,28 @@ export default {
       } catch (error) {}
     },
     // 拨打电话
-    onCallPhone(phoneNumber) {
-      uni.makePhoneCall({ phoneNumber })
+    onCallPhone() {
+      if(this.siteInfos?.contactNumber){
+        uni.makePhoneCall({ phoneNumber: this.siteInfos.contactNumber })
+      } else {
+        uni.showToast({
+          title: '暂无网点联系电话',
+          icon: 'none'
+        })
+      }
+    },
+    async querySiteSiteInfo(){
+      try {
+        const {assignSiteCode} = this.billInfos
+        const {status, result} = await siteSiteInfoApi({siteCode: assignSiteCode})
+        if(status){
+          this.siteInfos = result
+        } else {
+          this.siteInfos = {}
+        }
+      } catch (error) {
+        this.siteInfos = {}
+      }
     }
   }
 }
