@@ -41,4 +41,3 @@ export const urgentWorkOrderApi = params => {
 export const siteSiteInfoApi = params => {
   return invokeAuthenticateMore(`${baseUrl}/site/siteInfo`, { data: params }, '1')
 }
-

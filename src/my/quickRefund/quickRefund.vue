@@ -122,31 +122,38 @@ export default {
         { text: '查看详情', event: 'handleViewDetail' },
         { text: '取消', event: 'handleCancel' }
       ],
-      siteInfos:{}
+      siteInfos: {}
     }
   },
-  computed:{
-    isAlertSite(){
-      if(this.billInfos?.fastClaimMessage){
-         const { messageCode } =  this.billInfos?.fastClaimMessage
-        if (messageCode&&['need_set_collection_account', 'crm_site_unauthorized'].includes(messageCode)) {
-            // 网点未做支付宝打款配置，可能无法赔付到该账户，请催促网点配置
-            this.querySiteSiteInfo()
-            return true
+  computed: {
+    isAlertSite() {
+      if (this.billInfos?.fastClaimMessage) {
+        const { messageCode } = this.billInfos?.fastClaimMessage
+        if (messageCode && ['need_set_collection_account', 'crm_site_unauthorized'].includes(messageCode)) {
+          // 网点未做支付宝打款配置，可能无法赔付到该账户，请催促网点配置
+          this.querySiteSiteInfo()
+          return true
         }
       }
       return false
     },
-    showAccount(){
-      if(this.billInfos?.fastClaimMessage){
+    showAccount() {
+      if (this.billInfos?.fastClaimMessage) {
         const { messageCode } = this.billInfos?.fastClaimMessage
-        if (messageCode&&['need_set_collection_account', 'crm_site_unauthorized','sign_set_collection_account','sign_set_collection_account'].includes(messageCode)) {
-            return true
+        if (
+          messageCode &&
+          [
+            'need_set_collection_account',
+            'crm_site_unauthorized',
+            'sign_set_collection_account',
+            'sign_set_collection_account'
+          ].includes(messageCode)
+        ) {
+          return true
         }
       }
       return false
     }
-    
   },
   onLoad() {
     this.queryFastClaimQuota()
@@ -266,7 +273,7 @@ export default {
       const validateRes = norForm.validate()
       console.log('校验', validateRes)
       let mediaResourceList = []
-      if(norFormParam.imageArray&&norFormParam.imageArray.length>0){
+      if (norFormParam.imageArray && norFormParam.imageArray.length > 0) {
         mediaResourceList = norFormParam.imageArray.map(ele => ele.name)
       }
       if (validBillCode && validateRes) {
@@ -480,7 +487,7 @@ export default {
     },
     // 拨打电话
     onCallPhone() {
-      if(this.siteInfos?.contactNumber){
+      if (this.siteInfos?.contactNumber) {
         uni.makePhoneCall({ phoneNumber: this.siteInfos.contactNumber })
       } else {
         uni.showToast({
@@ -489,11 +496,11 @@ export default {
         })
       }
     },
-    async querySiteSiteInfo(){
+    async querySiteSiteInfo() {
       try {
-        const {assignSiteCode} = this.billInfos
-        const {status, result} = await siteSiteInfoApi({siteCode: assignSiteCode})
-        if(status){
+        const { assignSiteCode } = this.billInfos
+        const { status, result } = await siteSiteInfoApi({ siteCode: assignSiteCode })
+        if (status) {
           this.siteInfos = result
         } else {
           this.siteInfos = {}
