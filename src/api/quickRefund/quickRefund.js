@@ -37,3 +37,7 @@ export const checkCollectionAccountApi = params => {
 export const urgentWorkOrderApi = params => {
   return invokeAuthenticateMore(`${baseUrl}/urgentWorkOrder`, { data: params }, '1')
 }
+// 催处理
+export const siteSiteInfoApi = params => {
+  return invokeAuthenticateMore(`${baseUrl}/site/siteInfo`, { data: params }, '1')
+}
