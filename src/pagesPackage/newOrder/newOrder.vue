@@ -2638,6 +2638,18 @@ export default {
               active: true
             }
           ]
+          this.setData({
+            submitResult: [],
+            canSubmit: false,
+            receive: [
+              {
+                goodsType: '生活用品',
+                packageCount: 1,
+                weight: 1,
+                remark: ''
+              }
+            ]
+          })
           this.printPopVisible = true
         } else if (type === 'courier') {
           this.printData = [...res.result]
@@ -2652,6 +2664,18 @@ export default {
               active: true
             }
           ]
+          this.setData({
+            submitResult: [],
+            canSubmit: false,
+            receive: [
+              {
+                goodsType: '生活用品',
+                packageCount: 1,
+                weight: 1,
+                remark: ''
+              }
+            ]
+          })
           this.printPopVisible = true
         } else {
           this.setData(
