@@ -6,7 +6,7 @@
       lableWidth="210rpx"
       :isFocusName="focusObj.isFocusRefundMoney"
       title="期望理赔金额"
-      :placeholdStr="'请填写期望理赔金额'"
+      :placeholdStr="'请输入理赔金额'"
       :errName="errMsgObj.errRefundMoney"
       @tapInputName="tapInputFoucs('isFocusRefundMoney')"
       @clearName="clearInput('refundMoney')"
@@ -17,13 +17,13 @@
       :required="true"
       :isFocusName="focusObj.isFocusGoodsInfo"
       title="快件内物品"
-      :placeholdStr="'请输入件内物品'"
+      :placeholdStr="'请输入快件内物品'"
       :errName="errMsgObj.errGoodsInfo"
       @tapInputName="tapInputFoucs('isFocusGoodsInfo')"
       @clearName="clearInput('goodsInfo')"
       @blur="onBlurGoods"
     ></zto-name-input>
-    <zto-name-input
+    <!-- <zto-name-input
       v-model.trim="refundObj.phone"
       :required="true"
       :isFocusName="focusObj.isFocusPhone"
@@ -33,16 +33,16 @@
       @tapInputName="tapInputFoucs('isFocusPhone')"
       @clearName="clearInput('phone')"
       @blur="onBlurPhone"
-    ></zto-name-input>
+    ></zto-name-input> -->
     <view class="checkitemtext">
       <view class="checktitler">详细描述<text>（非必填）</text></view>
       <view class="checkinput">
         <textarea
           v-model="refundObj.description"
           type="text"
-          placeholder="请输入详细描述"
+          placeholder="请输入文本 0/100"
           placeholder-class="placeHolderclass"
-          maxlength="500"
+          maxlength="100"
         />
       </view>
     </view>
@@ -141,6 +141,27 @@ export default {
         this.$emit('update:errMsgObj', errMsgObj)
         return false
       }
+      // 数字校验
+      const isNum = /^\d+(\.\d+)?$/
+      if (!isNum.test(refundMoney)) {
+        const errMsgObj = { ...this.errMsgObj, errRefundMoney: '请输入数字' }
+        this.$emit('update:errMsgObj', errMsgObj)
+        return false
+      }
+      if (Number(refundMoney) > 500000 || Number(refundMoney) <= 0) {
+        const errMsgObj = { ...this.errMsgObj, errRefundMoney: '期望理赔金额必须0~500000元范围内' }
+        this.$emit('update:errMsgObj', errMsgObj)
+        return false
+      }
+      // 小数数值支持小数点后2位
+      const reg = /^\d+\.\d{0,2}$/
+      if (refundMoney.indexOf('.') !== -1) {
+        if (!reg.test(refundMoney)) {
+          const errMsgObj = { ...this.errMsgObj, errRefundMoney: '支持小数点后2位' }
+          this.$emit('update:errMsgObj', errMsgObj)
+          return false
+        }
+      }
       const errMsgObj = { ...this.errMsgObj, errRefundMoney: null }
       this.$emit('update:errMsgObj', errMsgObj)
       return true
@@ -167,8 +188,8 @@ export default {
     validate() {
       const fundMoney = this.validaterefundMoney()
       const goodsInfo = this.validateGoodsInfo()
-      const phone = this.validatePhone()
-      return fundMoney && goodsInfo && phone
+      // const phone = this.validatePhone()
+      return fundMoney && goodsInfo
     },
     async upLoadImage(imgUrl) {
       console.log('imgUrl', imgUrl)

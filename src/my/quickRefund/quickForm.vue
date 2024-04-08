@@ -7,6 +7,7 @@
       :title="'商品信息'"
       :placeholdStr="'填写运单号根据店铺授权自动带出'"
       :errName="errMsgObj.errGoodsInfo"
+      :isShowClose="false"
     ></zto-name-input>
     <view class="account">
       <view class="accountname">收款账户</view>

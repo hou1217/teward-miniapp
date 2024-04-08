@@ -38,8 +38,9 @@
           :isFocusName="focusObj.isFocusBillCode"
           :title="'运单号'"
           :maxlength="100"
-          :placeholdStr="'请输运单号'"
+          :placeholdStr="'请输入运单号'"
           :errName="errMsgObj.errBillCode"
+          :isShowClose="false"
           @tapInputName="tapInputFoucs('isFocusBillCode')"
           @clearName="clearInput('billCode')"
           @blur="onBlurBillCode"
@@ -132,8 +133,11 @@ export default {
   methods: {
     onBlurBillCode() {
       this.$set(this.errMsgObj, 'errBillCode', '')
-      this.checkBillCode()
-      this.queryGoodsInfo()
+      const validBillCode = this.validBillCode()
+      if (validBillCode) {
+        this.checkBillCode()
+        this.queryGoodsInfo()
+      }
     },
     // 校验运单号
     async checkBillCode() {
@@ -149,7 +153,11 @@ export default {
           this.billInfos = result
           if (result && result.fastClaimMessage) {
             const { messageCode } = result.fastClaimMessage
-            if (['need_set_collection_account', 'crm_site_unauthorized'].includes(messageCode)) {
+            if (
+              ['need_set_collection_account', 'crm_site_unauthorized', 'sign_set_collection_account'].includes(
+                messageCode
+              )
+            ) {
               // 网点未做支付宝打款配置，可能无法赔付到该账户，请催促网点配置
               this.isAlertSite = true
             }
@@ -200,11 +208,18 @@ export default {
     handleDealWidth() {
       this.handleCallDealWith()
     },
+    validBillCode() {
+      if (!this.refundObj.billCode) {
+        this.$set(this.errMsgObj, 'errBillCode', '请输入运单号')
+        return false
+      }
+      return true
+    },
     // 极速理赔创建工单
     async onSubmitQuickRefund() {
-      const { claimMode } = this.billInfos
+      const validBillCode = this.validBillCode
       const isClaim = this.alertForFastClaim()
-      if (!isClaim) return
+      if (!isClaim || !validBillCode) return
       const quickRefund = this.refundObj
       try {
         const { status, message } = await createOnlineClaimsApi({
@@ -235,9 +250,10 @@ export default {
       const norForm = this.$refs.normalForm
       const norFormParam = norForm.refundObj
       console.log('norFormParam', norFormParam)
+      const validBillCode = this.validBillCode()
       const validateRes = norForm.validate()
       console.log('校验', validateRes)
-      if (validateRes) {
+      if (validBillCode && validateRes) {
         try {
           const { status, message } = await createWorkOrderApi({
             pictureList: norFormParam.imageArray,
