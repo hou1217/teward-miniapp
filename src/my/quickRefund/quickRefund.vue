@@ -522,7 +522,7 @@ export default {
       width: 100% !important;
     }
   }
-  .err-message{
+  .err-message {
     width: 100%;
   }
 }
