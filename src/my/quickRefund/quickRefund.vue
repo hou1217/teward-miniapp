@@ -341,6 +341,9 @@ export default {
           success(res) {
             if (res.confirm) {
               that.goDetail()
+            } else {
+              that.$set(this.refundObj, 'billCode', '')
+              that.$set(this.errMsgObj, 'errBillCode', null)
             }
           }
         })
@@ -366,6 +369,9 @@ export default {
           success(res) {
             if (res.confirm) {
               that.goDetail()
+            } else {
+              that.$set(this.refundObj, 'billCode', '')
+              that.$set(this.errMsgObj, 'errBillCode', null)
             }
           }
         })
@@ -382,6 +388,9 @@ export default {
           success(res) {
             if (res.confirm) {
               that.goDetail()
+            } else {
+              that.$set(this.refundObj, 'billCode', '')
+              that.$set(this.errMsgObj, 'errBillCode', null)
             }
           }
         })
@@ -394,7 +403,13 @@ export default {
           content: messageDesc,
           confirmText: '我知道了',
           showCancel: false,
-          confirmColor: '#0659EE'
+          confirmColor: '#0659EE',
+          success(res) {
+            if (res.confirm) {
+              that.$set(this.refundObj, 'billCode', '')
+              that.$set(this.errMsgObj, 'errBillCode', null)
+            }
+          }
         })
         return false
       }
@@ -423,6 +438,9 @@ export default {
             success(res) {
               if (res.confirm) {
                 that.goDetail()
+              } else {
+                that.$set(this.refundObj, 'billCode', '')
+                that.$set(this.errMsgObj, 'errBillCode', null)
               }
             }
           })
