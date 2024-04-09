@@ -178,6 +178,7 @@ export default {
         orderType: 'claim_loss',
         applyType: '1'
       }
+      this.billInfos = {}
       uni.showLoading()
       try {
         const { status, result, message, statusCode, elecId } = await checkMerchantBillCodeWithBillInfoApi(params)
@@ -236,9 +237,10 @@ export default {
     },
     // 极速理赔创建工单
     async onSubmitQuickRefund() {
-      const validBillCode = this.validBillCode
+      const validBillCode = this.validBillCode()
+      if(!validBillCode) return
       const isClaim = this.alertForFastClaim()
-      if (!isClaim || !validBillCode) return
+      if (!isClaim) return
       const quickRefund = this.refundObj
       try {
         const { status, message } = await createOnlineClaimsApi({
@@ -307,8 +309,8 @@ export default {
       }
     },
     alertForFastClaim() {
-      this.isAlertSite = false
       this.isFastRefund = true
+      if(Object.keys(this.billInfos).length<=0) return false
       const { claimMode, fastClaimMessage } = this.billInfos
       const { messageCode, messageDesc, workCode } = fastClaimMessage
       const that = this
