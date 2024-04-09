@@ -720,12 +720,12 @@ export default {
         url: `${this.$urls.YEARACTIVITY}?source=2`
       })
     },
-    changeTipsStatus(newItem){
-      this.listData.forEach(ele =>{
-        this.$set(ele,'showTips',false)
+    changeTipsStatus(newItem) {
+      this.listData.forEach(ele => {
+        this.$set(ele, 'showTips', false)
       })
-      const {itemIndex,...item} = newItem
-      this.$set(this.listData,itemIndex,item)
+      const { itemIndex, ...item } = newItem
+      this.$set(this.listData, itemIndex, item)
     }
   }
 }

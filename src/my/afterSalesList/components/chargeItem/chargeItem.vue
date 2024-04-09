@@ -19,7 +19,7 @@
                 mode="aspectFit"
                 @tap.stop="changeTips(item)"
               ></image>
-              <view class="contentty" slot="content">还没绑单，<text @tap.stop="onBind">去绑单</text></view>
+              <view slot="content" class="contentty">还没绑单，<text @tap.stop="onBind">去绑单</text></view>
             </zto-tooltip>
           </view>
         </view>
@@ -76,7 +76,7 @@ export default {
       type: Number,
       default: 0
     },
-    itemIndex:{
+    itemIndex: {
       type: Number,
       default: 0
     }
@@ -88,14 +88,14 @@ export default {
   },
   computed: {},
   methods: {
-    changeTips(item){
-      let newItem = {...item,showTips: !item.showTips,itemIndex:this.itemIndex}
-      this.$emit('changeTipsStatus',newItem)
+    changeTips(item) {
+      const newItem = { ...item, showTips: !item.showTips, itemIndex: this.itemIndex }
+      this.$emit('changeTipsStatus', newItem)
     },
-    onBind(){
+    onBind() {
       this.changeTips()
       uni.navigateTo({
-        url:`/pagesPackage/center/page/eFace/eFace?companyId=${this.item.eleNo}`
+        url: `/pagesPackage/center/page/eFace/eFace?companyId=${this.item.eleNo}`
       })
     },
     // 复制单号
