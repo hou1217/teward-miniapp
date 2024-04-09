@@ -238,7 +238,7 @@ export default {
     // 极速理赔创建工单
     async onSubmitQuickRefund() {
       const validBillCode = this.validBillCode()
-      if(!validBillCode) return
+      if (!validBillCode) return
       const isClaim = this.alertForFastClaim()
       if (!isClaim) return
       const quickRefund = this.refundObj
@@ -310,7 +310,7 @@ export default {
     },
     alertForFastClaim() {
       this.isFastRefund = true
-      if(Object.keys(this.billInfos).length<=0) return false
+      if (Object.keys(this.billInfos).length <= 0) return false
       const { claimMode, fastClaimMessage } = this.billInfos
       const { messageCode, messageDesc, workCode } = fastClaimMessage
       const that = this
