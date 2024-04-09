@@ -12,10 +12,10 @@
     <view v-if="showAccount" class="account">
       <view class="accountname">收款账户</view>
       <view class="accounttext">
-        <view v-if="collectionAccount && collectionAccount.nickName" class="accountUser">
+        <view v-if="collectionAccount && collectionAccount.realName" class="accountUser">
           <view class="accountinner">
             <image :src="collectionAccount.avatar" class="help-image" />
-            <text>{{ collectionAccount.nickName }}（支付宝）</text>
+            <text>{{ collectionAccount.realName }}（支付宝）</text>
           </view>
           <view class="accontalert">若需要修改，请到快递管家电脑端调整</view>
         </view>
