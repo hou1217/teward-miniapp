@@ -156,7 +156,6 @@ export default {
       claim,
       submitFlag: true,
       commonData: {
-        linkManPhone: app.globalData.store.getters.mobile,
         billCode: undefined
       },
       isFirstLoad: true,
@@ -216,7 +215,6 @@ export default {
     console.log('options===>', options)
     await this.needLoginWechat()
     await this.getMerchantEnumMap()
-    this.commonData.linkManPhone = app.globalData.store.getters.mobile
 
     if (options?.afterSale) {
       const curSale = this.merchant_order_type.find(ele => ele.enumKey === options.afterSale)
@@ -227,17 +225,10 @@ export default {
     onSubmit() {
       const orderTypeParent = this.curOrderType
       const orderType = this.$refs.reback.curReturnType
-      const { billCode, linkManPhone } = this.$refs.reback.subForm
+      const { billCode } = this.$refs.reback.subForm
       if (!billCode) {
         uni.showToast({
           title: '请输入运单号',
-          icon: 'none'
-        })
-        return
-      }
-      if (!linkManPhone) {
-        uni.showToast({
-          title: '请输入发起人手机号码',
           icon: 'none'
         })
         return
@@ -269,23 +260,21 @@ export default {
     submitReback() {
       const orderTypeParent = this.curOrderType
       const orderType = this.$refs.reback.curReturnType
-      const { billCode, linkManPhone, description } = this.$refs.reback.subForm
+      const { billCode, description } = this.$refs.reback.subForm
       this.haddleSubmit({
         orderTypeParent,
         orderType,
         billCode,
-        linkManPhone,
         description: description || ''
       })
     },
     submitPress() {
       const orderTypeParent = this.curOrderType
-      const { billCode, linkManPhone, description } = this.$refs.reback.subForm
+      const { billCode, description } = this.$refs.reback.subForm
       this.haddleSubmit({
         orderTypeParent,
         orderType: orderTypeParent,
         billCode,
-        linkManPhone,
         description: description || ''
       })
     },
@@ -329,7 +318,7 @@ export default {
       const that = this
       const orderTypeParent = this.curOrderType
       const orderType = this.$refs.reback.curReturnType
-      const { billCode, linkManPhone, description, claimAmount } = this.$refs.reback.subForm
+      const { billCode, description, claimAmount } = this.$refs.reback.subForm
       if (orderTypeParent === 'claim' && orderType === 'claim_loss' && this.grayForFastClaimValid) {
         const params = {
           billCode,
@@ -384,7 +373,6 @@ export default {
           orderTypeParent,
           orderType,
           billCode,
-          linkManPhone,
           description: description || '',
           claimAmount
         })
@@ -401,7 +389,6 @@ export default {
                 orderTypeParent,
                 orderType,
                 billCode,
-                linkManPhone,
                 description: description || '',
                 claimAmount
               })
@@ -415,7 +402,6 @@ export default {
       const orderType = this.$refs.reback.curReturnType
       const {
         billCode,
-        linkManPhone,
         description,
         newReceiverProvince,
         newReceiverCity,
@@ -459,7 +445,6 @@ export default {
           orderTypeParent,
           orderType,
           billCode,
-          linkManPhone,
           description: description || '',
           newReceiverName,
           newReceiverPhone
@@ -515,7 +500,6 @@ export default {
           })
           this.$refs.reback.init()
           this.commonData = {
-            linkManPhone: app.globalData.store.getters.mobile,
             billCode: ''
           }
           setTimeout(() => {
@@ -748,12 +732,11 @@ export default {
       const that = this
       const orderTypeParent = this.curOrderType
       const orderType = this.$refs.reback.curReturnType
-      const { billCode, linkManPhone, description, claimAmount } = this.$refs.reback.subForm
+      const { billCode, description, claimAmount } = this.$refs.reback.subForm
       that.haddleSubmit({
         orderTypeParent,
         orderType,
         billCode,
-        linkManPhone,
         description: description || '',
         claimAmount
       })

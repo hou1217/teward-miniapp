@@ -46,19 +46,19 @@
               />
             </view>
           </view>
-          <view class="checkitem">
-            <view class="checklabel">发起人电话</view>
-            <view class="checkinput">
-              <input
-                v-model="subForm.linkManPhone"
-                type="text"
-                maxlength="20"
-                placeholder="请输入发起人电话"
-                placeholder-class="placeHolderclass"
-                @input="linkManPhoneChange"
-              />
-            </view>
-          </view>
+          <!--          <view class="checkitem">-->
+          <!--            <view class="checklabel">发起人电话</view>-->
+          <!--            <view class="checkinput">-->
+          <!--              <input-->
+          <!--                v-model="subForm.linkManPhone"-->
+          <!--                type="text"-->
+          <!--                maxlength="20"-->
+          <!--                placeholder="请输入发起人电话"-->
+          <!--                placeholder-class="placeHolderclass"-->
+          <!--                @input="linkManPhoneChange"-->
+          <!--              />-->
+          <!--            </view>-->
+          <!--          </view>-->
           <view class="checkitemtext">
             <view class="checktitler">问题描述<text>（非必填）</text></view>
             <view class="checkinput">
@@ -105,7 +105,7 @@ export default {
         billCode: undefined,
         siteName: undefined,
         sendMan: undefined,
-        linkManPhone: undefined,
+        // linkManPhone: undefined,
         description: undefined
       },
       curReturnType: undefined
@@ -142,8 +142,8 @@ export default {
       if (!this.subForm?.billCode) {
         return
       }
-      const { billCode, linkManPhone } = this.subForm
-      this.$emit('billCodeChange', { billCode, linkManPhone })
+      const { billCode } = this.subForm
+      this.$emit('billCodeChange', { billCode })
       this.billCodeChange(billCode)
       try {
         const billCodes = this.subForm.billCode
@@ -171,13 +171,13 @@ export default {
         billCode: undefined,
         siteName: undefined,
         sendMan: undefined,
-        linkManPhone: this.commonData.linkManPhone,
+        // linkManPhone: this.commonData.linkManPhone,
         description: undefined
       }
     },
-    linkManPhoneChange(e) {
-      this.$emit('upDateCommonData', { linkManPhone: e.detail.value })
-    },
+    // linkManPhoneChange(e) {
+    //   this.$emit('upDateCommonData', { linkManPhone: e.detail.value })
+    // },
     descriptionChange(e) {
       this.$emit('upDateCommonData', { description: e.detail.value })
     },
