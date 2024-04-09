@@ -464,10 +464,10 @@ export default {
         billCode: this.refundObj.billCode
       })
       if ((status, result)) {
-        if (result?.paymentMoney) {
-          this.refundObj.goodsInfo = `实收金额${result?.paymentMoney}元、内物品名“${result?.name}”`
-        } else {
-          this.refundObj.goodsInfo = `内物品名“${result?.name}”`
+        if (result?.sellerRecAmount) {
+          this.refundObj.goodsInfo = `实收金额${result?.sellerRecAmount}元、内物品名“${result?.name}”`
+        } else if(result?.paymentMoney){
+           this.refundObj.goodsInfo = `实付金额${result?.paymentMoney}元、内物品名“${result?.name}”`
         }
       } else {
         this.refundObj.goodsInfo = ''
