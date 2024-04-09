@@ -123,7 +123,7 @@ export default {
         { text: '取消', event: 'handleCancel' }
       ],
       siteInfos: {},
-      bindSheet:null
+      bindSheet: null
     }
   },
   computed: {
@@ -240,7 +240,8 @@ export default {
     },
     // 极速理赔创建工单
     async onSubmitQuickRefund() {
-      if(this.bindSheet){// 没有绑单提示
+      if (this.bindSheet) {
+        // 没有绑单提示
         this.showBindSheet(this.bindSheet)
         return
       }
@@ -275,7 +276,8 @@ export default {
     },
     // 普通理赔创建工单
     async onSubmitNorRefund() {
-      if(this.bindSheet){// 没有绑单提示
+      if (this.bindSheet) {
+        // 没有绑单提示
         this.showBindSheet(this.bindSheet)
         return
       }
