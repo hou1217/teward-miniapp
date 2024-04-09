@@ -122,7 +122,8 @@ export default {
         { text: '查看详情', event: 'handleViewDetail' },
         { text: '取消', event: 'handleCancel' }
       ],
-      siteInfos: {}
+      siteInfos: {},
+      bindSheet:null
     }
   },
   computed: {
@@ -179,13 +180,15 @@ export default {
         applyType: '1'
       }
       this.billInfos = {}
+      this.bindSheet = null
       uni.showLoading()
       try {
         const { status, result, message, statusCode, elecId } = await checkMerchantBillCodeWithBillInfoApi(params)
         if (status) {
           this.billInfos = result
         } else if (statusCode === 502) {
-          this.showError({ statusCode, elecId })
+          this.showBindSheet({ statusCode, elecId })
+          this.bindSheet = { statusCode, elecId }
         } else {
           this.$set(this.errMsgObj, 'errBillCode', message)
         }
@@ -193,7 +196,7 @@ export default {
       uni.hideLoading()
       this.$set(this.focusObj, 'isFocusBillCode', false)
     },
-    showError(error) {
+    showBindSheet(error) {
       if (error.statusCode === 502) {
         uni.showModal({
           title: '当前运单对应的电子面单号暂未绑定，请绑定后重试',
@@ -237,6 +240,10 @@ export default {
     },
     // 极速理赔创建工单
     async onSubmitQuickRefund() {
+      if(this.bindSheet){// 没有绑单提示
+        this.showBindSheet(this.bindSheet)
+        return
+      }
       const validBillCode = this.validBillCode()
       if (!validBillCode) return
       const isClaim = this.alertForFastClaim()
@@ -268,6 +275,10 @@ export default {
     },
     // 普通理赔创建工单
     async onSubmitNorRefund() {
+      if(this.bindSheet){// 没有绑单提示
+        this.showBindSheet(this.bindSheet)
+        return
+      }
       const norForm = this.$refs.normalForm
       const norFormParam = norForm.refundObj
       console.log('norFormParam', norFormParam)
