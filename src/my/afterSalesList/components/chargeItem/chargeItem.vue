@@ -12,6 +12,15 @@
                 src="https://fscdn.zto.com/fs21/M02/19/E5/CgRRhGOOkdqAFIbPAAADrI_xIj0842.png"
               ></image>
             </view>
+            <zto-tooltip :visible.sync="item.showTips">
+              <image
+                class="account-count-img"
+                src="https://fscdn.zto.com/fs41/M0B/12/94/CgRRbWTsFN6AKEtxAAAGoumuHDk486.png"
+                mode="aspectFit"
+                @tap.stop="changeTips(item)"
+              ></image>
+              <view class="contentty" slot="content">还没绑单，<text @tap.stop="onBind">去绑单</text></view>
+            </zto-tooltip>
           </view>
         </view>
 
@@ -66,13 +75,29 @@ export default {
     index: {
       type: Number,
       default: 0
+    },
+    itemIndex:{
+      type: Number,
+      default: 0
     }
   },
   data() {
-    return {}
+    return {
+      show: true
+    }
   },
   computed: {},
   methods: {
+    changeTips(item){
+      let newItem = {...item,showTips: !item.showTips,itemIndex:this.itemIndex}
+      this.$emit('changeTipsStatus',newItem)
+    },
+    onBind(){
+      this.changeTips()
+      uni.navigateTo({
+        url:`/pagesPackage/center/page/eFace/eFace?companyId=${this.item.eleNo}`
+      })
+    },
     // 复制单号
     copyCode(waybill) {
       if (!waybill) return

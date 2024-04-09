@@ -186,12 +186,12 @@ export default {
         {
           name: '全部',
           channel: null,
-          selected: true
+          selected: false
         },
         {
           name: '我发起',
           channel: 3,
-          selected: false
+          selected: true
         },
         {
           name: '商家发起',
