@@ -464,7 +464,11 @@ export default {
         billCode: this.refundObj.billCode
       })
       if ((status, result)) {
-        this.refundObj.goodsInfo = `实收金额${result?.paymentMoney}元、内物品名“${result?.name}”`
+        if (result?.paymentMoney) {
+          this.refundObj.goodsInfo = `实收金额${result?.paymentMoney}元、内物品名“${result?.name}”`
+        } else {
+          this.refundObj.goodsInfo = `内物品名“${result?.name}”`
+        }
       } else {
         this.refundObj.goodsInfo = ''
       }
@@ -522,6 +526,7 @@ export default {
     flex: 1;
     .ibox-cont {
       width: 100% !important;
+      max-height: 500rpx !important;
     }
   }
   .err-message {
