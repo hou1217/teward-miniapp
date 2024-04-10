@@ -484,9 +484,9 @@ export default {
       })
     },
     // 查看签收依据
-    goSign(){
-      const { pictureList, audioList, videoList} = this.billInfos.fastClaimMessage
-      const mediaObj = JSON.stringify({pictureList,audioList,videoList})
+    goSign() {
+      const { pictureList, audioList, videoList } = this.billInfos.fastClaimMessage
+      const mediaObj = JSON.stringify({ pictureList, audioList, videoList })
       uni.navigateTo({
         url: `/my/quickRefund/signSheet?mediaObj=${mediaObj}`
       })

@@ -95,7 +95,7 @@ export default {
       type: String,
       default: '176rpx'
     },
-    disabled:{
+    disabled: {
       type: Boolean,
       default: false
     }

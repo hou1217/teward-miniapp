@@ -122,8 +122,8 @@ export default {
         url: `${this.$urls.MEDIA_PLAY}?src=${encodeURIComponent(item)}`
       })
     },
-    prevImge(index){
-     let imgArr = this.imageList
+    prevImge(index) {
+      const imgArr = this.imageList
       uni.previewImage({
         current: index,
         urls: imgArr,
