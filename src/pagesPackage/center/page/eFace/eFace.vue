@@ -103,10 +103,7 @@
               <view v-else class="mobile-eface-col-left-info">
                 <view class="mobile-eface-account">客户编码 {{ item.customerCode }}</view>
                 <view class="mobile-eface-shop-name">合作网点：{{ item.siteName }}</view>
-                <view
-                  v-if="item.electronicAccountList && item.electronicAccountList.length > 0"
-                  class="mobile-eface-shop-eco"
-                  @tap.stop="skanEco(item)"
+                <view class="mobile-eface-shop-eco" @tap.stop="skanEco(item)"
                   >电子面单：{{ item.electronicAccountList.length }}个
                   <image
                     class="arrow"
@@ -384,23 +381,25 @@
                 <view class="eface-popup-shop-name">店铺名称：{{ item.shopName }}</view>
               </view>
             </view>
-            <!-- <view class="eface-popup-col-right">
-              <radio
+            <view v-if="item.bound" class="eface-popup-col-right">
+              <!-- <radio
                 color="#0659EE"
                 style="transform:scale(0.7)"
                 :value="item.companyId"
                 :checked="item.checked"
                 @tap="changeEface(item)"
-              />
-            </view> -->
+              /> -->
+              已绑定
+            </view>
           </view>
         </scroll-view>
         <view class="eface-bottom">
           <!-- <button class="all-option-btn" type="default" @tap="allOption">
             {{ efaceAllSelected ? '取消全选' : '全选' }}
           </button> -->
+          <!-- <text v-if="hasSelectedList.length > 0">（{{ hasSelectedList.length }})</text> -->
           <button class="sure-eface-btn" type="primary" @tap="sureEface">
-            确定<text v-if="hasSelectedList.length > 0">（{{ hasSelectedList.length }})</text>
+            确定
           </button>
         </view>
       </view>
@@ -1377,6 +1376,14 @@ export default {
 
           return
         }
+        if (list.bound) {
+          uni.showToast({
+            title: '网点已绑定，请勿重复绑定',
+            icon: 'none',
+            mask: true
+          })
+          return
+        }
         if (
           list.expressNo !== 'ZTO' &&
           list.expressNo !== 'SF' &&
@@ -1408,14 +1415,6 @@ export default {
             mask: true
           })
 
-          return
-        }
-        if (list.bound) {
-          uni.showToast({
-            title: '网点已绑定，请勿重复绑定',
-            icon: 'none',
-            mask: true
-          })
           return
         }
 
@@ -1982,6 +1981,7 @@ export default {
       .eface-popup-col-left {
         display: flex;
         align-items: flex-start;
+        width: 600rpx;
         .eface-popup-col-left-image {
           width: 36rpx;
           height: 36rpx;
@@ -2001,8 +2001,14 @@ export default {
             padding-top: 6rpx;
             font-weight: 400;
             color: #999999;
+            font-size: 24rpx;
           }
         }
+      }
+      .eface-popup-col-right {
+        flex-shrink: 0;
+        padding-right: 24rpx;
+        color: #999999;
       }
     }
   }

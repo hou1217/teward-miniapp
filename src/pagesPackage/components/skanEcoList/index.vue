@@ -49,7 +49,7 @@ export default {
       const { selectList } = this
       console.log('-----selectList:', selectList)
       const list = selectList.map(element => {
-        element.pinStr = [element.siteName, element.shopName, element.customerCode].filter(el => !!el).join('-')
+        element.pinStr = [element.siteName, element.shopName, element.electronic].filter(el => !!el).join('-')
         return element
       })
       return JSON.parse(JSON.stringify(list))
