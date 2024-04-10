@@ -15,6 +15,7 @@
           :maxlength="maxlength"
           :placeholder-style="placeholdStyleStr"
           :focus="isFocusName"
+          :disabled="disabled"
           @input="handleInput"
           @blur="blurHandleInput"
         />
@@ -93,6 +94,10 @@ export default {
     lableWidth: {
       type: String,
       default: '176rpx'
+    },
+    disabled:{
+      type: Boolean,
+      default: false
     }
   },
   data() {
