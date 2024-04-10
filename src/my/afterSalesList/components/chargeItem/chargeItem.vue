@@ -12,14 +12,14 @@
                 src="https://fscdn.zto.com/fs21/M02/19/E5/CgRRhGOOkdqAFIbPAAADrI_xIj0842.png"
               ></image>
             </view>
-            <zto-tooltip :visible.sync="item.showTips">
+            <zto-tooltip v-if="item.bindEleNo" :visible.sync="item.showTips">
               <image
                 class="account-count-img"
                 src="https://fscdn.zto.com/fs41/M0B/12/94/CgRRbWTsFN6AKEtxAAAGoumuHDk486.png"
                 mode="aspectFit"
                 @tap.stop="changeTips(item)"
               ></image>
-              <view slot="content" class="contentty">还没绑单，<text @tap.stop="onBind">去绑单</text></view>
+              <view slot="content" class="contentty">有3个售后工单，点击<text @tap.stop="onBind">去绑单</text>查看</view>
             </zto-tooltip>
           </view>
         </view>
@@ -95,7 +95,7 @@ export default {
     onBind() {
       this.changeTips()
       uni.navigateTo({
-        url: `/pagesPackage/center/page/eFace/eFace?companyId=${this.item.eleNo}`
+        url: `/pagesPackage/center/page/eFace/eFace?companyId=${this.item.partnerId}`
       })
     },
     // 复制单号
