@@ -19,8 +19,8 @@
           </view>
           <view class="quickone">
             <view class="quickonename">
-              <text v-if="maxRefund">≤{{ maxRefund }}</text>
-              <text v-else>-</text>
+              <text v-if="maxRefund">≤{{ maxRefund }}元</text>
+              <text v-else>-元</text>
             </view>
             <view class="quickonetext">理赔金额</view>
           </view>
