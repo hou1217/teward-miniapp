@@ -1021,6 +1021,7 @@ export default {
       })
     },
     changeMobileEface(item, index) {
+      if (item.bound) return
       this.$nextTick(() => {
         const checked = !item.checked
         this.mobileEfaceList[index].checked = checked
@@ -1110,16 +1111,16 @@ export default {
         })
         return
       }
-      if (this.isCustomer) {
-        if (!this.hasSelectedList || this.hasSelectedList.length === 0) {
-          uni.showToast({
-            title: '请选择网点',
-            icon: 'none',
-            mask: true
-          })
-          return
-        }
-      }
+      // if (this.isCustomer) {
+      //   if (!this.hasSelectedList || this.hasSelectedList.length === 0) {
+      //     uni.showToast({
+      //       title: '请选择网点',
+      //       icon: 'none',
+      //       mask: true
+      //     })
+      //     return
+      //   }
+      // }
       if (!this.form.verImage) {
         uni.showToast({
           title: '请输入图片验证码',
