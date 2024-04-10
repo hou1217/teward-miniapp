@@ -1346,18 +1346,18 @@ export default {
           })
           return
         }
-        if (
-          list.expressNo === 'ZTO' &&
-          this.isCustomer &&
-          (!this.sureSelectedList || this.sureSelectedList.length === 0)
-        ) {
-          uni.showToast({
-            title: '请选择要绑定的电子面单',
-            icon: 'none',
-            mask: true
-          })
-          return
-        }
+        // if (
+        //  list.expressNo === 'ZTO' &&
+        //  this.isCustomer &&
+        //  (!this.sureSelectedList || this.sureSelectedList.length === 0)
+        // ) {
+        //  uni.showToast({
+        //    title: '请选择要绑定的电子面单',
+        //    icon: 'none',
+        //    mask: true
+        //  })
+        //  return
+        // }
         if (list.expressNo === 'ZTO' && !list.siteCode) {
           uni.showToast({
             title: '请选择合作网点',
