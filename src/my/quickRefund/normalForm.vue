@@ -142,7 +142,7 @@ export default {
         return false
       }
       // 数字校验
-      const isNum = /^\d+(\.\d+)?$/
+      const isNum = /^([1-9][0-9]*)+(\.\d+)?$/
       if (!isNum.test(refundMoney)) {
         const errMsgObj = { ...this.errMsgObj, errRefundMoney: '请输入数字' }
         this.$emit('update:errMsgObj', errMsgObj)

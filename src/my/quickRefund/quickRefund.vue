@@ -41,6 +41,7 @@
           :placeholdStr="'请输入运单号'"
           :errName="errMsgObj.errBillCode"
           :isShowClose="false"
+          :disabled="!isFastRefund"
           @tapInputName="tapInputFoucs('isFocusBillCode')"
           @clearName="clearInput('billCode')"
           @blur="onBlurBillCode"
@@ -209,6 +210,8 @@ export default {
               })
             } else {
               console.log('用户取消了绑单')
+              this.$set(this.refundObj, 'billCode', '')
+              this.$set(this.errMsgObj, 'errBillCode', null)
             }
           }
         })
@@ -336,6 +339,9 @@ export default {
           success(res) {
             if (res.confirm) {
               that.isFastRefund = false
+            } else {
+              that.$set(this.refundObj, 'billCode', '')
+              that.$set(this.errMsgObj, 'errBillCode', null)
             }
           }
         })
@@ -400,7 +406,7 @@ export default {
           confirmColor: '#0659EE',
           success(res) {
             if (res.confirm) {
-              that.goDetail()
+              that.goSign()
             } else {
               that.$set(this.refundObj, 'billCode', '')
               that.$set(this.errMsgObj, 'errBillCode', null)
@@ -439,6 +445,9 @@ export default {
             success: res => {
               if (res.confirm) {
                 that.isFastRefund = false
+              } else {
+                that.$set(this.refundObj, 'billCode', '')
+                that.$set(this.errMsgObj, 'errBillCode', null)
               }
             }
           })
@@ -472,6 +481,14 @@ export default {
       const { workCode, billCode } = this.billInfos.fastClaimMessage
       uni.navigateTo({
         url: `/my/afterSalesDetail/index?billCode=${billCode}&workCode=${workCode}`
+      })
+    },
+    // 查看签收依据
+    goSign() {
+      const { pictureList, audioList, videoList } = this.billInfos.fastClaimMessage
+      const mediaObj = JSON.stringify({ pictureList, audioList, videoList })
+      uni.navigateTo({
+        url: `/my/quickRefund/signSheet?mediaObj=${mediaObj}`
       })
     },
     // 催处理

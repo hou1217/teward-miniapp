@@ -1208,6 +1208,15 @@
             "navigationBarTitleText": "极速理赔",
             "enablePullDownRefresh": false
           }
+        },
+        {
+          "path": "quickRefund/signSheet",
+          "style": {
+            "navigationBarBackgroundColor": "#ffffff",
+            "navigationBarTextStyle": "black",
+            "navigationBarTitleText": "签收依据文件",
+            "enablePullDownRefresh": false
+          }
         }
       ]
     }
