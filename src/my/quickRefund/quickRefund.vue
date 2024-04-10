@@ -18,7 +18,10 @@
             <view class="quickonetext">理赔类型</view>
           </view>
           <view class="quickone">
-            <view class="quickonename">≤{{ maxRefund }}</view>
+            <view class="quickonename">
+              <text v-if="maxRefund">≤{{ maxRefund }}</text>
+              <text v-else>-</text>
+            </view>
             <view class="quickonetext">理赔金额</view>
           </view>
           <view class="quickone">
@@ -115,7 +118,7 @@ export default {
         isFocusGoodsInfo: false
       },
       billInfos: {},
-      maxRefund: 200,
+      maxRefund: null,
       collectionAccount: {},
       isFastRefund: true, // 是否是极速
       btnList: [
@@ -526,7 +529,7 @@ export default {
       try {
         const { status, result } = await getFastClaimQuotaApi({})
         if ((status, result)) {
-          this.maxRefund = result || '200'
+          this.maxRefund = result
         }
       } catch (err) {}
     },
