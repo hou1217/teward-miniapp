@@ -74,7 +74,7 @@
     </view>
     <zto-dialog
       ref="threeBtn"
-      content="发起理赔"
+      :content="billInfos.fastClaimMessage.messageDesc"
       :btnList="btnList"
       :isShowTitle="false"
       @handleViewDetail="handleViewDetail"
