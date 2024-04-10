@@ -103,10 +103,7 @@
               <view v-else class="mobile-eface-col-left-info">
                 <view class="mobile-eface-account">客户编码 {{ item.customerCode }}</view>
                 <view class="mobile-eface-shop-name">合作网点：{{ item.siteName }}</view>
-                <view
-                  v-if="item.electronicAccountList && item.electronicAccountList.length > 0"
-                  class="mobile-eface-shop-eco"
-                  @tap.stop="skanEco(item)"
+                <view class="mobile-eface-shop-eco" @tap.stop="skanEco(item)"
                   >电子面单：{{ item.electronicAccountList.length }}个
                   <image
                     class="arrow"
