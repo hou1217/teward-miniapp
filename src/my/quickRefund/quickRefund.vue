@@ -187,12 +187,12 @@ export default {
       this.bindSheet = null
       uni.showLoading()
       try {
-        const { status, result, message, statusCode, elecId } = await checkMerchantBillCodeWithBillInfoApi(params)
+        const { status, result, message, statusCode } = await checkMerchantBillCodeWithBillInfoApi(params)
         if (status) {
           this.billInfos = result
         } else if (statusCode === 502) {
-          this.showBindSheet({ statusCode, elecId })
-          this.bindSheet = { statusCode, elecId }
+          this.showBindSheet({ statusCode, elecId: result.elecId })
+          this.bindSheet = { statusCode, elecId: result.elecId }
         } else {
           this.$set(this.errMsgObj, 'errBillCode', message)
         }
@@ -297,6 +297,7 @@ export default {
       if (norFormParam.imageArray && norFormParam.imageArray.length > 0) {
         mediaResourceList = norFormParam.imageArray.map(ele => ele.name)
       }
+      const description = ``
       if (validBillCode && validateRes) {
         try {
           const { status, message } = await createWorkOrderApi({
