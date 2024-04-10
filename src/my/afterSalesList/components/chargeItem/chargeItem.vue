@@ -19,7 +19,9 @@
                 mode="aspectFit"
                 @tap.stop="changeTips(item)"
               ></image>
-              <view slot="content" class="contentty">有3个售后工单，点击<text @tap.stop="onBind">去绑单</text>查看</view>
+              <view slot="content" class="contentty"
+                >有3个售后工单，点击<text @tap.stop="onBind">去绑单</text>查看</view
+              >
             </zto-tooltip>
           </view>
         </view>
