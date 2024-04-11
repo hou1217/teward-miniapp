@@ -1434,7 +1434,8 @@ export default {
               siteName: this.siteName,
               siteCode: this.siteCode,
               crmCustomerCode: this.isCustomer ? list.companyId : '',
-              sheetCoList: this.isCustomer ? this.hasSelectedList : [],
+              // sheetCoList: this.isCustomer ? this.hasSelectedList : [],
+              sheetCoList: [],
               shortLinkCode: this.shortLinkCode ? this.shortLinkCode : ''
             })
             if (!res.status) {
