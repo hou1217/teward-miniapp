@@ -196,7 +196,7 @@ export default {
                       ? {
                           scene: this.options.scene
                         }
-                      : {}
+                      : { ...this.options }
                   )
                 }
               })
@@ -287,7 +287,7 @@ export default {
             ? {
                 scene: this.options.scene
               }
-            : {}
+            : { ...this.options }
         )
       }
     },
@@ -296,10 +296,12 @@ export default {
       const from = this.options.from
       const scene = this.options.scene
       const action = this.options.action
+      const shevlesCode = this.options.shevlesCode
       const fr = from === 'scan' || from === 'ztoopen' ? `?from=${from}` : ''
-      const sc = scene ? `&scene=${scene}` : ''
+      const sc = scene ? (from ? `&scene=${scene}` : `?scene=${scene}`) : ''
       const ac = action ? `?action=${action}` : ''
-      const url = `/my/bindPhone/bindPhone${fr}${sc}${ac}`
+      const shc = shevlesCode ? `?shevlesCode=${shevlesCode}` : ''
+      const url = `/my/bindPhone/bindPhone${fr}${sc}${ac}${shc}`
       uni.navigateTo({
         url
       })
