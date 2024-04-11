@@ -1,9 +1,11 @@
 <template>
   <view class="con">
-    <video id="myVideo" class="myVideo" :src="src" controls @error="videoErrorCallback"></video>
-    <view class="close" @tap="close">
-      <image class="close-img" src="https://fscdn.zto.com/fs41/M04/91/76/CgRRbWSeoMmAW5KQAAAF6zuJUbA667.png"></image>
-    </view>
+    <video id="myVideo" class="myVideo" :src="src" controls @error="videoErrorCallback">
+      <cover-view class="close" @tap="close">
+        <cover-image class="close-img" src="https://fscdn.zto.com/fs41/M04/91/76/CgRRbWSeoMmAW5KQAAAF6zuJUbA667.png"></cover-image>
+      </cover-view>
+    </video>
+    
   </view>
 </template>
 <script>
@@ -72,7 +74,7 @@ video {
   }
 }
 .close {
-  position: absolute;
+  position: fixed;
   width: 58rpx;
   height: 58rpx;
   left: 20rpx;
