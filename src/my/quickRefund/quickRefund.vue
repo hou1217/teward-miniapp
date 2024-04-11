@@ -390,9 +390,9 @@ export default {
         return false
       }
       if (
-        messageCode === 'show_work_order' ||
         messageCode === 'verify_with_site' ||
-        messageCode === 'has_crm_and_has_account'
+        messageCode === 'has_crm_and_has_account'||
+        messageCode === 'show_work_order'
       ) {
         // 查看工单详情
         uni.showModal({
