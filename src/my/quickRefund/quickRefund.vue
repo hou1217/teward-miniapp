@@ -168,18 +168,18 @@ export default {
   onShow() {},
   onUnload() {},
   methods: {
-    initForm(){
+    initForm() {
       this.refundObj = {
         billCode: '',
         goodsInfo: ''
       }
-      this.errMsgObj ={
+      this.errMsgObj = {
         errBillCode: null,
         errGoodsInfo: null,
         errPhone: null,
         errRefundMoney: null
       }
-      this.billInfos= {}
+      this.billInfos = {}
       this.bindSheet = null
     },
     onBlurBillCode() {

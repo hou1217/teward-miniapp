@@ -2,10 +2,12 @@
   <view class="con">
     <video id="myVideo" class="myVideo" :src="src" controls @error="videoErrorCallback">
       <cover-view class="close" @tap="close">
-        <cover-image class="close-img" src="https://fscdn.zto.com/fs41/M04/91/76/CgRRbWSeoMmAW5KQAAAF6zuJUbA667.png"></cover-image>
+        <cover-image
+          class="close-img"
+          src="https://fscdn.zto.com/fs41/M04/91/76/CgRRbWSeoMmAW5KQAAAF6zuJUbA667.png"
+        ></cover-image>
       </cover-view>
     </video>
-    
   </view>
 </template>
 <script>
