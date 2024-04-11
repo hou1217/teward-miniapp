@@ -19,8 +19,8 @@
           </view>
           <view class="quickone">
             <view class="quickonename">
-              <text v-if="maxRefund">≤{{ maxRefund }}</text>
-              <text v-else>-</text>
+              <text v-if="maxRefund">≤{{ maxRefund }}元</text>
+              <text v-else>-元</text>
             </view>
             <view class="quickonetext">理赔金额</view>
           </view>
@@ -74,7 +74,7 @@
     </view>
     <zto-dialog
       ref="threeBtn"
-      content="发起理赔"
+      :content="billInfos.fastClaimMessage.messageDesc"
       :btnList="btnList"
       :isShowTitle="false"
       @handleViewDetail="handleViewDetail"
@@ -187,12 +187,12 @@ export default {
       this.bindSheet = null
       uni.showLoading()
       try {
-        const { status, result, message, statusCode, elecId } = await checkMerchantBillCodeWithBillInfoApi(params)
+        const { status, result, message, statusCode } = await checkMerchantBillCodeWithBillInfoApi(params)
         if (status) {
           this.billInfos = result
         } else if (statusCode === 502) {
-          this.showBindSheet({ statusCode, elecId })
-          this.bindSheet = { statusCode, elecId }
+          this.showBindSheet({ statusCode, elecId: result.elecId })
+          this.bindSheet = { statusCode, elecId: result.elecId }
         } else {
           this.$set(this.errMsgObj, 'errBillCode', message)
         }
@@ -297,6 +297,7 @@ export default {
       if (norFormParam.imageArray && norFormParam.imageArray.length > 0) {
         mediaResourceList = norFormParam.imageArray.map(ele => ele.name)
       }
+      const description = ``
       if (validBillCode && validateRes) {
         try {
           const { status, message } = await createWorkOrderApi({
