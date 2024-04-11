@@ -3,7 +3,7 @@
  * @Author: huahongbo
  * @Date: 2023-12-29 15:13:16
  */
-import { baseUrl, invokeAuthenticate,invokeAuthenticateMore } from './service'
+import { baseUrl, invokeAuthenticate, invokeAuthenticateMore } from './service'
 
 // 识别运单号
 export const robotRecognizeMessageApi = params => {
@@ -51,6 +51,6 @@ export const validPhoneApi = params => {
  * 根据运单号，查询工单数量
  * @param params
  */
- export const queryWorkOrderCountByEleNoApi = params => {
+export const queryWorkOrderCountByEleNoApi = params => {
   return invokeAuthenticateMore(`${baseUrl}/queryWorkOrderCountByEleNo`, { data: params }, '1')
 }

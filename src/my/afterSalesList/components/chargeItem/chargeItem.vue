@@ -17,10 +17,10 @@
                 class="account-count-img"
                 src="https://fscdn.zto.com/fs41/M0B/12/94/CgRRbWTsFN6AKEtxAAAGoumuHDk486.png"
                 mode="aspectFit"
-                @tap.stop="changeTips()"
+                @tap.stop="changeTips"
               ></image>
               <view slot="content" class="contentty"
-                >有{{afterNum}}个售后工单，点击<text @tap.stop="onBind">去绑单</text>查看</view
+                >有{{ afterNum }}个售后工单，点击<text @tap.stop="onBind">去绑单</text>查看</view
               >
             </zto-tooltip>
           </view>
@@ -83,7 +83,7 @@ export default {
       type: Number,
       default: 0
     },
-    range:{
+    range: {
       type: Array,
       default: () => []
     }
@@ -97,11 +97,11 @@ export default {
   methods: {
     async changeTips() {
       let showTips = false
-      if(this.item.showTips){
-         const newItem = { ...this.item, showTips, itemIndex: this.itemIndex }
-         this.$emit('changeTipsStatus', newItem)
-         return
-      } 
+      if (this.item.showTips) {
+        const newItem = { ...this.item, showTips, itemIndex: this.itemIndex }
+        this.$emit('changeTipsStatus', newItem)
+        return
+      }
       let rangeTime = JSON.parse(JSON.stringify(this.range))
       if (Array.isArray(rangeTime) && rangeTime.length === 1) {
         const date = rangeTime[0]
@@ -110,12 +110,12 @@ export default {
         const temp = dayjs(new Date()).format('YYYY-MM-DD')
         rangeTime = [temp, temp]
       }
-      const {status,result} = await queryWorkOrderCountByEleNoApi({
+      const { status, result } = await queryWorkOrderCountByEleNoApi({
         billCode: this.item.billCode,
         startTime: `${rangeTime[0]}`.replace(/-/g, ''),
         endTime: `${rangeTime[1]}`.replace(/-/g, '')
       })
-      if(status) {
+      if (status) {
         this.afterNum = result || 0
         showTips = true
         const newItem = { ...this.item, showTips, itemIndex: this.itemIndex }
