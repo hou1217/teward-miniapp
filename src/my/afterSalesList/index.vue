@@ -97,8 +97,11 @@
             <charge-item
               ref="orderItem"
               :item="item"
+              :itemIndex="index"
+              :range="range"
               @onCancelClick="onCancelClick"
               @skanDetail="skanDetail"
+              @changeTipsStatus="changeTipsStatus"
             ></charge-item>
           </block>
         </view>
@@ -168,8 +171,8 @@ export default {
       status: null,
       afterSalesStatus: AFTERSALESSTATUS,
       afterSalesTypes: AFTERSALESTYPES,
-      channelType: null,
-      channelName: '发起渠道',
+      channelType: 3,
+      channelName: '我发起',
       range: [
         dayjs(new Date())
           .add(-6, 'day')
@@ -311,6 +314,8 @@ export default {
         orderSourceList.push('merchant_operation')
       } else if (this.channelType === 2) {
         orderSourceList.push('site_operation')
+      } else if (this.channelType === 3) {
+        orderSourceList.push('mine_operation')
       }
       const params = {
         pageSize: this.pageSize,
@@ -422,7 +427,7 @@ export default {
           this.selectH = 44 * 2
         }
       } else if (e === 3) {
-        this.selectH = 175 * 2
+        this.selectH = 230 * 2
       }
     },
     // 点击阴影-下拉窗消失
@@ -715,6 +720,13 @@ export default {
       uni.navigateTo({
         url: `${this.$urls.YEARACTIVITY}?source=2`
       })
+    },
+    changeTipsStatus(newItem) {
+      this.listData.forEach(ele => {
+        this.$set(ele, 'showTips', false)
+      })
+      const { itemIndex, ...item } = newItem
+      this.$set(this.listData, itemIndex, item)
     }
   }
 }
