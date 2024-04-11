@@ -358,8 +358,9 @@ export default {
           success(res) {
             if (res.confirm) {
               that.isFastRefund = false
+            } else {
+              that.initForm()
             }
-            that.initForm()
           }
         })
         return false
@@ -458,8 +459,9 @@ export default {
             success: res => {
               if (res.confirm) {
                 that.isFastRefund = false
+              } else {
+                that.initForm()
               }
-              that.initForm()
             }
           })
         } else {
