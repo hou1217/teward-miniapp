@@ -216,8 +216,8 @@ export default {
       topH: 180
     }
   },
-  computed:{
-    mine(){
+  computed: {
+    mine() {
       return this.channelType === 3
     }
   },
@@ -313,7 +313,7 @@ export default {
       const orderStatus = this.afterSalesStatus.filter(item => item.selected).map(item => item.enumKey)
       const orderType = this.afterSalesTypes.filter(item => item.selected).map(item => item.enumKey)
       let orderSourceList = []
-      let mine = false
+      const mine = false
       if (!this.channelType) {
         orderSourceList = []
       } else if (this.channelType === 1) {
