@@ -1379,7 +1379,7 @@ export default {
         }
         if (list.bound) {
           uni.showToast({
-            title: '网点已绑定，请勿重复绑定',
+            title: '账号已绑定，请勿重复绑定',
             icon: 'none',
             mask: true
           })
