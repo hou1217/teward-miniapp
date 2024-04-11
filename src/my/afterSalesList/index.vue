@@ -98,6 +98,7 @@
               ref="orderItem"
               :item="item"
               :itemIndex="index"
+              :range="range"
               @onCancelClick="onCancelClick"
               @skanDetail="skanDetail"
               @changeTipsStatus="changeTipsStatus"
