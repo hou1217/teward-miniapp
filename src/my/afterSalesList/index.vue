@@ -313,7 +313,6 @@ export default {
       const orderStatus = this.afterSalesStatus.filter(item => item.selected).map(item => item.enumKey)
       const orderType = this.afterSalesTypes.filter(item => item.selected).map(item => item.enumKey)
       let orderSourceList = []
-      const mine = false
       if (!this.channelType) {
         orderSourceList = []
       } else if (this.channelType === 1) {

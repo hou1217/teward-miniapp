@@ -125,7 +125,7 @@ export default {
     onBind() {
       this.changeTips()
       uni.navigateTo({
-        url: `/pagesPackage/center/page/eFace/eFace?companyId=${this.item.partnerId}`
+        url: `/pagesPackage/center/page/eFace/eFace?fromPage=afterSale&companyId=${this.item.partnerId}`
       })
     },
     // 复制单号

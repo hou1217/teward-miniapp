@@ -1273,6 +1273,14 @@ export default {
               uni.switchTab({
                 url: '/pages/index/index'
               })
+            } else if (this.options?.fromPage === 'afterSale') {
+              const pages = getCurrentPages()
+              const prevPage = pages[pages.length - 2]
+              prevPage.$vm.channelName = '全部'
+              prevPage.$vm.channelType = null
+              uni.navigateBack({
+                delta: 1
+              })
             } else {
               uni.navigateBack({
                 delta: 1
@@ -1429,6 +1437,14 @@ export default {
                 uni.switchTab({
                   url: '/pages/index/index'
                 })
+              } else if (this.options?.fromPage === 'afterSale') {
+                const pages = getCurrentPages()
+                const prevPage = pages[pages.length - 2]
+                prevPage.$vm.channelName = '全部'
+                prevPage.$vm.channelType = null
+                uni.navigateBack({
+                  delta: 1
+                })
               } else {
                 uni.navigateBack({
                   delta: 1
@@ -1531,6 +1547,14 @@ export default {
               // 客户编码落地页来的，绑定成功后跳转首页
               uni.switchTab({
                 url: '/pages/index/index'
+              })
+            } else if (this.options?.fromPage === 'afterSale') {
+              const pages = getCurrentPages()
+              const prevPage = pages[pages.length - 2]
+              prevPage.$vm.channelName = '全部'
+              prevPage.$vm.channelType = null
+              uni.navigateBack({
+                delta: 1
               })
             } else {
               uni.navigateBack({
