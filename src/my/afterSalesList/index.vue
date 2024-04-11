@@ -216,6 +216,11 @@ export default {
       topH: 180
     }
   },
+  computed:{
+    mine(){
+      return this.channelType === 3
+    }
+  },
   watch: {},
   onLoad(options) {
     console.log('options', options)
@@ -308,14 +313,13 @@ export default {
       const orderStatus = this.afterSalesStatus.filter(item => item.selected).map(item => item.enumKey)
       const orderType = this.afterSalesTypes.filter(item => item.selected).map(item => item.enumKey)
       let orderSourceList = []
+      let mine = false
       if (!this.channelType) {
         orderSourceList = []
       } else if (this.channelType === 1) {
         orderSourceList.push('merchant_operation')
       } else if (this.channelType === 2) {
         orderSourceList.push('site_operation')
-      } else if (this.channelType === 3) {
-        orderSourceList.push('mine_operation')
       }
       const params = {
         pageSize: this.pageSize,
@@ -324,7 +328,8 @@ export default {
         endTime: `${rangeTime[1]}`.replace(/-/g, ''),
         orderStatus,
         orderType,
-        orderSourceList
+        orderSourceList,
+        mine: this.mine
       }
       if (this.search) {
         const billCode = this.search
