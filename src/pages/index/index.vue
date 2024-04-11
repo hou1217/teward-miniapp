@@ -440,12 +440,12 @@ export default {
     this.wxUser = uni.getStorageSync('shareUserInfo')
     this.onShowClone3389()
     this.getProperties()
-    if (!this.hasOpenKeFu && this.options.action === 'openKeFu') {
-      const loginResult = await this.$handleUserLogin(false)
-      if (loginResult) {
-        this.openKefu()
-      }
-    }
+    // if (!this.hasOpenKeFu && this.options.action === 'openKeFu') {
+    //   const loginResult = await this.$handleUserLogin(false)
+    //   if (loginResult) {
+    //     this.openKefu()
+    //   }
+    // }
     // 如果没有手机号或者用户信息，需要获取用户微信信息以及登录
     if (!this.isFirstQueryLogin) {
       const loginRes = await this.$handleUserLogin(false)
@@ -681,6 +681,14 @@ export default {
       } else if (options.action === 'openKeFu') {
         uni.navigateTo({
           url: '/pages/authorization/authorization?action=openKeFu'
+        })
+      } else if (options.shevlesCode) {
+        uni.navigateTo({
+          url: `/pages/authorization/authorization?shevlesCode=${options.shevlesCode}`
+        })
+      } else if (options.scene && !options.from) {
+        uni.navigateTo({
+          url: `/pages/authorization/authorization?scene=${options.scene}`
         })
       }
       // 获取banner图
@@ -1193,7 +1201,7 @@ export default {
       } else if (options.shevlesCode || app.globalData.query.shevlesCode || options.scene) {
         // 分享下单跳转
         if (options.scene) {
-          const scene = options.scene
+          const scene = decodeURIComponent(options.scene)
           this.handleOptionsScene(scene)
         } else {
           this.jumpByShevlesCode(options.shevlesCode || app.globalData.query.shevlesCode)
