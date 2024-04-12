@@ -125,9 +125,15 @@
           </scroll-view>
           <view class="content-space"></view>
           <view class="content-btn-list">
-            <view v-for="(item, index) in btnList" :key="index" class="btn" @tap="triggerEvent(item)">
-              <text class="btn-txt">{{ item.name }}</text>
-            </view>
+            <button
+              v-for="(item, index) in btnList"
+              :key="index"
+              :disabled="isClick"
+              class="btn"
+              @tap="triggerEvent(item)"
+            >
+              {{ item.name }}
+            </button>
           </view>
         </view>
       </template>
@@ -227,6 +233,7 @@ export default {
   },
   data() {
     return {
+      isClick: false,
       selectAddressPopVisible: false,
       selectAddressIndex: 0,
       selectIncrements: [],
@@ -628,8 +635,15 @@ export default {
         this.$emit('close')
       })
     },
-    triggerEvent: utils.debounce(function(item) {
+    triggerEvent(item) {
+      if (this.isClick) return
+      this.isClick = true
+      setTimeout(() => {
+        this.isClick = false
+      }, 1000)
+      uni.showLoading()
       if (!this.isRepeat && !(this.printData.length === 1 && this.printData[0].billInfo)) {
+        uni.hideLoading()
         if (!this.selectSheet) {
           uni.showToast({
             title: '请选择电子面单',
@@ -643,6 +657,7 @@ export default {
       const allServiceType = this.sheetAllIncrement.map(item => item.serviceType) || []
       const failedIncrement = this.orderIncrementInfos.filter(i => !allServiceType.includes(i.serviceType))
       if (failedIncrement.length > 0) {
+        uni.hideLoading()
         uni.showToast({
           title: `该面单不支持${failedIncrement.map(i => i.serviceName).join(',')}增值服务,请重新选择面单打印。`,
           icon: 'none',
@@ -650,6 +665,7 @@ export default {
         })
         return
       }
+      // uni.hideLoading()
       if (this.isGetMail) {
         this.getMailInfo('getMail')
       } else if (this.isCourier) {
@@ -660,9 +676,15 @@ export default {
       if (item && item.event) {
         this.$emit(item.event)
       }
-    }, 1000),
+    },
     sendToCourier() {
+      uni.showLoading({
+        title: '提交中...',
+        mask: true
+      })
+      console.log('sendToCourier this.selectSheet========', this.selectSheet)
       if (!this.selectSheet) {
+        uni.hideLoading()
         uni.showToast({
           title: '请选择业务员',
           icon: 'none',
@@ -724,6 +746,7 @@ export default {
       console.log('this.printData.length====', this.printData.length)
       console.log('orderIds.length====', orderIds.length)
       if (this.printData.length === agentOrder.length) {
+        uni.hideLoading()
         uni.showModal({
           title: '提示',
           content: '您的订单已提交给供货商，不可提交给快递员',
@@ -734,6 +757,7 @@ export default {
         return
       }
       if (this.printData.length !== orderIds.length) {
+        uni.hideLoading()
         uni.showModal({
           title: '提示',
           content:
@@ -755,10 +779,6 @@ export default {
       this.onBatSubmitCourier(appreciationList, orderIds)
     },
     onBatSubmitCourier(appreciationList, orderIds) {
-      uni.showLoading({
-        title: '提交中...',
-        mask: true
-      })
       // 生成掌中通运单
       zztOrderNumberBat({
         appreciationParmInfos: JSON.stringify(appreciationList),
@@ -877,7 +897,12 @@ export default {
         })
     },
     async printAllOrder() {
+      uni.showLoading({
+        title: '打印中...',
+        mask: true
+      })
       if (!app.globalData.store.getters.userLastPrinter || !app.globalData.store.getters.connectedPrinter) {
+        uni.hideLoading()
         uni.showModal({
           title: '提示',
           content: '请连接打印机后再打印',
@@ -887,6 +912,7 @@ export default {
       }
       if (this.isOnline && !this.isRepeat && !(this.printData.length === 1 && this.printData[0].billInfo)) {
         if (!this.selectAddress || (this.selectAddress && !this.selectAddress.id)) {
+          uni.hideLoading()
           uni.showModal({
             title: '提示',
             content: '线上电子面单必须选择寄件人地址才可打印',
@@ -895,10 +921,10 @@ export default {
           return false
         }
       }
-      uni.showLoading({
-        title: '打印中...',
-        mask: true
-      })
+      // uni.showLoading({
+      //   title: '打印中...',
+      //   mask: true
+      // })
       const orderIds = this.printData.map(item => {
         return item.kdgjOrderId
       })
@@ -1454,6 +1480,10 @@ export default {
       uni.hideLoading()
     },
     async getMailInfo(popType) {
+      uni.showLoading({
+        title: '取号中...',
+        mask: true
+      })
       const orderIds = this.printData.map(item => item.kdgjOrderId) || []
       const selectedService = this.selectIncrements?.map(j => j.serviceType) || []
       // 如果是获取面单则无需校验，如果是底部打印则进行密钥签收校验
@@ -1466,6 +1496,7 @@ export default {
             // 先进行密钥签收判断，再进行手机号校验
             for (let i = 0; i < choicePhoneList.length; i++) {
               if (!choicePhoneList[i]) {
+                uni.hideLoading()
                 uni.showToast({
                   title: '密钥签收服务要求收件人手机号不能为空',
                   mask: true,
@@ -1478,6 +1509,7 @@ export default {
           else if (popType === 'getMail') {
             const phoneNum = this.printData[0].receiver?.recMobile
             if (!phoneNum) {
+              uni.hideLoading()
               uni.showToast({
                 title: '密钥签收服务要求收件人手机号不能为空',
                 mask: true,
@@ -1539,7 +1571,6 @@ export default {
         orderPlatformId: 'LocalStoreApp',
         payType
       }
-      uni.showLoading()
       const res = await getBillCodeAheadApi(param)
       uni.hideLoading()
       if (res.status) {

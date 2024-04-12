@@ -672,6 +672,7 @@ export default {
         }
       } else if (!isMobileOrTelS(phone)) {
         errTel = '手机号格式有误'
+        getApp().globalData.zcatTrack('手机号格式有误', phone)
         this.errMsgObj = {
           ...this.errMsgObj,
           errTel
