@@ -12,85 +12,7 @@
         <!--        </view>-->
         <!--      </view>-->
         <template v-for="item in incrementList">
-          <view v-if="isShowDaoItem(item)" class="item">
-            <view class="item-wrap">
-              <view class="item-title">到付</view>
-              <view v-if="isShowDaoSwitch" class="item-value">
-                <zto-switch
-                  :checked="isDaoFu"
-                  :is-disabled="calExclusionService.includes(item.serviceType)"
-                  @change="changeSwitch($event, item.serviceType, item)"
-                ></zto-switch>
-              </view>
-              <view v-else class="item-value-txt">
-                到付不可与代收货款、保价、签单返还同时使用
-              </view>
-            </view>
-            <block v-if="isShowDaoSwitch && isDaoFu">
-              <zto-number-input
-                v-model="daofuMoney"
-                :types="'daofu'"
-                :tips="'到付金额最多支持200元'"
-                :errorTips="errorDaoTips"
-                :placeholdStr="'1<到付金额(￥)≤200，小数点后2位'"
-                :max="200"
-                @input="getInput($event, item.serviceType)"
-              ></zto-number-input>
-            </block>
-          </view>
-          <view v-else-if="isShowDaiItem(item)" class="item">
-            <view class="item-wrap">
-              <view class="item-title">代收货款</view>
-              <view v-if="isShowDaiSwitch" class="item-value">
-                <zto-switch
-                  :checked="isDaiShou"
-                  :is-disabled="calExclusionService.includes(item.serviceType)"
-                  @change="changeSwitch($event, item.serviceType, item)"
-                ></zto-switch>
-              </view>
-              <view v-else class="item-value-txt">
-                代收货款不可与到付同时使用
-              </view>
-            </view>
-            <block v-if="isShowDaiSwitch && isDaiShou">
-              <zto-number-input
-                v-model="daishouMoney"
-                :types="'daishou'"
-                :tips="'代收金额最多支持一万元'"
-                :errorTips="errorDaiTips"
-                :placeholdStr="'1<代收金额(￥)≤10000，小数点后2位'"
-                @input="getInput($event, item.serviceType)"
-              ></zto-number-input>
-            </block>
-          </view>
-
-          <view v-else-if="isShowBaoItem(item)" class="item">
-            <view class="item-wrap">
-              <view class="item-title">保价</view>
-              <view v-if="isShowBaoSwitch" class="item-value">
-                <zto-switch
-                  :checked="isBaojia"
-                  :is-disabled="calExclusionService.includes(item.serviceType)"
-                  @change="changeSwitch($event, item.serviceType, item)"
-                ></zto-switch>
-              </view>
-              <view v-else class="item-value-txt">
-                保价不可与到付同时使用
-              </view>
-            </view>
-            <block v-if="isShowBaoSwitch && isBaojia">
-              <zto-number-input
-                v-model="baojiaMoney"
-                :types="'baojia'"
-                :tips="'保价金额最多支持三万元'"
-                :errorTips="errorBaoTips"
-                :placeholdStr="'1<保价金额(￥)≤30000，仅支持整数'"
-                :max="30000"
-                @input="getInput($event, item.serviceType)"
-              ></zto-number-input>
-            </block>
-          </view>
-          <view v-else class="item">
+          <view class="item">
             <view class="item-wrap">
               <view class="item-title">{{ item.serviceName }}</view>
               <view v-if="!calExclusionService.includes(item.serviceType)" class="item-value">
@@ -100,9 +22,90 @@
                   @change="changeSwitch($event, item.serviceType, item)"
                 ></zto-switch>
               </view>
-              <view v-else class="disabled-text">{{ showDisabledTips(item) }}</view>
+              <view v-else class="item-value-txt">
+                {{ showDisabledTips(item) }}
+              </view>
             </view>
+            <block v-if="item.parmInfos && item.parmInfos.length > 0 && item.isChecked">
+              <view v-for="service in item.parmInfos">
+                <zto-number-input
+                  v-if="service.parmType === 'number'"
+                  v-model="item.inputMoney"
+                  :types="serviceInfo[item.serviceType].types"
+                  :tips="serviceInfo[item.serviceType].tips"
+                  :errorTips="item.errorTips"
+                  :placeholdStr="serviceInfo[item.serviceType].placeholdStr"
+                  :max="serviceInfo[item.serviceType].max"
+                  @input="getInput($event, item)"
+                ></zto-number-input>
+              </view>
+            </block>
           </view>
+          <!--          <view v-else-if="isShowDaiItem(item)" class="item">-->
+          <!--            <view class="item-wrap">-->
+          <!--              <view class="item-title">代收货款</view>-->
+          <!--              <view v-if="isShowDaiSwitch" class="item-value">-->
+          <!--                <zto-switch-->
+          <!--                  :checked="isDaiShou"-->
+          <!--                  :is-disabled="calExclusionService.includes(item.serviceType)"-->
+          <!--                  @change="changeSwitch($event, item.serviceType, item)"-->
+          <!--                ></zto-switch>-->
+          <!--              </view>-->
+          <!--              <view v-else class="item-value-txt">-->
+          <!--                代收货款不可与到付同时使用-->
+          <!--              </view>-->
+          <!--            </view>-->
+          <!--            <block v-if="isShowDaiSwitch && isDaiShou">-->
+          <!--              <zto-number-input-->
+          <!--                v-model="daishouMoney"-->
+          <!--                :types="'daishou'"-->
+          <!--                :tips="'代收金额最多支持一万元'"-->
+          <!--                :errorTips="errorDaiTips"-->
+          <!--                :placeholdStr="'1<代收金额(￥)≤10000，小数点后2位'"-->
+          <!--                @input="getInput($event, item.serviceType)"-->
+          <!--              ></zto-number-input>-->
+          <!--            </block>-->
+          <!--          </view>-->
+
+          <!--          <view v-else-if="isShowBaoItem(item)" class="item">-->
+          <!--            <view class="item-wrap">-->
+          <!--              <view class="item-title">保价</view>-->
+          <!--              <view v-if="isShowBaoSwitch" class="item-value">-->
+          <!--                <zto-switch-->
+          <!--                  :checked="isBaojia"-->
+          <!--                  :is-disabled="calExclusionService.includes(item.serviceType)"-->
+          <!--                  @change="changeSwitch($event, item.serviceType, item)"-->
+          <!--                ></zto-switch>-->
+          <!--              </view>-->
+          <!--              <view v-else class="item-value-txt">-->
+          <!--                保价不可与到付同时使用-->
+          <!--              </view>-->
+          <!--            </view>-->
+          <!--            <block v-if="isShowBaoSwitch && isBaojia">-->
+          <!--              <zto-number-input-->
+          <!--                v-model="baojiaMoney"-->
+          <!--                :types="'baojia'"-->
+          <!--                :tips="'保价金额最多支持三万元'"-->
+          <!--                :errorTips="errorBaoTips"-->
+          <!--                :placeholdStr="'1<保价金额(￥)≤30000，仅支持整数'"-->
+          <!--                :max="30000"-->
+          <!--                @input="getInput($event, item.serviceType)"-->
+          <!--              ></zto-number-input>-->
+          <!--            </block>-->
+          <!--          </view>-->
+          <!--          <view v-else class="item">-->
+          <!--            <view class="item-wrap">-->
+          <!--              <view class="item-title">{{ item.serviceName }}</view>-->
+          <!--              <view v-if="!calExclusionService.includes(item.serviceType)" class="item-value">-->
+          <!--                <zto-switch-->
+          <!--                  :checked="item.isChecked"-->
+          <!--                  :is-disabled="calExclusionService.includes(item.serviceType)"-->
+          <!--                  @change="changeSwitch($event, item.serviceType, item)"-->
+          <!--                ></zto-switch>-->
+          <!--              </view>-->
+          <!--              <view v-else class="disabled-text">{{ showDisabledTips(item) }}</view>-->
+          <!--            </view>-->
+          <!--          </view>-->
         </template>
       </view>
       <view class="bottom-btn">
@@ -134,7 +137,39 @@ export default {
       baojiaMoney: '',
       errorDaiTips: '',
       errorDaoTips: '',
-      errorBaoTips: ''
+      errorBaoTips: '',
+      serviceInfo: {
+        [SERVICE_TYPE.BAO_JIA]: {
+          types: 'baojia',
+          tips: '保价金额最多支持三万元',
+          placeholdStr: '1<保价金额(￥)≤30000，仅支持整数',
+          max: 30000
+        },
+        [SERVICE_TYPE.DAI_SHOU]: {
+          types: 'daishou',
+          tips: '代收金额最多支持一万元',
+          placeholdStr: '1<代收金额(￥)≤10000，小数点后2位',
+          max: 10000
+        },
+        [SERVICE_TYPE.T1_COLLECTION]: {
+          types: 'daishou',
+          tips: '代收金额最多支持一万元',
+          placeholdStr: '1<代收金额(￥)≤10000，小数点后2位',
+          max: 10000
+        },
+        [SERVICE_TYPE.T3_COLLECTION]: {
+          types: 'daishou',
+          tips: '代收金额最多支持一万元',
+          placeholdStr: '1<代收金额(￥)≤10000，小数点后2位',
+          max: 10000
+        },
+        [SERVICE_TYPE.DAO_FU]: {
+          types: 'daofu',
+          tips: '到付金额最多支持200元',
+          placeholdStr: '1<到付金额(￥)≤200，小数点后2位',
+          max: 200
+        }
+      }
     }
   },
   computed: {
@@ -202,7 +237,9 @@ export default {
       let msg = ''
       if ([SERVICE_TYPE.BIAO_KUAI, SERVICE_TYPE.TE_KUAI, SERVICE_TYPE.ZUN_XIANG].includes(item.serviceType)) {
         msg = '中通好快/标快 /飞快不可同时使用'
-      } else if ([SERVICE_TYPE.DAI_SHOU].includes(item.serviceType)) {
+      } else if (
+        [SERVICE_TYPE.DAI_SHOU, SERVICE_TYPE.T1_COLLECTION, SERVICE_TYPE.T3_COLLECTION].includes(item.serviceType)
+      ) {
         msg = '代收货款不可与到付同时使用'
       } else if ([SERVICE_TYPE.DAO_FU].includes(item.serviceType)) {
         msg = '到付不可与代收货款、保价、签单返还同时使用'
@@ -281,53 +318,92 @@ export default {
         })
         return false
       }
-      if (this.isDaiShou && !this.daishouMoney && this.daishouMoney !== 0) {
-        this.errorDaiTips = '请填写代收金额'
+
+      const daiShouService = this.incrementList?.findIndex(i => i.isChecked && i.serviceType === SERVICE_TYPE.DAI_SHOU)
+      if (daiShouService > -1 && !this.incrementList[daiShouService].inputMoney) {
+        this.$set(this.incrementList[daiShouService], 'errorTips', '请填写代收金额')
+        // this.incrementList[daiShouService].errorTips = '请填写代收金额'
         return
       }
       if (
-        this.isDaiShou &&
-        (this.daishouMoney || this.daishouMoney === 0) &&
-        (this.daishouMoney <= 1 || this.daishouMoney > 10000)
+        daiShouService > -1 &&
+        this.incrementList[daiShouService].inputMoney &&
+        (this.incrementList[daiShouService].inputMoney <= 1 || this.incrementList[daiShouService].inputMoney > 10000)
       ) {
         showTip('1<代收金额(￥)≤10000，小数点后2位', '', 2000)
         return
       }
-
-      if (this.isBaojia && !this.baojiaMoney && this.baojiaMoney !== 0) {
-        this.errorBaoTips = '请填写保价金额'
+      const daiShouT1Service = this.incrementList?.findIndex(
+        i => i.isChecked && i.serviceType === SERVICE_TYPE.T1_COLLECTION
+      )
+      if (daiShouT1Service > -1 && !this.incrementList[daiShouT1Service].inputMoney) {
+        this.$set(this.incrementList[daiShouT1Service], 'errorTips', '请填写代收T1金额')
+        // this.incrementList[daiShouService].errorTips = '请填写代收金额'
         return
       }
       if (
-        this.isBaojia &&
-        (this.baojiaMoney || this.baojiaMoney === 0) &&
-        (this.baojiaMoney <= 1 || this.baojiaMoney > 30000)
+        daiShouT1Service > -1 &&
+        this.incrementList[daiShouT1Service].inputMoney &&
+        (this.incrementList[daiShouT1Service].inputMoney <= 1 ||
+          this.incrementList[daiShouT1Service].inputMoney > 10000)
+      ) {
+        showTip('1<代收金额(￥)≤10000，小数点后2位', '', 2000)
+        return
+      }
+      const daiShouT3Service = this.incrementList?.findIndex(
+        i => i.isChecked && i.serviceType === SERVICE_TYPE.T3_COLLECTION
+      )
+      if (daiShouT3Service > -1 && !this.incrementList[daiShouT3Service].inputMoney) {
+        this.$set(this.incrementList[daiShouT3Service], 'errorTips', '请填写代收T1金额')
+        // this.incrementList[daiShouService].errorTips = '请填写代收金额'
+        return
+      }
+      if (
+        daiShouT3Service > -1 &&
+        this.incrementList[daiShouT3Service].inputMoney &&
+        (this.incrementList[daiShouT3Service].inputMoney <= 1 ||
+          this.incrementList[daiShouT3Service].inputMoney > 10000)
+      ) {
+        showTip('1<代收金额(￥)≤10000，小数点后2位', '', 2000)
+        return
+      }
+      const baojiaService = this.incrementList?.findIndex(i => i.isChecked && i.serviceType === SERVICE_TYPE.BAO_JIA)
+      if (baojiaService > -1 && !this.incrementList[baojiaService].inputMoney) {
+        this.$set(this.incrementList[baojiaService], 'errorTips', '请填写保价金额')
+        // this.incrementList[baojiaService].errorTips = '请填写保价金额'
+        return
+      }
+      if (
+        baojiaService > -1 &&
+        this.incrementList[baojiaService].inputMoney &&
+        (this.incrementList[baojiaService].inputMoney <= 1 || this.incrementList[baojiaService].inputMoney > 30000)
       ) {
         showTip('1<保价金额(￥)≤30000，仅支持整数', '', 2000)
         return
       }
-
-      if (this.isDaoFu && !this.daofuMoney && this.daofuMoney !== 0) {
-        this.errorDaoTips = '请填写到付金额'
+      const daofuService = this.incrementList?.findIndex(i => i.isChecked && i.serviceType === SERVICE_TYPE.DAO_FU)
+      if (daofuService > -1 && !this.incrementList[daofuService].inputMoney) {
+        this.$set(this.incrementList[daofuService], 'errorTips', '请填写到付金额')
+        // this.incrementList[daofuService].errorTips = '请填写到付金额'
         return
       }
       if (
-        this.isDaoFu &&
-        (this.daofuMoney || this.daofuMoney === 0) &&
-        (this.daofuMoney <= 1 || this.daofuMoney > 200)
+        daofuService > -1 &&
+        this.incrementList[daofuService].inputMoney &&
+        (this.incrementList[daofuService].inputMoney <= 1 || this.incrementList[daofuService].inputMoney > 200)
       ) {
         showTip('1<到付金额(￥)≤200，小数点后2位', '', 2000)
         return
       }
-      this.incrementList.forEach(item => {
-        if (item.serviceType === SERVICE_TYPE.DAI_SHOU) {
-          item.inputMoney = this.daishouMoney || ''
-        } else if (item.serviceType === SERVICE_TYPE.DAO_FU) {
-          item.inputMoney = this.daofuMoney || ''
-        } else if (item.serviceType === SERVICE_TYPE.BAO_JIA) {
-          item.inputMoney = this.baojiaMoney || ''
-        }
-      })
+      // this.incrementList.forEach(item => {
+      //   if (item.serviceType === SERVICE_TYPE.DAI_SHOU) {
+      //     item.inputMoney = this.daishouMoney || ''
+      //   } else if (item.serviceType === SERVICE_TYPE.DAO_FU) {
+      //     item.inputMoney = this.daofuMoney || ''
+      //   } else if (item.serviceType === SERVICE_TYPE.BAO_JIA) {
+      //     item.inputMoney = this.baojiaMoney || ''
+      //   }
+      // })
       console.log('this.incrementList=====', this.incrementList)
       uni.setStorageSync('selectIncrement', this.incrementList)
       app.globalData.store.dispatch('setState', { selectIncrement: this.incrementList })
@@ -346,16 +422,17 @@ export default {
         this.incrementList.forEach(item => {
           this.selectIncrements.forEach(i => {
             if (i.serviceType === item.serviceType && i.isChecked) {
-              if (item.serviceType === SERVICE_TYPE.DAI_SHOU) {
-                this.daishouMoney = i.inputMoney || ''
-                this.isDaiShou = true
-              } else if (item.serviceType === SERVICE_TYPE.DAO_FU && i.isChecked) {
-                this.daofuMoney = i.inputMoney || ''
-                this.isDaoFu = true
-              } else if (item.serviceType === SERVICE_TYPE.BAO_JIA && i.isChecked) {
-                this.baojiaMoney = i.inputMoney || ''
-                this.isBaojia = true
-              }
+              // if (item.serviceType === SERVICE_TYPE.DAI_SHOU) {
+              //   this.daishouMoney = i.inputMoney || ''
+              //   this.isDaiShou = true
+              // } else if (item.serviceType === SERVICE_TYPE.DAO_FU && i.isChecked) {
+              //   this.daofuMoney = i.inputMoney || ''
+              //   this.isDaoFu = true
+              // } else if (item.serviceType === SERVICE_TYPE.BAO_JIA && i.isChecked) {
+              //   this.baojiaMoney = i.inputMoney || ''
+              //   this.isBaojia = true
+              // }
+              this.$set(item, 'inputMoney', i.inputMoney || '')
               this.$set(item, 'isChecked', i.isChecked || false)
             }
           })
@@ -373,47 +450,51 @@ export default {
       return item.serviceType === SERVICE_TYPE.DAI_SHOU
     },
     changeSwitch(checked, type, data) {
-      if (type === SERVICE_TYPE.DAI_SHOU) {
-        this.isDaiShou = checked
-        if (!checked) {
-          this.daishouMoney = ''
-          this.errorDaiTips = ''
-        }
-      } else if (type === SERVICE_TYPE.DAO_FU) {
-        this.isDaoFu = checked
-        if (!checked) {
-          this.daofuMoney = ''
-          this.errorDaoTips = ''
-        }
-      } else if (type === SERVICE_TYPE.BAO_JIA) {
-        this.isBaojia = checked
-        if (!checked) {
-          this.baojiaMoney = ''
-          this.errorBaoTips = ''
-        }
-      }
+      // if (type === SERVICE_TYPE.DAI_SHOU) {
+      //   this.isDaiShou = checked
+      //   if (!checked) {
+      //     this.daishouMoney = ''
+      //     this.errorDaiTips = ''
+      //   }
+      // } else if (type === SERVICE_TYPE.DAO_FU) {
+      //   this.isDaoFu = checked
+      //   if (!checked) {
+      //     this.daofuMoney = ''
+      //     this.errorDaoTips = ''
+      //   }
+      // } else if (type === SERVICE_TYPE.BAO_JIA) {
+      //   this.isBaojia = checked
+      //   if (!checked) {
+      //     this.baojiaMoney = ''
+      //     this.errorBaoTips = ''
+      //   }
+      // }
       // this.$set(data, 'isChecked', checked)
       this.$nextTick(() => {
         this.$set(data, 'isChecked', checked)
       })
     },
-    getInput(e, type) {
-      if (type === SERVICE_TYPE.DAI_SHOU) {
-        this.daishouMoney = e
-        if (e) {
-          this.errorDaiTips = ''
-        }
-      } else if (type === SERVICE_TYPE.DAO_FU) {
-        this.daofuMoney = e
-        if (e) {
-          this.errorDaoTips = ''
-        }
-      } else if (type === SERVICE_TYPE.BAO_JIA) {
-        this.baojiaMoney = e
-        if (e) {
-          this.errorBaoTips = ''
-        }
+    getInput(e, item) {
+      item.inputMoney = e
+      if (e) {
+        item.errorTips = ''
       }
+      // if (type === SERVICE_TYPE.DAI_SHOU) {
+      //   this.daishouMoney = e
+      //   if (e) {
+      //     this.errorDaiTips = ''
+      //   }
+      // } else if (type === SERVICE_TYPE.DAO_FU) {
+      //   this.daofuMoney = e
+      //   if (e) {
+      //     this.errorDaoTips = ''
+      //   }
+      // } else if (type === SERVICE_TYPE.BAO_JIA) {
+      //   this.baojiaMoney = e
+      //   if (e) {
+      //     this.errorBaoTips = ''
+      //   }
+      // }
     }
   }
 }
