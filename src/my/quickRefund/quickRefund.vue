@@ -312,14 +312,14 @@ export default {
       if (norFormParam.imageArray && norFormParam.imageArray.length > 0) {
         mediaResourceList = norFormParam.imageArray.map(ele => ele.name)
       }
-      const description = ``
+      const description = `此件发现【丢失】，期望理赔${norFormParam.refundMoney}元，快件内物品${norFormParam.goodsInfo},麻烦尽快核实。${norFormParam.description}`
       if (validBillCode && validateRes) {
         try {
           const { status, message } = await createWorkOrderApi({
             mediaResourceList,
             itemName: norFormParam.goodsInfo,
             claimAmount: norFormParam.refundMoney,
-            description: norFormParam.description,
+            description: description,
             linkManPhone: norFormParam.phone,
             billCode: this.refundObj.billCode,
             orderType: 'claim_loss'
@@ -366,7 +366,7 @@ export default {
         return false
       }
 
-      if (['ing_has_crm_and_has_account', 'ing_not_crm_and_has_account'].includes(messageCode)) {
+      if (['ing_has_crm_and_has_account', 'ing_not_crm_and_has_account','show_work_order'].includes(messageCode)) {
         // 设置收款账户
         uni.showModal({
           content: messageDesc,
@@ -391,7 +391,6 @@ export default {
       if (
         messageCode === 'verify_with_site' ||
         messageCode === 'has_crm_and_has_account' ||
-        messageCode === 'show_work_order' ||
         messageCode === 'set_collection_account'
       ) {
         // 查看工单详情
