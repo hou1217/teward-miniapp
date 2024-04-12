@@ -4,10 +4,10 @@
     <view class="notice">中通快递管家知道您的身份，可以更好的为您服务</view>
     <view class="labelBox">
       <view
-        :class="item.isActive ? 'labelItem labelItemActive' : 'labelItem'"
-        @tap="selectLabel(index)"
         v-for="(item, index) in identityLabel"
         :key="index"
+        :class="item.isActive ? 'labelItem labelItemActive' : 'labelItem'"
+        @tap="selectLabel(index)"
       >
         {{ item.label }}
       </view>
@@ -18,6 +18,7 @@
 
 <script>
 import { getCustomerUserInfoV2, saveUserTags } from '../../../../utils/service'
+
 const app = getApp()
 const IDENTIFYlIST = {
   微商: 0,
@@ -101,7 +102,7 @@ export default {
   /**
    * 生命周期函数--监听页面显示
    */
-  onShow: function() {
+  onShow() {
     this.setData({
       userId: app.globalData.store.getters.userId
     })

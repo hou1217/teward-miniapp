@@ -2,20 +2,20 @@
   <!-- pagesPackage/agentModel/mySupplier/mySupplier.wxml -->
   <view class="mySupplier">
     <!-- 暂无供货商信息 -->
-    <view class="QRCodeBox" v-if="supplierList.length === 0">
+    <view v-if="supplierList.length === 0" class="QRCodeBox">
       <view class="addAgentPrompt wordWrap">扫码加入他人的代理，可共享对方的商品并可提交订单给他</view>
       <image src="https://fscdn.zto.com/fs8/M05/D1/96/wKhBD14XJ-CAeIVSAABcZLkltVk690.png"></image>
       <view>暂无供货商</view>
     </view>
 
     <!-- 我的供货商列表 -->
-    <view class="mySupplierList" v-if="supplierList.length > 0">
+    <view v-if="supplierList.length > 0" class="mySupplierList">
       <view
-        :class="'mySupplierItem ' + (supplierItem.id === item.id ? 'borderStyle' : '')"
-        @tap.stop.prevent="selectedSupplier"
-        :data-item="item"
         v-for="(item, index) in supplierList"
         :key="index"
+        :class="'mySupplierItem ' + (supplierItem.id === item.id ? 'borderStyle' : '')"
+        :data-item="item"
+        @tap.stop.prevent="selectedSupplier"
       >
         <view class="itemCon" :data-item="item">
           <view :class="'userAgentCon ' + (item.status === 0 ? 'greyColor' : '')">
@@ -23,21 +23,21 @@
             <view class="agentCon">
               <view class="userName">{{ item.wxNickname }}</view>
               <view class="companyName">{{ item.companyName }}</view>
-              <view class="agentDate" v-if="item.status === 1">{{ item.cooperationTime }}</view>
-              <view class="agentDate" v-if="item.status === 0">{{ item.endTime }}</view>
+              <view v-if="item.status === 1" class="agentDate">{{ item.cooperationTime }}</view>
+              <view v-if="item.status === 0" class="agentDate">{{ item.endTime }}</view>
             </view>
           </view>
-          <view class="agentState" v-if="item.status === 1">已合作</view>
-          <view class="agentState" v-if="item.status === 0">已终止</view>
+          <view v-if="item.status === 1" class="agentState">已合作</view>
+          <view v-if="item.status === 0" class="agentState">已终止</view>
         </view>
       </view>
       <view v-if="supplierList.length !== 0">
-        <view class="loadOver" v-if="!allData">数据已加载完全</view>
-        <view class="loadOver" v-if="allData">上拉加载更多...</view>
+        <view v-if="!allData" class="loadOver">数据已加载完全</view>
+        <view v-if="allData" class="loadOver">上拉加载更多...</view>
       </view>
     </view>
 
-    <view class="invitationAgentBox" v-if="supplierList.length !== 0">
+    <view v-if="supplierList.length !== 0" class="invitationAgentBox">
       <button class="invitationAgentBtn" @tap.stop.prevent="submitSelected">确定</button>
     </view>
   </view>
@@ -46,6 +46,7 @@
 <script>
 // pagesPackage/agentModel/mySupplier/mySupplier.js
 import { querySupplierInfo } from '../../../utils/service'
+
 export default {
   data() {
     return {
@@ -69,11 +70,11 @@ export default {
   },
   /**
    * 生命周期函数--监听页面加载
-   */ onLoad: function(options) {},
+   */ onLoad(options) {},
   /**
    * 生命周期函数--监听页面显示
    */
-  onShow: function() {
+  onShow() {
     this.setData({
       supplierList: [],
       pageNum: 1
@@ -83,7 +84,7 @@ export default {
   /**
    * 页面相关事件处理函数--监听用户下拉动作
    */
-  onPullDownRefresh: function() {
+  onPullDownRefresh() {
     this.setData({
       supplierList: [],
       pageNum: 1
@@ -94,9 +95,9 @@ export default {
   /**
    * 页面上拉触底事件的处理函数
    */
-  onReachBottom: function() {
+  onReachBottom() {
     let pageNum = this.pageNum
-    let total = this.total
+    const total = this.total
     pageNum++
 
     if (pageNum <= Math.ceil(total / 10)) {
@@ -110,19 +111,19 @@ export default {
   /**
    * 用户点击右上角分享
    */
-  onShareAppMessage: function() {},
+  onShareAppMessage() {},
   methods: {
     // 选择供货商
-    selectedSupplier: function(e) {
-      let item = e.currentTarget.dataset.item
+    selectedSupplier(e) {
+      const item = e.currentTarget.dataset.item
       this.setData({
         supplierItem: item
       })
     },
 
     // 确定选择供货商
-    submitSelected: function() {
-      let item = this.supplierItem
+    submitSelected() {
+      const item = this.supplierItem
 
       if (!item) {
         uni.showToast({
@@ -153,7 +154,7 @@ export default {
           confirmText: '查看详情',
           cancelColor: '#333333',
           confirmColor: '#0659EE',
-          success: function(res) {
+          success(res) {
             if (res.confirm) {
               const supplierItem = JSON.stringify({
                 agentInfoVo: {
