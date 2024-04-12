@@ -319,7 +319,7 @@ export default {
             mediaResourceList,
             itemName: norFormParam.goodsInfo,
             claimAmount: norFormParam.refundMoney,
-            description: description,
+            description,
             linkManPhone: norFormParam.phone,
             billCode: this.refundObj.billCode,
             orderType: 'claim_loss'
@@ -366,7 +366,7 @@ export default {
         return false
       }
 
-      if (['ing_has_crm_and_has_account', 'ing_not_crm_and_has_account','show_work_order'].includes(messageCode)) {
+      if (['ing_has_crm_and_has_account', 'ing_not_crm_and_has_account', 'show_work_order'].includes(messageCode)) {
         // 设置收款账户
         uni.showModal({
           content: messageDesc,
