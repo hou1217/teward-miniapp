@@ -179,6 +179,10 @@ export default {
           label: '线下'
         },
         {
+          value: 'LocalStore',
+          label: '门店'
+        },
+        {
           value: 'LuBan',
           label: '抖音'
         },
