@@ -1032,10 +1032,9 @@
           "path": "afterSalesDetail/mediaPlay",
           "style": {
             "enablePullDownRefresh": false,
-            "navigationBarTitleText": "",
+            "navigationBarTitleText": "媒体播放",
             "navigationBarTextStyle": "black",
-            "navigationBarBackgroundColor": "#FFF",
-            "navigationStyle": "custom"
+            "navigationBarBackgroundColor": "#FFF"
           }
         },
         {
