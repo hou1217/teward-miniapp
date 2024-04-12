@@ -173,7 +173,7 @@ export default {
     },
     channelName: {
       type: String,
-      default: '发起渠道'
+      default: '我发起'
     }
   },
   data() {
@@ -186,6 +186,11 @@ export default {
         {
           name: '全部',
           channel: null,
+          selected: false
+        },
+        {
+          name: '我发起',
+          channel: 3,
           selected: true
         },
         {

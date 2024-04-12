@@ -12,6 +12,17 @@
                 src="https://fscdn.zto.com/fs21/M02/19/E5/CgRRhGOOkdqAFIbPAAADrI_xIj0842.png"
               ></image>
             </view>
+            <zto-tooltip v-if="!item.bindEleNo" :visible.sync="item.showTips">
+              <image
+                class="account-count-img"
+                src="https://fscdn.zto.com/fs41/M0B/12/94/CgRRbWTsFN6AKEtxAAAGoumuHDk486.png"
+                mode="aspectFit"
+                @tap.stop="changeTips"
+              ></image>
+              <view slot="content" class="contentty"
+                >有{{ afterNum }}个售后工单，点击<text @tap.stop="onBind">去绑单</text>查看</view
+              >
+            </zto-tooltip>
           </view>
         </view>
 
@@ -51,6 +62,7 @@
 <script>
 import { copyInfo, showTip } from '@/utils/util'
 import { afterSalesCommon } from '@/my/mixins/afterSalesCommon'
+import { queryWorkOrderCountByEleNoApi } from '@/utils/afterSaleApi'
 
 export default {
   name: 'chargeItem',
@@ -66,13 +78,56 @@ export default {
     index: {
       type: Number,
       default: 0
+    },
+    itemIndex: {
+      type: Number,
+      default: 0
+    },
+    range: {
+      type: Array,
+      default: () => []
     }
   },
   data() {
-    return {}
+    return {
+      afterNum: 0
+    }
   },
   computed: {},
   methods: {
+    async changeTips() {
+      let showTips = false
+      if (this.item.showTips) {
+        const newItem = { ...this.item, showTips, itemIndex: this.itemIndex }
+        this.$emit('changeTipsStatus', newItem)
+        return
+      }
+      let rangeTime = JSON.parse(JSON.stringify(this.range))
+      if (Array.isArray(rangeTime) && rangeTime.length === 1) {
+        const date = rangeTime[0]
+        rangeTime.push(date)
+      } else if (Array.isArray(rangeTime) && rangeTime.length !== 2) {
+        const temp = dayjs(new Date()).format('YYYY-MM-DD')
+        rangeTime = [temp, temp]
+      }
+      const { status, result } = await queryWorkOrderCountByEleNoApi({
+        billCode: this.item.billCode,
+        startTime: `${rangeTime[0]}`.replace(/-/g, ''),
+        endTime: `${rangeTime[1]}`.replace(/-/g, '')
+      })
+      if (status) {
+        this.afterNum = result || 0
+        showTips = true
+        const newItem = { ...this.item, showTips, itemIndex: this.itemIndex }
+        this.$emit('changeTipsStatus', newItem)
+      }
+    },
+    onBind() {
+      this.changeTips()
+      uni.navigateTo({
+        url: `/pagesPackage/center/page/eFace/eFace?fromPage=afterSale&companyId=${this.item.partnerId}`
+      })
+    },
     // 复制单号
     copyCode(waybill) {
       if (!waybill) return
