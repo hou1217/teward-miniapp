@@ -80,13 +80,20 @@ export default {
             })
             uni.hideLoading()
             this.flag = true
-            if (this.options.from === 'scan' || this.options.from === 'ztoopen' || this.options.action === 'openKeFu') {
+            if (
+              this.options.from === 'scan' ||
+              this.options.from === 'ztoopen' ||
+              this.options.action === 'openKeFu' ||
+              this.options.shevlesCode
+            ) {
               uni.navigateBack({
                 delta: -2
               })
               const lastPage = getCurrentPages()[getCurrentPages().length - 3]
               lastPage.onLoad(
-                this.options.from === 'scan' || this.options.from === 'ztoopen' ? { scene: this.options.scene } : {}
+                this.options.from === 'scan' || this.options.from === 'ztoopen'
+                  ? { scene: this.options.scene }
+                  : { ...this.options }
               )
             } else {
               uni.reLaunch({
@@ -133,13 +140,20 @@ export default {
                 })
                 uni.hideLoading()
                 this.flag = true
-                if (this.options.from === 'scan' || this.options.from === 'ztoopen') {
+                if (
+                  this.options.from === 'scan' ||
+                  this.options.from === 'ztoopen' ||
+                  this.options.action === 'openKeFu' ||
+                  this.options.shevlesCode
+                ) {
                   uni.navigateBack({
                     delta: -2
                   })
                   const lastPage = getCurrentPages()[getCurrentPages().length - 3]
                   lastPage.onLoad(
-                    this.options.from === 'scan' || this.options.from === 'ztoopen' ? { scene: this.options.scene } : {}
+                    this.options.from === 'scan' || this.options.from === 'ztoopen'
+                      ? { scene: this.options.scene }
+                      : { ...this.options }
                   )
                 } else {
                   uni.reLaunch({
