@@ -248,9 +248,8 @@ export default {
 
       if (expressInfo.billCode) {
         uni.navigateTo({
-          url: `/pagesPackage/orderWay/index?billCode=${expressInfo.billCode}&expressNo=${
-            expressInfo.expressNo
-          }&phone=${expressInfo.sendMobile || expressInfo.recMobile}`
+          url: `/pagesPackage/orderWay/index?billCode=${expressInfo.billCode}&expressNo=${expressInfo.expressNo ||
+            ''}&phone=${expressInfo.sendMobile || expressInfo.recMobile}`
         })
       }
     },

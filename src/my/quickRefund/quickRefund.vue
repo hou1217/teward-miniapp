@@ -168,6 +168,20 @@ export default {
   onShow() {},
   onUnload() {},
   methods: {
+    initForm() {
+      this.refundObj = {
+        billCode: '',
+        goodsInfo: ''
+      }
+      this.errMsgObj = {
+        errBillCode: null,
+        errGoodsInfo: null,
+        errPhone: null,
+        errRefundMoney: null
+      }
+      this.billInfos = {}
+      this.bindSheet = null
+    },
     onBlurBillCode() {
       this.$set(this.errMsgObj, 'errBillCode', '')
       const validBillCode = this.validBillCode()
@@ -201,6 +215,7 @@ export default {
       this.$set(this.focusObj, 'isFocusBillCode', false)
     },
     showBindSheet(error) {
+      const that = this
       if (error.statusCode === 502) {
         uni.showModal({
           title: '当前运单对应的电子面单号暂未绑定，请绑定后重试',
@@ -213,9 +228,8 @@ export default {
               })
             } else {
               console.log('用户取消了绑单')
-              this.$set(this.refundObj, 'billCode', '')
-              this.$set(this.errMsgObj, 'errBillCode', null)
             }
+            that.initForm()
           }
         })
       } else {
@@ -267,6 +281,7 @@ export default {
             title: '发起成功',
             icon: 'none'
           })
+          this.initForm()
           setTimeout(() => {
             uni.navigateTo({
               url: `/my/afterSalesList/index`
@@ -344,8 +359,7 @@ export default {
             if (res.confirm) {
               that.isFastRefund = false
             } else {
-              that.$set(this.refundObj, 'billCode', '')
-              that.$set(this.errMsgObj, 'errBillCode', null)
+              that.initForm()
             }
           }
         })
@@ -364,10 +378,8 @@ export default {
           success(res) {
             if (res.confirm) {
               that.goDetail()
-            } else {
-              that.$set(this.refundObj, 'billCode', '')
-              that.$set(this.errMsgObj, 'errBillCode', null)
             }
+            that.initForm()
           }
         })
         return false
@@ -379,9 +391,9 @@ export default {
         return false
       }
       if (
-        messageCode === 'show_work_order' ||
         messageCode === 'verify_with_site' ||
-        messageCode === 'has_crm_and_has_account'
+        messageCode === 'has_crm_and_has_account' ||
+        messageCode === 'show_work_order'
       ) {
         // 查看工单详情
         uni.showModal({
@@ -392,10 +404,8 @@ export default {
           success(res) {
             if (res.confirm) {
               that.goDetail()
-            } else {
-              that.$set(this.refundObj, 'billCode', '')
-              that.$set(this.errMsgObj, 'errBillCode', null)
             }
+            that.initForm()
           }
         })
         return false
@@ -450,8 +460,7 @@ export default {
               if (res.confirm) {
                 that.isFastRefund = false
               } else {
-                that.$set(this.refundObj, 'billCode', '')
-                that.$set(this.errMsgObj, 'errBillCode', null)
+                that.initForm()
               }
             }
           })
@@ -464,10 +473,8 @@ export default {
             success(res) {
               if (res.confirm) {
                 that.goDetail()
-              } else {
-                that.$set(this.refundObj, 'billCode', '')
-                that.$set(this.errMsgObj, 'errBillCode', null)
               }
+              that.initForm()
             }
           })
         }
@@ -502,12 +509,13 @@ export default {
         const { status, message } = await urgentWorkOrderApi({ workCode, billCode, incidentId })
         if (status) {
           uni.showToast({
-            title: '已经催处理了',
+            title: '催处理成功',
             icon: 'none'
           })
         } else {
           uni.showToast(message)
         }
+        this.initForm()
       } catch (error) {}
     },
     // 物品信息查询
