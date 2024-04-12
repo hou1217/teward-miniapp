@@ -176,8 +176,8 @@
         <view class="bottomRight">
           <view
             v-if="
-              lists[0].plateFormId !== 'TaoBao' &&
-                orderInfo.platformId === '线下订单' &&
+              lists[0].platformId !== 'TaoBao' &&
+                (orderInfo.platformId === '线下订单' || orderInfo.platformId === '门店订单') &&
                 lists[0].agentStatus !== 1 &&
                 lists[0].agentStatus !== 3 &&
                 orderInfo.printStatus !== '3' &&
