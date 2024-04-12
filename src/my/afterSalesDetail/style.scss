@@ -77,6 +77,19 @@
       font-weight: 500;
       padding-left: 28rpx;
     }
+    .quickLabel{
+      display: inline-block;
+      width: auto;
+      height: 32rpx;
+      line-height: 32rpx;
+      padding: 0 10rpx;
+      font-size: 24rpx;
+      text-align: center;
+      color: #006AFF;
+      border-radius: 4rpx;
+      background: #E6F0FF;
+      margin-left: 12rpx;
+    }
     .info {
       padding: 24rpx 28rpx;
       .item {
