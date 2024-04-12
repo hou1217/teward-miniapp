@@ -349,7 +349,7 @@ export default {
       const { claimMode, fastClaimMessage } = this.billInfos
       const { messageCode, messageDesc, workCode } = fastClaimMessage
       const that = this
-      if (messageCode === 'has_reply_problem_can_see') {
+      if (messageCode === 'online_shop_authorization' || messageCode === 'has_reply_problem_can_see') {
         wx.showModal({
           content: messageDesc,
           confirmText: '普通理赔',
@@ -383,7 +383,7 @@ export default {
         return false
       }
 
-      if (messageCode === 'online_shop_authorization' || messageCode === 'urgent_work_order') {
+      if (messageCode === 'urgent_work_order') {
         // 线上店铺授权和催处理
         that.$refs.threeBtn.open()
         return false
