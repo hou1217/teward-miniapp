@@ -141,8 +141,8 @@ export default {
         this.$emit('update:errMsgObj', errMsgObj)
         return false
       }
-      if(refundMoney.indexOf('0') === 0){
-        this.$set(this.refundObj,'refundMoney',Number(refundMoney))
+      if (refundMoney.indexOf('0') === 0) {
+        this.$set(this.refundObj, 'refundMoney', Number(refundMoney))
       }
       // 数字校验
       const isNum = /^([0-9][0-9]*)+(\.\d+)?$/
