@@ -275,12 +275,8 @@ export default {
       this.selectIncrements
         .filter(i => i.isChecked)
         .forEach(item => {
-          if (item.serviceType === SERVICE_TYPE.DAI_SHOU) {
-            str += `代收${item.inputMoney}元 `
-          } else if (item.serviceType === SERVICE_TYPE.DAO_FU) {
-            str += `到付${item.inputMoney}元 `
-          } else if (item.serviceType === SERVICE_TYPE.BAO_JIA) {
-            str += `保价${item.inputMoney}元 `
+          if (item.inputMoney) {
+            str += `${item.serviceName}${item.inputMoney}元 `
           } else {
             str += `${item.serviceName} `
           }
@@ -350,9 +346,7 @@ export default {
               // eslint-disable-next-line no-unused-expressions
               this.selectIncrements?.forEach(i => {
                 if (i.serviceType === item.serviceType) {
-                  if ([SERVICE_TYPE.DAI_SHOU, SERVICE_TYPE.DAO_FU, SERVICE_TYPE.BAO_JIA].includes(item.serviceType)) {
-                    item.inputMoney = i.inputMoney
-                  }
+                  item.inputMoney = i.inputMoney || ''
                   item.isChecked = i.isChecked
                 }
               })
@@ -702,26 +696,13 @@ export default {
       this.selectIncrements
         ?.filter(i => i.isChecked)
         .forEach(item => {
-          if (
-            [SERVICE_TYPE.DAI_SHOU, SERVICE_TYPE.BAO_JIA, SERVICE_TYPE.DAO_FU].includes(item.serviceType) &&
-            item.inputMoney
-          ) {
-            appreciationList.push({
-              serviceCode: item.serviceCode,
-              serviceName: item.serviceName,
-              serviceType: item.serviceType,
-              appreciationParamValue: item.inputMoney ? item.inputMoney.toString() : '',
-              appreciationParamType: null
-            })
-          } else if (item.isChecked) {
-            appreciationList.push({
-              serviceCode: item.serviceCode,
-              serviceName: item.serviceName,
-              serviceType: item.serviceType,
-              appreciationParamValue: null,
-              appreciationParamType: null
-            })
-          }
+          appreciationList.push({
+            serviceCode: item.serviceCode,
+            serviceName: item.serviceName,
+            serviceType: item.serviceType,
+            appreciationParamValue: item.inputMoney ? item.inputMoney.toString() : '',
+            appreciationParamType: null
+          })
         })
       this.printData.forEach(item => {
         if (item.agentStatus === 1 || item.agentStatus === 3) {
@@ -1019,36 +1000,13 @@ export default {
         this.selectIncrements
           ?.filter(i => i.isChecked)
           .forEach(item => {
-            if (
-              [SERVICE_TYPE.DAI_SHOU, SERVICE_TYPE.BAO_JIA, SERVICE_TYPE.DAO_FU].includes(item.serviceType) &&
-              item.inputMoney
-            ) {
-              appreciationList.push({
-                serviceCode: item.serviceCode,
-                serviceName: item.serviceName,
-                serviceType: item.serviceType,
-                appreciationParamValue: item.inputMoney ? item.inputMoney.toString() : '',
-                appreciationParamType: null
-              })
-            } else if (item.serviceType === 999) {
-              if (eface.expressNo === 'SF' || eface.expressNo === 'EMS' || eface.expressNo === 'ZJS') {
-                if (item.isChecked) {
-                  payType = 3
-                } else {
-                  payType = 1
-                }
-              } else {
-                payType = 3
-              }
-            } else if (item.isChecked) {
-              appreciationList.push({
-                serviceCode: item.serviceCode,
-                serviceName: item.serviceName,
-                serviceType: item.serviceType,
-                appreciationParamValue: null,
-                appreciationParamType: null
-              })
-            }
+            appreciationList.push({
+              serviceCode: item.serviceCode,
+              serviceName: item.serviceName,
+              serviceType: item.serviceType,
+              appreciationParamValue: item.inputMoney ? item.inputMoney.toString() : '',
+              appreciationParamType: null
+            })
           })
         let supportFlag = false
         const name =
@@ -1531,36 +1489,13 @@ export default {
       this.selectIncrements
         .filter(i => i.isChecked)
         .forEach(item => {
-          if (
-            [SERVICE_TYPE.DAI_SHOU, SERVICE_TYPE.BAO_JIA, SERVICE_TYPE.DAO_FU].includes(item.serviceType) &&
-            item.inputMoney
-          ) {
-            appreciationList.push({
-              serviceCode: item.serviceCode,
-              serviceName: item.serviceName,
-              serviceType: item.serviceType,
-              appreciationParamValue: item.inputMoney ? item.inputMoney.toString() : '',
-              appreciationParamType: null
-            })
-          } else if (item.serviceType === 999) {
-            if (eface.expressNo === 'SF' || eface.expressNo === 'EMS' || eface.expressNo === 'ZJS') {
-              if (item.isChecked) {
-                payType = 3
-              } else {
-                payType = 1
-              }
-            } else {
-              payType = 3
-            }
-          } else if (item.isChecked) {
-            appreciationList.push({
-              serviceCode: item.serviceCode,
-              serviceName: item.serviceName,
-              serviceType: item.serviceType,
-              appreciationParamValue: null,
-              appreciationParamType: null
-            })
-          }
+          appreciationList.push({
+            serviceCode: item.serviceCode,
+            serviceName: item.serviceName,
+            serviceType: item.serviceType,
+            appreciationParamValue: item.inputMoney ? item.inputMoney.toString() : '',
+            appreciationParamType: null
+          })
         })
       const param = {
         electronicAccount,
