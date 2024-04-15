@@ -5,11 +5,11 @@
         <view class="left-container" @click.stop="concelBack">
           <text>{{ cancelText(afterSalesDetail) }}</text>
         </view>
-        <view class="right-container" @click.stop="replySite">
+        <view v-if="afterSalesDetail.isArbPseudoData!=='1'" class="right-container" @click.stop="replySite">
           <text>回复网点</text>
         </view>
       </view>
-      <view v-if="status === 2" class="submit-box">
+      <view v-if="status === 2&&afterSalesDetail.isArbPseudoData!=='1'" class="submit-box">
         <view class="middle-container" @click.stop="replySite">
           <text>回复网点</text>
         </view>
