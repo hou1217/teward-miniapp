@@ -1,24 +1,36 @@
 <template>
-  <view class="prewrap">
+  <view class="prepayment">
     <view class="preList">
-      <view class="preone">
+      <view class="preone" v-for="(item,index) in 3" :key="index">
         <view class="pretitle">客户姓名（网点名）</view>
         <view class="premount">
           <text>￥789</text>
+          <text class="jiantou"></text>
         </view>
         <view class="preStatus">
           <view class="status"
-            ><text>扫描状态</text>启用<zto-tooltip v-if="!item.bindEleNo" :visible.sync="item.showTips">
+            ><text>扫描状态</text>启用
+            <zto-tooltip class="tips" :visible="false">
               <image
                 class="account-count-img"
                 src="https://fscdn.zto.com/fs41/M0B/12/94/CgRRbWTsFN6AKEtxAAAGoumuHDk486.png"
                 mode="aspectFit"
-                @tap.stop="changeTips"
+                @tap.stop="onShowTips"
               ></image>
               <view slot="content" class="contentty">Hi好和快快快</view>
-            </zto-tooltip></view
-          >
-          <view class="wran"><text>警戒金额</text>100</view>
+            </zto-tooltip>
+          </view>
+          <view class="status"><text>警戒金额</text>100
+            <zto-tooltip class="tips" :visible="false">
+              <image
+                class="account-count-img"
+                src="https://fscdn.zto.com/fs41/M0B/12/94/CgRRbWTsFN6AKEtxAAAGoumuHDk486.png"
+                mode="aspectFit"
+                @tap.stop="onShowTips"
+              ></image>
+              <view slot="content" class="contentty">Hi好和快快快</view>
+            </zto-tooltip>
+          </view>
         </view>
       </view>
     </view>
@@ -35,7 +47,79 @@ export default {
   onLoad(query) {},
   onShow() {},
 
-  methods: {}
+  methods: {
+    onShowTips(){
+      console.log('00000')
+    }
+  }
 }
 </script>
-<style lang="scss"></style>
+<style lang="scss" scoped>
+.prepayment{
+  width: 100%;
+  padding: 30rpx 20rpx;
+  box-sizing: border-box;
+  .preList{
+    width: 100%;
+    .preone{
+      width: 100%;
+      background: #ffffff;
+      border-radius: 24rpx;
+      padding: 32rpx 28rpx;
+      box-sizing: border-box;
+      .pretitle{
+        width: 100%;
+        font-size: 24rpx;
+        color: #1F2835;
+      }
+      .premount{
+        display: flex;
+        justify-content: flex-start;
+        align-items: center;
+        width: 100%;
+        font-size: 40rpx;
+        color: #000A19;
+        font-weight: bold;
+        margin: 16rpx 0;
+        .jiantou{
+          width: 12rpx;
+          height: 12rpx;
+          border-top: 1px solid #1F2835;
+          border-right: 1px solid #1F2835;
+          transform: rotate(45deg);
+          margin-left: 15rpx;
+        }
+      }
+      .preStatus{
+        display: flex;
+        justify-content: flex-start;
+        align-items: center;
+        width: 100%;
+        .status{
+          display: flex;
+          justify-content: flex-start;
+          align-items: center;
+          width: 50%;
+          font-size: 28rpx;
+          color: #999DA3;
+          &:nth-child(1){
+            width: 40%;
+          }
+          text{
+            margin-right: 10rpx;
+          }
+          .account-count-img{
+            width: 30rpx;
+            height: 30rpx;
+          }
+          .tips{
+            width: 30rpx;
+            height: 30rpx;
+            margin-left: 8rpx;
+          }
+        }
+      }
+    }
+  }
+}
+</style>
