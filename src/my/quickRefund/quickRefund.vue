@@ -564,6 +564,7 @@ export default {
       }
     },
     async querySiteSiteInfo() {
+      this.siteInfos = {}
       try {
         const { assignSiteCode } = this.billInfos
         const { status, result } = await siteSiteInfoApi({ siteCode: assignSiteCode })
