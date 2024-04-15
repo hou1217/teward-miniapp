@@ -17,7 +17,10 @@
 
         <view class="item itemTop">
           <view class="item-name">工单类型:</view>
-          <view class="item-txt">{{ item.orderTypeName ? item.orderTypeName : '-' }}</view>
+          <view class="item-txt"
+            >{{ item.orderTypeName ? item.orderTypeName : '-'
+            }}<text v-if="item.fastClaimFlag" class="quickLabel">极速理赔</text></view
+          >
         </view>
         <view class="item itemTop">
           <view class="item-name">发起时间:</view>

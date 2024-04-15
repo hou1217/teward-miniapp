@@ -130,7 +130,7 @@
         {{ list.buyerMessage ? list.buyerMessage : '' }}
       </view>
       <view>
-        <text class="text-gray">快递服务：</text>
+        <text class="text-gray">物流服务：</text>
         <text v-if="billInfo && billInfo.billCode" class="addr">
           <text v-for="item in billInfo.billIncrementDtoList" :key="item.increType" style="padding-right: 20rpx;">{{
             getIncrement2(item)
