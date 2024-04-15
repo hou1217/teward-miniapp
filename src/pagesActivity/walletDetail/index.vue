@@ -29,7 +29,7 @@
               </view>
               <view class="record-item-money">
                 <view
-                  ><text>{{ item.inexTypeFlag }} ¥</text>{{ item.money }}</view
+                  ><text>{{ item.inexTypeFlag }} </text>{{ item.money }}</view
                 >
                 <view v-if="item.statusDesc">{{ item.statusDesc }}</view>
               </view>
