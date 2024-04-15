@@ -59,9 +59,12 @@
         ></quick-form>
         <normal-form v-else ref="normalForm" :refundObj="refundObj" :errMsgObj.sync="errMsgObj"></normal-form>
       </view>
-      <view v-if="isAlertSite" class="noOptions"
-        >网点未做支付宝打款配置，可能无法赔付到该账户，请催促网点配置 <text @click="onCallPhone">联系网点</text></view
-      >
+      <template v-if="isAlertSite">
+        <view v-if="this.siteInfos&&this.siteInfos.contactNumber" class="noOptions"
+        >网点未做支付宝打款配置，可能无法赔付到该账户，请催促网点配置 <text @click="onCallPhone">联系网点</text></view>
+        <view v-else class="noOptions"
+        >网点未配置打款支付宝，无法保证赔付到该账户</view>
+      </template>
     </view>
     <view class="submit">
       <zto-submit-btn
