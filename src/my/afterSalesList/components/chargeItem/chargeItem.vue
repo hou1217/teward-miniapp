@@ -116,7 +116,12 @@ export default {
         endTime: `${rangeTime[1]}`.replace(/-/g, '')
       })
       if (status) {
-        this.afterNum = result || 0
+        if(result){
+          this.afterNum = result || 0
+          if(Number(result)>50){
+            this.afterNum = '50+'
+          }
+        }
         showTips = true
         const newItem = { ...this.item, showTips, itemIndex: this.itemIndex }
         this.$emit('changeTipsStatus', newItem)
