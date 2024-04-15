@@ -8,7 +8,7 @@
           hover-class="hover"
           @click.stop="addAfterSales"
         >
-          确认
+          {{ btnText }}
         </view>
       </view>
     </view>
@@ -22,6 +22,10 @@ export default {
     disabled: {
       type: Boolean,
       default: true
+    },
+    btnText: {
+      type: String,
+      default: '确认'
     }
   },
   data() {

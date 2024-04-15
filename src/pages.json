@@ -1032,10 +1032,9 @@
           "path": "afterSalesDetail/mediaPlay",
           "style": {
             "enablePullDownRefresh": false,
-            "navigationBarTitleText": "",
+            "navigationBarTitleText": "媒体播放",
             "navigationBarTextStyle": "black",
-            "navigationBarBackgroundColor": "#FFF",
-            "navigationStyle": "custom"
+            "navigationBarBackgroundColor": "#FFF"
           }
         },
         {
@@ -1197,6 +1196,24 @@
             "navigationBarBackgroundColor": "#ffffff",
             "navigationBarTextStyle": "black",
             "navigationBarTitleText": "门店信息",
+            "enablePullDownRefresh": false
+          }
+        },
+        {
+          "path": "quickRefund/quickRefund",
+          "style": {
+            "navigationBarBackgroundColor": "#ffffff",
+            "navigationBarTextStyle": "black",
+            "navigationBarTitleText": "极速理赔",
+            "enablePullDownRefresh": false
+          }
+        },
+        {
+          "path": "quickRefund/signSheet",
+          "style": {
+            "navigationBarBackgroundColor": "#ffffff",
+            "navigationBarTextStyle": "black",
+            "navigationBarTitleText": "签收依据文件",
             "enablePullDownRefresh": false
           }
         }
