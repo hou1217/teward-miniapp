@@ -1,11 +1,8 @@
 <template>
-  <view class="prewrap">
-    
-  </view>
+  <view class="prewrap"> </view>
 </template>
 
 <script>
-
 const app = getApp()
 export default {
   mixins: [],
@@ -18,5 +15,4 @@ export default {
   methods: {}
 }
 </script>
-<style lang="scss">
-</style>
+<style lang="scss"></style>
