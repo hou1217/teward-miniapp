@@ -1214,6 +1214,14 @@
             "navigationBarBackgroundColor": "#ffffff",
             "navigationBarTextStyle": "black",
             "navigationBarTitleText": "签收依据文件",
+          }
+        },
+        {
+          "path": "prepayment/prepayList",
+          "style": {
+            "navigationBarBackgroundColor": "#ffffff",
+            "navigationBarTextStyle": "black",
+            "navigationBarTitleText": "预付款钱包",
             "enablePullDownRefresh": false
           }
         }
