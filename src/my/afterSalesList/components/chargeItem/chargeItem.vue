@@ -116,9 +116,9 @@ export default {
         endTime: `${rangeTime[1]}`.replace(/-/g, '')
       })
       if (status) {
-        if(result){
+        if (result) {
           this.afterNum = result || 0
-          if(Number(result)>50){
+          if (Number(result) > 50) {
             this.afterNum = '50+'
           }
         }

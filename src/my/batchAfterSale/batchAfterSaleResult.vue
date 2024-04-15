@@ -64,7 +64,7 @@ export default {
         url: `/pagesPackage/center/page/eFace/eFace?fromPage=BATCH_SALE&companyId=${item.result}`
       })
     },
-    goApplySheet(item){
+    goApplySheet(item) {
       uni.navigateTo({
         url: `/pagesPackage/center/page/eFaceAccount/eFaceAccount?fromPage=BATCH_SALE`
       })

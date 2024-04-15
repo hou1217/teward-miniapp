@@ -48,7 +48,7 @@ export default {
       this.from = options.from
     }
     this.source = options.source || ''
-    if(options.fromPage&&options.fromPage === 'BATCH_SALE'){
+    if (options.fromPage && options.fromPage === 'BATCH_SALE') {
       this.$refs.eFaceAccount.accountVisible = true
     }
   },
