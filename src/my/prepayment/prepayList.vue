@@ -1,7 +1,7 @@
 <template>
   <view class="prepayment">
     <view class="preList">
-      <view class="preone" v-for="(item,index) in 3" :key="index">
+      <view v-for="(item, index) in 3" :key="index" class="preone">
         <view class="pretitle">客户姓名（网点名）</view>
         <view class="premount">
           <text>￥789</text>
@@ -20,7 +20,8 @@
               <view slot="content" class="contentty">Hi好和快快快</view>
             </zto-tooltip>
           </view>
-          <view class="status"><text>警戒金额</text>100
+          <view class="status"
+            ><text>警戒金额</text>100
             <zto-tooltip class="tips" :visible="false">
               <image
                 class="account-count-img"
@@ -48,71 +49,71 @@ export default {
   onShow() {},
 
   methods: {
-    onShowTips(){
+    onShowTips() {
       console.log('00000')
     }
   }
 }
 </script>
 <style lang="scss" scoped>
-.prepayment{
+.prepayment {
   width: 100%;
   padding: 30rpx 20rpx;
   box-sizing: border-box;
-  .preList{
+  .preList {
     width: 100%;
-    .preone{
+    .preone {
       width: 100%;
       background: #ffffff;
       border-radius: 24rpx;
       padding: 32rpx 28rpx;
       box-sizing: border-box;
-      .pretitle{
+      .pretitle {
         width: 100%;
         font-size: 24rpx;
-        color: #1F2835;
+        color: #1f2835;
       }
-      .premount{
+      .premount {
         display: flex;
         justify-content: flex-start;
         align-items: center;
         width: 100%;
         font-size: 40rpx;
-        color: #000A19;
+        color: #000a19;
         font-weight: bold;
         margin: 16rpx 0;
-        .jiantou{
+        .jiantou {
           width: 12rpx;
           height: 12rpx;
-          border-top: 1px solid #1F2835;
-          border-right: 1px solid #1F2835;
+          border-top: 1px solid #1f2835;
+          border-right: 1px solid #1f2835;
           transform: rotate(45deg);
           margin-left: 15rpx;
         }
       }
-      .preStatus{
+      .preStatus {
         display: flex;
         justify-content: flex-start;
         align-items: center;
         width: 100%;
-        .status{
+        .status {
           display: flex;
           justify-content: flex-start;
           align-items: center;
           width: 50%;
           font-size: 28rpx;
-          color: #999DA3;
-          &:nth-child(1){
+          color: #999da3;
+          &:nth-child(1) {
             width: 40%;
           }
-          text{
+          text {
             margin-right: 10rpx;
           }
-          .account-count-img{
+          .account-count-img {
             width: 30rpx;
             height: 30rpx;
           }
-          .tips{
+          .tips {
             width: 30rpx;
             height: 30rpx;
             margin-left: 8rpx;
