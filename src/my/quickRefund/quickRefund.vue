@@ -136,6 +136,7 @@ export default {
   computed: {
     isAlertSite() {
       if (this.billInfos?.fastClaimMessage) {
+        this.siteInfos = {}
         const { messageCode } = this.billInfos?.fastClaimMessage
         if (messageCode && ['need_set_collection_account', 'crm_site_unauthorized'].includes(messageCode)) {
           // 网点未做支付宝打款配置，可能无法赔付到该账户，请催促网点配置
