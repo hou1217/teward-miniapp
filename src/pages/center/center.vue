@@ -67,7 +67,7 @@
       <view v-if="isShowWallet" class="wallet" @tap.stop="walletDetail">
         <view class="yue"
           ><text>钱包余额</text>
-          <view class="yue-box" @tap.stop="yueAlert"
+          <!-- <view class="yue-box" @tap.stop="yueAlert"
             ><image
               class="yue-wen"
               src="https://fscdn.zto.com/fs41/M05/69/D1/CgRRbWQvhYqANIqxAAAJVp_3jrk577.png"
@@ -77,7 +77,7 @@
               <view class="yue-doubble-box">余额与元（人民币）等值使用，使用余额可购买电子面单</view>
               <view class="yue-doubble-arrow"></view>
             </view>
-          </view>
+          </view> -->
         </view>
         <!-- <text v-if="walletObj.totalMoney" class="renmin">¥</text> -->
         <view class="wallet-mount">

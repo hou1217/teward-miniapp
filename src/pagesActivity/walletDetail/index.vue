@@ -22,7 +22,7 @@
               <view class="record-item-name">
                 <view>{{ item.flowTypeDesc }}</view>
                 <view v-if="item.note" class="note">{{ item.note }}</view>
-                <view v-if="!item.systemNote" class="failMsg">{{ item.systemNote }}</view>
+                <view v-if="item.systemNote" class="failMsg">{{ item.systemNote }}</view>
                 <view class="record-item-code">
                   <text>{{ item.latestRefundTime }}</text>
                 </view>
