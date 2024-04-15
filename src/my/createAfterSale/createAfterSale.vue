@@ -522,7 +522,7 @@ export default {
               }
             }
           })
-        } else if (statusCode === 5022){
+        } else if (statusCode === 5022) {
           uni.showModal({
             title: message,
             cancelText: '取消',
@@ -537,7 +537,7 @@ export default {
               }
             }
           })
-        }else {
+        } else {
           uni.showToast({
             title: message,
             icon: 'none',
