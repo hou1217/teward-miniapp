@@ -183,7 +183,7 @@ export default {
     initDictData() {
       const that = this
       return new Promise((resolve, reject) => {
-        showWorkOrderDetailApi({ workCode: that.workCode,billCode: that.billCode})
+        showWorkOrderDetailApi({ workCode: that.workCode, billCode: that.billCode })
           .then(res => {
             if (res.status) {
               const result = res.result || {}
