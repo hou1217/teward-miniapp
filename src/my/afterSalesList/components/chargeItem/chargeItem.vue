@@ -21,7 +21,7 @@
               ></image>
               <view slot="content">
                 <view v-if="isPartner" class="contentty"
-                >为协议业务员面单且未绑定,<text @tap.stop="onApply">去申请</text>
+                  >为协议业务员面单且未绑定,<text @tap.stop="onApply">去申请</text>
                 </view>
                 <view v-else class="contentty"
                   >有{{ afterNum }}个售后工单，点击
@@ -29,7 +29,6 @@
                   查看</view
                 >
               </view>
-              
             </zto-tooltip>
           </view>
         </view>
