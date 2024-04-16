@@ -19,12 +19,16 @@
                 mode="aspectFit"
                 @tap.stop="changeTips"
               ></image>
-              <view slot="content" class="contentty"
-                >有{{ afterNum }}个售后工单，点击
-                <text v-if="isPartner" @tap.stop="onApply">去申请</text>
-                <text v-else @tap.stop="onBind">去绑单</text>
-                查看</view
-              >
+              <view slot="content">
+                <view v-if="isPartner" class="contentty"
+                  >为协议业务员面单且未绑定,<text @tap.stop="onApply">去申请</text>
+                </view>
+                <view v-else class="contentty"
+                  >有{{ afterNum }}个售后工单，点击
+                  <text @tap.stop="onBind">去绑单</text>
+                  查看</view
+                >
+              </view>
             </zto-tooltip>
           </view>
         </view>
@@ -147,7 +151,7 @@ export default {
     onApply() {
       this.changeTips()
       uni.navigateTo({
-        url: `/pagesPackage/center/page/eFaceAccount/eFaceAccount?fromPage=BATCH_SALE`
+        url: `/pagesPackage/staffList/staffList?fromPage=BATCH_SALE`
       })
     },
     // 复制单号

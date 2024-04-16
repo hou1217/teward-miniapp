@@ -215,6 +215,21 @@ export default {
         } else if (statusCode === 502) {
           this.showBindSheet({ statusCode, elecId: result.elecId })
           this.bindSheet = { statusCode, elecId: result.elecId }
+        } else if (statusCode === 5022) {
+          uni.showModal({
+            title: message,
+            cancelText: '取消',
+            confirmText: '去申请',
+            success: res => {
+              if (res.confirm) {
+                uni.navigateTo({
+                  url: `/pagesPackage/staffList/staffList?fromPage=BATCH_SALE`
+                })
+              } else {
+                console.log('用户取消了申请')
+              }
+            }
+          })
         } else {
           this.$set(this.errMsgObj, 'errBillCode', message)
         }

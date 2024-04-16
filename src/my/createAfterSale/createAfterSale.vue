@@ -530,7 +530,7 @@ export default {
             success: res => {
               if (res.confirm) {
                 uni.navigateTo({
-                  url: `/pagesPackage/center/page/eFaceAccount/eFaceAccount?fromPage=BATCH_SALE}`
+                  url: `/pagesPackage/staffList/staffList?fromPage=BATCH_SALE`
                 })
               } else {
                 console.log('用户取消了申请')
@@ -667,6 +667,21 @@ export default {
               })
             } else {
               console.log('用户取消了绑单')
+            }
+          }
+        })
+      } else if (statusCode === 5022) {
+        uni.showModal({
+          title: message,
+          cancelText: '取消',
+          confirmText: '去申请',
+          success: res => {
+            if (res.confirm) {
+              uni.navigateTo({
+                url: `/pagesPackage/staffList/staffList?fromPage=BATCH_SALE`
+              })
+            } else {
+              console.log('用户取消了申请')
             }
           }
         })

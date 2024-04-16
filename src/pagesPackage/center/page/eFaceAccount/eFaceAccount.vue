@@ -48,9 +48,6 @@ export default {
       this.from = options.from
     }
     this.source = options.source || ''
-    if (options.fromPage && options.fromPage === 'BATCH_SALE') {
-      this.$refs.eFaceAccount.accountVisible = true
-    }
   },
   /**
    * 生命周期函数--监听页面显示
