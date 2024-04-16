@@ -18,3 +18,23 @@ export const modifyMiniShareRemarkApi = params => {
 export const delElectronicApi = params => {
   return invokeAuthenticateMore(`${baseUrl}/delElectronic`, { data: params }, '1')
 }
+
+// 手机号绑定电子面单账号和客户编码
+export const confirmPhoneBatchApi = params => {
+  return invokeAuthenticateMore(`${baseUrl}/confirmPhoneBatch`, { data: params }, '1')
+}
+
+// 根据非当前登录用户手机号查询可以绑定的电子面单账号列表
+export const changePhoneBindingElectronicApi = params => {
+  return invokeAuthenticateMore(`${baseUrl}/changePhoneBindingElectronic`, { data: params }, '1')
+}
+
+// 根据登录用户手机号查询可以绑定的电子面单账号列表
+export const estimateBindingElectronicPatternApi = params => {
+  return invokeAuthenticateMore(`${baseUrl}/estimateBindingElectronicPattern`, { data: params }, '1')
+}
+
+// 根据登录用户手机号查询可以绑定的电子面单账号列表
+export const queryUnboundEorderAccountApi = params => {
+  return invokeAuthenticateMore(`${baseUrl}/queryUnboundEorderAccount`, { data: params }, '1')
+}
