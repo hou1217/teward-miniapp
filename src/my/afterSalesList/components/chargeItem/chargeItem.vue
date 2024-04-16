@@ -28,7 +28,10 @@
 
         <view class="item itemTop">
           <view class="item-name">工单类型:</view>
-          <view class="item-txt">{{ item.orderTypeName ? item.orderTypeName : '-' }}</view>
+          <view class="item-txt"
+            >{{ item.orderTypeName ? item.orderTypeName : '-'
+            }}<text v-if="item.fastClaimFlag" class="quickLabel">极速理赔</text></view
+          >
         </view>
         <view class="item itemTop">
           <view class="item-name">发起时间:</view>
@@ -116,7 +119,12 @@ export default {
         endTime: `${rangeTime[1]}`.replace(/-/g, '')
       })
       if (status) {
-        this.afterNum = result || 0
+        if (result) {
+          this.afterNum = result || 0
+          if (Number(result) > 50) {
+            this.afterNum = '50+'
+          }
+        }
         showTips = true
         const newItem = { ...this.item, showTips, itemIndex: this.itemIndex }
         this.$emit('changeTipsStatus', newItem)
@@ -125,7 +133,7 @@ export default {
     onBind() {
       this.changeTips()
       uni.navigateTo({
-        url: `/pagesPackage/center/page/eFace/eFace?companyId=${this.item.partnerId}`
+        url: `/pagesPackage/center/page/eFace/eFace?fromPage=afterSale&companyId=${this.item.partnerId}`
       })
     },
     // 复制单号

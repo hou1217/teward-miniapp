@@ -20,6 +20,7 @@
         <view class="errorlist">
           <view v-for="item in faildList" :key="item.billCode" class="errorone">
             <view v-if="item.statusCode === 502" class="bindsheet" @click="goBindSheet(item)">去绑定</view>
+            <view v-if="item.statusCode === 5022" class="bindsheet" @click="goApplySheet(item)">去申请</view>
             <view class="errorinfos">
               <view class="orderno"
                 ><text>运单 {{ item.billCode || '暂未识别运单号' }}</text></view
@@ -61,6 +62,11 @@ export default {
     goBindSheet(item) {
       uni.navigateTo({
         url: `/pagesPackage/center/page/eFace/eFace?fromPage=BATCH_SALE&companyId=${item.result}`
+      })
+    },
+    goApplySheet(item) {
+      uni.navigateTo({
+        url: `/pagesPackage/center/page/eFaceAccount/eFaceAccount?fromPage=BATCH_SALE`
       })
     },
     onViewList() {

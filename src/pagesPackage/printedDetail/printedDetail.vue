@@ -177,6 +177,10 @@ export default {
           label: '线下'
         },
         {
+          value: 'LocalStore',
+          label: '门店'
+        },
+        {
           value: 'OpenKDGJ',
           label: '自主对接'
         }
@@ -282,7 +286,7 @@ export default {
 
       if (billCode) {
         uni.navigateTo({
-          url: `/pagesPackage/orderWay/index?billCode=${billCode}&expressNo=${this.list[0].expressNo}&phone=${this
+          url: `/pagesPackage/orderWay/index?billCode=${billCode}&expressNo=${this.list[0].expressNo || ''}&phone=${this
             .list[0].sendMobile || this.list[0].recMobile}`
         })
       } // wx.navigateTo({

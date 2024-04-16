@@ -358,7 +358,7 @@ export default {
     },
     registerProtocol() {
       uni.navigateTo({
-        url: '/pagesPackage/privacyPolicy/privacyPolicy?type=register'
+        url: '/pages/index/page/h5view/h5view?url=https://yundadan-im-extend.zto.com/registerProtocol.html'
       })
     },
     onConfirm() {

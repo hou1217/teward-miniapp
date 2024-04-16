@@ -522,6 +522,21 @@ export default {
               }
             }
           })
+        } else if (statusCode === 5022) {
+          uni.showModal({
+            title: message,
+            cancelText: '取消',
+            confirmText: '去申请',
+            success: res => {
+              if (res.confirm) {
+                uni.navigateTo({
+                  url: `/pagesPackage/center/page/eFaceAccount/eFaceAccount?fromPage=BATCH_SALE}`
+                })
+              } else {
+                console.log('用户取消了申请')
+              }
+            }
+          })
         } else {
           uni.showToast({
             title: message,

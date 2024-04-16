@@ -152,8 +152,8 @@ export default {
         this.setData({
           flag: true,
           provinceList: regionList,
-          cityList: regionList[0].children,
-          districtList: regionList[0].children[0].children,
+          cityList: regionList[0]?.children,
+          districtList: regionList[0]?.children[0]?.children,
           regionIndex: [0, 0, 0]
         })
         if (regionList && Array.isArray(regionList)) {
@@ -167,7 +167,7 @@ export default {
             regionList[0].children &&
             Array.isArray(regionList[0].children)
           ) {
-            const childrenOne = regionList[0].children
+            const childrenOne = regionList[0]?.children
             this.setData({
               cityList: childrenOne,
               regionIndex: [0, 0, 0]
@@ -175,11 +175,11 @@ export default {
             if (
               childrenOne.length > 0 &&
               isObject(childrenOne[0]) &&
-              childrenOne[0].children &&
-              Array.isArray(regionList[0].children)
+              childrenOne[0]?.children &&
+              Array.isArray(regionList[0]?.children)
             ) {
               this.setData({
-                districtList: childrenOne[0].children
+                districtList: childrenOne[0]?.children
               })
             }
           }

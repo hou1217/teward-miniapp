@@ -609,10 +609,8 @@ export default {
       })
     },
     changeTagValue() {
-      if (this.tagValue) {
-        uni.setStorageSync('TAGValue', this.tagValue)
-        showTip('已保存请重新启动小程序', '', 2000)
-      }
+      uni.setStorageSync('TAGValue', this.tagValue)
+      showTip('已保存请重新启动小程序', '', 2000)
     }
   }
 }

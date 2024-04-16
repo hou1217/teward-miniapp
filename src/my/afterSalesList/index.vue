@@ -110,7 +110,11 @@
         <zto-list-empty emptyText="暂无数据"></zto-list-empty>
       </view>
     </mescroll-uni>
-    <footerAfterSalesAdd ref="footerAfterSalesAdd" @addAfterSales="addAfterSales"></footerAfterSalesAdd>
+    <footerAfterSalesAdd
+      ref="footerAfterSalesAdd"
+      @addAfterSales="addAfterSales"
+      @addFastRefund="addFastRefund"
+    ></footerAfterSalesAdd>
     <view
       class="tui-dropdownlist-mask"
       :class="[selectH > 0 ? 'tui-mask-show' : '']"
@@ -206,7 +210,7 @@ export default {
       downOptions: {
         auto: false
       },
-      isBottom: 112,
+      isBottom: 200,
       platform: '',
       isLogin: false,
       currentItem: null,
@@ -214,6 +218,11 @@ export default {
       total: 0,
       isFistLoading: true,
       topH: 180
+    }
+  },
+  computed: {
+    mine() {
+      return this.channelType === 3
     }
   },
   watch: {},
@@ -314,8 +323,6 @@ export default {
         orderSourceList.push('merchant_operation')
       } else if (this.channelType === 2) {
         orderSourceList.push('site_operation')
-      } else if (this.channelType === 3) {
-        orderSourceList.push('mine_operation')
       }
       const params = {
         pageSize: this.pageSize,
@@ -324,7 +331,8 @@ export default {
         endTime: `${rangeTime[1]}`.replace(/-/g, ''),
         orderStatus,
         orderType,
-        orderSourceList
+        orderSourceList,
+        mine: this.mine
       }
       if (this.search) {
         const billCode = this.search
@@ -696,6 +704,11 @@ export default {
     addAfterSales() {
       uni.navigateTo({
         url: this.$urls.CREATE_AFTER_SALE
+      })
+    },
+    addFastRefund() {
+      uni.navigateTo({
+        url: '/my/quickRefund/quickRefund'
       })
     },
     closedBanner() {
