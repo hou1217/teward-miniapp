@@ -19,14 +19,17 @@
                 mode="aspectFit"
                 @tap.stop="changeTips"
               ></image>
-              <view v-if="isPartner" slot="content" class="contentty"
+              <view slot="content">
+                <view v-if="isPartner" class="contentty"
                 >为协议业务员面单且未绑定,<text @tap.stop="onApply">去申请</text>
+                </view>
+                <view v-else class="contentty"
+                  >有{{ afterNum }}个售后工单，点击
+                  <text @tap.stop="onBind">去绑单</text>
+                  查看</view
+                >
               </view>
-              <view v-else slot="content" class="contentty"
-                >有{{ afterNum }}个售后工单，点击
-                <text @tap.stop="onBind">去绑单</text>
-                查看</view
-              >
+              
             </zto-tooltip>
           </view>
         </view>
