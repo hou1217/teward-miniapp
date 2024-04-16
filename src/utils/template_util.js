@@ -1,5 +1,5 @@
 function checkSavedStarTemplate() {
-  let printTemplate = uni.getStorageSync('printTemplate')
+  const printTemplate = uni.getStorageSync('printTemplate')
 
   if (printTemplate) {
     return printTemplate.templateName.indexOf('星联') > 0
