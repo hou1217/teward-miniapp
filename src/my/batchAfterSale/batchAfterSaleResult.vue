@@ -66,7 +66,7 @@ export default {
     },
     goApplySheet(item) {
       uni.navigateTo({
-        url: `/pagesPackage/center/page/eFaceAccount/eFaceAccount?fromPage=BATCH_SALE`
+        url: `/pagesPackage/staffList/staffList?fromPage=BATCH_SALE`
       })
     },
     onViewList() {
