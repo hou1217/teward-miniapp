@@ -151,7 +151,7 @@ export default {
       isFirstSure: false,
       btnList: [{ text: '我知道了', event: 'confirms' }],
       timeoutId: null,
-      isSubmiting: false,
+      isSubmiting: false
     }
   },
   watch: {},
