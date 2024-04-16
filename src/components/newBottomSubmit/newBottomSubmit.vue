@@ -83,7 +83,7 @@ export default {
       width: 685rpx;
       height: 88rpx;
       line-height: 88rpx;
-      background: #006AFF;
+      background: #006aff;
       border-radius: 44rpx;
       font-size: 32rpx;
       font-family: PingFangSC-Medium, PingFang SC;
