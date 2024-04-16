@@ -141,8 +141,11 @@ export default {
         this.$emit('update:errMsgObj', errMsgObj)
         return false
       }
+      if (refundMoney.indexOf('0') === 0) {
+        this.$set(this.refundObj, 'refundMoney', Number(refundMoney))
+      }
       // 数字校验
-      const isNum = /^([1-9][0-9]*)+(\.\d+)?$/
+      const isNum = /^([0-9][0-9]*)+(\.\d+)?$/
       if (!isNum.test(refundMoney)) {
         const errMsgObj = { ...this.errMsgObj, errRefundMoney: '请输入数字' }
         this.$emit('update:errMsgObj', errMsgObj)
