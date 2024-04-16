@@ -14,7 +14,8 @@
       <view class="panel">
         <view class="afterSalesInfo">
           <view class="sales-type"
-            >售后类型：{{ afterSalesDetail.orderTypeName ? afterSalesDetail.orderTypeName : '-' }}</view
+            >售后类型：{{ afterSalesDetail.orderTypeName ? afterSalesDetail.orderTypeName : '-'
+            }}<text v-if="afterSalesDetail.fastClaimFlag" class="quickLabel">极速理赔</text></view
           >
           <view class="info">
             <view class="item">
@@ -182,7 +183,7 @@ export default {
     initDictData() {
       const that = this
       return new Promise((resolve, reject) => {
-        showWorkOrderDetailApi({ workCode: that.workCode })
+        showWorkOrderDetailApi({ workCode: that.workCode, billCode: that.billCode })
           .then(res => {
             if (res.status) {
               const result = res.result || {}
