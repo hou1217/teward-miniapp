@@ -1224,6 +1224,15 @@
             "navigationBarTitleText": "预付款钱包",
             "enablePullDownRefresh": false
           }
+        },
+        {
+          "path": "prepayment/bindCustomer",
+          "style": {
+            "navigationBarBackgroundColor": "#ffffff",
+            "navigationBarTextStyle": "black",
+            "navigationBarTitleText": "绑定客户编码",
+            "enablePullDownRefresh": false
+          }
         }
       ]
     }

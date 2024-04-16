@@ -6,10 +6,17 @@ const { zcat } = require('./zcat.uni.min.js')
 
 const CONTENT_TYPE = 'application/x-www-form-urlencoded; charset=UTF-8'
 
+<<<<<<< HEAD
 export const ENV = 'pro'
 export const version = 'V3.345.0'
 
 const TAG = uni.getStorageSync('TAGValue') || 'kdgjv33450fat'
+=======
+export const ENV = 'test'
+export const version = 'V3.386.0'
+
+const TAG = uni.getStorageSync('TAGValue') || 'kdgjv33860dev'
+>>>>>>> 166603c6 (fix: 客户编码绑定)
 
 export const pageUrl = {
   dev: 'https://base-exsteward-dme.test.ztosys.com',
