@@ -1,0 +1,145 @@
+.record-item {
+  margin: 0 auto;
+  margin-top: 20rpx;
+  width: 710rpx;
+  height: 256rpx;
+  box-sizing: border-box;
+  background: #FFFFFF;
+  border-radius: 24rpx;
+
+  font-size: 30rpx;
+
+  position: relative;
+  overflow: hidden;
+  // box-shadow: 0 0 14rpx 0 #d4dae5;
+  .topView {
+    width: 100%;
+    height: 166rpx;
+    border-bottom: 1rpx solid #ededed;
+    display: flex;
+    align-items: center;
+    box-sizing: border-box;
+    padding: 0 28rpx;
+    .topView-left{
+      flex-grow:1;
+      flex-shrink:0;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+
+      .topView-left-name {
+        height: 34rpx;
+        font-size: 28rpx;
+        font-family: PingFangSC-Medium, PingFang SC;
+        font-weight: 500;
+        color: #333333;
+        display: flex;
+        align-items: center;
+        
+        .plateIcon {
+          width: 32rpx;
+          height: 32rpx;
+          margin-right: 10rpx;
+        }
+        .name {
+          flex: 1;
+          height: 34rpx;
+          width: 400rpx;
+          
+
+          //超出隐藏
+          overflow: hidden;
+          //溢出显示
+          text-overflow: ellipsis;
+          //文本一行不换行直到遇到换行符
+          white-space: nowrap;
+        }
+      }
+      .time {
+        height: 37rpx;
+        font-size: 26rpx;
+        font-family: PingFangSC-Regular, PingFang SC;
+        font-weight: 400;
+        color: #999999;
+        line-height: 37rpx;
+        margin-top: 18rpx;
+      }
+      .time-mul-line {
+        margin: 0 3rpx;
+      }
+    }
+    .topView-right {
+      flex-shrink:1;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: flex-end;
+      .money  {
+        height: 34rpx;
+        font-size: 28rpx;
+        font-family: PingFangSC-Medium, PingFang SC;
+        font-weight: 500;
+        color: #333333;
+        line-height: 34rpx;
+      }
+      .status {
+        height: 37rpx;
+        font-size: 26rpx;
+        font-family: PingFangSC-Regular, PingFang SC;
+        font-weight: 400;
+        color: #999999;
+        line-height: 37rpx;
+        margin-top: 18rpx;
+        &.active {
+          color: #F5242D;
+        }
+      }
+    }
+    .settlement {
+      position: absolute;
+      width: 92rpx;
+      height: 36rpx;
+      left: 0;
+      top: 0;
+      z-index: 10;
+      line-height: 36rpx;
+      font-size: 22rpx;
+      text-align: center;
+      background: #E6F0FF;
+      color: #0659EE;
+      border-radius: 0 0 24rpx 0;
+    }
+  }
+  .bottomView{
+    width: 100%;
+    height: 94rpx;
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    padding: 0 28rpx;
+    .detail, .concel, .pay {
+      width: 166rpx;
+      height: 54rpx;
+      box-sizing: border-box;
+      border-radius: 44rpx;
+      border: 2rpx solid #E6E6E6;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      
+      font-size: 26rpx;
+      font-family: PingFangSC-Regular, PingFang SC;
+      font-weight: 400;
+      color: #333333;
+      margin-left: 30rpx;
+    }
+    .pay {
+      border: 2rpx solid #0659EE;
+      color: #0659EE;
+    }
+  }
+}
+

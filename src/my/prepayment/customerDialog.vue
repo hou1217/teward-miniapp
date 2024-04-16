@@ -1,27 +1,29 @@
 <template>
   <send-popup ref="dialogSubmitType" title="客户编码关联信息">
-    <view slot="content" class="previnfo">
-      <view class="prevWalletawrap">
-        <view class="wallettitle">预付款钱包（3）</view>
-        <view class="walletList">
-          <view class="walletone">客户姓名(网点)<text>￥74848484.000</text></view>
-          <view class="walletone">客户姓名(网点)<text>￥74848484.000</text></view>
-          <view class="walletone">客户姓名(网点)<text>￥74848484.000</text></view>
+    <view slot="content">
+      <view class="previnfo">
+        <view class="prevWalletawrap">
+          <view class="wallettitle">预付款钱包（3）</view>
+          <view class="walletList">
+            <view class="walletone">客户姓名(网点)<text>￥74848484.000</text></view>
+            <view class="walletone">客户姓名(网点)<text>￥74848484.000</text></view>
+            <view class="walletone">客户姓名(网点)<text>￥74848484.000</text></view>
+          </view>
+          <view v-if="false" class="emptyWallet">
+            <view class="emptytitle">网点暂未帮您开通预付款钱包</view>
+          </view>
         </view>
-        <view v-if="false" class="emptyWallet">
-          <view class="emptytitle">网点暂未帮您开通预付款钱包</view>
-        </view>
-      </view>
-      <view class="prevWalletawrap">
-        <view class="wallettitle">电子面单（6）</view>
-        <view v-if="false" class="walletList">
-          <view class="walletone">店铺名-网点-ZTO4895959595060</view>
-          <view class="walletone">店铺名-网点-ZTO4895959595060</view>
-          <view class="walletone">店铺名-网点-ZTO4895959595060</view>
-        </view>
-        <view class="emptyWallet">
-          <view class="emptytitle">网点暂未帮您开通电子面单</view>
-          <view class="emptydesc">网点暂未帮您开通电子面单</view>
+        <view class="prevWalletawrap">
+          <view class="wallettitle">电子面单（6）</view>
+          <view v-if="false" class="walletList">
+            <view class="walletone">店铺名-网点-ZTO4895959595060</view>
+            <view class="walletone">店铺名-网点-ZTO4895959595060</view>
+            <view class="walletone">店铺名-网点-ZTO4895959595060</view>
+          </view>
+          <view class="emptyWallet">
+            <view class="emptytitle">网点暂未帮您开通电子面单</view>
+            <view class="emptydesc">网点暂未帮您开通电子面单</view>
+          </view>
         </view>
       </view>
       <bottom-submit
@@ -37,7 +39,7 @@
 </template>
 
 <script>
-import bottomSubmit from '@/components/bottomSubmit/bottomSubmit'
+import bottomSubmit from '@/components/newBottomSubmit/newBottomSubmit'
 
 const app = getApp()
 export default {
@@ -71,7 +73,7 @@ export default {
 <style lang="scss" scoped>
 .previnfo {
   width: 100%;
-  padding: 0 32rpx 126rpx;
+  padding: 0 32rpx 180rpx;
   box-sizing: border-box;
   .prevWalletawrap {
     .wallettitle {
