@@ -23,7 +23,8 @@
                 >有{{ afterNum }}个售后工单，点击
                 <text v-if="isPartner" @tap.stop="onApply">去申请</text>
                 <text v-else @tap.stop="onBind">去绑单</text>
-              查看</view>
+                查看</view
+              >
             </zto-tooltip>
           </view>
         </view>
@@ -99,8 +100,8 @@ export default {
     }
   },
   computed: {
-    isPartner(){
-      if(this.item?.partnerId&&this.item.partnerId.includes('.')) return true
+    isPartner() {
+      if (this.item?.partnerId && this.item.partnerId.includes('.')) return true
       return false
     }
   },
@@ -143,7 +144,7 @@ export default {
         url: `/pagesPackage/center/page/eFace/eFace?fromPage=afterSale&companyId=${this.item.partnerId}`
       })
     },
-    onApply(){
+    onApply() {
       this.changeTips()
       uni.navigateTo({
         url: `/pagesPackage/center/page/eFaceAccount/eFaceAccount?fromPage=BATCH_SALE`
