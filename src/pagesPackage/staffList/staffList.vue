@@ -95,6 +95,9 @@ export default {
    */
   onLoad(options) {
     this.onLoadClone3389(options)
+    if (options.fromPage && options.fromPage === 'BATCH_SALE') {
+      this.addAgreementCourier()
+    }
   },
   /**
    * 生命周期函数--监听页面初次渲染完成
