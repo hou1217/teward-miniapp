@@ -23,7 +23,7 @@
             </view>
           </view>
         </view>
-        <template v-if="!changeMobile && mobileEfaceList && mobileEfaceList.length > 0">
+        <!-- <template v-if="!changeMobile && mobileEfaceList && mobileEfaceList.length > 0">
           <view class="info">
             <text class="lable">图形验证码</text>
             <view class="info-right">
@@ -58,7 +58,7 @@
             </view>
             <view v-else class="ver-has-message"> {{ time }}s </view>
           </view>
-        </template>
+        </template> -->
       </view>
       <view v-if="!mobileEfaceList || mobileEfaceList.length === 0" class="content flex1" style="margin-bottom: 20rpx;">
         <view class="mobile-list-null">
@@ -78,19 +78,43 @@
         <view class="mobile-eface-list">
           <view
             v-for="(item, index) in mobileEfaceList"
-            :key="item.electronic"
+            :key="index"
             class="mobile-eface-col"
             @tap="changeMobileEface(item, index)"
           >
             <view class="mobile-eface-col-left">
-              <image mode="scaleToFill" :src="item.icon" class="mobile-eface-col-left-image"></image>
-              <view class="mobile-eface-col-left-info">
+              <image
+                v-if="!item.customerCode"
+                mode="scaleToFill"
+                :src="item.icon"
+                class="mobile-eface-col-left-image"
+              ></image>
+              <image
+                v-if="item.customerCode"
+                mode="scaleToFill"
+                src="https://fscdn.zto.com/fs41/M02/92/A9/CgRRbWYTpNuAB6rOAAAHOkvnPTc238.png"
+                class="mobile-eface-col-left-image"
+              ></image>
+              <view v-if="!item.customerCode" class="mobile-eface-col-left-info">
                 <view class="mobile-eface-account">{{ item.electronic }}</view>
                 <view class="mobile-eface-shop-name">店铺名称：{{ item.shopName }}</view>
+                <view class="mobile-eface-shop-name">网点名称：{{ item.siteName }}</view>
+              </view>
+              <view v-else class="mobile-eface-col-left-info">
+                <view class="mobile-eface-account">客户编码 {{ item.customerCode }}</view>
+                <view class="mobile-eface-shop-name">合作网点：{{ item.siteName }}</view>
+                <view class="mobile-eface-shop-eco" @tap.stop="skanEco(item)"
+                  >电子面单：{{ item.electronicAccountList.length }}个
+                  <image
+                    class="arrow"
+                    src="https://fscdn.zto.com/fs41/M06/92/CE/CgRRbWYTpcSAG1zyAAABeh-ebtg728.png"
+                    mode=""
+                  />
+                </view>
               </view>
             </view>
             <view class="mobile-eface-col-right">
-              <radio color="#0659EE" style="transform:scale(0.7)" :checked="item.checked" />
+              <radio color="#0659EE" style="transform:scale(0.7)" :checked="item.checked" :disabled="item.bound" />
             </view>
           </view>
         </view>
@@ -336,38 +360,6 @@
       <button class="apply-btn" type="default" @tap="applyData">没有面单，去申请</button>
       <button class="save-btn" type="primary" @tap="saveData">提交</button>
     </view>
-    <!-- 更换手机号 -->
-    <!-- <uni-popup ref="changeMobilePopup" type="bottom">
-			<view class="change-popup-content">
-				<image mode="scaleToFill" @tap="closeChangeMobile" class="close-btn" src="https://fscdn.zto.com/fs41/M04/9F/1E/CgRRbWO1PUCATy1UAAADswDn0iQ168.png"></image>
-				<view class="change-popup-content-header">
-					<view class="change-popup-content-header-title">更换手机号</view>
-				</view>
-				<view class="change-popup-tips">请输入您预留合作网点的联系方式，验证通过后即可绑定面单</view>
-				<view class="change-form">
-					<view class="change-form-col">
-						<input class="change-form-input" maxlength="11" placeholder="请输入新的手机号"
-							v-model="changeMobileForm.mobile" placeholder-class="placeholder32" />
-					</view>
-					<view class="change-form-col">
-						<input class="change-form-input" placeholder="请输入图形验证码"
-								v-model="changeMobileForm.verImage" placeholder-class="placeholder32" />
-						<image mode="scaleToFill" @tap="getChangeMobileVerImage" class="change-form-input-image" :src="changeMobileForm.codeImage"></image>
-					</view>
-					<view class="change-form-col">
-						<input class="change-form-input" placeholder="请输入验证码"
-								v-model="changeMobileForm.code" placeholder-class="placeholder32" />
-						<text class="change-form-get-code" v-if="time2 === 60" @tap="getChangeMobileCode">获取验证码</text>
-						<text class="change-form-get-code hasSend" v-else>{{time2}}s</text>
-					</view>
-
-
-				</view>
-				<view class="change-bottom">
-					<button class="sure-change-btn" :disabled="!changeMobileForm.mobile || !changeMobileForm.verImage || !changeMobileForm.code" type="primary" @tap="sureChangeMobile">确定</button>
-				</view>
-			</view>
-		</uni-popup> -->
     <uni-popup ref="efacePopup" type="bottom" background-color="#fff">
       <view class="eface-popup-content">
         <view class="eface-popup-content-header">
@@ -379,7 +371,7 @@
             @tap="closeEface"
           ></image>
         </view>
-        <view class="eface-popup-num">共查询到{{ efaceList.length }}个未绑定的面单</view>
+        <view class="eface-popup-num">共查询到{{ efaceList.length }}个面单</view>
         <scroll-view class="eface-popup-list" scroll-y="true">
           <view v-for="item in efaceList" :key="item.companyId" class="eface-popup-col">
             <view class="eface-popup-col-left">
@@ -389,23 +381,25 @@
                 <view class="eface-popup-shop-name">店铺名称：{{ item.shopName }}</view>
               </view>
             </view>
-            <view class="eface-popup-col-right">
-              <radio
+            <view v-if="item.bound" class="eface-popup-col-right">
+              <!-- <radio
                 color="#0659EE"
                 style="transform:scale(0.7)"
                 :value="item.companyId"
                 :checked="item.checked"
                 @tap="changeEface(item)"
-              />
+              /> -->
+              已绑定
             </view>
           </view>
         </scroll-view>
         <view class="eface-bottom">
-          <button class="all-option-btn" type="default" @tap="allOption">
+          <!-- <button class="all-option-btn" type="default" @tap="allOption">
             {{ efaceAllSelected ? '取消全选' : '全选' }}
-          </button>
+          </button> -->
+          <!-- <text v-if="hasSelectedList.length > 0">（{{ hasSelectedList.length }})</text> -->
           <button class="sure-eface-btn" type="primary" @tap="sureEface">
-            确定<text v-if="hasSelectedList.length > 0">（{{ hasSelectedList.length }})</text>
+            确定
           </button>
         </view>
       </view>
@@ -425,7 +419,7 @@
         >
           <picker-view-column>
             <view v-for="(item, index) in siteList" :key="item.siteList" style="line-height: 50px; text-align: center"
-              >{{ item.siteName }}({{ item.siteCode }})</view
+              >{{ item.siteName }}({{ item.siteCode }}) <span v-if="item.bound">--已绑</span></view
             >
           </picker-view-column>
         </picker-view>
@@ -448,6 +442,7 @@
         </button>
       </view>
     </van-popup>
+    <skan-eco-list ref="skanEcoList" :selectList="curElectronicAccountList" :btnList="buttonList"></skan-eco-list>
   </view>
 </template>
 
@@ -455,9 +450,6 @@
 import {
   queryElectronicSiteInfo,
   saveorUpdatelectronicInfoNew,
-  queryUnboundEorderAccountApi,
-  estimateBindingElectronicPatternApi,
-  confirmPhoneBatchApi,
   getGraphicCodeApi,
   getGraphicVerificationCodeCommonApi,
   sendElectronicBindingSmsApi,
@@ -467,12 +459,18 @@ import {
   login,
   getWxKfLinkApi
 } from '@/utils/service.js'
+import {
+  estimateBindingElectronicPatternApi,
+  queryUnboundEorderAccountApi,
+  confirmPhoneBatchApi
+} from '@/api/sheetListManage/index'
 import { list } from '@/service/data.js'
 import vanPopup from '@/components/popup/index.vue'
+import skanEcoList from '../../../components/skanEcoList/index.vue'
 
 const app = getApp()
 export default {
-  components: { vanPopup },
+  components: { vanPopup, skanEcoList },
   data() {
     return {
       hasEfaceClass: false,
@@ -516,7 +514,8 @@ export default {
         code: '',
         accountPic: '',
         picId: '',
-        online: false
+        online: false,
+        bound: false
       },
       mobileBindForm: {
         verImage: '',
@@ -543,7 +542,14 @@ export default {
       shortLinkCode: undefined, // 短链分享码
       isShowTab: false,
       authVisible: false,
-      options: {}
+      options: {},
+      curElectronicAccountList: [],
+      buttonList: [
+        {
+          name: '确定'
+        }
+      ],
+      isFirstLoaded: false
     }
   },
   watch: {
@@ -563,16 +569,13 @@ export default {
    * 生命周期函数--监听页面加载
    */
 
-  async onLoad(options) {
+  onLoad(options) {
     uni.setNavigationBarTitle({
       title: '绑定面单账号'
     })
     console.log(options)
     this.options = options
     this.source = options.source || ''
-    if (app.globalData.store.getters.mobile) {
-      await this.loadPage()
-    }
   },
   /**
    * 生命周期函数--监听页面显示
@@ -581,6 +584,9 @@ export default {
     const res = await this.$handleUserLogin()
     console.log('denglu=========', res)
     if (!res) return
+    if (!this.isFirstLoaded && app.globalData.store.getters.mobile) {
+      await this.loadPage()
+    }
     const pages = getCurrentPages()
     const currPage = pages[pages.length - 1]
     if (currPage.data.changeMobile == undefined || currPage.data.changeMobile === '') {
@@ -608,6 +614,7 @@ export default {
   },
   methods: {
     async loadPage() {
+      this.isFirstLoaded = true
       this.getAccountPic()
       this.getMobilePic()
       this.mobile = app.globalData.store.getters.mobile
@@ -734,6 +741,7 @@ export default {
         this.form.siteCode = ''
         this.form.siteName = ''
         this.form.mobile = ''
+        this.form.bound = false
         this.siteIndex = 0
         this.siteList = []
         this.efaceList = []
@@ -757,6 +765,7 @@ export default {
         this.form.siteCode = ''
         this.form.siteName = ''
         this.form.mobile = ''
+        this.form.bound = false
         this.siteIndex = 0
         this.siteList = []
         this.efaceList = []
@@ -782,7 +791,8 @@ export default {
               siteCode: siteInfo[0].siteCode,
               'form.mobile': siteInfo[0].contactNumber,
               'form.siteCode': siteInfo[0].siteCode,
-              'form.siteName': siteInfo[0].siteName
+              'form.siteName': siteInfo[0].siteName,
+              'form.bound': siteInfo[0].bound
             })
           }
         })
@@ -814,6 +824,7 @@ export default {
               siteCode: siteInfo[0].siteCode,
               'form.siteCode': siteInfo[0].siteCode,
               'form.siteName': siteInfo[0].siteName,
+              'form.bound': siteInfo[0].bound,
               'form.mobile': siteInfo[0].contactNumber
             })
           }
@@ -832,6 +843,7 @@ export default {
         this.form.siteCode = ''
         this.form.siteName = ''
         this.form.mobile = ''
+        this.form.bound = false
         this.siteIndex = 0
         this.siteList = []
         this.efaceList = []
@@ -857,6 +869,7 @@ export default {
         this.form.siteCode = ''
         this.form.siteName = ''
         this.form.mobile = ''
+        this.form.bound = false
         this.siteIndex = 0
         this.siteList = []
         this.efaceList = []
@@ -876,6 +889,7 @@ export default {
         this.form.siteCode = ''
         this.form.siteName = ''
         this.form.mobile = ''
+        this.form.bound = false
         this.siteIndex = 0
         this.siteList = []
         this.efaceList = []
@@ -896,6 +910,7 @@ export default {
             'form.siteCode': '',
             'form.siteName': '',
             'form.mobile': '',
+            'form.bound': false,
             efaceList: result.sheetCoList || []
           })
         })
@@ -919,6 +934,7 @@ export default {
             'form.siteCode': result.siteInfoCOList[0].siteCode,
             'form.mobile': result.siteInfoCOList[0].contactNumber,
             'form.siteName': result.siteInfoCOList[0].siteName,
+            'form.bound': result.siteInfoCOList[0].bound,
             efaceList: result.sheetCoList
           })
         })
@@ -1005,6 +1021,7 @@ export default {
       })
     },
     changeMobileEface(item, index) {
+      if (item.bound) return
       this.$nextTick(() => {
         const checked = !item.checked
         this.mobileEfaceList[index].checked = checked
@@ -1094,16 +1111,16 @@ export default {
         })
         return
       }
-      if (this.isCustomer) {
-        if (!this.hasSelectedList || this.hasSelectedList.length === 0) {
-          uni.showToast({
-            title: '请选择网点',
-            icon: 'none',
-            mask: true
-          })
-          return
-        }
-      }
+      // if (this.isCustomer) {
+      //   if (!this.hasSelectedList || this.hasSelectedList.length === 0) {
+      //     uni.showToast({
+      //       title: '请选择网点',
+      //       icon: 'none',
+      //       mask: true
+      //     })
+      //     return
+      //   }
+      // }
       if (!this.form.verImage) {
         uni.showToast({
           title: '请输入图片验证码',
@@ -1197,6 +1214,7 @@ export default {
         'form.siteCode': siteList.length > 0 ? this.siteList[index].siteCode : '',
         'form.siteName': siteList.length > 0 ? this.siteList[index].siteName : '',
         'form.mobile': siteList.length > 0 ? this.siteList[index].contactNumber : '',
+        'form.bound': siteList.length > 0 ? this.siteList[index].bound : false,
         siteName: siteList.length > 0 ? this.siteList[index].siteName : '',
         siteCode: siteList.length > 0 ? this.siteList[index].siteCode : '',
         showTk: false
@@ -1227,23 +1245,31 @@ export default {
           })
           return
         }
-        if (!this.changeMobile) {
-          if (!this.mobileBindForm.code) {
-            uni.showToast({
-              title: '请输入短信验证码',
-              icon: 'none',
-              mask: true
-            })
-            return
+        // if (!this.changeMobile) {
+        //   if (!this.mobileBindForm.code) {
+        //     uni.showToast({
+        //       title: '请输入短信验证码',
+        //       icon: 'none',
+        //       mask: true
+        //     })
+        //     return
+        //   }
+        // }
+        const list = this.mobileHasSelectedList.map(element => {
+          let electronic = null
+          let siteCode = null
+          let customerCode = null
+          if (element.customerCode) {
+            customerCode = element.customerCode
+          } else {
+            electronic = element.electronic
+            siteCode = element.siteCode
           }
-        }
+          return { electronic, siteCode, customerCode }
+        })
         const res = await confirmPhoneBatchApi({
-          code: this.changeMobile ? '' : this.mobileBindForm.code,
           phone: this.changeMobile ? this.changeMobile : app.globalData.store.getters.mobile,
-          mobile: this.changeMobile ? this.changeMobile : app.globalData.store.getters.mobile,
-          list: JSON.stringify(this.mobileHasSelectedList),
-          bindingType: this.changeMobile ? 'OBinding' : 'SBinding',
-          channelType: 4
+          list
         })
         if (res.status) {
           if (this.changeMobile) {
@@ -1254,7 +1280,7 @@ export default {
 
           app.globalData.eFaceTamp = true
           uni.showToast({
-            title: res.message,
+            title: res.result,
             icon: 'none',
             mask: true,
             duration: 2000
@@ -1287,6 +1313,13 @@ export default {
               })
             }
           }, 2000)
+        } else {
+          uni.showToast({
+            title: res.message,
+            icon: 'none',
+            mask: true,
+            duration: 2000
+          })
         }
       } else if (this.active === 1) {
         if (!list.companyId) {
@@ -1322,18 +1355,18 @@ export default {
           })
           return
         }
-        if (
-          list.expressNo === 'ZTO' &&
-          this.isCustomer &&
-          (!this.sureSelectedList || this.sureSelectedList.length === 0)
-        ) {
-          uni.showToast({
-            title: '请选择要绑定的电子面单',
-            icon: 'none',
-            mask: true
-          })
-          return
-        }
+        // if (
+        //  list.expressNo === 'ZTO' &&
+        //  this.isCustomer &&
+        //  (!this.sureSelectedList || this.sureSelectedList.length === 0)
+        // ) {
+        //  uni.showToast({
+        //    title: '请选择要绑定的电子面单',
+        //    icon: 'none',
+        //    mask: true
+        //  })
+        //  return
+        // }
         if (list.expressNo === 'ZTO' && !list.siteCode) {
           uni.showToast({
             title: '请选择合作网点',
@@ -1350,6 +1383,14 @@ export default {
             mask: true
           })
 
+          return
+        }
+        if (list.bound) {
+          uni.showToast({
+            title: '账号已绑定，请勿重复绑定',
+            icon: 'none',
+            mask: true
+          })
           return
         }
         if (
@@ -1385,9 +1426,11 @@ export default {
 
           return
         }
+
         if (list.expressNo === 'SF') {
           this.form.interSecrest = list.companyId
         }
+
         this.form.source = this.source
 
         if (this.form.expressNo === 'ZTO') {
@@ -1399,7 +1442,8 @@ export default {
               siteName: this.siteName,
               siteCode: this.siteCode,
               crmCustomerCode: this.isCustomer ? list.companyId : '',
-              sheetCoList: this.isCustomer ? this.hasSelectedList : [],
+              // sheetCoList: this.isCustomer ? this.hasSelectedList : [],
+              sheetCoList: [],
               shortLinkCode: this.shortLinkCode ? this.shortLinkCode : ''
             })
             if (!res.status) {
@@ -1612,7 +1656,8 @@ export default {
               siteName: '',
               siteCode: '',
               'form.siteCode': '',
-              'form.siteName': ''
+              'form.siteName': '',
+              'form.bound': false
             })
             this.showTk = true
             console.log(this.siteList)
@@ -1652,6 +1697,7 @@ export default {
       this.form.companyId = ''
       this.form.siteCode = ''
       this.form.siteName = ''
+      this.form.bound = false
     },
 
     /**
@@ -1723,6 +1769,13 @@ export default {
           })
         }
       } catch (error) {}
+    },
+    skanEco(item) {
+      // console.log('----skanEco:', item)
+      // if (!item.customerCode || !item.electronicAccountList || item.electronicAccountList.length === 0) return
+      // console.log('----skanEco1:', item)
+      this.curElectronicAccountList = item.electronicAccountList || []
+      this.$refs.skanEcoList.open()
     }
   }
 }
@@ -1867,7 +1920,7 @@ export default {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    border-bottom: 1rpx solid #e6e6e6;
+    border-bottom: 1rpx solid #f3f3f3;
     &:last-child {
       border-bottom: none;
     }
@@ -1875,8 +1928,13 @@ export default {
       display: flex;
       align-items: flex-start;
       .mobile-eface-col-left-image {
-        width: 36rpx;
-        height: 36rpx;
+        width: 40rpx;
+        height: 40rpx;
+      }
+      .arrow {
+        width: 9.5rpx;
+        height: 15.5rpx;
+        margin-left: 16rpx;
       }
       .mobile-eface-col-left-info {
         padding-left: 12rpx;
@@ -1887,10 +1945,18 @@ export default {
           color: #333333;
         }
         .mobile-eface-shop-name {
-          font-size: 26rpx;
+          font-size: 24rpx;
           padding-top: 6rpx;
           font-weight: 400;
           color: #999999;
+        }
+        .mobile-eface-shop-eco {
+          font-size: 24rpx;
+          padding-top: 6rpx;
+          font-weight: 400;
+          color: #999999;
+          display: flex;
+          align-items: center;
         }
       }
     }
@@ -1919,7 +1985,7 @@ export default {
       border: 1rpx solid #0659ee;
     }
     .sure-eface-btn {
-      width: 330rpx;
+      width: 686rpx;
       height: 88rpx;
       line-height: 88rpx;
       font-size: 32rpx;
@@ -1941,6 +2007,7 @@ export default {
       .eface-popup-col-left {
         display: flex;
         align-items: flex-start;
+        width: 600rpx;
         .eface-popup-col-left-image {
           width: 36rpx;
           height: 36rpx;
@@ -1960,8 +2027,14 @@ export default {
             padding-top: 6rpx;
             font-weight: 400;
             color: #999999;
+            font-size: 24rpx;
           }
         }
+      }
+      .eface-popup-col-right {
+        flex-shrink: 0;
+        padding-right: 24rpx;
+        color: #999999;
       }
     }
   }
@@ -2137,7 +2210,7 @@ export default {
   background-color: #ffffff;
   border-radius: 24rpx;
   &.self-mobile {
-    height: calc(100% - 500rpx);
+    height: calc(100% - 230rpx);
     margin-bottom: 20rpx;
   }
   &.change-mobile {
