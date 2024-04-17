@@ -345,7 +345,13 @@ export default {
             result.forEach(item => {
               // eslint-disable-next-line no-unused-expressions
               this.selectIncrements?.forEach(i => {
-                if (i.serviceType === item.serviceType) {
+                if (
+                  i.serviceType === item.serviceType ||
+                  (i.serviceType === SERVICE_TYPE.DAI_SHOU &&
+                    [SERVICE_TYPE.DAI_SHOU, SERVICE_TYPE.T1_COLLECTION, SERVICE_TYPE.T3_COLLECTION].includes(
+                      item.serviceType
+                    ))
+                ) {
                   item.inputMoney = i.inputMoney || ''
                   item.isChecked = i.isChecked
                 }
@@ -585,11 +591,16 @@ export default {
       const arr = []
       this.sheetAllIncrement.forEach(item => {
         this.orderIncrementInfos.forEach(i => {
-          if (i && i.serviceType === item.serviceType) {
-            if ([SERVICE_TYPE.DAI_SHOU, SERVICE_TYPE.DAO_FU, SERVICE_TYPE.BAO_JIA].includes(item.serviceType)) {
-              item.inputMoney = i.inputMoney
-              item.isChecked = i.isChecked
-            }
+          if (
+            i &&
+            (i.serviceType === item.serviceType ||
+              (i.serviceType === SERVICE_TYPE.DAI_SHOU &&
+                [SERVICE_TYPE.DAI_SHOU, SERVICE_TYPE.T1_COLLECTION, SERVICE_TYPE.T3_COLLECTION].includes(
+                  item.serviceType
+                )))
+          ) {
+            item.inputMoney = i.inputMoney
+            item.isChecked = i.isChecked
           }
         })
         item.isChecked = exclusiveService.includes(item.serviceType) ? false : item.isChecked
@@ -649,7 +660,17 @@ export default {
       }
 
       const allServiceType = this.sheetAllIncrement.map(item => item.serviceType) || []
-      const failedIncrement = this.orderIncrementInfos.filter(i => !allServiceType.includes(i.serviceType))
+      const orderIncrement = this.orderIncrementInfos.map(item => item.serviceType) || []
+      const failedIncrement = this.orderIncrementInfos.filter(
+        i =>
+          !allServiceType.includes(i.serviceType) &&
+          !(
+            orderIncrement.includes(SERVICE_TYPE.DAI_SHOU) &&
+            (allServiceType.includes(SERVICE_TYPE.DAI_SHOU) ||
+              allServiceType.includes(SERVICE_TYPE.T1_COLLECTION) ||
+              allServiceType.includes(SERVICE_TYPE.T3_COLLECTION))
+          )
+      )
       if (failedIncrement.length > 0) {
         uni.hideLoading()
         uni.showToast({
@@ -671,7 +692,7 @@ export default {
         this.$emit(item.event)
       }
     },
-    sendToCourier() {
+    f() {
       uni.showLoading({
         title: '提交中...',
         mask: true
@@ -990,7 +1011,7 @@ export default {
           }
         }
       } else {
-        let payType = 3
+        const payType = 3
         const electronicAccount = {
           ...eface,
           electronicAccountId: eface.electronicAccount,
@@ -1479,7 +1500,7 @@ export default {
         }
       }
       const eface = this.selectSheet
-      let payType = 3
+      const payType = 3
       const appreciationList = []
       const electronicAccount = {
         ...eface,

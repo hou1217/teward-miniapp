@@ -3,14 +3,6 @@
     <view v-if="isBatch" class="tips">批量打印会以勾选的增值为准，若不勾选则以下单的增值为准</view>
     <view class="container" :class="isBatch ? 'isBatch' : ''">
       <view class="valueAdd">
-        <!--      <view v-if="isShowMonth" class="item">-->
-        <!--        <view class="item-wrap">-->
-        <!--          <view class="item-title">月结（未勾选时默认其它支付方式，可直接打单）</view>-->
-        <!--          <view class="item-value">-->
-        <!--            <zto-switch :checked="selectType" @change="selectTypeChange($event)"></zto-switch>-->
-        <!--          </view>-->
-        <!--        </view>-->
-        <!--      </view>-->
         <template v-for="item in incrementList">
           <view class="item">
             <view class="item-wrap">
@@ -27,7 +19,10 @@
               </view>
             </view>
             <block v-if="item.parmInfos && item.parmInfos.length > 0 && item.isChecked">
-              <view v-for="service in item.parmInfos">
+              <view
+                v-for="(service, index) in item.parmInfos"
+                :key="`${item.serviceType}-${service.parmType}-${index}`"
+              >
                 <zto-number-input
                   v-if="service.parmType === 'number'"
                   v-model="item.inputMoney"
@@ -41,71 +36,6 @@
               </view>
             </block>
           </view>
-          <!--          <view v-else-if="isShowDaiItem(item)" class="item">-->
-          <!--            <view class="item-wrap">-->
-          <!--              <view class="item-title">代收货款</view>-->
-          <!--              <view v-if="isShowDaiSwitch" class="item-value">-->
-          <!--                <zto-switch-->
-          <!--                  :checked="isDaiShou"-->
-          <!--                  :is-disabled="calExclusionService.includes(item.serviceType)"-->
-          <!--                  @change="changeSwitch($event, item.serviceType, item)"-->
-          <!--                ></zto-switch>-->
-          <!--              </view>-->
-          <!--              <view v-else class="item-value-txt">-->
-          <!--                代收货款不可与到付同时使用-->
-          <!--              </view>-->
-          <!--            </view>-->
-          <!--            <block v-if="isShowDaiSwitch && isDaiShou">-->
-          <!--              <zto-number-input-->
-          <!--                v-model="daishouMoney"-->
-          <!--                :types="'daishou'"-->
-          <!--                :tips="'代收金额最多支持一万元'"-->
-          <!--                :errorTips="errorDaiTips"-->
-          <!--                :placeholdStr="'1<代收金额(￥)≤10000，小数点后2位'"-->
-          <!--                @input="getInput($event, item.serviceType)"-->
-          <!--              ></zto-number-input>-->
-          <!--            </block>-->
-          <!--          </view>-->
-
-          <!--          <view v-else-if="isShowBaoItem(item)" class="item">-->
-          <!--            <view class="item-wrap">-->
-          <!--              <view class="item-title">保价</view>-->
-          <!--              <view v-if="isShowBaoSwitch" class="item-value">-->
-          <!--                <zto-switch-->
-          <!--                  :checked="isBaojia"-->
-          <!--                  :is-disabled="calExclusionService.includes(item.serviceType)"-->
-          <!--                  @change="changeSwitch($event, item.serviceType, item)"-->
-          <!--                ></zto-switch>-->
-          <!--              </view>-->
-          <!--              <view v-else class="item-value-txt">-->
-          <!--                保价不可与到付同时使用-->
-          <!--              </view>-->
-          <!--            </view>-->
-          <!--            <block v-if="isShowBaoSwitch && isBaojia">-->
-          <!--              <zto-number-input-->
-          <!--                v-model="baojiaMoney"-->
-          <!--                :types="'baojia'"-->
-          <!--                :tips="'保价金额最多支持三万元'"-->
-          <!--                :errorTips="errorBaoTips"-->
-          <!--                :placeholdStr="'1<保价金额(￥)≤30000，仅支持整数'"-->
-          <!--                :max="30000"-->
-          <!--                @input="getInput($event, item.serviceType)"-->
-          <!--              ></zto-number-input>-->
-          <!--            </block>-->
-          <!--          </view>-->
-          <!--          <view v-else class="item">-->
-          <!--            <view class="item-wrap">-->
-          <!--              <view class="item-title">{{ item.serviceName }}</view>-->
-          <!--              <view v-if="!calExclusionService.includes(item.serviceType)" class="item-value">-->
-          <!--                <zto-switch-->
-          <!--                  :checked="item.isChecked"-->
-          <!--                  :is-disabled="calExclusionService.includes(item.serviceType)"-->
-          <!--                  @change="changeSwitch($event, item.serviceType, item)"-->
-          <!--                ></zto-switch>-->
-          <!--              </view>-->
-          <!--              <view v-else class="disabled-text">{{ showDisabledTips(item) }}</view>-->
-          <!--            </view>-->
-          <!--          </view>-->
         </template>
       </view>
       <view class="bottom-btn">
@@ -265,24 +195,7 @@ export default {
       })
         .then(res => {
           if (res.status) {
-            // if (this.isBatch) {
-            //   this.incrementList = (res.result || []).filter(
-            //     i =>
-            //       i.serviceType !== SERVICE_TYPE.DAI_SHOU &&
-            //       i.serviceType !== SERVICE_TYPE.DAO_FU &&
-            //       i.serviceType !== SERVICE_TYPE.BAO_JIA
-            //   )
-            // } else {
-            //   this.incrementList = res.result || []
-            // }
             this.incrementList = res.result || []
-            // if (['SF', 'ZJS', 'EMS'].includes(this.selectSheet.expressNo)) {
-            //   this.incrementList.push({
-            //     serviceCode: 'month',
-            //     serviceName: '月结（未勾选时默认其它支付方式，可直接打单）',
-            //     serviceType: 999
-            //   })
-            // }
             this.setDefault()
           } else {
             uni.showToast({
@@ -395,15 +308,6 @@ export default {
         showTip('1<到付金额(￥)≤200，小数点后2位', '', 2000)
         return
       }
-      // this.incrementList.forEach(item => {
-      //   if (item.serviceType === SERVICE_TYPE.DAI_SHOU) {
-      //     item.inputMoney = this.daishouMoney || ''
-      //   } else if (item.serviceType === SERVICE_TYPE.DAO_FU) {
-      //     item.inputMoney = this.daofuMoney || ''
-      //   } else if (item.serviceType === SERVICE_TYPE.BAO_JIA) {
-      //     item.inputMoney = this.baojiaMoney || ''
-      //   }
-      // })
       console.log('this.incrementList=====', this.incrementList)
       uni.setStorageSync('selectIncrement', this.incrementList)
       app.globalData.store.dispatch('setState', { selectIncrement: this.incrementList })
@@ -421,17 +325,16 @@ export default {
       this.$nextTick(() => {
         this.incrementList.forEach(item => {
           this.selectIncrements.forEach(i => {
-            if (i.serviceType === item.serviceType && i.isChecked) {
-              // if (item.serviceType === SERVICE_TYPE.DAI_SHOU) {
-              //   this.daishouMoney = i.inputMoney || ''
-              //   this.isDaiShou = true
-              // } else if (item.serviceType === SERVICE_TYPE.DAO_FU && i.isChecked) {
-              //   this.daofuMoney = i.inputMoney || ''
-              //   this.isDaoFu = true
-              // } else if (item.serviceType === SERVICE_TYPE.BAO_JIA && i.isChecked) {
-              //   this.baojiaMoney = i.inputMoney || ''
-              //   this.isBaojia = true
-              // }
+            if (
+              (i.serviceType === item.serviceType ||
+                ((i.serviceType === SERVICE_TYPE.DAI_SHOU ||
+                  i.serviceType === SERVICE_TYPE.T1_COLLECTION ||
+                  i.serviceType === SERVICE_TYPE.T3_COLLECTION) &&
+                  [SERVICE_TYPE.DAI_SHOU, SERVICE_TYPE.T1_COLLECTION, SERVICE_TYPE.T3_COLLECTION].includes(
+                    item.serviceType
+                  ))) &&
+              i.isChecked
+            ) {
               this.$set(item, 'inputMoney', i.inputMoney || '')
               this.$set(item, 'isChecked', i.isChecked || false)
             }
@@ -472,6 +375,7 @@ export default {
       // this.$set(data, 'isChecked', checked)
       this.$nextTick(() => {
         this.$set(data, 'isChecked', checked)
+        console.log(this.incrementList)
       })
     },
     getInput(e, item) {
