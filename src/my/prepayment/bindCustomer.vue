@@ -410,8 +410,8 @@ export default {
               showTip(msg, '', 2000)
             }, 1000)
           } else {
-             showTip(res.message, '', 2000)
-             that.refreshImageVerify()
+            showTip(res.message, '', 2000)
+            that.refreshImageVerify()
           }
           that.isSubmiting = false
         })
