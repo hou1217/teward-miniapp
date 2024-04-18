@@ -416,9 +416,9 @@ export default {
     },
     getIncrement2(item) {
       if (item.increValue) {
-        return `${this.incrementList2[item.increType]}(金额：${item.increValue}）`
+        return `${item.increName}(金额：${item.increValue}）`
       }
-      return this.incrementList2[item.increType]
+      return item.increName
     },
     // 更多操作
     onMore(e) {
