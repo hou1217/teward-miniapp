@@ -15,7 +15,7 @@
         </view>
         <view class="prevWalletawrap">
           <view class="wallettitle">电子面单（{{ sheetList.length }}）</view>
-          <scroll-view v-if="sheetList.length > 0" scroll-y="true" @scrolltolower="lower" class="walletList">
+          <scroll-view v-if="sheetList.length > 0" scroll-y="true" class="walletList" @scrolltolower="lower">
             <view v-for="(sheet, index) in sheetList" :key="index" class="walletone"
               >{{ sheet.shopName }}-{{ sheet.siteName }}-{{ sheet.eleNo }}</view
             >
@@ -41,10 +41,7 @@
 
 <script>
 import bottomSubmit from '@/components/newBottomSubmit/newBottomSubmit'
-import {
-  findPrePayWalletApi,
-  querySheetByCustomerCodeApi
-} from '@/api/prepayment/prepayment'
+import { findPrePayWalletApi, querySheetByCustomerCodeApi } from '@/api/prepayment/prepayment'
 
 export default {
   components: {
@@ -58,15 +55,15 @@ export default {
   },
   data() {
     return {
-      walletList:[],
-      sheetList:[],
-      current:1,
-      total:0
+      walletList: [],
+      sheetList: [],
+      current: 1,
+      total: 0
     }
   },
-  computed:{
-    isBottom(){
-      return this.sheetList.length>=this.total && this.sheetList.length > 0
+  computed: {
+    isBottom() {
+      return this.sheetList.length >= this.total && this.sheetList.length > 0
     }
   },
   onLoad(query) {},
@@ -78,7 +75,7 @@ export default {
       this.querySheetByCustomerCode()
       this.findPrePayWallet()
     },
-     // 根据客户编码查询面单
+    // 根据客户编码查询面单
     async querySheetByCustomerCode() {
       uni.showLoading()
       try {
@@ -87,8 +84,8 @@ export default {
           pageSize: 10,
           current: this.current
         })
-        if (status && result&&result.length>0) {
-          if(this.current === 1){
+        if (status && result && result.length > 0) {
+          if (this.current === 1) {
             this.sheetList = result.list
           } else {
             this.sheetList = this.sheetList.concat(result.list)
@@ -96,7 +93,9 @@ export default {
           this.total = result.total
         }
         uni.hideLoading()
-      } catch (error) {uni.hideLoading()}
+      } catch (error) {
+        uni.hideLoading()
+      }
     },
     // 根据客户编码查询客户的预付款钱包
     async findPrePayWallet() {
@@ -111,7 +110,7 @@ export default {
       this.$refs.dialogSubmitType.close()
       this.$emit('handleSubmit')
     },
-    lower(){
+    lower() {
       this.current++
       this.querySheetByCustomerCode()
     }
@@ -152,9 +151,9 @@ export default {
         }
       }
     }
-    .isBottom{
+    .isBottom {
       text-align: center;
-      color: #999DA3;
+      color: #999da3;
       font-size: 28rpx;
       margin-top: 12rpx;
     }
