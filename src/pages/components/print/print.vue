@@ -1850,7 +1850,7 @@ export default {
     },
     getIncrement(item) {
       const incrementType = Number(item.incrementType)
-      if (incrementType === 12 || incrementType === 13 || incrementType === 14) {
+      if (item.incrementValue) {
         return item.incrementName + '¥' + item.incrementValue
       } else {
         return item.incrementName
