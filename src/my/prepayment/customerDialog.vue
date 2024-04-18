@@ -106,7 +106,7 @@ export default {
       try {
         const { status, result, message } = await findPrePayWalletApi({ customerCode: this.customerCode })
         if (status && result) {
-          this.walletList = [result ]|| []
+          this.walletList = [result] || []
         }
       } catch (error) {}
     },
