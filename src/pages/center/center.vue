@@ -64,32 +64,27 @@
       </view>
     </view>
     <view class="tools-view" :class="tipsShow ? '' : 'noReal'">
-      <view v-if="isShowWallet" class="wallet" @tap.stop="walletDetail">
-        <view class="yue"
-          ><text>钱包余额</text>
-          <view class="yue-box" @tap.stop="yueAlert"
-            ><image
-              class="yue-wen"
-              src="https://fscdn.zto.com/fs41/M05/69/D1/CgRRbWQvhYqANIqxAAAJVp_3jrk577.png"
-              mode="aspectFit"
-            />
-            <view v-if="isShowYueAlert" class="yue-doubble">
-              <view class="yue-doubble-box">余额与元（人民币）等值使用，使用余额可购买电子面单</view>
-              <view class="yue-doubble-arrow"></view>
-            </view>
+      <view class="walletwrap">
+        <view v-if="isShowWallet" class="wallet" @tap.stop="walletDetail">
+          <view class="yue"
+            ><text>管家钱包余额</text>
+          </view>
+          <view class="wallet-mount">
+            <view class="mount-left"
+              ><text>{{ walletObj.totalMoney }}</text></view
+            >
+            <view class="mount-right"></view>
           </view>
         </view>
-        <!-- <text v-if="walletObj.totalMoney" class="renmin">¥</text> -->
-        <view class="wallet-mount">
-          <view class="mount-left"
-            ><text>{{ walletObj.totalMoney }}</text></view
-          >
-          <view class="mount-right"
-            >查看明细<image
-              class="arrow-skan"
-              src="https://fscdn.zto.com/fs41/M05/66/24/CgRRbWQuHcGAX5iMAAACcsI3X54709.png"
-            ></image
-          ></view>
+        <view v-if="isShowWallet" class="wallet" @tap.stop="onGoPrevPayment">
+          <view class="yue"
+            ><text>预付款钱包（个）</text>
+          </view>
+          <view class="wallet-mount">
+            <view class="mount-left"
+              ><text>3</text></view>
+            <view class="mount-right"></view>
+          </view>
         </view>
       </view>
       <view v-for="(outerItem, outerIndex) in menuFunList" :key="outerIndex" class="advancedTools">
@@ -235,7 +230,6 @@ export default {
       shortLinkCode: undefined,
       showWallet: false,
       walletObj: {},
-      isShowYueAlert: false,
       shareCode: '',
       openServiceFlag: false,
       tagValue: ''
@@ -438,9 +432,6 @@ export default {
           this.showWallet = false
         })
     },
-    yueAlert() {
-      this.isShowYueAlert = !this.isShowYueAlert
-    },
     getOpenService() {
       getPropertiesFromApollo({
         apolloKey: 'xcxgateway.feedBackFlag'
@@ -606,6 +597,11 @@ export default {
       const url = that.$urls.WALLETDEATIL
       uni.navigateTo({
         url
+      })
+    },
+    onGoPrevPayment(){
+      uni.navigateTo({
+        url: `/my/prepayment/prepayList`
       })
     },
     changeTagValue() {
@@ -919,23 +915,29 @@ export default {
   padding-bottom: 8rpx;
   border-radius: 24rpx;
 }
-
-.wallet {
+.walletwrap{
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
   width: 710rpx;
+  background: #ffffff;
+  border-radius: 24rpx;
+  margin: 0 auto;
+  margin-top: 30rpx;
+}
+.wallet {
+  width: 50%;
   height: 170rpx;
   box-sizing: border-box;
   margin: 0 auto;
-  margin-top: 20rpx;
   padding: 28rpx;
-  background: #ffffff;
-  border-radius: 24rpx;
   .yue {
     width: 350rpx;
     height: 34rpx;
-    font-size: 28rpx;
+    font-size: 24rpx;
     font-family: PingFangSC-Regular, PingFang SC;
     font-weight: 400;
-    color: #666666;
+    color: #999DA3;
     line-height: 34rpx;
     display: flex;
     align-items: center;
@@ -982,39 +984,32 @@ export default {
     }
   }
   .wallet-mount {
-    height: 65rpx;
+    height: 48rpx;
     font-family: PingFangSC-Medium, PingFang SC;
-    font-weight: 500;
+    font-weight: bold;
     margin-top: 16rpx;
-    color: #333333;
-    line-height: 65rpx;
+    color: #1F2835;
+    line-height: 48rpx;
     display: flex;
     align-items: center;
-    justify-content: space-between;
+    justify-content: flex-start;
     .mount-left {
       display: flex;
       align-items: flex-end;
-      height: 65rpx;
-      font-size: 46rpx;
+      height: 48rpx;
+      font-size: 40rpx;
       .renmin {
         font-size: 40rpx;
         margin-right: 5rpx;
       }
     }
     .mount-right {
-      height: 40rpx;
-      font-size: 28rpx;
-      font-family: PingFangSC-Regular, PingFang SC;
-      font-weight: 400;
-      color: #0659ee;
-      line-height: 40rpx;
-      display: flex;
-      align-items: center;
-      justify-content: flex-end;
-      .arrow-skan {
-        width: 36rpx;
-        height: 36rpx;
-      }
+      width: 12rpx;
+      height: 12rpx;
+      border-top: 2rpx solid #1F2835;
+      border-right: 2rpx solid #1F2835;
+      transform: rotate(45deg);
+      margin-left: 15rpx;
     }
   }
 }

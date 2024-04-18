@@ -105,9 +105,9 @@ import {
   getGraphicCodeApi,
   listStoreByStoreCodeApi,
   bindStoreApi,
-  phoneQueryApi,
-  sendBindingSmsCodeApi
+  phoneQueryApi
 } from '@/api/shopVersion/index'
+import {sendBindingSmsCodeApi,getGraphicVerificationCodeCommonApi} from '@/api/prepayment/prepayment'
 
 export default {
   components: {
@@ -175,7 +175,7 @@ export default {
       this.refreshImageVerify()
     },
     refreshImageVerify() {
-      getGraphicCodeApi({ type: 15 }).then(res => {
+      getGraphicVerificationCodeCommonApi({ type: 16 }).then(res => {
         if (res.status) {
           this.imageVerify.image = res.result.image
           this.imageVerify.picId = res.result.picId
@@ -187,44 +187,29 @@ export default {
     onSendSmsCode() {
       const that = this
       if (this.smsVerify.disabled) return
-      new Promise((resolve, reject) => {
-        clearTimeout(this.timeoutId)
-        that.timeoutId = setTimeout(() => {
-          // 表单校验完成再次校验值
-          const { name, storeUniqueCode, phone, phoneId, picValide } = that.shopObj
-          const { errName, errTel, errPicValide } = that.errMsgObj
-          if (name && phone && storeUniqueCode && phoneId && picValide && !errName && !errTel && !errPicValide) {
-            resolve()
-            return
-          }
-          reject()
-        }, 500)
-      })
-        .then(() =>
-          sendBindingSmsCodeApi({
-            phoneId: this.shopObj.phoneId,
-            code: this.shopObj.picValide,
-            picId: this.imageVerify.picId,
-            storeUniqueCode: this.shopObj.storeUniqueCode
-          })
-        )
-        .then(res => {
-          if (res.status) {
+      sendBindingSmsCodeApi({
+        type: 16,
+        picCode: this.shopObj.picValide,
+        picId: this.imageVerify.picId,
+        customerCode: this.shopObj.storeUniqueCode
+      }).then(res => {
+        if (res.status) {
+          that.smsVerify.text = `${that.smsVerify.time}s后重新发送`
+          that.smsVerify.disabled = true
+          that.smsVerify.interval = setInterval(() => {
+            that.smsVerify.time--
             that.smsVerify.text = `${that.smsVerify.time}s后重新发送`
-            that.smsVerify.disabled = true
-            that.smsVerify.interval = setInterval(() => {
-              that.smsVerify.time--
-              that.smsVerify.text = `${that.smsVerify.time}s后重新发送`
-              if (that.smsVerify.time === 0) {
-                that.resetSmsVerify()
-              }
-            }, 1000)
-          } else {
-            this.refreshImageVerify()
-            showTip(res.message || '网络异常，请稍后重试', '', 2000)
-          }
-        })
-        .catch(e => {})
+            if (that.smsVerify.time === 0) {
+              that.resetSmsVerify()
+            }
+          }, 1000)
+        } else {
+          this.refreshImageVerify()
+          showTip(res.message || '网络异常，请稍后重试', '', 2000)
+        }
+      })
+      .catch(e => {})
+      
     },
     resetSmsVerify() {
       this.smsVerify && this.smsVerify.interval && clearInterval(this.smsVerify.interval)

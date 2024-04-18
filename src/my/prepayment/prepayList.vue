@@ -1,15 +1,19 @@
 <template>
   <view class="prepayment">
     <view class="preList">
-      <view v-for="(item, index) in 3" :key="index" class="preone">
-        <view class="pretitle">客户姓名（网点名）</view>
+      <view v-for="(item, index) in walletList" :key="index" class="preone">
+        <view class="pretitle">{{item.customerName}}（{{item.siteName}}）</view>
         <view class="premount">
-          <text>￥789</text>
+          <text>￥{{item.balanceMoney}}</text>
           <text class="jiantou"></text>
         </view>
         <view class="preStatus">
           <view class="status"
-            ><text>扫描状态</text>启用
+            ><text>扫描状态</text>
+            <text v-if="item.status === 0">启用</text>
+            <text v-else-if="item.status === 1">禁用</text>
+            <text v-else-if="item.status === 2">封存</text>
+            <text v-else-if="item.status === 3">冻结</text>
             <zto-tooltip class="tips" :visible="false">
               <image
                 class="account-count-img"
@@ -21,7 +25,7 @@
             </zto-tooltip>
           </view>
           <view class="status"
-            ><text>警戒金额</text>100
+            ><text>警戒金额</text>{{item.guardMoney}}
             <zto-tooltip class="tips" :visible="false">
               <image
                 class="account-count-img"
@@ -39,18 +43,31 @@
 </template>
 
 <script>
+import {prePayWalletQueryList} from '@/api/prepayment/prepayment'
 const app = getApp()
 export default {
   mixins: [],
   data() {
-    return {}
+    return {
+      walletList:[]
+    }
   },
   onLoad(query) {},
-  onShow() {},
+  onShow() {
+    this.queryList()
+  },
 
   methods: {
     onShowTips() {
       console.log('00000')
+    },
+    async queryList(){
+      try {
+        const {status,result} = await prePayWalletQueryList({})
+        if(status){
+          this.walletList = result || []
+        }
+      } catch (error) {}
     }
   }
 }
