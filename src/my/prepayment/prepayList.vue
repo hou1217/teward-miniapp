@@ -2,9 +2,9 @@
   <view class="prepayment">
     <view class="preList">
       <view v-for="(item, index) in walletList" :key="index" class="preone">
-        <view class="pretitle">{{item.customerName}}（{{item.siteName}}）</view>
+        <view class="pretitle">{{ item.customerName }}（{{ item.siteName }}）</view>
         <view class="premount">
-          <text>￥{{item.balanceMoney}}</text>
+          <text>￥{{ item.balanceMoney }}</text>
           <text class="jiantou"></text>
         </view>
         <view class="preStatus">
@@ -25,7 +25,7 @@
             </zto-tooltip>
           </view>
           <view class="status"
-            ><text>警戒金额</text>{{item.guardMoney}}
+            ><text>警戒金额</text>{{ item.guardMoney }}
             <zto-tooltip class="tips" :visible="false">
               <image
                 class="account-count-img"
@@ -43,13 +43,14 @@
 </template>
 
 <script>
-import {prePayWalletQueryList} from '@/api/prepayment/prepayment'
+import { prePayWalletQueryList } from '@/api/prepayment/prepayment'
+
 const app = getApp()
 export default {
   mixins: [],
   data() {
     return {
-      walletList:[]
+      walletList: []
     }
   },
   onLoad(query) {},
@@ -61,10 +62,10 @@ export default {
     onShowTips() {
       console.log('00000')
     },
-    async queryList(){
+    async queryList() {
       try {
-        const {status,result} = await prePayWalletQueryList({})
-        if(status){
+        const { status, result } = await prePayWalletQueryList({})
+        if (status) {
           this.walletList = result || []
         }
       } catch (error) {}

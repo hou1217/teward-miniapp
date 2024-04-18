@@ -101,13 +101,8 @@ import bottomSubmit from '@/components/bottomSubmit/bottomSubmit'
 import CustomerDialog from './customerDialog'
 import { filterSpaceAll } from '@/utils/regExps'
 import { debounce, isMobileOrTelS, showTip } from '@/utils/util'
-import {
-  getGraphicCodeApi,
-  listStoreByStoreCodeApi,
-  bindStoreApi,
-  phoneQueryApi
-} from '@/api/shopVersion/index'
-import {sendBindingSmsCodeApi,getGraphicVerificationCodeCommonApi} from '@/api/prepayment/prepayment'
+import { getGraphicCodeApi, listStoreByStoreCodeApi, bindStoreApi, phoneQueryApi } from '@/api/shopVersion/index'
+import { sendBindingSmsCodeApi, getGraphicVerificationCodeCommonApi } from '@/api/prepayment/prepayment'
 
 export default {
   components: {
@@ -192,24 +187,24 @@ export default {
         picCode: this.shopObj.picValide,
         picId: this.imageVerify.picId,
         customerCode: this.shopObj.storeUniqueCode
-      }).then(res => {
-        if (res.status) {
-          that.smsVerify.text = `${that.smsVerify.time}s后重新发送`
-          that.smsVerify.disabled = true
-          that.smsVerify.interval = setInterval(() => {
-            that.smsVerify.time--
-            that.smsVerify.text = `${that.smsVerify.time}s后重新发送`
-            if (that.smsVerify.time === 0) {
-              that.resetSmsVerify()
-            }
-          }, 1000)
-        } else {
-          this.refreshImageVerify()
-          showTip(res.message || '网络异常，请稍后重试', '', 2000)
-        }
       })
-      .catch(e => {})
-      
+        .then(res => {
+          if (res.status) {
+            that.smsVerify.text = `${that.smsVerify.time}s后重新发送`
+            that.smsVerify.disabled = true
+            that.smsVerify.interval = setInterval(() => {
+              that.smsVerify.time--
+              that.smsVerify.text = `${that.smsVerify.time}s后重新发送`
+              if (that.smsVerify.time === 0) {
+                that.resetSmsVerify()
+              }
+            }, 1000)
+          } else {
+            this.refreshImageVerify()
+            showTip(res.message || '网络异常，请稍后重试', '', 2000)
+          }
+        })
+        .catch(e => {})
     },
     resetSmsVerify() {
       this.smsVerify && this.smsVerify.interval && clearInterval(this.smsVerify.interval)

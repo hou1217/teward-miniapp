@@ -66,9 +66,7 @@
     <view class="tools-view" :class="tipsShow ? '' : 'noReal'">
       <view class="walletwrap">
         <view v-if="isShowWallet" class="wallet" @tap.stop="walletDetail">
-          <view class="yue"
-            ><text>管家钱包余额</text>
-          </view>
+          <view class="yue"><text>管家钱包余额</text> </view>
           <view class="wallet-mount">
             <view class="mount-left"
               ><text>{{ walletObj.totalMoney }}</text></view
@@ -77,12 +75,9 @@
           </view>
         </view>
         <view v-if="isShowWallet" class="wallet" @tap.stop="onGoPrevPayment">
-          <view class="yue"
-            ><text>预付款钱包（个）</text>
-          </view>
+          <view class="yue"><text>预付款钱包（个）</text> </view>
           <view class="wallet-mount">
-            <view class="mount-left"
-              ><text>3</text></view>
+            <view class="mount-left"><text>3</text></view>
             <view class="mount-right"></view>
           </view>
         </view>
@@ -599,7 +594,7 @@ export default {
         url
       })
     },
-    onGoPrevPayment(){
+    onGoPrevPayment() {
       uni.navigateTo({
         url: `/my/prepayment/prepayList`
       })
@@ -915,7 +910,7 @@ export default {
   padding-bottom: 8rpx;
   border-radius: 24rpx;
 }
-.walletwrap{
+.walletwrap {
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -937,7 +932,7 @@ export default {
     font-size: 24rpx;
     font-family: PingFangSC-Regular, PingFang SC;
     font-weight: 400;
-    color: #999DA3;
+    color: #999da3;
     line-height: 34rpx;
     display: flex;
     align-items: center;
@@ -988,7 +983,7 @@ export default {
     font-family: PingFangSC-Medium, PingFang SC;
     font-weight: bold;
     margin-top: 16rpx;
-    color: #1F2835;
+    color: #1f2835;
     line-height: 48rpx;
     display: flex;
     align-items: center;
@@ -1006,8 +1001,8 @@ export default {
     .mount-right {
       width: 12rpx;
       height: 12rpx;
-      border-top: 2rpx solid #1F2835;
-      border-right: 2rpx solid #1F2835;
+      border-top: 2rpx solid #1f2835;
+      border-right: 2rpx solid #1f2835;
       transform: rotate(45deg);
       margin-left: 15rpx;
     }
