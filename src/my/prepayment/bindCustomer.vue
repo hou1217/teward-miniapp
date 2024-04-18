@@ -85,8 +85,7 @@
     <view class="submitbtn" @click="onSubmit">提交</view>
     <customer-dialog
       ref="customerDialog"
-      :sheetList="sheetList"
-      :walletList="walletList"
+      :customerCode="shopObj.customerCode"
       @handleSubmit="handleSubmit"
     ></customer-dialog>
   </view>
@@ -100,7 +99,6 @@ import {
   sendBindingSmsCodeApi,
   getGraphicVerificationCodeCommonApi,
   prePayWalletBindApi,
-  querySheetByCustomerCodeApi,
   checkSmsApi,
   prePayWalletQueryMobileApi
 } from '@/api/prepayment/prepayment'
@@ -143,9 +141,7 @@ export default {
         interval: null
       },
       timeoutId: null,
-      isSubmiting: false,
-      sheetList: [],
-      walletList: []
+      isSubmiting: false
     }
   },
   watch: {},
@@ -262,39 +258,12 @@ export default {
     },
     // 根据客户编码获取手机号
     async queryMobile() {
-      console.log('查询手机号')
       try {
         const { status, result, message } = await prePayWalletQueryMobileApi({
           customerCode: this.shopObj.customerCode
         })
         if (status && result) {
           this.$set(this.shopObj, 'phone', result)
-        } else {
-          this.$set(this.errMsgObj, 'errName', message)
-        }
-      } catch (error) {}
-    },
-    // 根据客户编码查询面单
-    async querySheetByCustomerCode() {
-      try {
-        const { status, result, message } = await querySheetByCustomerCodeApi({
-          customerCode: this.customerCode,
-          pageSize: 10,
-          current: 1
-        })
-        if (status && result) {
-          this.sheetList = result?.list || []
-        } else {
-          this.$set(this.errMsgObj, 'errName', message)
-        }
-      } catch (error) {}
-    },
-    // 根据客户编码查询客户的预付款钱包
-    async findPrePayWallet() {
-      try {
-        const { status, result, message } = await findPrePayWalletApi({ customerCode: this.customerCode })
-        if (status && result) {
-          this.walletList = result || []
         } else {
           this.$set(this.errMsgObj, 'errName', message)
         }
@@ -420,8 +389,6 @@ export default {
           customerCode: this.customerCode
         })
         if (status) {
-          await this.querySheetByCustomerCode()
-          await this.findPrePayWallet()
           this.$refs.customerDialog.open()
         } else {
           showTip(message, '', 2000)

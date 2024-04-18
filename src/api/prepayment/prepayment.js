@@ -32,7 +32,7 @@ export const prePayWalletBindApi = params => {
 }
 // 查询客户码手机号
 export const prePayWalletQueryMobileApi = params => {
-  return invokeAuthenticateMore(`${baseUrl}/prePayWallet/queryMobile`, { data: params }, '1')
+  return invokeAuthenticateMore(`${baseUrl}/prePayWallet/checkBindingWithMobile`, { data: params }, '1')
 }
 // 根据客户编码查询面单
 export const querySheetByCustomerCodeApi = params => {

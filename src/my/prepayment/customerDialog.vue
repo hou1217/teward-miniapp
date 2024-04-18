@@ -15,11 +15,12 @@
         </view>
         <view class="prevWalletawrap">
           <view class="wallettitle">电子面单（{{ sheetList.length }}）</view>
-          <view v-if="sheetList.length > 0" class="walletList">
+          <scroll-view v-if="sheetList.length > 0" scroll-y="true" @scrolltolower="lower" class="walletList">
             <view v-for="(sheet, index) in sheetList" :key="index" class="walletone"
               >{{ sheet.shopName }}-{{ sheet.siteName }}-{{ sheet.eleNo }}</view
             >
-          </view>
+          </scroll-view>
+          <view v-if="isBottom" class="isBottom">到底了~</view>
           <view v-else class="emptyWallet">
             <view class="emptytitle">网点暂未帮您开通电子面单</view>
             <view class="emptydesc">网点暂未帮您开通电子面单</view>
@@ -40,23 +41,33 @@
 
 <script>
 import bottomSubmit from '@/components/newBottomSubmit/newBottomSubmit'
+import {
+  findPrePayWalletApi,
+  querySheetByCustomerCodeApi
+} from '@/api/prepayment/prepayment'
 
 export default {
   components: {
     bottomSubmit
   },
   props: {
-    sheetList: {
-      type: Array,
-      default: () => []
-    },
-    walletList: {
-      type: Array,
-      default: () => []
+    customerCode: {
+      type: String,
+      default: ''
     }
   },
   data() {
-    return {}
+    return {
+      walletList:[],
+      sheetList:[],
+      current:1,
+      total:0
+    }
+  },
+  computed:{
+    isBottom(){
+      return this.sheetList.length>=this.total && this.sheetList.length > 0
+    }
   },
   onLoad(query) {},
   onShow() {},
@@ -64,10 +75,45 @@ export default {
   methods: {
     open() {
       this.$refs.dialogSubmitType.open()
+      this.querySheetByCustomerCode()
+      this.findPrePayWallet()
+    },
+     // 根据客户编码查询面单
+    async querySheetByCustomerCode() {
+      uni.showLoading()
+      try {
+        const { status, result, message } = await querySheetByCustomerCodeApi({
+          customerCode: this.customerCode,
+          pageSize: 10,
+          current: this.current
+        })
+        if (status && result&&result.length>0) {
+          if(this.current === 1){
+            this.sheetList = result.list
+          } else {
+            this.sheetList = this.sheetList.concat(result.list)
+          }
+          this.total = result.total
+        }
+        uni.hideLoading()
+      } catch (error) {uni.hideLoading()}
+    },
+    // 根据客户编码查询客户的预付款钱包
+    async findPrePayWallet() {
+      try {
+        const { status, result, message } = await findPrePayWalletApi({ customerCode: this.customerCode })
+        if (status && result) {
+          this.walletList = result || []
+        }
+      } catch (error) {}
     },
     submit() {
       this.$refs.dialogSubmitType.close()
       this.$emit('handleSubmit')
+    },
+    lower(){
+      this.current++
+      this.querySheetByCustomerCode()
     }
   }
 }
@@ -93,6 +139,8 @@ export default {
       padding: 40rpx 0 32rpx;
     }
     .walletList {
+      width: 100%;
+      height: 220rpx;
       .walletone {
         width: 100%;
         font-size: 28rpx;
@@ -103,6 +151,12 @@ export default {
           margin: 0;
         }
       }
+    }
+    .isBottom{
+      text-align: center;
+      color: #999DA3;
+      font-size: 28rpx;
+      margin-top: 12rpx;
     }
     .emptyWallet {
       width: 100%;
