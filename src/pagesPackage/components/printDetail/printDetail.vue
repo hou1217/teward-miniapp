@@ -415,7 +415,7 @@ export default {
       return this.incrementList[item.increType]
     },
     getIncrement2(item) {
-      if (item.increType === 12 || item.increType === 13 || item.increType === 14) {
+      if (item.increValue) {
         return `${this.incrementList2[item.increType]}(金额：${item.increValue}）`
       }
       return this.incrementList2[item.increType]
