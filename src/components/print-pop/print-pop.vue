@@ -692,7 +692,7 @@ export default {
         this.$emit(item.event)
       }
     },
-    f() {
+    sendToCourier() {
       uni.showLoading({
         title: '提交中...',
         mask: true
