@@ -5,7 +5,7 @@
         <view class="name-left">
           <zto-name-input
             ref="ztoNameInput"
-            v-model="shopObj.name"
+            v-model="shopObj.customerCode"
             :isFocusName="isFocusName"
             :title="'客户编码'"
             :maxlength="100"
@@ -13,7 +13,7 @@
             :errName="errMsgObj.errName"
             :isShowClose="false"
             @tapInputName="tapInputName"
-            @clearName="clearName"
+            @clearName="clearName('customerCode')"
             @input="inputName"
             @blur="blurName"
           ></zto-name-input>
@@ -32,7 +32,6 @@
             :isShowClose="false"
             :placeholdStr="'根据客户编码自动填入'"
             :errName="errMsgObj.errTel"
-            @clearName="clearPhone"
             @input="inputTel"
             @blur="blurTel"
           ></zto-name-input>
@@ -51,7 +50,7 @@
             :placeholdStr="'请输入验证码'"
             :errName="errMsgObj.errPicValide"
             @tapInputName="tapInputPic"
-            @clearName="clearPic"
+            @clearName="clearName('picValide')"
             @input="inputPic"
             @blur="blurPic"
           ></zto-name-input>
@@ -72,7 +71,7 @@
             :placeholdStr="'请输入验证码'"
             :errName="errMsgObj.errMessageValide"
             @tapInputName="tapInputMessage"
-            @clearName="clearMessage"
+            @clearName="clearName('messageValide')"
             @input="inputMessage"
             @blur="blurMessage"
           ></zto-name-input>
@@ -83,30 +82,31 @@
       </view>
       <!-- 短信验证码 -->
     </view>
-    <view class="submitbtn" @click="submit">提交</view>
-    <!-- 提交按钮 -->
-    <!-- <bottom-submit
-      ref="bottomSubmit"
-      :submitTxt="'提交'"
-      :submitDisable="false"
-      :bgColor="'#fff'"
-      @submit="submit"
-    ></bottom-submit> -->
-    <customer-dialog ref="customerDialog"></customer-dialog>
+    <view class="submitbtn" @click="onSubmit">提交</view>
+    <customer-dialog
+      ref="customerDialog"
+      :sheetList="sheetList"
+      :walletList="walletList"
+      @handleSubmit="handleSubmit"
+    ></customer-dialog>
   </view>
 </template>
 
 <script>
-import bottomSubmit from '@/components/bottomSubmit/bottomSubmit'
 import CustomerDialog from './customerDialog'
 import { filterSpaceAll } from '@/utils/regExps'
-import { debounce, isMobileOrTelS, showTip } from '@/utils/util'
-import { getGraphicCodeApi, listStoreByStoreCodeApi, bindStoreApi, phoneQueryApi } from '@/api/shopVersion/index'
-import { sendBindingSmsCodeApi, getGraphicVerificationCodeCommonApi } from '@/api/prepayment/prepayment'
+import { debounce, showTip } from '@/utils/util'
+import {
+  sendBindingSmsCodeApi,
+  getGraphicVerificationCodeCommonApi,
+  prePayWalletBindApi,
+  querySheetByCustomerCodeApi,
+  checkSmsApi,
+  prePayWalletQueryMobileApi
+} from '@/api/prepayment/prepayment'
 
 export default {
   components: {
-    bottomSubmit,
     CustomerDialog
   },
   props: {},
@@ -124,8 +124,7 @@ export default {
         errMessageValide: ''
       },
       shopObj: {
-        name: '',
-        storeUniqueCode: '',
+        customerCode: '',
         phone: '',
         phoneId: '',
         picValide: '',
@@ -143,10 +142,10 @@ export default {
         time: 60,
         interval: null
       },
-      isFirstSure: false,
-      btnList: [{ text: '我知道了', event: 'confirms' }],
       timeoutId: null,
-      isSubmiting: false
+      isSubmiting: false,
+      sheetList: [],
+      walletList: []
     }
   },
   watch: {},
@@ -170,7 +169,7 @@ export default {
       this.refreshImageVerify()
     },
     refreshImageVerify() {
-      getGraphicVerificationCodeCommonApi({ type: 16 }).then(res => {
+      getGraphicVerificationCodeCommonApi({ type: 17 }).then(res => {
         if (res.status) {
           this.imageVerify.image = res.result.image
           this.imageVerify.picId = res.result.picId
@@ -182,11 +181,15 @@ export default {
     onSendSmsCode() {
       const that = this
       if (this.smsVerify.disabled) return
+      if (!this.shopObj.picValide) {
+        this.$set(this.errMsgObj, 'errPicValide', '请输入图形验证码')
+        return
+      }
       sendBindingSmsCodeApi({
-        type: 16,
-        picCode: this.shopObj.picValide,
+        type: 17,
+        authCode: this.shopObj.picValide,
         picId: this.imageVerify.picId,
-        customerCode: this.shopObj.storeUniqueCode
+        customerCode: this.shopObj.customerCode
       })
         .then(res => {
           if (res.status) {
@@ -220,44 +223,16 @@ export default {
       }
       this.$set(this.shopObj, 'phone', phoneVal)
     },
-    storeValidator(isTips = false) {
-      if (this.isFirstSure) return
-      console.log('----storeValidator:', this.shopObj)
-      if (!this.shopObj.storeUniqueCode || !this.shopObj.name) {
+    customerCodeValidator() {
+      if (!this.shopObj.customerCode) {
         this.$set(this.errMsgObj, 'errName', '请输入门店编码')
-        return
-      }
-      console.log('----storeValidator-store:', store)
-      if (!store) {
-        this.$set(this.errMsgObj, 'errName', '请输入正确的门店编码')
-        if (isTips) {
-          showTip('请输入正确的门店编码', '', 2000)
-        }
-        return
-      }
-      if (!store.canBeBound) {
-        this.$set(this.errMsgObj, 'errName', store.canNotBoundReason || '请输入正确的门店编码')
-        if (isTips) {
-          showTip(store.canNotBoundReason || '请输入正确的门店编码', '', 2000)
-        }
-        return
+        return false
       }
       this.$set(this.errMsgObj, 'errName', null)
+      return true
     },
-    clearName() {
-      this.clearPhone()
-      this.clearPic()
-      this.clearMessage()
-    },
-    clearPhone() {
-      this.$set(this.shopObj, 'phone', null)
-      this.$set(this.shopObj, 'phoneId', null)
-    },
-    clearPic() {
-      this.$set(this.shopObj, 'picValide', null)
-    },
-    clearMessage() {
-      this.$set(this.shopObj, 'messageValide', null)
+    clearName(key) {
+      this.$set(this.shopObj, key, null)
     },
     // 校验表单-门店编码
     tapInputName() {
@@ -271,18 +246,59 @@ export default {
       if (val && val.length > 100) {
         val = val.slice(0, 100)
       }
-      this.$set(this.shopObj, 'name', val)
+      this.$set(this.shopObj, 'customerCode', val)
     },
     // 校验表单-门店编码
     blurName() {
-      const name = this.shopObj.name
-      if (name) {
-        this.$set(this.shopObj, 'name', name)
+      const customerCode = this.shopObj.customerCode
+      if (customerCode) {
+        this.$set(this.shopObj, 'customerCode', customerCode)
       }
-      this.$refs.customerDialog.open()
+      const customerCodeValidator = this.customerCodeValidator()
+      if (customerCodeValidator) this.queryMobile()
       setTimeout(() => {
         this.isFocusName = false
       }, 200)
+    },
+    // 根据客户编码获取手机号
+    async queryMobile() {
+      console.log('查询手机号')
+      try {
+        const { status, result, message } = await prePayWalletQueryMobileApi({
+          customerCode: this.shopObj.customerCode
+        })
+        if (status && result) {
+          this.$set(this.shopObj, 'phone', result)
+        } else {
+          this.$set(this.errMsgObj, 'errName', message)
+        }
+      } catch (error) {}
+    },
+    // 根据客户编码查询面单
+    async querySheetByCustomerCode() {
+      try {
+        const { status, result, message } = await querySheetByCustomerCodeApi({
+          customerCode: this.customerCode,
+          pageSize: 10,
+          current: 1
+        })
+        if (status && result) {
+          this.sheetList = result?.list || []
+        } else {
+          this.$set(this.errMsgObj, 'errName', message)
+        }
+      } catch (error) {}
+    },
+    // 根据客户编码查询客户的预付款钱包
+    async findPrePayWallet() {
+      try {
+        const { status, result, message } = await findPrePayWalletApi({ customerCode: this.customerCode })
+        if (status && result) {
+          this.walletList = result || []
+        } else {
+          this.$set(this.errMsgObj, 'errName', message)
+        }
+      } catch (error) {}
     },
     // 校验表单-电话
     inputTel: debounce(function(e) {
@@ -303,7 +319,6 @@ export default {
     },
     // 校验表单-电话
     validateTel() {
-      if (this.isFirstSure) return
       const { phone } = this.shopObj
       let errTel
       if (!phone) {
@@ -311,16 +326,11 @@ export default {
         this.$set(this.errMsgObj, 'errTel', errTel)
         return
       }
-      // if (!isMobileOrTelS(phone)) {
-      //   errTel = '手机号格式有误'
-      //   this.$set(this.errMsgObj, 'errTel', errTel)
-      //   return
-      // }
       this.$set(this.errMsgObj, 'errTel', null)
     },
     // 校验表单-图形验证码
     tapInputPic() {
-      this.storeValidator()
+      this.customerCodeValidator()
       this.validateTel()
       setTimeout(() => {
         this.isFocusPicValide = true
@@ -344,21 +354,21 @@ export default {
     },
     // 校验表单-图形验证码
     validatePic() {
-      if (this.isFirstSure) return
       const { picValide } = this.shopObj
       let errPicValide
       if (!picValide) {
         errPicValide = '请输入图形验证码'
         this.$set(this.errMsgObj, 'errPicValide', errPicValide)
-        return
+        return false
       }
       this.$set(this.errMsgObj, 'errPicValide', null)
+      return true
     },
 
     // 校验表单-短信验证码
     tapInputMessage() {
       // 触发校验 门店编码是否正确
-      this.storeValidator()
+      this.customerCodeValidator()
       this.validateTel()
       this.validatePic()
       setTimeout(() => {
@@ -384,87 +394,47 @@ export default {
     },
     // 校验表单-短信验证码
     validateMessage() {
-      if (this.isFirstSure) return
       const { messageValide } = this.shopObj
       let errMessageValide
       if (!messageValide) {
         errMessageValide = '请输入短信验证码'
         this.$set(this.errMsgObj, 'errMessageValide', errMessageValide)
-        return
+        return false
       }
       this.$set(this.errMsgObj, 'errMessageValide', null)
+      return true
     },
-    itemClick(e) {
-      const that = this
-      const index = e.index
-      console.log('---itemClick:', index)
-      let item
-      if (index < that.mobileList.length && index >= 0) {
-        item = that.mobileList[index]
-      } else {
-        item = that.mobileList[0]
+    // 提交校验手机号
+    async onSubmit() {
+      const customerCodeValidator = this.customerCodeValidator()
+      const validatePic = this.validatePic()
+      const validateMessage = this.validateMessage()
+      console.log('customerCodeValidator', customerCodeValidator, validatePic, validateMessage)
+      if (!customerCodeValidator || !validatePic || !validateMessage) {
+        return
       }
-      let phoneVal = item.phone
-      if (item.phone && item.phone.length >= 7) {
-        phoneVal = `${item.phone.slice(0, 3)}****${item.phone.slice(item.phone.length - 4, item.phone.length)}`
-      }
-      that.$set(that.shopObj, 'phone', phoneVal)
-      that.$set(that.shopObj, 'phoneId', item.phoneId)
-      // 校验手机号
-      that.validateTel()
+      try {
+        const { status, message } = await checkSmsApi({
+          type: 17,
+          authCode: this.shopObj.messageValide,
+          customerCode: this.customerCode
+        })
+        if (status) {
+          await this.querySheetByCustomerCode()
+          await this.findPrePayWallet()
+          this.$refs.customerDialog.open()
+        } else {
+          showTip(message, '', 2000)
+        }
+      } catch (error) {}
     },
-    // 拨打电话
-    handleMobile(mobile) {
-      uni.makePhoneCall({
-        phoneNumber: mobile,
-        success() {},
-        fail() {}
-      })
-    },
-    submit() {
+    handleSubmit() {
       const that = this
       if (that.isSubmiting) return
       that.isSubmiting = true
-      // 最终校验
-      that.storeValidator()
-      that.validateTel()
-      that.validatePic()
-      that.validateMessage()
-      const { name, storeUniqueCode, phone, phoneId, picValide, messageValide } = that.shopObj
-      const { errName, errTel, errPicValide, errMessageValide } = that.errMsgObj
-      const { image, picId } = this.imageVerify
-      if (
-        !(
-          name &&
-          phone &&
-          storeUniqueCode &&
-          phoneId &&
-          messageValide &&
-          picValide &&
-          image &&
-          picId &&
-          !errName &&
-          !errTel &&
-          !errPicValide &&
-          !errMessageValide
-        )
-      ) {
-        console.log('----submit拦截：', that.shopObj)
-        that.isSubmiting = false
-        return
-      }
-      console.log('----submit通过：', that.shopObj)
-      console.log('----submit通过1：', {
-        smsCode: that.shopObj.messageValide,
-        storeUniqueCode: that.shopObj.storeUniqueCode,
-        phoneId: that.shopObj.phoneId
-      })
       // 校验完成
-      const func = bindStoreApi
-      func({
-        smsCode: that.shopObj.messageValide,
-        storeUniqueCode: that.shopObj.storeUniqueCode,
-        phoneId: that.shopObj.phoneId
+      prePayWalletBindApi({
+        customerCode: that.shopObj.customerCode
       })
         .then(res => {
           if (res.status) {
@@ -472,18 +442,10 @@ export default {
             setTimeout(() => {
               showTip(msg, '', 2000)
             }, 1000)
-            setTimeout(() => {
-              that.isSubmiting = false
-              uni.navigateTo({
-                url: that.$urls.SHOP_BIND_LIST
-              })
-            }, 600)
           } else {
-            that.$refs.dialogSubmitType.open()
             that.refreshImageVerify()
-            // showTip(res.message || '网络异常，请稍后重试', '', 2000)
-            that.isSubmiting = false
           }
+          that.isSubmiting = false
         })
         .catch(error => {})
     }

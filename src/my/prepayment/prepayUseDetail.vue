@@ -1,51 +1,55 @@
 <template>
   <view class="useDetailwrap">
     <view class="title">
-      <view class="titltext">运费-中转费</view>
-      <view class="usemount">-￥899.00</view>
+      <view class="titltext">{{ detailInfo.dealTypeName }}-{{ detailInfo.feeTypeName }}</view>
+      <view class="usemount">-￥{{ detailInfo.dealMoney }}</view>
     </view>
     <view class="contnetwrap">
       <view class="contonone">
         <text class="label">运单号</text>
-        <text>9090900808098908</text>
+        <text>{{ detailInfo.billCode }}</text>
       </view>
       <view class="contonone">
         <text class="label">扣款方</text>
-        <text>发件网点</text>
+        <text>{{ detailInfo.deductSide }}</text>
       </view>
       <view class="contonone">
         <text class="label">扣款操作人</text>
-        <text>Alasn</text>
+        <text>{{ detailInfo.deductOperator }}</text>
       </view>
       <view class="contonone">
         <text class="label">扣款依据</text>
-        <text>一句句u急急急斤斤计较</text>
+        <text>{{ detailInfo.deductDescribe }}</text>
       </view>
       <view class="contonone">
         <text class="label">业务发生时间</text>
-        <text>2024年-04-21 10:03:21</text>
+        <text>{{ detailInfo.businessDate }}</text>
       </view>
       <view class="contonone">
         <text class="label">扣款时间</text>
-        <text>2024年-04-21 10:03:21</text>
+        <text>{{ detailInfo.describeDate }}</text>
       </view>
       <view class="contonone">
         <text class="label">交易流水号</text>
-        <text>9098080809008</text>
+        <text>{{ detailInfo.waterCode }}</text>
       </view>
     </view>
   </view>
 </template>
 
 <script>
-const app = getApp()
 export default {
   components: {},
   mixins: [],
   data() {
-    return {}
+    return {
+      detailInfo: {}
+    }
   },
-  onLoad(query) {},
+  onLoad(query) {
+    const detailInfo = JSON.parse(query.detailStr)
+    this.detailInfo = detailInfo
+  },
   onShow() {},
 
   methods: {}

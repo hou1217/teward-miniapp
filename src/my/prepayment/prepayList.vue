@@ -1,6 +1,6 @@
 <template>
   <view class="prepayment">
-    <view class="preList">
+    <view v-if="walletList.length > 0" class="preList">
       <view v-for="(item, index) in walletList" :key="index" class="preone">
         <view class="pretitle">{{ item.customerName }}（{{ item.siteName }}）</view>
         <view class="premount">
@@ -39,21 +39,42 @@
         </view>
       </view>
     </view>
+    <list-empty v-else>
+      <view slot="content" class="emptytext">
+        <view class="title">网点暂未帮您开通预付款钱包</view>
+        <view class="desc">您可联系合作的网点开通</view>
+      </view>
+    </list-empty>
+    <bottom-submit
+      ref="bottomSubmit"
+      class="confirmbtn"
+      :submitTxt="'绑定客户编码'"
+      :submitDisable="false"
+      :bgColor="'#fff'"
+      @submit="submit"
+    ></bottom-submit>
   </view>
 </template>
 
 <script>
+import listEmpty from './listEmpty'
 import { prePayWalletQueryList } from '@/api/prepayment/prepayment'
+import bottomSubmit from '@/components/newBottomSubmit/newBottomSubmit'
 
-const app = getApp()
 export default {
+  components: {
+    bottomSubmit,
+    listEmpty
+  },
   mixins: [],
   data() {
     return {
       walletList: []
     }
   },
-  onLoad(query) {},
+  onLoad(query) {
+    this.queryList()
+  },
   onShow() {
     this.queryList()
   },
@@ -69,6 +90,11 @@ export default {
           this.walletList = result || []
         }
       } catch (error) {}
+    },
+    submit() {
+      uni.navigateTo({
+        url: `/my/prepayment/bindCustomer`
+      })
     }
   }
 }
@@ -78,6 +104,21 @@ export default {
   width: 100%;
   padding: 30rpx 20rpx;
   box-sizing: border-box;
+  .emptytext {
+    width: 100%;
+    padding-top: 32rpx;
+    text-align: center;
+    .title {
+      font-size: 28rpx;
+      line-height: 40rpx;
+      color: #1f2835;
+    }
+    .desc {
+      font-size: 24rpx;
+      line-height: 40rpx;
+      color: #999da3;
+    }
+  }
   .preList {
     width: 100%;
     .preone {

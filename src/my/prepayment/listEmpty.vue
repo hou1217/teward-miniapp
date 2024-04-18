@@ -7,7 +7,7 @@
   <block>
     <view v-if="!netError" class="tab_empty" :style="{ paddingTop: paddingTop + 'rpx' }">
       <icon class="icon-empty"></icon>
-      <view class="text">{{ emptyText }}</view>
+      <slot name="content"></slot>
     </view>
     <view v-if="netError" class="tab_empty" :style="{ paddingTop: paddingTop + 'rpx' }">
       <icon class="icon-net-error"></icon>

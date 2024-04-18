@@ -115,48 +115,6 @@ export default {
     return {
       rangeValue: [],
       DATA_TYPE,
-      statusArr: [
-        {
-          name: '全部',
-          status: null,
-          selected: true
-        },
-        {
-          name: '待付款',
-          status: 1,
-          selected: false
-        },
-        {
-          name: '待充号',
-          status: 2,
-          selected: false
-        },
-        {
-          name: '已充号',
-          status: 3,
-          selected: false
-        },
-        {
-          name: '退款中',
-          status: 4,
-          selected: false
-        },
-        {
-          name: '已退款',
-          status: 5,
-          selected: false
-        },
-        {
-          name: '已取消',
-          status: 6,
-          selected: false
-        },
-        {
-          name: '已关闭',
-          status: 7,
-          selected: false
-        }
-      ],
       payTypeArr: [
         {
           name: '全部',
@@ -216,38 +174,17 @@ export default {
     range(newval) {
       this.rangeValue = JSON.parse(JSON.stringify(newval))
     },
-    status(newVal) {
-      this.handleStatus(newVal)
-    },
     payType(newVal) {
       this.handlePayType(newVal)
     }
   },
   created() {
-    this.handleStatus(this.status)
     this.handlePayType(this.payType)
     this.setTimeTab(this.type)
   },
   methods: {
     switchTab(e) {
       this.$emit('switchTab', e)
-    },
-    selectStatus(e) {
-      const index = e.currentTarget.dataset.index
-      const arr = this.statusArr
-      let status = null
-      for (let i = 0; i < arr.length; i++) {
-        if (i === index) {
-          arr[i].selected = true
-          status = arr[i].status
-        } else {
-          arr[i].selected = false
-        }
-      }
-      this.statusArr = arr
-      const stateName = arr[index].name
-      const selectH = 0
-      this.$emit('selectStatus', { stateName, selectH, status })
     },
     selectPayType(e) {
       const index = e.currentTarget.dataset.index
@@ -281,17 +218,6 @@ export default {
       }
       this.setTimeTab(e)
       this.$emit('switchTypeByUser', e)
-    },
-    handleStatus(newVal) {
-      const arr = this.statusArr
-      arr.forEach(element => {
-        if (Number(element.status) === Number(newVal)) {
-          element.selected = true
-        } else {
-          element.selected = false
-        }
-      })
-      this.statusArr = JSON.parse(JSON.stringify(arr))
     },
     handlePayType(newVal) {
       const arr = this.payTypeArr
@@ -361,9 +287,6 @@ export default {
           break
       }
       return { date }
-    },
-    hideDropdownList() {
-      this.$emit('hideDropdownList')
     },
     maskClick(e) {
       // console.log('----maskClick事件:', e)

@@ -3,24 +3,24 @@
     <view slot="content">
       <view class="previnfo">
         <view class="prevWalletawrap">
-          <view class="wallettitle">预付款钱包（3）</view>
-          <view class="walletList">
-            <view class="walletone">客户姓名(网点)<text>￥74848484.000</text></view>
-            <view class="walletone">客户姓名(网点)<text>￥74848484.000</text></view>
-            <view class="walletone">客户姓名(网点)<text>￥74848484.000</text></view>
+          <view class="wallettitle">预付款钱包（{{ walletList.length }}）</view>
+          <view v-if="walletList.length > 0" class="walletList">
+            <view v-for="(wallet, index) in walletList" :key="index" class="walletone"
+              >{{ wallet.customerName }}({{ wallet.siteName }})<text>￥{{ wallet.balanceMoney }}</text></view
+            >
           </view>
           <view v-if="false" class="emptyWallet">
             <view class="emptytitle">网点暂未帮您开通预付款钱包</view>
           </view>
         </view>
         <view class="prevWalletawrap">
-          <view class="wallettitle">电子面单（6）</view>
-          <view v-if="false" class="walletList">
-            <view class="walletone">店铺名-网点-ZTO4895959595060</view>
-            <view class="walletone">店铺名-网点-ZTO4895959595060</view>
-            <view class="walletone">店铺名-网点-ZTO4895959595060</view>
+          <view class="wallettitle">电子面单（{{ sheetList.length }}）</view>
+          <view v-if="sheetList.length > 0" class="walletList">
+            <view v-for="(sheet, index) in sheetList" :key="index" class="walletone"
+              >{{ sheet.shopName }}-{{ sheet.siteName }}-{{ sheet.eleNo }}</view
+            >
           </view>
-          <view class="emptyWallet">
+          <view v-else class="emptyWallet">
             <view class="emptytitle">网点暂未帮您开通电子面单</view>
             <view class="emptydesc">网点暂未帮您开通电子面单</view>
           </view>
@@ -41,12 +41,20 @@
 <script>
 import bottomSubmit from '@/components/newBottomSubmit/newBottomSubmit'
 
-const app = getApp()
 export default {
   components: {
     bottomSubmit
   },
-  mixins: [],
+  props: {
+    sheetList: {
+      type: Array,
+      default: () => []
+    },
+    walletList: {
+      type: Array,
+      default: () => []
+    }
+  },
   data() {
     return {}
   },
@@ -59,6 +67,7 @@ export default {
     },
     submit() {
       this.$refs.dialogSubmitType.close()
+      this.$emit('handleSubmit')
     }
   }
 }

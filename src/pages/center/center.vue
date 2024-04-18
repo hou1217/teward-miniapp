@@ -77,7 +77,9 @@
         <view v-if="isShowWallet" class="wallet" @tap.stop="onGoPrevPayment">
           <view class="yue"><text>预付款钱包（个）</text> </view>
           <view class="wallet-mount">
-            <view class="mount-left"><text>3</text></view>
+            <view class="mount-left"
+              ><text>{{ preWalletNum }}</text></view
+            >
             <view class="mount-right"></view>
           </view>
         </view>
@@ -196,6 +198,7 @@ import {
 } from '@/utils/service'
 import { menuList, menu } from './data/data.js'
 import { ENV, version } from '@/utils/service'
+import { prePayWalletQueryList } from '@/api/prepayment/prepayment'
 import { showTip } from '@/utils/util'
 
 const app = getApp()
@@ -255,7 +258,8 @@ export default {
       walletObj: {},
       shareCode: '',
       openServiceFlag: false,
-      tagValue: ''
+      tagValue: '',
+      walletList: []
     }
   },
   computed: {
@@ -302,7 +306,11 @@ export default {
       return isFlag
     },
     isShowPrePayMent() {
-      return app.globalData.store.getters.grayMap && !app.globalData.store.getters.grayMap.grayForPrePayWallet
+      return app.globalData.store.getters.grayMap && app.globalData.store.getters.grayMap.grayForPrePayWallet
+    },
+    preWalletNum() {
+      if (this.walletList) return this.walletList.length
+      return 0
     }
   },
   /**
@@ -396,8 +404,8 @@ export default {
       if (app.globalData.tabbarIndex != 3) {
         app.mtj.trackEvent('tabbar_mine')
       }
-
       app.globalData.tabbarIndex = 3
+      this.queryWalletList()
     },
     getCustomerUserInfoQuery() {
       getCustomerUserInfo()
@@ -633,6 +641,15 @@ export default {
     changeTagValue() {
       uni.setStorageSync('TAGValue', this.tagValue)
       showTip('已保存请重新启动小程序', '', 2000)
+    },
+    // 查询预付钱包数量
+    async queryWalletList() {
+      try {
+        const { status, result } = await prePayWalletQueryList({})
+        if (status) {
+          this.walletList = result || []
+        }
+      } catch (error) {}
     }
   }
 }
@@ -941,29 +958,22 @@ export default {
   padding-bottom: 8rpx;
   border-radius: 24rpx;
 }
-.walletwrap {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  width: 710rpx;
-  background: #ffffff;
-  border-radius: 24rpx;
-  margin: 0 auto;
-  margin-top: 30rpx;
-}
 .wallet {
-  width: 50%;
+  width: 710rpx;
   height: 170rpx;
   box-sizing: border-box;
   margin: 0 auto;
+  margin-top: 20rpx;
   padding: 28rpx;
+  background: #ffffff;
+  border-radius: 24rpx;
   .yue {
     width: 350rpx;
     height: 34rpx;
-    font-size: 24rpx;
+    font-size: 28rpx;
     font-family: PingFangSC-Regular, PingFang SC;
     font-weight: 400;
-    color: #999da3;
+    color: #666666;
     line-height: 34rpx;
     display: flex;
     align-items: center;
@@ -1010,32 +1020,137 @@ export default {
     }
   }
   .wallet-mount {
-    height: 48rpx;
+    height: 65rpx;
     font-family: PingFangSC-Medium, PingFang SC;
-    font-weight: bold;
+    font-weight: 500;
     margin-top: 16rpx;
-    color: #1f2835;
-    line-height: 48rpx;
+    color: #333333;
+    line-height: 65rpx;
     display: flex;
     align-items: center;
-    justify-content: flex-start;
+    justify-content: space-between;
     .mount-left {
       display: flex;
       align-items: flex-end;
-      height: 48rpx;
-      font-size: 40rpx;
+      height: 65rpx;
+      font-size: 46rpx;
       .renmin {
         font-size: 40rpx;
         margin-right: 5rpx;
       }
     }
     .mount-right {
-      width: 12rpx;
-      height: 12rpx;
-      border-top: 2rpx solid #1f2835;
-      border-right: 2rpx solid #1f2835;
-      transform: rotate(45deg);
-      margin-left: 15rpx;
+      height: 40rpx;
+      font-size: 28rpx;
+      font-family: PingFangSC-Regular, PingFang SC;
+      font-weight: 400;
+      color: #0659ee;
+      line-height: 40rpx;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      .arrow-skan {
+        width: 36rpx;
+        height: 36rpx;
+      }
+    }
+  }
+}
+.walletwrap {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 710rpx;
+  background: #ffffff;
+  border-radius: 24rpx;
+  margin: 0 auto;
+  margin-top: 30rpx;
+  .wallet {
+    width: 50%;
+    height: 170rpx;
+    box-sizing: border-box;
+    margin: 0 auto;
+    padding: 28rpx;
+    .yue {
+      width: 350rpx;
+      height: 34rpx;
+      font-size: 24rpx;
+      font-family: PingFangSC-Regular, PingFang SC;
+      font-weight: 400;
+      color: #999da3;
+      line-height: 34rpx;
+      display: flex;
+      align-items: center;
+      .yue-box {
+        width: 32rpx;
+        height: 32rpx;
+        margin-left: 12rpx;
+      }
+      .yue-wen {
+        width: 100%;
+        height: 100%;
+      }
+      .yue-doubble {
+        width: 403rpx;
+        height: 111rpx;
+        box-sizing: border-box;
+        position: absolute;
+        left: 50px;
+        top: -80rpx;
+        z-index: 10;
+        .yue-doubble-box {
+          width: 403rpx;
+          height: 93rpx;
+          box-sizing: border-box;
+          padding: 10rpx 0 0 10rpx;
+          background: rgba(0, 0, 0, 0.7);
+          border-radius: 16rpx;
+
+          font-size: 26rpx;
+          font-family: PingFangSC-Regular, PingFang SC;
+          font-weight: 400;
+          color: #ffffff;
+          line-height: 37rpx;
+        }
+        .yue-doubble-arrow {
+          margin-left: 70rpx;
+
+          width: 0;
+          height: 0;
+          border: 18rpx solid transparent;
+          border-bottom: 0 solid transparent;
+          border-top-color: rgba(0, 0, 0, 0.75);
+        }
+      }
+    }
+    .wallet-mount {
+      height: 48rpx;
+      font-family: PingFangSC-Medium, PingFang SC;
+      font-weight: bold;
+      margin-top: 16rpx;
+      color: #1f2835;
+      line-height: 48rpx;
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      .mount-left {
+        display: flex;
+        align-items: flex-end;
+        height: 48rpx;
+        font-size: 40rpx;
+        .renmin {
+          font-size: 40rpx;
+          margin-right: 5rpx;
+        }
+      }
+      .mount-right {
+        width: 12rpx;
+        height: 12rpx;
+        border-top: 2rpx solid #1f2835;
+        border-right: 2rpx solid #1f2835;
+        transform: rotate(45deg);
+        margin-left: 15rpx;
+      }
     }
   }
 }

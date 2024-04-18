@@ -11,7 +11,7 @@
             />
           </view>
           <input
-            v-model="search"
+            v-model.trim="search"
             class="search-input"
             :focus="isFocus"
             maxlength="50"
@@ -41,8 +41,6 @@
 
       <tab-list
         :selectH="selectH"
-        :stateName="stateName"
-        :status="status"
         :payName="payName"
         :payType="payType"
         :btnText="btnText"
@@ -50,7 +48,6 @@
         :range="range"
         :activeIndex="activeIndex"
         @switchTab="switchTab"
-        @selectStatus="selectStatus"
         @selectPayType="selectPayType"
         @switchTypeByUser="switchTypeByUser"
         @hideDropdownList="hideDropdownList"
@@ -73,21 +70,22 @@
       @emptyclick="emptyclick"
     >
       <view v-if="Number(listData.length)" class="tab_list">
-        <view class="items_card">
-          <block v-for="(item, index) in listData" :key="index">
-            <charge-item
-              ref="orderItem"
-              :item="item"
-              @skanDetail="skanDetail"
-              @concelOrder="concelOrder"
-              @pay="pay"
-              @regainPay="regainPay"
-            ></charge-item>
-          </block>
+        <view v-for="(item, index) in listData" :key="index" class="items_card" @click="onViewDetail(item)">
+          <view class="title"
+            ><tetx>{{ item.feeTypeName }} -￥{{ item.dealMoney }}</tetx></view
+          >
+          <view class="billcode">
+            <tetx>运单号 {{ item.billCode }}</tetx>
+          </view>
+          <view class="billcode">
+            <tetx>扣款网点 {{ item.deductSide }}|{{ item.describeDate }}</tetx>
+          </view>
         </view>
       </view>
       <view v-else class="tab_list">
-        <list-empty emptyText="您尚未产生预付款使用明细"></list-empty>
+        <list-empty>
+          <text slot="content">您尚未产生预付款使用明细</text>
+        </list-empty>
       </view>
     </mescroll-uni>
     <view
@@ -95,104 +93,25 @@
       :class="[selectH > 0 ? 'tui-mask-show' : '']"
       @tap.stop="hideDropdownList"
     ></view>
-    <!-- 手机号验证 -->
-    <mobile-verification
-      ref="mobilePopup"
-      type="sheet"
-      :item="hintSheetItem"
-      @success="sheetCheckSuccess"
-    ></mobile-verification>
-
-    <!-- 提示类弹窗 -->
-    <hint-dialog
-      ref="hintDialog"
-      :title="title"
-      :contentType="contentType"
-      :content="content"
-      :telPhoneContent="telPhoneContent"
-      :btnList="btnList"
-      :imgUrl="imgUrl"
-      :imgWidth="imgWidth"
-      :imgHeight="imgHeight"
-      @toRealName="toRealName"
-      @reminderSite="reminderSite"
-      @contactSite="contactSite"
-      @cancel="cancel"
-    ></hint-dialog>
-
-    <zto-dialog
-      ref="dialogPayMulConfirm"
-      :content="mulAlertStr"
-      :contPosition="'center'"
-      :maskClick="true"
-      :isShowTitle="false"
-      :btnList="payTypeBtnList"
-      @concelMul="concelMul"
-      @confirmMul="confirmMul"
-    >
-    </zto-dialog>
-
-    <zto-action-sheet
-      ref="actionSheet"
-      :show="showActionSheet"
-      :tips="tips"
-      :item-list="itemList"
-      :mask-closable="maskClosable"
-      :color="color"
-      :size="size"
-      :is-cancel="isCancel"
-      @click="itemClick"
-      @cancel="closeActionSheet"
-    ></zto-action-sheet>
   </view>
 </template>
 
 <script>
 import dayjs from 'dayjs'
-import { mapMutations } from 'vuex'
-import { getPlatform } from '@/utils/compatible'
-import { PAY_TYPE } from '@/constants/constants'
-import {
-  pageRechargeRecordApi,
-  cancelTradeOrderApi,
-  wxLogin,
-  alipayLogin,
-  electronicRechargeOrderDetailApi,
-  getPayPrice
-} from '@/utils/service'
-import { listOrderDetailApi } from '@/api/sheetRecharge/index'
+import { pageQueryTransactionFlowApi } from '@/api/prepayment/prepayment'
 import MescrollUni from '@/uni_modules/mescroll-uni/components/mescroll-uni/mescroll-uni.vue'
 import { filterEmoji, filterSpace } from '@/utils/regExps'
-import { showTip, debounce } from '@/utils/util'
-import { wxPay } from '@/pagesPackage/mixins/wxPay'
-import { alipayPay } from '@/pagesPackage/mixins/alipayPay'
-import tabList from './components/tabList/tabList.vue'
-import chargeItem from './components/chargeItem/chargeItem'
-import listEmpty from './components/listEmpty/listEmpty'
-import hintDialog from './components/hintDialog'
-import mobileVerification from './components/mobileVerification'
-import priceHint from '@/utils/mixins/priceHint.js'
+import { showTip } from '@/utils/util'
+import tabList from './tabList.vue'
+import listEmpty from '../listEmpty'
 
-// 配置信息
-const app = getApp()
 export default {
   components: {
     tabList,
     MescrollUni,
-    chargeItem,
-    listEmpty,
-    mobileVerification,
-    hintDialog
+    listEmpty
   },
-  mixins: [
-    priceHint,
-    // #ifdef MP-WEIXIN
-    wxPay,
-    // #endif
-    // #ifdef MP-ALIPAY
-    alipayPay
-    // #endif
-  ],
+  mixins: [],
   props: {},
   data() {
     return {
@@ -203,10 +122,9 @@ export default {
       selectH: 0,
       btnText: '近7天',
       dateType: 'last_week',
-      stateName: '充值状态', // 状态
-      status: null, // 状态
       payName: '结算方式', // 支付方式
       payType: null, // 支付方式
+      siteId: '',
       range: [
         dayjs(new Date())
           .add(-6, 'day')
@@ -217,7 +135,7 @@ export default {
       ],
       pageNum: 1,
       pageSize: 5,
-      listData: [],
+      listData: [1, 2, 3],
       //  上拉加载配置
       mescroll: null,
       upOptions: {
@@ -227,7 +145,6 @@ export default {
         page: { num: 0, size: 10 }, // 默认值
         noMoreSize: 3, // 如果列表已无数据,可设置列表的总数量要大于5条才显示无更多数据;
         // 列表第一页无任何数据时,显示的空布局
-
         toTop: {
           // 回到顶部按钮,需配置src才显示
           bottom: 200, // 到底部的距离
@@ -241,42 +158,13 @@ export default {
         auto: false
       },
       isBottom: 0,
-      platform: '',
-      deleteItem: null,
-      isPaying: false,
-      orderNo: undefined,
-      checkSheetSwitch: true, // 面单选择防抖开关
       isFirstLoad: true,
-      mulAlertStr: '',
-      payTypeBtnList: [
-        {
-          text: '取消',
-          event: 'concelMul'
-        },
-        {
-          text: '确认',
-          event: 'confirmMul',
-          active: true
-        }
-      ],
-      currentItem: {},
-      mulAlertType: 1 // 1 批量支付宝支付 2 批量取消
+      customerCode: ''
     }
   },
   watch: {},
-  onLoad() {
-    // this.btnText = '近7天'
-    // this.dateType = 'last_week'
-    // const temp = [
-    //   dayjs(new Date())
-    //     .add(-6, 'day')
-    //     .format('YYYY-MM-DD'),
-    //   dayjs(new Date())
-    //     .add(-1)
-    //     .format('YYYY-MM-DD')
-    // ]
-    // this.range = temp
-    this.platform = getPlatform()
+  onLoad(option) {
+    this.customerCode = option.customerCode
   },
   async onShow() {
     this.pageNum = 1
@@ -292,17 +180,9 @@ export default {
         this.getList()
       }
     }
-
-    if (this.orderNo) {
-      this.queryDetail()
-    }
     this.isFirstLoad = false
   },
-  onUnload() {
-    this.orderNo = undefined
-  },
   methods: {
-    ...mapMutations(['SET_SHEET_CHECKED_ACCOUNT', 'SET_PAY_PRICE_SITE']),
     // 初始方法
     initData(mescroll) {
       this.mescroll = mescroll
@@ -317,42 +197,6 @@ export default {
     downCallback() {
       this.mescroll.resetUpScroll()
     },
-    // 支付宝 - 登录判断方法
-    needLoginAlipay() {
-      return new Promise(resolve => {
-        if (!app.globalData.store.getters.mobile) {
-          // 获取 auth_code （微信/支付宝通用）
-          wxLogin()
-            // code换取支付宝用户信息
-            .then(res => alipayLogin(res))
-            .then(res => {
-              console.log(res, '支付宝用户信息')
-              if (!res) {
-                uni.showModal({
-                  title: '温馨提示',
-                  content: '登录后才可进行更多操作，请登录',
-                  cancelText: '暂不登录',
-                  confirmText: '立即登录',
-                  cancelColor: '#333333',
-                  confirmColor: '#0659EE',
-                  success(res) {
-                    uni.hideLoading()
-                    if (res.confirm) {
-                      uni.navigateTo({
-                        url: '/pages/authorization/authorization'
-                      })
-                    }
-                  }
-                })
-                resolve(false)
-              }
-              resolve(true)
-            })
-        } else {
-          resolve(true)
-        }
-      })
-    },
     getList() {
       let rangeTime = JSON.parse(JSON.stringify(this.range))
       if (Array.isArray(rangeTime) && rangeTime.length === 1) {
@@ -362,24 +206,25 @@ export default {
         const temp = dayjs(new Date()).format('YYYY-MM-DD')
         rangeTime = [temp, temp]
       }
-      const status = this.status
-      const payType = this.payType
       const params = {
-        channel: this.platform,
         pageSize: this.pageSize,
         current: this.pageNum,
-        startTime: `${rangeTime[0]} 00:00:00`,
-        endTime: `${rangeTime[1]} 23:59:59`,
-        timeType: 1,
-        status,
-        settlementMode: payType
+        businessBeginDate: `${rangeTime[0]} 00:00:00`,
+        businessEndDate: `${rangeTime[1]} 23:59:59`,
+        customerCode: this.customerCode,
+        siteId: this.siteId
       }
       if (this.search) {
-        params.electronicAccount = this.search ? this.search : null
+        const billCode = this.search
+          .replace(/[;；\r\n]/g, ';')
+          .split(';')
+          .filter(item => !!item)
+          .map(item => item.trim())
+        params.billCodes = billCode
       }
 
       // console.log('----params:', params)
-      pageRechargeRecordApi(params)
+      pageQueryTransactionFlowApi(params)
         .then(res => {
           uni.hideLoading()
           if (!res.status && res.statusCode === 300) {
@@ -392,85 +237,11 @@ export default {
           }
           let list = res.list && Array.isArray(res.list) ? res.list : []
           list = list.map(item => {
-            if (item.orderDate) {
-              item.orderDate = dayjs(item.orderDate).format('YYYY-MM-DD HH:mm:ss')
+            if (item.describeDate) {
+              item.describeDate = dayjs(item.describeDate).format('YYYY-MM-DD HH:mm:ss')
             }
-            const status = item.status
-            let statusStr = ''
-            switch (status) {
-              case null:
-                statusStr = ''
-                break
-              case 1:
-                statusStr = '待付款'
-                break
-              case 2:
-                statusStr = '待充号'
-                break
-              case 3:
-                statusStr = '已充号'
-                break
-              case 4:
-                statusStr = '退款中'
-                break
-              case 5:
-                statusStr = '已退款'
-                break
-              case 6:
-                statusStr = '已取消'
-                break
-              case 7:
-                statusStr = '已关闭'
-                break
-              default:
-                statusStr = ''
-                break
-            }
-            let platformName = ''
-            switch (item.eorderType) {
-              case 1:
-                platformName = '中通线下'
-                break
-              case 2:
-                platformName = '淘宝'
-                break
-              case 3:
-                platformName = '京东'
-                break
-              case 4:
-                platformName = '协议快递员'
-                break
-              case 5:
-                platformName = '拼多多'
-                break
-              case 6:
-                platformName = '抖音'
-                break
-              case 7:
-                platformName = '快手'
-                break
-              case 74:
-                platformName = '星联'
-                break
-            }
-            const platformLogo = this.getPlatformLogo(item.eorderType)
-            // 店铺名称-平台-电子面单账号
-            const nameShow = `${[item.shopName, platformName, item.electronicAccount].filter(i => !!i).join('-')}`
-            // 是否展示立即支付 payType 13 月结 展示标示
-            let platform = ''
-            let showPay = false
-            if (item.payType === 7 || item.payType === 8 || item.payType === 9) {
-              platform = 'alipay'
-            } else if (item.payType === 2 || item.payType === 10 || item.payType === 11 || item.payType === 12) {
-              platform = 'weixin'
-            }
-            if (this.platform === platform) {
-              showPay = true
-            }
-
-            return { ...item, nameShow, statusStr, showPay, platformLogo }
+            return { ...item }
           })
-          // console.log('-----0:', list)
           setTimeout(() => {
             this.listData = content.concat(list)
             this.mescroll.endByPage(res && res.list && Array.isArray(res.list) ? res.list.length : 0, res.totalPage)
@@ -478,18 +249,11 @@ export default {
         })
         .catch(err => {
           uni.hideLoading()
-          console.log('-------er:', err)
           if (err && (err.statusCode === '300' || err.statusCode === 300)) {
             showTip('网络错误，请刷新重试', '', 2000)
           }
           this.mescroll.endByPage(0, 0)
         })
-    },
-    // 无数据时 展现 邀请下单按钮 点击 跳转邀请下单
-    emptyclick() {
-      uni.navigateTo({
-        url: this.$urls.HOME_INDEX
-      })
     },
     validateSearch(e) {
       this.$nextTick(() => {
@@ -538,15 +302,6 @@ export default {
       this.selectH = 0
       this.activeIndex = -1
     },
-    // 选择状态
-    selectStatus(e) {
-      this.$nextTick(() => {
-        this.stateName = e.stateName
-        this.status = e.status
-        this.selectH = e.selectH
-        this.handleSearch()
-      })
-    },
     selectPayType(e) {
       this.$nextTick(() => {
         this.payName = e.payName
@@ -558,7 +313,6 @@ export default {
     // 切换时间类型
     switchTypeByUser(type) {
       const obj = this.typeFilter(type, this.range, this.selectH)
-
       this.$nextTick(() => {
         this.selectH = obj.selectH
         this.range = JSON.parse(JSON.stringify(obj.date))
@@ -657,246 +411,33 @@ export default {
       ]
       this.handleSearch()
     },
-    // 查看详情
-    skanDetail(e) {
-      if (!(e && e.orderNo && e.subOrderNo && e.rechargeScene)) return
+    onViewDetail(item) {
+      const detailStr = JSON.stringify(item)
       uni.navigateTo({
-        url: `${this.$urls.CHARGEREDETAIL}?parentOrderNo=${e.parentOrderNo || ''}&orderNo=${e.orderNo ||
-          ''}&subOrderNo=${e.subOrderNo || ''}&tradeNo=${e.tradeNo || ''}&rechargeScene=${e.rechargeScene}`
+        url: `/my/prepayment/prepayUseDetail?detailStr=${detailStr}`
       })
-    },
-    // 取消订单
-    concelOrder(e) {
-      if (!(e && e.orderNo)) return
-      if (e.rechargeScene === 'batch') {
-        this.mulAlertStr = `当前订单为批量订单，确认取消订单后，同一批次订单将会一并取消`
-        this.mulAlertType = 2
-        this.deleteItem = e
-        this.$refs.dialogPayMulConfirm.open()
-      } else {
-        uni.showModal({
-          title: '提示',
-          content: '您确定要取消订单吗?',
-          confirmText: '确认',
-          cancelText: '取消',
-          success: res => {
-            if (res.confirm) {
-              this.deleteItem = e
-              this.concelDeOrder()
-            }
-          }
-        })
-      }
-    },
-
-    async concelDeOrder() {
-      const { orderNo } = this.deleteItem
-      try {
-        const res = await cancelTradeOrderApi({
-          orderNo
-        })
-        if (res.status) {
-          showTip('取消成功', '', 2000)
-          // 刷新详情
-          this.handleSearch()
-        } else {
-          showTip(res.message || '网络异常，请稍后重试', '', 2000)
-        }
-        this.deleteItem = null
-      } catch (err) {
-        this.deleteItem = null
-        showTip(err.message || '网络异常，请稍后重试', '', 2000)
-      }
-    },
-    // 立即支付
-    async pay(e) {
-      if (!(e && e.orderNo)) return
-      if (this.isPaying) return
-      this.isPaying = true
-      // 钱包支付
-      if (this.platform === 'weixin') {
-        // 10-pc钱包,11-小程序钱包,12-app钱包
-        if ([10, 11, 12].includes(e.payType)) {
-          this.orderNo = e.orderNo
-          uni.navigateTo({
-            url: `/pagesActivity/openCasher/openCasher?tradeNo=${e.orderNo}`
-          })
-          this.isPaying = false
-          return
-        }
-        // 微信端
-        const result = await this.onCharge(e.orderNo)
-        if (result.flag) {
-          this.handleSearch()
-        } else if (result.statusCode && result.statusCode === 118) {
-          uni.showModal({
-            title: '温馨提示',
-            content: result.message,
-            showCancel: false,
-            confirmText: '我知道了',
-            confirmColor: '#006aff',
-            success(res) {}
-          })
-        } else {
-          showTip(result.message || '网络异常，请稍后重试', '', 2000)
-        }
-        this.isPaying = false
-      } else if (this.platform === 'alipay') {
-        if (e.rechargeScene === 'batch') {
-          this.isPaying = false
-          try {
-            const { status, result = {} } = await this.listOrderDetail(e)
-            if (status) {
-              // 批量
-              this.mulAlertStr = `当前订单为批量订单，继续支付将会合并同一批次订单一并支付，合计${result.totalFee}元`
-              this.mulAlertType = 1
-              this.currentItem = e
-              this.$refs.dialogPayMulConfirm.open()
-            }
-          } catch (error) {
-            showTip(error.message || '网络异常，请稍后重试', '', 2000)
-          }
-        } else {
-          this.alipayToPay(e)
-        }
-      }
-    },
-    // 获取总费用
-    listOrderDetail(e) {
-      const params = {
-        orderNo: e.orderNo
-      }
-      return new Promise((resolve, reject) => {
-        listOrderDetailApi(params)
-          .then(res => {
-            resolve(res)
-          })
-          .catch(err => {
-            reject(err)
-          })
-      })
-    },
-    async alipayToPay(e) {
-      // 支付宝
-      try {
-        await this.onPayAlipay()
-        const result = await this.onCharge(e.orderNo)
-        if (result.flag) {
-          this.handleSearch()
-        } else if (result.statusCode && result.statusCode === 118) {
-          uni.showModal({
-            title: '温馨提示',
-            content: result.message,
-            showCancel: false,
-            confirmText: '我知道了',
-            confirmColor: '#006aff',
-            success(res) {}
-          })
-        } else {
-          showTip(result.message || '网络异常，请稍后重试', '', 2000)
-        }
-        this.isPaying = false
-      } catch (error) {
-        this.isPaying = false
-        // showToast('支付失败', '', 2000)
-      }
-    },
-    concelMul() {
-      this.$refs.dialogPayMulConfirm.close()
-    },
-    confirmMul() {
-      if (this.mulAlertType === 1) {
-        this.alipayToPay(this.currentItem)
-      } else {
-        this.concelDeOrder()
-      }
-    },
-    // 查询支付是否成功
-    queryDetail() {
-      electronicRechargeOrderDetailApi({
-        orderNo: this.orderNo
-      }).then(res => {
-        const { status, result } = res
-        /**
-         *1、支付成功：status为2、3、4、5：待充号、已充号、退款中、已退款
-         *2、支付失败：status为6：已取消
-         *3、超时未完成支付：status为7：已关闭
-         */
-        if (status) {
-          if ([2, 3, 4, 5].includes(result.status)) {
-            // 支付成功后清空页面数据
-            setTimeout(() => {
-              showTip('支付成功', '', 2000)
-            }, 1000)
-          }
-        } else {
-          setTimeout(() => {
-            showTip('支付失败，请重试', '', 2000)
-          }, 1000)
-        }
-        this.getList()
-        this.orderNo = undefined
-      })
-    },
-    regainPay(item) {
-      const that = this
-      if (!that.checkSheetSwitch) return
-      that.checkSheetSwitch = false
-      this.checkSheetOther(item)
-    },
-    checkSheetOther: debounce(function(item) {
-      const that = this
-      // 触发获取报价
-      that.getPrice(item)
-    }, 200),
-    // 获取报价
-    async getPrice(sheet) {
-      const params = {
-        electronicAccount: sheet.electronicAccount,
-        siteCode: sheet.siteCode
-      }
-      uni.showLoading()
-      const res = await getPayPrice(params)
-      if (res.status && res.result) {
-        if (
-          res &&
-          res.result &&
-          ((res.result.settlementMode === PAY_TYPE.OFFLINEMONTHLY &&
-            (res.result.unitPrice || res.result.unitPrice === 0)) ||
-            (res.result.settlementMode === PAY_TYPE.SPOT && res.result.unitPrice))
-        ) {
-          const item = {
-            ...sheet,
-            eleNo: sheet.electronicAccount || ''
-          }
-          // 储存选中面单
-          this.SET_SHEET_CHECKED_ACCOUNT(item)
-          const priceItem = res.result
-          priceItem.quantity = sheet.quantity
-          // 储存报价数据
-          this.SET_PAY_PRICE_SITE(priceItem)
-          this.checkSheetSwitch = true
-          uni.navigateTo({
-            url: `${this.$urls.CREATEORDER}?from=${this.pageName}`
-          })
-        }
-        this.checkSheetSwitch = true
-        uni.hideLoading()
-      } else {
-        sheet.eleNo = sheet.electronicAccount || ''
-        // 处理错误code弹窗（方法在mixins:priceHint）
-        this.openDialog(res.statusCode, sheet, true)
-        uni.hideLoading()
-        this.checkSheetSwitch = true
-      }
-    },
-    // 面单手机号验证成功
-    sheetCheckSuccess() {
-      this.checkSheetOther(this.hintSheetItem)
     }
   }
 }
 </script>
 <style lang="scss" scoped>
 @import './style.scss';
+.items_card {
+  width: 100%;
+  padding: 32rpx;
+  box-sizing: border-box;
+  .title {
+    width: 100%;
+    font-size: 32rpx;
+    font-weight: bold;
+    line-height: 40rpx;
+    color: #1f2835;
+  }
+  .billcode {
+    font-size: 28rpx;
+    line-height: 32rpx;
+    color: #999da3;
+    margin-top: 20rpx;
+  }
+}
 </style>

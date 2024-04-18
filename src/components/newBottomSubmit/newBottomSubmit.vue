@@ -62,6 +62,7 @@ export default {
   z-index: 50;
   position: fixed;
   bottom: 0;
+  left: 0;
   padding-bottom: env(safe-area-inset-bottom);
   display: flex;
   &.line {
