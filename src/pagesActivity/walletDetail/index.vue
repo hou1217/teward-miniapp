@@ -19,16 +19,20 @@
         <view class="items_card">
           <view v-for="(item, index) in listData" :key="index" class="record-item">
             <view class="record-item-top">
-              <view class="record-item-name"
-                >{{ item.flowTypeDesc }}
+              <view class="record-item-name">
+                <view>{{ item.flowTypeDesc }}</view>
                 <view v-if="item.note" class="note">{{ item.note }}</view>
+                <view v-if="item.systemNote" class="failMsg">{{ item.systemNote }}</view>
+                <view class="record-item-code">
+                  <text>{{ item.latestRefundTime }}</text>
+                </view>
               </view>
-              <view class="record-item-money"
-                ><text>{{ item.inexTypeFlag }} ¥</text>{{ item.money }}</view
-              >
-            </view>
-            <view class="record-item-code">
-              <text>{{ item.latestRefundTime }}</text>
+              <view class="record-item-money">
+                <view
+                  ><text>{{ item.inexTypeFlag }} </text>{{ item.money }}</view
+                >
+                <view v-if="item.statusDesc">{{ item.statusDesc }}</view>
+              </view>
             </view>
           </view>
         </view>
@@ -129,6 +133,7 @@ export default {
 
           let list = res.list && Array.isArray(res.list) ? res.list : []
           list = list.map(item => {
+            item.isOpen = false
             if (item.latestRefundTime) {
               item.latestRefundTime = dayjs(item.latestRefundTime).format('YYYY-MM-DD HH:mm:ss')
             }
@@ -144,6 +149,7 @@ export default {
           this.mescroll.endByPage(0, 0)
         })
     },
+    // switchBtn(item) { },
     // 无数据时 展现 点击 跳转返回
     emptyclick() {
       uni.navigateBack({
