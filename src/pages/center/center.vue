@@ -82,7 +82,7 @@
           </view>
         </view>
       </view>
-      <view v-if="isShowWallet&&!isShowPrePayMent" class="wallet" @tap.stop="walletDetail">
+      <view v-if="isShowWallet && !isShowPrePayMent" class="wallet" @tap.stop="walletDetail">
         <view class="yue"
           ><text>钱包余额</text>
           <!-- <view class="yue-box" @tap.stop="yueAlert"
@@ -301,7 +301,7 @@ export default {
       }
       return isFlag
     },
-    isShowPrePayMent(){
+    isShowPrePayMent() {
       return app.globalData.store.getters.grayMap && !app.globalData.store.getters.grayMap.grayForPrePayWallet
     }
   },
