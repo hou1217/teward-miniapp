@@ -183,7 +183,7 @@ export default {
       }
       sendBindingSmsCodeApi({
         type: 17,
-        authCode: this.shopObj.picValide,
+        picCode: this.shopObj.picValide,
         picId: this.imageVerify.picId,
         customerCode: this.shopObj.customerCode
       })
@@ -386,7 +386,7 @@ export default {
         const { status, message } = await checkSmsApi({
           type: 17,
           authCode: this.shopObj.messageValide,
-          customerCode: this.customerCode
+          customerCode: this.shopObj.customerCode
         })
         if (status) {
           this.$refs.customerDialog.open()
@@ -410,7 +410,8 @@ export default {
               showTip(msg, '', 2000)
             }, 1000)
           } else {
-            that.refreshImageVerify()
+             showTip(res.message, '', 2000)
+             that.refreshImageVerify()
           }
           that.isSubmiting = false
         })

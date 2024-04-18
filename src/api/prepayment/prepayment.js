@@ -15,7 +15,7 @@ export const prePayWalletQueryList = params => {
 }
 // 发送绑定短信验证码
 export const sendBindingSmsCodeApi = params => {
-  return invokeAuthenticateMore(`${baseUrl}/prePayWallet/checkSms`, { data: params }, '1')
+  return invokeAuthenticateMore(`${baseUrl}/prePayWallet/sendBindingSms`, { data: params }, '1')
 }
 // 手机绑单图片验证码
 export const getGraphicVerificationCodeCommonApi = params => {
