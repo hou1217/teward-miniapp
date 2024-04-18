@@ -64,7 +64,7 @@
       </view>
     </view>
     <view class="tools-view" :class="tipsShow ? '' : 'noReal'">
-      <view class="walletwrap">
+      <view v-if="isShowPrePayMent" class="walletwrap">
         <view v-if="isShowWallet" class="wallet" @tap.stop="walletDetail">
           <view class="yue"><text>管家钱包余额</text> </view>
           <view class="wallet-mount">
@@ -80,6 +80,34 @@
             <view class="mount-left"><text>3</text></view>
             <view class="mount-right"></view>
           </view>
+        </view>
+      </view>
+      <view v-if="isShowWallet&&!isShowPrePayMent" class="wallet" @tap.stop="walletDetail">
+        <view class="yue"
+          ><text>钱包余额</text>
+          <!-- <view class="yue-box" @tap.stop="yueAlert"
+            ><image
+              class="yue-wen"
+              src="https://fscdn.zto.com/fs41/M05/69/D1/CgRRbWQvhYqANIqxAAAJVp_3jrk577.png"
+              mode="aspectFit"
+            />
+            <view v-if="isShowYueAlert" class="yue-doubble">
+              <view class="yue-doubble-box">余额与元（人民币）等值使用，使用余额可购买电子面单</view>
+              <view class="yue-doubble-arrow"></view>
+            </view>
+          </view> -->
+        </view>
+        <!-- <text v-if="walletObj.totalMoney" class="renmin">¥</text> -->
+        <view class="wallet-mount">
+          <view class="mount-left"
+            ><text>{{ walletObj.totalMoney }}</text></view
+          >
+          <view class="mount-right"
+            >查看明细<image
+              class="arrow-skan"
+              src="https://fscdn.zto.com/fs41/M05/66/24/CgRRbWQuHcGAX5iMAAACcsI3X54709.png"
+            ></image
+          ></view>
         </view>
       </view>
       <view v-for="(outerItem, outerIndex) in menuFunList" :key="outerIndex" class="advancedTools">
@@ -272,6 +300,9 @@ export default {
         this.tagValue = uni.getStorageSync('TAGValue') || ''
       }
       return isFlag
+    },
+    isShowPrePayMent(){
+      return app.globalData.store.getters.grayMap && !app.globalData.store.getters.grayMap.grayForPrePayWallet
     }
   },
   /**
