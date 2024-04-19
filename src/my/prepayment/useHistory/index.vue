@@ -14,9 +14,9 @@
             v-model.trim="search"
             class="search-input"
             :focus="isFocus"
-            maxlength="50"
+            maxlength="500"
             confirm-type="search"
-            placeholder="请输入面单账号"
+            placeholder="请输入运单号，多个运单用“；”间隔"
             :enableNative="false"
             placeholder-style="color: #B3B3B3;"
             @input="validateSearch"
@@ -74,7 +74,7 @@
       <view v-if="Number(listData.length)" class="tab_list">
         <view v-for="(item, index) in listData" :key="index" class="items_card" @click="onViewDetail(item)">
           <view class="title"
-            ><tetx>{{ item.dealDesc }} -￥{{ item.dealMoney }}</tetx></view
+            ><tetx>{{ item.dealDesc }}{{item.dealType===1?'+':'-'}}￥{{ item.dealMoney }}</tetx></view
           >
           <view class="billcode">
             <tetx>运单号 {{ item.billCode }}</tetx>
@@ -237,7 +237,10 @@ export default {
           .split(';')
           .filter(item => !!item)
           .map(item => item.trim())
-        params.billCodes = billCode
+        if (billCode.length > 10) {
+          showTip('最多查询10条运单')
+        }
+        params.billCode = billCode.slice(0, 10)
       }
 
       // console.log('----params:', params)

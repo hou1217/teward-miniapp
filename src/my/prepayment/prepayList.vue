@@ -10,18 +10,15 @@
         <view class="preStatus">
           <view class="status"
             ><text>扫描状态</text>
-            <text v-if="item.status === 0">启用</text>
-            <text v-else-if="item.status === 1">禁用</text>
-            <text v-else-if="item.status === 2">封存</text>
-            <text v-else-if="item.status === 3">冻结</text>
+            <text v-if="item.status === 1">禁用</text>
+            <text v-else>启用</text>
             <zto-tooltip class="tips" :visible="false">
               <image
                 class="account-count-img"
                 src="https://fscdn.zto.com/fs41/M0B/12/94/CgRRbWTsFN6AKEtxAAAGoumuHDk486.png"
                 mode="aspectFit"
-                @tap.stop="onShowTips"
+                @tap.stop="onShowTips(item)"
               ></image>
-              <view slot="content" class="contentty">Hi好和快快快</view>
             </zto-tooltip>
           </view>
           <view class="status"
@@ -31,9 +28,8 @@
                 class="account-count-img"
                 src="https://fscdn.zto.com/fs41/M0B/12/94/CgRRbWTsFN6AKEtxAAAGoumuHDk486.png"
                 mode="aspectFit"
-                @tap.stop="onShowTips"
+                @tap.stop="onShowAlert()"
               ></image>
-              <view slot="content" class="contentty">Hi好和快快快</view>
             </zto-tooltip>
           </view>
         </view>
@@ -78,8 +74,29 @@ export default {
   },
 
   methods: {
-    onShowTips() {
-      console.log('00000')
+    onShowTips(item) {
+      let title = '启用'
+      let content = '可正常使用扫描揽收'
+      if(item.status===1){
+        title = '禁用'
+        content = '已欠费，余额低于警戒金额，可充值后启用'
+      } 
+      uni.showModal({
+            title: `扫描状态-${title}`,
+            content,
+            showCancel: false,
+            confirmText: '我知道了',
+            confirmColor: '#0659EE'
+          })
+    },
+    onShowAlert(){
+      uni.showModal({
+          title: `警戒金额`,
+          content:'预付款金额低于警戒金额欠费时，网点将限制客户端的收件扫描',
+          showCancel: false,
+          confirmText: '我知道了',
+          confirmColor: '#0659EE'
+        })
     },
     async queryList() {
       try {

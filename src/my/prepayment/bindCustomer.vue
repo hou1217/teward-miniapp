@@ -406,12 +406,12 @@ export default {
         .then(res => {
           if (res.status) {
             const msg = '绑定成功'
+            showTip(msg, '', 2000)
             setTimeout(() => {
-              showTip(msg, '', 2000)
               uni.navigateBack({
                 delta: 1
               })
-            }, 1000)
+            }, 2000)
           } else {
             showTip(res.message, '', 2000)
             that.refreshImageVerify()
