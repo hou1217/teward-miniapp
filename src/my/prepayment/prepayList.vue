@@ -1,7 +1,7 @@
 <template>
   <view class="prepayment">
     <view v-if="walletList.length > 0" class="preList">
-      <view v-for="(item, index) in walletList" :key="index" class="preone">
+      <view v-for="(item, index) in walletList" :key="index" class="preone" @click="goUseDeatil(item)">
         <view class="pretitle">{{ item.customerName }}（{{ item.siteName }}）</view>
         <view class="premount">
           <text>￥{{ item.balanceMoney }}</text>
@@ -72,9 +72,7 @@ export default {
       walletList: []
     }
   },
-  onLoad(query) {
-    this.queryList()
-  },
+  onLoad(query) {},
   onShow() {
     this.queryList()
   },
@@ -94,6 +92,12 @@ export default {
     submit() {
       uni.navigateTo({
         url: `/my/prepayment/bindCustomer`
+      })
+    },
+    goUseDeatil(item) {
+      const walletList = JSON.stringify(this.walletList)
+      uni.navigateTo({
+        url: `/my/prepayment/useHistory/index?customerCode=${item.customerCode}&walletList=${walletList}`
       })
     }
   }
@@ -127,6 +131,7 @@ export default {
       border-radius: 24rpx;
       padding: 32rpx 28rpx;
       box-sizing: border-box;
+      margin-bottom: 20rpx;
       .pretitle {
         width: 100%;
         font-size: 24rpx;

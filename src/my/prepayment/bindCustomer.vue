@@ -408,6 +408,9 @@ export default {
             const msg = '绑定成功'
             setTimeout(() => {
               showTip(msg, '', 2000)
+              uni.navigateBack({
+                delta: 1
+              })
             }, 1000)
           } else {
             showTip(res.message, '', 2000)

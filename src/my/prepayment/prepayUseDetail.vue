@@ -1,8 +1,8 @@
 <template>
   <view class="useDetailwrap">
     <view class="title">
-      <view class="titltext">{{ detailInfo.dealTypeName }}-{{ detailInfo.feeTypeName }}</view>
-      <view class="usemount">-￥{{ detailInfo.dealMoney }}</view>
+      <view class="titltext">{{ detailInfo.dealDesc }}</view>
+      <view class="usemount">{{ detailInfo.dealMoney }}</view>
     </view>
     <view class="contnetwrap">
       <view class="contonone">

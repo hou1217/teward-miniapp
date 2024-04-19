@@ -42,11 +42,12 @@
       <tab-list
         :selectH="selectH"
         :payName="payName"
-        :payType="payType"
+        :customerCode="customerCode"
         :btnText="btnText"
         :type="dateType"
         :range="range"
         :activeIndex="activeIndex"
+        :walletList="walletList"
         @switchTab="switchTab"
         @selectPayType="selectPayType"
         @switchTypeByUser="switchTypeByUser"
@@ -57,6 +58,7 @@
     </view>
     <mescroll-uni
       ref="mescrollRef"
+      class="listwrap"
       :page="pageName"
       :up="upOptions"
       :down="downOptions"
@@ -72,14 +74,15 @@
       <view v-if="Number(listData.length)" class="tab_list">
         <view v-for="(item, index) in listData" :key="index" class="items_card" @click="onViewDetail(item)">
           <view class="title"
-            ><tetx>{{ item.feeTypeName }} -￥{{ item.dealMoney }}</tetx></view
+            ><tetx>{{ item.dealDesc }} -￥{{ item.dealMoney }}</tetx></view
           >
           <view class="billcode">
             <tetx>运单号 {{ item.billCode }}</tetx>
           </view>
           <view class="billcode">
-            <tetx>扣款网点 {{ item.deductSide }}|{{ item.describeDate }}</tetx>
+            <tetx>{{ item.deductSide }} | {{ item.describeDate }}</tetx>
           </view>
+          <view class="torighticon"></view>
         </view>
       </view>
       <view v-else class="tab_list">
@@ -118,12 +121,12 @@ export default {
       pageName: 'buySheetHistory',
       isFocus: false,
       search: '',
-      activeIndex: -1,
+      activeIndex: 2,
       selectH: 0,
       btnText: '近7天',
       dateType: 'last_week',
-      payName: '结算方式', // 支付方式
-      payType: null, // 支付方式
+      payName: '',
+      customerCode: null,
       siteId: '',
       range: [
         dayjs(new Date())
@@ -135,7 +138,7 @@ export default {
       ],
       pageNum: 1,
       pageSize: 5,
-      listData: [1, 2, 3],
+      listData: [],
       //  上拉加载配置
       mescroll: null,
       upOptions: {
@@ -159,12 +162,26 @@ export default {
       },
       isBottom: 0,
       isFirstLoad: true,
-      customerCode: ''
+      walletList: []
     }
   },
   watch: {},
   onLoad(option) {
     this.customerCode = option.customerCode
+    this.payName = option.name
+    const walletList = JSON.parse(option.walletList)
+    const walletArray = walletList.map(ele => {
+      return {
+        name: `${ele.customerName}-${ele.siteName}`,
+        customerCode: ele.customerCode,
+        siteId: ele.siteId,
+        selected: false
+      }
+    })
+    this.walletList = walletArray
+    const currentItem = walletList.find(ele => ele.customerCode === option.customerCode)
+    this.siteId = currentItem.siteId
+    this.payName = `${currentItem.customerName}-${currentItem.siteName}`
   },
   async onShow() {
     this.pageNum = 1
@@ -235,16 +252,20 @@ export default {
           if (this.pageNum === 1) {
             content = []
           }
-          let list = res.list && Array.isArray(res.list) ? res.list : []
+          let list = res.result.list && Array.isArray(res.result.list) ? res.result.list : []
           list = list.map(item => {
             if (item.describeDate) {
               item.describeDate = dayjs(item.describeDate).format('YYYY-MM-DD HH:mm:ss')
+              item.businessDate = dayjs(item.businessDate).format('YYYY-MM-DD HH:mm:ss')
             }
             return { ...item }
           })
           setTimeout(() => {
             this.listData = content.concat(list)
-            this.mescroll.endByPage(res && res.list && Array.isArray(res.list) ? res.list.length : 0, res.totalPage)
+            this.mescroll.endByPage(
+              res && res.result.list && Array.isArray(res.result.list) ? res.result.list.length : 0,
+              res.result.total
+            )
           }, 500)
         })
         .catch(err => {
@@ -305,8 +326,9 @@ export default {
     selectPayType(e) {
       this.$nextTick(() => {
         this.payName = e.payName
-        this.payType = e.payType
+        this.customerCode = e.customerCode
         this.selectH = e.selectH
+        this.siteId = e.siteId
         this.handleSearch()
       })
     },
@@ -420,9 +442,25 @@ export default {
   }
 }
 </script>
+<style lang="scss">
+.listwrap {
+  .mescroll-uni-warp {
+    .mescroll-uni-fixed {
+      background: #ffffff !important;
+    }
+    .mescroll-downwarp {
+      background: #ffffff !important;
+    }
+    .tab_list {
+      background: #ffffff !important;
+    }
+  }
+}
+</style>
 <style lang="scss" scoped>
 @import './style.scss';
 .items_card {
+  position: relative;
   width: 100%;
   padding: 32rpx;
   box-sizing: border-box;
@@ -438,6 +476,17 @@ export default {
     line-height: 32rpx;
     color: #999da3;
     margin-top: 20rpx;
+  }
+  .torighticon {
+    position: absolute;
+    right: 40rpx;
+    top: 50%;
+    width: 12rpx;
+    height: 12rpx;
+    margin-top: 6rpx;
+    transform: rotate(45deg);
+    border-top: 2rpx solid #c2c4c8;
+    border-right: 2rpx solid #c2c4c8;
   }
 }
 </style>

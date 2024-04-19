@@ -48,7 +48,7 @@
           <image
             v-if="item.selected"
             class="tui-item-img"
-            src="https://fscdn.zto.com/fs41/M09/8D/C1/CgRReWQRkzaAYfcTAAAHI10q32Y713.png"
+            src="https://fscdn.zto.com/fs41/M0A/D2/FF/CgRRbWYh4-yAJ5f9AAADm8JQKKQ819.png"
             mode="aspectFit"
           />
         </view>
@@ -90,23 +90,19 @@ export default {
       type: String,
       default: ''
     },
-    stateName: {
-      type: String,
-      default: '充值状态'
-    },
-    status: {
-      type: Number,
-      default: null
-    },
     payName: {
       type: String,
-      default: '结算方式'
+      default: ''
     },
-    payType: {
-      type: Object,
-      default: null
+    customerCode: {
+      type: String,
+      default: ''
     },
     range: {
+      type: Array,
+      default: () => []
+    },
+    walletList: {
       type: Array,
       default: () => []
     }
@@ -115,26 +111,6 @@ export default {
     return {
       rangeValue: [],
       DATA_TYPE,
-      payTypeArr: [
-        {
-          name: '全部',
-          payType: null,
-          settlementMode: '',
-          selected: true
-        },
-        {
-          name: '线下结算',
-          payType: 'offlineMonthly',
-          settlementMode: 'offlineMonthly',
-          selected: false
-        },
-        {
-          name: '现结',
-          payType: 'spot',
-          settlementMode: 'spot',
-          selected: false
-        }
-      ],
       dateTypeList: [
         {
           type: DATA_TYPE.TODAY,
@@ -157,9 +133,8 @@ export default {
           name: '自定义',
           selected: false
         }
-      ]
-      // tempStatus: [],
-      // tempStateName: ''
+      ],
+      payTypeArr: []
     }
   },
   computed: {
@@ -173,13 +148,11 @@ export default {
     },
     range(newval) {
       this.rangeValue = JSON.parse(JSON.stringify(newval))
-    },
-    payType(newVal) {
-      this.handlePayType(newVal)
     }
   },
-  created() {
-    this.handlePayType(this.payType)
+  mounted() {
+    this.payTypeArr = [...this.walletList]
+    this.handlePayType(this.customerCode)
     this.setTimeTab(this.type)
   },
   methods: {
@@ -189,11 +162,11 @@ export default {
     selectPayType(e) {
       const index = e.currentTarget.dataset.index
       const arr = this.payTypeArr
-      let payType = null
+      let customerCode = null
       for (let i = 0; i < arr.length; i++) {
         if (i === index) {
           arr[i].selected = true
-          payType = arr[i].payType
+          customerCode = arr[i].customerCode
         } else {
           arr[i].selected = false
         }
@@ -201,7 +174,8 @@ export default {
       this.payTypeArr = arr
       const payName = arr[index].name
       const selectH = 0
-      this.$emit('selectPayType', { payName, selectH, payType })
+      const siteId = arr[index].siteId
+      this.$emit('selectPayType', { payName, selectH, customerCode, siteId })
     },
     switchTypeByUser(e) {
       switch (e) {
@@ -222,7 +196,7 @@ export default {
     handlePayType(newVal) {
       const arr = this.payTypeArr
       arr.forEach((element, index) => {
-        if (`${element.payType}` === `${newVal}`) {
+        if (`${element.customerCode}` === `${newVal}`) {
           element.selected = true
         } else {
           element.selected = false
@@ -396,8 +370,6 @@ export default {
       line-height: 112px;
       &:last-child {
         border-bottom: none;
-      }
-      .tui-item-txt {
       }
       .tui-item-img {
         width: 32rpx;
