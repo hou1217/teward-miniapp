@@ -275,12 +275,8 @@ export default {
       this.selectIncrements
         .filter(i => i.isChecked)
         .forEach(item => {
-          if (item.serviceType === SERVICE_TYPE.DAI_SHOU) {
-            str += `代收${item.inputMoney}元 `
-          } else if (item.serviceType === SERVICE_TYPE.DAO_FU) {
-            str += `到付${item.inputMoney}元 `
-          } else if (item.serviceType === SERVICE_TYPE.BAO_JIA) {
-            str += `保价${item.inputMoney}元 `
+          if (item.inputMoney) {
+            str += `${item.serviceName}${item.inputMoney}元 `
           } else {
             str += `${item.serviceName} `
           }
@@ -349,10 +345,14 @@ export default {
             result.forEach(item => {
               // eslint-disable-next-line no-unused-expressions
               this.selectIncrements?.forEach(i => {
-                if (i.serviceType === item.serviceType) {
-                  if ([SERVICE_TYPE.DAI_SHOU, SERVICE_TYPE.DAO_FU, SERVICE_TYPE.BAO_JIA].includes(item.serviceType)) {
-                    item.inputMoney = i.inputMoney
-                  }
+                if (
+                  i.serviceType === item.serviceType ||
+                  (i.serviceType === SERVICE_TYPE.DAI_SHOU &&
+                    [SERVICE_TYPE.DAI_SHOU, SERVICE_TYPE.T1_COLLECTION, SERVICE_TYPE.T3_COLLECTION].includes(
+                      item.serviceType
+                    ))
+                ) {
+                  item.inputMoney = i.inputMoney || ''
                   item.isChecked = i.isChecked
                 }
               })
@@ -591,11 +591,16 @@ export default {
       const arr = []
       this.sheetAllIncrement.forEach(item => {
         this.orderIncrementInfos.forEach(i => {
-          if (i && i.serviceType === item.serviceType) {
-            if ([SERVICE_TYPE.DAI_SHOU, SERVICE_TYPE.DAO_FU, SERVICE_TYPE.BAO_JIA].includes(item.serviceType)) {
-              item.inputMoney = i.inputMoney
-              item.isChecked = i.isChecked
-            }
+          if (
+            i &&
+            (i.serviceType === item.serviceType ||
+              (i.serviceType === SERVICE_TYPE.DAI_SHOU &&
+                [SERVICE_TYPE.DAI_SHOU, SERVICE_TYPE.T1_COLLECTION, SERVICE_TYPE.T3_COLLECTION].includes(
+                  item.serviceType
+                )))
+          ) {
+            item.inputMoney = i.inputMoney
+            item.isChecked = i.isChecked
           }
         })
         item.isChecked = exclusiveService.includes(item.serviceType) ? false : item.isChecked
@@ -655,7 +660,17 @@ export default {
       }
 
       const allServiceType = this.sheetAllIncrement.map(item => item.serviceType) || []
-      const failedIncrement = this.orderIncrementInfos.filter(i => !allServiceType.includes(i.serviceType))
+      const orderIncrement = this.orderIncrementInfos.map(item => item.serviceType) || []
+      const failedIncrement = this.orderIncrementInfos.filter(
+        i =>
+          !allServiceType.includes(i.serviceType) &&
+          !(
+            orderIncrement.includes(SERVICE_TYPE.DAI_SHOU) &&
+            (allServiceType.includes(SERVICE_TYPE.DAI_SHOU) ||
+              allServiceType.includes(SERVICE_TYPE.T1_COLLECTION) ||
+              allServiceType.includes(SERVICE_TYPE.T3_COLLECTION))
+          )
+      )
       if (failedIncrement.length > 0) {
         uni.hideLoading()
         uni.showToast({
@@ -702,26 +717,13 @@ export default {
       this.selectIncrements
         ?.filter(i => i.isChecked)
         .forEach(item => {
-          if (
-            [SERVICE_TYPE.DAI_SHOU, SERVICE_TYPE.BAO_JIA, SERVICE_TYPE.DAO_FU].includes(item.serviceType) &&
-            item.inputMoney
-          ) {
-            appreciationList.push({
-              serviceCode: item.serviceCode,
-              serviceName: item.serviceName,
-              serviceType: item.serviceType,
-              appreciationParamValue: item.inputMoney ? item.inputMoney.toString() : '',
-              appreciationParamType: null
-            })
-          } else if (item.isChecked) {
-            appreciationList.push({
-              serviceCode: item.serviceCode,
-              serviceName: item.serviceName,
-              serviceType: item.serviceType,
-              appreciationParamValue: null,
-              appreciationParamType: null
-            })
-          }
+          appreciationList.push({
+            serviceCode: item.serviceCode,
+            serviceName: item.serviceName,
+            serviceType: item.serviceType,
+            appreciationParamValue: item.inputMoney ? item.inputMoney.toString() : '',
+            appreciationParamType: null
+          })
         })
       this.printData.forEach(item => {
         if (item.agentStatus === 1 || item.agentStatus === 3) {
@@ -1009,7 +1011,7 @@ export default {
           }
         }
       } else {
-        let payType = 3
+        const payType = 3
         const electronicAccount = {
           ...eface,
           electronicAccountId: eface.electronicAccount,
@@ -1019,36 +1021,13 @@ export default {
         this.selectIncrements
           ?.filter(i => i.isChecked)
           .forEach(item => {
-            if (
-              [SERVICE_TYPE.DAI_SHOU, SERVICE_TYPE.BAO_JIA, SERVICE_TYPE.DAO_FU].includes(item.serviceType) &&
-              item.inputMoney
-            ) {
-              appreciationList.push({
-                serviceCode: item.serviceCode,
-                serviceName: item.serviceName,
-                serviceType: item.serviceType,
-                appreciationParamValue: item.inputMoney ? item.inputMoney.toString() : '',
-                appreciationParamType: null
-              })
-            } else if (item.serviceType === 999) {
-              if (eface.expressNo === 'SF' || eface.expressNo === 'EMS' || eface.expressNo === 'ZJS') {
-                if (item.isChecked) {
-                  payType = 3
-                } else {
-                  payType = 1
-                }
-              } else {
-                payType = 3
-              }
-            } else if (item.isChecked) {
-              appreciationList.push({
-                serviceCode: item.serviceCode,
-                serviceName: item.serviceName,
-                serviceType: item.serviceType,
-                appreciationParamValue: null,
-                appreciationParamType: null
-              })
-            }
+            appreciationList.push({
+              serviceCode: item.serviceCode,
+              serviceName: item.serviceName,
+              serviceType: item.serviceType,
+              appreciationParamValue: item.inputMoney ? item.inputMoney.toString() : '',
+              appreciationParamType: null
+            })
           })
         let supportFlag = false
         const name =
@@ -1521,7 +1500,7 @@ export default {
         }
       }
       const eface = this.selectSheet
-      let payType = 3
+      const payType = 3
       const appreciationList = []
       const electronicAccount = {
         ...eface,
@@ -1531,36 +1510,13 @@ export default {
       this.selectIncrements
         .filter(i => i.isChecked)
         .forEach(item => {
-          if (
-            [SERVICE_TYPE.DAI_SHOU, SERVICE_TYPE.BAO_JIA, SERVICE_TYPE.DAO_FU].includes(item.serviceType) &&
-            item.inputMoney
-          ) {
-            appreciationList.push({
-              serviceCode: item.serviceCode,
-              serviceName: item.serviceName,
-              serviceType: item.serviceType,
-              appreciationParamValue: item.inputMoney ? item.inputMoney.toString() : '',
-              appreciationParamType: null
-            })
-          } else if (item.serviceType === 999) {
-            if (eface.expressNo === 'SF' || eface.expressNo === 'EMS' || eface.expressNo === 'ZJS') {
-              if (item.isChecked) {
-                payType = 3
-              } else {
-                payType = 1
-              }
-            } else {
-              payType = 3
-            }
-          } else if (item.isChecked) {
-            appreciationList.push({
-              serviceCode: item.serviceCode,
-              serviceName: item.serviceName,
-              serviceType: item.serviceType,
-              appreciationParamValue: null,
-              appreciationParamType: null
-            })
-          }
+          appreciationList.push({
+            serviceCode: item.serviceCode,
+            serviceName: item.serviceName,
+            serviceType: item.serviceType,
+            appreciationParamValue: item.inputMoney ? item.inputMoney.toString() : '',
+            appreciationParamType: null
+          })
         })
       const param = {
         electronicAccount,
