@@ -23,8 +23,11 @@
                 <view v-if="isPartner" class="contentty"
                   >为协议业务员面单且未绑定,<text @tap.stop="onApply">去申请</text>
                 </view>
-                <view v-else class="contentty"
-                  >有{{ afterNum }}个售后工单，点击
+                <view v-else-if="afterNum!=='-1'" class="contentty">有{{ afterNum }}个售后工单，点击
+                  <text @tap.stop="onBind">去绑单</text>
+                  查看</view
+                >
+                <view v-else class="contentty">更多售后工单，点击
                   <text @tap.stop="onBind">去绑单</text>
                   查看</view
                 >
@@ -100,7 +103,7 @@ export default {
   },
   data() {
     return {
-      afterNum: 0
+      afterNum: '-1'
     }
   },
   computed: {
@@ -136,6 +139,8 @@ export default {
           if (Number(result) > 50) {
             this.afterNum = '50+'
           }
+        } else {
+          this.afterNum = '-1'
         }
         showTips = true
         const newItem = { ...this.item, showTips, itemIndex: this.itemIndex }
