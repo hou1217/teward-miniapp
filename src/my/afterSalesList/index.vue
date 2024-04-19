@@ -234,6 +234,7 @@ export default {
     this.platform = getPlatform()
   },
   async onShow() {
+    console.log('uiuiiuuiiuiiui')
     // 查询登陆情况
     const res = await this.$handleUserLogin()
     this.isLogin = !!res

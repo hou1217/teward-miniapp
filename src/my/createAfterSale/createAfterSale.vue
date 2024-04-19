@@ -670,7 +670,7 @@ export default {
             }
           }
         })
-      } else if (statusCode === 5022) {
+      } else if (error.statusCode === 5022) {
         uni.showModal({
           title: message,
           cancelText: '取消',
