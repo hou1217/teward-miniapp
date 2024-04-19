@@ -23,11 +23,13 @@
                 <view v-if="isPartner" class="contentty"
                   >为协议业务员面单且未绑定,<text @tap.stop="onApply">去申请</text>
                 </view>
-                <view v-else-if="afterNum!=='-1'" class="contentty">有{{ afterNum }}个售后工单，点击
+                <view v-else-if="afterNum !== '-1'" class="contentty"
+                  >有{{ afterNum }}个售后工单，点击
                   <text @tap.stop="onBind">去绑单</text>
                   查看</view
                 >
-                <view v-else class="contentty">更多售后工单，点击
+                <view v-else class="contentty"
+                  >更多售后工单，点击
                   <text @tap.stop="onBind">去绑单</text>
                   查看</view
                 >
