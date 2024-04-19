@@ -2,7 +2,7 @@
   <view class="useDetailwrap">
     <view class="title">
       <view class="titltext">{{ detailInfo.dealDesc }}</view>
-      <view class="usemount">￥{{detailInfo.dealType===1?'+':'-'}}{{ detailInfo.dealMoney }}</view>
+      <view class="usemount">￥{{ detailInfo.dealType === 1 ? '+' : '-' }}{{ detailInfo.dealMoney }}</view>
     </view>
     <view class="contnetwrap">
       <view class="contonone">
@@ -10,15 +10,15 @@
         <text>{{ detailInfo.billCode }}</text>
       </view>
       <view class="contonone">
-        <text class="label">{{detailInfo.dealType===1?'加款方':'扣款方'}}</text>
+        <text class="label">{{ detailInfo.dealType === 1 ? '加款方' : '扣款方' }}</text>
         <text>{{ detailInfo.deductSide }}</text>
       </view>
       <view class="contonone">
-        <text class="label">{{detailInfo.dealType===1?'加款操作人':'扣款操作人'}}</text>
+        <text class="label">{{ detailInfo.dealType === 1 ? '加款操作人' : '扣款操作人' }}</text>
         <text>{{ detailInfo.deductOperator }}</text>
       </view>
       <view class="contonone">
-        <text class="label">{{detailInfo.dealType===1?'加款依据':'扣款依据'}}</text>
+        <text class="label">{{ detailInfo.dealType === 1 ? '加款依据' : '扣款依据' }}</text>
         <text>{{ detailInfo.deductDescribe }}</text>
       </view>
       <view class="contonone">
@@ -26,7 +26,7 @@
         <text>{{ detailInfo.businessDate }}</text>
       </view>
       <view class="contonone">
-        <text class="label">{{detailInfo.dealType===1?'加款时间':'扣款时间'}}</text>
+        <text class="label">{{ detailInfo.dealType === 1 ? '加款时间' : '扣款时间' }}</text>
         <text>{{ detailInfo.describeDate }}</text>
       </view>
       <view class="contonone">

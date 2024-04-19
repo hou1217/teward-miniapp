@@ -68,7 +68,7 @@
         <view v-if="isShowWallet" class="wallet" @tap.stop="walletDetail">
           <view class="yue">
             <text>管家钱包余额</text>
-            </view>
+          </view>
           <view class="wallet-mount">
             <view class="mount-left"
               ><text>{{ walletObj.totalMoney }}</text></view
@@ -77,12 +77,14 @@
           </view>
         </view>
         <view v-if="isShowWallet" class="wallet" @tap.stop="onGoPrevPayment">
-          <view class="yue"><text>预付款钱包（个）</text><image
-                class="account-count-img"
-                src="https://fscdn.zto.com/fs41/M0B/12/94/CgRRbWTsFN6AKEtxAAAGoumuHDk486.png"
-                mode="aspectFit"
-                @tap.stop="onShowTips"
-              ></image>
+          <view class="yue"
+            ><text>预付款钱包（个）</text
+            ><image
+              class="account-count-img"
+              src="https://fscdn.zto.com/fs41/M0B/12/94/CgRRbWTsFN6AKEtxAAAGoumuHDk486.png"
+              mode="aspectFit"
+              @tap.stop="onShowTips"
+            ></image>
           </view>
           <view class="wallet-mount">
             <view class="mount-left"
@@ -659,10 +661,11 @@ export default {
         }
       } catch (error) {}
     },
-    onShowTips(){
+    onShowTips() {
       uni.showModal({
         title: `什么是预付款钱包?`,
-        content:'预付款钱包：是网点为了方便与客户结算、而为客户开通的账户，在网点授权后，客户可以充值预付款，并用预付款买面单、结算运费和杂费等。',
+        content:
+          '预付款钱包：是网点为了方便与客户结算、而为客户开通的账户，在网点授权后，客户可以充值预付款，并用预付款买面单、结算运费和杂费等。',
         showCancel: false,
         confirmText: '我知道了',
         confirmColor: '#0659EE'
@@ -1098,7 +1101,7 @@ export default {
       line-height: 34rpx;
       display: flex;
       align-items: center;
-      .account-count-img{
+      .account-count-img {
         width: 28rpx;
         height: 28rpx;
         margin-left: 8rpx;

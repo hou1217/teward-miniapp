@@ -74,7 +74,7 @@
       <view v-if="Number(listData.length)" class="tab_list">
         <view v-for="(item, index) in listData" :key="index" class="items_card" @click="onViewDetail(item)">
           <view class="title"
-            ><tetx>{{ item.dealDesc }}{{item.dealType===1?'+':'-'}}￥{{ item.dealMoney }}</tetx></view
+            ><tetx>{{ item.dealDesc }}{{ item.dealType === 1 ? '+' : '-' }}￥{{ item.dealMoney }}</tetx></view
           >
           <view class="billcode">
             <tetx>运单号 {{ item.billCode }}</tetx>

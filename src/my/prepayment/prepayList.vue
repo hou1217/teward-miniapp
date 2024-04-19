@@ -28,7 +28,7 @@
                 class="account-count-img"
                 src="https://fscdn.zto.com/fs41/M0B/12/94/CgRRbWTsFN6AKEtxAAAGoumuHDk486.png"
                 mode="aspectFit"
-                @tap.stop="onShowAlert()"
+                @tap.stop="onShowAlert"
               ></image>
             </zto-tooltip>
           </view>
@@ -77,26 +77,26 @@ export default {
     onShowTips(item) {
       let title = '启用'
       let content = '可正常使用扫描揽收'
-      if(item.status===1){
+      if (item.status === 1) {
         title = '禁用'
         content = '已欠费，余额低于警戒金额，可充值后启用'
-      } 
+      }
       uni.showModal({
-            title: `扫描状态-${title}`,
-            content,
-            showCancel: false,
-            confirmText: '我知道了',
-            confirmColor: '#0659EE'
-          })
+        title: `扫描状态-${title}`,
+        content,
+        showCancel: false,
+        confirmText: '我知道了',
+        confirmColor: '#0659EE'
+      })
     },
-    onShowAlert(){
+    onShowAlert() {
       uni.showModal({
-          title: `警戒金额`,
-          content:'预付款金额低于警戒金额欠费时，网点将限制客户端的收件扫描',
-          showCancel: false,
-          confirmText: '我知道了',
-          confirmColor: '#0659EE'
-        })
+        title: `警戒金额`,
+        content: '预付款金额低于警戒金额欠费时，网点将限制客户端的收件扫描',
+        showCancel: false,
+        confirmText: '我知道了',
+        confirmColor: '#0659EE'
+      })
     },
     async queryList() {
       try {
