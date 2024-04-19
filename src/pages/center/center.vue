@@ -76,7 +76,7 @@
             <view class="mount-right"></view>
           </view>
         </view>
-        <view v-if="isShowWallet" class="wallet" @tap.stop="onGoPrevPayment">
+        <view class="wallet" @tap.stop="onGoPrevPayment">
           <view class="yue"
             ><text>预付款钱包（个）</text
             ><image
