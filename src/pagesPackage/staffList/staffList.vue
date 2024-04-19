@@ -4,8 +4,8 @@
       <image class="staff-empty" src="https://fscdn.zto.com/fs1/M03/F8/85/wKhBFl3TgvWAXG6FAAA8Ej02f7Q381.png" />
       <text class="tip1">暂无绑定的快递员</text>
       <text class="tip2"
-        >如何与快递员建立协议用户关系？ 1. 扫描快递员的二维码，选择协议用户 2.
-        填写申请信息，提交并等待业务员审核。</text
+        >如何与快递员建立协议用户关系？ 1. 扫描快递员的二维码，选择协议用户。
+        2.填写申请信息，提交并等待业务员审核。</text
       >
     </view>
 
@@ -95,6 +95,9 @@ export default {
    */
   onLoad(options) {
     this.onLoadClone3389(options)
+    if (options.fromPage && options.fromPage === 'BATCH_SALE') {
+      this.addAgreementCourier()
+    }
   },
   /**
    * 生命周期函数--监听页面初次渲染完成
