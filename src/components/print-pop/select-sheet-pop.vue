@@ -61,7 +61,9 @@
                         ></image>
                       </view>
                       <view v-if="item.platformType === 1" class="courier-id">{{ item.electronicAccount }}</view>
-                      <view v-else-if="item.platformType === 4" class="courier-id">{{ item.electronicAccount }}</view>
+                      <view v-else-if="item.platformType === 4" class="courier-id"
+                        >{{ item.electronicAccount }} - {{ item.staffName }}</view
+                      >
                       <view v-else-if="item.platformType === 2 || item.platformType === 5" class="courier-id">{{
                         item.shopName || item.electronicAccount
                       }}</view>
