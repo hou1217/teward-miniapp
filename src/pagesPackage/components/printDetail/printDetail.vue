@@ -415,10 +415,10 @@ export default {
       return this.incrementList[item.increType]
     },
     getIncrement2(item) {
-      if (item.increType === 12 || item.increType === 13 || item.increType === 14) {
-        return `${this.incrementList2[item.increType]}(金额：${item.increValue}）`
+      if (item.increValue) {
+        return `${item.increName}(金额：${item.increValue}）`
       }
-      return this.incrementList2[item.increType]
+      return item.increName
     },
     // 更多操作
     onMore(e) {
