@@ -95,10 +95,8 @@ export default {
           this.noSheetBindMobile()
           break
         case 210: // 业务员未设置报价
-         
           break
         case 214: // 业务员未维护收款账号
-          
           break
         default:
           uni.showToast({
