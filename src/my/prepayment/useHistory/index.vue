@@ -165,10 +165,10 @@ export default {
       walletList: []
     }
   },
-  computed:{
-    walletNum(){
+  computed: {
+    walletNum() {
       let num = 1
-      if(this.walletList.length>0) num = Number(this.walletList.length)
+      if (this.walletList.length > 0) num = Number(this.walletList.length)
       return num
     }
   },
