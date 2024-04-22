@@ -95,8 +95,10 @@ export default {
           this.noSheetBindMobile()
           break
         case 210: // 业务员未设置报价
+          this.showReminderSaleman(210)
           break
         case 214: // 业务员未维护收款账号
+          this.showReminderSaleman(214)
           break
         default:
           uni.showToast({
@@ -168,10 +170,8 @@ export default {
       }
     },
     // 提醒业务员
-    async showReminderSaleman() {
+    async showReminderSaleman(errorCode) {
       if (this.isNewReminderSite) {
-        const res = await this.newConnectSitePhone(this.hintSheetItem)
-        this.hintSheetItem.reminded = res.reminded
         const itemList = [
           {
             text: '拨打业务员电话',
@@ -179,21 +179,27 @@ export default {
             fontWeight: 600
           }
         ]
-        if (this.hintSheetItem.reminded) {
-          itemList.unshift({
-            text: '已提醒业务员，预计24小时回复',
-            color: '#C2C4C8',
-            fontWeight: 600
-          })
-        } else {
-          itemList.unshift({
-            text: '提醒业务员配置',
-            color: '#006aff',
-            fontWeight: 600
-          })
+        if(errorCode===210){
+          const res = await this.newConnectSitePhone(this.hintSheetItem)
+          this.hintSheetItem.reminded = res.reminded
+          if (this.hintSheetItem.reminded) {
+            itemList.unshift({
+              text: '已提醒业务员，预计24小时回复',
+              color: '#C2C4C8',
+              fontWeight: 600
+            })
+          } else {
+            itemList.unshift({
+              text: '提醒业务员配置',
+              color: '#006aff',
+              fontWeight: 600
+            })
+          }
         }
+        
         const maskClosable = true
-        const tips = `面单“${this.hintSheetItem.eleNo}”暂未配置面单价格，请提醒网点及时配置，或电话联系网点配置`
+        let tips = `面单“${this.hintSheetItem.eleNo}”业务员未配置报价，请提醒业务员及时配置，或电话联系业务员配置`
+        if(errorCode===214) tips = `面单“${this.hintSheetItem.eleNo}”务员未配置收款账户，请电话联系业务员配置`
         const color = '#1F2835'
         const size = 28
         const isCancel = true
