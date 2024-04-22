@@ -94,6 +94,12 @@ export default {
         case 119:
           this.noSheetBindMobile()
           break
+        case 210: // 业务员未设置报价
+         
+          break
+        case 214: // 业务员未维护收款账号
+          
+          break
         default:
           uni.showToast({
             title: '面单单价获取失败',
@@ -136,6 +142,54 @@ export default {
         } else {
           itemList.unshift({
             text: '提醒网点配置',
+            color: '#006aff',
+            fontWeight: 600
+          })
+        }
+        const maskClosable = true
+        const tips = `面单“${this.hintSheetItem.eleNo}”暂未配置面单价格，请提醒网点及时配置，或电话联系网点配置`
+        const color = '#1F2835'
+        const size = 28
+        const isCancel = true
+        setTimeout(() => {
+          this.showActionSheet = true
+          this.itemList = itemList
+          this.maskClosable = maskClosable
+          this.tips = tips
+          this.color = color
+          this.size = size
+          this.isCancel = isCancel
+        }, 0)
+      } else {
+        this.imgUrl = ''
+        this.title = ''
+        this.contentType = ''
+        this.content = `当前电子面单账号暂未开通自助充值权限，无法继续充值，请联系网点配置`
+        this.btnList = this.reminderSiteBtn
+        this.$refs.hintDialog.open()
+      }
+    },
+    // 提醒业务员
+    async showReminderSaleman() {
+      if (this.isNewReminderSite) {
+        const res = await this.newConnectSitePhone(this.hintSheetItem)
+        this.hintSheetItem.reminded = res.reminded
+        const itemList = [
+          {
+            text: '拨打业务员电话',
+            color: '#006aff',
+            fontWeight: 600
+          }
+        ]
+        if (this.hintSheetItem.reminded) {
+          itemList.unshift({
+            text: '已提醒业务员，预计24小时回复',
+            color: '#C2C4C8',
+            fontWeight: 600
+          })
+        } else {
+          itemList.unshift({
+            text: '提醒业务员配置',
             color: '#006aff',
             fontWeight: 600
           })
