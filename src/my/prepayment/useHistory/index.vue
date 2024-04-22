@@ -479,7 +479,7 @@ export default {
   width: 100%;
   padding: 32rpx;
   box-sizing: border-box;
-  &::after{
+  &::after {
     content: '';
     position: absolute;
     left: 32rpx;
