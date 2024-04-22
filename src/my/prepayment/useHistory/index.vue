@@ -84,7 +84,7 @@
           </view>
           <view class="billcode">
             <tetx
-              >{{ item.dealType === 1 ? '加款网点' : '扣款网点' }} {{ item.deductSide }} | {{ item.describeDate }}</tetx
+              >{{ item.dealType === 1 ? '加款网点' : '扣款网点' }} {{ item.deductSide }} | {{ item.businessDate }}</tetx
             >
           </view>
           <view class="torighticon"></view>
