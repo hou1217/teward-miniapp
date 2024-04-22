@@ -1,6 +1,6 @@
 {
   "name": "my-project",
-  "version": "3.351.6",
+  "version": "3.378.0",
   "private": true,
   "scripts": {
     "violation-api-check": "node ./build/violation-api-check/index.js",
@@ -70,7 +70,7 @@
     "@dcloudio/uni-quickapp-webview": "2.0.2-4000820240401001",
     "@dcloudio/uni-stacktracey": "2.0.2-4000820240401001",
     "@dcloudio/uni-stat": "2.0.2-4000820240401001",
-    "@vue/shared": "3.4.21",
+    "@vue/shared": "3.4.23",
     "core-js": "^3.6.5",
     "crypto-js": "^4.0.0",
     "dayjs": "^1.11.7",
