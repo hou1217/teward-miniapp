@@ -74,7 +74,7 @@
       <view v-if="Number(listData.length)" class="tab_list">
         <view v-for="(item, index) in listData" :key="index" class="items_card" @click="onViewDetail(item)">
           <view class="title"
-            ><tetx>{{ item.dealDesc }}{{ item.dealType === 1 ? '+' : '-' }}￥{{ item.dealMoney }}</tetx></view
+            ><tetx>{{ item.dealDesc }} ￥{{ item.dealType === 1 ? '+' : '-' }}{{ item.dealMoney }}</tetx></view
           >
           <view class="billcode">
             <tetx>运单号 {{ item.billCode }}</tetx>
@@ -163,6 +163,13 @@ export default {
       isBottom: 0,
       isFirstLoad: true,
       walletList: []
+    }
+  },
+  computed:{
+    walletNum(){
+      let num = 1
+      if(this.walletList.length>0) num = Number(this.walletList.length)
+      return num
     }
   },
   watch: {},
@@ -318,7 +325,7 @@ export default {
           this.selectH = 44 * 2
         }
       } else if (e === 2) {
-        this.selectH = 168 * 2
+        this.selectH = 168 * this.walletNum
       }
     },
     // 点击阴影-下拉窗消失
