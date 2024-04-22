@@ -218,7 +218,7 @@ export default {
       const { objModel } = this
       return objModel.currentIndex === 1
     },
-    isWeiXin(){
+    isWeiXin() {
       return this.platfrom === 'weixin'
     }
   },
@@ -298,7 +298,7 @@ export default {
           uni.hideLoading()
           if (res && res.status) {
             const result = res.result ? res.result : {}
-            if(this.isWeiXin&&result.salesmanName) {
+            if (this.isWeiXin && result.salesmanName) {
               this.showWeixinNotSupport()
               return
             }
@@ -318,7 +318,7 @@ export default {
             if (res.statusCode === 116) {
               that.verifyType = 'sheet'
               that.sheetItem = item
-            } else if((res.statusCode === 210 || res.statusCode ===214) && this.isWeiXin){
+            } else if ((res.statusCode === 210 || res.statusCode === 214) && this.isWeiXin) {
               this.showWeixinNotSupport()
               return
             }
@@ -362,8 +362,8 @@ export default {
         uni.hideLoading()
         if (res && res.status) {
           const result = res.result ? res.result : {}
-          if(this.isWeiXin&&result.salesmanName) {
-              this.showWeixinNotSupport()
+          if (this.isWeiXin && result.salesmanName) {
+            this.showWeixinNotSupport()
             return
           }
           if (
@@ -421,10 +421,10 @@ export default {
           if (res.statusCode === 116) {
             that.verifyType = 'sheet'
             that.sheetItem = item
-          } else if((res.statusCode === 210 || res.statusCode ===214) && this.isWeiXin){
-              this.showWeixinNotSupport()
-              return
-            }
+          } else if ((res.statusCode === 210 || res.statusCode === 214) && this.isWeiXin) {
+            this.showWeixinNotSupport()
+            return
+          }
           // 处理错误code弹窗（方法在mixins:priceHint）
           that.openDialog(res.statusCode, item, true)
         }
@@ -743,7 +743,7 @@ export default {
         url: this.$urls.MULCREATEORDER
       })
     },
-    showWeixinNotSupport(){
+    showWeixinNotSupport() {
       showTip('不支持微信端在线支付，跳转至支付宝')
     }
   }

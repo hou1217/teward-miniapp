@@ -179,7 +179,7 @@ export default {
             fontWeight: 600
           }
         ]
-        if(errorCode===210){
+        if (errorCode === 210) {
           const res = await this.newConnectSitePhone(this.hintSheetItem)
           this.hintSheetItem.reminded = res.reminded
           if (this.hintSheetItem.reminded) {
@@ -196,10 +196,10 @@ export default {
             })
           }
         }
-        
+
         const maskClosable = true
         let tips = `面单“${this.hintSheetItem.eleNo}”业务员未配置报价，请提醒业务员及时配置，或电话联系业务员配置`
-        if(errorCode===214) tips = `面单“${this.hintSheetItem.eleNo}”务员未配置收款账户，请电话联系业务员配置`
+        if (errorCode === 214) tips = `面单“${this.hintSheetItem.eleNo}”务员未配置收款账户，请电话联系业务员配置`
         const color = '#1F2835'
         const size = 28
         const isCancel = true
