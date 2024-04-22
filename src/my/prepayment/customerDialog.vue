@@ -9,7 +9,7 @@
               >{{ wallet.customerName }}({{ wallet.siteName }})<text>￥{{ wallet.balanceMoney }}</text></view
             >
           </view>
-          <view v-if="false" class="emptyWallet">
+          <view v-else class="emptyWallet">
             <view class="emptytitle">网点暂未帮您开通预付款钱包</view>
           </view>
         </view>
@@ -88,7 +88,7 @@ export default {
           pageSize: 10,
           current: this.current
         })
-        if (status && result && result.length > 0) {
+        if (status && result && result.list.length > 0) {
           if (this.current === 1) {
             this.sheetList = result.list
           } else {
@@ -143,7 +143,6 @@ export default {
     }
     .walletList {
       width: 100%;
-      height: 220rpx;
       .walletone {
         width: 100%;
         font-size: 28rpx;
