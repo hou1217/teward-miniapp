@@ -80,7 +80,7 @@
             <tetx>运单号 {{ item.billCode }}</tetx>
           </view>
           <view class="billcode">
-            <tetx>{{ item.deductSide }} | {{ item.describeDate }}</tetx>
+            <tetx>{{ item.dealType === 1 ? '加款网点' : '扣款网点' }} {{ item.deductSide }} | {{ item.describeDate }}</tetx>
           </view>
           <view class="torighticon"></view>
         </view>
