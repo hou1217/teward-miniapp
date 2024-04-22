@@ -479,6 +479,15 @@ export default {
   width: 100%;
   padding: 32rpx;
   box-sizing: border-box;
+  &::after{
+    content: '';
+    position: absolute;
+    left: 32rpx;
+    right: 32rpx;
+    bottom: 0;
+    height: 1rpx;
+    background: #e5e5e5;
+  }
   .title {
     width: 100%;
     font-size: 32rpx;
