@@ -74,13 +74,18 @@
       <view v-if="Number(listData.length)" class="tab_list">
         <view v-for="(item, index) in listData" :key="index" class="items_card" @click="onViewDetail(item)">
           <view class="title"
-            ><tetx>{{ item.dealDesc }}{{ item.dealType === 1 ? '+' : '-' }}￥{{ item.dealMoney }}</tetx></view
+            ><tetx
+              >{{ item.dealType === 1 ? '加款-' : '扣款-' }}{{ item.dealDesc }} ￥{{ item.dealType === 1 ? '+' : '-'
+              }}{{ item.dealMoney }}</tetx
+            ></view
           >
           <view class="billcode">
             <tetx>运单号 {{ item.billCode }}</tetx>
           </view>
           <view class="billcode">
-            <tetx>{{ item.deductSide }} | {{ item.describeDate }}</tetx>
+            <tetx
+              >{{ item.dealType === 1 ? '加款网点' : '扣款网点' }} {{ item.deductSide }} | {{ item.businessDate }}</tetx
+            >
           </view>
           <view class="torighticon"></view>
         </view>
@@ -163,6 +168,13 @@ export default {
       isBottom: 0,
       isFirstLoad: true,
       walletList: []
+    }
+  },
+  computed: {
+    walletNum() {
+      let num = 1
+      if (this.walletList.length > 0) num = Number(this.walletList.length)
+      return num
     }
   },
   watch: {},
@@ -318,7 +330,7 @@ export default {
           this.selectH = 44 * 2
         }
       } else if (e === 2) {
-        this.selectH = 168 * 2
+        this.selectH = 168 * this.walletNum
       }
     },
     // 点击阴影-下拉窗消失
@@ -467,6 +479,15 @@ export default {
   width: 100%;
   padding: 32rpx;
   box-sizing: border-box;
+  &::after {
+    content: '';
+    position: absolute;
+    left: 32rpx;
+    right: 32rpx;
+    bottom: 0;
+    height: 1rpx;
+    background: #e5e5e5;
+  }
   .title {
     width: 100%;
     font-size: 32rpx;

@@ -1,7 +1,7 @@
 <template>
   <view class="useDetailwrap">
     <view class="title">
-      <view class="titltext">{{ detailInfo.dealDesc }}</view>
+      <!-- <view class="titltext">{{ detailInfo.dealDesc }}</view> -->
       <view class="usemount">￥{{ detailInfo.dealType === 1 ? '+' : '-' }}{{ detailInfo.dealMoney }}</view>
     </view>
     <view class="contnetwrap">
@@ -16,6 +16,10 @@
       <view class="contonone">
         <text class="label">{{ detailInfo.dealType === 1 ? '加款操作人' : '扣款操作人' }}</text>
         <text>{{ detailInfo.deductOperator }}</text>
+      </view>
+      <view class="contonone">
+        <text class="label">{{ detailInfo.dealType === 1 ? '加款原因' : '扣款原因' }}</text>
+        <text>{{ detailInfo.dealDesc }}</text>
       </view>
       <view class="contonone">
         <text class="label">{{ detailInfo.dealType === 1 ? '加款依据' : '扣款依据' }}</text>
