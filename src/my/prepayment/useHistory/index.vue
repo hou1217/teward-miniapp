@@ -80,7 +80,7 @@
             ></view
           >
           <view class="billcode">
-            <tetx>运单号 {{ item.billCode }}</tetx>
+            <tetx>运单号 {{ item.billCode || '-' }}</tetx>
           </view>
           <view class="billcode">
             <tetx

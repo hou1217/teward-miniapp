@@ -7,35 +7,35 @@
     <view class="contnetwrap">
       <view class="contonone">
         <text class="label">运单号</text>
-        <text>{{ detailInfo.billCode }}</text>
+        <text>{{ detailInfo.billCode | emptyFilter }}</text>
       </view>
       <view class="contonone">
         <text class="label">{{ detailInfo.dealType === 1 ? '加款方' : '扣款方' }}</text>
-        <text>{{ detailInfo.deductSide }}</text>
+        <text>{{ detailInfo.deductSide | emptyFilter }}</text>
       </view>
       <view class="contonone">
         <text class="label">{{ detailInfo.dealType === 1 ? '加款操作人' : '扣款操作人' }}</text>
-        <text>{{ detailInfo.deductOperator }}</text>
+        <text>{{ detailInfo.deductOperator | emptyFilter }}</text>
       </view>
       <view class="contonone">
         <text class="label">{{ detailInfo.dealType === 1 ? '加款原因' : '扣款原因' }}</text>
-        <text>{{ detailInfo.dealDesc }}</text>
+        <text>{{ detailInfo.dealDesc | emptyFilter }}</text>
       </view>
       <view class="contonone">
         <text class="label">{{ detailInfo.dealType === 1 ? '加款依据' : '扣款依据' }}</text>
-        <text>{{ detailInfo.deductDescribe }}</text>
+        <text>{{ detailInfo.deductDescribe | emptyFilter }}</text>
       </view>
       <view class="contonone">
         <text class="label">业务发生时间</text>
-        <text>{{ detailInfo.businessDate }}</text>
+        <text>{{ detailInfo.businessDate | emptyFilter }}</text>
       </view>
       <view class="contonone">
         <text class="label">{{ detailInfo.dealType === 1 ? '加款时间' : '扣款时间' }}</text>
-        <text>{{ detailInfo.describeDate }}</text>
+        <text>{{ detailInfo.describeDate | emptyFilter }}</text>
       </view>
       <view class="contonone">
         <text class="label">交易流水号</text>
-        <text>{{ detailInfo.waterCode }}</text>
+        <text>{{ detailInfo.waterCode | emptyFilter }}</text>
       </view>
     </view>
   </view>
@@ -45,6 +45,12 @@
 export default {
   components: {},
   mixins: [],
+  filters:{
+    emptyFilter(value){
+      if(value) return value
+      return '-'
+    }
+  },
   data() {
     return {
       detailInfo: {}
