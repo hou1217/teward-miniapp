@@ -330,7 +330,7 @@ export default {
           this.selectH = 44 * 2
         }
       } else if (e === 2) {
-        this.selectH = 168 * this.walletNum
+        this.selectH = 114 * this.walletNum
       }
     },
     // 点击阴影-下拉窗消失
