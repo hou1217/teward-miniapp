@@ -44,13 +44,13 @@
 <script>
 export default {
   components: {},
-  mixins: [],
-  filters:{
-    emptyFilter(value){
-      if(value) return value
+  filters: {
+    emptyFilter(value) {
+      if (value) return value
       return '-'
     }
   },
+  mixins: [],
   data() {
     return {
       detailInfo: {}
