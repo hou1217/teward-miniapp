@@ -251,7 +251,7 @@ export default {
       const index = e.index
       const itemBtn = this.itemList[index]
       // console.log('---itemClick:', index)
-      if(itemBtn.isSaleman){
+      if (itemBtn.isSaleman) {
         if (index === 0) {
           if (this.hintSheetItem.salesmanRemind) {
             that.closeActionSheet()
@@ -262,25 +262,22 @@ export default {
           that.closeActionSheet()
           that.contactSaleman()
         }
-      } else {
-        if (index === 0) {
-          // console.log('----this.hintSheetItem:', this.hintSheetItem)
-          if (this.hintSheetItem.reminded) {
-            that.closeActionSheet()
-          } else {
-            that.newReminderSite(1)
-          }
-        } else if (index === 1) {
+      } else if (index === 0) {
+        // console.log('----this.hintSheetItem:', this.hintSheetItem)
+        if (this.hintSheetItem.reminded) {
           that.closeActionSheet()
-          that.contactSite()
+        } else {
+          that.newReminderSite(1)
         }
+      } else if (index === 1) {
+        that.closeActionSheet()
+        that.contactSite()
       }
-      
     },
     // 提醒网点配置报价，获取网点电话
     async newReminderSite(remindType) {
       const params = {
-        remindType: remindType,
+        remindType,
         shopName: this.hintSheetItem.shopName,
         siteCode: this.hintSheetItem.siteCode,
         electronicAccount: this.hintSheetItem.eleNo,
@@ -292,7 +289,7 @@ export default {
         this.salesmanMobile = res.result.salesmanMobile || ''
         this.closeActionSheet()
         let tips = `已提醒网点配置，网点联系电话${this.siteManagerMobile}`
-        if(remindType === 2) tips = `已提醒业务员配置，业务员联系电话${this.salesmanMobile}`
+        if (remindType === 2) tips = `已提醒业务员配置，业务员联系电话${this.salesmanMobile}`
         showTip(tips, '', 2000)
       } else {
         showTip(res.message || '网络异常，请稍后重试', '', 2000)
@@ -348,8 +345,8 @@ export default {
         this.cancel()
       }
     },
-     // 联系业务员
-     contactSaleman() {
+    // 联系业务员
+    contactSaleman() {
       if (this.salesmanMobile) {
         uni.makePhoneCall({
           phoneNumber: this.salesmanMobile
