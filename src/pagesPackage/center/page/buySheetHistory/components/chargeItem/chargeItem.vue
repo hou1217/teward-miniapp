@@ -19,7 +19,7 @@
       <view class="topView-right">
         <view v-if="item.payType !== 13" class="money">{{ item.totalFee }}<span>元</span></view>
         <view v-if="item.payType === 13" class="money">线下结算</view>
-        <view class="status" :class="{ active: item && item.status === 1 }">{{ item.statusStr }}</view>
+        <view class="status" :class="{ active: item && item.status === 1 }"><text v-if="item.quantity" class="quantity">{{item.quantity}}单</text>{{ item.statusStr }}</view>
       </view>
       <!-- <view v-if="item.payType === 13" class="settlement">月结</view> -->
     </view>
