@@ -142,6 +142,7 @@ export default {
   }
   .preList {
     width: 100%;
+    padding-bottom: 130rpx;
     .preone {
       width: 100%;
       background: #ffffff;
