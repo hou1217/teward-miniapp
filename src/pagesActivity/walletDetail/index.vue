@@ -84,15 +84,23 @@ export default {
       listData: [],
       pageNum: 1,
       pageSize: 10,
-      isBottom: 0
+      isBottom: 0,
+      isLogin: false,
+      isFistLoading: true
     }
   },
   onLoad(options) {},
-  onShow() {
-    setTimeout(() => {
-      this.mescroll && this.mescroll.scrollTo(0)
-      this.mescroll && this.mescroll.triggerDownScroll()
-    }, 200)
+  async onShow() {
+    // 查询登陆情况
+    const res = await this.$handleUserLogin()
+    this.isLogin = !!res
+    if (res && this.isFistLoading) {
+      setTimeout(() => {
+        this.mescroll && this.mescroll.scrollTo(0)
+        this.mescroll && this.mescroll.triggerDownScroll()
+        this.isFistLoading = false
+      }, 200)
+    }
   },
   methods: {
     // 初始方法
