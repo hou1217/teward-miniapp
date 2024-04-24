@@ -321,7 +321,7 @@ export default {
       if (!this.channelType) {
         orderSourceList = []
       } else if (this.channelType === 1) {
-        orderSourceList.push('merchant_operation')
+        orderSourceList.push('manual_operation','merchant','kdgj-refund-auto-interception','other_channel_operation')
       } else if (this.channelType === 2) {
         orderSourceList.push('site_operation')
       }

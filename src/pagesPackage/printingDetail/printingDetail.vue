@@ -356,6 +356,7 @@ export default {
 
         if (res.status) {
           const orderInfo = res.result.orderInfo
+          orderInfo.platformCode = orderInfo.platformId
           orderInfo.platformId = this.formatOrder(orderInfo.platformId)
           orderInfo.shopName = res.result.shopName || ''
           this.setData(

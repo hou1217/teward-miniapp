@@ -132,7 +132,7 @@
         <text class="label">店铺名称：</text>
         <text class="addr">{{ subList.shopName || '' }}</text>
       </view>
-      <view>
+      <view v-if="!['LocalOffline','LocalStore'].includes(orderInfo.platformCode)">
         <text class="label">订单状态：</text>
         <text class="addr">
           {{
