@@ -19,6 +19,7 @@ export default {
       contentType: '',
       btnList: null, // 按钮配置
       siteManagerMobile: null, // 网点电话
+      salesmanMobile: null, // 业务员电话
       telPhoneContent: null,
       reminderSiteBtn: [
         {
@@ -78,7 +79,7 @@ export default {
         case 111:
         case 112:
         case 114:
-          this.showReminderSite()
+          this.showReminderSite(statusCode)
           break
         case 113:
           this.imgUrl = ''
@@ -122,7 +123,7 @@ export default {
       }
       this.$refs.mobilePopup && this.$refs.mobilePopup.open()
     },
-    async showReminderSite() {
+    async showReminderSite(statusCode) {
       if (this.isNewReminderSite) {
         const res = await this.newConnectSitePhone(this.hintSheetItem)
         this.hintSheetItem.reminded = res.reminded
@@ -147,7 +148,9 @@ export default {
           })
         }
         const maskClosable = true
-        const tips = `面单“${this.hintSheetItem.eleNo}”暂未配置面单价格，请提醒网点及时配置，或电话联系网点配置`
+        let tips = `面单“${this.hintSheetItem.eleNo}”暂未配置面单价格，请提醒网点及时配置，或电话联系网点配置`
+        if (statusCode === 114)
+          tips = `面单“${this.hintSheetItem.eleNo}”暂未配置收款账户，请提醒网点及时配置，或电话联系网点配置`
         const color = '#1F2835'
         const size = 28
         const isCancel = true
@@ -176,23 +179,29 @@ export default {
           {
             text: '拨打业务员电话',
             color: '#006aff',
-            fontWeight: 600
+            fontWeight: 600,
+            isSaleman: true,
+            btnType: 'CALL_SALEMAN'
           }
         ]
         if (errorCode === 210) {
           const res = await this.newConnectSitePhone(this.hintSheetItem)
-          this.hintSheetItem.reminded = res.reminded
-          if (this.hintSheetItem.reminded) {
+          this.hintSheetItem.salesmanRemind = res.salesmanRemind
+          if (this.hintSheetItem.salesmanRemind) {
             itemList.unshift({
               text: '已提醒业务员，预计24小时回复',
               color: '#C2C4C8',
-              fontWeight: 600
+              fontWeight: 600,
+              isSaleman: true,
+              btnType: 'HASREMIN'
             })
           } else {
             itemList.unshift({
               text: '提醒业务员配置',
               color: '#006aff',
-              fontWeight: 600
+              fontWeight: 600,
+              isSaleman: true,
+              btnType: 'REMIN'
             })
           }
         }
@@ -245,13 +254,23 @@ export default {
     itemClick(e) {
       const that = this
       const index = e.index
-      // console.log('---itemClick:', index)
-      if (index === 0) {
+      const itemBtn = this.itemList[index]
+      console.log('---itemClick:', itemBtn)
+      if (itemBtn.isSaleman) {
+        if (itemBtn.btnType === 'HASREMIN') {
+          that.closeActionSheet()
+        } else if (itemBtn.btnType === 'REMIN') {
+          that.newReminderSite(2)
+        } else if (itemBtn.btnType === 'CALL_SALEMAN') {
+          that.closeActionSheet()
+          that.contactSaleman()
+        }
+      } else if (index === 0) {
         // console.log('----this.hintSheetItem:', this.hintSheetItem)
         if (this.hintSheetItem.reminded) {
           that.closeActionSheet()
         } else {
-          that.newReminderSite(0)
+          that.newReminderSite(1)
         }
       } else if (index === 1) {
         that.closeActionSheet()
@@ -259,8 +278,9 @@ export default {
       }
     },
     // 提醒网点配置报价，获取网点电话
-    async newReminderSite() {
+    async newReminderSite(remindType) {
       const params = {
+        remindType,
         shopName: this.hintSheetItem.shopName,
         siteCode: this.hintSheetItem.siteCode,
         electronicAccount: this.hintSheetItem.eleNo,
@@ -269,8 +289,10 @@ export default {
       const res = await remindConfigurePrice(params)
       if (res.status && res.result) {
         this.siteManagerMobile = res.result.siteManagerMobile || ''
+        this.salesmanMobile = res.result.salesmanMobile || ''
         this.closeActionSheet()
-        const tips = `已提醒网点配置，网点联系电话${this.siteManagerMobile}`
+        let tips = `已提醒网点配置，网点联系电话${this.siteManagerMobile}`
+        if (remindType === 2) tips = `已提醒业务员配置，业务员联系电话${this.salesmanMobile}`
         showTip(tips, '', 2000)
       } else {
         showTip(res.message || '网络异常，请稍后重试', '', 2000)
@@ -287,15 +309,18 @@ export default {
           .then(res => {
             if (res.status && res.result) {
               that.siteManagerMobile = res.result.siteManagerMobile || ''
+              that.salesmanMobile = res.result.salesmanMobile || ''
               resolve(res.result)
               return
             }
             that.siteManagerMobile = ''
+            that.salesmanMobile = ''
             showTip(res.message || '网络异常，请稍后重试', '', 2000)
             resolve(false)
           })
           .catch(err => {
             that.siteManagerMobile = ''
+            that.salesmanMobile = ''
             showTip(err.message || '网络异常，请稍后重试', '', 2000)
             resolve(false)
           })
@@ -318,6 +343,16 @@ export default {
       if (this.siteManagerMobile) {
         uni.makePhoneCall({
           phoneNumber: this.siteManagerMobile
+        })
+      } else {
+        this.cancel()
+      }
+    },
+    // 联系业务员
+    contactSaleman() {
+      if (this.salesmanMobile) {
+        uni.makePhoneCall({
+          phoneNumber: this.salesmanMobile
         })
       } else {
         this.cancel()

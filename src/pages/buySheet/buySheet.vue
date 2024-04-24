@@ -744,7 +744,7 @@ export default {
       })
     },
     showWeixinNotSupport() {
-      showTip('不支持微信端在线支付，跳转至支付宝')
+      showTip('该面单仅支持在快递管家PC端、APP端、支付宝端充值')
     }
   }
 }
