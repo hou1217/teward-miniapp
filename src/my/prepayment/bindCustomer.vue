@@ -221,7 +221,7 @@ export default {
     },
     customerCodeValidator() {
       if (!this.shopObj.customerCode) {
-        this.$set(this.errMsgObj, 'errName', '请输入门店编码')
+        this.$set(this.errMsgObj, 'errName', '请输入客户编码')
         return false
       }
       this.$set(this.errMsgObj, 'errName', null)
@@ -239,8 +239,9 @@ export default {
     // 校验表单-门店编码
     inputName(e) {
       let val = e.trim()
-      if (val && val.length > 100) {
-        val = val.slice(0, 100)
+      val = val.replace(/[^a-zA-Z0-9]/g, '')
+      if (val && val.length > 15) {
+        val = val.slice(0, 15)
       }
       this.$set(this.shopObj, 'customerCode', val)
     },

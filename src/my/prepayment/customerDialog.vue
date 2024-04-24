@@ -11,6 +11,7 @@
           </view>
           <view v-else class="emptyWallet">
             <view class="emptytitle">网点暂未帮您开通预付款钱包</view>
+            <view class="emptydesc">您可联系合作的网点开通</view>
           </view>
         </view>
         <view class="prevWalletawrap">
@@ -20,10 +21,10 @@
               >{{ sheet.shopName }}-{{ sheet.siteName }}-{{ sheet.eleNo }}</view
             >
           </scroll-view>
-          <view v-if="isBottom" class="isBottom">到底了~</view>
+          <view v-if="isBottom" class="isBottom">到底了~</view>v
           <view v-else class="emptyWallet">
             <view class="emptytitle">网点暂未帮您开通电子面单</view>
-            <view class="emptydesc">网点暂未帮您开通电子面单</view>
+            <view class="emptydesc">您可联系合作的网点开通</view>
           </view>
         </view>
       </view>
