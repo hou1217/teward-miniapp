@@ -150,7 +150,7 @@ export default {
         const maskClosable = true
         let tips = `面单“${this.hintSheetItem.eleNo}”暂未配置面单价格，请提醒网点及时配置，或电话联系网点配置`
         if (statusCode === 114)
-          tips = `面单“${this.hintSheetItem.eleNo}”暂未配置收款账户，请提醒网点及时配置，或电话联系网点配置`
+          tips = `面单“${this.hintSheetItem.eleNo}”未配置收款账户，请提醒网点及时配置，或电话联系网点配置`
         const color = '#1F2835'
         const size = 28
         const isCancel = true
