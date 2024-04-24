@@ -96,7 +96,7 @@
       </view>
       <view v-if="isShowWallet && !isShowPrePayMent" class="wallet" @tap.stop="walletDetail">
         <view class="yue"
-          ><text>钱包余额</text>
+          ><text>管家钱包余额</text>
           <!-- <view class="yue-box" @tap.stop="yueAlert"
             ><image
               class="yue-wen"
