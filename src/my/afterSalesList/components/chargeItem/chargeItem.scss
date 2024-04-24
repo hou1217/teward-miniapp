@@ -204,5 +204,23 @@
       color: #0659EE;
     }
   }
+  .account-count-img{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 40rpx;
+    height: 40rpx;
+    image{
+      width: 26rpx;
+      height: 26rpx;
+    }
+  }
+  .contentty{
+    font-size: 12px;
+    color: #FFFFFF;
+    text{
+      color: #006AFF;
+    }
+  }
 }
 
