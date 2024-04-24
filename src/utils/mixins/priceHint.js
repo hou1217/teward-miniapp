@@ -149,7 +149,8 @@ export default {
         }
         const maskClosable = true
         let tips = `面单“${this.hintSheetItem.eleNo}”暂未配置面单价格，请提醒网点及时配置，或电话联系网点配置`
-        if(statusCode === 114) tips = `面单“${this.hintSheetItem.eleNo}”暂未配置收款账户，请提醒网点及时配置，或电话联系网点配置`
+        if (statusCode === 114)
+          tips = `面单“${this.hintSheetItem.eleNo}”暂未配置收款账户，请提醒网点及时配置，或电话联系网点配置`
         const color = '#1F2835'
         const size = 28
         const isCancel = true
@@ -257,8 +258,8 @@ export default {
       console.log('---itemClick:', itemBtn)
       if (itemBtn.isSaleman) {
         if (itemBtn.btnType === 'HASREMIN') {
-           that.closeActionSheet()
-        } else if(itemBtn.btnType === 'REMIN'){
+          that.closeActionSheet()
+        } else if (itemBtn.btnType === 'REMIN') {
           that.newReminderSite(2)
         } else if (itemBtn.btnType === 'CALL_SALEMAN') {
           that.closeActionSheet()
