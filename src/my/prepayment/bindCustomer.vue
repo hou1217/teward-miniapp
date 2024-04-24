@@ -32,8 +32,6 @@
             :isShowClose="false"
             :placeholdStr="'根据客户编码自动填入'"
             :errName="errMsgObj.errTel"
-            @input="inputTel"
-            @blur="blurTel"
           ></zto-name-input>
         </view>
       </view>
@@ -270,38 +268,9 @@ export default {
         }
       } catch (error) {}
     },
-    // 校验表单-电话
-    inputTel: debounce(function(e) {
-      const tel = e
-      const phoneStr = filterSpaceAll(tel).replace(/[^0-9-]/g, '')
-      this.$set(this.shopObj, 'phone', phoneStr)
-      this.validateTel()
-    }, 100),
-    // 校验表单-电话
-    blurTel() {
-      const tel = this.shopObj.phone
-      const phoneStr = filterSpaceAll(tel).replace(/[^0-9-]/g, '')
-      this.$set(this.shopObj, 'phone', phoneStr)
-      this.validateTel()
-      setTimeout(() => {
-        this.isFocusTel = false
-      }, 200)
-    },
-    // 校验表单-电话
-    validateTel() {
-      const { phone } = this.shopObj
-      let errTel
-      if (!phone) {
-        errTel = '请填写手机号'
-        this.$set(this.errMsgObj, 'errTel', errTel)
-        return
-      }
-      this.$set(this.errMsgObj, 'errTel', null)
-    },
     // 校验表单-图形验证码
     tapInputPic() {
       this.customerCodeValidator()
-      this.validateTel()
       setTimeout(() => {
         this.isFocusPicValide = true
       }, 300)
@@ -337,9 +306,8 @@ export default {
 
     // 校验表单-短信验证码
     tapInputMessage() {
-      // 触发校验 门店编码是否正确
+      // 触发校验
       this.customerCodeValidator()
-      this.validateTel()
       this.validatePic()
       setTimeout(() => {
         this.isFocusMessageValide = true

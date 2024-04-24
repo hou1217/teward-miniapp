@@ -16,16 +16,16 @@
         </view>
         <view class="prevWalletawrap">
           <view class="wallettitle">电子面单（{{ sheetList.length }}）</view>
-          <scroll-view v-if="sheetList.length > 0" scroll-y="true" class="walletList" @scrolltolower="lower">
+          <scroll-view v-if="sheetList.length > 0" scroll-y="true" class="walletList sheetList" @scrolltolower="lower">
             <view v-for="(sheet, index) in sheetList" :key="index" class="walletone"
               >{{ sheet.shopName }}-{{ sheet.siteName }}-{{ sheet.eleNo }}</view
             >
           </scroll-view>
-          <view v-if="isBottom" class="isBottom">到底了~</view>v
           <view v-else class="emptyWallet">
             <view class="emptytitle">网点暂未帮您开通电子面单</view>
             <view class="emptydesc">您可联系合作的网点开通</view>
           </view>
+          <view v-if="isBottom" class="isBottom">到底了~</view>
         </view>
       </view>
       <bottom-submit
@@ -116,6 +116,9 @@ export default {
       this.$emit('handleSubmit')
     },
     lower() {
+      if(this.isBottom){
+        return
+      }
       this.current++
       this.querySheetByCustomerCode()
     }
@@ -144,6 +147,9 @@ export default {
     }
     .walletList {
       width: 100%;
+      &.sheetList{
+        height: 300rpx;
+      }
       .walletone {
         width: 100%;
         font-size: 28rpx;
