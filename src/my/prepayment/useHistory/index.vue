@@ -199,13 +199,13 @@ export default {
     const loginRes = await this.$handleUserLogin(false)
     if (loginRes && this.isFirstLoad) {
       uni.showLoading()
-        setTimeout(() => {
-          this.mescroll && this.mescroll.triggerDownScroll()
-        }, 200)
-        this.pageNum = 1
-        this.getList()
-        this.isFirstLoad = false
-      }
+      setTimeout(() => {
+        this.mescroll && this.mescroll.triggerDownScroll()
+      }, 200)
+      this.pageNum = 1
+      this.getList()
+      this.isFirstLoad = false
+    }
   },
   methods: {
     // 初始方法
