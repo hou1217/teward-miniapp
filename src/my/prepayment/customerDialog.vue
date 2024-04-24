@@ -116,7 +116,7 @@ export default {
       this.$emit('handleSubmit')
     },
     lower() {
-      if(this.isBottom){
+      if (this.isBottom) {
         return
       }
       this.current++
@@ -147,7 +147,7 @@ export default {
     }
     .walletList {
       width: 100%;
-      &.sheetList{
+      &.sheetList {
         height: 300rpx;
       }
       .walletone {
