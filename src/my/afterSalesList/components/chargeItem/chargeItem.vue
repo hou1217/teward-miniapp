@@ -13,12 +13,12 @@
               ></image>
             </view>
             <zto-tooltip v-if="!item.bindEleNo" :visible.sync="item.showTips">
-              <image
-                class="account-count-img"
-                src="https://fscdn.zto.com/fs41/M0B/12/94/CgRRbWTsFN6AKEtxAAAGoumuHDk486.png"
-                mode="aspectFit"
-                @tap.stop="changeTips"
-              ></image>
+              <view class="account-count-img" @tap.stop="changeTips">
+                <image
+                  src="https://fscdn.zto.com/fs41/M0B/12/94/CgRRbWTsFN6AKEtxAAAGoumuHDk486.png"
+                  mode="aspectFit"
+                ></image>
+              </view>
               <view slot="content">
                 <view v-if="isPartner" class="contentty"
                   >为协议业务员面单且未绑定,<text @tap.stop="onApply">去申请</text>
