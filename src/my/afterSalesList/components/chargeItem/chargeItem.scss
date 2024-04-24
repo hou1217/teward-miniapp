@@ -205,8 +205,15 @@
     }
   }
   .account-count-img{
-    width: 26rpx;
-    height: 26rpx;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 40rpx;
+    height: 40rpx;
+    image{
+      width: 26rpx;
+      height: 26rpx;
+    }
   }
   .contentty{
     font-size: 12px;
