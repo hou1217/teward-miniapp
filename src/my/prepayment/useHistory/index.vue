@@ -248,7 +248,7 @@ export default {
         if (billCode.length > 10) {
           showTip('最多查询10条运单')
         }
-        params.billCode = billCode.slice(0, 10)
+        params.billCodes = billCode.slice(0, 10)
       }
 
       // console.log('----params:', params)
