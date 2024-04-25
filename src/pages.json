@@ -1213,7 +1213,42 @@
           "style": {
             "navigationBarBackgroundColor": "#ffffff",
             "navigationBarTextStyle": "black",
-            "navigationBarTitleText": "签收依据文件",
+            "navigationBarTitleText": "签收依据文件"
+          }
+        },
+        {
+          "path": "prepayment/prepayList",
+          "style": {
+            "navigationBarBackgroundColor": "#ffffff",
+            "navigationBarTextStyle": "black",
+            "navigationBarTitleText": "预付款钱包",
+            "enablePullDownRefresh": false
+          }
+        },
+        {
+          "path": "prepayment/bindCustomer",
+          "style": {
+            "navigationBarBackgroundColor": "#ffffff",
+            "navigationBarTextStyle": "black",
+            "navigationBarTitleText": "绑定客户编码",
+            "enablePullDownRefresh": false
+          }
+        },
+        {
+          "path": "prepayment/useHistory/index",
+          "style": {
+            "navigationBarBackgroundColor": "#ffffff",
+            "navigationBarTextStyle": "black",
+            "navigationBarTitleText": "预付款使用明细",
+            "enablePullDownRefresh": false
+          }
+        },
+        {
+          "path": "prepayment/prepayUseDetail",
+          "style": {
+            "navigationBarBackgroundColor": "#ffffff",
+            "navigationBarTextStyle": "black",
+            "navigationBarTitleText": "预付款使用明细",
             "enablePullDownRefresh": false
           }
         }
