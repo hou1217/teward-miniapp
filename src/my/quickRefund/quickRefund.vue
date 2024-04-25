@@ -136,7 +136,6 @@ export default {
   computed: {
     isAlertSite() {
       if (this.billInfos?.fastClaimMessage) {
-        this.siteInfos = {}
         const { messageCode } = this.billInfos?.fastClaimMessage
         if (messageCode && ['need_set_collection_account', 'crm_site_unauthorized'].includes(messageCode)) {
           return true
@@ -200,6 +199,7 @@ export default {
         applyType: '1'
       }
       this.billInfos = {}
+      this.siteInfos = {}
       this.bindSheet = null
       uni.showLoading()
       try {
@@ -213,8 +213,11 @@ export default {
             this.querySiteSiteInfo()
           }
         } else if (statusCode === 502) {
-          this.showBindSheet({ statusCode, elecId: result.elecId })
-          this.bindSheet = { statusCode, elecId: result.elecId }
+          this.showBindSheet({ statusCode, elecId: result.elecId, message })
+          this.bindSheet = { statusCode, elecId: result.elecId, message }
+        } else if (statusCode === 5022) {
+          this.showBindSheet({ statusCode, elecId: result.elecId, message })
+          this.bindSheet = { statusCode, elecId: result.elecId, message }
         } else {
           this.$set(this.errMsgObj, 'errBillCode', message)
         }
@@ -236,6 +239,22 @@ export default {
               })
             } else {
               console.log('用户取消了绑单')
+            }
+            that.initForm()
+          }
+        })
+      } else if (error.statusCode === 5022) {
+        uni.showModal({
+          title: error.message,
+          cancelText: '取消',
+          confirmText: '去申请',
+          success: res => {
+            if (res.confirm) {
+              uni.navigateTo({
+                url: `/pagesPackage/staffList/staffList?fromPage=BATCH_SALE`
+              })
+            } else {
+              console.log('用户取消了申请')
             }
             that.initForm()
           }
