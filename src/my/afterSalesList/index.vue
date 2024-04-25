@@ -97,8 +97,11 @@
             <charge-item
               ref="orderItem"
               :item="item"
+              :itemIndex="index"
+              :range="range"
               @onCancelClick="onCancelClick"
               @skanDetail="skanDetail"
+              @changeTipsStatus="changeTipsStatus"
             ></charge-item>
           </block>
         </view>
@@ -172,8 +175,8 @@ export default {
       status: null,
       afterSalesStatus: AFTERSALESSTATUS,
       afterSalesTypes: AFTERSALESTYPES,
-      channelType: null,
-      channelName: '发起渠道',
+      channelType: 3,
+      channelName: '我发起',
       range: [
         dayjs(new Date())
           .add(-6, 'day')
@@ -217,6 +220,11 @@ export default {
       topH: 180
     }
   },
+  computed: {
+    mine() {
+      return this.channelType === 3
+    }
+  },
   watch: {},
   onLoad(options) {
     console.log('options', options)
@@ -226,6 +234,7 @@ export default {
     this.platform = getPlatform()
   },
   async onShow() {
+    console.log('uiuiiuuiiuiiui')
     // 查询登陆情况
     const res = await this.$handleUserLogin()
     this.isLogin = !!res
@@ -312,7 +321,7 @@ export default {
       if (!this.channelType) {
         orderSourceList = []
       } else if (this.channelType === 1) {
-        orderSourceList.push('merchant_operation')
+        orderSourceList.push('manual_operation', 'merchant', 'kdgj-refund-auto-interception', 'other_channel_operation')
       } else if (this.channelType === 2) {
         orderSourceList.push('site_operation')
       }
@@ -323,7 +332,8 @@ export default {
         endTime: `${rangeTime[1]}`.replace(/-/g, ''),
         orderStatus,
         orderType,
-        orderSourceList
+        orderSourceList,
+        mine: this.mine
       }
       if (this.search) {
         const billCode = this.search
@@ -426,7 +436,7 @@ export default {
           this.selectH = 44 * 2
         }
       } else if (e === 3) {
-        this.selectH = 175 * 2
+        this.selectH = 230 * 2
       }
     },
     // 点击阴影-下拉窗消失
@@ -724,6 +734,13 @@ export default {
       uni.navigateTo({
         url: `${this.$urls.YEARACTIVITY}?source=2`
       })
+    },
+    changeTipsStatus(newItem) {
+      this.listData.forEach(ele => {
+        this.$set(ele, 'showTips', false)
+      })
+      const { itemIndex, ...item } = newItem
+      this.$set(this.listData, itemIndex, item)
     }
   }
 }

@@ -16,7 +16,7 @@
             :focus="isFocus"
             maxlength="500"
             confirm-type="search"
-            placeholder="请输入运单号，多个运单用“；”间隔"
+            placeholder="请输入运单号，多个运单用“；”间隔，最多10个"
             :enableNative="false"
             placeholder-style="color: #B3B3B3;"
             @input="validateSearch"
@@ -196,20 +196,16 @@ export default {
     this.payName = `${currentItem.customerName}-${currentItem.siteName}`
   },
   async onShow() {
-    this.pageNum = 1
-    this.mescroll && this.mescroll.scrollTo(0)
     const loginRes = await this.$handleUserLogin(false)
-    if (loginRes) {
-      if (this.isFirstLoad) {
-        uni.showLoading()
-        setTimeout(() => {
-          this.mescroll && this.mescroll.triggerDownScroll()
-        }, 200)
-      } else {
-        this.getList()
-      }
+    if (loginRes && this.isFirstLoad) {
+      uni.showLoading()
+      setTimeout(() => {
+        this.mescroll && this.mescroll.triggerDownScroll()
+      }, 200)
+      this.pageNum = 1
+      this.getList()
+      this.isFirstLoad = false
     }
-    this.isFirstLoad = false
   },
   methods: {
     // 初始方法

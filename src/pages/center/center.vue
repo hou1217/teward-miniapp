@@ -96,7 +96,7 @@
       </view>
       <view v-if="isShowWallet && !isShowPrePayMent" class="wallet" @tap.stop="walletDetail">
         <view class="yue"
-          ><text>钱包余额</text>
+          ><text>管家钱包余额</text>
           <!-- <view class="yue-box" @tap.stop="yueAlert"
             ><image
               class="yue-wen"
@@ -663,9 +663,9 @@ export default {
     },
     onShowTips() {
       uni.showModal({
-        title: `什么是预付款钱包?`,
+        title: `预付款钱包`,
         content:
-          '预付款钱包：是网点为了方便与客户结算、而为客户开通的账户，在网点授权后，客户可以充值预付款，并用预付款买面单、结算运费和杂费等。',
+          '是网点为了方便与客户结算、而为客户开通的账户，在网点授权后，客户可以充值预付款，并用预付款买面单、结算运费和杂费等。',
         showCancel: false,
         confirmText: '我知道了',
         confirmColor: '#0659EE'
