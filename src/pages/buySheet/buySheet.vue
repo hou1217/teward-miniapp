@@ -744,7 +744,7 @@ export default {
       })
     },
     showWeixinNotSupport() {
-      showTip('该面单仅支持在快递管家PC端、APP端、支付宝端充值')
+      showTip('仅支持在快递管家PC端、APP端、支付宝端充值')
     }
   }
 }
