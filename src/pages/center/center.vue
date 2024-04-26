@@ -64,9 +64,39 @@
       </view>
     </view>
     <view class="tools-view" :class="tipsShow ? '' : 'noReal'">
-      <view v-if="isShowWallet" class="wallet" @tap.stop="walletDetail">
+      <view v-if="isShowPrePayMent" class="walletwrap">
+        <view v-if="isShowWallet" class="wallet" @tap.stop="walletDetail">
+          <view class="yue">
+            <text>管家钱包余额</text>
+          </view>
+          <view class="wallet-mount">
+            <view class="mount-left"
+              ><text>{{ walletObj.totalMoney }}</text></view
+            >
+            <view class="mount-right"></view>
+          </view>
+        </view>
+        <view class="wallet" @tap.stop="onGoPrevPayment">
+          <view class="yue"
+            ><text>预付款钱包（个）</text
+            ><image
+              class="account-count-img"
+              src="https://fscdn.zto.com/fs41/M0B/12/94/CgRRbWTsFN6AKEtxAAAGoumuHDk486.png"
+              mode="aspectFit"
+              @tap.stop="onShowTips"
+            ></image>
+          </view>
+          <view class="wallet-mount">
+            <view class="mount-left"
+              ><text>{{ preWalletNum }}</text></view
+            >
+            <view class="mount-right"></view>
+          </view>
+        </view>
+      </view>
+      <view v-if="isShowWallet && !isShowPrePayMent" class="wallet" @tap.stop="walletDetail">
         <view class="yue"
-          ><text>钱包余额</text>
+          ><text>管家钱包余额</text>
           <!-- <view class="yue-box" @tap.stop="yueAlert"
             ><image
               class="yue-wen"
@@ -178,6 +208,7 @@ import {
 } from '@/utils/service'
 import { menuList, menu } from './data/data.js'
 import { ENV, version } from '@/utils/service'
+import { prePayWalletQueryList } from '@/api/prepayment/prepayment'
 import { showTip } from '@/utils/util'
 
 const app = getApp()
@@ -235,10 +266,10 @@ export default {
       shortLinkCode: undefined,
       showWallet: false,
       walletObj: {},
-      isShowYueAlert: false,
       shareCode: '',
       openServiceFlag: false,
-      tagValue: ''
+      tagValue: '',
+      walletList: []
     }
   },
   computed: {
@@ -283,6 +314,13 @@ export default {
         this.tagValue = uni.getStorageSync('TAGValue') || ''
       }
       return isFlag
+    },
+    isShowPrePayMent() {
+      return app.globalData.store.getters.grayMap && app.globalData.store.getters.grayMap.grayForPrePayWallet
+    },
+    preWalletNum() {
+      if (this.walletList) return this.walletList.length
+      return 0
     }
   },
   /**
@@ -376,8 +414,8 @@ export default {
       if (app.globalData.tabbarIndex != 3) {
         app.mtj.trackEvent('tabbar_mine')
       }
-
       app.globalData.tabbarIndex = 3
+      this.queryWalletList()
     },
     getCustomerUserInfoQuery() {
       getCustomerUserInfo()
@@ -437,9 +475,6 @@ export default {
           this.walletObj = {}
           this.showWallet = false
         })
-    },
-    yueAlert() {
-      this.isShowYueAlert = !this.isShowYueAlert
     },
     getOpenService() {
       getPropertiesFromApollo({
@@ -608,9 +643,33 @@ export default {
         url
       })
     },
+    onGoPrevPayment() {
+      uni.navigateTo({
+        url: `/my/prepayment/prepayList`
+      })
+    },
     changeTagValue() {
       uni.setStorageSync('TAGValue', this.tagValue)
       showTip('已保存请重新启动小程序', '', 2000)
+    },
+    // 查询预付钱包数量
+    async queryWalletList() {
+      try {
+        const { status, result } = await prePayWalletQueryList({})
+        if (status) {
+          this.walletList = result || []
+        }
+      } catch (error) {}
+    },
+    onShowTips() {
+      uni.showModal({
+        title: `预付款钱包`,
+        content:
+          '是网点为了方便与客户结算、而为客户开通的账户，在网点授权后，客户可以充值预付款，并用预付款买面单、结算运费和杂费等。',
+        showCancel: false,
+        confirmText: '我知道了',
+        confirmColor: '#0659EE'
+      })
     }
   }
 }
@@ -919,7 +978,6 @@ export default {
   padding-bottom: 8rpx;
   border-radius: 24rpx;
 }
-
 .wallet {
   width: 710rpx;
   height: 170rpx;
@@ -1014,6 +1072,109 @@ export default {
       .arrow-skan {
         width: 36rpx;
         height: 36rpx;
+      }
+    }
+  }
+}
+.walletwrap {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 710rpx;
+  background: #ffffff;
+  border-radius: 24rpx;
+  margin: 0 auto;
+  margin-top: 30rpx;
+  .wallet {
+    width: 50%;
+    height: 170rpx;
+    box-sizing: border-box;
+    margin: 0 auto;
+    padding: 28rpx;
+    .yue {
+      width: 350rpx;
+      height: 34rpx;
+      font-size: 24rpx;
+      font-family: PingFangSC-Regular, PingFang SC;
+      font-weight: 400;
+      color: #999da3;
+      line-height: 34rpx;
+      display: flex;
+      align-items: center;
+      .account-count-img {
+        width: 28rpx;
+        height: 28rpx;
+        margin-left: 8rpx;
+      }
+      .yue-box {
+        width: 32rpx;
+        height: 32rpx;
+        margin-left: 12rpx;
+      }
+      .yue-wen {
+        width: 100%;
+        height: 100%;
+      }
+      .yue-doubble {
+        width: 403rpx;
+        height: 111rpx;
+        box-sizing: border-box;
+        position: absolute;
+        left: 50px;
+        top: -80rpx;
+        z-index: 10;
+        .yue-doubble-box {
+          width: 403rpx;
+          height: 93rpx;
+          box-sizing: border-box;
+          padding: 10rpx 0 0 10rpx;
+          background: rgba(0, 0, 0, 0.7);
+          border-radius: 16rpx;
+
+          font-size: 26rpx;
+          font-family: PingFangSC-Regular, PingFang SC;
+          font-weight: 400;
+          color: #ffffff;
+          line-height: 37rpx;
+        }
+        .yue-doubble-arrow {
+          margin-left: 70rpx;
+
+          width: 0;
+          height: 0;
+          border: 18rpx solid transparent;
+          border-bottom: 0 solid transparent;
+          border-top-color: rgba(0, 0, 0, 0.75);
+        }
+      }
+    }
+    .wallet-mount {
+      height: 48rpx;
+      font-family: PingFangSC-Medium, PingFang SC;
+      font-weight: bold;
+      margin-top: 16rpx;
+      color: #1f2835;
+      line-height: 48rpx;
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      .mount-left {
+        display: flex;
+        align-items: flex-end;
+        height: 48rpx;
+        font-size: 40rpx;
+        .renmin {
+          font-size: 40rpx;
+          margin-right: 5rpx;
+        }
+      }
+      .mount-right {
+        width: 12rpx;
+        height: 12rpx;
+        border-top: 2rpx solid #1f2835;
+        border-right: 2rpx solid #1f2835;
+        transform: rotate(45deg);
+        margin-left: 15rpx;
       }
     }
   }
