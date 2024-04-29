@@ -1,3 +1,8 @@
+/*
+ * @Descripttion:
+ * @Author: huahongbo
+ * @Date: 2024-04-29 08:54:55
+ */
 export const list = [
   {
     expressName: '中通快递',
@@ -38,6 +43,11 @@ export const list = [
     expressName: '申通快递',
     id: '',
     expressNo: 'ST'
+  },
+  {
+    expressName: '极兔速递',
+    id: '',
+    expressNo: 'JT'
   }
   // { ztoExpressName: "圆通快递", id: '', ztoExpressNo: "YT", companyId: "", interSecrest: "", count: "", isBind: "未绑定" },
   // { ztoExpressName: "韵达快递", id: '', ztoExpressNo: "YD", companyId: "", interSecrest: "", count: "", isBind: "未绑定" },
