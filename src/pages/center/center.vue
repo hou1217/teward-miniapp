@@ -637,6 +637,7 @@ export default {
       console.log('占位：函数 touchmove 未声明')
     },
     walletDetail() {
+      app.globalData.zcatTrack('点击次数', '管家钱包')
       const that = this
       const url = that.$urls.WALLETDEATIL
       uni.navigateTo({
@@ -644,6 +645,7 @@ export default {
       })
     },
     onGoPrevPayment() {
+      app.globalData.zcatTrack('点击次数', '预付款钱包')
       uni.navigateTo({
         url: `/my/prepayment/prepayList`
       })
