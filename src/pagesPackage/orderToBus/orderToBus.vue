@@ -6,7 +6,7 @@
         <image :src="avatarUrl" class="grayCircle" />
         <text class="title">{{ inviter }} 邀请您填写订单信息</text>
       </view>
-      <view v-if="!sendCodeAddress" class="sendAddress addressBox">
+      <view v-if="sendCodeAddress" class="sendAddress addressBox">
         <view class="circleText" style="background: #0659EE">寄</view>
         <view v-if="!sendAddress.sendAddress" class="addressMes noMes" @tap="addSendAddress">
           <view class="adresstitle">填写寄件地址</view>
@@ -194,7 +194,7 @@ export default {
     return {
       inviter: '',
       avatarUrl: '',
-      sendCodeAddress: false,
+      sendCodeAddress: true,
       hasSendAddress: false,
       sendAddress: {
         sendProv: '',
@@ -504,8 +504,8 @@ export default {
                 },
                 inviter: creatorNickName,
                 avatarUrl: creatorHeadAddress,
-                hasSendAddress: true,
-                sendCodeAddress: true
+                hasSendAddress: true
+                // sendCodeAddress: true
               })
             } else {
               self.setData({
