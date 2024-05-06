@@ -43,6 +43,7 @@
             type="text"
             placeholder-style="color: #d9d9d9"
             placeholder="留言给对方"
+            maxlength="25"
             @input="bindKeyInput"
           />
         </view>
@@ -85,7 +86,7 @@
                 class="weui-input"
                 type="text"
                 placeholder-style="color: #d9d9d9"
-                maxlength="15"
+                maxlength="25"
                 placeholder="留言给对方"
               />
             </view>
