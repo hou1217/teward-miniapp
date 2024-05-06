@@ -42,7 +42,7 @@
               :title="'手机号'"
               :maxlength="16"
               :inputType="'text'"
-              :placeholdStr="'请输入手机号码或0开头固话'"
+              :placeholdStr="'请输入手机号或固话'"
               :errName="errMsgObj.errTel"
               @tapInputName="tapInputTel"
               @clearName="clearPhone"
