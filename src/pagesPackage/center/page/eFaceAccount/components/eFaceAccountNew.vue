@@ -1384,8 +1384,7 @@ export default {
           })
         }
       } else if ((res.statusCode === 210 || res.statusCode === 214) && this.isWeiXin) {
-          this.showWeixinNotSupport()
-          return
+        this.showWeixinNotSupport()
       } else {
         // 处理错误code弹窗（方法在mixins:priceHint）
         this.openDialog(res.statusCode, filterSheet, true)

@@ -263,12 +263,12 @@ export default {
       mulAlertType: 1 // 1 批量支付宝支付 2 批量取消
     }
   },
-  watch: {},
-  computed:{
+  computed: {
     isWeiXin() {
       return this.platfrom === 'weixin'
     }
   },
+  watch: {},
   onLoad() {
     // this.btnText = '近7天'
     // this.dateType = 'last_week'
@@ -894,8 +894,7 @@ export default {
         this.checkSheetSwitch = true
         uni.hideLoading()
       } else if ((res.statusCode === 210 || res.statusCode === 214) && this.isWeiXin) {
-          this.showWeixinNotSupport()
-          return
+        this.showWeixinNotSupport()
       } else {
         sheet.eleNo = sheet.electronicAccount || ''
         // 处理错误code弹窗（方法在mixins:priceHint）
