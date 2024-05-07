@@ -1,5 +1,5 @@
 import { isEmpty } from '@/utils/lang'
-import { isMobileOrTel, isMobileOrTelS } from '@/utils/util'
+import { isMobileOrTel, isMobileOrTelAndVirtualTel } from '@/utils/util'
 // 信息是否全空
 const isAllEmpty = val => {
   let res = true
@@ -15,7 +15,7 @@ const isAllFullS = val => {
     res =
       val.name &&
       val.phone &&
-      !!isMobileOrTelS(val.phone) &&
+      !!isMobileOrTelAndVirtualTel(val.phone) &&
       val.province &&
       val.city &&
       val.district &&

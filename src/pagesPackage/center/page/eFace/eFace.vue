@@ -549,7 +549,8 @@ export default {
           name: '确定'
         }
       ],
-      isFirstLoaded: false
+      isFirstLoaded: false,
+      isSaveLoading: false
     }
   },
   watch: {
@@ -1229,6 +1230,8 @@ export default {
     },
 
     async saveData() {
+      if (this.isSaveLoading) return
+      this.isSaveLoading = true
       if (this.oldList && this.oldList.electronicAccount) {
         uni.navigateBack({
           delta: 1
@@ -1243,6 +1246,7 @@ export default {
             icon: 'none',
             mask: true
           })
+          this.isSaveLoading = false
           return
         }
         // if (!this.changeMobile) {
@@ -1271,6 +1275,7 @@ export default {
           phone: this.changeMobile ? this.changeMobile : app.globalData.store.getters.mobile,
           list
         })
+
         if (res.status) {
           if (this.changeMobile) {
             app.globalData.zcatTrack('绑定电子面单账号', '手机号绑定-更换手机号绑定')
@@ -1286,6 +1291,7 @@ export default {
             duration: 2000
           })
           setTimeout(() => {
+            this.isSaveLoading = false
             if (this.options?.fromPage === 'BATCH_SALE') {
               // 批量售后需要跳转到发起页面
               uni.navigateBack({
@@ -1314,6 +1320,7 @@ export default {
             }
           }, 2000)
         } else {
+          this.isSaveLoading = false
           uni.showToast({
             title: res.message,
             icon: 'none',
@@ -1329,6 +1336,7 @@ export default {
               icon: 'none',
               mask: true
             })
+            this.isSaveLoading = false
             return
           }
           if (list.expressNo === 'ZJS') {
@@ -1337,6 +1345,7 @@ export default {
               icon: 'none',
               mask: true
             })
+            this.isSaveLoading = false
             return
           }
           if (list.expressNo === 'ZTO') {
@@ -1345,7 +1354,7 @@ export default {
               icon: 'none',
               mask: true
             })
-
+            this.isSaveLoading = false
             return
           }
           uni.showToast({
@@ -1373,7 +1382,7 @@ export default {
             icon: 'none',
             mask: true
           })
-
+          this.isSaveLoading = false
           return
         }
         if (list.expressNo === 'ST' && !list.siteName) {
@@ -1382,7 +1391,7 @@ export default {
             icon: 'none',
             mask: true
           })
-
+          this.isSaveLoading = false
           return
         }
         if (list.bound) {
@@ -1391,6 +1400,7 @@ export default {
             icon: 'none',
             mask: true
           })
+          this.isSaveLoading = false
           return
         }
         if (
@@ -1405,7 +1415,7 @@ export default {
             icon: 'none',
             mask: true
           })
-
+          this.isSaveLoading = false
           return
         }
         if (list.expressNo === 'ZTO' && this.typeActive === 2 && !list.interSecrest) {
@@ -1414,7 +1424,7 @@ export default {
             icon: 'none',
             mask: true
           })
-
+          this.isSaveLoading = false
           return
         }
         if (list.expressNo === 'ZTO' && this.typeActive === 1 && !list.code && !this.shortLinkCode) {
@@ -1423,7 +1433,7 @@ export default {
             icon: 'none',
             mask: true
           })
-
+          this.isSaveLoading = false
           return
         }
 
@@ -1447,6 +1457,7 @@ export default {
               shortLinkCode: this.shortLinkCode ? this.shortLinkCode : ''
             })
             if (!res.status) {
+              this.isSaveLoading = false
               uni.showToast({
                 title: res.message,
                 icon: 'none',
@@ -1468,6 +1479,7 @@ export default {
               duration: 3000
             })
             setTimeout(() => {
+              this.isSaveLoading = false
               if (this.options?.fromPage === 'BATCH_SALE') {
                 // 批量售后需要跳转到发起页面
                 uni.navigateBack({
@@ -1579,6 +1591,7 @@ export default {
             duration: 2000
           })
           setTimeout(() => {
+            this.isSaveLoading = false
             if (this.options?.fromPage === 'BATCH_SALE') {
               // 批量售后需要跳转到发起页面
               uni.navigateBack({
@@ -1609,7 +1622,7 @@ export default {
 
           return
         }
-
+        this.isSaveLoading = false
         uni.showModal({
           title: '',
           content: res.message,
@@ -1618,6 +1631,7 @@ export default {
           confirmColor: '#0659EE'
         })
       } catch (e) {
+        this.isSaveLoading = false
         console.log('获取电子面单页面失败：', e)
       }
     },
