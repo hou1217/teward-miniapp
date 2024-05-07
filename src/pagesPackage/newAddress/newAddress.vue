@@ -42,7 +42,7 @@
               :title="'手机号'"
               :maxlength="16"
               :inputType="'text'"
-              :placeholdStr="'请输入手机号码或0开头固话'"
+              :placeholdStr="'请输入手机号或固话'"
               :errName="errMsgObj.errTel"
               @tapInputName="tapInputTel"
               @clearName="clearPhone"
@@ -151,7 +151,7 @@ import {
   isHasInfo,
   showTip
 } from '@/utils/util'
-import { addOrUpdateAddress } from '@/utils/service'
+import { addOrUpdateAddress, getPropertiesFromApollo } from '@/utils/service'
 import { batchAnalysisAddressEnhancedApi } from '@/api/address'
 import { filterSpace, filterSpaceAll, filterEmoji } from '@/utils/regExps'
 import { isAllFullS } from '@/utils/validateInfo'
@@ -170,6 +170,8 @@ export default {
   mixins: [commonMixin, locationCommon],
   data() {
     return {
+      mobileRules:
+        '^[1][3-9]\d{9}$|^([6|9])\d{7}$|^[0][9]\d{8}$|^[6]([8|6])\d{5}$|^((\d{7,8})|([0]\d{2,3})(-|\*?)(\d{7,8})|([0]\d{2,3})(-|\*?)(\d{7,8})(-|\*)(\d{1,4})|(\d{7,8})(-|\*)(\d{1,4}))$|^(0\d{2,3})?(-?)400\d{7}$|^(0\d{2,3})?(-?)800\d{7}$',
       pageName: 'editAddress',
       fromType: null, // 来源类型 // isEdit: 0, // 来源类型(edit) // receiverIndex: '', // edit: {}, // 表单数据
       isFocusName: false, // 是否聚焦 姓名
@@ -281,6 +283,7 @@ export default {
     }
   },
   onLoad(options) {
+    this.geOptions()
     this.platform = getPlatform()
     this.mode = parseInt(options.mode)
     this.index = options.index ? options.index : null
@@ -308,6 +311,21 @@ export default {
   },
   onUnload() {},
   methods: {
+    // 获取极速理赔是否可支持
+    geOptions() {
+      getPropertiesFromApollo({
+        apolloKey: 'xcxgateway.orderPhoneRegex'
+      }).then(res => {
+        if (res.status) {
+          this.mobileRules =
+            res.result ||
+            '^[1][3-9]\\d{9}$|^([6|9])\\d{7}$|^[0][9]\\d{8}$|^[6]([8|6])\\d{5}$|^((\\d{7,8})|([0]\\d{2,3})(-|\\*?)(\\d{7,8})|([0]\\d{2,3})(-|\\*?)(\\d{7,8})(-|\\*)(\\d{1,4})|(\\d{7,8})(-|\\*)(\\d{1,4}))$|^(0\\d{2,3})?(-?)400\\d{7}$|^(0\\d{2,3})?(-?)800\\d{7}$'
+        } else {
+          this.mobileRules =
+            '^[1][3-9]\\d{9}$|^([6|9])\\d{7}$|^[0][9]\\d{8}$|^[6]([8|6])\\d{5}$|^((\\d{7,8})|([0]\\d{2,3})(-|\\*?)(\\d{7,8})|([0]\\d{2,3})(-|\\*?)(\\d{7,8})(-|\\*)(\\d{1,4})|(\\d{7,8})(-|\\*)(\\d{1,4}))$|^(0\\d{2,3})?(-?)400\\d{7}$|^(0\\d{2,3})?(-?)800\\d{7}$'
+        }
+      })
+    },
     setNaviTitle(mode) {
       switch (mode) {
         case 1:
@@ -664,13 +682,14 @@ export default {
       if (this.isFirstSure) return
       const { phone } = this.address
       let errTel
+      const reg = new RegExp(this.mobileRules, 'g')
       if (!phone) {
         errTel = '请填写手机号'
         this.errMsgObj = {
           ...this.errMsgObj,
           errTel
         }
-      } else if (!isMobileOrTelS(phone)) {
+      } else if (!isVirtualTelS(phone) && !reg.test(phone)) {
         errTel = '手机号格式有误'
         getApp().globalData.zcatTrack('手机号格式有误', phone)
         this.errMsgObj = {
@@ -1201,6 +1220,7 @@ export default {
     // 保存地址到寄件人地址簿
     async saveSendAddress(isDefault) {
       const { name, phone, province, city, district, address } = this.address
+      const reg = new RegExp(this.mobileRules, 'g')
       const res = await addOrUpdateAddress({
         type: 1,
         name,
