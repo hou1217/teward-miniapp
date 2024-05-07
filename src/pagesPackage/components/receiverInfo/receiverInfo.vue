@@ -41,7 +41,7 @@
             class="item-input-remark"
             placeholder="备注：留言给对方"
             placeholder-class="remark-placeholder"
-            maxlength="15"
+            maxlength="25"
             :value="item.remark"
             type="text"
             confirm-type="done"
