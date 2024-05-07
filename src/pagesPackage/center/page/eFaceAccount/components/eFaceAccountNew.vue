@@ -588,6 +588,8 @@ import {
   pageElectronicMiniAndAppApi
 } from '@/utils/efaceApi.js'
 import { dto } from '@/utils/userDto.js'
+import { showTip } from '@/utils/util'
+import { getPlatform } from '@/utils/compatible'
 
 const app = getApp()
 export default {
@@ -609,6 +611,7 @@ export default {
   },
   data() {
     return {
+      platfrom: getPlatform(),
       scrollTopPosition: 0,
       lastScrollPosition: 0,
       moreHeight: 0,
@@ -724,6 +727,9 @@ export default {
         return Math.ceil(this.boxHeight / this.itemHeight) + this.cacheNum
       }
       return this.cacheNum
+    },
+    isWeiXin() {
+      return this.platfrom === 'weixin'
     }
   },
   /* 就是👇这句 记得加上 ❗️❗️ */
@@ -1351,6 +1357,10 @@ export default {
       this.isPaying = false
       uni.hideLoading()
       if (res.status) {
+        if (this.isWeiXin && res.result && res.result.salesmanName) {
+          this.showWeixinNotSupport()
+          return
+        }
         if (
           res &&
           res.result &&
@@ -1373,10 +1383,16 @@ export default {
             url: `${this.$urls.CREATEORDER}?from=eFaceAccount`
           })
         }
+      } else if ((res.statusCode === 210 || res.statusCode === 214) && this.isWeiXin) {
+          this.showWeixinNotSupport()
+          return
       } else {
         // 处理错误code弹窗（方法在mixins:priceHint）
         this.openDialog(res.statusCode, filterSheet, true)
       }
+    },
+    showWeixinNotSupport() {
+      showTip('仅支持在快递管家PC、APP、支付宝充值')
     },
     // 面单手机号验证成功
     sheetCheckSuccess() {

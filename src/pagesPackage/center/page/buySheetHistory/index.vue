@@ -264,6 +264,11 @@ export default {
     }
   },
   watch: {},
+  computed:{
+    isWeiXin() {
+      return this.platfrom === 'weixin'
+    }
+  },
   onLoad() {
     // this.btnText = '近7天'
     // this.dateType = 'last_week'
@@ -860,6 +865,10 @@ export default {
       uni.showLoading()
       const res = await getPayPrice(params)
       if (res.status && res.result) {
+        if (this.isWeiXin && res.result.salesmanName) {
+          this.showWeixinNotSupport()
+          return
+        }
         if (
           res &&
           res.result &&
@@ -884,6 +893,9 @@ export default {
         }
         this.checkSheetSwitch = true
         uni.hideLoading()
+      } else if ((res.statusCode === 210 || res.statusCode === 214) && this.isWeiXin) {
+          this.showWeixinNotSupport()
+          return
       } else {
         sheet.eleNo = sheet.electronicAccount || ''
         // 处理错误code弹窗（方法在mixins:priceHint）
@@ -891,6 +903,9 @@ export default {
         uni.hideLoading()
         this.checkSheetSwitch = true
       }
+    },
+    showWeixinNotSupport() {
+      showTip('仅支持在快递管家PC、APP、支付宝充值')
     },
     // 面单手机号验证成功
     sheetCheckSuccess() {
