@@ -147,9 +147,86 @@
             </view>
           </view>
         </view>
+        <view class="cell">
+          <view class="title">
+            <view class="titleleft">
+              <text class="titletext">快递管家</text>
+            </view>
+            <view class="titleright">
+              <text>立即体验小程序</text>
+              <image src="https://fscdn.zto.com/fs41/M0A/76/A6/CgRRbWP2zFqAVLgkAAABsPPbRQI374.png" mode="widthFix" />
+            </view>
+          </view>
+          <view class="decttext">中通商家一站式服务平台</view>
+          <view class="tablist">
+            <view class="tabone tabone-one">
+              <image src="https://fscdn.zto.com/fs41/M04/F1/4D/CgRRbWY5zFmAX9A2AAAiZqL7Gv8034.png" mode="widthFix" />
+              <view class="tabtext">智能售后</view>
+            </view>
+            <view class="tabone tabone-two">
+              <image src="https://fscdn.zto.com/fs41/M0B/F0/99/CgRRbWY5xrKAR90GAAAKXAApl98374.png" mode="widthFix" />
+              <view class="tabtext">下单寄件</view>
+            </view>
+            <view class="tabone tabone-three">
+              <image src="https://fscdn.zto.com/fs41/M04/F0/99/CgRRbWY5xrKAYl9AAAAQrHXNs6M904.png" mode="widthFix" />
+              <view class="tabtext">打单发货</view>
+            </view>
+            <view class="tabone tabone-four">
+              <image src="https://fscdn.zto.com/fs41/M06/F0/99/CgRRbWY5xrKAcRH0AAAR_AMdSBE082.png" mode="widthFix" />
+              <view class="tabtext">实时物流查询</view>
+            </view>
+          </view>
+          <view class="tablist">
+            <view class="tabone tabone-one">
+              <image src="https://fscdn.zto.com/fs41/M0B/5E/FF/CgRReWY5xrKAIuTXAAANoh9MN_s896.png" mode="widthFix" />
+              <view class="tabtext">面单充值</view>
+            </view>
+            <view class="tabone tabone-two">
+              <image src="https://fscdn.zto.com/fs41/M02/F0/99/CgRRbWY5xrGASqagAAANShmHssU382.png" mode="widthFix" />
+              <view class="tabtext">财务对账</view>
+            </view>
+            <view class="tabone tabone-three">
+              <image src="https://fscdn.zto.com/fs41/M0B/F0/99/CgRRbWY5xrKADUq9AAALCXc23oQ470.png" mode="widthFix" />
+              <view class="tabtext">快递异常预警</view>
+            </view>
+            <view class="tabone tabone-four">
+              <image src="https://fscdn.zto.com/fs41/M02/F0/99/CgRRbWY5xrKAQVJTAAATLbivA0c793.png" mode="widthFix" />
+              <view class="tabtext">停发查询</view>
+            </view>
+          </view>
+        </view>
       </view>
       <view v-if="!!bannerInfo.image" class="ad-wrap">
         <image :src="bannerInfo.image" @click="() => toAd(bannerInfo.linkUrl)"></image>
+      </view>
+      <view class="bottom-bg">
+        <view class="bottom-left">
+          <view class="one">pc端网址：</view>
+          <view class="one two">vip.zto.com</view>
+          <view class="one three">提供多版本服务，供您选择</view>
+        </view>
+        <view class="scan-app">
+          <view class="one app-one">扫码下载app</view>
+          <view class="wxcode-right">
+            <image
+              :show-menu-by-longpress="true"
+              class="qrcode-image"
+              src="https://fscdn.zto.com/fs41/M0A/5F/FC/CgRReWY5zqGAQH43AACzqVQMJsE393.png"
+            ></image>
+          </view>
+          <view class="one app-one">便捷打单，在线售后</view>
+        </view>
+        <view class="miniapp">
+          <view class="one app-one">关注公众号</view>
+          <view class="wxcode-right">
+            <image
+              :show-menu-by-longpress="true"
+              class="qrcode-image"
+              src="https://fscdn.zto.com/fs41/M0B/5F/FC/CgRReWY5zqGATNkjAACOeD-EOjo371.png"
+            ></image>
+          </view>
+          <view class="one app-one">手机上也能跟踪物流了</view>
+        </view>
       </view>
     </view>
     <uni-popup ref="popup">
@@ -534,7 +611,7 @@ export default {
 @import '@/scss/themeVar.scss';
 .business-card-wrap {
   width: 100%;
-  padding-bottom: 34rpx;
+  // padding-bottom: 34rpx;
   .tiptext {
     width: 100%;
     padding: 14rpx 20rpx 22rpx;
@@ -922,6 +999,24 @@ export default {
           width: 100%;
           .tabone {
             width: 100rpx;
+            &.tabone-one {
+              width: 100rpx;
+              image {
+                display: block;
+                width: 73rpx;
+                height: 65rpx;
+                margin: 0 auto;
+              }
+            }
+            &.tabone-two {
+              width: 100rpx;
+            }
+            &.tabone-three {
+              width: 160rpx;
+            }
+            &.tabone-four {
+              width: 160rpx;
+            }
             image {
               display: block;
               width: 79rpx;
@@ -1021,6 +1116,9 @@ export default {
   display: flex;
   justify-content: center;
   align-items: center;
+  &.go-scale-two {
+    width: 214rpx;
+  }
 }
 .info {
   .title-one,
@@ -1035,6 +1133,90 @@ export default {
   }
   .title-two {
     margin-bottom: 40rpx;
+  }
+}
+
+.bottom-bg {
+  width: 750rpx;
+  height: 197rpx;
+  box-sizing: border-box;
+  background: #323043;
+  padding: 21rpx 13rpx 18rpx 32rpx;
+  display: flex;
+  margin-top: 20rpx;
+  overflow: hidden;
+  .app-one {
+    font-family: PingFang SC;
+    font-size: 18rpx;
+    font-weight: normal;
+    line-height: 28rpx;
+    text-align: center;
+    letter-spacing: 0px;
+    font-variation-settings: 'opsz' auto;
+    color: #ffffff;
+    opacity: 0.8;
+  }
+  .bottom-left {
+    flex: 1;
+    .one {
+      font-family: PingFang SC;
+      font-size: 18rpx;
+      font-weight: normal;
+      line-height: 28rpx;
+      letter-spacing: 0px;
+      font-variation-settings: 'opsz' auto;
+      color: #ffffff;
+      opacity: 0.8;
+    }
+    .two {
+      width: 145rpx;
+      height: 30rpx;
+      border-radius: 4px;
+      background: rgba(255, 255, 255, 0.1);
+      line-height: 30rpx;
+      text-align: center;
+      opacity: 1;
+      color: rgba(255, 255, 255, 0.8);
+      margin-top: 13rpx;
+    }
+    .three {
+      font-family: PingFang SC;
+      font-size: 14rpx;
+      font-weight: normal;
+      line-height: 28rpx;
+      letter-spacing: 0px;
+      font-variation-settings: 'opsz' auto;
+      opacity: 1;
+      color: rgba(255, 255, 255, 0.8);
+      margin-top: 59rpx;
+    }
+  }
+
+  .wxcode-right {
+    width: 95rpx;
+    height: 95rpx;
+    margin: 4rpx 0;
+    .qrcode-image {
+      width: 100%;
+      height: 100%;
+    }
+  }
+  .scan-app {
+    width: 205rpx;
+    height: 159rpx;
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .miniapp {
+    width: 205rpx;
+    height: 159rpx;
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    justify-content: center;
+    margin-left: 30rpx;
   }
 }
 </style>

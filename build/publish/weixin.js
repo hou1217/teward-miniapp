@@ -1,3 +1,8 @@
+/*
+ * @Descripttion:
+ * @Author: huahongbo
+ * @Date: 2024-03-14 12:57:28
+ */
 /**
  * @Description:
  * @Author dongxu1006
@@ -8,9 +13,10 @@
 const ci = require('miniprogram-ci')
 const path = require('path')
 const { getCurrentVersion } = require('./utils')
+
 const version = getCurrentVersion()
 const project = new ci.Project({
-  appid: 'wx68f79cefc696411e',
+  appid: 'wx7786d6a843a21486',
   type: 'miniProgram',
   projectPath: path.join(__dirname, '../../dist/build/mp-weixin'),
   privateKeyPath: path.join(__dirname, './private.key'),
@@ -34,9 +40,10 @@ ci.upload({
     ignoreUploadUnusedFiles: true
   },
   onProgressUpdate: console.log
-}).then(uploadResult => {
-  console.log(uploadResult)
-}).catch(() => {
-  process.exit(1)
 })
-
+  .then(uploadResult => {
+    console.log(uploadResult)
+  })
+  .catch(() => {
+    process.exit(1)
+  })
