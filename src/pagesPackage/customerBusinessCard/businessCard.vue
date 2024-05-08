@@ -152,44 +152,44 @@
             <view class="titleleft">
               <text class="titletext">快递管家</text>
             </view>
-            <view class="titleright">
+            <view class="titleright" @tap.stop="jumpShou('liji')">
               <text>立即体验小程序</text>
               <image src="https://fscdn.zto.com/fs41/M0A/76/A6/CgRRbWP2zFqAVLgkAAABsPPbRQI374.png" mode="widthFix" />
             </view>
           </view>
           <view class="decttext">中通商家一站式服务平台</view>
           <view class="tablist">
-            <view class="tabone tabone-one">
+            <view class="tabone tabone-one" @tap.stop="jumpShou('zhi')">
               <image src="https://fscdn.zto.com/fs41/M04/F1/4D/CgRRbWY5zFmAX9A2AAAiZqL7Gv8034.png" mode="widthFix" />
               <view class="tabtext">智能售后</view>
             </view>
-            <view class="tabone tabone-two">
+            <view class="tabone tabone-two" @tap.stop="jumpShou('xia')">
               <image src="https://fscdn.zto.com/fs41/M0B/F0/99/CgRRbWY5xrKAR90GAAAKXAApl98374.png" mode="widthFix" />
               <view class="tabtext">下单寄件</view>
             </view>
-            <view class="tabone tabone-three">
+            <view class="tabone tabone-three" @tap.stop="jumpShou('da')">
               <image src="https://fscdn.zto.com/fs41/M04/F0/99/CgRRbWY5xrKAYl9AAAAQrHXNs6M904.png" mode="widthFix" />
               <view class="tabtext">打单发货</view>
             </view>
-            <view class="tabone tabone-four">
+            <view class="tabone tabone-four" @tap.stop="jumpShou('shi')">
               <image src="https://fscdn.zto.com/fs41/M06/F0/99/CgRRbWY5xrKAcRH0AAAR_AMdSBE082.png" mode="widthFix" />
               <view class="tabtext">实时物流查询</view>
             </view>
           </view>
-          <view class="tablist">
-            <view class="tabone tabone-one">
+          <view class="tablist marTop">
+            <view class="tabone tabone-one" @tap.stop="jumpShou('mian')">
               <image src="https://fscdn.zto.com/fs41/M0B/5E/FF/CgRReWY5xrKAIuTXAAANoh9MN_s896.png" mode="widthFix" />
               <view class="tabtext">面单充值</view>
             </view>
-            <view class="tabone tabone-two">
+            <view class="tabone tabone-two" @tap.stop="jumpShou('cai')">
               <image src="https://fscdn.zto.com/fs41/M02/F0/99/CgRRbWY5xrGASqagAAANShmHssU382.png" mode="widthFix" />
               <view class="tabtext">财务对账</view>
             </view>
-            <view class="tabone tabone-three">
+            <view class="tabone tabone-three" @tap.stop="jumpShou('kuai')">
               <image src="https://fscdn.zto.com/fs41/M0B/F0/99/CgRRbWY5xrKADUq9AAALCXc23oQ470.png" mode="widthFix" />
               <view class="tabtext">快递异常预警</view>
             </view>
-            <view class="tabone tabone-four">
+            <view class="tabone tabone-four" @tap.stop="jumpShou('ting')">
               <image src="https://fscdn.zto.com/fs41/M02/F0/99/CgRRbWY5xrKAQVJTAAATLbivA0c793.png" mode="widthFix" />
               <view class="tabtext">停发查询</view>
             </view>
@@ -416,6 +416,55 @@ export default {
         }`
       })
     },
+    jumpShou(type) {
+      switch (type) {
+        case 'ting':
+          uni.navigateTo({
+            url: '/pagesPackage/stopAddress/stopAddress'
+          })
+          break
+        case 'zhi':
+          this.handleConfirm()
+          break
+        case 'xia':
+          uni.navigateTo({
+            url: '/pagesPackage/newOrder/newOrder'
+          })
+          break
+        case 'da':
+          uni.reLaunch({
+            url: '/pages/printing/printing'
+          })
+          break
+        case 'shi':
+          uni.navigateTo({
+            url: '/pagesPackage/phoneSearch/index'
+          })
+          break
+        case 'mian':
+          uni.navigateTo({
+            url: '/pages/buySheet/buySheet'
+          })
+          break
+        case 'cai':
+          uni.navigateTo({
+            url: '/my/guide/bill-management/index'
+          })
+          break
+        case 'kuai':
+          uni.navigateTo({
+            url: '/pagesPackage/shopOrder/shopOrder'
+          })
+          break
+        case 'liji':
+          uni.reLaunch({
+            url: '/pages/index/index'
+          })
+          break
+        default:
+          break
+      }
+    },
     toUse() {
       app.globalData.zcatTrack('客户名片信息', '点击-快递管家入口')
       if (this.getCustomerCard()) {
@@ -600,7 +649,7 @@ export default {
       app.globalData.zcatTrack('客户名片信息', '自动绑定弹窗', '去售后')
       this.$refs.dialog.close()
       uni.reLaunch({
-        url: '/pages/index/index?from=businessCard'
+        url: '/pages/index/index?serviceWorker=businessCard&channel=businessCard'
       })
     }
   }
@@ -991,6 +1040,9 @@ export default {
             background: #f3f8ff;
             border-radius: 4rpx;
           }
+        }
+        .marTop {
+          margin-top: 28rpx;
         }
         .tablist {
           display: flex;
