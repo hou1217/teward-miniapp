@@ -196,8 +196,12 @@
           </view>
         </view>
       </view>
-      <view v-if="!!bannerInfo.image" class="ad-wrap">
+      <!-- <view v-if="!!bannerInfo.image" class="ad-wrap">
         <image :src="bannerInfo.image" @click="() => toAd(bannerInfo.linkUrl)"></image>
+      </view> -->
+
+      <view class="ad-wrap">
+        <image src="https://fscdn.zto.com/fs41/M06/82/84/CgRReWY7PJGAQ1UVAALDsURD354443.png"></image>
       </view>
       <view class="bottom-bg">
         <view class="bottom-left">
