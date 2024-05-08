@@ -265,7 +265,7 @@ export default {
   },
   computed: {
     isWeiXin() {
-      return this.platfrom === 'weixin'
+      return this.platform === 'weixin'
     }
   },
   watch: {},
