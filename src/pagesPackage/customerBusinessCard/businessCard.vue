@@ -70,7 +70,7 @@
     </view>
     <view class="bottom-wrap">
       <view class="link-wrap">
-        <view class="cell" @click="() => toUse()">
+        <!-- <view class="cell" @click="() => toUse()">
           <view class="title">
             <view class="titleleft">
               <text class="titletext">快递管家（vip.zto.com）</text>
@@ -111,7 +111,7 @@
               <view class="tabtext">财务对账</view>
             </view>
           </view>
-        </view>
+        </view> -->
         <view class="cell" @click="() => toOpenPlatform()">
           <view class="title">
             <view class="titleleft">
@@ -160,7 +160,7 @@
           <view class="decttext">中通商家一站式服务平台</view>
           <view class="tablist">
             <view class="tabone tabone-one" @tap.stop="jumpShou('zhi')">
-              <image src="https://fscdn.zto.com/fs41/M04/F1/4D/CgRRbWY5zFmAX9A2AAAiZqL7Gv8034.png" mode="widthFix" />
+              <image src="https://fscdn.zto.com/fs41/M08/31/06/CgRRbWY8fFiAdbi1AAB2U2PF5KU174.png" mode="widthFix" />
               <view class="tabtext">智能售后</view>
             </view>
             <view class="tabone tabone-two" @tap.stop="jumpShou('xia')">
@@ -1214,6 +1214,18 @@ export default {
   }
   .bottom-left {
     flex: 1;
+    position: relative;
+    margin-right: 40rpx;
+    &::after {
+      position: absolute;
+      content: '';
+      right: 0;
+      top: 38rpx;
+      bottom: 41rpx;
+      width: 1rpx;
+      z-index: 1;
+      border-right: 1rpx solid #d8d8d8;
+    }
     .one {
       font-family: PingFang SC;
       font-size: 18rpx;
