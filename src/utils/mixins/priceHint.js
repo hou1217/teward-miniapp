@@ -184,8 +184,8 @@ export default {
             btnType: 'CALL_SALEMAN'
           }
         ]
+        const res = await this.newConnectSitePhone(this.hintSheetItem)
         if (errorCode === 210) {
-          const res = await this.newConnectSitePhone(this.hintSheetItem)
           this.hintSheetItem.salesmanRemind = res.salesmanRemind
           if (this.hintSheetItem.salesmanRemind) {
             itemList.unshift({
