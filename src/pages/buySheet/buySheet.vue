@@ -217,6 +217,9 @@ export default {
     isShowFooterCount() {
       const { objModel } = this
       return objModel.currentIndex === 1
+    },
+    isWeiXin() {
+      return this.platfrom === 'weixin'
     }
   },
   watch: {
@@ -295,6 +298,10 @@ export default {
           uni.hideLoading()
           if (res && res.status) {
             const result = res.result ? res.result : {}
+            if (this.isWeiXin && result.salesmanName) {
+              this.showWeixinNotSupport()
+              return
+            }
             if (
               (result.settlementMode === PAY_TYPE.OFFLINEMONTHLY && (result.unitPrice || result.unitPrice === 0)) ||
               (result.settlementMode === PAY_TYPE.SPOT && result.unitPrice)
@@ -311,7 +318,11 @@ export default {
             if (res.statusCode === 116) {
               that.verifyType = 'sheet'
               that.sheetItem = item
+            } else if ((res.statusCode === 210 || res.statusCode === 214) && this.isWeiXin) {
+              this.showWeixinNotSupport()
+              return
             }
+
             // 处理错误code弹窗（方法在mixins:priceHint）
             that.openDialog(res.statusCode, item, true)
           }
@@ -351,6 +362,10 @@ export default {
         uni.hideLoading()
         if (res && res.status) {
           const result = res.result ? res.result : {}
+          if (this.isWeiXin && result.salesmanName) {
+            this.showWeixinNotSupport()
+            return
+          }
           if (
             (result.settlementMode === PAY_TYPE.OFFLINEMONTHLY && (result.unitPrice || result.unitPrice === 0)) ||
             (result.settlementMode === PAY_TYPE.SPOT && result.unitPrice)
@@ -406,6 +421,9 @@ export default {
           if (res.statusCode === 116) {
             that.verifyType = 'sheet'
             that.sheetItem = item
+          } else if ((res.statusCode === 210 || res.statusCode === 214) && this.isWeiXin) {
+            this.showWeixinNotSupport()
+            return
           }
           // 处理错误code弹窗（方法在mixins:priceHint）
           that.openDialog(res.statusCode, item, true)
@@ -724,6 +742,9 @@ export default {
       uni.navigateTo({
         url: this.$urls.MULCREATEORDER
       })
+    },
+    showWeixinNotSupport() {
+      showTip('仅支持在快递管家PC、APP、支付宝充值')
     }
   }
 }
