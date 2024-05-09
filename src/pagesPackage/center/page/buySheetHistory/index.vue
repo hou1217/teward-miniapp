@@ -867,6 +867,7 @@ export default {
       if (res.status && res.result) {
         if (this.isWeiXin && res.result.salesmanName) {
           this.showWeixinNotSupport()
+          this.checkSheetSwitch = true
           return
         }
         if (
@@ -895,6 +896,7 @@ export default {
         uni.hideLoading()
       } else if ((res.statusCode === 210 || res.statusCode === 214) && this.isWeiXin) {
         this.showWeixinNotSupport()
+        this.checkSheetSwitch = true
       } else {
         sheet.eleNo = sheet.electronicAccount || ''
         // 处理错误code弹窗（方法在mixins:priceHint）
