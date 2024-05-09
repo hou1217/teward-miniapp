@@ -392,7 +392,7 @@ export default {
   },
   computed: {
     excusiveList() {
-      return [menu.serviceWorker, menu.mutilAfterSales, menu.myAfterSales, menu.wentijian]
+      return [menu.serviceWorker, menu.myAfterSales, menu.mutilAfterSales, menu.wentijian]
     },
     excusivesdList() {
       return [menu.tuihui, menu.changeAddress, menu.cuijian, menu.chaWeight]

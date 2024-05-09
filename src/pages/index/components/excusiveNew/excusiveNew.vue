@@ -138,20 +138,21 @@ export default {
       align-items: center;
       justify-content: center;
       width: 150rpx;
-      height: 60rpx;
+      height: 36rpx;
       flex: 1;
+      margin-top: 35rpx;
       .item-img {
         width: 36rpx;
         height: 36rpx;
       }
       .item-title-sd {
-        margin-top: 4rpx;
         height: 33rpx;
         font-size: 20rpx !important;
         font-family: PingFangSC-Regular, PingFang SC;
         font-weight: 400;
         color: #999da3;
         line-height: 33rpx;
+        margin-left: 4rpx;
       }
       margin-left: 0;
     }
