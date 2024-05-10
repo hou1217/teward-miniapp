@@ -799,7 +799,7 @@ export default {
               return
             }
 
-            const url = res.path || res.result
+            const url = res.result || res.path
             const scene = getQueryVariable(url, 'scene')
             if (url.indexOf('staffCode') != -1) {
               getApp().globalData.isScan = true
@@ -1189,11 +1189,13 @@ export default {
           return
         }
         const queryObj = querystring.decode(queryStr)
-        // console.log('----扫码obj:', queryObj)
+        console.log('----扫码obj:', queryObj)
         if (queryObj && queryObj.staffCode) {
           this.jumpByStaffCode(queryObj.staffCode)
         } else if (queryObj && queryObj.serviceWorker) {
           this.jumpServiceWorker(queryObj.channel)
+        } else if (queryObj && queryObj.scene) {
+          this.handleOptionsScene(queryObj.scene)
         }
       } else if (options.staffCode || app.globalData.query.staffCode) {
         // 中通助手跳转

@@ -48,15 +48,17 @@
         <text class="ico"></text>
       </view>
       <view class="btnBox" :class="isHightScreen ? 'fixbtoom' : ''">
-        <button class="btn saveImage" @tap="saveImage">保存图片</button>
+        <button class="btn saveImage" @tap="saveImage">保存</button>
 
-        <button v-if="wxUer" class="btn shareDimensionCode" open-type="share">分享寄件码</button>
-        <button v-else class="btn shareDimensionCode" @click="getShareUserInfo">分享寄件码</button>
+        <button v-if="wxUer" class="btn shareDimensionCode" open-type="share">分享</button>
+        <button v-else class="btn shareDimensionCode" @click="getShareUserInfo">分享</button>
+        <button class="btn shareDimensionCode" @click="showPrint">打印</button>
       </view>
     </view>
 
     <canvasdrawer :painting="painting" @getImage="eventGetImage" />
     <privacy-pop></privacy-pop>
+    <print-code v-if="printPopVisible" ref="printPop" :info="info" @close="printClose"></print-code>
     <!-- <view style="position: fixed;top: 60rpx;left: 0;z-index: 999;width: 100%;display: flex;">
             <input type="text" style="border: 2rpx solid blue;background: #f7b2e5;width: 80%;" v-model="shareCode"><text style="margin-left: 20rpx;" @tap="goRealName()">GO</text>
         </view> -->
@@ -73,6 +75,7 @@ import {
   sendCodeStatus
 } from '../../utils/service'
 import PrivacyPop from '@/components/privacyPop/privacyPopup.vue'
+import PrintCode from './page/printSendCode/printSendCode.vue'
 
 const app = getApp()
 const helpUrl =
@@ -81,10 +84,12 @@ let timeCompute = 0
 export default {
   components: {
     PrivacyPop,
-    canvasdrawer
+    canvasdrawer,
+    PrintCode
   },
   data() {
     return {
+      printPopVisible: false,
       codeImg: '',
       base64Data: '',
       painting: '',
@@ -106,7 +111,8 @@ export default {
       isHightScreen: false,
       shareCode: '',
       isNeedCheckAdress: true,
-      isBackCheck: false
+      isBackCheck: false,
+      info: ''
     }
   },
   /**
@@ -166,7 +172,19 @@ export default {
       path: `/pages/index/index?scene=id:${this.sendCodeId};type:${this.sendCodeType}`
     }
   },
+  computed: {
+    state() {
+      return app.globalData.store.getters || {}
+    }
+  },
   methods: {
+    printClose() {
+      this.printPopVisible = false
+    },
+    printSendCode() {},
+    showPrint() {
+      this.printPopVisible = true
+    },
     checkHadAdress() {
       if (!this.isNeedCheckAdress) return
       const { province, city, district } = this.sendAddressMes
@@ -443,6 +461,8 @@ export default {
      */
     dealwithCodeImg(data) {
       const that = this
+      this.info = data.info
+      console.log('this.info===================', this.info)
       const base64Data = `data:image/png;base64,${data.wechatCode}`
       const codeImg = base64Data.replace(/[\r\n]/g, '')
       const sendCodeId = data.info.split(';')[0].split(':')[1]
@@ -542,8 +562,6 @@ export default {
 }
 </script>
 <style>
-/* pages/deployFunctions/queryOrderNum.wxss */
-
 page {
   width: 100%;
   background: linear-gradient(#00a2fe 10%, #29dedf 100%) no-repeat;
@@ -704,7 +722,7 @@ page {
   margin-top: 60rpx;
 }
 .btn {
-  width: 330rpx;
+  width: 200rpx;
   height: 88rpx;
   line-height: 88rpx;
   font-size: 32rpx;
