@@ -137,11 +137,11 @@
             <image :src="innerItem.image" />
 
             <view>{{ innerItem.name }}</view>
-            <image
+            <!-- <image
               v-if="innerItem.name === '面单充值'"
               class="new-image"
               src="https://fscdn.zto.com/fs41/M06/12/86/CgRRbWTsDnKAIMfgAAAD_XBqB4A391.png"
-            ></image>
+            ></image> -->
           </view>
         </view>
       </view>

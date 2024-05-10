@@ -415,7 +415,7 @@ export default {
               }
             } else {
               this.close()
-              if (this.isCourier) {
+              if (!this.isCourier) {
                 uni.showModal({
                   title: '提示',
                   content: '您还没有可以使用的中通快递电子面单账号，请先设置电子面单账号',
