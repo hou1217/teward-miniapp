@@ -137,11 +137,11 @@
             <image :src="innerItem.image" />
 
             <view>{{ innerItem.name }}</view>
-            <image
+            <!-- <image
               v-if="innerItem.name === '面单充值'"
               class="new-image"
               src="https://fscdn.zto.com/fs41/M06/12/86/CgRRbWTsDnKAIMfgAAAD_XBqB4A391.png"
-            ></image>
+            ></image> -->
           </view>
         </view>
       </view>
@@ -174,10 +174,10 @@
         </view>
       </view>
     </van-popup>
-    <view v-if="true">
+    <!-- <view v-if="true">
       <input v-model="shareCode" style="width: 100%;border:1px solid #cccccc" type="text" />
       <button @click="goKefu">客户编码</button>
-    </view>
+    </view> -->
     <view v-if="isTestTag" class="tagValue">
       <input
         v-model="tagValue"
