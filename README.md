@@ -1,3 +1,9 @@
+<!--
+ * @Descripttion:
+ * @Author: huahongbo
+ * @Date: 2024-03-14 12:57:28
+-->
+
 # 管家小程序（uni-app）
 
 [![npm package](https://img.shields.io/badge/vue-2.7.14-blue)](https://www.npmjs.com/package/vue)
@@ -33,7 +39,7 @@ See [Configuration Reference](https://cli.vuejs.org/config/).
 ```
 管家2号小程序
 1. 全局切换appid：wx7786d6a843a21486
-2. 设置test3: https://kdgjfat.zt-express.com
+2. 设置test3: https://kdgjfat2-test.zto.com
 目前只支持 设置
 ENV = 'test3'
 x-dubbo-tag:fat3
@@ -46,7 +52,7 @@ ENV = 'test'/'test2'
 
 管家2号小程序
 1. 全局切换appid：wx7786d6a843a21486
-2. 设置test3: https://kdgjfat.zt-express.com
+2. 设置test3: https://kdgjfat2-test.zto.com
 目前只支持 设置
 ENV = 'test3'
 x-dubbo-tag:fat3

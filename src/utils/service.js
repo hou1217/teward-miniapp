@@ -23,7 +23,7 @@ export const baseUrl = {
   test: 'https://kdgjxcx.gw-test.ztosys.com',
   base: 'https://kdgjxcx.gw-test.ztosys.com',
   test2: 'https://kdgjxcx.gw-test.ztosys.com',
-  test3: 'https://kdgjfat.zt-express.com',
+  test3: 'https://kdgjfat2-test.zto.com',
   pro: 'https://yddapp.zto.com',
   mock: '',
   pre: 'https://yddapp.zto.com'

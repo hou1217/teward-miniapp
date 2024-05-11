@@ -100,7 +100,12 @@
         </view>
         <!--重置小圆点的样式 end -->
       </view>
-      <excusive :excusiveList="excusiveList" title="专属售后" @excusiveJump="onAdvanceItemTap"></excusive>
+      <excusive-new
+        :excusiveList="excusiveList"
+        :excusivesdList="excusivesdList"
+        title="专属售后"
+        @excusiveJump="onAdvanceItemTap"
+      ></excusive-new>
       <excusive :excusiveList="normalList" title="常用工具" @excusiveJump="onOtherFuncItemTap"></excusive>
       <view class="empty"></view>
     </view>
@@ -267,6 +272,7 @@
 <script>
 import vanPopup from '@/components/popup/index'
 import excusive from '../../components/excusive/excusive'
+import excusiveNew from './components/excusiveNew/excusiveNew'
 import bannerList from './components/bannerList/bannerList'
 import ztoCustomTop from '../../components/zto-custom-top/zto-custom-top'
 import ztoAdvertising from '../../components/zto-advertising/zto-advertising'
@@ -314,7 +320,8 @@ export default {
     vanPopup,
     officialAccount,
     excusive,
-    bannerList
+    bannerList,
+    excusiveNew
   },
   mixins: [commonMixin],
   data() {
@@ -385,16 +392,10 @@ export default {
   },
   computed: {
     excusiveList() {
-      return [
-        menu.tuihui,
-        menu.changeAddress,
-        menu.cuijian,
-        menu.chaWeight,
-        menu.mutilAfterSales,
-        menu.myAfterSales,
-        menu.wentijian,
-        menu.serviceWorker
-      ]
+      return [menu.serviceWorker, menu.myAfterSales, menu.mutilAfterSales, menu.wentijian]
+    },
+    excusivesdList() {
+      return [menu.tuihui, menu.changeAddress, menu.cuijian, menu.chaWeight]
     },
     // 是否已关注公众号
     isUnFollowAccount() {
