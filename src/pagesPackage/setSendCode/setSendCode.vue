@@ -461,12 +461,12 @@ export default {
      */
     dealwithCodeImg(data) {
       const that = this
-      this.info = data.info
-      console.log('this.info===================', this.info)
       const base64Data = `data:image/png;base64,${data.wechatCode}`
       const codeImg = base64Data.replace(/[\r\n]/g, '')
       const sendCodeId = data.info.split(';')[0].split(':')[1]
       const sendCodeType = data.info.split(';')[1].split(':')[1]
+      this.info = data.info
+      console.log('this.info===================', this.info)
       this.setData({
         codeImg,
         sendCodeType,
