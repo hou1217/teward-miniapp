@@ -32,13 +32,10 @@ export const cloudPrintApi = params => {
 export const cloudPrintRePrintApi = params => {
   return invokeAuthenticateMore(`${baseUrl}/cloudPrintRePrint`, { data: params }, '1')
 }
-// 小程序蓝牙打印寄件码
-export const sendingCodeBluetoothPrintApi = params => {
-  return invokeAuthenticateMore(`${baseUrl}/sendingCodeBluetoothPrint`, { data: params }, '1')
-}
-// 小程序云打印寄件码
-export const sendingCodeCloudPrintApi = params => {
-  return invokeAuthenticateMore(`${baseUrl}/sendingCodeCloudPrint`, { data: params }, '1')
+
+// 小程序打印寄件码
+export const sendingCodePrintApi = params => {
+  return invokeAuthenticateMore(`${baseUrl}/sendingCodePrint`, { data: params }, '1')
 }
 // 门店版订单打印-查询最近使用的面单
 export const queryLatestEleNoForPrintApi = params => {

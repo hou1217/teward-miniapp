@@ -46,7 +46,8 @@
 </template>
 
 <script>
-import { sendingCodeBluetoothPrintApi, sendingCodeCloudPrintApi } from '@/api/print/print'
+import { sendingCodePrintApi } from '@/api/print/print'
+import { BleUtil } from '@/service/blePrinter'
 
 const app = getApp()
 
@@ -97,18 +98,16 @@ export default {
         pFlag: this.state.userLastPrinter.flag,
         qrcodeId: this.state.userLastPrinter.flag === 2 ? this.state.userLastPrinter.qrcodeId : '',
         printerName: this.state.userLastPrinter.name || this.state.userLastPrinter.deviceLabel || null,
-        printChannelType: 1,
-        sheetMode: ''
+        printChannelType: 1
       }
       params.info = this.info
-      const res =
-        this.state.userLastPrinter.flag === 0
-          ? await sendingCodeBluetoothPrintApi(params)
-          : await sendingCodeCloudPrintApi(params)
+      console.log('params=========', params)
+      const res = await sendingCodePrintApi(params)
       console.log(res)
       uni.hideLoading()
       try {
         if (res.status) {
+          this.close()
           const printResult = res.result // 云打印结果处理
           const userSystem = app.globalData.userSystem
           let isIOS = false
@@ -116,101 +115,75 @@ export default {
           if (userSystem.indexOf('IOS') >= 0) {
             isIOS = true
           } // 安卓打印列表数据
-
-          if (printResult !== undefined && printResult !== '' && printResult !== null) {
-            const printList =
-              printResult.miniProgramPrintDTO && Array.isArray(printResult.miniProgramPrintDTO)
-                ? printResult.miniProgramPrintDTO
-                : []
-
-            for (let i = 0; i < printList.length; i++) {
-              const thisPrintParam = printList[i] // 打印区域内容
-              const order = {
-                cpcl: thisPrintParam.printCPCL || null,
-                printCPCLToBase64: thisPrintParam.printCPCLToBase64 || null
+          if (this.state.userLastPrinter.flag === 2) {
+            uni.showToast({
+              title: '打印成功',
+              icon: 'none',
+              mask: true
+            })
+            return
+          }
+          if (
+            printResult.printCPCLToBase64 !== undefined &&
+            printResult.printCPCLToBase64 !== '' &&
+            printResult.printCPCLToBase64 !== null
+          ) {
+            const order = {
+              cpcl: printResult.printCPCL || null,
+              printCPCLToBase64: printResult.printCPCLToBase64 || null
+            }
+            console.log('发送给打印机的参数：', order)
+            const ble = new BleUtil()
+            if (isIOS) {
+              try {
+                await ble.print(order, isIOS)
+              } catch (e) {
+                console.warn(e)
               }
-              console.log('发送给打印机的参数：', order)
-              const ble = new BleUtil()
-              if (isIOS) {
-                try {
-                  await ble.print(order, isIOS)
-                } catch (e) {
-                  console.warn(e)
-                }
-              } else {
-                try {
-                  await ble.print([order], isIOS)
-                } catch (e) {
-                  console.warn(e)
-                }
+            } else {
+              try {
+                await ble.print([order], isIOS)
+              } catch (e) {
+                console.warn(e)
               }
             }
           } // 打印安卓订单
           let msg = '打印失败'
-          const errList = printResult.errorList && Array.isArray(printResult.errorList) ? printResult.errorList : []
-          const errorCount = errList && Array.isArray(errList) ? errList.length : []
-          let errMsg = '' // 判断是否连接云打印
-
-          if (printResult.printEntityList.length > 0) {
+          if (printResult.printCPCLToBase64 && printResult.printCPCLToBase64.length > 0) {
             msg = `打印成功`
-          } else {
-            if (errorCount > 0) {
-              // 云打印设备离线 提醒
-              errMsg = errList[0].message
-
-              if (errMsg.indexOf('离线') !== -1) {
-                uni.showModal({
-                  title: '打印失败',
-                  content: `云打印机处于离线状态，请检查云打印机电脑软件是否正常登录，打印机是否正常工作`,
-                  cancelText: '换打印机',
-                  confirmText: '重新打印',
-                  cancelColor: '#333333',
-                  confirmColor: '#0659EE',
-                  success(res) {
-                    uni.hideLoading()
-                    if (res.confirm) {
-                      this.printSendCode()
-                    } else if (res.cancel) {
-                      uni.navigateTo({
-                        url: '/pagesPackage/center/page/printerManagement/printerManagement?from=newOrder'
-                      })
-                    }
-                  }
-                })
-                uni.hideLoading()
-                return
-              }
-            }
-
-            // printSuccess = Number(orderIds.length) - Number(errorCount)
-            if (errMsg) {
-              errMsg = `\n原因:${errMsg}`
-            }
-            msg = `打印失败${errMsg}`
-          }
-
-          if (errorCount > 0) {
-            uni.showModal({
-              title: '打印失败',
-              content: `云打印机处于离线状态，请检查云打印机电脑软件是否正常登录，打印机是否正常工作`,
-              cancelText: '换打印机',
-              confirmText: '重新打印',
-              cancelColor: '#333333',
-              confirmColor: '#0659EE',
-              success(res) {
-                uni.hideLoading()
-                if (res.confirm) {
-                  this.printSendCode()
-                } else if (res.cancel) {
-                  uni.navigateTo({
-                    url: '/pagesPackage/center/page/printerManagement/printerManagement?from=newOrder'
-                  })
-                }
-              }
+            uni.showToast({
+              title: msg,
+              icon: 'none',
+              mask: true
             })
-            uni.hideLoading()
             return
           }
+          uni.showModal({
+            title: '打印失败',
+            content: msg,
+            cancelText: '换打印机',
+            confirmText: '重新打印',
+            cancelColor: '#333333',
+            confirmColor: '#0659EE',
+            success(res) {
+              uni.hideLoading()
+              if (res.confirm) {
+                this.printSendCode()
+              } else if (res.cancel) {
+                uni.navigateTo({
+                  url: '/pagesPackage/center/page/printerManagement/printerManagement?from=newOrder'
+                })
+              }
+            }
+          })
+          uni.hideLoading()
+        } else {
+          this.close()
+          uni.showToast({
+            title: res.message,
+            icon: 'none',
+            mask: true
+          })
         }
       } catch (e) {
         console.warn('调用打印接口失败：', e)
