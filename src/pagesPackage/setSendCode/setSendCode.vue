@@ -50,8 +50,8 @@
       <view class="btnBox" :class="isHightScreen ? 'fixbtoom' : ''">
         <button class="btn saveImage" @tap="saveImage">保存</button>
 
-        <button v-if="wxUer" class="btn shareDimensionCode" open-type="share">分享</button>
-        <button v-else class="btn shareDimensionCode" @click="getShareUserInfo">分享</button>
+        <button v-if="wxUer" class="btn saveImage" open-type="share">分享</button>
+        <button v-else class="btn saveImage" @click="getShareUserInfo">分享</button>
         <button class="btn shareDimensionCode" @click="showPrint">打印</button>
       </view>
     </view>
