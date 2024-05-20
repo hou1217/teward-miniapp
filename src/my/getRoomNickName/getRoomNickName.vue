@@ -20,6 +20,7 @@
 <script>
 import PrivacyPop from '@/components/privacyPop/privacyPopup.vue'
 import { updateWxRoomUserNickNameApi } from '@/api/quickRefund/quickRefund'
+
 export default {
   components: { PrivacyPop },
   data() {
@@ -52,22 +53,34 @@ export default {
         })
         return
       }
-      updateWxRoomUserNickNameApi({
-        nickName: this.nickName,
-        wxRoomId: this.options.wxRoomId
-      }).then(res => {
-        if (res.status) {
-          uni.navigateBack({
-            delta: 1
-          })
-          const lastPage = getCurrentPages()[getCurrentPages().length - 2]
-          if (lastPage) {
-            lastPage.onLoad({ ...this.options })
-          }
-        } else {
-          uni.showToast({
-            title: res.message,
-            icon: 'none'
+      uni.showModal({
+        title: '',
+        content: '请尽量保持与微信昵称一致，确认是否使用微信昵称',
+        cancelText: '取消',
+        confirmText: '确认',
+        cancelColor: '#999DA3',
+        confirmColor: '#006AFF',
+        success: res => {
+          uni.showLoading()
+          updateWxRoomUserNickNameApi({
+            nickName: this.nickName,
+            wxRoomId: this.options.wxRoomId
+          }).then(res => {
+            uni.hideLoading()
+            if (res.status) {
+              uni.navigateBack({
+                delta: 1
+              })
+              const lastPage = getCurrentPages()[getCurrentPages().length - 2]
+              if (lastPage) {
+                lastPage.onLoad({ ...this.options })
+              }
+            } else {
+              uni.showToast({
+                title: res.message,
+                icon: 'none'
+              })
+            }
           })
         }
       })
