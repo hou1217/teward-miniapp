@@ -304,6 +304,7 @@ import {
   getWeChatUserInfo
 } from '@/utils/service'
 import { getActivityBaseApi } from '@/api/sheetRecharge'
+import { getWxRoomBoundUserInfoApi } from '@/api/quickRefund/quickRefund'
 import { BleUtil } from '@/service/blePrinter'
 import { tryGoToNewBill } from '@/utils/newBill'
 
@@ -682,6 +683,10 @@ export default {
       } else if (options.action === 'openKeFu') {
         uni.navigateTo({
           url: '/pages/authorization/authorization?action=openKeFu'
+        })
+      } else if (options.action === 'openAfterSale') {
+        uni.navigateTo({
+          url: `/pages/authorization/authorization?action=openAfterSale&wxRoomId=${options.wxRoomId}`
         })
       } else if (options.shevlesCode) {
         uni.navigateTo({
@@ -1163,7 +1168,28 @@ export default {
         }
       } catch (error) {}
     },
-
+    goAfterSale(options) {
+      getWxRoomBoundUserInfoApi({
+        wxRoomId: options.wxRoomId
+      }).then(res => {
+        if (res.status) {
+          if (res.result && res.result.nickName) {
+            uni.navigateTo({
+              url: `/my/afterSalesList/index?action=${options.action}&wxRoomId=${options.wxRoomId}`
+            })
+          } else {
+            uni.navigateTo({
+              url: `/my/getRoomNickName/getRoomNickName?action=${options.action}&wxRoomId=${options.wxRoomId}`
+            })
+          }
+        } else {
+          uni.showToast({
+            title: res.message,
+            icon: 'none'
+          })
+        }
+      })
+    },
     /**
      * 初始化数据
      */
@@ -1182,6 +1208,8 @@ export default {
       if (options.action === 'openKeFu') {
         this.openKefu()
         this.hasOpenKeFu = true
+      } else if (options.action === 'openAfterSale') {
+        this.goAfterSale(options)
       } else if (options.q || app.globalData.query.q) {
         const url = options.q || app.globalData.query.q
         // 解析普通二维码  const staffCode = getQueryVariable(url, 'staffCode')
