@@ -473,9 +473,7 @@ export default {
      */
     getSendingCodeInfo(sendingCodeId) {
       const self = this
-      getSendingCodeInfo({
-        request: JSON.stringify({ encryptId: `${sendingCodeId}` })
-      })
+      getSendingCodeInfo({ encryptId: sendingCodeId })
         .then(res => {
           console.log('136行', res)
 
