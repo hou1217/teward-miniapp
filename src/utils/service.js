@@ -1717,7 +1717,7 @@ export const getSendingCodeForSet = params => {
  */
 
 export const getSendingCodeInfo = params => {
-  return invokeAuthenticate(`${baseUrl}/getSendingCodeInfo`, { data: params }, '1')
+  return invokeAuthenticate(`${baseUrl}/getSendingCodeInfo`, { data: params }, '2')
 }
 /**
  * 寄件码寄件下单
