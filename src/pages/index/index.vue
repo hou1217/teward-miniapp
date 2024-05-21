@@ -1163,7 +1163,6 @@ export default {
         }
       } catch (error) {}
     },
-
     /**
      * 初始化数据
      */
@@ -1173,7 +1172,7 @@ export default {
       }
 
       // 初始化页面，尝试唤起年度账单
-      console.log('options:', options)
+      console.log('init options:', options)
       tryGoToNewBill()
       this.judgeActivityValidity()
       getApp().globalData.isScan = false
@@ -1185,13 +1184,19 @@ export default {
       } else if (options.q || app.globalData.query.q) {
         const url = options.q || app.globalData.query.q
         // 解析普通二维码  const staffCode = getQueryVariable(url, 'staffCode')
+        console.log('decodeURIComponent(url)', decodeURIComponent(url))
         const queryStr = decodeURIComponent(url).split('?')[1]
+        console.log('queryStr', queryStr)
         if (!queryStr) {
           return
         }
+        const scene = queryStr.split('scene=')[1].split('&')[0]
+        console.log('----扫码scene:', scene)
         const queryObj = querystring.decode(queryStr)
         console.log('----扫码obj:', queryObj)
-        if (queryObj && queryObj.staffCode) {
+        if (scene) {
+          this.handleOptionsScene(scene)
+        } else if (queryObj && queryObj.staffCode) {
           this.jumpByStaffCode(queryObj.staffCode)
         } else if (queryObj && queryObj.serviceWorker) {
           this.jumpServiceWorker(queryObj.channel)
