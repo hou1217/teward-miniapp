@@ -253,9 +253,9 @@ export default {
         this.mescroll && this.mescroll.scrollTo(0)
         this.mescroll && this.mescroll.triggerDownScroll()
       }, 200)
+      this.isFirstLoad = false
     }
     this.loginStauts = loginRes
-    this.isFirstLoad = false
   },
   beforeDestroy() {
     clearTimeout(this.timeId)
