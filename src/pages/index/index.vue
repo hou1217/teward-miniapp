@@ -799,9 +799,9 @@ export default {
             if (res.errMsg != 'scanCode:ok') {
               return
             }
-
-            const url = res.result || res.path
-            const scene = getQueryVariable(url, 'scene')
+            console.log('res: ', res)
+            const url = res.path || res.result
+            const scene = getQueryVariable(decodeURIComponent(url), 'scene')
             if (url.indexOf('staffCode') != -1) {
               getApp().globalData.isScan = true
               this.jumpByStaffCode(getQueryVariable(url, 'staffCode'))
