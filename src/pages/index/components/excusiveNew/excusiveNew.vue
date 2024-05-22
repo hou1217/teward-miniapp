@@ -18,7 +18,7 @@
           :src="item.rightTips"
         ></image>
       </view>
-      <view v-for="(item, index) in excusivesdList" :key="index" class="bottomsd" @click.stop="excusiveJump(item)">
+      <view v-for="(item, index) in excusivesdList" :key="index" class="bottomsd" :class="{'bottomsd-w': item.key === 'changeAddress', 'bottomsd-c': item.key === 'cuijian' }" @click.stop="excusiveJump(item)">
         <image mode="widthFix" class="item-img" :src="item.icon"></image>
         <text class="item-title item-title-sd">{{ item.title }}</text>
       </view>
@@ -137,22 +137,28 @@ export default {
       flex-direction: row;
       align-items: center;
       justify-content: center;
-      width: 150rpx;
+      width: 158rpx;
       height: 36rpx;
-      flex: 1;
+      // flex: 1;
       margin-top: 35rpx;
       .item-img {
-        width: 36rpx;
-        height: 36rpx;
+        width: 40rpx;
+        height: 40rpx;
       }
       .item-title-sd {
         height: 33rpx;
-        font-size: 20rpx !important;
+        font-size: 24rpx !important;
         font-family: PingFangSC-Regular, PingFang SC;
         font-weight: 400;
         color: #999da3;
         line-height: 33rpx;
         margin-left: 4rpx;
+      }
+      &.bottomsd-w {
+        width: 180rpx;
+      }
+      &.bottomsd-c {
+        width: 150rpx;
       }
       margin-left: 0;
     }
