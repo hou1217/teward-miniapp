@@ -221,7 +221,8 @@ export default {
       receive: [],
       isOnSendCode: true,
       explainVisible: false,
-      sendCodeType: ''
+      sendCodeType: '',
+      isOrderFlag: false
     }
   },
   /**
@@ -372,8 +373,14 @@ export default {
      * 寄件码寄件 下单
      */
     async addSendingCodeOrder() {
+      if (this.isOrderFlag) return
+      this.isOrderFlag = true
+      setTimeout(() => {
+        this.isOrderFlag = false
+      }, 1500)
       const loginRes = await this.$handleUserLogin()
       if (!loginRes) return
+
       if (this.wxUser) {
         this.sureOrder()
       } else {
@@ -399,13 +406,19 @@ export default {
           mask: true
         })
       } else {
+        uni.showLoading({
+          title: '下单中',
+          mask: true
+        })
         const { avatarUrl, nickName } = { ...this.wxUser }
         params.headAddress = avatarUrl
         params.nickName = nickName
         addSendingCodeOrder(params)
           .then(res => {
             console.log(res)
-
+            uni.hideLoading({
+              noConflict: true
+            })
             if (res.status) {
               uni.showToast({
                 title: '订单创建成功',
@@ -416,7 +429,7 @@ export default {
                 uni.navigateTo({
                   url: `/pagesPackage/orderToBus/page/submitSuccess/submitSuccess?submitNum=${this.receive.length}`
                 })
-              }, 1500)
+              }, 500)
             } else {
               uni.showToast({
                 title: res.message,
@@ -425,6 +438,9 @@ export default {
             }
           })
           .catch(err => {
+            uni.hideLoading({
+              noConflict: true
+            })
             console.error(err)
           })
       }
