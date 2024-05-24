@@ -1168,6 +1168,28 @@ export default {
         }
       } catch (error) {}
     },
+    goAfterSaleDetail(options) {
+      getWxRoomBoundUserInfoApi({
+        wxRoomId: options.wxRoomId
+      }).then(res => {
+        if (res.status) {
+          if (res.result && res.result.nickName) {
+            uni.navigateTo({
+              url: `/my/afterSalesDetail/index?action=${options.action}&billCode=${options.billCode}&workCode=${options.workCode}`
+            })
+          } else {
+            uni.navigateTo({
+              url: `/my/getRoomNickName/getRoomNickName?action=${options.action}&wxRoomId=${options.wxRoomId}&billCode=${options.billCode}&workCode=${options.workCode}`
+            })
+          }
+        } else {
+          uni.showToast({
+            title: res.message,
+            icon: 'none'
+          })
+        }
+      })
+    },
     goAfterSale(options) {
       getWxRoomBoundUserInfoApi({
         wxRoomId: options.wxRoomId
@@ -1175,7 +1197,7 @@ export default {
         if (res.status) {
           if (res.result && res.result.nickName) {
             uni.navigateTo({
-              url: `/my/afterSalesList/index?action=${options.action}&wxRoomId=${options.wxRoomId}`
+              url: `/my/afterSalesList/index?action=${options.action}&wxRoomId=${options.wxRoomId}&wxRoomName=${res.result.wxRoomName}`
             })
           } else {
             uni.navigateTo({
@@ -1210,6 +1232,8 @@ export default {
         this.hasOpenKeFu = true
       } else if (options.action === 'openAfterSale') {
         this.goAfterSale(options)
+      } else if (options.action === 'openAfterDetail') {
+        this.goAfterSaleDetail(options)
       } else if (options.q || app.globalData.query.q) {
         const url = options.q || app.globalData.query.q
         // 解析普通二维码  const staffCode = getQueryVariable(url, 'staffCode')
