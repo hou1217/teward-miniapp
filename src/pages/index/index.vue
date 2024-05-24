@@ -671,6 +671,8 @@ export default {
       }
       // 如果没有手机号或者用户信息，需要获取用户微信信息以及登录
       const loginRes = await this.$handleUserLogin(false)
+      console.log('loginRes====', loginRes)
+      console.log('options====', options)
       if (loginRes) {
         this.mfaGray =
           app.globalData &&
@@ -687,6 +689,10 @@ export default {
       } else if (options.action === 'openAfterSale') {
         uni.navigateTo({
           url: `/pages/authorization/authorization?action=openAfterSale&wxRoomId=${options.wxRoomId}`
+        })
+      } else if (options.action === 'openAfterDetail') {
+        uni.navigateTo({
+          url: `/pages/authorization/authorization?action=openAfterDetail&wxRoomId=${options.wxRoomId}&billCode=${options.billCode}&workCode=${options.workCode}`
         })
       } else if (options.shevlesCode) {
         uni.navigateTo({
