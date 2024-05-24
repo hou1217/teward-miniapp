@@ -1,7 +1,7 @@
 <template>
   <view class="nick-and-photo">
     <view class="nickInput">
-      <view class="nick-text">昵称</view>
+      <view class="nick-text">设置您的昵称</view>
       <input
         v-model="nickName"
         class="nick"
