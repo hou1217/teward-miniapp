@@ -64,27 +64,29 @@ export default {
         cancelColor: '#999DA3',
         confirmColor: '#006AFF',
         success: res => {
-          uni.showLoading()
-          updateWxRoomUserNickNameApi({
-            nickName: this.nickName,
-            wxRoomId: this.options.wxRoomId
-          }).then(res => {
-            uni.hideLoading()
-            if (res.status) {
-              uni.navigateBack({
-                delta: 1
-              })
-              const lastPage = getCurrentPages()[getCurrentPages().length - 2]
-              if (lastPage) {
-                lastPage.onLoad({ ...this.options })
+          if (res.confirm) {
+            uni.showLoading()
+            updateWxRoomUserNickNameApi({
+              nickName: this.nickName,
+              wxRoomId: this.options.wxRoomId
+            }).then(res => {
+              uni.hideLoading()
+              if (res.status) {
+                uni.navigateBack({
+                  delta: 1
+                })
+                const lastPage = getCurrentPages()[getCurrentPages().length - 2]
+                if (lastPage) {
+                  lastPage.onLoad({ ...this.options })
+                }
+              } else {
+                uni.showToast({
+                  title: res.message,
+                  icon: 'none'
+                })
               }
-            } else {
-              uni.showToast({
-                title: res.message,
-                icon: 'none'
-              })
-            }
-          })
+            })
+          }
         }
       })
     }

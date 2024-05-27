@@ -1175,12 +1175,20 @@ export default {
       } catch (error) {}
     },
     goAfterSaleDetail(options) {
+      app.globalData.zcatTrack('售后-订单详情-卡片跳转订单详情')
+      console.log('goAfterSaleDetail options============', options)
       getWxRoomBoundUserInfoApi({
         wxRoomId: options.wxRoomId
       }).then(res => {
         if (res.status) {
+          console.log('goAfterSaleDetail res============', res)
           if (res.result && res.result.nickName) {
-            uni.navigateTo({
+            console.log('navigateTo afterSalesDetail============', options)
+            console.log(
+              'navigateTo url============',
+              `/my/afterSalesDetail/index?action=${options.action}&billCode=${options.billCode}&workCode=${options.workCode}`
+            )
+            uni.reLaunch({
               url: `/my/afterSalesDetail/index?action=${options.action}&billCode=${options.billCode}&workCode=${options.workCode}`
             })
           } else {
@@ -1221,25 +1229,23 @@ export default {
     /**
      * 初始化数据
      */
-    init(options) {
+    async init(options) {
       if (JSON.stringify(options) === '{}' && this.options) {
         options = this.options
       }
-
-      // 初始化页面，尝试唤起年度账单
-      console.log('init options:', options)
-      tryGoToNewBill()
       this.judgeActivityValidity()
       getApp().globalData.isScan = false
+      // 初始化页面，尝试唤起年度账单
+      console.log('init options:', options)
       // console.log('options.q:', options.q)
       // console.log('app.globalData.query.q:', app.globalData.query.q)
       if (options.action === 'openKeFu') {
         this.openKefu()
         this.hasOpenKeFu = true
       } else if (options.action === 'openAfterSale') {
-        this.goAfterSale(options)
+        await this.goAfterSale(options)
       } else if (options.action === 'openAfterDetail') {
-        this.goAfterSaleDetail(options)
+        await this.goAfterSaleDetail(options)
       } else if (options.q || app.globalData.query.q) {
         const url = options.q || app.globalData.query.q
         // 解析普通二维码  const staffCode = getQueryVariable(url, 'staffCode')
@@ -1290,6 +1296,7 @@ export default {
         // 点击外链接跳智能售后
         this.jumpServiceWorker(channel)
       }
+      tryGoToNewBill()
     },
     // /**
     //  * 判断用户授权
