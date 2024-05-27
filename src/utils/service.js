@@ -7,9 +7,9 @@ const { zcat } = require('./zcat.uni.min.js')
 const CONTENT_TYPE = 'application/x-www-form-urlencoded; charset=UTF-8'
 
 export const ENV = 'pro'
-export const version = 'V3.422.0'
+export const version = 'V3.425.0'
 
-const TAG = uni.getStorageSync('TAGValue') || 'kdgjv34220fat'
+const TAG = uni.getStorageSync('TAGValue') || 'kdgjv34250fat'
 
 export const pageUrl = {
   dev: 'https://base-exsteward-dme.test.ztosys.com',
@@ -1709,7 +1709,7 @@ export const getSendingCodeForSet = params => {
  */
 
 export const getSendingCodeInfo = params => {
-  return invokeAuthenticate(`${baseUrl}/getSendingCodeInfo`, { data: params }, '1')
+  return invokeAuthenticate(`${baseUrl}/getSendingCodeInfo`, { data: params }, '2')
 }
 /**
  * 寄件码寄件下单
