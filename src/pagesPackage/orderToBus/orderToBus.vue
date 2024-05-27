@@ -377,10 +377,10 @@ export default {
       this.isOrderFlag = true
       setTimeout(() => {
         this.isOrderFlag = false
-      }, 1500)
+      }, 2000)
       const loginRes = await this.$handleUserLogin()
       if (!loginRes) return
-
+      console.log('loginRes====', loginRes)
       if (this.wxUser) {
         this.sureOrder()
       } else {
@@ -420,16 +420,9 @@ export default {
               noConflict: true
             })
             if (res.status) {
-              uni.showToast({
-                title: '订单创建成功',
-                icon: 'none',
-                duration: 1500
+              uni.navigateTo({
+                url: `/pagesPackage/orderToBus/page/submitSuccess/submitSuccess?submitNum=${this.receive.length}`
               })
-              setTimeout(() => {
-                uni.navigateTo({
-                  url: `/pagesPackage/orderToBus/page/submitSuccess/submitSuccess?submitNum=${this.receive.length}`
-                })
-              }, 500)
             } else {
               uni.showToast({
                 title: res.message,
