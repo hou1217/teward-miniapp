@@ -167,6 +167,7 @@ import {
   queryEleNoForPrintApi,
   getBillCodeAheadApi,
   queryServiceForPrintApi,
+  queryLatestEleNoForPrintApi,
   bluetoothPrintApi,
   bluetoothRePrintApi,
   cloudPrintApi,
@@ -406,13 +407,19 @@ export default {
         .then(res => {
           if (res.status) {
             if (res.list && res.list.length > 0) {
-              if (res.list[0].habbit === 1) {
-                this.selectSheet = res.list[0]
-              }
-              this.queryServiceForPrint()
-              if (this.isOnline) {
-                this.loadSenders()
-              }
+              queryLatestEleNoForPrintApi({ platformId: 'LocalStore' }).then(lastRes => {
+                if (lastRes.status) {
+                  if (lastRes.result) {
+                    this.selectSheet = lastRes.result
+                  } else {
+                    this.selectSheet = res.list[0]
+                  }
+                  this.queryServiceForPrint()
+                  if (this.isOnline) {
+                    this.loadSenders()
+                  }
+                }
+              })
             } else {
               this.close()
               if (!this.isCourier) {
