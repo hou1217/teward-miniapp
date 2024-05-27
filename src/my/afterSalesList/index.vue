@@ -226,6 +226,19 @@ export default {
     }
   },
   watch: {},
+  onShareAppMessage() {
+    const title = '中通快递售后列表'
+    const path = '/my/afterSalesList/index'
+    const imageUrl = 'https://fscdn.zto.com/fs41/M0B/35/50/CgRReWZUXVqANHLDAA7TK63UKUg875.png'
+    // title = info.title
+    // path = info.path
+    // imageUrl = info.imageUrl
+    return {
+      title,
+      path,
+      imageUrl
+    }
+  },
   onLoad(options) {
     console.log('options', options)
     if (options.search) {
