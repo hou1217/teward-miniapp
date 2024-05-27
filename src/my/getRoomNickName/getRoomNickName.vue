@@ -1,7 +1,7 @@
 <template>
   <view class="nick-and-photo">
     <view class="nickInput">
-      <view class="nick-text">设置您的昵称</view>
+      <view class="nick-text">设置昵称</view>
       <input
         v-model="nickName"
         class="nick"
@@ -11,7 +11,10 @@
         @input="getNick"
       />
     </view>
-
+    <view class="tips">
+      <image class="tips-image" src="https://fscdn.zto.com/fs8/M04/2A/9A/CgRUnWZT6s2AIJhNAAAGgHX5hn4514.png"></image>
+      <view class="tips-text">使用微信昵称，用于跟进微信群的工单</view>
+    </view>
     <view class="save-btn" @tap="save">保存</view>
     <privacy-pop></privacy-pop>
   </view>
@@ -94,6 +97,20 @@ export default {
   width: 100%;
   height: 100vh;
   background-color: #fff;
+  .tips {
+    padding: 32rpx 24rpx;
+    font-size: 28rpx;
+    color: #ff9900;
+    display: flex;
+    align-items: center;
+    .tips-image {
+      width: 28rpx;
+      height: 28rpx;
+    }
+    .tips-text {
+      padding-left: 12rpx;
+    }
+  }
 }
 .photo-info {
   padding-top: 76rpx;
@@ -133,8 +150,8 @@ export default {
   margin: 120rpx auto;
 }
 .nickInput {
-  margin: 0 20rpx;
-  padding: 36rpx 28rpx;
+  margin: 0 24rpx;
+  padding: 36rpx 0;
   border-bottom: 1rpx solid #e6e6e6;
   display: flex;
   align-items: center;
