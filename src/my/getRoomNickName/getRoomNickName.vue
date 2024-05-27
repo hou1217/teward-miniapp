@@ -1,0 +1,165 @@
+<template>
+  <view class="nick-and-photo">
+    <view class="nickInput">
+      <view class="nick-text">设置昵称</view>
+      <input
+        v-model="nickName"
+        class="nick"
+        placeholder="请输入昵称"
+        type="nickname"
+        @blur="getNick"
+        @input="getNick"
+      />
+    </view>
+    <view class="tips">
+      <image class="tips-image" src="https://fscdn.zto.com/fs8/M04/2A/9A/CgRUnWZT6s2AIJhNAAAGgHX5hn4514.png"></image>
+      <view class="tips-text">使用微信昵称，用于跟进微信群的工单</view>
+    </view>
+    <view class="save-btn" @tap="save">保存</view>
+    <privacy-pop></privacy-pop>
+  </view>
+</template>
+
+<script>
+import PrivacyPop from '@/components/privacyPop/privacyPopup.vue'
+import { updateWxRoomUserNickNameApi } from '@/api/quickRefund/quickRefund'
+
+export default {
+  components: { PrivacyPop },
+  data() {
+    return {
+      nickName: '',
+      options: ''
+    }
+  },
+  /**
+   * 生命周期函数--监听页面加载
+   */
+  onLoad(options) {
+    this.options = options
+  },
+  /**
+   * 生命周期函数--监听页面显示
+   */
+  onShow() {},
+  methods: {
+    getNick(e) {
+      this.nickName = e.detail.value
+      console.log(e)
+    },
+    save() {
+      if (!this.nickName) {
+        uni.showToast({
+          title: '请输入昵称',
+          icon: 'none',
+          mask: true
+        })
+        return
+      }
+      uni.showModal({
+        title: '',
+        content: '请尽量保持与微信昵称一致，确认是否使用微信昵称',
+        cancelText: '取消',
+        confirmText: '确认',
+        cancelColor: '#999DA3',
+        confirmColor: '#006AFF',
+        success: res => {
+          uni.showLoading()
+          updateWxRoomUserNickNameApi({
+            nickName: this.nickName,
+            wxRoomId: this.options.wxRoomId
+          }).then(res => {
+            uni.hideLoading()
+            if (res.status) {
+              uni.navigateBack({
+                delta: 1
+              })
+              const lastPage = getCurrentPages()[getCurrentPages().length - 2]
+              if (lastPage) {
+                lastPage.onLoad({ ...this.options })
+              }
+            } else {
+              uni.showToast({
+                title: res.message,
+                icon: 'none'
+              })
+            }
+          })
+        }
+      })
+    }
+  }
+}
+</script>
+
+<style scoped lang="scss">
+.nick-and-photo {
+  width: 100%;
+  height: 100vh;
+  background-color: #fff;
+  .tips {
+    padding: 32rpx 24rpx;
+    font-size: 28rpx;
+    color: #ff9900;
+    display: flex;
+    align-items: center;
+    .tips-image {
+      width: 28rpx;
+      height: 28rpx;
+    }
+    .tips-text {
+      padding-left: 12rpx;
+    }
+  }
+}
+.photo-info {
+  padding-top: 76rpx;
+  padding-bottom: 44rpx;
+}
+.avatar-btn {
+  width: 100rpx;
+  height: 100rpx;
+  border-radius: 50%;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  .avatar {
+    width: 100rpx;
+    height: 100rpx;
+    border-radius: 50%;
+  }
+  .avatar-none {
+    width: 70rpx;
+    height: 70rpx;
+  }
+  &::after {
+    border: none;
+  }
+}
+.save-btn {
+  width: 630rpx;
+  height: 88rpx;
+  line-height: 88rpx;
+  font-size: 32rpx;
+  font-weight: 500;
+  background: #0659ee;
+  border-radius: 41rpx;
+  color: #fff;
+  text-align: center;
+  margin: 120rpx auto;
+}
+.nickInput {
+  margin: 0 24rpx;
+  padding: 36rpx 0;
+  border-bottom: 1rpx solid #e6e6e6;
+  display: flex;
+  align-items: center;
+  .nick-text {
+    font-size: 28rpx;
+    font-weight: 500;
+    color: #333333;
+    padding-right: 36rpx;
+  }
+}
+</style>
