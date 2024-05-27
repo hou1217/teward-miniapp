@@ -65,6 +65,12 @@ export default {
     iIcon,
     iAddressCard
   },
+  props: {
+    info: {
+      type: String,
+      default: ''
+    }
+  },
   data() {
     return {
       send: {},
