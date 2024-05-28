@@ -41,3 +41,11 @@ export const urgentWorkOrderApi = params => {
 export const siteSiteInfoApi = params => {
   return invokeAuthenticateMore(`${baseUrl}/site/siteInfo`, { data: params }, '1')
 }
+// 根据roomid查询是否绑定昵称接口
+export const getWxRoomBoundUserInfoApi = params => {
+  return invokeAuthenticateMore(`${baseUrl}/getWxRoomBoundUserInfo`, { data: params }, '1')
+}
+// 授权昵称上报接口
+export const updateWxRoomUserNickNameApi = params => {
+  return invokeAuthenticateMore(`${baseUrl}/updateWxRoomUserNickName`, { data: params }, '1')
+}

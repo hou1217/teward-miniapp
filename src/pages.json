@@ -908,6 +908,13 @@
       "root": "my",
       "pages": [
         {
+          "path": "getRoomNickName/getRoomNickName",
+          "style": {
+            "enablePullDownRefresh": false,
+            "navigationBarTitleText": "获取昵称"
+          }
+        },
+        {
           "path": "orderIncrement/orderIncrement",
           "style": {
             "enablePullDownRefresh": false,

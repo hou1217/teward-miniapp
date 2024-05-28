@@ -84,6 +84,8 @@ export default {
               this.options.from === 'scan' ||
               this.options.from === 'ztoopen' ||
               this.options.action === 'openKeFu' ||
+              this.options.action === 'openAfterSale' ||
+              this.options.action === 'openAfterDetail' ||
               this.options.shevlesCode
             ) {
               uni.navigateBack({
@@ -144,6 +146,8 @@ export default {
                   this.options.from === 'scan' ||
                   this.options.from === 'ztoopen' ||
                   this.options.action === 'openKeFu' ||
+                  this.options.action === 'openAfterSale' ||
+                  this.options.action === 'openAfterDetail' ||
                   this.options.shevlesCode
                 ) {
                   uni.navigateBack({
