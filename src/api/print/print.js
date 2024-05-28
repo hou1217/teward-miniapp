@@ -32,3 +32,12 @@ export const cloudPrintApi = params => {
 export const cloudPrintRePrintApi = params => {
   return invokeAuthenticateMore(`${baseUrl}/cloudPrintRePrint`, { data: params }, '1')
 }
+
+// 小程序打印寄件码
+export const sendingCodePrintApi = params => {
+  return invokeAuthenticateMore(`${baseUrl}/sendingCodePrint`, { data: params }, '1')
+}
+// 门店版订单打印-查询最近使用的面单
+export const queryLatestEleNoForPrintApi = params => {
+  return invokeAuthenticateMore(`${baseUrl}/queryLatestEleNoForPrint`, { data: params }, '1')
+}
