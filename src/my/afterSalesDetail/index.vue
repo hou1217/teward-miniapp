@@ -149,16 +149,35 @@ export default {
       taskSteps: TASKSTEPS,
       billCode: '',
       workCode: '',
+      action: '',
       isLogin: false,
       afterSalesDetail: {},
       isLoading: false,
       timeoutId: null
     }
   },
+  onBackPress(options) {
+    if (options.from === 'backbutton') {
+      // 来自导航条返回按钮或者系统返回按钮的事件
+      console.log('返回按钮被点击')
+      if (this.action) {
+        uni.redirectTo({
+          url: `/my/afterSalesList/index`
+        })
+        return true
+      }
+      // 在这里执行你的逻辑，比如提示用户是否真的要返回
+      // 返回 true 表示拦截，不再继续返回操作
+      // 返回 false 或不返回表示不拦截，继续执行返回操作
+    }
+    // 如果不是返回操作，则不拦截
+    return false
+  },
   onLoad(options) {
     console.log('options', options)
     this.billCode = options.billCode || ''
     this.workCode = options.workCode || ''
+    this.action = options.action || ''
   },
   async onShow() {
     // 查询登陆情况
@@ -223,6 +242,24 @@ export default {
               resolve(true)
             } else {
               uni.hideLoading()
+              if (res.statusCode === -1) {
+                uni.showModal({
+                  title: '提示',
+                  content: '您无查看此工单的权限，可跳转到“我的售后”查看其它工单',
+                  cancelText: '取消',
+                  confirmText: '确认',
+                  confirmColor: '#0659EE',
+                  cancelColor: '#999',
+                  success: res => {
+                    if (res.confirm) {
+                      uni.navigateTo({
+                        url: `/my/afterSalesList/index`
+                      })
+                    }
+                  }
+                })
+                return
+              }
               showTip(res.message || '网络异常，请稍后重试', '', 2000)
             }
             resolve(true)
