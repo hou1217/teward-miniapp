@@ -407,7 +407,7 @@ export default {
         .then(res => {
           if (res.status) {
             if (res.list && res.list.length > 0) {
-              queryLatestEleNoForPrintApi({ platformId: 'LocalStore' }).then(lastRes => {
+              queryLatestEleNoForPrintApi({ platformId: 'LocalStoreApp' }).then(lastRes => {
                 if (lastRes.status) {
                   if (lastRes.result) {
                     this.selectSheet = lastRes.result
