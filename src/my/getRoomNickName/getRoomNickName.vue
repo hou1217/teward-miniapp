@@ -1,23 +1,21 @@
 <template>
-  <view class="nick-and-photo">
+  <form class="nick-and-photo" @submit="save">
     <view class="nickInput">
       <view class="nick-text">设置昵称</view>
       <input
-        v-model="nickName"
         class="nick"
         placeholder="请输入昵称"
         type="nickname"
-        @blur="getNick"
-        @input="getNick"
+        name="nickName"
       />
     </view>
     <view class="tips">
       <image class="tips-image" src="https://fscdn.zto.com/fs8/M04/2A/9A/CgRUnWZT6s2AIJhNAAAGgHX5hn4514.png"></image>
       <view class="tips-text">使用微信昵称，用于跟进微信群的工单</view>
     </view>
-    <view class="save-btn" @tap="save">保存</view>
+    <button class="save-btn" form-type="submit">保存</button>
     <privacy-pop></privacy-pop>
-  </view>
+  </form>
 </template>
 
 <script>
@@ -45,9 +43,11 @@ export default {
   methods: {
     getNick(e) {
       this.nickName = e.detail.value
-      console.log(e)
     },
-    save() {
+    save(e) {
+      this.nickName = e.detail.value.nickName
+      console.log(e)
+      console.log('this.nickName2',this.nickName)
       if (!this.nickName) {
         uni.showToast({
           title: '请输入昵称',
