@@ -2,12 +2,7 @@
   <form class="nick-and-photo" @submit="save">
     <view class="nickInput">
       <view class="nick-text">设置昵称</view>
-      <input
-        class="nick"
-        placeholder="请输入昵称"
-        type="nickname"
-        name="nickName"
-      />
+      <input class="nick" placeholder="请输入昵称" type="nickname" name="nickName" />
     </view>
     <view class="tips">
       <image class="tips-image" src="https://fscdn.zto.com/fs8/M04/2A/9A/CgRUnWZT6s2AIJhNAAAGgHX5hn4514.png"></image>
@@ -47,7 +42,7 @@ export default {
     save(e) {
       this.nickName = e.detail.value.nickName
       console.log(e)
-      console.log('this.nickName2',this.nickName)
+      console.log('this.nickName2', this.nickName)
       if (!this.nickName) {
         uni.showToast({
           title: '请输入昵称',
