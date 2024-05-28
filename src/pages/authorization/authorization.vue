@@ -296,12 +296,18 @@ export default {
       const from = this.options.from
       const scene = this.options.scene
       const action = this.options.action
+      const wxRoomId = this.options.wxRoomId
+      const billCode = this.options.billCode
+      const workCode = this.options.workCode
       const shevlesCode = this.options.shevlesCode
       const fr = from === 'scan' || from === 'ztoopen' ? `?from=${from}` : ''
       const sc = scene ? (from ? `&scene=${scene}` : `?scene=${scene}`) : ''
       const ac = action ? `?action=${action}` : ''
+      const rmId = wxRoomId ? `&wxRoomId=${wxRoomId}` : ''
+      const wc = workCode ? `&workCode=${workCode}` : ''
+      const bc = billCode ? `&billCode=${billCode}` : ''
       const shc = shevlesCode ? `?shevlesCode=${shevlesCode}` : ''
-      const url = `/my/bindPhone/bindPhone${fr}${sc}${ac}${shc}`
+      const url = `/my/bindPhone/bindPhone${fr}${sc}${ac}${shc}${rmId}${wc}${bc}`
       uni.navigateTo({
         url
       })
