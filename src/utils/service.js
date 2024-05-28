@@ -7,9 +7,9 @@ const { zcat } = require('./zcat.uni.min.js')
 const CONTENT_TYPE = 'application/x-www-form-urlencoded; charset=UTF-8'
 
 export const ENV = 'pro'
-export const version = 'V3.425.1'
+export const version = 'V3.450.0'
 
-const TAG = uni.getStorageSync('TAGValue') || 'kdgjv34251fat'
+const TAG = uni.getStorageSync('TAGValue') || 'kdgjv34500fat'
 
 export const pageUrl = {
   dev: 'https://base-exsteward-dme.test.ztosys.com',
@@ -1085,7 +1085,15 @@ export const wxGetUserInfo = () => {
       success: res => {
         console.log(res, '用户授权列表')
         // 判断是否已经授权获取用户信息
-        if (res.authSetting['scope.userInfo']) {
+        let userInfoAuth = false
+        // #ifdef MP-WEIXIN
+          userInfoAuth = res.authSetting['scope.userInfo']
+        // #endif
+        // #ifdef MP-ALIPAY
+          userInfoAuth = res.authSetting['phoneNumber']
+        // #endif
+        console.log('userInfoAuth',userInfoAuth)
+        if (userInfoAuth) {
           // 获取用户信息
           resolve(true)
         } else {

@@ -105,13 +105,11 @@ export const handleUserLogin = async (showAlert = true, cancelUrl = null) => {
 
     try {
       // 是否授权
-      // #ifdef MP-WEIXIN
       const wxUeserRes = await wxGetUserInfo()
       if (!wxUeserRes) {
         handleFlag = true
         return false
       }
-      // #endif
       // 获取登录凭证
       const wxLoginRes = await wxLogin()
       if (!wxLoginRes) {
