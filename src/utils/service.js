@@ -1087,12 +1087,12 @@ export const wxGetUserInfo = () => {
         // 判断是否已经授权获取用户信息
         let userInfoAuth = false
         // #ifdef MP-WEIXIN
-          userInfoAuth = res.authSetting['scope.userInfo']
+        userInfoAuth = res.authSetting['scope.userInfo']
         // #endif
         // #ifdef MP-ALIPAY
-          userInfoAuth = res.authSetting['phoneNumber']
+        userInfoAuth = res.authSetting['phoneNumber']
         // #endif
-        console.log('userInfoAuth',userInfoAuth)
+        console.log('userInfoAuth', userInfoAuth)
         if (userInfoAuth) {
           // 获取用户信息
           resolve(true)
