@@ -293,15 +293,29 @@ export default {
         setTimeout(() => {
           this.mescroll && this.mescroll.triggerDownScroll()
         }, 200)
+        this.isFirstLoad = false
       } else {
         this.getList()
+      }
+    } else {
+      const loginResTwo = await this.$handleUserLogin()
+      if (loginResTwo) {
+        if (this.isFirstLoad) {
+          uni.showLoading()
+          setTimeout(() => {
+            this.mescroll && this.mescroll.triggerDownScroll()
+          }, 200)
+          this.isFirstLoad = false
+        } else {
+          this.getList()
+        }
       }
     }
 
     if (this.orderNo) {
       this.queryDetail()
     }
-    this.isFirstLoad = false
+    
   },
   onUnload() {
     this.orderNo = undefined
