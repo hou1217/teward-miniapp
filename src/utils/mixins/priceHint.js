@@ -180,8 +180,9 @@ export default {
       uni.showModal({
         title: '合同状态异常',
         content: '当前电子面单账号合同状态异常，无法继续充值，请联系合作的市场部咨询处理',
-        cancelText: '我知道了',
-        cancelColor: '#006aff',
+        confirmText: '我知道了',
+        confirmColor: '#006aff',
+        showCancel: false,
         success(res) {
         }
       })
