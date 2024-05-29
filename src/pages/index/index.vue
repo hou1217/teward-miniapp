@@ -304,6 +304,7 @@ import {
   getWeChatUserInfo
 } from '@/utils/service'
 import { getActivityBaseApi } from '@/api/sheetRecharge'
+import { getWxRoomBoundUserInfoApi } from '@/api/quickRefund/quickRefund'
 import { BleUtil } from '@/service/blePrinter'
 import { tryGoToNewBill } from '@/utils/newBill'
 
@@ -670,6 +671,8 @@ export default {
       }
       // 如果没有手机号或者用户信息，需要获取用户微信信息以及登录
       const loginRes = await this.$handleUserLogin(false)
+      console.log('loginRes====', loginRes)
+      console.log('options====', options)
       if (loginRes) {
         this.mfaGray =
           app.globalData &&
@@ -682,6 +685,14 @@ export default {
       } else if (options.action === 'openKeFu') {
         uni.navigateTo({
           url: '/pages/authorization/authorization?action=openKeFu'
+        })
+      } else if (options.action === 'openAfterSale') {
+        uni.navigateTo({
+          url: `/pages/authorization/authorization?action=openAfterSale&wxRoomId=${options.wxRoomId}`
+        })
+      } else if (options.action === 'openAfterDetail') {
+        uni.navigateTo({
+          url: `/pages/authorization/authorization?action=openAfterDetail&wxRoomId=${options.wxRoomId}&billCode=${options.billCode}&workCode=${options.workCode}`
         })
       } else if (options.shevlesCode) {
         uni.navigateTo({
@@ -1163,24 +1174,78 @@ export default {
         }
       } catch (error) {}
     },
+    goAfterSaleDetail(options) {
+      app.globalData.zcatTrack('售后-订单详情-卡片跳转订单详情')
+      console.log('goAfterSaleDetail options============', options)
+      getWxRoomBoundUserInfoApi({
+        wxRoomId: options.wxRoomId
+      }).then(res => {
+        if (res.status) {
+          console.log('goAfterSaleDetail res============', res)
+          if (res.result && res.result.nickName) {
+            console.log('navigateTo afterSalesDetail============', options)
+            console.log(
+              'navigateTo url============',
+              `/my/afterSalesDetail/index?action=${options.action}&billCode=${options.billCode}&workCode=${options.workCode}`
+            )
+            uni.reLaunch({
+              url: `/my/afterSalesDetail/index?action=${options.action}&billCode=${options.billCode}&workCode=${options.workCode}`
+            })
+          } else {
+            uni.navigateTo({
+              url: `/my/getRoomNickName/getRoomNickName?action=${options.action}&wxRoomId=${options.wxRoomId}&billCode=${options.billCode}&workCode=${options.workCode}`
+            })
+          }
+        } else {
+          uni.showToast({
+            title: res.message,
+            icon: 'none'
+          })
+        }
+      })
+    },
+    goAfterSale(options) {
+      getWxRoomBoundUserInfoApi({
+        wxRoomId: options.wxRoomId
+      }).then(res => {
+        if (res.status) {
+          if (res.result && res.result.nickName) {
+            uni.navigateTo({
+              url: `/my/afterSalesList/index?action=${options.action}&wxRoomId=${options.wxRoomId}&wxRoomName=${res.result.wxRoomName}`
+            })
+          } else {
+            uni.navigateTo({
+              url: `/my/getRoomNickName/getRoomNickName?action=${options.action}&wxRoomId=${options.wxRoomId}`
+            })
+          }
+        } else {
+          uni.showToast({
+            title: res.message,
+            icon: 'none'
+          })
+        }
+      })
+    },
     /**
      * 初始化数据
      */
-    init(options) {
+    async init(options) {
       if (JSON.stringify(options) === '{}' && this.options) {
         options = this.options
       }
-
-      // 初始化页面，尝试唤起年度账单
-      console.log('init options:', options)
-      tryGoToNewBill()
       this.judgeActivityValidity()
       getApp().globalData.isScan = false
+      // 初始化页面，尝试唤起年度账单
+      console.log('init options:', options)
       // console.log('options.q:', options.q)
       // console.log('app.globalData.query.q:', app.globalData.query.q)
       if (options.action === 'openKeFu') {
         this.openKefu()
         this.hasOpenKeFu = true
+      } else if (options.action === 'openAfterSale') {
+        await this.goAfterSale(options)
+      } else if (options.action === 'openAfterDetail') {
+        await this.goAfterSaleDetail(options)
       } else if (options.q || app.globalData.query.q) {
         const url = options.q || app.globalData.query.q
         // 解析普通二维码  const staffCode = getQueryVariable(url, 'staffCode')
@@ -1231,6 +1296,7 @@ export default {
         // 点击外链接跳智能售后
         this.jumpServiceWorker(channel)
       }
+      tryGoToNewBill()
     },
     // /**
     //  * 判断用户授权
