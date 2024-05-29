@@ -1255,7 +1255,8 @@ export default {
         if (!queryStr) {
           return
         }
-        const scene = queryStr.split('scene=')[1].split('&')[0]
+        let scene = ''
+        if (queryStr.split('scene=').length > 1) scene = queryStr.split('scene=')[1].split('&')[0]
         console.log('----扫码scene:', scene)
         const queryObj = querystring.decode(queryStr)
         console.log('----扫码obj:', queryObj)
