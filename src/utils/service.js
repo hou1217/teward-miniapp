@@ -6,10 +6,10 @@ const { zcat } = require('./zcat.uni.min.js')
 
 const CONTENT_TYPE = 'application/x-www-form-urlencoded; charset=UTF-8'
 
-export const ENV = 'pro'
-export const version = 'V3.389.0'
+export const ENV = 'test'
+export const version = 'V3.453.0'
 
-const TAG = uni.getStorageSync('TAGValue') || 'kdgjv33890fat'
+const TAG = uni.getStorageSync('TAGValue') || 'kdgjv34530dev'
 
 export const pageUrl = {
   dev: 'https://base-exsteward-dme.test.ztosys.com',
@@ -73,7 +73,7 @@ export const uploadUrl = {
   pro: 'https://keeper.zto.com',
   // test: 'https://kdgj-fat1.zto.com',
   base: 'https://ksgj.test.ztosys.com',
-  test: 'https://ksgj.test.ztosys.com',
+  test: 'https://ydd-web-new-base-kdgj.test.ztosys.com',
   test2: 'https://kdgj2.test.ztosys.com',
   test3: 'https://kdgj-fat2.zto.com',
   mock: 'http://yapi.dev.ztosys.com/mock/2334',
