@@ -7,9 +7,9 @@ const { zcat } = require('./zcat.uni.min.js')
 const CONTENT_TYPE = 'application/x-www-form-urlencoded; charset=UTF-8'
 
 export const ENV = 'pro'
-export const version = 'V3.389.0'
+export const version = 'V3.435.0'
 
-const TAG = uni.getStorageSync('TAGValue') || 'kdgjv33890fat'
+const TAG = uni.getStorageSync('TAGValue') || 'kdgjv34350fat'
 
 export const pageUrl = {
   dev: 'https://base-exsteward-dme.test.ztosys.com',
