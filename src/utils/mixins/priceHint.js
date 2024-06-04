@@ -95,6 +95,9 @@ export default {
         case 119:
           this.noSheetBindMobile()
           break
+        case 130: // 网点判断是不是市场部客户，如果是且能在经络查询到生效的合同主体，允许用户充值，如果查询不到合同主体，弹窗提示：合同状态异常，请联系市场部处理。
+          this.showPhoneSite(130)
+          break
         case 210: // 业务员未设置报价
           this.showReminderSaleman(210)
           break
@@ -171,6 +174,18 @@ export default {
         this.btnList = this.reminderSiteBtn
         this.$refs.hintDialog.open()
       }
+    },
+    // 合同状态异常，请联系市场部处理
+    showPhoneSite(errorCode) {
+      uni.showModal({
+        title: '合同状态异常',
+        content: '当前电子面单账号合同状态异常，无法继续充值，请联系合作的市场部咨询处理',
+        confirmText: '我知道了',
+        confirmColor: '#006aff',
+        showCancel: false,
+        success(res) {
+        }
+      })
     },
     // 提醒业务员
     async showReminderSaleman(errorCode) {
