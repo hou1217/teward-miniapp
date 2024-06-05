@@ -121,7 +121,9 @@ import footerCountSteps from './components/footerCountSteps'
 import confirmSelectElect from './components/confirmSelectElect'
 import priceHint from '@/utils/mixins/priceHint.js'
 import { filterSpace } from '@/utils/regExps'
-import { getPayPrice } from '@/utils/service'
+import {
+  getPayPrice
+} from '@/api/buySheet/buySheet'
 import { yearActivitySwitch } from '@/utils/mixins/yearActivitySwitch'
 import { queryRechargeElectronicAccountListApi } from '@/api/sheetRecharge/index'
 import { getPlatform } from '@/utils/compatible'

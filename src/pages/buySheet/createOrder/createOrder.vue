@@ -208,18 +208,20 @@ import settlementModeConfirm from '../components/settlementModeConfirm/settlemen
 import { showTip, isMobile, debounce } from '@/utils/util'
 import { yearActivitySwitch } from '@/utils/mixins/yearActivitySwitch'
 import {
-  wxLogin,
+  wxLogin
+} from '@/utils/service'
+import { getPropertiesFromApollo } from '@/api/userInfo'
+import {
+  toAppPay,
   getPayFee,
   phoneAuth,
   querySheetByMobile,
   getAlipayWallet,
   createRechargeAppOrder,
-  toAppPay,
-  getPropertiesFromApollo,
+  electronicRechargeOrderDetailApi,
   getDefaultElectronicAccountRechargeScene,
-  walletRegisterQueryApi,
-  electronicRechargeOrderDetailApi
-} from '@/utils/service'
+  walletRegisterQueryApi
+} from '@/api/buySheet/buySheet'
 // 配置信息
 const app = getApp()
 export default {

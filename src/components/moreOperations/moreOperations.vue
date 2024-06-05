@@ -706,16 +706,20 @@ import iIcon from '@/components/icon/index'
 import vanPopup from '@/components/popup/index'
 import yayunAlert from '@/components/yayunAlert/yayunAlert'
 
+
+import { getCustomerUserInfo } from '@/api/userInfo'
 import {
   zztOrderNumberBat,
-  getUserElectrialInfoMini,
   ZZTOrderNumber,
   getStaffInfoByCode,
   sumbitProxyOrder,
-  cancelProxyOrder,
-  getCustomerUserInfo,
-  checkPrintOrderMini
+  cancelProxyOrder
 } from '@/utils/service'
+import {
+  checkPrintOrderMini,
+  getUserElectrialInfoMini
+} from '@/api/print/print'
+
 import { storeOrderDeleteApi, getBillCodeAheadApi } from '@/api/shortVersion'
 import { getShareElectronicAccountAmountApi } from '@/api/sheetListManage/index'
 import { BleUtil } from '@/service/blePrinter'

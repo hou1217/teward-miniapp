@@ -152,8 +152,6 @@ import iAddress from '../../components/address/address'
 import iIcon from '../../components/icon/index'
 import vanPopup from '@/components/popup/index'
 import {
-  deleteAddressList,
-  pageAddress,
   getReceiverAddess,
   deleteReceiverAddess,
   sendLoginOrRegisterSmsVerifyCode,
@@ -163,6 +161,10 @@ import {
   wxGetUserInfo,
   login
 } from '../../utils/service.js'
+import {
+  pageAddress,
+  deleteAddressList
+} from '@/api/address'
 import { isBlank, isMobile, isMobileOrTelAndVirtualTel, changeTel } from '../../utils/util'
 
 const app = getApp()

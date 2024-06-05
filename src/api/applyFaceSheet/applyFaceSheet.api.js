@@ -3,15 +3,15 @@
  * @Author wangtianyun666
  * Created on 2023/2/20 15: 15
  */
-
-import { baseUrl, invokeAuthenticate } from '@/utils/service'
+import { ENV_CONFIG } from '@/config/system'
+import { invokeAuthenticate } from '@/utils/service'
 
 /**
  * 线下电子面单查询当前用户所有电子面单
  * @returns {Promise<unknown>}
  */
 export const queryApplyFaceList = params => {
-  return invokeAuthenticate(`${baseUrl}/getSheetsByUserId`, { data: params }, '1')
+  return invokeAuthenticate(`${ENV_CONFIG.baseUrl}/getSheetsByUserId`, { data: params }, '1')
 }
 
 /**
@@ -20,7 +20,7 @@ export const queryApplyFaceList = params => {
  * @returns {Promise<unknown>}
  */
 export const queryApplyFaceDetail = params => {
-  return invokeAuthenticate(`${baseUrl}/sheet/getSheetBySheetId`, { data: params }, '1')
+  return invokeAuthenticate(`${ENV_CONFIG.baseUrl}/sheet/getSheetBySheetId`, { data: params }, '1')
 }
 
 /**
@@ -29,7 +29,7 @@ export const queryApplyFaceDetail = params => {
  * @returns {Promise<unknown>}
  */
 export const submitApplyFace = params => {
-  return invokeAuthenticate(`${baseUrl}/addApplySheet`, { data: params }, '1')
+  return invokeAuthenticate(`${ENV_CONFIG.baseUrl}/addApplySheet`, { data: params }, '1')
 }
 
 /**
@@ -41,7 +41,7 @@ export const submitApplyFace = params => {
  * @returns {Promise<unknown>}
  */
 export const querySitesNearby = params => {
-  return invokeAuthenticate(`${baseUrl}/getSitesNearby`, { data: params }, '1')
+  return invokeAuthenticate(`${ENV_CONFIG.baseUrl}/getSitesNearby`, { data: params }, '1')
 }
 
 /**
@@ -50,7 +50,7 @@ export const querySitesNearby = params => {
  * @returns {Promise<unknown>}
  */
 export const querySitesByFullName = params => {
-  return invokeAuthenticate(`${baseUrl}/querySitesByFullName`, { data: params }, '1')
+  return invokeAuthenticate(`${ENV_CONFIG.baseUrl}/querySitesByFullName`, { data: params }, '1')
 }
 
 /**
@@ -59,5 +59,5 @@ export const querySitesByFullName = params => {
  * @returns {Promise<unknown>}
  */
 export const getDefaultAddressForMini = params => {
-  return invokeAuthenticate(`${baseUrl}/getDefaultAddressForMini`, { data: params }, '1')
+  return invokeAuthenticate(`${ENV_CONFIG.baseUrl}/getDefaultAddressForMini`, { data: params }, '1')
 }

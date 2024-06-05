@@ -14,7 +14,10 @@
 </template>
 
 <script>
-import { getElectronicList, applyGroupManual } from '@/utils/service'
+import {
+  getElectronicList,
+  applyGroupManual
+} from '@/utils/afterSaleApi'
 import HasApply from './hasApply'
 import CanAlpply from './canApply'
 

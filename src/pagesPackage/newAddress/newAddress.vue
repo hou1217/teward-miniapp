@@ -151,7 +151,12 @@ import {
   isHasInfo,
   showTip
 } from '@/utils/util'
-import { addOrUpdateAddress, getPropertiesFromApollo } from '@/utils/service'
+import {
+  addOrUpdateAddress
+} from '@/api/address'
+import {
+  getPropertiesFromApollo
+} from '@/api/userInfo'
 import { batchAnalysisAddressEnhancedApi } from '@/api/address'
 import { filterSpace, filterSpaceAll, filterEmoji } from '@/utils/regExps'
 import { isAllFullS } from '@/utils/validateInfo'

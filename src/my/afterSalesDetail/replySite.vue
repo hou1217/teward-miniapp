@@ -122,7 +122,7 @@ import footerSubmit from './components/footerSubmit/index'
 import { showTip, keepTwoDecimalFull } from '@/utils/util'
 import { commonMixin } from '@/utils/mixins/commonMixin'
 import { imageRecognitionMixin } from '@/utils/mixins/imageRecognitionMixin'
-import { createWorkOrderApi, workOrderAddCommentApi, robotRecognizeMessageApi } from '@/utils/service'
+import { createWorkOrderApi, workOrderAddCommentApi, robotRecognizeMessageApi } from '@/utils/afterSaleApi'
 import PrivacyPop from '@/components/privacyPop/privacyPopup.vue'
 
 export default {

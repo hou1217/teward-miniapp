@@ -55,7 +55,10 @@
 <script>
 import vanPopup from '@/components/popup/index'
 import iIcon from '@/components/icon/index'
-import { getAbnormalDeploysMini, addOrUpdateAbnormalDeployMini } from '@/utils/service'
+import {
+  addOrUpdateAbnormalDeployMini,
+  getAbnormalDeploysMini
+} from '@/api/print/print'
 
 export default {
   components: {

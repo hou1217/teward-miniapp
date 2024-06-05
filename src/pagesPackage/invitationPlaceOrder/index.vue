@@ -188,9 +188,11 @@ import {
   generateShevlesNo,
   addShevles,
   base64src,
-  bbkAddOrUpdateProduct,
-  getDefaultShopInfo
+  bbkAddOrUpdateProduct
 } from '../../utils/service'
+import {
+  getDefaultShopInfo
+} from '@/api/userInfo'
 import PrivacyPop from '@/components/privacyPop/privacyPopup.vue'
 
 const app = getApp()

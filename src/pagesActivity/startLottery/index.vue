@@ -58,7 +58,10 @@
 </template>
 
 <script>
-import { startLottery, lotteryUserList } from '@/utils/service.js'
+import { startLottery } from '@/utils/service.js'
+import {
+  lotteryUserList
+} from '@/api/activity'
 import lotteryAlert from './components/lotteryAlert/lotteryAlert'
 import lffBarrage from '../components/lff-barrage/lff-barrage'
 import { commonMixin } from '@/utils/mixins/commonMixin'
