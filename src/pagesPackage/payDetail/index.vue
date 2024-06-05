@@ -29,7 +29,10 @@ import { PAY_TYPE } from '@/constants/constants'
 import orderInfo from './components/orderInfo.vue'
 import headTime from './components/headTime.vue'
 import orderFooterSubmit from './components/orderFooterSubmit.vue'
-import { cancelTradeOrderApi, electronicRechargeOrderDetailApi } from '@/utils/service'
+import {
+  cancelTradeOrderApi,
+  electronicRechargeOrderDetailApi
+} from '@/api/buySheet/buySheet'
 import { listOrderDetailApi } from '@/api/sheetRecharge/index'
 import { showTip } from '@/utils/util'
 import { wxPay } from '@/pagesPackage/mixins/wxPay'

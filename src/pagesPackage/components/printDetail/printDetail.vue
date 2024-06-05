@@ -245,7 +245,6 @@
 
 <script>
 import dayjs from 'dayjs'
-import { pageAddress } from '@/utils/service'
 import printOrder from '@/service/print'
 
 const utils = require('@/utils/util')

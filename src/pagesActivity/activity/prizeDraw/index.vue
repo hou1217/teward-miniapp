@@ -229,13 +229,15 @@ import { debounce } from '@/utils/util'
 import {
   wxGetUserInfo,
   login,
-  activityDetailApi,
-  lotteryHelpApi,
-  judgeActivityValidityApi,
-  recordActivitySourceApi,
+} from '@/utils/service'
+import {
   giftDetailsApi,
+  recordActivitySourceApi,
+  judgeActivityValidityApi,
+  lotteryHelpApi,
+  activityDetailApi,
   querySheetListBySceneApi
-} from '../../../utils/service'
+} from '@/api/activity'
 
 const app = getApp()
 export default {

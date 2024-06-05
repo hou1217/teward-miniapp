@@ -153,13 +153,16 @@ import { mapMutations } from 'vuex'
 import { getPlatform } from '@/utils/compatible'
 import { PAY_TYPE } from '@/constants/constants'
 import {
-  pageRechargeRecordApi,
-  cancelTradeOrderApi,
   wxLogin,
-  alipayLogin,
-  electronicRechargeOrderDetailApi,
-  getPayPrice
+  alipayLogin
 } from '@/utils/service'
+import {
+  cancelTradeOrderApi,
+  electronicRechargeOrderDetailApi,
+  pageRechargeRecordApi,
+  getPayPrice
+} from '@/api/buySheet/buySheet'
+
 import { listOrderDetailApi } from '@/api/sheetRecharge/index'
 import MescrollUni from '@/uni_modules/mescroll-uni/components/mescroll-uni/mescroll-uni.vue'
 import { filterEmoji, filterSpace } from '@/utils/regExps'

@@ -1,10 +1,17 @@
+<!--
+ * @Descripttion: 
+ * @Author: huahongbo
+ * @Date: 2024-06-04 09:56:52
+-->
 <template>
   <view v-if="loadUrl">
     <web-view :src="loadUrl"></web-view>
   </view>
 </template>
 <script>
-import { toAppPay } from '../../utils/service'
+import {
+  toAppPay
+} from '@/api/buySheet/buySheet'
 
 export default {
   name: 'casher',

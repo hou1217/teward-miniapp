@@ -270,6 +270,7 @@
 </template>
 
 <script>
+import { mapState } from 'vuex'
 import vanPopup from '@/components/popup/index'
 import excusive from '../../components/excusive/excusive'
 import excusiveNew from './components/excusiveNew/excusiveNew'
@@ -286,7 +287,6 @@ import { normal, menu, quickList } from './common/common'
 import {
   queryProtocolInfo,
   getStaffInfoByCode,
-  getCustomerUserInfo,
   addShareAccount,
   getSheetShareInfoApi,
   shareElectronicAccountApi,
@@ -295,14 +295,19 @@ import {
   cloudPrintScan,
   queryListAdInfo,
   reportAdEvent,
-  getPropertiesFromApollo,
   getSendingCodeByUser,
-  getWxKfLinkApi,
-  guideListMiniApi,
-  guideSaveMiniApi,
-  queryNoticeUnreadApi,
   getWeChatUserInfo
 } from '@/utils/service'
+import {
+  getPropertiesFromApollo,
+  getCustomerUserInfo
+} from '@/api/userInfo'
+import {
+  queryNoticeUnreadApi,
+  guideSaveMiniApi,
+  guideListMiniApi,
+  getWxKfLinkApi
+} from '@/utils/afterSaleApi'
 import { getActivityBaseApi } from '@/api/sheetRecharge'
 import { getWxRoomBoundUserInfoApi } from '@/api/quickRefund/quickRefund'
 import { BleUtil } from '@/service/blePrinter'
@@ -360,7 +365,7 @@ export default {
         connectedPrinter: false
       },
       wxUser: null,
-      titleBarInfo: {},
+      // titleBarInfo: {},
       homeBgUrl: 'https://fscdn.zto.com/fs21/M01/C3/1F/CgRRhWOH_QiANSEAAALI0d4l_SM092.png',
       titleIcon: 'https://fscdn.zto.com/fs8/M04/BE/85/CgRUnWOICvmAd1RDAAAWbmpArtU349.png',
       isShowAccount: true, // 展示关注公共号
@@ -392,6 +397,9 @@ export default {
     }
   },
   computed: {
+    ...mapState({
+      set_skin_data: state => state.basicInfo.set_skin_data
+    }),
     excusiveList() {
       return [menu.serviceWorker, menu.myAfterSales, menu.mutilAfterSales, menu.wentijian]
     },
@@ -412,6 +420,13 @@ export default {
         return true
       }
       return false
+    },
+    titleBarInfo() {
+      const { set_skin_data } = this
+      if (!set_skin_data) {
+        return {}
+      }
+      return this.set_skin_data.titleBarInfo || {}
     }
   },
   /**
@@ -422,23 +437,11 @@ export default {
     this.wxUser = uni.getStorageSync('shareUserInfo')
     this.onLoadScanLogin(options)
     this.onLoadClone3389(options)
-    const titleBarInfo =
-      app.globalData.store &&
-      app.globalData.store.getters &&
-      app.globalData.store.getters.set_skin_data &&
-      app.globalData.store.getters.set_skin_data.titleBarInfo
-    this.titleBarInfo = titleBarInfo && titleBarInfo.totalBarHeight >= 44 ? titleBarInfo : getClientTitleBarInfo()
   },
   /**
    * 生命周期函数--监听页面显示
    */
   async onShow() {
-    const titleBarInfo =
-      app.globalData.store &&
-      app.globalData.store.getters &&
-      app.globalData.store.getters.set_skin_data &&
-      app.globalData.store.getters.set_skin_data.titleBarInfo
-    this.titleBarInfo = titleBarInfo && titleBarInfo.totalBarHeight >= 44 ? titleBarInfo : getClientTitleBarInfo()
     this.wxUser = uni.getStorageSync('shareUserInfo')
     this.onShowClone3389()
     this.getProperties()

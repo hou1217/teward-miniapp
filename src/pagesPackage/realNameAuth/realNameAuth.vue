@@ -251,7 +251,8 @@ import { dto } from '@/utils/userDto.js'
 import UploadDemo from './upLoadDialog'
 import RealNameDialog from './realNameDialog'
 import { isBlank, isMobile, isIdCard } from '@/utils/util'
-import { uploadUrl, login, wxGetUserInfo, ENV } from '@/utils/service.js'
+import { env } from '@/config/env'
+import { uploadUrl, login, wxGetUserInfo } from '@/utils/service.js'
 import {
   queryCertificationInfo,
   saveCertificationInfo,
@@ -1131,7 +1132,7 @@ export default {
       const header = {
         'X-Token': dto.getUserDto.xToken
       }
-      if (ENV === 'test2') {
+      if (env.env === 'test2') {
         header['x-dubbo-tag'] = 'fat2'
       }
       uni.uploadFile({

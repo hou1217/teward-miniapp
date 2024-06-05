@@ -110,7 +110,7 @@ import DamagedAndLost from './component/damagedAndLost'
 import Reback from './component/reback'
 import Press from './component/press'
 import { yearActivitySwitch } from '@/utils/mixins/yearActivitySwitch'
-import { getPropertiesFromApollo } from '@/utils/service'
+import { getPropertiesFromApollo } from '@/api/userInfo'
 import { showTip, isMobileOrVirtual, isMobile, debounce, copyInfo } from '@/utils/util'
 import {
   getMerchantEnumMapApi,

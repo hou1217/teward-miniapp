@@ -45,7 +45,7 @@
 
 <script>
 import RechargeHeader from './components/header'
-import { getGraphicVerificationCodeCommon, sendSmsByEOrder, checkSmsByEOrder } from '@/utils/service'
+import { sendSmsByEOrder, checkSmsByEOrder, getGraphicVerificationCodeCommon } from '@/api/buySheet/buySheet'
 import { isBlank, makePhoneCall } from '@/utils/util'
 import { qrcodeMixin } from '../mixins/qrcodeMixin'
 

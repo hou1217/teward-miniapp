@@ -22,8 +22,7 @@
 
 <script>
 import {
-  getUserElectrialInfoMini,
-  querySheetListByScene
+  querySheetListBySceneApi
 } from '@/utils/service'
 export default {
   name: 'ztoAdvertising',
@@ -96,7 +95,7 @@ export default {
       //（①含手动添加的线下面单，手动添加的线上面单，协议快递员，店铺授权的线上面单，自动绑定面单、crm绑定面单；
       // ②不含pc共享面单，小程序分享面单，子账号授权面单，只充值的线上面单，非中通面单），没有则弹窗提示：您还没有中通电子面单，请去绑定电子面单获取参与资格。
       try {
-        const res = await querySheetListByScene({ scene: 'OPERATE_THE_ACTIVITY' })
+        const res = await querySheetListBySceneApi({ scene: 'OPERATE_THE_ACTIVITY' })
 
         if (res.status) {
           const efaceList = [{}]
