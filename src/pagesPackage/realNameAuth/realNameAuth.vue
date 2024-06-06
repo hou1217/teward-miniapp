@@ -252,7 +252,8 @@ import UploadDemo from './upLoadDialog'
 import RealNameDialog from './realNameDialog'
 import { isBlank, isMobile, isIdCard } from '@/utils/util'
 import { env } from '@/config/env'
-import { uploadUrl, login, wxGetUserInfo } from '@/utils/service.js'
+import { ENV_CONFIG } from '@/config/system'
+import {  login, wxGetUserInfo } from '@/utils/service.js'
 import {
   queryCertificationInfo,
   saveCertificationInfo,
@@ -1123,11 +1124,11 @@ export default {
         title: '上传中'
       })
       const that = this
-      let url = `${uploadUrl}/certificate/parseBusinessLicense`
+      let url = `${ENV_CONFIG.uploadUrl}/certificate/parseBusinessLicense`
       if (key === 'frontUrl') {
-        url = `${uploadUrl}/certificate/parseFrontIDCard`
+        url = `${ENV_CONFIG.uploadUrl}/certificate/parseFrontIDCard`
       } else if (key === 'reverseUrl') {
-        url = `${uploadUrl}/certificate/parseBackIDCard`
+        url = `${ENV_CONFIG.uploadUrl}/certificate/parseBackIDCard`
       }
       const header = {
         'X-Token': dto.getUserDto.xToken

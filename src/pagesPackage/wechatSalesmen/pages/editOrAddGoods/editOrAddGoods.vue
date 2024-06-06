@@ -50,7 +50,8 @@
 </template>
 
 <script>
-import { bbkAddOrUpdateProduct, uploadUrl } from '@/utils/service.js';
+import { ENV_CONFIG } from '@/config/system'
+import { bbkAddOrUpdateProduct } from '@/utils/service.js';
 import PrivacyPop from '@/components/privacyPop/privacyPopup.vue'
 const utils = require('@/utils/util.js');
 export default {
@@ -233,7 +234,7 @@ export default {
             } // 图片上传
 
             uni.uploadFile({
-                url: `${uploadUrl}/product/newUploadWechatFile`,
+                url: `${ENV_CONFIG.uploadUrl}/product/newUploadWechatFile`,
                 //仅为示例，非真实的接口地址  这里开发的时候 换成测试环境的地址 http://10.9.15.39:8082/product/newUploadWechatFile
                 filePath: tempFilePaths[0],
                 name: 'file',
@@ -242,6 +243,7 @@ export default {
                     time: new Date().getTime()
                 },
                 success: function (res) {
+                  console.log('------uploadFile:',res)
                     //{statusCode: 200, data: "{"statusCode":200,"message":"请求成功","result":"https…KhBFVp7sF6ACGoaAAAth2pm8cY409.png","status":true}", errMsg: "uploadFile:ok"}
                     if (res.data.indexOf('status') < 0) {
                         uni.showModal({

@@ -18,7 +18,7 @@
 </template>
 
 <script>
-	import { uploadUrl } from '../../../../utils/service.js';
+import { ENV_CONFIG } from '@/config/system'
   import PrivacyPop from '@/components/privacyPop/privacyPopup.vue'
 	export default {
     components: { PrivacyPop },
@@ -57,7 +57,7 @@
 				const that = this
 				// that.wxUser.avatarUrl = e.detail.avatarUrl
 				uni.uploadFile({
-				    url: `${uploadUrl}/product/uploadFileNotAuth`,
+				    url: `${ENV_CONFIG.uploadUrl}/product/uploadFileNotAuth`,
 				    //仅为示例，非真实的接口地址  这里开发的时候 换成测试环境的地址 http://10.9.15.39:8082/product/uploadFileNotAuth
 				    filePath: e.detail.avatarUrl,
 				    name: 'file',
