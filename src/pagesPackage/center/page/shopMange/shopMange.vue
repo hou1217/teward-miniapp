@@ -85,7 +85,10 @@
 
 <script>
 import vanPopup from '@/components/popup/index'
-import { profileGetMiniAppShops, wxGetUserInfo, login, getShopsBaseInfoApi } from '@/utils/service'
+import {
+  getShopsBaseInfoApi
+} from '@/api/print/print'
+import { profileGetMiniAppShops, wxGetUserInfo, login } from '@/utils/service'
 import { showToast } from '@/utils/util'
 import PrivacyPop from '@/components/privacyPop/privacyPopup.vue'
 
