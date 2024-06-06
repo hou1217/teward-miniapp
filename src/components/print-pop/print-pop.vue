@@ -167,14 +167,15 @@ import {
   queryEleNoForPrintApi,
   getBillCodeAheadApi,
   queryServiceForPrintApi,
-  queryLatestEleNoForPrintApi,
   bluetoothPrintApi,
   bluetoothRePrintApi,
   cloudPrintApi,
-  cloudPrintRePrintApi
+  cloudPrintRePrintApi,
+  checkPrintOrderMini
 } from '@/api/print/print'
 import { E_ORDER_TYPE, SERVICE_TYPE } from '@/constants/constants'
-import { checkPrintOrderMini, getCustomerUserInfo, getStaffInfoByCode, zztOrderNumberBat } from '@/utils/service'
+import { getStaffInfoByCode, zztOrderNumberBat } from '@/utils/service'
+import { getCustomerUserInfo } from '@/api/userInfo'
 import utils from '@/utils/util'
 import { BleUtil } from '@/service/blePrinter'
 

@@ -46,7 +46,9 @@
 
 <script>
 import dayjs from 'dayjs'
-import { walletDetailQueryApi } from '@/utils/service'
+import {
+  walletDetailQueryApi
+} from '@/api/buySheet/buySheet'
 import MescrollUni from '@/uni_modules/mescroll-uni/components/mescroll-uni/mescroll-uni.vue'
 import { showTip } from '@/utils/util.js'
 

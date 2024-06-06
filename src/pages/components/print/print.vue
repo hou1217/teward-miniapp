@@ -900,20 +900,27 @@ import { safeStateMixin } from '@/utils/mixins/safeStateMixin'
 const utils = require('@/utils/util')
 
 import {
-  selectOrderList,
   zztOrderNumberBat,
-  getUserElectrialInfoMini,
   getMailNo,
-  checkPrintOrderMini,
   wxGetUserInfo,
   login,
   sumbitProxyOrder,
   getStaffInfoByCode,
-  getCustomerUserInfo,
-  wxLogin,
-  pageAddress,
-  getPropertiesFromApollo
+  wxLogin
 } from '@/utils/service'
+import {
+  selectOrderList,
+  checkPrintOrderMini,
+  getUserElectrialInfoMini
+} from '@/api/print/print'
+import {
+  pageAddress
+} from '@/api/address'
+import {
+  getPropertiesFromApollo,
+  getCustomerUserInfo
+} from '@/api/userInfo'
+
 import { queryStoreOrderMiniListApi, storeOrderDeleteApi, getBillCodeAheadApi } from '@/api/shortVersion'
 import { getShareElectronicAccountAmountApi } from '@/api/sheetListManage/index'
 import printOrder from '@/service/print'

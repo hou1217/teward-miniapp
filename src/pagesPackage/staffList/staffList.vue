@@ -69,10 +69,12 @@ import {
   queryProtocolInfoList,
   queryProtocolInfo,
   getStaffInfoByCode,
-  getCustomerUserInfo,
   wxGetUserInfo,
   login
 } from '../../utils/service'
+import {
+  getCustomerUserInfo
+} from '@/api/userInfo'
 import { getQueryVariable } from '../../utils/util.js'
 
 const app = getApp()

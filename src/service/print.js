@@ -2,11 +2,15 @@ import {
   queryDeviceDeploy,
   getStaffInfoByCode,
   printOrders,
-  doPrint,
-  getCustomerUserInfo,
-  rePrintMiniAppOrder,
-  getPropertiesFromApollo
+  doPrint
 } from '../utils/service'
+import {
+  rePrintMiniAppOrder
+} from '@/api/print/print'
+import {
+  getPropertiesFromApollo,
+  getCustomerUserInfo
+} from '@/api/userInfo'
 import { BleUtil } from '@/service/blePrinter.js'
 
 const utils = require('../utils/util')

@@ -3,7 +3,9 @@
  * @Author: huahongbo
  * @Date: 2023-10-24 10:55:25
  */
-import { remindConfigurePrice } from '@/utils/service'
+import {
+  remindConfigurePrice
+} from '@/api/buySheet/buySheet'
 import { getElectronicAccountDetailApi } from '@/api/scanCodeApi/scanCodeApi'
 import { showTip } from '@/utils/util'
 

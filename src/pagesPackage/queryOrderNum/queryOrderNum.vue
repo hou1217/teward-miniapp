@@ -79,7 +79,9 @@
 <script>
 // pages/deployFunctions/queryOrderNum.js
 import { isNumber, isMobile } from '../../utils/util.js';
-import { getTraceInfo } from '../../utils/service.js';
+import {
+  getTraceInfo
+} from '@/api/print/print'
 import vanPopup from '@/components/popup/index';
 export default {
   components: {
