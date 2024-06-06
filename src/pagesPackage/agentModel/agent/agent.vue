@@ -333,7 +333,7 @@ export default {
     console.log(this.wxUser)
     return {
       title: `${this.wxUser.nickName}邀请你加入代理，订单可提交他`,
-      imageUrl: this.QRCode,
+      imageUrl: 'https://fscdn.zto.com/fs41/M0B/35/50/CgRReWZUXVqANHLDAA7TK63UKUg875.png',
       path: `/pages/index/index?scene=code:${this.qrCodeCode};type:2`
     }
   },
