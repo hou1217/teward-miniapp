@@ -1351,7 +1351,7 @@ export const querySupplierInfo = params => {
 } // 终止合作  供货商id不传
 
 export const updateSupplierAgentRelationship = params => {
-  return invokeAuthenticate(`${ENV_CONFIG.baseUrl}/miniUpdateSupplierAgentRelationship`, { data: params }, '1')
+  return invokeAuthenticateMore(`${ENV_CONFIG.baseUrl}/miniUpdateSupplierAgentRelationship`, { data: params }, '1')
 } // 新增代理关系接口
 
 export const addSupplierAgentRelationship = params => {
