@@ -10,7 +10,8 @@
 </template>
 
 <script>
-import { yearShareUrl, getToken } from '@/utils/service'
+import { ENV_CONFIG } from '@/config/system'
+import { getToken } from '@/utils/service'
 import { handleAlertLogin } from '@/utils/userLogin'
 import { h5Count } from '@/utils/util'
 
@@ -20,7 +21,7 @@ export default {
   data() {
     return {
       pageName: 'yearActivity',
-      loadUrl: yearShareUrl,
+      loadUrl: ENV_CONFIG.yearShareUrl,
       isShow: false,
       scene: '',
       shareMessageData: null,
