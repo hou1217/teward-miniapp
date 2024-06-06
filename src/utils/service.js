@@ -1264,7 +1264,7 @@ export const getSendingCodeForSet = params => {
  */
 
 export const getSendingCodeInfo = params => {
-  return invokeAuthenticate(`${ENV_CONFIG.baseUrl}/getSendingCodeInfo`, { data: params }, '1')
+  return invokeAuthenticate(`${ENV_CONFIG.baseUrl}/getSendingCodeInfo`, { data: params }, '2')
 }
 /**
  * 寄件码寄件下单
