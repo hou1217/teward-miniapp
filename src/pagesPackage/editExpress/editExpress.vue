@@ -257,7 +257,9 @@ import iIcon from '@/components/icon/index'
 import iPopup from '@/components/popup/index'
 import region from '@/components/region/region'
 import { isBlank, isMobileOrTelAndVirtualTel, validateAddress, changeTel } from '@/utils/util'
-import { selectOrderInfoV2 } from '@/utils/service'
+import {
+  selectOrderInfoV2
+} from '@/api/print/print'
 import { batchAnalysisAddressEnhancedApi } from '@/api/address'
 import { storeOrderUpdateApi } from '@/api/shortVersion'
 

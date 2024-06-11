@@ -1,5 +1,11 @@
 import CryptoJS from 'crypto-js'
-import { getToken, getUploadTokenApi, ZFSPARAMS, parseQualification, getPrivateFileApi } from '@/utils/service.js'
+import { ENV_CONFIG } from '@/config/system'
+import { getToken } from '@/utils/service.js'
+import {
+  parseQualification,
+  getUploadTokenApi,
+  getPrivateFileApi
+} from '@/utils/afterSaleApi'
 import { showTip, UUID, picRandomName } from '@/utils/util.js'
 
 export const imageRecognitionMixin = {
@@ -8,14 +14,14 @@ export const imageRecognitionMixin = {
   },
   computed: {
     appId() {
-      return ZFSPARAMS.SDAppid
+      return ENV_CONFIG.ZFSPARAMS.SDAppid
     }
   },
   onLoad() {},
   methods: {
     getUploadToken() {
       return new Promise((resolve, reject) => {
-        getUploadTokenApi({ fileAppId: ZFSPARAMS.SDAppid })
+        getUploadTokenApi({ fileAppId: ENV_CONFIG.ZFSPARAMS.SDAppid })
           .then(res => {
             resolve(res)
           })
@@ -34,7 +40,7 @@ export const imageRecognitionMixin = {
         } else if (key === 'certUrl') {
           parseType = 'businessLicense'
         }
-        parseQualification({ parseType, appId: ZFSPARAMS.SDAppid, fileName })
+        parseQualification({ parseType, appId: ENV_CONFIG.ZFSPARAMS.SDAppid, fileName })
           .then(res => {
             const { status, result } = res
             if (status) {
@@ -60,7 +66,7 @@ export const imageRecognitionMixin = {
           title: '上传中'
         })
         let ext = ''
-        const appid = ZFSPARAMS.SDAppid
+        const appid = ENV_CONFIG.ZFSPARAMS.SDAppid
         const idx = imgUrl.lastIndexOf('.')
         if (idx !== -1 && idx < imgUrl.length - 1) {
           ext = imgUrl.substring(idx + 1, imgUrl.length)
@@ -89,7 +95,7 @@ export const imageRecognitionMixin = {
           appid
         }
         // console.log('----uploadFile2:', params)
-        const url = `${ZFSPARAMS.HostName}/UploadFile`
+        const url = `${ENV_CONFIG.ZFSPARAMS.HostName}/UploadFile`
         const xToken = await getToken()
         const header = {
           'X-Token': xToken
@@ -129,7 +135,7 @@ export const imageRecognitionMixin = {
       })
     },
     getPrivateFile(params) {
-      const app_id = ZFSPARAMS.SDAppid
+      const app_id = ENV_CONFIG.ZFSPARAMS.SDAppid
       const param = {
         ...params,
         app_id
@@ -153,7 +159,7 @@ export const imageRecognitionMixin = {
           title: '上传中'
         })
         let ext = ''
-        const appid = ZFSPARAMS.SDAppid
+        const appid = ENV_CONFIG.ZFSPARAMS.SDAppid
         const idx = imgUrl.lastIndexOf('.')
         if (idx !== -1 && idx < imgUrl.length - 1) {
           ext = imgUrl.substring(idx + 1, imgUrl.length)
@@ -182,7 +188,7 @@ export const imageRecognitionMixin = {
           appid
         }
         // console.log('----uploadFile2:', params)
-        const url = `${ZFSPARAMS.HostName}/UploadFile`
+        const url = `${ENV_CONFIG.ZFSPARAMS.HostName}/UploadFile`
         const xToken = await getToken()
         const header = {
           'X-Token': xToken

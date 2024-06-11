@@ -164,10 +164,8 @@ export default {
                 success(res) {
                     if (res.confirm) {
                         updateSupplierAgentRelationship({
-                            supplierAgentRelationDto: JSON.stringify({
-                                id: item.id,
-                                status: 0
-                            })
+                          id: item.id,
+                          status: 0
                         }).then((res) => {
                             if (res.status) {
                                 uni.showToast({
@@ -216,10 +214,8 @@ export default {
                 success(res) {
                     if (res.confirm) {
                         updateSupplierAgentRelationship({
-                            supplierAgentRelationDto: JSON.stringify({
-                                id: item.id,
-                                status: 1
-                            })
+                          id: item.id,
+                          status: 1
                         }).then((res) => {
                             if (res.status) {
                                 uni.showToast({

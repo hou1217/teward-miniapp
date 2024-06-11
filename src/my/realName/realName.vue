@@ -154,7 +154,8 @@
 <script>
 import region from '@/components/region/region'
 import { queryDocumentConfigInfoApi } from '@/api/sheetRecharge'
-import { getCustomerUserInfo, updateCustomerUserInfo, personalRealName } from '@/utils/service'
+import { personalRealName } from '@/utils/service'
+import { updateCustomerUserInfo, getCustomerUserInfo } from '@/api/userInfo'
 import { batchAnalysisAddressEnhancedApi } from '@/api/address'
 import { isBlank, showTip } from '@/utils/util.js'
 import { isEmpty } from '@/utils/lang'

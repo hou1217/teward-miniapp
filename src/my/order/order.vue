@@ -71,7 +71,10 @@ import searchTime from '@/components/searchTime/searchTime'
 import order from '@/components/orderList/orderList'
 import vanPopup from '@/components/popup/index'
 import empty from '@/components/empty/empty'
-import { searchMini, wxGetUserInfo, login } from '@/utils/service'
+import { wxGetUserInfo, login } from '@/utils/service'
+import {
+  searchMini
+} from '@/api/print/print'
 import PrivacyPop from '@/components/privacyPop/privacyPopup.vue'
 
 const app = getApp()

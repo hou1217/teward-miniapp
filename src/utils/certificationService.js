@@ -1,9 +1,10 @@
-import { baseUrl, invokeAuthenticate } from './service'
+import { ENV_CONFIG } from '@/config/system'
+import { invokeAuthenticate } from './service'
 
 // 这个是查询商品类型列表
 export const queryGoodsType = params => {
   return invokeAuthenticate(
-    `${baseUrl}/queryGoodsType`,
+    `${ENV_CONFIG.baseUrl}/queryGoodsType`,
     { data: params },
     '1'
   )
@@ -12,7 +13,7 @@ export const queryGoodsType = params => {
 // 根据shareCode查询资质信息
 export const queryCertificationInfo = params =>{
 	return invokeAuthenticate(
-	  `${baseUrl}/queryCertificationInfo`,
+	  `${ENV_CONFIG.baseUrl}/queryCertificationInfo`,
 	  { data: params },
 	  '1'
 	)
@@ -21,7 +22,7 @@ export const queryCertificationInfo = params =>{
 // 提交信息
 export const saveCertificationInfo = params => {
 	return invokeAuthenticate(
-		`${baseUrl}/saveCertificationInfo`,
+		`${ENV_CONFIG.baseUrl}/saveCertificationInfo`,
 		{ data: params },
 		'1'
 	)
@@ -30,7 +31,7 @@ export const saveCertificationInfo = params => {
 // 根据shareCode查询资质信息
 export const queryInfoByCreditCodeOrCompanyName = params =>{
 	return invokeAuthenticate(
-	  `${baseUrl}/queryInfoByCreditCodeOrCompanyName`,
+	  `${ENV_CONFIG.baseUrl}/queryInfoByCreditCodeOrCompanyName`,
 	  { data: params },
 	  '1'
 	)

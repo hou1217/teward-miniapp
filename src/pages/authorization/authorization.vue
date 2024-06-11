@@ -45,7 +45,10 @@
 </template>
 
 <script>
-import { login, wechatAuthBind, wxGetUserInfo, loginWithAlipay, pcHost } from '../../utils/service'
+import { login, wechatAuthBind, wxGetUserInfo } from '../../utils/service'
+import {
+  loginWithAlipay
+} from '@/api/buySheet/buySheet'
 import { getPlatform } from '@/utils/compatible'
 import { tryGoToNewBill } from '../../utils/newBill'
 import { dto } from '@/utils/userDto.js'

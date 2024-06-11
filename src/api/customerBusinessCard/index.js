@@ -3,7 +3,8 @@
  * @Author dongxu1006
  * Created on 2023/1/30 9:25
  */
-import { baseUrl, invokeAuthenticate } from '@/utils/service'
+import { ENV_CONFIG } from '@/config/system'
+import { invokeAuthenticate } from '@/utils/service'
 
 /**
  * 获取客户名片电子面单信息
@@ -12,7 +13,7 @@ import { baseUrl, invokeAuthenticate } from '@/utils/service'
  * @returns {Promise<unknown>}
  */
 export const queryCrmCustomerCardApi = ({ shortLinkCode = '', pageNo = 1 } = {}) => {
-  return invokeAuthenticate(`${baseUrl}/queryCrmCustomerCard`, { data: { shortLinkCode, pageNo } }, '1')
+  return invokeAuthenticate(`${ENV_CONFIG.baseUrl}/queryCrmCustomerCard`, { data: { shortLinkCode, pageNo } }, '1')
 }
 
 /**
@@ -21,7 +22,7 @@ export const queryCrmCustomerCardApi = ({ shortLinkCode = '', pageNo = 1 } = {})
  * @returns {Promise<unknown>}
  */
 export const queryCrmCustomerSecretApi = (shortLinkCode = '') => {
-  return invokeAuthenticate(`${baseUrl}/queryCrmCustomerSecret`, { data: { shortLinkCode } }, '1')
+  return invokeAuthenticate(`${ENV_CONFIG.baseUrl}/queryCrmCustomerSecret`, { data: { shortLinkCode } }, '1')
 }
 
 /**
@@ -31,7 +32,11 @@ export const queryCrmCustomerSecretApi = (shortLinkCode = '') => {
  * @returns {Promise<unknown>}
  */
 export const queryOfflineSheetSecretApi = ({ shortLinkCode = '', companyId = '' } = {}) => {
-  return invokeAuthenticate(`${baseUrl}/queryOfflineSheetSecret`, { data: { shortLinkCode, companyId } }, '1')
+  return invokeAuthenticate(
+    `${ENV_CONFIG.baseUrl}/queryOfflineSheetSecret`,
+    { data: { shortLinkCode, companyId } },
+    '1'
+  )
 }
 
 /**
@@ -40,7 +45,7 @@ export const queryOfflineSheetSecretApi = ({ shortLinkCode = '', companyId = '' 
  * @returns {Promise<unknown>}
  */
 export const queryLinkStateAndCrmGrantApi = ({ shortLinkCode = '' } = {}) => {
-  return invokeAuthenticate(`${baseUrl}/queryLinkStateAndCrmGrant`, { data: { shortLinkCode } }, '1')
+  return invokeAuthenticate(`${ENV_CONFIG.baseUrl}/queryLinkStateAndCrmGrant`, { data: { shortLinkCode } }, '1')
 }
 
 /**
@@ -52,7 +57,11 @@ export const queryLinkStateAndCrmGrantApi = ({ shortLinkCode = '' } = {}) => {
  * @returns {Promise<unknown>}
  */
 export const sendCrmGrantSmsApi = ({ shortLinkCode = '', code = '', type = 9, picId = '' } = {}) => {
-  return invokeAuthenticate(`${baseUrl}/sendCrmGrantSms`, { data: { shortLinkCode, code, type, picId } }, '1')
+  return invokeAuthenticate(
+    `${ENV_CONFIG.baseUrl}/sendCrmGrantSms`,
+    { data: { shortLinkCode, code, type, picId } },
+    '1'
+  )
 }
 
 /**
@@ -62,7 +71,7 @@ export const sendCrmGrantSmsApi = ({ shortLinkCode = '', code = '', type = 9, pi
  * @returns {Promise<unknown>}
  */
 export const addCrmGrantPhoneApi = ({ shortLinkCode = '', authCode = '' } = {}) => {
-  return invokeAuthenticate(`${baseUrl}/addCrmGrantPhone`, { data: { shortLinkCode, authCode } }, '1')
+  return invokeAuthenticate(`${ENV_CONFIG.baseUrl}/addCrmGrantPhone`, { data: { shortLinkCode, authCode } }, '1')
 }
 
 /**
@@ -71,7 +80,7 @@ export const addCrmGrantPhoneApi = ({ shortLinkCode = '', authCode = '' } = {}) 
  * @returns {Promise<unknown>}
  */
 export const getGraphicCodeApi = ({ type = 9 } = {}) => {
-  return invokeAuthenticate(`${baseUrl}/getGraphicCode`, { data: { type } }, '1')
+  return invokeAuthenticate(`${ENV_CONFIG.baseUrl}/getGraphicCode`, { data: { type } }, '1')
 }
 
 /**
@@ -80,7 +89,7 @@ export const getGraphicCodeApi = ({ type = 9 } = {}) => {
  * @returns {Promise<unknown>}
  */
 export const hasUnboundSheetListApi = ({ keyword = '' } = {}) => {
-  return invokeAuthenticate(`${baseUrl}/hasUnboundSheetList`, { data: { keyword } }, '1')
+  return invokeAuthenticate(`${ENV_CONFIG.baseUrl}/hasUnboundSheetList`, { data: { keyword } }, '1')
 }
 /**
  * 根据客户码绑定所有面单
@@ -89,16 +98,16 @@ export const hasUnboundSheetListApi = ({ keyword = '' } = {}) => {
  */
 export const bindElectronicAccountByCustomerCodeApi = ({ shortLinkCode = '', customerCode = '' } = {}) => {
   return invokeAuthenticate(
-    `${baseUrl}/bindElectronicAccountByCustomerCode`,
+    `${ENV_CONFIG.baseUrl}/bindElectronicAccountByCustomerCode`,
     { data: { shortLinkCode, customerCode } },
     '1'
   )
 }
 // 自动绑定面单
 export const autoBindElectronicAccountByCustomerCodeApi = params => {
-  return invokeAuthenticate(`${baseUrl}/autoBindElectronicAccountByCustomerCode`, { data: params }, '1')
+  return invokeAuthenticate(`${ENV_CONFIG.baseUrl}/autoBindElectronicAccountByCustomerCode`, { data: params }, '1')
 }
 // 查询绑定用户手机号
 export const getCustomerCardMobileApi = params => {
-  return invokeAuthenticate(`${baseUrl}/getCustomerCardMobile`, { data: params }, '1')
+  return invokeAuthenticate(`${ENV_CONFIG.baseUrl}/getCustomerCardMobile`, { data: params }, '1')
 }

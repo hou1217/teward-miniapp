@@ -73,7 +73,10 @@
 <script>
 import yayunAlert from '@/components/yayunAlert/yayunAlert'
 import vanPopup from '@/components/popup/index'
-import { queryMiniTemplatesNew, getCustomerUserInfo, wxGetUserInfo, login } from '../../utils/service'
+import { wxGetUserInfo, login } from '../../utils/service'
+import {
+  queryMiniTemplatesNew
+} from '@/api/print/print'
 import PrivacyPop from '@/components/privacyPop/privacyPopup.vue'
 
 const app = getApp()

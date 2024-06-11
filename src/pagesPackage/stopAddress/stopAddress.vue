@@ -190,7 +190,9 @@
 import vanPopup from '@/components/popup/index'
 import region from '../../components/region/region'
 import { list } from '../../service/data.js'
-import { canArriveMini } from '../../utils/service'
+import {
+  canArriveMini
+} from '@/api/print/print'
 import cusStopAddress from './cusStopAddress'
 import PrivacyPop from '@/components/privacyPop/privacyPopup.vue'
 

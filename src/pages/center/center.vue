@@ -145,7 +145,7 @@
           </view>
         </view>
       </view>
-      <view class="version"> 版本号 : {{ version }} </view>
+      <view class="version"> 版本号 : {{ VERSION }} </view>
     </view>
 
     <!-- 二维码弹窗 -->
@@ -198,16 +198,20 @@ import vanPopup from '@/components/popup/index'
 import PrivacyPop from '@/components/privacyPop/privacyPopup.vue'
 
 import {
-  getCustomerUserInfo,
   wxGetUserInfo,
-  login,
-  wxLogin,
-  cancelUserBind,
-  walletRegisterQueryApi,
-  getPropertiesFromApollo
+  login
 } from '@/utils/service'
+import {
+  getPropertiesFromApollo,
+  getCustomerUserInfo
+} from '@/api/userInfo'
+import {
+  walletRegisterQueryApi
+} from '@/api/buySheet/buySheet'
+
 import { menuList, menu } from './data/data.js'
-import { ENV, version } from '@/utils/service'
+import { env } from '@/config/env'
+import { VERSION } from '@/config/system'
 import { prePayWalletQueryList } from '@/api/prepayment/prepayment'
 import { showTip } from '@/utils/util'
 
@@ -220,7 +224,7 @@ export default {
   },
   data() {
     return {
-      version,
+      VERSION,
       closed: false,
       focusVisiable: true,
       qrcodeVisible: false,
@@ -309,7 +313,7 @@ export default {
       ]
     },
     isTestTag() {
-      const isFlag = !!(ENV !== 'pro' && ENV !== 'pre')
+      const isFlag = !!(env.env !== 'pro' && env.env !== 'pre')
       if (isFlag) {
         this.tagValue = uni.getStorageSync('TAGValue') || ''
       }
