@@ -74,7 +74,15 @@
             maxlength="1"
             @input="e => inputSendCode(e, 'num3')"
           />
-          <input v-model="num4" type="number" class="input" maxlength="1" @input="e => inputSendCode(e, 'num4')" />
+          <input
+            v-model="num4"
+            :disabled="isTaoBao"
+            :focus="focus4"
+            type="number"
+            class="input"
+            maxlength="1"
+            @input="e => inputSendCode(e, 'num4')"
+          />
         </view>
         <view class="err-Info"> <view class="err-Info-text">寄件码有误，请重新输入</view></view>
       </view>
@@ -83,10 +91,13 @@
 </template>
 <script>
 import { confirmSendCodeApi, queryOrderDetailApi } from '@/api/storeShopOrder/index'
+import { storeShopOrderPlatform } from '@/constants/constants'
+
 export default {
   name: 'verificationSendCode',
   data() {
     return {
+      storeShopOrderPlatform,
       num1: '',
       num2: '',
       num3: '',
@@ -94,12 +105,17 @@ export default {
       focus1: true,
       focus2: false,
       focus3: false,
+      focus4: false,
       hasError: true,
       orderCode: '',
       orderDetail: null
     }
   },
-  computed: {},
+  computed: {
+    isTaoBao() {
+      return this.orderDetail.partnerId === storeShopOrderPlatform.TAO_BAO
+    }
+  },
   onLoad(options) {
     this.orderCode = options.orderCode
     this.queryOrderDetail()
@@ -123,12 +139,7 @@ export default {
         uni.hideLoading()
         if (res.status) {
           this.orderDetail = res.result
-          if (res.result.partnerId === 'GPCST2300000133') {
-            this.orderDetail.platformId = 'KuaiShou'
-          } else if (res.result.partnerId === 'GPTST2300000080') {
-            this.orderDetail.platformId = 'TaoBao'
-          } else if (res.result.partnerId === 'GPD1675934518') {
-            this.orderDetail.platformId = 'DouYin'
+          if (this.orderDetail.partnerId === storeShopOrderPlatform.TAO_BAO) {
           }
         } else {
           uni.showToast({
@@ -157,7 +168,41 @@ export default {
         this.num3 = e.detail.value
         if (this.num3.length > 0) {
           this.focus3 = false
+          if (!this.isTaoBao) {
+            this.focus4 = true
+            return
+          }
           if (this.num1 !== '' && this.num2 !== '' && this.num3 !== '') {
+            console.log('submit')
+            confirmSendCodeApi({
+              vericode: `${this.num1}${this.num2}${this.num3}${this.num4}`,
+              orderCode: this.orderCode
+            }).then(res => {
+              if (res.status) {
+                uni.showModal({
+                  title: '核销成功',
+                  content: `请及时录入重量，并提醒客户支付运费`,
+                  cancelText: '我知道了',
+                  confirmText: '录单',
+                  cancelColor: '#333',
+                  confirmColor: '#006aff',
+                  success(res) {
+                    if (res.confirm) {
+                      uni.redirectTo({
+                        url: `/my/recordingOrder/index?orderCode=${this.orderCode}`
+                      })
+                    }
+                  }
+                })
+              }
+            })
+          }
+        }
+      } else if (type === 'num4') {
+        this.num4 = e.detail.value
+        if (this.num4.length > 0) {
+          this.focus4 = false
+          if (this.num1 !== '' && this.num2 !== '' && this.num3 !== '' && this.num4 !== '') {
             console.log('submit')
             confirmSendCodeApi({
               vericode: `${this.num1}${this.num2}${this.num3}${this.num4}`,

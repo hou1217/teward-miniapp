@@ -140,6 +140,7 @@
     </send-popup>
     <select-sheet-pop
       v-if="selectSheetPopVisible"
+      :platform-id="platformId"
       ref="selectSheetPop"
       :print-data="printData"
       :isCourier="isCourier"
@@ -343,7 +344,7 @@ export default {
         expressNo: this.selectSheet.expressNo,
         siteCode: this.selectSheet.siteCode,
         electronicAccount: this.selectSheet.electronicAccount,
-        platformId: 'LocalStoreApp'
+        platformId: this.platformId
       })
         .then(res => {
           if (res.status) {
@@ -408,12 +409,12 @@ export default {
         pageSize: 10,
         platformType: this.isCourier ? 4 : null,
         excludeShare: this.isCourier,
-        platformId: 'LocalStoreApp'
+        platformId: this.platformId
       })
         .then(res => {
           if (res.status) {
             if (res.list && res.list.length > 0) {
-              queryLatestEleNoForPrintApi({ platformId: 'LocalStoreApp' }).then(lastRes => {
+              queryLatestEleNoForPrintApi({ platformId: this.platformId }).then(lastRes => {
                 if (lastRes.status) {
                   if (lastRes.result) {
                     this.selectSheet = lastRes.result
@@ -1537,7 +1538,7 @@ export default {
         senderId: this.selectAddress ? this.selectAddress.id : '',
         expressNo: eface?.expressNo,
         appreciationParamInfos: appreciationList,
-        orderPlatformId: 'LocalStoreApp',
+        orderPlatformId: this.platformId,
         payType
       }
       const res = await getBillCodeAheadApi(param)

@@ -36,10 +36,15 @@
     </view>
 
     <view
-      v-if="item.platformId === 'DouYin' || (item.platformId !== 'DouYin' && item.orderStatus !== 3)"
+      v-if="
+        item.partnerId === storeShopOrderPlatform.DOU_YIN ||
+          (item.partnerId !== storeShopOrderPlatform.DOU_YIN && item.orderStatus !== 3)
+      "
       class="bottomView"
     >
-      <view v-if="item.platformId === 'DouYin'" class="cancel-btn" @tap.stop="cancelOrder">取消订单</view>
+      <view v-if="item.partnerId === storeShopOrderPlatform.DOU_YIN" class="cancel-btn" @tap.stop="cancelOrder"
+        >取消订单</view
+      >
       <view v-if="item.orderStatus === 1 && index === 1" class="action-btn" @tap.stop="goVerificationSendCode"
         >核销寄件码</view
       >
@@ -65,6 +70,7 @@
 </template>
 <script>
 import PrintPop from '@/components/print-pop/print-pop.vue'
+import { storeShopOrderPlatform } from '@/constants/constants'
 
 export default {
   name: 'chargeItem',
@@ -92,6 +98,7 @@ export default {
   },
   data() {
     return {
+      storeShopOrderPlatform,
       printPopVisible: false,
       btnList: [
         {

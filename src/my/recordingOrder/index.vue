@@ -164,13 +164,6 @@ export default {
         uni.hideLoading()
         if (res.status) {
           this.orderDetail = res.result
-          if (res.result.partnerId === 'GPCST2300000133') {
-            this.orderDetail.platformId = 'KuaiShou'
-          } else if (res.result.partnerId === 'GPTST2300000080') {
-            this.orderDetail.platformId = 'TaoBao'
-          } else if (res.result.partnerId === 'GPD1675934518') {
-            this.orderDetail.platformId = 'DouYin'
-          }
         } else {
           uni.showToast({
             title: res.message,

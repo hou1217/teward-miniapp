@@ -65,67 +65,69 @@
     </view>
     <view
       v-if="
-        orderDetail.platformId !== 'TaoBao' && orderDetail.platformId !== 'KuaiShou' && orderDetail.orderStatus !== 3
+        orderDetail.partnerId !== storeShopOrderPlatform.TAO_BAO &&
+          orderDetail.partnerId !== storeShopOrderPlatform.KUAI_SHOU &&
+          orderDetail.orderStatus !== 3
       "
       class="footer"
     >
       <view class="btn-list">
         <view
-          v-if="orderDetail.platformId === 'DouYin' && orderDetail.orderStatus === 3"
+          v-if="orderDetail.partnerId === storeShopOrderPlatform.DOU_YIN && orderDetail.orderStatus === 3"
           class="only-cancel-btn"
           @tap="cancelOrder"
           >取消订单</view
         >
         <view
-          v-if="orderDetail.platformId === 'DouYin' && orderDetail.orderStatus !== 3"
+          v-if="orderDetail.partnerId === storeShopOrderPlatform.DOU_YIN && orderDetail.orderStatus !== 3"
           class="cancel-btn"
           @tap="cancelOrder"
           >取消订单</view
         >
         <view
-          v-if="orderDetail.platformId === 'DouYin' && orderDetail.orderStatus === 1"
+          v-if="orderDetail.partnerId === storeShopOrderPlatform.DOU_YIN && orderDetail.orderStatus === 1"
           class="action-btn"
           @tap="goVerificationSendCode"
           >核销寄件码</view
         >
         <view
-          v-if="orderDetail.platformId === 'DouYin' && orderDetail.orderStatus === 2"
+          v-if="orderDetail.partnerId === storeShopOrderPlatform.DOU_YIN && orderDetail.orderStatus === 2"
           class="action-btn"
           @tap="goRecordingOrder"
           >录入重量</view
         >
         <view
-          v-if="orderDetail.platformId === 'DouYin' && orderDetail.orderStatus === 4"
+          v-if="orderDetail.partnerId === storeShopOrderPlatform.DOU_YIN && orderDetail.orderStatus === 4"
           class="action-btn"
           @tap="printOrder"
           >立即打印</view
         >
         <view
-          v-if="orderDetail.platformId !== 'DouYin' && orderDetail.orderStatus === 1"
+          v-if="orderDetail.partnerId !== storeShopOrderPlatform.DOU_YIN && orderDetail.orderStatus === 1"
           class="only-action-btn"
           @tap="goVerificationSendCode"
           >核销寄件码</view
         >
         <view
-          v-if="orderDetail.platformId !== 'DouYin' && orderDetail.orderStatus === 2"
+          v-if="orderDetail.partnerId !== storeShopOrderPlatform.DOU_YIN && orderDetail.orderStatus === 2"
           class="only-action-btn"
           @tap="goRecordingOrder"
           >录入重量</view
         >
         <view
-          v-if="orderDetail.platformId !== 'DouYin' && orderDetail.orderStatus === 4"
+          v-if="orderDetail.partnerId !== storeShopOrderPlatform.DOU_YIN && orderDetail.orderStatus === 4"
           class="only-action-btn"
           @tap="printOrder"
           >立即打印</view
         >
         <view
-          v-if="orderDetail.platformId !== 'DouYin' && orderDetail.printStatus === 3"
+          v-if="orderDetail.partnerId !== storeShopOrderPlatform.DOU_YIN && orderDetail.printStatus === 3"
           class="only-action-btn"
           @tap="reprintOrder"
           >原单重打</view
         >
         <view
-          v-if="orderDetail.platformId === 'DouYin' && orderDetail.printStatus === 3"
+          v-if="orderDetail.partnerId === storeShopOrderPlatform.DOU_YIN && orderDetail.printStatus === 3"
           class="action-btn"
           @tap="reprintOrder"
           >原单重打</view
@@ -151,12 +153,14 @@
 <script>
 import { queryOrderDetailApi } from '@/api/storeShopOrder'
 import PrintPop from '@/components/print-pop/print-pop.vue'
+import { storeShopOrderPlatform } from '@/constants/constants'
 
 export default {
   name: 'goShopSendDetail',
   components: { PrintPop },
   data() {
     return {
+      storeShopOrderPlatform,
       printPopVisible: false,
       btnList: [
         {
@@ -276,13 +280,6 @@ export default {
         uni.hideLoading()
         if (res.status) {
           this.orderDetail = res.result
-          if (res.result.partnerId === 'GPCST2300000133') {
-            this.orderDetail.platformId = 'KuaiShou'
-          } else if (res.result.partnerId === 'GPTST2300000080') {
-            this.orderDetail.platformId = 'TaoBao'
-          } else if (res.result.partnerId === 'GPD1675934518') {
-            this.orderDetail.platformId = 'DouYin'
-          }
         } else {
           uni.showToast({
             title: res.message,

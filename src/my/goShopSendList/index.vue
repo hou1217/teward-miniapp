@@ -125,7 +125,6 @@
 
 <script>
 import dayjs from 'dayjs'
-import { getPlatform } from '@/utils/compatible'
 import chargeItem from './components/chargeItem/chargeItem'
 import ztoWxAuth from '@/components/zto-wx-auth/zto-wx-auth'
 import { queryListApi } from '@/api/storeShopOrder/index'
