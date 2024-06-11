@@ -96,6 +96,7 @@
               :item="item"
               :itemIndex="index"
               :range="range"
+              @refresh="handleSearch"
             ></charge-item>
           </block>
         </view>

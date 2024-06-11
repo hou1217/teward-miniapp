@@ -7,8 +7,10 @@
             class="sender-info-icon"
             src="https://fscdn.zto.com/fs41/M03/3C/31/CgRReWZdj5mAO7p8AAACjcIuNFI713.png"
           ></image>
-          <view class="sender-info-name">张三 18690490987</view>
-          <view class="sender-info-no-real">
+          <view class="sender-info-name"
+            >{{ orderDetail.sendName }} {{ orderDetail.sendMobile || orderDetail.sendPhone }}</view
+          >
+          <view class="sender-info-no-real" @tap.stop="goRealName">
             <image
               class="no-real-icon"
               src="https://fscdn.zto.com/fs41/M06/3C/31/CgRReWZdj5mAVyQQAAACxtSEFuA574.png"
@@ -16,7 +18,10 @@
             <view class="no-real-text">未实名</view>
           </view>
         </view>
-        <view class="sender-info-address">上海市青浦区华新镇华南路445号中通快递6号楼</view>
+        <view class="sender-info-address"
+          >{{ orderDetail.sendProv }}{{ orderDetail.sendCity }}{{ orderDetail.sendCounty
+          }}{{ orderDetail.sendAddress }}</view
+        >
       </view>
       <view class="receiver-info">
         <view class="receiver-info-header">
@@ -24,16 +29,21 @@
             class="receiver-info-icon"
             src="https://fscdn.zto.com/fs41/M0B/CD/CB/CgRRbWZdj5mAUTFiAAACwdn17xY257.png"
           ></image>
-          <view class="receiver-info-name">张三 18690490987</view>
-          <view class="receiver-info-real">
-            <image
-              class="real-icon"
-              src="https://fscdn.zto.com/fs8/M00/9F/0B/CgRUnWZdj5mAasjbAAACRtOP39w468.png"
-            ></image>
-            <view class="real-text">已实名</view>
-          </view>
+          <view class="receiver-info-name"
+            >{{ orderDetail.receivName }} {{ orderDetail.receivMobile || orderDetail.receivPhone }}</view
+          >
+          <!--          <view class="receiver-info-real">-->
+          <!--            <image-->
+          <!--              class="real-icon"-->
+          <!--              src="https://fscdn.zto.com/fs8/M00/9F/0B/CgRUnWZdj5mAasjbAAACRtOP39w468.png"-->
+          <!--            ></image>-->
+          <!--            <view class="real-text">已实名</view>-->
+          <!--          </view>-->
         </view>
-        <view class="receiver-info-address">上海市青浦区华新镇华南路445号中通快递6号楼</view>
+        <view class="receiver-info-address"
+          >{{ orderDetail.receivProv }}{{ orderDetail.receivCity }}{{ orderDetail.receivCounty
+          }}{{ orderDetail.receivAddress }}</view
+        >
       </view>
     </view>
     <view class="input-area">
@@ -90,7 +100,7 @@
 <script>
 import selectSheetPop from '@/components/print-pop/select-sheet-pop.vue'
 import { queryLatestEleNoForPrintApi } from '@/api/print/print'
-import { weightOrderApi } from '@/api/storeShopOrder'
+import { queryOrderDetailApi, weightOrderApi } from '@/api/storeShopOrder'
 import { kdgjUploadMixin } from '@/utils/mixins/kdgjUploadMixin'
 
 export default {
@@ -103,7 +113,7 @@ export default {
       selectSheet: null,
       currentWeight: 1,
       sendList: [],
-      orderId: '',
+      orderCode: '',
       platformId: 'storeShopOrder',
       imageUrl: ''
     }
@@ -131,7 +141,8 @@ export default {
     }
   },
   onLoad(options) {
-    this.orderId = options.orderId
+    this.orderCode = options.orderCode
+    this.queryOrderDetail()
     this.getDefaultEle()
     // this.$nextTick(() => {
     //   console.log(this.$refs)
@@ -139,6 +150,29 @@ export default {
     // })
   },
   methods: {
+    goRealName() {
+      uni.navigateTo({
+        url: `/my/realName/storeShopOrderRealName`
+      })
+      console.log('goRealName')
+    },
+    queryOrderDetail() {
+      uni.showLoading()
+      queryOrderDetailApi({
+        orderCode: this.orderCode
+      }).then(res => {
+        uni.hideLoading()
+        if (res.status) {
+          this.orderDetail = res.result
+        } else {
+          uni.showToast({
+            title: res.message,
+            mask: true,
+            icon: 'none'
+          })
+        }
+      })
+    },
     getDefaultEle() {
       queryLatestEleNoForPrintApi({ platformId: 'LocalStoreApp' }).then(lastRes => {
         if (lastRes.status) {
@@ -163,7 +197,7 @@ export default {
       weightOrderApi({
         weight: this.currentWeight,
         electronicAccount: this.selectSheet,
-        orderCode: this.orderId,
+        orderCode: this.orderCode,
         proof: this.imageUrl
       }).then(res => {
         if (res.status) {

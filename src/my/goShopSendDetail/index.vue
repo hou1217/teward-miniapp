@@ -94,7 +94,10 @@
           @tap="goRecordingOrder"
           >录入重量</view
         >
-        <view v-if="orderDetail.platformId === 'DouYin' && orderDetail.orderStatus === 4" class="action-btn"
+        <view
+          v-if="orderDetail.platformId === 'DouYin' && orderDetail.orderStatus === 4"
+          class="action-btn"
+          @tap="printOrder"
           >立即打印</view
         >
         <view
@@ -109,20 +112,64 @@
           @tap="goRecordingOrder"
           >录入重量</view
         >
-        <view v-if="orderDetail.platformId !== 'DouYin' && orderDetail.orderStatus === 4" class="only-action-btn"
+        <view
+          v-if="orderDetail.platformId !== 'DouYin' && orderDetail.orderStatus === 4"
+          class="only-action-btn"
+          @tap="printOrder"
           >立即打印</view
+        >
+        <view
+          v-if="orderDetail.platformId !== 'DouYin' && orderDetail.printStatus === 3"
+          class="only-action-btn"
+          @tap="reprintOrder"
+          >原单重打</view
+        >
+        <view
+          v-if="orderDetail.platformId === 'DouYin' && orderDetail.printStatus === 3"
+          class="action-btn"
+          @tap="reprintOrder"
+          >原单重打</view
         >
       </view>
     </view>
+    <print-pop
+      v-if="printPopVisible"
+      ref="printPop"
+      platform-id="storeShopOrder"
+      :btnList="btnList"
+      :print-data="printData"
+      :selectIncrement="selectIncrement"
+      :isRepeat="isRepeat"
+      :isBatchPrint="isBatchPrint"
+      :isGetMail="isGetMail"
+      :isSafeArea="false"
+      @close="closePrintPop"
+      @refresh="refreshEvent"
+    ></print-pop>
   </view>
 </template>
 <script>
 import { queryOrderDetailApi } from '@/api/storeShopOrder'
+import PrintPop from '@/components/print-pop/print-pop.vue'
 
 export default {
   name: 'goShopSendDetail',
+  components: { PrintPop },
   data() {
     return {
+      printPopVisible: false,
+      btnList: [
+        {
+          name: '立即打印',
+          event: 'print',
+          active: true
+        }
+      ],
+      selectIncrement: null,
+      printData: [],
+      isGetMail: false,
+      isRepeat: false,
+      isBatchPrint: false,
       orderCode: '',
       orderDetail: {},
       channelArr: [
@@ -171,6 +218,27 @@ export default {
     this.queryOrderDetail()
   },
   methods: {
+    reprintOrder() {
+      this.printData = [this.orderDetail]
+      this.isGetMail = false
+      this.isBatchPrint = false
+      this.isRepeat = true
+      this.printPopVisible = true
+    },
+    printOrder() {
+      this.printData = [this.orderDetail]
+      this.isGetMail = false
+      this.isBatchPrint = false
+      this.isRepeat = false
+      this.printPopVisible = true
+    },
+    // 刷新列表
+    refreshEvent() {
+      this.queryOrderDetail()
+    },
+    closePrintPop() {
+      this.printPopVisible = false
+    },
     goRealName() {
       uni.navigateTo({
         url: `/my/realName/storeShopOrderRealName`

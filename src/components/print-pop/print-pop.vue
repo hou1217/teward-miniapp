@@ -958,7 +958,7 @@ export default {
       if (this.isRepeat) {
         param = {
           orderIds,
-          orderPlatformId: 'LocalStoreApp',
+          orderPlatformId: this.platformId,
           sheetMode: app.globalData.store.getters.printTemplate
             ? app.globalData.store.getters.printTemplate.sheetMode
             : 'PRINT_SHEET',
@@ -983,7 +983,7 @@ export default {
       } else if (this.printData.length === 1 && this.printData[0].billInfo) {
         param = {
           orderIds,
-          orderPlatformId: 'LocalStoreApp',
+          orderPlatformId: this.platformId,
           printChannel: app.globalData.store.getters.userLastPrinter.flag === 0 ? 10 : 12,
           sheetMode: app.globalData.store.getters.printTemplate
             ? app.globalData.store.getters.printTemplate.sheetMode
@@ -1108,7 +1108,7 @@ export default {
           orderIds,
           electronicAccount,
           privacyList,
-          orderPlatformId: 'LocalStoreApp',
+          orderPlatformId: this.platformId,
           appreciationParamInfos: appreciationList,
           printer:
             app.globalData.store.getters.userLastPrinter.name ||

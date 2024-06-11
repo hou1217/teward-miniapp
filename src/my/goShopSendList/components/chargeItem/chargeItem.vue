@@ -44,13 +44,31 @@
         >核销寄件码</view
       >
       <view v-if="item.orderStatus === 2 && index === 1" class="action-btn" @tap.stop="goRecordingOrder">录单</view>
-      <view v-if="item.orderStatus === 4 && index === 1" class="action-btn" @tap.stop="goRecordingOrder">立即打印</view>
+      <view v-if="item.orderStatus === 4 && index === 1" class="action-btn" @tap.stop="printOrder">立即打印</view>
+      <view v-if="item.printStatus === 3 && index === 3" class="action-btn" @tap.stop="reprintOrder">原单重打</view>
     </view>
+    <print-pop
+      v-if="printPopVisible"
+      ref="printPop"
+      platform-id="storeShopOrder"
+      :btnList="btnList"
+      :print-data="printData"
+      :selectIncrement="selectIncrement"
+      :isRepeat="isRepeat"
+      :isBatchPrint="isBatchPrint"
+      :isGetMail="isGetMail"
+      :isSafeArea="false"
+      @close="closePrintPop"
+      @refresh="refreshEvent"
+    ></print-pop>
   </view>
 </template>
 <script>
+import PrintPop from '@/components/print-pop/print-pop.vue'
+
 export default {
   name: 'chargeItem',
+  components: { PrintPop },
   props: {
     item: {
       type: Object,
@@ -74,6 +92,19 @@ export default {
   },
   data() {
     return {
+      printPopVisible: false,
+      btnList: [
+        {
+          name: '立即打印',
+          event: 'print',
+          active: true
+        }
+      ],
+      selectIncrement: null,
+      printData: [],
+      isGetMail: false,
+      isRepeat: false,
+      isBatchPrint: false,
       channelArr: [
         {
           name: '字节驿站退货',
@@ -110,6 +141,27 @@ export default {
   },
   computed: {},
   methods: {
+    reprintOrder() {
+      this.printData = [this.item]
+      this.isGetMail = false
+      this.isBatchPrint = false
+      this.isRepeat = true
+      this.printPopVisible = true
+    },
+    printOrder() {
+      this.printData = [this.item]
+      this.isGetMail = false
+      this.isBatchPrint = false
+      this.isRepeat = false
+      this.printPopVisible = true
+    },
+    // 刷新列表
+    refreshEvent() {
+      this.$emit('refresh')
+    },
+    closePrintPop() {
+      this.printPopVisible = false
+    },
     getStatusClass(item) {
       if (item.printStatus === 3) return 'topView-header-status-1'
       if (item.orderStatus === 1 || item.orderStatus === 2) return ''

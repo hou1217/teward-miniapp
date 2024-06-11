@@ -7,8 +7,10 @@
             class="sender-info-icon"
             src="https://fscdn.zto.com/fs41/M03/3C/31/CgRReWZdj5mAO7p8AAACjcIuNFI713.png"
           ></image>
-          <view class="sender-info-name">张三 18690490987</view>
-          <view class="sender-info-no-real">
+          <view class="sender-info-name"
+            >{{ orderDetail.sendName }} {{ orderDetail.sendMobile || orderDetail.sendPhone }}</view
+          >
+          <view class="sender-info-no-real" @tap.stop="goRealName">
             <image
               class="no-real-icon"
               src="https://fscdn.zto.com/fs41/M06/3C/31/CgRReWZdj5mAVyQQAAACxtSEFuA574.png"
@@ -16,7 +18,10 @@
             <view class="no-real-text">未实名</view>
           </view>
         </view>
-        <view class="sender-info-address">上海市青浦区华新镇华南路445号中通快递6号楼</view>
+        <view class="sender-info-address"
+          >{{ orderDetail.sendProv }}{{ orderDetail.sendCity }}{{ orderDetail.sendCounty
+          }}{{ orderDetail.sendAddress }}</view
+        >
       </view>
       <view class="receiver-info">
         <view class="receiver-info-header">
@@ -24,16 +29,21 @@
             class="receiver-info-icon"
             src="https://fscdn.zto.com/fs41/M0B/CD/CB/CgRRbWZdj5mAUTFiAAACwdn17xY257.png"
           ></image>
-          <view class="receiver-info-name">张三 18690490987</view>
-          <view class="receiver-info-real">
-            <image
-              class="real-icon"
-              src="https://fscdn.zto.com/fs8/M00/9F/0B/CgRUnWZdj5mAasjbAAACRtOP39w468.png"
-            ></image>
-            <view class="real-text">已实名</view>
-          </view>
+          <view class="receiver-info-name"
+            >{{ orderDetail.receivName }} {{ orderDetail.receivMobile || orderDetail.receivPhone }}</view
+          >
+          <!--          <view class="receiver-info-real">-->
+          <!--            <image-->
+          <!--              class="real-icon"-->
+          <!--              src="https://fscdn.zto.com/fs8/M00/9F/0B/CgRUnWZdj5mAasjbAAACRtOP39w468.png"-->
+          <!--            ></image>-->
+          <!--            <view class="real-text">已实名</view>-->
+          <!--          </view>-->
         </view>
-        <view class="receiver-info-address">上海市青浦区华新镇华南路445号中通快递6号楼</view>
+        <view class="receiver-info-address"
+          >{{ orderDetail.receivProv }}{{ orderDetail.receivCity }}{{ orderDetail.receivCounty
+          }}{{ orderDetail.receivAddress }}</view
+        >
       </view>
     </view>
     <view class="input-area">
@@ -72,7 +82,7 @@
   </view>
 </template>
 <script>
-import { confirmSendCodeApi } from '@/api/storeShopOrder/index'
+import { confirmSendCodeApi, queryOrderDetailApi } from '@/api/storeShopOrder/index'
 export default {
   name: 'verificationSendCode',
   data() {
@@ -85,18 +95,43 @@ export default {
       focus2: false,
       focus3: false,
       hasError: true,
-      orderId: ''
+      orderCode: '',
+      orderDetail: null
     }
   },
   computed: {},
   onLoad(options) {
-    this.orderId = options.orderId
+    this.orderCode = options.orderCode
+    this.queryOrderDetail()
     // this.$nextTick(() => {
     //   console.log(this.$refs)
     //   this.$refs.num1.focus()
     // })
   },
   methods: {
+    goRealName() {
+      uni.navigateTo({
+        url: `/my/realName/storeShopOrderRealName`
+      })
+      console.log('goRealName')
+    },
+    queryOrderDetail() {
+      uni.showLoading()
+      queryOrderDetailApi({
+        orderCode: this.orderCode
+      }).then(res => {
+        uni.hideLoading()
+        if (res.status) {
+          this.orderDetail = res.result
+        } else {
+          uni.showToast({
+            title: res.message,
+            mask: true,
+            icon: 'none'
+          })
+        }
+      })
+    },
     inputSendCode(e, type) {
       console.log(e, type)
       if (type === 'num1') {
@@ -119,7 +154,7 @@ export default {
             console.log('submit')
             confirmSendCodeApi({
               vericode: `${this.num1}${this.num2}${this.num3}${this.num4}`,
-              orderCode: this.orderId
+              orderCode: this.orderCode
             }).then(res => {
               if (res.status) {
                 uni.showModal({
@@ -132,7 +167,7 @@ export default {
                   success(res) {
                     if (res.confirm) {
                       uni.redirectTo({
-                        url: `/my/recordingOrder/index?orderId=${this.orderId}`
+                        url: `/my/recordingOrder/index?orderCode=${this.orderCode}`
                       })
                     }
                   }
