@@ -189,6 +189,10 @@ export default {
   },
   mixins: [safeStateMixin, printOrder],
   props: {
+    platformId: {
+      type: String,
+      default: 'LocalStoreApp'
+    },
     pro: {
       type: String,
       default: ''

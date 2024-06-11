@@ -124,9 +124,12 @@ export default {
         } else if (val.indexOf('.') >= 0) {
           val = val.replace(/^()*(\d+)\.(\d\d).*$/, '$1$2.$3') // 只能输入两个小数
         }
+        if (val < this.min) {
+          val = this.min
+        }
         if (val > this.max) {
           val = this.max
-          showTip('重量需为大于0小于等于100kg', '', 2000)
+          showTip(`重量需为大于0小于等于${this.max}kg`, '', 2000)
         }
       } else if (this.types === 'order') {
         // 将.和数字以外的文本全部删除

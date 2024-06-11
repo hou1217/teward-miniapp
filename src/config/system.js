@@ -15,6 +15,7 @@ export const ENV_CONFIG = {
     ZFSPARAMS: {
       Appid: 'ztZRRCgPS_XuCOjRFVv5D6zA',
       SDAppid: 'zt5KKDQDIuWUyBDHxk1J2MbQ',
+      kdgjAppid: 'ztSOMbnydtXn-eXtVVpUy_eA',
       HostName: 'https://fs.zto.com',
       printEnv: 'prod',
       isvCode: 'sjfwpt20220117085743742770'
@@ -37,6 +38,7 @@ export const ENV_CONFIG = {
     ZFSPARAMS: {
       Appid: 'DFS1432154593317392385',
       SDAppid: 'DFS1402447223386099713',
+      kdgjAppid: 'DFS1434695468978962433',
       HostName: 'https://fs.test.ztosys.com',
       printEnv: 'test',
       isvCode: 'sjfwpt20220117085817975816'
@@ -60,6 +62,7 @@ export const ENV_CONFIG = {
     ZFSPARAMS: {
       Appid: 'DFS1432154593317392385',
       SDAppid: 'DFS1402447223386099713',
+      kdgjAppid: 'DFS1434695468978962433',
       HostName: 'https://fs.test.ztosys.com',
       printEnv: 'test',
       isvCode: 'sjfwpt20220117085817975816'
@@ -83,6 +86,7 @@ export const ENV_CONFIG = {
     ZFSPARAMS: {
       Appid: 'DFS1432154593317392385',
       SDAppid: 'DFS1402447223386099713',
+      kdgjAppid: 'DFS1434695468978962433',
       HostName: 'https://fs.test.ztosys.com',
       printEnv: 'test',
       isvCode: 'sjfwpt20220117085817975816'
@@ -105,6 +109,7 @@ export const ENV_CONFIG = {
     ZFSPARAMS: {
       Appid: 'DFS1432154593317392385',
       SDAppid: 'DFS1402447223386099713',
+      kdgjAppid: 'DFS1434695468978962433',
       HostName: 'https://fs.test.ztosys.com',
       printEnv: 'test',
       isvCode: 'sjfwpt20220117085817975816'
@@ -127,6 +132,7 @@ export const ENV_CONFIG = {
     ZFSPARAMS: {
       Appid: 'DFS1432154593317392385',
       SDAppid: 'DFS1402447223386099713',
+      kdgjAppid: 'DFS1434695468978962433',
       HostName: 'https://fs.test.ztosys.com',
       printEnv: 'test',
       isvCode: 'sjfwpt20220117085817975816'
@@ -149,6 +155,7 @@ export const ENV_CONFIG = {
     ZFSPARAMS: {
       Appid: 'ztZRRCgPS_XuCOjRFVv5D6zA',
       SDAppid: 'zt5KKDQDIuWUyBDHxk1J2MbQ',
+      kdgjAppid: 'ztSOMbnydtXn-eXtVVpUy_eA',
       HostName: 'https://fs.zto.com',
       printEnv: 'prod',
       isvCode: 'sjfwpt20220117085743742770'
@@ -169,4 +176,4 @@ client = 'alipay'
 export const clientType = client
 export const CONTENT_TYPE = 'application/x-www-form-urlencoded; charset=UTF-8'
 // 小程序版本号
-export const VERSION = 'V3.467.0'
+export const VERSION = 'V3.463.0'
