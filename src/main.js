@@ -1,3 +1,8 @@
+/*
+ * @Descripttion: 
+ * @Author: huahongbo
+ * @Date: 2024-06-04 09:56:52
+ */
 import App from './App';
 import Vue from 'vue';
 import * as urls from '@/config/routerPath'
@@ -8,7 +13,7 @@ import store from './store/store.js';
 // 全局mixins，用于实现setData等功能，请勿删除！';
 import Mixin from './polyfill/mixins';
 import dayjs from 'dayjs'
-import { ENV } from './utils/service'
+import { env } from './config/env'
 import { formatName } from './utils/menu'
 import AES from '@/js_sdk/ar-aes/ar-aes.js'
 import {handleUserLogin} from '@/utils/userLogin'
@@ -23,8 +28,8 @@ const REPORT_TO_TEST = true // 汇报到zcat测试环境, 只有在zcat生产环
 /** 初始化zcat */
 // console.log(ENV,'当前环境')
 Vue.use(ZCatUni, {
-  appKey: REPORT_TO_TEST || ENV === 'pro' ? 'exsteward-uniapp' : 'exsteward-uniapp-test',
-  isProd: !REPORT_TO_TEST || ENV === 'pro' ? true : false,
+  appKey: REPORT_TO_TEST || env.env === 'pro' ? 'exsteward-uniapp' : 'exsteward-uniapp-test',
+  isProd: !REPORT_TO_TEST || env.env === 'pro' ? true : false,
   beforeReport(task, next) {
     const { url, reportType, appKey, api, uid, extra } = task;
     if (reportType === 'pv') {

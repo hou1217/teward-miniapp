@@ -368,19 +368,23 @@ import { PAY_TYPE } from '@/constants/constants'
 import vanPopup from '@/components/popup/index.vue'
 import {
   getElectronicInfo,
-  queryElectronicMiniAndAppApi,
   queryProtocolInfo,
   getStaffInfoByCode,
-  getCustomerUserInfo,
   deleteElectronicInfo,
   unbindElectronicAccount,
   wxGetUserInfo,
   login,
   queryShareAccount,
-  deleteShareAccount,
-  getPayPrice,
-  queryCurrentUserBindedSheet
+  deleteShareAccount
 } from '@/utils/service.js'
+import {
+  getCustomerUserInfo
+} from '@/api/userInfo'
+import {
+  getPayPrice,
+  queryCurrentUserBindedSheet,
+  queryElectronicMiniAndAppApi,
+} from '@/api/buySheet/buySheet'
 import hintDialog from '@/pages/buySheet/components/hintDialog.vue'
 import { showToast, getQueryVariable } from '@/utils/util.js'
 import priceHint from '@/utils/mixins/priceHint.js'

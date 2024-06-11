@@ -38,7 +38,9 @@
 <script>
 import printDetail from '../components/printDetail/printDetail';
 import wxbarcode from '@/components/barcode/index';
-import { selectOrderInfoV2 } from '@/utils/service';
+import {
+  selectOrderInfoV2
+} from '@/api/print/print'
 const utils = require('@/utils/util');
 export default {
     components: {

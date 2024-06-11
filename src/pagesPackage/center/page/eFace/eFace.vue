@@ -450,15 +450,25 @@
 import {
   queryElectronicSiteInfo,
   saveorUpdatelectronicInfoNew,
-  getGraphicCodeApi,
-  getGraphicVerificationCodeCommonApi,
+  wxGetUserInfo,
+  login
+} from '@/utils/service.js'
+import {
+  getGraphicCodeApi
+} from '@/api/shopVersion/index'
+import {
   sendElectronicBindingSmsApi,
   bindEorderAccountApi,
-  getSmsCodeCommonCurrentApi,
-  wxGetUserInfo,
-  login,
+  getSmsCodeCommonCurrentApi
+} from '@/api/buySheet/buySheet'
+
+import {
+  getGraphicVerificationCodeCommonApi
+} from '@/api/prepayment/prepayment'
+import {
   getWxKfLinkApi
-} from '@/utils/service.js'
+} from '@/utils/afterSaleApi'
+
 import {
   estimateBindingElectronicPatternApi,
   queryUnboundEorderAccountApi,

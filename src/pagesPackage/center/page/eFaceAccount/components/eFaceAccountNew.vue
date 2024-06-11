@@ -563,20 +563,22 @@
 import { mapMutations } from 'vuex'
 import { PAY_TYPE } from '@/constants/constants'
 import vanPopup from '@/components/popup/index.vue'
+
 import {
   getElectronicInfo,
   queryProtocolInfo,
   getStaffInfoByCode,
-  getCustomerUserInfo,
-  deleteElectronicInfo,
-  unbindElectronicAccount,
   wxGetUserInfo,
-  login,
-  deleteShareAccount,
-  deleteElectronicInfoNew,
+  login
+} from '@/utils/service.js'
+import {
+  getCustomerUserInfo
+} from '@/api/userInfo'
+import {
   getPayPrice,
   queryCurrentUserBindedSheet
-} from '@/utils/service.js'
+} from '@/api/buySheet/buySheet'
+
 import { getShareElectronicAccountAmountApi, delElectronicApi } from '@/api/sheetListManage/index'
 import hintDialog from '@/pages/buySheet/components/hintDialog.vue'
 import mobileVerification from '@/pages/buySheet/components/mobileVerification.vue'

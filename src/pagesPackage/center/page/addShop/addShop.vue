@@ -27,7 +27,9 @@
 
 <script>
 // pagesPackage/center/page/addShop/addShop.js
-import { getShopsBaseInfoApi } from '../../../../utils/service'
+import {
+  getShopsBaseInfoApi
+} from '@/api/print/print'
 import PrivacyPop from '@/components/privacyPop/privacyPopup.vue'
 
 export default {

@@ -90,13 +90,14 @@ import searchBar from '../components/search/search'
 import iAddress from '../../components/address/address'
 import vanPopup from '@/components/popup/index'
 import {
-  deleteAddressList,
-  pageAddress,
   getSenderAddess,
   addOrUpdateSenderAddess,
   wxGetUserInfo,
   login
 } from '../../utils/service'
+import {
+  deleteAddressList
+} from '@/api/address'
 import { formatName, changeTel } from '../../utils/util'
 
 const app = getApp()

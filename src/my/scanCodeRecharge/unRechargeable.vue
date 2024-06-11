@@ -20,7 +20,7 @@
 
 <script>
 import RechargeHeader from './components/header'
-import { remindConfigurePrice } from '@/utils/service'
+import { remindConfigurePrice } from '@/api/buySheet/buySheet'
 import { makePhoneCall } from '@/utils/util'
 
 const app = getApp()

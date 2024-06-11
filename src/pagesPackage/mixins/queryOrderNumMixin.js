@@ -1,5 +1,7 @@
-import { isNumber, isMobile } from '@/utils/util.js';
-import { getTraceInfo } from '@/utils/service.js';
+import { isNumber, isMobile } from '@/utils/util.js'
+import {
+  getTraceInfo
+} from '@/api/print/print'
 export const queryOrderNumMixin = {
   data() {
     return {

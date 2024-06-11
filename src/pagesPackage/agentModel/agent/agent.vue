@@ -333,7 +333,7 @@ export default {
     console.log(this.wxUser)
     return {
       title: `${this.wxUser.nickName}邀请你加入代理，订单可提交他`,
-      imageUrl: this.QRCode,
+      imageUrl: '',
       path: `/pages/index/index?scene=code:${this.qrCodeCode};type:2`
     }
   },
@@ -352,10 +352,8 @@ export default {
         success(res) {
           if (res.confirm) {
             updateSupplierAgentRelationship({
-              supplierAgentRelationDto: JSON.stringify({
-                id: item.id,
-                status: 0
-              })
+              id: item.id,
+              status: 0
             }).then(res => {
               if (res.status) {
                 uni.showToast({
@@ -405,10 +403,8 @@ export default {
         success(res) {
           if (res.confirm) {
             updateSupplierAgentRelationship({
-              supplierAgentRelationDto: JSON.stringify({
-                id: item.id,
-                status: 1
-              })
+              id: item.id,
+              status: 1
             }).then(res => {
               if (res.status) {
                 uni.showToast({
