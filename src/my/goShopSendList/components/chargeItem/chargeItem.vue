@@ -1,0 +1,153 @@
+<template>
+  <view class="record-item" @tap="goDetail">
+    <view class="topView">
+      <view class="topView-header">
+        <view class="topView-header-info"
+          >{{ getChannelName(item) }} | {{ item.orderCreateDate }} <view class="topView-header-tag">运费险</view></view
+        >
+        <view class="topView-header-status" :class="getStatusClass(item) ? getStatusClass(item) : ''">{{
+          getStatusName(item)
+        }}</view>
+      </view>
+      <view class="sender-info">
+        <view class="sender-info-header">
+          <image
+            class="sender-info-icon"
+            src="https://fscdn.zto.com/fs41/M03/3C/31/CgRReWZdj5mAO7p8AAACjcIuNFI713.png"
+          ></image>
+          <view class="sender-info-name">{{ item.sendName }} {{ item.sendMobile || item.sendPhone }}</view>
+        </view>
+        <view class="sender-info-address"
+          >{{ item.sendProv }}{{ item.sendCity }}{{ item.sendCounty }}{{ item.sendAddress }}</view
+        >
+      </view>
+      <view class="receiver-info">
+        <view class="receiver-info-header">
+          <image
+            class="receiver-info-icon"
+            src="https://fscdn.zto.com/fs41/M0B/CD/CB/CgRRbWZdj5mAUTFiAAACwdn17xY257.png"
+          ></image>
+          <view class="receiver-info-name">{{ item.receivName }} {{ item.receivMobile || item.receivPhone }}</view>
+        </view>
+        <view class="receiver-info-address"
+          >{{ item.receivProv }}{{ item.receivCity }}{{ item.receivCounty }}{{ item.receivAddress }}</view
+        >
+      </view>
+    </view>
+
+    <view
+      v-if="item.platformId === 'DouYin' || (item.platformId !== 'DouYin' && item.orderStatus !== 3)"
+      class="bottomView"
+    >
+      <view v-if="item.platformId === 'DouYin'" class="cancel-btn" @tap.stop="cancelOrder">取消订单</view>
+      <view v-if="item.orderStatus === 1 && index === 1" class="action-btn" @tap.stop="goVerificationSendCode"
+        >核销寄件码</view
+      >
+      <view v-if="item.orderStatus === 2 && index === 1" class="action-btn" @tap.stop="goRecordingOrder">录单</view>
+      <view v-if="item.orderStatus === 4 && index === 1" class="action-btn" @tap.stop="goRecordingOrder">立即打印</view>
+    </view>
+  </view>
+</template>
+<script>
+export default {
+  name: 'chargeItem',
+  props: {
+    item: {
+      type: Object,
+      default() {
+        return {}
+      }
+    },
+    // tab切换 1 待处理 3 已处理
+    index: {
+      type: Number,
+      default: 0
+    },
+    itemIndex: {
+      type: Number,
+      default: 0
+    },
+    range: {
+      type: Array,
+      default: () => []
+    }
+  },
+  data() {
+    return {
+      channelArr: [
+        {
+          name: '字节驿站退货',
+          channel: 'GPD1675934518'
+        },
+        {
+          name: '淘天驿站退货',
+          channel: 'GPTST2300000080'
+        },
+        {
+          name: '快手驿站退货',
+          channel: 'GPCST2300000133'
+        }
+      ],
+      statusArr: [
+        {
+          name: '待核销',
+          channel: 1
+        },
+        {
+          name: '待称重',
+          channel: 2
+        },
+        {
+          name: '待支付',
+          channel: 3
+        },
+        {
+          name: '已支付',
+          channel: 4
+        }
+      ]
+    }
+  },
+  computed: {},
+  methods: {
+    getStatusClass(item) {
+      if (item.printStatus === 3) return 'topView-header-status-1'
+      if (item.orderStatus === 1 || item.orderStatus === 2) return ''
+      if (item.orderStatus === 3) return 'topView-header-status-2'
+      if (item.orderStatus === 4) return 'topView-header-status-1'
+    },
+    getChannelName(item) {
+      return this.channelArr.filter(i => i.channel === item.partnerId)[0].name
+    },
+    getStatusName(item) {
+      if (item.printStatus === 3) return '已打印'
+      return this.statusArr.filter(i => i.channel === item.orderStatus)[0].name
+    },
+    cancelOrder() {
+      uni.navigateTo({
+        url: `/my/orderCancelOrder/index?orderId=${this.item.orderId}`
+      })
+      console.log('goDetail')
+    },
+    goDetail() {
+      uni.navigateTo({
+        url: `/my/goShopSendDetail/index`
+      })
+      console.log('goDetail')
+    },
+    goRecordingOrder() {
+      uni.navigateTo({
+        url: `/my/recordingOrder/index`
+      })
+    },
+    goVerificationSendCode() {
+      uni.navigateTo({
+        url: `/my/verificationSendCode/index`
+      })
+    }
+  }
+}
+</script>
+<style lang="scss" scoped>
+@import './chargeItem.scss';
+</style>

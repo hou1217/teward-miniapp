@@ -1,0 +1,179 @@
+.record-item {
+  margin: 0 auto;
+  margin-bottom: 20rpx;
+  width: 710rpx;
+  // height: 277rpx;
+  box-sizing: border-box;
+  background: #FFFFFF;
+  border-radius: 20rpx;
+
+  font-size: 30rpx;
+  // box-shadow: 0 0 14rpx 0 #d4dae5;
+  .topView {
+    width: 100%;
+    border-bottom: 1rpx solid #F5F5F6;
+    box-sizing: border-box;
+    padding: 24rpx;
+    position: relative;
+    .topView-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      .topView-header-info {
+        display: flex;
+        align-items: center;
+        font-size: 24rpx;
+        color: #999DA3;
+        .topView-header-tag {
+          padding: 2rpx 8rpx;
+          margin-left: 8rpx;
+          font-size: 20rpx;
+          color: #FF9900;
+          border: 1px solid #FF9900;
+          border-radius: 4rpx;
+        }
+      }
+      .topView-header-status {
+        font-size: 24rpx;
+        color: #006AFF;
+        &.topView-header-status-1 {
+          color: #999DA3;
+        }
+        &.topView-header-status-2 {
+          color: #FF9900;
+        }
+      }
+    }
+    .sender-info {
+      padding-top: 24rpx;
+      .sender-info-address {
+        font-size: 24rpx;
+        padding-left: 32rpx;
+        padding-top: 10rpx;
+        color: #999DA3;
+      }
+      .sender-info-header {
+        display: flex;
+        align-items: center;
+        .sender-info-icon {
+          width: 24rpx;
+          height: 24rpx;
+        }
+        .sender-info-name {
+          padding-left: 11rpx;
+          font-size: 28rpx;
+          font-weight: 500;
+          color: #1F2835;
+        }
+        .sender-info-real {
+          margin-left: 8rpx;
+          padding: 4rpx 8rpx;
+          display: flex;
+          align-items: center;
+          background-color: #E6F0FF;
+          border-radius: 4rpx;
+          .real-icon {
+            width: 24rpx;
+            height: 18rpx;
+          }
+          .real-text {
+            padding-left: 8rpx;
+            font-size: 20rpx;
+            color: #006AFF;
+            padding-bottom: 4rpx;
+          }
+        }
+        .sender-info-no-real {
+          margin-left: 8rpx;
+          padding: 4rpx 8rpx;
+          display: flex;
+          align-items: center;
+          background-color: #FDEAEB;
+          border-radius: 4rpx;
+          .no-real-icon {
+            width: 24rpx;
+            height: 18rpx;
+          }
+          .no-real-text {
+            padding-left: 8rpx;
+            font-size: 20rpx;
+            color: #EB2A33;
+            padding-bottom: 4rpx;
+          }
+        }
+      }
+    }
+    .receiver-info {
+      padding-top: 24rpx;
+      .receiver-info-address {
+        font-size: 24rpx;
+        padding-left: 32rpx;
+        padding-top: 10rpx;
+        color: #999DA3;
+      }
+      .receiver-info-header {
+        display: flex;
+        align-items: center;
+        .receiver-info-icon {
+          width: 24rpx;
+          height: 24rpx;
+        }
+        .receiver-info-name {
+          padding-left: 11rpx;
+          font-size: 28rpx;
+          font-weight: 500;
+          color: #1F2835;
+        }
+        .receiver-info-real {
+          margin-left: 8rpx;
+          padding: 4rpx 8rpx;
+          display: flex;
+          align-items: center;
+          background-color: #E6F0FF;
+          border-radius: 4rpx;
+          .real-icon {
+            width: 24rpx;
+            height: 18rpx;
+          }
+          .real-text {
+            padding-left: 8rpx;
+            font-size: 20rpx;
+            color: #006AFF;
+            padding-bottom: 4rpx;
+          }
+        }
+      }
+    }
+  }
+  .bottomView{
+    width: 100%;
+    height: 110rpx;
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    padding: 0 28rpx;
+    .cancel-btn, .action-btn {
+      width: 166rpx;
+      height: 54rpx;
+      box-sizing: border-box;
+      border-radius: 44rpx;
+      border: 2rpx solid #E6E6E6;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 26rpx;
+      font-family: PingFangSC-Regular, PingFang SC;
+      font-weight: 400;
+      color: #333333;
+      margin-left: 30rpx;
+    }
+    .action-btn {
+      border: 2rpx solid #0659EE;
+      background-color: #0659EE;
+      color: #FFFFFF;
+    }
+  }
+}
+
