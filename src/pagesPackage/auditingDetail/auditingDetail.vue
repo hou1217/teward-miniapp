@@ -155,7 +155,11 @@
 </template>
 
 <script>
-import { queryProtocolInfo, getCustomerUserInfo, terminateRelation, approveRemind } from '@/utils/service'
+import { queryProtocolInfo, approveRemind } from '@/utils/service'
+import {
+  terminateRelation,
+  getCustomerUserInfo
+} from '@/api/userInfo'
 import { makePhoneCall } from '@/utils/util.js'
 import vanPopup from '@/components/popup/index'
 

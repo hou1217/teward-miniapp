@@ -112,7 +112,10 @@
 
 <script>
 import vanPopup from '@/components/popup/index'
-import { getTraceInfo, wxGetUserInfo, login } from '../../utils/service'
+import { wxGetUserInfo, login } from '../../utils/service'
+import {
+  getTraceInfo
+} from '@/api/print/print'
 import PrivacyPop from '@/components/privacyPop/privacyPopup.vue'
 
 const utils = require('../../utils/util')

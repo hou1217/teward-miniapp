@@ -1,5 +1,6 @@
 import { SceneWallet } from 'ep-open-tool-mini'
-import { toAppPay, wxLogin, getAlipayWallet } from '@/utils/service'
+import { wxLogin } from '@/utils/service'
+import { getAlipayWallet, toAppPay } from '@/api/buySheet/buySheet'
 
 export const alipayPay = {
   data() {

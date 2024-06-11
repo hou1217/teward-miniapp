@@ -1,4 +1,9 @@
-import { toAppPay } from '@/utils/service'
+/*
+ * @Descripttion: 
+ * @Author: huahongbo
+ * @Date: 2024-06-04 09:56:52
+ */
+import { toAppPay } from '@/api/buySheet/buySheet'
 
 export const wxPay = {
   data() {

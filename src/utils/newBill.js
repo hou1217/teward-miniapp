@@ -1,4 +1,4 @@
-import { newBillOrigin } from './service.js';
+import { ENV_CONFIG } from '@/config/system'
 import dayjs from 'dayjs'
 const app = getApp();
 
@@ -53,7 +53,7 @@ const getFromType = () => {
 };
 
 export const tryGoToNewBill = (absoluteShow) => {
-    const baseUrl = newBillOrigin;
+    const baseUrl = ENV_CONFIG.newBillOrigin;
     const fromType = getFromType(); // 短信:message 公众号：official
 
     console.log('微信启动来源标识', fromType, app.globalData.store.getters);

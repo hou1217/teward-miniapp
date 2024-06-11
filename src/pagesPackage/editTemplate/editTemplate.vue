@@ -62,7 +62,10 @@
 </template>
 
 <script>
-import { getMiniTemplateFields, savaOrUpdateMiniTemplateFields } from '../../utils/service'
+import {
+  getMiniTemplateFields,
+  savaOrUpdateMiniTemplateFields
+} from '@/api/print/print'
 
 export default {
   data() {

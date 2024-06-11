@@ -195,17 +195,19 @@
 <script>
 import { BleUtil } from '@/service/blePrinter'
 import {
-  selectOrderInfoV2,
   printOrders,
   selectExceptionBillInfo,
-  decryptByOldIdMini,
-  selectOrderByMasterIdForMiniApp,
-  getJdSignForMiniApp,
   getJdOrderData,
-  signPddMethodMini,
   pddReceiverAddress,
   pddReceiverName
 } from '@/utils/service'
+import {
+  getJdSignForMiniApp,
+  selectOrderByMasterIdForMiniApp,
+  signPddMethodMini,
+  decryptByOldIdMini,
+  selectOrderInfoV2
+} from '@/api/print/print'
 import wxbarcode from '@/components/barcode/index'
 import PrivacyPop from '@/components/privacyPop/privacyPopup.vue'
 

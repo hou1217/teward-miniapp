@@ -66,7 +66,10 @@
 </template>
 
 <script>
-import { setJuanPiKey, getShopsBaseInfoApi } from '../../../../utils/service'
+import {
+  getShopsBaseInfoApi
+} from '@/api/print/print'
+import { setJuanPiKey } from '../../../../utils/service'
 import PrivacyPop from '@/components/privacyPop/privacyPopup.vue'
 
 const app = getApp()

@@ -57,7 +57,9 @@
 <script>
 import moreOperations from '@/components/moreOperations/moreOperations'
 import printDetail from '../components/printDetail/printDetail'
-import { selectOrderInfoV2 } from '@/utils/service'
+import {
+  selectOrderInfoV2
+} from '@/api/print/print'
 import wxbarcode from '@/components/barcode/index'
 import PrivacyPop from '@/components/privacyPop/privacyPopup.vue'
 import printPop from '@/components/print-pop/print-pop.vue'

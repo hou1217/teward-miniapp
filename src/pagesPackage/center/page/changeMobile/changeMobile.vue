@@ -82,7 +82,12 @@
 </template>
 
 <script>
-import { getGraphicVerificationCodeCommonApi, getSmsCodeCommonApi } from '@/utils/service.js'
+import {
+  getSmsCodeCommonApi
+} from '@/api/buySheet/buySheet'
+import {
+  getGraphicVerificationCodeCommonApi
+} from '@/api/prepayment/prepayment'
 import { changePhoneBindingElectronicApi } from '@/api/sheetListManage/index'
 import { isBlank, isMobile } from '@/utils/util.js'
 

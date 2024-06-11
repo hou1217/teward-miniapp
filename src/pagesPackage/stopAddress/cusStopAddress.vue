@@ -101,13 +101,17 @@ import vanPopup from '@/components/popup/index'
 import regionWithHot from '../../components/region/regionWithHot.vue'
 import empty from '@/components/empty/empty'
 import {
-  cannotArriveListMini,
+  wxGetUserInfo,
+  login
+} from '../../utils/service'
+import {
+  cannotArriveListMini
+} from '@/api/print/print'
+import {
   exportMiniStopArea,
   getMiniFileUrl,
-  wxGetUserInfo,
-  login,
   limitAddressExportMaxCount
-} from '../../utils/service'
+} from '@/api/address'
 import PrivacyPop from '@/components/privacyPop/privacyPopup.vue'
 
 const app = getApp()

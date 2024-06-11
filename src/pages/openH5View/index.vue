@@ -5,7 +5,8 @@
 </template>
 
 <script>
-import { alipaySecretUrl, getToken } from '@/utils/service'
+import { ENV_CONFIG } from '@/config/system'
+import { getToken } from '@/utils/service'
 import { h5Count } from '@/utils/util'
 // import { commonMixin } from '@/utils/mixins/commonMixin'
 // import ztoWxAuth from '../../components/zto-wx-auth/zto-wx-auth'
@@ -27,7 +28,7 @@ export default {
       shareMessageData: null,
       activityVisible: false,
       isFirstLoad: true,
-      alipayUrl: alipaySecretUrl
+      alipayUrl: ENV_CONFIG.alipaySecretUrl
     }
   },
   onShareAppMessage() {

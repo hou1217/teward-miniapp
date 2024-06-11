@@ -6,7 +6,7 @@
 
 <script>
 import { copyValue } from '@/utils/util'
-import { getPropertiesFromApollo } from '@/utils/service'
+import { getPropertiesFromApollo } from '@/api/userInfo'
 
 export default {
   components: {},

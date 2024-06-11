@@ -39,9 +39,9 @@
 <script>
 	import region from '@/components/region/region'
 	import vanPopup from '@/components/popup/index';
-	import {
-		addAddressApi
-	} from '@/utils/service.js'
+  import {
+    addAddressApi
+  } from '@/api/address'
 	const app= getApp()
 	export default {
 		props: {

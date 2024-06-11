@@ -24,12 +24,12 @@
 </template>
 <script>
 import {
-  getGraphicVerificationCodeCommon,
-  getSmsCodeCommon,
   smsCheck,
+  checkSmsByEOrder,
   sendSmsByEOrder,
-  checkSmsByEOrder
-} from '@/utils/service'
+  getSmsCodeCommon,
+  getGraphicVerificationCodeCommon
+} from '@/api/buySheet/buySheet'
 
 export default {
   props: {
