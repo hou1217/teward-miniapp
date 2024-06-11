@@ -1,5 +1,8 @@
 <script>
-import { loadUnicodeChr, loadAnsicodeChr, loadRegionData, loadSystemInfo } from './utils/service'
+import { loadSystemInfo, loadRegionData } from '@/api/address'
+import STORAGE_KEY from '@/constants/storageKey'
+import { defaultSkinData } from '@/config/defaultSkin'
+import { MUTATION_TYPES } from '@/store/basic_modules/basicInfo'
 import store from './store/store.js'
 import { formatName } from './utils/menu'
 
@@ -14,10 +17,6 @@ export default {
     this.globalData.update()
     this.globalData.query = obj.query
     this.globalData.scene = obj.scene // 订单信息转指令所需要code
-    // #ifdef  MP-WEIXIN
-    // loadUnicodeChr(1)
-    // loadAnsicodeChr(1) // 加载省-市-区基础数据
-    // #endif
     loadRegionData() // 判断是否支持蓝牙
     loadSystemInfo(this)
 
@@ -28,9 +27,25 @@ export default {
       this.globalData.zcatTrack('面单充值分享二维码-扫码', '支付宝扫码启动')
     }
     // #endif
+    // #ifdef  MP-WEIXIN
+    this.loadSkinData()
+    // #endif
   },
   onShow() {
+    // #ifdef  MP-WEIXIN
+    this.loadSkinData()
+    // #endif
     this.$zcat.trackEvent('热启动')
+  },
+  methods: {
+    loadSkinData() {
+      const curSkinData = uni.getStorageSync(STORAGE_KEY.SKIN_DATA)
+      const cloneSkinData = JSON.parse(JSON.stringify(defaultSkinData))
+      if (!curSkinData || JSON.stringify(cloneSkinData) !== JSON.stringify(curSkinData)) {
+        store.commit(MUTATION_TYPES.SET_SKIN_DATA, cloneSkinData)
+        uni.setStorageSync(STORAGE_KEY.SKIN_DATA, cloneSkinData)
+      }
+    }
   },
   globalData: {
     /**

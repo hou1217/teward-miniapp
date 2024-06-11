@@ -136,7 +136,8 @@
 import iPopup from '@/components/popup/index'
 import iIcon from '@/components/icon/index'
 import { mapActions, mapMutations } from 'vuex'
-import { getCustomerUserInfoV2, updateCustomerShopInfo, cancelUserBind } from '../../utils/service'
+import { cancelUserBind } from '../../utils/service'
+import { updateCustomerShopInfo, getCustomerUserInfoV2 } from '@/api/userInfo'
 import { isBlank, event } from '@/utils/util'
 const app = getApp()
 export default {

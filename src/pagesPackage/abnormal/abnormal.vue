@@ -70,7 +70,10 @@ import searchTime from '@/components/searchTime/searchTime'
 import order from '@/components/orderList/orderList'
 import empty from '@/components/empty/empty'
 import vanPopup from '@/components/popup/index'
-import { findWithParamsMini, sendOrders, wxGetUserInfo, login } from '@/utils/service'
+import { sendOrders, wxGetUserInfo, login } from '@/utils/service'
+import {
+  findWithParamsMini
+} from '@/api/print/print'
 import utils from '@/utils/util'
 
 const app = getApp()

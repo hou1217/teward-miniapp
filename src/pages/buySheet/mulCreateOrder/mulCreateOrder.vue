@@ -162,7 +162,12 @@ import { PAY_TYPE } from '@/constants/constants'
 import agreement from '../components/agreement'
 import settlementModeConfirm from '../components/settlementModeConfirm/settlementModeConfirm'
 import { showTip, debounce } from '@/utils/util'
-import { getPropertiesFromApollo, wxLogin, getAlipayWallet, toAppPay } from '@/utils/service'
+import { wxLogin } from '@/utils/service'
+import { getPropertiesFromApollo } from '@/api/userInfo'
+import {
+  toAppPay,
+  getAlipayWallet
+} from '@/api/buySheet/buySheet'
 import { listPayFeeApi, batchCreateRechargeOrderApi } from '@/api/sheetRecharge/index'
 // 配置信息
 const app = getApp()

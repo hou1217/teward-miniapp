@@ -208,7 +208,10 @@
 <script>
 import region from '../../../components/region/region'
 // pagesPackage/agentModel/applyAgent/applyAgent.js
-import { addSupplierAgentRelationship, miniUpdateAgentInfo, getCustomerUserInfo } from '../../../utils/service'
+import { addSupplierAgentRelationship, miniUpdateAgentInfo } from '../../../utils/service'
+import {
+  getCustomerUserInfo
+} from '@/api/userInfo'
 import { batchAnalysisAddressEnhancedApi } from '@/api/address'
 import { isBlank, isMobileOrTel, validateAddress } from '../../../utils/util'
 import PrivacyPop from '@/components/privacyPop/privacyPopup.vue'

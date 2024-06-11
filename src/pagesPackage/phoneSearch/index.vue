@@ -275,7 +275,10 @@
 import vanPopup from '@/components/popup/index'
 import timePicker from '../../components/time-picker/index'
 import { queryOrderNumMixin } from '@/pagesPackage/mixins/queryOrderNumMixin'
-import { getBills, login, wxGetUserInfo } from '../../utils/service'
+import {  login, wxGetUserInfo } from '../../utils/service'
+import {
+  getBills
+} from '@/api/print/print'
 import { formatDate, mGetDate, isNumber } from '../../utils/util'
 import PrivacyPop from '@/components/privacyPop/privacyPopup.vue'
 

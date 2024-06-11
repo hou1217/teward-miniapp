@@ -641,9 +641,7 @@ import iAddressCard from '../components/addressCard/index'
 import vanPopup from '@/components/popup/index'
 import printerList from '../components/printerList/printerList'
 import {
-  addOrderMiniNew,
   getDefaultSendAddress,
-  selectOrderInfoV2,
   setUserHobby,
   zztOrderNumberBat,
   printOrders,
@@ -652,10 +650,16 @@ import {
   login,
   sumbitProxyOrder,
   getStaffInfoByCode,
-  getCustomerUserInfo,
   getEorderSetting,
   cloudPrintScan
 } from '@/utils/service'
+import {
+  addOrderMiniNew,
+  selectOrderInfoV2
+} from '@/api/print/print'
+import {
+  getCustomerUserInfo
+} from '@/api/userInfo'
 import { getShareElectronicAccountAmountApi } from '@/api/sheetListManage/index'
 import { batchAnalysisAddressEnhancedApi } from '@/api/address'
 import {

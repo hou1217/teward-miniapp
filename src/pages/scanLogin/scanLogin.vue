@@ -3,8 +3,11 @@
 </template>
 
 <script>
-import { wxGetUserInfo, wxLogin, miniappLogin, scanQrcode, authQrcode } from '../../utils/service'
-
+import { wxGetUserInfo, wxLogin, miniappLogin } from '../../utils/service'
+import {
+  scanQrcode,
+  authQrcode
+} from '@/api/address'
 import { parseScene } from '../../utils/util'
 
 const app = getApp()

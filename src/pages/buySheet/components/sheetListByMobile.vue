@@ -50,7 +50,9 @@ import { PAY_TYPE } from '@/constants/constants'
 import uniPopup from '@/components/uni-popup/uni-popup'
 import hintDialog from './hintDialog'
 import priceHint from '@/utils/mixins/priceHint.js'
-import { getPayPrice } from '@/utils/service'
+import {
+  getPayPrice
+} from '@/api/buySheet/buySheet'
 
 export default {
   components: {

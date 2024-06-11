@@ -17,7 +17,10 @@
 </template>
 
 <script>
-import { getCustomerUserInfoV2, saveUserTags } from '../../../../utils/service'
+import { saveUserTags } from '@/utils/service'
+import {
+  getCustomerUserInfoV2
+} from '@/api/userInfo'
 
 const app = getApp()
 const IDENTIFYlIST = {

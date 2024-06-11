@@ -1,4 +1,7 @@
-import { queryUserPrintPrivacySettingApi, setOrUpdateUserPrintPrivacySettingApi } from '@/utils/service'
+import {
+  queryUserPrintPrivacySettingApi,
+  setOrUpdateUserPrintPrivacySettingApi
+} from '@/utils/afterSaleApi'
 
 export const safeStateMixin = {
   data() {

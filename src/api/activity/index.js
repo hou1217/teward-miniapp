@@ -1,0 +1,41 @@
+/*
+ * @Descripttion: 活动、抽奖
+ * @Author: huahongbo
+ * @Date: 2023-09-26 18:36:21
+ */
+import { ENV_CONFIG } from '@/config/system'
+import { invokeAuthenticate, invokeAuthenticateMore, invokePermitNoOpenid } from '@/utils/service'
+
+// 抽奖状态查询
+export const activityDetailApi = params => {
+  return invokeAuthenticate(`${ENV_CONFIG.baseUrl}/activityDetail`, { data: params }, '1')
+}
+
+// 抽奖助力
+export const lotteryHelpApi = params => {
+  return invokeAuthenticate(`${ENV_CONFIG.baseUrl}/lotteryHelp`, { data: params }, '1')
+}
+
+// 活动有效期判断
+export const judgeActivityValidityApi = params => {
+  return invokeAuthenticate(`${ENV_CONFIG.baseUrl}/judgeActivityValidity`, { data: params }, '1')
+}
+
+// 记录运营活动入口渠道
+export const recordActivitySourceApi = params => {
+  return invokeAuthenticate(`${ENV_CONFIG.baseUrl}/recordActivitySource`, { data: params }, '1')
+}
+// 已中奖的礼品详细
+export const giftDetailsApi = params => {
+  return invokeAuthenticate(`${ENV_CONFIG.baseUrl}/giftDetails`, { data: params }, '1')
+}
+
+// querySheetListByScene
+export const querySheetListBySceneApi = params => {
+  return invokeAuthenticate(`${ENV_CONFIG.baseUrl}/querySheetListByScene`, { data: params }, '1')
+}
+
+// 中奖弹幕
+export const lotteryUserList = params => {
+  return invokeAuthenticate(`${ENV_CONFIG.baseUrl}/lotteryUserList`, { data: params }, '1')
+}

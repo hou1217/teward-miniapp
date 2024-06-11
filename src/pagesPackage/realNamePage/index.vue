@@ -154,7 +154,9 @@ import { imageRecognitionMixin } from '@/utils/mixins/imageRecognitionMixin'
 import ztoWxAuth from '../../components/zto-wx-auth/zto-wx-auth'
 import bottomSubmit from '@/components/bottomSubmit/bottomSubmit'
 import { showTip, icertificateNum, idCardValide } from '@/utils/util.js'
-import { newRealNameCust } from '@/utils/service'
+import {
+  newRealNameCust
+} from '@/api/buySheet/buySheet'
 import { getPlatform } from '@/utils/compatible'
 // import { dto } from '@/utils/userDto.js'
 
