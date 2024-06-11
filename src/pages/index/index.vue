@@ -298,16 +298,8 @@ import {
   getSendingCodeByUser,
   getWeChatUserInfo
 } from '@/utils/service'
-import {
-  getPropertiesFromApollo,
-  getCustomerUserInfo
-} from '@/api/userInfo'
-import {
-  queryNoticeUnreadApi,
-  guideSaveMiniApi,
-  guideListMiniApi,
-  getWxKfLinkApi
-} from '@/utils/afterSaleApi'
+import { getPropertiesFromApollo, getCustomerUserInfo } from '@/api/userInfo'
+import { queryNoticeUnreadApi, guideSaveMiniApi, guideListMiniApi, getWxKfLinkApi } from '@/utils/afterSaleApi'
 import { getActivityBaseApi } from '@/api/sheetRecharge'
 import { getWxRoomBoundUserInfoApi } from '@/api/quickRefund/quickRefund'
 import { BleUtil } from '@/service/blePrinter'

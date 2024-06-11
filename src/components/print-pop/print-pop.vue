@@ -171,7 +171,8 @@ import {
   bluetoothRePrintApi,
   cloudPrintApi,
   cloudPrintRePrintApi,
-  checkPrintOrderMini
+  checkPrintOrderMini,
+  queryLatestEleNoForPrintApi
 } from '@/api/print/print'
 import { E_ORDER_TYPE, SERVICE_TYPE } from '@/constants/constants'
 import { getStaffInfoByCode, zztOrderNumberBat } from '@/utils/service'
