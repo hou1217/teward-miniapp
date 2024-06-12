@@ -1,10 +1,10 @@
 /*
- * @Descripttion: 
+ * @Descripttion:
  * @Author: huahongbo
  * @Date: 2023-09-26 18:36:21
  */
 import { ENV_CONFIG } from '@/config/system'
-import { invokeAuthenticate } from '@/utils/service'
+import { invokeAuthenticate, invokeAuthenticateMore } from '@/utils/service'
 
 // 获取默认电子面单-充值场景
 export const getDefaultElectronicAccountRechargeScene = params => {
@@ -127,8 +127,7 @@ export const cancelTradeOrderApi = params => {
   return invokeAuthenticate(`${ENV_CONFIG.baseUrl}/cancelTradeOrder`, { data: params }, '1')
 }
 
-
-
-
-
-
+// 获取大客户返款明细列表
+export const listKcRefundDetailApi = params => {
+  return invokeAuthenticateMore(`${ENV_CONFIG.baseUrl}/kc/listKcRefundDetail`, { data: params }, '1')
+}

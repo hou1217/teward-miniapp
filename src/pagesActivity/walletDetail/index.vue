@@ -21,7 +21,15 @@
             <view class="record-item-top">
               <view class="record-item-name">
                 <view class="record-item-name-header">
-                  <view>{{ item.flowTypeDesc }}</view>
+                  <view class="flex-c"
+                    >{{ item.flowTypeDesc }}
+                    <image
+                      v-if="item.flowType === 6"
+                      class="more-detail-icon"
+                      @tap="lookDetail(item)"
+                      src="https://fscdn.zto.com/fs41/M05/45/18/CgRReWZpBpmAByNyAAABQ4NgRAw900.png"
+                    ></image
+                  ></view>
                   <view
                     ><text>{{ item.inexTypeFlag }} </text>{{ item.money }}</view
                   >
@@ -32,15 +40,15 @@
                 <view class="record-item-code">
                   <text>{{ item.latestRefundTime }}</text>
                   <view v-if="item.statusDesc">{{ item.statusDesc }}</view>
-                  <button
-                    v-if="item.flowType === 6"
-                    class="detail-btn"
-                    type="primary"
-                    size="mini"
-                    @tap.native.prevent="lookDetail(item)"
-                  >
-                    查看详情
-                  </button>
+                  <!--                  <button-->
+                  <!--                    v-if="item.flowType === 6"-->
+                  <!--                    class="detail-btn"-->
+                  <!--                    type="primary"-->
+                  <!--                    size="mini"-->
+                  <!--                    @tap.native.prevent="lookDetail(item)"-->
+                  <!--                  >-->
+                  <!--                    查看详情-->
+                  <!--                  </button>-->
                 </view>
               </view>
               <!--              <view class="record-item-money">-->
@@ -62,9 +70,7 @@
 
 <script>
 import dayjs from 'dayjs'
-import {
-  walletDetailQueryApi
-} from '@/api/buySheet/buySheet'
+import { walletDetailQueryApi } from '@/api/buySheet/buySheet'
 import MescrollUni from '@/uni_modules/mescroll-uni/components/mescroll-uni/mescroll-uni.vue'
 import { showTip } from '@/utils/util.js'
 
@@ -124,7 +130,7 @@ export default {
     lookDetail(item) {
       console.log('item====', item)
       uni.navigateTo({
-        url: '/my/bigCustomerSubsidyDetail/bigCustomerSubsidyDetail'
+        url: `/my/bigCustomerSubsidyDetail/bigCustomerSubsidyDetail?payOrderNo=${item.payOrderNo}`
       })
     },
     // 初始方法

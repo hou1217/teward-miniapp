@@ -3,19 +3,19 @@
     <view class="subsidy-list">
       <view v-for="(item, index) in tableData" :key="index" class="subsidy-list-col">
         <view class="shopName">{{ item.shopName }}</view>
-        <view class="sendTime">{{ item.shopName }}</view>
+        <view class="sendTime">{{ item.statDate }}</view>
         <view class="subsidyInfo">
           <view class="subsidyInfoCol">
             <view class="subsidyInfoText">补贴单量</view>
-            <view class="subsidyInfoNum">234234234</view>
+            <view class="subsidyInfoNum">{{ item.refundOrderSum }}</view>
           </view>
           <view class="subsidyInfoCol">
-            <view class="subsidyInfoText">补贴单量</view>
-            <view class="subsidyInfoNum">234234234</view>
+            <view class="subsidyInfoText">补贴单价</view>
+            <view class="subsidyInfoNum">￥{{ item.refundAmountPer }}</view>
           </view>
           <view class="subsidyInfoCol">
-            <view class="subsidyInfoText">补贴单量</view>
-            <view class="subsidyInfoNum">234234234</view>
+            <view class="subsidyInfoText">补贴总费用</view>
+            <view class="subsidyInfoNum">￥{{ item.refundAmountSum }}</view>
           </view>
         </view>
       </view>
@@ -23,35 +23,35 @@
   </view>
 </template>
 <script>
+import { listKcRefundDetailApi } from '@/api/buySheet/buySheet'
+
 export default {
   data() {
     return {
       loading: false,
       tableData: [],
-      pageSize: 10,
-      pageNum: 1,
-      total: 100
+      payOrderNo: ''
     }
   },
   onLoad(options) {
-    this.getList()
-  },
-  onPullDownRefresh() {
-    this.tableData = []
-    this.getList()
-  },
-  onReachBottom() {
-    if (this.total <= this.tableData.length) return
+    this.payOrderNo = options.payOrderNo
     this.getList()
   },
   methods: {
     getList() {
-      for (let i = 0; i < 10; i++) {
-        const obj = {}
-        obj.shopName = `name${i}`
-        this.tableData.push(obj)
-        uni.stopPullDownRefresh()
-      }
+      listKcRefundDetailApi({
+        payOrderNo: this.payOrderNo
+      }).then(res => {
+        if (res.status) {
+          this.tableData = res.result
+        } else {
+          uni.showToast({
+            title: res.message,
+            icon: 'none',
+            duration: 1500
+          })
+        }
+      })
     }
   }
 }

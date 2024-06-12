@@ -95,6 +95,14 @@
         display: flex;
         align-items: center;
         justify-content: space-between;
+        .flex-c {
+          display: flex;
+          align-items: center;
+        }
+        .more-detail-icon {
+          width: 36rpx;
+          height: 36rpx;
+        }
       }
       .record-item-code {
         display: flex;
