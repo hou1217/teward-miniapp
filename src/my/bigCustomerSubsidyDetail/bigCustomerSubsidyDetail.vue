@@ -43,7 +43,7 @@ export default {
         payOrderNo: this.payOrderNo
       }).then(res => {
         if (res.status) {
-          this.tableData = res.result
+          this.tableData = res.result || []
         } else {
           uni.showToast({
             title: res.message,
