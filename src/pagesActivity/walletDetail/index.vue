@@ -20,19 +20,35 @@
           <view v-for="(item, index) in listData" :key="index" class="record-item">
             <view class="record-item-top">
               <view class="record-item-name">
-                <view>{{ item.flowTypeDesc }}</view>
+                <view class="record-item-name-header">
+                  <view>{{ item.flowTypeDesc }}</view>
+                  <view
+                    ><text>{{ item.inexTypeFlag }} </text>{{ item.money }}</view
+                  >
+                </view>
+
                 <view v-if="item.note" class="note">{{ item.note }}</view>
                 <view v-if="item.systemNote" class="failMsg">{{ item.systemNote }}</view>
                 <view class="record-item-code">
                   <text>{{ item.latestRefundTime }}</text>
+                  <view v-if="item.statusDesc">{{ item.statusDesc }}</view>
+                  <button
+                    v-if="item.flowType === 6"
+                    class="detail-btn"
+                    type="primary"
+                    size="mini"
+                    @tap.native.prevent="lookDetail(item)"
+                  >
+                    查看详情
+                  </button>
                 </view>
               </view>
-              <view class="record-item-money">
-                <view
-                  ><text>{{ item.inexTypeFlag }} </text>{{ item.money }}</view
-                >
-                <view v-if="item.statusDesc">{{ item.statusDesc }}</view>
-              </view>
+              <!--              <view class="record-item-money">-->
+              <!--                <view-->
+              <!--                  ><text>{{ item.inexTypeFlag }} </text>{{ item.money }}</view-->
+              <!--                >-->
+              <!--                <view v-if="item.statusDesc">{{ item.statusDesc }}</view>-->
+              <!--              </view>-->
             </view>
           </view>
         </view>
@@ -105,6 +121,12 @@ export default {
     }
   },
   methods: {
+    lookDetail(item) {
+      console.log('item====', item)
+      uni.navigateTo({
+        url: '/my/bigCustomerSubsidyDetail/bigCustomerSubsidyDetail'
+      })
+    },
     // 初始方法
     initData(mescroll) {
       this.mescroll = mescroll

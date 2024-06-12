@@ -908,6 +908,12 @@
       "root": "my",
       "pages": [
         {
+          "path": "bigCustomerSubsidyDetail/bigCustomerSubsidyDetail",
+          "style": {
+            "navigationBarTitleText": "大客户补贴明细"
+          }
+        },
+        {
           "path": "getRoomNickName/getRoomNickName",
           "style": {
             "enablePullDownRefresh": false,
