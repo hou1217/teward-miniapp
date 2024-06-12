@@ -130,7 +130,7 @@ export default {
     lookDetail(item) {
       console.log('item====', item)
       uni.navigateTo({
-        url: `/my/bigCustomerSubsidyDetail/bigCustomerSubsidyDetail?payOrderNo=${item.payOrderNo}`
+        url: `/my/bigCustomerSubsidyDetail/bigCustomerSubsidyDetail?payOrderNo=${item.orderId}`
       })
     },
     // 初始方法
