@@ -91,6 +91,18 @@
           ></image>
         </view>
       </view>
+      <view class="user-info-cell" @click="getSiteInfo">
+        <view class="cell-left">
+          指定交件网点
+        </view>
+        <view class="right-info">
+          <image
+            class="right-icon"
+            mode="aspectFit"
+            src="https://fscdn.zto.com/fs21/M01/AC/8C/CgRRhWOGx0WAKcgwAAACZt_HDYE216.png"
+          ></image>
+        </view>
+      </view>
     </view>
     <view class="bottom-btn change-account" @tap="switchAccount">
       切换账号
@@ -139,6 +151,7 @@ import { mapActions, mapMutations } from 'vuex'
 import { cancelUserBind } from '../../utils/service'
 import { updateCustomerShopInfo, getCustomerUserInfoV2 } from '@/api/userInfo'
 import { isBlank, event } from '@/utils/util'
+import { listDeliverSiteApi } from '@/api/storeShopOrder'
 const app = getApp()
 export default {
   components: {
@@ -354,6 +367,26 @@ export default {
       uni.navigateTo({
         url: '/pagesPackage/center/page/identity/identity'
       })
+    },
+    // 获取指定交件网点信息
+    getSiteInfo() {
+      listDeliverSiteApi({})
+        .then(des => {
+          if (des.status) {
+            const result = des.result || {}
+            const siteCode = result.siteCode ? result.siteCode : undefined
+            if (siteCode) {
+              uni.navigateTo({
+                url: '/my/assignSite/assignSiteDetail'
+              })
+            } else {
+              uni.navigateTo({
+                url: '/my/assignSite/index'
+              })
+            }
+          }
+        })
+        .catch(err => {})
     },
     // 获取门店版信息
     getShopVersionInfo() {

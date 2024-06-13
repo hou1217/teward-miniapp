@@ -653,13 +653,8 @@ import {
   getEorderSetting,
   cloudPrintScan
 } from '@/utils/service'
-import {
-  addOrderMiniNew,
-  selectOrderInfoV2
-} from '@/api/print/print'
-import {
-  getCustomerUserInfo
-} from '@/api/userInfo'
+import { addOrderMiniNew, selectOrderInfoV2 } from '@/api/print/print'
+import { getCustomerUserInfo } from '@/api/userInfo'
 import { getShareElectronicAccountAmountApi } from '@/api/sheetListManage/index'
 import { batchAnalysisAddressEnhancedApi } from '@/api/address'
 import {
@@ -2633,6 +2628,9 @@ export default {
           this.printData = [...res.result]
           this.isGetMail = false
           this.isBatchPrint = res.result && res.result.length > 1
+          if (this.isBatchPrint) {
+            this.selectIncrement = []
+          }
           this.isRepeat = false
           this.isCourier = false
           this.btnList = [

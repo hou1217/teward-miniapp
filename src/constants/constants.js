@@ -200,3 +200,8 @@ export const SERVICE_TYPE = {
   SVC_PRODUCT_TYPE: 25,
   SER_SIGN_CODE: 26 // 密钥签收
 }
+export const storeShopOrderPlatform = {
+  TAO_BAO: 'GPTST2300000080',
+  KUAI_SHOU: 'GPCST2300000133',
+  DOU_YIN: 'GPD1675934518'
+}

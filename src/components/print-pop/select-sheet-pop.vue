@@ -140,6 +140,10 @@ import { showTip, helpUrl } from '@/utils/util'
 
 export default {
   props: {
+    platformId: {
+      type: String,
+      default: 'LocalStoreApp'
+    },
     pro: {
       type: String,
       default: ''
@@ -336,7 +340,7 @@ export default {
         current: this.current,
         platformType: this.isCourier ? 4 : null,
         excludeShare: this.isCourier,
-        platformId: 'LocalStoreApp'
+        platformId: this.platformId
       })
       uni.hideLoading()
       if (res.status) {
