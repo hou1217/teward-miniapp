@@ -69,8 +69,11 @@
         ></tab-list>
       </view>
       <view v-if="activeTopIndex === 1" class="tips">
-        <div class="tips-info">
-          <view class="tips-text">注意事项：1. 运费抖音平台支付，杜绝线下收费。2. 订单asdasdasdasdasda</view>
+        <div class="tips-info" @tap="showNotePop">
+          <view class="tips-text"
+            >注意事项：1. 运费抖音平台支付，杜绝线下收费。2.
+            订单未核销超7天自动取消，核销+2天后可取消，揽收完结不可取消</view
+          >
           <image class="tips-icon" src="https://fscdn.zto.com/fs8/M05/9E/48/CgRUnWZdiOOADhx-AAABQ4NgRAw596.png"></image>
         </div>
       </view>
@@ -126,6 +129,7 @@
       @refresh="getCustomerInfo"
       @close="closeGuidePop"
     ></guide>
+    <note v-if="notePopVisible" ref="notePop" @close="closeNotePop"></note>
     <!-- 授权弹窗 -->
     <zto-wx-auth
       :authVisible="authVisible"
@@ -149,22 +153,23 @@ import tabList from './components/tabList/tabList.vue'
 import { commonMixin } from '@/utils/mixins/commonMixin'
 import PrivacyPop from '@/components/privacyPop/privacyPopup.vue'
 import Guide from './components/guide/index.vue'
-import selectSheetPop from '@/components/print-pop/select-sheet-pop.vue'
+import Note from '@/my/goShopSendList/components/note/index.vue'
 import { listBoundStoreApi } from '@/api/shopVersion'
 export default {
   components: {
-    selectSheetPop,
     PrivacyPop,
     tabList,
     MescrollUni,
     chargeItem,
     ztoWxAuth,
-    Guide
+    Guide,
+    Note
   },
   mixins: [commonMixin],
   props: {},
   data() {
     return {
+      notePopVisible: false,
       guidePopVisible: false,
       hasAuth: false,
       activeTopIndex: 1,
@@ -212,14 +217,14 @@ export default {
       downOptions: {
         auto: false
       },
-      isBottom: 200,
+      isBottom: 10,
       platform: '',
       isLogin: false,
       currentItem: null,
       isLoading: false,
       total: 0,
       isFistLoading: true,
-      topH: 300,
+      topH: 334,
       boundStoreList: [],
       deliverSiteList: [],
       platformList: []
@@ -266,6 +271,12 @@ export default {
   },
   onUnload() {},
   methods: {
+    closeNotePop() {
+      this.notePopVisible = false
+    },
+    showNotePop() {
+      this.notePopVisible = true
+    },
     getCustomerInfo() {
       console.log('getCustomerInfo===')
       listBoundStoreApi({}).then(res => {
@@ -273,6 +284,9 @@ export default {
           this.boundStoreList = res.result.boundStoreList || []
           this.deliverSiteList = res.result.deliverSiteList || []
           this.platformList = res.result.platformList || []
+          this.hasAuth = true
+          // this.hasAuth =
+          //   this.boundStoreList.length > 0 && this.deliverSiteList.length > 0 && this.platformList.length > 0
         } else {
           uni.showToast({
             title: res.message,
@@ -291,7 +305,7 @@ export default {
     selectTopTab(index) {
       this.$nextTick(() => {
         if (index === 1) {
-          this.topH = 220
+          this.topH = 334
         } else {
           this.topH = 260
         }
