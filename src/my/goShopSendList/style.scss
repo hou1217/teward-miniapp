@@ -11,6 +11,30 @@
     }
   }
 }
+.no-auth {
+  padding-top: 140rpx;
+  text-align: center;
+  .no-auth-image {
+    width: 260rpx;
+    height: 260rpx;
+  }
+  .no-auth-text {
+    padding-top: 32rpx;
+    font-size: 28rpx;
+    color: #666666;
+    padding-bottom: 50rpx;
+  }
+  .no-auth-btn {
+    border-radius: 44rpx;
+    width: 327rpx;
+    background-color: #006AFF;
+    text-align: center;
+    padding: 25rpx 0;
+    font-size: 32rpx;
+    color: #FFFFFF;
+    margin: auto;
+  }
+}
 .topBox {
   position: fixed;
   left: 0;

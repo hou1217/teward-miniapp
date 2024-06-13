@@ -184,24 +184,24 @@ export default {
     },
     cancelOrder() {
       uni.navigateTo({
-        url: `/my/orderCancelOrder/index?orderId=${this.item.orderId}`
+        url: `/my/orderCancelOrder/index?orderCode=${this.item.orderCode}`
       })
       console.log('goDetail')
     },
     goDetail() {
       uni.navigateTo({
-        url: `/my/goShopSendDetail/index`
+        url: `/my/goShopSendDetail/index?orderCode=${this.item.orderCode}`
       })
       console.log('goDetail')
     },
     goRecordingOrder() {
       uni.navigateTo({
-        url: `/my/recordingOrder/index`
+        url: `/my/recordingOrder/index?orderCode=${this.item.orderCode}`
       })
     },
     goVerificationSendCode() {
       uni.navigateTo({
-        url: `/my/verificationSendCode/index`
+        url: `/my/verificationSendCode/index?orderCode=${this.item.orderCode}`
       })
     }
   }

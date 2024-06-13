@@ -71,7 +71,7 @@ export default {
   },
   computed: {},
   onLoad(options) {
-    this.orderId = options.orderId
+    this.orderCode = options.orderCode
     // this.$nextTick(() => {
     //   console.log(this.$refs)
     //   this.$refs.num1.focus()
@@ -107,7 +107,7 @@ export default {
       }
       uni.showLoading()
       cancelOrderApi({
-        orderCode: this.orderId,
+        orderCode: this.orderCode,
         remark: this.selectReason.reason
       }).then(res => {
         uni.hideLoading({

@@ -10,12 +10,19 @@
           <view class="sender-info-name"
             >{{ orderDetail.sendName }} {{ orderDetail.sendMobile || orderDetail.sendPhone }}</view
           >
-          <view class="sender-info-no-real" @tap.stop="goRealName">
+          <view v-if="!orderDetail.isRealName" class="sender-info-no-real" @tap.stop="goRealName">
             <image
               class="no-real-icon"
-              src="https://fscdn.zto.com/fs41/M06/3C/31/CgRReWZdj5mAVyQQAAACxtSEFuA574.png"
+              src="https://fscdn.zto.com/fs8/M00/9F/0B/CgRUnWZdj5mAasjbAAACRtOP39w468.png"
             ></image>
             <view class="no-real-text">未实名</view>
+          </view>
+          <view v-else class="sender-info-real">
+            <image
+              class="real-icon"
+              src="https://fscdn.zto.com/fs41/M06/3C/31/CgRReWZdj5mAVyQQAAACxtSEFuA574.png"
+            ></image>
+            <view class="real-text">已实名</view>
           </view>
         </view>
         <view class="sender-info-address"
@@ -35,7 +42,7 @@
           <!--          <view class="receiver-info-real">-->
           <!--            <image-->
           <!--              class="real-icon"-->
-          <!--              src="https://fscdn.zto.com/fs8/M00/9F/0B/CgRUnWZdj5mAasjbAAACRtOP39w468.png"-->
+          <!--              src=",https://fscdn.zto.com/fs8/M00/9F/0B/CgRUnWZdj5mAasjbAAACRtOP39w468.png"-->
           <!--            ></image>-->
           <!--            <view class="real-text">已实名</view>-->
           <!--          </view>-->
@@ -61,7 +68,7 @@
       <view class="order-detail-col">下单时间： {{ orderDetail.orderCreateDate }}</view>
       <view class="order-detail-col">订单来源： {{ getChannelName(orderDetail) }}</view>
       <view class="order-detail-col">订单状态： {{ getStatusName(orderDetail) }}</view>
-      <view v-if="orderDetail.orderStatus !== 1" class="order-detail-col">核销码： 4531</view>
+      <view v-if="orderDetail.orderStatus !== 1" class="order-detail-col">核销码： {{ orderDetail.vericode }}</view>
     </view>
     <view
       v-if="
