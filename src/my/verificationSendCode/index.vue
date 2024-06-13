@@ -113,7 +113,7 @@ export default {
       focus2: false,
       focus3: false,
       focus4: false,
-      hasError: true,
+      hasError: false,
       orderCode: '',
       orderDetail: null
     }
@@ -172,6 +172,7 @@ export default {
     },
     inputSendCode(e, type) {
       console.log(e, type)
+      this.hasError = false
       if (type === 'num1') {
         this.num1 = e.detail.value
         if (this.num1.length > 0) {
@@ -214,6 +215,11 @@ export default {
                     }
                   }
                 })
+              } else {
+                this.$nextTick(() => {
+                  this.hasError = true
+                  console.log(this.hasError)
+                })
               }
             })
           }
@@ -243,6 +249,11 @@ export default {
                       })
                     }
                   }
+                })
+              } else {
+                this.$nextTick(() => {
+                  this.hasError = true
+                  console.log(this.hasError)
                 })
               }
             })

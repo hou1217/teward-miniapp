@@ -1,5 +1,5 @@
 <template>
-  <view class="record-item">
+  <view v-if="isLoading" class="record-item">
     <view class="topView">
       <view class="sender-info">
         <view class="sender-info-header">
@@ -121,8 +121,9 @@ export default {
       currentWeight: 1,
       sendList: [],
       orderCode: '',
-      platformId: 'storeShopOrder',
-      imageUrl: ''
+      platformId: 'sendToStoreApp',
+      imageUrl: '',
+      isLoading: false
     }
   },
   computed: {
@@ -176,6 +177,8 @@ export default {
             })
             return
           }
+          console.log(res)
+          this.isLoading = true
           this.orderDetail = res.result
         } else {
           uni.showToast({

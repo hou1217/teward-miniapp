@@ -55,7 +55,7 @@
     <print-pop
       v-if="printPopVisible"
       ref="printPop"
-      platform-id="storeShopOrder"
+      platform-id="sendToStoreApp"
       :btnList="btnList"
       :print-data="printData"
       :selectIncrement="selectIncrement"
