@@ -3,7 +3,7 @@
     <view class="subsidy-list">
       <view v-for="(item, index) in tableData" :key="index" class="subsidy-list-col">
         <view class="shopName">{{ item.shopName }}</view>
-        <view class="sendTime">{{ item.statDate }}</view>
+        <view class="sendTime">发货日期 {{ item.statDate }}</view>
         <view class="subsidyInfo">
           <view class="subsidyInfoCol">
             <view class="subsidyInfoText">补贴单量</view>
