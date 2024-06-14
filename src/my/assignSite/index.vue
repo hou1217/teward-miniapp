@@ -609,7 +609,7 @@ export default {
             setTimeout(() => {
               that.isSubmiting = false
               uni.redirectTo({
-                url: that.$urls.SHOP_BIND_LIST
+                url: '/my/assignSite/assignSiteDetail'
               })
             }, 600)
           } else {

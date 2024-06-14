@@ -284,9 +284,9 @@ export default {
           this.boundStoreList = res.result.boundStoreList || []
           this.deliverSiteList = res.result.deliverSiteList || []
           this.platformList = res.result.platformList || []
-          this.hasAuth = true
-          // this.hasAuth =
-          //   this.boundStoreList.length > 0 && this.deliverSiteList.length > 0 && this.platformList.length > 0
+          // this.hasAuth = true
+          this.hasAuth =
+            this.boundStoreList.length > 0 && this.deliverSiteList.length > 0 && this.platformList.length > 0
         } else {
           uni.showToast({
             title: res.message,
