@@ -96,7 +96,10 @@
 
       <view class="add-receive-list">
         <view class="add-receive-single" @tap="toAddReceiveInfo">
-          <image class="add-receive-single-image" src="/pagesPackage/static/image/newOrder/tianjia@2x.png"></image>
+          <image
+            class="add-receive-single-image"
+            src="https://fscdn.zto.com/fs41/M02/0E/28/CgRRbWZrrKOAecsKAAADDiGQXvk000.png"
+          ></image>
           <text class="add-receive-single-text">添加收件人</text>
         </view>
         <view class="add-receive-mul" @tap="toAddressAnalysis">
@@ -108,7 +111,7 @@
         </view>
       </view>
       <view class="tips" @tap="openExplain">
-        <image src="/pagesPackage/static/image/tishi@2x.png" class="tips-icon"></image>
+        <image src="https://fscdn.zto.com/fs41/M05/79/CB/CgRReWZrn9aARK8tAAAGfJnzxEA518.png" class="tips-icon"></image>
         <span>地址识别说明和示例</span>
       </view>
 

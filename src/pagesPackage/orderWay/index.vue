@@ -25,7 +25,10 @@
         </view>
         <view class="express-company-column-right">
           <button class="share-btn" :plain="true" open-type="share">
-            <image src="../static/image/share.png" class="share-image"></image>
+            <image
+              src="https://fscdn.zto.com/fs41/M00/0B/7B/CgRRbWZroGOASaDnAAAD4m_ffa0158.png"
+              class="share-image"
+            ></image>
             <text class="share-text">分享</text>
           </button>
         </view>
@@ -41,12 +44,15 @@
       <view v-if="!showMore" class="express-info-header">
         <view class="express-info-expressNo" @tap.stop="copyValue(options.billCode)">
           <text class="expressNo">运单号：{{ options.billCode || '' }}</text>
-          <image class="copy" src="/static/images/express/copy.png"></image>
+          <image class="copy" src="https://fscdn.zto.com/fs41/M03/0E/53/CgRRbWZrrWOABpK1AAABht5MBKQ458.png"></image>
         </view>
       </view>
       <view v-if="!showMore && expressInfo.receiverAddress && expressInfo.senderAddress" class="express-address">
         <text class="express-address-text">{{ expressInfo.senderAddress.city }}</text>
-        <image class="express-address-image" src="/pagesPackage/static/image/arrow@2x.png"></image>
+        <image
+          class="express-address-image"
+          src="https://fscdn.zto.com/fs41/M07/7B/6D/CgRReWZrp1qAWFHAAAADT3c-k2w226.png"
+        ></image>
         <text class="express-address-text">{{ expressInfo.receiverAddress.city }}</text>
       </view>
       <scroll-view
@@ -59,7 +65,10 @@
       >
         <view ref="expressInfoDetail" class="express-info-detail">
           <view v-if="expressNull" class="express-info-detail-null">
-            <image class="null-image" src="/pagesPackage/static/image/kong_wcp@2x.png"></image>
+            <image
+              class="null-image"
+              src="https://fscdn.zto.com/fs41/M00/7A/3A/CgRReWZrol6AZFGbAABDulVVt50987.png"
+            ></image>
             <view class="null-text">暂无物流详情</view>
           </view>
           <view
@@ -113,9 +122,7 @@
 <script>
 import vanPopup from '@/components/popup/index'
 import { wxGetUserInfo, login } from '../../utils/service'
-import {
-  getTraceInfo
-} from '@/api/print/print'
+import { getTraceInfo } from '@/api/print/print'
 import PrivacyPop from '@/components/privacyPop/privacyPopup.vue'
 
 const utils = require('../../utils/util')
@@ -170,18 +177,18 @@ export default {
     return {
       authVisible: false,
       expressList: {
-        ZTO: '/pagesPackage/static/image/eface/icon_zt@2x.png',
-        YD: '/pagesPackage/static/image/eface/icon_yd@2x.png',
-        YUNDA: '/pagesPackage/static/image/eface/icon_yd@2x.png',
-        ST: '/pagesPackage/static/image/eface/icon_st@2x.png',
-        STO: '/pagesPackage/static/image/eface/icon_st@2x.png',
-        SF: '/pagesPackage/static/image/eface/icon_sf@2x.png',
-        ZJS: '/pagesPackage/static/image/eface/icon_zjs@2x.png',
-        BEST: '/pagesPackage/static/image/eface/icon_bsht@2x.png',
-        HTKY: '/pagesPackage/static/image/eface/icon_bsht@2x.png',
-        EMS: '/pagesPackage/static/image/eface/icon_ems@2x.png',
-        YT: '/pagesPackage/static/image/eface/icon_yt@2x.png',
-        YTO: '/pagesPackage/static/image/eface/icon_yt@2x.png',
+        ZTO: 'https://fscdn.zto.com/fs41/M07/7C/3F/CgRReWZrqz2AXLMuAAA0GOrnxCU490.png',
+        YD: 'https://fscdn.zto.com/fs41/M00/0D/B0/CgRRbWZrqoOAYWGBAAAs7UsFRzw254.png',
+        YUNDA: 'https://fscdn.zto.com/fs41/M00/0D/B0/CgRRbWZrqoOAYWGBAAAs7UsFRzw254.png',
+        ST: 'https://fscdn.zto.com/fs41/M08/7C/09/CgRReWZrqkOAPV_oAAAf8i5h0xQ302.png',
+        STO: 'https://fscdn.zto.com/fs41/M08/7C/09/CgRReWZrqkOAPV_oAAAf8i5h0xQ302.png',
+        SF: 'https://fscdn.zto.com/fs41/M06/0D/95/CgRRbWZrqgGAMVxIAAAi8ybglKA725.png',
+        ZJS: 'https://fscdn.zto.com/fs41/M00/0D/D0/CgRRbWZrqxSARRZKAAA15Kupx_w832.png',
+        BEST: 'https://fscdn.zto.com/fs41/M02/0D/50/CgRRbWZrqL6AcYAVAAAxOVonvOc982.png',
+        HTKY: 'https://fscdn.zto.com/fs41/M02/0D/50/CgRRbWZrqL6AcYAVAAAxOVonvOc982.png',
+        EMS: 'https://fscdn.zto.com/fs41/M0B/7B/F1/CgRReWZrqdGAXe5SAAAg2jrUGOU705.png',
+        YT: 'https://fscdn.zto.com/fs41/M06/7C/27/CgRReWZrqs2AfSvoAAAwS_7V6Bo533.png',
+        YTO: 'https://fscdn.zto.com/fs41/M06/7C/27/CgRReWZrqs2AfSvoAAAwS_7V6Bo533.png',
         JD: 'https://fscdn.zto.com/fs21/M03/FF/36/CgRRhWO-YtWAJTq8AAAyq2q__GI624.png',
         JT: 'https://fscdn.zto.com/fs41/M07/26/2C/CgRReWO-Yw-AY9OYAAAWxVFmVeA333.png',
         TT: 'https://fscdn.zto.com/fs41/M04/26/3B/CgRReWO-Yy6AH5hVAAAfFYCjO-U850.png',
@@ -363,33 +370,33 @@ export default {
     getExpressImage(item, index) {
       if (item.scanType === '待揽收') {
         if (index === 0) {
-          return '/pagesPackage/static/image/icon_yilanshou@2x.png'
+          return 'https://fscdn.zto.com/fs41/M08/7A/4D/CgRReWZros2AJXyUAAAFsnEOL4c153.png'
         }
-        return '/pagesPackage/static/image/yilanjian@2x.png'
+        return 'https://fscdn.zto.com/fs41/M08/79/16/CgRReWZrmtSAMN-OAAAFTmSz8fc731.png'
       }
       if (item.scanType === '运输中' || item.scanType === '退件-运输中') {
         if (index === 0) {
-          return '/pagesPackage/static/image/icon_yunshuz@2x.png'
+          return 'https://fscdn.zto.com/fs41/M0B/0B/DB/CgRRbWZroouATeGyAAAD7VhQB_s473.png'
         }
-        return '/pagesPackage/static/image/icon_qs_28@2x.png'
+        return 'https://fscdn.zto.com/fs41/M0B/7A/57/CgRReWZrowKADkHVAAAEgaut7y8807.png'
       }
       if (item.scanType === '派件中') {
         if (index === 0) {
-          return '/pagesPackage/static/image/paisongz@2x.png'
+          return 'https://fscdn.zto.com/fs41/M05/79/86/CgRReWZrngaAWFQyAAAEmrLZ4Hg380.png'
         }
-        return '/pagesPackage/static/image/icon_ps@2x.png'
+        return 'https://fscdn.zto.com/fs41/M00/7A/60/CgRReWZrozWAVOkOAAAFHzX4y1I109.png'
       }
       if (item.scanType === '待取件') {
         if (index === 0) {
-          return '/pagesPackage/static/image/daiqujian@2x.png'
+          return 'https://fscdn.zto.com/fs41/M0A/0C/C6/CgRRbWZrphuAPmJzAAADpBQRqhg248.png'
         }
-        return '/pagesPackage/static/image/daiqujian_gry@2x.png'
+        return 'https://fscdn.zto.com/fs41/M07/7B/1F/CgRReWZrpdaAK4gQAAAEJSPZEaU302.png'
       }
       if (item.scanType === '已签收' || item.scanType === '退件-已签收') {
         if (index === 0) {
-          return '/pagesPackage/static/image/yiqianshou@2x.png'
+          return 'https://fscdn.zto.com/fs41/M05/79/20/CgRReWZrmx2AZeD-AAAD6kTfWnI302.png'
         }
-        return '/pagesPackage/static/image/yiqianshou_gry@2x.png'
+        return 'https://fscdn.zto.com/fs41/M08/79/C1/CgRReWZrn5mALG9dAAAEWahD7Yo902.png'
       }
       return false
     },
