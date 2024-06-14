@@ -10,7 +10,7 @@
     </view>
     <view class="reason-list">
       <view v-for="(item, index) in reasonList" :key="index" class="reason-col" @tap="reasonChange(index)">
-        <view class="reason-col-left">{{ item.reason }}</view>
+        <view class="reason-col-left">{{ item.remark }}</view>
         <view class="reason-col-right">
           <zto-radio :checked="item.checked" checkedNoBorder></zto-radio>
         </view>
@@ -27,9 +27,10 @@
 </template>
 <script>
 import { cancelOrderApi } from '@/api/storeShopOrder'
+import { getPropertiesFromApollo } from '@/api/userInfo'
 
 export default {
-  name: 'goShopSendDetail',
+  name: 'orderCancelReason',
 
   components: {},
   data() {
@@ -37,34 +38,35 @@ export default {
       showTips: true,
       orderId: '',
       selectReason: null,
-      reasonList: [
+      reasonList: [],
+      reasonDefaultList: [
         {
-          reason: '客户取消',
-          checked: false
+          remark: '客户取消',
+          cancelType: 22
         },
         {
-          reason: '下错单',
-          checked: false
+          remark: '下错单',
+          cancelType: 23
         },
         {
-          reason: '运费贵',
-          checked: false
+          remark: '运费贵',
+          cancelType: 24
         },
         {
-          reason: '客户联系不上',
-          checked: false
+          remark: '客户联系不上',
+          cancelType: 25
         },
         {
-          reason: '不符合中通寄递标准',
-          checked: false
+          remark: '不符合中通寄递标准',
+          cancelType: 26
         },
         {
-          reason: '揽收时间无法达成一致',
-          checked: false
+          remark: '揽收时间无法达成一致',
+          cancelType: 27
         },
         {
-          reason: '重复订单',
-          checked: false
+          remark: '重复订单',
+          cancelType: 21
         }
       ]
     }
@@ -72,12 +74,28 @@ export default {
   computed: {},
   onLoad(options) {
     this.orderCode = options.orderCode
+    this.getReasonList()
     // this.$nextTick(() => {
     //   console.log(this.$refs)
     //   this.$refs.num1.focus()
     // })
   },
   methods: {
+    getReasonList() {
+      getPropertiesFromApollo({
+        apolloKey: 'xcxgateway.cancelReason'
+      })
+        .then(res => {
+          if (res.status) {
+            this.reasonList = res.result || this.reasonDefaultList
+          } else {
+            this.reasonList = this.reasonDefaultList
+          }
+        })
+        .catch(() => {
+          this.reasonList = this.reasonDefaultList
+        })
+    },
     closeTips() {
       this.showTips = false
     },
@@ -108,7 +126,8 @@ export default {
       uni.showLoading()
       cancelOrderApi({
         orderCode: this.orderCode,
-        remark: this.selectReason.reason
+        cancelType: this.selectReason.cancelType,
+        remark: this.selectReason.remark
       }).then(res => {
         uni.hideLoading({
           noConflict: true
