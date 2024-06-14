@@ -66,8 +66,9 @@
 
       <view class="order-detail-col">订单号：{{ orderDetail.orderCode }}</view>
       <view class="order-detail-col">下单时间： {{ orderDetail.orderCreateDate }}</view>
-      <view class="order-detail-col"
-        >订单来源： {{ getChannelName(orderDetail) }}<view class="topView-header-tag">运费险</view></view
+      <view class="order-detail-col">
+        <view>订单来源： {{ getChannelName(orderDetail)</view>
+        }}<view v-if="orderDetail.enableFreightInsurance" class="topView-header-tag">运费险</view></view
       >
       <view class="order-detail-col">订单状态： {{ getStatusName(orderDetail) }}</view>
       <view v-if="orderDetail.orderStatus !== 1" class="order-detail-col">核销码： {{ orderDetail.vericode }}</view>

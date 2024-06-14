@@ -3,7 +3,8 @@
     <view class="topView">
       <view class="topView-header">
         <view class="topView-header-info"
-          >{{ getChannelName(item) }} | {{ item.orderCreateDate }} <view class="topView-header-tag">运费险</view></view
+          >{{ getChannelName(item) }} | {{ item.orderCreateDate }}
+          <view v-if="item.enableFreightInsurance" class="topView-header-tag">运费险</view></view
         >
         <view class="topView-header-status" :class="getStatusClass(item) ? getStatusClass(item) : ''">{{
           getStatusName(item)
