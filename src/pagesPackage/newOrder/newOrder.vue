@@ -1310,7 +1310,7 @@ export default {
     toEditSendInfo() {
       console.log(this.send)
       uni.navigateTo({
-        url: `/pagesPackage/newAddress/newAddress?mode=1&address=${encodeURIComponent(JSON.stringify(this.send))}`
+        url: `/pagesActivity/newAddress/newAddress?mode=1&address=${encodeURIComponent(JSON.stringify(this.send))}`
       })
     },
 
@@ -1324,7 +1324,7 @@ export default {
       }
 
       uni.navigateTo({
-        url: `/pagesPackage/sendAddressBook/sendAddressBook?mode=1&address=${encodeURIComponent(
+        url: `/pagesActivity/sendAddressBook/sendAddressBook?mode=1&address=${encodeURIComponent(
           JSON.stringify(this.send)
         )}`
       })
@@ -1765,7 +1765,7 @@ export default {
     editCopyAddress() {
       this.closeCopyDialog()
       uni.navigateTo({
-        url: `/pagesPackage/newAddress/newAddress?mode=2&index=copy&address=${encodeURIComponent(
+        url: `/pagesActivity/newAddress/newAddress?mode=2&index=copy&address=${encodeURIComponent(
           JSON.stringify(this.copyData.handle)
         )}`
       })
@@ -2358,7 +2358,7 @@ export default {
 
         if (res.message === '请设置默认寄件人地址') {
           uni.navigateTo({
-            url: '/pagesPackage/sendAddressBook/sendAddressBook'
+            url: '/pagesActivity/sendAddressBook/sendAddressBook'
           })
         }
 
@@ -2406,7 +2406,7 @@ export default {
             if (res.message === '存在无发件人订单，请先设置默认寄件人！') {
               if (res.confirm) {
                 uni.navigateTo({
-                  url: '/pagesPackage/sendAddressBook/sendAddressBook'
+                  url: '/pagesActivity/sendAddressBook/sendAddressBook'
                 })
               }
             }
@@ -3247,7 +3247,7 @@ export default {
     toEditReceiveInfo(e) {
       const index = e.index
       uni.navigateTo({
-        url: `/pagesPackage/newAddress/newAddress?mode=2&index=${index}&address=${encodeURIComponent(
+        url: `/pagesActivity/newAddress/newAddress?mode=2&index=${index}&address=${encodeURIComponent(
           JSON.stringify(this.receive[index])
         )}`
       })
@@ -3258,7 +3258,7 @@ export default {
      */
     toAddReceiveInfo(e) {
       uni.navigateTo({
-        url: '/pagesPackage/newAddress/newAddress?mode=3'
+        url: '/pagesActivity/newAddress/newAddress?mode=3'
       })
     },
 
@@ -3281,7 +3281,7 @@ export default {
       }
 
       uni.navigateTo({
-        url: '/pagesPackage/receiveAddressBook/receiveAddressBook?mode=1'
+        url: '/pagesActivity/receiveAddressBook/receiveAddressBook?mode=1'
       })
     },
 

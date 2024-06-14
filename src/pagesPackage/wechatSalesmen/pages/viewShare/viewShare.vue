@@ -271,7 +271,7 @@ export default {
     toEditReceiveInfo(e) {
       const index = e.index
       uni.navigateTo({
-        url: `/pagesPackage/newAddress/newAddress?mode=2&index=${index}&address=${encodeURIComponent(
+        url: `/pagesActivity/newAddress/newAddress?mode=2&index=${index}&address=${encodeURIComponent(
           JSON.stringify(this.receive[index])
         )}`
       })
@@ -283,7 +283,7 @@ export default {
     toReceiveAddressBook() {
       if (!this.handleUserAuth()) return
       uni.navigateTo({
-        url: '/pagesPackage/receiveAddressBook/receiveAddressBook?mode=1'
+        url: '/pagesActivity/receiveAddressBook/receiveAddressBook?mode=1'
       })
     },
 
@@ -375,7 +375,7 @@ export default {
     onEditRec() {
       uni.setStorageSync('totalNum', this.totalNum)
       uni.navigateTo({
-        url: '/pagesPackage/sendAddressBook/sendAddressBook?mode=3'
+        url: '/pagesActivity/sendAddressBook/sendAddressBook?mode=3'
       })
     },
     /**
@@ -391,7 +391,7 @@ export default {
         return
       }
       uni.navigateTo({
-        url: '/pagesPackage/newAddress/newAddress?mode=3'
+        url: '/pagesActivity/newAddress/newAddress?mode=3'
       })
     },
 

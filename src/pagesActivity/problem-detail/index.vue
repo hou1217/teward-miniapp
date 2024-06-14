@@ -18,7 +18,12 @@
               <view class="weui-cell-circle"></view>
               <view class="weui-cell-name">
                 登记问题
-                <image @tap="reply" class="reply_message" :data-item="item.problemResultVo" src="/static/pages/images/icon_reply_message.png" />
+                <image
+                  class="reply_message"
+                  :data-item="item.problemResultVo"
+                  src="/static/pages/images/icon_reply_message.png"
+                  @tap="reply"
+                />
               </view>
               <view class="weui-cell-event">
                 <view class="title">{{ item.problemResultVo.typeName }}</view>
@@ -41,7 +46,7 @@
 
     <view v-if="activeTab != 0">
       <view class="container">
-        <view class="top" v-if="orderInfo.billCode !== null">
+        <view v-if="orderInfo.billCode !== null" class="top">
           <block v-if="orderInfo.billCode">
             <canvas canvas-id="barcode" class="barcode" />
           </block>
@@ -61,9 +66,9 @@
           :order-info="orderInfo"
           :from="from"
           :buttonShow="buttonShow"
-          @edit="editOrder"
           :goods-info="goodsInfo"
           :sub-list="subList"
+          @edit="editOrder"
           @submit="submitEvent"
           @more="moreEvent"
           @openEface="openEfaceEvent"
@@ -98,16 +103,15 @@
     <privacy-pop></privacy-pop>
   </block>
 </template>
-<script module='filter' lang='wxs' src='@/utils/filter.wxs'>
-</script>
+<script module="filter" lang="wxs" src="@/utils/filter.wxs"></script>
 <script>
-import printDetail from '../components/printDetail/printDetail';
-import vanPopup from '@/components/popup/index';
-import { selectOrderInfo, queryProblemByBillCode, replyProblem } from '@/utils/service';
-import wxbarcode from '@/components/barcode/index';
+import printDetail from '../components/printDetail/printDetail'
+import vanPopup from '@/components/popup/index'
+import { selectOrderInfo, queryProblemByBillCode, replyProblem } from '@/utils/service'
+import wxbarcode from '@/components/barcode/index'
 import PrivacyPop from '@/components/privacyPop/privacyPopup.vue'
 
-const utils = require('@/utils/util');
+const utils = require('@/utils/util')
 export default {
   components: {
     PrivacyPop,
@@ -142,7 +146,7 @@ export default {
       billCode: '',
       id: '',
       subList: {}
-    };
+    }
   },
   onLoad(options) {
     // if (options.list) {
@@ -160,28 +164,28 @@ export default {
       shopId: options.shopId,
       billCode: options.billCode,
       id: options.id
-    });
+    })
 
-    this._get_page_data();
+    this._get_page_data()
 
-    this.queryProblemByBillCode();
+    this.queryProblemByBillCode()
     this.setData({
       activeTab: options.type || 0,
       orderId: options.order
-    });
+    })
   },
   methods: {
     // 获取页面数据
-    _get_page_data: async function () {
+    _get_page_data: async function() {
       try {
         const res = await selectOrderInfo({
           tid: this.tid,
           shopId: this.shopId
-        });
+        })
 
         if (res.status) {
-          let orderInfo = res.result.orderInfo;
-          orderInfo.shopName = res.result.shopName;
+          let orderInfo = res.result.orderInfo
+          orderInfo.shopName = res.result.shopName
           this.setData(
             {
               orderInfo: orderInfo,
@@ -194,13 +198,13 @@ export default {
             },
             () => {
               if (this.orderInfo.billCode) {
-                wxbarcode.barcode('barcode', this.orderInfo.billCode, this.width, this.height);
+                wxbarcode.barcode('barcode', this.orderInfo.billCode, this.width, this.height)
               }
             }
-          );
+          )
         }
       } catch (err) {
-        console.warn('订单详情', err);
+        console.warn('订单详情', err)
       }
     },
 
@@ -208,52 +212,52 @@ export default {
       var params = {
         billCode: this.billCode,
         id: this.id
-      };
+      }
       queryProblemByBillCode({
         problemDto: JSON.stringify(params)
-      }).then((data) => {
+      }).then(data => {
         if (data.status) {
           this.setData({
             axis: data.result
-          });
+          })
         } else {
           uni.showToast({
             title: data.message,
             icon: 'none',
             mask: true
-          });
+          })
         }
-      });
+      })
     },
 
     handleActive(event) {
       // console.log(event);
-      const activeTab = event.target.dataset.id;
+      const activeTab = event.target.dataset.id
       this.setData({
         activeTab
-      });
+      })
     },
 
     reply(event) {
-      console.log(event);
+      console.log(event)
       this.setData({
         showPopup: true,
         currentOrder: event.target.dataset.item,
         textareaValue: ''
-      });
+      })
     },
 
     closePopup() {
       this.setData({
         showPopup: false
-      });
+      })
     },
 
     replyProblem(value) {
       uni.showLoading({
         mask: true
-      });
-      const { typeCode, id, replySite, replySiteCode, replySiteId } = this.currentOrder;
+      })
+      const { typeCode, id, replySite, replySiteCode, replySiteId } = this.currentOrder
       const params = {
         proTypeCode: typeCode,
         // 问题件类型编号
@@ -266,90 +270,90 @@ export default {
         replySiteCode,
         // 回复网点编号
         replySiteId // 回复网点编号ID
-      };
+      }
       replyProblem({
         problemSvReplyDto: JSON.stringify(params)
       })
-        .then((res) => {
-          let message = '';
+        .then(res => {
+          let message = ''
 
           if (res.status && res.success) {
-            this.queryProblemByBillCode();
-            message = '回复成功！';
+            this.queryProblemByBillCode()
+            message = '回复成功！'
           } else {
-            message = res.message;
+            message = res.message
           }
 
           uni.hideLoading({
-            complete: (complete) => {
+            complete: complete => {
               if (complete.errMsg == 'hideLoading:ok') {
                 uni.showToast({
                   title: message,
                   icon: 'none',
                   mask: true
-                });
+                })
               }
             }
-          });
+          })
         })
         .catch(() => {
-          uni.hideLoading();
-        });
+          uni.hideLoading()
+        })
     },
 
     complete(event) {
-      const value = event.detail.value;
-      console.log(value);
-      this.closePopup();
+      const value = event.detail.value
+      console.log(value)
+      this.closePopup()
 
       if (!value || value.length == 0) {
         uni.showToast({
           title: '请输入回复内容',
           icon: 'none',
           mask: true
-        });
-        return;
+        })
+        return
       }
 
-      this.replyProblem(value);
+      this.replyProblem(value)
     },
 
     input(event) {
       this.setData({
         textareaValue: event.detail.value
-      });
+      })
     },
 
     copyValue(value) {
       utils.copyValue(value)
-      console.log('占位：函数 copyValue 未声明');
+      console.log('占位：函数 copyValue 未声明')
     },
 
     editOrder() {
-      console.log('占位：函数 editOrder 未声明');
+      console.log('占位：函数 editOrder 未声明')
     },
 
     submitEvent() {
-      console.log('占位：函数 submitEvent 未声明');
+      console.log('占位：函数 submitEvent 未声明')
     },
 
     moreEvent() {
-      console.log('占位：函数 moreEvent 未声明');
+      console.log('占位：函数 moreEvent 未声明')
     },
 
     openEfaceEvent() {
-      console.log('占位：函数 openEfaceEvent 未声明');
+      console.log('占位：函数 openEfaceEvent 未声明')
     },
 
     printerEvent() {
-      console.log('占位：函数 printerEvent 未声明');
+      console.log('占位：函数 printerEvent 未声明')
     },
 
     cancelProxyOrder() {
-      console.log('占位：函数 cancelProxyOrder 未声明');
+      console.log('占位：函数 cancelProxyOrder 未声明')
     }
   }
-};
+}
 </script>
 <style>
 .tab-header {
@@ -368,8 +372,8 @@ export default {
 }
 
 .tab-header .active {
-  color: #0659EE;
-  border-bottom: 2px solid #0659EE;
+  color: #0659ee;
+  border-bottom: 2px solid #0659ee;
 }
 
 .weui-cell-third {
@@ -383,7 +387,7 @@ export default {
 }
 .weui-cell-line {
   margin-left: 20rpx;
-  border-left: 1px solid #0659EE;
+  border-left: 1px solid #0659ee;
   /* height: 100px;  */
   background: #fff;
   position: relative;
@@ -398,7 +402,7 @@ export default {
   border-radius: 100%;
   width: 20rpx;
   height: 20rpx;
-  background-color: #0659EE;
+  background-color: #0659ee;
   /* margin-left: -5px; */
   position: absolute;
   top: 0;

@@ -151,13 +151,9 @@ import {
   isHasInfo,
   showTip
 } from '@/utils/util'
-import {
-  addOrUpdateAddress
-} from '@/api/address'
-import {
-  getPropertiesFromApollo
-} from '@/api/userInfo'
-import { batchAnalysisAddressEnhancedApi } from '@/api/address'
+import { addOrUpdateAddress, batchAnalysisAddressEnhancedApi } from '@/api/address'
+import { getPropertiesFromApollo } from '@/api/userInfo'
+
 import { filterSpace, filterSpaceAll, filterEmoji } from '@/utils/regExps'
 import { isAllFullS } from '@/utils/validateInfo'
 import PrivacyPop from '@/components/privacyPop/privacyPopup.vue'
@@ -490,13 +486,13 @@ export default {
         // this.getAuthorizeInfo('address')
         if (this.isSender) {
           uni.navigateTo({
-            url: `/pagesPackage/sendAddressBook/sendAddressBook?mode=10&address=${encodeURIComponent(
+            url: `/pagesActivity/sendAddressBook/sendAddressBook?mode=10&address=${encodeURIComponent(
               JSON.stringify(this.address)
             )}`
           })
         } else {
           uni.navigateTo({
-            url: '/pagesPackage/receiveAddressBook/receiveAddressBook?mode=10'
+            url: '/pagesActivity/receiveAddressBook/receiveAddressBook?mode=10'
           })
         }
       } else if (type === 'location') {

@@ -89,15 +89,8 @@ import emptyAddress from '../components/emptyAddressBook/emptyAddressBook'
 import searchBar from '../components/search/search'
 import iAddress from '../../components/address/address'
 import vanPopup from '@/components/popup/index'
-import {
-  getSenderAddess,
-  addOrUpdateSenderAddess,
-  wxGetUserInfo,
-  login
-} from '../../utils/service'
-import {
-  deleteAddressList
-} from '@/api/address'
+import { getSenderAddess, addOrUpdateSenderAddess, wxGetUserInfo, login } from '../../utils/service'
+import { deleteAddressList } from '@/api/address'
 import { formatName, changeTel } from '../../utils/util'
 
 const app = getApp()
@@ -386,7 +379,7 @@ export default {
       if (!loginRes) return
 
       uni.navigateTo({
-        url: `/pagesPackage/newAddress/newAddress?mode=4`
+        url: `/pagesActivity/newAddress/newAddress?mode=4`
       })
     },
 
@@ -430,7 +423,7 @@ export default {
 
       // const item = e.currentTarget.dataset.item;
       uni.navigateTo({
-        url: `/pagesPackage/newAddress/newAddress?mode=6&address=${encodeURIComponent(JSON.stringify(item))}`
+        url: `/pagesActivity/newAddress/newAddress?mode=6&address=${encodeURIComponent(JSON.stringify(item))}`
       })
     },
 

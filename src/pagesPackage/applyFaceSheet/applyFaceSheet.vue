@@ -527,7 +527,7 @@ export default {
     },
     onSelectAdress() {
       uni.navigateTo({
-        url: `/pagesPackage/sendAddressBook/sendAddressBook?mode=9`
+        url: `/pagesActivity/sendAddressBook/sendAddressBook?mode=9`
       })
     },
     onShowArea() {

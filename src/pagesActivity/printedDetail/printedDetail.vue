@@ -9,37 +9,35 @@
         <view class="copy-img"></view>
         <text style="font-size: 22rpx; color: #999">复制</text>
       </view>
-      <view class="num1">{{ orderInfo.bigpen === null ? '密文数据不影响打印' : orderInfo.bigpen }}</view>
-      <view class="top_item">{{ orderInfo.bagPackage }}</view>
+      <view class="num1">{{
+        orderInfo.bigpen === null || orderInfo.bigpen === '' || orderInfo.bigpen === ' '
+          ? '密文数据不影响打印'
+          : orderInfo.bigpen
+      }}</view>
+      <view class="top_item">{{ orderInfo.bagPackage || '' }}</view>
       <view class="top_item1">{{ orderInfo.modifyDate ? formatDateChange(orderInfo.modifyDate) : '' }}</view>
     </view>
-
     <printDetail
       id="printDetail"
       ref="printDetail"
       :print="print"
       :list="list"
-      :orderIncrementList="orderIncrementList"
       :billInfo="billInfo"
       :order-info="orderInfo"
-      :from="from"
       :goods-info="goodsInfo"
+      :print-date-time="printDateTime"
       :sub-list="subList"
-      @edit="editOrder"
+      :from="from"
       @submit="submitEvent"
       @more="moreEvent"
+      @express="expressEvent"
       @openEface="openEfaceEvent"
       @printer="printerEvent"
-      @hasBillPrint="hasBillPrintEvent"
-      @cancelProxyOrder="cancelProxyOrder"
+      @resend="onResend"
+      @rePrinter="rePrinterEvent"
     ></printDetail>
     <!-- 更多操作 -->
-    <moreOperations
-      ref="moreOperationsRef"
-      :supplierItem="supplierItem"
-      @refresh="refreshEvent"
-      @print="printDetail"
-    ></moreOperations>
+    <moreOperations ref="moreOperationsRef" @print="detailRepeatEvent"></moreOperations>
     <print-pop
       v-if="printPopVisible"
       ref="printPop"
@@ -50,7 +48,6 @@
       :isBatchPrint="isBatchPrint"
       :isGetMail="isGetMail"
       :isSafeArea="true"
-      :is-courier="isCourier"
       @close="closePrintPop"
     ></print-pop>
     <privacy-pop></privacy-pop>
@@ -60,12 +57,8 @@
 <script>
 import moreOperations from '@/components/moreOperations/moreOperations'
 import printDetail from '../components/printDetail/printDetail'
-import { cancelProxyOrder } from '@/utils/service'
-import {
-  selectOrderInfoV2
-} from '@/api/print/print'
+import { selectOrderInfoV2 } from '@/api/print/print'
 import wxbarcode from '@/components/barcode/index'
-import { event } from '@/utils/util'
 import PrivacyPop from '@/components/privacyPop/privacyPopup.vue'
 import printPop from '@/components/print-pop/print-pop.vue'
 
@@ -81,7 +74,6 @@ export default {
   },
   data() {
     return {
-      isCourier: false,
       btnList: [
         {
           name: '立即打印',
@@ -95,11 +87,11 @@ export default {
       isGetMail: false,
       isRepeat: false,
       isBatchPrint: false,
-      orderIncrementList: [],
+      repeat: true,
       width: 424,
       height: 70,
       list: [],
-      print: true,
+      print: false,
       orderInfo: {
         billCode: '',
         bigpen: '',
@@ -107,15 +99,14 @@ export default {
         modifyDate: ''
       },
       goodsInfo: [],
+      printDateTime: [],
       subList: {
         shopName: '',
         staffName: '',
         printDateTime: []
       },
-      billInfo: {},
       from: '',
-      supplierItem: null,
-      // 选择的供货商信息
+      billInfo: {},
       orderFromOptions: [
         {
           value: 'TaoBao',
@@ -144,6 +135,10 @@ export default {
         {
           value: 'BeiBei',
           label: '贝贝网'
+        },
+        {
+          value: 'LuBan',
+          label: '抖音'
         },
         {
           value: 'MoGuJie',
@@ -186,16 +181,13 @@ export default {
           label: '门店'
         },
         {
-          value: 'LuBan',
-          label: '抖音'
-        },
-        {
           value: 'OpenKDGJ',
           label: '自主对接'
         }
       ]
     }
   },
+  onReady() {},
   /**
    * 用户点击右上角分享
    */
@@ -204,9 +196,9 @@ export default {
     url = `/pagesPackage/orderWay/index?billCode=${this.orderInfo.billCode}&expressNo=${
       this.orderInfo.expressNo
     }&phone=${this.orderInfo.sendMobile || this.orderInfo.recMobile}`
-    // url = '/pages/index/index?billCode=' + this.orderInfo.billCode;
+    // url = '/pagesPackage/orderWay/index?billCode=' + this.orderInfo.billCode;
     return {
-      title: `运单号：${this.orderInfo.billCode}`,
+      title: this.orderInfo.billCode ? `运单号：${this.orderInfo.billCode}` : '中通快递管家',
       path: url,
       imageUrl: 'https://fscdn.zto.com/fs21/M00/8D/21/CgRRhWOYR36ANdBgAALfPM5H5Xc441.png',
       success(res) {
@@ -214,30 +206,22 @@ export default {
       }
     }
   },
-  onReady() {},
-  onLoad(options) {
-    // 获取页面传递的订单数据
-    console.log('订单信息', JSON.parse(decodeURIComponent(options.list)))
+  async onLoad(options) {
+    console.log(JSON.parse(decodeURIComponent(options.list)))
     // 获得moreOperations组件
     // this.moreOperations = this.$refs.moreOperations;
     if (options.list) {
+      const list = JSON.parse(decodeURIComponent(options.list))
       this.setData({
-        list: [JSON.parse(decodeURIComponent(options.list))],
+        list: [list],
         from: options.from || ''
       })
-    }
 
-    this.get_page_data()
+      this._get_page_data()
+    }
   },
   onShow() {
-    // const pages = getCurrentPages()
-    // const currPage = pages[pages.length - 1]
-    // if (currPage.data.supplierItem == undefined || currPage.data.supplierItem == '') {
-    // } else {
-    //   this.supplierItem = currPage.data.supplierItem
-    // }
-    this.supplierItem = uni.getStorageSync('selectedSupplier') || null
-    this.get_page_data()
+    this.selectIncrement = uni.getStorageSync('selectIncrement') || []
   },
   methods: {
     closePrintPop() {
@@ -246,12 +230,76 @@ export default {
     formatDateChange(date) {
       return utils.formatTime(new Date(date))
     },
-    hasBillPrintEvent() {
-      this.$refs.moreOperationsRef.onRepeat({
-        repeat: true
+    // 获取页面数据
+    async _get_page_data() {
+      const list = this.list
+
+      try {
+        const res = await selectOrderInfoV2({
+          id: list[0].kdgjOrderId,
+          shopId: list[0].shopId
+        })
+        console.log(res, 123456)
+
+        if (res.status) {
+          const orderInfo = res.result.orderInfo
+          orderInfo.platformId = this.formatOrder(orderInfo.platformId)
+          orderInfo.shopName = res.result.shopName
+          this.setData(
+            {
+              billInfo: res.result.billInfo,
+              orderInfo,
+              goodsInfo: res.result.goodsInfo,
+              subList: {
+                shopName: res.result.shopName,
+                staffName: res.result.staffName,
+                printDateTime: res.result.printDateTime
+              }
+            },
+            () => {
+              if (this.orderInfo.billCode) {
+                wxbarcode.barcode('barcode', this.orderInfo.billCode, this.width, this.height)
+              }
+            }
+          )
+        }
+      } catch (err) {
+        console.warn('订单详情', err)
+      }
+    },
+
+    // 更多
+    moreEvent() {
+      this.$refs.moreOperationsRef.onMore({
+        ind: '',
+        submit: true,
+        eface: !!this.orderInfo.billCode,
+        repeat: true,
+        list: this.list,
+        canShowFaceBtn: false
       })
     },
-    printDetail(e) {
+
+    // 查看物流
+    expressEvent(e) {
+      var billCode = this.list[0] && this.list[0].billCode // 运单号为空不可跳
+
+      if (billCode) {
+        uni.navigateTo({
+          url: `/pagesPackage/orderWay/index?billCode=${billCode}&expressNo=${this.list[0].expressNo || ''}&phone=${this
+            .list[0].sendMobile || this.list[0].recMobile}`
+        })
+      } // wx.navigateTo({
+      //   url: '../common/tracks/track?info=' + JSON.stringify(this.list[0]),
+      // })
+    },
+
+    // 提交给快递员
+    submitEvent() {
+      this.$refs.moreOperationsRef.onSubmitToExpressor()
+    },
+    // 原单重打
+    rePrinterEvent(e) {
       console.log(e)
       if (e.isCourier) {
         this.btnList = [
@@ -283,122 +331,44 @@ export default {
       this.isBatchPrint = e.isBatchPrint || false
       this.isRepeat = e.isRepeat || false
       this.printPopVisible = true
-      // this.$refs.printDetail.handleSurePrint(e)
     },
-    // 撤回订单
-    cancelProxyOrder() {
-      const that = this
-      uni.showModal({
-        title: '提示',
-        content: `确定要撤回吗？订单撤回后供
-货商将不可以再打印`,
-        cancelText: '取消',
-        confirmText: '撤回订单',
-        cancelColor: '#333333',
-        confirmColor: '#0659EE',
-        success(res) {
-          if (res.confirm) {
-            cancelProxyOrder({
-              cancelOrderRequest: JSON.stringify({
-                id: that.orderInfo.id,
-                reason: '买家取消订单了'
-              })
-            }).then(res => {
-              if (res.status) {
-                uni.showToast({
-                  title: '撤回代理订单成功!',
-                  icon: 'none',
-                  mask: true
-                })
-                event.trigger('REFRESH-PRINTING')
-                uni.navigateBack({
-                  delta: 1
-                })
-              } else {
-                uni.showToast({
-                  title: res.message,
-                  icon: 'none',
-                  mask: true
-                })
-              }
-            })
-          } else if (res.cancel) {
+    // 原单重打
+    detailRepeatEvent(e) {
+      this.$refs.printDetail.handleSureReprint(e)
+    },
+    // 弹出电子面单账户
+    openEfaceEvent() {
+      console.log(e)
+      if (e.isCourier) {
+        this.btnList = [
+          {
+            name: '确认',
+            event: 'courier',
+            active: true
           }
-        }
-      })
-    },
-
-    // 编辑快递
-    editOrder() {
-      uni.navigateTo({
-        url: `/pagesPackage/editExpress/editExpress?list=${JSON.stringify({
-          kdgjOrderId: this.orderInfo.id,
-          ...this.orderInfo
-        })}`
-      })
-    },
-
-    // 加载页面
-    async get_page_data(submitted) {
-      this.selectIncrement = uni.getStorageSync('selectIncrement') || []
-      // 提交给协议快递员成功后隐藏提交按钮
-      if (submitted) {
-        this.setData({
-          'list[0].platStatus': '1'
-        })
+        ]
+      } else if (e.isGetMail) {
+        this.btnList = [
+          {
+            name: '立即取号',
+            event: 'print',
+            active: true
+          }
+        ]
+      } else {
+        this.btnList = [
+          {
+            name: '立即打印',
+            event: 'print',
+            active: true
+          }
+        ]
       }
-
-      const list = this.list[0]
-      console.log('list数据：', this.list[0])
-      try {
-        const res = await selectOrderInfoV2({
-          id: list.kdgjOrderId,
-          shopId: list.shopId,
-          plateFormID: list.plateFormID
-        })
-
-        if (res.status) {
-          const orderInfo = res.result.orderInfo
-          orderInfo.platformCode = orderInfo.platformId
-          orderInfo.platformId = this.formatOrder(orderInfo.platformId)
-          orderInfo.shopName = res.result.shopName || ''
-          this.setData(
-            {
-              billInfo: res.result.billInfo || {},
-              orderInfo,
-              goodsInfo: res.result.goodsInfo,
-              orderIncrementList: res.result.orderIncrementList || [],
-              subList: {
-                shopName: res.result.shopName,
-                staffName: res.result.staffName,
-                printDateTime: res.result.printDateTime ? res.result.printDateTime.join(',').split('\n') : null
-              },
-              'list[0].billCode': orderInfo.billCode,
-              'list[0].isDetail': true
-            },
-            () => {
-              if (this.orderInfo.billCode) {
-                wxbarcode.barcode('barcode', this.orderInfo.billCode, this.width, this.height)
-              }
-            }
-          )
-        }
-      } catch (err) {
-        console.warn('订单详情', err)
-      }
-    },
-
-    // 更多
-    moreEvent() {
-      const list = this.list[0]
-      this.$refs.moreOperationsRef.onMore({
-        ind: '',
-        submit: true,
-        eface: !!this.orderInfo.billCode,
-        repeat: false,
-        list,
-        canShowFaceBtn: false
-      })
+      this.printData = e.data
+      this.isGetMail = e.isGetMail || false
+      this.isBatchPrint = e.isBatchPrint || false
+      this.isRepeat = e.isRepeat || false
+      this.printPopVisible = true
     },
 
     // 订单来源
@@ -417,82 +387,35 @@ export default {
       return orderFrom
     },
 
-    // 取消订单
-    refreshEvent(e) {
-      if (e.detail.refresh_current_page) {
-        this.get_page_data(e.detail.submitted)
-        event.trigger('REFRESH-PRINTING')
-        return
-      }
-
-      event.trigger('REFRESH-PRINTING')
-      uni.navigateBack({
-        delta: 1
-      })
-    },
-
-    // 提交给快递员
-    submitEvent() {
-      this.$refs.moreOperationsRef.onSubmitToExpressor({
-        list: this.list[0]
-      })
-    },
-
-    // 弹出电子面单账户
-    openEfaceEvent(e) {
-      console.log(e)
-      if (e.isCourier) {
-        this.btnList = [
-          {
-            name: '确认',
-            event: 'courier',
-            active: true
-          }
-        ]
-      } else if (e.isGetMail) {
-        this.btnList = [
-          {
-            name: '立即取号',
-            event: 'print',
-            active: true
-          }
-        ]
-      } else {
-        this.btnList = [
-          {
-            name: '立即打印',
-            event: 'print',
-            active: true
-          }
-        ]
-      }
-      this.printData = e.data
-      this.isGetMail = e.isGetMail || false
-      this.isBatchPrint = e.isBatchPrint || false
-      this.isRepeat = e.isRepeat || false
-      this.isCourier = e.isCourier || false
-      this.printPopVisible = true
-      // this.$refs.moreOperationsRef.onGetFaceList({
-      //   print_select_eface: true,
-      //   data: list
-      // })
-    },
-
     // 弹出打印机列表
     printerEvent(e) {
-      if (e.detail.devices.length > 1) {
-        this.$refs.moreOperationsRef.onPrinter(e)
-      } else {
-        this.$refs.moreOperationsRef.onPrinterLink(e)
-      }
+      this.$refs.moreOperationsRef.onGetFaceList({
+        print_select_eface: true
+      })
+      // if (e.detail.devices.length > 1) {
+      //     this.$refs.moreOperationsRef.onPrinter(e);
+      // } else {
+      //     this.$refs.moreOperationsRef.onPrinterLink(e);
+      // }
+    },
+
+    // 再寄一单
+    onResend() {
+      const info = this.list[0] // 获取订单的唯一标识符和订单所在的店铺的唯一标识符
+
+      const param = {
+        id: info.kdgjOrderId,
+        shopId: info.shopId
+      } // 进入“寄快递”页面，并把订单信息传参
+
+      uni.navigateTo({
+        url: `/pagesPackage/newOrder/newOrder?info=${JSON.stringify(param)}`
+      })
     },
 
     copyValue(value) {
       utils.copyValue(value)
       console.log('占位：函数 copyValue 未声明')
-    },
-    refreshData() {
-      this.get_page_data()
     }
   }
 }
@@ -535,8 +458,8 @@ export default {
   box-sizing: border-box;
 }
 
-.top_item {
-  border-right: 1px solid #e6e6e6;
+.top_item1 {
+  border-left: 1px solid #e6e6e6;
 }
 
 .barcode {

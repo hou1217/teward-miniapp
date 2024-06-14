@@ -161,10 +161,7 @@ import {
   wxGetUserInfo,
   login
 } from '../../utils/service.js'
-import {
-  pageAddress,
-  deleteAddressList
-} from '@/api/address'
+import { pageAddress, deleteAddressList } from '@/api/address'
 import { isBlank, isMobile, isMobileOrTelAndVirtualTel, changeTel } from '../../utils/util'
 
 const app = getApp()
@@ -461,7 +458,7 @@ export default {
       if (!loginRes) return
 
       uni.navigateTo({
-        url: `/pagesPackage/newAddress/newAddress?mode=5`
+        url: `/pagesActivity/newAddress/newAddress?mode=5`
       })
     },
 
@@ -503,7 +500,7 @@ export default {
 
       // const item = e.currentTarget.dataset.item;
       uni.navigateTo({
-        url: `/pagesPackage/newAddress/newAddress?mode=7&address=${encodeURIComponent(JSON.stringify(item))}`
+        url: `/pagesActivity/newAddress/newAddress?mode=7&address=${encodeURIComponent(JSON.stringify(item))}`
       })
     },
 

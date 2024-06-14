@@ -222,15 +222,6 @@
         }
       },
       {
-        "path": "newAddress/newAddress",
-        "style": {
-          "enablePullDownRefresh": false,
-          "navigationBarTitleText": "",
-          "navigationBarTextStyle": "black",
-          "navigationBarBackgroundColor": "#F5F8FC"
-        }
-      },
-      {
         "path": "objectInfo/objectInfo",
         "style": {
           "enablePullDownRefresh": false,
@@ -275,18 +266,6 @@
         "path": "center/page/addPrinter/addPrinter",
         "style": {
           "navigationBarTitleText": "添加蓝牙打印机",
-          "enablePullDownRefresh": false
-        }
-      },
-      {
-        "path": "printingDetail/printingDetail",
-        "style": {
-          "enablePullDownRefresh": false
-        }
-      },
-      {
-        "path": "printedDetail/printedDetail",
-        "style": {
           "enablePullDownRefresh": false
         }
       },
@@ -365,28 +344,6 @@
           }
         },
         {
-          "path": "sendAddressBook/sendAddressBook",
-          "style": {
-            "navigationBarBackgroundColor": "#fff",
-            "navigationBarTextStyle": "black",
-            "navigationBarTitleText": "寄件人地址簿",
-            "enablePullDownRefresh": true
-          }
-        },
-        {
-          "path": "receiveAddressBook/receiveAddressBook",
-          "style": {
-            "navigationBarBackgroundColor": "#fff",
-            "navigationBarTextStyle": "black",
-            "navigationBarTitleText": "收件人地址簿",
-            "enablePullDownRefresh": true
-          }
-        },
-        {
-          "path": "bill-detail/bill-detail",
-          "style": {}
-        },
-        {
           "path": "abnormal/abnormalSettings",
           "style": {
             "navigationBarTitleText": "自定义异常配置",
@@ -432,10 +389,6 @@
           }
         },
         {
-          "path": "myBuys/myBuys",
-          "style": {}
-        },
-        {
           "path": "staffList/staffList",
           "style": {
             "navigationBarBackgroundColor": "#fff",
@@ -448,13 +401,6 @@
           "style": {
             "navigationBarBackgroundColor": "#fff",
             "navigationBarTextStyle": "black"
-          }
-        },
-        {
-          "path": "problem-detail/index",
-          "style": {
-            "enablePullDownRefresh": false,
-            "navigationBarTitleText": "问题件详情"
           }
         },
         {
@@ -575,10 +521,6 @@
             "navigationBarTextStyle": "black",
             "enablePullDownRefresh": false
           }
-        },
-        {
-          "path": "privacyPolicy/privacyPolicy",
-          "style": {}
         },
         {
           "path": "wechatSalesmen/salesmen",
@@ -901,6 +843,63 @@
             "enablePullDownRefresh": false,
             "navigationBarTitleText": "请选择要申请的面单"
           }
+        },
+        {
+          "path": "privacyPolicy/privacyPolicy",
+          "style": {
+            "navigationBarBackgroundColor": "#fff",
+            "navigationBarTextStyle": "black"
+          }
+        },
+        {
+          "path": "receiveAddressBook/receiveAddressBook",
+          "style": {
+            "navigationBarBackgroundColor": "#fff",
+            "navigationBarTextStyle": "black",
+            "navigationBarTitleText": "收件人地址簿",
+            "enablePullDownRefresh": true
+          }
+        },
+        {
+          "path": "sendAddressBook/sendAddressBook",
+          "style": {
+            "navigationBarBackgroundColor": "#fff",
+            "navigationBarTextStyle": "black",
+            "navigationBarTitleText": "寄件人地址簿",
+            "enablePullDownRefresh": true
+          }
+        },
+        {
+          "path": "newAddress/newAddress",
+          "style": {
+            "enablePullDownRefresh": false,
+            "navigationBarTitleText": "",
+            "navigationBarTextStyle": "black",
+            "navigationBarBackgroundColor": "#F5F8FC"
+          }
+        },
+        {
+          "path": "printedDetail/printedDetail",
+          "style": {
+            "enablePullDownRefresh": false
+          }
+        },
+        {
+          "path": "printingDetail/printingDetail",
+          "style": {
+            "enablePullDownRefresh": false
+          }
+        },
+        {
+          "path": "problem-detail/index",
+          "style": {
+            "enablePullDownRefresh": false,
+            "navigationBarTitleText": "问题件详情"
+          }
+        },
+        {
+          "path": "bill-detail/bill-detail",
+          "style": {}
         }
       ]
     },

@@ -346,7 +346,7 @@ export default {
       if (!loginRes) return
 
       uni.navigateTo({
-        url: '/pagesPackage/sendAddressBook/sendAddressBook?mode=8'
+        url: '/pagesActivity/sendAddressBook/sendAddressBook?mode=8'
       })
     },
 
@@ -358,7 +358,7 @@ export default {
       if (!loginRes) return
 
       uni.navigateTo({
-        url: '/pagesPackage/receiveAddressBook/receiveAddressBook?mode=1'
+        url: '/pagesActivity/receiveAddressBook/receiveAddressBook?mode=1'
       })
     },
 
@@ -539,7 +539,7 @@ export default {
      */
     addSendAddress() {
       uni.navigateTo({
-        url: '/pagesPackage/newAddress/newAddress?mode=1&addressType=1'
+        url: '/pagesActivity/newAddress/newAddress?mode=1&addressType=1'
       })
     },
 
@@ -557,7 +557,7 @@ export default {
         phone: sendMobile
       }
       uni.navigateTo({
-        url: `/pagesPackage/newAddress/newAddress?mode=6&addressType=2&address=${encodeURIComponent(
+        url: `/pagesActivity/newAddress/newAddress?mode=6&addressType=2&address=${encodeURIComponent(
           JSON.stringify(address)
         )}`
       })
@@ -575,7 +575,7 @@ export default {
         return
       }
       uni.navigateTo({
-        url: '/pagesPackage/newAddress/newAddress?mode=3'
+        url: '/pagesActivity/newAddress/newAddress?mode=3'
       })
     },
 
@@ -601,7 +601,7 @@ export default {
      */
     addReceiveAddress() {
       uni.navigateTo({
-        url: '/pagesPackage/newAddress/newAddress?mode=3&addressType=3'
+        url: '/pagesActivity/newAddress/newAddress?mode=3&addressType=3'
       })
     },
 
@@ -620,7 +620,7 @@ export default {
         index
       }
       uni.navigateTo({
-        url: `/pagesPackage/newAddress/newAddress?mode=2&addressType=5&address=${encodeURIComponent(
+        url: `/pagesActivity/newAddress/newAddress?mode=2&addressType=5&address=${encodeURIComponent(
           JSON.stringify(addresser)
         )}`
       })
