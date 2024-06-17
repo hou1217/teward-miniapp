@@ -180,8 +180,8 @@ export default {
       selectH: 0,
       btnText: '近31天',
       dateType: 'last_month',
-      stateName: '待核销',
-      status: 1,
+      stateName: '订单状态',
+      status: null,
       channelType: [],
       channelName: '订单来源',
       range: [
@@ -259,7 +259,6 @@ export default {
       setTimeout(() => {
         this.mescroll && this.mescroll.scrollTo(0)
         this.mescroll && this.mescroll.triggerDownScroll()
-        this.isFistLoading = false
       }, 200)
       // } else if (this.isLogin && !this.isFistLoading) {
       //   this.mescroll && this.mescroll.scrollTo(0)
@@ -345,6 +344,7 @@ export default {
     },
     getList() {
       if (!this.hasAuth) return
+      this.isFistLoading = false
       let rangeTime = JSON.parse(JSON.stringify(this.range))
       if (Array.isArray(rangeTime) && rangeTime.length === 1) {
         const date = rangeTime[0]
@@ -438,7 +438,7 @@ export default {
           this.selectH = 44 * 2
         }
       } else if (e === 1) {
-        this.selectH = 118 * 4
+        this.selectH = 118 * 5
       } else if (e === 2) {
         this.selectH = 118 * 3 + 140
       }

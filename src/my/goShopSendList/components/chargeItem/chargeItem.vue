@@ -3,7 +3,7 @@
     <view class="topView">
       <view class="topView-header">
         <view class="topView-header-info"
-          >{{ getChannelName(item) }} | {{ item.orderCreateDate }}
+          >{{ getChannelName(item) }} | {{ getFormatTime(item.orderCreateDate) }}
           <view v-if="item.enableFreightInsurance" class="topView-header-tag">运费险</view></view
         >
         <view class="topView-header-status" :class="getStatusClass(item) ? getStatusClass(item) : ''">{{
@@ -38,7 +38,7 @@
 
     <view class="bottomView">
       <view class="cancel-btn" @tap.stop="cancelOrder">取消订单</view>
-      <view v-if="item.orderStatus === 1 && index === 1" class="action-btn" @tap.stop="goVerificationSendCode"
+      <view v-if="item.orderStatus === 0 && index === 1" class="action-btn" @tap.stop="goVerificationSendCode"
         >核销寄件码</view
       >
       <view v-if="item.orderStatus === 2 && index === 1" class="action-btn" @tap.stop="goRecordingOrder">录单</view>
@@ -64,6 +64,7 @@
 <script>
 import PrintPop from '@/components/print-pop/print-pop.vue'
 import { storeShopOrderPlatform } from '@/constants/constants'
+import dayjs from 'dayjs'
 
 export default {
   name: 'chargeItem',
@@ -141,6 +142,10 @@ export default {
   },
   computed: {},
   methods: {
+    getFormatTime(time) {
+      if (!time) return ''
+      return dayjs(time).format('YYYY-MM-DD HH:mm:ss')
+    },
     reprintOrder() {
       this.printData = [this.item]
       this.isGetMail = false

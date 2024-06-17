@@ -350,6 +350,9 @@ export default {
         } else {
           this.efaceList = this.efaceList.concat(res.list || [])
         }
+        this.efaceList.forEach(item => {
+          this.$set(item, 'electronicType', item.platformType)
+        })
         console.log('this.efaceList=====', this.efaceList)
         if ((!this.efaceList || this.efaceList.length === 0) && this.current === 1) {
           this.close()

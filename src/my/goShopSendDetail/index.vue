@@ -17,7 +17,7 @@
             ></image>
             <view class="no-real-text">未实名</view>
           </view>
-          <view v-else class="sender-info-real">
+          <view v-else class="sender-info-real" @tap.stop="goRealName">
             <image
               class="real-icon"
               src="https://fscdn.zto.com/fs41/M06/3C/31/CgRReWZdj5mAVyQQAAACxtSEFuA574.png"
@@ -56,7 +56,7 @@
     <view class="order-detail-info">
       <view class="order-detail-title">订单信息</view>
       <view v-for="(item, index) in orderDetail.goodsList" :key="index">
-        <view class="order-detail-col">内容品名：{{ item.category }}</view>
+        <view class="order-detail-col">内容品名：{{ item.category || '-' }}</view>
         <view class="order-detail-col">
           <text class="order-detail-col-half">SKU：{{ item.material || '-' }}</text>
           <text class="order-detail-col-half">数量：{{ item.quantity || '-' }}</text>
@@ -65,7 +65,7 @@
       </view>
 
       <view class="order-detail-col">订单号：{{ orderDetail.orderCode }}</view>
-      <view class="order-detail-col">下单时间： {{ orderDetail.orderCreateDate }}</view>
+      <view class="order-detail-col">下单时间： {{ getFormatTime(orderDetail.orderCreateDate) }}</view>
       <view class="order-detail-col">
         <view>订单来源： {{ getChannelName(orderDetail) }}</view>
         <view v-if="orderDetail.enableFreightInsurance" class="topView-header-tag">运费险</view></view
@@ -78,9 +78,11 @@
         <view v-if="orderDetail.orderStatus === 3" class="only-cancel-btn" @tap="cancelOrder">取消订单</view>
         <view v-if="orderDetail.orderStatus !== 3" class="cancel-btn" @tap="cancelOrder">取消订单</view>
         <view v-if="orderDetail.printStatus === 3" class="action-btn" @tap="reprintOrder">原单重打</view>
-        <view v-if="orderDetail.orderStatus === 1" class="action-btn" @tap="goVerificationSendCode">核销寄件码</view>
-        <view v-if="orderDetail.orderStatus === 2" class="action-btn" @tap="goRecordingOrder">录入重量</view>
-        <view v-if="orderDetail.orderStatus === 4" class="action-btn" @tap="printOrder">立即打印</view>
+        <view v-else-if="orderDetail.orderStatus === 1" class="action-btn" @tap="goVerificationSendCode"
+          >核销寄件码</view
+        >
+        <view v-else-if="orderDetail.orderStatus === 2" class="action-btn" @tap="goRecordingOrder">录入重量</view>
+        <view v-else-if="orderDetail.orderStatus === 4" class="action-btn" @tap="printOrder">立即打印</view>
       </view>
     </view>
     <print-pop
@@ -103,6 +105,7 @@
 import { queryOrderDetailApi } from '@/api/storeShopOrder'
 import PrintPop from '@/components/print-pop/print-pop.vue'
 import { storeShopOrderPlatform } from '@/constants/constants'
+import dayjs from 'dayjs'
 
 export default {
   name: 'goShopSendDetail',
@@ -171,6 +174,10 @@ export default {
     this.queryOrderDetail()
   },
   methods: {
+    getFormatTime(time) {
+      if (!time) return ''
+      return dayjs(time).format('YYYY-MM-DD HH:mm:ss')
+    },
     reprintOrder() {
       this.printData = [this.orderDetail]
       this.isGetMail = false
@@ -215,12 +222,21 @@ export default {
       })
     },
     getChannelName(item) {
-      return this.channelArr.filter(i => i.channel === item.partnerId)[0].name
+      const channel = this.channelArr.filter(i => i.channel === item.partnerId)
+      return channel && channel.length > 0 ? channel[0].name : ''
     },
     getStatusName(item) {
       if (item.printStatus === 3) return '已打印'
-      return this.statusArr.filter(i => i.channel === item.orderStatus)[0].name
+      const status = this.statusArr.filter(i => i.channel === item.orderStatus)
+      return status && status.length > 0 ? status[0].name : ''
     },
+    // getChannelName(item) {
+    //   return this.channelArr.filter(i => i.channel === item.partnerId)[0].name
+    // },
+    // getStatusName(item) {
+    //   if (item.printStatus === 3) return '已打印'
+    //   return this.statusArr.filter(i => i.channel === item.orderStatus)[0].name
+    // },
     queryOrderDetail() {
       uni.showLoading()
       queryOrderDetailApi({

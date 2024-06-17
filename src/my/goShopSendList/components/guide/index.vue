@@ -84,11 +84,13 @@ export default {
   },
   methods: {
     goBindSite() {
+      this.close()
       uni.navigateTo({
         url: '/my/assignSite/index'
       })
     },
     goBindShop() {
+      this.close()
       uni.navigateTo({
         url: '/my/shopVersion/index'
       })

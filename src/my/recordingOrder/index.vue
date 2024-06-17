@@ -1,5 +1,5 @@
 <template>
-  <view v-if="isLoading" class="record-item">
+  <view v-if="orderDetail" class="record-item">
     <view class="topView">
       <view class="sender-info">
         <view class="sender-info-header">
@@ -17,7 +17,7 @@
             ></image>
             <view class="no-real-text">未实名</view>
           </view>
-          <view v-else class="sender-info-real">
+          <view v-else class="sender-info-real" @tap.stop="goRealName">
             <image
               class="real-icon"
               src="https://fscdn.zto.com/fs41/M06/3C/31/CgRReWZdj5mAVyQQAAACxtSEFuA574.png"
@@ -123,7 +123,8 @@ export default {
       orderCode: '',
       platformId: 'sendToStoreApp',
       imageUrl: '',
-      isLoading: false
+      isLoading: false,
+      orderDetail: null
     }
   },
   computed: {
@@ -178,7 +179,6 @@ export default {
             return
           }
           console.log(res)
-          this.isLoading = true
           this.orderDetail = res.result
         } else {
           uni.showToast({
@@ -210,9 +210,26 @@ export default {
         })
         return
       }
+      if (!this.orderDetail.isRealName) {
+        uni.showModal({
+          title: '',
+          content: `当前寄件人尚未实名认证，无法继续打印，请先和客户沟通完成实名认证`,
+          showCancel: false,
+          confirmText: '我知道了',
+          confirmColor: '#006aff',
+          success(res) {
+            if (res.confirm) {
+              uni.navigateTo({
+                url: '/my/realName/storeShopOrderRealName'
+              })
+            }
+          }
+        })
+      }
       weightOrderApi({
         weight: this.currentWeight,
         electronicAccount: this.selectSheet,
+        platformId: 'sendToStoreApp',
         orderCode: this.orderCode,
         proof: this.imageUrl
       }).then(res => {

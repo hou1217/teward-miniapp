@@ -17,7 +17,7 @@
             ></image>
             <view class="no-real-text">未实名</view>
           </view>
-          <view v-else class="sender-info-real">
+          <view v-else class="sender-info-real" @tap.stop="goRealName">
             <image
               class="real-icon"
               src="https://fscdn.zto.com/fs41/M06/3C/31/CgRReWZdj5mAVyQQAAACxtSEFuA574.png"
@@ -115,14 +115,11 @@ export default {
       focus4: false,
       hasError: false,
       orderCode: '',
-      orderDetail: null
+      orderDetail: null,
+      isTaoBao: false
     }
   },
-  computed: {
-    isTaoBao() {
-      return this.orderDetail.partnerId === storeShopOrderPlatform.TAO_BAO
-    }
-  },
+  computed: {},
   onLoad(options) {
     this.orderCode = options.orderCode
     this.queryOrderDetail()
@@ -159,6 +156,7 @@ export default {
           }
           this.orderDetail = res.result
           if (this.orderDetail.partnerId === storeShopOrderPlatform.TAO_BAO) {
+            this.isTaoBao = true
             this.num4 = res.result.vericode[3]
           }
         } else {
@@ -172,6 +170,7 @@ export default {
     },
     inputSendCode(e, type) {
       console.log(e, type)
+      const that = this
       this.hasError = false
       if (type === 'num1') {
         this.num1 = e.detail.value
@@ -210,7 +209,7 @@ export default {
                   success(res) {
                     if (res.confirm) {
                       uni.redirectTo({
-                        url: `/my/recordingOrder/index?orderCode=${this.orderCode}`
+                        url: `/my/recordingOrder/index?orderCode=${that.orderCode}`
                       })
                     }
                   }
@@ -245,7 +244,7 @@ export default {
                   success(res) {
                     if (res.confirm) {
                       uni.redirectTo({
-                        url: `/my/recordingOrder/index?orderCode=${this.orderCode}`
+                        url: `/my/recordingOrder/index?orderCode=${that.orderCode}`
                       })
                     }
                   }
