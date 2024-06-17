@@ -169,17 +169,19 @@ export default {
       if (item.orderStatus === 4) return 'topView-header-status-1'
     },
     getChannelName(item) {
-      return this.channelArr.filter(i => i.channel === item.partnerId)[0].name
+      const channel = this.channelArr.filter(i => i.channel === item.partnerId)
+      return channel && channel.length > 0 ? channel[0].name : ''
     },
     getStatusName(item) {
       if (item.printStatus === 3) return '已打印'
-      return this.statusArr.filter(i => i.channel === item.orderStatus)[0].name
+      const status = this.statusArr.filter(i => i.channel === item.orderStatus)
+      return status && status.length > 0 ? status[0].name : ''
     },
     cancelOrder() {
       uni.navigateTo({
-        url: `/my/orderCancelOrder/index?orderCode=${this.item.orderCode}`
+        url: `/my/orderCancelReason/index?orderCode=${this.item.orderCode}`
       })
-      console.log('goDetail')
+      console.log('cancelOrder')
     },
     goDetail() {
       uni.navigateTo({

@@ -67,8 +67,8 @@
       <view class="order-detail-col">订单号：{{ orderDetail.orderCode }}</view>
       <view class="order-detail-col">下单时间： {{ orderDetail.orderCreateDate }}</view>
       <view class="order-detail-col">
-        <view>订单来源： {{ getChannelName(orderDetail)</view>
-        }}<view v-if="orderDetail.enableFreightInsurance" class="topView-header-tag">运费险</view></view
+        <view>订单来源： {{ getChannelName(orderDetail) }}</view>
+        <view v-if="orderDetail.enableFreightInsurance" class="topView-header-tag">运费险</view></view
       >
       <view class="order-detail-col">订单状态： {{ getStatusName(orderDetail) }}</view>
       <view v-if="orderDetail.orderStatus !== 1" class="order-detail-col">核销码： {{ orderDetail.vericode }}</view>
@@ -78,35 +78,9 @@
         <view v-if="orderDetail.orderStatus === 3" class="only-cancel-btn" @tap="cancelOrder">取消订单</view>
         <view v-if="orderDetail.orderStatus !== 3" class="cancel-btn" @tap="cancelOrder">取消订单</view>
         <view v-if="orderDetail.printStatus === 3" class="action-btn" @tap="reprintOrder">原单重打</view>
-        <view v-else-if="orderDetail.orderStatus === 1" class="action-btn" @tap="goVerificationSendCode"
-          >核销寄件码</view
-        >
-        <view v-else-if="orderDetail.orderStatus === 2" class="action-btn" @tap="goRecordingOrder">录入重量</view>
-        <view v-else-if="orderDetail.orderStatus === 4" class="action-btn" @tap="printOrder">立即打印</view>
-        <!--        <view-->
-        <!--          v-if="orderDetail.partnerId !== storeShopOrderPlatform.DOU_YIN && orderDetail.orderStatus === 1"-->
-        <!--          class="only-action-btn"-->
-        <!--          @tap="goVerificationSendCode"-->
-        <!--          >核销寄件码</view-->
-        <!--        >-->
-        <!--        <view-->
-        <!--          v-if="orderDetail.partnerId !== storeShopOrderPlatform.DOU_YIN && orderDetail.orderStatus === 2"-->
-        <!--          class="only-action-btn"-->
-        <!--          @tap="goRecordingOrder"-->
-        <!--          >录入重量</view-->
-        <!--        >-->
-        <!--        <view-->
-        <!--          v-if="orderDetail.partnerId !== storeShopOrderPlatform.DOU_YIN && orderDetail.orderStatus === 4"-->
-        <!--          class="only-action-btn"-->
-        <!--          @tap="printOrder"-->
-        <!--          >立即打印</view-->
-        <!--        >-->
-        <!--        <view-->
-        <!--          v-if="orderDetail.partnerId !== storeShopOrderPlatform.DOU_YIN && orderDetail.printStatus === 3"-->
-        <!--          class="only-action-btn"-->
-        <!--          @tap="reprintOrder"-->
-        <!--          >原单重打</view-->
-        <!--        >-->
+        <view v-if="orderDetail.orderStatus === 1" class="action-btn" @tap="goVerificationSendCode">核销寄件码</view>
+        <view v-if="orderDetail.orderStatus === 2" class="action-btn" @tap="goRecordingOrder">录入重量</view>
+        <view v-if="orderDetail.orderStatus === 4" class="action-btn" @tap="printOrder">立即打印</view>
       </view>
     </view>
     <print-pop

@@ -626,7 +626,10 @@ export default {
     },
     open(e) {
       this.$nextTick(async () => {
-        if (!this.isRepeat && !(this.printData.length === 1 && this.printData[0].billInfo)) {
+        if (
+          !this.isRepeat &&
+          !(this.printData.length === 1 && (this.printData[0].billInfo || this.printData[0].billCode))
+        ) {
           await this.getSheet()
         }
         if (this.isBatchPrint || this.isRepeat) {

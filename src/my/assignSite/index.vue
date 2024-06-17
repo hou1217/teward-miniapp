@@ -1,7 +1,7 @@
 <template>
   <view class="container">
     <view class="box-c">
-      <view class="title">可登录三方门店APP查询门店编码（如：兔喜生活APP-我的-网点编码）</view>
+      <view class="title">请正确填写门店合作交件网点，如若有误，将会影响门店寄件结算！</view>
       <!-- 网点编码 -->
       <view class="phone" @tap.stop="reSelectSite">
         <view class="phone-left">
@@ -337,7 +337,7 @@ export default {
       if (this.isFirstSure) return
       console.log('----siteValidator:', this.bindSiteObj)
       if (!this.bindSiteObj.siteCode) {
-        this.$set(this.errMsgObj, 'errName', '请输入交件网点')
+        this.$set(this.errMsgObj, 'errName', '请选择交件网点')
         return
       }
       this.$set(this.errMsgObj, 'errName', null)

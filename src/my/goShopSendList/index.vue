@@ -180,8 +180,8 @@ export default {
       selectH: 0,
       btnText: '近31天',
       dateType: 'last_month',
-      stateName: '订单状态',
-      status: null,
+      stateName: '待核销',
+      status: 1,
       channelType: [],
       channelName: '订单来源',
       range: [
@@ -256,8 +256,6 @@ export default {
       //   mask: true
       // })
       await this.getCustomerInfo()
-      if (this.boundStoreList.length === 0 || this.deliverSiteList.length === 0 || this.platformList.length === 0)
-        return
       setTimeout(() => {
         this.mescroll && this.mescroll.scrollTo(0)
         this.mescroll && this.mescroll.triggerDownScroll()
@@ -346,10 +344,7 @@ export default {
       this.mescroll.resetUpScroll()
     },
     getList() {
-      console.log(this.channelType)
-      console.log(this.channelName)
-      console.log(this.status)
-      console.log(this.stateName)
+      if (!this.hasAuth) return
       let rangeTime = JSON.parse(JSON.stringify(this.range))
       if (Array.isArray(rangeTime) && rangeTime.length === 1) {
         const date = rangeTime[0]
@@ -358,30 +353,32 @@ export default {
         const temp = dayjs(new Date()).format('YYYY-MM-DD')
         rangeTime = [temp, temp]
       }
+      rangeTime = [dayjs(rangeTime[0]).format('YYYY-MM-DD 00:00:00'), dayjs(rangeTime[1]).format('YYYY-MM-DD 23:59:59')]
+      console.log('rangeTime========', rangeTime)
       queryListApi({
         current: this.pageNum,
         pageSize: this.pageSize,
-        startDate: new Date(rangeTime[0]),
-        endDate: new Date(rangeTime[1]),
+        startDate: rangeTime[0],
+        endDate: rangeTime[1],
         nameAndMobile: this.search,
         orderStatus: this.status,
         printStatus: this.activeTopIndex,
-        partnerId: this.channelType
+        partnerIdList: this.channelType
       })
         .then(res => {
           if (res.status) {
-            this.total = res.result.total
+            this.total = res.total
             setTimeout(() => {
               if (this.pageNum === 1) {
-                this.listData = res.result.list || []
+                this.listData = res.list || []
               } else {
-                this.listData = this.listData.concat(res.result.list)
+                this.listData = this.listData.concat(res.list)
               }
-              this.mescroll.endByPage(this.listData.length, res.result.total)
+              this.mescroll.endByPage(this.listData.length, Math.ceil(this.total / this.pageSize))
             }, 500)
           } else {
             setTimeout(() => {
-              this.mescroll.endByPage(this.listData.length, this.total)
+              this.mescroll.endByPage(this.listData.length, Math.ceil(this.total / this.pageSize))
             }, 500)
             uni.showToast({
               title: res.message,
@@ -392,7 +389,7 @@ export default {
         })
         .catch(err => {
           uni.hideLoading()
-          this.mescroll.endByPage(0, 0)
+          this.mescroll.endByPage(this.listData.length, Math.ceil(this.total / this.pageSize))
         })
     },
     // 无数据时 展现 邀请下单按钮 点击 跳转邀请下单

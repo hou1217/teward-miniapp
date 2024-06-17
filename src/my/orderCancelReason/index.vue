@@ -10,7 +10,7 @@
     </view>
     <view class="reason-list">
       <view v-for="(item, index) in reasonList" :key="index" class="reason-col" @tap="reasonChange(index)">
-        <view class="reason-col-left">{{ item.remark }}</view>
+        <view class="reason-col-left">{{ item.desc }}</view>
         <view class="reason-col-right">
           <zto-radio :checked="item.checked" checkedNoBorder></zto-radio>
         </view>
@@ -38,37 +38,37 @@ export default {
       showTips: true,
       orderId: '',
       selectReason: null,
-      reasonList: [],
-      reasonDefaultList: [
-        {
-          remark: '客户取消',
-          cancelType: 22
-        },
-        {
-          remark: '下错单',
-          cancelType: 23
-        },
-        {
-          remark: '运费贵',
-          cancelType: 24
-        },
-        {
-          remark: '客户联系不上',
-          cancelType: 25
-        },
-        {
-          remark: '不符合中通寄递标准',
-          cancelType: 26
-        },
-        {
-          remark: '揽收时间无法达成一致',
-          cancelType: 27
-        },
-        {
-          remark: '重复订单',
-          cancelType: 21
-        }
-      ]
+      reasonList: []
+      // reasonDefaultList: [
+      //   {
+      //     remark: '客户取消',
+      //     cancelType: 22
+      //   },
+      //   {
+      //     remark: '下错单',
+      //     cancelType: 23
+      //   },
+      //   {
+      //     remark: '运费贵',
+      //     cancelType: 24
+      //   },
+      //   {
+      //     remark: '客户联系不上',
+      //     cancelType: 25
+      //   },
+      //   {
+      //     remark: '不符合中通寄递标准',
+      //     cancelType: 26
+      //   },
+      //   {
+      //     remark: '揽收时间无法达成一致',
+      //     cancelType: 27
+      //   },
+      //   {
+      //     remark: '重复订单',
+      //     cancelType: 21
+      //   }
+      // ]
     }
   },
   computed: {},
@@ -83,17 +83,17 @@ export default {
   methods: {
     getReasonList() {
       getPropertiesFromApollo({
-        apolloKey: 'xcxgateway.cancelReason'
+        apolloKey: 'xcxgateway.sendOrderCancelJson'
       })
         .then(res => {
           if (res.status) {
-            this.reasonList = res.result || this.reasonDefaultList
+            this.reasonList = res.result ? JSON.parse(res.result) : []
           } else {
-            this.reasonList = this.reasonDefaultList
+            this.reasonList = []
           }
         })
         .catch(() => {
-          this.reasonList = this.reasonDefaultList
+          this.reasonList = []
         })
     },
     closeTips() {
@@ -126,8 +126,8 @@ export default {
       uni.showLoading()
       cancelOrderApi({
         orderCode: this.orderCode,
-        cancelType: this.selectReason.cancelType,
-        remark: this.selectReason.remark
+        cancelType: this.selectReason.code,
+        remark: this.selectReason.desc
       }).then(res => {
         uni.hideLoading({
           noConflict: true

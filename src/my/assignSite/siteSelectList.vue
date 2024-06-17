@@ -141,6 +141,14 @@ export default {
   },
   methods: {
     selectSite(item) {
+      if (!item.mobileList || item.mobileList.length === 0) {
+        uni.showToast({
+          title: '该网点未绑定手机号',
+          mask: true,
+          icon: 'none'
+        })
+        return
+      }
       const lastPage = getCurrentPages()[getCurrentPages().length - 2]
       lastPage.$vm.siteSelectChange(item, item.siteCode, item.siteName)
       uni.navigateBack({
@@ -165,12 +173,14 @@ export default {
               } else {
                 this.listData = this.listData.concat(res.result.list)
               }
-              console.log('this.listData===', this.listData)
-              this.mescroll.endByPage(this.listData.length, this.total)
+              console.log('this.listData===', this.listData.length)
+              console.log('this.total===', this.total)
+              console.log('this.mescroll===', this.mescroll)
+              this.mescroll.endByPage(this.listData.length, Math.ceil(this.total / this.pageSize))
             }, 500)
           } else {
             setTimeout(() => {
-              this.mescroll.endByPage(this.listData.length, this.total)
+              this.mescroll.endByPage(this.listData.length, Math.ceil(this.total / this.pageSize))
             }, 500)
             uni.showToast({
               title: res.message,
@@ -181,7 +191,7 @@ export default {
         })
         .catch(err => {
           uni.hideLoading()
-          this.mescroll.endByPage(0, 0)
+          this.mescroll.endByPage(this.listData.length, Math.ceil(this.total / this.pageSize))
         })
     },
     // 初始方法
