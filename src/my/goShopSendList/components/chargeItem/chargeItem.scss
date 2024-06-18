@@ -9,6 +9,23 @@
 
   font-size: 30rpx;
   // box-shadow: 0 0 14rpx 0 #d4dae5;
+  .bill-code {
+    display: flex;
+    align-items: center;
+    background-color: #F5F8FC;
+    padding: 12rpx 24rpx;
+    .code {
+      font-size: 24rpx;
+      color: #1F2835;
+    }
+    .copy {
+      padding-left: 8rpx;
+      .copy-info {
+        width: 28rpx;
+        height: 28rpx;
+      }
+    }
+  }
   .topView {
     width: 100%;
     border-bottom: 1rpx solid #F5F5F6;

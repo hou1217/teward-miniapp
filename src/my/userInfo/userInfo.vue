@@ -373,8 +373,8 @@ export default {
       listDeliverSiteApi({})
         .then(des => {
           if (des.status) {
-            const result = des.result || {}
-            const siteCode = result.siteCode ? result.siteCode : undefined
+            const result = des.result || []
+            const siteCode = result[0] && result[0].siteCode ? result[0].siteCode : undefined
             if (siteCode) {
               uni.navigateTo({
                 url: '/my/assignSite/assignSiteDetail'

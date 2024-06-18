@@ -110,6 +110,7 @@ export default {
     },
     handleInput(e) {
       let val = e.detail.value
+      console.log('handleInput======', val)
       if (this.types === 'weight') {
         val = val
           .replace(/[^\d.]/g, '') // 清除“数字”和“.”以外的字符
@@ -124,9 +125,9 @@ export default {
         } else if (val.indexOf('.') >= 0) {
           val = val.replace(/^()*(\d+)\.(\d\d).*$/, '$1$2.$3') // 只能输入两个小数
         }
-        if (val < this.min) {
-          val = this.min
-        }
+        // if (val < this.min) {
+        //   val = this.min
+        // }
         if (val > this.max) {
           val = this.max
           showTip(`重量需为大于0小于等于${this.max}kg`, '', 2000)
@@ -153,7 +154,10 @@ export default {
           showTip('重量不可以为0KG')
         } else if (num > this.max) {
           val = this.max.toString()
-          showTip('重量最大不可超过100Kg')
+          showTip(`重量最大不可超过${this.max}Kg`)
+        } else if (num < this.min) {
+          val = this.min.toString()
+          showTip(`重量最小不可小于${this.min}Kg`)
         }
       } else if (this.types === 'order') {
         if (num === 0) {

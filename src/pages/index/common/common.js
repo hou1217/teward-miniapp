@@ -201,7 +201,7 @@ export const normal = {
     mtjkey: 'daodianji',
     mustLogin: true,
     checkNetwork: false,
-    icon: 'https://fscdn.zto.com/fs41/M07/71/51/CgRRbWSRNW6ATa9MAAAJfhkvuOc189.png',
+    icon: 'https://fscdn.zto.com/fs8/M01/37/FF/CgRUnWZrr4KAORgvAAAIa1tkzHU990.png',
     title: '到店寄',
     detail: '',
     url: '/my/goShopSendList/index',

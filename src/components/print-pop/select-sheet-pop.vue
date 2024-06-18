@@ -350,6 +350,11 @@ export default {
         } else {
           this.efaceList = this.efaceList.concat(res.list || [])
         }
+        this.efaceList.forEach(item => {
+          this.$set(item, 'electronicAccountType', item.platformType)
+          this.$set(item, 'electronicAccountId', item.electronicAccount)
+          this.$set(item, 'sheetType', 'NORMAL')
+        })
         console.log('this.efaceList=====', this.efaceList)
         if ((!this.efaceList || this.efaceList.length === 0) && this.current === 1) {
           this.close()

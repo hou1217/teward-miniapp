@@ -60,11 +60,7 @@
               <view class="site-col-info">
                 <view class="site-name">{{ item.siteName }}</view>
                 <view class="site-info">
-                  {{
-                    item.mobileList && item.mobileList.length > 0
-                      ? item.mobileList.map(i => i.mobile).join(',')
-                      : 'undefined'
-                  }}
+                  {{ item.sitePhone }}
                   {{ item.siteAddress }}
                 </view>
               </view>
@@ -99,7 +95,7 @@ export default {
         auto: false,
         textLoading: '加载中 ...', // 上拉加载中的文本
         textNoMore: '- 没有更多了 -', // 没有更多数据的提示文本
-        page: { num: 0, size: 6 }, // 默认值
+        page: { num: 0, size: 10 }, // 默认值
         noMoreSize: 5, // 如果列表已无数据,可设置列表的总数量要大于5条才显示无更多数据;
         // 列表第一页无任何数据时,显示的空布局
 
@@ -145,6 +141,14 @@ export default {
   },
   methods: {
     selectSite(item) {
+      if (!item.mobileList || item.mobileList.length === 0) {
+        uni.showToast({
+          title: '该网点未绑定手机号',
+          mask: true,
+          icon: 'none'
+        })
+        return
+      }
       const lastPage = getCurrentPages()[getCurrentPages().length - 2]
       lastPage.$vm.siteSelectChange(item, item.siteCode, item.siteName)
       uni.navigateBack({
@@ -165,23 +169,18 @@ export default {
             this.total = (res.result && res.result.total) || 0
             setTimeout(() => {
               if (this.pageNum === 1) {
-                this.listData = (res.result && res.result.list) || [
-                  {
-                    siteCode: '000333',
-                    siteName: '上海',
-                    mobileList: [{ mobile: '13322221111', mobileId: 'swerwerwer' }],
-                    siteAddress: 'sdfsdfsdfsdfsfd'
-                  }
-                ]
+                this.listData = (res.result && res.result.list) || []
               } else {
                 this.listData = this.listData.concat(res.result.list)
               }
-              console.log('this.listData===', this.listData)
-              this.mescroll.endByPage(this.listData.length, this.total)
+              console.log('this.listData===', this.listData.length)
+              console.log('this.total===', this.total)
+              console.log('this.mescroll===', this.mescroll)
+              this.mescroll.endByPage(this.listData.length, Math.ceil(this.total / this.pageSize))
             }, 500)
           } else {
             setTimeout(() => {
-              this.mescroll.endByPage(this.listData.length, this.total)
+              this.mescroll.endByPage(this.listData.length, Math.ceil(this.total / this.pageSize))
             }, 500)
             uni.showToast({
               title: res.message,
@@ -192,7 +191,7 @@ export default {
         })
         .catch(err => {
           uni.hideLoading()
-          this.mescroll.endByPage(0, 0)
+          this.mescroll.endByPage(this.listData.length, Math.ceil(this.total / this.pageSize))
         })
     },
     // 初始方法

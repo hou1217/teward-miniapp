@@ -1,5 +1,5 @@
 <template>
-  <view class="record-item">
+  <view v-if="orderDetail" class="record-item">
     <view class="topView">
       <view class="sender-info">
         <view class="sender-info-header">
@@ -10,12 +10,19 @@
           <view class="sender-info-name"
             >{{ orderDetail.sendName }} {{ orderDetail.sendMobile || orderDetail.sendPhone }}</view
           >
-          <view class="sender-info-no-real" @tap.stop="goRealName">
+          <view v-if="!orderDetail.isRealName" class="sender-info-no-real" @tap.stop="goRealName">
             <image
               class="no-real-icon"
               src="https://fscdn.zto.com/fs41/M06/3C/31/CgRReWZdj5mAVyQQAAACxtSEFuA574.png"
             ></image>
             <view class="no-real-text">未实名</view>
+          </view>
+          <view v-else class="sender-info-real" @tap.stop="goRealName">
+            <image
+              class="real-icon"
+              src="https://fscdn.zto.com/fs41/M06/3C/31/CgRReWZdj5mAVyQQAAACxtSEFuA574.png"
+            ></image>
+            <view class="real-text">已实名</view>
           </view>
         </view>
         <view class="sender-info-address"
@@ -55,7 +62,7 @@
               <zto-weight-input
                 ref="weight"
                 v-model="currentWeight"
-                :min="0"
+                :min="1"
                 :max="50"
                 @input="handleInput"
               ></zto-weight-input>
@@ -114,8 +121,10 @@ export default {
       currentWeight: 1,
       sendList: [],
       orderCode: '',
-      platformId: 'storeShopOrder',
-      imageUrl: ''
+      platformId: 'sendToStoreApp',
+      imageUrl: '',
+      isLoading: false,
+      orderDetail: null
     }
   },
   computed: {
@@ -163,6 +172,13 @@ export default {
       }).then(res => {
         uni.hideLoading()
         if (res.status) {
+          if (res.result.printStatus === 3 || res.result.orderStatus === 3 || res.result.orderStatus === 4) {
+            uni.redirectTo({
+              url: `/my/goShopSendDetail/index?orderCode=${this.orderCode}`
+            })
+            return
+          }
+          console.log(res)
           this.orderDetail = res.result
         } else {
           uni.showToast({
@@ -174,10 +190,13 @@ export default {
       })
     },
     getDefaultEle() {
-      queryLatestEleNoForPrintApi({ platformId: 'LocalStoreApp' }).then(lastRes => {
+      queryLatestEleNoForPrintApi({ platformId: 'sendToStoreApp' }).then(lastRes => {
         if (lastRes.status) {
           if (lastRes.result) {
             this.selectSheet = lastRes.result
+            this.selectSheet.electronicAccountType = lastRes.result.platformType
+            this.selectSheet.electronicAccountId = lastRes.result.electronicAccount
+            this.selectSheet.sheetType = 'NORMAL'
           } else {
             this.selectSheet = null
           }
@@ -194,9 +213,26 @@ export default {
         })
         return
       }
+      if (!this.orderDetail.isRealName) {
+        uni.showModal({
+          title: '',
+          content: `当前寄件人尚未实名认证，无法继续打印，请先和客户沟通完成实名认证`,
+          showCancel: false,
+          confirmText: '我知道了',
+          confirmColor: '#006aff',
+          success(res) {
+            if (res.confirm) {
+              uni.navigateTo({
+                url: '/my/realName/storeShopOrderRealName'
+              })
+            }
+          }
+        })
+      }
       weightOrderApi({
         weight: this.currentWeight,
         electronicAccount: this.selectSheet,
+        platformId: 'sendToStoreApp',
         orderCode: this.orderCode,
         proof: this.imageUrl
       }).then(res => {

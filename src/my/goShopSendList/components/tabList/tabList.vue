@@ -158,6 +158,11 @@ export default {
       salesTypes: [],
       statusArr: [
         {
+          name: '全部',
+          channel: null,
+          selected: true
+        },
+        {
           name: '待核销',
           channel: 1,
           selected: false

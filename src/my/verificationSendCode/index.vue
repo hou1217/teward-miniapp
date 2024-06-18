@@ -10,12 +10,19 @@
           <view class="sender-info-name"
             >{{ orderDetail.sendName }} {{ orderDetail.sendMobile || orderDetail.sendPhone }}</view
           >
-          <view class="sender-info-no-real" @tap.stop="goRealName">
+          <view v-if="!orderDetail.isRealName" class="sender-info-no-real" @tap.stop="goRealName">
             <image
               class="no-real-icon"
               src="https://fscdn.zto.com/fs41/M06/3C/31/CgRReWZdj5mAVyQQAAACxtSEFuA574.png"
             ></image>
             <view class="no-real-text">未实名</view>
+          </view>
+          <view v-else class="sender-info-real" @tap.stop="goRealName">
+            <image
+              class="real-icon"
+              src="https://fscdn.zto.com/fs41/M06/3C/31/CgRReWZdj5mAVyQQAAACxtSEFuA574.png"
+            ></image>
+            <view class="real-text">已实名</view>
           </view>
         </view>
         <view class="sender-info-address"
@@ -106,16 +113,13 @@ export default {
       focus2: false,
       focus3: false,
       focus4: false,
-      hasError: true,
+      hasError: false,
       orderCode: '',
-      orderDetail: null
+      orderDetail: null,
+      isTaoBao: false
     }
   },
-  computed: {
-    isTaoBao() {
-      return this.orderDetail.partnerId === storeShopOrderPlatform.TAO_BAO
-    }
-  },
+  computed: {},
   onLoad(options) {
     this.orderCode = options.orderCode
     this.queryOrderDetail()
@@ -138,8 +142,22 @@ export default {
       }).then(res => {
         uni.hideLoading()
         if (res.status) {
+          if (res.result.orderStatus === 2) {
+            uni.redirectTo({
+              url: `/my/recordingOrder/index?orderCode=${this.orderCode}`
+            })
+            return
+          }
+          if (res.result.printStatus === 3 || res.result.orderStatus === 3 || res.result.orderStatus === 4) {
+            uni.redirectTo({
+              url: `/my/goShopSendDetail/index?orderCode=${this.orderCode}`
+            })
+            return
+          }
           this.orderDetail = res.result
           if (this.orderDetail.partnerId === storeShopOrderPlatform.TAO_BAO) {
+            this.isTaoBao = true
+            this.num4 = res.result.vericode[3]
           }
         } else {
           uni.showToast({
@@ -152,6 +170,8 @@ export default {
     },
     inputSendCode(e, type) {
       console.log(e, type)
+      const that = this
+      this.hasError = false
       if (type === 'num1') {
         this.num1 = e.detail.value
         if (this.num1.length > 0) {
@@ -189,10 +209,15 @@ export default {
                   success(res) {
                     if (res.confirm) {
                       uni.redirectTo({
-                        url: `/my/recordingOrder/index?orderCode=${this.orderCode}`
+                        url: `/my/recordingOrder/index?orderCode=${that.orderCode}`
                       })
                     }
                   }
+                })
+              } else {
+                this.$nextTick(() => {
+                  this.hasError = true
+                  console.log(this.hasError)
                 })
               }
             })
@@ -219,10 +244,15 @@ export default {
                   success(res) {
                     if (res.confirm) {
                       uni.redirectTo({
-                        url: `/my/recordingOrder/index?orderCode=${this.orderCode}`
+                        url: `/my/recordingOrder/index?orderCode=${that.orderCode}`
                       })
                     }
                   }
+                })
+              } else {
+                this.$nextTick(() => {
+                  this.hasError = true
+                  console.log(this.hasError)
                 })
               }
             })

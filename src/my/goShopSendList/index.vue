@@ -1,116 +1,135 @@
 <template>
   <view class="container">
-    <view class="topBox">
-      <view class="search-wrap" :class="{ isFocus: isFocus }">
-        <view class="search-input-wrap">
-          <view class="search">
-            <image
-              class="search-img"
-              src="https://fscdn.zto.com/fs41/M02/8A/25/CgRReWQQQK6AS0KrAAAFsPKuo5s995.png"
-              mode="aspectFit"
+    <view v-if="hasAuth">
+      <view class="topBox">
+        <view class="search-wrap" :class="{ isFocus: isFocus }">
+          <view class="search-input-wrap">
+            <view class="search">
+              <image
+                class="search-img"
+                src="https://fscdn.zto.com/fs41/M02/8A/25/CgRReWQQQK6AS0KrAAAFsPKuo5s995.png"
+                mode="aspectFit"
+              />
+            </view>
+            <input
+              v-model="search"
+              class="search-input"
+              :focus="isFocus"
+              maxlength="500"
+              confirm-type="search"
+              placeholder="请输入姓名、手机号快速查找"
+              :enableNative="false"
+              placeholder-style="color: #B3B3B3;"
+              @input="validateSearch"
+              @confirm="handleSearch"
+              @focus="focus"
             />
+            <view v-if="search" class="cancel-wrap" @tap="clearWaybill">
+              <image
+                class="close-img"
+                src="https://fscdn.zto.com/fs41/M0B/89/19/CgRRbWSbgd6ABgZDAAACtC9SMbY631.png"
+                mode="aspectFit"
+              />
+            </view>
           </view>
-          <input
-            v-model="search"
-            class="search-input"
-            :focus="isFocus"
-            maxlength="500"
-            confirm-type="search"
-            placeholder="请输入姓名、手机号快速查找"
-            :enableNative="false"
-            placeholder-style="color: #B3B3B3;"
-            @input="validateSearch"
-            @confirm="handleSearch"
-            @focus="focus"
-          />
-          <view v-if="search" class="cancel-wrap" @tap="clearWaybill">
-            <image
-              class="close-img"
-              src="https://fscdn.zto.com/fs41/M0B/89/19/CgRRbWSbgd6ABgZDAAACtC9SMbY631.png"
-              mode="aspectFit"
-            />
+          <view v-if="isFocus && search.length" class="focus-btn" @tap="handleSearch">
+            <text>查询</text>
+          </view>
+          <view v-if="isFocus && !search.length" class="focus-btn" @tap="cancelSearch">
+            <text>取消</text>
           </view>
         </view>
-        <view v-if="isFocus && search.length" class="focus-btn" @tap="handleSearch">
-          <text>查询</text>
+        <view class="top-tab">
+          <view class="top-tab-col" :class="activeTopIndex === 1 ? 'active' : ''" @tap="selectTopTab(1)"
+            >待处理 <view v-if="activeTopIndex === 1" class="border"></view
+          ></view>
+          <view class="top-tab-col" :class="activeTopIndex === 3 ? 'active' : ''" @tap="selectTopTab(3)"
+            >已处理<view v-if="activeTopIndex === 3" class="border"></view
+          ></view>
         </view>
-        <view v-if="isFocus && !search.length" class="focus-btn" @tap="cancelSearch">
-          <text>取消</text>
+        <tab-list
+          :selectH="selectH"
+          :activeTopIndex="activeTopIndex"
+          :status="status"
+          :stateName="stateName"
+          :channelType="channelType"
+          :channelName="channelName"
+          :btnText="btnText"
+          :type="dateType"
+          :range="range"
+          :activeIndex="activeIndex"
+          @switchTab="switchTab"
+          @selectStatus="selectStatus"
+          @switchTypeByUser="switchTypeByUser"
+          @hideDropdownList="hideDropdownList"
+          @refreshFilterTime="refreshFilterTime"
+          @reset="reset"
+          @typesReset="typesReset"
+          @typesSure="typesSure"
+        ></tab-list>
+      </view>
+      <view v-if="activeTopIndex === 1" class="tips">
+        <div class="tips-info" @tap="showNotePop">
+          <view class="tips-text"
+            >注意事项：1. 运费抖音平台支付，杜绝线下收费。2.
+            订单未核销超7天自动取消，核销+2天后可取消，揽收完结不可取消</view
+          >
+          <image class="tips-icon" src="https://fscdn.zto.com/fs8/M05/9E/48/CgRUnWZdiOOADhx-AAABQ4NgRAw596.png"></image>
+        </div>
+      </view>
+      <mescroll-uni
+        ref="mescrollRef"
+        :page="pageName"
+        :up="upOptions"
+        :down="downOptions"
+        :top="topH"
+        :safearea="true"
+        :showEmpty="false"
+        :bottom="isBottom"
+        @init="initData"
+        @up="upCallback"
+        @down="downCallback"
+        @emptyclick="emptyclick"
+      >
+        <view v-if="Number(listData.length)" class="tab_list">
+          <view class="items_card">
+            <block v-for="(item, index) in listData" :key="index">
+              <charge-item
+                ref="orderItem"
+                :index="activeTopIndex"
+                :item="item"
+                :itemIndex="index"
+                :range="range"
+                @print="openPrint"
+              ></charge-item>
+            </block>
+          </view>
         </view>
-      </view>
-      <view class="top-tab">
-        <view class="top-tab-col" :class="activeTopIndex === 1 ? 'active' : ''" @tap="selectTopTab(1)"
-          >待处理 <view v-if="activeTopIndex === 1" class="border"></view
-        ></view>
-        <view class="top-tab-col" :class="activeTopIndex === 3 ? 'active' : ''" @tap="selectTopTab(3)"
-          >已处理<view v-if="activeTopIndex === 3" class="border"></view
-        ></view>
-      </view>
-      <tab-list
-        :selectH="selectH"
-        :activeTopIndex="activeTopIndex"
-        :status="status"
-        :stateName="stateName"
-        :channelType="channelType"
-        :channelName="channelName"
-        :btnText="btnText"
-        :type="dateType"
-        :range="range"
-        :activeIndex="activeIndex"
-        @switchTab="switchTab"
-        @selectStatus="selectStatus"
-        @switchTypeByUser="switchTypeByUser"
-        @hideDropdownList="hideDropdownList"
-        @refreshFilterTime="refreshFilterTime"
-        @reset="reset"
-        @typesReset="typesReset"
-        @typesSure="typesSure"
-      ></tab-list>
+        <view v-else class="tab_list">
+          <zto-list-empty emptyText="暂无数据"></zto-list-empty>
+        </view>
+      </mescroll-uni>
+      <view
+        class="tui-dropdownlist-mask"
+        :class="[selectH > 0 ? 'tui-mask-show' : '']"
+        @tap.stop="hideDropdownList"
+      ></view>
     </view>
-    <view v-if="activeTopIndex === 1" class="tips">
-      <div class="tips-info">
-        <view class="tips-text">注意事项：1. 运费抖音平台支付，杜绝线下收费。2. 订单asdasdasdasdasda</view>
-        <image class="tips-icon" src="https://fscdn.zto.com/fs8/M05/9E/48/CgRUnWZdiOOADhx-AAABQ4NgRAw596.png"></image>
-      </div>
+    <view v-else class="no-auth">
+      <image class="no-auth-image" src="https://fscdn.zto.com/fs8/M02/2D/E6/CgRUnWZqhBaARS9LAABKYJ9k8aI249.png"></image>
+      <view class="no-auth-text">您当前尚不具备接收“到店寄”订单的资格</view>
+      <view class="no-auth-btn" @tap="showGuidePop">获取接收资格</view>
     </view>
-    <mescroll-uni
-      ref="mescrollRef"
-      :page="pageName"
-      :up="upOptions"
-      :down="downOptions"
-      :top="topH"
-      :safearea="true"
-      :showEmpty="false"
-      :bottom="isBottom"
-      @init="initData"
-      @up="upCallback"
-      @down="downCallback"
-      @emptyclick="emptyclick"
-    >
-      <view v-if="Number(listData.length)" class="tab_list">
-        <view class="items_card">
-          <block v-for="(item, index) in listData" :key="index">
-            <charge-item
-              ref="orderItem"
-              :index="activeTopIndex"
-              :item="item"
-              :itemIndex="index"
-              :range="range"
-              @refresh="handleSearch"
-            ></charge-item>
-          </block>
-        </view>
-      </view>
-      <view v-else class="tab_list">
-        <zto-list-empty emptyText="暂无数据"></zto-list-empty>
-      </view>
-    </mescroll-uni>
-    <view
-      class="tui-dropdownlist-mask"
-      :class="[selectH > 0 ? 'tui-mask-show' : '']"
-      @tap.stop="hideDropdownList"
-    ></view>
-
+    <guide
+      v-if="guidePopVisible"
+      ref="guidePop"
+      :has-shop="boundStoreList.length > 0"
+      :has-site="deliverSiteList.length > 0"
+      :has-sign-up="platformList.length > 0"
+      @refresh="getCustomerInfo"
+      @close="closeGuidePop"
+    ></guide>
+    <note v-if="notePopVisible" ref="notePop" @close="closeNotePop"></note>
     <!-- 授权弹窗 -->
     <zto-wx-auth
       :authVisible="authVisible"
@@ -119,6 +138,20 @@
       @getUserProfile="getUserProfile"
       @getUserInfo="getUserInfo"
     ></zto-wx-auth>
+    <print-pop
+      v-if="printPopVisible"
+      ref="printPop"
+      platform-id="sendToStoreApp"
+      :btnList="btnList"
+      :print-data="printData"
+      :selectIncrement="selectIncrement"
+      :isRepeat="isRepeat"
+      :isBatchPrint="isBatchPrint"
+      :isGetMail="isGetMail"
+      :isSafeArea="false"
+      @close="closePrintPop"
+      @refresh="refreshEvent"
+    ></print-pop>
     <privacy-pop></privacy-pop>
   </view>
 </template>
@@ -133,19 +166,42 @@ import { filterEmoji, filterSpace } from '@/utils/regExps'
 import tabList from './components/tabList/tabList.vue'
 import { commonMixin } from '@/utils/mixins/commonMixin'
 import PrivacyPop from '@/components/privacyPop/privacyPopup.vue'
+import Guide from './components/guide/index.vue'
+import Note from '@/my/goShopSendList/components/note/index.vue'
+import { listBoundStoreApi } from '@/api/shopVersion'
+import PrintPop from '@/components/print-pop/print-pop.vue'
 
 export default {
   components: {
+    PrintPop,
     PrivacyPop,
     tabList,
     MescrollUni,
     chargeItem,
-    ztoWxAuth
+    ztoWxAuth,
+    Guide,
+    Note
   },
   mixins: [commonMixin],
   props: {},
   data() {
     return {
+      printPopVisible: false,
+      btnList: [
+        {
+          name: '立即打印',
+          event: 'print',
+          active: true
+        }
+      ],
+      selectIncrement: null,
+      printData: [],
+      isGetMail: false,
+      isRepeat: false,
+      isBatchPrint: false,
+      notePopVisible: false,
+      guidePopVisible: false,
+      hasAuth: false,
       activeTopIndex: 1,
       pageName: 'goShopSendList',
       isFocus: false,
@@ -191,14 +247,17 @@ export default {
       downOptions: {
         auto: false
       },
-      isBottom: 200,
+      isBottom: 10,
       platform: '',
       isLogin: false,
       currentItem: null,
       isLoading: false,
       total: 0,
       isFistLoading: true,
-      topH: 300
+      topH: 334,
+      boundStoreList: [],
+      deliverSiteList: [],
+      platformList: []
     }
   },
   computed: {},
@@ -226,11 +285,10 @@ export default {
       //   title: '加载中...',
       //   mask: true
       // })
-      // await this.initDictData()
+      await this.getCustomerInfo()
       setTimeout(() => {
         this.mescroll && this.mescroll.scrollTo(0)
         this.mescroll && this.mescroll.triggerDownScroll()
-        this.isFistLoading = false
       }, 200)
       // } else if (this.isLogin && !this.isFistLoading) {
       //   this.mescroll && this.mescroll.scrollTo(0)
@@ -240,10 +298,55 @@ export default {
   },
   onUnload() {},
   methods: {
+    openPrint(e) {
+      this.printData = e.data
+      this.isGetMail = e.isGetMail
+      this.isBatchPrint = e.isBatchPrint
+      this.isRepeat = e.isRepeat
+      this.printPopVisible = true
+    },
+    // 刷新列表
+    refreshEvent() {
+      this.handleSearch()
+    },
+    closePrintPop() {
+      this.printPopVisible = false
+    },
+    closeNotePop() {
+      this.notePopVisible = false
+    },
+    showNotePop() {
+      this.notePopVisible = true
+    },
+    getCustomerInfo() {
+      console.log('getCustomerInfo===')
+      listBoundStoreApi({}).then(res => {
+        if (res.status) {
+          this.boundStoreList = res.result.boundStoreList || []
+          this.deliverSiteList = res.result.deliverSiteList || []
+          this.platformList = res.result.platformList || []
+          // this.hasAuth = true
+          this.hasAuth =
+            this.boundStoreList.length > 0 && this.deliverSiteList.length > 0 && this.platformList.length > 0
+        } else {
+          uni.showToast({
+            title: res.message,
+            mask: true,
+            icon: 'none'
+          })
+        }
+      })
+    },
+    closeGuidePop() {
+      this.guidePopVisible = false
+    },
+    showGuidePop() {
+      this.guidePopVisible = true
+    },
     selectTopTab(index) {
       this.$nextTick(() => {
         if (index === 1) {
-          this.topH = 220
+          this.topH = 334
         } else {
           this.topH = 260
         }
@@ -284,10 +387,8 @@ export default {
       this.mescroll.resetUpScroll()
     },
     getList() {
-      console.log(this.channelType)
-      console.log(this.channelName)
-      console.log(this.status)
-      console.log(this.stateName)
+      if (!this.hasAuth) return
+      this.isFistLoading = false
       let rangeTime = JSON.parse(JSON.stringify(this.range))
       if (Array.isArray(rangeTime) && rangeTime.length === 1) {
         const date = rangeTime[0]
@@ -296,30 +397,32 @@ export default {
         const temp = dayjs(new Date()).format('YYYY-MM-DD')
         rangeTime = [temp, temp]
       }
+      rangeTime = [dayjs(rangeTime[0]).format('YYYY-MM-DD 00:00:00'), dayjs(rangeTime[1]).format('YYYY-MM-DD 23:59:59')]
+      console.log('rangeTime========', rangeTime)
       queryListApi({
         current: this.pageNum,
         pageSize: this.pageSize,
-        startDate: new Date(rangeTime[0]),
-        endDate: new Date(rangeTime[1]),
+        startDate: rangeTime[0],
+        endDate: rangeTime[1],
         nameAndMobile: this.search,
         orderStatus: this.status,
         printStatus: this.activeTopIndex,
-        partnerId: this.channelType
+        partnerIdList: this.channelType
       })
         .then(res => {
           if (res.status) {
-            this.total = res.result.total
+            this.total = res.total
             setTimeout(() => {
               if (this.pageNum === 1) {
-                this.listData = res.result.list || []
+                this.listData = res.list || []
               } else {
-                this.listData = this.listData.concat(res.result.list)
+                this.listData = this.listData.concat(res.list)
               }
-              this.mescroll.endByPage(this.listData.length, res.result.total)
+              this.mescroll.endByPage(this.listData.length, Math.ceil(this.total / this.pageSize))
             }, 500)
           } else {
             setTimeout(() => {
-              this.mescroll.endByPage(this.listData.length, this.total)
+              this.mescroll.endByPage(this.listData.length, Math.ceil(this.total / this.pageSize))
             }, 500)
             uni.showToast({
               title: res.message,
@@ -330,7 +433,7 @@ export default {
         })
         .catch(err => {
           uni.hideLoading()
-          this.mescroll.endByPage(0, 0)
+          this.mescroll.endByPage(this.listData.length, Math.ceil(this.total / this.pageSize))
         })
     },
     // 无数据时 展现 邀请下单按钮 点击 跳转邀请下单
@@ -379,7 +482,7 @@ export default {
           this.selectH = 44 * 2
         }
       } else if (e === 1) {
-        this.selectH = 118 * 4
+        this.selectH = 118 * 5
       } else if (e === 2) {
         this.selectH = 118 * 3 + 140
       }

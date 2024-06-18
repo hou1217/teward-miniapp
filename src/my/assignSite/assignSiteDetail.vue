@@ -9,7 +9,7 @@
       <div class="shop-item-eco">{{ detailInfo.siteName }}</div>
       <div class="shop-item-phone">{{ detailInfo.siteMobile }}</div>
     </view>
-    <div class="bing-shop" @tap.stop="switchOtherShop"><span>换绑其他门店</span></div>
+    <div class="bing-shop" @tap.stop="switchOtherShop"><span>换绑</span></div>
     <div class="bing-shop unbing-shop" @tap.stop="unbindStore"><span>解绑</span></div>
   </view>
 </template>
@@ -68,10 +68,10 @@ export default {
       listDeliverSiteApi({})
         .then(des => {
           if (des.status) {
-            const result = des.result || {}
-            const siteCode = result.siteCode ? result.siteCode : undefined
+            const result = des.result || []
+            const siteCode = result[0] && result[0].siteCode ? result[0].siteCode : undefined
             if (siteCode) {
-              this.detailInfo = result
+              this.detailInfo = result[0]
             } else {
               uni.redirectTo({
                 url: '/my/assignSite/index'

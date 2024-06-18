@@ -10,7 +10,7 @@
     </view>
     <view class="reason-list">
       <view v-for="(item, index) in reasonList" :key="index" class="reason-col" @tap="reasonChange(index)">
-        <view class="reason-col-left">{{ item.reason }}</view>
+        <view class="reason-col-left">{{ item.desc }}</view>
         <view class="reason-col-right">
           <zto-radio :checked="item.checked" checkedNoBorder></zto-radio>
         </view>
@@ -27,9 +27,10 @@
 </template>
 <script>
 import { cancelOrderApi } from '@/api/storeShopOrder'
+import { getPropertiesFromApollo } from '@/api/userInfo'
 
 export default {
-  name: 'goShopSendDetail',
+  name: 'orderCancelReason',
 
   components: {},
   data() {
@@ -37,47 +38,64 @@ export default {
       showTips: true,
       orderId: '',
       selectReason: null,
-      reasonList: [
-        {
-          reason: '客户取消',
-          checked: false
-        },
-        {
-          reason: '下错单',
-          checked: false
-        },
-        {
-          reason: '运费贵',
-          checked: false
-        },
-        {
-          reason: '客户联系不上',
-          checked: false
-        },
-        {
-          reason: '不符合中通寄递标准',
-          checked: false
-        },
-        {
-          reason: '揽收时间无法达成一致',
-          checked: false
-        },
-        {
-          reason: '重复订单',
-          checked: false
-        }
-      ]
+      reasonList: []
+      // reasonDefaultList: [
+      //   {
+      //     remark: '客户取消',
+      //     cancelType: 22
+      //   },
+      //   {
+      //     remark: '下错单',
+      //     cancelType: 23
+      //   },
+      //   {
+      //     remark: '运费贵',
+      //     cancelType: 24
+      //   },
+      //   {
+      //     remark: '客户联系不上',
+      //     cancelType: 25
+      //   },
+      //   {
+      //     remark: '不符合中通寄递标准',
+      //     cancelType: 26
+      //   },
+      //   {
+      //     remark: '揽收时间无法达成一致',
+      //     cancelType: 27
+      //   },
+      //   {
+      //     remark: '重复订单',
+      //     cancelType: 21
+      //   }
+      // ]
     }
   },
   computed: {},
   onLoad(options) {
-    this.orderId = options.orderId
+    this.orderCode = options.orderCode
+    this.getReasonList()
     // this.$nextTick(() => {
     //   console.log(this.$refs)
     //   this.$refs.num1.focus()
     // })
   },
   methods: {
+    getReasonList() {
+      getPropertiesFromApollo({
+        apolloKey: 'xcxgateway.sendOrderCancelJson'
+      })
+        .then(res => {
+          if (res.status) {
+            this.reasonList = res.result ? JSON.parse(res.result) : []
+          } else {
+            this.reasonList = []
+          }
+        })
+        .catch(() => {
+          this.reasonList = []
+        })
+    },
     closeTips() {
       this.showTips = false
     },
@@ -107,8 +125,9 @@ export default {
       }
       uni.showLoading()
       cancelOrderApi({
-        orderCode: this.orderId,
-        remark: this.selectReason.reason
+        orderCode: this.orderCode,
+        cancelType: this.selectReason.code,
+        remark: this.selectReason.desc
       }).then(res => {
         uni.hideLoading({
           noConflict: true

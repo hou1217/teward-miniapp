@@ -10,12 +10,19 @@
           <view class="sender-info-name"
             >{{ orderDetail.sendName }} {{ orderDetail.sendMobile || orderDetail.sendPhone }}</view
           >
-          <view class="sender-info-no-real" @tap.stop="goRealName">
+          <view v-if="!orderDetail.isRealName" class="sender-info-no-real" @tap.stop="goRealName">
             <image
               class="no-real-icon"
-              src="https://fscdn.zto.com/fs41/M06/3C/31/CgRReWZdj5mAVyQQAAACxtSEFuA574.png"
+              src="https://fscdn.zto.com/fs8/M00/9F/0B/CgRUnWZdj5mAasjbAAACRtOP39w468.png"
             ></image>
             <view class="no-real-text">未实名</view>
+          </view>
+          <view v-else class="sender-info-real" @tap.stop="goRealName">
+            <image
+              class="real-icon"
+              src="https://fscdn.zto.com/fs41/M06/3C/31/CgRReWZdj5mAVyQQAAACxtSEFuA574.png"
+            ></image>
+            <view class="real-text">已实名</view>
           </view>
         </view>
         <view class="sender-info-address"
@@ -35,7 +42,7 @@
           <!--          <view class="receiver-info-real">-->
           <!--            <image-->
           <!--              class="real-icon"-->
-          <!--              src="https://fscdn.zto.com/fs8/M00/9F/0B/CgRUnWZdj5mAasjbAAACRtOP39w468.png"-->
+          <!--              src=",https://fscdn.zto.com/fs8/M00/9F/0B/CgRUnWZdj5mAasjbAAACRtOP39w468.png"-->
           <!--            ></image>-->
           <!--            <view class="real-text">已实名</view>-->
           <!--          </view>-->
@@ -49,7 +56,7 @@
     <view class="order-detail-info">
       <view class="order-detail-title">订单信息</view>
       <view v-for="(item, index) in orderDetail.goodsList" :key="index">
-        <view class="order-detail-col">内容品名：{{ item.category }}</view>
+        <view class="order-detail-col">内容品名：{{ item.category || '-' }}</view>
         <view class="order-detail-col">
           <text class="order-detail-col-half">SKU：{{ item.material || '-' }}</text>
           <text class="order-detail-col-half">数量：{{ item.quantity || '-' }}</text>
@@ -58,86 +65,30 @@
       </view>
 
       <view class="order-detail-col">订单号：{{ orderDetail.orderCode }}</view>
-      <view class="order-detail-col">下单时间： {{ orderDetail.orderCreateDate }}</view>
-      <view class="order-detail-col">订单来源： {{ getChannelName(orderDetail) }}</view>
+      <view class="order-detail-col">下单时间： {{ getFormatTime(orderDetail.orderCreateDate) }}</view>
+      <view class="order-detail-col">
+        <view>订单来源： {{ getChannelName(orderDetail) }}</view>
+        <view v-if="orderDetail.enableFreightInsurance" class="topView-header-tag">运费险</view></view
+      >
       <view class="order-detail-col">订单状态： {{ getStatusName(orderDetail) }}</view>
-      <view v-if="orderDetail.orderStatus !== 1" class="order-detail-col">核销码： 4531</view>
+      <view v-if="orderDetail.orderStatus !== 1" class="order-detail-col">核销码： {{ orderDetail.vericode }}</view>
     </view>
-    <view
-      v-if="
-        orderDetail.partnerId !== storeShopOrderPlatform.TAO_BAO &&
-          orderDetail.partnerId !== storeShopOrderPlatform.KUAI_SHOU &&
-          orderDetail.orderStatus !== 3
-      "
-      class="footer"
-    >
+    <view class="footer">
       <view class="btn-list">
-        <view
-          v-if="orderDetail.partnerId === storeShopOrderPlatform.DOU_YIN && orderDetail.orderStatus === 3"
-          class="only-cancel-btn"
-          @tap="cancelOrder"
-          >取消订单</view
-        >
-        <view
-          v-if="orderDetail.partnerId === storeShopOrderPlatform.DOU_YIN && orderDetail.orderStatus !== 3"
-          class="cancel-btn"
-          @tap="cancelOrder"
-          >取消订单</view
-        >
-        <view
-          v-if="orderDetail.partnerId === storeShopOrderPlatform.DOU_YIN && orderDetail.orderStatus === 1"
-          class="action-btn"
-          @tap="goVerificationSendCode"
+        <view v-if="orderDetail.orderStatus === 3" class="only-cancel-btn" @tap="cancelOrder">取消订单</view>
+        <view v-if="orderDetail.orderStatus !== 3" class="cancel-btn" @tap="cancelOrder">取消订单</view>
+        <view v-if="orderDetail.printStatus === 3" class="action-btn" @tap="reprintOrder">原单重打</view>
+        <view v-else-if="orderDetail.orderStatus === 1" class="action-btn" @tap="goVerificationSendCode"
           >核销寄件码</view
         >
-        <view
-          v-if="orderDetail.partnerId === storeShopOrderPlatform.DOU_YIN && orderDetail.orderStatus === 2"
-          class="action-btn"
-          @tap="goRecordingOrder"
-          >录入重量</view
-        >
-        <view
-          v-if="orderDetail.partnerId === storeShopOrderPlatform.DOU_YIN && orderDetail.orderStatus === 4"
-          class="action-btn"
-          @tap="printOrder"
-          >立即打印</view
-        >
-        <view
-          v-if="orderDetail.partnerId !== storeShopOrderPlatform.DOU_YIN && orderDetail.orderStatus === 1"
-          class="only-action-btn"
-          @tap="goVerificationSendCode"
-          >核销寄件码</view
-        >
-        <view
-          v-if="orderDetail.partnerId !== storeShopOrderPlatform.DOU_YIN && orderDetail.orderStatus === 2"
-          class="only-action-btn"
-          @tap="goRecordingOrder"
-          >录入重量</view
-        >
-        <view
-          v-if="orderDetail.partnerId !== storeShopOrderPlatform.DOU_YIN && orderDetail.orderStatus === 4"
-          class="only-action-btn"
-          @tap="printOrder"
-          >立即打印</view
-        >
-        <view
-          v-if="orderDetail.partnerId !== storeShopOrderPlatform.DOU_YIN && orderDetail.printStatus === 3"
-          class="only-action-btn"
-          @tap="reprintOrder"
-          >原单重打</view
-        >
-        <view
-          v-if="orderDetail.partnerId === storeShopOrderPlatform.DOU_YIN && orderDetail.printStatus === 3"
-          class="action-btn"
-          @tap="reprintOrder"
-          >原单重打</view
-        >
+        <view v-else-if="orderDetail.orderStatus === 2" class="action-btn" @tap="goRecordingOrder">录入重量</view>
+        <view v-else-if="orderDetail.orderStatus === 4" class="action-btn" @tap="printOrder">立即打印</view>
       </view>
     </view>
     <print-pop
       v-if="printPopVisible"
       ref="printPop"
-      platform-id="storeShopOrder"
+      platform-id="sendToStoreApp"
       :btnList="btnList"
       :print-data="printData"
       :selectIncrement="selectIncrement"
@@ -154,6 +105,7 @@
 import { queryOrderDetailApi } from '@/api/storeShopOrder'
 import PrintPop from '@/components/print-pop/print-pop.vue'
 import { storeShopOrderPlatform } from '@/constants/constants'
+import dayjs from 'dayjs'
 
 export default {
   name: 'goShopSendDetail',
@@ -222,6 +174,10 @@ export default {
     this.queryOrderDetail()
   },
   methods: {
+    getFormatTime(time) {
+      if (!time) return ''
+      return dayjs(time).format('YYYY-MM-DD HH:mm:ss')
+    },
     reprintOrder() {
       this.printData = [this.orderDetail]
       this.isGetMail = false
@@ -266,12 +222,21 @@ export default {
       })
     },
     getChannelName(item) {
-      return this.channelArr.filter(i => i.channel === item.partnerId)[0].name
+      const channel = this.channelArr.filter(i => i.channel === item.partnerId)
+      return channel && channel.length > 0 ? channel[0].name : ''
     },
     getStatusName(item) {
       if (item.printStatus === 3) return '已打印'
-      return this.statusArr.filter(i => i.channel === item.orderStatus)[0].name
+      const status = this.statusArr.filter(i => i.channel === item.orderStatus)
+      return status && status.length > 0 ? status[0].name : ''
     },
+    // getChannelName(item) {
+    //   return this.channelArr.filter(i => i.channel === item.partnerId)[0].name
+    // },
+    // getStatusName(item) {
+    //   if (item.printStatus === 3) return '已打印'
+    //   return this.statusArr.filter(i => i.channel === item.orderStatus)[0].name
+    // },
     queryOrderDetail() {
       uni.showLoading()
       queryOrderDetailApi({
@@ -368,6 +333,14 @@ export default {
       width: 100%;
       display: flex;
       align-items: center;
+      .topView-header-tag {
+        padding: 2rpx 8rpx;
+        margin-left: 8rpx;
+        font-size: 20rpx;
+        color: #ff9900;
+        border: 1px solid #ff9900;
+        border-radius: 4rpx;
+      }
       .order-detail-col-half {
         width: 50%;
       }
