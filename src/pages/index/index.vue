@@ -374,7 +374,8 @@ export default {
         normal.zhangdan,
         normal.chakuaidi,
         normal.moban,
-        normal.tifa
+        normal.tifa,
+        normal.daodianji
       ],
       guidanceMask: false, // 引导封面
       stepSend: true, // 寄件引导
