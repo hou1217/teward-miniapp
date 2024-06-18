@@ -257,60 +257,68 @@ export default {
             }
           })
         } else {
-          uni.showModal({
-            title: '',
-            content: `该物品已超出淘天平台的重量范围，请重新调整重量或者拍照举证`,
-            cancelText: '取消',
-            confirmText: '拍照举证',
-            cancelColor: '#333',
-            confirmColor: '#006aff',
-            success(res) {
-              if (res.confirm) {
-                // 打开拍照
-                // 调用uni.chooseImage API
-                uni.chooseImage({
-                  count: 1, // 默认9，设置图片的数量
-                  sourceType: ['camera'], // 可选择的源类型，这里设置为相机
-                  success: async res => {
-                    // 成功选择图片后的回调
-                    // const tempFilePaths = res.tempFilePaths
-                    console.log(res)
-                    const tokenRes = await that.getUploadToken()
-                    if (tokenRes && tokenRes.status) {
-                      try {
-                        const resp = await that.uploadPrivateFile(tokenRes.result, res.tempFilePaths[0])
-                        console.log('resp====', resp)
-                        if (resp.fileName) {
-                          that.imageUrl = resp.url
-                          // console.log('resp====', resp)
-                          that.submitOrder()
-                        } else {
-                          // showTip('上传失败，请重新上传')
+          if (res.statusCode === '704') {
+            uni.showModal({
+              title: '',
+              content: `该物品已超出淘天平台的重量范围，请重新调整重量或者拍照举证`,
+              cancelText: '取消',
+              confirmText: '拍照举证',
+              cancelColor: '#333',
+              confirmColor: '#006aff',
+              success(res) {
+                if (res.confirm) {
+                  // 打开拍照
+                  // 调用uni.chooseImage API
+                  uni.chooseImage({
+                    count: 1, // 默认9，设置图片的数量
+                    sourceType: ['camera'], // 可选择的源类型，这里设置为相机
+                    success: async res => {
+                      // 成功选择图片后的回调
+                      // const tempFilePaths = res.tempFilePaths
+                      console.log(res)
+                      const tokenRes = await that.getUploadToken()
+                      if (tokenRes && tokenRes.status) {
+                        try {
+                          const resp = await that.uploadPrivateFile(tokenRes.result, res.tempFilePaths[0])
+                          console.log('resp====', resp)
+                          if (resp.fileName) {
+                            that.imageUrl = resp.url
+                            // console.log('resp====', resp)
+                            that.submitOrder()
+                          } else {
+                            // showTip('上传失败，请重新上传')
+                            uni.showToast({
+                              title: resp.message,
+                              mask: true,
+                              icon: 'none'
+                            })
+                          }
+                        } catch (e) {
                           uni.showToast({
-                            title: resp.message,
+                            title: '上传失败，请重新上传',
                             mask: true,
                             icon: 'none'
                           })
                         }
-                      } catch (e) {
-                        uni.showToast({
-                          title: '上传失败，请重新上传',
-                          mask: true,
-                          icon: 'none'
-                        })
                       }
-                    }
 
-                    // 可以在这里处理图片，例如上传到服务器
-                  },
-                  fail: err => {
-                    // 选择图片失败的回调
-                    console.log('Error while choosing image:', err)
-                  }
-                })
+                      // 可以在这里处理图片，例如上传到服务器
+                    },
+                    fail: err => {
+                      // 选择图片失败的回调
+                      console.log('Error while choosing image:', err)
+                    }
+                  })
+                }
               }
-            }
-          })
+            })
+          } else {
+            uni.showToast({
+              title: res.message,
+              icon: 'none',
+              mask: true
+            })
+          }
         }
       })
     },

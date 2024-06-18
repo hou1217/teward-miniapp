@@ -48,12 +48,7 @@
         >核销寄件码</view
       >
       <view v-if="item.orderStatus === 2 && index === 1" class="action-btn" @tap.stop="goRecordingOrder">录单</view>
-      <view
-        v-if="(item.orderStatus === 4 || item.orderStatus === 3) && index === 1"
-        class="action-btn"
-        @tap.stop="printOrder"
-        >立即打印</view
-      >
+      <view v-if="item.orderStatus === 4 && index === 1" class="action-btn" @tap.stop="printOrder">立即打印</view>
       <view v-if="item.printStatus === 3 && index === 3" class="action-btn" @tap.stop="reprintOrder">原单重打</view>
     </view>
   </view>
