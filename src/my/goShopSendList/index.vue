@@ -148,7 +148,7 @@
       :isRepeat="isRepeat"
       :isBatchPrint="isBatchPrint"
       :isGetMail="isGetMail"
-      :isSafeArea="false"
+      :isSafeArea="true"
       @close="closePrintPop"
       @refresh="refreshEvent"
     ></print-pop>
@@ -348,7 +348,7 @@ export default {
         if (index === 1) {
           this.topH = 334
         } else {
-          this.topH = 260
+          this.topH = 284
         }
       })
       this.activeTopIndex = index

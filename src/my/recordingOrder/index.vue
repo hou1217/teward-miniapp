@@ -229,6 +229,10 @@ export default {
           }
         })
       }
+      uni.showLoading({
+        title: '录单中...',
+        mask: true
+      })
       weightOrderApi({
         weight: this.currentWeight,
         electronicAccount: this.selectSheet,
@@ -236,6 +240,7 @@ export default {
         orderCode: this.orderCode,
         proof: this.imageUrl
       }).then(res => {
+        uni.hideLoading()
         if (res.status) {
           uni.showModal({
             title: '',

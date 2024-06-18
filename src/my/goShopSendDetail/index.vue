@@ -95,7 +95,7 @@
       :isRepeat="isRepeat"
       :isBatchPrint="isBatchPrint"
       :isGetMail="isGetMail"
-      :isSafeArea="false"
+      :isSafeArea="true"
       @close="closePrintPop"
       @refresh="refreshEvent"
     ></print-pop>

@@ -26,7 +26,6 @@
                 <text class="label">手机号码</text>
                 <input
                   class="input"
-                  disabled
                   placeholder-class="place-holder"
                   :data-index="index"
                   placeholder="请输入手机号码"

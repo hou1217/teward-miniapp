@@ -44,7 +44,7 @@
 
     <view class="bottomView">
       <view class="cancel-btn" @tap.stop="cancelOrder">取消订单</view>
-      <view v-if="item.orderStatus === 0 && index === 1" class="action-btn" @tap.stop="goVerificationSendCode"
+      <view v-if="item.orderStatus === 1 && index === 1" class="action-btn" @tap.stop="goVerificationSendCode"
         >核销寄件码</view
       >
       <view v-if="item.orderStatus === 2 && index === 1" class="action-btn" @tap.stop="goRecordingOrder">录单</view>
