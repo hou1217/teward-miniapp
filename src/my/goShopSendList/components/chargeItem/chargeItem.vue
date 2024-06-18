@@ -1,5 +1,11 @@
 <template>
   <view class="record-item" @tap="goDetail">
+    <view v-if="item.billCode" class="bill-code">
+      <view class="code">运单号：{{ item.billCode }}</view>
+      <view class="copy" @tap.stop="copyCode(item.billCode)">
+        <image class="copy-info" src="https://fscdn.zto.com/fs8/M00/70/00/CgRUnWZw5LKAVchIAAAEAASKPqY169.png"></image>
+      </view>
+    </view>
     <view class="topView">
       <view class="topView-header">
         <view class="topView-header-info"
@@ -62,9 +68,10 @@
   </view>
 </template>
 <script>
+import dayjs from 'dayjs'
 import PrintPop from '@/components/print-pop/print-pop.vue'
 import { storeShopOrderPlatform } from '@/constants/constants'
-import dayjs from 'dayjs'
+import { copyInfo } from '@/utils/util'
 
 export default {
   name: 'chargeItem',
@@ -142,6 +149,13 @@ export default {
   },
   computed: {},
   methods: {
+    // 复制单号
+    copyCode(waybill) {
+      if (!waybill) return
+      copyInfo(waybill).then(res => {
+        uni.setStorageSync('clipboardSuccess', true)
+      })
+    },
     getFormatTime(time) {
       if (!time) return ''
       return dayjs(time).format('YYYY-MM-DD HH:mm:ss')

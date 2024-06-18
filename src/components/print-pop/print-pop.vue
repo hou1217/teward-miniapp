@@ -418,10 +418,8 @@ export default {
                 if (lastRes.status) {
                   if (lastRes.result) {
                     this.selectSheet = lastRes.result
-                    this.selectSheet.electronicType = lastRes.result.platformType
                   } else {
                     this.selectSheet = res.list[0]
-                    this.selectSheet.electronicType = res.list[0].platformType
                   }
                   this.queryServiceForPrint()
                   if (this.isOnline) {
