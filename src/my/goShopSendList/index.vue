@@ -100,7 +100,7 @@
                 :item="item"
                 :itemIndex="index"
                 :range="range"
-                @refresh="handleSearch"
+                @print="openPrint"
               ></charge-item>
             </block>
           </view>
@@ -138,6 +138,20 @@
       @getUserProfile="getUserProfile"
       @getUserInfo="getUserInfo"
     ></zto-wx-auth>
+    <print-pop
+      v-if="printPopVisible"
+      ref="printPop"
+      platform-id="sendToStoreApp"
+      :btnList="btnList"
+      :print-data="printData"
+      :selectIncrement="selectIncrement"
+      :isRepeat="isRepeat"
+      :isBatchPrint="isBatchPrint"
+      :isGetMail="isGetMail"
+      :isSafeArea="false"
+      @close="closePrintPop"
+      @refresh="refreshEvent"
+    ></print-pop>
     <privacy-pop></privacy-pop>
   </view>
 </template>
@@ -155,8 +169,11 @@ import PrivacyPop from '@/components/privacyPop/privacyPopup.vue'
 import Guide from './components/guide/index.vue'
 import Note from '@/my/goShopSendList/components/note/index.vue'
 import { listBoundStoreApi } from '@/api/shopVersion'
+import PrintPop from '@/components/print-pop/print-pop.vue'
+
 export default {
   components: {
+    PrintPop,
     PrivacyPop,
     tabList,
     MescrollUni,
@@ -169,6 +186,19 @@ export default {
   props: {},
   data() {
     return {
+      printPopVisible: false,
+      btnList: [
+        {
+          name: '立即打印',
+          event: 'print',
+          active: true
+        }
+      ],
+      selectIncrement: null,
+      printData: [],
+      isGetMail: false,
+      isRepeat: false,
+      isBatchPrint: false,
       notePopVisible: false,
       guidePopVisible: false,
       hasAuth: false,
@@ -268,6 +298,20 @@ export default {
   },
   onUnload() {},
   methods: {
+    openPrint(e) {
+      this.printData = e.data
+      this.isGetMail = e.isGetMail
+      this.isBatchPrint = e.isBatchPrint
+      this.isRepeat = e.isRepeat
+      this.printPopVisible = true
+    },
+    // 刷新列表
+    refreshEvent() {
+      this.handleSearch()
+    },
+    closePrintPop() {
+      this.printPopVisible = false
+    },
     closeNotePop() {
       this.notePopVisible = false
     },

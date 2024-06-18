@@ -140,8 +140,8 @@
     </send-popup>
     <select-sheet-pop
       v-if="selectSheetPopVisible"
-      :platform-id="platformId"
       ref="selectSheetPop"
+      :platform-id="platformId"
       :print-data="printData"
       :isCourier="isCourier"
       @change="changeSheet"
@@ -418,8 +418,14 @@ export default {
                 if (lastRes.status) {
                   if (lastRes.result) {
                     this.selectSheet = lastRes.result
+                    this.selectSheet.electronicAccountType = lastRes.result.platformType
+                    this.selectSheet.electronicAccountId = lastRes.result.electronicAccount
+                    this.selectSheet.sheetType = 'NORMAL'
                   } else {
                     this.selectSheet = res.list[0]
+                    this.selectSheet.electronicAccountType = res.list[0].platformType
+                    this.selectSheet.electronicAccountId = res.list[0].electronicAccount
+                    this.selectSheet.sheetType = 'NORMAL'
                   }
                   this.queryServiceForPrint()
                   if (this.isOnline) {
@@ -664,7 +670,10 @@ export default {
         this.isClick = false
       }, 1000)
       uni.showLoading()
-      if (!this.isRepeat && !(this.printData.length === 1 && this.printData[0].billInfo)) {
+      if (
+        !this.isRepeat &&
+        !(this.printData.length === 1 && (this.printData[0].billInfo || this.printData[0].billCode))
+      ) {
         uni.hideLoading()
         if (!this.selectSheet) {
           uni.showToast({
@@ -929,7 +938,11 @@ export default {
         })
         return false
       }
-      if (this.isOnline && !this.isRepeat && !(this.printData.length === 1 && this.printData[0].billInfo)) {
+      if (
+        this.isOnline &&
+        !this.isRepeat &&
+        !(this.printData.length === 1 && (this.printData[0].billInfo || this.printData[0].billCode))
+      ) {
         if (!this.selectAddress || (this.selectAddress && !this.selectAddress.id)) {
           uni.hideLoading()
           uni.showModal({
@@ -962,7 +975,7 @@ export default {
       if (this.isRepeat) {
         param = {
           orderIds,
-          orderPlatformId: this.platformId,
+          orderPlatformId: this.platformId === 'sendToStoreApp' ? 'SendToStore' : this.platformId,
           sheetMode: app.globalData.store.getters.printTemplate
             ? app.globalData.store.getters.printTemplate.sheetMode
             : 'PRINT_SHEET',
@@ -984,10 +997,10 @@ export default {
           printChannel: app.globalData.store.getters.userLastPrinter.flag === 0 ? 10 : 12
         }
         console.log('this.isRepeat param====', param)
-      } else if (this.printData.length === 1 && this.printData[0].billInfo) {
+      } else if (this.printData.length === 1 && (this.printData[0].billInfo || this.printData[0].billCode)) {
         param = {
           orderIds,
-          orderPlatformId: this.platformId,
+          orderPlatformId: this.platformId === 'sendToStoreApp' ? 'SendToStore' : this.platformId,
           printChannel: app.globalData.store.getters.userLastPrinter.flag === 0 ? 10 : 12,
           sheetMode: app.globalData.store.getters.printTemplate
             ? app.globalData.store.getters.printTemplate.sheetMode
@@ -1112,7 +1125,7 @@ export default {
           orderIds,
           electronicAccount,
           privacyList,
-          orderPlatformId: this.platformId,
+          orderPlatformId: this.platformId === 'sendToStoreApp' ? 'SendToStore' : this.platformId,
           appreciationParamInfos: appreciationList,
           printer:
             app.globalData.store.getters.userLastPrinter.name ||

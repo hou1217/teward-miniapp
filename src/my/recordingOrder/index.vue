@@ -190,10 +190,13 @@ export default {
       })
     },
     getDefaultEle() {
-      queryLatestEleNoForPrintApi({ platformId: 'LocalStoreApp' }).then(lastRes => {
+      queryLatestEleNoForPrintApi({ platformId: 'sendToStoreApp' }).then(lastRes => {
         if (lastRes.status) {
           if (lastRes.result) {
             this.selectSheet = lastRes.result
+            this.selectSheet.electronicAccountType = lastRes.result.platformType
+            this.selectSheet.electronicAccountId = lastRes.result.electronicAccount
+            this.selectSheet.sheetType = 'NORMAL'
           } else {
             this.selectSheet = null
           }
