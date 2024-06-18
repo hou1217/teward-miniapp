@@ -1397,7 +1397,7 @@ export default {
           } else {
             uni.hideLoading()
             uni.navigateTo({
-              url: `/my/orderRecord/index?orderIds=${JSON.stringify(orderIds)}`
+              url: `/my/orderRecord/index?orderIds=${JSON.stringify(orderIds)}&platformId=${this.platformId}`
             })
             this.close()
             this.$emit('refresh')

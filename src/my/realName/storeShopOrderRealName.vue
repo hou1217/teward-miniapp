@@ -474,7 +474,7 @@ export default {
 
       registerRealNameApi({
         name: item.name,
-        phone: '',
+        phone: item.mobileNumber,
         mobileNumber: item.mobileNumber,
         typeOfId: this.papers[item.papersIndex]?.value,
         numberOfId: item.numberOfId,

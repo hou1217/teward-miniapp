@@ -9,45 +9,50 @@
         <image src="https://fscdn.zto.com/fs21/M03/16/5E/CgRRhGOWxjaAZ6yVAAAOYdi24Vk090.png"></image>
       </view>
     </view>
-    <scroll-view class="scroll-view"
-                 scroll-y
-                 @scrolltoupper="upper"
-                 @scrolltolower="lower"
-                 @scroll="scroll"
-                 :scroll-into-view="toView"
-                 :scroll-top="scrollTop">
-      <view class="scroll-view-item bc_white"
-            :data-text="orderIndex"
-            v-for="(orderItem, orderIndex) in orderList"
-            :key="orderIndex">
-        <view class="left-view"
-              @tap="toBillWay(orderItem)">
+    <scroll-view
+      class="scroll-view"
+      scroll-y
+      @scrolltoupper="upper"
+      @scrolltolower="lower"
+      @scroll="scroll"
+      :scroll-into-view="toView"
+      :scroll-top="scrollTop"
+    >
+      <view
+        class="scroll-view-item bc_white"
+        :data-text="orderIndex"
+        v-for="(orderItem, orderIndex) in orderList"
+        :key="orderIndex"
+      >
+        <view class="left-view" @tap="toBillWay(orderItem)">
           <view class="left-view-up">
             <text class="billtxt-up">{{ orderItem.sendCity }}-{{ orderItem.sendMan }}</text>
-            <image class="arrow-icon"
-                   src="/static/images/express/arrow.png" />
+            <image class="arrow-icon" src="/static/images/express/arrow.png" />
             <text class="billtxt-up">{{ orderItem.recCity }}-{{ orderItem.recMan }}</text>
           </view>
           <view class="left-view-down">
             <text class="billtxt">运单号：</text>
             <text class="billno billtxt">{{ orderItem.billCode || '暂无运单' }}</text>
-            <image class="billno-img"
-                   src="/static/images/express/copy.png"
-                   @tap.stop.prevent="copyBillNo"
-                   :data-text="orderItem.billCode"
-                   v-if="orderItem.billCode" />
+            <image
+              class="billno-img"
+              src="/static/images/express/copy.png"
+              @tap.stop.prevent="copyBillNo"
+              :data-text="orderItem.billCode"
+              v-if="orderItem.billCode"
+            />
           </view>
         </view>
 
-        <view class="right-view"
-              v-if="orderItem.billCode">
-          <button open-type="share"
-                  class="share-icon"
-                  plain=""
-                  role="button"
-                  aria-label=""
-                  :aria-disabled="false"
-                  :data-text="orderItem">
+        <view class="right-view" v-if="orderItem.billCode">
+          <button
+            open-type="share"
+            class="share-icon"
+            plain=""
+            role="button"
+            aria-label=""
+            :aria-disabled="false"
+            :data-text="orderItem"
+          >
             分享物流
             <!-- <image src="../../images/express/share.png" style="border:none;width: 56rpx;height: 56rpx;background-size: 100%;background-color: #fff;"  /> -->
           </button>
@@ -59,14 +64,14 @@
     <!-- 底部按钮区 -->
     <view class="btn_bottom_fixed">
       <button @tap.stop.prevent="alreadyPrint">查看订单</button>
-      <button @tap.stop.prevent="againSend">继续寄件</button>
+      <button v-if="platformId !== 'sendToStoreApp'" @tap.stop.prevent="againSend">继续寄件</button>
     </view>
     <privacy-pop></privacy-pop>
   </view>
 </template>
 
 <script>
-import { selectOrderInfos } from '@/utils/service';
+import { selectOrderInfos } from '@/utils/service'
 import PrivacyPop from '@/components/privacyPop/privacyPopup.vue'
 export default {
   components: { PrivacyPop },
@@ -77,7 +82,7 @@ export default {
 
       //orderIds: ["0_LocalOffline_20190416200003942_GJ2019041720505382-395419611"],
       orderIds: [],
-
+      platformId: '',
       orderList: [],
       isShareAgain: false,
       orderIndex: 0,
@@ -90,76 +95,82 @@ export default {
         recMan: '',
         billCode: ''
       }
-    };
-  }
-    /**
-     * 生命周期函数--监听页面加载
-     */,
-  onLoad: function (options) {
-    console.log('------orderRecord options------', options);
+    }
+  },
+  /**
+   * 生命周期函数--监听页面加载
+   */ onLoad: function(options) {
+    console.log('------orderRecord options------', options)
 
     if (options.orderIds) {
       this.setData({
-        orderIds: JSON.parse(options.orderIds)
-      });
+        orderIds: JSON.parse(options.orderIds),
+        platformId: options.platformId
+      })
     }
 
-    this.getSelectOrderInfos();
+    this.getSelectOrderInfos()
   },
   /**
    * 生命周期函数--监听页面初次渲染完成
    */
-  onReady: function () { },
+  onReady: function() {},
   /**
    * 生命周期函数--监听页面显示
    */
-  onShow: function () { },
+  onShow: function() {},
   /**
    * 用户点击右上角分享
    */
-  onShareAppMessage: function (ops) {
+  onShareAppMessage: function(ops) {
     //运单号为空不可跳
-    let url = '';
-	let title = ''
+    let url = ''
+    let title = ''
     if (ops.from === 'button') {
-      let item = ops.target.dataset.text; // 来自页面内转发按钮
+      let item = ops.target.dataset.text // 来自页面内转发按钮
 
-      console.log('ops.target', ops.target);
+      console.log('ops.target', ops.target)
       this.setData({
         isShareAgain: true
-      });
-		title = `运单号：${item.billCode}`
-      url = '/pagesPackage/orderWay/index?billCode=' + item.billCode + '&expressNo=' + (item.expressNo || '') + '&phone=' + (item.sendMobile || item.recMobile || '')
+      })
+      title = `运单号：${item.billCode}`
+      url =
+        '/pagesPackage/orderWay/index?billCode=' +
+        item.billCode +
+        '&expressNo=' +
+        (item.expressNo || '') +
+        '&phone=' +
+        (item.sendMobile || item.recMobile || '')
     }
 
     return {
       title: title,
       path: url,
       imageUrl: 'https://fscdn.zto.com/fs21/M00/8D/21/CgRRhWOYR36ANdBgAALfPM5H5Xc441.png',
-      success: function (res) {
-        console.log('res', res);
+      success: function(res) {
+        console.log('res', res)
       }
-    };
+    }
   },
   /**
    * 生命周期函数--监听页面隐藏
    */
-  onHide: function () { },
+  onHide: function() {},
   /**
    * 生命周期函数--监听页面卸载
    */
-  onUnload: function () { },
+  onUnload: function() {},
   methods: {
     upper(e) {
-      console.log(e);
+      console.log(e)
     },
 
     lower(e) {
-      console.log(e);
+      console.log(e)
     },
 
     scroll(e) {
-      console.log(e);
+      console.log(e)
     },
 
     //物流轨迹页
@@ -168,61 +179,73 @@ export default {
       console.log(item)
       if (item.billCode) {
         uni.navigateTo({
-          url: '/pagesPackage/orderWay/index?billCode=' + item.billCode + '&expressNo=' + (item.expressNo || '') + '&phone=' + (item.sendMobile || item.recMobile || '')
-        });
+          url:
+            '/pagesPackage/orderWay/index?billCode=' +
+            item.billCode +
+            '&expressNo=' +
+            (item.expressNo || '') +
+            '&phone=' +
+            (item.sendMobile || item.recMobile || '')
+        })
       }
     },
 
     // 已打印列表
     alreadyPrint() {
+      if (this.platformId === 'sendToStoreApp') {
+        uni.navigateTo({
+          url: '/my/goShopSendList/index'
+        })
+        return
+      }
       uni.switchTab({
         url: '/pages/printed/printed'
-      });
+      })
     },
 
     // 再寄一单
     againSend() {
       uni.navigateTo({
         url: '/pagesPackage/newOrder/newOrder'
-      });
+      })
     },
 
     //复制粘贴板
     copyBillNo(e) {
-      console.log(e);
+      console.log(e)
       uni.setClipboardData({
         data: e.currentTarget.dataset.text,
-        success: function (res) {
+        success: function(res) {
           uni.getClipboardData({
-            success: function (res) {
+            success: function(res) {
               uni.showToast({
                 title: '复制成功'
-              });
+              })
             }
-          });
+          })
         }
-      });
+      })
     },
 
-    getSelectOrderInfos: async function () {
+    getSelectOrderInfos: async function() {
       try {
         const res = await selectOrderInfos({
           orderIds: JSON.stringify(this.orderIds)
-        });
-        console.log('------selectOrderInfos------', res);
+        })
+        console.log('------selectOrderInfos------', res)
         this.setData({
           orderList: res.result
-        });
+        })
       } catch (err) {
-        console.warn('订单详情', err);
+        console.warn('订单详情', err)
       }
     }
   }
-};
+}
 </script>
 <style>
 page::before {
-  content: "";
+  content: '';
   position: fixed;
   left: 0;
   top: 0;
@@ -365,12 +388,12 @@ page > view {
 
 .btn_bottom_fixed > button:nth-child(1) {
   background: #fff;
-  color: #0659EE;
-  border: 1px solid #0659EE;
+  color: #0659ee;
+  border: 1px solid #0659ee;
 }
 
 .btn_bottom_fixed > button:nth-child(2) {
-  background-color: #0659EE;
+  background-color: #0659ee;
   color: #fff;
 }
 </style>

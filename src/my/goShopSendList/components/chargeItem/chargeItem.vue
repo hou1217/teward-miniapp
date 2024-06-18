@@ -138,11 +138,17 @@ export default {
       return dayjs(time).format('YYYY-MM-DD HH:mm:ss')
     },
     reprintOrder() {
-      this.printData = [this.item]
-      this.isGetMail = false
-      this.isBatchPrint = false
-      this.isRepeat = true
-      this.printPopVisible = true
+      this.$emit('print', {
+        data: [this.item],
+        isGetMail: false,
+        isBatchPrint: false,
+        isRepeat: true
+      })
+      // this.printData = [this.item]
+      // this.isGetMail = false
+      // this.isBatchPrint = false
+      // this.isRepeat = true
+      // this.printPopVisible = true
     },
     printOrder() {
       this.$emit('print', {
