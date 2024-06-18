@@ -121,7 +121,7 @@ export default {
       currentWeight: 1,
       sendList: [],
       orderCode: '',
-      platformId: 'sendToStoreApp',
+      platformId: 'SendToStoreApp',
       imageUrl: '',
       isLoading: false,
       orderDetail: null
@@ -190,7 +190,7 @@ export default {
       })
     },
     getDefaultEle() {
-      queryLatestEleNoForPrintApi({ platformId: 'sendToStoreApp' }).then(lastRes => {
+      queryLatestEleNoForPrintApi({ platformId: 'SendToStoreApp' }).then(lastRes => {
         if (lastRes.status) {
           if (lastRes.result) {
             this.selectSheet = lastRes.result
@@ -236,7 +236,7 @@ export default {
       weightOrderApi({
         weight: this.currentWeight,
         electronicAccount: this.selectSheet,
-        platformId: 'sendToStoreApp',
+        platformId: 'SendToStoreApp',
         orderCode: this.orderCode,
         proof: this.imageUrl
       }).then(res => {

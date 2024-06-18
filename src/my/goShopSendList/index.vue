@@ -141,7 +141,7 @@
     <print-pop
       v-if="printPopVisible"
       ref="printPop"
-      platform-id="sendToStoreApp"
+      platform-id="SendToStoreApp"
       :btnList="btnList"
       :print-data="printData"
       :selectIncrement="selectIncrement"

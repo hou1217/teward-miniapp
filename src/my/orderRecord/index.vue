@@ -64,7 +64,7 @@
     <!-- 底部按钮区 -->
     <view class="btn_bottom_fixed">
       <button @tap.stop.prevent="alreadyPrint">查看订单</button>
-      <button v-if="platformId !== 'sendToStoreApp'" @tap.stop.prevent="againSend">继续寄件</button>
+      <button v-if="platformId !== 'SendToStoreApp'" @tap.stop.prevent="againSend">继续寄件</button>
     </view>
     <privacy-pop></privacy-pop>
   </view>
@@ -192,7 +192,7 @@ export default {
 
     // 已打印列表
     alreadyPrint() {
-      if (this.platformId === 'sendToStoreApp') {
+      if (this.platformId === 'SendToStoreApp') {
         uni.navigateTo({
           url: '/my/goShopSendList/index'
         })
