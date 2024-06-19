@@ -26,10 +26,10 @@
                 <text class="label">手机号码</text>
                 <input
                   class="input"
+                  v-model="item.mobileNumber"
                   placeholder-class="place-holder"
                   :data-index="index"
                   placeholder="请输入手机号码"
-                  :value="f.encryptMobile(item.mobileNumber)"
                 />
               </view>
             </view>
