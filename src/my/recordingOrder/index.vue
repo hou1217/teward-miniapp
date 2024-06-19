@@ -257,7 +257,7 @@ export default {
             }
           })
         } else {
-          if (res.statusCode === '704') {
+          if (res.statusCode === '704' || res.statusCode === 704) {
             uni.showModal({
               title: '',
               content: `该物品已超出淘天平台的重量范围，请重新调整重量或者拍照举证`,
