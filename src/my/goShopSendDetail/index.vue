@@ -65,6 +65,7 @@
       </view>
 
       <view class="order-detail-col">订单号：{{ orderDetail.orderCode }}</view>
+      <view v-if="orderDetail.billCode" class="order-detail-col">运单号：{{ orderDetail.billCode }}</view>
       <view class="order-detail-col">下单时间： {{ getFormatTime(orderDetail.orderCreateDate) }}</view>
       <view class="order-detail-col">
         <view>订单来源： {{ getChannelName(orderDetail) }}</view>

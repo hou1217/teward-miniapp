@@ -322,7 +322,9 @@ export default {
       console.log('getCustomerInfo===')
       listBoundStoreApi({}).then(res => {
         if (res.status) {
-          this.boundStoreList = res.result.boundStoreList || []
+          const storeList = res.result.boundStoreList || []
+          this.boundStoreList = storeList.filter(item => item.storeBrandCode === '1022')
+          console.log('this.boundStoreList=======', this.boundStoreList)
           this.deliverSiteList = res.result.deliverSiteList || []
           this.platformList = res.result.platformList || []
           // this.hasAuth = true
