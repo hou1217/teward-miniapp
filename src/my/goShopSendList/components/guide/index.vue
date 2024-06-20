@@ -22,7 +22,7 @@
               "
             ></image>
             <view class="col-title">第一步: 绑定兔喜门店</view>
-            <view class="col-sub-title">前管家账号需绑定兔喜门店（仅支持兔喜门店） </view>
+            <view class="col-sub-title">当前管家账号需绑定兔喜门店（仅支持兔喜门店） </view>
             <view class="col-sub-button" @tap="goBindShop">去绑定</view>
           </view>
           <view class="guide-col" :class="hasSite ? 'select' : ''">
