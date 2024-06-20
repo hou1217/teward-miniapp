@@ -65,6 +65,7 @@
       </view>
 
       <view class="order-detail-col">订单号：{{ orderDetail.orderCode }}</view>
+      <view v-if="orderDetail.billCode" class="order-detail-col">运单号：{{ orderDetail.billCode }}</view>
       <view class="order-detail-col">下单时间： {{ getFormatTime(orderDetail.orderCreateDate) }}</view>
       <view class="order-detail-col">
         <view>订单来源： {{ getChannelName(orderDetail) }}</view>
@@ -88,14 +89,14 @@
     <print-pop
       v-if="printPopVisible"
       ref="printPop"
-      platform-id="sendToStoreApp"
+      platform-id="SendToStoreApp"
       :btnList="btnList"
       :print-data="printData"
       :selectIncrement="selectIncrement"
       :isRepeat="isRepeat"
       :isBatchPrint="isBatchPrint"
       :isGetMail="isGetMail"
-      :isSafeArea="false"
+      :isSafeArea="true"
       @close="closePrintPop"
       @refresh="refreshEvent"
     ></print-pop>

@@ -34,6 +34,7 @@ export default {
   },
   methods: {
     unbindStore() {
+      const that = this
       uni.showModal({
         title: '提示',
         content: `您确定要解绑该网点吗?`,
@@ -43,7 +44,10 @@ export default {
         confirmColor: '#006aff',
         success(res) {
           if (res.confirm) {
-            unbindDeliverSiteApi({}).then(res => {
+            console.log('unbindDeliverSiteApi this.detailInfo====', that.detailInfo)
+            unbindDeliverSiteApi({
+              siteCode: that.detailInfo.siteCode
+            }).then(res => {
               if (res.status) {
                 showTip('解绑成功', '', 2000)
                 setTimeout(() => {

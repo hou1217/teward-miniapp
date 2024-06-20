@@ -194,10 +194,15 @@ export default {
           }
           if (this.num1 !== '' && this.num2 !== '' && this.num3 !== '') {
             console.log('submit')
+            uni.showLoading({
+              title: '核销中...',
+              mask: true
+            })
             confirmSendCodeApi({
               vericode: `${this.num1}${this.num2}${this.num3}${this.num4}`,
               orderCode: this.orderCode
             }).then(res => {
+              uni.hideLoading()
               if (res.status) {
                 uni.showModal({
                   title: '核销成功',
@@ -210,6 +215,10 @@ export default {
                     if (res.confirm) {
                       uni.redirectTo({
                         url: `/my/recordingOrder/index?orderCode=${that.orderCode}`
+                      })
+                    } else if (res.cancel) {
+                      uni.navigateBack({
+                        delta: 1
                       })
                     }
                   }
@@ -229,10 +238,15 @@ export default {
           this.focus4 = false
           if (this.num1 !== '' && this.num2 !== '' && this.num3 !== '' && this.num4 !== '') {
             console.log('submit')
+            uni.showLoading({
+              title: '核销中...',
+              mask: true
+            })
             confirmSendCodeApi({
               vericode: `${this.num1}${this.num2}${this.num3}${this.num4}`,
               orderCode: this.orderCode
             }).then(res => {
+              uni.hideLoading()
               if (res.status) {
                 uni.showModal({
                   title: '核销成功',

@@ -44,16 +44,11 @@
 
     <view class="bottomView">
       <view class="cancel-btn" @tap.stop="cancelOrder">取消订单</view>
-      <view v-if="item.orderStatus === 0 && index === 1" class="action-btn" @tap.stop="goVerificationSendCode"
+      <view v-if="item.orderStatus === 1 && index === 1" class="action-btn" @tap.stop="goVerificationSendCode"
         >核销寄件码</view
       >
       <view v-if="item.orderStatus === 2 && index === 1" class="action-btn" @tap.stop="goRecordingOrder">录单</view>
-      <view
-        v-if="(item.orderStatus === 4 || item.orderStatus === 3) && index === 1"
-        class="action-btn"
-        @tap.stop="printOrder"
-        >立即打印</view
-      >
+      <view v-if="item.orderStatus === 4 && index === 1" class="action-btn" @tap.stop="printOrder">立即打印</view>
       <view v-if="item.printStatus === 3 && index === 3" class="action-btn" @tap.stop="reprintOrder">原单重打</view>
     </view>
   </view>
@@ -138,11 +133,17 @@ export default {
       return dayjs(time).format('YYYY-MM-DD HH:mm:ss')
     },
     reprintOrder() {
-      this.printData = [this.item]
-      this.isGetMail = false
-      this.isBatchPrint = false
-      this.isRepeat = true
-      this.printPopVisible = true
+      this.$emit('print', {
+        data: [this.item],
+        isGetMail: false,
+        isBatchPrint: false,
+        isRepeat: true
+      })
+      // this.printData = [this.item]
+      // this.isGetMail = false
+      // this.isBatchPrint = false
+      // this.isRepeat = true
+      // this.printPopVisible = true
     },
     printOrder() {
       this.$emit('print', {

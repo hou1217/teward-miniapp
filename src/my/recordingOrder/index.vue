@@ -121,7 +121,7 @@ export default {
       currentWeight: 1,
       sendList: [],
       orderCode: '',
-      platformId: 'sendToStoreApp',
+      platformId: 'SendToStoreApp',
       imageUrl: '',
       isLoading: false,
       orderDetail: null
@@ -190,7 +190,7 @@ export default {
       })
     },
     getDefaultEle() {
-      queryLatestEleNoForPrintApi({ platformId: 'sendToStoreApp' }).then(lastRes => {
+      queryLatestEleNoForPrintApi({ platformId: 'SendToStoreApp' }).then(lastRes => {
         if (lastRes.status) {
           if (lastRes.result) {
             this.selectSheet = lastRes.result
@@ -229,13 +229,18 @@ export default {
           }
         })
       }
+      uni.showLoading({
+        title: '录单中...',
+        mask: true
+      })
       weightOrderApi({
         weight: this.currentWeight,
         electronicAccount: this.selectSheet,
-        platformId: 'sendToStoreApp',
+        platformId: 'SendToStoreApp',
         orderCode: this.orderCode,
         proof: this.imageUrl
       }).then(res => {
+        uni.hideLoading()
         if (res.status) {
           uni.showModal({
             title: '',
@@ -251,7 +256,7 @@ export default {
               }
             }
           })
-        } else {
+        } else if (res.statusCode === '704' || res.statusCode === 704) {
           uni.showModal({
             title: '',
             content: `该物品已超出淘天平台的重量范围，请重新调整重量或者拍照举证`,
@@ -305,6 +310,12 @@ export default {
                 })
               }
             }
+          })
+        } else {
+          uni.showToast({
+            title: res.message,
+            icon: 'none',
+            mask: true
           })
         }
       })

@@ -141,14 +141,14 @@
     <print-pop
       v-if="printPopVisible"
       ref="printPop"
-      platform-id="sendToStoreApp"
+      platform-id="SendToStoreApp"
       :btnList="btnList"
       :print-data="printData"
       :selectIncrement="selectIncrement"
       :isRepeat="isRepeat"
       :isBatchPrint="isBatchPrint"
       :isGetMail="isGetMail"
-      :isSafeArea="false"
+      :isSafeArea="true"
       @close="closePrintPop"
       @refresh="refreshEvent"
     ></print-pop>
@@ -232,7 +232,7 @@ export default {
         textLoading: '加载中 ...', // 上拉加载中的文本
         textNoMore: '- 没有更多了 -', // 没有更多数据的提示文本
         page: { num: 0, size: 6 }, // 默认值
-        noMoreSize: 5, // 如果列表已无数据,可设置列表的总数量要大于5条才显示无更多数据;
+        noMoreSize: 2, // 如果列表已无数据,可设置列表的总数量要大于5条才显示无更多数据;
         // 列表第一页无任何数据时,显示的空布局
 
         toTop: {
@@ -322,7 +322,9 @@ export default {
       console.log('getCustomerInfo===')
       listBoundStoreApi({}).then(res => {
         if (res.status) {
-          this.boundStoreList = res.result.boundStoreList || []
+          const storeList = res.result.boundStoreList || []
+          this.boundStoreList = storeList.filter(item => item.storeBrandCode === '1022')
+          console.log('this.boundStoreList=======', this.boundStoreList)
           this.deliverSiteList = res.result.deliverSiteList || []
           this.platformList = res.result.platformList || []
           // this.hasAuth = true
@@ -348,7 +350,7 @@ export default {
         if (index === 1) {
           this.topH = 334
         } else {
-          this.topH = 260
+          this.topH = 284
         }
       })
       this.activeTopIndex = index

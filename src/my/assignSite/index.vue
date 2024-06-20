@@ -613,8 +613,9 @@ export default {
               })
             }, 600)
           } else {
-            that.submitFailTitle = res.message || '网络异常，请稍后重试'
-            that.$refs.dialogSubmitType.open()
+            showTip(res.message || '网络异常，请稍后重试', '', 2000)
+            // that.submitFailTitle = res.message || '网络异常，请稍后重试'
+            // that.$refs.dialogSubmitType.open()
             that.refreshImageVerify()
             // showTip(res.message || '网络异常，请稍后重试', '', 2000)
             that.isSubmiting = false

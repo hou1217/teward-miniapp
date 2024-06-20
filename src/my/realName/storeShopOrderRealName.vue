@@ -26,11 +26,10 @@
                 <text class="label">手机号码</text>
                 <input
                   class="input"
-                  disabled
+                  v-model="item.mobileNumber"
                   placeholder-class="place-holder"
                   :data-index="index"
                   placeholder="请输入手机号码"
-                  :value="f.encryptMobile(item.mobileNumber)"
                 />
               </view>
             </view>
@@ -475,7 +474,7 @@ export default {
 
       registerRealNameApi({
         name: item.name,
-        phone: '',
+        phone: item.mobileNumber,
         mobileNumber: item.mobileNumber,
         typeOfId: this.papers[item.papersIndex]?.value,
         numberOfId: item.numberOfId,

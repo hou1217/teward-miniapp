@@ -122,6 +122,7 @@ export default {
           mask: true,
           icon: 'none'
         })
+        return
       }
       uni.showLoading()
       cancelOrderApi({

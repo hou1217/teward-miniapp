@@ -238,6 +238,11 @@ export default {
       console.log('activeTopIndex---newval:', newval)
       this.statusArr = [
         {
+          name: '全部',
+          channel: null,
+          selected: true
+        },
+        {
           name: '待核销',
           channel: 1,
           selected: false
