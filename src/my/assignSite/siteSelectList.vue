@@ -60,7 +60,6 @@
               <view class="site-col-info">
                 <view class="site-name">{{ item.siteName }}</view>
                 <view class="site-info">
-                  {{ item.mobileList && item.mobileList.length > 0 ? getMobile(item.mobileList) : '' }}
                   {{ item.siteAddress }}
                 </view>
               </view>
