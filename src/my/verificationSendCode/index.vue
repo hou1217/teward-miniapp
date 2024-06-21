@@ -178,14 +178,12 @@ export default {
         if (this.num1.length > 0) {
           this.focus1 = false
           this.focus2 = true
-          uni.showKeyboard()
         }
       } else if (type === 'num2') {
         this.num2 = e.detail.value
         if (this.num2.length > 0) {
           this.focus2 = false
           this.focus3 = true
-          uni.showKeyboard()
         }
       } else if (type === 'num3') {
         this.num3 = e.detail.value
@@ -193,10 +191,8 @@ export default {
           this.focus3 = false
           if (!this.isTaoBao) {
             this.focus4 = true
-            uni.showKeyboard()
             return
           }
-          uni.hideKeyboard()
           if (this.num1 !== '' && this.num2 !== '' && this.num3 !== '') {
             console.log('submit')
             uni.showLoading({
@@ -241,7 +237,6 @@ export default {
         this.num4 = e.detail.value
         if (this.num4.length > 0) {
           this.focus4 = false
-          uni.hideKeyboard()
           if (this.num1 !== '' && this.num2 !== '' && this.num3 !== '' && this.num4 !== '') {
             console.log('submit')
             uni.showLoading({
