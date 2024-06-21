@@ -2372,7 +2372,7 @@ export default {
             success(res) {
               if (res.confirm) {
                 uni.navigateTo({
-                  url: `/pagesPackage/sendAddressBook/sendAddressBook`
+                  url: `/pagesActivity/sendAddressBook/sendAddressBook`
                 })
               } else if (res.cancel) {
               }
@@ -2391,7 +2391,7 @@ export default {
               success(res) {
                 if (res.confirm) {
                   uni.navigateTo({
-                    url: `/pagesPackage/sendAddressBook/sendAddressBook`
+                    url: `/pagesActivity/sendAddressBook/sendAddressBook`
                   })
                 } else if (res.cancel) {
                 }
@@ -3191,7 +3191,7 @@ export default {
             if (res.message === '存在无发件人订单，请先设置默认寄件人！') {
               if (r.confirm) {
                 uni.navigateTo({
-                  url: '/pagesPackage/sendAddressBook/sendAddressBook'
+                  url: '/pagesActivity/sendAddressBook/sendAddressBook'
                 })
               }
             }

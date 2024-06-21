@@ -26,12 +26,16 @@
                 <view class="cer_img">
                   <image
                     class="cer_img__bg"
-                    :src="uploadData.frontUrl ? uploadData.frontUrl : '/pagesPackage/static/image/sfz_tx.png'"
+                    :src="
+                      uploadData.frontUrl
+                        ? uploadData.frontUrl
+                        : 'https://fscdn.zto.com/fs41/M0B/0B/A0/CgRRbWZroUSALYKAAAAZ8Jvt9qE057.png'
+                    "
                   ></image>
                   <image
                     v-if="!uploadData.frontUrl"
                     class="cer_img__fg"
-                    src="/pagesPackage/static/image/zxj.png"
+                    src="https://fscdn.zto.com/fs41/M00/79/90/CgRReWZrnkuAanFXAAAT3DcxS4I736.png"
                   ></image>
                   <view v-if="uploadData.frontUrl" class="inputagain">重新上传</view>
                 </view>
@@ -44,12 +48,16 @@
                 <view class="cer_img">
                   <image
                     class="cer_img__bg"
-                    :src="uploadData.reverseUrl ? uploadData.reverseUrl : '/pagesPackage/static/image/sfz_gh.png'"
+                    :src="
+                      uploadData.reverseUrl
+                        ? uploadData.reverseUrl
+                        : 'https://fscdn.zto.com/fs41/M0B/0B/AE/CgRRbWZroZGARKRyAAAeH_OsS30669.png'
+                    "
                   ></image>
                   <image
                     v-if="!uploadData.reverseUrl"
                     class="cer_img__fg"
-                    src="/pagesPackage/static/image/zxj.png"
+                    src="https://fscdn.zto.com/fs41/M00/79/90/CgRReWZrnkuAanFXAAAT3DcxS4I736.png"
                   ></image>
                   <view v-if="uploadData.reverseUrl" class="inputagain">重新上传</view>
                 </view>
@@ -93,12 +101,16 @@
                 <view class="business_license_img" @tap="onUploadImg('certUrl')">
                   <image
                     class="business_license_img__bg"
-                    :src="uploadData.certUrl ? uploadData.certUrl : '/pagesPackage/static/image/yyzz.png'"
+                    :src="
+                      uploadData.certUrl
+                        ? uploadData.certUrl
+                        : 'https://fscdn.zto.com/fs41/M02/79/AE/CgRReWZrnxWAUoXJAAA8mAnmqa4269.png'
+                    "
                   ></image>
                   <image
                     v-if="!uploadData.certUrl"
                     class="business_license_img__fg"
-                    src="/pagesPackage/static/image/zxj.png"
+                    src="https://fscdn.zto.com/fs41/M00/79/90/CgRReWZrnkuAanFXAAAT3DcxS4I736.png"
                   ></image>
                   <view v-if="uploadData.certUrl" class="inputagain">重新上传</view>
                 </view>
@@ -154,9 +166,7 @@ import { imageRecognitionMixin } from '@/utils/mixins/imageRecognitionMixin'
 import ztoWxAuth from '../../components/zto-wx-auth/zto-wx-auth'
 import bottomSubmit from '@/components/bottomSubmit/bottomSubmit'
 import { showTip, icertificateNum, idCardValide } from '@/utils/util.js'
-import {
-  newRealNameCust
-} from '@/api/buySheet/buySheet'
+import { newRealNameCust } from '@/api/buySheet/buySheet'
 import { getPlatform } from '@/utils/compatible'
 // import { dto } from '@/utils/userDto.js'
 
