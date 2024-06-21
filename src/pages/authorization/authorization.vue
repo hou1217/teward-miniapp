@@ -46,9 +46,7 @@
 
 <script>
 import { login, wechatAuthBind, wxGetUserInfo } from '../../utils/service'
-import {
-  loginWithAlipay
-} from '@/api/buySheet/buySheet'
+import { loginWithAlipay } from '@/api/buySheet/buySheet'
 import { getPlatform } from '@/utils/compatible'
 import { tryGoToNewBill } from '../../utils/newBill'
 import { dto } from '@/utils/userDto.js'
@@ -116,7 +114,7 @@ export default {
      */
     openAgreement() {
       uni.navigateTo({
-        url: '/pagesPackage/privacyPolicy/privacyPolicy'
+        url: '/pagesActivity/privacyPolicy/privacyPolicy'
       })
     },
     registerProtocol() {

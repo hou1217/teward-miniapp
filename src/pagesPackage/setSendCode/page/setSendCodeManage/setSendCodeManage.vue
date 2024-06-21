@@ -112,7 +112,7 @@ export default {
     toEditSendInfo() {
       console.log(this.send)
       uni.navigateTo({
-        url: `/pagesPackage/newAddress/newAddress?mode=1&address=${encodeURIComponent(JSON.stringify(this.send))}`
+        url: `/pagesActivity/newAddress/newAddress?mode=1&address=${encodeURIComponent(JSON.stringify(this.send))}`
       })
     },
     /**
@@ -122,7 +122,7 @@ export default {
       const loginRes = await this.$handleUserLogin()
       if (!loginRes) return
       uni.navigateTo({
-        url: `/pagesPackage/sendAddressBook/sendAddressBook?mode=1&address=${encodeURIComponent(
+        url: `/pagesActivity/sendAddressBook/sendAddressBook?mode=1&address=${encodeURIComponent(
           JSON.stringify(this.send)
         )}`
       })

@@ -7,7 +7,10 @@
       <view class="search-area">
         <view class="search-address" @tap="getRegionData">
           <view class="search-address-text">{{ address ? address : '按省市区筛选' }}</view>
-          <image src="/pagesPackage/static/image/stopAddress/dropdown.png" class="dropdown-image"></image>
+          <image
+            src="https://fscdn.zto.com/fs41/M08/0E/70/CgRRbWZrreWAQTMkAAABDBrjrV8967.png"
+            class="dropdown-image"
+          ></image>
         </view>
         <view v-if="address" class="reset-text" @tap="resetAddress">重置</view>
       </view>
@@ -100,18 +103,9 @@
 import vanPopup from '@/components/popup/index'
 import regionWithHot from '../../components/region/regionWithHot.vue'
 import empty from '@/components/empty/empty'
-import {
-  wxGetUserInfo,
-  login
-} from '../../utils/service'
-import {
-  cannotArriveListMini
-} from '@/api/print/print'
-import {
-  exportMiniStopArea,
-  getMiniFileUrl,
-  limitAddressExportMaxCount
-} from '@/api/address'
+import { wxGetUserInfo, login } from '../../utils/service'
+import { cannotArriveListMini } from '@/api/print/print'
+import { exportMiniStopArea, getMiniFileUrl, limitAddressExportMaxCount } from '@/api/address'
 import PrivacyPop from '@/components/privacyPop/privacyPopup.vue'
 
 const app = getApp()

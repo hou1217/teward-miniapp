@@ -104,7 +104,7 @@ export default {
         currentIndex
       })
       uni.navigateTo({
-        url: `/pagesPackage/newAddress/newAddress?mode=8&index=${currentIndex}&address=${encodeURIComponent(
+        url: `/pagesActivity/newAddress/newAddress?mode=8&index=${currentIndex}&address=${encodeURIComponent(
           JSON.stringify(this.after[currentIndex])
         )}&intellAddress=${encodeURIComponent(JSON.stringify(this.before[currentIndex]))}`
       })
