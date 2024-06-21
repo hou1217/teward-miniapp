@@ -212,7 +212,7 @@ export default {
     },
     goRealName() {
       uni.navigateTo({
-        url: `/my/realName/storeShopOrderRealName`
+        url: `/my/realName/storeShopOrderRealName?mobileNumber=${this.orderDetail.sendMobile}`
       })
       console.log('goRealName')
     },

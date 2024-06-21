@@ -26,6 +26,7 @@
                 <text class="label">手机号码</text>
                 <input
                   class="input"
+                  disabled
                   v-model="item.mobileNumber"
                   placeholder-class="place-holder"
                   :data-index="index"
@@ -241,6 +242,7 @@ export default {
     uni.setNavigationBarTitle({
       title: '实名认证'
     })
+    this.realList[0].mobileNumber = options.mobileNumber
     this.queryDocumentConfigInfo()
   },
   /**

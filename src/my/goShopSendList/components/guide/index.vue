@@ -99,12 +99,14 @@ export default {
   },
   methods: {
     goBindSite() {
+      if (this.hasSite) return
       this.close()
       uni.navigateTo({
         url: '/my/assignSite/index'
       })
     },
     goBindShop() {
+      if (this.hasShop) return
       this.close()
       uni.navigateTo({
         url: '/my/shopVersion/index'

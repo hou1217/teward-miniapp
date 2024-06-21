@@ -132,7 +132,7 @@ export default {
   methods: {
     goRealName() {
       uni.navigateTo({
-        url: `/my/realName/storeShopOrderRealName`
+        url: `/my/realName/storeShopOrderRealName?mobileNumber=${this.orderDetail.sendMobile}`
       })
       console.log('goRealName')
     },
@@ -156,7 +156,12 @@ export default {
             return
           }
           this.orderDetail = res.result
-          if (this.orderDetail.partnerId === storeShopOrderPlatform.TAO_BAO) {
+          if (
+            res.result.vericode &&
+            res.result.vericode[3] !== null &&
+            res.result.vericode[3] !== undefined &&
+            res.result.vericode[3] !== ''
+          ) {
             this.isTaoBao = true
             this.num4 = res.result.vericode[3]
           }
