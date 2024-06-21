@@ -907,6 +907,15 @@
       "root": "my",
       "pages": [
         {
+          "path": "bigCustomerSubsidyDetail/bigCustomerSubsidyDetail",
+          "style": {
+            "enablePullDownRefresh": false,
+            "navigationBarTitleText": "大客户补贴明细",
+            "navigationBarTextStyle": "black",
+            "navigationBarBackgroundColor": "#FFF"
+          }
+        },
+        {
           "path": "getRoomNickName/getRoomNickName",
           "style": {
             "enablePullDownRefresh": false,
