@@ -113,10 +113,10 @@
   </view>
 </template>
 <script>
+import dayjs from 'dayjs'
 import { queryOrderDetailApi } from '@/api/storeShopOrder'
 import PrintPop from '@/components/print-pop/print-pop.vue'
 import { storeShopOrderPlatform } from '@/constants/constants'
-import dayjs from 'dayjs'
 
 export default {
   name: 'goShopSendDetail',
