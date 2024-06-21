@@ -217,8 +217,8 @@ export default {
                         url: `/my/recordingOrder/index?orderCode=${that.orderCode}`
                       })
                     } else if (res.cancel) {
-                      uni.navigateBack({
-                        delta: 1
+                      uni.redirectTo({
+                        url: `/my/goShopSendList/index`
                       })
                     }
                   }
