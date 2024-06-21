@@ -55,13 +55,23 @@
     </view>
     <view class="order-detail-info">
       <view class="order-detail-title">订单信息</view>
-      <view v-for="(item, index) in orderDetail.goodsList" :key="index">
-        <view class="order-detail-col">内容品名：{{ item.category || '-' }}</view>
+      <view v-if="!orderDetail.goodsList || orderDetail.goodsList.length === 0">
+        <view class="order-detail-col">内容品名：-</view>
         <view class="order-detail-col">
-          <text class="order-detail-col-half">SKU：{{ item.material || '-' }}</text>
-          <text class="order-detail-col-half">数量：{{ item.quantity || '-' }}</text>
+          <text class="order-detail-col-half">SKU：-</text>
+          <text class="order-detail-col-half">数量：-</text>
         </view>
-        <view class="order-detail-col">重量：{{ item.weight || '-' }}</view>
+        <view class="order-detail-col">重量：-</view>
+      </view>
+      <view v-else>
+        <view v-for="(item, index) in orderDetail.goodsList" :key="index">
+          <view class="order-detail-col">内容品名：{{ item.category || '-' }}</view>
+          <view class="order-detail-col">
+            <text class="order-detail-col-half">SKU：{{ item.material || '-' }}</text>
+            <text class="order-detail-col-half">数量：{{ item.quantity || '-' }}</text>
+          </view>
+          <view class="order-detail-col">重量：{{ item.weight || '-' }}</view>
+        </view>
       </view>
 
       <view class="order-detail-col">订单号：{{ orderDetail.orderCode }}</view>
@@ -103,10 +113,10 @@
   </view>
 </template>
 <script>
+import dayjs from 'dayjs'
 import { queryOrderDetailApi } from '@/api/storeShopOrder'
 import PrintPop from '@/components/print-pop/print-pop.vue'
 import { storeShopOrderPlatform } from '@/constants/constants'
-import dayjs from 'dayjs'
 
 export default {
   name: 'goShopSendDetail',
@@ -202,13 +212,13 @@ export default {
     },
     goRealName() {
       uni.navigateTo({
-        url: `/my/realName/storeShopOrderRealName`
+        url: `/my/realName/storeShopOrderRealName?mobileNumber=${this.orderDetail.sendMobile}`
       })
       console.log('goRealName')
     },
     cancelOrder() {
       uni.navigateTo({
-        url: `/my/orderCancelOrder/index?orderCode=${this.orderDetail.orderCode}`
+        url: `/my/orderCancelReason/index?orderCode=${this.orderDetail.orderCode}`
       })
       console.log('goDetail')
     },

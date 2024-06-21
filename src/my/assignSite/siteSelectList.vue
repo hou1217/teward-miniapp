@@ -60,7 +60,6 @@
               <view class="site-col-info">
                 <view class="site-name">{{ item.siteName }}</view>
                 <view class="site-info">
-                  {{ item.sitePhone }}
                   {{ item.siteAddress }}
                 </view>
               </view>
@@ -140,7 +139,12 @@ export default {
     }
   },
   methods: {
+    getMobile(list) {
+      const mobiles = list.map(item => item.mobile)
+      return mobiles.join('、')
+    },
     selectSite(item) {
+      console.log('选择的网点====', item)
       if (!item.mobileList || item.mobileList.length === 0) {
         uni.showToast({
           title: '该网点未绑定手机号',

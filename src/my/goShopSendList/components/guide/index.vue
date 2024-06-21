@@ -13,43 +13,58 @@
       <view class="content">
         <view class="guide-list">
           <view class="guide-col" :class="hasShop ? 'select' : ''">
-            <image
-              class="col-point"
-              :src="
-                hasShop
-                  ? 'https://fscdn.zto.com/fs41/M02/FA/22/CgRRbWZqj52AOKm-AAAEfrskEds465.png'
-                  : 'https://fscdn.zto.com/fs41/M03/68/88/CgRReWZqj52AAdgTAAACynJNqMU946.png'
-              "
-            ></image>
-            <view class="col-title">第一步: 绑定兔喜门店</view>
-            <view class="col-sub-title">前管家账号需绑定兔喜门店（仅支持兔喜门店） </view>
-            <view class="col-sub-button" @tap="goBindShop">去绑定</view>
+            <view class="guide-col-left">
+              <image
+                class="col-point"
+                :src="
+                  hasShop
+                    ? 'https://fscdn.zto.com/fs41/M02/FA/22/CgRRbWZqj52AOKm-AAAEfrskEds465.png'
+                    : 'https://fscdn.zto.com/fs41/M03/68/88/CgRReWZqj52AAdgTAAACynJNqMU946.png'
+                "
+              ></image>
+              <view class="dashed"></view>
+            </view>
+            <view class="guide-col-right">
+              <view class="col-title">第一步: 绑定兔喜门店</view>
+              <view class="col-sub-title">当前管家账号需绑定兔喜门店（仅支持兔喜门店） </view>
+              <view class="col-sub-button" @tap="goBindShop">去绑定</view>
+            </view>
           </view>
           <view class="guide-col" :class="hasSite ? 'select' : ''">
-            <image
-              class="col-point"
-              :src="
-                hasSite
-                  ? 'https://fscdn.zto.com/fs41/M02/FA/22/CgRRbWZqj52AOKm-AAAEfrskEds465.png'
-                  : 'https://fscdn.zto.com/fs41/M03/68/88/CgRReWZqj52AAdgTAAACynJNqMU946.png'
-              "
-            ></image>
-            <view class="col-title">第二步: 指定交件网点</view>
-            <view class="col-sub-title">当前管家账号需指定交件网点</view>
-            <view class="col-sub-button" @tap="goBindSite">去绑定</view>
+            <view class="guide-col-left PT0">
+              <image
+                class="col-point"
+                :src="
+                  hasSite
+                    ? 'https://fscdn.zto.com/fs41/M02/FA/22/CgRRbWZqj52AOKm-AAAEfrskEds465.png'
+                    : 'https://fscdn.zto.com/fs41/M03/68/88/CgRReWZqj52AAdgTAAACynJNqMU946.png'
+                "
+              ></image>
+              <view class="dashed"></view>
+            </view>
+            <view class="guide-col-right">
+              <view class="col-title">第二步: 指定交件网点</view>
+              <view class="col-sub-title">当前管家账号需指定交件网点</view>
+              <view class="col-sub-button" @tap="goBindSite">去绑定</view>
+            </view>
           </view>
           <view class="guide-col" :class="hasSignUp ? 'select' : ''">
-            <image
-              class="col-point"
-              :src="
-                hasSignUp
-                  ? 'https://fscdn.zto.com/fs41/M02/FA/22/CgRRbWZqj52AOKm-AAAEfrskEds465.png'
-                  : 'https://fscdn.zto.com/fs41/M03/68/88/CgRReWZqj52AAdgTAAACynJNqMU946.png'
-              "
-            ></image>
-            <view class="col-title">第三步: 在兔喜APP报名“到店寄”业务</view>
-            <view class="col-sub-title">报名路径：兔喜生活APP-运营管理-运营活动。已报名成功请刷新页面</view>
-            <view v-if="!hasSignUp" class="col-sub-button-default" @tap="refresh">刷新</view>
+            <view class="guide-col-left">
+              <image
+                class="col-point"
+                :src="
+                  hasSignUp
+                    ? 'https://fscdn.zto.com/fs41/M02/FA/22/CgRRbWZqj52AOKm-AAAEfrskEds465.png'
+                    : 'https://fscdn.zto.com/fs41/M03/68/88/CgRReWZqj52AAdgTAAACynJNqMU946.png'
+                "
+              ></image>
+              <view class="dashed no-border"></view>
+            </view>
+            <view class="guide-col-right">
+              <view class="col-title">第三步: 在兔喜APP报名“到店寄”业务</view>
+              <view class="col-sub-title">报名路径：兔喜生活APP-运营管理-运营活动。已报名成功请刷新页面</view>
+              <view v-if="!hasSignUp" class="col-sub-button-default" @tap="refresh">刷新</view>
+            </view>
           </view>
         </view>
       </view>
@@ -84,12 +99,14 @@ export default {
   },
   methods: {
     goBindSite() {
+      if (this.hasSite) return
       this.close()
       uni.navigateTo({
         url: '/my/assignSite/index'
       })
     },
     goBindShop() {
+      if (this.hasShop) return
       this.close()
       uni.navigateTo({
         url: '/my/shopVersion/index'
@@ -107,24 +124,46 @@ export default {
     },
     refresh() {
       this.$emit('refresh')
-      this.close()
+      // this.close()
     }
   }
 }
 </script>
 
 <style scoped lang="scss">
+.PT0 {
+  padding-top: 0 !important;
+}
 .content {
   .guide-list {
-    padding: 54rpx 34rpx;
+    padding: 54rpx 0;
     .guide-col {
       position: relative;
-      border-left: 1rpx dashed #cdcdcd;
-      padding: 0 34rpx 54rpx 34rpx;
-      margin-bottom: 10rpx;
-      &:last-child {
-        padding-bottom: 0;
-        border-left: none;
+      display: flex;
+      .guide-col-left {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        padding: 12rpx 34rpx 0 34rpx;
+        align-items: center;
+        .col-point {
+          width: 25rpx;
+          height: 25rpx;
+          position: absolute;
+          top: 10rpx;
+          left: 23rpx;
+        }
+        .dashed {
+          &.no-border {
+            border-left: none;
+          }
+          flex: 1;
+          width: 1rpx;
+          border-left: 1rpx dashed #cdcdcd;
+        }
+      }
+      .guide-col-right {
+        padding-bottom: 34rpx;
       }
       &.select {
         .col-title {
@@ -162,13 +201,6 @@ export default {
         color: #999da3;
         padding-top: 16rpx;
         padding-bottom: 24rpx;
-      }
-      .col-point {
-        position: absolute;
-        top: 0;
-        left: -13rpx;
-        width: 25rpx;
-        height: 25rpx;
       }
     }
   }

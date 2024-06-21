@@ -109,7 +109,7 @@ export default {
       num2: '',
       num3: '',
       num4: '',
-      focus1: true,
+      focus1: false,
       focus2: false,
       focus3: false,
       focus4: false,
@@ -122,6 +122,7 @@ export default {
   computed: {},
   onLoad(options) {
     this.orderCode = options.orderCode
+    this.focus1 = true
     this.queryOrderDetail()
     // this.$nextTick(() => {
     //   console.log(this.$refs)
@@ -131,7 +132,7 @@ export default {
   methods: {
     goRealName() {
       uni.navigateTo({
-        url: `/my/realName/storeShopOrderRealName`
+        url: `/my/realName/storeShopOrderRealName?mobileNumber=${this.orderDetail.sendMobile}`
       })
       console.log('goRealName')
     },
@@ -155,7 +156,12 @@ export default {
             return
           }
           this.orderDetail = res.result
-          if (this.orderDetail.partnerId === storeShopOrderPlatform.TAO_BAO) {
+          if (
+            res.result.vericode &&
+            res.result.vericode[3] !== null &&
+            res.result.vericode[3] !== undefined &&
+            res.result.vericode[3] !== ''
+          ) {
             this.isTaoBao = true
             this.num4 = res.result.vericode[3]
           }
@@ -217,8 +223,8 @@ export default {
                         url: `/my/recordingOrder/index?orderCode=${that.orderCode}`
                       })
                     } else if (res.cancel) {
-                      uni.navigateBack({
-                        delta: 1
+                      uni.redirectTo({
+                        url: `/my/goShopSendList/index`
                       })
                     }
                   }

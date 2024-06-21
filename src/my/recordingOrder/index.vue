@@ -161,7 +161,7 @@ export default {
   methods: {
     goRealName() {
       uni.navigateTo({
-        url: `/my/realName/storeShopOrderRealName`
+        url: `/my/realName/storeShopOrderRealName?mobileNumber=${this.orderDetail.sendMobile}`
       })
       console.log('goRealName')
     },
@@ -228,6 +228,7 @@ export default {
             }
           }
         })
+        return
       }
       uni.showLoading({
         title: '录单中...',
