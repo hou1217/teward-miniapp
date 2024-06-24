@@ -28,11 +28,11 @@ export const menuList = [
     name: '首页/快件跟踪/我的快递'
   },
   {
-    url: 'pagesPackage/printingDetail/printingDetail',
+    url: 'pagesActivity/printingDetail/printingDetail',
     name: '待打印/订单详情'
   },
   {
-    url: 'pagesPackage/printedDetail/printedDetail',
+    url: 'pagesActivity/printedDetail/printedDetail',
     name: '已打印/订单详情'
   },
   {
@@ -148,15 +148,15 @@ export const menuList = [
     name: '首页/协议快递员/审核详情'
   },
   {
-    url: 'pagesPackage/sendAddressBook/sendAddressBook',
+    url: 'pagesActivity/sendAddressBook/sendAddressBook',
     name: '我的（下单）/寄件人地址簿'
   },
   {
-    url: 'pagesPackage/receiveAddressBook/receiveAddressBook',
+    url: 'pagesActivity/receiveAddressBook/receiveAddressBook',
     name: '我的（下单）/收件人地址簿'
   },
   {
-    url: 'pagesPackage/bill-detail/bill-detail',
+    url: 'pagesActivity/bill-detail/bill-detail',
     name: '首页/账单详情'
   },
   {
@@ -192,7 +192,7 @@ export const menuList = [
     name: '首页/快件跟踪'
   },
   {
-    url: 'pagesPackage/problem-detail/index',
+    url: 'pagesActivity/problem-detail/index',
     name: '首页/我的问题件/问题件详情'
   },
   {
@@ -252,11 +252,11 @@ export const menuList = [
     name: '首页/快递单号查询'
   },
   {
-    url: 'pagesPackage/privacyPolicy/privacyPolicy',
+    url: 'pagesActivity/privacyPolicy/privacyPolicy',
     name: '《隐私政策协议》'
   },
   {
-    url: 'pagesPackage/newAddress/newAddress',
+    url: 'pagesActivity/newAddress/newAddress',
     name: '新增/编辑地址'
   },
   {

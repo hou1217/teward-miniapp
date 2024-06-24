@@ -353,7 +353,7 @@ export default {
      */
     openAgreement() {
       uni.navigateTo({
-        url: '/pagesPackage/privacyPolicy/privacyPolicy'
+        url: '/pagesActivity/privacyPolicy/privacyPolicy'
       })
     },
     registerProtocol() {

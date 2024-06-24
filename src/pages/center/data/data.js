@@ -10,13 +10,13 @@ export const menuList = [
       },
       {
         image: 'https://fscdn.zto.com/fs8/M02/2E/FA/CgRRcWOYKQ-AQoC1AAAU526GVpQ273.png',
-        url: '/pagesPackage/sendAddressBook/sendAddressBook',
+        url: '/pagesActivity/sendAddressBook/sendAddressBook',
         name: '寄件人地址',
         eventId: 'send_address'
       },
       {
         image: 'https://fscdn.zto.com/fs21/M02/83/85/CgRRhWOYKRCAScmyAAAVeptTqb8897.png',
-        url: '/pagesPackage/receiveAddressBook/receiveAddressBook',
+        url: '/pagesActivity/receiveAddressBook/receiveAddressBook',
         name: '收件人地址',
         eventId: 'receive_address'
       },
@@ -89,14 +89,14 @@ export const menu = {
   send_address: {
     key: 'send_address',
     image: 'https://fscdn.zto.com/fs8/M02/2E/FA/CgRRcWOYKQ-AQoC1AAAU526GVpQ273.png',
-    url: '/pagesPackage/sendAddressBook/sendAddressBook',
+    url: '/pagesActivity/sendAddressBook/sendAddressBook',
     name: '寄件人地址',
     eventId: 'send_address'
   },
   receive_address: {
     key: 'receive_address',
     image: 'https://fscdn.zto.com/fs21/M02/83/85/CgRRhWOYKRCAScmyAAAVeptTqb8897.png',
-    url: '/pagesPackage/receiveAddressBook/receiveAddressBook',
+    url: '/pagesActivity/receiveAddressBook/receiveAddressBook',
     name: '收件人地址',
     eventId: 'receive_address'
   },

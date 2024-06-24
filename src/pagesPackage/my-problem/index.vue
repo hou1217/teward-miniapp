@@ -112,8 +112,7 @@
     <privacy-pop></privacy-pop>
   </block>
 </template>
-<script module='filter' lang='wxs' src='@/utils/filter.wxs'>
-</script>
+<script module="filter" lang="wxs" src="@/utils/filter.wxs"></script>
 <script>
 import vanPopup from '@/components/popup/index'
 import empty from '@/components/empty/empty'
@@ -438,7 +437,7 @@ export default {
       const item = event.currentTarget.dataset.item
       uni.navigateTo({
         url:
-          '/pagesPackage/problem-detail/index?type=0&tid=' +
+          '/pagesActivity/problem-detail/index?type=0&tid=' +
           item.tid +
           '&shopId=' +
           item.shopId +
@@ -472,7 +471,7 @@ export default {
 
       uni.navigateTo({
         url:
-          '/pagesPackage/problem-detail/index?type=1&tid=' +
+          '/pagesActivity/problem-detail/index?type=1&tid=' +
           item.tid +
           '&shopId=' +
           item.shopId +

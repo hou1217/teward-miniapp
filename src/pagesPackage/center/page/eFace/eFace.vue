@@ -19,7 +19,10 @@
             <view class="mobile">{{ changeMobile || mobile }}</view>
             <view class="change-mobile" @tap="showChangePop">
               <view class="change-mobile-text">更换</view>
-              <image class="right-icon" src="/pagesPackage/static/image/icn_dropdown.png"></image>
+              <image
+                class="right-icon"
+                src="https://fscdn.zto.com/fs41/M06/7A/76/CgRReWZro62AHW4iAAABTxUvRJM441.png"
+              ></image>
             </view>
           </view>
         </view>
@@ -140,7 +143,7 @@
                 <image
                   v-if="!shortLinkCode"
                   class="right-icon"
-                  src="/pagesPackage/static/image/icn_dropdown.png"
+                  src="https://fscdn.zto.com/fs41/M06/7A/76/CgRReWZro62AHW4iAAABTxUvRJM441.png"
                 ></image>
               </view>
             </picker>
@@ -215,7 +218,10 @@
             >
               {{ siteName ? siteName + '(' + siteCode + ')' : '请先填写账号' }}
             </view>
-            <image class="right-icon" src="/pagesPackage/static/image/icn_dropdown.png"></image>
+            <image
+              class="right-icon"
+              src="https://fscdn.zto.com/fs41/M06/7A/76/CgRReWZro62AHW4iAAABTxUvRJM441.png"
+            ></image>
           </view>
 
           <!-- <picker bindchange="bindPickerChange" class="sitePicker" range-key="siteName" value="{{siteIndex}}" range="{{siteList}}">
@@ -268,7 +274,10 @@
                   : '请选择要绑定的电子面单'
               }}
             </view>
-            <image class="right-icon" src="/pagesPackage/static/image/icn_dropdown.png"></image>
+            <image
+              class="right-icon"
+              src="https://fscdn.zto.com/fs41/M06/7A/76/CgRReWZro62AHW4iAAABTxUvRJM441.png"
+            ></image>
           </view>
         </view>
       </view>
@@ -447,27 +456,12 @@
 </template>
 
 <script>
-import {
-  queryElectronicSiteInfo,
-  saveorUpdatelectronicInfoNew,
-  wxGetUserInfo,
-  login
-} from '@/utils/service.js'
-import {
-  getGraphicCodeApi
-} from '@/api/shopVersion/index'
-import {
-  sendElectronicBindingSmsApi,
-  bindEorderAccountApi,
-  getSmsCodeCommonCurrentApi
-} from '@/api/buySheet/buySheet'
+import { queryElectronicSiteInfo, saveorUpdatelectronicInfoNew, wxGetUserInfo, login } from '@/utils/service.js'
+import { getGraphicCodeApi } from '@/api/shopVersion/index'
+import { sendElectronicBindingSmsApi, bindEorderAccountApi, getSmsCodeCommonCurrentApi } from '@/api/buySheet/buySheet'
 
-import {
-  getGraphicVerificationCodeCommonApi
-} from '@/api/prepayment/prepayment'
-import {
-  getWxKfLinkApi
-} from '@/utils/afterSaleApi'
+import { getGraphicVerificationCodeCommonApi } from '@/api/prepayment/prepayment'
+import { getWxKfLinkApi } from '@/utils/afterSaleApi'
 
 import {
   estimateBindingElectronicPatternApi,

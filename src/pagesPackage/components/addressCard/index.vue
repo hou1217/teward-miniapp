@@ -8,7 +8,7 @@
             :src="
               logoText === '寄'
                 ? 'https://fscdn.zto.com/fs21/M03/A8/99/CgRRhGL58Y-AeyZ9AAAH96hsSzQ333.png'
-                : '/pagesPackage/static/image/newOrder/shou@2x.png'
+                : 'https://fscdn.zto.com/fs41/M04/7C/89/CgRReWZrrIeAYBfpAAADleel4jY505.png'
             "
           ></image>
         </view>

@@ -238,7 +238,7 @@ export default {
     // 订单详情
     detailEvent(e) {
       uni.navigateTo({
-        url: `/pagesPackage/printedDetail/printedDetail?list=${encodeURIComponent(JSON.stringify(e.detail.list))}`
+        url: `/pagesActivity/printedDetail/printedDetail?list=${encodeURIComponent(JSON.stringify(e.detail.list))}`
       })
     },
 

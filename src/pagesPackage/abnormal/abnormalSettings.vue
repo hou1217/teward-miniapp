@@ -2,28 +2,40 @@
   <view class="abnormal-settings">
     <view class="abnormal_box">
       <view class="abnormal-header bkg1">
-        <image class="abnormal-header-image" src="/pagesPackage/static/image/abnormal/icon_lsyc@2x.png"></image>
+        <image
+          class="abnormal-header-image"
+          src="https://fscdn.zto.com/fs41/M06/7B/95/CgRReWZrqCKACTSFAAATzCOn_14130.png"
+        ></image>
         <view class="abnormal-header-text">超时未揽收异常</view>
       </view>
       <view class="abnormal-choice">
         <view class="abnormal-choice-label">取号后超过</view>
         <view class="select-area" @tap="showSelectDay('rec')">
           <view class="day">{{ recSelectDay }}天</view>
-          <image class="select-area-image" src="/pagesPackage/static/image/abnormal/xiala@2x.png"></image>
+          <image
+            class="select-area-image"
+            src="https://fscdn.zto.com/fs41/M07/7B/7D/CgRReWZrp6aAcze8AAACMVy8zQY932.png"
+          ></image>
         </view>
         <view class="abnormal-choice-label">未揽收，视为异常</view>
       </view>
     </view>
     <view class="abnormal_box">
       <view class="abnormal-header bkg2">
-        <image class="abnormal-header-image" src="/pagesPackage/static/image/abnormal/icon_qsyc@2x.png"></image>
+        <image
+          class="abnormal-header-image"
+          src="https://fscdn.zto.com/fs41/M05/0D/23/CgRRbWZrp-iAZ_C0AAAQNZnmJf8978.png"
+        ></image>
         <view class="abnormal-header-text">超时未签收异常</view>
       </view>
       <view class="abnormal-choice">
         <view class="abnormal-choice-label">发货后超过</view>
         <view class="select-area" @tap="showSelectDay('sign')">
           <view class="day">{{ signSelectDay }}天</view>
-          <image class="select-area-image" src="/pagesPackage/static/image/abnormal/xiala@2x.png"></image>
+          <image
+            class="select-area-image"
+            src="https://fscdn.zto.com/fs41/M07/7B/7D/CgRReWZrp6aAcze8AAACMVy8zQY932.png"
+          ></image>
         </view>
         <view class="abnormal-choice-label">未签收，视为异常</view>
       </view>
@@ -55,10 +67,7 @@
 <script>
 import vanPopup from '@/components/popup/index'
 import iIcon from '@/components/icon/index'
-import {
-  addOrUpdateAbnormalDeployMini,
-  getAbnormalDeploysMini
-} from '@/api/print/print'
+import { addOrUpdateAbnormalDeployMini, getAbnormalDeploysMini } from '@/api/print/print'
 
 export default {
   components: {

@@ -528,7 +528,7 @@ export default {
      */
     setSendMes() {
       uni.navigateTo({
-        url: `/pagesPackage/sendAddressBook/sendAddressBook?mode=5&address=${encodeURIComponent(
+        url: `/pagesActivity/sendAddressBook/sendAddressBook?mode=5&address=${encodeURIComponent(
           JSON.stringify(this.sendAddressMes)
         )}`
       })

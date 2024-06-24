@@ -129,8 +129,7 @@
     <privacy-pop></privacy-pop>
   </block>
 </template>
-<script module='filter' lang='wxs' src='@/utils/filter.wxs'>
-</script>
+<script module="filter" lang="wxs" src="@/utils/filter.wxs"></script>
 <script>
 import searchTime from '@/components/searchTime/searchTime'
 import vanPopup from '@/components/popup/index'
@@ -278,7 +277,7 @@ export default {
       const item = event.currentTarget.dataset.item
       uni.navigateTo({
         url:
-          '/pagesPackage/bill-detail/bill-detail?id=' +
+          '/pagesActivity/bill-detail/bill-detail?id=' +
           item.id +
           '&shopId=' +
           item.shopId +
