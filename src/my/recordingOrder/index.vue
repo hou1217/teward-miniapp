@@ -223,7 +223,7 @@ export default {
           success(res) {
             if (res.confirm) {
               uni.navigateTo({
-                url: '/my/realName/storeShopOrderRealName'
+                url: `/my/realName/storeShopOrderRealName?mobileNumber=${that.orderDetail.sendMobile}`
               })
             }
           }
