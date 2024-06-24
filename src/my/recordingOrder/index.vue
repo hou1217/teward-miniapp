@@ -282,7 +282,7 @@ export default {
                         const resp = await that.uploadPrivateFile(tokenRes.result, res.tempFilePaths[0])
                         console.log('resp====', resp)
                         if (resp.fileName) {
-                          that.imageUrl = resp.url
+                          that.imageUrl = resp.fileName
                           // console.log('resp====', resp)
                           that.submitOrder()
                         } else {
