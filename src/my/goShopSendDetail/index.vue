@@ -65,7 +65,7 @@
       </view>
       <view v-else>
         <view v-for="(item, index) in orderDetail.goodsList" :key="index">
-          <view class="order-detail-col">内容品名：{{ item.category || '-' }}</view>
+          <view class="order-detail-col">内容品名：{{ item.name || '-' }}</view>
           <view class="order-detail-col">
             <text class="order-detail-col-half">SKU：{{ item.material || '-' }}</text>
             <text class="order-detail-col-half">数量：{{ item.quantity || '-' }}</text>
