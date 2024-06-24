@@ -63,7 +63,15 @@
             <view class="guide-col-right">
               <view class="col-title">第三步: 在兔喜APP报名“到店寄”业务</view>
               <view class="col-sub-title">报名路径：兔喜生活APP-运营管理-运营活动。已报名成功请刷新页面</view>
-              <view v-if="!hasSignUp" class="col-sub-button-default" @tap="refresh">刷新</view>
+              <button
+                v-if="!hasSignUp"
+                size="mini"
+                hover-class="col-sub-button-hover"
+                class="col-sub-button-default"
+                @tap="refresh"
+              >
+                刷新
+              </button>
             </view>
           </view>
         </view>
@@ -164,6 +172,7 @@ export default {
       }
       .guide-col-right {
         padding-bottom: 34rpx;
+        padding-right: 34rpx;
       }
       &.select {
         .col-title {
@@ -176,11 +185,18 @@ export default {
       .col-sub-button-default {
         border-radius: 44px;
         width: 224rpx;
-        padding: 19rpx 0;
+        padding: 6rpx 0;
         text-align: center;
         border: 2rpx solid #e0e1e3;
         font-size: 28rpx;
         color: #1f2835;
+        background-color: #ffffff;
+        &::after {
+          border: none;
+        }
+      }
+      .col-sub-button-hover {
+        background-color: #f8f8f8;
       }
       .col-sub-button {
         border-radius: 44px;
