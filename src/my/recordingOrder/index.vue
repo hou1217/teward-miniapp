@@ -216,14 +216,14 @@ export default {
       if (!this.orderDetail.isRealName) {
         uni.showModal({
           title: '',
-          content: `当前寄件人尚未实名认证，无法继续打印，请先和客户沟通完成实名认证`,
+          content: `根据国家规定，寄件必须实名认证`,
           showCancel: false,
           confirmText: '我知道了',
           confirmColor: '#006aff',
           success(res) {
             if (res.confirm) {
               uni.navigateTo({
-                url: '/my/realName/storeShopOrderRealName'
+                url: `/my/realName/storeShopOrderRealName?mobileNumber=${that.orderDetail.sendMobile}`
               })
             }
           }
@@ -282,7 +282,7 @@ export default {
                         const resp = await that.uploadPrivateFile(tokenRes.result, res.tempFilePaths[0])
                         console.log('resp====', resp)
                         if (resp.fileName) {
-                          that.imageUrl = resp.url
+                          that.imageUrl = resp.fileName
                           // console.log('resp====', resp)
                           that.submitOrder()
                         } else {
