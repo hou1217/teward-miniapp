@@ -195,6 +195,17 @@ export const normal = {
     detail: '',
     url: '/pagesPackage/stopAddress/stopAddress',
     eventId: 'stop_Address'
+  },
+  daodianji: {
+    key: 'daodianji',
+    mtjkey: 'daodianji',
+    mustLogin: true,
+    checkNetwork: false,
+    icon: 'https://fscdn.zto.com/fs8/M01/37/FF/CgRUnWZrr4KAORgvAAAIa1tkzHU990.png',
+    title: '到店寄',
+    detail: '',
+    url: '/my/goShopSendList/index',
+    eventId: 'goShopSend'
   }
 }
 
