@@ -639,6 +639,10 @@ export default {
           await this.getSheet()
         }
         if (this.isBatchPrint || this.isRepeat) {
+          if (this.isBatchPrint) {
+            app.globalData.store.dispatch('setState', { selectIncrement: null })
+            uni.setStorageSync('selectIncrement', null)
+          }
           this.selectIncrements = null
         } else {
           const orderIncrementList = (this.printData[0]?.orderIncrementInfos || []).map(item => {
@@ -1424,7 +1428,7 @@ export default {
 
         if (res.message === '请设置默认寄件人地址') {
           uni.navigateTo({
-            url: '/pagesPackage/sendAddressBook/sendAddressBook'
+            url: '/pagesActivity/sendAddressBook/sendAddressBook'
           })
         }
 
@@ -1471,7 +1475,7 @@ export default {
             if (res.message === '存在无发件人订单，请先设置默认寄件人！') {
               if (res.confirm) {
                 uni.navigateTo({
-                  url: '/pagesPackage/sendAddressBook/sendAddressBook'
+                  url: '/pagesActivity/sendAddressBook/sendAddressBook'
                 })
               }
             }

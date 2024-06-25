@@ -21,7 +21,11 @@
           <view class="template-list-column-left" @tap.stop="previewImage(item2.urlImage)">
             <image
               class="template-image"
-              :src="item2.templateType === 3 ? '/pagesPackage/static/image/cainiao.png' : expressList[item2.expressCd]"
+              :src="
+                item2.templateType === 3
+                  ? 'https://fscdn.zto.com/fs41/M04/0C/D2/CgRRbWZrpleAdVChAAAMPSqNeRQ987.png'
+                  : expressList[item2.expressCd]
+              "
             ></image>
             <view class="template-content">
               <view class="template-name">{{ item2.templateName }}</view>
@@ -30,7 +34,10 @@
             </view>
           </view>
           <view class="template-list-column-right" @tap.stop="goEdit(item2)">
-            <image class="template-image" src="/pagesPackage/static/image/bianji.png"></image>
+            <image
+              class="template-image"
+              src="https://fscdn.zto.com/fs41/M01/0C/F7/CgRRbWZrpxCAINqaAAACEsjxuQc764.png"
+            ></image>
           </view>
         </view>
         <!-- <view class="template-list-column">
@@ -74,9 +81,7 @@
 import yayunAlert from '@/components/yayunAlert/yayunAlert'
 import vanPopup from '@/components/popup/index'
 import { wxGetUserInfo, login } from '../../utils/service'
-import {
-  queryMiniTemplatesNew
-} from '@/api/print/print'
+import { queryMiniTemplatesNew } from '@/api/print/print'
 import PrivacyPop from '@/components/privacyPop/privacyPopup.vue'
 
 const app = getApp()
@@ -114,18 +119,18 @@ export default {
       from: '',
       show: true,
       expressList: {
-        ZTO: '/pagesPackage/static/image/zto@2x.png',
-        YD: '/pagesPackage/static/image/yd@2x.png',
-        YUNDA: '/pagesPackage/static/image/yd@2x.png',
-        ST: '/pagesPackage/static/image/st@2x.png',
-        STO: '/pagesPackage/static/image/st@2x.png',
-        SF: '/pagesPackage/static/image/sf@2x.png',
-        ZJS: '/pagesPackage/static/image/zjs@2x.png',
-        BEST: '/pagesPackage/static/image/bs.png',
-        HTKY: '/pagesPackage/static/image/bs.png',
-        EMS: '/pagesPackage/static/image/ems.png',
-        YT: '/pagesPackage/static/image/yt@2x.png',
-        YTO: '/pagesPackage/static/image/yt@2x.png',
+        ZTO: 'https://fscdn.zto.com/fs41/M0B/79/4D/CgRReWZrnG2AFowzAAAjx1W65n0687.png',
+        YD: 'https://fscdn.zto.com/fs41/M05/0A/91/CgRRbWZrmdmADIfRAAAgZVcmS3I130.png',
+        YUNDA: 'https://fscdn.zto.com/fs41/M05/0A/91/CgRRbWZrmdmADIfRAAAgZVcmS3I130.png',
+        ST: 'https://fscdn.zto.com/fs41/M07/79/56/CgRReWZrnLCAXA4XAAAXyVWuEqc960.png',
+        STO: 'https://fscdn.zto.com/fs41/M07/79/56/CgRReWZrnLCAXA4XAAAXyVWuEqc960.png',
+        SF: 'https://fscdn.zto.com/fs41/M05/0B/05/CgRRbWZrnUqAA4lBAAAYzF-Gljw406.png',
+        ZJS: 'https://fscdn.zto.com/fs41/M03/79/3A/CgRReWZrm92AOogcAAAjlA-vcKI230.png',
+        BEST: 'https://fscdn.zto.com/fs41/M00/7B/4A/CgRReWZrpqyAWTv9AAAbcOQK618614.png',
+        HTKY: 'https://fscdn.zto.com/fs41/M00/7B/4A/CgRReWZrpqyAWTv9AAAbcOQK618614.png',
+        EMS: 'https://fscdn.zto.com/fs41/M03/7A/8B/CgRReWZrpB2AadfhAAAaIty66a0225.png',
+        YT: 'https://fscdn.zto.com/fs41/M01/0A/C0/CgRRbWZrm1KAAdbhAAAbuawV_rw321.png',
+        YTO: 'https://fscdn.zto.com/fs41/M01/0A/C0/CgRRbWZrm1KAAdbhAAAbuawV_rw321.png',
         JD: 'https://fscdn.zto.com/fs21/M00/FF/5C/CgRRhWO-bPqAM8lIAAA4iD78zQM133.png',
         JT: 'https://fscdn.zto.com/fs21/M02/FF/5C/CgRRhWO-bPKAZ6F7AAAXIqFXmCI936.png',
         TT: 'https://fscdn.zto.com/fs21/M01/C4/10/CgRRhGO-bRaAbnHVAAAgxfKqVlE810.png',

@@ -306,7 +306,7 @@ export default {
       })
       uni.navigateTo({
         // “？”后面是拼接的参数，用于页面间数据传递
-        url: `/pagesPackage/printingDetail/printingDetail?list=${encodeURIComponent(JSON.stringify(e.detail.list))}`
+        url: `/pagesActivity/printingDetail/printingDetail?list=${encodeURIComponent(JSON.stringify(e.detail.list))}`
       })
     },
 

@@ -24,7 +24,11 @@
           <view v-if="item.electronicType === 1" class="list">
             <view class="account-header">
               <view class="account-header-left">
-                <image class="account-type-icon" src="/pagesPackage/static/image/eface/pu.png"> </image>
+                <image
+                  class="account-type-icon"
+                  src="https://fscdn.zto.com/fs41/M0A/0D/F9/CgRRbWZrq9OANWjcAAAD25RuTFI752.png"
+                >
+                </image>
                 <view class="account-type-text">普通电子面单</view>
               </view>
               <view class="account-header-right">
@@ -87,7 +91,11 @@
           <view v-else-if="item.electronicType === 4" class="list">
             <view class="account-header">
               <view class="account-header-left">
-                <image class="account-type-icon" src="/pagesPackage/static/image/eface/xie.png"> </image>
+                <image
+                  class="account-type-icon"
+                  src="https://fscdn.zto.com/fs41/M08/7C/55/CgRReWZrq6SATJEWAAAEb0uixtA408.png"
+                >
+                </image>
                 <view class="account-type-text">协议快递员</view>
               </view>
               <view class="account-header-right">
@@ -238,7 +246,10 @@
                   <view v-if="item.electronicType === 4" class="list">
                     <view class="account-header">
                       <view class="account-header-left">
-                        <image class="account-type-icon" src="/pagesPackage/static/image/eface/xie.png"></image>
+                        <image
+                          class="account-type-icon"
+                          src="https://fscdn.zto.com/fs41/M08/7C/55/CgRReWZrq6SATJEWAAAEb0uixtA408.png"
+                        ></image>
                         <view class="account-type-text">协议快递员</view>
                       </view>
                       <view class="account-header-right"> </view>
@@ -284,7 +295,10 @@
                   <view v-else-if="item.electronicType === 1" class="list" data-type="branchAccount" :data-item="item">
                     <view class="account-header">
                       <view class="account-header-left">
-                        <image class="account-type-icon" src="/pagesPackage/static/image/eface/pu.png"></image>
+                        <image
+                          class="account-type-icon"
+                          src="https://fscdn.zto.com/fs41/M0A/0D/F9/CgRRbWZrq9OANWjcAAAD25RuTFI752.png"
+                        ></image>
                         <view class="account-type-text">普通电子面单</view>
                       </view>
                       <view class="account-header-right">
@@ -564,20 +578,9 @@ import { mapMutations } from 'vuex'
 import { PAY_TYPE } from '@/constants/constants'
 import vanPopup from '@/components/popup/index.vue'
 
-import {
-  getElectronicInfo,
-  queryProtocolInfo,
-  getStaffInfoByCode,
-  wxGetUserInfo,
-  login
-} from '@/utils/service.js'
-import {
-  getCustomerUserInfo
-} from '@/api/userInfo'
-import {
-  getPayPrice,
-  queryCurrentUserBindedSheet
-} from '@/api/buySheet/buySheet'
+import { getElectronicInfo, queryProtocolInfo, getStaffInfoByCode, wxGetUserInfo, login } from '@/utils/service.js'
+import { getCustomerUserInfo } from '@/api/userInfo'
+import { getPayPrice, queryCurrentUserBindedSheet } from '@/api/buySheet/buySheet'
 
 import { getShareElectronicAccountAmountApi, delElectronicApi } from '@/api/sheetListManage/index'
 import hintDialog from '@/pages/buySheet/components/hintDialog.vue'
@@ -661,18 +664,18 @@ export default {
         YZKDBG: '邮政快递包裹'
       },
       expressList: {
-        ZTO: '/pagesPackage/static/image/eface/icon_zt@2x.png',
-        YD: '/pagesPackage/static/image/eface/icon_yd@2x.png',
-        YUNDA: '/pagesPackage/static/image/eface/icon_yd@2x.png',
-        ST: '/pagesPackage/static/image/eface/icon_st@2x.png',
-        STO: '/pagesPackage/static/image/eface/icon_st@2x.png',
-        SF: '/pagesPackage/static/image/eface/icon_sf@2x.png',
-        ZJS: '/pagesPackage/static/image/eface/icon_zjs@2x.png',
-        BEST: '/pagesPackage/static/image/eface/icon_bsht@2x.png',
-        HTKY: '/pagesPackage/static/image/eface/icon_bsht@2x.png',
-        EMS: '/pagesPackage/static/image/eface/icon_ems@2x.png',
-        YT: '/pagesPackage/static/image/eface/icon_yt@2x.png',
-        YTO: '/pagesPackage/static/image/eface/icon_yt@2x.png',
+        ZTO: 'https://fscdn.zto.com/fs41/M07/7C/3F/CgRReWZrqz2AXLMuAAA0GOrnxCU490.png',
+        YD: 'https://fscdn.zto.com/fs41/M00/0D/B0/CgRRbWZrqoOAYWGBAAAs7UsFRzw254.png',
+        YUNDA: 'https://fscdn.zto.com/fs41/M00/0D/B0/CgRRbWZrqoOAYWGBAAAs7UsFRzw254.png',
+        ST: 'https://fscdn.zto.com/fs41/M08/7C/09/CgRReWZrqkOAPV_oAAAf8i5h0xQ302.png',
+        STO: 'https://fscdn.zto.com/fs41/M08/7C/09/CgRReWZrqkOAPV_oAAAf8i5h0xQ302.png',
+        SF: 'https://fscdn.zto.com/fs41/M06/0D/95/CgRRbWZrqgGAMVxIAAAi8ybglKA725.png',
+        ZJS: 'https://fscdn.zto.com/fs41/M00/0D/D0/CgRRbWZrqxSARRZKAAA15Kupx_w832.png',
+        BEST: 'https://fscdn.zto.com/fs41/M02/0D/50/CgRRbWZrqL6AcYAVAAAxOVonvOc982.png',
+        HTKY: 'https://fscdn.zto.com/fs41/M02/0D/50/CgRRbWZrqL6AcYAVAAAxOVonvOc982.png',
+        EMS: 'https://fscdn.zto.com/fs41/M0B/7B/F1/CgRReWZrqdGAXe5SAAAg2jrUGOU705.png',
+        YT: 'https://fscdn.zto.com/fs41/M06/7C/27/CgRReWZrqs2AfSvoAAAwS_7V6Bo533.png',
+        YTO: 'https://fscdn.zto.com/fs41/M06/7C/27/CgRReWZrqs2AfSvoAAAwS_7V6Bo533.png',
         JD: 'https://fscdn.zto.com/fs21/M00/FF/5C/CgRRhWO-bPqAM8lIAAA4iD78zQM133.png',
         JT: 'https://fscdn.zto.com/fs21/M02/FF/5C/CgRRhWO-bPKAZ6F7AAAXIqFXmCI936.png',
         TT: 'https://fscdn.zto.com/fs21/M01/C4/10/CgRRhGO-bRaAbnHVAAAgxfKqVlE810.png',

@@ -218,7 +218,7 @@ export default {
             uni.hideLoading()
             if (this.before.length === 1) {
               uni.redirectTo({
-                url: `/pagesPackage/newAddress/newAddress?mode=3&address=${encodeURIComponent(
+                url: `/pagesActivity/newAddress/newAddress?mode=3&address=${encodeURIComponent(
                   JSON.stringify(this.after[0])
                 )}&intellAddress=${encodeURIComponent(JSON.stringify(this.before[0]))}`
               })

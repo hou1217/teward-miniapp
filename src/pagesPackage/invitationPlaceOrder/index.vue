@@ -190,9 +190,7 @@ import {
   base64src,
   bbkAddOrUpdateProduct
 } from '../../utils/service'
-import {
-  getDefaultShopInfo
-} from '@/api/userInfo'
+import { getDefaultShopInfo } from '@/api/userInfo'
 import PrivacyPop from '@/components/privacyPop/privacyPopup.vue'
 
 const app = getApp()
@@ -709,7 +707,7 @@ export default {
       if (!loginRes) return
 
       uni.navigateTo({
-        url: `/pagesPackage/newAddress/newAddress?mode=1&address=${encodeURIComponent(JSON.stringify(this.send))}`
+        url: `/pagesActivity/newAddress/newAddress?mode=1&address=${encodeURIComponent(JSON.stringify(this.send))}`
       })
     },
 
@@ -721,7 +719,7 @@ export default {
       if (!loginRes) return
 
       uni.navigateTo({
-        url: `/pagesPackage/sendAddressBook/sendAddressBook?mode=1&address=${encodeURIComponent(
+        url: `/pagesActivity/sendAddressBook/sendAddressBook?mode=1&address=${encodeURIComponent(
           JSON.stringify(this.send)
         )}`
       })

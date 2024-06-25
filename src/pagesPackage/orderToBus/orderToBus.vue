@@ -96,7 +96,10 @@
 
       <view class="add-receive-list">
         <view class="add-receive-single" @tap="toAddReceiveInfo">
-          <image class="add-receive-single-image" src="/pagesPackage/static/image/newOrder/tianjia@2x.png"></image>
+          <image
+            class="add-receive-single-image"
+            src="https://fscdn.zto.com/fs41/M02/0E/28/CgRRbWZrrKOAecsKAAADDiGQXvk000.png"
+          ></image>
           <text class="add-receive-single-text">添加收件人</text>
         </view>
         <view class="add-receive-mul" @tap="toAddressAnalysis">
@@ -108,7 +111,7 @@
         </view>
       </view>
       <view class="tips" @tap="openExplain">
-        <image src="/pagesPackage/static/image/tishi@2x.png" class="tips-icon"></image>
+        <image src="https://fscdn.zto.com/fs41/M05/79/CB/CgRReWZrn9aARK8tAAAGfJnzxEA518.png" class="tips-icon"></image>
         <span>地址识别说明和示例</span>
       </view>
 
@@ -343,7 +346,7 @@ export default {
       if (!loginRes) return
 
       uni.navigateTo({
-        url: '/pagesPackage/sendAddressBook/sendAddressBook?mode=8'
+        url: '/pagesActivity/sendAddressBook/sendAddressBook?mode=8'
       })
     },
 
@@ -355,7 +358,7 @@ export default {
       if (!loginRes) return
 
       uni.navigateTo({
-        url: '/pagesPackage/receiveAddressBook/receiveAddressBook?mode=1'
+        url: '/pagesActivity/receiveAddressBook/receiveAddressBook?mode=1'
       })
     },
 
@@ -536,7 +539,7 @@ export default {
      */
     addSendAddress() {
       uni.navigateTo({
-        url: '/pagesPackage/newAddress/newAddress?mode=1&addressType=1'
+        url: '/pagesActivity/newAddress/newAddress?mode=1&addressType=1'
       })
     },
 
@@ -554,7 +557,7 @@ export default {
         phone: sendMobile
       }
       uni.navigateTo({
-        url: `/pagesPackage/newAddress/newAddress?mode=6&addressType=2&address=${encodeURIComponent(
+        url: `/pagesActivity/newAddress/newAddress?mode=6&addressType=2&address=${encodeURIComponent(
           JSON.stringify(address)
         )}`
       })
@@ -572,7 +575,7 @@ export default {
         return
       }
       uni.navigateTo({
-        url: '/pagesPackage/newAddress/newAddress?mode=3'
+        url: '/pagesActivity/newAddress/newAddress?mode=3'
       })
     },
 
@@ -598,7 +601,7 @@ export default {
      */
     addReceiveAddress() {
       uni.navigateTo({
-        url: '/pagesPackage/newAddress/newAddress?mode=3&addressType=3'
+        url: '/pagesActivity/newAddress/newAddress?mode=3&addressType=3'
       })
     },
 
@@ -617,7 +620,7 @@ export default {
         index
       }
       uni.navigateTo({
-        url: `/pagesPackage/newAddress/newAddress?mode=2&addressType=5&address=${encodeURIComponent(
+        url: `/pagesActivity/newAddress/newAddress?mode=2&addressType=5&address=${encodeURIComponent(
           JSON.stringify(addresser)
         )}`
       })

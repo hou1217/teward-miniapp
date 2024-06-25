@@ -145,7 +145,10 @@
                     <image class="ztoLogo" :src="getExpressImage(item.expressNo)"></image>
                     <!-- 									<text v-if="item.expressNo != 'ZTO'" style="width: 150rpx">{{ item.expressName }}</text> -->
                     <text class="billCode-num">{{ item.billCode }}</text>
-                    <image class="copy" src="/static/images/express/copy.png"></image>
+                    <image
+                      class="copy"
+                      src="https://fscdn.zto.com/fs41/M03/0E/53/CgRRbWZrrWOABpK1AAABht5MBKQ458.png"
+                    ></image>
                   </view>
                   <view class="state">{{ item.statusName }}</view>
                   <!-- 									<view class="state" v-if="item.status === 2">运输中</view>
@@ -252,7 +255,11 @@
     >
       <view class="phone-box">
         <view class="phone-header">身份验证</view>
-        <image class="close-btn" src="/pagesPackage/static/image/shanchu@2x.png" @tap.stop="onClosePhone"></image>
+        <image
+          class="close-btn"
+          src="https://fscdn.zto.com/fs41/M04/79/F2/CgRReWZroMWAU681AAAGknZkirg574.png"
+          @tap.stop="onClosePhone"
+        ></image>
         <view class="phone-input-volumn"
           ><input
             v-model.trim="phone"
@@ -275,10 +282,8 @@
 import vanPopup from '@/components/popup/index'
 import timePicker from '../../components/time-picker/index'
 import { queryOrderNumMixin } from '@/pagesPackage/mixins/queryOrderNumMixin'
-import {  login, wxGetUserInfo } from '../../utils/service'
-import {
-  getBills
-} from '@/api/print/print'
+import { login, wxGetUserInfo } from '../../utils/service'
+import { getBills } from '@/api/print/print'
 import { formatDate, mGetDate, isNumber } from '../../utils/util'
 import PrivacyPop from '@/components/privacyPop/privacyPopup.vue'
 
@@ -295,14 +300,14 @@ export default {
   data() {
     return {
       expressList: {
-        ZTO: '/pagesPackage/static/image/zto@2x.png',
-        YD: '/pagesPackage/static/image/yd@2x.png',
-        ST: '/pagesPackage/static/image/st@2x.png',
-        SF: '/pagesPackage/static/image/sf@2x.png',
-        ZJS: '/pagesPackage/static/image/zjs@2x.png',
-        BEST: '/pagesPackage/static/image/bs.png',
-        EMS: '/pagesPackage/static/image/ems.png',
-        YT: '/pagesPackage/static/image/yt@2x.png',
+        ZTO: 'https://fscdn.zto.com/fs41/M0B/79/4D/CgRReWZrnG2AFowzAAAjx1W65n0687.png',
+        YD: 'https://fscdn.zto.com/fs41/M05/0A/91/CgRRbWZrmdmADIfRAAAgZVcmS3I130.png',
+        ST: 'https://fscdn.zto.com/fs41/M07/79/56/CgRReWZrnLCAXA4XAAAXyVWuEqc960.png',
+        SF: 'https://fscdn.zto.com/fs41/M05/0B/05/CgRRbWZrnUqAA4lBAAAYzF-Gljw406.png',
+        ZJS: 'https://fscdn.zto.com/fs41/M03/79/3A/CgRReWZrm92AOogcAAAjlA-vcKI230.png',
+        BEST: 'https://fscdn.zto.com/fs41/M00/7B/4A/CgRReWZrpqyAWTv9AAAbcOQK618614.png',
+        EMS: 'https://fscdn.zto.com/fs41/M03/7A/8B/CgRReWZrpB2AadfhAAAaIty66a0225.png',
+        YT: 'https://fscdn.zto.com/fs41/M01/0A/C0/CgRRbWZrm1KAAdbhAAAbuawV_rw321.png',
         JD: 'https://fscdn.zto.com/fs21/M00/FF/5C/CgRRhWO-bPqAM8lIAAA4iD78zQM133.png',
         JT: 'https://fscdn.zto.com/fs21/M02/FF/5C/CgRRhWO-bPKAZ6F7AAAXIqFXmCI936.png',
         TT: 'https://fscdn.zto.com/fs21/M01/C4/10/CgRRhGO-bRaAbnHVAAAgxfKqVlE810.png',
@@ -381,13 +386,13 @@ export default {
     }
 
     const isShowPrompt = uni.getStorageSync('isShowPrompt')
-    console.log("app.globalData.store.getters.mobile", app.globalData.store.getters.mobile)
+    console.log('app.globalData.store.getters.mobile', app.globalData.store.getters.mobile)
     this.setData({
       isLogin: !app.globalData.store.getters.mobile,
       date: formatDate(new Date(), '-', 'month'),
       isShowPrompt: !isShowPrompt
     })
-    console.log("isLogin", this.isLogin)
+    console.log('isLogin', this.isLogin)
     this.navSelected = options.navSelected ? JSON.parse(options.navSelected) : 1
     setTimeout(() => {
       if (this.navSelected === 1) {

@@ -257,9 +257,7 @@ import iIcon from '@/components/icon/index'
 import iPopup from '@/components/popup/index'
 import region from '@/components/region/region'
 import { isBlank, isMobileOrTelAndVirtualTel, validateAddress, changeTel } from '@/utils/util'
-import {
-  selectOrderInfoV2
-} from '@/api/print/print'
+import { selectOrderInfoV2 } from '@/api/print/print'
 import { batchAnalysisAddressEnhancedApi } from '@/api/address'
 import { storeOrderUpdateApi } from '@/api/shortVersion'
 
@@ -377,7 +375,7 @@ export default {
         province: this.address.recProvince
       }
       uni.navigateTo({
-        url: `/pagesPackage/newAddress/newAddress?mode=10&address=${encodeURIComponent(JSON.stringify(rec))}`
+        url: `/pagesActivity/newAddress/newAddress?mode=10&address=${encodeURIComponent(JSON.stringify(rec))}`
       })
     },
     /**
@@ -385,7 +383,7 @@ export default {
      */
     toReceiveAddressBook() {
       uni.navigateTo({
-        url: '/pagesPackage/receiveAddressBook/receiveAddressBook?mode=9'
+        url: '/pagesActivity/receiveAddressBook/receiveAddressBook?mode=9'
       })
     },
     clearIncrementPop() {
@@ -922,14 +920,14 @@ export default {
         province: this.address.sendProvince
       }
       uni.navigateTo({
-        url: `/pagesPackage/newAddress/newAddress?mode=9&address=${encodeURIComponent(JSON.stringify(send))}`
+        url: `/pagesActivity/newAddress/newAddress?mode=9&address=${encodeURIComponent(JSON.stringify(send))}`
       })
     },
 
     // 跳转到寄件人地址簿
     toAddressBook() {
       uni.navigateTo({
-        url: `/pagesPackage/sendAddressBook/sendAddressBook?mode=4`
+        url: `/pagesActivity/sendAddressBook/sendAddressBook?mode=4`
       })
     },
 

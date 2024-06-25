@@ -1,7 +1,7 @@
 <template>
   <block>
     <view class="back-image">
-      <image class="header-image" src="/pagesPackage/static/image/newOrder/bg@2x.png"></image>
+      <image class="header-image" src="https://fscdn.zto.com/fs41/M08/0E/06/CgRRbWZrrA6AaVDLAABQJhdARCA747.png"></image>
     </view>
     <view class="wrapper">
       <!-- 寄 -->
@@ -41,11 +41,17 @@
 
       <view class="add-receive-list">
         <view class="add-receive-single" @tap="toAddReceiveInfo">
-          <image class="add-receive-single-image" src="/pagesPackage/static/image/newOrder/tianjia@2x.png"></image>
+          <image
+            class="add-receive-single-image"
+            src="https://fscdn.zto.com/fs41/M02/0E/28/CgRRbWZrrKOAecsKAAADDiGQXvk000.png"
+          ></image>
           <text class="add-receive-single-text">添加收件人</text>
         </view>
         <view class="add-receive-mul" @tap="toAddressAnalysis">
-          <image class="add-receive-mul-image" src="/pagesPackage/static/image/newOrder/pil@2x.png"></image>
+          <image
+            class="add-receive-mul-image"
+            src="https://fscdn.zto.com/fs41/M07/7C/79/CgRReWZrrEKAcLKRAAACi9MeAtk413.png"
+          ></image>
           <text class="add-receive-mul-text">批量识别地址</text>
         </view>
       </view>
@@ -125,17 +131,17 @@
                         <image
                           v-if="item.type === 'cainiao'"
                           class="courier-iamge"
-                          src="/pagesPackage/static/image/eface/cainiao@2x.png"
+                          src="https://fscdn.zto.com/fs41/M04/0C/D2/CgRRbWZrpleAdVChAAAMPSqNeRQ987.png"
                         ></image>
                         <image
                           v-else-if="item.type === 'xie'"
                           class="courier-iamge"
-                          src="/pagesPackage/static/image/eface/xie@2x.png"
+                          src="https://fscdn.zto.com/fs41/M06/7C/4F/CgRReWZrq4aAAmm1AAAJo01s6Lg212.png"
                         ></image>
                         <image
                           v-else-if="item.type === 'pu'"
                           class="courier-iamge"
-                          src="/pagesPackage/static/image/eface/pu@2x.png"
+                          src="https://fscdn.zto.com/fs41/M05/7C/49/CgRReWZrq2iAUKJJAAAHmeHdrxY914.png"
                         ></image>
                         <view class="courier-info">
                           <view class="courier-name" @tap.stop="shareTips(item)">
@@ -149,7 +155,7 @@
                             <image
                               v-if="item.shareFlag"
                               class="share-image"
-                              src="/pagesPackage/static/image/newOrder/xiang@2x.png"
+                              src="https://fscdn.zto.com/fs41/M02/7C/96/CgRReWZrrMOAJJ2YAAAB2BlAS8Q697.png"
                             ></image>
                             <zto-tooltip
                               v-if="item.shareFlag"
@@ -283,7 +289,10 @@
             <view class="print-box">
               <view class="print-column">
                 <view class="print-column-left">
-                  <image class="print-image" src="/pagesPackage/static/image/newOrder/print.png"></image>
+                  <image
+                    class="print-image"
+                    src="https://fscdn.zto.com/fs41/M0A/0E/18/CgRRbWZrrF2ADYoaAAALN_jy5xU843.png"
+                  ></image>
                   <view v-if="!state.userLastPrinter" class="print-name">快去设置您的打印设备吧</view>
                   <view v-else class="print-name"
                     >{{ state.userLastPrinter.flag == '0' ? '蓝' : '云' }}{{ ' '
@@ -351,7 +360,10 @@
                   <view v-for="(item, index) in courierList" :key="item.staffCode">
                     <view class="courier-column">
                       <view class="courier-column-left">
-                        <image class="courier-iamge" src="/pagesPackage/static/image/tx@2x.png"></image>
+                        <image
+                          class="courier-iamge"
+                          src="https://fscdn.zto.com/fs41/M0B/0A/7B/CgRRbWZrmRKAXGWsAAAVwhulb8w943.png"
+                        ></image>
                         <view class="courier-info">
                           <view class="courier-name">
                             <view class="eface-name">{{ item.staffName }}</view>
@@ -653,7 +665,7 @@ import {
   getEorderSetting,
   cloudPrintScan
 } from '@/utils/service'
-import { addOrderMiniNew, selectOrderInfoV2 } from '@/api/print/print'
+import { addOrderMiniNew, selectOrderInfoV2, queryEleNoForPrintApi } from '@/api/print/print'
 import { getCustomerUserInfo } from '@/api/userInfo'
 import { getShareElectronicAccountAmountApi } from '@/api/sheetListManage/index'
 import { batchAnalysisAddressEnhancedApi } from '@/api/address'
@@ -670,7 +682,6 @@ import {
 import { BleUtil } from '@/service/blePrinter.js'
 import { safeStateMixin } from '@/utils/mixins/safeStateMixin'
 import PrivacyPop from '@/components/privacyPop/privacyPopup.vue'
-import { queryEleNoForPrintApi } from '@/api/print/print'
 
 const app = getApp()
 const helpUrl =
@@ -1299,7 +1310,7 @@ export default {
     toEditSendInfo() {
       console.log(this.send)
       uni.navigateTo({
-        url: `/pagesPackage/newAddress/newAddress?mode=1&address=${encodeURIComponent(JSON.stringify(this.send))}`
+        url: `/pagesActivity/newAddress/newAddress?mode=1&address=${encodeURIComponent(JSON.stringify(this.send))}`
       })
     },
 
@@ -1313,7 +1324,7 @@ export default {
       }
 
       uni.navigateTo({
-        url: `/pagesPackage/sendAddressBook/sendAddressBook?mode=1&address=${encodeURIComponent(
+        url: `/pagesActivity/sendAddressBook/sendAddressBook?mode=1&address=${encodeURIComponent(
           JSON.stringify(this.send)
         )}`
       })
@@ -1754,7 +1765,7 @@ export default {
     editCopyAddress() {
       this.closeCopyDialog()
       uni.navigateTo({
-        url: `/pagesPackage/newAddress/newAddress?mode=2&index=copy&address=${encodeURIComponent(
+        url: `/pagesActivity/newAddress/newAddress?mode=2&index=copy&address=${encodeURIComponent(
           JSON.stringify(this.copyData.handle)
         )}`
       })
@@ -2347,7 +2358,7 @@ export default {
 
         if (res.message === '请设置默认寄件人地址') {
           uni.navigateTo({
-            url: '/pagesPackage/sendAddressBook/sendAddressBook'
+            url: '/pagesActivity/sendAddressBook/sendAddressBook'
           })
         }
 
@@ -2395,7 +2406,7 @@ export default {
             if (res.message === '存在无发件人订单，请先设置默认寄件人！') {
               if (res.confirm) {
                 uni.navigateTo({
-                  url: '/pagesPackage/sendAddressBook/sendAddressBook'
+                  url: '/pagesActivity/sendAddressBook/sendAddressBook'
                 })
               }
             }
@@ -3239,7 +3250,7 @@ export default {
     toEditReceiveInfo(e) {
       const index = e.index
       uni.navigateTo({
-        url: `/pagesPackage/newAddress/newAddress?mode=2&index=${index}&address=${encodeURIComponent(
+        url: `/pagesActivity/newAddress/newAddress?mode=2&index=${index}&address=${encodeURIComponent(
           JSON.stringify(this.receive[index])
         )}`
       })
@@ -3250,7 +3261,7 @@ export default {
      */
     toAddReceiveInfo(e) {
       uni.navigateTo({
-        url: '/pagesPackage/newAddress/newAddress?mode=3'
+        url: '/pagesActivity/newAddress/newAddress?mode=3'
       })
     },
 
@@ -3273,7 +3284,7 @@ export default {
       }
 
       uni.navigateTo({
-        url: '/pagesPackage/receiveAddressBook/receiveAddressBook?mode=1'
+        url: '/pagesActivity/receiveAddressBook/receiveAddressBook?mode=1'
       })
     },
 

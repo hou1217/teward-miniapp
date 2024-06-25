@@ -398,6 +398,7 @@ export default {
             font-size: 20rpx;
             color: #006aff;
             padding-bottom: 4rpx;
+            padding-top: 2rpx;
           }
         }
         .sender-info-no-real {
