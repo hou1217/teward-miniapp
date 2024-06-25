@@ -28,7 +28,10 @@
               <view class="picker" :class="stopForm.expressName ? '' : 'placeholder32'">{{
                 stopForm.expressName ? stopForm.expressName : '请选择快递公司'
               }}</view>
-              <image class="right-icon" src="/pagesPackage/static/image/icn_dropdown.png"></image>
+              <image
+                class="right-icon"
+                src="https://fscdn.zto.com/fs41/M06/7A/76/CgRReWZro62AHW4iAAABTxUvRJM441.png"
+              ></image>
             </view>
           </picker>
         </view>
@@ -45,23 +48,32 @@
         />
         <image
           v-if="stopForm.address"
-          src="/pagesPackage/static/image/stopAddress/clear.png"
+          src="https://fscdn.zto.com/fs41/M00/7C/A9/CgRReWZrrRiAIjHOAAACkPadLhQ309.png"
           class="clear-address"
           @tap="clearAddress"
         ></image>
         <view class="func-list">
           <view class="func-column" @tap="getRegionData">
-            <image class="func-image" src="/pagesPackage/static/image/stopAddress/address.png"></image>
+            <image
+              class="func-image"
+              src="https://fscdn.zto.com/fs41/M00/0E/3B/CgRRbWZrrPaALtBpAAAEg2wwJqM873.png"
+            ></image>
             <view class="func-text">选地址</view>
           </view>
           <view class="lineY"></view>
           <view class="func-column" @tap="photoUpload">
-            <image class="func-image" src="/pagesPackage/static/image/stopAddress/tupian.png"></image>
+            <image
+              class="func-image"
+              src="https://fscdn.zto.com/fs41/M03/0E/86/CgRRbWZrrkKANciMAAADPEYALN8489.png"
+            ></image>
             <view class="func-text">图片识别</view>
           </view>
           <view class="lineY"></view>
           <view class="func-column" @tap="showVideo">
-            <image class="func-image" src="/pagesPackage/static/image/stopAddress/yuyin.png"></image>
+            <image
+              class="func-image"
+              src="https://fscdn.zto.com/fs41/M03/7C/F2/CgRReWZrrlyAezZSAAAE_DGVaKA597.png"
+            ></image>
             <view class="func-text">语音识别</view>
           </view>
         </view>
@@ -86,7 +98,7 @@
               <view class="search-result-pro">{{ item.province }}{{ item.city }}{{ item.county }}</view>
               <image
                 class="copy-image"
-                src="/pagesPackage/static/image/stopAddress/copy.png"
+                src="https://fscdn.zto.com/fs41/M03/0E/53/CgRRbWZrrWOABpK1AAABht5MBKQ458.png"
                 @tap="copyPro(item)"
               ></image>
             </view>
@@ -190,9 +202,7 @@
 import vanPopup from '@/components/popup/index'
 import region from '../../components/region/region'
 import { list } from '../../service/data.js'
-import {
-  canArriveMini
-} from '@/api/print/print'
+import { canArriveMini } from '@/api/print/print'
 import cusStopAddress from './cusStopAddress'
 import PrivacyPop from '@/components/privacyPop/privacyPopup.vue'
 
@@ -600,7 +610,8 @@ export default {
         .icon-address-lines {
           width: 60rpx;
           height: 60rpx;
-          background: url('/pagesPackage/static/image/stopAddress/lines.png') center center no-repeat;
+          background: url('https://fscdn.zto.com/fs41/M0A/7C/DD/CgRReWZrrgCAQw-9AAAB6WfeAy8058.png') center center
+            no-repeat;
           background-size: 100% 100%;
         }
       }
@@ -626,7 +637,8 @@ export default {
         .icon-address-cloud {
           width: 60rpx;
           height: 60rpx;
-          background: url('/pagesPackage/static/image/stopAddress/cloud.png') center center no-repeat;
+          background: url('https://fscdn.zto.com/fs41/M02/0E/4B/CgRRbWZrrTyABsD-AAAHDO-Frcw754.png') center center
+            no-repeat;
           background-size: 100% 100%;
         }
       }

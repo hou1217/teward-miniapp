@@ -2,74 +2,70 @@
   <view class="container">
     <view class="queryOrderNum">
       <view class="radiusContainer">
-        <image class="searchImage"
-               src="/static/pages/images/searchImage@3x.png"></image>
-        <input type="text"
-               class="searchInput"
-               :focus="focusInput"
-               @focus="searchInput"
-               v-model.trim="inputValue"
-               placeholder="请输入或扫描运单号" />
-        <image class="scanImage"
-               src="https://fscdn.zto.com/fs21/M02/BC/A1/CgRRhWOZqJaAc732AAAGwGbWk44414.png"
-               @tap.stop="getOrderNumByCode"></image>
+        <image class="searchImage" src="/static/pages/images/searchImage@3x.png"></image>
+        <input
+          v-model.trim="inputValue"
+          type="text"
+          class="searchInput"
+          :focus="focusInput"
+          placeholder="请输入或扫描运单号"
+          @focus="searchInput"
+        />
+        <image
+          class="scanImage"
+          src="https://fscdn.zto.com/fs21/M02/BC/A1/CgRRhWOZqJaAc732AAAGwGbWk44414.png"
+          @tap.stop="getOrderNumByCode"
+        ></image>
       </view>
-      <text class="searchBtn"
-            @tap="imediateOrder">搜索</text>
+      <text class="searchBtn" @tap="imediateOrder">搜索</text>
     </view>
     <!-- 提示，仅支查询中通快递 -->
     <view class="tips">支持查询中通、圆通、申通、韵达、顺丰、宅急送、百世、EMS</view>
 
     <!-- 查询历史 -->
-    <view v-if="showHistory"
-          class="queryHistory">
-      <view class="history-header"
-            v-if="historyList.length > 0">
+    <view v-if="showHistory" class="queryHistory">
+      <view v-if="historyList.length > 0" class="history-header">
         <view class="historyTitle">查询历史</view>
-        <uni-icons type="trash-filled"
-                   @tap="clearHistory"
-                   size="22"></uni-icons>
+        <uni-icons type="trash-filled" size="22" @tap="clearHistory"></uni-icons>
       </view>
       <!-- 历史单号列表 -->
       <view class="history-list">
-        <view class="scrollItem"
-              @tap="selectCurrent(item)"
-              v-for="(item, index) in historyList"
-              :key="index">
+        <view v-for="(item, index) in historyList" :key="index" class="scrollItem" @tap="selectCurrent(item)">
           <view class="history-num">{{ item.text }}</view>
-          <image class="delete-icon"
-                 src="/static/pages/images/cancel.png"
-                 @tap.stop="deleteHistory(index)"></image>
+          <image class="delete-icon" src="/static/pages/images/cancel.png" @tap.stop="deleteHistory(index)"></image>
         </view>
       </view>
     </view>
-    <view v-else
-          class="null-content">
-      <image src="../static/image/kong_wss@2x.png"
-             class="null-image"></image>
+    <view v-else class="null-content">
+      <image src="https://fscdn.zto.com/fs41/M01/7A/28/CgRReWZrof2AaRH_AABK0HZG4wE328.png" class="null-image"></image>
       <view class="null-text">没有匹配到搜索结果，请重新查询～</view>
     </view>
     <!-- 手机号验证 -->
-    <van-popup :show="phoneVisible"
-               custom-class="popup"
-               position="center"
-               @touchmove.native.stop.prevent="touchmove"
-               @click-overlay="onClosePhone">
+    <van-popup
+      :show="phoneVisible"
+      custom-class="popup"
+      position="center"
+      @touchmove.native.stop.prevent="touchmove"
+      @click-overlay="onClosePhone"
+    >
       <view class="phone-box">
         <view class="phone-header">身份验证</view>
-        <image class="close-btn"
-               @tap.stop="onClosePhone"
-               src="/pagesPackage/static/image/shanchu@2x.png"></image>
-        <view class="phone-input-volumn"><input class="phone-input"
-                 type="number"
-                 maxlength="11"
-                 v-model.trim="phone"
-                 placeholder="请输入寄件人或收件人的手机号再次确认" /></view>
+        <image
+          class="close-btn"
+          src="https://fscdn.zto.com/fs41/M04/79/F2/CgRReWZroMWAU681AAAGknZkirg574.png"
+          @tap.stop="onClosePhone"
+        ></image>
+        <view class="phone-input-volumn"
+          ><input
+            v-model.trim="phone"
+            class="phone-input"
+            type="number"
+            maxlength="11"
+            placeholder="请输入寄件人或收件人的手机号再次确认"
+        /></view>
         <view class="bottom-btn">
-          <view class="cancel-btn"
-                @tap="onClosePhone">取消</view>
-          <view class="confirm-btn"
-                @tap="phoneSearch">确认</view>
+          <view class="cancel-btn" @tap="onClosePhone">取消</view>
+          <view class="confirm-btn" @tap="phoneSearch">确认</view>
         </view>
       </view>
     </van-popup>
@@ -78,11 +74,10 @@
 
 <script>
 // pages/deployFunctions/queryOrderNum.js
-import { isNumber, isMobile } from '../../utils/util.js';
-import {
-  getTraceInfo
-} from '@/api/print/print'
-import vanPopup from '@/components/popup/index';
+import { isNumber, isMobile } from '../../utils/util.js'
+import { getTraceInfo } from '@/api/print/print'
+import vanPopup from '@/components/popup/index'
+
 export default {
   components: {
     vanPopup
@@ -101,26 +96,26 @@ export default {
       phoneVisible: false,
       phone: '',
       openId: ''
-    };
+    }
   },
-	/**
-	 * 生命周期函数--监听页面加载
-	 */ onLoad: function (options) {
+  /**
+   * 生命周期函数--监听页面加载
+   */ onLoad(options) {
     // 如果是从其它页面进入页面，获取传入的单号参数
-    let billCode = options.billCode || '';
+    const billCode = options.billCode || ''
 
     if (billCode) {
       this.setData({
         inputValue: billCode
-      });
+      })
       this.imediateOrder()
     }
   },
   /**
    * 生命周期函数--监听页面显示
    */
-  onShow: function () {
-    const that = this;
+  onShow() {
+    const that = this
     that.phone = ''
     this.focusInput = true
     this.openId = getApp().globalData.store.getters ? getApp().globalData.store.getters.mobile : null
@@ -132,7 +127,7 @@ export default {
 
       that.setData({
         historyList: this.allHistoryList[this.openId] || []
-      });
+      })
       // uni.getStorage({
       // 	key: 'historyList',
 
@@ -146,7 +141,7 @@ export default {
     } catch (e) {
       that.setData({
         historyList: []
-      });
+      })
     }
   },
   methods: {
@@ -156,17 +151,17 @@ export default {
           title: '请输入正确的手机号',
           icon: 'none',
           duration: 1500
-        });
-        return;
+        })
+        return
       }
       this.imediateOrder()
     },
     onClosePhone() {
-      this.phone = '';
-      this.phoneVisible = false;
+      this.phone = ''
+      this.phoneVisible = false
     },
     touchmove(e) {
-      console.log(e);
+      console.log(e)
     },
     deleteHistory(index) {
       const that = this
@@ -175,24 +170,23 @@ export default {
         cancelColor: '#999999',
         confirmColor: '#0659EE',
         content: '你确定要删除本条搜索历史吗？',
-        success: function (res) {
+        success(res) {
           if (res.confirm) {
-            that.historyList.splice(index, 1);
+            that.historyList.splice(index, 1)
             that.allHistoryList[that.openId] = that.historyList
-            uni.setStorageSync('historyList', that.allHistoryList);
+            uni.setStorageSync('historyList', that.allHistoryList)
           } else if (res.cancel) {
-            console.log('用户点击取消');
+            console.log('用户点击取消')
           }
         }
       })
-
     },
     /**
      * 点击输入的input值
      * @param e
      */
     searchInput() {
-      this.showHistory = true;
+      this.showHistory = true
       this.focusInput = true
     },
 
@@ -202,7 +196,7 @@ export default {
     clearInput() {
       this.setData({
         inputValue: ''
-      });
+      })
     },
 
     /**
@@ -210,15 +204,15 @@ export default {
      */
     async imediateOrder() {
       // 将当前搜索记录存入缓存
-      const self = this; // 校验运单号是否符合规则
+      const self = this // 校验运单号是否符合规则
       const reg = /^[A-Za-z0-9]+$/
-      this.inputValue = this.inputValue.replace(/\s*/g, "")
+      this.inputValue = this.inputValue.replace(/\s*/g, '')
       if (!this.inputValue) {
         uni.showToast({
           title: '请输入运单号',
           icon: 'none',
           mask: true
-        });
+        })
         return false
       }
       if (!reg.test(this.inputValue)) {
@@ -226,36 +220,36 @@ export default {
           title: '请输入正确的运单号',
           icon: 'none',
           mask: true
-        });
+        })
         return false
       }
       // 跳转到‘订单轨迹’页面
-      const historyList = [...this.historyList];
+      const historyList = [...this.historyList]
       // 如果列表中已经存在，删除旧值，重新插入容器顶部
-      const historyIndex = historyList.findIndex((item) => item.text === this.inputValue)
+      const historyIndex = historyList.findIndex(item => item.text === this.inputValue)
       try {
-        uni.showLoading();
+        uni.showLoading()
         const res = await getTraceInfo({
           billCode: this.inputValue,
           phone: this.phone
-        });
-        uni.hideLoading();
+        })
+        uni.hideLoading()
         if (res.status) {
-          this.phoneVisible = false;
+          this.phoneVisible = false
           if (res.result) {
             if (historyIndex === -1) {
               historyList.unshift({
                 text: this.inputValue,
                 phone: this.phone
-              });
+              })
             } else {
               if (historyList[historyIndex].phone === this.phone) {
-                historyList.splice(historyIndex, 1);
+                historyList.splice(historyIndex, 1)
               }
               historyList.unshift({
                 text: this.inputValue,
                 phone: this.phone
-              });
+              })
             }
             // if (historyList.indexOf(this.inputValue) !== -1) {
             // 	historyList.splice(historyList.indexOf(this.inputValue), 1);
@@ -264,37 +258,34 @@ export default {
             // historyList.unshift(this.inputValue); // 最多保存4条检索记录
 
             if (historyList.length > 10) {
-              historyList.splice(historyList.length - 1, 1);
+              historyList.splice(historyList.length - 1, 1)
             } // 保存到磁盘
-            this.historyList = historyList;
+            this.historyList = historyList
             this.allHistoryList[this.openId] = historyList
             uni.setStorage({
               key: 'historyList',
               data: this.allHistoryList
-            });
+            })
             console.log(uni.getStorageSync('historyList'))
             uni.navigateTo({
               url: `/pagesPackage/orderWay/index?billCode=${res.result.billCode}&expressNo=${res.result.expressNo}&phone=${this.phone}`
-            });
+            })
           } else {
             this.phone = ''
             this.showHistory = false
           }
-
+        } else if (res.statusCode === '110' || res.statusCode === 110) {
+          this.phone = ''
+          this.phoneVisible = true
         } else {
-          if (res.statusCode === '110' || res.statusCode === 110) {
-            this.phone = ''
-            this.phoneVisible = true;
-          } else {
-            uni.showToast({
-              title: res.message,
-              icon: 'none',
-              mask: true
-            });
-          }
+          uni.showToast({
+            title: res.message,
+            icon: 'none',
+            mask: true
+          })
         }
       } catch (err) {
-        console.warn('查询运单', err);
+        console.warn('查询运单', err)
       }
     },
 
@@ -304,38 +295,38 @@ export default {
      * @param {String} param0
      */
     validBillCode({ code = '' }) {
-      return code && code.length > 4 && code.length <= 14;
+      return code && code.length > 4 && code.length <= 14
     },
 
     /**
      * 清楚历史记录
      */
     clearHistory() {
-      let that = this;
+      const that = this
       try {
         uni.showModal({
           title: '',
           cancelColor: '#999999',
           confirmColor: '#0659EE',
           content: '你确定要清空搜索历史吗？',
-          success: function (res) {
+          success(res) {
             if (res.confirm) {
-              console.log('用户点击确定');
+              console.log('用户点击确定')
               that.setData({
                 historyList: []
-              });
+              })
               that.allHistoryList[that.openId] = []
               uni.setStorage({
                 key: 'historyList',
                 data: that.allHistoryList
-              });
+              })
               // uni.removeStorageSync('historyList');
             } else if (res.cancel) {
-              console.log('用户点击取消');
+              console.log('用户点击取消')
             }
           }
-        });
-      } catch (e) { }
+        })
+      } catch (e) {}
     },
 
     /**
@@ -352,39 +343,39 @@ export default {
      * 通过扫一扫获取运单号
      */
     getOrderNumByCode() {
-		this.focusInput = false
-      const self = this;
+      this.focusInput = false
+      const self = this
       uni.scanCode({
         success(res) {
-          console.log(res);
+          console.log(res)
 
           if (isNumber(res.result)) {
             self.setData({
               inputValue: res.result
-            });
+            })
           } else {
             uni.showToast({
               title: '未识别到运单号',
               icon: 'none'
-            });
+            })
           }
         }
-      });
+      })
     },
 
     upper() {
-      console.log('占位：函数 upper 未声明');
+      console.log('占位：函数 upper 未声明')
     },
 
     lower() {
-      console.log('占位：函数 lower 未声明');
+      console.log('占位：函数 lower 未声明')
     },
 
     scroll() {
-      console.log('占位：函数 scroll 未声明');
+      console.log('占位：函数 scroll 未声明')
     }
   }
-};
+}
 </script>
 <style lang="scss">
 .phone-box {
@@ -500,7 +491,7 @@ export default {
       height: 68rpx;
       padding-left: 70rpx;
       font-size: 28rpx;
-	  padding-right: 70rpx;
+      padding-right: 70rpx;
     }
     .scanImage {
       position: absolute;
@@ -510,7 +501,7 @@ export default {
       right: 6rpx;
       transform: translateY(-50%);
       z-index: 1000;
-	  margin: 20rpx;
+      margin: 20rpx;
     }
   }
   .searchBtn {
