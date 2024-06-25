@@ -639,6 +639,10 @@ export default {
           await this.getSheet()
         }
         if (this.isBatchPrint || this.isRepeat) {
+          if (this.isBatchPrint) {
+            app.globalData.store.dispatch('setState', { selectIncrement: null })
+            uni.setStorageSync('selectIncrement', null)
+          }
           this.selectIncrements = null
         } else {
           const orderIncrementList = (this.printData[0]?.orderIncrementInfos || []).map(item => {
