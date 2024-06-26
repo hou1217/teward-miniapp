@@ -74,8 +74,22 @@
         </view>
       </view>
 
-      <view class="order-detail-col">订单号：{{ orderDetail.orderCode }}</view>
-      <view v-if="orderDetail.billCode" class="order-detail-col">运单号：{{ orderDetail.billCode }}</view>
+      <view class="order-detail-col"
+        ><view>订单号：{{ orderDetail.orderCode }}</view>
+        <image
+          class="copy-info"
+          src="https://fscdn.zto.com/fs8/M00/70/00/CgRUnWZw5LKAVchIAAAEAASKPqY169.png"
+          @tap.stop="copyCode(orderDetail.orderCode)"
+        ></image
+      ></view>
+      <view v-if="orderDetail.billCode" class="order-detail-col"
+        ><view>运单号：{{ orderDetail.billCode }}</view>
+        <image
+          class="copy-info"
+          src="https://fscdn.zto.com/fs8/M00/70/00/CgRUnWZw5LKAVchIAAAEAASKPqY169.png"
+          @tap.stop="copyCode(orderDetail.billCode)"
+        ></image
+      ></view>
       <view class="order-detail-col">下单时间： {{ getFormatTime(orderDetail.orderCreateDate) }}</view>
       <view class="order-detail-col">
         <view>订单来源： {{ getChannelName(orderDetail) }}</view>
@@ -117,6 +131,7 @@ import dayjs from 'dayjs'
 import { queryOrderDetailApi } from '@/api/storeShopOrder'
 import PrintPop from '@/components/print-pop/print-pop.vue'
 import { storeShopOrderPlatform } from '@/constants/constants'
+import { copyInfo } from '@/utils/util'
 
 export default {
   name: 'goShopSendDetail',
@@ -185,6 +200,13 @@ export default {
     this.queryOrderDetail()
   },
   methods: {
+    // 复制单号
+    copyCode(waybill) {
+      if (!waybill) return
+      copyInfo(waybill).then(res => {
+        uni.setStorageSync('clipboardSuccess', true)
+      })
+    },
     getFormatTime(time) {
       if (!time) return ''
       return dayjs(time).format('YYYY-MM-DD HH:mm:ss')
@@ -269,6 +291,11 @@ export default {
 }
 </script>
 <style lang="scss" scoped>
+.copy-info {
+  margin-left: 8rpx;
+  width: 24rpx;
+  height: 24rpx;
+}
 .record-item {
   min-height: 100vh;
   width: 100%;
