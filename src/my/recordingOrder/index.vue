@@ -70,7 +70,7 @@
             </view>
           </view>
         </view>
-        <view class="column" @tap="goSelectSheet">
+        <view v-if="!orderDetail.billCode" class="column" @tap="goSelectSheet">
           <view class="column-left">电子面单</view>
           <view class="column-text" :class="{ 'has-select': selectSheet }">
             {{
@@ -236,7 +236,7 @@ export default {
       })
       weightOrderApi({
         weight: this.currentWeight,
-        electronicAccount: this.selectSheet,
+        electronicAccount: this.orderDetail.billCode ? null : this.selectSheet,
         platformId: 'SendToStoreApp',
         orderCode: this.orderCode,
         proof: this.imageUrl
@@ -258,6 +258,7 @@ export default {
             }
           })
         } else if (res.statusCode === '704' || res.statusCode === 704) {
+          this.queryOrderDetail()
           uni.showModal({
             title: '',
             content: `该物品已超出淘天平台的重量范围，请重新调整重量或者拍照举证`,
@@ -313,6 +314,7 @@ export default {
             }
           })
         } else {
+          this.queryOrderDetail()
           uni.showToast({
             title: res.message,
             icon: 'none',
