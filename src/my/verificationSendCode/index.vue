@@ -266,6 +266,10 @@ export default {
                       uni.redirectTo({
                         url: `/my/recordingOrder/index?orderCode=${that.orderCode}`
                       })
+                    } else if (res.cancel) {
+                      uni.redirectTo({
+                        url: `/my/goShopSendList/index`
+                      })
                     }
                   }
                 })

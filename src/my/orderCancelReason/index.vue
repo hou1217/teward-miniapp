@@ -139,6 +139,21 @@ export default {
             mask: true,
             icon: 'none'
           })
+          const lastPage = getCurrentPages()[getCurrentPages().length - 2]
+          console.log('lastPage====', lastPage)
+          if (
+            lastPage &&
+            (lastPage.route === 'my/goShopSendList/index' ||
+              (lastPage.$page && lastPage.$page.fullPath === '/my/goShopSendList/index'))
+          ) {
+            lastPage.$vm.isFistLoading = true
+            setTimeout(() => {
+              uni.navigateBack({
+                delta: 1
+              })
+            }, 1000)
+            return
+          }
           this.goBack()
         } else {
           uni.showToast({
