@@ -634,6 +634,16 @@ export default {
             })
             return lineList
           }
+          const lineList = []
+          lineList.push({
+            latitude: originLat,
+            longitude: originLng
+          })
+          lineList.push({
+            latitude: destinationLat,
+            longitude: destinationLng
+          })
+          return lineList
         })
         .catch(() => {
           const lineList = []
