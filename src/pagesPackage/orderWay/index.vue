@@ -584,7 +584,7 @@ export default {
           hasCar = true
         }
       })
-      return { hasCar: hasCar, carIndex: carIndex, carType: carType }
+      return { hasCar, carIndex, carType }
     },
     // 百度路径规划接口
     baiDuDirection(originLng, originLat, destinationLng, destinationLat, wayPointsList, carType) {
@@ -613,18 +613,16 @@ export default {
                     latitude: Number(x.split(',')[1]),
                     longitude: Number(x.split(',')[0])
                   })
-                } else {
-                  if (res.result.routes[0].distance < 100000) {
-                    lineList.push({
-                      latitude: Number(x.split(',')[1]),
-                      longitude: Number(x.split(',')[0])
-                    })
-                  } else if (index % 6 === 0 && index > 0 && index !== itemPath.length - 1) {
-                    lineList.push({
-                      latitude: Number(x.split(',')[1]),
-                      longitude: Number(x.split(',')[0])
-                    })
-                  }
+                } else if (res.result.routes[0].distance < 100000) {
+                  lineList.push({
+                    latitude: Number(x.split(',')[1]),
+                    longitude: Number(x.split(',')[0])
+                  })
+                } else if (index % 6 === 0 && index > 0 && index !== itemPath.length - 1) {
+                  lineList.push({
+                    latitude: Number(x.split(',')[1]),
+                    longitude: Number(x.split(',')[0])
+                  })
                 }
               })
             })
