@@ -243,6 +243,7 @@ export default {
       title: '实名认证'
     })
     this.realList[0].mobileNumber = options.mobileNumber
+    this.realList[0].name = options.name
     this.queryDocumentConfigInfo()
   },
   /**

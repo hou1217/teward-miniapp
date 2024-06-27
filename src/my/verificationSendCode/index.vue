@@ -132,7 +132,7 @@ export default {
   methods: {
     goRealName() {
       uni.navigateTo({
-        url: `/my/realName/storeShopOrderRealName?mobileNumber=${this.orderDetail.sendMobile}`
+        url: `/my/realName/storeShopOrderRealName?mobileNumber=${this.orderDetail.sendMobile}&name=${this.orderDetail.sendName}`
       })
       console.log('goRealName')
     },
