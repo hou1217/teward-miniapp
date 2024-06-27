@@ -294,7 +294,7 @@ export default {
   width: 400rpx;
   font-size: 24rpx;
   color: $--color-danger;
-  height: 30rpx;
+  min-height: 30rpx;
   line-height: 30rpx;
   margin-top: -36rpx;
   padding-left: 186rpx;

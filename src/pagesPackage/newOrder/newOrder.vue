@@ -2639,6 +2639,9 @@ export default {
           this.printData = [...res.result]
           this.isGetMail = false
           this.isBatchPrint = res.result && res.result.length > 1
+          if (this.isBatchPrint) {
+            this.selectIncrement = []
+          }
           this.isRepeat = false
           this.isCourier = false
           this.btnList = [
