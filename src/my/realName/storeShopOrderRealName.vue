@@ -25,9 +25,9 @@
               <view class="field">
                 <text class="label">手机号码</text>
                 <input
+                  v-model="item.mobileNumber"
                   class="input"
                   disabled
-                  v-model="item.mobileNumber"
                   placeholder-class="place-holder"
                   :data-index="index"
                   placeholder="请输入手机号码"
