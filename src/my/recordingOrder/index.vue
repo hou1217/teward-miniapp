@@ -161,7 +161,7 @@ export default {
   methods: {
     goRealName() {
       uni.navigateTo({
-        url: `/my/realName/storeShopOrderRealName?mobileNumber=${this.orderDetail.sendMobile}`
+        url: `/my/realName/storeShopOrderRealName?mobileNumber=${this.orderDetail.sendMobile}&name=${this.orderDetail.sendName}`
       })
       console.log('goRealName')
     },
@@ -223,7 +223,7 @@ export default {
           success(res) {
             if (res.confirm) {
               uni.navigateTo({
-                url: `/my/realName/storeShopOrderRealName?mobileNumber=${that.orderDetail.sendMobile}`
+                url: `/my/realName/storeShopOrderRealName?mobileNumber=${that.orderDetail.sendMobile}&name=${this.orderDetail.sendName}`
               })
             }
           }

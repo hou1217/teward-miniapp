@@ -132,7 +132,7 @@ export default {
   methods: {
     goRealName() {
       uni.navigateTo({
-        url: `/my/realName/storeShopOrderRealName?mobileNumber=${this.orderDetail.sendMobile}`
+        url: `/my/realName/storeShopOrderRealName?mobileNumber=${this.orderDetail.sendMobile}&name=${this.orderDetail.sendName}`
       })
       console.log('goRealName')
     },
@@ -265,6 +265,10 @@ export default {
                     if (res.confirm) {
                       uni.redirectTo({
                         url: `/my/recordingOrder/index?orderCode=${that.orderCode}`
+                      })
+                    } else if (res.cancel) {
+                      uni.redirectTo({
+                        url: `/my/goShopSendList/index`
                       })
                     }
                   }
