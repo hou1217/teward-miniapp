@@ -61,7 +61,7 @@
           <image
             v-if="item.selected"
             class="tui-item-img"
-            src="https://fscdn.zto.com/fs41/M09/8D/C1/CgRReWQRkzaAYfcTAAAHI10q32Y713.png"
+            src="https://fscdn.zto.com/fs8/M00/08/5F/CgRUnWZ-S7CAS0R-AAACCLIZzW8445.png"
             mode="aspectFit"
           />
         </view>
@@ -153,6 +153,7 @@ export default {
   },
   data() {
     return {
+      dateType: '',
       rangeValue: [],
       DATA_TYPE,
       salesTypes: [],
@@ -543,7 +544,7 @@ export default {
     // padding-top: 10rpx;
     // padding-bottom: 26rpx;
     left: 0;
-    top: 90rpx;
+    top: 89rpx;
     visibility: hidden;
     transition: all 0.2s ease-in-out;
     z-index: 998;
