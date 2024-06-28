@@ -106,7 +106,7 @@
         <view v-else-if="orderDetail.orderStatus === 1" class="action-btn" @tap="goVerificationSendCode"
           >核销寄件码</view
         >
-        <view v-else-if="orderDetail.orderStatus === 2" class="action-btn" @tap="goRecordingOrder">录入重量</view>
+        <view v-else-if="orderDetail.orderStatus === 2" class="action-btn" @tap="goRecordingOrder">录单</view>
         <view v-else-if="orderDetail.orderStatus === 4" class="action-btn" @tap="printOrder">立即打印</view>
       </view>
     </view>
@@ -411,7 +411,7 @@ export default {
         }
         .sender-info-real {
           margin-left: 8rpx;
-          padding: 4rpx 8rpx;
+          padding: 0 12rpx;
           display: flex;
           align-items: center;
           background-color: #e6f0ff;
@@ -430,7 +430,7 @@ export default {
         }
         .sender-info-no-real {
           margin-left: 8rpx;
-          padding: 4rpx 8rpx;
+          padding: 0 12rpx;
           display: flex;
           align-items: center;
           background-color: #fdeaeb;
@@ -471,7 +471,7 @@ export default {
         }
         .receiver-info-real {
           margin-left: 8rpx;
-          padding: 4rpx 8rpx;
+          padding: 0 12rpx;
           display: flex;
           align-items: center;
           background-color: #e6f0ff;

@@ -362,6 +362,7 @@ export default {
   }
   .input-area {
     .input-area-detail {
+      padding-top: 30rpx;
       .column {
         padding: 38rpx 31rpx 38rpx 31rpx;
         display: flex;
@@ -505,7 +506,7 @@ export default {
         }
         .sender-info-real {
           margin-left: 8rpx;
-          padding: 4rpx 8rpx;
+          padding: 0 12rpx;
           display: flex;
           align-items: center;
           background-color: #e6f0ff;
@@ -524,7 +525,7 @@ export default {
         }
         .sender-info-no-real {
           margin-left: 8rpx;
-          padding: 4rpx 8rpx;
+          padding: 0 12rpx;
           display: flex;
           align-items: center;
           background-color: #fdeaeb;
@@ -565,7 +566,7 @@ export default {
         }
         .receiver-info-real {
           margin-left: 8rpx;
-          padding: 4rpx 8rpx;
+          padding: 0 12rpx;
           display: flex;
           align-items: center;
           background-color: #e6f0ff;
