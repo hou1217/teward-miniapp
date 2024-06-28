@@ -5,7 +5,7 @@
     title="选择发件地址"
     :showClose="true"
     :isMh="true"
-    :zIndex="110"
+    :zIndex="1120"
     :hasTitleLine="true"
     @close="close"
   >

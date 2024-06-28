@@ -974,7 +974,9 @@
           "path": "goShopSendList/index",
           "style": {
             "enablePullDownRefresh": false,
-            "navigationBarTitleText": "到店寄"
+            "navigationBarTitleText": "到店寄",
+            "navigationBarTextStyle": "black",
+            "navigationBarBackgroundColor": "#FFF"
           }
         },
         {

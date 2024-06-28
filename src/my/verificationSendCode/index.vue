@@ -232,6 +232,9 @@ export default {
               } else {
                 this.$nextTick(() => {
                   this.hasError = true
+                  this.num1 = ''
+                  this.num2 = ''
+                  this.num3 = ''
                   console.log(this.hasError)
                 })
               }
@@ -276,6 +279,10 @@ export default {
               } else {
                 this.$nextTick(() => {
                   this.hasError = true
+                  this.num1 = ''
+                  this.num2 = ''
+                  this.num3 = ''
+                  this.num4 = ''
                   console.log(this.hasError)
                 })
               }
@@ -371,7 +378,7 @@ export default {
         .sender-info-name {
           padding-left: 11rpx;
           font-size: 28rpx;
-          font-weight: 500;
+          font-weight: 600;
           color: #1f2835;
         }
         .sender-info-real {
@@ -431,7 +438,7 @@ export default {
         .receiver-info-name {
           padding-left: 11rpx;
           font-size: 28rpx;
-          font-weight: 500;
+          font-weight: 600;
           color: #1f2835;
         }
         .receiver-info-real {
