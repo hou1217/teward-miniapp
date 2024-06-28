@@ -287,7 +287,11 @@ export default {
       this.isBatchPrint = e.isBatchPrint || false
       this.isRepeat = e.isRepeat || false
       this.isCourier = e.isCourier || false
+      if (this.isBatchPrint) {
+        this.selectIncrement = []
+      }
       this.printPopVisible = true
+      console.log('this.selectIncrement===', this.selectIncrement)
       // this.printing.handleSurePrintOrder(e)
     },
     // 进入页面刷新控制
@@ -388,6 +392,9 @@ export default {
       this.isBatchPrint = e.isBatchPrint || false
       this.isRepeat = e.isRepeat || false
       this.isCourier = e.isCourier || false
+      if (this.isBatchPrint) {
+        this.selectIncrement = []
+      }
       this.printPopVisible = true
       // this.$refs.printPop.open({
       //   data: e
