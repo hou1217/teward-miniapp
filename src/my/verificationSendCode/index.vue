@@ -232,6 +232,9 @@ export default {
               } else {
                 this.$nextTick(() => {
                   this.hasError = true
+                  this.num1 = ''
+                  this.num2 = ''
+                  this.num3 = ''
                   console.log(this.hasError)
                 })
               }
@@ -276,6 +279,10 @@ export default {
               } else {
                 this.$nextTick(() => {
                   this.hasError = true
+                  this.num1 = ''
+                  this.num2 = ''
+                  this.num3 = ''
+                  this.num4 = ''
                   console.log(this.hasError)
                 })
               }
