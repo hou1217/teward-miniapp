@@ -367,16 +367,7 @@ export default {
       isWitch: true,
       curBanner: 0,
       list: [quickList.quickSend, quickList.inviteOrders, quickList.sendCode, quickList.queryOde],
-      normalList: [
-        normal.buySheet,
-        normal.kuaidiyuan,
-        normal.genzong,
-        normal.zhangdan,
-        normal.chakuaidi,
-        normal.moban,
-        normal.tifa,
-        normal.daodianji
-      ],
+
       guidanceMask: false, // 引导封面
       stepSend: true, // 寄件引导
       afterSale: false, // 售后引导
@@ -393,6 +384,21 @@ export default {
     ...mapState({
       set_skin_data: state => state.basicInfo.set_skin_data
     }),
+    normalList() {
+      const list = [
+        normal.buySheet,
+        normal.kuaidiyuan,
+        normal.genzong,
+        normal.zhangdan,
+        normal.chakuaidi,
+        normal.moban,
+        normal.tifa
+      ]
+      if (app.globalData.store.getters.grayMap.sendOrderGray) {
+        list.push(normal.daodianji)
+      }
+      return list
+    },
     excusiveList() {
       return [menu.serviceWorker, menu.myAfterSales, menu.mutilAfterSales, menu.wentijian]
     },

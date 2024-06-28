@@ -178,6 +178,19 @@ export default {
     },
     inputSendCode(e, type) {
       console.log(e, type)
+      const keyCode = e.keyCode || e.which || e.charCode
+      // 8 是退格键的键码（Backspace）
+      console.log('删除键的逻辑===keyCode', keyCode)
+      if (keyCode === 8) {
+        // 在这里处理删除键的逻辑
+        if (type === 'num2') {
+          if (this.num2.length === 0) {
+            this.focus2 = false
+            this.focus1 = true
+          }
+        }
+        console.log('删除键的逻辑===', this.focus1, this.focus2, this.focus3)
+      }
       const that = this
       this.hasError = false
       if (type === 'num1') {
