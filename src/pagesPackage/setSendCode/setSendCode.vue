@@ -169,7 +169,7 @@ export default {
     return {
       title: `${this.wxUer.nickName} 邀请您下单`,
       imageUrl: 'https://fscdn.zto.com/fs8/M00/E9/0D/CgRfYWOYEpCAc-fUAAU0wXdjtMU108.png',
-      path: `/pages/index/index?scene=id:${this.sendCodeId};type:${this.sendCodeType}`
+      path: `/pages/index/index?scene=id:${encodeURIComponent(this.sendCodeId)};type:${this.sendCodeType}`
     }
   },
   computed: {

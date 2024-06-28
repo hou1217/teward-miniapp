@@ -5,7 +5,7 @@
     :title="isCourier ? '选择业务员' : '选择电子面单'"
     :showClose="true"
     :isMh="true"
-    :zIndex="110"
+    :zIndex="1120"
     :hasTitleLine="true"
     @close="close"
   >
@@ -140,6 +140,10 @@ import { showTip, helpUrl } from '@/utils/util'
 
 export default {
   props: {
+    platformId: {
+      type: String,
+      default: 'LocalStoreApp'
+    },
     pro: {
       type: String,
       default: ''
@@ -336,7 +340,7 @@ export default {
         current: this.current,
         platformType: this.isCourier ? 4 : null,
         excludeShare: this.isCourier,
-        platformId: 'LocalStoreApp'
+        platformId: this.platformId
       })
       uni.hideLoading()
       if (res.status) {
@@ -346,6 +350,11 @@ export default {
         } else {
           this.efaceList = this.efaceList.concat(res.list || [])
         }
+        this.efaceList.forEach(item => {
+          this.$set(item, 'electronicAccountType', item.platformType)
+          this.$set(item, 'electronicAccountId', item.electronicAccount)
+          this.$set(item, 'sheetType', 'NORMAL')
+        })
         console.log('this.efaceList=====', this.efaceList)
         if ((!this.efaceList || this.efaceList.length === 0) && this.current === 1) {
           this.close()

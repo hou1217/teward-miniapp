@@ -916,6 +916,70 @@
           }
         },
         {
+          "path": "assignSite/assignSiteDetail",
+          "style": {
+            "enablePullDownRefresh": false,
+            "navigationBarTitleText": "指定交件网点"
+          }
+        },
+        {
+          "path": "assignSite/siteSelectList",
+          "style": {
+            "navigationBarTitleText": "选择网点"
+          }
+        },
+        {
+          "path": "assignSite/index",
+          "style": {
+            "enablePullDownRefresh": false,
+            "navigationBarTitleText": "指定交件网点"
+          }
+        },
+        {
+          "path": "realName/storeShopOrderRealName",
+          "style": {
+            "enablePullDownRefresh": false,
+            "navigationBarTitleText": "实名认证"
+          }
+        },
+        {
+          "path": "orderCancelReason/index",
+          "style": {
+            "enablePullDownRefresh": false,
+            "navigationBarTitleText": "取消订单"
+          }
+        },
+        {
+          "path": "goShopSendDetail/index",
+          "style": {
+            "enablePullDownRefresh": false,
+            "navigationBarTitleText": "订单详情"
+          }
+        },
+        {
+          "path": "recordingOrder/index",
+          "style": {
+            "enablePullDownRefresh": false,
+            "navigationBarTitleText": "录单"
+          }
+        },
+        {
+          "path": "verificationSendCode/index",
+          "style": {
+            "enablePullDownRefresh": false,
+            "navigationBarTitleText": "核销寄件码"
+          }
+        },
+        {
+          "path": "goShopSendList/index",
+          "style": {
+            "enablePullDownRefresh": false,
+            "navigationBarTitleText": "到店寄",
+            "navigationBarTextStyle": "black",
+            "navigationBarBackgroundColor": "#FFF"
+          }
+        },
+        {
           "path": "getRoomNickName/getRoomNickName",
           "style": {
             "enablePullDownRefresh": false,

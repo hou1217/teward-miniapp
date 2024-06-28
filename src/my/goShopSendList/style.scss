@@ -1,0 +1,204 @@
+.container {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  .tab_list {
+    // position: absolu    te;
+    width: 100%;
+    padding-top: 20rpx;
+    scroll-view {
+      height: 100%;
+    }
+  }
+}
+.no-auth {
+  padding-top: 140rpx;
+  text-align: center;
+  .no-auth-image {
+    width: 260rpx;
+    height: 260rpx;
+  }
+  .no-auth-text {
+    padding-top: 32rpx;
+    font-size: 28rpx;
+    color: #666666;
+    padding-bottom: 50rpx;
+  }
+  .no-auth-btn {
+    border-radius: 44rpx;
+    width: 327rpx;
+    background-color: #006AFF;
+    text-align: center;
+    padding: 25rpx 0;
+    font-size: 32rpx;
+    color: #FFFFFF;
+    margin: auto;
+  }
+}
+.topBox {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 750rpx;
+  background: #fff;
+  height: 261rpx;
+  z-index: 999;
+}
+.search-wrap {
+  position: relative;
+  width: 750rpx;
+  height: 90rpx;
+  box-sizing: border-box;
+  padding: 11rpx 20rpx;
+  display: flex;
+
+
+  .search-input-wrap {
+    position: relative;
+    flex: 1;
+    display: flex;
+    align-items: center;
+    height: 68rpx;
+    border-radius: 33rpx;
+    background: #F3F3F3;
+    overflow: hidden;
+    padding: 0 28rpx;
+    .search {
+      width: 32rpx;
+      height: 32rpx;
+      // #ifdef MP-WEIXIN
+      margin-bottom: 7rpx;
+      // #endif
+      
+      .search-img{
+        width: 100%;
+        height: 100%;
+      }
+    }
+
+    .search-input {
+      flex: 1;
+      height: 68rpx;
+      line-height: 68rpx;
+      margin-left: 20rpx;
+      box-sizing: border-box;
+      font-size: 28rpx;
+      color: #333;
+      background: transparent;
+      margin-right: 30rpx;
+    }
+
+    .cancel-wrap {
+      position: relative;
+      width: 68rpx;
+      height: 68rpx;
+
+      .close-img{
+        position: absolute;
+        width: 32rpx;
+        height: 32rpx;
+        left: 50%;
+        top: 50%;
+        transform: translate(-50%,-50%);
+      }
+    }
+
+    .flexCenter {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .scanImage {
+      width: 32rpx;
+      height: 32rpx;
+    }
+  }
+
+  .scan-wrap,.focus-btn {
+    width: 80rpx;
+    height: 68rpx;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 28rpx;
+    color: #333;
+    margin-left: 10rpx;
+  }
+}
+
+.tui-dropdownlist-mask {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.6);
+  z-index: 998;
+  transition: all 0.2s ease-in-out;
+  opacity: 0;
+  visibility: hidden;
+}
+
+.tui-mask-show {
+  opacity: 1;
+  visibility: visible;
+}
+
+.total {
+  padding: 0 20rpx;
+  font-size: 26rpx;
+  color: #999;
+  margin-top: 20rpx;
+}
+.top-tab {
+  display: flex;
+  align-items: center;
+  .top-tab-col {
+    width: 50%;
+    font-size: 28rpx;
+    color: #1F2835;
+    text-align: center;
+    padding: 22rpx 0;
+    position: relative;
+    .border {
+      position: absolute;
+      bottom: 0;
+      left: calc(50% - 41rpx);
+      width: 82rpx;
+      height: 6rpx;
+      background: #006AFF;
+    }
+    &.active {
+      font-size: 28rpx;
+      font-weight: 600;
+      color: #006AFF;
+    }
+  }
+}
+.tips {
+  width: 100%;
+
+  .tips-info {
+    padding: 20rpx 20rpx 0 20rpx;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    .tips-text {
+      width: 624rpx;
+      font-size: 24rpx;
+      color: #9E9E9E;
+      //超出隐藏
+      overflow-x: hidden;
+      //溢出显示
+      text-overflow: ellipsis;
+      //文本一行不换行直到遇到换行符
+      white-space: nowrap;
+    }
+    .tips-icon {
+      width: 36rpx;
+      height: 36rpx;
+    }
+  }
+
+}

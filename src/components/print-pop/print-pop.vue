@@ -7,6 +7,7 @@
       :isSafeArea="isSafeArea"
       :showClose="true"
       :isMh="true"
+      :zIndex="1110"
       :hasTitleLine="true"
       @close="close"
     >
@@ -141,6 +142,7 @@
     <select-sheet-pop
       v-if="selectSheetPopVisible"
       ref="selectSheetPop"
+      :platform-id="platformId"
       :print-data="printData"
       :isCourier="isCourier"
       @change="changeSheet"
@@ -189,6 +191,10 @@ export default {
   },
   mixins: [safeStateMixin, printOrder],
   props: {
+    platformId: {
+      type: String,
+      default: 'LocalStoreApp'
+    },
     pro: {
       type: String,
       default: ''
@@ -339,7 +345,7 @@ export default {
         expressNo: this.selectSheet.expressNo,
         siteCode: this.selectSheet.siteCode,
         electronicAccount: this.selectSheet.electronicAccount,
-        platformId: 'LocalStoreApp'
+        platformId: this.platformId
       })
         .then(res => {
           if (res.status) {
@@ -404,17 +410,23 @@ export default {
         pageSize: 10,
         platformType: this.isCourier ? 4 : null,
         excludeShare: this.isCourier,
-        platformId: 'LocalStoreApp'
+        platformId: this.platformId
       })
         .then(res => {
           if (res.status) {
             if (res.list && res.list.length > 0) {
-              queryLatestEleNoForPrintApi({ platformId: 'LocalStoreApp' }).then(lastRes => {
+              queryLatestEleNoForPrintApi({ platformId: this.platformId }).then(lastRes => {
                 if (lastRes.status) {
                   if (lastRes.result) {
                     this.selectSheet = lastRes.result
+                    this.selectSheet.electronicAccountType = lastRes.result.platformType
+                    this.selectSheet.electronicAccountId = lastRes.result.electronicAccount
+                    this.selectSheet.sheetType = 'NORMAL'
                   } else {
                     this.selectSheet = res.list[0]
+                    this.selectSheet.electronicAccountType = res.list[0].platformType
+                    this.selectSheet.electronicAccountId = res.list[0].electronicAccount
+                    this.selectSheet.sheetType = 'NORMAL'
                   }
                   this.queryServiceForPrint()
                   if (this.isOnline) {
@@ -621,10 +633,17 @@ export default {
     },
     open(e) {
       this.$nextTick(async () => {
-        if (!this.isRepeat && !(this.printData.length === 1 && this.printData[0].billInfo)) {
+        if (
+          !this.isRepeat &&
+          !(this.printData.length === 1 && (this.printData[0].billInfo || this.printData[0].billCode))
+        ) {
           await this.getSheet()
         }
         if (this.isBatchPrint || this.isRepeat) {
+          if (this.isBatchPrint) {
+            app.globalData.store.dispatch('setState', { selectIncrement: null })
+            uni.setStorageSync('selectIncrement', null)
+          }
           this.selectIncrements = null
         } else {
           const orderIncrementList = (this.printData[0]?.orderIncrementInfos || []).map(item => {
@@ -656,7 +675,10 @@ export default {
         this.isClick = false
       }, 1000)
       uni.showLoading()
-      if (!this.isRepeat && !(this.printData.length === 1 && this.printData[0].billInfo)) {
+      if (
+        !this.isRepeat &&
+        !(this.printData.length === 1 && (this.printData[0].billInfo || this.printData[0].billCode))
+      ) {
         uni.hideLoading()
         if (!this.selectSheet) {
           uni.showToast({
@@ -921,7 +943,11 @@ export default {
         })
         return false
       }
-      if (this.isOnline && !this.isRepeat && !(this.printData.length === 1 && this.printData[0].billInfo)) {
+      if (
+        this.isOnline &&
+        !this.isRepeat &&
+        !(this.printData.length === 1 && (this.printData[0].billInfo || this.printData[0].billCode))
+      ) {
         if (!this.selectAddress || (this.selectAddress && !this.selectAddress.id)) {
           uni.hideLoading()
           uni.showModal({
@@ -954,7 +980,7 @@ export default {
       if (this.isRepeat) {
         param = {
           orderIds,
-          orderPlatformId: 'LocalStoreApp',
+          orderPlatformId: this.platformId === 'SendToStoreApp' ? 'SendToStore' : this.platformId,
           sheetMode: app.globalData.store.getters.printTemplate
             ? app.globalData.store.getters.printTemplate.sheetMode
             : 'PRINT_SHEET',
@@ -976,10 +1002,10 @@ export default {
           printChannel: app.globalData.store.getters.userLastPrinter.flag === 0 ? 10 : 12
         }
         console.log('this.isRepeat param====', param)
-      } else if (this.printData.length === 1 && this.printData[0].billInfo) {
+      } else if (this.printData.length === 1 && (this.printData[0].billInfo || this.printData[0].billCode)) {
         param = {
           orderIds,
-          orderPlatformId: 'LocalStoreApp',
+          orderPlatformId: this.platformId === 'SendToStoreApp' ? 'SendToStore' : this.platformId,
           printChannel: app.globalData.store.getters.userLastPrinter.flag === 0 ? 10 : 12,
           sheetMode: app.globalData.store.getters.printTemplate
             ? app.globalData.store.getters.printTemplate.sheetMode
@@ -1104,7 +1130,7 @@ export default {
           orderIds,
           electronicAccount,
           privacyList,
-          orderPlatformId: 'LocalStoreApp',
+          orderPlatformId: this.platformId === 'SendToStoreApp' ? 'SendToStore' : this.platformId,
           appreciationParamInfos: appreciationList,
           printer:
             app.globalData.store.getters.userLastPrinter.name ||
@@ -1376,7 +1402,7 @@ export default {
           } else {
             uni.hideLoading()
             uni.navigateTo({
-              url: `/my/orderRecord/index?orderIds=${JSON.stringify(orderIds)}`
+              url: `/my/orderRecord/index?orderIds=${JSON.stringify(orderIds)}&platformId=${this.platformId}`
             })
             this.close()
             this.$emit('refresh')
@@ -1533,7 +1559,7 @@ export default {
         senderId: this.selectAddress ? this.selectAddress.id : '',
         expressNo: eface?.expressNo,
         appreciationParamInfos: appreciationList,
-        orderPlatformId: 'LocalStoreApp',
+        orderPlatformId: this.platformId,
         payType
       }
       const res = await getBillCodeAheadApi(param)
