@@ -20,7 +20,7 @@
           <view v-else class="sender-info-real" @tap.stop="goRealName">
             <image
               class="real-icon"
-              src="https://fscdn.zto.com/fs41/M06/3C/31/CgRReWZdj5mAVyQQAAACxtSEFuA574.png"
+              src="https://fscdn.zto.com/fs41/M06/17/C3/CgRRbWZ-YgKAejL5AAACsdnVER0871.png"
             ></image>
             <view class="real-text">已实名</view>
           </view>
