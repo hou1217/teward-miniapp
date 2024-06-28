@@ -20,7 +20,7 @@
           <view v-else class="sender-info-real" @tap.stop="goRealName">
             <image
               class="real-icon"
-              src="https://fscdn.zto.com/fs41/M06/3C/31/CgRReWZdj5mAVyQQAAACxtSEFuA574.png"
+              src="https://fscdn.zto.com/fs41/M06/17/C3/CgRRbWZ-YgKAejL5AAACsdnVER0871.png"
             ></image>
             <view class="real-text">已实名</view>
           </view>
@@ -67,6 +67,7 @@
           />
           <input
             v-model="num2"
+            :disabled="num1 === ''"
             :focus="focus2"
             type="number"
             class="input"
@@ -76,6 +77,7 @@
           <input
             v-model="num3"
             :focus="focus3"
+            :disabled="num1 === '' || num2 === ''"
             type="number"
             class="input"
             maxlength="1"
@@ -83,7 +85,7 @@
           />
           <input
             v-model="num4"
-            :disabled="isTaoBao"
+            :disabled="isTaoBao || num1 === '' || num2 === '' || num3 === ''"
             :focus="focus4"
             type="number"
             class="input"
@@ -196,99 +198,100 @@ export default {
           this.focus3 = false
           if (!this.isTaoBao) {
             this.focus4 = true
-            return
           }
-          if (this.num1 !== '' && this.num2 !== '' && this.num3 !== '') {
-            console.log('submit')
-            uni.showLoading({
-              title: '核销中...',
-              mask: true
-            })
-            confirmSendCodeApi({
-              vericode: `${this.num1}${this.num2}${this.num3}${this.num4}`,
-              orderCode: this.orderCode
-            }).then(res => {
-              uni.hideLoading()
-              if (res.status) {
-                uni.showModal({
-                  title: '核销成功',
-                  content: `请及时录入重量，并提醒客户支付运费`,
-                  cancelText: '我知道了',
-                  confirmText: '录单',
-                  cancelColor: '#333',
-                  confirmColor: '#006aff',
-                  success(res) {
-                    if (res.confirm) {
-                      uni.redirectTo({
-                        url: `/my/recordingOrder/index?orderCode=${that.orderCode}`
-                      })
-                    } else if (res.cancel) {
-                      uni.redirectTo({
-                        url: `/my/goShopSendList/index`
-                      })
-                    }
-                  }
-                })
-              } else {
-                this.$nextTick(() => {
-                  this.hasError = true
-                  this.num1 = ''
-                  this.num2 = ''
-                  this.num3 = ''
-                  console.log(this.hasError)
-                })
-              }
-            })
-          }
+          // if (this.num1 !== '' && this.num2 !== '' && this.num3 !== '') {
+          //   console.log('submit')
+          //   uni.showLoading({
+          //     title: '核销中...',
+          //     mask: true
+          //   })
+          //   confirmSendCodeApi({
+          //     vericode: `${this.num1}${this.num2}${this.num3}${this.num4}`,
+          //     orderCode: this.orderCode
+          //   }).then(res => {
+          //     uni.hideLoading()
+          //     if (res.status) {
+          //       uni.showModal({
+          //         title: '核销成功',
+          //         content: `请及时录入重量，并提醒客户支付运费`,
+          //         cancelText: '我知道了',
+          //         confirmText: '录单',
+          //         cancelColor: '#333',
+          //         confirmColor: '#006aff',
+          //         success(res) {
+          //           if (res.confirm) {
+          //             uni.redirectTo({
+          //               url: `/my/recordingOrder/index?orderCode=${that.orderCode}`
+          //             })
+          //           } else if (res.cancel) {
+          //             uni.redirectTo({
+          //               url: `/my/goShopSendList/index`
+          //             })
+          //           }
+          //         }
+          //       })
+          //     } else {
+          //       this.$nextTick(() => {
+          //         this.hasError = true
+          //         this.num1 = ''
+          //         this.num2 = ''
+          //         this.num3 = ''
+          //         console.log(this.hasError)
+          //       })
+          //     }
+          //   })
+          // }
         }
       } else if (type === 'num4') {
         this.num4 = e.detail.value
         if (this.num4.length > 0) {
           this.focus4 = false
-          if (this.num1 !== '' && this.num2 !== '' && this.num3 !== '' && this.num4 !== '') {
-            console.log('submit')
-            uni.showLoading({
-              title: '核销中...',
-              mask: true
-            })
-            confirmSendCodeApi({
-              vericode: `${this.num1}${this.num2}${this.num3}${this.num4}`,
-              orderCode: this.orderCode
-            }).then(res => {
-              uni.hideLoading()
-              if (res.status) {
-                uni.showModal({
-                  title: '核销成功',
-                  content: `请及时录入重量，并提醒客户支付运费`,
-                  cancelText: '我知道了',
-                  confirmText: '录单',
-                  cancelColor: '#333',
-                  confirmColor: '#006aff',
-                  success(res) {
-                    if (res.confirm) {
-                      uni.redirectTo({
-                        url: `/my/recordingOrder/index?orderCode=${that.orderCode}`
-                      })
-                    } else if (res.cancel) {
-                      uni.redirectTo({
-                        url: `/my/goShopSendList/index`
-                      })
-                    }
-                  }
-                })
-              } else {
-                this.$nextTick(() => {
-                  this.hasError = true
-                  this.num1 = ''
-                  this.num2 = ''
-                  this.num3 = ''
-                  this.num4 = ''
-                  console.log(this.hasError)
-                })
+        }
+      }
+      if (this.num1 !== '' && this.num2 !== '' && this.num3 !== '' && this.num4 !== '') {
+        console.log('submit')
+        uni.showLoading({
+          title: '核销中...',
+          mask: true
+        })
+        confirmSendCodeApi({
+          vericode: `${this.num1}${this.num2}${this.num3}${this.num4}`,
+          orderCode: this.orderCode
+        }).then(res => {
+          uni.hideLoading()
+          if (res.status) {
+            uni.showModal({
+              title: '核销成功',
+              content: `请及时录入重量，并提醒客户支付运费`,
+              cancelText: '我知道了',
+              confirmText: '录单',
+              cancelColor: '#333',
+              confirmColor: '#006aff',
+              success(res) {
+                if (res.confirm) {
+                  uni.redirectTo({
+                    url: `/my/recordingOrder/index?orderCode=${that.orderCode}`
+                  })
+                } else if (res.cancel) {
+                  uni.redirectTo({
+                    url: `/my/goShopSendList/index`
+                  })
+                }
               }
             })
+          } else {
+            this.$nextTick(() => {
+              this.hasError = true
+              this.num1 = ''
+              this.num2 = ''
+              this.num3 = ''
+              if (!this.isTaoBao) {
+                this.num4 = ''
+              }
+              console.log(this.hasError)
+            })
           }
-        }
+        })
       }
       console.log('focus===', this.focus1, this.focus2, this.focus3)
     }
