@@ -257,7 +257,7 @@ export default {
       isLoading: false,
       total: 0,
       isFistLoading: true,
-      topH: 284,
+      topH: 260,
       boundStoreList: [],
       deliverSiteList: [],
       platformList: []
@@ -351,9 +351,9 @@ export default {
     selectTopTab(index) {
       this.$nextTick(() => {
         if (index === 1) {
-          this.topH = 284
+          this.topH = 260
         } else {
-          this.topH = 284
+          this.topH = 260
         }
       })
       this.activeTopIndex = index

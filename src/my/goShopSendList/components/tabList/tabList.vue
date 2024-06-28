@@ -77,6 +77,12 @@
           >
             <text class="tui-item-txt">{{ item.name }}</text>
             <image
+              v-if="!item.selected"
+              class="tui-item-img"
+              src="https://fscdn.zto.com/fs8/M01/08/B8/CgRUnWZ-ahmAYmmUAAADcRNzVRA096.png"
+              mode="aspectFit"
+            />
+            <image
               v-if="item.selected"
               class="tui-item-img"
               src="https://fscdn.zto.com/fs41/M09/8D/C1/CgRReWQRkzaAYfcTAAAHI10q32Y713.png"
@@ -544,11 +550,10 @@ export default {
     // padding-top: 10rpx;
     // padding-bottom: 26rpx;
     left: 0;
-    top: 89rpx;
+    top: 88rpx;
     visibility: hidden;
     transition: all 0.2s ease-in-out;
     z-index: 998;
-    border-top: 1rpx solid #e4e7ed;
     &.tui-dropdownlist-show {
       visibility: visible;
     }
@@ -594,7 +599,7 @@ export default {
       border-top: 1rpx solid #ededed;
       display: flex;
       align-items: center;
-      justify-content: center;
+      justify-content: space-evenly;
       // margin-top: 20rpx;
       overflow: hidden;
       .after-btns-some {
