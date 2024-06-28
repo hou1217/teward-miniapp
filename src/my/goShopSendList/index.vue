@@ -68,15 +68,6 @@
           @typesSure="typesSure"
         ></tab-list>
       </view>
-      <view v-if="activeTopIndex === 1" class="tips">
-        <div class="tips-info" @tap="showNotePop">
-          <view class="tips-text"
-            >注意事项：1. 运费抖音平台支付，杜绝线下收费。2.
-            订单未核销超7天自动取消，核销+2天后可取消，揽收完结不可取消</view
-          >
-          <image class="tips-icon" src="https://fscdn.zto.com/fs8/M05/9E/48/CgRUnWZdiOOADhx-AAABQ4NgRAw596.png"></image>
-        </div>
-      </view>
       <mescroll-uni
         ref="mescrollRef"
         :page="pageName"
@@ -91,6 +82,18 @@
         @down="downCallback"
         @emptyclick="emptyclick"
       >
+        <view v-if="activeTopIndex === 1" class="tips">
+          <div class="tips-info" @tap="showNotePop">
+            <view class="tips-text"
+              >注意事项：1. 运费抖音平台支付，杜绝线下收费。2.
+              订单未核销超7天自动取消，核销+2天后可取消，揽收完结不可取消</view
+            >
+            <image
+              class="tips-icon"
+              src="https://fscdn.zto.com/fs8/M05/9E/48/CgRUnWZdiOOADhx-AAABQ4NgRAw596.png"
+            ></image>
+          </div>
+        </view>
         <view v-if="Number(listData.length)" class="tab_list">
           <view class="items_card">
             <block v-for="(item, index) in listData" :key="index">
@@ -254,7 +257,7 @@ export default {
       isLoading: false,
       total: 0,
       isFistLoading: true,
-      topH: 334,
+      topH: 284,
       boundStoreList: [],
       deliverSiteList: [],
       platformList: []
@@ -348,7 +351,7 @@ export default {
     selectTopTab(index) {
       this.$nextTick(() => {
         if (index === 1) {
-          this.topH = 334
+          this.topH = 284
         } else {
           this.topH = 284
         }
@@ -484,9 +487,9 @@ export default {
           this.selectH = 44 * 2
         }
       } else if (e === 1) {
-        this.selectH = 118 * 5
+        this.selectH = 114 * 5
       } else if (e === 2) {
-        this.selectH = 118 * 3 + 140
+        this.selectH = 112 * 3 + 116
       }
       console.log('this.selectH========', this.selectH)
     },

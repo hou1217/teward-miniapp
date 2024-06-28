@@ -171,19 +171,16 @@
     }
     &.active {
       font-size: 28rpx;
-      font-weight: 500;
+      font-weight: 600;
       color: #006AFF;
     }
   }
 }
 .tips {
-  position: absolute;
-  top: 250rpx;
-  left: 0;
   width: 100%;
 
   .tips-info {
-    padding: 24rpx 20rpx;
+    padding: 0 20rpx 24rpx 20rpx;
     display: flex;
     align-items: center;
     justify-content: space-between;

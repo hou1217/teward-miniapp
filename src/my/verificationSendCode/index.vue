@@ -378,7 +378,7 @@ export default {
         .sender-info-name {
           padding-left: 11rpx;
           font-size: 28rpx;
-          font-weight: 500;
+          font-weight: 600;
           color: #1f2835;
         }
         .sender-info-real {
@@ -438,7 +438,7 @@ export default {
         .receiver-info-name {
           padding-left: 11rpx;
           font-size: 28rpx;
-          font-weight: 500;
+          font-weight: 600;
           color: #1f2835;
         }
         .receiver-info-real {

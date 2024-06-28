@@ -588,7 +588,7 @@ export default {
 
     .after-btns {
       width: 100%;
-      height: 136rpx;
+      height: 112rpx;
       box-sizing: border-box;
       border-top: 1rpx solid #ededed;
       display: flex;
@@ -597,19 +597,19 @@ export default {
       // margin-top: 20rpx;
       overflow: hidden;
       .after-btns-some {
-        width: 300rpx;
-        height: 88rpx;
-        border-radius: 43rpx;
+        width: 224rpx;
+        height: 74rpx;
+        border-radius: 44rpx;
         box-sizing: border-box;
-        font-size: 32rpx;
-        font-weight: 500;
+        font-size: 28rpx;
+        font-weight: normal;
         display: flex;
         align-items: center;
         justify-content: center;
       }
       .after-btns-reset {
-        border: 2rpx solid #006aff;
-        color: #006aff;
+        border: 2rpx solid #e0e1e3;
+        color: #1f2835;
       }
       .after-btns-sure {
         background: #006aff;

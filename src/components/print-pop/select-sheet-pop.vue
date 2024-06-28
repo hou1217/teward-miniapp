@@ -5,7 +5,7 @@
     :title="isCourier ? '选择业务员' : '选择电子面单'"
     :showClose="true"
     :isMh="true"
-    :zIndex="110"
+    :zIndex="1120"
     :hasTitleLine="true"
     @close="close"
   >

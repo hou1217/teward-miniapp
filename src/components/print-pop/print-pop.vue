@@ -7,6 +7,7 @@
       :isSafeArea="isSafeArea"
       :showClose="true"
       :isMh="true"
+      :zIndex="1110"
       :hasTitleLine="true"
       @close="close"
     >

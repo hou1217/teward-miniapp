@@ -5,7 +5,7 @@
     title="注意事项"
     :showClose="true"
     :isMh="true"
-    :zIndex="110"
+    :zIndex="1110"
     :hasTitleLine="true"
     @close="close"
   >
