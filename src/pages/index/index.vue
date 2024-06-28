@@ -394,7 +394,7 @@ export default {
         normal.moban,
         normal.tifa
       ]
-      if (app.globalData.store.getters.grayMap.sendOrderGray) {
+      if (app.globalData.store.getters.grayMap && app.globalData.store.getters.grayMap.sendOrderGray) {
         list.push(normal.daodianji)
       }
       return list

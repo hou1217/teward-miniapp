@@ -64,33 +64,35 @@
             class="input"
             maxlength="1"
             @input="e => inputSendCode(e, 'num1')"
+            @focus="e => focusSendCode(e, 'num1')"
           />
           <input
             v-model="num2"
-            :disabled="num1 === ''"
             :focus="focus2"
             type="number"
             class="input"
             maxlength="1"
             @input="e => inputSendCode(e, 'num2')"
+            @focus="e => focusSendCode(e, 'num2')"
           />
           <input
             v-model="num3"
             :focus="focus3"
-            :disabled="num1 === '' || num2 === ''"
             type="number"
             class="input"
             maxlength="1"
             @input="e => inputSendCode(e, 'num3')"
+            @focus="e => focusSendCode(e, 'num3')"
           />
           <input
             v-model="num4"
-            :disabled="isTaoBao || num1 === '' || num2 === '' || num3 === ''"
+            :disabled="isTaoBao"
             :focus="focus4"
             type="number"
             class="input"
             maxlength="1"
             @input="e => inputSendCode(e, 'num4')"
+            @focus="e => focusSendCode(e, 'num4')"
           />
         </view>
         <view class="err-Info"> <view class="err-Info-text">寄件码有误，请重新输入</view></view>
@@ -176,21 +178,57 @@ export default {
         }
       })
     },
+    focusSendCode(e, type) {
+      this.focus1 = false
+      this.focus2 = false
+      this.focus3 = false
+      this.focus4 = false
+      if (type === 'num1') {
+        this.focus1 = true
+      } else if (type === 'num2') {
+        this.focus2 = true
+      } else if (type === 'num3') {
+        this.focus3 = true
+      } else if (type === 'num4') {
+        this.focus4 = true
+      }
+    },
     inputSendCode(e, type) {
       console.log(e, type)
-      const keyCode = e.keyCode || e.which || e.charCode
-      // 8 是退格键的键码（Backspace）
-      console.log('删除键的逻辑===keyCode', keyCode)
-      if (keyCode === 8) {
-        // 在这里处理删除键的逻辑
-        if (type === 'num2') {
-          if (this.num2.length === 0) {
-            this.focus2 = false
-            this.focus1 = true
-          }
-        }
-        console.log('删除键的逻辑===', this.focus1, this.focus2, this.focus3)
-      }
+      // const keyCode = e.target.keyCode || e.target.which || e.target.charCode
+      // // 8 是退格键的键码（Backspace）
+      // console.log('删除键的逻辑===keyCode', keyCode)
+      // if (keyCode === 8) {
+      //   // 在这里处理删除键的逻辑
+      //   if (type === 'num2') {
+      //     console.log('删除键的逻辑===this.num2', this.num2)
+      //     if (this.num2.length === 0) {
+      //       this.focus2 = false
+      //       this.focus1 = true
+      //       console.log('删除键的逻辑===this.focus2', this.focus2)
+      //       console.log('删除键的逻辑===this.focus1', this.focus1)
+      //     }
+      //   }
+      //   if (type === 'num3') {
+      //     console.log('删除键的逻辑===this.num3', this.num3)
+      //     if (this.num3.length === 0) {
+      //       this.focus3 = false
+      //       this.focus2 = true
+      //       console.log('删除键的逻辑===this.focus3', this.focus3)
+      //       console.log('删除键的逻辑===this.focus2', this.focus2)
+      //     }
+      //   }
+      //   if (type === 'num4') {
+      //     console.log('删除键的逻辑===this.num4', this.num4)
+      //     if (this.num4.length === 0) {
+      //       this.focus4 = false
+      //       this.focus3 = true
+      //       console.log('删除键的逻辑===this.focus3', this.focus3)
+      //       console.log('删除键的逻辑===this.focus4', this.focus4)
+      //     }
+      //   }
+      //   console.log('删除键的逻辑===', this.focus1, this.focus2, this.focus3)
+      // }
       const that = this
       this.hasError = false
       if (type === 'num1') {
