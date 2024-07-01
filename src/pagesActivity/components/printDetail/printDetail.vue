@@ -389,24 +389,6 @@ export default {
     copyOrderId(value) {
       utils.copyValue(value)
     },
-
-    handleSureReprint(e) {
-      console.log(e)
-      this.efaceList = e.detail.efaceList
-      this.selectEface = e.detail.selectEface
-      this.privateList = e.detail.privateList
-      this.executePrint(false)
-    },
-    handleSurePrint(e) {
-      console.log(e)
-      this.efaceList = e.detail.efaceList
-      this.selectEface = e.detail.selectEface
-      this.privateList = e.detail.privateList
-      this.daishouMoney = e.detail.daishouMoney
-      this.baojiaMoney = e.detail.baojiaMoney
-      this.daofuMoney = e.detail.daofuMoney
-      this.executePrint(false)
-    },
     getIncrement(item) {
       if (item.increType === 1 || item.increType === 3 || item.increType === 6) {
         return `${this.incrementList[item.increType]}(金额：${item.money}）`
@@ -432,75 +414,12 @@ export default {
       this.$emit('edit')
     },
     handlePrintOrder() {
-      // console.log(this.lists[0].plateFormId)
-      // if (this.lists[0].plateFormId === 'TaoBao') {
-      //   const addressRes = await pageAddress({
-      //     type: 1,
-      //     keyword: '',
-      //     pageSize: 10,
-      //     current: 1
-      //   })
-      //   console.log('addressRes', addressRes)
-      //   if (!addressRes.status) {
-      //     uni.showToast({
-      //       title: addressRes.message,
-      //       icon: 'none',
-      //       mask: true
-      //     })
-      //     return
-      //   }
-      //   if (addressRes.list.length === 0) {
-      //     uni.showModal({
-      //       title: '提示',
-      //       content: '当前账号没有发件人，请先去维护发件人',
-      //       confirmText: '去维护',
-      //       cancelText: '取消',
-      //       cancelColor: '#333333',
-      //       confirmColor: '#0659EE',
-      //       success(res) {
-      //         if (res.confirm) {
-      //           uni.navigateTo({
-      //             url: `/pagesPackage/sendAddressBook/sendAddressBook`
-      //           })
-      //         } else if (res.cancel) {
-      //         }
-      //       }
-      //     })
-      //     return false
-      //   }
-      //   if (addressRes.list.length > 1) {
-      //     if (!addressRes.list[0].isdefault) {
-      //       uni.showModal({
-      //         title: '提示',
-      //         content: '当前账号没有默认发件人',
-      //         confirmText: '去设置',
-      //         cancelText: '取消',
-      //         cancelColor: '#333333',
-      //         confirmColor: '#0659EE',
-      //         success(res) {
-      //           if (res.confirm) {
-      //             uni.navigateTo({
-      //               url: `/pagesPackage/sendAddressBook/sendAddressBook`
-      //             })
-      //           } else if (res.cancel) {
-      //           }
-      //         }
-      //       })
-      //       return false
-      //     }
-      //   }
-      // }
       this.$emit('openEface', {
         data: this.lists,
         isGetMail: false,
         isRepeat: false,
         isBatchPrint: false
       })
-      // if (this.billInfo.billCode) {
-      //   this.$emit('hasBillPrint')
-      // } else {
-      //   this.printOrder(false)
-      // }
     },
     handleReprintOrder() {
       this.$emit('rePrinter', {
