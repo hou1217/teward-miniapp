@@ -263,31 +263,31 @@ export default {
     this.options = options
     console.log('------orderWay options------', options)
     // this.buildMakerAndLine({
-    // 	receiverAddress: {
-    // 	    area: "昆山市",
-    // 	    address: "花桥镇远国路88号",
-    // 	    city: "苏州市",
-    // 	    telnumber: "",
-    // 	    prov: "江苏省",
-    // 	    linkman: ""
-    // 	},
-    // 	senderAddress: {
-    // 	    area: "宝山区",
-    // 	    address: "祁连山路122号",
-    // 	    city: "上海市",
-    // 	    telnumber: "",
-    // 	    prov: "上海",
-    // 	    linkman: ""
-    // 	},
-    // 	expressNo: "",
-    // 	traces: [
-    // 	    {
-    // 			scanType: "",
-    // 	        desc: "",
-    // 	        scanDate: ""
-    // 		}
-    // 	],
-    // 	billCode: ""
+    //  receiverAddress: {
+    //      area: "昆山市",
+    //      address: "花桥镇远国路88号",
+    //      city: "苏州市",
+    //      telnumber: "",
+    //      prov: "江苏省",
+    //      linkman: ""
+    //  },
+    //  senderAddress: {
+    //      area: "宝山区",
+    //      address: "祁连山路122号",
+    //      city: "上海市",
+    //      telnumber: "",
+    //      prov: "上海",
+    //      linkman: ""
+    //  },
+    //  expressNo: "",
+    //  traces: [
+    //      {
+    //      scanType: "",
+    //          desc: "",
+    //          scanDate: ""
+    //    }
+    //  ],
+    //  billCode: ""
     // })
   },
   async onShow() {
@@ -419,7 +419,7 @@ export default {
           this.expressNull = false
 
           // if (express.expressNo === 'SF') {
-          // 	express.traces = express.traces.reverse()
+          //  express.traces = express.traces.reverse()
           // }
         }
         this.buildMakerAndLine2(res.result)
@@ -471,46 +471,48 @@ export default {
         billCode: mapData.billCode
       }).then(async res => {
         console.log('getTrackNodeByBillCodeList====', res)
-        if (res.status) {
-          const sender = res.result.nodeList.filter(item => item.nodeType === 1)
-          const receiver = res.result.nodeList.filter(item => item.nodeType === 2)
+        if (res.status && res.result) {
+          const nodeList = res.result.nodeList || []
+          const sender = nodeList.filter(item => item.nodeType === 1)
+          const receiver = nodeList.filter(item => item.nodeType === 2)
           const wayPointsList = []
-          if (res.result.nodeList.length > 2) {
-            for (let i = 0; i < res.result.nodeList.length; i++) {
-              if (i > 0 && i < res.result.nodeList.length - 1 && res.result.nodeList.length < 18) {
-                wayPointsList.push(
-                  `${String(res.result.nodeList[i].latitude)},${String(res.result.nodeList[i].longitude)}`
-                )
+          if (nodeList.length > 2) {
+            for (let i = 0; i < nodeList.length; i++) {
+              if (i > 0 && i < nodeList.length - 1 && nodeList.length < 18) {
+                wayPointsList.push(`${String(nodeList[i].latitude)},${String(nodeList[i].longitude)}`)
               }
             }
           }
-          that.setData({
-            // 获取返回结果，放到markers及poi中，并在地图展示
-            startPoint: {
+          if (sender && sender.length > 0) {
+            that.setData({
+              // 获取返回结果，放到markers及poi中，并在地图展示
+              startPoint: {
+                latitude: sender[0].latitude,
+                longitude: sender[0].longitude
+              }
+            })
+            markers.push({
+              id: 0,
+              title: '1',
               latitude: sender[0].latitude,
-              longitude: sender[0].longitude
-            }
-          })
-          markers.push({
-            id: 0,
-            title: '1',
-            latitude: sender[0].latitude,
-            longitude: sender[0].longitude,
-            iconPath: 'https://libs.zto.cn/app/ztzs/imgs/smApp-img/icon_wd.png', // 图标路径
-            width: 29,
-            height: 29,
-            callout: {
-              // 可根据需求是否展示经纬度
-              content: mapData.senderAddress.city,
-              fontSize: 14,
-              color: '#ffffff',
-              bgColor: '#0659EE',
-              padding: 4,
-              borderRadius: 4,
-              display: 'ALWAYS'
-            }
-          })
-          if (receiver && receiver.length > 0) {
+              longitude: sender[0].longitude,
+              iconPath: 'https://libs.zto.cn/app/ztzs/imgs/smApp-img/icon_wd.png', // 图标路径
+              width: 29,
+              height: 29,
+              callout: {
+                // 可根据需求是否展示经纬度
+                content: mapData.senderAddress.city,
+                fontSize: 14,
+                color: '#ffffff',
+                bgColor: '#0659EE',
+                padding: 4,
+                borderRadius: 4,
+                display: 'ALWAYS'
+              }
+            })
+          }
+
+          if (sender && sender.length > 0 && receiver && receiver.length > 0) {
             // 根据地址解析在地图上标记解析地址位置
             that.setData({
               // 获取返回结果，放到markers及poi中，并在地图展示
@@ -544,7 +546,7 @@ export default {
               receiver[0].longitude,
               receiver[0].latitude,
               wayPointsList,
-              this.hasCarIndex(res.result.nodeList).carType
+              this.hasCarIndex(nodeList).carType
             )
             console.log('line=========', line)
             that.setData({
