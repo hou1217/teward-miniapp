@@ -110,20 +110,9 @@ import iIcon from '@/components/icon/index'
 import vanPopup from '@/components/popup/index'
 import yayunAlert from '@/components/yayunAlert/yayunAlert'
 
-import { getCustomerUserInfo } from '@/api/userInfo'
-import {
-  zztOrderNumberBat,
-  ZZTOrderNumber,
-  getStaffInfoByCode,
-  sumbitProxyOrder,
-  cancelProxyOrder
-} from '@/utils/service'
-import { checkPrintOrderMini, getUserElectrialInfoMini } from '@/api/print/print'
+import { sumbitProxyOrder, cancelProxyOrder } from '@/utils/service'
 
-import { storeOrderDeleteApi, getBillCodeAheadApi } from '@/api/shortVersion'
-import { getShareElectronicAccountAmountApi } from '@/api/sheetListManage/index'
-import { BleUtil } from '@/service/blePrinter'
-import { checkStarTemplateAndUnNormalElectornic } from '@/utils/template_util'
+import { storeOrderDeleteApi } from '@/api/shortVersion'
 import { safeStateMixin } from '@/utils/mixins/safeStateMixin'
 
 const app = getApp()

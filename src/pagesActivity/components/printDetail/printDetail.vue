@@ -205,6 +205,13 @@
           >
             提交给快递员
           </view>
+          <view
+            v-if="lists[0].platStatus === '0' || lists[0].platStatus === '1'"
+            class="white"
+            @tap.stop.prevent="onDelete"
+          >
+            删除订单
+          </view>
           <!-- <view wx:if="{{lists[0].plateFormID === 'miniapp' && lists[0].platStatus === '0'}}" class='default'>打印</view> -->
           <view
             v-if="
@@ -246,6 +253,8 @@
 <script>
 import dayjs from 'dayjs'
 import printOrder from '@/service/print'
+import { event } from '@/utils/util'
+import { storeOrderDeleteApi } from '@/api/shortVersion'
 
 const utils = require('@/utils/util')
 // const app = getApp();
@@ -386,6 +395,45 @@ export default {
   mounted: () => {},
 
   methods: {
+    // 取消订单
+    onDelete() {
+      const that = this
+      const ids = [this.orderInfo.id]
+      uni.showModal({
+        title: '提示',
+        content: '是否确认删除该订单?',
+        async success(res) {
+          if (res.confirm) {
+            try {
+              const res = await storeOrderDeleteApi({
+                kdgjOrderIdList: ids
+              })
+
+              if (res.status) {
+                uni.showToast({
+                  title: '删除成功'
+                })
+                event.trigger('REFRESH-PRINTING')
+                setTimeout(() => {
+                  uni.navigateBack({
+                    delta: 1
+                  })
+                }, 300)
+                return
+              }
+
+              uni.showToast({
+                title: res.message,
+                icon: 'none',
+                mask: true
+              })
+            } catch (e) {
+              console.warn('删除异常：', e)
+            }
+          }
+        }
+      })
+    },
     copyOrderId(value) {
       utils.copyValue(value)
     },
