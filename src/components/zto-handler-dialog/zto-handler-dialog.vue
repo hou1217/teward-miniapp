@@ -7,9 +7,9 @@
       <view v-if="btnList && btnList.length > 0" class="footer">
         <view class="one-btn-line">
           <view v-for="(item, i) in btnList" :key="i" class="btn" @tap="triggerEvent(item)">
-            <view class="btnname">{{item.name}}</view>
-            <view class="btndesc">{{item.desc}}</view>
-        </view>
+            <view class="btnname">{{ item.name }}</view>
+            <view class="btndesc">{{ item.desc }}</view>
+          </view>
         </view>
       </view>
     </view>
