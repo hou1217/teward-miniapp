@@ -266,7 +266,7 @@
         <view class="next-step" @tap="closeGuidanceMask">我知道了</view>
       </view>
     </view>
-    <zto-handler-dialog ref="handlerDialog" :btnList="btnList"> </zto-handler-dialog>
+    <zto-handler-dialog ref="handlerDialog" title="您还没有可使用的电子面单账号， 请先绑定" :btnList="btnList"> </zto-handler-dialog>
   </view>
 </template>
 
@@ -380,11 +380,11 @@ export default {
       isFirstQueryLogin: true,
       showTips: false, // 是否关注公众号了
       btnList: [
-        { name: '有电子面单，去绑定', desc: null, event: 'goBindSheet' },
-        { name: '有电子面单，去申请', desc: null, event: 'goApplySheet' },
+        { name: '有电子面单，去绑定', desc: null, event: 'goBindSheet', active: true },
+        { name: '没有电子面单，去申请', desc: null, event: 'goApplySheet' },
         {
           name: '绑定协议快递员面单',
-          desc: '请扫描中通快递员的专属二维码，提交合作申请',
+          desc: '检测到您有合作的快递员，可升级为协议快递员，使用该业务员面单进行打单',
           event: 'goBindSheetOfCombine'
         }
       ]
