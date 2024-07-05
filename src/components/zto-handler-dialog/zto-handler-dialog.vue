@@ -2,13 +2,13 @@
   <uni-popup ref="dialog" type="center" :maskClick="maskClick" @change="handleChange">
     <view class="zto-dialog">
       <view class="title">
-        <view class="text">{{title}}</view>
+        <view class="text">{{ title }}</view>
       </view>
       <view v-if="btnList && btnList.length > 0" class="footer">
         <view class="one-btn-line">
           <view v-for="(item, i) in btnList" :key="i" class="btnwrap" @tap="triggerEvent(item)">
-            <view class="btnname" :class="{'active': item.active}">{{ item.name }}</view>
-            <view v-if="item.desc"  class="btndesc">{{ item.desc }}</view>
+            <view class="btnname" :class="{ active: item.active }">{{ item.name }}</view>
+            <view v-if="item.desc" class="btndesc">{{ item.desc }}</view>
           </view>
         </view>
       </view>
@@ -116,13 +116,13 @@ export default {
         display: block;
         width: 100%;
         padding: 24rpx 48rpx;
-        border-top: 1rpx solid #EBECED;
+        border-top: 1rpx solid #ebeced;
         box-sizing: border-box;
         .btnname {
           width: 100%;
           font-size: 36rpx;
           text-align: center;
-          color: #999DA3;
+          color: #999da3;
           &.active {
             color: $--color-primary;
           }
@@ -132,7 +132,7 @@ export default {
           font-size: 24rpx;
           font-weight: normal;
           line-height: 38rpx;
-          color: #999DA3;
+          color: #999da3;
           margin-top: 12rpx;
         }
       }

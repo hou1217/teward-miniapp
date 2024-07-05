@@ -266,7 +266,8 @@
         <view class="next-step" @tap="closeGuidanceMask">我知道了</view>
       </view>
     </view>
-    <zto-handler-dialog ref="handlerDialog" title="您还没有可使用的电子面单账号， 请先绑定" :btnList="btnList"> </zto-handler-dialog>
+    <zto-handler-dialog ref="handlerDialog" title="您还没有可使用的电子面单账号， 请先绑定" :btnList="btnList">
+    </zto-handler-dialog>
   </view>
 </template>
 
