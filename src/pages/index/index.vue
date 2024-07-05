@@ -1383,7 +1383,7 @@ export default {
         // 扫（寄件码）的二维码
         sendcode: () => {
           // 跳转到下单页面 扫描到的url中的id对应的值作为参数
-          uni.navigateTo({
+          uni.reLaunch({
             url: `/pagesPackage/orderToBus/orderToBus?sendingCodeId=${obj.id}`
           })
         },
