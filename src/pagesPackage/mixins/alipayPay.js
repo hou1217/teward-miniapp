@@ -106,7 +106,7 @@ export const alipayPay = {
       })
     },
     // 充值
-    onCharge(tradeNo) {
+    onCharge(tradeNo, payType) {
       const that = this
       uni.showLoading({
         title: '加载中...',
@@ -114,7 +114,7 @@ export const alipayPay = {
       })
 
       return new Promise((resolve, reject) => {
-        toAppPay({ payType: 7, orderNo: tradeNo })
+        toAppPay({ payType: payType, orderNo: tradeNo })
           .then(async payRes => {
             if (payRes.status && payRes.result && payRes.result.nonceStr) {
               uni.hideLoading()

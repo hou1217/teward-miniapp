@@ -1298,7 +1298,7 @@ export default {
       this.state = this.$store.getters
       this.selectIncrement = uni.getStorageSync('selectIncrement') || []
       console.log('this.selectIncrement====================', this.selectIncrement)
-      this.handleCopyShow()
+      // this.handleCopyShow()
       this.setData({
         canSubmit: this.validateOrderInfo()
       })

@@ -173,6 +173,10 @@ export default {
           // 线下月结
           imgUrl = 'https://fscdn.zto.com/fs8/M04/3C/4A/CgRUnWSj9vuAJgymAAAEUYfqVIk746.png'
           break
+        case 14:
+          // 预付款钱包支付
+          imgUrl = 'https://fscdn.zto.com/fs41/M08/C0/63/CgRRbWaHUAKAV2oAAAAMBD92WFQ260.png'
+          break
         default:
           imgUrl = 'https://fscdn.zto.com/fs41/M02/A7/F4/CgRRbWSrZVqAMX2eAAAD7q9PD68340.png'
           break

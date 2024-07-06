@@ -29,10 +29,7 @@ import { PAY_TYPE } from '@/constants/constants'
 import orderInfo from './components/orderInfo.vue'
 import headTime from './components/headTime.vue'
 import orderFooterSubmit from './components/orderFooterSubmit.vue'
-import {
-  cancelTradeOrderApi,
-  electronicRechargeOrderDetailApi
-} from '@/api/buySheet/buySheet'
+import { cancelTradeOrderApi, electronicRechargeOrderDetailApi } from '@/api/buySheet/buySheet'
 import { listOrderDetailApi } from '@/api/sheetRecharge/index'
 import { showTip } from '@/utils/util'
 import { wxPay } from '@/pagesPackage/mixins/wxPay'
@@ -208,16 +205,14 @@ export default {
                 break
             }
             // 是否展示立即支付
-            let platform = ''
             let showPay = false
-            if ([7, 8, 9].includes(res.result.payType)) {
-              platform = 'alipay'
-            } else if ([2, 10, 11, 12].includes(res.result.payType)) {
-              platform = 'weixin'
-            }
-            if (this.platform === platform) {
+            if (this.platform === 'alipay' && [7, 8, 9, 10, 11, 12, 14].includes(res.result.payType)) {
               showPay = true
             }
+            if (this.platform === 'weixin' && [2, 10, 11, 12, 14].includes(res.result.payType)) {
+              showPay = true
+            }
+
             this.orderDetail = {
               ...this.orderDetail,
               ...res.result,
@@ -289,16 +284,16 @@ export default {
       this.isPaying = true
       if (this.platform === 'weixin') {
         // 钱包支付-跳转收银台
-        if ([10, 11, 12].includes(payType)) {
+        if ([10, 11, 12, 14].includes(payType)) {
           uni.navigateTo({
-            url: `/pagesActivity/openCasher/openCasher?tradeNo=${orderNo}`
+            url: `/pagesActivity/openCasher/openCasher?tradeNo=${orderNo}&payType=${payType}`
           })
           this.orderNoCall = this.orderNo
           this.isPaying = false
           return
         }
         // 微信端
-        const result = await this.onCharge(orderNo)
+        const result = await this.onCharge(orderNo, 2)
         if (result.flag) {
           this.detail()
         } else {
@@ -320,6 +315,15 @@ export default {
             showTip(error.message || '网络异常，请稍后重试', '', 2000)
           }
         } else {
+          // 钱包支付-跳转收银台
+          if ([10, 11, 12, 14].includes(payType)) {
+            uni.navigateTo({
+              url: `/pagesActivity/openCasher/openCasher?tradeNo=${orderNo}&payType=${payType}`
+            })
+            this.orderNoCall = this.orderNo
+            this.isPaying = false
+            return
+          }
           this.alipayToPay()
         }
       }
@@ -343,7 +347,7 @@ export default {
       // 支付宝
       try {
         await this.onPayAlipay()
-        const result = await this.onCharge(this.orderNo)
+        const result = await this.onCharge(this.orderNo, 7)
         if (result.flag) {
           this.detail()
         } else {
