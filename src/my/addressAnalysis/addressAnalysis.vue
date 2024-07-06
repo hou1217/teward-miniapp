@@ -105,14 +105,14 @@ export default {
    * 生命周期函数--监听页面初次渲染完成
    */
   onReady() {
-    uni.getClipboardData({
-      success: res => {
-        console.log('-----111:', res)
-        this.textareaValue = res.data
-        this.showTxt = true
-        this.split()
-      }
-    })
+    // uni.getClipboardData({
+    //   success: res => {
+    //     console.log('-----111:', res)
+    //     this.textareaValue = res.data
+    //     this.showTxt = true
+    //     this.split()
+    //   }
+    // })
   },
   /**
    * 生命周期函数--监听页面显示
