@@ -34,7 +34,7 @@
             </zto-tooltip>
           </view>
         </view>
-        <view class="btns">
+        <view class="btns" v-if="item.showPayForElectronicAccount">
           <button
             class="account-btn"
             :class="item.status !== 0 ? 'account-btn-disabled' : ''"
