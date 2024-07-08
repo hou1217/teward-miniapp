@@ -205,3 +205,47 @@ export const storeShopOrderPlatform = {
   KUAI_SHOU: 'GPCST2300000133',
   DOU_YIN: 'GPD1675934518'
 }
+
+export const fullLinkTipsEnum = [
+  { status: 0, tipsLabel: '', tipsDisable: true, btnDisable: false, buySheetTips: '', rechangeTips: '' },
+  { status: 1, tipsLabel: '禁用', tipsDisable: false, btnDisable: true, buySheetTips: '钱包已禁用，不可购买面单，请联系网点处理', rechangeTips: '钱包已禁用，不可充值，请联系网点处理' },
+  { status: 2, tipsLabel: '封存', tipsDisable: false, btnDisable: true, buySheetTips: '钱包已封存，不可购买面单，请联系网点处理', rechangeTips: '钱包已封存，不可充值，请联系网点处理'},
+  { status: 3, tipsLabel: '冻结', tipsDisable: false, btnDisable: true, buySheetTips: '钱包已冻结，不可购买面单，请联系网点处理', rechangeTips: '钱包已冻结，不可充值，请联系网点处理'  },
+  { status: -1, tipsLabel: '已过期', tipsDisable: false, btnDisable: true, buySheetTips: '钱包账户已过期，不可购买面单，请联系网点处理', rechangeTips: '钱包账户已过期，不可充值，请联系网点处理'  }
+]
+
+export const PAY_TYPE_CHANNEL = {
+  WEIXIN: 2, // 汇付微信
+  ALIPAY: 7, // 小程序支付宝
+  WALLET: 11, // 钱包
+  SETTLEMENTMODE: 13, // 线下月结
+  PRWALLET: 14, // 预付款钱包
+}
+
+export const PAY_TYPE_CHANNEL_OBJ = {
+  [PAY_TYPE_CHANNEL.WEIXIN]: {
+    name: '微信',
+    logo: 'weixin',
+    label: PAY_TYPE_CHANNEL.WEIXIN
+  },
+  [PAY_TYPE_CHANNEL.ALIPAY]: {
+    name: '支付宝',
+    logo: 'alipay',
+    label: PAY_TYPE_CHANNEL.ALIPAY
+  },
+  [PAY_TYPE_CHANNEL.WALLET]: {
+    name: '管家钱包',
+    logo: 'wallet',
+    label: PAY_TYPE_CHANNEL.WALLET
+  },
+  [PAY_TYPE_CHANNEL.SETTLEMENTMODE]: {
+    name: '线下月结',
+    logo: 'settlementMode',
+    label: PAY_TYPE_CHANNEL.SETTLEMENTMODE
+  },
+  [PAY_TYPE_CHANNEL.PRWALLET]: {
+    name: '预付款钱包',
+    logo: 'prewallet',
+    label: PAY_TYPE_CHANNEL.PRWALLET
+  }
+}
