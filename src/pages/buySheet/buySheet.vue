@@ -38,7 +38,10 @@
         @checkSheetOther="checkSheetOther"
       ></sheet-list>
     </mescroll-uni>
-    <view v-if="firstLoad === false && dataType === 'user' && Number(sheetList.length) === 0" class="result-empty">
+    <view
+      v-if="!loginStauts || (firstLoad === false && dataType === 'user' && Number(sheetList.length) === 0)"
+      class="result-empty"
+    >
       <guide-con-other ref="guideConOther"></guide-con-other>
     </view>
     <footer-count-steps
@@ -121,9 +124,7 @@ import footerCountSteps from './components/footerCountSteps'
 import confirmSelectElect from './components/confirmSelectElect'
 import priceHint from '@/utils/mixins/priceHint.js'
 import { filterSpace } from '@/utils/regExps'
-import {
-  getPayPrice
-} from '@/api/buySheet/buySheet'
+import { getPayPrice } from '@/api/buySheet/buySheet'
 import { yearActivitySwitch } from '@/utils/mixins/yearActivitySwitch'
 import { queryRechargeElectronicAccountListApi } from '@/api/sheetRecharge/index'
 import { getPlatform } from '@/utils/compatible'

@@ -351,7 +351,7 @@ export default {
     margin-top: 15rpx;
     display: flex;
     flex-direction: row;
-    align-items: baseline;
+    align-items: center;
     .item-name {
       // width: 65px;
       margin-right: 10rpx;
