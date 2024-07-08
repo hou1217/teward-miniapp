@@ -30,11 +30,16 @@
         <view class="plateFormID" v-if="item.plateFormID !== '线下订单'">{{ item.plateFormID }}</view>
         <!-- <view class='send_name' wx:else>寄：{{item.sendMan}}</view> -->
       </view>
-      <view class="express_billcode" v-if="item.billInfo" :data-value="item.billInfo.billCode">
+      <view
+        class="express_billcode"
+        v-if="item.billInfo"
+        :data-value="item.billInfo.billCode"
+        @tap.stop.prevent="copyValue(item.billInfo.billCode)"
+      >
         <view class="express_billcode-left">
           <image :src="expressList[item.billInfo.expressNo || 'ZTO']" class="express-image"></image>
           <text :user-select="true">运单号：{{ item.billInfo.billCode }}</text>
-          <text class="copy-img" @tap.stop.prevent="copyValue(item.billInfo.billCode)"></text>
+          <text class="copy-img"></text>
         </view>
         <view class="express_billcode-right" v-if="print">已取号</view>
         <view class="express_billcode-right" v-if="!print && item.blProb === 1">问题件</view>
@@ -3371,11 +3376,7 @@ export default {
     },
 
     copyValue(value) {
-      uni.showToast({
-        title: '请长按运单号复制',
-        icon: 'none'
-      })
-      // utils.copyValue(value)
+      utils.copyValue(value)
       // console.log('占位：函数 copyValue 未声明');
     },
 
