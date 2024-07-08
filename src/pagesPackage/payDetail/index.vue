@@ -226,6 +226,8 @@ export default {
             if (this.orderDetail.status === 1 && this.isSwitch !== '') {
               this.$refs.headTime.startTimeData()
             }
+          } else {
+            showTip(res.message || '网络异常，请稍后重试', '', 2000)
           }
         })
         .catch(err => {
