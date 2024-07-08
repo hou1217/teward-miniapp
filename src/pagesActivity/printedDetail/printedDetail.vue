@@ -4,10 +4,10 @@
       <block v-if="orderInfo.billCode">
         <canvas canvas-id="barcode" class="barcode" />
       </block>
-      <view class="num" :data-value="orderInfo.billCode">
-        <text :user-select="true">{{ orderInfo.billCode }}</text>
-        <view class="copy-img" @tap.stop.prevent="copyValue(orderInfo.billCode)"></view>
-        <text style="font-size: 22rpx; color: #999" @tap.stop.prevent="copyValue(orderInfo.billCode)">复制</text>
+      <view class="num" :data-value="orderInfo.billCode" @tap.stop.prevent="copyValue(orderInfo.billCode)">
+        {{ orderInfo.billCode }}
+        <view class="copy-img"></view>
+        <text style="font-size: 22rpx; color: #999">复制</text>
       </view>
       <view class="num1">{{
         orderInfo.bigpen === null || orderInfo.bigpen === '' || orderInfo.bigpen === ' '
@@ -414,12 +414,8 @@ export default {
     },
 
     copyValue(value) {
-      uni.showToast({
-        title: '请长按运单号复制',
-        icon: 'none'
-      })
-      // utils.copyValue(value)
-      // console.log('占位：函数 copyValue 未声明')
+      utils.copyValue(value)
+      console.log('占位：函数 copyValue 未声明')
     }
   }
 }
