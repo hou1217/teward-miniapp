@@ -204,6 +204,13 @@
           >
             提交给快递员
           </view>
+          <view
+            v-if="lists[0].platStatus === '0' || lists[0].platStatus === '1'"
+            class="white"
+            @tap.stop.prevent="onDelete"
+          >
+            删除订单
+          </view>
           <!-- <view wx:if="{{lists[0].plateFormID === 'miniapp' && lists[0].platStatus === '0'}}" class='default'>打印</view> -->
           <view
             v-if="
@@ -245,6 +252,8 @@
 <script>
 import dayjs from 'dayjs'
 import printOrder from '@/service/print'
+import { event } from '@/utils/util'
+import { storeOrderDeleteApi } from '@/api/shortVersion'
 
 const utils = require('@/utils/util')
 // const app = getApp();
@@ -385,30 +394,51 @@ export default {
   mounted: () => {},
 
   methods: {
+    // 取消订单
+    onDelete() {
+      const that = this
+      const ids = [this.orderInfo.id]
+      uni.showModal({
+        title: '提示',
+        content: '是否确认删除该订单?',
+        async success(res) {
+          if (res.confirm) {
+            try {
+              const res = await storeOrderDeleteApi({
+                kdgjOrderIdList: ids
+              })
+
+              if (res.status) {
+                uni.showToast({
+                  title: '删除成功'
+                })
+                event.trigger('REFRESH-PRINTING')
+                setTimeout(() => {
+                  uni.navigateBack({
+                    delta: 1
+                  })
+                }, 300)
+                return
+              }
+
+              uni.showToast({
+                title: res.message,
+                icon: 'none',
+                mask: true
+              })
+            } catch (e) {
+              console.warn('删除异常：', e)
+            }
+          }
+        }
+      })
+    },
     copyOrderId(value) {
       uni.showToast({
         title: '请长按订单号复制',
         icon: 'none'
       })
       // utils.copyValue(value)
-    },
-
-    handleSureReprint(e) {
-      console.log(e)
-      this.efaceList = e.detail.efaceList
-      this.selectEface = e.detail.selectEface
-      this.privateList = e.detail.privateList
-      this.executePrint(false)
-    },
-    handleSurePrint(e) {
-      console.log(e)
-      this.efaceList = e.detail.efaceList
-      this.selectEface = e.detail.selectEface
-      this.privateList = e.detail.privateList
-      this.daishouMoney = e.detail.daishouMoney
-      this.baojiaMoney = e.detail.baojiaMoney
-      this.daofuMoney = e.detail.daofuMoney
-      this.executePrint(false)
     },
     getIncrement(item) {
       if (item.increType === 1 || item.increType === 3 || item.increType === 6) {
@@ -435,75 +465,12 @@ export default {
       this.$emit('edit')
     },
     handlePrintOrder() {
-      // console.log(this.lists[0].plateFormId)
-      // if (this.lists[0].plateFormId === 'TaoBao') {
-      //   const addressRes = await pageAddress({
-      //     type: 1,
-      //     keyword: '',
-      //     pageSize: 10,
-      //     current: 1
-      //   })
-      //   console.log('addressRes', addressRes)
-      //   if (!addressRes.status) {
-      //     uni.showToast({
-      //       title: addressRes.message,
-      //       icon: 'none',
-      //       mask: true
-      //     })
-      //     return
-      //   }
-      //   if (addressRes.list.length === 0) {
-      //     uni.showModal({
-      //       title: '提示',
-      //       content: '当前账号没有发件人，请先去维护发件人',
-      //       confirmText: '去维护',
-      //       cancelText: '取消',
-      //       cancelColor: '#333333',
-      //       confirmColor: '#0659EE',
-      //       success(res) {
-      //         if (res.confirm) {
-      //           uni.navigateTo({
-      //             url: `/pagesPackage/sendAddressBook/sendAddressBook`
-      //           })
-      //         } else if (res.cancel) {
-      //         }
-      //       }
-      //     })
-      //     return false
-      //   }
-      //   if (addressRes.list.length > 1) {
-      //     if (!addressRes.list[0].isdefault) {
-      //       uni.showModal({
-      //         title: '提示',
-      //         content: '当前账号没有默认发件人',
-      //         confirmText: '去设置',
-      //         cancelText: '取消',
-      //         cancelColor: '#333333',
-      //         confirmColor: '#0659EE',
-      //         success(res) {
-      //           if (res.confirm) {
-      //             uni.navigateTo({
-      //               url: `/pagesPackage/sendAddressBook/sendAddressBook`
-      //             })
-      //           } else if (res.cancel) {
-      //           }
-      //         }
-      //       })
-      //       return false
-      //     }
-      //   }
-      // }
       this.$emit('openEface', {
         data: this.lists,
         isGetMail: false,
         isRepeat: false,
         isBatchPrint: false
       })
-      // if (this.billInfo.billCode) {
-      //   this.$emit('hasBillPrint')
-      // } else {
-      //   this.printOrder(false)
-      // }
     },
     handleReprintOrder() {
       this.$emit('rePrinter', {
