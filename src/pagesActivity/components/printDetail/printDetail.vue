@@ -86,9 +86,8 @@
     <view class="content_box1">
       <view>
         <text class="label">订单号：</text>
-        <text class="addr" @tap="copyOrderId(orderInfo.tid)"
-          >{{ orderInfo.tid ? orderInfo.tid : '' }}<text class="copy-img"></text
-        ></text>
+        <text class="addr" :user-select="true">{{ orderInfo.tid ? orderInfo.tid : '' }}</text>
+        <text class="copy-img" @tap="copyOrderId(orderInfo.tid)"></text>
       </view>
       <view v-if="orderInfo.expressName">
         <text class="label">物流公司：</text>
@@ -387,7 +386,11 @@ export default {
 
   methods: {
     copyOrderId(value) {
-      utils.copyValue(value)
+      uni.showToast({
+        title: '请长按订单号复制',
+        icon: 'none'
+      })
+      // utils.copyValue(value)
     },
 
     handleSureReprint(e) {
