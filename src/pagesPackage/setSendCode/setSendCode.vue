@@ -1,11 +1,26 @@
 <template>
   <block>
-    <!-- pages/deployFunctions/queryOrderNum.wxml -->
     <view class="container">
       <view class="imgboxwrap">
         <view class="imgBox">
+          <view class="sendcodemanage">
+            <view class="selctMode" @click="onSelectMode">
+              <text>鲜花市场</text>
+              <image src="https://fscdn.zto.com/fs41/M06/6E/6D/CgRReWaLebmACltHAAACwy-YQes922.png"></image>
+            </view>
+            <view class="btnwrap">
+              <view class="addbtn">
+                <image src="https://fscdn.zto.com/fs41/M07/00/03/CgRRbWaLeOeAHil7AAAFuGR8syg405.png"></image>
+                <text>添加</text>
+              </view>
+              <view class="addbtn">
+                <image src="https://fscdn.zto.com/fs41/M0A/00/03/CgRRbWaLeOyAWHH6AAAG0573iZ8141.png"></image>
+                <text>管理</text>
+              </view>
+            </view>
+          </view>
+          <view class="diviceLine"></view>
           <view class="headertopwrap">
-            <view class="codeTitle">他人扫此二维码，可以下单提交给你</view>
             <view class="sendCodeimg">
               <image :src="codeImg" class="dimensionCode"></image>
             </view>
@@ -26,7 +41,6 @@
               </view>
             </view>
           </view>
-          <view class="diviceLine"></view>
           <view class="codeSendStatewrap">
             <view class="codeSendState">
               <text class="ststetext">寄件码状态</text>
@@ -62,6 +76,7 @@
     <!-- <view style="position: fixed;top: 60rpx;left: 0;z-index: 999;width: 100%;display: flex;">
             <input type="text" style="border: 2rpx solid blue;background: #f7b2e5;width: 80%;" v-model="shareCode"><text style="margin-left: 20rpx;" @tap="goRealName()">GO</text>
         </view> -->
+    <zto-select-radio ref="selectModel" :list="modelList" @change="modelChange"></zto-select-radio>
   </block>
 </template>
 
@@ -112,7 +127,13 @@ export default {
       shareCode: '',
       isNeedCheckAdress: true,
       isBackCheck: false,
-      info: ''
+      info: '',
+      modelList:[
+        {name: '模版一', value: 'mode1' },
+        {name: '模版2', value: 'mode2' },
+        {name: '模版3', value: 'mode3' },
+        {name: '模版3', value: 'mode4' }
+      ]
     }
   },
   /**
@@ -178,6 +199,12 @@ export default {
     }
   },
   methods: {
+    onSelectMode(){
+      this.$refs.selectModel.open()
+    },
+    modelChange(item){
+      console.log('item', item)
+    },
     printClose() {
       this.printPopVisible = false
     },
@@ -561,7 +588,7 @@ export default {
   }
 }
 </script>
-<style>
+<style lang="scss">
 page {
   width: 100%;
   background: linear-gradient(#00a2fe 10%, #29dedf 100%) no-repeat;
@@ -580,7 +607,6 @@ page {
 .headertopwrap {
   width: 100%;
   background: #ffffff;
-  border-radius: 20rpx 20rpx 0 0;
   padding: 32rpx 0 16rpx;
 }
 .imgBox {
@@ -588,6 +614,52 @@ page {
   width: 100%;
   box-sizing: border-box;
   z-index: 2;
+}
+.sendcodemanage{
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  background: #ffffff;
+  padding: 32rpx 32rpx 10rpx;
+  border-radius: 20rpx 20rpx 0 0;
+  box-sizing: border-box;
+  .selctMode{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 176rpx;
+    height: 46rpx;
+    border-radius: 23rpx;
+    font-size: 26rpx;
+    background: #F2F3F5;
+    color: #5C626C;
+    image{
+      width: 28rpx;
+      height: 28rpx;
+      margin-left: 4rpx;
+    }
+  }
+  .btnwrap{
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    .addbtn{
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      width: 92rpx;
+      margin-left: 32rpx;
+      image{
+        width: 28rpx;
+        height: 28rpx;
+      }
+      text{
+        font-size: 28rpx;
+        color: #1F2835;
+      }
+    }
+  }
 }
 .codeTitle {
   width: 626rpx;
