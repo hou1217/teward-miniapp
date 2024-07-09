@@ -304,21 +304,12 @@ import vanPopup from '@/components/popup/index'
 import { safeStateMixin } from '@/utils/mixins/safeStateMixin'
 const utils = require('@/utils/util')
 
-import {
-  zztOrderNumberBat,
-  getMailNo,
-  wxGetUserInfo,
-  login,
-  sumbitProxyOrder,
-  getStaffInfoByCode,
-  wxLogin
-} from '@/utils/service'
-import { selectOrderList, checkPrintOrderMini, getUserElectrialInfoMini } from '@/api/print/print'
+import { wxGetUserInfo, login, sumbitProxyOrder } from '@/utils/service'
+import { getUserElectrialInfoMini } from '@/api/print/print'
 import { pageAddress } from '@/api/address'
 import { getPropertiesFromApollo, getCustomerUserInfo } from '@/api/userInfo'
 
 import { queryStoreOrderMiniListApi, storeOrderDeleteApi, getBillCodeAheadApi } from '@/api/shortVersion'
-import { getShareElectronicAccountAmountApi } from '@/api/sheetListManage/index'
 import printOrder from '@/service/print'
 const helpUrl =
   'https://mp.weixin.qq.com/s?__biz=MzI4NTkzODEzMQ==&mid=2247485002&idx=1&sn=2bd10ed6bdda6f28a490b09bfa374281&chksm=ebe5def6dc9257e0f626008c2df7050e6f1c98b0659b63daeb7d3e679d76d8cfecc83a8ed7d5&token=1185554619&lang=zh_CN#rd'
@@ -945,6 +936,7 @@ export default {
       let courierOrder = []
       let plateFormId = ''
       let platformIdList = []
+      let billCodeList = []
       // const incrementList = []
       if (this.printAll > this.batchPrintNum) {
         uni.showModal({
@@ -971,8 +963,21 @@ export default {
           if (this.lists[index].platStatus === '0') {
             courierOrder.push(this.lists[index])
           }
+          if (this.lists[index].billCode) {
+            billCodeList.push(this.lists[index])
+          }
         }
       })
+      if (billCodeList.length === printData.length) {
+        uni.showModal({
+          title: '提示',
+          content: '您的订单都已取号，请重新选择订单',
+          showCancel: false,
+          cancelColor: '#333333',
+          confirmColor: '#0659EE'
+        })
+        return
+      }
       if (courierOrder.length > 0) {
         uni.showModal({
           title: '提示',
