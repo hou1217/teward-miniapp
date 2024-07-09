@@ -7,8 +7,8 @@
             <view class="itemTitle">模版名称<text class="requred">*</text></view>
             <zto-name-input
               ref="ztoNameInput"
-              class="modelName"
               v-model="modifyForm.modelName"
+              class="modelName"
               :isFocusName="fouceObj.modelName"
               :title="null"
               :lableWidth="0"
@@ -60,7 +60,7 @@
                 @clearName="clearModelName('address')"
                 @input="inputAddress"
                 @blur="blurAddress"
-                >
+              >
               </zto-name-input>
             </view>
           </view>
@@ -76,13 +76,7 @@
 import region from '@/components/region/region'
 import { commonMixin } from '@/utils/mixins/commonMixin'
 import { locationCommon } from '@/pagesPackage/common/mixins/locationCommon'
-import {
-  debounce,
-  validateAddress,
-  parseAddAddress,
-  isHasInfo,
-  showTip
-} from '@/utils/util'
+import { debounce, validateAddress, parseAddAddress, isHasInfo, showTip } from '@/utils/util'
 import { batchAnalysisAddressEnhancedApi } from '@/api/address'
 
 import { filterSpace, filterSpaceAll, filterEmoji } from '@/utils/regExps'
@@ -96,14 +90,14 @@ export default {
     return {
       isFocusName: false, // 是否聚焦 模版名
       isFocusAddress: false, // 是否聚焦 地址
-      modifyForm:{
+      modifyForm: {
         modelName: null,
         address: null,
         province: null,
         city: null,
         district: null
       },
-      fouceObj:{
+      fouceObj: {
         modelName: false,
         address: false
       },
@@ -136,11 +130,11 @@ export default {
   },
   onUnload() {},
   methods: {
-    setNaviTitle(){
-        const title = this.mode === 'edit' ? '编辑模版' : '新增模版'
-        uni.setNavigationBarTitle({
-          title
-        })
+    setNaviTitle() {
+      const title = this.mode === 'edit' ? '编辑模版' : '新增模版'
+      uni.setNavigationBarTitle({
+        title
+      })
     },
     getCurrentData() {
       const pages = getCurrentPages()
@@ -198,16 +192,16 @@ export default {
       setTimeout(() => {
         this.regionVisible = false
       }, 100)
-    }, 
+    },
     // 切换模版名字
     tapmodelName(key) {
       this.$set(this.fouceObj, key, true)
     },
-    blurName(){
+    blurName() {
       this.$set(this.fouceObj, 'modelName', false)
       this.validateName()
     },
-     // 清空模版名
+    // 清空模版名
     clearModelName(key) {
       this.$set(this.modifyForm, key, null)
     },
@@ -219,12 +213,12 @@ export default {
       this.$set(this.modifyForm, 'modelName', val)
       this.validateName()
     },
-    validateName(){
+    validateName() {
       const { modelName } = this.modifyForm
-      if(!modelName){
+      if (!modelName) {
         this.$set(this.errMsgObj, 'modelName', '请填写模版名称')
         return false
-      } 
+      }
       this.$set(this.errMsgObj, 'modelName', null)
       return true
     },
@@ -240,7 +234,7 @@ export default {
           errRegion = `请选择正确的${validateRes}信息`
         }
       }
-      if(errRegion) {
+      if (errRegion) {
         this.$set(this.errMsgObj, 'errRegion', errRegion)
         return false
       }
@@ -298,9 +292,9 @@ export default {
       } else if (address && address.match(/[\u2E80-\uFE4F]/g).length > 50) {
         errAddress = '详细地址不能超过50位字符'
       }
-      if(errAddress) {
-         this.$set(this.errMsgObj, 'errAddress', errAddress)
-         return false
+      if (errAddress) {
+        this.$set(this.errMsgObj, 'errAddress', errAddress)
+        return false
       }
       this.$set(this.errMsgObj, 'errAddress', null)
       return true
@@ -313,7 +307,7 @@ export default {
       const modelName = await this.validateName()
       const address = await this.validateDetailAddress()
       const proviceCity = await thisd.validateRegion()
-      if(modelName && address && proviceCity){
+      if (modelName && address && proviceCity) {
         return true
       }
       return false
@@ -333,11 +327,11 @@ export default {
       }
     },
     submitBtn() {
-      if(this.validateForm()){
+      if (this.validateForm()) {
         this.submitInfo()
       }
     },
-    submitInfo() {}, 
+    submitInfo() {},
     // 寄件码地址处理
     sendCodeAddress(addressType) {
       const pages = getCurrentPages()
@@ -386,9 +380,9 @@ export default {
   width: 100%;
   .item-wrap {
     width: 100%;
-    .name-box{
-      width: 100%!important;
-      .ibox-cont{
+    .name-box {
+      width: 100% !important;
+      .ibox-cont {
         width: 100%;
       }
     }

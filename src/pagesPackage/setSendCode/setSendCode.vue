@@ -128,11 +128,11 @@ export default {
       isNeedCheckAdress: true,
       isBackCheck: false,
       info: '',
-      modelList:[
-        {name: '模版一', value: 'mode1' },
-        {name: '模版2', value: 'mode2' },
-        {name: '模版3', value: 'mode3' },
-        {name: '模版3', value: 'mode4' }
+      modelList: [
+        { name: '模版一', value: 'mode1' },
+        { name: '模版2', value: 'mode2' },
+        { name: '模版3', value: 'mode3' },
+        { name: '模版3', value: 'mode4' }
       ]
     }
   },
@@ -199,10 +199,10 @@ export default {
     }
   },
   methods: {
-    onSelectMode(){
+    onSelectMode() {
       this.$refs.selectModel.open()
     },
-    modelChange(item){
+    modelChange(item) {
       console.log('item', item)
     },
     printClose() {
@@ -615,7 +615,7 @@ page {
   box-sizing: border-box;
   z-index: 2;
 }
-.sendcodemanage{
+.sendcodemanage {
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -624,7 +624,7 @@ page {
   padding: 32rpx 32rpx 10rpx;
   border-radius: 20rpx 20rpx 0 0;
   box-sizing: border-box;
-  .selctMode{
+  .selctMode {
     display: flex;
     justify-content: center;
     align-items: center;
@@ -632,31 +632,31 @@ page {
     height: 46rpx;
     border-radius: 23rpx;
     font-size: 26rpx;
-    background: #F2F3F5;
-    color: #5C626C;
-    image{
+    background: #f2f3f5;
+    color: #5c626c;
+    image {
       width: 28rpx;
       height: 28rpx;
       margin-left: 4rpx;
     }
   }
-  .btnwrap{
+  .btnwrap {
     display: flex;
     justify-content: flex-end;
     align-items: center;
-    .addbtn{
+    .addbtn {
       display: flex;
       justify-content: space-between;
       align-items: center;
       width: 92rpx;
       margin-left: 32rpx;
-      image{
+      image {
         width: 28rpx;
         height: 28rpx;
       }
-      text{
+      text {
         font-size: 28rpx;
-        color: #1F2835;
+        color: #1f2835;
       }
     }
   }

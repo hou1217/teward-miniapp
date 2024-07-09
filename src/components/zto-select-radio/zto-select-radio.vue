@@ -19,16 +19,11 @@
                 <view class="courier-column">
                   <view class="courier-column-left">
                     <p class="address-info">
-                      {{ item.name}}
+                      {{ item.name }}
                     </p>
                   </view>
                   <view class="courier-column-right">
-                    <radio
-                      style="transform:scale(0.8)"
-                      color="#0659EE"
-                      :value="index"
-                      :checked="index === current"
-                    />
+                    <radio style="transform:scale(0.8)" color="#0659EE" :value="index" :checked="index === current" />
                   </view>
                 </view>
               </view>
@@ -75,9 +70,9 @@ export default {
       this.current = nowValue
       this.selectItem = this.list[nowValue]
     },
-    onSubmit(){
-       this.$emit('change', this.selectItem)
-       this.close()
+    onSubmit() {
+      this.$emit('change', this.selectItem)
+      this.close()
     }
   }
 }
@@ -118,7 +113,7 @@ export default {
     height: 112rpx;
     padding: 20rpx 30rpx;
     background-color: #ffffff;
-    border-bottom: 1rpx solid #E4E7ED;
+    border-bottom: 1rpx solid #e4e7ed;
     box-sizing: border-box;
     .courier-column-left {
       display: flex;
@@ -130,20 +125,20 @@ export default {
     }
   }
 }
-.btnwraps{
+.btnwraps {
   width: 100%;
   padding: 20rpx 32rpx 50rpx;
   box-sizing: border-box;
 }
-.btntext{
+.btntext {
   width: 100%;
   height: 88rpx;
   line-height: 88rpx;
   font-size: 32rpx;
   border-radius: 44rpx;
   text-align: center;
-  color: #FFFFFF;
-  background: #006AFF;
+  color: #ffffff;
+  background: #006aff;
   margin: 0 auto;
 }
 </style>

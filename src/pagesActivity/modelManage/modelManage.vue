@@ -21,9 +21,7 @@
             <view class="record-item-top">
               <view class="record-item-name">
                 <view class="record-item-name-header">
-                  <view class="flex-c"
-                    >{{ item.flowTypeDesc }}
-                  </view>
+                  <view class="flex-c">{{ item.flowTypeDesc }} </view>
                 </view>
                 <view class="adresswrap">
                   寄件地址：上海市青浦区华新镇华南路555号B栋
@@ -34,13 +32,15 @@
                   <text>保价（￥200）</text>
                 </view>
                 <view class="btnwrap">
-                  <label class="radio"><radio color="#0659EE" style="transform:scale(0.75);" value="r1" checked="true" />默认模版</label>
+                  <label class="radio"
+                    ><radio color="#0659EE" style="transform:scale(0.75);" value="r1" checked="true" />默认模版</label
+                  >
                   <view class="btnlist">
                     <view class="btns">
                       <text @click="onMore(item)">更多</text>
                       <view v-if="item.showMore" class="morebtns">
                         <view class="sanjiao"></view>
-                        <view class="ebtn" @click="onEdit(item)">编辑</view> 
+                        <view class="ebtn" @click="onEdit(item)">编辑</view>
                         <view class="ebtn" @click="onDelete(item)">删除</view>
                       </view>
                     </view>
@@ -122,14 +122,14 @@ export default {
     }
   },
   methods: {
-    onMore(item){
+    onMore(item) {
       this.$set(item, 'showMore', true)
     },
-    onDelete(item){
+    onDelete(item) {
       console.log(item)
       this.$set(item, 'showMore', false)
     },
-    onEdit(item){
+    onEdit(item) {
       console.log(item)
       this.$set(item, 'showMore', false)
     },
@@ -207,10 +207,9 @@ export default {
 @import './modelManage.scss';
 </style>
 <style lang="scss">
-.ticket-container{
-  .mescroll-uni{
-    padding-bottom: 150rpx!important;
+.ticket-container {
+  .mescroll-uni {
+    padding-bottom: 150rpx !important;
   }
 }
-
 </style>
