@@ -67,13 +67,12 @@
           </view>
           <view class="itemWrap">
             <view class="info" @tap.stop.prevent="goObjectInfo">
-              <text class="label">物品信息及
-                增值服务</text>
+              <text class="label">物品信息及 增值服务</text>
               <text v-if="getObjectInfo === 'noResult'" class="changeGoods">请选择</text>
-              <text v-else class="service serviceAndIncrement ellipsis-1"> {{ getObjectInfo}} </text>
+              <text v-else class="service serviceAndIncrement ellipsis-1"> {{ getObjectInfo }} </text>
               <i-icon class="entericon" type="enter" :size="40" color="#999" style="display: flex" />
             </view>
-        </view>
+          </view>
         </view>
       </view>
     </view>
@@ -128,7 +127,7 @@ export default {
   computed: {
     getObjectInfo() {
       const { packageCount, weight, goodsType, daishouMoney, baojiaMoney, daofuMoney } = this.goodsInfo
-      if(goodsType&&weight){
+      if (goodsType && weight) {
         const str1 = `${packageCount}单 ${weight}kg ${goodsType}`
         const str2 = daishouMoney ? `代收${daishouMoney}元` : ''
         const str3 = baojiaMoney ? `保价${baojiaMoney}元` : ''
@@ -136,7 +135,7 @@ export default {
         return `${str1} ${str2} ${str3} ${str4}`
       }
       return `noResult`
-    },
+    }
   },
   watch: {},
   onLoad(options) {
@@ -341,7 +340,7 @@ export default {
         this.submitInfo()
       }
     },
-    submitInfo() {},
+    submitInfo() {}
   }
 }
 </script>

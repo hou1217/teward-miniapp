@@ -28,17 +28,19 @@
               <view class="sendtext">寄</view>
               <view v-if="detailAddress">
                 <view class="setPersionMes" @tap="setSendPersonMes">
-                  <text>{{sendAddressMes.name}}</text>
+                  <text>{{ sendAddressMes.name }}</text>
                   <text class="editicon"></text>
                 </view>
                 <view class="setPersionMes" @tap="setSendPersonMes">
-                  <text>{{ sendAddressMes.province + sendAddressMes.city + sendAddressMes.district + sendAddressMes.address }}</text>
+                  <text>{{
+                    sendAddressMes.province + sendAddressMes.city + sendAddressMes.district + sendAddressMes.address
+                  }}</text>
                 </view>
               </view>
-               <view v-else class="setPersionMes" @tap="setSendPersonMes">
-                  <text>设置寄件人信息生成二维码</text>
-                  <text class="editicon"></text>
-                </view>
+              <view v-else class="setPersionMes" @tap="setSendPersonMes">
+                <text>设置寄件人信息生成二维码</text>
+                <text class="editicon"></text>
+              </view>
             </view>
           </view>
           <view class="codeSendStatewrap">
@@ -199,12 +201,12 @@ export default {
     }
   },
   methods: {
-    onAddModel(){
+    onAddModel() {
       uni.navigateTo({
         url: '/pagesActivity/modifySendCodeModel/modifySendCodeModel'
       })
     },
-    onManageModel(){
+    onManageModel() {
       uni.navigateTo({
         url: '/pagesActivity/modelManage/modelManage'
       })
@@ -601,7 +603,7 @@ export default {
 <style lang="scss">
 page {
   width: 100%;
-  background: #F5F8FC;
+  background: #f5f8fc;
 }
 .container {
   width: 100%;
@@ -744,7 +746,7 @@ page {
   background-color: #ffffff;
   border-radius: 0 0 20rpx 20rpx;
   padding-top: 16rpx;
-  border-top: 1rpx solid #EBECED;
+  border-top: 1rpx solid #ebeced;
 }
 .codeSendState {
   width: 626rpx;
@@ -756,7 +758,7 @@ page {
 }
 .ststetext {
   font-size: 28rpx;
-  color: #1F2835;
+  color: #1f2835;
 }
 .switchstate {
   position: relative;
@@ -816,14 +818,14 @@ page {
   height: 88rpx;
   line-height: 86rpx;
   text-align: center;
-  border: 1rpx solid #006AFF;
+  border: 1rpx solid #006aff;
   box-sizing: border-box;
-  color: #006AFF;
+  color: #006aff;
 }
 .shareDimensionCode {
   width: 207rpx;
   height: 88rpx;
-  background-color: #006AFF;
+  background-color: #006aff;
   color: #ffffff;
 }
 
@@ -834,7 +836,7 @@ page {
 }
 .helpText {
   font-size: 32rpx;
-  color: #5C626C;
+  color: #5c626c;
 }
 .useHelp .ico {
   display: inline-block;

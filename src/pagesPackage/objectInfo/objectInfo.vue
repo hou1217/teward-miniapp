@@ -218,7 +218,8 @@ export default {
       this.daishouMoney = this.address.daishouMoney || ''
       this.daofuMoney = this.address.daofuMoney || ''
       this.baojiaMoney = this.address.baojiaMoney || ''
-    } else if (this.from === 'modifyModel') { // 寄件码模版新增编辑页
+    } else if (this.from === 'modifyModel') {
+      // 寄件码模版新增编辑页
       const address = options.goodsInfo ? JSON.parse(decodeURIComponent(options.goodsInfo)) : {}
       this.address = address
       this.currentPackageCount = this.address.packageCount || 1
@@ -436,7 +437,7 @@ export default {
           lastPage.$vm.chooseGoodsInfo(address)
         } else if (this.from === 'modifyModel') {
           const address = {
-            weight: weight,
+            weight,
             daishouMoney: this.daishouMoney,
             baojiaMoney: this.baojiaMoney,
             daofuMoney: this.daofuMoney,
