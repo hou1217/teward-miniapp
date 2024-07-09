@@ -42,6 +42,7 @@
                         <view v-else name="editArea" class="picker placeholder">请选择省市区 </view>
                       </view>
                     </view>
+                    <i-icon class="entericon" type="enter" :size="40" color="#999" style="display: flex" />
                   </view>
                   <view v-if="errMsgObj.errRegion" name="errArea" class="err-message">{{ errMsgObj.errRegion }}</view>
                 </view>
@@ -64,6 +65,15 @@
               </zto-name-input>
             </view>
           </view>
+          <view class="itemWrap">
+            <view class="info" @tap.stop.prevent="goObjectInfo">
+              <text class="label">物品信息及
+                增值服务</text>
+              <text v-if="getObjectInfo === 'noResult'" class="changeGoods">请选择</text>
+              <text v-else class="service serviceAndIncrement ellipsis-1"> {{ getObjectInfo}} </text>
+              <i-icon class="entericon" type="enter" :size="40" color="#999" style="display: flex" />
+            </view>
+        </view>
         </view>
       </view>
     </view>
@@ -78,13 +88,14 @@ import { commonMixin } from '@/utils/mixins/commonMixin'
 import { locationCommon } from '@/pagesPackage/common/mixins/locationCommon'
 import { debounce, validateAddress, parseAddAddress, isHasInfo, showTip } from '@/utils/util'
 import { batchAnalysisAddressEnhancedApi } from '@/api/address'
+import iIcon from '@/components/icon/index'
 
 import { filterSpace, filterSpaceAll, filterEmoji } from '@/utils/regExps'
 import { isAllFullS } from '@/utils/validateInfo'
 
 export default {
   name: 'AddModel',
-  components: { region },
+  components: { region, iIcon },
   mixins: [commonMixin, locationCommon],
   data() {
     return {
@@ -97,6 +108,7 @@ export default {
         city: null,
         district: null
       },
+      goodsInfo: {},
       fouceObj: {
         modelName: false,
         address: false
@@ -113,7 +125,19 @@ export default {
       isFirstSure: true
     }
   },
-  computed: {},
+  computed: {
+    getObjectInfo() {
+      const { packageCount, weight, goodsType, daishouMoney, baojiaMoney, daofuMoney } = this.goodsInfo
+      if(goodsType&&weight){
+        const str1 = `${packageCount}单 ${weight}kg ${goodsType}`
+        const str2 = daishouMoney ? `代收${daishouMoney}元` : ''
+        const str3 = baojiaMoney ? `保价${baojiaMoney}元` : ''
+        const str4 = daofuMoney ? `到付${daofuMoney}元` : ''
+        return `${str1} ${str2} ${str3} ${str4}`
+      }
+      return `noResult`
+    },
+  },
   watch: {},
   onLoad(options) {
     this.setNaviTitle()
@@ -130,6 +154,28 @@ export default {
   },
   onUnload() {},
   methods: {
+    // 进入物品信息
+    goObjectInfo() {
+      uni.navigateTo({
+        url: `/pagesPackage/objectInfo/objectInfo?from=modifyModel&goodsInfo=${encodeURIComponent(
+          JSON.stringify(this.goodsInfo)
+        )}`
+      })
+    },
+    /**
+     * 选择物品信息
+     */
+    chooseGoodsInfo(e) {
+      console.log('e', e)
+      const goodsInfo = {}
+      goodsInfo.weight = e.weight
+      goodsInfo.goodsType = e.goodsType
+      goodsInfo.packageCount = e.packageCount
+      goodsInfo.daishouMoney = e.daishouMoney
+      goodsInfo.baojiaMoney = e.baojiaMoney
+      goodsInfo.daofuMoney = e.daofuMoney
+      this.goodsInfo = goodsInfo
+    },
     setNaviTitle() {
       const title = this.mode === 'edit' ? '编辑模版' : '新增模版'
       uni.setNavigationBarTitle({
@@ -241,29 +287,7 @@ export default {
       this.$set(this.errMsgObj, 'errRegion', null)
       return true
     },
-    // 清空 信息
-    clearData() {
-      this.address = {
-        name: '',
-        phone: '',
-        province: '',
-        city: '',
-        district: '',
-        address: '',
-        sendAddress: '',
-        sendCity: '',
-        sendCounty: '',
-        sendMan: '',
-        sendMobile: '',
-        sendProvince: ''
-      }
-      this.errMsgObj = {
-        errName: '',
-        errTel: '',
-        errRegion: '',
-        errAddress: ''
-      }
-    }, // 切换 地址 view / input
+    // 切换 地址 view / input
     tapInputAddress() {
       this.validateName()
       this.validateRegion()
@@ -312,44 +336,18 @@ export default {
       }
       return false
     },
-    getCutPicInfo(e) {
-      this.address = {
-        ...this.address,
-        ...e.userInfo
-      }
-      this.regionText = e.regionText
-      this.intellAddress = e.intellAddress
-    },
-    getReceiverInfo(e) {
-      this.address = {
-        ...this.address,
-        ...e
-      }
-    },
     submitBtn() {
       if (this.validateForm()) {
         this.submitInfo()
       }
     },
     submitInfo() {},
-    // 寄件码地址处理
-    sendCodeAddress(addressType) {
-      const pages = getCurrentPages()
-      const lastPage = pages[pages.length - 2]
-
-      if (lastPage) {
-        const { province, city, district, address, name, phone } = { ...this.address }
-      }
-      uni.navigateBack({
-        delta: 1
-      })
-    }
   }
 }
 </script>
 
 <style lang="scss" scoped>
-@import './newAddress.scss';
+@import './modifySendCodeModel.scss';
 
 .ibox {
   &.disabled {

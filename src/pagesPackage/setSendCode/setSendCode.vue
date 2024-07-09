@@ -9,11 +9,11 @@
               <image src="https://fscdn.zto.com/fs41/M06/6E/6D/CgRReWaLebmACltHAAACwy-YQes922.png"></image>
             </view>
             <view class="btnwrap">
-              <view class="addbtn">
+              <view class="addbtn" @click="onAddModel">
                 <image src="https://fscdn.zto.com/fs41/M07/00/03/CgRRbWaLeOeAHil7AAAFuGR8syg405.png"></image>
                 <text>添加</text>
               </view>
-              <view class="addbtn">
+              <view class="addbtn" @click="onManageModel">
                 <image src="https://fscdn.zto.com/fs41/M0A/00/03/CgRRbWaLeOyAWHH6AAAG0573iZ8141.png"></image>
                 <text>管理</text>
               </view>
@@ -26,19 +26,19 @@
             </view>
             <view class="sendAdresswrap">
               <view class="sendtext">寄</view>
-              <view class="setPersionMes" @tap="setSendPersonMes">
-                <text>{{
-                  detailAddress
-                    ? '寄件信息: ' +
-                      sendAddressMes.name +
-                      ' ' +
-                      sendAddressMes.province +
-                      sendAddressMes.city +
-                      sendAddressMes.district
-                    : '设置寄件人信息生成二维码'
-                }}</text>
-                <text class="editicon"></text>
+              <view v-if="detailAddress">
+                <view class="setPersionMes" @tap="setSendPersonMes">
+                  <text>{{sendAddressMes.name}}</text>
+                  <text class="editicon"></text>
+                </view>
+                <view class="setPersionMes" @tap="setSendPersonMes">
+                  <text>{{ sendAddressMes.province + sendAddressMes.city + sendAddressMes.district + sendAddressMes.address }}</text>
+                </view>
               </view>
+               <view v-else class="setPersionMes" @tap="setSendPersonMes">
+                  <text>设置寄件人信息生成二维码</text>
+                  <text class="editicon"></text>
+                </view>
             </view>
           </view>
           <view class="codeSendStatewrap">
@@ -199,6 +199,16 @@ export default {
     }
   },
   methods: {
+    onAddModel(){
+      uni.navigateTo({
+        url: '/pagesActivity/modifySendCodeModel/modifySendCodeModel'
+      })
+    },
+    onManageModel(){
+      uni.navigateTo({
+        url: '/pagesActivity/modelManage/modelManage'
+      })
+    },
     onSelectMode() {
       this.$refs.selectModel.open()
     },
@@ -591,14 +601,11 @@ export default {
 <style lang="scss">
 page {
   width: 100%;
-  background: linear-gradient(#00a2fe 10%, #29dedf 100%) no-repeat;
-  background-size: 100% 100%;
-  background-attachment: fixed;
+  background: #F5F8FC;
 }
-/*@import "../../style/guide.css";*/
 .container {
   width: 100%;
-  padding: 60rpx 30rpx 30rpx;
+  padding: 40rpx 30rpx 30rpx;
   box-sizing: border-box;
 }
 .imgboxwrap {
@@ -607,7 +614,7 @@ page {
 .headertopwrap {
   width: 100%;
   background: #ffffff;
-  padding: 32rpx 0 16rpx;
+  padding: 60rpx 0 16rpx;
 }
 .imgBox {
   position: relative;
@@ -670,12 +677,9 @@ page {
 }
 .sendCodeimg {
   width: 626rpx;
-  height: 642rpx;
   text-align: center;
-  padding-top: 71rpx;
-  background: url('https://fscdn.zto.com/fs21/M01/7D/62/CgRRhGOHFGCAPhwXAAORDiigDi4180.png') no-repeat;
-  background-size: 100% 100%;
   margin: 0 auto;
+  padding-bottom: 32rpx;
   box-sizing: border-box;
 }
 .dimensionCode {
@@ -740,6 +744,7 @@ page {
   background-color: #ffffff;
   border-radius: 0 0 20rpx 20rpx;
   padding-top: 16rpx;
+  border-top: 1rpx solid #EBECED;
 }
 .codeSendState {
   width: 626rpx;
@@ -751,7 +756,7 @@ page {
 }
 .ststetext {
   font-size: 28rpx;
-  color: #2f5eb0;
+  color: #1F2835;
 }
 .switchstate {
   position: relative;
@@ -807,12 +812,19 @@ page {
   border: 0;
 }
 .saveImage {
-  background-color: #92ecf0;
-  border: 2rpx solid #ffffff;
+  width: 207rpx;
+  height: 88rpx;
+  line-height: 86rpx;
+  text-align: center;
+  border: 1rpx solid #006AFF;
   box-sizing: border-box;
+  color: #006AFF;
 }
 .shareDimensionCode {
-  background-color: #ffffff;
+  width: 207rpx;
+  height: 88rpx;
+  background-color: #006AFF;
+  color: #ffffff;
 }
 
 .useHelp {
@@ -822,14 +834,14 @@ page {
 }
 .helpText {
   font-size: 32rpx;
-  color: #ffffff;
+  color: #5C626C;
 }
 .useHelp .ico {
   display: inline-block;
   width: 36rpx;
   height: 36rpx;
   margin-right: 10rpx;
-  background: url('https://fscdn.zto.com/fs8/M05/B5/79/CgRUnWOHQZCAEXaZAAAA7fRG1iI476.png') no-repeat;
+  background: url('https://fscdn.zto.com/fs41/M05/07/72/CgRRbWaNAdaAVW7AAAADAoTndFM996.png') no-repeat;
   background-size: 100% 100%;
 }
 
@@ -843,10 +855,6 @@ page {
   left: 0;
   width: 100%;
   height: 136rpx;
-  background: url('https://fscdn.zto.com/fs8/M01/00/7F/CgRRcWOWq-eACg_LAAA6UFQxUHs182.png') no-repeat;
-  background-size: 100% 100%;
-  background-position: 50% 100%;
-  margin-bottom: -20rpx;
   z-index: 0;
 }
 .uni-switch-input:before {

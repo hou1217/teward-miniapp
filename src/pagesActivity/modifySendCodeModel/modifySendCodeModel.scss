@@ -32,7 +32,6 @@
         width: 176rpx;
         font-size: 28rpx;
         color: $--color-text-secondarys;
-        margin-right: 10rpx;
       }
 
       .ibox {
@@ -128,6 +127,7 @@
           color: $--color-button-weak;
           font-weight: $--font-weight-500;
           font-size: 28rpx;
+          position: relative;
         }
         
         .info-book {
@@ -215,4 +215,34 @@
       }
     }
   }
+}
+.itemWrap {
+  .info {
+    height: 88rpx;
+    display: flex;
+    align-items: center;
+    position: relative;
+    .label {
+      width: 176rpx;
+      color: #333;
+      font-weight: 500;
+      font-size: 28rpx;
+    }
+  }
+  .entericon{
+    position: absolute;
+    right: 0;
+    top: 50%;
+    margin-top: -20rpx;
+  }
+}
+.ellipsis-1 {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 1;
+  overflow: hidden;
+}
+.changeGoods{
+  font-size: 28rpx;
+  color: #999DA3;
 }
