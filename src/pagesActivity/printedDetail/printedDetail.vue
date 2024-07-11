@@ -334,7 +334,7 @@ export default {
     },
     // 原单重打
     detailRepeatEvent(e) {
-      this.$refs.printDetail.handleSureReprint(e)
+      // this.$refs.printDetail.handleSureReprint(e)
     },
     // 弹出电子面单账户
     openEfaceEvent() {
@@ -392,11 +392,6 @@ export default {
       this.$refs.moreOperationsRef.onGetFaceList({
         print_select_eface: true
       })
-      // if (e.detail.devices.length > 1) {
-      //     this.$refs.moreOperationsRef.onPrinter(e);
-      // } else {
-      //     this.$refs.moreOperationsRef.onPrinterLink(e);
-      // }
     },
 
     // 再寄一单
