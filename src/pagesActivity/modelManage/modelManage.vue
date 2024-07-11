@@ -21,19 +21,26 @@
             <view class="record-item-top">
               <view class="record-item-name">
                 <view class="record-item-name-header">
-                  <view class="flex-c">{{ item.flowTypeDesc }} </view>
+                  <view class="flex-c">{{ item.templateName }} </view>
                 </view>
-                <view class="adresswrap">
-                  寄件地址：上海市青浦区华新镇华南路555号B栋
+                <view v-if="item.sendProv" class="adresswrap">
+                  寄件地址：{{ item.sendProv }}{{ item.sendCity }}{{ item.sendCountry }}{{ item.sendAddress }}
                 </view>
                 <view class="labelwrap">
-                  <text>4kg</text>
-                  <text>水果</text>
-                  <text>保价（￥200）</text>
+                  <text v-if="item.weight">{{ item.weight }}kg</text>
+                  <text v-if="item.goodsTitle">{{ item.goodsTitle }}</text>
+                  <text v-if="item.topayMoney">到付（￥{{ item.topayMoney }}）</text>
+                  <text v-if="item.insureMoney">保价（￥{{ item.insureMoney }}）</text>
+                  <text v-if="item.collectionMoney">代收（￥{{ item.collectionMoney }}）</text>
                 </view>
                 <view class="btnwrap">
                   <label class="radio"
-                    ><radio color="#0659EE" style="transform:scale(0.75);" value="r1" checked="true" />默认模版</label
+                    ><radio
+                      color="#0659EE"
+                      style="transform:scale(0.75);"
+                      value="r1"
+                      :checked="item.isDefault === 1"
+                    />默认模版</label
                   >
                   <view class="btnlist">
                     <view class="btns">
@@ -44,8 +51,9 @@
                         <view class="ebtn" @click="onDelete(item)">删除</view>
                       </view>
                     </view>
-                    <view class="btns">分享</view>
-                    <view class="btns">打印</view>
+                    <button v-if="wxUer" class="btns" open-type="share" @click="onShare(item)">分享</button>
+                    <button v-else class="btns" @click="getShareUserInfo">分享</button>
+                    <view class="btns" @click="showPrint(item)">打印</view>
                   </view>
                 </view>
               </view>
@@ -60,21 +68,25 @@
     <view class="btnwraps">
       <view class="btntext" @click="onSubmit">添加模版</view>
     </view>
+    <print-code v-if="printPopVisible" ref="printPop" :info="printInfo" @close="printClose"></print-code>
   </view>
 </template>
 
 <script>
 import dayjs from 'dayjs'
-import { walletDetailQueryApi } from '@/api/buySheet/buySheet'
+import PrintCode from './printSendCode.vue'
+import { querySendCodeListApi, updateSendingCodeApi } from '@/api/optimize/optimize'
 import MescrollUni from '@/uni_modules/mescroll-uni/components/mescroll-uni/mescroll-uni.vue'
 import { showTip } from '@/utils/util.js'
 
 export default {
   components: {
-    MescrollUni
+    MescrollUni,
+    PrintCode
   },
   data() {
     return {
+      printPopVisible: false,
       name: 'walletDetail',
       pageName: 'walletDetail',
       //  上拉加载配置
@@ -99,25 +111,28 @@ export default {
       downOptions: {
         auto: false
       },
-      // 我邀请的  邀请我的
       listData: [],
       pageNum: 1,
-      pageSize: 10,
+      pageSize: 100,
       isBottom: 0,
       isLogin: false,
-      isFistLoading: true
+      isFistLoading: true,
+      printInfo: null,
+      wxUer: null,
+      templateInfo: null
     }
   },
-  onLoad(options) {},
+  onLoad(options) {
+    this.wxUer = uni.getStorageSync('shareUserInfo')
+  },
   async onShow() {
     // 查询登陆情况
     const res = await this.$handleUserLogin()
     this.isLogin = !!res
-    if (res && this.isFistLoading) {
+    if (res) {
       setTimeout(() => {
         this.mescroll && this.mescroll.scrollTo(0)
         this.mescroll && this.mescroll.triggerDownScroll()
-        this.isFistLoading = false
       }, 200)
     }
   },
@@ -125,23 +140,61 @@ export default {
     onMore(item) {
       this.$set(item, 'showMore', true)
     },
-    onDelete(item) {
-      console.log(item)
+    async onDelete(item) {
+      const that = this
       this.$set(item, 'showMore', false)
+      uni.showModal({
+        title: '',
+        content: '确定要删除该模版吗？',
+        cancelText: '取消',
+        confirmText: '确定',
+        cancelColor: '#333333',
+        confirmColor: '#0659EE',
+        success(res) {
+          if (res.confirm) {
+            that.deleteModel(item)
+          } else if (res.cancel) {
+          }
+        }
+      })
+    },
+    async deleteModel(item) {
+      try {
+        const { status, message } = await updateSendingCodeApi({
+          deleteStatus: 1,
+          templateName: item.templateName,
+          encryptId: item.encryptId
+        })
+        if (status) {
+          uni.showToast({
+            title: '删除成功',
+            icon: 'none'
+          })
+          this.initData()
+        } else {
+          uni.showToast({
+            title: message,
+            icon: 'none'
+          })
+        }
+      } catch (error) {}
     },
     onEdit(item) {
-      console.log(item)
       this.$set(item, 'showMore', false)
-    },
-    lookDetail(item) {
-      console.log('item====', item)
       uni.navigateTo({
-        url: `/my/bigCustomerSubsidyDetail/bigCustomerSubsidyDetail?payOrderNo=${item.orderId}`
+        url: `/pagesActivity/modifySendCodeModel/modifySendCodeModel?mode=edit&encryptId=${item.encryptId}`
       })
     },
     // 初始方法
     initData(mescroll) {
       this.mescroll = mescroll
+    },
+    printClose() {
+      this.printPopVisible = false
+    },
+    showPrint(item) {
+      this.printInfo = item.templateInfo
+      this.printPopVisible = true
     },
     // 上拉加载回调
     upCallback(page) {
@@ -164,7 +217,7 @@ export default {
         pageNum: this.pageNum,
         pageSize: this.pageSize
       }
-      walletDetailQueryApi(params)
+      querySendCodeListApi(params)
         .then(res => {
           if (!res.status) {
             showTip(res.message || '网络错误，请刷新重试', '', 2000)
@@ -175,18 +228,15 @@ export default {
             content = []
           }
 
-          let list = res.list && Array.isArray(res.list) ? res.list : []
+          let list = res.result && Array.isArray(res.result) ? res.result : []
           list = list.map(item => {
             item.isOpen = false
-            if (item.latestRefundTime) {
-              item.latestRefundTime = dayjs(item.latestRefundTime).format('YYYY-MM-DD HH:mm:ss')
-            }
             return { ...item }
           })
 
           setTimeout(() => {
             this.listData = content.concat(list)
-            this.mescroll.endByPage(res && res.list && Array.isArray(res.list) ? res.list.length : 0, res.total)
+            this.mescroll.endByPage(res && res.result && Array.isArray(res.result) ? res.result.length : 0, res.total)
           }, 500)
         })
         .catch(err => {
@@ -199,6 +249,34 @@ export default {
       uni.navigateBack({
         delta: 1
       })
+    },
+    getShareUserInfo() {
+      uni.getUserProfile({
+        desc: '获取用户昵称和头像', // 声明获取用户个人信息后的用途，后续会展示在弹窗中，请谨慎填写
+        success: res => {
+          console.log(res)
+          this.wxUer = res.userInfo
+          uni.setStorageSync('shareUserInfo', res.userInfo)
+        },
+        fail: res => {
+          console.log(res)
+        }
+      })
+    },
+    onShare(item) {
+      this.templateInfo = item.templateInfo
+    }
+  },
+  /**
+   * 分享寄件码 - 链接
+   * @returns {{path: string, imageUrl: string, title: string}}
+   */
+  onShareAppMessage() {
+    console.log('this.templateInfo', this.templateInfo)
+    return {
+      title: `${this.wxUer.nickName} 邀请您下单`,
+      imageUrl: 'https://fscdn.zto.com/fs8/M00/E9/0D/CgRfYWOYEpCAc-fUAAU0wXdjtMU108.png',
+      path: `/pages/index/index?scene=id:${this.templateInfo}`
     }
   }
 }

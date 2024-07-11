@@ -6,20 +6,19 @@
           <view class="itemWrap">
             <view class="itemTitle">模版名称<text class="requred">*</text></view>
             <zto-name-input
-              ref="ztoNameInput"
-              v-model="modifyForm.modelName"
-              class="modelName"
-              :isFocusName="fouceObj.modelName"
+              ref="ztoNameInputrt"
+              v-model="modifyForm.templateName"
+              class="templateName"
+              :isFocusName="fouceObj.templateName"
               :title="null"
               :lableWidth="0"
               :maxlength="10"
-              :inputType="'text'"
               :placeholdStr="'请输模版名称，最多10个字符'"
-              :errName="errMsgObj.modelName"
-              @tapInputName="tapmodelName('modelName')"
-              @clearName="clearModelName('modelName')"
-              @input="inputModelName"
+              :errName="errMsgObj.templateName"
+              @tapInputName="taptemplateName('templateName')"
+              @clearName="cleartemplateName('templateName')"
               @blur="blurName"
+              @input="inputtemplateName"
             ></zto-name-input>
           </view>
           <view class="itemWrap">
@@ -37,7 +36,7 @@
                           class="picker"
                           >{{ modifyForm.province ? modifyForm.province : '请选择省' }}-{{
                             modifyForm.city ? modifyForm.city : '市'
-                          }}-{{ SAddress.modifyForm ? SAddress.modifyForm : '区' }}
+                          }}-{{ modifyForm.district ? modifyForm.district : '区' }}
                         </view>
                         <view v-else name="editArea" class="picker placeholder">请选择省市区 </view>
                       </view>
@@ -57,8 +56,8 @@
                 :maxlength="50"
                 :placeholdStr="'请输入详细地址'"
                 :errName="errMsgObj.errAddress"
-                @tapInputName="tapmodelName('address')"
-                @clearName="clearModelName('address')"
+                @tapInputName="taptemplateName('address')"
+                @clearName="cleartemplateName('address')"
                 @input="inputAddress"
                 @blur="blurAddress"
               >
@@ -89,8 +88,8 @@ import { debounce, validateAddress, parseAddAddress, isHasInfo, showTip } from '
 import { batchAnalysisAddressEnhancedApi } from '@/api/address'
 import iIcon from '@/components/icon/index'
 
-import { filterSpace, filterSpaceAll, filterEmoji } from '@/utils/regExps'
-import { isAllFullS } from '@/utils/validateInfo'
+import { filterSpace, filterEmoji } from '@/utils/regExps'
+import { createSendingCodeTemplateApi, getSendingCodeInfoApi, updateSendingCodeApi } from '@/api/optimize/optimize'
 
 export default {
   name: 'AddModel',
@@ -101,7 +100,7 @@ export default {
       isFocusName: false, // 是否聚焦 模版名
       isFocusAddress: false, // 是否聚焦 地址
       modifyForm: {
-        modelName: null,
+        templateName: null,
         address: null,
         province: null,
         city: null,
@@ -109,7 +108,7 @@ export default {
       },
       goodsInfo: {},
       fouceObj: {
-        modelName: false,
+        templateName: false,
         address: false
       },
       errMsgObj: {
@@ -121,7 +120,9 @@ export default {
       mode: 'add',
       regionText: '请选择省-市-区', // 用户输入的智能填写
       isLogin: false,
-      isFirstSure: true
+      isFirstSure: true,
+      wxUser: {},
+      encryptId: null
     }
   },
   computed: {
@@ -139,7 +140,20 @@ export default {
   },
   watch: {},
   onLoad(options) {
+    if (options && options.encryptId) {
+      this.mode = options.mode
+      this.encryptId = options.encryptId
+      this.quertModelDetail()
+    }
     this.setNaviTitle()
+    if (uni.getStorageSync('shareUserInfo')) {
+      this.wxUser = uni.getStorageSync('shareUserInfo')
+    } else {
+      this.wxUser = {
+        avatarUrl: 'https://fscdn.zto.com/fs21/M02/49/68/CgRRhGOYLPOAcnGPAAAN75Th1oo411.png',
+        nickName: '微信用户'
+      }
+    }
   },
   async onShow() {
     // 查询登陆情况
@@ -147,9 +161,6 @@ export default {
     this.isLogin = !!res
 
     this.getCurrentData() // 检验
-    if (isHasInfo(this.address)) {
-      this.validateForm()
-    }
   },
   onUnload() {},
   methods: {
@@ -160,6 +171,34 @@ export default {
           JSON.stringify(this.goodsInfo)
         )}`
       })
+    },
+    // 获取详情
+    async quertModelDetail() {
+      try {
+        const { status, result } = await getSendingCodeInfoApi({ encryptId: this.encryptId })
+        if (status) {
+          console.log('result', result)
+          this.modifyForm.templateName = result?.templateName
+          this.modifyForm.province = result?.sendProv
+          this.modifyForm.city = result?.sendCity
+          this.modifyForm.district = result?.sendCountry
+          this.modifyForm.address = result?.sendAddress
+
+          this.$set(this.goodsInfo, 'weight', result.weight)
+          this.$set(this.goodsInfo, 'goodsType', result.goodsTitle)
+          this.$set(this.goodsInfo, 'packageCount', result.quantity)
+          this.$set(this.goodsInfo, 'daishouMoney', result.collectionMoney)
+          this.$set(this.goodsInfo, 'baojiaMoney', result.insureMoney)
+          this.$set(this.goodsInfo, 'daofuMoney', result.topayMoney)
+
+          if (result.creatorHeadAddress) {
+            this.wxUser = {
+              avatarUrl: result.creatorHeadAddress,
+              nickName: result.creatorNickName
+            }
+          }
+        }
+      } catch (error) {}
     },
     /**
      * 选择物品信息
@@ -188,38 +227,6 @@ export default {
         console.log(currPage.data)
       }
     },
-    // 打开地图选择位置x
-    locationAddress() {
-      uni.chooseLocation({
-        success: res => {
-          batchAnalysisAddressEnhancedApi({
-            text: res.address
-          })
-            .then(res => {
-              if (res.status && res.result && Array.isArray(res.result) && res.result.length > 0) {
-                const temp = res.result[0]
-                parseAddAddress(temp)
-                this.$refs.regionRef.updateRegion()
-                this.address = {
-                  ...this.address,
-                  province: temp.province,
-                  city: temp.city,
-                  district: temp.district,
-                  address: temp.address
-                }
-                this.regionText =
-                  temp.province && temp.city && temp.district
-                    ? `${temp.province}-${temp.city}-${temp.district}`
-                    : '请选择省-市-区'
-                this.validateForm()
-              }
-            })
-            .catch(err => {
-              showTip('定位失败，请重试', '', 2000)
-            })
-        }
-      })
-    },
     confirmRegion() {
       const region = this.$refs.regionRef.$data
       const province = region.provinceList[region.regionIndex[0]].text
@@ -239,32 +246,38 @@ export default {
       }, 100)
     },
     // 切换模版名字
-    tapmodelName(key) {
+    taptemplateName(key) {
       this.$set(this.fouceObj, key, true)
     },
     blurName() {
-      this.$set(this.fouceObj, 'modelName', false)
+      console.log('this.modifyForm', this.modifyForm)
       this.validateName()
+      setTimeout(() => {
+        this.$set(this.fouceObj, 'templateName', false)
+      }, 300)
     },
     // 清空模版名
-    clearModelName(key) {
+    cleartemplateName(key) {
       this.$set(this.modifyForm, key, null)
     },
-    inputModelName(e) {
-      let val = filterEmoji(e.trim())
-      if (val && val.length > 10) {
+    inputtemplateName(e) {
+      console.log('val==>', e)
+      let val = e
+      if (val && val.length >= 10) {
         val = val.slice(0, 10)
       }
-      this.$set(this.modifyForm, 'modelName', val)
+      val = filterSpace(filterEmoji(val))
+      this.$set(this.modifyForm, 'templateName', val)
       this.validateName()
     },
     validateName() {
-      const { modelName } = this.modifyForm
-      if (!modelName) {
-        this.$set(this.errMsgObj, 'modelName', '请填写模版名称')
+      const { templateName } = this.modifyForm
+      console.log('templateName', templateName)
+      if (!templateName) {
+        this.$set(this.errMsgObj, 'templateName', '请填写模版名称')
         return false
       }
-      this.$set(this.errMsgObj, 'modelName', null)
+      this.$set(this.errMsgObj, 'templateName', null)
       return true
     },
     // 校验表单-省市区
@@ -288,7 +301,6 @@ export default {
     },
     // 切换 地址 view / input
     tapInputAddress() {
-      this.validateName()
       this.validateRegion()
     },
     inputAddress(e) {
@@ -327,20 +339,56 @@ export default {
     },
     // 校验表单
     async validateForm() {
-      const modelName = await this.validateName()
+      const templateName = await this.validateName()
       const address = await this.validateDetailAddress()
-      const proviceCity = await thisd.validateRegion()
-      if (modelName && address && proviceCity) {
+      const proviceCity = await this.validateRegion()
+      if (templateName && address && proviceCity) {
         return true
       }
       return false
     },
-    submitBtn() {
+    async submitBtn() {
       if (this.validateForm()) {
-        this.submitInfo()
+        const { templateName, address, province, city, district } = this.modifyForm
+        const { weight, goodsType, packageCount, daishouMoney, baojiaMoney, daofuMoney } = this.goodsInfo
+        const params = {
+          templateName,
+          sendProv: province,
+          sendCity: city,
+          sendCountry: district,
+          sendAddress: address,
+          topayMoney: daofuMoney || null,
+          insureMoney: baojiaMoney || null,
+          collectionMoney: daishouMoney || null,
+          weight,
+          quantity: packageCount,
+          goodsTitle: goodsType,
+          creatorHeadAddress: this.wxUser.avatarUrl,
+          creatorNickName: this.wxUser.nickName
+        }
+        let api = createSendingCodeTemplateApi
+        if (this.mode === 'edit') {
+          ;(api = updateSendingCodeApi), (params.encryptId = this.encryptId)
+        }
+        console.log('params', params)
+
+        try {
+          const { status, message } = await api(params)
+          if (status) {
+            uni.showToast({
+              title: '操作成功',
+              icon: 'none'
+            })
+            uni.navigateBack()
+          } else {
+            uni.showToast({
+              title: message,
+              icon: 'none'
+            })
+          }
+        } catch (error) {}
       }
-    },
-    submitInfo() {}
+    }
   }
 }
 </script>
@@ -373,7 +421,7 @@ export default {
 }
 </style>
 <style lang="scss">
-.modelName {
+.templateName {
   width: 100%;
   .item-wrap {
     width: 100%;

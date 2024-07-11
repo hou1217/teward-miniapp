@@ -28,11 +28,11 @@
               <view class="sendtext">寄</view>
               <view v-if="detailAddress">
                 <view class="setPersionMes" @tap="setSendPersonMes">
-                  <text>{{ sendAddressMes.name }}</text>
+                  <text class="sendname">{{ sendAddressMes.name }}</text>
                   <text class="editicon"></text>
                 </view>
                 <view class="setPersionMes" @tap="setSendPersonMes">
-                  <text>{{
+                  <text class="sendadress">{{
                     sendAddressMes.province + sendAddressMes.city + sendAddressMes.district + sendAddressMes.address
                   }}</text>
                 </view>
@@ -93,6 +93,8 @@ import {
 } from '../../utils/service'
 import PrivacyPop from '@/components/privacyPop/privacyPopup.vue'
 import PrintCode from './page/printSendCode/printSendCode.vue'
+import { querySendCodeListApi } from '@/api/optimize/optimize'
+import chargeItem from '../../../dist/dev/mp-weixin/my/goShopSendList/components/chargeItem/chargeItem'
 
 const app = getApp()
 const helpUrl =
@@ -130,12 +132,8 @@ export default {
       isNeedCheckAdress: true,
       isBackCheck: false,
       info: '',
-      modelList: [
-        { name: '模版一', value: 'mode1' },
-        { name: '模版2', value: 'mode2' },
-        { name: '模版3', value: 'mode3' },
-        { name: '模版3', value: 'mode4' }
-      ]
+      modelList: [],
+      currentModel: {}
     }
   },
   /**
@@ -143,11 +141,7 @@ export default {
    */
   onLoad(options) {
     this.wxUer = uni.getStorageSync('shareUserInfo')
-    if (options.wechatCode && options.info) {
-      this.dealwithCodeImg(options)
-    } else {
-      this.getSendingCodeByUser()
-    }
+    // this.getSendingCodeByUser()
     uni.getSystemInfo({
       success: res => {
         if (res.windowHeight > 650) {
@@ -156,6 +150,7 @@ export default {
       }
     })
     this.isBackCheck = false
+    this.queryModelList()
   },
   /**
    * 生命周期函数--监听页面显示
@@ -216,6 +211,28 @@ export default {
     },
     modelChange(item) {
       console.log('item', item)
+      this.quertModelDetail(item.encryptId)
+    },
+    // 获取详情
+    async quertModelDetail(encryptId) {
+      try {
+        const { status, result } = await getSendingCodeInfoApi({ encryptId })
+        if (status) {
+          console.log('result', result)
+          this.currentInfo = result
+          const params = {
+            info: result.templateInfo,
+            wechatCode: result.wechatCode
+          }
+          this.dealwithCodeImg(params)
+          if (result.creatorHeadAddress) {
+            this.wxUser = {
+              avatarUrl: result.creatorHeadAddress,
+              nickName: result.creatorNickName
+            }
+          }
+        }
+      } catch (error) {}
     },
     printClose() {
       this.printPopVisible = false
@@ -596,6 +613,26 @@ export default {
         })
         uni.hideLoading()
       }
+    },
+    // 获取模版列表
+    queryModelList() {
+      querySendCodeListApi({})
+        .then(res => {
+          if (res.status && res.result) {
+            this.modelList = res.result.map(item => {
+              return {
+                name: item.templateName,
+                value: item.encryptId,
+                ...item
+              }
+            })
+            if (res.result.length > 0) {
+              this.currentModel = res.result[0]
+              this.modelChange(res.result[0])
+            }
+          }
+        })
+        .catch(err => {})
     }
   }
 }
@@ -616,7 +653,7 @@ page {
 .headertopwrap {
   width: 100%;
   background: #ffffff;
-  padding: 60rpx 0 16rpx;
+  padding: 60rpx 0 32rpx;
 }
 .imgBox {
   position: relative;
@@ -702,15 +739,15 @@ page {
   width: 40rpx;
   height: 40rpx;
   line-height: 40rpx;
-  font-size: 24rpx;
+  font-size: 20rpx;
   background: #0659ee;
   text-align: center;
   color: #ffffff;
   border-radius: 8rpx;
-  margin-right: 5rpx;
+  margin-right: 20rpx;
 }
 .setPersionMes {
-  width: 580rpx;
+  width: 566rpx;
   line-height: 40rpx;
   font-size: 28rpx;
   color: #333333;
@@ -720,6 +757,18 @@ page {
   justify-content: flex-start;
   align-items: center;
   box-sizing: border-box;
+  .sendname {
+    font-size: 28rpx;
+    font-weight: bold;
+    line-height: 36rpx;
+    color: #1f2835;
+  }
+  .sendadress {
+    font-size: 28rpx;
+    line-height: 36rpx;
+    color: #999da3;
+    margin-top: 12rpx;
+  }
 }
 .editicon {
   display: inline-block;
@@ -745,7 +794,7 @@ page {
   width: 100%;
   background-color: #ffffff;
   border-radius: 0 0 20rpx 20rpx;
-  padding-top: 16rpx;
+  padding-top: 32rpx;
   border-top: 1rpx solid #ebeced;
 }
 .codeSendState {

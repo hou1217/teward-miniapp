@@ -4,9 +4,9 @@
       <view class="title">
         <view class="text">{{ title }}</view>
       </view>
-      <view v-if="btnList && btnList.length > 0" class="footer">
+      <view v-if="calBtnList && calBtnList.length > 0" class="footer">
         <view class="one-btn-line">
-          <view v-for="(item, i) in btnList" :key="i" class="btnwrap" @tap="triggerEvent(item)">
+          <view v-for="(item, i) in calBtnList" :key="i" class="btnwrap" @tap="triggerEvent(item)">
             <view class="btnname" :class="{ active: item.active }">{{ item.name }}</view>
             <view v-if="item.desc" class="btndesc">{{ item.desc }}</view>
           </view>
@@ -18,6 +18,11 @@
 
 <script>
 import uniPopup from '@/components/uni-popup/uni-popup'
+import { getQueryVariable } from '@/utils/util.js'
+import { queryProtocolInfo, getStaffInfoByCode } from '@/utils/service.js'
+import { getCustomerUserInfo } from '@/api/userInfo'
+
+const app = getApp()
 
 export default {
   components: {
@@ -28,13 +33,45 @@ export default {
       type: String,
       default: ''
     },
-    btnList: {
-      type: Array,
-      default: () => []
+    btnInfo: {
+      type: Object,
+      default: () => {}
     },
     maskClick: {
       type: Boolean,
       default: true
+    }
+  },
+  data() {
+    return {
+      btnList: [
+        { name: '有电子面单，去绑定', desc: null, event: 'goBindSheet', active: true },
+        { name: '没有电子面单，去申请', desc: null, event: 'goApplySheet' },
+        {
+          name: '绑定协议快递员面单',
+          desc: '请扫描中通快递员的专属二维码，提交合作申请',
+          event: 'scanCode'
+        }
+      ]
+    }
+  },
+  computed: {
+    calBtnList() {
+      const { hasExclusiveStaffFlag } = this.btnInfo
+      if (hasExclusiveStaffFlag) {
+        const btnList = [
+          {
+            name: '绑定协议快递员面单',
+            desc: '检测到您有合作的快递员，可升级为协议快递员，使用该业务员面单进行打单',
+            event: 'goBindSheetOfCombine',
+            active: true
+          },
+          { name: '没有电子面单，去申请', desc: null, event: 'goApplySheet' },
+          { name: '有电子面单，去绑定', desc: null, event: 'goBindSheet' }
+        ]
+        return btnList
+      }
+      return this.btnList
     }
   },
   methods: {
@@ -51,9 +88,98 @@ export default {
     },
     triggerEvent(item) {
       this.close()
-      if (item && item.event) {
-        this.$emit(item.event)
+      if (item.event === 'goBindSheet') {
+        uni.navigateTo({
+          url: '/pagesPackage/center/page/eFace/eFace'
+        })
+      } else if (item.event === 'goApplySheet') {
+        uni.navigateTo({
+          url: '/pagesPackage/applyFaceSheet/applyFaceSheet'
+        })
+      } else if (item.event === 'scanCode') {
+        this.bindingAgreementCourier()
+      } else if (item.event === 'goBindSheetOfCombine') {
+        uni.navigateTo({
+          url: '/pagesPackage/applyAgreement/applyAgreement'
+        })
       }
+    },
+    // 绑定协议快递员
+    async bindingAgreementCourier() {
+      uni.showModal({
+        title: '温馨提示',
+        content: '请扫描中通快递员的专属二维码，提交合作申请',
+        confirmText: '去扫描',
+        cancelColor: '#333333',
+        confirmColor: '#0659EE',
+        success: res => {
+          if (res.confirm) {
+            uni.scanCode({
+              success: res => {
+                if (res.errMsg == 'scanCode:ok') {
+                  if (res.result.indexOf('staffCode') != -1) {
+                    getApp().globalData.isScan = true
+                    this.jumpByStaffCode(getQueryVariable(res.result, 'staffCode'))
+                  } else if (res.result.indexOf('expressmanCode') != -1) {
+                    getApp().globalData.isScan = true
+                    this.jumpByStaffCode(getQueryVariable(res.result, 'expressmanCode'))
+                  } else {
+                    uni.showToast({
+                      title: '目前仅支持扫描中通快递员的专属二维码！',
+                      icon: 'none'
+                    })
+                  }
+                }
+              }
+            })
+          } else if (res.cancel) {
+            // console.log('用户点击取消');
+          }
+        }
+      })
+    },
+    jumpByStaffCode(staffCode) {
+      queryProtocolInfo({
+        staffCode
+      }).then(res => {
+        if (!res.status) {
+          uni.showToast({
+            title: res.message,
+            icon: 'none',
+            mask: true
+          })
+        } else if (res.result) {
+          // 协议已存在，判断协议的状态，然后跳转页面
+          // 0-等待通过（申请中），1-申请成功（已合作），2-终止合作，3-申请失败
+          if (res.result.status == 1) {
+            app.globalData.query = {}
+            uni.navigateTo({
+              url: '/pagesPackage/newOrder/newOrder'
+            })
+          } else {
+            app.globalData.query = {}
+            uni.navigateTo({
+              url: '/pagesPackage/staffList/staffList'
+            })
+          }
+        } else {
+          app.globalData.putPreloadData(
+            'apply',
+            Promise.all([
+              getStaffInfoByCode({
+                request: JSON.stringify({
+                  staffCode
+                })
+              }),
+              getCustomerUserInfo()
+            ])
+          )
+          app.globalData.query = {}
+          uni.navigateTo({
+            url: `/pagesPackage/applyAgreement/applyAgreement?staffCode=${staffCode}&source=${this.source}`
+          })
+        }
+      })
     }
   }
 }
