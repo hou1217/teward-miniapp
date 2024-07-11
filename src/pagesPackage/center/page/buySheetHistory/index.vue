@@ -152,10 +152,7 @@ import dayjs from 'dayjs'
 import { mapMutations } from 'vuex'
 import { getPlatform } from '@/utils/compatible'
 import { PAY_TYPE } from '@/constants/constants'
-import {
-  wxLogin,
-  alipayLogin
-} from '@/utils/service'
+import { wxLogin, alipayLogin } from '@/utils/service'
 import {
   cancelTradeOrderApi,
   electronicRechargeOrderDetailApi,
@@ -318,7 +315,6 @@ export default {
     if (this.orderNo) {
       this.queryDetail()
     }
-    
   },
   onUnload() {
     this.orderNo = undefined
@@ -479,14 +475,28 @@ export default {
             // 店铺名称-平台-电子面单账号
             const nameShow = `${[item.shopName, platformName, item.electronicAccount].filter(i => !!i).join('-')}`
             // 是否展示立即支付 payType 13 月结 展示标示
-            let platform = ''
+            const platform = ''
             let showPay = false
-            if (item.payType === 7 || item.payType === 8 || item.payType === 9) {
-              platform = 'alipay'
-            } else if (item.payType === 2 || item.payType === 10 || item.payType === 11 || item.payType === 12) {
-              platform = 'weixin'
+            if (
+              this.platform === 'alipay' &&
+              (item.payType === 7 ||
+                item.payType === 8 ||
+                item.payType === 9 ||
+                item.payType === 10 ||
+                item.payType === 11 ||
+                item.payType === 12 ||
+                item.payType === 14)
+            ) {
+              showPay = true
             }
-            if (this.platform === platform) {
+            if (
+              this.platform === 'weixin' &&
+              (item.payType === 2 ||
+                item.payType === 10 ||
+                item.payType === 11 ||
+                item.payType === 12 ||
+                item.payType === 14)
+            ) {
               showPay = true
             }
 
@@ -739,17 +749,19 @@ export default {
       this.isPaying = true
       // 钱包支付
       if (this.platform === 'weixin') {
-        // 10-pc钱包,11-小程序钱包,12-app钱包
-        if ([10, 11, 12].includes(e.payType)) {
+        // 10-pc钱包,11-小程序钱包,12-app钱包 14 预付款钱包
+        if ([10, 11, 12, 14].includes(e.payType)) {
           this.orderNo = e.orderNo
           uni.navigateTo({
-            url: `/pagesActivity/openCasher/openCasher?tradeNo=${e.orderNo}`
+            url: `/pagesActivity/openCasher/openCasher?tradeNo=${e.orderNo}&payType=${
+              e.payType === 10 || e.payType === 12 ? 11 : e.payType
+            }`
           })
           this.isPaying = false
           return
         }
-        // 微信端
-        const result = await this.onCharge(e.orderNo)
+        // 微信端微信支付
+        const result = await this.onCharge(e.orderNo, 2)
         if (result.flag) {
           this.handleSearch()
         } else if (result.statusCode && result.statusCode === 118) {
@@ -781,6 +793,17 @@ export default {
             showTip(error.message || '网络异常，请稍后重试', '', 2000)
           }
         } else {
+          // 10-pc钱包,11-小程序钱包,12-app钱包 14 预付款钱包
+          if ([10, 11, 12, 14].includes(e.payType)) {
+            this.orderNo = e.orderNo
+            uni.navigateTo({
+              url: `/pagesActivity/openCasher/openCasher?tradeNo=${e.orderNo}&payType=${
+                e.payType === 10 || e.payType === 12 ? 11 : e.payType
+              }`
+            })
+            this.isPaying = false
+            return
+          }
           this.alipayToPay(e)
         }
       }
@@ -801,10 +824,10 @@ export default {
       })
     },
     async alipayToPay(e) {
-      // 支付宝
+      // 支付宝 小程序支付
       try {
         await this.onPayAlipay()
-        const result = await this.onCharge(e.orderNo)
+        const result = await this.onCharge(e.orderNo, 7)
         if (result.flag) {
           this.handleSearch()
         } else if (result.statusCode && result.statusCode === 118) {

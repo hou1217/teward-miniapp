@@ -1,17 +1,15 @@
 <!--
  * @Descripttion: 
  * @Author: huahongbo
- * @Date: 2024-06-04 09:56:52
+ * @Date: 2024-06-07 22:04:20
 -->
 <template>
   <view v-if="loadUrl">
-    <web-view :src="loadUrl"></web-view>
+    <web-view :src="loadUrl" @bindmessage="postMessage"></web-view>
   </view>
 </template>
 <script>
-import {
-  toAppPay
-} from '@/api/buySheet/buySheet'
+import { toAppPay } from '@/api/buySheet/buySheet'
 
 export default {
   name: 'casher',
@@ -19,18 +17,22 @@ export default {
   data() {
     return {
       loadUrl: '',
-      tradeNo: ''
+      tradeNo: '',
+      payType: 11
     }
   },
   onLoad(options) {
     this.tradeNo = options.tradeNo
+    this.payType = options.payType || 11
     this.getLoadUrl()
   },
   methods: {
+    postMessage(e) {
+      console.log('postMessage========', e)
+    },
     async getLoadUrl() {
       const tradeNo = this.tradeNo
-      const payType = 11
-      const { status, result, message } = await toAppPay({ orderNo: tradeNo, payType })
+      const { status, result, message } = await toAppPay({ orderNo: tradeNo, payType: this.payType })
       if (status) {
         this.loadUrl = result.nonceStr
       } else {
