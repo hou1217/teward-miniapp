@@ -475,7 +475,7 @@ export default {
             // 店铺名称-平台-电子面单账号
             const nameShow = `${[item.shopName, platformName, item.electronicAccount].filter(i => !!i).join('-')}`
             // 是否展示立即支付 payType 13 月结 展示标示
-            let platform = ''
+            const platform = ''
             let showPay = false
             if (
               this.platform === 'alipay' &&
@@ -754,7 +754,7 @@ export default {
           this.orderNo = e.orderNo
           uni.navigateTo({
             url: `/pagesActivity/openCasher/openCasher?tradeNo=${e.orderNo}&payType=${
-              e.payType === 10 ? 11 : e.payType
+              e.payType === 10 || e.payType === 12 ? 11 : e.payType
             }`
           })
           this.isPaying = false
@@ -798,7 +798,7 @@ export default {
             this.orderNo = e.orderNo
             uni.navigateTo({
               url: `/pagesActivity/openCasher/openCasher?tradeNo=${e.orderNo}&payType=${
-                e.payType === 10 ? 11 : e.payType
+                e.payType === 10 || e.payType === 12 ? 11 : e.payType
               }`
             })
             this.isPaying = false
