@@ -22,9 +22,14 @@ export default {
     }
   },
   onLoad(options) {
-    this.tradeNo = options.tradeNo
-    this.payType = options.payType || 11
-    this.getLoadUrl()
+    console.log('options========', options)
+    if (options.url) {
+      this.loadUrl = decodeURIComponent(options.url)
+    } else if (options.tradeNo) {
+      this.tradeNo = options.tradeNo
+      this.payType = options.payType || 11
+      this.getLoadUrl()
+    }
   },
   methods: {
     postMessage(e) {

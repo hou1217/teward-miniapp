@@ -157,7 +157,8 @@ import {
   cancelTradeOrderApi,
   electronicRechargeOrderDetailApi,
   pageRechargeRecordApi,
-  getPayPrice
+  getPayPrice,
+  toAppPay
 } from '@/api/buySheet/buySheet'
 
 import { listOrderDetailApi } from '@/api/sheetRecharge/index'
@@ -752,11 +753,27 @@ export default {
         // 10-pc钱包,11-小程序钱包,12-app钱包 14 预付款钱包
         if ([10, 11, 12, 14].includes(e.payType)) {
           this.orderNo = e.orderNo
-          uni.navigateTo({
-            url: `/pagesActivity/openCasher/openCasher?tradeNo=${e.orderNo}&payType=${
-              e.payType === 10 || e.payType === 12 ? 11 : e.payType
-            }`
+          const payRes = await toAppPay({
+            orderNo: e.orderNo,
+            payType: e.payType === 10 || e.payType === 12 ? 11 : e.payType
           })
+          if (payRes.status) {
+            this.loadUrl = payRes.result.nonceStr
+            uni.navigateTo({
+              url: `/pagesActivity/openCasher/openCasher?url=${encodeURIComponent(payRes.result.nonceStr)}`
+            })
+          } else {
+            uni.showToast({
+              title: message,
+              icon: 'none',
+              mask: true
+            })
+          }
+          // uni.navigateTo({
+          //   url: `/pagesActivity/openCasher/openCasher?tradeNo=${e.orderNo}&payType=${
+          //     e.payType === 10 || e.payType === 12 ? 11 : e.payType
+          //   }`
+          // })
           this.isPaying = false
           return
         }
@@ -796,11 +813,27 @@ export default {
           // 10-pc钱包,11-小程序钱包,12-app钱包 14 预付款钱包
           if ([10, 11, 12, 14].includes(e.payType)) {
             this.orderNo = e.orderNo
-            uni.navigateTo({
-              url: `/pagesActivity/openCasher/openCasher?tradeNo=${e.orderNo}&payType=${
-                e.payType === 10 || e.payType === 12 ? 11 : e.payType
-              }`
+            const payRes = await toAppPay({
+              orderNo: e.orderNo,
+              payType: e.payType === 10 || e.payType === 12 ? 11 : e.payType
             })
+            if (payRes.status) {
+              this.loadUrl = payRes.result.nonceStr
+              uni.navigateTo({
+                url: `/pagesActivity/openCasher/openCasher?url=${encodeURIComponent(payRes.result.nonceStr)}`
+              })
+            } else {
+              uni.showToast({
+                title: message,
+                icon: 'none',
+                mask: true
+              })
+            }
+            // uni.navigateTo({
+            //   url: `/pagesActivity/openCasher/openCasher?tradeNo=${e.orderNo}&payType=${
+            //     e.payType === 10 || e.payType === 12 ? 11 : e.payType
+            //   }`
+            // })
             this.isPaying = false
             return
           }
