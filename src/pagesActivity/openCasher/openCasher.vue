@@ -5,7 +5,7 @@
 -->
 <template>
   <view v-if="loadUrl">
-    <web-view :src="loadUrl"></web-view>
+    <web-view :src="loadUrl" @bindmessage="postMessage"></web-view>
   </view>
 </template>
 <script>
@@ -27,6 +27,9 @@ export default {
     this.getLoadUrl()
   },
   methods: {
+    postMessage(e) {
+      console.log('postMessage========', e)
+    },
     async getLoadUrl() {
       const tradeNo = this.tradeNo
       const { status, result, message } = await toAppPay({ orderNo: tradeNo, payType: this.payType })

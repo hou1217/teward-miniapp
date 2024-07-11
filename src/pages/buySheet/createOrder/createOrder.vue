@@ -138,7 +138,12 @@
             <span class="pay-name-left">{{ item.payTypeName }}&nbsp;{{ '' }}</span>
             <span
               class="name-yu-e"
-              v-if="item.payType !== PAY_TYPE_CHANNEL.WEIXIN && item.payType !== PAY_TYPE_CHANNEL.ALIPAY"
+              v-if="
+                item.payType !== PAY_TYPE_CHANNEL.WEIXIN &&
+                  item.payType !== PAY_TYPE_CHANNEL.ALIPAY &&
+                  item.payType !== PAY_TYPE_CHANNEL.SETTLEMENTMODE &&
+                  item.status !== 'customerNotBind'
+              "
             >
               (余额：{{ item.balance || item.balance === 0 ? item.balance : '-' }})</span
             >
