@@ -5,7 +5,7 @@
         <view class="imgBox">
           <view class="sendcodemanage">
             <view class="selctMode" @click="onSelectMode">
-              <text>鲜花市场</text>
+              <text>{{ currentModel.templateName }}</text>
               <image src="https://fscdn.zto.com/fs41/M06/6E/6D/CgRReWaLebmACltHAAACwy-YQes922.png"></image>
             </view>
             <view class="btnwrap">
@@ -84,17 +84,10 @@
 
 <script>
 import canvasdrawer from '../components/canvasdrawer/canvasdrawer'
-import {
-  getSendingCodeByUser,
-  generateSendingCode,
-  base64src,
-  getSendingCodeForSet,
-  sendCodeStatus
-} from '../../utils/service'
+import { base64src } from '../../utils/service'
 import PrivacyPop from '@/components/privacyPop/privacyPopup.vue'
 import PrintCode from './page/printSendCode/printSendCode.vue'
-import { querySendCodeListApi } from '@/api/optimize/optimize'
-import chargeItem from '../../../dist/dev/mp-weixin/my/goShopSendList/components/chargeItem/chargeItem'
+import { querySendCodeListApi, getSendingCodeInfoApi, updateSendingCodeApi } from '@/api/optimize/optimize'
 
 const app = getApp()
 const helpUrl =
@@ -141,7 +134,6 @@ export default {
    */
   onLoad(options) {
     this.wxUer = uni.getStorageSync('shareUserInfo')
-    // this.getSendingCodeByUser()
     uni.getSystemInfo({
       success: res => {
         if (res.windowHeight > 650) {
@@ -159,21 +151,14 @@ export default {
     this.wxUer = uni.getStorageSync('shareUserInfo')
     const pages = getCurrentPages()
     const currPage = pages[pages.length - 1]
-    // if (currPage.data.sendAddressMes === undefined || currPage.data.sendAddressMes === '') {
-    // } else {
-    //   this.sendAddressMes = currPage.data.sendAddressMes
-    //   this.setStatus = currPage.data.setStatus
-    // }
     const { sendAddressMes, setStatus } = currPage.data
+
     if (sendAddressMes?.province) {
       this.sendAddressMes = sendAddressMes
       this.setStatus = setStatus
       this.isNeedCheckAdress = false
       this.firstCreateSendCode()
     }
-
-    // 去了地址本页面后没有选择地址，回来后需要再次校验
-    // if (this.isBackCheck) this.checkHadAdress()
     this.isBackCheck = true
   },
   onUnload() {
@@ -219,12 +204,27 @@ export default {
         const { status, result } = await getSendingCodeInfoApi({ encryptId })
         if (status) {
           console.log('result', result)
-          this.currentInfo = result
+          this.currentModel = result
           const params = {
             info: result.templateInfo,
             wechatCode: result.wechatCode
           }
           this.dealwithCodeImg(params)
+          this.codeSendState = result.status === 1
+
+          if (result.sendAddress) {
+            const sendAddressMes = {
+              province: result.sendProv,
+              city: result.sendCity,
+              district: result.sendCountry,
+              address: result.sendAddress,
+              name: result.sendName,
+              phone: result.sendMobile
+            }
+            this.sendAddressMes = sendAddressMes
+            this.detailAddress = `${result.sendProv}${result.sendCity}${result.sendCountry}${result.sendAddress}`
+          }
+
           if (result.creatorHeadAddress) {
             this.wxUser = {
               avatarUrl: result.creatorHeadAddress,
@@ -261,12 +261,6 @@ export default {
               const { avatarUrl, nickName } = self.wxUer
               uni.showLoading()
               self.isNeedCheckAdress = false
-              self.generateSendingCode({
-                request: JSON.stringify({
-                  creatorHeadAddress: avatarUrl,
-                  creatorNickName: nickName
-                })
-              })
             }
 
             if (res.confirm) {
@@ -295,9 +289,10 @@ export default {
     // 修改寄件码的状态
     async updateCodeStatus() {
       const that = this
-      const state = this.codeSendState ? '0' : '1'
+      const state = this.codeSendState ? 0 : 1
       const encryptId = this.sendCodeId
-      const { status } = await sendCodeStatus({ status: state, encryptId })
+      const templateName = this.currentModel.templateName
+      const { status } = await updateSendingCodeApi({ status: state, encryptId, templateName })
       if (status) {
         this.codeSendState = !this.codeSendState
         uni.showToast({
@@ -321,29 +316,48 @@ export default {
       })
     },
     /**
-     * 进入页面 获取 寄件码
+     * 选完寄件人地址并保存模板
      */
     firstCreateSendCode() {
       if (this.setStatus) {
         uni.showLoading()
         const { province, city, district, address, name, phone } = { ...this.sendAddressMes }
         const { avatarUrl, nickName } = { ...this.wxUer }
-        const params = {
-          creatorNickName: nickName,
-          creatorHeadAddress: avatarUrl,
-          sendProv: province,
-          sendCity: city,
-          sendCountry: district,
-          sendAddress: address,
-          sendName: name,
-          sendMobile: phone
+        this.detailAddress = `${province}${city}${district}${address}`
+        this.updateCodeStatus({ province, city, district, address, name, phone })
+      }
+    },
+    // 修改寄件码的地址
+    async updateCodeStatus(params) {
+      const encryptId = this.sendCodeId
+      const templateName = this.currentModel.templateName
+      try {
+        const { status, message } = await updateSendingCodeApi({
+          encryptId,
+          templateName,
+          sendName: params.name,
+          sendMobile: params.phone,
+          sendProv: params.province,
+          sendCity: params.city,
+          sendCountry: params.sendCountry,
+          sendAddress: params.address
+        })
+        if (status) {
+          uni.showToast({
+            title: '地址保存成功',
+            icon: 'none',
+            mask: true
+          })
+        } else {
+          uni.showToast({
+            title: message,
+            icon: 'none',
+            mask: true
+          })
         }
-        this.setData({
-          detailAddress: `${province}${city}${district}${address}`
-        })
-        this.generateSendingCode({
-          request: JSON.stringify(params)
-        })
+        uni.hideLoading()
+      } catch (error) {
+        uni.hideLoading()
       }
     },
 
@@ -453,66 +467,6 @@ export default {
     },
 
     /**
-     * 获取默认二维码信息
-     */
-    getSendingCodeByUser() {
-      uni.showLoading({
-        title: '加载中',
-        mask: true
-      })
-      getSendingCodeByUser({})
-        .then(res => {
-          console.log(res)
-
-          if (res.status) {
-            if (!res.result) {
-              const { avatarUrl, nickName } = { ...this.wxUer }
-              this.generateSendingCode({
-                request: JSON.stringify({
-                  creatorHeadAddress: avatarUrl,
-                  creatorNickName: nickName
-                })
-              })
-            } else {
-              this.dealwithCodeImg(res.result)
-            }
-          } else {
-            uni.showToast({
-              title: res.message,
-              icon: 'none',
-              mask: true
-            })
-          }
-        })
-        .catch(err => {
-          console.error(err)
-        })
-    },
-
-    /**
-     * 生成寄件码信息
-     */
-    generateSendingCode(params) {
-      generateSendingCode(params)
-        .then(res => {
-          if (res.status) {
-            if (res.result) {
-              this.dealwithCodeImg(res.result)
-            }
-          } else {
-            uni.showToast({
-              title: res.message,
-              icon: 'none',
-              mask: true
-            })
-          }
-        })
-        .catch(err => {
-          console.error(err)
-        })
-    },
-
-    /**
      * 获取二维码数据后处理
      */
     dealwithCodeImg(data) {
@@ -529,54 +483,6 @@ export default {
         sendCodeId
       })
       uni.hideLoading()
-
-      if (sendCodeId && sendCodeId !== 'null' && sendCodeId !== 'undefined') {
-        this.getSendingCodeForSet(sendCodeId)
-      }
-    },
-
-    /**
-     * 获取寄件码信息
-     * @param sendCodeId
-     */
-    getSendingCodeForSet(sendCodeId) {
-      getSendingCodeForSet({
-        encryptId: `${sendCodeId}`
-      })
-        .then(res => {
-          console.log(res)
-
-          if (res.status) {
-            if (res.result) {
-              const { sendProv, sendCity, sendCountry, sendAddress, sendName, sendMobile, status } = { ...res.result }
-
-              if (sendAddress) {
-                this.setData({
-                  sendAddressMes: {
-                    province: sendProv,
-                    city: sendCity,
-                    district: sendCountry,
-                    address: sendAddress,
-                    name: sendName,
-                    phone: sendMobile
-                  },
-                  detailAddress: `${sendProv}${sendCity}${sendCountry}${sendAddress}`
-                })
-              }
-              this.codeSendState = status === 1
-              // this.checkHadAdress()
-            }
-          } else {
-            uni.showToast({
-              title: res.message,
-              icon: 'none',
-              mask: true
-            })
-          }
-        })
-        .catch(err => {
-          console.error(err)
-        })
     },
 
     /**
@@ -627,7 +533,6 @@ export default {
               }
             })
             if (res.result.length > 0) {
-              this.currentModel = res.result[0]
               this.modelChange(res.result[0])
             }
           }
