@@ -753,7 +753,9 @@ export default {
         if ([10, 11, 12, 14].includes(e.payType)) {
           this.orderNo = e.orderNo
           uni.navigateTo({
-            url: `/pagesActivity/openCasher/openCasher?tradeNo=${e.orderNo}&payType=${e.payType}`
+            url: `/pagesActivity/openCasher/openCasher?tradeNo=${e.orderNo}&payType=${
+              e.payType === 10 ? 11 : e.payType
+            }`
           })
           this.isPaying = false
           return
@@ -795,7 +797,9 @@ export default {
           if ([10, 11, 12, 14].includes(e.payType)) {
             this.orderNo = e.orderNo
             uni.navigateTo({
-              url: `/pagesActivity/openCasher/openCasher?tradeNo=${e.orderNo}&payType=${e.payType}`
+              url: `/pagesActivity/openCasher/openCasher?tradeNo=${e.orderNo}&payType=${
+                e.payType === 10 ? 11 : e.payType
+              }`
             })
             this.isPaying = false
             return
