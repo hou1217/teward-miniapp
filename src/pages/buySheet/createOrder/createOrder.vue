@@ -1102,7 +1102,7 @@ export default {
           })
         } else {
           uni.showToast({
-            title: message,
+            title: payRes.message,
             icon: 'none',
             mask: true
           })
