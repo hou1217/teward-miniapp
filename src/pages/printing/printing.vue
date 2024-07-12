@@ -403,22 +403,15 @@ export default {
         this.selectIncrement = []
       }
       this.printPopVisible = true
-      // this.$refs.printPop.open({
-      //   data: e
-      // })
-      // this.moreOperations.onGetFaceList({
-      //   print_select_eface: true,
-      //   data: e
-      // })
     },
 
     // 弹出打印机列表
     printerEvent(e) {
-      if (e.detail.devices.length > 1) {
-        this.moreOperations.onPrinter(e)
-      } else {
-        this.moreOperations.onPrinterLink(e)
-      }
+      // if (e.detail.devices.length > 1) {
+      //   this.moreOperations.onPrinter(e)
+      // } else {
+      //   this.moreOperations.onPrinterLink(e)
+      // }
     },
     // 获取新用户绑单引导
     async queryEaccountBindGuide() {

@@ -1599,13 +1599,23 @@ export default {
 
           uni.showModal({
             title: '提示',
-            content: res.result.errorList[0].message,
+            content: this.isBatchPrint
+              ? `获取面单成功${res.result && res.result.successList.length}条，失败${res.result &&
+                  res.result.errorList.length}条`
+              : res.result.errorList[0].message,
             showCancel: false
           })
+          if (this.isBatchPrint) {
+            this.close()
+            this.$emit('refresh')
+          }
         } else {
           uni.showModal({
             title: '提示',
-            content: '获取面单成功',
+            content: this.isBatchPrint
+              ? `获取面单成功${res.result && res.result.successList.length}条，失败${res.result &&
+                  res.result.errorList.length}条`
+              : '获取面单成功',
             showCancel: false
           })
           this.close()
