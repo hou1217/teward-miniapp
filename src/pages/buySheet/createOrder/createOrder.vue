@@ -137,13 +137,13 @@
           <view class="paytype-name-top">
             <span class="pay-name-left">{{ item.payTypeName }}&nbsp;{{ '' }}</span>
             <span
-              class="name-yu-e"
               v-if="
                 item.payType !== PAY_TYPE_CHANNEL.WEIXIN &&
                   item.payType !== PAY_TYPE_CHANNEL.ALIPAY &&
                   item.payType !== PAY_TYPE_CHANNEL.SETTLEMENTMODE &&
                   item.status !== 'customerNotBind'
               "
+              class="name-yu-e"
             >
               (余额：{{ item.balance || item.balance === 0 ? item.balance : '-' }})</span
             >
@@ -152,12 +152,12 @@
             <span v-for="(subitem, idex) in item.tags" :key="idex" class="tag-item">
               {{ subitem }}
             </span>
-            <span class="tag-item" v-if="getPayTypeStatus(item)">余额不足</span>
+            <span v-if="getPayTypeStatus(item)" class="tag-item">余额不足</span>
           </view>
 
           <view
-            class="paytype-bottom"
             v-if="item.payType === PAY_TYPE_CHANNEL.PRWALLET && (item.accountName || item.siteName)"
+            class="paytype-bottom"
           >
             {{ item.accountName || '' }} | {{ item.siteName || '' }}
           </view>
