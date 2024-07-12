@@ -716,6 +716,11 @@ export default {
           this.sheetAmount.price = payPrice.unitPrice || payPrice.unitPrice === 0 ? payPrice.unitPrice.toString() : null
           this.sheetAmount.qunantity = this.numChecked
           this.contractSubject = payPrice.contractSubject
+          const payTypeList = payPrice.payTypeList.filter(item => item.payType === this.payTyper)
+          console.log('payTypeList====', payTypeList)
+          if (this.getPayTypeStatus(payTypeList[0])) {
+            this.payTyper = payPrice.payTypeList[0].payType
+          }
         } else {
           uni.showToast({
             title: res.message,
@@ -1108,7 +1113,9 @@ export default {
             mask: true
           })
         }
-        uni.hideLoading()
+        uni.hideLoading({
+          noConflict: true
+        })
       } else if (!orderRes.status && orderRes.statusCode === 501) {
         that.inProgressOrder(orderRes.message)
       } else if (!orderRes.status && orderRes.statusCode === 118) {
