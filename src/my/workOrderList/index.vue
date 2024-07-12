@@ -1,0 +1,117 @@
+<template>
+  <view class="work-order-list-wrap">
+    <view class="work-order-list">
+      <view class="work-order-col">
+        <view class="work-order-col-header">
+          <view class="work-order-col-date">2024-07-12</view>
+          <view class="work-order-col-detail" @tap="goAfterSalesList('2024-07-12')">
+            <view class="work-order-col-detail-text">查看详情</view>
+            <image class="detail-icon" src="https://fscdn.zto.com/fs8/M00/3D/4D/CgRfYWOIHKGALMZzAAACeGi-dyI440.png" />
+          </view>
+        </view>
+        <view class="work-order-num">工单总数：22</view>
+        <view class="work-order-num-wrap">
+          <view class="work-order-num-wrap-col">修改收件地址：22</view>
+        </view>
+      </view>
+      <view class="work-order-col">
+        <view class="work-order-col-header">
+          <view class="work-order-col-date">2024-07-11</view>
+          <view class="work-order-col-detail" @tap="goAfterSalesList('2024-07-11')">
+            <view class="work-order-col-detail-text">查看详情</view>
+            <image class="detail-icon" src="https://fscdn.zto.com/fs8/M00/3D/4D/CgRfYWOIHKGALMZzAAACeGi-dyI440.png" />
+          </view>
+        </view>
+        <view class="work-order-num">工单总数：22</view>
+        <view class="work-order-num-wrap">
+          <view class="work-order-num-wrap-col">修改收件地址：22</view>
+        </view>
+      </view>
+    </view>
+  </view>
+</template>
+<script>
+export default {
+  components: {},
+  data() {
+    return {
+      nickName: '',
+      options: ''
+    }
+  },
+  onPullDownRefresh() {
+    console.log('onPullDownRefresh============')
+    uni.stopPullDownRefresh()
+  },
+  /**
+   * 生命周期函数--监听页面加载
+   */
+  onLoad(options) {
+    this.options = options
+    uni.setNavigationBarTitle({
+      title: options.wxRoomName
+    })
+  },
+  /**
+   * 生命周期函数--监听页面显示
+   */
+  onShow() {},
+  methods: {
+    goAfterSalesList(date) {
+      const range = [date, date]
+      uni.navigateTo({
+        url: `/my/afterSalesList/index?range=${range}`
+      })
+    }
+  }
+}
+</script>
+
+<style scoped lang="scss">
+.work-order-list-wrap {
+  width: 100%;
+  height: 100%;
+  background-color: #ffffff;
+  min-height: 100vh;
+  .work-order-list {
+    .work-order-col {
+      padding: 20rpx;
+      border-bottom: 1rpx solid #ededed;
+      .work-order-num {
+        font-size: 24rpx;
+        padding-top: 10rpx;
+        color: #666666;
+      }
+      .work-order-num-wrap {
+        .work-order-num-wrap-col {
+          font-size: 24rpx;
+          padding-top: 10rpx;
+          color: #999999;
+        }
+      }
+      .work-order-col-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        .work-order-col-date {
+          font-size: 28rpx;
+          color: #333333;
+          font-weight: bold;
+        }
+        .work-order-col-detail {
+          display: flex;
+          align-items: center;
+          .work-order-col-detail-text {
+            font-size: 28rpx;
+            color: #333333;
+          }
+          .detail-icon {
+            width: 32rpx;
+            height: 32rpx;
+          }
+        }
+      }
+    }
+  }
+}
+</style>
