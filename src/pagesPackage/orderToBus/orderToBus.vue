@@ -79,6 +79,12 @@
                 />
               </view>
             </view>
+            <view class="info" @tap.stop.prevent="goObjectInfo(item)">
+              <text class="label">物品信息及 增值服务</text>
+              <text v-if="item.getObjectInfo === 'noResult'" class="changeGoods">请选择</text>
+              <text v-else class="service serviceAndIncrement ellipsis-1"> {{ item.getObjectInfo }} </text>
+              <i-icon class="entericon" type="enter" :size="40" color="#999" style="display: flex" />
+            </view>
             <view class="leaveMess">
               <text class="remark">备注</text>
               <input
@@ -225,7 +231,8 @@ export default {
       isOnSendCode: true,
       explainVisible: false,
       sendCodeType: '',
-      isOrderFlag: false
+      isOrderFlag: false,
+      goodsInfos: {}
     }
   },
   /**
@@ -251,6 +258,7 @@ export default {
       this.sendAddress = currPage.data.sendAddress
       this.hasSendAddress = currPage.data.hasSendAddress
     }
+
     if (currPage.data.receiveAddress?.receiveName) {
       this.receiveAddress = currPage.data.receiveAddress
       this.hasReceiveAddress = currPage.data.hasReceiveAddress
@@ -295,6 +303,39 @@ export default {
     }
   },
   methods: {
+    // 进入物品信息
+    goObjectInfo(item) {
+      uni.navigateTo({
+        url: `/pagesPackage/objectInfo/objectInfo?from=orderToBus&goodsInfo=${encodeURIComponent(
+          JSON.stringify(item.goodsInfo)
+        )}`
+      })
+    },
+    /**
+     * 选择物品信息
+     */
+    chooseGoodsInfo(e) {
+      console.log('e', e)
+      const goodsInfo = {}
+      goodsInfo.weight = e.weight
+      goodsInfo.goodsType = e.goodsType
+      goodsInfo.packageCount = e.packageCount
+      goodsInfo.daishouMoney = e.daishouMoney
+      goodsInfo.baojiaMoney = e.baojiaMoney
+      goodsInfo.daofuMoney = e.daofuMoney
+      this.goodsInfo = goodsInfo
+    },
+    getObjectInfo(goodsInfo) {
+      const { packageCount, weight, goodsType, daishouMoney, baojiaMoney, daofuMoney } = goodsInfo
+      if (goodsType && weight) {
+        const str1 = `${packageCount}单 ${weight}kg ${goodsType}`
+        const str2 = daishouMoney ? `代收${daishouMoney}元` : ''
+        const str3 = baojiaMoney ? `保价${baojiaMoney}元` : ''
+        const str4 = daofuMoney ? `到付${daofuMoney}元` : ''
+        return `${str1} ${str2} ${str3} ${str4}`
+      }
+      return `noResult`
+    },
     catchtouchmove() {
       console.log('占位：函数 catchtouchmove 未声明')
     },
@@ -498,10 +539,28 @@ export default {
               sendName,
               sendMobile,
               creatorNickName,
-              creatorHeadAddress
+              creatorHeadAddress,
+              goodsTitle,
+              quantity,
+              weight,
+              collectionMoney,
+              insureMoney
             } = { ...res.result }
             this.isOnSendCode = true
-
+            let goodsInfo = {}
+            if (goodsTitle) {
+              goodsInfo = {
+                goodsType: goodsTitle,
+                packageCount: quantity,
+                weight,
+                daishouMoney: collectionMoney,
+                baojiaMoney: insureMoney,
+                daofuMoney: topayMoney
+              }
+            }
+            const getObjectInfo = this.getObjectInfo(goodsInfo)
+            const reciver = { ...this.receive[0], getObjectInfo, goodsInfo }
+            this.$set(this.receive, 0, reciver)
             if (sendProv) {
               self.setData({
                 sendingCodeId,

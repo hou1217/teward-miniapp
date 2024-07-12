@@ -218,6 +218,15 @@ export default {
       this.daishouMoney = this.address.daishouMoney || ''
       this.daofuMoney = this.address.daofuMoney || ''
       this.baojiaMoney = this.address.baojiaMoney || ''
+    } else if (this.from === 'modifyModel') {
+      // 寄件码模版新增编辑页
+      const address = options.goodsInfo ? JSON.parse(decodeURIComponent(options.goodsInfo)) : {}
+      this.address = address
+      this.currentPackageCount = this.address.packageCount || 1
+      this.currentWeight = this.address.weight || 1
+      this.daishouMoney = this.address.daishouMoney || ''
+      this.daofuMoney = this.address.daofuMoney || ''
+      this.baojiaMoney = this.address.baojiaMoney || ''
     }
 
     if (this.daofuMoney) {
@@ -424,6 +433,17 @@ export default {
               goodsType:
                 goodsType === this.goodsTypeList.length - 1 ? otherGoodsType : this.goodsTypeList[goodsType].value
             }
+          }
+          lastPage.$vm.chooseGoodsInfo(address)
+        } else if (this.from === 'modifyModel') {
+          const address = {
+            weight,
+            daishouMoney: this.daishouMoney,
+            baojiaMoney: this.baojiaMoney,
+            daofuMoney: this.daofuMoney,
+            goodsType:
+              goodsType === this.goodsTypeList.length - 1 ? otherGoodsType : this.goodsTypeList[goodsType].value,
+            packageCount
           }
           lastPage.$vm.chooseGoodsInfo(address)
         }
