@@ -201,7 +201,7 @@ export default {
     // 获取详情
     async quertModelDetail(encryptId) {
       try {
-        const { status, result } = await getSendingCodeInfoApi({ encryptId })
+        const { status, result } = await getSendingCodeInfoApi({ encryptId, needCreateQRCode: true })
         if (status) {
           console.log('result', result)
           this.currentModel = result
@@ -280,19 +280,18 @@ export default {
         confirmColor: '#0659ee',
         success: res => {
           if (res.confirm) {
-            that.updateCodeStatus()
+            that.updateCodeCollectStatus()
             app.globalData.zcatTrack('寄件码-接单状态', that.codeSendState)
           }
         }
       })
     },
     // 修改寄件码的状态
-    async updateCodeStatus() {
+    async updateCodeCollectStatus() {
       const that = this
       const state = this.codeSendState ? 0 : 1
-      const encryptId = this.sendCodeId
-      const templateName = this.currentModel.templateName
-      const { status } = await updateSendingCodeApi({ status: state, encryptId, templateName })
+      const encryptId = this.currentModel.encryptId
+      const { status } = await updateSendingCodeApi({ status: state, encryptId })
       if (status) {
         this.codeSendState = !this.codeSendState
         uni.showToast({
@@ -579,12 +578,20 @@ page {
     display: flex;
     justify-content: center;
     align-items: center;
-    width: 176rpx;
+    width: auto;
     height: 46rpx;
     border-radius: 23rpx;
     font-size: 26rpx;
     background: #f2f3f5;
     color: #5c626c;
+    padding: 0 15rpx;
+    text {
+      display: inline-block;
+      max-width: 370rpx;
+      overflow: hidden;
+      white-space: nowrap;
+      text-overflow: ellipsis;
+    }
     image {
       width: 28rpx;
       height: 28rpx;

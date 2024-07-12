@@ -115,6 +115,9 @@
                     <p v-if="!isNormalSheet(item)" class="forbidden-text">
                       {{ getMarkStatusText(item) }}
                     </p>
+                    <view v-else-if="showCharge(item)" class="chargeBtn" @tap.native.stop.prevent="onCharge(item)"
+                      >充值</view
+                    >
                     <radio
                       v-else
                       style="transform:scale(0.8)"
@@ -171,6 +174,11 @@ export default {
     this.open()
   },
   methods: {
+    onCharge(item) {
+      uni.navigateTo({
+        url: `/pages/buySheet/buySheet?keyword=${item.electronicAccount}`
+      })
+    },
     isNormalSheet(item) {
       if (
         item.markStatus === 3 ||
@@ -212,6 +220,21 @@ export default {
     getSheetAmount(item) {
       const segmentInfo = item.segmentInfos?.find(i => i.sheetType === 'NORMAL')
       return `余额：${segmentInfo && segmentInfo.sheetAmount ? segmentInfo.sheetAmount : '-'}`
+    },
+    // 余额不足显示曲充值
+    showCharge(item) {
+      if (
+        item.expressNo === 'ZTO' &&
+        item.shareFrom === 3 &&
+        (item.platformType === 1 || item.platformType === 2 || item.platformType === 5)
+      ) {
+        const segmentInfo = item.segmentInfos?.find(i => i.sheetType === 'NORMAL')
+        const num = `${segmentInfo && segmentInfo.sheetAmount ? segmentInfo.sheetAmount : '-'}`
+        if (num !== '-') {
+          return Number(num) <= 0
+        }
+      }
+      return false
     },
     blurTooltip() {
       this.efaceList.forEach(element => {
@@ -497,6 +520,14 @@ export default {
         }
       }
     }
+  }
+  .chargeBtn {
+    font-size: 28rpx;
+    color: #0659ee;
+    width: 90rpx;
+    height: 90rpx;
+    line-height: 90rpx;
+    text-align: center;
   }
 }
 </style>

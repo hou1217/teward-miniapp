@@ -340,9 +340,9 @@ export default {
     // 校验表单
     async validateForm() {
       const templateName = await this.validateName()
-      const address = await this.validateDetailAddress()
-      const proviceCity = await this.validateRegion()
-      if (templateName && address && proviceCity) {
+      // const address = await this.validateDetailAddress()
+      // const proviceCity = await this.validateRegion()
+      if (templateName) {
         return true
       }
       return false

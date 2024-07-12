@@ -218,8 +218,8 @@ export default {
       this.daishouMoney = this.address.daishouMoney || ''
       this.daofuMoney = this.address.daofuMoney || ''
       this.baojiaMoney = this.address.baojiaMoney || ''
-    } else if (this.from === 'modifyModel') {
-      // 寄件码模版新增编辑页
+    } else if (this.from === 'modifyModel' || this.from === 'orderToBus' || this.from === 'viewShare') {
+      // 寄件码模版新增编辑页OR寄件码下单页进来
       const address = options.goodsInfo ? JSON.parse(decodeURIComponent(options.goodsInfo)) : {}
       this.address = address
       this.currentPackageCount = this.address.packageCount || 1
@@ -446,6 +446,23 @@ export default {
             packageCount
           }
           lastPage.$vm.chooseGoodsInfo(address)
+        } else if (this.from === 'orderToBus' || this.from === 'viewShare') {
+          const goodsInfo = {
+            weight,
+            daishouMoney: this.daishouMoney,
+            baojiaMoney: this.baojiaMoney,
+            daofuMoney: this.daofuMoney,
+            goodsType:
+              goodsType === this.goodsTypeList.length - 1 ? otherGoodsType : this.goodsTypeList[goodsType].value,
+            packageCount
+          }
+          const getObjectInfo = this.getObjectInfo(goodsInfo)
+          const receives = lastPage.data.receive || []
+          receives[this.index].getObjectInfo = getObjectInfo
+          receives[this.index].goodsInfo = goodsInfo
+          lastPage.setData({
+            receive: receives
+          })
         }
       }
 
@@ -454,6 +471,17 @@ export default {
           delta: 1
         })
       }, 600)
+    },
+    getObjectInfo(goodsInfo) {
+      const { packageCount, weight, goodsType, daishouMoney, baojiaMoney, daofuMoney } = goodsInfo
+      if (goodsType && weight) {
+        const str1 = `${packageCount}单 ${weight}kg ${goodsType}`
+        const str2 = daishouMoney ? `代收${daishouMoney}元` : ''
+        const str3 = baojiaMoney ? `保价${baojiaMoney}元` : ''
+        const str4 = daofuMoney ? `到付${daofuMoney}元` : ''
+        return `${str1} ${str2} ${str3} ${str4}`
+      }
+      return `noResult`
     }
   }
 }

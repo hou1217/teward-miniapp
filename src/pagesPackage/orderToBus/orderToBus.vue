@@ -79,10 +79,12 @@
                 />
               </view>
             </view>
-            <view class="info" @tap.stop.prevent="goObjectInfo(item)">
-              <text class="label">物品信息及 增值服务</text>
-              <text v-if="item.getObjectInfo === 'noResult'" class="changeGoods">请选择</text>
-              <text v-else class="service serviceAndIncrement ellipsis-1"> {{ item.getObjectInfo }} </text>
+            <view class="goodsinfowrap" @tap.stop.prevent="goObjectInfo(item, index)">
+              <view class="goodsinfoinner">
+                <text class="label">物品信息及 增值服务</text>
+                <text v-if="item.getObjectInfo === 'noResult'" class="changeGoods">请选择</text>
+                <text v-else class="serviceAndIncrement ellipsis-1"> {{ item.getObjectInfo }} </text>
+              </view>
               <i-icon class="entericon" type="enter" :size="40" color="#999" style="display: flex" />
             </view>
             <view class="leaveMess">
@@ -193,12 +195,14 @@ import vanPopup from '@/components/popup/index'
 import iPopup from '@/components/popup/index'
 import { addSendingCodeOrder, getSendingCodeInfo, login } from '../../utils/service'
 import PrivacyPop from '@/components/privacyPop/privacyPopup.vue'
+import iIcon from '@/components/icon/index'
 
 export default {
   components: {
     PrivacyPop,
     vanPopup,
-    iPopup
+    iPopup,
+    iIcon
   },
   data() {
     return {
@@ -232,7 +236,11 @@ export default {
       explainVisible: false,
       sendCodeType: '',
       isOrderFlag: false,
-      goodsInfos: {}
+      goodsInfos: {},
+      modelGoodsInfo: {
+        getObjectInfo: '1单1kg生活用品',
+        goodsInfo: { weight: 1, goodsType: '生活用品', packageCount: 1 }
+      } // 模板中的物品信息
     }
   },
   /**
@@ -270,6 +278,7 @@ export default {
         receiveName,
         receiveProv
       } = currPage.data.receiveAddress
+      console.log('this.modelGoodsInfo', this.modelGoodsInfo)
       let receives = [
         {
           name: receiveName,
@@ -277,7 +286,8 @@ export default {
           province: receiveProv,
           city: receiveCity,
           district: receiveCountry,
-          address: receiveAddress
+          address: receiveAddress,
+          ...this.modelGoodsInfo
         }
       ]
       if (this.receive?.length > 0) {
@@ -304,26 +314,13 @@ export default {
   },
   methods: {
     // 进入物品信息
-    goObjectInfo(item) {
+    goObjectInfo(item, index) {
+      const goodsInfo = { ...item, index }
       uni.navigateTo({
-        url: `/pagesPackage/objectInfo/objectInfo?from=orderToBus&goodsInfo=${encodeURIComponent(
+        url: `/pagesPackage/objectInfo/objectInfo?from=orderToBus&index=${index}&goodsInfo=${encodeURIComponent(
           JSON.stringify(item.goodsInfo)
         )}`
       })
-    },
-    /**
-     * 选择物品信息
-     */
-    chooseGoodsInfo(e) {
-      console.log('e', e)
-      const goodsInfo = {}
-      goodsInfo.weight = e.weight
-      goodsInfo.goodsType = e.goodsType
-      goodsInfo.packageCount = e.packageCount
-      goodsInfo.daishouMoney = e.daishouMoney
-      goodsInfo.baojiaMoney = e.baojiaMoney
-      goodsInfo.daofuMoney = e.daofuMoney
-      this.goodsInfo = goodsInfo
     },
     getObjectInfo(goodsInfo) {
       const { packageCount, weight, goodsType, daishouMoney, baojiaMoney, daofuMoney } = goodsInfo
@@ -490,7 +487,8 @@ export default {
         return false
       }
       const recieveAddresses = this.receive.map(ele => {
-        const { goodsType, weight, packageCount, address, city, district, id, name, phone, province, remark } = ele
+        const { goodsInfo, address, city, district, name, phone, province, remark } = ele
+        const goods = goodsInfo
         return {
           receiveAddress: address,
           receiveCity: city,
@@ -498,7 +496,19 @@ export default {
           receiveMobile: phone,
           receiveName: name,
           receiveProv: province,
-          remark
+          remark,
+          goodInfos: [
+            {
+              productName: goods.goodsType,
+              quantity: goods.packageCount,
+              weight: goods.weight
+            }
+          ],
+          orderIncrementInfo: {
+            collectionMoney: goods.daishouMoney || null,
+            freightMoney: goods.baojiaMoney || null,
+            topayMoney: goods.daofuMoney || null
+          }
         }
       })
 
@@ -547,6 +557,8 @@ export default {
               insureMoney
             } = { ...res.result }
             this.isOnSendCode = true
+
+            // 如果模板中有物品信息和增值需要带过来
             let goodsInfo = {}
             if (goodsTitle) {
               goodsInfo = {
@@ -557,10 +569,10 @@ export default {
                 baojiaMoney: insureMoney,
                 daofuMoney: topayMoney
               }
+              const getObjectInfo = this.getObjectInfo(goodsInfo)
+              const modelGoodsInfo = { getObjectInfo, goodsInfo }
+              this.modelGoodsInfo = modelGoodsInfo
             }
-            const getObjectInfo = this.getObjectInfo(goodsInfo)
-            const reciver = { ...this.receive[0], getObjectInfo, goodsInfo }
-            this.$set(this.receive, 0, reciver)
             if (sendProv) {
               self.setData({
                 sendingCodeId,
@@ -1154,5 +1166,41 @@ export default {
   margin: 0 auto;
   margin-top: -2rpx;
   margin-bottom: -2rpx;
+}
+.goodsinfowrap {
+  width: 100%;
+  height: 88rpx;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-right: 30rpx;
+  margin-top: 20rpx;
+  box-sizing: border-box;
+  position: relative;
+  .goodsinfoinner {
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+  }
+  .label {
+    width: 176rpx;
+    color: #333;
+    font-weight: 500;
+    font-size: 24rpx;
+  }
+  .ellipsis-1 {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 1;
+    overflow: hidden;
+  }
+  .changeGoods {
+    font-size: 24rpx;
+    color: #999da3;
+  }
+  .serviceAndIncrement {
+    color: #333333;
+    font-size: 24rpx;
+  }
 }
 </style>

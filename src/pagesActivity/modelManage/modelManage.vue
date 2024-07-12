@@ -34,7 +34,7 @@
                   <text v-if="item.collectionMoney">代收（￥{{ item.collectionMoney }}）</text>
                 </view>
                 <view class="btnwrap">
-                  <label class="radio"
+                  <label class="radio" @click="onDefault(item)"
                     ><radio
                       color="#0659EE"
                       style="transform:scale(0.75);"
@@ -66,7 +66,7 @@
       </view>
     </mescroll-uni>
     <view class="btnwraps">
-      <view class="btntext" @click="onSubmit">添加模版</view>
+      <view class="btntext" @click="onAddModel">添加模版</view>
     </view>
     <print-code v-if="printPopVisible" ref="printPop" :info="printInfo" @close="printClose"></print-code>
   </view>
@@ -162,7 +162,6 @@ export default {
       try {
         const { status, message } = await updateSendingCodeApi({
           deleteStatus: 1,
-          templateName: item.templateName,
           encryptId: item.encryptId
         })
         if (status) {
@@ -170,7 +169,7 @@ export default {
             title: '删除成功',
             icon: 'none'
           })
-          this.initData()
+          this.handleSearch()
         } else {
           uni.showToast({
             title: message,
@@ -183,6 +182,34 @@ export default {
       this.$set(item, 'showMore', false)
       uni.navigateTo({
         url: `/pagesActivity/modifySendCodeModel/modifySendCodeModel?mode=edit&encryptId=${item.encryptId}`
+      })
+    },
+    async onDefault(item) {
+      uni.showLoading()
+      try {
+        const { status, message } = await updateSendingCodeApi({
+          isDefault: 1,
+          encryptId: item.encryptId
+        })
+        if (status) {
+          uni.showToast({
+            title: '操作成功',
+            icon: 'none'
+          })
+        } else {
+          uni.showToast({
+            title: message,
+            icon: 'none'
+          })
+        }
+        this.handleSearch()
+      } catch (error) {
+        uni.hideLoading()
+      }
+    },
+    onAddModel() {
+      uni.navigateTo({
+        url: `pagesActivity/modifySendCodeModel/modifySendCodeModel`
       })
     },
     // 初始方法
@@ -208,8 +235,12 @@ export default {
     },
     // 刷新搜索条件
     handleSearch() {
+      this.listData = []
       this.mescroll.scrollTo(0)
       this.mescroll.triggerDownScroll()
+      setTimeout(() => {
+        uni.hideLoading()
+      }, 2000)
     },
     //
     listMyReceiveOrder() {
@@ -234,10 +265,8 @@ export default {
             return { ...item }
           })
 
-          setTimeout(() => {
-            this.listData = content.concat(list)
-            this.mescroll.endByPage(res && res.result && Array.isArray(res.result) ? res.result.length : 0, res.total)
-          }, 500)
+          this.listData = content.concat(list)
+          this.mescroll.endByPage(res && res.result && Array.isArray(res.result) ? res.result.length : 0, res.total)
         })
         .catch(err => {
           this.mescroll.endByPage(0, 0)

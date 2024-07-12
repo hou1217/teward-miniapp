@@ -121,9 +121,7 @@ import footerCountSteps from './components/footerCountSteps'
 import confirmSelectElect from './components/confirmSelectElect'
 import priceHint from '@/utils/mixins/priceHint.js'
 import { filterSpace } from '@/utils/regExps'
-import {
-  getPayPrice
-} from '@/api/buySheet/buySheet'
+import { getPayPrice } from '@/api/buySheet/buySheet'
 import { yearActivitySwitch } from '@/utils/mixins/yearActivitySwitch'
 import { queryRechargeElectronicAccountListApi } from '@/api/sheetRecharge/index'
 import { getPlatform } from '@/utils/compatible'
@@ -232,6 +230,9 @@ export default {
   onLoad(options) {
     console.log('options0:', options)
     this.options = options
+    if (options.keyword) {
+      this.objModel.keyword = options.keyword
+    }
   },
   async onShow() {
     const loginRes = await this.$handleUserLogin(false)
