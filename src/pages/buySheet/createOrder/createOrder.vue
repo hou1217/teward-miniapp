@@ -1101,6 +1101,7 @@ export default {
             url: `/pagesActivity/openCasher/openCasher?url=${encodeURIComponent(payRes.result.nonceStr)}`
           })
         } else {
+          that.paySwitch = true
           uni.showToast({
             title: payRes.message,
             icon: 'none',
