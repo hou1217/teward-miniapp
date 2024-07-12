@@ -138,7 +138,12 @@
             <span class="pay-name-left">{{ item.payTypeName }}&nbsp;{{ '' }}</span>
             <span
               class="name-yu-e"
-              v-if="item.payType !== PAY_TYPE_CHANNEL.WEIXIN && item.payType !== PAY_TYPE_CHANNEL.ALIPAY"
+              v-if="
+                item.payType !== PAY_TYPE_CHANNEL.WEIXIN &&
+                  item.payType !== PAY_TYPE_CHANNEL.ALIPAY &&
+                  item.payType !== PAY_TYPE_CHANNEL.SETTLEMENTMODE &&
+                  item.status !== 'customerNotBind'
+              "
             >
               (余额：{{ item.balance || item.balance === 0 ? item.balance : '-' }})</span
             >
@@ -1088,9 +1093,20 @@ export default {
       const orderRes = await createRechargeAppOrder(params)
       if (orderRes.status && orderRes.result) {
         this.orderNo = orderRes.result
-        uni.navigateTo({
-          url: `/pagesActivity/openCasher/openCasher?tradeNo=${orderRes.result}&payType=${this.payTyper}`
-        })
+        const payRes = await toAppPay({ orderNo: orderRes.result, payType: this.payTyper })
+        if (payRes.status) {
+          this.loadUrl = payRes.result.nonceStr
+          console.log('payRes=======', payRes.result.nonceStr)
+          uni.navigateTo({
+            url: `/pagesActivity/openCasher/openCasher?url=${encodeURIComponent(payRes.result.nonceStr)}`
+          })
+        } else {
+          uni.showToast({
+            title: message,
+            icon: 'none',
+            mask: true
+          })
+        }
         uni.hideLoading()
       } else if (!orderRes.status && orderRes.statusCode === 501) {
         that.inProgressOrder(orderRes.message)

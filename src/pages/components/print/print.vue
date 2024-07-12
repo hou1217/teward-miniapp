@@ -106,7 +106,6 @@
         <view v-if="print || (!print && !(item.platformId === 'miniapp' && item.platStatus === '0'))" class="rec_more">
           <image
             class="rec_more_image"
-            v-if="item.platStatus !== '0' && item.platformId !== 'TaoBao'"
             :data-ind="index"
             :data-submit="item.platStatus === '0' || item.platStatus === '1' || item.platStatus === '88'"
             @tap.stop.prevent="onMore"
@@ -204,16 +203,6 @@
           <text>打印设置</text>
           <image class="image" src="/static/pages/images/arrow-top.png"></image>
         </view>
-        <!-- <view class="hobbyGuide hobbyBox" bindtap='openHobby' hidden="{{hobbyMaskShow}}">
-        <text>打印设置</text>
-        <image class='image' src='../../images/arrow-top.png'></image>
-      </view> -->
-        <!-- <view class="hobbyGuideCon" hidden="{{hobbyMaskShow}}">
-        <image src="../../images/hobby-guide.png"></image>
-        <text class="hobbyGuideConPrompt">如果你没有打印机，点击偏好设置，可以设置将订单提交给已建立协议关系的快递员打印哦~</text>
-        <view class='iKnow' bindtap='closeHobbyGuide'>知道了</view>
-        <view class="arrow"></view>
-      </view> -->
       </view>
 
       <view v-if="showSubmitCourier === '1'">
@@ -232,597 +221,12 @@
           提交给供货商
         </button>
       </view>
+      <view v-if="canBatchPreBill && showSubmitCourier === '4'">
+        <button class="btn240" type="default" v-if="!printAll">获取面单</button>
+        <button class="btn240" type="primary" v-if="printAll" @tap="handleSubmitBillCode">获取面单</button>
+      </view>
       <!-- <view class="btnBottomMask" hidden="{{hobbyMaskShow}}"></view> -->
     </view>
-
-    <!-- <view class="bodyMask" hidden="{{hobbyMaskShow}}" wx:if="{{print}}"></view> -->
-
-    <!-- 快递员弹窗 -->
-    <!--        <van-popup :show="courierVisible" custom-class="popup" position="bottom" @touchmove.native.stop.prevent="touchmove" @close="closeCourier" @click-overlay="closeCourier">
-            <view class="PrinterTotol">
-                <text :data-item="item" @tap.stop.prevent="onSelectedCourierlist" v-for="(item, index) in courierlist" :key="index">{{ item.staffName }}</text>
-            </view>
-            <view class="PrinterTotol">
-                <text @tap.stop.prevent="closeCourier">取消</text>
-            </view>
-        </van-popup> -->
-    <!-- 单号源说明弹窗 -->
-    <van-popup
-      borderStyle="border-radius: 22rpx 22rpx 0 0"
-      :show="efaceTipsVisible"
-      borderClass="pop-bottom-border-radius"
-      customClass="pop-important"
-      custom-class="popup"
-      position="bottom"
-      @touchmove.native.stop.prevent="touchmove"
-      @close="closeEfaceTips"
-      @click-overlay="closeEfaceTips"
-    >
-      <view class="eface-tips">
-        <view class="title">
-          <text>单号源</text>
-          <i-icon type="close" color="#333" :size="40" class="close" @tap.native.stop.prevent="closeEfaceTips" />
-        </view>
-        <view class="eface-content">
-          <scroll-view scroll-y="true" class="eface-scroll">
-            <view class="eface-content-text">
-              一、单号源是什么？有哪些类型？
-            </view>
-            <view class="eface-content-text">
-              单号源是商家和物流公司合作的电子面单账号，向商家提供的打单发货所需要的面单服务。目前快递管家小程序支持单号源包括普通电子面单、协议快递员。您也可以登录快递管家网页端https://vip.zto.com，享受更多如淘宝、抖音、京东、快手等电子面单服务
-            </view>
-            <view class="eface-content-text">
-              二、支持哪些物流公司的电子面单？
-            </view>
-            <view class="eface-content-text">
-              快递管家支持多家物流公司打单发货，如中通快递、顺丰快递、申通快递、圆通快递、韵达快递、EMS、宅急送、百世快递等等。
-            </view>
-            <view class="eface-content-text">三、中通电子面单支持哪些服务</view>
-            <view class="eface-content-text"
-              >1、中通好快：在指定服务范围和寄递时间内收寄，实行标准定价，提供时效承诺，加以“时效保障”、“标准服务”、“快速理赔”为支撑为客户提供“稳定、安全、可靠”的高品质、门到门快递服务</view
-            >
-            <view class="eface-content-text"
-              >2、中通飞快：在指定服务范围和寄递时间内收寄，由总部统一配置可开通线路的航空资源，加以“时效保障”、“标准服务”、“快速理赔”为支撑，建立起针对中高端客户市场标准时效快递产品</view
-            >
-            <view class="eface-content-text"
-              >3、代收：适合买卖双方需要担保方的情况，中通代您向客户收取货款，可选择1天或3天自动回款到您的账户，回款状态和账目实时可查，打消买卖双方的交易顾虑</view
-            >
-            <view class="eface-content-text">4、保价：适合价格较高，对安全性要求较高的客户，我们承诺保丢报损</view>
-            <view class="eface-content-text">5、到付：适合买家承担物流费费用的场景</view>
-            <view class="eface-content-text"
-              >6、中通标快：针对中高端客户提供的派前电联、主动售后等多项高品质服务的增值服务产品</view
-            >
-            <view class="eface-content-text"
-              >7、签单返还：适合文件等资料签收并返回的场景，保障往返运输的时效以及包裹的安全</view
-            >
-            <view class="eface-content-text"
-              >更多服务介绍，可以在登录快递管家网点端https://vip.zto.com ，在基础设置-电子面单-增值服务申请
-              中可以看到详情的服务介绍，并支持在线申请权限。后面小程序也将支持增值权限申请，敬请关注。</view
-            >
-          </scroll-view>
-        </view>
-      </view>
-    </van-popup>
-    <!-- 电子面单弹框 -->
-    <van-popup
-      borderStyle="border-radius: 22rpx 22rpx 0 0"
-      :show="efaceShow"
-      position="bottom"
-      @close="closeEfaceShow"
-      @touchmove.native.stop.prevent="catchtouchmove"
-      custom-class="explain-popup-root"
-    >
-      <view class="courierConfig" @tap="blurTooltip">
-        <view class="title">
-          <text>获取面单</text>
-
-          <i-icon type="close" color="#333" :size="40" class="close" @tap.native.stop.prevent="closeEfaceShow" />
-        </view>
-        <view class="courier-text" @tap="openEfaceTips">
-          <text>单号源</text>
-          <image
-            src="https://fscdn.zto.com/fs41/M0B/12/94/CgRRbWTsFN6AKEtxAAAGoumuHDk486.png"
-            class="help-image"
-          ></image>
-        </view>
-        <yayun-alert></yayun-alert>
-        <view class="courier-box">
-          <scroll-view scroll-y="true" class="scroll-class">
-            <view class="courier-list">
-              <radio-group>
-                <view v-for="(item, index) in efaceList" :key="index">
-                  <view class="courier-column" @tap="radioChange(index)">
-                    <view class="courier-column-left">
-                      <image
-                        v-if="item.type === 'cainiao'"
-                        class="courier-iamge"
-                        src="https://fscdn.zto.com/fs41/M03/12/95/CgRRbWTsFWqAOjybAAAQcwC5d3k457.png"
-                      ></image>
-                      <image
-                        v-else-if="item.type === 'xie'"
-                        class="courier-iamge"
-                        src="https://fscdn.zto.com/fs41/M08/12/94/CgRRbWTsFSiAHaJAAAAJo01s6Lg959.png"
-                      ></image>
-                      <image
-                        v-else-if="item.type === 'pu'"
-                        class="courier-iamge"
-                        src="https://fscdn.zto.com/fs41/M08/12/83/CgRRbWTsDQaAOt_CAAAHmeHdrxY194.png"
-                      ></image>
-                      <view class="courier-info">
-                        <view class="courier-name" @tap.stop="shareTips(item)">
-                          <text class="eface-name" v-if="item.type === 'pu' || item.type === 'cainiao'"
-                            >{{ item.expressName }}<text v-if="item.siteName">-{{ item.siteName }}</text></text
-                          >
-                          <text class="eface-name" v-if="item.type === 'xie'"
-                            >{{ item.staffName }}<text v-if="item.staffSitename">-{{ item.staffSitename }}</text></text
-                          >
-                          <image class="share-image" v-if="item.shareFlag" src="/static/images/xiang@2x.png"></image>
-                          <zto-tooltip
-                            v-if="item.shareFlag"
-                            ref="tooltip3"
-                            class="account-count-wen"
-                            :content="item.contentRight"
-                            :placement="index === 0 || index === 1 ? 'bottom' : 'top'"
-                            :visible.sync="item.isShangRight"
-                          >
-                            <image
-                              class="account-count-img"
-                              src="https://fscdn.zto.com/fs41/M0B/12/94/CgRRbWTsFN6AKEtxAAAGoumuHDk486.png"
-                              mode="aspectFit"
-                              @tap.stop="shareTips(item)"
-                            ></image>
-                          </zto-tooltip>
-                        </view>
-                        <view class="courier-id" v-if="item.type === 'pu'">{{ item.companyId }}</view>
-                        <view class="courier-id" v-else-if="item.type === 'xie'">{{ item.staffCode }}</view>
-                        <view class="courier-id" v-else-if="item.type === 'cainiao'">{{ item.shopName }}</view>
-                        <view class="eface-money" v-if="item.shareFrom === 2">无限额</view>
-                        <view class="eface-money" v-else-if="item.shareFrom !== 2 && item.type === 'cainiao'"
-                          >余额：{{
-                            item.segmentInfo.sheetAmount === null || item.segmentInfo.sheetAmount === undefined
-                              ? '-'
-                              : item.segmentInfo.sheetAmount
-                          }}</view
-                        >
-                        <view class="eface-money" v-else-if="item.shareFrom !== 2 && item.type === 'pu'"
-                          >余额：
-                          {{
-                            item.electronicCount === null || item.electronicCount === undefined
-                              ? '-'
-                              : item.electronicCount
-                          }}
-                        </view>
-                        <view class="eface-money" v-else-if="item.shareFrom !== 2 && item.type === 'xie'"
-                          >每日额度：
-                          {{
-                            item.dayLimitCount === -1
-                              ? '无限额'
-                              : (item.dayLimitCount || 0) + ' (剩余 : ' + (item.dayAvailableCount || 0) + ')'
-                          }}
-                        </view>
-                      </view>
-                    </view>
-                    <view class="courier-column-right">
-                      <radio
-                        style="transform:scale(0.8)"
-                        color="#0659EE"
-                        :value="index"
-                        :checked="index === selectEface"
-                      />
-                    </view>
-                  </view>
-                  <view class="increment-info" v-if="index === selectEface && item.expressNo === 'SF'">
-                    <view class="increment-info-column">
-                      <view class="increment-info-column-left">月结（未勾选时默认其它支付方式，可直接打单）</view>
-                      <switch
-                        :checked="item.selectType"
-                        style="transform:scale(0.8)"
-                        color="#0659EE"
-                        @change="event => selectTypeChange(event, item, index)"
-                      />
-                    </view>
-                  </view>
-                  <view
-                    class="increment-info"
-                    v-if="
-                      index === selectEface &&
-                        item &&
-                        item.segmentInfo &&
-                        item.segmentInfo.serviceInfos &&
-                        item.segmentInfo.serviceInfos.length > 0
-                    "
-                  >
-                    <view class="increment-info-title">增值服务<view class="trangle"></view> </view>
-                    <view class="increment-list" v-if="isPlateForm">
-                      <view v-for="(item3, index3) in item.segmentInfo.serviceInfos" :key="index3">
-                        <view
-                          class="increment-column"
-                          v-if="item3.serviceType === 12"
-                          @tap.stop="showPop('daishou', item3)"
-                        >
-                          <view class="increment-column-info">
-                            <view class="increment-column-left">代收货款</view>
-                            <view class="increment-column-right">
-                              <text
-                                :class="daofuMoney || !item3.power ? 'placeholder' : daishouMoney ? '' : 'placeholder'"
-                              >
-                                {{
-                                  daofuMoney || !item3.power ? '不可选' : daishouMoney ? daishouMoney : '代收货款金额'
-                                }}
-                              </text>
-                              <uni-icons type="right" color="#999999" size="15"></uni-icons>
-                            </view>
-                          </view>
-                          <view class="increment-column-tips" v-if="daofuMoney">代收货款与到付不能同时存在</view>
-                        </view>
-                        <view
-                          class="increment-column"
-                          v-if="item3.serviceType === 13"
-                          @tap.stop="showPop('daofu', item3)"
-                        >
-                          <view class="increment-column-info">
-                            <view class="increment-column-left">到付</view>
-                            <view class="increment-column-right">
-                              <text
-                                :class="
-                                  daishouMoney || baojiaMoney || !item3.power
-                                    ? 'placeholder'
-                                    : daofuMoney
-                                    ? ''
-                                    : 'placeholder'
-                                "
-                              >
-                                {{
-                                  daishouMoney || baojiaMoney || !item3.power
-                                    ? '不可选'
-                                    : daofuMoney
-                                    ? daofuMoney
-                                    : '到付金额'
-                                }}
-                              </text>
-                              <!-- <text>{{daofuMoney ? daofuMoney : '到付金额'}}</text> -->
-                              <uni-icons type="right" color="#999999" size="15"></uni-icons>
-                            </view>
-                          </view>
-                          <view class="increment-column-tips" v-if="daishouMoney || baojiaMoney"
-                            >到付与代收货款、保价不能同时存在</view
-                          >
-                        </view>
-                        <view
-                          class="increment-column"
-                          v-if="item3.serviceType === 14"
-                          @tap.stop="showPop('baojia', item3)"
-                        >
-                          <view class="increment-column-info">
-                            <view class="increment-column-left">保价</view>
-                            <view class="increment-column-right">
-                              <text
-                                :class="daofuMoney || !item3.power ? 'placeholder' : baojiaMoney ? '' : 'placeholder'"
-                              >
-                                {{ daofuMoney || !item3.power ? '不可选' : baojiaMoney ? baojiaMoney : '保价金额' }}
-                              </text>
-                              <!-- <text>保价金额</text> -->
-                              <uni-icons type="right" color="#999999" size="15"></uni-icons>
-                            </view>
-                          </view>
-                          <view class="increment-column-tips" v-if="daofuMoney">保价与到付不能同时存在</view>
-                        </view>
-                      </view>
-                    </view>
-                    <view
-                      class="increment-info-column"
-                      v-if="
-                        item2.serviceType === 10 ||
-                          item2.serviceType === 11 ||
-                          item2.serviceType === 0 ||
-                          item2.serviceType === 15 ||
-                          item2.serviceType === 26
-                      "
-                      v-for="(item2, index2) in item.segmentInfo.serviceInfos"
-                      :key="index2"
-                    >
-                      <view class="increment-info-column-left">{{ item2.serviceName }}</view>
-                      <view class="no-permission-text" v-if="!item2.power">无权限</view>
-                      <switch
-                        v-else
-                        :checked="item.isSelected"
-                        style="transform:scale(0.8)"
-                        color="#0659EE"
-                        @change="event => incrementChange(event, item2, index2)"
-                      />
-                    </view>
-                  </view>
-                </view>
-              </radio-group>
-            </view>
-          </scroll-view>
-        </view>
-        <!--        ****************************************************************************-->
-        <view class="bottom-btn-box">
-          <button v-if="getEface" class="next-button" type="primary" @tap="submitGetEface">确认</button>
-          <button v-else class="next-button" type="primary" @tap="goNext">下一步</button>
-        </view>
-      </view>
-    </van-popup>
-    <van-popup
-      :show="incrementVisible"
-      borderClass="pop-border-radius"
-      customClass="pop-important"
-      position="center"
-      @touchmove.native.stop.prevent="onTouchMove"
-      @close="closeIncrementPop"
-    >
-      <view class="increment-money-pop">
-        <view class="increment-money-header">{{
-          type === 'daishou' ? '代收' : type === 'baojia' ? '保价' : type === 'daofu' ? '到付' : ''
-        }}</view>
-        <!-- 				<image class="close-btn" @tap.stop="onClosePhone" src="/pagesPackage/static/image/shanchu@2x.png"></image> -->
-        <view class="increment-money-input-volumn">
-          <view class="increment-money-box">
-            <input
-              class="increment-money-input"
-              placeholder-class="placeholder32"
-              type="digit"
-              v-model.trim="money"
-              :placeholder="incrementPlaceholder"
-            />
-            <view class="increment-money-unit">元</view>
-          </view>
-          <view class="increment-tips">
-            {{
-              type === 'daishou'
-                ? '代收金额最多支持一万元'
-                : type === 'baojia'
-                ? '保价金额最多支持三万元'
-                : type === 'daofu'
-                ? '到付金额最多支持200元'
-                : ''
-            }}
-          </view>
-        </view>
-
-        <view class="bottom-btn">
-          <view
-            class="cancel-btn"
-            v-if="
-              (type === 'daishou' && daishouMoney) ||
-                (type === 'baojia' && baojiaMoney) ||
-                (type === 'daofu' && daofuMoney)
-            "
-            @tap="clearIncrementPop"
-          >
-            {{ type === 'daishou' ? '取消代收' : type === 'baojia' ? '取消保价' : type === 'daofu' ? '取消到付' : '' }}
-          </view>
-          <view class="cancel-btn" v-else @tap="closeIncrementPop">取消</view>
-          <view class="confirm-btn" @tap="sureIncrementPop">确认</view>
-        </view>
-      </view>
-    </van-popup>
-    <!-- 打印确认弹框 -->
-    <van-popup
-      borderStyle="border-radius: 22rpx 22rpx 0 0"
-      :show="nowPrintShow"
-      position="bottom"
-      @close="closePrintShow"
-      @touchmove.native.stop.prevent="catchtouchmove"
-      custom-class="explain-popup-root"
-    >
-      <view class="courierConfig">
-        <scroll-view scroll-y="true" style="max-height: 100vh">
-          <view class="title">
-            <text>打印确认</text>
-
-            <i-icon type="close" color="#333" :size="40" class="close" @tap.native.stop.prevent="closePrintShow" />
-          </view>
-          <view class="courier-text"><text>打印机设置</text></view>
-          <view class="print-box">
-            <view class="print-column">
-              <view class="print-column-left">
-                <image
-                  class="print-image"
-                  src="https://fscdn.zto.com/fs41/M07/81/1B/CgRReWTsDF6AScIbAAALN_jy5xU041.png"
-                ></image>
-                <view class="print-name" v-if="!state.userLastPrinter">快去设置您的打印设备吧</view>
-                <view class="print-name" v-else
-                  >{{ state.userLastPrinter.flag == '0' ? '蓝' : '云' }}{{ ' '
-                  }}{{ state.userLastPrinter.deviceLabel }}</view
-                >
-              </view>
-              <view class="print-column-right" @tap="printSelect">
-                <view>{{ state.connectedPrinter ? '已连接' : '去连接' }}</view>
-                <uni-icons type="right" color="#999999" size="15"></uni-icons>
-              </view>
-            </view>
-            <view class="print-column" @tap="goTemplate">
-              <view class="print-column-left">
-                <view class="print-name">选择打印模板</view>
-              </view>
-              <view class="print-column-right">
-                <view>{{ state.printTemplate ? state.printTemplate.sheetModeChinese : '76*130 一联单' }}</view>
-                <uni-icons type="right" color="#999999" size="15"></uni-icons>
-              </view>
-            </view>
-            <view class="private-info">
-              <view class="private-info-title">隐私服务<view class="trangle"></view> </view>
-              <view class="private-info-column" v-for="(item, index) in privateList" :key="index">
-                <view class="private-info-column-left">{{ item.label }}</view>
-                <switch
-                  style="transform:scale(0.8)"
-                  color="#0659EE"
-                  :checked="item.checked"
-                  @change="event => incrementPrivatyChange(event, item, index)"
-                />
-              </view>
-            </view>
-          </view>
-          <view class="bottom-print-btn-box">
-            <button class="print-pre-button" type="default" plain="true" @tap="goPreview">上一步</button>
-            <button class="print-button" type="primary" @tap="handleBatchPrintOrder">立即打印</button>
-          </view>
-        </scroll-view>
-      </view>
-    </van-popup>
-    <!-- 提交给快递员打印弹窗 -->
-    <van-popup
-      borderStyle="border-radius: 22rpx 22rpx 0 0"
-      :show="courierVisible"
-      position="bottom"
-      @close="closeCourier"
-      @touchmove.native.stop.prevent="catchtouchmove"
-      custom-class="explain-popup-root"
-    >
-      <view class="courierConfig">
-        <view class="title">
-          <text>提交给快递员</text>
-          <i-icon type="close" color="#333" :size="40" class="close" @tap.native.stop.prevent="closeCourier" />
-        </view>
-        <view class="courier-text">业务员</view>
-        <view class="courier-box">
-          <scroll-view scroll-y="true" class="scroll-class">
-            <view class="courier-list">
-              <radio-group>
-                <view v-for="(item, index) in courierList" :key="item.staffCode">
-                  <view class="courier-column">
-                    <view class="courier-column-left">
-                      <image
-                        class="courier-iamge"
-                        src="https://fscdn.zto.com/fs41/M05/81/2D/CgRReWTsFJuACJhoAAAVwhulb8w776.png"
-                      ></image>
-                      <view class="courier-info">
-                        <view class="courier-name">{{ item.staffName }}</view>
-                        <view class="courier-id">{{ item.staffCode }}</view>
-                      </view>
-                    </view>
-                    <view class="courier-column-right">
-                      <radio
-                        style="transform:scale(0.8)"
-                        color="#0659EE"
-                        :value="index"
-                        :checked="index === selectCourier"
-                        @tap="radioCourierChange(index)"
-                      />
-                    </view>
-                  </view>
-                  <view
-                    class="increment-info"
-                    v-if="
-                      index === selectCourier &&
-                        item &&
-                        item.segmentInfo &&
-                        item.segmentInfo.serviceInfos &&
-                        item.segmentInfo.serviceInfos.length > 0
-                    "
-                  >
-                    <view class="increment-info-title">增值服务<view class="trangle"></view> </view>
-                    <view class="increment-list" v-if="isPlateForm">
-                      <view v-for="(item3, index3) in item.segmentInfo.serviceInfos" :key="index3">
-                        <view
-                          class="increment-column"
-                          v-if="item3.serviceType === 12"
-                          @tap.stop="showPop('daishou', item3)"
-                        >
-                          <view class="increment-column-info">
-                            <view class="increment-column-left">代收货款</view>
-                            <view class="increment-column-right">
-                              <text
-                                :class="daofuMoney || !item3.power ? 'placeholder' : daishouMoney ? '' : 'placeholder'"
-                              >
-                                {{
-                                  daofuMoney || !item3.power ? '不可选' : daishouMoney ? daishouMoney : '代收货款金额'
-                                }}
-                              </text>
-                              <uni-icons type="right" color="#999999" size="15"></uni-icons>
-                            </view>
-                          </view>
-                          <view class="increment-column-tips" v-if="daofuMoney">代收货款与到付不能同时存在</view>
-                        </view>
-                        <view
-                          class="increment-column"
-                          v-if="item3.serviceType === 13"
-                          @tap.stop="showPop('daofu', item3)"
-                        >
-                          <view class="increment-column-info">
-                            <view class="increment-column-left">到付</view>
-                            <view class="increment-column-right">
-                              <text
-                                :class="
-                                  daishouMoney || baojiaMoney || !item3.power
-                                    ? 'placeholder'
-                                    : daofuMoney
-                                    ? ''
-                                    : 'placeholder'
-                                "
-                              >
-                                {{
-                                  daishouMoney || baojiaMoney || !item3.power
-                                    ? '不可选'
-                                    : daofuMoney
-                                    ? daofuMoney
-                                    : '到付金额'
-                                }}
-                              </text>
-                              <!-- <text>{{daofuMoney ? daofuMoney : '到付金额'}}</text> -->
-                              <uni-icons type="right" color="#999999" size="15"></uni-icons>
-                            </view>
-                          </view>
-                          <view class="increment-column-tips" v-if="daishouMoney || baojiaMoney"
-                            >到付与代收货款、保价不能同时存在</view
-                          >
-                        </view>
-                        <view
-                          class="increment-column"
-                          v-if="item3.serviceType === 14"
-                          @tap.stop="showPop('baojia', item3)"
-                        >
-                          <view class="increment-column-info">
-                            <view class="increment-column-left">保价</view>
-                            <view class="increment-column-right">
-                              <text
-                                :class="daofuMoney || !item3.power ? 'placeholder' : baojiaMoney ? '' : 'placeholder'"
-                              >
-                                {{ daofuMoney || !item3.power ? '不可选' : baojiaMoney ? baojiaMoney : '保价金额' }}
-                              </text>
-                              <!-- <text>保价金额</text> -->
-                              <uni-icons type="right" color="#999999" size="15"></uni-icons>
-                            </view>
-                          </view>
-                          <view class="increment-column-tips" v-if="daofuMoney">保价与到付不能同时存在</view>
-                        </view>
-                      </view>
-                    </view>
-                    <view
-                      class="increment-info-column"
-                      v-if="
-                        item2.serviceType === 10 ||
-                          item2.serviceType === 11 ||
-                          item2.serviceType === 0 ||
-                          item2.serviceType === 15
-                      "
-                      v-for="(item2, index2) in item.segmentInfo.serviceInfos"
-                      :key="index2"
-                    >
-                      <view class="increment-info-column-left">{{ item2.serviceName }}</view>
-                      <view class="no-permission-text" v-if="!item2.power">无权限</view>
-                      <switch
-                        v-else
-                        :checked="item.isSelected"
-                        style="transform:scale(0.8)"
-                        color="#0659EE"
-                        @change="event => incrementCourierChange(event, item2, index2)"
-                      />
-                    </view>
-                  </view>
-                </view>
-              </radio-group>
-            </view>
-          </scroll-view>
-        </view>
-        <view class="bottom-btn-box"
-          ><button class="bottom-button" type="primary" @tap="isSelectSubmitCourier">确认</button></view
-        >
-      </view>
-    </van-popup>
-
     <!-- 偏好设置弹窗 -->
     <van-popup
       :show="hobbyVisible"
@@ -836,6 +240,7 @@
         <text class="PrinterTotolText" @tap="directPrint">直接打印</text>
         <text class="PrinterTotolText" @tap="submitToCourier">提交给快递员</text>
         <text class="PrinterTotolText" v-if="!isShopVersionOrder" @tap="submitSupplierHobbySet">提交给供货商</text>
+        <text v-if="canBatchPreBill" class="PrinterTotolText" @tap="submitBillCode">获取面单</text>
       </view>
       <view class="PrinterTotol"><text class="PrinterTotolText" @tap.stop.prevent="closeHobby">取消</text></view>
     </van-popup>
@@ -899,21 +304,12 @@ import vanPopup from '@/components/popup/index'
 import { safeStateMixin } from '@/utils/mixins/safeStateMixin'
 const utils = require('@/utils/util')
 
-import {
-  zztOrderNumberBat,
-  getMailNo,
-  wxGetUserInfo,
-  login,
-  sumbitProxyOrder,
-  getStaffInfoByCode,
-  wxLogin
-} from '@/utils/service'
-import { selectOrderList, checkPrintOrderMini, getUserElectrialInfoMini } from '@/api/print/print'
+import { wxGetUserInfo, login, sumbitProxyOrder } from '@/utils/service'
+import { getUserElectrialInfoMini } from '@/api/print/print'
 import { pageAddress } from '@/api/address'
 import { getPropertiesFromApollo, getCustomerUserInfo } from '@/api/userInfo'
 
 import { queryStoreOrderMiniListApi, storeOrderDeleteApi, getBillCodeAheadApi } from '@/api/shortVersion'
-import { getShareElectronicAccountAmountApi } from '@/api/sheetListManage/index'
 import printOrder from '@/service/print'
 const helpUrl =
   'https://mp.weixin.qq.com/s?__biz=MzI4NTkzODEzMQ==&mid=2247485002&idx=1&sn=2bd10ed6bdda6f28a490b09bfa374281&chksm=ebe5def6dc9257e0f626008c2df7050e6f1c98b0659b63daeb7d3e679d76d8cfecc83a8ed7d5&token=1185554619&lang=zh_CN#rd'
@@ -927,6 +323,8 @@ export default {
   mixins: [safeStateMixin, printOrder],
   data() {
     return {
+      canBatchPreBill:
+        (app.globalData.store.getters.grayMap && app.globalData.store.getters.grayMap.batchPreTakeBillGray) || false,
       isShopVersionOrder: false,
       empty: 'https://fscdn.zto.com/fs1/M03/F8/64/wKhBFV3TgvWAfBTQAAA_DHcZ_gU690.png',
       printImg: '/static/pages/images/print.png',
@@ -1230,621 +628,12 @@ export default {
         }
       })
     },
-    openEfaceTips() {
-      this.efaceTipsVisible = true
-    },
-    closeEfaceTips() {
-      this.efaceTipsVisible = false
-    },
-    closePrintShow() {
-      this.nowPrintShow = false
-    },
-    handleBatchPrintOrder() {
-      if (this.noClick) {
-        this.noClick = false
-        setTimeout(() => {
-          this.noClick = true
-        }, 2000)
-      } else {
-        return false
-      }
-      if (!app.globalData.store.getters.userLastPrinter || !app.globalData.store.getters.connectedPrinter) {
-        uni.showModal({
-          title: '提示',
-          content: '请连接打印机后再打印',
-          showCancel: false
-        })
-        return false
-      }
-      this.nowPrintShow = false
-      this.executePrint(false)
-      this.setOrUpdateUserPrintPrivacySetting()
-    },
-    handleSureReprintOrder(e) {
-      this.efaceList = e.detail.efaceList
-      this.selectEface = e.detail.selectEface
-      this.privateList = e.detail.privateList
-      if (this.selectIndex || this.selectIndex === 0) {
-        // 打印
-        this.executePrint(true, this.selectIndex)
-      } else {
-        // 打印
-        this.executePrint(false)
-      }
-      this.queryUserPrintPrivacySetting()
-    },
-    handleSurePrintOrder(e) {
-      this.efaceList = e.detail.efaceList
-      this.selectEface = e.detail.selectEface
-      this.privateList = e.detail.privateList
-      this.daishouMoney = e.detail.daishouMoney
-      this.baojiaMoney = e.detail.baojiaMoney
-      this.daofuMoney = e.detail.daofuMoney
-      if (this.selectIndex || this.selectIndex === 0) {
-        // 打印
-        this.executePrint(true, this.selectIndex)
-      } else {
-        // 打印
-        this.executePrint(false)
-      }
-    },
-    /**
-     * 打印机选择
-     */
-    printSelect: function() {
-      // 进入打印机管理页面
-      uni.navigateTo({
-        url: `/pagesPackage/center/page/printerManagement/printerManagement?from=newOrder`
-      })
-    },
     showGetEface(item, index) {
       this.$emit('openEface', {
         data: [item],
         isGetMail: true,
         isBatchPrint: false
       })
-    },
-    // async showGetEface(item, index) {
-    //   this.efaceList = []
-    //   this.selectIndex = index
-    //   this.baojiaMoney = ''
-    //   this.daishouMoney = ''
-    //   this.daofuMoney = ''
-    //   const ids = [item.id]
-    //   uni.showLoading()
-    //   const resCheck = await checkPrintOrderMini({
-    //     orderList: JSON.stringify(ids)
-    //   })
-    //   if (resCheck.status) {
-    //   } else {
-    //     uni.showModal({
-    //       title: '提示',
-    //       content: resCheck.message,
-    //       showCancel: false,
-    //       cancelColor: '#333333',
-    //       confirmColor: '#0659EE'
-    //     })
-    //     return
-    //   }
-    //   // const shareAccount = await queryShareAccount({
-    //   //     shareSheetUseDto: JSON.stringify({
-    //   // 		useUserId: app.globalData.store.getters.userId
-    //   // 	})
-    //   // });
-    //   // let shareFaceList = [];
-    //   // if (shareAccount.status) {
-    //   //     shareFaceList = shareAccount.result || [];
-    //   // }
-    //   let params = {}
-    //   if (resCheck.result && resCheck.result.eorderType) {
-    //     params.eorderType = resCheck.result.eorderType
-    //   }
-    //   if (resCheck.result && resCheck.result.expressNo) {
-    //     params.expressNo = resCheck.result.expressNo
-    //   }
-    //   console.log('item', item)
-    //   const platformIdList = [item.plateFormId]
-    //   params.platformIdList = JSON.stringify(platformIdList)
-    //   const res = await getUserElectrialInfoMini({
-    //     callChannel: 'miniApp',
-    //     ...params
-    //   })
-    //   // const res = await getUserElectrialInfoMini({
-    //   // 	eorderType: resCheck.result ? resCheck.result.eorderType ? resCheck.result.eorderType : '' : '',
-    //   // 	expressNo: resCheck.result ? resCheck.result.expressNo ? resCheck.result.expressNo : '' : ''
-    //   // })
-    //   uni.hideLoading()
-    //   if (res.status) {
-    //     // const shareFace =  shareFaceList.filter(item => { return item.sheetType === 1}).map(i => {
-    //     // 	return {...i, type: 'puShare'}
-    //     // })
-    //     // const courierShare =  shareFaceList.filter(item => { return item.sheetType !== 1}).map(i => {
-    //     // 	return {...i, type: 'xieShare'}
-    //     // })
-    //     const offlineSheetInfoList = res.result.offlineSheetInfoList.map(item => {
-    //       return { ...item, type: 'pu' }
-    //     })
-    //     const customerProtocolInfos = res.result.customerProtocolInfos.map(item => {
-    //       return { ...item, type: 'xie' }
-    //     })
-    //     const taoBaoSheetInfoResponse = res.result.taoBaoSheetInfoResponse.taoBaoSheetInfo4PrintVOS.map(item => {
-    //       return { ...item, type: 'cainiao' }
-    //     })
-    //     this.efaceList = [...offlineSheetInfoList, ...customerProtocolInfos, ...taoBaoSheetInfoResponse]
-    //     if (!this.efaceList || this.efaceList.length === 0) {
-    //       uni.showModal({
-    //         title: '提示',
-    //         content: '您还没有可以使用的中通快递电子面单账号，请先设置电子面单账号',
-    //         confirmText: '新增网点',
-    //         cancelText: '添快递员',
-    //         cancelColor: '#333333',
-    //         confirmColor: '#0659EE',
-    //
-    //         success(res) {
-    //           if (res.confirm) {
-    //             uni.navigateTo({
-    //               url: `/pagesPackage/center/page/eFaceAccount/eFaceAccount`
-    //             })
-    //           } else if (res.cancel) {
-    //             uni.navigateTo({
-    //               url: `/pagesPackage/staffList/staffList`
-    //             })
-    //           }
-    //         }
-    //       })
-    //       return false
-    //     }
-    //     this.getEface = true
-    //     this.efaceShow = true
-    //     this.popType = 'getExpress'
-    //     if (this.lists[index].plateFormID !== '线下订单') {
-    //       this.isPlateForm = true
-    //     } else {
-    //       this.isPlateForm = false
-    //     }
-    //   } else {
-    //     uni.showToast({
-    //       title: res.message,
-    //       icon: 'none',
-    //       mask: true
-    //     })
-    //   }
-    // },
-    //确认
-    async submitGetEface() {
-      if (this.noClick) {
-        this.noClick = false
-        setTimeout(() => {
-          this.noClick = true
-        }, 2000)
-      } else {
-        return false
-      }
-
-      const orderIds = [this.lists[this.selectIndex].id]
-      const privacyList = this.privateList
-        .filter(item => {
-          return item.checked
-        })
-        .map(item => item.value)
-
-      if (this.selectEface === null || this.selectEface === '') {
-        uni.showToast({
-          title: '请选择电子面单',
-          icon: 'none',
-          mask: true
-        })
-        return
-      }
-      const serviceInfos =
-        this.efaceList[this.selectEface] && this.efaceList[this.selectEface].segmentInfo
-          ? this.efaceList[this.selectEface].segmentInfo.serviceInfos || []
-          : []
-      const selectedService = serviceInfos
-        .filter(i => {
-          return i.isSelected
-        })
-        .map(j => j.serviceType)
-      // 如果是获取面单则无需校验，如果是底部打印则进行密钥签收校验
-      let choicePhoneList = uni.getStorageSync('choicePhoneList')
-      // 底部打印
-      if (selectedService.includes(26)) {
-        if (this.popType === 'direct') {
-          //先进行密钥签收判断，再进行手机号校验
-          for (let i = 0; i < choicePhoneList.length; i++) {
-            if (!choicePhoneList[i]) {
-              uni.showToast({
-                title: '密钥签收服务要求收件人手机号不能为空',
-                mask: true,
-                icon: 'none'
-              })
-              return
-            }
-          }
-        } // 获取面单
-        else if (this.popType === 'getExpress') {
-          let phoneNum = this.lists[this.selectIndex].recMobile
-          if (!phoneNum) {
-            uni.showToast({
-              title: '密钥签收服务要求收件人手机号不能为空',
-              mask: true,
-              icon: 'none'
-            })
-            return
-          }
-        }
-      }
-
-      if (
-        (selectedService.includes(10) && selectedService.includes(11)) ||
-        (selectedService.includes(0) && selectedService.includes(11)) ||
-        (selectedService.includes(10) && selectedService.includes(0))
-      ) {
-        uni.showModal({
-          title: '提示',
-          content: '中通标快，中通好快和中通飞快互斥，只能选择一种增值进行打印',
-          confirmText: '我知道了',
-          showCancel: false,
-          confirmColor: '#0659EE',
-          success(res) {
-            if (res.confirm) {
-            } else if (res.cancel) {
-            }
-          }
-        })
-        return false
-      }
-      uni.showLoading()
-      const eface = this.efaceList[this.selectEface]
-      // const appreciationList = this.efaceList[this.selectEface].segmentInfo.serviceInfos.filter(item => {
-      // 	return item.isSelected;
-      // });
-      // const printTemplate = await userSettingTemplage.getTemplate();
-      // const that = this;
-      // console.log('printTemplate: --- ', printTemplate); // 如果接口加载失败并且用户没有选择电子面单的情况下，电子面单类型是未知的
-      // // ‘electronicType’是后端是新增的字段，如果是之前没有设置过，则服务端默认返回-1
-
-      // const electronicType = this.faceAccount ? this.faceAccount.electronicType : -1; // 如果是星联面单模板并且电子面单账号是非普通电子面单，则提示用户
-
-      // if (((printTemplate && printTemplate.templateName) || '').indexOf('星联') > 0 && electronicType === 0) {
-      //     uni.showToast({
-      //         title: '非普通电子面单无法使用星联模板，请更换打印模板',
-      //         icon: 'none',
-      //         duration: 4000
-      //     });
-      //     return;
-      // }
-      const appreciationList = []
-      let tbSheetInfo = {
-        expressCode: '',
-        sendProv: '',
-        sendCity: '',
-        sendCountry: '',
-        sendAddress: '',
-        siteCode: '',
-        shopId: '',
-        sheetType: '',
-        taobaoAppreciationCode: '',
-        taobaoAppreciationName: '',
-        taoBaoAppreciationParmInfos: []
-      }
-      if (eface && eface.type === 'cainiao') {
-        tbSheetInfo = {
-          expressCode: eface.expressCode,
-          sendProv: eface.shipInfos[0].sendProv,
-          sendCity: eface.shipInfos[0].sendCity,
-          sendCountry: eface.shipInfos[0].sendCountry,
-          sendAddress: eface.shipInfos[0].sendAddress,
-          siteCode: eface.siteCode,
-          shopId: eface.shopId,
-          sheetType: eface.segmentInfo.sheetType,
-          taobaoAppreciationCode: '',
-          taobaoAppreciationName: '',
-          taoBaoAppreciationParmInfos: []
-        }
-      }
-      serviceInfos.forEach(item => {
-        if (item.serviceType === 12 && this.daishouMoney) {
-          appreciationList.push({
-            serviceCode: item.serviceCode,
-            serviceName: item.serviceName,
-            serviceType: item.serviceType,
-            apperciationParmValue: this.daishouMoney,
-            apperciationParmType: null
-          })
-        } else if (item.serviceType === 13 && this.daofuMoney) {
-          appreciationList.push({
-            serviceCode: item.serviceCode,
-            serviceName: item.serviceName,
-            serviceType: item.serviceType,
-            apperciationParmValue: this.daofuMoney,
-            apperciationParmType: null
-          })
-        } else if (item.serviceType === 14 && this.baojiaMoney) {
-          appreciationList.push({
-            serviceCode: item.serviceCode,
-            serviceName: item.serviceName,
-            serviceType: item.serviceType,
-            apperciationParmValue: this.baojiaMoney,
-            apperciationParmType: null
-          })
-        } else if (item.isSelected) {
-          appreciationList.push({
-            serviceCode: item.serviceCode,
-            serviceName: item.serviceName,
-            serviceType: item.serviceType,
-            apperciationParmValue: null,
-            apperciationParmType: null
-          })
-        }
-      })
-      let param = {
-        orderIds: orderIds,
-        electronicAccount: {
-          provinceName: eface.shipInfos[0].sendProv,
-          cityName: eface.shipInfos[0].sendCity,
-          countryName: eface.shipInfos[0].sendCountry,
-          address: eface.shipInfos[0].sendAddress,
-          shopId: eface.shopId,
-          vendorCode: eface.vendorCode,
-          vendorName: eface.vendorName,
-          expressNo: eface?.expressCode || eface?.expressNo || 'ZTO',
-          siteCode: eface.siteCode,
-          siteName: eface.siteName,
-          electronicAccountId: eface.electronicAccountId,
-          electronicAccountType: eface.electronicAccountType,
-          shareFrom: eface.shareFrom,
-          shareId: eface?.shareFlag ? (eface?.type === 'pu' ? eface.electronicId : eface.id) : null,
-          sheetType: eface.sheetType
-        },
-        appreciationParmInfos: appreciationList,
-        staffCode: eface?.type === 'xie' ? eface.staffCode || eface.shareSheetAccount : '',
-        offLineSheetId: eface?.type === 'pu' ? eface.companyId : eface?.type === 'cainiao' ? eface.id : '',
-        eOrderType: eface?.type === 'pu' ? 1 : eface?.type === 'cainiao' ? 2 : eface?.type === 'xie' ? 4 : '',
-        version: '4',
-        payType:
-          eface.expressNo === 'SF' || eface.expressNo === 'EMS' || eface.expressNo === 'ZJS'
-            ? eface.selectType
-              ? 3
-              : 1
-            : 3
-      }
-      const res = await getBillCodeAheadApi(param)
-      uni.hideLoading()
-      if (res.status) {
-        this.efaceShow = false
-        if (res.result.errorList.length > 0) {
-          if (res.result.errorList[0].message.indexOf('未实名') > -1) {
-            uni.showModal({
-              title: '温馨提示',
-              content: `您的实名信息已失效，请重新填写实名信息`,
-              cancelText: '取消',
-              confirmText: '去实名',
-              cancelColor: '#333333',
-              confirmColor: '#0659EE',
-              success: function(res) {
-                if (res.confirm) {
-                  app.globalData.putPreloadData(
-                    'apply',
-                    Promise.all([
-                      getStaffInfoByCode({
-                        request: JSON.stringify({
-                          staffCode: eface.expressCode
-                        })
-                      }),
-                      getCustomerUserInfo()
-                    ])
-                  )
-                  app.globalData.query = {}
-                  uni.navigateTo({
-                    url: `/pagesPackage/applyAgreement/applyAgreement?staffCode=${eface.expressCode}&from=realName`
-                  })
-                } else if (res.cancel) {
-                }
-              }
-            })
-            return
-          }
-
-          uni.showModal({
-            title: '提示',
-            content: res.result.errorList[0].message,
-            showCancel: false
-          })
-        } else {
-          uni.showModal({
-            title: '提示',
-            content: '获取面单成功',
-            showCancel: false
-          })
-          this.$emit('refresh', {
-            detail: ''
-          })
-        }
-      } else {
-        if (res.message.indexOf('未实名') > -1) {
-          uni.showModal({
-            title: '温馨提示',
-            content: `您的实名信息已失效，请重新填写实名信息`,
-            cancelText: '取消',
-            confirmText: '去实名',
-            cancelColor: '#333333',
-            confirmColor: '#0659EE',
-            success: function(res) {
-              if (res.confirm) {
-                app.globalData.putPreloadData(
-                  'apply',
-                  Promise.all([
-                    getStaffInfoByCode({
-                      request: JSON.stringify({
-                        staffCode: eface.expressCode
-                      })
-                    }),
-                    getCustomerUserInfo()
-                  ])
-                )
-                app.globalData.query = {}
-                uni.navigateTo({
-                  url: `/pagesPackage/applyAgreement/applyAgreement?staffCode=${eface.expressCode}&from=realName`
-                })
-              } else if (res.cancel) {
-              }
-            }
-          })
-          return
-        }
-
-        uni.showModal({
-          title: '提示',
-          content: res.message,
-          showCancel: false
-        })
-      }
-      // this.getEface = false;
-    },
-    //下一步
-    goNext() {
-      if (this.selectEface === null || this.selectEface === '') {
-        uni.showToast({
-          title: '请选择电子面单',
-          icon: 'none',
-          mask: true
-        })
-        return
-      }
-      const serviceInfos =
-        this.efaceList[this.selectEface] && this.efaceList[this.selectEface].segmentInfo
-          ? this.efaceList[this.selectEface].segmentInfo.serviceInfos || []
-          : []
-      const selectedService = serviceInfos
-        .filter(i => {
-          return i.isSelected
-        })
-        .map(j => j.serviceType)
-      // 如果是获取面单则无需校验，如果是底部打印则进行密钥签收校验
-      let choicePhoneList = uni.getStorageSync('choicePhoneList')
-      // 底部打印
-      if (selectedService.includes(26)) {
-        if (this.popType === 'direct') {
-          //先进行密钥签收判断，再进行手机号校验
-          for (let i = 0; i < choicePhoneList.length; i++) {
-            if (!choicePhoneList[i]) {
-              uni.showToast({
-                title: '密钥签收服务要求收件人手机号不能为空',
-                mask: true,
-                icon: 'none'
-              })
-              return
-            }
-          }
-        } // 获取面单
-        else if (this.popType === 'getExpress') {
-          let phoneNum = this.lists[this.selectIndex].recMobile
-          if (!phoneNum) {
-            uni.showToast({
-              title: '密钥签收服务要求收件人手机号不能为空',
-              mask: true,
-              icon: 'none'
-            })
-            return
-          }
-        }
-      }
-
-      if (
-        (selectedService.includes(10) && selectedService.includes(11)) ||
-        (selectedService.includes(0) && selectedService.includes(11)) ||
-        (selectedService.includes(10) && selectedService.includes(0))
-      ) {
-        uni.showModal({
-          title: '提示',
-          content: '中通标快，中通好快和中通飞快互斥，只能选择一种增值进行打印',
-          confirmText: '我知道了',
-          showCancel: false,
-          confirmColor: '#0659EE',
-          success(res) {
-            if (res.confirm) {
-            } else if (res.cancel) {
-            }
-          }
-        })
-        return false
-      }
-      this.efaceShow = false
-      this.nowPrintShow = true
-      this.queryUserPrintPrivacySetting()
-    },
-    clearIncrementPop() {
-      if (this.type === 'daishou') {
-        this.daishouMoney = ''
-      } else if (this.type === 'daofu') {
-        this.daofuMoney = ''
-      } else if (this.type === 'baojia') {
-        this.baojiaMoney = ''
-      }
-      this.closeIncrementPop()
-    },
-    sureIncrementPop() {
-      if (this.type === 'daishou') {
-        if (parseFloat(this.money) < 1 || parseFloat(this.money) > 10000) {
-          uni.showToast({
-            title: '代收金额需为1~10000元',
-            icon: 'none',
-            mask: true
-          })
-          return
-        }
-        this.daishouMoney = this.money
-      } else if (this.type === 'daofu') {
-        if (parseFloat(this.money) < 1 || parseFloat(this.money) > 200) {
-          uni.showToast({
-            title: '到付金额需为1~200元',
-            icon: 'none',
-            mask: true
-          })
-          return
-        }
-        this.daofuMoney = this.money
-      } else if (this.type === 'baojia') {
-        if (parseFloat(this.money) < 1 || parseFloat(this.money) > 30000) {
-          uni.showToast({
-            title: '保价金额需为1~30000元',
-            icon: 'none',
-            mask: true
-          })
-          return
-        }
-        this.baojiaMoney = this.money
-      }
-      this.closeIncrementPop()
-      // console.log('baojiaMoney:', this.baojiaMoney)
-      // console.log('daofuMoney:', this.daofuMoney)
-      // console.log('daishouMoney:', this.daishouMoney)
-    },
-    showPop(type, item) {
-      this.type = type
-      if (
-        !item.power ||
-        ((type === 'daishou' || type === 'baojia') && this.daofuMoney) ||
-        (type === 'daofu' && (this.daishouMoney || this.baojiaMoney))
-      ) {
-        return
-      }
-      this.incrementVisible = true
-      if (type === 'daishou') {
-        this.money = this.daishouMoney
-        this.incrementPlaceholder = '请输入1-10000（仅保留2位小数）'
-      } else if (type === 'daofu') {
-        this.money = this.daofuMoney
-        this.incrementPlaceholder = '请输入1-200（仅保留2位小数）'
-      } else if (type === 'baojia') {
-        this.money = this.baojiaMoney
-        this.incrementPlaceholder = '请输入1-30000之间的整数'
-      }
-    },
-    closeIncrementPop() {
-      this.money = ''
-      this.incrementVisible = false
     },
     getIncrement(item) {
       const incrementType = Number(item.incrementType)
@@ -1854,160 +643,11 @@ export default {
         return item.incrementName
       }
     },
-    radioCourierChange(index) {
-      this.daishouMoney = ''
-      this.daofuMoney = ''
-      this.baojiaMoney = ''
-      if (this.selectCourier === index) {
-        this.selectCourier = null
-      } else {
-        this.selectCourier = index
-      }
-    },
-    radioChange(index) {
-      this.daishouMoney = ''
-      this.daofuMoney = ''
-      this.baojiaMoney = ''
-      if (this.selectEface === index) {
-        this.selectEface = null
-      } else {
-        this.selectEface = index
-      }
-      this.privateList = [
-        {
-          label: '寄件人电话加密',
-          value: 1,
-          checked: false
-        },
-        {
-          label: '收件人电话加密',
-          value: 2,
-          checked: false
-        },
-        {
-          label: '寄件人姓名加密',
-          value: 3,
-          checked: false
-        },
-        {
-          label: '收件人姓名加密',
-          value: 4,
-          checked: false
-        }
-      ]
-    },
-    incrementPrivatyChange(e, item, index) {
-      this.$nextTick(() => {
-        this.$set(item, 'checked', e.detail.value)
-        this.privateList[index] = item
-        // console.log(this.privateList);
-      })
-    },
-    incrementCourierChange(e, item, index) {
-      this.$nextTick(() => {
-        this.$set(item, 'isSelected', e.detail.value)
-        let objs = this.courierList[this.selectCourier]
-        objs = objs ? objs : {}
-        objs.segmentInfo.serviceInfos[index] = item
-        const selectedService = objs.segmentInfo.serviceInfos
-          .filter(i => {
-            return i.isSelected
-          })
-          .map(j => j.serviceType)
-        // console.log(selectedService)
-        if (
-          (selectedService.includes(10) && selectedService.includes(11)) ||
-          (selectedService.includes(0) && selectedService.includes(11)) ||
-          (selectedService.includes(10) && selectedService.includes(0))
-        ) {
-          uni.showModal({
-            title: '提示',
-            content: '中通标快，中通好快和中通飞快互斥，只能选择一种增值进行打印',
-            confirmText: '我知道了',
-            showCancel: false,
-            confirmColor: '#0659EE',
-            success(res) {
-              if (res.confirm) {
-              } else if (res.cancel) {
-              }
-            }
-          })
-        }
-      })
-    },
-    selectTypeChange(e, item, index) {
-      this.$nextTick(() => {
-        this.$set(item, 'selectType', e.detail.value)
-        this.efaceList[this.selectEface] = item
-        // console.log(this.efaceList[this.selectEface])
-      })
-    },
-    incrementChange(e, item, index) {
-      this.$nextTick(() => {
-        this.$set(item, 'isSelected', e.detail.value)
-        let objs = this.efaceList[this.selectEface]
-        objs = objs ? objs : {}
-        objs.segmentInfo.serviceInfos[index] = item
-        const selectedService = objs.segmentInfo.serviceInfos
-          .filter(i => {
-            return i.isSelected
-          })
-          .map(j => j.serviceType)
-        // console.log(selectedService)
-        if (
-          (selectedService.includes(10) && selectedService.includes(11)) ||
-          (selectedService.includes(0) && selectedService.includes(11)) ||
-          (selectedService.includes(10) && selectedService.includes(0))
-        ) {
-          uni.showModal({
-            title: '提示',
-            content: '中通标快，中通好快和中通飞快互斥，只能选择一种增值进行打印',
-            confirmText: '我知道了',
-            showCancel: false,
-            confirmColor: '#0659EE',
-            success(res) {
-              if (res.confirm) {
-              } else if (res.cancel) {
-              }
-            }
-          })
-        }
-      })
-    },
-    handleSupplierShow() {
-      this.closePrintConfig()
-      this.setData({
-        supplierVisible: !this.supplierVisible
-      })
-    },
-    goTemplate() {
-      // 进入模板管理页面
-      uni.navigateTo({
-        url: '/pagesPackage/sheetTemplate/sheetTemplate?from=print'
-      })
-    },
-    closeEfaceShow() {
-      this.efaceShow = false
-      this.getEface = false
-    },
-    goPreview() {
-      this.efaceShow = true
-      this.nowPrintShow = false
-    },
 
     /**
      * 查询协议列表
      */
     getEfaceList: async function() {
-      // const shareAccount = await queryShareAccount({
-      //     shareSheetUseDto: JSON.stringify({
-      // 		useUserId: app.globalData.store.getters.userId
-      // 	})
-      // });
-      // let shareFaceList = [];
-      // if (shareAccount.status) {
-      //     shareFaceList = shareAccount.result || [];
-      // }
       const res = await getUserElectrialInfoMini({
         callChannel: 'miniApp'
       })
@@ -2038,14 +678,6 @@ export default {
         // this.efaceList = [...offlineSheetInfoList, ...customerProtocolInfos, ...taoBaoSheetInfoResponse];
         // this.courierList = [...res.result.customerProtocolInfos];
       }
-    },
-    onItemMaskTap() {
-      uni.showModal({
-        title: '提示',
-        content: '订单已被锁，在电脑端解锁后方可操作',
-        showCancel: false,
-        confirmColor: '#0659EE'
-      })
     },
 
     // 订单来源
@@ -2098,34 +730,6 @@ export default {
     closeAuthPopup: function() {
       this.setData({
         authVisible: false
-      })
-    },
-
-    // 关闭偏好指引
-    closeHobbyGuide: function() {
-      this.setData({
-        hobbyMaskShow: true
-      })
-      uni.setStorage({
-        key: 'hobby',
-        data: true
-      })
-    },
-
-    // 打开快递员选择
-    openCourier: function() {
-      this.setData({
-        courierVisible: true
-      })
-    },
-
-    // 关闭快递员选择
-    closeCourier: function() {
-      this.daishouMoney = ''
-      this.daofuMoney = ''
-      this.baojiaMoney = ''
-      this.setData({
-        courierVisible: false
       })
     },
 
@@ -2241,10 +845,6 @@ export default {
           isBatchPrint: false,
           isCourier: true
         })
-        // this.setData({
-        //   isDirectSubmitCourier: true,
-        //   courierIndex: index
-        // })
       } else {
         this.checked.map((item, index) => {
           if (item) {
@@ -2252,34 +852,6 @@ export default {
             list.push(this.lists[index])
           }
         })
-        // const incrementList = []
-        // list.forEach(item => {
-        //   if (item.orderIncrementInfos && item.orderIncrementInfos.length > 0) {
-        //     incrementList.push(item.orderIncrementInfos)
-        //   }
-        // })
-        // console.log('incrementList=====================', incrementList)
-        // if (incrementList.length > 0) {
-        //   uni.showModal({
-        //     title: '提示',
-        //     content: '有增值的订单不可以批量提交给协议快递员，请重新选择订单',
-        //     showCancel: false,
-        //     cancelColor: '#333333',
-        //     confirmColor: '#0659EE'
-        //   })
-        //   return
-        // }
-        // console.log('list===========', list)
-        // const plateList = Array.from(new Set(plate))
-        // if (plateList.length === 1) {
-        //   if (plateList[0] !== '线下订单') {
-        //     this.isPlateForm = true
-        //   } else {
-        //     this.isPlateForm = false
-        //   }
-        // } else {
-        //   this.isPlateForm = false
-        // }
         console.log('list=====', list)
         this.$emit('openEface', {
           data: list,
@@ -2287,53 +859,9 @@ export default {
           isBatchPrint: this.checked && this.checked.length > 1,
           isCourier: true
         })
-        // if (this.lists[index].plateFormID !== '线下订单') {
-        // 	this.isPlateForm = true;
-        // } else {
-        // 	this.isPlateForm = false;
-        // }
       }
-      // var that = this
-      // this.protocolDetailsByUserValid().then(function(res) {
-      //   if (res) {
-      //     that.openCourier()
-      //     // if (that.courierlist.length === 1) {
-      //     // 	that.onSelectedCourierlist({
-      //     // 		currentTarget: {
-      //     // 			dataset: {
-      //     // 				item: that.courierlist[0]
-      //     // 			}
-      //     // 		}
-      //     // 	});
-      //     // } else {
-      //     // 	that.openCourier();
-      //     // }
-      //   }
-      // })
     },
     async singlePrint(item, index) {
-      // let choiceIndex=[]
-      // if(this.checked && this.checked.length > 0){
-      //   this.checked.map((item,index)=>{
-      //     console.log("item",item)
-      //     if(item){
-      //       choiceIndex.push(index)
-      //     }
-      //   })
-      // }
-      // let choicePhoneList=[]
-      // console.log(choiceIndex,"=====已选择=====1")
-      //
-      // for (let i=0; i<this.lists.length; i++){
-      //   for (let j=0; j<choiceIndex.length; j++){
-      //     if(i===choiceIndex[j]){
-      //       choicePhoneList.push(this.lists[i].recMobile)
-      //     }
-      //   }
-      // }
-      // console.log(choicePhoneList,"=====已选择=====2")
-      // uni.setStorageSync('choicePhoneList',choicePhoneList);
-
       this.selectIndex = index
       // console.log(item)
       if (item.plateFormId === 'TaoBao') {
@@ -2398,6 +926,84 @@ export default {
         isBatchPrint: false
       })
     },
+    handleSubmitBillCode: async function(e) {
+      this.getEface = false
+      let plate = []
+      let express = []
+      const ids = []
+      const printData = []
+      let agentOrder = [] // 直接打印
+      let courierOrder = []
+      let plateFormId = ''
+      let platformIdList = []
+      let billCodeList = []
+      // const incrementList = []
+      if (this.printAll > this.batchPrintNum) {
+        uni.showModal({
+          title: '提示',
+          content: `一次最多可批量获取${this.batchPrintNum}单`,
+          cancelColor: '#333333',
+          confirmColor: '#0659EE'
+        })
+        return
+      }
+
+      // 到付订单数组
+      this.checked.map((item, index) => {
+        if (item) {
+          plateFormId = this.lists[index].plateFormId
+          platformIdList.push(this.lists[index].plateFormId)
+          ids.push(this.lists[index].id)
+          express.push(this.lists[index].expressNo)
+          plate.push(this.lists[index].plateFormID)
+          printData.push(this.lists[index])
+          if (this.lists[index].agentStatus === 1 || this.lists[index].agentStatus === 3) {
+            agentOrder.push(this.lists[index])
+          }
+          if (this.lists[index].platStatus === '0') {
+            courierOrder.push(this.lists[index])
+          }
+          if (this.lists[index].billCode) {
+            billCodeList.push(this.lists[index])
+          }
+        }
+      })
+      if (billCodeList.length === printData.length) {
+        uni.showModal({
+          title: '提示',
+          content: '您的订单都已取号，请重新选择订单',
+          showCancel: false,
+          cancelColor: '#333333',
+          confirmColor: '#0659EE'
+        })
+        return
+      }
+      if (courierOrder.length > 0) {
+        uni.showModal({
+          title: '提示',
+          content: '您的订单已提交给快递员，请联系快递员打印',
+          showCancel: false,
+          cancelColor: '#333333',
+          confirmColor: '#0659EE'
+        })
+        return
+      }
+      if (agentOrder.length > 0) {
+        uni.showModal({
+          title: '提示',
+          content: '您的订单已提交给供货商，请联系供货商打印',
+          showCancel: false,
+          cancelColor: '#333333',
+          confirmColor: '#0659EE'
+        })
+        return
+      }
+      this.$emit('openEface', {
+        data: printData,
+        isGetMail: true,
+        isBatchPrint: this.checked && this.checked.length > 1
+      })
+    },
     // item直接打印
     handlePrintOrder: async function(e) {
       this.getEface = false
@@ -2440,17 +1046,6 @@ export default {
           }
         }
       })
-      // console.log('incrementList=====================', incrementList)
-      // if (incrementList.length > 0) {
-      //   uni.showModal({
-      //     title: '提示',
-      //     content: '有增值的订单不可以批量打印，请重新选择订单',
-      //     showCancel: false,
-      //     cancelColor: '#333333',
-      //     confirmColor: '#0659EE'
-      //   })
-      //   return
-      // }
       if (courierOrder.length > 0) {
         uni.showModal({
           title: '提示',
@@ -2471,163 +1066,11 @@ export default {
         })
         return
       }
-      // express = Array.from(new Set(express));
-      // plate = Array.from(new Set(plate));
-      // if (express.length > 1) {
-      // 	uni.showModal({
-      // 		title: '提示',
-      // 		content: '请选择相同物流公司的订单进行批量操作',
-      // 		showCancel: false,
-      // 		cancelColor: '#333333',
-      // 		confirmColor: '#0659EE'
-      // 	});
-      // 	return;
-      // }
-      // if (plate.includes('拼多多订单') || plate.includes('快手订单')) {
-      // 	uni.showModal({
-      // 		title: '提示',
-      // 		content: '拼多多、快手单号请在网页端进行打印',
-      // 		showCancel: false,
-      // 		cancelColor: '#333333',
-      // 		confirmColor: '#0659EE'
-      // 	});
-      // 	return;
-      // }
-      // uni.showLoading()
-      // let resCheck = {}
-      // if (plateFormId !== 'TaoBao') {
-      //   resCheck = await checkPrintOrderMini({
-      //     orderList: JSON.stringify(ids)
-      //   })
-      //   if (resCheck.status) {
-      //   } else {
-      //     uni.hideLoading()
-      //     uni.showModal({
-      //       title: '提示',
-      //       content: resCheck.message,
-      //       showCancel: false,
-      //       cancelColor: '#333333',
-      //       confirmColor: '#0659EE'
-      //     })
-      //     return
-      //   }
-      // }
       this.$emit('openEface', {
         data: printData,
         isGetMail: false,
         isBatchPrint: this.checked && this.checked.length > 1
       })
-      // try {
-      //   this.efaceList = []
-      //   this.daishouMoney = ''
-      //   this.baojiaMoney = ''
-      //   this.daofuMoney = ''
-      //   // const shareAccount = await queryShareAccount({
-      //   //     shareSheetUseDto: JSON.stringify({
-      //   // 		useUserId: app.globalData.store.getters.userId
-      //   // 	})
-      //   // });
-      //   // let shareFaceList = [];
-      //   // if (shareAccount.status) {
-      //   //     shareFaceList = shareAccount.result || [];
-      //   // }
-      //   let params = {}
-      //   if (plateFormId !== 'TaoBao') {
-      //     if (resCheck.result && resCheck.result.eorderType) {
-      //       params.eorderType = resCheck.result.eorderType
-      //     }
-      //     if (resCheck.result && resCheck.result.expressNo) {
-      //       params.expressNo = resCheck.result.expressNo
-      //     }
-      //   } else {
-      //     params.platformId = plateFormId
-      //   }
-      //   console.log('platformIdList', platformIdList)
-      //   params.platformIdList = JSON.stringify(platformIdList)
-      //   const res = await getUserElectrialInfoMini({
-      //     callChannel: 'miniApp',
-      //     ...params
-      //   })
-      //   // const res = await getUserElectrialInfoMini({
-      //   // 	eorderType: resCheck.result ? resCheck.result.eorderType ? resCheck.result.eorderType : '' : '',
-      //   // 	expressNo: resCheck.result ? resCheck.result.expressNo ? resCheck.result.expressNo : '' : ''
-      //   // });
-      //   uni.hideLoading()
-      //   if (res.status) {
-      //     // const shareFace =  shareFaceList.filter(item => { return item.sheetType === 1}).map(i => {
-      //     // 	return {...i, type: 'puShare'}
-      //     // })
-      //     // const courierShare =  shareFaceList.filter(item => { return item.sheetType !== 1}).map(i => {
-      //     // 	return {...i, type: 'xieShare'}
-      //     // })
-      //     const offlineSheetInfoList = res.result.offlineSheetInfoList.map(item => {
-      //       return { ...item, type: 'pu' }
-      //     })
-      //     const customerProtocolInfos = res.result.customerProtocolInfos.map(item => {
-      //       return { ...item, type: 'xie' }
-      //     })
-      //     const taoBaoSheetInfoResponse = res.result.taoBaoSheetInfoResponse.taoBaoSheetInfo4PrintVOS.map(item => {
-      //       return { ...item, type: 'cainiao' }
-      //     })
-      //     const efaceList = [...offlineSheetInfoList, ...customerProtocolInfos, ...taoBaoSheetInfoResponse]
-      //     if (efaceList.length === 0) {
-      //       uni.showModal({
-      //         title: '提示',
-      //         content: '您还没有可以使用的中通快递电子面单账号，请先设置电子面单账号',
-      //         confirmText: '新增网点',
-      //         cancelText: '添快递员',
-      //         cancelColor: '#333333',
-      //         confirmColor: '#0659EE',
-      //
-      //         success(res) {
-      //           if (res.confirm) {
-      //             uni.navigateTo({
-      //               url: `/pagesPackage/center/page/eFaceAccount/eFaceAccount`
-      //             })
-      //           } else if (res.cancel) {
-      //             uni.navigateTo({
-      //               url: `/pagesPackage/staffList/staffList`
-      //             })
-      //           }
-      //         }
-      //       })
-      //       return false
-      //     }
-      //     this.efaceList = efaceList
-      //     if (plate.length === 1) {
-      //       if (plate[0] === '线下订单') {
-      //         this.isPlateForm = false
-      //       } else {
-      //         this.isPlateForm = true
-      //       }
-      //     } else if (plate.length > 1) {
-      //       this.isPlateForm = false
-      //     }
-      //     this.efaceShow = true
-      //     this.popType = 'direct'
-      //   } else {
-      //     uni.showToast({
-      //       title: res.message,
-      //       icon: 'none',
-      //       mask: true
-      //     })
-      //   }
-      // } catch (e) {
-      //   uni.hideLoading()
-      //   // console.warn('获取面单', e);
-      // }
-
-      // const index = parseInt(e.currentTarget.dataset.ind);
-      // // const item = this.lists[index];
-      // this.selectIndex = index
-      // if (index || index === 0) {
-      // 	// 打印
-      // 	this.printOrder(true, index);
-      // } else {
-      // 	// 打印
-      // 	this.printOrder(false);
-      // }
-      // this.queryUserPrintPrivacySetting()
     },
 
     // 打开偏好设置弹窗（打印设置事件）
@@ -2662,20 +1105,14 @@ export default {
         showSubmitCourier: '0'
       })
       that.closeHobby()
-      // let params = {
-      // 	mode: '0',
-      // 	preferenceValue: '0'
-      // };
-      // setUserHobby({
-      // 	request: JSON.stringify(params)
-      // }).then(function(res) {
-      // 	that.setData({
-      // 		showSubmitCourier: '0'
-      // 	});
-      // 	that.closeHobby();
-      // });
     },
-
+    submitBillCode() {
+      var that = this
+      that.setData({
+        showSubmitCourier: '4'
+      })
+      that.closeHobby()
+    },
     // 偏好设置提交给供货商
     submitSupplierHobbySet: function() {
       var that = this
@@ -2683,381 +1120,6 @@ export default {
         showSubmitCourier: '3'
       })
       that.closeHobby()
-      // let params = {
-      // 	mode: '0',
-      // 	preferenceValue: '3'
-      // };
-      // setUserHobby({
-      // 	request: JSON.stringify(params)
-      // }).then(function(res) {
-      // 	that.setData({
-      // 		showSubmitCourier: '3'
-      // 	});
-      // 	that.closeHobby();
-      // });
-    },
-
-    // 批量提交给快递员
-    onBatSubmit: async function(arr, agentOrderCount) {
-      if (arr.length > 20) {
-        uni.showModal({
-          title: '提示',
-          content: '一次最多可批量提交20单',
-          showCancel: false,
-          cancelColor: '#333333',
-          confirmColor: '#0659EE'
-        })
-      }
-      uni.showLoading()
-      const res = await zztOrderNumberBat({
-        orders: JSON.stringify({
-          orderNumbersVO: arr
-        }),
-        version: '4'
-      })
-      uni.hideLoading()
-      if (res.status) {
-        let errMessage = '订单提交成功' + res.result.successCount + '条，失败' + res.result.failCount + '条'
-        let params = {
-          title: '提示',
-          showCancel: false,
-          cancelColor: '#333333',
-          confirmColor: '#0659EE'
-        }
-
-        if (Number(res.result.failCount) > 0) {
-          if (res.result.failList[0].message.indexOf('面单余额已用完') === -1) {
-            errMessage += '\n原因:' + res.result.failList[0].message
-          } else {
-            errMessage = res.result.failList[0].message
-            params.cancelText = '拨打电话'
-            params.cancelColor = '#333333'
-            params.showCancel = true
-
-            params.success = modalRes => {
-              if (modalRes.confirm) {
-                //
-              } else if (modalRes.cancel) {
-                uni.makePhoneCall({
-                  phoneNumber: res.result.failList[0].staffMobile
-                })
-              }
-            }
-          }
-
-          params.content = errMessage
-          uni.showModal(params)
-        } else {
-          //提交成功落地页
-          const url = `/my/submitResult/index?navigationTitle=提交结果&title=订单已提交到快递员&successNum=${
-            res.result.successCount
-          }&failNum=${parseInt(res.result.failCount) + agentOrderCount}`
-          uni.navigateTo({
-            url: agentOrderCount > 0 ? url + '&errorMessage=已提交给供货商的订单不可提再交给快递员' : url
-          })
-        }
-
-        this.setData({
-          isDirectSubmitCourier: false,
-          courierIndex: null
-        }) // 刷新页面
-        // this.triggerEvent('refresh', '')
-
-        this.onPullDownRefreshEvent()
-      } else {
-        if (res.message.indexOf('未实名') > -1) {
-          uni.showModal({
-            title: '温馨提示',
-            content: `您的实名信息已失效，请重新
-填写实名信息`,
-            cancelText: '取消',
-            confirmText: '去实名',
-            cancelColor: '#333333',
-            confirmColor: '#0659EE',
-            success: function(res) {
-              if (res.confirm) {
-                app.globalData.putPreloadData(
-                  'apply',
-                  Promise.all([
-                    getStaffInfoByCode({
-                      request: JSON.stringify({
-                        staffCode: arr[0].empCode
-                      })
-                    }),
-                    getCustomerUserInfo()
-                  ])
-                )
-                app.globalData.query = {}
-                uni.navigateTo({
-                  url: `/pagesPackage/applyAgreement/applyAgreement?staffCode=${arr[0].empCode}&from=realName`
-                })
-              } else if (res.cancel) {
-              }
-            }
-          })
-          return
-        }
-
-        uni.showModal({
-          title: '提示',
-          content: res.message,
-          showCancel: false,
-          cancelColor: '#333333',
-          confirmColor: '#0659EE'
-        })
-      }
-    },
-
-    // 选择快递员
-    isSelectSubmitCourier: function(e) {
-      this.courierVisible = false
-      try {
-        const arr = []
-        var agentOrderCount = 0 // 已提交给供货商的订单数量
-
-        const courierConfig = this.courierList[this.selectCourier]
-        // const appreciationList = this.courierList[this.selectCourier].segmentInfo.serviceInfos.filter(item => {
-        // 	return item.isSelected;
-        // });
-        const appreciationList = []
-        const serviceInfos = this.courierList[this.selectCourier].segmentInfo
-          ? this.courierList[this.selectCourier].segmentInfo.serviceInfos || []
-          : []
-        serviceInfos.forEach(item => {
-          if (item.serviceType === 12 && this.daishouMoney) {
-            appreciationList.push({
-              serviceCode: item.serviceCode,
-              serviceName: item.serviceName,
-              serviceType: item.serviceType,
-              apperciationParmValue: this.daishouMoney,
-              apperciationParmType: null
-            })
-          } else if (item.serviceType === 13 && this.daofuMoney) {
-            appreciationList.push({
-              serviceCode: item.serviceCode,
-              serviceName: item.serviceName,
-              serviceType: item.serviceType,
-              apperciationParmValue: this.daofuMoney,
-              apperciationParmType: null
-            })
-          } else if (item.serviceType === 14 && this.baojiaMoney) {
-            appreciationList.push({
-              serviceCode: item.serviceCode,
-              serviceName: item.serviceName,
-              serviceType: item.serviceType,
-              apperciationParmValue: this.baojiaMoney,
-              apperciationParmType: null
-            })
-          } else if (item.isSelected) {
-            appreciationList.push({
-              serviceCode: item.serviceCode,
-              serviceName: item.serviceName,
-              serviceType: item.serviceType,
-              apperciationParmValue: null,
-              apperciationParmType: null
-            })
-          }
-        })
-        if (this.isDirectSubmitCourier) {
-          arr.push({
-            orderNumber: this.lists[this.courierIndex].tid,
-            payType: courierConfig.payType ? courierConfig.payType.toString() : '3',
-            empCode: courierConfig.staffCode,
-            staffName: courierConfig.staffName,
-            appreciationParmInfos: appreciationList,
-            status: '0'
-          })
-        } else {
-          let plate = []
-          let express = []
-          this.checked.map((item, index) => {
-            if (item) {
-              if (this.lists[index].agentStatus === 1 || this.lists[index].agentStatus === 3) {
-                agentOrderCount++
-              } else if (this.lists[index].platStatus !== '0' && this.lists[index].platStatus !== '1') {
-                express.push(this.lists[index].expressNo)
-                plate.push(this.lists[index].plateFormID)
-                arr.push({
-                  orderNumber: this.lists[index].tid,
-                  payType: courierConfig.payType ? courierConfig.payType.toString() : '3',
-                  empCode: courierConfig.staffCode,
-                  staffName: courierConfig.staffName,
-                  appreciationParmInfos: appreciationList,
-                  status: '0'
-                })
-              }
-            }
-          })
-          express = Array.from(new Set(express))
-          plate = Array.from(new Set(plate))
-          if (express.length > 1) {
-            uni.showModal({
-              title: '提示',
-              content: '请选择相同物流公司的订单进行批量操作',
-              showCancel: false,
-              cancelColor: '#333333',
-              confirmColor: '#0659EE'
-            })
-            return
-          }
-          // if (plate.lenth === 1) {
-          // 	if (plate[0] === '线下订单') {
-          // 		this.isPlateForm = false;
-          // 	} else {
-          // 		this.isPlateForm = true;
-          // 	}
-          // } else if (plate.length > 1) {
-          // 	this.isPlateForm = true;
-          // }
-        }
-
-        if (this.printAll === arr.length || this.isDirectSubmitCourier) {
-          this.onBatSubmit(arr, agentOrderCount)
-        } else {
-          if (this.printAll === agentOrderCount) {
-            uni.showModal({
-              title: '提示',
-              content: '您的订单已提交给供货商，不可提交给快递员',
-              showCancel: false,
-              cancelColor: '#333333',
-              confirmColor: '#0659EE'
-            })
-            return
-          }
-
-          uni.showModal({
-            title: '提示',
-            content:
-              arr.length == 0 ? '选择的订单已经提交给业务员' : '部分订单已提交给快递员，仅将未操作的订单提交给快递员',
-            cancelColor: '#333333',
-            confirmColor: '#0659EE',
-            success: async resp => {
-              if (resp.confirm && arr.length != 0) {
-                this.onBatSubmit(arr, agentOrderCount)
-              } else if (resp.cancel) {
-                // console.log('用户点击取消')
-              }
-            }
-          })
-        }
-      } catch (e) {
-        // console.warn('提交给快递员', e);
-      }
-    },
-
-    // 协议快递员的状态判断
-    protocolDetailsByUserValid: async function() {
-      var that = this
-      this.courierList = []
-      const res = await getUserElectrialInfoMini({
-        callChannel: 'miniApp'
-      })
-
-      if (res.status) {
-        if (res.result.customerProtocolInfos.length === 0) {
-          uni.showModal({
-            title: '提示',
-            content: '你还没有与快递员建立协议关系，无法进行【提交给快递员】设置。如何与快递员建立协议关系？',
-            confirmText: '操作指南',
-            cancelColor: '#333333',
-            confirmColor: '#0659EE',
-
-            success(res) {
-              if (res.confirm) {
-                that.closeHobby()
-                uni.navigateTo({
-                  url: `/pages/index/page/h5view/h5view?url=${encodeURIComponent(helpUrl)}`
-                })
-              } else if (res.cancel) {
-                that.closeHobby()
-              }
-            }
-          })
-          return false
-        }
-        if (res.result.customerProtocolInfos.length === 1 && res.result.customerProtocolInfos[0].shareFlag) {
-          uni.showModal({
-            title: '提示',
-            content: '你还没有与快递员建立协议关系，无法进行【提交给快递员】设置。如何与快递员建立协议关系？',
-            confirmText: '操作指南',
-            cancelColor: '#333333',
-            confirmColor: '#0659EE',
-
-            success(res) {
-              if (res.confirm) {
-                that.closeHobby()
-                uni.navigateTo({
-                  url: `/pages/index/page/h5view/h5view?url=${encodeURIComponent(helpUrl)}`
-                })
-              } else if (res.cancel) {
-                that.closeHobby()
-              }
-            }
-          })
-          return false
-        }
-        if (res.result.customerProtocolInfos.length >= 1) {
-          if (res.result.customerProtocolInfos[0].status === 0) {
-            uni.showModal({
-              title: '提示',
-              content: '你发起与快递员协议申请正处于审核状态，无法进行【提交给快递员】设置。是否去提醒快递员审核？',
-              confirmText: '去提醒',
-              cancelColor: '#333333',
-              confirmColor: '#0659EE',
-
-              success(res) {
-                if (res.confirm) {
-                  that.closeHobby()
-                  uni.navigateTo({
-                    url: '/pagesPackage/staffList/staffList'
-                  })
-                } else if (res.cancel) {
-                  that.closeHobby()
-                }
-              }
-            })
-            return false
-          } else if (
-            res.result.customerProtocolInfos[0].status === 2 ||
-            res.result.customerProtocolInfos[0].status === 3
-          ) {
-            uni.showModal({
-              title: '提示',
-              content:
-                '你发起与快递员协议申请审核未通过/已终止合作，无法进行【提交给快递员】设置。是否去去查看申请详情？',
-              confirmText: '去查看',
-              cancelColor: '#333333',
-              confirmColor: '#0659EE',
-
-              success(res) {
-                if (res.confirm) {
-                  that.closeHobby()
-                  uni.navigateTo({
-                    url: '/pagesPackage/staffList/staffList'
-                  })
-                } else if (res.cancel) {
-                  that.closeHobby()
-                }
-              }
-            })
-            return false
-          }
-
-          // const courierlist = [];
-          // res.result.customerProtocolInfos.map((item, index) => {
-          // 	if (item.status === 1) {
-          // 		courierlist.push(item);
-          // 	}
-          // });
-          this.setData({
-            courierList: res.result.customerProtocolInfos.filter(i => {
-              return !(i && i.shareFlag)
-            })
-          })
-          return true
-        }
-      } else {
-      }
     },
 
     // 提交给快递员
@@ -3101,14 +1163,6 @@ export default {
         return
       }
       const that = this
-      //  if (wx.getLocalIPAddress) {
-      // wx.getLocalIPAddress({
-      //   success(res) {
-      //     console.log('getLocalIPAddress', res)
-      //     that.localIp = res.localip
-      //   }
-      // })
-      //  }
       uni.showLoading({
         title: '加载中...',
         mask: true
@@ -3387,48 +1441,6 @@ export default {
       this.efaceList.forEach(element => {
         this.$set(element, 'isShangRight', false)
       })
-    },
-    shareTips(item) {
-      // const that = this
-      if (item.isShangRight) {
-        item.isShangRight = false
-        return
-      }
-      this.blurTooltip()
-      if (!item.shareFlag) {
-        return
-      }
-      uni.showLoading()
-      const params = {
-        electronicAccount: item.type === 'xie' ? item.staffCode : item.companyId || '',
-        expressNo: item.type === 'xie' ? 'ZTO' : item.expressNo || '',
-        siteCode: item.type === 'xie' ? null : item.siteCode || '',
-        eorderType: item.type === 'xie' ? 4 : item.sheetType,
-        vendorCode: item.vendorCode,
-        shopId: item.shopCode
-      }
-      getShareElectronicAccountAmountApi(params)
-        .then(res => {
-          uni.hideLoading()
-          if (res.status && res.result) {
-            item.contentRight = res.result.tip || ''
-            item.isShangRight = !!item.contentRight
-          } else {
-            uni.showToast({
-              title: res.message,
-              icon: 'none',
-              mask: true
-            })
-          }
-        })
-        .catch(err => {
-          uni.hideLoading()
-          uni.showToast({
-            title: err.message,
-            icon: 'none',
-            mask: true
-          })
-        })
     }
   },
   /* 就是👇这句 记得加上 ❗️❗️ */
