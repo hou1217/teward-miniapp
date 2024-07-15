@@ -53,31 +53,31 @@
                       </view>
                     </view>
                   </view>
-
-                  <view class="account-count">
-                    <span>{{ item.electronicAmountStr }}</span>
-                    <zto-tooltip
-                      v-if="
-                        item.shareFrom === 1 &&
-                          item.electronicStatusStr === '启用' &&
-                          item.shareStatus !== 2 &&
-                          item.authorizeStatus !== 3
-                      "
-                      ref="tooltip3"
-                      class="account-count-wen"
-                      :content="item.contentRight"
-                      placement="top-end"
-                      :visible.sync="item.isShangRight"
-                    >
-                      <image
-                        class="account-count-img"
-                        src="https://fscdn.zto.com/fs41/M0B/12/94/CgRRbWTsFN6AKEtxAAAGoumuHDk486.png"
-                        mode="aspectFit"
-                        @tap.stop="shareTips(item)"
-                      ></image>
-                    </zto-tooltip>
-                  </view>
                 </view>
+                <view class="account-count">
+                  <span>{{ item.electronicAmountStr }}</span>
+                  <zto-tooltip
+                    v-if="
+                      item.shareFrom === 1 &&
+                        item.electronicStatusStr === '启用' &&
+                        item.shareStatus !== 2 &&
+                        item.authorizeStatus !== 3
+                    "
+                    ref="tooltip3"
+                    class="account-count-wen"
+                    :content="item.contentRight"
+                    placement="top-start"
+                    :visible.sync="item.isShangRight"
+                  >
+                    <image
+                      class="account-count-img"
+                      src="https://fscdn.zto.com/fs41/M0B/12/94/CgRRbWTsFN6AKEtxAAAGoumuHDk486.png"
+                      mode="aspectFit"
+                      @tap.stop="shareTips(item)"
+                    ></image>
+                  </zto-tooltip>
+                </view>
+                <view class="account-name">名称：{{ item.shopName || item.customerName || '-' }}</view>
               </view>
             </view>
             <view class="account-bottom">
@@ -120,30 +120,31 @@
                       </view>
                     </view>
                   </view>
-                  <view class="account-count">
-                    <span>{{ item.electronicAmountStr }}</span>
-                    <zto-tooltip
-                      v-if="
-                        item.shareFrom === 1 &&
-                          item.electronicStatusStr === '合作中' &&
-                          item.shareStatus !== 2 &&
-                          item.authorizeStatus !== 3
-                      "
-                      ref="tooltip3"
-                      class="account-count-wen"
-                      :content="item.contentRight"
-                      placement="top-end"
-                      :visible.sync="item.isShangRight"
-                    >
-                      <image
-                        class="account-count-img"
-                        src="https://fscdn.zto.com/fs41/M0B/12/94/CgRRbWTsFN6AKEtxAAAGoumuHDk486.png"
-                        mode="aspectFit"
-                        @tap.stop="shareTips(item)"
-                      ></image>
-                    </zto-tooltip>
-                  </view>
                 </view>
+                <view class="account-count">
+                  <span>{{ item.electronicAmountStr }}</span>
+                  <zto-tooltip
+                    v-if="
+                      item.shareFrom === 1 &&
+                        item.electronicStatusStr === '合作中' &&
+                        item.shareStatus !== 2 &&
+                        item.authorizeStatus !== 3
+                    "
+                    ref="tooltip3"
+                    class="account-count-wen"
+                    :content="item.contentRight"
+                    placement="top-start"
+                    :visible.sync="item.isShangRight"
+                  >
+                    <image
+                      class="account-count-img"
+                      src="https://fscdn.zto.com/fs41/M0B/12/94/CgRRbWTsFN6AKEtxAAAGoumuHDk486.png"
+                      mode="aspectFit"
+                      @tap.stop="shareTips(item)"
+                    ></image>
+                  </zto-tooltip>
+                </view>
+                <view class="account-name">名称：{{ item.shopName || item.customerName || '-' }}</view>
               </view>
             </view>
             <view class="account-bottom">
@@ -181,31 +182,31 @@
                       </view>
                     </view>
                   </view>
-
-                  <view class="account-count">
-                    <span>{{ item.electronicAmountStr }}</span>
-                    <zto-tooltip
-                      v-if="
-                        item.shareFrom === 1 &&
-                          item.electronicStatusStr === '启用' &&
-                          item.shareStatus !== 2 &&
-                          item.authorizeStatus !== 3
-                      "
-                      ref="tooltip3"
-                      class="account-count-wen"
-                      :content="item.contentRight"
-                      placement="top-end"
-                      :visible.sync="item.isShangRight"
-                    >
-                      <image
-                        class="account-count-img"
-                        src="https://fscdn.zto.com/fs41/M0B/12/94/CgRRbWTsFN6AKEtxAAAGoumuHDk486.png"
-                        mode="aspectFit"
-                        @tap.stop="shareTips(item)"
-                      ></image>
-                    </zto-tooltip>
-                  </view>
                 </view>
+                <view class="account-count">
+                  <span>{{ item.electronicAmountStr }}</span>
+                  <zto-tooltip
+                    v-if="
+                      item.shareFrom === 1 &&
+                        item.electronicStatusStr === '启用' &&
+                        item.shareStatus !== 2 &&
+                        item.authorizeStatus !== 3
+                    "
+                    ref="tooltip3"
+                    class="account-count-wen"
+                    :content="item.contentRight"
+                    placement="top-start"
+                    :visible.sync="item.isShangRight"
+                  >
+                    <image
+                      class="account-count-img"
+                      src="https://fscdn.zto.com/fs41/M0B/12/94/CgRRbWTsFN6AKEtxAAAGoumuHDk486.png"
+                      mode="aspectFit"
+                      @tap.stop="shareTips(item)"
+                    ></image>
+                  </zto-tooltip>
+                </view>
+                <view class="account-name">名称：{{ item.shopName || item.customerName || '-' }}</view>
               </view>
             </view>
             <view class="account-bottom">
@@ -272,10 +273,11 @@
                               </view>
                             </view>
                           </view>
-                          <view class="account-count">
-                            {{ item.electronicAmountStr }}
-                          </view>
                         </view>
+                        <view class="account-count">
+                          {{ item.electronicAmountStr }}
+                        </view>
+                        <view class="account-name">名称：{{ item.shopName || item.customerName || '-' }}</view>
                       </view>
                     </view>
                     <view class="account-bottom">
@@ -325,8 +327,9 @@
                               </view>
                             </view>
                           </view>
-                          <view class="account-count">{{ item.electronicAmountStr }} </view>
                         </view>
+                        <view class="account-count">{{ item.electronicAmountStr }} </view>
+                        <view class="account-name">名称：{{ item.shopName || item.customerName || '-' }}</view>
                       </view>
                     </view>
                     <view v-if="item.shareFrom !== 3" class="account-bottom">
@@ -429,8 +432,9 @@
                               </view>
                             </view>
                           </view>
-                          <view class="account-count">{{ item2.electronicAmountStr }} </view>
                         </view>
+                        <view class="account-count">{{ item2.electronicAmountStr }} </view>
+                        <view class="account-name">名称：{{ item.shopName || item.customerName || '-' }}</view>
                       </view>
                       <view class="btn-box-right">
                         <button
@@ -1715,17 +1719,22 @@ export default {
         .account-companyId {
           font-size: 26rpx;
           font-weight: 400;
+          padding-top: 6rpx;
           color: #999999;
         }
-
+        .account-name {
+          font-size: 28rpx;
+          padding-top: 6rpx;
+          color: #333333;
+        }
         .account-count {
           font-size: 26rpx;
           font-weight: 400;
           color: #333333;
+          padding-top: 6rpx;
           display: flex;
           flex-direction: row;
           align-items: center;
-          justify-content: flex-end;
         }
 
         .account-count-img {

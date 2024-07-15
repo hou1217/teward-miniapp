@@ -2,6 +2,7 @@
   <view class="prepayment">
     <view v-if="walletList.length > 0" class="preList">
       <view v-for="(item, index) in walletList" :key="index" class="preone" @click="goUseDeatil(item)">
+        <view v-if="item.tipsLabel" class="preone-disable">{{ item.tipsLabel }}</view>
         <view class="pretitle">{{ item.customerName }}（{{ item.siteName }}）</view>
         <view class="premount">
           <text>￥{{ item.balanceMoney }}</text>
@@ -32,6 +33,17 @@
               ></image>
             </zto-tooltip>
           </view>
+          <view v-if="item.showPayForElectronicAccount" class="btns">
+            <button
+              class="account-btn"
+              :class="item.status !== 0 ? 'account-btn-disabled' : ''"
+              type="default"
+              plain="true"
+              @tap.stop.prevent="toBuySheet(item)"
+            >
+              购买面单
+            </button>
+          </view>
         </view>
       </view>
     </view>
@@ -53,6 +65,7 @@
 </template>
 
 <script>
+import { fullLinkTipsEnum } from '@/constants/constants'
 import listEmpty from './listEmpty'
 import { prePayWalletQueryList } from '@/api/prepayment/prepayment'
 import bottomSubmit from '@/components/newBottomSubmit/newBottomSubmit'
@@ -99,12 +112,23 @@ export default {
       })
     },
     async queryList() {
+      const that = this
       try {
         const { status, result } = await prePayWalletQueryList({})
         if (status) {
-          this.walletList = result || []
+          const list = result.map(element => {
+            const item = that.fullLinkTips(element)
+            return { ...element, ...item }
+          })
+          that.walletList = list || []
         }
       } catch (error) {}
+    },
+    fullLinkTips(item) {
+      const obj = fullLinkTipsEnum.find(element => {
+        return element.status === item.status
+      })
+      return obj || {}
     },
     submit() {
       uni.navigateTo({
@@ -116,11 +140,32 @@ export default {
       uni.navigateTo({
         url: `/my/prepayment/useHistory/index?customerCode=${item.customerCode}&walletList=${walletList}`
       })
+    },
+    toBuySheet(item) {
+      if (item.status !== 0) {
+        uni.showModal({
+          title: '提示',
+          content: item.buySheetTips || '',
+          confirmText: '我知道了',
+          showCancel: false,
+          confirmColor: '#006aff',
+          success(res) {
+            if (res.confirm) {
+            } else if (res.cancel) {
+            }
+          }
+        })
+        return
+      }
+      uni.navigateTo({
+        url: `/pages/buySheet/buySheet?from=prepayList`
+      })
     }
   }
 }
 </script>
 <style lang="scss" scoped>
+@import '@/scss/themeVar.scss';
 .prepayment {
   width: 100%;
   padding: 30rpx 20rpx;
@@ -147,9 +192,22 @@ export default {
       width: 100%;
       background: #ffffff;
       border-radius: 24rpx;
-      padding: 32rpx 28rpx;
+      padding: 32rpx 28rpx 20rpx 28rpx;
       box-sizing: border-box;
       margin-bottom: 20rpx;
+      position: relative;
+      .preone-disable {
+        position: absolute;
+        width: 100rpx;
+        height: 40rpx;
+        font-size: 28rpx;
+        text-align: center;
+        right: 0;
+        top: 0;
+        border-radius: 0 24rpx 0 24rpx;
+        background: rgba(245, 36, 46, 0.1);
+        color: rgba(245, 36, 46, 1);
+      }
       .pretitle {
         width: 100%;
         font-size: 24rpx;
@@ -199,6 +257,28 @@ export default {
             width: 30rpx;
             height: 30rpx;
             margin-left: 8rpx;
+          }
+        }
+      }
+      .btns {
+        .account-btn {
+          float: right !important;
+          display: block !important;
+          min-width: 150rpx;
+          font-size: 24rpx !important;
+          height: 60rpx !important;
+          line-height: 58rpx !important;
+          padding: 0 20rpx !important;
+          box-sizing: border-box;
+          font-weight: 400;
+          color: #006aff;
+          border-radius: 30rpx !important;
+          border: 1rpx solid #006aff !important;
+          background: #fff;
+          &.account-btn-disabled {
+            border: 1rpx solid #ededed !important;
+            color: #1f2835 !important;
+            background: #f2f3f5 !important;
           }
         }
       }

@@ -13,7 +13,7 @@ export const wxPay = {
   onLoad() {},
   methods: {
     // 充值
-    onCharge(tradeNo) {
+    onCharge(tradeNo, payType) {
       const that = this
       uni.showLoading({
         title: '加载中...',
@@ -21,7 +21,7 @@ export const wxPay = {
       })
 
       return new Promise((resolve, reject) => {
-        toAppPay({ payType: 2, orderNo: tradeNo })
+        toAppPay({ payType: payType, orderNo: tradeNo })
           .then(async payRes => {
             if (payRes.status) {
               const paydes = await that.goPay(payRes)
