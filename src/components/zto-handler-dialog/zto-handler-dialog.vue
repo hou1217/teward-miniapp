@@ -1,6 +1,10 @@
 <template>
   <uni-popup ref="dialog" type="center" :maskClick="maskClick" @change="handleChange">
     <view class="zto-dialog">
+      <view class="advertising-close" @tap="close">
+        <view class="line x"></view>
+        <view class="line y"></view>
+      </view>
       <view class="title">
         <view class="text">{{ title }}</view>
       </view>
@@ -189,6 +193,7 @@ export default {
 @import '@/scss/themeVar.scss';
 
 .zto-dialog {
+  position: relative;
   background: #fff;
   border-radius: $--border-radius-md;
   width: 630rpx;
@@ -261,6 +266,27 @@ export default {
           color: #999da3;
           margin-top: 12rpx;
         }
+      }
+    }
+  }
+  .advertising-close {
+    width: 52rpx;
+    height: 52rpx;
+    position: absolute;
+    top: 8rpx;
+    right: 8rpx;
+    .line {
+      width: 32rpx;
+      height: 3rpx;
+      position: absolute;
+      left: 13rpx;
+      top: 25rpx;
+      background: #999999;
+      &.x {
+        transform: rotate(45deg);
+      }
+      &.y {
+        transform: rotate(-45deg);
       }
     }
   }

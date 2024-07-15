@@ -114,8 +114,8 @@ export default {
           packageCount: 1,
           weight: 1,
           remark: '',
-          getObjectInfo: '1单1kg生活用品',
-          goodsInfo: { weight: 1, goodsType: '生活用品', packageCount: 1 }
+          getObjectInfo: '1单1kg',
+          goodsInfo: { weight: 1, goodsType: '', packageCount: 1 }
         }
       ],
 
@@ -133,8 +133,8 @@ export default {
       binding: '',
       canSubmit: false,
       modelGoodsInfo: {
-        getObjectInfo: '1单1kg生活用品',
-        goodsInfo: { weight: 1, goodsType: '生活用品', packageCount: 1 }
+        getObjectInfo: '1单1kg',
+        goodsInfo: { weight: 1, goodsType: '', packageCount: 1 }
       } // 默认物品信息
     }
   },
@@ -492,15 +492,12 @@ export default {
           buyerMobile: item.phone,
           buyerPhone: item.phone,
           buyerMessage: item.remark,
-          goodInfos: {
-            productName: goods.goodsType,
-            quantity: goods.packageCount,
-            weight: goods.weight
-          },
+          parcelNumber: goods.packageCount,
+          parcelWeight: goods.weight,
           orderIncrementInfo: {
-            collectionMoney: goods.daishouMoney,
-            freightMoney: goods.baojiaMoney,
-            topayMoney: goods.daofuMoney
+            collectionMoney: goods.daishouMoney || null,
+            freightMoney: goods.baojiaMoney || null,
+            topayMoney: goods.daofuMoney || null
           }
         }
       })

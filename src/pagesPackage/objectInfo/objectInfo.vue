@@ -2,17 +2,19 @@
   <view class="container">
     <view class="topLines"></view>
     <view class="goods">
-      <view class="goods-title">物品类型</view>
-      <goods-type-info
-        ref="goodsTypeInfo"
-        :currentGoodsType="currentGoodsType"
-        :currentGoodsValue="currentGoodsValue"
-        :otherGoodsType="otherGoodsType"
-        :otherGoodsTypeFocus="otherGoodsTypeFocus"
-        :goodsTypeList="goodsTypeList"
-        @onChangeGoodsType="onChangeGoodsType"
-        @input="onInputOtherGoodsType"
-      ></goods-type-info>
+      <template v-if="from !== 'viewShare'">
+        <view class="goods-title">物品类型</view>
+        <goods-type-info
+          ref="goodsTypeInfo"
+          :currentGoodsType="currentGoodsType"
+          :currentGoodsValue="currentGoodsValue"
+          :otherGoodsType="otherGoodsType"
+          :otherGoodsTypeFocus="otherGoodsTypeFocus"
+          :goodsTypeList="goodsTypeList"
+          @onChangeGoodsType="onChangeGoodsType"
+          @input="onInputOtherGoodsType"
+        ></goods-type-info>
+      </template>
       <view class="goods-title">物品数量</view>
       <view class="wcount marginOne">
         <view class="baoguo">包裹数量</view>
@@ -456,7 +458,7 @@ export default {
               goodsType === this.goodsTypeList.length - 1 ? otherGoodsType : this.goodsTypeList[goodsType].value,
             packageCount
           }
-          const getObjectInfo = this.getObjectInfo(goodsInfo)
+          const getObjectInfo = this.getObjectInfo(goodsInfo, this.from)
           const receives = lastPage.data.receive || []
           receives[this.index].getObjectInfo = getObjectInfo
           receives[this.index].goodsInfo = goodsInfo
@@ -472,10 +474,12 @@ export default {
         })
       }, 600)
     },
-    getObjectInfo(goodsInfo) {
+    getObjectInfo(goodsInfo, from) {
       const { packageCount, weight, goodsType, daishouMoney, baojiaMoney, daofuMoney } = goodsInfo
       if (goodsType && weight) {
-        const str1 = `${packageCount}单 ${weight}kg ${goodsType}`
+        let str1 = `${packageCount}单 ${weight}kg ${goodsType}`
+        // 邀请下单不需要物品类型
+        if (from === 'viewShare') str1 = `${packageCount}单 ${weight}kg`
         const str2 = daishouMoney ? `代收${daishouMoney}元` : ''
         const str3 = baojiaMoney ? `保价${baojiaMoney}元` : ''
         const str4 = daofuMoney ? `到付${daofuMoney}元` : ''

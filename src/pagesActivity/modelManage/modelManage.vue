@@ -138,7 +138,20 @@ export default {
   },
   methods: {
     onMore(item) {
-      this.$set(item, 'showMore', true)
+      // this.$set(item, 'showMore', true)
+      const that = this
+      uni.showActionSheet({
+        itemList: ['编辑', '删除'],
+        itemColor: '#333',
+        success(res) {
+          if (res.tapIndex === 0) {
+            that.onEdit(item)
+          }
+          if (res.tapIndex === 1) {
+            that.onDelete(item)
+          }
+        }
+      })
     },
     async onDelete(item) {
       const that = this
@@ -209,7 +222,7 @@ export default {
     },
     onAddModel() {
       uni.navigateTo({
-        url: `pagesActivity/modifySendCodeModel/modifySendCodeModel`
+        url: `/pagesActivity/modifySendCodeModel/modifySendCodeModel`
       })
     },
     // 初始方法

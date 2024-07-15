@@ -66,7 +66,7 @@
           </view>
           <view class="itemWrap">
             <view class="info" @tap.stop.prevent="goObjectInfo">
-              <text class="label">物品信息及 增值服务</text>
+              <text class="label">物品信息及\n增值服务</text>
               <text v-if="getObjectInfo === 'noResult'" class="changeGoods">请选择</text>
               <text v-else class="service serviceAndIncrement ellipsis-1"> {{ getObjectInfo }} </text>
               <i-icon class="entericon" type="enter" :size="40" color="#999" style="display: flex" />

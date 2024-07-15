@@ -142,7 +142,6 @@ export default {
       }
     })
     this.isBackCheck = false
-    this.queryModelList()
   },
   /**
    * 生命周期函数--监听页面显示
@@ -160,6 +159,7 @@ export default {
       this.firstCreateSendCode()
     }
     this.isBackCheck = true
+    this.queryModelList()
   },
   onUnload() {
     this.isNeedCheckAdress = true
