@@ -33,17 +33,17 @@
               ></image>
             </zto-tooltip>
           </view>
-        </view>
-        <view class="btns" v-if="item.showPayForElectronicAccount">
-          <button
-            class="account-btn"
-            :class="item.status !== 0 ? 'account-btn-disabled' : ''"
-            type="default"
-            plain="true"
-            @tap.stop.prevent="toBuySheet(item)"
-          >
-            购买面单
-          </button>
+          <view class="btns" v-if="item.showPayForElectronicAccount">
+            <button
+              class="account-btn"
+              :class="item.status !== 0 ? 'account-btn-disabled' : ''"
+              type="default"
+              plain="true"
+              @tap.stop.prevent="toBuySheet(item)"
+            >
+              购买面单
+            </button>
+          </view>
         </view>
       </view>
     </view>
@@ -192,7 +192,7 @@ export default {
       width: 100%;
       background: #ffffff;
       border-radius: 24rpx;
-      padding: 32rpx 28rpx;
+      padding: 32rpx 28rpx 20rpx 28rpx;
       box-sizing: border-box;
       margin-bottom: 20rpx;
       position: relative;
@@ -261,23 +261,6 @@ export default {
         }
       }
       .btns {
-        height: 60rpx;
-        width: 100%;
-        margin-top: 50rpx;
-        padding-top: 20rpx;
-        // box-sizing: border-box;
-        position: relative;
-
-        &::before {
-          content: '';
-          position: absolute;
-          left: -28rpx;
-          right: -28rpx;
-          top: 0;
-          z-index: 1;
-          height: 1rpx;
-          border-top: 1rpx solid #ededed;
-        }
         .account-btn {
           float: right !important;
           display: block !important;
