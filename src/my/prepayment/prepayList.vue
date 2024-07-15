@@ -2,7 +2,7 @@
   <view class="prepayment">
     <view v-if="walletList.length > 0" class="preList">
       <view v-for="(item, index) in walletList" :key="index" class="preone" @click="goUseDeatil(item)">
-        <view class="preone-disable" v-if="item.tipsLabel">{{ item.tipsLabel }}</view>
+        <view v-if="item.tipsLabel" class="preone-disable">{{ item.tipsLabel }}</view>
         <view class="pretitle">{{ item.customerName }}（{{ item.siteName }}）</view>
         <view class="premount">
           <text>￥{{ item.balanceMoney }}</text>
@@ -33,17 +33,17 @@
               ></image>
             </zto-tooltip>
           </view>
-        </view>
-        <view class="btns" v-if="item.showPayForElectronicAccount">
-          <button
-            class="account-btn"
-            :class="item.status !== 0 ? 'account-btn-disabled' : ''"
-            type="default"
-            plain="true"
-            @tap.stop.prevent="toBuySheet(item)"
-          >
-            购买面单
-          </button>
+          <view v-if="item.showPayForElectronicAccount" class="btns">
+            <button
+              class="account-btn"
+              :class="item.status !== 0 ? 'account-btn-disabled' : ''"
+              type="default"
+              plain="true"
+              @tap.stop.prevent="toBuySheet(item)"
+            >
+              购买面单
+            </button>
+          </view>
         </view>
       </view>
     </view>
@@ -116,7 +116,7 @@ export default {
       try {
         const { status, result } = await prePayWalletQueryList({})
         if (status) {
-          let list = result.map(element => {
+          const list = result.map(element => {
             const item = that.fullLinkTips(element)
             return { ...element, ...item }
           })
@@ -192,7 +192,7 @@ export default {
       width: 100%;
       background: #ffffff;
       border-radius: 24rpx;
-      padding: 32rpx 28rpx;
+      padding: 32rpx 28rpx 20rpx 28rpx;
       box-sizing: border-box;
       margin-bottom: 20rpx;
       position: relative;
@@ -261,23 +261,6 @@ export default {
         }
       }
       .btns {
-        height: 60rpx;
-        width: 100%;
-        margin-top: 50rpx;
-        padding-top: 20rpx;
-        // box-sizing: border-box;
-        position: relative;
-
-        &::before {
-          content: '';
-          position: absolute;
-          left: -28rpx;
-          right: -28rpx;
-          top: 0;
-          z-index: 1;
-          height: 1rpx;
-          border-top: 1rpx solid #ededed;
-        }
         .account-btn {
           float: right !important;
           display: block !important;
