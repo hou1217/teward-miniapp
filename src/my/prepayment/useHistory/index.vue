@@ -77,8 +77,9 @@
             ><tetx
               >{{ item.dealType === 1 ? '加款-' : '扣款-' }}{{ item.dealDesc }} ￥{{ item.dealType === 1 ? '+' : '-'
               }}{{ item.dealMoney }}</tetx
-            ></view
-          >
+            >
+            <text>余额 ¥{{ item.afterMoney || '-' }} </text>
+          </view>
           <view class="billcode">
             <tetx>运单号 {{ item.billCode || '-' }}</tetx>
           </view>
