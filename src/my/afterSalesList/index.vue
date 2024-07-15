@@ -244,6 +244,15 @@ export default {
     if (options.search) {
       this.search = options.search
     }
+    if (options.range) {
+      this.activeIndex = 2
+      const obj = this.typeFilter('custom', options.range.split(','), 0)
+      // console.log('----obj:', obj)
+      this.selectH = 0
+      this.btnText = obj.text
+      this.range = JSON.parse(JSON.stringify(obj.date))
+      this.dateType = 'custom'
+    }
     this.platform = getPlatform()
   },
   async onShow() {
