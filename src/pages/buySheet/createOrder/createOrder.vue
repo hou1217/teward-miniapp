@@ -137,13 +137,13 @@
           <view class="paytype-name-top">
             <span class="pay-name-left">{{ item.payTypeName }}&nbsp;{{ '' }}</span>
             <span
-              class="name-yu-e"
               v-if="
                 item.payType !== PAY_TYPE_CHANNEL.WEIXIN &&
                   item.payType !== PAY_TYPE_CHANNEL.ALIPAY &&
                   item.payType !== PAY_TYPE_CHANNEL.SETTLEMENTMODE &&
                   item.status !== 'customerNotBind'
               "
+              class="name-yu-e"
             >
               (余额：{{ item.balance || item.balance === 0 ? item.balance : '-' }})</span
             >
@@ -152,12 +152,12 @@
             <span v-for="(subitem, idex) in item.tags" :key="idex" class="tag-item">
               {{ subitem }}
             </span>
-            <span class="tag-item" v-if="getPayTypeStatus(item)">余额不足</span>
+            <span v-if="getPayTypeStatus(item)" class="tag-item">余额不足</span>
           </view>
 
           <view
-            class="paytype-bottom"
             v-if="item.payType === PAY_TYPE_CHANNEL.PRWALLET && (item.accountName || item.siteName)"
+            class="paytype-bottom"
           >
             {{ item.accountName || '' }} | {{ item.siteName || '' }}
           </view>
@@ -716,6 +716,11 @@ export default {
           this.sheetAmount.price = payPrice.unitPrice || payPrice.unitPrice === 0 ? payPrice.unitPrice.toString() : null
           this.sheetAmount.qunantity = this.numChecked
           this.contractSubject = payPrice.contractSubject
+          const payTypeList = payPrice.payTypeList.filter(item => item.payType === this.payTyper)
+          console.log('payTypeList====', payTypeList)
+          if (this.getPayTypeStatus(payTypeList[0])) {
+            this.payTyper = payPrice.payTypeList[0].payType
+          }
         } else {
           uni.showToast({
             title: res.message,
@@ -1101,13 +1106,16 @@ export default {
             url: `/pagesActivity/openCasher/openCasher?url=${encodeURIComponent(payRes.result.nonceStr)}`
           })
         } else {
+          that.paySwitch = true
           uni.showToast({
-            title: message,
+            title: payRes.message,
             icon: 'none',
             mask: true
           })
         }
-        uni.hideLoading()
+        uni.hideLoading({
+          noConflict: true
+        })
       } else if (!orderRes.status && orderRes.statusCode === 501) {
         that.inProgressOrder(orderRes.message)
       } else if (!orderRes.status && orderRes.statusCode === 118) {
