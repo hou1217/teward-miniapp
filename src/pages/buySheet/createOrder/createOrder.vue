@@ -149,19 +149,10 @@
             >
             <!-- <span class="paytype-hint" v-if="item.payType === PAY_TYPE_CHANNEL.ALIPAY">0手续费</span> -->
             <!-- :class="subitem === '推荐' ? 'paytype-hint' : ''" -->
-            <span
-              v-for="(subitem, idex) in item.tags"
-              :key="idex"
-              class="tag-item"
-              :class="
-                item.payType === PAY_TYPE_CHANNEL.ALIPAY || item.payType === PAY_TYPE_CHANNEL.WEIXIN
-                  ? 'paytype-hint'
-                  : ''
-              "
-            >
+            <span v-for="(subitem, idex) in item.tags" :key="idex" class="tag-item">
               {{ subitem }}
             </span>
-            <span v-if="getPayTypeStatus(item)" class="tag-item">余额不足</span>
+            <span v-if="getPayTypeStatus(item)" class="tag-item paytype-hint">余额不足</span>
           </view>
 
           <view
