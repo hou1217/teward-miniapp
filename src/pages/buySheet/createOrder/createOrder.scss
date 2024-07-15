@@ -192,7 +192,7 @@ body {
       border-radius: 24rpx;
       &.paytype-box-gray {
         .paytype-name {
-          color: #999999;
+          color: #C2C4C8;
         }
       }
       .paytype-name {
@@ -221,10 +221,10 @@ body {
             height: 36rpx;
             font-size: 22rpx;
             line-height: 36rpx;
-            color: #999999;
+            color: #C2C4C8;
             text-align: center;
             padding: 0 10rpx;
-            background: rgba(245,36,45,0.1);
+            background: #FAFAFA;
             border-radius: 8rpx;
             margin-left: 8rpx;
             &.paytype-hint {
