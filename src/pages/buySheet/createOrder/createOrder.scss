@@ -189,8 +189,12 @@ body {
       position: relative;
       padding: 0 30rpx;
       background: #fff;
+      border-radius: 24rpx;
       &.paytype-box-gray {
-        background: #f2f3f5 !important;
+        opacity: 0.6;
+        .paytype-name {
+          color: #C2C4C8;
+        }
       }
       .paytype-name {
         // flex: 1;
@@ -218,18 +222,22 @@ body {
             height: 36rpx;
             font-size: 22rpx;
             line-height: 36rpx;
-            color: #F5242D;
+            color: #C2C4C8;
             text-align: center;
             padding: 0 10rpx;
-            background: rgba(245,36,45,0.1);
+            background: #FAFAFA;
             border-radius: 8rpx;
             margin-left: 8rpx;
+            &.hot {
+              background: rgba(245, 36, 45, 0.1);
+              color: #F5242D;
+            }
             &.paytype-hint {
               width: 108rpx;
               height: 36rpx;
               font-size: 22rpx;
               line-height: 36rpx;
-              color: #F5242D;
+              color: #C2C4C8;
               text-align: center;
               background: rgba(245,36,45,0.1);
               border-radius: 18rpx 0px 18rpx 0px;
