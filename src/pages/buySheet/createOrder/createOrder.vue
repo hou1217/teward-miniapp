@@ -1106,6 +1106,7 @@ export default {
       if (orderRes.status && orderRes.result) {
         this.orderNo = orderRes.result
         const payRes = await toAppPay({ orderNo: orderRes.result, payType: this.payTyper })
+        that.paySwitch = true
         if (payRes.status) {
           this.loadUrl = payRes.result.nonceStr
           console.log('payRes=======', payRes.result.nonceStr)
@@ -1113,7 +1114,6 @@ export default {
             url: `/pagesActivity/openCasher/openCasher?url=${encodeURIComponent(payRes.result.nonceStr)}`
           })
         } else {
-          that.paySwitch = true
           uni.showToast({
             title: payRes.message,
             icon: 'none',
