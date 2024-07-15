@@ -2,7 +2,7 @@
   <view class="prepayment">
     <view v-if="walletList.length > 0" class="preList">
       <view v-for="(item, index) in walletList" :key="index" class="preone" @click="goUseDeatil(item)">
-        <view class="preone-disable" v-if="item.tipsLabel">{{ item.tipsLabel }}</view>
+        <view v-if="item.tipsLabel" class="preone-disable">{{ item.tipsLabel }}</view>
         <view class="pretitle">{{ item.customerName }}（{{ item.siteName }}）</view>
         <view class="premount">
           <text>￥{{ item.balanceMoney }}</text>
@@ -33,7 +33,7 @@
               ></image>
             </zto-tooltip>
           </view>
-          <view class="btns" v-if="item.showPayForElectronicAccount">
+          <view v-if="item.showPayForElectronicAccount" class="btns">
             <button
               class="account-btn"
               :class="item.status !== 0 ? 'account-btn-disabled' : ''"
@@ -116,7 +116,7 @@ export default {
       try {
         const { status, result } = await prePayWalletQueryList({})
         if (status) {
-          let list = result.map(element => {
+          const list = result.map(element => {
             const item = that.fullLinkTips(element)
             return { ...element, ...item }
           })
