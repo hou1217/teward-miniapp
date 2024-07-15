@@ -1,47 +1,63 @@
 <template>
   <view class="work-order-list-wrap">
     <view class="work-order-list">
-      <view class="work-order-col">
+      <view v-for="(item, index) in list" :key="index" class="work-order-col">
         <view class="work-order-col-header">
-          <view class="work-order-col-date">2024-07-12</view>
-          <view class="work-order-col-detail" @tap="goAfterSalesList('2024-07-12')">
+          <view class="work-order-col-date">{{ item.date }}</view>
+          <view class="work-order-col-detail" @tap="goAfterSalesList(item.date)">
             <view class="work-order-col-detail-text">查看详情</view>
             <image class="detail-icon" src="https://fscdn.zto.com/fs8/M00/3D/4D/CgRfYWOIHKGALMZzAAACeGi-dyI440.png" />
           </view>
         </view>
-        <view class="work-order-num">工单总数：22</view>
+        <view class="work-order-num">工单总数：{{ item.total }}</view>
         <view class="work-order-num-wrap">
-          <view class="work-order-num-wrap-col">修改收件地址：22</view>
+          <view v-for="(item2, index2) in item.list" :key="index2" class="work-order-num-wrap-col"
+            >{{ item2.workOrderTypeName }}：{{ item2.quantity }}</view
+          >
         </view>
       </view>
-      <view class="work-order-col">
-        <view class="work-order-col-header">
-          <view class="work-order-col-date">2024-07-11</view>
-          <view class="work-order-col-detail" @tap="goAfterSalesList('2024-07-11')">
-            <view class="work-order-col-detail-text">查看详情</view>
-            <image class="detail-icon" src="https://fscdn.zto.com/fs8/M00/3D/4D/CgRfYWOIHKGALMZzAAACeGi-dyI440.png" />
-          </view>
-        </view>
-        <view class="work-order-num">工单总数：22</view>
-        <view class="work-order-num-wrap">
-          <view class="work-order-num-wrap-col">修改收件地址：22</view>
-        </view>
-      </view>
+      <!--      <view class="work-order-col">-->
+      <!--        <view class="work-order-col-header">-->
+      <!--          <view class="work-order-col-date">2024-07-11</view>-->
+      <!--          <view class="work-order-col-detail" @tap="goAfterSalesList('2024-07-11')">-->
+      <!--            <view class="work-order-col-detail-text">查看详情</view>-->
+      <!--            <image class="detail-icon" src="https://fscdn.zto.com/fs8/M00/3D/4D/CgRfYWOIHKGALMZzAAACeGi-dyI440.png" />-->
+      <!--          </view>-->
+      <!--        </view>-->
+      <!--        <view class="work-order-num">工单总数：22</view>-->
+      <!--        <view class="work-order-num-wrap">-->
+      <!--          <view class="work-order-num-wrap-col">修改收件地址：22</view>-->
+      <!--        </view>-->
+      <!--      </view>-->
     </view>
   </view>
 </template>
 <script>
+import { queryHistoryWorkOrderApi } from '@/api/buySheet/buySheet'
+
 export default {
   components: {},
   data() {
     return {
-      nickName: '',
-      options: ''
+      pageSize: 10,
+      pageNum: 1,
+      orderSource: '',
+      groupId: '',
+      options: '',
+      list: []
     }
+  },
+  /**
+   * 页面上拉触底事件的处理函数
+   */
+  onReachBottom() {
+    this.pageNum++
+    this.getList()
   },
   onPullDownRefresh() {
     console.log('onPullDownRefresh============')
-    uni.stopPullDownRefresh()
+    this.pageNum = 1
+    this.getList()
   },
   /**
    * 生命周期函数--监听页面加载
@@ -61,6 +77,22 @@ export default {
       const range = [date, date]
       uni.navigateTo({
         url: `/my/afterSalesList/index?range=${range}`
+      })
+    },
+    getList() {
+      queryHistoryWorkOrderApi({
+        pageSize: this.pageSize,
+        pageNum: this.pageNum,
+        groupId: this.options.wxRoomId
+      }).then(res => {
+        if (res.status) {
+          if (this.pageNum === 1) {
+            this.list = res.result.list
+            uni.stopPullDownRefresh()
+          } else {
+            this.list = this.list.concat(res.result.list)
+          }
+        }
       })
     }
   }
