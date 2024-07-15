@@ -938,7 +938,7 @@ export default {
       uni.showLoading()
       const res = await getPayPrice(params)
       if (res.status && res.result) {
-        if (this.isWeiXin && res.result.salesmanName) {
+        if (this.isWeiXin && (res.result.salesmanName || res.result.contractSubject)) {
           this.showWeixinNotSupport()
           this.checkSheetSwitch = true
           return
