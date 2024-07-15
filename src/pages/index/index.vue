@@ -692,6 +692,10 @@ export default {
         uni.navigateTo({
           url: `/pages/authorization/authorization?action=openAfterSale&wxRoomId=${options.wxRoomId}`
         })
+      } else if (options.action === 'openWorkOrderList') {
+        uni.navigateTo({
+          url: `/pages/authorization/authorization?action=openWorkOrderList&wxRoomId=${options.wxRoomId}`
+        })
       } else if (options.action === 'openAfterDetail') {
         uni.navigateTo({
           url: `/pages/authorization/authorization?action=openAfterDetail&wxRoomId=${options.wxRoomId}&billCode=${options.billCode}&workCode=${options.workCode}`
@@ -1206,6 +1210,28 @@ export default {
         }
       })
     },
+    goWorkOrderList(options) {
+      getWxRoomBoundUserInfoApi({
+        wxRoomId: options.wxRoomId
+      }).then(res => {
+        if (res.status) {
+          if (res.result && res.result.nickName) {
+            uni.navigateTo({
+              url: `/my/goWorkOrderList/index?action=${options.action}&wxRoomId=${options.wxRoomId}&wxRoomName=${res.result.wxRoomName}`
+            })
+          } else {
+            uni.navigateTo({
+              url: `/my/getRoomNickName/getRoomNickName?action=${options.action}&wxRoomId=${options.wxRoomId}`
+            })
+          }
+        } else {
+          uni.showToast({
+            title: res.message,
+            icon: 'none'
+          })
+        }
+      })
+    },
     goAfterSale(options) {
       getWxRoomBoundUserInfoApi({
         wxRoomId: options.wxRoomId
@@ -1244,6 +1270,8 @@ export default {
       if (options.action === 'openKeFu') {
         this.openKefu()
         this.hasOpenKeFu = true
+      } else if (options.action === 'openWorkOrderList') {
+        await this.goWorkOrderList(options)
       } else if (options.action === 'openAfterSale') {
         await this.goAfterSale(options)
       } else if (options.action === 'openAfterDetail') {

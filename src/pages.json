@@ -907,6 +907,13 @@
       "root": "my",
       "pages": [
         {
+          "path": "workOrderList/index",
+          "style": {
+            "navigationBarTextStyle": "black",
+            "navigationBarBackgroundColor": "#FFF"
+          }
+        },
+        {
           "path": "bigCustomerSubsidyDetail/bigCustomerSubsidyDetail",
           "style": {
             "enablePullDownRefresh": false,
