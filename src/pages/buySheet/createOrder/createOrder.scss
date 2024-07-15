@@ -190,7 +190,9 @@ body {
       padding: 0 30rpx;
       background: #fff;
       &.paytype-box-gray {
-        background: #f2f3f5 !important;
+        .paytype-name {
+          color: #999999;
+        }
       }
       .paytype-name {
         // flex: 1;
