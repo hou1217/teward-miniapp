@@ -204,7 +204,7 @@ export default {
         text-align: center;
         right: 0;
         top: 0;
-        border-radius: 20rpx;
+        border-radius: 0 24rpx 0 24rpx;
         background: rgba(245, 36, 46, 0.1);
         color: rgba(245, 36, 46, 1);
       }
