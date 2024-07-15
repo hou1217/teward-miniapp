@@ -188,15 +188,70 @@ body {
       align-items: center;
       position: relative;
       padding: 0 30rpx;
+      background: #fff;
+      border-radius: 24rpx;
+      &.paytype-box-gray {
+        opacity: 0.6;
+        .paytype-name {
+          color: #C2C4C8;
+        }
+      }
       .paytype-name {
+        // flex: 1;
+        height: 100%;
         font-size: 28rpx;
         color: #333;
-        margin-left: 20rpx;
-        &.nomoney{
-          color: #F5242D;
+        padding-left: 20rpx;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        .paytype-name-top {
+          height: 40rpx;
+          display: flex;
+          flex-direction: row;
+          align-items: center;
+          .pay-name-left {
+
+          }
+          .name-yu-e {
+            
+          }
+          
+          .tag-item {
+            min-width: 58rpx;
+            height: 36rpx;
+            font-size: 22rpx;
+            line-height: 36rpx;
+            color: #C2C4C8;
+            text-align: center;
+            padding: 0 10rpx;
+            background: #FAFAFA;
+            border-radius: 8rpx;
+            margin-left: 8rpx;
+            &.hot {
+              background: rgba(245, 36, 45, 0.1);
+              color: #F5242D;
+            }
+            &.paytype-hint {
+              width: 108rpx;
+              height: 36rpx;
+              font-size: 22rpx;
+              line-height: 36rpx;
+              color: #C2C4C8;
+              text-align: center;
+              background: rgba(245,36,45,0.1);
+              border-radius: 18rpx 0px 18rpx 0px;
+              margin-left: 20rpx;
+            }
+          }
         }
-        &.graycolor{
-          color: #999999;
+        .paytype-bottom {
+          height: 40rpx;
+          display: flex;
+          flex-direction: row;
+          align-items: center;
+          color: #C2C4C8;
+          font-size: 24rpx;
         }
       }
       .paytype-hint {
@@ -236,6 +291,10 @@ body {
         }
         &.settlementMode{
           background: url("https://fscdn.zto.com/fs8/M04/3C/4A/CgRUnWSj9vuAJgymAAAEUYfqVIk746.png") no-repeat;
+          background-size: 40rpx;
+        }
+        &.prewallet{
+          background: url("https://fscdn.zto.com/fs41/M08/C0/63/CgRRbWaHUAKAV2oAAAAMBD92WFQ260.png") no-repeat;
           background-size: 40rpx;
         }
         &.select{
