@@ -38,7 +38,10 @@
         @checkSheetOther="checkSheetOther"
       ></sheet-list>
     </mescroll-uni>
-    <view v-if="firstLoad === false && dataType === 'user' && Number(sheetList.length) === 0" class="result-empty">
+    <view
+      v-if="!loginStauts || (firstLoad === false && dataType === 'user' && Number(sheetList.length) === 0)"
+      class="result-empty"
+    >
       <guide-con-other ref="guideConOther"></guide-con-other>
     </view>
     <footer-count-steps
@@ -301,7 +304,7 @@ export default {
           uni.hideLoading()
           if (res && res.status) {
             const result = res.result ? res.result : {}
-            if (this.isWeiXin && result.salesmanName) {
+            if (this.isWeiXin && (result.salesmanName || result.contractSubject)) {
               this.showWeixinNotSupport()
               return
             }
@@ -365,7 +368,7 @@ export default {
         uni.hideLoading()
         if (res && res.status) {
           const result = res.result ? res.result : {}
-          if (this.isWeiXin && result.salesmanName) {
+          if (this.isWeiXin && (result.salesmanName || result.contractSubject)) {
             this.showWeixinNotSupport()
             return
           }
