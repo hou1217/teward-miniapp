@@ -786,6 +786,24 @@
       "root": "pagesActivity",
       "pages": [
         {
+          "path": "modifySendCodeModel/modifySendCodeModel",
+          "style": {
+            "navigationBarTitleText": "新增模版",
+            "enablePullDownRefresh": false,
+            "navigationBarBackgroundColor": "#fff",
+            "navigationBarTextStyle": "black"
+          }
+        },
+        {
+          "path": "modelManage/modelManage",
+          "style": {
+            "navigationBarTitleText": "模版管理",
+            "enablePullDownRefresh": false,
+            "navigationBarBackgroundColor": "#fff",
+            "navigationBarTextStyle": "black"
+          }
+        },
+        {
           "path": "activity/prizeDraw/index",
           "style": {
             "navigationBarBackgroundColor": "#F84B48",

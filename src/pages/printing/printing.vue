@@ -53,6 +53,8 @@
     <!-- 数据为空时 -->
     <empty v-if="!isLogin" :is-empty="isEmpty"></empty>
     <privacy-pop></privacy-pop>
+    <zto-handler-dialog ref="handlerDialog" title="您还没有可使用的电子面单账号， 请先绑定" :btnInfo="btnInfo">
+    </zto-handler-dialog>
   </view>
 
   <!--
@@ -73,6 +75,7 @@ import PrivacyPop from '@/components/privacyPop/privacyPopup.vue'
 import { getUserHobby } from '@/utils/service'
 import { event } from '@/utils/util'
 import printPop from '@/components/print-pop/print-pop'
+import { eaccountBindGuideApi } from '@/api/optimize/optimize'
 
 const today = new Date()
 const app = getApp()
@@ -137,7 +140,8 @@ export default {
             .format('YYYY-MM-DD'),
           dayjs(today).format('YYYY-MM-DD')
         ]
-      }
+      },
+      btnInfo: {}
     }
   },
   async onLoad(options) {
@@ -361,7 +365,10 @@ export default {
 
     // 弹出电子面单账户
     openEfaceEvent(e) {
-      console.log(e)
+      if (!this.btnInfo?.hasElectronicAccountFlag) {
+        this.$refs.handlerDialog.open()
+        return
+      }
       if (e.isCourier) {
         this.btnList = [
           {
@@ -405,6 +412,15 @@ export default {
       // } else {
       //   this.moreOperations.onPrinterLink(e)
       // }
+    },
+    // 获取新用户绑单引导
+    async queryEaccountBindGuide() {
+      try {
+        const { status, result } = await eaccountBindGuideApi({ loginGuideFlag: false })
+        if (status && result) {
+          this.btnInfo = result
+        }
+      } catch {}
     },
 
     onShowLoad() {
@@ -458,6 +474,7 @@ export default {
       })
 
       app.globalData.tabbarIndex = 1
+      this.queryEaccountBindGuide()
     },
 
     faceEvent() {
