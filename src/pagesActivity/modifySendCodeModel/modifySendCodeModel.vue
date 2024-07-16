@@ -130,7 +130,7 @@ export default {
     getObjectInfo() {
       const { packageCount, weight, goodsType, daishouMoney, baojiaMoney, daofuMoney } = this.goodsInfo
       if (goodsType && weight) {
-        const str1 = `${packageCount}单 ${weight}kg ${goodsType}`
+        const str1 = `${weight}kg ${goodsType}`
         const str2 = daishouMoney ? `代收${daishouMoney}元` : ''
         const str3 = baojiaMoney ? `保价${baojiaMoney}元` : ''
         const str4 = daofuMoney ? `到付${daofuMoney}元` : ''

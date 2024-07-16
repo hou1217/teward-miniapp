@@ -155,6 +155,13 @@ export default {
     },
     async onDelete(item) {
       const that = this
+      if (item.isDefault === 1) {
+        uni.showToast({
+          title: '默认模版无法删除',
+          icon: 'none'
+        })
+        return
+      }
       this.$set(item, 'showMore', false)
       uni.showModal({
         title: '',
@@ -198,6 +205,7 @@ export default {
       })
     },
     async onDefault(item) {
+      if (item.isDefault === 1) return
       uni.showLoading()
       try {
         const { status, message } = await updateSendingCodeApi({
