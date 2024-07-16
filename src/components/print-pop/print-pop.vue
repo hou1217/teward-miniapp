@@ -32,12 +32,17 @@
                 }}
               </view>
               <view class="column-right has-content">
-                <p class="right-text">{{ electronicCount }}</p>
-                <image
-                  class="right-icon"
-                  mode="aspectFit"
-                  src="https://fscdn.zto.com/fs21/M01/AC/8C/CgRRhWOGx0WAKcgwAAACZt_HDYE216.png"
-                ></image>
+                <view v-if="showCharge(selectSheet)" class="chargeBtn" @tap.native.stop.prevent="onCharge(selectSheet)"
+                  >充值</view
+                >
+                <template v-else>
+                  <p class="right-text">{{ electronicCount }}</p>
+                  <image
+                    class="right-icon"
+                    mode="aspectFit"
+                    src="https://fscdn.zto.com/fs21/M01/AC/8C/CgRRhWOGx0WAKcgwAAACZt_HDYE216.png"
+                  ></image>
+                </template>
               </view>
             </view>
             <view v-if="isOnline" class="column" @tap="goSelectAddress">
@@ -335,6 +340,29 @@ export default {
     this.open()
   },
   methods: {
+    onCharge(item) {
+      uni.navigateTo({
+        url: `/pages/buySheet/buySheet?keyword=${item.electronicAccount}`
+      })
+    },
+    // 余额不足显示曲充值
+    showCharge(item) {
+      if (this.isGetMail || this.isCourier) {
+        return false
+      }
+      if (
+        item.expressNo === 'ZTO' &&
+        item.shareFrom === 3 &&
+        (item.platformType === 1 || item.platformType === 2 || item.platformType === 5)
+      ) {
+        const segmentInfo = item.segmentInfos?.find(i => i.sheetType === 'NORMAL')
+        const num = `${segmentInfo && segmentInfo.sheetAmount ? segmentInfo.sheetAmount : '-'}`
+        if (num !== '-') {
+          return Number(num) <= 0
+        }
+      }
+      return false
+    },
     queryServiceForPrint() {
       if (!this.selectSheet) return []
       queryServiceForPrintApi({
@@ -1792,6 +1820,14 @@ export default {
       align-items: center;
       justify-content: center;
     }
+  }
+  .chargeBtn {
+    font-size: 28rpx;
+    color: #0659ee;
+    width: 90rpx;
+    height: 90rpx;
+    line-height: 90rpx;
+    text-align: center;
   }
 }
 </style>
