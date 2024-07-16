@@ -54,6 +54,7 @@
                 :isFocusName="fouceObj.address"
                 :title="'详细地址'"
                 :maxlength="50"
+                :minlength="2"
                 :placeholdStr="'请输入详细地址'"
                 :errName="errMsgObj.errAddress"
                 @tapInputName="taptemplateName('address')"

@@ -156,7 +156,7 @@ export default {
       this.sendAddressMes = sendAddressMes
       this.setStatus = setStatus
       this.isNeedCheckAdress = false
-      this.firstCreateSendCode()
+      this.updateCodeAdress()
     }
     this.isBackCheck = true
     this.queryModelList()
@@ -317,23 +317,22 @@ export default {
     /**
      * 选完寄件人地址并保存模板
      */
-    firstCreateSendCode() {
+    updateCodeAdress() {
       if (this.setStatus) {
         uni.showLoading()
         const { province, city, district, address, name, phone } = { ...this.sendAddressMes }
         const { avatarUrl, nickName } = { ...this.wxUer }
         this.detailAddress = `${province}${city}${district}${address}`
+        this.setStatus = false
         this.updateCodeStatus({ province, city, district, address, name, phone })
       }
     },
     // 修改寄件码的地址
     async updateCodeStatus(params) {
       const encryptId = this.sendCodeId
-      const templateName = this.currentModel.templateName
       try {
         const { status, message } = await updateSendingCodeApi({
           encryptId,
-          templateName,
           sendName: params.name,
           sendMobile: params.phone,
           sendProv: params.province,
