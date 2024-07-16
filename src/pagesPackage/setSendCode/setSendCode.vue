@@ -34,7 +34,8 @@
                 <view class="setPersionMes" @tap="setSendPersonMes">
                   <text class="sendadress">{{
                     sendAddressMes.province + sendAddressMes.city + sendAddressMes.district + sendAddressMes.address
-                  }}</text><text class="editicon"></text>
+                  }}</text
+                  ><text class="editicon"></text>
                 </view>
               </view>
               <view v-else class="setPersionMes" @tap="setSendPersonMes">
