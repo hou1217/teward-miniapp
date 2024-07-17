@@ -16,12 +16,12 @@
         </view>
         <view class="work-order-num-wrap">
           <view v-for="(item2, index2) in item.list" :key="index2">
-            <view v-if="index2 === 0 || item.isShow" class="work-order-num-wrap-col">
+            <view v-if="(index2 === 0 || item.isShow) && item2.quantity > 0" class="work-order-num-wrap-col">
               <view>{{ item2.workOrderTypeName }}：{{ item2.quantity }}</view>
-              <view class="more-btn" v-if="index2 === 0 && item.list.length > 1 && !item.isShow" @tap="showMore(item)"
+              <view v-if="index2 === 0 && item.list.length > 1 && !item.isShow" class="more-btn" @tap="showMore(item)"
                 >展开</view
               >
-              <view class="more-btn" v-if="index2 === 0 && item.list.length > 1 && item.isShow" @tap="hideMore(item)"
+              <view v-if="index2 === 0 && item.list.length > 1 && item.isShow" class="more-btn" @tap="hideMore(item)"
                 >收起</view
               >
             </view>
