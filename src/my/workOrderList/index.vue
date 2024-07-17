@@ -75,7 +75,12 @@ export default {
   /**
    * 生命周期函数--监听页面显示
    */
-  onShow() {},
+  async onShow() {
+    const res = await this.$handleUserLogin()
+    if (res) {
+      this.getList()
+    }
+  },
   methods: {
     goAfterSalesList(date) {
       const range = [date, date]
@@ -85,6 +90,8 @@ export default {
     },
     getList() {
       queryWxRoomDailyQuantityApi({
+        pageNum: 1,
+        pageSize: 100,
         groupId: this.options.wxRoomId
       }).then(res => {
         if (res.status) {

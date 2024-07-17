@@ -35,6 +35,7 @@
                 >
               </view>
             </zto-tooltip>
+            <view class="logistics-status-name">{{ item.logisticsStatusName }}</view>
           </view>
         </view>
 
@@ -75,7 +76,7 @@
   </view>
 </template>
 <script>
-import { copyInfo, showTip } from '@/utils/util'
+import { copyInfo } from '@/utils/util'
 import { afterSalesCommon } from '@/my/mixins/afterSalesCommon'
 import { queryWorkOrderCountByEleNoApi } from '@/utils/afterSaleApi'
 
