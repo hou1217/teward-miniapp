@@ -15,9 +15,17 @@
           <view v-if="item.total !== 0" class="work-order-num-col">处理中：{{ item.processingNum }}</view>
         </view>
         <view class="work-order-num-wrap">
-          <view v-for="(item2, index2) in item.list" :key="index2" class="work-order-num-wrap-col"
-            >{{ item2.workOrderTypeName }}：{{ item2.quantity }}</view
-          >
+          <view v-for="(item2, index2) in item.list" :key="index2">
+            <view v-if="index2 === 0 || item.isShow" class="work-order-num-wrap-col">
+              <view>{{ item2.workOrderTypeName }}：{{ item2.quantity }}</view>
+              <view class="more-btn" v-if="index2 === 0 && item.list.length > 1 && !item.isShow" @tap="showMore(item)"
+                >展开</view
+              >
+              <view class="more-btn" v-if="index2 === 0 && item.list.length > 1 && item.isShow" @tap="hideMore(item)"
+                >收起</view
+              >
+            </view>
+          </view>
         </view>
       </view>
       <!--      <view class="work-order-col">-->
@@ -82,6 +90,17 @@ export default {
     }
   },
   methods: {
+    showMore(item) {
+      this.$nextTick(() => {
+        this.$set(item, 'isShow', true)
+        // this.list[]
+      })
+    },
+    hideMore(item, index) {
+      this.$nextTick(() => {
+        this.$set(item, 'isShow', false)
+      })
+    },
     goAfterSalesList(date) {
       const range = [date, date]
       uni.navigateTo({
@@ -129,6 +148,13 @@ export default {
           font-size: 24rpx;
           padding-top: 10rpx;
           color: #999999;
+          display: flex;
+          align-items: center;
+          .more-btn {
+            font-size: 24rpx;
+            padding-left: 20rpx;
+            color: #333333;
+          }
         }
       }
       .work-order-col-header {
