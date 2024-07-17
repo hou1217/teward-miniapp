@@ -349,7 +349,7 @@ export default {
       return false
     },
     async submitBtn() {
-      if (this.validateForm()) {
+      if (await this.validateForm()) {
         const { templateName, address, province, city, district } = this.modifyForm
         const { weight, goodsType, packageCount, daishouMoney, baojiaMoney, daofuMoney } = this.goodsInfo
         const params = {
@@ -369,10 +369,10 @@ export default {
         }
         let api = createSendingCodeTemplateApi
         if (this.mode === 'edit') {
-          ;(api = updateSendingCodeApi), (params.encryptId = this.encryptId)
+          api = updateSendingCodeApi
+          params.encryptId = this.encryptId
         }
         console.log('params', params)
-
         try {
           const { status, message } = await api(params)
           if (status) {
