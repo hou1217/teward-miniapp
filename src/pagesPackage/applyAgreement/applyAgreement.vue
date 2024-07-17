@@ -407,6 +407,13 @@ export default {
       })
     }
 
+    if (options.from === 'alertdialog') {
+      this.staffCode = options.staffCode
+      this.staffName = options.staffName
+      this.staffMobille = options.staffMobille
+      this.staffSiteName = options.siteName
+    }
+
     // this.region = this.$mp.page.selectComponent('#region');
   },
   /**
@@ -470,7 +477,7 @@ export default {
         })
       } else {
         let getPreloadData = app.globalData.getPreloadData('apply')
-
+        console.log('getPreloadData', getPreloadData)
         if (getPreloadData === undefined) {
           return
         }
