@@ -531,7 +531,7 @@ export default {
               }
             })
             if (res.result.length > 0) {
-              if(this.$refs.selectModel){
+              if (this.$refs.selectModel) {
                 this.$refs.selectModel.current = 0
               }
               this.modelChange(res.result[0])
