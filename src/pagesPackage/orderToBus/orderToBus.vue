@@ -582,8 +582,8 @@ export default {
                   sendCity,
                   sendCountry,
                   sendAddress,
-                  sendName,
-                  sendMobile
+                  sendName: '',
+                  sendMobile: ''
                 },
                 inviter: creatorNickName,
                 avatarUrl: creatorHeadAddress,
