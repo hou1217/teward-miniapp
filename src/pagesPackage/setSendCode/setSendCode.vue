@@ -452,12 +452,8 @@ export default {
               })
               const { avatarUrl, nickName } = { ...self.wxUer }
               uni.showLoading()
-              self.generateSendingCode({
-                request: JSON.stringify({
-                  creatorHeadAddress: avatarUrl,
-                  creatorNickName: nickName
-                })
-              })
+              self.updateCodeStatus({ province: '', city: '', district: '', address: '', name: '', phone: '' })
+              uni.hideLoading()
             }
           }
         })
