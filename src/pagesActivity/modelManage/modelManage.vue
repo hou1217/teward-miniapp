@@ -275,10 +275,7 @@ export default {
             showTip(res.message || '网络错误，请刷新重试', '', 2000)
             return
           }
-          let content = this.listData
-          if (this.pageNum === 1) {
-            content = []
-          }
+          const content = []
 
           let list = res.result && Array.isArray(res.result) ? res.result : []
           list = list.map(item => {
@@ -286,8 +283,8 @@ export default {
             return { ...item }
           })
 
-          this.listData = content.concat(list)
-          this.mescroll.endByPage(res && res.result && Array.isArray(res.result) ? res.result.length : 0, res.total)
+          this.listData = list
+          this.mescroll.endByPage(0, 0)
         })
         .catch(err => {
           this.mescroll.endByPage(0, 0)
