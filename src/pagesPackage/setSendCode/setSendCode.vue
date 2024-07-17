@@ -290,7 +290,7 @@ export default {
       const that = this
       const state = this.codeSendState ? 0 : 1
       const encryptId = this.currentModel.encryptId
-      const { status } = await updateSendingCodeApi({ status: state, encryptId })
+      const { status } = await updateSendingCodeApi({ updateScene: 'status', status: state, encryptId })
       if (status) {
         this.codeSendState = !this.codeSendState
         uni.showToast({
@@ -331,6 +331,7 @@ export default {
       const encryptId = this.sendCodeId
       try {
         const { status, message } = await updateSendingCodeApi({
+          updateScene: 'updateAddress',
           encryptId,
           sendName: params.name,
           sendMobile: params.phone,

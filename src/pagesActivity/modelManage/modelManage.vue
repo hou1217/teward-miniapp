@@ -181,6 +181,7 @@ export default {
     async deleteModel(item) {
       try {
         const { status, message } = await updateSendingCodeApi({
+          updateScene: 'delete',
           deleteStatus: 1,
           encryptId: item.encryptId
         })
@@ -209,6 +210,7 @@ export default {
       uni.showLoading()
       try {
         const { status, message } = await updateSendingCodeApi({
+          updateScene: 'default',
           isDefault: 1,
           encryptId: item.encryptId
         })
