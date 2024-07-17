@@ -371,6 +371,7 @@ export default {
         if (this.mode === 'edit') {
           api = updateSendingCodeApi
           params.encryptId = this.encryptId
+          params.editTemplate = true
         }
         console.log('params', params)
         try {

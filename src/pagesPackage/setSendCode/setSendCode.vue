@@ -39,7 +39,7 @@
                 </view>
               </view>
               <view v-else class="setPersionMes" @tap="setSendPersonMes">
-                <text>设置寄件人信息生成二维码</text>
+                <text class="sendadress">设置寄件人信息生成二维码</text>
                 <text class="editicon"></text>
               </view>
             </view>
@@ -213,18 +213,16 @@ export default {
           this.dealwithCodeImg(params)
           this.codeSendState = result.status === 1
 
-          if (result.sendAddress) {
-            const sendAddressMes = {
-              province: result.sendProv,
-              city: result.sendCity,
-              district: result.sendCountry,
-              address: result.sendAddress,
-              name: result.sendName,
-              phone: result.sendMobile
-            }
-            this.sendAddressMes = sendAddressMes
-            this.detailAddress = `${result.sendProv}${result.sendCity}${result.sendCountry}${result.sendAddress}`
+          const sendAddressMes = {
+            province: result.sendProv,
+            city: result.sendCity,
+            district: result.sendCountry,
+            address: result.sendAddress,
+            name: result.sendName,
+            phone: result.sendMobile
           }
+          this.sendAddressMes = sendAddressMes
+          this.detailAddress = `${result.sendProv}${result.sendCity}${result.sendCountry}${result.sendAddress}`
 
           if (result.creatorHeadAddress) {
             this.wxUser = {
