@@ -21,15 +21,15 @@ export const qrcodeMixin = {
         const { status, result, message, statusCode } = await getPayPriceApi(params)
         if (status) {
           console.log('result', result)
-          const { maxBuyCount, minBuyCount, settlementMode, unitPrice } = result
-          const priceObj = {
-            unitPrice,
-            maxBuyCount,
-            minBuyCount,
-            settlementMode
-          }
+          // const { maxBuyCount, minBuyCount, settlementMode, unitPrice } = result
+          // const priceObj = {
+          //   unitPrice,
+          //   maxBuyCount,
+          //   minBuyCount,
+          //   settlementMode
+          // }
           // 存储价格信息
-          this.SET_PAY_PRICE_SITE(priceObj)
+          this.SET_PAY_PRICE_SITE(result)
           app.globalData.zcatTrack('面单充值分享二维码-扫码', '商家码直接进入充值')
           uni.redirectTo({
             url: `/pages/buySheet/createOrder/createOrder?from=scanCode&customer=1&rechargeScene=${this.rechargeScene}`
