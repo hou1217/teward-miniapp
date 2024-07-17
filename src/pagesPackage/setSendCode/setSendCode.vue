@@ -452,12 +452,8 @@ export default {
               })
               const { avatarUrl, nickName } = { ...self.wxUer }
               uni.showLoading()
-              self.generateSendingCode({
-                request: JSON.stringify({
-                  creatorHeadAddress: avatarUrl,
-                  creatorNickName: nickName
-                })
-              })
+              self.updateCodeStatus({ province: '', city: '', district: '', address: '', name: '', phone: '' })
+              uni.hideLoading()
             }
           }
         })
@@ -531,6 +527,9 @@ export default {
               }
             })
             if (res.result.length > 0) {
+              if (this.$refs.selectModel) {
+                this.$refs.selectModel.current = 0
+              }
               this.modelChange(res.result[0])
             }
           }

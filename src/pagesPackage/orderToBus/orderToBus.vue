@@ -497,6 +497,8 @@ export default {
           receiveName: name,
           receiveProv: province,
           remark,
+          parcelNumber: goods.packageCount,
+          parcelWeight: goods.weight,
           goodInfos: [
             {
               productName: goods.goodsType,
@@ -564,7 +566,7 @@ export default {
             if (goodsTitle) {
               goodsInfo = {
                 goodsType: goodsTitle,
-                packageCount: quantity,
+                packageCount: 1,
                 weight,
                 daishouMoney: collectionMoney,
                 baojiaMoney: insureMoney,
@@ -582,8 +584,8 @@ export default {
                   sendCity,
                   sendCountry,
                   sendAddress,
-                  sendName,
-                  sendMobile
+                  sendName: '',
+                  sendMobile: ''
                 },
                 inviter: creatorNickName,
                 avatarUrl: creatorHeadAddress,

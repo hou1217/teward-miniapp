@@ -225,8 +225,10 @@ export default {
     showCharge(item) {
       if (
         item.expressNo === 'ZTO' &&
-        item.shareFrom === 3 &&
-        (item.platformType === 1 || item.platformType === 2 || item.platformType === 5)
+        item.platformType !== 0 &&
+        item.platformType !== 4 &&
+        item.markStatus === 1 &&
+        (!item.shareFrom || item.shareFrom === 3)
       ) {
         const segmentInfo = item.segmentInfos?.find(i => i.sheetType === 'NORMAL')
         const num = `${segmentInfo && segmentInfo.sheetAmount ? segmentInfo.sheetAmount : '-'}`
