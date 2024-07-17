@@ -1,5 +1,5 @@
 /*
- * @Descripttion: 
+ * @Descripttion:
  * @Author: huahongbo
  * @Date: 2024-06-04 09:56:52
  */
@@ -21,7 +21,7 @@ export const wxPay = {
       })
 
       return new Promise((resolve, reject) => {
-        toAppPay({ payType: payType, orderNo: tradeNo })
+        toAppPay({ payType, orderNo: tradeNo })
           .then(async payRes => {
             if (payRes.status) {
               const paydes = await that.goPay(payRes)

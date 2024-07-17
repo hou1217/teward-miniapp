@@ -16,7 +16,7 @@
         ></goods-type-info>
       </template>
       <view class="goods-title">物品数量</view>
-      <view class="wcount marginOne">
+      <view v-if="from !== 'modifyModel'" class="wcount marginOne">
         <view class="baoguo">包裹数量</view>
         <view v-if="from === 'editExpress'" class="count">1<view class="dan">单</view></view>
         <view v-else class="count">

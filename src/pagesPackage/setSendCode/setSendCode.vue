@@ -27,14 +27,15 @@
             <view class="sendAdresswrap">
               <view class="sendtext">寄</view>
               <view v-if="detailAddress">
-                <view class="setPersionMes" @tap="setSendPersonMes">
+                <!-- <view class="setPersionMes" @tap="setSendPersonMes">
                   <text class="sendname">{{ sendAddressMes.name }}</text>
                   <text class="editicon"></text>
-                </view>
+                </view> -->
                 <view class="setPersionMes" @tap="setSendPersonMes">
                   <text class="sendadress">{{
                     sendAddressMes.province + sendAddressMes.city + sendAddressMes.district + sendAddressMes.address
-                  }}</text>
+                  }}</text
+                  ><text class="editicon"></text>
                 </view>
               </view>
               <view v-else class="setPersionMes" @tap="setSendPersonMes">
@@ -666,7 +667,7 @@ page {
   display: flex;
   flex-wrap: wrap;
   justify-content: flex-start;
-  align-items: center;
+  align-items: flex-start;
   box-sizing: border-box;
   .sendname {
     font-size: 28rpx;
@@ -675,10 +676,13 @@ page {
     color: #1f2835;
   }
   .sendadress {
+    display: inline-block;
+    width: auto;
+    max-width: 520rpx;
     font-size: 28rpx;
     line-height: 36rpx;
     color: #999da3;
-    margin-top: 12rpx;
+    margin-top: 10rpx;
   }
 }
 .editicon {
@@ -686,7 +690,7 @@ page {
   width: 32rpx;
   height: 32rpx;
   margin-left: 6rpx;
-  margin-top: 4rpx;
+  margin-top: 15rpx;
   background: url('https://fscdn.zto.com/fs21/M02/BE/FD/CgRRhWOHQZCAU6J4AAAB3G4Ai5M972.png') no-repeat;
   background-size: 100% 100%;
 }
