@@ -1,0 +1,438 @@
+<template>
+  <view class="container">
+    <view class="edit-address">
+      <view class="edit-address-content">
+        <view class="form-items-wrap">
+          <view class="itemWrap">
+            <view class="itemTitle">模版名称<text class="requred">*</text></view>
+            <zto-name-input
+              ref="ztoNameInputrt"
+              v-model="modifyForm.templateName"
+              class="templateName"
+              :isFocusName="fouceObj.templateName"
+              :title="null"
+              :lableWidth="0"
+              :maxlength="10"
+              :placeholdStr="'请输模版名称，最多10个字符'"
+              :errName="errMsgObj.templateName"
+              @tapInputName="taptemplateName('templateName')"
+              @clearName="cleartemplateName('templateName')"
+              @blur="blurName"
+              @input="inputtemplateName"
+            ></zto-name-input>
+          </view>
+          <view class="itemWrap">
+            <view class="itemTitle">寄件信息</view>
+            <view class="address-wrap">
+              <view class="address-left">
+                <view class="form-item">
+                  <view class="item-wrap">
+                    <view class="label">省市区</view>
+                    <view :class="['ibox', { 'ibox-err': errMsgObj.errRegion }]" @tap="showRegion">
+                      <view class="ibox-cont regionW">
+                        <view
+                          v-if="modifyForm.province || modifyForm.city || modifyForm.district"
+                          name="editArea"
+                          class="picker"
+                          >{{ modifyForm.province ? modifyForm.province : '请选择省' }}-{{
+                            modifyForm.city ? modifyForm.city : '市'
+                          }}-{{ modifyForm.district ? modifyForm.district : '区' }}
+                        </view>
+                        <view v-else name="editArea" class="picker placeholder">请选择省市区 </view>
+                      </view>
+                    </view>
+                    <i-icon class="entericon" type="enter" :size="40" color="#999" style="display: flex" />
+                  </view>
+                  <view v-if="errMsgObj.errRegion" name="errArea" class="err-message">{{ errMsgObj.errRegion }}</view>
+                </view>
+              </view>
+            </view>
+            <view>
+              <zto-name-input
+                ref="ztoNameInput"
+                v-model="modifyForm.address"
+                :isFocusName="fouceObj.address"
+                :title="'详细地址'"
+                :maxlength="50"
+                :minlength="2"
+                :placeholdStr="'请输入详细地址'"
+                :errName="errMsgObj.errAddress"
+                @tapInputName="taptemplateName('address')"
+                @clearName="cleartemplateName('address')"
+                @input="inputAddress"
+                @blur="blurAddress"
+              >
+              </zto-name-input>
+            </view>
+          </view>
+          <view class="itemWrap">
+            <view class="info" @tap.stop.prevent="goObjectInfo">
+              <text class="label">物品信息及\n增值服务</text>
+              <text v-if="getObjectInfo === 'noResult'" class="changeGoods">请选择</text>
+              <text v-else class="service serviceAndIncrement ellipsis-1"> {{ getObjectInfo }} </text>
+              <i-icon class="entericon" type="enter" :size="40" color="#999" style="display: flex" />
+            </view>
+          </view>
+        </view>
+      </view>
+    </view>
+    <zto-submit-btn ref="submitBtns" :disabled="false" @submitBtn="submitBtn"></zto-submit-btn>
+    <!-- 省-市-区选择弹框 -->
+    <region ref="regionRef" :region-txt="regionText" @confirmDate="confirmRegion" @cancel="cancelRegion"></region>
+  </view>
+</template>
+<script>
+import region from '@/components/region/region'
+import { commonMixin } from '@/utils/mixins/commonMixin'
+import { locationCommon } from '@/pagesPackage/common/mixins/locationCommon'
+import { debounce, validateAddress, parseAddAddress, isHasInfo, showTip } from '@/utils/util'
+import { batchAnalysisAddressEnhancedApi } from '@/api/address'
+import iIcon from '@/components/icon/index'
+
+import { filterSpace, filterEmoji } from '@/utils/regExps'
+import { createSendingCodeTemplateApi, getSendingCodeInfoApi, updateSendingCodeApi } from '@/api/optimize/optimize'
+
+export default {
+  name: 'AddModel',
+  components: { region, iIcon },
+  mixins: [commonMixin, locationCommon],
+  data() {
+    return {
+      isFocusName: false, // 是否聚焦 模版名
+      isFocusAddress: false, // 是否聚焦 地址
+      modifyForm: {
+        templateName: null,
+        address: null,
+        province: null,
+        city: null,
+        district: null
+      },
+      goodsInfo: {},
+      fouceObj: {
+        templateName: false,
+        address: false
+      },
+      errMsgObj: {
+        errName: '',
+        errRegion: '',
+        errAddress: ''
+      },
+      cityIds: [], // 选中的省市区id
+      mode: 'add',
+      regionText: '请选择省-市-区', // 用户输入的智能填写
+      isLogin: false,
+      isFirstSure: true,
+      wxUser: {},
+      encryptId: null
+    }
+  },
+  computed: {
+    getObjectInfo() {
+      const { packageCount, weight, goodsType, daishouMoney, baojiaMoney, daofuMoney } = this.goodsInfo
+      if (goodsType && weight) {
+        const str1 = `${weight}kg ${goodsType}`
+        const str2 = daishouMoney ? `代收${daishouMoney}元` : ''
+        const str3 = baojiaMoney ? `保价${baojiaMoney}元` : ''
+        const str4 = daofuMoney ? `到付${daofuMoney}元` : ''
+        return `${str1} ${str2} ${str3} ${str4}`
+      }
+      return `noResult`
+    }
+  },
+  watch: {},
+  onLoad(options) {
+    if (options && options.encryptId) {
+      this.mode = options.mode
+      this.encryptId = options.encryptId
+      this.quertModelDetail()
+    }
+    this.setNaviTitle()
+    if (uni.getStorageSync('shareUserInfo')) {
+      this.wxUser = uni.getStorageSync('shareUserInfo')
+    } else {
+      this.wxUser = {
+        avatarUrl: 'https://fscdn.zto.com/fs21/M02/49/68/CgRRhGOYLPOAcnGPAAAN75Th1oo411.png',
+        nickName: '微信用户'
+      }
+    }
+  },
+  async onShow() {
+    // 查询登陆情况
+    const res = await this.$handleUserLogin()
+    this.isLogin = !!res
+
+    this.getCurrentData() // 检验
+  },
+  onUnload() {},
+  methods: {
+    // 进入物品信息
+    goObjectInfo() {
+      uni.navigateTo({
+        url: `/pagesPackage/objectInfo/objectInfo?from=modifyModel&goodsInfo=${encodeURIComponent(
+          JSON.stringify(this.goodsInfo)
+        )}`
+      })
+    },
+    // 获取详情
+    async quertModelDetail() {
+      try {
+        const { status, result } = await getSendingCodeInfoApi({ encryptId: this.encryptId })
+        if (status) {
+          console.log('result', result)
+          this.modifyForm.templateName = result?.templateName
+          this.modifyForm.province = result?.sendProv
+          this.modifyForm.city = result?.sendCity
+          this.modifyForm.district = result?.sendCountry
+          this.modifyForm.address = result?.sendAddress
+
+          this.$set(this.goodsInfo, 'weight', result.weight)
+          this.$set(this.goodsInfo, 'goodsType', result.goodsTitle)
+          this.$set(this.goodsInfo, 'packageCount', result.quantity)
+          this.$set(this.goodsInfo, 'daishouMoney', result.collectionMoney)
+          this.$set(this.goodsInfo, 'baojiaMoney', result.insureMoney)
+          this.$set(this.goodsInfo, 'daofuMoney', result.topayMoney)
+
+          if (result.creatorHeadAddress) {
+            this.wxUser = {
+              avatarUrl: result.creatorHeadAddress,
+              nickName: result.creatorNickName
+            }
+          }
+        }
+      } catch (error) {}
+    },
+    /**
+     * 选择物品信息
+     */
+    chooseGoodsInfo(e) {
+      console.log('e', e)
+      const goodsInfo = {}
+      goodsInfo.weight = e.weight
+      goodsInfo.goodsType = e.goodsType
+      goodsInfo.packageCount = e.packageCount
+      goodsInfo.daishouMoney = e.daishouMoney
+      goodsInfo.baojiaMoney = e.baojiaMoney
+      goodsInfo.daofuMoney = e.daofuMoney
+      this.goodsInfo = goodsInfo
+    },
+    setNaviTitle() {
+      const title = this.mode === 'edit' ? '编辑模版' : '新增模版'
+      uni.setNavigationBarTitle({
+        title
+      })
+    },
+    getCurrentData() {
+      const pages = getCurrentPages()
+      const currPage = pages[pages.length - 1]
+      if (currPage && currPage.data) {
+        console.log(currPage.data)
+      }
+    },
+    confirmRegion() {
+      const region = this.$refs.regionRef.$data
+      const province = region.provinceList[region.regionIndex[0]].text
+      const city = region.cityList[region.regionIndex[1]].text
+      const district = region.districtList[region.regionIndex[2]] ? region.districtList[region.regionIndex[2]].text : ''
+      this.regionText = `${province}-${city}-${district}`
+      this.$set(this.modifyForm, 'province', province)
+      this.$set(this.modifyForm, 'city', city)
+      this.$set(this.modifyForm, 'district', district)
+      this.$refs.regionRef.hideRegion()
+      this.validateRegion()
+    },
+    // 取消省市区选择
+    cancelRegion() {
+      setTimeout(() => {
+        this.regionVisible = false
+      }, 100)
+    },
+    // 切换模版名字
+    taptemplateName(key) {
+      this.$set(this.fouceObj, key, true)
+    },
+    blurName() {
+      console.log('this.modifyForm', this.modifyForm)
+      this.validateName()
+      setTimeout(() => {
+        this.$set(this.fouceObj, 'templateName', false)
+      }, 300)
+    },
+    // 清空模版名
+    cleartemplateName(key) {
+      this.$set(this.modifyForm, key, null)
+    },
+    inputtemplateName(e) {
+      console.log('val==>', e)
+      let val = e
+      if (val && val.length >= 10) {
+        val = val.slice(0, 10)
+      }
+      val = filterSpace(filterEmoji(val))
+      this.$set(this.modifyForm, 'templateName', val)
+      this.validateName()
+    },
+    validateName() {
+      const { templateName } = this.modifyForm
+      console.log('templateName', templateName)
+      if (!templateName) {
+        this.$set(this.errMsgObj, 'templateName', '请填写模版名称')
+        return false
+      }
+      this.$set(this.errMsgObj, 'templateName', null)
+      return true
+    },
+    // 校验表单-省市区
+    validateRegion() {
+      const { province, city, district } = this.modifyForm
+      let errRegion = null
+      if (!province || !city || !district) {
+        errRegion = '请选择省市区'
+      } else {
+        const validateRes = validateAddress(province, city, district)
+        if (validateRes) {
+          errRegion = `请选择正确的${validateRes}信息`
+        }
+      }
+      if (errRegion) {
+        this.$set(this.errMsgObj, 'errRegion', errRegion)
+        return false
+      }
+      this.$set(this.errMsgObj, 'errRegion', null)
+      return true
+    },
+    // 切换 地址 view / input
+    tapInputAddress() {
+      this.validateRegion()
+    },
+    inputAddress(e) {
+      let val = e
+      if (val && val.length > 50) {
+        val = val.slice(0, 50)
+      }
+      val = filterSpace(filterEmoji(val))
+      this.$set(this.modifyForm, 'address', val)
+      this.validateDetailAddress()
+    },
+    blurAddress() {
+      this.validateDetailAddress()
+      this.$set(this.fouceObj, 'address', false)
+    },
+    // 校验表单-地址详情
+    validateDetailAddress() {
+      const { address } = this.modifyForm
+      let errAddress = null
+      if (!address) {
+        errAddress = '请填写详细地址'
+      } else if (!address || !address.match(/[\u2E80-\uFE4F]/g) || address.match(/[\u2E80-\uFE4F]/g).length < 4) {
+        errAddress = '详细地址至少输入4个汉字'
+      } else if (address && address.match(/[\u2E80-\uFE4F]/g).length > 50) {
+        errAddress = '详细地址不能超过50位字符'
+      }
+      if (errAddress) {
+        this.$set(this.errMsgObj, 'errAddress', errAddress)
+        return false
+      }
+      this.$set(this.errMsgObj, 'errAddress', null)
+      return true
+    },
+    showRegion() {
+      this.$refs.regionRef.showRegion()
+    },
+    // 校验表单
+    async validateForm() {
+      const templateName = await this.validateName()
+      // const address = await this.validateDetailAddress()
+      // const proviceCity = await this.validateRegion()
+      if (templateName) {
+        return true
+      }
+      return false
+    },
+    async submitBtn() {
+      if (await this.validateForm()) {
+        const { templateName, address, province, city, district } = this.modifyForm
+        const { weight, goodsType, packageCount, daishouMoney, baojiaMoney, daofuMoney } = this.goodsInfo
+        const params = {
+          templateName,
+          sendProv: province,
+          sendCity: city,
+          sendCountry: district,
+          sendAddress: address,
+          topayMoney: daofuMoney || null,
+          insureMoney: baojiaMoney || null,
+          collectionMoney: daishouMoney || null,
+          weight,
+          quantity: packageCount,
+          goodsTitle: goodsType,
+          creatorHeadAddress: this.wxUser.avatarUrl,
+          creatorNickName: this.wxUser.nickName
+        }
+        let api = createSendingCodeTemplateApi
+        if (this.mode === 'edit') {
+          api = updateSendingCodeApi
+          params.encryptId = this.encryptId
+          params.editTemplate = true
+        }
+        console.log('params', params)
+        try {
+          const { status, message } = await api(params)
+          if (status) {
+            uni.showToast({
+              title: '操作成功',
+              icon: 'none'
+            })
+            uni.navigateBack()
+          } else {
+            uni.showToast({
+              title: message,
+              icon: 'none'
+            })
+          }
+        } catch (error) {}
+      }
+    }
+  }
+}
+</script>
+
+<style lang="scss" scoped>
+@import './modifySendCodeModel.scss';
+
+.ibox {
+  &.disabled {
+    .ibox-cont {
+      color: #999;
+    }
+  }
+}
+
+.sender-virtual-content {
+  font-size: 30rpx;
+  line-height: 40rpx;
+  color: #333;
+  padding: 0 54rpx 45rpx;
+  text-align: center;
+}
+
+.receiver-virtual-content {
+  font-size: 30rpx;
+  line-height: 40rpx;
+  color: #333;
+  padding: 10rpx 14rpx 20rpx;
+  text-align: center;
+}
+</style>
+<style lang="scss">
+.templateName {
+  width: 100%;
+  .item-wrap {
+    width: 100%;
+    .name-box {
+      width: 100% !important;
+      .ibox-cont {
+        width: 100%;
+      }
+    }
+  }
+}
+</style>

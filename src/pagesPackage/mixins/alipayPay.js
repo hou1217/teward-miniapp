@@ -114,7 +114,7 @@ export const alipayPay = {
       })
 
       return new Promise((resolve, reject) => {
-        toAppPay({ payType: payType, orderNo: tradeNo })
+        toAppPay({ payType, orderNo: tradeNo })
           .then(async payRes => {
             if (payRes.status && payRes.result && payRes.result.nonceStr) {
               uni.hideLoading()
