@@ -9,7 +9,11 @@
             <image class="detail-icon" src="https://fscdn.zto.com/fs8/M00/3D/4D/CgRfYWOIHKGALMZzAAACeGi-dyI440.png" />
           </view>
         </view>
-        <view class="work-order-num">工单总数：{{ item.total }}</view>
+        <view class="work-order-num">
+          <view class="work-order-num-col">工单总数：{{ item.total }}</view>
+          <view v-if="item.total !== 0" class="work-order-num-col">已完结：{{ item.finishNum }}</view>
+          <view v-if="item.total !== 0" class="work-order-num-col">处理中：{{ item.processingNum }}</view>
+        </view>
         <view class="work-order-num-wrap">
           <view v-for="(item2, index2) in item.list" :key="index2" class="work-order-num-wrap-col"
             >{{ item2.workOrderTypeName }}：{{ item2.quantity }}</view
@@ -33,7 +37,7 @@
   </view>
 </template>
 <script>
-import { queryHistoryWorkOrderApi } from '@/api/buySheet/buySheet'
+import { queryWxRoomDailyQuantityApi } from '@/api/buySheet/buySheet'
 
 export default {
   components: {},
@@ -76,22 +80,16 @@ export default {
     goAfterSalesList(date) {
       const range = [date, date]
       uni.navigateTo({
-        url: `/my/afterSalesList/index?range=${range}`
+        url: `/my/afterSalesList/index?from=workList&range=${range}`
       })
     },
     getList() {
-      queryHistoryWorkOrderApi({
-        pageSize: this.pageSize,
-        pageNum: this.pageNum,
+      queryWxRoomDailyQuantityApi({
         groupId: this.options.wxRoomId
       }).then(res => {
         if (res.status) {
-          if (this.pageNum === 1) {
-            this.list = res.result.list
-            uni.stopPullDownRefresh()
-          } else {
-            this.list = this.list.concat(res.result.list)
-          }
+          this.list = res.result
+          uni.stopPullDownRefresh()
         }
       })
     }
@@ -113,6 +111,11 @@ export default {
         font-size: 24rpx;
         padding-top: 10rpx;
         color: #666666;
+        display: flex;
+        align-items: center;
+        .work-order-num-col {
+          width: 33.33%;
+        }
       }
       .work-order-num-wrap {
         .work-order-num-wrap-col {
