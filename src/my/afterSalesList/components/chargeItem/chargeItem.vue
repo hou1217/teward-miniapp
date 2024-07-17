@@ -35,7 +35,7 @@
                 >
               </view>
             </zto-tooltip>
-            <view class="logistics-status-name">{{ item.logisticsStatusName }}</view>
+            <view class="logistics-status-name" @tap.stop.prevent="goDetail(item)">{{ item.logisticsStatusName }}</view>
           </view>
         </view>
 
@@ -116,6 +116,14 @@ export default {
     }
   },
   methods: {
+    goDetail(item) {
+      if (item.billCode) {
+        uni.navigateTo({
+          url: `/pagesPackage/orderWay/index?billCode=${item.billCode}&expressNo=${item.expressNo ||
+            'ZTO'}&phone=${item.sendMobile || item.recMobile}`
+        })
+      }
+    },
     async changeTips() {
       let showTips = false
       if (this.item.showTips) {
