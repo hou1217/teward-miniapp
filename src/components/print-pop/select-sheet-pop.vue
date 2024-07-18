@@ -116,7 +116,7 @@
                       {{ getMarkStatusText(item) }}
                     </p>
                     <view v-else-if="showCharge(item)" class="chargeBtn" @tap.native.stop.prevent="onCharge(item)"
-                      >充值</view
+                      ><text>面单充值</text></view
                     >
                     <radio
                       v-else
@@ -297,7 +297,15 @@ export default {
         this.$emit('close')
       })
     },
-    radioChange(index, item) {
+    async radioChange(index, item) {
+      const isShowToast = await this.showCharge(item)
+      if (isShowToast) {
+        uni.showToast({
+          title: '面单余额不足，请充值或更换面单',
+          icon: 'none'
+        })
+        return
+      }
       if (item.markStatus === 2) {
         showTip('该面单已被网点禁用，请联系网点开启')
         return false
@@ -524,12 +532,21 @@ export default {
     }
   }
   .chargeBtn {
-    font-size: 28rpx;
-    color: #0659ee;
-    width: 90rpx;
+    width: 150rpx;
     height: 90rpx;
-    line-height: 90rpx;
-    text-align: center;
+    padding-top: 15rpx;
+    text {
+      display: inline-block;
+      width: 100%;
+      max-width: 150rpx;
+      height: 60rpx;
+      line-height: 60rpx;
+      border-radius: 30rpx;
+      text-align: center;
+      background: #0659ee;
+      font-size: 24rpx;
+      color: #ffffff;
+    }
   }
 }
 </style>

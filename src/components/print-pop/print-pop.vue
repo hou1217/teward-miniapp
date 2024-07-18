@@ -33,7 +33,7 @@
               </view>
               <view class="column-right has-content">
                 <view v-if="showCharge(selectSheet)" class="chargeBtn" @tap.native.stop.prevent="onCharge(selectSheet)"
-                  >充值</view
+                  ><text>面单充值</text></view
                 >
                 <template v-else>
                   <p class="right-text">{{ electronicCount }}</p>
@@ -960,6 +960,14 @@ export default {
         })
     },
     async printAllOrder() {
+      const isShowToast = await this.showCharge(this.selectSheet)
+      if (isShowToast) {
+        uni.showToast({
+          title: '面单余额不足，请充值或更换面单',
+          icon: 'none'
+        })
+        return
+      }
       uni.showLoading({
         title: '打印中...',
         mask: true
@@ -1824,12 +1832,21 @@ export default {
     }
   }
   .chargeBtn {
-    font-size: 28rpx;
-    color: #0659ee;
-    width: 90rpx;
+    width: 100%;
     height: 90rpx;
-    line-height: 90rpx;
-    text-align: center;
+    padding-top: 15rpx;
+    text {
+      display: inline-block;
+      width: 100%;
+      max-width: 150rpx;
+      height: 60rpx;
+      line-height: 60rpx;
+      border-radius: 30rpx;
+      text-align: center;
+      background: #0659ee;
+      font-size: 24rpx;
+      color: #ffffff;
+    }
   }
 }
 </style>

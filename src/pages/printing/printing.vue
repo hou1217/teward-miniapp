@@ -261,6 +261,10 @@ export default {
     },
     sendPrint(e) {
       console.log(e)
+      if (!this.btnInfo?.hasElectronicAccountFlag) {
+        this.$refs.handlerDialog.open()
+        return
+      }
       if (e.isCourier) {
         this.btnList = [
           {
@@ -365,10 +369,6 @@ export default {
 
     // 弹出电子面单账户
     openEfaceEvent(e) {
-      if (!this.btnInfo?.hasElectronicAccountFlag) {
-        this.$refs.handlerDialog.open()
-        return
-      }
       if (e.isCourier) {
         this.btnList = [
           {
@@ -386,6 +386,10 @@ export default {
           }
         ]
       } else {
+        if (!this.btnInfo?.hasElectronicAccountFlag) {
+          this.$refs.handlerDialog.open()
+          return
+        }
         this.btnList = [
           {
             name: '立即打印',
