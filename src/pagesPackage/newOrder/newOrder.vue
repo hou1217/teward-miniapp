@@ -246,6 +246,9 @@
       :isSafeArea="true"
       @close="closePrintPop"
     ></print-pop>
+
+    <zto-handler-dialog ref="handlerDialog" title="您还没有可使用的电子面单账号， 请先绑定" :btnInfo="btnInfo">
+    </zto-handler-dialog>
   </block>
 </template>
 
@@ -288,6 +291,7 @@ import {
 import { BleUtil } from '@/service/blePrinter.js'
 import { safeStateMixin } from '@/utils/mixins/safeStateMixin'
 import PrivacyPop from '@/components/privacyPop/privacyPopup.vue'
+import { eaccountBindGuideApi } from '@/api/optimize/optimize'
 
 const app = getApp()
 const helpUrl =
@@ -454,7 +458,8 @@ export default {
           checked: false
         }
       ],
-      noClick: true
+      noClick: true,
+      btnInfo: {}
     }
   },
   computed: {
@@ -472,6 +477,7 @@ export default {
     }
     this.getCustomerUserInfoQuery()
     this.getEfaceList()
+    this.queryEaccountBindGuide()
     if (options.info) {
       // 打印详情页面点击再寄一单进入该页面
       const info = JSON.parse(options.info) // 订单唯一标识符
@@ -594,6 +600,15 @@ export default {
   },
   methods: {
     ...mapMutations(['SET_IS_SHOP_VERSION_USER']),
+    // 获取新用户绑单引导
+    async queryEaccountBindGuide() {
+      try {
+        const { status, result } = await eaccountBindGuideApi({ loginGuideFlag: false })
+        if (status && result) {
+          this.btnInfo = result
+        }
+      } catch {}
+    },
     getCustomerUserInfoQuery() {
       getCustomerUserInfo()
         .then(res => {
@@ -789,6 +804,10 @@ export default {
 
     // 打开直接打印弹窗
     handleNowPrint() {
+      if (!this.btnInfo?.hasElectronicAccountFlag) {
+        this.$refs.handlerDialog.open()
+        return
+      }
       this.handlePrintConfig()
       if (!this.efaceList || (Array.isArray(this.efaceList) && this.efaceList.length === 0)) {
         uni.showModal({
@@ -1958,6 +1977,10 @@ export default {
       const title = this.hobbyText
 
       if (title === '直接打印') {
+        if (!this.btnInfo?.hasElectronicAccountFlag) {
+          this.$refs.handlerDialog.open()
+          return
+        }
         if (!this.efaceList || (this.efaceList && Array.isArray(this.efaceList) && this.efaceList.length === 0)) {
           uni.showModal({
             title: '提示',
