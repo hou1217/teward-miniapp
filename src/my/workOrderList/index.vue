@@ -28,19 +28,6 @@
           </view>
         </view>
       </view>
-      <!--      <view class="work-order-col">-->
-      <!--        <view class="work-order-col-header">-->
-      <!--          <view class="work-order-col-date">2024-07-11</view>-->
-      <!--          <view class="work-order-col-detail" @tap="goAfterSalesList('2024-07-11')">-->
-      <!--            <view class="work-order-col-detail-text">查看详情</view>-->
-      <!--            <image class="detail-icon" src="https://fscdn.zto.com/fs8/M00/3D/4D/CgRfYWOIHKGALMZzAAACeGi-dyI440.png" />-->
-      <!--          </view>-->
-      <!--        </view>-->
-      <!--        <view class="work-order-num">工单总数：22</view>-->
-      <!--        <view class="work-order-num-wrap">-->
-      <!--          <view class="work-order-num-wrap-col">修改收件地址：22</view>-->
-      <!--        </view>-->
-      <!--      </view>-->
     </view>
   </view>
 </template>
@@ -58,13 +45,6 @@ export default {
       options: '',
       list: []
     }
-  },
-  /**
-   * 页面上拉触底事件的处理函数
-   */
-  onReachBottom() {
-    this.pageNum++
-    this.getList()
   },
   onPullDownRefresh() {
     console.log('onPullDownRefresh============')
@@ -92,7 +72,7 @@ export default {
   onShareAppMessage() {
     const title = '点击查看每日工单统计，还可查看详情了解每日工单进度哦~'
     const path = `/pages/index/index?action=${this.options.action}&wxRoomId=${this.options.wxRoomId}&wxRoomName=${this.options.wxRoomName}`
-    const imageUrl = 'https://fscdn.zto.com/fs41/M0B/35/50/CgRReWZUXVqANHLDAA7TK63UKUg875.png'
+    const imageUrl = 'https://fscdn.zto.com/fs41/M09/3C/A3/CgRRbWaYsfGADFC6AAzAVoZdYOg138.png'
     // title = info.title
     // path = info.path
     // imageUrl = info.imageUrl
