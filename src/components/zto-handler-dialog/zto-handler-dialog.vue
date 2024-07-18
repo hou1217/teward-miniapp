@@ -103,7 +103,7 @@ export default {
       } else if (item.event === 'scanCode') {
         this.bindingAgreementCourier()
       } else if (item.event === 'goBindSheetOfCombine') {
-        const { staffCode, staffName, staffMobille, siteName } = this.btnInfo
+        const { staffCode, staffName, staffMobille, siteName } = this.btnInfo.staffInfo
         uni.navigateTo({
           url: `/pagesPackage/applyAgreement/applyAgreement?staffCode=${staffCode}&staffName=${staffName}&staffMobille=${staffMobille}&siteName=${siteName}&from=alertdialog`
         })
