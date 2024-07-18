@@ -32,17 +32,24 @@
                 }}
               </view>
               <view class="column-right has-content">
-                <view v-if="showCharge(selectSheet)" class="chargeBtn" @tap.native.stop.prevent="onCharge(selectSheet)"
-                  ><text>面单充值</text></view
-                >
-                <template v-else>
-                  <p class="right-text">{{ electronicCount }}</p>
+                <template>
+                  <p v-if="!showCharge(selectSheet)" class="right-text">{{ electronicCount }}</p>
                   <image
                     class="right-icon"
                     mode="aspectFit"
                     src="https://fscdn.zto.com/fs21/M01/AC/8C/CgRRhWOGx0WAKcgwAAACZt_HDYE216.png"
                   ></image>
                 </template>
+              </view>
+            </view>
+
+            <view v-if="showCharge(selectSheet)" class="column" @tap="printSelect">
+              <view class="column-left">面单余额</view>
+              <view class="column-text">0</view>
+              <view class="column-right has-content">
+                <view class="right-text" :class="{ 'dis-connect': !state.connectedPrinter }">
+                  <view class="chargeBtn" @tap.native.stop.prevent="onCharge(selectSheet)"><text>去充值</text></view>
+                </view>
               </view>
             </view>
             <view v-if="isOnline" class="column" @tap="goSelectAddress">
@@ -1831,22 +1838,23 @@ export default {
       justify-content: center;
     }
   }
-  .chargeBtn {
+}
+.chargeBtn {
+  width: 100%;
+  height: 90rpx;
+  padding-top: 15rpx;
+  padding-right: 31rpx;
+  box-sizing: border-box;
+  text {
+    display: inline-block;
     width: 100%;
-    height: 90rpx;
-    padding-top: 15rpx;
-    text {
-      display: inline-block;
-      width: 100%;
-      max-width: 150rpx;
-      height: 60rpx;
-      line-height: 60rpx;
-      border-radius: 30rpx;
-      text-align: center;
-      background: #0659ee;
-      font-size: 24rpx;
-      color: #ffffff;
-    }
+    max-width: 150rpx;
+    height: 60rpx;
+    line-height: 60rpx;
+    border-radius: 30rpx;
+    text-align: center;
+    color: #0659ee;
+    font-size: 28rpx;
   }
 }
 </style>

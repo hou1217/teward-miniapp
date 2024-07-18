@@ -13,10 +13,11 @@
           <view class="adressplace">点击输入/粘贴地址填写</view>
         </view>
         <view v-else class="addressMes hasMes" @tap="editSendAddress">
-          <view class="name ellipsis-1"
+          <view v-if="sendAddress.sendName" class="name ellipsis-1"
             ><text class="usernamed">{{ sendAddress.sendName }}</text
             >{{ sendAddress.sendMobile }}</view
           >
+          <view v-else class="name ellipsis-1"><text class="usernamed">填写寄件人</text></view>
           <view class="ellipsis-2" style="margin-top: 14rpx"
             >{{ sendAddress.sendProv + '-' + sendAddress.sendCity + '-' + sendAddress.sendCountry
             }}{{ sendAddress.sendAddress }}</view
@@ -441,11 +442,6 @@ export default {
     sureOrder() {
       const params = this.hasAddressMes()
       if (!params) {
-        uni.showToast({
-          title: '请输入完整的收寄信息',
-          icon: 'none',
-          mask: true
-        })
       } else {
         uni.showLoading({
           title: '下单中',
@@ -484,6 +480,11 @@ export default {
       const { sendingCodeId } = { ...this }
 
       if (this.receive.length <= 0) {
+        uni.showToast({
+          title: '请填写收件人信息',
+          icon: 'none',
+          mask: true
+        })
         return false
       }
       const recieveAddresses = this.receive.map(ele => {
@@ -515,6 +516,11 @@ export default {
       })
 
       if (!sendProv || !sendCity || !sendCountry || !sendAddress || !sendName || !sendMobile) {
+        uni.showToast({
+          title: '请填写寄件人信息',
+          icon: 'none',
+          mask: true
+        })
         return false
       }
 
