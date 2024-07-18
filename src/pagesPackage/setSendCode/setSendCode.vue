@@ -533,8 +533,12 @@ export default {
                 this.$refs.selectModel.current = 0
               }
               if (this.currentModel && this.currentModel.encryptId) {
-                console.log('新增进来的')
-                this.quertModelDetail(this.currentModel.encryptId)
+                const nowModel = res.result.find(ele => ele.encryptId === this.currentModel.encryptId) 
+                if(nowModel) {
+                  this.quertModelDetail(this.currentModel.encryptId)
+                } else {
+                  this.modelChange(res.result[0])
+                }
               } else {
                 this.modelChange(res.result[0])
               }
