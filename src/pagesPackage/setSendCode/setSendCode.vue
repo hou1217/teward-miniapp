@@ -532,7 +532,7 @@ export default {
               if (this.$refs.selectModel) {
                 this.$refs.selectModel.current = 0
               }
-              if(this.currentModel && this.currentModel.encryptId){
+              if (this.currentModel && this.currentModel.encryptId) {
                 console.log('新增进来的')
               } else {
                 this.modelChange(res.result[0])
