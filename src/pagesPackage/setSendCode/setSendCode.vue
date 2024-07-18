@@ -147,17 +147,19 @@ export default {
   /**
    * 生命周期函数--监听页面显示
    */
-  onShow() {
+  async onShow() {
     this.wxUer = uni.getStorageSync('shareUserInfo')
     const pages = getCurrentPages()
     const currPage = pages[pages.length - 1]
     const { sendAddressMes, setStatus } = currPage.data
 
-    if (sendAddressMes?.province) {
+    if (sendAddressMes?.province && setStatus) {
       this.sendAddressMes = sendAddressMes
       this.setStatus = setStatus
       this.isNeedCheckAdress = false
-      this.updateCodeAdress()
+      await this.updateCodeAdress()
+      this.quertModelDetail(this.currentModel.encryptId)
+      return
     }
     this.isBackCheck = true
     this.queryModelList()

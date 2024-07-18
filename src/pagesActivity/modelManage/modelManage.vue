@@ -66,7 +66,7 @@
       </view>
     </mescroll-uni>
     <view class="btnwraps">
-      <view class="btntext" @click="onAddModel">添加模版</view>
+      <view class="btntext" @click="onAddModel">添加模版（{{ Number(listData.length) }}/50）</view>
     </view>
     <print-code v-if="printPopVisible" ref="printPop" :info="printInfo" @close="printClose"></print-code>
   </view>
