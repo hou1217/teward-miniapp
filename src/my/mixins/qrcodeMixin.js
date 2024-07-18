@@ -21,15 +21,15 @@ export const qrcodeMixin = {
         const { status, result, message, statusCode } = await getPayPriceApi(params)
         if (status) {
           console.log('result', result)
-          const { maxBuyCount, minBuyCount, settlementMode, unitPrice } = result
-          const priceObj = {
-            unitPrice,
-            maxBuyCount,
-            minBuyCount,
-            settlementMode
-          }
+          // const { maxBuyCount, minBuyCount, settlementMode, unitPrice } = result
+          // const priceObj = {
+          //   unitPrice,
+          //   maxBuyCount,
+          //   minBuyCount,
+          //   settlementMode
+          // }
           // 存储价格信息
-          this.SET_PAY_PRICE_SITE(priceObj)
+          this.SET_PAY_PRICE_SITE(result)
           app.globalData.zcatTrack('面单充值分享二维码-扫码', '商家码直接进入充值')
           uni.redirectTo({
             url: `/pages/buySheet/createOrder/createOrder?from=scanCode&customer=1&rechargeScene=${this.rechargeScene}`
@@ -67,20 +67,19 @@ export const qrcodeMixin = {
             showCancel: false,
             confirmColor: '#0659EE'
           })
-        } else if(statusCode === 130) {
+        } else if (statusCode === 130) {
           uni.showModal({
             title: '合同状态异常',
             content: '当前电子面单账号合同状态异常，无法继续充值，请联系合作的市场部咨询处理',
             confirmText: '我知道了',
             confirmColor: '#006aff',
             showCancel: false,
-            success(res) {
-            }
+            success(res) {}
           })
         } else {
           uni.showToast({
             title: message,
-            icon: none
+            icon: 'none'
           })
         }
       } catch (error) {}

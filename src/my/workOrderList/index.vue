@@ -9,11 +9,23 @@
             <image class="detail-icon" src="https://fscdn.zto.com/fs8/M00/3D/4D/CgRfYWOIHKGALMZzAAACeGi-dyI440.png" />
           </view>
         </view>
-        <view class="work-order-num">工单总数：{{ item.total }}</view>
+        <view class="work-order-num">
+          <view class="work-order-num-col">工单总数：{{ item.total }}</view>
+          <view v-if="item.total !== 0" class="work-order-num-col">已完结：{{ item.finishNum }}</view>
+          <view v-if="item.total !== 0" class="work-order-num-col">处理中：{{ item.processingNum }}</view>
+        </view>
         <view class="work-order-num-wrap">
-          <view v-for="(item2, index2) in item.list" :key="index2" class="work-order-num-wrap-col"
-            >{{ item2.workOrderTypeName }}：{{ item2.quantity }}</view
-          >
+          <view v-for="(item2, index2) in item.list" :key="index2">
+            <view v-if="(index2 === 0 || item.isShow) && item2.quantity > 0" class="work-order-num-wrap-col">
+              <view>{{ item2.workOrderTypeName }}：{{ item2.quantity }}</view>
+              <view v-if="index2 === 0 && item.list.length > 1 && !item.isShow" class="more-btn" @tap="showMore(item)"
+                >展开</view
+              >
+              <view v-if="index2 === 0 && item.list.length > 1 && item.isShow" class="more-btn" @tap="hideMore(item)"
+                >收起</view
+              >
+            </view>
+          </view>
         </view>
       </view>
       <!--      <view class="work-order-col">-->
@@ -33,7 +45,7 @@
   </view>
 </template>
 <script>
-import { queryHistoryWorkOrderApi } from '@/api/buySheet/buySheet'
+import { queryWxRoomDailyQuantityApi } from '@/api/buySheet/buySheet'
 
 export default {
   components: {},
@@ -71,27 +83,39 @@ export default {
   /**
    * 生命周期函数--监听页面显示
    */
-  onShow() {},
+  async onShow() {
+    const res = await this.$handleUserLogin()
+    if (res) {
+      this.getList()
+    }
+  },
   methods: {
+    showMore(item) {
+      this.$nextTick(() => {
+        this.$set(item, 'isShow', true)
+        // this.list[]
+      })
+    },
+    hideMore(item, index) {
+      this.$nextTick(() => {
+        this.$set(item, 'isShow', false)
+      })
+    },
     goAfterSalesList(date) {
       const range = [date, date]
       uni.navigateTo({
-        url: `/my/afterSalesList/index?range=${range}`
+        url: `/my/afterSalesList/index?from=workList&range=${range}`
       })
     },
     getList() {
-      queryHistoryWorkOrderApi({
-        pageSize: this.pageSize,
-        pageNum: this.pageNum,
+      queryWxRoomDailyQuantityApi({
+        pageNum: 1,
+        pageSize: 100,
         groupId: this.options.wxRoomId
       }).then(res => {
         if (res.status) {
-          if (this.pageNum === 1) {
-            this.list = res.result.list
-            uni.stopPullDownRefresh()
-          } else {
-            this.list = this.list.concat(res.result.list)
-          }
+          this.list = res.result
+          uni.stopPullDownRefresh()
         }
       })
     }
@@ -113,12 +137,24 @@ export default {
         font-size: 24rpx;
         padding-top: 10rpx;
         color: #666666;
+        display: flex;
+        align-items: center;
+        .work-order-num-col {
+          width: 33.33%;
+        }
       }
       .work-order-num-wrap {
         .work-order-num-wrap-col {
           font-size: 24rpx;
           padding-top: 10rpx;
           color: #999999;
+          display: flex;
+          align-items: center;
+          .more-btn {
+            font-size: 24rpx;
+            padding-left: 20rpx;
+            color: #333333;
+          }
         }
       }
       .work-order-col-header {

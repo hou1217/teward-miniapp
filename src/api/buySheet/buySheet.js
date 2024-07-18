@@ -131,7 +131,7 @@ export const cancelTradeOrderApi = params => {
 export const listKcRefundDetailApi = params => {
   return invokeAuthenticateMore(`${ENV_CONFIG.baseUrl}/kc/listKcRefundDetail`, { data: params }, '1')
 }
-// 获取大客户返款明细列表
-export const queryHistoryWorkOrderApi = params => {
-  return invokeAuthenticateMore(`${ENV_CONFIG.baseUrl}/queryHistoryWorkOrderQuantity`, { data: params }, '1')
+// 获取工单明细列表
+export const queryWxRoomDailyQuantityApi = params => {
+  return invokeAuthenticateMore(`${ENV_CONFIG.baseUrl}/queryWxRoomDailyQuantity`, { data: params }, '1')
 }

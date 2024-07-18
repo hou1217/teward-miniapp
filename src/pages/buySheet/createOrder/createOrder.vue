@@ -312,7 +312,7 @@ export default {
       notMore: false, // 没有更多数据
       paySwitch: true, // 支付防抖开关
       shopNotClick: false, // 店铺选项不可点击状态
-      payTyper: -1, // 支付方式 1是微信/支付宝，2是钱包
+      payTyper: this.getDefaultPayType(), // 1-支付宝支付，2-汇付-微信支付，3-汇付-企业网银支付，4-汇付-个人网银支付，5-汇付-线下银行卡转账，6-汇付-支付宝，7-支付宝-支付宝小程序支付，8-支付宝-支付宝H5支付，9-支付宝-app端支付，10-钱包-pc支付，11-钱包-小程序支付，12-钱包-app支付，13-线下月结' 14-预付款钱包;
       walletObj: {},
       showWallet: false,
       from: '',
@@ -402,7 +402,7 @@ export default {
             payPrice.payTypeList.length > 0 &&
             payPrice.payTypeList[0].status === 'enable'
               ? payPrice.payTypeList[0].payType
-              : -1
+              : this.getDefaultPayType()
           if (payPrice.quantity) {
             this.numText = payPrice.quantity
             this.changeNum()
@@ -437,6 +437,11 @@ export default {
       'SET_PAY_PRICE_SITE',
       'SET_PAY_PRICE_MOBILE'
     ]),
+    getDefaultPayType() {
+      if (this.platfrom === 'alipay') return 7
+      if (this.platfrom === 'weixin') return 2
+      return ''
+    },
     queryDevice() {
       if (!this.deviceId) {
         const info = uni.getSystemInfoSync()
@@ -727,6 +732,7 @@ export default {
           console.log('payTypeList====', payTypeList)
           if (this.getPayTypeStatus(payTypeList[0])) {
             this.payTyper = payPrice.payTypeList[0].payType
+            await this.getAmount()
           }
         } else {
           uni.showToast({
@@ -1001,7 +1007,7 @@ export default {
         })
         return false
       }
-      if (this.payTyper <= 0) {
+      if (this.payTyper <= 0 || this.payTyper === '') {
         uni.showToast({
           title: '请选择支付方式',
           icon: 'none',

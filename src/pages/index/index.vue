@@ -1216,8 +1216,8 @@ export default {
       }).then(res => {
         if (res.status) {
           if (res.result && res.result.nickName) {
-            uni.navigateTo({
-              url: `/my/goWorkOrderList/index?action=${options.action}&wxRoomId=${options.wxRoomId}&wxRoomName=${res.result.wxRoomName}`
+            uni.reLaunch({
+              url: `/my/workOrderList/index?action=${options.action}&wxRoomId=${options.wxRoomId}&wxRoomName=${res.result.wxRoomName}`
             })
           } else {
             uni.navigateTo({
@@ -1238,7 +1238,7 @@ export default {
       }).then(res => {
         if (res.status) {
           if (res.result && res.result.nickName) {
-            uni.navigateTo({
+            uni.reLaunch({
               url: `/my/afterSalesList/index?action=${options.action}&wxRoomId=${options.wxRoomId}&wxRoomName=${res.result.wxRoomName}`
             })
           } else {
