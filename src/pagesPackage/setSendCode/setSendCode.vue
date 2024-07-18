@@ -534,6 +534,7 @@ export default {
               }
               if (this.currentModel && this.currentModel.encryptId) {
                 console.log('新增进来的')
+                this.quertModelDetail(this.currentModel.encryptId)
               } else {
                 this.modelChange(res.result[0])
               }
