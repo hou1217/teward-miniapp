@@ -533,8 +533,8 @@ export default {
                 this.$refs.selectModel.current = 0
               }
               if (this.currentModel && this.currentModel.encryptId) {
-                const nowModel = res.result.find(ele => ele.encryptId === this.currentModel.encryptId) 
-                if(nowModel) {
+                const nowModel = res.result.find(ele => ele.encryptId === this.currentModel.encryptId)
+                if (nowModel) {
                   this.quertModelDetail(this.currentModel.encryptId)
                 } else {
                   this.modelChange(res.result[0])
