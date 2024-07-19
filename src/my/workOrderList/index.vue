@@ -5,7 +5,7 @@
         <view class="work-order-col-header">
           <view class="work-order-col-date">{{ item.date }}</view>
           <view class="work-order-col-detail" @tap="goAfterSalesList(item.date)">
-            <view class="work-order-col-detail-text">查看详情</view>
+            <view class="work-order-col-detail-text">查看我发起的</view>
             <image class="detail-icon" src="https://fscdn.zto.com/fs8/M00/3D/4D/CgRfYWOIHKGALMZzAAACeGi-dyI440.png" />
           </view>
         </view>
@@ -123,8 +123,9 @@ export default {
   background-color: #ffffff;
   min-height: 100vh;
   .work-order-list {
+    padding-bottom: env(safe-area-inset-bottom);
     .work-order-col {
-      padding: 20rpx;
+      padding: 20rpx 30rpx;
       border-bottom: 1rpx solid #ededed;
       .work-order-num {
         font-size: 24rpx;
