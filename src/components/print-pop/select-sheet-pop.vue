@@ -224,6 +224,7 @@ export default {
     // 余额不足显示曲充值
     showCharge(item) {
       if (
+        item &&
         item.expressNo === 'ZTO' &&
         item.platformType !== 0 &&
         item.platformType !== 4 &&
