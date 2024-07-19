@@ -354,10 +354,11 @@ export default {
     },
     // 余额不足显示曲充值
     showCharge(item) {
-      if (this.isGetMail || this.isCourier) {
+      if (this.isCourier) {
         return false
       }
       if (
+        item &&
         item.expressNo === 'ZTO' &&
         item.platformType !== 0 &&
         item.platformType !== 4 &&
