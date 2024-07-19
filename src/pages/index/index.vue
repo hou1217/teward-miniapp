@@ -694,7 +694,7 @@ export default {
         })
       } else if (options.action === 'openWorkOrderList') {
         uni.navigateTo({
-          url: `/pages/authorization/authorization?action=openWorkOrderList&wxRoomId=${options.wxRoomId}`
+          url: `/pages/authorization/authorization?action=openWorkOrderList&wxRoomId=${options.wxRoomId}&wxRoomName=${options.wxRoomName}`
         })
       } else if (options.action === 'openAfterDetail') {
         uni.navigateTo({
@@ -1212,17 +1212,29 @@ export default {
     },
     goWorkOrderList(options) {
       getWxRoomBoundUserInfoApi({
-        wxRoomId: options.wxRoomId
+        wxRoomId: options.wxRoomId,
+        wxRoomName: options.wxRoomName
       }).then(res => {
         if (res.status) {
           if (res.result && res.result.nickName) {
-            uni.reLaunch({
-              url: `/my/workOrderList/index?action=${options.action}&wxRoomId=${options.wxRoomId}&wxRoomName=${res.result.wxRoomName}`
-            })
+            // uni.reLaunch({
+            //   url: `/my/workOrderList/index?action=${options.action}&wxRoomId=${options.wxRoomId}&wxRoomName=${res.result.wxRoomName}`
+            // })
+            if (res.result.isRoomMember) {
+              uni.reLaunch({
+                url: `/my/workOrderList/index?action=${options.action}&wxRoomId=${options.wxRoomId}&wxRoomName=${options.wxRoomName}`
+              })
+            } else {
+              uni.reLaunch({
+                url: `/my/afterSalesList/index?action=${options.action}&wxRoomId=${options.wxRoomId}&wxRoomName=${options.wxRoomName}`
+              })
+            }
           } else {
-            uni.navigateTo({
-              url: `/my/getRoomNickName/getRoomNickName?action=${options.action}&wxRoomId=${options.wxRoomId}`
-            })
+            setTimeout(() => {
+              uni.navigateTo({
+                url: `/my/getRoomNickName/getRoomNickName?action=${options.action}&wxRoomId=${options.wxRoomId}&wxRoomName=${options.wxRoomName}`
+              })
+            }, 1000)
           }
         } else {
           uni.showToast({
