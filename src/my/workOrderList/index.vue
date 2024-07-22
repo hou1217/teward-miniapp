@@ -56,8 +56,9 @@ export default {
    */
   onLoad(options) {
     this.options = options
+    console.log('workList option==============', this.options)
     uni.setNavigationBarTitle({
-      title: options.wxRoomName
+      title: options.wxRoomName ? `【${options.wxRoomName}】-工单日报` : '工单日报'
     })
   },
   /**
