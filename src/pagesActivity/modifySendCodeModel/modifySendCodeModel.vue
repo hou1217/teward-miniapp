@@ -40,7 +40,7 @@
                         <view v-else name="editArea" class="picker placeholder">请选择省市区 </view>
                       </view>
                     </view>
-                    <i-icon class="entericon" type="enter" :size="40" color="#999" style="display: flex" />
+                    <i-icon class="entericon" type="enter" :size="40" color="#C2C4C8" style="display: flex" />
                   </view>
                   <view v-if="errMsgObj.errRegion" name="errArea" class="err-message">{{ errMsgObj.errRegion }}</view>
                 </view>
@@ -50,6 +50,7 @@
               <zto-name-input
                 ref="ztoNameInput"
                 v-model="modifyForm.address"
+                class="adress"
                 :isFocusName="fouceObj.address"
                 :title="'详细地址'"
                 :maxlength="50"
@@ -69,7 +70,7 @@
               <text class="label">物品信息及\n增值服务</text>
               <text v-if="getObjectInfo === 'noResult'" class="changeGoods">请选择</text>
               <text v-else class="service serviceAndIncrement ellipsis-1"> {{ getObjectInfo }} </text>
-              <i-icon class="entericon" type="enter" :size="40" color="#999" style="display: flex" />
+              <i-icon class="entericon" type="enter" :size="40" color="#C2C4C8" style="display: flex" />
             </view>
           </view>
         </view>
@@ -422,8 +423,16 @@ export default {
 }
 </style>
 <style lang="scss">
+.adress {
+  .form-item {
+    border-bottom: 0 !important;
+  }
+}
 .templateName {
   width: 100%;
+  .form-item {
+    border-bottom: 0 !important;
+  }
   .item-wrap {
     width: 100%;
     .name-box {

@@ -111,9 +111,9 @@ export default {
     align-items: center;
     justify-content: space-between;
     height: 112rpx;
-    padding: 20rpx 30rpx;
+    padding: 20rpx 32rpx;
     background-color: #ffffff;
-    border-bottom: 1rpx solid #e4e7ed;
+    border-bottom: 1rpx solid #ebeced;
     box-sizing: border-box;
     .courier-column-left {
       display: flex;

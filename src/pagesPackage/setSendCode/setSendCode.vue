@@ -581,11 +581,14 @@ page {
 }
 .imgboxwrap {
   position: relative;
+  box-shadow: 0rpx 8rpx 24rpx 0rpx rgba(0, 10, 25, 0.12);
+  border-radius: 28rpx;
+  overflow: hidden;
 }
 .headertopwrap {
   width: 100%;
   background: #ffffff;
-  padding: 60rpx 0 32rpx;
+  padding: 32rpx 0 32rpx;
 }
 .imgBox {
   position: relative;
@@ -683,7 +686,7 @@ page {
   background: #0659ee;
   text-align: center;
   color: #ffffff;
-  border-radius: 8rpx;
+  border-radius: 6rpx;
   margin-right: 20rpx;
 }
 .setPersionMes {
@@ -717,9 +720,9 @@ page {
   display: inline-block;
   width: 32rpx;
   height: 32rpx;
-  margin-left: 6rpx;
+  margin-left: 12rpx;
   margin-top: 15rpx;
-  background: url('https://fscdn.zto.com/fs21/M02/BE/FD/CgRRhWOHQZCAU6J4AAAB3G4Ai5M972.png') no-repeat;
+  background: url('https://fscdn.zto.com/fs41/M03/56/80/CgRRbWaeYsiAIZzWAAAHSJJ_tFg181.png') no-repeat;
   background-size: 100% 100%;
 }
 .diviceLine {
@@ -811,8 +814,10 @@ page {
   line-height: 86rpx;
   text-align: center;
   border: 1rpx solid #006aff;
-  box-sizing: border-box;
   color: #006aff;
+  background: none;
+  outline: none;
+  box-sizing: border-box;
 }
 .shareDimensionCode {
   width: 207rpx;

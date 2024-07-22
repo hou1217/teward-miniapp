@@ -247,7 +247,7 @@ export default {
       right: 60rpx;
       z-index: 500;
       display: flex;
-      justify-content: center;
+      justify-content: flex-end;
       align-items: center;
       z-index: 100;
       &.clear-name {

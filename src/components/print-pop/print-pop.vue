@@ -45,7 +45,7 @@
 
             <view v-if="showCharge(selectSheet)" class="column" @tap="printSelect">
               <view class="column-left">面单余额</view>
-              <view class="column-text">0</view>
+              <view class="column-text has-select">0</view>
               <view class="column-right has-content">
                 <view class="right-text" :class="{ 'dis-connect': !state.connectedPrinter }">
                   <view class="chargeBtn" @tap.native.stop.prevent="onCharge(selectSheet)"><text>去充值</text></view>

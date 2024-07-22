@@ -334,6 +334,9 @@ export default {
 @import './modelManage.scss';
 </style>
 <style lang="scss">
+page {
+  background: #f5f8fc;
+}
 .ticket-container {
   .mescroll-uni {
     padding-bottom: 150rpx !important;

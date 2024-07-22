@@ -376,9 +376,8 @@
         {
           "path": "setSendCode/setSendCode",
           "style": {
-            "navigationBarTitleText": "寄件码",
-            "navigationBarBackgroundColor": "#00A2FE",
-            "enablePullDownRefresh": false
+            "navigationBarBackgroundColor": "#fff",
+            "navigationBarTextStyle": "black"
           }
         },
         {
