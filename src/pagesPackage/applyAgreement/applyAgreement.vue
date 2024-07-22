@@ -32,7 +32,6 @@
               v-model="customerName"
               type="text"
               class="input"
-              :disabled="options.from === 'realName' ? false : isRealName && !again"
               :maxlength="nameMaxLength"
               placeholder-class="place-holder"
               placeholder="请输入真实姓名"
@@ -48,7 +47,6 @@
             <text class="label">手机号码</text>
             <input
               v-model="userMobile"
-              :disabled="options.from === 'realName' ? false : true"
               class="input"
               type="number"
               maxlength="11"
@@ -60,11 +58,10 @@
         </view>
 
         <view class="x-line"></view>
-
+        <!-- :disabled="options.from === 'realName' ? false : isRealName && !again" -->
         <picker
           mode="selector"
           :range="papers"
-          :disabled="options.from === 'realName' ? false : isRealName && !again"
           range-key="title"
           :value="papersIndex"
           @change.stop.prevent="selectPaper"

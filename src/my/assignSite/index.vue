@@ -1,7 +1,11 @@
 <template>
   <view class="container">
     <view class="box-c">
-      <view class="title">请正确填写门店合作交件网点，如若有误，将会影响门店寄件结算！</view>
+      <view class="title"
+        >请正确填写门店合作交件网点，如若有误，将会影响门店寄件结算！<text class="title-tips"
+          >（仅需开通到店寄业务时填写，其它业务不涉及）</text
+        ></view
+      >
       <!-- 网点编码 -->
       <view class="phone" @tap.stop="reSelectSite">
         <view class="phone-left">
