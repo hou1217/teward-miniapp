@@ -80,6 +80,19 @@
             <input type="text" style="border: 2rpx solid blue;background: #f7b2e5;width: 80%;" v-model="shareCode"><text style="margin-left: 20rpx;" @tap="goRealName()">GO</text>
         </view> -->
     <zto-select-radio ref="selectModel" :list="modelList" @change="modelChange"></zto-select-radio>
+    <view v-if="showGuide" class="guide" @click="onCloseGuide">
+      <view class="innner">
+        <view class="imgwrap">
+          <image
+            class="textinner"
+            src="https://fscdn.zto.com/fs41/M03/C3/D9/CgRReWaeHT-AE_upAAAc6TShO8g860.png"
+          ></image>
+        </view>
+        <view class="imgwrap">
+          <image class="ikonw" src="https://fscdn.zto.com/fs41/M02/55/72/CgRRbWaeHT-AX1F4AAFOM6Ozn9w191.png"></image>
+        </view>
+      </view>
+    </view>
   </block>
 </template>
 
@@ -102,6 +115,7 @@ export default {
   },
   data() {
     return {
+      showGuide: false,
       printPopVisible: false,
       codeImg: '',
       base64Data: '',
@@ -163,6 +177,7 @@ export default {
     }
     this.isBackCheck = true
     this.queryModelList()
+    this.showGuide = !uni.getStorageSync('showGuide')
   },
   onUnload() {
     this.isNeedCheckAdress = true
@@ -184,6 +199,10 @@ export default {
     }
   },
   methods: {
+    onCloseGuide() {
+      this.showGuide = false
+      uni.setStorageSync('showGuide', true)
+    },
     onAddModel() {
       uni.navigateTo({
         url: '/pagesActivity/modifySendCodeModel/modifySendCodeModel'
@@ -834,5 +853,33 @@ page {
 }
 .uni-switch-input:before {
   background-color: #ccc;
+}
+.guide {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.6);
+  z-index: 100;
+  .innner {
+    position: absolute;
+    top: 30rpx;
+    right: 30rpx;
+    width: 100%;
+    overflow: hidden;
+    .imgwrap {
+      width: 100%;
+      text-align: right;
+    }
+    .textinner {
+      width: 284rpx;
+      height: 86rpx;
+    }
+    .ikonw {
+      width: 374rpx;
+      height: 176rpx;
+    }
+  }
 }
 </style>

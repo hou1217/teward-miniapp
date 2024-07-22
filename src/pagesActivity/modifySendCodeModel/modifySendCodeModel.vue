@@ -12,7 +12,6 @@
               :isFocusName="fouceObj.templateName"
               :title="null"
               :lableWidth="0"
-              :maxlength="10"
               :placeholdStr="'请输模版名称，最多10个字符'"
               :errName="errMsgObj.templateName"
               @tapInputName="taptemplateName('templateName')"
@@ -264,18 +263,18 @@ export default {
     inputtemplateName(e) {
       console.log('val==>', e)
       let val = e
-      if (val && val.length >= 10) {
-        val = val.slice(0, 10)
-      }
       val = filterSpace(filterEmoji(val))
       this.$set(this.modifyForm, 'templateName', val)
-      this.validateName()
     },
     validateName() {
       const { templateName } = this.modifyForm
       console.log('templateName', templateName)
       if (!templateName) {
         this.$set(this.errMsgObj, 'templateName', '请填写模版名称')
+        return false
+      }
+      if (templateName?.length > 10) {
+        this.$set(this.errMsgObj, 'templateName', '模版名称不能超过10个字')
         return false
       }
       this.$set(this.errMsgObj, 'templateName', null)
