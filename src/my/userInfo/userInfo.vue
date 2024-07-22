@@ -93,7 +93,7 @@
       </view>
       <view class="user-info-cell" @click="getSiteInfo">
         <view class="cell-left">
-          指定交件网点
+          指定交件网点（仅到店寄业务）
         </view>
         <view class="right-info">
           <image
