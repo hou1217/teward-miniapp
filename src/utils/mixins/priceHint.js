@@ -68,7 +68,8 @@ export default {
       size: 26,
       isCancel: true,
       borderRadius: '20',
-      isNewReminderSite: false
+      isNewReminderSite: false,
+      openPayTypeStatus: ''
     }
   },
   methods: {
@@ -446,6 +447,95 @@ export default {
           break
       }
       return platformLogo
+    },
+
+    itemPayTypeClick(e) {
+      const that = this
+      const index = e.index
+      if(this.openPayTypeStatus === 'siteNoAccount') {
+        if (index === 0) {
+          this.newReminderSite(1)
+        } else if (index === 1) {
+          that.closeActionSheet()
+          that.contactSite()
+        }
+      } else if(this.openPayTypeStatus === 'salesmanNoAccount') {
+        if (index === 0) {
+          this.newReminderSite(2)
+        } else if (index === 1) {
+          that.closeActionSheet()
+          that.contactSaleman()
+        }
+      }
+    },
+    async openPayTypeDialog(item) {
+      this.hintSheetItem = item
+      this.isNewReminderSite = true
+      await this.newConnectSitePhone(this.hintSheetItem)
+      const status = item.status
+      this.openPayTypeStatus = status
+      const maskClosable = true
+      switch (status) {
+        case 'siteNoAccount':
+          {
+            const itemList = [
+              {
+                text: '提醒网点配置',
+                color: '#006aff',
+                fontWeight: 600
+              },
+              {
+                text: '拨打网点电话',
+                color: '#006aff',
+                fontWeight: 600
+              }
+            ]
+            const color = '#1F2835'
+            const size = 28
+            const isCancel = true
+            setTimeout(() => {
+              this.showActionSheet = true
+              this.itemList = itemList
+              this.maskClosable = maskClosable
+              this.tips = item.tip
+              this.color = color
+              this.size = size
+              this.isCancel = isCancel
+            }, 0)
+          }
+          break;
+          case 'salesmanNoAccount':
+          {
+            const itemList = [
+              {
+                text: '提醒业务员配置',
+                color: '#006aff',
+                fontWeight: 600
+              },
+              {
+                text: '拨打业务员电话',
+                color: '#006aff',
+                fontWeight: 600
+              }
+            ]
+            const color = '#1F2835'
+            const size = 28
+            const isCancel = true
+            setTimeout(() => {
+              this.showActionSheet = true
+              this.itemList = itemList
+              this.maskClosable = maskClosable
+              this.tips = item.tip
+              this.color = color
+              this.size = size
+              this.isCancel = isCancel
+            }, 0)
+          }
+          break;
+      
+        default:
+          break;
+      }
     }
   }
 }
