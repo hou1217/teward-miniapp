@@ -261,7 +261,7 @@ export default {
     },
     sendPrint(e) {
       console.log(e)
-      if (!e?.billCode && !this.btnInfo?.hasElectronicAccountFlag) {
+      if (!e.isCourier && !e?.data[0].billCode && !this.btnInfo?.hasElectronicAccountFlag) {
         this.$refs.handlerDialog.open()
         return
       }
@@ -369,7 +369,8 @@ export default {
 
     // 弹出电子面单账户
     openEfaceEvent(e) {
-      if (!e?.billCode && !this.btnInfo?.hasElectronicAccountFlag) {
+      console.log(e, 'e')
+      if (!e?.isCourier && !e?.data[0].billCode && !this.btnInfo?.hasElectronicAccountFlag) {
         this.$refs.handlerDialog.open()
         return
       }
