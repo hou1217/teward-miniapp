@@ -445,7 +445,7 @@ export default {
     ]),
     getDefaultPayType(payPrice) {
       if (payPrice && payPrice.payTypeList && payPrice.payTypeList.length > 0) {
-        const item = payPrice.payTypeList.find(el => el.status === 'enable')
+        const item = payPrice.payTypeList.filter(el => el.status === 'enable')
         if (item && item.length > 0) {
           return item[0].payType
         }
