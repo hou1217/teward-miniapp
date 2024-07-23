@@ -1157,4 +1157,8 @@ export default {
   background: #d9d9d9;
   margin-left: 30rpx;
 }
+.custom-picker .box .title {
+  display: flex;
+  justify-content: space-between;
+}
 </style>
