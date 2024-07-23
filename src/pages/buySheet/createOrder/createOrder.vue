@@ -149,8 +149,6 @@
             >
               (余额：{{ item.balance || item.balance === 0 ? item.balance : '-' }})</span
             >
-            <!-- <span class="paytype-hint" v-if="item.payType === PAY_TYPE_CHANNEL.ALIPAY">0手续费</span> -->
-            <!-- :class="subitem === '推荐' ? 'paytype-hint' : ''" -->
             <span
               v-for="(subitem, idex) in item.tags"
               :key="idex"
@@ -246,6 +244,19 @@
       @concel="concelSettlement"
       @confirm="confirmSettlement"
     ></settlementModeConfirm>
+    <zto-action-sheet
+      ref="actionSheet"
+      :show="showActionSheet"
+      :tips="tips"
+      :item-list="itemList"
+      :mask-closable="maskClosable"
+      :color="color"
+      :size="size"
+      :concelTxt="'关闭'"
+      :is-cancel="isCancel"
+      @click="itemPayTypeClick"
+      @cancel="closeActionSheet"
+    ></zto-action-sheet>
   </view>
 </template>
 
@@ -260,6 +271,7 @@ import agreement from '../components/agreement'
 import sheetListByMobile from '../components/sheetListByMobile'
 import mobileVerification from '../components/mobileVerification'
 import settlementModeConfirm from '../components/settlementModeConfirm/settlementModeConfirm'
+import priceHint from '@/utils/mixins/priceHint.js'
 import { showTip, isMobile, debounce } from '@/utils/util'
 import { yearActivitySwitch } from '@/utils/mixins/yearActivitySwitch'
 import { wxLogin } from '@/utils/service'
@@ -286,7 +298,7 @@ export default {
     mobileVerification,
     settlementModeConfirm
   },
-  mixins: [yearActivitySwitch],
+  mixins: [priceHint, yearActivitySwitch],
   data() {
     return {
       pageName: 'createOrder',
@@ -396,13 +408,7 @@ export default {
       } else {
         const payPrice = this.getPayPrice()
         if (this.isFirstLoad) {
-          this.payTyper =
-            payPrice &&
-            payPrice.payTypeList &&
-            payPrice.payTypeList.length > 0 &&
-            payPrice.payTypeList[0].status === 'enable'
-              ? payPrice.payTypeList[0].payType
-              : this.getDefaultPayType()
+          this.payTyper = this.getDefaultPayType(payPrice)
           if (payPrice.quantity) {
             this.numText = payPrice.quantity
             this.changeNum()
@@ -437,9 +443,13 @@ export default {
       'SET_PAY_PRICE_SITE',
       'SET_PAY_PRICE_MOBILE'
     ]),
-    getDefaultPayType() {
-      if (this.platfrom === 'alipay') return 7
-      if (this.platfrom === 'weixin') return 2
+    getDefaultPayType(payPrice) {
+      if (payPrice && payPrice.payTypeList && payPrice.payTypeList.length > 0) {
+        const item = payPrice.payTypeList.filter(el => el.status === 'enable')
+        if (item && item.length > 0) {
+          return item[0].payType
+        }
+      }
       return ''
     },
     queryDevice() {
@@ -509,6 +519,13 @@ export default {
       let flag = true
       let tips = ''
       if (item.status !== 'enable') {
+        if (item.status === 'siteNoAccount' || item.status === 'salesmanNoAccount') {
+          const sheetItem = JSON.parse(JSON.stringify(this.sheetCheckedAccount))
+          sheetItem.tip = item.tip
+          sheetItem.status = item.status
+          this.openPayTypeDialog(sheetItem)
+          return
+        }
         tips = item.tip
         flag = false
       } else if (
@@ -728,11 +745,8 @@ export default {
           this.sheetAmount.price = payPrice.unitPrice || payPrice.unitPrice === 0 ? payPrice.unitPrice.toString() : null
           this.sheetAmount.qunantity = this.numChecked
           this.contractSubject = payPrice.contractSubject
-          const payTypeList = payPrice.payTypeList.filter(item => item.payType === this.payTyper)
-          console.log('payTypeList====', payTypeList)
-          if (this.getPayTypeStatus(payTypeList[0])) {
-            this.payTyper = payPrice.payTypeList[0].payType
-            await this.getAmount()
+          if (payPrice && payPrice.payTypeList) {
+            this.validatePayType(payPrice.payTypeList)
           }
         } else {
           uni.showToast({
@@ -740,6 +754,42 @@ export default {
             icon: 'none',
             mask: true
           })
+        }
+      }
+    },
+    async validatePayType(payTypeList) {
+      let isBalanceSmallPayType = false
+      const tempPayTypeData = JSON.parse(JSON.stringify(payTypeList))
+      tempPayTypeData.forEach(ele => {
+        if (ele.payType === PAY_TYPE_CHANNEL.PRWALLET || ele.payType === PAY_TYPE_CHANNEL.WALLET) {
+          if (ele && ele.status === 'enable') {
+            const balance = ele.balance || 0
+            if (Number(balance) < Number(this.sheetAmount.totalFee)) {
+              ele.balanceIsNotEnough = true
+              if (this.payTyper === ele.payType) {
+                isBalanceSmallPayType = true
+              }
+            } else {
+              ele.balanceIsNotEnough = false
+            }
+          }
+        }
+        return { ...ele }
+      })
+      if (isBalanceSmallPayType) {
+        for (let index = 0; index < tempPayTypeData.length; index++) {
+          const element = tempPayTypeData[index]
+          if (
+            (element.status === 'enable' &&
+              ![PAY_TYPE_CHANNEL.PRWALLET, PAY_TYPE_CHANNEL.WALLET].includes(element.payType)) ||
+            (element.status === 'enable' &&
+              [PAY_TYPE_CHANNEL.PRWALLET, PAY_TYPE_CHANNEL.WALLET].includes(element.payType) &&
+              element.balanceIsNotEnough === false)
+          ) {
+            this.payTyper = element.payType
+            await this.getAmount()
+            break
+          }
         }
       }
     },
