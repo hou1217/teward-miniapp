@@ -94,6 +94,7 @@ export default {
         case 111:
         case 112:
         case 114:
+        case 10000:
           this.showReminderSite(statusCode)
           break
         case 113:
@@ -119,9 +120,9 @@ export default {
         case 214: // 业务员未维护收款账号
           this.showReminderSaleman(214)
           break
-          case 10000: // 网点未维护收款账号
-          this.showReminderSiteTwo()
-          break
+        // case 10000: // 网点未维护收款账号
+        // this.showReminderSiteTwo()
+        // break
         default:
           uni.showToast({
             title: '面单单价获取失败',
@@ -175,8 +176,12 @@ export default {
         }
         const maskClosable = true
         let tips = `面单“${this.hintSheetItem.eleNo}”网点暂未配置面单价格，请提醒网点及时配置，或电话联系网点配置`
-        if (statusCode === 114)
+        if (statusCode === 114) {
           tips = `面单“${this.hintSheetItem.eleNo}”网点未配置收款账户，请提醒网点及时配置，或电话联系网点配置`
+        } else if(statusCode === 10000) {
+          tips = `面单${this.hintSheetItem.eleNo || ''}网点没有维护支付宝收款信息，不可批量充值，请提醒网点配置，或电话联系网点配置。`
+        }
+          
         const color = '#1F2835'
         const size = 28
         const isCancel = true
