@@ -259,6 +259,10 @@ export default {
     },
     printDetail(e) {
       console.log(e)
+      if (!e.isCourier && !e?.data[0].billCode && !this.btnInfo?.hasElectronicAccountFlag) {
+        this.$refs.handlerDialog.open()
+        return
+      }
       if (e.isCourier) {
         this.btnList = [
           {
