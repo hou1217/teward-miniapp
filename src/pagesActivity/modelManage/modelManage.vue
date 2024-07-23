@@ -219,6 +219,9 @@ export default {
             title: '操作成功',
             icon: 'none'
           })
+          const pages = getCurrentPages()
+          const prevPage = pages[pages.length - 2]
+          if (prevPage) prevPage.$vm.currentModel = null
         } else {
           uni.showToast({
             title: message,
