@@ -9,21 +9,22 @@
       <image class="tips-image" src="https://fscdn.zto.com/fs8/M04/2A/9A/CgRUnWZT6s2AIJhNAAAGgHX5hn4514.png"></image>
       <view class="tips-text">使用微信昵称，用于跟进微信群的工单</view>
     </view>
-    <button class="save-btn" form-type="submit">保存</button>
+    <button class="save-btn" :disabled="false" form-type="submit">保存</button>
     <privacy-pop></privacy-pop>
   </form>
 </template>
 
 <script>
 import PrivacyPop from '@/components/privacyPop/privacyPopup.vue'
-import { updateWxRoomUserNickNameApi } from '@/api/quickRefund/quickRefund'
+import { getWxRoomBoundUserInfoApi, updateWxRoomUserNickNameApi } from '@/api/quickRefund/quickRefund'
 
 export default {
   components: { PrivacyPop },
   data() {
     return {
       nickName: '',
-      options: ''
+      options: '',
+      canTap: true
     }
   },
   /**
@@ -40,11 +41,38 @@ export default {
     getNick(e) {
       this.nickName = e.detail.value
     },
+    goAfterSalesList(date) {
+      getWxRoomBoundUserInfoApi({
+        wxRoomId: this.options.wxRoomId,
+        wxRoomName: this.options.wxRoomName
+      }).then(res => {
+        // this.canTap = false
+        if (res.status) {
+          if (res.result && res.result.nickName) {
+            const range = [date, date]
+            uni.redirectTo({
+              url: `/my/afterSalesList/index?from=workList&range=${range}`
+            })
+          } else {
+            uni.redirectTo({
+              url: `/my/getRoomNickName/getRoomNickName?action=${this.options.action}&wxRoomId=${this.options.wxRoomId}&wxRoomName=${this.options.wxRoomName}&date=${date}`
+            })
+          }
+        } else {
+          uni.showToast({
+            title: res.message,
+            icon: 'none'
+          })
+        }
+      })
+    },
     save(e) {
+      this.canTap = true
       this.nickName = e.detail.value.nickName
       console.log(e)
       console.log('this.nickName2', this.nickName)
       if (!this.nickName) {
+        this.canTap = false
         uni.showToast({
           title: '请输入昵称',
           icon: 'none',
@@ -68,14 +96,20 @@ export default {
             }).then(res => {
               uni.hideLoading()
               if (res.status) {
+                if (this.options.action === 'openWorkOrderList') {
+                  this.goAfterSalesList(this.options.date)
+                  return
+                }
                 uni.navigateBack({
                   delta: 1
                 })
+                this.canTap = false
                 const lastPage = getCurrentPages()[getCurrentPages().length - 2]
                 if (lastPage) {
                   lastPage.onLoad({ ...this.options })
                 }
               } else {
+                this.canTap = false
                 uni.showToast({
                   title: res.message,
                   icon: 'none'
@@ -153,6 +187,11 @@ export default {
   color: #fff;
   text-align: center;
   margin: 120rpx auto;
+}
+button[disabled]:not([type]) {
+  background: #0659ee;
+  color: #fff;
+  opacity: 0.5;
 }
 .nickInput {
   margin: 0 24rpx;
