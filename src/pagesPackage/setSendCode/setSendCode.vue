@@ -1,32 +1,49 @@
 <template>
   <block>
-    <!-- pages/deployFunctions/queryOrderNum.wxml -->
     <view class="container">
       <view class="imgboxwrap">
         <view class="imgBox">
+          <view class="sendcodemanage">
+            <view class="selctMode" @click="onSelectMode">
+              <text>{{ currentModel.templateName }}</text>
+              <image src="https://fscdn.zto.com/fs41/M06/6E/6D/CgRReWaLebmACltHAAACwy-YQes922.png"></image>
+            </view>
+            <view class="btnwrap">
+              <view class="addbtn" @click="onAddModel">
+                <image src="https://fscdn.zto.com/fs41/M07/00/03/CgRRbWaLeOeAHil7AAAFuGR8syg405.png"></image>
+                <text>添加</text>
+              </view>
+              <view class="addbtn" @click="onManageModel">
+                <image src="https://fscdn.zto.com/fs41/M0A/00/03/CgRRbWaLeOyAWHH6AAAG0573iZ8141.png"></image>
+                <text>管理</text>
+              </view>
+            </view>
+          </view>
+          <view class="diviceLine"></view>
           <view class="headertopwrap">
-            <view class="codeTitle">他人扫此二维码，可以下单提交给你</view>
             <view class="sendCodeimg">
               <image :src="codeImg" class="dimensionCode"></image>
             </view>
             <view class="sendAdresswrap">
               <view class="sendtext">寄</view>
-              <view class="setPersionMes" @tap="setSendPersonMes">
-                <text>{{
-                  detailAddress
-                    ? '寄件信息: ' +
-                      sendAddressMes.name +
-                      ' ' +
-                      sendAddressMes.province +
-                      sendAddressMes.city +
-                      sendAddressMes.district
-                    : '设置寄件人信息生成二维码'
-                }}</text>
+              <view v-if="detailAddress">
+                <!-- <view class="setPersionMes" @tap="setSendPersonMes">
+                  <text class="sendname">{{ sendAddressMes.name }}</text>
+                  <text class="editicon"></text>
+                </view> -->
+                <view class="setPersionMes" @tap="setSendPersonMes">
+                  <text class="sendadress">{{
+                    sendAddressMes.province + sendAddressMes.city + sendAddressMes.district + sendAddressMes.address
+                  }}</text
+                  ><text class="editicon"></text>
+                </view>
+              </view>
+              <view v-else class="setPersionMes" @tap="setSendPersonMes">
+                <text class="sendadress">设置寄件人信息生成二维码</text>
                 <text class="editicon"></text>
               </view>
             </view>
           </view>
-          <view class="diviceLine"></view>
           <view class="codeSendStatewrap">
             <view class="codeSendState">
               <text class="ststetext">寄件码状态</text>
@@ -62,20 +79,29 @@
     <!-- <view style="position: fixed;top: 60rpx;left: 0;z-index: 999;width: 100%;display: flex;">
             <input type="text" style="border: 2rpx solid blue;background: #f7b2e5;width: 80%;" v-model="shareCode"><text style="margin-left: 20rpx;" @tap="goRealName()">GO</text>
         </view> -->
+    <zto-select-radio ref="selectModel" :list="modelList" @change="modelChange"></zto-select-radio>
+    <view v-if="showGuide" class="guide" @click="onCloseGuide">
+      <view class="innner">
+        <view class="imgwrap">
+          <image
+            class="textinner"
+            src="https://fscdn.zto.com/fs41/M03/C3/D9/CgRReWaeHT-AE_upAAAc6TShO8g860.png"
+          ></image>
+        </view>
+        <view class="imgwrap">
+          <image class="ikonw" src="https://fscdn.zto.com/fs41/M02/55/72/CgRRbWaeHT-AX1F4AAFOM6Ozn9w191.png"></image>
+        </view>
+      </view>
+    </view>
   </block>
 </template>
 
 <script>
 import canvasdrawer from '../components/canvasdrawer/canvasdrawer'
-import {
-  getSendingCodeByUser,
-  generateSendingCode,
-  base64src,
-  getSendingCodeForSet,
-  sendCodeStatus
-} from '../../utils/service'
+import { base64src } from '../../utils/service'
 import PrivacyPop from '@/components/privacyPop/privacyPopup.vue'
 import PrintCode from './page/printSendCode/printSendCode.vue'
+import { querySendCodeListApi, getSendingCodeInfoApi, updateSendingCodeApi } from '@/api/optimize/optimize'
 
 const app = getApp()
 const helpUrl =
@@ -89,6 +115,7 @@ export default {
   },
   data() {
     return {
+      showGuide: false,
       printPopVisible: false,
       codeImg: '',
       base64Data: '',
@@ -112,7 +139,9 @@ export default {
       shareCode: '',
       isNeedCheckAdress: true,
       isBackCheck: false,
-      info: ''
+      info: '',
+      modelList: [],
+      currentModel: {}
     }
   },
   /**
@@ -120,11 +149,6 @@ export default {
    */
   onLoad(options) {
     this.wxUer = uni.getStorageSync('shareUserInfo')
-    if (options.wechatCode && options.info) {
-      this.dealwithCodeImg(options)
-    } else {
-      this.getSendingCodeByUser()
-    }
     uni.getSystemInfo({
       success: res => {
         if (res.windowHeight > 650) {
@@ -137,26 +161,23 @@ export default {
   /**
    * 生命周期函数--监听页面显示
    */
-  onShow() {
+  async onShow() {
     this.wxUer = uni.getStorageSync('shareUserInfo')
     const pages = getCurrentPages()
     const currPage = pages[pages.length - 1]
-    // if (currPage.data.sendAddressMes === undefined || currPage.data.sendAddressMes === '') {
-    // } else {
-    //   this.sendAddressMes = currPage.data.sendAddressMes
-    //   this.setStatus = currPage.data.setStatus
-    // }
     const { sendAddressMes, setStatus } = currPage.data
-    if (sendAddressMes?.province) {
+
+    if (sendAddressMes?.province && setStatus) {
       this.sendAddressMes = sendAddressMes
       this.setStatus = setStatus
       this.isNeedCheckAdress = false
-      this.firstCreateSendCode()
+      await this.updateCodeAdress()
+      this.quertModelDetail(this.currentModel.encryptId)
+      return
     }
-
-    // 去了地址本页面后没有选择地址，回来后需要再次校验
-    // if (this.isBackCheck) this.checkHadAdress()
     this.isBackCheck = true
+    this.queryModelList()
+    this.showGuide = !uni.getStorageSync('showGuide')
   },
   onUnload() {
     this.isNeedCheckAdress = true
@@ -178,6 +199,61 @@ export default {
     }
   },
   methods: {
+    onCloseGuide() {
+      this.showGuide = false
+      uni.setStorageSync('showGuide', true)
+    },
+    onAddModel() {
+      uni.navigateTo({
+        url: '/pagesActivity/modifySendCodeModel/modifySendCodeModel'
+      })
+    },
+    onManageModel() {
+      uni.navigateTo({
+        url: '/pagesActivity/modelManage/modelManage'
+      })
+    },
+    onSelectMode() {
+      this.$refs.selectModel.open()
+    },
+    modelChange(item) {
+      console.log('item', item)
+      this.quertModelDetail(item.encryptId)
+    },
+    // 获取详情
+    async quertModelDetail(encryptId) {
+      try {
+        const { status, result } = await getSendingCodeInfoApi({ encryptId, needCreateQRCode: true })
+        if (status) {
+          console.log('result', result)
+          this.currentModel = result
+          const params = {
+            info: result.templateInfo,
+            wechatCode: result.wechatCode
+          }
+          this.dealwithCodeImg(params)
+          this.codeSendState = result.status === 1
+
+          const sendAddressMes = {
+            province: result.sendProv,
+            city: result.sendCity,
+            district: result.sendCountry,
+            address: result.sendAddress,
+            name: result.sendName,
+            phone: result.sendMobile
+          }
+          this.sendAddressMes = sendAddressMes
+          this.detailAddress = `${result.sendProv}${result.sendCity}${result.sendCountry}${result.sendAddress}`
+
+          if (result.creatorHeadAddress) {
+            this.wxUser = {
+              avatarUrl: result.creatorHeadAddress,
+              nickName: result.creatorNickName
+            }
+          }
+        }
+      } catch (error) {}
+    },
     printClose() {
       this.printPopVisible = false
     },
@@ -205,12 +281,6 @@ export default {
               const { avatarUrl, nickName } = self.wxUer
               uni.showLoading()
               self.isNeedCheckAdress = false
-              self.generateSendingCode({
-                request: JSON.stringify({
-                  creatorHeadAddress: avatarUrl,
-                  creatorNickName: nickName
-                })
-              })
             }
 
             if (res.confirm) {
@@ -230,18 +300,18 @@ export default {
         confirmColor: '#0659ee',
         success: res => {
           if (res.confirm) {
-            that.updateCodeStatus()
+            that.updateCodeCollectStatus()
             app.globalData.zcatTrack('寄件码-接单状态', that.codeSendState)
           }
         }
       })
     },
     // 修改寄件码的状态
-    async updateCodeStatus() {
+    async updateCodeCollectStatus() {
       const that = this
-      const state = this.codeSendState ? '0' : '1'
-      const encryptId = this.sendCodeId
-      const { status } = await sendCodeStatus({ status: state, encryptId })
+      const state = this.codeSendState ? 0 : 1
+      const encryptId = this.currentModel.encryptId
+      const { status } = await updateSendingCodeApi({ updateScene: 'status', status: state, encryptId })
       if (status) {
         this.codeSendState = !this.codeSendState
         uni.showToast({
@@ -265,29 +335,48 @@ export default {
       })
     },
     /**
-     * 进入页面 获取 寄件码
+     * 选完寄件人地址并保存模板
      */
-    firstCreateSendCode() {
+    updateCodeAdress() {
       if (this.setStatus) {
         uni.showLoading()
         const { province, city, district, address, name, phone } = { ...this.sendAddressMes }
         const { avatarUrl, nickName } = { ...this.wxUer }
-        const params = {
-          creatorNickName: nickName,
-          creatorHeadAddress: avatarUrl,
-          sendProv: province,
-          sendCity: city,
-          sendCountry: district,
-          sendAddress: address,
-          sendName: name,
-          sendMobile: phone
+        this.detailAddress = `${province}${city}${district}${address}`
+        this.setStatus = false
+        this.updateCodeStatus({ province, city, district, address, name, phone })
+      }
+    },
+    // 修改寄件码的地址
+    async updateCodeStatus(params) {
+      const encryptId = this.sendCodeId
+      try {
+        const { status, message } = await updateSendingCodeApi({
+          updateScene: 'updateAddress',
+          encryptId,
+          sendName: params.name,
+          sendMobile: params.phone,
+          sendProv: params.province,
+          sendCity: params.city,
+          sendCountry: params.sendCountry,
+          sendAddress: params.address
+        })
+        if (status) {
+          uni.showToast({
+            title: '地址保存成功',
+            icon: 'none',
+            mask: true
+          })
+        } else {
+          uni.showToast({
+            title: message,
+            icon: 'none',
+            mask: true
+          })
         }
-        this.setData({
-          detailAddress: `${province}${city}${district}${address}`
-        })
-        this.generateSendingCode({
-          request: JSON.stringify(params)
-        })
+        uni.hideLoading()
+      } catch (error) {
+        uni.hideLoading()
       }
     },
 
@@ -384,76 +473,12 @@ export default {
               })
               const { avatarUrl, nickName } = { ...self.wxUer }
               uni.showLoading()
-              self.generateSendingCode({
-                request: JSON.stringify({
-                  creatorHeadAddress: avatarUrl,
-                  creatorNickName: nickName
-                })
-              })
+              self.updateCodeStatus({ province: '', city: '', district: '', address: '', name: '', phone: '' })
+              uni.hideLoading()
             }
           }
         })
       }
-    },
-
-    /**
-     * 获取默认二维码信息
-     */
-    getSendingCodeByUser() {
-      uni.showLoading({
-        title: '加载中',
-        mask: true
-      })
-      getSendingCodeByUser({})
-        .then(res => {
-          console.log(res)
-
-          if (res.status) {
-            if (!res.result) {
-              const { avatarUrl, nickName } = { ...this.wxUer }
-              this.generateSendingCode({
-                request: JSON.stringify({
-                  creatorHeadAddress: avatarUrl,
-                  creatorNickName: nickName
-                })
-              })
-            } else {
-              this.dealwithCodeImg(res.result)
-            }
-          } else {
-            uni.showToast({
-              title: res.message,
-              icon: 'none',
-              mask: true
-            })
-          }
-        })
-        .catch(err => {
-          console.error(err)
-        })
-    },
-
-    /**
-     * 生成寄件码信息
-     */
-    generateSendingCode(params) {
-      generateSendingCode(params)
-        .then(res => {
-          if (res.status) {
-            if (res.result) {
-              this.dealwithCodeImg(res.result)
-            }
-          } else {
-            uni.showToast({
-              title: res.message,
-              icon: 'none',
-              mask: true
-            })
-          }
-        })
-        .catch(err => {
-          console.error(err)
-        })
     },
 
     /**
@@ -473,54 +498,6 @@ export default {
         sendCodeId
       })
       uni.hideLoading()
-
-      if (sendCodeId && sendCodeId !== 'null' && sendCodeId !== 'undefined') {
-        this.getSendingCodeForSet(sendCodeId)
-      }
-    },
-
-    /**
-     * 获取寄件码信息
-     * @param sendCodeId
-     */
-    getSendingCodeForSet(sendCodeId) {
-      getSendingCodeForSet({
-        encryptId: `${sendCodeId}`
-      })
-        .then(res => {
-          console.log(res)
-
-          if (res.status) {
-            if (res.result) {
-              const { sendProv, sendCity, sendCountry, sendAddress, sendName, sendMobile, status } = { ...res.result }
-
-              if (sendAddress) {
-                this.setData({
-                  sendAddressMes: {
-                    province: sendProv,
-                    city: sendCity,
-                    district: sendCountry,
-                    address: sendAddress,
-                    name: sendName,
-                    phone: sendMobile
-                  },
-                  detailAddress: `${sendProv}${sendCity}${sendCountry}${sendAddress}`
-                })
-              }
-              this.codeSendState = status === 1
-              // this.checkHadAdress()
-            }
-          } else {
-            uni.showToast({
-              title: res.message,
-              icon: 'none',
-              mask: true
-            })
-          }
-        })
-        .catch(err => {
-          console.error(err)
-        })
     },
 
     /**
@@ -557,37 +534,121 @@ export default {
         })
         uni.hideLoading()
       }
+    },
+    // 获取模版列表
+    queryModelList() {
+      querySendCodeListApi({})
+        .then(res => {
+          if (res.status && res.result) {
+            this.modelList = res.result.map(item => {
+              return {
+                name: item.templateName,
+                value: item.encryptId,
+                ...item
+              }
+            })
+            if (res.result.length > 0) {
+              if (this.$refs.selectModel) {
+                this.$refs.selectModel.current = 0
+              }
+              if (this.currentModel && this.currentModel.encryptId) {
+                const nowModel = res.result.find(ele => ele.encryptId === this.currentModel.encryptId)
+                if (nowModel) {
+                  this.quertModelDetail(this.currentModel.encryptId)
+                } else {
+                  this.modelChange(res.result[0])
+                }
+              } else {
+                this.modelChange(res.result[0])
+              }
+            }
+          }
+        })
+        .catch(err => {})
     }
   }
 }
 </script>
-<style>
+<style lang="scss">
 page {
   width: 100%;
-  background: linear-gradient(#00a2fe 10%, #29dedf 100%) no-repeat;
-  background-size: 100% 100%;
-  background-attachment: fixed;
+  background: #f5f8fc;
 }
-/*@import "../../style/guide.css";*/
 .container {
   width: 100%;
-  padding: 60rpx 30rpx 30rpx;
+  padding: 40rpx 30rpx 30rpx;
   box-sizing: border-box;
 }
 .imgboxwrap {
   position: relative;
+  box-shadow: 0rpx 8rpx 24rpx 0rpx rgba(0, 10, 25, 0.12);
+  border-radius: 28rpx;
+  overflow: hidden;
 }
 .headertopwrap {
   width: 100%;
   background: #ffffff;
-  border-radius: 20rpx 20rpx 0 0;
-  padding: 32rpx 0 16rpx;
+  padding: 32rpx 0 32rpx;
 }
 .imgBox {
   position: relative;
   width: 100%;
   box-sizing: border-box;
   z-index: 2;
+}
+.sendcodemanage {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  background: #ffffff;
+  padding: 32rpx 32rpx 10rpx;
+  border-radius: 20rpx 20rpx 0 0;
+  box-sizing: border-box;
+  .selctMode {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: auto;
+    height: 46rpx;
+    border-radius: 23rpx;
+    font-size: 26rpx;
+    background: #f2f3f5;
+    color: #5c626c;
+    padding: 0 15rpx;
+    text {
+      display: inline-block;
+      max-width: 370rpx;
+      overflow: hidden;
+      white-space: nowrap;
+      text-overflow: ellipsis;
+    }
+    image {
+      width: 28rpx;
+      height: 28rpx;
+      margin-left: 4rpx;
+    }
+  }
+  .btnwrap {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    .addbtn {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      width: 92rpx;
+      margin-left: 32rpx;
+      image {
+        width: 28rpx;
+        height: 28rpx;
+      }
+      text {
+        font-size: 28rpx;
+        color: #1f2835;
+      }
+    }
+  }
 }
 .codeTitle {
   width: 626rpx;
@@ -598,12 +659,9 @@ page {
 }
 .sendCodeimg {
   width: 626rpx;
-  height: 642rpx;
   text-align: center;
-  padding-top: 71rpx;
-  background: url('https://fscdn.zto.com/fs21/M01/7D/62/CgRRhGOHFGCAPhwXAAORDiigDi4180.png') no-repeat;
-  background-size: 100% 100%;
   margin: 0 auto;
+  padding-bottom: 32rpx;
   box-sizing: border-box;
 }
 .dimensionCode {
@@ -624,15 +682,15 @@ page {
   width: 40rpx;
   height: 40rpx;
   line-height: 40rpx;
-  font-size: 24rpx;
+  font-size: 20rpx;
   background: #0659ee;
   text-align: center;
   color: #ffffff;
-  border-radius: 8rpx;
-  margin-right: 5rpx;
+  border-radius: 6rpx;
+  margin-right: 20rpx;
 }
 .setPersionMes {
-  width: 580rpx;
+  width: 566rpx;
   line-height: 40rpx;
   font-size: 28rpx;
   color: #333333;
@@ -640,16 +698,31 @@ page {
   display: flex;
   flex-wrap: wrap;
   justify-content: flex-start;
-  align-items: center;
+  align-items: flex-start;
   box-sizing: border-box;
+  .sendname {
+    font-size: 28rpx;
+    font-weight: bold;
+    line-height: 36rpx;
+    color: #1f2835;
+  }
+  .sendadress {
+    display: inline-block;
+    width: auto;
+    max-width: 520rpx;
+    font-size: 28rpx;
+    line-height: 36rpx;
+    color: #999da3;
+    margin-top: 10rpx;
+  }
 }
 .editicon {
   display: inline-block;
   width: 32rpx;
   height: 32rpx;
-  margin-left: 6rpx;
-  margin-top: 4rpx;
-  background: url('https://fscdn.zto.com/fs21/M02/BE/FD/CgRRhWOHQZCAU6J4AAAB3G4Ai5M972.png') no-repeat;
+  margin-left: 12rpx;
+  margin-top: 15rpx;
+  background: url('https://fscdn.zto.com/fs41/M03/56/80/CgRRbWaeYsiAIZzWAAAHSJJ_tFg181.png') no-repeat;
   background-size: 100% 100%;
 }
 .diviceLine {
@@ -667,7 +740,8 @@ page {
   width: 100%;
   background-color: #ffffff;
   border-radius: 0 0 20rpx 20rpx;
-  padding-top: 16rpx;
+  padding-top: 32rpx;
+  border-top: 1rpx solid #ebeced;
 }
 .codeSendState {
   width: 626rpx;
@@ -679,7 +753,7 @@ page {
 }
 .ststetext {
   font-size: 28rpx;
-  color: #2f5eb0;
+  color: #1f2835;
 }
 .switchstate {
   position: relative;
@@ -735,12 +809,21 @@ page {
   border: 0;
 }
 .saveImage {
-  background-color: #92ecf0;
-  border: 2rpx solid #ffffff;
+  width: 207rpx;
+  height: 88rpx;
+  line-height: 86rpx;
+  text-align: center;
+  border: 1rpx solid #006aff;
+  color: #006aff;
+  background: none;
+  outline: none;
   box-sizing: border-box;
 }
 .shareDimensionCode {
-  background-color: #ffffff;
+  width: 207rpx;
+  height: 88rpx;
+  background-color: #006aff;
+  color: #ffffff;
 }
 
 .useHelp {
@@ -750,14 +833,14 @@ page {
 }
 .helpText {
   font-size: 32rpx;
-  color: #ffffff;
+  color: #5c626c;
 }
 .useHelp .ico {
   display: inline-block;
   width: 36rpx;
   height: 36rpx;
   margin-right: 10rpx;
-  background: url('https://fscdn.zto.com/fs8/M05/B5/79/CgRUnWOHQZCAEXaZAAAA7fRG1iI476.png') no-repeat;
+  background: url('https://fscdn.zto.com/fs41/M05/07/72/CgRRbWaNAdaAVW7AAAADAoTndFM996.png') no-repeat;
   background-size: 100% 100%;
 }
 
@@ -771,13 +854,37 @@ page {
   left: 0;
   width: 100%;
   height: 136rpx;
-  background: url('https://fscdn.zto.com/fs8/M01/00/7F/CgRRcWOWq-eACg_LAAA6UFQxUHs182.png') no-repeat;
-  background-size: 100% 100%;
-  background-position: 50% 100%;
-  margin-bottom: -20rpx;
   z-index: 0;
 }
 .uni-switch-input:before {
   background-color: #ccc;
+}
+.guide {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.6);
+  z-index: 100;
+  .innner {
+    position: absolute;
+    top: 30rpx;
+    right: 30rpx;
+    width: 100%;
+    overflow: hidden;
+    .imgwrap {
+      width: 100%;
+      text-align: right;
+    }
+    .textinner {
+      width: 284rpx;
+      height: 86rpx;
+    }
+    .ikonw {
+      width: 374rpx;
+      height: 176rpx;
+    }
+  }
 }
 </style>

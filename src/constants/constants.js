@@ -208,10 +208,38 @@ export const storeShopOrderPlatform = {
 
 export const fullLinkTipsEnum = [
   { status: 0, tipsLabel: '', tipsDisable: true, btnDisable: false, buySheetTips: '', rechangeTips: '' },
-  { status: 1, tipsLabel: '禁用', tipsDisable: false, btnDisable: true, buySheetTips: '钱包已禁用，不可购买面单，请联系网点处理', rechangeTips: '钱包已禁用，不可充值，请联系网点处理' },
-  { status: 2, tipsLabel: '封存', tipsDisable: false, btnDisable: true, buySheetTips: '钱包已封存，不可购买面单，请联系网点处理', rechangeTips: '钱包已封存，不可充值，请联系网点处理'},
-  { status: 3, tipsLabel: '冻结', tipsDisable: false, btnDisable: true, buySheetTips: '钱包已冻结，不可购买面单，请联系网点处理', rechangeTips: '钱包已冻结，不可充值，请联系网点处理'  },
-  { status: -1, tipsLabel: '过期', tipsDisable: false, btnDisable: true, buySheetTips: '钱包已过期，不可购买面单，请联系网点处理', rechangeTips: '钱包已过期，不可充值，请联系网点处理'  }
+  {
+    status: 1,
+    tipsLabel: '禁用',
+    tipsDisable: false,
+    btnDisable: true,
+    buySheetTips: '钱包已禁用，不可购买面单，请联系网点处理',
+    rechangeTips: '钱包已禁用，不可充值，请联系网点处理'
+  },
+  {
+    status: 2,
+    tipsLabel: '封存',
+    tipsDisable: false,
+    btnDisable: true,
+    buySheetTips: '钱包已封存，不可购买面单，请联系网点处理',
+    rechangeTips: '钱包已封存，不可充值，请联系网点处理'
+  },
+  {
+    status: 3,
+    tipsLabel: '冻结',
+    tipsDisable: false,
+    btnDisable: true,
+    buySheetTips: '钱包已冻结，不可购买面单，请联系网点处理',
+    rechangeTips: '钱包已冻结，不可充值，请联系网点处理'
+  },
+  {
+    status: -1,
+    tipsLabel: '过期',
+    tipsDisable: false,
+    btnDisable: true,
+    buySheetTips: '钱包已过期，不可购买面单，请联系网点处理',
+    rechangeTips: '钱包已过期，不可充值，请联系网点处理'
+  }
 ]
 
 export const PAY_TYPE_CHANNEL = {
@@ -219,7 +247,7 @@ export const PAY_TYPE_CHANNEL = {
   ALIPAY: 7, // 小程序支付宝
   WALLET: 11, // 钱包
   SETTLEMENTMODE: 13, // 线下月结
-  PRWALLET: 14, // 预付款钱包
+  PRWALLET: 14 // 预付款钱包
 }
 
 export const PAY_TYPE_CHANNEL_OBJ = {

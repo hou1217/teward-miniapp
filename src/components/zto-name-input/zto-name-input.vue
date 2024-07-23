@@ -1,7 +1,7 @@
 <template>
   <view class="form-item">
     <view class="item-wrap">
-      <view class="label" :style="[{ width: lableWidth }]"
+      <view v-if="title" class="label" :style="[{ width: lableWidth }]"
         >{{ title }}<text v-if="required" class="required">*</text></view
       >
       <view class="ibox name-box">
@@ -247,7 +247,7 @@ export default {
       right: 60rpx;
       z-index: 500;
       display: flex;
-      justify-content: center;
+      justify-content: flex-end;
       align-items: center;
       z-index: 100;
       &.clear-name {
