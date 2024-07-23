@@ -33,6 +33,7 @@
 </template>
 <script>
 import { queryWxRoomDailyQuantityApi } from '@/api/buySheet/buySheet'
+import { getWxRoomBoundUserInfoApi } from '@/api/quickRefund/quickRefund'
 
 export default {
   components: {},
@@ -96,9 +97,29 @@ export default {
       })
     },
     goAfterSalesList(date) {
-      const range = [date, date]
-      uni.navigateTo({
-        url: `/my/afterSalesList/index?from=workList&range=${range}`
+      getWxRoomBoundUserInfoApi({
+        wxRoomId: this.options.wxRoomId,
+        wxRoomName: this.options.wxRoomName
+      }).then(res => {
+        if (res.status) {
+          if (res.result && res.result.nickName) {
+            const range = [date, date]
+            uni.navigateTo({
+              url: `/my/afterSalesList/index?from=workList&range=${range}`
+            })
+          } else {
+            setTimeout(() => {
+              uni.navigateTo({
+                url: `/my/getRoomNickName/getRoomNickName?action=${this.options.action}&wxRoomId=${this.options.wxRoomId}&wxRoomName=${this.options.wxRoomName}`
+              })
+            }, 1000)
+          }
+        } else {
+          uni.showToast({
+            title: res.message,
+            icon: 'none'
+          })
+        }
       })
     },
     getList() {
@@ -108,7 +129,11 @@ export default {
         groupId: this.options.wxRoomId
       }).then(res => {
         if (res.status) {
-          this.list = res.result
+          const list = res.result || []
+          list.forEach(item => {
+            item.isShow = true
+          })
+          this.list = list
           uni.stopPullDownRefresh()
         }
       })
@@ -129,7 +154,7 @@ export default {
       padding: 20rpx 30rpx;
       border-bottom: 1rpx solid #ededed;
       .work-order-num {
-        font-size: 24rpx;
+        font-size: 28rpx;
         padding-top: 10rpx;
         color: #666666;
         display: flex;
@@ -140,13 +165,14 @@ export default {
       }
       .work-order-num-wrap {
         .work-order-num-wrap-col {
-          font-size: 24rpx;
+          font-size: 32rpx;
           padding-top: 10rpx;
           color: #999999;
           display: flex;
           align-items: center;
+          justify-content: space-between;
           .more-btn {
-            font-size: 24rpx;
+            font-size: 28rpx;
             padding-left: 20rpx;
             color: #333333;
           }
