@@ -119,7 +119,7 @@ export default {
         case 214: // 业务员未维护收款账号
           this.showReminderSaleman(214)
           break
-          case 10000: // 业务员未维护收款账号
+          case 10000: // 网点未维护收款账号
           this.showReminderSiteTwo()
           break
         default:
@@ -145,7 +145,7 @@ export default {
       this.$refs.mobilePopup && this.$refs.mobilePopup.open()
     },
     showReminderSiteTwo() {
-      this.content = `所选面单${this.hintSheetItem.item.eleNo || ''}网点没有维护支付宝收款信息，不可批量充值，请提醒网点配置。`
+      this.content = `面单${this.hintSheetItem.eleNo || ''}网点没有维护支付宝收款信息，不可批量充值，请提醒网点配置，或电话联系网点配置。`
       this.btnList = this.reminderSiteBtnTwo
       this.$refs.hintDialog.open()
     },
