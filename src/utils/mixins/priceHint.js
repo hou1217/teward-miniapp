@@ -35,6 +35,18 @@ export default {
           active: true
         }
       ],
+      reminderSiteBtnTwo:[
+        {
+          name: '取消',
+          event: 'cancel',
+          first: true
+        },
+        {
+          name: '提醒网点配置',
+          event: 'reminderSiteTwo',
+          active: true
+        }
+      ],
       realNameBtn: [
         {
           name: '取消',
@@ -107,6 +119,9 @@ export default {
         case 214: // 业务员未维护收款账号
           this.showReminderSaleman(214)
           break
+          case 10000: // 业务员未维护收款账号
+          this.showReminderSiteTwo()
+          break
         default:
           uni.showToast({
             title: '面单单价获取失败',
@@ -128,6 +143,11 @@ export default {
         }
       }
       this.$refs.mobilePopup && this.$refs.mobilePopup.open()
+    },
+    showReminderSiteTwo() {
+      this.content = `所选面单${this.hintSheetItem.item.eleNo || ''}网点没有维护支付宝收款信息，不可批量充值，请提醒网点配置。`
+      this.btnList = this.reminderSiteBtnTwo
+      this.$refs.hintDialog.open()
     },
     async showReminderSite(statusCode) {
       if (this.isNewReminderSite) {
@@ -346,7 +366,7 @@ export default {
     },
     // 关闭弹窗
     cancel() {
-      this.$refs.hintDialog.close()
+      this.$refs.hintDialog && this.$refs.hintDialog.close()
     },
     // 去实名
     toRealName() {
@@ -374,6 +394,27 @@ export default {
         })
       } else {
         this.cancel()
+      }
+    },
+    // 提醒网点
+    async reminderSiteTwo() {
+      const params = {
+        shopName: this.hintSheetItem.shopName,
+        siteCode: this.hintSheetItem.siteCode,
+        electronicAccount: this.hintSheetItem.eleNo,
+        customerName: this.hintSheetItem.customerName
+      }
+      const res = await remindConfigurePrice(params)
+      if (res.status && res.result) {
+        this.cancel()
+        const tips = `已提醒网点配置，网点联系电话${res.result.siteManagerMobile || ''}`
+        showTip(tips, '', 2000)
+      } else {
+        uni.showToast({
+          title: res.message || '提醒失败，请重试！',
+          icon: 'none',
+          mask: true
+        })
       }
     },
     // 提醒网点
