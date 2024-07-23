@@ -387,11 +387,29 @@ export default {
             } else if (result.settlementMode === PAY_TYPE.SPOT && isSame) {
               // 批量选择面单时，需要校验下面单是否有支付宝进件信息
               if (this.isAlipay && result.payTypeList) {
-                const isNotPayType = result.payTypeList.filter(
-                  subitem => subitem.payType === 7 && subitem.status !== 'enable'
-                )
-                if (isNotPayType && isNotPayType.length > 0) {
-                  that.openDialog(10000, item, true)
+                let tips = ''
+                let tipsCode = ''
+                result.payTypeList.forEach(subitem => {
+                  if (subitem.payType === 7 && subitem.status !== 'enable') {
+                    if (subitem.status === 'siteNoAccount') {
+                      tips = subitem.tip
+                      tipsCode = 10000
+                    } else if (subitem.status === 'salesmanNoAccount') {
+                      tips = subitem.tip
+                      tips = ''
+                      tipsCode = 10001
+                    } else {
+                      tips = subitem.tip
+                      tipsCode = 10002
+                    }
+                  }
+                })
+                if ([10000, 10001].includes(tipsCode)) {
+                  that.openDialog(tipsCode, item, true)
+                  return
+                }
+                if ([10002].includes(tipsCode)) {
+                  showTip(tips || '所选面单无法充值')
                   return
                 }
               }
