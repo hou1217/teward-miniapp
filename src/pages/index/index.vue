@@ -1211,37 +1211,8 @@ export default {
       })
     },
     goWorkOrderList(options) {
-      getWxRoomBoundUserInfoApi({
-        wxRoomId: options.wxRoomId,
-        wxRoomName: options.wxRoomName
-      }).then(res => {
-        if (res.status) {
-          if (res.result && res.result.nickName) {
-            // uni.reLaunch({
-            //   url: `/my/workOrderList/index?action=${options.action}&wxRoomId=${options.wxRoomId}&wxRoomName=${res.result.wxRoomName}`
-            // })
-            if (res.result.isRoomMember) {
-              uni.reLaunch({
-                url: `/my/workOrderList/index?action=${options.action}&wxRoomId=${options.wxRoomId}&wxRoomName=${options.wxRoomName}`
-              })
-            } else {
-              uni.reLaunch({
-                url: `/my/afterSalesList/index?action=${options.action}&wxRoomId=${options.wxRoomId}&wxRoomName=${options.wxRoomName}`
-              })
-            }
-          } else {
-            setTimeout(() => {
-              uni.navigateTo({
-                url: `/my/getRoomNickName/getRoomNickName?action=${options.action}&wxRoomId=${options.wxRoomId}&wxRoomName=${options.wxRoomName}`
-              })
-            }, 1000)
-          }
-        } else {
-          uni.showToast({
-            title: res.message,
-            icon: 'none'
-          })
-        }
+      uni.reLaunch({
+        url: `/my/workOrderList/index?action=${options.action}&wxRoomId=${options.wxRoomId}&wxRoomName=${options.wxRoomName}`
       })
     },
     goAfterSale(options) {
