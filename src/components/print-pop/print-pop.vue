@@ -351,6 +351,8 @@ export default {
       uni.navigateTo({
         url: `/pages/buySheet/buySheet?keyword=${item.electronicAccount}`
       })
+      this.close()
+      this.selectSheetPopVisible = false
     },
     // 余额不足显示曲充值
     showCharge(item) {
