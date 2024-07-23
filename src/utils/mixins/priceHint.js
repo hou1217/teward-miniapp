@@ -117,12 +117,12 @@ export default {
         case 210: // 业务员未设置报价
           this.showReminderSaleman(210)
           break
+        case 10001:
+          this.showReminderSaleman(10001)
+          break
         case 214: // 业务员未维护收款账号
           this.showReminderSaleman(214)
           break
-        // case 10000: // 网点未维护收款账号
-        // this.showReminderSiteTwo()
-        // break
         default:
           uni.showToast({
             title: '面单单价获取失败',
@@ -146,7 +146,7 @@ export default {
       this.$refs.mobilePopup && this.$refs.mobilePopup.open()
     },
     showReminderSiteTwo() {
-      this.content = `面单${this.hintSheetItem.eleNo || ''}网点没有维护支付宝收款信息，不可批量充值，请提醒网点配置，或电话联系网点配置。`
+      this.content = `面单“${this.hintSheetItem.eleNo || ''}”网点没有维护支付宝收款信息，不可批量充值，请提醒网点配置，或电话联系网点配置。`
       this.btnList = this.reminderSiteBtnTwo
       this.$refs.hintDialog.open()
     },
@@ -228,7 +228,7 @@ export default {
           }
         ]
         const res = await this.newConnectSitePhone(this.hintSheetItem)
-        if (errorCode === 210) {
+        if (errorCode === 210 || errorCode === 10001) {
           this.hintSheetItem.salesmanRemind = res.salesmanRemind
           if (this.hintSheetItem.salesmanRemind) {
             itemList.unshift({
@@ -251,7 +251,11 @@ export default {
 
         const maskClosable = true
         let tips = `面单“${this.hintSheetItem.eleNo}”业务员未配置报价，请提醒业务员及时配置，或电话联系业务员配置`
-        if (errorCode === 214) tips = `面单“${this.hintSheetItem.eleNo}”业务员未配置收款账户，请电话联系业务员配置`
+        if (errorCode === 214) {
+          tips = `面单“${this.hintSheetItem.eleNo}”业务员未配置收款账户，请电话联系业务员配置`
+        } else if(errorCode === 10001){
+          tips =  `面单“${this.hintSheetItem.eleNo || ''}”业务员没有维护支付宝收款信息，不可批量充值，请提醒业务员配置`
+        }
         const color = '#1F2835'
         const size = 28
         const isCancel = true
