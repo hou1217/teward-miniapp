@@ -439,6 +439,10 @@ body {
       border-radius: 44rpx;
       color: #fff;
       text-align: center;
+      opacity: 1;
+      .sheet-submit-disabled {
+        opacity: 0.7 !important;
+      }
     }
   }
 }

@@ -199,7 +199,7 @@
           含{{ sheetAmount.serviceFee }}元手续费
         </view>
       </view>
-      <view class="sheet-submit" @tap="onPay">提交</view>
+      <view class="sheet-submit" :class="!payTyper ? 'sheet-submit-disabled' : ''" @tap="onPay">提交</view>
     </view>
     <!-- 登录提示 -->
     <login-hint :loginStauts="loginStauts"></login-hint>
