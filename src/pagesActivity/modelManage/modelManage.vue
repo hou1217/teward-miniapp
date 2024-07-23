@@ -219,6 +219,9 @@ export default {
             title: '操作成功',
             icon: 'none'
           })
+          const pages = getCurrentPages()
+          const prevPage = pages[pages.length - 2]
+          if (prevPage) prevPage.$vm.currentModel = null
         } else {
           uni.showToast({
             title: message,
@@ -334,6 +337,9 @@ export default {
 @import './modelManage.scss';
 </style>
 <style lang="scss">
+page {
+  background: #f5f8fc;
+}
 .ticket-container {
   .mescroll-uni {
     padding-bottom: 150rpx !important;
