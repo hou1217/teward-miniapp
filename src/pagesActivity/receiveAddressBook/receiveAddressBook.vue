@@ -634,10 +634,11 @@ export default {
 
         const lastPage = getCurrentPages()[getCurrentPages().length - 2]
         const receives = lastPage.data.receive || []
+        const modelGoodsInfo = lastPage.data.modelGoodsInfo || null
         const checkedAddressList = this.checkedAddressList // 如果已有收件只有一个并且存在无效信息，那么替换信息为当前选中的第一个地址的信息
 
         if (receives.length === 1 && !this.validateAddress(receives[0])) {
-          const temp = {
+          let temp = {
             ...checkedAddressList[0],
             goodsType: receives[0].goodsType,
             weight: receives[0].weight,
@@ -647,6 +648,9 @@ export default {
             daishouMoney: receives[0].daishouMoney,
             baojiaMoney: receives[0].baojiaMoney,
             daofuMoney: receives[0].daofuMoney
+          }
+          if (modelGoodsInfo) {
+            temp = { ...temp, ...modelGoodsInfo }
           }
           checkedAddressList.splice(0, 1)
           receives[0] = temp
@@ -660,7 +664,8 @@ export default {
           address.weight = 1
           address.packageCount = 1
           address.remark = ''
-          receives.push(address)
+          const adressParam = { ...address, ...modelGoodsInfo }
+          receives.push(adressParam)
         } // 最多只有10条收件信息。判断是否超出，并弹框提示
 
         if (i < checkedAddressList.length) {

@@ -233,6 +233,9 @@ export default {
   onLoad(options) {
     console.log('options0:', options)
     this.options = options
+    if (options.keyword) {
+      this.objModel.keyword = options.keyword
+    }
   },
   async onShow() {
     const loginRes = await this.$handleUserLogin(false)

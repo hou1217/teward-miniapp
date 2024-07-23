@@ -970,7 +970,7 @@ export default {
           const receive =
             lastPage.data && lastPage.data.receive && Array.isArray(lastPage.data.receive) ? lastPage.data.receive : []
           const { index, ...adressRest } = this.address
-          receive[index] = adressRest
+          receive[index] = { ...receive[index], ...adressRest }
           lastPage.setData({
             receive
           })
@@ -1062,12 +1062,15 @@ export default {
     async mode3() {
       const pages = getCurrentPages()
       const lastPage = pages[pages.length - 2]
-
-      const address = this.address || {}
+      const modelGoodsInfo = lastPage.data.modelGoodsInfo
+      let address = this.address || {}
       address.goodsType = '生活用品'
       address.weight = 1
       address.packageCount = 1
       address.remark = '' // 保存到收件人地址簿
+      if (modelGoodsInfo) {
+        address = { ...address, ...modelGoodsInfo }
+      }
       if (this.saveAddress) {
         const res = await this.saveReceiveAddress()
         if (!res) {

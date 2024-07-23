@@ -1322,7 +1322,7 @@ export const sendCodeOrderDetail = params => {
  * @param params
  */
 export const bbkAddOrder = params => {
-  return invokeAuthenticate(`${ENV_CONFIG.baseUrl}/bbkAddOrder`, { data: params }, '3')
+  return invokeAuthenticate(`${ENV_CONFIG.baseUrl}/bbkAddOrder`, { data: params }, '4')
 }
 
 /**
