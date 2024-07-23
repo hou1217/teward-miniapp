@@ -1003,7 +1003,14 @@ export default {
         this.getAmount()
         return false
       }
-
+      if (this.payTyper <= 0 || this.payTyper === '') {
+        uni.showToast({
+          title: '请选择支付方式',
+          icon: 'none',
+          mask: true
+        })
+        return false
+      }
       if (!this.sheetAmount || !this.sheetAmount.qunantity) {
         uni.showToast({
           title: '请输入充值数量',
@@ -1052,14 +1059,6 @@ export default {
       if (this.sheetAmount.unitPrice !== payPrice.unitPrice) {
         uni.showToast({
           title: '页面太久未刷新，请刷新后重新下单',
-          icon: 'none',
-          mask: true
-        })
-        return false
-      }
-      if (this.payTyper <= 0 || this.payTyper === '') {
-        uni.showToast({
-          title: '请选择支付方式',
           icon: 'none',
           mask: true
         })
