@@ -1,5 +1,6 @@
 <template>
   <form class="nick-and-photo" @submit="save">
+    <view class="header-tips">若需查看，请先授权昵称</view>
     <view class="nickInput">
       <view class="nick-text">设置昵称</view>
       <input class="nick" placeholder="请输入昵称" type="nickname" name="nickName" />
@@ -94,6 +95,13 @@ export default {
   width: 100%;
   height: 100vh;
   background-color: #fff;
+  .header-tips {
+    padding: 32rpx 24rpx;
+    font-size: 32rpx;
+    color: #2373ff;
+    font-weight: 600;
+    text-align: center;
+  }
   .tips {
     padding: 32rpx 24rpx;
     font-size: 28rpx;
