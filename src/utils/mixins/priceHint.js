@@ -161,19 +161,29 @@ export default {
             fontWeight: 600
           }
         ]
-        if (this.hintSheetItem.reminded) {
-          itemList.unshift({
-            text: '已提醒网点，预计24小时回复',
-            color: '#C2C4C8',
-            fontWeight: 600
-          })
-        } else {
+        if(statusCode === 10000) {
+          this.hintSheetItem.reminded = false
           itemList.unshift({
             text: '提醒网点配置',
             color: '#006aff',
             fontWeight: 600
           })
+        } else {
+          if (this.hintSheetItem.reminded) {
+            itemList.unshift({
+              text: '已提醒网点，预计24小时回复',
+              color: '#C2C4C8',
+              fontWeight: 600
+            })
+          } else {
+            itemList.unshift({
+              text: '提醒网点配置',
+              color: '#006aff',
+              fontWeight: 600
+            })
+          }
         }
+        
         const maskClosable = true
         let tips = `面单“${this.hintSheetItem.eleNo}”网点暂未配置面单价格，请提醒网点及时配置，或电话联系网点配置`
         if (statusCode === 114) {
@@ -228,7 +238,16 @@ export default {
           }
         ]
         const res = await this.newConnectSitePhone(this.hintSheetItem)
-        if (errorCode === 210 || errorCode === 10001) {
+        if(errorCode === 10001) {
+          this.hintSheetItem.salesmanRemind = false
+          itemList.unshift({
+            text: '提醒业务员配置',
+            color: '#006aff',
+            fontWeight: 600,
+            isSaleman: true,
+            btnType: 'REMIN'
+          })
+        } else  if (errorCode === 210) {
           this.hintSheetItem.salesmanRemind = res.salesmanRemind
           if (this.hintSheetItem.salesmanRemind) {
             itemList.unshift({
