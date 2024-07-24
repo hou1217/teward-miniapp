@@ -61,6 +61,9 @@ export default {
     uni.setNavigationBarTitle({
       title: options.wxRoomName ? `【${options.wxRoomName}】-工单日报` : '工单日报'
     })
+    if (options.comeBackFrom === 'nickName') {
+      this.goAfterSalesList(options.date)
+    }
   },
   /**
    * 生命周期函数--监听页面显示
@@ -97,10 +100,14 @@ export default {
       })
     },
     goAfterSalesList(date) {
+      uni.showLoading()
       getWxRoomBoundUserInfoApi({
         wxRoomId: this.options.wxRoomId,
         wxRoomName: this.options.wxRoomName
       }).then(res => {
+        uni.hideLoading({
+          noConflict: true
+        })
         if (res.status) {
           if (res.result && res.result.nickName) {
             const range = [date, date]
@@ -108,11 +115,9 @@ export default {
               url: `/my/afterSalesList/index?from=workList&range=${range}`
             })
           } else {
-            setTimeout(() => {
-              uni.navigateTo({
-                url: `/my/getRoomNickName/getRoomNickName?action=${this.options.action}&wxRoomId=${this.options.wxRoomId}&wxRoomName=${this.options.wxRoomName}`
-              })
-            }, 1000)
+            uni.navigateTo({
+              url: `/my/getRoomNickName/getRoomNickName?action=${this.options.action}&wxRoomId=${this.options.wxRoomId}&wxRoomName=${this.options.wxRoomName}&date=${date}`
+            })
           }
         } else {
           uni.showToast({
