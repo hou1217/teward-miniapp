@@ -223,6 +223,9 @@ export default {
     },
     isWeiXin() {
       return this.platfrom === 'weixin'
+    },
+    isAlipay() {
+      return this.platfrom === 'alipay'
     }
   },
   watch: {
@@ -382,6 +385,34 @@ export default {
             if (result.settlementMode === PAY_TYPE.OFFLINEMONTHLY && isSame) {
               that.handlerMulPayPriceAndSheet(result, index, item)
             } else if (result.settlementMode === PAY_TYPE.SPOT && isSame) {
+              // 批量选择面单时，需要校验下面单是否有支付宝进件信息
+              if (this.isAlipay && result.payTypeList) {
+                let tips = ''
+                let tipsCode = ''
+                result.payTypeList.forEach(subitem => {
+                  if (subitem.payType === 7 && subitem.status !== 'enable') {
+                    if (subitem.status === 'siteNoAccount') {
+                      tips = subitem.tip
+                      tipsCode = 10000
+                    } else if (subitem.status === 'salesmanNoAccount') {
+                      tips = subitem.tip
+                      tips = ''
+                      tipsCode = 10001
+                    } else {
+                      tips = subitem.tip
+                      tipsCode = 10002
+                    }
+                  }
+                })
+                if ([10000, 10001].includes(tipsCode)) {
+                  that.openDialog(tipsCode, item, true)
+                  return
+                }
+                if ([10002].includes(tipsCode)) {
+                  showTip(tips || '所选面单无法充值')
+                  return
+                }
+              }
               // 如果充值类型相同 再判断是否是市场部合同经络面单
               if (result.contractSubject) {
                 const mulPayPrice = JSON.parse(JSON.stringify(that.mulPayPrice))

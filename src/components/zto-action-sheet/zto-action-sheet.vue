@@ -24,7 +24,7 @@
         hover-class="tui-actionsheet-hover"
         :hover-stay-time="150"
         @tap="handleClickCancel"
-        >取消</view
+        >{{ concelTxt }}</view
       >
     </view>
     <view class="tui-actionsheet-mask" :class="[show ? 'tui-mask-show' : '']" @tap="handleClickMask"></view>
@@ -44,6 +44,10 @@ export default {
     show: {
       type: Boolean,
       default: false
+    },
+    concelTxt: {
+      type: String,
+      default: '取消'
     },
     // 菜单按钮数组，自定义文本颜色，红色参考色：#e53a37
     itemList: {
