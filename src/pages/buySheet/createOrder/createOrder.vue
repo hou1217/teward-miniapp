@@ -132,7 +132,13 @@
         :class="item.status !== 'enable' || getPayTypeStatus(item) ? 'paytype-box-gray' : ''"
         @click="onChangePayType(item)"
       >
-        <view class="paytype-icon" :class="PAY_TYPE_CHANNEL_OBJ[item.payType].logo"></view>
+        <view
+          class="paytype-icon"
+          :class="
+            PAY_TYPE_CHANNEL_OBJ[item.payType].logo +
+              (item.status !== 'enable' || !!item.balanceIsNotEnough ? '-gray' : '')
+          "
+        ></view>
         <view class="paytype-name">
           <view class="paytype-name-top">
             <span class="pay-name-left">{{ item.payTypeName }}&nbsp;{{ '' }}</span>
@@ -528,20 +534,10 @@ export default {
         }
         tips = item.tip
         flag = false
-      } else if (
-        item.status === 'enable' &&
-        item.payType === PAY_TYPE_CHANNEL.WALLET &&
-        this.sheetAmount &&
-        (!item.balance || Number(this.sheetAmount.totalFee) > Number(item.balance))
-      ) {
+      } else if (item.status === 'enable' && item.payType === PAY_TYPE_CHANNEL.WALLET && item.balanceIsNotEnough) {
         tips = '管家钱包余额不足'
         flag = false
-      } else if (
-        item.status === 'enable' &&
-        item.payType === PAY_TYPE_CHANNEL.PRWALLET &&
-        this.sheetAmount &&
-        (!item.balance || Number(this.sheetAmount.totalFee) > Number(item.balance))
-      ) {
+      } else if (item.status === 'enable' && item.payType === PAY_TYPE_CHANNEL.PRWALLET && item.balanceIsNotEnough) {
         tips = '当前预付款钱包余额不足，请充值后使用'
         flag = false
       }
@@ -561,7 +557,9 @@ export default {
         return
       }
       this.payTyper = item.payType
-      this.getAmount()
+      if (this.numChecked) {
+        this.getAmount()
+      }
     },
     // 钱包开通查询
     walletRegisterQuery() {
@@ -723,7 +721,12 @@ export default {
     },
     // 获取应付金额
     async getAmount() {
+      console.log('---1')
       if (this.numChecked) {
+        console.log('---2')
+        if (!this.payTyper) {
+          return
+        }
         const sheetChecked = this.getSheetChecked()
         const params = {
           payType: this.payTyper,
@@ -755,16 +758,24 @@ export default {
             mask: true
           })
         }
+      } else {
+        // 没有选中的数量
+        const payPrice = this.getPayPrice()
+        if (payPrice && payPrice.payTypeList) {
+          this.validatePayType(payPrice.payTypeList)
+        }
+        this.payTyper = this.getDefaultPayType(payPrice)
       }
     },
     async validatePayType(payTypeList) {
       let isBalanceSmallPayType = false
-      const tempPayTypeData = JSON.parse(JSON.stringify(payTypeList))
-      tempPayTypeData.forEach(ele => {
+      let tempPayTypeData = JSON.parse(JSON.stringify(payTypeList))
+      const payPriceSite = JSON.parse(JSON.stringify(this.payPriceSite))
+      tempPayTypeData = tempPayTypeData.map(ele => {
         if (ele.payType === PAY_TYPE_CHANNEL.PRWALLET || ele.payType === PAY_TYPE_CHANNEL.WALLET) {
           if (ele && ele.status === 'enable') {
             const balance = ele.balance || 0
-            if (Number(balance) < Number(this.sheetAmount.totalFee)) {
+            if (this.sheetAmount && Number(balance) < Number(this.sheetAmount.totalFee)) {
               ele.balanceIsNotEnough = true
               if (this.payTyper === ele.payType) {
                 isBalanceSmallPayType = true
@@ -776,7 +787,11 @@ export default {
         }
         return { ...ele }
       })
+      payPriceSite.payTypeList = tempPayTypeData
+      this.SET_PAY_PRICE_SITE(payPriceSite)
+
       if (isBalanceSmallPayType) {
+        let isHas = false
         for (let index = 0; index < tempPayTypeData.length; index++) {
           const element = tempPayTypeData[index]
           if (
@@ -786,12 +801,18 @@ export default {
               [PAY_TYPE_CHANNEL.PRWALLET, PAY_TYPE_CHANNEL.WALLET].includes(element.payType) &&
               element.balanceIsNotEnough === false)
           ) {
+            isHas = true
             this.payTyper = element.payType
             await this.getAmount()
             break
           }
         }
+        if (!isHas) {
+          this.payTyper = ''
+          await this.getAmount()
+        }
       }
+      console.log('-----payPriceSite:', this.payPriceSite)
     },
     // 跳转选择合作网点页面
     toQuerySite: debounce(function() {
