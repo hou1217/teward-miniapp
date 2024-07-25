@@ -20,39 +20,41 @@
             </view>
           </view>
           <view class="diviceLine"></view>
-          <view class="headertopwrap">
-            <view class="sendCodeimg">
-              <image :src="codeImg" class="dimensionCode"></image>
-            </view>
-            <view class="sendAdresswrap">
-              <view class="sendtext">寄</view>
-              <view v-if="detailAddress">
-                <!-- <view class="setPersionMes" @tap="setSendPersonMes">
-                  <text class="sendname">{{ sendAddressMes.name }}</text>
+          <view class="bottombody">
+            <view class="headertopwrap">
+              <view class="sendCodeimg">
+                <image :src="codeImg" class="dimensionCode"></image>
+              </view>
+              <view class="sendAdresswrap">
+                <view class="sendtext">寄</view>
+                <view v-if="detailAddress">
+                  <!-- <view class="setPersionMes" @tap="setSendPersonMes">
+                    <text class="sendname">{{ sendAddressMes.name }}</text>
+                    <text class="editicon"></text>
+                  </view> -->
+                  <view class="setPersionMes" @tap="setSendPersonMes">
+                    <text class="sendadress">{{
+                      sendAddressMes.province + sendAddressMes.city + sendAddressMes.district + sendAddressMes.address
+                    }}</text
+                    ><text class="editicon"></text>
+                  </view>
+                </view>
+                <view v-else class="setPersionMes" @tap="setSendPersonMes">
+                  <text class="sendadress">设置寄件人信息生成二维码</text>
                   <text class="editicon"></text>
-                </view> -->
-                <view class="setPersionMes" @tap="setSendPersonMes">
-                  <text class="sendadress">{{
-                    sendAddressMes.province + sendAddressMes.city + sendAddressMes.district + sendAddressMes.address
-                  }}</text
-                  ><text class="editicon"></text>
                 </view>
               </view>
-              <view v-else class="setPersionMes" @tap="setSendPersonMes">
-                <text class="sendadress">设置寄件人信息生成二维码</text>
-                <text class="editicon"></text>
-              </view>
             </view>
-          </view>
-          <view class="codeSendStatewrap">
-            <view class="codeSendState">
-              <text class="ststetext">寄件码状态</text>
-              <view class="switchstate">
-                <view class="blank" @tap="asyncChangeState"></view>
-                <text class="statetext" :class="{ stateactive: codeSendState }">{{
-                  codeSendState ? '接单中' : '暂停接单'
-                }}</text>
-                <switch class="switchclass" :checked="codeSendState" color="#0659EE" disabled></switch>
+            <view class="codeSendStatewrap">
+              <view class="codeSendState">
+                <text class="ststetext">寄件码状态</text>
+                <view class="switchstate">
+                  <view class="blank" @tap="asyncChangeState"></view>
+                  <text class="statetext" :class="{ stateactive: codeSendState }">{{
+                    codeSendState ? '接单中' : '暂停接单'
+                  }}</text>
+                  <switch class="switchclass" :checked="codeSendState" color="#0659EE" disabled></switch>
+                </view>
               </view>
             </view>
           </view>
@@ -65,11 +67,11 @@
         <text class="ico"></text>
       </view>
       <view class="btnBox" :class="isHightScreen ? 'fixbtoom' : ''">
-        <button class="btn saveImage" @tap="saveImage">保存</button>
+        <button class="btn saveImage" type="primary" plain="true" @tap="saveImage">保存</button>
 
-        <button v-if="wxUer" class="btn saveImage" open-type="share">分享</button>
-        <button v-else class="btn saveImage" @click="getShareUserInfo">分享</button>
-        <button class="btn shareDimensionCode" @click="showPrint">打印</button>
+        <button v-if="wxUer" class="btn saveImage" type="primary" plain="true" open-type="share">分享</button>
+        <button v-else class="btn saveImage" type="primary" plain="true" @click="getShareUserInfo">分享</button>
+        <button class="btn shareDimensionCode" type="primary" @click="showPrint">打印</button>
       </view>
     </view>
 
@@ -591,9 +593,11 @@ page {
 }
 .imgboxwrap {
   position: relative;
-  box-shadow: 0rpx 8rpx 24rpx 0rpx rgba(0, 10, 25, 0.12);
   border-radius: 28rpx;
-  overflow: hidden;
+}
+.bottombody {
+  box-shadow: 0rpx 24rpx 24rpx 0rpx rgba(0, 10, 25, 0.1);
+  border-radius: 0 0 28rpx 28rpx;
 }
 .headertopwrap {
   width: 100%;
@@ -722,8 +726,7 @@ page {
     max-width: 520rpx;
     font-size: 28rpx;
     line-height: 36rpx;
-    color: #999da3;
-    margin-top: 10rpx;
+    color: #1f2835;
   }
 }
 .editicon {
@@ -731,9 +734,9 @@ page {
   width: 32rpx;
   height: 32rpx;
   margin-left: 12rpx;
-  margin-top: 15rpx;
   background: url('https://fscdn.zto.com/fs41/M03/56/80/CgRRbWaeYsiAIZzWAAAHSJJ_tFg181.png') no-repeat;
   background-size: 100% 100%;
+  margin-top: 2rpx;
 }
 .diviceLine {
   display: block;
@@ -808,7 +811,6 @@ page {
 .btn {
   width: 200rpx;
   height: 88rpx;
-  line-height: 88rpx;
   font-size: 32rpx;
   border-radius: 44rpx;
   color: #0659ee;
@@ -821,17 +823,19 @@ page {
 .saveImage {
   width: 207rpx;
   height: 88rpx;
-  line-height: 86rpx;
+  line-height: 80rpx;
   text-align: center;
-  border: 1rpx solid #006aff;
-  color: #006aff;
+  border: 1px solid #006aff !important;
+  color: #006aff !important;
   background: none;
   outline: none;
+  font-weight: normal;
   box-sizing: border-box;
 }
 .shareDimensionCode {
   width: 207rpx;
   height: 88rpx;
+  line-height: 86rpx;
   background-color: #006aff;
   color: #ffffff;
 }
