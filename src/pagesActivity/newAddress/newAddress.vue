@@ -683,7 +683,10 @@ export default {
       if (this.isFirstSure) return
       const { phone } = this.address
       let errTel
-      const reg = new RegExp(String.raw`${this.mobileRules}`, 'g')
+      const zes = `(${this.mobileRules})`
+      const reg = new RegExp(zes, 'gi')
+      const credFlag = reg.exec(phone)
+      // const reg = new RegExp(String.raw`${this.mobileRules}`, 'g')
       console.log('RegExp =====', reg)
       if (!phone) {
         errTel = '请填写手机号'
@@ -691,7 +694,7 @@ export default {
           ...this.errMsgObj,
           errTel
         }
-      } else if (!isVirtualTelS(phone) && !reg.test(phone)) {
+      } else if (!isVirtualTelS(phone) && !credFlag) {
         errTel = '手机号格式有误'
         getApp().globalData.zcatTrack('手机号格式有误', phone)
         this.errMsgObj = {
