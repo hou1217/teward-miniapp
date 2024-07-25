@@ -202,16 +202,17 @@
         position: relative;
         display: inline-block;
         width: 124rpx;
-        height: 56rpx;
-        line-height: 54rpx;
-        border-radius: 28rpx;
+        height: 28px;
+        line-height: 28px;
+        border-radius: 14px;
         color: #1F2835;
         font-size: 26rpx;
         text-align: center;
-        border: 1rpx solid #E0E1E3;
+        border: 1px solid #E0E1E3;
         margin-left: 20rpx;
         margin-right: 0;
         background: none;
+        outline: none;
         box-sizing: border-box;
         &:nth-child(1){
           margin-left: 0;

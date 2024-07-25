@@ -51,8 +51,10 @@
                         <view class="ebtn" @click="onDelete(item)">删除</view>
                       </view>
                     </view>
-                    <button v-if="wxUer" class="btns" open-type="share" @click="onShare(item)">分享</button>
-                    <button v-else class="btns" @click="getShareUserInfo">分享</button>
+                    <button v-if="wxUer" class="btns" plain="true" open-type="share" @click="onShare(item)">
+                      分享
+                    </button>
+                    <button v-else class="btns" plain="true" @click="getShareUserInfo">分享</button>
                     <view class="btns" @click="showPrint(item)">打印</view>
                   </view>
                 </view>
