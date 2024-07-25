@@ -159,6 +159,7 @@
       :isCourier="isCourier"
       @change="changeSheet"
       @close="closeSheetPop"
+      @closeAll="closeAllDialog"
     ></select-sheet-pop>
     <select-address-pop
       v-if="selectAddressPopVisible"
@@ -602,6 +603,10 @@ export default {
     },
     closeSheetPop() {
       this.selectSheetPopVisible = false
+    },
+    closeAllDialog() {
+      this.selectSheetPopVisible = false
+      this.close()
     },
     changeSheet(sheet) {
       this.selectSheet = sheet
