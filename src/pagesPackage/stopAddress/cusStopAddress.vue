@@ -5,69 +5,58 @@
     >
     <view class="search">
       <view class="search-area">
-        <view class="search-address" @tap="getRegionData">
-          <view class="search-address-text">{{ address ? address : '按省市区筛选' }}</view>
-          <image
-            src="https://fscdn.zto.com/fs41/M08/0E/70/CgRRbWZrreWAQTMkAAABDBrjrV8967.png"
-            class="dropdown-image"
-          ></image>
+        <view class="search-area-left">
+          <view class="search-address" :class="address ? 'active' : ''" @tap="getRegionData">
+            <view class="search-address-text">{{ address ? address : '按省市区筛选' }}</view>
+            <!--          <image-->
+            <!--            src="https://fscdn.zto.com/fs41/M08/0E/70/CgRRbWZrreWAQTMkAAABDBrjrV8967.png"-->
+            <!--            class="dropdown-image"-->
+            <!--          ></image>-->
+          </view>
+          <view class="search-address" :class="selectIndex !== '' ? 'active' : ''" @tap="showStatusPop">
+            <view class="search-address-text">{{ selectIndex !== '' ? list[selectIndex] : '按状态筛选' }}</view>
+          </view>
         </view>
-        <view v-if="address" class="reset-text" @tap="resetAddress">重置</view>
-      </view>
 
-      <!-- 			<view class="download" @tap="download" v-if="address && resultList && resultList.length > 0">
-				<image src="/pagesPackage/static/image/stopAddress/download.png" class="download-image"></image>
-				<view class="dowload-text">导出</view>
-			</view> -->
+        <view v-if="address || selectIndex !== ''" class="reset-text" @tap="resetAddress">重置</view>
+      </view>
     </view>
-    <!-- 		<view class="updateTime">更新时间：{{ time }}</view> -->
 
     <view v-if="changeList.length > 0" class="search-result">
-      <scroll-view style="padding-bottom: 120rpx;" scroll-y="true">
-        <view class="search-result-column">
-          <uni-collapse ref="collapse" v-model="collapseValue">
-            <uni-collapse-item
-              v-for="(item, index) in changeList"
-              :key="index"
-              :border="false"
-              titleBorder="auto"
-              :show-animation="true"
-            >
-              <template #title>
-                <view class="collapse-title"
-                  >{{ item.label }}<text class="collapse-num">({{ item.value.length }})</text></view
-                >
-              </template>
-              <view class="content">
-                <view v-for="(item2, index2) in item.value" :key="index2" class="text"
-                  >{{ item2.province + ' - ' + item2.city + ' - ' + item2.county
-                  }}{{ item2.street ? item2.street : '' }}</view
-                >
-              </view>
-            </uni-collapse-item>
-          </uni-collapse>
+      <scroll-view scroll-y class="search-province">
+        <view v-for="item in changeList" :key="item.label"
+          ><view
+            class="province-name"
+            :class="selectProvince.label === item.label ? 'select' : ''"
+            @tap="changeProvince(item)"
+            >{{ item.label }}({{ item.value.length }})</view
+          ></view
+        >
+      </scroll-view>
+      <scroll-view scroll-y :scroll-top="scrollTop" class="search-address-info">
+        <view class="search-address-info-header">{{ selectProvince.label }}（{{ selectProvince.value.length }}）</view>
+        <view class="search-address-info-list">
+          <view class="search-address-info-col" v-for="(item2, index2) in selectProvince.value" :key="index2">
+            {{ item2.province + ' - ' + item2.city + ' - ' + item2.county }}{{ item2.street ? item2.street : '' }}
+          </view>
         </view>
       </scroll-view>
-      <!-- 			<view class="search-result-column" v-for="(item, index) in changeList" :key="index">
-				<uni-collapse >
-					<uni-collapse-item :title="item.label" :show-animation="true">
-						<view class="content" v-for="(item2, index2) in item.value" :key="index2">
-							<text class="text">{{ item2.province + ' - ' + item2.city + ' - ' + item2.county }}{{ item2.street }}</text>
-						</view>
-					</uni-collapse-item>
-				</uni-collapse>
-			</view> -->
-
-      <!-- <view class="search-result-column" v-for="(item, index) in resultList" :key="index">{{ item.province }}{{ item.city }}{{ item.county }}{{ item.street }}</view> -->
     </view>
     <empty :is-empty="isEmpty" textTop="亲，未查询到停发地址"></empty>
-    <view class="fixed-foot">
+    <view v-if="isEmpty" class="fixed-foot">
       <view class="bottom-button">
         <button class="copy-btn" :disabled="canCopy" @tap="copyAddress">一键复制</button>
-        <button type="primary" :disabled="canCopy" @tap="downloadNew">生成图片</button>
+        <!--        <button type="primary" :disabled="canCopy" @tap="downloadNew">生成图片</button>-->
       </view>
     </view>
-
+    <select-status
+      v-if="selectStatusPopVisible"
+      ref="selectStatusPop"
+      :list="list"
+      :selectIndex="selectIndex"
+      @change="confirmStatus"
+      @close="closeStatusPop"
+    ></select-status>
     <!-- 省-市-区选择弹框 -->
     <region-with-hot
       ref="regionRef"
@@ -102,24 +91,34 @@
 <script>
 import vanPopup from '@/components/popup/index'
 import regionWithHot from '../../components/region/regionWithHot.vue'
+import SelectStatus from '@/pagesPackage/stopAddress/select-status.vue'
 import empty from '@/components/empty/empty'
 import { wxGetUserInfo, login } from '../../utils/service'
-import { cannotArriveListMini } from '@/api/print/print'
+import { cannotArriveListMini, queryTodayAddOrRelieveServiceMini } from '@/api/print/print'
 import { exportMiniStopArea, getMiniFileUrl, limitAddressExportMaxCount } from '@/api/address'
 import PrivacyPop from '@/components/privacyPop/privacyPopup.vue'
+import selectSheetPop from '@/components/print-pop/select-sheet-pop.vue'
 
 const app = getApp()
+
 const utils = require('../../utils/util')
 
 export default {
   components: {
+    selectSheetPop,
     PrivacyPop,
     vanPopup,
     regionWithHot,
-    empty
+    empty,
+    SelectStatus
   },
   data() {
     return {
+      list: ['全部', '今日新增', '今日解除'],
+      selectIndex: '',
+      selectStatusPopVisible: false,
+      scrollTop: 0.01,
+      selectProvince: {},
       canCopy: true,
       collapseValue: ['0', '1'],
       isEmpty: true,
@@ -131,6 +130,7 @@ export default {
       style: '',
       placeholderText: '请输入合作网点提供的面单账号',
       address: '',
+      type: '',
       regionText: '',
       companyIndex: null,
       allList: [],
@@ -160,6 +160,24 @@ export default {
     this.getList()
   },
   methods: {
+    closeStatusPop() {
+      this.selectStatusPopVisible = false
+    },
+    confirmStatus(e) {
+      this.selectIndex = e
+      this.closeStatusPop()
+      this.queryTodayAddOrRelieveService()
+    },
+    showStatusPop() {
+      this.selectStatusPopVisible = true
+    },
+    changeProvince(item) {
+      if (this.selectProvince.label === item.label) return
+      this.selectProvince = item
+      this.$nextTick(() => {
+        this.scrollTop = this.scrollTop + 0.00001
+      })
+    },
     async handleUserAuth() {
       const loginRes = await this.$handleUserLogin()
       return loginRes
@@ -305,19 +323,21 @@ export default {
       console.log('list', list)
       this.changeList = list
       this.canCopy = !(this.changeList && this.changeList.length > 0)
-      setTimeout(() => {
-        this.collapseValue = this.changeList.map((item, index) => {
-          return index.toString()
-        })
-      }, 500)
-      this.$nextTick(() => {
-        if (this.changeList && this.changeList.length > 0) {
-          this.$refs.collapse.resize()
-        }
-      })
+      this.selectProvince = this.changeList && this.changeList.length > 0 ? list[0] : {}
+      // setTimeout(() => {
+      //   this.collapseValue = this.changeList.map((item, index) => {
+      //     return index.toString()
+      //   })
+      // }, 500)
+      // this.$nextTick(() => {
+      //   if (this.changeList && this.changeList.length > 0) {
+      //     this.$refs.collapse.resize()
+      //   }
+      // })
     },
     resetAddress() {
       this.address = ''
+      this.selectIndex = ''
       this.addressForm = {
         provinceCode: '',
         cityCode: '',
@@ -325,6 +345,38 @@ export default {
         streetCode: ''
       }
       this.getList()
+    },
+    queryTodayAddOrRelieveService() {
+      uni.showLoading({
+        title: '加载中...',
+        mask: true
+      })
+      queryTodayAddOrRelieveServiceMini({
+        queryType: this.list[this.selectIndex] === '今日新增' ? 'addAbnormalArea' : 'relieveAbnormalArea'
+      }).then(res => {
+        if (res.status) {
+          uni.hideLoading()
+          const list = res.result.todayAddOrRelieveRestrictedAddressInfoCOList || []
+          list.forEach(item => {
+            item.county = item.area
+            item.street = item.district
+          })
+          this.resultList = list
+          this.isEmpty = !!(
+            res.result.todayAddOrRelieveRestrictedAddressInfoCOList &&
+            res.result.todayAddOrRelieveRestrictedAddressInfoCOList.length > 0
+          )
+          this.changeListMethod()
+        } else {
+          uni.hideLoading()
+          uni.showToast({
+            title: res.message,
+            icon: 'none',
+            mask: true,
+            duration: 2000
+          })
+        }
+      })
     },
     getList() {
       uni.showLoading({
@@ -467,25 +519,26 @@ export default {
   margin-right: 20rpx;
 }
 .zto-stop-address {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
   .fixed-foot {
-    position: fixed;
-    bottom: 0;
-    left: 0;
     width: 100%;
     background: #ffffff;
     box-shadow: 0px -4px 10px 0px rgba(0, 0, 0, 0.08);
+    padding-bottom: env(safe-area-inset-bottom);
     .bottom-button {
-      padding: 20rpx 100rpx 40rpx 100rpx;
+      padding: 20rpx 32rpx;
       display: flex;
       align-items: center;
       .copy-btn {
-        background-color: #ffffff;
-        border: 1rpx solid #0659ee;
-        color: #0659ee;
-        font-size: 34rpx;
+        border-radius: 44rpx;
+        background-color: #006aff;
+        color: #ffffff;
+        font-size: 32rpx;
       }
       button {
-        width: 240rpx;
+        width: 100%;
         height: 80rpx;
         line-height: 80rpx;
       }
@@ -620,6 +673,45 @@ export default {
     }
   }
   .search-result {
+    display: flex;
+    flex: 1;
+    overflow: hidden;
+    .search-address-info {
+      flex: 1;
+      background-color: #ffffff;
+      .search-address-info-header {
+        padding: 29rpx 32rpx 0 32rpx;
+        font-size: 32rpx;
+        font-weight: 600;
+        color: #1f2835;
+      }
+      .search-address-info-list {
+        .search-address-info-col {
+          padding: 36rpx 32rpx;
+          border-bottom: 1rpx solid #f5f5f6;
+          font-size: 28rpx;
+          color: #1f2835;
+        }
+      }
+    }
+    .search-province {
+      width: 234rpx;
+      background-color: #f5f5f6;
+      .province-name {
+        padding: 38rpx 32rpx;
+        font-size: 28rpx;
+        color: #5c626c;
+        border-bottom: 1rpx solid #f5f5f6;
+        &.select {
+          background-color: #ffffff;
+        }
+      }
+    }
+    .search-address {
+      flex: 1;
+      overflow-y: auto;
+      background-color: #ffffff;
+    }
     .search-result-column {
       padding: 20rpx;
       border-radius: 16rpx;
@@ -664,13 +756,15 @@ export default {
     padding: 0 24rpx 20rpx 24rpx;
   }
   .tips {
-    background-color: #fff3dd;
-    padding: 16rpx 32rpx;
+    background-color: #fff5e6;
+    padding: 20rpx 28rpx;
     font-size: 24rpx;
-    color: #ffa900;
+    color: #ff9900;
   }
   .search {
-    padding: 24rpx;
+    padding: 19rpx 30rpx;
+    background-color: #ffffff;
+    border-bottom: 1rpx solid #e4e7ed;
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -679,6 +773,10 @@ export default {
       align-items: center;
       justify-content: space-between;
       width: 100%;
+      .search-area-left {
+        display: flex;
+        align-items: center;
+      }
       .reset-text {
         color: #3f98f9;
         font-size: 28rpx;
@@ -699,15 +797,22 @@ export default {
       }
     }
     .search-address {
-      display: flex;
-      align-items: center;
-      padding: 12rpx 10rpx 12rpx 20rpx;
-      border-radius: 8rpx;
-      border: 1rpx solid #dbdcdd;
+      padding: 6rpx 24rpx;
+      border-radius: 24rpx;
+      background-color: #f2f3f5;
+      margin-right: 24rpx;
+      border: 1rpx solid #f2f3f5;
+      &.active {
+        background: #e6f0ff;
+        border: 1rpx solid #006aff;
+        .search-address-text {
+          color: #006aff;
+        }
+      }
       .search-address-text {
-        color: #333333;
-        font-size: 28rpx;
-        max-width: 380rpx;
+        color: #5c626c;
+        font-size: 26rpx;
+        max-width: 250rpx;
         overflow: hidden;
         display: -webkit-box;
         -webkit-box-orient: vertical;
