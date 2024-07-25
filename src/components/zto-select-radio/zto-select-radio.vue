@@ -23,7 +23,7 @@
                     </p>
                   </view>
                   <view class="courier-column-right">
-                    <radio style="transform:scale(0.8)" color="#0659EE" :value="index" :checked="index === current" />
+                    <radio style="transform:scale(0.8)" color="#006aff" :value="index" :checked="index === current" />
                   </view>
                 </view>
               </view>
@@ -113,7 +113,7 @@ export default {
     height: 112rpx;
     padding: 20rpx 32rpx;
     background-color: #ffffff;
-    border-bottom: 1rpx solid #ebeced;
+    border-bottom: 1rpx solid #f5f5f6;
     box-sizing: border-box;
     .courier-column-left {
       display: flex;

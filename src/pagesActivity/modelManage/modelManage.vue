@@ -36,7 +36,7 @@
                 <view class="btnwrap">
                   <label class="radio" @click="onDefault(item)"
                     ><radio
-                      color="#0659EE"
+                      color="#006aff"
                       style="transform:scale(0.75);"
                       value="r1"
                       :checked="item.isDefault === 1"
