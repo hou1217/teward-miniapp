@@ -547,7 +547,6 @@ export default {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding-right: 30rpx;
     margin-top: 20rpx;
     box-sizing: border-box;
     position: relative;

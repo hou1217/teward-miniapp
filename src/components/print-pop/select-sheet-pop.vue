@@ -175,6 +175,7 @@ export default {
   },
   methods: {
     onCharge(item) {
+      this.$emit('closeAll')
       uni.navigateTo({
         url: `/pages/buySheet/buySheet?keyword=${item.electronicAccount}`
       })
