@@ -178,7 +178,7 @@
           class="paytype-icon select"
           :class="{
             radio: payTyper === item.payType,
-            noselect: payTyper !== item.payType
+            noselect: payTyper !== item.payType && (item.status !== 'enable' || getPayTypeStatus(item))
           }"
         ></view>
         <view
