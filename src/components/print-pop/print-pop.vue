@@ -32,12 +32,24 @@
                 }}
               </view>
               <view class="column-right has-content">
-                <p class="right-text">{{ electronicCount }}</p>
-                <image
-                  class="right-icon"
-                  mode="aspectFit"
-                  src="https://fscdn.zto.com/fs21/M01/AC/8C/CgRRhWOGx0WAKcgwAAACZt_HDYE216.png"
-                ></image>
+                <template>
+                  <p v-if="!showCharge(selectSheet)" class="right-text">{{ electronicCount }}</p>
+                  <image
+                    class="right-icon"
+                    mode="aspectFit"
+                    src="https://fscdn.zto.com/fs21/M01/AC/8C/CgRRhWOGx0WAKcgwAAACZt_HDYE216.png"
+                  ></image>
+                </template>
+              </view>
+            </view>
+
+            <view v-if="showCharge(selectSheet)" class="column" @tap="printSelect">
+              <view class="column-left">面单余额</view>
+              <view class="column-text has-select">0</view>
+              <view class="column-right has-content">
+                <view class="right-text" :class="{ 'dis-connect': !state.connectedPrinter }">
+                  <view class="chargeBtn" @tap.native.stop.prevent="onCharge(selectSheet)"><text>去充值</text></view>
+                </view>
               </view>
             </view>
             <view v-if="isOnline" class="column" @tap="goSelectAddress">
@@ -147,6 +159,7 @@
       :isCourier="isCourier"
       @change="changeSheet"
       @close="closeSheetPop"
+      @closeAll="closeAllDialog"
     ></select-sheet-pop>
     <select-address-pop
       v-if="selectAddressPopVisible"
@@ -335,6 +348,34 @@ export default {
     this.open()
   },
   methods: {
+    onCharge(item) {
+      uni.navigateTo({
+        url: `/pages/buySheet/buySheet?keyword=${item.electronicAccount}`
+      })
+      this.close()
+      this.selectSheetPopVisible = false
+    },
+    // 余额不足显示曲充值
+    showCharge(item) {
+      if (this.isCourier) {
+        return false
+      }
+      if (
+        item &&
+        item.expressNo === 'ZTO' &&
+        item.platformType !== 0 &&
+        item.platformType !== 4 &&
+        item.markStatus === 1 &&
+        (!item.shareFrom || item.shareFrom === 3)
+      ) {
+        const segmentInfo = item.segmentInfos?.find(i => i.sheetType === 'NORMAL')
+        const num = `${segmentInfo && segmentInfo.sheetAmount ? segmentInfo.sheetAmount : '-'}`
+        if (num !== '-') {
+          return Number(num) <= 0
+        }
+      }
+      return false
+    },
     queryServiceForPrint() {
       if (!this.selectSheet) return []
       queryServiceForPrintApi({
@@ -562,6 +603,10 @@ export default {
     },
     closeSheetPop() {
       this.selectSheetPopVisible = false
+    },
+    closeAllDialog() {
+      this.selectSheetPopVisible = false
+      this.close()
     },
     changeSheet(sheet) {
       this.selectSheet = sheet
@@ -930,6 +975,14 @@ export default {
         })
     },
     async printAllOrder() {
+      const isShowToast = await this.showCharge(this.selectSheet)
+      if (isShowToast) {
+        uni.showToast({
+          title: '面单余额不足，请充值或更换面单',
+          icon: 'none'
+        })
+        return
+      }
       uni.showLoading({
         title: '打印中...',
         mask: true
@@ -1792,6 +1845,24 @@ export default {
       align-items: center;
       justify-content: center;
     }
+  }
+}
+.chargeBtn {
+  width: 100%;
+  height: 90rpx;
+  padding-top: 15rpx;
+  padding-right: 31rpx;
+  box-sizing: border-box;
+  text {
+    display: inline-block;
+    width: 100%;
+    max-width: 150rpx;
+    height: 60rpx;
+    line-height: 60rpx;
+    border-radius: 30rpx;
+    text-align: center;
+    color: #0659ee;
+    font-size: 28rpx;
   }
 }
 </style>
