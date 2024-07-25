@@ -529,7 +529,7 @@ export default {
         tips = item.tip
         flag = false
       } else if (item.status === 'enable' && item.payType === PAY_TYPE_CHANNEL.WALLET && item.balanceIsNotEnough) {
-        tips = '管家钱包余额不足'
+        tips = '当前管家钱包余额不足，请充值后使用'
         flag = false
       } else if (item.status === 'enable' && item.payType === PAY_TYPE_CHANNEL.PRWALLET && item.balanceIsNotEnough) {
         tips = '当前预付款钱包余额不足，请充值后使用'
@@ -783,8 +783,10 @@ export default {
       })
       payPriceSite.payTypeList = tempPayTypeData
       this.SET_PAY_PRICE_SITE(payPriceSite)
+      console.log('------00')
       // 钱包、预支付钱包不满足
       if (isBalanceSmallPayType) {
+        console.log('------11')
         // 是否有可支付的方式
         let isHas = false
         for (let index = 0; index < tempPayTypeData.length; index++) {
@@ -802,7 +804,9 @@ export default {
             break
           }
         }
+        console.log('------22')
         if (!isHas) {
+          console.log('------33')
           this.payTyper = ''
           await this.getAmount()
         }
