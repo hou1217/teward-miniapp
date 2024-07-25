@@ -174,6 +174,15 @@
           </view>
         </view>
         <view
+          v-if="payTyper === PAY_TYPE_CHANNEL.WALLET || payTyper === PAY_TYPE_CHANNEL.PRWALLET"
+          class="paytype-icon select"
+          :class="{
+            radio: payTyper === item.payType,
+            noselect: payTyper !== item.payType
+          }"
+        ></view>
+        <view
+          v-else
           class="paytype-icon select"
           :class="{
             radio: payTyper === item.payType,
@@ -807,8 +816,8 @@ export default {
         console.log('------22')
         if (!isHas) {
           console.log('------33')
-          this.payTyper = ''
-          await this.getAmount()
+          // this.payTyper = ''
+          // await this.getAmount()
         }
       }
       console.log('-----payPriceSite:', this.payPriceSite)
@@ -1038,6 +1047,26 @@ export default {
           mask: true
         })
         return false
+      }
+      let tips = ''
+      let flagIsNotEnough = true
+      if (
+        (this.payTyper === PAY_TYPE_CHANNEL.WALLET || this.payTyper === PAY_TYPE_CHANNEL.PRWALLET) &&
+        payPrice.payTypeList &&
+        payPrice.payTypeList.length > 0
+      ) {
+        const item = payPrice.payTypeList.find(el => el.payType === this.payTyper)
+        if (item && item.balanceIsNotEnough) {
+          tips =
+            this.payTyper === PAY_TYPE_CHANNEL.WALLET
+              ? '当前管家钱包余额不足，请充值后使用'
+              : '当前预付款钱包余额不足，请充值后使用'
+          flagIsNotEnough = false
+        }
+      }
+      if (!flagIsNotEnough) {
+        showTip(tips)
+        return
       }
 
       if (!this.agreementChecked) {
@@ -1489,11 +1518,21 @@ export default {
     // 判断是否余额不足
     getPayTypeStatus(item) {
       const { sheetAmount } = this
+      const balance = item.balance || 0
       return (
         (item.payType === PAY_TYPE_CHANNEL.PRWALLET || item.payType === PAY_TYPE_CHANNEL.WALLET) &&
         item.status === 'enable' &&
         sheetAmount &&
-        (!item.balance || Number(sheetAmount.totalFee) > Number(item.balance))
+        (!item.balance || Number(sheetAmount.totalFee) > Number(balance))
+      )
+    },
+    // 判断是否余额足
+    getPayTypeEnghtStatus(item) {
+      const isPay = this.getPayTypeStatus(item)
+      return (
+        (item.payType === PAY_TYPE_CHANNEL.PRWALLET || item.payType === PAY_TYPE_CHANNEL.WALLET) &&
+        item.status === 'enable' &&
+        !isPay
       )
     },
     clearSite() {
