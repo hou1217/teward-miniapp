@@ -85,20 +85,21 @@
       }
 
       .placeholder {
-        color: #ccc;
-        font-size: 30rpx;
+        color: #F5F8FC;
+        font-size: 28rpx;
         line-height: 42rpx;
         font-weight: normal !important;
       }
 
       .picker {
-        font-size: 30rpx;
+        font-size: 28rpx;
         line-height: 42rpx;
+        color: #1F2835;
       }
 
       .placeholder-style {
         font-weight: normal !important;
-        color: #ccc;
+        color: #F5F8FC;
       }
 
       .clear-box {
@@ -224,7 +225,7 @@
     position: relative;
     .label {
       width: 176rpx;
-      color: #333;
+      color: #5C626C;
       font-weight: 500;
       font-size: 28rpx;
     }
@@ -241,6 +242,8 @@
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 1;
   overflow: hidden;
+  color: #1F2835;
+  font-size: 28rpx;
 }
 .changeGoods{
   font-size: 28rpx;

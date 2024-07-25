@@ -222,7 +222,7 @@ export default {
     }
 
     .placeholder {
-      color: #ccc;
+      color: #f5f8fc;
       font-size: 30rpx;
       line-height: 42rpx;
       font-weight: normal !important;

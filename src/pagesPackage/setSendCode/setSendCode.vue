@@ -87,11 +87,16 @@
         <view class="imgwrap">
           <image
             class="textinner"
+            mode="widthFix"
             src="https://fscdn.zto.com/fs41/M03/C3/D9/CgRReWaeHT-AE_upAAAc6TShO8g860.png"
           ></image>
         </view>
         <view class="imgwrap">
-          <image class="ikonw" src="https://fscdn.zto.com/fs41/M02/55/72/CgRRbWaeHT-AX1F4AAFOM6Ozn9w191.png"></image>
+          <image
+            class="ikonw"
+            mode="widthFix"
+            src="https://fscdn.zto.com/fs41/M02/55/72/CgRRbWaeHT-AX1F4AAFOM6Ozn9w191.png"
+          ></image>
         </view>
       </view>
     </view>
