@@ -505,13 +505,7 @@ export default {
           siteCode: result.siteCode,
           siteName: result.siteName
         }
-        const priceObj = {
-          unitPrice: result.unitPrice,
-          maxBuyCount: result.maxBuyCount,
-          minBuyCount: result.minBuyCount,
-          settlementMode: result.settlementMode,
-          contractSubject: result.contractSubject
-        }
+        const priceObj = JSON.parse(JSON.stringify(result))
         // 储存选中网点
         this.SET_SITE_CHECKED_ACCOUNT(objSite)
         // 储存选中面单
@@ -789,8 +783,9 @@ export default {
       })
       payPriceSite.payTypeList = tempPayTypeData
       this.SET_PAY_PRICE_SITE(payPriceSite)
-
+      // 钱包、预支付钱包不满足
       if (isBalanceSmallPayType) {
+        // 是否有可支付的方式
         let isHas = false
         for (let index = 0; index < tempPayTypeData.length; index++) {
           const element = tempPayTypeData[index]
