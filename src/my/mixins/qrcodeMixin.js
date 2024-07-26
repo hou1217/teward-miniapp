@@ -88,9 +88,6 @@ export const qrcodeMixin = {
     isWeiXin() {
       return this.platfrom === 'weixin'
     },
-    isAlipay() {
-      return this.platfrom === 'alipay'
-    },
     showWeixinNotSupport() {
       showTip('仅支持在快递管家PC、APP、支付宝充值')
     }
