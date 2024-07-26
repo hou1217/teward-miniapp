@@ -1,10 +1,13 @@
 import { mapMutations } from 'vuex'
+import { getPlatform } from '@/utils/compatible'
 import { getPayPriceApi } from '@/api/scanCodeApi/scanCodeApi'
-
+import { showTip } from '@/utils/util'
 const app = getApp()
 export const qrcodeMixin = {
   data() {
-    return {}
+    return {
+      platform: getPlatform()
+    }
   },
   computed: {},
   onLoad() {},
@@ -21,15 +24,13 @@ export const qrcodeMixin = {
         const { status, result, message, statusCode } = await getPayPriceApi(params)
         if (status) {
           console.log('result', result)
-          // const { maxBuyCount, minBuyCount, settlementMode, unitPrice } = result
-          // const priceObj = {
-          //   unitPrice,
-          //   maxBuyCount,
-          //   minBuyCount,
-          //   settlementMode
-          // }
+          const resultObj = result ? result: {}
+          if (this.isWeiXin && (resultObj.salesmanName || resultObj.contractSubject)) {
+            this.showWeixinNotSupport()
+            return
+          }
           // 存储价格信息
-          this.SET_PAY_PRICE_SITE(result)
+          this.SET_PAY_PRICE_SITE(resultObj)
           app.globalData.zcatTrack('面单充值分享二维码-扫码', '商家码直接进入充值')
           uni.redirectTo({
             url: `/pages/buySheet/createOrder/createOrder?from=scanCode&customer=1&rechargeScene=${this.rechargeScene}`
@@ -83,6 +84,12 @@ export const qrcodeMixin = {
           })
         }
       } catch (error) {}
+    },
+    isWeiXin() {
+      return this.platform === 'weixin'
+    },
+    showWeixinNotSupport() {
+      showTip('仅支持在快递管家PC、APP、支付宝充值')
     }
   }
 }
