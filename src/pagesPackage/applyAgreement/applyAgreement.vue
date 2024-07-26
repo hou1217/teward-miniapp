@@ -404,6 +404,13 @@ export default {
       })
     }
 
+    if (options.from === 'alertdialog') {
+      this.staffCode = options.staffCode
+      this.staffName = options.staffName
+      this.staffMobille = options.staffMobille
+      this.staffSiteName = options.siteName
+    }
+
     // this.region = this.$mp.page.selectComponent('#region');
   },
   /**
@@ -467,7 +474,7 @@ export default {
         })
       } else {
         let getPreloadData = app.globalData.getPreloadData('apply')
-
+        console.log('getPreloadData', getPreloadData)
         if (getPreloadData === undefined) {
           return
         }
@@ -1149,5 +1156,9 @@ export default {
   height: 1px;
   background: #d9d9d9;
   margin-left: 30rpx;
+}
+.custom-picker .box .title {
+  display: flex;
+  justify-content: space-between;
 }
 </style>

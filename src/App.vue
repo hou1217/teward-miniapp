@@ -240,7 +240,7 @@ export default {
 @import 'scss/send.scss';
 // @import 'scss/z-zto.scss';
 page {
-  background: #f3f3f3;
+  background: #f5f8fc;
 }
 switch:disabled {
   border-color: #d1d1d1 !important;

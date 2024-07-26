@@ -36,6 +36,14 @@
             ></image>
           </view>
         </view>
+        <view v-if="item.name || item.phone" class="goodsinfowrap" @tap.stop.prevent="goObjectInfo(item, index)">
+          <view class="goodsinfoinner">
+            <text class="label">物品信息及\n增值服务</text>
+            <text v-if="item.getObjectInfo === 'noResult'" class="changeGoods">请选择</text>
+            <text v-else class="serviceAndIncrement ellipsis-1"> {{ item.getObjectInfo }} </text>
+          </view>
+          <i-icon class="entericon" type="enter" :size="40" color="#999" style="display: flex" />
+        </view>
         <view class="item-input">
           <input
             class="item-input-remark"
@@ -99,6 +107,7 @@
 <script>
 import { concatAddress } from '@/utils/util'
 import iPopup from '@/components/popup/index'
+import iIcon from '@/components/icon/index'
 
 const initObj = {
   goodsType: '生活用品',
@@ -110,7 +119,8 @@ const initObj = {
 export default {
   name: 'receiverInfo',
   components: {
-    iPopup
+    iPopup,
+    iIcon
   },
   props: {
     sourceType: {
@@ -154,6 +164,9 @@ export default {
     // 曝光大数据统计
   },
   methods: {
+    goObjectInfo(item, index) {
+      this.$emit('goObjectInfo', { index, item })
+    },
     /**
      * 打开地址解析说明
      */
@@ -525,6 +538,42 @@ export default {
       font-weight: 400;
       color: #999999;
       line-height: 40rpx;
+    }
+  }
+
+  .goodsinfowrap {
+    width: 100%;
+    height: 88rpx;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 20rpx;
+    box-sizing: border-box;
+    position: relative;
+    .goodsinfoinner {
+      display: flex;
+      justify-content: flex-start;
+      align-items: center;
+    }
+    .label {
+      width: 176rpx;
+      color: #333;
+      font-weight: 500;
+      font-size: 24rpx;
+    }
+    .ellipsis-1 {
+      display: -webkit-box;
+      -webkit-box-orient: vertical;
+      -webkit-line-clamp: 1;
+      overflow: hidden;
+    }
+    .changeGoods {
+      font-size: 24rpx;
+      color: #999da3;
+    }
+    .serviceAndIncrement {
+      color: #333333;
+      font-size: 24rpx;
     }
   }
 }

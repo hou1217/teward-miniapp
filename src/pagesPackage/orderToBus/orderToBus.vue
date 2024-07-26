@@ -13,10 +13,11 @@
           <view class="adressplace">点击输入/粘贴地址填写</view>
         </view>
         <view v-else class="addressMes hasMes" @tap="editSendAddress">
-          <view class="name ellipsis-1"
+          <view v-if="sendAddress.sendName" class="name ellipsis-1"
             ><text class="usernamed">{{ sendAddress.sendName }}</text
             >{{ sendAddress.sendMobile }}</view
           >
+          <view v-else class="name ellipsis-1"><text class="usernamed">填写寄件人</text></view>
           <view class="ellipsis-2" style="margin-top: 14rpx"
             >{{ sendAddress.sendProv + '-' + sendAddress.sendCity + '-' + sendAddress.sendCountry
             }}{{ sendAddress.sendAddress }}</view
@@ -78,6 +79,14 @@
                   @tap="onDeleteAdress(index)"
                 />
               </view>
+            </view>
+            <view class="goodsinfowrap" @tap.stop.prevent="goObjectInfo(item, index)">
+              <view class="goodsinfoinner">
+                <text class="label">物品信息及\n增值服务</text>
+                <text v-if="item.getObjectInfo === 'noResult'" class="changeGoods">请选择</text>
+                <text v-else class="serviceAndIncrement ellipsis-1"> {{ item.getObjectInfo }} </text>
+              </view>
+              <i-icon class="entericon" type="enter" :size="40" color="#999" style="display: flex" />
             </view>
             <view class="leaveMess">
               <text class="remark">备注</text>
@@ -187,12 +196,14 @@ import vanPopup from '@/components/popup/index'
 import iPopup from '@/components/popup/index'
 import { addSendingCodeOrder, getSendingCodeInfo, login } from '../../utils/service'
 import PrivacyPop from '@/components/privacyPop/privacyPopup.vue'
+import iIcon from '@/components/icon/index'
 
 export default {
   components: {
     PrivacyPop,
     vanPopup,
-    iPopup
+    iPopup,
+    iIcon
   },
   data() {
     return {
@@ -225,7 +236,12 @@ export default {
       isOnSendCode: true,
       explainVisible: false,
       sendCodeType: '',
-      isOrderFlag: false
+      isOrderFlag: false,
+      goodsInfos: {},
+      modelGoodsInfo: {
+        getObjectInfo: '1单1kg生活用品',
+        goodsInfo: { weight: 1, goodsType: '生活用品', packageCount: 1 }
+      } // 模板中的物品信息
     }
   },
   /**
@@ -251,6 +267,7 @@ export default {
       this.sendAddress = currPage.data.sendAddress
       this.hasSendAddress = currPage.data.hasSendAddress
     }
+
     if (currPage.data.receiveAddress?.receiveName) {
       this.receiveAddress = currPage.data.receiveAddress
       this.hasReceiveAddress = currPage.data.hasReceiveAddress
@@ -262,6 +279,7 @@ export default {
         receiveName,
         receiveProv
       } = currPage.data.receiveAddress
+      console.log('this.modelGoodsInfo', this.modelGoodsInfo)
       let receives = [
         {
           name: receiveName,
@@ -269,7 +287,8 @@ export default {
           province: receiveProv,
           city: receiveCity,
           district: receiveCountry,
-          address: receiveAddress
+          address: receiveAddress,
+          ...this.modelGoodsInfo
         }
       ]
       if (this.receive?.length > 0) {
@@ -295,6 +314,26 @@ export default {
     }
   },
   methods: {
+    // 进入物品信息
+    goObjectInfo(item, index) {
+      const goodsInfo = { ...item, index }
+      uni.navigateTo({
+        url: `/pagesPackage/objectInfo/objectInfo?from=orderToBus&index=${index}&goodsInfo=${encodeURIComponent(
+          JSON.stringify(item.goodsInfo)
+        )}`
+      })
+    },
+    getObjectInfo(goodsInfo) {
+      const { packageCount, weight, goodsType, daishouMoney, baojiaMoney, daofuMoney } = goodsInfo
+      if (goodsType && weight) {
+        const str1 = `${packageCount}单 ${weight}kg ${goodsType}`
+        const str2 = daishouMoney ? `代收${daishouMoney}元` : ''
+        const str3 = baojiaMoney ? `保价${baojiaMoney}元` : ''
+        const str4 = daofuMoney ? `到付${daofuMoney}元` : ''
+        return `${str1} ${str2} ${str3} ${str4}`
+      }
+      return `noResult`
+    },
     catchtouchmove() {
       console.log('占位：函数 catchtouchmove 未声明')
     },
@@ -403,11 +442,6 @@ export default {
     sureOrder() {
       const params = this.hasAddressMes()
       if (!params) {
-        uni.showToast({
-          title: '请输入完整的收寄信息',
-          icon: 'none',
-          mask: true
-        })
       } else {
         uni.showLoading({
           title: '下单中',
@@ -446,10 +480,16 @@ export default {
       const { sendingCodeId } = { ...this }
 
       if (this.receive.length <= 0) {
+        uni.showToast({
+          title: '请填写收件人信息',
+          icon: 'none',
+          mask: true
+        })
         return false
       }
       const recieveAddresses = this.receive.map(ele => {
-        const { goodsType, weight, packageCount, address, city, district, id, name, phone, province, remark } = ele
+        const { goodsInfo, address, city, district, name, phone, province, remark } = ele
+        const goods = goodsInfo
         return {
           receiveAddress: address,
           receiveCity: city,
@@ -457,11 +497,30 @@ export default {
           receiveMobile: phone,
           receiveName: name,
           receiveProv: province,
-          remark
+          remark,
+          parcelNumber: goods.packageCount,
+          parcelWeight: goods.weight,
+          goodInfos: [
+            {
+              productName: goods.goodsType,
+              quantity: goods.packageCount,
+              weight: goods.weight
+            }
+          ],
+          orderIncrementInfo: {
+            collectionMoney: goods.daishouMoney || null,
+            freightMoney: goods.baojiaMoney || null,
+            topayMoney: goods.daofuMoney || null
+          }
         }
       })
 
       if (!sendProv || !sendCity || !sendCountry || !sendAddress || !sendName || !sendMobile) {
+        uni.showToast({
+          title: '请填写寄件人信息',
+          icon: 'none',
+          mask: true
+        })
         return false
       }
 
@@ -498,10 +557,31 @@ export default {
               sendName,
               sendMobile,
               creatorNickName,
-              creatorHeadAddress
+              creatorHeadAddress,
+              goodsTitle,
+              quantity,
+              weight,
+              topayMoney,
+              collectionMoney,
+              insureMoney
             } = { ...res.result }
             this.isOnSendCode = true
 
+            // 如果模板中有物品信息和增值需要带过来
+            let goodsInfo = {}
+            if (goodsTitle) {
+              goodsInfo = {
+                goodsType: goodsTitle,
+                packageCount: 1,
+                weight,
+                daishouMoney: collectionMoney,
+                baojiaMoney: insureMoney,
+                daofuMoney: topayMoney
+              }
+              const getObjectInfo = this.getObjectInfo(goodsInfo)
+              const modelGoodsInfo = { getObjectInfo, goodsInfo }
+              this.modelGoodsInfo = modelGoodsInfo
+            }
             if (sendProv) {
               self.setData({
                 sendingCodeId,
@@ -510,8 +590,8 @@ export default {
                   sendCity,
                   sendCountry,
                   sendAddress,
-                  sendName,
-                  sendMobile
+                  sendName: '',
+                  sendMobile: ''
                 },
                 inviter: creatorNickName,
                 avatarUrl: creatorHeadAddress,
@@ -1095,5 +1175,41 @@ export default {
   margin: 0 auto;
   margin-top: -2rpx;
   margin-bottom: -2rpx;
+}
+.goodsinfowrap {
+  width: 100%;
+  height: 88rpx;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-right: 30rpx;
+  margin-top: 20rpx;
+  box-sizing: border-box;
+  position: relative;
+  .goodsinfoinner {
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+  }
+  .label {
+    width: 176rpx;
+    color: #333;
+    font-weight: 500;
+    font-size: 24rpx;
+  }
+  .ellipsis-1 {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 1;
+    overflow: hidden;
+  }
+  .changeGoods {
+    font-size: 24rpx;
+    color: #999da3;
+  }
+  .serviceAndIncrement {
+    color: #333333;
+    font-size: 24rpx;
+  }
 }
 </style>
