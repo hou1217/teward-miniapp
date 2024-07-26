@@ -1,12 +1,10 @@
 import { mapMutations } from 'vuex'
-import { getPlatform } from '@/utils/compatible'
 import { getPayPriceApi } from '@/api/scanCodeApi/scanCodeApi'
 import { showTip } from '@/utils/util'
 const app = getApp()
 export const qrcodeMixin = {
   data() {
     return {
-      platform: getPlatform()
     }
   },
   computed: {},
@@ -86,7 +84,7 @@ export const qrcodeMixin = {
       } catch (error) {}
     },
     isWeiXin() {
-      return this.platform === 'weixin'
+      return this.platfrom === 'weixin'
     },
     showWeixinNotSupport() {
       showTip('仅支持在快递管家PC、APP、支付宝充值')
