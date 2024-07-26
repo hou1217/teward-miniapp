@@ -69,6 +69,7 @@ export default {
     save(e) {
       this.canTap = true
       this.nickName = e.detail.value.nickName
+      getApp().globalData.zcatTrack('上报昵称', this.nickName)
       console.log(e)
       console.log('this.nickName2', this.nickName)
       if (!this.nickName) {

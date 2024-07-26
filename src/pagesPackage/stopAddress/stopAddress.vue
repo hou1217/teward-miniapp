@@ -1,15 +1,23 @@
 <template>
   <view class="stop-page">
-    <view class="tab-zone">
-      <view class="tab" @tap.native.stop="onTab(1)">
-        <text :class="navSelected === 1 ? 'active' : ''">停发区域列表</text>
-        <view :class="navSelected === 1 ? 'line active' : 'line'"></view>
-      </view>
-      <view class="tab" @tap.native.stop="onTab(2)">
-        <text :class="navSelected === 2 ? 'active' : ''">地址可达性查询</text>
-        <view class="line" :class="navSelected === 2 ? 'line active' : 'line'"></view>
-      </view>
+    <view class="top-tab">
+      <view class="top-tab-col" :class="navSelected === 2 ? 'active' : ''" @tap="onTab(2)"
+        >地址可达性查询<view v-if="navSelected === 2" class="border"></view
+      ></view>
+      <view class="top-tab-col" :class="navSelected === 1 ? 'active' : ''" @tap="onTab(1)"
+        >停发区域列表 <view v-if="navSelected === 1" class="border"></view
+      ></view>
     </view>
+    <!--    <view class="tab-zone">-->
+    <!--      <view class="tab" @tap.native.stop="onTab(1)">-->
+    <!--        <text :class="navSelected === 1 ? 'active' : ''">停发区域列表</text>-->
+    <!--        <view :class="navSelected === 1 ? 'line active' : 'line'"></view>-->
+    <!--      </view>-->
+    <!--      <view class="tab" @tap.native.stop="onTab(2)">-->
+    <!--        <text :class="navSelected === 2 ? 'active' : ''">地址可达性查询</text>-->
+    <!--        <view class="line" :class="navSelected === 2 ? 'line active' : 'line'"></view>-->
+    <!--      </view>-->
+    <!--    </view>-->
     <view v-if="navSelected === 1" class="zto-stop-address">
       <cus-stop-address></cus-stop-address>
     </view>
@@ -36,49 +44,61 @@
           </picker>
         </view>
       </view>
-      <view class="address-detail">
-        <textarea
-          v-model="stopForm.address"
-          class="address-input"
-          placeholder="请输入或粘贴地址信息，必须包含省市区和详细地址，多个地址用；或换行隔开（单次最多查询20条）"
-          maxlength="-1"
-          placeholder-class="placeholder32"
-          type="text"
-          style="height: 320rpx !important;"
-        />
-        <image
-          v-if="stopForm.address"
-          src="https://fscdn.zto.com/fs41/M00/7C/A9/CgRReWZrrRiAIjHOAAACkPadLhQ309.png"
-          class="clear-address"
-          @tap="clearAddress"
-        ></image>
-        <view class="func-list">
-          <view class="func-column" @tap="getRegionData">
-            <image
-              class="func-image"
-              src="https://fscdn.zto.com/fs41/M00/0E/3B/CgRRbWZrrPaALtBpAAAEg2wwJqM873.png"
-            ></image>
-            <view class="func-text">选地址</view>
-          </view>
-          <view class="lineY"></view>
-          <view class="func-column" @tap="photoUpload">
-            <image
-              class="func-image"
-              src="https://fscdn.zto.com/fs41/M03/0E/86/CgRRbWZrrkKANciMAAADPEYALN8489.png"
-            ></image>
-            <view class="func-text">图片识别</view>
-          </view>
-          <view class="lineY"></view>
-          <view class="func-column" @tap="showVideo">
-            <image
-              class="func-image"
-              src="https://fscdn.zto.com/fs41/M03/7C/F2/CgRReWZrrlyAezZSAAAE_DGVaKA597.png"
-            ></image>
-            <view class="func-text">语音识别</view>
+      <view class="search-area">
+        <view class="address-detail">
+          <textarea
+            v-model="stopForm.address"
+            class="address-input"
+            placeholder="请输入或粘贴地址信息，必须包含省市区和详细地址，多个地址用；或换行隔开（单次最多查询20条）"
+            maxlength="-1"
+            placeholder-class="placeholder32"
+            type="text"
+            style="height: 320rpx !important;"
+          />
+          <image
+            v-if="stopForm.address"
+            src="https://fscdn.zto.com/fs41/M00/7C/A9/CgRReWZrrRiAIjHOAAACkPadLhQ309.png"
+            class="clear-address"
+            @tap="clearAddress"
+          ></image>
+          <view class="func-list">
+            <view class="func-column" @tap="getRegionData">
+              <image
+                class="func-image"
+                src="https://fscdn.zto.com/fs41/M00/0E/3B/CgRRbWZrrPaALtBpAAAEg2wwJqM873.png"
+              ></image>
+              <view class="func-text">选地址</view>
+            </view>
+            <view class="func-column" @tap="photoUpload">
+              <image
+                class="func-image"
+                src="https://fscdn.zto.com/fs41/M03/0E/86/CgRRbWZrrkKANciMAAADPEYALN8489.png"
+              ></image>
+              <view class="func-text">图片识别</view>
+            </view>
+            <view class="func-column" @tap="showVideo">
+              <image
+                class="func-image"
+                src="https://fscdn.zto.com/fs41/M03/7C/F2/CgRReWZrrlyAezZSAAAE_DGVaKA597.png"
+              ></image>
+              <view class="func-text">语音识别</view>
+            </view>
           </view>
         </view>
+        <view class="address-line">
+          <image
+            class="left-icon-line"
+            src="https://fscdn.zto.com/fs8/M05/5E/6B/CgRUnWahqrKAbI9NAAAB4UELTto558.png"
+          ></image>
+          <view class="dotted"></view>
+          <image
+            class="left-icon-line"
+            src="https://fscdn.zto.com/fs41/M03/D5/D3/CgRReWahq5yAQnv3AAAB671usi0254.png"
+          ></image>
+        </view>
+        <view class="search-btn-area"><button type="primary" class="search-btn" @tap="searchSop">查 询</button></view>
       </view>
-      <view class="search-btn-area"><button type="primary" class="search-btn" @tap="searchSop">查询</button></view>
+
       <view v-if="showResult" class="search-result">
         <view class="search-result-title">查询结果</view>
         <view class="search-result-list">
@@ -103,6 +123,9 @@
               ></image>
             </view>
             <view class="search-result-address">详细地址：{{ item.detailAddress }}</view>
+            <view v-if="!item.reason" class="search-result-reason">
+              原因：-
+            </view>
             <view v-if="item.reason" class="search-result-reason">
               原因：
               <text>{{ item.reason }}</text>
@@ -222,7 +245,7 @@ export default {
   },
   data() {
     return {
-      navSelected: 1,
+      navSelected: 2,
       step: 1,
       companyList: list,
       placeholderText: '请输入合作网点提供的面单账号',
@@ -544,35 +567,39 @@ export default {
 </script>
 
 <style scoped lang="scss">
-.tab-zone {
-  display: flex;
-  background: #0659ee;
-}
-.tab {
-  width: 50%;
+.stop-page {
   display: flex;
   flex-direction: column;
+  height: 100vh;
+  background-color: #f5f8fc;
+}
+.top-tab {
+  display: flex;
   align-items: center;
-}
-.tab text {
-  display: block;
-  padding: 0.6rem 0;
-  font-size: 32rpx;
-  font-weight: 400;
-  color: rgba(255, 255, 255, 0.8);
-}
-.tab text.active {
-  font-weight: 600;
-  color: #ffffff;
-}
-.tab .line {
-  width: 30%;
-  height: 0.2rem;
-  background: transparent;
-  border-radius: 0.2rem;
-}
-.tab .line.active {
-  background: #ffffff;
+  background-color: #ffffff;
+  .top-tab-col {
+    width: 50%;
+    font-size: 28rpx;
+    color: #1f2835;
+    text-align: center;
+    padding: 22rpx 0;
+    position: relative;
+    .border {
+      position: absolute;
+      bottom: 0;
+      left: calc(50% - 41rpx);
+      width: 82rpx;
+      height: 6rpx;
+      background: #006aff;
+      transform: skewX(-25deg);
+      transition: all 500ms ease-in-out;
+    }
+    &.active {
+      font-size: 28rpx;
+      font-weight: 600;
+      color: #006aff;
+    }
+  }
 }
 @keyframes spinning {
   0% {
@@ -741,60 +768,88 @@ export default {
     }
   }
 }
+.zto-stop-address {
+  height: calc(100vh - 90rpx);
+}
 .stop-address {
+  flex: 1;
   .search-result {
+    padding: 20rpx;
     .search-result-title {
-      padding: 0 32rpx 24rpx 32rpx;
-      font-size: 32rpx;
-      color: #333333;
+      height: 150rpx;
+      border-top-left-radius: 24rpx;
+      border-top-right-radius: 24rpx;
+      padding: 12rpx 28rpx;
+      font-size: 28rpx;
+      color: #1f2835;
+      background: linear-gradient(261deg, #e3f1fb 43%, #ffffff 98%);
     }
     .search-result-list {
-      padding: 0 20rpx 140rpx 20rpx;
+      position: relative;
+      top: -110rpx;
       .search-result-list-column {
-        padding: 32rpx;
+        padding: 32rpx 28rpx;
         background-color: #ffffff;
         margin-bottom: 20rpx;
-        border-radius: 8rpx;
+        border-radius: 24rpx;
         .search-result-address {
-          padding-top: 32rpx;
-          color: #666666;
-          font-size: 32rpx;
+          padding-top: 16rpx;
+          color: #999da3;
+          font-size: 26rpx;
         }
         .search-result-reason {
-          padding-top: 24rpx;
-          color: #666666;
-          font-size: 32rpx;
+          padding-top: 16rpx;
+          color: #999da3;
+          font-size: 26rpx;
           text {
-            color: #333333;
-            font-size: 32rpx;
+            color: #1f2835;
+            font-size: 26rpx;
           }
         }
         .search-result-list-column-header {
           display: flex;
           align-items: center;
           .search-result-status {
-            padding: 10rpx 0;
-            width: 152rpx;
+            padding: 5rpx 14rpx;
             text-align: center;
-            background-color: rgba(250, 81, 81, 0.1);
-            border-radius: 8rpx;
-            color: #fa5151;
+            background-color: #fdeaeb;
+            border-radius: 4rpx;
+            color: #eb2a33;
+            font-size: 24rpx;
             &.arrive {
-              color: #07c160;
-              background-color: rgba(7, 193, 96, 0.1);
+              color: #37c21b;
+              background-color: #ebf9e8;
             }
           }
           .search-result-pro {
-            padding: 0 16rpx 0 24rpx;
-            font-size: 32rpx;
+            padding: 0 8rpx 0 16rpx;
+            font-size: 28rpx;
             font-weight: 600;
-            color: #333333;
+            color: #1f2835;
           }
           .copy-image {
-            width: 32rpx;
-            height: 32rpx;
+            width: 28rpx;
+            height: 28rpx;
           }
         }
+      }
+    }
+  }
+  .search-area {
+    background-color: #ffffff;
+    margin: 0 20rpx;
+    border-radius: 20rpx;
+    .address-line {
+      display: flex;
+      align-items: center;
+      .left-icon-line {
+        width: 11rpx;
+        height: 22rpx;
+      }
+      .dotted {
+        flex: 1;
+        height: 2rpx;
+        border-bottom: 2rpx dotted #e6e6e6;
       }
     }
   }
@@ -829,16 +884,15 @@ export default {
     }
   }
   .search-btn-area {
-    padding: 40rpx 20rpx;
+    padding: 28rpx 55rpx;
     .search-btn {
-      background-color: #0792f3;
-      border-radius: 8rpx;
-      font-size: 34rpx;
+      background-color: #006aff;
+      border-radius: 40rpx;
+      font-size: 32rpx;
       color: #ffffff;
     }
   }
   .address-detail {
-    padding: 0 20rpx;
     position: relative;
     .clear-address {
       position: absolute;
@@ -849,70 +903,77 @@ export default {
       height: 40rpx;
     }
     .address-input {
-      width: 608rpx;
+      width: 650rpx;
       border-radius: 8rpx;
       background-color: #fff;
-      padding: 24rpx 70rpx 100rpx 32rpx;
+      padding: 24rpx 32rpx 80rpx 32rpx;
     }
     .func-list {
       position: absolute;
-      left: 20rpx;
-      width: 710rpx;
+      right: 24rpx;
+      width: 686rpx;
       bottom: 0;
       display: flex;
       align-items: center;
+      justify-content: flex-end;
       .lineY {
         width: 2rpx;
         height: 40rpx;
         background-color: #dcdcdc;
       }
       .func-column {
-        flex: 1;
+        padding-left: 28rpx;
         display: flex;
         align-items: center;
         justify-content: center;
-        padding-bottom: 34rpx;
-        padding-top: 34rpx;
+        padding-bottom: 10rpx;
+        padding-top: 32rpx;
         &:last-child {
           border: none;
         }
         .func-image {
-          width: 40rpx;
-          height: 40rpx;
+          width: 28rpx;
+          height: 28rpx;
         }
         .func-text {
-          padding-left: 16rpx;
+          padding-left: 8rpx;
           font-size: 28rpx;
-          color: #333333;
+          color: #5c626c;
         }
       }
     }
   }
   .info {
-    margin: 20rpx;
+    margin: 20rpx 24rpx;
     position: relative;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 32rpx 40rpx;
-    border-radius: 8rpx;
+    padding: 38rpx 24rpx;
+    border-radius: 20rpx;
     background-color: #fff;
     .lable {
-      font-size: 32rpx;
-      color: #333333;
+      font-size: 28rpx;
+      color: #5c626c;
+      width: 180rpx;
     }
     .info-right {
       display: flex;
       align-items: center;
+      flex: 1;
+      .companyPicker {
+        width: 100%;
+      }
       .right-content {
         display: flex;
         align-items: center;
+        justify-content: space-between;
       }
 
       .picker {
-        font-size: 32rpx;
-        font-weight: bold;
-        color: #333333;
+        font-size: 28rpx;
+        color: #1f2835;
+        width: 100%;
       }
       .right-icon {
         width: 36rpx;

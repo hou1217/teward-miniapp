@@ -100,6 +100,7 @@ export default {
       })
     },
     goAfterSalesList(date) {
+      getApp().globalData.zcatTrack('查看我发起的')
       uni.showLoading()
       getWxRoomBoundUserInfoApi({
         wxRoomId: this.options.wxRoomId,
