@@ -7,7 +7,11 @@ export const qrcodeMixin = {
     return {
     }
   },
-  computed: {},
+  computed: {
+    isWeiXin() {
+      return this.platfrom === 'weixin'
+    },
+  },
   onLoad() {},
   methods: {
     ...mapMutations(['SET_PAY_PRICE_SITE']),
@@ -23,7 +27,10 @@ export const qrcodeMixin = {
         if (status) {
           console.log('result', result)
           const resultObj = result ? result: {}
+          console.log('-----isWeiXin:',this.isWeiXin)
+          console.log('-----isWeiXin2:',this.platfrom)
           if (this.isWeiXin && (resultObj.salesmanName || resultObj.contractSubject)) {
+            console.log('-----isWeiXin1:')
             this.showWeixinNotSupport()
             return
           }
@@ -83,9 +90,7 @@ export const qrcodeMixin = {
         }
       } catch (error) {}
     },
-    isWeiXin() {
-      return this.platfrom === 'weixin'
-    },
+    
     showWeixinNotSupport() {
       showTip('仅支持在快递管家PC、APP、支付宝充值')
     }
