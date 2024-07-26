@@ -23,6 +23,7 @@
           @remark="editRemark"
           @addReceiver="toAddReceiveInfo"
           @recorgonize="toAddressAnalysis"
+          @goObjectInfo="goObjectInfo"
         ></receiver-info>
       </view>
     </view>
@@ -82,6 +83,7 @@ import footerSubmit from '@/pagesPackage/components/footerSubmit/footerSubmit'
 import { bbkAddOrder, wxGetUserInfo } from '@/utils/service.js'
 import { dto } from '@/utils/userDto'
 import { isAllFullS } from '@/utils/validateInfo'
+import iIcon from '@/components/icon/index'
 
 const utils = require('@/utils/util.js')
 
@@ -92,7 +94,8 @@ export default {
     vanPopup,
     shopList,
     receiverInfo,
-    footerSubmit
+    footerSubmit,
+    iIcon
   },
   data() {
     return {
@@ -110,7 +113,9 @@ export default {
           goodsType: '生活用品',
           packageCount: 1,
           weight: 1,
-          remark: ''
+          remark: '',
+          getObjectInfo: '1单1kg',
+          goodsInfo: { weight: 1, goodsType: '', packageCount: 1 }
         }
       ],
 
@@ -126,7 +131,11 @@ export default {
       wxUser: null,
       boxs: '',
       binding: '',
-      canSubmit: false
+      canSubmit: false,
+      modelGoodsInfo: {
+        getObjectInfo: '1单1kg',
+        goodsInfo: { weight: 1, goodsType: '', packageCount: 1 }
+      } // 默认物品信息
     }
   },
   computed: {
@@ -202,6 +211,14 @@ export default {
       })
     },
 
+    goObjectInfo(obj) {
+      const { index, item } = obj
+      uni.navigateTo({
+        url: `/pagesPackage/objectInfo/objectInfo?from=viewShare&index=${index}&goodsInfo=${encodeURIComponent(
+          JSON.stringify(item.goodsInfo)
+        )}`
+      })
+    },
     // 预览图片
     showShopImage(e) {
       const current = e.currentTarget.dataset.src
@@ -465,6 +482,7 @@ export default {
         mask: true
       })
       const orders = this.receive.map(item => {
+        const goods = item.goodsInfo
         return {
           buyerName: item.name,
           buyerProvince: item.province,
@@ -473,7 +491,14 @@ export default {
           buyerAddress: item.address,
           buyerMobile: item.phone,
           buyerPhone: item.phone,
-          buyerMessage: item.remark
+          buyerMessage: item.remark,
+          parcelNumber: goods.packageCount,
+          parcelWeight: goods.weight,
+          orderIncrementInfo: {
+            collectionMoney: goods.daishouMoney || null,
+            freightMoney: goods.baojiaMoney || null,
+            topayMoney: goods.daofuMoney || null
+          }
         }
       })
       // console.log('---list:', that.list)

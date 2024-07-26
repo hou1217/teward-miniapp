@@ -54,6 +54,8 @@
       @close="closePrintPop"
     ></print-pop>
     <privacy-pop></privacy-pop>
+    <zto-handler-dialog ref="handlerDialog" title="您还没有可使用的电子面单账号， 请先绑定" :btnInfo="btnInfo">
+    </zto-handler-dialog>
   </view>
 </template>
 
@@ -66,6 +68,7 @@ import wxbarcode from '@/components/barcode/index'
 import { event } from '@/utils/util'
 import PrivacyPop from '@/components/privacyPop/privacyPopup.vue'
 import printPop from '@/components/print-pop/print-pop.vue'
+import { eaccountBindGuideApi } from '@/api/optimize/optimize'
 
 const utils = require('@/utils/util')
 
@@ -191,7 +194,8 @@ export default {
           value: 'OpenKDGJ',
           label: '自主对接'
         }
-      ]
+      ],
+      btnInfo: {}
     }
   },
   /**
@@ -226,12 +230,22 @@ export default {
     }
 
     this.get_page_data()
+    this.queryEaccountBindGuide()
   },
   onShow() {
     this.supplierItem = uni.getStorageSync('selectedSupplier') || null
     this.get_page_data()
   },
   methods: {
+    // 获取新用户绑单引导
+    async queryEaccountBindGuide() {
+      try {
+        const { status, result } = await eaccountBindGuideApi({ loginGuideFlag: false })
+        if (status && result) {
+          this.btnInfo = result
+        }
+      } catch {}
+    },
     closePrintPop() {
       this.printPopVisible = false
     },
@@ -245,6 +259,10 @@ export default {
     },
     printDetail(e) {
       console.log(e)
+      if (!e.isCourier && !e?.data[0].billCode && !this.btnInfo?.hasElectronicAccountFlag) {
+        this.$refs.handlerDialog.open()
+        return
+      }
       if (e.isCourier) {
         this.btnList = [
           {
@@ -433,6 +451,10 @@ export default {
     // 弹出电子面单账户
     openEfaceEvent(e) {
       console.log(e)
+      if (!e?.isCourier && !e?.data[0].billCode && !this.btnInfo?.hasElectronicAccountFlag) {
+        this.$refs.handlerDialog.open()
+        return
+      }
       if (e.isCourier) {
         this.btnList = [
           {
