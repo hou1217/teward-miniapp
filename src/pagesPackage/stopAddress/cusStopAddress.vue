@@ -42,7 +42,12 @@
         </view>
       </scroll-view>
     </view>
-    <empty :is-empty="isEmpty" textTop="亲，未查询到停发地址"></empty>
+    <empty
+      :is-empty="isEmpty"
+      empty-image="https://fscdn.zto.com/fs41/M08/6F/4B/CgRRbWajLf2ALnJqAACo-fakc_g711.png"
+      text-top="亲，未查询到停发地址"
+      :text-bottom="textBottom"
+    ></empty>
     <view v-if="isEmpty" class="fixed-foot">
       <view class="bottom-button">
         <button class="copy-btn" :disabled="canCopy" @tap="copyAddress">一键复制</button>
@@ -84,6 +89,13 @@
         </button>
       </view>
     </van-popup>
+    <zto-choice-address
+      ref="choiceAddress"
+      :hotList="hotList"
+      :isShowAll="true"
+      @selectHotCity="selectHotCity"
+      @selectAddress="selectAddress"
+    ></zto-choice-address>
     <privacy-pop></privacy-pop>
   </view>
 </template>
@@ -98,6 +110,7 @@ import { cannotArriveListMini, queryTodayAddOrRelieveServiceMini } from '@/api/p
 import { exportMiniStopArea, getMiniFileUrl, limitAddressExportMaxCount } from '@/api/address'
 import PrivacyPop from '@/components/privacyPop/privacyPopup.vue'
 import selectSheetPop from '@/components/print-pop/select-sheet-pop.vue'
+import ZtoChoiceAddress from '@/components/zto-choice-address/zto-choice-address.vue'
 
 const app = getApp()
 
@@ -105,6 +118,7 @@ const utils = require('../../utils/util')
 
 export default {
   components: {
+    ZtoChoiceAddress,
     selectSheetPop,
     PrivacyPop,
     vanPopup,
@@ -114,7 +128,75 @@ export default {
   },
   data() {
     return {
+      textBottom: '',
+      showChoiceAddressVisible: false,
       list: ['全部', '今日新增', '今日解除'],
+      hotList: [
+        {
+          text: '上海',
+          label: '上海',
+          provinceCode: 310000,
+          cityCode: '',
+          districtCode: '',
+          streetCode: ''
+        },
+        {
+          text: '广州',
+          label: '广东省广州市',
+          provinceCode: 440000,
+          cityCode: 440100,
+          districtCode: '',
+          streetCode: ''
+        },
+        {
+          text: '深圳',
+          label: '广东省深圳市',
+          provinceCode: 440000,
+          cityCode: 440300,
+          districtCode: '',
+          streetCode: ''
+        },
+        {
+          text: '北京',
+          label: '北京',
+          provinceCode: 110000,
+          cityCode: '',
+          districtCode: '',
+          streetCode: ''
+        },
+        {
+          text: '杭州',
+          label: '浙江省杭州市',
+          provinceCode: 330000,
+          cityCode: 330100,
+          districtCode: '',
+          streetCode: ''
+        },
+        {
+          text: '苏州',
+          label: '江苏省苏州市',
+          provinceCode: 320000,
+          cityCode: 320500,
+          districtCode: '',
+          streetCode: ''
+        },
+        {
+          text: '成都',
+          label: '四川省成都市',
+          provinceCode: 510000,
+          cityCode: 510100,
+          districtCode: '',
+          streetCode: ''
+        },
+        {
+          text: '东莞',
+          label: '广东省东莞市',
+          provinceCode: 440000,
+          cityCode: 441900,
+          districtCode: '',
+          streetCode: ''
+        }
+      ],
       selectIndex: '',
       selectStatusPopVisible: false,
       scrollTop: 0.01,
@@ -164,9 +246,21 @@ export default {
       this.selectStatusPopVisible = false
     },
     confirmStatus(e) {
+      console.log(e)
       this.selectIndex = e
+      this.address = ''
+      this.addressForm = {
+        provinceCode: '',
+        cityCode: '',
+        districtCode: '',
+        streetCode: ''
+      }
       this.closeStatusPop()
-      this.queryTodayAddOrRelieveService()
+      if (this.list[this.selectIndex] === '全部') {
+        this.getList()
+      } else {
+        this.queryTodayAddOrRelieveService()
+      }
     },
     showStatusPop() {
       this.selectStatusPopVisible = true
@@ -175,7 +269,7 @@ export default {
       if (this.selectProvince.label === item.label) return
       this.selectProvince = item
       this.$nextTick(() => {
-        this.scrollTop = this.scrollTop + 0.00001
+        this.scrollTop += 0.00001
       })
     },
     async handleUserAuth() {
@@ -392,13 +486,11 @@ export default {
       }).then(res => {
         if (res.status) {
           // this.allList = res.result.stopList
+          uni.hideLoading()
           this.resultList = res.result.stopList
           this.time = res.result.dateStr
           this.isEmpty = !!(res.result.stopList && res.result.stopList.length > 0)
           this.changeListMethod()
-          setTimeout(() => {
-            uni.hideLoading()
-          }, 2000)
         } else {
           uni.hideLoading()
           uni.showToast({
@@ -414,7 +506,34 @@ export default {
      * 选择省市区
      */
     getRegionData() {
-      this.$refs.regionRef.showRegion()
+      const regionList = uni.getStorageSync('region')
+      console.log('regionList=======', regionList)
+      this.$refs.choiceAddress.open()
+      // this.$refs.regionRef.showRegion()
+    },
+    selectAddress(e) {
+      console.log(e)
+      this.address = e.text.join('')
+      const code = e.code
+      this.selectIndex = ''
+      this.addressForm = {
+        provinceCode: code[0] || '',
+        cityCode: code[1] || '',
+        districtCode: code[2] || '',
+        streetCode: code[3] || ''
+      }
+      this.getList()
+    },
+    selectHotCity(e) {
+      this.address = this.hotList[e].label
+      this.selectIndex = ''
+      this.addressForm = {
+        provinceCode: this.hotList[e].provinceCode,
+        cityCode: this.hotList[e].cityCode,
+        districtCode: this.hotList[e].districtCode,
+        streetCode: this.hotList[e].streetCode
+      }
+      this.getList()
     },
     /**
      * 确定省市区选择
