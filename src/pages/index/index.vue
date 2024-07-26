@@ -266,6 +266,8 @@
         <view class="next-step" @tap="closeGuidanceMask">我知道了</view>
       </view>
     </view>
+    <zto-handler-dialog ref="handlerDialog" title="您还没有可使用的电子面单账号， 请先绑定" :btnInfo="btnInfo">
+    </zto-handler-dialog>
   </view>
 </template>
 
@@ -302,6 +304,7 @@ import { getPropertiesFromApollo, getCustomerUserInfo } from '@/api/userInfo'
 import { queryNoticeUnreadApi, guideSaveMiniApi, guideListMiniApi, getWxKfLinkApi } from '@/utils/afterSaleApi'
 import { getActivityBaseApi } from '@/api/sheetRecharge'
 import { getWxRoomBoundUserInfoApi } from '@/api/quickRefund/quickRefund'
+import { eaccountBindGuideApi } from '@/api/optimize/optimize'
 import { BleUtil } from '@/service/blePrinter'
 import { tryGoToNewBill } from '@/utils/newBill'
 
@@ -377,7 +380,8 @@ export default {
       isFirstYearActivity: true,
       mfaGray: false,
       isFirstQueryLogin: true,
-      showTips: false // 是否关注公众号了
+      showTips: false, // 是否关注公众号了
+      btnInfo: {}
     }
   },
   computed: {
@@ -1245,6 +1249,7 @@ export default {
         options = this.options
       }
       this.judgeActivityValidity()
+      this.queryEaccountBindGuide()
       getApp().globalData.isScan = false
       // 初始化页面，尝试唤起年度账单
       console.log('init options:', options)
@@ -1311,6 +1316,18 @@ export default {
         this.jumpServiceWorker(channel)
       }
       tryGoToNewBill()
+    },
+    // 获取新用户绑单引导
+    async queryEaccountBindGuide() {
+      try {
+        const { status, result } = await eaccountBindGuideApi({ loginGuideFlag: true })
+        if (status && result) {
+          this.btnInfo = result
+          if (!result.hasGuide && !result.hasElectronicAccountFlag) {
+            this.$refs.handlerDialog.open()
+          }
+        }
+      } catch {}
     },
     // /**
     //  * 判断用户授权

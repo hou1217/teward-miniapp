@@ -683,7 +683,10 @@ export default {
       if (this.isFirstSure) return
       const { phone } = this.address
       let errTel
-      const reg = new RegExp(String.raw`${this.mobileRules}`, 'g')
+      const zes = `(${this.mobileRules})`
+      const reg = new RegExp(zes, 'gi')
+      const credFlag = reg.exec(phone)
+      // const reg = new RegExp(String.raw`${this.mobileRules}`, 'g')
       console.log('RegExp =====', reg)
       if (!phone) {
         errTel = '请填写手机号'
@@ -691,7 +694,7 @@ export default {
           ...this.errMsgObj,
           errTel
         }
-      } else if (!isVirtualTelS(phone) && !reg.test(phone)) {
+      } else if (!isVirtualTelS(phone) && !credFlag) {
         errTel = '手机号格式有误'
         getApp().globalData.zcatTrack('手机号格式有误', phone)
         this.errMsgObj = {
@@ -970,7 +973,7 @@ export default {
           const receive =
             lastPage.data && lastPage.data.receive && Array.isArray(lastPage.data.receive) ? lastPage.data.receive : []
           const { index, ...adressRest } = this.address
-          receive[index] = adressRest
+          receive[index] = { ...receive[index], ...adressRest }
           lastPage.setData({
             receive
           })
@@ -1062,12 +1065,15 @@ export default {
     async mode3() {
       const pages = getCurrentPages()
       const lastPage = pages[pages.length - 2]
-
-      const address = this.address || {}
+      const modelGoodsInfo = lastPage.data.modelGoodsInfo
+      let address = this.address || {}
       address.goodsType = '生活用品'
       address.weight = 1
       address.packageCount = 1
       address.remark = '' // 保存到收件人地址簿
+      if (modelGoodsInfo) {
+        address = { ...address, ...modelGoodsInfo }
+      }
       if (this.saveAddress) {
         const res = await this.saveReceiveAddress()
         if (!res) {

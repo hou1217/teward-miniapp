@@ -115,6 +115,9 @@
                     <p v-if="!isNormalSheet(item)" class="forbidden-text">
                       {{ getMarkStatusText(item) }}
                     </p>
+                    <view v-else-if="showCharge(item)" class="chargeBtn" @tap.native.stop.prevent="onCharge(item)"
+                      ><text>面单充值</text></view
+                    >
                     <radio
                       v-else
                       style="transform:scale(0.8)"
@@ -171,6 +174,12 @@ export default {
     this.open()
   },
   methods: {
+    onCharge(item) {
+      this.$emit('closeAll')
+      uni.navigateTo({
+        url: `/pages/buySheet/buySheet?keyword=${item.electronicAccount}`
+      })
+    },
     isNormalSheet(item) {
       if (
         item.markStatus === 3 ||
@@ -212,6 +221,24 @@ export default {
     getSheetAmount(item) {
       const segmentInfo = item.segmentInfos?.find(i => i.sheetType === 'NORMAL')
       return `余额：${segmentInfo && segmentInfo.sheetAmount ? segmentInfo.sheetAmount : '-'}`
+    },
+    // 余额不足显示曲充值
+    showCharge(item) {
+      if (
+        item &&
+        item.expressNo === 'ZTO' &&
+        item.platformType !== 0 &&
+        item.platformType !== 4 &&
+        item.markStatus === 1 &&
+        (!item.shareFrom || item.shareFrom === 3)
+      ) {
+        const segmentInfo = item.segmentInfos?.find(i => i.sheetType === 'NORMAL')
+        const num = `${segmentInfo && segmentInfo.sheetAmount ? segmentInfo.sheetAmount : '-'}`
+        if (num !== '-') {
+          return Number(num) <= 0
+        }
+      }
+      return false
     },
     blurTooltip() {
       this.efaceList.forEach(element => {
@@ -272,7 +299,15 @@ export default {
         this.$emit('close')
       })
     },
-    radioChange(index, item) {
+    async radioChange(index, item) {
+      const isShowToast = await this.showCharge(item)
+      if (isShowToast) {
+        uni.showToast({
+          title: '面单余额不足，请充值或更换面单',
+          icon: 'none'
+        })
+        return
+      }
       if (item.markStatus === 2) {
         showTip('该面单已被网点禁用，请联系网点开启')
         return false
@@ -496,6 +531,23 @@ export default {
           color: #999da3;
         }
       }
+    }
+  }
+  .chargeBtn {
+    width: 150rpx;
+    height: 90rpx;
+    padding-top: 15rpx;
+    text {
+      display: inline-block;
+      width: 100%;
+      max-width: 150rpx;
+      height: 60rpx;
+      line-height: 60rpx;
+      border-radius: 30rpx;
+      text-align: center;
+      background: #0659ee;
+      font-size: 24rpx;
+      color: #ffffff;
     }
   }
 }
