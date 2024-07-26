@@ -177,16 +177,16 @@
           v-if="payTyper === PAY_TYPE_CHANNEL.WALLET || payTyper === PAY_TYPE_CHANNEL.PRWALLET"
           class="paytype-icon select"
           :class="{
-            radio: payTyper === item.payType,
-            noselect: payTyper !== item.payType && (item.status !== 'enable' || getPayTypeStatus(item))
+            radio: item.status === 'enable' && payTyper === item.payType,
+            noselect: item.status !== 'enable' || (payTyper !== item.payType && getPayTypeStatus(item))
           }"
         ></view>
         <view
           v-else
           class="paytype-icon select"
           :class="{
-            radio: payTyper === item.payType,
-            noselect: item.status !== 'enable' || getPayTypeStatus(item)
+            radio: item.status === 'enable' && payTyper === item.payType,
+            noselect: item.status !== 'enable'
           }"
         ></view>
       </view>
@@ -523,7 +523,6 @@ export default {
       }
     },
     onChangePayType(item) {
-      if (this.payTyper === item.payType) return
       console.log('----onChangePayType:', item)
       let flag = true
       let tips = ''
@@ -537,10 +536,11 @@ export default {
         }
         tips = item.tip
         flag = false
-      } else if (item.status === 'enable' && item.payType === PAY_TYPE_CHANNEL.WALLET && item.balanceIsNotEnough) {
+      } else if (item.status === 'enable' && item.payType === PAY_TYPE_CHANNEL.WALLET && !!item.balanceIsNotEnough) {
+        console.log('----onChangePayType1:')
         tips = '当前管家钱包余额不足，请充值后使用'
         flag = false
-      } else if (item.status === 'enable' && item.payType === PAY_TYPE_CHANNEL.PRWALLET && item.balanceIsNotEnough) {
+      } else if (item.status === 'enable' && item.payType === PAY_TYPE_CHANNEL.PRWALLET && !!item.balanceIsNotEnough) {
         tips = '当前预付款钱包余额不足，请充值后使用'
         flag = false
       }
@@ -559,6 +559,7 @@ export default {
         })
         return
       }
+      if (this.payTyper === item.payType) return
       this.payTyper = item.payType
       if (this.numChecked) {
         this.getAmount()
