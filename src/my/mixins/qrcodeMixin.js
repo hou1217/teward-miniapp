@@ -6,7 +6,7 @@ const app = getApp()
 export const qrcodeMixin = {
   data() {
     return {
-      platfrom: getPlatform()
+      platform: getPlatform()
     }
   },
   computed: {},
@@ -86,7 +86,7 @@ export const qrcodeMixin = {
       } catch (error) {}
     },
     isWeiXin() {
-      return this.platfrom === 'weixin'
+      return this.platform === 'weixin'
     },
     showWeixinNotSupport() {
       showTip('仅支持在快递管家PC、APP、支付宝充值')
