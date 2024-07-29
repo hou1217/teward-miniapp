@@ -132,7 +132,13 @@
         :class="item.status !== 'enable' || getPayTypeStatus(item) ? 'paytype-box-gray' : ''"
         @click="onChangePayType(item)"
       >
-        <view class="paytype-icon" :class="PAY_TYPE_CHANNEL_OBJ[item.payType].logo"></view>
+        <view
+          class="paytype-icon"
+          :class="
+            PAY_TYPE_CHANNEL_OBJ[item.payType].logo +
+              (item.status !== 'enable' || !!item.balanceIsNotEnough ? '-gray' : '')
+          "
+        ></view>
         <view class="paytype-name">
           <view class="paytype-name-top">
             <span class="pay-name-left">{{ item.payTypeName }}&nbsp;{{ '' }}</span>
@@ -149,8 +155,6 @@
             >
               (余额：{{ item.balance || item.balance === 0 ? item.balance : '-' }})</span
             >
-            <!-- <span class="paytype-hint" v-if="item.payType === PAY_TYPE_CHANNEL.ALIPAY">0手续费</span> -->
-            <!-- :class="subitem === '推荐' ? 'paytype-hint' : ''" -->
             <span
               v-for="(subitem, idex) in item.tags"
               :key="idex"
@@ -170,10 +174,19 @@
           </view>
         </view>
         <view
+          v-if="item.payType === PAY_TYPE_CHANNEL.WALLET || item.payType === PAY_TYPE_CHANNEL.PRWALLET"
           class="paytype-icon select"
           :class="{
-            radio: payTyper === item.payType,
-            noselect: item.status !== 'enable' || getPayTypeStatus(item)
+            radio: item.status === 'enable' && payTyper === item.payType,
+            noselect: item.status !== 'enable' || (payTyper !== item.payType && getPayTypeStatus(item))
+          }"
+        ></view>
+        <view
+          v-else
+          class="paytype-icon select"
+          :class="{
+            radio: item.status === 'enable' && payTyper === item.payType,
+            noselect: item.status !== 'enable'
           }"
         ></view>
       </view>
@@ -201,7 +214,7 @@
           含{{ sheetAmount.serviceFee }}元手续费
         </view>
       </view>
-      <view class="sheet-submit" @tap="onPay">提交</view>
+      <view class="sheet-submit" :class="!payTyper ? 'sheet-submit-disabled' : ''" @tap="onPay">提交</view>
     </view>
     <!-- 登录提示 -->
     <login-hint :loginStauts="loginStauts"></login-hint>
@@ -246,6 +259,19 @@
       @concel="concelSettlement"
       @confirm="confirmSettlement"
     ></settlementModeConfirm>
+    <zto-action-sheet
+      ref="actionSheet"
+      :show="showActionSheet"
+      :tips="tips"
+      :item-list="itemList"
+      :mask-closable="maskClosable"
+      :color="color"
+      :size="size"
+      :concelTxt="'关闭'"
+      :is-cancel="isCancel"
+      @click="itemPayTypeClick"
+      @cancel="closeActionSheet"
+    ></zto-action-sheet>
   </view>
 </template>
 
@@ -260,6 +286,7 @@ import agreement from '../components/agreement'
 import sheetListByMobile from '../components/sheetListByMobile'
 import mobileVerification from '../components/mobileVerification'
 import settlementModeConfirm from '../components/settlementModeConfirm/settlementModeConfirm'
+import priceHint from '@/utils/mixins/priceHint.js'
 import { showTip, isMobile, debounce } from '@/utils/util'
 import { yearActivitySwitch } from '@/utils/mixins/yearActivitySwitch'
 import { wxLogin } from '@/utils/service'
@@ -286,7 +313,7 @@ export default {
     mobileVerification,
     settlementModeConfirm
   },
-  mixins: [yearActivitySwitch],
+  mixins: [priceHint, yearActivitySwitch],
   data() {
     return {
       pageName: 'createOrder',
@@ -396,13 +423,7 @@ export default {
       } else {
         const payPrice = this.getPayPrice()
         if (this.isFirstLoad) {
-          this.payTyper =
-            payPrice &&
-            payPrice.payTypeList &&
-            payPrice.payTypeList.length > 0 &&
-            payPrice.payTypeList[0].status === 'enable'
-              ? payPrice.payTypeList[0].payType
-              : this.getDefaultPayType()
+          this.payTyper = this.getDefaultPayType(payPrice)
           if (payPrice.quantity) {
             this.numText = payPrice.quantity
             this.changeNum()
@@ -437,9 +458,13 @@ export default {
       'SET_PAY_PRICE_SITE',
       'SET_PAY_PRICE_MOBILE'
     ]),
-    getDefaultPayType() {
-      if (this.platfrom === 'alipay') return 7
-      if (this.platfrom === 'weixin') return 2
+    getDefaultPayType(payPrice) {
+      if (payPrice && payPrice.payTypeList && payPrice.payTypeList.length > 0) {
+        const item = payPrice.payTypeList.filter(el => el.status === 'enable')
+        if (item && item.length > 0) {
+          return item[0].payType
+        }
+      }
       return ''
     },
     queryDevice() {
@@ -489,13 +514,7 @@ export default {
           siteCode: result.siteCode,
           siteName: result.siteName
         }
-        const priceObj = {
-          unitPrice: result.unitPrice,
-          maxBuyCount: result.maxBuyCount,
-          minBuyCount: result.minBuyCount,
-          settlementMode: result.settlementMode,
-          contractSubject: result.contractSubject
-        }
+        const priceObj = JSON.parse(JSON.stringify(result))
         // 储存选中网点
         this.SET_SITE_CHECKED_ACCOUNT(objSite)
         // 储存选中面单
@@ -504,27 +523,24 @@ export default {
       }
     },
     onChangePayType(item) {
-      if (this.payTyper === item.payType) return
       console.log('----onChangePayType:', item)
       let flag = true
       let tips = ''
       if (item.status !== 'enable') {
+        if (item.status === 'siteNoAccount' || item.status === 'salesmanNoAccount') {
+          const sheetItem = JSON.parse(JSON.stringify(this.sheetCheckedAccount))
+          sheetItem.tip = item.tip
+          sheetItem.status = item.status
+          this.openPayTypeDialog(sheetItem)
+          return
+        }
         tips = item.tip
         flag = false
-      } else if (
-        item.status === 'enable' &&
-        item.payType === PAY_TYPE_CHANNEL.WALLET &&
-        this.sheetAmount &&
-        (!item.balance || Number(this.sheetAmount.totalFee) > Number(item.balance))
-      ) {
-        tips = '管家钱包余额不足'
+      } else if (item.status === 'enable' && item.payType === PAY_TYPE_CHANNEL.WALLET && !!item.balanceIsNotEnough) {
+        console.log('----onChangePayType1:')
+        tips = '当前管家钱包余额不足，请充值后使用'
         flag = false
-      } else if (
-        item.status === 'enable' &&
-        item.payType === PAY_TYPE_CHANNEL.PRWALLET &&
-        this.sheetAmount &&
-        (!item.balance || Number(this.sheetAmount.totalFee) > Number(item.balance))
-      ) {
+      } else if (item.status === 'enable' && item.payType === PAY_TYPE_CHANNEL.PRWALLET && !!item.balanceIsNotEnough) {
         tips = '当前预付款钱包余额不足，请充值后使用'
         flag = false
       }
@@ -543,8 +559,11 @@ export default {
         })
         return
       }
+      if (this.payTyper === item.payType) return
       this.payTyper = item.payType
-      this.getAmount()
+      if (this.numChecked) {
+        this.getAmount()
+      }
     },
     // 钱包开通查询
     walletRegisterQuery() {
@@ -706,7 +725,12 @@ export default {
     },
     // 获取应付金额
     async getAmount() {
+      console.log('---1')
       if (this.numChecked) {
+        console.log('---2')
+        if (!this.payTyper) {
+          return
+        }
         const sheetChecked = this.getSheetChecked()
         const params = {
           payType: this.payTyper,
@@ -728,11 +752,8 @@ export default {
           this.sheetAmount.price = payPrice.unitPrice || payPrice.unitPrice === 0 ? payPrice.unitPrice.toString() : null
           this.sheetAmount.qunantity = this.numChecked
           this.contractSubject = payPrice.contractSubject
-          const payTypeList = payPrice.payTypeList.filter(item => item.payType === this.payTyper)
-          console.log('payTypeList====', payTypeList)
-          if (this.getPayTypeStatus(payTypeList[0])) {
-            this.payTyper = payPrice.payTypeList[0].payType
-            await this.getAmount()
+          if (payPrice && payPrice.payTypeList) {
+            this.validatePayType(payPrice.payTypeList)
           }
         } else {
           uni.showToast({
@@ -741,7 +762,66 @@ export default {
             mask: true
           })
         }
+      } else {
+        // 没有选中的数量
+        const payPrice = this.getPayPrice()
+        if (payPrice && payPrice.payTypeList) {
+          this.validatePayType(payPrice.payTypeList)
+        }
+        this.payTyper = this.getDefaultPayType(payPrice)
       }
+    },
+    async validatePayType(payTypeList) {
+      let isBalanceSmallPayType = false
+      let tempPayTypeData = JSON.parse(JSON.stringify(payTypeList))
+      const payPriceSite = JSON.parse(JSON.stringify(this.payPriceSite))
+      tempPayTypeData = tempPayTypeData.map(ele => {
+        if (ele.payType === PAY_TYPE_CHANNEL.PRWALLET || ele.payType === PAY_TYPE_CHANNEL.WALLET) {
+          if (ele && ele.status === 'enable') {
+            const balance = ele.balance || 0
+            if (this.sheetAmount && Number(balance) < Number(this.sheetAmount.totalFee)) {
+              ele.balanceIsNotEnough = true
+              if (this.payTyper === ele.payType) {
+                isBalanceSmallPayType = true
+              }
+            } else {
+              ele.balanceIsNotEnough = false
+            }
+          }
+        }
+        return { ...ele }
+      })
+      payPriceSite.payTypeList = tempPayTypeData
+      this.SET_PAY_PRICE_SITE(payPriceSite)
+      console.log('------00')
+      // 钱包、预支付钱包不满足
+      if (isBalanceSmallPayType) {
+        console.log('------11')
+        // 是否有可支付的方式
+        let isHas = false
+        for (let index = 0; index < tempPayTypeData.length; index++) {
+          const element = tempPayTypeData[index]
+          if (
+            (element.status === 'enable' &&
+              ![PAY_TYPE_CHANNEL.PRWALLET, PAY_TYPE_CHANNEL.WALLET].includes(element.payType)) ||
+            (element.status === 'enable' &&
+              [PAY_TYPE_CHANNEL.PRWALLET, PAY_TYPE_CHANNEL.WALLET].includes(element.payType) &&
+              element.balanceIsNotEnough === false)
+          ) {
+            isHas = true
+            this.payTyper = element.payType
+            await this.getAmount()
+            break
+          }
+        }
+        console.log('------22')
+        if (!isHas) {
+          console.log('------33')
+          // this.payTyper = ''
+          // await this.getAmount()
+        }
+      }
+      console.log('-----payPriceSite:', this.payPriceSite)
     },
     // 跳转选择合作网点页面
     toQuerySite: debounce(function() {
@@ -953,7 +1033,14 @@ export default {
         this.getAmount()
         return false
       }
-
+      if (this.payTyper <= 0 || this.payTyper === '') {
+        uni.showToast({
+          title: '请选择支付方式',
+          icon: 'none',
+          mask: true
+        })
+        return false
+      }
       if (!this.sheetAmount || !this.sheetAmount.qunantity) {
         uni.showToast({
           title: '请输入充值数量',
@@ -961,6 +1048,26 @@ export default {
           mask: true
         })
         return false
+      }
+      let tips = ''
+      let flagIsNotEnough = true
+      if (
+        (this.payTyper === PAY_TYPE_CHANNEL.WALLET || this.payTyper === PAY_TYPE_CHANNEL.PRWALLET) &&
+        payPrice.payTypeList &&
+        payPrice.payTypeList.length > 0
+      ) {
+        const item = payPrice.payTypeList.find(el => el.payType === this.payTyper)
+        if (item && item.balanceIsNotEnough) {
+          tips =
+            this.payTyper === PAY_TYPE_CHANNEL.WALLET
+              ? '当前管家钱包余额不足，请充值后使用'
+              : '当前预付款钱包余额不足，请充值后使用'
+          flagIsNotEnough = false
+        }
+      }
+      if (!flagIsNotEnough) {
+        showTip(tips)
+        return
       }
 
       if (!this.agreementChecked) {
@@ -1002,14 +1109,6 @@ export default {
       if (this.sheetAmount.unitPrice !== payPrice.unitPrice) {
         uni.showToast({
           title: '页面太久未刷新，请刷新后重新下单',
-          icon: 'none',
-          mask: true
-        })
-        return false
-      }
-      if (this.payTyper <= 0 || this.payTyper === '') {
-        uni.showToast({
-          title: '请选择支付方式',
           icon: 'none',
           mask: true
         })
@@ -1420,11 +1519,21 @@ export default {
     // 判断是否余额不足
     getPayTypeStatus(item) {
       const { sheetAmount } = this
+      const balance = item.balance || 0
       return (
         (item.payType === PAY_TYPE_CHANNEL.PRWALLET || item.payType === PAY_TYPE_CHANNEL.WALLET) &&
         item.status === 'enable' &&
         sheetAmount &&
-        (!item.balance || Number(sheetAmount.totalFee) > Number(item.balance))
+        (!item.balance || Number(sheetAmount.totalFee) > Number(balance))
+      )
+    },
+    // 判断是否余额足
+    getPayTypeEnghtStatus(item) {
+      const isPay = this.getPayTypeStatus(item)
+      return (
+        (item.payType === PAY_TYPE_CHANNEL.PRWALLET || item.payType === PAY_TYPE_CHANNEL.WALLET) &&
+        item.status === 'enable' &&
+        !isPay
       )
     },
     clearSite() {
