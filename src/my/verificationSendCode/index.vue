@@ -127,11 +127,14 @@ export default {
   onLoad(options) {
     this.orderCode = options.orderCode
     this.focus1 = true
-    this.queryOrderDetail()
+    // this.queryOrderDetail()
     // this.$nextTick(() => {
     //   console.log(this.$refs)
     //   this.$refs.num1.focus()
     // })
+  },
+  onShow() {
+    this.queryOrderDetail()
   },
   methods: {
     goRealName() {
