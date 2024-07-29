@@ -174,7 +174,7 @@
           </view>
         </view>
         <view
-          v-if="payTyper === PAY_TYPE_CHANNEL.WALLET || payTyper === PAY_TYPE_CHANNEL.PRWALLET"
+          v-if="item.payType === PAY_TYPE_CHANNEL.WALLET || item.payType === PAY_TYPE_CHANNEL.PRWALLET"
           class="paytype-icon select"
           :class="{
             radio: item.status === 'enable' && payTyper === item.payType,
