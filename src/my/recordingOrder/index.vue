@@ -151,12 +151,15 @@ export default {
   },
   onLoad(options) {
     this.orderCode = options.orderCode
-    this.queryOrderDetail()
+    // this.queryOrderDetail()
     this.getDefaultEle()
     // this.$nextTick(() => {
     //   console.log(this.$refs)
     //   this.$refs.num1.focus()
     // })
+  },
+  onShow() {
+    this.queryOrderDetail()
   },
   methods: {
     goRealName() {
