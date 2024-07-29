@@ -473,7 +473,7 @@ export default {
         const curObj = swiperObj[index]
         const currentObj = curObj.data[idex]
         const area = currentObj.children
-        if (area !== undefined) {
+        if (area !== undefined && area && area.length > 0) {
           const city = currentObj.text
 
           this.dataList.splice(swiper_index, 5, city)
