@@ -244,6 +244,12 @@ export default {
     if (options.search) {
       this.search = options.search
     }
+    if (options.from === 'afterSales') {
+      getApp().globalData.zcatTrack('微信群聊--售后列表--我发起的')
+    }
+    if (options.from === 'workList') {
+      getApp().globalData.zcatTrack('微信群聊--工单列表--我发起的')
+    }
     if (options.range) {
       this.activeIndex = 2
       const obj = this.typeFilter('custom', options.range.split(','), 0)
