@@ -1,542 +1,298 @@
 <template>
-  <block>
-    <view class="tab-header" @tap="handleActive">
-      <view :class="activeTab == 0 ? 'active' : ''" data-id="0">问题信息</view>
-      <view :class="activeTab == 1 ? 'active' : ''" data-id="1">订单信息</view>
-      <!-- <view class="{{activeTab == 2 ? 'active' : ''}}" data-id="2">物流信息</view> -->
-    </view>
-
-    <block v-if="activeTab == 0">
-      <view class="weui-cell-third">
-        <block v-for="(item, index) in axis" :key="index">
-          <view class="weui-cell-list">
-            <view class="weui-cell-time">
-              {{ filter.formatTime(item.problemResultVo.registerDate, 'MM-dd') }}
-              <text>{{ filter.formatTime(item.problemResultVo.registerDate, 'HH:mm') }}</text>
-            </view>
-            <view class="weui-cell-line">
-              <view class="weui-cell-circle"></view>
-              <view class="weui-cell-name">
-                登记问题
-                <image
-                  class="reply_message"
-                  :data-item="item.problemResultVo"
-                  src="/static/pages/images/icon_reply_message.png"
-                  @tap="reply"
-                />
-              </view>
-              <view class="weui-cell-event">
-                <view class="title">{{ item.problemResultVo.typeName }}</view>
-                <view class="contain">{{ item.problemResultVo.reason }}</view>
-                <block v-for="(item, index1) in item.problemReplyResultVoList" :key="index1">
-                  <view class="response">
-                    {{ item.replyContent }}
-                  </view>
-
-                  <view class="responseTime">
-                    {{ filter.formatTime(item.replyDate, 'MM-dd HH:mm:ss') }}
-                  </view>
-                </block>
-              </view>
-            </view>
-          </view>
-        </block>
-      </view>
-    </block>
-
-    <view v-if="activeTab != 0">
-      <view class="container">
-        <view v-if="orderInfo.billCode !== null" class="top">
-          <block v-if="orderInfo.billCode">
-            <canvas canvas-id="barcode" class="barcode" />
-          </block>
-          <view class="num" :data-value="orderInfo.billCode" @tap.stop.prevent="copyValue(orderInfo.billCode)">
-            {{ orderInfo.billCode }}
-            <view class="copy-img"></view>
-            <text style="font-size: 22rpx; color: #999">复制</text>
-          </view>
-          <view class="num1">{{ orderInfo.bigpen }}</view>
-          <view class="top_item">{{ orderInfo.bagPackage || '' }}</view>
-          <view class="top_item1">{{ orderInfo.modifyDate }}</view>
+  <view class="problem-detail">
+    <view class="express-info">
+      <view class="bill-code-info">
+        <view class="bill-code">运单号 {{ orderInfo.billCode }}</view>
+        <view class="copy" @tap.stop="copyValue(orderInfo.billCode)">
+          <image
+            class="copy-info"
+            src="https://fscdn.zto.com/fs21/M02/19/E5/CgRRhGOOkdqAFIbPAAADrI_xIj0842.png"
+          ></image>
         </view>
-        <printDetail
-          id="printDetail"
-          :print="print"
-          :list="list"
-          :order-info="orderInfo"
-          :from="from"
-          :buttonShow="buttonShow"
-          :goods-info="goodsInfo"
-          :sub-list="subList"
-          @edit="editOrder"
-          @submit="submitEvent"
-          @more="moreEvent"
-          @openEface="openEfaceEvent"
-          @printer="printerEvent"
-          @cancelProxyOrder="cancelProxyOrder"
-        ></printDetail>
-        <!-- <order-detail></order-detail> -->
+      </view>
+      <view class="express-detail">
+        <view class="send-info">
+          <view class="province">长沙市</view>
+          <view class="name">张三三</view>
+        </view>
+        <image class="arrow-img" src="https://fscdn.zto.com/fs8/M00/72/EF/CgRUnWaonG-AMm3pAAAEPInWWpA636.png"></image>
+        <view class="receive-info">
+          <view class="province">长沙市</view>
+          <view class="name">张三三</view>
+        </view>
       </view>
     </view>
-
-    <!-- <block wx:if="{{activeTab == 2}}">
-物流信息
-<web-view src='https://mp.weixin.qq.com/s/JrijUHJU6jdYpZfY6qKUkg'></web-view>
-</block> -->
-
-    <van-popup :show="showPopup" position="bottom" @close="closePopup">
-      <view class="header">
-        回复：{{ currentOrder && currentOrder.typeName }}
-        <text class="content-count">{{ textareaValue.length }}/500</text>
+    <view class="problem-type">
+      <view class="problem-type-text">问题件类型：A1 送无人</view>
+      <view class="problem-site">登记网点：网点名称网点名称网点名称</view>
+      <view class="problem-time">登记时间：2022-03-03 18:00:00</view>
+      <view class="problem-reason"
+        >登记问题件原因：原因原因原因原因原因原因原因原因原因原因原因原因原因原因原因原因原因原因原因原因原因原因原因原因</view
+      >
+    </view>
+    <view class="record">
+      <view class="record-title">协商记录</view>
+      <view class="record-list">
+        <view class="record-col">
+          <view class="record-col-left">
+            <image
+              class="col-point"
+              src="https://fscdn.zto.com/fs41/M0A/8A/38/CgRRbWaopRGAV9oFAAACMKa5RDQ599.png"
+            ></image>
+            <view class="solid"></view>
+          </view>
+          <view class="record-col-right select">
+            <view class="col-title">网点回复（网点名称）</view>
+            <view class="col-content">当前管家账号需绑定兔喜门店（仅支持兔喜门店） </view>
+            <view class="col-time">2023-05-20 19:00:00</view>
+          </view>
+        </view>
+        <view class="record-col">
+          <view class="record-col-left PT0">
+            <image
+              class="col-point"
+              src="https://fscdn.zto.com/fs41/M0A/F8/9E/CgRReWaopRGAZZBgAAADvgzN-Rc191.png"
+            ></image>
+            <view class="solid"></view>
+          </view>
+          <view class="record-col-right">
+            <view class="col-title">第二步: 指定交件网点</view>
+            <view class="col-content">当前管家账号需指定交件网点</view>
+            <view class="col-time">2023-05-20 19:00:00</view>
+          </view>
+        </view>
+        <view class="record-col">
+          <view class="record-col-left  PT0">
+            <image
+              class="col-point"
+              src="https://fscdn.zto.com/fs41/M0A/F8/9E/CgRReWaopRGAZZBgAAADvgzN-Rc191.png"
+            ></image>
+            <view class="solid last"></view>
+          </view>
+          <view class="record-col-right">
+            <view class="col-title">第三步: 在兔喜APP报名“到店寄”业务</view>
+            <view class="col-content">报名路径：兔喜生活APP-运营管理-运营活动。已报名成功请刷新页面</view>
+            <view class="col-time">2023-05-20 19:00:00</view>
+          </view>
+        </view>
       </view>
-      <textarea
-        maxlength="500"
-        class="reply-input"
-        :value="textareaValue"
-        placeholder="请输入内容"
-        cursor-spacing="260rpx"
-        :focus="showPopup"
-        @input="input"
-        @confirm="complete"
-      ></textarea>
-    </van-popup>
+    </view>
+    <view class="bottom">
+      <view class="bottom-btn">
+        <view class="reply-btn">回复</view>
+      </view>
+    </view>
     <privacy-pop></privacy-pop>
-  </block>
+  </view>
 </template>
-<script module="filter" lang="wxs" src="@/utils/filter.wxs"></script>
 <script>
-import printDetail from '../components/printDetail/printDetail'
-import vanPopup from '@/components/popup/index'
-import { selectOrderInfo, queryProblemByBillCode, replyProblem } from '@/utils/service'
-import wxbarcode from '@/components/barcode/index'
 import PrivacyPop from '@/components/privacyPop/privacyPopup.vue'
 
 const utils = require('@/utils/util')
+
 export default {
   components: {
-    PrivacyPop,
-    printDetail,
-    vanPopup
+    PrivacyPop
   },
   data() {
     return {
-      activeTab: 0,
-      orderId: null,
-      axis: [],
-      list: [],
-      from: '',
-
+      id: '',
       orderInfo: {
-        billCode: '',
+        billCode: '1213123123',
         bigpen: '',
         bagPackage: '',
         modifyDate: ''
-      },
-
-      width: 424,
-      height: 70,
-      goodsInfo: [],
-      print: false,
-      buttonShow: false,
-      showPopup: false,
-      currentOrder: null,
-      textareaValue: '',
-      tid: '',
-      shopId: '',
-      billCode: '',
-      id: '',
-      subList: {}
+      }
     }
   },
   onLoad(options) {
-    // if (options.list) {
-    //   this.setData({
-    //     list: [],
-    //     from: options.from || '',
-    //     tid: list[0].tid,
-    //     shopId: list[0].shopId
-    //   })
-    //   this._get_page_data()
-    // }
-    this.setData({
-      list: [],
-      tid: options.tid,
-      shopId: options.shopId,
-      billCode: options.billCode,
-      id: options.id
-    })
-
-    this._get_page_data()
-
-    this.queryProblemByBillCode()
-    this.setData({
-      activeTab: options.type || 0,
-      orderId: options.order
-    })
+    this.id = options.id
   },
   methods: {
-    // 获取页面数据
-    _get_page_data: async function() {
-      try {
-        const res = await selectOrderInfo({
-          tid: this.tid,
-          shopId: this.shopId
-        })
-
-        if (res.status) {
-          let orderInfo = res.result.orderInfo
-          orderInfo.shopName = res.result.shopName
-          this.setData(
-            {
-              orderInfo: orderInfo,
-              goodsInfo: res.result.goodsInfo,
-              subList: {
-                shopName: res.result.shopName,
-                staffName: res.result.staffName,
-                printDateTime: res.result.printDateTime
-              }
-            },
-            () => {
-              if (this.orderInfo.billCode) {
-                wxbarcode.barcode('barcode', this.orderInfo.billCode, this.width, this.height)
-              }
-            }
-          )
-        }
-      } catch (err) {
-        console.warn('订单详情', err)
-      }
-    },
-
-    queryProblemByBillCode() {
-      var params = {
-        billCode: this.billCode,
-        id: this.id
-      }
-      queryProblemByBillCode({
-        problemDto: JSON.stringify(params)
-      }).then(data => {
-        if (data.status) {
-          this.setData({
-            axis: data.result
-          })
-        } else {
-          uni.showToast({
-            title: data.message,
-            icon: 'none',
-            mask: true
-          })
-        }
-      })
-    },
-
-    handleActive(event) {
-      // console.log(event);
-      const activeTab = event.target.dataset.id
-      this.setData({
-        activeTab
-      })
-    },
-
-    reply(event) {
-      console.log(event)
-      this.setData({
-        showPopup: true,
-        currentOrder: event.target.dataset.item,
-        textareaValue: ''
-      })
-    },
-
-    closePopup() {
-      this.setData({
-        showPopup: false
-      })
-    },
-
-    replyProblem(value) {
-      uni.showLoading({
-        mask: true
-      })
-      const { typeCode, id, replySite, replySiteCode, replySiteId } = this.currentOrder
-      const params = {
-        proTypeCode: typeCode,
-        // 问题件类型编号
-        problemId: id,
-        // 问题件id
-        replyContent: value,
-        // 回复内容
-        replySite,
-        // 回复网点名称
-        replySiteCode,
-        // 回复网点编号
-        replySiteId // 回复网点编号ID
-      }
-      replyProblem({
-        problemSvReplyDto: JSON.stringify(params)
-      })
-        .then(res => {
-          let message = ''
-
-          if (res.status && res.success) {
-            this.queryProblemByBillCode()
-            message = '回复成功！'
-          } else {
-            message = res.message
-          }
-
-          uni.hideLoading({
-            complete: complete => {
-              if (complete.errMsg == 'hideLoading:ok') {
-                uni.showToast({
-                  title: message,
-                  icon: 'none',
-                  mask: true
-                })
-              }
-            }
-          })
-        })
-        .catch(() => {
-          uni.hideLoading()
-        })
-    },
-
-    complete(event) {
-      const value = event.detail.value
-      console.log(value)
-      this.closePopup()
-
-      if (!value || value.length == 0) {
-        uni.showToast({
-          title: '请输入回复内容',
-          icon: 'none',
-          mask: true
-        })
-        return
-      }
-
-      this.replyProblem(value)
-    },
-
-    input(event) {
-      this.setData({
-        textareaValue: event.detail.value
-      })
-    },
-
     copyValue(value) {
       utils.copyValue(value)
       console.log('占位：函数 copyValue 未声明')
-    },
-
-    editOrder() {
-      console.log('占位：函数 editOrder 未声明')
-    },
-
-    submitEvent() {
-      console.log('占位：函数 submitEvent 未声明')
-    },
-
-    moreEvent() {
-      console.log('占位：函数 moreEvent 未声明')
-    },
-
-    openEfaceEvent() {
-      console.log('占位：函数 openEfaceEvent 未声明')
-    },
-
-    printerEvent() {
-      console.log('占位：函数 printerEvent 未声明')
-    },
-
-    cancelProxyOrder() {
-      console.log('占位：函数 cancelProxyOrder 未声明')
     }
   }
 }
 </script>
-<style>
-.tab-header {
-  display: flex;
-  background-color: #fff;
+<style lang="scss" scoped>
+.PT0 {
+  padding-top: 0 !important;
 }
-.tab-header view {
-  flex: 1;
-  text-align: center;
-  height: 88rpx;
-  line-height: 88rpx;
-  font-size: 28rpx;
-  color: #999999;
-  border-bottom: 1px solid #e6e6e6;
-  box-sizing: border-box;
-}
-
-.tab-header .active {
-  color: #0659ee;
-  border-bottom: 2px solid #0659ee;
-}
-
-.weui-cell-third {
-  background: #fff;
-  padding: 40rpx 30rpx;
-}
-.weui-cell-list {
-  background: #fff;
-  /* margin: 0 50px; */
-  display: flex;
-}
-.weui-cell-line {
-  margin-left: 20rpx;
-  border-left: 1px solid #0659ee;
-  /* height: 100px;  */
-  background: #fff;
-  position: relative;
-  padding-top: 30rpx;
-  padding-bottom: 60rpx;
+.bottom {
+  position: fixed;
+  bottom: 0;
+  left: 0;
   width: 100%;
+  background-color: #ffffff;
+  padding-bottom: env(safe-area-inset-bottom);
+  .bottom-btn {
+    padding: 20rpx 75rpx;
+    .reply-btn {
+      border-radius: 44rpx;
+      background: #006aff;
+      font-size: 32rpx;
+      font-weight: 500;
+      color: #ffffff;
+      text-align: center;
+      padding: 22rpx;
+    }
+  }
 }
-.weui-cell-list:last-child .weui-cell-line {
-  border: none;
+.record {
+  border-radius: 20rpx;
+  background: #ffffff;
+  margin-bottom: 200rpx;
+  .record-title {
+    font-size: 32rpx;
+    font-weight: 600;
+    padding: 24rpx 28rpx 32rpx 28rpx;
+    color: #1f2835;
+  }
+  .record-list {
+    .record-col {
+      position: relative;
+      display: flex;
+      .record-col-left {
+        display: flex;
+        flex-direction: column;
+        padding: 12rpx 34rpx 0 40rpx;
+        align-items: center;
+        .col-point {
+          width: 18rpx;
+          height: 18rpx;
+          position: absolute;
+          top: 11rpx;
+          left: 32rpx;
+        }
+        .solid {
+          &.last {
+            height: 24rpx !important;
+          }
+          height: 100%;
+          width: 2rpx;
+          border-left: 2rpx solid #e4e7ed;
+        }
+      }
+      .record-col-right {
+        padding-bottom: 48rpx;
+        padding-right: 45rpx;
+        &.select {
+          .col-title {
+            font-size: 32rpx;
+            font-weight: 600;
+            color: #006aff;
+          }
+        }
+        .col-title {
+          font-size: 28rpx;
+          font-weight: 600;
+          color: #1f2835;
+        }
+        .col-content {
+          font-size: 28rpx;
+          color: #5c626c;
+          padding-top: 24rpx;
+        }
+        .col-time {
+          font-size: 28rpx;
+          color: #5c626c;
+          padding-top: 20rpx;
+        }
+      }
+    }
+  }
 }
-.weui-cell-circle {
-  border-radius: 100%;
-  width: 20rpx;
-  height: 20rpx;
-  background-color: #0659ee;
-  /* margin-left: -5px; */
-  position: absolute;
-  top: 0;
-  left: -6px;
-}
-.weui-cell-time {
-  font-size: 30rpx;
-  color: #333333;
-  margin-top: -5px;
-  width: 110rpx;
-  text-align: right;
-}
-
-.weui-cell-time text {
-  font-size: 24rpx;
-  color: #999999;
-  text-align: right;
-}
-
-.weui-cell-event {
-  margin-left: 20rpx;
-  margin-top: 10rpx;
-}
-.weui-cell-event .title {
-  font-size: 28rpx;
-}
-
-.reply_message {
-  width: 35rpx;
-  height: 30rpx;
-  margin-left: 10rpx;
-  padding: 5rpx;
-}
-
-.weui-cell-event .contain {
-  font-size: 28rpx;
-  margin: 10rpx 0;
-}
-.weui-cell-event .response {
-  font-size: 28rpx;
-  background: #f2f2f2;
-  padding: 22rpx;
-  border-radius: 8rpx;
-}
-
-.weui-cell-event .responseTime {
-  text-align: right;
-  font-size: 24rpx;
-  color: #999999;
-  margin: 16rpx 0;
-}
-
-.weui-cell-name {
-  display: flex;
-  font-size: 30rpx;
-  line-height: 40rpx;
-  margin-left: 20rpx;
-  color: #999999;
-  position: absolute;
-  top: -5px;
-  align-content: center;
-}
-
-.container {
-  width: 100%;
-  background-color: #fff;
-}
-
-.top {
-  text-align: center;
-  padding-top: 30rpx;
-}
-
-.num,
-.num1 {
-  color: #333;
-  font-weight: bold;
-  line-height: 70rpx;
-  border-bottom: 1px solid #e6e6e6;
-}
-
-.num {
-  font-size: 32rpx;
-}
-
-.top_item1,
-.top_item,
-.num1 {
-  font-size: 28rpx;
-}
-
-.top_item1,
-.top_item {
-  display: inline-block;
-  width: 50%;
-  line-height: 70rpx;
-  vertical-align: top;
-  box-sizing: border-box;
-}
-
-.top_item1 {
-  border-left: 1px solid #e6e6e6;
-}
-
-.barcode {
-  width: 424rpx;
-  height: 70rpx;
-  margin: 0 auto;
-}
-
-.header {
-  height: 96rpx;
-  line-height: 96rpx;
-  background-color: #f2f2f2;
-  color: #333333;
-  font-size: 34rpx;
-  font-weight: 600;
-  padding-left: 30rpx;
-}
-
-.reply-input {
-  height: 260rpx;
-  padding: 10px;
-  font-size: 30rpx;
-  width: 100%;
-  box-sizing: border-box;
-}
-
-.content-count {
-  position: absolute;
-  right: 29rpx;
-  top: 280rpx;
-  font-size: 24rpx;
-  height: 22rpx;
-  color: #cccccc;
+.problem-detail {
+  min-height: 95vh;
+  background: #f3f3f3;
+  padding: 20rpx;
+  .problem-type {
+    position: relative;
+    top: -28rpx;
+    border-radius: 20rpx;
+    background: #ffffff;
+    padding: 24rpx 28rpx;
+    .problem-type-text {
+      font-size: 32rpx;
+      font-weight: 600;
+      color: #1f2835;
+      padding-bottom: 24rpx;
+    }
+    .problem-site {
+      font-size: 28rpx;
+      color: #576176;
+      padding-bottom: 20rpx;
+    }
+    .problem-time {
+      font-size: 28rpx;
+      color: #576176;
+      padding-bottom: 20rpx;
+    }
+    .problem-reason {
+      font-size: 28rpx;
+      color: #576176;
+      padding-bottom: 6rpx;
+    }
+  }
+  .express-info {
+    border-radius: 20rpx;
+    background: #f5f8fc;
+    padding: 24rpx 28rpx;
+    height: 180rpx;
+    .express-detail {
+      padding: 24rpx 0;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-around;
+      .send-info {
+        text-align: center;
+        .province {
+          font-size: 32rpx;
+          font-weight: 600;
+          color: #333333;
+        }
+        .name {
+          padding-top: 20rpx;
+          font-size: 26rpx;
+          color: #999999;
+        }
+      }
+      .arrow-img {
+        padding-top: 10rpx;
+        width: 120rpx;
+        height: 20rpx;
+      }
+      .receive-info {
+        text-align: center;
+        .province {
+          font-size: 32rpx;
+          font-weight: 600;
+          color: #333333;
+        }
+        .name {
+          padding-top: 20rpx;
+          font-size: 26rpx;
+          color: #999999;
+        }
+      }
+    }
+    .bill-code-info {
+      display: flex;
+      align-items: center;
+      .bill-code {
+        font-size: 26rpx;
+        color: #333333;
+      }
+      .copy {
+        padding-left: 6rpx;
+        .copy-info {
+          width: 20rpx;
+          height: 20rpx;
+        }
+      }
+    }
+  }
 }
 </style>
