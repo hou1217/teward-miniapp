@@ -9,6 +9,13 @@
             <image class="detail-icon" src="https://fscdn.zto.com/fs8/M00/3D/4D/CgRfYWOIHKGALMZzAAACeGi-dyI440.png" />
           </view>
         </view>
+        <view class="work-order-col-header PT10">
+          <view class="work-order-col-date"></view>
+          <view class="work-order-col-detail" @tap="goAfterSalesList(item.date, options.wxRoomId)">
+            <view class="work-order-col-detail-text">查看本群工单详情</view>
+            <image class="detail-icon" src="https://fscdn.zto.com/fs8/M00/3D/4D/CgRfYWOIHKGALMZzAAACeGi-dyI440.png" />
+          </view>
+        </view>
         <view class="work-order-num">
           <view class="work-order-num-col">工单总数：{{ item.total }}</view>
           <view v-if="item.total !== 0" class="work-order-num-col">已完结：{{ item.finishNum }}</view>
@@ -61,9 +68,9 @@ export default {
     uni.setNavigationBarTitle({
       title: options.wxRoomName ? `【${options.wxRoomName}】-工单日报` : '工单日报'
     })
-    if (options.comeBackFrom === 'nickName') {
-      this.goAfterSalesList(options.date)
-    }
+    // if (options.comeBackFrom === 'nickName') {
+    //   this.goAfterSalesList(options.date)
+    // }
   },
   /**
    * 生命周期函数--监听页面显示
@@ -99,10 +106,17 @@ export default {
         this.$set(item, 'isShow', false)
       })
     },
-    goAfterSalesList(date) {
-      getApp().globalData.zcatTrack('查看我发起的')
+    goAfterSalesList(date, groupId) {
       uni.showLoading()
-      getApp().globalData.zcatTrack('微信群聊--工单列表--查看我发起的', this.options.wxRoomName)
+      if (groupId) {
+        getApp().globalData.zcatTrack(
+          '微信群聊--工单列表--查看本群工单详情',
+          this.options.wxRoomName,
+          this.options.wxRoomId
+        )
+      } else {
+        getApp().globalData.zcatTrack('微信群聊--工单列表--查看我发起的', this.options.wxRoomName)
+      }
       getWxRoomBoundUserInfoApi({
         wxRoomId: this.options.wxRoomId,
         wxRoomName: this.options.wxRoomName
@@ -114,11 +128,13 @@ export default {
           if (res.result && res.result.nickName) {
             const range = [date, date]
             uni.navigateTo({
-              url: `/my/afterSalesList/index?from=workList&range=${range}`
+              url: `/my/afterSalesList/index?from=workList&range=${range}&groupId=${groupId || ''}`
             })
           } else {
             uni.navigateTo({
-              url: `/my/getRoomNickName/getRoomNickName?action=${this.options.action}&wxRoomId=${this.options.wxRoomId}&wxRoomName=${this.options.wxRoomName}&date=${date}`
+              url: `/my/getRoomNickName/getRoomNickName?action=${this.options.action}&wxRoomId=${
+                this.options.wxRoomId
+              }&wxRoomName=${this.options.wxRoomName}&date=${date}&groupId=${groupId || ''}`
             })
           }
         } else {
@@ -150,6 +166,9 @@ export default {
 </script>
 
 <style scoped lang="scss">
+.PT10 {
+  padding-top: 10rpx;
+}
 .work-order-list-wrap {
   width: 100%;
   height: 100%;
