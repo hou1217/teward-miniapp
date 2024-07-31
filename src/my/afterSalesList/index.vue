@@ -217,7 +217,8 @@ export default {
       isLoading: false,
       total: 0,
       isFistLoading: true,
-      topH: 180
+      topH: 180,
+      groupId: ''
     }
   },
   computed: {
@@ -248,7 +249,11 @@ export default {
       getApp().globalData.zcatTrack('微信群聊--售后列表--我发起的')
     }
     if (options.from === 'workList') {
-      getApp().globalData.zcatTrack('微信群聊--工单列表--我发起的')
+      if (options.groupId) {
+        getApp().globalData.zcatTrack('微信群聊--工单列表--我发起的')
+      } else {
+        getApp().globalData.zcatTrack('微信群聊--工单列表--查看本群工单详情--我发起的')
+      }
     }
     if (options.range) {
       this.activeIndex = 2
@@ -259,6 +264,7 @@ export default {
       this.range = JSON.parse(JSON.stringify(obj.date))
       this.dateType = 'custom'
     }
+    this.groupId = options.groupId || ''
     this.platform = getPlatform()
   },
   async onShow() {
@@ -361,6 +367,7 @@ export default {
         orderStatus,
         orderType,
         orderSourceList,
+        groupId: this.groupId,
         mine: this.mine
       }
       if (this.search) {
