@@ -102,6 +102,7 @@ export default {
     goAfterSalesList(date) {
       getApp().globalData.zcatTrack('查看我发起的')
       uni.showLoading()
+      getApp().globalData.zcatTrack('微信群聊--工单列表--查看我发起的', this.options.wxRoomName)
       getWxRoomBoundUserInfoApi({
         wxRoomId: this.options.wxRoomId,
         wxRoomName: this.options.wxRoomName
