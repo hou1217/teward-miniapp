@@ -119,11 +119,11 @@ export default {
     },
     stateName: {
       type: String,
-      default: '售后状态'
+      default: '问题件状态'
     },
     afterSalesTypeName: {
       type: String,
-      default: '售后类型'
+      default: '问题件类型'
     },
     afterSalesTypeSelectCode: {
       type: String,
@@ -151,7 +151,7 @@ export default {
     },
     channelName: {
       type: String,
-      default: '我发起'
+      default: ''
     }
   },
   data() {
@@ -186,12 +186,6 @@ export default {
         {
           type: DATA_TYPE.LAST_WEEK,
           name: '近7天',
-          selected: false
-        },
-        {
-          type: DATA_TYPE.LAST_MONTH,
-          // name: `${new Date().getMonth()}月`
-          name: '近31天',
           selected: false
         },
         {

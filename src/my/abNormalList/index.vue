@@ -38,7 +38,7 @@
           <text>取消</text>
         </view>
       </view>
-
+      <zto-tab :tabList="tabList" :defaultTab="activeTab" @tabChange="onTabChange"></zto-tab>
       <tab-list
         :selectH="selectH"
         :status="status"
@@ -103,33 +103,18 @@
         <zto-list-empty emptyText="暂无数据"></zto-list-empty>
       </view>
     </mescroll-uni>
-    <footerAfterSalesAdd
-      ref="footerAfterSalesAdd"
-      @addAfterSales="addAfterSales"
-      @addFastRefund="addFastRefund"
-    ></footerAfterSalesAdd>
     <view
       class="tui-dropdownlist-mask"
       :class="[selectH > 0 ? 'tui-mask-show' : '']"
       @tap.stop="hideDropdownList"
     ></view>
-
-    <!-- 授权弹窗 -->
-    <zto-wx-auth
-      :authVisible="authVisible"
-      :canIUseGetUserProfile="canIUseGetUserProfile"
-      @onCloseAuthPopup="onCloseAuthPopup"
-      @getUserProfile="getUserProfile"
-      @getUserInfo="getUserInfo"
-    ></zto-wx-auth>
-    <privacy-pop></privacy-pop>
   </view>
 </template>
 
 <script>
 import dayjs from 'dayjs'
 import { getPlatform } from '@/utils/compatible'
-import { AFTERSALESTYPES, AFTERSALESSTATUS, abNormalTypes } from '@/constants/constants'
+import { AFTERSALESTYPES, abNormalTypes } from '@/constants/constants'
 import chargeItem from './components/chargeItem/chargeItem'
 import ztoWxAuth from '@/components/zto-wx-auth/zto-wx-auth'
 import { gainWorkOrderListApi, getMerchantEnumMapApi, createWorkOrderApi } from '@/utils/afterSaleApi'
@@ -137,25 +122,26 @@ import MescrollUni from '@/uni_modules/mescroll-uni/components/mescroll-uni/mesc
 import { filterEmoji, filterSpace } from '@/utils/regExps'
 import { showTip, isNumber } from '@/utils/util'
 import tabList from './components/tabList/tabList.vue'
-import footerAfterSalesAdd from './components/footerAfterSalesAdd/index.vue'
 import { commonMixin } from '@/utils/mixins/commonMixin'
 import { yearActivitySwitch } from '@/utils/mixins/yearActivitySwitch'
 import { afterSalesCommon } from '@/my/mixins/afterSalesCommon'
-import PrivacyPop from '@/components/privacyPop/privacyPopup.vue'
 
 export default {
   components: {
-    PrivacyPop,
     tabList,
     MescrollUni,
-    footerAfterSalesAdd,
-    chargeItem,
-    ztoWxAuth
+    chargeItem
   },
   mixins: [commonMixin, afterSalesCommon, yearActivitySwitch],
   props: {},
   data() {
     return {
+      activeTab: 1,
+      tabList:[
+        {label: 1, value: '待回复'},
+        {label: 2, value: '已回复'},
+        {label: 3, value: '无需回复'}
+      ],
       pageName: 'afterSalesList',
       isFocus: false,
       search: '',
@@ -203,14 +189,14 @@ export default {
       downOptions: {
         auto: false
       },
-      isBottom: 200,
+      isBottom: 0,
       platform: '',
       isLogin: false,
       currentItem: null,
       isLoading: false,
       total: 0,
       isFistLoading: true,
-      topH: 180
+      topH: 280
     }
   },
   computed: {
@@ -258,7 +244,7 @@ export default {
       if (this.mfaGray && this.isActivityWitch) {
         this.topH = 360
       } else {
-        this.topH = 180
+        this.topH = 280
       }
       uni.showLoading({
         title: '加载中...',
@@ -278,6 +264,9 @@ export default {
   },
   onUnload() {},
   methods: {
+    onTabChange(value){
+      this.activeTab = value
+    },
     // 初始方法
     initData(mescroll) {
       this.mescroll = mescroll
@@ -729,7 +718,7 @@ export default {
     },
     closedBanner() {
       this.$nextTick(() => {
-        this.topH = 180
+        this.topH = 280
         this.isActivityWitch = !this.isActivityWitch
       })
     },
