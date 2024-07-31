@@ -924,6 +924,14 @@
       "root": "my",
       "pages": [
         {
+          "path": "abNormalList/index",
+          "style": {
+            "navigationBarTextStyle": "black",
+            "navigationBarTitleText": "我的问题件",
+            "navigationBarBackgroundColor": "#FFF"
+          }
+        },
+        {
           "path": "workOrderList/index",
           "style": {
             "navigationBarTextStyle": "black",

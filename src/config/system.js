@@ -1,6 +1,6 @@
 import { CON_ENV, env } from '@/config/env'
 
-const TAG = uni.getStorageSync('TAGValue') || 'kdgjv35840dev'
+const TAG = uni.getStorageSync('TAGValue') || 'kdgjv36040fat'
 export const ENV_CONFIG = {
   [CON_ENV.PRO]: {
     baseUrl: 'https://yddapp.zto.com',
@@ -176,4 +176,8 @@ client = 'alipay'
 export const clientType = client
 export const CONTENT_TYPE = 'application/x-www-form-urlencoded; charset=UTF-8'
 // 小程序版本号
+<<<<<<< HEAD
 export const VERSION = 'V3.584.0'
+=======
+export const VERSION = 'V3.604.0'
+>>>>>>> ede43505 (feat: 问题件改造)

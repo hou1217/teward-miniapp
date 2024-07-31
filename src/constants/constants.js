@@ -277,3 +277,26 @@ export const PAY_TYPE_CHANNEL_OBJ = {
     label: PAY_TYPE_CHANNEL.PRWALLET
   }
 }
+
+export const abNormalTypes = [
+  {
+    name: '送无人',
+    enumKey: '1',
+    selected: false
+  },
+  {
+    name: '客观因素影响，客户要求退回',
+    enumKey: '2',
+    selected: false
+  },
+  {
+    name: '发件网点要求退改（知悉类）',
+    enumKey: '3',
+    selected: false
+  },
+  {
+    name: '其他',
+    enumKey: '4',
+    selected: false
+  }
+]
