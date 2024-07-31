@@ -168,16 +168,19 @@ export default {
 
       const newPage = getCurrentPages()[getCurrentPages().length - 3]
       const receive = this.validateNull(newPage.data.receive)
+       const modelGoodsInfo = newPage.data.modelGoodsInfo
       let i = 0
 
       while (receive.length < 10 && i < this.after.length) {
-        const address = this.after[i++]
+        let address = this.after[i++]
         address.goodsType = '生活用品'
         address.weight = 1
         address.packageCount = 1
         address.remark = ''
+        if (modelGoodsInfo) {
+          address = { ...address, ...modelGoodsInfo }
+        }
         receive.push(address) // 保存到地址簿
-
         if (address.isDefault) {
           this.saveReceiveAddress(address)
         }
