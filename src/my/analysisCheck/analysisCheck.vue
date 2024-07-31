@@ -168,7 +168,7 @@ export default {
 
       const newPage = getCurrentPages()[getCurrentPages().length - 3]
       const receive = this.validateNull(newPage.data.receive)
-       const modelGoodsInfo = newPage.data.modelGoodsInfo
+      const modelGoodsInfo = newPage.data.modelGoodsInfo
       let i = 0
 
       while (receive.length < 10 && i < this.after.length) {
