@@ -137,10 +137,10 @@ export default {
   data() {
     return {
       activeTab: 1,
-      tabList:[
-        {label: 1, value: '待回复'},
-        {label: 2, value: '已回复'},
-        {label: 3, value: '无需回复'}
+      tabList: [
+        { label: 1, value: '待回复' },
+        { label: 2, value: '已回复' },
+        { label: 3, value: '无需回复' }
       ],
       pageName: 'afterSalesList',
       isFocus: false,
@@ -264,7 +264,7 @@ export default {
   },
   onUnload() {},
   methods: {
-    onTabChange(value){
+    onTabChange(value) {
       this.activeTab = value
     },
     // 初始方法
