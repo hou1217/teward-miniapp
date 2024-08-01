@@ -252,7 +252,7 @@ export default {
       if (options.groupId) {
         getApp().globalData.zcatTrack('微信群聊--工单列表--我发起的')
       } else {
-        getApp().globalData.zcatTrack('微信群聊--工单列表--查看本群工单详情--我发起的')
+        getApp().globalData.zcatTrack('微信群聊--工单列表--查看本群工单详情--全部')
       }
     }
     if (options.range) {
@@ -263,6 +263,10 @@ export default {
       this.btnText = obj.text
       this.range = JSON.parse(JSON.stringify(obj.date))
       this.dateType = 'custom'
+      if (options.groupId) {
+        this.channelType = null
+        this.channelName = '全部'
+      }
     }
     this.groupId = options.groupId || ''
     this.platform = getPlatform()
