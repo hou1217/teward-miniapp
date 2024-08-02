@@ -18,7 +18,7 @@
 
         <view class="item itemTop">
           <view class="item-name">问题件类型:</view>
-          <view class="item-txt">{{ item.problemTypeName ? item.problemTypeName : '-'}}</view>
+          <view class="item-txt">{{ item.problemTypeName ? item.problemTypeName : '-' }}</view>
         </view>
         <view class="item itemTop">
           <view class="item-name">登记时间:</view>
@@ -45,12 +45,8 @@
       </view>
     </view>
     <view class="bottomView">
-      <view class="detail" @tap="skanDetail"
-        ><text>查看详情</text></view
-      >
-      <view class="detail replybtn"
-        ><text>回复</text></view
-      >
+      <view class="detail" @tap="skanDetail"><text>查看详情</text></view>
+      <view class="detail replybtn"><text>回复</text></view>
     </view>
   </view>
 </template>

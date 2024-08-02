@@ -22,7 +22,7 @@
       :style="{ height: selectH + 'rpx' }"
     >
       <block v-if="activeIndex === 0">
-         <view class="statusArr types">
+        <view class="statusArr types">
           <view
             v-for="(item, index) in salesTypes"
             :key="index"
@@ -176,7 +176,7 @@ export default {
       type: String,
       default: ''
     },
-    stateType:{
+    stateType: {
       type: String,
       default: null
     }
@@ -253,7 +253,7 @@ export default {
     channelType(newVal) {
       this.handleChannel(newVal)
     },
-    stateType(val){
+    stateType(val) {
       this.handleStateType(val)
     }
   },
@@ -304,40 +304,35 @@ export default {
     },
     handleChannel(newVal) {
       const arr = this.channelArr
-      arr.forEach((element,index) => {
-        if(!newVal) {
-          if(index===0) {
+      arr.forEach((element, index) => {
+        if (!newVal) {
+          if (index === 0) {
             element.selected = true
           } else {
             element.selected = false
           }
+        } else if (Number(element.channel) === Number(newVal)) {
+          element.selected = true
         } else {
-          if (Number(element.channel) === Number(newVal)) {
-            element.selected = true
-          } else {
-            element.selected = false
-          }
+          element.selected = false
         }
       })
       this.channelArr = JSON.parse(JSON.stringify(arr))
     },
-    handleStateType(newVal){
+    handleStateType(newVal) {
       const arr = this.statusArr
-      arr.forEach((element,index) => {
-        if(!newVal) {
-          if(index===0) {
+      arr.forEach((element, index) => {
+        if (!newVal) {
+          if (index === 0) {
             element.selected = true
           } else {
             element.selected = false
           }
+        } else if (Number(element.enumKey) === Number(newVal)) {
+          element.selected = true
         } else {
-          if (Number(element.enumKey) === Number(newVal)) {
-            element.selected = true
-          } else {
-            element.selected = false
-          }
+          element.selected = false
         }
-        
       })
       this.statusArr = JSON.parse(JSON.stringify(arr))
     },
@@ -579,7 +574,7 @@ export default {
     &.tui-dropdownlist-show {
       visibility: visible;
     }
-   .types{
+    .types {
       width: 100%;
       max-height: 590rpx;
       overflow: auto;

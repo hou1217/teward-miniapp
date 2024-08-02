@@ -119,11 +119,7 @@
 import searchTime from '@/components/searchTime/searchTime'
 import vanPopup from '@/components/popup/index'
 import { wxGetUserInfo } from '@/utils/service'
-import {
-  queryWayBillCountMini,
-  findWithCountParamsMini,
-  getAbnormalDeploysMini
-} from '@/api/print/print'
+import { queryWayBillCountMini, findWithCountParamsMini, getAbnormalDeploysMini } from '@/api/print/print'
 
 export default {
   components: {

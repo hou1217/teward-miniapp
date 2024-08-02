@@ -109,7 +109,7 @@ import dayjs from 'dayjs'
 import { getPlatform } from '@/utils/compatible'
 import { abNormalTypes } from '@/constants/constants'
 import chargeItem from './components/chargeItem/chargeItem'
-import { pageCustomerProblemExpressApi, listProblemExpressTypeApi} from '@/api/abnormal/abnormalApi'
+import { pageCustomerProblemExpressApi, listProblemExpressTypeApi } from '@/api/abnormal/abnormalApi'
 import MescrollUni from '@/uni_modules/mescroll-uni/components/mescroll-uni/mescroll-uni.vue'
 import { filterEmoji, filterSpace } from '@/utils/regExps'
 import { showTip } from '@/utils/util'
@@ -360,7 +360,7 @@ export default {
     // 切换tab类型
     switchTab(e) {
       this.activeIndex = e
-       if (e === 0) {
+      if (e === 0) {
         this.selectH = 185 * 4
       } else if (e === 1) {
         this.selectH = 112 * 3
@@ -388,7 +388,7 @@ export default {
         this.handleSearch()
       })
     },
-    selectStatus(e){
+    selectStatus(e) {
       this.$nextTick(() => {
         this.stateName = e.stateName
         this.stateType = e.status
