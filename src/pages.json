@@ -910,6 +910,8 @@
         {
           "path": "problem-detail/index",
           "style": {
+            "navigationBarTextStyle": "black",
+            "navigationBarBackgroundColor": "#FFF",
             "enablePullDownRefresh": false,
             "navigationBarTitleText": "问题件详情"
           }
@@ -923,6 +925,24 @@
     {
       "root": "my",
       "pages": [
+        {
+          "path": "inputNewAddress/index",
+          "style": {
+            "navigationBarTextStyle": "black",
+            "navigationBarBackgroundColor": "#FFF",
+            "enablePullDownRefresh": false,
+            "navigationBarTitleText": "填写新地址"
+          }
+        },
+        {
+          "path": "problem-reply/index",
+          "style": {
+            "navigationBarTextStyle": "black",
+            "navigationBarBackgroundColor": "#FFF",
+            "enablePullDownRefresh": false,
+            "navigationBarTitleText": "问题件回复"
+          }
+        },
         {
           "path": "abNormalList/index",
           "style": {

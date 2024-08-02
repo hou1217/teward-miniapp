@@ -176,8 +176,4 @@ client = 'alipay'
 export const clientType = client
 export const CONTENT_TYPE = 'application/x-www-form-urlencoded; charset=UTF-8'
 // 小程序版本号
-<<<<<<< HEAD
-export const VERSION = 'V3.584.0'
-=======
 export const VERSION = 'V3.604.0'
->>>>>>> ede43505 (feat: 问题件改造)

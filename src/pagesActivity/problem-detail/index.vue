@@ -1,5 +1,5 @@
 <template>
-  <view class="problem-detail">
+  <view v-if="orderInfo.problemNo" class="problem-detail">
     <view class="express-info">
       <view class="bill-code-info">
         <view class="bill-code">运单号 {{ orderInfo.billCode }}</view>
@@ -12,74 +12,78 @@
       </view>
       <view class="express-detail">
         <view class="send-info">
-          <view class="province">长沙市</view>
-          <view class="name">张三三</view>
+          <view class="province">{{ orderInfo.billTackInfoDTO.sendCity }}</view>
+          <view class="name">{{ orderInfo.billTackInfoDTO.sendName }}</view>
         </view>
         <image class="arrow-img" src="https://fscdn.zto.com/fs8/M00/72/EF/CgRUnWaonG-AMm3pAAAEPInWWpA636.png"></image>
         <view class="receive-info">
-          <view class="province">长沙市</view>
-          <view class="name">张三三</view>
+          <view class="province">{{ orderInfo.billTackInfoDTO.receiveCity }}</view>
+          <view class="name">{{ orderInfo.billTackInfoDTO.receiveName }}</view>
         </view>
       </view>
     </view>
     <view class="problem-type">
-      <view class="problem-type-text">问题件类型：A1 送无人</view>
-      <view class="problem-site">登记网点：网点名称网点名称网点名称</view>
-      <view class="problem-time">登记时间：2022-03-03 18:00:00</view>
-      <view class="problem-reason"
-        >登记问题件原因：原因原因原因原因原因原因原因原因原因原因原因原因原因原因原因原因原因原因原因原因原因原因原因原因</view
-      >
+      <view class="problem-type-text">问题件类型：{{ orderInfo.problemTypeName }}</view>
+      <view class="problem-site">登记网点：{{ orderInfo.registerSiteName }}</view>
+      <view class="problem-time">登记时间：{{ orderInfo.registerTime }}</view>
+      <view class="problem-reason">登记问题件原因：{{ orderInfo.problemExpressReason.join('/') }}</view>
     </view>
     <view class="record">
       <view class="record-title">协商记录</view>
-      <view class="record-list">
-        <view class="record-col">
-          <view class="record-col-left">
+      <view v-if="orderInfo.replyMessage && orderInfo.replyMessage.length > 0" class="record-list">
+        <view class="record-col" v-for="(item, index) in orderInfo.replyMessage" :key="index">
+          <view class="record-col-left" :class="index !== 0 ? 'PT0' : ''">
             <image
               class="col-point"
-              src="https://fscdn.zto.com/fs41/M0A/8A/38/CgRRbWaopRGAV9oFAAACMKa5RDQ599.png"
+              :src="
+                index === 0
+                  ? 'https://fscdn.zto.com/fs41/M0A/8A/38/CgRRbWaopRGAV9oFAAACMKa5RDQ599.png'
+                  : 'https://fscdn.zto.com/fs41/M0A/F8/9E/CgRReWaopRGAZZBgAAADvgzN-Rc191.png'
+              "
             ></image>
-            <view class="solid"></view>
+            <view class="solid" :class="index === orderInfo.replyMessage.length - 1 ? 'last' : ''"></view>
           </view>
-          <view class="record-col-right select">
-            <view class="col-title">网点回复（网点名称）</view>
-            <view class="col-content">当前管家账号需绑定兔喜门店（仅支持兔喜门店） </view>
-            <view class="col-time">2023-05-20 19:00:00</view>
+          <view class="record-col-right" :class="index === 0 ? 'select' : ''">
+            <view class="col-title">{{
+              item.sendPartyType === 0 ? `网点回复（${item.sendSiteName}）` : '我的回复'
+            }}</view>
+            <view class="col-content">{{ item.sendContent }}</view>
+            <view class="col-time">{{ item.sendDate }}</view>
           </view>
         </view>
-        <view class="record-col">
-          <view class="record-col-left PT0">
-            <image
-              class="col-point"
-              src="https://fscdn.zto.com/fs41/M0A/F8/9E/CgRReWaopRGAZZBgAAADvgzN-Rc191.png"
-            ></image>
-            <view class="solid"></view>
-          </view>
-          <view class="record-col-right">
-            <view class="col-title">第二步: 指定交件网点</view>
-            <view class="col-content">当前管家账号需指定交件网点</view>
-            <view class="col-time">2023-05-20 19:00:00</view>
-          </view>
-        </view>
-        <view class="record-col">
-          <view class="record-col-left  PT0">
-            <image
-              class="col-point"
-              src="https://fscdn.zto.com/fs41/M0A/F8/9E/CgRReWaopRGAZZBgAAADvgzN-Rc191.png"
-            ></image>
-            <view class="solid last"></view>
-          </view>
-          <view class="record-col-right">
-            <view class="col-title">第三步: 在兔喜APP报名“到店寄”业务</view>
-            <view class="col-content">报名路径：兔喜生活APP-运营管理-运营活动。已报名成功请刷新页面</view>
-            <view class="col-time">2023-05-20 19:00:00</view>
-          </view>
-        </view>
+        <!--        <view class="record-col">-->
+        <!--          <view class="record-col-left PT0">-->
+        <!--            <image-->
+        <!--              class="col-point"-->
+        <!--              src="https://fscdn.zto.com/fs41/M0A/F8/9E/CgRReWaopRGAZZBgAAADvgzN-Rc191.png"-->
+        <!--            ></image>-->
+        <!--            <view class="solid"></view>-->
+        <!--          </view>-->
+        <!--          <view class="record-col-right">-->
+        <!--            <view class="col-title">第二步: 指定交件网点</view>-->
+        <!--            <view class="col-content">当前管家账号需指定交件网点</view>-->
+        <!--            <view class="col-time">2023-05-20 19:00:00</view>-->
+        <!--          </view>-->
+        <!--        </view>-->
+        <!--        <view class="record-col">-->
+        <!--          <view class="record-col-left  PT0">-->
+        <!--            <image-->
+        <!--              class="col-point"-->
+        <!--              src="https://fscdn.zto.com/fs41/M0A/F8/9E/CgRReWaopRGAZZBgAAADvgzN-Rc191.png"-->
+        <!--            ></image>-->
+        <!--            <view class="solid last"></view>-->
+        <!--          </view>-->
+        <!--          <view class="record-col-right">-->
+        <!--            <view class="col-title">第三步: 在兔喜APP报名“到店寄”业务</view>-->
+        <!--            <view class="col-content">报名路径：兔喜生活APP-运营管理-运营活动。已报名成功请刷新页面</view>-->
+        <!--            <view class="col-time">2023-05-20 19:00:00</view>-->
+        <!--          </view>-->
+        <!--        </view>-->
       </view>
     </view>
     <view class="bottom">
       <view class="bottom-btn">
-        <view class="reply-btn">回复</view>
+        <view class="reply-btn" @tap="goReply">回复</view>
       </view>
     </view>
     <privacy-pop></privacy-pop>
@@ -87,6 +91,7 @@
 </template>
 <script>
 import PrivacyPop from '@/components/privacyPop/privacyPopup.vue'
+import { problemExpressDetailApi } from '@/api/problem/index'
 
 const utils = require('@/utils/util')
 
@@ -96,22 +101,47 @@ export default {
   },
   data() {
     return {
-      id: '',
-      orderInfo: {
-        billCode: '1213123123',
-        bigpen: '',
-        bagPackage: '',
-        modifyDate: ''
-      }
+      problemNo: '',
+      orderInfo: {}
     }
   },
   onLoad(options) {
-    this.id = options.id
+    this.problemNo = options.problemNo || 'P1659822922941857897'
+  },
+  async onShow() {
+    const res = await this.$handleUserLogin()
+    if (res) {
+      this.getDetailInfo()
+    }
   },
   methods: {
+    goReply() {
+      uni.navigateTo({
+        url: `/my/problem-reply/index?problemNo=${this.problemNo}&problemTypeCode=${this.orderInfo.problemTypeCode}`
+      })
+    },
     copyValue(value) {
       utils.copyValue(value)
       console.log('占位：函数 copyValue 未声明')
+    },
+    getDetailInfo() {
+      uni.showLoading()
+      problemExpressDetailApi({
+        problemNo: this.problemNo
+      }).then(res => {
+        uni.hideLoading({
+          noConflict: true
+        })
+        if (res.status) {
+          this.orderInfo = res.result
+        } else {
+          uni.showToast({
+            title: res.message,
+            icon: 'none',
+            mask: true
+          })
+        }
+      })
     }
   }
 }
