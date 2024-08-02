@@ -31,7 +31,7 @@
     <view class="record">
       <view class="record-title">协商记录</view>
       <view v-if="orderInfo.replyMessage && orderInfo.replyMessage.length > 0" class="record-list">
-        <view class="record-col" v-for="(item, index) in orderInfo.replyMessage" :key="index">
+        <view v-for="(item, index) in orderInfo.replyMessage" :key="index" class="record-col">
           <view class="record-col-left" :class="index !== 0 ? 'PT0' : ''">
             <image
               class="col-point"
