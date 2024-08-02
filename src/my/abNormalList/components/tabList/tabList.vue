@@ -1,5 +1,9 @@
 <template>
   <view class="tab">
+    <view class="tab-one" :class="activeIndex === 0 ? 'active-color' : ''" @tap="switchTab(0)">
+      <text class="tab-one-txt">{{ afterSalesTypeName }}</text>
+      <view class="arrow" :class="activeIndex === 0 ? 'arrow-up' : ''"></view>
+    </view>
     <view class="tab-one" :class="activeIndex === 1 ? 'active-color' : ''" @tap="switchTab(1)">
       <text class="tab-one-txt">{{ stateName }}</text>
       <view class="arrow" :class="activeIndex === 1 ? 'arrow-up' : ''"></view>
@@ -17,6 +21,29 @@
       :class="[selectH > 0 ? 'tui-dropdownlist-show' : '']"
       :style="{ height: selectH + 'rpx' }"
     >
+      <block v-if="activeIndex === 0">
+         <view class="statusArr types">
+          <view
+            v-for="(item, index) in salesTypes"
+            :key="index"
+            class="tui-item"
+            :data-index="index"
+            @tap.stop="selectAfterSalesType"
+          >
+            <text class="tui-item-txt">{{ item.typeName }}</text>
+            <image
+              v-if="item.selected"
+              class="tui-item-img"
+              src="https://fscdn.zto.com/fs41/M09/8D/C1/CgRReWQRkzaAYfcTAAAHI10q32Y713.png"
+              mode="aspectFit"
+            />
+          </view>
+        </view>
+        <view class="after-btns">
+          <view class="after-btns-some after-btns-reset" @click="typesReset"><span>重置</span></view>
+          <view class="after-btns-some after-btns-sure" @click="typesSure"><span>确定</span></view>
+        </view>
+      </block>
       <block v-if="activeIndex === 1">
         <view class="statusArr">
           <view
@@ -34,10 +61,6 @@
               mode="aspectFit"
             />
           </view>
-        </view>
-        <view class="after-btns">
-          <view class="after-btns-some after-btns-reset" @click="statusReset"><span>重置</span></view>
-          <view class="after-btns-some after-btns-sure" @click="statusSure"><span>确定</span></view>
         </view>
       </block>
       <block v-if="activeIndex === 2">
@@ -152,6 +175,10 @@ export default {
     channelName: {
       type: String,
       default: ''
+    },
+    stateType:{
+      type: String,
+      default: null
     }
   },
   data() {
@@ -163,17 +190,17 @@ export default {
       channelArr: [
         {
           name: '全部',
-          channel: null,
+          channel: '',
           selected: false
         },
         {
           name: '已签收',
-          channel: 3,
+          channel: 1,
           selected: true
         },
         {
           name: '未签收',
-          channel: 1,
+          channel: 999,
           selected: false
         }
       ],
@@ -225,6 +252,9 @@ export default {
     },
     channelType(newVal) {
       this.handleChannel(newVal)
+    },
+    stateType(val){
+      this.handleStateType(val)
     }
   },
   created() {
@@ -232,33 +262,28 @@ export default {
     this.statusArr = JSON.parse(JSON.stringify(this.afterSalesStatus))
     this.handleChannel(this.channelType)
     this.setTimeTab(this.type)
+    this.handleStateType(this.stateType)
   },
   methods: {
     switchTab(e) {
       this.$emit('switchTab', e)
     },
-    // resetStatus() {
-    //   const selectH = 0
-    //   const arr = this.statusArr
-    //   for (let i = 0; i < arr.length; i++) {
-    //     arr[i].selected = false
-    //   }
-    //   this.statusArr = arr
-    //   this.$emit('selectStatus', { stateName: '', selectH, status: [] })
-    // },
-    // confirmStatus() {
-    //   const selectH = 0
-    //   this.$emit('selectStatus', { stateName: this.tempStateName, selectH, status: this.tempStatus })
-    // },
     selectStatus(e) {
       const index = e.currentTarget.dataset.index
       const arr = this.statusArr
+      let status = null
       for (let i = 0; i < arr.length; i++) {
         if (i === index) {
-          arr[i].selected = !arr[i].selected
+          arr[i].selected = true
+          status = arr[i].enumKey
+        } else {
+          arr[i].selected = false
         }
       }
       this.statusArr = arr
+      const stateName = arr[index].name
+      const selectH = 0
+      this.$emit('selectStatus', { stateName, selectH, status })
     },
     selectChannel(e) {
       const index = e.currentTarget.dataset.index
@@ -279,14 +304,42 @@ export default {
     },
     handleChannel(newVal) {
       const arr = this.channelArr
-      arr.forEach(element => {
-        if (Number(element.channel) === Number(newVal)) {
-          element.selected = true
+      arr.forEach((element,index) => {
+        if(!newVal) {
+          if(index===0) {
+            element.selected = true
+          } else {
+            element.selected = false
+          }
         } else {
-          element.selected = false
+          if (Number(element.channel) === Number(newVal)) {
+            element.selected = true
+          } else {
+            element.selected = false
+          }
         }
       })
       this.channelArr = JSON.parse(JSON.stringify(arr))
+    },
+    handleStateType(newVal){
+      const arr = this.statusArr
+      arr.forEach((element,index) => {
+        if(!newVal) {
+          if(index===0) {
+            element.selected = true
+          } else {
+            element.selected = false
+          }
+        } else {
+          if (Number(element.enumKey) === Number(newVal)) {
+            element.selected = true
+          } else {
+            element.selected = false
+          }
+        }
+        
+      })
+      this.statusArr = JSON.parse(JSON.stringify(arr))
     },
     switchTypeByUser(e) {
       switch (e) {
@@ -329,13 +382,13 @@ export default {
       for (let i = 0; i < arr.length; i++) {
         if (arr[i].selected) {
           isSelected = true
-          selectStr = `${selectStr + arr[i].name}、`
+          selectStr = `${selectStr + arr[i].typeName}、`
         }
       }
       selectStr = selectStr.substring(0, selectStr.length - 1)
       if (!isSelected) {
         uni.showToast({
-          title: '请选择售后类型',
+          title: '请选择问题件类型',
           icon: 'none',
           duration: 1500
         })
@@ -349,7 +402,7 @@ export default {
         arr[i].selected = false
       }
       this.statusArr = arr
-      this.$emit('typesReset', { arr, selectStr: '售后状态' })
+      this.$emit('typesReset', { arr, selectStr: '问题件状态' })
     },
     statusSure() {
       const arr = this.statusArr
@@ -364,7 +417,7 @@ export default {
       selectStr = selectStr.substring(0, selectStr.length - 1)
       if (!isSelected) {
         uni.showToast({
-          title: '请选择售后类型',
+          title: '请选择问题件类型',
           icon: 'none',
           duration: 1500
         })
@@ -485,15 +538,14 @@ export default {
   .tab-two {
     flex: 1;
     height: 68rpx;
-    display: flex;
-    align-items: center;
     font-size: 28rpx;
-    font-family: PingFangSC-Regular, PingFang SC;
     font-weight: 400;
     color: #333333;
     line-height: 68rpx;
     text-align: center;
-    justify-content: center;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
   }
   .active-color {
     color: #006aff;
@@ -513,9 +565,9 @@ export default {
   }
   .tui-dropdownlist {
     width: 100%;
+    overflow: hidden;
     position: absolute;
     background: #fff;
-    overflow: hidden;
     box-sizing: border-box;
     // padding-top: 10rpx;
     // padding-bottom: 26rpx;
@@ -527,7 +579,11 @@ export default {
     &.tui-dropdownlist-show {
       visibility: visible;
     }
-
+   .types{
+      width: 100%;
+      max-height: 590rpx;
+      overflow: auto;
+    }
     .typesTabs {
       width: 100%;
       height: 282rpx;

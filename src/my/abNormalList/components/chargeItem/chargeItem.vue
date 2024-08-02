@@ -1,5 +1,5 @@
 <template>
-  <view class="record-item" @tap="skanDetail">
+  <view class="record-item">
     <view class="topView">
       <view class="topView-left">
         <view class="item itemTop">
@@ -12,46 +12,23 @@
                 src="https://fscdn.zto.com/fs21/M02/19/E5/CgRRhGOOkdqAFIbPAAADrI_xIj0842.png"
               ></image>
             </view>
-            <zto-tooltip v-if="!item.bindEleNo" :visible.sync="item.showTips">
-              <view class="account-count-img" @tap.stop="changeTips">
-                <image
-                  src="https://fscdn.zto.com/fs41/M0B/12/94/CgRRbWTsFN6AKEtxAAAGoumuHDk486.png"
-                  mode="aspectFit"
-                ></image>
-              </view>
-              <view slot="content">
-                <view v-if="isPartner" class="contentty"
-                  >为协议业务员面单且未绑定,<text @tap.stop="onApply">去申请</text>
-                </view>
-                <view v-else-if="afterNum !== '-1'" class="contentty"
-                  >有{{ afterNum }}个售后工单，点击
-                  <text @tap.stop="onBind">去绑单</text>
-                  查看</view
-                >
-                <view v-else class="contentty"
-                  >更多售后工单，点击
-                  <text @tap.stop="onBind">去绑单</text>
-                  查看</view
-                >
-              </view>
-            </zto-tooltip>
             <view class="logistics-status-name" @tap.stop.prevent="goDetail(item)">{{ item.logisticsStatusName }}</view>
           </view>
         </view>
 
         <view class="item itemTop">
-          <view class="item-name">工单类型:</view>
-          <view class="item-txt"
-            >{{ item.orderTypeName ? item.orderTypeName : '-'
-            }}<text v-if="item.fastClaimFlag" class="quickLabel">极速理赔</text></view
-          >
+          <view class="item-name">问题件类型:</view>
+          <view class="item-txt">{{ item.problemTypeName ? item.problemTypeName : '-'}}</view>
         </view>
         <view class="item itemTop">
-          <view class="item-name">发起时间:</view>
-          <view class="item-txt">{{ item.orderStartTime ? item.orderStartTime : '-' }}</view>
+          <view class="item-name">登记时间:</view>
+          <view class="item-txt">{{ item.registerTime ? item.registerTime : '-' }}</view>
         </view>
-
-        <view v-if="item.processNodeMessages" class="latest-pro">
+        <view v-if="item.noReplyReason" class="item itemTop">
+          <view class="item-name">无需回复原因:</view>
+          <view class="item-txt">{{ item.noReplyReason }}</view>
+        </view>
+        <view v-if="item.problemExpressReason" class="latest-pro">
           <view class="circle">
             <view class="circle-dot"></view>
             <view class="circle-line"></view>
@@ -67,10 +44,12 @@
         <view class="topView-right-arrow"></view>
       </view>
     </view>
-
-    <view v-if="isCanIntercept(item)" class="bottomView">
-      <view class="detail" @tap.stop="onCancelClick(item)"
-        ><text>{{ cancelText(item) }}</text></view
+    <view class="bottomView">
+      <view class="detail" @tap="skanDetail"
+        ><text>查看详情</text></view
+      >
+      <view class="detail replybtn"
+        ><text>回复</text></view
       >
     </view>
   </view>

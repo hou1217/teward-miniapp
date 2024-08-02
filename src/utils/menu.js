@@ -196,7 +196,7 @@ export const menuList = [
     name: '首页/我的问题件/问题件详情'
   },
   {
-    url: 'pagesPackage/my-problem/index',
+    url: 'my/abNormalList/index',
     name: '首页/我的问题件'
   },
   {

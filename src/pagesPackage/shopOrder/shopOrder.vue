@@ -383,7 +383,7 @@ export default {
       })
       const type = e.target.dataset.type
       uni.navigateTo({
-        url: `/pagesPackage/my-problem/index?param=${param}&type=${type}`
+        url: `/my/abNormalList/index?param=${param}&type=${type}`
       })
     },
 

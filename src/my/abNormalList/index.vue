@@ -16,7 +16,7 @@
             :focus="isFocus"
             maxlength="500"
             confirm-type="search"
-            placeholder="请输入姓名、电话、地址快速查找"
+            placeholder="请输入运单号（多个用；隔开）"
             :enableNative="false"
             placeholder-style="color: #B3B3B3;"
             @input="validateSearch"
@@ -38,11 +38,11 @@
           <text>取消</text>
         </view>
       </view>
-      <zto-tab :tabList="tabList" :defaultTab="activeTab" @tabChange="onTabChange"></zto-tab>
       <tab-list
         :selectH="selectH"
         :status="status"
         :stateName="stateName"
+        :stateType="stateType"
         :afterSalesTypeName="afterSalesTypeName"
         :afterSalesStatus="afterSalesStatus"
         :channelType="channelType"
@@ -54,6 +54,7 @@
         :activeIndex="activeIndex"
         @switchTab="switchTab"
         @selectChannel="selectChannel"
+        @selectStatus="selectStatus"
         @switchTypeByUser="switchTypeByUser"
         @hideDropdownList="hideDropdownList"
         @refreshFilterTime="refreshFilterTime"
@@ -62,13 +63,6 @@
         @typesSure="typesSure"
       ></tab-list>
     </view>
-    <zto-year-activity-banner
-      :pro="pageName"
-      :isVisible="isActivityWitch"
-      :mfaGray="mfaGray"
-      @closed="closedBanner"
-      @goLottery="goLottery"
-    ></zto-year-activity-banner>
     <mescroll-uni
       ref="mescrollRef"
       :page="pageName"
@@ -92,7 +86,6 @@
               :item="item"
               :itemIndex="index"
               :range="range"
-              @onCancelClick="onCancelClick"
               @skanDetail="skanDetail"
               @changeTipsStatus="changeTipsStatus"
             ></charge-item>
@@ -114,13 +107,12 @@
 <script>
 import dayjs from 'dayjs'
 import { getPlatform } from '@/utils/compatible'
-import { AFTERSALESTYPES, abNormalTypes } from '@/constants/constants'
+import { abNormalTypes } from '@/constants/constants'
 import chargeItem from './components/chargeItem/chargeItem'
-import ztoWxAuth from '@/components/zto-wx-auth/zto-wx-auth'
-import { gainWorkOrderListApi, getMerchantEnumMapApi, createWorkOrderApi } from '@/utils/afterSaleApi'
+import { pageCustomerProblemExpressApi, listProblemExpressTypeApi} from '@/api/abnormal/abnormalApi'
 import MescrollUni from '@/uni_modules/mescroll-uni/components/mescroll-uni/mescroll-uni.vue'
 import { filterEmoji, filterSpace } from '@/utils/regExps'
-import { showTip, isNumber } from '@/utils/util'
+import { showTip } from '@/utils/util'
 import tabList from './components/tabList/tabList.vue'
 import { commonMixin } from '@/utils/mixins/commonMixin'
 import { yearActivitySwitch } from '@/utils/mixins/yearActivitySwitch'
@@ -136,7 +128,6 @@ export default {
   props: {},
   data() {
     return {
-      activeTab: 1,
       tabList: [
         { label: 1, value: '待回复' },
         { label: 2, value: '已回复' },
@@ -149,13 +140,14 @@ export default {
       selectH: 0,
       btnText: '近7天',
       dateType: 'last_week',
-      stateName: '问题件状态',
+      stateName: '回复状态',
+      stateType: null,
       afterSalesTypeName: '问题件类型',
       status: null,
       afterSalesStatus: abNormalTypes,
-      afterSalesTypes: AFTERSALESTYPES,
-      channelType: 3,
-      channelName: '我发起',
+      afterSalesTypes: [],
+      channelType: null,
+      channelName: '签收状态',
       range: [
         dayjs(new Date())
           .add(-6, 'day')
@@ -196,12 +188,7 @@ export default {
       isLoading: false,
       total: 0,
       isFistLoading: true,
-      topH: 280
-    }
-  },
-  computed: {
-    mine() {
-      return this.channelType === 3
+      topH: 180
     }
   },
   watch: {},
@@ -235,38 +222,26 @@ export default {
     this.platform = getPlatform()
   },
   async onShow() {
-    console.log('uiuiiuuiiuiiui')
     // 查询登陆情况
     const res = await this.$handleUserLogin()
     this.isLogin = !!res
     if (this.isLogin && this.isFistLoading) {
-      await this.getActivityBase()
-      if (this.mfaGray && this.isActivityWitch) {
-        this.topH = 360
-      } else {
-        this.topH = 280
-      }
       uni.showLoading({
         title: '加载中...',
         mask: true
       })
-      // await this.initDictData()
+      await this.initDictData()
       setTimeout(() => {
         this.mescroll && this.mescroll.scrollTo(0)
         this.mescroll && this.mescroll.triggerDownScroll()
         this.isFistLoading = false
       }, 200)
-      // } else if (this.isLogin && !this.isFistLoading) {
-      //   this.mescroll && this.mescroll.scrollTo(0)
       this.pageNum = 1
       this.getList()
     }
   },
   onUnload() {},
   methods: {
-    onTabChange(value) {
-      this.activeTab = value
-    },
     // 初始方法
     initData(mescroll) {
       this.mescroll = mescroll
@@ -283,31 +258,13 @@ export default {
     },
     // 获取字典相关数据
     initDictData() {
-      return new Promise((resolve, reject) => {
-        const orderType = this.afterSalesTypes.filter(item => item.selected).map(item => item.enumKey) || []
-        getMerchantEnumMapApi({})
-          .then(res => {
-            const result = res.result || {}
-            let arr = result.merchant_order_type || []
-            arr = arr.map((element, index) => {
-              if (element.enumKey === 'claim') {
-                element.name = '破损短少丢失'
-              } else {
-                element.name = element.enumValue
-              }
-              return { ...element, status: index, selected: false }
-            })
-            arr.forEach(element => {
-              if (orderType.indexOf(element.enumKey) !== -1) {
-                element.selected = true
-              }
-            })
-            this.afterSalesTypes = arr
-            resolve(true)
-          })
-          .catch(err => {
-            resolve(true)
-          })
+      listProblemExpressTypeApi({}).then(res => {
+        const result = res.result || {}
+        let arr = result || []
+        arr = arr.map((element, index) => {
+          return { ...element, status: index, selected: false }
+        })
+        this.afterSalesTypes = arr
       })
     },
     getList() {
@@ -319,25 +276,17 @@ export default {
         const temp = dayjs(new Date()).format('YYYY-MM-DD')
         rangeTime = [temp, temp]
       }
-      const orderStatus = this.afterSalesStatus.filter(item => item.selected).map(item => item.enumKey)
-      const orderType = this.afterSalesTypes.filter(item => item.selected).map(item => item.enumKey)
-      let orderSourceList = []
-      if (!this.channelType) {
-        orderSourceList = []
-      } else if (this.channelType === 1) {
-        orderSourceList.push('manual_operation', 'merchant', 'kdgj-refund-auto-interception', 'other_channel_operation')
-      } else if (this.channelType === 2) {
-        orderSourceList.push('site_operation')
-      }
+      const orderType = this.afterSalesTypes.filter(item => item.selected).map(item => item.typeCode)
+      const problemTypeCode = this.afterSalesStatus.filter(item => item.selected).map(item => item.enumKey)
       const params = {
         pageSize: this.pageSize,
         pageNum: this.pageNum,
-        startTime: `${rangeTime[0]}`.replace(/-/g, ''),
-        endTime: `${rangeTime[1]}`.replace(/-/g, ''),
-        orderStatus,
+        registerStartTime: `${rangeTime[0]}`,
+        registerEndTime: `${rangeTime[1]}`,
+        problemTypeCode,
+        replyType: this.stateType,
         orderType,
-        orderSourceList,
-        mine: this.mine
+        signStatus: this.channelType === 999 ? 0 : this.channelType
       }
       if (this.search) {
         const billCode = this.search
@@ -348,41 +297,23 @@ export default {
         if (billCode.length > 20) {
           showTip('最多查询20条运单')
         }
-        params.billCode = billCode.slice(0, 20)
-        // delete params.startTime
-        // delete params.endTime
-        // delete params.orderStatus
-        // delete params.orderSourceList
-        // delete params.orderType
+        params.billCodeList = billCode.slice(0, 20)
       }
-
-      gainWorkOrderListApi(params)
+      pageCustomerProblemExpressApi(params)
         .then(res => {
-          // console.log('----res:', res)
-          const result = res.result ? res.result : {}
+          const result = res.list ? res.list : {}
           let content = this.listData
           if (this.pageNum === 1) {
             content = []
           }
-          let list = result.data || []
+          let list = result || []
           const isArr = list && Array.isArray(list)
           list = isArr ? list : []
-          list = list.map(item => {
-            if (item.orderStartTime) {
-              item.orderStartTime = dayjs(item.orderStartTime).format('YYYY-MM-DD HH:mm:ss')
-            }
-            if (item.processNodeTime) {
-              item.processNodeTime = dayjs(item.processNodeTime).format('YYYY-MM-DD HH:mm:ss')
-            }
-
-            return { ...item }
-          })
-          // console.log('-----0:', list)
-          this.total = result.total
+          this.total = res.total
           uni.hideLoading()
           setTimeout(() => {
             this.listData = content.concat(list)
-            this.mescroll.endByPage(isArr ? list.length : 0, result.pageCount)
+            this.mescroll.endByPage(isArr ? list.length : 0, res.pageSize)
           }, 500)
         })
         .catch(err => {
@@ -429,10 +360,10 @@ export default {
     // 切换tab类型
     switchTab(e) {
       this.activeIndex = e
-      if (e === 0) {
-        this.selectH = 210 * 2
-      } else if (e === 1) {
+       if (e === 0) {
         this.selectH = 185 * 4
+      } else if (e === 1) {
+        this.selectH = 112 * 3
       } else if (e === 2) {
         if (this.dateType === 'custom') {
           this.selectH = 477 * 2
@@ -440,7 +371,7 @@ export default {
           this.selectH = 44 * 2
         }
       } else if (e === 3) {
-        this.selectH = 230 * 2
+        this.selectH = 112 * 3
       }
     },
     // 点击阴影-下拉窗消失
@@ -448,15 +379,6 @@ export default {
       this.selectH = 0
       this.activeIndex = -1
     },
-    // 选择状态
-    // selectStatus(e) {
-    //   this.$nextTick(() => {
-    //     this.stateName = e.stateName
-    //     this.status = e.status
-    //     this.selectH = e.selectH
-    //     this.handleSearch()
-    //   })
-    // },
     // 选择状态
     selectChannel(e) {
       this.$nextTick(() => {
@@ -466,10 +388,17 @@ export default {
         this.handleSearch()
       })
     },
+    selectStatus(e){
+      this.$nextTick(() => {
+        this.stateName = e.stateName
+        this.stateType = e.status
+        this.selectH = e.selectH
+        this.handleSearch()
+      })
+    },
     // 切换时间类型
     switchTypeByUser(type) {
       const obj = this.typeFilter(type, this.range, this.selectH)
-
       this.$nextTick(() => {
         this.selectH = obj.selectH
         this.range = JSON.parse(JSON.stringify(obj.date))
@@ -570,50 +499,10 @@ export default {
       this.handleSearch()
     },
     // 查看详情
-    skanDetail(e) {
-      if (!(e && e.billCode)) return
-      uni.navigateTo({
-        url: `${this.$urls.SALESDETAILS}?billCode=${e.billCode}&workCode=${e.workCode}`
-      })
-    },
-    // 扫一扫
-    onCodeScan() {
-      uni.scanCode({
-        fail: err => {
-          console.log('err: ', err)
-        },
-        success: res => {
-          console.log('res: ', res)
-          if (res.errMsg != 'scanCode:ok') {
-            return
-          }
-
-          const url = res.path || res.result
-          if (url && isNumber(url)) {
-            // 扫描运单条形码
-            this.$nextTick(() => {
-              // 表情空格过滤
-              this.search = filterEmoji(filterSpace(url))
-            })
-          } else {
-            uni.showModal({
-              title: '提示',
-              content: `无法识别扫描内容`,
-              showCancel: false,
-              confirmText: '我知道了',
-              confirmColor: '#006aff',
-              success(res) {}
-            })
-          }
-        }
-      })
-    },
+    skanDetail(e) {},
     typesReset(e) {
       this.$nextTick(() => {
-        if (this.activeIndex === 0) {
-          this.afterSalesTypes = e.arr
-          this.afterSalesTypeName = e.selectStr
-        } else if (this.activeIndex === 1) {
+        if (this.activeIndex === 1) {
           this.afterSalesStatus = e.arr
           this.stateName = e.selectStr
         }
@@ -632,111 +521,6 @@ export default {
         }
         this.selectH = 0
         this.handleSearch()
-      })
-    },
-    onCancelClick(e) {
-      this.currentItem = e
-      uni.showModal({
-        title: '',
-        content: `您确定要取消该运单的${e.orderTypeName || ''}吗?`,
-        confirmText: '确认',
-        cancelText: '取消',
-        cancelColor: '#999',
-        confirmColor: '#006aff',
-        success: async res => {
-          if (res.confirm) {
-            if (this.isLoading) return
-            this.isLoading = true
-            const flag = await this.getNetWork()
-            if (flag) {
-              this.createWorkOrder(e)
-            } else {
-              this.isLoading = false
-              this.showModal({})
-            }
-          }
-        }
-      })
-    },
-    getNetWork() {
-      return new Promise((resolve, reject) => {
-        uni.getNetworkType({
-          success(res) {
-            if (res.networkType !== 'none') {
-              resolve(true)
-              return
-            }
-            resolve(false)
-          },
-          fail(err) {
-            resolve(false)
-          }
-        })
-      })
-    },
-    createWorkOrder(row) {
-      createWorkOrderApi({
-        billCode: row.billCode,
-        orderType: row.orderTypeCode,
-        cancelStatus: 1,
-        workCode: row.workCode
-      })
-        .then(res => {
-          this.isLoading = false
-          if (res.status) {
-            showTip('取消成功', '', 2000)
-            this.handleSearch()
-            return
-          }
-          this.showModal(res)
-        })
-        .catch(err => {
-          this.isLoading = false
-          this.showModal(err)
-        })
-    },
-    showModal(err) {
-      const msg = err.message || '网络异常，请稍后重试'
-      uni.showModal({
-        title: `${this.cancelText(this.currentItem)}工单创建失败`,
-        content: msg,
-        showCancel: false,
-        confirmText: '我知道了',
-        confirmColor: '#006aff',
-        success: res => {}
-      })
-    },
-    addAfterSales() {
-      uni.navigateTo({
-        url: this.$urls.CREATE_AFTER_SALE
-      })
-    },
-    addFastRefund() {
-      uni.navigateTo({
-        url: '/my/quickRefund/quickRefund'
-      })
-    },
-    closedBanner() {
-      this.$nextTick(() => {
-        this.topH = 280
-        this.isActivityWitch = !this.isActivityWitch
-      })
-    },
-    goLottery() {
-      if (!this.isLogin) return
-      const lastPage = getCurrentPages()[getCurrentPages().length - 2]
-      if (
-        lastPage &&
-        (lastPage.route === 'pagesActivity/yearActivity/index' ||
-          (lastPage.$page && lastPage.$page.fullPath === '/pagesActivity/yearActivity/index'))
-      ) {
-        uni.navigateBack({
-          delta: 1
-        })
-        return
-      }
-      uni.navigateTo({
-        url: `${this.$urls.YEARACTIVITY}?source=2`
       })
     },
     changeTipsStatus(newItem) {

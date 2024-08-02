@@ -280,23 +280,18 @@ export const PAY_TYPE_CHANNEL_OBJ = {
 
 export const abNormalTypes = [
   {
-    name: '送无人',
-    enumKey: '1',
+    name: '全部',
+    enumKey: '',
     selected: false
   },
   {
-    name: '客观因素影响，客户要求退回',
+    name: '待回复',
     enumKey: '2',
     selected: false
   },
   {
-    name: '发件网点要求退改（知悉类）',
+    name: '已回复',
     enumKey: '3',
-    selected: false
-  },
-  {
-    name: '其他',
-    enumKey: '4',
     selected: false
   }
 ]
