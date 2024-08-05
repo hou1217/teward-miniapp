@@ -45,7 +45,7 @@
     <empty
       :is-empty="isEmpty"
       empty-image="https://fscdn.zto.com/fs41/M08/6F/4B/CgRRbWajLf2ALnJqAACo-fakc_g711.png"
-      text-top="亲，未查询到停发地址"
+      text-top="目前暂无停发区域哦~"
       :text-bottom="textBottom"
     ></empty>
     <view v-if="isEmpty" class="fixed-foot">
