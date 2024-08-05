@@ -1,6 +1,7 @@
 <script>
 import { batchAnalysisAddressEnhancedApi } from '@/api/problem/index'
 import { isVirtualTelS, validateAddress } from '@/utils/util'
+
 export default {
   name: 'inputNewAddress',
   data() {
