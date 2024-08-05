@@ -43,7 +43,8 @@
         :status="status"
         :stateName="stateName"
         :stateType="stateType"
-        :afterSalesTypeName="afterSalesTypeName"
+        :typeName="typeName"
+        :typeCode="typeCode"
         :afterSalesStatus="afterSalesStatus"
         :channelType="channelType"
         :channelName="channelName"
@@ -55,12 +56,12 @@
         @switchTab="switchTab"
         @selectChannel="selectChannel"
         @selectStatus="selectStatus"
+        @selectType="selectType"
         @switchTypeByUser="switchTypeByUser"
         @hideDropdownList="hideDropdownList"
         @refreshFilterTime="refreshFilterTime"
         @reset="reset"
         @typesReset="typesReset"
-        @typesSure="typesSure"
       ></tab-list>
     </view>
     <mescroll-uni
@@ -142,7 +143,8 @@ export default {
       dateType: 'last_week',
       stateName: '回复状态',
       stateType: null,
-      afterSalesTypeName: '问题件类型',
+      typeName: '问题件类型',
+      typeCode: '',
       status: null,
       afterSalesStatus: abNormalTypes,
       afterSalesTypes: [],
@@ -276,16 +278,13 @@ export default {
         const temp = dayjs(new Date()).format('YYYY-MM-DD')
         rangeTime = [temp, temp]
       }
-      const orderType = this.afterSalesTypes.filter(item => item.selected).map(item => item.typeCode)
-      const problemTypeCode = this.afterSalesStatus.filter(item => item.selected).map(item => item.enumKey)
       const params = {
         pageSize: this.pageSize,
         pageNum: this.pageNum,
         registerStartTime: `${rangeTime[0]}`,
         registerEndTime: `${rangeTime[1]}`,
-        problemTypeCode,
-        replyType: this.stateType,
-        orderType,
+        problemTypeCode: this.typeCode,
+        replyStatus: this.stateType,
         signStatus: this.channelType === 999 ? 0 : this.channelType
       }
       if (this.search) {
@@ -361,9 +360,9 @@ export default {
     switchTab(e) {
       this.activeIndex = e
       if (e === 0) {
-        this.selectH = 185 * 4
+        this.selectH = 696
       } else if (e === 1) {
-        this.selectH = 112 * 3
+        this.selectH = 114 * 3
       } else if (e === 2) {
         if (this.dateType === 'custom') {
           this.selectH = 477 * 2
@@ -371,7 +370,7 @@ export default {
           this.selectH = 44 * 2
         }
       } else if (e === 3) {
-        this.selectH = 112 * 3
+        this.selectH = 114 * 3
       }
     },
     // 点击阴影-下拉窗消失
@@ -392,6 +391,14 @@ export default {
       this.$nextTick(() => {
         this.stateName = e.stateName
         this.stateType = e.status
+        this.selectH = e.selectH
+        this.handleSearch()
+      })
+    },
+    selectType(e){
+      this.$nextTick(() => {
+        this.typeName = e.typeName
+        this.typeCode = e.typeCode
         this.selectH = e.selectH
         this.handleSearch()
       })
@@ -503,19 +510,6 @@ export default {
     typesReset(e) {
       this.$nextTick(() => {
         if (this.activeIndex === 1) {
-          this.afterSalesStatus = e.arr
-          this.stateName = e.selectStr
-        }
-        this.selectH = 0
-        this.handleSearch()
-      })
-    },
-    typesSure(e) {
-      this.$nextTick(() => {
-        if (this.activeIndex === 0) {
-          this.afterSalesTypes = e.arr
-          this.afterSalesTypeName = e.selectStr
-        } else if (this.activeIndex === 1) {
           this.afterSalesStatus = e.arr
           this.stateName = e.selectStr
         }

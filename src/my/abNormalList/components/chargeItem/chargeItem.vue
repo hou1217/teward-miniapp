@@ -28,7 +28,7 @@
           <view class="item-name">无需回复原因:</view>
           <view class="item-txt">{{ item.noReplyReason }}</view>
         </view>
-        <view v-if="item.problemExpressReason" class="latest-pro">
+        <!-- <view v-if="item.problemExpressReason" class="latest-pro">
           <view class="circle">
             <view class="circle-dot"></view>
             <view class="circle-line"></view>
@@ -37,7 +37,7 @@
             <view class="pre-txt ellipsis">{{ item.processNodeMessages }}</view>
             <view class="pre-time">{{ item.processNodeTime }}</view>
           </view>
-        </view>
+        </view> -->
       </view>
       <view v-if="item.workStatus" class="topView-right">
         <view class="topView-right-status">{{ item.workStatus }}</view>

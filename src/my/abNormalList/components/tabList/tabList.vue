@@ -1,7 +1,7 @@
 <template>
   <view class="tab">
     <view class="tab-one" :class="activeIndex === 0 ? 'active-color' : ''" @tap="switchTab(0)">
-      <text class="tab-one-txt">{{ afterSalesTypeName }}</text>
+      <text class="tab-one-txt">{{ typeName }}</text>
       <view class="arrow" :class="activeIndex === 0 ? 'arrow-up' : ''"></view>
     </view>
     <view class="tab-one" :class="activeIndex === 1 ? 'active-color' : ''" @tap="switchTab(1)">
@@ -28,7 +28,7 @@
             :key="index"
             class="tui-item"
             :data-index="index"
-            @tap.stop="selectAfterSalesType"
+            @tap.stop="selectType"
           >
             <text class="tui-item-txt">{{ item.typeName }}</text>
             <image
@@ -38,10 +38,6 @@
               mode="aspectFit"
             />
           </view>
-        </view>
-        <view class="after-btns">
-          <view class="after-btns-some after-btns-reset" @click="typesReset"><span>重置</span></view>
-          <view class="after-btns-some after-btns-sure" @click="typesSure"><span>确定</span></view>
         </view>
       </block>
       <block v-if="activeIndex === 1">
@@ -144,14 +140,6 @@ export default {
       type: String,
       default: '问题件状态'
     },
-    afterSalesTypeName: {
-      type: String,
-      default: '问题件类型'
-    },
-    afterSalesTypeSelectCode: {
-      type: String,
-      default: ''
-    },
     status: {
       type: Number,
       default: null
@@ -164,13 +152,21 @@ export default {
       type: Array,
       default: () => []
     },
+    typeCode: {
+      type: String,
+      default: ''
+    },
+    typeName: {
+      type: String,
+      default: '问题件类型'
+    },
     afterSalesStatus: {
       type: Array,
       default: () => []
     },
     channelType: {
       type: String,
-      default: null
+      default: ''
     },
     channelName: {
       type: String,
@@ -178,7 +174,7 @@ export default {
     },
     stateType: {
       type: String,
-      default: null
+      default: ''
     }
   },
   data() {
@@ -234,7 +230,8 @@ export default {
   watch: {
     afterSalesTypes: {
       handler(newValue, oldValue) {
-        this.salesTypes = JSON.parse(JSON.stringify(newValue))
+        const salesTypes = JSON.parse(JSON.stringify(newValue))
+        this.salesTypes = [{typeCode: '',typeName: '全部',selected: 'true'}, ...salesTypes]
       },
       immediate: true,
       deep: true
@@ -258,7 +255,8 @@ export default {
     }
   },
   created() {
-    this.salesTypes = JSON.parse(JSON.stringify(this.afterSalesTypes))
+    const salesTypes = JSON.parse(JSON.stringify(this.afterSalesTypes))
+    this.salesTypes = [{typeCode: '',typeName: '全部', selected: 'true'}, ...salesTypes]
     this.statusArr = JSON.parse(JSON.stringify(this.afterSalesStatus))
     this.handleChannel(this.channelType)
     this.setTimeTab(this.type)
@@ -267,6 +265,23 @@ export default {
   methods: {
     switchTab(e) {
       this.$emit('switchTab', e)
+    },
+    selectType(e) {
+      const index = e.currentTarget.dataset.index
+      const arr = this.salesTypes
+      let typeCode = null
+      for (let i = 0; i < arr.length; i++) {
+        if (i === index) {
+          arr[i].selected = true
+          typeCode = arr[i].typeCode
+        } else {
+          arr[i].selected = false
+        }
+      }
+      this.salesTypes = arr
+      const typeName = arr[index].typeName
+      const selectH = 0
+      this.$emit('selectType', { typeName, selectH, typeCode })
     },
     selectStatus(e) {
       const index = e.currentTarget.dataset.index
@@ -351,74 +366,6 @@ export default {
       }
       this.setTimeTab(e)
       this.$emit('switchTypeByUser', e)
-    },
-    selectAfterSalesType(e) {
-      const index = e.currentTarget.dataset.index
-      const arr = this.salesTypes
-      for (let i = 0; i < arr.length; i++) {
-        if (i === index) {
-          arr[i].selected = !arr[i].selected
-        }
-      }
-      this.salesTypes = arr
-    },
-    typesReset() {
-      const arr = this.salesTypes
-      for (let i = 0; i < arr.length; i++) {
-        arr[i].selected = false
-      }
-      this.salesTypes = arr
-      this.$emit('typesReset', { arr, selectStr: '售后类型' })
-    },
-    typesSure() {
-      const arr = this.salesTypes
-      let isSelected = false
-      let selectStr = ''
-      for (let i = 0; i < arr.length; i++) {
-        if (arr[i].selected) {
-          isSelected = true
-          selectStr = `${selectStr + arr[i].typeName}、`
-        }
-      }
-      selectStr = selectStr.substring(0, selectStr.length - 1)
-      if (!isSelected) {
-        uni.showToast({
-          title: '请选择问题件类型',
-          icon: 'none',
-          duration: 1500
-        })
-        return
-      }
-      this.$emit('typesSure', { arr, selectStr })
-    },
-    statusReset() {
-      const arr = this.statusArr
-      for (let i = 0; i < arr.length; i++) {
-        arr[i].selected = false
-      }
-      this.statusArr = arr
-      this.$emit('typesReset', { arr, selectStr: '问题件状态' })
-    },
-    statusSure() {
-      const arr = this.statusArr
-      let isSelected = false
-      let selectStr = ''
-      for (let i = 0; i < arr.length; i++) {
-        if (arr[i].selected) {
-          isSelected = true
-          selectStr = `${selectStr + arr[i].name}、`
-        }
-      }
-      selectStr = selectStr.substring(0, selectStr.length - 1)
-      if (!isSelected) {
-        uni.showToast({
-          title: '请选择问题件类型',
-          icon: 'none',
-          duration: 1500
-        })
-        return
-      }
-      this.$emit('typesSure', { arr, selectStr })
     },
     setTimeTab(type) {
       const arr = this.dateTypeList
@@ -576,7 +523,7 @@ export default {
     }
     .types {
       width: 100%;
-      max-height: 590rpx;
+      max-height: 684rpx;
       overflow: auto;
     }
     .typesTabs {
