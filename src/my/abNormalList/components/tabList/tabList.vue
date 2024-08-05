@@ -138,7 +138,11 @@ export default {
     },
     stateName: {
       type: String,
-      default: '问题件状态'
+      default: '待回复'
+    },
+    stateType: {
+      type: String,
+      default: '2'
     },
     status: {
       type: Number,
@@ -169,10 +173,6 @@ export default {
       default: ''
     },
     channelName: {
-      type: String,
-      default: ''
-    },
-    stateType: {
       type: String,
       default: ''
     }
@@ -279,7 +279,7 @@ export default {
         }
       }
       this.salesTypes = arr
-      const typeName = arr[index].typeName
+      const typeName = arr[index].typeName === '全部' ? '问题件类型' : arr[index].typeName
       const selectH = 0
       this.$emit('selectType', { typeName, selectH, typeCode })
     },
@@ -296,7 +296,7 @@ export default {
         }
       }
       this.statusArr = arr
-      const stateName = arr[index].name
+      const stateName = arr[index].name === '全部' ? '问题件状态' : arr[index].typeName
       const selectH = 0
       this.$emit('selectStatus', { stateName, selectH, status })
     },
