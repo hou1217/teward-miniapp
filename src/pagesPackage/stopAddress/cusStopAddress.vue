@@ -36,7 +36,7 @@
       <scroll-view scroll-y :scroll-top="scrollTop" class="search-address-info">
         <view class="search-address-info-header">{{ selectProvince.label }}（{{ selectProvince.value.length }}）</view>
         <view class="search-address-info-list">
-          <view class="search-address-info-col" v-for="(item2, index2) in selectProvince.value" :key="index2">
+          <view v-for="(item2, index2) in selectProvince.value" :key="index2" class="search-address-info-col">
             {{ item2.province + ' - ' + item2.city + ' - ' + item2.county }}{{ item2.street ? item2.street : '' }}
           </view>
         </view>
