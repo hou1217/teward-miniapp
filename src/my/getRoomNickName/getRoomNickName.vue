@@ -51,11 +51,13 @@ export default {
           if (res.result && res.result.nickName) {
             const range = [date, date]
             uni.redirectTo({
-              url: `/my/afterSalesList/index?from=workList&range=${range}`
+              url: `/my/afterSalesList/index?from=workList&range=${range}&groupId=${this.options.groupId || ''}`
             })
           } else {
             uni.redirectTo({
-              url: `/my/getRoomNickName/getRoomNickName?action=${this.options.action}&wxRoomId=${this.options.wxRoomId}&wxRoomName=${this.options.wxRoomName}&date=${date}`
+              url: `/my/getRoomNickName/getRoomNickName?action=${this.options.action}&wxRoomId=${
+                this.options.wxRoomId
+              }&wxRoomName=${this.options.wxRoomName}&date=${date}&groupId=${this.options.groupId || ''}`
             })
           }
         } else {
@@ -70,8 +72,6 @@ export default {
       this.canTap = true
       this.nickName = e.detail.value.nickName
       getApp().globalData.zcatTrack('上报昵称', this.nickName)
-      console.log(e)
-      console.log('this.nickName2', this.nickName)
       if (!this.nickName) {
         this.canTap = false
         uni.showToast({

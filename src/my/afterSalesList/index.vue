@@ -217,7 +217,8 @@ export default {
       isLoading: false,
       total: 0,
       isFistLoading: true,
-      topH: 180
+      topH: 180,
+      groupId: ''
     }
   },
   computed: {
@@ -244,6 +245,16 @@ export default {
     if (options.search) {
       this.search = options.search
     }
+    if (options.from === 'afterSales') {
+      getApp().globalData.zcatTrack('微信群聊--售后列表--我发起的')
+    }
+    if (options.from === 'workList') {
+      if (options.groupId) {
+        getApp().globalData.zcatTrack('微信群聊--工单列表--我发起的')
+      } else {
+        getApp().globalData.zcatTrack('微信群聊--工单列表--查看本群工单详情--全部')
+      }
+    }
     if (options.range) {
       this.activeIndex = 2
       const obj = this.typeFilter('custom', options.range.split(','), 0)
@@ -252,7 +263,12 @@ export default {
       this.btnText = obj.text
       this.range = JSON.parse(JSON.stringify(obj.date))
       this.dateType = 'custom'
+      if (options.groupId) {
+        this.channelType = null
+        this.channelName = '全部'
+      }
     }
+    this.groupId = options.groupId || ''
     this.platform = getPlatform()
   },
   async onShow() {
@@ -355,6 +371,7 @@ export default {
         orderStatus,
         orderType,
         orderSourceList,
+        groupId: this.groupId,
         mine: this.mine
       }
       if (this.search) {
