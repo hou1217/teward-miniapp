@@ -91,7 +91,7 @@ export const menu = {
     icon: 'https://fscdn.zto.com/fs41/M06/71/47/CgRRbWSRMgWAYqUwAAAGXkVm7LA107.png',
     title: '问题件',
     detail: '',
-    url: '/pagesPackage/my-problem/index',
+    url: '/my/abNormalList/index',
     guideUrl: '/my/guide/my-promble/index',
     oldKey: 'olduser-problem',
     eventId: 'home_my_promble'
