@@ -395,7 +395,7 @@ export default {
         this.handleSearch()
       })
     },
-    selectType(e){
+    selectType(e) {
       this.$nextTick(() => {
         this.typeName = e.typeName
         this.typeCode = e.typeCode

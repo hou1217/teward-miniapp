@@ -231,7 +231,7 @@ export default {
     afterSalesTypes: {
       handler(newValue, oldValue) {
         const salesTypes = JSON.parse(JSON.stringify(newValue))
-        this.salesTypes = [{typeCode: '',typeName: '全部',selected: 'true'}, ...salesTypes]
+        this.salesTypes = [{ typeCode: '', typeName: '全部', selected: 'true' }, ...salesTypes]
       },
       immediate: true,
       deep: true
@@ -256,7 +256,7 @@ export default {
   },
   created() {
     const salesTypes = JSON.parse(JSON.stringify(this.afterSalesTypes))
-    this.salesTypes = [{typeCode: '',typeName: '全部', selected: 'true'}, ...salesTypes]
+    this.salesTypes = [{ typeCode: '', typeName: '全部', selected: 'true' }, ...salesTypes]
     this.statusArr = JSON.parse(JSON.stringify(this.afterSalesStatus))
     this.handleChannel(this.channelType)
     this.setTimeTab(this.type)
