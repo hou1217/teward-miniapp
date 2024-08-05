@@ -46,7 +46,7 @@
     </view>
     <view class="bottomView">
       <view class="detail" @tap="skanDetail"><text>查看详情</text></view>
-      <view class="detail replybtn"><text>回复</text></view>
+      <view v-if="item.businessReply === 1" class="detail replybtn"><text>回复</text></view>
     </view>
   </view>
 </template>
