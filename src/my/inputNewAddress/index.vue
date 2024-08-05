@@ -1,6 +1,6 @@
 <script>
 import { batchAnalysisAddressEnhancedApi } from '@/api/problem/index'
-
+import { isVirtualTelS, validateAddress } from '@/utils/util'
 export default {
   name: 'inputNewAddress',
   data() {
@@ -39,6 +39,47 @@ export default {
         !this.address.receiverName
       )
         return
+      const address = this.address.receiverAddress
+      let msg = ''
+
+      if (!address) {
+        msg = '请填写详细地址'
+      } else if (!address || !address.match(/[\u2E80-\uFE4F]/g) || address.match(/[\u2E80-\uFE4F]/g).length < 4) {
+        msg = '详细地址至少输入4个汉字'
+      } else if (address && address.match(/[\u2E80-\uFE4F]/g).length > 50) {
+        msg = '详细地址不能超过50位字符'
+      }
+      const { receiveProv, receiveCity, receiveDistrict } = this.address
+      if (!receiveProv || receiveCity === '市' || !receiveCity || !receiveDistrict || receiveDistrict === '区') {
+        msg = '请选择省市区'
+      } else {
+        const validateRes = validateAddress(receiveProv, receiveCity, receiveDistrict)
+        if (validateRes) {
+          msg = `请选择正确的${validateRes}信息`
+        }
+      }
+      const reg = /^[1][3-9]\d{9}$|^([6|9])\d{7}$|^[0][9]\d{8}$|^[6]([8|6])\d{5}$|^(\d{11})([-*])(\d{4})$|^((\d{7,8})|([0]\d{2,3})(-|\*?)(\d{7,8})|([0]\d{2,3})(-|\*?)(\d{7,8})(-|\*)(\d{1,4})|(\d{7,8})(-|\*)(\d{1,4}))$|^(0\d{2,3})?(-?)400\d{7}$|^(0\d{2,3})?(-?)800\d{7}$/
+      const phone = this.address.receiverMobile
+      if (!phone) {
+        msg = '请填写手机号'
+      } else if (!isVirtualTelS(phone) && !reg.test(phone)) {
+        msg = '手机号格式有误'
+        getApp().globalData.zcatTrack('手机号格式有误', phone)
+      }
+      const name = this.address.receiverName
+      if (!name) {
+        msg = '请填写姓名'
+      } else if (name && name.length > 16) {
+        msg = '姓名不能超过16个字'
+      }
+      if (msg) {
+        uni.showToast({
+          title: msg,
+          icon: 'none',
+          mask: true
+        })
+        return
+      }
       const lastPage = getCurrentPages()[getCurrentPages().length - 2]
       lastPage.$vm.addressSelectChange(this.address)
       uni.navigateBack({

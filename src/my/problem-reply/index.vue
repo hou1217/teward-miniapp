@@ -42,8 +42,8 @@
               class="input-area"
             >
               <view class="point"></view>
-              <view v-for="(item2, index2) in item.childAttributes" :key="index2" class="input-list">
-                <template v-if="showSender">
+              <template v-if="showSender">
+                <view class="input-list">
                   <view class="sender-person">
                     <view class="sender-person-text"> 发件人：{{ senderPerson }} </view>
                     <image
@@ -56,22 +56,26 @@
                       @tap="decryptSender"
                     />
                   </view>
-                </template>
-                <template v-else-if="showSenderSiteName">
+                </view>
+              </template>
+              <template v-else-if="showSenderSiteName">
+                <view class="input-list">
                   <view class="sender-person">
                     <view class="sender-person-text">
                       发件网点：{{ replyConfig.problemBillExtendDTO.sendSiteName }}
                     </view>
                   </view>
-                </template>
-                <template v-else>
+                </view>
+              </template>
+              <template v-else>
+                <view v-for="(item2, index2) in item.childAttributes" :key="index2" class="input-list">
                   <view class="input-list-col">
                     <input
-                      v-if="item2.type === 2"
+                      v-if="item2.type === 2 || item2.type === 6"
                       v-model="item2.value"
                       class="child-input"
                       type="text"
-                      :placeholder="`请输入${item2.attributeName}`"
+                      :placeholder="`请输入${item2.type === 2 ? item2.attributeName : ''}`"
                     />
                     <view v-if="item2.type === 1" class="select-open-area" @tap="showSelectPop(item2, index2)">
                       <view class="left-text" :class="item2.selectIndex ? '' : 'placeholder'">{{
@@ -94,7 +98,7 @@
                       <view class="left-text" :class="selectCity ? '' : 'placeholder'">{{
                         selectCity
                           ? `${selectCity.receiverName}${selectCity.receiverMobile}${selectCity.receiveProv}${selectCity.receiveCity}${selectCity.receiveDistrict}${selectCity.receiverAddress}`
-                          : `请选择${item2.attributeName}`
+                          : `请输入新地址`
                       }}</view>
                       <view class="right-icon">
                         <image
@@ -104,8 +108,8 @@
                       </view>
                     </view>
                   </view>
-                </template>
-              </view>
+                </view>
+              </template>
             </view>
           </view>
         </view>
@@ -311,6 +315,8 @@ export default {
         : {}
       const returnToSender = questionReplySpecialCode.returnToSender || []
       const returnToSenderSite = questionReplySpecialCode.returnToSenderSite || []
+      console.log('returnToSender', returnToSender)
+      console.log('option.code', option.code)
       this.showSender = returnToSender.includes(option.code)
       this.showSenderSiteName = returnToSenderSite.includes(option.code)
       console.log('this.showSender===', this.showSender)

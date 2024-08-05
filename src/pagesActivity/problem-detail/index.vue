@@ -12,13 +12,13 @@
       </view>
       <view class="express-detail">
         <view class="send-info">
-          <view class="province">{{ orderInfo.billTackInfoDTO.sendCity }}</view>
-          <view class="name">{{ orderInfo.billTackInfoDTO.sendName }}</view>
+          <view class="province ellipsis">{{ orderInfo.billTackInfoDTO.sendCity }}</view>
+          <view class="name ellipsis">{{ orderInfo.billTackInfoDTO.sendName }}</view>
         </view>
         <image class="arrow-img" src="https://fscdn.zto.com/fs8/M00/72/EF/CgRUnWaonG-AMm3pAAAEPInWWpA636.png"></image>
         <view class="receive-info">
-          <view class="province">{{ orderInfo.billTackInfoDTO.receiveCity }}</view>
-          <view class="name">{{ orderInfo.billTackInfoDTO.receiveName }}</view>
+          <view class="province ellipsis">{{ orderInfo.billTackInfoDTO.receiveCity }}</view>
+          <view class="name ellipsis">{{ orderInfo.billTackInfoDTO.receiveName }}</view>
         </view>
       </view>
     </view>
@@ -45,7 +45,7 @@
           </view>
           <view class="record-col-right" :class="index === 0 ? 'select' : ''">
             <view class="col-title">{{
-              item.sendPartyType === 0 ? `网点回复（${item.sendSiteName}）` : '我的回复'
+              item.sendPartyType === 0 ? `网点回复（${item.sendSiteName}）` : `商家回复（${item.sendUserName}）`
             }}</view>
             <view class="col-content">{{ item.sendContent }}</view>
             <view class="col-time">{{ item.sendDate }}</view>
@@ -264,6 +264,12 @@ export default {
       font-size: 28rpx;
       color: #576176;
       padding-bottom: 6rpx;
+      text-overflow: ellipsis;
+      overflow: hidden;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      word-break: break-all;
     }
   }
   .express-info {
@@ -282,10 +288,12 @@ export default {
           font-size: 32rpx;
           font-weight: 600;
           color: #333333;
+          width: 210rpx;
         }
         .name {
           padding-top: 20rpx;
           font-size: 26rpx;
+          width: 210rpx;
           color: #999999;
         }
       }
