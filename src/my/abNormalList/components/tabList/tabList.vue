@@ -30,11 +30,11 @@
             :data-index="index"
             @tap.stop="selectType"
           >
-            <text class="tui-item-txt">{{ item.typeName }}</text>
+            <text class="tui-item-txt" :class="{'active':item.selected}">{{ item.typeName }}</text>
             <image
               v-if="item.selected"
               class="tui-item-img"
-              src="https://fscdn.zto.com/fs41/M09/8D/C1/CgRReWQRkzaAYfcTAAAHI10q32Y713.png"
+              src="https://fscdn.zto.com/fs41/M0B/6D/04/CgRReWawLKuACd1FAAAD53c0DMg245.png"
               mode="aspectFit"
             />
           </view>
@@ -49,11 +49,11 @@
             :data-index="index"
             @tap.stop="selectStatus"
           >
-            <text class="tui-item-txt">{{ item.name }}</text>
+            <text class="tui-item-txt" :class="{'active':item.selected}">{{ item.name }}</text>
             <image
               v-if="item.selected"
               class="tui-item-img"
-              src="https://fscdn.zto.com/fs41/M09/8D/C1/CgRReWQRkzaAYfcTAAAHI10q32Y713.png"
+              src="https://fscdn.zto.com/fs41/M0B/6D/04/CgRReWawLKuACd1FAAAD53c0DMg245.png"
               mode="aspectFit"
             />
           </view>
@@ -90,11 +90,11 @@
           :data-index="index"
           @tap.stop="selectChannel"
         >
-          <text class="tui-item-txt">{{ item.name }}</text>
+          <text class="tui-item-txt" :class="{'active':item.selected}">{{ item.name }}</text>
           <image
             v-if="item.selected"
             class="tui-item-img"
-            src="https://fscdn.zto.com/fs41/M09/8D/C1/CgRReWQRkzaAYfcTAAAHI10q32Y713.png"
+            src="https://fscdn.zto.com/fs41/M0B/6D/04/CgRReWawLKuACd1FAAAD53c0DMg245.png"
             mode="aspectFit"
           />
         </view>
@@ -162,7 +162,7 @@ export default {
     },
     typeName: {
       type: String,
-      default: '问题件类型'
+      default: '类型'
     },
     afterSalesStatus: {
       type: Array,
@@ -279,7 +279,7 @@ export default {
         }
       }
       this.salesTypes = arr
-      const typeName = arr[index].typeName === '全部' ? '问题件类型' : arr[index].typeName
+      const typeName = arr[index].typeName === '全部' ? '类型' : arr[index].typeName
       const selectH = 0
       this.$emit('selectType', { typeName, selectH, typeCode })
     },
@@ -296,7 +296,7 @@ export default {
         }
       }
       this.statusArr = arr
-      const stateName = arr[index].name === '全部' ? '问题件状态' : arr[index].typeName
+      const stateName = arr[index].name === '全部' ? '回复状态' : arr[index].name
       const selectH = 0
       this.$emit('selectStatus', { stateName, selectH, status })
     },
@@ -313,7 +313,7 @@ export default {
         }
       }
       this.channelArr = arr
-      const channelName = arr[index].name
+      const channelName = arr[index].name === '全部' ? '是否回复' : arr[index].name
       const selectH = 0
       this.$emit('selectChannel', { channelName, selectH, channel })
     },
@@ -607,6 +607,9 @@ export default {
         border-bottom: none;
       }
       .tui-item-txt {
+        &.active{
+          color: #006aff;
+        }
       }
       .tui-item-img {
         width: 32rpx;
@@ -660,7 +663,7 @@ export default {
     .option-list-inner {
       padding: 10rpx 20rpx;
       display: flex;
-      justify-content: space-between;
+      justify-content: flex-start;
       align-items: center;
       overflow: visible;
     }

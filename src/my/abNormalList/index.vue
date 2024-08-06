@@ -141,15 +141,15 @@ export default {
       selectH: 0,
       btnText: '近7天',
       dateType: 'last_week',
-      stateName: '问题件状态',
+      stateName: '回复状态',
       stateType: '2',
-      typeName: '问题件类型',
+      typeName: '类型',
       typeCode: '',
       status: null,
       afterSalesStatus: abNormalTypes,
       afterSalesTypes: [],
       channelType: null,
-      channelName: '签收状态',
+      channelName: '是否签收',
       range: [
         dayjs(new Date())
           .add(-6, 'day')
