@@ -152,6 +152,7 @@ export default {
     choiceSiteClick(item) {
       if (item.siteCode === this.choiceSite.siteCode) return
       this.$emit('changeChoice', item)
+      this.close()
     },
     // 打开弹框
     open() {

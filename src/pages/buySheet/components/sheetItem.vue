@@ -13,10 +13,12 @@
       <view class="content-de">{{ item.eleNo }}</view> -->
       <view class="content-title">
         <span>{{ item.shopOne }}</span
-        ><span v-if="item.shopTwo" class="content-title-active">{{ item.shopTwo }}</span
+        ><span v-if="item.shopTwo" class=" content-title-active">{{ item.shopTwo }}</span
         ><span>{{ item.shopThree }}</span
         ><span>-</span
-        ><span :class="item.shopTwo && item.isHightSite ? 'content-title-active' : ''"> {{ item.siteName || '' }}</span>
+        ><span class="ellipsis" :class="item.shopTwo && item.isHightSite ? 'content-title-active' : ''">
+          {{ item.siteName || '' }}</span
+        >
       </view>
       <view class="content-de">
         <span>{{ item.eleOne }}</span
@@ -104,7 +106,7 @@ export default {
     flex: 1;
     margin-left: 8rpx;
     .content-title {
-      width: 450rpx;
+      width: 530rpx;
       height: 32rpx;
       font-size: 28rpx;
       font-weight: 400;
@@ -118,6 +120,14 @@ export default {
       overflow: hidden;
       /* 省略超出盒子的文本 */
       text-overflow: ellipsis;
+      .ellipsis {
+        /* 强制转换成一行显示 */
+        white-space: nowrap;
+        /* 去除超出盒子的文本 */
+        overflow: hidden;
+        /* 省略超出盒子的文本 */
+        text-overflow: ellipsis;
+      }
       .content-title-active {
         color: #006aff;
       }
