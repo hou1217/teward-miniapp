@@ -81,8 +81,8 @@
                 v-for="(item, index) in cityAreaArray[currentIndex]"
                 :key="index"
                 class="index"
-                @tap="goIndexView(index)"
                 :style="currentIdex === index ? `background:${indexActiveColor};color:white` : ''"
+                @tap="goIndexView(index)"
               >
                 {{ item.name }}
               </view>
