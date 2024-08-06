@@ -29,7 +29,6 @@
   </send-popup>
 </template>
 <script>
-const app = getApp()
 export default {
   props: {
     pro: {

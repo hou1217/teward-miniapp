@@ -849,7 +849,7 @@ export default {
       .dotted {
         flex: 1;
         height: 2rpx;
-        border-bottom: 2rpx dotted #e6e6e6;
+        border-bottom: 2rpx dotted #f5f8fc;
       }
     }
   }

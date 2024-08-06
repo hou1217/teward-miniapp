@@ -203,7 +203,7 @@ export default {
       selectProvince: {},
       canCopy: true,
       collapseValue: ['0', '1'],
-      isEmpty: true,
+      isEmpty: false,
       leftCanvas: '-750rpx',
       canvasWidth: '750rpx',
       canvasHeight: '600rpx',
@@ -260,7 +260,7 @@ export default {
         streetCode: ''
       }
       this.closeStatusPop()
-      if (this.list[this.selectIndex] === '全部') {
+      if (this.selectIndex === '') {
         this.getList()
       } else {
         this.queryTodayAddOrRelieveService()
@@ -660,9 +660,13 @@ export default {
       align-items: center;
       .copy-btn {
         border-radius: 44rpx;
-        background-color: #006aff;
-        color: #ffffff;
+        background-color: #ffffff;
+        border: 1rpx solid #e0e1e3;
+        color: #1f2835;
         font-size: 32rpx;
+        &:after {
+          border: none;
+        }
       }
       button {
         width: 100%;
@@ -823,7 +827,7 @@ export default {
     }
     .search-province {
       width: 234rpx;
-      background-color: #f5f5f6;
+      background-color: #f5f8fc;
       .province-name {
         padding: 38rpx 32rpx;
         font-size: 28rpx;
