@@ -247,7 +247,11 @@ export default {
     },
     confirmStatus(e) {
       console.log(e)
-      this.selectIndex = e
+      if (e === 0) {
+        this.selectIndex = ''
+      } else {
+        this.selectIndex = e
+      }
       this.address = ''
       this.addressForm = {
         provinceCode: '',
@@ -380,7 +384,7 @@ export default {
       let value = ''
       const resultList = this.resultList || []
       resultList.forEach(item => {
-        value += `${item.province}\t${item.city}\t${item.county}\t${item.street}\r\n`
+        value += `${item.province}\t${item.city || ''}\t${item.county || ''}\t${item.street || ''}\r\n`
       })
       utils.copyValue(value)
     },
