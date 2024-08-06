@@ -24,6 +24,10 @@
           <view class="item-name">登记时间:</view>
           <view class="item-txt">{{ item.registerTime ? item.registerTime : '-' }}</view>
         </view>
+        <view v-if="item.deadlineTime" class="item itemTop">
+          <view class="item-name">最佳处理时间:</view>
+          <view class="item-txt">{{ item.deadlineTime ? item.deadlineTime : '-' }}前</view>
+        </view>
         <view v-if="item.noReplyReason" class="item itemTop">
           <view class="item-name">无需回复原因:</view>
           <view class="item-txt">{{ item.noReplyReason }}</view>
