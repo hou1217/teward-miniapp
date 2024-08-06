@@ -509,12 +509,12 @@ export default {
     // 查看详情
     skanDetail(e) {
       uni.navigateTo({
-        url:`/pagesActivity/problem-detail/index?problemNo=${e.problemNo}`
+        url: `/pagesActivity/problem-detail/index?problemNo=${e.problemNo}`
       })
     },
-    onReply(e){
+    onReply(e) {
       uni.navigateTo({
-        url:`/my/problem-reply/index?problemNo=${e.problemNo}&problemTypeCode=${e.problemTypeCode}`
+        url: `/my/problem-reply/index?problemNo=${e.problemNo}&problemTypeCode=${e.problemTypeCode}`
       })
     },
     typesReset(e) {
