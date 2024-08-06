@@ -140,7 +140,10 @@ export default {
       if (this.currentIndex === index) return
       const objModel = {
         keyword: this.nameValue,
-        currentIndex: index
+        currentIndex: index,
+        showMul: this.showMul,
+        isFocus: this.isFocus,
+        siteChecked: this.siteChecked
       }
       this.$emit('input', objModel)
     },
@@ -152,6 +155,9 @@ export default {
       // console.log('-----seachSheetChange:', val)
       const objModel = {
         keyword: val,
+        showMul: this.showMul,
+        isFocus: this.isFocus,
+        siteChecked: this.siteChecked,
         currentIndex: this.currentIndex
       }
       this.$emit('input', objModel)
@@ -162,7 +168,9 @@ export default {
       const objModel = {
         keyword: this.nameValue,
         currentIndex: this.currentIndex,
-        isFocus: this.isFocus
+        isFocus: this.isFocus,
+        showMul: this.showMul,
+        siteChecked: this.siteChecked
       }
       this.$emit('focusInput', objModel)
     },
@@ -172,6 +180,8 @@ export default {
       const objModel = {
         keyword: this.nameValue,
         currentIndex: this.currentIndex,
+        showMul: this.showMul,
+        siteChecked: this.siteChecked,
         isFocus: this.isFocus
       }
       this.$emit('focusInput', objModel)
@@ -180,6 +190,8 @@ export default {
       const objModel = {
         keyword: this.nameValue,
         currentIndex: this.currentIndex,
+        showMul: this.showMul,
+        siteChecked: this.siteChecked,
         isFocus: this.isFocus
       }
       this.$emit('input', objModel)
@@ -187,7 +199,10 @@ export default {
     clearWaybill() {
       const objModel = {
         keyword: '',
-        currentIndex: this.currentIndex
+        currentIndex: this.currentIndex,
+        showMul: this.showMul,
+        siteChecked: this.siteChecked,
+        isFocus: this.isFocus
       }
       this.$emit('input', objModel)
     }
