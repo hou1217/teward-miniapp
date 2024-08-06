@@ -8,7 +8,7 @@
       <text class="tab-one-txt">{{ stateName }}</text>
       <view class="arrow" :class="activeIndex === 1 ? 'arrow-up' : ''"></view>
     </view>
-    <view class="tab-two" :class="activeIndex === 3 ? 'active-color' : ''" @tap="switchTab(3)">
+    <view class="tab-one" :class="activeIndex === 3 ? 'active-color' : ''" @tap="switchTab(3)">
       {{ channelName }}
       <view class="arrow" :class="activeIndex === 3 ? 'arrow-up' : ''"></view>
     </view>
@@ -30,7 +30,7 @@
             :data-index="index"
             @tap.stop="selectType"
           >
-            <text class="tui-item-txt" :class="{'active':item.selected}">{{ item.typeName }}</text>
+            <text class="tui-item-txt" :class="{ active: item.selected }">{{ item.typeName }}</text>
             <image
               v-if="item.selected"
               class="tui-item-img"
@@ -49,7 +49,7 @@
             :data-index="index"
             @tap.stop="selectStatus"
           >
-            <text class="tui-item-txt" :class="{'active':item.selected}">{{ item.name }}</text>
+            <text class="tui-item-txt" :class="{ active: item.selected }">{{ item.name }}</text>
             <image
               v-if="item.selected"
               class="tui-item-img"
@@ -90,7 +90,7 @@
           :data-index="index"
           @tap.stop="selectChannel"
         >
-          <text class="tui-item-txt" :class="{'active':item.selected}">{{ item.name }}</text>
+          <text class="tui-item-txt" :class="{ active: item.selected }">{{ item.name }}</text>
           <image
             v-if="item.selected"
             class="tui-item-img"
@@ -607,7 +607,7 @@ export default {
         border-bottom: none;
       }
       .tui-item-txt {
-        &.active{
+        &.active {
           color: #006aff;
         }
       }
