@@ -81,8 +81,8 @@
                 v-for="(item, index) in cityAreaArray[currentIndex]"
                 :key="index"
                 class="index"
-                @tap="goIndexView(index)"
                 :style="currentIdex === index ? `background:${indexActiveColor};color:white` : ''"
+                @tap="goIndexView(index)"
               >
                 {{ item.name }}
               </view>
@@ -124,7 +124,7 @@ export default {
       cityData: {},
       cityAreaArray: [],
       selectIndexArr: [],
-      indicatorStyleLeft: 96,
+      indicatorStyleLeft: 76,
 
       currentIdex: null, // 当前索引
       currentScrollIntoView: '', // 位移元素(由于跳转元素不在一个页面中，再加上uni不能动态slot) 故用scrollTop替代
@@ -402,7 +402,7 @@ export default {
           data => {
             // console.log('changeIndicator1',data)
             const width0 = this.rpxToPx(160)
-            const start0 = this.rpxToPx(96)
+            const start0 = this.rpxToPx(76)
             const itemWidth = data[index].width
             const itemCenterX = start0 + index * width0 + itemWidth / 2
             const left = itemCenterX - indicatorWidth / 2
@@ -582,7 +582,7 @@ export default {
     display: flex;
     justify-content: flex-start;
     align-items: center;
-    padding: 20rpx 20rpx 20rpx 100rpx;
+    padding: 20rpx 20rpx 20rpx 80rpx;
     position: relative;
     box-sizing: border-box;
     .select_top_item {
@@ -594,7 +594,7 @@ export default {
       position: absolute;
       width: 82rpx;
       height: 6rpx;
-      left: 96rpx;
+      left: 76rpx;
       bottom: 0;
       transition: left 0.5s ease;
       background-image: url(https://fscdn.zto.com/fs41/M0B/E3/A7/CgRRbWVUm6KAEYwHAAAAv0iej8I717.png);
@@ -721,10 +721,8 @@ export default {
         }
         .address_item {
           .address_item_sub {
-            height: 68rpx;
+            padding: 16rpx 0 16rpx 80rpx;
             font-size: 28rpx;
-            line-height: 68rpx;
-            padding-left: 80rpx;
             position: relative;
             .zimu {
               position: absolute;
