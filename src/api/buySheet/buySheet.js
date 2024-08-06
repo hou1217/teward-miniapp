@@ -139,5 +139,9 @@ export const queryWxRoomDailyQuantityApi = params => {
 export const pageSiteInfoApi = params => {
   return invokeAuthenticateMore(`${ENV_CONFIG.baseUrl}/site/pageSiteInfo`, { data: params }, '1')
 }
+// 
+export const queryBalanceApi = params => {
+  return invokeAuthenticateMore(`${ENV_CONFIG.baseUrl}/electronicAccount/queryBalance`, { data: params }, '1')
+}
 
 
