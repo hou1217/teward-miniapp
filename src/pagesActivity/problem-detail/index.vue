@@ -106,7 +106,7 @@ export default {
     }
   },
   onLoad(options) {
-    this.problemNo = options.problemNo || 'P1659822922941857897'
+    this.problemNo = options.problemNo || 'P1660523090657935478'
   },
   async onShow() {
     const res = await this.$handleUserLogin()

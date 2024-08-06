@@ -77,6 +77,12 @@
                       type="text"
                       :placeholder="`请输入${item2.type === 2 ? item2.attributeName : ''}`"
                     />
+                    <uni-datetime-picker
+                      v-if="item2.type === 3"
+                      v-model="item2.value"
+                      :placeholder="`请选择${item2.attributeName}`"
+                      type="datetime"
+                    />
                     <view v-if="item2.type === 1" class="select-open-area" @tap="showSelectPop(item2, index2)">
                       <view class="left-text" :class="item2.selectIndex ? '' : 'placeholder'">{{
                         item2.selectIndex ? item2.selectName : `请选择${item2.attributeName}`
@@ -214,7 +220,12 @@ export default {
         if (filter[j].childAttributes && filter[j].childAttributes.length > 0) {
           for (let i = 0; i < filter[j].childAttributes.length; i++) {
             if (filter[j].childAttributes[i].required) {
-              if (filter[j].childAttributes[i].type === 2 && !filter[j].childAttributes[i].value) {
+              if (
+                (filter[j].childAttributes[i].type === 2 ||
+                  filter[j].childAttributes[i].type === 6 ||
+                  filter[j].childAttributes[i].type === 3) &&
+                !filter[j].childAttributes[i].value
+              ) {
                 hasError = true
                 uni.showToast({
                   title: `请输入${filter[j].childAttributes[i].attributeName}`,
@@ -243,7 +254,11 @@ export default {
               }
             }
             const obj = {}
-            if (filter[j].childAttributes[i].type === 2) {
+            if (
+              filter[j].childAttributes[i].type === 2 ||
+              filter[j].childAttributes[i].type === 3 ||
+              filter[j].childAttributes[i].type === 6
+            ) {
               obj.code = filter[j].childAttributes[i].attributeCode
               obj.value = filter[j].childAttributes[i].value
               replyDetail.childList.push(obj)
