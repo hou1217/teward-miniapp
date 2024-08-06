@@ -81,11 +81,11 @@
         <!--        </view>-->
       </view>
     </view>
-    <view class="bottom">
-      <view class="bottom-btn">
-        <view class="reply-btn" @tap="goReply">回复</view>
-      </view>
-    </view>
+    <!--    <view class="bottom">-->
+    <!--      <view class="bottom-btn">-->
+    <!--        <view class="reply-btn" @tap="goReply">回复</view>-->
+    <!--      </view>-->
+    <!--    </view>-->
     <privacy-pop></privacy-pop>
   </view>
 </template>
@@ -174,7 +174,7 @@ export default {
 .record {
   border-radius: 20rpx;
   background: #ffffff;
-  margin-bottom: 200rpx;
+  margin-bottom: env(safe-area-inset-bottom);
   .record-title {
     font-size: 32rpx;
     font-weight: 600;
