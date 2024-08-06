@@ -13,12 +13,20 @@
             <!--            class="dropdown-image"-->
             <!--          ></image>-->
           </view>
-          <view class="search-address" :class="selectIndex !== '' ? 'active' : ''" @tap="showStatusPop">
-            <view class="search-address-text">{{ selectIndex !== '' ? list[selectIndex] : '按状态筛选' }}</view>
+          <view
+            class="search-address"
+            :class="selectIndex !== '' && selectIndex !== 0 ? 'active' : ''"
+            @tap="showStatusPop"
+          >
+            <view class="search-address-text">{{
+              selectIndex !== '' && selectIndex !== 0 ? list[selectIndex] : '按状态筛选'
+            }}</view>
           </view>
         </view>
 
-        <view v-if="address || selectIndex !== ''" class="reset-text" @tap="resetAddress">重置</view>
+        <view v-if="address || (selectIndex !== '' && selectIndex !== 0)" class="reset-text" @tap="resetAddress"
+          >重置</view
+        >
       </view>
     </view>
 
@@ -247,11 +255,7 @@ export default {
     },
     confirmStatus(e) {
       console.log(e)
-      if (e === 0) {
-        this.selectIndex = ''
-      } else {
-        this.selectIndex = e
-      }
+      this.selectIndex = e
       this.address = ''
       this.addressForm = {
         provinceCode: '',
@@ -260,7 +264,7 @@ export default {
         streetCode: ''
       }
       this.closeStatusPop()
-      if (this.selectIndex === '') {
+      if (this.selectIndex === '' || this.selectIndex === 0) {
         this.getList()
       } else {
         this.queryTodayAddOrRelieveService()

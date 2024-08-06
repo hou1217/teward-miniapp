@@ -65,14 +65,14 @@
             <view class="func-column" @tap="getRegionData">
               <image
                 class="func-image"
-                src="https://fscdn.zto.com/fs41/M00/0E/3B/CgRRbWZrrPaALtBpAAAEg2wwJqM873.png"
+                src="https://fscdn.zto.com/fs8/M04/07/07/CgRUnWax-EeAJde0AAAEAm8f9OM351.png"
               ></image>
               <view class="func-text">选地址</view>
             </view>
             <view class="func-column" @tap="photoUpload">
               <image
                 class="func-image"
-                src="https://fscdn.zto.com/fs41/M03/0E/86/CgRRbWZrrkKANciMAAADPEYALN8489.png"
+                src="https://fscdn.zto.com/fs8/M04/07/07/CgRUnWax-EeAdyDDAAADsXbDVnk097.png"
               ></image>
               <view class="func-text">图片识别</view>
             </view>
