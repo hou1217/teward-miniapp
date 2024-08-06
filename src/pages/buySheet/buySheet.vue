@@ -196,7 +196,7 @@ export default {
         page: { num: 0, size: 20 }, // 默认值
         noMoreSize: 8, // 如果列表已无数据,可设置列表的总数量要大于5条才显示无更多数据;
         // 列表第一页无任何数据时,显示的空布局
-        bgColor: '#fff',
+        bgColor: '#f2f3f5',
         toTop: {
           // 回到顶部按钮,需配置src才显示
           bottom: 200, // 到底部的距离
@@ -208,7 +208,7 @@ export default {
       },
       downOptions: {
         auto: false,
-        bgColor: '#fff'
+        bgColor: '#f2f3f5'
       },
       isBottom: 0,
       selectMulList: [],
