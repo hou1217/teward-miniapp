@@ -89,6 +89,7 @@
               :range="range"
               @skanDetail="skanDetail"
               @changeTipsStatus="changeTipsStatus"
+              @onReply="onReply"
             ></charge-item>
           </block>
         </view>
@@ -506,7 +507,16 @@ export default {
       this.handleSearch()
     },
     // 查看详情
-    skanDetail(e) {},
+    skanDetail(e) {
+      uni.navigateTo({
+        url:`/pagesActivity/problem-detail/index?problemNo=${e.problemNo}`
+      })
+    },
+    onReply(e){
+      uni.navigateTo({
+        url:`/my/problem-reply/index?problemNo=${e.problemNo}&problemTypeCode=${e.problemTypeCode}`
+      })
+    },
     typesReset(e) {
       this.$nextTick(() => {
         if (this.activeIndex === 1) {
