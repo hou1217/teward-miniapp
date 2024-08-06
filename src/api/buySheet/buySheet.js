@@ -135,3 +135,9 @@ export const listKcRefundDetailApi = params => {
 export const queryWxRoomDailyQuantityApi = params => {
   return invokeAuthenticateMore(`${ENV_CONFIG.baseUrl}/queryWxRoomDailyQuantity`, { data: params }, '1')
 }
+// 获取工单明细列表
+export const pageSiteInfoApi = params => {
+  return invokeAuthenticateMore(`${ENV_CONFIG.baseUrl}/site/pageSiteInfo`, { data: params }, '1')
+}
+
+
