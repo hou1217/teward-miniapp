@@ -169,7 +169,7 @@ export const menuList = [
   },
   {
     url: 'pagesPackage/stopAddress/stopAddress',
-    name: '首页/停发查询/停发地址'
+    name: '首页/停发查询/停发区域'
   },
   {
     url: 'pagesPackage/setSendCode/page/setSendCodeManage/setSendCodeManage',
