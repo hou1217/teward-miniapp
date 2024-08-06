@@ -144,6 +144,10 @@ export const canArriveMini = params => {
 export const cannotArriveListMini = params => {
   return invokeAuthenticate(`${ENV_CONFIG.baseUrl}/cannotArriveListMini`, { data: params }, '1')
 }
+// 小程序端：中通新增停发地址列表查询
+export const queryTodayAddOrRelieveServiceMini = params => {
+  return invokeAuthenticate(`${ENV_CONFIG.baseUrl}/queryTodayAddOrRelieveService`, { data: params }, '1')
+}
 
 // 小程序端：平台订单解密
 export const decryptByOldIdMini = params => {
@@ -162,4 +166,3 @@ export const selectOrderByMasterIdForMiniApp = params => {
 export const getJdSignForMiniApp = params => {
   return invokeAuthenticate(`${ENV_CONFIG.baseUrl}/getJdSignForMiniApp`, { data: params }, '1')
 }
-
