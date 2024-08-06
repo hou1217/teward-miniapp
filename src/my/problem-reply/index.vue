@@ -137,7 +137,7 @@
 </template>
 <script>
 import PrivacyPop from '@/components/privacyPop/privacyPopup.vue'
-import utils from '@/utils/util'
+import utils, { isVirtualTelS } from '@/utils/util'
 import {
   problemExpressDetailApi,
   getProblemReplyConfigApi,
@@ -242,6 +242,41 @@ export default {
                   mask: true
                 })
                 break
+              }
+              if (
+                filter[j].childAttributes[i].type === 2 &&
+                filter[j].childAttributes[i].value &&
+                filter[j].childAttributes[i].attributeCode === 'hf0014'
+              ) {
+                if (filter[j].childAttributes[i].value && filter[j].childAttributes[i].value.length > 16) {
+                  hasError = true
+                  uni.showToast({
+                    title: `姓名不能超过16个字`,
+                    icon: 'none',
+                    mask: true
+                  })
+                  break
+                }
+              }
+              if (
+                filter[j].childAttributes[i].type === 2 &&
+                filter[j].childAttributes[i].value &&
+                filter[j].childAttributes[i].attributeCode === 'hf0013'
+              ) {
+                const reg = /^[1][3-9]\d{9}$|^([6|9])\d{7}$|^[0][9]\d{8}$|^[6]([8|6])\d{5}$|^(\d{11})([-*])(\d{4})$|^((\d{7,8})|([0]\d{2,3})(-|\*?)(\d{7,8})|([0]\d{2,3})(-|\*?)(\d{7,8})(-|\*)(\d{1,4})|(\d{7,8})(-|\*)(\d{1,4}))$|^(0\d{2,3})?(-?)400\d{7}$|^(0\d{2,3})?(-?)800\d{7}$/
+                if (
+                  filter[j].childAttributes[i].value &&
+                  !isVirtualTelS(filter[j].childAttributes[i].value) &&
+                  !reg.test(filter[j].childAttributes[i].value)
+                ) {
+                  hasError = true
+                  uni.showToast({
+                    title: `手机号格式有误`,
+                    icon: 'none',
+                    mask: true
+                  })
+                  break
+                }
               }
               if (filter[j].childAttributes[i].type === 1 && !filter[j].childAttributes[i].selectValue) {
                 hasError = true

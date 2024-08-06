@@ -115,6 +115,19 @@ export default {
       this.getDetailInfo()
     }
   },
+  onShareAppMessage() {
+    const title = '中通快递问题件详情'
+    const path = `/pagesActivity/problem-detail/index?problemNo=${this.problemNo}`
+    const imageUrl = 'https://fscdn.zto.com/fs8/M04/FF/D6/CgRUnWaxzjaAPeIMAAF36M39MhY870.png'
+    // title = info.title
+    // path = info.path
+    // imageUrl = info.imageUrl
+    return {
+      title,
+      path,
+      imageUrl
+    }
+  },
   methods: {
     goReply() {
       uni.navigateTo({
