@@ -415,7 +415,11 @@ export default {
         list.push(obj)
       }
       console.log('list', list)
-      this.changeList = list
+      this.changeList = list.sort((a, b) => {
+        if (a.label < b.label) return -1
+        if (a.label > b.label) return 1
+        return 0
+      })
       this.canCopy = !(this.changeList && this.changeList.length > 0)
       this.selectProvince = this.changeList && this.changeList.length > 0 ? list[0] : {}
       // setTimeout(() => {
