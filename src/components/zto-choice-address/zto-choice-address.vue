@@ -33,7 +33,7 @@
                     :scroll-into-view="currentScrollIntoView"
                     @scroll="scroll"
                   >
-                    <view v-if="swiper_index === 0" class="hot">
+                    <view v-if="swiper_index === 0 && hotList && hotList.length > 0" class="hot">
                       <view class="hot-title">热门城市</view>
                       <view class="hot-list">
                         <view
