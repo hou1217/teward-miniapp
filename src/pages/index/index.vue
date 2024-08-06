@@ -696,6 +696,10 @@ export default {
         uni.navigateTo({
           url: `/pages/authorization/authorization?action=openAfterSale&wxRoomId=${options.wxRoomId}`
         })
+      } else if (options.action === 'openProblemList') {
+        uni.navigateTo({
+          url: `/pages/authorization/authorization?action=openProblemList&wxRoomId=${options.wxRoomId}&wxRoomName=${options.wxRoomName}`
+        })
       } else if (options.action === 'openWorkOrderList') {
         uni.navigateTo({
           url: `/pages/authorization/authorization?action=openWorkOrderList&wxRoomId=${options.wxRoomId}&wxRoomName=${options.wxRoomName}`
@@ -1202,8 +1206,33 @@ export default {
               url: `/my/afterSalesDetail/index?action=${options.action}&billCode=${options.billCode}&workCode=${options.workCode}`
             })
           } else {
+            setTimeout(() => {
+              uni.navigateTo({
+                url: `/my/getRoomNickName/getRoomNickName?action=${options.action}&wxRoomId=${options.wxRoomId}&billCode=${options.billCode}&workCode=${options.workCode}`
+              })
+            }, 500)
+          }
+        } else {
+          uni.showToast({
+            title: res.message,
+            icon: 'none'
+          })
+        }
+      })
+    },
+    goProblemList(options) {
+      getWxRoomBoundUserInfoApi({
+        wxRoomId: options.wxRoomId,
+        wxRoomName: options.wxRoomName
+      }).then(res => {
+        if (res.status) {
+          if (res.result && res.result.nickName) {
+            uni.reLaunch({
+              url: `/pagesPackage/my-problem/index?from=card&action=${options.action}&wxRoomId=${options.wxRoomId}&wxRoomName=${res.result.wxRoomName}`
+            })
+          } else {
             uni.navigateTo({
-              url: `/my/getRoomNickName/getRoomNickName?action=${options.action}&wxRoomId=${options.wxRoomId}&billCode=${options.billCode}&workCode=${options.workCode}`
+              url: `/my/getRoomNickName/getRoomNickName?action=${options.action}&wxRoomId=${options.wxRoomId}&wxRoomName=${res.result.wxRoomName}`
             })
           }
         } else {
@@ -1260,6 +1289,8 @@ export default {
         this.hasOpenKeFu = true
       } else if (options.action === 'openWorkOrderList') {
         await this.goWorkOrderList(options)
+      } else if (options.action === 'openProblemList') {
+        await this.goProblemList(options)
       } else if (options.action === 'openAfterSale') {
         await this.goAfterSale(options)
       } else if (options.action === 'openAfterDetail') {

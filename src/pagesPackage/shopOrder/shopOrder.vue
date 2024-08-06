@@ -119,11 +119,7 @@
 import searchTime from '@/components/searchTime/searchTime'
 import vanPopup from '@/components/popup/index'
 import { wxGetUserInfo } from '@/utils/service'
-import {
-  queryWayBillCountMini,
-  findWithCountParamsMini,
-  getAbnormalDeploysMini
-} from '@/api/print/print'
+import { queryWayBillCountMini, findWithCountParamsMini, getAbnormalDeploysMini } from '@/api/print/print'
 
 export default {
   components: {
@@ -383,7 +379,7 @@ export default {
       })
       const type = e.target.dataset.type
       uni.navigateTo({
-        url: `/pagesPackage/my-problem/index?param=${param}&type=${type}`
+        url: `/my/abNormalList/index?param=${param}&type=${type}`
       })
     },
 

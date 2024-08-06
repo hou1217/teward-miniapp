@@ -277,3 +277,21 @@ export const PAY_TYPE_CHANNEL_OBJ = {
     label: PAY_TYPE_CHANNEL.PRWALLET
   }
 }
+
+export const abNormalTypes = [
+  {
+    name: '全部',
+    enumKey: '',
+    selected: false
+  },
+  {
+    name: '待回复',
+    enumKey: '2',
+    selected: false
+  },
+  {
+    name: '已回复',
+    enumKey: '3',
+    selected: false
+  }
+]
