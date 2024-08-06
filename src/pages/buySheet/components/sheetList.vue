@@ -69,7 +69,8 @@ export default {
 </script>
 <style lang="scss" scoped>
 .result-list {
-  background: #fff;
+  // background: #fff;
+  background: #f2f3f5;
   margin-bottom: calc(env(safe-area-inset-bottom));
   .not-more {
     width: 616rpx;
@@ -77,10 +78,10 @@ export default {
     padding: 32rpx 0 0;
     text-align: center;
     line-height: 36rpx;
-    color: #999;
     font-family: PingFang SC;
     font-size: 24rpx;
     color: #999da3;
+    background: #f2f3f5;
   }
 }
 </style>

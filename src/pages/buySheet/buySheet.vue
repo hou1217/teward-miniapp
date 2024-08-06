@@ -3,6 +3,7 @@
     <search-tabs
       ref="searchTabs"
       v-model="objModel"
+      @openSite="openSite"
       @toBuySheetHistory="toBuySheetHistory"
       @focusInput="focusInput"
       @input="changeModel"
@@ -104,6 +105,19 @@
       @cancel="payTypeBtnConcel"
     >
     </zto-dialog>
+    <!-- 手机查面单号 - 选择弹窗 -->
+    <site-list-by-mobile
+      ref="siteListPopup"
+      :siteList="siteListByMobile"
+      :siteChecked="objModel.siteChecked"
+      :pageIndex="sitePageIndex"
+      :pageSize="sitePageSize"
+      :pageTotal="sitePageTotal"
+      :notMore="siteNotMore"
+      @changeChoice="changeChoice"
+      @searchSiteNext="searchSiteNext"
+      @handleSearch="searchSheetByMobile"
+    ></site-list-by-mobile>
     <!-- 登录提示 -->
     <login-hint :pro="pageName" :loginStauts="loginStauts"></login-hint>
   </view>
@@ -122,9 +136,10 @@ import loginHint from './components/loginHint'
 import guideConOther from './components/guideConOther'
 import footerCountSteps from './components/footerCountSteps'
 import confirmSelectElect from './components/confirmSelectElect'
+import siteListByMobile from './components/siteListByMobile'
 import priceHint from '@/utils/mixins/priceHint.js'
 import { filterSpace } from '@/utils/regExps'
-import { getPayPrice } from '@/api/buySheet/buySheet'
+import { getPayPrice, pageSiteInfoApi } from '@/api/buySheet/buySheet'
 import { yearActivitySwitch } from '@/utils/mixins/yearActivitySwitch'
 import { queryRechargeElectronicAccountListApi } from '@/api/sheetRecharge/index'
 import { getPlatform } from '@/utils/compatible'
@@ -140,7 +155,8 @@ export default {
     loginHint,
     guideConOther,
     footerCountSteps,
-    confirmSelectElect
+    confirmSelectElect,
+    siteListByMobile
   },
   mixins: [priceHint, yearActivitySwitch],
   data() {
@@ -152,7 +168,9 @@ export default {
         isFocus: false,
         keyword: '', // 输入的关键字
         currentIndex: 0, // tab 存在值
-        showMul: false
+        showMul: false,
+        siteChecked: {},
+        coordinate: {}
       },
       sheetList: [],
       sheetItem: {}, // 需要验证的面单信息
@@ -160,7 +178,7 @@ export default {
       scrollTop: 0, // 滚动条位置
       pageTotal: 0, // 总页数
       pageIndex: 1, // 当前页码
-      pageSize: 12, // 每页数据量
+      pageSize: 20, // 每页数据量
       notMore: false, // 没有更多数据
       firstLoad: true, // 页面首次加载（首次加载不展示 - 没有更多数据）
       checkSheetSwitch: true, // 面单选择防抖开关
@@ -175,10 +193,10 @@ export default {
         auto: false,
         textLoading: '加载中 ...', // 上拉加载中的文本
         textNoMore: '', // 没有更多数据的提示文本
-        page: { num: 0, size: 12 }, // 默认值
+        page: { num: 0, size: 20 }, // 默认值
         noMoreSize: 8, // 如果列表已无数据,可设置列表的总数量要大于5条才显示无更多数据;
         // 列表第一页无任何数据时,显示的空布局
-        bgColor: '#fff',
+        bgColor: '#f2f3f5',
         toTop: {
           // 回到顶部按钮,需配置src才显示
           bottom: 200, // 到底部的距离
@@ -190,7 +208,7 @@ export default {
       },
       downOptions: {
         auto: false,
-        bgColor: '#fff'
+        bgColor: '#f2f3f5'
       },
       isBottom: 0,
       selectMulList: [],
@@ -210,7 +228,13 @@ export default {
       mulSheetArr: [],
       titleTips: '与已选面单结算方式不同',
       contentTips: '批量充值仅支持结算方式相同的面单进行充值，该面单与已选面单结算方式不同，无法同批次充值',
-      topH: 220
+      topH: 283,
+
+      siteListByMobile: [], // 面单列表 - 手机号查单
+      sitePageTotal: 0, // 总页数
+      sitePageIndex: 1, // 当前页码
+      sitePageSize: 20, // 每页数据量
+      siteNotMore: false // 没有更多数据
     }
   },
   computed: {
@@ -231,6 +255,26 @@ export default {
   watch: {
     isShowFooterCount(newVal) {
       this.isBottom = newVal ? 112 : 0
+    },
+    // 'objModel.keyword': {
+    //   immediate: true,
+    //   handler(val) {
+    //     if (val) {
+    //       this.switchQuery()
+    //     } else {
+    //       this.$set(this.objModel, 'siteChecked', {})
+    //     }
+    //   }
+    // },
+    'objModel.siteChecked': {
+      immediate: true,
+      handler(val) {
+        console.log('-----objModel.siteChecked.siteCode:', val)
+        if (this.loginStauts && !this.isFirstLoad) {
+          this.mescroll && this.mescroll.scrollTo(0)
+          this.mescroll && this.mescroll.triggerDownScroll()
+        }
+      }
     }
   },
   onLoad(options) {
@@ -249,9 +293,9 @@ export default {
       }
 
       if (this.mfaGray && this.isActivityWitch) {
-        this.topH = 398
+        this.topH = 461
       } else {
-        this.topH = 220
+        this.topH = 283
       }
       uni.showLoading()
       this.objModel = {
@@ -262,6 +306,7 @@ export default {
         this.mescroll && this.mescroll.scrollTo(0)
         this.mescroll && this.mescroll.triggerDownScroll()
       }, 200)
+      // this.searchSheetByMobile('start', '')
       this.isFirstLoad = false
     }
     this.loginStauts = loginRes
@@ -570,6 +615,7 @@ export default {
       }
       const params = {
         keyword: that.objModel.keyword || '',
+        siteCode: that.objModel?.siteChecked?.siteCode || '',
         current: that.pageIndex,
         pageSize: that.pageSize
       }
@@ -582,7 +628,7 @@ export default {
         if (that.pageIndex === 1) {
           content = []
         }
-        list = list.map(element => {
+        list = list.map((element, indeas) => {
           const platformLogo = that.getPlatformLogo(element.eleSheetType)
           element.shopAndSiteName = `${element.shopName || ''}-${element.siteName || ''}`
           element.eleShopAndSiteName = [element.shopName, element.siteName, element.eleNo].filter(el => !!el).join('-')
@@ -595,7 +641,51 @@ export default {
             element.isSelect = false
           }
 
-          return { ...element, platformLogo, tabIndex: this.objModel.currentIndex }
+          const subShopIdex = element.shopName.indexOf(that.objModel.keyword)
+
+          let shopOne = ''
+          let shopTwo = ''
+          let shopThree = ''
+          if (element.shopName && subShopIdex >= 0) {
+            shopOne = element.shopName.slice(0, subShopIdex) || ''
+            shopTwo = element.shopName.slice(subShopIdex, subShopIdex + that.objModel?.keyword?.length) || ''
+            shopThree =
+              element.shopName.slice(subShopIdex + that.objModel?.keyword?.length, element.shopName.length) || ''
+          } else {
+            shopOne = ''
+            shopTwo = ''
+            shopThree = element.shopName || ''
+          }
+
+          const subEleIdex = element.eleNo.indexOf(that.objModel.keyword)
+          let eleOne = ''
+          let eleTwo = ''
+          let eleThree = ''
+          if (element.eleNo && subEleIdex >= 0) {
+            eleOne = element.eleNo.slice(0, subEleIdex) || ''
+            eleTwo = element.eleNo.slice(subEleIdex, subEleIdex + that.objModel?.keyword?.length) || ''
+            eleThree = element.eleNo.slice(subEleIdex + that.objModel?.keyword?.length, element.eleNo.length) || ''
+          } else {
+            eleOne = ''
+            eleTwo = ''
+            eleThree = element.eleNo || ''
+          }
+          let isHightSite = false
+          if (that.objModel?.siteChecked?.siteCode === element.siteCode) {
+            isHightSite = true
+          }
+          return {
+            ...element,
+            platformLogo,
+            shopOne,
+            shopTwo,
+            shopThree,
+            eleOne,
+            eleTwo,
+            eleThree,
+            isHightSite,
+            tabIndex: this.objModel.currentIndex
+          }
         })
         const totalPage = Math.ceil(res.total / that.pageSize)
         setTimeout(() => {
@@ -638,7 +728,11 @@ export default {
       }
       this.$nextTick(() => {
         // 表情空格过滤
-        this.objModel.keyword = filterSpace(value)
+        const wordValue = filterSpace(value)
+        if (!wordValue) {
+          this.objModel.siteChecked = {}
+        }
+        this.objModel.keyword = wordValue
 
         if (isEmpty) {
           return
@@ -659,6 +753,7 @@ export default {
       } else {
         that.dataType = 'user'
       }
+      this.mescroll && this.mescroll.scrollTo(0)
       this.mescroll.resetUpScroll()
     },
 
@@ -674,6 +769,17 @@ export default {
       if (this.currentIndex === index) return
       this.currentIndex = index
     },
+    openSite(val) {
+      if (JSON.stringify(this.objModel.coordinate) !== JSON.stringify(val)) {
+        this.objModel = {
+          ...this.objModel,
+          siteChecked: {},
+          coordinate: JSON.parse(JSON.stringify(val || {}))
+        }
+        this.searchSheetByMobile('start', '')
+      }
+      this.$refs.siteListPopup.open()
+    },
     // 跳转充值记录
     toBuySheetHistory() {
       uni.navigateTo({
@@ -682,7 +788,7 @@ export default {
     },
     closedBanner() {
       this.$nextTick(() => {
-        this.topH = 220
+        this.topH = 283
         this.isActivityWitch = !this.isActivityWitch
       })
     },
@@ -782,6 +888,62 @@ export default {
     },
     showWeixinNotSupport() {
       showTip('仅支持在快递管家PC、APP、支付宝充值')
+    },
+    changeChoice(e) {
+      this.objModel = {
+        ...this.objModel,
+        siteChecked: JSON.parse(JSON.stringify(e))
+      }
+    },
+    // 手机号查面单 - 查询电子面单列表
+    async searchSheetByMobile(type, keyWord) {
+      const that = this
+      if (type === 'start') {
+        that.$nextTick(() => {
+          that.sitePageIndex = 1
+          that.sitePageTotal = 0
+          that.siteNotMore = false
+        })
+        that.$refs.siteListPopup.goTop()
+      }
+      const params = {
+        current: that.sitePageIndex,
+        pageSize: that.sitePageSize,
+        keyword: keyWord || '',
+        coordinate:
+          this.objModel.coordinate && (this.objModel.coordinate.lat || this.objModel.coordinate.lng)
+            ? this.objModel.coordinate
+            : null
+      }
+      const res = await pageSiteInfoApi(params)
+      if (res.status && res.list) {
+        if (type === 'add') {
+          that.siteListByMobile = that.siteListByMobile.concat(res.list)
+        } else {
+          this.siteListByMobile = res.list
+        }
+        this.sitePageTotal = Math.ceil(res.total / this.sitePageSize)
+        if (this.sitePageIndex === this.sitePageTotal) {
+          this.siteNotMore = true
+        }
+      } else {
+        if (type === 'add') {
+          that.siteListByMobile = that.siteListByMobile.concat([])
+        } else {
+          this.siteListByMobile = []
+        }
+        this.sitePageTotal = 0
+        this.siteNotMore = true
+      }
+    },
+    // 手机号查面单 - 触底加载
+    searchSiteNext(keyWord) {
+      if (!this.siteNotMore) {
+        this.sitePageIndex += 1
+        if (this.sitePageIndex <= this.sitePageTotal) {
+          this.searchSheetByMobile('add', keyWord)
+        }
+      }
     }
   }
 }

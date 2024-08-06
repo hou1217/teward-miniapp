@@ -1,3 +1,14 @@
+.circle {
+  animation: rotate 1s linear infinite; /* 无限循环旋转动画 */
+}
+@keyframes rotate {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
 .sheet {
   padding: 20rpx;
   .num-input-box {
@@ -168,6 +179,22 @@
       align-items: center;
       justify-content: flex-end;
       color: #1F2835;
+      .current-mount {
+        font-size: 24rpx;
+        margin-right: 24rpx;
+        &.flex-c{
+          display: flex;
+          align-items: center;
+        }
+        .refresh2 {
+          width: 28rpx;
+          height: 28rpx;
+          cursor: pointer;
+          color: #006aff !important;
+          font-size: 12px !important;
+          margin-left: 10px !important;
+        }
+      }
       .unit {
         font-size: 24rpx;
       }
