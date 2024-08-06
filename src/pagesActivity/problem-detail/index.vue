@@ -105,8 +105,9 @@ export default {
       orderInfo: {}
     }
   },
+
   onLoad(options) {
-    this.problemNo = options.problemNo || 'P1660523090657935478'
+    this.problemNo = options.problemNo || 'P1659822922941857897'
   },
   async onShow() {
     const res = await this.$handleUserLogin()
@@ -284,11 +285,11 @@ export default {
       justify-content: space-around;
       .send-info {
         text-align: center;
+        width: 220rpx;
         .province {
           font-size: 32rpx;
           font-weight: 600;
           color: #333333;
-          width: 210rpx;
         }
         .name {
           padding-top: 20rpx;
@@ -303,6 +304,7 @@ export default {
         height: 20rpx;
       }
       .receive-info {
+        width: 220rpx;
         text-align: center;
         .province {
           font-size: 32rpx;

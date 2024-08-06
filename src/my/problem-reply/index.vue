@@ -180,6 +180,15 @@ export default {
         ''}${billInfo.sendCity || ''}${billInfo.sendDistrict || ''}${billInfo.senderAddress || ''}`
     }
   },
+  /**
+   * 页面相关事件处理函数--监听用户下拉动作
+   */
+  onPullDownRefresh() {
+    console.log('onPullDownRefresh=================')
+    this.queryFrontConfig()
+    this.getDetailInfo()
+    this.getProblemReplyConfig()
+  },
   onLoad(options) {
     this.problemNo = options.problemNo
     this.problemTypeCode = options.problemTypeCode
@@ -411,6 +420,7 @@ export default {
         uni.hideLoading({
           noConflict: true
         })
+        uni.stopPullDownRefresh()
         if (res.status) {
           this.isFirstLoad = false
           this.replyConfig = res.result
