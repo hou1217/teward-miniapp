@@ -360,9 +360,9 @@
         {
           "path": "stopAddress/stopAddress",
           "style": {
-            "navigationBarTitleText": "停发地址",
-            "navigationBarBackgroundColor": "#0659EE",
-            "navigationBarTextStyle": "#fff",
+            "navigationBarTitleText": "停发区域",
+            "navigationBarBackgroundColor": "#fff",
+            "navigationBarTextStyle": "black",
             "enablePullDownRefresh": false
           }
         },
