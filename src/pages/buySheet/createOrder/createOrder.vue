@@ -55,7 +55,7 @@
       <view class="sheet-type">
         <view class="type-title">面单余额</view>
         <view class="type-value flex-c" @tap="refreshSheetAmount(payPriceSite)"
-          >{{ payPriceSite.sheetAmount || payPriceSite.sheetAmount === 0 ? payPriceSite.sheetAmount : '-' }}
+          >{{ payPriceSite.sheetAmount || payPriceSite.sheetAmount === 0 ? payPriceSite.sheetAmount : '--' }}
           <image
             class="refresh2"
             :class="payPriceSite.isLoadingSingleSheetAmount ? 'circle' : ''"

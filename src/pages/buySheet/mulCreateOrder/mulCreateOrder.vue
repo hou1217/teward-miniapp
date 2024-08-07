@@ -94,7 +94,7 @@
       <view class="item-price">
         <view class="current-mount flex-c" @tap="refreshSheetAmount(item, index)">
           <span>面单余额：</span>
-          <span>{{ item.sheetAmount || item.sheetAmount === 0 ? item.sheetAmount : '-' }}</span>
+          <span>{{ item.sheetAmount || item.sheetAmount === 0 ? item.sheetAmount : '--' }}</span>
           <image
             class="refresh2"
             :class="item.isLoadingSingleSheetAmount ? 'circle' : ''"
