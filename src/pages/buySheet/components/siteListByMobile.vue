@@ -2,6 +2,9 @@
   <view>
     <uni-popup ref="sitePopup" type="bottom" :mask-click="true" @touchmove.stop.prevent="clear">
       <view class="sheet-popup">
+        <view class="sheet-popup-reset" :class="choiceSite.siteCode ? '' : 'sheet-popup-reset-disabled'" @tap="reset"
+          >重置</view
+        >
         <view class="sheet-popup-close" @tap="close"></view>
         <view class="sheet-popup-header">网点筛选</view>
         <div class="site-seach">
@@ -111,6 +114,10 @@ export default {
     virtualHost: true
   },
   methods: {
+    reset() {
+      this.search = ''
+      this.choiceSiteClick({})
+    },
     validateSearch(e) {
       const that = this
       console.log('---validateSearch:', e)
@@ -184,23 +191,27 @@ export default {
   }
 }
 </script>
-<style lang="scss">
-// .site-seach {
-//   position: relative;
-//   height: 92rpx;
-//   box-sizing: border-box;
-//   ::v-deep .search-wrap {
-//     height: 92rpx !important;
-//     position: absolute !important;
-//   }
-// }
-</style>
 <style scoped lang="scss">
 .sheet-popup {
   position: relative;
   background: #fff;
   border-top-left-radius: 24rpx;
   border-top-right-radius: 24rpx;
+  .sheet-popup-reset {
+    width: 80rpx;
+    height: 32rpx;
+    position: absolute;
+    text-align: center;
+    font-size: 28rpx;
+    left: 28rpx;
+    top: 28rpx;
+    opacity: 1;
+    pointer-events: auto;
+    &.sheet-popup-reset-disabled {
+      pointer-events: none !important;
+      opacity: 0.7;
+    }
+  }
   .sheet-popup-close {
     width: 28rpx;
     height: 28rpx;
