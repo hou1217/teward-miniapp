@@ -341,6 +341,9 @@ export default {
             icon: 'none',
             mask: true
           })
+          const lastPage = getCurrentPages()[getCurrentPages().length - 2]
+          console.log(lastPage.$vm)
+          lastPage.$vm.isFistLoading = true
           uni.navigateBack({
             delta: 1
           })
